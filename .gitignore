@@ -127,6 +127,6 @@ dmypy.json
 .vscode/
 .history
 
-# Ignore pdm files
-.pdm.toml
-pdm.lock
+# Please build
+plz-out
+.plzconfig.local
