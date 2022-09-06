@@ -1,0 +1,14 @@
+[tool.poetry]
+name = "sun"
+version = "0.1.0"
+description = "One repo to rule them all"
+authors = ["Xurvan <xurvan@tutanota.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.10"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
