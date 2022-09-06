@@ -126,7 +126,3 @@ dmypy.json
 # Visual Studio Code
 .vscode/
 .history
-
-# Please build
-plz-out
-.plzconfig.local
