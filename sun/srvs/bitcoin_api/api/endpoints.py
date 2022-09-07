@@ -3,7 +3,7 @@ from starlette.exceptions import HTTPException
 from starlette.requests import Request
 from starlette.responses import PlainTextResponse, JSONResponse
 
-from sun.libs.bitcoin.bitcoin import Bitcoin
+from sun.libs.bitcoin import Bitcoin
 from sun.srvs.bitcoin_api.api.models import (
     BlockReadModel, AccountBalanceReadModel, TransactionSendModel
 )

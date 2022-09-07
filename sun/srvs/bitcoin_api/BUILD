@@ -9,6 +9,6 @@ python_sources(
 )
 
 pex_binary(
-    name="app",
-    entry_point="app.py",
+    name="run",
+    entry_point="__main__.py",
 )

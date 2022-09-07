@@ -1,4 +1,4 @@
-from sun.libs.bitcoin.bitcoin import Bitcoin
+from sun.libs.bitcoin import Bitcoin
 
 
 class TransactionManipulator:
