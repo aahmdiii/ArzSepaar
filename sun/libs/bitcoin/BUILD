@@ -1,7 +1,9 @@
+python_requirements(
+    name="reqs",
+)
+
 python_sources(
-    name="bitcoin",
-        dependencies=[
-            "//:reqs#requests",
-            "//:reqs#bitcoinlib",
+    dependencies=[
+        ":reqs",
     ],
 )

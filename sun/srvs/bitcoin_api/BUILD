@@ -1,10 +1,12 @@
+python_requirements(
+    name="reqs",
+)
+
 python_sources(
     name="lib",
     dependencies=[
         "sun/libs/bitcoin",
-        "//:reqs#starlette",
-        "//:reqs#pydantic",
-        "//:reqs#uvicorn",
+        ":reqs",
     ],
 )
 
