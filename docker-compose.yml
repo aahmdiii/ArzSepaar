@@ -1,0 +1,34 @@
+version: "3.9"
+
+services:
+  redis:
+    image: redis:7.0-alpine3.16
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - /tmp/redis:/data
+  rabbit:
+    image: rabbitmq:3.10-alpine
+    restart: always
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - /tmp/rabbitmq:/var/lib/rabbitmq/
+  bitcoin-api:
+    image: ghcr.io/solarina/bitcoin-api
+    restart: always
+    ports:
+      - "3001:80"
+    environment:
+      - NOW_NODES_API_KEY=${NOW_NODES_API_KEY?}
+      - NETWORK=testnet
+      - WITNESS_TYPE=segwit
+  tron-api:
+    image: ghcr.io/solarina/tron-api
+    restart: always
+    ports:
+      - "3002:80"
+    environment:
+      - TRON_API_KEY=${TRON_API_KEY?}
