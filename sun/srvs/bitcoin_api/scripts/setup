@@ -1,7 +1,0 @@
-#!/usr/bin/env bash
-
-set -eou pipefail
-
-python -m venv venvs/bitcoin_api
-venvs/bitcoin_api/bin/python -m pip install -r sun/srvs/bitcoin_api/requirements.txt
-venvs/bitcoin_api/bin/python -m pip install -r sun/libs/bitcoin/requirements.txt

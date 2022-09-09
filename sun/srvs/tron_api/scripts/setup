@@ -1,7 +1,0 @@
-#!/usr/bin/env bash
-
-set -eou pipefail
-
-python -m venv venvs/tron_api
-venvs/tron_api/bin/python -m pip install -r sun/srvs/tron_api/requirements.txt
-venvs/tron_api/bin/python -m pip install -r sun/libs/tron/requirements.txt

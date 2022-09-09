@@ -1,5 +1,0 @@
-#!/usr/bin/env bash
-
-set -eou pipefail
-
-./pants run sun/srvs/bitcoin_api:run
