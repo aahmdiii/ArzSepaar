@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+
+set -eou pipefail
+
+./pants run sun/srvs/tron_api:docker
+./pants publish sun/srvs/tron_api:docker
