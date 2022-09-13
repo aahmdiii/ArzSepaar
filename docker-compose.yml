@@ -70,3 +70,24 @@ services:
       - rabbit
       - tron-api
       - gateway
+  transporter:
+    image: ghcr.io/solarina/transporter
+    restart: always
+    environment:
+      - SLEEP_INTERVAL_IN_MINUTES=1
+      - RABBIT_MQ_URL=amqp://rabbit
+      - RABBIT_MQ_QUEUE_TITLE=bitcoin
+      - BANK_ADDRESS=bcaaa
+      - BANK_PK=asd456
+      - BLOCKCHAIN_API_URL=http://gateway:8000
+      - TRANSACTIONS_REDIS_URI=redis://redis:6389
+      - CRYPTO_API_URL=http://gateway:8000
+      - IS_NATIVE=True
+      - FEE_AMOUNT=100
+      - BINANCE_WALLET_ADDRESS=${BINANCE_WALLET_ADDRESS?}
+      - NETWORK_NAME=Bitcoin
+    depends_on:
+      - redis
+      - rabbit
+      - tron-api
+      - gateway
