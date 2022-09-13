@@ -30,6 +30,23 @@ services:
       - NOW_NODES_API_KEY=${NOW_NODES_API_KEY?}
       - NETWORK=testnet
       - WITNESS_TYPE=segwit
+  bitcoin-extractor:
+    image: ghcr.io/solarina/bitcoin-extractor
+    restart: always
+    environment:
+      - SLEEP_INTERVAL_IN_MINUTES=120
+      - BITCOIN_API_URL=http://bitcoin-api:3001
+      - RABBIT_MQ_URL=amqp://rabbit
+      - RABBIT_MQ_QUEUE_TITLE=bitcoin
+      - WALLETS_REDIS_URI=redis://redis
+      - CONFIGS_REDIS_URI=redis://redis
+      - CRYPTO_API_URL=http://gateway
+      - CONFIGS_VARIABLE_EXPIRE_IN_MINUTES=30
+    depends_on:
+      - redis
+      - rabbit
+      - bitcoin-api
+      - gateway
   tron-api:
     image: ghcr.io/solarina/tron-api
     restart: always
