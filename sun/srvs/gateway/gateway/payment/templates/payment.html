@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment</title>
+</head>
+<body>
+
+<h2>Please select one the products:</h2>
+<h3>Shop: {{ payload_shop.name }}</h3>
+<p>Products:</p>
+{% for p in payload_prices %}
+    <a href="{% url 'networks' %}?shop={{ payload_shop.id }}&price={{ p.id }}">
+        Product with price: ${{ p.amount }}</a>
+    <br/>
+{% endfor %}
+</body>
+</html>

@@ -16,6 +16,11 @@ services:
       - "15672:15672"
     volumes:
       - /tmp/rabbitmq:/var/lib/rabbitmq/
+  gateway:
+    image: ghcr.io/solarina/gateway
+    restart: always
+    ports:
+      - "3003:80"
   bitcoin-api:
     image: ghcr.io/solarina/bitcoin-api
     restart: always

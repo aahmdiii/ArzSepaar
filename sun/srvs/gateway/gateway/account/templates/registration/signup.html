@@ -1,0 +1,77 @@
+{% extends "registration/base.html" %}
+{% block title %}Signup{% endblock %}
+
+{% block content %}
+    {{ errors }}
+    <form method="post">
+        {% for field, errors in form.errors.items %}
+            <span>{{ field }}:</span>
+            <ol>
+                {% for error in errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ol>
+        {% endfor %}
+        {% csrf_token %}
+        <input
+                id="name"
+                type="text"
+                name="first_name"
+                placeholder="John"
+                value="John"
+                required
+        />
+        <input
+                id="sur_name"
+                type="text"
+                name="last_name"
+                placeholder="Doe"
+                value="Doe"
+                required
+        />
+        <input
+                id="email"
+                type="email"
+                name="email"
+                placeholder="sol@g.com"
+                value="jetbrains109@gmail.com"
+                required
+        />
+        <input
+                id="shop"
+                type="text"
+                name="shop"
+                placeholder="Nike"
+                value="Nike"
+                required
+        />
+        <input
+                id="phone"
+                name="phone"
+                type="text"
+                placeholder="09"
+                value="09"
+                required
+        />
+        <input
+                id="id_new_password1"
+                type="password"
+                name="password1"
+                placeholder="New password"
+                autocomplete="new-password"
+                value="Aa123456!"
+                required
+        />
+        <input
+                id="id_new_password2"
+                type="password"
+                name="password2"
+                placeholder="New password confirmation"
+                autocomplete="new-password"
+                value="Aa123456!"
+                required
+        />
+        <button type="submit">Sign Up</button>
+    </form>
+
+{% endblock %}

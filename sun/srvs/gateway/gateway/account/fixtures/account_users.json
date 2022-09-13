@@ -1,0 +1,155 @@
+[
+  {
+    "model": "account.user",
+    "fields": {
+      "password": "pbkdf2_sha256$390000$qBHeEs3u5GyUwLFu0Vw2UB$LFu/IOWdnWsQJNOOhSXqSrwicFMc03ZU7DhYY1OFOrw=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "milad",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2022-08-29T15:04:08.144Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "account.user",
+    "fields": {
+      "password": "pbkdf2_sha256$390000$gPRFYupemA5t9fcoPgZY5B$0pQ49a2+ZZOFEkyxe++UVVWs8KIbDkKtmOTkMgaOIRY=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "max",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2022-08-29T15:04:21.845Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "account.user",
+    "fields": {
+      "password": "pbkdf2_sha256$390000$Qsqlg3pVOCouMuOVXJkbyI$ltwTyFTyyk+14yI5ZpvPZ/CHLuml5194b08X/JeGeLQ=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "julia",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2022-08-29T15:04:54.659Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "account.user",
+    "fields": {
+      "password": "pbkdf2_sha256$390000$2oKsT5BDbMYn4ioFWt2V7M$mN75wniCRCFnlw8gdW1a0xd5OJUOBv2kdJeaEd6hcio=",
+      "last_login": "2022-08-29T15:00:13.302Z",
+      "is_superuser": true,
+      "username": "admin",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "is_staff": true,
+      "is_active": true,
+      "date_joined": "2022-08-29T14:53:39.307Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "account.user",
+    "fields": {
+      "password": "pbkdf2_sha256$390000$gUrFz1Qv0dTlfjGCMkwvt1$fc9YTT9pzOaYoxo/BZXvJTy72q427y/jF+aR3R0qlaM=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "ali",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2022-08-29T15:01:34.390Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "account.user",
+    "fields": {
+      "password": "pbkdf2_sha256$390000$WCC5TefWtdE0sYU7fcbxGp$4EljxRnUwUIqRv7fOU4eDCDfVlVz7rjE2fkarcac1RM=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "vitaly",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2022-08-29T15:03:50.942Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "account.user",
+    "fields": {
+      "password": "pbkdf2_sha256$390000$MXRjsmqXdLIaydme20n7oe$7e/Ot9EFXw3qL6o+t+0xeinYfxVF1b5IBUGvPYPQ7Bk=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "pavel",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2022-08-29T15:03:28.119Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "account.user",
+    "fields": {
+      "password": "pbkdf2_sha256$390000$vTfZWjPxQ3FLw0kRQWKw2D$NWYQEzHMrQeJRc2xXF6NupbWDnSR/G6tjmfkqCP4bcg=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "georg",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2022-08-29T15:03:09.787Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "account.user",
+    "fields": {
+      "password": "pbkdf2_sha256$390000$ajjZrj6TKfbBw4q4YfGaf1$k5uL5uYlgypRALMwh+flzs9ohKy9p8AlNFzi0VB5CL0=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "john@gmail.com",
+      "first_name": "John",
+      "last_name": "Doe",
+      "email": "john@gmail.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2022-08-29T15:03:09.787Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  }
+]

@@ -1,0 +1,385 @@
+body{
+    margin:0;
+    background-color: #FAFAF9;
+}
+.solcrypto-top-of-login{
+    width:100%;
+    height:60px;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1px solid #E7E5E4 ;
+
+}
+.solcrypto{
+    font-family: 'Raleway', sans-serif;
+    font-size:24px;
+}
+
+.main-content-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-content: center;
+    overflow-y: visible;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.login-main-wrapper{
+    background-color: #FFFFFF;
+    margin: 0 auto;
+    border: 1px solid #E7E5E4;
+    border-radius: 8px;
+}
+.login{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 355px;
+    height: fit-content;
+
+}
+
+.login-form-wrapper1{
+    display: flex;
+    justify-content: center;
+    width:100%;
+}
+
+.word-login{
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size:24px;
+    display: flex;
+    align-items: center;
+    margin: 20px auto;
+}
+.login-form-wrapper{
+    width: 100%;
+    /*height: 210px;*/
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    border-bottom: 1px solid #E7E5E4;
+    margin-bottom: 1rem;
+
+}
+.login-form-wrapper .arrival{
+    width: 73%;
+    /*height: 42px;*/
+    border-radius: 5px;
+    background-color: #F3F4F6;
+    outline: none;
+    border: none;
+    padding: 16px;
+    font-family: 'Montserrat', sans-serif;
+    margin-bottom: 1rem;
+}
+
+.login-form-wrapper1 .arrival {
+    margin-left: 20px;
+}
+
+.arrival:focus {
+    border: 1px solid #93C5FD;
+}
+
+.eyes-icon {
+    display: flex;
+    align-items: center;
+    transform: translate(-35px, 0);
+    height: 47px;
+}
+.eyes-icon > svg{
+    width: 20px;
+    height: 20px;
+    fill: #94A3B8;
+}
+
+.eyes-icon:hover {
+    cursor: pointer;
+}
+
+.login-button{
+    width: 73%;
+    height: 42px;
+    color: white;
+    background-color: #2563EB;
+    margin: 10px auto 20px auto;
+    border: 0;
+    border-radius: 5px;
+    font-family: 'Montserrat', sans-serif;
+}
+.login-button:hover{
+    cursor: pointer;
+}
+.signup-section-wrapper{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+
+.signup-tip{
+    font-size:14px ;
+    margin-top: 20px;
+    font-family: 'Montserrat', sans-serif;
+}
+.sign-up{
+    font-size: 14px;
+    border: 1px solid #2563EB ;
+    width: 73%;
+    height:42px ;
+    margin-top: 20px;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2563EB;
+    border-radius:5px ;
+    font-family: 'Montserrat', sans-serif;
+}
+.forget-password{
+    font-size:14px;
+    margin: 0 auto 30px auto;
+    color: #2563EB;
+}
+.top-menu {
+    position: fixed;
+    top: 0;
+    height: 60px;
+    width: 100%;
+    background-color: #F8FAFC;
+}
+.container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.dialog-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-content: center;
+    padding: 30px 50px;
+    font-family: 'Montserrat', sans-serif;
+    background: white;
+    border: 1px solid #E7E5E4;
+    border-radius: 8px;
+}
+
+.dialog-container > h1 {
+    margin: auto auto 15px auto;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.dialog-container > p {
+    margin: auto;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.dialog-container-redirect {
+    font-size: 14px;
+    color: white;
+    background: #2563EB;
+    margin: 30px auto 0 auto;
+    padding: 12px 130px;
+    border-radius: 8px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.dialog-container-redirect > a {
+    color: white;
+    text-decoration: none;
+}
+
+.validation-container {
+    margin: 0 auto;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    width: 70%;
+    /*height: 0;*/
+}
+
+.validation {
+    color: red;
+    width: 15rem;
+    height: fit-content;
+    border-radius: 9px;
+}
+
+ul.errorlist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.footer {
+    position: fixed;
+    display: flex;
+    justify-content: space-evenly;
+    bottom: 0;
+    width: 100%;
+    border-top: 1px solid #E7E5E4;
+    align-items: center;
+    height: 46.5px;
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-color: #FAFAF9;
+    user-select: none;
+}
+
+.footer-items {
+    height: 13px;
+    width: 503px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-right: 5rem;
+    user-select: none;
+}
+.footer-items-mobile {
+    height: 13px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* padding-right: 5rem; */
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    user-select: none;
+}
+
+.words-in-footer {
+    height: 13px;
+    /* width: 30%; */
+    margin: 2px 12px 2px 0;
+    font-size: 10px;
+    color: #94A3B8;
+    display: flex;
+    cursor: pointer;
+    user-select: none;
+}
+
+
+.Solcrypto-2022 {
+    width: 88px;
+    height: 13px;
+    font-size: 10px;
+    user-select: none;
+}
+
+
+.icon {
+    display: flex;
+    justify-content: right;
+    margin: 7px 0;
+user-select: none;
+}
+
+.f-icon {
+    color: #2563EB;
+    display: flex;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    margin: 3px;
+    width: 26px;
+    height: 26px;
+}
+
+.icon-size-f {
+    width: 8.7;
+    height: 14.6;
+    margin: auto;
+}
+
+.icon-size-twitter {
+    width: 14.18px;
+    height: 11.5px;
+    margin: auto;
+}
+
+.icon-size-youtube {
+    width: 14.18;
+    height: 10.32;
+    margin: auto;
+}
+
+.icon-size-telegram {
+    width: 12.56px;
+    height: 10.54px;
+    margin: auto;
+}
+
+.footer-of-mobile {
+    position: fixed;
+    display: flex;
+    justify-content: space-between;
+    bottom: 0;
+    width: 95%;
+    border-top: 1px solid #E7E5E4;
+    align-items: flex-start;
+    margin: 0;
+    padding: 10px;
+    font-family: 'Montserrat', sans-serif;
+    background-color: #FAFAF9;
+    /* flex-wrap: wrap; */
+    flex-direction: column;
+}
+
+
+@media screen and (max-width: 800px) {
+    .main-content-container {
+        padding-top: 150px;
+        padding-bottom: 100px;
+    }
+    .login-main-wrapper {
+        margin: 150px auto;
+    }
+    .footer {
+        display: none;
+    }
+    .word-login{
+        font-size: 20px;
+
+    }
+    .login-button{
+        width: 69%;
+        font-size: 11px;
+    }
+    .login{
+        width:250px ;
+    }
+
+    .arrival{
+        font-size: 11px;
+    }
+    .signup-tip {
+        font-size: 11px;
+    }
+    .sign-up{
+        font-size: 11px;
+    }
+    .forget-password{
+        font-size: 11px;
+    }
+}
+
+@media screen and (min-width: 800px) {
+    .footer-of-mobile {
+        display: none;
+    }
+
+}

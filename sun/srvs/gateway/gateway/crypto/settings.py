@@ -1,0 +1,9 @@
+from django.conf import settings
+
+if not hasattr(settings, "CRYPTO"):
+    settings.CRYPTO = dict()
+
+DEBUG = settings.DEBUG
+CRYPTO_MAX_DIGITS = settings.CRYPTO.get("CRYPTO_MAX_DIGITS", 30)
+CRYPTO_DECIMAL_PLACES = settings.CRYPTO.get("CRYPTO_DECIMAL_PLACES", 0)
+PRICE_DECIMALS = settings.CRYPTO.get("PRICE_DECIMALS", 10)
