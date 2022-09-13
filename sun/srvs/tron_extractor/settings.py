@@ -1,0 +1,18 @@
+from environs import Env
+
+env = Env()
+env.read_env()
+
+SLEEP_INTERVAL_IN_MINUTES = env.int("SLEEP_INTERVAL_IN_MINUTES", 2)
+TRON_API_URL = env.url("TRON_API_URL")
+RABBIT_MQ_URL = env.str("RABBIT_MQ_URL")
+RABBIT_MQ_QUEUE_TITLE = env.str("RABBIT_MQ_QUEUE_TITLE")
+WALLETS_REDIS_URI = env.str("WALLETS_REDIS_URI")
+CONFIGS_REDIS_URI = env.str("CONFIGS_REDIS_URI")
+CRYPTO_API_URL = env.url("CRYPTO_API_URL")
+
+# ttl for configs stored in redis
+CONFIGS_VARIABLE_EXPIRE_IN_MINUTES = env.int(
+    "CONFIGS_VARIABLE_EXPIRE_IN_MINUTES", 2
+)
+DATETIME_FORMAT = "%Y-%m-%d %H:%M:%S"

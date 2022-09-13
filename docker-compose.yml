@@ -54,3 +54,19 @@ services:
       - "3002:80"
     environment:
       - TRON_API_KEY=${TRON_API_KEY?}
+  tron-extractor:
+    image: ghcr.io/solarina/tron-extractor
+    restart: always
+    environment:
+      - SLEEP_INTERVAL_IN_MINUTES=1
+      - TRON_API_URL=http://tron-api:3002
+      - RABBIT_MQ_URL=amqp://rabbit
+      - RABBIT_MQ_QUEUE_TITLE=tron
+      - WALLETS_REDIS_URI=redis://redis
+      - CONFIGS_REDIS_URI=redis://redis:6399
+      - CRYPTO_API_URL=http://gateway:3003
+    depends_on:
+      - redis
+      - rabbit
+      - tron-api
+      - gateway
