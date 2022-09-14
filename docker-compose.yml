@@ -35,7 +35,7 @@ services:
     restart: always
     environment:
       - SLEEP_INTERVAL_IN_MINUTES=120
-      - BITCOIN_API_URL=http://bitcoin-api:3001
+      - BITCOIN_API_URL=http://bitcoin-api
       - RABBIT_MQ_URL=amqp://rabbit
       - RABBIT_MQ_QUEUE_TITLE=bitcoin
       - WALLETS_REDIS_URI=redis://redis
@@ -59,12 +59,12 @@ services:
     restart: always
     environment:
       - SLEEP_INTERVAL_IN_MINUTES=1
-      - TRON_API_URL=http://tron-api:3002
+      - TRON_API_URL=http://tron-api
       - RABBIT_MQ_URL=amqp://rabbit
       - RABBIT_MQ_QUEUE_TITLE=tron
       - WALLETS_REDIS_URI=redis://redis
       - CONFIGS_REDIS_URI=redis://redis
-      - CRYPTO_API_URL=http://gateway:3003
+      - CRYPTO_API_URL=http://gateway
     depends_on:
       - redis
       - rabbit
@@ -79,9 +79,9 @@ services:
       - RABBIT_MQ_QUEUE_TITLE=bitcoin
       - BANK_ADDRESS=bcaaa
       - BANK_PK=asd456
-      - BLOCKCHAIN_API_URL=http://bitcoin-api:3001
+      - BLOCKCHAIN_API_URL=http://bitcoin-api
       - TRANSACTIONS_REDIS_URI=redis://redis
-      - CRYPTO_API_URL=http://gateway:3003
+      - CRYPTO_API_URL=http://gateway
       - IS_NATIVE=True
       - FEE_AMOUNT=100
       - BINANCE_WALLET_ADDRESS=${BINANCE_WALLET_ADDRESS?}
