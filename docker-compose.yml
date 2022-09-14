@@ -63,14 +63,14 @@ services:
       - RABBIT_MQ_URL=amqp://rabbit
       - RABBIT_MQ_QUEUE_TITLE=tron
       - WALLETS_REDIS_URI=redis://redis
-      - CONFIGS_REDIS_URI=redis://redis:6399
+      - CONFIGS_REDIS_URI=redis://redis
       - CRYPTO_API_URL=http://gateway:3003
     depends_on:
       - redis
       - rabbit
       - tron-api
       - gateway
-  transporter:
+  bitcoin-transporter:
     image: ghcr.io/solarina/transporter
     restart: always
     environment:
@@ -79,9 +79,9 @@ services:
       - RABBIT_MQ_QUEUE_TITLE=bitcoin
       - BANK_ADDRESS=bcaaa
       - BANK_PK=asd456
-      - BLOCKCHAIN_API_URL=http://gateway:8000
-      - TRANSACTIONS_REDIS_URI=redis://redis:6389
-      - CRYPTO_API_URL=http://gateway:8000
+      - BLOCKCHAIN_API_URL=http://bitcoin-api:3001
+      - TRANSACTIONS_REDIS_URI=redis://redis
+      - CRYPTO_API_URL=http://gateway:3003
       - IS_NATIVE=True
       - FEE_AMOUNT=100
       - BINANCE_WALLET_ADDRESS=${BINANCE_WALLET_ADDRESS?}
