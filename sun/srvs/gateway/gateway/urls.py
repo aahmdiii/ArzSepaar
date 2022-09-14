@@ -16,22 +16,54 @@ from rest_framework import routers
 from rest_framework.request import Request
 from rest_framework.routers import BaseRouter
 
-from sun.srvs.gateway.gateway.crypto.urls import router as crypto_router
+from sun.srvs.gateway.gateway.crypto.views import (
+    ShopViewSet,
+    PriceViewSet,
+    CoinViewSet,
+    OrderViewSet,
+    NetworkViewSet,
+    TransactionViewSet,
+    PublicPriceViewSet,
+    PublicCoinViewSet,
+    PublicNetworkViewSet,
+    PublicOrderViewSet,
+    SelfPublicOrderViewSet,
+)
 
-router: BaseRouter
+_api_router: BaseRouter
+api_router: BaseRouter
+self_router: BaseRouter
 if settings.DEBUG:
-    router = routers.DefaultRouter()
+    _api_router = routers.DefaultRouter()
+    api_router = routers.DefaultRouter()
+    self_router = routers.DefaultRouter()
 else:
-    router = routers.SimpleRouter()
+    _api_router = routers.SimpleRouter()
+    api_router = routers.SimpleRouter()
+    self_router = routers.SimpleRouter()
 
-router.registry.extend(crypto_router.registry)
+_api_router.register(r"shops", ShopViewSet, basename="_shops")
+_api_router.register(r"prices", PriceViewSet, basename="_prices")
+_api_router.register(r"coins", CoinViewSet, basename="_coins")
+_api_router.register(r"orders", OrderViewSet, basename="_orders")
+_api_router.register(r"networks", NetworkViewSet, basename="_networks")
+_api_router.register(r"transactions", TransactionViewSet, basename="_transactions")
+
+api_router.register(r"prices", PublicPriceViewSet)
+api_router.register(r"coins", PublicCoinViewSet)
+api_router.register(r"networks", PublicNetworkViewSet)
+api_router.register(r"orders", PublicOrderViewSet)
+
+self_router.register(r"orders", SelfPublicOrderViewSet, basename="self_shops")
 
 urlpatterns: List[URLPattern | URLResolver]
 urlpatterns = [
     path("auth/", include("django.contrib.auth.urls")),
     path("auth/", include("sun.srvs.gateway.gateway.account.urls")),
     path("payment/", include("sun.srvs.gateway.gateway.payment.urls")),
-    path("api/", include(router.urls)),
+    path("_api/", include(_api_router.urls)),
+    path("api/", include(api_router.urls)),
+    path("self/", include(self_router.urls)),
 ]
 
 if settings.DEBUG:
