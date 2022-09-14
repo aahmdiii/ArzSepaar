@@ -80,7 +80,7 @@ if settings.DEBUG:
             public: bool = False,
         ) -> Swagger:
             schema = super().get_schema(request, public)
-            schema.schemes = ["http"]
+            schema.schemes = ["http", "https"]
             return schema
 
 
