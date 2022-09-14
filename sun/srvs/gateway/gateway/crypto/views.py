@@ -110,7 +110,8 @@ class PublicOrderViewSet(ReadOnlyModelViewSet):
     queryset = Order.objects.all()
     serializer_class = PublicOrderSerializer
     filter_backends = [DjangoFilterBackend]
-    filterset_fields = ["address"]
+    ordering_fields = ["created_at"]
+    filterset_fields = ["address", "network__coin"]
 
     @action(
         methods=["post"],
@@ -124,22 +125,6 @@ class PublicOrderViewSet(ReadOnlyModelViewSet):
         serializer.save()
 
         return Response(serializer.data, status=HTTP_201_CREATED)
-
-
-# endregion
-
-
-# region Selves
-class SelfPublicOrderViewSet(ReadOnlyModelViewSet):
-    queryset = Order.objects.all()
-    serializer_class = PublicOrderSerializer
-    filter_backends = [OrderingFilter, DjangoFilterBackend]
-    ordering_fields = ["created_at"]
-    filterset_fields = ["network__coin"]
-
-    def get_queryset(self) -> QuerySet:
-        user = self.request.user
-        return self.queryset.filter(shop__owner=user.pk)
 
     @action(
         detail=False,
@@ -209,10 +194,8 @@ class SelfPublicOrderViewSet(ReadOnlyModelViewSet):
         url_path="monthly-average",
     )
     def monthly_average(self, request: Request) -> Response:
-
         # convert datetime to only months as formatted_date
         # group by formatted_date and sum values
-
         countable_orders_per_month = (
             self.get_queryset()
             .filter(verified_at__isnull=False)
@@ -238,5 +221,14 @@ class SelfPublicOrderViewSet(ReadOnlyModelViewSet):
 
         return Response(serializer.data)
 
+
+# endregion
+
+
+# region Selves
+class SelfPublicOrderViewSet(PublicOrderViewSet):
+    def get_queryset(self) -> QuerySet:
+        user = self.request.user
+        return self.queryset.filter(shop__owner=user.pk)
 
 # endregion
