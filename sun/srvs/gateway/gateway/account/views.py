@@ -11,6 +11,8 @@ from django.views import generic
 
 from sun.srvs.gateway.gateway.account.forms import UserRegisterForm
 from sun.srvs.gateway.gateway.account.models import User
+
+
 # from sun.srvs.gateway.gateway.crypto.models import Shop
 
 
@@ -20,7 +22,10 @@ class SignUpView(generic.View):
         if request.user.is_authenticated:
             return redirect("home")
         else:
-            return render(request, template_name="registration/signup.html")
+            return render(
+                request,
+                template_name="registration/signup.html",
+            )
 
     @staticmethod
     def post(request: HttpRequest) -> HttpResponse:
@@ -30,7 +35,17 @@ class SignUpView(generic.View):
         form = UserRegisterForm(request.POST)
 
         if not form.is_valid():
-            context = {"errors": form.errors}
+            context = {
+                "errors": form.errors,
+                "form": {
+                    "first_name": form.data.get("first_name"),
+                    "last_name": form.data.get("last_name"),
+                    "email": form.data.get("email"),
+                    "phone": form.data.get("phone"),
+                    "shop": form.data.get("shop"),
+
+                }
+            }
             return render(
                 request,
                 template_name="registration/signup.html",
