@@ -5,3 +5,4 @@ djangorestframework==3.13.1
 django-filter==22.1
 drf-yasg==1.21.3
 setuptools==65.3.0
+psycopg2==2.9.3

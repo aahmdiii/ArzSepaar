@@ -71,10 +71,14 @@ WSGI_APPLICATION = "sun.srvs.gateway.gateway.wsgi.application"
 
 # Database
 DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
-    }
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql_psycopg2',
+        'NAME': env('DATABASES_NAME', default="gateway"),
+        'USER': env('DATABASES_USER'),
+        'PASSWORD': env('DATABASES_PASSWORD'),
+        'HOST': env('DATABASES_HOST', default="127.0.0.1"),
+        'PORT': env('DATABASES_PORT', default=5432),
+    },
 }
 
 # Internationalization
