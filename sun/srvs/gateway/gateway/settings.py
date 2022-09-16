@@ -126,6 +126,10 @@ AUTH_PASSWORD_VALIDATORS = [
 CORS_ALLOW_ALL_ORIGINS = True
 CORS_ALLOW_CREDENTIALS = True
 
+CSRF_TRUSTED_ORIGINS = [
+    env("CSRF_TRUSTED_ORIGIN", default="http://127.0.0.1"),
+]
+
 # TODO set email backend with credential data
 #  refer to https://docs.djangoproject.com/en/4.1/topics/email/#smtp-backend
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
