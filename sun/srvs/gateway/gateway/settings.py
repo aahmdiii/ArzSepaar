@@ -1,14 +1,23 @@
 from pathlib import Path
+import environ
+
+env = environ.Env()
+
+# reading .env file
+environ.Env.read_env()
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Security
-DEBUG = True
-SECRET_KEY = "NLzN1V2y3NKf6kMt1NuV9dFobI2e4d5j6i9p1yXkVFLmF4fErgsJ2"
+DEBUG = env("DEBUG", default=False)
+SECRET_KEY = env(
+    "SECRET_KEY",
+    default="NLzN1V2y3NKf6kMt1NuV9dFobI2e4d5j6i9p1yXkVFLmF4fErgsJ2",
+)
 ALLOWED_HOSTS = [
     "localhost",
-    "127.0.0.1",
+    env("ALLOWED_HOST", default="127.0.0.1"),
 ]
 
 # Application definition

@@ -20,7 +20,11 @@ services:
     image: ghcr.io/solarina/gateway
     restart: always
     ports:
-      - "3003:80"
+      - "8000:80"
+    environment:
+      - DEBUG=${DEBUG:-false}
+      - SECRET_KEY=${SECRET_KEY?}
+      - ALLOWED_HOST=${ALLOWED_HOST?}
   bitcoin-api:
     image: ghcr.io/solarina/bitcoin-api
     restart: always
