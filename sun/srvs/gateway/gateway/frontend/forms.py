@@ -3,7 +3,7 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import UserCreationForm
 
 from sun.srvs.gateway.gateway.account.models import User
-# from sun.srvs.gateway.gateway.crypto.models import Shop
+from sun.srvs.gateway.gateway.crypto.models import Shop
 
 
 class UserRegisterForm(UserCreationForm):
@@ -24,7 +24,7 @@ class UserRegisterForm(UserCreationForm):
 
     def clean(self) -> dict:
         cleaned_data = super().clean()
-        # shop = cleaned_data.get("shop")
+        shop = cleaned_data.get("shop")
 
         user_name = cleaned_data.get("email")
 
@@ -37,11 +37,11 @@ class UserRegisterForm(UserCreationForm):
                 ),
             )
 
-        # if Shop.objects.filter(name=shop).first() is not None:
-        #     self.add_error(
-        #         "shop",
-        #         forms.ValidationError("Shop Already Exists!", code="invalid"),
-        #     )
+        if Shop.objects.filter(name=shop).first() is not None:
+            self.add_error(
+                "shop",
+                forms.ValidationError("Shop Already Exists!", code="invalid"),
+            )
 
         # set username
         cleaned_data["username"] = user_name

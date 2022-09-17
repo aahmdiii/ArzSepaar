@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Network</title>
+</head>
+<body>
+<h2>Please select one of these payment methods:</h2>
+<h3>Shop: {{ payload_shop.name }}</h3>
+<p>Payment has a value of ${{ payload_price.amount }}</p>
+
+{% for n in payload_networks %}
+    <form method="post" action="{% url 'orders' %}">
+        {% csrf_token %}
+        <input type="hidden" name="shop" value="{{ payload_shop.id }}"/>
+        <input type="hidden" name="price" value="{{ payload_price.id }}"/>
+        <input type="hidden" name="network" value="{{ n.id }}"/>
+        <input type="hidden" name="transfer_amount"
+               value="{{ n.transfer_amount }}"/>
+        <button type="submit"><span
+                style="color: black;font-size: 16px">{{ n.coin.name }} ({{ n.name }})</span>
+            <span style="color: blue;font-size: 16px"> - {{ n.transfer_amount }}</span>
+        </button>
+    </form>
+    <br/>
+{% endfor %}
+</body>
+</html>

@@ -11,7 +11,6 @@ from django.urls import (
     include,
     path,
 )
-from django.views.generic import TemplateView
 from rest_framework import routers
 from rest_framework.request import Request
 from rest_framework.routers import BaseRouter
@@ -58,8 +57,8 @@ self_router.register(r"orders", SelfPublicOrderViewSet, basename="self_shops")
 
 urlpatterns: List[URLPattern | URLResolver]
 urlpatterns = [
-    path("auth/", include("django.contrib.auth.urls")),
-    path("auth/", include("sun.srvs.gateway.gateway.account.urls")),
+    path("", include("django.contrib.auth.urls")),
+    path("", include("sun.srvs.gateway.gateway.frontend.urls")),
     path("payment/", include("sun.srvs.gateway.gateway.payment.urls")),
     path("_api/", include(_api_router.urls)),
     path("api/", include(api_router.urls)),
@@ -117,10 +116,5 @@ if settings.DEBUG:
             "swagger.json",
             schema_view.without_ui(cache_timeout=0),
             name="schema-json",
-        ),
-        path(
-            "",
-            TemplateView.as_view(template_name="urls.html"),
-            name="home",
         ),
     ]

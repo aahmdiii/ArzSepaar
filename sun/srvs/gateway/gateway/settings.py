@@ -51,9 +51,7 @@ TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
         "DIRS": [
-            BASE_DIR / "templates",
-            BASE_DIR / "gateway" / "account" / "templates",
-            BASE_DIR / "gateway" / "gateway" / "templates",
+            BASE_DIR / "gateway" / "frontend" / "templates",
         ],
         "APP_DIRS": True,
         "OPTIONS": {
@@ -105,7 +103,7 @@ REST_FRAMEWORK = {
 
 # Authentication
 AUTH_USER_MODEL = "account.User"
-LOGIN_URL = "/auth/login/"
+LOGIN_URL = "/login/"
 LOGIN_REDIRECT_URL = "/"
 # LOGOUT_REDIRECT_URL = "/"
 AUTH_PASSWORD_VALIDATORS = [

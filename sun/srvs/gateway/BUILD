@@ -7,7 +7,6 @@ python_sources(
     dependencies=[
         ":reqs",
         "sun/srvs/gateway/gateway",
-        "sun/srvs/gateway/templates",
     ],
 )
 
