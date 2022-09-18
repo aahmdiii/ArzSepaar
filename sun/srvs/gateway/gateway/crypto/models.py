@@ -73,7 +73,7 @@ class Shop(BaseAbstractModel):
         return str(self.name)
 
     def natural_key(self) -> tuple:
-        return (self.name,)
+        return self.name,
 
 
 class Coin(BaseAbstractModel):
@@ -89,7 +89,7 @@ class Coin(BaseAbstractModel):
         return f"{self.name} ({self.code})"
 
     def natural_key(self) -> tuple:
-        return (self.name,)
+        return self.name,
 
 
 # TODO: It would be better to have a many-to-many relation with coins
@@ -109,7 +109,7 @@ class Network(BaseAbstractModel):
         return f"{self.coin.name} ({self.name})"
 
     def natural_key(self) -> tuple:
-        return (self.name,)
+        return self.name,
 
 
 class Price(BaseAbstractModel):
@@ -129,7 +129,7 @@ class Price(BaseAbstractModel):
         return str(self.amount)
 
     def natural_key(self) -> tuple:
-        return (self.amount,)
+        return self.amount,
 
 
 class Order(BaseAbstractModel):
@@ -191,7 +191,7 @@ class Order(BaseAbstractModel):
         return f"{self.price} {self.network.coin.code} ({self.network.name})"  # noqa
 
     def natural_key(self) -> tuple:
-        return (self.address,)
+        return self.address,
 
 
 class Transaction(BaseAbstractModel):
@@ -223,4 +223,4 @@ class Transaction(BaseAbstractModel):
         return str(self.transaction_hash)
 
     def natural_key(self) -> tuple:
-        return (self.transaction_hash,)
+        return self.transaction_hash,
