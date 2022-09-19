@@ -136,7 +136,6 @@ class PublicCoinSerializer(BaseSerializer):
             "name",
             "code",
             "price",
-            "decimals",
             "networks",
         ]
 
@@ -211,6 +210,7 @@ class PublicGenerateOrderSerializer(Serializer):
 
         coin = validated_data["network"].coin
         fiat_amount = validated_data["amount"]
+        # TODO: calculate decimals
         expected_amount = coin.price * fiat_amount
 
         order = Order.objects.create(
