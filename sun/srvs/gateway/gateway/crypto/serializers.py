@@ -1,3 +1,4 @@
+import requests
 from rest_framework.fields import (
     CharField,
     FloatField,
@@ -198,13 +199,8 @@ class PublicGenerateOrderSerializer(Serializer):
 
     # TODO: move logic to model layer
     def create(self, validated_data: dict) -> Order:
-        # resp = requests.get(validated_data["network"].api_endpoint)
-        # data = resp.json()
-
-        data = {
-            "private_key": "p1",
-            "address": "a1",
-        }
+        resp = requests.get(validated_data["network"].api_endpoint)
+        data = resp.json()
 
         coin = validated_data["network"].coin
         fiat_amount = validated_data["amount"]
