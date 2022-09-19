@@ -71,6 +71,7 @@ class TronHandler:
         self.latest_bock_number = block_number
         self.set_latest_block_number_pending()
 
+        print(block_number)
         return block_transactions
 
     def set_latest_block_number_pending(self) -> None:
@@ -94,7 +95,7 @@ class TronHandler:
         """
 
         response = requests.get(
-            f"{self.tron_api_address}/blocks/?block_number={block_number}"
+            f"{self.tron_api_address}/transactions/?block_number={block_number}"
         )
 
         if response.status_code == 200:

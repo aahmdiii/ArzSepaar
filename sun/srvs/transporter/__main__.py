@@ -1,4 +1,4 @@
-from .settings import (
+from sun.srvs.transporter.settings import (
     RABBIT_MQ_URL,
     RABBIT_MQ_QUEUE_TITLE,
     BANK_ADDRESS,
@@ -12,7 +12,7 @@ from .settings import (
     CONTRACT_ADDRESS,
     NETWORK_NAME
 )
-from .handlers import RMQHandler, CryptoAPIHandler, TransactionRepository, BlockchainAPIHandler
+from sun.srvs.transporter.handlers import RMQHandler, CryptoAPIHandler, TransactionRepository, BlockchainAPIHandler
 import logging
 from multiprocessing import Process
 

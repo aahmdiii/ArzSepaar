@@ -1,5 +1,6 @@
 import logging
 import time
+import datetime
 
 from .handlers import RMQHandler, TronHandler, WalletRepository
 from .settings import (
@@ -21,17 +22,36 @@ def main(
         rabbitmq_handler: RMQHandler,
 ) -> None:
     while True:
-        # 1. checking new blocks
-        latest_transactions = tron_handler.get_next_block_transactions()
-        logger.info("Got latest block transactions...")
-
         # 2. get all available wallets
         active_wallets = wallet_handler.get_active_wallets()
         logger.info("Got active wallets...")
+        if len(active_wallets) == 0:
+            continue
+
+        # 1. checking new blocks
+        try:
+            latest_transactions = tron_handler.get_next_block_transactions()
+        except Exception as e:
+            if "404" in str(e):
+                logger.info("waiting for new block")
+                print("waiting for new block")
+                time.sleep(int(SLEEP_INTERVAL_IN_MINUTES))
+                continue
+            raise e
+
+        logger.info("Got latest block transactions...")
 
         # check active transactions
         successful_transactions = [
-            t for t in latest_transactions if t["to_address"] in active_wallets
+            {
+                "txId": t["tx_id"],
+                "to_address": t["to_address"],
+                "value": t["amount"],
+                "coin": t["coin"],
+                "from_address": t["owner_address"],
+                "tx_datetime": t["tx_datetime"],
+            }
+            for t in latest_transactions if t["to_address"] in active_wallets
         ]
 
         # 3. send to rabbit queue if wallet was in list
@@ -45,6 +65,7 @@ def main(
         logger.info("Update latest block status...")
 
         # to prevent spamming
+        print(datetime.datetime.now())
         time.sleep(SLEEP_INTERVAL_IN_MINUTES)
 
 

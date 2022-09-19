@@ -12,7 +12,7 @@ class RMQHandler:
 
         # construct queue
         self.queue = rabbit_mq_queue
-        self.channel.queue_declare(queue=self.queue)
+        self.channel.queue_declare(queue=self.queue, durable=True)
 
     def enqueue_successful_transactions(
         self, transactions: list[dict]

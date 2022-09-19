@@ -1,5 +1,6 @@
 import json
 import logging
+import sys
 import time
 
 from sun.srvs.bitcoin_extractor.handlers import BitcoinHandler, WalletRepository, RMQHandler
@@ -15,6 +16,7 @@ from sun.srvs.bitcoin_extractor.settings import (
 )
 
 logger = logging.getLogger("main")
+logging.basicConfig(stream=sys.stdout, level=logging.INFO)
 
 
 def main(
@@ -30,6 +32,7 @@ def main(
             latest_transactions = bitcoin_handler.get_next_block_transactions()
         except Exception as e:
             if "404" in str(e):
+                logger.info("waiting for new block")
                 print("waiting for new block")
                 time.sleep(int(SLEEP_INTERVAL_IN_MINUTES))
                 continue

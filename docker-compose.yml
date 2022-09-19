@@ -9,7 +9,7 @@ services:
     volumes:
       - /tmp/redis:/data
   rabbit:
-    image: rabbitmq:3.10-alpine
+    image: rabbitmq:3.10-management-alpine
     restart: always
     ports:
       - "5672:5672"
@@ -62,7 +62,7 @@ services:
       - RABBIT_MQ_URL=amqp://rabbit
       - RABBIT_MQ_QUEUE_TITLE=bitcoin
       - WALLETS_REDIS_URI=redis://redis
-      - CONFIGS_REDIS_URI=redis://redis
+      - CONFIGS_REDIS_URI=redis://redis/1
       - CRYPTO_API_URL=http://gateway
       - CONFIGS_VARIABLE_EXPIRE_IN_MINUTES=30
     depends_on:
@@ -86,7 +86,7 @@ services:
       - RABBIT_MQ_URL=amqp://rabbit
       - RABBIT_MQ_QUEUE_TITLE=tron
       - WALLETS_REDIS_URI=redis://redis
-      - CONFIGS_REDIS_URI=redis://redis
+      - CONFIGS_REDIS_URI=redis://redis/2
       - CRYPTO_API_URL=http://gateway
     depends_on:
       - redis
@@ -103,12 +103,33 @@ services:
       - BANK_ADDRESS=bcaaa
       - BANK_PK=asd456
       - BLOCKCHAIN_API_URL=http://bitcoin-api
-      - TRANSACTIONS_REDIS_URI=redis://redis
+      - TRANSACTIONS_REDIS_URI=redis://redis/3
       - CRYPTO_API_URL=http://gateway
       - IS_NATIVE=True
       - FEE_AMOUNT=100
       - BINANCE_WALLET_ADDRESS=${BINANCE_WALLET_ADDRESS?}
       - NETWORK_NAME=Bitcoin
+    depends_on:
+      - redis
+      - rabbit
+      - bitcoin-api
+      - gateway
+  tron-transporter:
+    image: ghcr.io/solarina/transporter
+    restart: always
+    environment:
+      - SLEEP_INTERVAL_IN_MINUTES=1
+      - RABBIT_MQ_URL=amqp://rabbit
+      - RABBIT_MQ_QUEUE_TITLE=tron
+      - BANK_ADDRESS=bcaaa
+      - BANK_PK=asd456
+      - BLOCKCHAIN_API_URL=http://tron-api
+      - TRANSACTIONS_REDIS_URI=redis://redis/4
+      - CRYPTO_API_URL=http://gateway
+      - IS_NATIVE=False
+      - FEE_AMOUNT=100000
+      - BINANCE_WALLET_ADDRESS=${BINANCE_WALLET_ADDRESS?}
+      - NETWORK_NAME=Tron
     depends_on:
       - redis
       - rabbit
