@@ -1,4 +1,3 @@
-import requests
 from rest_framework.fields import (
     CharField,
     FloatField,
@@ -18,7 +17,6 @@ from sun.srvs.gateway.gateway.crypto.models import (
     Coin,
     Network,
     Order,
-    Price,
     Shop,
     Transaction,
 )
@@ -53,15 +51,6 @@ class ShopSerializer(BaseSerializer):
             *BaseSerializer.Meta.fields,
             "name",
             "owner",
-        ]
-
-
-class PriceSerializer(BaseSerializer):
-    class Meta:
-        model = Price
-        fields = [
-            *BaseSerializer.Meta.fields,
-            "amount",
         ]
 
 
@@ -125,14 +114,6 @@ class TransactionSerializer(BaseSerializer):
 
 
 # region Public
-class PublicPriceSerializer(BaseSerializer):
-    class Meta:
-        model = Price
-        fields = [
-            "id",
-            "amount",
-        ]
-
 
 class PublicCoinSerializer(BaseSerializer):
     class Meta:
@@ -156,7 +137,6 @@ class PublicNetworkSerializer(BaseSerializer):
 
 
 class PublicOrderSerializer(BaseSerializer):
-    price: PublicPriceSerializer = PublicPriceSerializer(many=False)
     network: PublicNetworkSerializer = PublicNetworkSerializer(many=False)
     status: SerializerMethodField = SerializerMethodField()
     date: DateTimeField = DateTimeField(source="created_at")
@@ -173,8 +153,9 @@ class PublicOrderSerializer(BaseSerializer):
         model = Order
         fields = [
             "date",
-            "price",
             "network",
+            "fiat_amount",
+            "expected_amount",
             "received_amount",
             "status",
             "address",
@@ -203,8 +184,7 @@ class PublicNetworkPercentageSerializer(Serializer):
 class PublicGenerateOrderSerializer(Serializer):
     id: UUIDField = UUIDField(read_only=True)
     address: CharField = CharField(read_only=True)
-    price: PrimaryKeyRelatedField = PrimaryKeyRelatedField(
-        queryset=Price.objects.all(),
+    amount: IntegerField = IntegerField(
         write_only=True,
     )
     shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(
@@ -216,20 +196,30 @@ class PublicGenerateOrderSerializer(Serializer):
         write_only=True,
     )
 
+    # TODO: move logic to model layer
     def create(self, validated_data: dict) -> Order:
-        resp = requests.get(validated_data["network"].api_endpoint)
-        data = resp.json()
+        # resp = requests.get(validated_data["network"].api_endpoint)
+        # data = resp.json()
+
+        data = {
+            "private_key": "p1",
+            "address": "a1",
+        }
+
+        coin = validated_data["network"].coin
+        fiat_amount = validated_data["amount"]
+        expected_amount = coin.price * fiat_amount
 
         order = Order.objects.create(
-            price=validated_data["price"],
             shop=validated_data["shop"],
             network=validated_data["network"],
+            fiat_amount=fiat_amount,
+            expected_amount=expected_amount,
             method=Order.Method.ONLINE,
             private_key=data["private_key"],
             address=data["address"],
         )
 
         return order
-
 
 # endregion

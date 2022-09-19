@@ -31,23 +31,6 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
         coin=bitcoin,
     )
 
-    price = apps.get_model("crypto", "Price")
-    price.objects.create(
-        amount=10,
-    )
-    price.objects.create(
-        amount=100,
-    )
-    price.objects.create(
-        amount=300,
-    )
-    price.objects.create(
-        amount=500,
-    )
-    price.objects.create(
-        amount=1000,
-    )
-
 
 class Migration(migrations.Migration):
     dependencies = [

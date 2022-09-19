@@ -19,11 +19,6 @@ class NetworkManager(Manager):
         return self.get(name=name)
 
 
-class PriceManager(Manager):
-    def get_by_natural_key(self, amount: str) -> Model:
-        return self.get(amount=amount)
-
-
 class OrderManager(Manager):
     def get_by_natural_key(self, address: str) -> Model:
         return self.get(address=address)

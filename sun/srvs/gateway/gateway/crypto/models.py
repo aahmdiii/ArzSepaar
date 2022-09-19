@@ -23,7 +23,6 @@ from sun.srvs.gateway.gateway.crypto.managers import (
     CoinManager,
     NetworkManager,
     OrderManager,
-    PriceManager,
     ShopManager,
     TransactionManager,
 )
@@ -112,26 +111,6 @@ class Network(BaseAbstractModel):
         return self.name,
 
 
-class Price(BaseAbstractModel):
-    amount: BigIntegerField = BigIntegerField(unique=True)
-
-    objects = PriceManager()
-
-    class Meta:
-        constraints = [
-            CheckConstraint(
-                check=Q(amount__gte=0),
-                name="positive_price",
-            ),
-        ]
-
-    def __str__(self) -> str:
-        return str(self.amount)
-
-    def natural_key(self) -> tuple:
-        return self.amount,
-
-
 class Order(BaseAbstractModel):
     objects = OrderManager()
 
@@ -140,12 +119,6 @@ class Order(BaseAbstractModel):
         MANUAL: int = 2
         REMISSION: int = 3
 
-    price: ForeignKey = ForeignKey(
-        to=Price,
-        on_delete=RESTRICT,
-        related_name="orders",
-        db_index=True,
-    )
     shop: ForeignKey = ForeignKey(
         to=Shop,
         on_delete=RESTRICT,
@@ -157,6 +130,11 @@ class Order(BaseAbstractModel):
         on_delete=RESTRICT,
         related_name="orders",
         db_index=True,
+    )
+    fiat_amount: BigIntegerField = BigIntegerField()
+    expected_amount: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
     )
     received_amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
@@ -188,7 +166,7 @@ class Order(BaseAbstractModel):
         ]
 
     def __str__(self) -> str:
-        return f"{self.price} {self.network.coin.code} ({self.network.name})"  # noqa
+        return f"{self.fiat_amount} {self.network.coin.code} ({self.network.name})"
 
     def natural_key(self) -> tuple:
         return self.address,

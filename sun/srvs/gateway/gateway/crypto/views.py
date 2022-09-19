@@ -24,7 +24,6 @@ from sun.srvs.gateway.gateway.crypto.models import (
     Coin,
     Network,
     Order,
-    Price,
     Shop,
     Transaction,
 )
@@ -33,13 +32,11 @@ from sun.srvs.gateway.gateway.crypto.serializers import (
     MonthlyAverageSerializer,
     NetworkSerializer,
     OrderSerializer,
-    PriceSerializer,
     PublicCoinSerializer,
     PublicGenerateOrderSerializer,
     PublicNetworkPercentageSerializer,
     PublicNetworkSerializer,
     PublicOrderSerializer,
-    PublicPriceSerializer,
     ShopSerializer,
     TotalRevenueSerializer,
     TransactionSerializer,
@@ -50,11 +47,6 @@ from sun.srvs.gateway.gateway.crypto.serializers import (
 class ShopViewSet(ModelViewSet):
     queryset = Shop.objects.all()
     serializer_class = ShopSerializer
-
-
-class PriceViewSet(ModelViewSet):
-    queryset = Price.objects.all()
-    serializer_class = PriceSerializer
 
 
 class CoinViewSet(ModelViewSet):
@@ -85,12 +77,6 @@ class TransactionViewSet(ModelViewSet):
 
 
 # region public
-class PublicPriceViewSet(ReadOnlyModelViewSet):
-    queryset = Price.objects.all()
-    serializer_class = PublicPriceSerializer
-    filter_backends = [OrderingFilter]
-    ordering_fields = ["created_at", "price"]
-
 
 class PublicCoinViewSet(ReadOnlyModelViewSet):
     queryset = Coin.objects.all()

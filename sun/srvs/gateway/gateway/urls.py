@@ -17,12 +17,10 @@ from rest_framework.routers import BaseRouter
 
 from sun.srvs.gateway.gateway.crypto.views import (
     ShopViewSet,
-    PriceViewSet,
     CoinViewSet,
     OrderViewSet,
     NetworkViewSet,
     TransactionViewSet,
-    PublicPriceViewSet,
     PublicCoinViewSet,
     PublicNetworkViewSet,
     PublicOrderViewSet,
@@ -42,13 +40,11 @@ else:
     self_router = routers.SimpleRouter()
 
 _api_router.register(r"shops", ShopViewSet, basename="_shops")
-_api_router.register(r"prices", PriceViewSet, basename="_prices")
 _api_router.register(r"coins", CoinViewSet, basename="_coins")
 _api_router.register(r"orders", OrderViewSet, basename="_orders")
 _api_router.register(r"networks", NetworkViewSet, basename="_networks")
 _api_router.register(r"transactions", TransactionViewSet, basename="_transactions")
 
-api_router.register(r"prices", PublicPriceViewSet)
 api_router.register(r"coins", PublicCoinViewSet)
 api_router.register(r"networks", PublicNetworkViewSet)
 api_router.register(r"orders", PublicOrderViewSet)
@@ -59,7 +55,6 @@ urlpatterns: List[URLPattern | URLResolver]
 urlpatterns = [
     path("", include("django.contrib.auth.urls")),
     path("", include("sun.srvs.gateway.gateway.frontend.urls")),
-    path("payment/", include("sun.srvs.gateway.gateway.payment.urls")),
     path("_api/", include(_api_router.urls)),
     path("api/", include(api_router.urls)),
     path("self/", include(self_router.urls)),

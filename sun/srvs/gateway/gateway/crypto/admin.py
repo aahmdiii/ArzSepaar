@@ -4,7 +4,6 @@ from sun.srvs.gateway.gateway.crypto.models import (
     Coin,
     Network,
     Order,
-    Price,
     Shop,
     Transaction,
 )
@@ -12,11 +11,6 @@ from sun.srvs.gateway.gateway.crypto.models import (
 
 @admin.register(Shop)
 class ShopAdmin(admin.ModelAdmin):
-    pass
-
-
-@admin.register(Price)
-class PriceAdmin(admin.ModelAdmin):
     pass
 
 

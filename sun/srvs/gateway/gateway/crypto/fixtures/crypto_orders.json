@@ -6,9 +6,8 @@
       "address": "tb1qsg23wepyf5zyetx3032w67cptk4fdn3ncw58q6",
       "created_at": "2022-08-29T16:18:20.761Z",
       "modified_at": "2022-08-29T16:18:20.761Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount":"100",
       "shop": [
         "Amazon"
       ],
@@ -29,9 +28,8 @@
       "address": "TDpQDz25ePBE9QxNP7wMwSNJj754m6SiPL",
       "created_at": "2022-08-29T16:17:58.287Z",
       "modified_at": "2022-08-29T16:17:58.287Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "Amazon"
       ],
@@ -52,9 +50,8 @@
       "address": "TPZisqej8Q2EhsoLgZj8GHppmx9bUijvYy",
       "created_at": "2022-08-29T16:14:50.187Z",
       "modified_at": "2022-08-29T16:14:50.187Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "Mercari"
       ],
@@ -75,9 +72,8 @@
       "address": "TG6WjAvxhzeFjhdyoYV8iaW5oxGpEyRxPm",
       "created_at": "2022-08-29T16:17:54.202Z",
       "modified_at": "2022-08-29T16:17:54.202Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "Amazon"
       ],
@@ -98,9 +94,8 @@
       "address": "TYdbpUpiz7vReGSHEwHd8M2VSnd7F947rJ",
       "created_at": "2022-08-29T15:53:02.776Z",
       "modified_at": "2022-08-29T15:53:02.776Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "Amazon"
       ],
@@ -121,9 +116,8 @@
       "address": "TTchJ4zv9YCvFFBQyu7GgvdJYhVgfrF3qX",
       "created_at": "2022-08-29T16:14:21.117Z",
       "modified_at": "2022-08-29T16:14:21.117Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "eBay"
       ],
@@ -144,9 +138,8 @@
       "address": "TPJd3BeG7BciMcngHbusj5pTSpwY6jRuoa",
       "created_at": "2022-08-29T16:17:42.116Z",
       "modified_at": "2022-08-29T16:17:42.116Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "Amazon"
       ],
@@ -167,9 +160,8 @@
       "address": "tb1qgx6q6x3jfnf4vadp6cf3vsghstffwp796udxpu",
       "created_at": "2022-08-29T16:18:07.139Z",
       "modified_at": "2022-08-29T16:18:07.139Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "Amazon"
       ],
@@ -190,9 +182,8 @@
       "address": "tb1qk2755cskfvqgpyhr5eknmqau9tdcymggqt0zhn",
       "created_at": "2022-08-29T16:14:01.873Z",
       "modified_at": "2022-08-29T16:14:01.873Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "Shopify"
       ],
@@ -212,9 +203,8 @@
       "private_key": "e9e89d9dc75e5c4a00be0744c6ae16b87c6d3ee142a4b613b10851bc6b0fabc3",
       "created_at": "2022-08-29T16:15:46.259Z",
       "modified_at": "2022-08-29T16:15:46.259Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "Kroger"
       ],
@@ -235,9 +225,8 @@
       "address": "TVyqAzYUHGcfyorKcjL1pHF5rWyszrppge",
       "created_at": "2022-08-29T16:16:12.858Z",
       "modified_at": "2022-08-29T16:16:12.858Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "Meijer"
       ],
@@ -258,9 +247,8 @@
       "address": "TJNHN2wb7tcD3DjjxjCGdkGuTiCBbJ2mWf",
       "created_at": "2022-08-29T16:16:05.012Z",
       "modified_at": "2022-08-29T16:16:05.012Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "Meijer"
       ],
@@ -281,9 +269,8 @@
       "address": "TE68BvUbRjpCG2itFY3NBc8vrJVnvHFJUZ",
       "created_at": "2022-08-29T16:17:29.649Z",
       "modified_at": "2022-08-29T16:17:29.649Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "Amazon"
       ],
@@ -304,9 +291,8 @@
       "address": "TYHBiwKcoQrMTW44rZX3VmxshAPxtK9xqH",
       "created_at": "2022-08-29T15:53:36.095Z",
       "modified_at": "2022-08-29T15:53:36.095Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "Google"
       ],
@@ -327,9 +313,8 @@
       "address": "TWMtMwGNKHutw8t9wTb1gPJNqXbQqkv58y",
       "created_at": "2022-08-29T16:15:40.856Z",
       "modified_at": "2022-08-29T16:15:40.856Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "Kroger"
       ],
@@ -350,9 +335,8 @@
       "address": "tb1qhfezs97ealedfr5wrs3gv7eynh6kpy8pu3dl7x",
       "created_at": "2022-08-29T16:17:02.005Z",
       "modified_at": "2022-08-29T16:17:02.005Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "Meijer"
       ],
@@ -373,9 +357,8 @@
       "address": "tb1q3gv8ahmagyvhzqeyr9alf3lew8amp63hqu5v0y",
       "created_at": "2022-08-29T16:18:12.339Z",
       "modified_at": "2022-08-29T16:18:12.339Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "Amazon"
       ],
@@ -396,9 +379,8 @@
       "address": "TGAjgkQZtRKMPBFwLM64YMi2UvsmJFGhcL",
       "created_at": "2022-08-29T16:16:33.544Z",
       "modified_at": "2022-08-29T16:16:33.544Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "Amazon"
       ],
@@ -419,9 +401,8 @@
       "address": "tb1q83lqsutm9r6aw6tkymv39fh5vg6cm7xr74l05t",
       "created_at": "2022-08-29T16:18:02.865Z",
       "modified_at": "2022-08-29T16:18:02.865Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "Amazon"
       ],
@@ -442,9 +423,8 @@
       "address": "TGfbnpLvpu9QFcNmZdRP1ia4HpG7hLQ56e",
       "created_at": "2022-08-29T16:16:51.493Z",
       "modified_at": "2022-08-29T16:16:51.493Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "Amazon"
       ],
@@ -465,9 +445,8 @@
       "address": "tb1qwaqrr9q9s65h7m43wzqktdqpptnj3czj3e9kje",
       "created_at": "2022-08-29T16:15:53.988Z",
       "modified_at": "2022-08-29T16:15:53.988Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "Kroger"
       ],
@@ -488,9 +467,8 @@
       "address": "tb1qg38njy79jp2gh6krdpycq4sth0grt0rjlujxqt",
       "created_at": "2022-08-29T16:15:28.137Z",
       "modified_at": "2022-08-29T16:15:28.137Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "Walmart"
       ],
@@ -511,9 +489,8 @@
       "address": "TDQyqAgPBMgPF3bqNu8M1ppxcL4wQwkb9b",
       "created_at": "2022-08-29T16:15:18.616Z",
       "modified_at": "2022-08-29T16:15:18.616Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "Walmart"
       ],
@@ -534,9 +511,8 @@
       "address": "tb1qlhv4zen69cvcrw2f6pzdz8dzc2hf5d64pferfy",
       "created_at": "2022-08-29T16:15:32.991Z",
       "modified_at": "2022-08-29T16:15:32.991Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "Walmart"
       ],
@@ -557,9 +533,8 @@
       "address": "address_1",
       "created_at": "2022-01-12T02:00:00.000Z",
       "modified_at": "2022-01-12T02:00:00.000Z",
-      "price": [
-        "10"
-      ],
+      "fiat_amount": "10",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -582,9 +557,8 @@
       "address": "address_2",
       "created_at": "2022-01-07T07:00:00.000Z",
       "modified_at": "2022-01-07T07:00:00.000Z",
-      "price": [
-        "10"
-      ],
+      "fiat_amount": "10",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -607,9 +581,8 @@
       "address": "address_3",
       "created_at": "2022-01-08T01:00:00.000Z",
       "modified_at": "2022-01-08T01:00:00.000Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -632,9 +605,8 @@
       "address": "address_4",
       "created_at": "2022-01-06T19:00:00.000Z",
       "modified_at": "2022-01-06T19:00:00.000Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -657,9 +629,8 @@
       "address": "address_5",
       "created_at": "2022-01-20T19:00:00.000Z",
       "modified_at": "2022-01-20T19:00:00.000Z",
-      "price": [
-        "300"
-      ],
+      "fiat_amount": "300",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -680,9 +651,8 @@
       "address": "address_6",
       "created_at": "2022-01-14T19:00:00.000Z",
       "modified_at": "2022-01-14T19:00:00.000Z",
-      "price": [
-        "300"
-      ],
+      "fiat_amount": "300",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -705,9 +675,8 @@
       "address": "address_7",
       "created_at": "2022-01-04T03:00:00.000Z",
       "modified_at": "2022-01-04T03:00:00.000Z",
-      "price": [
-        "10"
-      ],
+      "fiat_amount": "10",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -730,9 +699,8 @@
       "address": "address_8",
       "created_at": "2022-01-15T10:00:00.000Z",
       "modified_at": "2022-01-15T10:00:00.000Z",
-      "price": [
-        "10"
-      ],
+      "fiat_amount": "10",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -755,9 +723,8 @@
       "address": "address_9",
       "created_at": "2022-01-13T04:00:00.000Z",
       "modified_at": "2022-01-13T04:00:00.000Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -778,9 +745,8 @@
       "address": "address_10",
       "created_at": "2022-01-14T12:00:00.000Z",
       "modified_at": "2022-01-14T12:00:00.000Z",
-      "price": [
-        "300"
-      ],
+      "fiat_amount": "300",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -803,9 +769,8 @@
       "address": "address_11",
       "created_at": "2022-01-10T02:00:00.000Z",
       "modified_at": "2022-01-10T02:00:00.000Z",
-      "price": [
-        "300"
-      ],
+      "fiat_amount": "300",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -828,9 +793,8 @@
       "address": "address_12",
       "created_at": "2022-01-11T12:00:00.000Z",
       "modified_at": "2022-01-11T12:00:00.000Z",
-      "price": [
-        "500"
-      ],
+      "fiat_amount": "500",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -851,9 +815,8 @@
       "address": "address_13",
       "created_at": "2022-01-02T12:00:00.000Z",
       "modified_at": "2022-01-02T12:00:00.000Z",
-      "price": [
-        "10"
-      ],
+      "fiat_amount": "10",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -876,9 +839,8 @@
       "address": "address_14",
       "created_at": "2022-01-11T14:00:00.000Z",
       "modified_at": "2022-01-11T14:00:00.000Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -901,9 +863,8 @@
       "address": "address_15",
       "created_at": "2022-01-09T20:00:00.000Z",
       "modified_at": "2022-01-09T20:00:00.000Z",
-      "price": [
-        "300"
-      ],
+      "fiat_amount": "300",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -926,9 +887,8 @@
       "address": "address_16",
       "created_at": "2022-01-07T13:00:00.000Z",
       "modified_at": "2022-01-07T13:00:00.000Z",
-      "price": [
-        "500"
-      ],
+      "fiat_amount": "500",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -951,9 +911,8 @@
       "address": "address_17",
       "created_at": "2022-01-04T12:00:00.000Z",
       "modified_at": "2022-01-04T12:00:00.000Z",
-      "price": [
-        "300"
-      ],
+      "fiat_amount": "300",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -976,9 +935,8 @@
       "address": "address_18",
       "created_at": "2022-01-05T07:00:00.000Z",
       "modified_at": "2022-01-05T07:00:00.000Z",
-      "price": [
-        "500"
-      ],
+      "fiat_amount": "500",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1001,9 +959,8 @@
       "address": "address_19",
       "created_at": "2022-01-14T16:00:00.000Z",
       "modified_at": "2022-01-14T16:00:00.000Z",
-      "price": [
-        "300"
-      ],
+      "fiat_amount": "300",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1026,9 +983,8 @@
       "address": "address_20",
       "created_at": "2022-01-13T13:00:00.000Z",
       "modified_at": "2022-01-13T13:00:00.000Z",
-      "price": [
-        "10"
-      ],
+      "fiat_amount": "10",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1049,9 +1005,8 @@
       "address": "address_21",
       "created_at": "2022-01-13T07:00:00.000Z",
       "modified_at": "2022-01-13T07:00:00.000Z",
-      "price": [
-        "500"
-      ],
+      "fiat_amount": "500",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1074,9 +1029,8 @@
       "address": "address_22",
       "created_at": "2022-01-18T09:00:00.000Z",
       "modified_at": "2022-01-18T09:00:00.000Z",
-      "price": [
-        "300"
-      ],
+      "fiat_amount": "300",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1097,9 +1051,8 @@
       "address": "address_23",
       "created_at": "2022-01-07T09:00:00.000Z",
       "modified_at": "2022-01-07T09:00:00.000Z",
-      "price": [
-        "10"
-      ],
+      "fiat_amount": "10",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1120,9 +1073,8 @@
       "address": "address_24",
       "created_at": "2022-01-03T08:00:00.000Z",
       "modified_at": "2022-01-03T08:00:00.000Z",
-      "price": [
-        "300"
-      ],
+      "fiat_amount": "300",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1143,9 +1095,8 @@
       "address": "address_25",
       "created_at": "2022-01-20T17:00:00.000Z",
       "modified_at": "2022-01-20T17:00:00.000Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1168,9 +1119,8 @@
       "address": "address_26",
       "created_at": "2022-01-11T16:00:00.000Z",
       "modified_at": "2022-01-11T16:00:00.000Z",
-      "price": [
-        "300"
-      ],
+      "fiat_amount": "300",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1191,9 +1141,8 @@
       "address": "address_27",
       "created_at": "2022-01-03T10:00:00.000Z",
       "modified_at": "2022-01-03T10:00:00.000Z",
-      "price": [
-        "10"
-      ],
+      "fiat_amount": "10",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1216,9 +1165,8 @@
       "address": "address_28",
       "created_at": "2022-01-19T17:00:00.000Z",
       "modified_at": "2022-01-19T17:00:00.000Z",
-      "price": [
-        "10"
-      ],
+      "fiat_amount": "10",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1239,9 +1187,8 @@
       "address": "address_29",
       "created_at": "2022-01-07T16:00:00.000Z",
       "modified_at": "2022-01-07T16:00:00.000Z",
-      "price": [
-        "10"
-      ],
+      "fiat_amount": "10",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1264,9 +1211,8 @@
       "address": "address_30",
       "created_at": "2022-01-10T18:00:00.000Z",
       "modified_at": "2022-01-10T18:00:00.000Z",
-      "price": [
-        "300"
-      ],
+      "fiat_amount": "300",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1289,9 +1235,8 @@
       "address": "address_31",
       "created_at": "2022-02-04T11:00:00.000Z",
       "modified_at": "2022-02-04T11:00:00.000Z",
-      "price": [
-        "10"
-      ],
+      "fiat_amount": "10",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1314,9 +1259,8 @@
       "address": "address_32",
       "created_at": "2022-02-01T16:00:00.000Z",
       "modified_at": "2022-02-01T16:00:00.000Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1339,9 +1283,8 @@
       "address": "address_33",
       "created_at": "2022-02-08T08:00:00.000Z",
       "modified_at": "2022-02-08T08:00:00.000Z",
-      "price": [
-        "10"
-      ],
+      "fiat_amount": "10",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1364,9 +1307,8 @@
       "address": "address_34",
       "created_at": "2022-02-10T08:00:00.000Z",
       "modified_at": "2022-02-10T08:00:00.000Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1389,9 +1331,8 @@
       "address": "address_35",
       "created_at": "2022-02-04T01:00:00.000Z",
       "modified_at": "2022-02-04T01:00:00.000Z",
-      "price": [
-        "10"
-      ],
+      "fiat_amount": "10",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1414,9 +1355,8 @@
       "address": "address_36",
       "created_at": "2022-02-14T09:00:00.000Z",
       "modified_at": "2022-02-14T09:00:00.000Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1439,9 +1379,8 @@
       "address": "address_37",
       "created_at": "2022-02-19T14:00:00.000Z",
       "modified_at": "2022-02-19T14:00:00.000Z",
-      "price": [
-        "500"
-      ],
+      "fiat_amount": "500",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1464,9 +1403,8 @@
       "address": "address_38",
       "created_at": "2022-02-18T08:00:00.000Z",
       "modified_at": "2022-02-18T08:00:00.000Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1489,9 +1427,8 @@
       "address": "address_39",
       "created_at": "2022-02-07T06:00:00.000Z",
       "modified_at": "2022-02-07T06:00:00.000Z",
-      "price": [
-        "500"
-      ],
+      "fiat_amount": "500",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1512,9 +1449,8 @@
       "address": "address_40",
       "created_at": "2022-02-12T04:00:00.000Z",
       "modified_at": "2022-02-12T04:00:00.000Z",
-      "price": [
-        "10"
-      ],
+      "fiat_amount": "10",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1537,9 +1473,8 @@
       "address": "address_41",
       "created_at": "2022-02-19T05:00:00.000Z",
       "modified_at": "2022-02-19T05:00:00.000Z",
-      "price": [
-        "300"
-      ],
+      "fiat_amount": "300",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1562,9 +1497,8 @@
       "address": "address_42",
       "created_at": "2022-02-08T03:00:00.000Z",
       "modified_at": "2022-02-08T03:00:00.000Z",
-      "price": [
-        "500"
-      ],
+      "fiat_amount": "500",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1587,9 +1521,8 @@
       "address": "address_43",
       "created_at": "2022-02-01T12:00:00.000Z",
       "modified_at": "2022-02-01T12:00:00.000Z",
-      "price": [
-        "300"
-      ],
+      "fiat_amount": "300",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1612,9 +1545,8 @@
       "address": "address_44",
       "created_at": "2022-02-15T04:00:00.000Z",
       "modified_at": "2022-02-15T04:00:00.000Z",
-      "price": [
-        "10"
-      ],
+      "fiat_amount": "10",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1635,9 +1567,8 @@
       "address": "address_45",
       "created_at": "2022-02-02T18:00:00.000Z",
       "modified_at": "2022-02-02T18:00:00.000Z",
-      "price": [
-        "10"
-      ],
+      "fiat_amount": "10",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1660,9 +1591,8 @@
       "address": "address_46",
       "created_at": "2022-02-15T15:00:00.000Z",
       "modified_at": "2022-02-15T15:00:00.000Z",
-      "price": [
-        "500"
-      ],
+      "fiat_amount": "500",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1685,9 +1615,8 @@
       "address": "address_47",
       "created_at": "2022-02-17T07:00:00.000Z",
       "modified_at": "2022-02-17T07:00:00.000Z",
-      "price": [
-        "300"
-      ],
+      "fiat_amount": "300",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1710,9 +1639,8 @@
       "address": "address_48",
       "created_at": "2022-02-10T11:00:00.000Z",
       "modified_at": "2022-02-10T11:00:00.000Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1735,9 +1663,8 @@
       "address": "address_49",
       "created_at": "2022-02-16T09:00:00.000Z",
       "modified_at": "2022-02-16T09:00:00.000Z",
-      "price": [
-        "10"
-      ],
+      "fiat_amount": "10",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1758,9 +1685,8 @@
       "address": "address_50",
       "created_at": "2022-02-12T19:00:00.000Z",
       "modified_at": "2022-02-12T19:00:00.000Z",
-      "price": [
-        "500"
-      ],
+      "fiat_amount": "500",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1783,9 +1709,8 @@
       "address": "address_51",
       "created_at": "2022-02-14T02:00:00.000Z",
       "modified_at": "2022-02-14T02:00:00.000Z",
-      "price": [
-        "500"
-      ],
+      "fiat_amount": "500",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1808,9 +1733,8 @@
       "address": "address_52",
       "created_at": "2022-02-06T12:00:00.000Z",
       "modified_at": "2022-02-06T12:00:00.000Z",
-      "price": [
-        "10"
-      ],
+      "fiat_amount": "10",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1833,9 +1757,8 @@
       "address": "address_53",
       "created_at": "2022-02-03T17:00:00.000Z",
       "modified_at": "2022-02-03T17:00:00.000Z",
-      "price": [
-        "500"
-      ],
+      "fiat_amount": "500",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1858,9 +1781,8 @@
       "address": "address_54",
       "created_at": "2022-02-07T20:00:00.000Z",
       "modified_at": "2022-02-07T20:00:00.000Z",
-      "price": [
-        "500"
-      ],
+      "fiat_amount": "500",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1883,9 +1805,8 @@
       "address": "address_55",
       "created_at": "2022-02-02T13:00:00.000Z",
       "modified_at": "2022-02-02T13:00:00.000Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1908,9 +1829,8 @@
       "address": "address_56",
       "created_at": "2022-02-16T03:00:00.000Z",
       "modified_at": "2022-02-16T03:00:00.000Z",
-      "price": [
-        "300"
-      ],
+      "fiat_amount": "300",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1933,9 +1853,8 @@
       "address": "address_57",
       "created_at": "2022-02-13T10:00:00.000Z",
       "modified_at": "2022-02-13T10:00:00.000Z",
-      "price": [
-        "10"
-      ],
+      "fiat_amount": "10",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1958,9 +1877,8 @@
       "address": "address_58",
       "created_at": "2022-02-15T14:00:00.000Z",
       "modified_at": "2022-02-15T14:00:00.000Z",
-      "price": [
-        "500"
-      ],
+      "fiat_amount": "500",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -1981,9 +1899,8 @@
       "address": "address_59",
       "created_at": "2022-02-19T05:00:00.000Z",
       "modified_at": "2022-02-19T05:00:00.000Z",
-      "price": [
-        "300"
-      ],
+      "fiat_amount": "300",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -2004,9 +1921,8 @@
       "address": "address_60",
       "created_at": "2022-02-08T14:00:00.000Z",
       "modified_at": "2022-02-08T14:00:00.000Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -2027,9 +1943,8 @@
       "address": "address_61",
       "created_at": "2022-03-07T06:00:00.000Z",
       "modified_at": "2022-03-07T06:00:00.000Z",
-      "price": [
-        "300"
-      ],
+      "fiat_amount": "300",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -2050,9 +1965,8 @@
       "address": "address_62",
       "created_at": "2022-03-15T11:00:00.000Z",
       "modified_at": "2022-03-15T11:00:00.000Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -2073,9 +1987,8 @@
       "address": "address_63",
       "created_at": "2022-03-01T03:00:00.000Z",
       "modified_at": "2022-03-01T03:00:00.000Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -2098,9 +2011,8 @@
       "address": "address_64",
       "created_at": "2022-03-18T03:00:00.000Z",
       "modified_at": "2022-03-18T03:00:00.000Z",
-      "price": [
-        "300"
-      ],
+      "fiat_amount": "300",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -2123,9 +2035,8 @@
       "address": "address_65",
       "created_at": "2022-03-09T15:00:00.000Z",
       "modified_at": "2022-03-09T15:00:00.000Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -2148,9 +2059,8 @@
       "address": "address_66",
       "created_at": "2022-03-01T06:00:00.000Z",
       "modified_at": "2022-03-01T06:00:00.000Z",
-      "price": [
-        "300"
-      ],
+      "fiat_amount": "300",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -2173,9 +2083,8 @@
       "address": "address_67",
       "created_at": "2022-03-02T14:00:00.000Z",
       "modified_at": "2022-03-02T14:00:00.000Z",
-      "price": [
-        "300"
-      ],
+      "fiat_amount": "300",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -2198,9 +2107,8 @@
       "address": "address_68",
       "created_at": "2022-03-15T04:00:00.000Z",
       "modified_at": "2022-03-15T04:00:00.000Z",
-      "price": [
-        "300"
-      ],
+      "fiat_amount": "300",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -2223,9 +2131,8 @@
       "address": "address_69",
       "created_at": "2022-03-13T12:00:00.000Z",
       "modified_at": "2022-03-13T12:00:00.000Z",
-      "price": [
-        "300"
-      ],
+      "fiat_amount": "300",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -2248,9 +2155,8 @@
       "address": "address_70",
       "created_at": "2022-03-08T17:00:00.000Z",
       "modified_at": "2022-03-08T17:00:00.000Z",
-      "price": [
-        "500"
-      ],
+      "fiat_amount": "500",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -2271,9 +2177,8 @@
       "address": "address_71",
       "created_at": "2022-03-06T02:00:00.000Z",
       "modified_at": "2022-03-06T02:00:00.000Z",
-      "price": [
-        "300"
-      ],
+      "fiat_amount": "300",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -2294,9 +2199,8 @@
       "address": "address_72",
       "created_at": "2022-03-01T18:00:00.000Z",
       "modified_at": "2022-03-01T18:00:00.000Z",
-      "price": [
-        "500"
-      ],
+      "fiat_amount": "500",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -2317,9 +2221,8 @@
       "address": "address_73",
       "created_at": "2022-03-17T18:00:00.000Z",
       "modified_at": "2022-03-17T18:00:00.000Z",
-      "price": [
-        "300"
-      ],
+      "fiat_amount": "300",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -2342,9 +2245,8 @@
       "address": "address_74",
       "created_at": "2022-03-15T10:00:00.000Z",
       "modified_at": "2022-03-15T10:00:00.000Z",
-      "price": [
-        "500"
-      ],
+      "fiat_amount": "500",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -2367,9 +2269,8 @@
       "address": "address_75",
       "created_at": "2022-03-09T12:00:00.000Z",
       "modified_at": "2022-03-09T12:00:00.000Z",
-      "price": [
-        "10"
-      ],
+      "fiat_amount": "10",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -2392,9 +2293,8 @@
       "address": "address_76",
       "created_at": "2022-03-16T12:00:00.000Z",
       "modified_at": "2022-03-16T12:00:00.000Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -2415,9 +2315,8 @@
       "address": "address_77",
       "created_at": "2022-03-09T10:00:00.000Z",
       "modified_at": "2022-03-09T10:00:00.000Z",
-      "price": [
-        "10"
-      ],
+      "fiat_amount": "10",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -2440,9 +2339,8 @@
       "address": "address_78",
       "created_at": "2022-03-12T06:00:00.000Z",
       "modified_at": "2022-03-12T06:00:00.000Z",
-      "price": [
-        "300"
-      ],
+      "fiat_amount": "300",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -2465,9 +2363,8 @@
       "address": "address_79",
       "created_at": "2022-03-19T04:00:00.000Z",
       "modified_at": "2022-03-19T04:00:00.000Z",
-      "price": [
-        "300"
-      ],
+      "fiat_amount": "300",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -2488,9 +2385,8 @@
       "address": "address_80",
       "created_at": "2022-03-20T19:00:00.000Z",
       "modified_at": "2022-03-20T19:00:00.000Z",
-      "price": [
-        "500"
-      ],
+      "fiat_amount": "500",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -2513,9 +2409,8 @@
       "address": "address_81",
       "created_at": "2022-03-08T16:00:00.000Z",
       "modified_at": "2022-03-08T16:00:00.000Z",
-      "price": [
-        "300"
-      ],
+      "fiat_amount": "300",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -2538,9 +2433,8 @@
       "address": "address_82",
       "created_at": "2022-03-12T14:00:00.000Z",
       "modified_at": "2022-03-12T14:00:00.000Z",
-      "price": [
-        "300"
-      ],
+      "fiat_amount": "300",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -2563,9 +2457,8 @@
       "address": "address_83",
       "created_at": "2022-03-07T01:00:00.000Z",
       "modified_at": "2022-03-07T01:00:00.000Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -2588,9 +2481,8 @@
       "address": "address_84",
       "created_at": "2022-03-08T18:00:00.000Z",
       "modified_at": "2022-03-08T18:00:00.000Z",
-      "price": [
-        "100"
-      ],
+      "fiat_amount": "100",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -2613,9 +2505,8 @@
       "address": "address_85",
       "created_at": "2022-03-07T15:00:00.000Z",
       "modified_at": "2022-03-07T15:00:00.000Z",
-      "price": [
-        "500"
-      ],
+      "fiat_amount": "500",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -2638,9 +2529,8 @@
       "address": "address_86",
       "created_at": "2022-03-13T06:00:00.000Z",
       "modified_at": "2022-03-13T06:00:00.000Z",
-      "price": [
-        "300"
-      ],
+      "fiat_amount": "300",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -2663,9 +2553,8 @@
       "address": "address_87",
       "created_at": "2022-03-12T13:00:00.000Z",
       "modified_at": "2022-03-12T13:00:00.000Z",
-      "price": [
-        "500"
-      ],
+      "fiat_amount": "500",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -2688,9 +2577,8 @@
       "address": "address_88",
       "created_at": "2022-03-04T02:00:00.000Z",
       "modified_at": "2022-03-04T02:00:00.000Z",
-      "price": [
-        "500"
-      ],
+      "fiat_amount": "500",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -2713,9 +2601,8 @@
       "address": "address_89",
       "created_at": "2022-03-20T02:00:00.000Z",
       "modified_at": "2022-03-20T02:00:00.000Z",
-      "price": [
-        "500"
-      ],
+      "fiat_amount": "500",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
@@ -2738,9 +2625,8 @@
       "address": "address_90",
       "created_at": "2022-03-17T12:00:00.000Z",
       "modified_at": "2022-03-17T12:00:00.000Z",
-      "price": [
-        "300"
-      ],
+      "fiat_amount": "300",
+      "expected_amount": "100",
       "shop": [
         "digikala"
       ],
