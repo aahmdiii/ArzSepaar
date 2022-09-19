@@ -193,6 +193,8 @@ class PublicGenerateOrderSerializer(Serializer):
     id: UUIDField = UUIDField(read_only=True)
     address: CharField = CharField(read_only=True)
     amount: IntegerField = IntegerField(
+        min_value=10000000000,  # 1$
+        max_value=10000000000000,  # $1000
         write_only=True,
     )
     shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(
@@ -221,12 +223,11 @@ class PublicGenerateOrderSerializer(Serializer):
 
         coin = validated_data["coin"]
         fiat_amount = validated_data["amount"]
-        # TODO: calculate decimals
-        expected_amount = coin.price * fiat_amount
+        expected_amount = (fiat_amount * 10 ** coin.decimals) // coin.price
 
         order = Order.objects.create(
             shop=validated_data["shop"],
-            network=validated_data["network"],
+            network=network,
             coin=coin,
             fiat_amount=fiat_amount,
             expected_amount=expected_amount,
