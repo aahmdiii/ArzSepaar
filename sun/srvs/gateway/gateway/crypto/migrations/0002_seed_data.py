@@ -10,21 +10,21 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
     usdt = coin.objects.create(
         name="Tether",
         code="USDT",
-        price=1000000,
+        price=10000000000,
         fluctuate=0.0,
         decimals=6,
     )
     trx = coin.objects.create(
         name="Tron",
         code="TRX",
-        price=59880,
-        fluctuate=0.0,
+        price=597400000,
+        fluctuate=0.02,
         decimals=6,
     )
     btc = coin.objects.create(
         name="Bitcoin",
         code="BTC",
-        price=2027600000000,
+        price=190082800000000,
         fluctuate=0.02,
         decimals=8,
     )
