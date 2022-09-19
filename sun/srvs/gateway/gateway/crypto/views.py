@@ -124,12 +124,12 @@ class PublicOrderViewSet(ReadOnlyModelViewSet):
             .prefetch_related("network")
             .filter(verified_at__isnull=False)
         )
-        orders_total_worth = countable_orders.aggregate(Sum("price__amount"))[
-            "price__amount__sum"
+        orders_total_worth = countable_orders.aggregate(Sum("fiat_amount"))[
+            "fiat_amount__sum"
         ]
 
         orders_grouped_by = countable_orders.values("network").annotate(
-            network_total=Sum("price__amount"),
+            network_total=Sum("fiat_amount"),
             network_name=F("network__name"),
             coin_name=F("network__coin__name"),
         )
@@ -159,8 +159,8 @@ class PublicOrderViewSet(ReadOnlyModelViewSet):
         countable_orders = self.get_queryset().filter(
             verified_at__isnull=False
         )
-        orders_total_worth = countable_orders.aggregate(Sum("price__amount"))[
-            "price__amount__sum"
+        orders_total_worth = countable_orders.aggregate(Sum("fiat_amount"))[
+            "fiat_amount__sum"
         ]
 
         orders_total_worth_int: int
@@ -188,7 +188,7 @@ class PublicOrderViewSet(ReadOnlyModelViewSet):
             .filter(verified_at__isnull=False)
             .annotate(formatted_month=TruncMonth("created_at"))
             .values("formatted_month")
-            .annotate(per_month=Sum("price__amount"))
+            .annotate(per_month=Sum("fiat_amount"))
         )
 
         # average all groups total
