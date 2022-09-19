@@ -138,7 +138,7 @@ class PublicNetworkSerializer(BaseSerializer):
 
 
 class PublicOrderSerializer(BaseSerializer):
-    network: PublicNetworkSerializer = PublicNetworkSerializer(many=False)
+    network_name: CharField = CharField(source="network.name")
     status: SerializerMethodField = SerializerMethodField()
     date: DateTimeField = DateTimeField(source="created_at")
 
@@ -153,8 +153,9 @@ class PublicOrderSerializer(BaseSerializer):
     class Meta:
         model = Order
         fields = [
+            "id",
             "date",
-            "network",
+            "network_name",
             "fiat_amount",
             "expected_amount",
             "received_amount",
