@@ -14,6 +14,7 @@ from rest_framework.serializers import (
 )
 from rest_framework.validators import UniqueValidator
 
+from sun.srvs.gateway.gateway.crypto.exceptions import ServiceUnavailable
 from sun.srvs.gateway.gateway.crypto.models import (
     Coin,
     Network,
@@ -209,7 +210,13 @@ class PublicGenerateOrderSerializer(Serializer):
 
     # TODO: move logic to model layer
     def create(self, validated_data: dict) -> Order:
-        resp = requests.get(validated_data["network"].api_endpoint)
+        network = validated_data["network"]
+        try:
+            resp = requests.get(network.api_endpoint)
+        except requests.exceptions.ConnectionError:
+            raise ServiceUnavailable(
+                detail=f"{network.name} API is unavailable"
+            )
         data = resp.json()
 
         coin = validated_data["coin"]
