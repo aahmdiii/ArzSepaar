@@ -6,30 +6,41 @@ from django.db import migrations
 def seed_data(apps, schema_editor):  # type: ignore  # noqa
     coin = apps.get_model("crypto", "Coin")
     network = apps.get_model("crypto", "Network")
-    tether = coin.objects.create(
+
+    usdt = coin.objects.create(
         name="Tether",
         code="USDT",
         price=1000000,
         fluctuate=0.0,
         decimals=6,
     )
-    network.objects.create(
+    trx = coin.objects.create(
         name="Tron",
-        api_endpoint="http://tron-api/wallets/",
-        coin=tether,
+        code="TRX",
+        price=59880,
+        fluctuate=0.0,
+        decimals=6,
     )
-    bitcoin = coin.objects.create(
+    btc = coin.objects.create(
         name="Bitcoin",
         code="BTC",
         price=2027600000000,
         fluctuate=0.02,
         decimals=8,
     )
-    network.objects.create(
+
+    tron = network.objects.create(
+        name="Tron",
+        api_endpoint="http://tron-api/wallets/",
+    )
+    tron.coins.add(usdt)
+    tron.coins.add(trx)
+
+    bitcoin = network.objects.create(
         name="Bitcoin",
         api_endpoint="http://bitcoin-api/wallets/",
-        coin=bitcoin,
     )
+    bitcoin.coins.add(btc)
 
 
 class Migration(migrations.Migration):

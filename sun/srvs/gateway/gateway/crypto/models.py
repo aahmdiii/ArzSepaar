@@ -15,6 +15,7 @@ from django.db.models import (
     TextField,
     UniqueConstraint,
     UUIDField,
+    ManyToManyField,
 )
 from django.db.models.functions import Lower
 
@@ -91,21 +92,18 @@ class Coin(BaseAbstractModel):
         return self.name,
 
 
-# TODO: It would be better to have a many-to-many relation with coins
 class Network(BaseAbstractModel):
     name: TextField = TextField(unique=True)
     api_endpoint: TextField = TextField()  # TODO: We can make it more dynamic
-    coin: ForeignKey = ForeignKey(
+    coins: ManyToManyField = ManyToManyField(
         to=Coin,
-        on_delete=RESTRICT,
         related_name="networks",
-        db_index=True,
     )
 
     objects = NetworkManager()
 
     def __str__(self) -> str:
-        return f"{self.coin.name} ({self.name})"
+        return str(self.name)
 
     def natural_key(self) -> tuple:
         return self.name,
@@ -127,6 +125,12 @@ class Order(BaseAbstractModel):
     )
     network: ForeignKey = ForeignKey(
         to=Network,
+        on_delete=RESTRICT,
+        related_name="orders",
+        db_index=True,
+    )
+    coin: ForeignKey = ForeignKey(
+        to=Coin,
         on_delete=RESTRICT,
         related_name="orders",
         db_index=True,
@@ -166,7 +170,7 @@ class Order(BaseAbstractModel):
         ]
 
     def __str__(self) -> str:
-        return f"{self.fiat_amount} {self.network.coin.code} ({self.network.name})"
+        return f"{self.fiat_amount} {self.coin.name} ({self.network.name})"
 
     def natural_key(self) -> tuple:
         return self.address,

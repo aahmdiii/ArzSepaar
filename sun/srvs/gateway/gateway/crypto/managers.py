@@ -10,8 +10,8 @@ class ShopManager(Manager):
 
 
 class CoinManager(Manager):
-    def get_by_natural_key(self, name: str) -> Model:
-        return self.get(name=name)
+    def get_by_natural_key(self, code: str) -> Model:
+        return self.get(code=code)
 
 
 class NetworkManager(Manager):

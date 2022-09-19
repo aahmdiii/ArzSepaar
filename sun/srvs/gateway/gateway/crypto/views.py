@@ -90,7 +90,7 @@ class PublicNetworkViewSet(ReadOnlyModelViewSet):
     serializer_class = PublicNetworkSerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     ordering_fields = ["created_at"]
-    filterset_fields = ["coin"]
+    filterset_fields = ["coins"]
 
 
 class PublicOrderViewSet(ReadOnlyModelViewSet):
@@ -98,7 +98,7 @@ class PublicOrderViewSet(ReadOnlyModelViewSet):
     serializer_class = PublicOrderSerializer
     filter_backends = [DjangoFilterBackend]
     ordering_fields = ["created_at"]
-    filterset_fields = ["address", "network__coin"]
+    filterset_fields = ["address"]
 
     @action(
         methods=["post"],

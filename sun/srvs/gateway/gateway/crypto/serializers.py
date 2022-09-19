@@ -126,19 +126,20 @@ class PublicCoinSerializer(BaseSerializer):
 
 
 class PublicNetworkSerializer(BaseSerializer):
-    coin = PublicCoinSerializer(many=False)
+    coins = PublicCoinSerializer(many=True)
 
     class Meta:
         model = Network
         fields = [
             "id",
             "name",
-            "coin",
+            "coins",
         ]
 
 
 class PublicOrderSerializer(BaseSerializer):
     network_name: CharField = CharField(source="network.name")
+    coin_name: CharField = CharField(source="coin.name")
     status: SerializerMethodField = SerializerMethodField()
     date: DateTimeField = DateTimeField(source="created_at")
 
@@ -156,6 +157,7 @@ class PublicOrderSerializer(BaseSerializer):
             "id",
             "date",
             "network_name",
+            "coin_name",
             "fiat_amount",
             "expected_amount",
             "received_amount",
