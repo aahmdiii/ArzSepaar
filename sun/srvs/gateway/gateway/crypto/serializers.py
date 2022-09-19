@@ -202,13 +202,17 @@ class PublicGenerateOrderSerializer(Serializer):
         queryset=Network.objects.all(),
         write_only=True,
     )
+    coin: PrimaryKeyRelatedField = PrimaryKeyRelatedField(
+        queryset=Coin.objects.all(),
+        write_only=True,
+    )
 
     # TODO: move logic to model layer
     def create(self, validated_data: dict) -> Order:
         resp = requests.get(validated_data["network"].api_endpoint)
         data = resp.json()
 
-        coin = validated_data["network"].coin
+        coin = validated_data["coin"]
         fiat_amount = validated_data["amount"]
         # TODO: calculate decimals
         expected_amount = coin.price * fiat_amount
@@ -216,6 +220,7 @@ class PublicGenerateOrderSerializer(Serializer):
         order = Order.objects.create(
             shop=validated_data["shop"],
             network=validated_data["network"],
+            coin=coin,
             fiat_amount=fiat_amount,
             expected_amount=expected_amount,
             method=Order.Method.ONLINE,
