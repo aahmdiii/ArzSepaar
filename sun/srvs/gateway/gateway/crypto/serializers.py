@@ -145,9 +145,9 @@ class PublicOrderSerializer(BaseSerializer):
     @staticmethod
     def get_status(order: Order) -> str:
         if order.verified_at is not None:
-            return "Verified"
+            return "Completed"
         elif order.rejected_at is not None:
-            return "Rejected"
+            return "Canceled"
         return "Pending"
 
     class Meta:
