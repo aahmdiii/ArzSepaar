@@ -76,29 +76,9 @@ class Shop(BaseAbstractModel):
         return self.name,
 
 
-class Coin(BaseAbstractModel):
-    name: TextField = TextField(unique=True)
-    code: TextField = TextField(unique=True)
-    price: BigIntegerField = BigIntegerField()
-    fluctuate: FloatField = FloatField()
-    decimals: SmallIntegerField = SmallIntegerField()
-
-    objects = CoinManager()
-
-    def __str__(self) -> str:
-        return f"{self.name} ({self.code})"
-
-    def natural_key(self) -> tuple:
-        return self.name,
-
-
 class Network(BaseAbstractModel):
     name: TextField = TextField(unique=True)
     api_endpoint: TextField = TextField()  # TODO: We can make it more dynamic
-    coins: ManyToManyField = ManyToManyField(
-        to=Coin,
-        related_name="networks",
-    )
 
     objects = NetworkManager()
 
@@ -107,6 +87,26 @@ class Network(BaseAbstractModel):
 
     def natural_key(self) -> tuple:
         return self.name,
+
+
+class Coin(BaseAbstractModel):
+    name: TextField = TextField(unique=True)
+    code: TextField = TextField(unique=True)
+    price: BigIntegerField = BigIntegerField()
+    fluctuate: FloatField = FloatField()
+    decimals: SmallIntegerField = SmallIntegerField()
+    networks: ManyToManyField = ManyToManyField(
+        to=Network,
+        related_name="coins",
+    )
+
+    objects = CoinManager()
+
+    def __str__(self) -> str:
+        return f"{self.name} ({self.code})"
+
+    def natural_key(self) -> tuple:
+        return self.code,
 
 
 class Order(BaseAbstractModel):

@@ -35,7 +35,6 @@ from sun.srvs.gateway.gateway.crypto.serializers import (
     PublicCoinSerializer,
     PublicGenerateOrderSerializer,
     PublicNetworkPercentageSerializer,
-    PublicNetworkSerializer,
     PublicOrderSerializer,
     ShopSerializer,
     TotalRevenueSerializer,
@@ -83,14 +82,6 @@ class PublicCoinViewSet(ReadOnlyModelViewSet):
     serializer_class = PublicCoinSerializer
     filter_backends = [OrderingFilter]
     ordering_fields = ["created_at"]
-
-
-class PublicNetworkViewSet(ReadOnlyModelViewSet):
-    queryset = Network.objects.all()
-    serializer_class = PublicNetworkSerializer
-    filter_backends = [OrderingFilter, DjangoFilterBackend]
-    ordering_fields = ["created_at"]
-    filterset_fields = ["coins"]
 
 
 class PublicOrderViewSet(ReadOnlyModelViewSet):

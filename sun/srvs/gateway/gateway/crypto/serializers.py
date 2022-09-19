@@ -55,6 +55,16 @@ class ShopSerializer(BaseSerializer):
         ]
 
 
+class NetworkSerializer(BaseSerializer):
+    class Meta:
+        model = Network
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "name",
+            "coin",
+        ]
+
+
 class CoinSerializer(BaseSerializer):
     class Meta:
         model = Coin
@@ -65,16 +75,6 @@ class CoinSerializer(BaseSerializer):
             "price",
             "fluctuate",
             "decimals",
-        ]
-
-
-class NetworkSerializer(BaseSerializer):
-    class Meta:
-        model = Network
-        fields = [
-            *BaseSerializer.Meta.fields,
-            "name",
-            "coin",
         ]
 
 
@@ -116,24 +116,28 @@ class TransactionSerializer(BaseSerializer):
 
 # region Public
 
-class PublicCoinSerializer(BaseSerializer):
+
+class PublicNetworkSerializer(BaseSerializer):
     class Meta:
-        model = Coin
+        model = Network
         fields = [
             "id",
             "name",
         ]
 
 
-class PublicNetworkSerializer(BaseSerializer):
-    coins = PublicCoinSerializer(many=True)
+class PublicCoinSerializer(BaseSerializer):
+    networks = PublicNetworkSerializer(many=True)
 
     class Meta:
-        model = Network
+        model = Coin
         fields = [
             "id",
             "name",
-            "coins",
+            "code",
+            "price",
+            "decimals",
+            "networks",
         ]
 
 

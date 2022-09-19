@@ -22,7 +22,6 @@ from sun.srvs.gateway.gateway.crypto.views import (
     NetworkViewSet,
     TransactionViewSet,
     PublicCoinViewSet,
-    PublicNetworkViewSet,
     PublicOrderViewSet,
     SelfPublicOrderViewSet,
 )
@@ -46,7 +45,6 @@ _api_router.register(r"networks", NetworkViewSet, basename="_networks")
 _api_router.register(r"transactions", TransactionViewSet, basename="_transactions")
 
 api_router.register(r"coins", PublicCoinViewSet)
-api_router.register(r"networks", PublicNetworkViewSet)
 api_router.register(r"orders", PublicOrderViewSet)
 
 self_router.register(r"orders", SelfPublicOrderViewSet, basename="self_shops")
