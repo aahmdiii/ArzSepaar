@@ -1,4 +1,5 @@
 from pathlib import Path
+
 import environ
 
 env = environ.Env()
@@ -34,7 +35,6 @@ INSTALLED_APPS = [
     "drf_yasg",
     "sun.srvs.gateway.gateway.crypto",
     "sun.srvs.gateway.gateway.account",
-    "sun.srvs.gateway.gateway.payment",
     "sun.srvs.gateway.gateway.frontend",
 ]
 MIDDLEWARE = [
@@ -68,16 +68,26 @@ TEMPLATES = [
 WSGI_APPLICATION = "sun.srvs.gateway.gateway.wsgi.application"
 
 # Database
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql_psycopg2',
-        'NAME': env('DATABASES_NAME', default="gateway"),
-        'USER': env('DATABASES_USER'),
-        'PASSWORD': env('DATABASES_PASSWORD'),
-        'HOST': env('DATABASES_HOST', default="127.0.0.1"),
-        'PORT': env('DATABASES_PORT', default=5432),
-    },
-}
+DB: str = env("DATABASES_BACKEND", default="postgres")
+match DB:
+    case "sqlite":
+        DATABASES = {
+            "default": {
+                "ENGINE": "django.db.backends.sqlite3",
+                "NAME": BASE_DIR / "db.sqlite3",
+            }
+        }
+    case "postgres":
+        DATABASES = {
+            'default': {
+                'ENGINE': 'django.db.backends.postgresql_psycopg2',
+                'NAME': env('DATABASES_NAME', default="gateway"),
+                'USER': env('DATABASES_USER'),
+                'PASSWORD': env('DATABASES_PASSWORD'),
+                'HOST': env('DATABASES_HOST', default="127.0.0.1"),
+                'PORT': env('DATABASES_PORT', default=5432),
+            },
+        }
 
 # Internationalization
 LANGUAGE_CODE = "en-us"
