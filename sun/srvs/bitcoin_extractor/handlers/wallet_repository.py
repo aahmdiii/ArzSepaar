@@ -10,7 +10,7 @@ class WalletRepository:
         self.crypto_api_url = crypto_api_url
 
     def get_active_wallets(self) -> set | None:
-        url = f'{self.crypto_api_url}/api/_orders/?network__name=Bitcoin'
+        url = f'{self.crypto_api_url}/_api/orders/?network__name=Bitcoin'
         wallet_result = requests.get(url)
 
         wallets = {w["address"] for w in wallet_result.json()["results"]}

@@ -1,9 +1,10 @@
 import logging
 import time
 import datetime
+import sys
 
-from .handlers import RMQHandler, TronHandler, WalletRepository
-from .settings import (
+from sun.srvs.tron_extractor.handlers import RMQHandler, TronHandler, WalletRepository
+from sun.srvs.tron_extractor.settings import (
     CONFIGS_REDIS_URI,
     CONFIGS_VARIABLE_EXPIRE_IN_MINUTES,
     RABBIT_MQ_QUEUE_TITLE,
@@ -14,6 +15,7 @@ from .settings import (
 )
 
 logger = logging.getLogger("main")
+logging.basicConfig(stream=sys.stdout, level=logging.INFO)
 
 
 def main(
@@ -26,9 +28,11 @@ def main(
         active_wallets = wallet_handler.get_active_wallets()
         logger.info("Got active wallets...")
         if len(active_wallets) == 0:
+            time.sleep(int(SLEEP_INTERVAL_IN_MINUTES))
             continue
 
         # 1. checking new blocks
+
         try:
             latest_transactions = tron_handler.get_next_block_transactions()
         except Exception as e:

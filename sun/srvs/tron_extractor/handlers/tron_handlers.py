@@ -14,10 +14,10 @@ class BlockStatus(Enum):
 
 class TronHandler:
     def __init__(
-        self,
-        tron_api_address: str,
-        configs_redis_uri: str,
-        config_var_expire_in_min: int,
+            self,
+            tron_api_address: str,
+            configs_redis_uri: str,
+            config_var_expire_in_min: int,
     ):
         self.tron_api_address = tron_api_address
 
@@ -120,9 +120,9 @@ class TronHandler:
         )
 
     def _set_block_number_status_in_db(
-        self,
-        block_number: int,
-        block_status: BlockStatus = BlockStatus.PENDING,
+            self,
+            block_number: int,
+            block_status: BlockStatus = BlockStatus.PENDING,
     ) -> None:
 
         self.rdm.setex(
