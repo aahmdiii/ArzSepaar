@@ -39,6 +39,7 @@ from sun.srvs.gateway.gateway.crypto.serializers import (
     ShopSerializer,
     TotalRevenueSerializer,
     TransactionSerializer,
+    PublicShopSerializer,
 )
 
 
@@ -76,6 +77,13 @@ class TransactionViewSet(ModelViewSet):
 
 
 # region public
+
+class PublicShopViewSet(ReadOnlyModelViewSet):
+    queryset = Shop.objects.all()
+    serializer_class = PublicShopSerializer
+    filter_backends = [OrderingFilter]
+    ordering_fields = ["created_at"]
+
 
 class PublicCoinViewSet(ReadOnlyModelViewSet):
     queryset = Coin.objects.all()

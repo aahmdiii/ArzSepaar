@@ -127,6 +127,15 @@ class PublicNetworkSerializer(BaseSerializer):
         ]
 
 
+class PublicShopSerializer(BaseSerializer):
+    class Meta:
+        model = Shop
+        fields = [
+            "id",
+            "name",
+        ]
+
+
 class PublicCoinSerializer(BaseSerializer):
     networks = PublicNetworkSerializer(many=True)
 
