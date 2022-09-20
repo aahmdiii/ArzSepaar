@@ -1,12 +1,21 @@
 from datetime import datetime
 from enum import Enum
 
-from tronpy.abi import (trx_abi, to_base58check_address)
+from tronpy.abi import (
+    trx_abi,
+    to_base58check_address
+)
 
 from sun.libs.tron import CONTRACT_ADDRESSES_REVERSED
 from sun.libs.tron import Tron
 from sun.srvs.tron_api.api.exceptions import TransactionInvalidException
 from sun.srvs.tron_api.api.settings import DATE_TIME_FORMAT
+
+CONTRACT_ADDRESSES: dict = {"tether": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"}
+
+CONTRACT_ADDRESSES_REVERSED: dict = {
+    v: k for k, v in CONTRACT_ADDRESSES.items()
+}
 
 
 class TransactionType(str, Enum):
@@ -198,17 +207,40 @@ class TransactionManipulator:
 
         try:
             for contract in transaction['raw_data']['contract']:
-                raw_data = str(contract['parameter']['value']['data'])
-                sub = raw_data[8:]
-                b = bytes.fromhex(sub)
-                data = trx_abi.decode_abi(['address', 'uint256'], b)
 
-                raw_owner_address = str(contract['parameter']['value']['owner_address'])
+                # check for transaction type
+                if (
+                    contract['parameter']['value']["contract_address"]
+                    not in CONTRACT_ADDRESSES_REVERSED
+                ):
+                    print(
+                        "get token transaction details"
+                    )
+                    continue
+
+                raw_data = str(contract['parameter']['value']['data'])
+                # print(raw_data)
+                raw_data = raw_data.replace('41', '00')
+                sub = raw_data[8:]
+                # sub = raw_data
+                b = bytes.fromhex(sub)
+
+                types = ['address', 'uint256']
+                # data = trx_abi.decode_abi(types, str.encode(sub))
+                try:
+                    data = trx_abi.decode_abi(types, b)
+                except Exception as ex:
+                    print("*" * 100)
+                    print(str(ex))
+
+                raw_owner_address = str(
+                    contract['parameter']['value']['owner_address'])
                 owner_address = to_base58check_address(raw_owner_address)
-                raw_contract_address = str(contract['parameter']['value']['contract_address'])
+                raw_contract_address = str(
+                    contract['parameter']['value']['contract_address'])
                 contract_address = to_base58check_address(raw_contract_address)
 
-                print(data)
+                # print(data)
                 address = data[0]
                 value = data[1]
                 transaction_details.append(
