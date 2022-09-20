@@ -49,7 +49,7 @@ api_router.register(r"shops", PublicShopViewSet)
 api_router.register(r"coins", PublicCoinViewSet)
 api_router.register(r"orders", PublicOrderViewSet)
 
-self_router.register(r"orders", SelfPublicOrderViewSet, basename="self_shops")
+self_router.register(r"orders", SelfPublicOrderViewSet, basename="self_orders")
 
 urlpatterns: List[URLPattern | URLResolver]
 urlpatterns = [

@@ -26,7 +26,7 @@ services:
     ports:
       - '5432:5432'
     volumes:
-      - /tmp/postgres2:/var/lib/postgresql/data
+      - /tmp/postgres:/var/lib/postgresql/data
   gateway:
     image: ghcr.io/solarina/gateway
     restart: always
@@ -42,6 +42,7 @@ services:
       - DATABASES_HOST=postgres
       - CSRF_TRUSTED_ORIGIN=https://${DOMAIN}
       - ALLOWED_HOST=${DOMAIN}
+      - DATABASES_BACKEND=postgres
     depends_on:
       - postgres
   bitcoin-api:
