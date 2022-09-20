@@ -1,4 +1,3 @@
-import requests
 from rest_framework.fields import (
     CharField,
     FloatField,
@@ -62,7 +61,6 @@ class NetworkSerializer(BaseSerializer):
         fields = [
             *BaseSerializer.Meta.fields,
             "name",
-            "coin",
         ]
 
 
@@ -84,9 +82,11 @@ class OrderSerializer(BaseSerializer):
         model = Order
         fields = [
             *BaseSerializer.Meta.fields,
-            "price",
             "shop",
+            "coin",
             "network",
+            "fiat_amount",
+            "expected_amount",
             "received_amount",
             "method",
             "verifier",
