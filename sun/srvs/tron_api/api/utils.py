@@ -203,7 +203,7 @@ class TransactionManipulator:
         :return:
         """
         is_valid: bool = False
-        transaction_details: list = []
+        transaction_details2: list = []
 
         try:
             for contract in transaction['raw_data']['contract']:
@@ -243,7 +243,7 @@ class TransactionManipulator:
                 # print(data)
                 address = data[0]
                 value = data[1]
-                transaction_details.append(
+                transaction_details2.append(
                     {
                         'to_address': address,
                         'amount': value,
@@ -263,7 +263,7 @@ class TransactionManipulator:
         # validate transaction details retrieving from tron package
         if not is_valid:
             raise TransactionInvalidException("get token transaction details")
-        return transaction_details
+        return transaction_details2
 
     @staticmethod
     def _get_transaction_type(transaction: dict) -> str:

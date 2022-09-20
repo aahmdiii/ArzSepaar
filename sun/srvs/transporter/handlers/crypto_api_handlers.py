@@ -12,7 +12,7 @@ class CryptoAPIHandler:
         self.network_name = network_name
 
     def add_transaction(self, amount: decimal, sender: str, receiver: str, transaction_hash: str):
-        network_get_url = f'{self.api_url}/api/_networks/?name={self.network_name}'
+        network_get_url = f'{self.api_url}/_api/networks/?name={self.network_name}'
         network_result = requests.get(network_get_url)
 
         body = {
@@ -24,14 +24,14 @@ class CryptoAPIHandler:
             "block_date": "2022-08-29T16:18:20.761000Z",
             "network": network_result.json()["results"][0]["id"],
         }
-        result = requests.post(self.api_url + "/api/_transactions/", body)
+        result = requests.post(self.api_url + "/_api/transactions/", body)
 
         if result.status_code == 201:
             return result.json()
         raise Exception("fail")
 
     def get_wallet(self, address: str) -> dict | None:
-        url = f'{self.api_url}/api/_orders/?address={address}'
+        url = f'{self.api_url}/_api/orders/?address={address}'
         result = requests.get(url)
 
         if result.status_code == 200:

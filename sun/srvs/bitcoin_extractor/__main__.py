@@ -28,7 +28,14 @@ def main(
         # 1. checking new blocks
         # latest_transactions = bitcoin_handler.get_latest_block_transactions()
         # for test purpose use get block
+        active_wallets = wallet_handler.get_active_wallets()
+        if len(active_wallets) == 0:
+            logger.info("No Active Wallet")
+            continue
+        logger.info("Getting transaction block")
         try:
+            # 2. get all available wallets
+
             latest_transactions = bitcoin_handler.get_next_block_transactions()
         except Exception as e:
             if "404" in str(e):
@@ -38,8 +45,7 @@ def main(
                 continue
             raise e
 
-        # 2. get all available wallets
-        active_wallets = wallet_handler.get_active_wallets()
+
 
         # check active transactions
         successful_transactions = [

@@ -78,6 +78,7 @@ services:
       - "3002:80"
     environment:
       - TRON_API_KEY=${TRON_API_KEY?}
+      - NETWORK=mainnet
   tron-extractor:
     image: ghcr.io/solarina/tron-extractor
     restart: always

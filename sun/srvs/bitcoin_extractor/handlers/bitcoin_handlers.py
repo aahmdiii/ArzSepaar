@@ -1,7 +1,13 @@
+import logging
+import sys
+
 import redis
 import requests
 
 import enum
+
+logger = logging.getLogger("main")
+logging.basicConfig(stream=sys.stdout, level=logging.INFO)
 
 
 class BlockStatus(enum.Enum):
@@ -46,6 +52,7 @@ class BitcoinHandler:
 
         # set block number in redis
         print(block_number)
+        logger.info(block_number)
         block_transactions = self._get_block_transactions(block_number)
         self.latest_bock_number = block_number
         self.set_latest_block_number_pending()
