@@ -1,3 +1,4 @@
+import requests
 from rest_framework.fields import (
     CharField,
     FloatField,
