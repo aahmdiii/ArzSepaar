@@ -145,5 +145,4 @@ async def read_wallet_balance(request: Request) -> Response:
 
 async def create_wallet(request: Request) -> Response:
     wallet_details = tron.create_new_wallet()
-    wallet_details["address"] = wallet_details["public_key"]
     return JSONResponse(wallet_details)
