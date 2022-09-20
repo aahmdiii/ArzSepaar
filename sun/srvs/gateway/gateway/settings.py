@@ -114,7 +114,7 @@ REST_FRAMEWORK = {
 # Authentication
 AUTH_USER_MODEL = "account.User"
 LOGIN_URL = "/login/"
-LOGIN_REDIRECT_URL = "/"
+LOGIN_REDIRECT_URL = "/panel/"
 LOGOUT_REDIRECT_URL = "/"
 AUTH_PASSWORD_VALIDATORS = [
     {
