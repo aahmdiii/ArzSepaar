@@ -18,6 +18,7 @@ SECRET_KEY = env(
 )
 ALLOWED_HOSTS = [
     "localhost",
+    "gateway",
     env("ALLOWED_HOST", default="127.0.0.1"),
 ]
 
