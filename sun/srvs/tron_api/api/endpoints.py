@@ -14,13 +14,13 @@ from sun.srvs.tron_api.api.models import (
     BlockReadModel,
     TransactionSendModel,
 )
-from sun.srvs.tron_api.api.settings import TRON_API_KEY
+from sun.srvs.tron_api.api.settings import TRON_API_KEY, NETWORK
 from sun.srvs.tron_api.api.utils import (
     BlockManipulator,
     TransactionManipulator,
 )
 
-tron = Tron(api_key=TRON_API_KEY)
+tron = Tron(api_key=TRON_API_KEY, network=NETWORK)
 trm = TransactionManipulator(tron)
 
 
