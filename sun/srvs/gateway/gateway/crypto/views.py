@@ -95,7 +95,7 @@ class PublicCoinViewSet(ReadOnlyModelViewSet):
 class PublicOrderViewSet(ReadOnlyModelViewSet):
     queryset = Order.objects.all()
     serializer_class = PublicOrderSerializer
-    filter_backends = [DjangoFilterBackend]
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
     ordering_fields = ["created_at"]
     filterset_fields = ["address"]
 
