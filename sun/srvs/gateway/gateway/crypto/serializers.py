@@ -154,6 +154,7 @@ class PublicCoinSerializer(BaseSerializer):
 class PublicOrderSerializer(BaseSerializer):
     network_name: CharField = CharField(source="network.name")
     coin_name: CharField = CharField(source="coin.name")
+    coin_decimals: CharField = CharField(source="coin.decimals")
     status: SerializerMethodField = SerializerMethodField()
     date: DateTimeField = DateTimeField(source="created_at")
 
@@ -172,6 +173,7 @@ class PublicOrderSerializer(BaseSerializer):
             "date",
             "network_name",
             "coin_name",
+            "coin_decimals",
             "fiat_amount",
             "expected_amount",
             "received_amount",
