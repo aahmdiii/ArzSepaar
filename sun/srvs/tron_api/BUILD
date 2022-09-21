@@ -6,6 +6,7 @@ python_sources(
     name="lib",
     dependencies=[
         "sun/libs/tron",
+        "sun/entities",
         ":reqs",
     ],
 )

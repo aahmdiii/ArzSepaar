@@ -2,14 +2,10 @@ from starlette.routing import Route
 
 from sun.srvs.tron_api.api.endpoints import (
     create_transaction,
-    create_wallet,
+    read_wallet,
     read_block,
-    read_latest_block,
-    read_latest_block_number,
+    read_height,
     read_ping,
-    read_transactions,
-    read_transactions_latest,
-    read_wallet_balance,
 )
 
 routes = [
@@ -19,43 +15,23 @@ routes = [
         methods=["GET"],
     ),
     Route(
-        path="/blocks/",
+        path="/block/",
         endpoint=read_block,
         methods=["GET"],
     ),
     Route(
-        path="/blocks/latest/",
-        endpoint=read_latest_block,
+        path="/height/",
+        endpoint=read_height,
         methods=["GET"],
     ),
     Route(
-        path="/blocks/latest/number/",
-        endpoint=read_latest_block_number,
-        methods=["GET"],
-    ),
-    Route(
-        path="/transactions/",
-        endpoint=read_transactions,
-        methods=["GET"],
-    ),
-    Route(
-        path="/transactions/",
+        path="/transaction/",
         endpoint=create_transaction,
         methods=["POST"],
     ),
     Route(
-        path="/transactions/latest/",
-        endpoint=read_transactions_latest,
-        methods=["GET"],
-    ),
-    Route(
-        path="/wallets/",
-        endpoint=read_wallet_balance,
-        methods=["GET"],
-    ),
-    Route(
-        path="/wallets/new/",
-        endpoint=create_wallet,
+        path="/wallet/",
+        endpoint=read_wallet,
         methods=["GET"],
     ),
 ]

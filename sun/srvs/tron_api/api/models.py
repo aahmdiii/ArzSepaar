@@ -1,18 +1,17 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Extra
 
 
-class BlockReadModel(BaseModel):
-    block_number: int | None = None
-    block_id: str | None = None
+class Validator(BaseModel, extra=Extra.forbid):
+    ...
 
 
-class AccountBalanceReadModel(BaseModel):
-    public_key: str
+class BlockReadValidator(Validator):
+    block_number: int = None
 
 
-class TransactionSendModel(BaseModel):
+class TransactionCreateValidator(Validator):
     private_key: str
     from_address: str
     to_address: str
     value: int
-    contract: str | None = None
+    contract: str = None
