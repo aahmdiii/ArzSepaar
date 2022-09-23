@@ -5,7 +5,9 @@ python_requirements(
 python_sources(
     name="lib",
     dependencies=[
-        "sun/libs/bitcoin",
+        "sun/libs/http",
+        "sun/repos/bitcoin",
+        "sun/libs/server",
         ":reqs",
     ],
 )

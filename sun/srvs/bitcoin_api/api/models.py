@@ -1,15 +1,11 @@
-from pydantic import BaseModel
+from sun.libs.server.validators import PydanticValidator
 
 
-class BlockReadModel(BaseModel):
-    block_id: int
+class BlockValidator(PydanticValidator):
+    height: int = None
 
 
-class AccountBalanceReadModel(BaseModel):
-    address: str
-
-
-class TransactionSendModel(BaseModel):
+class TransactionValidator(PydanticValidator):
     private_key: str
     from_address: str
     to_address: str

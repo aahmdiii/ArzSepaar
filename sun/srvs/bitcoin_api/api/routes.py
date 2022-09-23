@@ -1,19 +1,12 @@
 from starlette.routing import Route
 
-from sun.srvs.bitcoin_api.api.endpoints import get_block_transactions, get_account_balance, get_new_wallet, send_transaction, \
-    get_block, get_latest_block_transactions, get_latest_block, ping
+from sun.srvs.bitcoin_api.api.endpoints import get_wallet, post_transaction, \
+    get_block, get_ping, get_height
 
 routes = [
-    Route('/ping/', ping, methods=['GET']),
-    Route('/blocks/latest/', get_latest_block, methods=['GET']),
-    Route(
-        '/transactions/latest/',
-        get_latest_block_transactions,
-        methods=['GET']
-    ),
-    Route('/blocks/', get_block, methods=['GET']),
-    Route('/transactions/', get_block_transactions, methods=['GET']),
-    Route('/wallets/balance/', get_account_balance, methods=['GET']),
-    Route('/wallets/new/', get_new_wallet, methods=['GET']),
-    Route('/transactions/', send_transaction, methods=['POST']),
+    Route(path='/ping/', endpoint=get_ping, methods=['GET']),
+    Route(path='/wallet/', endpoint=get_wallet, methods=['GET']),
+    Route(path="/height/", endpoint=get_height, methods=["GET"]),
+    Route(path='/block/', endpoint=get_block, methods=['GET']),
+    Route(path='/transaction/', endpoint=post_transaction, methods=['POST']),
 ]

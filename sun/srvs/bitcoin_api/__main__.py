@@ -1,9 +1,15 @@
 import uvicorn
 from starlette.applications import Starlette
 
+from sun.srvs.bitcoin_api.api.errors import exception_handlers
 from sun.srvs.bitcoin_api.api.routes import routes
+from sun.srvs.bitcoin_api.settings import DEBUG, PORT
 
-app = Starlette(debug=True, routes=routes)
+app = Starlette(
+    debug=DEBUG,
+    routes=routes,
+    exception_handlers=exception_handlers,
+)
 
 if __name__ == '__main__':
-    uvicorn.run(app, host="0.0.0.0", port=80)
+    uvicorn.run(app, host="0.0.0.0", port=PORT)

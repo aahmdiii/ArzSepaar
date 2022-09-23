@@ -1,15 +1,11 @@
-from pydantic import BaseModel, Extra
+from sun.libs.server.validators import PydanticValidator
 
 
-class Validator(BaseModel, extra=Extra.forbid):
-    ...
+class BlockValidator(PydanticValidator):
+    height: int = None
 
 
-class BlockReadValidator(Validator):
-    block_number: int = None
-
-
-class TransactionCreateValidator(Validator):
+class TransactionValidator(PydanticValidator):
     private_key: str
     from_address: str
     to_address: str

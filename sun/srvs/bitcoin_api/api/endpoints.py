@@ -1,115 +1,50 @@
-from pydantic import ValidationError
-from starlette.exceptions import HTTPException
 from starlette.requests import Request
-from starlette.responses import PlainTextResponse, JSONResponse
+from starlette.responses import PlainTextResponse, JSONResponse, Response
 
-from sun.libs.bitcoin import Bitcoin
+from sun.repos.bitcoin import BitcoinRepo
 from sun.srvs.bitcoin_api.api.models import (
-    BlockReadModel, AccountBalanceReadModel, TransactionSendModel
+    BlockValidator, TransactionValidator
 )
-from sun.srvs.bitcoin_api.api.settings import api_key, network, witness_type
-from sun.srvs.bitcoin_api.api.utils import TransactionManipulator
+from sun.srvs.bitcoin_api.settings import API_KEY, NETWORK, WITNESS_TYPE
 
-bitcoin = Bitcoin(api_key=api_key, witness_type=witness_type, network=network)
-trm = TransactionManipulator(bitcoin)
+bitcoin = BitcoinRepo(
+    api_key=API_KEY,
+    witness_type=WITNESS_TYPE,
+    network=NETWORK,
+)
 
 
-def ping(request: Request):
+async def get_ping(request: Request) -> Response:
     return PlainTextResponse("Pong")
 
 
-def get_latest_block(request: Request):
-    block = bitcoin.get_latest_block()
-    return JSONResponse(block)
+async def get_wallet(request: Request) -> Response:
+    wallet = bitcoin.gen_wallet()
+    return JSONResponse(wallet.__dict__)
 
 
-def get_latest_block_transactions(request: Request):
-    block = bitcoin.get_latest_block()
-
-    transactions = block["txs"]
-    transactions_parsed = trm.parse_transactions(transactions)
-
-    return JSONResponse(transactions_parsed)
+async def get_height(request: Request) -> Response:
+    height = bitcoin.get_height()
+    return JSONResponse({"height": height})
 
 
-def get_block(request: Request):
-    try:
-        inp_model = BlockReadModel(**dict(request.query_params))
-    except ValidationError as e:
-        raise HTTPException(400, e.json())
+# TODO: test not found blocks
+async def get_block(request: Request) -> Response:
+    validated = BlockValidator(**dict(request.query_params))
+    block = bitcoin.get_block(validated.height)
 
-    block = bitcoin.get_block(inp_model.block_id)
-    if "error" in block:
-        raise HTTPException(404, detail="Block Not Found")
-    return JSONResponse(block)
+    return JSONResponse(block.__dict__)
 
 
-def get_block_transactions(request: Request):
-    try:
-        inp_model = BlockReadModel(**dict(request.query_params))
-    except ValidationError as e:
-        raise HTTPException(400, e.json())
-
-    block = bitcoin.get_block(inp_model.block_id)
-    if "error" in block:
-        raise HTTPException(404, detail="Block Not Found")
-
-    transactions = block["txs"]
-    transactions_parsed = trm.parse_transactions(transactions)
-    return JSONResponse(transactions_parsed)
-
-
-def get_account_balance(request: Request):
-    try:
-        inp_model = AccountBalanceReadModel(**dict(request.query_params))
-    except ValidationError as e:
-        raise HTTPException(400, e.json())
-    try:
-        account_balance = bitcoin.get_balance(inp_model.address)
-    except Exception as e:
-        raise HTTPException(
-            404,
-            detail="Address not related to any active accounts!"
-        ) from e
-    result = {
-        "address": inp_model.address,
-        "account_balance": float(account_balance)
-    }
-
-    return JSONResponse(result)
-
-
-def get_new_wallet(request: Request):
-    wallet_details = bitcoin.create_wallet()
-    result = {
-        "private_key": wallet_details["private_key"],
-        "address": wallet_details["address"]
-    }
-    return JSONResponse(result)
-
-
-async def send_transaction(request: Request):
+async def post_transaction(request: Request) -> Response:
     body = await request.json()
-    try:
-        inp_model = TransactionSendModel(**body)
-    except ValidationError as e:
-        raise HTTPException(400, e.json())
+    validated = TransactionValidator(**body)
 
-    try:
-        tx_id = bitcoin.send_transaction(
-            private_key=inp_model.private_key,
-            from_address=inp_model.from_address,
-            to_address=inp_model.to_address,
-            value=inp_model.value
-        )
-    except Exception as e:
-        raise HTTPException(
-            500,
-            detail=str(e)
-        ) from e
+    tx_hash = bitcoin.send_tx(
+        priv_key=validated.private_key,
+        from_=validated.from_address,
+        to=validated.to_address,
+        amount=validated.value,
+    )
 
-    result = {
-        "tx_id": tx_id
-    }
-
-    return JSONResponse(result)
+    return JSONResponse({"tx_hash": tx_hash})

@@ -1,79 +1,53 @@
-import json
-from decimal import Decimal
 from typing import Literal
 
-import requests
 from bitcoinlib.keys import HDKey, Key  # type: ignore
 from bitcoinlib.services.services import Service  # type: ignore
 from bitcoinlib.transactions import Input, Transaction  # type: ignore
 from bitcoinlib.values import Value  # type: ignore
 from bitcoinlib.wallets import (  # type: ignore
-    Wallet,
+    Wallet as BitcoinWallet,
     wallet_delete,
     wallet_delete_if_exists,
 )
 
-BASE_URL = "https://btcbook.nownodes.io"
-BASE_URL_TESTNET = "https://btcbook-testnet.nownodes.io"
-RPC_BASE_URL = "https://btc.nownodes.io"
-RPC_BASE_URL_TESTNET = "https://btc-testnet.nownodes.io"
+from sun.entities import BlockchainRepository, Wallet, Block
+from sun.libs.http import Rest, JsonRpc
+from sun.srvs.bitcoin_api.api.exceptions import NowNodesException
+
+BASE_URL = "https://btcbook.nownodes.io/api/"
+BASE_URL_TESTNET = "https://btcbook-testnet.nownodes.io/api/"
+RPC_BASE_URL = "https://btc.nownodes.io/"
+RPC_BASE_URL_TESTNET = "https://btc-testnet.nownodes.io/"
 
 
-class Bitcoin:
-    api_key: str
+class BitcoinRepo(BlockchainRepository):
     witness_type: Literal["segwit", "p2sh-segwit"] | None
     network: Literal["bitcoin", "testnet"] | None
-    _headers: dict
 
     def __init__(
         self,
         api_key: str,
         witness_type: Literal["segwit", "p2sh-segwit"] = None,
-        network: Literal["bitcoin", "testnet"] = None,
+        network: Literal["bitcoin", "testnet"] = "bitcoin",
     ):
         self.api_key = api_key
         self.witness_type = witness_type
         self.network = network
-        self._headers = {
+
+        headers = {
             "api-key": api_key,
-            "Content-type": "application/json",
         }
+        rest_base = BASE_URL
+        rpc_base = RPC_BASE_URL
+        if network == "testnet":
+            rest_base = BASE_URL_TESTNET
+            rpc_base = RPC_BASE_URL_TESTNET
+        self._rest = Rest(base_url=rest_base, headers=headers)
+        self._rpc = JsonRpc(base_url=rpc_base, headers=headers)
 
-    def _rest(self, res: str) -> dict:
-        url = f"{BASE_URL}/api/{res}"
-        if self.network == "testnet":
-            url = f"{BASE_URL_TESTNET}/api/{res}"
-
-        response = requests.get(url=url, headers=self._headers)
-        return response.json()
-
-    def _jsonrpc(self, method: str, params: list = None) -> dict:
-        url = RPC_BASE_URL
-        if self.network == "testnet":
-            url = RPC_BASE_URL_TESTNET
-
-        if params is None:
-            params = []
-
-        payload = json.dumps(
-            {
-                "jsonrpc": "2.0",
-                "id": "test2",
-                "method": method,
-                "params": params,
-            }
-        )
-        resp = requests.post(url, data=payload, headers=self._headers)
-        result = resp.json()
-
-        return result
-
-    def get_block(self, block_id: int) -> dict:
-        return self._rest(f"v2/block/{block_id}")
-
-    def create_wallet(self) -> dict:
+    def gen_wallet(self) -> Wallet:
         wallet_delete_if_exists("wallet_1")
-        w = Wallet.create(
+        w = BitcoinWallet.create(
             name="wallet_1",
             witness_type=self.witness_type,
             network=self.network,
@@ -81,30 +55,51 @@ class Bitcoin:
         key = w.get_key()
         wallet_delete("wallet_1")
 
-        return {
-            "private_key": key.wif,
-            "public_key": key.key_public,
-            "address": key.address,
-        }
+        wallet = Wallet()
+        wallet.address = key.address
+        wallet.private_key = key.wif
 
-    def send_transaction(
-        self,
-        private_key: str,
-        from_address: str,
-        to_address: str,
-        value: int,
-    ) -> str:
-        utxos = self._rest(f"v2/utxo/{from_address}")
+        return wallet
+
+    def get_height(self) -> int:
+        resp = self._rest_get("")
+        return resp["blockbook"]["bestHeight"]
+
+    def get_block(self, height: int = None) -> Block:
+        if not height:
+            height = self.get_height()
+
+        result = self._rest_get(f"v2/block/{height}")
+
+        _transactions = []
+        for transaction in result["txs"]:
+            tx = self._parse_transaction(transaction)
+            if not tx:
+                continue
+            _transactions.append(tx)
+
+        block = Block()
+        block.height = result["height"]
+        block.time = result["time"]
+        block.transactions = _transactions
+
+        return block
+
+    # TODO: not tested
+    def send_tx(self, *, priv_key, from_, to, amount, token=None) -> str:
+        utxos = self._rest_get(f"v2/utxo/{from_}")
         if len(utxos) == 0:
+            # TODO: raise a custom error
             raise Exception("empty")
 
-        tx = self.create_tx(
-            private_key, from_address, to_address, value, utxos
+        tx = self._create_tx(
+            priv_key, from_, to, amount, utxos
         )
         if not tx:
+            # TODO: raise a custom error
             raise Exception("empty")
 
-        result = self._jsonrpc(
+        result = self._rpc.call(
             method="sendrawtransaction",
             params=[
                 tx.raw_hex(),
@@ -112,11 +107,22 @@ class Bitcoin:
         )
 
         if result["error"]:
+            # TODO: raise a custom error
             raise Exception(result["error"])
 
         return result["result"]
 
-    def create_tx(
+    def _rest_get(self, url: str):
+        resp = self._rest.get(url)
+        if "message" in resp:
+            raise NowNodesException(
+                status_code=503,
+                detail=f"NowNodes: {resp['message']}",
+            )
+
+        return resp
+
+    def _create_tx(
         self,
         private_key: str,
         from_address: str,
@@ -171,18 +177,24 @@ class Bitcoin:
 
         return transaction
 
-    def get_balance(self, address: str) -> Decimal:
-        response = self._rest(f"v2/address/{address}")
-        address_info = response
-        balance = Value(address_info["balance"] + " sat")
-        return balance.value
+    @staticmethod
+    def _parse_transaction(transaction: dict) -> dict | None:
+        hash_ = transaction["txid"]
+        vin = transaction["vin"][0]
+        if not vin["isAddress"]:
+            return
 
-    def get_height(self) -> int:
-        status_response = self._rest("")
-        status = status_response
-        return status["blockbook"]["bestHeight"]
+        from_ = vin["addresses"][0]
+        for vout in transaction["vout"]:
+            if not vout["isAddress"]:
+                return
 
-    def get_latest_block(self) -> dict:
-        best_height = self.get_height()
-        response = self._rest(f"v2/block/{best_height}")
-        return response
+            to = vout["addresses"][0]
+            amount = vout["value"]
+
+            return {
+                "hash": hash_,
+                "from": from_,
+                "to": to,
+                "amount": amount,
+            }

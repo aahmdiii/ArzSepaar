@@ -5,7 +5,8 @@ python_requirements(
 python_sources(
     name="lib",
     dependencies=[
-        "sun/libs/tron",
+        "sun/libs/server",
+        "sun/repos/tron",
         "sun/entities",
         ":reqs",
     ],

@@ -1,4 +1,3 @@
-from datetime import datetime
 from typing import Literal
 
 from bip_utils import (  # type: ignore
@@ -15,7 +14,7 @@ from tronpy.keys import PrivateKey, keccak256, to_base58check_address  # type: i
 from tronpy.providers import HTTPProvider  # type: ignore
 from tronpy.tron import Contract, TransactionBuilder  # type: ignore
 
-from sun.entities import Blockchain, Block, Wallet
+from sun.entities import BlockchainRepository, Block, Wallet
 
 CONTRACT_ADDRESSES: dict = {"tether": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"}
 CONTRACT_ADDRESSES_REVERSED: dict = {
@@ -23,57 +22,13 @@ CONTRACT_ADDRESSES_REVERSED: dict = {
 }
 
 
-class Tron(Blockchain):
+class TronRepo(BlockchainRepository):
     def __init__(
         self,
         api_key: str,
         network: Literal["mainnet", "nile"] = 'mainnet'
     ):
         self.client = TronPy(HTTPProvider(api_key=api_key), network=network)
-
-    def get_height(self) -> int:
-        return self.client.get_latest_block_number()
-
-    def get_block(self, *, num=None):
-        raw_block = self.client.get_block(id_or_num=num)
-        block_timestamp_ms = raw_block["block_header"]["raw_data"]["timestamp"]
-        block_timestamp = block_timestamp_ms / 1000
-        transactions = []
-        for transaction in raw_block["transactions"]:
-            tx = self._parse_transaction(transaction)
-            if not tx:
-                continue
-            transactions.append(tx)
-
-        block = Block()
-        block.number = raw_block["block_header"]["raw_data"]["number"]
-        block.time = datetime.fromtimestamp(block_timestamp)
-        block.transactions = transactions
-
-        return block
-
-    def send_tx(self, *, priv_key, from_, to, amount, token=None):
-        private_key_obj = PrivateKey.fromhex(hex_str=priv_key)
-
-        if token is None:
-            partial_transaction = self._create_trx_transfer(
-                from_address=from_,
-                to_address=to,
-                amount=amount,
-            )
-        else:
-            partial_transaction = self._create_contract_transfer(
-                from_address=from_,
-                to_address=to,
-                amount=amount,
-                contract=token,
-            )
-
-        txn = partial_transaction.build().sign(private_key_obj).broadcast()
-
-        tx_hash = txn["txid"]
-
-        return tx_hash
 
     def gen_wallet(self):
         mnemonic = Bip39MnemonicGenerator().FromWordsNumber(
@@ -103,6 +58,50 @@ class Tron(Blockchain):
         wallet.address = str(bip44_addr_ctx.PublicKey().ToAddress())
 
         return wallet
+
+    def get_height(self) -> int:
+        return self.client.get_latest_block_number()
+
+    def get_block(self, *, height=None):
+        raw_block = self.client.get_block(id_or_num=height)
+        block_timestamp_ms = raw_block["block_header"]["raw_data"]["timestamp"]
+        block_timestamp = block_timestamp_ms / 1000
+        transactions = []
+        for transaction in raw_block["transactions"]:
+            tx = self._parse_transaction(transaction)
+            if not tx:
+                continue
+            transactions.append(tx)
+
+        block = Block()
+        block.height = raw_block["block_header"]["raw_data"]["number"]
+        block.time = block_timestamp
+        block.transactions = transactions
+
+        return block
+
+    def send_tx(self, *, priv_key, from_, to, amount, token=None):
+        private_key_obj = PrivateKey.fromhex(hex_str=priv_key)
+
+        if token is None:
+            partial_transaction = self._create_trx_transfer(
+                from_address=from_,
+                to_address=to,
+                amount=amount,
+            )
+        else:
+            partial_transaction = self._create_contract_transfer(
+                from_address=from_,
+                to_address=to,
+                amount=amount,
+                contract=token,
+            )
+
+        txn = partial_transaction.build().sign(private_key_obj).broadcast()
+
+        tx_hash = txn["txid"]
+
+        return tx_hash
 
     def _create_trx_transfer(
         self, from_address: str, to_address: str, amount: int
@@ -140,9 +139,11 @@ class Tron(Blockchain):
         if contract["type"] not in ("TransferContract", 'TriggerSmartContract'):
             return
 
+        hash_ = transaction["txID"]
         value = contract["parameter"]["value"]
         if "to_address" in value:  # If it's TRX
             return {
+                "hash": hash_,
                 "from": value["owner_address"],
                 "to": value['to_address'],
                 "amount": value['amount'],
@@ -165,6 +166,7 @@ class Tron(Blockchain):
         to, amount = trx_abi.decode_abi(types, args_bytes)
 
         return {
+            "hash": hash_,
             'from': value["owner_address"],
             'to': to,
             'amount': amount,
