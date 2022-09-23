@@ -2,7 +2,10 @@ from typing import Literal
 
 from bitcoinlib.keys import HDKey, Key  # type: ignore
 from bitcoinlib.services.services import Service  # type: ignore
-from bitcoinlib.transactions import Input, Transaction  # type: ignore
+from bitcoinlib.transactions import (  # type: ignore
+    Input,
+    Transaction as BitcoinTransaction,
+)
 from bitcoinlib.values import Value  # type: ignore
 from bitcoinlib.wallets import (  # type: ignore
     Wallet as BitcoinWallet,
@@ -10,7 +13,7 @@ from bitcoinlib.wallets import (  # type: ignore
     wallet_delete_if_exists,
 )
 
-from sun.entities import BlockchainRepository, Wallet, Block
+from sun.entities import BlockchainRepository, Wallet, Block, Transaction
 from sun.libs.http import Rest, JsonRpc
 from sun.srvs.bitcoin_api.api.exceptions import NowNodesException
 
@@ -86,14 +89,14 @@ class BitcoinRepo(BlockchainRepository):
         return block
 
     # TODO: not tested
-    def send_tx(self, *, priv_key, from_, to, amount, token=None) -> str:
-        utxos = self._rest_get(f"v2/utxo/{from_}")
+    def send_tx(self, *, priv_key, sender, receiver, amount, token=None) -> str:
+        utxos = self._rest_get(f"v2/utxo/{sender}")
         if len(utxos) == 0:
             # TODO: raise a custom error
             raise Exception("empty")
 
         tx = self._create_tx(
-            priv_key, from_, to, amount, utxos
+            priv_key, sender, receiver, amount, utxos
         )
         if not tx:
             # TODO: raise a custom error
@@ -125,11 +128,11 @@ class BitcoinRepo(BlockchainRepository):
     def _create_tx(
         self,
         private_key: str,
-        from_address: str,
-        to_address: str,
-        value: int,
+        sender: str,
+        receiver: str,
+        amount: int,
         utxos: dict,
-    ) -> Transaction | None:
+    ) -> BitcoinTransaction | None:
         transaction_inputs = []
         ki = HDKey(private_key, network=self.network)
         balance = 0
@@ -157,7 +160,7 @@ class BitcoinRepo(BlockchainRepository):
         fee = Service(network=self.network).estimatefee(
             len(utxos) + 2, priority="medium"
         )
-        transaction = Transaction(
+        transaction = BitcoinTransaction(
             inputs=transaction_inputs,
             network=self.network,
             witness_type=self.witness_type,
@@ -165,12 +168,12 @@ class BitcoinRepo(BlockchainRepository):
         )
         transaction.fee = fee
 
-        change = balance - value - fee
+        change = balance - amount - fee
         if change > 0:
-            transaction.add_output(change, from_address)
-            transaction.add_output(value, to_address)
+            transaction.add_output(change, sender)
+            transaction.add_output(amount, receiver)
         else:
-            transaction.add_output(value - fee, to_address)
+            transaction.add_output(amount - fee, receiver)
 
         transaction.sign(ki2.private_byte)
         transaction.verify()
@@ -178,23 +181,23 @@ class BitcoinRepo(BlockchainRepository):
         return transaction
 
     @staticmethod
-    def _parse_transaction(transaction: dict) -> dict | None:
+    def _parse_transaction(transaction: dict) -> Transaction | None:
         hash_ = transaction["txid"]
         vin = transaction["vin"][0]
         if not vin["isAddress"]:
             return
 
-        from_ = vin["addresses"][0]
+        sender = vin["addresses"][0]
         for vout in transaction["vout"]:
             if not vout["isAddress"]:
                 return
 
-            to = vout["addresses"][0]
+            receiver = vout["addresses"][0]
             amount = vout["value"]
 
             return {
                 "hash": hash_,
-                "from": from_,
-                "to": to,
+                "sender": sender,
+                "receiver": receiver,
                 "amount": amount,
             }

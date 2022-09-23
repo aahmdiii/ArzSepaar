@@ -14,7 +14,7 @@ from tronpy.keys import PrivateKey, keccak256, to_base58check_address  # type: i
 from tronpy.providers import HTTPProvider  # type: ignore
 from tronpy.tron import Contract, TransactionBuilder  # type: ignore
 
-from sun.entities import BlockchainRepository, Block, Wallet
+from sun.entities import BlockchainRepository, Block, Wallet, Transaction
 
 CONTRACT_ADDRESSES: dict = {"tether": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"}
 CONTRACT_ADDRESSES_REVERSED: dict = {
@@ -80,21 +80,21 @@ class TronRepo(BlockchainRepository):
 
         return block
 
-    def send_tx(self, *, priv_key, from_, to, amount, token=None):
+    def send_tx(self, *, priv_key, sender, receiver, amount, token=None):
         private_key_obj = PrivateKey.fromhex(hex_str=priv_key)
 
         if token is None:
             partial_transaction = self._create_trx_transfer(
-                from_address=from_,
-                to_address=to,
+                sender=sender,
+                receiver=receiver,
                 amount=amount,
             )
         else:
             partial_transaction = self._create_contract_transfer(
-                from_address=from_,
-                to_address=to,
+                sender=sender,
+                receiver=receiver,
                 amount=amount,
-                contract=token,
+                token=token,
             )
 
         txn = partial_transaction.build().sign(private_key_obj).broadcast()
@@ -104,33 +104,40 @@ class TronRepo(BlockchainRepository):
         return tx_hash
 
     def _create_trx_transfer(
-        self, from_address: str, to_address: str, amount: int
+        self,
+        sender: str,
+        receiver: str,
+        amount: int,
     ) -> TransactionBuilder:
         tx = self.client.trx.transfer(
-            from_=from_address,
-            to=to_address,
+            from_=sender,
+            to=receiver,
             amount=amount,
         )
 
         return tx
 
     def _create_contract_transfer(
-        self, from_address: str, to_address: str, amount: int, contract: str
+        self,
+        sender: str,
+        receiver: str,
+        amount: int,
+        token: str,
     ) -> TransactionBuilder:
-        contract_address = CONTRACT_ADDRESSES.get(contract.lower())
+        contract_address = CONTRACT_ADDRESSES.get(token.lower())
         if contract_address is None:
             raise Exception("token is not supported!")
 
         contract_obj: Contract = self.client.get_contract(addr=contract_address)
         tx = contract_obj \
             .functions \
-            .transfer(to_address, amount) \
-            .with_owner(from_address)
+            .transfer(receiver, amount) \
+            .with_owner(sender)
 
         return tx
 
     @staticmethod
-    def _parse_transaction(transaction: dict) -> dict | None:
+    def _parse_transaction(transaction: dict) -> Transaction | None:
         ret = transaction["ret"][0]["contractRet"]
         if ret != "SUCCESS":
             return
@@ -144,8 +151,8 @@ class TronRepo(BlockchainRepository):
         if "to_address" in value:  # If it's TRX
             return {
                 "hash": hash_,
-                "from": value["owner_address"],
-                "to": value['to_address'],
+                "sender": value["owner_address"],
+                "receiver": value['to_address'],
                 "amount": value['amount'],
             }
 
@@ -167,8 +174,8 @@ class TronRepo(BlockchainRepository):
 
         return {
             "hash": hash_,
-            'from': value["owner_address"],
-            'to': to,
+            'sender': value["owner_address"],
+            'receiver': to,
             'amount': amount,
             "token": CONTRACT_ADDRESSES_REVERSED[contract_address],
         }

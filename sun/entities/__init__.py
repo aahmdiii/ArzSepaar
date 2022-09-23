@@ -1,7 +1,20 @@
+from typing import TypedDict, List
+
+from typing_extensions import NotRequired
+
+
+class Transaction(TypedDict):
+    hash: str
+    sender: str
+    receiver: str
+    amount: int
+    token: NotRequired[str]
+
+
 class Block:
     time: int
     height: int
-    transactions: list
+    transactions: List[Transaction]
 
 
 class Wallet:
@@ -19,5 +32,13 @@ class BlockchainRepository:
     def get_block(self, *, height: int = None) -> Block:
         ...
 
-    def send_tx(self, *, priv_key: str, from_: str, to: str, amount: int, token: str = None) -> str:
+    def send_tx(
+        self,
+        *,
+        priv_key: str,
+        sender: str,
+        receiver: str,
+        amount: int,
+        token: str = None,
+    ) -> str:
         ...
