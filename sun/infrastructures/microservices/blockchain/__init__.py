@@ -1,0 +1,27 @@
+from sun.entities import Block
+from sun.infrastructures.networks.http import HTTPError
+from sun.infrastructures.networks.rest import Rest
+
+
+class BlockNotFound(Exception):
+    pass
+
+
+class BlockchainAdapter:
+    def __init__(self, api_url: str):
+        self.rest = Rest(base_url=api_url)
+
+    def get_height(self) -> int:
+        result = self.rest.get(url="/height/")
+        return result["height"]
+
+    def get_block(self, height: int) -> Block:
+        try:
+            result = self.rest.get(url=f"/block/?height={height}")
+        except HTTPError as e:
+            if e.errno == 444:
+                raise BlockNotFound() from e
+            raise e
+        block = Block(dict_=result)
+
+        return block

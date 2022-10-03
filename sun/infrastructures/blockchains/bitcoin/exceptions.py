@@ -1,0 +1,2 @@
+class NowNodesError(Exception):
+    pass

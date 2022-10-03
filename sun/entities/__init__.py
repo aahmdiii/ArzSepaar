@@ -16,13 +16,25 @@ class Block:
     height: int
     transactions: List[Transaction]
 
+    def __init__(self, *, dict_: dict = None):
+        if dict_:
+            self.time = dict_["time"]
+            self.height = dict_["height"]
+            self.transactions = dict_["transactions"]
+
+    def __repr__(self):
+        return f"<Block {self.height}>"
+
 
 class Wallet:
     private_key: str
     address: str
 
+    def __repr__(self):
+        return f"<Wallet {self.address}>"
 
-class BlockchainRepository:
+
+class BlockchainAdapter:
     def gen_wallet(self) -> Wallet:
         ...
 

@@ -1,2 +1,0 @@
-bip-utils==2.5.1
-tronpy==0.2.6
