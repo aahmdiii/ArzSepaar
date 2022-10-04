@@ -1,3 +1,4 @@
+from datetime import datetime, timedelta
 from typing import List, TypedDict
 
 from sun.entities import Wallet
@@ -7,7 +8,8 @@ from sun.infrastructures.networks.rest import Rest
 class OrderFilter(TypedDict, total=False):
     limit: int
     offset: int
-    network__name: str
+    coin__code: str
+    created_at__gt: str
 
 
 class GatewayAdapter:
@@ -20,11 +22,20 @@ class GatewayAdapter:
 
         return resp["results"]
 
-    def get_active_wallets(self) -> List[Wallet] | None:
+    def get_active_wallets(
+        self,
+        *,
+        coin__code: str,
+        ttl: int,
+    ) -> List[Wallet] | None:
+        # TODO: check timezone
+        n_seconds_ago = str(datetime.now() - timedelta(seconds=ttl))
+
         orders = self.get_orders(
             filter_={
                 "limit": 1000,
-                "network__name": "Tron",
+                "coin__code": coin__code,
+                "created_at__gt": n_seconds_ago,
             },
         )
 

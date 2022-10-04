@@ -54,10 +54,12 @@ services:
       - NOW_NODES_API_KEY=${NOW_NODES_API_KEY?}
       - NETWORK=testnet
       - WITNESS_TYPE=segwit
-  bitcoin-extractor:
+  btc-extractor:
     image: ghcr.io/solarina/extractor
     restart: always
     environment:
+      - COIN=BTC
+      - WALLET_TTL=600
       - BLOCKCHAIN_DELAY=1
       - WALLET_DELAY=1
       - BLOCKCHAIN_API_URL=http://tron-api
@@ -74,10 +76,12 @@ services:
     environment:
       - TRON_API_KEY=${TRON_API_KEY?}
       - NETWORK=mainnet
-  tron-extractor:
+  trx-extractor:
     image: ghcr.io/solarina/extractor
     restart: always
     environment:
+      - COIN=TRX
+      - WALLET_TTL=600
       - BLOCKCHAIN_DELAY=1
       - WALLET_DELAY=1
       - BLOCKCHAIN_API_URL=http://tron-api

@@ -5,6 +5,8 @@ from sun.applications.extractor.settings import (
     GATEWAY_URL,
     WALLET_DELAY,
     BLOCKCHAIN_DELAY,
+    COIN,
+    WALLET_TTL,
 )
 from sun.infrastructures.microservices.blockchain import BlockchainAdapter, BlockNotFound
 from sun.infrastructures.microservices.gateway import GatewayAdapter
@@ -21,7 +23,7 @@ blockchain = BlockchainAdapter(BLOCKCHAIN_API_URL)
 def main():
     last_height = None
     while True:
-        wallets = gateway.get_active_wallets()
+        wallets = gateway.get_active_wallets(coin__code=COIN, ttl=WALLET_TTL)
         log.info(f"found {len(wallets)} active wallets")
 
         if not wallets:
