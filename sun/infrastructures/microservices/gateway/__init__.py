@@ -9,6 +9,7 @@ class OrderFilter(TypedDict, total=False):
     limit: int
     offset: int
     coin__code: str
+    network__name: str
     created_at__gt: str
 
 
@@ -25,7 +26,8 @@ class GatewayAdapter:
     def get_active_wallets(
         self,
         *,
-        coin__code: str,
+        network: str,
+        coin: str,
         ttl: int,
     ) -> List[Wallet] | None:
         # TODO: check timezone
@@ -34,7 +36,8 @@ class GatewayAdapter:
         orders = self.get_orders(
             filter_={
                 "limit": 1000,
-                "coin__code": coin__code,
+                "coin__code": coin,
+                "network__name": network,
                 "created_at__gt": n_seconds_ago,
             },
         )

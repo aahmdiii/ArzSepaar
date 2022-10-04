@@ -66,6 +66,7 @@ services:
     image: ghcr.io/solarina/extractor
     restart: always
     environment:
+      - NETWORK=Bitcoin
       - COIN=BTC
       - WALLET_TTL=600
       - INTERVAL=300
@@ -79,6 +80,7 @@ services:
     image: ghcr.io/solarina/extractor
     restart: always
     environment:
+      - NETWORK=Tron
       - COIN=TRX
       - WALLET_TTL=600
       - INTERVAL=1

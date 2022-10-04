@@ -124,6 +124,7 @@ class BSCAdapter(BlockchainAdapter):
                 "sender": transaction["from"],
                 "receiver": transaction['to'],
                 "amount": transaction['value'],
+                "coin": "BNB",
             }
 
         data = transaction["input"]
@@ -150,7 +151,7 @@ class BSCAdapter(BlockchainAdapter):
             'sender': transaction["from"],
             'receiver': to,
             'amount': amount,
-            "token": CONTRACT_ADDRESSES_REVERSED[contract_address],
+            "coin": CONTRACT_ADDRESSES_REVERSED[contract_address],
         }
 
     def _generate_contract_tx_dict(self, account: LocalAccount, to: str, value: int, contract_address: str) -> dict:

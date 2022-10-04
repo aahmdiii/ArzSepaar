@@ -154,6 +154,7 @@ class TronRepo(BlockchainAdapter):
                 "sender": value["owner_address"],
                 "receiver": value['to_address'],
                 "amount": value['amount'],
+                "coin": "TRX",
             }
 
         data = value["data"]
@@ -177,5 +178,5 @@ class TronRepo(BlockchainAdapter):
             'sender': value["owner_address"],
             'receiver': to,
             'amount': amount,
-            "token": CONTRACT_ADDRESSES_REVERSED[contract_address],
+            "coin": CONTRACT_ADDRESSES_REVERSED[contract_address],
         }

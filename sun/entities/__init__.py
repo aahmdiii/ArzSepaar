@@ -1,14 +1,12 @@
 from typing import TypedDict, List
 
-from typing_extensions import NotRequired
-
 
 class Transaction(TypedDict):
     hash: str
     sender: str
     receiver: str
     amount: int
-    token: NotRequired[str]
+    coin: str
 
 
 class Block:

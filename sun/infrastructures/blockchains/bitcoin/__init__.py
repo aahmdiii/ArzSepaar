@@ -198,4 +198,5 @@ class BitcoinRepo(BlockchainAdapter):
                 "sender": sender,
                 "receiver": receiver,
                 "amount": amount,
+                "coin": "BTC",
             }

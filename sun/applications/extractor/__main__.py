@@ -6,6 +6,7 @@ from sun.applications.extractor.settings import (
     INTERVAL,
     COIN,
     WALLET_TTL,
+    NETWORK,
 )
 from sun.infrastructures.microservices.blockchain import BlockchainAdapter, BlockNotFound
 from sun.infrastructures.microservices.gateway import GatewayAdapter
@@ -22,7 +23,11 @@ blockchain = BlockchainAdapter(BLOCKCHAIN_API_URL)
 def main():
     last_height = None
     while True:
-        wallets = gateway.get_active_wallets(coin__code=COIN, ttl=WALLET_TTL)
+        wallets = gateway.get_active_wallets(
+            network=NETWORK,
+            coin=COIN,
+            ttl=WALLET_TTL,
+        )
         log.info(f"found {len(wallets)} active wallets")
 
         if not wallets:
@@ -47,7 +52,12 @@ def main():
             addresses.append(wallet.address)
 
         for transaction in block.transactions:
-            if transaction["receiver"] in addresses:
+            condition = (
+                transaction["coin"] == COIN
+                and
+                transaction["receiver"] in addresses
+            )
+            if condition:
                 log.info(f"found transaction ({transaction['hash']})")
                 send_transaction_to_gateway.delay(transaction)
                 send_transaction_to_transporter.delay(transaction)
