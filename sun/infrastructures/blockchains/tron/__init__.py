@@ -16,7 +16,7 @@ from tronpy.tron import Contract, TransactionBuilder  # type: ignore
 
 from sun.entities import BlockchainAdapter, Block, Wallet, Transaction
 
-CONTRACT_ADDRESSES: dict = {"tether": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"}
+CONTRACT_ADDRESSES: dict = {"USDT": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"}
 CONTRACT_ADDRESSES_REVERSED: dict = {
     v: k for k, v in CONTRACT_ADDRESSES.items()
 }
