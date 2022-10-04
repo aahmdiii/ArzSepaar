@@ -3,8 +3,7 @@ import time
 from sun.applications.extractor.settings import (
     BLOCKCHAIN_API_URL,
     GATEWAY_URL,
-    WALLET_DELAY,
-    BLOCKCHAIN_DELAY,
+    INTERVAL,
     COIN,
     WALLET_TTL,
 )
@@ -27,8 +26,8 @@ def main():
         log.info(f"found {len(wallets)} active wallets")
 
         if not wallets:
-            log.info(f"no wallet found, sleep for {WALLET_DELAY} seconds")
-            time.sleep(WALLET_DELAY)
+            log.info(f"no wallet found, sleep for 1 second")
+            time.sleep(1)
             last_height = 0
             continue
 
@@ -39,8 +38,8 @@ def main():
         try:
             block = blockchain.get_block(last_height)
         except BlockNotFound:
-            log.info(f"block not found, sleep for {BLOCKCHAIN_DELAY} seconds")
-            time.sleep(BLOCKCHAIN_DELAY)
+            log.info(f"block not found, sleep for {INTERVAL} seconds")
+            time.sleep(INTERVAL)
             continue
 
         addresses = []
