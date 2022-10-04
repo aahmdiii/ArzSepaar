@@ -5,7 +5,7 @@ python_sources(
         "sun/interfaces/log",
         "sun/infrastructures/microservices/gateway",
         "sun/infrastructures/microservices/blockchain",
-        "sun/infrastructures/queues/transactions",
+        "sun/infrastructures/tasks",
     ],
 )
 

@@ -10,7 +10,7 @@ from sun.applications.extractor.settings import (
 )
 from sun.infrastructures.microservices.blockchain import BlockchainAdapter, BlockNotFound
 from sun.infrastructures.microservices.gateway import GatewayAdapter
-from sun.infrastructures.queues.transactions import (
+from sun.infrastructures.tasks import (
     send_transaction_to_gateway,
     send_transaction_to_transporter,
 )
