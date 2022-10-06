@@ -1,10 +1,21 @@
 from celery import Celery
 
-from sun.applications.transaction_worker.settings import BROKER_URL, TASK_ROUTES
+from sun.applications.transaction_worker.settings import (
+    BROKER_URL,
+    STORE_QUEUE,
+    TRANSFER_QUEUE,
+)
 from sun.entities import Transaction
 
 app = Celery('transactions', broker=BROKER_URL)
-app.conf.task_routes = TASK_ROUTES
+app.conf.task_routes = {
+    'sun.applications.transaction_worker.__main__.store_transaction': {
+        'queue': STORE_QUEUE,
+    },
+    'sun.applications.transaction_worker.__main__.transfer_transaction': {
+        'queue': TRANSFER_QUEUE,
+    },
+}
 
 
 @app.task
@@ -18,4 +29,10 @@ def transfer_transaction(transaction: Transaction):
 
 
 if __name__ == '__main__':
-    app.worker_main(['worker'])
+    app.worker_main([
+        "--app",
+        "sun.applications.transaction_worker.__main__",
+        'worker',
+        '--queues',
+        f'{STORE_QUEUE},{TRANSFER_QUEUE}',
+    ])
