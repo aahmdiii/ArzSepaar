@@ -13,7 +13,8 @@
       "is_active": true,
       "date_joined": "2022-08-29T15:04:08.144Z",
       "groups": [],
-      "user_permissions": []
+      "user_permissions": [],
+      "phone": "0"
     }
   },
   {
@@ -30,7 +31,8 @@
       "is_active": true,
       "date_joined": "2022-08-29T15:04:21.845Z",
       "groups": [],
-      "user_permissions": []
+      "user_permissions": [],
+      "phone": "0"
     }
   },
   {
@@ -47,7 +49,8 @@
       "is_active": true,
       "date_joined": "2022-08-29T15:04:54.659Z",
       "groups": [],
-      "user_permissions": []
+      "user_permissions": [],
+      "phone": "0"
     }
   },
   {
@@ -64,7 +67,8 @@
       "is_active": true,
       "date_joined": "2022-08-29T14:53:39.307Z",
       "groups": [],
-      "user_permissions": []
+      "user_permissions": [],
+      "phone": "0"
     }
   },
   {
@@ -81,7 +85,8 @@
       "is_active": true,
       "date_joined": "2022-08-29T15:01:34.390Z",
       "groups": [],
-      "user_permissions": []
+      "user_permissions": [],
+      "phone": "0"
     }
   },
   {
@@ -98,7 +103,8 @@
       "is_active": true,
       "date_joined": "2022-08-29T15:03:50.942Z",
       "groups": [],
-      "user_permissions": []
+      "user_permissions": [],
+      "phone": "0"
     }
   },
   {
@@ -115,7 +121,8 @@
       "is_active": true,
       "date_joined": "2022-08-29T15:03:28.119Z",
       "groups": [],
-      "user_permissions": []
+      "user_permissions": [],
+      "phone": "0"
     }
   },
   {
@@ -132,24 +139,8 @@
       "is_active": true,
       "date_joined": "2022-08-29T15:03:09.787Z",
       "groups": [],
-      "user_permissions": []
-    }
-  },
-  {
-    "model": "account.user",
-    "fields": {
-      "password": "pbkdf2_sha256$390000$ajjZrj6TKfbBw4q4YfGaf1$k5uL5uYlgypRALMwh+flzs9ohKy9p8AlNFzi0VB5CL0=",
-      "last_login": null,
-      "is_superuser": false,
-      "username": "john@gmail.com",
-      "first_name": "John",
-      "last_name": "Doe",
-      "email": "john@gmail.com",
-      "is_staff": false,
-      "is_active": true,
-      "date_joined": "2022-08-29T15:03:09.787Z",
-      "groups": [],
-      "user_permissions": []
+      "user_permissions": [],
+      "phone": "0"
     }
   }
 ]

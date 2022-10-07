@@ -15,6 +15,11 @@ from rest_framework import routers
 from rest_framework.request import Request
 from rest_framework.routers import BaseRouter
 
+from sun.applications.gateway.gateway.account.views import (
+    SessionViewSet,
+    SelfSessionViewSet,
+    SelfUserViewSet
+)
 from sun.applications.gateway.gateway.crypto.views import (
     ShopViewSet,
     CoinViewSet,
@@ -25,6 +30,7 @@ from sun.applications.gateway.gateway.crypto.views import (
     PublicOrderViewSet,
     SelfPublicOrderViewSet,
     PublicShopViewSet,
+    SelfShopViewSet,
 )
 
 _api_router: BaseRouter
@@ -43,13 +49,18 @@ _api_router.register(r"shops", ShopViewSet, basename="_shops")
 _api_router.register(r"coins", CoinViewSet, basename="_coins")
 _api_router.register(r"orders", OrderViewSet, basename="_orders")
 _api_router.register(r"networks", NetworkViewSet, basename="_networks")
-_api_router.register(r"transactions", TransactionViewSet, basename="_transactions")
+_api_router.register(r"transactions", TransactionViewSet,
+                     basename="_transactions")
+_api_router.register(r"sessions", SessionViewSet, basename="_sessions")
 
 api_router.register(r"shops", PublicShopViewSet)
 api_router.register(r"coins", PublicCoinViewSet)
 api_router.register(r"orders", PublicOrderViewSet)
 
 self_router.register(r"orders", SelfPublicOrderViewSet, basename="self_orders")
+self_router.register(r"shops", SelfShopViewSet, basename="self_shops")
+self_router.register(r"sessions", SelfSessionViewSet, basename="self_sessions")
+self_router.register(r"profile", SelfUserViewSet, basename="self_profile")
 
 urlpatterns: List[URLPattern | URLResolver]
 urlpatterns = [
@@ -69,9 +80,9 @@ if settings.DEBUG:
 
     class HttpAndHttpsSchemaGenerator(OpenAPISchemaGenerator):
         def get_schema(
-            self,
-            request: Optional[Request] = None,
-            public: bool = False,
+                self,
+                request: Optional[Request] = None,
+                public: bool = False,
         ) -> Swagger:
             schema = super().get_schema(request, public)
             schema.schemes = ["http", "https"]

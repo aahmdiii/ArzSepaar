@@ -1,14 +1,20 @@
+from datetime import timedelta
+
+from django.core.exceptions import ValidationError
 from django.db.models import (
     F,
     FloatField,
     QuerySet,
     Sum,
+    DateTimeField
 )
 from django.db.models.functions import (
     Cast,
     TruncMonth,
 )
+from django.utils import timezone
 from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.filters import OrderingFilter
 from rest_framework.permissions import IsAuthenticated
@@ -40,6 +46,8 @@ from sun.applications.gateway.gateway.crypto.serializers import (
     TotalRevenueSerializer,
     TransactionSerializer,
     PublicShopSerializer,
+    SelfShopSerializer,
+    SelfCreateOrUpdateShopWithPasswordSerializer
 )
 
 
@@ -58,7 +66,44 @@ class OrderViewSet(ModelViewSet):
     queryset = Order.objects.all()
     serializer_class = OrderSerializer
     filter_backends = [DjangoFilterBackend]
-    filterset_fields = ["address", "network", "network__name"]
+    filterset_fields = {
+        "address": ["exact"],
+        "network": ["exact"],
+        "network__name": ["exact"],
+        "coin": ["exact"],
+        "coin__name": ["exact"],
+        "created_at": ["gt"]
+    }
+
+    @action(
+        methods=["get"],
+        detail=False,
+        serializer_class=OrderSerializer,
+        url_path="update_status",
+    )
+    def update_status(self, request: Request) -> Response:
+        now = timezone.now()
+
+        pending_orders_with_date = self.get_queryset().filter(
+            status=Order.Status.PENDING,
+        ).annotate(
+            order_expiration_date=Cast(
+                F("created_at") +
+                timedelta(seconds=1) * F('network__order_expiration'),
+                output_field=DateTimeField()
+            )
+        )
+
+        invalid_orders = pending_orders_with_date.filter(
+            order_expiration_date__lt=now
+        )
+
+        for order in invalid_orders:
+            order.rejected_at = now
+            order.save()
+
+        serializer = OrderSerializer(Order.objects.all(), many=True)
+        return Response(serializer.data)
 
 
 class NetworkViewSet(ModelViewSet):
@@ -97,7 +142,6 @@ class PublicOrderViewSet(ReadOnlyModelViewSet):
     serializer_class = PublicOrderSerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     ordering_fields = ["created_at"]
-    filterset_fields = ["address"]
 
     @action(
         methods=["post"],
@@ -214,9 +258,72 @@ class PublicOrderViewSet(ReadOnlyModelViewSet):
 # region Selves
 class SelfPublicOrderViewSet(PublicOrderViewSet):
     permission_classes = [IsAuthenticated]
+    filterset_fields = {
+        "shop__name": ["exact"],
+        "network": ["exact"],
+        "network__name": ["exact"],
+        "coin": ["exact"],
+        "coin__name": ["exact"],
+        "created_at": ["gt", "lt"],
+        "reference": ["exact"],
+        "status": ["exact"],
+    }
 
     def get_queryset(self) -> QuerySet:
         user = self.request.user
         return self.queryset.filter(shop__owner=user.pk)
+
+
+class SelfShopViewSet(ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated]
+    serializer_class = SelfShopSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    ordering_fields = ["created_at"]
+
+    def get_queryset(self) -> QuerySet:
+        user = self.request.user
+        return Shop.objects.filter(owner=user).all()
+
+    @action(
+        methods=["post"],
+        detail=False,
+        serializer_class=SelfCreateOrUpdateShopWithPasswordSerializer,
+        url_path="create-or-update-with-password",
+    )
+    def create_or_update_with_password(self, request: Request) -> Response:
+        data = request.data.dict()
+        password = data.pop("password")
+        is_valid = self.request.user.check_password(password)
+        if not is_valid:
+            return Response(None, status=status.HTTP_403_FORBIDDEN, )
+
+        data = {**data, "owner": request.user.id}
+
+        # if boolean value is False
+        # it will not be sent to viewset
+        if "is_shop_active" not in data:
+            data["is_shop_active"] = False
+
+        if data["id"]:
+            try:
+                instance = Shop.objects.get(id=data["id"])
+
+                if not data["name"]:
+                    data["name"] = instance.name
+
+                serializer = ShopSerializer(
+                    instance=instance,
+                    data=data
+                )
+            except ValidationError:
+                return Response(None, status=status.HTTP_404_NOT_FOUND)
+        else:
+            serializer = ShopSerializer(
+                data=data
+            )
+
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(serializer.data, status=HTTP_201_CREATED)
 
 # endregion

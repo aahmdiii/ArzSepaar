@@ -9,15 +9,9 @@ from django.shortcuts import (
 )
 from django.views import generic
 
-from sun.applications.gateway.gateway.frontend.forms import UserRegisterForm
 from sun.applications.gateway.gateway.account.models import User
 from sun.applications.gateway.gateway.crypto.models import Shop
-
-from django.http import (
-    HttpResponse,
-    HttpResponseBadRequest,
-    HttpResponseNotFound,
-)
+from sun.applications.gateway.gateway.frontend.forms import UserRegisterForm
 
 
 class SignUpView(generic.View):
@@ -82,30 +76,3 @@ class SignUpView(generic.View):
             shop.save()
 
         return redirect("login")
-
-
-class PaymentView(generic.View):
-    @staticmethod
-    def get(request: HttpRequest) -> HttpResponse:
-        shop = request.GET.get("shop", default=None)
-        price = request.GET.get("price", default=None)
-        if shop is None or price is None:
-            return HttpResponseBadRequest()
-
-        payload_shop = Shop.objects.filter(id=shop).first()
-        if payload_shop is None:
-            return HttpResponseNotFound()
-
-        return render(
-            request,
-            template_name="payment.html"
-        )
-
-
-class InvoiceView(generic.View):
-    @staticmethod
-    def post(request: HttpRequest) -> HttpResponse:
-        return render(
-            request,
-            template_name="invoice.html"
-        )

@@ -86,16 +86,5 @@
         "ali@zion.ae"
       ]
     }
-  },
-  {
-    "model": "crypto.shop",
-    "fields": {
-      "created_at": "2022-08-29T15:03:09.787Z",
-      "modified_at": "2022-08-29T15:03:09.787Z",
-      "name": "digikala",
-      "owner": [
-        "john@gmail.com"
-      ]
-    }
   }
 ]

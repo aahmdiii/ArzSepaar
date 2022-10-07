@@ -9,6 +9,7 @@ from django.db.models import (
     FloatField,
     ForeignKey,
     IntegerChoices,
+    TextChoices,
     Model,
     Q,
     SmallIntegerField,
@@ -16,6 +17,8 @@ from django.db.models import (
     UniqueConstraint,
     UUIDField,
     ManyToManyField,
+    BooleanField,
+    IntegerField
 )
 from django.db.models.functions import Lower
 
@@ -61,12 +64,14 @@ class Shop(BaseAbstractModel):
         related_name="shops",
         db_index=True,
     )
+    is_shop_active: BooleanField = BooleanField(default=True)
 
     objects = ShopManager()
 
     class Meta:
         constraints = [
-            UniqueConstraint(Lower("name"), name="unique_lower_name"),  # type: ignore  # noqa
+            UniqueConstraint(Lower("name"), name="unique_lower_name"),
+            # type: ignore  # noqa
         ]
 
     def __str__(self) -> str:
@@ -79,6 +84,11 @@ class Shop(BaseAbstractModel):
 class Network(BaseAbstractModel):
     name: TextField = TextField(unique=True)
     api_endpoint: TextField = TextField()  # TODO: We can make it more dynamic
+    order_expiration: IntegerField = IntegerField(
+        default=1000,
+        null=False,
+        blank=False
+    )
 
     objects = NetworkManager()
 
@@ -117,6 +127,11 @@ class Order(BaseAbstractModel):
         MANUAL: int = 2
         REMISSION: int = 3
 
+    class Status(TextChoices):
+        PENDING: str = "pending"
+        COMPLETED: str = "completed"
+        CANCELED: str = "canceled"
+
     shop: ForeignKey = ForeignKey(
         to=Shop,
         on_delete=RESTRICT,
@@ -143,7 +158,7 @@ class Order(BaseAbstractModel):
     received_amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
-        null=True,
+        null=False,
         default=0,
     )
     method: SmallIntegerField = SmallIntegerField(
@@ -158,8 +173,14 @@ class Order(BaseAbstractModel):
     )
     verified_at: DateTimeField = DateTimeField(null=True)
     rejected_at: DateTimeField = DateTimeField(null=True)
-    address: TextField = TextField(unique=True)
+    address: TextField = TextField(unique=True, db_index=True)
     private_key: TextField = TextField()
+    status: TextField = TextField(
+        choices=Status.choices,
+        default=Status.PENDING,
+        db_index=True
+    )
+    reference: IntegerField = IntegerField(db_index=True)
 
     class Meta:
         constraints = [
@@ -174,6 +195,22 @@ class Order(BaseAbstractModel):
 
     def natural_key(self) -> tuple:
         return self.address,
+
+    def save(self, *args, **kwargs):
+        object_list = Order.objects.order_by('reference')
+        if len(object_list) == 0:  # if there are no objects
+            self.reference = 1
+        else:
+            self.reference = object_list.last().reference + 1
+
+        # set status field wrt
+        # "verified_at" and "rejected_at" fields
+        if self.verified_at:
+            self.status = self.Status.COMPLETED
+        elif self.rejected_at:
+            self.status = self.Status.CANCELED
+
+        super().save(*args, **kwargs)
 
 
 class Transaction(BaseAbstractModel):

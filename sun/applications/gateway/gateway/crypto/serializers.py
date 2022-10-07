@@ -3,18 +3,21 @@ from rest_framework.fields import (
     CharField,
     FloatField,
     IntegerField,
-    SerializerMethodField,
     UUIDField,
+    HiddenField,
+    DateTimeField,
+    BooleanField,
 )
 from rest_framework.relations import PrimaryKeyRelatedField
 from rest_framework.serializers import (
-    DateTimeField,
     ModelSerializer,
     Serializer,
+    CurrentUserDefault
 )
 from rest_framework.validators import UniqueValidator
 
-from sun.applications.gateway.gateway.crypto.exceptions import ServiceUnavailable
+from sun.applications.gateway.gateway.crypto.exceptions import \
+    ServiceUnavailable
 from sun.applications.gateway.gateway.crypto.models import (
     Coin,
     Network,
@@ -53,6 +56,7 @@ class ShopSerializer(BaseSerializer):
             *BaseSerializer.Meta.fields,
             "name",
             "owner",
+            "is_shop_active"
         ]
 
 
@@ -95,6 +99,8 @@ class OrderSerializer(BaseSerializer):
             "rejected_at",
             "address",
             "private_key",
+            "status",
+            "reference",
         ]
 
 
@@ -134,6 +140,7 @@ class PublicShopSerializer(BaseSerializer):
         fields = [
             "id",
             "name",
+            "is_shop_active"
         ]
 
 
@@ -155,16 +162,9 @@ class PublicOrderSerializer(BaseSerializer):
     network_name: CharField = CharField(source="network.name")
     coin_name: CharField = CharField(source="coin.name")
     coin_decimals: CharField = CharField(source="coin.decimals")
-    status: SerializerMethodField = SerializerMethodField()
+    status: CharField = CharField(read_only=True)
     date: DateTimeField = DateTimeField(source="created_at")
-
-    @staticmethod
-    def get_status(order: Order) -> str:
-        if order.verified_at is not None:
-            return "Completed"
-        elif order.rejected_at is not None:
-            return "Canceled"
-        return "Pending"
+    reference: IntegerField = IntegerField(read_only=True)
 
     class Meta:
         model = Order
@@ -179,6 +179,7 @@ class PublicOrderSerializer(BaseSerializer):
             "received_amount",
             "status",
             "address",
+            "reference"
         ]
 
 
@@ -249,5 +250,21 @@ class PublicGenerateOrderSerializer(Serializer):
         )
 
         return order
+
+
+# endregion
+
+# region Self
+
+class SelfShopSerializer(ShopSerializer):
+    owner = HiddenField(default=CurrentUserDefault())
+
+
+# noinspection PyAbstractClass
+class SelfCreateOrUpdateShopWithPasswordSerializer(Serializer):
+    id: UUIDField = UUIDField()
+    name: CharField = CharField(required=True)
+    is_shop_active: BooleanField = BooleanField()
+    password = CharField(required=True)
 
 # endregion
