@@ -8,11 +8,14 @@ from sun.applications.extractor.settings import (
     WALLET_TTL,
     NETWORK,
 )
-from sun.infrastructures.microservices.blockchain import BlockchainAdapter, BlockNotFound
+from sun.infrastructures.microservices.blockchain import (
+    BlockchainAdapter,
+    BlockNotFound,
+)
 from sun.infrastructures.microservices.gateway import GatewayAdapter
-from sun.infrastructures.tasks import (
-    send_transaction_to_gateway,
-    send_transaction_to_transporter,
+from sun.infrastructures.microservices.transaction_worker import (
+    store_transaction,
+    transfer_transaction,
 )
 from sun.interfaces.log import log
 
@@ -59,8 +62,8 @@ def main():
             )
             if condition:
                 log.info(f"found transaction ({transaction['hash']})")
-                send_transaction_to_gateway.delay(transaction)
-                send_transaction_to_transporter.delay(transaction)
+                store_transaction(transaction)
+                transfer_transaction(transaction)
 
         last_height += 1
 
