@@ -66,6 +66,7 @@ services:
     image: ghcr.io/solarina/extractor
     restart: always
     environment:
+      - BROKER_URL=amqp://guest:guest@rabbit:5672/
       - NETWORK=Bitcoin
       - COIN=BTC
       - WALLET_TTL=600

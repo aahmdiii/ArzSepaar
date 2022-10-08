@@ -13,7 +13,7 @@ from sun.infrastructures.microservices.blockchain import (
     BlockNotFound,
 )
 from sun.infrastructures.microservices.gateway import GatewayAdapter
-from sun.infrastructures.microservices.transaction_worker import (
+from sun.infrastructures.queue.tasks import (
     store_transaction,
     transfer_transaction,
 )
