@@ -30,8 +30,7 @@ class GatewayAdapter:
         coin: str,
         ttl: int,
     ) -> List[Wallet] | None:
-        # TODO: check timezone
-        n_seconds_ago = str(datetime.now() - timedelta(seconds=ttl))
+        n_seconds_ago = str(datetime.utcnow() - timedelta(seconds=ttl))
 
         orders = self.get_orders(
             filter_={
