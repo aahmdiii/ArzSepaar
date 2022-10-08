@@ -12,5 +12,5 @@ pex_binary(
 
 docker_image(
     name="docker",
-    repository="ghcr.io/solarina/transaction-worker",
+    repository="ghcr.io/solarina/worker",
 )

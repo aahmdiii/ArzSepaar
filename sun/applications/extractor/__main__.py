@@ -7,6 +7,7 @@ from sun.applications.extractor.settings import (
     COIN,
     WALLET_TTL,
     NETWORK,
+    TRANSACTIONS_QUEUE,
 )
 from sun.infrastructures.microservices.blockchain import (
     BlockchainAdapter,
@@ -14,7 +15,6 @@ from sun.infrastructures.microservices.blockchain import (
 )
 from sun.infrastructures.microservices.gateway import GatewayAdapter
 from sun.infrastructures.queue.tasks import (
-    store_transaction,
     transfer_transaction,
 )
 from sun.interfaces.log import log
@@ -62,8 +62,10 @@ def main():
             )
             if condition:
                 log.info(f"found transaction ({transaction['hash']})")
-                store_transaction(transaction)
-                transfer_transaction(transaction)
+                transfer_transaction(
+                    queue=TRANSACTIONS_QUEUE,
+                    transaction=transaction,
+                )
 
         last_height += 1
 

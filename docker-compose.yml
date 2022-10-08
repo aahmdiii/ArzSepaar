@@ -67,6 +67,7 @@ services:
     restart: always
     environment:
       - BROKER_URL=amqp://guest:guest@rabbit:5672/
+      - TRANSACTIONS_QUEUE=btc-transactions
       - NETWORK=Bitcoin
       - COIN=BTC
       - WALLET_TTL=600
@@ -77,13 +78,12 @@ services:
       - rabbit
       - bitcoin-api
       - gateway
-  transaction-worker:
-    image: ghcr.io/solarina/transaction-worker
+  btc-worker:
+    image: ghcr.io/solarina/worker
     restart: always
     environment:
       - BROKER_URL=amqp://guest:guest@rabbit:5672/
-      - STORE_QUEUE=stored-transactions
-      - TRANSFER_QUEUE=transferred-transactions
+      - QUEUE=btc-transactions
     depends_on:
       - rabbit
   trx-extractor:
