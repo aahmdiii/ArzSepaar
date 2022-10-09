@@ -1,3 +1,5 @@
+import json
+
 import redis as _redis
 
 
@@ -7,14 +9,15 @@ class RedisAdapter:
             url=url,
         )
 
-    def get(self, name: str) -> str:
-        data_bytes = self.client.get(name)
-        data_str = data_bytes.decode('utf-8')
+    def get(self, name: str) -> dict:
+        value_bytes = self.client.get(name)
+        value = json.loads(value_bytes)
 
-        return data_str
+        return value
 
-    def set(self, name: str, value: str) -> bool:
-        if self.client.set(name, value):
+    def set(self, name: str, value: dict) -> bool:
+        _value = json.dumps(value)
+        if self.client.set(name, _value):
             return True
         return False
 
