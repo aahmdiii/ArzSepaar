@@ -24,6 +24,7 @@ class RabbitConnection:
         while True:
             try:
                 self._connection = BlockingConnection(self._connection_parameters)
+                break
             except AMQPConnectionError:
                 log.error("AMQP connection error")
                 log.info(f"Reconnect after {self.reconnect_delay} seconds")
