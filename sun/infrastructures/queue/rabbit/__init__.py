@@ -74,8 +74,14 @@ class RabbitAdapter:
             body_str = body.decode(encoding="utf-8")
             body_dict = json.loads(body_str)
 
-            callback(body_dict)
-            channel.basic_ack(method.delivery_tag)
+            try:
+                callback(body_dict)
+                channel.basic_ack(method.delivery_tag)
+            except Exception as e:
+                log.error(
+                    f"queue={method.routing_key} message={body_str} error={e}",
+                )
+                channel.basic_reject(method.delivery_tag)
 
         while True:
             try:
