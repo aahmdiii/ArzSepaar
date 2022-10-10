@@ -4,35 +4,49 @@ from typing import Callable
 
 import pika
 from pika import spec
-from pika.adapters.blocking_connection import BlockingChannel
+from pika.adapters.blocking_connection import (
+    BlockingChannel,
+    BlockingConnection,
+)
 from pika.exceptions import AMQPConnectionError
 
 from sun.interfaces.log import log
 
 
-class RabbitAdapter:
+class RabbitConnection:
     reconnect_delay: int = 3
+    _connection: BlockingConnection
+
+    def __init__(self, url: str):
+        self._connection_parameters = pika.URLParameters(url)
+
+    def connect(self) -> None:
+        while True:
+            try:
+                self._connection = BlockingConnection(self._connection_parameters)
+            except AMQPConnectionError:
+                log.error("AMQP connection error")
+                log.info(f"Reconnect after {self.reconnect_delay} seconds")
+                sleep(self.reconnect_delay)
+
+    def get_channel(self):
+        return self._connection.channel()
+
+
+class RabbitAdapter:
     channel: BlockingChannel
     exchange: str = ''
 
-    def __init__(self, url: str, queue: str):
-        self._connection_parameters = pika.URLParameters(url)
+    def __init__(self, connection: RabbitConnection, queue: str):
+        self.connection = connection
         self.connect()  # Side effect: assign "self.channel"
 
         self.queue = queue
         self.channel.queue_declare(queue=self.queue, durable=True)
 
     def connect(self):
-        while True:
-            try:
-                connection = pika.BlockingConnection(self._connection_parameters)
-                self.channel = connection.channel()
-                break
-            except AMQPConnectionError:
-                log.error("AMQP connection error")
-                log.info(f"Reconnect after {self.reconnect_delay} seconds")
-                sleep(self.reconnect_delay)
-                continue
+        self.connection.connect()
+        self.channel = self.connection.get_channel()
 
     def publish(self, message: dict) -> None:
         message_str = json.dumps(message)
