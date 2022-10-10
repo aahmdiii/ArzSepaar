@@ -18,8 +18,8 @@ from sun.infrastructures.microservices.gateway import GatewayAdapter
 from sun.infrastructures.microservices.transporter import TransporterAdapter
 from sun.interfaces.log import log
 
-gateway = GatewayAdapter(GATEWAY_URL)
-blockchain = BlockchainAdapter(BLOCKCHAIN_API_URL)
+gateway = GatewayAdapter(api_url=GATEWAY_URL)
+blockchain = BlockchainAdapter(api_url=BLOCKCHAIN_API_URL)
 transporter = TransporterAdapter(rabbit_url=RABBIT_URL, queue=QUEUE)
 
 
