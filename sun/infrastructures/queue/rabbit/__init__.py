@@ -1,0 +1,74 @@
+import json
+from time import sleep
+from typing import Callable
+
+import pika
+from pika import spec
+from pika.adapters.blocking_connection import BlockingChannel
+from pika.exceptions import AMQPConnectionError
+
+from sun.interfaces.log import log
+
+
+class RabbitAdapter:
+    reconnect_delay: int = 3
+    channel: BlockingChannel
+    exchange: str = ''
+
+    def __init__(self, url: str, queue: str):
+        self._connection_parameters = pika.URLParameters(url)
+        self.connect()  # Side effect: assign "self.channel"
+
+        self.queue = queue
+        self.channel.queue_declare(queue=self.queue, durable=True)
+
+    def connect(self):
+        while True:
+            try:
+                connection = pika.BlockingConnection(self._connection_parameters)
+                self.channel = connection.channel()
+                break
+            except AMQPConnectionError:
+                log.error("AMQP connection error")
+                log.info(f"Reconnect after {self.reconnect_delay} seconds")
+                sleep(self.reconnect_delay)
+                continue
+
+    def publish(self, message: dict) -> None:
+        message_str = json.dumps(message)
+        message_bytes = message_str.encode(encoding='utf-8')
+
+        while True:
+            try:
+                self.channel.basic_publish(
+                    exchange=self.exchange,
+                    routing_key=self.queue,
+                    body=message_bytes,
+                )
+                break
+            except AMQPConnectionError:
+                self.connect()
+
+    def consume(self, callback: Callable[[dict], None]) -> None:
+        def _callback(
+            channel: BlockingChannel,
+            method: spec.Basic.Deliver,
+            properties: spec.BasicProperties,
+            body: bytes
+        ):
+            body_str = body.decode(encoding="utf-8")
+            body_dict = json.loads(body_str)
+
+            callback(body_dict)
+            channel.basic_ack()
+
+        while True:
+            try:
+                self.channel.basic_consume(
+                    queue=self.queue,
+                    on_message_callback=_callback,
+                    auto_ack=False,
+                )
+                break
+            except AMQPConnectionError:
+                self.connect()

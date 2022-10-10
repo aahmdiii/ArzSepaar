@@ -66,8 +66,8 @@ services:
     image: ghcr.io/solarina/extractor
     restart: always
     environment:
-      - BROKER_URL=amqp://guest:guest@rabbit:5672/
-      - TRANSACTIONS_QUEUE=btc-transactions
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - QUEUE=btc-transactions
       - NETWORK=Bitcoin
       - COIN=BTC
       - WALLET_TTL=600
@@ -78,14 +78,6 @@ services:
       - rabbit
       - bitcoin-api
       - gateway
-  btc-worker:
-    image: ghcr.io/solarina/worker
-    restart: always
-    environment:
-      - BROKER_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=btc-transactions
-    depends_on:
-      - rabbit
   trx-extractor:
     image: ghcr.io/solarina/extractor
     restart: always

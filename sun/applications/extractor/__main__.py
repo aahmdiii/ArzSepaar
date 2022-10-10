@@ -7,20 +7,20 @@ from sun.applications.extractor.settings import (
     COIN,
     WALLET_TTL,
     NETWORK,
-    TRANSACTIONS_QUEUE,
+    RABBIT_URL,
+    QUEUE,
 )
 from sun.infrastructures.microservices.blockchain import (
     BlockchainAdapter,
     BlockNotFound,
 )
 from sun.infrastructures.microservices.gateway import GatewayAdapter
-from sun.infrastructures.queue.tasks import (
-    transfer_transaction,
-)
+from sun.infrastructures.microservices.transporter import TransporterAdapter
 from sun.interfaces.log import log
 
 gateway = GatewayAdapter(GATEWAY_URL)
 blockchain = BlockchainAdapter(BLOCKCHAIN_API_URL)
+transporter = TransporterAdapter(rabbit_url=RABBIT_URL, queue=QUEUE)
 
 
 def main():
@@ -62,8 +62,7 @@ def main():
             )
             if condition:
                 log.info(f"found transaction ({transaction['hash']})")
-                transfer_transaction(
-                    queue=TRANSACTIONS_QUEUE,
+                transporter.transfer_transaction(
                     transaction=transaction,
                 )
 
