@@ -15,6 +15,7 @@ from sun.interfaces.log import log
 
 class RabbitConnection:
     reconnect_delay: int = 3
+    channel: BlockingChannel
     _connection: BlockingConnection
 
     def __init__(self, url: str):
@@ -24,30 +25,30 @@ class RabbitConnection:
         while True:
             try:
                 self._connection = BlockingConnection(self._connection_parameters)
+                self.channel = self._connection.channel()
                 break
             except AMQPConnectionError:
                 log.error("AMQP connection error")
                 log.info(f"Reconnect after {self.reconnect_delay} seconds")
                 sleep(self.reconnect_delay)
 
-    def get_channel(self):
-        return self._connection.channel()
+    def start_consuming(self):
+        self.channel.start_consuming()
 
 
 class RabbitAdapter:
-    channel: BlockingChannel
     exchange: str = ''
 
     def __init__(self, connection: RabbitConnection, queue: str):
         self.connection = connection
-        self.connect()  # Side effect: assign "self.channel"
+        self.connection.connect()
 
         self.queue = queue
         self.channel.queue_declare(queue=self.queue, durable=True)
 
-    def connect(self):
-        self.connection.connect()
-        self.channel = self.connection.get_channel()
+    @property
+    def channel(self):
+        return self.connection.channel
 
     def publish(self, message: dict) -> None:
         message_str = json.dumps(message)
@@ -62,7 +63,7 @@ class RabbitAdapter:
                 )
                 break
             except AMQPConnectionError:
-                self.connect()
+                self.connection.connect()
 
     def consume(self, callback: Callable[[dict], None]) -> None:
         def _callback(
@@ -92,7 +93,4 @@ class RabbitAdapter:
                 )
                 break
             except AMQPConnectionError:
-                self.connect()
-
-    def start_consuming(self):
-        self.channel.start_consuming()
+                self.connection.connect()
