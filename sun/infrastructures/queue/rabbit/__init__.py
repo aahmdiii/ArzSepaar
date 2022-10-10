@@ -72,3 +72,6 @@ class RabbitAdapter:
                 break
             except AMQPConnectionError:
                 self.connect()
+
+    def start_consuming(self):
+        self.channel.start_consuming()
