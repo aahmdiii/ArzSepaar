@@ -60,7 +60,7 @@ class RabbitAdapter:
             body_dict = json.loads(body_str)
 
             callback(body_dict)
-            channel.basic_ack()
+            channel.basic_ack(method.delivery_tag)
 
         while True:
             try:
