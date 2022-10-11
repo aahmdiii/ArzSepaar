@@ -16,7 +16,7 @@ from bitcoinlib.wallets import (  # type: ignore
 from sun.infrastructures.blockchains.bitcoin.exceptions import NowNodesError
 from sun.infrastructures.networks.jsonrpc import JsonRpc
 from sun.infrastructures.networks.rest import Rest
-from sun.entities import BlockchainAdapterInterface, Wallet, Block, Transaction
+from sun.entities import BlockchainAdapterInterface, Wallet, Block, HashedTransaction
 
 BASE_URL = "https://btcbook.nownodes.io/api/"
 BASE_URL_TESTNET = "https://btcbook-testnet.nownodes.io/api/"
@@ -179,7 +179,7 @@ class BitcoinRepo(BlockchainAdapterInterface):
         return transaction
 
     @staticmethod
-    def _parse_transaction(transaction: dict) -> Transaction | None:
+    def _parse_transaction(transaction: dict) -> HashedTransaction | None:
         hash_ = transaction["txid"]
         vin = transaction["vin"][0]
         if not vin["isAddress"]:

@@ -3,17 +3,20 @@ from typing import TypedDict, List
 
 
 class Transaction(TypedDict):
-    hash: str
     sender: str
     receiver: str
     amount: int
     coin: str
 
 
+class HashedTransaction(Transaction):
+    hash: str
+
+
 class Block:
     time: int
     height: int
-    transactions: List[Transaction]
+    transactions: List[HashedTransaction]
 
     def __init__(self, *, dict_: dict = None):
         if dict_:

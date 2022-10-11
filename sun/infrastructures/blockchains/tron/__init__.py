@@ -14,7 +14,7 @@ from tronpy.keys import PrivateKey, keccak256, to_base58check_address  # type: i
 from tronpy.providers import HTTPProvider  # type: ignore
 from tronpy.tron import Contract, TransactionBuilder  # type: ignore
 
-from sun.entities import BlockchainAdapterInterface, Block, Wallet, Transaction
+from sun.entities import BlockchainAdapterInterface, Block, Wallet, HashedTransaction
 
 CONTRACT_ADDRESSES: dict = {"USDT": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"}
 CONTRACT_ADDRESSES_REVERSED: dict = {
@@ -137,7 +137,7 @@ class TronRepo(BlockchainAdapterInterface):
         return tx
 
     @staticmethod
-    def _parse_transaction(transaction: dict) -> Transaction | None:
+    def _parse_transaction(transaction: dict) -> HashedTransaction | None:
         ret = transaction["ret"][0]["contractRet"]
         if ret != "SUCCESS":
             return
