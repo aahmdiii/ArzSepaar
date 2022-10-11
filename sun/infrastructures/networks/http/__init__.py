@@ -1,15 +1,22 @@
-from typing import Any
 from urllib.parse import urljoin
 
 from requests import HTTPError as RequestsHTTPError, request, Response
+
+TIMEOUT = 9
 
 
 class HTTPError(RequestsHTTPError):
     pass
 
 
-def _request(*, method: str, url: str, data: str = None, headers: dict = None):
-    resp = request(method=method, url=url, data=data, headers=headers)
+def _request(*, method: str, url: str, data: str = None, headers: dict = None) -> Response:
+    resp = request(
+        method=method,
+        url=url,
+        data=data,
+        headers=headers,
+        timeout=TIMEOUT,
+    )
     if not resp.ok:
         err = HTTPError()
         err.strerror = resp.text
@@ -22,13 +29,13 @@ def _request(*, method: str, url: str, data: str = None, headers: dict = None):
     return resp
 
 
-def get(*, url: str, headers: dict):
+def get(*, url: str, headers: dict) -> Response:
     resp = _request(method="get", url=url, headers=headers)
 
     return resp
 
 
-def post(*, url: str, data: str = None, headers: dict):
+def post(*, url: str, data: str = None, headers: dict) -> Response:
     resp = _request(method="post", url=url, data=data, headers=headers)
 
     return resp
