@@ -10,7 +10,7 @@ from web3.contract import Contract, ContractFunction
 from web3.middleware import geth_poa_middleware
 from web3.types import Wei, TxData
 
-from sun.entities import BlockchainAdapter, Wallet, Block, Transaction
+from sun.entities import BlockchainAdapterInterface, Wallet, Block, Transaction
 
 CONTRACT_ADDRESSES: dict = {
     "BUSD": "0xe9e7CEA3DedcA5984780Bafc599bD69ADd087D56",
@@ -21,7 +21,7 @@ CONTRACT_ADDRESSES_REVERSED: dict = {
 }
 
 
-class BSCAdapter(BlockchainAdapter):
+class BSCAdapter(BlockchainAdapterInterface):
     w3: Web3
     abi: str = json.dumps([
         {

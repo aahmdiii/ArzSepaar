@@ -14,7 +14,7 @@ from tronpy.keys import PrivateKey, keccak256, to_base58check_address  # type: i
 from tronpy.providers import HTTPProvider  # type: ignore
 from tronpy.tron import Contract, TransactionBuilder  # type: ignore
 
-from sun.entities import BlockchainAdapter, Block, Wallet, Transaction
+from sun.entities import BlockchainAdapterInterface, Block, Wallet, Transaction
 
 CONTRACT_ADDRESSES: dict = {"USDT": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"}
 CONTRACT_ADDRESSES_REVERSED: dict = {
@@ -22,7 +22,7 @@ CONTRACT_ADDRESSES_REVERSED: dict = {
 }
 
 
-class TronRepo(BlockchainAdapter):
+class TronRepo(BlockchainAdapterInterface):
     def __init__(
         self,
         api_key: str,

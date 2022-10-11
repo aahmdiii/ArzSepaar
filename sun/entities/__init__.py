@@ -1,3 +1,4 @@
+from abc import ABC, abstractmethod
 from typing import TypedDict, List
 
 
@@ -32,16 +33,20 @@ class Wallet:
         return f"<Wallet {self.address}>"
 
 
-class BlockchainAdapter:
+class BlockchainAdapterInterface(ABC):
+    @abstractmethod
     def gen_wallet(self) -> Wallet:
         ...
 
+    @abstractmethod
     def get_height(self) -> int:
         ...
 
-    def get_block(self, *, height: int = None) -> Block:
+    @abstractmethod
+    def get_block(self, height: int = None) -> Block:
         ...
 
+    @abstractmethod
     def send_tx(
         self,
         *,

@@ -16,7 +16,7 @@ from bitcoinlib.wallets import (  # type: ignore
 from sun.infrastructures.blockchains.bitcoin.exceptions import NowNodesError
 from sun.infrastructures.networks.jsonrpc import JsonRpc
 from sun.infrastructures.networks.rest import Rest
-from sun.entities import BlockchainAdapter, Wallet, Block, Transaction
+from sun.entities import BlockchainAdapterInterface, Wallet, Block, Transaction
 
 BASE_URL = "https://btcbook.nownodes.io/api/"
 BASE_URL_TESTNET = "https://btcbook-testnet.nownodes.io/api/"
@@ -24,7 +24,7 @@ RPC_BASE_URL = "https://btc.nownodes.io/"
 RPC_BASE_URL_TESTNET = "https://btc-testnet.nownodes.io/"
 
 
-class BitcoinRepo(BlockchainAdapter):
+class BitcoinRepo(BlockchainAdapterInterface):
     witness_type: Literal["segwit", "p2sh-segwit"] | None
     network: Literal["bitcoin", "testnet"] | None
 
