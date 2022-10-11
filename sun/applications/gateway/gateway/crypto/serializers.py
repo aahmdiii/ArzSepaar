@@ -90,7 +90,7 @@ class CoinSerializer(BaseSerializer):
 
 
 class OrderSerializer(BaseSerializer):
-    reference: IntegerField = IntegerField(read_only=True)
+    reference: CharField = CharField(read_only=True)
 
     class Meta:
         model = Order
@@ -174,7 +174,7 @@ class PublicOrderSerializer(BaseSerializer):
     coin_decimals: CharField = CharField(source="coin.decimals")
     status: CharField = CharField(read_only=True)
     date: DateTimeField = DateTimeField(source="created_at")
-    reference: IntegerField = IntegerField(read_only=True)
+    reference: CharField = CharField(read_only=True)
 
     class Meta:
         model = Order

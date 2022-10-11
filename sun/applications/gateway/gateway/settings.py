@@ -1,25 +1,23 @@
 from pathlib import Path
 
-import environ
+from environs import Env
 
-env = environ.Env()
-
-# reading .env file
-environ.Env.read_env()
+env = Env()
+env.read_env()
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Security
-DEBUG = env("DEBUG", default=False)
-SECRET_KEY = env(
+DEBUG = env.bool("DEBUG", default=False)
+SECRET_KEY = env.str(
     "SECRET_KEY",
     default="NLzN1V2y3NKf6kMt1NuV9dFobI2e4d5j6i9p1yXkVFLmF4fErgsJ2",
 )
 ALLOWED_HOSTS = [
     "localhost",
     "gateway",
-    env("ALLOWED_HOST", default="127.0.0.1"),
+    env.str("ALLOWED_HOST", default="127.0.0.1"),
 ]
 
 # Application definition
@@ -69,7 +67,7 @@ TEMPLATES = [
 WSGI_APPLICATION = "sun.applications.gateway.gateway.wsgi.application"
 
 # Database
-DB: str = env("DATABASES_BACKEND", default="postgres")
+DB: str = env.str("DATABASES_BACKEND", default="postgres")
 match DB:
     case "sqlite":
         DATABASES = {
@@ -82,11 +80,11 @@ match DB:
         DATABASES = {
             'default': {
                 'ENGINE': 'django.db.backends.postgresql_psycopg2',
-                'NAME': env('DATABASES_NAME', default="gateway"),
-                'USER': env('DATABASES_USER'),
-                'PASSWORD': env('DATABASES_PASSWORD'),
-                'HOST': env('DATABASES_HOST', default="127.0.0.1"),
-                'PORT': env('DATABASES_PORT', default=5432),
+                'NAME': env.str('DATABASES_NAME', default="gateway"),
+                'USER': env.str('DATABASES_USER'),
+                'PASSWORD': env.str('DATABASES_PASSWORD'),
+                'HOST': env.str('DATABASES_HOST', default="127.0.0.1"),
+                'PORT': env.int('DATABASES_PORT', default=5432),
             },
         }
 
@@ -136,7 +134,7 @@ CORS_ALLOW_ALL_ORIGINS = True
 CORS_ALLOW_CREDENTIALS = True
 
 CSRF_TRUSTED_ORIGINS = [
-    env("CSRF_TRUSTED_ORIGIN", default="http://127.0.0.1"),
+    env.str("CSRF_TRUSTED_ORIGIN", default="http://127.0.0.1"),
 ]
 
 # TODO set email backend with credential data
