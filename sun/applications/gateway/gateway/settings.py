@@ -14,12 +14,13 @@ SECRET_KEY = env.str(
     "SECRET_KEY",
     default="NLzN1V2y3NKf6kMt1NuV9dFobI2e4d5j6i9p1yXkVFLmF4fErgsJ2",
 )
+ALLOWED_HOSTS_LIST = env.list("ALLOWED_HOSTS", default=[]),
 ALLOWED_HOSTS = [
     "localhost",
     "gateway",
-    env.str("ALLOWED_HOST", default="127.0.0.1"),
+    "127.0.0.1",
+    *ALLOWED_HOSTS_LIST[0],
 ]
-
 # Application definition
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -133,9 +134,13 @@ AUTH_PASSWORD_VALIDATORS = [
 CORS_ALLOW_ALL_ORIGINS = True
 CORS_ALLOW_CREDENTIALS = True
 
-CSRF_TRUSTED_ORIGINS = [
-    env.str("CSRF_TRUSTED_ORIGIN", default="http://127.0.0.1"),
-]
+# CSRF
+CSRF_TRUSTED_ORIGINS_LIST = env.list("CSRF_TRUSTED_ORIGINS", default=[]),
+CSRF_TRUSTED_ORIGINS = []
+for HOST in ALLOWED_HOSTS:  # We add all host in ALLOWED_HOSTS
+    CSRF_TRUSTED_ORIGINS.append(f"http://{HOST}")
+    CSRF_TRUSTED_ORIGINS.append(f"https://{HOST}")
+CSRF_TRUSTED_ORIGINS += CSRF_TRUSTED_ORIGINS_LIST[0]
 
 # TODO set email backend with credential data
 #  refer to https://docs.djangoproject.com/en/4.1/topics/email/#smtp-backend
