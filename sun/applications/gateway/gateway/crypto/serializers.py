@@ -1,4 +1,5 @@
 import requests
+from django.core.exceptions import ObjectDoesNotExist
 from rest_framework.fields import (
     CharField,
     FloatField,
@@ -7,6 +8,7 @@ from rest_framework.fields import (
     HiddenField,
     DateTimeField,
     BooleanField,
+    SerializerMethodField,
 )
 from rest_framework.relations import PrimaryKeyRelatedField
 from rest_framework.serializers import (
@@ -16,14 +18,19 @@ from rest_framework.serializers import (
 )
 from rest_framework.validators import UniqueValidator
 
-from sun.applications.gateway.gateway.crypto.exceptions import \
-    ServiceUnavailable
+from sun.applications.gateway.gateway.crypto.exceptions import (
+    ServiceUnavailable,
+    InvalidNetwork,
+)
 from sun.applications.gateway.gateway.crypto.models import (
     Coin,
     Network,
     Order,
     Shop,
     Transaction,
+)
+from sun.applications.gateway.gateway.crypto.settings import (
+    PRICE_DECIMALS,
 )
 
 
@@ -83,6 +90,8 @@ class CoinSerializer(BaseSerializer):
 
 
 class OrderSerializer(BaseSerializer):
+    reference: IntegerField = IntegerField(read_only=True)
+
     class Meta:
         model = Order
         fields = [
@@ -114,8 +123,9 @@ class TransactionSerializer(BaseSerializer):
             "receiver",
             "amount",
             "transaction_hash",
-            "network",
+            "coin",
             "block_date",
+            "fiat_amount",
         ]
 
 
@@ -206,8 +216,8 @@ class PublicGenerateOrderSerializer(Serializer):
     id: UUIDField = UUIDField(read_only=True)
     address: CharField = CharField(read_only=True)
     amount: IntegerField = IntegerField(
-        min_value=10000000000,  # 1$
-        max_value=10000000000000,  # $1000
+        min_value=1,  # 1$
+        max_value=1000,  # $1000
         write_only=True,
     )
     shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(
@@ -235,8 +245,19 @@ class PublicGenerateOrderSerializer(Serializer):
         data = resp.json()
 
         coin = validated_data["coin"]
+        try:
+            coin.networks.get(id=network.id)
+        except ObjectDoesNotExist:
+            raise InvalidNetwork(
+                detail=f"{network.name} network is not valid for selected coin"
+            )
+
         fiat_amount = validated_data["amount"]
+
+        # TODO network fee and fluctuate should be added to expected amount
         expected_amount = (fiat_amount * 10 ** coin.decimals) // coin.price
+
+        fiat_amount *= 10 ** PRICE_DECIMALS
 
         order = Order.objects.create(
             shop=validated_data["shop"],
@@ -252,7 +273,18 @@ class PublicGenerateOrderSerializer(Serializer):
         return order
 
 
-# endregion
+# noinspection PyAbstractClass
+class PublicTransactionSerializer(Serializer):
+    address = CharField(source="receiver")
+    amount = SerializerMethodField()
+    time = DateTimeField(source="block_date")
+
+    @staticmethod
+    def get_amount(obj):
+        return obj.fiat_amount / (10 ** PRICE_DECIMALS)
+
+    # endregion
+
 
 # region Self
 

@@ -17,13 +17,18 @@ from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.filters import OrderingFilter
+from rest_framework.mixins import ListModelMixin
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
-from rest_framework.status import HTTP_201_CREATED
+from rest_framework.status import (
+    HTTP_201_CREATED,
+    HTTP_403_FORBIDDEN,
+)
 from rest_framework.viewsets import (
     ModelViewSet,
     ReadOnlyModelViewSet,
+    GenericViewSet
 )
 
 from sun.applications.gateway.gateway.crypto.models import (
@@ -47,7 +52,8 @@ from sun.applications.gateway.gateway.crypto.serializers import (
     TransactionSerializer,
     PublicShopSerializer,
     SelfShopSerializer,
-    SelfCreateOrUpdateShopWithPasswordSerializer
+    SelfCreateOrUpdateShopWithPasswordSerializer,
+    PublicTransactionSerializer
 )
 
 
@@ -252,12 +258,28 @@ class PublicOrderViewSet(ReadOnlyModelViewSet):
         return Response(serializer.data)
 
 
+class PublicTransactionViewSet(ListModelMixin, GenericViewSet):
+    permission_classes = [IsAuthenticated]
+    queryset = Transaction.objects.all()
+
+    def list(self, request, **kwargs):
+        if "address" not in request.query_params:
+            return Response(None, status=HTTP_403_FORBIDDEN)
+
+        receiver = request.query_params["address"]
+        queryset = self.queryset.filter(receiver=receiver).all()
+
+        serializer = PublicTransactionSerializer(queryset, many=True)
+        return Response(serializer.data)
+
+
 # endregion
 
 
 # region Selves
 class SelfPublicOrderViewSet(PublicOrderViewSet):
     permission_classes = [IsAuthenticated]
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
     filterset_fields = {
         "shop__name": ["exact"],
         "network": ["exact"],

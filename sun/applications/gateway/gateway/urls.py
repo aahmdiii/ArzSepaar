@@ -28,6 +28,7 @@ from sun.applications.gateway.gateway.crypto.views import (
     TransactionViewSet,
     PublicCoinViewSet,
     PublicOrderViewSet,
+    PublicTransactionViewSet,
     SelfPublicOrderViewSet,
     PublicShopViewSet,
     SelfShopViewSet,
@@ -56,6 +57,7 @@ _api_router.register(r"sessions", SessionViewSet, basename="_sessions")
 api_router.register(r"shops", PublicShopViewSet)
 api_router.register(r"coins", PublicCoinViewSet)
 api_router.register(r"orders", PublicOrderViewSet)
+api_router.register(r"transactions", PublicTransactionViewSet)
 
 self_router.register(r"orders", SelfPublicOrderViewSet, basename="self_orders")
 self_router.register(r"shops", SelfShopViewSet, basename="self_shops")

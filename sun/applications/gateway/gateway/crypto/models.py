@@ -1,3 +1,5 @@
+import string
+from random import sample
 from uuid import uuid4
 
 from django.db.models import (
@@ -180,7 +182,7 @@ class Order(BaseAbstractModel):
         default=Status.PENDING,
         db_index=True
     )
-    reference: IntegerField = IntegerField(db_index=True)
+    reference: TextField = TextField(max_length=8, null=True)
 
     class Meta:
         constraints = [
@@ -196,12 +198,19 @@ class Order(BaseAbstractModel):
     def natural_key(self) -> tuple:
         return self.address,
 
+    # noinspection PyTypeChecker
     def save(self, *args, **kwargs):
-        object_list = Order.objects.order_by('reference')
-        if len(object_list) == 0:  # if there are no objects
-            self.reference = 1
-        else:
-            self.reference = object_list.last().reference + 1
+        chars = string.ascii_uppercase
+        chars += string.digits
+
+        self.reference = ''.join(
+            sample(
+                chars,
+                # without this line it won't create with replacement
+                counts=[len(chars) for _ in range(len(chars))],
+                k=8
+            )
+        )
 
         # set status field wrt
         # "verified_at" and "rejected_at" fields
@@ -228,13 +237,13 @@ class Transaction(BaseAbstractModel):
         decimal_places=CRYPTO_DECIMAL_PLACES,
     )
     transaction_hash: TextField = TextField(unique=True)
-    network: ForeignKey = ForeignKey(
-        to=Network,
+    block_date: DateTimeField = DateTimeField()
+    coin: ForeignKey = ForeignKey(
+        to=Coin,
         on_delete=RESTRICT,
         related_name="transactions",
-        db_index=True,
     )
-    block_date: DateTimeField = DateTimeField()
+    fiat_amount: BigIntegerField = BigIntegerField(null=True)
 
     objects = TransactionManager()
 
@@ -243,3 +252,12 @@ class Transaction(BaseAbstractModel):
 
     def natural_key(self) -> tuple:
         return self.transaction_hash,
+
+    def save(self, *args, **kwargs):
+        order = Order.objects.filter(address=self.receiver).first()
+        # calculate transaction fiat_amount
+        self.fiat_amount = (
+                (self.amount * order.coin.price) // (10 ** order.coin.decimals)
+        )
+
+        super().save(*args, **kwargs)
