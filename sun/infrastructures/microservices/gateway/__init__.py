@@ -17,7 +17,7 @@ class GatewayAdapter:
     def __init__(self, api_url: str):
         self.rest = Rest(base_url=api_url)
 
-    def get_orders(self, filter_: OrderFilter):
+    def get_orders(self, filter_: OrderFilter) -> list:
         url = f'_api/orders/'
         resp = self.rest.get(url=url, query_params=filter_)
 
