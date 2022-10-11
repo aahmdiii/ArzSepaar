@@ -43,3 +43,6 @@ class Rest(BaseHttpClient):
         url_ = urljoin(url, query_params_)
 
         return self._request(method="get", url=url_)
+
+    def post(self, *, url: str, data: dict) -> dict:
+        return self._request(method="post", url=url, data=data)
