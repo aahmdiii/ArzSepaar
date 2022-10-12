@@ -175,6 +175,8 @@ class PublicOrderSerializer(BaseSerializer):
     status: CharField = CharField(read_only=True)
     date: DateTimeField = DateTimeField(source="created_at")
     reference: CharField = CharField(read_only=True)
+    fiat_amount: SerializerMethodField = SerializerMethodField()
+    expected_amount: SerializerMethodField = SerializerMethodField()
 
     class Meta:
         model = Order
@@ -191,6 +193,14 @@ class PublicOrderSerializer(BaseSerializer):
             "address",
             "reference"
         ]
+
+    @staticmethod
+    def get_fiat_amount(obj):
+        return obj.fiat_amount / (10 ** PRICE_DECIMALS)
+
+    @staticmethod
+    def get_expected_amount(obj):
+        return obj.expected_amount / (10 ** obj.coin.decimals)
 
 
 # noinspection PyAbstractClass

@@ -17,7 +17,10 @@ from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.filters import OrderingFilter
-from rest_framework.mixins import ListModelMixin
+from rest_framework.mixins import (
+    RetrieveModelMixin,
+    ListModelMixin,
+)
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
@@ -55,6 +58,7 @@ from sun.applications.gateway.gateway.crypto.serializers import (
     SelfCreateOrUpdateShopWithPasswordSerializer,
     PublicTransactionSerializer
 )
+from sun.applications.gateway.gateway.crypto.settings import PRICE_DECIMALS
 
 
 # region Core
@@ -143,11 +147,9 @@ class PublicCoinViewSet(ReadOnlyModelViewSet):
     ordering_fields = ["created_at"]
 
 
-class PublicOrderViewSet(ReadOnlyModelViewSet):
+class PublicOrderViewSet(RetrieveModelMixin, GenericViewSet):
     queryset = Order.objects.all()
     serializer_class = PublicOrderSerializer
-    filter_backends = [OrderingFilter, DjangoFilterBackend]
-    ordering_fields = ["created_at"]
 
     @action(
         methods=["post"],
@@ -162,23 +164,73 @@ class PublicOrderViewSet(ReadOnlyModelViewSet):
 
         return Response(serializer.data, status=HTTP_201_CREATED)
 
+
+class PublicTransactionViewSet(ListModelMixin, GenericViewSet):
+    permission_classes = [IsAuthenticated]
+    queryset = Transaction.objects.all()
+    filter_backends = [OrderingFilter]
+    ordering_fields = ["created_at"]
+
+    def list(self, request, **kwargs):
+        if "address" not in request.query_params:
+            return Response(None, status=HTTP_403_FORBIDDEN)
+
+        receiver = request.query_params["address"]
+        queryset = self.queryset.filter(receiver=receiver).all()
+
+        serializer = PublicTransactionSerializer(queryset, many=True)
+        return Response(serializer.data)
+
+
+# endregion
+
+
+# region Selves
+class SelfOrderViewSet(ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated]
+    queryset = Order.objects.all()
+    serializer_class = PublicOrderSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "shop__name": ["exact"],
+        "shop": ["exact"],
+        "network": ["exact"],
+        "network__name": ["exact"],
+        "coin": ["exact"],
+        "coin__name": ["exact"],
+        "created_at": ["gt", "lt"],
+        "reference": ["exact"],
+        "status": ["exact"],
+    }
+    ordering_fields = ["created_at"]
+
+    def get_queryset(self) -> QuerySet:
+        return self.queryset.filter(shop__owner=self.request.user.pk)
+
     @action(
         detail=False,
         serializer_class=PublicNetworkPercentageSerializer,
         url_path="network-percentage",
     )
     def network_percentage(self, request: Request) -> Response:
+        orders = self.get_queryset()
+        if "shop" in request.query_params:
+            orders = orders.filter(
+                shop=request.query_params["shop"]
+            )
+
         countable_orders = (
-            self.get_queryset()
+            orders
             .prefetch_related("network")
-            .filter(verified_at__isnull=False)
+            .filter(status=Order.Status.COMPLETED)
         )
         orders_total_worth = countable_orders.aggregate(Sum("fiat_amount"))[
             "fiat_amount__sum"
         ]
+        orders_total_worth /= (10 ** PRICE_DECIMALS)
 
         orders_grouped_by = countable_orders.values("network").annotate(
-            network_total=Sum("fiat_amount"),
+            network_total=Sum("fiat_amount") / (10 ** PRICE_DECIMALS),
             network_name=F("network__name"),
             coin_name=F("coin__name"),
         )
@@ -205,12 +257,19 @@ class PublicOrderViewSet(ReadOnlyModelViewSet):
         url_path="total",
     )
     def total(self, request: Request) -> Response:
-        countable_orders = self.get_queryset().filter(
-            verified_at__isnull=False
+        orders = self.get_queryset()
+        if "shop" in request.query_params:
+            orders = orders.filter(
+                shop=request.query_params["shop"]
+            )
+
+        countable_orders = orders.filter(
+            status=Order.Status.COMPLETED
         )
         orders_total_worth = countable_orders.aggregate(Sum("fiat_amount"))[
             "fiat_amount__sum"
         ]
+        orders_total_worth /= (10 ** PRICE_DECIMALS)
 
         orders_total_worth_int: int
         if orders_total_worth is None:
@@ -230,14 +289,20 @@ class PublicOrderViewSet(ReadOnlyModelViewSet):
         url_path="monthly-average",
     )
     def monthly_average(self, request: Request) -> Response:
+        orders = self.get_queryset()
+        if "shop" in request.query_params:
+            orders = orders.filter(
+                shop=request.query_params["shop"]
+            )
+
         # convert datetime to only months as formatted_date
         # group by formatted_date and sum values
         countable_orders_per_month = (
-            self.get_queryset()
-            .filter(verified_at__isnull=False)
+            orders
+            .filter(status=Order.Status.COMPLETED)
             .annotate(formatted_month=TruncMonth("created_at"))
             .values("formatted_month")
-            .annotate(per_month=Sum("fiat_amount"))
+            .annotate(per_month=Sum("fiat_amount") / (10 ** PRICE_DECIMALS))
         )
 
         # average all groups total
@@ -256,44 +321,6 @@ class PublicOrderViewSet(ReadOnlyModelViewSet):
         serializer = MonthlyAverageSerializer(result, many=False)
 
         return Response(serializer.data)
-
-
-class PublicTransactionViewSet(ListModelMixin, GenericViewSet):
-    permission_classes = [IsAuthenticated]
-    queryset = Transaction.objects.all()
-
-    def list(self, request, **kwargs):
-        if "address" not in request.query_params:
-            return Response(None, status=HTTP_403_FORBIDDEN)
-
-        receiver = request.query_params["address"]
-        queryset = self.queryset.filter(receiver=receiver).all()
-
-        serializer = PublicTransactionSerializer(queryset, many=True)
-        return Response(serializer.data)
-
-
-# endregion
-
-
-# region Selves
-class SelfPublicOrderViewSet(PublicOrderViewSet):
-    permission_classes = [IsAuthenticated]
-    filter_backends = [OrderingFilter, DjangoFilterBackend]
-    filterset_fields = {
-        "shop__name": ["exact"],
-        "network": ["exact"],
-        "network__name": ["exact"],
-        "coin": ["exact"],
-        "coin__name": ["exact"],
-        "created_at": ["gt", "lt"],
-        "reference": ["exact"],
-        "status": ["exact"],
-    }
-
-    def get_queryset(self) -> QuerySet:
-        user = self.request.user
-        return self.queryset.filter(shop__owner=user.pk)
 
 
 class SelfShopViewSet(ReadOnlyModelViewSet):
