@@ -5,6 +5,10 @@ from sun.entities import Wallet, TimedTransaction
 from sun.infrastructures.networks.rest import Rest
 
 
+class OrderNotFound(Exception):
+    pass
+
+
 class OrderFilter(TypedDict, total=False):
     limit: int
     offset: int
@@ -34,6 +38,12 @@ class GatewayAdapter:
         resp = self.rest.get(url=url, query_params=filter_)
 
         return resp["results"]
+
+    def get_order(self, filter_: OrderFilter) -> dict:
+        orders = self.get_orders(filter_=filter_)
+        if not orders:
+            raise OrderNotFound(f"not order found with {str(filter_)}")
+        return orders.pop()
 
     def get_active_wallets(
         self,
