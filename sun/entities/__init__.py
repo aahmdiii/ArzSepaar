@@ -13,6 +13,10 @@ class HashedTransaction(Transaction):
     hash: str
 
 
+class TimedTransaction(HashedTransaction):
+    time: int
+
+
 class Block:
     time: int
     height: int

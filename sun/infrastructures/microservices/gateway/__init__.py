@@ -1,7 +1,7 @@
 from datetime import datetime, timedelta
 from typing import List, TypedDict
 
-from sun.entities import Wallet
+from sun.entities import Wallet, TimedTransaction
 from sun.infrastructures.networks.rest import Rest
 
 
@@ -11,11 +11,23 @@ class OrderFilter(TypedDict, total=False):
     coin__code: str
     network__name: str
     created_at__gt: str
+    receiver: str
 
 
 class GatewayAdapter:
+    coins = {}
+
     def __init__(self, api_url: str):
         self.rest = Rest(base_url=api_url)
+        coins = self.get_coins()
+        for coin in coins:
+            self.coins[coin["code"]] = coin["id"]
+
+    def get_coins(self) -> list:
+        url = f'_api/coins/'
+        resp = self.rest.get(url=url)
+
+        return resp["results"]
 
     def get_orders(self, filter_: OrderFilter) -> list:
         url = f'_api/orders/'
@@ -49,3 +61,24 @@ class GatewayAdapter:
             wallets.append(wallet)
 
         return wallets
+
+    def post_transaction(self, transaction: TimedTransaction) -> dict:
+        coin_name = transaction["coin"]
+        coin_id = self.coins[coin_name]
+        url = '_api/transactions/'
+        block_date = datetime.fromtimestamp(transaction["time"])
+        data = {
+            "transaction_hash": transaction["hash"],
+            "sender": transaction["sender"],
+            "receiver": transaction["receiver"],
+            "amount": transaction["amount"],
+            "coin": coin_id,
+            "block_date": str(block_date),
+            "type": 1,
+        }
+        new_transactions = self.rest.post(
+            url=url,
+            data=data,
+        )
+
+        return new_transactions
