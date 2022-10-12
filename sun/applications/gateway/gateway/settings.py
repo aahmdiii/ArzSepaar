@@ -21,6 +21,20 @@ ALLOWED_HOSTS = [
     "127.0.0.1",
     *ALLOWED_HOSTS_LIST[0],
 ]
+
+# CSRF
+DISABLE_CSRF = env.bool("DISABLE_CSRF", default=False)
+CSRF_TRUSTED_ORIGINS_LIST = env.list("CSRF_TRUSTED_ORIGINS", default=[]),
+CSRF_TRUSTED_ORIGINS = []
+for HOST in ALLOWED_HOSTS:  # We add all hosts in ALLOWED_HOSTS
+    CSRF_TRUSTED_ORIGINS.append(f"http://{HOST}")
+    CSRF_TRUSTED_ORIGINS.append(f"https://{HOST}")
+CSRF_TRUSTED_ORIGINS += CSRF_TRUSTED_ORIGINS_LIST[0]
+
+# CORS
+CORS_ALLOW_ALL_ORIGINS = True
+CORS_ALLOW_CREDENTIALS = True
+
 # Application definition
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -46,7 +60,6 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
-ROOT_URLCONF = "sun.applications.gateway.gateway.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
@@ -64,8 +77,10 @@ TEMPLATES = [
         },
     },
 ]
-
+STATIC_URL = "/statics/"
+ROOT_URLCONF = "sun.applications.gateway.gateway.urls"
 WSGI_APPLICATION = "sun.applications.gateway.gateway.wsgi.application"
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # Database
 DB: str = env.str("DATABASES_BACKEND", default="postgres")
@@ -96,20 +111,27 @@ USE_I18N = True
 USE_L10N = True
 USE_TZ = True
 
-# Static files (CSS, JavaScript, Images)
-STATIC_URL = "/statics/"
-
-# Default primary key field type
-DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
-
 # Django Rest Framework
 REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [],
     "DEFAULT_FILTER_BACKENDS": [
         "django_filters.rest_framework.DjangoFilterBackend",
     ],
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.LimitOffsetPagination",  # noqa: E501
     "PAGE_SIZE": 10,
 }
+if DEBUG:
+    REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
+        'rest_framework.authentication.BasicAuthentication',
+    ]
+if DISABLE_CSRF:
+    REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
+        'sun.applications.gateway.gateway.account.authentication.CsrfExemptSessionAuthentication',  # noqa: E501
+    ]
+else:
+    REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
+        'rest_framework.authentication.SessionAuthentication',
+    ]
 
 # Authentication
 AUTH_USER_MODEL = "account.User"
@@ -130,17 +152,6 @@ AUTH_PASSWORD_VALIDATORS = [
         'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',  # noqa: E501
     },
 ]
-
-CORS_ALLOW_ALL_ORIGINS = True
-CORS_ALLOW_CREDENTIALS = True
-
-# CSRF
-CSRF_TRUSTED_ORIGINS_LIST = env.list("CSRF_TRUSTED_ORIGINS", default=[]),
-CSRF_TRUSTED_ORIGINS = []
-for HOST in ALLOWED_HOSTS:  # We add all hosts in ALLOWED_HOSTS
-    CSRF_TRUSTED_ORIGINS.append(f"http://{HOST}")
-    CSRF_TRUSTED_ORIGINS.append(f"https://{HOST}")
-CSRF_TRUSTED_ORIGINS += CSRF_TRUSTED_ORIGINS_LIST[0]
 
 # TODO set email backend with credential data
 #  refer to https://docs.djangoproject.com/en/4.1/topics/email/#smtp-backend
