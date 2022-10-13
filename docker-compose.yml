@@ -104,7 +104,7 @@ services:
       - TRANSFER_QUEUE=btc-transfer-transactions
       - SEND_QUEUE=btc-send-transactions
       - BANK_QUEUE=btc-bank-transactions
-      - NATIVE=true
+      - NATIVE_COIN=BTC
     depends_on:
       - rabbit
       - bitcoin-api
@@ -119,7 +119,7 @@ services:
       - TRANSFER_QUEUE=btc-transfer-transactions
       - SEND_QUEUE=btc-send-transactions
       - BANK_QUEUE=btc-bank-transactions
-      - NATIVE=true
+      - NATIVE_COIN=TRX
     depends_on:
       - rabbit
       - tron-api

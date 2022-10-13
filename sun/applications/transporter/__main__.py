@@ -3,7 +3,7 @@ from sun.applications.transporter.settings import (
     TRANSFER_QUEUE,
     SEND_QUEUE,
     BANK_QUEUE,
-    NATIVE,
+    NATIVE_COIN,
     BLOCKCHAIN_API_URL,
     GATEWAY_URL,
     BANK_PRIVATE_KEY,
@@ -35,7 +35,8 @@ def transporter(transaction: TimedTransaction):
     gateway.post_transaction(transaction)
     log.info(f"transaction {transaction['hash']} stored in database")
 
-    if not NATIVE:
+    coin = transaction["coin"]
+    if NATIVE_COIN != coin:
         bank_rabbit.publish(transaction)
         log.info(f"transaction {transaction['hash']} sent to the banker")
 
