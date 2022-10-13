@@ -1,4 +1,4 @@
-from sun.entities import Block
+from sun.entities import Block, Transaction
 from sun.infrastructures.networks.http import HTTPError
 from sun.infrastructures.networks.rest import Rest
 
@@ -25,3 +25,9 @@ class BlockchainAdapter:
         block = Block(dict_=result)
 
         return block
+
+    def send_transaction(self, priv_key: str, transaction: Transaction) -> dict:
+        data = dict(transaction) | {"private_key": priv_key}
+        result = self.rest.post(url="/transaction/", data=data)
+
+        return result
