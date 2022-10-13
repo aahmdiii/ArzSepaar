@@ -3,10 +3,19 @@ from sun.applications.transporter.settings import (
     TRANSFER_QUEUE,
     SEND_QUEUE,
     BANK_QUEUE,
+    NATIVE,
+    BLOCKCHAIN_API_URL,
+    GATEWAY_URL,
+    BANK_PRIVATE_KEY,
 )
-from sun.entities import Transaction
+from sun.entities import TimedTransaction
+from sun.infrastructures.microservices.blockchain import BlockchainAdapter
+from sun.infrastructures.microservices.gateway import GatewayAdapter
 from sun.infrastructures.queue.rabbit import RabbitAdapter, RabbitConnection
+from sun.interfaces.log import log
 
+blockchain = BlockchainAdapter(api_url=BLOCKCHAIN_API_URL)
+gateway = GatewayAdapter(api_url=GATEWAY_URL)
 rabbit_connection = RabbitConnection(url=RABBIT_URL)
 transfer_rabbit = RabbitAdapter(
     connection=rabbit_connection,
@@ -22,22 +31,46 @@ bank_rabbit = RabbitAdapter(
 )
 
 
-def transporter(transaction: Transaction):
-    print(transaction)
+def transporter(transaction: TimedTransaction):
+    gateway.post_transaction(transaction)
+    log.info(f"transaction {transaction['hash']} stored in database")
+
+    if not NATIVE:
+        bank_rabbit.publish(transaction)
+        log.info(f"transaction {transaction['hash']} sent to the banker")
+
+    send_rabbit.publish(transaction)
+    log.info(f"transaction {transaction['hash']} sent to the sender")
 
 
-def banker(transaction: Transaction):
-    print(transaction)
+def sender(transaction: TimedTransaction):
+    order = gateway.get_order(
+        filter_={
+            "receiver": transaction["receiver"],
+        },
+    )
+    log.info(f"sender: retrieved order {order['receiver']}")
+
+    private_key = order["private_key"]
+    tx_hash = blockchain.send_transaction(
+        priv_key=private_key,
+        transaction=transaction,
+    )
+    log.info(f"sender: sent {tx_hash} to blockchain")
 
 
-def sender(transaction: Transaction):
-    print(transaction)
+def banker(transaction: TimedTransaction):
+    tx_hash = blockchain.send_transaction(
+        priv_key=BANK_PRIVATE_KEY,
+        transaction=transaction,
+    )
+    log.info(f"banker: sent {tx_hash} to blockchain")
 
 
 def main():
     transfer_rabbit.consume(transporter)
-    send_rabbit.consume(banker)
-    bank_rabbit.consume(sender)
+    send_rabbit.consume(sender)
+    bank_rabbit.consume(banker)
 
     rabbit_connection.start_consuming()
 
