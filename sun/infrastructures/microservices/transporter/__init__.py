@@ -1,4 +1,4 @@
-from sun.entities import Transaction
+from sun.entities import TimedTransaction
 from sun.infrastructures.queue.rabbit import RabbitAdapter, RabbitConnection
 
 
@@ -7,5 +7,5 @@ class TransporterAdapter:
         rabbit_connection = RabbitConnection(rabbit_url)
         self.rabbit = RabbitAdapter(rabbit_connection, queue)
 
-    def transfer_transaction(self, transaction: Transaction) -> None:
+    def transfer_transaction(self, transaction: TimedTransaction) -> None:
         self.rabbit.publish(transaction)

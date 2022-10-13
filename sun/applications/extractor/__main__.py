@@ -62,8 +62,9 @@ def main():
             )
             if condition:
                 log.info(f"found transaction ({transaction['hash']})")
+                timed_transaction = dict(transaction) | {"time": block.time}
                 transporter.transfer_transaction(
-                    transaction=transaction,
+                    transaction=timed_transaction,
                 )
 
         last_height += 1
