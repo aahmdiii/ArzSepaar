@@ -58,7 +58,7 @@ class SelfUserViewSet(ReadOnlyModelViewSet):
         url_path="update-with-password",
     )
     def update_with_password(self, request: Request) -> Response:
-        data = request.data.dict()
+        data = dict(request.data)
         password = data.pop("password")
         is_valid = self.request.user.check_password(password)
         if not is_valid:
