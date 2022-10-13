@@ -66,14 +66,14 @@ services:
     image: ghcr.io/solarina/extractor
     restart: always
     environment:
+      - BLOCKCHAIN_API_URL=http://bitcoin-api
+      - GATEWAY_URL=http://gateway
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=btc-transactions
+      - QUEUE=btc-transfer-transactions
       - NETWORK=Bitcoin
       - COIN=BTC
       - WALLET_TTL=600
       - INTERVAL=300
-      - BLOCKCHAIN_API_URL=http://bitcoin-api
-      - GATEWAY_URL=http://gateway
     depends_on:
       - rabbit
       - bitcoin-api
@@ -109,7 +109,6 @@ services:
       - BINANCE_WALLET_ADDRESS=${BINANCE_WALLET_ADDRESS?}
       - NETWORK_NAME=Bitcoin
     depends_on:
-      - redis
       - rabbit
       - bitcoin-api
       - gateway
@@ -130,7 +129,6 @@ services:
       - BINANCE_WALLET_ADDRESS=${BINANCE_WALLET_ADDRESS?}
       - NETWORK_NAME=Tron
     depends_on:
-      - redis
       - rabbit
       - tron-api
       - gateway
