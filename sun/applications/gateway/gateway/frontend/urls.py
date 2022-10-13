@@ -1,7 +1,15 @@
 from django.urls import path
 
-from sun.applications.gateway.gateway.frontend.views import SignUpView
+from sun.applications.gateway.gateway.frontend.views import (
+    SignUpView,
+    en_index,
+    ru_index,
+)
 
 urlpatterns = [
     path("signup/", SignUpView.as_view(), name="signup"),
+    path('', en_index, name='home'),
+    path('ru/', ru_index, name='ru_home'),
+    path('', ru_index, name='services'),
+    path('', ru_index, name='contacts'),
 ]

@@ -1,0 +1,267 @@
+{% extends 'landing/base.html' %}
+
+{% block contentblock %}
+    <div class="layout__content">
+        <div class="main-page">
+            <div class="main-page__top-section">
+                <div class="wrapper">
+                    <div class="main-section">
+                        <div class="main-section__content">
+                            <div class="main-section__typo">
+                                <div class="main-section__heading">
+                                    {% block main_section_heading %}{% endblock %}
+                                </div>
+                                <div class="main-section__text">
+                                    {% block main_section_text %}{% endblock %}
+                                </div>
+                            </div>
+                            <div class="main-section__buttons">
+                                <div class="main-section__button">
+                                    <a href="" class="btn">
+                                        {% block main_section_button %}{% endblock %}
+                                    </a>
+                                </div>
+                                <div class="main-section__button">
+                                    <a href="https://zion.ae/login/" class="btn btn_transparent btn_arrow">
+                                        {% block link_text %}{% endblock %}
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="main-page__content">
+                <div class="wrapper">
+                    <div class="main-page__solutions">
+                        <div class="solutions">
+                            <div class="solutions__info">
+                                <div class="info-item info-item_solutions">
+                                    <div class="info-item__heading">
+                                        {% block info_heading %}{% endblock %}
+                                    </div>
+                                    <div class="info-item__text">
+                                        {% block info_text %}{% endblock %}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="solutions__items">
+                                <div class="items-list items-list_solutions">
+                                    <div class="items-list__item">
+                                        <div class="info-item info-item_solution info-item_integration">
+                                            <div class="info-item__heading">
+                                                {% block info_item_one_heading %}{% endblock %}
+                                            </div>
+                                            <div class="info-item__text">
+                                                {% block info_item_one_text %}{% endblock %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="items-list__item">
+                                        <div class="info-item info-item_solution info-item_secure">
+                                            <div class="info-item__heading">
+                                                {% block info_item_two_heading %}{% endblock %}
+                                            </div>
+                                            <div class="info-item__text" style="max-width: 140px;white-space: normal;">
+                                                {% block info_item_two_text %}{% endblock %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="items-list__item">
+                                        <div class="info-item info-item_solution info-item_commission">
+                                            <div class="info-item__heading">
+                                                {% block info_item_three_heading %}{% endblock %}
+                                            </div>
+                                            <div class="info-item__text">
+                                                {% block info_item_three_text %}{% endblock %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="main-page__typo">
+                        <div class="main-page__heading">
+                            <div class="h1">
+                                {% block big_title_mid_screen_heading %}{% endblock %}
+                            </div>
+                        </div>
+                        <div class="main-page__text">
+                            <div class="p">
+                                {% block big_title_mid_screen_caption %}{% endblock %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="main-page__top-reasons">
+                        <div class="items-list items-list_default">
+                            <div class="items-list__item">
+                                <div class="info-item info-item_default info-item_support">
+                                    <div class="info-item__content">
+                                        <div class="info-item__heading">
+                                            {% block under_bigTitle_info_no1_heading %}{% endblock %}
+                                        </div>
+                                        <div class="info-item__text">
+                                            {% block under_bigTitle_info_no1_text %}{% endblock %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="items-list__item">
+                                <div class="info-item info-item_default info-item_analytics">
+                                    <div class="info-item__content">
+                                        <div class="info-item__heading">
+                                            {% block under_bigTitle_info_no2_heading %}{% endblock %}
+                                        </div>
+                                        <div class="info-item__text">
+                                            {% block under_bigTitle_info_no2_text %}{% endblock %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="items-list__item">
+                                <div class="info-item info-item_default info-item_withdrawal">
+                                    <div class="info-item__content">
+                                        <div class="info-item__heading">
+                                            {% block under_bigTitle_info_no3_heading %}{% endblock %}
+                                        </div>
+                                        <div class="info-item__text">
+                                            {% block under_bigTitle_info_no3_text %}{% endblock %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="main-page__middle-reasons">
+                        <div class="items-list items-list_middle-reasons">
+                            <div class="items-list__item">
+                                <div class="info-item info-item_middle">
+                                    <div class="info-item__heading">
+                                        {% block big_illustration_left_heading %}{% endblock %}
+                                    </div>
+                                    <div class="info-item__text">
+                                        {% block big_illustration_left_text %}{% endblock %}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="items-list__item">
+                                <div class="info-item info-item_middle">
+                                    <div class="info-item__heading">
+                                        {% block big_illustration_right_heading %}{% endblock %}
+                                    </div>
+                                    <div class="info-item__text">
+                                        {% block big_illustration_right_text %}{% endblock %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="main-page__bottom-reasons">
+                        <div class="items-list items-list_squares">
+                            <div class="items-list__item">
+                                <div class="info-item info-item_square info-item_internet">
+                                    <div class="info-item__heading">
+                                        {% block four_section_first_heading %}{% endblock %}
+                                    </div>
+                                    <div class="info-item__text">
+                                        {% block four_section_first_text %}{% endblock %}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="items-list__item">
+                                <div class="info-item info-item_square info-item_cross-border">
+                                    <div class="info-item__heading">
+                                        {% block four_section_second_heading %}{% endblock %}
+                                    </div>
+                                    <div class="info-item__text">
+                                        {% block four_section_second_text %}{% endblock %}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="items-list__item">
+                                <div class="info-item info-item_square info-item_security">
+                                    <div class="info-item__heading">
+                                        {% block four_section_third_heading %}{% endblock %}
+                                    </div>
+                                    <div class="info-item__text">
+                                        {% block four_section_third_text %}{% endblock %}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="items-list__item">
+                                <div class="info-item info-item_square info-item_payments">
+                                    <div class="info-item__heading">
+                                        {% block four_section_fourth_heading %}{% endblock %}
+                                    </div>
+                                    <div class="info-item__text">
+                                        {% block four_section_fourth_text %}{% endblock %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="main-page__stats">
+                        <div class="items-list items-list_stats">
+                            <div class="items-list__item">
+                                <div class="info-item info-item_stat">
+                                    <div class="info-item__heading">
+                                        {% block four_span_first_title %}{% endblock %}
+                                    </div>
+                                    <div class="info-item__text">
+                                        {% block four_span_first_caption %}{% endblock %}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="items-list__item">
+                                <div class="info-item info-item_stat">
+                                    <div class="info-item__heading">
+                                        {% block four_span_second_title %}{% endblock %}
+                                    </div>
+                                    <div class="info-item__text">
+                                        {% block four_span_second_caption %}{% endblock %}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="items-list__item">
+                                <div class="info-item info-item_stat">
+                                    <div class="info-item__heading">
+                                        {% block four_span_third_title %}{% endblock %}
+                                    </div>
+                                    <div class="info-item__text">
+                                        {% block four_span_third_caption %}{% endblock %}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="items-list__item">
+                                <div class="info-item info-item_stat">
+                                    <div class="info-item__heading">
+                                        {% block four_span_fourth_title %}{% endblock %}
+                                    </div>
+                                    <div class="info-item__text">
+                                        {% block four_span_fourth_caption %}{% endblock %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="main-page__get-started">
+                        <div class="get-started-block">
+                            <div class="get-started-block__heading">
+                                {% block before_footer_image_title %}{% endblock %}
+                            </div>
+                            <div class="get-started-block__text">
+                                {% block before_footer_image_description %}{% endblock %}
+                            </div>
+                            <div class="get-started-block__button">
+                                <a href="" class="btn btn_arrow">
+                                    {% block before_footer_image_button %}{% endblock %}
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
