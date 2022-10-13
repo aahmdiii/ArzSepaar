@@ -344,7 +344,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         url_path="create-with-password",
     )
     def create_with_password(self, request: Request) -> Response:
-        data = request.data.dict()
+        data = dict(request.data)
         password = data.pop("password")
         is_valid = self.request.user.check_password(password)
         if not is_valid:
@@ -378,7 +378,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         except ValidationError:
             return Response(None, status=status.HTTP_404_NOT_FOUND)
 
-        data = request.data.dict()
+        data = dict(request.data)
         password = data.pop("password")
         is_valid = self.request.user.check_password(password)
         if not is_valid:
