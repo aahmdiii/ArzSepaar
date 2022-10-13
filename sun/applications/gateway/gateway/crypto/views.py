@@ -270,12 +270,12 @@ class SelfOrderViewSet(ReadOnlyModelViewSet):
         orders_total_worth = countable_orders.aggregate(Sum("fiat_amount"))[
             "fiat_amount__sum"
         ]
-        orders_total_worth /= (10 ** PRICE_DECIMALS)
 
         orders_total_worth_int: int
         if orders_total_worth is None:
             orders_total_worth_int = 0
         else:
+            orders_total_worth /= (10 ** PRICE_DECIMALS)
             orders_total_worth_int = orders_total_worth
 
         result = {"total": int(orders_total_worth_int)}
