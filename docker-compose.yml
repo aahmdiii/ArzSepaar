@@ -84,7 +84,7 @@ services:
     environment:
       - NETWORK=Tron
       - COIN=TRX
-      - WALLET_TTL=600
+      - WALLET_TTL=300
       - INTERVAL=1
       - BLOCKCHAIN_API_URL=http://tron-api
       - GATEWAY_URL=http://gateway
