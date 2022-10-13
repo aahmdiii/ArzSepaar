@@ -42,9 +42,9 @@ async def post_transaction(request: Request) -> Response:
 
     tx_hash = bitcoin.send_tx(
         priv_key=validated.private_key,
-        sender=validated.from_address,
-        receiver=validated.to_address,
-        amount=validated.value,
+        sender=validated.sender,
+        receiver=validated.receiver,
+        amount=validated.amount,
     )
 
     return JSONResponse({"tx_hash": tx_hash})

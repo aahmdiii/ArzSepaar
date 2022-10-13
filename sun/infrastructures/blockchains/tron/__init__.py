@@ -80,10 +80,10 @@ class TronRepo(BlockchainAdapterInterface):
 
         return block
 
-    def send_tx(self, *, priv_key, sender, receiver, amount, token=None):
+    def send_tx(self, *, priv_key, sender, receiver, amount, coin=None):
         private_key_obj = PrivateKey.fromhex(hex_str=priv_key)
 
-        if token is None:
+        if coin is None:
             partial_transaction = self._create_trx_transfer(
                 sender=sender,
                 receiver=receiver,
@@ -94,7 +94,7 @@ class TronRepo(BlockchainAdapterInterface):
                 sender=sender,
                 receiver=receiver,
                 amount=amount,
-                token=token,
+                token=coin,
             )
 
         txn = partial_transaction.build().sign(private_key_obj).broadcast()

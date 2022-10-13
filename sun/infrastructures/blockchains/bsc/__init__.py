@@ -88,7 +88,7 @@ class BSCAdapter(BlockchainAdapterInterface):
 
         return block
 
-    def send_tx(self, *, priv_key: str, sender: str, receiver: str, amount: int, token: str = "") -> str:
+    def send_tx(self, *, priv_key: str, sender: str, receiver: str, amount: int, coin: str = "") -> str:
         account: LocalAccount = self.w3.eth.account.privateKeyToAccount(priv_key)
         tx_dict: dict = {
             "nonce": self.w3.eth.get_transaction_count(account.address),
@@ -97,14 +97,14 @@ class BSCAdapter(BlockchainAdapterInterface):
             "chainId": 56,
         }
 
-        if token == "":
+        if coin == "":
             tx_dict |= {
                 "to": receiver,
                 "value": amount,
                 "data": b"",
             }
         else:
-            tx_dict = self._generate_contract_tx_dict(account, receiver, amount, token)
+            tx_dict = self._generate_contract_tx_dict(account, receiver, amount, coin)
 
         gas: Wei = self.w3.eth.estimate_gas(tx_dict)
         tx_dict["gas"] = gas

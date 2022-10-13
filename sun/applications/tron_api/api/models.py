@@ -7,7 +7,8 @@ class BlockValidator(PydanticValidator):
 
 class TransactionValidator(PydanticValidator):
     private_key: str
-    from_address: str
-    to_address: str
-    value: int
-    contract: str = None
+    sender: str
+    receiver: str
+    amount: int
+    coin: str = None
+

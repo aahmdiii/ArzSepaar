@@ -41,10 +41,10 @@ async def post_transaction(request: Request) -> Response:
 
     tx_hash = tron.send_tx(
         priv_key=validated.private_key,
-        sender=validated.from_address,
-        receiver=validated.to_address,
-        amount=validated.value,
-        token=validated.contract,
+        sender=validated.sender,
+        receiver=validated.receiver,
+        amount=validated.amount,
+        coin=validated.coin,
     )
 
     return JSONResponse({"tx_hash": tx_hash})
