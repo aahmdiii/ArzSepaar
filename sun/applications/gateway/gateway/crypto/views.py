@@ -55,7 +55,8 @@ from sun.applications.gateway.gateway.crypto.serializers import (
     TransactionSerializer,
     PublicShopSerializer,
     SelfShopSerializer,
-    SelfCreateOrUpdateShopWithPasswordSerializer,
+    SelfCreateShopWithPasswordSerializer,
+    SelfUpdateShopWithPasswordSerializer,
     PublicTransactionSerializer
 )
 from sun.applications.gateway.gateway.crypto.settings import PRICE_DECIMALS
@@ -227,7 +228,6 @@ class SelfOrderViewSet(ReadOnlyModelViewSet):
         orders_total_worth = countable_orders.aggregate(Sum("fiat_amount"))[
             "fiat_amount__sum"
         ]
-        orders_total_worth /= (10 ** PRICE_DECIMALS)
 
         orders_grouped_by = countable_orders.values("network").annotate(
             network_total=Sum("fiat_amount") / (10 ** PRICE_DECIMALS),
@@ -243,6 +243,7 @@ class SelfOrderViewSet(ReadOnlyModelViewSet):
 
         results: list = []
         if orders_total_worth:
+            orders_total_worth /= (10 ** PRICE_DECIMALS)
             results = orders_grouped_by_extended.annotate(
                 percent=(F("network_total_float") / orders_total_worth) * 100
             )
@@ -328,6 +329,9 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
     serializer_class = SelfShopSerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     ordering_fields = ["created_at"]
+    filterset_fields = [
+        "name"
+    ]
 
     def get_queryset(self) -> QuerySet:
         user = self.request.user
@@ -336,10 +340,44 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
     @action(
         methods=["post"],
         detail=False,
-        serializer_class=SelfCreateOrUpdateShopWithPasswordSerializer,
-        url_path="create-or-update-with-password",
+        serializer_class=SelfCreateShopWithPasswordSerializer,
+        url_path="create-with-password",
     )
-    def create_or_update_with_password(self, request: Request) -> Response:
+    def create_with_password(self, request: Request) -> Response:
+        data = request.data.dict()
+        password = data.pop("password")
+        is_valid = self.request.user.check_password(password)
+        if not is_valid:
+            return Response(None, status=status.HTTP_403_FORBIDDEN, )
+
+        data = {
+            **data,
+            "owner": request.user.id,
+            "is_shop_active": True,
+        }
+
+        serializer = ShopSerializer(data=data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(serializer.data, status=HTTP_201_CREATED)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=SelfUpdateShopWithPasswordSerializer,
+        url_path="update-with-password",
+    )
+    def update_with_password(
+            self,
+            request: Request,
+            pk=None
+    ) -> Response:
+        instance: Shop
+        try:
+            instance = Shop.objects.get(id=pk)
+        except ValidationError:
+            return Response(None, status=status.HTTP_404_NOT_FOUND)
+
         data = request.data.dict()
         password = data.pop("password")
         is_valid = self.request.user.check_password(password)
@@ -353,24 +391,13 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         if "is_shop_active" not in data:
             data["is_shop_active"] = False
 
-        if data["id"]:
-            try:
-                instance = Shop.objects.get(id=data["id"])
+        if not data["name"]:
+            data["name"] = instance.name
 
-                if not data["name"]:
-                    data["name"] = instance.name
-
-                serializer = ShopSerializer(
-                    instance=instance,
-                    data=data
-                )
-            except ValidationError:
-                return Response(None, status=status.HTTP_404_NOT_FOUND)
-        else:
-            serializer = ShopSerializer(
-                data=data
-            )
-
+        serializer = ShopSerializer(
+            instance=instance,
+            data=data
+        )
         serializer.is_valid(raise_exception=True)
         serializer.save()
         return Response(serializer.data, status=HTTP_201_CREATED)

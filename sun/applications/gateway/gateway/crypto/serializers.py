@@ -303,8 +303,13 @@ class SelfShopSerializer(ShopSerializer):
 
 
 # noinspection PyAbstractClass
-class SelfCreateOrUpdateShopWithPasswordSerializer(Serializer):
-    id: UUIDField = UUIDField()
+class SelfCreateShopWithPasswordSerializer(Serializer):
+    name: CharField = CharField(required=True)
+    password = CharField(required=True)
+
+
+# noinspection PyAbstractClass
+class SelfUpdateShopWithPasswordSerializer(Serializer):
     name: CharField = CharField(required=True)
     is_shop_active: BooleanField = BooleanField()
     password = CharField(required=True)
