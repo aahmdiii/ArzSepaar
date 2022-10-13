@@ -196,11 +196,11 @@ class PublicOrderSerializer(BaseSerializer):
 
     @staticmethod
     def get_fiat_amount(obj):
-        return obj.fiat_amount / (10 ** PRICE_DECIMALS)
+        return f"{obj.fiat_amount / (10 ** PRICE_DECIMALS):f}"
 
     @staticmethod
     def get_expected_amount(obj):
-        return obj.expected_amount / (10 ** obj.coin.decimals)
+        return f"{obj.expected_amount / (10 ** obj.coin.decimals):f}"
 
 
 # noinspection PyAbstractClass
