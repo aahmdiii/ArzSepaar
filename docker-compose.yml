@@ -62,7 +62,7 @@ services:
     environment:
       - TRON_API_KEY=${TRON_API_KEY?}
       - NETWORK=mainnet
-  btc-extractor:
+  bitcoin-btc-extractor:
     image: ghcr.io/solarina/extractor
     restart: always
     environment:
@@ -78,7 +78,7 @@ services:
       - rabbit
       - bitcoin-api
       - gateway
-  trx-extractor:
+  tron-trx-extractor:
     image: ghcr.io/solarina/extractor
     restart: always
     environment:
@@ -92,7 +92,7 @@ services:
       - rabbit
       - tron-api
       - gateway
-  btc-transporter:
+  bitcoin-transporter:
     image: ghcr.io/solarina/transporter
     restart: always
     environment:
@@ -107,7 +107,7 @@ services:
       - rabbit
       - bitcoin-api
       - gateway
-  trx-transporter:
+  tron-transporter:
     image: ghcr.io/solarina/transporter
     restart: always
     environment:
