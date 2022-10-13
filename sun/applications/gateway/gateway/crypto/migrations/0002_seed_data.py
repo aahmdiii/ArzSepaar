@@ -28,6 +28,20 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
         fluctuate=0.02,
         decimals=8,
     )
+    bnb = coin.objects.create(
+        name="BNB",
+        code="BNB",
+        price=2701700000000,
+        fluctuate=0.02,
+        decimals=8,
+    )
+    busd = coin.objects.create(
+        name="Binance USD",
+        code="BUSD",
+        price=10000000000,
+        fluctuate=0.0,
+        decimals=18,
+    )
 
     tron = network.objects.create(
         name="Tron",
@@ -41,6 +55,13 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
         api_endpoint="http://bitcoin-api/wallet/",
     )
     bitcoin.coins.add(btc)
+
+    binance = network.objects.create(
+        name="Binance",
+        api_endpoint="http://bsc-api/wallet/",
+    )
+    binance.add(bnb)
+    binance.add(busd)
 
 
 class Migration(migrations.Migration):
