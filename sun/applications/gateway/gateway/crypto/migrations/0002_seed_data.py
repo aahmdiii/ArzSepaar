@@ -31,14 +31,14 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
 
     tron = network.objects.create(
         name="Tron",
-        api_endpoint="http://tron-api/wallets/",
+        api_endpoint="http://tron-api/wallet/",
     )
     tron.coins.add(usdt)
     tron.coins.add(trx)
 
     bitcoin = network.objects.create(
         name="Bitcoin",
-        api_endpoint="http://bitcoin-api/wallets/",
+        api_endpoint="http://bitcoin-api/wallet/",
     )
     bitcoin.coins.add(btc)
 
