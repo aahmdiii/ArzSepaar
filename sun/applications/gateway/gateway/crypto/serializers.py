@@ -1,3 +1,5 @@
+from uuid import uuid4
+
 import requests
 from django.core.exceptions import ObjectDoesNotExist
 from rest_framework.fields import (
@@ -31,6 +33,7 @@ from sun.applications.gateway.gateway.crypto.models import (
 )
 from sun.applications.gateway.gateway.crypto.settings import (
     PRICE_DECIMALS,
+    FAKE_WALLET,
 )
 
 
@@ -246,13 +249,19 @@ class PublicGenerateOrderSerializer(Serializer):
     # TODO: move logic to model layer
     def create(self, validated_data: dict) -> Order:
         network = validated_data["network"]
-        try:
-            resp = requests.get(network.api_endpoint)
-        except requests.exceptions.ConnectionError:
-            raise ServiceUnavailable(
-                detail=f"{network.name} API is unavailable"
-            )
-        data = resp.json()
+        if not FAKE_WALLET:
+            try:
+                resp = requests.get(network.api_endpoint)
+                data = resp.json()
+            except requests.exceptions.ConnectionError:
+                raise ServiceUnavailable(
+                    detail=f"{network.name} API is unavailable"
+                )
+        else:
+            data = {
+                "address": str(uuid4()),
+                "private_key": str(uuid4()),
+            }
 
         coin = validated_data["coin"]
         try:
