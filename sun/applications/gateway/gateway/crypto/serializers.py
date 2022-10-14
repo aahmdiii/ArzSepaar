@@ -2,6 +2,7 @@ from uuid import uuid4
 
 import requests
 from django.core.exceptions import ObjectDoesNotExist
+from rest_framework.exceptions import ValidationError
 from rest_framework.fields import (
     CharField,
     FloatField,
@@ -22,7 +23,6 @@ from rest_framework.validators import UniqueValidator
 
 from sun.applications.gateway.gateway.crypto.exceptions import (
     ServiceUnavailable,
-    InvalidNetwork,
 )
 from sun.applications.gateway.gateway.crypto.models import (
     Coin,
@@ -267,7 +267,7 @@ class PublicGenerateOrderSerializer(Serializer):
         try:
             coin.networks.get(id=network.id)
         except ObjectDoesNotExist:
-            raise InvalidNetwork(
+            raise ValidationError(
                 detail=f"{network.name} network is not valid for selected coin"
             )
 
