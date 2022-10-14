@@ -271,12 +271,10 @@ class PublicGenerateOrderSerializer(Serializer):
                 detail=f"{network.name} network is not valid for selected coin"
             )
 
-        fiat_amount = validated_data["amount"]
+        fiat_amount = validated_data["amount"] * 10 ** PRICE_DECIMALS
 
         # TODO network fee and fluctuate should be added to expected amount
         expected_amount = (fiat_amount * 10 ** coin.decimals) // coin.price
-
-        fiat_amount *= 10 ** PRICE_DECIMALS
 
         order = Order.objects.create(
             shop=validated_data["shop"],
