@@ -124,7 +124,7 @@ if DEBUG:
     REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
         'rest_framework.authentication.BasicAuthentication',
     ]
-if DISABLE_CSRF:
+if DISABLE_CSRF and DEBUG:
     REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
         'sun.applications.gateway.gateway.account.authentication.CsrfExemptSessionAuthentication',  # noqa: E501
     ]
