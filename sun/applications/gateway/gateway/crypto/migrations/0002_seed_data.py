@@ -60,8 +60,8 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
         name="Binance",
         api_endpoint="http://bsc-api/wallet/",
     )
-    binance.add(bnb)
-    binance.add(busd)
+    binance.coins.add(bnb)
+    binance.coins.add(busd)
 
 
 class Migration(migrations.Migration):
