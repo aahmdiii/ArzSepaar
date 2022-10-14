@@ -1,3 +1,5 @@
+from time import sleep
+
 from sun.applications.transporter.settings import (
     RABBIT_URL,
     TRANSFER_QUEUE,
@@ -51,6 +53,8 @@ def sender(transaction: TimedTransaction):
         },
     )
     log.info(f"sender: retrieved order {order['receiver']}")
+
+    sleep(10)  # TODO: remove this
 
     private_key = order["private_key"]
     tx_hash = blockchain.send_transaction(
