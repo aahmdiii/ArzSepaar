@@ -174,6 +174,7 @@ class PublicCoinSerializer(BaseSerializer):
 class PublicOrderSerializer(BaseSerializer):
     network_name: CharField = CharField(source="network.name")
     coin_name: CharField = CharField(source="coin.name")
+    coin_code: CharField = CharField(source="coin.code")
     coin_decimals: CharField = CharField(source="coin.decimals")
     status: CharField = CharField(source='get_status_display', read_only=True)
     date: DateTimeField = DateTimeField(source="created_at")
@@ -188,6 +189,7 @@ class PublicOrderSerializer(BaseSerializer):
             "date",
             "network_name",
             "coin_name",
+            "coin_code",
             "coin_decimals",
             "fiat_amount",
             "expected_amount",
@@ -219,7 +221,7 @@ class MonthlyAverageSerializer(Serializer):
 # noinspection PyAbstractClass
 class PublicNetworkPercentageSerializer(Serializer):
     network_name: CharField = CharField()
-    coin_name: CharField = CharField()
+    coin_code: CharField = CharField()
     percent: FloatField = FloatField()
     network_total: IntegerField = IntegerField()
 

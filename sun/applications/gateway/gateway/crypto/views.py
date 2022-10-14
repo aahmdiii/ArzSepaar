@@ -232,7 +232,7 @@ class SelfOrderViewSet(ReadOnlyModelViewSet):
         orders_grouped_by = countable_orders.values("network").annotate(
             network_total=Sum("fiat_amount") / (10 ** PRICE_DECIMALS),
             network_name=F("network__name"),
-            coin_name=F("coin__name"),
+            coin_code=F("coin__code"),
         )
 
         orders_grouped_by_extended = orders_grouped_by.annotate(
