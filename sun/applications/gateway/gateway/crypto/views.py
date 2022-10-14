@@ -382,7 +382,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         password = data.pop("password")
         is_valid = self.request.user.check_password(password)
         if not is_valid:
-            return Response(None, status=status.HTTP_403_FORBIDDEN, )
+            return Response(None, status=status.HTTP_403_FORBIDDEN)
 
         data = {**data, "owner": request.user.id}
 
