@@ -9,8 +9,8 @@
     <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, maximum-scale=1.0"/>
     <meta name="format-detection" content="telephone=no"/>
     <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
-    <link rel="icon" href="{% static 'images/favicon.svg' %}" type="image/x-icon"/>
-    <link rel="stylesheet" href="{% static '/styles.css' %}">
+    <link rel="icon" href="{% static 'landing/images/favicon.svg' %}" type="image/x-icon"/>
+    <link rel="stylesheet" href="{% static 'landing/styles.css' %}">
 </head>
 <body>
 <div class="layout">
@@ -47,7 +47,7 @@
                             <div class="dropdown__item-selected">
                                 <a href="{% url 'home' %}" class="lang-item">
                                     <div class="lang-item__flag">
-                                        <img src="{% static 'images/png/lang_flag/en.png' %}" alt="english">
+                                        <img src="{% static 'landing/images/png/lang_flag/en.png' %}" alt="english">
                                     </div>
                                     <div class="lang-item__text">en</div>
                                 </a>
@@ -59,7 +59,7 @@
                                     <div class="dropdown__item">
                                         <a href="{% url 'ru_home' %}" class="lang-item">
                                             <div class="lang-item__flag">
-                                                <img src="{% static 'images/png/lang_flag/ru.png' %}" alt="russian">
+                                                <img src="{% static 'landing/images/png/lang_flag/ru.png' %}" alt="russian">
                                             </div>
                                             <div class="lang-item__text">ru</div>
                                         </a>
