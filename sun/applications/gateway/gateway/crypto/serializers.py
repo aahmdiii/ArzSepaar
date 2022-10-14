@@ -298,7 +298,7 @@ class PublicTransactionSerializer(Serializer):
 
     @staticmethod
     def get_amount(obj):
-        return obj.fiat_amount / (10 ** PRICE_DECIMALS)
+        return f"{obj.fiat_amount / (10 ** PRICE_DECIMALS):f}"
 
     # endregion
 
