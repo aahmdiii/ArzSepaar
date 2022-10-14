@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.4869a335.css",
-    "main.js": "/static/js/main.bb454f51.js",
+    "main.js": "/static/js/main.b848290f.js",
     "static/js/787.8fdbf57c.chunk.js": "/static/js/787.8fdbf57c.chunk.js",
     "static/media/Montserrat-Bold.otf": "/static/media/Montserrat-Bold.a6bc51efd33e2f7f1b95.otf",
     "static/media/Montserrat-SemiBold.otf": "/static/media/Montserrat-SemiBold.b4f6721ba1a251742ea6.otf",
@@ -28,11 +28,11 @@
     "static/media/xmr.svg": "/static/media/xmr.626fa5a7539c532c82634142e9dcd6ad.svg",
     "static/media/ltc.svg": "/static/media/ltc.1da04b485278ce10ca60e2e4e98791fe.svg",
     "main.4869a335.css.map": "/static/css/main.4869a335.css.map",
-    "main.bb454f51.js.map": "/static/js/main.bb454f51.js.map",
+    "main.b848290f.js.map": "/static/js/main.b848290f.js.map",
     "787.8fdbf57c.chunk.js.map": "/static/js/787.8fdbf57c.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.4869a335.css",
-    "static/js/main.bb454f51.js"
+    "static/js/main.b848290f.js"
   ]
 }
