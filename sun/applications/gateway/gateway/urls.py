@@ -68,6 +68,7 @@ urlpatterns: List[URLPattern | URLResolver]
 urlpatterns = [
     path("", include("django.contrib.auth.urls")),
     path("", include("sun.applications.gateway.gateway.frontend.urls")),
+    path("", include("sun.applications.gateway.gateway.moon.urls")),
     path("_api/", include(_api_router.urls)),
     path("api/", include(api_router.urls)),
     path("self/", include(self_router.urls)),

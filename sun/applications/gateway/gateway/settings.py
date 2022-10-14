@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     "sun.applications.gateway.gateway.crypto",
     "sun.applications.gateway.gateway.account",
     "sun.applications.gateway.gateway.frontend",
+    "sun.applications.gateway.gateway.moon",
 ]
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
@@ -77,7 +78,7 @@ TEMPLATES = [
         },
     },
 ]
-STATIC_URL = "/statics/"
+STATIC_URL = "/static/"
 ROOT_URLCONF = "sun.applications.gateway.gateway.urls"
 WSGI_APPLICATION = "sun.applications.gateway.gateway.wsgi.application"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
