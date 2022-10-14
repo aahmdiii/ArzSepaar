@@ -12,4 +12,7 @@ urlpatterns = [
     path('ru/', ru_index, name='ru_home'),
     path('', ru_index, name='services'),
     path('', ru_index, name='contacts'),
+    path('', ru_index, name='aml'),
+    path('', ru_index, name='pdp'),
+    path('', ru_index, name='cmp'),
 ]
