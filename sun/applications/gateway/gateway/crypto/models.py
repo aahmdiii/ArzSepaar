@@ -11,7 +11,6 @@ from django.db.models import (
     FloatField,
     ForeignKey,
     IntegerChoices,
-    TextChoices,
     Model,
     Q,
     SmallIntegerField,
@@ -129,10 +128,10 @@ class Order(BaseAbstractModel):
         MANUAL: int = 2
         REMISSION: int = 3
 
-    class Status(TextChoices):
-        PENDING: str = "pending"
-        COMPLETED: str = "completed"
-        CANCELED: str = "canceled"
+    class Status(IntegerChoices):
+        PENDING: int = 1
+        COMPLETED: int = 2
+        CANCELED: int = 3
 
     shop: ForeignKey = ForeignKey(
         to=Shop,
@@ -177,7 +176,7 @@ class Order(BaseAbstractModel):
     rejected_at: DateTimeField = DateTimeField(null=True)
     address: TextField = TextField(unique=True, db_index=True)
     private_key: TextField = TextField()
-    status: TextField = TextField(
+    status: SmallIntegerField = SmallIntegerField(
         choices=Status.choices,
         default=Status.PENDING,
         db_index=True
