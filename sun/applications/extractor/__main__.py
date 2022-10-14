@@ -4,7 +4,6 @@ from sun.applications.extractor.settings import (
     BLOCKCHAIN_API_URL,
     GATEWAY_URL,
     INTERVAL,
-    COIN,
     WALLET_TTL,
     NETWORK,
     RABBIT_URL,
@@ -28,7 +27,6 @@ def main():
     while True:
         wallets = gateway.get_active_wallets(
             network=NETWORK,
-            coin=COIN,
             ttl=WALLET_TTL,
         )
         log.info(f"found {len(wallets)} active wallets")
@@ -55,12 +53,7 @@ def main():
             addresses.append(wallet.address)
 
         for transaction in block.transactions:
-            condition = (
-                transaction["coin"] == COIN
-                and
-                transaction["receiver"] in addresses
-            )
-            if condition:
+            if transaction["receiver"] in addresses:
                 log.info(f"found transaction ({transaction['hash']})")
                 timed_transaction = dict(transaction) | {"time": block.time}
                 transporter.transfer_transaction(

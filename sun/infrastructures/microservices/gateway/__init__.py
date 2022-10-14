@@ -49,7 +49,6 @@ class GatewayAdapter:
         self,
         *,
         network: str,
-        coin: str,
         ttl: int,
     ) -> List[Wallet] | None:
         n_seconds_ago = str(datetime.utcnow() - timedelta(seconds=ttl))
@@ -57,7 +56,6 @@ class GatewayAdapter:
         orders = self.get_orders(
             filter_={
                 "limit": 1000,
-                "coin__code": coin,
                 "network__name": network,
                 "created_at__gt": n_seconds_ago,
             },
