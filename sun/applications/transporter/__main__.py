@@ -19,15 +19,15 @@ from sun.interfaces.log import log
 blockchain = BlockchainAdapter(api_url=BLOCKCHAIN_API_URL)
 gateway = GatewayAdapter(api_url=GATEWAY_URL)
 rabbit_connection = RabbitConnection(url=RABBIT_URL)
-transfer_rabbit = RabbitAdapter(
+transfer_queue = RabbitAdapter(
     connection=rabbit_connection,
     queue=TRANSFER_QUEUE,
 )
-send_rabbit = RabbitAdapter(
+send_queue = RabbitAdapter(
     connection=rabbit_connection,
     queue=SEND_QUEUE,
 )
-bank_rabbit = RabbitAdapter(
+bank_queue = RabbitAdapter(
     connection=rabbit_connection,
     queue=BANK_QUEUE,
 )
@@ -39,10 +39,10 @@ def transporter(transaction: TimedTransaction):
 
     coin = transaction["coin"]
     if NATIVE_COIN != coin:
-        bank_rabbit.publish(transaction)
+        bank_queue.publish(transaction)
         log.info(f"transaction {transaction['hash']} sent to the banker")
 
-    send_rabbit.publish(transaction)
+    send_queue.publish(transaction)
     log.info(f"transaction {transaction['hash']} sent to the sender")
 
 
@@ -52,7 +52,7 @@ def sender(transaction: TimedTransaction):
             "receiver": transaction["receiver"],
         },
     )
-    log.info(f"sender: retrieved order {order['receiver']}")
+    log.info(f"sender: retrieved order {order['address']}")
 
     sleep(10)  # TODO: remove this
 
@@ -73,9 +73,9 @@ def banker(transaction: TimedTransaction):
 
 
 def main():
-    transfer_rabbit.consume(transporter)
-    send_rabbit.consume(sender)
-    bank_rabbit.consume(banker)
+    transfer_queue.consume(transporter)
+    send_queue.consume(sender)
+    bank_queue.consume(banker)
 
     rabbit_connection.start_consuming()
 
