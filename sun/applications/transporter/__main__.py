@@ -70,9 +70,14 @@ def sender(transaction: TimedTransaction):
 
 
 def banker(transaction: TimedTransaction):
+    _transaction = {
+        "sender": transaction["sender"],
+        "receiver": transaction["receiver"],
+        "amount": transaction["amount"],
+    }
     tx_hash = blockchain.send_transaction(
         priv_key=BANK_PRIVATE_KEY,
-        transaction=transaction,
+        transaction=_transaction,
     )
     log.info(f"banker: sent {tx_hash} to blockchain")
 
