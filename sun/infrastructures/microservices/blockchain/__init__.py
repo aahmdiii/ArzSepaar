@@ -26,7 +26,7 @@ class BlockchainAdapter:
 
         return block
 
-    def send_transaction(self, priv_key: str, transaction: Transaction) -> dict:
+    def send_transaction(self, priv_key: str, transaction: dict) -> dict:
         data = dict(transaction) | {"private_key": priv_key}
         result = self.rest.post(url="/transaction/", data=data)
 

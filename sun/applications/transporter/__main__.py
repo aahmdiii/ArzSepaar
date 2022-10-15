@@ -56,10 +56,15 @@ def sender(transaction: TimedTransaction):
 
     sleep(10)  # TODO: remove this
 
+    _transaction = {
+        "sender": transaction["sender"],
+        "receiver": transaction["receiver"],
+        "amount": transaction["amount"],
+    }
     private_key = order["private_key"]
     tx_hash = blockchain.send_transaction(
         priv_key=private_key,
-        transaction=transaction,
+        transaction=_transaction,
     )
     log.info(f"sender: sent {tx_hash} to blockchain")
 
