@@ -62,32 +62,30 @@ services:
     environment:
       - TRON_API_KEY=${TRON_API_KEY?}
       - NETWORK=mainnet
-  bitcoin-btc-extractor:
+  bitcoin-extractor:
     image: ghcr.io/solarina/extractor
     restart: always
     environment:
       - BLOCKCHAIN_API_URL=http://bitcoin-api
       - GATEWAY_URL=http://gateway
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=btc-transfer-transactions
+      - QUEUE=bitcoin-transfer-transactions
       - NETWORK=Bitcoin
-      - COIN=BTC
       - WALLET_TTL=600
       - INTERVAL=300
     depends_on:
       - rabbit
       - bitcoin-api
       - gateway
-  tron-trx-extractor:
+  tron-extractor:
     image: ghcr.io/solarina/extractor
     restart: always
     environment:
       - BLOCKCHAIN_API_URL=http://tron-api
       - GATEWAY_URL=http://gateway
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=trx-transfer-transactions
+      - QUEUE=tron-transfer-transactions
       - NETWORK=Tron
-      - COIN=TRX
       - WALLET_TTL=300
       - INTERVAL=1
     depends_on:
@@ -101,9 +99,9 @@ services:
       - BLOCKCHAIN_API_URL=http://bitcoin-api/
       - GATEWAY_URL=http://gateway/
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - TRANSFER_QUEUE=btc-transfer-transactions
-      - SEND_QUEUE=btc-send-transactions
-      - BANK_QUEUE=btc-bank-transactions
+      - TRANSFER_QUEUE=bitcoin-transfer-transactions
+      - SEND_QUEUE=bitcoin-send-transactions
+      - BANK_QUEUE=bitcoin-bank-transactions
       - NATIVE_COIN=BTC
     depends_on:
       - rabbit
@@ -116,9 +114,9 @@ services:
       - BLOCKCHAIN_API_URL=http://tron-api/
       - GATEWAY_URL=http://gateway/
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - TRANSFER_QUEUE=btc-transfer-transactions
-      - SEND_QUEUE=btc-send-transactions
-      - BANK_QUEUE=btc-bank-transactions
+      - TRANSFER_QUEUE=tron-transfer-transactions
+      - SEND_QUEUE=tron-send-transactions
+      - BANK_QUEUE=tron-bank-transactions
       - NATIVE_COIN=TRX
     depends_on:
       - rabbit
