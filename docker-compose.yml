@@ -62,6 +62,13 @@ services:
     environment:
       - TRON_API_KEY=${TRON_API_KEY?}
       - NETWORK=mainnet
+  bsc-api:
+    image: ghcr.io/solarina/bsc-api
+    restart: always
+    ports:
+      - "3003:80"
+    environment:
+      - RPC_URL=${BSC_RPC_URL?}
   bitcoin-extractor:
     image: ghcr.io/solarina/extractor
     restart: always
@@ -92,6 +99,21 @@ services:
       - rabbit
       - tron-api
       - gateway
+  bsc-extractor:
+    image: ghcr.io/solarina/extractor
+    restart: always
+    environment:
+      - BLOCKCHAIN_API_URL=http://bsc-api
+      - GATEWAY_URL=http://gateway
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - QUEUE=bsc-transfer-transactions
+      - NETWORK=Binance
+      - WALLET_TTL=300
+      - INTERVAL=1
+    depends_on:
+      - rabbit
+      - bsc-api
+      - gateway
   bitcoin-transporter:
     image: ghcr.io/solarina/transporter
     restart: always
@@ -121,4 +143,19 @@ services:
     depends_on:
       - rabbit
       - tron-api
+      - gateway
+  bsc-transporter:
+    image: ghcr.io/solarina/transporter
+    restart: always
+    environment:
+      - BLOCKCHAIN_API_URL=http://bsc-api/
+      - GATEWAY_URL=http://gateway/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - TRANSFER_QUEUE=bsc-transfer-transactions
+      - SEND_QUEUE=bsc-send-transactions
+      - BANK_QUEUE=bsc-bank-transactions
+      - NATIVE_COIN=BNB
+    depends_on:
+      - rabbit
+      - bsc-api
       - gateway
