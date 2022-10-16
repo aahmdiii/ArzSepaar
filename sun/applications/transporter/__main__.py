@@ -11,6 +11,7 @@ from sun.applications.transporter.settings import (
     BANK_PRIVATE_KEY,
     MAX_FEE,
     BANK_ADDRESS,
+    HOT_WALLET,
 )
 from sun.entities import TimedTransaction
 from sun.infrastructures.microservices.blockchain import BlockchainAdapter
@@ -59,8 +60,8 @@ def sender(transaction: TimedTransaction):
     sleep(10)  # TODO: remove this
 
     _transaction = {
-        "sender": transaction["sender"],
-        "receiver": transaction["receiver"],
+        "sender": transaction["receiver"],
+        "receiver": HOT_WALLET,
         "amount": transaction["amount"],
     }
     private_key = order["private_key"]
