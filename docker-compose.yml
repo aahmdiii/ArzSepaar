@@ -126,6 +126,8 @@ services:
       - BANK_QUEUE=bitcoin-bank-transactions
       - NATIVE_COIN=BTC
       - BANK_PRIVATE_KEY=${BITCOIN_BANK_PRIVATE_KEY?}
+      - BANK_ADDRESS=${BITCOIN_BANK_ADDRESS?}
+      - MAX_FEE=${BITCOIN_MAX_FEE?}
     depends_on:
       - rabbit
       - bitcoin-api
@@ -142,6 +144,8 @@ services:
       - BANK_QUEUE=tron-bank-transactions
       - NATIVE_COIN=TRX
       - BANK_PRIVATE_KEY=${TRON_BANK_PRIVATE_KEY?}
+      - BANK_ADDRESS=${TRON_BANK_ADDRESS?}
+      - MAX_FEE=${TRON_MAX_FEE?}
     depends_on:
       - rabbit
       - tron-api
@@ -157,6 +161,9 @@ services:
       - SEND_QUEUE=bsc-send-transactions
       - BANK_QUEUE=bsc-bank-transactions
       - NATIVE_COIN=BNB
+      - BANK_PRIVATE_KEY=${BSC_BANK_PRIVATE_KEY?}
+      - BANK_ADDRESS=${BSC_BANK_ADDRESS?}
+      - MAX_FEE=${BSC_MAX_FEE?}
     depends_on:
       - rabbit
       - bsc-api
