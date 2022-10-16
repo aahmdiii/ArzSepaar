@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+set -eou pipefail
+
+./pants publish sun/applications/gateway:docker
+./pants publish sun/applications/bitcoin_api:docker
+./pants publish sun/applications/tron_api:docker
+./pants publish sun/applications/bsc_api:docker
+./pants publish sun/applications/extractor:docker
+./pants publish sun/applications/transporter:docker
