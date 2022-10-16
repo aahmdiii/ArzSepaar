@@ -125,6 +125,7 @@ services:
       - SEND_QUEUE=bitcoin-send-transactions
       - BANK_QUEUE=bitcoin-bank-transactions
       - NATIVE_COIN=BTC
+      - BANK_PRIVATE_KEY=${BITCOIN_BANK_PRIVATE_KEY?}
     depends_on:
       - rabbit
       - bitcoin-api
@@ -140,6 +141,7 @@ services:
       - SEND_QUEUE=tron-send-transactions
       - BANK_QUEUE=tron-bank-transactions
       - NATIVE_COIN=TRX
+      - BANK_PRIVATE_KEY=${TRON_BANK_PRIVATE_KEY?}
     depends_on:
       - rabbit
       - tron-api

@@ -1,6 +1,7 @@
 import time
 
 from sun.applications.extractor.settings import (
+    DEBUG,
     BLOCKCHAIN_API_URL,
     GATEWAY_URL,
     INTERVAL,
@@ -8,6 +9,7 @@ from sun.applications.extractor.settings import (
     NETWORK,
     RABBIT_URL,
     QUEUE,
+    START_BLOCK,
 )
 from sun.infrastructures.microservices.blockchain import (
     BlockchainAdapter,
@@ -24,6 +26,9 @@ transporter = TransporterAdapter(rabbit_url=RABBIT_URL, queue=QUEUE)
 
 def main():
     last_height = None
+    if DEBUG and START_BLOCK:
+        last_height = START_BLOCK
+
     while True:
         wallets = gateway.get_active_wallets(
             network=NETWORK,
