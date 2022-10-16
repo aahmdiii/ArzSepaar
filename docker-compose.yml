@@ -126,9 +126,6 @@ services:
       - BANK_QUEUE=bitcoin-bank-transactions
       - NATIVE_COIN=BTC
       - HOT_WALLET=${BITCOIN_HOT_WALLET?}
-      - BANK_PRIVATE_KEY=${BITCOIN_BANK_PRIVATE_KEY?}
-      - BANK_ADDRESS=${BITCOIN_BANK_ADDRESS?}
-      - MAX_FEE=${BITCOIN_MAX_FEE?}
     depends_on:
       - rabbit
       - bitcoin-api
