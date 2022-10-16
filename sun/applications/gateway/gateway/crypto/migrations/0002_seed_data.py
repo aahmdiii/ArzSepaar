@@ -33,7 +33,7 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
         code="BNB",
         price=2701700000000,
         fluctuate=0.02,
-        decimals=8,
+        decimals=18,
     )
     busd = coin.objects.create(
         name="Binance USD",
