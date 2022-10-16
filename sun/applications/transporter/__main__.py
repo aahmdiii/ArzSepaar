@@ -9,6 +9,8 @@ from sun.applications.transporter.settings import (
     BLOCKCHAIN_API_URL,
     GATEWAY_URL,
     BANK_PRIVATE_KEY,
+    MAX_FEE,
+    BANK_ADDRESS,
 )
 from sun.entities import TimedTransaction
 from sun.infrastructures.microservices.blockchain import BlockchainAdapter
@@ -71,9 +73,9 @@ def sender(transaction: TimedTransaction):
 
 def banker(transaction: TimedTransaction):
     _transaction = {
-        "sender": transaction["sender"],
+        "sender": BANK_ADDRESS,
         "receiver": transaction["receiver"],
-        "amount": transaction["amount"],
+        "amount": MAX_FEE,
     }
     tx_hash = blockchain.send_transaction(
         priv_key=BANK_PRIVATE_KEY,
