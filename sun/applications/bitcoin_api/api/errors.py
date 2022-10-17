@@ -1,34 +1,42 @@
-from requests import HTTPError
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 
-from sun.infrastructures.blockchains.bitcoin import NowNodesError
+from sun.infrastructures.blockchains.bitcoin import (
+    NowNodesError,
+    NetworkError,
+    BlockChainError,
+    BlockNotFoundError,
+    InsufficientBalanceError,
+)
 from sun.interfaces.rest.errors import pydantic_validation_handlers
 
 
-async def http_error(request: Request, exc: HTTPError):
-    match exc.strerror:
-        case '{"error":"Block not found, Block not found"}\n':
-            return JSONResponse(
-                content={"details": "block not found"},
-                status_code=444,
-            )
-        case _:
-            return JSONResponse(
-                status_code=exc.errno,
-                content={"details": f"requests: {exc.strerror}"},
-            )
-
-
-async def now_nodes_error(request: Request, exc: NowNodesError):
+async def internal_error(request: Request, exc: Exception):
     return JSONResponse(
         content={"details": str(exc)},
         status_code=500,
     )
 
 
+async def block_not_found_error(request: Request, exc: BlockNotFoundError):
+    return JSONResponse(
+        content={"details": str(exc)},
+        status_code=444,
+    )
+
+
+async def insufficient_balance_error(request: Request, exc: InsufficientBalanceError):
+    return JSONResponse(
+        content={"details": str(exc)},
+        status_code=400,
+    )
+
+
 exception_handlers = {
-    HTTPError: http_error,
-    NowNodesError: now_nodes_error,
+    NowNodesError: internal_error,
+    BlockChainError: internal_error,
+    NetworkError: internal_error,
+    BlockNotFoundError: block_not_found_error,
+    InsufficientBalanceError: insufficient_balance_error,
     **pydantic_validation_handlers
 }

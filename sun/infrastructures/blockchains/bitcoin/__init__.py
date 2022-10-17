@@ -13,10 +13,17 @@ from bitcoinlib.wallets import (  # type: ignore
     wallet_delete_if_exists,
 )
 
-from sun.infrastructures.blockchains.bitcoin.exceptions import NowNodesError
+from sun.entities import BlockchainAdapterInterface, Wallet, Block, HashedTransaction
+from sun.infrastructures.blockchains.bitcoin.exceptions import (
+    NowNodesError,
+    BlockNotFoundError,
+    NetworkError,
+    BlockChainError,
+    InsufficientBalanceError,
+)
+from sun.infrastructures.networks.http import HTTPError
 from sun.infrastructures.networks.jsonrpc import JsonRpc
 from sun.infrastructures.networks.rest import Rest
-from sun.entities import BlockchainAdapterInterface, Wallet, Block, HashedTransaction
 
 BASE_URL = "https://btcbook.nownodes.io/api/"
 BASE_URL_TESTNET = "https://btcbook-testnet.nownodes.io/api/"
@@ -89,19 +96,14 @@ class BitcoinRepo(BlockchainAdapterInterface):
 
         return block
 
-    # TODO: not tested
     def send_tx(self, *, priv_key, sender, receiver, amount, token=None) -> str:
         utxos = self._rest_get(f"v2/utxo/{sender}")
         if len(utxos) == 0:
-            # TODO: raise a custom error
-            raise Exception("empty")
+            raise InsufficientBalanceError("Zero UTX")
 
         tx = self._create_tx(
             priv_key, sender, receiver, amount, utxos
         )
-        if not tx:
-            # TODO: raise a custom error
-            raise Exception("empty")
 
         result = self._rpc.call(
             method="sendrawtransaction",
@@ -111,13 +113,20 @@ class BitcoinRepo(BlockchainAdapterInterface):
         )
 
         if result["error"]:
-            # TODO: raise a custom error
-            raise Exception(result["error"])
+            raise BlockChainError(result["error"])
 
         return result["result"]
 
     def _rest_get(self, url: str):
-        resp = self._rest.get(url=url)
+        try:
+            resp = self._rest.get(url=url)
+        except HTTPError as e:
+            match e.strerror:
+                case '{"error":"Block not found, Block not found"}\n':
+                    raise BlockNotFoundError("block not found") from e
+                case _:
+                    raise NetworkError(f"{e.errno}: {e.strerror}") from e
+
         if "message" in resp:
             raise NowNodesError(resp["message"])
 
@@ -130,17 +139,12 @@ class BitcoinRepo(BlockchainAdapterInterface):
         receiver: str,
         amount: int,
         utxos: dict,
-    ) -> BitcoinTransaction | None:
+    ) -> BitcoinTransaction:
         transaction_inputs = []
         ki = HDKey(private_key, network=self.network)
         balance = 0
         ki2 = Key(ki.wif_key())
         for utxo in utxos:
-            # If number of confirmations is less than 5
-            # it means it doesn't lock yet
-            if utxo["confirmations"] < 1:
-                continue
-
             balance += int(utxo["value"])
             transaction_input = Input(
                 value=int(utxo["value"]),
@@ -153,7 +157,7 @@ class BitcoinRepo(BlockchainAdapterInterface):
             transaction_inputs.append(transaction_input)
 
         if not transaction_inputs:
-            return None
+            raise InsufficientBalanceError(f"No input transaction")
 
         fee = Service(network=self.network).estimatefee(
             len(utxos) + 2, priority="medium"
