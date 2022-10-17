@@ -52,7 +52,7 @@ def transporter(transaction: TimedTransaction):
 def sender(transaction: TimedTransaction):
     order = gateway.get_order(
         filter_={
-            "receiver": transaction["receiver"],
+            "address": transaction["receiver"],
         },
     )
     log.info(f"sender: retrieved order {order['address']}")

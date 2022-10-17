@@ -15,7 +15,7 @@ class OrderFilter(TypedDict, total=False):
     coin__code: str
     network__name: str
     created_at__gt: str
-    receiver: str
+    address: str
 
 
 class GatewayAdapter:
