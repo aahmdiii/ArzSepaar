@@ -58,7 +58,7 @@ class BaseHttpClient:
 
         _headers = self.headers
         if headers:
-            _headers = {**_headers, **headers}
+            _headers |= headers
 
         return _request(method=method, url=_url, data=data, headers=_headers)
 

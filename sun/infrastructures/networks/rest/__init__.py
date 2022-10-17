@@ -11,7 +11,7 @@ class Rest(BaseHttpClient):
         }
 
         if headers:
-            _headers = {**_headers, **headers}
+            _headers |= headers
 
         super().__init__(base_url=base_url, headers=_headers)
 
