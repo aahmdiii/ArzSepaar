@@ -28,7 +28,6 @@ async def get_height(request: Request) -> Response:
     return JSONResponse({"height": height})
 
 
-# TODO: test not found blocks
 async def get_block(request: Request) -> Response:
     validated = BlockValidator(**dict(request.query_params))
     block = bitcoin.get_block(validated.height)
