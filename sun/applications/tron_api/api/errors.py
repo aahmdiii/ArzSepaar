@@ -1,6 +1,6 @@
 from starlette.requests import Request
 from starlette.responses import JSONResponse
-from tronpy.exceptions import BadAddress
+from tronpy.exceptions import BadAddress, BlockNotFound
 
 from sun.interfaces.rest.errors import pydantic_validation_handlers
 
@@ -9,7 +9,15 @@ async def bad_address_error(request: Request, exc: BadAddress):
     return JSONResponse(content={"details": "BadAddress"}, status_code=400)
 
 
+async def block_not_found_error(request: Request, exc: BlockNotFound):
+    return JSONResponse(
+        content={"details": "block not found"},
+        status_code=444,
+    )
+
+
 exception_handlers = {
     BadAddress: bad_address_error,
+    BlockNotFound: block_not_found_error,
     **pydantic_validation_handlers
 }
