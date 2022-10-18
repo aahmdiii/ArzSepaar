@@ -97,7 +97,7 @@ class BSCAdapter(BlockchainAdapterInterface):
             "chainId": 56,
         }
 
-        if coin == "":
+        if not coin or coin == "BNB":
             tx_dict |= {
                 "to": receiver,
                 "value": amount,
