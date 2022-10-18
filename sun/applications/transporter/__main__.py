@@ -63,6 +63,7 @@ def sender(transaction: TimedTransaction):
         "sender": transaction["receiver"],
         "receiver": HOT_WALLET,
         "amount": transaction["amount"],
+        "coin": transaction["coin"],
     }
     private_key = order["private_key"]
     tx_hash = blockchain.send_transaction(
