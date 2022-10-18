@@ -78,8 +78,8 @@ services:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
       - QUEUE=bitcoin-transfer-transactions
       - NETWORK=Bitcoin
-      - WALLET_TTL=600
-      - INTERVAL=300
+      - WALLET_TTL=2400
+      - INTERVAL=200
     depends_on:
       - rabbit
       - bitcoin-api
