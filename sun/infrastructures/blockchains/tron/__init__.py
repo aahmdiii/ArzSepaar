@@ -124,7 +124,7 @@ class TronRepo(BlockchainAdapterInterface):
         amount: int,
         token: str,
     ) -> TransactionBuilder:
-        contract_address = CONTRACT_ADDRESSES.get(token.lower())
+        contract_address = CONTRACT_ADDRESSES.get(token)
         if contract_address is None:
             raise Exception("token is not supported!")
 
