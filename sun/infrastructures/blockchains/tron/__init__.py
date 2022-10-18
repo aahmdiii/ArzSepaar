@@ -83,7 +83,7 @@ class TronRepo(BlockchainAdapterInterface):
     def send_tx(self, *, priv_key, sender, receiver, amount, coin=None):
         private_key_obj = PrivateKey.fromhex(hex_str=priv_key)
 
-        if coin is None:
+        if not coin or coin == "TRX":
             partial_transaction = self._create_trx_transfer(
                 sender=sender,
                 receiver=receiver,
