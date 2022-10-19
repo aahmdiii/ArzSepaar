@@ -90,9 +90,10 @@ class BSCAdapter(BlockchainAdapterInterface):
 
     def send_tx(self, *, priv_key: str, sender: str, receiver: str, amount: int, coin: str = "") -> str:
         account: LocalAccount = self.w3.eth.account.privateKeyToAccount(priv_key)
+        gas_price = self.w3.eth.gas_price
         tx_dict: dict = {
             "nonce": self.w3.eth.get_transaction_count(account.address),
-            "gasPrice": self.w3.eth.gas_price,
+            "gasPrice": gas_price,
             "from": account.address,
             "chainId": 56,
         }
@@ -103,11 +104,13 @@ class BSCAdapter(BlockchainAdapterInterface):
                 "value": amount,
                 "data": b"",
             }
+            gas: Wei = self.w3.eth.estimate_gas(tx_dict)
+            tx_dict["gas"] = gas
+            tx_dict["value"] = amount - (gas * gas_price)
         else:
             tx_dict = self._generate_contract_tx_dict(account, receiver, amount, coin)
-
-        gas: Wei = self.w3.eth.estimate_gas(tx_dict)
-        tx_dict["gas"] = gas
+            gas: Wei = self.w3.eth.estimate_gas(tx_dict)
+            tx_dict["gas"] = gas
 
         tx_signed: SignedTransaction = self.w3.eth.account.sign_transaction(tx_dict, account.privateKey)
 
@@ -121,8 +124,8 @@ class BSCAdapter(BlockchainAdapterInterface):
         if transaction["input"] == "0x":
             return {
                 "hash": hash_,
-                "sender": transaction["from"],
-                "receiver": transaction['to'],
+                "sender": Web3.toChecksumAddress(transaction["from"]),
+                "receiver": Web3.toChecksumAddress(transaction['to']),
                 "amount": transaction['value'],
                 "coin": "BNB",
             }
@@ -148,8 +151,8 @@ class BSCAdapter(BlockchainAdapterInterface):
 
         return {
             "hash": hash_,
-            'sender': transaction["from"],
-            'receiver': to,
+            'sender': Web3.toChecksumAddress(transaction["from"]),
+            'receiver': Web3.toChecksumAddress(to),
             'amount': amount,
             "coin": CONTRACT_ADDRESSES_REVERSED[contract_address],
         }
