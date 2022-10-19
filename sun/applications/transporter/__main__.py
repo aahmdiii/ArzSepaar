@@ -57,7 +57,7 @@ def sender(transaction: TimedTransaction):
     )
     log.info(f"sender: retrieved order {order['address']}")
 
-    sleep(10)  # TODO: remove this
+    sleep(60)  # TODO: remove this
 
     _transaction = {
         "sender": transaction["receiver"],
