@@ -83,7 +83,9 @@ class OrderViewSet(ModelViewSet):
         "network__name": ["exact"],
         "coin": ["exact"],
         "coin__name": ["exact"],
-        "created_at": ["gt"]
+        "created_at": ["gt"],
+        "verified_at": ["isnull"],
+        "rejected_at": ["isnull"],
     }
 
     @action(

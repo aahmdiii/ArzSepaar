@@ -16,6 +16,8 @@ class OrderFilter(TypedDict, total=False):
     network__name: str
     created_at__gt: str
     address: str
+    verified_at__isnull: str
+    rejected_at__isnull: str
 
 
 class GatewayAdapter:
@@ -58,6 +60,8 @@ class GatewayAdapter:
                 "limit": 1000,
                 "network__name": network,
                 "created_at__gt": n_seconds_ago,
+                "verified_at__isnull": 'true',
+                "rejected_at__isnull": 'true',
             },
         )
 
