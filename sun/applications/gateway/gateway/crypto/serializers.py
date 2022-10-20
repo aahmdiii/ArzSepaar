@@ -2,6 +2,7 @@ from uuid import uuid4
 
 import requests
 from django.core.exceptions import ObjectDoesNotExist
+from django.utils import timezone
 from rest_framework.exceptions import ValidationError
 from rest_framework.fields import (
     CharField,
@@ -117,6 +118,8 @@ class OrderSerializer(BaseSerializer):
 
 
 class TransactionSerializer(BaseSerializer):
+    fiat_amount: IntegerField = IntegerField(read_only=True)
+
     class Meta:
         model = Transaction
         fields = [
@@ -130,6 +133,34 @@ class TransactionSerializer(BaseSerializer):
             "block_date",
             "fiat_amount",
         ]
+
+    def create(self, validated_data):
+        if validated_data["type"] == Transaction.Type.DEPOSIT:
+            order = (
+                Order.objects.filter(address=validated_data["receiver"]).first()
+            )
+
+            # calculate transaction fiat_amount
+            validated_data["fiat_amount"] = (
+                    validated_data["amount"] * validated_data["coin"].price //
+                    10 ** validated_data["coin"].decimals
+            )
+
+            # check transaction coin validation
+            if order.coin == validated_data["coin"]:
+                order.received_amount += validated_data["amount"]
+
+                # TODO this should be a little less severe to decide
+                #  whether a series of payments are valid or not
+                #  for example $100 order should be accepted at $99.5
+                if order.received_amount >= order.expected_amount:
+                    order.verified_at = timezone.now()
+
+                order.save()
+            else:
+                validated_data["type"] = Transaction.Type.UNWANTED
+
+        return super().create(validated_data)
 
 
 # endregion

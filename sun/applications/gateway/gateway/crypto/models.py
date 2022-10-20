@@ -1,4 +1,5 @@
 import string
+from datetime import timedelta
 from random import sample
 from uuid import uuid4
 
@@ -22,6 +23,7 @@ from django.db.models import (
     IntegerField
 )
 from django.db.models.functions import Lower
+from django.utils import timezone
 
 from sun.applications.gateway.gateway.account.models import User
 from sun.applications.gateway.gateway.crypto.managers import (
@@ -182,6 +184,7 @@ class Order(BaseAbstractModel):
         db_index=True
     )
     reference: TextField = TextField(max_length=8, null=True)
+    expire_at: DateTimeField = DateTimeField()
 
     class Meta:
         constraints = [
@@ -199,17 +202,23 @@ class Order(BaseAbstractModel):
 
     # noinspection PyTypeChecker
     def save(self, *args, **kwargs):
-        chars = string.ascii_uppercase
-        chars += string.digits
+        # if model is created
+        if self._state.adding:
+            chars = string.ascii_uppercase
+            chars += string.digits
 
-        self.reference = ''.join(
-            sample(
-                chars,
-                # without this line it won't create with replacement
-                counts=[len(chars) for _ in range(len(chars))],
-                k=8
+            self.reference = ''.join(
+                sample(
+                    chars,
+                    # without this line it won't create with replacement
+                    counts=[len(chars) for _ in range(len(chars))],
+                    k=8
+                )
             )
-        )
+            self.expire_at = (
+                    timezone.now() +
+                    timedelta(seconds=self.network.order_expiration)
+            )
 
         # set status field wrt
         # "verified_at" and "rejected_at" fields
@@ -227,6 +236,7 @@ class Transaction(BaseAbstractModel):
         WITHDRAW: int = 2
         BANK_LEND: int = 3
         BANK_PAYBACK: int = 4
+        UNWANTED: int = 5
 
     type: SmallIntegerField = SmallIntegerField(choices=Type.choices)
     sender: TextField = TextField()
@@ -251,12 +261,3 @@ class Transaction(BaseAbstractModel):
 
     def natural_key(self) -> tuple:
         return self.transaction_hash,
-
-    def save(self, *args, **kwargs):
-        order = Order.objects.filter(address=self.receiver).first()
-        # calculate transaction fiat_amount
-        self.fiat_amount = (
-                (self.amount * order.coin.price) // (10 ** order.coin.decimals)
-        )
-
-        super().save(*args, **kwargs)

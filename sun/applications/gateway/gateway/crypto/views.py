@@ -177,7 +177,14 @@ class PublicTransactionViewSet(ListModelMixin, GenericViewSet):
             return Response(None, status=HTTP_403_FORBIDDEN)
 
         receiver = request.query_params["address"]
-        queryset = self.queryset.filter(receiver=receiver).all()
+        queryset = self.queryset.filter(
+            receiver=receiver,
+
+            # TODO this should be deleted
+            #  there should be another way to filter deposit transactions
+            #  filter should also handle withdraws
+            type=Transaction.Type.DEPOSIT
+        )
 
         serializer = PublicTransactionSerializer(queryset, many=True)
         return Response(serializer.data)
