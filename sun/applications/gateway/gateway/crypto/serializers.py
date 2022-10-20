@@ -147,7 +147,9 @@ class TransactionSerializer(BaseSerializer):
             )
 
             # check transaction coin validation
-            if order.coin == validated_data["coin"]:
+            if not order:
+                validated_data["type"] = Transaction.Type.ORPHAN
+            elif order.coin == validated_data["coin"]:
                 order.received_amount += validated_data["amount"]
 
                 # TODO this should be a little less severe to decide

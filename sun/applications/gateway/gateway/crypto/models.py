@@ -237,6 +237,7 @@ class Transaction(BaseAbstractModel):
         BANK_LEND: int = 3
         BANK_PAYBACK: int = 4
         UNWANTED: int = 5
+        ORPHAN: int = 6
 
     type: SmallIntegerField = SmallIntegerField(choices=Type.choices)
     sender: TextField = TextField()
