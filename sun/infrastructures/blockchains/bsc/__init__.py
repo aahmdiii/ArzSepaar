@@ -104,7 +104,7 @@ class BSCAdapter(BlockchainAdapterInterface):
                 "value": amount,
                 "data": b"",
             }
-            gas: Wei = self.w3.eth.estimate_gas(tx_dict)
+            gas = 21000
             tx_dict["gas"] = gas
             tx_dict["value"] = amount - (gas * gas_price)
         else:
