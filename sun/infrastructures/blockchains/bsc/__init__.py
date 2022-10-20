@@ -108,7 +108,13 @@ class BSCAdapter(BlockchainAdapterInterface):
             tx_dict["gas"] = gas
             tx_dict["value"] = amount - (gas * gas_price)
         else:
-            tx_dict = self._generate_contract_tx_dict(account, receiver, amount, coin)
+            contract_addresses = CONTRACT_ADDRESSES[coin]
+            tx_dict = self._generate_contract_tx_dict(
+                account=account,
+                to=receiver,
+                value=amount,
+                contract_address=contract_addresses,
+            )
             gas: Wei = self.w3.eth.estimate_gas(tx_dict)
             tx_dict["gas"] = gas
 
