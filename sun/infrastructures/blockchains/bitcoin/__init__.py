@@ -31,7 +31,7 @@ RPC_BASE_URL = "https://btc.nownodes.io/"
 RPC_BASE_URL_TESTNET = "https://btc-testnet.nownodes.io/"
 
 
-class BitcoinRepo(BlockchainAdapterInterface):
+class BitcoinAdapter(BlockchainAdapterInterface):
     witness_type: Literal["segwit", "p2sh-segwit"] | None
     network: Literal["bitcoin", "testnet"] | None
 

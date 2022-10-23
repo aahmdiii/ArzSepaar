@@ -1,13 +1,13 @@
 from starlette.requests import Request
 from starlette.responses import PlainTextResponse, JSONResponse, Response
 
-from sun.infrastructures.blockchains.bitcoin import BitcoinRepo
+from sun.infrastructures.blockchains.bitcoin import BitcoinAdapter
 from sun.applications.bitcoin_api.api.models import (
     BlockValidator, TransactionValidator
 )
 from sun.applications.bitcoin_api.settings import API_KEY, NETWORK, WITNESS_TYPE
 
-bitcoin = BitcoinRepo(
+bitcoin = BitcoinAdapter(
     api_key=API_KEY,
     witness_type=WITNESS_TYPE,
     network=NETWORK,
