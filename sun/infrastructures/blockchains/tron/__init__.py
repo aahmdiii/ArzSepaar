@@ -22,7 +22,7 @@ CONTRACT_ADDRESSES_REVERSED: dict = {
 }
 
 
-class TronRepo(BlockchainAdapterInterface):
+class TronAdapter(BlockchainAdapterInterface):
     def __init__(
         self,
         api_key: str,

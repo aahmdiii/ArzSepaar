@@ -4,14 +4,14 @@ from starlette.responses import (
     Response, JSONResponse,
 )
 
-from sun.infrastructures.blockchains.tron import TronRepo
+from sun.infrastructures.blockchains.tron import TronAdapter
 from sun.applications.tron_api.api.models import (
     BlockValidator,
     TransactionValidator,
 )
 from sun.applications.tron_api.settings import TRON_API_KEY, NETWORK
 
-tron = TronRepo(api_key=TRON_API_KEY, network=NETWORK)
+tron = TronAdapter(api_key=TRON_API_KEY, network=NETWORK)
 
 
 async def get_ping(request: Request) -> Response:
