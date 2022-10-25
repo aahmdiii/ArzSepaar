@@ -84,3 +84,7 @@ def en_index(request):
 
 def ru_index(request):
     return render(request, "landing/ru/index.html")
+
+
+def moon(request):
+    return render(request, "moon/index.html")
