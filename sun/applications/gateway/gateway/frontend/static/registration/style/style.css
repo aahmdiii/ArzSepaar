@@ -108,7 +108,7 @@ body{
     width: 73%;
     height: 42px;
     color: white;
-    background-color: #2563EB;
+    background-color: #65b567;
     margin: 10px auto 20px auto;
     border: 0;
     border-radius: 5px;
@@ -132,7 +132,7 @@ body{
 }
 .sign-up{
     font-size: 14px;
-    border: 1px solid #2563EB ;
+    border: 1px solid #65b567 ;
     width: 73%;
     height:42px ;
     margin-top: 20px;
@@ -140,14 +140,14 @@ body{
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #2563EB;
+    color: #65b567;
     border-radius:5px ;
     font-family: 'Montserrat', sans-serif;
 }
 .forget-password{
     font-size:14px;
     margin: 0 auto 30px auto;
-    color: #2563EB;
+    color: #65b567;
 }
 .top-menu {
     position: fixed;
@@ -191,7 +191,7 @@ body{
 .dialog-container-redirect {
     font-size: 14px;
     color: white;
-    background: #2563EB;
+    background: #65b567;
     margin: 30px auto 0 auto;
     padding: 12px 130px;
     border-radius: 8px;
@@ -290,7 +290,7 @@ user-select: none;
 }
 
 .f-icon {
-    color: #2563EB;
+    color: #65b567;
     display: flex;
     border: 1px solid #E5E7EB;
     border-radius: 8px;
