@@ -1,6 +1,6 @@
 body {
     margin: 0;
-    background-color: #FAFAF9;
+    background-color: #fafaf9;
 }
 
 .solcrypto-top-of-login {
@@ -9,11 +9,11 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    border-bottom: 1px solid #E7E5E4;
+    border-bottom: 1px solid #e7e5e4;
 }
 
 .solcrypto {
-    font-family: 'Raleway', sans-serif;
+    font-family: 'raleway', sans-serif;
     font-size: 24px;
 }
 
@@ -30,9 +30,9 @@ body {
 }
 
 .login-main-wrapper {
-    background-color: #FFFFFF;
+    background-color: #ffffff;
     margin: 0 auto;
-    border: 1px solid #E7E5E4;
+    border: 1px solid #e7e5e4;
     border-radius: 8px;
 }
 
@@ -51,7 +51,7 @@ body {
 }
 
 .word-login {
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'montserrat', sans-serif;
     font-weight: 700;
     font-size: 24px;
     display: flex;
@@ -65,18 +65,18 @@ body {
     justify-content: center;
     flex-direction: column;
     align-items: center;
-    border-bottom: 1px solid #E7E5E4;
+    border-bottom: 1px solid #e7e5e4;
     margin-bottom: 1rem;
 }
 
 .login-form-wrapper .arrival {
     width: 73%;
     border-radius: 5px;
-    background-color: #F3F4F6;
+    background-color: #f3f4f6;
     outline: none;
     border: none;
     padding: 16px;
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'montserrat', sans-serif;
     margin-bottom: 1rem;
 }
 
@@ -85,7 +85,7 @@ body {
 }
 
 .arrival:focus {
-    border: 1px solid #93C5FD;
+    border: 1px solid #93c5fd;
 }
 
 .eyes-icon {
@@ -98,7 +98,7 @@ body {
 .eyes-icon > svg {
     width: 20px;
     height: 20px;
-    fill: #94A3B8;
+    fill: #94a3b8;
 }
 
 .eyes-icon:hover {
@@ -113,7 +113,7 @@ body {
     margin: 10px auto 20px auto;
     border: 0;
     border-radius: 5px;
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'montserrat', sans-serif;
 }
 
 .login-button:hover {
@@ -131,7 +131,7 @@ body {
 .signup-tip {
     font-size: 14px;
     margin-top: 20px;
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'montserrat', sans-serif;
 }
 
 .sign-up {
@@ -146,7 +146,7 @@ body {
     justify-content: center;
     color: #65b567;
     border-radius: 5px;
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'montserrat', sans-serif;
 }
 
 .forget-password {
@@ -160,7 +160,7 @@ body {
     top: 0;
     height: 60px;
     width: 100%;
-    background-color: #F8FAFC;
+    background-color: #f8fafc;
 }
 
 .container {
@@ -177,9 +177,9 @@ body {
     justify-content: center;
     align-content: center;
     padding: 30px 50px;
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'montserrat', sans-serif;
     background: white;
-    border: 1px solid #E7E5E4;
+    border: 1px solid #e7e5e4;
     border-radius: 8px;
 }
 
@@ -213,7 +213,7 @@ body {
 
 .validation-container {
     margin: 0 auto;
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'montserrat', sans-serif;
     font-weight: 700;
     font-size: 12px;
     width: 70%;
@@ -238,12 +238,12 @@ ul.errorlist {
     justify-content: space-evenly;
     bottom: 0;
     width: 100%;
-    border-top: 1px solid #E7E5E4;
+    border-top: 1px solid #e7e5e4;
     align-items: center;
     height: 46.5px;
     margin: 0;
-    font-family: 'Montserrat', sans-serif;
-    background-color: #FAFAF9;
+    font-family: 'montserrat', sans-serif;
+    background-color: #fafaf9;
     user-select: none;
 }
 
@@ -272,13 +272,13 @@ ul.errorlist {
     height: 13px;
     margin: 2px 12px 2px 0;
     font-size: 10px;
-    color: #94A3B8;
+    color: #94a3b8;
     display: flex;
     cursor: pointer;
     user-select: none;
 }
 
-.Solcrypto-2022 {
+.solcrypto-2022 {
     width: 88px;
     height: 13px;
     font-size: 10px;
@@ -295,7 +295,7 @@ ul.errorlist {
 .f-icon {
     color: #65b567;
     display: flex;
-    border: 1px solid #E5E7EB;
+    border: 1px solid #e5e7eb;
     border-radius: 8px;
     margin: 3px;
     width: 26px;
@@ -303,8 +303,8 @@ ul.errorlist {
 }
 
 .icon-size-f {
-    width: 8.7;
-    height: 14.6;
+    width: 8.7px;
+    height: 14.6px;
     margin: auto;
 }
 
@@ -315,8 +315,8 @@ ul.errorlist {
 }
 
 .icon-size-youtube {
-    width: 14.18;
-    height: 10.32;
+    width: 14.18px;
+    height: 10.32px;
     margin: auto;
 }
 
@@ -332,12 +332,12 @@ ul.errorlist {
     justify-content: space-between;
     bottom: 0;
     width: 95%;
-    border-top: 1px solid #E7E5E4;
+    border-top: 1px solid #e7e5e4;
     align-items: flex-start;
     margin: 0;
     padding: 10px;
-    font-family: 'Montserrat', sans-serif;
-    background-color: #FAFAF9;
+    font-family: 'montserrat', sans-serif;
+    background-color: #fafaf9;
     flex-direction: column;
 }
 
