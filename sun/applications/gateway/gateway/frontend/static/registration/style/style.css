@@ -10,7 +10,6 @@ body {
     justify-content: center;
     align-items: center;
     border-bottom: 1px solid #E7E5E4;
-
 }
 
 .solcrypto {
@@ -43,7 +42,6 @@ body {
     align-items: center;
     width: 355px;
     height: fit-content;
-
 }
 
 .login-form-wrapper1 {
@@ -63,19 +61,16 @@ body {
 
 .login-form-wrapper {
     width: 100%;
-    /*height: 210px;*/
     display: flex;
     justify-content: center;
     flex-direction: column;
     align-items: center;
     border-bottom: 1px solid #E7E5E4;
     margin-bottom: 1rem;
-
 }
 
 .login-form-wrapper .arrival {
     width: 73%;
-    /*height: 42px;*/
     border-radius: 5px;
     background-color: #F3F4F6;
     outline: none;
@@ -222,7 +217,6 @@ body {
     font-weight: 700;
     font-size: 12px;
     width: 70%;
-    /*height: 0;*/
 }
 
 .validation {
@@ -269,7 +263,6 @@ ul.errorlist {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    /* padding-right: 5rem; */
     flex-wrap: wrap;
     margin-bottom: 20px;
     user-select: none;
@@ -277,7 +270,6 @@ ul.errorlist {
 
 .words-in-footer {
     height: 13px;
-    /* width: 30%; */
     margin: 2px 12px 2px 0;
     font-size: 10px;
     color: #94A3B8;
@@ -286,14 +278,12 @@ ul.errorlist {
     user-select: none;
 }
 
-
 .Solcrypto-2022 {
     width: 88px;
     height: 13px;
     font-size: 10px;
     user-select: none;
 }
-
 
 .icon {
     display: flex;
@@ -348,10 +338,8 @@ ul.errorlist {
     padding: 10px;
     font-family: 'Montserrat', sans-serif;
     background-color: #FAFAF9;
-    /* flex-wrap: wrap; */
     flex-direction: column;
 }
-
 
 @media screen and (max-width: 800px) {
     .main-content-container {
@@ -369,7 +357,6 @@ ul.errorlist {
 
     .word-login {
         font-size: 20px;
-
     }
 
     .login-button {
@@ -402,5 +389,4 @@ ul.errorlist {
     .footer-of-mobile {
         display: none;
     }
-
 }
