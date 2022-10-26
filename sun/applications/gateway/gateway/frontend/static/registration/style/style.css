@@ -1,19 +1,21 @@
-body{
-    margin:0;
+body {
+    margin: 0;
     background-color: #FAFAF9;
 }
-.solcrypto-top-of-login{
-    width:100%;
-    height:60px;
-    display:flex;
+
+.solcrypto-top-of-login {
+    width: 100%;
+    height: 60px;
+    display: flex;
     justify-content: center;
     align-items: center;
-    border-bottom: 1px solid #E7E5E4 ;
+    border-bottom: 1px solid #E7E5E4;
 
 }
-.solcrypto{
+
+.solcrypto {
     font-family: 'Raleway', sans-serif;
-    font-size:24px;
+    font-size: 24px;
 }
 
 .main-content-container {
@@ -28,13 +30,14 @@ body{
     padding-bottom: 0;
 }
 
-.login-main-wrapper{
+.login-main-wrapper {
     background-color: #FFFFFF;
     margin: 0 auto;
     border: 1px solid #E7E5E4;
     border-radius: 8px;
 }
-.login{
+
+.login {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -43,21 +46,22 @@ body{
 
 }
 
-.login-form-wrapper1{
+.login-form-wrapper1 {
     display: flex;
     justify-content: center;
-    width:100%;
+    width: 100%;
 }
 
-.word-login{
+.word-login {
     font-family: 'Montserrat', sans-serif;
     font-weight: 700;
-    font-size:24px;
+    font-size: 24px;
     display: flex;
     align-items: center;
     margin: 20px auto;
 }
-.login-form-wrapper{
+
+.login-form-wrapper {
     width: 100%;
     /*height: 210px;*/
     display: flex;
@@ -68,7 +72,8 @@ body{
     margin-bottom: 1rem;
 
 }
-.login-form-wrapper .arrival{
+
+.login-form-wrapper .arrival {
     width: 73%;
     /*height: 42px;*/
     border-radius: 5px;
@@ -94,7 +99,8 @@ body{
     transform: translate(-35px, 0);
     height: 47px;
 }
-.eyes-icon > svg{
+
+.eyes-icon > svg {
     width: 20px;
     height: 20px;
     fill: #94A3B8;
@@ -104,7 +110,7 @@ body{
     cursor: pointer;
 }
 
-.login-button{
+.login-button {
     width: 73%;
     height: 42px;
     color: white;
@@ -114,10 +120,12 @@ body{
     border-radius: 5px;
     font-family: 'Montserrat', sans-serif;
 }
-.login-button:hover{
+
+.login-button:hover {
     cursor: pointer;
 }
-.signup-section-wrapper{
+
+.signup-section-wrapper {
     width: 100%;
     display: flex;
     justify-content: center;
@@ -125,30 +133,33 @@ body{
     align-items: center;
 }
 
-.signup-tip{
-    font-size:14px ;
+.signup-tip {
+    font-size: 14px;
     margin-top: 20px;
     font-family: 'Montserrat', sans-serif;
 }
-.sign-up{
+
+.sign-up {
     font-size: 14px;
-    border: 1px solid #65b567 ;
+    border: 1px solid #65b567;
     width: 73%;
-    height:42px ;
+    height: 42px;
     margin-top: 20px;
     margin-bottom: 30px;
     display: flex;
     align-items: center;
     justify-content: center;
     color: #65b567;
-    border-radius:5px ;
+    border-radius: 5px;
     font-family: 'Montserrat', sans-serif;
 }
-.forget-password{
-    font-size:14px;
+
+.forget-password {
+    font-size: 14px;
     margin: 0 auto 30px auto;
     color: #65b567;
 }
+
 .top-menu {
     position: fixed;
     top: 0;
@@ -156,6 +167,7 @@ body{
     width: 100%;
     background-color: #F8FAFC;
 }
+
 .container {
     width: 100%;
     height: 100%;
@@ -250,6 +262,7 @@ ul.errorlist {
     padding-right: 5rem;
     user-select: none;
 }
+
 .footer-items-mobile {
     height: 13px;
     width: 100%;
@@ -286,7 +299,7 @@ ul.errorlist {
     display: flex;
     justify-content: right;
     margin: 7px 0;
-user-select: none;
+    user-select: none;
 }
 
 .f-icon {
@@ -345,34 +358,42 @@ user-select: none;
         padding-top: 150px;
         padding-bottom: 100px;
     }
+
     .login-main-wrapper {
         margin: 150px auto;
     }
+
     .footer {
         display: none;
     }
-    .word-login{
+
+    .word-login {
         font-size: 20px;
 
     }
-    .login-button{
+
+    .login-button {
         width: 69%;
         font-size: 11px;
     }
-    .login{
-        width:250px ;
+
+    .login {
+        width: 250px;
     }
 
-    .arrival{
+    .arrival {
         font-size: 11px;
     }
+
     .signup-tip {
         font-size: 11px;
     }
-    .sign-up{
+
+    .sign-up {
         font-size: 11px;
     }
-    .forget-password{
+
+    .forget-password {
         font-size: 11px;
     }
 }
