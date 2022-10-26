@@ -108,6 +108,7 @@ class OrderSerializer(BaseSerializer):
             "received_amount",
             "method",
             "verifier",
+            "expired_at",
             "verified_at",
             "rejected_at",
             "address",
@@ -230,6 +231,7 @@ class PublicOrderSerializer(BaseSerializer):
             "status",
             "address",
             "reference"
+            "expired_at",
         ]
 
     @staticmethod

@@ -184,7 +184,7 @@ class Order(BaseAbstractModel):
         db_index=True
     )
     reference: TextField = TextField(max_length=8, null=True)
-    expire_at: DateTimeField = DateTimeField()
+    expired_at: DateTimeField = DateTimeField()
 
     class Meta:
         constraints = [
@@ -215,7 +215,7 @@ class Order(BaseAbstractModel):
                     k=8
                 )
             )
-            self.expire_at = (
+            self.expired_at = (
                     timezone.now() +
                     timedelta(seconds=self.network.order_expiration)
             )
