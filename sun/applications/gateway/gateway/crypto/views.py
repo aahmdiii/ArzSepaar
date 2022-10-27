@@ -223,7 +223,7 @@ class SelfOrderViewSet(ReadOnlyModelViewSet):
         url_path="network-percentage",
     )
     def network_percentage(self, request: Request) -> Response:
-        orders = self.get_queryset()
+        orders = self.filter_queryset(self.get_queryset())
         if "shop" in request.query_params:
             orders = orders.filter(
                 shop=request.query_params["shop"]
@@ -267,7 +267,7 @@ class SelfOrderViewSet(ReadOnlyModelViewSet):
         url_path="total",
     )
     def total(self, request: Request) -> Response:
-        orders = self.get_queryset()
+        orders = self.filter_queryset(self.get_queryset())
         if "shop" in request.query_params:
             orders = orders.filter(
                 shop=request.query_params["shop"]
@@ -299,7 +299,7 @@ class SelfOrderViewSet(ReadOnlyModelViewSet):
         url_path="monthly-average",
     )
     def monthly_average(self, request: Request) -> Response:
-        orders = self.get_queryset()
+        orders = self.filter_queryset(self.get_queryset())
         if "shop" in request.query_params:
             orders = orders.filter(
                 shop=request.query_params["shop"]

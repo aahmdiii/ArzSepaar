@@ -230,7 +230,7 @@ class PublicOrderSerializer(BaseSerializer):
             "received_amount",
             "status",
             "address",
-            "reference"
+            "reference",
             "expired_at",
         ]
 
