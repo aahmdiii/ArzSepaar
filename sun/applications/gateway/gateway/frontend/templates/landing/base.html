@@ -45,24 +45,14 @@
                         <div class="dropdown">
                             <!-- selected element -->
                             <div class="dropdown__item-selected">
-                                <a href="{% url 'home' %}" class="lang-item">
-                                    <div class="lang-item__flag">
-                                        <img src="{% static 'landing/images/png/lang_flag/en.png' %}" alt="english">
-                                    </div>
-                                    <div class="lang-item__text">en</div>
-                                </a>
+                                {% block active_lang %}{% endblock %}
                             </div>
 
                             <!-- items list -->
                             <div class="dropdown__items">
                                 <div class="dropdown_list">
                                     <div class="dropdown__item">
-                                        <a href="{% url 'ru_home' %}" class="lang-item">
-                                            <div class="lang-item__flag">
-                                                <img src="{% static 'landing/images/png/lang_flag/ru.png' %}" alt="russian">
-                                            </div>
-                                            <div class="lang-item__text">ru</div>
-                                        </a>
+                                        {% block second_lang %}{% endblock %}
                                     </div>
                                 </div>
                             </div>
