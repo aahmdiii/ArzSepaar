@@ -1,3 +1,4 @@
+from enum import Enum
 from typing import Literal
 
 from bitcoinlib.keys import HDKey, Key  # type: ignore
@@ -25,36 +26,74 @@ from sun.infrastructures.networks.http import HTTPError
 from sun.infrastructures.networks.jsonrpc import JsonRpc
 from sun.infrastructures.networks.rest import Rest
 
-BASE_URL = "https://btcbook.nownodes.io/api/"
-BASE_URL_TESTNET = "https://btcbook-testnet.nownodes.io/api/"
-RPC_BASE_URL = "https://btc.nownodes.io/"
-RPC_BASE_URL_TESTNET = "https://btc-testnet.nownodes.io/"
+
+class RestProviders(Enum):
+    BTC = "https://btcbook.nownodes.io/api/"
+    BTC_TEST = "https://btcbook-testnet.nownodes.io/api/"
+    DOGE = "https://dogebook.nownodes.io/api/"
+    DOGE_TEST = "https://dogebook-testnet.nownodes.io/api/"
+    LTC = "https://ltcbook.nownodes.io/api/"
+    LTC_TEST = "https://ltcbook-testnet.nownodes.io/api/"
+    DASH = "https://dashbook.nownodes.io/api/"
+    DASH_TEST = "https://dashbook-testnet.nownodes.io/api/"
+
+
+class RpcProviders(Enum):
+    BTC = "https://btc.nownodes.io/"
+    BTC_TEST = "https://btc-testnet.nownodes.io/"
+    DOGE = "https://doge.nownodes.io/"
+    DOGE_TEST = "https://doge-testnet.nownodes.io/"
+    LTC = "https://ltc.nownodes.io/"
+    LTC_TEST = "https://ltc-testnet.nownodes.io/"
+    DASH = "https://dash.nownodes.io"
+    DASH_TEST = "https://dash-testnet.nownodes.io"
 
 
 class BitcoinAdapter(BlockchainAdapterInterface):
-    witness_type: Literal["segwit", "p2sh-segwit"] | None
-    network: Literal["bitcoin", "testnet"] | None
+    witness_type: Literal["segwit", "p2sh-segwit", "legacy"] | None
+    network: Literal[
+                 "bitcoin",
+                 "testnet",
+                 "dogecoin",
+                 "dogecoin_testnet",
+                 "litecoin",
+                 "litecoin_testnet",
+                 "dash",
+                 "dash_testnet"
+             ] | None
+    symbol: str
+    fee: int = None
 
     def __init__(
-        self,
-        api_key: str,
-        witness_type: Literal["segwit", "p2sh-segwit"] = None,
-        network: Literal["bitcoin", "testnet"] = "bitcoin",
+            self,
+            api_key: str,
+            witness_type: Literal["segwit", "p2sh-segwit", "legacy"],
+            network: Literal[
+                "bitcoin",
+                "testnet",
+                "dogecoin",
+                "dogecoin_testnet",
+                "litecoin",
+                "litecoin_testnet",
+                "dash",
+                "dash_testnet"
+            ],
+            base_url: str,
+            rpc_base_url: str,
+            symbol: str,
+            fee: int = None
     ):
         self.api_key = api_key
         self.witness_type = witness_type
         self.network = network
+        self.symbol = symbol
+        self.fee = fee
 
         headers = {
             "api-key": api_key,
         }
-        rest_base = BASE_URL
-        rpc_base = RPC_BASE_URL
-        if network == "testnet":
-            rest_base = BASE_URL_TESTNET
-            rpc_base = RPC_BASE_URL_TESTNET
-        self._rest = Rest(base_url=rest_base, headers=headers)
-        self._rpc = JsonRpc(base_url=rpc_base, headers=headers)
+        self._rest = Rest(base_url=base_url, headers=headers)
+        self._rpc = JsonRpc(base_url=rpc_base_url, headers=headers)
 
     def gen_wallet(self) -> Wallet:
         wallet_delete_if_exists("wallet_1")
@@ -133,12 +172,12 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         return resp
 
     def _create_tx(
-        self,
-        private_key: str,
-        sender: str,
-        receiver: str,
-        amount: int,
-        utxos: dict,
+            self,
+            private_key: str,
+            sender: str,
+            receiver: str,
+            amount: int,
+            utxos: dict,
     ) -> BitcoinTransaction:
         transaction_inputs = []
         ki = HDKey(private_key, network=self.network)
@@ -159,9 +198,12 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         if not transaction_inputs:
             raise InsufficientBalanceError(f"No input transaction")
 
-        fee = Service(network=self.network).estimatefee(
-            len(utxos) + 2, priority="medium"
-        )
+        fee = self.fee
+        if self.fee is None:
+            fee = Service(network=self.network).estimatefee(
+                len(utxos) + 2, priority="medium"
+            )
+
         transaction = BitcoinTransaction(
             inputs=transaction_inputs,
             network=self.network,
@@ -182,8 +224,7 @@ class BitcoinAdapter(BlockchainAdapterInterface):
 
         return transaction
 
-    @staticmethod
-    def _parse_transaction(transaction: dict) -> HashedTransaction | None:
+    def _parse_transaction(self, transaction: dict) -> HashedTransaction | None:
         hash_ = transaction["txid"]
         vin = transaction["vin"][0]
         if not vin["isAddress"]:
@@ -202,5 +243,5 @@ class BitcoinAdapter(BlockchainAdapterInterface):
                 "sender": sender,
                 "receiver": receiver,
                 "amount": amount,
-                "coin": "BTC",
+                "coin": self.symbol,
             }

@@ -5,12 +5,24 @@ from sun.infrastructures.blockchains.bitcoin import BitcoinAdapter
 from sun.applications.bitcoin_api.api.models import (
     BlockValidator, TransactionValidator
 )
-from sun.applications.bitcoin_api.settings import API_KEY, NETWORK, WITNESS_TYPE
+from sun.applications.bitcoin_api.settings import (
+    API_KEY,
+    NETWORK,
+    WITNESS_TYPE,
+    FEE,
+    SYMBOL,
+    REST_URL,
+    RPC_URL
+)
 
 bitcoin = BitcoinAdapter(
     api_key=API_KEY,
     witness_type=WITNESS_TYPE,
     network=NETWORK,
+    base_url=REST_URL,
+    rpc_base_url=RPC_URL,
+    symbol=SYMBOL,
+    fee=FEE
 )
 
 
