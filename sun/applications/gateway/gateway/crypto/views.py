@@ -1,11 +1,13 @@
 from datetime import timedelta
 
+from django.core.exceptions import ObjectDoesNotExist
 from django.core.exceptions import ValidationError
 from django.db.models import (
     F,
+    Q,
+    Sum,
     FloatField,
     QuerySet,
-    Sum,
     DateTimeField
 )
 from django.db.models.functions import (
@@ -20,11 +22,13 @@ from rest_framework.filters import OrderingFilter
 from rest_framework.mixins import (
     RetrieveModelMixin,
     ListModelMixin,
+    CreateModelMixin,
 )
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.status import (
+    HTTP_200_OK,
     HTTP_201_CREATED,
     HTTP_403_FORBIDDEN,
 )
@@ -40,12 +44,15 @@ from sun.applications.gateway.gateway.crypto.models import (
     Order,
     Shop,
     Transaction,
+    Withdrawal,
 )
 from sun.applications.gateway.gateway.crypto.serializers import (
     CoinSerializer,
     MonthlyAverageSerializer,
     NetworkSerializer,
     OrderSerializer,
+    WithdrawalSerializer,
+    ValidateWithdrawalSerializer,
     PublicCoinSerializer,
     PublicGenerateOrderSerializer,
     PublicNetworkPercentageSerializer,
@@ -57,10 +64,73 @@ from sun.applications.gateway.gateway.crypto.serializers import (
     SelfShopSerializer,
     SelfCreateShopWithPasswordSerializer,
     SelfUpdateShopWithPasswordSerializer,
-    PublicTransactionSerializer
+    SelfWithdrawalSerializer,
+    PublicTransactionSerializer,
+    BalanceSerializer,
 )
-from sun.applications.gateway.gateway.crypto.settings import PRICE_DECIMALS
+from sun.applications.gateway.gateway.crypto.settings import (
+    PRICE_DECIMALS,
+    WITHDRAW_RABBIT_URL,
+    WITHDRAW_RABBIT_QUEUE,
+)
+from sun.infrastructures.queue.rabbit import (
+    RabbitConnection,
+    RabbitAdapter,
+)
 
+# region helpers
+withdraw_queue_connection = RabbitConnection(url=WITHDRAW_RABBIT_URL)
+withdraw_queue = RabbitAdapter(
+    connection=withdraw_queue_connection,
+    queue=WITHDRAW_RABBIT_QUEUE,
+)
+
+
+def calculate_total_transactions_income(shop_id: str) -> int:
+    # check shop validation
+    try:
+        Shop.objects.get(id=shop_id)
+    except ObjectDoesNotExist:
+        raise ValidationError(
+            message=f"{shop_id} invalid shop id."
+        )
+
+    # orders
+    countable_orders = Order.objects.filter(
+        shop=shop_id,
+        status=Order.Status.COMPLETED
+    )
+
+    orders_total_worth = countable_orders.aggregate(Sum("fiat_amount"))[
+        "fiat_amount__sum"
+    ]
+
+    orders_total_worth_int: int
+    if orders_total_worth is None:
+        orders_total_worth_int = 0
+    else:
+        orders_total_worth /= (10 ** PRICE_DECIMALS)
+        orders_total_worth_int = orders_total_worth
+
+    # withdrawals
+    countable_withdrawals = Withdrawal.objects.filter(
+        ~Q(status=Order.Status.CANCELED) and Q(shop=shop_id)
+    )
+    withdrawals_total_worth = countable_withdrawals.aggregate(
+        Sum("fiat_amount"))["fiat_amount__sum"]
+
+    withdrawals_total_worth_int: int
+    if withdrawals_total_worth is None:
+        withdrawals_total_worth_int = 0
+    else:
+        withdrawals_total_worth /= (10 ** PRICE_DECIMALS)
+        withdrawals_total_worth_int = withdrawals_total_worth
+
+    balance = int(orders_total_worth_int) - int(withdrawals_total_worth_int)
+    return balance
+
+
+# endregion
 
 # region Core
 class ShopViewSet(ModelViewSet):
@@ -129,6 +199,38 @@ class NetworkViewSet(ModelViewSet):
 class TransactionViewSet(ModelViewSet):
     queryset = Transaction.objects.all()
     serializer_class = TransactionSerializer
+
+
+class WithdrawalViewSet(ModelViewSet):
+    queryset = Withdrawal.objects.all()
+    serializer_class = WithdrawalSerializer
+
+    @action(
+        detail=True,
+        serializer_class=ValidateWithdrawalSerializer,
+        url_path="validate",
+        methods=["post"]
+    )
+    def validate(self, request: Request, pk=None) -> Response:
+        data = dict(request.data)
+        withdrawal: Withdrawal
+        try:
+            instance = Withdrawal.objects.get(id=pk)
+        except ValidationError:
+            return Response(None, status=status.HTTP_404_NOT_FOUND)
+
+        data = {
+            **data,
+            "id": instance.id,
+        }
+
+        serializer = ValidateWithdrawalSerializer(
+            instance=instance,
+            data=data
+        )
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(serializer.data, status=HTTP_200_OK)
 
 
 # endregion
@@ -377,9 +479,9 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         url_path="update-with-password",
     )
     def update_with_password(
-            self,
-            request: Request,
-            pk=None
+        self,
+        request: Request,
+        pk=None,
     ) -> Response:
         instance: Shop
         try:
@@ -410,5 +512,127 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         serializer.is_valid(raise_exception=True)
         serializer.save()
         return Response(serializer.data, status=HTTP_201_CREATED)
+
+    @action(
+        detail=True,
+        serializer_class=BalanceSerializer,
+        url_path="balance",
+    )
+    def balance(self, request: Request, pk=None) -> Response:
+        # orders
+        result = {"balance": calculate_total_transactions_income(shop_id=pk)}
+        serializer = BalanceSerializer(result, many=False)
+
+        return Response(serializer.data)
+
+    @action(
+        detail=True,
+        serializer_class=MonthlyAverageSerializer,
+        url_path="monthly-average",
+    )
+    def monthly_average(self, request: Request, pk=None) -> Response:
+        # orders
+        start = timezone.now() - timedelta(days=30)
+        countable_orders = Order.objects.filter(
+            shop=pk,
+            status=Order.Status.COMPLETED,
+            created_at__gt=start
+        )
+        orders_total_worth = countable_orders.aggregate(Sum("fiat_amount"))[
+            "fiat_amount__sum"
+        ]
+
+        orders_total_worth_int: int
+        if orders_total_worth is None:
+            orders_total_worth_int = 0
+        else:
+            orders_total_worth /= (10 ** PRICE_DECIMALS)
+            orders_total_worth_int = orders_total_worth
+
+        result = {"average": int(orders_total_worth_int / 30)}
+
+        serializer = MonthlyAverageSerializer(result, many=False)
+
+        return Response(serializer.data)
+
+
+class SelfWithdrawalViewSet(
+    RetrieveModelMixin,
+    ListModelMixin,
+    CreateModelMixin,
+    GenericViewSet,
+):
+    permission_classes = [IsAuthenticated]
+    queryset = Withdrawal.objects.all()
+    serializer_class = SelfWithdrawalSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "shop__name": ["exact"],
+        "shop": ["exact"],
+        "network": ["exact"],
+        "network__name": ["exact"],
+        "coin": ["exact"],
+        "coin__name": ["exact"],
+        "created_at": ["gt", "lt"],
+        "external_reference": ["exact"],
+        "status": ["exact"],
+    }
+    ordering_fields = ["created_at"]
+
+    def get_queryset(self) -> QuerySet:
+        return self.queryset.filter(shop__owner=self.request.user.pk)
+
+    def create(self, request, *args, **kwargs):
+        serializer = SelfWithdrawalSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        shop = serializer.validated_data["shop"]
+        coin = serializer.validated_data["coin"]
+        network = serializer.validated_data["network"]
+
+        # check network validation
+        try:
+            coin.networks.get(id=network.id)
+        except ObjectDoesNotExist:
+            raise ValidationError(
+                message=f"{network.name} network is not valid for selected coin"
+            )
+
+        # check shop validation
+        try:
+            request.user.shops.get(id=shop.id)
+        except ObjectDoesNotExist:
+            raise ValidationError(
+                message=f"{shop.name} shop does not belong to you"
+            )
+
+        # calculate expected_amount
+        input_fiat_amount = serializer.validated_data["fiat_amount"]
+        serializer.validated_data["fiat_amount"] *= 10 ** PRICE_DECIMALS
+        expected_amount = (
+            serializer.validated_data["fiat_amount"] /
+            coin.price * 10 ** coin.decimals
+        )
+        serializer.validated_data["expected_amount"] = expected_amount
+
+        # check withdraw validation wrt balance
+        balance = calculate_total_transactions_income(shop_id=shop.id)
+        if input_fiat_amount > balance:
+            raise ValidationError("Withdraw value cannot be more than balance")
+
+        serializer.validated_data["expected_amount"] = expected_amount
+        withdrawal = serializer.save()
+
+        real_expected_amount = expected_amount / 10 ** coin.decimals
+        # add to queue to be processed by binance
+        withdraw_queue.publish({
+            'withdrawal_id': str(withdrawal.id),
+            'coin': coin.name,
+            'network': network.name,
+            'amount': round(real_expected_amount, coin.decimals),
+            'address': serializer.validated_data["address"],
+        })
+
+        return Response(serializer.data)
 
 # endregion

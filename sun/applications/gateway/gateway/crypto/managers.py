@@ -27,3 +27,8 @@ class OrderManager(Manager):
 class TransactionManager(Manager):
     def get_by_natural_key(self, transaction_hash: str) -> Model:
         return self.get(transaction_hash=transaction_hash)
+
+
+class WithdrawalManager(Manager):
+    def get_by_natural_key(self, transaction_hash: str) -> Model:
+        return self.get(transaction_hash=transaction_hash)

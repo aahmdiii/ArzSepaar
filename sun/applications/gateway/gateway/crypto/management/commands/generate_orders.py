@@ -86,6 +86,7 @@ class Command(BaseCommand):
 
             data["created_at"] = month.format(str_day, str_hour)
             data["modified_at"] = month.format(str_day, str_hour)
+            data["expired_at"] = month.format(str_day, str_hour)
 
             coin = Coin.objects.order_by('?').first()
             data["coin"] = coin

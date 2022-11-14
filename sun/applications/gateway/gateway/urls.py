@@ -1,6 +1,5 @@
 from typing import (
     List,
-    Optional,
 )
 
 from django.conf import settings
@@ -12,7 +11,6 @@ from django.urls import (
     path,
 )
 from rest_framework import routers
-from rest_framework.request import Request
 from rest_framework.routers import BaseRouter
 
 from sun.applications.gateway.gateway.account.views import (
@@ -26,12 +24,14 @@ from sun.applications.gateway.gateway.crypto.views import (
     OrderViewSet,
     NetworkViewSet,
     TransactionViewSet,
+    WithdrawalViewSet,
     PublicCoinViewSet,
     PublicOrderViewSet,
     PublicTransactionViewSet,
     SelfOrderViewSet,
     PublicShopViewSet,
     SelfShopViewSet,
+    SelfWithdrawalViewSet,
 )
 
 _api_router: BaseRouter
@@ -53,6 +53,7 @@ _api_router.register(r"networks", NetworkViewSet, basename="_networks")
 _api_router.register(r"transactions", TransactionViewSet,
                      basename="_transactions")
 _api_router.register(r"sessions", SessionViewSet, basename="_sessions")
+_api_router.register(r"withdrawals", WithdrawalViewSet, basename="_withdrawals")
 
 api_router.register(r"shops", PublicShopViewSet)
 api_router.register(r"coins", PublicCoinViewSet)
@@ -63,6 +64,8 @@ self_router.register(r"orders", SelfOrderViewSet, basename="self_orders")
 self_router.register(r"shops", SelfShopViewSet, basename="self_shops")
 self_router.register(r"sessions", SelfSessionViewSet, basename="self_sessions")
 self_router.register(r"profile", SelfUserViewSet, basename="self_profile")
+self_router.register(r"withdrawals", SelfWithdrawalViewSet,
+                     basename="self_withdrawals")
 
 urlpatterns: List[URLPattern | URLResolver]
 urlpatterns = [
@@ -82,9 +85,9 @@ if settings.DEBUG:
 
     class HttpAndHttpsSchemaGenerator(OpenAPISchemaGenerator):
         def get_schema(
-                self,
-                request: Optional[Request] = None,
-                public: bool = False,
+            self,
+            request: Optional[Request] = None,
+            public: bool = False,
         ) -> Swagger:
             schema = super().get_schema(request, public)
             schema.schemes = ["http", "https"]

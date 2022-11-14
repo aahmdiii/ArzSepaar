@@ -94,3 +94,19 @@ class GatewayAdapter:
         )
 
         return new_transactions
+
+    def validate_withdrawal(
+        self,
+        *,
+        withdrawal_id: str,
+        external_reference: str,
+        transaction_hash: str
+    ) -> dict:
+        url = f'_api/withdrawal/{withdrawal_id}/validate/'
+        data = {
+            "external_reference": external_reference,
+            "transaction_hash": transaction_hash,
+            "delivered_at": datetime.now().strftime("YYYY-MM-DDThh:mm:00")
+        }
+        result = self.rest.post(url=url, data=data)
+        return result

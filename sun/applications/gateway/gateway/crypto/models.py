@@ -20,7 +20,7 @@ from django.db.models import (
     UUIDField,
     ManyToManyField,
     BooleanField,
-    IntegerField
+    IntegerField,
 )
 from django.db.models.functions import Lower
 from django.utils import timezone
@@ -32,6 +32,7 @@ from sun.applications.gateway.gateway.crypto.managers import (
     OrderManager,
     ShopManager,
     TransactionManager,
+    WithdrawalManager,
 )
 from sun.applications.gateway.gateway.crypto.settings import (
     CRYPTO_DECIMAL_PLACES,
@@ -73,8 +74,7 @@ class Shop(BaseAbstractModel):
 
     class Meta:
         constraints = [
-            UniqueConstraint(Lower("name"), name="unique_lower_name"),
-            # type: ignore  # noqa
+            UniqueConstraint(Lower("name"), name="unique_lower_name"),  # type: ignore  # noqa
         ]
 
     def __str__(self) -> str:
@@ -111,6 +111,11 @@ class Coin(BaseAbstractModel):
     networks: ManyToManyField = ManyToManyField(
         to=Network,
         related_name="coins",
+    )
+    fee: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+        null=False,
     )
 
     objects = CoinManager()
@@ -216,8 +221,8 @@ class Order(BaseAbstractModel):
                 )
             )
             self.expired_at = (
-                    timezone.now() +
-                    timedelta(seconds=self.network.order_expiration)
+                timezone.now() +
+                timedelta(seconds=self.network.order_expiration)
             )
 
         # set status field wrt
@@ -262,3 +267,59 @@ class Transaction(BaseAbstractModel):
 
     def natural_key(self) -> tuple:
         return self.transaction_hash,
+
+    def save(self, *args, **kwargs):
+        order = Order.objects.filter(address=self.receiver).first()
+        # calculate transaction fiat_amount
+        self.fiat_amount = (
+            (self.amount * order.coin.price) // (10 ** order.coin.decimals)
+        )
+
+        super().save(*args, **kwargs)
+
+
+class Withdrawal(BaseAbstractModel):
+    objects = WithdrawalManager()
+
+    class Status(IntegerChoices):
+        PENDING: int = 1
+        COMPLETED: int = 2
+        FAILED: int = 3
+
+    shop: ForeignKey = ForeignKey(
+        to=Shop,
+        on_delete=RESTRICT,
+        related_name="withdrawals",
+        db_index=True,
+    )
+    network: ForeignKey = ForeignKey(
+        to=Network,
+        on_delete=RESTRICT,
+        related_name="withdrawals",
+        db_index=True,
+    )
+    coin: ForeignKey = ForeignKey(
+        to=Coin,
+        on_delete=RESTRICT,
+        related_name="withdrawals",
+        db_index=True,
+    )
+
+    fiat_amount: BigIntegerField = BigIntegerField()
+    expected_amount: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+    )
+    address: TextField = TextField(unique=True, db_index=True)
+    delivered_at: DateTimeField = DateTimeField(null=True)
+    failed_at: DateTimeField = DateTimeField(null=True)
+    failed_reason: TextField = TextField(null=True)
+    status: TextField = TextField(
+        choices=Status.choices,
+        default=Status.PENDING,
+        db_index=True,
+    )
+
+    external_reference: TextField = TextField(null=True)
+    transaction_hash: TextField = TextField(unique=True, null=True)
+    note: TextField = TextField(null=True)

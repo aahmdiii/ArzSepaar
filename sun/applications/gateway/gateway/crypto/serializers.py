@@ -31,6 +31,7 @@ from sun.applications.gateway.gateway.crypto.models import (
     Order,
     Shop,
     Transaction,
+    Withdrawal,
 )
 from sun.applications.gateway.gateway.crypto.settings import (
     PRICE_DECIMALS,
@@ -143,8 +144,8 @@ class TransactionSerializer(BaseSerializer):
 
             # calculate transaction fiat_amount
             validated_data["fiat_amount"] = (
-                    validated_data["amount"] * validated_data["coin"].price //
-                    10 ** validated_data["coin"].decimals
+                validated_data["amount"] * validated_data["coin"].price //
+                10 ** validated_data["coin"].decimals
             )
 
             # check transaction coin validation
@@ -166,9 +167,43 @@ class TransactionSerializer(BaseSerializer):
         return super().create(validated_data)
 
 
+class WithdrawalSerializer(BaseSerializer):
+    class Meta:
+        model = Withdrawal
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "shop",
+            "network",
+            "coin",
+            "fiat_amount",
+            "expected_amount",
+            "address",
+            "delivered_at",
+            "failed_at",
+            "failed_reason",
+            "status",
+            "external_reference",
+            "transaction_hash",
+            "note",
+        ]
+
+
+class ValidateWithdrawalSerializer(BaseSerializer):
+    external_reference: CharField = CharField(required=True)
+    transaction_hash: CharField = CharField(required=True)
+    delivered_at: DateTimeField = DateTimeField(required=True)
+
+    class Meta:
+        model = Withdrawal
+        fields = [
+            "id",
+            "external_reference",
+            "transaction_hash",
+            "delivered_at",
+        ]
+
+
 # endregion
-
-
 # region Public
 
 
@@ -229,6 +264,7 @@ class PublicOrderSerializer(BaseSerializer):
             "expected_amount",
             "received_amount",
             "status",
+            "shop",
             "address",
             "reference",
             "expired_at",
@@ -246,6 +282,11 @@ class PublicOrderSerializer(BaseSerializer):
 # noinspection PyAbstractClass
 class TotalRevenueSerializer(Serializer):
     total: IntegerField = IntegerField()
+
+
+# noinspection PyAbstractClass
+class BalanceSerializer(Serializer):
+    balance: IntegerField = IntegerField()
 
 
 # noinspection PyAbstractClass
@@ -340,6 +381,7 @@ class PublicTransactionSerializer(Serializer):
     # endregion
 
 
+# endregion
 # region Self
 
 class SelfShopSerializer(ShopSerializer):
@@ -356,6 +398,37 @@ class SelfCreateShopWithPasswordSerializer(Serializer):
 class SelfUpdateShopWithPasswordSerializer(Serializer):
     name: CharField = CharField(required=True)
     is_shop_active: BooleanField = BooleanField()
-    password = CharField(required=True)
+    password: CharField = CharField(required=True)
+
+
+# noinspection PyAbstractClass
+class SelfWithdrawalSerializer(ModelSerializer):
+    date: DateTimeField = DateTimeField(source="created_at", read_only=True)
+    reference: CharField = CharField(
+        source="external_reference",
+        read_only=True
+    )
+    expected_amount: IntegerField = IntegerField(read_only=True)
+    status: IntegerField = IntegerField(read_only=True)
+    transaction_hash: CharField = CharField(read_only=True)
+    delivered_at: DateTimeField = DateTimeField(read_only=True)
+
+    class Meta:
+        model = Withdrawal
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "reference",
+            "fiat_amount",
+            "status",
+            "date",
+            "network",
+            "coin",
+            "shop",
+            "address",
+            "expected_amount",
+            "transaction_hash",
+            "delivered_at",
+            "note",
+        ]
 
 # endregion
