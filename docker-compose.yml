@@ -57,6 +57,70 @@ services:
       - NOW_NODES_API_KEY=${NOW_NODES_API_KEY?}
       - NETWORK=testnet
       - WITNESS_TYPE=segwit
+  dogecoin-api:
+    image: ghcr.io/solarina/bitcoin-api
+    restart: always
+    ports:
+      - "3005:80"
+    environment:
+      - NOW_NODES_API_KEY=${NOW_NODES_API_KEY?}
+      - NETWORK=dogecoin
+      - WITNESS_TYPE=legacy
+      - FEE=1000
+      - SYMBOL=DOGE
+      - REST_URL=https://dogebook.nownodes.io/api/
+      - RPC_URL=https://doge.nownodes.io/
+  litecoin-api:
+    image: ghcr.io/solarina/bitcoin-api
+    restart: always
+    ports:
+      - "3004:80"
+    environment:
+      - NOW_NODES_API_KEY=${NOW_NODES_API_KEY?}
+      - NETWORK=litecoin
+      - WITNESS_TYPE=legacy
+      - FEE=1000
+      - SYMBOL=LTC
+      - REST_URL=https://ltcbook.nownodes.io/api/
+      - RPC_URL=https://ltc.nownodes.io/
+  dash-api:
+    image: ghcr.io/solarina/bitcoin-api
+    restart: always
+    ports:
+      - "3006:80"
+    environment:
+      - NOW_NODES_API_KEY=${NOW_NODES_API_KEY?}
+      - NETWORK=dash
+      - WITNESS_TYPE=legacy
+      - FEE=1000
+      - SYMBOL=DASH
+      - REST_URL=https://dashbook.nownodes.io/api/
+      - RPC_URL=https://dash.nownodes.io
+  bitcoin-cash-api:
+    image: ghcr.io/solarina/bitcoin-cash-api
+    restart: always
+    ports:
+      - "3007:80"
+    environment:
+      - NOW_NODES_API_KEY=${NOW_NODES_API_KEY?}
+      - NETWORK=main
+      - WITNESS_TYPE=segwit
+  ethereum-api:
+    image: ghcr.io/solarina/ethereum-api
+    restart: always
+    ports:
+      - "3008:80"
+    environment:
+      - RPC_URL=https://mainnet.infura.io/v3/70f4d57da66f412aa69b6ef2cd9f0eb8
+      - CHAIN_ID=1
+  zcash-api:
+    image: ghcr.io/solarina/zcash-api
+    restart: always
+    ports:
+      - "3009:80"
+    environment:
+      - NOW_NODES_API_KEY=${NOW_NODES_API_KEY?}
+      - NETWORK=zcash
   tron-api:
     image: ghcr.io/solarina/tron-api
     restart: always
@@ -86,6 +150,96 @@ services:
     depends_on:
       - rabbit
       - bitcoin-api
+      - gateway
+  litecoin-extractor:
+    image: ghcr.io/solarina/extractor
+    restart: always
+    environment:
+      - BLOCKCHAIN_API_URL=http://litecoin-api
+      - GATEWAY_URL=http://gateway
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - QUEUE=litecoin-transfer-transactions
+      - NETWORK=Litecoin
+      - WALLET_TTL=2400
+      - INTERVAL=200
+    depends_on:
+      - rabbit
+      - litecoin-api
+      - gateway
+  dogecoin-extractor:
+    image: ghcr.io/solarina/extractor
+    restart: always
+    environment:
+      - BLOCKCHAIN_API_URL=http://dogecoin-api
+      - GATEWAY_URL=http://gateway
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - QUEUE=dogecoin-transfer-transactions
+      - NETWORK=Dogecoin
+      - WALLET_TTL=2400
+      - INTERVAL=200
+    depends_on:
+      - rabbit
+      - dogecoin-api
+      - gateway
+  dash-extractor:
+    image: ghcr.io/solarina/extractor
+    restart: always
+    environment:
+      - BLOCKCHAIN_API_URL=http://dash-api
+      - GATEWAY_URL=http://gateway
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - QUEUE=dash-transfer-transactions
+      - NETWORK=Dash
+      - WALLET_TTL=2400
+      - INTERVAL=200
+    depends_on:
+      - rabbit
+      - dash-api
+      - gateway
+  bitcoin-cash-extractor:
+    image: ghcr.io/solarina/extractor
+    restart: always
+    environment:
+      - BLOCKCHAIN_API_URL=http://bitcoin-cash-api
+      - GATEWAY_URL=http://gateway
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - QUEUE=bitcoin-cash-transfer-transactions
+      - NETWORK=BitcoinCash
+      - WALLET_TTL=2400
+      - INTERVAL=200
+    depends_on:
+      - rabbit
+      - bitcoin-cash-api
+      - gateway
+  ethereum-extractor:
+    image: ghcr.io/solarina/extractor
+    restart: always
+    environment:
+      - BLOCKCHAIN_API_URL=http://ethereum-api
+      - GATEWAY_URL=http://gateway
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - QUEUE=ethereum-transfer-transactions
+      - NETWORK=Ethereum
+      - WALLET_TTL=2400
+      - INTERVAL=12
+    depends_on:
+      - rabbit
+      - ethereum-api
+      - gateway
+  zcash-extractor:
+    image: ghcr.io/solarina/extractor
+    restart: always
+    environment:
+      - BLOCKCHAIN_API_URL=http://zcash-api
+      - GATEWAY_URL=http://gateway
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - QUEUE=zcash-transfer-transactions
+      - NETWORK=Zcash
+      - WALLET_TTL=2400
+      - INTERVAL=50
+    depends_on:
+      - rabbit
+      - zcash-api
       - gateway
   tron-extractor:
     image: ghcr.io/solarina/extractor
@@ -132,6 +286,102 @@ services:
     depends_on:
       - rabbit
       - bitcoin-api
+      - gateway
+  litecoin-transporter:
+    image: ghcr.io/solarina/transporter
+    restart: always
+    environment:
+      - BLOCKCHAIN_API_URL=http://litecoin-api/
+      - GATEWAY_URL=http://gateway/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - TRANSFER_QUEUE=litecoin-transfer-transactions
+      - SEND_QUEUE=litecoin-send-transactions
+      - BANK_QUEUE=litecoin-bank-transactions
+      - NATIVE_COIN=LTC
+      - HOT_WALLET=${LITECOIN_HOT_WALLET?}
+    depends_on:
+      - rabbit
+      - litecoin-api
+      - gateway
+  dogecoin-transporter:
+    image: ghcr.io/solarina/transporter
+    restart: always
+    environment:
+      - BLOCKCHAIN_API_URL=http://dogecoin-api/
+      - GATEWAY_URL=http://gateway/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - TRANSFER_QUEUE=dogecoin-transfer-transactions
+      - SEND_QUEUE=dogecoin-send-transactions
+      - BANK_QUEUE=dogecoin-bank-transactions
+      - NATIVE_COIN=DOGE
+      - HOT_WALLET=${DOGECOIN_HOT_WALLET?}
+    depends_on:
+      - rabbit
+      - dogecoin-api
+      - gateway
+  dash-transporter:
+    image: ghcr.io/solarina/transporter
+    restart: always
+    environment:
+      - BLOCKCHAIN_API_URL=http://dash-api/
+      - GATEWAY_URL=http://gateway/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - TRANSFER_QUEUE=dash-transfer-transactions
+      - SEND_QUEUE=dash-send-transactions
+      - BANK_QUEUE=dash-bank-transactions
+      - NATIVE_COIN=DASH
+      - HOT_WALLET=${DASH_HOT_WALLET?}
+    depends_on:
+      - rabbit
+      - dash-api
+      - gateway
+  bitcoin-cash-transporter:
+    image: ghcr.io/solarina/transporter
+    restart: always
+    environment:
+      - BLOCKCHAIN_API_URL=http://bitcoin-cash-api/
+      - GATEWAY_URL=http://gateway/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - TRANSFER_QUEUE=bitcoin-cash-transfer-transactions
+      - SEND_QUEUE=bitcoin-cash-send-transactions
+      - BANK_QUEUE=bitcoin-cash-bank-transactions
+      - NATIVE_COIN=BCH
+      - HOT_WALLET=${BITCOIN_CASH_HOT_WALLET?}
+    depends_on:
+      - rabbit
+      - bitcoin-cash-api
+      - gateway
+  ethereum-transporter:
+    image: ghcr.io/solarina/transporter
+    restart: always
+    environment:
+      - BLOCKCHAIN_API_URL=http://ethereum-api/
+      - GATEWAY_URL=http://gateway/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - TRANSFER_QUEUE=ethereum-transfer-transactions
+      - SEND_QUEUE=ethereum-send-transactions
+      - BANK_QUEUE=ethereum-bank-transactions
+      - NATIVE_COIN=ETH
+      - HOT_WALLET=${ETHEREUM_HOT_WALLET?}
+    depends_on:
+      - rabbit
+      - ethereum-api
+      - gateway
+  zcash-transporter:
+    image: ghcr.io/solarina/transporter
+    restart: always
+    environment:
+      - BLOCKCHAIN_API_URL=http://zcash-api/
+      - GATEWAY_URL=http://gateway/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - TRANSFER_QUEUE=zcash-transfer-transactions
+      - SEND_QUEUE=zcash-send-transactions
+      - BANK_QUEUE=zcash-bank-transactions
+      - NATIVE_COIN=ZEC
+      - HOT_WALLET=${ZCASH_HOT_WALLET?}
+    depends_on:
+      - rabbit
+      - zcash-api
       - gateway
   tron-transporter:
     image: ghcr.io/solarina/transporter
