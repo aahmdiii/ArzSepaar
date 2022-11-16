@@ -70,7 +70,7 @@ from sun.applications.gateway.gateway.crypto.serializers import (
 )
 from sun.applications.gateway.gateway.crypto.settings import (
     PRICE_DECIMALS,
-    WITHDRAW_RABBIT_URL,
+    RABBIT_URL,
     WITHDRAW_RABBIT_QUEUE,
 )
 from sun.infrastructures.queue.rabbit import (
@@ -79,7 +79,7 @@ from sun.infrastructures.queue.rabbit import (
 )
 
 # region helpers
-withdraw_queue_connection = RabbitConnection(url=WITHDRAW_RABBIT_URL)
+withdraw_queue_connection = RabbitConnection(url=RABBIT_URL)
 withdraw_queue = RabbitAdapter(
     connection=withdraw_queue_connection,
     queue=WITHDRAW_RABBIT_QUEUE,

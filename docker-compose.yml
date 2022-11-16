@@ -43,8 +43,11 @@ services:
       - DATABASES_PASSWORD=${DATABASES_PASSWORD?}
       - DATABASES_HOST=postgres
       - DATABASES_BACKEND=postgres
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - WITHDRAW_RABBIT_QUEUE=withdrawals
     depends_on:
       - postgres
+      - rabbit
   bitcoin-api:
     image: ghcr.io/solarina/bitcoin-api
     restart: always
@@ -168,3 +171,14 @@ services:
       - rabbit
       - bsc-api
       - gateway
+  binance-api:
+    image: ghcr.io/solarina/binance-api
+    restart: always
+    ports:
+      - "3000:80"
+    environment:
+      - API_KEY=${BINANCE_API_KEY?}
+      - SECRET_KEY=${BINANCE_SECRET_KEY?}
+      - TEST_API_KEY=${BINANCE_TEST_API_KEY}
+      - TEST_SECRET_KEY=${BINANCE_TEST_SECRET_KEY}
+      - AVAILABLE_COINS="BTCUSDT"

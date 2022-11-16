@@ -156,3 +156,9 @@ AUTH_PASSWORD_VALIDATORS = [
 # TODO set email backend with credential data
 #  refer to https://docs.djangoproject.com/en/4.1/topics/email/#smtp-backend
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+
+# Crypto
+CRYPTO = {
+    "RABBIT_URL": env.str("RABBIT_URL"),
+    "WITHDRAW_RABBIT_QUEUE": env.str("WITHDRAW_RABBIT_QUEUE"),
+}
