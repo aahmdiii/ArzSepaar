@@ -1,11 +1,5 @@
 from typing import Literal
 
-from bitcoinlib.values import Value  # type: ignore
-from bitcoinlib.wallets import (  # type: ignore
-    Wallet as BitcoinWallet,
-    wallet_delete,
-    wallet_delete_if_exists,
-)
 from py_crypto_hd_wallet import HdWalletBipFactory, HdWalletBip44Coins, HdWalletBipWordsNum, \
     HdWalletBipKeys
 
@@ -27,18 +21,15 @@ RPC_BASE_URL = "https://zec.nownodes.io/"
 RPC_BASE_URL_TESTNET = "https://zec-testnet.nownodes.io/"
 
 
-class ZcashRepo(BlockchainAdapterInterface):
-    witness_type: Literal["segwit", "p2sh-segwit"] | None
+class ZcashAdapter(BlockchainAdapterInterface):
     network: Literal["zcash", "testnet"] | None
 
     def __init__(
             self,
             api_key: str,
-            witness_type: Literal["segwit", "p2sh-segwit"] = None,
             network: Literal["zcash", "testnet"] = "bitcoin",
     ):
         self.api_key = api_key
-        self.witness_type = witness_type
         self.network = network
 
         headers = {
