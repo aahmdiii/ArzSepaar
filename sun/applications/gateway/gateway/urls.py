@@ -1,5 +1,6 @@
 from typing import (
     List,
+    Optional,
 )
 
 from django.conf import settings
@@ -11,6 +12,7 @@ from django.urls import (
     path,
 )
 from rest_framework import routers
+from rest_framework.request import Request
 from rest_framework.routers import BaseRouter
 
 from sun.applications.gateway.gateway.account.views import (
