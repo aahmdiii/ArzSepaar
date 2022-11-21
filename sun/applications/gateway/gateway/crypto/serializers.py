@@ -68,7 +68,8 @@ class ShopSerializer(BaseSerializer):
             *BaseSerializer.Meta.fields,
             "name",
             "owner",
-            "is_shop_active"
+            "is_shop_active",
+            "is_shop_default",
         ]
 
 
@@ -222,7 +223,8 @@ class PublicShopSerializer(BaseSerializer):
         fields = [
             "id",
             "name",
-            "is_shop_active"
+            "is_shop_active",
+            "is_shop_default",
         ]
 
 

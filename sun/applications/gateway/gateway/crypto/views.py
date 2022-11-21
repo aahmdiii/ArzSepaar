@@ -555,6 +555,29 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
 
         return Response(serializer.data)
 
+    @action(
+        methods=["get"],
+        detail=True,
+        serializer_class=SelfShopSerializer,
+        url_path="default",
+    )
+    def default(self, request: Request, pk=None, ) -> Response:
+        try:
+            Shop.objects.get(id=pk)
+        except ValidationError:
+            return Response(None, status=status.HTTP_404_NOT_FOUND)
+
+        # set all shops to not default
+        Shop.objects.filter(owner=request.user).update(is_shop_default=False)
+
+        # set selected shop to default
+        instance = Shop.objects.get(id=pk)
+        instance.is_shop_default = True
+        instance.save()
+
+        serializer = SelfShopSerializer(instance, many=False)
+        return Response(serializer.data)
+
 
 class SelfWithdrawalViewSet(
     RetrieveModelMixin,

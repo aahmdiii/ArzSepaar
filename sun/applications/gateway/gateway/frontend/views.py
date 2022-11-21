@@ -72,7 +72,7 @@ class SignUpView(generic.View):
                 phone=phone,
                 password=password,
             )
-            shop = Shop.objects.create(name=shop_title, owner_id=user.id)
+            shop = Shop.objects.create(name=shop_title, owner_id=user.id, is_shop_default=True)
             shop.save()
 
         return redirect("login")
