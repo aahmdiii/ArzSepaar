@@ -1,0 +1,84 @@
+from xrpl.asyncio.account import get_next_valid_seq_number
+from xrpl.asyncio.clients import AsyncJsonRpcClient
+from xrpl.asyncio.ledger import get_latest_validated_ledger_sequence, get_fee
+from xrpl.models import Payment
+from xrpl.models.requests import Ledger
+from xrpl.asyncio.transaction import safe_sign_transaction, send_reliable_submission
+from xrpl.wallet import Wallet as XRPWallet
+from xrpl.asyncio.wallet import generate_faucet_wallet
+
+from sun.entities import BlockchainAdapterInterface, Wallet, Block
+
+
+class XRPAdapter(BlockchainAdapterInterface):
+    def __init__(self, testnet: bool = False):
+        self.testnet = testnet
+        self.asyncRPC = AsyncJsonRpcClient('https://xrpl.ws/')
+        if testnet:
+            self.asyncRPC = AsyncJsonRpcClient("https://s.altnet.rippletest.net:51234")
+
+    async def gen_wallet(self) -> Wallet:
+        k = XRPWallet.create()
+        if self.testnet:
+            k = await generate_faucet_wallet(self.asyncRPC)
+        w = Wallet()
+        w.address = k.classic_address
+        w.private_key = k.seed
+        return w
+
+    async def get_height(self) -> int:
+        height = await get_latest_validated_ledger_sequence(self.asyncRPC)
+        return height
+
+    async def get_block(self, height: int = None) -> Block:
+        response = await self.asyncRPC.request(Ledger(
+            ledger_index=height,
+            transactions=True,
+            expand=True
+        ))
+        _transactions = []
+        for transaction in response.result['ledger']['transactions']:
+            tx = self._parse_transaction(transaction)
+            if not tx:
+                continue
+            _transactions.append(tx)
+        b = Block()
+        b.transactions = _transactions
+        b.height = height
+        b.time = response.result['ledger']['close_time'] + 946684800
+        return b
+
+    async def send_tx(self, *, priv_key: str, sender: str, receiver: str, amount: int, token: str = None) -> str:
+        wallet = XRPWallet(priv_key, 0)
+        current_validated_ledger = await get_latest_validated_ledger_sequence(self.asyncRPC)
+        wallet.sequence = await get_next_valid_seq_number(wallet.classic_address, self.asyncRPC)
+        fee = await get_fee(self.asyncRPC)
+        my_tx_payment = Payment(
+            account=wallet.classic_address,
+            amount=str(amount),
+            destination=receiver,
+            last_ledger_sequence=current_validated_ledger + 20,
+            sequence=wallet.sequence,
+            fee=fee,
+        )
+        # sign the transaction
+        my_tx_payment_signed = await safe_sign_transaction(my_tx_payment, wallet)
+
+        # submit the transaction
+        tx_response = await send_reliable_submission(my_tx_payment_signed, self.asyncRPC)
+        return tx_response.result['hash']
+
+    def _parse_transaction(self, transaction):
+        if transaction['TransactionType'] != 'Payment':
+            return None
+        hash_ = transaction['hash']
+        sender = transaction['Account']
+        receiver = transaction['Destination']
+        amount = transaction['Amount']
+        return {
+            "hash": hash_,
+            "sender": sender,
+            "receiver": receiver,
+            "amount": amount,
+            "coin": 'XRP',
+        }
