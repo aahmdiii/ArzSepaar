@@ -1,5 +1,6 @@
 from datetime import timedelta
 
+# TODO: Replace Django exceptions with DRF ones
 from django.core.exceptions import ObjectDoesNotExist
 from django.core.exceptions import ValidationError
 from django.db.models import (
@@ -31,6 +32,8 @@ from rest_framework.status import (
     HTTP_200_OK,
     HTTP_201_CREATED,
     HTTP_403_FORBIDDEN,
+    HTTP_404_NOT_FOUND,
+    HTTP_400_BAD_REQUEST,
 )
 from rest_framework.viewsets import (
     ModelViewSet,
@@ -79,9 +82,10 @@ from sun.infrastructures.queue.rabbit import (
 )
 
 # region helpers
-withdraw_queue_connection = RabbitConnection(url=RABBIT_URL)
+# TODO: replace these with microservices adapter
+rabbit_connection = RabbitConnection(url=RABBIT_URL)
 withdraw_queue = RabbitAdapter(
-    connection=withdraw_queue_connection,
+    connection=rabbit_connection,
     queue=WITHDRAW_RABBIT_QUEUE,
 )
 
@@ -196,9 +200,75 @@ class NetworkViewSet(ModelViewSet):
     filterset_fields = ["name"]
 
 
-class TransactionViewSet(ModelViewSet):
+class TransactionViewSet(
+    RetrieveModelMixin,
+    ListModelMixin,
+    CreateModelMixin,
+    GenericViewSet,
+):
     queryset = Transaction.objects.all()
     serializer_class = TransactionSerializer
+
+    def create(self, request, *args, **kwargs) -> Response:
+        serializer = TransactionSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        if serializer.validated_data["type"] == Transaction.Type.DEPOSIT:
+            order = (
+                Order.objects.filter(address=serializer.validated_data["receiver"]).first()
+            )
+
+            # calculate transaction fiat_amount
+            serializer.validated_data["fiat_amount"] = (
+                serializer.validated_data["amount"] * serializer.validated_data["coin"].price //
+                10 ** serializer.validated_data["coin"].decimals
+            )
+
+            # check transaction coin validation
+            if not order:
+                serializer.validated_data["type"] = Transaction.Type.ORPHAN
+                serializer.save()
+                # TODO: Raise DRF exception
+                return Response({"message": "Order not found"}, status=HTTP_404_NOT_FOUND)
+            elif order.coin == serializer.validated_data["coin"]:
+                order.received_amount += serializer.validated_data["amount"]
+
+                # TODO this should be a little less severe to decide
+                #  whether a series of payments are valid or not
+                #  for example $100 order should be accepted at $99.5
+                if order.received_amount >= order.expected_amount:
+                    order.verified_at = timezone.now()
+
+                    # send signal to transporter to withdraw assets in small wallets
+                    transaction = {
+                        "sender": serializer.validated_data["sender"],
+                        "receiver": serializer.validated_data["receiver"],
+                        "amount": float(serializer.validated_data["amount"]),
+                        "coin": serializer.validated_data["coin"].code,
+                        "time": str(serializer.validated_data["block_date"]),
+                    }
+
+                    send_queue = RabbitAdapter(
+                        connection=rabbit_connection,
+                        queue=f"{order.network.queue_abbreviation}-send-transactions",
+                    )
+                    bank_queue = RabbitAdapter(
+                        connection=rabbit_connection,
+                        queue=f"{order.network.queue_abbreviation}-bank-transactions",
+                    )
+
+                    send_queue.publish(transaction)
+                    bank_queue.publish(transaction)
+
+                order.save()
+            else:
+                serializer.validated_data["type"] = Transaction.Type.UNWANTED
+            serializer.save()
+            return Response(serializer.data, status=HTTP_201_CREATED)
+        else:
+            serializer.validated_data["type"] = Transaction.Type.UNWANTED
+            serializer.save()
+            # TODO: Raise DRF exception
+            return Response(serializer.data, status=HTTP_400_BAD_REQUEST)
 
 
 class WithdrawalViewSet(ModelViewSet):

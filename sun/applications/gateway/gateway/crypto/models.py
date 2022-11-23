@@ -93,6 +93,7 @@ class Network(BaseAbstractModel):
         null=False,
         blank=False
     )
+    queue_abbreviation: TextField = TextField(null=False)
 
     objects = NetworkManager()
 

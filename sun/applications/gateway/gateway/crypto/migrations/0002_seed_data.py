@@ -46,6 +46,7 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
     tron = network.objects.create(
         name="Tron",
         api_endpoint="http://tron-api/wallet/",
+        queue_abbreviation="tron",
     )
     tron.coins.add(usdt)
     tron.coins.add(trx)
@@ -53,12 +54,14 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
     bitcoin = network.objects.create(
         name="Bitcoin",
         api_endpoint="http://bitcoin-api/wallet/",
+        queue_abbreviation="bitcoin",
     )
     bitcoin.coins.add(btc)
 
     binance = network.objects.create(
         name="Binance",
         api_endpoint="http://bsc-api/wallet/",
+        queue_abbreviation="bsc",
     )
     binance.coins.add(bnb)
     binance.coins.add(busd)

@@ -40,14 +40,6 @@ def transporter(transaction: TimedTransaction):
     gateway.post_transaction(transaction)
     log.info(f"transaction {transaction['hash']} stored in database")
 
-    coin = transaction["coin"]
-    if NATIVE_COIN != coin:
-        bank_queue.publish(transaction)
-        log.info(f"transaction {transaction['hash']} sent to the banker")
-
-    send_queue.publish(transaction)
-    log.info(f"transaction {transaction['hash']} sent to the sender")
-
 
 def sender(transaction: TimedTransaction):
     order = gateway.get_order(
@@ -79,6 +71,10 @@ def banker(transaction: TimedTransaction):
         "receiver": transaction["receiver"],
         "amount": MAX_FEE,
     }
+
+    if NATIVE_COIN == transaction["coin"]:
+        return
+
     tx_hash = blockchain.send_transaction(
         priv_key=BANK_PRIVATE_KEY,
         transaction=_transaction,
