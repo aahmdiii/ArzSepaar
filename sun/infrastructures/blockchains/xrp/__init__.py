@@ -48,7 +48,8 @@ class XRPAdapter(BlockchainAdapterInterface):
         b.time = response.result['ledger']['close_time'] + 946684800
         return b
 
-    async def send_tx(self, *, priv_key: str, sender: str, receiver: str, amount: int, token: str = None) -> str:
+    async def send_tx(self, *, priv_key: str, sender: str, receiver: str, amount: int, token: str = None,
+                      memo: int = None) -> str:
         wallet = XRPWallet(priv_key, 0)
         current_validated_ledger = await get_latest_validated_ledger_sequence(self.asyncRPC)
         wallet.sequence = await get_next_valid_seq_number(wallet.classic_address, self.asyncRPC)
@@ -57,6 +58,7 @@ class XRPAdapter(BlockchainAdapterInterface):
             account=wallet.classic_address,
             amount=str(amount),
             destination=receiver,
+            destination_tag=memo,
             last_ledger_sequence=current_validated_ledger + 20,
             sequence=wallet.sequence,
             fee=fee,

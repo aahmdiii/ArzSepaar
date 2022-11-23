@@ -88,7 +88,8 @@ class BSCAdapter(BlockchainAdapterInterface):
 
         return block
 
-    def send_tx(self, *, priv_key: str, sender: str, receiver: str, amount: int, coin: str = "") -> str:
+    def send_tx(self, *, priv_key: str, sender: str, receiver: str, amount: int, coin: str = "",
+                memo: int = None) -> str:
         account: LocalAccount = self.w3.eth.account.privateKeyToAccount(priv_key)
         gas_price = self.w3.eth.gas_price
         tx_dict: dict = {

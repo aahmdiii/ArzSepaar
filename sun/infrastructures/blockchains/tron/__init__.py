@@ -24,9 +24,9 @@ CONTRACT_ADDRESSES_REVERSED: dict = {
 
 class TronAdapter(BlockchainAdapterInterface):
     def __init__(
-        self,
-        api_key: str,
-        network: Literal["mainnet", "nile"] = 'mainnet'
+            self,
+            api_key: str,
+            network: Literal["mainnet", "nile"] = 'mainnet'
     ):
         self.client = TronPy(HTTPProvider(api_key=api_key), network=network)
 
@@ -80,7 +80,7 @@ class TronAdapter(BlockchainAdapterInterface):
 
         return block
 
-    def send_tx(self, *, priv_key, sender, receiver, amount, coin=None):
+    def send_tx(self, *, priv_key, sender, receiver, amount, coin=None, memo: int = None):
         private_key_obj = PrivateKey.fromhex(hex_str=priv_key)
 
         if not coin or coin == "TRX":
@@ -104,10 +104,10 @@ class TronAdapter(BlockchainAdapterInterface):
         return tx_hash
 
     def _create_trx_transfer(
-        self,
-        sender: str,
-        receiver: str,
-        amount: int,
+            self,
+            sender: str,
+            receiver: str,
+            amount: int,
     ) -> TransactionBuilder:
         tx = self.client.trx.transfer(
             from_=sender,
@@ -118,11 +118,11 @@ class TronAdapter(BlockchainAdapterInterface):
         return tx
 
     def _create_contract_transfer(
-        self,
-        sender: str,
-        receiver: str,
-        amount: int,
-        token: str,
+            self,
+            sender: str,
+            receiver: str,
+            amount: int,
+            token: str,
     ) -> TransactionBuilder:
         contract_address = CONTRACT_ADDRESSES.get(token)
         if contract_address is None:

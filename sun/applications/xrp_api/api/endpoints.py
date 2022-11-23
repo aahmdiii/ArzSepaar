@@ -42,6 +42,7 @@ async def post_transaction(request: Request) -> Response:
         sender=validated.sender,
         receiver=validated.receiver,
         amount=validated.amount,
+        memo=validated.memo,
     )
 
     return JSONResponse({"tx_hash": tx_hash})

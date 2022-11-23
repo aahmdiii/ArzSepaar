@@ -80,7 +80,7 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
 
         return block
 
-    def send_tx(self, *, priv_key, sender, receiver, amount, token=None) -> str:
+    def send_tx(self, *, priv_key, sender, receiver, amount, token=None, memo: int = None) -> str:
         utxos = self._rest_get(f"v2/utxo/{sender}")
         if len(utxos) == 0:
             raise InsufficientBalanceError("Zero UTX")
@@ -156,7 +156,6 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
                 leftover=receiver,
                 unspents=unspents
             )
-
 
         return transaction
 

@@ -62,5 +62,6 @@ class BlockchainAdapterInterface(ABC):
         receiver: str,
         amount: int,
         token: str = None,
+        memo: int = None,
     ) -> str:
         ...
