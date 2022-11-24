@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('crypto', '0015_withdrawal_transaction_hash'),
+        ('crypto', '0016_network_queue_abbreviation'),
     ]
 
     operations = [
