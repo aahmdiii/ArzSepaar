@@ -229,10 +229,10 @@ class Order(BaseAbstractModel):
 
         # set status field wrt
         # "verified_at" and "rejected_at" fields
-        if self.verified_at:
-            self.status = self.Status.COMPLETED
-        elif self.rejected_at:
+        if self.rejected_at:
             self.status = self.Status.CANCELED
+        elif self.verified_at:
+            self.status = self.Status.COMPLETED
 
         super().save(*args, **kwargs)
 
