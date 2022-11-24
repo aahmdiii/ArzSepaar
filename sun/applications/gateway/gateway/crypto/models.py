@@ -87,6 +87,11 @@ class Shop(BaseAbstractModel):
 
 class Network(BaseAbstractModel):
     name: TextField = TextField(unique=True)
+    fee: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+        null=False,
+    )
     api_endpoint: TextField = TextField()  # TODO: We can make it more dynamic
     order_expiration: IntegerField = IntegerField(
         default=1000,
@@ -113,11 +118,6 @@ class Coin(BaseAbstractModel):
     networks: ManyToManyField = ManyToManyField(
         to=Network,
         related_name="coins",
-    )
-    fee: DecimalField = DecimalField(
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=CRYPTO_DECIMAL_PLACES,
-        null=False,
     )
 
     objects = CoinManager()
