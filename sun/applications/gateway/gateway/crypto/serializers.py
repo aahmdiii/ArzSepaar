@@ -299,50 +299,6 @@ class PublicShopOrderSerializer(Serializer):
     )
 
 
-#     # TODO: move logic to model layer
-#     def create(self, validated_data: dict) -> Order:
-#         network = validated_data["network"]
-#         if not FAKE_WALLET:
-#             try:
-#                 resp = requests.get(network.api_endpoint)
-#                 data = resp.json()
-#             except requests.exceptions.ConnectionError:
-#                 raise ServiceUnavailable(
-#                     detail=f"{network.name} API is unavailable"
-#                 )
-#         else:
-#             data = {
-#                 "address": str(uuid4()),
-#                 "private_key": str(uuid4()),
-#             }
-#
-#         coin = validated_data["coin"]
-#         try:
-#             coin.networks.get(id=network.id)
-#         except ObjectDoesNotExist:
-#             raise ValidationError(
-#                 detail=f"{network.name} network is not valid for selected coin"
-#             )
-#
-#         fiat_amount = validated_data["amount"] * 10 ** PRICE_DECIMALS
-#
-#         # TODO network fee and fluctuate should be added to expected amount
-#         expected_amount = (fiat_amount * 10 ** coin.decimals) // coin.price
-#
-#         order = Order.objects.create(
-#             shop=validated_data["shop"],
-#             network=network,
-#             coin=coin,
-#             fiat_amount=fiat_amount,
-#             expected_amount=expected_amount,
-#             method=Order.Method.ONLINE,
-#             private_key=data["private_key"],
-#             address=data["address"],
-#         )
-#
-#         return order
-
-
 # noinspection PyAbstractClass
 class PublicTransactionSerializer(Serializer):
     address = CharField(source="receiver")
