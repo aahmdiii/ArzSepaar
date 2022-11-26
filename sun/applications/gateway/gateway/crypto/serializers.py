@@ -263,17 +263,17 @@ class TotalRevenueSerializer(Serializer):
 
 
 # noinspection PyAbstractClass
-class BalanceSerializer(Serializer):
+class SelfShopBalanceSerializer(Serializer):
     balance: IntegerField = IntegerField()
 
 
 # noinspection PyAbstractClass
-class MonthlyAverageSerializer(Serializer):
+class SelfShopMonthlyAverageSerializer(Serializer):
     average: IntegerField = IntegerField()
 
 
 # noinspection PyAbstractClass
-class PublicNetworkPercentageSerializer(Serializer):
+class SelfShopNetworkPercentageSerializer(Serializer):
     network_name: CharField = CharField()
     coin_code: CharField = CharField()
     percent: FloatField = FloatField()
@@ -364,13 +364,13 @@ class SelfShopSerializer(ShopSerializer):
 
 
 # noinspection PyAbstractClass
-class SelfCreateShopWithPasswordSerializer(Serializer):
+class SelfShopCreateWithPasswordSerializer(Serializer):
     name: CharField = CharField(required=True)
     password = CharField(required=True)
 
 
 # noinspection PyAbstractClass
-class SelfUpdateShopWithPasswordSerializer(Serializer):
+class SelfShopUpdateWithPasswordSerializer(Serializer):
     name: CharField = CharField(required=True)
     is_shop_active: BooleanField = BooleanField()
     password: CharField = CharField(required=True)

@@ -14,7 +14,6 @@ from django.db.models import (
 )
 from django.db.models.functions import (
     Cast,
-    TruncMonth,
 )
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -56,29 +55,32 @@ from sun.applications.gateway.gateway.crypto.models import (
 )
 from sun.applications.gateway.gateway.crypto.serializers import (
     CoinSerializer,
-    MonthlyAverageSerializer,
     NetworkSerializer,
     OrderSerializer,
     WithdrawalSerializer,
     ValidateWithdrawalSerializer,
-    PublicCoinSerializer,
-    PublicNetworkPercentageSerializer,
-    PublicOrderSerializer,
     ShopSerializer,
-    TotalRevenueSerializer,
+    PaymentSerializer,
     TransactionSerializer,
-    SelfShopSerializer,
-    SelfCreateShopWithPasswordSerializer,
-    SelfUpdateShopWithPasswordSerializer,
-    SelfWithdrawalSerializer,
+    PublicCoinSerializer,
+    PublicOrderSerializer,
     PublicTransactionSerializer,
-    BalanceSerializer, PaymentSerializer, PublicPaymentSerializer, PublicPaymentGenerateSerializer,
+    PublicPaymentSerializer,
+    PublicPaymentGenerateSerializer,
     PublicShopOrderSerializer,
+    SelfShopNetworkPercentageSerializer,
+    SelfShopMonthlyAverageSerializer,
+    SelfShopSerializer,
+    SelfShopCreateWithPasswordSerializer,
+    SelfShopUpdateWithPasswordSerializer,
+    SelfShopBalanceSerializer,
+    SelfWithdrawalSerializer,
 )
 from sun.applications.gateway.gateway.crypto.settings import (
     PRICE_DECIMALS,
     RABBIT_URL,
-    WITHDRAW_RABBIT_QUEUE, FAKE_WALLET,
+    WITHDRAW_RABBIT_QUEUE,
+    FAKE_WALLET,
 )
 from sun.infrastructures.queue.rabbit import (
     RabbitConnection,
@@ -405,17 +407,30 @@ class SelfOrderViewSet(ReadOnlyModelViewSet):
     def get_queryset(self) -> QuerySet:
         return self.queryset.filter(shop__owner=self.request.user.pk)
 
+
+class SelfShopViewSet(ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated]
+    serializer_class = SelfShopSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    ordering_fields = ["created_at"]
+    filterset_fields = [
+        "name"
+    ]
+
+    def get_queryset(self) -> QuerySet:
+        user = self.request.user
+        return Shop.objects.filter(owner=user).all()
+
     @action(
-        detail=False,
-        serializer_class=PublicNetworkPercentageSerializer,
+        detail=True,
+        serializer_class=SelfShopNetworkPercentageSerializer,
         url_path="network-percentage",
     )
-    def network_percentage(self, request: Request) -> Response:
-        orders = self.filter_queryset(self.get_queryset())
-        if "shop" in request.query_params:
-            orders = orders.filter(
-                shop=request.query_params["shop"]
-            )
+    def network_percentage(self, request: Request, pk=None) -> Response:
+        shop = get_object_or_404(Shop, pk=pk)
+        orders = Order.objects.filter(
+            shop=shop
+        )
 
         countable_orders = (
             orders
@@ -445,99 +460,14 @@ class SelfOrderViewSet(ReadOnlyModelViewSet):
                 percent=(F("network_total_float") / orders_total_worth) * 100
             )
 
-        serializer = PublicNetworkPercentageSerializer(results, many=True)
+        serializer = SelfShopNetworkPercentageSerializer(results, many=True)
 
         return Response(serializer.data)
-
-    @action(
-        detail=False,
-        serializer_class=TotalRevenueSerializer,
-        url_path="total",
-    )
-    def total(self, request: Request) -> Response:
-        orders = self.filter_queryset(self.get_queryset())
-        if "shop" in request.query_params:
-            orders = orders.filter(
-                shop=request.query_params["shop"]
-            )
-
-        countable_orders = orders.filter(
-            status=Order.Status.COMPLETED
-        )
-        orders_total_worth = countable_orders.aggregate(Sum("fiat_amount"))[
-            "fiat_amount__sum"
-        ]
-
-        orders_total_worth_int: int
-        if orders_total_worth is None:
-            orders_total_worth_int = 0
-        else:
-            orders_total_worth /= (10 ** PRICE_DECIMALS)
-            orders_total_worth_int = orders_total_worth
-
-        result = {"total": int(orders_total_worth_int)}
-
-        serializer = TotalRevenueSerializer(result, many=False)
-
-        return Response(serializer.data)
-
-    @action(
-        detail=False,
-        serializer_class=MonthlyAverageSerializer,
-        url_path="monthly-average",
-    )
-    def monthly_average(self, request: Request) -> Response:
-        orders = self.filter_queryset(self.get_queryset())
-        if "shop" in request.query_params:
-            orders = orders.filter(
-                shop=request.query_params["shop"]
-            )
-
-        # convert datetime to only months as formatted_date
-        # group by formatted_date and sum values
-        countable_orders_per_month = (
-            orders
-            .filter(status=Order.Status.COMPLETED)
-            .annotate(formatted_month=TruncMonth("created_at"))
-            .values("formatted_month")
-            .annotate(per_month=Sum("fiat_amount") / (10 ** PRICE_DECIMALS))
-        )
-
-        # average all groups total
-        total_countable_orders = [
-            v["per_month"] for v in countable_orders_per_month.values()
-        ]
-
-        orders_average_worth: float = 0
-        if len(total_countable_orders):
-            orders_average_worth = sum(total_countable_orders) / len(
-                total_countable_orders
-            )
-
-        result = {"average": int(orders_average_worth)}
-
-        serializer = MonthlyAverageSerializer(result, many=False)
-
-        return Response(serializer.data)
-
-
-class SelfShopViewSet(ReadOnlyModelViewSet):
-    permission_classes = [IsAuthenticated]
-    serializer_class = SelfShopSerializer
-    filter_backends = [OrderingFilter, DjangoFilterBackend]
-    ordering_fields = ["created_at"]
-    filterset_fields = [
-        "name"
-    ]
-
-    def get_queryset(self) -> QuerySet:
-        user = self.request.user
-        return Shop.objects.filter(owner=user).all()
 
     @action(
         methods=["post"],
         detail=False,
-        serializer_class=SelfCreateShopWithPasswordSerializer,
+        serializer_class=SelfShopCreateWithPasswordSerializer,
         url_path="create-with-password",
     )
     def create_with_password(self, request: Request) -> Response:
@@ -561,7 +491,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
     @action(
         methods=["post"],
         detail=True,
-        serializer_class=SelfUpdateShopWithPasswordSerializer,
+        serializer_class=SelfShopUpdateWithPasswordSerializer,
         url_path="update-with-password",
     )
     def update_with_password(
@@ -601,19 +531,19 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
 
     @action(
         detail=True,
-        serializer_class=BalanceSerializer,
+        serializer_class=SelfShopBalanceSerializer,
         url_path="balance",
     )
     def balance(self, request: Request, pk=None) -> Response:
         # orders
         result = {"balance": calculate_total_transactions_income(shop_id=pk)}
-        serializer = BalanceSerializer(result, many=False)
+        serializer = SelfShopBalanceSerializer(result, many=False)
 
         return Response(serializer.data)
 
     @action(
         detail=True,
-        serializer_class=MonthlyAverageSerializer,
+        serializer_class=SelfShopMonthlyAverageSerializer,
         url_path="monthly-average",
     )
     def monthly_average(self, request: Request, pk=None) -> Response:
@@ -637,7 +567,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
 
         result = {"average": int(orders_total_worth_int / 30)}
 
-        serializer = MonthlyAverageSerializer(result, many=False)
+        serializer = SelfShopMonthlyAverageSerializer(result, many=False)
 
         return Response(serializer.data)
 
