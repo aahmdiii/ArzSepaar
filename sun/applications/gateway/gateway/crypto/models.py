@@ -6,14 +6,12 @@ from uuid import uuid4
 from django.db.models import (
     RESTRICT,
     BigIntegerField,
-    CheckConstraint,
     DateTimeField,
     DecimalField,
     FloatField,
     ForeignKey,
     IntegerChoices,
     Model,
-    Q,
     SmallIntegerField,
     TextField,
     UniqueConstraint,
@@ -130,7 +128,6 @@ class Order(BaseAbstractModel):
     class Method(IntegerChoices):
         ONLINE: int = 1
         MANUAL: int = 2
-        REMISSION: int = 3
 
     class Status(IntegerChoices):
         PENDING: int = 1
@@ -143,29 +140,7 @@ class Order(BaseAbstractModel):
         related_name="orders",
         db_index=True,
     )
-    network: ForeignKey = ForeignKey(
-        to=Network,
-        on_delete=RESTRICT,
-        related_name="orders",
-        db_index=True,
-    )
-    coin: ForeignKey = ForeignKey(
-        to=Coin,
-        on_delete=RESTRICT,
-        related_name="orders",
-        db_index=True,
-    )
     fiat_amount: BigIntegerField = BigIntegerField()
-    expected_amount: DecimalField = DecimalField(
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=CRYPTO_DECIMAL_PLACES,
-    )
-    received_amount: DecimalField = DecimalField(
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=CRYPTO_DECIMAL_PLACES,
-        null=False,
-        default=0,
-    )
     method: SmallIntegerField = SmallIntegerField(
         choices=Method.choices,
     )
@@ -178,33 +153,21 @@ class Order(BaseAbstractModel):
     )
     verified_at: DateTimeField = DateTimeField(null=True)
     rejected_at: DateTimeField = DateTimeField(null=True)
-    address: TextField = TextField(unique=True, db_index=True)
-    private_key: TextField = TextField()
     status: SmallIntegerField = SmallIntegerField(
         choices=Status.choices,
         default=Status.PENDING,
         db_index=True
     )
     reference: TextField = TextField(max_length=8, null=True)
-    expired_at: DateTimeField = DateTimeField()
-
-    class Meta:
-        constraints = [
-            CheckConstraint(
-                check=Q(received_amount__gte=0),
-                name="positive_amount",
-            ),
-        ]
 
     def __str__(self) -> str:
-        return f"{self.fiat_amount} {self.coin.name} ({self.network.name})"
+        return f"${self.fiat_amount} {self.shop.name}"
 
     def natural_key(self) -> tuple:
-        return self.address,
+        return self.reference,
 
     # noinspection PyTypeChecker
     def save(self, *args, **kwargs):
-        # if model is created
         if self._state.adding:
             chars = string.ascii_uppercase
             chars += string.digits
@@ -217,10 +180,6 @@ class Order(BaseAbstractModel):
                     k=8
                 )
             )
-            self.expired_at = (
-                timezone.now() +
-                timedelta(seconds=self.network.order_expiration)
-            )
 
         # set status field wrt
         # "verified_at" and "rejected_at" fields
@@ -230,6 +189,47 @@ class Order(BaseAbstractModel):
             self.status = self.Status.COMPLETED
 
         super().save(*args, **kwargs)
+
+
+class Payment(BaseAbstractModel):
+    order: ForeignKey = ForeignKey(
+        to=Order,
+        on_delete=RESTRICT,
+        related_name="payments",
+        db_index=True,
+    )
+    network: ForeignKey = ForeignKey(
+        to=Network,
+        on_delete=RESTRICT,
+        related_name="payments",
+        db_index=True,
+    )
+    coin: ForeignKey = ForeignKey(
+        to=Coin,
+        on_delete=RESTRICT,
+        related_name="payments",
+        db_index=True,
+    )
+    expected_amount: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+    )
+    received_amount: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+        null=False,
+        default=0,
+    )
+    address: TextField = TextField(unique=True, db_index=True)
+    private_key: TextField = TextField()
+    expired_at: DateTimeField = DateTimeField()
+
+    def save(self, *args, **kwargs):
+        if self._state.adding:
+            self.expired_at = (
+                timezone.now() +
+                timedelta(seconds=self.network.order_expiration)
+            )
 
 
 class Transaction(BaseAbstractModel):

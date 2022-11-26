@@ -1,5 +1,7 @@
 from datetime import timedelta
+from uuid import uuid4
 
+import requests
 # TODO: Replace Django exceptions with DRF ones
 from django.core.exceptions import ObjectDoesNotExist
 from django.core.exceptions import ValidationError
@@ -9,16 +11,17 @@ from django.db.models import (
     Sum,
     FloatField,
     QuerySet,
-    DateTimeField
 )
 from django.db.models.functions import (
     Cast,
     TruncMonth,
 )
+from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import status
 from rest_framework.decorators import action
+from rest_framework.exceptions import APIException
 from rest_framework.filters import OrderingFilter
 from rest_framework.mixins import (
     RetrieveModelMixin,
@@ -38,9 +41,10 @@ from rest_framework.status import (
 from rest_framework.viewsets import (
     ModelViewSet,
     ReadOnlyModelViewSet,
-    GenericViewSet
+    GenericViewSet,
 )
 
+from sun.applications.gateway.gateway.crypto.exceptions import ServiceUnavailable
 from sun.applications.gateway.gateway.crypto.models import (
     Coin,
     Network,
@@ -48,6 +52,7 @@ from sun.applications.gateway.gateway.crypto.models import (
     Shop,
     Transaction,
     Withdrawal,
+    Payment,
 )
 from sun.applications.gateway.gateway.crypto.serializers import (
     CoinSerializer,
@@ -57,24 +62,23 @@ from sun.applications.gateway.gateway.crypto.serializers import (
     WithdrawalSerializer,
     ValidateWithdrawalSerializer,
     PublicCoinSerializer,
-    PublicGenerateOrderSerializer,
     PublicNetworkPercentageSerializer,
     PublicOrderSerializer,
     ShopSerializer,
     TotalRevenueSerializer,
     TransactionSerializer,
-    PublicShopSerializer,
     SelfShopSerializer,
     SelfCreateShopWithPasswordSerializer,
     SelfUpdateShopWithPasswordSerializer,
     SelfWithdrawalSerializer,
     PublicTransactionSerializer,
-    BalanceSerializer,
+    BalanceSerializer, PaymentSerializer, PublicPaymentSerializer, PublicPaymentGenerateSerializer,
+    PublicShopOrderSerializer,
 )
 from sun.applications.gateway.gateway.crypto.settings import (
     PRICE_DECIMALS,
     RABBIT_URL,
-    WITHDRAW_RABBIT_QUEUE,
+    WITHDRAW_RABBIT_QUEUE, FAKE_WALLET,
 )
 from sun.infrastructures.queue.rabbit import (
     RabbitConnection,
@@ -142,6 +146,13 @@ class ShopViewSet(ModelViewSet):
     serializer_class = ShopSerializer
 
 
+class NetworkViewSet(ModelViewSet):
+    queryset = Network.objects.all()
+    serializer_class = NetworkSerializer
+    filter_backends = [DjangoFilterBackend]
+    filterset_fields = ["name"]
+
+
 class CoinViewSet(ModelViewSet):
     queryset = Coin.objects.all()
     serializer_class = CoinSerializer
@@ -150,6 +161,11 @@ class CoinViewSet(ModelViewSet):
 class OrderViewSet(ModelViewSet):
     queryset = Order.objects.all()
     serializer_class = OrderSerializer
+
+
+class PaymentViewSet(ModelViewSet):
+    queryset = Payment.objects.all()
+    serializer_class = PaymentSerializer
     filter_backends = [DjangoFilterBackend]
     filterset_fields = {
         "address": ["exact"],
@@ -158,54 +174,12 @@ class OrderViewSet(ModelViewSet):
         "coin": ["exact"],
         "coin__name": ["exact"],
         "created_at": ["gt"],
-        "verified_at": ["isnull"],
-        "rejected_at": ["isnull"],
+        "order__verified_at": ["isnull"],
+        "order__rejected_at": ["isnull"],
     }
 
-    @action(
-        methods=["get"],
-        detail=False,
-        serializer_class=OrderSerializer,
-        url_path="update_status",
-    )
-    def update_status(self, request: Request) -> Response:
-        now = timezone.now()
 
-        pending_orders_with_date = self.get_queryset().filter(
-            status=Order.Status.PENDING,
-        ).annotate(
-            order_expiration_date=Cast(
-                F("created_at") +
-                timedelta(seconds=1) * F('network__order_expiration'),
-                output_field=DateTimeField()
-            )
-        )
-
-        invalid_orders = pending_orders_with_date.filter(
-            order_expiration_date__lt=now
-        )
-
-        for order in invalid_orders:
-            order.rejected_at = now
-            order.save()
-
-        serializer = OrderSerializer(Order.objects.all(), many=True)
-        return Response(serializer.data)
-
-
-class NetworkViewSet(ModelViewSet):
-    queryset = Network.objects.all()
-    serializer_class = NetworkSerializer
-    filter_backends = [DjangoFilterBackend]
-    filterset_fields = ["name"]
-
-
-class TransactionViewSet(
-    RetrieveModelMixin,
-    ListModelMixin,
-    CreateModelMixin,
-    GenericViewSet,
-):
+class TransactionViewSet(ModelViewSet):
     queryset = Transaction.objects.all()
     serializer_class = TransactionSerializer
 
@@ -308,12 +282,6 @@ class WithdrawalViewSet(ModelViewSet):
 
 # region public
 
-class PublicShopViewSet(ReadOnlyModelViewSet):
-    queryset = Shop.objects.all()
-    serializer_class = PublicShopSerializer
-    filter_backends = [OrderingFilter]
-    ordering_fields = ["created_at"]
-
 
 class PublicCoinViewSet(ReadOnlyModelViewSet):
     queryset = Coin.objects.all()
@@ -328,16 +296,64 @@ class PublicOrderViewSet(RetrieveModelMixin, GenericViewSet):
 
     @action(
         methods=["post"],
-        detail=False,
-        serializer_class=PublicGenerateOrderSerializer,
-        url_path="generate",
+        detail=True,
+        serializer_class=PublicPaymentGenerateSerializer,
+        url_path="generate-payment",
     )
-    def generate(self, request: Request) -> Response:
-        serializer = PublicGenerateOrderSerializer(data=request.data)
+    def generate_payment(self, request: Request, pk=None) -> Response:
+        serializer = PublicPaymentGenerateSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        serializer.save()
+        validated_data = serializer.validated_data
 
-        return Response(serializer.data, status=HTTP_201_CREATED)
+        order = get_object_or_404(Order, pk=pk)
+
+        # TODO: we can move this logic to adapter
+        network = validated_data["network"]
+        if not FAKE_WALLET:
+            try:
+                # TODO: Replace this with a suitable adapter
+                resp = requests.get(network.api_endpoint)
+                wallet = resp.json()
+            except requests.exceptions.ConnectionError:
+                raise ServiceUnavailable(
+                    detail=f"{network.name} API is unavailable"
+                )
+        else:
+            wallet = {
+                "address": str(uuid4()),
+                "private_key": str(uuid4()),
+            }
+
+        # TODO: we can use serializer validation for this purpose
+        coin = validated_data["coin"]
+        try:
+            coin.networks.get(id=network.id)
+        except ObjectDoesNotExist:
+            # TODO: use ValidationError
+            raise APIException(
+                detail=f"{network.name} network is not valid for selected coin",
+            )
+
+        fiat_amount: int = order.fiat_amount
+        # TODO: network fee and fluctuate should be added to expected amount
+        expected_amount = (fiat_amount * 10 ** coin.decimals) // coin.price
+
+        payment = Payment.objects.create(
+            order=order,
+            network=network,
+            coin=coin,
+            expected_amount=expected_amount,
+            private_key=wallet["private_key"],
+            address=wallet["address"],
+        )
+
+        serializer = PublicPaymentSerializer(payment)
+        return Response(serializer.data)
+
+
+class PublicPaymentViewSet(ReadOnlyModelViewSet):
+    queryset = Payment.objects.all()
+    serializer_class = PublicPaymentSerializer
 
 
 class PublicTransactionViewSet(ListModelMixin, GenericViewSet):
@@ -631,7 +647,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         serializer_class=SelfShopSerializer,
         url_path="default",
     )
-    def default(self, request: Request, pk=None, ) -> Response:
+    def default(self, request: Request, pk=None) -> Response:
         try:
             Shop.objects.get(id=pk)
         except ValidationError:
@@ -646,6 +662,30 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         instance.save()
 
         serializer = SelfShopSerializer(instance, many=False)
+        return Response(serializer.data)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=PublicShopOrderSerializer,
+        url_path="generate-order",
+    )
+    def generate_order(self, request: Request, pk=None) -> Response:
+        serializer = PublicShopOrderSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        shop = get_object_or_404(Shop, pk=pk)
+
+        fiat_amount = validated_data["amount"] * 10 ** PRICE_DECIMALS
+
+        order = Order.objects.create(
+            shop=shop,
+            fiat_amount=fiat_amount,
+            method=Order.Method.ONLINE,
+        )
+
+        serializer = PublicOrderSerializer(order)
         return Response(serializer.data)
 
 

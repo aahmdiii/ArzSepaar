@@ -1,13 +1,7 @@
-from uuid import uuid4
-
-import requests
-from django.core.exceptions import ObjectDoesNotExist
-from rest_framework.exceptions import ValidationError
 from rest_framework.fields import (
     CharField,
     FloatField,
     IntegerField,
-    UUIDField,
     HiddenField,
     DateTimeField,
     BooleanField,
@@ -21,9 +15,6 @@ from rest_framework.serializers import (
 )
 from rest_framework.validators import UniqueValidator
 
-from sun.applications.gateway.gateway.crypto.exceptions import (
-    ServiceUnavailable,
-)
 from sun.applications.gateway.gateway.crypto.models import (
     Coin,
     Network,
@@ -31,10 +22,10 @@ from sun.applications.gateway.gateway.crypto.models import (
     Shop,
     Transaction,
     Withdrawal,
+    Payment,
 )
 from sun.applications.gateway.gateway.crypto.settings import (
     PRICE_DECIMALS,
-    FAKE_WALLET,
 )
 
 
@@ -102,20 +93,27 @@ class OrderSerializer(BaseSerializer):
         fields = [
             *BaseSerializer.Meta.fields,
             "shop",
-            "coin",
-            "network",
             "fiat_amount",
-            "expected_amount",
-            "received_amount",
             "method",
             "verifier",
-            "expired_at",
             "verified_at",
             "rejected_at",
-            "address",
-            "private_key",
             "status",
             "reference",
+        ]
+
+
+class PaymentSerializer(BaseSerializer):
+    class Meta:
+        model = Payment
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "order",
+            "coin",
+            "network",
+            "expired_at",
+            "address",
+            "private_key",
         ]
 
 
@@ -212,38 +210,47 @@ class PublicCoinSerializer(BaseSerializer):
 
 
 class PublicOrderSerializer(BaseSerializer):
-    network_name: CharField = CharField(source="network.name")
-    coin_name: CharField = CharField(source="coin.name")
-    coin_code: CharField = CharField(source="coin.code")
-    coin_decimals: CharField = CharField(source="coin.decimals")
-    status: CharField = CharField(source='get_status_display', read_only=True)
-    date: DateTimeField = DateTimeField(source="created_at")
-    reference: CharField = CharField(read_only=True)
+    shop_name: CharField = CharField(source="shop.name")
+    shop_active: CharField = CharField(source="shop.is_shop_active")
     fiat_amount: SerializerMethodField = SerializerMethodField()
-    expected_amount: SerializerMethodField = SerializerMethodField()
+    status: CharField = CharField(source='get_status_display', read_only=True)
+    reference: CharField = CharField(read_only=True)
+    date: DateTimeField = DateTimeField(source="created_at")
 
     class Meta:
         model = Order
         fields = [
             "id",
-            "date",
-            "network_name",
-            "coin_name",
-            "coin_code",
-            "coin_decimals",
+            "shop_name",
+            "shop_active",
             "fiat_amount",
-            "expected_amount",
-            "received_amount",
             "status",
-            "shop",
-            "address",
             "reference",
-            "expired_at",
+            "date",
         ]
 
     @staticmethod
     def get_fiat_amount(obj):
         return f"{obj.fiat_amount / (10 ** PRICE_DECIMALS):f}"
+
+
+class PublicPaymentSerializer(BaseSerializer):
+    network_name: CharField = CharField(source="network.name")
+    coin_name: CharField = CharField(source="coin.name")
+    coin_code: CharField = CharField(source="coin.code")
+    expected_amount: SerializerMethodField = SerializerMethodField()
+
+    class Meta:
+        model = Payment
+        fields = [
+            "id",
+            "network_name",
+            "coin_name",
+            "coin_code",
+            "expected_amount",
+            "address",
+            "expired_at",
+        ]
 
     @staticmethod
     def get_expected_amount(obj):
@@ -273,19 +280,7 @@ class PublicNetworkPercentageSerializer(Serializer):
     network_total: IntegerField = IntegerField()
 
 
-# noinspection PyAbstractClass
-class PublicGenerateOrderSerializer(Serializer):
-    id: UUIDField = UUIDField(read_only=True)
-    address: CharField = CharField(read_only=True)
-    amount: IntegerField = IntegerField(
-        min_value=1,  # 1$
-        max_value=1000,  # $1000
-        write_only=True,
-    )
-    shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(
-        queryset=Shop.objects.all(),
-        write_only=True,
-    )
+class PublicPaymentGenerateSerializer(Serializer):
     network: PrimaryKeyRelatedField = PrimaryKeyRelatedField(
         queryset=Network.objects.all(),
         write_only=True,
@@ -295,48 +290,57 @@ class PublicGenerateOrderSerializer(Serializer):
         write_only=True,
     )
 
-    # TODO: move logic to model layer
-    def create(self, validated_data: dict) -> Order:
-        network = validated_data["network"]
-        if not FAKE_WALLET:
-            try:
-                resp = requests.get(network.api_endpoint)
-                data = resp.json()
-            except requests.exceptions.ConnectionError:
-                raise ServiceUnavailable(
-                    detail=f"{network.name} API is unavailable"
-                )
-        else:
-            data = {
-                "address": str(uuid4()),
-                "private_key": str(uuid4()),
-            }
 
-        coin = validated_data["coin"]
-        try:
-            coin.networks.get(id=network.id)
-        except ObjectDoesNotExist:
-            raise ValidationError(
-                detail=f"{network.name} network is not valid for selected coin"
-            )
+class PublicShopOrderSerializer(Serializer):
+    amount: IntegerField = IntegerField(
+        min_value=1,
+        max_value=1000,
+        write_only=True,
+    )
 
-        fiat_amount = validated_data["amount"] * 10 ** PRICE_DECIMALS
 
-        # TODO network fee and fluctuate should be added to expected amount
-        expected_amount = (fiat_amount * 10 ** coin.decimals) // coin.price
-
-        order = Order.objects.create(
-            shop=validated_data["shop"],
-            network=network,
-            coin=coin,
-            fiat_amount=fiat_amount,
-            expected_amount=expected_amount,
-            method=Order.Method.ONLINE,
-            private_key=data["private_key"],
-            address=data["address"],
-        )
-
-        return order
+#     # TODO: move logic to model layer
+#     def create(self, validated_data: dict) -> Order:
+#         network = validated_data["network"]
+#         if not FAKE_WALLET:
+#             try:
+#                 resp = requests.get(network.api_endpoint)
+#                 data = resp.json()
+#             except requests.exceptions.ConnectionError:
+#                 raise ServiceUnavailable(
+#                     detail=f"{network.name} API is unavailable"
+#                 )
+#         else:
+#             data = {
+#                 "address": str(uuid4()),
+#                 "private_key": str(uuid4()),
+#             }
+#
+#         coin = validated_data["coin"]
+#         try:
+#             coin.networks.get(id=network.id)
+#         except ObjectDoesNotExist:
+#             raise ValidationError(
+#                 detail=f"{network.name} network is not valid for selected coin"
+#             )
+#
+#         fiat_amount = validated_data["amount"] * 10 ** PRICE_DECIMALS
+#
+#         # TODO network fee and fluctuate should be added to expected amount
+#         expected_amount = (fiat_amount * 10 ** coin.decimals) // coin.price
+#
+#         order = Order.objects.create(
+#             shop=validated_data["shop"],
+#             network=network,
+#             coin=coin,
+#             fiat_amount=fiat_amount,
+#             expected_amount=expected_amount,
+#             method=Order.Method.ONLINE,
+#             private_key=data["private_key"],
+#             address=data["address"],
+#         )
+#
+#         return order
 
 
 # noinspection PyAbstractClass
