@@ -58,8 +58,8 @@ class ShopSerializer(BaseSerializer):
             *BaseSerializer.Meta.fields,
             "name",
             "owner",
-            "is_shop_active",
-            "is_shop_default",
+            "active",
+            "default",
         ]
 
 
@@ -190,8 +190,8 @@ class PublicShopSerializer(BaseSerializer):
         fields = [
             "id",
             "name",
-            "is_shop_active",
-            "is_shop_default",
+            "active",
+            "default",
         ]
 
 
@@ -211,7 +211,7 @@ class PublicCoinSerializer(BaseSerializer):
 
 class PublicOrderSerializer(BaseSerializer):
     shop_name: CharField = CharField(source="shop.name")
-    shop_active: CharField = CharField(source="shop.is_shop_active")
+    shop_active: BooleanField = BooleanField(source="shop.active")
     fiat_amount: SerializerMethodField = SerializerMethodField()
     status: CharField = CharField(source='get_status_display', read_only=True)
     reference: CharField = CharField(read_only=True)
@@ -328,7 +328,7 @@ class SelfShopCreateWithPasswordSerializer(Serializer):
 # noinspection PyAbstractClass
 class SelfShopUpdateWithPasswordSerializer(Serializer):
     name: CharField = CharField(required=True)
-    is_shop_active: BooleanField = BooleanField()
+    active: BooleanField = BooleanField()
     password: CharField = CharField(required=True)
 
 

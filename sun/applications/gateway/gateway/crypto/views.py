@@ -480,7 +480,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         data = {
             **data,
             "owner": request.user.id,
-            "is_shop_active": True,
+            "active": True,
         }
 
         serializer = ShopSerializer(data=data)
@@ -515,8 +515,8 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
 
         # if boolean value is False
         # it will not be sent to viewset
-        if "is_shop_active" not in data:
-            data["is_shop_active"] = False
+        if "active" not in data:
+            data["active"] = False
 
         if not data["name"]:
             data["name"] = instance.name
@@ -584,11 +584,11 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
             return Response(None, status=status.HTTP_404_NOT_FOUND)
 
         # set all shops to not default
-        Shop.objects.filter(owner=request.user).update(is_shop_default=False)
+        Shop.objects.filter(owner=request.user).update(default=False)
 
         # set selected shop to default
         instance = Shop.objects.get(id=pk)
-        instance.is_shop_default = True
+        instance.default = True
         instance.save()
 
         serializer = SelfShopSerializer(instance, many=False)

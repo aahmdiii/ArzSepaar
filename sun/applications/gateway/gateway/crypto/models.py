@@ -66,8 +66,8 @@ class Shop(BaseAbstractModel):
         related_name="shops",
         db_index=True,
     )
-    is_shop_active: BooleanField = BooleanField(default=True)
-    is_shop_default: BooleanField = BooleanField(default=False)
+    active: BooleanField = BooleanField(default=True)
+    default: BooleanField = BooleanField(default=False)
 
     objects = ShopManager()
 
