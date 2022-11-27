@@ -196,13 +196,6 @@ class DepositViewSet(ModelViewSet):
         # cast value and calculate the received amount
         amount: int = serializer.validated_data["amount"]
         payment.received_amount += amount
-
-        # cast values and calculate the fiat_amount
-        received_amount: int = payment.received_amount
-        price: int = serializer.validated_data["coin"].price
-        decimals: int = serializer.validated_data["coin"].decimals
-        payment.fiat_amount = (received_amount * price) // (10 ** decimals)
-
         payment.save()
 
         order: Order = payment.order
@@ -231,12 +224,17 @@ class DepositViewSet(ModelViewSet):
             send_queue.publish(transaction)
             bank_queue.publish(transaction)
 
+        # cast values and calculate the fiat amount
+        price: int = serializer.validated_data["coin"].price
+        decimals: int = serializer.validated_data["coin"].decimals
+        fiat_amount = (amount * price) // (10 ** decimals)
+
         # TODO: Maybe we can find a way to call the super
         # Copies from the super class method
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         # We copy-paste because we need to pass this extra field
-        serializer.save(payment=payment)
+        serializer.save(payment=payment, fiat_amount=fiat_amount)
         headers = self.get_success_headers(serializer.data)
         return Response(
             serializer.data,
