@@ -1,7 +1,6 @@
 from starlette.requests import Request
 from starlette.responses import PlainTextResponse, JSONResponse, Response
 
-from sun.infrastructures.blockchains.bitcoin import BitcoinAdapter
 from sun.applications.bitcoin_api.api.models import (
     BlockValidator, TransactionValidator
 )
@@ -14,6 +13,7 @@ from sun.applications.bitcoin_api.settings import (
     REST_URL,
     RPC_URL
 )
+from sun.infrastructures.blockchains.bitcoin import BitcoinAdapter
 
 bitcoin = BitcoinAdapter(
     api_key=API_KEY,
@@ -59,3 +59,8 @@ async def post_transaction(request: Request) -> Response:
     )
 
     return JSONResponse({"tx_hash": tx_hash})
+
+
+async def get_fee(request: Request) -> Response:
+    fee = bitcoin.get_fee()
+    return JSONResponse({"fee": fee})

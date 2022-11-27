@@ -49,3 +49,8 @@ async def post_transaction(request: Request) -> Response:
     )
 
     return JSONResponse({"tx_hash": tx_hash})
+
+
+async def get_fee(request: Request) -> Response:
+    fee = zcash.get_fee()
+    return JSONResponse({"fee": fee})

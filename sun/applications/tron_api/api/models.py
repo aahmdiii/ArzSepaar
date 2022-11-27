@@ -12,3 +12,6 @@ class TransactionValidator(PydanticValidator):
     amount: int
     coin: str = None
 
+
+class FeeValidator(PydanticValidator):
+    token: str = None

@@ -65,3 +65,7 @@ class BlockchainAdapterInterface(ABC):
         memo: int = None,
     ) -> str:
         ...
+
+    @abstractmethod
+    def get_fee(self, token: str=None) -> int:
+        ...

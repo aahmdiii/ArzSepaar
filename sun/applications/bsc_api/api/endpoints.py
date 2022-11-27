@@ -7,6 +7,7 @@ from starlette.responses import (
 from sun.applications.bsc_api.api.models import (
     BlockValidator,
     TransactionValidator,
+    FeeValidator,
 )
 from sun.applications.bsc_api.settings import RPC_URL
 from sun.infrastructures.blockchains.bsc import BSCAdapter
@@ -48,3 +49,9 @@ async def post_transaction(request: Request) -> Response:
     )
 
     return JSONResponse({"tx_hash": tx_hash})
+
+
+async def get_fee(request: Request) -> Response:
+    validated = FeeValidator(**dict(request.query_params))
+    fee = bsc.get_fee(validated.token)
+    return JSONResponse({"fee": fee})

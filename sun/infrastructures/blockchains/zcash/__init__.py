@@ -185,3 +185,6 @@ class ZcashAdapter(BlockchainAdapterInterface):
                 "amount": amount,
                 "coin": "ZEC",
             }
+
+    def get_fee(self, token: str = None) -> int:
+        return 1000

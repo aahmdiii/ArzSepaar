@@ -180,3 +180,8 @@ class TronAdapter(BlockchainAdapterInterface):
             'amount': amount,
             "coin": CONTRACT_ADDRESSES_REVERSED[contract_address],
         }
+
+    def get_fee(self, token: str = None) -> int:
+        if token:
+            return 4000000
+        return 100000

@@ -181,3 +181,9 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
                 "amount": amount,
                 "coin": "BCH",
             }
+
+    def get_fee(self, token: str = None) -> int:
+        return 197 * 9
+
+
+

@@ -179,3 +179,14 @@ class BSCAdapter(BlockchainAdapterInterface):
             "from": account.address,
             "chainId": 56,
         })
+
+    def get_fee(self, token: str = None) -> int:
+        gas_price = self.w3.eth.gas_price
+        if not token or token == "BNB":
+            return 21000 * gas_price
+        return 154000 * gas_price
+
+
+
+
+

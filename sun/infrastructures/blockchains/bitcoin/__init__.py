@@ -245,3 +245,11 @@ class BitcoinAdapter(BlockchainAdapterInterface):
                 "amount": amount,
                 "coin": self.symbol,
             }
+
+    def get_fee(self, token: str = None) -> int:
+        fee = self.fee
+        if self.fee is None:
+            fee = Service(network=self.network).estimatefee(
+                4, priority="medium"
+            )
+        return fee
