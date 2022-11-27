@@ -104,7 +104,7 @@ def calculate_total_transactions_income(shop_id: str) -> int:
     # orders
     countable_orders = Order.objects.filter(
         shop=shop_id,
-        status=Order.Status.COMPLETED
+        status=Order.Status.FILLED,
     )
 
     orders_total_worth = countable_orders.aggregate(Sum("fiat_amount"))[
@@ -120,7 +120,7 @@ def calculate_total_transactions_income(shop_id: str) -> int:
 
     # withdrawals
     countable_withdrawals = Withdrawal.objects.filter(
-        ~Q(status=Order.Status.CANCELED) and Q(shop=shop_id)
+        ~Q(status=Order.Status.EXPIRED) and Q(shop=shop_id)
     )
     withdrawals_total_worth = countable_withdrawals.aggregate(
         Sum("fiat_amount"))["fiat_amount__sum"]
@@ -408,7 +408,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         countable_orders = (
             orders
             .prefetch_related("network")
-            .filter(status=Order.Status.COMPLETED)
+            .filter(status=Order.Status.FILLED)
         )
         orders_total_worth = countable_orders.aggregate(Sum("fiat_amount"))[
             "fiat_amount__sum"
@@ -524,7 +524,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         start = timezone.now() - timedelta(days=30)
         countable_orders = Order.objects.filter(
             shop=pk,
-            status=Order.Status.COMPLETED,
+            status=Order.Status.FILLED,
             created_at__gt=start
         )
         orders_total_worth = countable_orders.aggregate(Sum("fiat_amount"))[

@@ -34,7 +34,6 @@ class UserSerializer(ModelSerializer):
         ]
 
 
-# noinspection PyAbstractClass
 class SelfUserSerializer(Serializer):
     first_name: CharField = CharField()
     last_name: CharField = CharField()
@@ -42,7 +41,6 @@ class SelfUserSerializer(Serializer):
     phone: CharField = CharField()
 
 
-# noinspection PyAbstractClass
 class SelfUpdateUserWithPasswordSerializer(Serializer):
     first_name: CharField = CharField(required=False)
     last_name: CharField = CharField(required=False)

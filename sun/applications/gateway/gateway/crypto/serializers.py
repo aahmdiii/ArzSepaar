@@ -95,9 +95,9 @@ class OrderSerializer(BaseSerializer):
             "shop",
             "fiat_amount",
             "method",
-            "verifier",
-            "verified_at",
-            "rejected_at",
+            "deposited_at",
+            "filled_at",
+            "expired_at",
             "status",
             "reference",
         ]
@@ -260,22 +260,18 @@ class PublicPaymentSerializer(BaseSerializer):
         return f"{obj.expected_amount / (10 ** obj.coin.decimals):f}"
 
 
-# noinspection PyAbstractClass
 class TotalRevenueSerializer(Serializer):
     total: IntegerField = IntegerField()
 
 
-# noinspection PyAbstractClass
 class SelfShopBalanceSerializer(Serializer):
     balance: IntegerField = IntegerField()
 
 
-# noinspection PyAbstractClass
 class SelfShopMonthlyAverageSerializer(Serializer):
     average: IntegerField = IntegerField()
 
 
-# noinspection PyAbstractClass
 class SelfShopNetworkPercentageSerializer(Serializer):
     network_name: CharField = CharField()
     coin_code: CharField = CharField()
@@ -302,7 +298,6 @@ class PublicShopOrderSerializer(Serializer):
     )
 
 
-# noinspection PyAbstractClass
 class PublicTransactionSerializer(Serializer):
     address = CharField(source="receiver")
     amount = SerializerMethodField()
@@ -322,20 +317,17 @@ class SelfShopSerializer(ShopSerializer):
     owner = HiddenField(default=CurrentUserDefault())
 
 
-# noinspection PyAbstractClass
 class SelfShopCreateWithPasswordSerializer(Serializer):
     name: CharField = CharField(required=True)
     password = CharField(required=True)
 
 
-# noinspection PyAbstractClass
 class SelfShopUpdateWithPasswordSerializer(Serializer):
     name: CharField = CharField(required=True)
     active: BooleanField = BooleanField()
     password: CharField = CharField(required=True)
 
 
-# noinspection PyAbstractClass
 class SelfWithdrawalSerializer(ModelSerializer):
     date: DateTimeField = DateTimeField(source="created_at", read_only=True)
     reference: CharField = CharField(

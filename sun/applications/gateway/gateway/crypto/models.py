@@ -130,10 +130,12 @@ class Order(BaseAbstractModel):
         MANUAL: int = 2
 
     class Status(IntegerChoices):
-        PENDING: int = 1
-        COMPLETED: int = 2
-        CANCELED: int = 3
+        NEW: int = 1
+        PARTIALLY_FILLED: int = 2
+        FILLED: int = 3
+        EXPIRED: int = 4
 
+    reference: TextField = TextField(max_length=8, null=True)
     shop: ForeignKey = ForeignKey(
         to=Shop,
         on_delete=RESTRICT,
@@ -144,21 +146,14 @@ class Order(BaseAbstractModel):
     method: SmallIntegerField = SmallIntegerField(
         choices=Method.choices,
     )
-    verifier: ForeignKey = ForeignKey(
-        to=User,
-        on_delete=RESTRICT,
-        related_name="verified_orders",
-        null=True,
-        db_index=True,
-    )
-    verified_at: DateTimeField = DateTimeField(null=True)
-    rejected_at: DateTimeField = DateTimeField(null=True)
     status: SmallIntegerField = SmallIntegerField(
         choices=Status.choices,
-        default=Status.PENDING,
-        db_index=True
+        default=Status.NEW,
+        db_index=True,
     )
-    reference: TextField = TextField(max_length=8, null=True)
+    deposited_at: DateTimeField = DateTimeField(null=True)
+    filled_at: DateTimeField = DateTimeField(null=True)
+    expired_at: DateTimeField = DateTimeField(null=True)
 
     def __str__(self) -> str:
         return f"${self.fiat_amount} {self.shop.name}"
@@ -166,27 +161,26 @@ class Order(BaseAbstractModel):
     def natural_key(self) -> tuple:
         return self.reference,
 
-    # noinspection PyTypeChecker
     def save(self, *args, **kwargs):
         if self._state.adding:
             chars = string.ascii_uppercase
             chars += string.digits
-
-            self.reference = ''.join(
+            reference: str = ''.join(
                 sample(
                     chars,
                     # without this line it won't create with replacement
                     counts=[len(chars) for _ in range(len(chars))],
-                    k=8
+                    k=8,
                 )
             )
+            self.reference = reference
 
-        # set status field wrt
-        # "verified_at" and "rejected_at" fields
-        if self.rejected_at:
-            self.status = self.Status.CANCELED
-        elif self.verified_at:
-            self.status = self.Status.COMPLETED
+        if self.expired_at:
+            self.status = self.Status.EXPIRED
+        elif self.filled_at:
+            self.status = self.Status.FILLED
+        elif self.deposited_at:
+            self.status = self.Status.PARTIALLY_FILLED
 
         super().save(*args, **kwargs)
 
