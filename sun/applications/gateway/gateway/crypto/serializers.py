@@ -237,6 +237,17 @@ class PublicOrderSerializer(BaseSerializer):
         return f"{obj.fiat_amount / (10 ** PRICE_DECIMALS):f}"
 
 
+class PublicOrderGeneratePaymentSerializer(Serializer):
+    network: PrimaryKeyRelatedField = PrimaryKeyRelatedField(
+        queryset=Network.objects.all(),
+        write_only=True,
+    )
+    coin: PrimaryKeyRelatedField = PrimaryKeyRelatedField(
+        queryset=Coin.objects.all(),
+        write_only=True,
+    )
+
+
 class PublicPaymentSerializer(BaseSerializer):
     network_name: CharField = CharField(source="network.name")
     coin_name: CharField = CharField(source="coin.name")
@@ -258,40 +269,6 @@ class PublicPaymentSerializer(BaseSerializer):
     @staticmethod
     def get_expected_amount(obj):
         return f"{obj.expected_amount / (10 ** obj.coin.decimals):f}"
-
-
-class SelfShopBalanceSerializer(Serializer):
-    balance: IntegerField = IntegerField()
-
-
-class SelfShopMonthlyAverageSerializer(Serializer):
-    average: IntegerField = IntegerField()
-
-
-class SelfShopNetworkPercentageSerializer(Serializer):
-    network_name: CharField = CharField()
-    coin_code: CharField = CharField()
-    percent: FloatField = FloatField()
-    network_total: IntegerField = IntegerField()
-
-
-class PublicOrderGeneratePaymentSerializer(Serializer):
-    network: PrimaryKeyRelatedField = PrimaryKeyRelatedField(
-        queryset=Network.objects.all(),
-        write_only=True,
-    )
-    coin: PrimaryKeyRelatedField = PrimaryKeyRelatedField(
-        queryset=Coin.objects.all(),
-        write_only=True,
-    )
-
-
-class SelfShopGenerateOrderSerializer(Serializer):
-    amount: IntegerField = IntegerField(
-        min_value=1,
-        max_value=1000,
-        write_only=True,
-    )
 
 
 class PublicTransactionSerializer(Serializer):
@@ -322,6 +299,29 @@ class SelfShopUpdateWithPasswordSerializer(Serializer):
     name: CharField = CharField(required=True)
     active: BooleanField = BooleanField()
     password: CharField = CharField(required=True)
+
+
+class SelfShopBalanceSerializer(Serializer):
+    balance: IntegerField = IntegerField()
+
+
+class SelfShopMonthlyAverageSerializer(Serializer):
+    average: IntegerField = IntegerField()
+
+
+class SelfShopNetworkPercentageSerializer(Serializer):
+    network_name: CharField = CharField()
+    coin_code: CharField = CharField()
+    percent: FloatField = FloatField()
+    network_total: IntegerField = IntegerField()
+
+
+class SelfShopGenerateOrderSerializer(Serializer):
+    amount: IntegerField = IntegerField(
+        min_value=1,
+        max_value=1000,
+        write_only=True,
+    )
 
 
 class SelfWithdrawalSerializer(ModelSerializer):
