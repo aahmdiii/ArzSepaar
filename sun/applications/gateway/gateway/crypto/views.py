@@ -212,13 +212,15 @@ class DepositViewSet(ModelViewSet):
                 "coin": serializer.validated_data["coin"].code,
                 "time": str(serializer.validated_data["block_date"]),
             }
+
+            network: Network = payment.network
             send_queue = RabbitAdapter(
                 connection=rabbit_connection,
-                queue=f"{payment.network.queue_abbreviation}-send-transactions",
+                queue=f"{network.queue_abbreviation}-send-transactions",
             )
             bank_queue = RabbitAdapter(
                 connection=rabbit_connection,
-                queue=f"{payment.network.queue_abbreviation}-bank-transactions",
+                queue=f"{network.queue_abbreviation}-bank-transactions",
             )
 
             send_queue.publish(transaction)
