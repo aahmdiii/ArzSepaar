@@ -5,7 +5,7 @@ from sun.applications.gateway.gateway.crypto.models import (
     Network,
     Order,
     Shop,
-    Transaction,
+    Deposit,
 )
 
 
@@ -29,6 +29,6 @@ class NetworkAdmin(admin.ModelAdmin):
     pass
 
 
-@admin.register(Transaction)
-class TransactionAdmin(admin.ModelAdmin):
+@admin.register(Deposit)
+class DepositAdmin(admin.ModelAdmin):
     pass

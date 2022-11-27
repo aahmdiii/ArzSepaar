@@ -233,28 +233,25 @@ class Payment(BaseAbstractModel):
 
         return super().save(*args, **kwargs)
 
-class Transaction(BaseAbstractModel):
-    class Type(IntegerChoices):
-        DEPOSIT: int = 1
-        WITHDRAW: int = 2
-        BANK_LEND: int = 3
-        BANK_PAYBACK: int = 4
-        UNWANTED: int = 5
-        ORPHAN: int = 6
 
-    type: SmallIntegerField = SmallIntegerField(choices=Type.choices)
+class Deposit(BaseAbstractModel):
+    payment: ForeignKey = ForeignKey(
+        to=Payment,
+        on_delete=RESTRICT,
+        related_name="deposits",
+    )
+    transaction_hash: TextField = TextField(unique=True)
     sender: TextField = TextField()
     receiver: TextField = TextField()
     amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
     )
-    transaction_hash: TextField = TextField(unique=True)
     block_date: DateTimeField = DateTimeField()
     coin: ForeignKey = ForeignKey(
         to=Coin,
         on_delete=RESTRICT,
-        related_name="transactions",
+        related_name="deposits",
     )
     fiat_amount: BigIntegerField = BigIntegerField(null=True)
 
@@ -265,15 +262,6 @@ class Transaction(BaseAbstractModel):
 
     def natural_key(self) -> tuple:
         return self.transaction_hash,
-
-    def save(self, *args, **kwargs):
-        order = Order.objects.filter(address=self.receiver).first()
-        # calculate transaction fiat_amount
-        self.fiat_amount = (
-            (self.amount * order.coin.price) // (10 ** order.coin.decimals)
-        )
-
-        super().save(*args, **kwargs)
 
 
 class Withdrawal(BaseAbstractModel):

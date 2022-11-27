@@ -5,7 +5,7 @@ from rest_framework.fields import (
     HiddenField,
     DateTimeField,
     BooleanField,
-    SerializerMethodField,
+    SerializerMethodField, UUIDField,
 )
 from rest_framework.relations import PrimaryKeyRelatedField
 from rest_framework.serializers import (
@@ -20,7 +20,7 @@ from sun.applications.gateway.gateway.crypto.models import (
     Network,
     Order,
     Shop,
-    Transaction,
+    Deposit,
     Withdrawal,
     Payment,
 )
@@ -109,26 +109,29 @@ class PaymentSerializer(BaseSerializer):
         fields = [
             *BaseSerializer.Meta.fields,
             "order",
-            "coin",
             "network",
-            "expired_at",
+            "coin",
+            "expected_amount",
+            "received_amount",
             "address",
             "private_key",
+            "expired_at",
         ]
 
 
-class TransactionSerializer(BaseSerializer):
+class DepositSerializer(BaseSerializer):
+    payment: UUIDField = UUIDField(read_only=True)
     fiat_amount: IntegerField = IntegerField(read_only=True)
 
     class Meta:
-        model = Transaction
+        model = Deposit
         fields = [
             *BaseSerializer.Meta.fields,
-            "type",
+            "payment",
+            "transaction_hash",
             "sender",
             "receiver",
             "amount",
-            "transaction_hash",
             "coin",
             "block_date",
             "fiat_amount",

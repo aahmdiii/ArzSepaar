@@ -10,7 +10,7 @@ from sun.applications.gateway.gateway.crypto.models import (
     Shop,
     Order,
     Coin,
-    Transaction,
+    Deposit,
 )
 from sun.applications.gateway.gateway.crypto.settings import PRICE_DECIMALS
 
@@ -119,8 +119,8 @@ class Command(BaseCommand):
                         random.uniform(0, 100) <
                         self.UNSUCCESSFUL_HAS_TRANSACTION_RATE
                 ):
-                    transaction = Transaction(
-                        type=Transaction.Type.DEPOSIT,
+                    transaction = Deposit(
+                        type=Deposit.Type.DEPOSIT,
                         sender=self._get_sample_string(16),
                         receiver=data["address"],
                         amount=int(received_amount - 0.1 * received_amount),
@@ -138,8 +138,8 @@ class Command(BaseCommand):
                 verified_date = month.format(str_day, str_hour)
                 data["verified_at"] = verified_date
                 data["received_amount"] = received_amount
-                transaction = Transaction(
-                    type=Transaction.Type.DEPOSIT,
+                transaction = Deposit(
+                    type=Deposit.Type.DEPOSIT,
                     sender=self._get_sample_string(16),
                     receiver=data["address"],
                     amount=int(received_amount + 0.1 * received_amount),

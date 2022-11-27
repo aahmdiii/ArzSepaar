@@ -33,9 +33,6 @@ from rest_framework.response import Response
 from rest_framework.status import (
     HTTP_200_OK,
     HTTP_201_CREATED,
-    HTTP_403_FORBIDDEN,
-    HTTP_404_NOT_FOUND,
-    HTTP_400_BAD_REQUEST,
 )
 from rest_framework.viewsets import (
     ModelViewSet,
@@ -49,7 +46,7 @@ from sun.applications.gateway.gateway.crypto.models import (
     Network,
     Order,
     Shop,
-    Transaction,
+    Deposit,
     Withdrawal,
     Payment,
 )
@@ -61,10 +58,9 @@ from sun.applications.gateway.gateway.crypto.serializers import (
     ValidateWithdrawalSerializer,
     ShopSerializer,
     PaymentSerializer,
-    TransactionSerializer,
+    DepositSerializer,
     PublicCoinSerializer,
     PublicOrderSerializer,
-    PublicTransactionSerializer,
     PublicPaymentSerializer,
     PublicPaymentGenerateSerializer,
     PublicShopOrderSerializer,
@@ -181,70 +177,72 @@ class PaymentViewSet(ModelViewSet):
     }
 
 
-class TransactionViewSet(ModelViewSet):
-    queryset = Transaction.objects.all()
-    serializer_class = TransactionSerializer
+class DepositViewSet(ModelViewSet):
+    queryset = Deposit.objects.all()
+    serializer_class = DepositSerializer
 
     def create(self, request, *args, **kwargs) -> Response:
-        serializer = TransactionSerializer(data=request.data)
+        serializer = DepositSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        if serializer.validated_data["type"] == Transaction.Type.DEPOSIT:
-            order = (
-                Order.objects.filter(address=serializer.validated_data["receiver"]).first()
+
+        # validate payment of the deposit
+        payment = get_object_or_404(Payment, address=serializer.validated_data["receiver"])
+        if payment.coin != serializer.validated_data["coin"]:
+            raise APIException(
+                detail="Invalid coin",
+                code=status.HTTP_400_BAD_REQUEST,
             )
 
-            # calculate transaction fiat_amount
-            serializer.validated_data["fiat_amount"] = (
-                serializer.validated_data["amount"] * serializer.validated_data["coin"].price //
-                10 ** serializer.validated_data["coin"].decimals
+        # cast value and calculate the received amount
+        amount: int = serializer.validated_data["amount"]
+        payment.received_amount += amount
+
+        # cast values and calculate the fiat_amount
+        received_amount: int = payment.received_amount
+        price: int = serializer.validated_data["coin"].price
+        decimals: int = serializer.validated_data["coin"].decimals
+        payment.fiat_amount = (received_amount * price) // (10 ** decimals)
+
+        payment.save()
+
+        order: Order = payment.order
+        if payment.received_amount >= payment.expected_amount:
+            order.verified_at = timezone.now()
+            order.save()
+
+            # TODO: We really should use an adapter here
+            # send signal to transporter to withdraw assets in small wallets
+            transaction = {
+                "sender": serializer.validated_data["sender"],
+                "receiver": serializer.validated_data["receiver"],
+                "amount": float(serializer.validated_data["amount"]),
+                "coin": serializer.validated_data["coin"].code,
+                "time": str(serializer.validated_data["block_date"]),
+            }
+            send_queue = RabbitAdapter(
+                connection=rabbit_connection,
+                queue=f"{payment.network.queue_abbreviation}-send-transactions",
+            )
+            bank_queue = RabbitAdapter(
+                connection=rabbit_connection,
+                queue=f"{payment.network.queue_abbreviation}-bank-transactions",
             )
 
-            # check transaction coin validation
-            if not order:
-                serializer.validated_data["type"] = Transaction.Type.ORPHAN
-                serializer.save()
-                # TODO: Raise DRF exception
-                return Response({"message": "Order not found"}, status=HTTP_404_NOT_FOUND)
-            elif order.coin == serializer.validated_data["coin"]:
-                order.received_amount += serializer.validated_data["amount"]
+            send_queue.publish(transaction)
+            bank_queue.publish(transaction)
 
-                # TODO this should be a little less severe to decide
-                #  whether a series of payments are valid or not
-                #  for example $100 order should be accepted at $99.5
-                if order.received_amount >= order.expected_amount:
-                    order.verified_at = timezone.now()
-
-                    # send signal to transporter to withdraw assets in small wallets
-                    transaction = {
-                        "sender": serializer.validated_data["sender"],
-                        "receiver": serializer.validated_data["receiver"],
-                        "amount": float(serializer.validated_data["amount"]),
-                        "coin": serializer.validated_data["coin"].code,
-                        "time": str(serializer.validated_data["block_date"]),
-                    }
-
-                    send_queue = RabbitAdapter(
-                        connection=rabbit_connection,
-                        queue=f"{order.network.queue_abbreviation}-send-transactions",
-                    )
-                    bank_queue = RabbitAdapter(
-                        connection=rabbit_connection,
-                        queue=f"{order.network.queue_abbreviation}-bank-transactions",
-                    )
-
-                    send_queue.publish(transaction)
-                    bank_queue.publish(transaction)
-
-                order.save()
-            else:
-                serializer.validated_data["type"] = Transaction.Type.UNWANTED
-            serializer.save()
-            return Response(serializer.data, status=HTTP_201_CREATED)
-        else:
-            serializer.validated_data["type"] = Transaction.Type.UNWANTED
-            serializer.save()
-            # TODO: Raise DRF exception
-            return Response(serializer.data, status=HTTP_400_BAD_REQUEST)
+        # TODO: Maybe we can find a way to call the super
+        # Copies from the super class method
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        # We copy-paste because we need to pass this extra field
+        serializer.save(payment=payment)
+        headers = self.get_success_headers(serializer.data)
+        return Response(
+            serializer.data,
+            status=status.HTTP_201_CREATED,
+            headers=headers,
+        )
 
 
 class WithdrawalViewSet(ModelViewSet):
@@ -348,6 +346,7 @@ class PublicOrderViewSet(RetrieveModelMixin, GenericViewSet):
             private_key=wallet["private_key"],
             address=wallet["address"],
         )
+        payment.save()
 
         serializer = PublicPaymentSerializer(payment)
         return Response(serializer.data)
@@ -356,30 +355,6 @@ class PublicOrderViewSet(RetrieveModelMixin, GenericViewSet):
 class PublicPaymentViewSet(ReadOnlyModelViewSet):
     queryset = Payment.objects.all()
     serializer_class = PublicPaymentSerializer
-
-
-class PublicTransactionViewSet(ListModelMixin, GenericViewSet):
-    permission_classes = [IsAuthenticated]
-    queryset = Transaction.objects.all()
-    filter_backends = [OrderingFilter]
-    ordering_fields = ["created_at"]
-
-    def list(self, request, **kwargs):
-        if "address" not in request.query_params:
-            return Response(None, status=HTTP_403_FORBIDDEN)
-
-        receiver = request.query_params["address"]
-        queryset = self.queryset.filter(
-            receiver=receiver,
-
-            # TODO this should be deleted
-            #  there should be another way to filter deposit transactions
-            #  filter should also handle withdraws
-            type=Transaction.Type.DEPOSIT
-        )
-
-        serializer = PublicTransactionSerializer(queryset, many=True)
-        return Response(serializer.data)
 
 
 # endregion
@@ -617,6 +592,18 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
 
         serializer = PublicOrderSerializer(order)
         return Response(serializer.data)
+
+
+class SelfDepositViewSet(ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated]
+    queryset = Deposit.objects.all()
+    filter_backends = [OrderingFilter]
+    ordering_fields = ["created_at"]
+
+    def get_queryset(self) -> QuerySet:
+        return self.queryset.filter(
+            payment__order__shop__owner=self.request.user.pk,
+        )
 
 
 class SelfWithdrawalViewSet(

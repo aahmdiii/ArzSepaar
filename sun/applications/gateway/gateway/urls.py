@@ -25,16 +25,16 @@ from sun.applications.gateway.gateway.crypto.views import (
     CoinViewSet,
     OrderViewSet,
     NetworkViewSet,
-    TransactionViewSet,
+    DepositViewSet,
     WithdrawalViewSet,
     PublicCoinViewSet,
     PublicOrderViewSet,
-    PublicTransactionViewSet,
     SelfOrderViewSet,
     SelfShopViewSet,
     SelfWithdrawalViewSet,
     PublicPaymentViewSet,
     PaymentViewSet,
+    SelfDepositViewSet,
 )
 
 _api_router: BaseRouter
@@ -52,21 +52,21 @@ else:
 _api_router.register(r"shops", ShopViewSet, basename="_shops")
 _api_router.register(r"coins", CoinViewSet, basename="_coins")
 _api_router.register(r"orders", OrderViewSet, basename="_orders")
-_api_router.register(r"payments", PaymentViewSet, basename="_orders")
+_api_router.register(r"payments", PaymentViewSet, basename="_payments")
 _api_router.register(r"networks", NetworkViewSet, basename="_networks")
-_api_router.register(r"transactions", TransactionViewSet, basename="_transactions")
+_api_router.register(r"deposits", DepositViewSet, basename="_deposits")
 _api_router.register(r"sessions", SessionViewSet, basename="_sessions")
 _api_router.register(r"withdrawals", WithdrawalViewSet, basename="_withdrawals")
 
 api_router.register(r"coins", PublicCoinViewSet)
 api_router.register(r"orders", PublicOrderViewSet)
 api_router.register(r"payments", PublicPaymentViewSet)
-api_router.register(r"transactions", PublicTransactionViewSet)
 
-self_router.register(r"orders", SelfOrderViewSet, basename="self_orders")
-self_router.register(r"shops", SelfShopViewSet, basename="self_shops")
-self_router.register(r"sessions", SelfSessionViewSet, basename="self_sessions")
 self_router.register(r"profile", SelfUserViewSet, basename="self_profile")
+self_router.register(r"sessions", SelfSessionViewSet, basename="self_sessions")
+self_router.register(r"shops", SelfShopViewSet, basename="self_shops")
+self_router.register(r"orders", SelfOrderViewSet, basename="self_orders")
+self_router.register(r"deposits", SelfDepositViewSet, basename="self_deposits")
 self_router.register(r"withdrawals", SelfWithdrawalViewSet, basename="self_withdrawals")
 
 urlpatterns: List[URLPattern | URLResolver]
