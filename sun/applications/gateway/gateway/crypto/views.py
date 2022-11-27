@@ -190,7 +190,7 @@ class DepositViewSet(ModelViewSet):
         if payment.coin != serializer.validated_data["coin"]:
             raise APIException(
                 detail="Invalid coin",
-                code=status.HTTP_400_BAD_REQUEST,
+                code=str(status.HTTP_400_BAD_REQUEST),
             )
 
         # cast value and calculate the received amount
