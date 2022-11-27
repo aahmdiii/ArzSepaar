@@ -172,8 +172,9 @@ class PaymentViewSet(ModelViewSet):
         "coin": ["exact"],
         "coin__name": ["exact"],
         "created_at": ["gt"],
-        "order__verified_at": ["isnull"],
-        "order__rejected_at": ["isnull"],
+        "filled_at": ["isnull"],
+        "expired_at": ["isnull"],
+        "due_date": ["lt"],
     }
 
 
@@ -205,12 +206,13 @@ class DepositViewSet(ModelViewSet):
 
         # cast value and calculate the received amount
         payment.received_amount += amount
+        if not payment.deposited_at:
+            payment.deposited_at = timezone.now()
         payment.save()
 
-        order: Order = payment.order
         if payment.received_amount >= payment.expected_amount:
-            order.verified_at = timezone.now()
-            order.save()
+            payment.filled_at = timezone.now()
+            payment.save()
 
             # TODO: We really should use an adapter here
             # send signal to transporter to withdraw assets in small wallets
@@ -367,10 +369,6 @@ class SelfOrderViewSet(ReadOnlyModelViewSet):
     filterset_fields = {
         "shop__name": ["exact"],
         "shop": ["exact"],
-        "network": ["exact"],
-        "network__name": ["exact"],
-        "coin": ["exact"],
-        "coin__name": ["exact"],
         "created_at": ["gt", "lt"],
         "reference": ["exact"],
         "status": ["exact"],

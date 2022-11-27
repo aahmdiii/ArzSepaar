@@ -95,9 +95,6 @@ class OrderSerializer(BaseSerializer):
             "shop",
             "fiat_amount",
             "method",
-            "deposited_at",
-            "filled_at",
-            "expired_at",
             "status",
             "reference",
         ]
@@ -115,7 +112,10 @@ class PaymentSerializer(BaseSerializer):
             "received_amount",
             "address",
             "private_key",
+            "deposited_at",
+            "filled_at",
             "expired_at",
+            "due_date",
         ]
 
 

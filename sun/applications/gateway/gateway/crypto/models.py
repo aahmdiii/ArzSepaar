@@ -151,9 +151,6 @@ class Order(BaseAbstractModel):
         default=Status.NEW,
         db_index=True,
     )
-    deposited_at: DateTimeField = DateTimeField(null=True)
-    filled_at: DateTimeField = DateTimeField(null=True)
-    expired_at: DateTimeField = DateTimeField(null=True)
 
     def __str__(self) -> str:
         return f"${self.fiat_amount} {self.shop.name}"
@@ -174,13 +171,6 @@ class Order(BaseAbstractModel):
                 )
             )
             self.reference = reference
-
-        if self.expired_at:
-            self.status = self.Status.EXPIRED
-        elif self.filled_at:
-            self.status = self.Status.FILLED
-        elif self.deposited_at:
-            self.status = self.Status.PARTIALLY_FILLED
 
         super().save(*args, **kwargs)
 
@@ -216,17 +206,26 @@ class Payment(BaseAbstractModel):
     )
     address: TextField = TextField(unique=True, db_index=True)
     private_key: TextField = TextField()
-    expired_at: DateTimeField = DateTimeField()
+    deposited_at: DateTimeField = DateTimeField(null=True)
+    filled_at: DateTimeField = DateTimeField(null=True)
+    expired_at: DateTimeField = DateTimeField(null=True)
+    due_date: DateTimeField = DateTimeField(null=True)
 
     def save(self, *args, **kwargs):
         if self._state.adding:
             network: Network = self.network
             order_expiration: int = network.order_expiration
-            expired_at = (
-                timezone.now() +
-                timedelta(seconds=order_expiration)
-            )
-            self.expired_at = expired_at
+            due_date = timezone.now() + timedelta(seconds=order_expiration)
+            self.due_date = due_date
+
+        order: Order = self.order
+        if self.expired_at:
+            order.status = Order.Status.EXPIRED
+        elif self.filled_at:
+            order.status = Order.Status.FILLED
+        elif self.deposited_at:
+            order.status = Order.Status.PARTIALLY_FILLED
+        order.save()
 
         return super().save(*args, **kwargs)
 
