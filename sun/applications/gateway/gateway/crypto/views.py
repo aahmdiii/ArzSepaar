@@ -470,11 +470,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         request: Request,
         pk=None,
     ) -> Response:
-        instance: Shop
-        try:
-            instance = Shop.objects.get(id=pk)
-        except ValidationError:
-            return Response(None, status=status.HTTP_404_NOT_FOUND)
+        instance: Shop = get_object_or_404(Shop, pk=pk)
 
         data = dict(request.data)
         password = data.pop("password")
