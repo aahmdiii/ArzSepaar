@@ -226,10 +226,13 @@ class Payment(BaseAbstractModel):
 
     def save(self, *args, **kwargs):
         if self._state.adding:
-            self.expired_at = (
+            network: Network = self.network
+            order_expiration: int = network.order_expiration
+            expired_at = (
                 timezone.now() +
-                timedelta(seconds=self.network.order_expiration)
+                timedelta(seconds=order_expiration)
             )
+            self.expired_at = expired_at
 
         return super().save(*args, **kwargs)
 
