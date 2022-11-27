@@ -62,8 +62,8 @@ from sun.applications.gateway.gateway.crypto.serializers import (
     PublicCoinSerializer,
     PublicOrderSerializer,
     PublicPaymentSerializer,
-    PublicPaymentGenerateSerializer,
-    PublicShopOrderSerializer,
+    PublicOrderGeneratePaymentSerializer,
+    SelfShopGenerateOrderSerializer,
     SelfShopNetworkPercentageSerializer,
     SelfShopMonthlyAverageSerializer,
     SelfShopSerializer,
@@ -295,11 +295,11 @@ class PublicOrderViewSet(RetrieveModelMixin, GenericViewSet):
     @action(
         methods=["post"],
         detail=True,
-        serializer_class=PublicPaymentGenerateSerializer,
+        serializer_class=PublicOrderGeneratePaymentSerializer,
         url_path="generate-payment",
     )
     def generate_payment(self, request: Request, pk=None) -> Response:
-        serializer = PublicPaymentGenerateSerializer(data=request.data)
+        serializer = PublicOrderGeneratePaymentSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
 
@@ -570,11 +570,11 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
     @action(
         methods=["post"],
         detail=True,
-        serializer_class=PublicShopOrderSerializer,
+        serializer_class=SelfShopGenerateOrderSerializer,
         url_path="generate-order",
     )
     def generate_order(self, request: Request, pk=None) -> Response:
-        serializer = PublicShopOrderSerializer(data=request.data)
+        serializer = SelfShopGenerateOrderSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
 

@@ -260,10 +260,6 @@ class PublicPaymentSerializer(BaseSerializer):
         return f"{obj.expected_amount / (10 ** obj.coin.decimals):f}"
 
 
-class TotalRevenueSerializer(Serializer):
-    total: IntegerField = IntegerField()
-
-
 class SelfShopBalanceSerializer(Serializer):
     balance: IntegerField = IntegerField()
 
@@ -279,7 +275,7 @@ class SelfShopNetworkPercentageSerializer(Serializer):
     network_total: IntegerField = IntegerField()
 
 
-class PublicPaymentGenerateSerializer(Serializer):
+class PublicOrderGeneratePaymentSerializer(Serializer):
     network: PrimaryKeyRelatedField = PrimaryKeyRelatedField(
         queryset=Network.objects.all(),
         write_only=True,
@@ -290,7 +286,7 @@ class PublicPaymentGenerateSerializer(Serializer):
     )
 
 
-class PublicShopOrderSerializer(Serializer):
+class SelfShopGenerateOrderSerializer(Serializer):
     amount: IntegerField = IntegerField(
         min_value=1,
         max_value=1000,
