@@ -231,6 +231,7 @@ class Payment(BaseAbstractModel):
                 timedelta(seconds=self.network.order_expiration)
             )
 
+        return super().save(*args, **kwargs)
 
 class Transaction(BaseAbstractModel):
     class Type(IntegerChoices):
