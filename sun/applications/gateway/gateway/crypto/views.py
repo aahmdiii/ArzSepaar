@@ -182,7 +182,8 @@ class DepositViewSet(ModelViewSet):
     serializer_class = DepositSerializer
 
     def create(self, request, *args, **kwargs) -> Response:
-        serializer = DepositSerializer(data=request.data)
+        # TODO: We do 3 database transaction here but they are not atomic
+        serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
 
         # validate payment of the deposit
@@ -193,8 +194,16 @@ class DepositViewSet(ModelViewSet):
                 code=str(status.HTTP_400_BAD_REQUEST),
             )
 
-        # cast value and calculate the received amount
+        # cast values and calculate the fiat amount
         amount: int = serializer.validated_data["amount"]
+        price: int = serializer.validated_data["coin"].price
+        decimals: int = serializer.validated_data["coin"].decimals
+        fiat_amount = (amount * price) // (10 ** decimals)
+
+        # TODO: Maybe we can find a way to call the super
+        serializer.save(payment=payment, fiat_amount=fiat_amount)
+
+        # cast value and calculate the received amount
         payment.received_amount += amount
         payment.save()
 
@@ -226,17 +235,6 @@ class DepositViewSet(ModelViewSet):
             send_queue.publish(transaction)
             bank_queue.publish(transaction)
 
-        # cast values and calculate the fiat amount
-        price: int = serializer.validated_data["coin"].price
-        decimals: int = serializer.validated_data["coin"].decimals
-        fiat_amount = (amount * price) // (10 ** decimals)
-
-        # TODO: Maybe we can find a way to call the super
-        # Copies from the super class method
-        serializer = self.get_serializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        # We copy-paste because we need to pass this extra field
-        serializer.save(payment=payment, fiat_amount=fiat_amount)
         headers = self.get_success_headers(serializer.data)
         return Response(
             serializer.data,
