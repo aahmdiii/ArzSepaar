@@ -102,7 +102,7 @@ class SelfUserViewSet(ReadOnlyModelViewSet):
     @action(
         methods=["get"],
         detail=False,
-        url_path="generate_token",
+        url_path="generate-token",
     )
     def generate_token(self, request) -> JsonResponse:
         Token.objects.filter(user_id=request.user.pk).delete()
