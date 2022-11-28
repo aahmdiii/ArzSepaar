@@ -15,6 +15,7 @@ from django.db.models import (
 from django.db.models.functions import (
     Cast,
 )
+from django.http import QueryDict
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django_filters.rest_framework import DjangoFilterBackend
@@ -472,10 +473,11 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
     ) -> Response:
         instance: Shop = get_object_or_404(Shop, pk=pk)
 
-        if isinstance(request.data, dict):
-            data = dict(request.data)
+        request_data = request.data  # We need to do this to avoid type error!
+        if isinstance(request_data, QueryDict):
+            data = request_data.dict()
         else:
-            data = request.data.dict()
+            data = dict(request_data)
 
         password = data.pop("password")
         is_valid = self.request.user.check_password(password)
