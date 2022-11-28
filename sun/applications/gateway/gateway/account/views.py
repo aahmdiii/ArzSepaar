@@ -100,7 +100,7 @@ class SelfUserViewSet(ReadOnlyModelViewSet):
         return Response(serializer.data, status=status.HTTP_200_OK)
 
     @action(
-        methods=["get"],
+        methods=["post"],
         detail=False,
         url_path="generate-token",
     )
