@@ -5,7 +5,9 @@ from rest_framework.fields import (
     HiddenField,
     DateTimeField,
     BooleanField,
-    SerializerMethodField, UUIDField,
+    SerializerMethodField,
+    UUIDField,
+    URLField,
 )
 from rest_framework.relations import PrimaryKeyRelatedField
 from rest_framework.serializers import (
@@ -60,6 +62,7 @@ class ShopSerializer(BaseSerializer):
             "owner",
             "active",
             "default",
+            "webhook_url",
         ]
 
 
@@ -299,6 +302,7 @@ class SelfShopUpdateWithPasswordSerializer(Serializer):
     name: CharField = CharField(required=True)
     active: BooleanField = BooleanField()
     password: CharField = CharField(required=True)
+    webhook_url: URLField = URLField(required=True)
 
 
 class SelfShopBalanceSerializer(Serializer):

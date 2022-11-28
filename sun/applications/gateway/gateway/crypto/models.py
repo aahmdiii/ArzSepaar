@@ -19,6 +19,7 @@ from django.db.models import (
     ManyToManyField,
     BooleanField,
     IntegerField,
+    URLField,
 )
 from django.db.models.functions import Lower
 from django.utils import timezone
@@ -68,6 +69,7 @@ class Shop(BaseAbstractModel):
     )
     active: BooleanField = BooleanField(default=True)
     default: BooleanField = BooleanField(default=False)
+    webhook_url: URLField = URLField(null=True)
 
     objects = ShopManager()
 

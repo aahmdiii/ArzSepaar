@@ -472,7 +472,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
     ) -> Response:
         instance: Shop = get_object_or_404(Shop, pk=pk)
 
-        data = dict(request.data)
+        data = request.data.dict()
         password = data.pop("password")
         is_valid = self.request.user.check_password(password)
         if not is_valid:
@@ -487,6 +487,9 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
 
         if not data["name"]:
             data["name"] = instance.name
+
+        if not data["webhook_url"]:
+            data["webhook_url"] = instance.webhook_url
 
         serializer = ShopSerializer(
             instance=instance,
