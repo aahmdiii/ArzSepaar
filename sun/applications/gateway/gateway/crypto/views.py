@@ -576,6 +576,11 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         validated_data = serializer.validated_data
 
         shop = get_object_or_404(Shop, pk=pk)
+        if not shop.webhook_url:
+            raise APIException(
+                detail="empty webhook url",
+                code=str(status.HTTP_400_BAD_REQUEST),
+            )
 
         fiat_amount = validated_data["amount"] * 10 ** PRICE_DECIMALS
 
