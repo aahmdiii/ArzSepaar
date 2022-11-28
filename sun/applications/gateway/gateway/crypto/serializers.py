@@ -266,7 +266,7 @@ class PublicPaymentSerializer(BaseSerializer):
             "coin_code",
             "expected_amount",
             "address",
-            "expired_at",
+            "due_date",
         ]
 
     @staticmethod
