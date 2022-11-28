@@ -13,6 +13,7 @@ set -eou pipefail
 ./pants package sun/applications/transporter:run
 ./pants package sun/applications/binance_api:run
 ./pants package sun/applications/withdrawer:run
+./pants package sun/applications/hooker:run
 
 ./pants package sun/applications/gateway:docker
 ./pants package sun/applications/bitcoin_api:docker
@@ -25,3 +26,4 @@ set -eou pipefail
 ./pants package sun/applications/transporter:docker
 ./pants package sun/applications/binance_api:docker
 ./pants package sun/applications/withdrawer:docker
+./pants package sun/applications/hooker:docker
