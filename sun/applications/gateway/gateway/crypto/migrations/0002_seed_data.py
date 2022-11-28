@@ -7,12 +7,61 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
     coin = apps.get_model("crypto", "Coin")
     network = apps.get_model("crypto", "Network")
 
+    btc = coin.objects.create(
+        name="Bitcoin",
+        code="BTC",
+        price=190082800000000,
+        fluctuate=0.02,
+        decimals=8,
+    )
+    eth = coin.objects.create(
+        name="Ethereum",
+        code="ETH",
+        price=11721500000000,
+        fluctuate=0.02,
+        decimals=18,
+    )
     usdt = coin.objects.create(
         name="Tether",
         code="USDT",
         price=10000000000,
         fluctuate=0.0,
         decimals=6,
+    )
+    bnb = coin.objects.create(
+        name="BNB",
+        code="BNB",
+        price=2701700000000,
+        fluctuate=0.02,
+        decimals=18,
+    )
+    usdc = coin.objects.create(
+        name="USD Coin",
+        code="USDC",
+        price=10000000000,
+        fluctuate=0.0,
+        decimals=6,
+    )
+    xrp = coin.objects.create(
+        name="XRP",
+        code="XRP",
+        price=3792000000,
+        fluctuate=0.0,
+        decimals=6,
+    )
+    doge = coin.objects.create(
+        name="Dogecoin",
+        code="DOGE",
+        price=950700000,
+        fluctuate=0.0,
+        decimals=8,
+    )
+    ltc = coin.objects.create(
+        name="Litecoin",
+        code="LTC",
+        price=719400000000,
+        fluctuate=0.0,
+        decimals=8,
     )
     trx = coin.objects.create(
         name="Tron",
@@ -21,19 +70,33 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
         fluctuate=0.02,
         decimals=6,
     )
-    btc = coin.objects.create(
-        name="Bitcoin",
-        code="BTC",
-        price=190082800000000,
-        fluctuate=0.02,
+    xmr = coin.objects.create(
+        name="Monero",
+        code="XMR",
+        price=1356399999999,
+        fluctuate=0.0,
+        decimals=12,
+    )
+    bch = coin.objects.create(
+        name="Bitcoin Cash",
+        code="BCH",
+        price=1086400000000,
+        fluctuate=0.0,
         decimals=8,
     )
-    bnb = coin.objects.create(
-        name="BNB",
-        code="BNB",
-        price=2701700000000,
-        fluctuate=0.02,
-        decimals=18,
+    zec = coin.objects.create(
+        name="Zcash",
+        code="ZEC",
+        price=394700000000,
+        fluctuate=0.0,
+        decimals=8,
+    )
+    dash = coin.objects.create(
+        name="Dash",
+        code="DASH",
+        price=394799999999,
+        fluctuate=0.0,
+        decimals=8,
     )
     busd = coin.objects.create(
         name="Binance USD",
@@ -43,20 +106,21 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
         decimals=18,
     )
 
-    tron = network.objects.create(
-        name="Tron",
-        api_endpoint="http://tron-api/wallet/",
-        queue_abbreviation="tron",
-    )
-    tron.coins.add(usdt)
-    tron.coins.add(trx)
-
     bitcoin = network.objects.create(
         name="Bitcoin",
         api_endpoint="http://bitcoin-api/wallet/",
         queue_abbreviation="bitcoin",
     )
     bitcoin.coins.add(btc)
+
+    ethereum = network.objects.create(
+        name="Ethereum",
+        api_endpoint="http://ethereum-api/wallet/",
+        queue_abbreviation="ethereum",
+    )
+    ethereum.coins.add(eth)
+    ethereum.coins.add(usdt)
+    ethereum.coins.add(usdc)
 
     binance = network.objects.create(
         name="Binance",
@@ -65,6 +129,63 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
     )
     binance.coins.add(bnb)
     binance.coins.add(busd)
+
+    ripple = network.objects.create(
+        name="Ripple",
+        api_endpoint="http://xrp-api/wallet/",
+        queue_abbreviation="bsc",
+    )
+    ripple.coins.add(xrp)
+
+    dogecoin = network.objects.create(
+        name="Dogecoin",
+        api_endpoint="http://doge-api/wallet/",
+        queue_abbreviation="doge",
+    )
+    dogecoin.coins.add(doge)
+
+    litecoin = network.objects.create(
+        name="Litecoin",
+        api_endpoint="http://doge-api/wallet/",
+        queue_abbreviation="ltc",
+    )
+    litecoin.coins.add(ltc)
+
+    tron = network.objects.create(
+        name="Tron",
+        api_endpoint="http://tron-api/wallet/",
+        queue_abbreviation="tron",
+    )
+    tron.coins.add(usdt)
+    tron.coins.add(trx)
+
+    monero = network.objects.create(
+        name="Monero",
+        api_endpoint="http://monero-api/wallet/",
+        queue_abbreviation="monero",
+    )
+    monero.coins.add(bch)
+
+    bitcoin_cash = network.objects.create(
+        name="Bitcoin Cash",
+        api_endpoint="http://bch-api/wallet/",
+        queue_abbreviation="bch",
+    )
+    bitcoin_cash.coins.add(bch)
+
+    zcash = network.objects.create(
+        name="Zcash",
+        api_endpoint="http://zcash-api/wallet/",
+        queue_abbreviation="zec",
+    )
+    zcash.coins.add(zec)
+
+    _dash = network.objects.create(
+        name="Dash",
+        api_endpoint="http://dash-api/wallet/",
+        queue_abbreviation="dash",
+    )
+    _dash.coins.add(dash)
 
 
 class Migration(migrations.Migration):
