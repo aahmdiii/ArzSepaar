@@ -164,7 +164,7 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
         api_endpoint="http://monero-api/wallet/",
         queue_abbreviation="monero",
     )
-    monero.coins.add(bch)
+    monero.coins.add(xmr)
 
     bitcoin_cash = network.objects.create(
         name="Bitcoin Cash",
