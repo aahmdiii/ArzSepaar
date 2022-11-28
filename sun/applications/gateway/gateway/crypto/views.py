@@ -472,7 +472,11 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
     ) -> Response:
         instance: Shop = get_object_or_404(Shop, pk=pk)
 
-        data = request.data.dict()
+        if isinstance(request.data, dict):
+            data = dict(request.data)
+        else:
+            data = request.data.dict()
+
         password = data.pop("password")
         is_valid = self.request.user.check_password(password)
         if not is_valid:
