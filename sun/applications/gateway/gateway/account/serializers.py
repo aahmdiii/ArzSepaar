@@ -45,8 +45,10 @@ class SelfUserSerializer(Serializer):
 
     @staticmethod
     def get_token(obj):
-        token = Token.objects.get(user_id=obj.pk)
-        return token.key
+        token = Token.objects.filter(user_id=obj.pk).first()
+        if token:
+            return token.key
+        return None
 
 
 class SelfUpdateUserWithPasswordSerializer(Serializer):
