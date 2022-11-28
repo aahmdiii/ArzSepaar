@@ -328,6 +328,26 @@ class SelfShopGenerateOrderSerializer(Serializer):
     )
 
 
+class SelfPaymentSerializer(PublicPaymentSerializer):
+    fiat_amount: SerializerMethodField = SerializerMethodField()
+    status: CharField = CharField(source='order.get_status_display', read_only=True)
+    reference: CharField = CharField(source='order.reference', read_only=True)
+
+    class Meta:
+        model = Payment
+        fields = [
+            *PublicPaymentSerializer.Meta.fields,
+            "fiat_amount",
+            "status",
+            "reference",
+            "created_at",
+        ]
+
+    @staticmethod
+    def get_fiat_amount(obj):
+        return f"{obj.order.fiat_amount / (10 ** PRICE_DECIMALS):f}"
+
+
 class SelfWithdrawalSerializer(ModelSerializer):
     date: DateTimeField = DateTimeField(source="created_at", read_only=True)
     reference: CharField = CharField(
