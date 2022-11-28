@@ -7,8 +7,6 @@ from django.db.models import (
     RESTRICT,
     DateTimeField,
     ForeignKey,
-    TextField,
-    CASCADE,
 )
 
 
@@ -19,7 +17,6 @@ class User(AbstractUser):
         editable=False,
         db_index=True,
     )
-
     phone: CharField = CharField(
         max_length=15,
         null=True
