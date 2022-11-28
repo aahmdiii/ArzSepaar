@@ -1,5 +1,4 @@
 from uuid import uuid4
-
 from django.contrib.auth.models import AbstractUser
 from django.db.models import (
     Model,
@@ -7,7 +6,9 @@ from django.db.models import (
     UUIDField,
     RESTRICT,
     DateTimeField,
-    ForeignKey
+    ForeignKey,
+    TextField,
+    CASCADE,
 )
 
 

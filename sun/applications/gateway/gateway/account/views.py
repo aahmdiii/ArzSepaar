@@ -2,7 +2,9 @@ from django.core.exceptions import ValidationError
 from django.db.models import (
     QuerySet,
 )
+from django.http import JsonResponse
 from rest_framework import status
+from rest_framework.authtoken.models import Token
 from rest_framework.decorators import action
 from rest_framework.permissions import (
     IsAuthenticated,
@@ -96,3 +98,14 @@ class SelfUserViewSet(ReadOnlyModelViewSet):
         serializer.is_valid(raise_exception=True)
         serializer.save()
         return Response(serializer.data, status=status.HTTP_200_OK)
+
+    @action(
+        methods=["get"],
+        detail=False,
+        url_path="generate_token",
+    )
+    def generate_token(self, request) -> JsonResponse:
+        Token.objects.filter(user_id=request.user.pk).delete()
+        token = Token.objects.create(user_id=request.user.pk)
+
+        return JsonResponse({'token': token.key})

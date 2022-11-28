@@ -1,5 +1,7 @@
+from rest_framework.authtoken.models import Token
 from rest_framework.fields import (
-    CharField
+    CharField,
+    SerializerMethodField,
 )
 from rest_framework.serializers import (
     ModelSerializer,
@@ -39,6 +41,12 @@ class SelfUserSerializer(Serializer):
     last_name: CharField = CharField()
     email: CharField = CharField()
     phone: CharField = CharField()
+    token: SerializerMethodField = SerializerMethodField()
+
+    @staticmethod
+    def get_token(obj):
+        token = Token.objects.get(user_id=obj.pk)
+        return token.key
 
 
 class SelfUpdateUserWithPasswordSerializer(Serializer):

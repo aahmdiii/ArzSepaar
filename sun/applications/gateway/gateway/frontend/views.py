@@ -12,6 +12,7 @@ from django.views import generic
 from sun.applications.gateway.gateway.account.models import User
 from sun.applications.gateway.gateway.crypto.models import Shop
 from sun.applications.gateway.gateway.frontend.forms import UserRegisterForm
+from rest_framework.authtoken.models import Token
 
 
 class SignUpView(generic.View):
@@ -72,6 +73,7 @@ class SignUpView(generic.View):
                 phone=phone,
                 password=password,
             )
+            token = Token.objects.create(user=user)
             shop = Shop.objects.create(name=shop_title, owner_id=user.id, is_shop_default=True)
             shop.save()
 

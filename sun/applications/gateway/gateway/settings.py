@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     "sun.applications.gateway.gateway.crypto",
     "sun.applications.gateway.gateway.account",
     "sun.applications.gateway.gateway.frontend",
+    "rest_framework.authtoken",
 ]
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
@@ -131,6 +132,7 @@ if DISABLE_CSRF and DEBUG:
 else:
     REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
         'rest_framework.authentication.SessionAuthentication',
+        'rest_framework.authentication.TokenAuthentication',
     ]
 
 # Authentication
