@@ -163,4 +163,5 @@ EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 CRYPTO = {
     "RABBIT_URL": env.str("RABBIT_URL"),
     "WITHDRAW_RABBIT_QUEUE": env.str("WITHDRAW_RABBIT_QUEUE"),
+    "HOOKER_QUEUE": env.str("HOOKER_QUEUE"),
 }

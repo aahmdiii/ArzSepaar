@@ -79,7 +79,9 @@ from sun.applications.gateway.gateway.crypto.settings import (
     RABBIT_URL,
     WITHDRAW_RABBIT_QUEUE,
     FAKE_WALLET,
+    HOOKER_QUEUE,
 )
+from sun.infrastructures.microservices.hooker import HookerAdapter
 from sun.infrastructures.queue.rabbit import (
     RabbitConnection,
     RabbitAdapter,
@@ -92,6 +94,8 @@ withdraw_queue = RabbitAdapter(
     connection=rabbit_connection,
     queue=WITHDRAW_RABBIT_QUEUE,
 )
+
+hooker = HookerAdapter(rabbit_url=RABBIT_URL, queue=HOOKER_QUEUE)
 
 
 def calculate_total_transactions_income(shop_id: str) -> int:
@@ -229,6 +233,13 @@ class DepositViewSet(ModelViewSet):
                 connection=rabbit_connection,
                 queue=f"{network.queue_abbreviation}-bank-transactions",
             )
+
+            shop: Shop = payment.order.shop
+            payment_serializer = PublicPaymentSerializer(payment)
+            hooker.publish_hook({
+                "url": shop.webhook_url,
+                "payment": payment_serializer.data,
+            })
 
             send_queue.publish(transaction)
             bank_queue.publish(transaction)

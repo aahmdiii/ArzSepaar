@@ -45,6 +45,7 @@ services:
       - DATABASES_BACKEND=postgres
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
       - WITHDRAW_RABBIT_QUEUE=withdrawals
+      - HOOKER_QUEUE=hooks
     depends_on:
       - postgres
       - rabbit
