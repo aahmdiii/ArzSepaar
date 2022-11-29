@@ -5,15 +5,15 @@ services:
     image: redis:7.0-alpine3.16
     restart: always
     ports:
-      - "6379:6379"
+      - "127.0.0.1:6379:6379"
     volumes:
       - /tmp/redis:/data
   rabbit:
     image: rabbitmq:3.10-management-alpine
     restart: always
     ports:
-      - "5672:5672"
-      - "15672:15672"
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
     volumes:
       - /tmp/rabbitmq:/var/lib/rabbitmq/
   postgres:
@@ -24,14 +24,14 @@ services:
       - POSTGRES_PASSWORD=${DATABASES_PASSWORD?}
       - POSTGRES_DB=gateway
     ports:
-      - '5432:5432'
+      - '127.0.0.1:5432:5432'
     volumes:
       - /tmp/postgres:/var/lib/postgresql/data
   gateway:
     image: ghcr.io/solarina/gateway
     restart: always
     ports:
-      - "8000:80"
+      - "127.0.0.1:8000:80"
     environment:
       - DEBUG=${DEBUG:-false}
       - SECRET_KEY=${SECRET_KEY?}
@@ -52,7 +52,7 @@ services:
     image: ghcr.io/solarina/bitcoin-api
     restart: always
     ports:
-      - "3001:80"
+      - "127.0.0.1:3001:80"
     environment:
       - NOW_NODES_API_KEY=${NOW_NODES_API_KEY?}
       - NETWORK=testnet
@@ -61,7 +61,7 @@ services:
     image: ghcr.io/solarina/bitcoin-api
     restart: always
     ports:
-      - "3005:80"
+      - "127.0.0.1:3005:80"
     environment:
       - NOW_NODES_API_KEY=${NOW_NODES_API_KEY?}
       - NETWORK=dogecoin
@@ -74,7 +74,7 @@ services:
     image: ghcr.io/solarina/bitcoin-api
     restart: always
     ports:
-      - "3004:80"
+      - "127.0.0.1:3004:80"
     environment:
       - NOW_NODES_API_KEY=${NOW_NODES_API_KEY?}
       - NETWORK=litecoin
@@ -87,7 +87,7 @@ services:
     image: ghcr.io/solarina/bitcoin-api
     restart: always
     ports:
-      - "3006:80"
+      - "127.0.0.1:3006:80"
     environment:
       - NOW_NODES_API_KEY=${NOW_NODES_API_KEY?}
       - NETWORK=dash
@@ -100,7 +100,7 @@ services:
     image: ghcr.io/solarina/bitcoin-cash-api
     restart: always
     ports:
-      - "3007:80"
+      - "127.0.0.1:3007:80"
     environment:
       - NOW_NODES_API_KEY=${NOW_NODES_API_KEY?}
       - NETWORK=main
@@ -109,7 +109,7 @@ services:
     image: ghcr.io/solarina/ethereum-api
     restart: always
     ports:
-      - "3008:80"
+      - "127.0.0.1:3008:80"
     environment:
       - RPC_URL=https://mainnet.infura.io/v3/70f4d57da66f412aa69b6ef2cd9f0eb8
       - CHAIN_ID=1
@@ -117,7 +117,7 @@ services:
     image: ghcr.io/solarina/zcash-api
     restart: always
     ports:
-      - "3009:80"
+      - "127.0.0.1:3009:80"
     environment:
       - NOW_NODES_API_KEY=${NOW_NODES_API_KEY?}
       - NETWORK=zcash
@@ -125,7 +125,7 @@ services:
     image: ghcr.io/solarina/tron-api
     restart: always
     ports:
-      - "3002:80"
+      - "127.0.0.1:3002:80"
     environment:
       - TRON_API_KEY=${TRON_API_KEY?}
       - NETWORK=mainnet
@@ -133,7 +133,7 @@ services:
     image: ghcr.io/solarina/bsc-api
     restart: always
     ports:
-      - "3003:80"
+      - "127.0.0.1:3003:80"
     environment:
       - RPC_URL=${BSC_RPC_URL?}
   bitcoin-extractor:
@@ -425,7 +425,7 @@ services:
     image: ghcr.io/solarina/binance-api
     restart: always
     ports:
-      - "3000:80"
+      - "127.0.0.1:3000:80"
     environment:
       - API_KEY=${BINANCE_API_KEY?}
       - SECRET_KEY=${BINANCE_SECRET_KEY?}
