@@ -96,12 +96,7 @@ withdraw_queue = RabbitAdapter(
 
 def calculate_total_transactions_income(shop_id: str) -> int:
     # check shop validation
-    try:
-        Shop.objects.get(id=shop_id)
-    except ObjectDoesNotExist:
-        raise ValidationError(
-            message=f"{shop_id} invalid shop id."
-        )
+    get_object_or_404(Shop, id=shop_id)
 
     # orders
     countable_orders = Order.objects.filter(
@@ -124,8 +119,7 @@ def calculate_total_transactions_income(shop_id: str) -> int:
     countable_withdrawals = Withdrawal.objects.filter(
         ~Q(status=Order.Status.EXPIRED) and Q(shop=shop_id)
     )
-    withdrawals_total_worth = countable_withdrawals.aggregate(
-        Sum("fiat_amount"))["fiat_amount__sum"]
+    withdrawals_total_worth = countable_withdrawals.aggregate(Sum("fiat_amount"))["fiat_amount__sum"]
 
     withdrawals_total_worth_int: int
     if withdrawals_total_worth is None:
@@ -406,17 +400,17 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
 
         countable_orders = (
             orders
-            .prefetch_related("network")
+            .prefetch_related("payments")
             .filter(status=Order.Status.FILLED)
         )
         orders_total_worth = countable_orders.aggregate(Sum("fiat_amount"))[
             "fiat_amount__sum"
         ]
 
-        orders_grouped_by = countable_orders.values("network").annotate(
+        orders_grouped_by = countable_orders.values("payments__network").annotate(
             network_total=Sum("fiat_amount") / (10 ** PRICE_DECIMALS),
-            network_name=F("network__name"),
-            coin_code=F("coin__code"),
+            network_name=F("payments__network__name"),
+            coin_code=F("payments__coin__code"),
         )
 
         orders_grouped_by_extended = orders_grouped_by.annotate(

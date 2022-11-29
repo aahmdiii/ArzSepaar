@@ -1,6 +1,11 @@
-import random
 import string
 from copy import deepcopy
+from random import (
+    shuffle,
+    randint,
+    uniform,
+    sample,
+)
 
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ObjectDoesNotExist
@@ -9,6 +14,7 @@ from django.core.management.base import BaseCommand
 from sun.applications.gateway.gateway.crypto.models import (
     Shop,
     Order,
+    Payment,
     Coin,
     Deposit,
 )
@@ -25,7 +31,7 @@ class Command(BaseCommand):
         self.ORDERS_IN_MONTH = 30
         self.UNSUCCESSFUL_RATE = 25
         self.UNSUCCESSFUL_HAS_TRANSACTION_RATE = 50
-        self.PRICES = ["100", "10", "500", "300"]
+        self.PRICES = [100, 10, 500, 300]
         self.months = [
             "2022-01-{}T{}:00:00.000Z",
             "2022-02-{}T{}:00:00.000Z",
@@ -41,13 +47,7 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         # Optional argument
         parser.add_argument('-s', '--shop', type=str, help='Shop name', )
-        parser.add_argument(
-            '-n',
-            '--number',
-            type=int,
-            help='Number of orders to be generated',
-            default=10
-        )
+        parser.add_argument('-n', '--number', type=int, help='Number of orders to be generated', default=10)
 
     def handle(self, *args, **kwargs):
         shop_name = kwargs['shop']
@@ -60,105 +60,85 @@ class Command(BaseCommand):
         else:
             shop = Shop.objects.order_by('?').first()
 
-        order_idx = 0
-
-        template = {
+        order_template = {
             "shop": shop,
             "method": 1,
-            "verifier": User.objects.filter(username="admin@zion.ae").first(),
-            "verified_at": None,
-            "rejected_at": None
+        }
+
+        payment_template = {
+            "deposited_at": None,
+            "filled_at": None,
+            "expired_at": None,
         }
 
         for _ in range(count):
-            random.shuffle(self.months)
+
+            shuffle(self.months)
             month = self.months[0]
-            order_idx += 1
-
-            data = deepcopy(template)
-            data["private_key"] = self._get_sample_string(16)
-            data["address"] = self._get_sample_string(16)
-
-            day = random.randint(1, 28)
+            day = randint(1, 28)
             str_day = f"0{day}" if day < 10 else f"{day}"
-            hour = random.randint(1, 20)
+            hour = randint(1, 20)
             str_hour = f"0{hour}" if hour < 10 else f"{hour}"
 
-            data["created_at"] = month.format(str_day, str_hour)
-            data["modified_at"] = month.format(str_day, str_hour)
-            data["expired_at"] = month.format(str_day, str_hour)
+            # create order
+            order = deepcopy(order_template)
+            order["created_at"] = month.format(str_day, str_hour)
+            order["modified_at"] = month.format(str_day, str_hour)
+            price = self.PRICES[randint(0, len(self.PRICES) - 1)]
+            price *= 10 ** PRICE_DECIMALS
+            order["fiat_amount"] = price
+            order_obj = Order(**order)
+            order_obj.save()
 
+            # create payment
+            payment = deepcopy(payment_template)
+            payment["created_at"] = month.format(str_day, str_hour)
+            payment["modified_at"] = month.format(str_day, str_hour)
+            payment["order"] = order_obj
             coin = Coin.objects.order_by('?').first()
-            data["coin"] = coin
+            payment["coin"] = coin
+            payment["network"] = coin.networks.order_by('?').first()
+            payment["expected_amount"] = (price * 10 ** coin.decimals) // coin.price
+            payment["private_key"] = self._get_sample_string(16)
+            payment["address"] = self._get_sample_string(16)
+            payment_obj = Payment(**payment)
+            payment_obj.save()
 
-            # pick a random network
-            network = coin.networks.order_by('?').first()
-            data["network"] = network
+            # decide whether payment is successful or not
+            is_successful = uniform(0, 100) < self.UNSUCCESSFUL_RATE
+            if is_successful:
+                received_amount = int(payment_obj.expected_amount - 0.1 * payment_obj.expected_amount)
+                received_amount = max(0, received_amount)
+            else:
+                received_amount = int(payment_obj.expected_amount + 0.1 * payment_obj.expected_amount)
 
-            price = self.PRICES[random.randint(0, len(self.PRICES) - 1)]
-            price = float(price) * 10 ** PRICE_DECIMALS
-            data["fiat_amount"] = price
-            data["expected_amount"] = (
-                    (price * 10 ** coin.decimals) // coin.price
-            )
+            # create deposit
 
-            received_amount: float
+            # deposit should be created one hour later
             hour += 1
             str_hour = f"0{hour}" if hour < 10 else f"{hour}"
-            transaction = None
-            if random.uniform(0, 100) < self.UNSUCCESSFUL_RATE:
-                expected_amount = int(
-                    data["expected_amount"] - 0.1 * data["expected_amount"]
-                )
-                received_amount = max(0, expected_amount)
-                data["received_amount"] = received_amount
-                examined_date = month.format(str_day, str_hour)
-                data["rejected_at"] = examined_date
 
-                if (
-                        random.uniform(0, 100) <
-                        self.UNSUCCESSFUL_HAS_TRANSACTION_RATE
-                ):
-                    transaction = Deposit(
-                        type=Deposit.Type.DEPOSIT,
-                        sender=self._get_sample_string(16),
-                        receiver=data["address"],
-                        amount=int(received_amount - 0.1 * received_amount),
-                        transaction_hash=self._get_sample_string(32),
-                        block_date=examined_date,
-                        coin=coin,
-                        fiat_amount=int(
-                            (expected_amount * coin.price) //
-                            (10 ** coin.decimals)
-                        )
-                    )
+            deposit = {
+                "payment": payment_obj,
+                "transaction_hash": self._get_sample_string(32),
+                "sender": self._get_sample_string(16),
+                "receiver": payment_obj.address,
+                "amount": received_amount,
+                "block_date": payment_obj.created_at,
+                "coin": coin,
+                "fiat_amount": (received_amount * coin.price) // (10 ** coin.decimals),
+            }
+            deposit_obj = Deposit(**deposit)
+            deposit_obj.save()
+            payment_obj.received_amount = received_amount
 
+            if is_successful:
+                payment_obj.deposited_at = month.format(str_day, str_hour)
+                payment_obj.filled_at = month.format(str_day, str_hour)
             else:
-                received_amount = data["expected_amount"]
-                verified_date = month.format(str_day, str_hour)
-                data["verified_at"] = verified_date
-                data["received_amount"] = received_amount
-                transaction = Deposit(
-                    type=Deposit.Type.DEPOSIT,
-                    sender=self._get_sample_string(16),
-                    receiver=data["address"],
-                    amount=int(received_amount + 0.1 * received_amount),
-                    transaction_hash=self._get_sample_string(32),
-                    block_date=month.format(str_day, str_hour),
-                    coin=coin,
-                    fiat_amount=int(
-                        (data["expected_amount"] * coin.price) //
-                        (10 ** coin.decimals)
-                    )
-                )
+                payment_obj.expired_at = month.format(str_day, str_hour)
 
-            order = Order(
-                **data
-            )
-            order.save()
-
-            if transaction:
-                transaction.save()
+            payment_obj.save()
 
         self.stdout.write(
             f"Added {count} orders for shop: [{shop.name}] with id [{shop.id}]"
@@ -176,7 +156,7 @@ class Command(BaseCommand):
             )
 
         result = ''.join(
-            random.sample(
+            sample(
                 chars,
                 # without this line it won't create with replacement
                 counts=[len(chars) for _ in range(len(chars))],
