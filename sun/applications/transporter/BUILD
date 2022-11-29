@@ -1,11 +1,12 @@
-python_requirements(
-    name="reqs",
-)
-
 python_sources(
     name="lib",
     dependencies=[
-        ":reqs",
+        "3rdparty:reqs#environs",
+        "sun/entities",
+        "sun/infrastructures/microservices/blockchain",
+        "sun/infrastructures/microservices/gateway",
+        "sun/infrastructures/queue/rabbit",
+        "sun/interfaces/log",
     ],
 )
 
