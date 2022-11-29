@@ -1,5 +1,8 @@
 from rest_framework.authtoken.models import Token
 from rest_framework.fields import (
+    RegexField,
+    EmailField,
+    IntegerField,
     CharField,
     SerializerMethodField,
 )
@@ -37,10 +40,10 @@ class UserSerializer(ModelSerializer):
 
 
 class SelfUserSerializer(Serializer):
-    first_name: CharField = CharField()
-    last_name: CharField = CharField()
-    email: CharField = CharField()
-    phone: CharField = CharField()
+    first_name: RegexField = RegexField("^[a-zA-Z ]{2,32}$")
+    last_name: RegexField = RegexField("^[a-zA-Z ]{2,32}$")
+    email: EmailField = EmailField(min_length=4, max_length=100)
+    phone: IntegerField = IntegerField()
     token: SerializerMethodField = SerializerMethodField()
 
     @staticmethod
@@ -52,8 +55,8 @@ class SelfUserSerializer(Serializer):
 
 
 class SelfUpdateUserWithPasswordSerializer(Serializer):
-    first_name: CharField = CharField(required=False)
-    last_name: CharField = CharField(required=False)
-    email: CharField = CharField(required=False)
-    phone: CharField = CharField(required=False)
-    password = CharField()
+    first_name: RegexField = RegexField("^[a-zA-Z ]{2,32}$")
+    last_name: RegexField = RegexField("^[a-zA-Z ]{2,32}$")
+    email: EmailField = EmailField(min_length=4, max_length=100, required=False)
+    phone: IntegerField = IntegerField(required=False)
+    password: CharField = CharField(max_length=128)

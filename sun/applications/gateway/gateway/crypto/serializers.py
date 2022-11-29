@@ -8,6 +8,7 @@ from rest_framework.fields import (
     SerializerMethodField,
     UUIDField,
     URLField,
+    RegexField,
 )
 from rest_framework.relations import PrimaryKeyRelatedField
 from rest_framework.serializers import (
@@ -294,15 +295,15 @@ class SelfShopSerializer(ShopSerializer):
 
 
 class SelfShopCreateWithPasswordSerializer(Serializer):
-    name: CharField = CharField(required=True)
-    password = CharField(required=True)
+    name: RegexField = RegexField("^[a-zA-Z1-9 ]{2,32}$", required=True)
+    password: CharField = CharField(max_length=128, required=True)
 
 
 class SelfShopUpdateWithPasswordSerializer(Serializer):
-    name: CharField = CharField(required=True)
-    active: BooleanField = BooleanField()
-    password: CharField = CharField(required=True)
-    webhook_url: URLField = URLField(required=True)
+    name: RegexField = RegexField("^[a-zA-Z1-9 ]{2,32}$", required=False)
+    active: BooleanField = BooleanField(required=False)
+    password: CharField = CharField(max_length=128, required=True)
+    webhook_url: URLField = URLField(max_length=500, required=False)
 
 
 class SelfShopBalanceSerializer(Serializer):
@@ -358,6 +359,7 @@ class SelfWithdrawalSerializer(ModelSerializer):
     status: IntegerField = IntegerField(read_only=True)
     transaction_hash: CharField = CharField(read_only=True)
     delivered_at: DateTimeField = DateTimeField(read_only=True)
+    address: RegexField = RegexField("^[a-zA-Z1-9]{20,100}$")
 
     class Meta:
         model = Withdrawal

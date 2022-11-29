@@ -448,7 +448,14 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         url_path="create-with-password",
     )
     def create_with_password(self, request: Request) -> Response:
-        data = dict(request.data)
+        validator_serializer = SelfShopCreateWithPasswordSerializer(data=request.data)
+        validator_serializer.is_valid(raise_exception=True)
+
+        request_data = request.data  # We need to do this to avoid type error!
+        if isinstance(request_data, QueryDict):
+            data = request_data.dict()
+        else:
+            data = dict(request_data)
         password = data.pop("password")
         is_valid = self.request.user.check_password(password)
         if not is_valid:
@@ -477,6 +484,9 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         pk=None,
     ) -> Response:
         instance: Shop = get_object_or_404(Shop, pk=pk)
+
+        validator_serializer = SelfShopUpdateWithPasswordSerializer(data=request.data)
+        validator_serializer.is_valid(raise_exception=True)
 
         request_data = request.data  # We need to do this to avoid type error!
         if isinstance(request_data, QueryDict):

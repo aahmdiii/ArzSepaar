@@ -3,6 +3,7 @@ from django.db.models import (
     QuerySet,
 )
 from django.http import JsonResponse
+from django.http import QueryDict
 from rest_framework import status
 from rest_framework.authtoken.models import Token
 from rest_framework.decorators import action
@@ -60,7 +61,15 @@ class SelfUserViewSet(ReadOnlyModelViewSet):
         url_path="update-with-password",
     )
     def update_with_password(self, request: Request) -> Response:
-        data = dict(request.data)
+        validator_serializer = SelfUpdateUserWithPasswordSerializer(data=request.data)
+        validator_serializer.is_valid(raise_exception=True)
+
+        request_data = request.data  # We need to do this to avoid type error!
+        if isinstance(request_data, QueryDict):
+            data = request_data.dict()
+        else:
+            data = dict(request_data)
+
         password = data.pop("password")
         is_valid = self.request.user.check_password(password)
         if not is_valid:
@@ -68,10 +77,10 @@ class SelfUserViewSet(ReadOnlyModelViewSet):
 
         # if no field is sent to be updated
         if (
-                not data["first_name"] and
-                not data["last_name"] and
-                not data["email"] and
-                not data["phone"]
+            not data["first_name"] and
+            not data["last_name"] and
+            not data["email"] and
+            not data["phone"]
         ):
             return Response(None, status=status.HTTP_400_BAD_REQUEST, )
 

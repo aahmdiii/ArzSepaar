@@ -1,5 +1,7 @@
 from uuid import uuid4
+
 from django.contrib.auth.models import AbstractUser
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db.models import (
     Model,
     CharField,
@@ -7,6 +9,7 @@ from django.db.models import (
     RESTRICT,
     DateTimeField,
     ForeignKey,
+    IntegerField,
 )
 
 
@@ -17,9 +20,12 @@ class User(AbstractUser):
         editable=False,
         db_index=True,
     )
-    phone: CharField = CharField(
-        max_length=15,
-        null=True
+    phone: IntegerField = IntegerField(
+        null=True,
+        validators=[
+            MaxValueValidator(1e16),
+            MinValueValidator(1)
+        ]
     )
 
 
