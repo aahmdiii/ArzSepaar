@@ -432,3 +432,9 @@ services:
       - TEST_API_KEY=${BINANCE_TEST_API_KEY}
       - TEST_SECRET_KEY=${BINANCE_TEST_SECRET_KEY}
       - AVAILABLE_COINS="BTCUSDT"
+  hooker:
+    image: ghcr.io/solarina/hooker
+    restart: always
+    environment:
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - QUEUE=hooks
