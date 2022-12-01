@@ -132,9 +132,11 @@ if DISABLE_CSRF and DEBUG:
 else:
     REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
         'rest_framework.authentication.SessionAuthentication',
-        'rest_framework.authentication.TokenAuthentication',
     ]
 
+REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
+    'rest_framework.authentication.TokenAuthentication',
+]
 # Authentication
 AUTH_USER_MODEL = "account.User"
 LOGIN_URL = "/login/"
