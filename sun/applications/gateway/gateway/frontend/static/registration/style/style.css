@@ -93,6 +93,7 @@ body {
     align-items: center;
     transform: translate(-35px, 0);
     height: 47px;
+    z-index: 5;
 }
 
 .eyes-icon > svg {
@@ -160,7 +161,8 @@ body {
     top: 0;
     height: 60px;
     width: 100%;
-    background-color: #f8fafc;
+    background-color: #fafcf8;
+    z-index: 10;
 }
 
 .container {
@@ -302,6 +304,10 @@ ul.errorlist {
     height: 26px;
 }
 
+.social-icon {
+    fill: #65b567;
+}
+
 .icon-size-f {
     width: 8.7px;
     height: 14.6px;
@@ -390,3 +396,40 @@ ul.errorlist {
         display: none;
     }
 }
+
+@media screen and (max-height: 600px) {
+    .main-content-container {
+        padding: 85px 0 65px 0;
+    }
+}
+
+@media screen and (max-height: 560px) {
+    .main-content-container {
+        padding: 155px 0 85px 0;
+    }
+}
+
+@media screen and (max-height: 480px) {
+    .main-content-container {
+        padding: 225px 0 105px 0;
+    }
+}
+
+@media screen and (max-height: 510px) {
+    .main-content-container {
+        padding: 275px 0 125px 0;
+    }
+}
+
+@media screen and (max-height: 450px) {
+    .main-content-container {
+        padding: 405px 0 165px 0;
+    }
+}
+
+@media screen and (max-height: 360px) {
+    .main-content-container {
+        padding: 500px 0 200px 0;
+    }
+}
+
