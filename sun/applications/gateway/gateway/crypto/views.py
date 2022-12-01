@@ -21,7 +21,6 @@ from django.utils import timezone
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import status
 from rest_framework.decorators import action
-from rest_framework.exceptions import APIException
 from rest_framework.filters import OrderingFilter
 from rest_framework.mixins import (
     RetrieveModelMixin,
@@ -41,7 +40,12 @@ from rest_framework.viewsets import (
     GenericViewSet,
 )
 
-from sun.applications.gateway.gateway.crypto.exceptions import ServiceUnavailable
+from sun.applications.gateway.gateway.crypto.exceptions import (
+    ServiceUnavailable,
+    InvalidCoin,
+    InvalidNetwork,
+    EmptyWebhook,
+)
 from sun.applications.gateway.gateway.crypto.models import (
     Coin,
     Network,
@@ -190,10 +194,7 @@ class DepositViewSet(ModelViewSet):
         # validate payment of the deposit
         payment = get_object_or_404(Payment, address=serializer.validated_data["receiver"])
         if payment.coin != serializer.validated_data["coin"]:
-            raise APIException(
-                detail="Invalid coin",
-                code=str(status.HTTP_400_BAD_REQUEST),
-            )
+            raise InvalidCoin()
 
         # cast values and calculate the fiat amount
         amount: int = serializer.validated_data["amount"]
@@ -336,8 +337,7 @@ class PublicOrderViewSet(RetrieveModelMixin, GenericViewSet):
         try:
             coin.networks.get(id=network.id)
         except ObjectDoesNotExist:
-            # TODO: use ValidationError
-            raise APIException(
+            raise InvalidNetwork(
                 detail=f"{network.name} network is not valid for selected coin",
             )
 
@@ -598,10 +598,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
 
         shop = get_object_or_404(Shop, pk=pk)
         if not shop.webhook_url:
-            raise APIException(
-                detail="empty webhook url",
-                code=str(status.HTTP_400_BAD_REQUEST),
-            )
+            raise EmptyWebhook()
 
         fiat_amount = validated_data["amount"] * 10 ** PRICE_DECIMALS
 
