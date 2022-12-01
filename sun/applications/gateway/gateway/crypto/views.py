@@ -390,9 +390,9 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
     serializer_class = SelfShopSerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     ordering_fields = ["created_at"]
-    filterset_fields = [
-        "name"
-    ]
+    filterset_fields = {
+        "created_at": ["gt", "lt"],
+    }
 
     def get_queryset(self) -> QuerySet:
         user = self.request.user
@@ -414,6 +414,12 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
             .prefetch_related("payments")
             .filter(status=Order.Status.FILLED)
         )
+
+        if "created_at__gt" in request.query_params:
+            countable_orders = countable_orders.filter(created_at__gt=request.query_params["created_at__gt"])
+        if "created_at__lt" in request.query_params:
+            countable_orders = countable_orders.filter(created_at__lt=request.query_params["created_at__lt"])
+
         orders_total_worth = countable_orders.aggregate(Sum("fiat_amount"))[
             "fiat_amount__sum"
         ]
@@ -429,6 +435,8 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
                 "network_total", output_field=FloatField()
             )
         )
+
+        orders_grouped_by_extended = orders_grouped_by_extended.order_by("-network_total")
 
         results: list = []
         if orders_total_worth:
