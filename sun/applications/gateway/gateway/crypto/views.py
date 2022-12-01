@@ -76,7 +76,7 @@ from sun.applications.gateway.gateway.crypto.serializers import (
     SelfShopUpdateWithPasswordSerializer,
     SelfShopBalanceSerializer,
     SelfWithdrawalSerializer,
-    SelfPaymentSerializer,
+    SelfPaymentSerializer, PublicFeeSerializer,
 )
 from sun.applications.gateway.gateway.crypto.settings import (
     PRICE_DECIMALS,
@@ -320,7 +320,7 @@ class PublicOrderViewSet(RetrieveModelMixin, GenericViewSet):
         if not FAKE_WALLET:
             try:
                 # TODO: Replace this with a suitable adapter
-                resp = requests.get(network.api_endpoint)
+                resp = requests.get(f'{network.api_endpoint}wallet/')
                 wallet = resp.json()
             except requests.exceptions.ConnectionError:
                 raise ServiceUnavailable(
@@ -362,6 +362,11 @@ class PublicOrderViewSet(RetrieveModelMixin, GenericViewSet):
 class PublicPaymentViewSet(ReadOnlyModelViewSet):
     queryset = Payment.objects.all()
     serializer_class = PublicPaymentSerializer
+
+
+class PublicFeeViewSet(ReadOnlyModelViewSet):
+    queryset = Coin.objects.all().prefetch_related('networks')
+    serializer_class = PublicFeeSerializer
 
 
 # endregion
@@ -487,9 +492,9 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         url_path="update-with-password",
     )
     def update_with_password(
-        self,
-        request: Request,
-        pk=None,
+            self,
+            request: Request,
+            pk=None,
     ) -> Response:
         instance: Shop = get_object_or_404(Shop, pk=pk)
 
@@ -686,8 +691,8 @@ class SelfWithdrawalViewSet(
         input_fiat_amount = serializer.validated_data["fiat_amount"]
         serializer.validated_data["fiat_amount"] *= 10 ** PRICE_DECIMALS
         expected_amount = (
-            serializer.validated_data["fiat_amount"] /
-            coin.price * 10 ** coin.decimals
+                serializer.validated_data["fiat_amount"] /
+                coin.price * 10 ** coin.decimals
         )
         serializer.validated_data["expected_amount"] = expected_amount
 

@@ -182,6 +182,6 @@ class TronAdapter(BlockchainAdapterInterface):
         }
 
     def get_fee(self, token: str = None) -> int:
-        if token:
-            return 4000000
-        return 100000
+        if not token or token == "TRX":
+            return 100000
+        return 4000000

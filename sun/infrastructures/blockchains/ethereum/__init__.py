@@ -185,7 +185,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
 
     def get_fee(self, token: str = None) -> int:
         gas_price = self.w3.eth.gas_price
-        if not token or token == "BNB":
+        if not token or token == "ETH":
             return 21000 * gas_price
         return 154000 * gas_price
 

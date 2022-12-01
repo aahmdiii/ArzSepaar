@@ -108,14 +108,14 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
 
     bitcoin = network.objects.create(
         name="Bitcoin",
-        api_endpoint="http://bitcoin-api/wallet/",
+        api_endpoint="http://bitcoin-api/",
         queue_abbreviation="bitcoin",
     )
     bitcoin.coins.add(btc)
 
     ethereum = network.objects.create(
         name="Ethereum",
-        api_endpoint="http://ethereum-api/wallet/",
+        api_endpoint="http://ethereum-api/",
         queue_abbreviation="ethereum",
     )
     ethereum.coins.add(eth)
@@ -124,7 +124,7 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
 
     binance = network.objects.create(
         name="Binance",
-        api_endpoint="http://bsc-api/wallet/",
+        api_endpoint="http://bsc-api/",
         queue_abbreviation="bsc",
     )
     binance.coins.add(bnb)
@@ -132,28 +132,28 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
 
     ripple = network.objects.create(
         name="Ripple",
-        api_endpoint="http://xrp-api/wallet/",
-        queue_abbreviation="bsc",
+        api_endpoint="http://xrp-api/",
+        queue_abbreviation="xrp",
     )
     ripple.coins.add(xrp)
 
     dogecoin = network.objects.create(
         name="Dogecoin",
-        api_endpoint="http://doge-api/wallet/",
+        api_endpoint="http://doge-api/",
         queue_abbreviation="doge",
     )
     dogecoin.coins.add(doge)
 
     litecoin = network.objects.create(
         name="Litecoin",
-        api_endpoint="http://doge-api/wallet/",
+        api_endpoint="http://doge-api/",
         queue_abbreviation="ltc",
     )
     litecoin.coins.add(ltc)
 
     tron = network.objects.create(
         name="Tron",
-        api_endpoint="http://tron-api/wallet/",
+        api_endpoint="http://tron-api/",
         queue_abbreviation="tron",
     )
     tron.coins.add(usdt)
@@ -161,28 +161,28 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
 
     monero = network.objects.create(
         name="Monero",
-        api_endpoint="http://monero-api/wallet/",
+        api_endpoint="http://monero-api/",
         queue_abbreviation="monero",
     )
     monero.coins.add(xmr)
 
     bitcoin_cash = network.objects.create(
         name="Bitcoin Cash",
-        api_endpoint="http://bch-api/wallet/",
+        api_endpoint="http://bch-api/",
         queue_abbreviation="bch",
     )
     bitcoin_cash.coins.add(bch)
 
     zcash = network.objects.create(
         name="Zcash",
-        api_endpoint="http://zcash-api/wallet/",
+        api_endpoint="http://zcash-api/",
         queue_abbreviation="zec",
     )
     zcash.coins.add(zec)
 
     _dash = network.objects.create(
         name="Dash",
-        api_endpoint="http://dash-api/wallet/",
+        api_endpoint="http://dash-api/",
         queue_abbreviation="dash",
     )
     _dash.coins.add(dash)

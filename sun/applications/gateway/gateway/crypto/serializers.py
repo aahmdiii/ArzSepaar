@@ -1,3 +1,4 @@
+import requests
 from rest_framework.fields import (
     CharField,
     FloatField,
@@ -273,6 +274,45 @@ class PublicPaymentSerializer(BaseSerializer):
     @staticmethod
     def get_expected_amount(obj):
         return f"{obj.expected_amount / (10 ** obj.coin.decimals):f}"
+
+
+class PublicNetworkFeeSerializer(ModelSerializer):
+    fee: SerializerMethodField = SerializerMethodField()
+
+    def get_fee(self, obj):
+        try:
+            parent = self.context.get("parent")
+            url = f'{obj.api_endpoint}fee/?token={parent.code}'
+            resp = requests.get(url)
+            fee = 0
+            fee = resp.json()['fee']
+            return fee
+        except:
+            return -1
+
+    class Meta:
+        model = Network
+        fields = [
+            "id",
+            "name",
+            "fee"
+        ]
+
+
+class PublicFeeSerializer(BaseSerializer):
+    networks = SerializerMethodField()
+
+    @staticmethod
+    def get_networks(obj):
+        return PublicNetworkFeeSerializer(obj.networks, many=True, context={"parent": obj}).data
+
+    class Meta:
+        model = Coin
+        fields = [
+            "id",
+            "name",
+            "networks",
+        ]
 
 
 class PublicTransactionSerializer(Serializer):

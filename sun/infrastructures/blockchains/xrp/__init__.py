@@ -87,5 +87,5 @@ class XRPAdapter(BlockchainAdapterInterface):
 
     async def get_fee(self, token: str = None) -> int:
         fee = await get_fee(self.asyncRPC)
-        return fee
+        return int(fee)
 

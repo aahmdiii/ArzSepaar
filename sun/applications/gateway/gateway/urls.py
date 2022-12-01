@@ -34,7 +34,7 @@ from sun.applications.gateway.gateway.crypto.views import (
     SelfWithdrawalViewSet,
     PublicPaymentViewSet,
     PaymentViewSet,
-    SelfDepositViewSet,
+    SelfDepositViewSet, PublicFeeViewSet,
 )
 
 _api_router: BaseRouter
@@ -59,6 +59,7 @@ _api_router.register(r"sessions", SessionViewSet, basename="_sessions")
 _api_router.register(r"withdrawals", WithdrawalViewSet, basename="_withdrawals")
 
 api_router.register(r"coins", PublicCoinViewSet)
+api_router.register(r"fees", PublicFeeViewSet)
 api_router.register(r"orders", PublicOrderViewSet)
 api_router.register(r"payments", PublicPaymentViewSet)
 
