@@ -217,13 +217,10 @@ class PublicCoinSerializer(BaseSerializer):
         ]
 
 
-class PublicOrderSerializer(BaseSerializer):
+class PublicOrderSerializer(Serializer):
     shop_name: CharField = CharField(source="shop.name")
     shop_active: BooleanField = BooleanField(source="shop.active")
     fiat_amount: SerializerMethodField = SerializerMethodField()
-    status: CharField = CharField(source='get_status_display', read_only=True)
-    reference: CharField = CharField(read_only=True)
-    date: DateTimeField = DateTimeField(source="created_at")
 
     class Meta:
         model = Order
@@ -232,9 +229,7 @@ class PublicOrderSerializer(BaseSerializer):
             "shop_name",
             "shop_active",
             "fiat_amount",
-            "status",
-            "reference",
-            "date",
+            "created_at",
         ]
 
     @staticmethod
