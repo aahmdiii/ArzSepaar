@@ -76,7 +76,9 @@ from sun.applications.gateway.gateway.crypto.serializers import (
     SelfShopUpdateWithPasswordSerializer,
     SelfShopBalanceSerializer,
     SelfWithdrawalSerializer,
-    SelfPaymentSerializer, PublicFeeSerializer,
+    SelfPaymentSerializer,
+    PublicFeeSerializer,
+    SelfOrderSerializer,
 )
 from sun.applications.gateway.gateway.crypto.settings import (
     PRICE_DECIMALS,
@@ -371,6 +373,14 @@ class PublicFeeViewSet(ReadOnlyModelViewSet):
 
 # endregion
 
+class SelfOrderViewSet(ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated]
+    queryset = Order.objects.all()
+    serializer_class = SelfOrderSerializer
+
+    def get_queryset(self) -> QuerySet:
+        return self.queryset.filter(shop__owner=self.request.user.pk)
+
 
 # region Selves
 class SelfPaymentViewSet(ReadOnlyModelViewSet):
@@ -492,9 +502,9 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         url_path="update-with-password",
     )
     def update_with_password(
-        self,
-        request: Request,
-        pk=None,
+            self,
+            request: Request,
+            pk=None,
     ) -> Response:
         instance: Shop = get_object_or_404(Shop, pk=pk)
 
@@ -691,8 +701,8 @@ class SelfWithdrawalViewSet(
         input_fiat_amount = serializer.validated_data["fiat_amount"]
         serializer.validated_data["fiat_amount"] *= 10 ** PRICE_DECIMALS
         expected_amount = (
-            serializer.validated_data["fiat_amount"] /
-            coin.price * 10 ** coin.decimals
+                serializer.validated_data["fiat_amount"] /
+                coin.price * 10 ** coin.decimals
         )
         serializer.validated_data["expected_amount"] = expected_amount
 
