@@ -237,11 +237,14 @@ class DepositViewSet(ModelViewSet):
                 queue=f"{network.queue_abbreviation}-bank-transactions",
             )
 
-            shop: Shop = payment.order.shop
-            payment_serializer = PublicPaymentSerializer(payment)
+            order: Order = payment.order
+            shop: Shop = order.shop
             hooker.publish_hook({
                 "url": shop.webhook_url,
-                "payment": payment_serializer.data,
+                "order": {
+                    "id": order.id,
+                    "reference": order.reference,
+                },
             })
 
             send_queue.publish(transaction)

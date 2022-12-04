@@ -16,8 +16,8 @@ def hooker(hook: dict):
     rest = Rest(base_url=hook["url"])
     for _ in range(5):
         try:
-            rest.post(url="", data=hook["payment"])
-            log.info(hook["payment"][""])
+            rest.post(url="", data=hook["order"])
+            log.info(f'order {hook["order"]["id"]} has been sent')
             break
         except Exception as e:
             log.warn(e)
