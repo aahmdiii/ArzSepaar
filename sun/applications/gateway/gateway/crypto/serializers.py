@@ -46,9 +46,9 @@ class BaseSerializer(ModelSerializer):
 
 
 class BaseOrderSerializer(Serializer):
-    id: UUIDField = UUIDField()
-    reference: CharField = CharField()
-    fiat_amount: SerializerMethodField = SerializerMethodField()
+    id: UUIDField = UUIDField(read_only=True)
+    reference: CharField = CharField(read_only=True)
+    fiat_amount: SerializerMethodField = SerializerMethodField(read_only=True)
 
     @staticmethod
     def get_fiat_amount(obj):
@@ -228,8 +228,14 @@ class PublicCoinSerializer(BaseSerializer):
 
 
 class PublicOrderSerializer(BaseOrderSerializer):
-    shop_name: CharField = CharField(source="shop.name")
-    shop_active: BooleanField = BooleanField(source="shop.active")
+    shop_name: CharField = CharField(
+        source="shop.name",
+        read_only=True,
+    )
+    shop_active: BooleanField = BooleanField(
+        source="shop.active",
+        read_only=True,
+    )
 
 
 class PublicOrderGeneratePaymentSerializer(Serializer):
@@ -361,7 +367,7 @@ class SelfShopGenerateOrderSerializer(Serializer):
 
 class SelfOrderSerializer(BaseOrderSerializer):
     status: CharField = CharField(source='get_status_display', read_only=True)
-    created_at: DateTimeField = DateTimeField()
+    created_at: DateTimeField = DateTimeField(read_only=True)
 
 
 class SelfPaymentSerializer(PublicPaymentSerializer):
