@@ -395,6 +395,7 @@ class SelfPaymentViewSet(ReadOnlyModelViewSet):
     serializer_class = SelfPaymentSerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     filterset_fields = {
+        "order__shop": ["exact"],
         "coin__code": ["exact"],
         "order__reference": ["exact"],
         "order__status": ["exact"],
