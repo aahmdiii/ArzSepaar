@@ -47,6 +47,7 @@ class BaseSerializer(ModelSerializer):
 
 class BaseOrderSerializer(Serializer):
     id: UUIDField = UUIDField()
+    reference: CharField = CharField()
     fiat_amount: SerializerMethodField = SerializerMethodField()
 
     @staticmethod
@@ -360,7 +361,6 @@ class SelfShopGenerateOrderSerializer(Serializer):
 
 class SelfOrderSerializer(BaseOrderSerializer):
     status: CharField = CharField(source='get_status_display', read_only=True)
-    reference: CharField = CharField(read_only=True)
     created_at: DateTimeField = DateTimeField()
 
 
