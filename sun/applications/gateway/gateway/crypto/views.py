@@ -79,6 +79,7 @@ from sun.applications.gateway.gateway.crypto.serializers import (
     SelfPaymentSerializer,
     PublicFeeSerializer,
     SelfOrderSerializer,
+    BaseOrderSerializer,
 )
 from sun.applications.gateway.gateway.crypto.settings import (
     PRICE_DECIMALS,
@@ -634,7 +635,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
             method=Order.Method.ONLINE,
         )
 
-        serializer = PublicOrderSerializer(order)
+        serializer = BaseOrderSerializer(order)
         return Response(serializer.data)
 
 
