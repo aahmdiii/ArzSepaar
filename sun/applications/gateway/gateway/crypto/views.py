@@ -377,6 +377,9 @@ class PublicFeeViewSet(ReadOnlyModelViewSet):
 
 # endregion
 
+
+# region Selves
+
 class SelfOrderViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated]
     queryset = Order.objects.all()
@@ -386,7 +389,6 @@ class SelfOrderViewSet(ReadOnlyModelViewSet):
         return self.queryset.filter(shop__owner=self.request.user.pk)
 
 
-# region Selves
 class SelfPaymentViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated]
     queryset = Payment.objects.all()
