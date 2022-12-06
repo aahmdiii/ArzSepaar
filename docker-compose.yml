@@ -56,7 +56,7 @@ services:
       - "127.0.0.1:3001:80"
     environment:
       - NOW_NODES_API_KEY=${NOW_NODES_API_KEY?}
-      - NETWORK=testnet
+      - NETWORK=bitcoin
       - WITNESS_TYPE=segwit
   dogecoin-api:
     image: ghcr.io/solarina/bitcoin-api
