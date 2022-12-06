@@ -364,6 +364,9 @@ services:
       - BANK_QUEUE=ethereum-bank-transactions
       - NATIVE_COIN=ETH
       - HOT_WALLET=${ETHEREUM_HOT_WALLET?}
+      - BANK_PRIVATE_KEY=${ETHEREUM_BANK_PRIVATE_KEY?}
+      - BANK_ADDRESS=${ETHEREUM_BANK_ADDRESS?}
+      - MAX_FEE=${ETHEREUM_MAX_FEE?}
     depends_on:
       - rabbit
       - ethereum-api
