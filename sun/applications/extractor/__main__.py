@@ -5,7 +5,6 @@ from sun.applications.extractor.settings import (
     BLOCKCHAIN_API_URL,
     GATEWAY_URL,
     INTERVAL,
-    WALLET_TTL,
     NETWORK,
     RABBIT_URL,
     QUEUE,
@@ -32,7 +31,6 @@ def main():
     while True:
         wallets = gateway.get_active_wallets(
             network=NETWORK,
-            ttl=WALLET_TTL,
         )
         log.info(f"found {len(wallets)} active wallets")
 

@@ -9,15 +9,15 @@ class OrderNotFound(Exception):
     pass
 
 
-class OrderFilter(TypedDict, total=False):
+class PaymentFilter(TypedDict, total=False):
     limit: int
     offset: int
     coin__code: str
     network__name: str
-    created_at__gt: str
+    due_date__gt: str
     address: str
-    verified_at__isnull: str
-    rejected_at__isnull: str
+    expired_at__isnull: str
+    filled_at__isnull: str
 
 
 class GatewayAdapter:
@@ -35,14 +35,14 @@ class GatewayAdapter:
 
         return resp["results"]
 
-    def get_orders(self, filter_: OrderFilter) -> list:
-        url = f'_api/orders/'
+    def get_payments(self, filter_: PaymentFilter) -> list:
+        url = f'_api/payments/'
         resp = self.rest.get(url=url, query_params=filter_)
 
         return resp["results"]
 
-    def get_order(self, filter_: OrderFilter) -> dict:
-        orders = self.get_orders(filter_=filter_)
+    def get_order(self, filter_: PaymentFilter) -> dict:
+        orders = self.get_payments(filter_=filter_)
         if not orders:
             raise OrderNotFound(f"not order found with {str(filter_)}")
         return orders.pop()
@@ -51,25 +51,24 @@ class GatewayAdapter:
         self,
         *,
         network: str,
-        ttl: int,
     ) -> List[Wallet] | None:
-        n_seconds_ago = str(datetime.utcnow() - timedelta(seconds=ttl))
+        now = str(datetime.utcnow())
 
-        orders = self.get_orders(
+        payments = self.get_payments(
             filter_={
-                "limit": 1000,
+                "limit": 1000000,
                 "network__name": network,
-                "created_at__gt": n_seconds_ago,
-                "verified_at__isnull": 'true',
-                "rejected_at__isnull": 'true',
+                "due_date__gt": now,
+                "expired_at__isnull": 'true',
+                "filled_at__isnull": 'true',
             },
         )
 
         wallets = []
-        for order in orders:
+        for payment in payments:
             wallet = Wallet()
-            wallet.address = order["address"]
-            wallet.private_key = order["private_key"]
+            wallet.address = payment["address"]
+            wallet.private_key = payment["private_key"]
             wallets.append(wallet)
 
         return wallets

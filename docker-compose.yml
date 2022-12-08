@@ -148,7 +148,6 @@ services:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
       - QUEUE=bitcoin-transfer-transactions
       - NETWORK=Bitcoin
-      - WALLET_TTL=2400
       - INTERVAL=200
     depends_on:
       - rabbit
@@ -163,7 +162,6 @@ services:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
       - QUEUE=litecoin-transfer-transactions
       - NETWORK=Litecoin
-      - WALLET_TTL=2400
       - INTERVAL=200
     depends_on:
       - rabbit
@@ -178,7 +176,6 @@ services:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
       - QUEUE=dogecoin-transfer-transactions
       - NETWORK=Dogecoin
-      - WALLET_TTL=2400
       - INTERVAL=200
     depends_on:
       - rabbit
@@ -193,7 +190,6 @@ services:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
       - QUEUE=dash-transfer-transactions
       - NETWORK=Dash
-      - WALLET_TTL=2400
       - INTERVAL=200
     depends_on:
       - rabbit
@@ -208,7 +204,6 @@ services:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
       - QUEUE=bitcoin-cash-transfer-transactions
       - NETWORK=BitcoinCash
-      - WALLET_TTL=2400
       - INTERVAL=200
     depends_on:
       - rabbit
@@ -223,7 +218,6 @@ services:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
       - QUEUE=ethereum-transfer-transactions
       - NETWORK=Ethereum
-      - WALLET_TTL=2400
       - INTERVAL=12
     depends_on:
       - rabbit
@@ -238,7 +232,6 @@ services:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
       - QUEUE=zcash-transfer-transactions
       - NETWORK=Zcash
-      - WALLET_TTL=2400
       - INTERVAL=50
     depends_on:
       - rabbit
@@ -253,7 +246,6 @@ services:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
       - QUEUE=tron-transfer-transactions
       - NETWORK=Tron
-      - WALLET_TTL=300
       - INTERVAL=1
     depends_on:
       - rabbit
@@ -268,7 +260,6 @@ services:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
       - QUEUE=bsc-transfer-transactions
       - NETWORK=Binance
-      - WALLET_TTL=300
       - INTERVAL=1
     depends_on:
       - rabbit
