@@ -93,7 +93,7 @@ body {
     align-items: center;
     transform: translate(-35px, 0);
     height: 47px;
-    z-index: 5;
+    z-index: 2;
 }
 
 .eyes-icon > svg {
@@ -133,6 +133,7 @@ body {
     font-size: 14px;
     margin-top: 20px;
     font-family: 'montserrat', sans-serif;
+    user-select: none;
 }
 
 .sign-up {
@@ -148,12 +149,20 @@ body {
     color: #65b567;
     border-radius: 5px;
     font-family: 'montserrat', sans-serif;
+    text-decoration: none;
+    user-select: none;
 }
 
 .forget-password {
     font-size: 14px;
     margin: 0 auto 30px auto;
     color: #65b567;
+    text-decoration: none;
+}
+
+.forget-password:hover {
+    text-decoration: underline;
+    cursor: pointer;
 }
 
 .top-menu {
@@ -247,6 +256,7 @@ ul.errorlist {
     font-family: 'montserrat', sans-serif;
     background-color: #fafaf9;
     user-select: none;
+    z-index: 9;
 }
 
 .footer-items {
@@ -341,10 +351,11 @@ ul.errorlist {
     border-top: 1px solid #e7e5e4;
     align-items: flex-start;
     margin: 0;
-    padding: 10px;
+    padding: 20px;
     font-family: 'montserrat', sans-serif;
     background-color: #fafaf9;
     flex-direction: column;
+    z-index: 9;
 }
 
 @media screen and (max-width: 800px) {
@@ -391,6 +402,12 @@ ul.errorlist {
     }
 }
 
+@media screen and (max-width: 800px) {
+    .signup-wrapper {
+        margin: 150px auto;
+    }
+}
+
 @media screen and (min-width: 800px) {
     .footer-of-mobile {
         display: none;
@@ -409,15 +426,15 @@ ul.errorlist {
     }
 }
 
-@media screen and (max-height: 480px) {
-    .main-content-container {
-        padding: 225px 0 105px 0;
-    }
-}
-
 @media screen and (max-height: 510px) {
     .main-content-container {
         padding: 275px 0 125px 0;
+    }
+}
+
+@media screen and (max-height: 480px) {
+    .main-content-container {
+        padding: 225px 0 105px 0;
     }
 }
 
