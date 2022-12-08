@@ -46,6 +46,8 @@ services:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
       - WITHDRAW_RABBIT_QUEUE=withdrawals
       - HOOKER_QUEUE=hooks
+      - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
+      - SELF_RATE_LIMIT=${SELF_RATE_LIMIT?}
     depends_on:
       - postgres
       - rabbit

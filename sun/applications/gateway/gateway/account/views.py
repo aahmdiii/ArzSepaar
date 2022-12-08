@@ -35,6 +35,7 @@ class SessionViewSet(ReadOnlyModelViewSet):
 
 class SelfSessionViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated]
+    throttle_scope = 'self'
     serializer_class = SessionSerializer
 
     def get_queryset(self) -> QuerySet:
@@ -44,6 +45,7 @@ class SelfSessionViewSet(ReadOnlyModelViewSet):
 
 class SelfUserViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated]
+    throttle_scope = 'self'
     serializer_class = SelfUpdateUserWithPasswordSerializer
 
     def get_queryset(self) -> QuerySet:

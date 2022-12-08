@@ -145,6 +145,7 @@ def calculate_total_transactions_income(shop_id: str) -> int:
 
 # endregion
 
+
 # region Core
 class ShopViewSet(ModelViewSet):
     queryset = Shop.objects.all()
@@ -298,6 +299,7 @@ class WithdrawalViewSet(ModelViewSet):
 
 
 class PublicCoinViewSet(ReadOnlyModelViewSet):
+    throttle_scope = 'public'
     queryset = Coin.objects.all()
     serializer_class = PublicCoinSerializer
     filter_backends = [OrderingFilter]
@@ -305,6 +307,7 @@ class PublicCoinViewSet(ReadOnlyModelViewSet):
 
 
 class PublicOrderViewSet(RetrieveModelMixin, GenericViewSet):
+    throttle_scope = 'public'
     queryset = Order.objects.all()
     serializer_class = PublicOrderSerializer
 
@@ -366,6 +369,7 @@ class PublicOrderViewSet(RetrieveModelMixin, GenericViewSet):
 
 
 class PublicPaymentViewSet(ReadOnlyModelViewSet):
+    throttle_scope = 'public'
     queryset = Payment.objects.all()
     serializer_class = PublicPaymentSerializer
 
@@ -391,6 +395,7 @@ class SelfOrderViewSet(ReadOnlyModelViewSet):
 
 class SelfPaymentViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated]
+    throttle_scope = 'self'
     queryset = Payment.objects.all()
     serializer_class = SelfPaymentSerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]
@@ -409,6 +414,7 @@ class SelfPaymentViewSet(ReadOnlyModelViewSet):
 
 class SelfShopViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated]
+    throttle_scope = 'self'
     serializer_class = SelfShopSerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     ordering_fields = ["created_at"]
@@ -644,6 +650,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
 
 class SelfDepositViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated]
+    throttle_scope = 'self'
     queryset = Deposit.objects.all()
     filter_backends = [OrderingFilter]
     ordering_fields = ["created_at"]
@@ -661,6 +668,7 @@ class SelfWithdrawalViewSet(
     GenericViewSet,
 ):
     permission_classes = [IsAuthenticated]
+    throttle_scope = 'self'
     queryset = Withdrawal.objects.all()
     serializer_class = SelfWithdrawalSerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]
