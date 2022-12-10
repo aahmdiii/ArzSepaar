@@ -224,7 +224,7 @@ class DepositViewSet(ModelViewSet):
             transaction = {
                 "sender": serializer.validated_data["sender"],
                 "receiver": serializer.validated_data["receiver"],
-                "amount": float(serializer.validated_data["amount"]),
+                "amount": int(payment.received_amount),
                 "coin": serializer.validated_data["coin"].code,
                 "time": str(serializer.validated_data["block_date"]),
             }
