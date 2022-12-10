@@ -11,6 +11,7 @@ from django.contrib.auth import get_user_model
 from django.core.exceptions import ObjectDoesNotExist
 from django.core.management.base import BaseCommand
 
+from sun.applications.gateway.gateway.crypto.management.commands._utils import get_sample_string
 from sun.applications.gateway.gateway.crypto.models import (
     Shop,
     Order,
@@ -99,8 +100,8 @@ class Command(BaseCommand):
             payment["coin"] = coin
             payment["network"] = coin.networks.order_by('?').first()
             payment["expected_amount"] = (price * 10 ** coin.decimals) // coin.price
-            payment["private_key"] = self._get_sample_string(16)
-            payment["address"] = self._get_sample_string(16)
+            payment["private_key"] = get_sample_string(16)
+            payment["address"] = get_sample_string(16)
             payment_obj = Payment(**payment)
             payment_obj.save()
 
@@ -120,8 +121,8 @@ class Command(BaseCommand):
 
             deposit = {
                 "payment": payment_obj,
-                "transaction_hash": self._get_sample_string(32),
-                "sender": self._get_sample_string(16),
+                "transaction_hash": get_sample_string(32),
+                "sender": get_sample_string(16),
                 "receiver": payment_obj.address,
                 "amount": received_amount,
                 "block_date": payment_obj.created_at,
@@ -143,24 +144,3 @@ class Command(BaseCommand):
         self.stdout.write(
             f"Added {count} orders for shop: [{shop.name}] with id [{shop.id}]"
         )
-
-    @staticmethod
-    def _get_sample_string(length: int):
-        chars = string.ascii_uppercase
-        chars += string.digits
-        if length > len(chars):
-            chars = chars * (
-                int(length / len(chars))
-                if length % len(chars) == 0
-                else int(length / len(chars)) + 1
-            )
-
-        result = ''.join(
-            sample(
-                chars,
-                # without this line it won't create with replacement
-                counts=[len(chars) for _ in range(len(chars))],
-                k=length
-            )
-        )
-        return result
