@@ -30,7 +30,7 @@ class GatewayAdapter:
             self.coins[coin["code"]] = coin["id"]
 
     def get_coins(self) -> list:
-        url = f'_api/coins/'
+        url = f'_api/coins/?limit=1000'
         resp = self.rest.get(url=url)
 
         return resp["results"]
@@ -73,10 +73,10 @@ class GatewayAdapter:
 
         return wallets
 
-    def post_transaction(self, transaction: TimedTransaction) -> dict:
+    def post_deposit(self, transaction: TimedTransaction) -> dict:
         coin_name = transaction["coin"]
         coin_id = self.coins[coin_name]
-        url = '_api/transactions/'
+        url = '_api/deposits/'
         block_date = datetime.fromtimestamp(transaction["time"])
         data = {
             "transaction_hash": transaction["hash"],
@@ -87,12 +87,12 @@ class GatewayAdapter:
             "block_date": str(block_date),
             "type": 1,
         }
-        new_transactions = self.rest.post(
+        new_deposits = self.rest.post(
             url=url,
             data=data,
         )
 
-        return new_transactions
+        return new_deposits
 
     def validate_withdrawal(
         self,

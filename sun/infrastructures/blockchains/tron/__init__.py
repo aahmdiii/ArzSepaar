@@ -185,3 +185,10 @@ class TronAdapter(BlockchainAdapterInterface):
         if not token or token == "TRX":
             return 100000
         return 4000000
+
+    def get_balance(self, address: str) -> int:
+        try:
+            balance = self.client.get_account_balance(address)
+            return int(balance*1000000)
+        except:
+            raise Exception('Adress not found..!')

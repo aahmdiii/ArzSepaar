@@ -15,3 +15,7 @@ class TransactionValidator(PydanticValidator):
 
 class FeeValidator(PydanticValidator):
     token: str = None
+
+
+class BalanceValidator(PydanticValidator):
+    address: str

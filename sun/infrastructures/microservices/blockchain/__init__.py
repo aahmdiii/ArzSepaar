@@ -7,6 +7,10 @@ class BlockNotFound(Exception):
     pass
 
 
+class AddressNotFound(Exception):
+    pass
+
+
 class BlockchainAdapter:
     def __init__(self, api_url: str):
         self.rest = Rest(base_url=api_url)
@@ -31,3 +35,14 @@ class BlockchainAdapter:
         result = self.rest.post(url="/transaction/", data=data)
 
         return result
+
+    def get_balance(self, address: str) -> int:
+        try:
+            result = self.rest.get(url=f"/balance/?address={address}")
+        except HTTPError as e:
+            if e.errno == 444:
+                raise AddressNotFound() from e
+            raise e
+        balance = result['balance']
+
+        return balance

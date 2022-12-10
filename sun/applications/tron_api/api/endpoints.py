@@ -8,7 +8,7 @@ from sun.infrastructures.blockchains.tron import TronAdapter
 from sun.applications.tron_api.api.models import (
     BlockValidator,
     TransactionValidator,
-    FeeValidator,
+    FeeValidator, BalanceValidator,
 )
 from sun.applications.tron_api.settings import TRON_API_KEY, NETWORK
 
@@ -55,3 +55,9 @@ async def get_fee(request: Request) -> Response:
     validated = FeeValidator(**dict(request.query_params))
     fee = tron.get_fee(validated.token)
     return JSONResponse({"fee": fee})
+
+
+async def get_balance(request: Request) -> Response:
+    validated = BalanceValidator(**dict(request.query_params))
+    balance = tron.get_balance(validated.address)
+    return JSONResponse({"balance": balance})

@@ -37,7 +37,7 @@ bank_queue = RabbitAdapter(
 
 
 def transporter(transaction: TimedTransaction):
-    gateway.post_transaction(transaction)
+    gateway.post_deposit(transaction)
     log.info(f"transaction {transaction['hash']} stored in database")
 
 
@@ -63,6 +63,21 @@ def sender(transaction: TimedTransaction):
         transaction=_transaction,
     )
     log.info(f"sender: sent {tx_hash} to blockchain")
+
+    # return remain native coin to BANK
+    sleep(20)
+    left_over_balance = blockchain.get_balance(transaction["receiver"])
+    if left_over_balance > 0:
+        _left_over_transaction = {
+            "sender": transaction["receiver"],
+            "receiver": BANK_ADDRESS,
+            "amount": left_over_balance,
+        }
+        left_over_tx_hash = blockchain.send_transaction(
+            priv_key=private_key,
+            transaction=_left_over_transaction,
+        )
+        log.info(f"sender: return remain fee to bank with {left_over_tx_hash}")
 
 
 def banker(transaction: TimedTransaction):

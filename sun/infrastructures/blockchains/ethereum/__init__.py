@@ -189,3 +189,6 @@ class EthereumAdapter(BlockchainAdapterInterface):
             return 21000 * gas_price
         return 154000 * gas_price
 
+    def get_balance(self, address: str) -> int:
+        balance = self.w3.eth.getBalance(address)
+        return balance

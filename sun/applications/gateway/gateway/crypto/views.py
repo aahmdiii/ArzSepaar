@@ -244,7 +244,7 @@ class DepositViewSet(ModelViewSet):
             hooker.publish_hook({
                 "url": shop.webhook_url,
                 "order": {
-                    "id": order.id,
+                    "id": str(order.id),
                     "reference": order.reference,
                 },
             })

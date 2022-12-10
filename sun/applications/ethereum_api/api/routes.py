@@ -7,6 +7,7 @@ from sun.applications.ethereum_api.api.endpoints import (
     get_height,
     get_ping,
     get_fee,
+    get_balance,
 )
 
 routes = [
@@ -16,4 +17,5 @@ routes = [
     Route(path="/block/", endpoint=get_block, methods=["GET"]),
     Route(path="/transaction/", endpoint=post_transaction, methods=["POST"]),
     Route(path="/fee/", endpoint=get_fee, methods=["GET"]),
+    Route(path="/balance/", endpoint=get_balance, methods=["GET"]),
 ]
