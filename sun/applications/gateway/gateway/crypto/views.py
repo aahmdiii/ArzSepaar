@@ -115,9 +115,9 @@ def calculate_total_transactions_income(shop_id: str) -> int:
         status=Order.Status.FILLED,
     )
 
-    orders_total_worth = countable_orders.aggregate(Sum("fiat_amount"))[
-        "fiat_amount__sum"
-    ]
+    orders_total_worth = countable_orders.aggregate(
+        Sum("fiat_amount")
+    )["fiat_amount__sum"]
 
     orders_total_worth_int: int
     if orders_total_worth is None:
@@ -130,7 +130,9 @@ def calculate_total_transactions_income(shop_id: str) -> int:
     countable_withdrawals = Withdrawal.objects.filter(
         ~Q(status=Order.Status.EXPIRED) and Q(shop=shop_id)
     )
-    withdrawals_total_worth = countable_withdrawals.aggregate(Sum("fiat_amount"))["fiat_amount__sum"]
+    withdrawals_total_worth = countable_withdrawals.aggregate(
+        Sum("fiat_amount")
+    )["fiat_amount__sum"]
 
     withdrawals_total_worth_int: int
     if withdrawals_total_worth is None:
@@ -196,7 +198,10 @@ class DepositViewSet(ModelViewSet):
         serializer.is_valid(raise_exception=True)
 
         # validate payment of the deposit
-        payment = get_object_or_404(Payment, address=serializer.validated_data["receiver"])
+        payment = get_object_or_404(
+            Payment,
+            address=serializer.validated_data["receiver"],
+        )
         if payment.coin != serializer.validated_data["coin"]:
             raise InvalidCoin()
 
@@ -444,9 +449,13 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         )
 
         if "created_at__gt" in request.query_params:
-            countable_orders = countable_orders.filter(created_at__gt=request.query_params["created_at__gt"])
+            countable_orders = countable_orders.filter(
+                created_at__gt=request.query_params["created_at__gt"],
+            )
         if "created_at__lt" in request.query_params:
-            countable_orders = countable_orders.filter(created_at__lt=request.query_params["created_at__lt"])
+            countable_orders = countable_orders.filter(
+                created_at__lt=request.query_params["created_at__lt"],
+            )
 
         orders_total_worth = countable_orders.aggregate(Sum("fiat_amount"))[
             "fiat_amount__sum"
@@ -464,7 +473,9 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
             )
         )
 
-        orders_grouped_by_extended = orders_grouped_by_extended.order_by("-network_total")
+        orders_grouped_by_extended = orders_grouped_by_extended.order_by(
+            "-network_total",
+        )
 
         results: list = []
         if orders_total_worth:
@@ -484,7 +495,9 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         url_path="create-with-password",
     )
     def create_with_password(self, request: Request) -> Response:
-        validator_serializer = SelfShopCreateWithPasswordSerializer(data=request.data)
+        validator_serializer = SelfShopCreateWithPasswordSerializer(
+            data=request.data,
+        )
         validator_serializer.is_valid(raise_exception=True)
 
         request_data = request.data  # We need to do this to avoid type error!
@@ -495,7 +508,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         password = data.pop("password")
         is_valid = self.request.user.check_password(password)
         if not is_valid:
-            return Response(None, status=status.HTTP_403_FORBIDDEN, )
+            return Response(None, status=status.HTTP_403_FORBIDDEN)
 
         data = {
             **data,
@@ -521,7 +534,9 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
     ) -> Response:
         instance: Shop = get_object_or_404(Shop, pk=pk)
 
-        validator_serializer = SelfShopUpdateWithPasswordSerializer(data=request.data)
+        validator_serializer = SelfShopUpdateWithPasswordSerializer(
+            data=request.data,
+        )
         validator_serializer.is_valid(raise_exception=True)
 
         request_data = request.data  # We need to do this to avoid type error!
