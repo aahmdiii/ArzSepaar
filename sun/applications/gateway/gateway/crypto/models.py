@@ -145,6 +145,7 @@ class Order(BaseAbstractModel):
         db_index=True,
     )
     fiat_amount: BigIntegerField = BigIntegerField()
+    fiat_paid: BigIntegerField = BigIntegerField(default=0)
     method: SmallIntegerField = SmallIntegerField(
         choices=Method.choices,
     )

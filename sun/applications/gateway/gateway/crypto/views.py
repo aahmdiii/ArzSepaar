@@ -220,6 +220,9 @@ class DepositViewSet(ModelViewSet):
             payment.deposited_at = timezone.now()
         payment.save()
 
+        order: Order = payment.order
+        order.fiat_paid += fiat_amount
+
         if payment.received_amount >= payment.expected_amount:
             payment.filled_at = timezone.now()
             payment.save()
