@@ -36,8 +36,26 @@ from sun.applications.gateway.gateway.crypto.managers import (
 from sun.applications.gateway.gateway.crypto.settings import (
     CRYPTO_DECIMAL_PLACES,
     CRYPTO_MAX_DIGITS,
+    BINANCE_API_URL,
+    COIN_MARKET_CAP_API_URL,
+    COIN_MARKET_CAP_SECRET_KEY,
+)
+from sun.infrastructures.microservices.binance_api import (
+    BinanceApiAdapter,
+    BinanceConnectionError,
+)
+from sun.infrastructures.microservices.coin_market_cap import CoinMarketCapAdapter
+
+# region helpers
+
+binance = BinanceApiAdapter(BINANCE_API_URL)
+coin_market_cap = CoinMarketCapAdapter(
+    coin_market_cap_api_url=COIN_MARKET_CAP_API_URL,
+    coin_market_cap_secret_key=COIN_MARKET_CAP_SECRET_KEY,
 )
 
+
+# end region
 
 class BaseAbstractModel(Model):
     id: UUIDField = UUIDField(
@@ -107,7 +125,6 @@ class Network(BaseAbstractModel):
 class Coin(BaseAbstractModel):
     name: TextField = TextField(unique=True)
     code: TextField = TextField(unique=True)
-    price: BigIntegerField = BigIntegerField()
     fluctuate: FloatField = FloatField()
     decimals: SmallIntegerField = SmallIntegerField()
     networks: ManyToManyField = ManyToManyField(
@@ -122,6 +139,16 @@ class Coin(BaseAbstractModel):
 
     def natural_key(self) -> tuple:
         return self.code,
+
+    @property
+    def price(self) -> int:
+        price: int
+
+        try:
+            price = binance.get_coin_price(self.code)
+        except BinanceConnectionError:
+            price = coin_market_cap.get_coin_price(self.code)
+        return price
 
 
 class Order(BaseAbstractModel):

@@ -6,6 +6,7 @@ python_sources(
         "sun/infrastructures/microservices/gateway",
         "sun/infrastructures/microservices/blockchain",
         "sun/infrastructures/microservices/transporter",
+        "sun/infrastructures/microservices/binance_api",
     ],
 )
 

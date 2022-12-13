@@ -9,7 +9,9 @@ python_sources(
         "3rdparty:reqs#environs",
         "3rdparty:reqs#setuptools",
         "3rdparty:reqs#psycopg2-binary",
+        "3rdparty:reqs#cachetools",
         "sun/applications/gateway/gateway",
+        "sun/infrastructures/microservices/binance_api",
     ],
 )
 

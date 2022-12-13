@@ -1,27 +1,11 @@
-from datetime import datetime, timedelta
-from functools import lru_cache, wraps
+from cachetools import (
+    cached,
+    TTLCache,
+)
+from requests.exceptions import ConnectionError
 
 from sun.infrastructures.networks.http import HTTPError
 from sun.infrastructures.networks.rest import Rest
-
-
-def timed_lru_cache(seconds: int, maxsize: int = 128):
-    def wrapper_cache(func):
-        func = lru_cache(maxsize=maxsize)(func)
-        func.lifetime = timedelta(seconds=seconds)
-        func.expiration = datetime.utcnow() + func.lifetime
-
-        @wraps(func)
-        def wrapped_func(*args, **kwargs):
-            if datetime.utcnow() >= func.expiration:
-                func.cache_clear()
-                func.expiration = datetime.utcnow() + func.lifetime
-
-            return func(*args, **kwargs)
-
-        return wrapped_func
-
-    return wrapper_cache
 
 
 class BinanceConnectionError(Exception):
@@ -29,22 +13,26 @@ class BinanceConnectionError(Exception):
 
 
 class BinanceApiAdapter:
-    def __init__(self, binance_api_url: str, cache_ttl: int = 600):
+    def __init__(self, binance_api_url: str, cache_ttl: int = 600, price_decimals=10):
         self.rest = Rest(base_url=binance_api_url)
+        self.price_decimals = price_decimals
 
-        @timed_lru_cache(cache_ttl)
-        def _get_coins_price() -> dict:
-            try:
-                result = self.rest.get(url="/price/")
-            except HTTPError as e:
-                raise BinanceConnectionError() from e
-            return result
+        @cached(cache=TTLCache(maxsize=128, ttl=cache_ttl))
+        def _get_coin_price(coin: str) -> dict:
+            return self.rest.get(url=f"/price/?symbol={coin}USDT")
 
-        self._get_coins_price = _get_coins_price
+        self._get_coin_price = _get_coin_price
 
-    def get_coin_price(self, coin: str, network: str) -> int:
-        result = self._get_coins_price()
-        return result[coin][network]
+    def get_coin_price(self, coin: str) -> int:
+        if coin == "USDT":
+            return 1 * (10 ** self.price_decimals)
+
+        try:
+            coin_with_price = self._get_coin_price(coin)
+        except (ConnectionError, HTTPError) as e:
+            raise BinanceConnectionError() from e
+
+        return int(float(coin_with_price['price']) * (10 ** self.price_decimals))
 
     def post_withdrawal(
         self,
@@ -63,7 +51,7 @@ class BinanceApiAdapter:
         }
         try:
             result = self.rest.post(url="/withdraw/", data=payload)
-        except HTTPError as e:
+        except (ConnectionError, HTTPError) as e:
             raise BinanceConnectionError() from e
         return result
 
@@ -76,6 +64,6 @@ class BinanceApiAdapter:
             result = self.rest.get(url=url)
             if "txId" not in result:
                 raise ValueError("Transaction Not Found")
-        except HTTPError as e:
+        except (ConnectionError, HTTPError) as e:
             raise BinanceConnectionError() from e
         return result

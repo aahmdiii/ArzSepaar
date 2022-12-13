@@ -48,6 +48,9 @@ services:
       - HOOKER_QUEUE=hooks
       - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
       - SELF_RATE_LIMIT=${SELF_RATE_LIMIT?}
+      - BINANCE_API_URL=http://binance-api/
+      - COIN_MARKET_CAP_API_URL=https://pro-api.coinmarketcap.com/
+      - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
     depends_on:
       - postgres
       - rabbit
