@@ -42,6 +42,6 @@ class CoinMarketCapAdapter:
         try:
             coin_with_price = self._get_coin_price(coin)
         except HTTPError as e:
-            raise CoinMarketCapError() from e
+            raise CoinMarketCapError(str(e)) from e
 
         return int(float(coin_with_price['price']) * (10 ** self.price_decimals))
