@@ -1,6 +1,23 @@
+
 body {
     margin: 0;
     background-color: #fafaf9;
+}
+
+.container {
+    width: 100%;
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: center;
+    align-items: center;
+}
+
+.top-menu {
+    /*position: fixed;*/
+    top: 0;
+    width: 100%;
+    background-color: #fafcf8;
+    z-index: 10;
 }
 
 .solcrypto-top-of-login {
@@ -8,32 +25,25 @@ body {
     height: 60px;
     display: flex;
     justify-content: center;
-    align-items: center;
     border-bottom: 1px solid #e7e5e4;
 }
 
 .solcrypto {
     font-family: 'raleway', sans-serif;
     font-size: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .main-content-container {
     width: 100%;
-    height: 100%;
+    min-height: calc(95vh - ( 49px + 61px ));
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-content: center;
-    overflow-y: visible;
-    padding-top: 0;
-    padding-bottom: 0;
-}
-
-.login-main-wrapper {
-    background-color: #ffffff;
-    margin: 0 auto;
-    border: 1px solid #e7e5e4;
-    border-radius: 8px;
+    padding: 2.5vh 0;
 }
 
 .login {
@@ -42,9 +52,13 @@ body {
     align-items: center;
     width: 355px;
     height: fit-content;
+    background-color: #ffffff;
+    margin: 0 auto;
+    border: 1px solid #e7e5e4;
+    border-radius: 8px;
 }
 
-.login-form-wrapper1 {
+.login-form-pass-wrapper {
     display: flex;
     justify-content: center;
     width: 100%;
@@ -80,7 +94,7 @@ body {
     margin-bottom: 1rem;
 }
 
-.login-form-wrapper1 .arrival {
+.login-form-pass-wrapper .arrival {
     margin-left: 20px;
 }
 
@@ -96,10 +110,8 @@ body {
     z-index: 2;
 }
 
-.eyes-icon > svg {
-    width: 20px;
-    height: 20px;
-    fill: #94a3b8;
+.eyes-icon > img:hover {
+    filter: brightness(10%);
 }
 
 .eyes-icon:hover {
@@ -121,7 +133,7 @@ body {
     cursor: pointer;
 }
 
-.signup-section-wrapper {
+.redirect-section-wrapper {
     width: 100%;
     display: flex;
     justify-content: center;
@@ -129,14 +141,32 @@ body {
     align-items: center;
 }
 
-.signup-tip {
+.redirect-tip {
     font-size: 14px;
     margin-top: 20px;
     font-family: 'montserrat', sans-serif;
     user-select: none;
 }
 
-.sign-up {
+.dialog-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-content: center;
+    padding: 30px 50px;
+    font-family: 'montserrat', sans-serif;
+    background: white;
+    border: 1px solid #e7e5e4;
+    border-radius: 8px;
+}
+
+.dialog-container > h1 {
+    margin: auto auto 15px auto;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.redirect-link {
     font-size: 14px;
     border: 1px solid #65b567;
     width: 73%;
@@ -163,41 +193,6 @@ body {
 .forget-password:hover {
     text-decoration: underline;
     cursor: pointer;
-}
-
-.top-menu {
-    position: fixed;
-    top: 0;
-    height: 60px;
-    width: 100%;
-    background-color: #fafcf8;
-    z-index: 10;
-}
-
-.container {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.dialog-container {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-content: center;
-    padding: 30px 50px;
-    font-family: 'montserrat', sans-serif;
-    background: white;
-    border: 1px solid #e7e5e4;
-    border-radius: 8px;
-}
-
-.dialog-container > h1 {
-    margin: auto auto 15px auto;
-    font-size: 24px;
-    font-weight: 700;
 }
 
 .dialog-container > p {
@@ -244,14 +239,14 @@ ul.errorlist {
 }
 
 .footer {
-    position: fixed;
+    /*position: fixed;*/
     display: flex;
     justify-content: space-evenly;
     bottom: 0;
     width: 100%;
     border-top: 1px solid #e7e5e4;
     align-items: center;
-    height: 46.5px;
+    height: 47px;
     margin: 0;
     font-family: 'montserrat', sans-serif;
     background-color: #fafaf9;
@@ -343,11 +338,12 @@ ul.errorlist {
 }
 
 .footer-of-mobile {
-    position: fixed;
+    /*position: fixed;*/
+    box-sizing: border-box;
     display: flex;
     justify-content: space-between;
     bottom: 0;
-    width: 95%;
+    width: 100%;
     border-top: 1px solid #e7e5e4;
     align-items: flex-start;
     margin: 0;
@@ -359,14 +355,6 @@ ul.errorlist {
 }
 
 @media screen and (max-width: 800px) {
-    .main-content-container {
-        padding-top: 150px;
-        padding-bottom: 100px;
-    }
-
-    .login-main-wrapper {
-        margin: 150px auto;
-    }
 
     .footer {
         display: none;
@@ -389,11 +377,11 @@ ul.errorlist {
         font-size: 11px;
     }
 
-    .signup-tip {
+    .redirect-tip {
         font-size: 11px;
     }
 
-    .sign-up {
+    .redirect-link {
         font-size: 11px;
     }
 
@@ -413,40 +401,3 @@ ul.errorlist {
         display: none;
     }
 }
-
-@media screen and (max-height: 600px) {
-    .main-content-container {
-        padding: 85px 0 65px 0;
-    }
-}
-
-@media screen and (max-height: 560px) {
-    .main-content-container {
-        padding: 155px 0 85px 0;
-    }
-}
-
-@media screen and (max-height: 510px) {
-    .main-content-container {
-        padding: 275px 0 125px 0;
-    }
-}
-
-@media screen and (max-height: 480px) {
-    .main-content-container {
-        padding: 225px 0 105px 0;
-    }
-}
-
-@media screen and (max-height: 450px) {
-    .main-content-container {
-        padding: 405px 0 165px 0;
-    }
-}
-
-@media screen and (max-height: 360px) {
-    .main-content-container {
-        padding: 500px 0 200px 0;
-    }
-}
-
