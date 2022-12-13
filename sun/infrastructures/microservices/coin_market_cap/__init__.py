@@ -44,4 +44,13 @@ class CoinMarketCapAdapter:
         except HTTPError as e:
             raise CoinMarketCapError(str(e)) from e
 
-        return int(float(coin_with_price['price']) * (10 ** self.price_decimals))
+        price_ = None
+        for data in coin_with_price['data']:
+            if data['symbol'] == coin:
+                coin_ = data['quote']['USDT']
+                price_ = coin_['price']
+
+        if not price_:
+            raise Exception("Price not found")
+
+        return int(price_ * (10 ** self.price_decimals))

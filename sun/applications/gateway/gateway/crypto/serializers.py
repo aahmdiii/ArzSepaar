@@ -215,6 +215,11 @@ class PublicShopSerializer(BaseSerializer):
 
 class PublicCoinSerializer(BaseSerializer):
     networks = PublicNetworkSerializer(many=True)
+    price: SerializerMethodField = SerializerMethodField()
+
+    @staticmethod
+    def get_price(obj):
+        return obj.price
 
     class Meta:
         model = Coin
