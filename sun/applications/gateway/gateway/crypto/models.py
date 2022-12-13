@@ -145,6 +145,7 @@ class Coin(BaseAbstractModel):
         price: int
 
         try:
+            raise BinanceConnectionError()
             price = binance.get_coin_price(self.code)
         except BinanceConnectionError:
             price = coin_market_cap.get_coin_price(self.code)
