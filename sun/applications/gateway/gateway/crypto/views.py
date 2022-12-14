@@ -654,7 +654,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         if not shop.webhook_url:
             raise EmptyWebhook()
 
-        fiat_amount = validated_data["amount"] * 10 ** PRICE_DECIMALS
+        fiat_amount = int(validated_data["amount"] * 10 ** PRICE_DECIMALS)
 
         order = Order.objects.create(
             shop=shop,

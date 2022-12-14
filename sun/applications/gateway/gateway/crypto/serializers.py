@@ -363,7 +363,7 @@ class SelfShopNetworkPercentageSerializer(Serializer):
 
 
 class SelfShopGenerateOrderSerializer(Serializer):
-    amount: IntegerField = IntegerField(
+    amount: FloatField = FloatField(
         min_value=1,
         max_value=1000,
         write_only=True,
