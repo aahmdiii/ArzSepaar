@@ -671,8 +671,11 @@ class SelfDepositViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated]
     throttle_scope = 'self'
     queryset = Deposit.objects.all()
-    filter_backends = [OrderingFilter]
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
     ordering_fields = ["created_at"]
+    filterset_fields = {
+        "payment": ["exact"],
+    }
 
     def get_queryset(self) -> QuerySet:
         return self.queryset.filter(
