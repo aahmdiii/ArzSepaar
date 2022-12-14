@@ -106,12 +106,12 @@ class Shop(BaseAbstractModel):
 class Network(BaseAbstractModel):
     name: TextField = TextField(unique=True)
     api_endpoint: TextField = TextField()  # TODO: We can make it more dynamic
-    order_expiration: IntegerField = IntegerField(
+    order_expiration: IntegerField = IntegerField(  # TODO: Rename this
         default=1000,
         null=False,
         blank=False
     )
-    queue_abbreviation: TextField = TextField(null=False)
+    queue_abbreviation: TextField = TextField(null=False)  # TODO: we should remove this
 
     objects = NetworkManager()
 
@@ -207,6 +207,12 @@ class Order(BaseAbstractModel):
 
 
 class Payment(BaseAbstractModel):
+    class Status(IntegerChoices):
+        NEW: int = 1
+        PARTIALLY_FILLED: int = 2
+        FILLED: int = 3
+        EXPIRED: int = 4
+
     order: ForeignKey = ForeignKey(
         to=Order,
         on_delete=RESTRICT,
@@ -241,6 +247,11 @@ class Payment(BaseAbstractModel):
     filled_at: DateTimeField = DateTimeField(null=True)
     expired_at: DateTimeField = DateTimeField(null=True)
     due_date: DateTimeField = DateTimeField(null=True)
+    status: SmallIntegerField = SmallIntegerField(
+        choices=Status.choices,
+        default=Status.NEW,
+        db_index=True,
+    )
 
     def save(self, *args, **kwargs):
         if self._state.adding:
@@ -249,14 +260,12 @@ class Payment(BaseAbstractModel):
             due_date = timezone.now() + timedelta(seconds=order_expiration)
             self.due_date = due_date
 
-        order: Order = self.order
         if self.expired_at:
-            order.status = Order.Status.EXPIRED
+            self.status = Payment.Status.EXPIRED
         elif self.filled_at:
-            order.status = Order.Status.FILLED
+            self.status = Payment.Status.FILLED
         elif self.deposited_at:
-            order.status = Order.Status.PARTIALLY_FILLED
-        order.save()
+            self.status = Payment.Status.PARTIALLY_FILLED
 
         return super().save(*args, **kwargs)
 
