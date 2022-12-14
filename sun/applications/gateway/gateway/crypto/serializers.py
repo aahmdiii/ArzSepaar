@@ -135,7 +135,6 @@ class PaymentSerializer(BaseSerializer):
 
 
 class DepositSerializer(BaseSerializer):
-    payment: UUIDField = UUIDField(read_only=True)
     fiat_amount: IntegerField = IntegerField(read_only=True)
 
     class Meta:
