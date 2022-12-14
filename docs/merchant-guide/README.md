@@ -76,8 +76,7 @@ you a response like this:
 ```json
 {
   "id": "1d55680e-aac8-466d-8e7c-b27ba1e12bf0",
-  "reference": "HMAXHQYS",
-  "fiat_amount": 100.000000
+  "reference": "HMAXHQYS"
 }
 ```
 
