@@ -88,6 +88,7 @@ from sun.applications.gateway.gateway.crypto.settings import (
     WITHDRAW_RABBIT_QUEUE,
     FAKE_WALLET,
     HOOKER_QUEUE,
+    DISABLE_WITHDRAW,
 )
 from sun.infrastructures.microservices.hooker import HookerAdapter
 from sun.infrastructures.queue.rabbit import (
@@ -712,6 +713,9 @@ class SelfWithdrawalViewSet(
         return self.queryset.filter(shop__owner=self.request.user.pk)
 
     def create(self, request, *args, **kwargs):
+        if DISABLE_WITHDRAW:
+            raise ServiceUnavailable()
+
         serializer = SelfWithdrawalSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
 

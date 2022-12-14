@@ -175,4 +175,5 @@ CRYPTO = {
     "HOOKER_QUEUE": env.str("HOOKER_QUEUE"),
     "COIN_MARKET_CAP_SECRET_KEY": env.str("COIN_MARKET_CAP_SECRET_KEY"),
     "FAKE_WALLET": env.bool("FAKE_WALLET", False),
+    "DISABLE_WITHDRAW": env.bool("DISABLE_WITHDRAW", False),
 }

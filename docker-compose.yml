@@ -34,6 +34,7 @@ services:
       - "127.0.0.1:8000:80"
     environment:
       - DEBUG=${DEBUG:-false}
+      - DISABLE_WITHDRAW=${DEBUG:-false}
       - SECRET_KEY=${SECRET_KEY?}
       - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
       - DISABLE_CSRF=${DISABLE_CSRF:-false}
