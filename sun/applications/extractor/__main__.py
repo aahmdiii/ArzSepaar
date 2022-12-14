@@ -13,6 +13,7 @@ from sun.applications.extractor.settings import (
 from sun.infrastructures.microservices.blockchain import (
     BlockchainAdapter,
     BlockNotFound,
+    BlockNotValidated
 )
 from sun.infrastructures.microservices.gateway import GatewayAdapter
 from sun.infrastructures.microservices.transporter import TransporterAdapter
@@ -49,6 +50,10 @@ def main():
         except BlockNotFound:
             log.info(f"block not found, sleep for {INTERVAL} seconds")
             time.sleep(INTERVAL)
+            continue
+        except BlockNotValidated:
+            log.info(f"block not Validated, sleep for {INTERVAL*2} seconds")
+            time.sleep(INTERVAL*2)
             continue
 
         addresses = []

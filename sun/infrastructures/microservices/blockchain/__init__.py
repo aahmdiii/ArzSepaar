@@ -25,6 +25,8 @@ class BlockchainAdapter:
         except HTTPError as e:
             if e.errno == 444:
                 raise BlockNotFound() from e
+            if e.errno == 445:
+                raise BlockNotValidated() from e
             raise e
         block = Block(dict_=result)
 
@@ -46,3 +48,7 @@ class BlockchainAdapter:
         balance = result['balance']
 
         return balance
+
+
+class BlockNotValidated(Exception):
+    pass

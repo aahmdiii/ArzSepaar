@@ -8,6 +8,8 @@ from xrpl.wallet import Wallet as XRPWallet
 from xrpl.asyncio.wallet import generate_faucet_wallet
 
 from sun.entities import BlockchainAdapterInterface, Wallet, Block
+from sun.infrastructures.blockchains.xrp.exceptions import BlockNotValidatedError
+from sun.infrastructures.microservices.blockchain import BlockNotValidated
 
 
 class XRPAdapter(BlockchainAdapterInterface):
@@ -32,10 +34,13 @@ class XRPAdapter(BlockchainAdapterInterface):
 
     async def get_block(self, height: int = None) -> Block:
         response = await self.asyncRPC.request(Ledger(
-            ledger_index=height,
+            ledger_index=height-4,
             transactions=True,
             expand=True
         ))
+        if not response.result['validated']:
+            raise BlockNotValidatedError()
+
         _transactions = []
         for transaction in response.result['ledger']['transactions']:
             tx = self._parse_transaction(transaction)
@@ -49,7 +54,7 @@ class XRPAdapter(BlockchainAdapterInterface):
         return b
 
     async def send_tx(self, *, priv_key: str, sender: str, receiver: str, amount: int, token: str = None,
-                      memo: int = None) -> str:
+                      memo: int = 0) -> str:
         wallet = XRPWallet(priv_key, 0)
         current_validated_ledger = await get_latest_validated_ledger_sequence(self.asyncRPC)
         wallet.sequence = await get_next_valid_seq_number(wallet.classic_address, self.asyncRPC)

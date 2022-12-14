@@ -6,6 +6,10 @@ class BlockNotFoundError(Exception):
     pass
 
 
+class BlockNotValidatedError(Exception):
+    pass
+
+
 class InsufficientBalanceError(Exception):
     pass
 

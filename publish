@@ -9,6 +9,7 @@ set -eou pipefail
 ./pants publish sun/applications/ethereum_api:docker
 ./pants publish sun/applications/tron_api:docker
 ./pants publish sun/applications/bsc_api:docker
+./pants publish sun/applications/xrp_api:docker
 ./pants publish sun/applications/extractor:docker
 ./pants publish sun/applications/transporter:docker
 ./pants publish sun/applications/binance_api:docker
