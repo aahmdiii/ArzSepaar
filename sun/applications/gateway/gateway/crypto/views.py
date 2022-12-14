@@ -667,6 +667,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
 
 
 class SelfDepositViewSet(ReadOnlyModelViewSet):
+    serializer_class = DepositSerializer
     permission_classes = [IsAuthenticated]
     throttle_scope = 'self'
     queryset = Deposit.objects.all()
