@@ -184,7 +184,7 @@ class PaymentViewSet(ModelViewSet):
         "created_at": ["gt"],
         "filled_at": ["isnull"],
         "expired_at": ["isnull"],
-        "due_date": ["lt"],
+        "due_date": ["lt", "gt"],
     }
 
 
