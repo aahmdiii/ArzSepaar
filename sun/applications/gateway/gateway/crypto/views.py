@@ -80,6 +80,7 @@ from sun.applications.gateway.gateway.crypto.serializers import (
     PublicFeeSerializer,
     SelfOrderSerializer,
     BaseOrderSerializer,
+    SelfDepositSerializer,
 )
 from sun.applications.gateway.gateway.crypto.settings import (
     PRICE_DECIMALS,
@@ -667,7 +668,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
 
 
 class SelfDepositViewSet(ReadOnlyModelViewSet):
-    serializer_class = DepositSerializer
+    serializer_class = SelfDepositSerializer
     permission_classes = [IsAuthenticated]
     throttle_scope = 'self'
     queryset = Deposit.objects.all()

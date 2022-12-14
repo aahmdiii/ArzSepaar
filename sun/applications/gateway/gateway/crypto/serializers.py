@@ -394,6 +394,24 @@ class SelfPaymentSerializer(PublicPaymentSerializer):
         return f"{obj.order.fiat_amount / (10 ** PRICE_DECIMALS):f}"
 
 
+class SelfDepositSerializer(ModelSerializer):
+    fiat_amount: SerializerMethodField = SerializerMethodField()
+
+    @staticmethod
+    def get_fiat_amount(obj):
+        return f"{obj.fiat_amount / (10 ** PRICE_DECIMALS):f}"
+
+    class Meta:
+        model = Deposit
+        fields = [
+            "id",
+            "created_at",
+            "transaction_hash",
+            "sender",
+            "fiat_amount",
+        ]
+
+
 class SelfWithdrawalSerializer(ModelSerializer):
     date: DateTimeField = DateTimeField(source="created_at", read_only=True)
     reference: CharField = CharField(
