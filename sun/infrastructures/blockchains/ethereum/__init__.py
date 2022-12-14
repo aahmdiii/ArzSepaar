@@ -102,7 +102,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
             ,
         }
 
-        if not coin or coin == "BNB":
+        if not coin or coin == "ETH":
             tx_dict |= {
                 "to": receiver,
                 "value": amount,
