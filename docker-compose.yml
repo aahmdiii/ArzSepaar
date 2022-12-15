@@ -73,7 +73,7 @@ services:
       - NOW_NODES_API_KEY=${NOW_NODES_API_KEY?}
       - NETWORK=dogecoin
       - WITNESS_TYPE=legacy
-      - FEE=1000
+      - FEE=2000000
       - SYMBOL=DOGE
       - REST_URL=https://dogebook.nownodes.io/api/
       - RPC_URL=https://doge.nownodes.io/
