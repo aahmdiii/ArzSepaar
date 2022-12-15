@@ -139,14 +139,14 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
 
     dogecoin = network.objects.create(
         name="Dogecoin",
-        api_endpoint="http://doge-api/",
+        api_endpoint="http://dogecoin-api/",
         queue_abbreviation="doge",
     )
     dogecoin.coins.add(doge)
 
     litecoin = network.objects.create(
         name="Litecoin",
-        api_endpoint="http://doge-api/",
+        api_endpoint="http://litecoin-api/",
         queue_abbreviation="ltc",
     )
     litecoin.coins.add(ltc)
