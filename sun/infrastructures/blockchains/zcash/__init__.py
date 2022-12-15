@@ -108,7 +108,7 @@ class ZcashAdapter(BlockchainAdapterInterface):
         try:
             resp = self._rest.get(url=url)
         except HTTPError as e:
-            if 'Block not found' in e.strerror:
+            if '404' in e.strerror:
                 raise BlockNotFoundError("block not found") from e
             else:
                 raise NetworkError(f"{e.errno}: {e.strerror}") from e
