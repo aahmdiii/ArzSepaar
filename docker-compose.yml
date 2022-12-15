@@ -173,7 +173,7 @@ services:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
       - QUEUE=litecoin-transfer-transactions
       - NETWORK=Litecoin
-      - INTERVAL=200
+      - INTERVAL=60
     depends_on:
       - rabbit
       - litecoin-api
@@ -187,7 +187,7 @@ services:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
       - QUEUE=dogecoin-transfer-transactions
       - NETWORK=Dogecoin
-      - INTERVAL=200
+      - INTERVAL=30
     depends_on:
       - rabbit
       - dogecoin-api
@@ -201,7 +201,7 @@ services:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
       - QUEUE=dash-transfer-transactions
       - NETWORK=Dash
-      - INTERVAL=200
+      - INTERVAL=60
     depends_on:
       - rabbit
       - dash-api
@@ -229,7 +229,7 @@ services:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
       - QUEUE=ethereum-transfer-transactions
       - NETWORK=Ethereum
-      - INTERVAL=12
+      - INTERVAL=9
     depends_on:
       - rabbit
       - ethereum-api
@@ -243,7 +243,7 @@ services:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
       - QUEUE=zcash-transfer-transactions
       - NETWORK=Zcash
-      - INTERVAL=50
+      - INTERVAL=30
     depends_on:
       - rabbit
       - zcash-api
