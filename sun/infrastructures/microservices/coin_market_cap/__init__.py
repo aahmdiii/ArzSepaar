@@ -16,7 +16,7 @@ class CoinMarketCapAdapter:
         self,
         coin_market_cap_api_url: str,
         coin_market_cap_secret_key: str,
-        cache_ttl: int = 600,
+        cache_ttl: int = 7200,
         price_decimals=10
     ):
         self.rest = Rest(base_url=coin_market_cap_api_url, headers={"X-CMC_PRO_API_KEY": coin_market_cap_secret_key})

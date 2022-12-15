@@ -145,13 +145,13 @@ services:
       - "127.0.0.1:3003:80"
     environment:
       - RPC_URL=${BSC_RPC_URL?}
-  xrp-api:
-    image: ghcr.io/solarina/xrp-api
-    restart: always
-    ports:
-      - "127.0.0.1:3010:80"
-    environment:
-      - TESTNET=false
+  #  xrp-api:
+  #    image: ghcr.io/solarina/xrp-api
+  #    restart: always
+  #    ports:
+  #      - "127.0.0.1:3010:80"
+  #    environment:
+  #      - TESTNET=false
   bitcoin-extractor:
     image: ghcr.io/solarina/extractor
     restart: always
@@ -278,20 +278,20 @@ services:
       - rabbit
       - bsc-api
       - gateway
-  xrp-extractor:
-    image: ghcr.io/solarina/extractor
-    restart: always
-    environment:
-      - BLOCKCHAIN_API_URL=http://xrp-api
-      - GATEWAY_URL=http://gateway
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=xrp-transfer-transactions
-      - NETWORK=Ripple
-      - INTERVAL=1
-    depends_on:
-      - rabbit
-      - xrp-api
-      - gateway
+  #  xrp-extractor:
+  #    image: ghcr.io/solarina/extractor
+  #    restart: always
+  #    environment:
+  #      - BLOCKCHAIN_API_URL=http://xrp-api
+  #      - GATEWAY_URL=http://gateway
+  #      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+  #      - QUEUE=xrp-transfer-transactions
+  #      - NETWORK=Ripple
+  #      - INTERVAL=1
+  #    depends_on:
+  #      - rabbit
+  #      - xrp-api
+  #      - gateway
   bitcoin-transporter:
     image: ghcr.io/solarina/transporter
     restart: always
@@ -445,25 +445,25 @@ services:
       - rabbit
       - bsc-api
       - gateway
-  xrp-transporter:
-    image: ghcr.io/solarina/transporter
-    restart: always
-    environment:
-      - BLOCKCHAIN_API_URL=http://xrp-api/
-      - GATEWAY_URL=http://gateway/
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - TRANSFER_QUEUE=xrp-transfer-transactions
-      - SEND_QUEUE=xrp-send-transactions
-      - BANK_QUEUE=xrp-bank-transactions
-      - NATIVE_COIN=XRPa
-      - HOT_WALLET=${XRP_HOT_WALLET?}
-      - BANK_PRIVATE_KEY=${XRP_BANK_PRIVATE_KEY?}
-      - BANK_ADDRESS=${XRP_BANK_ADDRESS?}
-      - MAX_FEE=${XRP_MAX_FEE?}
-    depends_on:
-      - rabbit
-      - xrp-api
-      - gateway
+  #  xrp-transporter:
+  #    image: ghcr.io/solarina/transporter
+  #    restart: always
+  #    environment:
+  #      - BLOCKCHAIN_API_URL=http://xrp-api/
+  #      - GATEWAY_URL=http://gateway/
+  #      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+  #      - TRANSFER_QUEUE=xrp-transfer-transactions
+  #      - SEND_QUEUE=xrp-send-transactions
+  #      - BANK_QUEUE=xrp-bank-transactions
+  #      - NATIVE_COIN=XRPa
+  #      - HOT_WALLET=${XRP_HOT_WALLET?}
+  #      - BANK_PRIVATE_KEY=${XRP_BANK_PRIVATE_KEY?}
+  #      - BANK_ADDRESS=${XRP_BANK_ADDRESS?}
+  #      - MAX_FEE=${XRP_MAX_FEE?}
+  #    depends_on:
+  #      - rabbit
+  #      - xrp-api
+  #      - gateway
   binance-api:
     image: ghcr.io/solarina/binance-api
     restart: always
