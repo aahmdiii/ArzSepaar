@@ -160,11 +160,10 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         try:
             resp = self._rest.get(url=url)
         except HTTPError as e:
-            match e.strerror:
-                case '{"error":"Block not found, Block not found"}\n':
-                    raise BlockNotFoundError("block not found") from e
-                case _:
-                    raise NetworkError(f"{e.errno}: {e.strerror}") from e
+            if 'Block not found' in e.strerror:
+                raise BlockNotFoundError("block not found") from e
+            else:
+                raise NetworkError(f"{e.errno}: {e.strerror}") from e
 
         if "message" in resp:
             raise NowNodesError(resp["message"])
