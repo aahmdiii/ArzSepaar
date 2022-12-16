@@ -212,6 +212,7 @@ class Payment(BaseAbstractModel):
         PARTIALLY_FILLED: int = 2
         FILLED: int = 3
         EXPIRED: int = 4
+        CANCELED: int = 5
 
     order: ForeignKey = ForeignKey(
         to=Order,
@@ -246,6 +247,7 @@ class Payment(BaseAbstractModel):
     deposited_at: DateTimeField = DateTimeField(null=True)
     filled_at: DateTimeField = DateTimeField(null=True)
     expired_at: DateTimeField = DateTimeField(null=True)
+    canceled_at: DateTimeField = DateTimeField(null=True)
     due_date: DateTimeField = DateTimeField(null=True)
     status: SmallIntegerField = SmallIntegerField(
         choices=Status.choices,
@@ -262,6 +264,8 @@ class Payment(BaseAbstractModel):
 
         if self.expired_at:
             self.status = Payment.Status.EXPIRED
+        elif self.canceled_at:
+            self.status = Payment.Status.CANCELED
         elif self.filled_at:
             self.status = Payment.Status.FILLED
         elif self.deposited_at:
