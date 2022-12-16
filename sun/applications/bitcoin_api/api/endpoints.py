@@ -11,7 +11,9 @@ from sun.applications.bitcoin_api.settings import (
     FEE,
     SYMBOL,
     REST_URL,
-    RPC_URL
+    RPC_URL,
+    TATUM_URL,
+    TATUM_API_KEY
 )
 from sun.infrastructures.blockchains.bitcoin import BitcoinAdapter
 
@@ -22,7 +24,9 @@ bitcoin = BitcoinAdapter(
     base_url=REST_URL,
     rpc_base_url=RPC_URL,
     symbol=SYMBOL,
-    fee=FEE
+    fee=FEE,
+    tatum_base_url=TATUM_URL,
+    tatum_api_key=TATUM_API_KEY
 )
 
 

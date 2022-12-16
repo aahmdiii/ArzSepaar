@@ -51,6 +51,7 @@ class RpcProviders(Enum):
 
 class BitcoinAdapter(BlockchainAdapterInterface):
     witness_type: Literal["segwit", "p2sh-segwit", "legacy"] | None
+    tatum_base_url: str
     network: Literal[
                  "bitcoin",
                  "testnet",
@@ -81,18 +82,25 @@ class BitcoinAdapter(BlockchainAdapterInterface):
             base_url: str,
             rpc_base_url: str,
             symbol: str,
-            fee: int = None
+            fee: int = None,
+            tatum_base_url: str = 'https://api.tatum.io/v3/dogecoin/',
+            tatum_api_key: str = ''
     ):
         self.api_key = api_key
         self.witness_type = witness_type
         self.network = network
         self.symbol = symbol
         self.fee = fee
+        self.tatum_base_url = tatum_base_url
 
         headers = {
             "api-key": api_key,
         }
+        headers_tatum = {
+            "x-api-key": tatum_api_key,
+        }
         self._rest = Rest(base_url=base_url, headers=headers)
+        self._rest_tatum = Rest(base_url=tatum_base_url, headers=headers_tatum)
         self._rpc = JsonRpc(base_url=rpc_base_url, headers=headers)
 
     def gen_wallet(self) -> Wallet:
@@ -119,11 +127,20 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         if not height:
             height = self.get_height()
 
-        result = self._rest_get(f"v2/block/{height}")
+        if self.symbol == 'DOGE':
+            result = self._rest_get_tatum(f"block/{height}")
+            txs = result["txs"]
+        else:
+            result = self._rest_get(f"v2/block/{height}")
+            txs = result["txs"]
 
         _transactions = []
-        for transaction in result["txs"]:
-            tx = self._parse_transaction(transaction)
+        for transaction in txs:
+            if self.symbol == 'DOGE':
+                tx = self._parse_transaction_tatum(transaction)
+                txs = result["txs"]
+            else:
+                tx = self._parse_transaction(transaction)
             if not tx:
                 continue
             _transactions.append(tx)
@@ -159,6 +176,20 @@ class BitcoinAdapter(BlockchainAdapterInterface):
     def _rest_get(self, url: str):
         try:
             resp = self._rest.get(url=url)
+        except HTTPError as e:
+            if 'Block not found' in e.strerror:
+                raise BlockNotFoundError("block not found") from e
+            else:
+                raise NetworkError(f"{e.errno}: {e.strerror}") from e
+
+        if "message" in resp:
+            raise NowNodesError(resp["message"])
+
+        return resp
+
+    def _rest_get_tatum(self, url: str):
+        try:
+            resp = self._rest_tatum.get(url=url)
         except HTTPError as e:
             if 'Block not found' in e.strerror:
                 raise BlockNotFoundError("block not found") from e
@@ -222,6 +253,25 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         transaction.verify()
 
         return transaction
+
+    def _parse_transaction_tatum(self, transaction: dict) -> HashedTransaction | None:
+        hash_ = transaction["txid"]
+        if len(transaction["vin"]) > 0 and 'txid' not in transaction["vin"][0]:
+            return
+
+        sender = ''  # vin["addresses"][0]
+        for vout in transaction["vout"]:
+            receiver = vout['scriptPubKey']["addresses"][0]
+            amount = vout["value"]
+            amount = int(amount * 10 ** 8)
+
+            return {
+                "hash": hash_,
+                "sender": sender,
+                "receiver": receiver,
+                "amount": amount,
+                "coin": self.symbol,
+            }
 
     def _parse_transaction(self, transaction: dict) -> HashedTransaction | None:
         hash_ = transaction["txid"]

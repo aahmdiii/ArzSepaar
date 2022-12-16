@@ -77,6 +77,8 @@ services:
       - SYMBOL=DOGE
       - REST_URL=https://dogebook.nownodes.io/api/
       - RPC_URL=https://doge.nownodes.io/
+      - TATUM_URL=https://api.tatum.io/v3/dogecoin/
+      - TATUM_API_KEY=${TATUM_API_KEY?}
   litecoin-api:
     image: ghcr.io/solarina/bitcoin-api
     restart: always
