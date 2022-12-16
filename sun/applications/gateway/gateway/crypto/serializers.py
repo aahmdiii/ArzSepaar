@@ -123,8 +123,8 @@ class PaymentSerializer(BaseSerializer):
             "order",
             "network",
             "coin",
-            "expected_amount",
-            "received_amount",
+            "expected_crypto",
+            "received_crypto",
             "address",
             "private_key",
             "deposited_at",
@@ -268,7 +268,7 @@ class PublicPaymentSerializer(BaseSerializer):
             "network_name",
             "coin_name",
             "coin_code",
-            "expected_amount",
+            "expected_crypto",
             "address",
             "due_date",
             "status",
@@ -276,7 +276,7 @@ class PublicPaymentSerializer(BaseSerializer):
 
     @staticmethod
     def get_expected_amount(obj):
-        return f"{obj.expected_amount / (10 ** obj.coin.decimals):f}"
+        return f"{obj.expected_crypto / (10 ** obj.coin.decimals):f}"
 
 
 class PublicNetworkFeeSerializer(ModelSerializer):

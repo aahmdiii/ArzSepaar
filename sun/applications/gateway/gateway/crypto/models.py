@@ -232,11 +232,11 @@ class Payment(BaseAbstractModel):
         related_name="payments",
         db_index=True,
     )
-    expected_amount: DecimalField = DecimalField(
+    expected_crypto: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
     )
-    received_amount: DecimalField = DecimalField(
+    received_crypto: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
         null=False,

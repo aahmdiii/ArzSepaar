@@ -217,7 +217,7 @@ class DepositViewSet(ModelViewSet):
         serializer.save(payment=payment, fiat_amount=fiat_amount)
 
         # cast value and calculate the received amount
-        payment.received_amount += amount
+        payment.received_crypto += amount
         if not payment.deposited_at:
             payment.deposited_at = timezone.now()
         payment.save()
@@ -225,7 +225,7 @@ class DepositViewSet(ModelViewSet):
         order: Order = payment.order
         order.fiat_paid += fiat_amount
 
-        if payment.received_amount >= payment.expected_amount:
+        if payment.received_crypto >= payment.expected_crypto:
             payment.filled_at = timezone.now()
             payment.save()
 
@@ -234,7 +234,7 @@ class DepositViewSet(ModelViewSet):
             transaction = {
                 "sender": serializer.validated_data["sender"],
                 "receiver": serializer.validated_data["receiver"],
-                "amount": int(payment.received_amount),
+                "amount": int(payment.received_crypto),
                 "coin": serializer.validated_data["coin"].code,
                 "time": str(serializer.validated_data["block_date"]),
             }
