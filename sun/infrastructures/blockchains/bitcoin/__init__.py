@@ -191,7 +191,7 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         try:
             resp = self._rest_tatum.get(url=url)
         except HTTPError as e:
-            if 'Block not found' in e.strerror:
+            if 'block.not.found' in e.strerror:
                 raise BlockNotFoundError("block not found") from e
             else:
                 raise NetworkError(f"{e.errno}: {e.strerror}") from e
