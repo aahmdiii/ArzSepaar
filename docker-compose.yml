@@ -87,7 +87,6 @@ services:
       - NOW_NODES_API_KEY=${NOW_NODES_API_KEY?}
       - NETWORK=litecoin
       - WITNESS_TYPE=legacy
-      - FEE=1000
       - SYMBOL=LTC
       - REST_URL=https://ltcbook.nownodes.io/api/
       - RPC_URL=https://ltc.nownodes.io/
@@ -100,7 +99,6 @@ services:
       - NOW_NODES_API_KEY=${NOW_NODES_API_KEY?}
       - NETWORK=dash
       - WITNESS_TYPE=legacy
-      - FEE=1000
       - SYMBOL=DASH
       - REST_URL=https://dashbook.nownodes.io/api/
       - RPC_URL=https://dash.nownodes.io
