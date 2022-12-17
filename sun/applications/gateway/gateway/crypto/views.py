@@ -118,7 +118,7 @@ def calculate_total_transactions_income(shop_id: str) -> int:
     )
 
     orders_total_worth = countable_orders.aggregate(
-        Sum("fiat_amount")
+        Sum("expected_fiat")
     )["fiat_amount__sum"]
 
     orders_total_worth_int: int
@@ -133,7 +133,7 @@ def calculate_total_transactions_income(shop_id: str) -> int:
         ~Q(status=Order.Status.EXPIRED) and Q(shop=shop_id)
     )
     withdrawals_total_worth = countable_withdrawals.aggregate(
-        Sum("fiat_amount")
+        Sum("expected_fiat")
     )["fiat_amount__sum"]
 
     withdrawals_total_worth_int: int
@@ -223,7 +223,7 @@ class DepositViewSet(ModelViewSet):
         payment.save()
 
         order: Order = payment.order
-        order.fiat_paid += fiat_amount
+        order.received_fiat += fiat_amount
 
         if payment.received_crypto >= payment.expected_crypto:
             payment.filled_at = timezone.now()
@@ -360,7 +360,7 @@ class PublicOrderViewSet(RetrieveModelMixin, GenericViewSet):
                 detail=f"{network.name} network is not valid for selected coin",
             )
 
-        fiat_amount: int = order.fiat_amount
+        fiat_amount: int = order.expected_fiat
         # TODO: network fee and fluctuate should be added to expected amount
         expected_amount = (fiat_amount * 10 ** coin.decimals) // coin.price
 
@@ -462,12 +462,12 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
                 created_at__lt=request.query_params["created_at__lt"],
             )
 
-        orders_total_worth = countable_orders.aggregate(Sum("fiat_amount"))[
+        orders_total_worth = countable_orders.aggregate(Sum("expected_fiat"))[
             "fiat_amount__sum"
         ]
 
         orders_grouped_by = countable_orders.values("payments__network").annotate(
-            network_total=Sum("fiat_amount") / (10 ** PRICE_DECIMALS),
+            network_total=Sum("expected_fiat") / (10 ** PRICE_DECIMALS),
             network_name=F("payments__network__name"),
             coin_code=F("payments__coin__code"),
         )
@@ -601,7 +601,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
             status=Order.Status.FILLED,
             created_at__gt=start
         )
-        orders_total_worth = countable_orders.aggregate(Sum("fiat_amount"))[
+        orders_total_worth = countable_orders.aggregate(Sum("expected_fiat"))[
             "fiat_amount__sum"
         ]
 
