@@ -49,10 +49,15 @@ class BaseOrderSerializer(Serializer):
     id: UUIDField = UUIDField(read_only=True)
     reference: CharField = CharField(read_only=True)
     fiat_amount: SerializerMethodField = SerializerMethodField(read_only=True)
+    fiat_paid: SerializerMethodField = SerializerMethodField(read_only=True)
 
     @staticmethod
     def get_fiat_amount(obj):
         return f"{obj.fiat_amount / (10 ** PRICE_DECIMALS):f}"
+
+    @staticmethod
+    def get_fiat_paid(obj):
+        return f"{obj.get_fiat_paid / (10 ** PRICE_DECIMALS):f}"
 
 
 # region Core
