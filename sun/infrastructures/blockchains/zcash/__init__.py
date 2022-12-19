@@ -15,8 +15,8 @@ from sun.infrastructures.networks.http import HTTPError
 from sun.infrastructures.networks.jsonrpc import JsonRpc
 from sun.infrastructures.networks.rest import Rest
 
-BASE_URL = "https://zec.nownodes.io/api/"
-BASE_URL_TESTNET = "https://zec-testnet.nownodes.io/api/"
+BASE_URL = "https://zecbook.nownodes.io/api/"
+BASE_URL_TESTNET = "https://zecbook-testnet.nownodes.io/api/"
 RPC_BASE_URL = "https://zec.nownodes.io/"
 RPC_BASE_URL_TESTNET = "https://zec-testnet.nownodes.io/"
 
