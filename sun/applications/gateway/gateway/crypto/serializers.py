@@ -52,7 +52,7 @@ class BaseOrderSerializer(Serializer):
 
     @staticmethod
     def get_fiat_amount(obj):
-        return f"{obj.expected_fiat / (10 ** PRICE_DECIMALS):f}"
+        return f"{obj.fiat_amount / (10 ** PRICE_DECIMALS):f}"
 
 
 # region Core
@@ -108,7 +108,7 @@ class OrderSerializer(BaseSerializer):
         fields = [
             *BaseSerializer.Meta.fields,
             "shop",
-            "expected_fiat",
+            "fiat_amount",
             "method",
             "status",
             "reference",
@@ -150,7 +150,7 @@ class DepositSerializer(BaseSerializer):
             "amount",
             "coin",
             "block_date",
-            "expected_fiat",
+            "fiat_amount",
         ]
 
 
@@ -325,7 +325,7 @@ class PublicTransactionSerializer(Serializer):
 
     @staticmethod
     def get_amount(obj):
-        return f"{obj.expected_fiat / (10 ** PRICE_DECIMALS):f}"
+        return f"{obj.fiat_amount / (10 ** PRICE_DECIMALS):f}"
 
     # endregion
 
@@ -386,7 +386,7 @@ class SelfPaymentSerializer(PublicPaymentSerializer):
         model = Payment
         fields = [
             *PublicPaymentSerializer.Meta.fields,
-            "expected_fiat",
+            "fiat_amount",
             "status",
             "reference",
             "created_at",
@@ -394,7 +394,7 @@ class SelfPaymentSerializer(PublicPaymentSerializer):
 
     @staticmethod
     def get_fiat_amount(obj):
-        return f"{obj.order.expected_fiat / (10 ** PRICE_DECIMALS):f}"
+        return f"{obj.order.fiat_amount / (10 ** PRICE_DECIMALS):f}"
 
 
 class SelfDepositSerializer(ModelSerializer):
@@ -402,7 +402,7 @@ class SelfDepositSerializer(ModelSerializer):
 
     @staticmethod
     def get_fiat_amount(obj):
-        return f"{obj.expected_fiat / (10 ** PRICE_DECIMALS):f}"
+        return f"{obj.fiat_amount / (10 ** PRICE_DECIMALS):f}"
 
     class Meta:
         model = Deposit
@@ -411,7 +411,7 @@ class SelfDepositSerializer(ModelSerializer):
             "created_at",
             "transaction_hash",
             "sender",
-            "expected_fiat",
+            "fiat_amount",
         ]
 
 

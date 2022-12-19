@@ -63,7 +63,7 @@ class Command(BaseCommand):
             withdraw["network"] = coin.networks.order_by('?').first()
 
             amount = randint(1, 2200)
-            withdraw["expected_fiat"] = amount * 10 ** PRICE_DECIMALS
+            withdraw["fiat_amount"] = amount * 10 ** PRICE_DECIMALS
             withdraw["expected_amount"] = amount * 10 ** coin.decimals
 
             is_successful = uniform(0, 100) > self.UNSUCCESSFUL_RATE

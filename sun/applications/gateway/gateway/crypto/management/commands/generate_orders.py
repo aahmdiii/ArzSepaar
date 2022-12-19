@@ -87,7 +87,7 @@ class Command(BaseCommand):
             order["modified_at"] = month.format(str_day, str_hour)
             price = self.PRICES[randint(0, len(self.PRICES) - 1)]
             price *= 10 ** PRICE_DECIMALS
-            order["expected_fiat"] = price
+            order["fiat_amount"] = price
             order_obj = Order(**order)
             order_obj.save()
 
@@ -127,7 +127,7 @@ class Command(BaseCommand):
                 "amount": received_amount,
                 "block_date": payment_obj.created_at,
                 "coin": coin,
-                "expected_fiat": (received_amount * coin.price) // (10 ** coin.decimals),
+                "fiat_amount": (received_amount * coin.price) // (10 ** coin.decimals),
             }
             deposit_obj = Deposit(**deposit)
             deposit_obj.save()
