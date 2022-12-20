@@ -133,7 +133,7 @@ class PaymentSerializer(BaseSerializer):
             "address",
             "private_key",
             "deposited_at",
-            "filled_at",
+            "completed_at",
             "expired_at",
             "due_date",
             "status",

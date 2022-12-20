@@ -17,7 +17,7 @@ class PaymentFilter(TypedDict, total=False):
     due_date__gt: str
     address: str
     expired_at__isnull: str
-    filled_at__isnull: str
+    completed_at__isnull: str
 
 
 class GatewayAdapter:
@@ -60,7 +60,7 @@ class GatewayAdapter:
                 "network__name": network,
                 "due_date__gt": now,
                 "expired_at__isnull": 'true',
-                "filled_at__isnull": 'true',
+                "completed_at__isnull": 'true',
             },
         )
 

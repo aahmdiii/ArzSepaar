@@ -68,7 +68,7 @@ class Command(BaseCommand):
 
         payment_template = {
             "deposited_at": None,
-            "filled_at": None,
+            "completed_at": None,
             "expired_at": None,
         }
 
@@ -135,7 +135,7 @@ class Command(BaseCommand):
 
             if is_successful:
                 payment_obj.deposited_at = month.format(str_day, str_hour)
-                payment_obj.filled_at = month.format(str_day, str_hour)
+                payment_obj.completed_at = month.format(str_day, str_hour)
             else:
                 payment_obj.expired_at = month.format(str_day, str_hour)
 

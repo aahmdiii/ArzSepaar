@@ -184,7 +184,7 @@ class PaymentViewSet(ModelViewSet):
         "coin": ["exact"],
         "coin__name": ["exact"],
         "created_at": ["gt"],
-        "filled_at": ["isnull"],
+        "completed_at": ["isnull"],
         "expired_at": ["isnull"],
         "due_date": ["lt", "gt"],
     }
@@ -226,7 +226,7 @@ class DepositViewSet(ModelViewSet):
         order.fiat_paid += fiat_amount
 
         if payment.received_amount >= payment.expected_amount:
-            payment.filled_at = timezone.now()
+            payment.completed_at = timezone.now()
             payment.save()
 
             # TODO: We really should use an adapter here

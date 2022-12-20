@@ -161,9 +161,14 @@ class Order(BaseAbstractModel):
 
     class Status(IntegerChoices):
         NEW: int = 1
-        PARTIALLY_FILLED: int = 2
-        FILLED: int = 3
+        PENDING: int = 2
+        CONFIRMING: int = 3
         EXPIRED: int = 4
+        COMPLETED: int = 5
+        REJECTED: int = 6
+        REFUNDING: int = 7
+        REFUNDED: int = 8
+        CANCELED: int = 9
 
     reference: TextField = TextField(max_length=8, null=True)
     shop: ForeignKey = ForeignKey(
@@ -207,13 +212,6 @@ class Order(BaseAbstractModel):
 
 
 class Payment(BaseAbstractModel):
-    class Status(IntegerChoices):
-        NEW: int = 1
-        PARTIALLY_FILLED: int = 2
-        FILLED: int = 3
-        EXPIRED: int = 4
-        CANCELED: int = 5
-
     order: ForeignKey = ForeignKey(
         to=Order,
         on_delete=RESTRICT,
@@ -245,31 +243,23 @@ class Payment(BaseAbstractModel):
     address: TextField = TextField(unique=True, db_index=True)
     private_key: TextField = TextField()
     deposited_at: DateTimeField = DateTimeField(null=True)
-    filled_at: DateTimeField = DateTimeField(null=True)
+    completed_at: DateTimeField = DateTimeField(null=True)
     expired_at: DateTimeField = DateTimeField(null=True)
-    canceled_at: DateTimeField = DateTimeField(null=True)
     due_date: DateTimeField = DateTimeField(null=True)
-    status: SmallIntegerField = SmallIntegerField(
-        choices=Status.choices,
-        default=Status.NEW,
-        db_index=True,
-    )
 
     def save(self, *args, **kwargs):
         if self._state.adding:
+            self.order.status = Order.Status.PENDING
+
             network: Network = self.network
             order_expiration: int = network.order_expiration
             due_date = timezone.now() + timedelta(seconds=order_expiration)
             self.due_date = due_date
 
         if self.expired_at:
-            self.status = Payment.Status.EXPIRED
-        elif self.canceled_at:
-            self.status = Payment.Status.CANCELED
-        elif self.filled_at:
-            self.status = Payment.Status.FILLED
-        elif self.deposited_at:
-            self.status = Payment.Status.PARTIALLY_FILLED
+            self.order.status = Order.Status.EXPIRED
+        elif self.completed_at:
+            self.order.status = Order.Status.COMPLETED
 
         return super().save(*args, **kwargs)
 
