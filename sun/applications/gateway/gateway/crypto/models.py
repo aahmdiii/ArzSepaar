@@ -152,6 +152,59 @@ class Coin(BaseAbstractModel):
         return price
 
 
+class Payment(BaseAbstractModel):
+    order: ForeignKey = ForeignKey(
+        to='Order',
+        on_delete=RESTRICT,
+        related_name="payments",
+        db_index=True,
+    )
+    network: ForeignKey = ForeignKey(
+        to=Network,
+        on_delete=RESTRICT,
+        related_name="payments",
+        db_index=True,
+    )
+    coin: ForeignKey = ForeignKey(
+        to=Coin,
+        on_delete=RESTRICT,
+        related_name="payments",
+        db_index=True,
+    )
+    expected_amount: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+    )
+    received_amount: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+        null=False,
+        default=0,
+    )
+    address: TextField = TextField(unique=True, db_index=True)
+    private_key: TextField = TextField()
+    deposited_at: DateTimeField = DateTimeField(null=True)
+    completed_at: DateTimeField = DateTimeField(null=True)
+    expired_at: DateTimeField = DateTimeField(null=True)
+    due_date: DateTimeField = DateTimeField(null=True)
+
+    def save(self, *args, **kwargs):
+        if self._state.adding:
+            self.order.status = Order.Status.PENDING
+
+            network: Network = self.network
+            order_expiration: int = network.order_expiration
+            due_date = timezone.now() + timedelta(seconds=order_expiration)
+            self.due_date = due_date
+
+        if self.expired_at:
+            self.order.status = Order.Status.EXPIRED
+        elif self.completed_at:
+            self.order.status = Order.Status.COMPLETED
+
+        return super().save(*args, **kwargs)
+
+
 class Order(BaseAbstractModel):
     objects = OrderManager()
 
@@ -209,59 +262,6 @@ class Order(BaseAbstractModel):
             self.reference = reference
 
         super().save(*args, **kwargs)
-
-
-class Payment(BaseAbstractModel):
-    order: ForeignKey = ForeignKey(
-        to=Order,
-        on_delete=RESTRICT,
-        related_name="payments",
-        db_index=True,
-    )
-    network: ForeignKey = ForeignKey(
-        to=Network,
-        on_delete=RESTRICT,
-        related_name="payments",
-        db_index=True,
-    )
-    coin: ForeignKey = ForeignKey(
-        to=Coin,
-        on_delete=RESTRICT,
-        related_name="payments",
-        db_index=True,
-    )
-    expected_amount: DecimalField = DecimalField(
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=CRYPTO_DECIMAL_PLACES,
-    )
-    received_amount: DecimalField = DecimalField(
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=CRYPTO_DECIMAL_PLACES,
-        null=False,
-        default=0,
-    )
-    address: TextField = TextField(unique=True, db_index=True)
-    private_key: TextField = TextField()
-    deposited_at: DateTimeField = DateTimeField(null=True)
-    completed_at: DateTimeField = DateTimeField(null=True)
-    expired_at: DateTimeField = DateTimeField(null=True)
-    due_date: DateTimeField = DateTimeField(null=True)
-
-    def save(self, *args, **kwargs):
-        if self._state.adding:
-            self.order.status = Order.Status.PENDING
-
-            network: Network = self.network
-            order_expiration: int = network.order_expiration
-            due_date = timezone.now() + timedelta(seconds=order_expiration)
-            self.due_date = due_date
-
-        if self.expired_at:
-            self.order.status = Order.Status.EXPIRED
-        elif self.completed_at:
-            self.order.status = Order.Status.COMPLETED
-
-        return super().save(*args, **kwargs)
 
 
 class Deposit(BaseAbstractModel):
