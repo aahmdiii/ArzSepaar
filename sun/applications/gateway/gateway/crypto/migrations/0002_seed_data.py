@@ -10,98 +10,84 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
     btc = coin.objects.create(
         name="Bitcoin",
         code="BTC",
-        price=190082800000000,
         fluctuate=0.02,
         decimals=8,
     )
     eth = coin.objects.create(
         name="Ethereum",
         code="ETH",
-        price=11721500000000,
         fluctuate=0.02,
         decimals=18,
     )
     usdt = coin.objects.create(
         name="Tether",
         code="USDT",
-        price=10000000000,
         fluctuate=0.0,
         decimals=6,
     )
     bnb = coin.objects.create(
         name="BNB",
         code="BNB",
-        price=2701700000000,
         fluctuate=0.02,
         decimals=18,
     )
     usdc = coin.objects.create(
         name="USD Coin",
         code="USDC",
-        price=10000000000,
         fluctuate=0.0,
         decimals=6,
     )
     xrp = coin.objects.create(
         name="XRP",
         code="XRP",
-        price=3792000000,
         fluctuate=0.0,
         decimals=6,
     )
     doge = coin.objects.create(
         name="Dogecoin",
         code="DOGE",
-        price=950700000,
         fluctuate=0.0,
         decimals=8,
     )
     ltc = coin.objects.create(
         name="Litecoin",
         code="LTC",
-        price=719400000000,
         fluctuate=0.0,
         decimals=8,
     )
     trx = coin.objects.create(
         name="Tron",
         code="TRX",
-        price=597400000,
         fluctuate=0.02,
         decimals=6,
     )
     xmr = coin.objects.create(
         name="Monero",
         code="XMR",
-        price=1356399999999,
         fluctuate=0.0,
         decimals=12,
     )
     bch = coin.objects.create(
         name="Bitcoin Cash",
         code="BCH",
-        price=1086400000000,
         fluctuate=0.0,
         decimals=8,
     )
     zec = coin.objects.create(
         name="Zcash",
         code="ZEC",
-        price=394700000000,
         fluctuate=0.0,
         decimals=8,
     )
     dash = coin.objects.create(
         name="Dash",
         code="DASH",
-        price=394799999999,
         fluctuate=0.0,
         decimals=8,
     )
     busd = coin.objects.create(
         name="Binance USD",
         code="BUSD",
-        price=10000000000,
         fluctuate=0.0,
         decimals=18,
     )
