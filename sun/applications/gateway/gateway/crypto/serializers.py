@@ -136,7 +136,6 @@ class PaymentSerializer(BaseSerializer):
             "completed_at",
             "expired_at",
             "due_date",
-            "status",
         ]
 
 
