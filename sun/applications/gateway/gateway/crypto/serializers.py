@@ -57,7 +57,7 @@ class BaseOrderSerializer(Serializer):
 
     @staticmethod
     def get_fiat_paid(obj):
-        return f"{obj.get_fiat_paid / (10 ** PRICE_DECIMALS):f}"
+        return f"{obj.fiat_paid / (10 ** PRICE_DECIMALS):f}"
 
 
 # region Core
