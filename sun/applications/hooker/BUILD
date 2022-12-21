@@ -3,7 +3,7 @@ python_sources(
     dependencies=[
         "3rdparty:reqs#environs",
         "sun/interfaces/log",
-        "sun/infrastructures/networks/rest",
+        "sun/infrastructures/networks/http",
         "sun/infrastructures/queue/rabbit",
     ],
 )
