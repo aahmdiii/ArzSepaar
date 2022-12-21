@@ -167,7 +167,7 @@ class WithdrawalSerializer(BaseSerializer):
             "network",
             "coin",
             "fiat_amount",
-            "expected_crypto",
+            "expected_amount",
             "address",
             "delivered_at",
             "failed_at",
@@ -401,11 +401,11 @@ class SelfPaymentSerializer(PublicPaymentSerializer):
 
 
 class SelfDepositSerializer(ModelSerializer):
-    expected_fiat: SerializerMethodField = SerializerMethodField()
+    fiat_amount: SerializerMethodField = SerializerMethodField()
 
     @staticmethod
-    def get_expected_fiat(obj):
-        return f"{obj.expected_fiat / (10 ** PRICE_DECIMALS):f}"
+    def get_fiat_amount(obj):
+        return f"{obj.fiat_amount / (10 ** PRICE_DECIMALS):f}"
 
     class Meta:
         model = Deposit
@@ -442,7 +442,7 @@ class SelfWithdrawalSerializer(ModelSerializer):
             "coin",
             "shop",
             "address",
-            "expected_crypto",
+            "expected_amount",
             "transaction_hash",
             "delivered_at",
             "note",
