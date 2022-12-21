@@ -48,16 +48,16 @@ class BaseSerializer(ModelSerializer):
 class BaseOrderSerializer(Serializer):
     id: UUIDField = UUIDField(read_only=True)
     reference: CharField = CharField(read_only=True)
-    fiat_amount: SerializerMethodField = SerializerMethodField(read_only=True)
-    fiat_paid: SerializerMethodField = SerializerMethodField(read_only=True)
+    expected_fiat: SerializerMethodField = SerializerMethodField(read_only=True)
+    received_fiat: SerializerMethodField = SerializerMethodField(read_only=True)
 
     @staticmethod
-    def get_fiat_amount(obj):
-        return f"{obj.fiat_amount / (10 ** PRICE_DECIMALS):f}"
+    def get_expected_fiat(obj):
+        return f"{obj.expected_fiat / (10 ** PRICE_DECIMALS):f}"
 
     @staticmethod
-    def get_fiat_paid(obj):
-        return f"{obj.fiat_paid / (10 ** PRICE_DECIMALS):f}"
+    def get_received_fiat(obj):
+        return f"{obj.received_fiat / (10 ** PRICE_DECIMALS):f}"
 
 
 # region Core
@@ -113,7 +113,7 @@ class OrderSerializer(BaseSerializer):
         fields = [
             *BaseSerializer.Meta.fields,
             "shop",
-            "fiat_amount",
+            "expected_fiat",
             "method",
             "status",
             "reference",
@@ -128,8 +128,8 @@ class PaymentSerializer(BaseSerializer):
             "order",
             "network",
             "coin",
-            "expected_amount",
-            "received_amount",
+            "expected_crypto",
+            "received_crypto",
             "address",
             "private_key",
             "deposited_at",
@@ -167,7 +167,7 @@ class WithdrawalSerializer(BaseSerializer):
             "network",
             "coin",
             "fiat_amount",
-            "expected_amount",
+            "expected_crypto",
             "address",
             "delivered_at",
             "failed_at",
@@ -263,7 +263,7 @@ class PublicPaymentSerializer(BaseSerializer):
     network_name: CharField = CharField(source="network.name")
     coin_name: CharField = CharField(source="coin.name")
     coin_code: CharField = CharField(source="coin.code")
-    expected_amount: SerializerMethodField = SerializerMethodField()
+    expected_crypto: SerializerMethodField = SerializerMethodField()
 
     class Meta:
         model = Payment
@@ -272,14 +272,14 @@ class PublicPaymentSerializer(BaseSerializer):
             "network_name",
             "coin_name",
             "coin_code",
-            "expected_amount",
+            "expected_crypto",
             "address",
             "due_date",
         ]
 
     @staticmethod
-    def get_expected_amount(obj):
-        return f"{obj.expected_amount / (10 ** obj.coin.decimals):f}"
+    def get_expected_crypto(obj):
+        return f"{obj.expected_crypto / (10 ** obj.coin.decimals):f}"
 
 
 class PublicNetworkFeeSerializer(ModelSerializer):
@@ -328,7 +328,7 @@ class PublicTransactionSerializer(Serializer):
 
     @staticmethod
     def get_amount(obj):
-        return f"{obj.fiat_amount / (10 ** PRICE_DECIMALS):f}"
+        return f"{obj.expected_fiat / (10 ** PRICE_DECIMALS):f}"
 
     # endregion
 
@@ -381,7 +381,7 @@ class SelfOrderSerializer(BaseOrderSerializer):
 
 
 class SelfPaymentSerializer(PublicPaymentSerializer):
-    fiat_amount: SerializerMethodField = SerializerMethodField()
+    expected_fiat: SerializerMethodField = SerializerMethodField()
     status: CharField = CharField(source='order.get_status_display', read_only=True)
     reference: CharField = CharField(source='order.reference', read_only=True)
 
@@ -389,23 +389,23 @@ class SelfPaymentSerializer(PublicPaymentSerializer):
         model = Payment
         fields = [
             *PublicPaymentSerializer.Meta.fields,
-            "fiat_amount",
+            "expected_fiat",
             "status",
             "reference",
             "created_at",
         ]
 
     @staticmethod
-    def get_fiat_amount(obj):
-        return f"{obj.order.fiat_amount / (10 ** PRICE_DECIMALS):f}"
+    def get_expected_fiat(obj):
+        return f"{obj.order.expected_fiat / (10 ** PRICE_DECIMALS):f}"
 
 
 class SelfDepositSerializer(ModelSerializer):
-    fiat_amount: SerializerMethodField = SerializerMethodField()
+    expected_fiat: SerializerMethodField = SerializerMethodField()
 
     @staticmethod
-    def get_fiat_amount(obj):
-        return f"{obj.fiat_amount / (10 ** PRICE_DECIMALS):f}"
+    def get_expected_fiat(obj):
+        return f"{obj.expected_fiat / (10 ** PRICE_DECIMALS):f}"
 
     class Meta:
         model = Deposit
@@ -442,7 +442,7 @@ class SelfWithdrawalSerializer(ModelSerializer):
             "coin",
             "shop",
             "address",
-            "expected_amount",
+            "expected_crypto",
             "transaction_hash",
             "delivered_at",
             "note",

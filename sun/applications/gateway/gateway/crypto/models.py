@@ -180,8 +180,8 @@ class Order(BaseAbstractModel):
         related_name="orders",
         db_index=True,
     )
-    fiat_amount: BigIntegerField = BigIntegerField()
-    fiat_paid: BigIntegerField = BigIntegerField(default=0)
+    expected_fiat: BigIntegerField = BigIntegerField()
+    received_fiat: BigIntegerField = BigIntegerField(default=0)
     method: SmallIntegerField = SmallIntegerField(
         choices=Method.choices,
     )
@@ -192,7 +192,7 @@ class Order(BaseAbstractModel):
     )
 
     def __str__(self) -> str:
-        return f"${self.fiat_amount} {self.shop.name}"
+        return f"${self.expected_fiat} {self.shop.name}"
 
     def natural_key(self) -> tuple:
         return self.reference,
@@ -232,11 +232,11 @@ class Payment(BaseAbstractModel):
         related_name="payments",
         db_index=True,
     )
-    expected_amount: DecimalField = DecimalField(
+    expected_crypto: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
     )
-    received_amount: DecimalField = DecimalField(
+    received_crypto: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
         null=False,

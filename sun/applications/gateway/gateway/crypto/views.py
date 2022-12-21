@@ -119,8 +119,8 @@ def calculate_total_transactions_income(shop_id: str) -> int:
     )
 
     orders_total_worth = countable_orders.aggregate(
-        Sum("fiat_amount")
-    )["fiat_amount__sum"]
+        Sum("expected_fiat")
+    )["expected_fiat__sum"]
 
     orders_total_worth_int: int
     if orders_total_worth is None:
@@ -218,15 +218,15 @@ class DepositViewSet(ModelViewSet):
         serializer.save(payment=payment, fiat_amount=fiat_amount)
 
         # cast value and calculate the received amount
-        payment.received_amount += amount
+        payment.received_crypto += amount
         if not payment.deposited_at:
             payment.deposited_at = timezone.now()
         payment.save()
 
         order: Order = payment.order
-        order.fiat_paid += fiat_amount
+        order.received_fiat += fiat_amount
 
-        if payment.received_amount >= payment.expected_amount:
+        if payment.received_crypto >= payment.expected_crypto:
             payment.completed_at = timezone.now()
             payment.save()
 
@@ -235,7 +235,7 @@ class DepositViewSet(ModelViewSet):
             transaction = {
                 "sender": serializer.validated_data["sender"],
                 "receiver": serializer.validated_data["receiver"],
-                "amount": int(payment.received_amount),
+                "amount": int(payment.received_crypto),
                 "coin": serializer.validated_data["coin"].code,
                 "time": str(serializer.validated_data["block_date"]),
             }
@@ -363,15 +363,15 @@ class PublicOrderViewSet(RetrieveModelMixin, GenericViewSet):
                 detail=f"{network.name} network is not valid for selected coin",
             )
 
-        fiat_amount: int = order.fiat_amount
+        expected_fiat: int = order.expected_fiat
         # TODO: network fee and fluctuate should be added to expected amount
-        expected_amount = (fiat_amount * 10 ** coin.decimals) // coin.price
+        expected_crypto = (expected_fiat * 10 ** coin.decimals) // coin.price
 
         payment = Payment(
             order=order,
             network=network,
             coin=coin,
-            expected_amount=expected_amount,
+            expected_crypto=expected_crypto,
             private_key=wallet["private_key"],
             address=wallet["address"],
         )
@@ -465,12 +465,12 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
                 created_at__lt=request.query_params["created_at__lt"],
             )
 
-        orders_total_worth = countable_orders.aggregate(Sum("fiat_amount"))[
-            "fiat_amount__sum"
+        orders_total_worth = countable_orders.aggregate(Sum("expected_fiat"))[
+            "expected_fiat__sum"
         ]
 
         orders_grouped_by = countable_orders.values("payment__network").annotate(
-            network_total=Sum("fiat_amount") / (10 ** PRICE_DECIMALS),
+            network_total=Sum("expected_fiat") / (10 ** PRICE_DECIMALS),
             network_name=F("payment__network__name"),
             coin_code=F("payment__coin__code"),
         )
@@ -604,8 +604,8 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
             status=Order.Status.COMPLETED,
             created_at__gt=start,
         )
-        orders_total_worth = countable_orders.aggregate(Sum("fiat_amount"))[
-            "fiat_amount__sum"
+        orders_total_worth = countable_orders.aggregate(Sum("expected_fiat"))[
+            "expected_fiat__sum"
         ]
 
         orders_total_worth_int: int
@@ -659,11 +659,11 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         if not shop.webhook_url:
             raise EmptyWebhook()
 
-        fiat_amount = int(validated_data["amount"] * 10 ** PRICE_DECIMALS)
+        expected_fiat = int(validated_data["amount"] * 10 ** PRICE_DECIMALS)
 
         order = Order.objects.create(
             shop=shop,
-            fiat_amount=fiat_amount,
+            expected_fiat=expected_fiat,
             method=Order.Method.ONLINE,
         )
 
@@ -742,21 +742,21 @@ class SelfWithdrawalViewSet(
                 message=f"{shop.name} shop does not belong to you"
             )
 
-        # calculate expected_amount
-        input_fiat_amount = serializer.validated_data["fiat_amount"]
-        serializer.validated_data["fiat_amount"] *= 10 ** PRICE_DECIMALS
+        # calculate expected_crypto
+        input_fiat_amount = serializer.validated_data["expected_fiat"]
+        serializer.validated_data["expected_fiat"] *= 10 ** PRICE_DECIMALS
         expected_amount = (
-            serializer.validated_data["fiat_amount"] /
+            serializer.validated_data["expected_fiat"] /
             coin.price * 10 ** coin.decimals
         )
-        serializer.validated_data["expected_amount"] = expected_amount
+        serializer.validated_data["expected_crypto"] = expected_amount
 
         # check withdraw validation wrt balance
         balance = calculate_total_transactions_income(shop_id=shop.id)
         if input_fiat_amount > balance:
             raise ValidationError("Withdraw value cannot be more than balance")
 
-        serializer.validated_data["expected_amount"] = expected_amount
+        serializer.validated_data["expected_crypto"] = expected_amount
         withdrawal = serializer.save()
 
         real_expected_amount = expected_amount / 10 ** coin.decimals

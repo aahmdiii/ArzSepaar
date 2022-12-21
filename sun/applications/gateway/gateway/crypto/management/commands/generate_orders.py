@@ -87,7 +87,7 @@ class Command(BaseCommand):
             order["modified_at"] = month.format(str_day, str_hour)
             price = self.PRICES[randint(0, len(self.PRICES) - 1)]
             price *= 10 ** PRICE_DECIMALS
-            order["fiat_amount"] = price
+            order["expected_fiat"] = price
             order_obj = Order(**order)
             order_obj.save()
 
@@ -99,7 +99,7 @@ class Command(BaseCommand):
             coin = Coin.objects.order_by('?').first()
             payment["coin"] = coin
             payment["network"] = coin.networks.order_by('?').first()
-            payment["expected_amount"] = (price * 10 ** coin.decimals) // coin.price
+            payment["expected_crypto"] = (price * 10 ** coin.decimals) // coin.price
             payment["private_key"] = get_sample_string(16)
             payment["address"] = get_sample_string(16)
             payment_obj = Payment(**payment)
@@ -108,10 +108,10 @@ class Command(BaseCommand):
             # decide whether payment is successful or not
             is_successful = uniform(0, 100) < self.UNSUCCESSFUL_RATE
             if is_successful:
-                received_amount = int(payment_obj.expected_amount - 0.1 * payment_obj.expected_amount)
+                received_amount = int(payment_obj.expected_crypto - 0.1 * payment_obj.expected_crypto)
                 received_amount = max(0, received_amount)
             else:
-                received_amount = int(payment_obj.expected_amount + 0.1 * payment_obj.expected_amount)
+                received_amount = int(payment_obj.expected_crypto + 0.1 * payment_obj.expected_crypto)
 
             # create deposit
 
@@ -131,7 +131,7 @@ class Command(BaseCommand):
             }
             deposit_obj = Deposit(**deposit)
             deposit_obj.save()
-            payment_obj.received_amount = received_amount
+            payment_obj.received_crypto = received_amount
 
             if is_successful:
                 payment_obj.deposited_at = month.format(str_day, str_hour)
