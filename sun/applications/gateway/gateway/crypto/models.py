@@ -3,6 +3,7 @@ from datetime import timedelta
 from random import sample
 from uuid import uuid4
 
+from django.db import IntegrityError
 from django.db.models import (
     RESTRICT,
     BigIntegerField,
@@ -26,6 +27,7 @@ from django.db.models.functions import Lower
 from django.utils import timezone
 
 from sun.applications.gateway.gateway.account.models import User
+from sun.applications.gateway.gateway.crypto.exceptions import Duplicate
 from sun.applications.gateway.gateway.crypto.managers import (
     CoinManager,
     NetworkManager,
@@ -261,7 +263,9 @@ class Payment(BaseAbstractModel):
         elif self.completed_at:
             self.order.status = Order.Status.COMPLETED
 
-        return super().save(*args, **kwargs)
+        self.order.save()
+
+        super().save(*args, **kwargs)
 
 
 class Deposit(BaseAbstractModel):
@@ -291,6 +295,14 @@ class Deposit(BaseAbstractModel):
 
     def natural_key(self) -> tuple:
         return self.transaction_hash,
+
+    def save(self, *args, **kwargs):
+        try:
+            super().save(*args, **kwargs)
+        except IntegrityError as e:
+            if str(e) == "UNIQUE constraint failed: crypto_deposit.payment_id":
+                raise Duplicate("duplicate deposit")
+            raise e
 
 
 class Withdrawal(BaseAbstractModel):

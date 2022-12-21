@@ -45,7 +45,7 @@ from sun.applications.gateway.gateway.crypto.exceptions import (
     InvalidCoin,
     InvalidNetwork,
     EmptyWebhook,
-    DuplicateOrder,
+    Duplicate,
 )
 from sun.applications.gateway.gateway.crypto.models import (
     Coin,
@@ -335,7 +335,7 @@ class PublicOrderViewSet(RetrieveModelMixin, GenericViewSet):
 
         order = get_object_or_404(Order, pk=pk)
         if hasattr(order, 'payment'):
-            raise DuplicateOrder()
+            raise Duplicate("duplicate payment, please create another order")
 
         # TODO: we can move this logic to adapter
         network = validated_data["network"]
