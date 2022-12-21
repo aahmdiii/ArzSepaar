@@ -48,6 +48,7 @@ class BaseSerializer(ModelSerializer):
 class BaseOrderSerializer(Serializer):
     id: UUIDField = UUIDField(read_only=True)
     reference: CharField = CharField(read_only=True)
+    status: CharField = CharField(source='get_status_display', read_only=True)
     expected_fiat: SerializerMethodField = SerializerMethodField(read_only=True)
     received_fiat: SerializerMethodField = SerializerMethodField(read_only=True)
 
@@ -376,7 +377,6 @@ class SelfShopGenerateOrderSerializer(Serializer):
 
 
 class SelfOrderSerializer(BaseOrderSerializer):
-    status: CharField = CharField(source='get_status_display', read_only=True)
     created_at: DateTimeField = DateTimeField(read_only=True)
 
 
@@ -448,4 +448,23 @@ class SelfWithdrawalSerializer(ModelSerializer):
             "note",
         ]
 
+
 # endregion
+
+
+class HookOrderSerializer(BaseOrderSerializer):
+    expected_crypto: SerializerMethodField = SerializerMethodField(read_only=True)
+    received_crypto: SerializerMethodField = SerializerMethodField(read_only=True)
+    network_name: CharField = CharField(source="payment.network.name", read_only=True)
+    coin_code: CharField = CharField(source="payment.coin.code", read_only=True)
+    shop_name: CharField = CharField(source="order.shop.name", read_only=True)
+    order_created_at: DateTimeField = DateTimeField(source="created_at", read_only=True)
+    payment_created_at: DateTimeField = DateTimeField(source="payment.created_at", read_only=True)
+
+    @staticmethod
+    def get_expected_crypto(obj):
+        return f"{obj.payment.expected_crypto / (10 ** obj.payment.coin.decimals):f}"
+
+    @staticmethod
+    def get_received_crypto(obj):
+        return f"{obj.payment.received_crypto / (10 ** obj.payment.coin.decimals):f}"

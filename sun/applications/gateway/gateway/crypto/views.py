@@ -82,6 +82,7 @@ from sun.applications.gateway.gateway.crypto.serializers import (
     SelfOrderSerializer,
     BaseOrderSerializer,
     SelfDepositSerializer,
+    HookOrderSerializer,
 )
 from sun.applications.gateway.gateway.crypto.settings import (
     PRICE_DECIMALS,
@@ -252,12 +253,11 @@ class DepositViewSet(ModelViewSet):
 
             order: Order = payment.order
             shop: Shop = order.shop
+
+            hook_order = HookOrderSerializer(instance=order)
             hooker.publish_hook({
                 "url": shop.webhook_url,
-                "order": {
-                    "id": str(order.id),
-                    "reference": order.reference,
-                },
+                "order": hook_order.data,
             })
 
             send_queue.publish(transaction)
