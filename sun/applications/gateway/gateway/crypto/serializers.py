@@ -275,7 +275,6 @@ class PublicPaymentSerializer(BaseSerializer):
             "expected_amount",
             "address",
             "due_date",
-            "status",
         ]
 
     @staticmethod
@@ -383,7 +382,7 @@ class SelfOrderSerializer(BaseOrderSerializer):
 
 class SelfPaymentSerializer(PublicPaymentSerializer):
     fiat_amount: SerializerMethodField = SerializerMethodField()
-    status: CharField = CharField(source='get_status_display', read_only=True)
+    status: CharField = CharField(source='order.get_status_display', read_only=True)
     reference: CharField = CharField(source='order.reference', read_only=True)
 
     class Meta:

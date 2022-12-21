@@ -45,6 +45,7 @@ from sun.applications.gateway.gateway.crypto.exceptions import (
     InvalidCoin,
     InvalidNetwork,
     EmptyWebhook,
+    DuplicateOrder,
 )
 from sun.applications.gateway.gateway.crypto.models import (
     Coin,
@@ -114,7 +115,7 @@ def calculate_total_transactions_income(shop_id: str) -> int:
     # orders
     countable_orders = Order.objects.filter(
         shop=shop_id,
-        status=Order.Status.FILLED,
+        status=Order.Status.COMPLETED,
     )
 
     orders_total_worth = countable_orders.aggregate(
@@ -333,6 +334,8 @@ class PublicOrderViewSet(RetrieveModelMixin, GenericViewSet):
         validated_data = serializer.validated_data
 
         order = get_object_or_404(Order, pk=pk)
+        if hasattr(order, 'payment'):
+            raise DuplicateOrder()
 
         # TODO: we can move this logic to adapter
         network = validated_data["network"]
@@ -364,7 +367,7 @@ class PublicOrderViewSet(RetrieveModelMixin, GenericViewSet):
         # TODO: network fee and fluctuate should be added to expected amount
         expected_amount = (fiat_amount * 10 ** coin.decimals) // coin.price
 
-        payment = Payment.objects.create(
+        payment = Payment(
             order=order,
             network=network,
             coin=coin,
@@ -449,8 +452,8 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
 
         countable_orders = (
             orders
-            .prefetch_related("payments")
-            .filter(status=Order.Status.FILLED)
+            .prefetch_related("payment")
+            .filter(status=Order.Status.COMPLETED)
         )
 
         if "created_at__gt" in request.query_params:
@@ -466,10 +469,10 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
             "fiat_amount__sum"
         ]
 
-        orders_grouped_by = countable_orders.values("payments__network").annotate(
+        orders_grouped_by = countable_orders.values("payment__network").annotate(
             network_total=Sum("fiat_amount") / (10 ** PRICE_DECIMALS),
-            network_name=F("payments__network__name"),
-            coin_code=F("payments__coin__code"),
+            network_name=F("payment__network__name"),
+            coin_code=F("payment__coin__code"),
         )
 
         orders_grouped_by_extended = orders_grouped_by.annotate(
@@ -598,8 +601,8 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         start = timezone.now() - timedelta(days=30)
         countable_orders = Order.objects.filter(
             shop=pk,
-            status=Order.Status.FILLED,
-            created_at__gt=start
+            status=Order.Status.COMPLETED,
+            created_at__gt=start,
         )
         orders_total_worth = countable_orders.aggregate(Sum("fiat_amount"))[
             "fiat_amount__sum"

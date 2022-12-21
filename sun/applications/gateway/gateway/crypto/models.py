@@ -20,6 +20,7 @@ from django.db.models import (
     BooleanField,
     IntegerField,
     URLField,
+    OneToOneField,
 )
 from django.db.models.functions import Lower
 from django.utils import timezone
@@ -212,10 +213,9 @@ class Order(BaseAbstractModel):
 
 
 class Payment(BaseAbstractModel):
-    order: ForeignKey = ForeignKey(
-        to='Order',
+    order: OneToOneField = OneToOneField(
+        to=Order,
         on_delete=RESTRICT,
-        related_name="payments",
         db_index=True,
     )
     network: ForeignKey = ForeignKey(
@@ -265,10 +265,9 @@ class Payment(BaseAbstractModel):
 
 
 class Deposit(BaseAbstractModel):
-    payment: ForeignKey = ForeignKey(
+    payment: OneToOneField = OneToOneField(
         to=Payment,
         on_delete=RESTRICT,
-        related_name="deposits",
     )
     transaction_hash: TextField = TextField(unique=True)
     sender: TextField = TextField()

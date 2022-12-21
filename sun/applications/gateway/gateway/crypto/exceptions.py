@@ -24,3 +24,9 @@ class EmptyWebhook(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = 'webhook should not be empty'
     default_code = 'empty_webhook'
+
+
+class DuplicateOrder(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = 'duplicate payment, please create another order'
+    default_code = 'duplicate_order'
