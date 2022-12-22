@@ -22,7 +22,7 @@ def hooker(hook: dict):
             log.info(f'order {hook["order"]["id"]} "{hook["order"]["status"]}" has been sent ({resp.status_code})')
             break
         except Exception as e:
-            log.warn(e)
+            log.warning(e)
             sleep(5)
 
 
