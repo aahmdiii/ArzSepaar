@@ -200,9 +200,7 @@ class Order(BaseAbstractModel):
 
     @property
     def payment(self) -> 'Payment':
-        if hasattr(self, 'payment') and isinstance(self.payment, Payment):
-            return self.payment
-        raise EmptyPayment()
+        raise NotImplementedError()
 
     def standard_expected_fiat(self) -> float:
         return float(self.expected_fiat / (10 ** PRICE_DECIMALS))
