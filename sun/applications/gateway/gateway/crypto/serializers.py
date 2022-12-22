@@ -384,28 +384,46 @@ class SelfShopGenerateOrderSerializer(Serializer):
 
 
 class SelfOrderSerializer(BaseOrderSerializer):
+    network_name: CharField = SerializerMethodField()
+    coin_name: CharField = SerializerMethodField()
+    coin_code: CharField = SerializerMethodField()
+    expected_crypto: SerializerMethodField = SerializerMethodField()
+    received_crypto: SerializerMethodField = SerializerMethodField()
     created_at: DateTimeField = DateTimeField(read_only=True)
 
-
-class SelfPaymentSerializer(PublicPaymentSerializer):
-    expected_fiat: SerializerMethodField = SerializerMethodField()
-    status: CharField = CharField(source='order.get_status_display', read_only=True)
-    reference: CharField = CharField(source='order.reference', read_only=True)
-
-    class Meta:
-        model = Payment
-        fields = [
-            *PublicPaymentSerializer.Meta.fields,
-            "expected_fiat",
-            "status",
-            "reference",
-            "created_at",
-        ]
+    @staticmethod
+    def get_network_name(obj: Order):
+        if not hasattr(obj, 'payment'):
+            return None
+        return obj.payment.network.name
 
     @staticmethod
-    def get_expected_fiat(obj: Payment) -> str:
-        standard_expected_fiat = obj.order.standard_expected_fiat()
-        return f"{standard_expected_fiat:f}"
+    def get_coin_name(obj: Order):
+        if not hasattr(obj, 'payment'):
+            return None
+        return obj.payment.coin.name
+
+    @staticmethod
+    def get_coin_code(obj: Order):
+        if not hasattr(obj, 'payment'):
+            return None
+        return obj.payment.coin.code
+
+    @staticmethod
+    def get_expected_crypto(obj: Order):
+        if not hasattr(obj, 'payment'):
+            return None
+
+        expected_crypto = obj.payment.standard_expected_crypto()
+        return f"{expected_crypto:f}"
+
+    @staticmethod
+    def get_received_crypto(obj: Order):
+        if not hasattr(obj, 'payment'):
+            return None
+
+        received_crypto = obj.payment.standard_received_crypto()
+        return f"{received_crypto:f}"
 
 
 class SelfDepositSerializer(ModelSerializer):

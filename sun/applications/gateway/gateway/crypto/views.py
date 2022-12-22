@@ -77,7 +77,6 @@ from sun.applications.gateway.gateway.crypto.serializers import (
     SelfShopUpdateWithPasswordSerializer,
     SelfShopBalanceSerializer,
     SelfWithdrawalSerializer,
-    SelfPaymentSerializer,
     PublicFeeSerializer,
     SelfOrderSerializer,
     BaseOrderSerializer,
@@ -402,30 +401,21 @@ class PublicFeeViewSet(ReadOnlyModelViewSet):
 
 class SelfOrderViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated]
+    throttle_scope = 'self'
     queryset = Order.objects.all()
     serializer_class = SelfOrderSerializer
-
-    def get_queryset(self) -> QuerySet:
-        return self.queryset.filter(shop__owner=self.request.user.pk)
-
-
-class SelfPaymentViewSet(ReadOnlyModelViewSet):
-    permission_classes = [IsAuthenticated]
-    throttle_scope = 'self'
-    queryset = Payment.objects.all()
-    serializer_class = SelfPaymentSerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     filterset_fields = {
-        "order__shop": ["exact"],
-        "coin__code": ["exact"],
-        "order__reference": ["exact"],
-        "order__status": ["exact"],
+        "shop": ["exact"],
+        "payment__coin__code": ["exact"],
+        "reference": ["exact"],
+        "status": ["exact"],
         "created_at": ["gt", "lt"],
     }
     ordering_fields = ["created_at"]
 
     def get_queryset(self) -> QuerySet:
-        return self.queryset.filter(order__shop__owner=self.request.user.pk)
+        return self.queryset.filter(shop__owner=self.request.user.pk)
 
 
 class SelfShopViewSet(ReadOnlyModelViewSet):
