@@ -205,10 +205,10 @@ class Order(BaseAbstractModel):
         raise EmptyPayment()
 
     def standard_expected_fiat(self) -> float:
-        return self.expected_fiat / (10 ** PRICE_DECIMALS)
+        return float(self.expected_fiat / (10 ** PRICE_DECIMALS))
 
     def standard_received_fiat(self) -> float:
-        return self.received_fiat / (10 ** PRICE_DECIMALS)
+        return float(self.received_fiat / (10 ** PRICE_DECIMALS))
 
     def __str__(self) -> str:
         return f"${self.expected_fiat} {self.shop.name}"
@@ -272,13 +272,13 @@ class Payment(BaseAbstractModel):
         expected_crypto: int = self.expected_crypto
         decimals: int = self.coin.decimals
 
-        return expected_crypto / (10 ** decimals)
+        return float(expected_crypto / (10 ** decimals))
 
     def standard_received_crypto(self) -> float:
         received_crypto: int = self.received_crypto
         decimals: int = self.coin.decimals
 
-        return received_crypto / (10 ** decimals)
+        return float(received_crypto / (10 ** decimals))
 
     def save(self, *args, **kwargs):
         if self._state.adding:
