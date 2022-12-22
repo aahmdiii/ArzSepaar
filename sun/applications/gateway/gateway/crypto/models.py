@@ -32,7 +32,6 @@ from django.utils import timezone
 from sun.applications.gateway.gateway.account.models import User
 from sun.applications.gateway.gateway.crypto.exceptions import (
     Duplicate,
-    EmptyPayment,
 )
 from sun.applications.gateway.gateway.crypto.managers import (
     CoinManager,
@@ -49,23 +48,23 @@ from sun.applications.gateway.gateway.crypto.settings import (
     COIN_MARKET_CAP_API_URL,
     COIN_MARKET_CAP_SECRET_KEY,
     PRICE_DECIMALS,
+    RABBIT_URL,
+    HOOKER_QUEUE,
 )
 from sun.infrastructures.microservices.binance_api import (
     BinanceApiAdapter,
     BinanceConnectionError,
 )
 from sun.infrastructures.microservices.coin_market_cap import CoinMarketCapAdapter
+from sun.infrastructures.microservices.hooker import HookerAdapter
 
-# region helpers
-
+hooker = HookerAdapter(rabbit_url=RABBIT_URL, queue=HOOKER_QUEUE)
 binance = BinanceApiAdapter(BINANCE_API_URL)
 coin_market_cap = CoinMarketCapAdapter(
     coin_market_cap_api_url=COIN_MARKET_CAP_API_URL,
     coin_market_cap_secret_key=COIN_MARKET_CAP_SECRET_KEY,
 )
 
-
-# end region
 
 class BaseAbstractModel(Model):
     id: UUIDField = UUIDField(
@@ -229,6 +228,36 @@ class Order(BaseAbstractModel):
             self.reference = reference
 
         super().save(*args, **kwargs)
+
+        expected_crypto = None
+        received_crypto = None
+        network_name = None
+        coin_code = None
+        payment_created_at = None
+
+        if hasattr(self, 'payment'):
+            expected_crypto = self.payment.standard_expected_crypto()
+            received_crypto = self.payment.standard_received_crypto()
+            network_name = self.payment.network.name
+            coin_code = self.payment.coin.code
+            payment_created_at = str(self.payment.created_at)
+
+        hooker.publish_hook({
+            "url": self.shop.webhook_url,
+            "order": {
+                "id": str(self.id),
+                "reference": self.reference,
+                "status": self.status.name,
+                "expected_fiat": self.standard_expected_fiat(),
+                "received_fiat": self.standard_received_fiat(),
+                "expected_crypto": expected_crypto,
+                "received_crypto": received_crypto,
+                "network_name": network_name,
+                "coin_code": coin_code,
+                "order_created_at": str(self.created_at),
+                "payment_created_at": payment_created_at,
+            },
+        })
 
 
 class Payment(BaseAbstractModel):

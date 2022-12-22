@@ -88,10 +88,8 @@ from sun.applications.gateway.gateway.crypto.settings import (
     RABBIT_URL,
     WITHDRAW_RABBIT_QUEUE,
     FAKE_WALLET,
-    HOOKER_QUEUE,
     DISABLE_WITHDRAW,
 )
-from sun.infrastructures.microservices.hooker import HookerAdapter
 from sun.infrastructures.queue.rabbit import (
     RabbitConnection,
     RabbitAdapter,
@@ -104,8 +102,6 @@ withdraw_queue = RabbitAdapter(
     connection=rabbit_connection,
     queue=WITHDRAW_RABBIT_QUEUE,
 )
-
-hooker = HookerAdapter(rabbit_url=RABBIT_URL, queue=HOOKER_QUEUE)
 
 
 def calculate_total_transactions_income(shop_id: str) -> int:
@@ -219,9 +215,6 @@ class DepositViewSet(ModelViewSet):
 
         # cast value and calculate the received amount
         payment.received_crypto += amount
-        if not payment.deposited_at:
-            payment.deposited_at = timezone.now()
-        payment.save()
 
         order: Order = payment.order
         order.received_fiat += fiat_amount
@@ -249,26 +242,6 @@ class DepositViewSet(ModelViewSet):
                 connection=rabbit_connection,
                 queue=f"{network.queue_abbreviation}-bank-transactions",
             )
-
-            order: Order = payment.order
-            shop: Shop = order.shop
-
-            hooker.publish_hook({
-                "url": shop.webhook_url,
-                "order": {
-                    "id": str(order.id),
-                    "reference": order.reference,
-                    "status": order.status.name,
-                    "expected_fiat": order.standard_expected_fiat(),
-                    "received_fiat": order.standard_received_fiat(),
-                    "expected_crypto": order.payment.standard_expected_crypto(),
-                    "received_crypto": order.payment.standard_received_crypto(),
-                    "network_name": order.payment.network.name,
-                    "coin_code": order.payment.coin.code,
-                    "order_created_at": str(order.created_at),
-                    "payment_created_at": str(order.payment.created_at),
-                },
-            })
 
             send_queue.publish(transaction)
             bank_queue.publish(transaction)
