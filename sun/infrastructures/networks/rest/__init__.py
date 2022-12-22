@@ -34,7 +34,10 @@ class Rest(BaseHttpClient):
             _data = json.dumps(data)
 
         resp = super()._request(method=method, url=url, data=_data, headers=headers)
-        resp_dict = resp.json()
+
+        resp_dict: dict = {}
+        if resp.content:
+            resp_dict = resp.json()
 
         return resp_dict
 
@@ -44,5 +47,5 @@ class Rest(BaseHttpClient):
 
         return self._request(method="get", url=url_)
 
-    def post(self, *, url: str, data: dict) -> dict:
+    def post(self, *, url: str, data: dict = None) -> dict:
         return self._request(method="post", url=url, data=data)
