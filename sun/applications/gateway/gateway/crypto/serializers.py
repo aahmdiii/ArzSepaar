@@ -452,25 +452,4 @@ class SelfWithdrawalSerializer(ModelSerializer):
             "note",
         ]
 
-
 # endregion
-
-
-class HookOrderSerializer(BaseOrderSerializer):
-    expected_crypto: SerializerMethodField = SerializerMethodField(read_only=True)
-    received_crypto: SerializerMethodField = SerializerMethodField(read_only=True)
-    network_name: CharField = CharField(source="payment.network.name", read_only=True)
-    coin_code: CharField = CharField(source="payment.coin.code", read_only=True)
-    shop_name: CharField = CharField(source="order.shop.name", read_only=True)
-    order_created_at: DateTimeField = DateTimeField(source="created_at", read_only=True)
-    payment_created_at: DateTimeField = DateTimeField(source="payment.created_at", read_only=True)
-
-    @staticmethod
-    def get_expected_crypto(obj: Order):
-        standard_expected_crypto = obj.payment.standard_expected_crypto()
-        return f"{standard_expected_crypto:f}"
-
-    @staticmethod
-    def get_received_crypto(obj: Order):
-        standard_received_crypto = obj.payment.standard_received_crypto()
-        return f"{standard_received_crypto:f}"
