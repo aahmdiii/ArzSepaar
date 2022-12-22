@@ -1,7 +1,10 @@
+from datetime import timedelta
+
 from django.db.models import (
     Manager,
     Model,
 )
+from django.utils import timezone
 
 
 class ShopManager(Manager):
@@ -20,8 +23,31 @@ class NetworkManager(Manager):
 
 
 class OrderManager(Manager):
+    def update_expired_status(self):
+        now = timezone.now()
+        ago = now - timedelta(minutes=60)
+
+        self.get_queryset().filter(
+            created_at__lt=ago,
+            status=1,
+        ).update(
+            status=4,
+        )
+
     def get_by_natural_key(self, address: str) -> Model:
         return self.get(address=address)
+
+
+class PaymentManager(Manager):
+    def update_expired_date(self):
+        now = timezone.now()
+        self.get_queryset().filter(
+            due_date__lt=now,
+            completed_at__isnull=True,
+            expired_at__isnull=True,
+        ).update(
+            expired_at=now,
+        )
 
 
 class TransactionManager(Manager):

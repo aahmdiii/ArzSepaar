@@ -81,7 +81,7 @@ from sun.applications.gateway.gateway.crypto.serializers import (
     PublicFeeSerializer,
     SelfOrderSerializer,
     BaseOrderSerializer,
-    SelfDepositSerializer,
+    SelfDepositSerializer, EmptySerializer,
 )
 from sun.applications.gateway.gateway.crypto.settings import (
     PRICE_DECIMALS,
@@ -169,6 +169,16 @@ class OrderViewSet(ModelViewSet):
     queryset = Order.objects.all()
     serializer_class = OrderSerializer
 
+    @action(
+        methods=["post"],
+        detail=False,
+        serializer_class=EmptySerializer,
+        url_path="update-expired-status",
+    )
+    def update_expired_status(self, request: Request) -> Response:
+        Order.objects.update_expired_status()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
 
 class PaymentViewSet(ModelViewSet):
     queryset = Payment.objects.all()
@@ -185,6 +195,16 @@ class PaymentViewSet(ModelViewSet):
         "expired_at": ["isnull"],
         "due_date": ["lt", "gt"],
     }
+
+    @action(
+        methods=["post"],
+        detail=False,
+        serializer_class=EmptySerializer,
+        url_path="update-expired-date",
+    )
+    def update_expired_date(self, request: Request) -> Response:
+        Payment.objects.update_expired_date()
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class DepositViewSet(ModelViewSet):

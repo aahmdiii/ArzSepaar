@@ -39,7 +39,7 @@ from sun.applications.gateway.gateway.crypto.managers import (
     OrderManager,
     ShopManager,
     TransactionManager,
-    WithdrawalManager,
+    WithdrawalManager, PaymentManager,
 )
 from sun.applications.gateway.gateway.crypto.settings import (
     CRYPTO_DECIMAL_PLACES,
@@ -294,6 +294,8 @@ class Payment(BaseAbstractModel):
     completed_at: DateTimeField[datetime] = DateTimeField(null=True)
     expired_at: DateTimeField[datetime] = DateTimeField(null=True)
     due_date: DateTimeField[datetime] = DateTimeField(null=True)
+
+    objects = PaymentManager()
 
     def standard_expected_crypto(self) -> float:
         expected_crypto: int = self.expected_crypto

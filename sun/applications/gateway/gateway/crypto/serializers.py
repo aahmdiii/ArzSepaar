@@ -63,6 +63,10 @@ class BaseOrderSerializer(Serializer):
         return f"{standard_received_fiat:f}"
 
 
+class EmptySerializer(Serializer):
+    pass
+
+
 # region Core
 class ShopSerializer(BaseSerializer):
     name: CharField = CharField(
