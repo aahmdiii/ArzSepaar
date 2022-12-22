@@ -48,6 +48,7 @@ from sun.applications.gateway.gateway.crypto.settings import (
     BINANCE_API_URL,
     COIN_MARKET_CAP_API_URL,
     COIN_MARKET_CAP_SECRET_KEY,
+    PRICE_DECIMALS,
 )
 from sun.infrastructures.microservices.binance_api import (
     BinanceApiAdapter,
@@ -201,8 +202,13 @@ class Order(BaseAbstractModel):
     def payment(self) -> 'Payment':
         if hasattr(self, 'payment') and isinstance(self.payment, Payment):
             return self.payment
-        else:
-            raise EmptyPayment()
+        raise EmptyPayment()
+
+    def standard_expected_fiat(self) -> float:
+        return self.expected_fiat / (10 ** PRICE_DECIMALS)
+
+    def standard_received_fiat(self) -> float:
+        return self.received_fiat / (10 ** PRICE_DECIMALS)
 
     def __str__(self) -> str:
         return f"${self.expected_fiat} {self.shop.name}"

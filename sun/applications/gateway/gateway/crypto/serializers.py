@@ -53,12 +53,14 @@ class BaseOrderSerializer(Serializer):
     received_fiat: SerializerMethodField = SerializerMethodField(read_only=True)
 
     @staticmethod
-    def get_expected_fiat(obj):
-        return f"{obj.expected_fiat / (10 ** PRICE_DECIMALS):f}"
+    def get_expected_fiat(obj: Order):
+        standard_expected_fiat = obj.standard_expected_fiat()
+        return f"{standard_expected_fiat:f}"
 
     @staticmethod
-    def get_received_fiat(obj):
-        return f"{obj.received_fiat / (10 ** PRICE_DECIMALS):f}"
+    def get_received_fiat(obj: Order):
+        standard_received_fiat = obj.standard_received_fiat()
+        return f"{standard_received_fiat:f}"
 
 
 # region Core
@@ -397,8 +399,9 @@ class SelfPaymentSerializer(PublicPaymentSerializer):
         ]
 
     @staticmethod
-    def get_expected_fiat(obj):
-        return f"{obj.order.expected_fiat / (10 ** PRICE_DECIMALS):f}"
+    def get_expected_fiat(obj: Payment) -> str:
+        standard_expected_fiat = obj.order.standard_expected_fiat()
+        return f"{standard_expected_fiat:f}"
 
 
 class SelfDepositSerializer(ModelSerializer):
