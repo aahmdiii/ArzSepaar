@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta
+from datetime import datetime
 from typing import List, TypedDict
 
 from sun.entities import Wallet, TimedTransaction
@@ -21,13 +21,21 @@ class PaymentFilter(TypedDict, total=False):
 
 
 class GatewayAdapter:
-    coins = {}
+    _coins = {}
+
+    @property
+    def coins(self):
+        if self._coins:
+            return self._coins
+
+        coins = self.get_coins()
+        for coin in coins:
+            self._coins[coin["code"]] = coin["id"]
+
+        return self._coins
 
     def __init__(self, api_url: str):
         self.rest = Rest(base_url=api_url)
-        coins = self.get_coins()
-        for coin in coins:
-            self.coins[coin["code"]] = coin["id"]
 
     def get_coins(self) -> list:
         url = f'_api/coins/?limit=1000'
