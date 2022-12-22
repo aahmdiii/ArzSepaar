@@ -279,8 +279,9 @@ class PublicPaymentSerializer(BaseSerializer):
         ]
 
     @staticmethod
-    def get_expected_crypto(obj):
-        return f"{obj.expected_crypto / (10 ** obj.coin.decimals):f}"
+    def get_expected_crypto(obj: Payment):
+        expected_crypto = obj.standard_expected_crypto()
+        return f"{expected_crypto:f}"
 
 
 class PublicNetworkFeeSerializer(ModelSerializer):
@@ -462,9 +463,11 @@ class HookOrderSerializer(BaseOrderSerializer):
     payment_created_at: DateTimeField = DateTimeField(source="payment.created_at", read_only=True)
 
     @staticmethod
-    def get_expected_crypto(obj):
-        return f"{obj.payment.expected_crypto / (10 ** obj.payment.coin.decimals):f}"
+    def get_expected_crypto(obj: Order):
+        standard_expected_crypto = obj.payment.standard_expected_crypto()
+        return f"{standard_expected_crypto:f}"
 
     @staticmethod
-    def get_received_crypto(obj):
-        return f"{obj.payment.received_crypto / (10 ** obj.payment.coin.decimals):f}"
+    def get_received_crypto(obj: Order):
+        standard_received_crypto = obj.payment.standard_received_crypto()
+        return f"{standard_received_crypto:f}"

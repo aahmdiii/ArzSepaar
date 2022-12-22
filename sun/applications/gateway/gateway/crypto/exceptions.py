@@ -30,3 +30,9 @@ class Duplicate(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = 'duplicate record'
     default_code = 'duplicate_order'
+
+
+class EmptyPayment(APIException):
+    status_code = status.HTTP_500_INTERNAL_SERVER_ERROR
+    default_detail = 'Payment dose not exist'
+    default_code = 'empty_payment'

@@ -27,7 +27,10 @@ from django.db.models.functions import Lower
 from django.utils import timezone
 
 from sun.applications.gateway.gateway.account.models import User
-from sun.applications.gateway.gateway.crypto.exceptions import Duplicate
+from sun.applications.gateway.gateway.crypto.exceptions import (
+    Duplicate,
+    EmptyPayment,
+)
 from sun.applications.gateway.gateway.crypto.managers import (
     CoinManager,
     NetworkManager,
@@ -156,8 +159,6 @@ class Coin(BaseAbstractModel):
 
 
 class Order(BaseAbstractModel):
-    objects = OrderManager()
-
     class Method(IntegerChoices):
         ONLINE: int = 1
         MANUAL: int = 2
@@ -190,6 +191,15 @@ class Order(BaseAbstractModel):
         default=Status.NEW,
         db_index=True,
     )
+
+    objects = OrderManager()
+
+    @property
+    def payment(self) -> 'Payment':
+        if hasattr(self, 'payment') and isinstance(self.payment, Payment):
+            return self.payment
+        else:
+            raise EmptyPayment()
 
     def __str__(self) -> str:
         return f"${self.expected_fiat} {self.shop.name}"
@@ -248,6 +258,18 @@ class Payment(BaseAbstractModel):
     completed_at: DateTimeField = DateTimeField(null=True)
     expired_at: DateTimeField = DateTimeField(null=True)
     due_date: DateTimeField = DateTimeField(null=True)
+
+    def standard_expected_crypto(self) -> float:
+        expected_crypto: int = self.expected_crypto
+        decimals: int = self.coin.decimals
+
+        return expected_crypto / (10 ** decimals)
+
+    def standard_received_crypto(self) -> float:
+        received_crypto: int = self.received_crypto
+        decimals: int = self.coin.decimals
+
+        return received_crypto / (10 ** decimals)
 
     def save(self, *args, **kwargs):
         if self._state.adding:
