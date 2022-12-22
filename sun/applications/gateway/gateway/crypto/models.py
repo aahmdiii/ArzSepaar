@@ -1,6 +1,9 @@
+from __future__ import annotations
+
 import string
-from datetime import timedelta
+from datetime import timedelta, datetime
 from random import sample
+from typing import List
 from uuid import uuid4
 
 from django.db import IntegrityError
@@ -70,11 +73,11 @@ class BaseAbstractModel(Model):
         editable=False,
         db_index=True,
     )
-    created_at: DateTimeField = DateTimeField(
+    created_at: DateTimeField[datetime] = DateTimeField(
         auto_now_add=True,
         db_index=True,
     )
-    modified_at: DateTimeField = DateTimeField(
+    modified_at: DateTimeField[datetime] = DateTimeField(
         auto_now=True,
         db_index=True,
     )
@@ -84,16 +87,16 @@ class BaseAbstractModel(Model):
 
 
 class Shop(BaseAbstractModel):
-    name: TextField = TextField()
-    owner: ForeignKey = ForeignKey(
+    name: TextField[str] = TextField()
+    owner: ForeignKey[User] = ForeignKey(
         to=User,
         on_delete=RESTRICT,
         related_name="shops",
         db_index=True,
     )
-    active: BooleanField = BooleanField(default=True)
-    default: BooleanField = BooleanField(default=False)
-    webhook_url: URLField = URLField(null=True)
+    active: BooleanField[bool] = BooleanField(default=True)
+    default: BooleanField[bool] = BooleanField(default=False)
+    webhook_url: URLField[str] = URLField(null=True)
 
     objects = ShopManager()
 
@@ -110,14 +113,14 @@ class Shop(BaseAbstractModel):
 
 
 class Network(BaseAbstractModel):
-    name: TextField = TextField(unique=True)
-    api_endpoint: TextField = TextField()  # TODO: We can make it more dynamic
-    order_expiration: IntegerField = IntegerField(  # TODO: Rename this
+    name: TextField[str] = TextField(unique=True)
+    api_endpoint: TextField[str] = TextField()  # TODO: We can make it more dynamic
+    order_expiration: IntegerField[int] = IntegerField(  # TODO: Rename this
         default=1000,
         null=False,
         blank=False
     )
-    queue_abbreviation: TextField = TextField(null=False)  # TODO: we should remove this
+    queue_abbreviation: TextField[str] = TextField(null=False)  # TODO: we should remove this
 
     objects = NetworkManager()
 
@@ -129,11 +132,11 @@ class Network(BaseAbstractModel):
 
 
 class Coin(BaseAbstractModel):
-    name: TextField = TextField(unique=True)
-    code: TextField = TextField(unique=True)
-    fluctuate: FloatField = FloatField()
-    decimals: SmallIntegerField = SmallIntegerField()
-    networks: ManyToManyField = ManyToManyField(
+    name: TextField[str] = TextField(unique=True)
+    code: TextField[str] = TextField(unique=True)
+    fluctuate: FloatField[float] = FloatField()
+    decimals: SmallIntegerField[int] = SmallIntegerField()
+    networks: ManyToManyField[List[Network]] = ManyToManyField(
         to=Network,
         related_name="coins",
     )
@@ -174,19 +177,19 @@ class Order(BaseAbstractModel):
         REFUNDED: int = 8
         CANCELED: int = 9
 
-    reference: TextField = TextField(max_length=8, null=True)
-    shop: ForeignKey = ForeignKey(
+    reference: TextField[str] = TextField(max_length=8, null=True)
+    shop: ForeignKey[Shop] = ForeignKey(
         to=Shop,
         on_delete=RESTRICT,
         related_name="orders",
         db_index=True,
     )
-    expected_fiat: BigIntegerField = BigIntegerField()
-    received_fiat: BigIntegerField = BigIntegerField(default=0)
-    method: SmallIntegerField = SmallIntegerField(
+    expected_fiat: BigIntegerField[int] = BigIntegerField()
+    received_fiat: BigIntegerField[int] = BigIntegerField(default=0)
+    method: SmallIntegerField[int] = SmallIntegerField(
         choices=Method.choices,
     )
-    status: SmallIntegerField = SmallIntegerField(
+    status: SmallIntegerField[int] = SmallIntegerField(
         choices=Status.choices,
         default=Status.NEW,
         db_index=True,
@@ -225,39 +228,39 @@ class Order(BaseAbstractModel):
 
 
 class Payment(BaseAbstractModel):
-    order: OneToOneField = OneToOneField(
+    order: OneToOneField[Order] = OneToOneField(
         to=Order,
         on_delete=RESTRICT,
         db_index=True,
     )
-    network: ForeignKey = ForeignKey(
+    network: ForeignKey[Network] = ForeignKey(
         to=Network,
         on_delete=RESTRICT,
         related_name="payments",
         db_index=True,
     )
-    coin: ForeignKey = ForeignKey(
+    coin: ForeignKey[Coin] = ForeignKey(
         to=Coin,
         on_delete=RESTRICT,
         related_name="payments",
         db_index=True,
     )
-    expected_crypto: DecimalField = DecimalField(
+    expected_crypto: DecimalField[int] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
     )
-    received_crypto: DecimalField = DecimalField(
+    received_crypto: DecimalField[int] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
         null=False,
         default=0,
     )
-    address: TextField = TextField(unique=True, db_index=True)
-    private_key: TextField = TextField()
-    deposited_at: DateTimeField = DateTimeField(null=True)
-    completed_at: DateTimeField = DateTimeField(null=True)
-    expired_at: DateTimeField = DateTimeField(null=True)
-    due_date: DateTimeField = DateTimeField(null=True)
+    address: TextField[str] = TextField(unique=True, db_index=True)
+    private_key: TextField[str] = TextField()
+    deposited_at: DateTimeField[datetime] = DateTimeField(null=True)
+    completed_at: DateTimeField[datetime] = DateTimeField(null=True)
+    expired_at: DateTimeField[datetime] = DateTimeField(null=True)
+    due_date: DateTimeField[datetime] = DateTimeField(null=True)
 
     def standard_expected_crypto(self) -> float:
         expected_crypto: int = self.expected_crypto
@@ -291,24 +294,24 @@ class Payment(BaseAbstractModel):
 
 
 class Deposit(BaseAbstractModel):
-    payment: OneToOneField = OneToOneField(
+    payment: OneToOneField[Payment] = OneToOneField(
         to=Payment,
         on_delete=RESTRICT,
     )
-    transaction_hash: TextField = TextField(unique=True)
-    sender: TextField = TextField()
-    receiver: TextField = TextField()
-    amount: DecimalField = DecimalField(
+    transaction_hash: TextField[str] = TextField(unique=True)
+    sender: TextField[str] = TextField()
+    receiver: TextField[str] = TextField()
+    amount: DecimalField[int] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
     )
-    block_date: DateTimeField = DateTimeField()
+    block_date: DateTimeField[datetime] = DateTimeField()
     coin: ForeignKey = ForeignKey(
         to=Coin,
         on_delete=RESTRICT,
         related_name="deposits",
     )
-    fiat_amount: BigIntegerField = BigIntegerField(null=True)
+    fiat_amount: BigIntegerField[int] = BigIntegerField(null=True)
 
     objects = TransactionManager()
 
@@ -335,40 +338,38 @@ class Withdrawal(BaseAbstractModel):
         COMPLETED: int = 2
         FAILED: int = 3
 
-    shop: ForeignKey = ForeignKey(
+    shop: ForeignKey[Shop] = ForeignKey(
         to=Shop,
         on_delete=RESTRICT,
         related_name="withdrawals",
         db_index=True,
     )
-    network: ForeignKey = ForeignKey(
+    network: ForeignKey[Network] = ForeignKey(
         to=Network,
         on_delete=RESTRICT,
         related_name="withdrawals",
         db_index=True,
     )
-    coin: ForeignKey = ForeignKey(
+    coin: ForeignKey[Coin] = ForeignKey(
         to=Coin,
         on_delete=RESTRICT,
         related_name="withdrawals",
         db_index=True,
     )
-
-    fiat_amount: BigIntegerField = BigIntegerField()
-    expected_amount: DecimalField = DecimalField(
+    fiat_amount: BigIntegerField[int] = BigIntegerField()
+    expected_amount: DecimalField[int] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
     )
-    address: TextField = TextField(unique=True, db_index=True)
-    delivered_at: DateTimeField = DateTimeField(null=True)
-    failed_at: DateTimeField = DateTimeField(null=True)
-    failed_reason: TextField = TextField(null=True)
-    status: TextField = TextField(
+    address: TextField[str] = TextField(unique=True, db_index=True)
+    delivered_at: DateTimeField[datetime] = DateTimeField(null=True)
+    failed_at: DateTimeField[datetime] = DateTimeField(null=True)
+    failed_reason: TextField[str] = TextField(null=True)
+    status: TextField[str] = TextField(
         choices=Status.choices,
         default=Status.PENDING,
         db_index=True,
     )
-
-    external_reference: TextField = TextField(null=True)
-    transaction_hash: TextField = TextField(unique=True, null=True)
-    note: TextField = TextField(null=True)
+    external_reference: TextField[str] = TextField(null=True)
+    transaction_hash: TextField[str] = TextField(unique=True, null=True)
+    note: TextField[str] = TextField(null=True)

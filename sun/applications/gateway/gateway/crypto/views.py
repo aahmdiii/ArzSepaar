@@ -561,7 +561,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         data = {**data, "owner": request.user.id}
 
         # if boolean value is False
-        # it will not be sent to viewset
+        # it will not be sent to ViewSet
         if "active" not in data:
             data["active"] = False
 
