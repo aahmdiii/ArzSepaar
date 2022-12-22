@@ -442,6 +442,15 @@ services:
       - rabbit
       - bsc-api
       - gateway
+  scheduler:
+    image: ghcr.io/solarina/scheduler
+    restart: always
+    environment:
+      - GATEWAY_URL=http://gateway/
+      - BROKER_URL=redis://redis:6379/0
+    depends_on:
+      - redis
+      - gateway
   #  xrp-transporter:
   #    image: ghcr.io/solarina/transporter
   #    restart: always
