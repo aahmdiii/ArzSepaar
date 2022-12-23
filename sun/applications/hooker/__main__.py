@@ -2,7 +2,7 @@ import json
 from time import sleep
 
 from sun.applications.hooker.settings import RABBIT_URL, QUEUE
-from sun.infrastructures.networks.http import HttpClient
+from sun.infrastructures.networks.http import HttpClient, HTTPError
 from sun.infrastructures.queue.rabbit import RabbitConnection, RabbitAdapter
 from sun.interfaces.log import log
 
@@ -19,14 +19,17 @@ queue = RabbitAdapter(
 
 
 def hooker(hook: dict):
-    for _ in range(5):
+    for _ in range(3):
         try:
             data = json.dumps(hook["order"])
             resp = client.post(url=hook["url"], data=data)
             log.info(f'order {hook["order"]["id"]} "{hook["order"]["status"]}" has been sent ({resp.status_code})')
             break
         except Exception as e:
-            log.warning(e)
+            msg = f'Order {hook["order"]["id"]} to {hook["url"]} failed'
+            if isinstance(e, HTTPError):
+                msg += f" ({e.strerror})"
+            log.warning(msg)
             sleep(5)
 
 
