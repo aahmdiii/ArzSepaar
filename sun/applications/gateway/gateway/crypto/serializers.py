@@ -55,12 +55,12 @@ class BaseOrderSerializer(Serializer):
     @staticmethod
     def get_expected_fiat(obj: Order):
         standard_expected_fiat = obj.standard_expected_fiat()
-        return f"{standard_expected_fiat:f}"
+        return f"{standard_expected_fiat:.18f}"
 
     @staticmethod
     def get_received_fiat(obj: Order):
         standard_received_fiat = obj.standard_received_fiat()
-        return f"{standard_received_fiat:f}"
+        return f"{standard_received_fiat:.18f}"
 
 
 class EmptySerializer(Serializer):
@@ -287,7 +287,7 @@ class PublicPaymentSerializer(BaseSerializer):
     @staticmethod
     def get_expected_crypto(obj: Payment):
         expected_crypto = obj.standard_expected_crypto()
-        return f"{expected_crypto:f}"
+        return f"{expected_crypto:.18f}"
 
 
 class PublicNetworkFeeSerializer(ModelSerializer):
@@ -336,7 +336,7 @@ class PublicTransactionSerializer(Serializer):
 
     @staticmethod
     def get_amount(obj):
-        return f"{obj.expected_fiat / (10 ** PRICE_DECIMALS):f}"
+        return f"{obj.expected_fiat / (10 ** PRICE_DECIMALS):.18f}"
 
     # endregion
 
@@ -415,7 +415,7 @@ class SelfOrderSerializer(BaseOrderSerializer):
             return None
 
         expected_crypto = obj.payment.standard_expected_crypto()
-        return f"{expected_crypto:f}"
+        return f"{expected_crypto:.18f}"
 
     @staticmethod
     def get_received_crypto(obj: Order):
@@ -423,7 +423,7 @@ class SelfOrderSerializer(BaseOrderSerializer):
             return None
 
         received_crypto = obj.payment.standard_received_crypto()
-        return f"{received_crypto:f}"
+        return f"{received_crypto:.18f}"
 
 
 class SelfDepositSerializer(ModelSerializer):
@@ -431,7 +431,7 @@ class SelfDepositSerializer(ModelSerializer):
 
     @staticmethod
     def get_fiat_amount(obj):
-        return f"{obj.fiat_amount / (10 ** PRICE_DECIMALS):f}"
+        return f"{obj.fiat_amount / (10 ** PRICE_DECIMALS):.18f}"
 
     class Meta:
         model = Deposit

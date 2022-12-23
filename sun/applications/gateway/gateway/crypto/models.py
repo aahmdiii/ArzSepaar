@@ -236,8 +236,8 @@ class Order(BaseAbstractModel):
         payment_created_at = None
 
         if hasattr(self, 'payment'):
-            expected_crypto = self.payment.standard_expected_crypto()
-            received_crypto = self.payment.standard_received_crypto()
+            expected_crypto = f"{self.payment.standard_expected_crypto():.18f}"
+            received_crypto = f"{self.payment.standard_received_crypto():.18f}"
             network_name = self.payment.network.name
             coin_code = self.payment.coin.code
             payment_created_at = str(self.payment.created_at)
@@ -248,8 +248,8 @@ class Order(BaseAbstractModel):
                 "id": str(self.id),
                 "reference": self.reference,
                 "status": self.status.name,
-                "expected_fiat": self.standard_expected_fiat(),
-                "received_fiat": self.standard_received_fiat(),
+                "expected_fiat": f"{self.standard_expected_fiat():.18f}",
+                "received_fiat": f"{self.standard_received_fiat():.18f}",
                 "expected_crypto": expected_crypto,
                 "received_crypto": received_crypto,
                 "network_name": network_name,
