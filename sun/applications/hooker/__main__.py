@@ -26,7 +26,7 @@ def hooker(hook: dict):
             log.info(f'order {hook["order"]["id"]} "{hook["order"]["status"]}" has been sent ({resp.status_code})')
             break
         except Exception as e:
-            msg = f'Order {hook["order"]["id"]} to {hook["url"]} failed'
+            msg = f'order {hook["order"]["id"]} to {hook["url"]} failed'
             if isinstance(e, HTTPError):
                 msg += f" ({e.strerror})"
             log.warning(msg)
