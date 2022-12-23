@@ -7,7 +7,11 @@ from sun.infrastructures.queue.rabbit import RabbitConnection, RabbitAdapter
 from sun.interfaces.log import log
 
 connection = RabbitConnection(url=RABBIT_URL)
-client = HttpClient()
+client = HttpClient(
+    headers={
+        "content-type": "application/json",
+    },
+)
 queue = RabbitAdapter(
     connection=connection,
     queue=QUEUE,
