@@ -2,8 +2,7 @@ python_sources(
     name="lib",
     dependencies=[
         "3rdparty:reqs#environs",
-        "3rdparty:reqs#celery",
-        "sun/infrastructures/networks/http",
+        "sun/infrastructures/microservices/gateway",
         "sun/interfaces/log",
     ],
 )
