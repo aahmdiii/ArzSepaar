@@ -41,13 +41,15 @@ class OrderManager(Manager):
 class PaymentManager(Manager):
     def update_expired_date(self):
         now = timezone.now()
-        self.get_queryset().filter(
+        payments = self.get_queryset().filter(
             due_date__lt=now,
             completed_at__isnull=True,
             expired_at__isnull=True,
-        ).update(
-            expired_at=now,
         )
+
+        for payment in payments:
+            payment.expired_at = now
+            payment.save()
 
 
 class TransactionManager(Manager):
