@@ -118,10 +118,9 @@ class GatewayAdapter:
         result = self.rest.post(url=url, data=data)
         return result
 
-    def update_expired_date(self) -> None:
+    def update_expired_orders_and_payments(self) -> None:
         url = f'_api/payments/update-expired-date/'
         self.rest.post(url=url)
 
-    def update_expired_status(self) -> None:
-        url = f'_api/payments/update-expired-status/'
+        url = f'_api/orders/update-expired-status/'
         self.rest.post(url=url)
