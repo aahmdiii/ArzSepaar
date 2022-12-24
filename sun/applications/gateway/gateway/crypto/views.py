@@ -42,7 +42,6 @@ from rest_framework.viewsets import (
 
 from sun.applications.gateway.gateway.crypto.exceptions import (
     ServiceUnavailable,
-    InvalidCoin,
     InvalidNetwork,
     EmptyWebhook,
     Duplicate,
@@ -209,68 +208,6 @@ class PaymentViewSet(ModelViewSet):
 class DepositViewSet(ModelViewSet):
     queryset = Deposit.objects.all()
     serializer_class = DepositSerializer
-
-    def create(self, request, *args, **kwargs) -> Response:
-        # TODO: We do 3 database transaction here but they are not atomic
-        serializer = self.get_serializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-
-        # validate payment of the deposit
-        payment = get_object_or_404(
-            Payment,
-            address=serializer.validated_data["receiver"],
-        )
-        if payment.coin != serializer.validated_data["coin"]:
-            raise InvalidCoin()
-
-        # cast values and calculate the fiat amount
-        amount: int = serializer.validated_data["amount"]
-        price: int = serializer.validated_data["coin"].price
-        decimals: int = serializer.validated_data["coin"].decimals
-        fiat_amount = (amount * price) // (10 ** decimals)
-
-        # TODO: Maybe we can find a way to call the super
-        serializer.save(payment=payment, fiat_amount=fiat_amount)
-
-        # cast value and calculate the received amount
-        payment.received_crypto += amount
-
-        order: Order = payment.order
-        order.received_fiat += fiat_amount
-
-        if payment.received_crypto >= payment.expected_crypto:
-            payment.completed_at = timezone.now()
-            payment.save()
-
-            # TODO: We really should use an adapter here
-            # send signal to transporter to withdraw assets in small wallets
-            transaction = {
-                "sender": serializer.validated_data["sender"],
-                "receiver": serializer.validated_data["receiver"],
-                "amount": int(payment.received_crypto),
-                "coin": serializer.validated_data["coin"].code,
-                "time": str(serializer.validated_data["block_date"]),
-            }
-
-            network: Network = payment.network
-            send_queue = RabbitAdapter(
-                connection=rabbit_connection,
-                queue=f"{network.queue_abbreviation}-send-transactions",
-            )
-            bank_queue = RabbitAdapter(
-                connection=rabbit_connection,
-                queue=f"{network.queue_abbreviation}-bank-transactions",
-            )
-
-            send_queue.publish(transaction)
-            bank_queue.publish(transaction)
-
-        headers = self.get_success_headers(serializer.data)
-        return Response(
-            serializer.data,
-            status=status.HTTP_201_CREATED,
-            headers=headers,
-        )
 
 
 class WithdrawalViewSet(ModelViewSet):

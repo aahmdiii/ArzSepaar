@@ -27,11 +27,13 @@ from django.db.models import (
     OneToOneField,
 )
 from django.db.models.functions import Lower
+from django.shortcuts import get_object_or_404
 from django.utils import timezone
 
 from sun.applications.gateway.gateway.account.models import User
 from sun.applications.gateway.gateway.crypto.exceptions import (
     Duplicate,
+    InvalidCoin,
 )
 from sun.applications.gateway.gateway.crypto.managers import (
     CoinManager,
@@ -58,6 +60,7 @@ from sun.infrastructures.microservices.binance_api import (
 )
 from sun.infrastructures.microservices.coin_market_cap import CoinMarketCapAdapter
 from sun.infrastructures.microservices.hooker import HookerAdapter
+from sun.infrastructures.queue.rabbit import RabbitConnection, RabbitAdapter
 
 hooker = HookerAdapter(rabbit_url=RABBIT_URL, queue=HOOKER_QUEUE)
 binance = BinanceApiAdapter(BINANCE_API_URL)
@@ -65,6 +68,7 @@ coin_market_cap = CoinMarketCapAdapter(
     coin_market_cap_api_url=COIN_MARKET_CAP_API_URL,
     coin_market_cap_secret_key=COIN_MARKET_CAP_SECRET_KEY,
 )
+rabbit_connection = RabbitConnection(url=RABBIT_URL)
 
 
 class BaseAbstractModel(Model):
@@ -348,7 +352,7 @@ class Deposit(BaseAbstractModel):
         decimal_places=CRYPTO_DECIMAL_PLACES,
     )
     block_date: DateTimeField[datetime] = DateTimeField()
-    coin: ForeignKey = ForeignKey(
+    coin: ForeignKey[Coin] = ForeignKey(
         to=Coin,
         on_delete=RESTRICT,
         related_name="deposits",
@@ -364,12 +368,59 @@ class Deposit(BaseAbstractModel):
         return self.transaction_hash,
 
     def save(self, *args, **kwargs):
+        payment = get_object_or_404(
+            Payment,
+            address=self.receiver,
+        )
+
+        if payment.coin != self.coin:
+            raise InvalidCoin()
+
+        price: int = self.coin.price
+        decimals: int = self.coin.decimals
+        fiat_amount = (self.amount * price) // (10 ** decimals)
+
+        self.payment = payment
+        self.fiat_amount = fiat_amount
+
         try:
             super().save(*args, **kwargs)
         except IntegrityError as e:
             if str(e) == "UNIQUE constraint failed: crypto_deposit.payment_id":
                 raise Duplicate("duplicate deposit")
             raise e
+
+        payment.received_crypto += self.amount
+
+        order: Order = payment.order
+        order.received_fiat += fiat_amount
+
+        if payment.received_crypto >= payment.expected_crypto:
+            payment.completed_at = timezone.now()
+            payment.save()
+
+            # TODO: We really should use an adapter here
+            # send signal to transporter to withdraw assets in small wallets
+            transaction = {
+                "sender": self.sender,
+                "receiver": self.receiver,
+                "amount": int(payment.received_crypto),
+                "coin": self.coin.code,
+                "time": str(self.block_date),
+            }
+
+            network: Network = payment.network
+            send_queue = RabbitAdapter(
+                connection=rabbit_connection,
+                queue=f"{network.queue_abbreviation}-send-transactions",
+            )
+            bank_queue = RabbitAdapter(
+                connection=rabbit_connection,
+                queue=f"{network.queue_abbreviation}-bank-transactions",
+            )
+
+            send_queue.publish(transaction)
+            bank_queue.publish(transaction)
 
 
 class Withdrawal(BaseAbstractModel):
