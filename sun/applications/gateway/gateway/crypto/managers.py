@@ -54,7 +54,7 @@ class PaymentManager(Manager):
             payment.save()
 
 
-class TransactionManager(Manager):
+class DepositManager(Manager):
     def get_by_natural_key(self, transaction_hash: str) -> Model:
         return self.get(transaction_hash=transaction_hash)
 

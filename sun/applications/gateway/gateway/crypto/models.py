@@ -38,8 +38,9 @@ from sun.applications.gateway.gateway.crypto.managers import (
     NetworkManager,
     OrderManager,
     ShopManager,
-    TransactionManager,
-    WithdrawalManager, PaymentManager,
+    DepositManager,
+    WithdrawalManager,
+    PaymentManager,
 )
 from sun.applications.gateway.gateway.crypto.settings import (
     CRYPTO_DECIMAL_PLACES,
@@ -354,7 +355,7 @@ class Deposit(BaseAbstractModel):
     )
     fiat_amount: BigIntegerField[int] = BigIntegerField(null=True)
 
-    objects = TransactionManager()
+    objects = DepositManager()
 
     def __str__(self) -> str:
         return str(self.transaction_hash)
