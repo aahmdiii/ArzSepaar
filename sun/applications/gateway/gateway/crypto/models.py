@@ -242,12 +242,18 @@ class Order(BaseAbstractModel):
             coin_code = self.payment.coin.code
             payment_created_at = str(self.payment.created_at)
 
+        status = None
+        for choice in self.Status.choices:
+            value, name = choice
+            if value == self.status:
+                status = name.upper()
+
         hooker.publish_hook({
             "url": self.shop.webhook_url,
             "order": {
                 "id": str(self.id),
                 "reference": self.reference,
-                "status": self.status.name,
+                "status": status,
                 "expected_fiat": f"{self.standard_expected_fiat():.18f}",
                 "received_fiat": f"{self.standard_received_fiat():.18f}",
                 "expected_crypto": expected_crypto,
