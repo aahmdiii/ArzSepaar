@@ -27,12 +27,14 @@ class OrderManager(Manager):
         now = timezone.now()
         ago = now - timedelta(minutes=60)
 
-        self.get_queryset().filter(
+        orders = self.get_queryset().filter(
             created_at__lt=ago,
             status=1,
-        ).update(
-            status=4,
         )
+
+        for order in orders:
+            order.status = 4
+            order.save()
 
     def get_by_natural_key(self, address: str) -> Model:
         return self.get(address=address)
