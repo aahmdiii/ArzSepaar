@@ -55,17 +55,20 @@ class BlockchainAdapterInterface(ABC):
 
     @abstractmethod
     def send_tx(
-        self,
-        *,
-        priv_key: str,
-        sender: str,
-        receiver: str,
-        amount: int,
-        token: str = None,
-        memo: int = None,
+            self,
+            *,
+            priv_key: str,
+            sender: str,
+            receiver: str,
+            amount: int,
+            token: str = None,
+            memo: int = None,
     ) -> str:
         ...
 
     @abstractmethod
-    def get_fee(self, token: str=None) -> int:
+    def get_fee(self, token: str = None) -> int:
+        ...
+
+    def get_transactions(self, address: str) -> list[HashedTransaction]:
         ...

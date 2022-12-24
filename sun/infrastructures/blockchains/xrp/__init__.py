@@ -1,15 +1,14 @@
 from xrpl.asyncio.account import get_next_valid_seq_number
 from xrpl.asyncio.clients import AsyncJsonRpcClient
 from xrpl.asyncio.ledger import get_latest_validated_ledger_sequence, get_fee
-from xrpl.models import Payment
-from xrpl.models.requests import Ledger
 from xrpl.asyncio.transaction import safe_sign_transaction, send_reliable_submission
-from xrpl.wallet import Wallet as XRPWallet
 from xrpl.asyncio.wallet import generate_faucet_wallet
+from xrpl.models import Payment, AccountTx
+from xrpl.models.requests import Ledger
+from xrpl.wallet import Wallet as XRPWallet
 
-from sun.entities import BlockchainAdapterInterface, Wallet, Block
+from sun.entities import BlockchainAdapterInterface, Wallet, Block, HashedTransaction
 from sun.infrastructures.blockchains.xrp.exceptions import BlockNotValidatedError
-from sun.infrastructures.microservices.blockchain import BlockNotValidated
 
 
 class XRPAdapter(BlockchainAdapterInterface):
@@ -34,7 +33,7 @@ class XRPAdapter(BlockchainAdapterInterface):
 
     async def get_block(self, height: int = None) -> Block:
         response = await self.asyncRPC.request(Ledger(
-            ledger_index=height-4,
+            ledger_index=height - 4,
             transactions=True,
             expand=True
         ))
@@ -82,11 +81,13 @@ class XRPAdapter(BlockchainAdapterInterface):
         sender = transaction['Account']
         receiver = transaction['Destination']
         amount = transaction['Amount']
+        if 'currency' in amount:
+            return None
         return {
             "hash": hash_,
             "sender": sender,
             "receiver": receiver,
-            "amount": amount,
+            "amount": int(amount),
             "coin": 'XRP',
         }
 
@@ -94,3 +95,15 @@ class XRPAdapter(BlockchainAdapterInterface):
         fee = await get_fee(self.asyncRPC)
         return int(fee)
 
+    async def get_transactions(self, address: str) -> list[HashedTransaction]:
+        response = await self.asyncRPC.request(AccountTx(
+            account=address,
+        ))
+
+        _transactions = []
+        for transaction in response.result['transactions']:
+            tx = self._parse_transaction(transaction['tx'])
+            if not tx:
+                continue
+            _transactions.append(tx)
+        return _transactions

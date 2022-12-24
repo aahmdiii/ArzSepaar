@@ -9,8 +9,12 @@ from web3 import Web3
 from web3.contract import Contract, ContractFunction
 from web3.middleware import geth_poa_middleware
 from web3.types import Wei, TxData
+from urllib.parse import urljoin
 
 from sun.entities import BlockchainAdapterInterface, Wallet, Block, HashedTransaction
+from sun.infrastructures.blockchains.bsc.exceptions import NetworkError, NowNodesError
+from sun.infrastructures.networks.http import HTTPError
+from sun.infrastructures.networks.rest import Rest
 
 CONTRACT_ADDRESSES: dict = {
     "BUSD": "0xe9e7CEA3DedcA5984780Bafc599bD69ADd087D56",
@@ -52,9 +56,15 @@ class BSCAdapter(BlockchainAdapterInterface):
         }
     ])
 
-    def __init__(self, url: str):
+    def __init__(self, rpc_url: str, rest_url: str, api_key: str):
+        url = urljoin(rpc_url, api_key)
         self.w3 = Web3(Web3.HTTPProvider(url))
         self.w3.middleware_onion.inject(geth_poa_middleware, layer=0)
+        self.rest_url = rest_url
+        headers = {
+            "api-key": api_key,
+        }
+        self._rest = Rest(base_url=rest_url, headers=headers)
 
     def gen_wallet(self) -> Wallet:
         account: LocalAccount = self.w3.eth.account.create()
@@ -189,3 +199,65 @@ class BSCAdapter(BlockchainAdapterInterface):
     def get_balance(self, address: str) -> int:
         balance = self.w3.eth.getBalance(address)
         return balance
+
+    def get_transactions(self, address: str) -> list[HashedTransaction]:
+        result = self._rest_get(f'address/{address}?details=txs')
+        result = result['transactions']
+        transactions = []
+        for transaction in result:
+            tx = self._parse_transaction_(transaction)
+            if not tx:
+                continue
+            transactions.append(tx)
+        return transactions
+
+    def _rest_get(self, url: str):
+        try:
+            resp = self._rest.get(url=url)
+        except HTTPError as e:
+            raise NetworkError(f"{e.errno}: {e.strerror}") from e
+
+        if "message" in resp:
+            raise NowNodesError(resp["message"])
+
+        return resp
+
+    def _parse_transaction_(self, transaction: TxData) -> HashedTransaction | None:
+        hash_ = transaction['txid']
+        vin = transaction['vin'][0]
+        vout = transaction['vout'][0]
+        if 'tokenTransfers' not in transaction:
+            return {
+                "hash": hash_,
+                "sender": Web3.toChecksumAddress(vin["addresses"][0]),
+                "receiver": Web3.toChecksumAddress(vout["addresses"][0]),
+                "amount": vout['value'],
+                "coin": "BNB",
+            }
+
+        data = transaction["ethereumSpecific"]['data']
+        contract_address = vout["addresses"][0]
+        if contract_address not in CONTRACT_ADDRESSES.values():
+            return
+
+        if data[0:10] != '0xa9059cbb':
+            return
+
+        # first 10 characters are the method ID, but we only need arguments
+        args = data[10:]
+
+        # if address start with 41, we have to remove it to prevent padding error
+        if "41" == args[22:24]:
+            args = args.replace('41', '00', 1)
+
+        args_bytes = bytes.fromhex(args)
+        types = ['address', 'uint256']
+        to, amount = decode_abi(types, args_bytes)
+
+        return {
+            "hash": hash_,
+            'sender': Web3.toChecksumAddress(vin["addresses"][0]),
+            'receiver': Web3.toChecksumAddress(to),
+            'amount': amount,
+            "coin": CONTRACT_ADDRESSES_REVERSED[contract_address],
+        }

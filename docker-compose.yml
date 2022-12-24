@@ -117,8 +117,10 @@ services:
     ports:
       - "127.0.0.1:3008:80"
     environment:
-      - RPC_URL=https://mainnet.infura.io/v3/70f4d57da66f412aa69b6ef2cd9f0eb8
+      - RPC_URL=${ETHEREUM_RPC_URL?}
       - CHAIN_ID=1
+      - REST_URL=${ETHEREUM_REST_URL?}
+      - API_KEY=${NOW_NODES_API_KEY?}
   zcash-api:
     image: ghcr.io/solarina/zcash-api
     restart: always
@@ -142,6 +144,8 @@ services:
       - "127.0.0.1:3003:80"
     environment:
       - RPC_URL=${BSC_RPC_URL?}
+      - REST_URL=${BSC_REST_URL?}
+      - API_KEY=${NOW_NODES_API_KEY?}
   #  xrp-api:
   #    image: ghcr.io/solarina/xrp-api
   #    restart: always

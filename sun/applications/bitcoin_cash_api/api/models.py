@@ -11,3 +11,7 @@ class TransactionValidator(PydanticValidator):
     receiver: str
     amount: int
     coin: str = None
+
+
+class AddressValidator(PydanticValidator):
+    address: str

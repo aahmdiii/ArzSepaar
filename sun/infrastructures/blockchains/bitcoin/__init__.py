@@ -302,3 +302,23 @@ class BitcoinAdapter(BlockchainAdapterInterface):
                 4, priority="medium"
             )
         return fee
+
+    def get_transactions(self, address: str) -> list[HashedTransaction]:
+        result = self._rest_get(f'utxo/{address}')
+        _transactions = []
+        for transaction in result:
+            tx = self._parse_utxo(transaction, address)
+            _transactions.append(tx)
+        return _transactions
+
+    def _parse_utxo(self, transaction: dict, receiver: str) -> HashedTransaction | None:
+        hash_ = transaction["txid"]
+        amount = transaction['satoshis']
+
+        return {
+            "hash": hash_,
+            "sender": "",
+            "receiver": receiver,
+            "amount": amount,
+            "coin": self.symbol,
+        }

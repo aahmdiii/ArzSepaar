@@ -9,11 +9,12 @@ from sun.applications.bsc_api.api.models import (
     TransactionValidator,
     FeeValidator,
     BalanceValidator,
+    AddressValidator,
 )
-from sun.applications.bsc_api.settings import RPC_URL
+from sun.applications.bsc_api.settings import RPC_URL, REST_URL, API_KEY
 from sun.infrastructures.blockchains.bsc import BSCAdapter
 
-bsc = BSCAdapter(url=RPC_URL)
+bsc = BSCAdapter(rpc_url=RPC_URL, rest_url=REST_URL, api_key=API_KEY)
 
 
 async def get_ping(request: Request) -> Response:
@@ -62,3 +63,10 @@ async def get_balance(request: Request) -> Response:
     validated = BalanceValidator(**dict(request.query_params))
     balance = bsc.get_balance(validated.address)
     return JSONResponse({"balance": balance})
+
+
+async def get_transactions(request: Request) -> Response:
+    validated = AddressValidator(**dict(request.query_params))
+    txs = bsc.get_transactions(validated.address)
+
+    return JSONResponse(txs)

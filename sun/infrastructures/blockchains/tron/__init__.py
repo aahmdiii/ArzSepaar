@@ -14,7 +14,11 @@ from tronpy.keys import PrivateKey, keccak256, to_base58check_address  # type: i
 from tronpy.providers import HTTPProvider  # type: ignore
 from tronpy.tron import Contract, TransactionBuilder  # type: ignore
 
+from sun.infrastructures.blockchains.bitcoin import NowNodesError, NetworkError
+from sun.infrastructures.networks.http import HTTPError
+from sun.infrastructures.networks.rest import Rest
 from sun.entities import BlockchainAdapterInterface, Block, Wallet, HashedTransaction
+
 
 CONTRACT_ADDRESSES: dict = {"USDT": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"}
 CONTRACT_ADDRESSES_REVERSED: dict = {
@@ -29,6 +33,10 @@ class TronAdapter(BlockchainAdapterInterface):
             network: Literal["mainnet", "nile"] = 'mainnet'
     ):
         self.client = TronPy(HTTPProvider(api_key=api_key), network=network)
+        headers = {
+            "Tron-Pro-Api-Key": api_key,
+        }
+        self._rest = Rest(base_url="https://api.trongrid.io/v1/", headers=headers)
 
     def gen_wallet(self):
         mnemonic = Bip39MnemonicGenerator().FromWordsNumber(
@@ -151,14 +159,14 @@ class TronAdapter(BlockchainAdapterInterface):
         if "to_address" in value:  # If it's TRX
             return {
                 "hash": hash_,
-                "sender": value["owner_address"],
-                "receiver": value['to_address'],
+                "sender": to_base58check_address(value["owner_address"]),
+                "receiver": to_base58check_address(value['to_address']),
                 "amount": value['amount'],
                 "coin": "TRX",
             }
 
         data = value["data"]
-        contract_address = value['contract_address']
+        contract_address = to_base58check_address(value['contract_address'])
         if contract_address not in CONTRACT_ADDRESSES.values():
             return
 
@@ -175,8 +183,8 @@ class TronAdapter(BlockchainAdapterInterface):
 
         return {
             "hash": hash_,
-            'sender': value["owner_address"],
-            'receiver': to,
+            'sender': to_base58check_address(value["owner_address"]),
+            'receiver': to_base58check_address(to),
             'amount': amount,
             "coin": CONTRACT_ADDRESSES_REVERSED[contract_address],
         }
@@ -189,6 +197,51 @@ class TronAdapter(BlockchainAdapterInterface):
     def get_balance(self, address: str) -> int:
         try:
             balance = self.client.get_account_balance(address)
-            return int(balance*1000000)
+            return int(balance * 1000000)
         except:
             raise Exception('Adress not found..!')
+
+    def get_transactions(self, address: str) -> list[HashedTransaction]:
+        result = self._rest_get(f'accounts/{address}/transactions?limit=100')
+        transactions = []
+        for transaction in result["data"]:
+            tx = self._parse_transaction(transaction)
+            if not tx:
+                continue
+            transactions.append(tx)
+
+        token_result = self._rest_get(f'accounts/{address}/transactions/trc20?limit=100')
+        for transaction in token_result["data"]:
+            tx = self._parse_transaction_trc20(transaction)
+            if not tx:
+                continue
+            transactions.append(tx)
+        return transactions
+
+    def _rest_get(self, url: str):
+        try:
+            resp = self._rest.get(url=url)
+        except HTTPError as e:
+            raise NetworkError(f"{e.errno}: {e.strerror}") from e
+
+        if "message" in resp:
+            raise NowNodesError(resp["message"])
+
+        return resp
+
+    @staticmethod
+    def _parse_transaction_trc20(transaction) -> HashedTransaction | None:
+        if transaction["type"] != "Transfer":
+            return None
+        amount = int(transaction["value"])
+        sender = transaction["from"]
+        receiver = transaction["to"]
+        coin = CONTRACT_ADDRESSES_REVERSED[transaction["token_info"]["address"]]
+        hash_ = transaction["transaction_id"]
+        return {
+            "hash": hash_,
+            'sender': sender,
+            'receiver': receiver,
+            'amount': amount,
+            "coin": coin,
+        }

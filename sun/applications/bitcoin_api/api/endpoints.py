@@ -2,7 +2,9 @@ from starlette.requests import Request
 from starlette.responses import PlainTextResponse, JSONResponse, Response
 
 from sun.applications.bitcoin_api.api.models import (
-    BlockValidator, TransactionValidator
+    BlockValidator,
+    TransactionValidator,
+    AddressValidator
 )
 from sun.applications.bitcoin_api.settings import (
     API_KEY,
@@ -68,3 +70,10 @@ async def post_transaction(request: Request) -> Response:
 async def get_fee(request: Request) -> Response:
     fee = bitcoin.get_fee()
     return JSONResponse({"fee": fee})
+
+
+async def get_transactions(request: Request) -> Response:
+    validated = AddressValidator(**dict(request.query_params))
+    txs = bitcoin.get_transactions(validated.address)
+
+    return JSONResponse(txs)

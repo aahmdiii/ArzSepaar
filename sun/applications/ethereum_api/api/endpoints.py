@@ -8,12 +8,22 @@ from sun.applications.ethereum_api.api.models import (
     BlockValidator,
     TransactionValidator,
     FeeValidator,
-    BalanceValidator,
+    BalanceValidator, AddressValidator,
 )
-from sun.applications.ethereum_api.settings import (RPC_URL, CHAIN_ID)
+from sun.applications.ethereum_api.settings import (
+    RPC_URL,
+    CHAIN_ID,
+    REST_URL,
+    API_KEY
+)
 from sun.infrastructures.blockchains.ethereum import EthereumAdapter
 
-ethereum = EthereumAdapter(url=RPC_URL, chain_id=CHAIN_ID)
+ethereum = EthereumAdapter(
+    rpc_url=RPC_URL,
+    rest_url=REST_URL,
+    api_key=API_KEY,
+    chain_id=CHAIN_ID
+)
 
 
 async def get_ping(request: Request) -> Response:
@@ -62,3 +72,10 @@ async def get_balance(request: Request) -> Response:
     validated = BalanceValidator(**dict(request.query_params))
     balance = ethereum.get_balance(validated.address)
     return JSONResponse({"balance": balance})
+
+
+async def get_transactions(request: Request) -> Response:
+    validated = AddressValidator(**dict(request.query_params))
+    txs = ethereum.get_transactions(validated.address)
+
+    return JSONResponse(txs)

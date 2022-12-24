@@ -19,3 +19,7 @@ class FeeValidator(PydanticValidator):
 
 class BalanceValidator(PydanticValidator):
     address: str
+
+
+class AddressValidator(PydanticValidator):
+    address: str
