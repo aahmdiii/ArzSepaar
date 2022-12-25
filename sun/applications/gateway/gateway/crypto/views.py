@@ -204,6 +204,36 @@ class PaymentViewSet(ModelViewSet):
         Payment.objects.update_expired_date()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
+    @action(
+        methods=["post"],
+        detail=True,
+        url_path="extract-deposit",
+        serializer_class=EmptySerializer,
+    )
+    def extract_deposit(self, request: Request, pk=None) -> Response:
+        payment: Payment = Payment.objects.get(pk=pk)
+        address = payment.address
+        network: Network = payment.network
+        coin: Coin = payment.coin
+        url = f'{network.api_endpoint}transaction/?address={address}'
+        transactions = requests.get(url)
+        transactions = transactions.json()
+
+        for tx in transactions:
+            if address == tx['receiver'] and coin.code == tx['coin']:
+                Deposit.objects.create(
+                    transaction_hash=tx['hash'],
+                    sender=tx['sender'],
+                    receiver=tx['receiver'],
+                    amount=tx['amount'],
+                    coin=coin,
+                    block_date=timezone.now(),
+                    payment=payment,
+                )
+                return Response(status=HTTP_201_CREATED)
+
+        return Response(status=HTTP_200_OK)
+
 
 class DepositViewSet(ModelViewSet):
     queryset = Deposit.objects.all()
