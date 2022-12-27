@@ -7,7 +7,7 @@ from xrpl.models import Payment, AccountTx
 from xrpl.models.requests import Ledger
 from xrpl.wallet import Wallet as XRPWallet
 
-from sun.entities import BlockchainAdapterInterface, Wallet, Block, HashedTransaction
+from sun.entities import BlockchainAdapterInterface, Wallet, Block, HashedTransaction, TimedTransaction
 from sun.infrastructures.blockchains.xrp.exceptions import BlockNotValidatedError
 
 
@@ -95,7 +95,7 @@ class XRPAdapter(BlockchainAdapterInterface):
         fee = await get_fee(self.asyncRPC)
         return int(fee)
 
-    async def get_transactions(self, address: str) -> list[HashedTransaction]:
+    async def get_transactions(self, address: str) -> list[TimedTransaction]:
         response = await self.asyncRPC.request(AccountTx(
             account=address,
         ))
@@ -105,5 +105,7 @@ class XRPAdapter(BlockchainAdapterInterface):
             tx = self._parse_transaction(transaction['tx'])
             if not tx:
                 continue
-            _transactions.append(tx)
+            time = transaction['tx']['date'] + 946684800
+            timed_tx: TimedTransaction = dict(tx) | {"time": time}
+            _transactions.append(timed_tx)
         return _transactions

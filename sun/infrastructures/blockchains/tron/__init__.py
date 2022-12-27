@@ -14,11 +14,10 @@ from tronpy.keys import PrivateKey, keccak256, to_base58check_address  # type: i
 from tronpy.providers import HTTPProvider  # type: ignore
 from tronpy.tron import Contract, TransactionBuilder  # type: ignore
 
+from sun.entities import BlockchainAdapterInterface, Block, Wallet, HashedTransaction, TimedTransaction
 from sun.infrastructures.blockchains.bitcoin import NowNodesError, NetworkError
 from sun.infrastructures.networks.http import HTTPError
 from sun.infrastructures.networks.rest import Rest
-from sun.entities import BlockchainAdapterInterface, Block, Wallet, HashedTransaction
-
 
 CONTRACT_ADDRESSES: dict = {"USDT": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"}
 CONTRACT_ADDRESSES_REVERSED: dict = {
@@ -201,14 +200,16 @@ class TronAdapter(BlockchainAdapterInterface):
         except:
             raise Exception('Adress not found..!')
 
-    def get_transactions(self, address: str) -> list[HashedTransaction]:
+    def get_transactions(self, address: str) -> list[TimedTransaction]:
         result = self._rest_get(f'accounts/{address}/transactions?limit=100')
         transactions = []
         for transaction in result["data"]:
             tx = self._parse_transaction(transaction)
             if not tx:
                 continue
-            transactions.append(tx)
+
+            timed_tx: TimedTransaction = dict(tx) | {"time": transaction['block_timestamp']}
+            transactions.append(timed_tx)
 
         token_result = self._rest_get(f'accounts/{address}/transactions/trc20?limit=100')
         for transaction in token_result["data"]:
@@ -230,7 +231,7 @@ class TronAdapter(BlockchainAdapterInterface):
         return resp
 
     @staticmethod
-    def _parse_transaction_trc20(transaction) -> HashedTransaction | None:
+    def _parse_transaction_trc20(transaction) -> TimedTransaction | None:
         if transaction["type"] != "Transfer":
             return None
         amount = int(transaction["value"])
@@ -238,10 +239,12 @@ class TronAdapter(BlockchainAdapterInterface):
         receiver = transaction["to"]
         coin = CONTRACT_ADDRESSES_REVERSED[transaction["token_info"]["address"]]
         hash_ = transaction["transaction_id"]
+        time = transaction['block_timestamp']
         return {
             "hash": hash_,
             'sender': sender,
             'receiver': receiver,
             'amount': amount,
             "coin": coin,
+            "time": time,
         }

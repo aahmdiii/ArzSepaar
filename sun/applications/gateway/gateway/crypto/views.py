@@ -1,3 +1,4 @@
+import datetime
 from datetime import timedelta
 from uuid import uuid4
 
@@ -88,6 +89,7 @@ from sun.applications.gateway.gateway.crypto.settings import (
     FAKE_WALLET,
     DISABLE_WITHDRAW,
 )
+from sun.infrastructures.microservices.blockchain import BlockchainAdapter
 from sun.infrastructures.queue.rabbit import (
     RabbitConnection,
     RabbitAdapter,
@@ -215,19 +217,19 @@ class PaymentViewSet(ModelViewSet):
         address = payment.address
         network: Network = payment.network
         coin: Coin = payment.coin
-        url = f'{network.api_endpoint}transaction/?address={address}'
-        transactions = requests.get(url)
-        transactions = transactions.json()
+        blockchain = BlockchainAdapter(network.api_endpoint)
+        transactions = blockchain.get_transaction(address)
 
         for tx in transactions:
             if address == tx['receiver'] and coin.code == tx['coin']:
+                block_date = datetime.datetime.fromtimestamp(tx["time"])
                 Deposit.objects.create(
                     transaction_hash=tx['hash'],
                     sender=tx['sender'],
                     receiver=tx['receiver'],
                     amount=tx['amount'],
                     coin=coin,
-                    block_date=timezone.now(),
+                    block_date=block_date,
                     payment=payment,
                 )
                 return Response(status=HTTP_201_CREATED)

@@ -70,5 +70,5 @@ class BlockchainAdapterInterface(ABC):
     def get_fee(self, token: str = None) -> int:
         ...
 
-    def get_transactions(self, address: str) -> list[HashedTransaction]:
+    def get_transactions(self, address: str) -> list[TimedTransaction]:
         ...

@@ -11,7 +11,7 @@ from web3.middleware import geth_poa_middleware
 from web3.types import Wei, TxData
 from urllib.parse import urljoin
 
-from sun.entities import BlockchainAdapterInterface, Wallet, Block, HashedTransaction
+from sun.entities import BlockchainAdapterInterface, Wallet, Block, HashedTransaction, TimedTransaction
 from sun.infrastructures.blockchains.bsc.exceptions import NetworkError, NowNodesError
 from sun.infrastructures.networks.http import HTTPError
 from sun.infrastructures.networks.rest import Rest
@@ -200,7 +200,7 @@ class BSCAdapter(BlockchainAdapterInterface):
         balance = self.w3.eth.getBalance(address)
         return balance
 
-    def get_transactions(self, address: str) -> list[HashedTransaction]:
+    def get_transactions(self, address: str) -> list[TimedTransaction]:
         result = self._rest_get(f'address/{address}?details=txs')
         result = result['transactions']
         transactions = []
@@ -222,10 +222,12 @@ class BSCAdapter(BlockchainAdapterInterface):
 
         return resp
 
-    def _parse_transaction_(self, transaction: TxData) -> HashedTransaction | None:
+    @staticmethod
+    def _parse_transaction_(transaction: TxData) -> TimedTransaction | None:
         hash_ = transaction['txid']
         vin = transaction['vin'][0]
         vout = transaction['vout'][0]
+        time = transaction['blockTime']
         if 'tokenTransfers' not in transaction:
             return {
                 "hash": hash_,
@@ -233,6 +235,7 @@ class BSCAdapter(BlockchainAdapterInterface):
                 "receiver": Web3.toChecksumAddress(vout["addresses"][0]),
                 "amount": vout['value'],
                 "coin": "BNB",
+                "time": time
             }
 
         data = transaction["ethereumSpecific"]['data']
@@ -260,4 +263,5 @@ class BSCAdapter(BlockchainAdapterInterface):
             'receiver': Web3.toChecksumAddress(to),
             'amount': amount,
             "coin": CONTRACT_ADDRESSES_REVERSED[contract_address],
+            "time": time
         }

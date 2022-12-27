@@ -4,7 +4,7 @@ from bitcash import Key
 from bitcash.network.meta import Unspent
 from bitcash.network import NetworkAPI
 
-from sun.entities import BlockchainAdapterInterface, Wallet, Block, HashedTransaction
+from sun.entities import BlockchainAdapterInterface, Wallet, Block, HashedTransaction, TimedTransaction
 from sun.infrastructures.blockchains.bitcoin_cash.exceptions import (
     NowNodesError,
     BlockNotFoundError,
@@ -185,23 +185,24 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
     def get_fee(self, token: str = None) -> int:
         return 197 * 9
 
-    def get_transactions(self, address: str) -> list[HashedTransaction]:
-        result = self._rest_get(f'utxo/{address}')
+    def get_transactions(self, address: str) -> list[TimedTransaction]:
+        result = self._rest_get(f'v2/utxo/{address}')
         _transactions = []
         for transaction in result:
             tx = self._parse_utxo(transaction, address)
             _transactions.append(tx)
         return _transactions
 
-    @staticmethod
-    def _parse_utxo(transaction: dict, receiver: str) -> HashedTransaction | None:
+    def _parse_utxo(self, transaction: dict, receiver: str) -> TimedTransaction | None:
         hash_ = transaction["txid"]
-        amount = transaction['satoshis']
-
+        amount = transaction['value']
+        tx_result = self._rest_get(f'v2/tx/{hash_}')
+        time = tx_result['blockTime']
         return {
             "hash": hash_,
             "sender": "",
             "receiver": receiver,
             "amount": amount,
             "coin": "BCH",
+            "time": time
         }

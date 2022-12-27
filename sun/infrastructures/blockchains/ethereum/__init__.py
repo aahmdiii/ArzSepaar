@@ -15,7 +15,7 @@ from sun.infrastructures.blockchains.ethereum.exceptions import NetworkError, No
 from sun.infrastructures.networks.http import HTTPError
 from sun.infrastructures.networks.rest import Rest
 
-from sun.entities import BlockchainAdapterInterface, Wallet, Block, HashedTransaction
+from sun.entities import BlockchainAdapterInterface, Wallet, Block, HashedTransaction, TimedTransaction
 
 CONTRACT_ADDRESSES: dict = {
     "USDT": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
@@ -204,7 +204,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
         balance = self.w3.eth.getBalance(address)
         return balance
 
-    def get_transactions(self, address: str) -> list[HashedTransaction]:
+    def get_transactions(self, address: str) -> list[TimedTransaction]:
         result = self._rest_get(f'address/{address}?details=txs')
         result = result['transactions']
         transactions = []
@@ -227,10 +227,11 @@ class EthereumAdapter(BlockchainAdapterInterface):
         return resp
 
     @staticmethod
-    def _parse_transaction_(transaction: TxData) -> HashedTransaction | None:
+    def _parse_transaction_(transaction: TxData) -> TimedTransaction | None:
         hash_ = transaction['txid']
         vin = transaction['vin'][0]
         vout = transaction['vout'][0]
+        time = transaction['blockTime']
         if 'tokenTransfers' not in transaction:
             return {
                 "hash": hash_,
@@ -238,6 +239,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
                 "receiver": Web3.toChecksumAddress(vout["addresses"][0]),
                 "amount": vout['value'],
                 "coin": "ETH",
+                "time": time
             }
 
         data = transaction["ethereumSpecific"]['data']
@@ -265,4 +267,5 @@ class EthereumAdapter(BlockchainAdapterInterface):
             'receiver': Web3.toChecksumAddress(to),
             'amount': amount,
             "coin": CONTRACT_ADDRESSES_REVERSED[contract_address],
+            "time": time
         }

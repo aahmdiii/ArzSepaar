@@ -14,7 +14,7 @@ from bitcoinlib.wallets import (  # type: ignore
     wallet_delete_if_exists,
 )
 
-from sun.entities import BlockchainAdapterInterface, Wallet, Block, HashedTransaction
+from sun.entities import BlockchainAdapterInterface, Wallet, Block, HashedTransaction, TimedTransaction
 from sun.infrastructures.blockchains.bitcoin.exceptions import (
     NowNodesError,
     BlockNotFoundError,
@@ -304,21 +304,23 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         return fee
 
     def get_transactions(self, address: str) -> list[HashedTransaction]:
-        result = self._rest_get(f'utxo/{address}')
+        result = self._rest_get(f'v2/utxo/{address}')
         _transactions = []
         for transaction in result:
             tx = self._parse_utxo(transaction, address)
             _transactions.append(tx)
         return _transactions
 
-    def _parse_utxo(self, transaction: dict, receiver: str) -> HashedTransaction | None:
+    def _parse_utxo(self, transaction: dict, receiver: str) -> TimedTransaction | None:
         hash_ = transaction["txid"]
-        amount = transaction['satoshis']
-
+        amount = transaction['value']
+        tx_result = self._rest_get(f'v2/tx/{hash_}')
+        time = tx_result['blockTime']
         return {
             "hash": hash_,
             "sender": "",
             "receiver": receiver,
             "amount": amount,
             "coin": self.symbol,
+            "time": time,
         }

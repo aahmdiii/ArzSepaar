@@ -1,4 +1,4 @@
-from sun.entities import Block, Transaction
+from sun.entities import Block, Transaction, TimedTransaction
 from sun.infrastructures.networks.http import HTTPError
 from sun.infrastructures.networks.rest import Rest
 
@@ -39,15 +39,12 @@ class BlockchainAdapter:
         return result
 
     def get_balance(self, address: str) -> int:
-        try:
-            result = self.rest.get(url=f"/balance/?address={address}")
-        except HTTPError as e:
-            if e.errno == 444:
-                raise AddressNotFound() from e
-            raise e
-        balance = result['balance']
+        result = self.rest.get(url=f"/balance/?address={address}")
+        return result['balance']
 
-        return balance
+    def get_transaction(self, address: str) -> list[TimedTransaction]:
+        result = self.rest.get(url=f"/transaction/?address={address}")
+        return list(result)
 
 
 class BlockNotValidated(Exception):
