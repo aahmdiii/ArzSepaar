@@ -3,7 +3,7 @@ from xrpl.asyncio.clients import AsyncJsonRpcClient
 from xrpl.asyncio.ledger import get_latest_validated_ledger_sequence, get_fee
 from xrpl.asyncio.transaction import safe_sign_transaction, send_reliable_submission
 from xrpl.asyncio.wallet import generate_faucet_wallet
-from xrpl.models import Payment, AccountTx
+from xrpl.models import Payment, AccountTx, AccountInfo
 from xrpl.models.requests import Ledger
 from xrpl.wallet import Wallet as XRPWallet
 
@@ -54,10 +54,17 @@ class XRPAdapter(BlockchainAdapterInterface):
 
     async def send_tx(self, *, priv_key: str, sender: str, receiver: str, amount: int, token: str = None,
                       memo: int = 0) -> str:
+        if not memo:
+            memo = 0
+        balance = await self.get_balance(address=sender)
         wallet = XRPWallet(priv_key, 0)
         current_validated_ledger = await get_latest_validated_ledger_sequence(self.asyncRPC)
         wallet.sequence = await get_next_valid_seq_number(wallet.classic_address, self.asyncRPC)
         fee = await get_fee(self.asyncRPC)
+        left = 10 ** 7
+        if balance < (amount + left + int(fee)):
+            amount = amount - (left + int(fee))
+
         my_tx_payment = Payment(
             account=wallet.classic_address,
             amount=str(amount),
@@ -93,7 +100,7 @@ class XRPAdapter(BlockchainAdapterInterface):
 
     async def get_fee(self, token: str = None) -> int:
         fee = await get_fee(self.asyncRPC)
-        return int(fee)
+        return int(fee) + 10 ** 7
 
     async def get_transactions(self, address: str) -> list[TimedTransaction]:
         response = await self.asyncRPC.request(AccountTx(
@@ -109,3 +116,13 @@ class XRPAdapter(BlockchainAdapterInterface):
             timed_tx: TimedTransaction = dict(tx) | {"time": time}
             _transactions.append(timed_tx)
         return _transactions
+
+    async def get_balance(self, address: str) -> int:
+        acct_info = AccountInfo(
+            account=address,
+            ledger_index="validated",
+            strict=True,
+        )
+        response = await self.asyncRPC.request(acct_info)
+        balance = response.result['account_data']['Balance']
+        return int(balance)
