@@ -52,8 +52,8 @@ def main():
             time.sleep(INTERVAL)
             continue
         except BlockNotValidated:
-            log.info(f"block not Validated, sleep for {INTERVAL*2} seconds")
-            time.sleep(INTERVAL*2)
+            log.info(f"block not Validated, sleep for {INTERVAL * 2} seconds")
+            time.sleep(INTERVAL * 2)
             continue
 
         addresses = []
