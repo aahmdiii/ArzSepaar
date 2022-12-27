@@ -251,7 +251,7 @@ class Order(BaseAbstractModel):
         for choice in self.Status.choices:
             value, name = choice
             if value == self.status:
-                status = name.upper()
+                status = name
 
         hooker.publish_hook({
             "url": self.shop.webhook_url,
