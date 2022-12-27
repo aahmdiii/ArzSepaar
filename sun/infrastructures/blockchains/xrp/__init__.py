@@ -7,7 +7,7 @@ from xrpl.models import Payment, AccountTx, AccountInfo
 from xrpl.models.requests import Ledger
 from xrpl.wallet import Wallet as XRPWallet
 
-from sun.entities import BlockchainAdapterInterface, Wallet, Block, HashedTransaction, TimedTransaction
+from sun.entities import BlockchainAdapterInterface, Wallet, Block, TimedTransaction
 from sun.infrastructures.blockchains.xrp.exceptions import BlockNotValidatedError, InsufficientBalanceError
 
 
@@ -65,7 +65,7 @@ class XRPAdapter(BlockchainAdapterInterface):
         if balance < (amount + left + int(fee)):
             amount = amount - (left + int(fee))
         if amount < 0:
-            raise InsufficientBalanceError()
+            raise InsufficientBalanceError("insufficient balance")
         my_tx_payment = Payment(
             account=wallet.classic_address,
             amount=str(amount),
