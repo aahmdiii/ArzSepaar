@@ -64,7 +64,7 @@ class Command(BaseCommand):
 
             amount = randint(1, 2200)
             withdraw["fiat_amount"] = amount * 10 ** PRICE_DECIMALS
-            withdraw["expected_amount"] = amount * 10 ** coin.decimals
+            withdraw["crypto_amount"] = amount * 10 ** coin.decimals
 
             is_successful = uniform(0, 100) > self.UNSUCCESSFUL_RATE
             if is_successful:

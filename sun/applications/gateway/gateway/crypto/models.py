@@ -444,7 +444,7 @@ class Withdrawal(BaseAbstractModel):
         db_index=True,
     )
     fiat_amount: BigIntegerField[int] = BigIntegerField()
-    expected_amount: DecimalField[int] = DecimalField(
+    crypto_amount: DecimalField[int] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
     )
