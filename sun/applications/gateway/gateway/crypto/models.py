@@ -6,7 +6,6 @@ from random import sample
 from typing import List
 from uuid import uuid4
 
-from django.db import IntegrityError
 from django.db.models import (
     RESTRICT,
     BigIntegerField,
@@ -32,7 +31,6 @@ from django.utils import timezone
 
 from sun.applications.gateway.gateway.account.models import User
 from sun.applications.gateway.gateway.crypto.exceptions import (
-    Duplicate,
     InvalidCoin,
 )
 from sun.applications.gateway.gateway.crypto.managers import (
@@ -340,7 +338,7 @@ class Payment(BaseAbstractModel):
 
 
 class Deposit(BaseAbstractModel):
-    payment: OneToOneField[Payment] = OneToOneField(
+    payment: ForeignKey[Payment] = ForeignKey(
         to=Payment,
         on_delete=RESTRICT,
     )
@@ -383,12 +381,7 @@ class Deposit(BaseAbstractModel):
         self.payment = payment
         self.fiat_amount = fiat_amount
 
-        try:
-            super().save(*args, **kwargs)
-        except IntegrityError as e:
-            if str(e) == "UNIQUE constraint failed: crypto_deposit.payment_id":
-                raise Duplicate("duplicate deposit")
-            raise e
+        super().save(*args, **kwargs)
 
         payment.received_crypto += self.amount
 
