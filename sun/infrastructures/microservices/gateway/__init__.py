@@ -81,10 +81,9 @@ class GatewayAdapter:
 
         return wallets
 
-    def post_deposit(self, transaction: TimedTransaction) -> dict:
+    def post_transaction(self, url: str, transaction: TimedTransaction) -> dict:
         coin_name = transaction["coin"]
         coin_id = self.coins[coin_name]
-        url = '_api/deposits/'
         block_date = datetime.fromtimestamp(transaction["time"])
         data = {
             "transaction_hash": transaction["hash"],
@@ -101,6 +100,9 @@ class GatewayAdapter:
         )
 
         return new_deposits
+
+    def post_deposit(self, transaction: TimedTransaction) -> dict:
+        return self.post_transaction('_api/deposits/', transaction)
 
     def validate_withdrawal(
         self,
