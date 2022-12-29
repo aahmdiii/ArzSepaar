@@ -146,12 +146,10 @@ class PaymentSerializer(BaseSerializer):
         ]
 
 
-class DepositSerializer(BaseSerializer):
+class TransactionSerializer(BaseSerializer):
     payment: UUIDField = UUIDField(source="payment.id", read_only=True)
-    fiat_amount: IntegerField = IntegerField(read_only=True)
 
     class Meta:
-        model = Deposit
         fields = [
             *BaseSerializer.Meta.fields,
             "payment",
@@ -161,6 +159,16 @@ class DepositSerializer(BaseSerializer):
             "amount",
             "coin",
             "block_date",
+        ]
+
+
+class DepositSerializer(TransactionSerializer):
+    fiat_amount: IntegerField = IntegerField(read_only=True)
+
+    class Meta:
+        model = Deposit
+        fields = [
+            *TransactionSerializer.Meta.fields,
             "fiat_amount",
         ]
 
