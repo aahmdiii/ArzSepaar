@@ -205,7 +205,7 @@ class TronAdapter(BlockchainAdapterInterface):
         transactions = []
         for transaction in result["data"]:
             tx = self._parse_transaction(transaction)
-            if not tx:
+            if not tx or tx['coin'] != 'TRX':
                 continue
 
             timed_tx: TimedTransaction = dict(tx) | {"time": transaction['block_timestamp']}
