@@ -342,6 +342,7 @@ class TransactionAbstractModel(BaseAbstractModel):
         to=Payment,
         on_delete=RESTRICT,
         db_index=True,
+        related_name="%(class)s",
     )
     transaction_hash: TextField[str] = TextField(unique=True)
     sender: TextField[str] = TextField()
@@ -354,7 +355,7 @@ class TransactionAbstractModel(BaseAbstractModel):
     coin: ForeignKey[Coin] = ForeignKey(
         to=Coin,
         on_delete=RESTRICT,
-        related_name="deposits",
+        related_name="%(class)s",
     )
 
     class Meta:
@@ -422,6 +423,10 @@ class Deposit(TransactionAbstractModel):
             bank_queue.publish(transaction)
 
         payment.save()
+
+
+class Transfer(TransactionAbstractModel):
+    pass
 
 
 class Withdrawal(BaseAbstractModel):
