@@ -337,7 +337,7 @@ class Payment(BaseAbstractModel):
         super().save(*args, **kwargs)
 
 
-class Deposit(BaseAbstractModel):
+class TransactionAbstractModel(BaseAbstractModel):
     payment: ForeignKey[Payment] = ForeignKey(
         to=Payment,
         on_delete=RESTRICT,
@@ -355,6 +355,12 @@ class Deposit(BaseAbstractModel):
         on_delete=RESTRICT,
         related_name="deposits",
     )
+
+    class Meta:
+        abstract = True
+
+
+class Deposit(TransactionAbstractModel):
     fiat_amount: BigIntegerField[int] = BigIntegerField(null=True)
 
     objects = DepositManager()
