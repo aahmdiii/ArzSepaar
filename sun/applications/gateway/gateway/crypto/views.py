@@ -55,6 +55,7 @@ from sun.applications.gateway.gateway.crypto.models import (
     Deposit,
     Withdrawal,
     Payment,
+    Fee,
     Transfer,
 )
 from sun.applications.gateway.gateway.crypto.serializers import (
@@ -81,7 +82,10 @@ from sun.applications.gateway.gateway.crypto.serializers import (
     PublicFeeSerializer,
     SelfOrderSerializer,
     BaseOrderSerializer,
-    SelfDepositSerializer, EmptySerializer, TransferSerializer,
+    SelfDepositSerializer,
+    EmptySerializer,
+    FeeSerializer,
+    TransferSerializer,
 )
 from sun.applications.gateway.gateway.crypto.settings import (
     PRICE_DECIMALS,
@@ -179,6 +183,11 @@ class OrderViewSet(ModelViewSet):
     def update_expired_status(self, request: Request) -> Response:
         Order.objects.update_expired_status()
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class FeeViewSet(ModelViewSet):
+    queryset = Fee.objects.all()
+    serializer_class = FeeSerializer
 
 
 class PaymentViewSet(ModelViewSet):

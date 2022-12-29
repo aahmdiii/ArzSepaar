@@ -26,7 +26,7 @@ from sun.applications.gateway.gateway.crypto.models import (
     Shop,
     Deposit,
     Withdrawal,
-    Payment,
+    Payment, Fee,
     Transfer,
 )
 from sun.applications.gateway.gateway.crypto.settings import (
@@ -110,6 +110,16 @@ class CoinSerializer(BaseSerializer):
             "price",
             "fluctuate",
             "decimals",
+        ]
+
+
+class FeeSerializer(ModelSerializer):
+    class Meta:
+        model = Fee
+        fields = [
+            "coin",
+            "network",
+            "fee",
         ]
 
 

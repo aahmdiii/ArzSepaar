@@ -37,6 +37,7 @@ from sun.applications.gateway.gateway.crypto.views import (
     PublicFeeViewSet,
     SelfOrderViewSet,
     TransferViewSet,
+    FeeViewSet,
 )
 
 _api_router: BaseRouter
@@ -54,6 +55,7 @@ else:
 _api_router.register(r"shops", ShopViewSet, basename="_shops")
 _api_router.register(r"coins", CoinViewSet, basename="_coins")
 _api_router.register(r"orders", OrderViewSet, basename="_orders")
+_api_router.register(r"fees", FeeViewSet, basename="_fees")
 _api_router.register(r"payments", PaymentViewSet, basename="_payments")
 _api_router.register(r"networks", NetworkViewSet, basename="_networks")
 _api_router.register(r"deposits", DepositViewSet, basename="_deposits")

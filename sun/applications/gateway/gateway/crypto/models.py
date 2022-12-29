@@ -142,6 +142,7 @@ class Coin(BaseAbstractModel):
     networks: ManyToManyField[List[Network]] = ManyToManyField(
         to=Network,
         related_name="coins",
+        through='Fee'
     )
 
     objects = CoinManager()
@@ -162,6 +163,22 @@ class Coin(BaseAbstractModel):
         except BinanceConnectionError:
             price = coin_market_cap.get_coin_price(self.code)
         return price
+
+
+class Fee(Model):
+    coin: ForeignKey[Coin] = ForeignKey(
+        to=Coin,
+        on_delete=RESTRICT,
+    )
+    network: ForeignKey[Network] = ForeignKey(
+        to=Network,
+        on_delete=RESTRICT,
+    )
+    fee: DecimalField[int] = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+        default=0,
+    )
 
 
 class Order(BaseAbstractModel):
