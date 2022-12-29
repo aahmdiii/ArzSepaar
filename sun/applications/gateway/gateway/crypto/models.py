@@ -443,7 +443,13 @@ class Deposit(TransactionAbstractModel):
 
 
 class Transfer(TransactionAbstractModel):
-    pass
+    def save(self, *args, **kwargs):
+        payment = get_object_or_404(
+            Payment,
+            address=self.sender,
+        )
+        self.payment = payment
+        super().save(*args, **kwargs)
 
 
 class Withdrawal(BaseAbstractModel):
