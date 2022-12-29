@@ -63,6 +63,8 @@ def sender(transaction: TimedTransaction):
         transaction=_transaction,
     )
     log.info(f"sender: sent {tx_hash} to blockchain")
+    transfer_tx: TimedTransaction = _transaction | {"hash": tx_hash}
+    gateway.post_transfer(transfer_tx)
 
     # return remain native coin to BANK
     sleep(20)
