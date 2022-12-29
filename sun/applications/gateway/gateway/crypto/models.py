@@ -341,6 +341,7 @@ class TransactionAbstractModel(BaseAbstractModel):
     payment: ForeignKey[Payment] = ForeignKey(
         to=Payment,
         on_delete=RESTRICT,
+        db_index=True,
     )
     transaction_hash: TextField[str] = TextField(unique=True)
     sender: TextField[str] = TextField()
