@@ -1,3 +1,4 @@
+from datetime import datetime
 from time import sleep
 
 from sun.applications.transporter.settings import (
@@ -63,7 +64,11 @@ def sender(transaction: TimedTransaction):
         transaction=_transaction,
     )
     log.info(f"sender: sent {tx_hash} to blockchain")
-    transfer_tx: TimedTransaction = _transaction | {"hash": tx_hash}
+    transfer_tx: TimedTransaction = _transaction | {
+        "hash": tx_hash["tx_hash"],
+        # TODO: Read real transaction information
+        "time": datetime.utcnow().timestamp(),
+    }
     gateway.post_transfer(transfer_tx)
 
     # return remain native coin to BANK
