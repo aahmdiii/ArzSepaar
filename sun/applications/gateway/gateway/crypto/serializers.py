@@ -27,6 +27,7 @@ from sun.applications.gateway.gateway.crypto.models import (
     Deposit,
     Withdrawal,
     Payment,
+    Transfer,
 )
 from sun.applications.gateway.gateway.crypto.settings import (
     PRICE_DECIMALS,
@@ -171,6 +172,12 @@ class DepositSerializer(TransactionSerializer):
             *TransactionSerializer.Meta.fields,
             "fiat_amount",
         ]
+
+
+class TransferSerializer(TransactionSerializer):
+    class Meta:
+        model = Transfer
+        fields = TransactionSerializer.Meta.fields
 
 
 class WithdrawalSerializer(BaseSerializer):

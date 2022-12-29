@@ -36,6 +36,7 @@ from sun.applications.gateway.gateway.crypto.views import (
     SelfDepositViewSet,
     PublicFeeViewSet,
     SelfOrderViewSet,
+    TransferViewSet,
 )
 
 _api_router: BaseRouter
@@ -56,6 +57,7 @@ _api_router.register(r"orders", OrderViewSet, basename="_orders")
 _api_router.register(r"payments", PaymentViewSet, basename="_payments")
 _api_router.register(r"networks", NetworkViewSet, basename="_networks")
 _api_router.register(r"deposits", DepositViewSet, basename="_deposits")
+_api_router.register(r"transfers", TransferViewSet, basename="_transfers")
 _api_router.register(r"sessions", SessionViewSet, basename="_sessions")
 _api_router.register(r"withdrawals", WithdrawalViewSet, basename="_withdrawals")
 
@@ -89,9 +91,9 @@ if settings.DEBUG:
 
     class HttpAndHttpsSchemaGenerator(OpenAPISchemaGenerator):
         def get_schema(
-            self,
-            request: Optional[Request] = None,
-            public: bool = False,
+                self,
+                request: Optional[Request] = None,
+                public: bool = False,
         ) -> Swagger:
             schema = super().get_schema(request, public)
             schema.schemes = ["http", "https"]
