@@ -107,6 +107,12 @@ class GatewayAdapter:
     def post_transfer(self, transaction: TimedTransaction) -> dict:
         return self._post_transaction('_api/transfers/', transaction)
 
+    def post_loan(self, transaction: TimedTransaction) -> dict:
+        return self._post_transaction('_api/loans/', transaction)
+
+    def post_repay(self, transaction: TimedTransaction) -> dict:
+        return self._post_transaction('_api/repays/', transaction)
+
     def validate_withdrawal(
         self,
         *,
