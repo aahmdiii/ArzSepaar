@@ -57,6 +57,8 @@ from sun.applications.gateway.gateway.crypto.models import (
     Payment,
     Fee,
     Transfer,
+    Loan,
+    Repay,
 )
 from sun.applications.gateway.gateway.crypto.serializers import (
     CoinSerializer,
@@ -86,6 +88,8 @@ from sun.applications.gateway.gateway.crypto.serializers import (
     EmptySerializer,
     FeeSerializer,
     TransferSerializer,
+    LoanSerializer,
+    RepaySerializer,
 )
 from sun.applications.gateway.gateway.crypto.settings import (
     PRICE_DECIMALS,
@@ -255,6 +259,16 @@ class DepositViewSet(ModelViewSet):
 class TransferViewSet(ModelViewSet):
     queryset = Transfer.objects.all()
     serializer_class = TransferSerializer
+
+
+class LoanViewSet(ModelViewSet):
+    queryset = Loan.objects.all()
+    serializer_class = LoanSerializer
+
+
+class RepayViewSet(ModelViewSet):
+    queryset = Repay.objects.all()
+    serializer_class = RepaySerializer
 
 
 class WithdrawalViewSet(ModelViewSet):
@@ -513,9 +527,9 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         url_path="update-with-password",
     )
     def update_with_password(
-            self,
-            request: Request,
-            pk=None,
+        self,
+        request: Request,
+        pk=None,
     ) -> Response:
         instance: Shop = get_object_or_404(Shop, pk=pk)
 
@@ -723,8 +737,8 @@ class SelfWithdrawalViewSet(
         input_fiat_amount = serializer.validated_data["expected_fiat"]
         serializer.validated_data["expected_fiat"] *= 10 ** PRICE_DECIMALS
         expected_amount = (
-                serializer.validated_data["expected_fiat"] /
-                coin.price * 10 ** coin.decimals
+            serializer.validated_data["expected_fiat"] /
+            coin.price * 10 ** coin.decimals
         )
         serializer.validated_data["expected_crypto"] = expected_amount
 

@@ -26,8 +26,11 @@ from sun.applications.gateway.gateway.crypto.models import (
     Shop,
     Deposit,
     Withdrawal,
-    Payment, Fee,
+    Payment,
+    Fee,
     Transfer,
+    Loan,
+    Repay,
 )
 from sun.applications.gateway.gateway.crypto.settings import (
     PRICE_DECIMALS,
@@ -187,6 +190,18 @@ class DepositSerializer(TransactionSerializer):
 class TransferSerializer(TransactionSerializer):
     class Meta:
         model = Transfer
+        fields = TransactionSerializer.Meta.fields
+
+
+class LoanSerializer(TransactionSerializer):
+    class Meta:
+        model = Loan
+        fields = TransactionSerializer.Meta.fields
+
+
+class RepaySerializer(TransactionSerializer):
+    class Meta:
+        model = Repay
         fields = TransactionSerializer.Meta.fields
 
 

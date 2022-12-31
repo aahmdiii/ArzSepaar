@@ -450,6 +450,18 @@ class Transfer(TransactionAbstractModel):
         super().save(*args, **kwargs)
 
 
+class Loan(TransactionAbstractModel):
+    def save(self, *args, **kwargs):
+        self.fill_payment(address=self.receiver)
+        super().save(*args, **kwargs)
+
+
+class Repay(TransactionAbstractModel):
+    def save(self, *args, **kwargs):
+        self.fill_payment(address=self.sender)
+        super().save(*args, **kwargs)
+
+
 class Withdrawal(BaseAbstractModel):
     objects = WithdrawalManager()
 
