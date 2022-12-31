@@ -66,25 +66,25 @@ class BitcoinAdapter(BlockchainAdapterInterface):
     fee: int = None
 
     def __init__(
-            self,
-            api_key: str,
-            witness_type: Literal["segwit", "p2sh-segwit", "legacy"],
-            network: Literal[
-                "bitcoin",
-                "testnet",
-                "dogecoin",
-                "dogecoin_testnet",
-                "litecoin",
-                "litecoin_testnet",
-                "dash",
-                "dash_testnet"
-            ],
-            base_url: str,
-            rpc_base_url: str,
-            symbol: str,
-            fee: int = None,
-            tatum_base_url: str = 'https://api.tatum.io/v3/dogecoin/',
-            tatum_api_key: str = ''
+        self,
+        api_key: str,
+        witness_type: Literal["segwit", "p2sh-segwit", "legacy"],
+        network: Literal[
+            "bitcoin",
+            "testnet",
+            "dogecoin",
+            "dogecoin_testnet",
+            "litecoin",
+            "litecoin_testnet",
+            "dash",
+            "dash_testnet"
+        ],
+        base_url: str,
+        rpc_base_url: str,
+        symbol: str,
+        fee: int = None,
+        tatum_base_url: str = 'https://api.tatum.io/v3/dogecoin/',
+        tatum_api_key: str = ''
     ):
         self.api_key = api_key
         self.witness_type = witness_type
@@ -129,21 +129,18 @@ class BitcoinAdapter(BlockchainAdapterInterface):
 
         if self.symbol == 'DOGE':
             result = self._rest_get_tatum(f"block/{height}")
-            txs = result["txs"]
         else:
             result = self._rest_get(f"v2/block/{height}")
-            txs = result["txs"]
-
+        txs = result["txs"]
         _transactions = []
         for transaction in txs:
             if self.symbol == 'DOGE':
-                tx = self._parse_transaction_tatum(transaction)
-                txs = result["txs"]
+                txs = self._parse_transaction_tatum(transaction)
             else:
-                tx = self._parse_transaction(transaction)
-            if not tx:
+                txs = self._parse_transaction(transaction)
+            if not txs:
                 continue
-            _transactions.append(tx)
+            _transactions += txs
 
         block = Block()
         block.height = result["height"]
@@ -202,12 +199,12 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         return resp
 
     def _create_tx(
-            self,
-            private_key: str,
-            sender: str,
-            receiver: str,
-            amount: int,
-            utxos: dict,
+        self,
+        private_key: str,
+        sender: str,
+        receiver: str,
+        amount: int,
+        utxos: dict,
     ) -> BitcoinTransaction:
         transaction_inputs = []
         ki = HDKey(private_key, network=self.network)
@@ -254,32 +251,36 @@ class BitcoinAdapter(BlockchainAdapterInterface):
 
         return transaction
 
-    def _parse_transaction_tatum(self, transaction: dict) -> HashedTransaction | None:
+    def _parse_transaction_tatum(self, transaction: dict) -> list[HashedTransaction] | None:
         hash_ = transaction["txid"]
         if len(transaction["vin"]) > 0 and 'txid' not in transaction["vin"][0]:
             return
 
         sender = ''  # vin["addresses"][0]
+        transactions = []
         for vout in transaction["vout"]:
             receiver = vout['scriptPubKey']["addresses"][0]
             amount = vout["value"]
             amount = int(amount * 10 ** 8)
 
-            return {
+            tx = {
                 "hash": hash_,
                 "sender": sender,
                 "receiver": receiver,
                 "amount": amount,
                 "coin": self.symbol,
             }
+            transactions.append(tx)
+        return transactions
 
-    def _parse_transaction(self, transaction: dict) -> HashedTransaction | None:
+    def _parse_transaction(self, transaction: dict) -> list[HashedTransaction] | None:
         hash_ = transaction["txid"]
         vin = transaction["vin"][0]
         if not vin["isAddress"]:
             return
 
         sender = vin["addresses"][0]
+        transactions = []
         for vout in transaction["vout"]:
             if not vout["isAddress"]:
                 return
@@ -287,13 +288,15 @@ class BitcoinAdapter(BlockchainAdapterInterface):
             receiver = vout["addresses"][0]
             amount = vout["value"]
 
-            return {
+            tx = {
                 "hash": hash_,
                 "sender": sender,
                 "receiver": receiver,
                 "amount": amount,
                 "coin": self.symbol,
             }
+            transactions.append(tx)
+        return transactions
 
     def get_fee(self, token: str = None) -> int:
         fee = self.fee
@@ -303,24 +306,15 @@ class BitcoinAdapter(BlockchainAdapterInterface):
             )
         return fee
 
-    def get_transactions(self, address: str) -> list[HashedTransaction]:
-        result = self._rest_get(f'v2/utxo/{address}')
-        _transactions = []
-        for transaction in result:
-            tx = self._parse_utxo(transaction, address)
-            _transactions.append(tx)
-        return _transactions
+    def get_transactions(self, address: str) -> list[TimedTransaction]:
+        result = self._rest_get(f'v2/address/{address}')
+        _transactions: list[TimedTransaction] = []
+        for tx_hash in result['txids']:
+            tx_result = self._rest_get(f'v2/tx/{tx_hash}')
+            txs: list[HashedTransaction] = self._parse_transaction(tx_result)
+            for tx in txs:
+                if tx['sender'] == address or tx['receiver'] == address:
+                    timed_tx: TimedTransaction = dict(tx) | {"time": tx_result['blockTime']}
+                    _transactions.append(timed_tx)
 
-    def _parse_utxo(self, transaction: dict, receiver: str) -> TimedTransaction | None:
-        hash_ = transaction["txid"]
-        amount = transaction['value']
-        tx_result = self._rest_get(f'v2/tx/{hash_}')
-        time = tx_result['blockTime']
-        return {
-            "hash": hash_,
-            "sender": "",
-            "receiver": receiver,
-            "amount": amount,
-            "coin": self.symbol,
-            "time": time,
-        }
+        return _transactions

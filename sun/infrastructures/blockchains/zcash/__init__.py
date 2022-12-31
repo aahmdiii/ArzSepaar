@@ -25,9 +25,9 @@ class ZcashAdapter(BlockchainAdapterInterface):
     network: Literal["zcash", "testnet"] | None
 
     def __init__(
-            self,
-            api_key: str,
-            network: Literal["zcash", "testnet"] = "bitcoin",
+        self,
+        api_key: str,
+        network: Literal["zcash", "testnet"] = "bitcoin",
     ):
         self.api_key = api_key
         self.network = network
@@ -71,10 +71,10 @@ class ZcashAdapter(BlockchainAdapterInterface):
 
         _transactions = []
         for transaction in result["tx"]:
-            tx = self._parse_transaction(transaction)
-            if not tx:
+            txs = self._parse_transaction_rpc(transaction)
+            if not txs:
                 continue
-            _transactions.append(tx)
+            _transactions += txs
 
         block = Block()
         block.height = result["height"]
@@ -119,12 +119,12 @@ class ZcashAdapter(BlockchainAdapterInterface):
         return resp
 
     def _create_tx(
-            self,
-            private_key: str,
-            sender: str,
-            receiver: str,
-            amount: int,
-            utxos: dict,
+        self,
+        private_key: str,
+        sender: str,
+        receiver: str,
+        amount: int,
+        utxos: dict,
     ):
         transaction_inputs = []
         balance = 0
@@ -167,45 +167,65 @@ class ZcashAdapter(BlockchainAdapterInterface):
         return result["result"]['hex']
 
     @staticmethod
-    def _parse_transaction(transaction: dict) -> HashedTransaction | None:
+    def _parse_transaction_rpc(transaction: dict) -> list[HashedTransaction] | None:
         hash_ = transaction["txid"]
         if len(transaction["vin"]) > 0 and 'txid' not in transaction["vin"][0]:
             return
 
         sender = ''  # vin["addresses"][0]
+        transactions = []
         for vout in transaction["vout"]:
             receiver = vout['scriptPubKey']["addresses"][0]
-            amount = vout["value"]
+            amount = int(vout["value"] * 10 ** 8)
 
-            return {
+            tx = {
                 "hash": hash_,
                 "sender": sender,
                 "receiver": receiver,
                 "amount": amount,
                 "coin": "ZEC",
             }
+            transactions.append(tx)
+        return transactions
 
     def get_fee(self, token: str = None) -> int:
         return 1000
 
     def get_transactions(self, address: str) -> list[TimedTransaction]:
-        result = self._rest_get(f'v2/utxo/{address}')
-        _transactions = []
-        for transaction in result:
-            tx = self._parse_utxo(transaction, address)
-            _transactions.append(tx)
+        result = self._rest_get(f'v2/address/{address}')
+        _transactions: list[TimedTransaction] = []
+        for tx_hash in result['txids']:
+            tx_result = self._rest_get(f'v2/tx/{tx_hash}')
+            txs: list[HashedTransaction] = self._parse_transaction_rest(tx_result)
+            for tx in txs:
+                if tx['sender'] == address or tx['receiver'] == address:
+                    timed_tx: TimedTransaction = dict(tx) | {"time": tx_result['blockTime']}
+                    _transactions.append(timed_tx)
+
         return _transactions
 
-    def _parse_utxo(self, transaction: dict, receiver: str) -> TimedTransaction | None:
+    @staticmethod
+    def _parse_transaction_rest(transaction: dict) -> list[HashedTransaction] | None:
         hash_ = transaction["txid"]
-        amount = transaction['value']
-        tx_result = self._rest_get(f'v2/tx/{hash_}')
-        time = tx_result['blockTime']
-        return {
-            "hash": hash_,
-            "sender": "",
-            "receiver": receiver,
-            "amount": amount,
-            "coin": "ZEC",
-            "time": time,
-        }
+        vin = transaction["vin"][0]
+        if not vin["isAddress"]:
+            return
+
+        sender = vin["addresses"][0]
+        transactions = []
+        for vout in transaction["vout"]:
+            if not vout["isAddress"]:
+                return
+
+            receiver = vout["addresses"][0]
+            amount = vout["value"]
+
+            tx = {
+                "hash": hash_,
+                "sender": sender,
+                "receiver": receiver,
+                "amount": amount,
+                "coin": "ZEC",
+            }
+            transactions.append(tx)
+        return transactions
