@@ -490,7 +490,7 @@ class SelfWithdrawalSerializer(ModelSerializer):
         source="external_reference",
         read_only=True
     )
-    expected_amount: IntegerField = IntegerField(read_only=True)
+    crypto_amount: IntegerField = IntegerField(read_only=True)
     status: IntegerField = IntegerField(read_only=True)
     transaction_hash: CharField = CharField(read_only=True)
     delivered_at: DateTimeField = DateTimeField(read_only=True)
