@@ -375,6 +375,13 @@ class TransactionAbstractModel(BaseAbstractModel):
         related_name="%(class)s",
     )
 
+    def fill_payment(self, **query):
+        payment = get_object_or_404(
+            Payment,
+            **query,
+        )
+        self.payment = payment
+
     class Meta:
         abstract = True
 
@@ -391,10 +398,8 @@ class Deposit(TransactionAbstractModel):
         return self.transaction_hash,
 
     def save(self, *args, **kwargs):
-        payment = get_object_or_404(
-            Payment,
-            address=self.receiver,
-        )
+        self.fill_payment(address=self.receiver)
+        payment = self.payment
 
         if payment.coin != self.coin:
             raise InvalidCoin()
@@ -402,17 +407,14 @@ class Deposit(TransactionAbstractModel):
         price: int = self.coin.price
         decimals: int = self.coin.decimals
         fiat_amount = (self.amount * price) // (10 ** decimals)
-
-        self.payment = payment
         self.fiat_amount = fiat_amount
 
         super().save(*args, **kwargs)
 
-        payment.received_crypto += self.amount
-
         order: Order = payment.order
         order.received_fiat += fiat_amount
 
+        payment.received_crypto += self.amount
         if payment.received_crypto >= payment.expected_crypto:
             payment.completed_at = timezone.now()
 
@@ -444,11 +446,7 @@ class Deposit(TransactionAbstractModel):
 
 class Transfer(TransactionAbstractModel):
     def save(self, *args, **kwargs):
-        payment = get_object_or_404(
-            Payment,
-            address=self.sender,
-        )
-        self.payment = payment
+        self.fill_payment(address=self.sender)
         super().save(*args, **kwargs)
 
 
