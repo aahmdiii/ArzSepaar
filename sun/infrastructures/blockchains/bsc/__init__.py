@@ -202,8 +202,10 @@ class BSCAdapter(BlockchainAdapterInterface):
 
     def get_transactions(self, address: str) -> list[TimedTransaction]:
         result = self._rest_get(f'address/{address}?details=txs')
-        result = result['transactions']
         transactions = []
+        if 'transactions' not in result:
+            return transactions
+        result = result['transactions']
         for transaction in result:
             tx = self._parse_transaction_(transaction)
             if not tx:
