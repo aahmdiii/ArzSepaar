@@ -27,9 +27,9 @@ CONTRACT_ADDRESSES_REVERSED: dict = {
 
 class TronAdapter(BlockchainAdapterInterface):
     def __init__(
-            self,
-            api_key: str,
-            network: Literal["mainnet", "nile"] = 'mainnet'
+        self,
+        api_key: str,
+        network: Literal["mainnet", "nile"] = 'mainnet'
     ):
         self.client = TronPy(HTTPProvider(api_key=api_key), network=network)
         headers = {
@@ -111,10 +111,10 @@ class TronAdapter(BlockchainAdapterInterface):
         return tx_hash
 
     def _create_trx_transfer(
-            self,
-            sender: str,
-            receiver: str,
-            amount: int,
+        self,
+        sender: str,
+        receiver: str,
+        amount: int,
     ) -> TransactionBuilder:
         tx = self.client.trx.transfer(
             from_=sender,
@@ -125,11 +125,11 @@ class TronAdapter(BlockchainAdapterInterface):
         return tx
 
     def _create_contract_transfer(
-            self,
-            sender: str,
-            receiver: str,
-            amount: int,
-            token: str,
+        self,
+        sender: str,
+        receiver: str,
+        amount: int,
+        token: str,
     ) -> TransactionBuilder:
         contract_address = CONTRACT_ADDRESSES.get(token)
         if contract_address is None:
@@ -208,7 +208,8 @@ class TronAdapter(BlockchainAdapterInterface):
             if not tx or tx['coin'] != 'TRX':
                 continue
 
-            timed_tx: TimedTransaction = dict(tx) | {"time": transaction['block_timestamp']}
+            time = int(transaction['block_timestamp'] / 1000)
+            timed_tx: TimedTransaction = dict(tx) | {"time": time}
             transactions.append(timed_tx)
 
         token_result = self._rest_get(f'accounts/{address}/transactions/trc20?limit=100')
@@ -239,7 +240,7 @@ class TronAdapter(BlockchainAdapterInterface):
         receiver = transaction["to"]
         coin = CONTRACT_ADDRESSES_REVERSED[transaction["token_info"]["address"]]
         hash_ = transaction["transaction_id"]
-        time = transaction['block_timestamp']
+        time = int(transaction['block_timestamp'] / 1000)
         return {
             "hash": hash_,
             'sender': sender,
