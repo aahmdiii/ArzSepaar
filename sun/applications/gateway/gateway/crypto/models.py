@@ -438,8 +438,6 @@ class Deposit(TransactionAbstractModel):
 
     def transfer(self):
         payment = self.payment
-        # fee = Fee.objects.get(coin=payment.coin, network=payment.network)
-
         if payment.received_crypto >= payment.expected_crypto:
             # TODO: We really should use an adapter here
             # send signal to transporter to withdraw assets in small wallets
