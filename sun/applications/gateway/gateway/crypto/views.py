@@ -262,12 +262,14 @@ class DepositViewSet(ModelViewSet):
         url_path="create-and-transfer",
     )
     def create_and_transfer(self, request: Request) -> Response:
-        deposit = DepositSerializer(data=request.data)
-        deposit.is_valid(raise_exception=True)
-        deposit.save()
+        deposit_serializer = DepositSerializer(data=request.data)
+        deposit_serializer.is_valid(raise_exception=True)
+
+        deposit: Deposit = deposit_serializer.instance
+        deposit.save_and_transfer()
 
         return Response(
-            data=deposit,
+            data=deposit_serializer,
             status=status.HTTP_201_CREATED,
         )
 
