@@ -255,6 +255,22 @@ class DepositViewSet(ModelViewSet):
     queryset = Deposit.objects.all()
     serializer_class = DepositSerializer
 
+    @action(
+        methods=["post"],
+        detail=False,
+        serializer_class=DepositSerializer,
+        url_path="create-and-publish",
+    )
+    def create_and_publish(self, request: Request) -> Response:
+        deposit = DepositSerializer(data=request.data)
+        deposit.is_valid(raise_exception=True)
+        deposit.save()
+
+        return Response(
+            data=deposit,
+            status=status.HTTP_201_CREATED,
+        )
+
 
 class TransferViewSet(ModelViewSet):
     queryset = Transfer.objects.all()
