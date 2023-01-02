@@ -259,9 +259,9 @@ class DepositViewSet(ModelViewSet):
         methods=["post"],
         detail=False,
         serializer_class=DepositSerializer,
-        url_path="create-and-publish",
+        url_path="create-and-transfer",
     )
-    def create_and_publish(self, request: Request) -> Response:
+    def create_and_transfer(self, request: Request) -> Response:
         deposit = DepositSerializer(data=request.data)
         deposit.is_valid(raise_exception=True)
         deposit.save()
@@ -275,11 +275,11 @@ class DepositViewSet(ModelViewSet):
         methods=["post"],
         detail=True,
         serializer_class=EmptySerializer,
-        url_path="publish",
+        url_path="transfer",
     )
-    def publish(self, request: Request, pk=None) -> Response:
+    def transfer(self, request: Request, pk=None) -> Response:
         deposit = get_object_or_404(Deposit, pk=pk)
-        deposit.publish()
+        deposit.transfer()
 
         return Response(status=status.HTTP_204_NO_CONTENT)
 

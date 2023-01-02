@@ -420,7 +420,7 @@ class Deposit(TransactionAbstractModel):
 
         payment.save()
 
-    def publish(self):
+    def transfer(self):
         payment = self.payment
         if payment.received_crypto >= payment.expected_crypto:
             payment.completed_at = timezone.now()
@@ -450,7 +450,7 @@ class Deposit(TransactionAbstractModel):
 
     def save_and_publish(self, *args, **kwargs):
         self.save(*args, **kwargs)
-        self.publish()
+        self.transfer()
 
 
 class Transfer(TransactionAbstractModel):
