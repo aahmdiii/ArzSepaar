@@ -323,6 +323,22 @@ class Payment(BaseAbstractModel):
 
     objects = PaymentManager()
 
+    @property
+    def deposits(self) -> List['Deposit']:
+        raise NotImplementedError()
+
+    @property
+    def transfers(self) -> List['Transfer']:
+        raise NotImplementedError()
+
+    @property
+    def loans(self) -> List['Loan']:
+        raise NotImplementedError()
+
+    @property
+    def repays(self) -> List['Repay']:
+        raise NotImplementedError()
+
     def standard_expected_crypto(self) -> float:
         expected_crypto: int = self.expected_crypto
         decimals: int = self.coin.decimals
@@ -422,9 +438,9 @@ class Deposit(TransactionAbstractModel):
 
     def transfer(self):
         payment = self.payment
-        if payment.received_crypto >= payment.expected_crypto:
-            payment.completed_at = timezone.now()
+        # fee = Fee.objects.get(coin=payment.coin, network=payment.network)
 
+        if payment.received_crypto >= payment.expected_crypto:
             # TODO: We really should use an adapter here
             # send signal to transporter to withdraw assets in small wallets
             transaction = {
