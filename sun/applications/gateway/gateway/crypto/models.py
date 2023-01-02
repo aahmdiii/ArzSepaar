@@ -448,7 +448,7 @@ class Deposit(TransactionAbstractModel):
             send_queue.publish(transaction)
             bank_queue.publish(transaction)
 
-    def save_and_publish(self, *args, **kwargs):
+    def save_and_transfer(self, *args, **kwargs):
         self.save(*args, **kwargs)
         self.transfer()
 
