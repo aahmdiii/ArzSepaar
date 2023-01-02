@@ -418,6 +418,13 @@ class Deposit(TransactionAbstractModel):
         if payment.received_crypto >= payment.expected_crypto:
             payment.completed_at = timezone.now()
 
+        payment.save()
+
+    def publish(self):
+        payment = self.payment
+        if payment.received_crypto >= payment.expected_crypto:
+            payment.completed_at = timezone.now()
+
             # TODO: We really should use an adapter here
             # send signal to transporter to withdraw assets in small wallets
             transaction = {
@@ -441,7 +448,9 @@ class Deposit(TransactionAbstractModel):
             send_queue.publish(transaction)
             bank_queue.publish(transaction)
 
-        payment.save()
+    def save_and_publish(self, *args, **kwargs):
+        self.save(*args, **kwargs)
+        self.publish()
 
 
 class Transfer(TransactionAbstractModel):
