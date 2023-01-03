@@ -438,6 +438,8 @@ class Deposit(TransactionAbstractModel):
 
     def transfer(self):
         payment = self.payment
+
+        # TODO: check fee and how much we already has been send
         if payment.received_crypto >= payment.expected_crypto:
             # TODO: We really should use an adapter here
             # send signal to transporter to withdraw assets in small wallets
