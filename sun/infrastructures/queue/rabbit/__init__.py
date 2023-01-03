@@ -60,6 +60,9 @@ class RabbitAdapter:
                     exchange=self.exchange,
                     routing_key=self.queue,
                     body=message_bytes,
+                    properties=pika.BasicProperties(
+                        delivery_mode=pika.spec.PERSISTENT_DELIVERY_MODE,
+                    )
                 )
                 break
             except AMQPConnectionError:
