@@ -375,7 +375,7 @@ class TransactionAbstractModel(BaseAbstractModel):
         to=Payment,
         on_delete=RESTRICT,
         db_index=True,
-        related_name="%(class)s",
+        related_name="%(class)ss",
     )
     transaction_hash: TextField[str] = TextField(unique=True)
     sender: TextField[str] = TextField()
@@ -388,7 +388,7 @@ class TransactionAbstractModel(BaseAbstractModel):
     coin: ForeignKey[Coin] = ForeignKey(
         to=Coin,
         on_delete=RESTRICT,
-        related_name="%(class)s",
+        related_name="%(class)ss",
     )
 
     def fill_payment(self, **query):
