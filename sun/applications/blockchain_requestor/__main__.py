@@ -20,18 +20,28 @@ rabbit = RabbitAdapter(
 
 
 def callback(request: Request):
-    transaction: PrivateTransaction = request["payload"]
+    match request['function']:
+        case 'send_transaction':
+            transaction: PrivateTransaction = request["payload"]
+            _transaction = {
+                "sender": transaction["sender"],
+                "receiver": transaction["receiver"],
+                "amount": transaction["amount"],
+                "coin": transaction["coin"],
+            }
+            # TODO: update "send_transaction" method so be compatible with new entities
+            result = blockchain.send_transaction(
+                priv_key=transaction["private_key"],
+                transaction=_transaction,
+            )
 
-    _transaction = {
-        "sender": transaction["sender"],
-        "receiver": transaction["receiver"],
-        "amount": transaction["amount"],
-        "coin": transaction["coin"],
-    }
-    # TODO: update "send_transaction" method so be compatible with new entities
-    result = blockchain.send_transaction(
-        priv_key=transaction["private_key"],
-        transaction=_transaction,
-    )
+            log.info(f"Transaction has been send {result['tx_hash']}")
 
-    log.info(f"Transaction has been send {result['tx_hash']}")
+
+def main():
+    rabbit.consume(callback=callback)
+    rabbit_connection.start_consuming()
+
+
+if __name__ == '__main__':
+    main()
