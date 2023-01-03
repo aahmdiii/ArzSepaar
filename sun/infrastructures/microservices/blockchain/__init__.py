@@ -1,4 +1,4 @@
-from sun.entities import Block, Transaction, TimedTransaction
+from sun.entities import Block, TimedTransaction
 from sun.infrastructures.networks.http import HTTPError
 from sun.infrastructures.networks.rest import Rest
 
@@ -8,6 +8,10 @@ class BlockNotFound(Exception):
 
 
 class AddressNotFound(Exception):
+    pass
+
+
+class BlockNotValidated(Exception):
     pass
 
 
@@ -45,7 +49,3 @@ class BlockchainAdapter:
     def get_transaction(self, address: str) -> list[TimedTransaction]:
         result = self.rest.get(url=f"/transaction/?address={address}")
         return list(result)
-
-
-class BlockNotValidated(Exception):
-    pass
