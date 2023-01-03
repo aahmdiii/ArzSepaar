@@ -4,7 +4,6 @@ python_sources(
         "3rdparty:reqs#environs",
         "sun/entities",
         "sun/infrastructures/microservices/blockchain",
-        "sun/infrastructures/microservices/gateway",
         "sun/infrastructures/queue/rabbit",
         "sun/interfaces/log",
     ],
@@ -17,5 +16,5 @@ pex_binary(
 
 docker_image(
     name="docker",
-    repository="ghcr.io/solarina/transporter",
+    repository="ghcr.io/solarina/blockchain-requestor",
 )

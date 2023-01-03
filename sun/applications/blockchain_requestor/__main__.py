@@ -1,0 +1,37 @@
+from sun.applications.blockchain_requestor.settings import (
+    RABBIT_URL,
+    GATEWAY_REQUESTS_QUEUE,
+    BLOCKCHAIN_REQUESTS_QUEUE,
+    BLOCKCHAIN_API_URL,
+)
+from sun.entities import PrivateTransaction, Request
+from sun.infrastructures.microservices.blockchain import BlockchainAdapter
+from sun.infrastructures.microservices.gateway import AsyncGatewayAdapter
+from sun.infrastructures.queue.rabbit import RabbitAdapter, RabbitConnection
+from sun.interfaces.log import log
+
+gateway = AsyncGatewayAdapter(rabbit_url=RABBIT_URL, queue=GATEWAY_REQUESTS_QUEUE)
+blockchain = BlockchainAdapter(api_url=BLOCKCHAIN_API_URL)
+rabbit_connection = RabbitConnection(url=RABBIT_URL)
+rabbit = RabbitAdapter(
+    connection=rabbit_connection,
+    queue=BLOCKCHAIN_REQUESTS_QUEUE,
+)
+
+
+def callback(request: Request):
+    transaction: PrivateTransaction = request["payload"]
+
+    _transaction = {
+        "sender": transaction["sender"],
+        "receiver": transaction["receiver"],
+        "amount": transaction["amount"],
+        "coin": transaction["coin"],
+    }
+    # TODO: update "send_transaction" method so be compatible with new entities
+    result = blockchain.send_transaction(
+        priv_key=transaction["private_key"],
+        transaction=_transaction,
+    )
+
+    log.info(f"Transaction has been send {result['tx_hash']}")

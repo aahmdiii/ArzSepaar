@@ -1,0 +1,34 @@
+from sun.applications.gateway_requestor.settings import (
+    RABBIT_URL,
+    QUEUE,
+    GATEWAY_URL,
+)
+from sun.entities import Request, TimedTransaction
+from sun.infrastructures.microservices.gateway import GatewayAdapter
+from sun.infrastructures.queue.rabbit import RabbitAdapter, RabbitConnection
+from sun.interfaces.log import log
+
+gateway = GatewayAdapter(api_url=GATEWAY_URL)
+rabbit_connection = RabbitConnection(url=RABBIT_URL)
+rabbit = RabbitAdapter(
+    connection=rabbit_connection,
+    queue=QUEUE,
+)
+
+
+def callback(request: Request):
+    # TODO: add more functions
+    match request['function']:
+        case 'create_deposit_and_transfer':
+            transaction: TimedTransaction = request["payload"]
+            gateway.post_deposit(transaction)
+            log.info(f"{request['function']}: hash={transaction['hash']}")
+
+
+def main():
+    rabbit.consume(callback=callback)
+    rabbit_connection.start_consuming()
+
+
+if __name__ == '__main__':
+    main()

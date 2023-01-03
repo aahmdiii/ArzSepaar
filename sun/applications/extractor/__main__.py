@@ -15,13 +15,17 @@ from sun.infrastructures.microservices.blockchain import (
     BlockNotFound,
     BlockNotValidated
 )
-from sun.infrastructures.microservices.gateway import GatewayAdapter
-from sun.infrastructures.microservices.transporter import TransporterAdapter
+from sun.infrastructures.microservices.gateway import GatewayAdapter, AsyncGatewayAdapter
 from sun.interfaces.log import log
 
-gateway = GatewayAdapter(api_url=GATEWAY_URL)
+gateway = GatewayAdapter(
+    api_url=GATEWAY_URL,
+)
+async_gateway = AsyncGatewayAdapter(
+    rabbit_url=RABBIT_URL,
+    queue=QUEUE,
+)
 blockchain = BlockchainAdapter(api_url=BLOCKCHAIN_API_URL)
-transporter = TransporterAdapter(rabbit_url=RABBIT_URL, queue=QUEUE)
 
 
 def main():
@@ -64,7 +68,7 @@ def main():
             if transaction["receiver"] in addresses:
                 log.info(f"found transaction ({transaction['hash']})")
                 timed_transaction = dict(transaction) | {"time": block.time}
-                transporter.transfer_transaction(
+                async_gateway.create_deposit_and_transfer(
                     transaction=timed_transaction,
                 )
 

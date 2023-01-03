@@ -2,6 +2,11 @@ from abc import ABC, abstractmethod
 from typing import TypedDict, List
 
 
+class Request(TypedDict):
+    function: str
+    payload: dict
+
+
 class Transaction(TypedDict):
     sender: str
     receiver: str
@@ -9,12 +14,17 @@ class Transaction(TypedDict):
     coin: str
 
 
+# TODO: Merge HashedTransaction with TimedTransaction
 class HashedTransaction(Transaction):
     hash: str
 
 
 class TimedTransaction(HashedTransaction):
     time: int
+
+
+class PrivateTransaction(Transaction):
+    private_key: str
 
 
 class Block:
@@ -53,16 +63,17 @@ class BlockchainAdapterInterface(ABC):
     def get_block(self, height: int = None) -> Block:
         ...
 
+    # TODO: we can use a better type for this method
     @abstractmethod
     def send_tx(
-            self,
-            *,
-            priv_key: str,
-            sender: str,
-            receiver: str,
-            amount: int,
-            token: str = None,
-            memo: int = None,
+        self,
+        *,
+        priv_key: str,
+        sender: str,
+        receiver: str,
+        amount: int,
+        token: str = None,
+        memo: int = None,
     ) -> str:
         ...
 

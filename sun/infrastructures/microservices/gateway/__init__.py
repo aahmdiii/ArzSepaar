@@ -3,6 +3,7 @@ from typing import List, TypedDict
 
 from sun.entities import Wallet, TimedTransaction
 from sun.infrastructures.networks.rest import Rest
+from sun.infrastructures.queue.rabbit import RabbitConnection, RabbitAdapter
 
 
 class OrderNotFound(Exception):
@@ -135,3 +136,18 @@ class GatewayAdapter:
 
         url = f'_api/orders/update-expired-status/'
         self.rest.post(url=url)
+
+
+class AsyncGatewayAdapter:
+    def __init__(self, rabbit_url: str, queue: str):
+        rabbit_connection = RabbitConnection(url=rabbit_url)
+        self.rabbit = RabbitAdapter(
+            connection=rabbit_connection,
+            queue=queue,
+        )
+
+    def create_deposit_and_transfer(self, transaction: TimedTransaction) -> None:
+        self.rabbit.publish({
+            'function': 'create_deposit_and_transfer',
+            'payload': transaction,
+        })

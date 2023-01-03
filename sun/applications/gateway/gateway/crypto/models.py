@@ -56,9 +56,10 @@ from sun.infrastructures.microservices.binance_api import (
     BinanceApiAdapter,
     BinanceConnectionError,
 )
+from sun.infrastructures.microservices.blockchain import AsyncBlockchainAdapter
 from sun.infrastructures.microservices.coin_market_cap import CoinMarketCapAdapter
 from sun.infrastructures.microservices.hooker import HookerAdapter
-from sun.infrastructures.queue.rabbit import RabbitConnection, RabbitAdapter
+from sun.infrastructures.queue.rabbit import RabbitConnection
 
 hooker = HookerAdapter(rabbit_url=RABBIT_URL, queue=HOOKER_QUEUE)
 binance = BinanceApiAdapter(BINANCE_API_URL)
@@ -448,21 +449,16 @@ class Deposit(TransactionAbstractModel):
                 "receiver": self.receiver,
                 "amount": int(payment.received_crypto),
                 "coin": self.coin.code,
-                "time": str(self.block_date),
+                "private_key": payment.private_key,
             }
 
             network: Network = payment.network
-            send_queue = RabbitAdapter(
-                connection=rabbit_connection,
-                queue=f"{network.queue_abbreviation}-send-transactions",
-            )
-            bank_queue = RabbitAdapter(
-                connection=rabbit_connection,
-                queue=f"{network.queue_abbreviation}-bank-transactions",
+            blockchain = AsyncBlockchainAdapter(
+                rabbit_url=RABBIT_URL,
+                queue=f"{network.queue_abbreviation}-requests",
             )
 
-            send_queue.publish(transaction)
-            bank_queue.publish(transaction)
+            blockchain.send_transaction(transaction)
 
     def save_and_transfer(self, *args, **kwargs):
         self.save(*args, **kwargs)

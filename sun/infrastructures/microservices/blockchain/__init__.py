@@ -1,6 +1,7 @@
-from sun.entities import Block, TimedTransaction
+from sun.entities import Block, TimedTransaction, PrivateTransaction
 from sun.infrastructures.networks.http import HTTPError
 from sun.infrastructures.networks.rest import Rest
+from sun.infrastructures.queue.rabbit import RabbitConnection, RabbitAdapter
 
 
 class BlockNotFound(Exception):
@@ -49,3 +50,18 @@ class BlockchainAdapter:
     def get_transaction(self, address: str) -> list[TimedTransaction]:
         result = self.rest.get(url=f"/transaction/?address={address}")
         return list(result)
+
+
+class AsyncBlockchainAdapter:
+    def __init__(self, rabbit_url: str, queue: str):
+        rabbit_connection = RabbitConnection(url=rabbit_url)
+        self.rabbit = RabbitAdapter(
+            connection=rabbit_connection,
+            queue=queue,
+        )
+
+    def send_transaction(self, transaction: PrivateTransaction) -> None:
+        self.rabbit.publish({
+            'function': 'send_transaction',
+            'payload': transaction,
+        })
