@@ -21,7 +21,6 @@ from django.db.models import (
     UUIDField,
     ManyToManyField,
     BooleanField,
-    IntegerField,
     URLField,
     OneToOneField,
 )
@@ -51,6 +50,7 @@ from sun.applications.gateway.gateway.crypto.settings import (
     PRICE_DECIMALS,
     RABBIT_URL,
     HOOKER_QUEUE,
+    ORDER_EXPIRATION,
 )
 from sun.infrastructures.microservices.binance_api import (
     BinanceApiAdapter,
@@ -118,13 +118,6 @@ class Shop(BaseAbstractModel):
 
 class Network(BaseAbstractModel):
     name: TextField[str] = TextField(unique=True)
-    api_endpoint: TextField[str] = TextField()  # TODO: We can make it more dynamic
-    order_expiration: IntegerField[int] = IntegerField(  # TODO: Rename this
-        default=1000,
-        null=False,
-        blank=False
-    )
-    queue_abbreviation: TextField[str] = TextField(null=False)  # TODO: we should remove this
     native_coin: OneToOneField['Coin'] = OneToOneField(
         to='Coin',
         on_delete=RESTRICT,
@@ -136,6 +129,10 @@ class Network(BaseAbstractModel):
 
     def __str__(self) -> str:
         return str(self.name)
+
+    @property
+    def safe_name(self) -> str:
+        return self.name.lower().replace(' ', '-')
 
     def natural_key(self) -> tuple:
         return self.name,
@@ -362,9 +359,7 @@ class Payment(BaseAbstractModel):
         if self._state.adding:
             self.order.status = Order.Status.PENDING
 
-            network: Network = self.network
-            order_expiration: int = network.order_expiration
-            due_date = timezone.now() + timedelta(seconds=order_expiration)
+            due_date = timezone.now() + timedelta(seconds=ORDER_EXPIRATION)
             self.due_date = due_date
 
         if self.expired_at:
@@ -461,7 +456,7 @@ class Deposit(TransactionAbstractModel):
             network: Network = payment.network
             blockchain = AsyncBlockchainAdapter(
                 rabbit_url=RABBIT_URL,
-                queue=f"{network.queue_abbreviation}-requests",
+                queue=f"{network.safe_name}-requests",
             )
 
             blockchain.send_transaction(transaction)

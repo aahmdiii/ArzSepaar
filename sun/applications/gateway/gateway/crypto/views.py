@@ -368,11 +368,11 @@ class PublicOrderViewSet(RetrieveModelMixin, GenericViewSet):
             raise Duplicate("duplicate payment, please create another order")
 
         # TODO: we can move this logic to adapter
-        network = validated_data["network"]
+        network: Network = validated_data["network"]
         if not FAKE_WALLET:
             try:
                 # TODO: Replace this with a suitable adapter
-                resp = requests.get(f'{network.api_endpoint}wallet/')
+                resp = requests.get(f'{network.safe_name}-api/wallet/')
                 wallet = resp.json()
             except requests.exceptions.ConnectionError:
                 raise ServiceUnavailable(
@@ -757,6 +757,7 @@ class SelfWithdrawalViewSet(
 
         # check shop validation
         try:
+            # TODO: Improve this logic
             request.user.shops.get(id=shop.id)
         except ObjectDoesNotExist:
             raise ValidationError(
