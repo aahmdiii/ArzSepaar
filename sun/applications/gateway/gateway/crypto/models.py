@@ -445,12 +445,10 @@ class Deposit(TransactionAbstractModel):
         if payment.received_crypto >= payment.expected_crypto:
             # TODO: We really should use an adapter here
             # send signal to transporter to withdraw assets in small wallets
-            transaction = {
-                "sender": self.sender,
+            bank_transaction = {
                 "receiver": self.receiver,
                 "amount": int(payment.received_crypto),
                 "coin": self.coin.code,
-                "private_key": payment.private_key,
             }
 
             network: Network = payment.network
@@ -459,7 +457,14 @@ class Deposit(TransactionAbstractModel):
                 queue=f"{network.safe_name}-requests",
             )
 
-            blockchain.send_transaction(transaction)
+            if self.coin == self.payment.network.native_coin:
+                transaction = bank_transaction | {
+                    "sender": self.sender,
+                    "private_key": payment.private_key,
+                }
+                blockchain.send_transaction(transaction)
+            else:  # Wallet need to loan some native coin
+                blockchain.send_bank_transaction(bank_transaction)
 
     def save_and_transfer(self, *args, **kwargs):
         self.save(*args, **kwargs)
