@@ -125,6 +125,12 @@ class Network(BaseAbstractModel):
         blank=False
     )
     queue_abbreviation: TextField[str] = TextField(null=False)  # TODO: we should remove this
+    native_coin: OneToOneField['Coin'] = OneToOneField(
+        to='Coin',
+        on_delete=RESTRICT,
+        related_name='native_network',
+        null=True,
+    )
 
     objects = NetworkManager()
 

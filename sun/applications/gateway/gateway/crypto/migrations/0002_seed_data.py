@@ -96,6 +96,7 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
         name="Bitcoin",
         api_endpoint="http://bitcoin-api/",
         queue_abbreviation="bitcoin",
+        native_coin=btc,
     )
     bitcoin.coins.add(btc)
 
@@ -103,6 +104,7 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
         name="Ethereum",
         api_endpoint="http://ethereum-api/",
         queue_abbreviation="ethereum",
+        native_coin=eth,
     )
     ethereum.coins.add(eth)
     ethereum.coins.add(usdt)
@@ -112,6 +114,7 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
         name="Binance",
         api_endpoint="http://bsc-api/",
         queue_abbreviation="bsc",
+        native_coin=bnb,
     )
     binance.coins.add(bnb)
     binance.coins.add(busd)
@@ -120,6 +123,7 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
         name="Ripple",
         api_endpoint="http://xrp-api/",
         queue_abbreviation="xrp",
+        native_coin=xrp,
     )
     ripple.coins.add(xrp)
 
@@ -127,6 +131,7 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
         name="Dogecoin",
         api_endpoint="http://dogecoin-api/",
         queue_abbreviation="doge",
+        native_coin=doge,
     )
     dogecoin.coins.add(doge)
 
@@ -134,6 +139,7 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
         name="Litecoin",
         api_endpoint="http://litecoin-api/",
         queue_abbreviation="ltc",
+        native_coin=ltc,
     )
     litecoin.coins.add(ltc)
 
@@ -141,6 +147,7 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
         name="Tron",
         api_endpoint="http://tron-api/",
         queue_abbreviation="tron",
+        native_coin=trx,
     )
     tron.coins.add(usdt)
     tron.coins.add(trx)
@@ -149,6 +156,7 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
         name="Monero",
         api_endpoint="http://monero-api/",
         queue_abbreviation="monero",
+        native_coin=xmr,
     )
     monero.coins.add(xmr)
 
@@ -156,6 +164,7 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
         name="Bitcoin Cash",
         api_endpoint="http://bch-api/",
         queue_abbreviation="bch",
+        native_coin=bch,
     )
     bitcoin_cash.coins.add(bch)
 
@@ -163,6 +172,7 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
         name="Zcash",
         api_endpoint="http://zcash-api/",
         queue_abbreviation="zec",
+        native_coin=zec,
     )
     zcash.coins.add(zec)
 
@@ -170,6 +180,7 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
         name="Dash",
         api_endpoint="http://dash-api/",
         queue_abbreviation="dash",
+        native_coin=dash,
     )
     _dash.coins.add(dash)
 
