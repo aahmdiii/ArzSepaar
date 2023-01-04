@@ -7,11 +7,14 @@ class Request(TypedDict):
     payload: dict
 
 
-class Transaction(TypedDict):
-    sender: str
+class BankTransaction(TypedDict):
     receiver: str
     amount: int
     coin: str
+
+
+class Transaction(BankTransaction):
+    sender: str
 
 
 # TODO: Merge HashedTransaction with TimedTransaction

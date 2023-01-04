@@ -1,4 +1,4 @@
-from sun.entities import Block, TimedTransaction, PrivateTransaction
+from sun.entities import Block, TimedTransaction, PrivateTransaction, BankTransaction
 from sun.infrastructures.networks.http import HTTPError
 from sun.infrastructures.networks.rest import Rest
 from sun.infrastructures.queue.rabbit import RabbitConnection, RabbitAdapter
@@ -63,5 +63,11 @@ class AsyncBlockchainAdapter:
     def send_transaction(self, transaction: PrivateTransaction) -> None:
         self.rabbit.publish({
             'function': 'send_transaction',
+            'payload': transaction,
+        })
+
+    def send_bank_transaction(self, transaction: BankTransaction) -> None:
+        self.rabbit.publish({
+            'function': 'send_bank_transaction',
             'payload': transaction,
         })

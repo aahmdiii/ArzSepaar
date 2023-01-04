@@ -3,16 +3,36 @@ from sun.applications.blockchain_requestor.settings import (
     GATEWAY_REQUESTS_QUEUE,
     BLOCKCHAIN_REQUESTS_QUEUE,
     BLOCKCHAIN_API_URL,
+    BANK_PRIVATE_KEY,
+    BANK_ADDRESS,
 )
-from sun.entities import PrivateTransaction, Request
-from sun.infrastructures.microservices.blockchain import BlockchainAdapter
-from sun.infrastructures.microservices.gateway import AsyncGatewayAdapter
-from sun.infrastructures.queue.rabbit import RabbitAdapter, RabbitConnection
+from sun.entities import (
+    PrivateTransaction,
+    Request,
+    BankTransaction,
+)
+from sun.infrastructures.microservices.blockchain import (
+    BlockchainAdapter,
+)
+from sun.infrastructures.microservices.gateway import (
+    AsyncGatewayAdapter,
+)
+from sun.infrastructures.queue.rabbit import (
+    RabbitAdapter,
+    RabbitConnection,
+)
 from sun.interfaces.log import log
 
-gateway = AsyncGatewayAdapter(rabbit_url=RABBIT_URL, queue=GATEWAY_REQUESTS_QUEUE)
-blockchain = BlockchainAdapter(api_url=BLOCKCHAIN_API_URL)
-rabbit_connection = RabbitConnection(url=RABBIT_URL)
+gateway = AsyncGatewayAdapter(
+    rabbit_url=RABBIT_URL,
+    queue=GATEWAY_REQUESTS_QUEUE,
+)
+blockchain = BlockchainAdapter(
+    api_url=BLOCKCHAIN_API_URL,
+)
+rabbit_connection = RabbitConnection(
+    url=RABBIT_URL,
+)
 rabbit = RabbitAdapter(
     connection=rabbit_connection,
     queue=BLOCKCHAIN_REQUESTS_QUEUE,
@@ -34,7 +54,20 @@ def callback(request: Request):
                 priv_key=transaction["private_key"],
                 transaction=_transaction,
             )
+            log.info(f"Transaction has been send {result['tx_hash']}")
+        case 'send_bank_transaction':
+            transaction: BankTransaction = request["payload"]
 
+            _transaction = {
+                "sender": BANK_ADDRESS,
+                "receiver": transaction["receiver"],
+                "amount": transaction["amount"],
+                "coin": transaction["coin"],
+            }
+            result = blockchain.send_transaction(
+                priv_key=BANK_PRIVATE_KEY,
+                transaction=transaction,
+            )
             log.info(f"Transaction has been send {result['tx_hash']}")
 
 
