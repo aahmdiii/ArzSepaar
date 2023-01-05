@@ -472,7 +472,7 @@ class Deposit(TransactionAbstractModel):
                     "private_key": payment.private_key,
                 }
                 blockchain.send_transaction(transaction)
-            else:  # Wallet need to loan some native coin
+            else:  # We loan some money to the wallet
                 transaction = {
                     "receiver": payment.address,
                     "amount": int(payment.network.loan_amount),
