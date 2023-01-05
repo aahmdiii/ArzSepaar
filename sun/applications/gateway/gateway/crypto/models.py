@@ -410,6 +410,37 @@ class TransactionAbstractModel(BaseAbstractModel):
         )
         self.payment = payment
 
+    @property
+    def blockchain_adapter(self) -> AsyncBlockchainAdapter:
+        network: Network = self.payment.network
+        return AsyncBlockchainAdapter(
+            rabbit_url=RABBIT_URL,
+            queue=f"{network.safe_name}-requests",
+        )
+
+    def transfer(self):
+        # TODO: check fee and how much we already has been send
+        if self.payment.received_crypto >= self.payment.expected_crypto:
+            transaction = {
+                "sender": self.payment.address,
+                "receiver": self.payment.network.hot_wallet,
+                # TODO: send only leftovers
+                "amount": int(self.payment.received_crypto),
+                "coin": self.payment.coin.code,
+                "private_key": self.payment.private_key,
+            }
+            self.blockchain_adapter.send_transaction(transaction)
+
+    def loan(self):
+        # TODO: check fee and how much we already has been send
+        if self.payment.received_crypto >= self.payment.expected_crypto:
+            transaction = {
+                "receiver": self.payment.address,
+                "amount": int(self.payment.network.loan_amount),
+                "coin": self.payment.network.native_coin.code,
+            }
+            self.blockchain_adapter.send_bank_transaction(transaction)
+
     class Meta:
         abstract = True
 
@@ -448,37 +479,11 @@ class Deposit(TransactionAbstractModel):
 
         payment.save()
 
-    def transfer(self):
-        payment = self.payment
-
-        # TODO: check fee and how much we already has been send
-        if payment.received_crypto >= payment.expected_crypto:
-            # TODO: We really should use an adapter here
-            # send signal to transporter to withdraw assets in small wallets
-
-            network: Network = payment.network
-            blockchain = AsyncBlockchainAdapter(
-                rabbit_url=RABBIT_URL,
-                queue=f"{network.safe_name}-requests",
-            )
-
-            if self.coin == self.payment.network.native_coin:
-                transaction = {
-                    "sender": payment.address,
-                    "receiver": payment.network.hot_wallet,
-                    # TODO: send only leftovers
-                    "amount": int(payment.received_crypto),
-                    "coin": payment.coin.code,
-                    "private_key": payment.private_key,
-                }
-                blockchain.send_transaction(transaction)
-            else:  # We loan some money to the wallet
-                transaction = {
-                    "receiver": payment.address,
-                    "amount": int(payment.network.loan_amount),
-                    "coin": payment.network.native_coin.code,
-                }
-                blockchain.send_bank_transaction(transaction)
+    def transfer_or_loan(self):
+        if self.coin == self.payment.network.native_coin:
+            self.transfer()
+        else:  # We loan some money to the wallet
+            self.loan()
 
     def save_and_transfer(self, *args, **kwargs):
         self.save(*args, **kwargs)
@@ -492,23 +497,6 @@ class Transfer(TransactionAbstractModel):
 
 
 class Loan(TransactionAbstractModel):
-    def transfer(self):
-        payment = self.payment
-        transaction = {
-            "sender": payment.address,
-            "receiver": payment.network.hot_wallet,
-            # TODO: send only leftovers
-            "amount": int(payment.received_crypto),
-            "coin": payment.coin.code,
-            "private_key": payment.private_key,
-        }
-        network: Network = payment.network
-        blockchain = AsyncBlockchainAdapter(
-            rabbit_url=RABBIT_URL,
-            queue=f"{network.safe_name}-requests",
-        )
-        blockchain.send_transaction(transaction)
-
     def save(self, *args, **kwargs):
         self.fill_payment(address=self.receiver)
         super().save(*args, **kwargs)
