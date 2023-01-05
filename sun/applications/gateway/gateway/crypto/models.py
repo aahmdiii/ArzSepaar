@@ -201,6 +201,10 @@ class Order(BaseAbstractModel):
         REFUNDING: int = 7
         REFUNDED: int = 8
         CANCELED: int = 9
+        DELAYED: int = 10
+        UNDERPAID: int = 11
+        OVERPAID: int = 12
+        MULTIPLE: int = 13
 
     reference: TextField[str] = TextField(max_length=8, null=True)
     shop: ForeignKey[Shop] = ForeignKey(
