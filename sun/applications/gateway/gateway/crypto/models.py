@@ -125,6 +125,11 @@ class Network(BaseAbstractModel):
         null=True,
     )
     hot_wallet: TextField[str] = TextField()
+    loan_amount: DecimalField[int] = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+        null=True,
+    )
 
     objects = NetworkManager()
 

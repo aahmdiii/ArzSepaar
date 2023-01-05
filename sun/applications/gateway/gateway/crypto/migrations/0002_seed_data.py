@@ -103,6 +103,7 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
         name="Ethereum",
         native_coin=eth,
         hot_wallet="0xe61E5a84b8BD05740A635eB069597880E6533868",
+        loan_amount="1000000000000000",
     )
     ethereum.coins.add(eth)
     ethereum.coins.add(usdt)
@@ -112,6 +113,7 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
         name="Binance",
         native_coin=bnb,
         hot_wallet="0xe61E5a84b8BD05740A635eB069597880E6533868",
+        loan_amount="1000000000000000",
     )
     binance.coins.add(bnb)
     binance.coins.add(busd)
@@ -141,6 +143,7 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
         name="Tron",
         native_coin=trx,
         hot_wallet="TLBB3Qr3XFZjhfraUe6TKVvmWLRmb7wdTR",
+        loan_amount="20000000",
     )
     tron.coins.add(usdt)
     tron.coins.add(trx)
