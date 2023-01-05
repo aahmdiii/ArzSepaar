@@ -231,7 +231,7 @@ class PaymentViewSet(ModelViewSet):
         address = payment.address
         network: Network = payment.network
         coin: Coin = payment.coin
-        blockchain = BlockchainAdapter(network.api_endpoint)
+        blockchain = BlockchainAdapter(f'{network.safe_name}-api')
         transactions = blockchain.get_transaction(address)
 
         for tx in transactions:
