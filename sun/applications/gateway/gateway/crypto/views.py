@@ -259,12 +259,12 @@ class DepositViewSet(ModelViewSet):
         methods=["post"],
         detail=False,
         serializer_class=DepositSerializer,
-        url_path="create-and-transfer",
+        url_path="create-and-transfer-or-loan",
     )
     def create_and_transfer(self, request: Request) -> Response:
         deposit_serializer = DepositSerializer(data=request.data)
         deposit_serializer.is_valid(raise_exception=True)
-        deposit_serializer.create_and_transfer(
+        deposit_serializer.create_and_transfer_or_loan(
             validated_data=deposit_serializer.validated_data,
         )
 
