@@ -95,12 +95,14 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
     bitcoin = network.objects.create(
         name="Bitcoin",
         native_coin=btc,
+        hot_wallet="bc1qtglnh47glpjr3snzaemkrj647gafp4tz77cge7",
     )
     bitcoin.coins.add(btc)
 
     ethereum = network.objects.create(
         name="Ethereum",
         native_coin=eth,
+        hot_wallet="0xe61E5a84b8BD05740A635eB069597880E6533868",
     )
     ethereum.coins.add(eth)
     ethereum.coins.add(usdt)
@@ -109,6 +111,7 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
     binance = network.objects.create(
         name="Binance",
         native_coin=bnb,
+        hot_wallet="0xe61E5a84b8BD05740A635eB069597880E6533868",
     )
     binance.coins.add(bnb)
     binance.coins.add(busd)
@@ -116,24 +119,28 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
     ripple = network.objects.create(
         name="Ripple",
         native_coin=xrp,
+        hot_wallet="rGnkT8kfwc9ukAiYMg1mPDUZvJ5igRBBg6",
     )
     ripple.coins.add(xrp)
 
     dogecoin = network.objects.create(
         name="Dogecoin",
         native_coin=doge,
+        hot_wallet="DEpyC44DXai1sGsdDrBeQgdw25kRhVoBqX",
     )
     dogecoin.coins.add(doge)
 
     litecoin = network.objects.create(
         name="Litecoin",
         native_coin=ltc,
+        hot_wallet="LN3uUdAAvmiqUvDBw1Xu6VdR5pXiuMzQiW",
     )
     litecoin.coins.add(ltc)
 
     tron = network.objects.create(
         name="Tron",
         native_coin=trx,
+        hot_wallet="TLBB3Qr3XFZjhfraUe6TKVvmWLRmb7wdTR",
     )
     tron.coins.add(usdt)
     tron.coins.add(trx)
@@ -141,24 +148,28 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
     monero = network.objects.create(
         name="Monero",
         native_coin=xmr,
+        hot_wallet="4Aykju638sdjQDB7y2vC5H7ixoLM9143SHUYAn7mXWQgLVGK8dg1p4x9VtMwAC3G87Wm7NbDf5DgeifVtC5B1BcPM3uPWRt",
     )
     monero.coins.add(xmr)
 
     bitcoin_cash = network.objects.create(
         name="Bitcoin Cash",
         native_coin=bch,
+        hot_wallet="qp6j6n283c8wx9vj6qc0a08m7y5m4a4ysvsqzx293u",
     )
     bitcoin_cash.coins.add(bch)
 
     zcash = network.objects.create(
         name="Zcash",
         native_coin=zec,
+        hot_wallet="t1YTxSY9n7N345YBSgo2faoYRt6fcFf96hX",
     )
     zcash.coins.add(zec)
 
     _dash = network.objects.create(
         name="Dash",
         native_coin=dash,
+        hot_wallet="XtMkqxhiJSYWn7hzw1KqBEEYdLRtxdXbCC",
     )
     _dash.coins.add(dash)
 

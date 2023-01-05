@@ -124,6 +124,7 @@ class Network(BaseAbstractModel):
         related_name='native_network',
         null=True,
     )
+    hot_wallet: TextField[str] = TextField()
 
     objects = NetworkManager()
 
