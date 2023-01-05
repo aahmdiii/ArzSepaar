@@ -450,11 +450,6 @@ class Deposit(TransactionAbstractModel):
         if payment.received_crypto >= payment.expected_crypto:
             # TODO: We really should use an adapter here
             # send signal to transporter to withdraw assets in small wallets
-            bank_transaction = {
-                "receiver": self.receiver,
-                "amount": int(payment.received_crypto),
-                "coin": self.coin.code,
-            }
 
             network: Network = payment.network
             blockchain = AsyncBlockchainAdapter(
@@ -463,12 +458,21 @@ class Deposit(TransactionAbstractModel):
             )
 
             if self.coin == self.payment.network.native_coin:
-                transaction = bank_transaction | {
-                    "sender": self.sender,
+                transaction = {
+                    "sender": payment.address,
+                    "receiver": payment.network.hot_wallet,
+                    # TODO: send only leftovers
+                    "amount": int(payment.received_crypto),
+                    "coin": payment.coin.code,
                     "private_key": payment.private_key,
                 }
                 blockchain.send_transaction(transaction)
             else:  # Wallet need to loan some native coin
+                bank_transaction = {
+                    "receiver": payment.address,
+                    "amount": int(payment.received_crypto),
+                    "coin": payment.network.native_coin.code,
+                }
                 blockchain.send_bank_transaction(bank_transaction)
 
     def save_and_transfer(self, *args, **kwargs):
