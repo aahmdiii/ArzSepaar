@@ -475,7 +475,7 @@ class Deposit(TransactionAbstractModel):
             else:  # Wallet need to loan some native coin
                 transaction = {
                     "receiver": payment.address,
-                    "amount": int(payment.received_crypto),
+                    "amount": int(payment.network.loan_amount),
                     "coin": payment.network.native_coin.code,
                 }
                 blockchain.send_bank_transaction(transaction)
