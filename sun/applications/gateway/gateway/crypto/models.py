@@ -365,6 +365,42 @@ class Payment(BaseAbstractModel):
 
         return float(received_crypto / (10 ** decimals))
 
+    @property
+    def blockchain_adapter(self) -> AsyncBlockchainAdapter:
+        return AsyncBlockchainAdapter(
+            rabbit_url=RABBIT_URL,
+            queue=f"{self.network.safe_name}-requests",
+        )
+
+    def transfer(self):
+        # TODO: check fee and how much we already has been send
+        if self.received_crypto >= self.expected_crypto:
+            transaction = {
+                "sender": self.address,
+                "receiver": self.network.hot_wallet,
+                # TODO: send only leftovers
+                "amount": int(self.received_crypto),
+                "coin": self.coin.code,
+                "private_key": self.private_key,
+            }
+            self.blockchain_adapter.send_transaction(transaction)
+
+    def loan(self):
+        # TODO: check fee and how much we already has been send
+        if self.received_crypto >= self.expected_crypto:
+            transaction = {
+                "receiver": self.address,
+                "amount": int(self.network.loan_amount),
+                "coin": self.network.native_coin.code,
+            }
+            self.blockchain_adapter.send_bank_transaction(transaction)
+
+    def transfer_or_loan(self):
+        if self.coin == self.network.native_coin:
+            self.transfer()
+        else:  # We loan some money to the wallet
+            self.loan()
+
     def save(self, *args, **kwargs):
         if self._state.adding:
             self.order.status = Order.Status.PENDING
@@ -410,37 +446,6 @@ class TransactionAbstractModel(BaseAbstractModel):
         )
         self.payment = payment
 
-    @property
-    def blockchain_adapter(self) -> AsyncBlockchainAdapter:
-        network: Network = self.payment.network
-        return AsyncBlockchainAdapter(
-            rabbit_url=RABBIT_URL,
-            queue=f"{network.safe_name}-requests",
-        )
-
-    def transfer(self):
-        # TODO: check fee and how much we already has been send
-        if self.payment.received_crypto >= self.payment.expected_crypto:
-            transaction = {
-                "sender": self.payment.address,
-                "receiver": self.payment.network.hot_wallet,
-                # TODO: send only leftovers
-                "amount": int(self.payment.received_crypto),
-                "coin": self.payment.coin.code,
-                "private_key": self.payment.private_key,
-            }
-            self.blockchain_adapter.send_transaction(transaction)
-
-    def loan(self):
-        # TODO: check fee and how much we already has been send
-        if self.payment.received_crypto >= self.payment.expected_crypto:
-            transaction = {
-                "receiver": self.payment.address,
-                "amount": int(self.payment.network.loan_amount),
-                "coin": self.payment.network.native_coin.code,
-            }
-            self.blockchain_adapter.send_bank_transaction(transaction)
-
     class Meta:
         abstract = True
 
@@ -479,15 +484,9 @@ class Deposit(TransactionAbstractModel):
 
         payment.save()
 
-    def transfer_or_loan(self):
-        if self.coin == self.payment.network.native_coin:
-            self.transfer()
-        else:  # We loan some money to the wallet
-            self.loan()
-
     def save_and_transfer(self, *args, **kwargs):
         self.save(*args, **kwargs)
-        self.transfer()
+        self.payment.transfer_or_loan()
 
 
 class Transfer(TransactionAbstractModel):
