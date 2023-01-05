@@ -468,12 +468,12 @@ class Deposit(TransactionAbstractModel):
                 }
                 blockchain.send_transaction(transaction)
             else:  # Wallet need to loan some native coin
-                bank_transaction = {
+                transaction = {
                     "receiver": payment.address,
                     "amount": int(payment.received_crypto),
                     "coin": payment.network.native_coin.code,
                 }
-                blockchain.send_bank_transaction(bank_transaction)
+                blockchain.send_bank_transaction(transaction)
 
     def save_and_transfer(self, *args, **kwargs):
         self.save(*args, **kwargs)
