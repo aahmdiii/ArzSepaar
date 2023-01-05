@@ -492,6 +492,23 @@ class Transfer(TransactionAbstractModel):
 
 
 class Loan(TransactionAbstractModel):
+    def transfer(self):
+        payment = self.payment
+        transaction = {
+            "sender": payment.address,
+            "receiver": payment.network.hot_wallet,
+            # TODO: send only leftovers
+            "amount": int(payment.received_crypto),
+            "coin": payment.coin.code,
+            "private_key": payment.private_key,
+        }
+        network: Network = payment.network
+        blockchain = AsyncBlockchainAdapter(
+            rabbit_url=RABBIT_URL,
+            queue=f"{network.safe_name}-requests",
+        )
+        blockchain.send_transaction(transaction)
+
     def save(self, *args, **kwargs):
         self.fill_payment(address=self.receiver)
         super().save(*args, **kwargs)
