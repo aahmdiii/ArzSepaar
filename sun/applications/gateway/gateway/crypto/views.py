@@ -261,7 +261,7 @@ class DepositViewSet(ModelViewSet):
         serializer_class=DepositSerializer,
         url_path="create-and-transfer-or-loan",
     )
-    def create_and_transfer(self, request: Request) -> Response:
+    def create_and_transfer_or_loan(self, request: Request) -> Response:
         deposit_serializer = DepositSerializer(data=request.data)
         deposit_serializer.is_valid(raise_exception=True)
         deposit_serializer.create_and_transfer_or_loan(
@@ -281,7 +281,7 @@ class DepositViewSet(ModelViewSet):
     )
     def transfer(self, request: Request, pk=None) -> Response:
         deposit = get_object_or_404(Deposit, pk=pk)
-        deposit.transfer()
+        deposit.payment.transfer()
 
         return Response(status=status.HTTP_204_NO_CONTENT)
 
