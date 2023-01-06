@@ -375,7 +375,7 @@ class PublicOrderViewSet(RetrieveModelMixin, GenericViewSet):
         if not FAKE_WALLET:
             try:
                 # TODO: Replace this with a suitable adapter
-                resp = requests.get(f'{network.safe_name}-api/wallet/')
+                resp = requests.get(f'http://{network.safe_name}-api/wallet/')
                 wallet = resp.json()
             except requests.exceptions.ConnectionError:
                 raise ServiceUnavailable(
