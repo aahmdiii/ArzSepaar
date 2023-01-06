@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from sun.applications.blockchain_requestor.settings import (
     RABBIT_URL,
     GATEWAY_REQUESTS_QUEUE,
@@ -10,6 +12,7 @@ from sun.entities import (
     PrivateTransaction,
     Request,
     BankTransaction,
+    TimedTransaction,
 )
 from sun.infrastructures.microservices.blockchain import (
     BlockchainAdapter,
@@ -54,6 +57,15 @@ def callback(request: Request):
                 priv_key=transaction["private_key"],
                 transaction=_transaction,
             )
+
+            new_transaction: TimedTransaction = _transaction | {
+                "hash": result["tx_hash"],
+                "time": datetime.now().timestamp(),
+            }
+            gateway.create_transfer_and_repay(
+                transaction=new_transaction,
+            )
+
             log.info(f"Transaction has been send {result['tx_hash']}")
         case 'send_bank_transaction':
             # TODO: IMPORTANT security issue: we should validate each transaction
@@ -69,6 +81,15 @@ def callback(request: Request):
                 priv_key=BANK_PRIVATE_KEY,
                 transaction=transaction,
             )
+
+            new_transaction = _transaction | {
+                "hash": result["tx_hash"],
+                "time": datetime.now().timestamp(),
+            }
+            gateway.create_loan_and_transfer(
+                transaction=new_transaction,
+            )
+
             log.info(f"Transaction has been send {result['tx_hash']}")
 
 
