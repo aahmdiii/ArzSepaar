@@ -18,6 +18,9 @@ class BlockNotValidated(Exception):
 
 class BlockchainAdapter:
     def __init__(self, api_url: str):
+        if "http" not in api_url:
+            api_url = f"http://{api_url}"
+
         self.rest = Rest(base_url=api_url)
 
     def get_height(self) -> int:
