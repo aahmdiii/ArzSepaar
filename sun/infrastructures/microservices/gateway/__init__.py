@@ -21,6 +21,11 @@ class PaymentFilter(TypedDict, total=False):
     completed_at__isnull: str
 
 
+def _timestamp_to_datetime(timestamp: int) -> str:
+    datetime_ = datetime.fromtimestamp(timestamp)
+    return str(datetime_)
+
+
 class GatewayAdapter:
     _coins = {}
 
@@ -94,14 +99,14 @@ class GatewayAdapter:
     ) -> dict:
         coin_name = transaction["coin"]
         coin_id = self.coins[coin_name]
-        block_date = datetime.fromtimestamp(transaction["time"])
+        block_date = _timestamp_to_datetime(transaction["time"])
         data = {
             "transaction_hash": transaction["hash"],
             "sender": transaction["sender"],
             "receiver": transaction["receiver"],
             "amount": transaction["amount"],
             "coin": coin_id,
-            "block_date": str(block_date),
+            "block_date": block_date,
             "type": 1,
         }
         new_transactions = self.rest.post(
@@ -164,26 +169,43 @@ class AsyncGatewayAdapter:
             queue=queue,
         )
 
+    @staticmethod
+    def _timed_transaction_to_transaction(transaction: TimedTransaction):
+        transaction_ = {
+            "hash": transaction["hash"],
+            "sender": transaction["sender"],
+            "receiver": transaction["receiver"],
+            "amount": transaction["amount"],
+            "coin": transaction["coin"],
+            "time": _timestamp_to_datetime(transaction["time"]),
+        }
+
+        return transaction_
+
     def create_deposit_and_transfer_or_loan(self, transaction: TimedTransaction) -> None:
+        transaction_ = self._timed_transaction_to_transaction(transaction)
         self.rabbit.publish({
             'function': 'create_deposit_and_transfer_or_loan',
-            'payload': transaction,
+            'payload': transaction_,
         })
 
     def create_transfer(self, transaction: TimedTransaction) -> None:
+        transaction_ = self._timed_transaction_to_transaction(transaction)
         self.rabbit.publish({
             'function': 'create_transfer',
-            'payload': transaction,
+            'payload': transaction_,
         })
 
     def create_loan_and_transfer(self, transaction: TimedTransaction) -> None:
+        transaction_ = self._timed_transaction_to_transaction(transaction)
         self.rabbit.publish({
             'function': 'create_loan_and_transfer',
-            'payload': transaction,
+            'payload': transaction_,
         })
 
     def create_repay(self, transaction: TimedTransaction) -> None:
+        transaction_ = self._timed_transaction_to_transaction(transaction)
         self.rabbit.publish({
             'function': 'create_repay',
-            'payload': transaction,
+            'payload': transaction_,
         })
