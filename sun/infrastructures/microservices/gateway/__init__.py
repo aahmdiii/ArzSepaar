@@ -95,23 +95,29 @@ class GatewayAdapter:
             "block_date": str(block_date),
             "type": 1,
         }
-        new_deposits = self.rest.post(
+        new_transactions = self.rest.post(
             url=url,
             data=data,
         )
 
-        return new_deposits
+        return new_transactions
 
-    def post_deposit(self, transaction: TimedTransaction) -> dict:
+    def create_deposit(self, transaction: TimedTransaction) -> dict:
         return self._post_transaction('_api/deposits/', transaction)
 
-    def post_transfer(self, transaction: TimedTransaction) -> dict:
+    def transfer_or_loan(self, payment_id: str) -> dict:
+        return self.rest.post(url=f'_api/payments/{payment_id}/transfer-or-loan/')
+
+    def transfer(self, payment_id: str) -> dict:
+        return self.rest.post(url=f'_api/payments/{payment_id}/transfer/')
+
+    def create_transfer(self, transaction: TimedTransaction) -> dict:
         return self._post_transaction('_api/transfers/', transaction)
 
-    def post_loan(self, transaction: TimedTransaction) -> dict:
+    def create_loan(self, transaction: TimedTransaction) -> dict:
         return self._post_transaction('_api/loans/', transaction)
 
-    def post_repay(self, transaction: TimedTransaction) -> dict:
+    def create_repay(self, transaction: TimedTransaction) -> dict:
         return self._post_transaction('_api/repays/', transaction)
 
     def validate_withdrawal(

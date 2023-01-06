@@ -17,12 +17,20 @@ rabbit = RabbitAdapter(
 
 
 def callback(request: Request):
-    # TODO: add more functions
+    transaction: TimedTransaction = request["payload"]
     match request['function']:
-        case 'create_deposit_and_transfer':
-            transaction: TimedTransaction = request["payload"]
-            gateway.post_deposit(transaction)
-            log.info(f"{request['function']}: hash={transaction['hash']}")
+        case 'create_deposit_and_transfer_or_loan':
+            deposit = gateway.create_deposit(transaction)
+            gateway.transfer_or_loan(deposit["payment"])
+        case 'create_transfer':
+            gateway.create_transfer(transaction)
+        case 'create_loan_and_transfer':
+            loan = gateway.create_loan(transaction)
+            gateway.transfer(loan["payment"])
+        case 'create_repay':
+            gateway.create_repay(transaction)
+
+    log.info(f"{request['function']}: hash={transaction['hash']}")
 
 
 def main():

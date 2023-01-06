@@ -16,3 +16,4 @@ set -eou pipefail
 ./pants publish sun/applications/withdrawer:docker
 ./pants publish sun/applications/hooker:docker
 ./pants publish sun/applications/scheduler:docker
+./pants publish sun/applications/gateway_requestor:docker

@@ -492,3 +492,13 @@ services:
     environment:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
       - QUEUE=hooks
+  gateway-requestor:
+    image: ghcr.io/solarina/gateway-requestor
+    restart: always
+    environment:
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - QUEUE=gateway-requestor
+      - GATEWAY_URL=http://gateway
+    depends_on:
+      - rabbit
+      - gateway

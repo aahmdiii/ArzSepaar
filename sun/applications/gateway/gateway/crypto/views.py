@@ -223,6 +223,28 @@ class PaymentViewSet(ModelViewSet):
     @action(
         methods=["post"],
         detail=True,
+        serializer_class=EmptySerializer,
+        url_path="transfer-or-loan",
+    )
+    def transfer_or_loan(self, request: Request, pk=None) -> Response:
+        payment: Payment = Payment.objects.get(pk=pk)
+        payment.transfer_or_loan()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=EmptySerializer,
+        url_path="transfer",
+    )
+    def transfer(self, request: Request, pk=None) -> Response:
+        payment: Payment = Payment.objects.get(pk=pk)
+        payment.transfer()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+    @action(
+        methods=["post"],
+        detail=True,
         url_path="extract-deposit",
         serializer_class=EmptySerializer,
     )
@@ -254,24 +276,6 @@ class PaymentViewSet(ModelViewSet):
 class DepositViewSet(ModelViewSet):
     queryset = Deposit.objects.all()
     serializer_class = DepositSerializer
-
-    @action(
-        methods=["post"],
-        detail=False,
-        serializer_class=DepositSerializer,
-        url_path="create-and-transfer-or-loan",
-    )
-    def create_and_transfer_or_loan(self, request: Request) -> Response:
-        deposit_serializer = DepositSerializer(data=request.data)
-        deposit_serializer.is_valid(raise_exception=True)
-        deposit_serializer.create_and_transfer_or_loan(
-            validated_data=deposit_serializer.validated_data,
-        )
-
-        return Response(
-            data=deposit_serializer.data,
-            status=status.HTTP_201_CREATED,
-        )
 
     @action(
         methods=["post"],
