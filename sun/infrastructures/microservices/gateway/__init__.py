@@ -189,10 +189,10 @@ class AsyncGatewayAdapter:
             'payload': transaction_,
         })
 
-    def create_transfer(self, transaction: TimedTransaction) -> None:
+    def create_transfer_and_repay(self, transaction: TimedTransaction) -> None:
         transaction_ = self._timed_transaction_to_transaction(transaction)
         self.rabbit.publish({
-            'function': 'create_transfer',
+            'function': 'create_transfer_and_repay',
             'payload': transaction_,
         })
 
