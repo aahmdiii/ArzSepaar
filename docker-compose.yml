@@ -294,159 +294,122 @@ services:
       - rabbit
       - xrp-api
       - gateway
-  bitcoin-transporter:
-    image: ghcr.io/solarina/transporter
+  bitcoin-requestor:
+    image: ghcr.io/solarina/blockchain-requestor
     restart: always
     environment:
       - BLOCKCHAIN_API_URL=http://bitcoin-api/
-      - GATEWAY_URL=http://gateway/
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - TRANSFER_QUEUE=bitcoin-transfer-transactions
-      - SEND_QUEUE=bitcoin-send-transactions
-      - BANK_QUEUE=bitcoin-bank-transactions
-      - NATIVE_COIN=BTC
-      - HOT_WALLET=${BITCOIN_HOT_WALLET?}
+      - BLOCKCHAIN_REQUESTS_QUEUE=bitcoin-requests
+      - GATEWAY_REQUESTS_QUEUE=gateway-requests
     depends_on:
       - rabbit
       - bitcoin-api
-      - gateway
-  litecoin-transporter:
-    image: ghcr.io/solarina/transporter
+  litecoin-requestor:
+    image: ghcr.io/solarina/blockchain-requestor
     restart: always
     environment:
       - BLOCKCHAIN_API_URL=http://litecoin-api/
-      - GATEWAY_URL=http://gateway/
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - TRANSFER_QUEUE=litecoin-transfer-transactions
-      - SEND_QUEUE=litecoin-send-transactions
-      - BANK_QUEUE=litecoin-bank-transactions
-      - NATIVE_COIN=LTC
-      - HOT_WALLET=${LITECOIN_HOT_WALLET?}
+      - BLOCKCHAIN_REQUESTS_QUEUE=litecoin-requests
+      - GATEWAY_REQUESTS_QUEUE=gateway-requests
     depends_on:
       - rabbit
       - litecoin-api
-      - gateway
-  dogecoin-transporter:
-    image: ghcr.io/solarina/transporter
+  dogecoin-requestor:
+    image: ghcr.io/solarina/blockchain-requestor
     restart: always
     environment:
       - BLOCKCHAIN_API_URL=http://dogecoin-api/
-      - GATEWAY_URL=http://gateway/
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - TRANSFER_QUEUE=dogecoin-transfer-transactions
-      - SEND_QUEUE=dogecoin-send-transactions
-      - BANK_QUEUE=dogecoin-bank-transactions
-      - NATIVE_COIN=DOGE
-      - HOT_WALLET=${DOGECOIN_HOT_WALLET?}
+      - BLOCKCHAIN_REQUESTS_QUEUE=dogecoin-requests
+      - GATEWAY_REQUESTS_QUEUE=gateway-requests
     depends_on:
       - rabbit
       - dogecoin-api
-      - gateway
-  dash-transporter:
-    image: ghcr.io/solarina/transporter
+  dash-requestor:
+    image: ghcr.io/solarina/blockchain-requestor
     restart: always
     environment:
       - BLOCKCHAIN_API_URL=http://dash-api/
-      - GATEWAY_URL=http://gateway/
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - TRANSFER_QUEUE=dash-transfer-transactions
-      - SEND_QUEUE=dash-send-transactions
-      - BANK_QUEUE=dash-bank-transactions
-      - NATIVE_COIN=DASH
-      - HOT_WALLET=${DASH_HOT_WALLET?}
+      - BLOCKCHAIN_REQUESTS_QUEUE=dash-requests
+      - GATEWAY_REQUESTS_QUEUE=gateway-requests
     depends_on:
       - rabbit
       - dash-api
-      - gateway
-  bitcoin-cash-transporter:
-    image: ghcr.io/solarina/transporter
+  bitcoin-cash-requestor:
+    image: ghcr.io/solarina/blockchain-requestor
     restart: always
     environment:
       - BLOCKCHAIN_API_URL=http://bitcoin-cash-api/
-      - GATEWAY_URL=http://gateway/
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - TRANSFER_QUEUE=bitcoin-cash-transfer-transactions
-      - SEND_QUEUE=bitcoin-cash-send-transactions
-      - BANK_QUEUE=bitcoin-cash-bank-transactions
-      - NATIVE_COIN=BCH
-      - HOT_WALLET=${BITCOIN_CASH_HOT_WALLET?}
+      - BLOCKCHAIN_REQUESTS_QUEUE=bitcoin-cash-requests
+      - GATEWAY_REQUESTS_QUEUE=gateway-requests
     depends_on:
       - rabbit
       - bitcoin-cash-api
-      - gateway
-  ethereum-transporter:
-    image: ghcr.io/solarina/transporter
+  ethereum-requestor:
+    image: ghcr.io/solarina/blockchain-requestor
     restart: always
     environment:
       - BLOCKCHAIN_API_URL=http://ethereum-api/
-      - GATEWAY_URL=http://gateway/
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - TRANSFER_QUEUE=ethereum-transfer-transactions
-      - SEND_QUEUE=ethereum-send-transactions
-      - BANK_QUEUE=ethereum-bank-transactions
-      - NATIVE_COIN=ETH
-      - HOT_WALLET=${ETHEREUM_HOT_WALLET?}
+      - BLOCKCHAIN_REQUESTS_QUEUE=ethereum-requests
+      - GATEWAY_REQUESTS_QUEUE=gateway-requests
       - BANK_PRIVATE_KEY=${ETHEREUM_BANK_PRIVATE_KEY?}
       - BANK_ADDRESS=${ETHEREUM_BANK_ADDRESS?}
-      - MAX_FEE=${ETHEREUM_MAX_FEE?}
     depends_on:
       - rabbit
       - ethereum-api
-      - gateway
-  zcash-transporter:
-    image: ghcr.io/solarina/transporter
+  zcash-requestor:
+    image: ghcr.io/solarina/blockchain-requestor
     restart: always
     environment:
       - BLOCKCHAIN_API_URL=http://zcash-api/
-      - GATEWAY_URL=http://gateway/
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - TRANSFER_QUEUE=zcash-transfer-transactions
-      - SEND_QUEUE=zcash-send-transactions
-      - BANK_QUEUE=zcash-bank-transactions
-      - NATIVE_COIN=ZEC
-      - HOT_WALLET=${ZCASH_HOT_WALLET?}
+      - BLOCKCHAIN_REQUESTS_QUEUE=zcash-requests
+      - GATEWAY_REQUESTS_QUEUE=gateway-requests
     depends_on:
       - rabbit
       - zcash-api
-      - gateway
-  tron-transporter:
-    image: ghcr.io/solarina/transporter
+  tron-requestor:
+    image: ghcr.io/solarina/blockchain-requestor
     restart: always
     environment:
       - BLOCKCHAIN_API_URL=http://tron-api/
-      - GATEWAY_URL=http://gateway/
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - TRANSFER_QUEUE=tron-transfer-transactions
-      - SEND_QUEUE=tron-send-transactions
-      - BANK_QUEUE=tron-bank-transactions
-      - NATIVE_COIN=TRX
-      - HOT_WALLET=${TRON_HOT_WALLET?}
+      - BLOCKCHAIN_REQUESTS_QUEUE=tron-requests
+      - GATEWAY_REQUESTS_QUEUE=gateway-requests
       - BANK_PRIVATE_KEY=${TRON_BANK_PRIVATE_KEY?}
       - BANK_ADDRESS=${TRON_BANK_ADDRESS?}
-      - MAX_FEE=${TRON_MAX_FEE?}
     depends_on:
       - rabbit
       - tron-api
-      - gateway
-  bsc-transporter:
-    image: ghcr.io/solarina/transporter
+  bsc-requestor:
+    image: ghcr.io/solarina/blockchain-requestor
     restart: always
     environment:
       - BLOCKCHAIN_API_URL=http://bsc-api/
-      - GATEWAY_URL=http://gateway/
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - TRANSFER_QUEUE=bsc-transfer-transactions
-      - SEND_QUEUE=bsc-send-transactions
-      - BANK_QUEUE=bsc-bank-transactions
-      - NATIVE_COIN=BNB
-      - HOT_WALLET=${BSC_HOT_WALLET?}
+      - BLOCKCHAIN_REQUESTS_QUEUE=bsc-requests
+      - GATEWAY_REQUESTS_QUEUE=gateway-requests
       - BANK_PRIVATE_KEY=${BSC_BANK_PRIVATE_KEY?}
       - BANK_ADDRESS=${BSC_BANK_ADDRESS?}
-      - MAX_FEE=${BSC_MAX_FEE?}
     depends_on:
       - rabbit
       - bsc-api
-      - gateway
+  xrp-requestor:
+    image: ghcr.io/solarina/blockchain-requestor
+    restart: always
+    environment:
+      - BLOCKCHAIN_API_URL=http://xrp-api/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - BLOCKCHAIN_REQUESTS_QUEUE=xrp-requests
+      - GATEWAY_REQUESTS_QUEUE=gateway-requests
+    depends_on:
+      - rabbit
+      - xrp-api
   scheduler:
     image: ghcr.io/solarina/scheduler
     restart: always
@@ -455,25 +418,6 @@ services:
       - BROKER_URL=redis://redis:6379/0
     depends_on:
       - redis
-      - gateway
-  xrp-transporter:
-    image: ghcr.io/solarina/transporter
-    restart: always
-    environment:
-      - BLOCKCHAIN_API_URL=http://xrp-api/
-      - GATEWAY_URL=http://gateway/
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - TRANSFER_QUEUE=xrp-transfer-transactions
-      - SEND_QUEUE=xrp-send-transactions
-      - BANK_QUEUE=xrp-bank-transactions
-      - NATIVE_COIN=XRPa
-      - HOT_WALLET=${XRP_HOT_WALLET?}
-      - BANK_PRIVATE_KEY=${XRP_BANK_PRIVATE_KEY?}
-      - BANK_ADDRESS=${XRP_BANK_ADDRESS?}
-      - MAX_FEE=${XRP_MAX_FEE?}
-    depends_on:
-      - rabbit
-      - xrp-api
       - gateway
   binance-api:
     image: ghcr.io/solarina/binance-api
@@ -497,7 +441,7 @@ services:
     restart: always
     environment:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=gateway-requestor
+      - QUEUE=gateway-requests
       - GATEWAY_URL=http://gateway
     depends_on:
       - rabbit
