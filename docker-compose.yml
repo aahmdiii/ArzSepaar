@@ -139,7 +139,7 @@ services:
       - TRON_API_KEY=${TRON_API_KEY?}
       - NETWORK=mainnet
   binance-smart-chain-api:
-    image: ghcr.io/solarina/binance-smart-chain-api
+    image: ghcr.io/solarina/bsc-api
     restart: always
     ports:
       - "127.0.0.1:3003:80"
@@ -148,7 +148,7 @@ services:
       - REST_URL=${binance-smart-chain_REST_URL?}
       - API_KEY=${NOW_NODES_API_KEY?}
   ripple-api:
-    image: ghcr.io/solarina/ripple-api
+    image: ghcr.io/solarina/xrp-api
     restart: always
     ports:
       - "127.0.0.1:3010:80"
