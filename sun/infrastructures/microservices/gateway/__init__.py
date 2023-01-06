@@ -111,6 +111,9 @@ class GatewayAdapter:
     def transfer(self, payment_id: str) -> dict:
         return self.rest.post(url=f'_api/payments/{payment_id}/transfer/')
 
+    def repay(self, payment_id: str) -> dict:
+        return self.rest.post(url=f'_api/payments/{payment_id}/repay/')
+
     def create_transfer(self, transaction: TimedTransaction) -> dict:
         return self._post_transaction('_api/transfers/', transaction)
 

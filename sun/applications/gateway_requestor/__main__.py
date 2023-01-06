@@ -22,8 +22,9 @@ def callback(request: Request):
         case 'create_deposit_and_transfer_or_loan':
             deposit = gateway.create_deposit(transaction)
             gateway.transfer_or_loan(deposit["payment"])
-        case 'create_transfer':
-            gateway.create_transfer(transaction)
+        case 'create_transfer_and_repay':
+            transfer = gateway.create_transfer(transaction)
+            gateway.repay(transfer["payment"])
         case 'create_loan_and_transfer':
             loan = gateway.create_loan(transaction)
             gateway.transfer(loan["payment"])

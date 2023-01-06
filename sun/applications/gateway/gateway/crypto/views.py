@@ -245,6 +245,17 @@ class PaymentViewSet(ModelViewSet):
     @action(
         methods=["post"],
         detail=True,
+        serializer_class=EmptySerializer,
+        url_path="repay",
+    )
+    def repay(self, request: Request, pk=None) -> Response:
+        payment: Payment = Payment.objects.get(pk=pk)
+        payment.repay()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+    @action(
+        methods=["post"],
+        detail=True,
         url_path="extract-deposit",
         serializer_class=EmptySerializer,
     )

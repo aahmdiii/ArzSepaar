@@ -56,7 +56,7 @@ from sun.infrastructures.microservices.binance_api import (
     BinanceApiAdapter,
     BinanceConnectionError,
 )
-from sun.infrastructures.microservices.blockchain import AsyncBlockchainAdapter
+from sun.infrastructures.microservices.blockchain import AsyncBlockchainAdapter, BlockchainAdapter
 from sun.infrastructures.microservices.coin_market_cap import CoinMarketCapAdapter
 from sun.infrastructures.microservices.hooker import HookerAdapter
 from sun.infrastructures.queue.rabbit import RabbitConnection
@@ -125,6 +125,7 @@ class Network(BaseAbstractModel):
         null=True,
     )
     hot_wallet: TextField[str] = TextField()
+    bank_wallet: TextField[str] = TextField(null=True)
     loan_amount: DecimalField[int] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
@@ -416,6 +417,19 @@ class Payment(BaseAbstractModel):
         self.order.save()
 
         super().save(*args, **kwargs)
+
+    def repay(self):
+        blockchain = BlockchainAdapter(f'{self.network.safe_name}-api')
+        balance = blockchain.get_balance(self.address)
+        if balance > 0:
+            transaction = {
+                "sender": self.address,
+                "receiver": self.network.bank_wallet,
+                "amount": int(balance),
+                "coin": self.network.native_coin.code,
+                "private_key": self.private_key,
+            }
+            self.blockchain_adapter.send_transaction(transaction)
 
 
 class TransactionAbstractModel(BaseAbstractModel):
