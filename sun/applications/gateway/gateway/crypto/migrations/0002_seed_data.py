@@ -111,7 +111,7 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
     ethereum.coins.add(usdc)
 
     binance = network.objects.create(
-        name="Binance",
+        name="Binance Smart Chain",
         native_coin=bnb,
         hot_wallet="0xe61E5a84b8BD05740A635eB069597880E6533868",
         bank_wallet="0xf8f72eaCCEDf1493dc28d498C5050b481AC78f08",
