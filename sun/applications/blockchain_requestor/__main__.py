@@ -56,6 +56,7 @@ def callback(request: Request):
             )
             log.info(f"Transaction has been send {result['tx_hash']}")
         case 'send_bank_transaction':
+            # TODO: IMPORTANT security issue: we should validate each transaction
             transaction: BankTransaction = request["payload"]
 
             _transaction = {
