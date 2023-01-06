@@ -82,7 +82,7 @@ class GatewayAdapter:
 
         return wallets
 
-    def _post_transaction(self, url: str, transaction: TimedTransaction) -> dict:
+    def _create_transaction(self, url: str, transaction: TimedTransaction) -> dict:
         coin_name = transaction["coin"]
         coin_id = self.coins[coin_name]
         block_date = datetime.fromtimestamp(transaction["time"])
@@ -103,7 +103,7 @@ class GatewayAdapter:
         return new_transactions
 
     def create_deposit(self, transaction: TimedTransaction) -> dict:
-        return self._post_transaction('_api/deposits/', transaction)
+        return self._create_transaction('_api/deposits/', transaction)
 
     def transfer_or_loan(self, payment_id: str) -> dict:
         return self.rest.post(url=f'_api/payments/{payment_id}/transfer-or-loan/')
@@ -115,13 +115,13 @@ class GatewayAdapter:
         return self.rest.post(url=f'_api/payments/{payment_id}/repay/')
 
     def create_transfer(self, transaction: TimedTransaction) -> dict:
-        return self._post_transaction('_api/transfers/', transaction)
+        return self._create_transaction('_api/transfers/', transaction)
 
     def create_loan(self, transaction: TimedTransaction) -> dict:
-        return self._post_transaction('_api/loans/', transaction)
+        return self._create_transaction('_api/loans/', transaction)
 
     def create_repay(self, transaction: TimedTransaction) -> dict:
-        return self._post_transaction('_api/repays/', transaction)
+        return self._create_transaction('_api/repays/', transaction)
 
     def validate_withdrawal(
         self,
