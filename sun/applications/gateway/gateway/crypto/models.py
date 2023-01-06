@@ -498,10 +498,6 @@ class Deposit(TransactionAbstractModel):
 
         payment.save()
 
-    def save_and_transfer_or_loan(self, *args, **kwargs):
-        self.save(*args, **kwargs)
-        self.payment.transfer_or_loan()
-
 
 class Transfer(TransactionAbstractModel):
     def save(self, *args, **kwargs):

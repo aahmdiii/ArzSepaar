@@ -288,18 +288,6 @@ class DepositViewSet(ModelViewSet):
     queryset = Deposit.objects.all()
     serializer_class = DepositSerializer
 
-    @action(
-        methods=["post"],
-        detail=True,
-        serializer_class=EmptySerializer,
-        url_path="transfer",
-    )
-    def transfer(self, request: Request, pk=None) -> Response:
-        deposit = get_object_or_404(Deposit, pk=pk)
-        deposit.payment.transfer()
-
-        return Response(status=status.HTTP_204_NO_CONTENT)
-
 
 class TransferViewSet(ModelViewSet):
     queryset = Transfer.objects.all()
