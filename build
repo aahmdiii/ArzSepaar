@@ -11,7 +11,7 @@ set -eou pipefail
 ./pants package sun/applications/zcash_api:run
 ./pants package sun/applications/ethereum_api:run
 ./pants package sun/applications/extractor:run
-./pants package sun/applications/transporter:run
+./pants package sun/applications/blockchain_requestor:run
 ./pants package sun/applications/binance_api:run
 ./pants package sun/applications/withdrawer:run
 ./pants package sun/applications/hooker:run
@@ -27,7 +27,7 @@ set -eou pipefail
 ./pants package sun/applications/bsc_api:docker
 ./pants package sun/applications/xrp_api:docker
 ./pants package sun/applications/extractor:docker
-./pants package sun/applications/transporter:docker
+./pants package sun/applications/blockchain_requestor:docker
 ./pants package sun/applications/binance_api:docker
 ./pants package sun/applications/withdrawer:docker
 ./pants package sun/applications/hooker:docker
