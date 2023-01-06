@@ -164,8 +164,8 @@ class AsyncGatewayAdapter:
             queue=queue,
         )
 
-    def create_deposit_and_transfer(self, transaction: TimedTransaction) -> None:
+    def create_deposit_and_transfer_or_loan(self, transaction: TimedTransaction) -> None:
         self.rabbit.publish({
-            'function': 'create_deposit_and_transfer',
+            'function': 'create_deposit_and_transfer_or_loan',
             'payload': transaction,
         })

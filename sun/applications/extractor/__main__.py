@@ -68,7 +68,7 @@ def main():
             if transaction["receiver"] in addresses:
                 log.info(f"found transaction ({transaction['hash']})")
                 timed_transaction = dict(transaction) | {"time": block.time}
-                async_gateway.create_deposit_and_transfer(
+                async_gateway.create_deposit_and_transfer_or_loan(
                     transaction=timed_transaction,
                 )
 
