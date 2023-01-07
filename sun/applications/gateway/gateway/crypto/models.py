@@ -3,6 +3,7 @@ from __future__ import annotations
 import string
 from datetime import timedelta, datetime
 from random import sample
+from time import sleep
 from typing import List
 from uuid import uuid4
 
@@ -417,6 +418,7 @@ class Payment(BaseAbstractModel):
 
     def repay(self):
         blockchain = BlockchainAdapter(f'{self.network.code}-api')
+        sleep(10)  # TODO: remove this after implementation of block confirmation
         balance = blockchain.get_balance(self.address)
         if balance > 0:
             transaction = {
