@@ -138,10 +138,6 @@ class Network(BaseAbstractModel):
     def __str__(self) -> str:
         return str(self.name)
 
-    @property
-    def safe_name(self) -> str:
-        return self.name.lower().replace(' ', '-')
-
     def natural_key(self) -> tuple:
         return self.name,
 
@@ -371,7 +367,7 @@ class Payment(BaseAbstractModel):
     def blockchain_adapter(self) -> AsyncBlockchainAdapter:
         return AsyncBlockchainAdapter(
             rabbit_url=RABBIT_URL,
-            queue=f"{self.network.safe_name}-requests",
+            queue=f"{self.network.code}-requests",
         )
 
     def transfer(self):
@@ -420,7 +416,7 @@ class Payment(BaseAbstractModel):
         super().save(*args, **kwargs)
 
     def repay(self):
-        blockchain = BlockchainAdapter(f'{self.network.safe_name}-api')
+        blockchain = BlockchainAdapter(f'{self.network.code}-api')
         balance = blockchain.get_balance(self.address)
         if balance > 0:
             transaction = {

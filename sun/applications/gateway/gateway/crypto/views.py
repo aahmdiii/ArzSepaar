@@ -266,7 +266,7 @@ class PaymentViewSet(ModelViewSet):
         address = payment.address
         network: Network = payment.network
         coin: Coin = payment.coin
-        blockchain = BlockchainAdapter(f'{network.safe_name}-api')
+        blockchain = BlockchainAdapter(f'{network.code}-api')
         transactions = blockchain.get_transaction(address)
 
         for tx in transactions:
@@ -377,7 +377,7 @@ class PublicOrderViewSet(RetrieveModelMixin, GenericViewSet):
         if not FAKE_WALLET:
             try:
                 # TODO: Replace this with a suitable adapter
-                resp = requests.get(f'http://{network.safe_name}-api/wallet/')
+                resp = requests.get(f'http://{network.code}-api/wallet/')
                 wallet = resp.json()
             except requests.exceptions.ConnectionError:
                 raise ServiceUnavailable(
