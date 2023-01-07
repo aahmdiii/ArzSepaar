@@ -161,7 +161,7 @@ services:
       - BLOCKCHAIN_API_URL=http://btc-api
       - GATEWAY_URL=http://gateway
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=btc-transfer-transactions
+      - QUEUE=gateway-requests
       - NETWORK=btc
       - INTERVAL=200
     depends_on:
@@ -175,7 +175,7 @@ services:
       - BLOCKCHAIN_API_URL=http://ltc-api
       - GATEWAY_URL=http://gateway
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=ltc-transfer-transactions
+      - QUEUE=gateway-requests
       - NETWORK=ltc
       - INTERVAL=60
     depends_on:
@@ -189,7 +189,7 @@ services:
       - BLOCKCHAIN_API_URL=http://doge-api
       - GATEWAY_URL=http://gateway
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=doge-transfer-transactions
+      - QUEUE=gateway-requests
       - NETWORK=doge
       - INTERVAL=30
     depends_on:
@@ -203,7 +203,7 @@ services:
       - BLOCKCHAIN_API_URL=http://dash-api
       - GATEWAY_URL=http://gateway
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=dash-transfer-transactions
+      - QUEUE=gateway-requests
       - NETWORK=dash
       - INTERVAL=60
     depends_on:
@@ -217,7 +217,7 @@ services:
       - BLOCKCHAIN_API_URL=http://bch-api
       - GATEWAY_URL=http://gateway
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=bch-transfer-transactions
+      - QUEUE=gateway-requests
       - NETWORK=bch
       - INTERVAL=200
     depends_on:
@@ -231,7 +231,7 @@ services:
       - BLOCKCHAIN_API_URL=http://eth-api
       - GATEWAY_URL=http://gateway
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=eth-transfer-transactions
+      - QUEUE=gateway-requests
       - NETWORK=eth
       - INTERVAL=9
     depends_on:
@@ -245,7 +245,7 @@ services:
       - BLOCKCHAIN_API_URL=http://zec-api
       - GATEWAY_URL=http://gateway
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=zec-transfer-transactions
+      - QUEUE=gateway-requests
       - NETWORK=zec
       - INTERVAL=30
     depends_on:
@@ -259,7 +259,7 @@ services:
       - BLOCKCHAIN_API_URL=http://trx-api
       - GATEWAY_URL=http://gateway
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=trx-transfer-transactions
+      - QUEUE=gateway-requests
       - NETWORK=trx
       - INTERVAL=1
     depends_on:
@@ -273,7 +273,7 @@ services:
       - BLOCKCHAIN_API_URL=http://bnb-api
       - GATEWAY_URL=http://gateway
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=bnb-transfer-transactions
+      - QUEUE=gateway-requests
       - NETWORK=bnb
       - INTERVAL=1
     depends_on:
@@ -287,7 +287,7 @@ services:
       - BLOCKCHAIN_API_URL=http://xrp-api
       - GATEWAY_URL=http://gateway
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=xrp-transfer-transactions
+      - QUEUE=gateway-requests
       - NETWORK=xrp
       - INTERVAL=1
     depends_on:
