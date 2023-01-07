@@ -139,7 +139,7 @@ services:
       - TRON_API_KEY=${TRON_API_KEY?}
       - NETWORK=mainnet
   bnb-api:
-    image: ghcr.io/solarina/bsc-api
+    image: ghcr.io/solarina/bnb-api
     restart: always
     ports:
       - "127.0.0.1:3003:80"
