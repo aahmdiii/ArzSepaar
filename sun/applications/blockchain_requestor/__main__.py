@@ -62,9 +62,15 @@ def callback(request: Request):
                 "hash": result["tx_hash"],
                 "time": datetime.now().timestamp(),
             }
-            gateway.create_transfer_and_repay(
-                transaction=new_transaction,
-            )
+
+            if transaction["receiver"] == BANK_ADDRESS:
+                gateway.create_repay(
+                    transaction=new_transaction,
+                )
+            else:
+                gateway.create_transfer_and_repay(
+                    transaction=new_transaction,
+                )
 
             log.info(f"Transaction has been send {result['tx_hash']}")
         case 'send_bank_transaction':
