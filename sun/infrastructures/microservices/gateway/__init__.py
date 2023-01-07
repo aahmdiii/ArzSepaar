@@ -14,7 +14,7 @@ class PaymentFilter(TypedDict, total=False):
     limit: int
     offset: int
     coin__code: str
-    network__name: str
+    network__code: str
     due_date__gt: str
     address: str
     expired_at__isnull: str
@@ -66,7 +66,7 @@ class GatewayAdapter:
         payments = self.get_payments(
             filter_={
                 "limit": 1000000,
-                "network__name": network,
+                "network__code": network,
                 "due_date__gt": now,
                 "expired_at__isnull": 'true',
                 "completed_at__isnull": 'true',

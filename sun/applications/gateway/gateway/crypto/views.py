@@ -166,12 +166,14 @@ class NetworkViewSet(ModelViewSet):
     queryset = Network.objects.all()
     serializer_class = NetworkSerializer
     filter_backends = [DjangoFilterBackend]
-    filterset_fields = ["name"]
+    filterset_fields = ["name", "code"]
 
 
 class CoinViewSet(ModelViewSet):
     queryset = Coin.objects.all()
     serializer_class = CoinSerializer
+    filter_backends = [DjangoFilterBackend]
+    filterset_fields = ["name", "code"]
 
 
 class OrderViewSet(ModelViewSet):
