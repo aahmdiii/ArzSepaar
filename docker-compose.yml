@@ -56,8 +56,8 @@ services:
     depends_on:
       - postgres
       - rabbit
-  bitcoin-api:
-    image: ghcr.io/solarina/bitcoin-api
+  btc-api:
+    image: ghcr.io/solarina/btc-api
     restart: always
     ports:
       - "127.0.0.1:3001:80"
@@ -65,8 +65,8 @@ services:
       - NOW_NODES_API_KEY=${NOW_NODES_API_KEY?}
       - NETWORK=bitcoin
       - WITNESS_TYPE=segwit
-  dogecoin-api:
-    image: ghcr.io/solarina/bitcoin-api
+  doge-api:
+    image: ghcr.io/solarina/btc-api
     restart: always
     ports:
       - "127.0.0.1:3005:80"
@@ -79,8 +79,8 @@ services:
       - RPC_URL=https://doge.nownodes.io/
       - TATUM_URL=https://api.tatum.io/v3/dogecoin/
       - TATUM_API_KEY=${TATUM_API_KEY?}
-  litecoin-api:
-    image: ghcr.io/solarina/bitcoin-api
+  ltc-api:
+    image: ghcr.io/solarina/btc-api
     restart: always
     ports:
       - "127.0.0.1:3004:80"
@@ -92,7 +92,7 @@ services:
       - REST_URL=https://ltcbook.nownodes.io/api/
       - RPC_URL=https://ltc.nownodes.io/
   dash-api:
-    image: ghcr.io/solarina/bitcoin-api
+    image: ghcr.io/solarina/btc-api
     restart: always
     ports:
       - "127.0.0.1:3006:80"
@@ -103,8 +103,8 @@ services:
       - SYMBOL=DASH
       - REST_URL=https://dashbook.nownodes.io/api/
       - RPC_URL=https://dash.nownodes.io
-  bitcoin-cash-api:
-    image: ghcr.io/solarina/bitcoin-cash-api
+  bch-api:
+    image: ghcr.io/solarina/bch-api
     restart: always
     ports:
       - "127.0.0.1:3007:80"
@@ -112,8 +112,8 @@ services:
       - NOW_NODES_API_KEY=${NOW_NODES_API_KEY?}
       - NETWORK=main
       - WITNESS_TYPE=segwit
-  ethereum-api:
-    image: ghcr.io/solarina/ethereum-api
+  eth-api:
+    image: ghcr.io/solarina/eth-api
     restart: always
     ports:
       - "127.0.0.1:3008:80"
@@ -122,79 +122,79 @@ services:
       - CHAIN_ID=1
       - REST_URL=${ETHEREUM_REST_URL?}
       - API_KEY=${NOW_NODES_API_KEY?}
-  zcash-api:
-    image: ghcr.io/solarina/zcash-api
+  zec-api:
+    image: ghcr.io/solarina/zec-api
     restart: always
     ports:
       - "127.0.0.1:3009:80"
     environment:
       - NOW_NODES_API_KEY=${NOW_NODES_API_KEY?}
       - NETWORK=zcash
-  tron-api:
-    image: ghcr.io/solarina/tron-api
+  trx-api:
+    image: ghcr.io/solarina/trx-api
     restart: always
     ports:
       - "127.0.0.1:3002:80"
     environment:
       - TRON_API_KEY=${TRON_API_KEY?}
       - NETWORK=mainnet
-  binance-smart-chain-api:
+  bnb-api:
     image: ghcr.io/solarina/bsc-api
     restart: always
     ports:
       - "127.0.0.1:3003:80"
     environment:
-      - RPC_URL=${binance-smart-chain_RPC_URL?}
-      - REST_URL=${binance-smart-chain_REST_URL?}
+      - RPC_URL=${BSC_RPC_URL?}
+      - REST_URL=${BSC_REST_URL?}
       - API_KEY=${NOW_NODES_API_KEY?}
-  ripple-api:
+  xrp-api:
     image: ghcr.io/solarina/xrp-api
     restart: always
     ports:
       - "127.0.0.1:3010:80"
     environment:
       - TESTNET=false
-  bitcoin-extractor:
+  btc-extractor:
     image: ghcr.io/solarina/extractor
     restart: always
     environment:
-      - BLOCKCHAIN_API_URL=http://bitcoin-api
+      - BLOCKCHAIN_API_URL=http://btc-api
       - GATEWAY_URL=http://gateway
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=bitcoin-transfer-transactions
-      - NETWORK=Bitcoin
+      - QUEUE=btc-transfer-transactions
+      - NETWORK=btc
       - INTERVAL=200
     depends_on:
       - rabbit
-      - bitcoin-api
+      - btc-api
       - gateway
-  litecoin-extractor:
+  ltc-extractor:
     image: ghcr.io/solarina/extractor
     restart: always
     environment:
-      - BLOCKCHAIN_API_URL=http://litecoin-api
+      - BLOCKCHAIN_API_URL=http://ltc-api
       - GATEWAY_URL=http://gateway
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=litecoin-transfer-transactions
-      - NETWORK=Litecoin
+      - QUEUE=ltc-transfer-transactions
+      - NETWORK=ltc
       - INTERVAL=60
     depends_on:
       - rabbit
-      - litecoin-api
+      - ltc-api
       - gateway
-  dogecoin-extractor:
+  doge-extractor:
     image: ghcr.io/solarina/extractor
     restart: always
     environment:
-      - BLOCKCHAIN_API_URL=http://dogecoin-api
+      - BLOCKCHAIN_API_URL=http://doge-api
       - GATEWAY_URL=http://gateway
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=dogecoin-transfer-transactions
-      - NETWORK=Dogecoin
+      - QUEUE=doge-transfer-transactions
+      - NETWORK=doge
       - INTERVAL=30
     depends_on:
       - rabbit
-      - dogecoin-api
+      - doge-api
       - gateway
   dash-extractor:
     image: ghcr.io/solarina/extractor
@@ -204,129 +204,129 @@ services:
       - GATEWAY_URL=http://gateway
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
       - QUEUE=dash-transfer-transactions
-      - NETWORK=Dash
+      - NETWORK=dash
       - INTERVAL=60
     depends_on:
       - rabbit
       - dash-api
       - gateway
-  bitcoin-cash-extractor:
+  bch-extractor:
     image: ghcr.io/solarina/extractor
     restart: always
     environment:
-      - BLOCKCHAIN_API_URL=http://bitcoin-cash-api
+      - BLOCKCHAIN_API_URL=http://bch-api
       - GATEWAY_URL=http://gateway
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=bitcoin-cash-transfer-transactions
-      - NETWORK=BitcoinCash
+      - QUEUE=bch-transfer-transactions
+      - NETWORK=bch
       - INTERVAL=200
     depends_on:
       - rabbit
-      - bitcoin-cash-api
+      - bch-api
       - gateway
-  ethereum-extractor:
+  eth-extractor:
     image: ghcr.io/solarina/extractor
     restart: always
     environment:
-      - BLOCKCHAIN_API_URL=http://ethereum-api
+      - BLOCKCHAIN_API_URL=http://eth-api
       - GATEWAY_URL=http://gateway
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=ethereum-transfer-transactions
-      - NETWORK=Ethereum
+      - QUEUE=eth-transfer-transactions
+      - NETWORK=eth
       - INTERVAL=9
     depends_on:
       - rabbit
-      - ethereum-api
+      - eth-api
       - gateway
-  zcash-extractor:
+  zec-extractor:
     image: ghcr.io/solarina/extractor
     restart: always
     environment:
-      - BLOCKCHAIN_API_URL=http://zcash-api
+      - BLOCKCHAIN_API_URL=http://zec-api
       - GATEWAY_URL=http://gateway
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=zcash-transfer-transactions
-      - NETWORK=Zcash
+      - QUEUE=zec-transfer-transactions
+      - NETWORK=zec
       - INTERVAL=30
     depends_on:
       - rabbit
-      - zcash-api
+      - zec-api
       - gateway
-  tron-extractor:
+  trx-extractor:
     image: ghcr.io/solarina/extractor
     restart: always
     environment:
-      - BLOCKCHAIN_API_URL=http://tron-api
+      - BLOCKCHAIN_API_URL=http://trx-api
       - GATEWAY_URL=http://gateway
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=tron-transfer-transactions
-      - NETWORK=Tron
+      - QUEUE=trx-transfer-transactions
+      - NETWORK=trx
       - INTERVAL=1
     depends_on:
       - rabbit
-      - tron-api
+      - trx-api
       - gateway
-  binance-smart-chain-extractor:
+  bnb-extractor:
     image: ghcr.io/solarina/extractor
     restart: always
     environment:
-      - BLOCKCHAIN_API_URL=http://binance-smart-chain-api
+      - BLOCKCHAIN_API_URL=http://bnb-api
       - GATEWAY_URL=http://gateway
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=binance-smart-chain-transfer-transactions
-      - NETWORK=Binance
+      - QUEUE=bnb-transfer-transactions
+      - NETWORK=bnb
       - INTERVAL=1
     depends_on:
       - rabbit
-      - binance-smart-chain-api
+      - bnb-api
       - gateway
-  ripple-extractor:
+  xrp-extractor:
     image: ghcr.io/solarina/extractor
     restart: always
     environment:
-      - BLOCKCHAIN_API_URL=http://ripple-api
+      - BLOCKCHAIN_API_URL=http://xrp-api
       - GATEWAY_URL=http://gateway
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=ripple-transfer-transactions
-      - NETWORK=Ripple
+      - QUEUE=xrp-transfer-transactions
+      - NETWORK=xrp
       - INTERVAL=1
     depends_on:
       - rabbit
-      - ripple-api
+      - xrp-api
       - gateway
-  bitcoin-requestor:
+  btc-requestor:
     image: ghcr.io/solarina/blockchain-requestor
     restart: always
     environment:
-      - BLOCKCHAIN_API_URL=http://bitcoin-api/
+      - BLOCKCHAIN_API_URL=http://btc-api/
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - BLOCKCHAIN_REQUESTS_QUEUE=bitcoin-requests
+      - BLOCKCHAIN_REQUESTS_QUEUE=btc-requests
       - GATEWAY_REQUESTS_QUEUE=gateway-requests
     depends_on:
       - rabbit
-      - bitcoin-api
-  litecoin-requestor:
+      - btc-api
+  ltc-requestor:
     image: ghcr.io/solarina/blockchain-requestor
     restart: always
     environment:
-      - BLOCKCHAIN_API_URL=http://litecoin-api/
+      - BLOCKCHAIN_API_URL=http://ltc-api/
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - BLOCKCHAIN_REQUESTS_QUEUE=litecoin-requests
+      - BLOCKCHAIN_REQUESTS_QUEUE=ltc-requests
       - GATEWAY_REQUESTS_QUEUE=gateway-requests
     depends_on:
       - rabbit
-      - litecoin-api
-  dogecoin-requestor:
+      - ltc-api
+  doge-requestor:
     image: ghcr.io/solarina/blockchain-requestor
     restart: always
     environment:
-      - BLOCKCHAIN_API_URL=http://dogecoin-api/
+      - BLOCKCHAIN_API_URL=http://doge-api/
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - BLOCKCHAIN_REQUESTS_QUEUE=dogecoin-requests
+      - BLOCKCHAIN_REQUESTS_QUEUE=doge-requests
       - GATEWAY_REQUESTS_QUEUE=gateway-requests
     depends_on:
       - rabbit
-      - dogecoin-api
+      - doge-api
   dash-requestor:
     image: ghcr.io/solarina/blockchain-requestor
     restart: always
@@ -338,78 +338,78 @@ services:
     depends_on:
       - rabbit
       - dash-api
-  bitcoin-cash-requestor:
+  bch-requestor:
     image: ghcr.io/solarina/blockchain-requestor
     restart: always
     environment:
-      - BLOCKCHAIN_API_URL=http://bitcoin-cash-api/
+      - BLOCKCHAIN_API_URL=http://bch-api/
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - BLOCKCHAIN_REQUESTS_QUEUE=bitcoin-cash-requests
+      - BLOCKCHAIN_REQUESTS_QUEUE=bch-requests
       - GATEWAY_REQUESTS_QUEUE=gateway-requests
     depends_on:
       - rabbit
-      - bitcoin-cash-api
-  ethereum-requestor:
+      - bch-api
+  eth-requestor:
     image: ghcr.io/solarina/blockchain-requestor
     restart: always
     environment:
-      - BLOCKCHAIN_API_URL=http://ethereum-api/
+      - BLOCKCHAIN_API_URL=http://eth-api/
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - BLOCKCHAIN_REQUESTS_QUEUE=ethereum-requests
+      - BLOCKCHAIN_REQUESTS_QUEUE=eth-requests
       - GATEWAY_REQUESTS_QUEUE=gateway-requests
       - BANK_PRIVATE_KEY=${ETHEREUM_BANK_PRIVATE_KEY?}
       - BANK_ADDRESS=${ETHEREUM_BANK_ADDRESS?}
     depends_on:
       - rabbit
-      - ethereum-api
-  zcash-requestor:
+      - eth-api
+  zec-requestor:
     image: ghcr.io/solarina/blockchain-requestor
     restart: always
     environment:
-      - BLOCKCHAIN_API_URL=http://zcash-api/
+      - BLOCKCHAIN_API_URL=http://zec-api/
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - BLOCKCHAIN_REQUESTS_QUEUE=zcash-requests
+      - BLOCKCHAIN_REQUESTS_QUEUE=zec-requests
       - GATEWAY_REQUESTS_QUEUE=gateway-requests
     depends_on:
       - rabbit
-      - zcash-api
-  tron-requestor:
+      - zec-api
+  trx-requestor:
     image: ghcr.io/solarina/blockchain-requestor
     restart: always
     environment:
-      - BLOCKCHAIN_API_URL=http://tron-api/
+      - BLOCKCHAIN_API_URL=http://trx-api/
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - BLOCKCHAIN_REQUESTS_QUEUE=tron-requests
+      - BLOCKCHAIN_REQUESTS_QUEUE=trx-requests
       - GATEWAY_REQUESTS_QUEUE=gateway-requests
       - BANK_PRIVATE_KEY=${TRON_BANK_PRIVATE_KEY?}
       - BANK_ADDRESS=${TRON_BANK_ADDRESS?}
     depends_on:
       - rabbit
-      - tron-api
-  binance-smart-chain-requestor:
+      - trx-api
+  bnb-requestor:
     image: ghcr.io/solarina/blockchain-requestor
     restart: always
     environment:
-      - BLOCKCHAIN_API_URL=http://binance-smart-chain-api/
+      - BLOCKCHAIN_API_URL=http://bnb-api/
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - BLOCKCHAIN_REQUESTS_QUEUE=binance-smart-chain-requests
+      - BLOCKCHAIN_REQUESTS_QUEUE=bnb-requests
       - GATEWAY_REQUESTS_QUEUE=gateway-requests
-      - BANK_PRIVATE_KEY=${binance-smart-chain_BANK_PRIVATE_KEY?}
-      - BANK_ADDRESS=${binance-smart-chain_BANK_ADDRESS?}
+      - BANK_PRIVATE_KEY=${BSC_BANK_PRIVATE_KEY?}
+      - BANK_ADDRESS=${BSC_BANK_ADDRESS?}
     depends_on:
       - rabbit
-      - binance-smart-chain-api
-  ripple-requestor:
+      - bnb-api
+  xrp-requestor:
     image: ghcr.io/solarina/blockchain-requestor
     restart: always
     environment:
-      - BLOCKCHAIN_API_URL=http://ripple-api/
+      - BLOCKCHAIN_API_URL=http://xrp-api/
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - BLOCKCHAIN_REQUESTS_QUEUE=ripple-requests
+      - BLOCKCHAIN_REQUESTS_QUEUE=xrp-requests
       - GATEWAY_REQUESTS_QUEUE=gateway-requests
     depends_on:
       - rabbit
-      - ripple-api
+      - xrp-api
   scheduler:
     image: ghcr.io/solarina/scheduler
     restart: always

@@ -17,5 +17,5 @@ pex_binary(
 
 docker_image(
     name="docker",
-    repository="ghcr.io/solarina/tron-api",
+    repository="ghcr.io/solarina/trx-api",
 )

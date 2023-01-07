@@ -15,5 +15,5 @@ pex_binary(
 
 docker_image(
     name="docker",
-    repository="ghcr.io/solarina/bitcoin-cash-api",
+    repository="ghcr.io/solarina/bch-api",
 )

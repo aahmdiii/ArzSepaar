@@ -17,5 +17,5 @@ pex_binary(
 
 docker_image(
     name="docker",
-    repository="ghcr.io/solarina/bsc-api",
+    repository="ghcr.io/solarina/bnb-api",
 )
