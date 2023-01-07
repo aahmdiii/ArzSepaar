@@ -118,6 +118,7 @@ class Shop(BaseAbstractModel):
 
 class Network(BaseAbstractModel):
     name: TextField[str] = TextField(unique=True)
+    code: TextField[str] = TextField(unique=True)
     native_coin: OneToOneField['Coin'] = OneToOneField(
         to='Coin',
         on_delete=RESTRICT,
