@@ -79,7 +79,7 @@ def callback(request: Request):
             }
             result = blockchain.send_transaction(
                 priv_key=BANK_PRIVATE_KEY,
-                transaction=transaction,
+                transaction=_transaction,
             )
 
             new_transaction = _transaction | {
