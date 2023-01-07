@@ -17,6 +17,7 @@ rabbit = RabbitAdapter(
 
 
 def callback(request: Request):
+    # TODO: deposit with this transaction hash already exists
     transaction: TimedTransaction = request["payload"]
     match request['function']:
         case 'create_deposit_and_transfer_or_loan':
