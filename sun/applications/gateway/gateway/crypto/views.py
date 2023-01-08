@@ -203,7 +203,7 @@ class PaymentViewSet(ModelViewSet):
     filterset_fields = {
         "address": ["exact"],
         "network": ["exact"],
-        "network__name": ["exact"],
+        "network__code": ["exact"],
         "coin": ["exact"],
         "coin__name": ["exact"],
         "created_at": ["gt"],
