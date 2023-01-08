@@ -417,6 +417,8 @@ class Payment(BaseAbstractModel):
         super().save(*args, **kwargs)
 
     def repay(self):
+        if self.network.native_coin == self.coin:
+            return
         blockchain = BlockchainAdapter(f'{self.network.code}-api')
         sleep(10)  # TODO: remove this after implementation of block confirmation
         balance = blockchain.get_balance(self.address)
