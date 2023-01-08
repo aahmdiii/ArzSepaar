@@ -63,10 +63,11 @@ class ZcashAdapter(BlockchainAdapterInterface):
         if not height:
             height = self.get_height()
 
-        result = self._rpc.call(
+        result = self._rpc_get(
             method="getblock",
-            params=[str(height), 2],
+            params=[str(height), 2]
         )
+
         result = result['result']
 
         _transactions = []
@@ -107,6 +108,23 @@ class ZcashAdapter(BlockchainAdapterInterface):
     def _rest_get(self, url: str):
         try:
             resp = self._rest.get(url=url)
+        except HTTPError as e:
+            if 'height out of range' in e.strerror:
+                raise BlockNotFoundError("block not found") from e
+            else:
+                raise NetworkError(f"{e.errno}: {e.strerror}") from e
+
+        if "message" in resp:
+            raise NowNodesError(resp["message"])
+
+        return resp
+
+    def _rpc_get(self, method: str, params: list):
+        try:
+            resp = self._rpc.call(
+                method=method,
+                params=params,
+            )
         except HTTPError as e:
             if 'height out of range' in e.strerror:
                 raise BlockNotFoundError("block not found") from e
