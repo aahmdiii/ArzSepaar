@@ -190,7 +190,7 @@ class ZcashAdapter(BlockchainAdapterInterface):
         if len(transaction["vin"]) > 0 and 'txid' not in transaction["vin"][0]:
             return
 
-        sender = ''  # vin["addresses"][0]
+        sender = 'PROTECTED'
         transactions = []
         for vout in transaction["vout"]:
             receiver = vout['scriptPubKey']["addresses"][0]
