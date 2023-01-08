@@ -209,7 +209,7 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         transaction_inputs = []
         ki = HDKey(private_key, network=self.network)
         balance = 0
-        ki2 = Key(ki.wif_key())
+        ki2 = Key(ki.wif_key(), network=self.network)
         for utxo in utxos:
             balance += int(utxo["value"])
             transaction_input = Input(
