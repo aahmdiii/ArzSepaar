@@ -356,6 +356,7 @@ class Payment(BaseAbstractModel):
         expected_crypto: int = self.expected_crypto
         decimals: int = self.coin.decimals
 
+        # TODO: make this float precise
         return float(expected_crypto / (10 ** decimals))
 
     def standard_received_crypto(self) -> float:
