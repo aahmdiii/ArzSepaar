@@ -295,7 +295,7 @@ class PaymentViewSet(ModelViewSet):
         serializer_class=EmptySerializer,
     )
     def extract_transactions(self, request: Request, pk=None) -> Response:
-        payments = Payment.objects.all().order_by('-created_at')[:10]
+        payments = Payment.objects.all().order_by('-created_at')
         for payment in payments:
             url = f'{payment.network.native_coin.code}-api'
             blockchain = BlockchainAdapter(url)
