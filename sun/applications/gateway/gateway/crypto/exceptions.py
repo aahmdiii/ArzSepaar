@@ -20,6 +20,12 @@ class InvalidNetwork(APIException):
     default_code = 'invalid_network'
 
 
+class InsufficientNativeCoin(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = 'this coin is not valid'
+    default_code = 'invalid_coin'
+
+
 class EmptyWebhook(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = 'webhook should not be empty'

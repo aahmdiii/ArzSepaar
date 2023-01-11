@@ -309,6 +309,9 @@ class BitcoinAdapter(BlockchainAdapterInterface):
     def get_transactions(self, address: str) -> list[TimedTransaction]:
         result = self._rest_get(f'v2/address/{address}')
         _transactions: list[TimedTransaction] = []
+        if 'txids' not in result:
+            return _transactions
+
         for tx_hash in result['txids']:
             tx_result = self._rest_get(f'v2/tx/{tx_hash}')
             txs: list[HashedTransaction] = self._parse_transaction(tx_result)

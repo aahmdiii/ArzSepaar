@@ -6,6 +6,7 @@ import requests
 # TODO: Replace Django exceptions with DRF ones
 from django.core.exceptions import ObjectDoesNotExist
 from django.core.exceptions import ValidationError
+from django.db import IntegrityError
 from django.db.models import (
     F,
     Q,
@@ -46,6 +47,8 @@ from sun.applications.gateway.gateway.crypto.exceptions import (
     InvalidNetwork,
     EmptyWebhook,
     Duplicate,
+    InsufficientNativeCoin,
+    InvalidCoin,
 )
 from sun.applications.gateway.gateway.crypto.models import (
     Coin,
@@ -283,6 +286,110 @@ class PaymentViewSet(ModelViewSet):
                 )
                 return Response(status=HTTP_201_CREATED)
 
+        return Response(status=HTTP_200_OK)
+
+    @action(
+        methods=["post"],
+        detail=False,
+        url_path="extract-transactions",
+        serializer_class=EmptySerializer,
+    )
+    def extract_transactions(self, request: Request, pk=None) -> Response:
+        payments = Payment.objects.all().order_by('-created_at')[:10]
+        for payment in payments:
+            url = f'{payment.network.native_coin.code}-api'
+            blockchain = BlockchainAdapter(url)
+            transactions = blockchain.get_transaction(payment.address)
+
+            for tx in transactions:
+                deposit_condition = (
+                    payment.address == tx['receiver'] and
+                    payment.coin.code == tx['coin'] and
+                    payment.not_dust(int(tx['amount']))
+                )
+                transfer_condition = (
+                    payment.address == tx['sender'] and
+                    payment.coin.code == tx['coin']
+                )
+                loan_condition = (
+                    payment.network.bank_wallet == tx['sender'] and
+                    tx['coin'] == payment.network.native_coin.code
+                )
+                repay_condition = (
+                    payment.network.bank_wallet == tx['receiver'] and
+                    payment.network.native_coin.code == tx['coin']
+                )
+
+                if deposit_condition:
+                    model = Deposit
+                elif transfer_condition:
+                    model = Transfer
+                elif loan_condition:
+                    model = Loan
+                elif repay_condition:
+                    model = Repay
+                else:
+                    continue
+
+                try:
+                    block_date = timezone.datetime.fromtimestamp(tx["time"])
+                    transaction = {
+                        "transaction_hash": tx['hash'],
+                        "sender": tx['sender'],
+                        "receiver": tx['receiver'],
+                        "amount": int(tx['amount']),
+                        "coin": payment.coin,
+                        "block_date": block_date,
+                        "payment": payment,
+                    }
+                    model.objects.create(**transaction)
+                except IntegrityError as e:
+                    continue
+        return Response(status=HTTP_200_OK)
+
+    @action(
+        methods=["post"],
+        detail=False,
+        url_path="transfer-transactions",
+        serializer_class=EmptySerializer,
+    )
+    def transfer_transactions(self, request: Request) -> Response:
+        payments = Payment.objects.all().order_by('-created_at')[:10]
+        for payment in payments:
+            try:
+                payment.transfer()
+            except InsufficientNativeCoin:
+                pass
+        return Response(status=HTTP_200_OK)
+
+    @action(
+        methods=["post"],
+        detail=False,
+        url_path="loan-transactions",
+        serializer_class=EmptySerializer,
+    )
+    def loan_transactions(self, request: Request) -> Response:
+        payments = Payment.objects.all().order_by('-created_at')[:10]
+        for payment in payments:
+            try:
+                payment.loan()
+            except InvalidCoin:
+                pass
+        return Response(status=HTTP_200_OK)
+
+    @action(
+        methods=["post"],
+        detail=False,
+        url_path="repay-transactions",
+        serializer_class=EmptySerializer,
+    )
+    def repay_transactions(self, request: Request) -> Response:
+        payments = Payment.objects.all().order_by('-created_at')[:10]
+        for payment in payments:
+            try:
+                payment.repay()
+            except InvalidCoin:
+                pass
         return Response(status=HTTP_200_OK)
 
 

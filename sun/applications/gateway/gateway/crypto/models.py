@@ -24,6 +24,7 @@ from django.db.models import (
     BooleanField,
     URLField,
     OneToOneField,
+    Sum,
 )
 from django.db.models.functions import Lower
 from django.shortcuts import get_object_or_404
@@ -32,6 +33,7 @@ from django.utils import timezone
 from sun.applications.gateway.gateway.account.models import User
 from sun.applications.gateway.gateway.crypto.exceptions import (
     InvalidCoin,
+    InsufficientNativeCoin,
 )
 from sun.applications.gateway.gateway.crypto.managers import (
     CoinManager,
@@ -373,21 +375,24 @@ class Payment(BaseAbstractModel):
         )
 
     def transfer(self):
-        # TODO: check fee and how much we already has been send
-        if self.received_crypto >= self.expected_crypto:
+        if self.network.native_coin != self.coin and len(self.loans) == 0:
+            raise InsufficientNativeCoin(detail='Not enough native coin')
+
+        if self.not_dust(self.balance):
             transaction = {
                 "sender": self.address,
                 "receiver": self.network.hot_wallet,
-                # TODO: send only leftovers
-                "amount": int(self.received_crypto),
+                "amount": int(self.balance),
                 "coin": self.coin.code,
                 "private_key": self.private_key,
             }
             self.blockchain_adapter.send_transaction(transaction)
 
     def loan(self):
-        # TODO: check fee and how much we already has been send
-        if self.received_crypto >= self.expected_crypto:
+        if self.network.native_coin == self.coin:
+            raise InvalidCoin(detail='Native coin cant have loan')
+
+        if self.not_dust(self.balance):
             transaction = {
                 "receiver": self.address,
                 "amount": int(self.network.loan_amount),
@@ -419,8 +424,8 @@ class Payment(BaseAbstractModel):
 
     def repay(self):
         if self.network.native_coin == self.coin:
-            return
-        blockchain = BlockchainAdapter(f'{self.network.code}-api')
+            raise InvalidCoin(detail='Native coin cant have repay')
+        blockchain = BlockchainAdapter(f'{self.network.native_coin.code}-api')
         sleep(10)  # TODO: remove this after implementation of block confirmation
         balance = blockchain.get_balance(self.address)
         if balance > 0:
@@ -432,6 +437,24 @@ class Payment(BaseAbstractModel):
                 "private_key": self.private_key,
             }
             self.blockchain_adapter.send_transaction(transaction)
+
+    @property
+    def balance(self) -> int:
+        total_transfer = self.transfers.aggregate(Sum('amount'))['amount__sum'] or 0
+        total_deposit = self.deposits.aggregate(Sum('amount'))['amount__sum'] or 0
+
+        return total_deposit - total_transfer
+
+    def not_dust(self, amount: int) -> bool:
+        fee = Fee.objects.get(coin=self.coin, network=self.network).fee
+
+        native_coin_price = self.network.native_coin.price
+        fee_fiat = fee * native_coin_price
+
+        coin_price = self.coin.price
+        coin_fiat = amount * coin_price
+
+        return fee_fiat < coin_fiat
 
 
 class TransactionAbstractModel(BaseAbstractModel):
