@@ -375,7 +375,7 @@ class Payment(BaseAbstractModel):
         )
 
     def transfer(self):
-        if self.network.native_coin != self.coin and len(self.loans) == 0:
+        if self.network.native_coin != self.coin and not self.loans.exists():
             raise InsufficientNativeCoin(detail='Not enough native coin')
 
         if self.not_dust(self.balance):
