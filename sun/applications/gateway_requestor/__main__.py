@@ -28,6 +28,7 @@ def callback(request: Request):
             except HTTPError as e:
                 if "transaction hash already exists" in e.strerror:
                     log.warn(f"transaction already exists {transaction}")
+                    return
                 raise e
         case 'create_transfer_and_repay':
             try:
@@ -36,6 +37,7 @@ def callback(request: Request):
             except HTTPError as e:
                 if "transaction hash already exists" in e.strerror:
                     log.warn(f"transaction already exists {transaction}")
+                    return
                 raise e
         case 'create_loan_and_transfer':
             try:
@@ -44,6 +46,7 @@ def callback(request: Request):
             except HTTPError as e:
                 if "transaction hash already exists" in e.strerror:
                     log.warn(f"transaction already exists {transaction}")
+                    return
                 raise e
         case 'create_repay':
             gateway.create_repay(transaction)
