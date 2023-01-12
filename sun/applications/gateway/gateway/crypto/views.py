@@ -354,7 +354,7 @@ class PaymentViewSet(ModelViewSet):
         serializer_class=EmptySerializer,
     )
     def transfer_transactions(self, request: Request) -> Response:
-        payments = Payment.objects.all().order_by('-created_at')[:10]
+        payments = Payment.objects.all().order_by('-created_at')
         for payment in payments:
             try:
                 payment.transfer()
@@ -369,7 +369,7 @@ class PaymentViewSet(ModelViewSet):
         serializer_class=EmptySerializer,
     )
     def loan_transactions(self, request: Request) -> Response:
-        payments = Payment.objects.all().order_by('-created_at')[:10]
+        payments = Payment.objects.all().order_by('-created_at')
         for payment in payments:
             try:
                 payment.loan()
@@ -384,7 +384,7 @@ class PaymentViewSet(ModelViewSet):
         serializer_class=EmptySerializer,
     )
     def repay_transactions(self, request: Request) -> Response:
-        payments = Payment.objects.all().order_by('-created_at')[:10]
+        payments = Payment.objects.all().order_by('-created_at')
         for payment in payments:
             try:
                 payment.repay()
