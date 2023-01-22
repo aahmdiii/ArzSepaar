@@ -51,6 +51,7 @@ INSTALLED_APPS = [
     "sun.applications.gateway.gateway.account",
     "sun.applications.gateway.gateway.frontend",
     "rest_framework.authtoken",
+    'captcha',
 ]
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
@@ -177,3 +178,6 @@ CRYPTO = {
     "FAKE_WALLET": env.bool("FAKE_WALLET", False),
     "DISABLE_WITHDRAW": env.bool("DISABLE_WITHDRAW", False),
 }
+
+RECAPTCHA_PUBLIC_KEY = env.str("RECAPTCHA_PUBLIC_KEY")
+RECAPTCHA_PRIVATE_KEY = env.str("RECAPTCHA_PRIVATE_KEY")

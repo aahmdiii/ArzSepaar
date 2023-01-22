@@ -41,6 +41,7 @@
                     <img class="opened-eye" src="{% static '/registration/eyeOpened.svg' %}" width="20" style="display: none"/>
                 </div>
             </div>
+            {{ form.captcha }}
 
             {% if form.errors %}
             <div class="validation-container">
@@ -50,7 +51,6 @@
                 </div>
             </div>
             {% endif %}
-
             <input type="submit" class="login-button" value="Login"/>
         </form>
         <div class="redirect-section-wrapper">

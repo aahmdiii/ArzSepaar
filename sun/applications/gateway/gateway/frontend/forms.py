@@ -1,6 +1,8 @@
+from captcha.fields import ReCaptchaField
+from captcha.widgets import ReCaptchaV2Checkbox
 from django import forms
 from django.contrib.auth import get_user_model
-from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm, UsernameField
 
 from sun.applications.gateway.gateway.account.models import User
 from sun.applications.gateway.gateway.crypto.models import Shop
@@ -9,6 +11,7 @@ from sun.applications.gateway.gateway.crypto.models import Shop
 class UserRegisterForm(UserCreationForm):
     phone = forms.CharField(max_length=15)
     shop = forms.CharField(max_length=20)
+    captcha = ReCaptchaField(widget=ReCaptchaV2Checkbox)
 
     class Meta:
         model = get_user_model()
@@ -47,3 +50,7 @@ class UserRegisterForm(UserCreationForm):
         cleaned_data["username"] = user_name
 
         return cleaned_data
+
+
+class UserLoginForm(AuthenticationForm):
+    captcha = ReCaptchaField(widget=ReCaptchaV2Checkbox)

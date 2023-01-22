@@ -12,23 +12,18 @@
             </div>
             <form class="login-form-wrapper" method="post">
                 {% csrf_token %}
-
                 <input
                         id="id_first_name"
                         name="first_name"
                         class="arrival"
                         type="text"
                         placeholder="Name"
-                        {% if errors.first_name %}
+                        {% if form.errors.first_name %}
                         style="border: 2px solid lightcoral"
                         {% else %}
                         style="border: none"
                         {% endif %}
-
-                        {% if form.first_name %}
-                        value="{{form.first_name}}"
-                        {% endif %}}
-                />
+                >
 
                 <input
                         id="id_last_name"
@@ -36,15 +31,11 @@
                         class="arrival"
                         type="text"
                         placeholder="Surname"
-                        {% if errors.last_name %}
+                        {% if form.errors.last_name %}
                         style="border: 2px solid lightcoral"
                         {% else %}
                         style="border: none"
                         {% endif %}
-
-                        {% if form.last_name %}
-                        value="{{form.last_name}}"
-                        {% endif %}}
                 />
 
                 <input
@@ -53,15 +44,11 @@
                         class="arrival"
                         type="email"
                         placeholder="Email"
-                        {% if errors.email %}
+                        {% if form.errors.email %}
                         style="border: 2px solid lightcoral"
                         {% else %}
                         style="border: none"
                         {% endif %}
-
-                        {% if form.email %}
-                        value="{{form.email}}"
-                        {% endif %}}
                 />
 
                 <input
@@ -70,15 +57,11 @@
                         class="arrival"
                         type="text"
                         placeholder="Phone Number"
-                        {% if errors.phone %}
+                        {% if form.errors.phone %}
                         style="border: 2px solid lightcoral"
                         {% else %}
                         style="border: none"
                         {% endif %}
-
-                        {% if form.phone %}
-                        value="{{form.phone}}"
-                        {% endif %}}
                 />
 
                 <input
@@ -87,15 +70,11 @@
                         class="arrival"
                         type="text"
                         placeholder="Shop Name"
-                        {% if errors.email %}
+                        {% if form.errors.email %}
                         style="border: 2px solid lightcoral"
                         {% else %}
                         style="border: none"
                         {% endif %}
-
-                        {% if form.shop %}
-                        value="{{form.shop}}"
-                        {% endif %}}
                 />
 
                 <div class="login-form-pass-wrapper" id="pass1">
@@ -105,7 +84,7 @@
                             class="arrival"
                             type="password"
                             placeholder="Password"
-                            {% if errors.password1 %}
+                            {% if form.errors.password1 %}
                             style="border: 2px solid lightcoral"
                             {% else %}
                             style="border: none"
@@ -113,7 +92,8 @@
                     />
                     <div class="eyes-icon">
                         <img class="closed-eye" src="{% static '/registration/eyeClosed.svg' %}" width="20"/>
-                        <img class="opened-eye" src="{% static '/registration/eyeOpened.svg' %}" width="20" style="display: none"/>
+                        <img class="opened-eye" src="{% static '/registration/eyeOpened.svg' %}" width="20"
+                             style="display: none"/>
                     </div>
                 </div>
                 <div class="login-form-pass-wrapper" id="pass2">
@@ -123,7 +103,7 @@
                             class="arrival"
                             type="password"
                             placeholder="Repeat Password"
-                            {% if errors.password2 %}
+                            {% if form.errors.password2 %}
                             style="border: 2px solid lightcoral"
                             {% else %}
                             style="border: none"
@@ -131,25 +111,26 @@
                     />
                     <div class="eyes-icon">
                         <img class="closed-eye" src="{% static '/registration/eyeClosed.svg' %}" width="20"/>
-                        <img class="opened-eye" src="{% static '/registration/eyeOpened.svg' %}" width="20" style="display: none"/>
+                        <img class="opened-eye" src="{% static '/registration/eyeOpened.svg' %}" width="20"
+                             style="display: none"/>
                     </div>
                 </div>
-
-                {% if errors %}
+                {{ form.captcha }}
+                {% if form.errors %}
                 <div class="validation-container">
                     <div class="validation"
                          style="margin-left: auto; margin-right: auto ">
-                        {{ errors.first_name }}
-                        {{ errors.last_name }}
-                        {{ errors.email }}
-                        {{ errors.phone }}
-                        {{ errors.shop }}
-                        {{ errors.password1 }}
-                        {{ errors.password2 }}
+                        {{ form.errors.first_name }}
+                        {{ form.errors.last_name }}
+                        {{ form.errors.email }}
+                        {{ form.errors.phone }}
+                        {{ form.errors.shop }}
+                        {{ form.errors.password1 }}
+                        {{ form.errors.password2 }}
+                        {{ form.errors.captcha }}
                     </div>
                 </div>
                 {% endif %}
-
                 <input type="submit" class="login-button" value="Sign Up"/>
             </form>
             <div class="redirect-section-wrapper">

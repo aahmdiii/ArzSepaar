@@ -1,10 +1,13 @@
 from django.urls import path
+from django.contrib.auth import views
 
+from sun.applications.gateway.gateway.frontend.forms import UserLoginForm
 from sun.applications.gateway.gateway.frontend.views import (
     SignUpView,
     en_index,
     ru_index,
     moon,
+    LoginView,
 )
 
 urlpatterns = [
@@ -20,4 +23,9 @@ urlpatterns = [
     path('pay/', moon, name='panel'),
     path('payment/', moon, name='panel'),
     path('invoice/', moon, name='panel'),
+    path(
+        'login/',
+        LoginView.as_view(),
+        name='login'
+    ),
 ]

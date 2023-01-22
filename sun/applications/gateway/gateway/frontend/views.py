@@ -1,83 +1,42 @@
-from django.db import transaction
+from django.contrib.auth.views import LoginView as DjangoLoginView, RedirectURLMixin
 from django.http import (
-    HttpRequest,
     HttpResponse,
 )
 from django.shortcuts import (
-    redirect,
     render,
 )
-from django.views import generic
+from django.views.generic.edit import CreateView
+from rest_framework.authtoken.models import Token
 
 from sun.applications.gateway.gateway.account.models import User
 from sun.applications.gateway.gateway.crypto.models import Shop
-from sun.applications.gateway.gateway.frontend.forms import UserRegisterForm
-from rest_framework.authtoken.models import Token
+from sun.applications.gateway.gateway.frontend.forms import UserRegisterForm, UserLoginForm
+from sun.applications.gateway.gateway.settings import LOGIN_URL
 
 
-class SignUpView(generic.View):
-    @staticmethod
-    def get(request: HttpRequest) -> HttpResponse:
-        if request.user.is_authenticated:
-            return redirect("home")
-        else:
-            return render(
-                request,
-                template_name="registration/signup.html",
-            )
+class SignUpView(RedirectURLMixin, CreateView):
+    form_class = UserRegisterForm
+    template_name = "registration/signup.html"
 
-    @staticmethod
-    def post(request: HttpRequest) -> HttpResponse:
-        if request.user.is_authenticated:
-            return redirect("home")
+    def get_success_url(self):
+        return LOGIN_URL
 
-        form = UserRegisterForm(request.POST)
+    def form_valid(self, form) -> HttpResponse:
+        user: User = form.instance
 
-        if not form.is_valid():
-            context = {
-                "errors": form.errors,
-                "form": {
-                    "first_name": form.data.get("first_name"),
-                    "last_name": form.data.get("last_name"),
-                    "email": form.data.get("email"),
-                    "phone": form.data.get("phone"),
-                    "shop": form.data.get("shop"),
+        form.instance.username = user.email
+        response = super().form_valid(form)
 
-                }
-            }
-            return render(
-                request,
-                template_name="registration/signup.html",
-                context=context,
-            )
-
-        first_name = form.cleaned_data["first_name"]
-        last_name = form.cleaned_data["last_name"]
-        email = form.cleaned_data["email"]
-        phone = form.cleaned_data["phone"]
-        password = form.cleaned_data["password1"]
         shop_title = form.cleaned_data["shop"]
+        shop = Shop.objects.create(name=shop_title, owner_id=user.id, default=True)
+        shop.save()
+        Token.objects.create(user=user)
 
-        # actually this field is calculated during validation
-        # wrt first_name and last_name
-        user_name = form.cleaned_data["username"]
+        return response
 
-        # whenever we try to register new user with related shop
-        # it is obliged to make sure both creations be successful
-        with transaction.atomic():
-            user = User.objects.create_user(
-                username=user_name,
-                first_name=first_name,
-                last_name=last_name,
-                email=email,
-                phone=phone,
-                password=password,
-            )
-            token = Token.objects.create(user=user)
-            shop = Shop.objects.create(name=shop_title, owner_id=user.id, default=True)
-            shop.save()
 
-        return redirect("login")
+class LoginView(DjangoLoginView):
+    form_class = UserLoginForm
 
 
 def en_index(request):
