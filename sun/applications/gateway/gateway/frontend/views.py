@@ -1,4 +1,7 @@
-from django.contrib.auth.views import LoginView as DjangoLoginView, RedirectURLMixin
+from django.contrib.auth.views import (
+    LoginView as DjangoLoginView,
+    RedirectURLMixin,
+)
 from django.http import (
     HttpResponse,
 )
@@ -10,7 +13,10 @@ from rest_framework.authtoken.models import Token
 
 from sun.applications.gateway.gateway.account.models import User
 from sun.applications.gateway.gateway.crypto.models import Shop
-from sun.applications.gateway.gateway.frontend.forms import UserRegisterForm, UserLoginForm
+from sun.applications.gateway.gateway.frontend.forms import (
+    UserRegisterForm,
+    UserLoginForm,
+)
 from sun.applications.gateway.gateway.settings import LOGIN_URL
 
 

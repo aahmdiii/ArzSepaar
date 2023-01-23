@@ -2,16 +2,26 @@ from captcha.fields import ReCaptchaField
 from captcha.widgets import ReCaptchaV2Checkbox
 from django import forms
 from django.contrib.auth import get_user_model
-from django.contrib.auth.forms import UserCreationForm, AuthenticationForm, UsernameField
-
-from sun.applications.gateway.gateway.account.models import User
-from sun.applications.gateway.gateway.crypto.models import Shop
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
+from django.core.exceptions import ValidationError
 
 
 class UserRegisterForm(UserCreationForm):
     phone = forms.CharField(max_length=15)
     shop = forms.CharField(max_length=20)
     captcha = ReCaptchaField(widget=ReCaptchaV2Checkbox)
+
+    def clean_email(self):
+        email = self.cleaned_data.get('email')
+        if get_user_model().objects.filter(email=email).exists():
+            raise ValidationError('email already exists.')
+        return email
+
+    def clean_phone(self):
+        phone = self.cleaned_data.get('phone')
+        if get_user_model().objects.filter(phone=phone).exists():
+            raise ValidationError('phone already exists.')
+        return phone
 
     class Meta:
         model = get_user_model()
@@ -24,32 +34,6 @@ class UserRegisterForm(UserCreationForm):
             "password1",
             "password2",
         ]
-
-    def clean(self) -> dict:
-        cleaned_data = super().clean()
-        shop = cleaned_data.get("shop")
-
-        user_name = cleaned_data.get("email")
-
-        if User.objects.filter(username=user_name).first() is not None:
-            self.add_error(
-                "email",
-                forms.ValidationError(
-                    "There is an existing user with inserted email address!",
-                    code="invalid",
-                ),
-            )
-
-        if Shop.objects.filter(name=shop).first() is not None:
-            self.add_error(
-                "shop",
-                forms.ValidationError("Shop Already Exists!", code="invalid"),
-            )
-
-        # set username
-        cleaned_data["username"] = user_name
-
-        return cleaned_data
 
 
 class UserLoginForm(AuthenticationForm):
