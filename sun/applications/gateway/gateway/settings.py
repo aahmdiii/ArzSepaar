@@ -150,20 +150,39 @@ AUTH_USER_MODEL = "account.User"
 LOGIN_URL = "/login/"
 LOGIN_REDIRECT_URL = "/panel/"
 LOGOUT_REDIRECT_URL = "/"
-AUTH_PASSWORD_VALIDATORS = [
-    {
-        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',  # noqa: E501
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',  # noqa: E501
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',  # noqa: E501
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',  # noqa: E501
-    },
-]
+if not DEBUG:
+    AUTH_PASSWORD_VALIDATORS = [
+        {
+            'NAME': (
+                'django.contrib.auth.password_validation.'
+                'UserAttributeSimilarityValidator'
+            ),
+        },
+        {
+            'NAME': (
+                'django.contrib.auth.password_validation.'
+                'MinimumLengthValidator'
+            ),
+        },
+        {
+            'NAME': (
+                'django.contrib.auth.password_validation.'
+                'CommonPasswordValidator'
+            ),
+        },
+        {
+            'NAME': (
+                'django.contrib.auth.password_validation.'
+                'NumericPasswordValidator'
+            ),
+        },
+    ]
+
+if DEBUG:
+    SILENCED_SYSTEM_CHECKS = ['captcha.recaptcha_test_key_error']
+else:
+    RECAPTCHA_PUBLIC_KEY = env.str("RECAPTCHA_PUBLIC_KEY")
+    RECAPTCHA_PRIVATE_KEY = env.str("RECAPTCHA_PRIVATE_KEY")
 
 # TODO set email backend with credential data
 #  refer to https://docs.djangoproject.com/en/4.1/topics/email/#smtp-backend
@@ -178,6 +197,3 @@ CRYPTO = {
     "FAKE_WALLET": env.bool("FAKE_WALLET", False),
     "DISABLE_WITHDRAW": env.bool("DISABLE_WITHDRAW", False),
 }
-
-RECAPTCHA_PUBLIC_KEY = env.str("RECAPTCHA_PUBLIC_KEY")
-RECAPTCHA_PRIVATE_KEY = env.str("RECAPTCHA_PRIVATE_KEY")
