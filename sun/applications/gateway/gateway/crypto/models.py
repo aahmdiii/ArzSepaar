@@ -151,6 +151,7 @@ class Coin(BaseAbstractModel):
     code: TextField[str] = TextField(unique=True)
     fluctuate: FloatField[float] = FloatField()
     decimals: SmallIntegerField[int] = SmallIntegerField()
+    disable: BooleanField[bool] = BooleanField(default=False, null=False)
     networks: ManyToManyField[List[Network]] = ManyToManyField(
         to=Network,
         related_name="coins",
