@@ -10,12 +10,12 @@ from bip_utils import (  # type: ignore
 )
 from tronpy import Tron as TronPy  # type: ignore
 from tronpy.abi import trx_abi
-from tronpy.keys import PrivateKey, keccak256, to_base58check_address  # type: ignore
+from tronpy.keys import PrivateKey, keccak256, to_base58check_address, to_hex_address  # type: ignore
 from tronpy.providers import HTTPProvider  # type: ignore
 from tronpy.tron import Contract, TransactionBuilder  # type: ignore
 
 from sun.entities import BlockchainAdapterInterface, Block, Wallet, HashedTransaction, TimedTransaction
-from sun.infrastructures.blockchains.bitcoin import NowNodesError, NetworkError
+from sun.infrastructures.blockchains.bitcoin import NetworkError
 from sun.infrastructures.networks.http import HTTPError
 from sun.infrastructures.networks.rest import Rest
 
@@ -133,7 +133,7 @@ class TronAdapter(BlockchainAdapterInterface):
     ) -> TransactionBuilder:
         contract_address = CONTRACT_ADDRESSES.get(token)
         if contract_address is None:
-            raise Exception("token is not supported!")
+            raise Exception("token is not supported!")  # TODO: raise a custom error
 
         contract_obj: Contract = self.client.get_contract(addr=contract_address)
         tx = contract_obj \
@@ -191,14 +191,47 @@ class TronAdapter(BlockchainAdapterInterface):
     def get_fee(self, token: str = None) -> int:
         if not token or token == "TRX":
             return 100000
-        return 4000000
+        return self.get_contract_estimate_gas(contract_address=CONTRACT_ADDRESSES.get(token))
 
     def get_balance(self, address: str) -> int:
         try:
             balance = self.client.get_account_balance(address)
             return int(balance * 1000000)
-        except:
-            raise Exception('Adress not found..!')
+        except:  # TODO: limit this exception
+            raise Exception('address not found..!')  # TODO: raise a custom error
+
+    def get_contract_estimate_gas(self, contract_address) -> int:
+        parameters = self.client.get_chain_parameters()
+        price = None
+        for item in parameters:
+            if item["key"] == 'getEnergyFee':
+                price = item['value']
+        if not price:
+            raise Exception("price not found")  # TODO: raise a custom error
+
+        payload = self._rest_get(
+            f'accounts/{contract_address}/transactions?'
+            'only_confirmed=true&'
+            'only_to=true&'
+            'limit=200&'
+            'search_internal=false'
+        )
+        transactions = payload['data']
+
+        fees = []
+        for tx in transactions:
+            contract_address = tx['raw_data']['contract'][0]['parameter']['value']['contract_address']
+            status = tx['ret'][0]['contractRet']
+            energy_usage = tx.get('energy_usage_total', 0)
+            condition = (
+                energy_usage > 0
+                and contract_address == to_hex_address(contract_address)
+                and status == 'SUCCESS'
+            )
+            if condition:
+                fees.append(energy_usage)
+
+        return max(fees) * price
 
     def get_transactions(self, address: str) -> list[TimedTransaction]:
         result = self._rest_get(f'accounts/{address}/transactions?limit=100')
@@ -225,9 +258,6 @@ class TronAdapter(BlockchainAdapterInterface):
             resp = self._rest.get(url=url)
         except HTTPError as e:
             raise NetworkError(f"{e.errno}: {e.strerror}") from e
-
-        if "message" in resp:
-            raise NowNodesError(resp["message"])
 
         return resp
 
