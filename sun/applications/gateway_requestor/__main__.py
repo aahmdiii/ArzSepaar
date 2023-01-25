@@ -29,6 +29,9 @@ def callback(request: Request):
                 if "transaction hash already exists" in e.strerror:
                     log.warn(f"transaction already exists {transaction}")
                     return
+                if "transaction is dust" in e.strerror:
+                    log.warn(f"transaction is dust {transaction}")
+                    return
                 raise e
         case 'create_transfer_and_repay':
             try:

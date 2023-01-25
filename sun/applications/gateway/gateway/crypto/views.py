@@ -13,6 +13,8 @@ from django.db.models import (
     Sum,
     FloatField,
     QuerySet,
+    Min,
+    Count,
 )
 from django.db.models.functions import (
     Cast,
@@ -193,6 +195,43 @@ class OrderViewSet(ModelViewSet):
         Order.objects.update_expired_status()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
+    @action(
+        methods=["post"],
+        detail=False,
+        url_path="update-statuses",
+        serializer_class=EmptySerializer,
+    )
+    def update_statuses(self, request: Request) -> Response:
+        payments = Payment.objects.filter(due_date__lt=timezone.now())
+        for payment in payments:
+            deposits = payment.deposits
+            order = payment.order
+            total_deposit = deposits.aggregate(Sum('amount'))['amount__sum'] or 0
+            if total_deposit > 0:
+                first_deposit_date = deposits.aggregate(Min('block_date'))['block_date__min']
+                deposit_count = deposits.aggregate(Count('block_date'))['block_date__count']
+
+                overpaid = total_deposit > payment.expected_crypto
+                underpaid = total_deposit < payment.expected_crypto
+                delayed = first_deposit_date > payment.due_date
+                multiple = deposit_count > 1
+
+                if delayed:
+                    order.status = Order.Status.DELAYED
+                elif multiple:
+                    order.status = Order.Status.MULTIPLE
+                elif underpaid:
+                    order.status = Order.Status.UNDERPAID
+                elif overpaid:
+                    order.status = Order.Status.OVERPAID
+                else:
+                    order.status = Order.Status.COMPLETED
+            else:
+                order.status = Order.Status.EXPIRED
+            order.save()
+
+        return Response(status=HTTP_200_OK)
+
 
 class FeeViewSet(ModelViewSet):
     queryset = Fee.objects.all()
@@ -305,7 +344,7 @@ class PaymentViewSet(ModelViewSet):
                 deposit_condition = (
                     payment.address == tx['receiver'] and
                     payment.coin.code == tx['coin'] and
-                    payment.not_dust(int(tx['amount']))
+                    payment.enough(int(tx['amount']))
                 )
                 transfer_condition = (
                     payment.address == tx['sender'] and

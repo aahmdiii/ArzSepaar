@@ -34,6 +34,7 @@ from sun.applications.gateway.gateway.account.models import User
 from sun.applications.gateway.gateway.crypto.exceptions import (
     InvalidCoin,
     InsufficientNativeCoin,
+    DustTransaction,
 )
 from sun.applications.gateway.gateway.crypto.managers import (
     CoinManager,
@@ -378,7 +379,7 @@ class Payment(BaseAbstractModel):
         if self.network.native_coin != self.coin and not self.loans.exists():
             raise InsufficientNativeCoin(detail='Not enough native coin')
 
-        if self.not_dust(self.balance):
+        if self.enough(self.balance):
             transaction = {
                 "sender": self.address,
                 "receiver": self.network.hot_wallet,
@@ -392,7 +393,7 @@ class Payment(BaseAbstractModel):
         if self.network.native_coin == self.coin:
             raise InvalidCoin(detail='Native coin cant have loan')
 
-        if self.not_dust(self.balance):
+        if self.enough(self.balance):
             transaction = {
                 "receiver": self.address,
                 "amount": int(self.network.loan_amount),
@@ -445,7 +446,8 @@ class Payment(BaseAbstractModel):
 
         return total_deposit - total_transfer
 
-    def not_dust(self, amount: int) -> bool:
+    # TODO: Maybe move this to Fee model
+    def enough(self, amount: int) -> bool:
         fee = Fee.objects.get(coin=self.coin, network=self.network).fee
 
         native_coin_price = self.network.native_coin.price
@@ -503,6 +505,9 @@ class Deposit(TransactionAbstractModel):
     def save(self, *args, **kwargs):
         self.fill_payment(address=self.receiver)
         payment = self.payment
+
+        if not payment.enough(self.amount):
+            raise DustTransaction()
 
         if payment.coin != self.coin:
             raise InvalidCoin()
