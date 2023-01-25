@@ -237,6 +237,22 @@ class FeeViewSet(ModelViewSet):
     queryset = Fee.objects.all()
     serializer_class = FeeSerializer
 
+    @action(
+        methods=["post"],
+        detail=False,
+        serializer_class=EmptySerializer,
+        url_path="update-fees",
+    )
+    def update_fees(self, request: Request, pk=None) -> Response:
+        fees = Fee.objects.all()
+        for fee in fees:
+            blockchain = BlockchainAdapter(f'{fee.network.code}-api')
+            fee_amount = blockchain.get_fee(fee.coin.code)
+            fee.fee = fee_amount
+            fee.save()
+
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
 
 class PaymentViewSet(ModelViewSet):
     queryset = Payment.objects.all()

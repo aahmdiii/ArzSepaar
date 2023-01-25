@@ -54,6 +54,10 @@ class BlockchainAdapter:
         result = self.rest.get(url=f"/transaction/?address={address}")
         return list(result)
 
+    def get_fee(self, token: str) -> int:
+        result = self.rest.get(url=f"/fee/?token={token}")
+        return result["fee"]
+
 
 class AsyncBlockchainAdapter:
     def __init__(self, rabbit_url: str, queue: str):
