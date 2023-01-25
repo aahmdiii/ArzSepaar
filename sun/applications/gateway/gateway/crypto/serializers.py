@@ -113,6 +113,7 @@ class CoinSerializer(BaseSerializer):
             "price",
             "fluctuate",
             "decimals",
+            "disable",
         ]
 
 
