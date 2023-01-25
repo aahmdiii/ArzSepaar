@@ -244,7 +244,7 @@ class FeeViewSet(ModelViewSet):
         url_path="update-fees",
     )
     def update_fees(self, request: Request, pk=None) -> Response:
-        fees = Fee.objects.all()
+        fees = Fee.objects.filter(coin__disable=False)
         for fee in fees:
             blockchain = BlockchainAdapter(f'{fee.network.code}-api')
             fee_amount = blockchain.get_fee(fee.coin.code)
