@@ -61,7 +61,7 @@ from sun.adapters.binance_api import (
     BinanceConnectionError,
 )
 from sun.adapters.blockchain import AsyncBlockchainAdapter, BlockchainAdapter
-from sun.adapters.coin_market_cap import CoinMarketCapAdapter
+from sun.libs.coinmarketcap import CoinMarketCapAdapter
 from sun.adapters.hooker import HookerAdapter
 from sun.libs.rabbit import RabbitConnection
 
