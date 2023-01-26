@@ -16,8 +16,8 @@ from selenium.common.exceptions import ElementClickInterceptedException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 
-from sun.infrastructures.networks.http import HTTPError
-from sun.infrastructures.microservices.blockchain import BlockchainAdapter
+from sun.libs.networks.http import HTTPError
+from sun.adapters.blockchain import BlockchainAdapter
 
 env = Env()
 env.read_env()
