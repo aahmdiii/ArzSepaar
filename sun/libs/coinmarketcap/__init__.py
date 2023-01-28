@@ -21,7 +21,7 @@ class CoinMarketCapAdapter:
     ):
         self.rest = Rest(
             base_url=coin_market_cap_api_url,
-            headers={"X-CMC_PRO_API_KEY": coin_market_cap_secret_key}
+            headers={"X-CMC_PRO_API_KEY": coin_market_cap_secret_key},
         )
         self.price_decimals = price_decimals
 
@@ -32,7 +32,7 @@ class CoinMarketCapAdapter:
                 query_params={
                     "symbol": coin,
                     "amount": 1,
-                    "convert": "USDT"
+                    "convert": "USDT",
                 },
             )
 
