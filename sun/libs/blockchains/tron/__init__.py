@@ -10,14 +10,24 @@ from bip_utils import (  # type: ignore
 )
 from tronpy import Tron as TronPy  # type: ignore
 from tronpy.abi import trx_abi
-from tronpy.keys import PrivateKey, keccak256, to_base58check_address, to_hex_address  # type: ignore
+from tronpy.keys import (  # type: ignore
+    PrivateKey,
+    to_base58check_address,
+    to_hex_address,
+)
 from tronpy.providers import HTTPProvider  # type: ignore
 from tronpy.tron import Contract, TransactionBuilder  # type: ignore
 
-from sun.entities import BlockchainAdapterInterface, Block, Wallet, HashedTransaction, TimedTransaction
-from sun.infrastructures.blockchains.bitcoin import NetworkError
-from sun.infrastructures.networks.http import HTTPError
-from sun.infrastructures.networks.rest import Rest
+from sun.libs.blockchains.bitcoin import NetworkError
+from sun.libs.networks.http import HTTPError
+from sun.libs.networks.rest import Rest
+from sun.types import (
+    BlockchainAdapterInterface,
+    Block,
+    Wallet,
+    HashedTransaction,
+    TimedTransaction,
+)
 
 CONTRACT_ADDRESSES: dict = {"USDT": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"}
 CONTRACT_ADDRESSES_REVERSED: dict = {
