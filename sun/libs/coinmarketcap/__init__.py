@@ -19,7 +19,10 @@ class CoinMarketCapAdapter:
         cache_ttl: int = 7200,
         price_decimals=10
     ):
-        self.rest = Rest(base_url=coin_market_cap_api_url, headers={"X-CMC_PRO_API_KEY": coin_market_cap_secret_key})
+        self.rest = Rest(
+            base_url=coin_market_cap_api_url,
+            headers={"X-CMC_PRO_API_KEY": coin_market_cap_secret_key}
+        )
         self.price_decimals = price_decimals
 
         @cached(cache=TTLCache(maxsize=128, ttl=cache_ttl))
@@ -51,6 +54,7 @@ class CoinMarketCapAdapter:
                 price_ = coin_['price']
 
         if not price_:
+            # TODO: raise a custom error
             raise Exception("Price not found")
 
         return int(price_ * (10 ** self.price_decimals))
