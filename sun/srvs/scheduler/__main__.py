@@ -11,6 +11,9 @@ def main():
     while True:
         gateway.update_expired_orders_and_payments()
         log.info("orders and payments has been updated")
+
+        gateway.update_fees()
+        log.info("update fees")
         sleep(60)
 
 

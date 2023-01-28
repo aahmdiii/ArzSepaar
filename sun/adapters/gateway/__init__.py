@@ -155,6 +155,9 @@ class GatewayAdapter:
         url = f'_api/orders/update-expired-status/'
         self.rest.post(url=url)
 
+    def update_fees(self) -> None:
+        self.rest.post(url=f'_api/fees/update-fees/')
+
 
 class AsyncGatewayAdapter:
     def __init__(self, rabbit_url: str, queue: str):
