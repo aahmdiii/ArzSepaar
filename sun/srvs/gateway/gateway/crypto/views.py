@@ -562,13 +562,13 @@ class PublicOrderViewSet(RetrieveModelMixin, GenericViewSet):
 
         expected_fiat: int = order.expected_fiat
         # TODO: network fee and fluctuate should be added to expected amount
-        expected_crypto = (expected_fiat * 10 ** coin.decimals) // coin.price
+        order_crypto = (expected_fiat * 10 ** coin.decimals) // coin.price
 
         payment = Payment(
             order=order,
             network=network,
             coin=coin,
-            expected_crypto=expected_crypto,
+            order_crypto=order_crypto,
             private_key=wallet["private_key"],
             address=wallet["address"],
         )

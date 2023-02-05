@@ -273,8 +273,8 @@ class Order(BaseAbstractModel):
         payment_created_at = None
 
         if hasattr(self, 'payment'):
-            expected_crypto = f"{self.payment.standard_expected_crypto():.18f}"
-            received_crypto = f"{self.payment.standard_received_crypto():.18f}"
+            expected_crypto = f"{self.payment.standardize_crypto(self.payment.expected_crypto):.18f}"
+            received_crypto = f"{self.payment.standardize_crypto(self.payment.received_crypto):.18f}"
             network_name = self.payment.network.name
             coin_code = self.payment.coin.code
             payment_created_at = str(self.payment.created_at)
@@ -325,6 +325,10 @@ class Payment(BaseAbstractModel):
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
     )
+    order_crypto: DecimalField[int] = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+    )
     received_crypto: DecimalField[int] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
@@ -337,6 +341,11 @@ class Payment(BaseAbstractModel):
     completed_at: DateTimeField[datetime] = DateTimeField(null=True)
     expired_at: DateTimeField[datetime] = DateTimeField(null=True)
     due_date: DateTimeField[datetime] = DateTimeField(null=True)
+    fee_crypto: DecimalField[int] = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+    )
+    coin_price: BigIntegerField[int] = BigIntegerField()
 
     objects = PaymentManager()
 
@@ -356,18 +365,9 @@ class Payment(BaseAbstractModel):
     def repays(self) -> List['Repay']:
         raise NotImplementedError()
 
-    def standard_expected_crypto(self) -> float:
-        expected_crypto: int = self.expected_crypto
+    def standardize_crypto(self, crypto_amount: int):
         decimals: int = self.coin.decimals
-
-        # TODO: make this float precise
-        return float(expected_crypto / (10 ** decimals))
-
-    def standard_received_crypto(self) -> float:
-        received_crypto: int = self.received_crypto
-        decimals: int = self.coin.decimals
-
-        return float(received_crypto / (10 ** decimals))
+        return float(crypto_amount / (10 ** decimals))
 
     @property
     def blockchain_adapter(self) -> AsyncBlockchainAdapter:
@@ -414,6 +414,16 @@ class Payment(BaseAbstractModel):
 
             due_date = timezone.now() + timedelta(seconds=ORDER_EXPIRATION)
             self.due_date = due_date
+
+            coin_price = self.coin.price
+            native_coin_price = self.network.native_coin.price
+            fee_crypto = Fee.objects.get(coin=self.coin, network=self.network).fee
+            if self.network.native_coin != self.coin:
+                fee_crypto = fee_crypto * 2
+
+            self.fee_crypto = (fee_crypto * native_coin_price) / coin_price
+            self.coin_price = coin_price
+            self.expected_crypto = self.fee_crypto + self.order_crypto
 
         if self.expired_at:
             self.order.status = Order.Status.EXPIRED

@@ -319,6 +319,8 @@ class PublicPaymentSerializer(BaseSerializer):
     coin_name: CharField = CharField(source="coin.name")
     coin_code: CharField = CharField(source="coin.code")
     expected_crypto: SerializerMethodField = SerializerMethodField()
+    fee_crypto: SerializerMethodField = SerializerMethodField()
+    order_crypto: SerializerMethodField = SerializerMethodField()
 
     class Meta:
         model = Payment
@@ -330,12 +332,24 @@ class PublicPaymentSerializer(BaseSerializer):
             "expected_crypto",
             "address",
             "due_date",
+            "fee_crypto",
+            "order_crypto",
         ]
 
     @staticmethod
     def get_expected_crypto(obj: Payment):
-        expected_crypto = obj.standard_expected_crypto()
+        expected_crypto = obj.standardize_crypto(obj.expected_crypto)
         return f"{expected_crypto:.18f}"
+
+    @staticmethod
+    def get_fee_crypto(obj: Payment):
+        fee_crypto = obj.standardize_crypto(obj.fee_crypto)
+        return f"{fee_crypto:.18f}"
+
+    @staticmethod
+    def get_order_crypto(obj: Payment):
+        order_crypto = obj.standardize_crypto(obj.order_crypto)
+        return f"{order_crypto:.18f}"
 
 
 class PublicNetworkFeeSerializer(ModelSerializer):
@@ -462,7 +476,7 @@ class SelfOrderSerializer(BaseOrderSerializer):
         if not hasattr(obj, 'payment'):
             return None
 
-        expected_crypto = obj.payment.standard_expected_crypto()
+        expected_crypto = obj.payment.standardize_crypto(obj.payment.expected_crypto)
         return f"{expected_crypto:.18f}"
 
     @staticmethod
@@ -470,7 +484,7 @@ class SelfOrderSerializer(BaseOrderSerializer):
         if not hasattr(obj, 'payment'):
             return None
 
-        received_crypto = obj.payment.standard_received_crypto()
+        received_crypto = obj.payment.standardize_crypto(obj.payment.received_crypto)
         return f"{received_crypto:.18f}"
 
 
