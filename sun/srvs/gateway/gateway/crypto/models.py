@@ -157,7 +157,7 @@ class Coin(BaseAbstractModel):
         related_name="coins",
         through='Fee'
     )
-
+    price: BigIntegerField[int] = BigIntegerField(default=0)
     objects = CoinManager()
 
     def __str__(self) -> str:
@@ -165,17 +165,6 @@ class Coin(BaseAbstractModel):
 
     def natural_key(self) -> tuple:
         return self.code,
-
-    @property
-    def price(self) -> int:
-        price: int
-
-        try:
-            raise BinanceConnectionError()
-            price = binance.get_coin_price(self.code)
-        except BinanceConnectionError:
-            price = coin_market_cap.get_coin_price(self.code)
-        return price
 
 
 class Fee(Model):

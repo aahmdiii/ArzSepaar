@@ -44,6 +44,7 @@ from rest_framework.viewsets import (
     GenericViewSet,
 )
 
+from sun.libs.coinmarketcap import CoinMarketCapAdapter
 from sun.srvs.gateway.gateway.crypto.exceptions import (
     ServiceUnavailable,
     InvalidNetwork,
@@ -102,6 +103,8 @@ from sun.srvs.gateway.gateway.crypto.settings import (
     WITHDRAW_RABBIT_QUEUE,
     FAKE_WALLET,
     DISABLE_WITHDRAW,
+    COIN_MARKET_CAP_API_URL,
+    COIN_MARKET_CAP_SECRET_KEY,
 )
 from sun.adapters.blockchain import BlockchainAdapter
 from sun.libs.rabbit import (
@@ -115,6 +118,10 @@ rabbit_connection = RabbitConnection(url=RABBIT_URL)
 withdraw_queue = RabbitAdapter(
     connection=rabbit_connection,
     queue=WITHDRAW_RABBIT_QUEUE,
+)
+coin_market_cap = CoinMarketCapAdapter(
+    coin_market_cap_api_url=COIN_MARKET_CAP_API_URL,
+    coin_market_cap_secret_key=COIN_MARKET_CAP_SECRET_KEY,
 )
 
 
@@ -179,6 +186,21 @@ class CoinViewSet(ModelViewSet):
     serializer_class = CoinSerializer
     filter_backends = [DjangoFilterBackend]
     filterset_fields = ["name", "code"]
+
+    @action(
+        methods=["post"],
+        detail=False,
+        serializer_class=EmptySerializer,
+        url_path="update-prices",
+    )
+    def update_prices(self, request: Request, pk=None) -> Response:
+        coins = Coin.objects.filter(disable=False)
+        for coin in coins:
+            price: int = coin_market_cap.get_coin_price(coin.code)
+            coin.price = price
+            coin.save()
+
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class OrderViewSet(ModelViewSet):
