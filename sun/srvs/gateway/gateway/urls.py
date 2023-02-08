@@ -40,6 +40,8 @@ from sun.srvs.gateway.gateway.crypto.views import (
     FeeViewSet,
     LoanViewSet,
     RepayViewSet,
+    SelfExchangeViewSet,
+    ExchangeViewSet,
 )
 
 _api_router: BaseRouter
@@ -66,6 +68,7 @@ _api_router.register(r"loans", LoanViewSet, basename="_loans")
 _api_router.register(r"repays", RepayViewSet, basename="_repays")
 _api_router.register(r"sessions", SessionViewSet, basename="_sessions")
 _api_router.register(r"withdrawals", WithdrawalViewSet, basename="_withdrawals")
+_api_router.register(r"exchanges", ExchangeViewSet, basename="_exchanges")
 
 api_router.register(r"coins", PublicCoinViewSet)
 api_router.register(r"fees", PublicFeeViewSet)
@@ -78,6 +81,7 @@ self_router.register(r"shops", SelfShopViewSet, basename="self_shops")
 self_router.register(r"orders", SelfOrderViewSet, basename="self_orders")
 self_router.register(r"deposits", SelfDepositViewSet, basename="self_deposits")
 self_router.register(r"withdrawals", SelfWithdrawalViewSet, basename="self_withdrawals")
+self_router.register(r"exchanges", SelfExchangeViewSet, basename="self_exchanges")
 
 urlpatterns: List[URLPattern | URLResolver]
 urlpatterns = [

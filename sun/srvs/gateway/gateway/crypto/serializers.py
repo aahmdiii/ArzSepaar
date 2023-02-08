@@ -31,6 +31,7 @@ from sun.srvs.gateway.gateway.crypto.models import (
     Transfer,
     Loan,
     Repay,
+    Exchange,
 )
 from sun.srvs.gateway.gateway.crypto.settings import (
     PRICE_DECIMALS,
@@ -124,6 +125,17 @@ class FeeSerializer(ModelSerializer):
             "coin",
             "network",
             "fee",
+        ]
+
+
+class ExchangeSerializer(ModelSerializer):
+    class Meta:
+        model = Exchange
+        fields = [
+            "coin",
+            "network",
+            "shop",
+            "percentage",
         ]
 
 
@@ -486,6 +498,27 @@ class SelfOrderSerializer(BaseOrderSerializer):
 
         received_crypto = obj.payment.standardize_crypto(obj.payment.received_crypto)
         return f"{received_crypto:.18f}"
+
+
+class SelfExchangeSerializer(ModelSerializer):
+    network_name: CharField = CharField(source="network.name", read_only=True)
+    coin_name: CharField = CharField(source="coin.name", read_only=True)
+    coin_code: CharField = CharField(source="coin.code", read_only=True)
+    shop_name: CharField = CharField(source="shop.name", read_only=True)
+    percentage: IntegerField = IntegerField(min_value=0, max_value=100)
+
+    class Meta:
+        model = Exchange
+        fields = [
+            "coin",
+            "network",
+            "shop",
+            "percentage",
+            "network_name",
+            "coin_name",
+            "coin_code",
+            "shop_name",
+        ]
 
 
 class SelfDepositSerializer(ModelSerializer):

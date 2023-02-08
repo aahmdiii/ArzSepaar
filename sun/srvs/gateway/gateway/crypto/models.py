@@ -183,6 +183,22 @@ class Fee(Model):
     )
 
 
+class Exchange(Model):
+    coin: ForeignKey[Coin] = ForeignKey(
+        to=Coin,
+        on_delete=RESTRICT,
+    )
+    network: ForeignKey[Network] = ForeignKey(
+        to=Network,
+        on_delete=RESTRICT,
+    )
+    shop: ForeignKey[Shop] = ForeignKey(
+        to=Shop,
+        on_delete=RESTRICT,
+    )
+    percentage: SmallIntegerField[int] = SmallIntegerField(default=0)
+
+
 class Order(BaseAbstractModel):
     class Method(IntegerChoices):
         ONLINE: int = 1

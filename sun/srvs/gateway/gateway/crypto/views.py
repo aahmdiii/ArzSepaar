@@ -65,6 +65,7 @@ from sun.srvs.gateway.gateway.crypto.models import (
     Transfer,
     Loan,
     Repay,
+    Exchange,
 )
 from sun.srvs.gateway.gateway.crypto.serializers import (
     CoinSerializer,
@@ -96,6 +97,8 @@ from sun.srvs.gateway.gateway.crypto.serializers import (
     TransferSerializer,
     LoanSerializer,
     RepaySerializer,
+    ExchangeSerializer,
+    SelfExchangeSerializer,
 )
 from sun.srvs.gateway.gateway.crypto.settings import (
     PRICE_DECIMALS,
@@ -274,6 +277,11 @@ class FeeViewSet(ModelViewSet):
             fee.save()
 
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class ExchangeViewSet(ModelViewSet):
+    queryset = Exchange.objects.all()
+    serializer_class = ExchangeSerializer
 
 
 class PaymentViewSet(ModelViewSet):
@@ -633,6 +641,37 @@ class SelfOrderViewSet(ReadOnlyModelViewSet):
 
     def get_queryset(self) -> QuerySet:
         return self.queryset.filter(shop__owner=self.request.user.pk)
+
+
+class SelfExchangeViewSet(ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated]
+    throttle_scope = 'self'
+    queryset = Exchange.objects.all()
+    serializer_class = SelfExchangeSerializer
+
+    def get_queryset(self) -> QuerySet:
+        return self.queryset.filter(shop__owner=self.request.user.pk)
+
+    @action(
+        methods=["post"],
+        detail=False,
+        url_path="save-shop-exchange"
+    )
+    def save_shop_exchange(self, request: Request) -> Response:
+        serializer = SelfExchangeSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        shop = get_object_or_404(Shop, pk=validated_data['shop'].pk, owner=self.request.user.pk)
+
+        obj, created = Exchange.objects.get_or_create(
+            shop=shop,
+            network=validated_data['network'],
+            coin=validated_data['coin'],
+        )
+        obj.percentage = validated_data['percentage']
+        obj.save()
+        return Response(serializer.data)
 
 
 class SelfShopViewSet(ReadOnlyModelViewSet):
