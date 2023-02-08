@@ -14,6 +14,9 @@ def main():
 
         gateway.update_fees()
         log.info("update fees")
+
+        gateway.update_prices()
+        log.info("update prices")
         sleep(60)
 
 
