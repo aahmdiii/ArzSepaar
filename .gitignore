@@ -231,3 +231,11 @@ yarn.lock
 # drawio
 *.bkp
 *.dtmp
+
+# PyCharm
+.idea/
+.run/
+
+# Visual Studio Code
+.vscode/
+.history
