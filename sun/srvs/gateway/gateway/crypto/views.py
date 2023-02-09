@@ -790,7 +790,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         pk=None,
     ) -> Response:
         instance: Shop = get_object_or_404(Shop, pk=pk)
-
+        # TODO: need refactor and add thresholds
         validator_serializer = SelfShopUpdateWithPasswordSerializer(
             data=request.data,
         )

@@ -105,6 +105,9 @@ class Shop(BaseAbstractModel):
     active: BooleanField[bool] = BooleanField(default=True)
     default: BooleanField[bool] = BooleanField(default=False)
     webhook_url: URLField[str] = URLField(null=True)
+    commission: SmallIntegerField[int] = SmallIntegerField(default=0)
+    underpaid_threshold: SmallIntegerField[int] = SmallIntegerField(default=0)
+    overpaid_threshold: SmallIntegerField[int] = SmallIntegerField(default=0)
 
     objects = ShopManager()
 
@@ -236,6 +239,9 @@ class Order(BaseAbstractModel):
         default=Status.NEW,
         db_index=True,
     )
+    commission: SmallIntegerField[int] = SmallIntegerField(default=0)
+    underpaid_threshold: SmallIntegerField[int] = SmallIntegerField(default=0)
+    overpaid_threshold: SmallIntegerField[int] = SmallIntegerField(default=0)
 
     objects = OrderManager()
 
@@ -268,6 +274,9 @@ class Order(BaseAbstractModel):
                 )
             )
             self.reference = reference
+            self.commission = self.shop.commission
+            self.underpaid_threshold = self.shop.underpaid_threshold
+            self.overpaid_threshold = self.shop.overpaid_threshold
 
         super().save(*args, **kwargs)
 
