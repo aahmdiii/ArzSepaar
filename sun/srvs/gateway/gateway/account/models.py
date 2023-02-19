@@ -46,5 +46,5 @@ class Session(Model):
         related_name="login_sessions",
         db_index=True
     )
-    ip_address: CharField = CharField(max_length=15)
+    ip_address: CharField = CharField(max_length=39)
     ordering_fields = ["-created_at"]
