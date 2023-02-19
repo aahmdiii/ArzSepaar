@@ -25,12 +25,32 @@ from django.db.models import (
     URLField,
     OneToOneField,
     Sum,
+    Min,
+    Count,
 )
 from django.db.models.functions import Lower
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 
-from sun.srvs.gateway.gateway.account.models import User
+from sun.adapters.binance_api import (
+    BinanceApiAdapter,
+)
+from sun.adapters.blockchain import (
+    AsyncBlockchainAdapter,
+    BlockchainAdapter,
+)
+from sun.adapters.hooker import (
+    HookerAdapter,
+)
+from sun.libs.coinmarketcap import (
+    CoinMarketCapAdapter,
+)
+from sun.libs.rabbit import (
+    RabbitConnection,
+)
+from sun.srvs.gateway.gateway.account.models import (
+    User,
+)
 from sun.srvs.gateway.gateway.crypto.exceptions import (
     InvalidCoin,
     InsufficientNativeCoin,
@@ -55,15 +75,8 @@ from sun.srvs.gateway.gateway.crypto.settings import (
     RABBIT_URL,
     HOOKER_QUEUE,
     ORDER_EXPIRATION,
+    THRESHOLD_DECIMALS,
 )
-from sun.adapters.binance_api import (
-    BinanceApiAdapter,
-    BinanceConnectionError,
-)
-from sun.adapters.blockchain import AsyncBlockchainAdapter, BlockchainAdapter
-from sun.libs.coinmarketcap import CoinMarketCapAdapter
-from sun.adapters.hooker import HookerAdapter
-from sun.libs.rabbit import RabbitConnection
 
 hooker = HookerAdapter(rabbit_url=RABBIT_URL, queue=HOOKER_QUEUE)
 binance = BinanceApiAdapter(BINANCE_API_URL)
@@ -287,8 +300,14 @@ class Order(BaseAbstractModel):
         payment_created_at = None
 
         if hasattr(self, 'payment'):
-            expected_crypto = f"{self.payment.standardize_crypto(self.payment.expected_crypto):.18f}"
-            received_crypto = f"{self.payment.standardize_crypto(self.payment.received_crypto):.18f}"
+            standard_expected_crypto = self.payment.standardize_crypto(
+                self.payment.expected_crypto,
+            )
+            standard_received_crypto = self.payment.standardize_crypto(
+                self.payment.received_crypto,
+            )
+            expected_crypto = f"{standard_expected_crypto:.18f}"
+            received_crypto = f"{standard_received_crypto:.18f}"
             network_name = self.payment.network.name
             coin_code = self.payment.coin.code
             payment_created_at = str(self.payment.created_at)
@@ -315,6 +334,54 @@ class Order(BaseAbstractModel):
                 "payment_created_at": payment_created_at,
             },
         })
+
+    def update_status(self):
+        deposits = self.payment.deposits
+        total_deposit = deposits.aggregate(Sum('amount'))['amount__sum'] or 0
+        if total_deposit > 0:
+            first_deposit_date = deposits.aggregate(
+                Min('block_date')
+            )['block_date__min']
+            deposit_count = deposits.aggregate(
+                Count('block_date')
+            )['block_date__count']
+
+            overpaid = (
+                total_deposit >
+                (
+                    self.payment.expected_crypto +
+                    (
+                        self.payment.expected_crypto *
+                        (self.overpaid_threshold / (10 ** THRESHOLD_DECIMALS))
+                    )
+                )
+            )
+            underpaid = (
+                total_deposit <
+                (
+                    self.payment.expected_crypto -
+                    (
+                        self.payment.expected_crypto *
+                        (self.underpaid_threshold / (10 ** THRESHOLD_DECIMALS))
+                    )
+                )
+            )
+            delayed = first_deposit_date > self.payment.due_date
+            multiple = deposit_count > 1
+
+            if delayed:
+                self.status = Order.Status.DELAYED
+            elif multiple:
+                self.status = Order.Status.MULTIPLE
+            elif underpaid:
+                self.status = Order.Status.UNDERPAID
+            elif overpaid:
+                self.status = Order.Status.OVERPAID
+            else:
+                self.status = Order.Status.COMPLETED
+        else:
+            self.status = Order.Status.EXPIRED
+        self.save()
 
 
 class Payment(BaseAbstractModel):
@@ -431,20 +498,17 @@ class Payment(BaseAbstractModel):
 
             coin_price = self.coin.price
             native_coin_price = self.network.native_coin.price
-            fee_crypto = Fee.objects.get(coin=self.coin, network=self.network).fee
+            fee_crypto = Fee.objects.get(
+                coin=self.coin,
+                network=self.network
+            ).fee
             if self.network.native_coin != self.coin:
                 fee_crypto = fee_crypto * 2
 
             self.fee_crypto = (fee_crypto * native_coin_price) / coin_price
             self.coin_price = coin_price
             self.expected_crypto = self.fee_crypto + self.order_crypto
-
-        if self.expired_at:
-            self.order.status = Order.Status.EXPIRED
-        elif self.completed_at:
-            self.order.status = Order.Status.COMPLETED
-
-        self.order.save()
+            self.order.save()
 
         super().save(*args, **kwargs)
 
@@ -452,7 +516,7 @@ class Payment(BaseAbstractModel):
         if self.network.native_coin == self.coin:
             raise InvalidCoin(detail='Native coin cant have repay')
         blockchain = BlockchainAdapter(f'{self.network.native_coin.code}-api')
-        sleep(10)  # TODO: remove this after implementation of block confirmation
+        sleep(9)  # TODO: remove this after implementation of block confirmation
         balance = blockchain.get_balance(self.address)
         if balance > 0:
             transaction = {
@@ -466,8 +530,12 @@ class Payment(BaseAbstractModel):
 
     @property
     def balance(self) -> int:
-        total_transfer = self.transfers.aggregate(Sum('amount'))['amount__sum'] or 0
-        total_deposit = self.deposits.aggregate(Sum('amount'))['amount__sum'] or 0
+        total_transfer = self.transfers.aggregate(
+            Sum('amount')
+        )['amount__sum'] or 0
+        total_deposit = self.deposits.aggregate(
+            Sum('amount')
+        )['amount__sum'] or 0
 
         return total_deposit - total_transfer
 
@@ -552,6 +620,7 @@ class Deposit(TransactionAbstractModel):
             payment.completed_at = timezone.now()
 
         payment.save()
+        order.update_status()
 
 
 class Transfer(TransactionAbstractModel):

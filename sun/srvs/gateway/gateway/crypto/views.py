@@ -133,14 +133,22 @@ def calculate_total_transactions_income(shop_id: str) -> int:
     get_object_or_404(Shop, id=shop_id)
 
     # orders
-    countable_orders = Order.objects.filter(
+    orders: list[Order] = Order.objects.prefetch_related("payment").filter(
         shop=shop_id,
-        status=Order.Status.COMPLETED,
     )
-
-    orders_total_worth = countable_orders.aggregate(
-        Sum("expected_fiat")
-    )["expected_fiat__sum"]
+    orders_total_worth = 0
+    for order in orders:
+        try:
+            payment: Payment = order.payment
+            if not payment:
+                continue
+            coin_price = payment.coin_price
+            fee_crypto = payment.fee_crypto
+            received_crypto = payment.received_crypto
+            if received_crypto > 0:
+                orders_total_worth += ((received_crypto - fee_crypto) / 10 ** payment.coin.decimals) * coin_price
+        except:
+            pass
 
     orders_total_worth_int: int
     if orders_total_worth is None:
@@ -229,31 +237,8 @@ class OrderViewSet(ModelViewSet):
     def update_statuses(self, request: Request) -> Response:
         payments = Payment.objects.filter(due_date__lt=timezone.now())
         for payment in payments:
-            deposits = payment.deposits
             order = payment.order
-            total_deposit = deposits.aggregate(Sum('amount'))['amount__sum'] or 0
-            if total_deposit > 0:
-                first_deposit_date = deposits.aggregate(Min('block_date'))['block_date__min']
-                deposit_count = deposits.aggregate(Count('block_date'))['block_date__count']
-
-                overpaid = total_deposit > payment.expected_crypto
-                underpaid = total_deposit < payment.expected_crypto
-                delayed = first_deposit_date > payment.due_date
-                multiple = deposit_count > 1
-
-                if delayed:
-                    order.status = Order.Status.DELAYED
-                elif multiple:
-                    order.status = Order.Status.MULTIPLE
-                elif underpaid:
-                    order.status = Order.Status.UNDERPAID
-                elif overpaid:
-                    order.status = Order.Status.OVERPAID
-                else:
-                    order.status = Order.Status.COMPLETED
-            else:
-                order.status = Order.Status.EXPIRED
-            order.save()
+            order.update_status()
 
         return Response(status=HTTP_200_OK)
 
