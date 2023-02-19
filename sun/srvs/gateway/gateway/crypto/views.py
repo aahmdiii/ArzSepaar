@@ -13,8 +13,6 @@ from django.db.models import (
     Sum,
     FloatField,
     QuerySet,
-    Min,
-    Count,
 )
 from django.db.models.functions import (
     Cast,
@@ -44,7 +42,12 @@ from rest_framework.viewsets import (
     GenericViewSet,
 )
 
+from sun.adapters.blockchain import BlockchainAdapter
 from sun.libs.coinmarketcap import CoinMarketCapAdapter
+from sun.libs.rabbit import (
+    RabbitConnection,
+    RabbitAdapter,
+)
 from sun.srvs.gateway.gateway.crypto.exceptions import (
     ServiceUnavailable,
     InvalidNetwork,
@@ -109,11 +112,6 @@ from sun.srvs.gateway.gateway.crypto.settings import (
     COIN_MARKET_CAP_API_URL,
     COIN_MARKET_CAP_SECRET_KEY,
 )
-from sun.adapters.blockchain import BlockchainAdapter
-from sun.libs.rabbit import (
-    RabbitConnection,
-    RabbitAdapter,
-)
 
 # region helpers
 # TODO: replace these with microservices adapter
@@ -138,17 +136,19 @@ def calculate_total_transactions_income(shop_id: str) -> int:
     )
     orders_total_worth = 0
     for order in orders:
-        try:
-            payment: Payment = order.payment
-            if not payment:
-                continue
-            coin_price = payment.coin_price
-            fee_crypto = payment.fee_crypto
-            received_crypto = payment.received_crypto
-            if received_crypto > 0:
-                orders_total_worth += ((received_crypto - fee_crypto) / 10 ** payment.coin.decimals) * coin_price
-        except:
-            pass
+        payment: Payment = order.payment
+        if not payment:
+            continue
+        coin_price = payment.coin_price
+        fee_crypto = payment.fee_crypto
+        received_crypto = payment.received_crypto
+        if received_crypto > 0:
+            orders_total_worth += (
+                (
+                    (received_crypto - fee_crypto) /
+                    10 ** payment.coin.decimals
+                ) * coin_price
+            )
 
     orders_total_worth_int: int
     if orders_total_worth is None:
@@ -205,6 +205,10 @@ class CoinViewSet(ModelViewSet):
         url_path="update-prices",
     )
     def update_prices(self, request: Request, pk=None) -> Response:
+        _ = request
+        _ = pk
+        del request, pk
+
         coins = Coin.objects.filter(disable=False)
         for coin in coins:
             price: int = coin_market_cap.get_coin_price(coin.code)
@@ -225,6 +229,9 @@ class OrderViewSet(ModelViewSet):
         url_path="update-expired-status",
     )
     def update_expired_status(self, request: Request) -> Response:
+        _ = request
+        del request
+
         Order.objects.update_expired_status()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
@@ -235,6 +242,9 @@ class OrderViewSet(ModelViewSet):
         serializer_class=EmptySerializer,
     )
     def update_statuses(self, request: Request) -> Response:
+        _ = request
+        del request
+
         payments = Payment.objects.filter(due_date__lt=timezone.now())
         for payment in payments:
             order = payment.order
@@ -254,6 +264,10 @@ class FeeViewSet(ModelViewSet):
         url_path="update-fees",
     )
     def update_fees(self, request: Request, pk=None) -> Response:
+        _ = request
+        _ = pk
+        del request, pk
+
         fees = Fee.objects.filter(coin__disable=False)
         for fee in fees:
             blockchain = BlockchainAdapter(f'{fee.network.code}-api')
@@ -292,6 +306,9 @@ class PaymentViewSet(ModelViewSet):
         url_path="update-expired-date",
     )
     def update_expired_date(self, request: Request) -> Response:
+        _ = request
+        del request
+
         Payment.objects.update_expired_date()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
@@ -302,6 +319,9 @@ class PaymentViewSet(ModelViewSet):
         url_path="transfer-or-loan",
     )
     def transfer_or_loan(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
         payment: Payment = Payment.objects.get(pk=pk)
         payment.transfer_or_loan()
         return Response(status=status.HTTP_204_NO_CONTENT)
@@ -313,6 +333,9 @@ class PaymentViewSet(ModelViewSet):
         url_path="transfer",
     )
     def transfer(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
         payment: Payment = Payment.objects.get(pk=pk)
         payment.transfer()
         return Response(status=status.HTTP_204_NO_CONTENT)
@@ -324,6 +347,9 @@ class PaymentViewSet(ModelViewSet):
         url_path="repay",
     )
     def repay(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
         payment: Payment = Payment.objects.get(pk=pk)
         payment.repay()
         return Response(status=status.HTTP_204_NO_CONTENT)
@@ -335,6 +361,9 @@ class PaymentViewSet(ModelViewSet):
         serializer_class=EmptySerializer,
     )
     def extract_deposit(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
         payment: Payment = Payment.objects.get(pk=pk)
         address = payment.address
         network: Network = payment.network
@@ -365,6 +394,10 @@ class PaymentViewSet(ModelViewSet):
         serializer_class=EmptySerializer,
     )
     def extract_transactions(self, request: Request, pk=None) -> Response:
+        _ = request
+        _ = pk
+        del request, pk
+
         payments = Payment.objects.all().order_by('-created_at')
         for payment in payments:
             url = f'{payment.network.native_coin.code}-api'
@@ -413,7 +446,7 @@ class PaymentViewSet(ModelViewSet):
                         "payment": payment,
                     }
                     model.objects.create(**transaction)
-                except IntegrityError as e:
+                except IntegrityError:
                     continue
         return Response(status=HTTP_200_OK)
 
@@ -424,6 +457,9 @@ class PaymentViewSet(ModelViewSet):
         serializer_class=EmptySerializer,
     )
     def transfer_transactions(self, request: Request) -> Response:
+        _ = request
+        del request
+
         payments = Payment.objects.all().order_by('-created_at')
         for payment in payments:
             try:
@@ -439,6 +475,9 @@ class PaymentViewSet(ModelViewSet):
         serializer_class=EmptySerializer,
     )
     def loan_transactions(self, request: Request) -> Response:
+        _ = request
+        del request
+
         payments = Payment.objects.all().order_by('-created_at')
         for payment in payments:
             try:
@@ -454,6 +493,9 @@ class PaymentViewSet(ModelViewSet):
         serializer_class=EmptySerializer,
     )
     def repay_transactions(self, request: Request) -> Response:
+        _ = request
+        del request
+
         payments = Payment.objects.all().order_by('-created_at')
         for payment in payments:
             try:
@@ -819,6 +861,9 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         url_path="balance",
     )
     def balance(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
         # orders
         result = {"balance": calculate_total_transactions_income(shop_id=pk)}
         serializer = SelfShopBalanceSerializer(result, many=False)
@@ -831,6 +876,9 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         url_path="monthly-average",
     )
     def monthly_average(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
         # orders
         start = timezone.now() - timedelta(days=30)
         countable_orders = Order.objects.filter(
