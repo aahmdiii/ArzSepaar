@@ -431,19 +431,19 @@ class Payment(BaseAbstractModel):
     objects = PaymentManager()
 
     @property
-    def deposits(self) -> List['Deposit']:
+    def deposits(self) -> ManyToManyField[List['Deposit']]:
         raise NotImplementedError()
 
     @property
-    def transfers(self) -> List['Transfer']:
+    def transfers(self) -> ManyToManyField[List['Transfer']]:
         raise NotImplementedError()
 
     @property
-    def loans(self) -> List['Loan']:
+    def loans(self) -> ManyToManyField[List['Loan']]:
         raise NotImplementedError()
 
     @property
-    def repays(self) -> List['Repay']:
+    def repays(self) -> ManyToManyField[List['Repay']]:
         raise NotImplementedError()
 
     def standardize_crypto(self, crypto_amount: int):
