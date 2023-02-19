@@ -689,7 +689,11 @@ class SelfExchangeViewSet(ReadOnlyModelViewSet):
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
 
-        shop = get_object_or_404(Shop, pk=validated_data['shop'].pk, owner=self.request.user.pk)
+        shop = get_object_or_404(
+            klass=Shop,
+            pk=validated_data['shop'].pk,
+            owner=self.request.user.pk,
+        )
 
         obj, created = Exchange.objects.get_or_create(
             shop=shop,
@@ -745,11 +749,13 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
             "expected_fiat__sum"
         ]
 
-        orders_grouped_by = countable_orders.values("payment__network").annotate(
-            network_total=Sum("expected_fiat") / (10 ** PRICE_DECIMALS),
-            network_name=F("payment__network__name"),
-            coin_code=F("payment__coin__code"),
-        )
+        orders_grouped_by = countable_orders \
+            .values("payment__network") \
+            .annotate(
+                network_total=Sum("expected_fiat") / (10 ** PRICE_DECIMALS),
+                network_name=F("payment__network__name"),
+                coin_code=F("payment__coin__code"),
+            )
 
         orders_grouped_by_extended = orders_grouped_by.annotate(
             network_total_float=Cast(
