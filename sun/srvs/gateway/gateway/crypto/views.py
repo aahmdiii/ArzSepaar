@@ -617,9 +617,8 @@ class PublicOrderViewSet(RetrieveModelMixin, GenericViewSet):
                 detail=f"{network.name} network is not valid for selected coin",
             )
 
-        expected_fiat: int = order.expected_fiat
-        # TODO: network fee and fluctuate should be added to expected amount
-        order_crypto = (expected_fiat * 10 ** coin.decimals) // coin.price
+        amount: int = order.amount
+        order_crypto = (amount * 10 ** coin.decimals) // coin.price
 
         payment = Payment(
             order=order,
@@ -745,14 +744,14 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
                 created_at__lt=request.query_params["created_at__lt"],
             )
 
-        orders_total_worth = countable_orders.aggregate(Sum("expected_fiat"))[
-            "expected_fiat__sum"
+        orders_total_worth = countable_orders.aggregate(Sum("amount"))[
+            "amount__sum"
         ]
 
         orders_grouped_by = countable_orders \
             .values("payment__network") \
             .annotate(
-                network_total=Sum("expected_fiat") / (10 ** PRICE_DECIMALS),
+                network_total=Sum("amount") / (10 ** PRICE_DECIMALS),
                 network_name=F("payment__network__name"),
                 coin_code=F("payment__coin__code"),
             )
@@ -892,8 +891,8 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
             status=Order.Status.COMPLETED,
             created_at__gt=start,
         )
-        orders_total_worth = countable_orders.aggregate(Sum("expected_fiat"))[
-            "expected_fiat__sum"
+        orders_total_worth = countable_orders.aggregate(Sum("amount"))[
+            "amount__sum"
         ]
 
         orders_total_worth_int: int
@@ -947,11 +946,11 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         if not shop.webhook_url:
             raise EmptyWebhook()
 
-        expected_fiat = int(validated_data["amount"] * 10 ** PRICE_DECIMALS)
+        amount = int(validated_data["amount"] * 10 ** PRICE_DECIMALS)
 
         order = Order.objects.create(
             shop=shop,
-            expected_fiat=expected_fiat,
+            amount=amount,
             method=Order.Method.ONLINE,
         )
 
@@ -1033,10 +1032,10 @@ class SelfWithdrawalViewSet(
             )
 
         # calculate expected_crypto
-        input_fiat_amount = serializer.validated_data["expected_fiat"]
-        serializer.validated_data["expected_fiat"] *= 10 ** PRICE_DECIMALS
+        input_fiat_amount = serializer.validated_data["fiat_amount"]
+        serializer.validated_data["fiat_amount"] *= 10 ** PRICE_DECIMALS
         expected_amount = (
-            serializer.validated_data["expected_fiat"] /
+            serializer.validated_data["fiat_amount"] /
             coin.price * 10 ** coin.decimals
         )
         serializer.validated_data["expected_crypto"] = expected_amount

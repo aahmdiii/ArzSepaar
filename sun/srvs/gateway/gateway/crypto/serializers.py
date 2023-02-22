@@ -54,13 +54,13 @@ class BaseOrderSerializer(Serializer):
     id: UUIDField = UUIDField(read_only=True)
     reference: CharField = CharField(read_only=True)
     status: CharField = CharField(source='get_status_display', read_only=True)
-    expected_fiat: SerializerMethodField = SerializerMethodField(read_only=True)
+    amount: SerializerMethodField = SerializerMethodField(read_only=True)
     received_fiat: SerializerMethodField = SerializerMethodField(read_only=True)
 
     @staticmethod
-    def get_expected_fiat(obj: Order):
-        standard_expected_fiat = obj.standard_expected_fiat()
-        return f"{standard_expected_fiat:.18f}"
+    def get_amount(obj: Order):
+        standard_amount = obj.standard_amount()
+        return f"{standard_amount:.18f}"
 
     @staticmethod
     def get_received_fiat(obj: Order):
@@ -147,7 +147,7 @@ class OrderSerializer(BaseSerializer):
         fields = [
             *BaseSerializer.Meta.fields,
             "shop",
-            "expected_fiat",
+            "amount",
             "method",
             "status",
             "reference",
@@ -410,7 +410,7 @@ class PublicTransactionSerializer(Serializer):
 
     @staticmethod
     def get_amount(obj):
-        return f"{obj.expected_fiat / (10 ** PRICE_DECIMALS):.18f}"
+        return f"{obj.amount / (10 ** PRICE_DECIMALS):.18f}"
 
     # endregion
 

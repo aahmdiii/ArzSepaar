@@ -86,7 +86,7 @@ class Command(BaseCommand):
             order["modified_at"] = month.format(str_day, str_hour)
             price = self.PRICES[randint(0, len(self.PRICES) - 1)]
             price *= 10 ** PRICE_DECIMALS
-            order["expected_fiat"] = price
+            order["amount"] = price
             order_obj = Order(**order)
             order_obj.save()
 

@@ -13,7 +13,6 @@ from django.db.models import (
     BigIntegerField,
     DateTimeField,
     DecimalField,
-    FloatField,
     ForeignKey,
     IntegerChoices,
     Model,
@@ -76,7 +75,8 @@ from sun.srvs.gateway.gateway.crypto.settings import (
     RABBIT_URL,
     HOOKER_QUEUE,
     ORDER_EXPIRATION,
-    THRESHOLD_DECIMALS,
+    PERCENTAGE_MAX_DIGITS,
+    PERCENTAGE_DECIMAL_PLACES,
 )
 
 hooker = HookerAdapter(rabbit_url=RABBIT_URL, queue=HOOKER_QUEUE)
@@ -120,8 +120,16 @@ class Shop(BaseAbstractModel):
     default: BooleanField[bool] = BooleanField(default=False)
     webhook_url: URLField[str] = URLField(null=True)
     commission: SmallIntegerField[int] = SmallIntegerField(default=0)
-    underpaid_threshold: SmallIntegerField[int] = SmallIntegerField(default=0)
-    overpaid_threshold: SmallIntegerField[int] = SmallIntegerField(default=0)
+    underpaid_threshold: DecimalField[decimal] = DecimalField(
+        max_digits=PERCENTAGE_MAX_DIGITS,
+        decimal_places=PERCENTAGE_DECIMAL_PLACES,
+        default=0,
+    )
+    overpaid_threshold: DecimalField[decimal] = DecimalField(
+        max_digits=PERCENTAGE_MAX_DIGITS,
+        decimal_places=PERCENTAGE_DECIMAL_PLACES,
+        default=0,
+    )
 
     objects = ShopManager()
 
@@ -166,7 +174,11 @@ class Network(BaseAbstractModel):
 class Coin(BaseAbstractModel):
     name: TextField[str] = TextField(unique=True)
     code: TextField[str] = TextField(unique=True)
-    fluctuate: FloatField[float] = FloatField()
+    fluctuate: DecimalField[decimal] = DecimalField(
+        max_digits=PERCENTAGE_MAX_DIGITS,
+        decimal_places=PERCENTAGE_DECIMAL_PLACES,
+        default=0,
+    )
     decimals: SmallIntegerField[int] = SmallIntegerField()
     disable: BooleanField[bool] = BooleanField(default=False, null=False)
     networks: ManyToManyField[List[Network]] = ManyToManyField(
@@ -243,8 +255,7 @@ class Order(BaseAbstractModel):
         related_name="orders",
         db_index=True,
     )
-    expected_fiat: BigIntegerField[int] = BigIntegerField()
-    received_fiat: BigIntegerField[int] = BigIntegerField(default=0)
+    amount: BigIntegerField[int] = BigIntegerField()
     method: SmallIntegerField[int] = SmallIntegerField(
         choices=Method.choices,
     )
@@ -253,9 +264,21 @@ class Order(BaseAbstractModel):
         default=Status.NEW,
         db_index=True,
     )
-    commission: SmallIntegerField[int] = SmallIntegerField(default=0)
-    underpaid_threshold: SmallIntegerField[int] = SmallIntegerField(default=0)
-    overpaid_threshold: SmallIntegerField[int] = SmallIntegerField(default=0)
+    commission: DecimalField[decimal] = DecimalField(
+        max_digits=PERCENTAGE_MAX_DIGITS,
+        decimal_places=PERCENTAGE_DECIMAL_PLACES,
+        default=0,
+    )
+    underpaid_threshold: DecimalField[decimal] = DecimalField(
+        max_digits=PERCENTAGE_MAX_DIGITS,
+        decimal_places=PERCENTAGE_DECIMAL_PLACES,
+        default=0,
+    )
+    overpaid_threshold: DecimalField[decimal] = DecimalField(
+        max_digits=PERCENTAGE_MAX_DIGITS,
+        decimal_places=PERCENTAGE_DECIMAL_PLACES,
+        default=0,
+    )
 
     objects = OrderManager()
 
@@ -263,14 +286,21 @@ class Order(BaseAbstractModel):
     def payment(self) -> 'Payment':
         raise NotImplementedError()
 
-    def standard_expected_fiat(self) -> float:
-        return float(self.expected_fiat / (10 ** PRICE_DECIMALS))
+    def standard_amount(self) -> float:
+        return float(self.amount / (10 ** PRICE_DECIMALS))
 
     def standard_received_fiat(self) -> float:
-        return float(self.received_fiat / (10 ** PRICE_DECIMALS))
+        if not hasattr(self, 'payment'):
+            return 0
+
+        received_fiat = (
+                            (self.payment.received_crypto - self.payment.fee_crypto) /
+                            10 ** self.payment.coin.decimals
+                        ) * self.payment.coin_price
+        return float(received_fiat / (10 ** PRICE_DECIMALS))
 
     def __str__(self) -> str:
-        return f"${self.expected_fiat} {self.shop.name}"
+        return f"${self.amount} {self.shop.name}"
 
     def natural_key(self) -> tuple:
         return self.reference,
@@ -325,7 +355,7 @@ class Order(BaseAbstractModel):
                 "id": str(self.id),
                 "reference": self.reference,
                 "status": status,
-                "expected_fiat": f"{self.standard_expected_fiat():.18f}",
+                "expected_fiat": f"{self.standard_amount():.18f}",
                 "received_fiat": f"{self.standard_received_fiat():.18f}",
                 "expected_crypto": expected_crypto,
                 "received_crypto": received_crypto,
@@ -353,10 +383,7 @@ class Order(BaseAbstractModel):
                     self.payment.expected_crypto +
                     (
                         self.payment.expected_crypto *
-                        (
-                            self.overpaid_threshold /
-                            decimal.Decimal(10 ** THRESHOLD_DECIMALS)
-                        )
+                        self.overpaid_threshold
                     )
                 )
             )
@@ -366,10 +393,7 @@ class Order(BaseAbstractModel):
                     self.payment.expected_crypto -
                     (
                         self.payment.expected_crypto *
-                        (
-                            self.underpaid_threshold /
-                            decimal.Decimal(10 ** THRESHOLD_DECIMALS)
-                        )
+                        self.underpaid_threshold
                     )
                 )
             )
@@ -513,6 +537,8 @@ class Payment(BaseAbstractModel):
                 fee_crypto = fee_crypto * 2
 
             self.fee_crypto = (fee_crypto * native_coin_price) / coin_price
+            self.fee_crypto += self.order_crypto * self.coin.fluctuate
+
             self.coin_price = coin_price
             self.expected_crypto = self.fee_crypto + self.order_crypto
             self.order.save()
