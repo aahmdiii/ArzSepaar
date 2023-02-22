@@ -1,10 +1,9 @@
-import string
+import decimal
 from copy import deepcopy
 from random import (
     shuffle,
     randint,
     uniform,
-    sample,
 )
 
 from django.contrib.auth import get_user_model
@@ -99,7 +98,7 @@ class Command(BaseCommand):
             coin = Coin.objects.order_by('?').first()
             payment["coin"] = coin
             payment["network"] = coin.networks.order_by('?').first()
-            payment["expected_crypto"] = (price * 10 ** coin.decimals) // coin.price
+            payment["order_crypto"] = (price * 10 ** coin.decimals) // coin.price
             payment["private_key"] = get_sample_string(16)
             payment["address"] = get_sample_string(16)
             payment_obj = Payment(**payment)
@@ -108,10 +107,9 @@ class Command(BaseCommand):
             # decide whether payment is successful or not
             is_successful = uniform(0, 100) < self.UNSUCCESSFUL_RATE
             if is_successful:
-                received_amount = int(payment_obj.expected_crypto - 0.1 * payment_obj.expected_crypto)
-                received_amount = max(0, received_amount)
+                received_amount = int(payment_obj.expected_crypto - decimal.Decimal(0.1) * payment_obj.expected_crypto)
             else:
-                received_amount = int(payment_obj.expected_crypto + 0.1 * payment_obj.expected_crypto)
+                received_amount = int(payment_obj.expected_crypto + decimal.Decimal(0.1) * payment_obj.expected_crypto)
 
             # create deposit
 

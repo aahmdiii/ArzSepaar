@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import decimal
 import string
 from datetime import timedelta, datetime
 from random import sample
@@ -352,7 +353,10 @@ class Order(BaseAbstractModel):
                     self.payment.expected_crypto +
                     (
                         self.payment.expected_crypto *
-                        (self.overpaid_threshold / (10 ** THRESHOLD_DECIMALS))
+                        (
+                            self.overpaid_threshold /
+                            decimal.Decimal(10 ** THRESHOLD_DECIMALS)
+                        )
                     )
                 )
             )
@@ -362,7 +366,10 @@ class Order(BaseAbstractModel):
                     self.payment.expected_crypto -
                     (
                         self.payment.expected_crypto *
-                        (self.underpaid_threshold / (10 ** THRESHOLD_DECIMALS))
+                        (
+                            self.underpaid_threshold /
+                            decimal.Decimal(10 ** THRESHOLD_DECIMALS)
+                        )
                     )
                 )
             )
@@ -605,22 +612,14 @@ class Deposit(TransactionAbstractModel):
         if payment.coin != self.coin:
             raise InvalidCoin()
 
-        price: int = self.coin.price
-        decimals: int = self.coin.decimals
-        fiat_amount = (self.amount * price) // (10 ** decimals)
-        self.fiat_amount = fiat_amount
-
         super().save(*args, **kwargs)
-
-        order: Order = payment.order
-        order.received_fiat += fiat_amount
 
         payment.received_crypto += self.amount
         if payment.received_crypto >= payment.expected_crypto:
             payment.completed_at = timezone.now()
 
         payment.save()
-        order.update_status()
+        payment.order.update_status()
 
 
 class Transfer(TransactionAbstractModel):
