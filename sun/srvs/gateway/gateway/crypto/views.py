@@ -226,13 +226,13 @@ class OrderViewSet(ModelViewSet):
         methods=["post"],
         detail=False,
         serializer_class=EmptySerializer,
-        url_path="update-expired-status",
+        url_path="update-expired-statuses",
     )
-    def update_expired_status(self, request: Request) -> Response:
+    def update_expired_statuses(self, request: Request) -> Response:
         _ = request
         del request
 
-        Order.objects.update_expired_status()
+        Order.objects.update_expired_statuses()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
     @action(
