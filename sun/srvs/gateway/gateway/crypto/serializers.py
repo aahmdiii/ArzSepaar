@@ -10,6 +10,7 @@ from rest_framework.fields import (
     UUIDField,
     URLField,
     RegexField,
+    DecimalField,
 )
 from rest_framework.relations import PrimaryKeyRelatedField
 from rest_framework.serializers import (
@@ -35,6 +36,8 @@ from sun.srvs.gateway.gateway.crypto.models import (
 )
 from sun.srvs.gateway.gateway.crypto.settings import (
     PRICE_DECIMALS,
+    PERCENTAGE_DECIMAL_PLACES,
+    PERCENTAGE_MAX_DIGITS,
 )
 
 
@@ -92,6 +95,8 @@ class ShopSerializer(BaseSerializer):
             "active",
             "default",
             "webhook_url",
+            "underpaid_threshold",
+            "overpaid_threshold",
         ]
 
 
@@ -432,6 +437,18 @@ class SelfShopUpdateWithPasswordSerializer(Serializer):
     active: BooleanField = BooleanField(required=False)
     password: CharField = CharField(max_length=128, required=True)
     webhook_url: URLField = URLField(max_length=500, required=False)
+    underpaid_threshold: DecimalField = DecimalField(
+        decimal_places=PERCENTAGE_DECIMAL_PLACES,
+        max_digits=PERCENTAGE_MAX_DIGITS,
+        min_value=0,
+        max_value=0.5
+    )
+    overpaid_threshold: DecimalField = DecimalField(
+        decimal_places=PERCENTAGE_DECIMAL_PLACES,
+        max_digits=PERCENTAGE_MAX_DIGITS,
+        min_value=0,
+        max_value=0.5
+    )
 
 
 class SelfShopBalanceSerializer(Serializer):
