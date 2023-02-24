@@ -1,0 +1,463 @@
+@import "./media.scss";
+
+.font {
+    &-10-m {
+        font-size: 10px;
+        font-weight: 500;
+    }
+
+    &-12-m {
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    &-12-sb {
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    &-14-m {
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    &-14-sb {
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    &-14-b {
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    &-16-m {
+        font-size: 16px;
+        font-weight: 500;
+    }
+
+    &-16-sb {
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    &-16-b {
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    &-17-b {
+        font-size: 17px;
+        font-weight: 700;
+    }
+
+    &-24-b {
+        font-size: 24px;
+        font-weight: 700;
+    }
+
+    &-30-r {
+        font-size: 30px;
+        font-weight: 400;
+    }
+
+    &-30-b {
+        font-size: 30px;
+        font-weight: 700;
+    }
+}
+
+// --black: #000;
+// --background-color: #fafaf9;
+// --widgets-background-color: #fff;
+// --panel-sidebar-background-color: #f8fafc;
+// --panel-sidebar-hover-color: #93c5fd;
+// --incompleted-task-color: #ff2121;
+
+// --Searchbox-background-color: #f3f4f6;
+// --disabled-color: #e2e8f0;
+
+
+.color {
+    &-dark {
+        color: var(--panel-sidebar-header-color) // #1e293b;
+    }
+
+    &-blue {
+        color: var(--accent-color) //#2563eb;
+    }
+
+    &-gray {
+        color: var(--widget-header-color) // #64748b;
+
+    }
+
+    &-dark {
+        color: var(--text-color) // #0f172a;
+    }
+
+    &-gray-darker {
+        color: var(--panel-sidebar-color) // #475569;
+    }
+
+    &-blue-darker {
+        color: var(--text-dark) //  #1C1917;
+    }
+
+    &-light {
+        color: var(--light-border-color) //  #e5e7eb;
+    }
+
+    &-very-light {
+        color: var(--border) //  #e7e5e4;
+    }
+
+    &-gray-light {
+        color: var(--disabled-header-color) // #94a3b8;
+    }
+
+    &-orange {
+        color: var(-orange-color) //  #F59E0B;
+    }
+
+    &-red {
+        color: var(---red-color) //#F43F5E;
+    }
+
+    &-green-light {
+        color: var(--completed-task-color) // : #84cc16;
+
+    }
+
+}
+
+.title {
+
+    &-style {
+        &-1 {
+            text-align: left;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 0px;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+
+        &-2 {
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: 0px;
+            margin: 20px 0 10px 0;
+            color: var(--text-color);
+        }
+
+        &-3 {
+            text-align: left;
+            font-weight: 500;
+            font-size: 14px;
+            letter-spacing: 0px;
+            color: var(--panel-sidebar-header-color);
+            opacity: 0.68;
+            margin: 0 0 20px 0;
+        }
+
+        &-11 {
+            font-size: 9px;
+            margin-left: 3px;
+            font-weight: 600;
+            letter-spacing: 0px;
+            color: var(--disabled-header-color);
+        }
+
+        &-input {
+            font-size: 14x;
+            font-weight: 600;
+            letter-spacing: 0px;
+            color: var(--panel-sidebar-header-color);
+        }
+
+        &-blue {
+            &-2 {
+                text-align: left;
+                font-size: 24px;
+                font-weight: 700;
+                letter-spacing: 0px;
+                margin-bottom: 11px;
+                color: var(--accent-color);
+            }
+
+            &-3 {
+                text-align: left;
+                font-size: 14px;
+                font-weight: 500;
+                letter-spacing: 0px;
+                color: var(--accent-color);
+            }
+
+        }
+
+        &-disable {
+            color: var(--disabled-header-color)
+        }
+    }
+
+    &-3 {
+        font-size: 14px;
+        font-weight: 500;
+        margin: 2px 0 10px 0;
+        color: var(--text-color);
+    }
+
+    &-31b {
+        font-size: 24px;
+        font-weight: 700;
+        margin: 2px 0 10px 0;
+        color: var(--text-color);
+    }
+
+    &-31 {
+        font-size: 24px;
+        font-weight: 400;
+        margin: 2px 0 10px 6px;
+        color: var(--text-color);
+    }
+
+    &-5 {
+        font-size: 14px;
+        font-weight: 400;
+        padding: 0 16px;
+        color: var(--black);
+    }
+
+    &-6 {
+        font-size: 12px;
+        font-weight: 500;
+        margin: 0 5px;
+        color: var(--panel-sidebar-header-color);
+    }
+
+    &-6-sb {
+        font-size: 12px;
+        font-weight: 600;
+        margin: 0 5px;
+        color: var(--disabled-header-color);
+    }
+
+    &-6-sb-4 {
+        font-size: 12px;
+        font-weight: 600;
+        margin-right: 16px;
+        color: var(--disabled-header-color);
+    }
+
+    &-6-sb-2 {
+        font-size: 12px;
+        font-weight: 600;
+        margin: 0 5px;
+        color: var(--panel-sidebar-header-color);
+        opacity: 1;
+    }
+
+    &-6-sb-3 {
+        font-size: 12px;
+        font-weight: 600;
+        margin: 0 0 6px 0;
+        color: var(--panel-sidebar-header-color);
+        opacity: 1;
+    }
+
+
+    &-6-b {
+        font-size: 12px;
+        font-weight: 700;
+        margin: 0 5px;
+        color: var(--panel-sidebar-header-color);
+        opacity: 1;
+    }
+
+    &-7 {
+        font-size: 12px;
+        font-weight: 500;
+        margin: 20px 0 2px 0;
+        color: var(--text-color);
+        opacity: 0.5;
+    }
+
+    &-8 {
+        font-size: 10px;
+        margin: 7px 0 1px 0;
+        font-weight: 600;
+        color: var(--panel-sidebar-header-color);
+        opacity: 0.5;
+    }
+}
+
+.m {
+    &-auto {
+        margin: auto;
+    }
+
+    &-y-auto {
+        margin: auto 0;
+    }
+
+    &-0 {
+        margin: 0px;
+    }
+}
+
+.p {
+    &-1 {
+        padding: 21px 35px;
+    }
+
+    &-1_5-rem {
+        padding: 1.5rem;
+    }
+}
+
+.w {
+    &-90 {
+        width: 90%;
+    }
+}
+
+.w {
+    &-100 {
+        width: 100%;
+    }
+}
+
+.flex {
+    &-row {
+        display: flex;
+        flex-direction: row;
+    }
+
+    &-center {
+        &-all {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    }
+
+    &-wrap {
+        flex-wrap: wrap;
+    }
+
+    &-overflow-wrap {
+        overflow-wrap: break-word;
+    }
+}
+
+.responsive-width-withdrawal {
+    @include small-down {
+        width: 100%;
+    }
+
+    @include small-up {
+        width: 50%;
+    }
+}
+
+.display {
+    &-flex {
+        display: "flex";
+    }
+
+    &-inline-flex {
+        display: "flex";
+        display: inline-flex;
+    }
+
+    &-extra-small-up {
+        @include extra-small {
+            display: none !important;
+        }
+    }
+
+    &-small-up {
+        @include small-down {
+            display: none !important;
+        }
+    }
+}
+
+.overflow {
+    &-hidden {
+        overflow: hidden;
+    }
+}
+
+.alignItems {
+    &-center {
+        align-items: center;
+    }
+}
+
+.cursor {
+    &-pointer {
+        cursor: pointer;
+    }
+}
+
+textarea {
+    resize: none !important;
+    width: 95%;
+    border: 0px;
+    height: 100px !important;
+}
+
+//calendar style 
+
+.react-datepicker {
+    font-family: Montserrat;
+    font-size: 14px !important;
+    color: #c7c7c7 !important;
+
+    // &__input-container {
+    //     margin-top: 10px;
+    // }
+
+    &__current-month {
+        padding-top: 15px;
+    }
+
+    &__header {
+        background-color: var(--accent-color) !important;
+        padding-top: 0px !important;
+        border: none !important;
+    }
+
+    &__navigation {
+        margin: 10px;
+        border: none;
+        filter: invert(100%);
+        -webkit-filter: invert(100%);
+    }
+
+
+    &__day-name {
+        color: var(--panel-sidebar-header-color) !important;
+        font-weight: 600;
+        font-size: 14px !important;
+    }
+
+    &__day {
+        color: black !important;
+        font-size: 13px !important;
+
+        &--keyboard-selected,
+        &--selected {
+            border-radius: 25px !important;
+            background: dark-red !important;
+            color: white !important;
+        }
+
+        &--disabled {
+            color: #c7c7c7 !important;
+        }
+    }
+}

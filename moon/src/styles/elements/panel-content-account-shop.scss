@@ -1,0 +1,57 @@
+.account-shop-container {
+    .check-circle-icon {
+        width: 24px;
+        height: 24px;
+        fill: var(--accent-color);
+        // margin-right: 30px;
+        cursor: pointer;
+    }
+
+    .check-circle-empty {
+        width: 22px;
+        height: 22px;
+        background-color: var(--panel-sidebar-background-color);
+        border: 1px solid var(--light-border-color);
+        border-radius: 12px;
+        // margin-right: 30px;
+        cursor: pointer;
+    }
+
+    .container-box {
+        background: #FFFFFF;
+        overflow: hidden;
+        border: 1px solid #E7E5E4;
+        border-radius: 8px;
+        opacity: 1;
+        padding: 20px;
+        margin: 20px 0;
+
+        @include small-up {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+        }
+
+        .container-box-items {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            flex-wrap: wrap;
+
+
+
+            .container-box-item {
+                display: inline-flex;
+                align-items: center;
+                margin-left: 30px;
+
+                @include small-down {
+                    justify-content: space-between;
+                    width: 100%;
+                    margin-left: 0;
+                    margin-top: 20px;
+                }
+            }
+        }
+    }
+}

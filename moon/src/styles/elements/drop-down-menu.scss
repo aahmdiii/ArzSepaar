@@ -1,0 +1,68 @@
+@import "src/styles/variables/mixins";
+
+.dropdown-menu-wrapper {
+  display: flex;
+  flex-direction: row;
+  height: 42px;
+  position: relative;
+  border: 1px solid var(--light-border-color);
+  border-radius: 12px;
+  background-color: var(--widgets-background-color);
+  color: var(--text-color);
+  font-weight: 500;
+  cursor: pointer;
+  margin-right: 10px;
+
+
+
+  .dropdown-menu-head {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
+  }
+
+  .dropdown-menu-title {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .dropdown-menu-item {
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  .dropdown-menu-item-selected {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--blue-color)
+  }
+
+  .dropdown--option {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 7px;
+  }
+
+  .dropdown-options {
+    display: none;
+
+    &.show-dd {
+      background-color: var(--widgets-background-color);
+      display: flex;
+      position: absolute;
+      padding: 12px 0 10px 0;
+      top: 50px;
+      left: 0px;
+      right: 0px;
+      width: cal(100% -16px);
+      flex-direction: column;
+      border: 1px solid var(--light-border-color);
+      border-radius: 12px;
+      // align-items: center;
+      // justify-content: flex-start;
+      z-index: 100;
+    }
+  }
+}

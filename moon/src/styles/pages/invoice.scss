@@ -1,0 +1,132 @@
+@import "../variables/media.scss";
+@import "../variables/media.scss";
+
+.invoice-container {
+    width: 70%;
+    margin: 30px auto;
+    @include hideScrollbar;
+
+    @include small-down {
+        width: 95%;
+    }
+
+    .invoice-wrapper {
+        background: #FFF;
+        border: 1px solid #E7E5E4;
+        border-radius: 8px;
+        padding: 20px;
+
+        .inner-wrapper {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            background: #FFF;
+            border: 1px solid #E7E5E4;
+            border-radius: 8px;
+            padding: 10px;
+        }
+
+        .qr-code {
+            margin: 0 10px 10px 0;
+        }
+
+        .qr-code-p {
+            display: flex;
+            flex-direction: column;
+            flex-wrap: wrap;
+        }
+
+        .timer {
+            display: flex;
+            flex-direction: row;
+            margin-top: 10px;
+            align-items: center;
+            background-color: var(--panel-sidebar-background-color);
+            width: fit-content;
+            font-size: 24px;
+            font-weight: 700;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+
+            .icon {
+                margin-right: 12px;
+            }
+        }
+
+        .button {
+            background: var(--accent-color);
+            color: var(--widgets-background-color);
+            height: fit-content;
+            display: inline-flex;
+            align-items: center;
+            padding: 12px;
+            margin-top: 22px;
+
+            .button-title {
+                font-weight: 500;
+                font-size: 14px;
+                white-space: nowrap;
+                margin-left: 10px;
+            }
+        }
+
+
+        .sub-title-1 {
+            font-size: 17px;
+            font-weight: 500;
+            color: var(--text-color);
+
+            span {
+                font-weight: 700;
+                color: var(--accent-color)
+            }
+        }
+
+        .sub-title-inner {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        .sub-title-inner-1 {
+            font-size: 17px;
+            font-weight: 500;
+            color: var(--text-color);
+
+            span {
+                font-weight: 700;
+                color: var(--accent-color)
+            }
+        }
+
+        .sub-title-2 {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--panel-sidebar-header-color);
+            margin-top: 10px;
+            opacity: 0.68;
+
+            span {
+                font-weight: 700;
+            }
+        }
+
+        .address {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--panel-sidebar-header-color);
+            margin-top: 20px;
+        }
+    }
+}
+
+.payment-header {
+    background-color: var(--panel-sidebar-background-color);
+    border: 1px solid #E5E7EB;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

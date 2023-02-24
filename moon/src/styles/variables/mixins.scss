@@ -1,0 +1,40 @@
+@import "../variables/variables";
+
+@mixin flex-center-base {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin flex-start-base {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+@mixin flex-space-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@mixin none-selectable-text {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+@mixin text-overflow-ellipsis {
+  text-overflow: clip;
+  overflow: clip;
+}
+
+@mixin hideScrollbar {
+  &::-webkit-scrollbar {
+    width: 0 !important
+  }
+
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

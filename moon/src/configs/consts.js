@@ -1,0 +1,110 @@
+// array value orders are important, don't change it.
+
+export const PROVIDER_PANEL_OPTIONS = [
+  { type: "Provider", value: "Dashboard" },
+  { type: "Provider", value: "Wallet" },
+  { type: "Provider", value: "Statistics" },
+  { type: "Provider", value: "Settings" },
+];
+
+export const PROVIDER_PANEL_SUB_OPTIONS = [
+  { type: "Provider", value: "Account" },
+  // { type: "Provider", value: "Referral Program" },
+  { type: "Provider", value: "Logout" },
+];
+
+export const PROVIDER_TRANSACTION_OPTIONS = [
+  { type: "Provider", value: "Payments" },
+  { type: "Provider", value: "Withdrawals" },
+];
+
+export const PROVIDER_SETTINGS_OPTIONS = [
+  // { type: "Provider", id: 1, value: "Hedge fund" },
+  { type: "Provider", id: 2, value: "Security" },
+  // { type: "Provider", id: 3, value: "Notifications" },
+  { type: "Provider", id: 4, value: "Shop settings" },
+];
+export const PROVIDER_ACCOUNTS_OPTIONS = [
+  { type: "Provider", id: 1, value: "Account settings" },
+  { type: "Provider", id: 2, value: "Shops" },
+];
+
+export const PROVIDER_PAYMENT_METHODS = [
+  { type: "Provider", id: 1, value: "Popular" },
+  { type: "Provider", id: 2, value: "Stable coins" },
+  { type: "Provider", id: 2, value: "All" },
+];
+
+export const SOCIAL_ICONS = [
+  { type: "Provider", component: "Facebook", class: "icon-social" },
+  { type: "Provider", component: "Twitter", class: "icon-social" },
+  { type: "Provider", component: "Youtube", class: "icon-social" },
+  { type: "Provider", component: "Telegram", class: "icon-social" },
+];
+
+export const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+export const PAYMENTS_STATUS_OPTIONS = [
+  { id: 0, value: "All statuses" },
+  { id: 1, value: "New" },
+  { id: 2, value: "Pending" },
+  { id: 3, value: "Confirming" },
+  { id: 4, value: "Expired" },
+  { id: 5, value: "Completed" },
+  { id: 6, value: "Rejected" },
+  { id: 7, value: "Refunding" },
+  { id: 8, value: "Refunded" },
+  { id: 9, value: "Canceled" },
+];
+
+export const COIN_STATUS = {
+  "All statuses": "",
+  New: 1,
+  Pending: 2,
+  Confirming: 3,
+  Expired: 4,
+  Completed: 5,
+  Rejected: 6,
+  Refunding: 7,
+  Refunded: 8,
+  Canceled: 9,
+};
+export const PAYMENTS_CURRENCY_OPTIONS = [
+  { value: "All currencies" },
+  { value: "BTC" },
+  { value: "ETH" },
+  { value: "USDT" },
+  { value: "USDC" },
+  { value: "BNB" },
+  { value: "BUSD" },
+  { value: "XRP" },
+];
+
+export const TransactionTableHead = [
+  { item: "fiat_amount", title: "Amount", flex: 1 },
+  { item: "sender", title: "Address", flex: 2 },
+  { item: "created_at", title: "Time", flex: 1 },
+];
+
+export const CoinColors = {
+  BTC: "#F7931A",
+  BCH: "#0AC18E",
+  BNB: "#FBC132",
+  BUSD: "#F0B90B",
+  DASH: "#008DE4",
+  DOGE: "#BA9F33",
+  ETH: "#C7C7C6",
+  LTC: "#345D9D",
+  XMR: "#FF6600",
+  XRP: "#23292F",
+  TRX: "#EB0029",
+  USDT: "#26A17B",
+  USDC: "#2675CA",
+  ZEC: "#E5AB24",
+};
+
+export const ErrorNumbers = {
+  429: { title: "You have exceeded the request limit", subTitle: "Please try again after a few minuets" },
+  404: { title: "Order not found!", subTitle: "Please check the url and try again" },
+  999: { title: "Payment has been expired!", subTitle: "Please create another one" },
+};

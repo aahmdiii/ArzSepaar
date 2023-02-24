@@ -1,0 +1,28 @@
+@import "../variables/variables";
+
+.panel-content-wrapper {
+  @include medium-down {
+    width: 100%;
+    height: 100vh;
+    margin-top: 40px;
+  }
+
+  background-color: var(--background-color);
+  color: var(--text-color);
+  width: 80%;
+  // height: 100vh;
+  // overflow-y: scroll;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.divider {
+  height: 1.8px;
+  width: calc(100% + 40px);
+  margin-left: -20px;
+  background-color: var(--border);
+  opacity: 0.5;
+
+}

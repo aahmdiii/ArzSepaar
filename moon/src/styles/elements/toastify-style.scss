@@ -1,0 +1,21 @@
+.Toastify__toast-container {
+    width: auto;
+}
+
+.Toastify__toast {
+    background-color: var(--panel-sidebar-header-color);
+    color: var(--disabled-header-color);
+    min-height: 56px;
+    height: 56px;
+    border-radius: 8px;
+    padding: 0 26px;
+}
+
+// .Toastify__toast-body {
+//     justify-content: space-around;
+// }
+
+.Toastify__toast-icon {
+    width: 20px;
+    height: 20px;
+}

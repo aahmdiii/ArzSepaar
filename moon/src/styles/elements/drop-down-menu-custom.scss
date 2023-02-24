@@ -1,0 +1,145 @@
+@import "src/styles/variables/mixins";
+
+.panel-content-table-payments-tab-filter-dropdown-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 296px;
+  height: 42px;
+  position: relative;
+  border: 1px solid var(--light-border-color);
+  border-radius: 12px;
+  margin-bottom: 20px;
+  margin-top: 15px;
+  background-color: var(--widgets-background-color);
+  color: var(--text-color);
+  font-weight: 500;
+  cursor: pointer;
+
+
+  .panel-content-table-payments-tab-filter-dropdown-header {
+    display: inline-flex;
+    align-items: center;
+    margin: auto 15px;
+  }
+
+  .panel-content-table-payments-tab-filter-dropdown {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .panel-content-dropdown-head {
+    padding: 0 16px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .panel-content-table-payments-tab-filter-dropdown-options-wrapper {
+    display: none;
+
+    &.show-dd {
+      background-color: var(--widgets-background-color);
+      display: flex;
+      position: absolute;
+      padding: 16px 0 0 0;
+      top: 42px;
+      left: 0px;
+      right: 0px;
+      width: cal(100% -16px);
+      flex-direction: column;
+      border: 1px solid var(--light-border-color);
+      border-radius: 0 0 12px 12px;
+      // align-items: center;
+      // justify-content: flex-start;
+      z-index: 100;
+    }
+  }
+
+  .panel-content-table-payments-tab-filter-dropdown-option {
+    // display: none;
+    height: 39px;
+    width: 100%;
+
+    &.active {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+
+  .panel-content-table-payments-tab-filter-dropdown-icon {
+    display: flex;
+    align-items: center;
+
+    & span {
+      margin-left: 0.5rem;
+      display: flex;
+      align-items: center;
+      align-content: center;
+    }
+
+    & img {
+      width: 15px;
+      height: 15px;
+      rotate: 180deg;
+      align-items: center;
+    }
+  }
+
+  ///
+
+  .panel-content-table-payments-tab-filter-drop-down-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    // width: 20%;
+    min-width: 100px;
+    border: 1px solid var(--light-border-color);
+    border-radius: 12px;
+    margin-left: 1rem;
+    background-color: var(--widgets-background-color);
+    color: var(--text-color);
+    font-weight: 500;
+  }
+
+  .panel-content-table-payments-tab-filter-drop-down-options-wrapper {
+    outline: none;
+    border: none;
+    border-radius: 12px;
+    padding: 0.8rem 3rem 0.8rem 1rem;
+    font-family: Montserrat, -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans",
+      "Helvetica Neue", sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    appearance: none;
+
+    &option {
+      outline: none;
+      border: none;
+      border-radius: 12px;
+      padding: 15px;
+      appearance: none;
+    }
+  }
+
+  .panel-content-table-payments-tab-filter-drop-down-arrow-container {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 3rem;
+    height: 100%;
+    border-radius: 0 12px 12px 0;
+    pointer-events: none;
+  }
+
+  .panel-content-table-payments-tab-filter-drop-down-arrow {
+    position: absolute;
+    width: 40%;
+    height: 40%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+}

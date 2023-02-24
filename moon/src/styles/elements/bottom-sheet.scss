@@ -1,0 +1,79 @@
+.bottom-sheet-shadow {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(30, 41, 59, 0.4);
+}
+
+.bottom-sheet-container {
+  //   height: 200px;
+  right: 0px;
+  left: 0;
+  position: fixed;
+  bottom: 0px;
+  background-color: white;
+  border: 1px solid #e7e5e4;
+  border-radius: 8px;
+  animation-duration: 300ms;
+  animation-name: slide-up;
+}
+
+.bottom-sheet-header {
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 90%;
+  padding: 15px 20px;
+  border-bottom: 2px solid var(--panel-sidebar-background-color);
+}
+
+.bottom-sheet-header-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.bottom-sheet-body {
+  padding: 20px;
+}
+.bottom-sheet-row {
+  margin-bottom: 16px;
+  &:last-child {
+    margin-bottom: 0px;
+  }
+}
+.bottom-sheet-row-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--disabled-header-color);
+}
+
+.bottom-sheet-row-text {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--panel-sidebar-header-color);
+  margin-top: 6px;
+}
+
+.completed {
+  color: var(--completed-task-color);
+}
+
+.canceled {
+  color: var(--incompleted-task-color);
+}
+
+.pending {
+  color: var(--disabled-header-color);
+}
+
+@keyframes slide-up {
+  0% {
+    transform: translateY(100%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
