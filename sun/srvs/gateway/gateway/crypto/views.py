@@ -1,4 +1,6 @@
+import csv
 import datetime
+import json
 from datetime import timedelta
 from uuid import uuid4
 
@@ -17,7 +19,7 @@ from django.db.models import (
 from django.db.models.functions import (
     Cast,
 )
-from django.http import QueryDict
+from django.http import QueryDict, HttpResponse
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django_filters.rest_framework import DjangoFilterBackend
@@ -667,6 +669,29 @@ class SelfOrderViewSet(ReadOnlyModelViewSet):
 
     def get_queryset(self) -> QuerySet:
         return self.queryset.filter(shop__owner=self.request.user.pk)
+
+    @action(
+        methods=["get"],
+        detail=False,
+        url_path="export"
+    )
+    def export(self, request: Request) -> HttpResponse:
+        # TODO: maybe renderer classes
+        # TODO: Check filterset
+        serializer = SelfOrderSerializer(self.get_queryset(), many=True)
+        data: list = serializer.data
+
+        response = HttpResponse(content_type='text/csv')
+        response['Content-Disposition'] = 'attachment; filename="export.csv"'
+
+        if not data:
+            return response
+
+        writer = csv.DictWriter(response, fieldnames=data[0].keys())
+        writer.writeheader()
+        writer.writerows(data)
+
+        return response
 
 
 class SelfExchangeViewSet(ReadOnlyModelViewSet):
