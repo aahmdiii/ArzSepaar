@@ -1,0 +1,589 @@
+import requests
+from rest_framework.fields import (
+    CharField,
+    FloatField,
+    IntegerField,
+    HiddenField,
+    DateTimeField,
+    BooleanField,
+    SerializerMethodField,
+    UUIDField,
+    URLField,
+    RegexField,
+    DecimalField,
+)
+from rest_framework.relations import PrimaryKeyRelatedField
+from rest_framework.serializers import (
+    ModelSerializer,
+    Serializer,
+    CurrentUserDefault
+)
+from rest_framework.validators import UniqueValidator
+
+from backend.srvs.gateway.gateway.crypto.models import (
+    Coin,
+    Network,
+    Order,
+    Shop,
+    Deposit,
+    Withdrawal,
+    Payment,
+    Fee,
+    Transfer,
+    Loan,
+    Repay,
+    Exchange,
+)
+from backend.srvs.gateway.gateway.crypto.settings import (
+    PRICE_DECIMALS,
+    PERCENTAGE_DECIMAL_PLACES,
+    PERCENTAGE_MAX_DIGITS,
+)
+
+
+class BaseSerializer(ModelSerializer):
+    created_at: DateTimeField = DateTimeField(read_only=True)
+    modified_at: DateTimeField = DateTimeField(read_only=True)
+
+    class Meta:
+        fields = [
+            "id",
+            "created_at",
+            "modified_at",
+        ]
+
+
+class BaseOrderSerializer(Serializer):
+    id: UUIDField = UUIDField(read_only=True)
+    reference: CharField = CharField(read_only=True)
+    status: CharField = CharField(source='get_status_display', read_only=True)
+    amount: SerializerMethodField = SerializerMethodField(read_only=True)
+    received_fiat: SerializerMethodField = SerializerMethodField(read_only=True)
+
+    @staticmethod
+    def get_amount(obj: Order):
+        standard_amount = obj.standard_amount()
+        return f"{standard_amount:.18f}"
+
+    @staticmethod
+    def get_received_fiat(obj: Order):
+        standard_received_fiat = obj.standard_received_fiat()
+        return f"{standard_received_fiat:.18f}"
+
+
+class EmptySerializer(Serializer):
+    pass
+
+
+# region Core
+class ShopSerializer(BaseSerializer):
+    name: CharField = CharField(
+        validators=[
+            UniqueValidator(
+                queryset=Shop.objects.all(),
+                lookup="iexact",
+            ),
+        ]
+    )
+
+    class Meta:
+        model = Shop
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "name",
+            "owner",
+            "active",
+            "default",
+            "webhook_url",
+            "underpaid_threshold",
+            "overpaid_threshold",
+        ]
+
+
+class NetworkSerializer(BaseSerializer):
+    class Meta:
+        model = Network
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "name",
+        ]
+
+
+class CoinSerializer(BaseSerializer):
+    class Meta:
+        model = Coin
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "name",
+            "code",
+            "price",
+            "fluctuate",
+            "decimals",
+            "disable",
+        ]
+
+
+class FeeSerializer(ModelSerializer):
+    class Meta:
+        model = Fee
+        fields = [
+            "coin",
+            "network",
+            "fee",
+        ]
+
+
+class ExchangeSerializer(ModelSerializer):
+    class Meta:
+        model = Exchange
+        fields = [
+            "coin",
+            "network",
+            "shop",
+            "percentage",
+        ]
+
+
+class OrderSerializer(BaseSerializer):
+    reference: CharField = CharField(read_only=True)
+
+    class Meta:
+        model = Order
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "shop",
+            "amount",
+            "method",
+            "status",
+            "reference",
+        ]
+
+
+class PaymentSerializer(BaseSerializer):
+    class Meta:
+        model = Payment
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "order",
+            "network",
+            "coin",
+            "expected_crypto",
+            "received_crypto",
+            "address",
+            "private_key",
+            "deposited_at",
+            "completed_at",
+            "expired_at",
+            "due_date",
+        ]
+
+
+class TransactionSerializer(BaseSerializer):
+    payment: UUIDField = UUIDField(source="payment.id", read_only=True)
+
+    class Meta:
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "payment",
+            "transaction_hash",
+            "sender",
+            "receiver",
+            "amount",
+            "coin",
+            "block_date",
+        ]
+
+
+class DepositSerializer(TransactionSerializer):
+    fiat_amount: IntegerField = IntegerField(read_only=True)
+
+    @staticmethod
+    def create_and_transfer_or_loan(validated_data):
+        deposit = Deposit(**validated_data)
+        deposit.save_and_transfer_or_loan()
+
+        return deposit
+
+    class Meta:
+        model = Deposit
+        fields = [
+            *TransactionSerializer.Meta.fields,
+            "fiat_amount",
+        ]
+
+
+class TransferSerializer(TransactionSerializer):
+    class Meta:
+        model = Transfer
+        fields = TransactionSerializer.Meta.fields
+
+
+class LoanSerializer(TransactionSerializer):
+    class Meta:
+        model = Loan
+        fields = TransactionSerializer.Meta.fields
+
+
+class RepaySerializer(TransactionSerializer):
+    class Meta:
+        model = Repay
+        fields = TransactionSerializer.Meta.fields
+
+
+class WithdrawalSerializer(BaseSerializer):
+    class Meta:
+        model = Withdrawal
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "shop",
+            "network",
+            "coin",
+            "fiat_amount",
+            "crypto_amount",
+            "address",
+            "delivered_at",
+            "failed_at",
+            "failed_reason",
+            "status",
+            "external_reference",
+            "transaction_hash",
+            "note",
+        ]
+
+
+class ValidateWithdrawalSerializer(BaseSerializer):
+    external_reference: CharField = CharField(required=True)
+    transaction_hash: CharField = CharField(required=True)
+    delivered_at: DateTimeField = DateTimeField(required=True)
+
+    class Meta:
+        model = Withdrawal
+        fields = [
+            "id",
+            "external_reference",
+            "transaction_hash",
+            "delivered_at",
+        ]
+
+
+# endregion
+# region Public
+
+
+class PublicNetworkSerializer(BaseSerializer):
+    class Meta:
+        model = Network
+        fields = [
+            "id",
+            "name",
+        ]
+
+
+class PublicShopSerializer(BaseSerializer):
+    class Meta:
+        model = Shop
+        fields = [
+            "id",
+            "name",
+            "active",
+            "default",
+        ]
+
+
+class PublicCoinSerializer(BaseSerializer):
+    networks = PublicNetworkSerializer(many=True)
+    price: SerializerMethodField = SerializerMethodField()
+
+    @staticmethod
+    def get_price(obj):
+        return obj.price
+
+    class Meta:
+        model = Coin
+        fields = [
+            "id",
+            "name",
+            "code",
+            "price",
+            "networks",
+        ]
+
+
+class PublicOrderSerializer(BaseOrderSerializer):
+    shop_name: CharField = CharField(
+        source="shop.name",
+        read_only=True,
+    )
+    shop_active: BooleanField = BooleanField(
+        source="shop.active",
+        read_only=True,
+    )
+
+
+class PublicOrderGeneratePaymentSerializer(Serializer):
+    network: PrimaryKeyRelatedField = PrimaryKeyRelatedField(
+        queryset=Network.objects.all(),
+        write_only=True,
+    )
+    coin: PrimaryKeyRelatedField = PrimaryKeyRelatedField(
+        queryset=Coin.objects.all(),
+        write_only=True,
+    )
+
+
+class PublicPaymentSerializer(BaseSerializer):
+    network_name: CharField = CharField(source="network.name")
+    coin_name: CharField = CharField(source="coin.name")
+    coin_code: CharField = CharField(source="coin.code")
+    expected_crypto: SerializerMethodField = SerializerMethodField()
+    fee_crypto: SerializerMethodField = SerializerMethodField()
+    order_crypto: SerializerMethodField = SerializerMethodField()
+
+    class Meta:
+        model = Payment
+        fields = [
+            "id",
+            "network_name",
+            "coin_name",
+            "coin_code",
+            "expected_crypto",
+            "address",
+            "due_date",
+            "fee_crypto",
+            "order_crypto",
+        ]
+
+    @staticmethod
+    def get_expected_crypto(obj: Payment):
+        expected_crypto = obj.standardize_crypto(obj.expected_crypto)
+        return f"{expected_crypto:.18f}"
+
+    @staticmethod
+    def get_fee_crypto(obj: Payment):
+        fee_crypto = obj.standardize_crypto(obj.fee_crypto)
+        return f"{fee_crypto:.18f}"
+
+    @staticmethod
+    def get_order_crypto(obj: Payment):
+        order_crypto = obj.standardize_crypto(obj.order_crypto)
+        return f"{order_crypto:.18f}"
+
+
+class PublicNetworkFeeSerializer(ModelSerializer):
+    fee: SerializerMethodField = SerializerMethodField()
+
+    def get_fee(self, obj):
+        try:
+            parent = self.context.get("parent")
+            url = f'{obj.api_endpoint}fee/?token={parent.code}'
+            resp = requests.get(url)
+            fee = 0
+            fee = resp.json()['fee']
+            return fee
+        except:
+            return -1
+
+    class Meta:
+        model = Network
+        fields = [
+            "id",
+            "name",
+            "fee"
+        ]
+
+
+class PublicFeeSerializer(BaseSerializer):
+    networks = SerializerMethodField()
+
+    @staticmethod
+    def get_networks(obj):
+        return PublicNetworkFeeSerializer(obj.networks, many=True, context={"parent": obj}).data
+
+    class Meta:
+        model = Coin
+        fields = [
+            "id",
+            "name",
+            "networks",
+        ]
+
+
+class PublicTransactionSerializer(Serializer):
+    address = CharField(source="receiver")
+    amount = SerializerMethodField()
+    time = DateTimeField(source="block_date")
+
+    @staticmethod
+    def get_amount(obj):
+        return f"{obj.amount / (10 ** PRICE_DECIMALS):.18f}"
+
+    # endregion
+
+
+# endregion
+# region Self
+
+class SelfShopSerializer(ShopSerializer):
+    owner = HiddenField(default=CurrentUserDefault())
+
+
+class SelfShopCreateWithPasswordSerializer(Serializer):
+    name: RegexField = RegexField("^[a-zA-Z1-9 ]{2,32}$", required=True)
+    password: CharField = CharField(max_length=128, required=True)
+
+
+class SelfShopUpdateWithPasswordSerializer(Serializer):
+    name: RegexField = RegexField("^[a-zA-Z1-9 ]{2,32}$", required=False)
+    active: BooleanField = BooleanField(required=False)
+    password: CharField = CharField(max_length=128, required=True)
+    webhook_url: URLField = URLField(max_length=500, required=False)
+    underpaid_threshold: DecimalField = DecimalField(
+        decimal_places=PERCENTAGE_DECIMAL_PLACES,
+        max_digits=PERCENTAGE_MAX_DIGITS,
+        min_value=0,
+        max_value=0.5
+    )
+    overpaid_threshold: DecimalField = DecimalField(
+        decimal_places=PERCENTAGE_DECIMAL_PLACES,
+        max_digits=PERCENTAGE_MAX_DIGITS,
+        min_value=0,
+        max_value=0.5
+    )
+
+
+class SelfShopBalanceSerializer(Serializer):
+    balance: IntegerField = IntegerField()
+
+
+class SelfShopMonthlyAverageSerializer(Serializer):
+    average: IntegerField = IntegerField()
+
+
+class SelfShopNetworkPercentageSerializer(Serializer):
+    network_name: CharField = CharField()
+    coin_code: CharField = CharField()
+    percent: FloatField = FloatField()
+    network_total: IntegerField = IntegerField()
+
+
+class SelfShopGenerateOrderSerializer(Serializer):
+    amount: FloatField = FloatField(
+        min_value=1,
+        max_value=1000,
+        write_only=True,
+    )
+
+
+class SelfOrderSerializer(BaseOrderSerializer):
+    network_name: CharField = SerializerMethodField()
+    coin_name: CharField = SerializerMethodField()
+    coin_code: CharField = SerializerMethodField()
+    expected_crypto: SerializerMethodField = SerializerMethodField()
+    received_crypto: SerializerMethodField = SerializerMethodField()
+    created_at: DateTimeField = DateTimeField(read_only=True)
+
+    @staticmethod
+    def get_network_name(obj: Order):
+        if not hasattr(obj, 'payment'):
+            return None
+        return obj.payment.network.name
+
+    @staticmethod
+    def get_coin_name(obj: Order):
+        if not hasattr(obj, 'payment'):
+            return None
+        return obj.payment.coin.name
+
+    @staticmethod
+    def get_coin_code(obj: Order):
+        if not hasattr(obj, 'payment'):
+            return None
+        return obj.payment.coin.code
+
+    @staticmethod
+    def get_expected_crypto(obj: Order):
+        if not hasattr(obj, 'payment'):
+            return None
+
+        expected_crypto = obj.payment.standardize_crypto(obj.payment.expected_crypto)
+        return f"{expected_crypto:.18f}"
+
+    @staticmethod
+    def get_received_crypto(obj: Order):
+        if not hasattr(obj, 'payment'):
+            return None
+
+        received_crypto = obj.payment.standardize_crypto(obj.payment.received_crypto)
+        return f"{received_crypto:.18f}"
+
+
+class SelfExchangeSerializer(ModelSerializer):
+    network_name: CharField = CharField(source="network.name", read_only=True)
+    coin_name: CharField = CharField(source="coin.name", read_only=True)
+    coin_code: CharField = CharField(source="coin.code", read_only=True)
+    shop_name: CharField = CharField(source="shop.name", read_only=True)
+    percentage: IntegerField = IntegerField(min_value=0, max_value=100)
+
+    class Meta:
+        model = Exchange
+        fields = [
+            "coin",
+            "network",
+            "shop",
+            "percentage",
+            "network_name",
+            "coin_name",
+            "coin_code",
+            "shop_name",
+        ]
+
+
+class SelfDepositSerializer(ModelSerializer):
+    fiat_amount: SerializerMethodField = SerializerMethodField()
+
+    @staticmethod
+    def get_fiat_amount(obj):
+        return f"{obj.fiat_amount / (10 ** PRICE_DECIMALS):.18f}"
+
+    class Meta:
+        model = Deposit
+        fields = [
+            "id",
+            "created_at",
+            "transaction_hash",
+            "sender",
+            "fiat_amount",
+        ]
+
+
+class SelfWithdrawalSerializer(ModelSerializer):
+    date: DateTimeField = DateTimeField(source="created_at", read_only=True)
+    reference: CharField = CharField(
+        source="external_reference",
+        read_only=True
+    )
+    crypto_amount: IntegerField = IntegerField(read_only=True)
+    status: IntegerField = IntegerField(read_only=True)
+    transaction_hash: CharField = CharField(read_only=True)
+    delivered_at: DateTimeField = DateTimeField(read_only=True)
+    address: RegexField = RegexField("^[a-zA-Z1-9]{20,100}$")
+
+    class Meta:
+        model = Withdrawal
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "reference",
+            "fiat_amount",
+            "status",
+            "date",
+            "network",
+            "coin",
+            "shop",
+            "address",
+            "crypto_amount",
+            "transaction_hash",
+            "delivered_at",
+            "note",
+        ]
+
+# endregion

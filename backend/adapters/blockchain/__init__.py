@@ -1,0 +1,80 @@
+from backend.types import Block, TimedTransaction, PrivateTransaction, BankTransaction
+from backend.libs.networks.http import HTTPError
+from backend.libs.networks.rest import Rest
+from backend.libs.rabbit import RabbitConnection, RabbitAdapter
+
+
+class BlockNotFound(Exception):
+    pass
+
+
+class AddressNotFound(Exception):
+    pass
+
+
+class BlockNotValidated(Exception):
+    pass
+
+
+class BlockchainAdapter:
+    def __init__(self, api_url: str):
+        if "http" not in api_url:
+            api_url = f"http://{api_url}"
+
+        self.rest = Rest(base_url=api_url)
+
+    def get_height(self) -> int:
+        result = self.rest.get(url="/height/")
+        return result["height"]
+
+    def get_block(self, height: int) -> Block:
+        try:
+            result = self.rest.get(url=f"/block/?height={height}")
+        except HTTPError as e:
+            if e.errno == 444:
+                raise BlockNotFound() from e
+            if e.errno == 445:
+                raise BlockNotValidated() from e
+            raise e
+        block = Block(dict_=result)
+
+        return block
+
+    def send_transaction(self, priv_key: str, transaction: dict) -> dict:
+        data = dict(transaction) | {"private_key": priv_key}
+        result = self.rest.post(url="/transaction/", data=data)
+
+        return result
+
+    def get_balance(self, address: str) -> int:
+        result = self.rest.get(url=f"/balance/?address={address}")
+        return result['balance']
+
+    def get_transaction(self, address: str) -> list[TimedTransaction]:
+        result = self.rest.get(url=f"/transaction/?address={address}")
+        return list(result)
+
+    def get_fee(self, token: str) -> int:
+        result = self.rest.get(url=f"/fee/?token={token}")
+        return result["fee"]
+
+
+class AsyncBlockchainAdapter:
+    def __init__(self, rabbit_url: str, queue: str):
+        rabbit_connection = RabbitConnection(url=rabbit_url)
+        self.rabbit = RabbitAdapter(
+            connection=rabbit_connection,
+            queue=queue,
+        )
+
+    def send_transaction(self, transaction: PrivateTransaction) -> None:
+        self.rabbit.publish({
+            'function': 'send_transaction',
+            'payload': transaction,
+        })
+
+    def send_bank_transaction(self, transaction: BankTransaction) -> None:
+        self.rabbit.publish({
+            'function': 'send_bank_transaction',
+            'payload': transaction,
+        })
