@@ -13,7 +13,7 @@ from django.core.management.base import BaseCommand
 from backend.srvs.gateway.gateway.crypto.management.commands._utils import get_sample_string
 from backend.srvs.gateway.gateway.crypto.models import (
     Shop,
-    Order,
+    Invoice,
     Payment,
     Coin,
     Deposit,
@@ -87,7 +87,7 @@ class Command(BaseCommand):
             price = self.PRICES[randint(0, len(self.PRICES) - 1)]
             price *= 10 ** PRICE_DECIMALS
             order["amount"] = price
-            order_obj = Order(**order)
+            order_obj = Invoice(**order)
             order_obj.save()
 
             # create payment

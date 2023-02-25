@@ -22,7 +22,7 @@ class NetworkManager(Manager):
         return self.get(name=name)
 
 
-class OrderManager(Manager):
+class InvoiceManager(Manager):
     def update_expired_statuses(self):
         now = timezone.now()
         ago = now - timedelta(minutes=60)

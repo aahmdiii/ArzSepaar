@@ -23,19 +23,19 @@ from backend.srvs.gateway.gateway.account.views import (
 from backend.srvs.gateway.gateway.crypto.views import (
     ShopViewSet,
     CoinViewSet,
-    OrderViewSet,
+    InvoiceViewSet,
     NetworkViewSet,
     DepositViewSet,
     WithdrawalViewSet,
     PublicCoinViewSet,
-    PublicOrderViewSet,
+    PublicInvoiceViewSet,
     SelfShopViewSet,
     SelfWithdrawalViewSet,
     PublicPaymentViewSet,
     PaymentViewSet,
     SelfDepositViewSet,
     PublicFeeViewSet,
-    SelfOrderViewSet,
+    SelfInvoiceViewSet,
     TransferViewSet,
     FeeViewSet,
     LoanViewSet,
@@ -58,7 +58,7 @@ else:
 
 _api_router.register(r"shops", ShopViewSet, basename="_shops")
 _api_router.register(r"coins", CoinViewSet, basename="_coins")
-_api_router.register(r"orders", OrderViewSet, basename="_orders")
+_api_router.register(r"invoices", InvoiceViewSet, basename="_invoices")
 _api_router.register(r"fees", FeeViewSet, basename="_fees")
 _api_router.register(r"payments", PaymentViewSet, basename="_payments")
 _api_router.register(r"networks", NetworkViewSet, basename="_networks")
@@ -72,13 +72,13 @@ _api_router.register(r"exchanges", ExchangeViewSet, basename="_exchanges")
 
 api_router.register(r"coins", PublicCoinViewSet)
 api_router.register(r"fees", PublicFeeViewSet)
-api_router.register(r"orders", PublicOrderViewSet)
+api_router.register(r"invoices", PublicInvoiceViewSet)
 api_router.register(r"payments", PublicPaymentViewSet)
 
 self_router.register(r"profile", SelfUserViewSet, basename="self_profile")
 self_router.register(r"sessions", SelfSessionViewSet, basename="self_sessions")
 self_router.register(r"shops", SelfShopViewSet, basename="self_shops")
-self_router.register(r"orders", SelfOrderViewSet, basename="self_orders")
+self_router.register(r"invoices", SelfInvoiceViewSet, basename="self_invoices")
 self_router.register(r"deposits", SelfDepositViewSet, basename="self_deposits")
 self_router.register(r"withdrawals", SelfWithdrawalViewSet, basename="self_withdrawals")
 self_router.register(r"exchanges", SelfExchangeViewSet, basename="self_exchanges")

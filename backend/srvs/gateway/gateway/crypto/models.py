@@ -59,7 +59,7 @@ from backend.srvs.gateway.gateway.crypto.exceptions import (
 from backend.srvs.gateway.gateway.crypto.managers import (
     CoinManager,
     NetworkManager,
-    OrderManager,
+    InvoiceManager,
     ShopManager,
     DepositManager,
     WithdrawalManager,
@@ -74,7 +74,7 @@ from backend.srvs.gateway.gateway.crypto.settings import (
     PRICE_DECIMALS,
     RABBIT_URL,
     HOOKER_QUEUE,
-    ORDER_EXPIRATION,
+    INVOICE_EXPIRATION,
     PERCENTAGE_MAX_DIGITS,
     PERCENTAGE_DECIMAL_PLACES,
 )
@@ -228,7 +228,7 @@ class Exchange(Model):
     percentage: SmallIntegerField[int] = SmallIntegerField(default=0)
 
 
-class Order(BaseAbstractModel):
+class Invoice(BaseAbstractModel):
     class Method(IntegerChoices):
         ONLINE: int = 1
         MANUAL: int = 2
@@ -252,7 +252,7 @@ class Order(BaseAbstractModel):
     shop: ForeignKey[Shop] = ForeignKey(
         to=Shop,
         on_delete=RESTRICT,
-        related_name="orders",
+        related_name="invoices",
         db_index=True,
     )
     amount: BigIntegerField[int] = BigIntegerField()
@@ -280,7 +280,7 @@ class Order(BaseAbstractModel):
         default=0,
     )
 
-    objects = OrderManager()
+    objects = InvoiceManager()
 
     @property
     def payment(self) -> 'Payment':
@@ -351,7 +351,7 @@ class Order(BaseAbstractModel):
 
         hooker.publish_hook({
             "url": self.shop.webhook_url,
-            "order": {
+            "invoice": {
                 "id": str(self.id),
                 "reference": self.reference,
                 "status": status,
@@ -361,7 +361,7 @@ class Order(BaseAbstractModel):
                 "received_crypto": received_crypto,
                 "network_name": network_name,
                 "coin_code": coin_code,
-                "order_created_at": str(self.created_at),
+                "invoice_created_at": str(self.created_at),
                 "payment_created_at": payment_created_at,
             },
         })
@@ -401,23 +401,23 @@ class Order(BaseAbstractModel):
             multiple = deposit_count > 1
 
             if delayed:
-                self.status = Order.Status.DELAYED
+                self.status = Invoice.Status.DELAYED
             elif multiple:
-                self.status = Order.Status.MULTIPLE
+                self.status = Invoice.Status.MULTIPLE
             elif underpaid:
-                self.status = Order.Status.UNDERPAID
+                self.status = Invoice.Status.UNDERPAID
             elif overpaid:
-                self.status = Order.Status.OVERPAID
+                self.status = Invoice.Status.OVERPAID
             else:
-                self.status = Order.Status.COMPLETED
+                self.status = Invoice.Status.COMPLETED
         else:
-            self.status = Order.Status.EXPIRED
+            self.status = Invoice.Status.EXPIRED
         self.save()
 
 
 class Payment(BaseAbstractModel):
-    order: OneToOneField[Order] = OneToOneField(
-        to=Order,
+    invoice: OneToOneField[Invoice] = OneToOneField(
+        to=Invoice,
         on_delete=RESTRICT,
         db_index=True,
     )
@@ -437,7 +437,7 @@ class Payment(BaseAbstractModel):
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
     )
-    order_crypto: DecimalField[int] = DecimalField(
+    invoice_crypto: DecimalField[int] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
     )
@@ -522,9 +522,9 @@ class Payment(BaseAbstractModel):
 
     def save(self, *args, **kwargs):
         if self._state.adding:
-            self.order.status = Order.Status.PENDING
+            self.invoice.status = Invoice.Status.PENDING
 
-            due_date = timezone.now() + timedelta(seconds=ORDER_EXPIRATION)
+            due_date = timezone.now() + timedelta(seconds=INVOICE_EXPIRATION)
             self.due_date = due_date
 
             coin_price = self.coin.price
@@ -537,11 +537,11 @@ class Payment(BaseAbstractModel):
                 fee_crypto = fee_crypto * 2
 
             self.fee_crypto = (fee_crypto * native_coin_price) / coin_price
-            self.fee_crypto += self.order_crypto * self.coin.fluctuate
+            self.fee_crypto += self.invoice_crypto * self.coin.fluctuate
 
             self.coin_price = coin_price
-            self.expected_crypto = self.fee_crypto + self.order_crypto
-            self.order.save()
+            self.expected_crypto = self.fee_crypto + self.invoice_crypto
+            self.invoice.save()
 
         super().save(*args, **kwargs)
 
@@ -645,7 +645,7 @@ class Deposit(TransactionAbstractModel):
             payment.completed_at = timezone.now()
 
         payment.save()
-        payment.order.update_status()
+        payment.invoice.update_status()
 
 
 class Transfer(TransactionAbstractModel):

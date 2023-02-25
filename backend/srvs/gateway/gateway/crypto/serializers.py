@@ -23,7 +23,7 @@ from rest_framework.validators import UniqueValidator
 from backend.srvs.gateway.gateway.crypto.models import (
     Coin,
     Network,
-    Order,
+    Invoice,
     Shop,
     Deposit,
     Withdrawal,
@@ -53,7 +53,7 @@ class BaseSerializer(ModelSerializer):
         ]
 
 
-class BaseOrderSerializer(Serializer):
+class BaseInvoiceSerializer(Serializer):
     id: UUIDField = UUIDField(read_only=True)
     reference: CharField = CharField(read_only=True)
     status: CharField = CharField(source='get_status_display', read_only=True)
@@ -61,12 +61,12 @@ class BaseOrderSerializer(Serializer):
     received_fiat: SerializerMethodField = SerializerMethodField(read_only=True)
 
     @staticmethod
-    def get_amount(obj: Order):
+    def get_amount(obj: Invoice):
         standard_amount = obj.standard_amount()
         return f"{standard_amount:.18f}"
 
     @staticmethod
-    def get_received_fiat(obj: Order):
+    def get_received_fiat(obj: Invoice):
         standard_received_fiat = obj.standard_received_fiat()
         return f"{standard_received_fiat:.18f}"
 
@@ -144,11 +144,11 @@ class ExchangeSerializer(ModelSerializer):
         ]
 
 
-class OrderSerializer(BaseSerializer):
+class InvoiceSerializer(BaseSerializer):
     reference: CharField = CharField(read_only=True)
 
     class Meta:
-        model = Order
+        model = Invoice
         fields = [
             *BaseSerializer.Meta.fields,
             "shop",
@@ -164,7 +164,7 @@ class PaymentSerializer(BaseSerializer):
         model = Payment
         fields = [
             *BaseSerializer.Meta.fields,
-            "order",
+            "invoice",
             "network",
             "coin",
             "expected_crypto",
@@ -309,7 +309,7 @@ class PublicCoinSerializer(BaseSerializer):
         ]
 
 
-class PublicOrderSerializer(BaseOrderSerializer):
+class PublicInvoiceSerializer(BaseInvoiceSerializer):
     shop_name: CharField = CharField(
         source="shop.name",
         read_only=True,
@@ -320,7 +320,7 @@ class PublicOrderSerializer(BaseOrderSerializer):
     )
 
 
-class PublicOrderGeneratePaymentSerializer(Serializer):
+class PublicInvoiceGeneratePaymentSerializer(Serializer):
     network: PrimaryKeyRelatedField = PrimaryKeyRelatedField(
         queryset=Network.objects.all(),
         write_only=True,
@@ -337,7 +337,7 @@ class PublicPaymentSerializer(BaseSerializer):
     coin_code: CharField = CharField(source="coin.code")
     expected_crypto: SerializerMethodField = SerializerMethodField()
     fee_crypto: SerializerMethodField = SerializerMethodField()
-    order_crypto: SerializerMethodField = SerializerMethodField()
+    invoice_crypto: SerializerMethodField = SerializerMethodField()
 
     class Meta:
         model = Payment
@@ -350,7 +350,7 @@ class PublicPaymentSerializer(BaseSerializer):
             "address",
             "due_date",
             "fee_crypto",
-            "order_crypto",
+            "invoice_crypto",
         ]
 
     @staticmethod
@@ -364,9 +364,9 @@ class PublicPaymentSerializer(BaseSerializer):
         return f"{fee_crypto:.18f}"
 
     @staticmethod
-    def get_order_crypto(obj: Payment):
-        order_crypto = obj.standardize_crypto(obj.order_crypto)
-        return f"{order_crypto:.18f}"
+    def get_invoice_crypto(obj: Payment):
+        invoice_crypto = obj.standardize_crypto(obj.invoice_crypto)
+        return f"{invoice_crypto:.18f}"
 
 
 class PublicNetworkFeeSerializer(ModelSerializer):
@@ -466,7 +466,7 @@ class SelfShopNetworkPercentageSerializer(Serializer):
     network_total: IntegerField = IntegerField()
 
 
-class SelfShopGenerateOrderSerializer(Serializer):
+class SelfShopGenerateInvoiceSerializer(Serializer):
     amount: FloatField = FloatField(
         min_value=1,
         max_value=1000,
@@ -474,7 +474,7 @@ class SelfShopGenerateOrderSerializer(Serializer):
     )
 
 
-class SelfOrderSerializer(BaseOrderSerializer):
+class SelfInvoiceSerializer(BaseInvoiceSerializer):
     network_name: CharField = SerializerMethodField()
     coin_name: CharField = SerializerMethodField()
     coin_code: CharField = SerializerMethodField()
@@ -483,25 +483,25 @@ class SelfOrderSerializer(BaseOrderSerializer):
     created_at: DateTimeField = DateTimeField(read_only=True)
 
     @staticmethod
-    def get_network_name(obj: Order):
+    def get_network_name(obj: Invoice):
         if not hasattr(obj, 'payment'):
             return None
         return obj.payment.network.name
 
     @staticmethod
-    def get_coin_name(obj: Order):
+    def get_coin_name(obj: Invoice):
         if not hasattr(obj, 'payment'):
             return None
         return obj.payment.coin.name
 
     @staticmethod
-    def get_coin_code(obj: Order):
+    def get_coin_code(obj: Invoice):
         if not hasattr(obj, 'payment'):
             return None
         return obj.payment.coin.code
 
     @staticmethod
-    def get_expected_crypto(obj: Order):
+    def get_expected_crypto(obj: Invoice):
         if not hasattr(obj, 'payment'):
             return None
 
@@ -509,7 +509,7 @@ class SelfOrderSerializer(BaseOrderSerializer):
         return f"{expected_crypto:.18f}"
 
     @staticmethod
-    def get_received_crypto(obj: Order):
+    def get_received_crypto(obj: Invoice):
         if not hasattr(obj, 'payment'):
             return None
 

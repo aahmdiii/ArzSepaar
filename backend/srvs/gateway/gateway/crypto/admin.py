@@ -3,7 +3,7 @@ from django.contrib import admin
 from backend.srvs.gateway.gateway.crypto.models import (
     Coin,
     Network,
-    Order,
+    Invoice,
     Shop,
     Deposit,
 )
@@ -19,7 +19,7 @@ class CoinAdmin(admin.ModelAdmin):
     pass
 
 
-@admin.register(Order)
+@admin.register(Invoice)
 class OrderAdmin(admin.ModelAdmin):
     pass
 

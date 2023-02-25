@@ -61,7 +61,7 @@ from backend.srvs.gateway.gateway.crypto.exceptions import (
 from backend.srvs.gateway.gateway.crypto.models import (
     Coin,
     Network,
-    Order,
+    Invoice,
     Shop,
     Deposit,
     Withdrawal,
@@ -75,17 +75,17 @@ from backend.srvs.gateway.gateway.crypto.models import (
 from backend.srvs.gateway.gateway.crypto.serializers import (
     CoinSerializer,
     NetworkSerializer,
-    OrderSerializer,
+    InvoiceSerializer,
     WithdrawalSerializer,
     ValidateWithdrawalSerializer,
     ShopSerializer,
     PaymentSerializer,
     DepositSerializer,
     PublicCoinSerializer,
-    PublicOrderSerializer,
+    PublicInvoiceSerializer,
     PublicPaymentSerializer,
-    PublicOrderGeneratePaymentSerializer,
-    SelfShopGenerateOrderSerializer,
+    PublicInvoiceGeneratePaymentSerializer,
+    SelfShopGenerateInvoiceSerializer,
     SelfShopNetworkPercentageSerializer,
     SelfShopMonthlyAverageSerializer,
     SelfShopSerializer,
@@ -94,8 +94,8 @@ from backend.srvs.gateway.gateway.crypto.serializers import (
     SelfShopBalanceSerializer,
     SelfWithdrawalSerializer,
     PublicFeeSerializer,
-    SelfOrderSerializer,
-    BaseOrderSerializer,
+    SelfInvoiceSerializer,
+    BaseInvoiceSerializer,
     SelfDepositSerializer,
     EmptySerializer,
     FeeSerializer,
@@ -132,36 +132,36 @@ def calculate_total_transactions_income(shop_id: str) -> int:
     # check shop validation
     get_object_or_404(Shop, id=shop_id)
 
-    # orders
-    orders: list[Order] = Order.objects.prefetch_related("payment").filter(
+    # invoices
+    invoices: list[Invoice] = Invoice.objects.prefetch_related("payment").filter(
         shop=shop_id,
     )
-    orders_total_worth = 0
-    for order in orders:
-        payment: Payment = order.payment
+    invoices_total_worth = 0
+    for invoice in invoices:
+        payment: Payment = invoice.payment
         if not payment:
             continue
         coin_price = payment.coin_price
         fee_crypto = payment.fee_crypto
         received_crypto = payment.received_crypto
         if received_crypto > 0:
-            orders_total_worth += (
+            invoices_total_worth += (
                 (
                     (received_crypto - fee_crypto) /
                     10 ** payment.coin.decimals
                 ) * coin_price
             )
 
-    orders_total_worth_int: int
-    if orders_total_worth is None:
-        orders_total_worth_int = 0
+    invoices_total_worth_int: int
+    if invoices_total_worth is None:
+        invoices_total_worth_int = 0
     else:
-        orders_total_worth /= (10 ** PRICE_DECIMALS)
-        orders_total_worth_int = orders_total_worth
+        invoices_total_worth /= (10 ** PRICE_DECIMALS)
+        invoices_total_worth_int = invoices_total_worth
 
     # withdrawals
     countable_withdrawals = Withdrawal.objects.filter(
-        ~Q(status=Order.Status.EXPIRED) and Q(shop=shop_id)
+        ~Q(status=Invoice.Status.EXPIRED) and Q(shop=shop_id)
     )
     withdrawals_total_worth = countable_withdrawals.aggregate(
         Sum("fiat_amount")
@@ -174,7 +174,7 @@ def calculate_total_transactions_income(shop_id: str) -> int:
         withdrawals_total_worth /= (10 ** PRICE_DECIMALS)
         withdrawals_total_worth_int = withdrawals_total_worth
 
-    balance = int(orders_total_worth_int) - int(withdrawals_total_worth_int)
+    balance = int(invoices_total_worth_int) - int(withdrawals_total_worth_int)
     return balance
 
 
@@ -220,9 +220,9 @@ class CoinViewSet(ModelViewSet):
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
-class OrderViewSet(ModelViewSet):
-    queryset = Order.objects.all()
-    serializer_class = OrderSerializer
+class InvoiceViewSet(ModelViewSet):
+    queryset = Invoice.objects.all()
+    serializer_class = InvoiceSerializer
 
     @action(
         methods=["post"],
@@ -234,7 +234,7 @@ class OrderViewSet(ModelViewSet):
         _ = request
         del request
 
-        Order.objects.update_expired_statuses()
+        Invoice.objects.update_expired_statuses()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
     @action(
@@ -249,8 +249,8 @@ class OrderViewSet(ModelViewSet):
 
         payments = Payment.objects.filter(due_date__lt=timezone.now())
         for payment in payments:
-            order = payment.order
-            order.update_status()
+            invoice = payment.invoice
+            invoice.update_status()
 
         return Response(status=HTTP_200_OK)
 
@@ -573,25 +573,25 @@ class PublicCoinViewSet(ReadOnlyModelViewSet):
     ordering_fields = ["created_at"]
 
 
-class PublicOrderViewSet(RetrieveModelMixin, GenericViewSet):
+class PublicInvoiceViewSet(RetrieveModelMixin, GenericViewSet):
     throttle_scope = 'public'
-    queryset = Order.objects.all()
-    serializer_class = PublicOrderSerializer
+    queryset = Invoice.objects.all()
+    serializer_class = PublicInvoiceSerializer
 
     @action(
         methods=["post"],
         detail=True,
-        serializer_class=PublicOrderGeneratePaymentSerializer,
+        serializer_class=PublicInvoiceGeneratePaymentSerializer,
         url_path="generate-payment",
     )
     def generate_payment(self, request: Request, pk=None) -> Response:
-        serializer = PublicOrderGeneratePaymentSerializer(data=request.data)
+        serializer = PublicInvoiceGeneratePaymentSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
 
-        order = get_object_or_404(Order, pk=pk)
-        if hasattr(order, 'payment'):
-            raise Duplicate("duplicate payment, please create another order")
+        invoice = get_object_or_404(Invoice, pk=pk)
+        if hasattr(invoice, 'payment'):
+            raise Duplicate("duplicate payment, please create another invoice")
 
         # TODO: we can move this logic to adapter
         network: Network = validated_data["network"]
@@ -619,14 +619,14 @@ class PublicOrderViewSet(RetrieveModelMixin, GenericViewSet):
                 detail=f"{network.name} network is not valid for selected coin",
             )
 
-        amount: int = order.amount
-        order_crypto = (amount * 10 ** coin.decimals) // coin.price
+        amount: int = invoice.amount
+        invoice_crypto = (amount * 10 ** coin.decimals) // coin.price
 
         payment = Payment(
-            order=order,
+            invoice=invoice,
             network=network,
             coin=coin,
-            order_crypto=order_crypto,
+            invoice_crypto=invoice_crypto,
             private_key=wallet["private_key"],
             address=wallet["address"],
         )
@@ -652,11 +652,11 @@ class PublicFeeViewSet(ReadOnlyModelViewSet):
 
 # region Selves
 
-class SelfOrderViewSet(ReadOnlyModelViewSet):
+class SelfInvoiceViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated]
     throttle_scope = 'self'
-    queryset = Order.objects.all()
-    serializer_class = SelfOrderSerializer
+    queryset = Invoice.objects.all()
+    serializer_class = SelfInvoiceSerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     filterset_fields = {
         "shop": ["exact"],
@@ -678,7 +678,7 @@ class SelfOrderViewSet(ReadOnlyModelViewSet):
     def export(self, request: Request) -> HttpResponse:
         # TODO: maybe renderer classes
         # TODO: Check filterset
-        serializer = SelfOrderSerializer(self.get_queryset(), many=True)
+        serializer = SelfInvoiceSerializer(self.get_queryset(), many=True)
         data: list = serializer.data
 
         response = HttpResponse(content_type='text/csv')
@@ -750,30 +750,30 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
     )
     def network_percentage(self, request: Request, pk=None) -> Response:
         shop = get_object_or_404(Shop, pk=pk)
-        orders = Order.objects.filter(
+        invoices = Invoice.objects.filter(
             shop=shop
         )
 
-        countable_orders = (
-            orders
+        countable_invoices = (
+            invoices
             .prefetch_related("payment")
-            .filter(status=Order.Status.COMPLETED)
+            .filter(status=Invoice.Status.COMPLETED)
         )
 
         if "created_at__gt" in request.query_params:
-            countable_orders = countable_orders.filter(
+            countable_invoices = countable_invoices.filter(
                 created_at__gt=request.query_params["created_at__gt"],
             )
         if "created_at__lt" in request.query_params:
-            countable_orders = countable_orders.filter(
+            countable_invoices = countable_invoices.filter(
                 created_at__lt=request.query_params["created_at__lt"],
             )
 
-        orders_total_worth = countable_orders.aggregate(Sum("amount"))[
+        invoices_total_worth = countable_invoices.aggregate(Sum("amount"))[
             "amount__sum"
         ]
 
-        orders_grouped_by = countable_orders \
+        invoices_grouped_by = countable_invoices \
             .values("payment__network") \
             .annotate(
                 network_total=Sum("amount") / (10 ** PRICE_DECIMALS),
@@ -781,21 +781,21 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
                 coin_code=F("payment__coin__code"),
             )
 
-        orders_grouped_by_extended = orders_grouped_by.annotate(
+        invoices_grouped_by_extended = invoices_grouped_by.annotate(
             network_total_float=Cast(
                 "network_total", output_field=FloatField()
             )
         )
 
-        orders_grouped_by_extended = orders_grouped_by_extended.order_by(
+        invoices_grouped_by_extended = invoices_grouped_by_extended.order_by(
             "-network_total",
         )
 
         results: list = []
-        if orders_total_worth:
-            orders_total_worth /= (10 ** PRICE_DECIMALS)
-            results = orders_grouped_by_extended.annotate(
-                percent=(F("network_total_float") / orders_total_worth) * 100
+        if invoices_total_worth:
+            invoices_total_worth /= (10 ** PRICE_DECIMALS)
+            results = invoices_grouped_by_extended.annotate(
+                percent=(F("network_total_float") / invoices_total_worth) * 100
             )
 
         serializer = SelfShopNetworkPercentageSerializer(results, many=True)
@@ -894,7 +894,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         _ = request
         del request
 
-        # orders
+        # invoices
         result = {"balance": calculate_total_transactions_income(shop_id=pk)}
         serializer = SelfShopBalanceSerializer(result, many=False)
 
@@ -909,25 +909,25 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         _ = request
         del request
 
-        # orders
+        # invoices
         start = timezone.now() - timedelta(days=30)
-        countable_orders = Order.objects.filter(
+        countable_invoices = Invoice.objects.filter(
             shop=pk,
-            status=Order.Status.COMPLETED,
+            status=Invoice.Status.COMPLETED,
             created_at__gt=start,
         )
-        orders_total_worth = countable_orders.aggregate(Sum("amount"))[
+        invoices_total_worth = countable_invoices.aggregate(Sum("amount"))[
             "amount__sum"
         ]
 
-        orders_total_worth_int: int
-        if orders_total_worth is None:
-            orders_total_worth_int = 0
+        invoices_total_worth_int: int
+        if invoices_total_worth is None:
+            invoices_total_worth_int = 0
         else:
-            orders_total_worth /= (10 ** PRICE_DECIMALS)
-            orders_total_worth_int = orders_total_worth
+            invoices_total_worth /= (10 ** PRICE_DECIMALS)
+            invoices_total_worth_int = invoices_total_worth
 
-        result = {"average": int(orders_total_worth_int / 30)}
+        result = {"average": int(invoices_total_worth_int / 30)}
 
         serializer = SelfShopMonthlyAverageSerializer(result, many=False)
 
@@ -959,11 +959,11 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
     @action(
         methods=["post"],
         detail=True,
-        serializer_class=SelfShopGenerateOrderSerializer,
-        url_path="generate-order",
+        serializer_class=SelfShopGenerateInvoiceSerializer,
+        url_path="generate-invoice",
     )
-    def generate_order(self, request: Request, pk=None) -> Response:
-        serializer = SelfShopGenerateOrderSerializer(data=request.data)
+    def generate_invoice(self, request: Request, pk=None) -> Response:
+        serializer = SelfShopGenerateInvoiceSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
 
@@ -973,13 +973,13 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
 
         amount = int(validated_data["amount"] * 10 ** PRICE_DECIMALS)
 
-        order = Order.objects.create(
+        invoice = Invoice.objects.create(
             shop=shop,
             amount=amount,
-            method=Order.Method.ONLINE,
+            method=Invoice.Method.ONLINE,
         )
 
-        serializer = BaseOrderSerializer(order)
+        serializer = BaseInvoiceSerializer(invoice)
         return Response(serializer.data)
 
 
@@ -996,7 +996,7 @@ class SelfDepositViewSet(ReadOnlyModelViewSet):
 
     def get_queryset(self) -> QuerySet:
         return self.queryset.filter(
-            payment__order__shop__owner=self.request.user.pk,
+            payment__invoice__shop__owner=self.request.user.pk,
         )
 
 
