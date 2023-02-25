@@ -1,7 +1,7 @@
 python_sources(
     dependencies=[
         "3rdparty:reqs#bitcoinlib",
-        "sun/libs/networks/rest",
-        "sun/libs/networks/jsonrpc",
+        "backend/libs/networks/rest",
+        "backend/libs/networks/jsonrpc",
     ],
 )

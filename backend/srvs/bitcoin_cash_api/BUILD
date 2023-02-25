@@ -3,8 +3,8 @@ python_sources(
     dependencies=[
         "3rdparty:reqs#environs",
         "3rdparty:reqs#uvicorn",
-        "sun/libs/blockchains/bitcoin_cash",
-        "sun/libs/rest",
+        "backend/libs/blockchains/bitcoin_cash",
+        "backend/libs/rest",
     ],
 )
 

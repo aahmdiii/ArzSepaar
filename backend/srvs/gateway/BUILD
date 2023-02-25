@@ -11,8 +11,8 @@ python_sources(
         "3rdparty:reqs#psycopg2-binary",
         "3rdparty:reqs#cachetools",
         "3rdparty:reqs#django-recaptcha",
-        "sun/srvs/gateway/gateway",
-        "sun/adapters/binance_api",
+        "backend/srvs/gateway/gateway",
+        "backend/adapters/binance_api",
     ],
 )
 

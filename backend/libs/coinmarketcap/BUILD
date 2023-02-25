@@ -1,5 +1,5 @@
 python_sources(
     dependencies=[
-        "sun/libs/networks/rest",
+        "backend/libs/networks/rest",
     ],
 )

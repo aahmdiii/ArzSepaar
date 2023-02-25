@@ -4,7 +4,7 @@ python_sources(
         "3rdparty:reqs#environs",
         "3rdparty:reqs#uvicorn",
         "3rdparty:reqs#binance-connector",
-        "sun/libs/rest",
+        "backend/libs/rest",
     ],
 )
 

@@ -2,8 +2,8 @@ python_sources(
     name="lib",
     dependencies=[
         "3rdparty:reqs#environs",
-        "sun/adapters/gateway",
-        "sun/libs/log",
+        "backend/adapters/gateway",
+        "backend/libs/log",
     ],
 )
 

@@ -2,10 +2,10 @@ python_sources(
     name="lib",
     dependencies=[
         "3rdparty:reqs#environs",
-        "sun/types",
-        "sun/adapters/gateway",
-        "sun/libs/rabbit",
-        "sun/libs/log",
+        "backend/types",
+        "backend/adapters/gateway",
+        "backend/libs/rabbit",
+        "backend/libs/log",
     ],
 )
 

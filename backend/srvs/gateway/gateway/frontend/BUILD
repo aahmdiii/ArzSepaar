@@ -1,6 +1,6 @@
 python_sources(
     dependencies=[
-        "sun/srvs/gateway/gateway/frontend/static",
-        "sun/srvs/gateway/gateway/frontend/templates",
+        "backend/srvs/gateway/gateway/frontend/static",
+        "backend/srvs/gateway/gateway/frontend/templates",
     ],
 )

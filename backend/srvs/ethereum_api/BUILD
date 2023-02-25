@@ -4,9 +4,9 @@ python_sources(
         "3rdparty:reqs#environs",
         "3rdparty:reqs#setuptools",
         "3rdparty:reqs#uvicorn",
-        "sun/libs/rest",
-        "sun/libs/blockchains/ethereum",
-        "sun/types",
+        "backend/libs/rest",
+        "backend/libs/blockchains/ethereum",
+        "backend/types",
     ],
 )
 

@@ -1,6 +1,6 @@
 python_sources(
     dependencies=[
-        "sun/types",
-        "sun/libs/rabbit",
+        "backend/types",
+        "backend/libs/rabbit",
     ],
 )

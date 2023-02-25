@@ -1,5 +1,5 @@
 FROM python:3.10-slim-bullseye
 
-COPY sun.srvs.gateway_requestor/run.pex /bin
+COPY backend.srvs.gateway_requestor/run.pex /bin
 
 ENTRYPOINT ["/bin/run.pex"]

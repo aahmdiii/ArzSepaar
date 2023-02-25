@@ -1,6 +1,6 @@
 python_sources(
     dependencies=[
-        "sun/srvs/gateway/gateway/account/migrations",
-        "sun/srvs/gateway/gateway/account/fixtures",
+        "backend/srvs/gateway/gateway/account/migrations",
+        "backend/srvs/gateway/gateway/account/fixtures",
     ],
 )

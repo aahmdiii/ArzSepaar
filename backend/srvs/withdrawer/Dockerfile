@@ -1,6 +1,6 @@
 FROM python:3.10-slim-bullseye
 
-COPY sun.srvs.extractor/run.pex /bin
+COPY backend.srvs.extractor/run.pex /bin
 
 EXPOSE 80
 

@@ -1,9 +1,9 @@
 python_sources(
     dependencies=[
-        "sun/srvs/gateway/gateway/crypto/migrations",
-        "sun/srvs/gateway/gateway/crypto/fixtures",
-        "sun/srvs/gateway/gateway/crypto/management/commands",
-        "sun/libs/rabbit",
-        "sun/adapters/binance_api",
+        "backend/srvs/gateway/gateway/crypto/migrations",
+        "backend/srvs/gateway/gateway/crypto/fixtures",
+        "backend/srvs/gateway/gateway/crypto/management/commands",
+        "backend/libs/rabbit",
+        "backend/adapters/binance_api",
     ],
 )

@@ -2,9 +2,9 @@ python_sources(
     name="lib",
     dependencies=[
         "3rdparty:reqs#environs",
-        "sun/libs/log",
-        "sun/libs/networks/http",
-        "sun/libs/rabbit",
+        "backend/libs/log",
+        "backend/libs/networks/http",
+        "backend/libs/rabbit",
     ],
 )
 

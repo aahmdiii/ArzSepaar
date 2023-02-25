@@ -1,7 +1,7 @@
 python_sources(
     dependencies=[
-        "sun/srvs/gateway/gateway/account",
-        "sun/srvs/gateway/gateway/crypto",
-        "sun/srvs/gateway/gateway/frontend",
+        "backend/srvs/gateway/gateway/account",
+        "backend/srvs/gateway/gateway/crypto",
+        "backend/srvs/gateway/gateway/frontend",
     ],
 )
