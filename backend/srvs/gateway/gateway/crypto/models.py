@@ -1,9 +1,8 @@
 from __future__ import annotations
 
 import decimal
-import string
+import secrets
 from datetime import timedelta, datetime
-from random import sample
 from time import sleep
 from typing import List
 from uuid import uuid4
@@ -442,7 +441,10 @@ class Payment(BaseAbstractModel):
         decimal_places=CRYPTO_DECIMAL_PLACES,
     )
     coin_price: BigIntegerField[int] = BigIntegerField()
-    reference: TextField[str] = TextField(max_length=8, null=True)
+    reference: TextField[str] = TextField(
+        null=True,
+        default=secrets.token_hex(5),
+    )
 
     objects = PaymentManager()
 
@@ -507,17 +509,6 @@ class Payment(BaseAbstractModel):
 
     def save(self, *args, **kwargs):
         if self._state.adding:
-            chars = string.ascii_uppercase
-            chars += string.digits
-            reference: str = ''.join(
-                sample(
-                    chars,
-                    # without this line it won't create with replacement
-                    counts=[len(chars) for _ in range(len(chars))],
-                    k=8,
-                )
-            )
-            self.reference = reference
             self.invoice.status = Invoice.Status.PENDING
 
             due_date = timezone.now() + timedelta(seconds=INVOICE_EXPIRATION)
