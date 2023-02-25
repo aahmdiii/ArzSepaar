@@ -661,7 +661,6 @@ class SelfInvoiceViewSet(ReadOnlyModelViewSet):
     filterset_fields = {
         "shop": ["exact"],
         "payment__coin__code": ["exact"],
-        "reference": ["exact"],
         "status": ["exact"],
         "created_at": ["gt", "lt"],
     }

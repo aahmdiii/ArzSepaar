@@ -248,7 +248,6 @@ class Invoice(BaseAbstractModel):
         OVERPAID: int = 12
         MULTIPLE: int = 13
 
-    reference: TextField[str] = TextField(max_length=8, null=True)
     shop: ForeignKey[Shop] = ForeignKey(
         to=Shop,
         on_delete=RESTRICT,
@@ -302,22 +301,8 @@ class Invoice(BaseAbstractModel):
     def __str__(self) -> str:
         return f"${self.amount} {self.shop.name}"
 
-    def natural_key(self) -> tuple:
-        return self.reference,
-
     def save(self, *args, **kwargs):
         if self._state.adding:
-            chars = string.ascii_uppercase
-            chars += string.digits
-            reference: str = ''.join(
-                sample(
-                    chars,
-                    # without this line it won't create with replacement
-                    counts=[len(chars) for _ in range(len(chars))],
-                    k=8,
-                )
-            )
-            self.reference = reference
             self.commission = self.shop.commission
             self.underpaid_threshold = self.shop.underpaid_threshold
             self.overpaid_threshold = self.shop.overpaid_threshold
@@ -353,7 +338,6 @@ class Invoice(BaseAbstractModel):
             "url": self.shop.webhook_url,
             "invoice": {
                 "id": str(self.id),
-                "reference": self.reference,
                 "status": status,
                 "expected_fiat": f"{self.standard_amount():.18f}",
                 "received_fiat": f"{self.standard_received_fiat():.18f}",
@@ -458,6 +442,7 @@ class Payment(BaseAbstractModel):
         decimal_places=CRYPTO_DECIMAL_PLACES,
     )
     coin_price: BigIntegerField[int] = BigIntegerField()
+    reference: TextField[str] = TextField(max_length=8, null=True)
 
     objects = PaymentManager()
 
@@ -522,6 +507,17 @@ class Payment(BaseAbstractModel):
 
     def save(self, *args, **kwargs):
         if self._state.adding:
+            chars = string.ascii_uppercase
+            chars += string.digits
+            reference: str = ''.join(
+                sample(
+                    chars,
+                    # without this line it won't create with replacement
+                    counts=[len(chars) for _ in range(len(chars))],
+                    k=8,
+                )
+            )
+            self.reference = reference
             self.invoice.status = Invoice.Status.PENDING
 
             due_date = timezone.now() + timedelta(seconds=INVOICE_EXPIRATION)

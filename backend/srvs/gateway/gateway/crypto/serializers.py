@@ -55,7 +55,6 @@ class BaseSerializer(ModelSerializer):
 
 class BaseInvoiceSerializer(Serializer):
     id: UUIDField = UUIDField(read_only=True)
-    reference: CharField = CharField(read_only=True)
     status: CharField = CharField(source='get_status_display', read_only=True)
     amount: SerializerMethodField = SerializerMethodField(read_only=True)
     received_fiat: SerializerMethodField = SerializerMethodField(read_only=True)
@@ -145,7 +144,6 @@ class ExchangeSerializer(ModelSerializer):
 
 
 class InvoiceSerializer(BaseSerializer):
-    reference: CharField = CharField(read_only=True)
 
     class Meta:
         model = Invoice
@@ -155,7 +153,6 @@ class InvoiceSerializer(BaseSerializer):
             "amount",
             "method",
             "status",
-            "reference",
         ]
 
 
@@ -175,6 +172,7 @@ class PaymentSerializer(BaseSerializer):
             "completed_at",
             "expired_at",
             "due_date",
+            "reference",
         ]
 
 
@@ -351,6 +349,7 @@ class PublicPaymentSerializer(BaseSerializer):
             "due_date",
             "fee_crypto",
             "invoice_crypto",
+            "reference",
         ]
 
     @staticmethod
