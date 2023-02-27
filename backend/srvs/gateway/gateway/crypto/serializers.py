@@ -196,13 +196,6 @@ class TransactionSerializer(BaseSerializer):
 class DepositSerializer(TransactionSerializer):
     fiat_amount: IntegerField = IntegerField(read_only=True)
 
-    @staticmethod
-    def create_and_transfer_or_loan(validated_data):
-        deposit = Deposit(**validated_data)
-        deposit.save_and_transfer_or_loan()
-
-        return deposit
-
     class Meta:
         model = Deposit
         fields = [
