@@ -129,6 +129,8 @@ class Shop(BaseAbstractModel):
         decimal_places=PERCENTAGE_DECIMAL_PLACES,
         default=0,
     )
+    fixed_rate: BooleanField = BooleanField(default=True)
+    fee_paid_by_user: BooleanField = BooleanField(default=True)
 
     objects = ShopManager()
 
@@ -276,6 +278,10 @@ class Invoice(BaseAbstractModel):
         max_digits=PERCENTAGE_MAX_DIGITS,
         decimal_places=PERCENTAGE_DECIMAL_PLACES,
         default=0,
+    )
+    description: TextField[str] = TextField(
+        max_length=100,
+        null=True,
     )
 
     objects = InvoiceManager()
@@ -445,6 +451,8 @@ class Payment(BaseAbstractModel):
         null=True,
         default=secrets.token_hex(5),
     )
+    fixed_rate: BooleanField = BooleanField()
+    fee_paid_by_user: BooleanField = BooleanField()
 
     objects = PaymentManager()
 
@@ -509,6 +517,12 @@ class Payment(BaseAbstractModel):
 
     def save(self, *args, **kwargs):
         if self._state.adding:
+            if self.fixed_rate is None:
+                self.fixed_rate = self.invoice.shop.fixed_rate
+
+            if self.fee_paid_by_user is None:
+                self.fee_paid_by_user = self.invoice.shop.fee_paid_by_user
+
             self.invoice.status = Invoice.Status.PENDING
 
             due_date = timezone.now() + timedelta(seconds=INVOICE_EXPIRATION)
@@ -527,7 +541,11 @@ class Payment(BaseAbstractModel):
             self.fee_crypto += self.invoice_crypto * self.coin.fluctuate
 
             self.coin_price = coin_price
-            self.expected_crypto = self.fee_crypto + self.invoice_crypto
+            if self.fee_paid_by_user:
+                self.expected_crypto = self.fee_crypto + self.invoice_crypto
+            else:
+                self.expected_crypto = self.invoice_crypto
+
             self.invoice.save()
 
         super().save(*args, **kwargs)

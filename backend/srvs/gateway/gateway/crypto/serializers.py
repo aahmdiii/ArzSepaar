@@ -58,6 +58,7 @@ class BaseInvoiceSerializer(Serializer):
     status: CharField = CharField(source='get_status_display', read_only=True)
     amount: SerializerMethodField = SerializerMethodField(read_only=True)
     received_fiat: SerializerMethodField = SerializerMethodField(read_only=True)
+    description: CharField = CharField(read_only=True)
 
     @staticmethod
     def get_amount(obj: Invoice):
@@ -144,7 +145,6 @@ class ExchangeSerializer(ModelSerializer):
 
 
 class InvoiceSerializer(BaseSerializer):
-
     class Meta:
         model = Invoice
         fields = [
@@ -153,6 +153,7 @@ class InvoiceSerializer(BaseSerializer):
             "amount",
             "method",
             "status",
+            "description",
         ]
 
 
@@ -440,14 +441,18 @@ class SelfShopUpdateWithPasswordSerializer(Serializer):
         decimal_places=PERCENTAGE_DECIMAL_PLACES,
         max_digits=PERCENTAGE_MAX_DIGITS,
         min_value=0,
-        max_value=0.5
+        max_value=0.1,
+        required=False,
     )
     overpaid_threshold: DecimalField = DecimalField(
         decimal_places=PERCENTAGE_DECIMAL_PLACES,
         max_digits=PERCENTAGE_MAX_DIGITS,
         min_value=0,
-        max_value=0.5
+        max_value=0.1,
+        required=False,
     )
+    fixed_rate: BooleanField = BooleanField(required=False)
+    fee_paid_by_user: BooleanField = BooleanField(required=False)
 
 
 class SelfShopBalanceSerializer(Serializer):
@@ -470,6 +475,10 @@ class SelfShopGenerateInvoiceSerializer(Serializer):
         min_value=1,
         max_value=1000,
         write_only=True,
+    )
+    description: CharField = CharField(
+        write_only=True,
+        max_length=100,
     )
 
 
