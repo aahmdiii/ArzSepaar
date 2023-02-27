@@ -1,4 +1,3 @@
-import requests
 from rest_framework.fields import (
     CharField,
     FloatField,
@@ -362,42 +361,21 @@ class PublicPaymentSerializer(BaseSerializer):
         return f"{invoice_crypto:.18f}"
 
 
-class PublicNetworkFeeSerializer(ModelSerializer):
-    fee: SerializerMethodField = SerializerMethodField()
-
-    def get_fee(self, obj):
-        try:
-            parent = self.context.get("parent")
-            url = f'{obj.api_endpoint}fee/?token={parent.code}'
-            resp = requests.get(url)
-            fee = 0
-            fee = resp.json()['fee']
-            return fee
-        except:
-            return -1
-
-    class Meta:
-        model = Network
-        fields = [
-            "id",
-            "name",
-            "fee"
-        ]
-
-
 class PublicFeeSerializer(BaseSerializer):
-    networks = SerializerMethodField()
-
-    @staticmethod
-    def get_networks(obj):
-        return PublicNetworkFeeSerializer(obj.networks, many=True, context={"parent": obj}).data
+    network_name: CharField = CharField(source="network.name", read_only=True)
+    coin_name: CharField = CharField(source="coin.name", read_only=True)
+    coin_code: CharField = CharField(source="coin.code", read_only=True)
 
     class Meta:
-        model = Coin
+        model = Fee
         fields = [
-            "id",
-            "name",
-            "networks",
+            "coin",
+            "coin_name",
+            "coin_code",
+            "network",
+            "network_name",
+            "fee",
+
         ]
 
 

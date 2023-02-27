@@ -643,7 +643,7 @@ class PublicPaymentViewSet(ReadOnlyModelViewSet):
 
 
 class PublicFeeViewSet(ReadOnlyModelViewSet):
-    queryset = Coin.objects.all().prefetch_related('networks')
+    queryset = Fee.objects.all()
     serializer_class = PublicFeeSerializer
 
 
