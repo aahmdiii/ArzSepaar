@@ -460,6 +460,53 @@ class SelfInvoiceSerializer(BaseInvoiceSerializer):
     expected_crypto: SerializerMethodField = SerializerMethodField()
     received_crypto: SerializerMethodField = SerializerMethodField()
     created_at: DateTimeField = DateTimeField(read_only=True)
+    modified_at: DateTimeField = DateTimeField(read_only=True)
+    description: CharField = CharField(read_only=True)
+    fixed_rate: SerializerMethodField = SerializerMethodField()
+    fee_paid_by_user: SerializerMethodField = SerializerMethodField()
+    full_name: SerializerMethodField = SerializerMethodField()
+    payment_address: SerializerMethodField = SerializerMethodField()
+    deposit_hash: SerializerMethodField = SerializerMethodField()
+    deposit_block_date: SerializerMethodField = SerializerMethodField()
+
+    @staticmethod
+    def get_deposit_block_date(obj: Invoice):
+        if not hasattr(obj, 'payment') or not obj.payment.deposits.exists():
+            return None
+        return obj.payment.deposits.first().block_date
+
+    @staticmethod
+    def get_deposit_hash(obj: Invoice):
+        if not hasattr(obj, 'payment') or not obj.payment.deposits.exists():
+            return None
+        return obj.payment.deposits.first().transaction_hash
+
+    @staticmethod
+    def get_payment_address(obj: Invoice):
+        if not hasattr(obj, 'payment'):
+            return None
+        return obj.payment.address
+
+    @staticmethod
+    def get_fixed_rate(obj: Invoice):
+        if not hasattr(obj, 'payment'):
+            return None
+        return obj.payment.fixed_rate
+
+    @staticmethod
+    def get_full_name(obj: Invoice):
+        if not hasattr(obj, 'payment'):
+            return None
+        name = obj.payment.coin.code
+        if obj.payment.network.token_standard:
+            name += obj.payment.network.token_standard
+        return str(name).upper()
+
+    @staticmethod
+    def get_fee_paid_by_user(obj: Invoice):
+        if not hasattr(obj, 'payment'):
+            return None
+        return obj.payment.fee_paid_by_user
 
     @staticmethod
     def get_network_name(obj: Invoice):

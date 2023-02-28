@@ -138,9 +138,9 @@ def calculate_total_transactions_income(shop_id: str) -> int:
     )
     invoices_total_worth = 0
     for invoice in invoices:
-        payment: Payment = invoice.payment
-        if not payment:
+        if not hasattr(invoice, 'payment'):
             continue
+        payment: Payment = invoice.payment
         coin_price = payment.coin_price
         fee_crypto = payment.fee_crypto
         received_crypto = payment.received_crypto

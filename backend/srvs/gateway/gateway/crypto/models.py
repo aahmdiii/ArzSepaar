@@ -162,6 +162,11 @@ class Network(BaseAbstractModel):
         decimal_places=CRYPTO_DECIMAL_PLACES,
         null=True,
     )
+    token_standard: TextField[str] = TextField(
+        unique=True,
+        max_length=10,
+        null=True,
+    )
 
     objects = NetworkManager()
 
