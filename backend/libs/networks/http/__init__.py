@@ -2,8 +2,6 @@ from urllib.parse import urljoin
 
 from requests import HTTPError as RequestsHTTPError, request, Response
 
-from backend import __version__
-
 TIMEOUT = 21
 
 
@@ -46,7 +44,7 @@ def post(*, url: str, data: str = None, headers: dict) -> Response:
 class BaseHttpClient:
     base_url: str = None
     headers: dict = {
-        'User-Agent': f'Sun {__version__}',
+        'User-Agent': f'Sun 0.1.1',
     }
 
     def __init__(self, *, base_url: str = None, headers: dict = None):
