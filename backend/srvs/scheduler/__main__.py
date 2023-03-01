@@ -9,14 +9,23 @@ gateway = GatewayAdapter(api_url=GATEWAY_URL)
 
 def main():
     while True:
-        gateway.update_expired_orders_and_payments()
-        log.info("orders and payments has been updated")
+        try:
+            gateway.update_expired_invoices_and_payments()
+            log.info("orders and payments has been updated")
+        except Exception as e:
+            log.error(e)
 
-        gateway.update_fees()
-        log.info("update fees")
+        try:
+            gateway.update_fees()
+            log.info("update fees")
+        except Exception as e:
+            log.error(e)
 
-        gateway.update_prices()
-        log.info("update prices")
+        try:
+            gateway.update_prices()
+            log.info("update prices")
+        except Exception as e:
+            log.error(e)
         sleep(60)
 
 

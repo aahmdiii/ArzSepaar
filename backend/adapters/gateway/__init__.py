@@ -6,7 +6,7 @@ from backend.libs.networks.rest import Rest
 from backend.libs.rabbit import RabbitConnection, RabbitAdapter
 
 
-class OrderNotFound(Exception):
+class InvoiceNotFound(Exception):
     pass
 
 
@@ -50,11 +50,11 @@ class GatewayAdapter:
 
         return resp["results"]
 
-    def get_order(self, filter_: PaymentFilter) -> dict:
-        orders = self.get_payments(filter_=filter_)
-        if not orders:
-            raise OrderNotFound(f"not order found with {str(filter_)}")
-        return orders.pop()
+    def get_invoice(self, filter_: PaymentFilter) -> dict:
+        invoices = self.get_payments(filter_=filter_)
+        if not invoices:
+            raise InvoiceNotFound(f"not invoice found with {str(filter_)}")
+        return invoices.pop()
 
     def get_active_wallets(
         self,
@@ -148,11 +148,11 @@ class GatewayAdapter:
         result = self.rest.post(url=url, data=data)
         return result
 
-    def update_expired_orders_and_payments(self) -> None:
+    def update_expired_invoices_and_payments(self) -> None:
         url = f'_api/payments/update-expired-date/'
         self.rest.post(url=url)
 
-        url = f'_api/orders/update-expired-statuses/'
+        url = f'_api/invoices/update-expired-statuses/'
         self.rest.post(url=url)
 
     def update_fees(self) -> None:
