@@ -8,7 +8,7 @@ from backend.srvs.binance_api.api.endpoints import (
     post_withdraw,
     get_withdraw,
     get_deposit_address,
-    get_all_coins,
+    get_all_currencies,
 )
 
 routes = [
@@ -28,5 +28,5 @@ routes = [
         endpoint=get_deposit_address,
         methods=['GET']
     ),
-    Route(path='/get_all_coins/', endpoint=get_all_coins, methods=['GET']),
+    Route(path='/get_all_currencies/', endpoint=get_all_currencies, methods=['GET']),
 ]

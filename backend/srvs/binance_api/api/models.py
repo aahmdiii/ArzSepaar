@@ -14,7 +14,7 @@ class OrderValidator(PydanticValidator):
 
 
 class WithdrawValidator(PydanticValidator):
-    coin: str
+    currency: str
     network: str
     amount: float
     address: str
@@ -26,5 +26,5 @@ class WithdrawDetailsValidator(PydanticValidator):
 
 
 class DepositAddressValidator(PydanticValidator):
-    coin: str
+    currency: str
     network: str

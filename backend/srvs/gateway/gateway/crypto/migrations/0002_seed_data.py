@@ -4,88 +4,88 @@ from django.db import migrations
 
 
 def seed_data(apps, schema_editor):  # type: ignore  # noqa
-    coin = apps.get_model("crypto", "Coin")
+    currency = apps.get_model("crypto", "Currency")
     network = apps.get_model("crypto", "Network")
 
-    btc = coin.objects.create(
+    btc = currency.objects.create(
         name="Bitcoin",
         code="BTC",
         fluctuate=0.02,
         decimals=8,
     )
-    eth = coin.objects.create(
+    eth = currency.objects.create(
         name="Ethereum",
         code="ETH",
         fluctuate=0.02,
         decimals=18,
     )
-    usdt = coin.objects.create(
+    usdt = currency.objects.create(
         name="Tether",
         code="USDT",
         fluctuate=0.0,
         decimals=6,
     )
-    bnb = coin.objects.create(
+    bnb = currency.objects.create(
         name="BNB",
         code="BNB",
         fluctuate=0.02,
         decimals=18,
     )
-    usdc = coin.objects.create(
+    usdc = currency.objects.create(
         name="USD Coin",
         code="USDC",
         fluctuate=0.0,
         decimals=6,
     )
-    xrp = coin.objects.create(
+    xrp = currency.objects.create(
         name="XRP",
         code="XRP",
         fluctuate=0.0,
         decimals=6,
     )
-    doge = coin.objects.create(
+    doge = currency.objects.create(
         name="Dogecoin",
         code="DOGE",
         fluctuate=0.0,
         decimals=8,
     )
-    ltc = coin.objects.create(
+    ltc = currency.objects.create(
         name="Litecoin",
         code="LTC",
         fluctuate=0.0,
         decimals=8,
     )
-    trx = coin.objects.create(
+    trx = currency.objects.create(
         name="Tron",
         code="TRX",
         fluctuate=0.02,
         decimals=6,
     )
-    xmr = coin.objects.create(
+    xmr = currency.objects.create(
         name="Monero",
         code="XMR",
         fluctuate=0.0,
         decimals=12,
     )
-    bch = coin.objects.create(
+    bch = currency.objects.create(
         name="Bitcoin Cash",
         code="BCH",
         fluctuate=0.0,
         decimals=8,
     )
-    zec = coin.objects.create(
+    zec = currency.objects.create(
         name="Zcash",
         code="ZEC",
         fluctuate=0.0,
         decimals=8,
     )
-    dash = coin.objects.create(
+    dash = currency.objects.create(
         name="Dash",
         code="DASH",
         fluctuate=0.0,
         decimals=8,
     )
-    busd = coin.objects.create(
+    busd = currency.objects.create(
         name="Binance USD",
         code="BUSD",
         fluctuate=0.0,
@@ -95,100 +95,100 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
     bitcoin = network.objects.create(
         name="Bitcoin",
         code="btc",
-        native_coin=btc,
+        native_currency=btc,
         hot_wallet="bc1qtglnh47glpjr3snzaemkrj647gafp4tz77cge7",
     )
-    bitcoin.coins.add(btc)
+    bitcoin.currencies.add(btc)
 
     ethereum = network.objects.create(
         name="Ethereum",
         code="eth",
-        native_coin=eth,
+        native_currency=eth,
         hot_wallet="0xe61E5a84b8BD05740A635eB069597880E6533868",
         bank_wallet="0xf8f72eaCCEDf1493dc28d498C5050b481AC78f08",
         loan_amount="1000000000000000",
     )
-    ethereum.coins.add(eth)
-    ethereum.coins.add(usdt)
-    ethereum.coins.add(usdc)
+    ethereum.currencies.add(eth)
+    ethereum.currencies.add(usdt)
+    ethereum.currencies.add(usdc)
 
     binance = network.objects.create(
         name="Binance Smart Chain",
         code="bnb",
-        native_coin=bnb,
+        native_currency=bnb,
         hot_wallet="0xe61E5a84b8BD05740A635eB069597880E6533868",
         bank_wallet="0xf8f72eaCCEDf1493dc28d498C5050b481AC78f08",
         loan_amount="1000000000000000",
     )
-    binance.coins.add(bnb)
-    binance.coins.add(busd)
+    binance.currencies.add(bnb)
+    binance.currencies.add(busd)
 
     ripple = network.objects.create(
         name="Ripple",
         code="xrp",
-        native_coin=xrp,
+        native_currency=xrp,
         hot_wallet="rGnkT8kfwc9ukAiYMg1mPDUZvJ5igRBBg6",
     )
-    ripple.coins.add(xrp)
+    ripple.currencies.add(xrp)
 
     dogecoin = network.objects.create(
         name="Dogecoin",
         code="doge",
-        native_coin=doge,
+        native_currency=doge,
         hot_wallet="DEpyC44DXai1sGsdDrBeQgdw25kRhVoBqX",
     )
-    dogecoin.coins.add(doge)
+    dogecoin.currencies.add(doge)
 
     litecoin = network.objects.create(
         name="Litecoin",
         code="ltc",
-        native_coin=ltc,
+        native_currency=ltc,
         hot_wallet="LN3uUdAAvmiqUvDBw1Xu6VdR5pXiuMzQiW",
     )
-    litecoin.coins.add(ltc)
+    litecoin.currencies.add(ltc)
 
     tron = network.objects.create(
         name="Tron",
         code="trx",
-        native_coin=trx,
+        native_currency=trx,
         hot_wallet="TLBB3Qr3XFZjhfraUe6TKVvmWLRmb7wdTR",
         bank_wallet="TMtx2Km1tmzeP3rKfqSrBkznd6HLfpyP6a",
         loan_amount="20000000",
     )
-    tron.coins.add(usdt)
-    tron.coins.add(trx)
+    tron.currencies.add(usdt)
+    tron.currencies.add(trx)
 
     monero = network.objects.create(
         name="Monero",
         code="xmr",
-        native_coin=xmr,
+        native_currency=xmr,
         hot_wallet="4Aykju638sdjQDB7y2vC5H7ixoLM9143SHUYAn7mXWQgLVGK8dg1p4x9VtMwAC3G87Wm7NbDf5DgeifVtC5B1BcPM3uPWRt",
     )
-    monero.coins.add(xmr)
+    monero.currencies.add(xmr)
 
     bitcoin_cash = network.objects.create(
         name="Bitcoin Cash",
         code="bch",
-        native_coin=bch,
+        native_currency=bch,
         hot_wallet="qp6j6n283c8wx9vj6qc0a08m7y5m4a4ysvsqzx293u",
     )
-    bitcoin_cash.coins.add(bch)
+    bitcoin_cash.currencies.add(bch)
 
     zcash = network.objects.create(
         name="Zcash",
         code="zec",
-        native_coin=zec,
+        native_currency=zec,
         hot_wallet="t1YTxSY9n7N345YBSgo2faoYRt6fcFf96hX",
     )
-    zcash.coins.add(zec)
+    zcash.currencies.add(zec)
 
     _dash = network.objects.create(
         name="Dash",
         code="dash",
-        native_coin=dash,
+        native_currency=dash,
         hot_wallet="XtMkqxhiJSYWn7hzw1KqBEEYdLRtxdXbCC",
     )
-    _dash.coins.add(dash)
+    _dash.currencies.add(dash)
 
 
 class Migration(migrations.Migration):

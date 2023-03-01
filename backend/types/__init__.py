@@ -10,7 +10,7 @@ class Request(TypedDict):
 class BankTransaction(TypedDict):
     receiver: str
     amount: int
-    coin: str
+    currency: str
 
 
 class Transaction(BankTransaction):

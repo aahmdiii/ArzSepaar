@@ -15,7 +15,7 @@ from backend.srvs.gateway.gateway.crypto.models import (
     Shop,
     Invoice,
     Payment,
-    Coin,
+    Currency,
     Deposit,
 )
 from backend.srvs.gateway.gateway.crypto.settings import PRICE_DECIMALS
@@ -95,10 +95,10 @@ class Command(BaseCommand):
             payment["created_at"] = month.format(str_day, str_hour)
             payment["modified_at"] = month.format(str_day, str_hour)
             payment["order"] = order_obj
-            coin = Coin.objects.order_by('?').first()
-            payment["coin"] = coin
-            payment["network"] = coin.networks.order_by('?').first()
-            payment["order_crypto"] = (price * 10 ** coin.decimals) // coin.price
+            currency = Currency.objects.order_by('?').first()
+            payment["currency"] = currency
+            payment["network"] = currency.networks.order_by('?').first()
+            payment["order_crypto"] = (price * 10 ** currency.decimals) // currency.price
             payment["private_key"] = get_sample_string(16)
             payment["address"] = get_sample_string(16)
             payment_obj = Payment(**payment)
@@ -124,8 +124,8 @@ class Command(BaseCommand):
                 "receiver": payment_obj.address,
                 "amount": received_amount,
                 "block_date": payment_obj.created_at,
-                "coin": coin,
-                "fiat_amount": (received_amount * coin.price) // (10 ** coin.decimals),
+                "currency": currency,
+                "fiat_amount": (received_amount * currency.price) // (10 ** currency.decimals),
             }
             deposit_obj = Deposit(**deposit)
             deposit_obj.save()

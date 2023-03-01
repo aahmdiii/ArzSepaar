@@ -13,7 +13,7 @@ class OrderNotFound(Exception):
 class PaymentFilter(TypedDict, total=False):
     limit: int
     offset: int
-    coin__code: str
+    currency__code: str
     network__code: str
     due_date__gt: str
     address: str
@@ -22,24 +22,24 @@ class PaymentFilter(TypedDict, total=False):
 
 
 class GatewayAdapter:
-    _coins = {}
+    _currencies = {}
 
     @property
-    def coins(self):
-        if self._coins:
-            return self._coins
+    def currencies(self):
+        if self._currencies:
+            return self._currencies
 
-        coins = self.get_coins()
-        for coin in coins:
-            self._coins[coin["code"]] = coin["id"]
+        currencies = self.get_currencies()
+        for currency in currencies:
+            self._currencies[currency["code"]] = currency["id"]
 
-        return self._coins
+        return self._currencies
 
     def __init__(self, api_url: str):
         self.rest = Rest(base_url=api_url)
 
-    def get_coins(self) -> list:
-        url = f'_api/coins/?limit=1000'
+    def get_currencies(self) -> list:
+        url = f'_api/currencies/?limit=1000'
         resp = self.rest.get(url=url)
 
         return resp["results"]
@@ -92,15 +92,15 @@ class GatewayAdapter:
         ],
         transaction: TimedTransaction,
     ) -> dict:
-        coin_name = transaction["coin"]
-        coin_id = self.coins[coin_name]
+        currency_name = transaction["currency"]
+        currency_id = self.currencies[currency_name]
         block_date = str(datetime.fromtimestamp(transaction["time"]))
         data = {
             "transaction_hash": transaction["hash"],
             "sender": transaction["sender"],
             "receiver": transaction["receiver"],
             "amount": transaction["amount"],
-            "coin": coin_id,
+            "currency": currency_id,
             "block_date": block_date,
             "type": 1,
         }
@@ -159,7 +159,7 @@ class GatewayAdapter:
         self.rest.post(url=f'_api/fees/update-fees/')
 
     def update_prices(self) -> None:
-        self.rest.post(url=f'_api/coins/update-prices/')
+        self.rest.post(url=f'_api/currencies/update-prices/')
 
 
 class AsyncGatewayAdapter:

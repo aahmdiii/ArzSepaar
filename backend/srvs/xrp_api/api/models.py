@@ -10,7 +10,7 @@ class TransactionValidator(PydanticValidator):
     sender: str
     receiver: str
     amount: int
-    coin: str = None
+    currency: str = None
     memo: int = None
 
 

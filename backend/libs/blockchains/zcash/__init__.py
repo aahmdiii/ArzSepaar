@@ -201,7 +201,7 @@ class ZcashAdapter(BlockchainAdapterInterface):
                 "sender": sender,
                 "receiver": receiver,
                 "amount": amount,
-                "coin": "ZEC",
+                "currency": "ZEC",
             }
             transactions.append(tx)
         return transactions
@@ -243,7 +243,7 @@ class ZcashAdapter(BlockchainAdapterInterface):
                 "sender": sender,
                 "receiver": receiver,
                 "amount": amount,
-                "coin": "ZEC",
+                "currency": "ZEC",
             }
             transactions.append(tx)
         return transactions

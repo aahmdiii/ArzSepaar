@@ -8,10 +8,10 @@ class ServiceUnavailable(APIException):
     default_code = 'service_unavailable'
 
 
-class InvalidCoin(APIException):
+class InvalidCurrency(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
-    default_detail = 'this coin is not valid'
-    default_code = 'invalid_coin'
+    default_detail = 'this currency is not valid'
+    default_code = 'invalid_currency'
 
 
 class InvalidNetwork(APIException):
@@ -20,10 +20,10 @@ class InvalidNetwork(APIException):
     default_code = 'invalid_network'
 
 
-class InsufficientNativeCoin(APIException):
+class InsufficientNativeCurrency(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
-    default_detail = 'this coin is not valid'
-    default_code = 'invalid_coin'
+    default_detail = 'this currency is not valid'
+    default_code = 'invalid_currency'
 
 
 class EmptyWebhook(APIException):

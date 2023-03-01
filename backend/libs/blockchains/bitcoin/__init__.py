@@ -268,7 +268,7 @@ class BitcoinAdapter(BlockchainAdapterInterface):
                 "sender": sender,
                 "receiver": receiver,
                 "amount": amount,
-                "coin": self.symbol,
+                "currency": self.symbol,
             }
             transactions.append(tx)
         return transactions
@@ -293,7 +293,7 @@ class BitcoinAdapter(BlockchainAdapterInterface):
                 "sender": sender,
                 "receiver": receiver,
                 "amount": amount,
-                "coin": self.symbol,
+                "currency": self.symbol,
             }
             transactions.append(tx)
         return transactions

@@ -51,12 +51,12 @@ from backend.srvs.gateway.gateway.account.models import (
     User,
 )
 from backend.srvs.gateway.gateway.crypto.exceptions import (
-    InvalidCoin,
-    InsufficientNativeCoin,
+    InvalidCurrency,
+    InsufficientNativeCurrency,
     DustTransaction,
 )
 from backend.srvs.gateway.gateway.crypto.managers import (
-    CoinManager,
+    CurrencyManager,
     NetworkManager,
     InvoiceManager,
     ShopManager,
@@ -149,8 +149,8 @@ class Shop(BaseAbstractModel):
 class Network(BaseAbstractModel):
     name: TextField[str] = TextField(unique=True)
     code: TextField[str] = TextField(unique=True)
-    native_coin: OneToOneField['Coin'] = OneToOneField(
-        to='Coin',
+    native_currency: OneToOneField['Currency'] = OneToOneField(
+        to='Currency',
         on_delete=RESTRICT,
         related_name='native_network',
         null=True,
@@ -177,7 +177,7 @@ class Network(BaseAbstractModel):
         return self.name,
 
 
-class Coin(BaseAbstractModel):
+class Currency(BaseAbstractModel):
     name: TextField[str] = TextField(unique=True)
     code: TextField[str] = TextField(unique=True)
     fluctuate: DecimalField[decimal] = DecimalField(
@@ -189,11 +189,11 @@ class Coin(BaseAbstractModel):
     disable: BooleanField[bool] = BooleanField(default=False, null=False)
     networks: ManyToManyField[List[Network]] = ManyToManyField(
         to=Network,
-        related_name="coins",
+        related_name="currencies",
         through='Fee'
     )
     price: BigIntegerField[int] = BigIntegerField(default=0)
-    objects = CoinManager()
+    objects = CurrencyManager()
 
     def __str__(self) -> str:
         return f"{self.name} ({self.code})"
@@ -203,8 +203,8 @@ class Coin(BaseAbstractModel):
 
 
 class Fee(Model):
-    coin: ForeignKey[Coin] = ForeignKey(
-        to=Coin,
+    currency: ForeignKey[Currency] = ForeignKey(
+        to=Currency,
         on_delete=RESTRICT,
     )
     network: ForeignKey[Network] = ForeignKey(
@@ -219,8 +219,8 @@ class Fee(Model):
 
 
 class Exchange(Model):
-    coin: ForeignKey[Coin] = ForeignKey(
-        to=Coin,
+    currency: ForeignKey[Currency] = ForeignKey(
+        to=Currency,
         on_delete=RESTRICT,
     )
     network: ForeignKey[Network] = ForeignKey(
@@ -288,6 +288,12 @@ class Invoice(BaseAbstractModel):
         max_length=100,
         null=True,
     )
+    price_currency: ForeignKey[Currency] = ForeignKey(
+        to=Currency,
+        on_delete=RESTRICT,
+        related_name="invoices",
+        db_index=True,
+    )
 
     objects = InvoiceManager()
 
@@ -304,8 +310,8 @@ class Invoice(BaseAbstractModel):
 
         received_fiat = (
                             (self.payment.received_crypto - self.payment.fee_crypto) /
-                            10 ** self.payment.coin.decimals
-                        ) * self.payment.coin_price
+                            10 ** self.payment.currency.decimals
+                        ) * self.payment.rate
         return float(received_fiat / (10 ** PRICE_DECIMALS))
 
     def __str__(self) -> str:
@@ -322,7 +328,7 @@ class Invoice(BaseAbstractModel):
         expected_crypto = None
         received_crypto = None
         network_name = None
-        coin_code = None
+        currency_code = None
         payment_created_at = None
 
         if hasattr(self, 'payment'):
@@ -335,7 +341,7 @@ class Invoice(BaseAbstractModel):
             expected_crypto = f"{standard_expected_crypto:.18f}"
             received_crypto = f"{standard_received_crypto:.18f}"
             network_name = self.payment.network.name
-            coin_code = self.payment.coin.code
+            currency_code = self.payment.currency.code
             payment_created_at = str(self.payment.created_at)
 
         status = None
@@ -354,7 +360,7 @@ class Invoice(BaseAbstractModel):
                 "expected_crypto": expected_crypto,
                 "received_crypto": received_crypto,
                 "network_name": network_name,
-                "coin_code": coin_code,
+                "currency_code": currency_code,
                 "invoice_created_at": str(self.created_at),
                 "payment_created_at": payment_created_at,
             },
@@ -421,8 +427,8 @@ class Payment(BaseAbstractModel):
         related_name="payments",
         db_index=True,
     )
-    coin: ForeignKey[Coin] = ForeignKey(
-        to=Coin,
+    currency: ForeignKey[Currency] = ForeignKey(
+        to=Currency,
         on_delete=RESTRICT,
         related_name="payments",
         db_index=True,
@@ -451,7 +457,7 @@ class Payment(BaseAbstractModel):
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
     )
-    coin_price: BigIntegerField[int] = BigIntegerField()
+    rate: BigIntegerField[int] = BigIntegerField()
     reference: TextField[str] = TextField(
         null=True,
         default=secrets.token_hex(5),
@@ -478,7 +484,7 @@ class Payment(BaseAbstractModel):
         raise NotImplementedError()
 
     def standardize_crypto(self, crypto_amount: int):
-        decimals: int = self.coin.decimals
+        decimals: int = self.currency.decimals
         return float(crypto_amount / (10 ** decimals))
 
     @property
@@ -489,33 +495,33 @@ class Payment(BaseAbstractModel):
         )
 
     def transfer(self):
-        if self.network.native_coin != self.coin and not self.loans.exists():
-            raise InsufficientNativeCoin(detail='Not enough native coin')
+        if self.network.native_currency != self.currency and not self.loans.exists():
+            raise InsufficientNativeCurrency(detail='Not enough native currency')
 
         if self.enough(self.balance):
             transaction = {
                 "sender": self.address,
                 "receiver": self.network.hot_wallet,
                 "amount": int(self.balance),
-                "coin": self.coin.code,
+                "currency": self.currency.code,
                 "private_key": self.private_key,
             }
             self.blockchain_adapter.send_transaction(transaction)
 
     def loan(self):
-        if self.network.native_coin == self.coin:
-            raise InvalidCoin(detail='Native coin cant have loan')
+        if self.network.native_currency == self.currency:
+            raise InvalidCurrency(detail='Native currency cant have loan')
 
         if self.enough(self.balance):
             transaction = {
                 "receiver": self.address,
                 "amount": int(self.network.loan_amount),
-                "coin": self.network.native_coin.code,
+                "currency": self.network.native_currency.code,
             }
             self.blockchain_adapter.send_bank_transaction(transaction)
 
     def transfer_or_loan(self):
-        if self.coin == self.network.native_coin:
+        if self.currency == self.network.native_currency:
             self.transfer()
         else:  # We loan some money to the wallet
             self.loan()
@@ -533,19 +539,19 @@ class Payment(BaseAbstractModel):
             due_date = timezone.now() + timedelta(seconds=INVOICE_EXPIRATION)
             self.due_date = due_date
 
-            coin_price = self.coin.price
-            native_coin_price = self.network.native_coin.price
+            rate = self.currency.price
+            native_rate = self.network.native_currency.price
             fee_crypto = Fee.objects.get(
-                coin=self.coin,
+                currency=self.currency,
                 network=self.network
             ).fee
-            if self.network.native_coin != self.coin:
+            if self.network.native_currency != self.currency:
                 fee_crypto = fee_crypto * 2
 
-            self.fee_crypto = (fee_crypto * native_coin_price) / coin_price
-            self.fee_crypto += self.invoice_crypto * self.coin.fluctuate
+            self.fee_crypto = (fee_crypto * native_rate) / rate
+            self.fee_crypto += self.invoice_crypto * self.currency.fluctuate
 
-            self.coin_price = coin_price
+            self.rate = rate
             if self.fee_paid_by_user:
                 self.expected_crypto = self.fee_crypto + self.invoice_crypto
             else:
@@ -556,9 +562,9 @@ class Payment(BaseAbstractModel):
         super().save(*args, **kwargs)
 
     def repay(self):
-        if self.network.native_coin == self.coin:
-            raise InvalidCoin(detail='Native coin cant have repay')
-        blockchain = BlockchainAdapter(f'{self.network.native_coin.code}-api')
+        if self.network.native_currency == self.currency:
+            raise InvalidCurrency(detail='Native currency cant have repay')
+        blockchain = BlockchainAdapter(f'{self.network.native_currency.code}-api')
         sleep(9)  # TODO: remove this after implementation of block confirmation
         balance = blockchain.get_balance(self.address)
         if balance > 0:
@@ -566,7 +572,7 @@ class Payment(BaseAbstractModel):
                 "sender": self.address,
                 "receiver": self.network.bank_wallet,
                 "amount": int(balance),
-                "coin": self.network.native_coin.code,
+                "currency": self.network.native_currency.code,
                 "private_key": self.private_key,
             }
             self.blockchain_adapter.send_transaction(transaction)
@@ -584,15 +590,15 @@ class Payment(BaseAbstractModel):
 
     # TODO: Maybe move this to Fee model
     def enough(self, amount: int) -> bool:
-        fee = Fee.objects.get(coin=self.coin, network=self.network).fee
+        fee = Fee.objects.get(currency=self.currency, network=self.network).fee
 
-        native_coin_price = self.network.native_coin.price
-        fee_fiat = fee * native_coin_price
+        native_rate = self.network.native_currency.price
+        fee_fiat = fee * native_rate
 
-        coin_price = self.coin.price
-        coin_fiat = amount * coin_price
+        rate = self.currency.price
+        currency_fiat = amount * rate
 
-        return fee_fiat < coin_fiat
+        return fee_fiat < currency_fiat
 
 
 class TransactionAbstractModel(BaseAbstractModel):
@@ -610,8 +616,8 @@ class TransactionAbstractModel(BaseAbstractModel):
         decimal_places=CRYPTO_DECIMAL_PLACES,
     )
     block_date: DateTimeField[datetime] = DateTimeField()
-    coin: ForeignKey[Coin] = ForeignKey(
-        to=Coin,
+    currency: ForeignKey[Currency] = ForeignKey(
+        to=Currency,
         on_delete=RESTRICT,
         related_name="%(class)ss",
     )
@@ -645,8 +651,8 @@ class Deposit(TransactionAbstractModel):
         if not payment.enough(self.amount):
             raise DustTransaction()
 
-        if payment.coin != self.coin:
-            raise InvalidCoin()
+        if payment.currency != self.currency:
+            raise InvalidCurrency()
 
         super().save(*args, **kwargs)
 
@@ -696,8 +702,8 @@ class Withdrawal(BaseAbstractModel):
         related_name="withdrawals",
         db_index=True,
     )
-    coin: ForeignKey[Coin] = ForeignKey(
-        to=Coin,
+    currency: ForeignKey[Currency] = ForeignKey(
+        to=Currency,
         on_delete=RESTRICT,
         related_name="withdrawals",
         db_index=True,

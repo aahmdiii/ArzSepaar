@@ -178,7 +178,7 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
                 "sender": sender,
                 "receiver": receiver,
                 "amount": amount,
-                "coin": "BCH",
+                "currency": "BCH",
             }
             transactions.append(tx)
         return transactions

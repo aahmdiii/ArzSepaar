@@ -12,7 +12,7 @@ from django.utils import timezone
 from backend.srvs.gateway.gateway.crypto.management.commands._utils import get_sample_string
 from backend.srvs.gateway.gateway.crypto.models import (
     Shop,
-    Coin,
+    Currency,
     Withdrawal
 )
 from backend.srvs.gateway.gateway.crypto.settings import PRICE_DECIMALS
@@ -58,13 +58,13 @@ class Command(BaseCommand):
                 "address": get_sample_string(64),
             }
 
-            coin = Coin.objects.get(code='USDT')
-            withdraw["coin"] = coin
-            withdraw["network"] = coin.networks.order_by('?').first()
+            currency = Currency.objects.get(code='USDT')
+            withdraw["currency"] = currency
+            withdraw["network"] = currency.networks.order_by('?').first()
 
             amount = randint(1, 2200)
             withdraw["fiat_amount"] = amount * 10 ** PRICE_DECIMALS
-            withdraw["crypto_amount"] = amount * 10 ** coin.decimals
+            withdraw["crypto_amount"] = amount * 10 ** currency.decimals
 
             is_successful = uniform(0, 100) > self.UNSUCCESSFUL_RATE
             if is_successful:

@@ -14,7 +14,7 @@ from backend.srvs.binance_api.settings import (
     SECRET_KEY,
     TEST_SECRET_KEY,
     TEST_API_KEY,
-    AVAILABLE_COINS,
+    AVAILABLE_CURRENCIES,
 )
 
 if TEST_API_KEY or TEST_SECRET_KEY:
@@ -43,7 +43,7 @@ async def get_price(request: Request) -> Response:
 
     data = None
     if not validated.symbol:
-        data = client.ticker_price(symbols=AVAILABLE_COINS)
+        data = client.ticker_price(symbols=AVAILABLE_CURRENCIES)
     else:
         data = client.ticker_price(symbol=validated.symbol)
 
@@ -68,7 +68,7 @@ async def post_withdraw(request: Request) -> Response:
     body = await request.json()
     validated = WithdrawValidator(**body)
     params = {
-        'coin': validated.coin,
+        'coin': validated.currency,
         'network': validated.network,
         'amount': validated.amount,
         'address': validated.address,
@@ -97,7 +97,7 @@ async def get_deposit_address(request: Request) -> Response:
     validated = DepositAddressValidator(**dict(request.query_params))
 
     params = {
-        'coin': validated.coin,
+        'coin': validated.currency,
         'network': validated.network,
     }
 
@@ -105,6 +105,6 @@ async def get_deposit_address(request: Request) -> Response:
     return JSONResponse(data)
 
 
-async def get_all_coins(request: Request) -> Response:
+async def get_all_currencies(request: Request) -> Response:
     data = client.coin_info()
     return JSONResponse(data)

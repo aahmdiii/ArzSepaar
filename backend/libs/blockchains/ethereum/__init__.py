@@ -100,7 +100,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
 
         return block
 
-    def send_tx(self, *, priv_key: str, sender: str, receiver: str, amount: int, coin: str = "",
+    def send_tx(self, *, priv_key: str, sender: str, receiver: str, amount: int, currency: str = "",
                 memo: int = None) -> str:
         account: LocalAccount = self.w3.eth.account.privateKeyToAccount(priv_key)
         gas_price = self.w3.eth.gas_price
@@ -113,7 +113,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
             ,
         }
 
-        if not coin or coin == "ETH":
+        if not currency or currency == "ETH":
             tx_dict |= {
                 "to": receiver,
                 "value": amount,
@@ -123,7 +123,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
             tx_dict["gas"] = gas
             tx_dict["value"] = amount - (gas * gas_price)
         else:
-            contract_addresses = CONTRACT_ADDRESSES[coin]
+            contract_addresses = CONTRACT_ADDRESSES[currency]
             tx_dict = self._generate_contract_tx_dict(
                 account=account,
                 to=receiver,
@@ -148,7 +148,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
                 "sender": Web3.toChecksumAddress(transaction["from"]),
                 "receiver": Web3.toChecksumAddress(transaction['to']),
                 "amount": transaction['value'],
-                "coin": "ETH",
+                "currency": "ETH",
             }
 
         data = transaction["input"]
@@ -175,7 +175,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
             'sender': Web3.toChecksumAddress(transaction["from"]),
             'receiver': Web3.toChecksumAddress(to),
             'amount': amount,
-            "coin": CONTRACT_ADDRESSES_REVERSED[contract_address],
+            "currency": CONTRACT_ADDRESSES_REVERSED[contract_address],
         }
 
     def _generate_contract_tx_dict(self, account: LocalAccount, to: str, value: int, contract_address: str) -> dict:
@@ -240,7 +240,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
                 "sender": Web3.toChecksumAddress(vin["addresses"][0]),
                 "receiver": Web3.toChecksumAddress(vout["addresses"][0]),
                 "amount": vout['value'],
-                "coin": "ETH",
+                "currency": "ETH",
                 "time": time
             }
 
@@ -268,6 +268,6 @@ class EthereumAdapter(BlockchainAdapterInterface):
             'sender': Web3.toChecksumAddress(vin["addresses"][0]),
             'receiver': Web3.toChecksumAddress(to),
             'amount': amount,
-            "coin": CONTRACT_ADDRESSES_REVERSED[contract_address],
+            "currency": CONTRACT_ADDRESSES_REVERSED[contract_address],
             "time": time
         }

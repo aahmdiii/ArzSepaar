@@ -26,32 +26,32 @@ class CoinMarketCapAdapter:
         self.price_decimals = price_decimals
 
         @cached(cache=TTLCache(maxsize=128, ttl=cache_ttl))
-        def _get_coin_price(coin: str) -> dict:
+        def _get_currency_price(currency: str) -> dict:
             return self.rest.get(
                 url=f"/v2/tools/price-conversion",
                 query_params={
-                    "symbol": coin,
+                    "symbol": currency,
                     "amount": 1,
                     "convert": "USDT",
                 },
             )
 
-        self._get_coin_price = _get_coin_price
+        self._get_currency_price = _get_currency_price
 
-    def get_coin_price(self, coin: str) -> int:
-        if coin == "USDT":
+    def get_currency_price(self, currency: str) -> int:
+        if currency == "USDT":
             return 1 * (10 ** self.price_decimals)
 
         try:
-            coin_with_price = self._get_coin_price(coin)
+            currency_with_price = self._get_currency_price(currency)
         except HTTPError as e:
             raise CoinMarketCapError(str(e)) from e
 
         price_ = None
-        for data in coin_with_price['data']:
-            if data['symbol'] == coin:
-                coin_ = data['quote']['USDT']
-                price_ = coin_['price']
+        for data in currency_with_price['data']:
+            if data['symbol'] == currency:
+                currency_ = data['quote']['USDT']
+                price_ = currency_['price']
 
         if not price_:
             # TODO: raise a custom error

@@ -96,7 +96,7 @@ class XRPAdapter(BlockchainAdapterInterface):
             "sender": sender,
             "receiver": receiver,
             "amount": int(amount),
-            "coin": 'XRP',
+            "currency": 'XRP',
         }
 
     async def get_fee(self, token: str = None) -> int:

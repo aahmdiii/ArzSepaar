@@ -30,7 +30,7 @@ gateway = GatewayAdapter(api_url=GATEWAY_URL)
 
 def post_withdraw_request(withdrawal: dict):
     result = binance.post_withdrawal(
-        coin_title=withdrawal["coin"],
+        currency_title=withdrawal["currency"],
         network_title=withdrawal["network"],
         amount=withdrawal["amount"],
         address=withdrawal["address"],
@@ -49,7 +49,7 @@ def post_withdraw_request(withdrawal: dict):
         f"withdraw successfully posted to binance api, "
         f"withdrawal {withdrawal['withdrawal_id']} "
         f"sent {withdrawal['amount']} "
-        f"{withdrawal['coin']}-{withdrawal['network']} to "
+        f"{withdrawal['currency']}-{withdrawal['network']} to "
         f"{withdrawal['address']}"
     )
 

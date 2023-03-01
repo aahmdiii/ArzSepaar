@@ -97,10 +97,10 @@ class TronAdapter(BlockchainAdapterInterface):
 
         return block
 
-    def send_tx(self, *, priv_key, sender, receiver, amount, coin=None, memo: int = None):
+    def send_tx(self, *, priv_key, sender, receiver, amount, currency=None, memo: int = None):
         private_key_obj = PrivateKey.fromhex(hex_str=priv_key)
 
-        if not coin or coin == "TRX":
+        if not currency or currency == "TRX":
             partial_transaction = self._create_trx_transfer(
                 sender=sender,
                 receiver=receiver,
@@ -111,7 +111,7 @@ class TronAdapter(BlockchainAdapterInterface):
                 sender=sender,
                 receiver=receiver,
                 amount=amount,
-                token=coin,
+                token=currency,
             )
 
         txn = partial_transaction.build().sign(private_key_obj).broadcast()
@@ -171,7 +171,7 @@ class TronAdapter(BlockchainAdapterInterface):
                 "sender": to_base58check_address(value["owner_address"]),
                 "receiver": to_base58check_address(value['to_address']),
                 "amount": value['amount'],
-                "coin": "TRX",
+                "currency": "TRX",
             }
 
         data = value["data"]
@@ -195,7 +195,7 @@ class TronAdapter(BlockchainAdapterInterface):
             'sender': to_base58check_address(value["owner_address"]),
             'receiver': to_base58check_address(to),
             'amount': amount,
-            "coin": CONTRACT_ADDRESSES_REVERSED[contract_address],
+            "currency": CONTRACT_ADDRESSES_REVERSED[contract_address],
         }
 
     def get_fee(self, token: str = None) -> int:
@@ -248,7 +248,7 @@ class TronAdapter(BlockchainAdapterInterface):
         transactions = []
         for transaction in result["data"]:
             tx = self._parse_transaction(transaction)
-            if not tx or tx['coin'] != 'TRX':
+            if not tx or tx['currency'] != 'TRX':
                 continue
 
             time = int(transaction['block_timestamp'] / 1000)
@@ -278,7 +278,7 @@ class TronAdapter(BlockchainAdapterInterface):
         amount = int(transaction["value"])
         sender = transaction["from"]
         receiver = transaction["to"]
-        coin = CONTRACT_ADDRESSES_REVERSED[transaction["token_info"]["address"]]
+        currency = CONTRACT_ADDRESSES_REVERSED[transaction["token_info"]["address"]]
         hash_ = transaction["transaction_id"]
         time = int(transaction['block_timestamp'] / 1000)
         return {
@@ -286,6 +286,6 @@ class TronAdapter(BlockchainAdapterInterface):
             'sender': sender,
             'receiver': receiver,
             'amount': amount,
-            "coin": coin,
+            "currency": currency,
             "time": time,
         }

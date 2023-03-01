@@ -55,11 +55,11 @@ from backend.srvs.gateway.gateway.crypto.exceptions import (
     InvalidNetwork,
     EmptyWebhook,
     Duplicate,
-    InsufficientNativeCoin,
-    InvalidCoin,
+    InsufficientNativeCurrency,
+    InvalidCurrency,
 )
 from backend.srvs.gateway.gateway.crypto.models import (
-    Coin,
+    Currency,
     Network,
     Invoice,
     Shop,
@@ -73,7 +73,7 @@ from backend.srvs.gateway.gateway.crypto.models import (
     Exchange,
 )
 from backend.srvs.gateway.gateway.crypto.serializers import (
-    CoinSerializer,
+    CurrencySerializer,
     NetworkSerializer,
     InvoiceSerializer,
     WithdrawalSerializer,
@@ -81,7 +81,7 @@ from backend.srvs.gateway.gateway.crypto.serializers import (
     ShopSerializer,
     PaymentSerializer,
     DepositSerializer,
-    PublicCoinSerializer,
+    PublicCurrencySerializer,
     PublicInvoiceSerializer,
     PublicPaymentSerializer,
     PublicInvoiceGeneratePaymentSerializer,
@@ -141,15 +141,15 @@ def calculate_total_transactions_income(shop_id: str) -> int:
         if not hasattr(invoice, 'payment'):
             continue
         payment: Payment = invoice.payment
-        coin_price = payment.coin_price
+        rate = payment.rate
         fee_crypto = payment.fee_crypto
         received_crypto = payment.received_crypto
         if received_crypto > 0:
             invoices_total_worth += (
                 (
                     (received_crypto - fee_crypto) /
-                    10 ** payment.coin.decimals
-                ) * coin_price
+                    10 ** payment.currency.decimals
+                ) * rate
             )
 
     invoices_total_worth_int: int
@@ -194,9 +194,9 @@ class NetworkViewSet(ModelViewSet):
     filterset_fields = ["name", "code"]
 
 
-class CoinViewSet(ModelViewSet):
-    queryset = Coin.objects.all()
-    serializer_class = CoinSerializer
+class CurrencyViewSet(ModelViewSet):
+    queryset = Currency.objects.all()
+    serializer_class = CurrencySerializer
     filter_backends = [DjangoFilterBackend]
     filterset_fields = ["name", "code"]
 
@@ -211,11 +211,11 @@ class CoinViewSet(ModelViewSet):
         _ = pk
         del request, pk
 
-        coins = Coin.objects.filter(disable=False)
-        for coin in coins:
-            price: int = coin_market_cap.get_coin_price(coin.code)
-            coin.price = price
-            coin.save()
+        currencies = Currency.objects.filter(disable=False)
+        for currency in currencies:
+            price: int = coin_market_cap.get_currency_price(currency.code)
+            currency.price = price
+            currency.save()
 
         return Response(status=status.HTTP_204_NO_CONTENT)
 
@@ -270,10 +270,10 @@ class FeeViewSet(ModelViewSet):
         _ = pk
         del request, pk
 
-        fees = Fee.objects.filter(coin__disable=False)
+        fees = Fee.objects.filter(currency__disable=False)
         for fee in fees:
             blockchain = BlockchainAdapter(f'{fee.network.code}-api')
-            fee_amount = blockchain.get_fee(fee.coin.code)
+            fee_amount = blockchain.get_fee(fee.currency.code)
             fee.fee = fee_amount
             fee.save()
 
@@ -293,8 +293,8 @@ class PaymentViewSet(ModelViewSet):
         "address": ["exact"],
         "network": ["exact"],
         "network__code": ["exact"],
-        "coin": ["exact"],
-        "coin__name": ["exact"],
+        "currency": ["exact"],
+        "currency__name": ["exact"],
         "created_at": ["gt"],
         "completed_at": ["isnull"],
         "expired_at": ["isnull"],
@@ -369,19 +369,19 @@ class PaymentViewSet(ModelViewSet):
         payment: Payment = Payment.objects.get(pk=pk)
         address = payment.address
         network: Network = payment.network
-        coin: Coin = payment.coin
+        currency: Currency = payment.currency
         blockchain = BlockchainAdapter(f'{network.code}-api')
         transactions = blockchain.get_transaction(address)
 
         for tx in transactions:
-            if address == tx['receiver'] and coin.code == tx['coin']:
+            if address == tx['receiver'] and currency.code == tx['currency']:
                 block_date = datetime.datetime.fromtimestamp(tx["time"])
                 Deposit.objects.create(
                     transaction_hash=tx['hash'],
                     sender=tx['sender'],
                     receiver=tx['receiver'],
                     amount=tx['amount'],
-                    coin=coin,
+                    currency=currency,
                     block_date=block_date,
                     payment=payment,
                 )
@@ -402,27 +402,27 @@ class PaymentViewSet(ModelViewSet):
 
         payments = Payment.objects.all().order_by('-created_at')
         for payment in payments:
-            url = f'{payment.network.native_coin.code}-api'
+            url = f'{payment.network.native_currency.code}-api'
             blockchain = BlockchainAdapter(url)
             transactions = blockchain.get_transaction(payment.address)
 
             for tx in transactions:
                 deposit_condition = (
                     payment.address == tx['receiver'] and
-                    payment.coin.code == tx['coin'] and
+                    payment.currency.code == tx['currency'] and
                     payment.enough(int(tx['amount']))
                 )
                 transfer_condition = (
                     payment.address == tx['sender'] and
-                    payment.coin.code == tx['coin']
+                    payment.currency.code == tx['currency']
                 )
                 loan_condition = (
                     payment.network.bank_wallet == tx['sender'] and
-                    tx['coin'] == payment.network.native_coin.code
+                    tx['currency'] == payment.network.native_currency.code
                 )
                 repay_condition = (
                     payment.network.bank_wallet == tx['receiver'] and
-                    payment.network.native_coin.code == tx['coin']
+                    payment.network.native_currency.code == tx['currency']
                 )
 
                 if deposit_condition:
@@ -443,7 +443,7 @@ class PaymentViewSet(ModelViewSet):
                         "sender": tx['sender'],
                         "receiver": tx['receiver'],
                         "amount": int(tx['amount']),
-                        "coin": payment.coin,
+                        "currency": payment.currency,
                         "block_date": block_date,
                         "payment": payment,
                     }
@@ -466,7 +466,7 @@ class PaymentViewSet(ModelViewSet):
         for payment in payments:
             try:
                 payment.transfer()
-            except InsufficientNativeCoin:
+            except InsufficientNativeCurrency:
                 pass
         return Response(status=HTTP_200_OK)
 
@@ -484,7 +484,7 @@ class PaymentViewSet(ModelViewSet):
         for payment in payments:
             try:
                 payment.loan()
-            except InvalidCoin:
+            except InvalidCurrency:
                 pass
         return Response(status=HTTP_200_OK)
 
@@ -502,7 +502,7 @@ class PaymentViewSet(ModelViewSet):
         for payment in payments:
             try:
                 payment.repay()
-            except InvalidCoin:
+            except InvalidCurrency:
                 pass
         return Response(status=HTTP_200_OK)
 
@@ -565,10 +565,10 @@ class WithdrawalViewSet(ModelViewSet):
 # region public
 
 
-class PublicCoinViewSet(ReadOnlyModelViewSet):
+class PublicCurrencyViewSet(ReadOnlyModelViewSet):
     throttle_scope = 'public'
-    queryset = Coin.objects.all()
-    serializer_class = PublicCoinSerializer
+    queryset = Currency.objects.all()
+    serializer_class = PublicCurrencySerializer
     filter_backends = [OrderingFilter]
     ordering_fields = ["created_at"]
 
@@ -611,21 +611,21 @@ class PublicInvoiceViewSet(RetrieveModelMixin, GenericViewSet):
             }
 
         # TODO: we can use serializer validation for this purpose
-        coin = validated_data["coin"]
+        currency = validated_data["currency"]
         try:
-            coin.networks.get(id=network.id)
+            currency.networks.get(id=network.id)
         except ObjectDoesNotExist:
             raise InvalidNetwork(
-                detail=f"{network.name} network is not valid for selected coin",
+                detail=f"{network.name} network is not valid for selected currency",
             )
 
         amount: int = invoice.amount
-        invoice_crypto = (amount * 10 ** coin.decimals) // coin.price
+        invoice_crypto = (amount * 10 ** currency.decimals) // currency.price
 
         payment = Payment(
             invoice=invoice,
             network=network,
-            coin=coin,
+            currency=currency,
             invoice_crypto=invoice_crypto,
             private_key=wallet["private_key"],
             address=wallet["address"],
@@ -660,7 +660,7 @@ class SelfInvoiceViewSet(ReadOnlyModelViewSet):
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     filterset_fields = {
         "shop": ["exact"],
-        "payment__coin__code": ["exact"],
+        "payment__currency__code": ["exact"],
         "status": ["exact"],
         "created_at": ["gt", "lt"],
     }
@@ -721,7 +721,7 @@ class SelfExchangeViewSet(ReadOnlyModelViewSet):
         obj, created = Exchange.objects.get_or_create(
             shop=shop,
             network=validated_data['network'],
-            coin=validated_data['coin'],
+            currency=validated_data['currency'],
         )
         obj.percentage = validated_data['percentage']
         obj.save()
@@ -775,10 +775,10 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         invoices_grouped_by = countable_invoices \
             .values("payment__network") \
             .annotate(
-                network_total=Sum("amount") / (10 ** PRICE_DECIMALS),
-                network_name=F("payment__network__name"),
-                coin_code=F("payment__coin__code"),
-            )
+            network_total=Sum("amount") / (10 ** PRICE_DECIMALS),
+            network_name=F("payment__network__name"),
+            currency_code=F("payment__currency__code"),
+        )
 
         invoices_grouped_by_extended = invoices_grouped_by.annotate(
             network_total_float=Cast(
@@ -975,6 +975,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         invoice = Invoice.objects.create(
             shop=shop,
             amount=amount,
+            price_currency=validated_data['price_currency'],
             method=Invoice.Method.ONLINE,
         )
 
@@ -1015,8 +1016,8 @@ class SelfWithdrawalViewSet(
         "shop": ["exact"],
         "network": ["exact"],
         "network__name": ["exact"],
-        "coin": ["exact"],
-        "coin__name": ["exact"],
+        "currency": ["exact"],
+        "currency__name": ["exact"],
         "created_at": ["gt", "lt"],
         "external_reference": ["exact"],
         "status": ["exact"],
@@ -1034,15 +1035,15 @@ class SelfWithdrawalViewSet(
         serializer.is_valid(raise_exception=True)
 
         shop = serializer.validated_data["shop"]
-        coin = serializer.validated_data["coin"]
+        currency = serializer.validated_data["currency"]
         network = serializer.validated_data["network"]
 
         # check network validation
         try:
-            coin.networks.get(id=network.id)
+            currency.networks.get(id=network.id)
         except ObjectDoesNotExist:
             raise ValidationError(
-                message=f"{network.name} network is not valid for selected coin"
+                message=f"{network.name} network is not valid for selected currency"
             )
 
         # check shop validation
@@ -1060,7 +1061,7 @@ class SelfWithdrawalViewSet(
         serializer.validated_data["fiat_amount"] *= 10 ** PRICE_DECIMALS
         expected_amount = (
             serializer.validated_data["fiat_amount"] /
-            coin.price * 10 ** coin.decimals
+            currency.price * 10 ** currency.decimals
         )
         serializer.validated_data["expected_crypto"] = expected_amount
 
@@ -1072,13 +1073,13 @@ class SelfWithdrawalViewSet(
         serializer.validated_data["expected_crypto"] = expected_amount
         withdrawal = serializer.save()
 
-        real_expected_amount = expected_amount / 10 ** coin.decimals
+        real_expected_amount = expected_amount / 10 ** currency.decimals
         # add to queue to be processed by binance
         withdraw_queue.publish({
             'withdrawal_id': str(withdrawal.id),
-            'coin': coin.name,
+            'currency': currency.name,
             'network': network.name,
-            'amount': round(real_expected_amount, coin.decimals),
+            'amount': round(real_expected_amount, currency.decimals),
             'address': serializer.validated_data["address"],
         })
 

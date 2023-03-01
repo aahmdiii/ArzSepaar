@@ -12,7 +12,7 @@ class ShopManager(Manager):
         return self.get(name=name)
 
 
-class CoinManager(Manager):
+class CurrencyManager(Manager):
     def get_by_natural_key(self, code: str) -> Model:
         return self.get(code=code)
 

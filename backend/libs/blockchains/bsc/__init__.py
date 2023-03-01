@@ -98,7 +98,7 @@ class BSCAdapter(BlockchainAdapterInterface):
 
         return block
 
-    def send_tx(self, *, priv_key: str, sender: str, receiver: str, amount: int, coin: str = "",
+    def send_tx(self, *, priv_key: str, sender: str, receiver: str, amount: int, currency: str = "",
                 memo: int = None) -> str:
         account: LocalAccount = self.w3.eth.account.privateKeyToAccount(priv_key)
         gas_price = self.w3.eth.gas_price
@@ -109,7 +109,7 @@ class BSCAdapter(BlockchainAdapterInterface):
             "chainId": 56,
         }
 
-        if not coin or coin == "BNB":
+        if not currency or currency == "BNB":
             tx_dict |= {
                 "to": receiver,
                 "value": amount,
@@ -119,7 +119,7 @@ class BSCAdapter(BlockchainAdapterInterface):
             tx_dict["gas"] = gas
             tx_dict["value"] = amount - (gas * gas_price)
         else:
-            contract_addresses = CONTRACT_ADDRESSES[coin]
+            contract_addresses = CONTRACT_ADDRESSES[currency]
             tx_dict = self._generate_contract_tx_dict(
                 account=account,
                 to=receiver,
@@ -144,7 +144,7 @@ class BSCAdapter(BlockchainAdapterInterface):
                 "sender": Web3.toChecksumAddress(transaction["from"]),
                 "receiver": Web3.toChecksumAddress(transaction['to']),
                 "amount": transaction['value'],
-                "coin": "BNB",
+                "currency": "BNB",
             }
 
         data = transaction["input"]
@@ -171,7 +171,7 @@ class BSCAdapter(BlockchainAdapterInterface):
             'sender': Web3.toChecksumAddress(transaction["from"]),
             'receiver': Web3.toChecksumAddress(to),
             'amount': amount,
-            "coin": CONTRACT_ADDRESSES_REVERSED[contract_address],
+            "currency": CONTRACT_ADDRESSES_REVERSED[contract_address],
         }
 
     def _generate_contract_tx_dict(self, account: LocalAccount, to: str, value: int, contract_address: str) -> dict:
@@ -236,7 +236,7 @@ class BSCAdapter(BlockchainAdapterInterface):
                 "sender": Web3.toChecksumAddress(vin["addresses"][0]),
                 "receiver": Web3.toChecksumAddress(vout["addresses"][0]),
                 "amount": vout['value'],
-                "coin": "BNB",
+                "currency": "BNB",
                 "time": time
             }
 
@@ -264,6 +264,6 @@ class BSCAdapter(BlockchainAdapterInterface):
             'sender': Web3.toChecksumAddress(vin["addresses"][0]),
             'receiver': Web3.toChecksumAddress(to),
             'amount': amount,
-            "coin": CONTRACT_ADDRESSES_REVERSED[contract_address],
+            "currency": CONTRACT_ADDRESSES_REVERSED[contract_address],
             "time": time
         }

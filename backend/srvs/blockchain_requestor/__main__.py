@@ -50,7 +50,7 @@ def callback(request: Request):
                 "sender": transaction["sender"],
                 "receiver": transaction["receiver"],
                 "amount": transaction["amount"],
-                "coin": transaction["coin"],
+                "currency": transaction["currency"],
             }
             # TODO: update "send_transaction" method so be compatible with new types
             result = blockchain.send_transaction(
@@ -82,7 +82,7 @@ def callback(request: Request):
                 "sender": BANK_ADDRESS,
                 "receiver": transaction["receiver"],
                 "amount": transaction["amount"],
-                "coin": transaction["coin"],
+                "currency": transaction["currency"],
             }
             result = blockchain.send_transaction(
                 priv_key=BANK_PRIVATE_KEY,
