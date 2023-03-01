@@ -78,6 +78,7 @@ from backend.srvs.gateway.gateway.crypto.settings import (
     PERCENTAGE_DECIMAL_PLACES,
     ROUND_DECIMAL,
 )
+from backend.srvs.gateway.gateway.crypto.utils import random_reference
 
 hooker = HookerAdapter(rabbit_url=RABBIT_URL, queue=HOOKER_QUEUE)
 binance = BinanceApiAdapter(BINANCE_API_URL)
@@ -457,7 +458,7 @@ class Payment(BaseAbstractModel):
     rate: BigIntegerField[int] = BigIntegerField()
     reference: TextField[str] = TextField(
         null=True,
-        default=secrets.token_hex(5),
+        default=random_reference,
     )
     fixed_rate: BooleanField = BooleanField()
     fee_paid_by_user: BooleanField = BooleanField()

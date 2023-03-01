@@ -1,3 +1,5 @@
+import secrets
+
 from rest_framework.exceptions import AuthenticationFailed
 from rest_framework.fields import CharField
 from rest_framework.serializers import ModelSerializer
@@ -24,3 +26,7 @@ class ModelWithPasswordSerializer(ModelSerializer):
     def update(self, instance, validated_data):
         self._check_password(validated_data)
         return super().update(instance, validated_data)
+
+
+def random_reference():
+    return secrets.token_hex(5)
