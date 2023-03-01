@@ -1,0 +1,26 @@
+from rest_framework.exceptions import AuthenticationFailed
+from rest_framework.fields import CharField
+from rest_framework.serializers import ModelSerializer
+
+
+class ModelWithPasswordSerializer(ModelSerializer):
+    password: CharField = CharField(
+        max_length=128,
+        required=True,
+        write_only=True,
+    )
+
+    def _check_password(self, validated_data):
+        password = validated_data.get("password")
+        user = self.context['request'].user
+        is_valid = user.check_password(password)
+        if not is_valid:
+            raise AuthenticationFailed(detail="wrong password")
+
+    def create(self, validated_data):
+        self._check_password(validated_data)
+        return super().create(validated_data)
+
+    def update(self, instance, validated_data):
+        self._check_password(validated_data)
+        return super().update(instance, validated_data)

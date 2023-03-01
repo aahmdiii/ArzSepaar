@@ -39,6 +39,9 @@ from backend.srvs.gateway.gateway.crypto.settings import (
     PERCENTAGE_MAX_DIGITS,
     ROUND_DECIMAL,
 )
+from backend.srvs.gateway.gateway.crypto.utils import (
+    ModelWithPasswordSerializer,
+)
 
 
 class BaseSerializer(ModelSerializer):
@@ -401,15 +404,9 @@ class SelfShopSerializer(ShopSerializer):
     owner = HiddenField(default=CurrentUserDefault())
 
 
-class SelfShopCreateWithPasswordSerializer(Serializer):
-    name: RegexField = RegexField("^[a-zA-Z1-9 ]{2,32}$", required=True)
-    password: CharField = CharField(max_length=128, required=True)
-
-
-class SelfShopUpdateWithPasswordSerializer(Serializer):
+class SelfShopWithPasswordSerializer(ModelWithPasswordSerializer):
     name: RegexField = RegexField("^[a-zA-Z1-9 ]{2,32}$", required=False)
     active: BooleanField = BooleanField(required=False)
-    password: CharField = CharField(max_length=128, required=True)
     webhook_url: URLField = URLField(max_length=500, required=False)
     underpaid_threshold: DecimalField = DecimalField(
         decimal_places=PERCENTAGE_DECIMAL_PLACES,
@@ -427,6 +424,19 @@ class SelfShopUpdateWithPasswordSerializer(Serializer):
     )
     fixed_rate: BooleanField = BooleanField(required=False)
     fee_paid_by_user: BooleanField = BooleanField(required=False)
+
+    class Meta:
+        model = Shop
+        fields = [
+            "name",
+            "active",
+            "webhook_url",
+            "underpaid_threshold",
+            "overpaid_threshold",
+            "fixed_rate",
+            "fee_paid_by_user",
+            "password",
+        ]
 
 
 class SelfShopBalanceSerializer(Serializer):

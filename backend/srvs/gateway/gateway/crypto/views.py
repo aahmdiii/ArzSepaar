@@ -1,6 +1,5 @@
 import csv
 import datetime
-import json
 from datetime import timedelta
 from uuid import uuid4
 
@@ -19,7 +18,7 @@ from django.db.models import (
 from django.db.models.functions import (
     Cast,
 )
-from django.http import QueryDict, HttpResponse
+from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django_filters.rest_framework import DjangoFilterBackend
@@ -89,8 +88,7 @@ from backend.srvs.gateway.gateway.crypto.serializers import (
     SelfShopNetworkPercentageSerializer,
     SelfShopMonthlyAverageSerializer,
     SelfShopSerializer,
-    SelfShopCreateWithPasswordSerializer,
-    SelfShopUpdateWithPasswordSerializer,
+    SelfShopWithPasswordSerializer,
     SelfShopBalanceSerializer,
     SelfWithdrawalSerializer,
     PublicFeeSerializer,
@@ -675,10 +673,13 @@ class SelfInvoiceViewSet(ReadOnlyModelViewSet):
         url_path="export"
     )
     def export(self, request: Request) -> HttpResponse:
+        _ = request
+        del request
+
         # TODO: maybe renderer classes
         # TODO: Check filterset
         serializer = SelfInvoiceSerializer(self.get_queryset(), many=True)
-        data: list = serializer.data
+        data = serializer.data
 
         response = HttpResponse(content_type='text/csv')
         response['Content-Disposition'] = 'attachment; filename="export.csv"'
@@ -775,10 +776,10 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         invoices_grouped_by = countable_invoices \
             .values("payment__network") \
             .annotate(
-            network_total=Sum("amount") / (10 ** PRICE_DECIMALS),
-            network_name=F("payment__network__name"),
-            currency_code=F("payment__currency__code"),
-        )
+                network_total=Sum("amount") / (10 ** PRICE_DECIMALS),
+                network_name=F("payment__network__name"),
+                currency_code=F("payment__currency__code"),
+            )
 
         invoices_grouped_by_extended = invoices_grouped_by.annotate(
             network_total_float=Cast(
@@ -804,40 +805,29 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
     @action(
         methods=["post"],
         detail=False,
-        serializer_class=SelfShopCreateWithPasswordSerializer,
+        serializer_class=SelfShopWithPasswordSerializer,
         url_path="create-with-password",
     )
     def create_with_password(self, request: Request) -> Response:
-        validator_serializer = SelfShopCreateWithPasswordSerializer(
-            data=request.data,
-        )
-        validator_serializer.is_valid(raise_exception=True)
-
-        request_data = request.data  # We need to do this to avoid type error!
-        if isinstance(request_data, QueryDict):
-            data = request_data.dict()
-        else:
-            data = dict(request_data)
-        password = data.pop("password")
-        is_valid = self.request.user.check_password(password)
-        if not is_valid:
-            return Response(None, status=status.HTTP_403_FORBIDDEN)
-
         data = {
-            **data,
+            **request.data,
             "owner": request.user.id,
             "active": True,
         }
 
-        serializer = ShopSerializer(data=data)
+        serializer = SelfShopWithPasswordSerializer(
+            data=data,
+            context={'request': request},
+        )
         serializer.is_valid(raise_exception=True)
         serializer.save()
+
         return Response(serializer.data, status=HTTP_201_CREATED)
 
     @action(
         methods=["post"],
         detail=True,
-        serializer_class=SelfShopUpdateWithPasswordSerializer,
+        serializer_class=SelfShopWithPasswordSerializer,
         url_path="update-with-password",
     )
     def update_with_password(
@@ -846,43 +836,15 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         pk=None,
     ) -> Response:
         instance: Shop = get_object_or_404(Shop, pk=pk)
-        # TODO: need refactor
-        validator_serializer = SelfShopUpdateWithPasswordSerializer(
-            data=request.data,
-        )
-        validator_serializer.is_valid(raise_exception=True)
-
-        request_data = request.data  # We need to do this to avoid type error!
-        if isinstance(request_data, QueryDict):
-            data = request_data.dict()
-        else:
-            data = dict(request_data)
-
-        password = data.pop("password")
-        is_valid = self.request.user.check_password(password)
-        if not is_valid:
-            return Response(None, status=status.HTTP_403_FORBIDDEN)
-
-        data = {**data, "owner": request.user.id}
-
-        # if boolean value is False
-        # it will not be sent to ViewSet
-        if "active" not in data:
-            data["active"] = False
-
-        if not data["name"]:
-            data["name"] = instance.name
-
-        if not data["webhook_url"]:
-            data["webhook_url"] = instance.webhook_url
-
-        serializer = ShopSerializer(
+        serializer = SelfShopWithPasswordSerializer(
             instance=instance,
-            data=data
+            data=request.data,
+            context={'request': request},
         )
         serializer.is_valid(raise_exception=True)
         serializer.save()
-        return Response(serializer.data, status=HTTP_201_CREATED)
+
+        return Response(serializer.data, status=HTTP_200_OK)
 
     @action(
         detail=True,
