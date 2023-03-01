@@ -37,6 +37,7 @@ from backend.srvs.gateway.gateway.crypto.settings import (
     PRICE_DECIMALS,
     PERCENTAGE_DECIMAL_PLACES,
     PERCENTAGE_MAX_DIGITS,
+    ROUND_DECIMAL,
 )
 
 
@@ -56,7 +57,6 @@ class BaseInvoiceSerializer(Serializer):
     id: UUIDField = UUIDField(read_only=True)
     status: CharField = CharField(source='get_status_display', read_only=True)
     amount: SerializerMethodField = SerializerMethodField(read_only=True)
-    received_fiat: SerializerMethodField = SerializerMethodField(read_only=True)
     description: CharField = CharField(read_only=True)
     price_currency_code: CharField = SerializerMethodField()
 
@@ -67,12 +67,7 @@ class BaseInvoiceSerializer(Serializer):
     @staticmethod
     def get_amount(obj: Invoice):
         standard_amount = obj.standard_amount()
-        return f"{standard_amount:.18f}"
-
-    @staticmethod
-    def get_received_fiat(obj: Invoice):
-        standard_received_fiat = obj.standard_received_fiat()
-        return f"{standard_received_fiat:.18f}"
+        return f"{standard_amount:.{ROUND_DECIMAL}f}"
 
 
 class EmptySerializer(Serializer):
@@ -435,7 +430,7 @@ class SelfShopUpdateWithPasswordSerializer(Serializer):
 
 
 class SelfShopBalanceSerializer(Serializer):
-    balance: IntegerField = IntegerField()
+    balance: DecimalField = DecimalField(max_digits=20, decimal_places=2)
 
 
 class SelfShopMonthlyAverageSerializer(Serializer):
@@ -481,6 +476,10 @@ class SelfInvoiceSerializer(BaseInvoiceSerializer):
     payment_address: SerializerMethodField = SerializerMethodField()
     deposit_hash: SerializerMethodField = SerializerMethodField()
     deposit_block_date: SerializerMethodField = SerializerMethodField()
+    rate: CharField = CharField(
+        source='standard_rate',
+    )
+    reference: SerializerMethodField = SerializerMethodField()
 
     @staticmethod
     def get_deposit_block_date(obj: Invoice):
@@ -528,6 +527,12 @@ class SelfInvoiceSerializer(BaseInvoiceSerializer):
         return obj.payment.network.name
 
     @staticmethod
+    def get_reference(obj: Invoice):
+        if not hasattr(obj, 'payment'):
+            return None
+        return obj.payment.reference
+
+    @staticmethod
     def get_currency_name(obj: Invoice):
         if not hasattr(obj, 'payment'):
             return None
@@ -545,7 +550,7 @@ class SelfInvoiceSerializer(BaseInvoiceSerializer):
             return None
 
         expected_crypto = obj.payment.standardize_crypto(obj.payment.expected_crypto)
-        return f"{expected_crypto:.18f}"
+        return f"{expected_crypto:.{ROUND_DECIMAL}f}"
 
     @staticmethod
     def get_received_crypto(obj: Invoice):
@@ -553,7 +558,7 @@ class SelfInvoiceSerializer(BaseInvoiceSerializer):
             return None
 
         received_crypto = obj.payment.standardize_crypto(obj.payment.received_crypto)
-        return f"{received_crypto:.18f}"
+        return f"{received_crypto:.{ROUND_DECIMAL}f}"
 
 
 class SelfExchangeSerializer(ModelSerializer):

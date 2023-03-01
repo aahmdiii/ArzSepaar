@@ -174,7 +174,7 @@ def calculate_total_transactions_income(shop_id: str) -> int:
         withdrawals_total_worth /= (10 ** PRICE_DECIMALS)
         withdrawals_total_worth_int = withdrawals_total_worth
 
-    balance = int(invoices_total_worth_int) - int(withdrawals_total_worth_int)
+    balance = invoices_total_worth_int - withdrawals_total_worth_int
     return balance
 
 

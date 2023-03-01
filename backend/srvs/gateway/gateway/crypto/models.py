@@ -76,6 +76,7 @@ from backend.srvs.gateway.gateway.crypto.settings import (
     INVOICE_EXPIRATION,
     PERCENTAGE_MAX_DIGITS,
     PERCENTAGE_DECIMAL_PLACES,
+    ROUND_DECIMAL,
 )
 
 hooker = HookerAdapter(rabbit_url=RABBIT_URL, queue=HOOKER_QUEUE)
@@ -304,15 +305,11 @@ class Invoice(BaseAbstractModel):
     def standard_amount(self) -> float:
         return float(self.amount / (10 ** PRICE_DECIMALS))
 
-    def standard_received_fiat(self) -> float:
+    def standard_rate(self):
         if not hasattr(self, 'payment'):
             return 0
-
-        received_fiat = (
-                            (self.payment.received_crypto - self.payment.fee_crypto) /
-                            10 ** self.payment.currency.decimals
-                        ) * self.payment.rate
-        return float(received_fiat / (10 ** PRICE_DECIMALS))
+        rate = self.payment.rate / (10 ** PRICE_DECIMALS)
+        return f"{rate:.{ROUND_DECIMAL}f}"
 
     def __str__(self) -> str:
         return f"${self.amount} {self.shop.name}"
@@ -356,7 +353,7 @@ class Invoice(BaseAbstractModel):
                 "id": str(self.id),
                 "status": status,
                 "expected_fiat": f"{self.standard_amount():.18f}",
-                "received_fiat": f"{self.standard_received_fiat():.18f}",
+                "rate": self.standard_rate(),
                 "expected_crypto": expected_crypto,
                 "received_crypto": received_crypto,
                 "network_name": network_name,
@@ -546,16 +543,26 @@ class Payment(BaseAbstractModel):
                 network=self.network
             ).fee
             if self.network.native_currency != self.currency:
-                fee_crypto = fee_crypto * 2
+                fee_crypto = fee_crypto * 3
 
             self.fee_crypto = (fee_crypto * native_rate) / rate
-            self.fee_crypto += self.invoice_crypto * self.currency.fluctuate
+            self.fee_crypto += int(self.invoice_crypto * self.currency.fluctuate)
 
             self.rate = rate
+
+            decimal_diff = self.currency.decimals - ROUND_DECIMAL
+            denominator = 1
+            if decimal_diff > 0:
+                denominator = 10 ** decimal_diff
+
+            expected_crypto: int
             if self.fee_paid_by_user:
-                self.expected_crypto = self.fee_crypto + self.invoice_crypto
+                expected_crypto = self.fee_crypto + self.invoice_crypto
             else:
-                self.expected_crypto = self.invoice_crypto
+                expected_crypto = self.invoice_crypto
+
+            expected_crypto = int(expected_crypto / denominator) * denominator
+            self.expected_crypto = expected_crypto
 
             self.invoice.save()
 
