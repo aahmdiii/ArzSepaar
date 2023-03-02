@@ -295,6 +295,10 @@ class Invoice(BaseAbstractModel):
         related_name="invoices",
         db_index=True,
     )
+    reference: TextField[str] = TextField(
+        null=True,
+        default=random_reference,
+    )
 
     objects = InvoiceManager()
 
@@ -455,10 +459,6 @@ class Payment(BaseAbstractModel):
         decimal_places=CRYPTO_DECIMAL_PLACES,
     )
     rate: BigIntegerField[int] = BigIntegerField()
-    reference: TextField[str] = TextField(
-        null=True,
-        default=random_reference,
-    )
     fixed_rate: BooleanField = BooleanField()
     fee_paid_by_user: BooleanField = BooleanField()
 

@@ -472,6 +472,7 @@ class SelfShopGenerateInvoiceSerializer(Serializer):
 
 
 class SelfInvoiceSerializer(BaseInvoiceSerializer):
+    reference: CharField = CharField(read_only=True)
     created_at: DateTimeField = DateTimeField(read_only=True)
     modified_at: DateTimeField = DateTimeField(read_only=True)
     description: CharField = CharField(read_only=True)
@@ -480,7 +481,6 @@ class SelfInvoiceSerializer(BaseInvoiceSerializer):
     payment_received_amount: SerializerMethodField = SerializerMethodField()
     payment_outcome_amount: SerializerMethodField = SerializerMethodField()
     payment_address: SerializerMethodField = SerializerMethodField()
-    payment_reference: SerializerMethodField = SerializerMethodField()
     payment_fixed_rate: SerializerMethodField = SerializerMethodField()
     payment_fee_paid_by_user: SerializerMethodField = SerializerMethodField()
     payment_rate: DecimalField = DecimalField(
@@ -530,12 +530,6 @@ class SelfInvoiceSerializer(BaseInvoiceSerializer):
         if not hasattr(obj, 'payment'):
             return None
         return obj.payment.fee_paid_by_user
-
-    @staticmethod
-    def get_payment_reference(obj: Invoice):
-        if not hasattr(obj, 'payment'):
-            return None
-        return obj.payment.reference
 
     @staticmethod
     def get_payment_amount(obj: Invoice):
