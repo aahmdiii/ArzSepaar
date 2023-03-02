@@ -489,10 +489,10 @@ class SelfInvoiceSerializer(BaseInvoiceSerializer):
         decimal_places=ROUND_DECIMAL,
     )
     deposit_hash: SerializerMethodField = SerializerMethodField()
-    deposit_block_date: SerializerMethodField = SerializerMethodField()
+    deposited_at: SerializerMethodField = SerializerMethodField()
 
     @staticmethod
-    def get_deposit_block_date(obj: Invoice):
+    def get_deposited_at(obj: Invoice):
         if not hasattr(obj, 'payment') or not obj.payment.deposits.exists():
             return None
         return obj.payment.deposits.first().block_date
