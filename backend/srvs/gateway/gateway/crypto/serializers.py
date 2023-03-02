@@ -38,6 +38,7 @@ from backend.srvs.gateway.gateway.crypto.settings import (
     PERCENTAGE_DECIMAL_PLACES,
     PERCENTAGE_MAX_DIGITS,
     ROUND_DECIMAL,
+    CRYPTO_MAX_DIGITS,
 )
 from backend.srvs.gateway.gateway.crypto.utils import (
     ModelWithPasswordSerializer,
@@ -486,8 +487,10 @@ class SelfInvoiceSerializer(BaseInvoiceSerializer):
     payment_address: SerializerMethodField = SerializerMethodField()
     deposit_hash: SerializerMethodField = SerializerMethodField()
     deposit_block_date: SerializerMethodField = SerializerMethodField()
-    rate: CharField = CharField(
+    rate: DecimalField[int] = DecimalField(
         source='standard_rate',
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
     )
     reference: SerializerMethodField = SerializerMethodField()
 

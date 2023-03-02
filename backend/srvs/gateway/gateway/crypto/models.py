@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import decimal
-import secrets
 from datetime import timedelta, datetime
 from time import sleep
 from typing import List
@@ -306,11 +305,11 @@ class Invoice(BaseAbstractModel):
     def standard_amount(self) -> float:
         return float(self.amount / (10 ** PRICE_DECIMALS))
 
-    def standard_rate(self):
+    def standard_rate(self) -> float:
         if not hasattr(self, 'payment'):
-            return 0
-        rate = self.payment.rate / (10 ** PRICE_DECIMALS)
-        return f"{rate:.{ROUND_DECIMAL}f}"
+            return 0.0
+
+        return self.payment.rate / (10 ** PRICE_DECIMALS)
 
     def __str__(self) -> str:
         return f"${self.amount} {self.shop.name}"
