@@ -479,6 +479,7 @@ class SelfInvoiceSerializer(BaseInvoiceSerializer):
     payment_currency: SerializerMethodField = SerializerMethodField()
     payment_amount: SerializerMethodField = SerializerMethodField()
     payment_received_amount: SerializerMethodField = SerializerMethodField()
+    payment_outcome_amount: SerializerMethodField = SerializerMethodField()
     payment_address: SerializerMethodField = SerializerMethodField()
     payment_reference: SerializerMethodField = SerializerMethodField()
     payment_fixed_rate: SerializerMethodField = SerializerMethodField()
