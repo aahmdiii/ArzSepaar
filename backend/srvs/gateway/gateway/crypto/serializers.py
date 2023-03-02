@@ -62,10 +62,10 @@ class BaseInvoiceSerializer(Serializer):
     status: CharField = CharField(source='get_status_display', read_only=True)
     amount: SerializerMethodField = SerializerMethodField(read_only=True)
     description: CharField = CharField(read_only=True)
-    standard_currency: CharField = SerializerMethodField()
+    currency: CharField = SerializerMethodField()
 
     @staticmethod
-    def get_standard_currency(obj: Invoice):
+    def get_currency(obj: Invoice):
         return obj.price_currency.code.upper()
 
     @staticmethod
@@ -476,7 +476,7 @@ class SelfInvoiceSerializer(BaseInvoiceSerializer):
     created_at: DateTimeField = DateTimeField(read_only=True)
     modified_at: DateTimeField = DateTimeField(read_only=True)
     description: CharField = CharField(read_only=True)
-    payment_standard_currency: SerializerMethodField = SerializerMethodField()
+    payment_currency: SerializerMethodField = SerializerMethodField()
     payment_amount: SerializerMethodField = SerializerMethodField()
     payment_received_amount: SerializerMethodField = SerializerMethodField()
     payment_address: SerializerMethodField = SerializerMethodField()
@@ -516,7 +516,7 @@ class SelfInvoiceSerializer(BaseInvoiceSerializer):
         return obj.payment.fixed_rate
 
     @staticmethod
-    def get_payment_standard_currency(obj: Invoice):
+    def get_payment_currency(obj: Invoice):
         if not hasattr(obj, 'payment'):
             return None
 
