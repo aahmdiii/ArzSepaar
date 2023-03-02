@@ -553,6 +553,16 @@ class SelfInvoiceSerializer(BaseInvoiceSerializer):
         received_crypto = obj.payment.standardize_crypto(obj.payment.received_crypto)
         return f"{received_crypto:.{ROUND_DECIMAL}f}"
 
+    @staticmethod
+    def get_payment_outcome_amount(obj: Invoice):
+        if not hasattr(obj, 'payment'):
+            return None
+
+        outcome_amount = obj.payment.standardize_crypto(
+            obj.payment.received_crypto - obj.payment.fee_crypto,
+        )
+
+        return f"{outcome_amount:.{ROUND_DECIMAL}f}"
 
 class SelfExchangeSerializer(ModelSerializer):
     network_name: CharField = CharField(source="network.name", read_only=True)
