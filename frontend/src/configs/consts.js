@@ -55,6 +55,10 @@ export const PAYMENTS_STATUS_OPTIONS = [
   { id: 7, value: "Refunding" },
   { id: 8, value: "Refunded" },
   { id: 9, value: "Canceled" },
+  { id: 10, value: "Delayed" },
+  { id: 11, value: "Underpaid" },
+  { id: 12, value: "Overpaid" },
+  { id: 13, value: "Multiple" },
 ];
 
 export const COIN_STATUS = {
@@ -68,6 +72,10 @@ export const COIN_STATUS = {
   Refunding: 7,
   Refunded: 8,
   Canceled: 9,
+  Delayed: 10,
+  Underpaid: 11,
+  Overpaid: 12,
+  Multiple: 13,
 };
 export const PAYMENTS_CURRENCY_OPTIONS = [
   { value: "All currencies" },

@@ -6,22 +6,20 @@ import {
   NETWORK_PERCENTAGE,
   PROFILE,
   PUBLIC_SHOPS,
-  COINS,
   ORDERS,
-  GENERATE,
   ORDER,
   SESSIONS,
-  ORDERS_PER_PAGE,
   CREATE_WITH_PASSWORD,
   UPDATE_WITH_PASSWORD,
   UPDATE_WITH_PASSWORD_SHOP,
   WITHDRAWALS,
-  ORDERINSTANCE,
   ORDER_INSTANCE,
   GENERATE_PAYMENT,
   GENERATE_TOKEN,
   WITHDRAWALS_PER_PAGE,
-  GENERATE_ORDER,
+  INVOICES_PER_PAGE,
+  CURRENCIES,
+  GENERATE_INVOICE,
 } from "../configs/urls";
 
 export const getShops = () => {
@@ -96,9 +94,9 @@ export const getPublicShops = () => {
     });
 };
 
-export const getCoins = () => {
+export const getCurrencies = () => {
   return axios
-    .get(COINS(), { withCredentials: true })
+    .get(CURRENCIES(), { withCredentials: true })
     .then((res) => {
       return res.data;
     })
@@ -120,9 +118,9 @@ export const getOrder = (id) => {
     });
 };
 
-export const getOrders = (shop, perPage, page, status, currency, reference, startDateString, endDateString) => {
+export const getInvoices = (shop, perPage, page, status, currency, reference, startDateString, endDateString) => {
   return axios
-    .get(ORDERS_PER_PAGE(shop, perPage, page, status, currency || "", reference || "", startDateString || "", endDateString || ""), {
+    .get(INVOICES_PER_PAGE(shop, perPage, page, status || "", currency || "", reference || "", startDateString || "", endDateString || ""), {
       withCredentials: true,
     })
     .then((res) => {
@@ -133,7 +131,7 @@ export const getOrders = (shop, perPage, page, status, currency, reference, star
 
 export const getWithdrawals = (shop, perPage, page, status, currency, reference, startDateString, endDateString) => {
   return axios
-    .get(WITHDRAWALS_PER_PAGE(shop, perPage, page, status, currency || "", reference || "", startDateString || "", endDateString || ""), {
+    .get(WITHDRAWALS_PER_PAGE(shop, perPage, page, status || "", currency || "", reference || "", startDateString || "", endDateString || ""), {
       withCredentials: true,
     })
     .then((res) => {
@@ -175,9 +173,9 @@ export const generatePayment = (id, data) => {
     });
 };
 
-export const generateOrder = (id, data) => {
+export const generateInvoice = (id, data) => {
   return axios
-    .post(GENERATE_ORDER(id), data, { withCredentials: true })
+    .post(GENERATE_INVOICE(id), data, { withCredentials: true })
     .then((res) => {
       return res.data;
     })

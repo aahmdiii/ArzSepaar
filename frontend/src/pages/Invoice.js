@@ -29,7 +29,6 @@ const Invoice = () => {
 
   useEffect(() => {
     getOrder(id).then((res) => {
-      console.log("RES", res.detail);
       const now = moment();
       const date = moment(res.due_date);
       var diff = date.diff(now);
@@ -37,7 +36,6 @@ const Invoice = () => {
       setData(res);
 
       if (res.error) {
-        console.log("statuss", res.msg.status);
         setStatusErr(res.msg.status);
       } else setStatusErr(200);
     });

@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.min.css";
 import InCompletedImg from "../media/png/uncheck-mark.png";
-import { getShops, generateOrder } from "../apis";
+import { getShops, generateOrder, generateInvoice, getCurrencies } from "../apis";
 import Button from "../components/elements/button";
 import DropDownList from "../components/elements/drop-down-list";
 import InputField from "../components/elements/input-field";
@@ -12,6 +12,8 @@ import { isNumber } from "lodash";
 const SelectShop = () => {
   const history = useNavigate();
   const [data, setData] = useState([]);
+  const [currencies, setCurrencies] = useState([]);
+  const [currency, setCurrency] = useState();
   const [shop, setShop] = useState({});
   const [value, setValue] = useState();
 
@@ -25,20 +27,23 @@ const SelectShop = () => {
       notify("Invalid input");
       return;
     }
-    const d = { amount: value };
-    generateOrder(shop.id, d).then((res) => history(`/payment/?id=${res.id}`));
+    const d = { amount: value, price_currency: currency.id };
+    generateInvoice(shop.id, d).then((res) => history(`/payment/?id=${res.id}`));
   };
 
   useEffect(() => {
     getShops().then((res) => {
-      console.log("res", res.data.results);
       setData(res.data.results);
+    });
+    getCurrencies().then((res) => {
+      setCurrencies(res.results);
     });
   }, []);
 
   return (
     <div>
-      <DropDownList title={"Select Shop"} list={data} setTitle={setShop} />
+      <DropDownList title={"Select shop"} list={data} setTitle={setShop} />
+      <DropDownList title={"Select currency"} list={currencies} setTitle={setCurrency} />
       <div style={{ width: 300, marginLeft: 20 }}>
         <InputField isNumber title="" placeholder="amount" setValue={setValue} />
       </div>

@@ -13,8 +13,8 @@ export const PROFILE = () => `${BASE_URL()}/profile/`;
 export const NETWORK_PERCENTAGE = (gt, lt) => `${BASE_URL()}/shops/${getShopId()}/network-percentage/?ordering=-created_at__gt=${gt}`;
 // `${BASE_URL()}/orders/network-percentage/?shop=${getShopId()}&created_at__gt=${gt}&created_at__lt=${lt}`;
 export const ORDERS = (endpoint) => `${BASE_URL()}/shops/${getShopId()}/${endpoint}/`;
-export const ORDERS_PER_PAGE = (shop, perPage, page, status, currency, reference, startDateString, endDateString) =>
-  `${BASE_URL()}/orders/?shop=${shop}&ordering=-created_at&limit=${perPage}&offset=${
+export const INVOICES_PER_PAGE = (shop, perPage, page, status, currency, reference, startDateString, endDateString) =>
+  `${BASE_URL()}/invoices/?shop=${shop}&ordering=-created_at&limit=${perPage}&offset=${
     (page - 1) * perPage
   }&payment__coin__code=${currency}&reference=${reference}&status=${status}&created_at__gt=${startDateString}&created_at__lt=${endDateString}`;
 export const WITHDRAWALS_PER_PAGE = (shop, perPage, page, status, currency, reference, startDateString, endDateString) =>
@@ -28,12 +28,12 @@ export const UPDATE_WITH_PASSWORD_SHOP = (id) => `${BASE_URL()}/shops/${id}/upda
 export const UPDATE_WITH_PASSWORD = () => `${BASE_URL()}/profile/update-with-password/`;
 export const WITHDRAWALS = (data) => `${BASE_URL()}/withdrawals/`;
 //publics
-export const GENERATE_PAYMENT = (id) => `${BASE_PUBLIC_URL()}/orders/${id}/generate-payment/`;
+export const GENERATE_PAYMENT = (id) => `${BASE_PUBLIC_URL()}/invoices/${id}/generate-payment/`;
 export const GENERATE_TOKEN = () => `${BASE_URL()}/profile/generate-token/`;
-export const GENERATE_ORDER = (id) => `${BASE_URL()}/shops/${id}/generate-order/`;
-export const ORDER_INSTANCE = (id) => `${BASE_PUBLIC_URL()}/orders/${id}/`;
+export const GENERATE_INVOICE = (id) => `${BASE_URL()}/shops/${id}/generate-invoice/`;
+export const ORDER_INSTANCE = (id) => `${BASE_PUBLIC_URL()}/invoices/${id}/`;
 export const ORDER = (id) => `${BASE_PUBLIC_URL()}/payments/${id}/`;
-export const COINS = () => `${BASE_PUBLIC_URL()}/coins/?limit=100`;
+export const CURRENCIES = () => `${BASE_PUBLIC_URL()}/currencies/?limit=100`;
 export const PUBLIC_SHOPS = () => `${BASE_PRIVATE_URL()}/shops/`;
 export const SHOP = (id) => `${BASE_PUBLIC_URL()}/shops/${id}/`;
 

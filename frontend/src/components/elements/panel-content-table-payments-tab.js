@@ -1,5 +1,6 @@
 import SearchBox from "./search-box";
 // import DropDownMenu from "./drop-down-menu";
+
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import CompletedImg from "../../media/png/check-mark.png";
@@ -8,7 +9,7 @@ import PendingImg from "../../media/png/pending-mark.png";
 import ArrowRightOutline from "./../../media/svg/arrow-circle-right-outline.svg";
 import BottomSheet from "./bottom-sheet";
 import { useEffect, useState } from "react";
-import { getCoins, getTransactions, getWithdrawals } from "../../apis";
+import { getCoins, getCurrencies, getInvoices, getTransactions, getWithdrawals } from "../../apis";
 import DropDownMenu from "./drop-down-menu";
 import SettingsSvg from "../../media/svg/levels_balance_settings.svg";
 import { getOrders } from "../../apis";
@@ -20,6 +21,9 @@ import Table from "./table-container";
 import moment from "moment/moment";
 import { useSelector } from "react-redux";
 import DropDownList from "./drop-down-list";
+import MenuBtn from "../../media/svg/menu-button-black.svg";
+import ExportFile from "./export-file";
+import TransactionInfo from "./transaction-info";
 const perPage = 7;
 const tableHead = [
   { item: "id" },
@@ -35,21 +39,21 @@ const Counter = { item: 1 };
 const PanelContentTablePaymentsDetail = ({ items }) => {
   const [isModal, setModal] = useState(false);
   const [TransactionId, setTransactionId] = useState("0");
-  const [TransactionData, setTransactionData] = useState([]);
+  // const [TransactionData, setTransactionData] = useState([]);
 
   const transactionModalHandler = (item) => {
-    getTransactions(item.id).then((res) => {
-      res?.results?.map((i) => (i.fiat_amount = Number(i.fiat_amount).toLocaleString("US-en") + " $"));
-      res?.results?.map((i) => (i.created_at = moment(i.created_at).format("HH:mm yyyy-mm-DD")));
-      setTransactionData(res?.results);
-    });
-    setTransactionId(item.reference);
+    // getTransactions(item.id).then((res) => {
+    //   res?.results?.map((i) => (i.fiat_amount = Number(i.fiat_amount).toLocaleString("US-en") + " $"));
+    //   res?.results?.map((i) => (i.created_at = moment(i.created_at).format("HH:mm yyyy-mm-DD")));
+    //   setTransactionData(res?.results);
+    // });
+    setTransactionId(item);
     setModal(true);
   };
 
-  useEffect(() => {
-    if (!isModal) setTransactionData([]);
-  }, [isModal]);
+  // useEffect(() => {
+  //   if (!isModal) setTransactionData([]);
+  // }, [isModal]);
 
   return (
     <div className={"panel-content-table-payments-tab-table-wallet"}>
@@ -74,7 +78,7 @@ const PanelContentTablePaymentsDetail = ({ items }) => {
             <div className={`panel-content-table-payments-content-row ${Counter.item % 2 === 0 ? "dark-bg" : ""}`} key={index} id={item.reference}>
               <div className={`panel-content-table-payments-content ws`}> {item.reference}</div>
               <div className={`panel-content-table-payments-content ws`}>
-                {Number(item.expected_fiat).toLocaleString("US-en", { maximumFractionDigits: 2, minimumFractionDigits: 2 }) + " $"}
+                {Number(item.amount).toLocaleString("US-en", { maximumFractionDigits: 2, minimumFractionDigits: 2 }) + " $"}
               </div>
               <div className={`panel-content-table-payments-content wl`}>
                 {item?.coin_code && `${item.coin_code} (${item.network_name || ""}) `}
@@ -94,9 +98,7 @@ const PanelContentTablePaymentsDetail = ({ items }) => {
       {isModal && (
         <Modal setIsOpen={setModal} minWidth={750}>
           <div>
-            <div className="title-style-1">Transaction {TransactionId}</div>
-            <div className="title-style-3">List of addresses for this transaction</div>
-            <Table list={TransactionData} tableHead={TransactionTableHead} />
+            <TransactionInfo invoices={TransactionId} tableHead={TransactionTableHead} />
           </div>
         </Modal>
       )}
@@ -152,6 +154,7 @@ const PanelContentTablePaymentsTab = ({ setPages, page, setPage, tabs }) => {
   // const list = {"All Statuses": "All Statuses", "Completed": "Completed", "Canceled": "Canceled"}
   const [item, setItem] = useState();
   const [items, setItems] = useState();
+  const [openedExport, openExport] = useState(false);
   const [status, setStatus] = useState("All statuses");
   const [currency, setCurrency] = useState("All currencies");
   const [currencies, setCurrencies] = useState();
@@ -162,8 +165,8 @@ const PanelContentTablePaymentsTab = ({ setPages, page, setPage, tabs }) => {
   const [endDateString, setEndDateString] = useState(null);
   const { defaultShop } = useSelector((state) => state.app);
 
-  const getCurrencies = () => {
-    getCoins().then((res) => {
+  const getCurrenciesData = () => {
+    getCurrencies().then((res) => {
       const coins = res.results.map((item) => {
         const { name: value, ...rest } = item;
         return { value, ...rest };
@@ -184,7 +187,7 @@ const PanelContentTablePaymentsTab = ({ setPages, page, setPage, tabs }) => {
   // }, [date]);
 
   useEffect(() => {
-    getCurrencies();
+    getCurrenciesData();
   }, []);
 
   const getData = () => {
@@ -203,7 +206,7 @@ const PanelContentTablePaymentsTab = ({ setPages, page, setPage, tabs }) => {
         setItems(res.results);
       });
     } else {
-      getOrders(
+      getInvoices(
         defaultShop.id,
         perPage,
         page,
@@ -254,29 +257,43 @@ const PanelContentTablePaymentsTab = ({ setPages, page, setPage, tabs }) => {
               />
             </div>
           </div>
-          <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap" }}>
+          <div style={{ display: "flex", flexDirection: "row", alignItems: "center", flexWrap: "wrap" }}>
             <div style={{ width: 134, marginRight: 10, marginTop: 10 }}>
               <DropDownMenu itemsList={PAYMENTS_STATUS_OPTIONS} selectedItem={status} setSelectedItem={setStatus} />
             </div>
             <div style={{ width: 134, marginTop: 10 }}>
               <DropDownMenu itemsList={currencies} selectedItem={currency} setSelectedItem={setCurrency} />
             </div>
-            <div style={{ marginTop: 10 }}>
-              <DatePicker
-                className="desktop-only"
-                selected={startDate}
-                onChange={setDate}
-                startDate={startDate}
-                endDate={endDate}
-                selectsRange
-                // onChange={(date) => setDate(date)}
-                withPortal
-                customInput={
-                  <img src={require("../../media/svg/calendar.svg").default} alt={"calendar"} width={20} height={20} style={{ marginLeft: 20 }} />
-                }
-              />
+            <div
+              style={{
+                marginTop: 10,
+                width: 200,
+                display: "flex",
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "space-between",
+              }}
+            >
+              <div style={{ cursor: "pointer" }}>
+                <DatePicker
+                  className="desktop-only"
+                  selected={startDate}
+                  onChange={setDate}
+                  startDate={startDate}
+                  endDate={endDate}
+                  selectsRange
+                  withPortal
+                  customInput={
+                    <img src={require("../../media/svg/calendar.svg").default} alt={"calendar"} width={20} height={20} style={{ marginLeft: 20 }} />
+                  }
+                />
+              </div>
+              <div onClick={() => openExport((old) => !old)}>
+                <MoreDotsSvg className={"more-dot-icon"} />
+              </div>
             </div>
           </div>
+          {openedExport && <ExportFile shop={defaultShop} openExport={openExport} />}
           {/* <div className="mobile-only setting-container-mobile">
             <SettingsSvg className={"settings-icon"} />
             <MoreDotsSvg className={"more-dot-icon"} />

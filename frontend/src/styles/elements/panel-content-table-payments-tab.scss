@@ -46,13 +46,14 @@
 }
 
 .panel-content-table-filter-form {
+  position: relative;
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
   align-content: center;
   padding: 1rem;
   padding-top: 0;
-  width: 90%;
+  width: 100%;
 }
 
 .panel-content-table-payments-tab-table-head {
@@ -135,42 +136,46 @@
 }
 
 .New {
-  color: var(--orange-color) !important;
+  color: var(--panel-sidebar-header-color) !important;
 }
 
-.Pending {
-  color: var(--widget-header-color) !important;
+.Pending,
+.Confirming,
+.Refunding {
+  color: var(--busd) !important;
 }
 
-.Confirming {
-  color: var(--panel-sidebar-color) !important;
-}
-
-.Expired {
+.Expired,
+.Rejected,
+.Canceled {
   color: var(--incompleted-task-color) !important;
+}
+
+.Delayed,
+.Underpaid,
+.Overpaid,
+.Multiple {
+  color: var(--orange-color) !important;
 }
 
 .Completed {
   color: var(--completed-task-color) !important;
 }
 
-.Rejected {
-  color: var(--incompleted-task-color) !important;
-}
-
-.Refunding {
-  color: var(--panel-sidebar-header-color) !important;
-}
-
 .Refunded {
-  color: var(--panel-sidebar-header-color) !important;
-}
-
-.Canceled {
-  color: var(--red-color) !important;
+  color: var(--blue-color) !important;
 }
 
 
+
+
+
+// black or gray :          //New
+// yellow :  //PENDING, //CONFIRMING, //REFUNDING
+// red:            //EXPIRED, //REJECTED, //CANCELED
+// orange:     DELAYED, UNDERPAID, OVERPAID, MULTIPLE
+// green:      // COMPLETED
+// blue:         //REFUNDED
 
 .dark-bg {
   background-color: var(--panel-sidebar-background-color);

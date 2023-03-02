@@ -49,9 +49,6 @@ const AccountSettings = () => {
     password = p;
   };
 
-  const myCookie = Cookies.get();
-  console.log("tabstyle", myCookie);
-
   const onEditHandler = () => {
     if (locked) return;
     // const myCookie = Cookies.get("csrftoken");

@@ -5,7 +5,6 @@ import { setError } from "../redux/temp.slice";
 const DEBUG = process.env.NODE_ENV === "development";
 
 let APIKit = axios.create({
-  // baseURL: "",
   timeout: 30000,
 });
 
@@ -15,29 +14,16 @@ APIKit.interceptors.request.use(
       .split("; ")
       .find((row) => row.startsWith("csrftoken="))
       ?.split("=")[1];
-
-    // console.log("✉️ cookie", cookieValue);
-    // withCredentials: true,
-    //   headers: {
-    //     "X-CSRFToken": csrf,
-    //   },
     config.headers["X-CSRFToken"] = cookieValue;
-    // }
-    // if (DEBUG) console.info("✉️ ", config);
     return config;
   },
   (error) => {
-    // if (DEBUG)console.error("✉️ ", error);
-
     return Promise.reject(error);
   }
 );
 
 APIKit.interceptors.response.use(
   (res) => {
-    // if (res) {
-    //   console.log("Posted Successfully");
-    // }
     return res;
   },
   (err) => {

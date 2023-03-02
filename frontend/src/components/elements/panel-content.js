@@ -21,7 +21,7 @@ const PanelContent = ({ selectedItem, setSelectedItem }) => {
       setMonthly(res.average);
     });
     getStatistics("balance").then((res) => {
-      setTotal(res.balance);
+      setTotal(res?.balance || 0);
     });
   }, [defaultShop]);
 

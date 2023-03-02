@@ -10,7 +10,7 @@ export default function Panel({ children, loading, error, className }) {
 
   const { defaultShop } = useSelector((state) => state.app);
   const { errorScreen } = useSelector((state) => state.temp);
-  console.log("ErrScr", errorScreen);
+
   const getAllShops = () => {
     getShops().then((res) => {
       dispatch(setShops(res.data.results));

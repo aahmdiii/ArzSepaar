@@ -7,7 +7,7 @@ import { PROVIDER_PAYMENT_METHODS } from "../configs/consts";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { IoMdSearch } from "react-icons/io";
 import { IMG } from "../helpers/images";
-import { getCoins, getPublicShops, getShop, getOrderInstance, generatePayment } from "../apis";
+import { getCoins, getPublicShops, getShop, getOrderInstance, generatePayment, getCurrencies } from "../apis";
 import CompletedImg from "../media/png/check-mark.png";
 import InCompletedImg from "../media/png/uncheck-mark.png";
 import { ceilPrecised } from "../helpers/funcs";
@@ -35,7 +35,6 @@ const PaymentDetails = () => {
     });
 
   const filterBySearch = (event) => {
-    console.log("filterBySearch");
     const query = event.target.value;
     var updatedList = [...dataOrigin];
     updatedList = updatedList?.filter((item) => {
@@ -53,7 +52,7 @@ const PaymentDetails = () => {
     setLock(true);
     const data = {
       network: item.network.id,
-      coin: item.id,
+      currency: item.id,
     };
     generatePayment(id, data).then((res) => {
       if (res.address) history(`/invoice/?id=${res.id}`);
@@ -67,13 +66,11 @@ const PaymentDetails = () => {
   };
 
   useEffect(() => {
-    console.log("selectedTab", selectedTab);
     if (selectedTab === "Stable coins") {
       const updatedList = dataOrigin?.filter((i) => i.code === "USDT" || i.code === "BUSD" || i.code === "USDC");
       setData(updatedList);
     }
     if (selectedTab === "Popular") {
-      console.log("popular", dataOrigin);
       const updatedList = dataOrigin?.filter(
         (i) =>
           (i.code === "USDT" && i.network.name === "Tron") ||
@@ -93,7 +90,7 @@ const PaymentDetails = () => {
   }, [selectedTab, dataOrigin]);
 
   useEffect(() => {
-    Promise.all([getCoins(), getOrderInstance(id)]).then((res) => {
+    Promise.all([getCurrencies(), getOrderInstance(id)]).then((res) => {
       let flattenCoins = [];
       if (res[0].error || res[1].error) {
         if (res[0].error) setStatusErr(res[0].msg.status);
@@ -130,7 +127,7 @@ const PaymentDetails = () => {
             <p>Order amount</p>
             <div className="payment-amount-price">
               {/* {amount && amount === "undefined" ? 0 : amount} <span className="payment-amount-symbol">$</span> */}
-              {Number(orderInfo?.expected_fiat).toLocaleString("US-en", { maximumFractionDigits: 7, minimumFractionDigits: 2 })}
+              {Number(orderInfo?.amount).toLocaleString("US-en", { maximumFractionDigits: 7, minimumFractionDigits: 2 })}
               {/* {Math.ceil(Number(orderInfo?.fiat_amount) * 1000000) / 1000000} */}
               {/* {Math.ceil(Number(orderInfo?.fiat_amount) * 10000000) / 10000000} */}
               {/* {ceilPrecised(Number(orderInfo?.fiat_amount), 6)} */}

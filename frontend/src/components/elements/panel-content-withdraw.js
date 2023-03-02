@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
-import { getCoins, getNetworkPercentage, getStatistics, withdrawals } from "../../apis";
+import { getCoins, getCurrencies, getNetworkPercentage, getStatistics, withdrawals } from "../../apis";
 import { ToastContainer, toast } from "react-toastify";
 import DropDownMenu from "./drop-down-menu";
 import InputField from "./input-field";
@@ -42,7 +42,7 @@ const PanelContentWithdraw = ({ selectedTab, setSelectedTab, stateType, value, t
     });
   };
   useEffect(() => {
-    getCoins().then((res) => {
+    getCurrencies().then((res) => {
       let tether = res.results.filter((i) => i.name === "Tether")[0];
       setCoin(tether);
       setInputs({ ...inputs, coin: tether.id, network: tether.networks.find((i) => i.name === "Tron").id });
