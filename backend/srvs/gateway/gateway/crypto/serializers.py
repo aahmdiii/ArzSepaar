@@ -62,11 +62,11 @@ class BaseInvoiceSerializer(Serializer):
     status: CharField = CharField(source='get_status_display', read_only=True)
     amount: SerializerMethodField = SerializerMethodField(read_only=True)
     description: CharField = CharField(read_only=True)
-    price_currency_code: CharField = SerializerMethodField()
+    standard_currency: CharField = SerializerMethodField()
 
     @staticmethod
-    def get_price_currency_code(obj: Invoice):
-        return obj.price_currency.code
+    def get_standard_currency(obj: Invoice):
+        return obj.price_currency.code.upper()
 
     @staticmethod
     def get_amount(obj: Invoice):
@@ -473,26 +473,23 @@ class SelfShopGenerateInvoiceSerializer(Serializer):
 
 
 class SelfInvoiceSerializer(BaseInvoiceSerializer):
-    network_name: CharField = SerializerMethodField()
-    currency_name: CharField = SerializerMethodField()
-    currency_code: CharField = SerializerMethodField()
-    expected_crypto: SerializerMethodField = SerializerMethodField()
-    received_crypto: SerializerMethodField = SerializerMethodField()
     created_at: DateTimeField = DateTimeField(read_only=True)
     modified_at: DateTimeField = DateTimeField(read_only=True)
     description: CharField = CharField(read_only=True)
-    fixed_rate: SerializerMethodField = SerializerMethodField()
-    fee_paid_by_user: SerializerMethodField = SerializerMethodField()
-    full_name: SerializerMethodField = SerializerMethodField()
+    payment_standard_currency: SerializerMethodField = SerializerMethodField()
+    payment_expected_amount: SerializerMethodField = SerializerMethodField()
+    payment_received_amount: SerializerMethodField = SerializerMethodField()
     payment_address: SerializerMethodField = SerializerMethodField()
-    deposit_hash: SerializerMethodField = SerializerMethodField()
-    deposit_block_date: SerializerMethodField = SerializerMethodField()
-    rate: DecimalField[int] = DecimalField(
+    payment_reference: SerializerMethodField = SerializerMethodField()
+    payment_fixed_rate: SerializerMethodField = SerializerMethodField()
+    payment_fee_paid_by_user: SerializerMethodField = SerializerMethodField()
+    payment_rate: DecimalField = DecimalField(
         source='standard_rate',
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
     )
-    reference: SerializerMethodField = SerializerMethodField()
+    deposit_hash: SerializerMethodField = SerializerMethodField()
+    deposit_block_date: SerializerMethodField = SerializerMethodField()
 
     @staticmethod
     def get_deposit_block_date(obj: Invoice):
@@ -513,52 +510,35 @@ class SelfInvoiceSerializer(BaseInvoiceSerializer):
         return obj.payment.address
 
     @staticmethod
-    def get_fixed_rate(obj: Invoice):
+    def get_payment_fixed_rate(obj: Invoice):
         if not hasattr(obj, 'payment'):
             return None
         return obj.payment.fixed_rate
 
     @staticmethod
-    def get_full_name(obj: Invoice):
+    def get_payment_standard_currency(obj: Invoice):
         if not hasattr(obj, 'payment'):
             return None
+
         name = obj.payment.currency.code
         if obj.payment.network.token_standard:
             name += obj.payment.network.token_standard
         return str(name).upper()
 
     @staticmethod
-    def get_fee_paid_by_user(obj: Invoice):
+    def get_payment_fee_paid_by_user(obj: Invoice):
         if not hasattr(obj, 'payment'):
             return None
         return obj.payment.fee_paid_by_user
 
     @staticmethod
-    def get_network_name(obj: Invoice):
-        if not hasattr(obj, 'payment'):
-            return None
-        return obj.payment.network.name
-
-    @staticmethod
-    def get_reference(obj: Invoice):
+    def get_payment_reference(obj: Invoice):
         if not hasattr(obj, 'payment'):
             return None
         return obj.payment.reference
 
     @staticmethod
-    def get_currency_name(obj: Invoice):
-        if not hasattr(obj, 'payment'):
-            return None
-        return obj.payment.currency.name
-
-    @staticmethod
-    def get_currency_code(obj: Invoice):
-        if not hasattr(obj, 'payment'):
-            return None
-        return obj.payment.currency.code
-
-    @staticmethod
-    def get_expected_crypto(obj: Invoice):
+    def get_payment_expected_amount(obj: Invoice):
         if not hasattr(obj, 'payment'):
             return None
 
@@ -566,7 +546,7 @@ class SelfInvoiceSerializer(BaseInvoiceSerializer):
         return f"{expected_crypto:.{ROUND_DECIMAL}f}"
 
     @staticmethod
-    def get_received_crypto(obj: Invoice):
+    def get_payment_received_amount(obj: Invoice):
         if not hasattr(obj, 'payment'):
             return None
 
