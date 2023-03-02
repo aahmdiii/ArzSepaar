@@ -382,7 +382,6 @@ class PublicFeeSerializer(BaseSerializer):
             "network",
             "network_name",
             "fee",
-
         ]
 
 
@@ -564,6 +563,7 @@ class SelfInvoiceSerializer(BaseInvoiceSerializer):
         )
 
         return f"{outcome_amount:.{ROUND_DECIMAL}f}"
+
 
 class SelfExchangeSerializer(ModelSerializer):
     network_name: CharField = CharField(source="network.name", read_only=True)

@@ -298,19 +298,6 @@ class Invoice(BaseAbstractModel):
 
     objects = InvoiceManager()
 
-    @property
-    def payment(self) -> 'Payment':
-        raise NotImplementedError()
-
-    def standard_amount(self) -> float:
-        return float(self.amount / (10 ** PRICE_DECIMALS))
-
-    def standard_rate(self) -> float:
-        if not hasattr(self, 'payment'):
-            return 0.0
-
-        return self.payment.rate / (10 ** PRICE_DECIMALS)
-
     def __str__(self) -> str:
         return f"${self.amount} {self.shop.name}"
 
@@ -411,6 +398,19 @@ class Invoice(BaseAbstractModel):
             self.status = Invoice.Status.EXPIRED
         self.save()
 
+    @property
+    def payment(self) -> 'Payment':
+        raise NotImplementedError()
+
+    def standard_amount(self) -> float:
+        return float(self.amount / (10 ** PRICE_DECIMALS))
+
+    def standard_rate(self) -> float:
+        if not hasattr(self, 'payment'):
+            return 0.0
+
+        return self.payment.rate / (10 ** PRICE_DECIMALS)
+
 
 class Payment(BaseAbstractModel):
     invoice: OneToOneField[Invoice] = OneToOneField(
@@ -480,16 +480,27 @@ class Payment(BaseAbstractModel):
     def repays(self) -> ManyToManyField[List['Repay']]:
         raise NotImplementedError()
 
-    def standardize_crypto(self, crypto_amount: int):
-        decimals: int = self.currency.decimals
-        return float(crypto_amount / (10 ** decimals))
-
     @property
     def blockchain_adapter(self) -> AsyncBlockchainAdapter:
         return AsyncBlockchainAdapter(
             rabbit_url=RABBIT_URL,
             queue=f"{self.network.code}-requests",
         )
+
+    @property
+    def balance(self) -> int:
+        total_transfer = self.transfers.aggregate(
+            Sum('amount')
+        )['amount__sum'] or 0
+        total_deposit = self.deposits.aggregate(
+            Sum('amount')
+        )['amount__sum'] or 0
+
+        return total_deposit - total_transfer
+
+    def standardize_crypto(self, crypto_amount: int):
+        decimals: int = self.currency.decimals
+        return float(crypto_amount / (10 ** decimals))
 
     def transfer(self):
         if self.network.native_currency != self.currency and not self.loans.exists():
@@ -522,6 +533,34 @@ class Payment(BaseAbstractModel):
             self.transfer()
         else:  # We loan some money to the wallet
             self.loan()
+
+    def repay(self):
+        if self.network.native_currency == self.currency:
+            raise InvalidCurrency(detail='Native currency cant have repay')
+        blockchain = BlockchainAdapter(f'{self.network.native_currency.code}-api')
+        sleep(9)  # TODO: remove this after implementation of block confirmation
+        balance = blockchain.get_balance(self.address)
+        if balance > 0:
+            transaction = {
+                "sender": self.address,
+                "receiver": self.network.bank_wallet,
+                "amount": int(balance),
+                "currency": self.network.native_currency.code,
+                "private_key": self.private_key,
+            }
+            self.blockchain_adapter.send_transaction(transaction)
+
+    # TODO: Maybe move this to Fee model
+    def enough(self, amount: int) -> bool:
+        fee = Fee.objects.get(currency=self.currency, network=self.network).fee
+
+        native_rate = self.network.native_currency.price
+        fee_fiat = fee * native_rate
+
+        rate = self.currency.price
+        currency_fiat = amount * rate
+
+        return fee_fiat < currency_fiat
 
     def save(self, *args, **kwargs):
         if self._state.adding:
@@ -567,45 +606,6 @@ class Payment(BaseAbstractModel):
             self.invoice.save()
 
         super().save(*args, **kwargs)
-
-    def repay(self):
-        if self.network.native_currency == self.currency:
-            raise InvalidCurrency(detail='Native currency cant have repay')
-        blockchain = BlockchainAdapter(f'{self.network.native_currency.code}-api')
-        sleep(9)  # TODO: remove this after implementation of block confirmation
-        balance = blockchain.get_balance(self.address)
-        if balance > 0:
-            transaction = {
-                "sender": self.address,
-                "receiver": self.network.bank_wallet,
-                "amount": int(balance),
-                "currency": self.network.native_currency.code,
-                "private_key": self.private_key,
-            }
-            self.blockchain_adapter.send_transaction(transaction)
-
-    @property
-    def balance(self) -> int:
-        total_transfer = self.transfers.aggregate(
-            Sum('amount')
-        )['amount__sum'] or 0
-        total_deposit = self.deposits.aggregate(
-            Sum('amount')
-        )['amount__sum'] or 0
-
-        return total_deposit - total_transfer
-
-    # TODO: Maybe move this to Fee model
-    def enough(self, amount: int) -> bool:
-        fee = Fee.objects.get(currency=self.currency, network=self.network).fee
-
-        native_rate = self.network.native_currency.price
-        fee_fiat = fee * native_rate
-
-        rate = self.currency.price
-        currency_fiat = amount * rate
-
-        return fee_fiat < currency_fiat
 
 
 class TransactionAbstractModel(BaseAbstractModel):
