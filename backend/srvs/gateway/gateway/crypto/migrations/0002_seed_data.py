@@ -162,7 +162,10 @@ def seed_data(apps, schema_editor):  # type: ignore  # noqa
         name="Monero",
         code="xmr",
         native_currency=xmr,
-        hot_wallet="4Aykju638sdjQDB7y2vC5H7ixoLM9143SHUYAn7mXWQgLVGK8dg1p4x9VtMwAC3G87Wm7NbDf5DgeifVtC5B1BcPM3uPWRt",
+        hot_wallet=(
+            "4Aykju638sdjQDB7y2vC5H7ixoLM9143SHUYAn7mXWQgLVG"
+            "K8dg1p4x9VtMwAC3G87Wm7NbDf5DgeifVtC5B1BcPM3uPWRt"
+        ),
     )
     monero.currencies.add(xmr)
 
