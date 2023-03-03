@@ -431,7 +431,7 @@ services:
       - SECRET_KEY=${BINANCE_SECRET_KEY?}
       - TEST_API_KEY=${BINANCE_TEST_API_KEY}
       - TEST_SECRET_KEY=${BINANCE_TEST_SECRET_KEY}
-      - AVAILABLE_COINS="BTCUSDT"
+      - AVAILABLE_CURRENCIES="BTCUSDT"
   hooker:
     image: ghcr.io/solarina/hooker
     restart: always
