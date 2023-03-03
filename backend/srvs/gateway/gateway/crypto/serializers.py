@@ -274,11 +274,9 @@ class PublicShopSerializer(BaseSerializer):
 
 class PublicCurrencySerializer(BaseSerializer):
     networks = PublicNetworkSerializer(many=True)
-    price: SerializerMethodField = SerializerMethodField()
-
-    @staticmethod
-    def get_price(obj):
-        return obj.price
+    price: FloatField = FloatField(
+        source="standard_price",
+    )
 
     class Meta:
         model = Currency

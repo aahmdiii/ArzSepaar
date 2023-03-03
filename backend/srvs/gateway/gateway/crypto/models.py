@@ -191,9 +191,10 @@ class Currency(BaseAbstractModel):
     networks: ManyToManyField[List[Network]] = ManyToManyField(
         to=Network,
         related_name="currencies",
-        through='Fee'
+        through='Fee',
     )
     price: BigIntegerField[int] = BigIntegerField(default=0)
+
     objects = CurrencyManager()
 
     def __str__(self) -> str:
@@ -201,6 +202,10 @@ class Currency(BaseAbstractModel):
 
     def natural_key(self) -> tuple:
         return self.code,
+
+    @property
+    def standard_price(self) -> float:
+        return self.price / 10 ** PRICE_DECIMALS
 
 
 class Fee(Model):
