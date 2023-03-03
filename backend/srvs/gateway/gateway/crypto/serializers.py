@@ -472,87 +472,31 @@ class SelfInvoiceSerializer(BaseInvoiceSerializer):
     created_at: DateTimeField = DateTimeField(read_only=True)
     modified_at: DateTimeField = DateTimeField(read_only=True)
     description: CharField = CharField(read_only=True)
-    payment_currency: SerializerMethodField = SerializerMethodField()
-    payment_amount: SerializerMethodField = SerializerMethodField()
-    payment_received_amount: SerializerMethodField = SerializerMethodField()
-    payment_outcome_amount: SerializerMethodField = SerializerMethodField()
-    payment_address: SerializerMethodField = SerializerMethodField()
-    payment_fixed_rate: SerializerMethodField = SerializerMethodField()
-    payment_fee_paid_by_user: SerializerMethodField = SerializerMethodField()
-    payment_rate: DecimalField = DecimalField(
-        source='standard_rate',
+    payment_address: CharField = CharField()
+    payment_currency: CharField = CharField(
+        source='payment_standard_currency',
+    )
+    payment_amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
     )
-    deposit_hash: SerializerMethodField = SerializerMethodField()
-    deposited_at: SerializerMethodField = SerializerMethodField()
-
-    @staticmethod
-    def get_deposited_at(obj: Invoice):
-        if not hasattr(obj, 'payment') or not obj.payment.deposits.exists():
-            return None
-        return obj.payment.deposits.first().block_date
-
-    @staticmethod
-    def get_deposit_hash(obj: Invoice):
-        if not hasattr(obj, 'payment') or not obj.payment.deposits.exists():
-            return None
-        return obj.payment.deposits.first().transaction_hash
-
-    @staticmethod
-    def get_payment_address(obj: Invoice):
-        if not hasattr(obj, 'payment'):
-            return None
-        return obj.payment.address
-
-    @staticmethod
-    def get_payment_fixed_rate(obj: Invoice):
-        if not hasattr(obj, 'payment'):
-            return None
-        return obj.payment.fixed_rate
-
-    @staticmethod
-    def get_payment_currency(obj: Invoice):
-        if not hasattr(obj, 'payment'):
-            return None
-
-        name = obj.payment.currency.code
-        if obj.payment.network.token_standard:
-            name += obj.payment.network.token_standard
-        return str(name).upper()
-
-    @staticmethod
-    def get_payment_fee_paid_by_user(obj: Invoice):
-        if not hasattr(obj, 'payment'):
-            return None
-        return obj.payment.fee_paid_by_user
-
-    @staticmethod
-    def get_payment_amount(obj: Invoice):
-        if not hasattr(obj, 'payment'):
-            return None
-
-        expected_crypto = obj.payment.standardize_crypto(obj.payment.expected_crypto)
-        return f"{expected_crypto:.{ROUND_DECIMAL}f}"
-
-    @staticmethod
-    def get_payment_received_amount(obj: Invoice):
-        if not hasattr(obj, 'payment'):
-            return None
-
-        received_crypto = obj.payment.standardize_crypto(obj.payment.received_crypto)
-        return f"{received_crypto:.{ROUND_DECIMAL}f}"
-
-    @staticmethod
-    def get_payment_outcome_amount(obj: Invoice):
-        if not hasattr(obj, 'payment'):
-            return None
-
-        outcome_amount = obj.payment.standardize_crypto(
-            obj.payment.received_crypto - obj.payment.fee_crypto,
-        )
-
-        return f"{outcome_amount:.{ROUND_DECIMAL}f}"
+    payment_received_amount: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
+    payment_outcome_amount: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
+    payment_fixed_rate: BooleanField = BooleanField()
+    payment_fee_paid_by_user: BooleanField = BooleanField()
+    payment_rate: DecimalField = DecimalField(
+        source='payment_standard_rate',
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
+    deposit_hash: CharField = CharField()
+    deposited_at: DateTimeField = DateTimeField()
 
 
 class SelfExchangeSerializer(ModelSerializer):

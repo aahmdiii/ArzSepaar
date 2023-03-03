@@ -402,18 +402,102 @@ class Invoice(BaseAbstractModel):
             self.status = Invoice.Status.EXPIRED
         self.save()
 
+    def standard_amount(self) -> float:
+        return float(self.amount / (10 ** PRICE_DECIMALS))
+
     @property
     def payment(self) -> 'Payment':
         raise NotImplementedError()
 
-    def standard_amount(self) -> float:
-        return float(self.amount / (10 ** PRICE_DECIMALS))
-
-    def standard_rate(self) -> float:
+    @property
+    def payment_address(self) -> str | None:
         if not hasattr(self, 'payment'):
+            return None
+
+        return self.payment.address
+
+    @property
+    def payment_standard_currency(self) -> str | None:
+        if not hasattr(self, 'payment'):
+            return None
+
+        name: str = self.payment.currency.code
+        if self.payment.network.token_standard:
+            name += self.payment.network.token_standard
+
+        return name.upper()
+
+    @property
+    def payment_amount(self) -> float | None:
+        if not hasattr(self, 'payment'):
+            return None
+
+        standard_payment_amount = self.payment.standardize_crypto(
+            self.payment.expected_crypto,
+        )
+
+        return standard_payment_amount
+
+    @property
+    def payment_received_amount(self) -> float | None:
+        if not hasattr(self, 'payment'):
+            return None
+
+        standard_received_amount = self.payment.standardize_crypto(
+            self.payment.received_crypto,
+        )
+
+        return standard_received_amount
+
+    @property
+    def payment_outcome_amount(self) -> float | None:
+        if not hasattr(self, 'payment'):
+            return None
+
+        if self.payment.received_crypto == 0:
             return 0.0
 
+        outcome_amount = self.payment.received_crypto - self.payment.fee_crypto
+        standard_outcome_amount = self.payment.standardize_crypto(
+            outcome_amount,
+        )
+
+        return standard_outcome_amount
+
+    @property
+    def payment_fixed_rate(self) -> bool | None:
+        if not hasattr(self, 'payment'):
+            return None
+
+        return self.payment.fixed_rate
+
+    @property
+    def payment_fee_paid_by_user(self) -> bool | None:
+        if not hasattr(self, 'payment'):
+            return None
+
+        return self.payment.fee_paid_by_user
+
+    @property
+    def payment_standard_rate(self) -> float | None:
+        if not hasattr(self, 'payment'):
+            return None
+
         return self.payment.rate / (10 ** PRICE_DECIMALS)
+
+    @property
+    def deposit_hash(self) -> DateTimeField | None:
+        if not hasattr(self, 'payment') or not self.payment.deposits.exists():
+            return None
+
+        return self.payment.deposits.first().transaction_hash
+
+    @property
+    def deposited_at(self) -> DateTimeField | None:
+        if not hasattr(self, 'payment') or not self.payment.deposits.exists():
+            return None
+
+        return self.payment.deposits.first().block_date
 
 
 class Payment(BaseAbstractModel):
@@ -459,8 +543,8 @@ class Payment(BaseAbstractModel):
         decimal_places=CRYPTO_DECIMAL_PLACES,
     )
     rate: BigIntegerField[int] = BigIntegerField()
-    fixed_rate: BooleanField = BooleanField()
-    fee_paid_by_user: BooleanField = BooleanField()
+    fixed_rate: BooleanField[bool] = BooleanField()
+    fee_paid_by_user: BooleanField[bool] = BooleanField()
 
     objects = PaymentManager()
 
