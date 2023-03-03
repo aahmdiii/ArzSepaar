@@ -204,10 +204,9 @@ class CurrencyViewSet(ModelViewSet):
         serializer_class=EmptySerializer,
         url_path="update-prices",
     )
-    def update_prices(self, request: Request, pk=None) -> Response:
+    def update_prices(self, request: Request) -> Response:
         _ = request
-        _ = pk
-        del request, pk
+        del request
 
         currencies = Currency.objects.filter(disable=False)
         for currency in currencies:
@@ -263,10 +262,9 @@ class FeeViewSet(ModelViewSet):
         serializer_class=EmptySerializer,
         url_path="update-fees",
     )
-    def update_fees(self, request: Request, pk=None) -> Response:
+    def update_fees(self, request: Request) -> Response:
         _ = request
-        _ = pk
-        del request, pk
+        del request
 
         fees = Fee.objects.filter(currency__disable=False)
         for fee in fees:
@@ -393,10 +391,9 @@ class PaymentViewSet(ModelViewSet):
         url_path="extract-transactions",
         serializer_class=EmptySerializer,
     )
-    def extract_transactions(self, request: Request, pk=None) -> Response:
+    def extract_transactions(self, request: Request) -> Response:
         _ = request
-        _ = pk
-        del request, pk
+        del request
 
         payments = Payment.objects.all().order_by('-created_at')
         for payment in payments:
