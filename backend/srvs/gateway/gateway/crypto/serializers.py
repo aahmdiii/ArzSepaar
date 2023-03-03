@@ -475,16 +475,19 @@ class SelfInvoiceSerializer(BaseInvoiceSerializer):
     )
     payment_amount: DecimalField = DecimalField(
         read_only=True,
+        source="payment_standard_amount",
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
     )
     payment_received_amount: DecimalField = DecimalField(
         read_only=True,
+        source="payment_standard_received_amount",
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
     )
     payment_outcome_amount: DecimalField = DecimalField(
         read_only=True,
+        source="payment_standard_outcome_amount",
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
     )

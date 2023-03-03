@@ -132,7 +132,6 @@ class Command(BaseCommand):
             payment_obj.received_crypto = received_amount
 
             if is_successful:
-                payment_obj.deposited_at = month.format(str_day, str_hour)
                 payment_obj.completed_at = month.format(str_day, str_hour)
             else:
                 payment_obj.expired_at = month.format(str_day, str_hour)

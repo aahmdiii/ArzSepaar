@@ -416,93 +416,53 @@ class Invoice(BaseAbstractModel):
 
     @property
     def payment_address(self) -> str | None:
-        if not hasattr(self, 'payment'):
-            return None
-
-        return self.payment.address
+        if hasattr(self, 'payment'):
+            return self.payment.address
 
     @property
     def payment_standard_currency(self) -> str | None:
-        if not hasattr(self, 'payment'):
-            return None
-
-        name: str = self.payment.currency.code
-        if self.payment.network.token_standard:
-            name += self.payment.network.token_standard
-
-        return name.upper()
+        if hasattr(self, 'payment'):
+            return self.payment.standard_currency
 
     @property
-    def payment_amount(self) -> float | None:
-        if not hasattr(self, 'payment'):
-            return None
-
-        standard_payment_amount = self.payment.standardize_crypto(
-            self.payment.expected_crypto,
-        )
-
-        return standard_payment_amount
+    def payment_standard_amount(self) -> float | None:
+        if hasattr(self, 'payment'):
+            return self.payment.standard_amount
 
     @property
-    def payment_received_amount(self) -> float | None:
-        if not hasattr(self, 'payment'):
-            return None
-
-        standard_received_amount = self.payment.standardize_crypto(
-            self.payment.received_crypto,
-        )
-
-        return standard_received_amount
+    def payment_standard_received_amount(self) -> float | None:
+        if hasattr(self, 'payment'):
+            return self.payment.standard_received_amount
 
     @property
-    def payment_outcome_amount(self) -> float | None:
-        if not hasattr(self, 'payment'):
-            return None
-
-        if self.payment.received_crypto == 0:
-            return 0.0
-
-        outcome_amount = self.payment.received_crypto - self.payment.fee_crypto
-        standard_outcome_amount = self.payment.standardize_crypto(
-            outcome_amount,
-        )
-
-        return standard_outcome_amount
+    def payment_standard_outcome_amount(self) -> float | None:
+        if hasattr(self, 'payment'):
+            return self.payment.standard_outcome_amount
 
     @property
     def payment_fixed_rate(self) -> bool | None:
-        if not hasattr(self, 'payment'):
-            return None
-
-        return self.payment.fixed_rate
+        if hasattr(self, 'payment'):
+            return self.payment.fixed_rate
 
     @property
     def payment_fee_paid_by_user(self) -> bool | None:
-        if not hasattr(self, 'payment'):
-            return None
-
-        return self.payment.fee_paid_by_user
+        if hasattr(self, 'payment'):
+            return self.payment.fee_paid_by_user
 
     @property
     def payment_standard_rate(self) -> float | None:
-        if not hasattr(self, 'payment'):
-            return None
-
-        return self.payment.rate / (10 ** PRICE_DECIMALS)
+        if hasattr(self, 'payment'):
+            return self.payment.standard_rate
 
     @property
-    def deposit_hash(self) -> DateTimeField | None:
-        if not hasattr(self, 'payment') or not self.payment.deposits.exists():
-            return None
-
-        return self.payment.deposits.first().transaction_hash
+    def deposit_hash(self) -> str | None:
+        if hasattr(self, 'payment'):
+            return self.payment.deposit_hash
 
     @property
     def deposited_at(self) -> DateTimeField | None:
-        if not hasattr(self, 'payment') or not self.payment.deposits.exists():
-            return None
-
-        return self.payment.deposits.first().block_date
+        if hasattr(self, 'payment'):
+            return self.payment.deposited_at
 
 
 class Payment(BaseAbstractModel):
@@ -539,7 +499,6 @@ class Payment(BaseAbstractModel):
     )
     address: TextField[str] = TextField(unique=True, db_index=True)
     private_key: TextField[str] = TextField()
-    deposited_at: DateTimeField[datetime] = DateTimeField(null=True)
     completed_at: DateTimeField[datetime] = DateTimeField(null=True)
     expired_at: DateTimeField[datetime] = DateTimeField(null=True)
     due_date: DateTimeField[datetime] = DateTimeField(null=True)
@@ -552,6 +511,60 @@ class Payment(BaseAbstractModel):
     fee_paid_by_user: BooleanField[bool] = BooleanField()
 
     objects = PaymentManager()
+
+    @property
+    def standard_currency(self) -> str:
+        name: str = self.currency.code
+        if self.network.token_standard:
+            name += self.network.token_standard
+
+        return name.upper()
+
+    @property
+    def standard_amount(self) -> float:
+        standard_amount = self.standardize_crypto(
+            self.expected_crypto,
+        )
+
+        return standard_amount
+
+    @property
+    def standard_received_amount(self) -> float:
+        received_amount = self.standardize_crypto(
+            self.received_crypto,
+        )
+
+        return received_amount
+
+    @property
+    def standard_outcome_amount(self) -> float:
+        if self.received_crypto == 0:
+            return 0.0
+
+        outcome_amount = self.received_crypto - self.fee_crypto
+        standard_outcome_amount = self.standardize_crypto(
+            outcome_amount,
+        )
+
+        return standard_outcome_amount
+
+    @property
+    def standard_rate(self) -> float:
+        return self.rate / (10 ** PRICE_DECIMALS)
+
+    @property
+    def deposit_hash(self) -> str | None:
+        if not self.deposits.exists():
+            return None
+
+        return self.deposits.first().transaction_hash
+
+    @property
+    def deposited_at(self) -> DateTimeField | None:
+        if not self.deposits.exists():
+            return None
+
+        return self.deposits.first().block_date
 
     @property
     def deposits(self) -> ManyToManyField[List['Deposit']]:
