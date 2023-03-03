@@ -17,7 +17,6 @@ from rest_framework.serializers import (
     Serializer,
     CurrentUserDefault
 )
-from rest_framework.validators import UniqueValidator
 
 from backend.srvs.gateway.gateway.crypto.models import (
     Currency,
@@ -77,15 +76,6 @@ class EmptySerializer(Serializer):
 
 # region Core
 class ShopSerializer(BaseSerializer):
-    name: CharField = CharField(
-        validators=[
-            UniqueValidator(
-                queryset=Shop.objects.all(),
-                lookup="iexact",
-            ),
-        ]
-    )
-
     class Meta:
         model = Shop
         fields = [
