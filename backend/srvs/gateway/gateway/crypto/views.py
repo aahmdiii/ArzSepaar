@@ -934,11 +934,14 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
 
         amount = int(validated_data["amount"] * 10 ** PRICE_DECIMALS)
 
+        price_currency = get_object_or_404(Currency,code=validated_data['price_currency_code'])
+
         invoice = Invoice.objects.create(
             shop=shop,
             amount=amount,
-            price_currency=validated_data['price_currency'],
+            price_currency=price_currency,
             method=Invoice.Method.ONLINE,
+            description=validated_data['description'],
         )
 
         serializer = BaseInvoiceSerializer(invoice)

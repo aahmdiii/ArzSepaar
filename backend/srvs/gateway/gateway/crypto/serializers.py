@@ -458,16 +458,14 @@ class SelfShopGenerateInvoiceSerializer(Serializer):
     amount: FloatField = FloatField(
         min_value=1,
         max_value=1000,
-        write_only=True,
     )
     description: CharField = CharField(
-        write_only=True,
         max_length=100,
         required=False,
+        default=None,
     )
-    price_currency: PrimaryKeyRelatedField = PrimaryKeyRelatedField(
-        queryset=Currency.objects.all(),
-        write_only=True,
+    price_currency_code: CharField = CharField(
+        default='USDT'
     )
 
 
