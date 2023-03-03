@@ -63,6 +63,7 @@ class BaseInvoiceSerializer(Serializer):
     amount: SerializerMethodField = SerializerMethodField(read_only=True)
     description: CharField = CharField(read_only=True)
     currency: CharField = SerializerMethodField()
+    reference: CharField = CharField(read_only=True)
 
     @staticmethod
     def get_currency(obj: Invoice):
@@ -177,7 +178,6 @@ class PaymentSerializer(BaseSerializer):
             "completed_at",
             "expired_at",
             "due_date",
-            "reference",
         ]
 
 
@@ -349,7 +349,6 @@ class PublicPaymentSerializer(BaseSerializer):
             "fee_crypto",
             "invoice_crypto",
             "invoice_price_currency_code",
-            "reference",
         ]
 
     @staticmethod
@@ -470,7 +469,6 @@ class SelfShopGenerateInvoiceSerializer(Serializer):
 
 
 class SelfInvoiceSerializer(BaseInvoiceSerializer):
-    reference: CharField = CharField(read_only=True)
     created_at: DateTimeField = DateTimeField(read_only=True)
     modified_at: DateTimeField = DateTimeField(read_only=True)
     description: CharField = CharField(read_only=True)
