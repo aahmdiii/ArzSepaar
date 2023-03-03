@@ -60,19 +60,15 @@ class BaseSerializer(ModelSerializer):
 class BaseInvoiceSerializer(Serializer):
     id: UUIDField = UUIDField(read_only=True)
     status: CharField = CharField(source='get_status_display', read_only=True)
-    amount: SerializerMethodField = SerializerMethodField(read_only=True)
+    amount: DecimalField = DecimalField(
+        source="standard_amount",
+        read_only=True,
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
     description: CharField = CharField(read_only=True)
-    currency: CharField = SerializerMethodField()
+    currency: CharField = CharField(source="standard_currency")
     reference: CharField = CharField(read_only=True)
-
-    @staticmethod
-    def get_currency(obj: Invoice):
-        return obj.price_currency.code.upper()
-
-    @staticmethod
-    def get_amount(obj: Invoice):
-        standard_amount = obj.standard_amount()
-        return f"{standard_amount:.{ROUND_DECIMAL}f}"
 
 
 class EmptySerializer(Serializer):
@@ -472,31 +468,36 @@ class SelfInvoiceSerializer(BaseInvoiceSerializer):
     created_at: DateTimeField = DateTimeField(read_only=True)
     modified_at: DateTimeField = DateTimeField(read_only=True)
     description: CharField = CharField(read_only=True)
-    payment_address: CharField = CharField()
+    payment_address: CharField = CharField(read_only=True)
     payment_currency: CharField = CharField(
+        read_only=True,
         source='payment_standard_currency',
     )
     payment_amount: DecimalField = DecimalField(
+        read_only=True,
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
     )
     payment_received_amount: DecimalField = DecimalField(
+        read_only=True,
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
     )
     payment_outcome_amount: DecimalField = DecimalField(
+        read_only=True,
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
     )
-    payment_fixed_rate: BooleanField = BooleanField()
-    payment_fee_paid_by_user: BooleanField = BooleanField()
+    payment_fixed_rate: BooleanField = BooleanField(read_only=True)
+    payment_fee_paid_by_user: BooleanField = BooleanField(read_only=True)
     payment_rate: DecimalField = DecimalField(
+        read_only=True,
         source='payment_standard_rate',
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
     )
-    deposit_hash: CharField = CharField()
-    deposited_at: DateTimeField = DateTimeField()
+    deposit_hash: CharField = CharField(read_only=True)
+    deposited_at: DateTimeField = DateTimeField(read_only=True)
 
 
 class SelfExchangeSerializer(ModelSerializer):

@@ -343,8 +343,8 @@ class Invoice(BaseAbstractModel):
             "invoice": {
                 "id": str(self.id),
                 "status": status,
-                "expected_fiat": f"{self.standard_amount():.18f}",
-                "rate": self.standard_rate(),
+                "expected_fiat": f"{self.standard_amount:.18f}",
+                "rate": self.payment_standard_rate,
                 "expected_crypto": expected_crypto,
                 "received_crypto": received_crypto,
                 "network_name": network_name,
@@ -402,8 +402,13 @@ class Invoice(BaseAbstractModel):
             self.status = Invoice.Status.EXPIRED
         self.save()
 
+    @property
     def standard_amount(self) -> float:
-        return float(self.amount / (10 ** PRICE_DECIMALS))
+        return self.amount / (10 ** PRICE_DECIMALS)
+
+    @property
+    def standard_currency(self) -> str:
+        return self.price_currency.code.upper()
 
     @property
     def payment(self) -> 'Payment':
