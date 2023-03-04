@@ -483,10 +483,6 @@ class Payment(BaseAbstractModel):
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
     )
-    invoice_crypto: DecimalField[int] = DecimalField(
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=CRYPTO_DECIMAL_PLACES,
-    )
     received_amount: DecimalField[int] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
@@ -686,7 +682,7 @@ class Payment(BaseAbstractModel):
                 fee_crypto = fee_crypto * 3
 
             self.fee = (fee_crypto * native_rate) / rate
-            self.fee += int(self.invoice_crypto * self.currency.fluctuate)
+            self.fee += int(self.amount * self.currency.fluctuate)
 
             self.rate = rate
 
@@ -697,9 +693,9 @@ class Payment(BaseAbstractModel):
 
             expected_crypto: int
             if self.fee_paid_by_user:
-                expected_crypto = self.fee + self.invoice_crypto
+                expected_crypto = self.fee + self.amount
             else:
-                expected_crypto = self.invoice_crypto
+                expected_crypto = self.amount
 
             expected_crypto = int(expected_crypto / denominator) * denominator
             self.amount = expected_crypto

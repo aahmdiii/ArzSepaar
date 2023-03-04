@@ -210,7 +210,7 @@ class CoinViewSet(ModelViewSet):
 
         coins = Coin.objects.filter(disable=False)
         for coin in coins:
-            price: int = coin_market_cap.get_currency_price(coin.coin.code)
+            price: int = coin_market_cap.get_currency_price(coin.code)
             coin.price = price
             coin.save()
 
@@ -653,7 +653,7 @@ class SelfInvoiceViewSet(ReadOnlyModelViewSet):
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     filterset_fields = {
         "shop": ["exact"],
-        "payment__currency__code": ["exact"],
+        "payment__currency__coin__code": ["exact"],
         "status": ["exact"],
         "created_at": ["gt", "lt"],
     }
@@ -769,12 +769,12 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         ]
 
         invoices_grouped_by = countable_invoices \
-            .values("payment__network") \
+            .values("payment__currency__network") \
             .annotate(
-            network_total=Sum("amount") / (10 ** PRICE_DECIMALS),
-            network_name=F("payment__network__name"),
-            currency_code=F("payment__currency__code"),
-        )
+                network_total=Sum("amount") / (10 ** PRICE_DECIMALS),
+                network_name=F("payment__currency__network__name"),
+                currency_code=F("payment__currency__coin__code"),
+            )
 
         invoices_grouped_by_extended = invoices_grouped_by.annotate(
             network_total_float=Cast(
