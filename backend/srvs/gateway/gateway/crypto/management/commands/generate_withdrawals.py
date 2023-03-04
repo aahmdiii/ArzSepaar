@@ -12,7 +12,7 @@ from django.utils import timezone
 from backend.srvs.gateway.gateway.crypto.management.commands._utils import get_sample_string
 from backend.srvs.gateway.gateway.crypto.models import (
     Shop,
-    Currency,
+    Coin,
     Withdrawal
 )
 from backend.srvs.gateway.gateway.crypto.settings import PRICE_DECIMALS
@@ -58,7 +58,7 @@ class Command(BaseCommand):
                 "address": get_sample_string(64),
             }
 
-            currency = Currency.objects.get(code='USDT')
+            currency = Coin.objects.get(code='USDT')
             withdraw["currency"] = currency
             withdraw["network"] = currency.networks.order_by('?').first()
 

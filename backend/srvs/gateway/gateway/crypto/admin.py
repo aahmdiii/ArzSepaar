@@ -1,7 +1,7 @@
 from django.contrib import admin
 
 from backend.srvs.gateway.gateway.crypto.models import (
-    Currency,
+    Coin,
     Network,
     Invoice,
     Shop,
@@ -14,7 +14,7 @@ class ShopAdmin(admin.ModelAdmin):
     pass
 
 
-@admin.register(Currency)
+@admin.register(Coin)
 class CurrencyAdmin(admin.ModelAdmin):
     pass
 

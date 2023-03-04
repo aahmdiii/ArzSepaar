@@ -19,14 +19,14 @@ from rest_framework.serializers import (
 )
 
 from backend.srvs.gateway.gateway.crypto.models import (
-    Currency,
+    Coin,
     Network,
     Invoice,
     Shop,
     Deposit,
     Withdrawal,
     Payment,
-    Fee,
+    Currency,
     Transfer,
     Loan,
     Repay,
@@ -99,9 +99,9 @@ class NetworkSerializer(BaseSerializer):
         ]
 
 
-class CurrencySerializer(BaseSerializer):
+class CoinSerializer(BaseSerializer):
     class Meta:
-        model = Currency
+        model = Coin
         fields = [
             *BaseSerializer.Meta.fields,
             "name",
@@ -113,11 +113,11 @@ class CurrencySerializer(BaseSerializer):
         ]
 
 
-class FeeSerializer(ModelSerializer):
+class CurrencySerializer(ModelSerializer):
     class Meta:
-        model = Fee
+        model = Currency
         fields = [
-            "currency",
+            "coin",
             "network",
             "fee",
         ]
@@ -154,10 +154,9 @@ class PaymentSerializer(BaseSerializer):
         fields = [
             *BaseSerializer.Meta.fields,
             "invoice",
-            "network",
             "currency",
-            "expected_crypto",
-            "received_crypto",
+            "amount",
+            "received_amount",
             "address",
             "private_key",
             "deposited_at",
@@ -272,14 +271,14 @@ class PublicShopSerializer(BaseSerializer):
         ]
 
 
-class PublicCurrencySerializer(BaseSerializer):
+class PublicCoinSerializer(BaseSerializer):
     networks = PublicNetworkSerializer(many=True)
     price: FloatField = FloatField(
         source="standard_price",
     )
 
     class Meta:
-        model = Currency
+        model = Coin
         fields = [
             "id",
             "name",
@@ -314,11 +313,11 @@ class PublicInvoiceGeneratePaymentSerializer(Serializer):
 class PublicPaymentSerializer(BaseSerializer):
     network_name: CharField = CharField(source="network.name")
     currency_name: CharField = CharField(source="currency.name")
-    currency_code: CharField = CharField(source="currency.code")
+    currency_code: CharField = CharField(source="currency.coin.code")
     expected_crypto: SerializerMethodField = SerializerMethodField()
     fee_crypto: SerializerMethodField = SerializerMethodField()
     invoice_crypto: SerializerMethodField = SerializerMethodField()
-    invoice_price_currency_code: CharField = CharField(source="invoice.price_currency.code")
+    invoice_price_currency_code: CharField = CharField(source="invoice.price_currency.coin.code")
 
     class Meta:
         model = Payment
@@ -337,12 +336,12 @@ class PublicPaymentSerializer(BaseSerializer):
 
     @staticmethod
     def get_expected_crypto(obj: Payment):
-        expected_crypto = obj.standardize_crypto(obj.expected_crypto)
+        expected_crypto = obj.standardize_crypto(obj.amount)
         return f"{expected_crypto:.18f}"
 
     @staticmethod
     def get_fee_crypto(obj: Payment):
-        fee_crypto = obj.standardize_crypto(obj.fee_crypto)
+        fee_crypto = obj.standardize_crypto(obj.fee)
         return f"{fee_crypto:.18f}"
 
     @staticmethod
@@ -351,17 +350,17 @@ class PublicPaymentSerializer(BaseSerializer):
         return f"{invoice_crypto:.18f}"
 
 
-class PublicFeeSerializer(BaseSerializer):
+class PublicCurrencySerializer(BaseSerializer):
     network_name: CharField = CharField(source="network.name", read_only=True)
-    currency_name: CharField = CharField(source="currency.name", read_only=True)
-    currency_code: CharField = CharField(source="currency.code", read_only=True)
+    coin_name: CharField = CharField(source="coin.name", read_only=True)
+    coin_code: CharField = CharField(source="coin.code", read_only=True)
 
     class Meta:
-        model = Fee
+        model = Currency
         fields = [
-            "currency",
-            "currency_name",
-            "currency_code",
+            "coin",
+            "coin_name",
+            "coin_code",
             "network",
             "network_name",
             "fee",
@@ -494,7 +493,7 @@ class SelfInvoiceSerializer(BaseInvoiceSerializer):
 class SelfExchangeSerializer(ModelSerializer):
     network_name: CharField = CharField(source="network.name", read_only=True)
     currency_name: CharField = CharField(source="currency.name", read_only=True)
-    currency_code: CharField = CharField(source="currency.code", read_only=True)
+    currency_code: CharField = CharField(source="currency.coin.code", read_only=True)
     shop_name: CharField = CharField(source="shop.name", read_only=True)
     percentage: IntegerField = IntegerField(min_value=0, max_value=100)
 

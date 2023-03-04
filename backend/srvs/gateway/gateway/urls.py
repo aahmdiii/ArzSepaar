@@ -22,22 +22,22 @@ from backend.srvs.gateway.gateway.account.views import (
 )
 from backend.srvs.gateway.gateway.crypto.views import (
     ShopViewSet,
-    CurrencyViewSet,
+    CoinViewSet,
     InvoiceViewSet,
     NetworkViewSet,
     DepositViewSet,
     WithdrawalViewSet,
-    PublicCurrencyViewSet,
+    PublicCoinViewSet,
     PublicInvoiceViewSet,
     SelfShopViewSet,
     SelfWithdrawalViewSet,
     PublicPaymentViewSet,
     PaymentViewSet,
     SelfDepositViewSet,
-    PublicFeeViewSet,
+    PublicCurrencyViewSet,
     SelfInvoiceViewSet,
     TransferViewSet,
-    FeeViewSet,
+    CurrencyViewSet,
     LoanViewSet,
     RepayViewSet,
     SelfExchangeViewSet,
@@ -57,9 +57,9 @@ else:
     self_router = routers.SimpleRouter()
 
 _api_router.register(r"shops", ShopViewSet, basename="_shops")
-_api_router.register(r"currencies", CurrencyViewSet, basename="_currencies")
+_api_router.register(r"coins", CoinViewSet, basename="_currencies")
 _api_router.register(r"invoices", InvoiceViewSet, basename="_invoices")
-_api_router.register(r"fees", FeeViewSet, basename="_fees")
+_api_router.register(r"currencies", CurrencyViewSet, basename="_fees")
 _api_router.register(r"payments", PaymentViewSet, basename="_payments")
 _api_router.register(r"networks", NetworkViewSet, basename="_networks")
 _api_router.register(r"deposits", DepositViewSet, basename="_deposits")
@@ -70,8 +70,8 @@ _api_router.register(r"sessions", SessionViewSet, basename="_sessions")
 _api_router.register(r"withdrawals", WithdrawalViewSet, basename="_withdrawals")
 _api_router.register(r"exchanges", ExchangeViewSet, basename="_exchanges")
 
+api_router.register(r"coins", PublicCoinViewSet)
 api_router.register(r"currencies", PublicCurrencyViewSet)
-api_router.register(r"fees", PublicFeeViewSet)
 api_router.register(r"invoices", PublicInvoiceViewSet)
 api_router.register(r"payments", PublicPaymentViewSet)
 
