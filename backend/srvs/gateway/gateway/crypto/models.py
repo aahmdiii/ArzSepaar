@@ -352,6 +352,7 @@ class Invoice(BaseAbstractModel):
                 "currency_code": currency_code,
                 "invoice_created_at": str(self.created_at),
                 "payment_created_at": payment_created_at,
+                "reference": self.reference,
             },
         })
 
