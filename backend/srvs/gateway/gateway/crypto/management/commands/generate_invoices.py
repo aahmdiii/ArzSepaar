@@ -1,7 +1,7 @@
+import datetime
 import decimal
 from copy import deepcopy
 from random import (
-    shuffle,
     randint,
     uniform,
 )
@@ -9,6 +9,7 @@ from random import (
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ObjectDoesNotExist
 from django.core.management.base import BaseCommand
+from django.utils import timezone
 
 from backend.srvs.gateway.gateway.crypto.management.commands._utils import get_sample_string
 from backend.srvs.gateway.gateway.crypto.models import (
@@ -24,30 +25,19 @@ User = get_user_model()
 
 
 class Command(BaseCommand):
-    help = 'Add random orders'
+    help = 'Add random invoices'
 
     def __init__(self):
         super().__init__()
-        self.ORDERS_IN_MONTH = 30
+        self.INVOICES_IN_MONTH = 30
         self.UNSUCCESSFUL_RATE = 25
         self.UNSUCCESSFUL_HAS_TRANSACTION_RATE = 50
         self.PRICES = [100, 10, 500, 300]
-        self.months = [
-            "2022-01-{}T{}:00:00.000Z",
-            "2022-02-{}T{}:00:00.000Z",
-            "2022-03-{}T{}:00:00.000Z",
-            "2022-05-{}T{}:00:00.000Z",
-            "2022-06-{}T{}:00:00.000Z",
-            "2022-07-{}T{}:00:00.000Z",
-            "2022-08-{}T{}:00:00.000Z",
-            "2022-09-{}T{}:00:00.000Z",
-            "2022-10-{}T{}:00:00.000Z",
-        ]
 
     def add_arguments(self, parser):
         # Optional argument
         parser.add_argument('-s', '--shop', type=str, help='Shop name', )
-        parser.add_argument('-n', '--number', type=int, help='Number of orders to be generated', default=10)
+        parser.add_argument('-n', '--number', type=int, help='Number of invoices to be generated', default=10)
 
     def handle(self, *args, **kwargs):
         shop_name = kwargs['shop']
@@ -60,45 +50,40 @@ class Command(BaseCommand):
         else:
             shop = Shop.objects.order_by('?').first()
 
-        order_template = {
+        invoice_template = {
             "shop": shop,
             "method": 1,
         }
 
         payment_template = {
-            "deposited_at": None,
             "completed_at": None,
             "expired_at": None,
         }
 
         for _ in range(count):
-
-            shuffle(self.months)
-            month = self.months[0]
-            day = randint(1, 28)
-            str_day = f"0{day}" if day < 10 else f"{day}"
-            hour = randint(1, 20)
-            str_hour = f"0{hour}" if hour < 10 else f"{hour}"
-
-            # create order
-            order = deepcopy(order_template)
-            order["created_at"] = month.format(str_day, str_hour)
-            order["modified_at"] = month.format(str_day, str_hour)
+            now = timezone.now()
+            init_at = now - datetime.timedelta(days=randint(1, 15))
+            # create invoice
+            invoice = deepcopy(invoice_template)
+            invoice["created_at"] = init_at
+            invoice["modified_at"] = init_at
             price = self.PRICES[randint(0, len(self.PRICES) - 1)]
             price *= 10 ** PRICE_DECIMALS
-            order["amount"] = price
-            order_obj = Invoice(**order)
-            order_obj.save()
+            invoice["amount"] = price
+            price_currency = Currency.objects.filter(code="USDT").first()
+            invoice["price_currency"] = price_currency
+            invoice_obj = Invoice(**invoice)
+            invoice_obj.save()
 
             # create payment
             payment = deepcopy(payment_template)
-            payment["created_at"] = month.format(str_day, str_hour)
-            payment["modified_at"] = month.format(str_day, str_hour)
-            payment["order"] = order_obj
+            payment["created_at"] = init_at + datetime.timedelta(minutes=randint(1, 2))
+            payment["modified_at"] = init_at + datetime.timedelta(minutes=randint(1, 2))
+            payment["invoice"] = invoice_obj
             currency = Currency.objects.order_by('?').first()
             payment["currency"] = currency
             payment["network"] = currency.networks.order_by('?').first()
-            payment["order_crypto"] = (price * 10 ** currency.decimals) // currency.price
+            payment["invoice_crypto"] = (price * 10 ** currency.decimals) // currency.price
             payment["private_key"] = get_sample_string(16)
             payment["address"] = get_sample_string(16)
             payment_obj = Payment(**payment)
@@ -113,10 +98,7 @@ class Command(BaseCommand):
 
             # create deposit
 
-            # deposit should be created one hour later
-            hour += 1
-            str_hour = f"0{hour}" if hour < 10 else f"{hour}"
-
+            # deposit should be created one hour late
             deposit = {
                 "payment": payment_obj,
                 "transaction_hash": get_sample_string(32),
@@ -132,12 +114,12 @@ class Command(BaseCommand):
             payment_obj.received_crypto = received_amount
 
             if is_successful:
-                payment_obj.completed_at = month.format(str_day, str_hour)
+                payment_obj.completed_at = init_at + datetime.timedelta(minutes=randint(3, 15))
             else:
-                payment_obj.expired_at = month.format(str_day, str_hour)
+                payment_obj.expired_at = init_at + datetime.timedelta(minutes=randint(16, 20))
 
             payment_obj.save()
 
         self.stdout.write(
-            f"Added {count} orders for shop: [{shop.name}] with id [{shop.id}]"
+            f"Added {count} invoices for shop: [{shop.name}] with id [{shop.id}]"
         )
