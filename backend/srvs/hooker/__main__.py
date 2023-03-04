@@ -21,12 +21,16 @@ queue = RabbitAdapter(
 def hooker(hook: dict):
     for _ in range(3):
         try:
-            data = json.dumps(hook["order"])
+            data = json.dumps(hook["invoice"])
             resp = client.post(url=hook["url"], data=data)
-            log.info(f'order {hook["order"]["id"]} "{hook["order"]["status"]}" has been sent ({resp.status_code})')
+            log.info(
+                f'invoice {hook["invoice"]["id"]} '
+                f'"{hook["invoice"]["status"]}" '
+                f'has been sent ({resp.status_code})'
+            )
             break
         except Exception as e:
-            msg = f'order {hook["order"]["id"]} to {hook["url"]} failed'
+            msg = f'invoice {hook["invoice"]["id"]} to {hook["url"]} failed'
             if isinstance(e, HTTPError):
                 msg += f" ({e.strerror})"
             log.warning(msg)
