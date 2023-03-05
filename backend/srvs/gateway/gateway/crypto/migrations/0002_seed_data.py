@@ -15,7 +15,6 @@ cryptocurrencies = [
     },
     {
         "name": "Ethereum",
-        "code": "eth",
         "native_coin": {
             "name": "Ethereum",
             "code": "ETH",
@@ -43,7 +42,6 @@ cryptocurrencies = [
     },
     {
         "name": "Binance Smart Chain",
-        "code": "bnb",
         "native_coin": {
             "name": "BNB",
             "code": "BNB",
@@ -65,7 +63,6 @@ cryptocurrencies = [
     },
     {
         "name": "Ripple",
-        "code": "xrp",
         "native_coin": {
             "name": "XRP",
             "code": "XRP",
@@ -76,7 +73,6 @@ cryptocurrencies = [
     },
     {
         "name": "Dogecoin",
-        "code": "doge",
         "native_coin": {
             "name": "Dogecoin",
             "code": "DOGE",
@@ -87,7 +83,6 @@ cryptocurrencies = [
     },
     {
         "name": "Litecoin",
-        "code": "ltc",
         "native_coin": {
             "name": "Litecoin",
             "code": "LTC",
@@ -98,7 +93,6 @@ cryptocurrencies = [
     },
     {
         "name": "Tron",
-        "code": "trx",
         "native_coin": {
             "name": "Tron",
             "code": "TRX",
@@ -120,7 +114,6 @@ cryptocurrencies = [
     },
     {
         "name": "Monero",
-        "code": "xmr",
         "native_coin": {
             "name": "Monero",
             "code": "XMR",
@@ -131,7 +124,6 @@ cryptocurrencies = [
     },
     {
         "name": "Bitcoin Cash",
-        "code": "bch",
         "native_coin": {
             "name": "Bitcoin Cash",
             "code": "BCH",
@@ -142,7 +134,6 @@ cryptocurrencies = [
     },
     {
         "name": "Zcash",
-        "code": "zec",
         "native_coin": {
             "name": "Zcash",
             "code": "ZEC",
@@ -153,7 +144,6 @@ cryptocurrencies = [
     },
     {
         "name": "Dash",
-        "code": "dash",
         "native_coin": {
             "name": "Dash",
             "code": "DASH",
