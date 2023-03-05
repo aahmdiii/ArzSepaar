@@ -346,7 +346,7 @@ class PublicPaymentSerializer(BaseSerializer):
 
     @staticmethod
     def get_invoice_crypto(obj: Payment):
-        invoice_crypto = obj.standardize_crypto(obj.invoice_crypto)
+        invoice_crypto = obj.standardize_crypto(obj.amount)
         return f"{invoice_crypto:.18f}"
 
 
