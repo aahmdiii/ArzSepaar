@@ -144,7 +144,7 @@ class InvoiceSerializer(BaseSerializer):
             "method",
             "status",
             "description",
-            "price_currency"
+            "currency"
         ]
 
 
@@ -317,7 +317,7 @@ class PublicPaymentSerializer(BaseSerializer):
     expected_crypto: SerializerMethodField = SerializerMethodField()
     fee_crypto: SerializerMethodField = SerializerMethodField()
     invoice_crypto: SerializerMethodField = SerializerMethodField()
-    invoice_price_currency_code: CharField = CharField(source="invoice.price_currency.coin.code")
+    invoice_currency_code: CharField = CharField(source="invoice.currency.coin.code")
 
     class Meta:
         model = Payment
@@ -331,7 +331,7 @@ class PublicPaymentSerializer(BaseSerializer):
             "due_date",
             "fee_crypto",
             "invoice_crypto",
-            "invoice_price_currency_code",
+            "invoice_currency_code",
         ]
 
     @staticmethod
@@ -358,6 +358,7 @@ class PublicCurrencySerializer(BaseSerializer):
     class Meta:
         model = Currency
         fields = [
+            "name",
             "coin",
             "coin_name",
             "coin_code",
@@ -446,8 +447,8 @@ class SelfShopGenerateInvoiceSerializer(Serializer):
         required=False,
         default=None,
     )
-    price_currency_code: CharField = CharField(
-        default='USDT'
+    currency: CharField = CharField(
+        default='USDTERC20'
     )
 
 
