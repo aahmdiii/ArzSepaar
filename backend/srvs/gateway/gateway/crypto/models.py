@@ -25,6 +25,7 @@ from django.db.models import (
     Sum,
     Min,
     Count,
+    Manager,
 )
 from django.db.models.functions import Lower
 from django.shortcuts import get_object_or_404
@@ -53,15 +54,6 @@ from backend.srvs.gateway.gateway.crypto.exceptions import (
     InvalidCurrency,
     InsufficientNativeCurrency,
     DustTransaction,
-)
-from backend.srvs.gateway.gateway.crypto.managers import (
-    CurrencyManager,
-    NetworkManager,
-    InvoiceManager,
-    ShopManager,
-    DepositManager,
-    WithdrawalManager,
-    PaymentManager,
 )
 from backend.srvs.gateway.gateway.crypto.settings import (
     CRYPTO_DECIMAL_PLACES,
@@ -108,6 +100,11 @@ class BaseAbstractModel(Model):
         abstract = True
 
 
+class ShopManager(Manager):
+    def get_by_natural_key(self, name: str) -> 'Shop':
+        return self.get(name=name)
+
+
 class Shop(BaseAbstractModel):
     name: TextField[str] = TextField()
     owner: ForeignKey[User] = ForeignKey(
@@ -147,6 +144,11 @@ class Shop(BaseAbstractModel):
         return self.name,
 
 
+class NetworkManager(Manager):
+    def get_by_natural_key(self, name: str) -> Model:
+        return self.get(name=name)
+
+
 class Network(BaseAbstractModel):
     name: TextField[str] = TextField(unique=True)
     native_coin: OneToOneField['Coin'] = OneToOneField(
@@ -177,6 +179,11 @@ class Network(BaseAbstractModel):
         return self.name,
 
 
+class CoinManager(Manager):
+    def get_by_natural_key(self, code: str) -> Model:
+        return self.get(code=code)
+
+
 class Coin(BaseAbstractModel):
     name: TextField[str] = TextField(unique=True)
     code: TextField[str] = TextField(unique=True)
@@ -194,7 +201,7 @@ class Coin(BaseAbstractModel):
     )
     price: BigIntegerField[int] = BigIntegerField(default=0)
 
-    objects = CurrencyManager()
+    objects = CoinManager()
 
     def __str__(self) -> str:
         return f"{self.name} ({self.code})"
@@ -234,6 +241,24 @@ class Exchange(Model):
         on_delete=RESTRICT,
     )
     percentage: SmallIntegerField[int] = SmallIntegerField(default=0)
+
+
+class InvoiceManager(Manager):
+    def update_expired_statuses(self):
+        now = timezone.now()
+        ago = now - timedelta(minutes=60)
+
+        orders = self.get_queryset().filter(
+            created_at__lt=ago,
+            status=1,
+        )
+
+        for order in orders:
+            order.status = 4
+            order.save()
+
+    def get_by_natural_key(self, address: str) -> Model:
+        return self.get(address=address)
 
 
 class Invoice(BaseAbstractModel):
@@ -465,6 +490,20 @@ class Invoice(BaseAbstractModel):
     def deposited_at(self) -> DateTimeField | None:
         if hasattr(self, 'payment'):
             return self.payment.deposited_at
+
+
+class PaymentManager(Manager):
+    def update_expired_date(self):
+        now = timezone.now()
+        payments = self.get_queryset().filter(
+            due_date__lt=now,
+            completed_at__isnull=True,
+            expired_at__isnull=True,
+        )
+
+        for payment in payments:
+            payment.expired_at = now
+            payment.save()
 
 
 class Payment(BaseAbstractModel):
@@ -740,13 +779,8 @@ class TransactionAbstractModel(BaseAbstractModel):
 class Deposit(TransactionAbstractModel):
     fiat_amount: BigIntegerField[int] = BigIntegerField(null=True)
 
-    objects = DepositManager()
-
     def __str__(self) -> str:
         return str(self.transaction_hash)
-
-    def natural_key(self) -> tuple:
-        return self.transaction_hash,
 
     def save(self, *args, **kwargs):
         self.fill_payment(address=self.receiver)
@@ -787,8 +821,6 @@ class Repay(TransactionAbstractModel):
 
 
 class Withdrawal(BaseAbstractModel):
-    objects = WithdrawalManager()
-
     class Status(IntegerChoices):
         PENDING: int = 1
         COMPLETED: int = 2
