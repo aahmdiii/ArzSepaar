@@ -208,7 +208,8 @@ class Coin(BaseAbstractModel):
         return self.price / 10 ** PRICE_DECIMALS
 
 
-class Currency(Model):
+class Currency(BaseAbstractModel):
+    name: TextField[str] = TextField(unique=True)
     coin: ForeignKey[Coin] = ForeignKey(
         to=Coin,
         on_delete=RESTRICT,
