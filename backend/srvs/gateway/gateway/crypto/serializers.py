@@ -117,6 +117,7 @@ class CurrencySerializer(ModelSerializer):
     class Meta:
         model = Currency
         fields = [
+            "name",
             "coin",
             "network",
             "fee",
@@ -159,10 +160,13 @@ class PaymentSerializer(BaseSerializer):
             "received_amount",
             "address",
             "private_key",
-            "deposited_at",
             "completed_at",
             "expired_at",
             "due_date",
+            "fee",
+            "rate",
+            "fixed_rate",
+            "fee_paid_by_user",
         ]
 
 
@@ -311,59 +315,36 @@ class PublicInvoiceGeneratePaymentSerializer(Serializer):
 
 
 class PublicPaymentSerializer(BaseSerializer):
-    network_name: CharField = CharField(source="network.name")
-    currency_name: CharField = CharField(source="currency.name")
-    currency_code: CharField = CharField(source="currency.coin.code")
-    expected_crypto: SerializerMethodField = SerializerMethodField()
-    fee_crypto: SerializerMethodField = SerializerMethodField()
-    invoice_crypto: SerializerMethodField = SerializerMethodField()
-    invoice_currency_code: CharField = CharField(source="invoice.currency.coin.code")
+    coin_code: CharField = CharField(source="currency.coin.code")
+    network_name: CharField = CharField(source="currency.network.name")
+    amount: CharField = CharField(source="standard_amount")
+    fee: DecimalField = DecimalField(
+        source="standard_fee",
+        decimal_places=PERCENTAGE_DECIMAL_PLACES,
+        max_digits=PERCENTAGE_MAX_DIGITS,
+    )
 
     class Meta:
         model = Payment
         fields = [
             "id",
-            "network_name",
-            "currency_name",
-            "currency_code",
-            "expected_crypto",
             "address",
+            "coin_code",
+            "network_name",
+            "amount",
+            "fee",
             "due_date",
-            "fee_crypto",
-            "invoice_crypto",
-            "invoice_currency_code",
         ]
-
-    @staticmethod
-    def get_expected_crypto(obj: Payment):
-        expected_crypto = obj.standardize_crypto(obj.amount)
-        return f"{expected_crypto:.18f}"
-
-    @staticmethod
-    def get_fee_crypto(obj: Payment):
-        fee_crypto = obj.standardize_crypto(obj.fee)
-        return f"{fee_crypto:.18f}"
-
-    @staticmethod
-    def get_invoice_crypto(obj: Payment):
-        invoice_crypto = obj.standardize_crypto(obj.amount)
-        return f"{invoice_crypto:.18f}"
 
 
 class PublicCurrencySerializer(BaseSerializer):
-    network_name: CharField = CharField(source="network.name", read_only=True)
-    coin_name: CharField = CharField(source="coin.name", read_only=True)
-    coin_code: CharField = CharField(source="coin.code", read_only=True)
+    name: CharField = CharField(source="standard_name")
 
     class Meta:
         model = Currency
         fields = [
+            "id",
             "name",
-            "coin",
-            "coin_name",
-            "coin_code",
-            "network",
-            "network_name",
             "fee",
         ]
 

@@ -230,6 +230,16 @@ class Currency(BaseAbstractModel):
         default=0,
     )
 
+    @property
+    def standard_name(self) -> str:
+        token_standard = self.network.token_standard
+
+        standard_name = self.coin.code
+        if token_standard and self.coin.code != self.network.native_coin.code:
+            standard_name += f" ({token_standard})"
+
+        return standard_name
+
 
 class Exchange(Model):
     currency: ForeignKey[Currency] = ForeignKey(
@@ -434,10 +444,6 @@ class Invoice(BaseAbstractModel):
         return self.amount / (10 ** PRICE_DECIMALS)
 
     @property
-    def standard_currency(self) -> str:
-        return self.currency.coin.code.upper()
-
-    @property
     def payment(self) -> 'Payment':
         raise NotImplementedError()
 
@@ -445,11 +451,6 @@ class Invoice(BaseAbstractModel):
     def payment_address(self) -> str | None:
         if hasattr(self, 'payment'):
             return self.payment.address
-
-    @property
-    def payment_standard_currency(self) -> str | None:
-        if hasattr(self, 'payment'):
-            return self.payment.standard_currency
 
     @property
     def payment_standard_amount(self) -> float | None:
