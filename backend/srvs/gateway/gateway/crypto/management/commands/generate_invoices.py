@@ -63,6 +63,7 @@ class Command(BaseCommand):
         for _ in range(count):
             now = timezone.now()
             init_at = now - datetime.timedelta(days=randint(1, 15))
+
             # create invoice
             invoice = deepcopy(invoice_template)
             invoice["created_at"] = init_at
@@ -70,8 +71,8 @@ class Command(BaseCommand):
             price = self.PRICES[randint(0, len(self.PRICES) - 1)]
             price *= 10 ** PRICE_DECIMALS
             invoice["amount"] = price
-            price_currency = Currency.objects.filter(code="USDT").first()
-            invoice["price_currency"] = price_currency
+            currency = Currency.objects.filter(coin__code="USDT").first()
+            invoice["currency"] = currency
             invoice_obj = Invoice(**invoice)
             invoice_obj.save()
 
@@ -82,8 +83,7 @@ class Command(BaseCommand):
             payment["invoice"] = invoice_obj
             currency = Currency.objects.order_by('?').first()
             payment["currency"] = currency
-            payment["network"] = currency.networks.order_by('?').first()
-            payment["invoice_crypto"] = (price * 10 ** currency.decimals) // currency.price
+            payment["amount"] = (price * 10 ** currency.coin.decimals) // currency.coin.price
             payment["private_key"] = get_sample_string(16)
             payment["address"] = get_sample_string(16)
             payment_obj = Payment(**payment)
@@ -92,9 +92,9 @@ class Command(BaseCommand):
             # decide whether payment is successful or not
             is_successful = uniform(0, 100) < self.UNSUCCESSFUL_RATE
             if is_successful:
-                received_amount = int(payment_obj.expected_crypto - decimal.Decimal(0.1) * payment_obj.expected_crypto)
+                received_amount = int(payment_obj.amount - decimal.Decimal(0.1) * payment_obj.amount)
             else:
-                received_amount = int(payment_obj.expected_crypto + decimal.Decimal(0.1) * payment_obj.expected_crypto)
+                received_amount = int(payment_obj.amount + decimal.Decimal(0.1) * payment_obj.amount)
 
             # create deposit
 
@@ -107,7 +107,7 @@ class Command(BaseCommand):
                 "amount": received_amount,
                 "block_date": payment_obj.created_at,
                 "currency": currency,
-                "fiat_amount": (received_amount * currency.price) // (10 ** currency.decimals),
+                "fiat_amount": (received_amount * currency.coin.price) // (10 ** currency.coin.decimals),
             }
             deposit_obj = Deposit(**deposit)
             deposit_obj.save()

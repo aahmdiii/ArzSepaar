@@ -613,7 +613,7 @@ class PublicInvoiceViewSet(RetrieveModelMixin, GenericViewSet):
             )
 
         amount: int = invoice.amount
-        invoice_crypto = (amount * 10 ** currency.decimals) // currency.price
+        invoice_crypto = (amount * 10 ** currency.decimals) // currency.coin.price
 
         payment = Payment(
             invoice=invoice,
@@ -1024,7 +1024,7 @@ class SelfWithdrawalViewSet(
         serializer.validated_data["fiat_amount"] *= 10 ** PRICE_DECIMALS
         expected_amount = (
             serializer.validated_data["fiat_amount"] /
-            currency.price * 10 ** currency.decimals
+            currency.coin.price * 10 ** currency.decimals
         )
         serializer.validated_data["expected_crypto"] = expected_amount
 
