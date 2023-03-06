@@ -586,13 +586,11 @@ class PublicInvoiceViewSet(RetrieveModelMixin, GenericViewSet):
         if hasattr(invoice, 'payment'):
             raise Duplicate("duplicate payment, please create another invoice")
 
-        # TODO: we can move this logic to adapter
-        network: Network = validated_data["network"]
+        network: Network = validated_data["currency"].network
         if not FAKE_WALLET:
             try:
-                # TODO: Replace this with a suitable adapter
-                resp = requests.get(f'http://{network.code}-api/wallet/')
-                wallet = resp.json()
+                blockchain = BlockchainAdapter(f'{network.code}-api')
+                wallet = blockchain.get_wallet()
             except requests.exceptions.ConnectionError:
                 raise ServiceUnavailable(
                     detail=f"{network.name} API is unavailable"
@@ -605,21 +603,10 @@ class PublicInvoiceViewSet(RetrieveModelMixin, GenericViewSet):
 
         # TODO: we can use serializer validation for this purpose
         currency = validated_data["currency"]
-        try:
-            currency.networks.get(id=network.id)
-        except ObjectDoesNotExist:
-            raise InvalidNetwork(
-                detail=f"{network.name} network is not valid for selected currency",
-            )
-
-        amount: int = invoice.amount
-        invoice_crypto = (amount * 10 ** currency.decimals) // currency.coin.price
 
         payment = Payment(
             invoice=invoice,
-            network=network,
             currency=currency,
-            invoice_crypto=invoice_crypto,
             private_key=wallet["private_key"],
             address=wallet["address"],
         )
@@ -771,10 +758,10 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         invoices_grouped_by = countable_invoices \
             .values("payment__currency__network") \
             .annotate(
-                network_total=Sum("amount") / (10 ** PRICE_DECIMALS),
-                network_name=F("payment__currency__network__name"),
-                currency_code=F("payment__currency__coin__code"),
-            )
+            network_total=Sum("amount") / (10 ** PRICE_DECIMALS),
+            network_name=F("payment__currency__network__name"),
+            currency_code=F("payment__currency__coin__code"),
+        )
 
         invoices_grouped_by_extended = invoices_grouped_by.annotate(
             network_total_float=Cast(

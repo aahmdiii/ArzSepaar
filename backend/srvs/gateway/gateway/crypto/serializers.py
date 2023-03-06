@@ -304,10 +304,6 @@ class PublicInvoiceSerializer(BaseInvoiceSerializer):
 
 
 class PublicInvoiceGeneratePaymentSerializer(Serializer):
-    network: PrimaryKeyRelatedField = PrimaryKeyRelatedField(
-        queryset=Network.objects.all(),
-        write_only=True,
-    )
     currency: PrimaryKeyRelatedField = PrimaryKeyRelatedField(
         queryset=Currency.objects.all(),
         write_only=True,
