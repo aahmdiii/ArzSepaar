@@ -66,7 +66,7 @@ class BaseInvoiceSerializer(Serializer):
         decimal_places=ROUND_DECIMAL,
     )
     description: CharField = CharField(read_only=True)
-    currency: CharField = CharField(source="standard_currency")
+    currency: CharField = CharField(source="currency.name")
     reference: CharField = CharField(read_only=True)
 
 

@@ -138,7 +138,7 @@ class Shop(BaseAbstractModel):
         ]
 
     def __str__(self) -> str:
-        return str(self.name)
+        return self.name
 
     def natural_key(self) -> tuple:
         return self.name,
@@ -173,7 +173,7 @@ class Network(BaseAbstractModel):
     objects = NetworkManager()
 
     def __str__(self) -> str:
-        return str(self.name)
+        return self.name
 
     def natural_key(self) -> tuple:
         return self.name,
@@ -242,6 +242,10 @@ class Currency(BaseAbstractModel):
             standard_name += f" ({token_standard})"
 
         return standard_name
+
+    @property
+    def native(self) -> bool:
+        return self.network.native_coin != self.coin
 
 
 class Exchange(Model):
@@ -541,6 +545,10 @@ class Payment(BaseAbstractModel):
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
     )
+    commission: DecimalField[int] = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+    )
     rate: BigIntegerField[int] = BigIntegerField()
     fixed_rate: BooleanField[bool] = BooleanField()
     fee_paid_by_user: BooleanField[bool] = BooleanField()
@@ -562,6 +570,14 @@ class Payment(BaseAbstractModel):
         )
 
         return standard_amount
+
+    @property
+    def standard_fee(self) -> float:
+        standard_fee = self.standardize_crypto(
+            self.amount,
+        )
+
+        return standard_fee
 
     @property
     def standard_received_amount(self) -> float:
@@ -704,46 +720,62 @@ class Payment(BaseAbstractModel):
 
     def save(self, *args, **kwargs):
         if self._state.adding:
+            invoice: Invoice = self.invoice
+
+            # If user did not provide these options we will read them from shop
             if self.fixed_rate is None:
-                self.fixed_rate = self.invoice.shop.fixed_rate
-
+                self.fixed_rate = invoice.shop.fixed_rate
             if self.fee_paid_by_user is None:
-                self.fee_paid_by_user = self.invoice.shop.fee_paid_by_user
+                self.fee_paid_by_user = invoice.shop.fee_paid_by_user
 
-            self.invoice.status = Invoice.Status.PENDING
-
+            # As the price of the coins changes a lot, we need this
             due_date = timezone.now() + timedelta(seconds=INVOICE_EXPIRATION)
             self.due_date = due_date
 
-            rate = self.currency.coin.price
-            native_rate = self.currency.network.native_coin.price
-            fee_crypto = Currency.objects.get(
-                coin=self.currency.coin,
-                network=self.currency.network
-            ).fee
-            if self.currency.network.native_coin != self.currency:
-                fee_crypto = fee_crypto * 3
+            # We have to pay network fee three times for non-native coins
+            currency: Currency = self.currency
+            fee = currency.fee
+            if not currency.native:
+                fee = fee * 3
 
-            self.fee = (fee_crypto * native_rate) / rate
-            self.fee += int(self.amount * self.currency.coin.fluctuate)
-
+            # We calculate exchange rate between invoice currency and payment
+            # currency and store it, because it is going to change over time.
+            rate = invoice.currency.coin.price / currency.coin.price
             self.rate = rate
 
-            decimal_diff = self.currency.coin.decimals - ROUND_DECIMAL
+            # This the base amount of the payment, without fee and commission
+            base_amount = int(invoice.amount * rate)
+
+            # We have to consider exchange rate between native coin and coin
+            # because "fee" currency is same as native coin
+            native_rate = float(
+                currency.network.native_coin.price / currency.coin.price
+            )
+            self.fee = int(fee * native_rate)
+
+            # We include network fluctuate in commission
+            self.commission = int(base_amount * currency.coin.fluctuate)
+
+            # Total payment amount is depend on who going to pay the fee
+            total_amount: int
+            if self.fee_paid_by_user:
+                total_amount = base_amount + self.commission + self.fee
+            else:
+                total_amount = base_amount + self.commission
+
+            # This algorithm is going to round our total amount
+            decimal_diff = currency.coin.decimals - ROUND_DECIMAL
             denominator = 1
             if decimal_diff > 0:
                 denominator = 10 ** decimal_diff
+            total_amount = int(total_amount / denominator) * denominator
 
-            expected_crypto: int
-            if self.fee_paid_by_user:
-                expected_crypto = self.fee + self.amount
-            else:
-                expected_crypto = self.amount
+            self.amount = total_amount
 
-            expected_crypto = int(expected_crypto / denominator) * denominator
-            self.amount = expected_crypto
-
-            self.invoice.save()
+            # When we have a payment for our invoice we change it status from
+            # "NEW" to "PENDING"
+            invoice.status = Invoice.Status.PENDING
+            invoice.save()
 
         super().save(*args, **kwargs)
 
@@ -784,7 +816,7 @@ class Deposit(TransactionAbstractModel):
     fiat_amount: BigIntegerField[int] = BigIntegerField(null=True)
 
     def __str__(self) -> str:
-        return str(self.transaction_hash)
+        return self.transaction_hash
 
     def save(self, *args, **kwargs):
         self.fill_payment(address=self.receiver)
