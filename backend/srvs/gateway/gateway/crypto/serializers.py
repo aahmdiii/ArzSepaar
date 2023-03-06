@@ -334,6 +334,7 @@ class PublicPaymentSerializer(BaseSerializer):
 
 
 class PublicCurrencySerializer(BaseSerializer):
+    coin_name: CharField = CharField(source="coin.name")
     name: CharField = CharField(source="standard_name")
 
     class Meta:
@@ -341,6 +342,7 @@ class PublicCurrencySerializer(BaseSerializer):
         fields = [
             "id",
             "name",
+            "coin_name",
             "fee",
         ]
 
