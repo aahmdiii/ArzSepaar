@@ -230,6 +230,9 @@ class Currency(BaseAbstractModel):
         default=0,
     )
 
+    def __str__(self) -> str:
+        return self.name
+
     @property
     def standard_name(self) -> str:
         token_standard = self.network.token_standard

@@ -14,12 +14,6 @@ class InvalidCurrency(APIException):
     default_code = 'invalid_currency'
 
 
-class InvalidNetwork(APIException):
-    status_code = status.HTTP_400_BAD_REQUEST
-    default_detail = 'this network is not valid'
-    default_code = 'invalid_network'
-
-
 class InsufficientNativeCurrency(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = 'this currency is not valid'

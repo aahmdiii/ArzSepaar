@@ -51,7 +51,6 @@ from backend.libs.rabbit import (
 )
 from backend.srvs.gateway.gateway.crypto.exceptions import (
     ServiceUnavailable,
-    InvalidNetwork,
     EmptyWebhook,
     Duplicate,
     InsufficientNativeCurrency,
