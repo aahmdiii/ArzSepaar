@@ -44,6 +44,7 @@ const PaymentDetails = () => {
   };
 
   const sendData = (item) => {
+    console.log("item", item);
     if (!orderInfo?.shop_active) {
       notify("This shop is not active", false);
       return;
@@ -51,8 +52,8 @@ const PaymentDetails = () => {
     if (locked) return;
     setLock(true);
     const data = {
-      network: item.network.id,
-      currency: item.id,
+      network: item.network,
+      currency: item.coin,
     };
     generatePayment(id, data).then((res) => {
       if (res.address) history(`/invoice/?id=${res.id}`);
@@ -67,20 +68,20 @@ const PaymentDetails = () => {
 
   useEffect(() => {
     if (selectedTab === "Stable coins") {
-      const updatedList = dataOrigin?.filter((i) => i.code === "USDT" || i.code === "BUSD" || i.code === "USDC");
+      const updatedList = dataOrigin?.filter((i) => i.coin_code === "USDT" || i.coin_code === "BUSD" || i.coin_code === "USDC");
       setData(updatedList);
     }
     if (selectedTab === "Popular") {
       const updatedList = dataOrigin?.filter(
         (i) =>
-          (i.code === "USDT" && i.network.name === "Tron") ||
-          i.code === "BUSD" ||
-          i.code === "USDC" ||
-          i.code === "ETH" ||
-          i.code === "BNB" ||
-          i.code === "BTC" ||
-          i.code === "XRP" ||
-          i.code === "DOGE"
+          i.coin_code === "USDT" ||
+          i.coin_code === "BUSD" ||
+          i.coin_code === "USDC" ||
+          i.coin_code === "ETH" ||
+          i.coin_code === "BNB" ||
+          i.coin_code === "BTC" ||
+          i.coin_code === "XRP" ||
+          i.coin_code === "DOGE"
       );
       setData(updatedList);
     }
@@ -96,8 +97,9 @@ const PaymentDetails = () => {
         if (res[0].error) setStatusErr(res[0].msg.status);
         if (res[1].error) setStatusErr(res[1].msg.status);
       } else {
-        res[0].results.map((c) => c.networks.map((n) => flattenCoins.push({ ...c, network: n })));
-        setDataOrigin(flattenCoins);
+        console.log("res", res[0].results);
+        // res[0].results.map((c) => c.network_name.map((n) => flattenCoins.push({ ...c, network: n })));
+        setDataOrigin(res[0].results);
         // setSelectedTab("Popular");
         setOrderInfo(res[1]);
         setStatusErr(200);
@@ -145,12 +147,13 @@ const PaymentDetails = () => {
             <input className="sub-title-2" value={searchValue} onChange={filterBySearch} placeholder={"BTC, ETC. USDT..."} type={"text"} />
           </div>
           <div className="payment-coin-container">
+            {console.log("map", data)}
             {data.map((i) => (
-              <div key={i.name + i.network.id} id={i.code + i.network?.name} className="payment-coin-wrapper" onClick={() => sendData(i)}>
-                <img src={IMG[i.code]} alt="bitcoin" className="coin-img" />
+              <div key={i.name} id={i.coin_code + i.network_name} className="payment-coin-wrapper" onClick={() => sendData(i)}>
+                <img src={IMG[i.coin_code]} alt="bitcoin" className="coin-img" />
                 <div>
-                  <div className="sub-title-11">{i.code}</div>
-                  <div className="sub-title-2">Network {i.network?.name}</div>
+                  <div className="sub-title-11">{i.coin_name}</div>
+                  <div className="sub-title-2">{i.name}</div>
                 </div>
               </div>
             ))}

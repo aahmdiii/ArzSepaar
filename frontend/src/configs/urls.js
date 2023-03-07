@@ -16,7 +16,7 @@ export const ORDERS = (endpoint) => `${BASE_URL()}/shops/${getShopId()}/${endpoi
 export const INVOICES_PER_PAGE = (shop, perPage, page, status, currency, reference, startDateString, endDateString) =>
   `${BASE_URL()}/invoices/?shop=${shop}&ordering=-created_at&limit=${perPage}&offset=${
     (page - 1) * perPage
-  }&payment__coin__code=${currency}&reference=${reference}&status=${status}&created_at__gt=${startDateString}&created_at__lt=${endDateString}`;
+  }&payment__currency__code=${currency}&reference=${reference}&status=${status}&created_at__gt=${startDateString}&created_at__lt=${endDateString}`;
 export const WITHDRAWALS_PER_PAGE = (shop, perPage, page, status, currency, reference, startDateString, endDateString) =>
   `${BASE_URL()}/withdrawals/?order__shop=${shop}&ordering=-created_at&limit=${perPage}&offset=${
     (page - 1) * perPage
@@ -38,26 +38,26 @@ export const PUBLIC_SHOPS = () => `${BASE_PRIVATE_URL()}/shops/`;
 export const SHOP = (id) => `${BASE_PUBLIC_URL()}/shops/${id}/`;
 
 function getRestBase() {
-  // if (!process.env.NODE_ENV || process.env.NODE_ENV === "development") {
-  // return "http://zion.local:8000/self";
-  // } else {
-  return document.location.origin + "/self";
-  // }
+  if (!process.env.NODE_ENV || process.env.NODE_ENV === "development") {
+    return "https://xolbia.com/self";
+  } else {
+    return document.location.origin + "/self";
+  }
 }
 
 function getPublicBase() {
-  // if (!process.env.NODE_ENV || process.env.NODE_ENV === "development") {
-  // return "http://zion.local:8000/api";
-  // } else {
-  return document.location.origin + "/api";
-  // }
+  if (!process.env.NODE_ENV || process.env.NODE_ENV === "development") {
+    return "https://xolbia.com/api";
+  } else {
+    return document.location.origin + "/api";
+  }
 }
 function getPrivateBase() {
-  // if (!process.env.NODE_ENV || process.env.NODE_ENV === "development") {
-  // return "http://zion.local:8000/_api";
-  // } else {
-  return document.location.origin + "/_api";
-  // }
+  if (!process.env.NODE_ENV || process.env.NODE_ENV === "development") {
+    return "https://xolbia.com/_api";
+  } else {
+    return document.location.origin + "/_api";
+  }
 }
 
 function getSocketBase() {

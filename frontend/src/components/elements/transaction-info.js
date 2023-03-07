@@ -33,15 +33,16 @@ const TransactionInfo = ({ invoices }) => {
           <tr className="items">
             <td className="item-title font-12-sb">{item.title}</td>
             <td className={`item-value font-12-m ${invoices[item.value]}`}>
-              {`${
-                item.value === "payment_fixed_rate" || item.value === "payment_fee_paid_by_user"
-                  ? Capitalize(invoices[item.value]?.toString()) || ""
-                  : item.value === "created_at" || item.value === "modified_at" || item.value === "deposited_at"
-                  ? invoices[item.value]
-                    ? invoices[item.value]?.substring(0, 10) + ", " + invoices[item.value]?.substring(10, 5)
-                    : ""
-                  : invoices[item.value]?.toString() || ""
-              }  
+              {invoices[item.value]
+                ? `${
+                    item.value === "payment_fixed_rate" || item.value === "payment_fee_paid_by_user"
+                      ? Capitalize(invoices[item.value]?.toString()) || ""
+                      : item.value === "created_at" || item.value === "modified_at" || item.value === "deposited_at"
+                      ? invoices[item.value]
+                        ? invoices[item.value]?.substring(0, 10) + ", " + invoices[item.value]?.substring(10, 5)
+                        : ""
+                      : invoices[item.value]?.toString() || ""
+                  }  
             ${
               item?.value === "amount"
                 ? invoices["currency"]
@@ -50,7 +51,8 @@ const TransactionInfo = ({ invoices }) => {
                 : item.value === "payment_outcome_amount" || item.value === "payment_received_amount" || item.value === "payment_amount"
                 ? invoices["payment_currency"] || ""
                 : ""
-            }`}
+            }`
+                : "-"}
             </td>
           </tr>
         ))}

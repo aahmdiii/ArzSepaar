@@ -30,20 +30,23 @@
 }
 
 .bottom-sheet-header-title {
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 700;
   color: var(--text-color);
 }
 
 .bottom-sheet-body {
-  padding: 20px;
+  padding: 0 20px 20px 20px;
 }
+
 .bottom-sheet-row {
   margin-bottom: 16px;
+
   &:last-child {
     margin-bottom: 0px;
   }
 }
+
 .bottom-sheet-row-title {
   font-size: 12px;
   font-weight: 600;
@@ -73,6 +76,7 @@
   0% {
     transform: translateY(100%);
   }
+
   100% {
     transform: translateY(0);
   }

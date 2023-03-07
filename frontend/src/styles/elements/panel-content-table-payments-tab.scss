@@ -45,6 +45,26 @@
   border-bottom: 1px solid var(--light-border-color);
 }
 
+.invoices-bottom-sheet-table {
+  tr {
+    height: 25px;
+  }
+}
+
+.invoices-bottom-sheet-title {
+  text-align: right;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--disabled-header-color)
+}
+
+.invoices-bottom-sheet-value {
+  padding-left: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--panel-sidebar-header-color)
+}
+
 .panel-content-table-filter-form {
   position: relative;
   display: flex;

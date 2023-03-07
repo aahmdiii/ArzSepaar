@@ -47,6 +47,18 @@ $large-width: 1024px;
   }
 }
 
+@mixin medium-only-up {
+  @media (min-width: #{$medium-width}) {
+    @content;
+  }
+}
+
+@mixin medium-only-down {
+  @media (max-width: #{$medium-width}) {
+    @content;
+  }
+}
+
 @mixin medium-down {
   @media (max-width: #{$large-width - 1px}) {
     @content;

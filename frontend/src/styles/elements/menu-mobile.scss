@@ -94,13 +94,13 @@
 }
 
 .desktop-only {
-  @include small-down {
+  @include medium-only-down {
     display: none !important;
   }
 }
 
-.mobile-only {
-  @include small-up {
+.tablet-only {
+  @include medium-only-up {
     display: none !important;
   }
 }
