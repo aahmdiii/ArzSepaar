@@ -129,7 +129,6 @@ class ExchangeSerializer(ModelSerializer):
         model = Exchange
         fields = [
             "currency",
-            "network",
             "shop",
             "percentage",
         ]
@@ -316,8 +315,8 @@ class PublicPaymentSerializer(BaseSerializer):
     amount: CharField = CharField(source="standard_amount")
     fee: DecimalField = DecimalField(
         source="standard_fee",
-        decimal_places=PERCENTAGE_DECIMAL_PLACES,
-        max_digits=PERCENTAGE_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        max_digits=CRYPTO_MAX_DIGITS,
     )
 
     class Meta:
@@ -471,7 +470,7 @@ class SelfInvoiceSerializer(BaseInvoiceSerializer):
 
 
 class SelfExchangeSerializer(ModelSerializer):
-    network_name: CharField = CharField(source="network.name", read_only=True)
+    network_name: CharField = CharField(source="currency.network.name", read_only=True)
     currency_name: CharField = CharField(source="currency.name", read_only=True)
     currency_code: CharField = CharField(source="currency.coin.code", read_only=True)
     shop_name: CharField = CharField(source="shop.name", read_only=True)
@@ -481,7 +480,6 @@ class SelfExchangeSerializer(ModelSerializer):
         model = Exchange
         fields = [
             "currency",
-            "network",
             "shop",
             "percentage",
             "network_name",

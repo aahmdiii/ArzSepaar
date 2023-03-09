@@ -250,7 +250,7 @@ class Currency(BaseAbstractModel):
 
     @property
     def native(self) -> bool:
-        return self.network.native_coin != self.coin
+        return self.network.native_coin == self.coin
 
 
 class Exchange(Model):
@@ -309,7 +309,11 @@ class Invoice(BaseAbstractModel):
         related_name="invoices",
         db_index=True,
     )
-    amount: BigIntegerField[int] = BigIntegerField()
+    amount: DecimalField[Decimal] = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+        default=0,
+    )
     method: SmallIntegerField[int] = SmallIntegerField(
         choices=Method.choices,
     )
@@ -386,22 +390,24 @@ class Invoice(BaseAbstractModel):
             if value == self.status:
                 status = name
 
-        hooker.publish_hook({
-            "url": self.shop.webhook_url,
-            "invoice": {
-                "id": str(self.id),
-                "status": status,
-                "expected_fiat": f"{self.standard_amount:.18f}",
-                "rate": self.payment_standard_rate,
-                "expected_crypto": expected_crypto,
-                "received_crypto": received_crypto,
-                "network_name": network_name,
-                "currency_code": currency_code,
-                "invoice_created_at": str(self.created_at),
-                "payment_created_at": payment_created_at,
-                "reference": self.reference,
-            },
-        })
+        # hooker.publish_hook({
+        #     "url": self.shop.webhook_url,
+        #     "invoice": {
+        #         "id": str(self.id),
+        #         "status": status,
+        #         "expected_fiat": f"{self.standard_amount:.18f}",
+        #         "rate": self.payment_standard_rate,
+        #         "expected_crypto": expected_crypto,
+        #         "received_crypto": received_crypto,
+        #         "network_name": network_name,
+        #         "currency_code": currency_code,
+        #         "invoice_created_at": str(self.created_at),
+        #         "payment_created_at": payment_created_at,
+        #         "reference": self.reference,
+        #     },
+        # })
+
+        print("okay")
 
     def update_status(self):
         deposits = self.payment.deposits
@@ -453,7 +459,7 @@ class Invoice(BaseAbstractModel):
 
     @property
     def standard_amount(self) -> float:
-        return self.amount / (10 ** PRICE_DECIMALS)
+        return self.amount / (10 ** self.currency.coin.decimals)
 
     @property
     def payment(self) -> 'Payment':
@@ -582,7 +588,7 @@ class Payment(BaseAbstractModel):
     @property
     def standard_fee(self) -> float:
         standard_fee = self.standardize_crypto(
-            self.amount,
+            self.fee,
         )
 
         return standard_fee
@@ -755,7 +761,15 @@ class Payment(BaseAbstractModel):
             self.rate = rate
 
             # This the base amount of the payment, without fee and commission
-            base_amount = invoice.amount * rate
+            base_amount = (
+                (
+                    invoice.amount /
+                    (
+                        10 ** invoice.currency.coin.decimals
+                    )
+                )
+                * 10 ** self.currency.coin.decimals * rate
+            )
 
             # We have to consider exchange rate between native coin and coin
             # because "fee" currency is same as native coin

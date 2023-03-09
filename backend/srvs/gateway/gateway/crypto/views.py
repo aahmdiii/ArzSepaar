@@ -188,7 +188,7 @@ class NetworkViewSet(ModelViewSet):
     queryset = Network.objects.all()
     serializer_class = NetworkSerializer
     filter_backends = [DjangoFilterBackend]
-    filterset_fields = ["name", "code"]
+    filterset_fields = ["name"]
 
 
 class CoinViewSet(ModelViewSet):
@@ -588,7 +588,7 @@ class PublicInvoiceViewSet(RetrieveModelMixin, GenericViewSet):
         network: Network = validated_data["currency"].network
         if not FAKE_WALLET:
             try:
-                blockchain = BlockchainAdapter(f'{network.code}-api')
+                blockchain = BlockchainAdapter(f'{network.native_coin.code}-api')
                 wallet = blockchain.get_wallet()
             except requests.exceptions.ConnectionError:
                 raise ServiceUnavailable(
@@ -611,7 +611,7 @@ class PublicInvoiceViewSet(RetrieveModelMixin, GenericViewSet):
         )
         payment.save()
 
-        serializer = PublicPaymentSerializer(payment)
+        serializer = PublicPaymentSerializer(instance=payment)
         return Response(serializer.data)
 
 
@@ -913,12 +913,12 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         if not shop.webhook_url:
             raise EmptyWebhook()
 
-        amount = int(validated_data["amount"] * 10 ** PRICE_DECIMALS)
-
         currency: Currency = get_object_or_404(
             Currency,
             name=validated_data['currency'],
         )
+
+        amount = int(validated_data["amount"] * 10 ** currency.coin.decimals)
 
         invoice = Invoice.objects.create(
             shop=shop,
