@@ -390,24 +390,22 @@ class Invoice(BaseAbstractModel):
             if value == self.status:
                 status = name
 
-        # hooker.publish_hook({
-        #     "url": self.shop.webhook_url,
-        #     "invoice": {
-        #         "id": str(self.id),
-        #         "status": status,
-        #         "expected_fiat": f"{self.standard_amount:.18f}",
-        #         "rate": self.payment_standard_rate,
-        #         "expected_crypto": expected_crypto,
-        #         "received_crypto": received_crypto,
-        #         "network_name": network_name,
-        #         "currency_code": currency_code,
-        #         "invoice_created_at": str(self.created_at),
-        #         "payment_created_at": payment_created_at,
-        #         "reference": self.reference,
-        #     },
-        # })
-
-        print("okay")
+        hooker.publish_hook({
+            "url": self.shop.webhook_url,
+            "invoice": {
+                "id": str(self.id),
+                "status": status,
+                "expected_fiat": float(self.standard_amount),
+                "rate": float(self.payment_standard_rate or 0),
+                "expected_crypto": expected_crypto,
+                "received_crypto": received_crypto,
+                "network_name": network_name,
+                "currency_code": currency_code,
+                "invoice_created_at": str(self.created_at),
+                "payment_created_at": payment_created_at,
+                "reference": self.reference,
+            },
+        })
 
     def update_status(self):
         deposits = self.payment.deposits
