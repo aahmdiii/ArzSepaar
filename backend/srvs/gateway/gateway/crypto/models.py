@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-import decimal
 from datetime import timedelta, datetime
+from decimal import Decimal
 from time import sleep
 from typing import List
 from uuid import uuid4
@@ -68,6 +68,7 @@ from backend.srvs.gateway.gateway.crypto.settings import (
     PERCENTAGE_MAX_DIGITS,
     PERCENTAGE_DECIMAL_PLACES,
     ROUND_DECIMAL,
+    PRICE_MAX_DIGITS,
 )
 from backend.srvs.gateway.gateway.crypto.utils import random_reference
 
@@ -117,12 +118,12 @@ class Shop(BaseAbstractModel):
     default: BooleanField[bool] = BooleanField(default=False)
     webhook_url: URLField[str] = URLField(null=True)
     commission: SmallIntegerField[int] = SmallIntegerField(default=0)
-    underpaid_threshold: DecimalField[decimal] = DecimalField(
+    underpaid_threshold: DecimalField[Decimal] = DecimalField(
         max_digits=PERCENTAGE_MAX_DIGITS,
         decimal_places=PERCENTAGE_DECIMAL_PLACES,
         default=0,
     )
-    overpaid_threshold: DecimalField[decimal] = DecimalField(
+    overpaid_threshold: DecimalField[Decimal] = DecimalField(
         max_digits=PERCENTAGE_MAX_DIGITS,
         decimal_places=PERCENTAGE_DECIMAL_PLACES,
         default=0,
@@ -187,7 +188,7 @@ class CoinManager(Manager):
 class Coin(BaseAbstractModel):
     name: TextField[str] = TextField(unique=True)
     code: TextField[str] = TextField(unique=True)
-    fluctuate: DecimalField[decimal] = DecimalField(
+    fluctuate: DecimalField[Decimal] = DecimalField(
         max_digits=PERCENTAGE_MAX_DIGITS,
         decimal_places=PERCENTAGE_DECIMAL_PLACES,
         default=0,
@@ -199,7 +200,11 @@ class Coin(BaseAbstractModel):
         related_name="currencies",
         through='Currency',
     )
-    price: BigIntegerField[int] = BigIntegerField(default=0)
+    price: DecimalField[Decimal] = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=0,
+        default=0,
+    )
 
     objects = CoinManager()
 
@@ -313,17 +318,17 @@ class Invoice(BaseAbstractModel):
         default=Status.NEW,
         db_index=True,
     )
-    commission: DecimalField[decimal] = DecimalField(
+    commission: DecimalField[Decimal] = DecimalField(
         max_digits=PERCENTAGE_MAX_DIGITS,
         decimal_places=PERCENTAGE_DECIMAL_PLACES,
         default=0,
     )
-    underpaid_threshold: DecimalField[decimal] = DecimalField(
+    underpaid_threshold: DecimalField[Decimal] = DecimalField(
         max_digits=PERCENTAGE_MAX_DIGITS,
         decimal_places=PERCENTAGE_DECIMAL_PLACES,
         default=0,
     )
-    overpaid_threshold: DecimalField[decimal] = DecimalField(
+    overpaid_threshold: DecimalField[Decimal] = DecimalField(
         max_digits=PERCENTAGE_MAX_DIGITS,
         decimal_places=PERCENTAGE_DECIMAL_PLACES,
         default=0,
@@ -541,15 +546,18 @@ class Payment(BaseAbstractModel):
     completed_at: DateTimeField[datetime] = DateTimeField(null=True)
     expired_at: DateTimeField[datetime] = DateTimeField(null=True)
     due_date: DateTimeField[datetime] = DateTimeField(null=True)
-    fee: DecimalField[int] = DecimalField(
+    fee: DecimalField[Decimal] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
     )
-    commission: DecimalField[int] = DecimalField(
+    commission: DecimalField[Decimal] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
     )
-    rate: BigIntegerField[int] = BigIntegerField()
+    rate: DecimalField[Decimal] = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
     fixed_rate: BooleanField[bool] = BooleanField()
     fee_paid_by_user: BooleanField[bool] = BooleanField()
 
@@ -740,24 +748,28 @@ class Payment(BaseAbstractModel):
 
             # We calculate exchange rate between invoice currency and payment
             # currency and store it, because it is going to change over time.
-            rate = invoice.currency.coin.price / currency.coin.price
+            rate = (
+                invoice.currency.coin.price /
+                currency.coin.price
+            )
             self.rate = rate
 
             # This the base amount of the payment, without fee and commission
-            base_amount = int(invoice.amount * rate)
+            base_amount = invoice.amount * rate
 
             # We have to consider exchange rate between native coin and coin
             # because "fee" currency is same as native coin
-            native_rate = float(
-                currency.network.native_coin.price / currency.coin.price
+            native_rate = (
+                currency.network.native_coin.price /
+                currency.coin.price
             )
-            self.fee = int(fee * native_rate)
+            self.fee = fee * native_rate
 
             # We include network fluctuate in commission
-            self.commission = int(base_amount * currency.coin.fluctuate)
+            self.commission = base_amount * currency.coin.fluctuate
 
             # Total payment amount is depend on who going to pay the fee
-            total_amount: int
+            total_amount: Decimal
             if self.fee_paid_by_user:
                 total_amount = base_amount + self.commission + self.fee
             else:
@@ -768,7 +780,7 @@ class Payment(BaseAbstractModel):
             denominator = 1
             if decimal_diff > 0:
                 denominator = 10 ** decimal_diff
-            total_amount = int(total_amount / denominator) * denominator
+            total_amount = (total_amount / denominator) * denominator
 
             self.amount = total_amount
 
