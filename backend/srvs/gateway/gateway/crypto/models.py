@@ -160,6 +160,7 @@ class Network(BaseAbstractModel):
     )
     hot_wallet: TextField[str] = TextField()
     bank_wallet: TextField[str] = TextField(null=True)
+    disable: BooleanField[bool] = BooleanField(default=False, null=False)
     loan_amount: DecimalField[int] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,

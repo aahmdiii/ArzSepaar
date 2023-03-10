@@ -265,7 +265,10 @@ class CurrencyViewSet(ModelViewSet):
         _ = request
         del request
 
-        currencies = Currency.objects.filter(currency__disable=False)
+        currencies = Currency.objects.filter(
+            coin__disable=False,
+            network__disable=False,
+        )
         for currency in currencies:
             blockchain = BlockchainAdapter(f'{currency.network.native_coin.code}-api')
             fee_amount = blockchain.get_fee(currency.coin.code)
