@@ -267,7 +267,7 @@ class CurrencyViewSet(ModelViewSet):
 
         currencies = Currency.objects.filter(currency__disable=False)
         for currency in currencies:
-            blockchain = BlockchainAdapter(f'{currency.network.code}-api')
+            blockchain = BlockchainAdapter(f'{currency.network.native_coin.code}-api')
             fee_amount = blockchain.get_fee(currency.coin.code)
             currency.fee = fee_amount
             currency.save()
@@ -363,7 +363,7 @@ class PaymentViewSet(ModelViewSet):
         address = payment.address
         network: Network = payment.currency.network
         currency: Currency = payment.currency
-        blockchain = BlockchainAdapter(f'{network.code}-api')
+        blockchain = BlockchainAdapter(f'{network.native_coin.code}-api')
         transactions = blockchain.get_transaction(address)
 
         for tx in transactions:
