@@ -668,7 +668,7 @@ class Payment(BaseAbstractModel):
 
         return total_deposit - total_transfer
 
-    def standardize_crypto(self, crypto_amount: int):
+    def standardize_crypto(self, crypto_amount: Decimal) -> float:
         decimals: int = self.currency.coin.decimals
         return float(crypto_amount / (10 ** decimals))
 
