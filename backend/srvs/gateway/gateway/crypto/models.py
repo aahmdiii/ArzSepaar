@@ -458,7 +458,7 @@ class Invoice(BaseAbstractModel):
 
     @property
     def standard_amount(self) -> float:
-        return self.amount / (10 ** self.currency.coin.decimals)
+        return float(self.amount / (10 ** self.currency.coin.decimals))
 
     @property
     def payment(self) -> 'Payment':
@@ -619,7 +619,7 @@ class Payment(BaseAbstractModel):
 
     @property
     def standard_rate(self) -> float:
-        return self.rate / (10 ** PRICE_DECIMALS)
+        return float(self.rate / (10 ** PRICE_DECIMALS))
 
     @property
     def deposit_hash(self) -> str | None:
