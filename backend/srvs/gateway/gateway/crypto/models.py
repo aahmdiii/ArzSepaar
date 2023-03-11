@@ -202,7 +202,7 @@ class Coin(BaseAbstractModel):
         through='Currency',
     )
     price: DecimalField[Decimal] = DecimalField(
-        max_digits=PRICE_MAX_DIGITS,
+        max_digits=PRICE_MAX_DIGITS + PRICE_DECIMALS,
         decimal_places=0,
         default=0,
     )
