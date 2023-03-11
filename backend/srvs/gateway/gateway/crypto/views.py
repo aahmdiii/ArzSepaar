@@ -271,7 +271,7 @@ class CurrencyViewSet(ModelViewSet):
         )
         for currency in currencies:
             blockchain = BlockchainAdapter(f'{currency.network.native_coin.code}-api')
-            fee_amount = blockchain.get_fee(currency.coin.code)
+            fee_amount = blockchain.get_fee(currency.coin.code.upper())
             currency.fee = fee_amount
             currency.save()
 
