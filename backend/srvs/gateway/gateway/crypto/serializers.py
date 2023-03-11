@@ -114,12 +114,15 @@ class CoinSerializer(BaseSerializer):
 
 
 class CurrencySerializer(ModelSerializer):
+    coin_code: CharField = CharField(source="coin.code")
+
     class Meta:
         model = Currency
         fields = [
             "id",
             "name",
             "coin",
+            "coin_code",
             "network",
             "fee",
         ]
