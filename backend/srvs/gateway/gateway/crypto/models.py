@@ -674,7 +674,7 @@ class Payment(BaseAbstractModel):
         return float(crypto_amount / (10 ** decimals))
 
     def transfer(self):
-        if self.currency.network.native_coin != self.currency and not self.loans.exists():
+        if not self.currency.native and not self.loans.exists():
             raise InsufficientNativeCurrency(detail='Not enough native currency')
 
         if self.enough(self.balance):
@@ -688,7 +688,7 @@ class Payment(BaseAbstractModel):
             self.blockchain_adapter.send_transaction(transaction)
 
     def loan(self):
-        if self.currency.network.native_coin == self.currency:
+        if not self.currency.native:
             raise InvalidCurrency(detail='Native currency cant have loan')
 
         if self.enough(self.balance):
@@ -700,7 +700,7 @@ class Payment(BaseAbstractModel):
             self.blockchain_adapter.send_bank_transaction(transaction)
 
     def transfer_or_loan(self):
-        if self.currency == self.currency.network.native_coin:
+        if not self.currency.native:
             self.transfer()
         else:  # We loan some money to the wallet
             self.loan()

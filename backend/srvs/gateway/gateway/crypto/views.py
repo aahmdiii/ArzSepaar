@@ -457,7 +457,7 @@ class PaymentViewSet(ModelViewSet):
         _ = request
         del request
 
-        payments = Payment.objects.all().order_by('-created_at')
+        payments: list[Payment] = Payment.objects.all().order_by('-created_at')
         for payment in payments:
             try:
                 payment.transfer()
