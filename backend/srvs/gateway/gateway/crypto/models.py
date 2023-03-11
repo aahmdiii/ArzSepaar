@@ -454,7 +454,7 @@ class Invoice(BaseAbstractModel):
                 self.status = Invoice.Status.COMPLETED
         elif (
             hasattr(self, 'payment') and
-            self.payment.due_date > timezone.now()
+            self.payment.due_date < timezone.now()
         ):
             self.status = Invoice.Status.EXPIRED
 
