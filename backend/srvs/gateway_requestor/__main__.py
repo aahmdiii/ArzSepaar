@@ -1,13 +1,13 @@
+from backend.adapters.gateway import GatewayAdapter
+from backend.libs.log import log
+from backend.libs.networks.http import HTTPError
+from backend.libs.rabbit import RabbitAdapter, RabbitConnection
 from backend.srvs.gateway_requestor.settings import (
     RABBIT_URL,
     QUEUE,
     GATEWAY_URL,
 )
 from backend.types import Request, TimedTransaction
-from backend.adapters.gateway import GatewayAdapter
-from backend.libs.networks.http import HTTPError
-from backend.libs.rabbit import RabbitAdapter, RabbitConnection
-from backend.libs.log import log
 
 gateway = GatewayAdapter(api_url=GATEWAY_URL)
 rabbit_connection = RabbitConnection(url=RABBIT_URL)
@@ -24,7 +24,10 @@ def callback(request: Request):
         case 'create_deposit_and_transfer_or_loan':
             try:
                 deposit = gateway.create_deposit(transaction)
+                log.info(f"create deposit f{deposit}")
+
                 gateway.transfer_or_loan(deposit["payment"])
+                log.info(f"transfer or loan payment {deposit['payment']}")
             except HTTPError as e:
                 if "transaction hash already exists" in e.strerror:
                     log.warn(f"transaction already exists {transaction}")
@@ -36,7 +39,10 @@ def callback(request: Request):
         case 'create_transfer_and_repay':
             try:
                 transfer = gateway.create_transfer(transaction)
+                log.info(f"create transfer f{transfer}")
+
                 gateway.repay(transfer["payment"])
+                log.info(f"repay payment {transfer['payment']}")
             except HTTPError as e:
                 if "transaction hash already exists" in e.strerror:
                     log.warn(f"transaction already exists {transaction}")
@@ -45,7 +51,10 @@ def callback(request: Request):
         case 'create_loan_and_transfer':
             try:
                 loan = gateway.create_loan(transaction)
+                log.info(f"create loan f{loan}")
+
                 gateway.transfer(loan["payment"])
+                log.info(f"transfer payment {loan['payment']}")
             except HTTPError as e:
                 if "transaction hash already exists" in e.strerror:
                     log.warn(f"transaction already exists {transaction}")
