@@ -156,10 +156,10 @@ class GatewayAdapter:
         self.rest.post(url=url)
 
     def update_fees(self) -> None:
-        self.rest.post(url=f'_api/fees/update-fees/')
+        self.rest.post(url=f'_api/currencies/update-fees/')
 
     def update_prices(self) -> None:
-        self.rest.post(url=f'_api/currencies/update-prices/')
+        self.rest.post(url=f'_api/coins/update-prices/')
 
 
 class AsyncGatewayAdapter:
