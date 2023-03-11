@@ -132,11 +132,11 @@ const PanelContentTablePaymentsTab = ({ setPages, page, setPage, tabs }) => {
   const getCurrenciesData = () => {
     getCurrencies().then((res) => {
       const coins = res.results.map((item) => {
-        const { name: value, ...rest } = item;
-        return { value, ...rest };
+        return { ...item, value: item.name };
       });
       coins.unshift({ id: 0, value: "All currencies", code: null });
       setCurrencies(coins);
+      console.log("coins", coins);
     });
   };
 
@@ -158,13 +158,14 @@ const PanelContentTablePaymentsTab = ({ setPages, page, setPage, tabs }) => {
   }, []);
 
   const getData = () => {
+    console.log("currencies", currencies, currency, currencies?.find((i) => i.value === currency)?.coin_name);
     if (tabs === "Withdrawals") {
       getWithdrawals(
         defaultShop.id,
         perPage,
         page,
         COIN_STATUS[status],
-        currencies?.find((i) => i.value === currency)?.code,
+        currencies?.find((i) => i.value === currency)?.value,
         walletAddress,
         startDateString,
         endDateString
@@ -178,7 +179,7 @@ const PanelContentTablePaymentsTab = ({ setPages, page, setPage, tabs }) => {
         perPage,
         page,
         COIN_STATUS[status],
-        currencies?.find((i) => i.value === currency)?.code,
+        currencies?.find((i) => i.value === currency)?.id,
         walletAddress,
         startDateString,
         endDateString

@@ -52,8 +52,7 @@ const PaymentDetails = () => {
     if (locked) return;
     setLock(true);
     const data = {
-      network: item.network,
-      currency: item.coin,
+      currency: item.id,
     };
     generatePayment(id, data).then((res) => {
       if (res.address) history(`/invoice/?id=${res.id}`);
@@ -68,20 +67,20 @@ const PaymentDetails = () => {
 
   useEffect(() => {
     if (selectedTab === "Stable coins") {
-      const updatedList = dataOrigin?.filter((i) => i.coin_code === "USDT" || i.coin_code === "BUSD" || i.coin_code === "USDC");
+      const updatedList = dataOrigin?.filter((i) => i.coin_name === "Tether" || i.coin_name === "USD Coin" || i.coin_name === "Binance USD");
       setData(updatedList);
     }
     if (selectedTab === "Popular") {
       const updatedList = dataOrigin?.filter(
         (i) =>
-          i.coin_code === "USDT" ||
-          i.coin_code === "BUSD" ||
-          i.coin_code === "USDC" ||
-          i.coin_code === "ETH" ||
-          i.coin_code === "BNB" ||
-          i.coin_code === "BTC" ||
-          i.coin_code === "XRP" ||
-          i.coin_code === "DOGE"
+          i.coin_name === "Tether" ||
+          i.coin_name === "USD Coin" ||
+          i.coin_name === "Binance USD" ||
+          i.coin_name === "Ethereum" ||
+          i.coin_name === "BNB" ||
+          i.coin_name === "Bitcoin" ||
+          i.coin_name === "XRP" ||
+          i.coin_name === "Dogecoin"
       );
       setData(updatedList);
     }
@@ -128,12 +127,7 @@ const PaymentDetails = () => {
           <div className="payment-amount-container">
             <p>Order amount</p>
             <div className="payment-amount-price">
-              {/* {amount && amount === "undefined" ? 0 : amount} <span className="payment-amount-symbol">$</span> */}
               {Number(orderInfo?.amount).toLocaleString("US-en", { maximumFractionDigits: 7, minimumFractionDigits: 2 })}
-              {/* {Math.ceil(Number(orderInfo?.fiat_amount) * 1000000) / 1000000} */}
-              {/* {Math.ceil(Number(orderInfo?.fiat_amount) * 10000000) / 10000000} */}
-              {/* {ceilPrecised(Number(orderInfo?.fiat_amount), 6)} */}
-
               <span className="payment-amount-symbol">$</span>
             </div>
           </div>
@@ -149,8 +143,8 @@ const PaymentDetails = () => {
           <div className="payment-coin-container">
             {console.log("map", data)}
             {data.map((i) => (
-              <div key={i.name} id={i.coin_code + i.network_name} className="payment-coin-wrapper" onClick={() => sendData(i)}>
-                <img src={IMG[i.coin_code]} alt="bitcoin" className="coin-img" />
+              <div key={i.id} id={i.id} className="payment-coin-wrapper" onClick={() => sendData(i)}>
+                <img src={IMG[i.coin_name]} alt="coin" className="coin-img" />
                 <div>
                   <div className="sub-title-11">{i.coin_name}</div>
                   <div className="sub-title-2">{i.name}</div>

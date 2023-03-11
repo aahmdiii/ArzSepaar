@@ -56,8 +56,7 @@ const Invoice = () => {
             Invoice
           </div>
           <div className="sub-title-1">
-            Send exactly{" "}
-            <span>{`${ceilPrecised(Number(data?.expected_crypto), 6) || ""} ${data?.coin_name || ""}(${data?.network_name || ""}) `}</span> to the
+            Send exactly <span>{`${ceilPrecised(Number(data?.amount), 6) || ""} ${data?.coin_code || ""}(${data?.network_name || ""}) `}</span> to the
             address or scan the QR code.
           </div>
           <div className="sub-title-2">Check that the wallet address is correct before sending the transaction.</div>
@@ -98,7 +97,7 @@ const Invoice = () => {
         </div>
         <ContainerBox
           title={"How long will payment take?"}
-          subTitle={`After sending ${data?.coin_name || ""}(${
+          subTitle={`After sending ${data?.coin_code || ""}(${
             data?.network_name || ""
           }) , you should wait for 3 confirmations of the blockchain. On average, one confirmation takes 10-60 minutes. As soon as the confirmation is received, amount will be sent to you account within 30 minutes - 3 hours.`}
         />

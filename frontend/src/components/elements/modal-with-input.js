@@ -35,7 +35,7 @@ const WithInputPopup = ({ setIsOpen, shop, title, description, placeholder, minW
     };
 
     updateWithPassShop(sendData).then((res) => {
-      if (res.status === 201) {
+      if (res.status === 200) {
         getAllShops();
         notify("Callback URL changed successfully");
       } else if (res.error) {
