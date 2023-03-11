@@ -117,6 +117,7 @@ class CurrencySerializer(ModelSerializer):
     class Meta:
         model = Currency
         fields = [
+            "id",
             "name",
             "coin",
             "network",
