@@ -438,7 +438,7 @@ class PaymentViewSet(ModelViewSet):
                         "sender": tx['sender'],
                         "receiver": tx['receiver'],
                         "amount": int(tx['amount']),
-                        "currency": payment.currency.coin,
+                        "currency": payment.currency,
                         "block_date": block_date,
                         "payment": payment,
                     }
