@@ -142,6 +142,10 @@ class EthereumAdapter(BlockchainAdapterInterface):
 
     def _parse_transaction(self, transaction: TxData) -> HashedTransaction | None:
         hash_ = self.w3.toHex(transaction["hash"])
+
+        if not transaction['to']:
+            return
+
         if transaction["input"] == "0x":
             return {
                 "hash": hash_,
