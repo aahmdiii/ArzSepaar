@@ -70,7 +70,7 @@ class Command(BaseCommand):
             invoice["modified_at"] = init_at
             price = self.PRICES[randint(0, len(self.PRICES) - 1)]
             price *= 10 ** PRICE_DECIMALS
-            invoice["amount"] = price
+            invoice["amount"] = decimal.Decimal(price)
             currency = Currency.objects.filter(coin__code="USDT").first()
             invoice["currency"] = currency
             invoice_obj = Invoice(**invoice)
@@ -83,7 +83,7 @@ class Command(BaseCommand):
             payment["invoice"] = invoice_obj
             currency = Currency.objects.order_by('?').first()
             payment["currency"] = currency
-            payment["amount"] = (price * 10 ** currency.coin.decimals) // currency.coin.price
+            payment["amount"] = decimal.Decimal(price * 10 ** currency.coin.decimals) // currency.coin.price
             payment["private_key"] = get_sample_string(16)
             payment["address"] = get_sample_string(16)
             payment_obj = Payment(**payment)
@@ -92,9 +92,9 @@ class Command(BaseCommand):
             # decide whether payment is successful or not
             is_successful = uniform(0, 100) < self.UNSUCCESSFUL_RATE
             if is_successful:
-                received_amount = int(payment_obj.amount - decimal.Decimal(0.1) * payment_obj.amount)
+                received_amount = decimal.Decimal(payment_obj.amount - decimal.Decimal(0.1) * payment_obj.amount)
             else:
-                received_amount = int(payment_obj.amount + decimal.Decimal(0.1) * payment_obj.amount)
+                received_amount = decimal.Decimal(payment_obj.amount + decimal.Decimal(0.1) * payment_obj.amount)
 
             # create deposit
 
