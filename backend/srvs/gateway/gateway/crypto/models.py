@@ -161,7 +161,7 @@ class Network(BaseAbstractModel):
     hot_wallet: TextField[str] = TextField()
     bank_wallet: TextField[str] = TextField(null=True)
     disable: BooleanField[bool] = BooleanField(default=False, null=False)
-    loan_amount: DecimalField[int] = DecimalField(
+    loan_amount: DecimalField[Decimal] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
         null=True,
@@ -230,7 +230,7 @@ class Currency(BaseAbstractModel):
         to=Network,
         on_delete=RESTRICT,
     )
-    fee: DecimalField[int] = DecimalField(
+    fee: DecimalField[Decimal] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
         default=0,
@@ -271,14 +271,14 @@ class InvoiceManager(Manager):
         now = timezone.now()
         ago = now - timedelta(minutes=60)
 
-        orders = self.get_queryset().filter(
+        invoices = self.get_queryset().filter(
             created_at__lt=ago,
-            status=1,
+            status=Invoice.Status.NEW,
         )
 
-        for order in orders:
-            order.status = 4
-            order.save()
+        for invoice in invoices:
+            invoice.status = Invoice.Status.EXPIRED
+            invoice.save()
 
     def get_by_natural_key(self, address: str) -> Model:
         return self.get(address=address)
@@ -454,6 +454,7 @@ class Invoice(BaseAbstractModel):
                 self.status = Invoice.Status.COMPLETED
         else:
             self.status = Invoice.Status.EXPIRED
+
         self.save()
 
     @property
@@ -536,11 +537,11 @@ class Payment(BaseAbstractModel):
         related_name="payments",
         db_index=True,
     )
-    amount: DecimalField[int] = DecimalField(
+    amount: DecimalField[Decimal] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
     )
-    received_amount: DecimalField[int] = DecimalField(
+    received_amount: DecimalField[Decimal] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
         null=False,
@@ -815,7 +816,7 @@ class TransactionAbstractModel(BaseAbstractModel):
     transaction_hash: TextField[str] = TextField(unique=True)
     sender: TextField[str] = TextField()
     receiver: TextField[str] = TextField()
-    amount: DecimalField[int] = DecimalField(
+    amount: DecimalField[Decimal] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
     )
@@ -906,7 +907,7 @@ class Withdrawal(BaseAbstractModel):
         db_index=True,
     )
     fiat_amount: BigIntegerField[int] = BigIntegerField()
-    crypto_amount: DecimalField[int] = DecimalField(
+    crypto_amount: DecimalField[Decimal] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
     )
