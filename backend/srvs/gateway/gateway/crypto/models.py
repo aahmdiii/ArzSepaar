@@ -452,7 +452,10 @@ class Invoice(BaseAbstractModel):
                 self.status = Invoice.Status.OVERPAID
             else:
                 self.status = Invoice.Status.COMPLETED
-        else:
+        elif (
+            hasattr(self, 'payment') and
+            self.payment.due_date > timezone.now()
+        ):
             self.status = Invoice.Status.EXPIRED
 
         self.save()
@@ -733,8 +736,8 @@ class Payment(BaseAbstractModel):
         return fee_fiat < currency_fiat
 
     def save(self, *args, **kwargs):
+        invoice: Invoice = self.invoice
         if self._state.adding:
-            invoice: Invoice = self.invoice
 
             # If user did not provide these options we will read them from shop
             if self.fixed_rate is None:
@@ -803,6 +806,7 @@ class Payment(BaseAbstractModel):
             invoice.status = Invoice.Status.PENDING
             invoice.save()
 
+        invoice.update_status()
         super().save(*args, **kwargs)
 
 
@@ -861,7 +865,6 @@ class Deposit(TransactionAbstractModel):
             payment.completed_at = timezone.now()
 
         payment.save()
-        payment.invoice.update_status()
 
 
 class Transfer(TransactionAbstractModel):
