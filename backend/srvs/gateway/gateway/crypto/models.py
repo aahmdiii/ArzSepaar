@@ -366,6 +366,9 @@ class Invoice(BaseAbstractModel):
 
         super().save(*args, **kwargs)
 
+        self.publish()
+
+    def publish(self):
         expected_crypto = None
         received_crypto = None
         network_name = None
