@@ -119,6 +119,7 @@ cryptocurrencies = [
             "code": "XMR",
             "fluctuate": 0.0,
             "decimals": 12,
+            "disable": True,
         },
         "hot_wallet": "4Aykju638sdjQDB7y2vC5H7ixoLM9143SHUYAn7mXWQgLVGK8dg1p4x9VtMwAC3G87Wm7NbDf5DgeifVtC5B1BcPM3uPWRt",
     },
