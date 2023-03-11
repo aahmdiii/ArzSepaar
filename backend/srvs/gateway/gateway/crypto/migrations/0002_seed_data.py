@@ -185,13 +185,9 @@ def seed_data(apps, schema_editor):
         )
 
         for token in tokens:
-            try:
-                with transaction.atomic():
-                    coin = coin_model.objects.create(
-                        **token
-                    )
-            except IntegrityError:
-                pass
+            coin, _ = coin_model.objects.get_or_create(
+                **token
+            )
 
             currency_model.objects.create(
                 name=coin.code + network.token_standard,
