@@ -369,47 +369,40 @@ class Invoice(BaseAbstractModel):
         self.publish()
 
     def publish(self):
-        expected_crypto = None
-        received_crypto = None
-        network_name = None
-        currency_code = None
-        payment_created_at = None
-
-        if hasattr(self, 'payment'):
-            standard_expected_crypto = self.payment.standardize_crypto(
-                self.payment.amount,
-            )
-            standard_received_crypto = self.payment.standardize_crypto(
-                self.payment.received_amount,
-            )
-            expected_crypto = f"{standard_expected_crypto:.18f}"
-            received_crypto = f"{standard_received_crypto:.18f}"
-            network_name = self.payment.currency.network.name
-            currency_code = self.payment.currency.coin.code
-            payment_created_at = str(self.payment.created_at)
-
         status = None
         for choice in self.Status.choices:
             value, name = choice
             if value == self.status:
-                status = name
+                status = name.upper()
 
-        hooker.publish_hook({
+        deposited_at = None
+        if self.deposited_at:
+            deposited_at = str(self.deposited_at)
+
+        hook = {
             "url": self.shop.webhook_url,
             "invoice": {
-                "id": str(self.id),
-                "status": status,
-                "expected_fiat": float(self.standard_amount),
-                "rate": float(self.payment_standard_rate or 0),
-                "expected_crypto": expected_crypto,
-                "received_crypto": received_crypto,
-                "network_name": network_name,
-                "currency_code": currency_code,
-                "invoice_created_at": str(self.created_at),
-                "payment_created_at": payment_created_at,
-                "reference": self.reference,
+                "shop_name": self.shop.name,
+                "order_id": "",
+                "order_description": self.description,
+                "invoice_id": str(self.id),
+                "invoice_currency": self.currency.name,
+                "invoice_amount": self.standard_amount,
+                "invoice_reference": self.reference,
+                "invoice_status": status,
+                "payment_address": self.payment_address,
+                "payment_currency": self.payment_currency_name,
+                "payment_amount": self.payment_standard_amount,
+                "payment_received_amount": self.payment_standard_received_amount,
+                "payment_outcome_amount": self.payment_standard_outcome_amount,
+                "payment_rate": self.payment_standard_rate,
+                "created_at": str(self.created_at),
+                "modified_at": str(self.modified_at),
+                "deposited_at": deposited_at,
             },
-        })
+        }
+
+        hooker.publish_hook(hook)
 
     def update_status(self):
         deposits = self.payment.deposits
@@ -475,6 +468,11 @@ class Invoice(BaseAbstractModel):
     def payment_address(self) -> str | None:
         if hasattr(self, 'payment'):
             return self.payment.address
+
+    @property
+    def payment_currency_name(self) -> str | None:
+        if hasattr(self, 'payment'):
+            return self.payment.currency.name
 
     @property
     def payment_standard_amount(self) -> float | None:
