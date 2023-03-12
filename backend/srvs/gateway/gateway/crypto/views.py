@@ -43,7 +43,6 @@ from rest_framework.viewsets import (
     GenericViewSet,
 )
 
-from backend.adapters.blockchain import BlockchainAdapter
 from backend.libs.coinmarketcap import CoinMarketCapAdapter
 from backend.libs.rabbit import (
     RabbitConnection,
@@ -270,7 +269,7 @@ class CurrencyViewSet(ModelViewSet):
             network__disable=False,
         )
         for currency in currencies:
-            blockchain = BlockchainAdapter(f'{currency.network.native_coin.code}-api')
+            blockchain = currency.blockchain_adapter
             fee_amount = blockchain.get_fee(currency.coin.code.upper())
             currency.fee = fee_amount
             currency.save()
@@ -366,8 +365,7 @@ class PaymentViewSet(ModelViewSet):
         address = payment.address
         network: Network = payment.currency.network
         currency: Currency = payment.currency
-        blockchain = BlockchainAdapter(f'{network.native_coin.code}-api')
-        transactions = blockchain.get_transaction(address)
+        transactions = network.blockchain_adapter.get_transaction(address)
 
         for tx in transactions:
             if address == tx['receiver'] and currency.coin.code == tx['currency']:
@@ -397,9 +395,9 @@ class PaymentViewSet(ModelViewSet):
 
         payments: list[Payment] = Payment.objects.all().order_by('-created_at')
         for payment in payments:
-            url = f'{payment.currency.network.native_coin.code}-api'
-            blockchain = BlockchainAdapter(url)
-            transactions = blockchain.get_transaction(payment.address)
+            transactions = payment.blockchain_adapter.get_transaction(
+                payment.address,
+            )
 
             for tx in transactions:
                 deposit_condition = (
@@ -591,8 +589,7 @@ class PublicInvoiceViewSet(RetrieveModelMixin, GenericViewSet):
         network: Network = validated_data["currency"].network
         if not FAKE_WALLET:
             try:
-                blockchain = BlockchainAdapter(f'{network.native_coin.code}-api')
-                wallet = blockchain.get_wallet()
+                wallet = network.blockchain_adapter.get_wallet()
             except requests.exceptions.ConnectionError:
                 raise ServiceUnavailable(
                     detail=f"{network.name} API is unavailable"

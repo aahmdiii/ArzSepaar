@@ -180,6 +180,19 @@ class Network(BaseAbstractModel):
     def natural_key(self) -> tuple:
         return self.name,
 
+    @property
+    def async_blockchain_adapter(self) -> AsyncBlockchainAdapter:
+        return AsyncBlockchainAdapter(
+            rabbit_url=RABBIT_URL,
+            queue=f"{self.native_coin.code.lower()}-requests",
+        )
+
+    @property
+    def blockchain_adapter(self) -> BlockchainAdapter:
+        return BlockchainAdapter(
+            api_url=f"{self.native_coin.code.lower()}-requests",
+        )
+
 
 class CoinManager(Manager):
     def get_by_natural_key(self, code: str) -> Model:
@@ -252,6 +265,14 @@ class Currency(BaseAbstractModel):
     @property
     def native(self) -> bool:
         return self.network.native_coin == self.coin
+
+    @property
+    def async_blockchain_adapter(self) -> AsyncBlockchainAdapter:
+        return self.network.async_blockchain_adapter
+
+    @property
+    def blockchain_adapter(self) -> BlockchainAdapter:
+        return self.network.blockchain_adapter
 
 
 class Exchange(Model):
@@ -652,11 +673,12 @@ class Payment(BaseAbstractModel):
         raise NotImplementedError()
 
     @property
-    def blockchain_adapter(self) -> AsyncBlockchainAdapter:
-        return AsyncBlockchainAdapter(
-            rabbit_url=RABBIT_URL,
-            queue=f"{self.currency.coin.code}-requests",
-        )
+    def async_blockchain_adapter(self) -> AsyncBlockchainAdapter:
+        return self.currency.async_blockchain_adapter
+
+    @property
+    def blockchain_adapter(self) -> BlockchainAdapter:
+        return self.currency.blockchain_adapter
 
     @property
     def balance(self) -> int:
@@ -685,7 +707,7 @@ class Payment(BaseAbstractModel):
                 "currency": self.currency.coin.code,
                 "private_key": self.private_key,
             }
-            self.blockchain_adapter.send_transaction(transaction)
+            self.async_blockchain_adapter.send_transaction(transaction)
 
     def loan(self):
         if not self.currency.native:
@@ -697,7 +719,7 @@ class Payment(BaseAbstractModel):
                 "amount": int(self.currency.network.loan_amount),
                 "currency": self.currency.network.native_coin.coin.code,
             }
-            self.blockchain_adapter.send_bank_transaction(transaction)
+            self.async_blockchain_adapter.send_bank_transaction(transaction)
 
     def transfer_or_loan(self):
         if not self.currency.native:
@@ -708,9 +730,8 @@ class Payment(BaseAbstractModel):
     def repay(self):
         if self.currency.network.native_coin == self.currency:
             raise InvalidCurrency(detail='Native currency cant have repay')
-        blockchain = BlockchainAdapter(f'{self.currency.network.native_coin.coin.code}-api')
         sleep(9)  # TODO: remove this after implementation of block confirmation
-        balance = blockchain.get_balance(self.address)
+        balance = self.blockchain_adapter.get_balance(self.address)
         if balance > 0:
             transaction = {
                 "sender": self.address,
@@ -719,7 +740,7 @@ class Payment(BaseAbstractModel):
                 "currency": self.currency.network.native_coin.coin.code,
                 "private_key": self.private_key,
             }
-            self.blockchain_adapter.send_transaction(transaction)
+            self.async_blockchain_adapter.send_transaction(transaction)
 
     # TODO: Maybe move this to Fee model
     def enough(self, amount: int) -> bool:
