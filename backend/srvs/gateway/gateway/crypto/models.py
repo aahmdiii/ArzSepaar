@@ -710,7 +710,7 @@ class Payment(BaseAbstractModel):
             self.async_blockchain_adapter.send_transaction(transaction)
 
     def loan(self):
-        if not self.currency.native:
+        if self.currency.native:
             raise InvalidCurrency(detail='Native currency cant have loan')
 
         if self.enough(self.balance):
@@ -722,15 +722,17 @@ class Payment(BaseAbstractModel):
             self.async_blockchain_adapter.send_bank_transaction(transaction)
 
     def transfer_or_loan(self):
-        if not self.currency.native:
+        if self.currency.native:
             self.transfer()
         else:  # We loan some money to the wallet
             self.loan()
 
     def repay(self):
-        if self.currency.network.native_coin == self.currency:
+        if self.currency.native:
             raise InvalidCurrency(detail='Native currency cant have repay')
+
         sleep(9)  # TODO: remove this after implementation of block confirmation
+
         balance = self.blockchain_adapter.get_balance(self.address)
         if balance > 0:
             transaction = {
