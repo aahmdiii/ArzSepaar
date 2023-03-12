@@ -136,6 +136,7 @@ def calculate_total_transactions_income(shop_id: str) -> int:
     for invoice in invoices:
         if not hasattr(invoice, 'payment'):
             continue
+
         payment: Payment = invoice.payment
         rate = payment.rate
         fee_crypto = payment.fee
@@ -144,7 +145,7 @@ def calculate_total_transactions_income(shop_id: str) -> int:
             invoices_total_worth += (
                 (
                     (received_crypto - fee_crypto) /
-                    10 ** payment.currency.decimals
+                    10 ** payment.currency.coin.decimals
                 ) * rate
             )
 
