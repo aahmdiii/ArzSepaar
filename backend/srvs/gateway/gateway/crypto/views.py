@@ -1,6 +1,7 @@
 import csv
 import datetime
 from datetime import timedelta
+from decimal import Decimal
 from uuid import uuid4
 
 import requests
@@ -758,7 +759,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         invoices_grouped_by = countable_invoices.values(
             "payment__currency__network"
         ).annotate(
-            network_total=Sum("amount") / (10 ** PRICE_DECIMALS),
+            network_total=Sum("amount") / Decimal(10 ** PRICE_DECIMALS),
             network_name=F("payment__currency__network__name"),
             currency_code=F("payment__currency__coin__code"),
         )
