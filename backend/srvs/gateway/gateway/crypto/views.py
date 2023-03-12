@@ -732,6 +732,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         url_path="network-percentage",
     )
     def network_percentage(self, request: Request, pk=None) -> Response:
+        return Response([])
         shop = get_object_or_404(Shop, pk=pk)
         invoices = Invoice.objects.filter(
             shop=shop
