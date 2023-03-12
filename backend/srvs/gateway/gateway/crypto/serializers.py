@@ -420,7 +420,11 @@ class SelfShopNetworkPercentageSerializer(Serializer):
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
     )
-    network_total: IntegerField = IntegerField()
+    network_total: DecimalField = DecimalField(
+        read_only=True,
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
 
 
 class SelfShopGenerateInvoiceSerializer(Serializer):

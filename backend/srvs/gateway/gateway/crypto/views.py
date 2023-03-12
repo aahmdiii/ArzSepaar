@@ -776,9 +776,12 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
 
         results: list = []
         if invoices_total_worth:
-            invoices_total_worth /= (10 ** PRICE_DECIMALS)
+            invoices_total_worth /= Decimal(10 ** PRICE_DECIMALS)
             results = invoices_grouped_by_extended.annotate(
-                percent=(F("network_total_float") / invoices_total_worth) * 100
+                percent=Decimal(
+                    (F("network_total_float") / invoices_total_worth) *
+                    Decimal(100)
+                )
             )
 
         serializer = SelfShopNetworkPercentageSerializer(results, many=True)
