@@ -717,7 +717,7 @@ class Payment(BaseAbstractModel):
             transaction = {
                 "receiver": self.address,
                 "amount": int(self.currency.network.loan_amount),
-                "currency": self.currency.network.native_coin.coin.code,
+                "currency": self.currency.network.native_coin.code,
             }
             self.async_blockchain_adapter.send_bank_transaction(transaction)
 
