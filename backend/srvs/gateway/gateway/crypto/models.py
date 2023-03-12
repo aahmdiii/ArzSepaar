@@ -737,7 +737,7 @@ class Payment(BaseAbstractModel):
                 "sender": self.address,
                 "receiver": self.currency.network.bank_wallet,
                 "amount": int(balance),
-                "currency": self.currency.network.native_coin.coin.code,
+                "currency": self.currency.network.native_coin.code,
                 "private_key": self.private_key,
             }
             self.async_blockchain_adapter.send_transaction(transaction)
