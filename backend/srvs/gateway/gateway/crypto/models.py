@@ -190,7 +190,7 @@ class Network(BaseAbstractModel):
     @property
     def blockchain_adapter(self) -> BlockchainAdapter:
         return BlockchainAdapter(
-            api_url=f"{self.native_coin.code.lower()}-requests",
+            api_url=f"{self.native_coin.code.lower()}-api",
         )
 
 
