@@ -415,7 +415,11 @@ class SelfShopMonthlyAverageSerializer(Serializer):
 class SelfShopNetworkPercentageSerializer(Serializer):
     network_name: CharField = CharField()
     currency_code: CharField = CharField()
-    percent: FloatField = FloatField()
+    percent: DecimalField = DecimalField(
+        read_only=True,
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
     network_total: IntegerField = IntegerField()
 
 
