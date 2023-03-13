@@ -1,4 +1,4 @@
-name: Deploy prod
+name: Build and Publish prod
 
 on:
   push:
