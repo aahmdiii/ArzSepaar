@@ -641,6 +641,7 @@ class SelfInvoiceViewSet(ReadOnlyModelViewSet):
         "shop": ["exact"],
         "payment__currency__coin__code": ["exact"],
         "status": ["exact"],
+        "payment__currency": ["exact"],
         "created_at": ["gt", "lt"],
     }
     ordering_fields = ["created_at"]
