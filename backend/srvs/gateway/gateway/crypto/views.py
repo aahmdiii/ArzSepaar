@@ -1,7 +1,6 @@
 import csv
 import datetime
 from datetime import timedelta
-from decimal import Decimal
 from uuid import uuid4
 
 import requests
@@ -13,8 +12,8 @@ from django.db.models import (
     F,
     Q,
     Sum,
-    FloatField,
     QuerySet,
+    BigIntegerField
 )
 from django.db.models.functions import (
     Cast,
@@ -147,14 +146,13 @@ def calculate_total_transactions_income(shop_id: str) -> int:
                 (
                     (received_crypto - fee_crypto) /
                     10 ** payment.currency.coin.decimals
-                ) * rate
+                ) / rate
             )
 
     invoices_total_worth_int: int
     if invoices_total_worth is None:
         invoices_total_worth_int = 0
     else:
-        invoices_total_worth /= (10 ** PRICE_DECIMALS)
         invoices_total_worth_int = invoices_total_worth
 
     # withdrawals
@@ -732,7 +730,6 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         url_path="network-percentage",
     )
     def network_percentage(self, request: Request, pk=None) -> Response:
-        return Response([])
         shop = get_object_or_404(Shop, pk=pk)
         invoices = Invoice.objects.filter(
             shop=shop
@@ -741,7 +738,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         countable_invoices = (
             invoices
             .prefetch_related("payment")
-            .filter(status=Invoice.Status.COMPLETED)
+            .filter(payment__received_amount__gt=0)
         )
 
         if "created_at__gt" in request.query_params:
@@ -753,21 +750,33 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
                 created_at__lt=request.query_params["created_at__lt"],
             )
 
-        invoices_total_worth = countable_invoices.aggregate(Sum("amount"))[
+        invoices_total_worth = countable_invoices.aggregate(
+            amount__sum=Sum(
+                (
+                    (F("payment__received_amount") - F("payment__fee")) /
+                    10 ** F("payment__currency__coin__decimals")
+                ) / F("payment__rate")
+            )
+        )[
             "amount__sum"
         ]
 
         invoices_grouped_by = countable_invoices.values(
             "payment__currency__network"
         ).annotate(
-            network_total=Sum("amount") / Decimal(10 ** PRICE_DECIMALS),
+            network_total=Sum(
+                (
+                    (F("payment__received_amount") - F("payment__fee")) /
+                    10 ** F("payment__currency__coin__decimals")
+                ) / F("payment__rate")
+            ),
             network_name=F("payment__currency__network__name"),
             currency_code=F("payment__currency__coin__code"),
         )
 
         invoices_grouped_by_extended = invoices_grouped_by.annotate(
-            network_total_float=Cast(
-                "network_total", output_field=FloatField()
+            network_total_int=Cast(
+                "network_total", output_field=BigIntegerField()
             )
         )
 
@@ -777,11 +786,10 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
 
         results: list = []
         if invoices_total_worth:
-            invoices_total_worth /= Decimal(10 ** PRICE_DECIMALS)
             results = invoices_grouped_by_extended.annotate(
-                percent=Decimal(
-                    (F("network_total_float") / invoices_total_worth) *
-                    Decimal(100)
+                percent=(
+                    (F("network_total_int") / int(invoices_total_worth)) *
+                    100
                 )
             )
 
@@ -845,7 +853,6 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         # invoices
         result = {"balance": calculate_total_transactions_income(shop_id=pk)}
         serializer = SelfShopBalanceSerializer(result, many=False)
-
         return Response(serializer.data)
 
     @action(
