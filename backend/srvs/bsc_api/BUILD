@@ -17,5 +17,6 @@ pex_binary(
 
 docker_image(
     name="docker",
-    repository="ghcr.io/solarina/bnb-api",
+    repository="registry.digitalocean.com/zion-registry/bnb-api",
+    image_tags=["{build_args.CI_IMAGE_TAG}","{build_args.CI_IMAGE_TAG_LATEST}"],
 )

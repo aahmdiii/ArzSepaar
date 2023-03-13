@@ -7,3 +7,8 @@ python_sources(
         ":reqs",
     ],
 )
+
+python_requirements(
+    name="reqs0",
+    source="requirements.dev.txt",
+)

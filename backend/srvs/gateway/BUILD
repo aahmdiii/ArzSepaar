@@ -24,5 +24,7 @@ pex_binary(
 
 docker_image(
     name="docker",
-    repository="ghcr.io/solarina/gateway",
+    repository="registry.digitalocean.com/zion-registry/gateway",
+    image_tags=["{build_args.CI_IMAGE_TAG}","{build_args.CI_IMAGE_TAG_LATEST}"],
+    dependencies=["backend/srvs/gateway/gateway/frontend/static:module_files",":manage"]
 )
