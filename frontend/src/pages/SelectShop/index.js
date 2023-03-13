@@ -2,14 +2,13 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.min.css";
-import InCompletedImg from "../media/png/uncheck-mark.png";
-import { getShops, generateOrder, generateInvoice, getCurrencies } from "../apis";
-import Button from "../components/elements/button";
-import DropDownList from "../components/elements/drop-down-list";
-import InputField from "../components/elements/input-field";
-import { isNumber } from "lodash";
+import InCompletedImg from "../../media/png/uncheck-mark.png";
+import { getShops, generateInvoice, getCurrencies } from "../../apis";
+import Button from "../../components/elements/button";
+import DropDownList from "../../components/elements/drop-down-list";
+import InputField from "../../components/elements/input-field";
 
-const SelectShop = () => {
+export default function SelectShop() {
   const history = useNavigate();
   const [data, setData] = useState([]);
   const [currencies, setCurrencies] = useState([]);
@@ -52,5 +51,3 @@ const SelectShop = () => {
     </div>
   );
 };
-
-export default SelectShop;

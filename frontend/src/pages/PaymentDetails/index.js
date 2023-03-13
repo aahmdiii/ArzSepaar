@@ -1,27 +1,25 @@
 import React, { useEffect, useState } from "react";
-import Footer from "../../src/components/elements/footer";
-import PanelContentTableTab from "../components/elements/panel-content-table-tab";
+import Footer from "../../components/elements/footer";
+import PanelContentTableTab from "../../components/elements/panel-content-table-tab";
+import CompletedImg from "../../media/png/check-mark.png";
+import InCompletedImg from "../../media/png/uncheck-mark.png";
+import ErrorScreen from "../../components/containers/error-message";
+import ActivityIndicator from "../../components/containers/loading-page";
+import { IMG } from "../../helpers/images";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.min.css";
-import { PROVIDER_PAYMENT_METHODS } from "../configs/consts";
+import { PROVIDER_PAYMENT_METHODS } from "../../configs/consts";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { IoMdSearch } from "react-icons/io";
-import { IMG } from "../helpers/images";
-import { getCoins, getPublicShops, getShop, getOrderInstance, generatePayment, getCurrencies } from "../apis";
-import CompletedImg from "../media/png/check-mark.png";
-import InCompletedImg from "../media/png/uncheck-mark.png";
-import { ceilPrecised } from "../helpers/funcs";
-import ErrorScreen from "../components/containers/error-message";
-import ActivityIndicator from "../components/containers/loading-page";
+import {getOrderInstance, generatePayment, getCurrencies } from "../../apis";
 
-const PaymentDetails = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
-  // const amount = searchParams.get("amount");
+export default function PaymentDetails() {
+  const [searchParams] = useSearchParams();
   const id = searchParams.get("id");
-  const [type] = useState("Provider"); // devMode
+  const [type] = useState("Provider");
   const [items] = useState(PROVIDER_PAYMENT_METHODS?.filter((option) => option.type === type).map((option) => option.value));
   const [selectedTab, setSelectedTab] = useState(PROVIDER_PAYMENT_METHODS[0].value);
-  const [searchValue, setSearchValue] = useState();
+  const [searchValue] = useState();
   const [data, setData] = useState([]);
   const [statusErr, setStatusErr] = useState(0);
   const [locked, setLock] = useState(false);
@@ -44,16 +42,17 @@ const PaymentDetails = () => {
   };
 
   const sendData = (item) => {
-    console.log("item", item);
     if (!orderInfo?.shop_active) {
       notify("This shop is not active", false);
       return;
     }
+
     if (locked) return;
     setLock(true);
     const data = {
       currency: item.id,
     };
+
     generatePayment(id, data).then((res) => {
       if (res.address) history(`/invoice/?id=${res.id}`);
       else if (res.error) {
@@ -91,15 +90,11 @@ const PaymentDetails = () => {
 
   useEffect(() => {
     Promise.all([getCurrencies(), getOrderInstance(id)]).then((res) => {
-      let flattenCoins = [];
       if (res[0].error || res[1].error) {
         if (res[0].error) setStatusErr(res[0].msg.status);
         if (res[1].error) setStatusErr(res[1].msg.status);
       } else {
-        console.log("res", res[0].results);
-        // res[0].results.map((c) => c.network_name.map((n) => flattenCoins.push({ ...c, network: n })));
         setDataOrigin(res[0].results);
-        // setSelectedTab("Popular");
         setOrderInfo(res[1]);
         setStatusErr(200);
       }
@@ -141,7 +136,6 @@ const PaymentDetails = () => {
             <input className="sub-title-2" value={searchValue} onChange={filterBySearch} placeholder={"BTC, ETC. USDT..."} type={"text"} />
           </div>
           <div className="payment-coin-container">
-            {console.log("map", data)}
             {data.map((i) => (
               <div key={i.id} id={i.id} className="payment-coin-wrapper" onClick={() => sendData(i)}>
                 <img src={IMG[i.coin_name]} alt="coin" className="coin-img" />
@@ -159,5 +153,3 @@ const PaymentDetails = () => {
     );
   else return <ErrorScreen status={statusErr} />;
 };
-
-export default PaymentDetails;

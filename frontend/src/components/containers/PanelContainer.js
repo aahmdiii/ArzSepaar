@@ -5,7 +5,7 @@ import { setDefault, setShops } from "../../redux/app.slice";
 import Loading from "../elements/loading";
 import ErrorScreen from "./error-message";
 
-export default function Panel({ children, loading, error, className }) {
+export default function PanelContainer({ children, loading, error, className }) {
   const dispatch = useDispatch();
 
   const { defaultShop } = useSelector((state) => state.app);

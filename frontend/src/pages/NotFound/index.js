@@ -1,7 +1,7 @@
-const NotFound = () => {
+export default function NotFound() {
   return (
     <div style={{ height: "100vh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-      <img src={require("../media/svg/error_img.svg").default} width={200} height={300} alt={"error"} />
+      <img src={require("../../media/svg/error_img.svg").default} width={200} height={300} alt={"error"} />
       <div className="font-24-b" style={{ marginTop: 40, textAlign: "center" }}>
         This page doesn't exist
       </div>
@@ -11,4 +11,3 @@ const NotFound = () => {
     </div>
   );
 };
-export default NotFound;

@@ -1,23 +1,22 @@
 import React, { useEffect, useState } from "react";
+import ActivityIndicator from "../../components/containers/loading-page";
+import ContainerBox from "../../components/elements/container-box";
+import Footer from "../../components/elements/footer";
+import Timer from "../../components/elements/timer";
+import ErrorScreen from "../../components/containers/error-message";
 import QRCode from "qrcode.react";
-import { useParams } from "react-router-dom";
-import ContainerBox from "../components/elements/container-box";
-import Footer from "../components/elements/footer";
-import Timer from "../components/elements/timer";
 import { useSearchParams } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
-import CompletedImg from "../media/png/check-mark.png";
+import CompletedImg from "../../media/png/check-mark.png";
 import "react-toastify/dist/ReactToastify.min.css";
 import { IoMdCopy } from "react-icons/io";
 import moment from "moment";
-import { getOrder } from "../apis";
-import { ceilPrecised } from "../helpers/funcs";
-import ActivityIndicator from "../components/containers/loading-page";
-import ErrorScreen from "../components/containers/error-message";
-const Invoice = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
+import { getOrder } from "../../apis";
+import { ceilPrecised } from "../../helpers/funcs";
+
+export default function Invoice() {
+  const [searchParams] = useSearchParams();
   const id = searchParams.get("id");
-  const [loaded, setLoading] = useState(0);
   const [statusErr, setStatusErr] = useState(0);
   const [data, setData] = useState([]);
   const [expired, setExpired] = useState(false);
@@ -107,5 +106,3 @@ const Invoice = () => {
     </div>
   );
 };
-
-export default Invoice;
