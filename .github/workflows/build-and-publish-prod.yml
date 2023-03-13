@@ -2,7 +2,7 @@ name: Deploy prod
 
 on:
   push:
-    branches: [main]
+    branches: [master]
     tags:        
       - v*.*
 
@@ -15,12 +15,10 @@ jobs:
     steps:
     - name: Set variables
       run: |
-          echo "CI_IMAGE_TAG=${GITHUB_REF##*/}-`echo ${GITHUB_SHA} | cut -c1-8`" >> $GITHUB_ENV
-          echo "CI_IMAGE_TAG_LATEST=${GITHUB_REF##*/}-latest" >> $GITHUB_ENV
+          echo "CI_IMAGE_TAG=${GITHUB_REF##*/}" >> $GITHUB_ENV
+          echo "CI_IMAGE_TAG_LATEST=latest" >> $GITHUB_ENV
     - name: Checkout the repo 
       uses: actions/checkout@v3
-      with:
-        fetch-depth: '5'
     - name: Install doctl 
       uses: digitalocean/action-doctl@v2
       with:
@@ -43,6 +41,8 @@ jobs:
     - name: Package
       env:
         DYNAMIC_TAG: workflow
-      run: pants --changed-since=origin/${GITHUB_REF##*/} --changed-diffspec=${{ github.event.before }} --changed-dependees=transitive package
+      run: | 
+        pants package ::
     - name: Publish
-      run: pants --changed-since=origin/${GITHUB_REF##*/} --changed-diffspec=${{ github.event.before }} --changed-dependees=transitive publish
+      run: |
+        pants publish ::
