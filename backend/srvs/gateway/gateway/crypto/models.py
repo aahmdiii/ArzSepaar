@@ -779,6 +779,10 @@ class Payment(BaseAbstractModel):
             if not currency.native:
                 fee = fee * 3
 
+                # Convert decimal points from native coin to payment coin
+                fee = fee / 10 ** currency.network.native_coin.decimals
+                fee = fee * 10 ** currency.coin.decimals
+
             # We calculate exchange rate between invoice currency and payment
             # currency and store it, because it is going to change over time.
             rate = (

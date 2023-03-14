@@ -316,7 +316,11 @@ class PublicInvoiceGeneratePaymentSerializer(Serializer):
 class PublicPaymentSerializer(BaseSerializer):
     coin_code: CharField = CharField(source="currency.coin.code")
     network_name: CharField = CharField(source="currency.network.name")
-    amount: CharField = CharField(source="standard_amount")
+    amount: DecimalField = DecimalField(
+        source="standard_amount",
+        decimal_places=ROUND_DECIMAL,
+        max_digits=CRYPTO_MAX_DIGITS,
+    )
     fee: DecimalField = DecimalField(
         source="standard_fee",
         decimal_places=ROUND_DECIMAL,
