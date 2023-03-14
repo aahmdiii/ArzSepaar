@@ -275,6 +275,10 @@ class BitcoinAdapter(BlockchainAdapterInterface):
 
     def _parse_transaction(self, transaction: dict) -> list[HashedTransaction] | None:
         hash_ = transaction["txid"]
+
+        if len(transaction["vin"]) == 0:
+            return
+
         vin = transaction["vin"][0]
         if not vin["isAddress"]:
             return
