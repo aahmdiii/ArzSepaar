@@ -1,10 +1,10 @@
 import { useState } from "react";
 import ".././../styles/app.scss";
-import PanelContainer from "../../components/containers/PanelContainer";
-import PanelContent from "../../components/elements/panel-content";
-import PanelTopMenu from "../../components/elements/panel-top-menu";
-import PanelSidebar from "../../components/elements/panel-sidebar";
-import MenuMobile from "../../components/elements/menu-mobile";
+import PanelContainer from "./PanelContainer";
+import PanelContent from "./PanelContent";
+import PanelTopMenu from "./PanelTopMenu";
+import PanelSidebar from "./PanelSidebar";
+import MenuMobile from "./MenuMobile";
 import { Provider as StoreProvider } from "react-redux";
 import { PersistGate } from "redux-persist/integration/react";
 import { persistStore } from "redux-persist";
@@ -14,7 +14,6 @@ import { PROVIDER_PANEL_OPTIONS } from "../../configs/consts";
 export default function Panel() {
   const [selectedItem, setSelectedItem] = useState(PROVIDER_PANEL_OPTIONS[1].value);
   const [menuIsOpen, openMenu] = useState(false);
-
   let persistor = persistStore(store);
   return (
     <StoreProvider store={store}>

@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import SvgGetter from "../../helpers/svg-getter";
-import UserSidebarWidget from "./user-sidebar-widget";
+import UserSidebarWidget from "../../components/elements/user-sidebar-widget";
 import { PROVIDER_PANEL_OPTIONS, PROVIDER_PANEL_SUB_OPTIONS } from "../../configs/consts";
 
-const MenuMobile = ({ selectedItem, setSelectedItem, menuStatus, openMenu }) => {
+export default function MenuMobile({ selectedItem, setSelectedItem, menuStatus, openMenu }) {
   const [type] = useState("Provider"); // devMode
   const [items] = useState(PROVIDER_PANEL_OPTIONS.filter((option) => option.type === type).map((option) => option.value));
   const [subItems] = useState(PROVIDER_PANEL_SUB_OPTIONS.filter((option) => option.type === type).map((option) => option.value));
@@ -50,5 +50,3 @@ const MenuMobile = ({ selectedItem, setSelectedItem, menuStatus, openMenu }) => 
     </div>
   );
 };
-
-export default MenuMobile;

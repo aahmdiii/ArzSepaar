@@ -2,12 +2,11 @@ import { useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { getShops } from "../../apis";
 import { setDefault, setShops } from "../../redux/app.slice";
-import Loading from "../elements/loading";
-import ErrorScreen from "./error-message";
+import Loading from "../../components/elements/loading";
+import ErrorScreen from "../../components/containers/error-message";
 
 export default function PanelContainer({ children, loading, error, className }) {
   const dispatch = useDispatch();
-
   const { defaultShop } = useSelector((state) => state.app);
   const { errorScreen } = useSelector((state) => state.temp);
 

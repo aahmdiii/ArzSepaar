@@ -1,17 +1,17 @@
 import React from "react";
 import PropTypes from "prop-types";
-import PanelContentWidget from "./panel-content-widget";
-import PanelContentTable from "./panel-content-table";
+import PanelContentWidget from "../../components/elements/panel-content-widget";
+import PanelContentTable from "../../components/elements/panel-content-table";
 import { PROVIDER_PANEL_OPTIONS, PROVIDER_PANEL_SUB_OPTIONS, PROVIDER_TRANSACTION_OPTIONS } from "../../configs/consts";
 import { useState, useEffect } from "react";
-import Footer from "./footer";
+import Footer from "../../components/elements/footer";
 import { getStatistics } from "../../apis";
-import PanelContentSettings from "./panel-content-settings";
-import PanelContentAccount from "./panel-content-account";
+import PanelContentSettings from "../../components/elements/panel-content-settings";
+import PanelContentAccount from "../../components/elements/panel-content-account";
 import { useSelector } from "react-redux";
-import PanelContentWithdraw from "./panel-content-withdraw";
+import PanelContentWithdraw from "../../components/elements/panel-content-withdraw";
 
-const PanelContent = ({ selectedItem, setSelectedItem }) => {
+export default function PanelContent({ selectedItem, setSelectedItem }) {
   const [monthly, setMonthly] = useState(0);
   const [total, setTotal] = useState(0);
   const { defaultShop } = useSelector((state) => state.app);
@@ -66,7 +66,6 @@ const PanelContent = ({ selectedItem, setSelectedItem }) => {
               <PanelContentWidget title={"Average per month"} value={monthly} currencyLocale={"en-US"} secValue={-1} />
             </div>
           </div>
-
           <PanelContentTable title="Income analysis" selectedTab={selectedTab} setSelectedTab={setSelectedTab} stateType={selectedItem} />
         </div>
       )}
@@ -89,5 +88,3 @@ PanelContent.propTypes = {
   selectedItem: PropTypes.string,
   setSelectedItem: PropTypes.func.isRequired,
 };
-
-export default PanelContent;

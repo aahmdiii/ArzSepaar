@@ -1,15 +1,13 @@
 import React, { useState } from "react";
-import BellSolidSvg from "../../media/svg/bell-solid-svg";
 import PropTypes from "prop-types";
 import SvgGetter from "../../helpers/svg-getter";
-import UserSidebarWidget from "./user-sidebar-widget";
+import UserSidebarWidget from "../../components/elements/user-sidebar-widget";
 import { PROVIDER_PANEL_OPTIONS, PROVIDER_PANEL_SUB_OPTIONS } from "../../configs/consts";
 
-const PanelSidebar = ({ selectedItem, setSelectedItem }) => {
+export default function PanelSidebar({ selectedItem, setSelectedItem }) {
   const [type] = useState("Provider"); // devMode
   const [items] = useState(PROVIDER_PANEL_OPTIONS.filter((option) => option.type === type).map((option) => option.value));
   const [subItems] = useState(PROVIDER_PANEL_SUB_OPTIONS.filter((option) => option.type === type).map((option) => option.value));
-
   const selectHandler = (itemText) => {
     if (itemText !== "Dashboard") setSelectedItem(itemText);
   };
@@ -19,7 +17,6 @@ const PanelSidebar = ({ selectedItem, setSelectedItem }) => {
       <section className="panel-sidebar-section">
         <h2>
           <span>DB Zion</span>
-          {/* <BellSolidSvg className="sidebar-bell" /> */}
         </h2>
         <div className="panel-items-wrapper">
           {items.map(
@@ -57,5 +54,3 @@ PanelSidebar.propTypes = {
   selectedItem: PropTypes.string,
   setSelectedItem: PropTypes.func.isRequired,
 };
-
-export default PanelSidebar;

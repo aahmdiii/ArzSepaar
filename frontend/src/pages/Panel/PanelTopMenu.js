@@ -1,10 +1,10 @@
 import React from "react";
 import BellSolidSvg from "../../media/svg/bell-solid-svg";
 import PropTypes from "prop-types";
-import MenuBtn from "./../../media/svg/menu-button-black.svg";
+import MenuBtn from "../../media/svg/menu-button-black.svg";
 import MenuClose from "../../media/svg/close-menu.svg";
 
-const PanelTopMenu = ({ menuStatus, openMenu }) => {
+export default function PanelTopMenu({ menuStatus, openMenu }) {
   return (
     <div className="panel-top-menu">
       <h2>
@@ -25,5 +25,3 @@ PanelTopMenu.propTypes = {
   selectedItem: PropTypes.string,
   setSelectedItem: PropTypes.func.isRequired,
 };
-
-export default PanelTopMenu;
