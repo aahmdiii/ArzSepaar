@@ -2,7 +2,7 @@ import { useState } from "react";
 import { PROVIDER_ACCOUNTS_OPTIONS, PROVIDER_SETTINGS_OPTIONS } from "../../configs/consts";
 import AccountSettings from "./panel-content-account-settings";
 import AccountShop from "./panel-content-account-shop";
-import PanelContentTableTab from "./panel-content-table-tab";
+import PanelContentTableTab from "./PanelContentTableTab";
 
 const PanelContentAccount = () => {
   const [type] = useState("Provider"); // devMode

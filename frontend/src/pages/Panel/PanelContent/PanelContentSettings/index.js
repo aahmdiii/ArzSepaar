@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { PROVIDER_SETTINGS_OPTIONS } from "../../../configs/consts";
-import SettingsNotifications from "../../../components/elements/panel-content-settings-notifications";
-import SettingsSecurity from "../../../components/elements/panel-content-settings-security";
-import SettingsShopSettings from "../../../components/elements/panel-content-settings-shop-settings";
-import PanelContentTableTab from "../../../components/elements/panel-content-table-tab";
+import { PROVIDER_SETTINGS_OPTIONS } from "../../../../configs/consts";
+import SettingsNotifications from "./SettingsNotifications";
+import SettingsSecurity from "./SettingsSecurity";
+import SettingsShopSettings from "./SettingsShopSettings";
+import PanelContentTableTab from "../../../../components/elements/PanelContentTableTab";
 
 export default function PanelContentSettings() {
   const [type] = useState("Provider"); // devMode

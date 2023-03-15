@@ -1,4 +1,4 @@
-const PanelContentTableTab = ({ items, selectedTab, setSelectedTab }) => {
+export default function PanelContentTableTab({items, selectedTab, setSelectedTab}) {
   return (
     items &&
     items.map((itemText) => {
@@ -16,5 +16,3 @@ const PanelContentTableTab = ({ items, selectedTab, setSelectedTab }) => {
     })
   );
 };
-
-export default PanelContentTableTab;

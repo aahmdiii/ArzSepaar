@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import Footer from "../../components/elements/MainFooter";
-import PanelContentTableTab from "../../components/elements/panel-content-table-tab";
+import PanelContentTableTab from "../../components/elements/PanelContentTableTab";
 import CompletedImg from "../../media/png/check-mark.png";
 import InCompletedImg from "../../media/png/uncheck-mark.png";
 import ErrorScreen from "../../components/elements/ErrorScreen";

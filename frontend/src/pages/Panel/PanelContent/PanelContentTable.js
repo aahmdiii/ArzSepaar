@@ -1,6 +1,6 @@
 import { PROVIDER_TRANSACTION_OPTIONS } from "../../../configs/consts";
 import { useState, useEffect } from "react";
-import PanelContentTableTab from "../../../components/elements/panel-content-table-tab";
+import PanelContentTableTab from "../../../components/elements/PanelContentTableTab";
 import PanelContentTablePaymentsTab from "../../../components/elements/panel-content-table-payments-tab";
 import PanelContentTableStatisticsDetails from "../../../components/elements/panel-content-table-statistics-details";
 import PanelContentTableStatisticsSection from "../../../components/elements/panel-content-table-statistics-section";
