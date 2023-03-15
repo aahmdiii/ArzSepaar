@@ -1,13 +1,5 @@
 from typing import Literal
 
-from bip_utils import (  # type: ignore
-    Bip39MnemonicGenerator,
-    Bip39SeedGenerator,
-    Bip39WordsNum,
-    Bip44,
-    Bip44Changes,
-    Bip44Coins,
-)
 from tronpy import Tron as TronPy  # type: ignore
 from tronpy.abi import trx_abi
 from tronpy.keys import (  # type: ignore
@@ -48,31 +40,15 @@ class TronAdapter(BlockchainAdapterInterface):
         self._rest = Rest(base_url="https://api.trongrid.io/v1/", headers=headers)
 
     def gen_wallet(self):
-        mnemonic = Bip39MnemonicGenerator().FromWordsNumber(
-            words_num=Bip39WordsNum.WORDS_NUM_12,
-        )
+        private_key = PrivateKey.random()
+        print("Private Key is ", private_key)
 
-        # Generate seed from mnemonic
-        seed_bytes = Bip39SeedGenerator(mnemonic=mnemonic).Generate()
-
-        # Construct from seed
-        bip44_mst_ctx = Bip44.FromSeed(
-            seed_bytes=seed_bytes,
-            coin_type=Bip44Coins.TRON,
-        )
-
-        # Generate BIP44 account keys: m/44'/0'/0'
-        bip44_acc_ctx = bip44_mst_ctx.Purpose().Coin().Account(0)
-        # Generate BIP44 chain keys: m/44'/0'/0'/0
-        bip44_chg_ctx = bip44_acc_ctx.Change(change_type=Bip44Changes.CHAIN_EXT)
-
-        # get address details
-        bip44_addr_ctx = bip44_chg_ctx.AddressIndex(0)
-        # bip44_addr_ctx = bip44_mst_ctx.AddressIndex(0)
+        account = private_key.public_key.to_base58check_address()
+        print("Accuont Address is ", account)
 
         wallet = Wallet()
-        wallet.private_key = str(bip44_addr_ctx.PrivateKey().Raw())
-        wallet.address = str(bip44_addr_ctx.PublicKey().ToAddress())
+        wallet.private_key = str(private_key)
+        wallet.address = account
 
         return wallet
 
