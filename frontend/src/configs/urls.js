@@ -16,7 +16,7 @@ export const ORDERS = (endpoint) => `${BASE_URL()}/shops/${getShopId()}/${endpoi
 export const INVOICES_PER_PAGE = (shop, perPage, page, status, currency, reference, startDateString, endDateString) =>
   `${BASE_URL()}/invoices/?shop=${shop}&ordering=-created_at&limit=${perPage}&offset=${
     (page - 1) * perPage
-  }&currency=${currency}&reference=${reference}&status=${status}&created_at__gt=${startDateString}&created_at__lt=${endDateString}`;
+  }&payment__currency=${currency}&reference=${reference}&status=${status}&created_at__gt=${startDateString}&created_at__lt=${endDateString}`;
 export const WITHDRAWALS_PER_PAGE = (shop, perPage, page, status, currency, reference, startDateString, endDateString) =>
   `${BASE_URL()}/withdrawals/?order__shop=${shop}&ordering=-created_at&limit=${perPage}&offset=${
     (page - 1) * perPage
