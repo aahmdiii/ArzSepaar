@@ -23,7 +23,10 @@ export default function PanelContentWidget({ title, value, secValue, currencyLoc
           )}
         </div>
         {actionText && (
-          <div className={"panel-content-widget-link cursor-pointer"} onClick={() => setWithdrawTab((old) => !old)}>
+          <div
+            className={"panel-content-widget-link cursor-pointer"}
+            // onClick={() => setWithdrawTab((old) => !old)}
+          >
             {actionText}
             {actionText === "Hedge fund settings" ? (
               <GearSVG className={"panel-content-widget-svg"} />
