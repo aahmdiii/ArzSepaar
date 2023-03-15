@@ -1,6 +1,6 @@
 import { ErrorNumbers } from "../../configs/consts";
 
-const ErrorScreen = (props) => {
+export default function ErrorScreen(props) {
   return (
     <div style={{ height: "100vh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
       <img src={require("../../media/svg/error_img.svg").default} width={200} height={300} alt={"error"} />
@@ -13,5 +13,3 @@ const ErrorScreen = (props) => {
     </div>
   );
 };
-
-export default ErrorScreen;

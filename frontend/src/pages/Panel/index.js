@@ -1,7 +1,7 @@
 import { useState } from "react";
 import ".././../styles/app.scss";
-import PanelContainer from "./PanelContainer";
 import PanelContent from "./PanelContent";
+import PanelContainer from "./PanelContainer";
 import PanelTopMenu from "./PanelTopMenu";
 import PanelSidebar from "./PanelSidebar";
 import MenuMobile from "./MenuMobile";

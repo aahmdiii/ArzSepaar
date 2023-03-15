@@ -1,8 +1,8 @@
 import React from "react";
-import { SOCIAL_ICONS } from "../../configs/consts";
-import FooterSocialWrapper from "./footer-social-wrapper";
+import { SOCIAL_ICONS } from "../../../configs/consts";
+import FooterSocialWrapper from "./FooterSocialWrapper";
 
-const Footer = () => {
+export default function Footer() {
   return (
     <>
       <div className={"panel-content-footer-container"}>
@@ -44,5 +44,3 @@ const Footer = () => {
     </>
   );
 };
-
-export default Footer;

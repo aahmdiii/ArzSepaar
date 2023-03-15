@@ -1,25 +1,21 @@
-import { PROVIDER_TRANSACTION_OPTIONS } from "../../configs/consts";
+import { PROVIDER_TRANSACTION_OPTIONS } from "../../../configs/consts";
 import { useState, useEffect } from "react";
-import PanelContentTableTab from "./panel-content-table-tab";
-import PanelContentTablePaymentsTab from "./panel-content-table-payments-tab";
-import PanelContentTableWithdrawalsTab from "./panel-content-table-withdrawals-tab";
-import PanelContentTableStatisticsDetails from "./panel-content-table-statistics-details";
-import PanelContentTableStatisticsSection from "./panel-content-table-statistics-section";
-import DropDownMenuCustom from "./drop-down-menu-custom";
-import Pagination from "./pagination";
-import { getNetworkPercentage } from "../../apis";
+import PanelContentTableTab from "../../../components/elements/panel-content-table-tab";
+import PanelContentTablePaymentsTab from "../../../components/elements/panel-content-table-payments-tab";
+import PanelContentTableStatisticsDetails from "../../../components/elements/panel-content-table-statistics-details";
+import PanelContentTableStatisticsSection from "../../../components/elements/panel-content-table-statistics-section";
+import Pagination from "../../../components/elements/pagination";
+import { getNetworkPercentage } from "../../../apis";
 import { useSelector } from "react-redux";
-// import {TransactionContext} from "../../contexts/transaction";
 
-const PanelContentTable = ({ selectedTab, setSelectedTab, stateType, title }) => {
-  // const [{list, loading, error}] = useContext(TransactionContext)
+export default function PanelContentTable({ selectedTab, setSelectedTab, stateType, title }) {
   const [type] = useState("Provider"); // devMode
   const [items] = useState(PROVIDER_TRANSACTION_OPTIONS.filter((option) => option.type === type).map((option) => option.value));
   const [page, setPage] = useState(1);
   const [pages, setPages] = useState(0);
   const [data, setData] = useState([]);
-  const [dateGt, setDateGt] = useState();
-  const [dateLt, setDateLt] = useState();
+  const [dateGt] = useState();
+  const [dateLt] = useState();
   const { defaultShop } = useSelector((state) => state.app);
 
   useEffect(() => {
@@ -34,9 +30,7 @@ const PanelContentTable = ({ selectedTab, setSelectedTab, stateType, title }) =>
         <h1 className={"panel-content-table-header"}>{title}</h1>
         <div className={"panel-content-table-tab-container"}>
           {stateType === "Wallet" && <PanelContentTableTab items={items} selectedTab={selectedTab} setSelectedTab={setSelectedTab} />}
-          {/* {stateType === "Statistics" && <DropDownMenuCustom setDateLt={setDateLt} setDateGt={setDateGt} />} */}
         </div>
-
         <div className={"panel-content-table-body-wrapper"} style={{ minHeight: 400 }}>
           {stateType === "Statistics" && <PanelContentTableStatisticsSection data={data} />}
           {stateType === "Wallet" && <PanelContentTablePaymentsTab tabs={selectedTab} setPages={setPages} setPage={setPage} page={page} />}
@@ -48,5 +42,3 @@ const PanelContentTable = ({ selectedTab, setSelectedTab, stateType, title }) =>
     </div>
   );
 };
-
-export default PanelContentTable;

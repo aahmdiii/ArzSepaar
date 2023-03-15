@@ -1,8 +1,8 @@
-import CurrencyFormatter from "../../helpers/currency-formatter";
-import ArrowRight from "../../media/svg/arrow-right.svg";
-import GearSVG from "../../media/svg/gear.svg";
+import CurrencyFormatter from "../../../helpers/currency-formatter";
+import ArrowRight from "../../../media/svg/arrow-right.svg";
+import GearSVG from "../../../media/svg/gear.svg";
 
-const PanelContentWidget = ({ title, value, secValue, currencyLocale, actionURL, actionText, setWithdrawTab }) => {
+export default function PanelContentWidget({ title, value, secValue, currencyLocale, actionURL, actionText, setWithdrawTab }) {
   value = CurrencyFormatter(value, currencyLocale);
   actionURL = "#";
 
@@ -36,5 +36,3 @@ const PanelContentWidget = ({ title, value, secValue, currencyLocale, actionURL,
     </div>
   );
 };
-
-export default PanelContentWidget;

@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
 import ActivityIndicator from "../../components/containers/loading-page";
 import ContainerBox from "../../components/elements/container-box";
-import Footer from "../../components/elements/footer";
+import Footer from "../../components/elements/MainFooter";
 import Timer from "../../components/elements/timer";
-import ErrorScreen from "../../components/containers/error-message";
+import ErrorScreen from "../../components/elements/ErrorScreen";
 import QRCode from "qrcode.react";
 import { useSearchParams } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";

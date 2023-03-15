@@ -1,13 +1,11 @@
 import { useState } from "react";
-import { useSelector } from "react-redux";
-import { PROVIDER_SETTINGS_OPTIONS } from "../../configs/consts";
-import SettingsNotifications from "./panel-content-settings-notifications";
-import SettingsSecurity from "./panel-content-settings-security";
-import SettingsShopSettings from "./panel-content-settings-shop-settings";
-import PanelContentTablePaymentsTab from "./panel-content-table-payments-tab";
-import PanelContentTableTab from "./panel-content-table-tab";
+import { PROVIDER_SETTINGS_OPTIONS } from "../../../configs/consts";
+import SettingsNotifications from "../../../components/elements/panel-content-settings-notifications";
+import SettingsSecurity from "../../../components/elements/panel-content-settings-security";
+import SettingsShopSettings from "../../../components/elements/panel-content-settings-shop-settings";
+import PanelContentTableTab from "../../../components/elements/panel-content-table-tab";
 
-const PanelContentSettings = () => {
+export default function PanelContentSettings() {
   const [type] = useState("Provider"); // devMode
   const [items] = useState(PROVIDER_SETTINGS_OPTIONS.filter((option) => option.type === type).map((option) => option.value));
   const [selectedTab, setSelectedTab] = useState(PROVIDER_SETTINGS_OPTIONS[0].value);
@@ -16,9 +14,7 @@ const PanelContentSettings = () => {
       <div className={"panel-content-table-tab-container"}>
         <PanelContentTableTab items={items || []} selectedTab={selectedTab} setSelectedTab={setSelectedTab} />
       </div>
-
       <div className={"panel-content-table-body-wrapper"}>
-        {/* <PanelContentTablePaymentsTab /> */}
         {selectedTab === "Security" && <SettingsSecurity />}
         {selectedTab === "Notifications" && <SettingsNotifications />}
         {selectedTab === "Shop settings" && <SettingsShopSettings />}
@@ -26,4 +22,3 @@ const PanelContentSettings = () => {
     </div>
   );
 };
-export default PanelContentSettings;

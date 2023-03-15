@@ -1,17 +1,14 @@
 import { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
-import { getCoins, getCurrencies, getNetworkPercentage, getStatistics, withdrawals } from "../../apis";
+import { getCurrencies, withdrawals } from "../../../apis";
 import { ToastContainer, toast } from "react-toastify";
-import DropDownMenu from "./drop-down-menu";
-import InputField from "./input-field";
-import Button from "./button";
-import CompletedImg from "../../media/png/check-mark.png";
-import InCompletedImg from "../../media/png/uncheck-mark.png";
-import { object } from "prop-types";
+import DropDownMenu from "../../../components/elements/drop-down-menu";
+import InputField from "../../../components/elements/input-field";
+import Button from "../../../components/elements/button";
+import CompletedImg from "../../../media/png/check-mark.png";
+import InCompletedImg from "../../../media/png/uncheck-mark.png";
 
-// import {TransactionContext} from "../../contexts/transaction";
-
-const PanelContentWithdraw = ({ selectedTab, setSelectedTab, stateType, value, title }) => {
+export default function PanelContentWithdraw({ value, title }) {
   const { defaultShop } = useSelector((state) => state.app);
   const [status, setStatus] = useState("USDT (Tron)");
   const [coin, setCoin] = useState([]);
@@ -98,5 +95,3 @@ const PanelContentWithdraw = ({ selectedTab, setSelectedTab, stateType, value, t
     </div>
   );
 };
-
-export default PanelContentWithdraw;

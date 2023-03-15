@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
-import Footer from "../../components/elements/footer";
+import Footer from "../../components/elements/MainFooter";
 import PanelContentTableTab from "../../components/elements/panel-content-table-tab";
 import CompletedImg from "../../media/png/check-mark.png";
 import InCompletedImg from "../../media/png/uncheck-mark.png";
-import ErrorScreen from "../../components/containers/error-message";
+import ErrorScreen from "../../components/elements/ErrorScreen";
 import ActivityIndicator from "../../components/containers/loading-page";
 import { IMG } from "../../helpers/images";
 import { ToastContainer, toast } from "react-toastify";
