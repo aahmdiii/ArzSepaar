@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import PropTypes from "prop-types";
 import SvgGetter from "../../helpers/svg-getter";
-import UserSidebarWidget from "../../components/elements/user-sidebar-widget";
+import UserSidebarWidget from "./UserSidebarWidget";
 import { PROVIDER_PANEL_OPTIONS, PROVIDER_PANEL_SUB_OPTIONS } from "../../configs/consts";
 
 export default function PanelSidebar({ selectedItem, setSelectedItem }) {

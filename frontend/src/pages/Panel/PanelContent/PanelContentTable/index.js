@@ -1,11 +1,11 @@
-import { PROVIDER_TRANSACTION_OPTIONS } from "../../../configs/consts";
+import { PROVIDER_TRANSACTION_OPTIONS } from "../../../../configs/consts";
 import { useState, useEffect } from "react";
-import PanelContentTableTab from "../../../components/elements/PanelContentTableTab";
-import PanelContentTablePaymentsTab from "../../../components/elements/panel-content-table-payments-tab";
-import PanelContentTableStatisticsDetails from "../../../components/elements/panel-content-table-statistics-details";
-import PanelContentTableStatisticsSection from "../../../components/elements/panel-content-table-statistics-section";
-import Pagination from "../../../components/elements/pagination";
-import { getNetworkPercentage } from "../../../apis";
+import PanelContentTableTab from "../../../../components/elements/PanelContentTableTab";
+import PanelContentTablePaymentsTab from "./PanelContentTablePaymentsTab";
+import PanelContentTableStatisticsDetails from "./PanelContentTableStatisticsDetails";
+import PanelContentTableStatisticsSection from "./PanelContentTableStatisticsSection";
+import Pagination from "./pagination";
+import { getNetworkPercentage } from "../../../../apis";
 import { useSelector } from "react-redux";
 
 export default function PanelContentTable({ selectedTab, setSelectedTab, stateType, title }) {

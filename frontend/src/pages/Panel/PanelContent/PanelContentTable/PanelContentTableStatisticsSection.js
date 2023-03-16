@@ -1,12 +1,10 @@
-import BoxMultiPercentage from "./box-multi-percentage";
-import SearchBox from "./search-box";
-// import DropDownMenu from "./drop-down-menu";
-import CurrencyFormatter from "../../helpers/currency-formatter";
+import BoxMultiPercentage from "../../../../components/elements/box-multi-percentage";
+import CurrencyFormatter from "../../../../helpers/currency-formatter";
 
 const tableHead = [{ item: "Currency" }, { item: "Percent" }, { item: "Sum" }];
 const Counter = { item: 1 };
 
-const PanelContentTableStatisticsSection = ({ data }) => {
+export default function PanelContentTableStatisticsSection({ data }) {
   let total = 0;
   data?.map((i) => (total += i.network_total));
   return (
@@ -20,5 +18,3 @@ const PanelContentTableStatisticsSection = ({ data }) => {
     </div>
   );
 };
-
-export default PanelContentTableStatisticsSection;

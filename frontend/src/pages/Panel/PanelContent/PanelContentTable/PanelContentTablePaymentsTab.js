@@ -1,75 +1,56 @@
-import SearchBox from "./search-box";
-// import DropDownMenu from "./drop-down-menu";
-
+import SearchBox from "../../../../components/elements/search-box";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import CompletedImg from "../../media/png/check-mark.png";
-import CanceledImg from "../../media/png/uncheck-mark.png";
-import PendingImg from "../../media/png/pending-mark.png";
-import ArrowRightOutline from "./../../media/svg/arrow-circle-right-outline.svg";
-import BottomSheet from "./bottom-sheet";
-import { useEffect, useState } from "react";
-import { getCoins, getCurrencies, getInvoices, getTransactions, getWithdrawals } from "../../apis";
-import DropDownMenu from "./drop-down-menu";
-import SettingsSvg from "../../media/svg/levels_balance_settings.svg";
-import { getOrders } from "../../apis";
-import { COIN_STATUS, PAYMENTS_CURRENCY_OPTIONS, PAYMENTS_STATUS_OPTIONS, TransactionTableHead } from "../../configs/consts";
-import MoreDotsSvg from "./../../media/svg/more-dots-icon.svg";
-import CalendarSvg from "./../../media/svg/calendar.svg";
-import Modal from "./modal";
-import Table from "./table-row";
-import moment from "moment/moment";
-import { useSelector } from "react-redux";
-import DropDownList from "./drop-down-list";
-import MenuBtn from "../../media/svg/menu-button-black.svg";
-import ExportFile from "./export-file";
-import TransactionInfo from "./transaction-info";
-import BottomSheetInvoices from "./bottom-sheet";
+import CompletedImg from "../../../../media/png/check-mark.png";
+import CanceledImg from "../../../../media/png/uncheck-mark.png";
+import PendingImg from "../../../../media/png/pending-mark.png";
+import ArrowRightOutline from "../../../../media/svg/arrow-circle-right-outline.svg";
+import {useEffect, useState} from "react";
+import {getCurrencies, getInvoices, getWithdrawals} from "../../../../apis";
+import DropDownMenu from "../../../../components/elements/drop-down-menu";
+import {COIN_STATUS, PAYMENTS_STATUS_OPTIONS, TransactionTableHead} from "../../../../configs/consts";
+import MoreDotsSvg from "../../../../media/svg/more-dots-icon.svg";
+import Modal from "../../../../components/elements/modal";
+import Table from "../../../../components/elements/table-row";
+import {useSelector} from "react-redux";
+import ExportFile from "../../../../components/elements/export-file";
+import TransactionInfo from "../../../../components/elements/transaction-info";
+import BottomSheetInvoices from "../../../../components/elements/bottom-sheet";
+
 const perPage = 7;
 const tableHead = [
-  { item: "id" },
-  { item: "Amount" },
-  { item: "Cryptocurrency Amount" },
-  { item: "Status" },
-  { item: "Wallet address" },
-  { item: "Date" },
+  {item: "id"},
+  {item: "Amount"},
+  {item: "Cryptocurrency Amount"},
+  {item: "Status"},
+  {item: "Wallet address"},
+  {item: "Date"},
 ];
-const tableHeadMobile = [{ item: "Amount" }, { item: "Status" }, { item: "Date" }];
-const Counter = { item: 1 };
+const tableHeadMobile = [{item: "Amount"}, {item: "Status"}, {item: "Date"}];
+const Counter = {item: 1};
 
-const PanelContentTablePaymentsDetail = ({ items }) => {
+const PanelContentTablePaymentsDetail = ({items}) => {
   const [isModal, setModal] = useState(false);
   const [TransactionId, setTransactionId] = useState("0");
-  // const [TransactionData, setTransactionData] = useState([]);
-
   const showDetails = (item) => {
-    // getTransactions(item.id).then((res) => {
-    //   res?.results?.map((i) => (i.fiat_amount = Number(i.fiat_amount).toLocaleString("US-en") + " $"));
-    //   res?.results?.map((i) => (i.created_at = moment(i.created_at).format("HH:mm yyyy-mm-DD")));
-    //   setTransactionData(res?.results);
-    // });
     setTransactionId(item);
     setModal(true);
   };
 
-  // useEffect(() => {
-  //   if (!isModal) setTransactionData([]);
-  // }, [isModal]);
-
   return (
     <div className={"panel-content-table-payments-tab-table-wallet"}>
-      <Table invoices={items} showDetails={showDetails} />
+      <Table invoices={items} showDetails={showDetails}/>
       {isModal && (
         <Modal setIsOpen={setModal} minWidth={750}>
           <div>
-            <TransactionInfo invoices={TransactionId} tableHead={TransactionTableHead} />
+            <TransactionInfo invoices={TransactionId} tableHead={TransactionTableHead}/>
           </div>
         </Modal>
       )}
     </div>
   );
 };
-const PanelContentTablePaymentsDetailMobile = ({ setItem, items }) => {
+const PanelContentTablePaymentsDetailMobile = ({setItem, items}) => {
   return (
     <div className={"panel-content-table-payments-tab-table-mobile"}>
       <div className={"panel-content-table-payments-tab-container"}>
@@ -77,14 +58,14 @@ const PanelContentTablePaymentsDetailMobile = ({ setItem, items }) => {
           return (
             <div
               className={`panel-content-table-payments-tab-table-head ${item.item === "Date" ? "wlp" : item.item === "Status" ? "wmp" : "wl"}`}
-              style={{ textAlign: item.item === "Status" ? "center" : "left" }}
+              style={{textAlign: item.item === "Status" ? "center" : "left"}}
               key={item.item}
             >
               {item.item}
             </div>
           );
         })}
-        <div className="wm" />
+        <div className="wm"/>
       </div>
       <div className={"panel-content-table-payments-content-container"}>
         {items?.map((i, index) => {
@@ -92,18 +73,18 @@ const PanelContentTablePaymentsDetailMobile = ({ setItem, items }) => {
           return (
             <div className={`panel-content-table-payments-content-row ${Counter.item % 2 === 0 ? "dark-bg" : ""}`} key={index}>
               <div className={`panel-content-table-payments-content wl`}> {Number(i.amount) + " $"}</div>
-              <div style={{ padding: 0 }} className={`panel-content-table-payments-content wmp ${i.status}`}>
+              <div style={{padding: 0}} className={`panel-content-table-payments-content wmp ${i.status}`}>
                 <img
                   src={i.status === "Completed" ? CompletedImg : i.status === "Expired" ? CanceledImg : PendingImg}
                   alt="horse"
                   className="completed-img"
-                  style={{ margin: "auto" }}
+                  style={{margin: "auto"}}
                 />
               </div>
               <div className={`panel-content-table-payments-content wlp`}>{i.created_at.substring(0, 10)}</div>
-              <div className={`panel-content-table-payments-content wm`} style={{ justifyContent: "flex-end", padding: 0 }}>
+              <div className={`panel-content-table-payments-content wm`} style={{justifyContent: "flex-end", padding: 0}}>
                 <div onClick={() => setItem(i)}>
-                  <ArrowRightOutline className={"panel-mobile-arrow-right-outline"} />
+                  <ArrowRightOutline className={"panel-mobile-arrow-right-outline"}/>
                 </div>
               </div>
             </div>
@@ -114,7 +95,7 @@ const PanelContentTablePaymentsDetailMobile = ({ setItem, items }) => {
   );
 };
 
-const PanelContentTablePaymentsTab = ({ setPages, page, setPage, tabs }) => {
+export default function PanelContentTablePaymentsTab({setPages, page, setPage, tabs}) {
   // const list = {"All Statuses": "All Statuses", "Completed": "Completed", "Canceled": "Canceled"}
   const [item, setItem] = useState();
   const [items, setItems] = useState();
@@ -127,14 +108,14 @@ const PanelContentTablePaymentsTab = ({ setPages, page, setPage, tabs }) => {
   const [startDateString, setStartDateString] = useState(null);
   const [endDate, setEndDate] = useState(null);
   const [endDateString, setEndDateString] = useState(null);
-  const { defaultShop } = useSelector((state) => state.app);
+  const {defaultShop} = useSelector((state) => state.app);
 
   const getCurrenciesData = () => {
     getCurrencies().then((res) => {
       const coins = res.results.map((item) => {
-        return { ...item, value: item.name };
+        return {...item, value: item.name};
       });
-      coins.unshift({ id: 0, value: "All currencies", code: null });
+      coins.unshift({id: 0, value: "All currencies", code: null});
       setCurrencies(coins);
       console.log("coins", coins);
     });
@@ -150,8 +131,6 @@ const PanelContentTablePaymentsTab = ({ setPages, page, setPage, tabs }) => {
     start ? setStartDateString(startDate) : setStartDateString(endDate);
     end ? setEndDateString(endDate) : setEndDateString(startDate);
   };
-  // useEffect(() => {
-  // }, [date]);
 
   useEffect(() => {
     getCurrenciesData();
@@ -201,9 +180,9 @@ const PanelContentTablePaymentsTab = ({ setPages, page, setPage, tabs }) => {
     <>
       <div className={"panel-content-table-filter"}>
         <div className={"panel-content-table-filter-form"}>
-          <div style={{ display: "inline-flex", alignItems: "center", marginTop: 12, justifyContent: "space-between" }}>
-            <SearchBox setWalletAddress={setWalletAddress} walletAddress={walletAddress} style={{ display: "flex", flex: 1, marginRight: 15 }} />
-            <div className="tablet-only" style={{ marginRight: 10, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <div style={{display: "inline-flex", alignItems: "center", marginTop: 12, justifyContent: "space-between"}}>
+            <SearchBox setWalletAddress={setWalletAddress} walletAddress={walletAddress} style={{display: "flex", flex: 1, marginRight: 15}}/>
+            <div className="tablet-only" style={{marginRight: 10, display: "flex", alignItems: "center", justifyContent: "space-between"}}>
               <DatePicker
                 selected={startDate}
                 onChange={setDate}
@@ -214,7 +193,7 @@ const PanelContentTablePaymentsTab = ({ setPages, page, setPage, tabs }) => {
                 withPortal
                 customInput={
                   <img
-                    src={require("../../media/svg/calendar.svg").default}
+                    src={require("../../../../media/svg/calendar.svg").default}
                     alt={"calendar"}
                     width={20}
                     height={20}
@@ -222,8 +201,8 @@ const PanelContentTablePaymentsTab = ({ setPages, page, setPage, tabs }) => {
                   />
                 }
               />
-              <div style={{ marginLeft: 20 }} onClick={() => openExport((old) => !old)}>
-                <MoreDotsSvg className={"more-dot-icon"} />
+              <div style={{marginLeft: 20}} onClick={() => openExport((old) => !old)}>
+                <MoreDotsSvg className={"more-dot-icon"}/>
               </div>
             </div>
           </div>
@@ -237,12 +216,12 @@ const PanelContentTablePaymentsTab = ({ setPages, page, setPage, tabs }) => {
               flex: 1,
             }}
           >
-            <div style={{ display: "flex", marginTop: 10 }}>
-              <div style={{ width: 134, marginRight: 10 }}>
-                <DropDownMenu itemsList={PAYMENTS_STATUS_OPTIONS} selectedItem={status} setSelectedItem={setStatus} />
+            <div style={{display: "flex", marginTop: 10}}>
+              <div style={{width: 134, marginRight: 10}}>
+                <DropDownMenu itemsList={PAYMENTS_STATUS_OPTIONS} selectedItem={status} setSelectedItem={setStatus}/>
               </div>
-              <div style={{ width: 134 }}>
-                <DropDownMenu itemsList={currencies} selectedItem={currency} setSelectedItem={setCurrency} />
+              <div style={{width: 134}}>
+                <DropDownMenu itemsList={currencies} selectedItem={currency} setSelectedItem={setCurrency}/>
               </div>
               <div
                 style={{
@@ -252,7 +231,7 @@ const PanelContentTablePaymentsTab = ({ setPages, page, setPage, tabs }) => {
                   justifyContent: "space-between",
                 }}
               >
-                <div style={{ cursor: "pointer" }}>
+                <div style={{cursor: "pointer"}}>
                   <DatePicker
                     className="desktop-only"
                     selected={startDate}
@@ -262,28 +241,22 @@ const PanelContentTablePaymentsTab = ({ setPages, page, setPage, tabs }) => {
                     selectsRange
                     withPortal
                     customInput={
-                      <img src={require("../../media/svg/calendar.svg").default} alt={"calendar"} width={20} height={20} style={{ marginLeft: 20 }} />
+                      <img src={require("../../../../media/svg/calendar.svg").default} alt={"calendar"} width={20} height={20} style={{marginLeft: 20}}/>
                     }
                   />
                 </div>
               </div>
             </div>
-            <div className="desktop-only" style={{ marginTop: 10 }} onClick={() => openExport((old) => !old)}>
-              <MoreDotsSvg className={"more-dot-icon"} />
+            <div className="desktop-only" style={{marginTop: 10}} onClick={() => openExport((old) => !old)}>
+              <MoreDotsSvg className={"more-dot-icon"}/>
             </div>
           </div>
-          {/* <div className="mobile-only setting-container-mobile">
-            <SettingsSvg className={"settings-icon"} />
-            <MoreDotsSvg className={"more-dot-icon"} />
-          </div> */}
-          {openedExport && <ExportFile shop={defaultShop} openExport={openExport} />}
+          {openedExport && <ExportFile shop={defaultShop} openExport={openExport}/>}
         </div>
       </div>
-      <PanelContentTablePaymentsDetail items={items} defaultShop={defaultShop} />
-      <PanelContentTablePaymentsDetailMobile items={items} setItem={setItem} defaultShop={defaultShop} />
-      {item && <BottomSheetInvoices item={item} setItem={setItem} />}
+      <PanelContentTablePaymentsDetail items={items} defaultShop={defaultShop}/>
+      <PanelContentTablePaymentsDetailMobile items={items} setItem={setItem} defaultShop={defaultShop}/>
+      {item && <BottomSheetInvoices item={item} setItem={setItem}/>}
     </>
   );
 };
-
-export default PanelContentTablePaymentsTab;

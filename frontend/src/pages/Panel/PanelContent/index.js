@@ -11,7 +11,7 @@ import {useState, useEffect} from "react";
 import Footer from "../../../components/elements/MainFooter";
 import {getStatistics} from "../../../apis";
 import PanelContentSettings from "./PanelContentSettings";
-import PanelContentAccount from "../../../components/elements/panel-content-account";
+import PanelContentAccount from "./PanelContentAccount";
 import {useSelector} from "react-redux";
 import PanelContentWithdraw from "./PanelContentWithdraw";
 
