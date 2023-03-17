@@ -56,18 +56,30 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
         return wallet
 
     def get_height(self) -> int:
-        resp = self._rest_get("")
-        return resp["blockbook"]["bestHeight"]
+        blockchain_info = self._rpc_get(
+            method="getblockchaininfo",
+            params=[]
+        )
+        return blockchain_info['result']['blocks']
 
     def get_block(self, height: int = None) -> Block:
         if not height:
             height = self.get_height()
 
-        result = self._rest_get(f"v2/block/{height}")
+        block_hash = self._rpc_get(
+            method="getblockhash",
+            params=[height]
+        )
+
+        result = self._rpc_get(
+            method="getblock",
+            params=[block_hash['result'], 2]
+        )
+        result = result['result']
 
         _transactions = []
-        for transaction in result["txs"]:
-            txs = self._parse_transaction(transaction)
+        for transaction in result["tx"]:
+            txs = self._parse_transaction_rpc(transaction)
             if not txs:
                 continue
             _transactions += txs
@@ -105,6 +117,23 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
             resp = self._rest.get(url=url)
         except HTTPError as e:
             if 'Block not found' in e.strerror:
+                raise BlockNotFoundError("block not found") from e
+            else:
+                raise NetworkError(f"{e.errno}: {e.strerror}") from e
+
+        if "message" in resp:
+            raise NowNodesError(resp["message"])
+
+        return resp
+
+    def _rpc_get(self, method: str, params: list):
+        try:
+            resp = self._rpc.call(
+                method=method,
+                params=params,
+            )
+        except HTTPError as e:
+            if 'height out of range' in e.strerror:
                 raise BlockNotFoundError("block not found") from e
             else:
                 raise NetworkError(f"{e.errno}: {e.strerror}") from e
@@ -172,6 +201,31 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
 
             receiver = vout["addresses"][0]
             amount = vout["value"]
+
+            tx = {
+                "hash": hash_,
+                "sender": sender,
+                "receiver": receiver,
+                "amount": amount,
+                "currency": "BCH",
+            }
+            transactions.append(tx)
+        return transactions
+
+    @staticmethod
+    def _parse_transaction_rpc(transaction: dict) -> list[HashedTransaction] | None:
+        hash_ = transaction["txid"]
+        if len(transaction["vin"]) > 0 and 'txid' not in transaction["vin"][0]:
+            return
+
+        sender = 'PROTECTED'
+        transactions = []
+        for vout in transaction["vout"]:
+            if 'addresses' not in vout['scriptPubKey']:
+                continue
+
+            receiver = vout['scriptPubKey']["addresses"][0]
+            amount = int(vout["value"] * 10 ** 8)
 
             tx = {
                 "hash": hash_,

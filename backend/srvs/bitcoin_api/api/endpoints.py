@@ -14,8 +14,6 @@ from backend.srvs.bitcoin_api.settings import (
     SYMBOL,
     REST_URL,
     RPC_URL,
-    TATUM_URL,
-    TATUM_API_KEY
 )
 from backend.libs.blockchains.bitcoin import BitcoinAdapter
 
@@ -27,8 +25,6 @@ bitcoin = BitcoinAdapter(
     rpc_base_url=RPC_URL,
     symbol=SYMBOL,
     fee=FEE,
-    tatum_base_url=TATUM_URL,
-    tatum_api_key=TATUM_API_KEY
 )
 
 
