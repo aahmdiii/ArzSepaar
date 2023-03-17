@@ -1,52 +1,51 @@
 # Merchant Guide
 
-A vey short guide for the merchant who wants to connect their shops to our
+A brief tutorial for business owners who want to link their stores to our
 payment system.
 
 ## Login
 
-Go to https://zion.ae/login/ and login with your username and password.
+Login with your username and password at https://zion.ae/login/.
 
 ![login](resources/login-page.png)
 
 ## Switch Shop
 
-From the sidebar just below the shop name, you can select the "switch account"
-button. Then you will see a list of all your shops. Select the shop that you
-like to work with.
+You can choose the "switch account" button from the sidebar that is located
+directly beneath the shop name. The list of all of your shops will then appear.
+Choose the store you want to work with.
 
 ![login](resources/switch-shop.png)
 
 ## Get the Shop ID
 
-Select the "Settings" button from the sidebar, and on opened page go to the
-second tab which is "Shop settings".
+Go to the second tab, "Store settings," on the opening page after selecting the
+"Settings" button from the sidebar.
 
 ![login](resources/shop-id.png)
 
 ## Set up callback URL
 
-In the "Shop settings" page you can also configure your callback URL. If you
-leave this field empty, you will not receive any notifications.
+You can also set your callback URL on the "Store settings" page.
+You won't get any notifications if you leave this form blank.
 
 ![login](resources/callback.png)
 
 ## Get the API key
 
-If you want to have access to your account from the code, you need an API key.
-This is really important for you to keep this key very safe and never share it
-with anyone. Since with this API key, everyone would have the full control over
-your account.
+You need an API key in order to access your account from the code.
+You must always keep this key in a safe place and never give it to anyone else.
+Since everyone would have complete power over your account with this API key.
 
-From the sidebar select "Account" button and in the "Account settings" tab you
-are going to see your API key.
+You may find your API key under the "Account settings" tab by selecting the
+"Account" button from the sidebar.
 
 ![login](resources/api-key.png)
 
-## Generate an order
+## Generate an invoice
 
-You can use your shop ID and your API key to generate an order. You can replace
-your credentials in the following sample:
+To create an invoice, you can use your shop ID and API key.
+You can change your credentials in the example below:
 
 ```shell
 curl --request POST \
@@ -58,7 +57,7 @@ curl --request POST \
   }'
 ```
 
-for example the final request will be like this:
+The final request can look something like this:
 
 ```shell
 curl --request POST \
@@ -70,8 +69,8 @@ curl --request POST \
   }'
 ```
 
-if everything was okay, and you made the correct request, the server will send
-you a response like this:
+If everything went smoothly, and you submitted the right request, the server
+will reply to you as follows:
 
 ```json
 {
@@ -80,30 +79,28 @@ you a response like this:
 }
 ```
 
-The most important data here is the ID, and you want to use this to redirect
-your customers to our website.
+You are going to utilize this ID to redirect your consumer to our website.
 
 ## Generate payment page URL
 
-After you generate an order and received an ID then you can create a URL like
-this:
+To redirect your customer to the payment page, create a simple URL like this:
 
 ```shell
 https://zion.ae/payment/?id=<YOUR-ORDER-ID>
 ```
 
-and redirect your customer to this URL. Users are going to see a payment page
-with your shop name and your order amount.
+Users will be redirected to a payment page with your shop's name and invoice
+amount.
 
 ![login](resources/payment-page.png)
 
-On this page they can choose from the list of available coins, and after
-verification of the transaction, you can receive the money.
+They can choose from a list of available coins on this page, and after the
+transaction is verified, you can receive the money.
 
-## Verify order
+## Webhook
 
-After verification of the order, our server will send a POST request to your
-shop's callback URL. The payload or the body of the request is like this:
+After payment verification, our server will send a POST request to your shop's
+callback URL. The payload, or body of the request, is as follows:
 
 ```json
 {
@@ -112,29 +109,3 @@ shop's callback URL. The payload or the body of the request is like this:
   "fiat_amount": 100.000000
 }
 ```
-
-NOTE: Reviving this request does not guarantee that the order is completed
-successfully, you have to verify the order after receiving this webhook. To
-verify your order you can use this request:
-
-```shell
-curl --request GET \
-  --url https://zion.ae/self/orders/<YOUR-ORDER-ID>/ \
-  --header 'Authorization: Token <YOUR-API-KEY>
-```
-
-and you will receive a response like this:
-
-```json
-{
-  "id": "f4afe31f-fd1f-40d4-a1ed-38ff06308dc9",
-  "reference": "Z0Y1O42U",
-  "fiat_amount": "100.000000",
-  "status": "Expired",
-  "created_at": "2022-11-29T14:40:23.546918Z"
-}
-```
-
-The status here is very important. You should only accept an order if its status
-is "Filled" otherwise it means the order is failed, and you have not received
-any money.
