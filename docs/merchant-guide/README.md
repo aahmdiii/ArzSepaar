@@ -49,7 +49,7 @@ You can change your credentials in the example below:
 
 ```shell
 curl --request POST \
-  --url https://zion.ae/self/shops/<YOUR-SHOP-ID-HERE>/generate-order/ \
+  --url https://zion.ae/self/shops/<YOUR-SHOP-ID-HERE>/generate-invoice/ \
   --header 'Authorization: Token <YOUR-API-KEY-HERE>' \
   --header 'Content-Type: application/json' \
   --data '{
@@ -61,7 +61,7 @@ The final request can look something like this:
 
 ```shell
 curl --request POST \
-  --url https://zion.ae/self/shops/9f043cb2-a006-4c44-9ba8-1f4468c178c2/generate-order/ \
+  --url https://zion.ae/self/shops/9f043cb2-a006-4c44-9ba8-1f4468c178c2/generate-invoice/ \
   --header 'Authorization: Token 263f33390ddc255edc1f64a3f88a972b9cc1a684' \
   --header 'Content-Type: application/json' \
   --data '{
@@ -74,8 +74,12 @@ will reply to you as follows:
 
 ```json
 {
-  "id": "1d55680e-aac8-466d-8e7c-b27ba1e12bf0",
-  "reference": "HMAXHQYS"
+	"id": "92b55d28-c543-45e3-b79b-c8cef6e2a05d",
+	"status": "New",
+	"amount": "100.000000",
+	"description": null,
+	"currency": "USDTERC20",
+	"reference": "fc23cd4bce"
 }
 ```
 
@@ -86,7 +90,7 @@ You are going to utilize this ID to redirect your consumer to our website.
 To redirect your customer to the payment page, create a simple URL like this:
 
 ```shell
-https://zion.ae/payment/?id=<YOUR-ORDER-ID>
+https://zion.ae/payment/?id=<YOUR-INVOICE-ID>
 ```
 
 Users will be redirected to a payment page with your shop's name and invoice
@@ -104,8 +108,22 @@ callback URL. The payload, or body of the request, is as follows:
 
 ```json
 {
-  "id": "1d55680e-aac8-466d-8e7c-b27ba1e12bf0",
-  "reference": "HMAXHQYS",
-  "fiat_amount": 100.000000
+  "shop_name": "eBay",
+  "order_id": "",
+  "order_description": null,
+  "invoice_id": "92b55d28-c543-45e3-b79b-c8cef6e2a05d",
+  "invoice_currency": "USDTERC20",
+  "invoice_amount": 100,
+  "invoice_reference": "fc23cd4bce",
+  "invoice_status": "NEW",
+  "payment_address": null,
+  "payment_currency": null,
+  "payment_amount": null,
+  "payment_received_amount": null,
+  "payment_outcome_amount": null,
+  "payment_rate": null,
+  "created_at": "2023-03-17 19:26:21.676974+00:00",
+  "modified_at": "2023-03-17 19:26:21.676997+00:00",
+  "deposited_at": null
 }
 ```
