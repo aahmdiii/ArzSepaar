@@ -1,10 +1,10 @@
 import json
 from time import sleep
 
-from backend.srvs.hooker.settings import RABBIT_URL, QUEUE
-from backend.libs.networks.http import HttpClient, HTTPError
-from backend.libs.rabbit import RabbitConnection, RabbitAdapter
 from backend.libs.log import log
+from backend.libs.networks.http import HttpClient
+from backend.libs.rabbit import RabbitConnection, RabbitAdapter
+from backend.srvs.hooker.settings import RABBIT_URL, QUEUE
 
 connection = RabbitConnection(url=RABBIT_URL)
 client = HttpClient(
@@ -23,20 +23,10 @@ def hooker(hook: dict):
         try:
             data = json.dumps(hook["invoice"])
             resp = client.post(url=hook["url"], data=data)
-            log.info(
-                f'invoice {hook["invoice"]["invoice_id"]} '
-                f'"{hook["invoice"]["invoice_status"]}" '
-                f'has been sent ({resp.status_code})'
-            )
+            log.info("done!")
             break
         except Exception as e:
-            msg = (
-                f'invoice {hook["invoice"]["invoice_id"]} to '
-                f'{hook["url"]} failed'
-            )
-            if isinstance(e, HTTPError):
-                msg += f" ({e.strerror})"
-            log.warning(msg)
+            log.warning("error")
             sleep(5)
 
 
