@@ -14,8 +14,8 @@ const BoxMultiPercentage = ({ data }) => {
               data-for="soclose"
               data-tip={index}
               className="cursor-pointer"
-              key={item.coin_code + item.network_name}
-              style={{ width: `${item.percent}%`, height: "100%", backgroundColor: CoinColors[item.coin_code] }}
+              key={item.currency_code + item.network_name}
+              style={{ width: `${item.percent}%`, height: "100%", backgroundColor: CoinColors[item.currency_code] }}
             ></div>
             <ReactTooltip id="soclose" getContent={(index) => <TooltipNetwork index={index} data={data} />} place="bottom" effect="solid" />
           </>

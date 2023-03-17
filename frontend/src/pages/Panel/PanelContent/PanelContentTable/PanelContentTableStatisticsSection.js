@@ -6,7 +6,7 @@ const Counter = { item: 1 };
 
 export default function PanelContentTableStatisticsSection({ data }) {
   let total = 0;
-  data?.map((i) => (total += i.network_total));
+  data?.map((i) => (total += parseInt(i.network_total)));
   return (
     <div className={"panel-content-table-statistics-section"}>
       <div className="title-7">Total amount for chosen period</div>

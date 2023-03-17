@@ -31,14 +31,14 @@ export default function PanelContentTableStatisticsDetails({data}) {
           return (
             <div className={`panel-content-table-statictics-details-content ${Counter.item % 2 === 0 ? "dark-bg" : ""}`} key={index}>
               <div style={{display: "flex", flex: 1.25, alignItems: "center"}}>
-                <img src={IMG[item.coin_code]} alt={item.coin_name} className="icon-currency"/>
+                <img src={IMG[item.currency_code]} alt={item.coin_name} className="icon-currency"/>
                 {/* <Tether className="icon-currency" /> */}
-                <div className={"title-6"}>{` ${item.coin_code} ${width >= 480 ? `(${item.network_name})` : ""}`}</div>
+                <div className={"title-6"}>{` ${item.currency_code} ${width >= 480 ? `(${item.network_name})` : ""}`}</div>
               </div>
               <div className={"flex-row m-y-auto title-6"} style={{display: "flex", flex: 2, justifyContent: "center"}}>
                 {item.percent.toLocaleString("US-en", {maximumFractionDigits: 0})}%
                 <div className=" display-extra-small-up">
-                  <BoxPercentage percent={item.percent} color={CoinColors[item.coin_code]}/>
+                  <BoxPercentage percent={item.percent} color={CoinColors[item.currency_code]}/>
                 </div>
               </div>
               <div className={"title-6-b"} style={{display: "flex", flex: 1, justifyContent: "end", alignItems: "center"}}>
