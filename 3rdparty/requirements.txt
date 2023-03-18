@@ -20,3 +20,4 @@ uvicorn==0.21.1
 web3==6.0.0
 xrpl-py==1.7.0
 binance-connector==2.0.0
+redis==4.5.1
