@@ -13,7 +13,8 @@ from django.db.models import (
     Q,
     Sum,
     QuerySet,
-    BigIntegerField
+    BigIntegerField,
+    FloatField
 )
 from django.db.models.functions import (
     Cast,
@@ -777,7 +778,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
 
         invoices_grouped_by_extended = invoices_grouped_by.annotate(
             network_total_int=Cast(
-                "network_total", output_field=BigIntegerField()
+                "network_total", output_field=FloatField()
             )
         )
 
@@ -789,8 +790,8 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         if invoices_total_worth:
             results = invoices_grouped_by_extended.annotate(
                 percent=(
-                    (F("network_total_int") / int(invoices_total_worth)) *
-                    100
+                    (F("network_total_int") / float(invoices_total_worth)) *
+                    float(100)
                 )
             )
 
@@ -869,10 +870,17 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         start = timezone.now() - timedelta(days=30)
         countable_invoices = Invoice.objects.filter(
             shop=pk,
-            status=Invoice.Status.COMPLETED,
+            payment__received_amount__gt=0,
             created_at__gt=start,
         )
-        invoices_total_worth = countable_invoices.aggregate(Sum("amount"))[
+        invoices_total_worth = countable_invoices.aggregate(
+            amount__sum=Sum(
+                (
+                    (F("payment__received_amount") - F("payment__fee")) /
+                    10 ** F("payment__currency__coin__decimals")
+                ) / F("payment__rate")
+            )
+        )[
             "amount__sum"
         ]
 
@@ -880,10 +888,9 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         if invoices_total_worth is None:
             invoices_total_worth_int = 0
         else:
-            invoices_total_worth /= (10 ** PRICE_DECIMALS)
             invoices_total_worth_int = invoices_total_worth
 
-        result = {"average": int(invoices_total_worth_int / 30)}
+        result = {"average": float(invoices_total_worth_int / 30)}
 
         serializer = SelfShopMonthlyAverageSerializer(result, many=False)
 

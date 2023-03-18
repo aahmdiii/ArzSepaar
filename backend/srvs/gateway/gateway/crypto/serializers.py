@@ -413,7 +413,10 @@ class SelfShopBalanceSerializer(Serializer):
 
 
 class SelfShopMonthlyAverageSerializer(Serializer):
-    average: IntegerField = IntegerField()
+    average: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
 
 
 class SelfShopNetworkPercentageSerializer(Serializer):
