@@ -10,7 +10,7 @@ from tronpy.keys import (  # type: ignore
 from tronpy.providers import HTTPProvider  # type: ignore
 from tronpy.tron import Contract, TransactionBuilder  # type: ignore
 
-from backend.libs.blockchains.bitcoin import NetworkError
+from backend.libs.blockchains.tron.exceptions import NetworkError
 from backend.libs.networks.http import HTTPError
 from backend.libs.networks.rest import Rest
 from backend.types import (
