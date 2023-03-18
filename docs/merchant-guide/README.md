@@ -7,7 +7,7 @@ payment system.
 
 Login with your username and password at https://zion.ae/login/.
 
-![login](resources/login-page.png)
+![login-page](resources/login-page.png)
 
 ## Switch Shop
 
@@ -15,21 +15,21 @@ You can choose the "switch account" button from the sidebar that is located
 directly beneath the shop name. The list of all of your shops will then appear.
 Choose the store you want to work with.
 
-![login](resources/switch-shop.png)
+![switch-shop](resources/switch-shop.png)
 
 ## Get the Shop ID
 
 Go to the second tab, "Store settings," on the opening page after selecting the
 "Settings" button from the sidebar.
 
-![login](resources/shop-id.png)
+![shop-id](resources/shop-id.png)
 
 ## Set up callback URL
 
 You can also set your callback URL on the "Store settings" page.
 You won't get any notifications if you leave this form blank.
 
-![login](resources/callback.png)
+![callback](resources/callback.png)
 
 ## Get the API key
 
@@ -40,7 +40,7 @@ Since everyone would have complete power over your account with this API key.
 You may find your API key under the "Account settings" tab by selecting the
 "Account" button from the sidebar.
 
-![login](resources/api-key.png)
+![api-key](resources/api-key.png)
 
 ## Generate an invoice
 
@@ -74,12 +74,12 @@ will reply to you as follows:
 
 ```json
 {
-	"id": "92b55d28-c543-45e3-b79b-c8cef6e2a05d",
-	"status": "New",
-	"amount": "100.000000",
-	"description": null,
-	"currency": "USDTERC20",
-	"reference": "fc23cd4bce"
+  "id": "92b55d28-c543-45e3-b79b-c8cef6e2a05d",
+  "status": "New",
+  "amount": "100.000000",
+  "description": null,
+  "currency": "USDTERC20",
+  "reference": "fc23cd4bce"
 }
 ```
 
@@ -96,7 +96,7 @@ https://zion.ae/payment/?id=<YOUR-INVOICE-ID>
 Users will be redirected to a payment page with your shop's name and invoice
 amount.
 
-![login](resources/payment-page.png)
+![payment-page](resources/payment-page.png)
 
 They can choose from a list of available coins on this page, and after the
 transaction is verified, you can receive the money.
