@@ -1,12 +1,13 @@
 import json
 
-from eth_abi import decode_abi
+from eth_abi.abi import decode
 from eth_account.datastructures import SignedTransaction
 from eth_account.signers.local import LocalAccount
 from eth_typing import ChecksumAddress, HexStr
 from hexbytes import HexBytes
 from web3 import Web3
-from web3.contract import Contract, ContractFunction
+from web3.contract import Contract
+from web3.contract.contract import ContractFunction
 from web3.middleware import geth_poa_middleware
 from web3.types import Wei, TxData
 from urllib.parse import urljoin
@@ -70,7 +71,7 @@ class BSCAdapter(BlockchainAdapterInterface):
         account: LocalAccount = self.w3.eth.account.create()
         wallet = Wallet()
         wallet.address = account.address
-        wallet.private_key = self.w3.toHex(account.privateKey)
+        wallet.private_key = self.w3.to_hex(account.__bytes__())
         return wallet
 
     def get_height(self) -> int:
@@ -100,7 +101,7 @@ class BSCAdapter(BlockchainAdapterInterface):
 
     def send_tx(self, *, priv_key: str, sender: str, receiver: str, amount: int, currency: str = "",
                 memo: int = None) -> str:
-        account: LocalAccount = self.w3.eth.account.privateKeyToAccount(priv_key)
+        account: LocalAccount = self.w3.eth.account.from_key(priv_key)
         gas_price = self.w3.eth.gas_price
         tx_dict: dict = {
             "nonce": self.w3.eth.get_transaction_count(account.address),
@@ -129,15 +130,15 @@ class BSCAdapter(BlockchainAdapterInterface):
             gas: Wei = self.w3.eth.estimate_gas(tx_dict)
             tx_dict["gas"] = gas
 
-        tx_signed: SignedTransaction = self.w3.eth.account.sign_transaction(tx_dict, account.privateKey)
+        tx_signed: SignedTransaction = self.w3.eth.account.sign_transaction(tx_dict, account.__bytes__())
 
         tx: HexBytes = self.w3.eth.send_raw_transaction(tx_signed.rawTransaction)
-        tx_hash: HexStr = self.w3.toHex(tx)
+        tx_hash: HexStr = self.w3.to_hex(tx)
 
         return str(tx_hash)
 
     def _parse_transaction(self, transaction: TxData) -> HashedTransaction | None:
-        hash_ = self.w3.toHex(transaction["hash"])
+        hash_ = self.w3.to_hex(transaction["hash"])
 
         if not transaction['to']:
             return
@@ -145,8 +146,8 @@ class BSCAdapter(BlockchainAdapterInterface):
         if transaction["input"] == "0x":
             return {
                 "hash": hash_,
-                "sender": Web3.toChecksumAddress(transaction["from"]),
-                "receiver": Web3.toChecksumAddress(transaction['to']),
+                "sender": Web3.to_checksum_address(transaction["from"]),
+                "receiver": Web3.to_checksum_address(transaction['to']),
                 "amount": transaction['value'],
                 "currency": "BNB",
             }
@@ -168,18 +169,18 @@ class BSCAdapter(BlockchainAdapterInterface):
 
         args_bytes = bytes.fromhex(args)
         types = ['address', 'uint256']
-        to, amount = decode_abi(types, args_bytes)
+        to, amount = decode(types, args_bytes)
 
         return {
             "hash": hash_,
-            'sender': Web3.toChecksumAddress(transaction["from"]),
-            'receiver': Web3.toChecksumAddress(to),
+            'sender': Web3.to_checksum_address(transaction["from"]),
+            'receiver': Web3.to_checksum_address(to),
             'amount': amount,
             "currency": CONTRACT_ADDRESSES_REVERSED[contract_address],
         }
 
     def _generate_contract_tx_dict(self, account: LocalAccount, to: str, value: int, contract_address: str) -> dict:
-        contract_address: ChecksumAddress = self.w3.toChecksumAddress(contract_address)
+        contract_address: ChecksumAddress = self.w3.to_checksum_address(contract_address)
         contract: Contract = self.w3.eth.contract(address=contract_address, abi=self.abi)
 
         transfer_func: ContractFunction = contract.functions.transfer(
@@ -201,7 +202,7 @@ class BSCAdapter(BlockchainAdapterInterface):
         return 154000 * gas_price
 
     def get_balance(self, address: str) -> int:
-        balance = self.w3.eth.getBalance(address)
+        balance = self.w3.eth.get_balance(address)
         return balance
 
     def get_transactions(self, address: str) -> list[TimedTransaction]:
@@ -237,8 +238,8 @@ class BSCAdapter(BlockchainAdapterInterface):
         if 'tokenTransfers' not in transaction:
             return {
                 "hash": hash_,
-                "sender": Web3.toChecksumAddress(vin["addresses"][0]),
-                "receiver": Web3.toChecksumAddress(vout["addresses"][0]),
+                "sender": Web3.to_checksum_address(vin["addresses"][0]),
+                "receiver": Web3.to_checksum_address(vout["addresses"][0]),
                 "amount": vout['value'],
                 "currency": "BNB",
                 "time": time
@@ -261,12 +262,12 @@ class BSCAdapter(BlockchainAdapterInterface):
 
         args_bytes = bytes.fromhex(args)
         types = ['address', 'uint256']
-        to, amount = decode_abi(types, args_bytes)
+        to, amount = decode(types, args_bytes)
 
         return {
             "hash": hash_,
-            'sender': Web3.toChecksumAddress(vin["addresses"][0]),
-            'receiver': Web3.toChecksumAddress(to),
+            'sender': Web3.to_checksum_address(vin["addresses"][0]),
+            'receiver': Web3.to_checksum_address(to),
             'amount': amount,
             "currency": CONTRACT_ADDRESSES_REVERSED[contract_address],
             "time": time
