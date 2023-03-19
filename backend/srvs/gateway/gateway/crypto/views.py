@@ -385,16 +385,21 @@ class PaymentViewSet(ModelViewSet):
         return Response(status=HTTP_200_OK)
 
     @action(
-        methods=["post"],
+        methods=["get"],
         detail=False,
         url_path="extract-transactions",
         serializer_class=EmptySerializer,
+        filterset_fields={
+            "created_at": ["lt", "gt"],
+            "currency__coin__disable": ["exact"],
+        },
+        pagination_class=None,
     )
     def extract_transactions(self, request: Request) -> Response:
         _ = request
         del request
 
-        payments: list[Payment] = Payment.objects.filter(currency__coin__disable=False).order_by('-created_at')
+        payments: list[Payment] = self.filter_queryset(self.queryset).order_by('-created_at')
         for payment in payments:
             transactions = payment.blockchain_adapter.get_transaction(
                 payment.address,
