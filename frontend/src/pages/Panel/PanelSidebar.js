@@ -38,7 +38,7 @@ export default function PanelSidebar({ selectedItem, setSelectedItem }) {
               <div
                 className={`panel-item ${selectedItem === itemText ? "selected" : ""}`}
                 key={itemText}
-                onClick={() => (itemText === "Logout" ? (window.location.href = document.location.origin + "logout") : setSelectedItem(itemText))}
+                onClick={() => (itemText === "Logout" ? (window.location.href = document.location.origin + "/logout/") : setSelectedItem(itemText))}
               >
                 <SvgGetter name={itemText} className="panel-item-svg" />
                 <p className="panel-item-text">{itemText}</p>

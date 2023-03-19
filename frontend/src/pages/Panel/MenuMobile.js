@@ -40,7 +40,7 @@ export default function MenuMobile({selectedItem, setSelectedItem, menuStatus, o
           <div
             className={`menu-mobile ${selectedItem === itemText ? "selected" : ""}`}
             key={itemText}
-            onClick={() => (itemText === "Logout" ? (window.location.href = document.location.origin + "logout") : ItemClickHandler(itemText))}
+            onClick={() => (itemText === "Logout" ? (window.location.href = document.location.origin + "/logout/") : ItemClickHandler(itemText))}
           >
             <SvgGetter name={itemText} className="menu-mobile-item-svg"/>
             <p className="menu-mobile-text">{itemText}</p>
