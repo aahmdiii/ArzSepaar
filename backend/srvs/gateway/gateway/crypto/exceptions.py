@@ -42,3 +42,9 @@ class DustTransaction(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = 'transaction is dust'
     default_code = 'dust'
+
+
+class DisabledCoin(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = 'disabled coin'
+    default_code = 'disabled_coin'

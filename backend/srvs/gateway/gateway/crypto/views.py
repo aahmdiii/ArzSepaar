@@ -13,7 +13,6 @@ from django.db.models import (
     Q,
     Sum,
     QuerySet,
-    BigIntegerField,
     FloatField
 )
 from django.db.models.functions import (
@@ -55,6 +54,7 @@ from backend.srvs.gateway.gateway.crypto.exceptions import (
     Duplicate,
     InsufficientNativeCurrency,
     InvalidCurrency,
+    DisabledCoin,
 )
 from backend.srvs.gateway.gateway.crypto.models import (
     Coin,
@@ -394,7 +394,7 @@ class PaymentViewSet(ModelViewSet):
         _ = request
         del request
 
-        payments: list[Payment] = Payment.objects.all().order_by('-created_at')
+        payments: list[Payment] = Payment.objects.filter(currency__coin__disable=False).order_by('-created_at')
         for payment in payments:
             transactions = payment.blockchain_adapter.get_transaction(
                 payment.address,
@@ -456,7 +456,7 @@ class PaymentViewSet(ModelViewSet):
         _ = request
         del request
 
-        payments: list[Payment] = Payment.objects.all().order_by('-created_at')
+        payments: list[Payment] = Payment.objects.filter(currency__coin__disable=False).order_by('-created_at')
         for payment in payments:
             try:
                 payment.transfer()
@@ -474,7 +474,7 @@ class PaymentViewSet(ModelViewSet):
         _ = request
         del request
 
-        payments = Payment.objects.all().order_by('-created_at')
+        payments = Payment.objects.filter(currency__coin__disable=False).order_by('-created_at')
         for payment in payments:
             try:
                 payment.loan()
@@ -492,7 +492,7 @@ class PaymentViewSet(ModelViewSet):
         _ = request
         del request
 
-        payments = Payment.objects.all().order_by('-created_at')
+        payments = Payment.objects.filter(currency__coin__disable=False).order_by('-created_at')
         for payment in payments:
             try:
                 payment.repay()
@@ -588,6 +588,10 @@ class PublicInvoiceViewSet(RetrieveModelMixin, GenericViewSet):
             raise Duplicate("duplicate payment, please create another invoice")
 
         network: Network = validated_data["currency"].network
+
+        if validated_data["currency"].coin.disable:
+            raise DisabledCoin("selected coin is disable please select another coin")
+
         if not FAKE_WALLET:
             try:
                 wallet = network.blockchain_adapter.get_wallet()
@@ -625,6 +629,10 @@ class PublicPaymentViewSet(ReadOnlyModelViewSet):
 class PublicCurrencyViewSet(ReadOnlyModelViewSet):
     queryset = Currency.objects.all()
     serializer_class = PublicCurrencySerializer
+    filter_backends = [DjangoFilterBackend]
+    filterset_fields = {
+        "coin__disable": ["exact"],
+    }
 
 
 # endregion
