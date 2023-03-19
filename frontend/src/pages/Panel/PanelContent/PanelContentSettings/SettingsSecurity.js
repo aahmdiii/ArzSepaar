@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from "react";
 import {getSessions} from "../../../../apis";
-import ContainerBox from "../../../../components/elements/container-box";
+import ContainerBox from "../../../../components/elements/ContainerBox";
 import Table from "../../../../components/elements/table-container";
 import useWindowDimensions from "../../../../helpers/windowDimensions";
 

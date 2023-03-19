@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
-import ActivityIndicator from "../../components/containers/loading-page";
-import ContainerBox from "../../components/elements/container-box";
+import ActivityIndicator from "../../components/containers/LoadingPage";
+import ContainerBox from "../../components/elements/ContainerBox";
 import Footer from "../../components/elements/MainFooter";
-import Timer from "../../components/elements/timer";
+import Timer from "./Timer";
 import ErrorScreen from "../../components/elements/ErrorScreen";
 import QRCode from "qrcode.react";
 import { useSearchParams } from "react-router-dom";

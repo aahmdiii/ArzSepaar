@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import Button from "../../../../components/elements/Button";
-import ContainerBox from "../../../../components/elements/container-box";
+import ContainerBox from "../../../../components/elements/ContainerBox";
 import InputField from "../../../../components/elements/InputField";
 import Modal from "../../../../components/elements/modal";
 import { debounce } from "lodash";

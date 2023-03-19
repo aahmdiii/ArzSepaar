@@ -2,10 +2,9 @@ import React, { useEffect, useState } from "react";
 import { HiOutlineClock } from "react-icons/hi";
 import moment from "moment";
 
-const Timer = ({ timer, setExp }) => {
+export default function Timer ({ timer, setExp }) {
   const [tempTime, setTime] = useState(timer);
   const [expired, setExpired] = useState(false);
-
   const [hr, setHr] = useState(0);
   const [min, setMin] = useState(0);
   const [sec, setSec] = useState(0);
@@ -46,4 +45,3 @@ const Timer = ({ timer, setExp }) => {
   );
 };
 
-export default Timer;

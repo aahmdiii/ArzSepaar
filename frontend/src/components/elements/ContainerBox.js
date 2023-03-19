@@ -1,6 +1,6 @@
 import React from "react";
 
-const ContainerBox = (props) => {
+export default function ContainerBox (props) {
   return (
     <div className="container-box" id={props.id || "noId"}>
       <div className="title-style-1">{props.title}</div>
@@ -10,4 +10,3 @@ const ContainerBox = (props) => {
   );
 };
 
-export default ContainerBox;

@@ -1,5 +1,5 @@
 import React, {useState} from "react";
-import ContainerBox from "../../../../components/elements/container-box";
+import ContainerBox from "../../../../components/elements/ContainerBox";
 import DropDownList from "../../../../components/elements/drop-down-list";
 import Table from "../../../../components/elements/table-container";
 
