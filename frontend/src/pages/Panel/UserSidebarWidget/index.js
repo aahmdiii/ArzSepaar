@@ -1,11 +1,11 @@
 import React, {useEffect, useState} from "react";
-import {PngImags} from "../../helpers/images";
+import {PngImags} from "../../../helpers/images";
 import {useSelector, useDispatch} from "react-redux";
-import {setDefault} from "../../redux/app.slice";
-import Button from "../../components/elements/Button";
-import Modal from "./Modal";
-import SelectField from "../../components/elements/select-field";
-import NewShop from "./NewShop";
+import {setDefault} from "../../../redux/app.slice";
+import Button from "../../../components/elements/Button";
+import Modal from "../Modal";
+import SelectField from "./SelectField";
+import NewShop from "../NewShop";
 
 export default function UserSidebarWidget({mobile}) {
   const dispatch = useDispatch();

@@ -1,7 +1,7 @@
 import React from "react";
 import ReactTooltip from "react-tooltip";
-import { CoinColors } from "../../../../../configs/consts";
-import TooltipNetwork from "../../../../../components/elements/tooltip-network";
+import { CoinColors } from "../../../../../../configs/consts";
+import TooltipNetwork from "./TooltipNetwork";
 
 export default function BoxMultiPercentage({ data }) {
   return (

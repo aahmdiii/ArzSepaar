@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { BsChevronRight } from "react-icons/bs";
-import { PngImags } from "../../helpers/images";
+import { PngImags } from "../../../helpers/images";
 
-const SelectField = (props) => {
+export default function SelectField(props) {
   return (
     <div style={props.style}>
       {props.list.map((i) => (
@@ -26,5 +26,3 @@ const SelectField = (props) => {
     </div>
   );
 };
-
-export default SelectField;

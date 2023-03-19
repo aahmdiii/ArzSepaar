@@ -1,14 +1,14 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { ToastContainer, toast } from "react-toastify";
-import Button from "../../../../components/elements/Button";
-import ContainerBox from "../../../../components/elements/ContainerBox";
-import InputField from "../../../../components/elements/InputField";
-import Modal from "../../Modal";
+import Button from "../../../../../components/elements/Button";
+import ContainerBox from "../../../../../components/elements/ContainerBox";
+import InputField from "../../../../../components/elements/InputField";
+import Modal from "../../../Modal";
 import { debounce } from "lodash";
-import { generateToken, getProfile, updateWithPass } from "../../../../apis";
-import CompletedImg from "../../../../media/png/check-mark.png";
-import UnCompletedImg from "../../../../media/png/uncheck-mark.png";
-import AlertPopup from "../../../../components/elements/modal-alert";
+import { generateToken, getProfile, updateWithPass } from "../../../../../apis";
+import CompletedImg from "../../../../../media/png/check-mark.png";
+import UnCompletedImg from "../../../../../media/png/uncheck-mark.png";
+import AlertPopup from "./AlertPopup";
 
 const notify = (title = "New shop added", status = true) =>
   toast(title, {

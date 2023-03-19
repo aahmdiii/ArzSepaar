@@ -1,16 +1,16 @@
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.min.css";
-import CompletedImg from "../../media/png/check-mark.png";
-import InCompletedImg from "../../media/png/uncheck-mark.png";
-import Button from "./Button";
-import Modal from "../../pages/Panel/Modal";
+import CompletedImg from "../../../../../media/png/check-mark.png";
+import InCompletedImg from "../../../../../media/png/uncheck-mark.png";
+import Button from "../../../../../components/elements/Button";
+import Modal from "../../../Modal";
 
 const notify = (title = "New shop added", status = true) =>
   toast(title, {
     icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
   });
 
-const AlertPopup = ({ setIsOpen, title, description, confirm, cancel }) => {
+export default function AlertPopup({ setIsOpen, title, description, confirm, cancel }) {
   return (
     <div>
       <Modal setIsOpen={setIsOpen}>
@@ -28,5 +28,3 @@ const AlertPopup = ({ setIsOpen, title, description, confirm, cancel }) => {
     </div>
   );
 };
-
-export default AlertPopup;
