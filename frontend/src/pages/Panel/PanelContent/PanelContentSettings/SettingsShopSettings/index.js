@@ -1,13 +1,13 @@
 import React, {useCallback, useEffect, useState} from "react";
 import {useSelector} from "react-redux";
 import {ToastContainer, toast} from "react-toastify";
-import CompletedImg from "../../../../media/png/check-mark.png";
-import InCompletedImg from "../../../../media/png/uncheck-mark.png";
+import CompletedImg from "../../../../../media/png/check-mark.png";
+import InCompletedImg from "../../../../../media/png/uncheck-mark.png";
 import "react-toastify/dist/ReactToastify.min.css";
 import {debounce} from "lodash";
-import ContainerBox from "../../../../components/elements/ContainerBox";
-import InputField from "../../../../components/elements/InputField";
-import WithInputPopup from "../../../../components/elements/modal-with-input";
+import ContainerBox from "../../../../../components/elements/ContainerBox";
+import InputField from "../../../../../components/elements/InputField";
+import WithInputPopup from "./WithInputPopup";
 
 export default function SettingsShopSettings() {
   const {defaultShop} = useSelector((state) => state.app);

@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from "react";
 import {getSessions} from "../../../../apis";
 import ContainerBox from "../../../../components/elements/ContainerBox";
-import Table from "../../../../components/elements/table-container";
+import Table from "./Table";
 import useWindowDimensions from "../../../../helpers/windowDimensions";
 
 const tHead = [

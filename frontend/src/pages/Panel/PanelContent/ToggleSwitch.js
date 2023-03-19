@@ -1,6 +1,6 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React from "react";
 
-const ToggleSwitch = ({ item, id, checked, onClick }) => {
+export default function ToggleSwitch({ item, id, checked, onClick }) {
   return (
     <div className="toggle-switch-wrapper" onChange={() => onClick(item)}>
       <input type="checkbox" id={id} checked={checked} />
@@ -8,5 +8,3 @@ const ToggleSwitch = ({ item, id, checked, onClick }) => {
     </div>
   );
 };
-
-export default ToggleSwitch;

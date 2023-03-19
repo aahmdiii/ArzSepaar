@@ -1,7 +1,7 @@
 import { get } from "lodash";
-import ToggleSwitch from "./toggle-switch";
+import ToggleSwitch from "../ToggleSwitch";
 
-const Table = ({ tableHead, list, notification, onChange }) => {
+export default function Table({ tableHead, list, notification, onChange }) {
   if (notification)
     return (
       <div className="table-container">
@@ -61,5 +61,3 @@ const Table = ({ tableHead, list, notification, onChange }) => {
     </div>
   );
 };
-
-export default Table;

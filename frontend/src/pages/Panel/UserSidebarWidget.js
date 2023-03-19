@@ -5,7 +5,7 @@ import {setDefault} from "../../redux/app.slice";
 import Button from "../../components/elements/Button";
 import Modal from "./Modal";
 import SelectField from "../../components/elements/select-field";
-import NewShop from "../../components/elements/modal-newShop";
+import NewShop from "./NewShop";
 
 export default function UserSidebarWidget({mobile}) {
   const dispatch = useDispatch();

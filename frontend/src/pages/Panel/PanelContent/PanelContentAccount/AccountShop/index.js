@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { setDefault } from "../../../../redux/app.slice";
-import CheckCircle from "../../../../media/svg/circle-check-solid.svg";
-import Button from "../../../../components/elements/Button";
-import ToggleSwitch from "../../../../components/elements/toggle-switch";
+import { setDefault } from "../../../../../redux/app.slice";
+import CheckCircle from "../../../../../media/svg/circle-check-solid.svg";
+import Button from "../../../../../components/elements/Button";
+import ToggleSwitch from "../../ToggleSwitch";
 import { ToastContainer } from "react-toastify";
-import NewShop from "../../../../components/elements/modal-newShop";
-import ChangePassword from "../../../../components/elements/modal-password";
+import NewShop from "../../../NewShop";
+import ChangePassword from "./ChangePassword";
 
 export default function AccountShop() {
   const dispatch = useDispatch();

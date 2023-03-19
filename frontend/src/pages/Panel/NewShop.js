@@ -7,16 +7,16 @@ import { createWithPass, getShops } from "../../apis";
 import CompletedImg from "../../media/png/check-mark.png";
 import InCompletedImg from "../../media/png/uncheck-mark.png";
 
-import Button from "./Button";
-import InputField from "./InputField";
-import Modal from "../../pages/Panel/Modal";
+import Button from "../../components/elements/Button";
+import InputField from "../../components/elements/InputField";
+import Modal from "./Modal";
 
 const notify = (title = "New shop added", status = true) =>
   toast(title, {
     icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
   });
 
-const NewShop = ({ setIsOpen }) => {
+export default function NewShop({ setIsOpen }) {
   const dispatch = useDispatch();
   const [shopNameValue, setShopNameValue] = useState("");
   const [shopPassword, setShopPassword] = useState("");
@@ -72,5 +72,3 @@ const NewShop = ({ setIsOpen }) => {
     </div>
   );
 };
-
-export default NewShop;

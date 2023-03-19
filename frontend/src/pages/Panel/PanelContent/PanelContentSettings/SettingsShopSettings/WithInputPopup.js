@@ -1,13 +1,13 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useDispatch } from "react-redux";
-import { setDefault, setShops, updateShops } from "../../redux/app.slice";
-import { createWithPass, getShops, updateWithPass, updateWithPassShop } from "../../apis";
+import { setDefault, setShops} from "../../../../../redux/app.slice";
+import { getShops, updateWithPassShop } from "../../../../../apis";
 
-import Button from "./Button";
-import InputField from "./InputField";
-import Modal from "../../pages/Panel/Modal";
+import Button from "../../../../../components/elements/Button";
+import InputField from "../../../../../components/elements/InputField";
+import Modal from "../../../Modal";
 
-const WithInputPopup = ({ setIsOpen, shop, title, description, placeholder, minWidth, notify, defaultInput }) => {
+export default function WithInputPopup({ setIsOpen, shop, title, description, placeholder, minWidth, notify, defaultInput }) {
   const dispatch = useDispatch();
   const [shopPassword, setShopPassword] = useState("");
   const [webhook, setWebhook] = useState(defaultInput);
@@ -62,5 +62,3 @@ const WithInputPopup = ({ setIsOpen, shop, title, description, placeholder, minW
     </div>
   );
 };
-
-export default WithInputPopup;
