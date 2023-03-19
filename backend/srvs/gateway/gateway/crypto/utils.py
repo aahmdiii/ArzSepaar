@@ -21,6 +21,8 @@ class ModelWithPasswordSerializer(ModelSerializer):
 
     def create(self, validated_data):
         self._check_password(validated_data)
+        del validated_data['password']
+        validated_data['owner'] = self.context['request'].user
         return super().create(validated_data)
 
     def update(self, instance, validated_data):

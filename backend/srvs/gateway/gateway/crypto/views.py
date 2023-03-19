@@ -814,14 +814,8 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         url_path="create-with-password",
     )
     def create_with_password(self, request: Request) -> Response:
-        data = {
-            **request.data,
-            "owner": request.user.id,
-            "active": True,
-        }
-
         serializer = SelfShopWithPasswordSerializer(
-            data=data,
+            data=request.data,
             context={'request': request},
         )
         serializer.is_valid(raise_exception=True)
