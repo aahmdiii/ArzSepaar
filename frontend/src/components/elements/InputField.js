@@ -1,7 +1,7 @@
-import React, { useState } from "react";
-import { HiOutlineEyeOff, HiOutlineEye } from "react-icons/hi";
+import React, {useState} from "react";
+import {HiOutlineEyeOff, HiOutlineEye} from "react-icons/hi";
 
-const InputField = ({ title = "", placeholder = "Shop Example", value, setValue, style, isPassword, isNumber, readOnly }) => {
+export default function InputField({title = "", placeholder = "Shop Example", value, setValue, style, isPassword, isNumber, readOnly}) {
   const [isHidden, setHidden] = useState(true);
   return (
     <div className={`input-field-wrapper`} style={style}>
@@ -15,11 +15,9 @@ const InputField = ({ title = "", placeholder = "Shop Example", value, setValue,
           placeholder={placeholder}
           type={isNumber ? "number" : isPassword && isHidden ? "password" : "text"}
         />
-        {isPassword && isHidden && <HiOutlineEyeOff size={20} onClick={() => setHidden(false)} className={"cursor-pointer"} />}
-        {isPassword && !isHidden && <HiOutlineEye size={20} onClick={() => setHidden(true)} className={"cursor-pointer"} />}
+        {isPassword && isHidden && <HiOutlineEyeOff size={20} onClick={() => setHidden(false)} className={"cursor-pointer"}/>}
+        {isPassword && !isHidden && <HiOutlineEye size={20} onClick={() => setHidden(true)} className={"cursor-pointer"}/>}
       </div>
     </div>
   );
 };
-
-export default InputField;

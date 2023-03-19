@@ -3,8 +3,8 @@ import { useDispatch } from "react-redux";
 import { setDefault, setShops, updateShops } from "../../redux/app.slice";
 import { createWithPass, getShops, updateWithPass, updateWithPassShop } from "../../apis";
 
-import Button from "./button";
-import InputField from "./input-field";
+import Button from "./Button";
+import InputField from "./InputField";
 import Modal from "./modal";
 
 const WithInputPopup = ({ setIsOpen, shop, title, description, placeholder, minWidth, notify, defaultInput }) => {

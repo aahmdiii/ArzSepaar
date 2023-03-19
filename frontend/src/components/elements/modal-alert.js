@@ -2,7 +2,7 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.min.css";
 import CompletedImg from "../../media/png/check-mark.png";
 import InCompletedImg from "../../media/png/uncheck-mark.png";
-import Button from "./button";
+import Button from "./Button";
 import Modal from "./modal";
 
 const notify = (title = "New shop added", status = true) =>

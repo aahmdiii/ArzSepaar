@@ -1,16 +1,15 @@
 import React, { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { setDefault } from "../../redux/app.slice";
-import CheckCircle from "../../media/svg/circle-check-solid.svg";
-import Button from "./button";
-import ToggleSwitch from "./toggle-switch";
+import { setDefault } from "../../../../redux/app.slice";
+import CheckCircle from "../../../../media/svg/circle-check-solid.svg";
+import Button from "../../../../components/elements/Button";
+import ToggleSwitch from "../../../../components/elements/toggle-switch";
 import { ToastContainer } from "react-toastify";
-import NewShop from "./modal-newShop";
-import ChangePassword from "./modal-password";
+import NewShop from "../../../../components/elements/modal-newShop";
+import ChangePassword from "../../../../components/elements/modal-password";
 
-const AccountShop = ({ setSelectedTab }) => {
+export default function AccountShop() {
   const dispatch = useDispatch();
-
   const data = useSelector((state) => state.app.allShops);
   const [newShopModalIsOpen, setNewShopModalIsOpen] = useState(false);
   const [statusModalIsOpen, setStatusModalIsOpen] = useState(false);
@@ -73,5 +72,3 @@ const AccountShop = ({ setSelectedTab }) => {
     </div>
   );
 };
-
-export default AccountShop;

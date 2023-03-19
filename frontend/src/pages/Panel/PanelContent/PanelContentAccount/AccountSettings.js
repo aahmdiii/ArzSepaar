@@ -1,25 +1,23 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { ToastContainer, toast } from "react-toastify";
-import Button from "./button";
-import ContainerBox from "./container-box";
-import InputField from "./input-field";
-import Modal from "./modal";
+import Button from "../../../../components/elements/Button";
+import ContainerBox from "../../../../components/elements/container-box";
+import InputField from "../../../../components/elements/InputField";
+import Modal from "../../../../components/elements/modal";
 import { debounce } from "lodash";
-import { Redirect } from "react-router-dom";
-import Cookies from "js-cookie";
-import { generateToken, getProfile, updateWithPass } from "../../apis";
-import CompletedImg from "../../media/png/check-mark.png";
-import UnCompletedImg from "../../media/png/uncheck-mark.png";
-import AlertPopup from "./modal-alert";
+import { generateToken, getProfile, updateWithPass } from "../../../../apis";
+import CompletedImg from "../../../../media/png/check-mark.png";
+import UnCompletedImg from "../../../../media/png/uncheck-mark.png";
+import AlertPopup from "../../../../components/elements/modal-alert";
 
 const notify = (title = "New shop added", status = true) =>
   toast(title, {
     icon: <img src={status ? CompletedImg : UnCompletedImg} alt="checkMark" />,
   });
 
-var selected = {};
-var password = "";
-const AccountSettings = () => {
+let selected = {};
+let password = "";
+export default function AccountSettings() {
   const [isModalOpen, setModalOpen] = useState(false);
   const [locked, setLock] = useState(false);
   const [value, setValue] = useState("");
@@ -51,22 +49,6 @@ const AccountSettings = () => {
 
   const onEditHandler = () => {
     if (locked) return;
-    // const myCookie = Cookies.get("csrftoken");
-    // console.log("myCookie", myCookie);
-
-    // const csrf = document.cookie.slice(10);
-    // console.log("csrftoken", csrf);
-    // const c = document.cookie
-    //   .split("; ")
-    //   .filter((row) => row.startsWith("csrftoken="))
-    //   .map((c) => c.split("=")[1])[0];
-    // console.log("CC", c);
-    // const postRequestConf = {
-    //   withCredentials: true,
-    //   headers: {
-    //     "X-CSRFToken": csrf,
-    //   },
-    // };
 
     let t = { ...profile };
     if (value.length) t[selected.item1] = value;
@@ -89,15 +71,6 @@ const AccountSettings = () => {
       selected = "";
     });
   };
-
-  // const copyToClipboard = useMemo(
-  //   () =>
-  //     debounce((text) => {
-  //       navigator.clipboard.writeText(text);
-  //       notify("API Key copied to clipboard");
-  //     }, 5000),
-  //   []
-  // );
 
   const copyToClipboard = useCallback(
     debounce(
@@ -198,5 +171,3 @@ const AccountSettings = () => {
     </div>
   );
 };
-
-export default AccountSettings;

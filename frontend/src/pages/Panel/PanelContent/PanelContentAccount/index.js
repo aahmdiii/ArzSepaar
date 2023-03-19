@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { PROVIDER_ACCOUNTS_OPTIONS, PROVIDER_SETTINGS_OPTIONS } from "../../../configs/consts";
-import AccountSettings from "../../../components/elements/panel-content-account-settings";
-import AccountShop from "../../../components/elements/panel-content-account-shop";
-import PanelContentTableTab from "../../../components/elements/PanelContentTableTab";
+import { PROVIDER_ACCOUNTS_OPTIONS } from "../../../../configs/consts";
+import AccountSettings from "./AccountSettings";
+import AccountShop from "./AccountShop";
+import PanelContentTableTab from "../../../../components/elements/PanelContentTableTab";
 
 export default function PanelContentAccount() {
   const [type] = useState("Provider"); // devMode
@@ -16,7 +16,7 @@ export default function PanelContentAccount() {
       </div>
       <div className={"panel-content-table-body-wrapper"}>
         {selectedTab === "Account settings" && <AccountSettings />}
-        {selectedTab === "Shops" && <AccountShop setSelectedTab={setSelectedTab} />}
+        {selectedTab === "Shops" && <AccountShop />}
       </div>
     </div>
   );

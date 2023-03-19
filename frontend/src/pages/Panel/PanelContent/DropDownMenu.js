@@ -1,8 +1,7 @@
 import { useState, useEffect } from "react";
-import ArrowDown from "../../media/svg/Arrow-down.svg";
-import CheckMark from "../../media/svg/check-mark.svg";
+import ArrowDown from "../../../media/svg/Arrow-down.svg";
 
-const DropDownMenu = ({ itemsList, selectedItem, setSelectedItem }) => {
+export default function DropDownMenu({ itemsList, selectedItem, setSelectedItem }) {
   const [isOpen, setIsOpen] = useState(false);
 
   const dropdownOnClickHandler = (item) => {
@@ -24,14 +23,11 @@ const DropDownMenu = ({ itemsList, selectedItem, setSelectedItem }) => {
               key={item.id}
             >
               {item.value}
-              {item.value === selectedItem && <img src={require("../../media/svg/check-mark.svg").default} alt="check" width={17} height={17} />}
+              {item.value === selectedItem && <img src={require("../../../media/svg/check-mark.svg").default} alt="check" width={17} height={17} />}
             </div>
           );
         })}
-        {/* <div className="title-5 panel-content-dropdown-custom">Custom</div> */}
       </div>
     </div>
   );
 };
-
-export default DropDownMenu;

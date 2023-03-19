@@ -4,9 +4,9 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.min.css";
 import InCompletedImg from "../../media/png/uncheck-mark.png";
 import { getShops, generateInvoice, getCurrencies } from "../../apis";
-import Button from "../../components/elements/button";
+import Button from "../../components/elements/Button";
 import DropDownList from "../../components/elements/drop-down-list";
-import InputField from "../../components/elements/input-field";
+import InputField from "../../components/elements/InputField";
 
 export default function SelectShop() {
   const history = useNavigate();

@@ -7,8 +7,8 @@ import { createWithPass, getShops, updateWithPass, updateWithPassShop } from "..
 import CompletedImg from "../../media/png/check-mark.png";
 import InCompletedImg from "../../media/png/uncheck-mark.png";
 
-import Button from "./button";
-import InputField from "./input-field";
+import Button from "./Button";
+import InputField from "./InputField";
 import Modal from "./modal";
 
 const notify = (title = "", status = true) =>

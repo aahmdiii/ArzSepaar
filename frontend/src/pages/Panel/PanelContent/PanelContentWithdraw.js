@@ -2,9 +2,9 @@ import { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
 import { getCurrencies, withdrawals } from "../../../apis";
 import { ToastContainer, toast } from "react-toastify";
-import DropDownMenu from "../../../components/elements/drop-down-menu";
-import InputField from "../../../components/elements/input-field";
-import Button from "../../../components/elements/button";
+import DropDownMenu from "./DropDownMenu";
+import InputField from "../../../components/elements/InputField";
+import Button from "../../../components/elements/Button";
 import CompletedImg from "../../../media/png/check-mark.png";
 import InCompletedImg from "../../../media/png/uncheck-mark.png";
 

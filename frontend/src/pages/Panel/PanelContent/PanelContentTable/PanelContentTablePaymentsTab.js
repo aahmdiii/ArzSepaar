@@ -7,7 +7,7 @@ import PendingImg from "../../../../media/png/pending-mark.png";
 import ArrowRightOutline from "../../../../media/svg/arrow-circle-right-outline.svg";
 import {useEffect, useState} from "react";
 import {getCurrencies, getInvoices, getWithdrawals} from "../../../../apis";
-import DropDownMenu from "../../../../components/elements/drop-down-menu";
+import DropDownMenu from "../DropDownMenu";
 import {COIN_STATUS, PAYMENTS_STATUS_OPTIONS, TransactionTableHead} from "../../../../configs/consts";
 import MoreDotsSvg from "../../../../media/svg/more-dots-icon.svg";
 import Modal from "../../../../components/elements/modal";
