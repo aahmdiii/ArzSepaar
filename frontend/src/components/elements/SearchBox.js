@@ -1,7 +1,7 @@
 import React from "react";
 import MagnifierSVG from "../../media/svg/magnifier.svg";
 
-const SearchBox = ({ walletAddress, setWalletAddress, style }) => {
+export default function SearchBox({ walletAddress, setWalletAddress, style }) {
   return (
     <div style={{ alignItems: "center", display: "flex", minWidth: 100, ...style }}>
       <div className={"panel-content-table-filter-form-search-button"}>
@@ -19,5 +19,3 @@ const SearchBox = ({ walletAddress, setWalletAddress, style }) => {
     </div>
   );
 };
-
-export default SearchBox;

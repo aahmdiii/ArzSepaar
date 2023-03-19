@@ -1,7 +1,7 @@
 import React from "react";
-import MenuClose from "../../media/svg/close-menu.svg";
+import MenuClose from "../../../../../media/svg/close-menu.svg";
 
-const BottomSheetInvoices = ({ item, setItem, body }) => {
+export default function BottomSheetInvoices({ item, setItem }) {
   return (
     <div className="bottom-sheet-shadow" onClick={() => setItem()}>
       <div className="bottom-sheet-container">
@@ -43,5 +43,3 @@ const BottomSheetInvoices = ({ item, setItem, body }) => {
     </div>
   );
 };
-
-export default BottomSheetInvoices;

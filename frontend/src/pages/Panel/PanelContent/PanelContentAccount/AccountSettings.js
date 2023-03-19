@@ -3,7 +3,7 @@ import { ToastContainer, toast } from "react-toastify";
 import Button from "../../../../components/elements/Button";
 import ContainerBox from "../../../../components/elements/ContainerBox";
 import InputField from "../../../../components/elements/InputField";
-import Modal from "../../../../components/elements/modal";
+import Modal from "../../Modal";
 import { debounce } from "lodash";
 import { generateToken, getProfile, updateWithPass } from "../../../../apis";
 import CompletedImg from "../../../../media/png/check-mark.png";

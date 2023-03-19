@@ -1,21 +1,21 @@
-import SearchBox from "../../../../components/elements/search-box";
+import SearchBox from "../../../../../components/elements/SearchBox";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import CompletedImg from "../../../../media/png/check-mark.png";
-import CanceledImg from "../../../../media/png/uncheck-mark.png";
-import PendingImg from "../../../../media/png/pending-mark.png";
-import ArrowRightOutline from "../../../../media/svg/arrow-circle-right-outline.svg";
+import CompletedImg from "../../../../../media/png/check-mark.png";
+import CanceledImg from "../../../../../media/png/uncheck-mark.png";
+import PendingImg from "../../../../../media/png/pending-mark.png";
+import ArrowRightOutline from "../../../../../media/svg/arrow-circle-right-outline.svg";
 import {useEffect, useState} from "react";
-import {getCurrencies, getInvoices, getWithdrawals} from "../../../../apis";
-import DropDownMenu from "../DropDownMenu";
-import {COIN_STATUS, PAYMENTS_STATUS_OPTIONS, TransactionTableHead} from "../../../../configs/consts";
-import MoreDotsSvg from "../../../../media/svg/more-dots-icon.svg";
-import Modal from "../../../../components/elements/modal";
-import Table from "../../../../components/elements/table-row";
+import {getCurrencies, getInvoices, getWithdrawals} from "../../../../../apis";
+import DropDownMenu from "../../DropDownMenu";
+import {COIN_STATUS, PAYMENTS_STATUS_OPTIONS, TransactionTableHead} from "../../../../../configs/consts";
+import MoreDotsSvg from "../../../../../media/svg/more-dots-icon.svg";
+import Modal from "../../../Modal";
+import Table from "./Table";
 import {useSelector} from "react-redux";
-import ExportFile from "../../../../components/elements/export-file";
-import TransactionInfo from "../../../../components/elements/transaction-info";
-import BottomSheetInvoices from "../../../../components/elements/bottom-sheet";
+import ExportFile from "./ExportFile";
+import TransactionInfo from "./TransactionInfo";
+import BottomSheetInvoices from "./BottomSheetInvoices";
 
 const perPage = 7;
 const tableHead = [
@@ -193,7 +193,7 @@ export default function PanelContentTablePaymentsTab({setPages, page, setPage, t
                 withPortal
                 customInput={
                   <img
-                    src={require("../../../../media/svg/calendar.svg").default}
+                    src={require("../../../../../media/svg/calendar.svg").default}
                     alt={"calendar"}
                     width={20}
                     height={20}
@@ -241,7 +241,7 @@ export default function PanelContentTablePaymentsTab({setPages, page, setPage, t
                     selectsRange
                     withPortal
                     customInput={
-                      <img src={require("../../../../media/svg/calendar.svg").default} alt={"calendar"} width={20} height={20} style={{marginLeft: 20}}/>
+                      <img src={require("../../../../../media/svg/calendar.svg").default} alt={"calendar"} width={20} height={20} style={{marginLeft: 20}}/>
                     }
                   />
                 </div>

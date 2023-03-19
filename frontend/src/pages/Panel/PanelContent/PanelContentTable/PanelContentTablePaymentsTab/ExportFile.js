@@ -1,10 +1,9 @@
-import { useState } from "react";
 import jsPDF from "jspdf";
 import "jspdf-autotable";
 import * as XLSX from "xlsx";
-import { getInvoices } from "../../apis";
+import { getInvoices } from "../../../../../apis";
 
-const ExportFile = ({ shop, openExport }) => {
+export default function ExportFile({ shop, openExport }) {
   const openInNewTab = (url) => {
     openExport(false);
     window.open(url, "_self");
@@ -76,19 +75,19 @@ const ExportFile = ({ shop, openExport }) => {
   return (
     <div className="container">
       <div className="export-items">
-        <img src={require("../../media/svg/download.svg").default} width={17} height={19} alt={""} />
+        <img src={require("../../../../../media/svg/download.svg").default} width={17} height={19} alt={""} />
         <div className="export-item font-14-m" onClick={() => openInNewTab(document.location.origin + "/self/invoices/export/")}>
           Export (CSV)
         </div>
       </div>
       <div className="export-items">
-        <img src={require("../../media/svg/download.svg").default} width={17} height={19} alt={""} />
+        <img src={require("../../../../../media/svg/download.svg").default} width={17} height={19} alt={""} />
         <div className="export-item font-14-m" onClick={exportXlsx}>
           Export (XLSX)
         </div>
       </div>
       <div className="export-items">
-        <img src={require("../../media/svg/download.svg").default} width={17} height={19} alt={""} />
+        <img src={require("../../../../../media/svg/download.svg").default} width={17} height={19} alt={""} />
         <div className="export-item font-14-m" onClick={exportPDF}>
           Export (PDF)
         </div>
@@ -96,4 +95,3 @@ const ExportFile = ({ shop, openExport }) => {
     </div>
   );
 };
-export default ExportFile;

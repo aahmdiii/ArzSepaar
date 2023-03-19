@@ -5,7 +5,7 @@ import { createWithPass, getShops, updateWithPass, updateWithPassShop } from "..
 
 import Button from "./Button";
 import InputField from "./InputField";
-import Modal from "./modal";
+import Modal from "../../pages/Panel/Modal";
 
 const WithInputPopup = ({ setIsOpen, shop, title, description, placeholder, minWidth, notify, defaultInput }) => {
   const dispatch = useDispatch();

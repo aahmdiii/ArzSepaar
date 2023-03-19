@@ -3,7 +3,7 @@ import {PngImags} from "../../helpers/images";
 import {useSelector, useDispatch} from "react-redux";
 import {setDefault} from "../../redux/app.slice";
 import Button from "../../components/elements/Button";
-import Modal from "../../components/elements/modal";
+import Modal from "./Modal";
 import SelectField from "../../components/elements/select-field";
 import NewShop from "../../components/elements/modal-newShop";
 

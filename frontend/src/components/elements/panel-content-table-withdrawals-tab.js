@@ -1,4 +1,4 @@
-import SearchBox from "./search-box";
+import SearchBox from "./SearchBox";
 
 const tableHead = [
   { item: "id" },

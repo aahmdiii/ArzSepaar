@@ -1,4 +1,4 @@
-import { Capitalize } from "../../helpers/funcs";
+import { Capitalize } from "../../../../../helpers/funcs";
 
 const transactionDetails = [
   { id: 0, title: "Order id", value: "id" },
@@ -15,19 +15,17 @@ const transactionDetails = [
   { id: 11, title: "Created at", value: "created_at" },
   { id: 12, title: "Updated at", value: "modified_at" },
   { id: 13, title: "Payin address", value: "payment_address" },
-  // { id: 14, title: "Payout address", value: "" },
   { id: 15, title: "Payin hash", value: "deposit_hash" },
   // { id: 16, title: "Payout hash", value: "" },
   { id: 17, title: "Fixed rate", value: "payment_fixed_rate" },
   { id: 18, title: "Fee paid by user", value: "payment_fee_paid_by_user" },
 ];
-const TransactionInfo = ({ invoices }) => {
+export default function TransactionInfo({ invoices }) {
   return (
     <div className="transaction-info-container">
       <div className="title-style-1" style={{ marginBottom: 20 }}>
         Payment {invoices["reference"]}
       </div>
-      {/* <div className="title-style-3">List of addresses for this transaction</div> */}
       <table>
         {transactionDetails.map((item) => (
           <tr className="items">
@@ -60,4 +58,3 @@ const TransactionInfo = ({ invoices }) => {
     </div>
   );
 };
-export default TransactionInfo;

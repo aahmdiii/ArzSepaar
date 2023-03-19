@@ -9,7 +9,7 @@ import InCompletedImg from "../../media/png/uncheck-mark.png";
 
 import Button from "./Button";
 import InputField from "./InputField";
-import Modal from "./modal";
+import Modal from "../../pages/Panel/Modal";
 
 const notify = (title = "New shop added", status = true) =>
   toast(title, {

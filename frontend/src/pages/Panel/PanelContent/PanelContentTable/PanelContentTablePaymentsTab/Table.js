@@ -10,7 +10,7 @@ const items = [
   { id: 7, title: "Actions", value: "", extraValue: "" },
 ];
 
-const Table = ({ invoices, showDetails }) => {
+export default function Table({ invoices, showDetails }) {
   return (
     <div className="table-row-container">
       <table>
@@ -42,7 +42,7 @@ const Table = ({ invoices, showDetails }) => {
                     )
                   ) : (
                     <div className="details" onClick={() => showDetails(invoice)}>
-                      <img src={require("../../media/svg/eye.svg").default} width={25} height={20} alt={"details"} />
+                      <img src={require("../../../../../media/svg/eye.svg").default} width={25} height={20} alt={"details"} />
                     </div>
                   )}
                 </td>
@@ -54,4 +54,3 @@ const Table = ({ invoices, showDetails }) => {
     </div>
   );
 };
-export default Table;
