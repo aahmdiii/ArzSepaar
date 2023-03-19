@@ -1,6 +1,6 @@
 import React, {useState} from "react";
 import ContainerBox from "../../../../components/elements/ContainerBox";
-import DropDownList from "../../../../components/elements/drop-down-list";
+import DropDownList from "../../../../components/elements/DropDownList";
 import Table from "../../../../components/elements/table-container";
 
 const tableHead = [
