@@ -1,7 +1,7 @@
-import {CoinColors} from "../../../../configs/consts";
-import {IMG} from "../../../../helpers/images";
-import useWindowDimensions from "../../../../helpers/windowDimensions";
-import BoxPercentage from "../../../../components/elements/box-percentage";
+import {CoinColors} from "../../../../../configs/consts";
+import {IMG} from "../../../../../helpers/images";
+import useWindowDimensions from "../../../../../helpers/windowDimensions";
+import BoxPercentage from "./BoxPercentage";
 
 const tableHead = [
   {title: "Currency", flex: 1.15},

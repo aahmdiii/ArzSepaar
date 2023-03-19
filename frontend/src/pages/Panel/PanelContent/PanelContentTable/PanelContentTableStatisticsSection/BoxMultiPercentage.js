@@ -1,10 +1,9 @@
 import React from "react";
 import ReactTooltip from "react-tooltip";
-import { CoinColors } from "../../configs/consts";
-import { IMG } from "../../helpers/images";
-import TooltipNetwork from "./tooltip-network";
+import { CoinColors } from "../../../../../configs/consts";
+import TooltipNetwork from "../../../../../components/elements/tooltip-network";
 
-const BoxMultiPercentage = ({ data }) => {
+export default function BoxMultiPercentage({ data }) {
   return (
     <div className="panel-content-table-statistics-box">
       {data?.map((item, index) => {
@@ -21,12 +20,6 @@ const BoxMultiPercentage = ({ data }) => {
           </>
         );
       })}
-
-      {/* <ReactTooltip place="top" effect="solid">
-        <p style={{ backgroundColor: "red" }}>{"1"}</p>
-      </ReactTooltip> */}
     </div>
   );
 };
-
-export default BoxMultiPercentage;

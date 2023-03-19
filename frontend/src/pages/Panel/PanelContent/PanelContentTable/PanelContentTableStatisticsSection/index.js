@@ -1,5 +1,5 @@
-import BoxMultiPercentage from "../../../../components/elements/box-multi-percentage";
-import CurrencyFormatter from "../../../../helpers/currency-formatter";
+import BoxMultiPercentage from "./BoxMultiPercentage";
+import CurrencyFormatter from "../../../../../helpers/currency-formatter";
 
 const tableHead = [{ item: "Currency" }, { item: "Percent" }, { item: "Sum" }];
 const Counter = { item: 1 };
