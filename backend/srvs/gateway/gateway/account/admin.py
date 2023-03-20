@@ -5,15 +5,10 @@ from .models import User
 
 
 class UserAdmin(BaseUserAdmin):
-    fieldsets = (
-        *BaseUserAdmin.fieldsets,  # original form fieldsets, expanded
-        (  # new fieldset added on to the bottom
-            "User fields",
-            {
-                "fields": ("phone",),
-            },
-        ),
-    )
+    _fieldsets = BaseUserAdmin.fieldsets
+    _fieldsets[1][1]['fields'] += ('phone',)
+
+    fieldsets = _fieldsets
 
 
 admin.site.register(User, UserAdmin)
