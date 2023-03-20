@@ -91,7 +91,7 @@ urlpatterns = [
     path("_api/", include(_api_router.urls)),
     path("api/", include(api_router.urls)),
     path("self/", include(self_router.urls)),
-    path("liveness", liveness),
+    path("liveness/", liveness),
 ]
 
 if settings.DEBUG:
