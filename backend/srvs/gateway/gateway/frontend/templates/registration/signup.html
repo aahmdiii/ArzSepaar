@@ -22,6 +22,9 @@
                         style="border: 2px solid lightcoral"
                         {% else %}
                         style="border: none"
+                        {% if form.first_name.value %}
+                        value="{{ form.first_name.value }}"
+                        {% endif %}
                         {% endif %}
                 >
 
@@ -35,6 +38,9 @@
                         style="border: 2px solid lightcoral"
                         {% else %}
                         style="border: none"
+                        {% if form.last_name.value %}
+                        value="{{ form.last_name.value }}"
+                        {% endif %}
                         {% endif %}
                 />
 
@@ -48,6 +54,9 @@
                         style="border: 2px solid lightcoral"
                         {% else %}
                         style="border: none"
+                        {% if form.email.value %}
+                        value="{{ form.email.value }}"
+                        {% endif %}
                         {% endif %}
                 />
 
@@ -61,6 +70,9 @@
                         style="border: 2px solid lightcoral"
                         {% else %}
                         style="border: none"
+                        {% if form.phone.value %}
+                        value="{{ form.phone.value }}"
+                        {% endif %}
                         {% endif %}
                 />
 
@@ -70,10 +82,13 @@
                         class="arrival"
                         type="text"
                         placeholder="Shop Name"
-                        {% if form.errors.email %}
+                        {% if form.errors.shop %}
                         style="border: 2px solid lightcoral"
                         {% else %}
                         style="border: none"
+                        {% if form.shop.value %}
+                        value="{{ form.shop.value }}"
+                        {% endif %}
                         {% endif %}
                 />
 

@@ -16,7 +16,6 @@ from django.db.models import (
     Model,
     SmallIntegerField,
     TextField,
-    UniqueConstraint,
     UUIDField,
     ManyToManyField,
     BooleanField,
@@ -27,7 +26,6 @@ from django.db.models import (
     Count,
     Manager,
 )
-from django.db.models.functions import Lower
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 
@@ -132,11 +130,6 @@ class Shop(BaseAbstractModel):
     fee_paid_by_user: BooleanField = BooleanField(default=True)
 
     objects = ShopManager()
-
-    class Meta:
-        constraints = [
-            UniqueConstraint(Lower("name"), name="unique_lower_name"),  # type: ignore  # noqa
-        ]
 
     def __str__(self) -> str:
         return self.name

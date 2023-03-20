@@ -9,7 +9,7 @@ from django.db.models import (
     RESTRICT,
     DateTimeField,
     ForeignKey,
-    IntegerField,
+    BigIntegerField,
 )
 
 
@@ -20,7 +20,7 @@ class User(AbstractUser):
         editable=False,
         db_index=True,
     )
-    phone: IntegerField = IntegerField(
+    phone: BigIntegerField = BigIntegerField(
         null=True,
         validators=[
             MaxValueValidator(1e16),
