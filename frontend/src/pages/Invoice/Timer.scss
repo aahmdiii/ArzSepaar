@@ -1,0 +1,18 @@
+
+.Timer {
+  display: flex;
+  flex-direction: row;
+  margin-top: 10px;
+  align-items: center;
+  background-color: var(--panel-sidebar-background-color);
+  width: fit-content;
+  font-size: 24px;
+  font-weight: 700;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+
+  .Icon {
+    margin-right: 12px;
+  }
+}
