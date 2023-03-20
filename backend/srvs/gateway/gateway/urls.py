@@ -43,6 +43,7 @@ from backend.srvs.gateway.gateway.crypto.views import (
     SelfExchangeViewSet,
     ExchangeViewSet,
 )
+from backend.srvs.gateway.gateway.health.views import liveness
 
 _api_router: BaseRouter
 api_router: BaseRouter
@@ -90,6 +91,7 @@ urlpatterns = [
     path("_api/", include(_api_router.urls)),
     path("api/", include(api_router.urls)),
     path("self/", include(self_router.urls)),
+    path("liveness", liveness),
 ]
 
 if settings.DEBUG:
