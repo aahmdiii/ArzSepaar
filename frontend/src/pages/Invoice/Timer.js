@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import styles from './Timer.scss';
 import { HiOutlineClock } from "react-icons/hi";
 import moment from "moment";
 
@@ -30,8 +29,8 @@ export default function Timer ({ timer, setExp }) {
   }, []);
 
   return (
-    <div className={styles.Timer}>
-      <HiOutlineClock className={styles.Icon} />
+    <div className="timer">
+      <HiOutlineClock className="icon" />
       {!expired && (
         <>
           <div>{hr ?? "00"}</div>

@@ -1,7 +1,7 @@
-@import "../../styles/variables/media";
-@import "../../styles/variables/mixins";
+@import "../variables/media.scss";
+@import "../variables/media.scss";
 
-.InvoiceContainer {
+.invoice-container {
     width: 70%;
     margin: 30px auto;
     @include hideScrollbar;
@@ -10,13 +10,13 @@
         width: 95%;
     }
 
-    .InvoiceWrapper {
+    .invoice-wrapper {
         background: #FFF;
         border: 1px solid #E7E5E4;
         border-radius: 8px;
         padding: 20px;
 
-        .InnerWrapper {
+        .inner-wrapper {
             display: flex;
             flex-direction: row;
             flex-wrap: wrap;
@@ -27,26 +27,35 @@
             padding: 10px;
         }
 
-        .FlexRow {
-            display:flex;
-            flex-direction:row;
-        }
-
-        .FlexWrap {
-            flex-wrap:wrap;
-        }
-
-        .QRCode {
+        .qr-code {
             margin: 0 10px 10px 0;
         }
 
-        .QRCodeP {
+        .qr-code-p {
             display: flex;
             flex-direction: column;
             flex-wrap: wrap;
         }
 
-        .Button {
+        .timer {
+            display: flex;
+            flex-direction: row;
+            margin-top: 10px;
+            align-items: center;
+            background-color: var(--panel-sidebar-background-color);
+            width: fit-content;
+            font-size: 24px;
+            font-weight: 700;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+
+            .icon {
+                margin-right: 12px;
+            }
+        }
+
+        .button {
             background: var(--accent-color);
             color: var(--widgets-background-color);
             height: fit-content;
@@ -55,7 +64,7 @@
             padding: 12px;
             margin-top: 22px;
 
-            .ButtonTitle {
+            .button-title {
                 font-weight: 500;
                 font-size: 14px;
                 white-space: nowrap;
@@ -64,7 +73,7 @@
         }
 
 
-        .SubTitle1 {
+        .sub-title-1 {
             font-size: 17px;
             font-weight: 500;
             color: var(--text-color);
@@ -75,7 +84,7 @@
             }
         }
 
-        .SubTitleInner {
+        .sub-title-inner {
             font-size: 17px;
             font-weight: 700;
             color: var(--text-color);
@@ -92,7 +101,7 @@
             }
         }
 
-        .SubTitle2 {
+        .sub-title-2 {
             font-size: 14px;
             font-weight: 500;
             color: var(--panel-sidebar-header-color);
@@ -104,30 +113,16 @@
             }
         }
 
-        .Divider {
-            background-color:var(--border);
-            height:1.8px;
-            margin-left:-20px;
-            opacity:.5;
-            width:calc(100% + 40px);
-        }
-
-        .Address {
+        .address {
             font-size: 16px;
             font-weight: 600;
             color: var(--panel-sidebar-header-color);
             margin-top: 20px;
         }
-
-        .TitleStyle1{
-            font-size:24px;
-            margin-bottom:10px;
-            text-align:left;
-        }
     }
 }
 
-.PaymentHeader {
+.payment-header {
     background-color: var(--panel-sidebar-background-color);
     border: 1px solid #E5E7EB;
     height: 60px;
