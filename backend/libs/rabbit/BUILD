@@ -1,5 +1,5 @@
 python_sources(
     dependencies=[
-        "3rdparty:reqs#pika",
+        "//:poetry#pika",
     ],
 )

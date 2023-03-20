@@ -1,8 +1,8 @@
 python_sources(
     name="lib",
     dependencies=[
-        "3rdparty:reqs#environs",
-        "3rdparty:reqs#uvicorn",
+        "//:poetry#environs",
+        "//:poetry#uvicorn",
         "backend/libs/blockchains/zcash",
         "backend/libs/rest",
     ],

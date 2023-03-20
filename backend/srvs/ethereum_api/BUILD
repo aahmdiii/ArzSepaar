@@ -1,9 +1,9 @@
 python_sources(
     name="lib",
     dependencies=[
-        "3rdparty:reqs#environs",
-        "3rdparty:reqs#setuptools",
-        "3rdparty:reqs#uvicorn",
+        "//:poetry#environs",
+        "//:poetry#setuptools",
+        "//:poetry#uvicorn",
         "backend/libs/rest",
         "backend/libs/blockchains/ethereum",
         "backend/types",

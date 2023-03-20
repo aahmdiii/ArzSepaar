@@ -1,7 +1,7 @@
 python_sources(
     name="lib",
     dependencies=[
-        "3rdparty:reqs#environs",
+        "//:poetry#environs",
         "backend/adapters/gateway",
         "backend/libs/log",
     ],

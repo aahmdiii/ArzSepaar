@@ -1,9 +1,9 @@
 python_sources(
     name="lib",
     dependencies=[
-        "3rdparty:reqs#environs",
-        "3rdparty:reqs#uvicorn",
-        "3rdparty:reqs#binance-connector",
+        "//:poetry#environs",
+        "//:poetry#uvicorn",
+        "//:poetry#binance-connector",
         "backend/libs/rest",
     ],
 )

@@ -1,6 +1,6 @@
 python_sources(
     dependencies=[
-        "3rdparty:reqs#pydantic",
-        "3rdparty:reqs#starlette",
+        "//:poetry#pydantic",
+        "//:poetry#starlette",
     ],
 )
