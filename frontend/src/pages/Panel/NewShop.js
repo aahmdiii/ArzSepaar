@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import { useDispatch } from "react-redux";
 import { setShops } from "../../redux/app.slice";
@@ -6,7 +6,7 @@ import "react-toastify/dist/ReactToastify.min.css";
 import { createWithPass, getShops } from "../../apis";
 import CompletedImg from "../../media/png/check-mark.png";
 import InCompletedImg from "../../media/png/uncheck-mark.png";
-
+import styles from "./NewShop.module.scss";
 import Button from "../../components/elements/Button";
 import InputField from "../../components/elements/InputField";
 import Modal from "./Modal";
@@ -61,8 +61,8 @@ export default function NewShop({ setIsOpen }) {
     <div>
       <Modal setIsOpen={setIsOpen}>
         <div>
-          <div className="title-style-1">Add new shop</div>
-          <div className="title-style-3">New shop will be added to your account</div>
+          <div className={styles.title}>Add new shop</div>
+          <div className={styles.newShop}>New shop will be added to your account</div>
           <InputField value={shopNameValue} setValue={setShopNameValue} placeholder="Shop name" style={{ marginBottom: 10 }} />
           <InputField value={shopPassword} setValue={setShopPassword} placeholder="Your current password" isPassword />
           <Button fill title={"Create shop"} style={{ marginTop: 20 }} onClick={AddShopHandler} />

@@ -1,0 +1,73 @@
+@import "../../styles/variables/media";
+@import "../../styles/variables/variables";
+
+.darkBG {
+  @include small-up {
+    background-color: var(--panel-sidebar-header-color);
+    opacity: 40%;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    position: absolute;
+    z-index: 999;
+  }
+
+  @include small-down {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(30, 41, 59, 0.4);
+    z-index: 999
+  }
+}
+
+.centered {
+  @include small-up {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    justify-content: center;
+    z-index: 1000;
+  }
+
+  @include small-down {
+    right: 0px;
+    left: 0;
+    position: fixed;
+    bottom: 0px;
+    border-radius: 8px;
+    animation-duration: 300ms;
+    animation-name: slide-up;
+    z-index: 1000;
+  }
+}
+
+.modal {
+  @include small-down {
+    min-width: unset;
+    max-width: unset;
+  }
+
+  min-width: 320px;
+  max-width: 270px;
+  background-color: var(--widgets-background-color);
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.closeBtn {
+  cursor: pointer;
+  color: #2c3e50;
+  position: absolute;
+  right: 0;
+  top: 15px;
+  margin-right: 20px;
+}

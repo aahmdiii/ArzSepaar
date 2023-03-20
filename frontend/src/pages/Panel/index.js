@@ -1,5 +1,6 @@
 import { useState } from "react";
 import ".././../styles/app.scss";
+import styles from "./index.module.scss"
 import PanelContent from "./PanelContent";
 import PanelContainer from "./PanelContainer";
 import PanelTopMenu from "./PanelTopMenu";
@@ -18,10 +19,10 @@ export default function Panel() {
   return (
     <StoreProvider store={store}>
       <PersistGate loading={null} persistor={persistor}>
-        <PanelContainer className="panel-container">
-          <div className="panel-wrapper">
+        <PanelContainer className={styles.panelContainer}>
+          <div className={styles.panelWrapper}>
             <PanelTopMenu selectedItem={selectedItem} setSelectedItem={setSelectedItem} menuStatus={menuIsOpen} openMenu={openMenu} />
-            <div className="custom-div">
+            <div className={styles.customDiv}>
               <PanelSidebar selectedItem={selectedItem} setSelectedItem={setSelectedItem} />
               <PanelContent selectedItem={selectedItem} setSelectedItem={setSelectedItem} />
             </div>
