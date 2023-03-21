@@ -3,6 +3,7 @@ import PropTypes from "prop-types";
 import SvgGetter from "../../helpers/svg-getter";
 import UserSidebarWidget from "./UserSidebarWidget";
 import { PROVIDER_PANEL_OPTIONS, PROVIDER_PANEL_SUB_OPTIONS } from "../../configs/consts";
+import styles from "./PanelSidebar.module.scss";
 
 export default function PanelSidebar({ selectedItem, setSelectedItem }) {
   const [type] = useState("Provider"); // devMode
@@ -13,35 +14,35 @@ export default function PanelSidebar({ selectedItem, setSelectedItem }) {
   };
 
   return (
-    <div className="panel-sidebar-wrapper">
-      <section className="panel-sidebar-section">
+    <div className={styles.panelSidebarWrapper}>
+      <section className={styles.panelSidebarSection}>
         <h2>
           <span>DB Zion</span>
         </h2>
-        <div className="panel-items-wrapper">
+        <div className={styles.panelItemsWrapper}>
           {items.map(
             (itemText) =>
               itemText !== "Dashboard" && (
-                <div className={`panel-item ${selectedItem === itemText ? "selected" : ""}`} key={itemText} onClick={() => selectHandler(itemText)}>
-                  <SvgGetter name={itemText} className="panel-item-svg" />
-                  <p className="panel-item-text">{itemText}</p>
+                <div className={`${styles.panelItem} ${selectedItem === itemText ? styles.selected : ""}`} key={itemText} onClick={() => selectHandler(itemText)}>
+                  <SvgGetter name={itemText} className={styles.panelItemSvg} />
+                  <p className={styles.panelItemText}>{itemText}</p>
                 </div>
               )
           )}
         </div>
       </section>
-      <section className="panel-sidebar-section">
+      <section className={styles.panelSidebarSection}>
         <UserSidebarWidget />
         {subItems.map(
           (itemText) =>
             itemText !== "Referral Program" && (
               <div
-                className={`panel-item ${selectedItem === itemText ? "selected" : ""}`}
+                className={`${styles.panelItem} ${selectedItem === itemText ? styles.selected : ""}`}
                 key={itemText}
                 onClick={() => (itemText === "Logout" ? (window.location.href = document.location.origin + "/logout/") : setSelectedItem(itemText))}
               >
-                <SvgGetter name={itemText} className="panel-item-svg" />
-                <p className="panel-item-text">{itemText}</p>
+                <SvgGetter name={itemText} className={styles.panelItemSvg} />
+                <p className={styles.panelItemText}>{itemText}</p>
               </div>
             )
         )}
@@ -54,3 +55,4 @@ PanelSidebar.propTypes = {
   selectedItem: PropTypes.string,
   setSelectedItem: PropTypes.func.isRequired,
 };
+
