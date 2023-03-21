@@ -1,0 +1,80 @@
+@import "../../styles/variables/media";
+@import "../../styles/variables/variables";
+@import "../../styles/variables/mixins";
+
+.menuMobileContainer {
+  @include medium-up {
+    display: none;
+  }
+
+  position: absolute;
+  top: 61px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  right:0;
+  left:0;
+  padding: 20px;
+  background-color: var(--panel-sidebar-background-color);
+  animation-duration: 100ms;
+  animation-name: slidein;
+}
+
+.closed {
+  display: none;
+}
+
+.menuMobileSection {
+  @include flex-start-base;
+  flex-direction: column;
+  align-items: stretch;
+  flex-grow: 1;
+  overflow: hidden;
+
+  h2 {
+    @include flex-space-between;
+    font-weight: 900;
+    color: var(--panel-sidebar-header-color);
+    margin: 1.5rem 2rem 1.5rem 0;
+  }
+}
+
+.menuMobile {
+  @include flex-start-base;
+  color: var(--panel-sidebar-color);
+  position: relative;
+  font-size: 16px;
+  font-weight: 500;
+  height: 60px;
+  cursor: pointer;
+
+  &.selected {
+    font-weight: 600;
+    color: var(--accent-color);
+
+    &:after {
+      content: "";
+      position: absolute;
+      background-color: var(--accent-color);
+      right: 0;
+      top: 10px;
+      bottom: 10px;
+      width: 8px;
+      border-radius: 8px 0 0 8px;
+    }
+  }
+
+  .menuMobileItemSvg {
+    width: 23px;
+    height: 23px;
+    //fill: var(--panel-sidebar-color);
+  }
+
+  .menuMobileText {
+    @include none-selectable-text;
+    letter-spacing: 0;
+    margin-left: 1rem;
+    font-size: 16px;
+  }
+}
