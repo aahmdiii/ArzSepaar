@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import ArrowDown from "../../../media/svg/Arrow-down.svg";
+import styles from "./DropDownMenu.module.scss";
 
 export default function DropDownMenu({ itemsList, selectedItem, setSelectedItem }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -9,16 +10,16 @@ export default function DropDownMenu({ itemsList, selectedItem, setSelectedItem 
     setIsOpen(!isOpen);
   };
   return (
-    <div className={"dropdown-menu-wrapper"} style={{ width: "100%" }}>
-      <div className="dropdown-menu-head" onClick={() => setIsOpen(!isOpen)}>
-        <div className={"dropdown-menu-title"}>{selectedItem || itemsList?.at(0).value}</div>
-        <ArrowDown className="icon-dropdown" />
+    <div className={styles.dropdownMenuWrapper}>
+      <div className={styles.dropdownMenuHead} onClick={() => setIsOpen(!isOpen)}>
+        <div className={styles.dropdownMenuTitle}>{selectedItem || itemsList?.at(0).value}</div>
+        <ArrowDown className={styles.iconDropdown} />
       </div>
-      <div className={`dropdown-options ${isOpen ? "show-dd" : ""}`}>
+      <div className={`${styles.dropdownOptions} ${isOpen ? styles.showDd : ""}`}>
         {itemsList?.map((item) => {
           return (
             <div
-              className={`dropdown--option dropdown-menu-item ${item.value === selectedItem && "dropdown-menu-item-selected"}`}
+              className={`${styles.dropdownOption} ${styles.dropdownMenuItem} ${item.value === selectedItem && styles.dropdownMenuItemSelected}`}
               onClick={() => dropdownOnClickHandler(item)}
               key={item.id}
             >
