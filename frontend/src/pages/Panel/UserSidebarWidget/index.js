@@ -6,6 +6,7 @@ import Button from "../../../components/elements/Button";
 import Modal from "../Modal";
 import SelectField from "./SelectField";
 import NewShop from "../NewShop";
+import styles from "./index.module.scss";
 
 export default function UserSidebarWidget({mobile}) {
   const dispatch = useDispatch();
@@ -25,18 +26,18 @@ export default function UserSidebarWidget({mobile}) {
 
   return (
     <div>
-      <div className={`${mobile ? "user-sidebar-widget-container-mobile" : "user-sidebar-widget-container"}`} onClick={() => setModalVis(true)}>
-        <img className="user-widget-image" alt="profile" src={PngImags.shop}/>
-        <div className="user-widget-text">
+      <div className={`${mobile ? styles.userSidebarWidgetContainerMobile : styles.userSidebarWidgetContainer}`} onClick={() => setModalVis(true)}>
+        <img className={styles.userWidgetImage} alt="profile" src={PngImags.shop}/>
+        <div className={styles.userWidgetText}>
           <p>{defaultShop?.name}</p>
-          <p className="user-widget-text-blue">Switch account</p>
+          <p className={styles.userWidgetTextBlue}>Switch account</p>
         </div>
       </div>
       {modalVis && (
         <Modal setIsOpen={setModalVis}>
           <div>
-            <div className="title-style-1">Switch account</div>
-            <div className="title-6" style={{marginLeft: 0}}>
+            <div>Switch account</div>
+            <div className={styles.text} style={{marginLeft: 0}}>
               Here you can switch between your shops or add a new one. You can see and edit your shops any time from Account settings in the menu
               section.
             </div>
