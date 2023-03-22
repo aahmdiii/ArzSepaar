@@ -396,6 +396,10 @@ class Invoice(BaseAbstractModel):
         if self.deposited_at:
             deposited_at = str(self.deposited_at)
 
+        payment_rate = None
+        if self.payment_rate:
+            payment_rate = float(self.payment_rate)
+
         hook = {
             "url": self.shop.webhook_url,
             "invoice": {
@@ -413,7 +417,7 @@ class Invoice(BaseAbstractModel):
                 "payment_amount": self.payment_standard_amount,
                 "payment_received_amount": self.payment_standard_received_amount,
                 "payment_outcome_amount": self.payment_standard_outcome_amount,
-                "payment_rate": float(self.payment_rate),
+                "payment_rate": payment_rate,
                 "created_at": str(self.created_at),
                 "modified_at": str(self.modified_at),
                 "deposited_at": deposited_at,
