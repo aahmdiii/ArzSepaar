@@ -399,6 +399,7 @@ class Invoice(BaseAbstractModel):
                 "shop_name": self.shop.name,
                 "order_id": "",
                 "order_description": self.description,
+                "order_token": "",
                 "invoice_id": str(self.id),
                 "invoice_currency": self.currency.name,
                 "invoice_amount": self.standard_amount,
