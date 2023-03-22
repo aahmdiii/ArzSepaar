@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import List, TypedDict, Literal
 
 from backend.types import Wallet, TimedTransaction
@@ -61,7 +61,7 @@ class GatewayAdapter:
         *,
         network: str,
     ) -> List[Wallet] | None:
-        now = str(datetime.utcnow())
+        now = str(datetime.utcnow() - timedelta(minutes=15))
 
         payments = self.get_payments(
             filter_={
