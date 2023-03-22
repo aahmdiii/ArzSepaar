@@ -5,13 +5,26 @@ from backend.srvs.gateway.gateway.crypto.models import (
     Network,
     Invoice,
     Shop,
-    Deposit, Currency, Transfer, Loan, Repay, Payment,
+    Deposit,
+    Currency,
+    Transfer,
+    Loan,
+    Repay,
+    Payment,
 )
 
 
 @admin.register(Shop)
 class ShopAdmin(admin.ModelAdmin):
-    list_display = ("name", "owner", "active", "default", "webhook_url", "commission", "created_at")
+    list_display = (
+        "name",
+        "owner",
+        "active",
+        "default",
+        "webhook_url",
+        "commission",
+        "created_at",
+    )
     list_filter = ("active",)
     search_fields = ("name",)
     ordering = ("name",)
@@ -19,7 +32,14 @@ class ShopAdmin(admin.ModelAdmin):
 
 @admin.register(Coin)
 class CoinAdmin(admin.ModelAdmin):
-    list_display = ("name", "code", "price", "decimals", "fluctuate", "disable")
+    list_display = (
+        "name",
+        "code",
+        "price",
+        "decimals",
+        "fluctuate",
+        "disable",
+    )
     list_filter = ("disable", "networks")
     search_fields = ("name", "code")
     ordering = ("name",)
@@ -63,7 +83,13 @@ class PaymentAdmin(admin.ModelAdmin):
 
 @admin.register(Network)
 class NetworkAdmin(admin.ModelAdmin):
-    list_display = ("name", "native_coin", "disable", "loan_amount", "token_standard")
+    list_display = (
+        "name",
+        "native_coin",
+        "disable",
+        "loan_amount",
+        "token_standard",
+    )
     list_filter = ("name", "disable")
     search_fields = ("name",)
     ordering = ("name",)
