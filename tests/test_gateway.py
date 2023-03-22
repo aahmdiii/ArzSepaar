@@ -96,11 +96,16 @@ def login(driver):
     submit_login_button.click()
 
     sleep(SLEEP_DURATION)
+    sleep(SLEEP_DURATION)
+
+    driver.refresh()
+
+    sleep(SLEEP_DURATION)
 
 
 def get_api_key(driver):
     driver.get(f"{GATEWAY_URL}/panel/")
-    elem = find_element_by_text(driver, "div.panel-item", "Account")
+    elem = driver.find_element(by=By.XPATH,value='//p[normalize-space()="Account"]')
     elem.click()
 
     sleep(SLEEP_DURATION)
@@ -125,7 +130,7 @@ def get_api_key(driver):
 
 def get_shop_id(driver):
     driver.get(f"{GATEWAY_URL}/panel/")
-    elem = find_element_by_text(driver, "div.panel-item", "Settings")
+    elem = driver.find_element(by=By.XPATH,value='//p[normalize-space()="Settings"]')
     while True:
         try:
             elem.click()
@@ -167,7 +172,7 @@ def get_webhook_sent_request(request_catcher_driver):
 
 def set_hooker_url(driver, url):
     driver.get(f"{GATEWAY_URL}/panel/")
-    elem = find_element_by_text(driver, "div.panel-item", "Settings")
+    elem = driver.find_element(by=By.XPATH,value='//p[normalize-space()="Settings"]')
     elem.click()
 
     elem = find_element_by_text(driver, "div.panel-content-table-tab", "Shop settings")
@@ -207,7 +212,7 @@ def create_order(shop_id, api_key):
 def get_order_status(driver, reference):
     driver.get(f"{GATEWAY_URL}/panel/")
     driver.refresh()
-    elem = find_element_by_text(driver, "div.panel-item", "Wallet")
+    elem = driver.find_element(by=By.XPATH, value='//p[normalize-space()="Wallet"]')
     elem.click()
 
     try_count = 10
@@ -293,7 +298,7 @@ def pay_order(address, value):
     payload = {
         "sender": ADDRESS,
         "receiver": address,
-        "coin": COIN.upper(),
+        "currency": COIN.upper(),
         "amount": int((float(value) + float(value) * 0.2) * 10 ** decimals),
         # "amount": value,
     }
