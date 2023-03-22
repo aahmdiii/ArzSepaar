@@ -14,6 +14,7 @@ import PanelContentSettings from "./PanelContentSettings";
 import PanelContentAccount from "./PanelContentAccount";
 import {useSelector} from "react-redux";
 import PanelContentWithdraw from "./PanelContentWithdraw";
+import styles from "./index.module.scss";
 
 export default function PanelContent({selectedItem}) {
   const [monthly, setMonthly] = useState(0);
@@ -32,11 +33,11 @@ export default function PanelContent({selectedItem}) {
   const [selectedTab, setSelectedTab] = useState(PROVIDER_TRANSACTION_OPTIONS[0].value);
   const [withdrawTab, setWithdrawTab] = useState(false);
   return (
-    <div className="panel-content-wrapper">
+    <div className={styles.panelContentWrapper}>
       {selectedItem === PROVIDER_PANEL_OPTIONS[0].value && <div></div>}
       {selectedItem === PROVIDER_PANEL_OPTIONS[1].value && (
-        <div className="w-100">
-          <div className={"panel-content-widget-wrapper-single w-100 overflow-hidden"}>
+        <div className={styles.size}>
+          <div className={`${styles.panelContentWidgetWrapperSingle} ${styles.size}`}>
             <PanelContentWidget
               title={"Available Balance"}
               value={total}
@@ -63,12 +64,12 @@ export default function PanelContent({selectedItem}) {
         </div>
       )}
       {selectedItem === PROVIDER_PANEL_OPTIONS[2].value && (
-        <div className="w-100">
-          <div className="wrapper-custom">
-            <div className={"panel-content-widget-wrapper"}>
+        <div className={styles.size}>
+          <div className={styles.wrapperCustom}>
+            <div className={styles.panelContentWidgetWrapper}>
               <PanelContentWidget title={"Total amount received"} value={total} currencyLocale={"en-US"} secValue={-1}
                                   withMargin/>
-              <div className="panel-content-widget-divider display-small-up"/>
+              <div className={`${styles.panelContentWidgetDivider} display-small-up`}/>
               <PanelContentWidget title={"Average per month"} value={monthly} currencyLocale={"en-US"} secValue={-1}/>
             </div>
           </div>
@@ -77,12 +78,12 @@ export default function PanelContent({selectedItem}) {
         </div>
       )}
       {selectedItem === PROVIDER_PANEL_OPTIONS[3].value && (
-        <div className="w-100">
+        <div className={styles.size}>
           <PanelContentSettings/>
         </div>
       )}
       {selectedItem === PROVIDER_PANEL_SUB_OPTIONS[0].value && (
-        <div className="w-100">
+        <div className={styles.size}>
           <PanelContentAccount/>
         </div>
       )}
