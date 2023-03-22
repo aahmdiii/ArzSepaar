@@ -34,9 +34,9 @@ export default function PaymentDetails() {
 
   const filterBySearch = (event) => {
     const query = event.target.value;
-    var updatedList = [...dataOrigin];
+    let updatedList = [...dataOrigin];
     updatedList = updatedList?.filter((item) => {
-      return item.code.toLowerCase().indexOf(query.toLowerCase()) !== -1;
+      return item.name.toLowerCase().indexOf(query.toLowerCase()) !== -1;
     });
     setData(updatedList);
   };
