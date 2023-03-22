@@ -382,13 +382,16 @@ class Invoice(BaseAbstractModel):
 
         self.publish()
 
-    def publish(self):
+    @property
+    def standard_status(self) -> float:
         status = None
         for choice in self.Status.choices:
             value, name = choice
             if value == self.status:
                 status = name.upper()
+        return status
 
+    def publish(self):
         deposited_at = None
         if self.deposited_at:
             deposited_at = str(self.deposited_at)
@@ -404,7 +407,7 @@ class Invoice(BaseAbstractModel):
                 "invoice_currency": self.currency.name,
                 "invoice_amount": self.standard_amount,
                 "invoice_reference": self.reference,
-                "invoice_status": status,
+                "invoice_status": self.standard_status,
                 "payment_address": self.payment_address,
                 "payment_currency": self.payment_currency_name,
                 "payment_amount": self.payment_standard_amount,

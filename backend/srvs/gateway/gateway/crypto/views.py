@@ -100,7 +100,7 @@ from backend.srvs.gateway.gateway.crypto.serializers import (
     LoanSerializer,
     RepaySerializer,
     ExchangeSerializer,
-    SelfExchangeSerializer,
+    SelfExchangeSerializer, SelfTempInvoiceSerializer,
 )
 from backend.srvs.gateway.gateway.crypto.settings import (
     PRICE_DECIMALS,
@@ -688,6 +688,20 @@ class SelfInvoiceViewSet(ReadOnlyModelViewSet):
         writer.writerows(data)
 
         return response
+
+    @action(
+        methods=["get"],
+        detail=False,
+        url_path="temp"
+    )
+    def temp(self, request: Request) -> Response:
+        _ = request
+        del request
+        invoices = self.filter_queryset(self.queryset)
+
+        serializer = SelfTempInvoiceSerializer(invoices, many=True)
+
+        return Response(serializer.data)
 
 
 class SelfExchangeViewSet(ReadOnlyModelViewSet):

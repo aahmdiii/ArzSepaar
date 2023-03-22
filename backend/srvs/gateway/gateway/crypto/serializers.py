@@ -487,6 +487,46 @@ class SelfInvoiceSerializer(BaseInvoiceSerializer):
     deposited_at: DateTimeField = DateTimeField(read_only=True)
 
 
+class SelfTempInvoiceSerializer(Serializer):
+    shop_name: CharField = CharField(source="shop.name")
+    order_id: CharField = CharField(default="")
+    order_token: CharField = CharField(default="")
+    order_description: CharField = CharField(source="description")
+    invoice_id: UUIDField = UUIDField(source="id")
+    invoice_currency: CharField = CharField(source="currency.name")
+    invoice_amount: DecimalField = DecimalField(
+        source="standard_amount",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
+    invoice_reference: CharField = CharField(source="reference")
+    invoice_status: CharField = CharField(source="standard_status")
+    payment_address: CharField = CharField()
+    payment_currency: CharField = CharField(source="payment_currency_name")
+    payment_amount: DecimalField = DecimalField(
+        source="payment_standard_amount",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
+    payment_received_amount: DecimalField = DecimalField(
+        source="payment_standard_received_amount",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
+    payment_outcome_amount: DecimalField = DecimalField(
+        source="payment_standard_outcome_amount",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
+    payment_rate: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
+    created_at: DateTimeField = DateTimeField()
+    modified_at: DateTimeField = DateTimeField()
+    deposited_at: DateTimeField = DateTimeField()
+
+
 class SelfExchangeSerializer(ModelSerializer):
     network_name: CharField = CharField(source="currency.network.name", read_only=True)
     currency_name: CharField = CharField(source="currency.name", read_only=True)
