@@ -689,19 +689,15 @@ class SelfInvoiceViewSet(ReadOnlyModelViewSet):
 
         return response
 
-    @action(
-        methods=["get"],
-        detail=False,
-        url_path="temp"
-    )
-    def temp(self, request: Request) -> Response:
-        _ = request
-        del request
-        invoices = self.filter_queryset(self.queryset)
 
-        serializer = SelfTempInvoiceSerializer(invoices, many=True)
+class SelfTempInvoiceViewSet(ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated]
+    throttle_scope = 'self'
+    queryset = Invoice.objects.all()
+    serializer_class = SelfTempInvoiceSerializer
 
-        return Response(serializer.data)
+    def get_queryset(self) -> QuerySet:
+        return self.queryset.filter(shop__owner=self.request.user.pk)
 
 
 class SelfExchangeViewSet(ReadOnlyModelViewSet):

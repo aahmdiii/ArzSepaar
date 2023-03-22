@@ -36,6 +36,7 @@ from backend.srvs.gateway.gateway.crypto.views import (
     SelfDepositViewSet,
     PublicCurrencyViewSet,
     SelfInvoiceViewSet,
+    SelfTempInvoiceViewSet,
     TransferViewSet,
     CurrencyViewSet,
     LoanViewSet,
@@ -80,6 +81,7 @@ self_router.register(r"profile", SelfUserViewSet, basename="self_profile")
 self_router.register(r"sessions", SelfSessionViewSet, basename="self_sessions")
 self_router.register(r"shops", SelfShopViewSet, basename="self_shops")
 self_router.register(r"invoices", SelfInvoiceViewSet, basename="self_invoices")
+self_router.register(r"temp_invoices", SelfTempInvoiceViewSet, basename="self_temp_invoices")
 self_router.register(r"deposits", SelfDepositViewSet, basename="self_deposits")
 self_router.register(r"withdrawals", SelfWithdrawalViewSet, basename="self_withdrawals")
 self_router.register(r"exchanges", SelfExchangeViewSet, basename="self_exchanges")
