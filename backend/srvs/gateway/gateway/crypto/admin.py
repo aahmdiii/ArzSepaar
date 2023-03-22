@@ -46,7 +46,7 @@ class PaymentAdmin(admin.ModelAdmin):
     list_display = (
         "standard_currency",
         "address",
-        "standard_rate",
+        "rate",
         "standard_amount",
         "standard_fee",
         "standard_received_amount",
