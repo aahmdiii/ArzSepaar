@@ -409,7 +409,7 @@ class Invoice(BaseAbstractModel):
                 "payment_amount": self.payment_standard_amount,
                 "payment_received_amount": self.payment_standard_received_amount,
                 "payment_outcome_amount": self.payment_standard_outcome_amount,
-                "payment_rate": self.payment_standard_rate,
+                "payment_rate": self.payment_rate,
                 "created_at": str(self.created_at),
                 "modified_at": str(self.modified_at),
                 "deposited_at": deposited_at,
@@ -514,9 +514,9 @@ class Invoice(BaseAbstractModel):
             return self.payment.fee_paid_by_user
 
     @property
-    def payment_standard_rate(self) -> float | None:
+    def payment_rate(self) -> float | None:
         if hasattr(self, 'payment'):
-            return self.payment.standard_rate
+            return self.payment.rate
 
     @property
     def deposit_hash(self) -> str | None:
@@ -630,10 +630,6 @@ class Payment(BaseAbstractModel):
         )
 
         return standard_outcome_amount
-
-    @property
-    def standard_rate(self) -> float:
-        return float(self.rate / (10 ** PRICE_DECIMALS))
 
     @property
     def deposit_hash(self) -> str | None:

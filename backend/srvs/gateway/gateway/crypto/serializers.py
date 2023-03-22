@@ -480,7 +480,6 @@ class SelfInvoiceSerializer(BaseInvoiceSerializer):
     payment_fee_paid_by_user: BooleanField = BooleanField(read_only=True)
     payment_rate: DecimalField = DecimalField(
         read_only=True,
-        source='payment_standard_rate',
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
     )
