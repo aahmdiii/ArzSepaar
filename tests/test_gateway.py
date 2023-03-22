@@ -1,5 +1,17 @@
 import os
 import sys
+from settings import (
+    PASSWORD,
+    GATEWAY_URL,
+    USER_NAME,
+    COIN,
+    ADDRESS,
+    BSC_URL,
+    BSC_DECIMALS,
+    TRX_DECIMALS,
+    TRX_URL,
+    PRIVATE_KEY
+)
 
 project_root = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 print(project_root)
@@ -22,14 +34,6 @@ from backend.adapters.blockchain import BlockchainAdapter
 env = Env()
 env.read_env()
 
-GATEWAY_URL = env.str("GATEWAY_URL", default="http://127.0.0.1:8000")
-PRIVATE_KEY = env.str("PRIVATE_KEY", None)
-ADDRESS = env.str("ADDRESS", None)
-COIN = env.str("COIN", "trx")
-TRX_URL = env.str("TRX_URL", None)
-TRX_DECIMALS = env.int("TRX_DECIMALS", None)
-BSC_URL = env.str("BSC_URL", None)
-BSC_DECIMALS = env.int("BSC_DECIMALS", None)
 WEBHOOK_URL = "https://www.putsreq.com/"
 coins = ["trx", "eth", "bnb", "xrp", "ltc", "usdc", "busd", "doge", "xmr", "dash", "zec"]
 SLEEP_DURATION = 5
@@ -72,11 +76,26 @@ def login(driver):
     login_button.click()
 
     username_input = driver.find_element(by=By.CSS_SELECTOR, value="#id_username")
-    username_input.send_keys("milad@zion.ae")
+    username_input.send_keys(USER_NAME)
+
     username_input = driver.find_element(by=By.CSS_SELECTOR, value="#id_password")
-    username_input.send_keys("milad")
+    username_input.send_keys(PASSWORD)
+
+    sleep(SLEEP_DURATION)
+
+    element = driver.find_elements(by=By.CSS_SELECTOR, value='iframe')[0]
+    driver.switch_to.frame(element)
+
+    driver.find_element(by=By.XPATH, value='//*[@id="recaptcha-anchor"]/div[1]').click()
+
+    sleep(SLEEP_DURATION)
+
+    driver.switch_to.default_content()
+
     submit_login_button = driver.find_element(by=By.CSS_SELECTOR, value=".login-button")
     submit_login_button.click()
+
+    sleep(SLEEP_DURATION)
 
 
 def get_api_key(driver):
@@ -128,7 +147,7 @@ def generate_request_catcher():
     driver = webdriver.Chrome()
     driver.maximize_window()
     driver.get(WEBHOOK_URL)
-    subdomain_btn = driver.find_element(by=By.CSS_SELECTOR, value=".btn.btn-primary.btn-large")
+    subdomain_btn = driver.find_element(by=By.XPATH,value='//button[normalize-space()="Create a PutsReq"]')
     subdomain_btn.click()
     url = driver.current_url
     print(url)
@@ -162,7 +181,7 @@ def set_hooker_url(driver, url):
     url_input.send_keys(Keys.BACKSPACE)
     url_input.send_keys(url)
     password_input = find_element_by_placeholder(driver, ".title-style-input", "Your current password")
-    password_input.send_keys("milad")
+    password_input.send_keys(PASSWORD)
 
     submit_button = driver.find_element(by=By.CSS_SELECTOR, value=".button.button-fill-blue")
     submit_button.click()
@@ -175,7 +194,7 @@ def create_order(shop_id, api_key):
     headers = {
         "Authorization": f"TOKEN {api_key}"
     }
-    response = requests.post(url=f"{GATEWAY_URL}/self/shops/{shop_id}/generate-order/", data=payload, headers=headers)
+    response = requests.post(url=f"{GATEWAY_URL}/self/shops/{shop_id}/generate-invoice/", data=payload, headers=headers)
 
     if not response.ok:
         print(response, response.text)
@@ -192,6 +211,7 @@ def get_order_status(driver, reference):
     elem.click()
 
     try_count = 10
+    order_text = ""
     while try_count > 0:
         try:
             sleep(SLEEP_DURATION)
@@ -205,9 +225,10 @@ def get_order_status(driver, reference):
 
             elems = find_elements_by_text_inclusion(driver, ".panel-content-table-payments-content-row", reference)
             order_row = elems[0]
-            text = order_row.text
+            order_text = order_row.text
             break
-        except:
+        except Exception as e:
+            print(e)
             try_count -= 1
             sleep(SLEEP_DURATION * 2)
             print("Problem with getting order status")
@@ -215,13 +236,13 @@ def get_order_status(driver, reference):
     if try_count == 0:
         raise Exception("Order is not added to payments list")
 
-    if "New" in text:
+    if "New" in order_text:
         return "New"
-    elif "Completed" in text:
+    elif "Completed" in order_text:
         return "Completed"
-    elif "Expired" in text:
+    elif "Expired" in order_text:
         return "Expired"
-    elif "Pending" in text:
+    elif "Pending" in order_text:
         return "Pending"
 
     raise Exception(f"Unknown status for order [{reference}]")
@@ -443,7 +464,8 @@ if __name__ == '__main__':
     print(f"API Key: {api_key}")
 
     # set request catcher url in profile
-    set_hooker_url(gateway_driver)
+    rq_driver, webhook_url = generate_request_catcher()
+    set_hooker_url(gateway_driver, webhook_url)
 
     # get shop id
     shop_id = get_shop_id(gateway_driver)
