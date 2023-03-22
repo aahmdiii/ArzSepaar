@@ -818,7 +818,7 @@ class Payment(BaseAbstractModel):
             denominator = 1
             if decimal_diff > 0:
                 denominator = 10 ** decimal_diff
-            total_amount = (total_amount / denominator) * denominator
+            total_amount = (total_amount // denominator) * denominator
 
             self.amount = total_amount
 
