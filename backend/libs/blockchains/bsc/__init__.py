@@ -116,7 +116,7 @@ class BSCAdapter(BlockchainAdapterInterface):
                 "value": amount,
                 "data": b"",
             }
-            gas = 21000
+            gas = Wei(21000)
             tx_dict["gas"] = gas
             tx_dict["value"] = amount - (gas * gas_price)
         else:
@@ -127,7 +127,7 @@ class BSCAdapter(BlockchainAdapterInterface):
                 value=amount,
                 contract_address=contract_addresses,
             )
-            gas: Wei = self.w3.eth.estimate_gas(tx_dict)
+            gas: Wei = Wei(self.w3.eth.estimate_gas(tx_dict))
             tx_dict["gas"] = gas
 
         tx_signed: SignedTransaction = self.w3.eth.account.sign_transaction(tx_dict, account.__bytes__())
@@ -188,7 +188,7 @@ class BSCAdapter(BlockchainAdapterInterface):
             value,
         )
 
-        return transfer_func.buildTransaction({
+        return transfer_func.build_transaction({
             "nonce": self.w3.eth.get_transaction_count(account.address),
             "gasPrice": self.w3.eth.gas_price,
             "from": account.address,
@@ -202,6 +202,7 @@ class BSCAdapter(BlockchainAdapterInterface):
         return 154000 * gas_price
 
     def get_balance(self, address: str) -> int:
+        address = Web3.to_checksum_address(address)
         balance = self.w3.eth.get_balance(address)
         return balance
 
