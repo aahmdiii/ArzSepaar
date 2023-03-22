@@ -383,7 +383,7 @@ class Invoice(BaseAbstractModel):
         self.publish()
 
     @property
-    def standard_status(self) -> float:
+    def standard_status(self) -> str:
         status = None
         for choice in self.Status.choices:
             value, name = choice
