@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { BsChevronRight } from "react-icons/bs";
 import { PngImags } from "../../../helpers/images";
+import styles from "./SelectField.module.scss";
 
 export default function SelectField(props) {
   return (
@@ -8,14 +9,14 @@ export default function SelectField(props) {
       {props.list.map((i) => (
         <div
           key={i.id}
-          className={props.default.id !== i.id ? "selector-container-selected" : "selector-container"}
+          className={`${props.default.id !== i.id ? styles.selectorContainerSelected : styles.selectorContainer}`}
           onClick={() => props.onSelect(i)}
         >
-          <div className="selector-wrapper">
-            <img className="selector-img " alt="profile" src={PngImags.shop} />
-            <div className="selector-text-wrapper">
-              <div className="title-text">{i.name}</div>
-              <div className={`title-sub-text${props.default.id !== i.id ? "-blue" : ""}`}>
+          <div className={styles.selectorWrapper}>
+            <img className={styles.selectorImg} alt="profile" src={PngImags.shop} />
+            <div className={styles.selectorTextWrapper}>
+              <div className={styles.titleText}>{i.name}</div>
+              <div className={`${styles.titleSubText} ${props.default.id !== i.id ? styles.titleSubTextBlue : ""}`}>
                 {props.default.id === i.id ? "Current shop" : "Choose"}
               </div>
             </div>
