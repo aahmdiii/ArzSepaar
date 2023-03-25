@@ -7,6 +7,7 @@ import ToggleSwitch from "../../ToggleSwitch";
 import { ToastContainer } from "react-toastify";
 import NewShop from "../../../NewShop";
 import ChangePassword from "./ChangePassword";
+import styles from "./index.module.scss";
 
 export default function AccountShop() {
   const dispatch = useDispatch();
@@ -36,30 +37,30 @@ export default function AccountShop() {
   }, [statusModalIsOpen]);
 
   return (
-    <div className="account-shop-container">
-      <div className="container-box" style={{ display: "flex", flexDirection: "column" }}>
-        <div className="title-style-3">
+    <div className={styles.accountShopContainer}>
+      <div className={`${styles.containerBox} ${styles.wrapper}`}>
+        <div className={styles.titleStyle3}>
           Here you can control your existing shops. Choose the one which gonna be opened by default when you login into your account, make them
           inactive if you're no more using some of your shops or create new ones.
         </div>
         <Button title={"Add new shop"} onClick={addNewShop} />
       </div>
       {data?.map((i) => (
-        <div key={i.id} className="container-box">
+        <div key={i.id} className={`${styles.containerBox} ${styles.box}`} >
           <div>
-            <div className={`title-style-blue-2  ${!i.active && `title-style-disable`}`}>{i.name}</div>
-            <div className="title-style-blue-3 cursor-pointer" onClick={() => changeStatus(i, true)}>
+            <div className={`${styles.titleStyleBlue2}  ${!i.active && styles.titleStyleDisable}`}>{i.name}</div>
+            <div className={styles.titleStyleBlue3} onClick={() => changeStatus(i, true)}>
               Edit
             </div>
           </div>
-          <div className="container-box-items">
-            <div className="container-box-item">
-              <div className="title-6-sb-4">Default</div>
-              {i?.id === defaultShop.id && <CheckCircle className={"check-circle-icon"} />}
-              {i?.id !== defaultShop.id && <div className={"check-circle-empty"} onClick={() => setDefaultShop(i)} />}
+          <div className={styles.containerBoxItems}>
+            <div className={styles.containerBoxItem}>
+              <div className={styles.title6Sb4}>Default</div>
+              {i?.id === defaultShop.id && <CheckCircle className={styles.checkCircleIcon} />}
+              {i?.id !== defaultShop.id && <div className={styles.checkCircleEmpty} onClick={() => setDefaultShop(i)} />}
             </div>
-            <div className="container-box-item">
-              <div className="title-6-sb-4">Active</div>
+            <div className={styles.containerBoxItem}>
+              <div className={styles.title6Sb4}>Active</div>
               <ToggleSwitch id={i.id} item={i} checked={i.active} onClick={() => changeStatus(i)} />
             </div>
           </div>

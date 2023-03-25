@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import Button from "../../../../../components/elements/Button";
 import ContainerBox from "../../../../../components/elements/ContainerBox";
@@ -9,6 +9,7 @@ import { generateToken, getProfile, updateWithPass } from "../../../../../apis";
 import CompletedImg from "../../../../../media/png/check-mark.png";
 import UnCompletedImg from "../../../../../media/png/uncheck-mark.png";
 import AlertPopup from "./AlertPopup";
+import styles from "./index.module.scss";
 
 const notify = (title = "New shop added", status = true) =>
   toast(title, {
@@ -94,10 +95,10 @@ export default function AccountSettings() {
     <div>
       <ContainerBox title={"Name"} subTitle={"This only visible for you"} id="name">
         <div style={{ flexWrap: "wrap", wordWrap: "break-word" }}>
-          <div className="title-style-blue-2">{profile?.first_name + " " + profile?.last_name}</div>
+          <div className={styles.titleStyleBlue2}>{profile?.first_name + " " + profile?.last_name}</div>
         </div>
         <div
-          className="title-style-blue-3 cursor-pointer"
+          className={styles.titleStyleBlue3}
           onClick={() => ModalOpenHandler({ name: "Name", item1: "first_name", item2: "last_name" })}
         >
           Edit
@@ -105,24 +106,24 @@ export default function AccountSettings() {
       </ContainerBox>
       <ContainerBox title={"Email"} subTitle={"This only visible for you"} id="email">
         <div style={{ flexWrap: "wrap", wordWrap: "break-word" }}>
-          <div className="title-style-blue-2">{profile?.email}</div>
+          <div className={styles.titleStyleBlue2}>{profile?.email}</div>
         </div>
-        <div className="title-style-blue-3 cursor-pointer" onClick={() => ModalOpenHandler({ name: "Email", item1: "email", item2: "" })}>
+        <div className={styles.titleStyleBlue3} onClick={() => ModalOpenHandler({ name: "Email", item1: "email", item2: "" })}>
           Edit
         </div>
       </ContainerBox>
       <ContainerBox title={"Phone number"} subTitle={"This only visible for you"} id="phone">
         <div style={{ flexWrap: "wrap", wordWrap: "break-word" }}>
-          <div className="title-style-blue-2">{profile?.phone}</div>
+          <div className={styles.titleStyleBlue2}>{profile?.phone}</div>
         </div>
-        <div className="title-style-blue-3 cursor-pointer" onClick={() => ModalOpenHandler({ name: "Phone Number", item1: "phone", item2: "" })}>
+        <div className={styles.titleStyleBlue3} onClick={() => ModalOpenHandler({ name: "Phone Number", item1: "phone", item2: "" })}>
           Edit
         </div>
       </ContainerBox>
 
       <ContainerBox title={"API Key"} subTitle={"Use this API key to connect your server to our services"} id="api">
         <div style={{ wordWrap: "break-word" }}>
-          <div className="title-style-blue-2" onClick={() => copyToClipboard(profile?.token)}>
+          <div className={styles.titleStyleBlue2} onClick={() => copyToClipboard(profile?.token)}>
             {profile?.token}
           </div>
         </div>
@@ -148,8 +149,8 @@ export default function AccountSettings() {
       {isModalOpen && (
         <Modal setIsOpen={setModalOpen}>
           <div>
-            <div className="title-style-1">{selected.name}</div>
-            <div className="title-style-3">
+            <div className={styles.titleStyle1}>{selected.name}</div>
+            <div className={styles.titleStyle3}>
               {selected.name === "Email" ? "You will have to verify your email again if you decide to change it" : ""}
             </div>
             <InputField

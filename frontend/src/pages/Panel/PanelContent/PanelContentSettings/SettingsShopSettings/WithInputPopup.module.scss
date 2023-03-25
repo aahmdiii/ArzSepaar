@@ -1,0 +1,19 @@
+@import "../../../../../styles/variables/variables";
+
+.titleStyle2 {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0px;
+  margin: 20px 0 10px 0;
+  color: var(--text-color);
+}
+
+.titleStyle3 {
+  text-align: left;
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0;
+  color: var(--panel-sidebar-header-color);
+  opacity: 0.68;
+  margin: 0 0 20px 0;
+}

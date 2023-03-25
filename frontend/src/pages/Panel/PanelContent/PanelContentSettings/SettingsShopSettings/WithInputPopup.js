@@ -2,10 +2,10 @@ import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { setDefault, setShops} from "../../../../../redux/app.slice";
 import { getShops, updateWithPassShop } from "../../../../../apis";
-
 import Button from "../../../../../components/elements/Button";
 import InputField from "../../../../../components/elements/InputField";
 import Modal from "../../../Modal";
+import styles from "./WithInputPopup.module.scss";
 
 export default function WithInputPopup({ setIsOpen, shop, title, description, placeholder, minWidth, notify, defaultInput }) {
   const dispatch = useDispatch();
@@ -52,8 +52,8 @@ export default function WithInputPopup({ setIsOpen, shop, title, description, pl
     <div>
       <Modal setIsOpen={setIsOpen} minWidth={minWidth}>
         <div>
-          <div className="title-style-1">{title}</div>
-          <div className="title-style-3">{description}</div>
+          <div className={styles.titleStyle1}>{title}</div>
+          <div className={styles.titleStyle3}>{description}</div>
           <InputField value={webhook} setValue={setWebhook} style={{ marginBottom: 7 }} placeholder={placeholder} />
           <InputField value={shopPassword} setValue={setShopPassword} placeholder="Your current password" isPassword />
           <Button fill title={"Submit"} style={{ marginTop: 20 }} onClick={onStatusChange} />

@@ -9,6 +9,7 @@ import InCompletedImg from "../../../../../media/png/uncheck-mark.png";
 import Button from "../../../../../components/elements/Button";
 import InputField from "../../../../../components/elements/InputField";
 import Modal from "../../../Modal";
+import styles from "./ChangePassword.module.scss";
 
 const notify = (title = "", status = true) =>
   toast(title, {
@@ -59,8 +60,8 @@ export default function ChangePassword({ setIsOpen, shop, changeName, defaultSho
     <div>
       <Modal setIsOpen={setIsOpen}>
         <div>
-          <div className="title-style-1">{changeName ? "Edit shop" : "Enter password"}</div>
-          <div className="title-style-3">New shop will be added to your account</div>
+          <div className={styles.titleStyle1}>{changeName ? "Edit shop" : "Enter password"}</div>
+          <div className={styles.titleStyle3}>New shop will be added to your account</div>
           {changeName && <InputField value={shopName} setValue={setShopName} style={{ marginBottom: 7 }} placeholder="Your shop name" />}
           <InputField value={shopPassword} setValue={setShopPassword} placeholder="Your current password" isPassword />
           <Button fill title={defaultShop ? "Submit" : "Create shop"} style={{ marginTop: 20 }} onClick={onStatusChange} />

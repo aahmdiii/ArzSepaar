@@ -4,6 +4,7 @@ import CompletedImg from "../../../../../media/png/check-mark.png";
 import InCompletedImg from "../../../../../media/png/uncheck-mark.png";
 import Button from "../../../../../components/elements/Button";
 import Modal from "../../../Modal";
+import styles from "./AlertPopup.module.scss";
 
 const notify = (title = "New shop added", status = true) =>
   toast(title, {
@@ -15,10 +16,10 @@ export default function AlertPopup({ setIsOpen, title, description, confirm, can
     <div>
       <Modal setIsOpen={setIsOpen}>
         <div>
-          <div className="title-style-1">{title}</div>
-          <div className="title-style-3">{description}</div>
+          <div className={styles.titleStyle1}>{title}</div>
+          <div className={styles.titleStyle3}>{description}</div>
 
-          <div style={{ display: "flex", flexDirection: "row", justifyContent: "space-around", alignItems: "center" }}>
+          <div className={styles.alertPopupWrapper} >
             {confirm && <Button fill title={"Yes"} style={{ marginTop: 20 }} onClick={confirm} />}
             {cancel && <Button fill title={"No"} style={{ marginTop: 20 }} onClick={() => setIsOpen(false)} />}
           </div>

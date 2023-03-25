@@ -1,12 +1,12 @@
 import React from "react";
+import styles from "./ContainerBox.module.scss";
 
 export default function ContainerBox (props) {
   return (
-    <div className="container-box" id={props.id || "noId"}>
-      <div className="title-style-1">{props.title}</div>
-      <div className="title-style-3">{props.subTitle}</div>
+    <div className={styles.containerBox} id={props.id || "noId"}>
+      <div className={styles.titleStyle1}>{props.title}</div>
+      <div className={styles.titleStyle3}>{props.subTitle}</div>
       {props.children}
     </div>
   );
 };
-

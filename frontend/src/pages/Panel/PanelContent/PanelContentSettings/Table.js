@@ -1,11 +1,12 @@
 import { get } from "lodash";
 import ToggleSwitch from "../ToggleSwitch";
+import styles from "./Table.module.scss";
 
 export default function Table({ tableHead, list, notification, onChange }) {
   if (notification)
     return (
-      <div className="table-container">
-        <div className={"table-header"}>
+      <div className={styles.tableContainer}>
+        <div className={styles.tableHeader}>
           {tableHead.map((item) => {
             return (
               <div style={{ display: "flex", flex: item.flex || 1 }} key={item.item}>
@@ -14,12 +15,12 @@ export default function Table({ tableHead, list, notification, onChange }) {
             );
           })}
         </div>
-        <div className={"table-content-container"}>
+        <div className={styles.tableContentContainer}>
           {list?.map((item, index) => {
             return (
-              <div className={"table-content-items"} key={index}>
+              <div className={styles.tableContentItems} key={index}>
                 {tableHead.map((i, idx) => (
-                  <div key={i.item} className={`table-content-item ${i.secondColor ? i.secondColor : ""}`} style={{ flex: i.flex || 1 }}>
+                  <div key={i.item} className={`${styles.tableContentItem} ${i.secondColor ? i.secondColor : ""}`} style={{ flex: i.flex || 1 }}>
                     {idx === 0 ? (
                       <div>{item.title}</div>
                     ) : (
@@ -35,8 +36,8 @@ export default function Table({ tableHead, list, notification, onChange }) {
     );
 
   return (
-    <div className="table-container">
-      <div className={"table-header"}>
+    <div className={styles.tableContainer}>
+      <div className={styles.tableHeader}>
         {tableHead.map((item) => {
           return (
             <div style={{ display: "flex", flex: item.flex || 1 }} key={item.item}>
@@ -45,12 +46,12 @@ export default function Table({ tableHead, list, notification, onChange }) {
           );
         })}
       </div>
-      <div className={"table-content-container"}>
+      <div className={styles.tableContentContainer}>
         {list?.map((item, index) => {
           return (
-            <div className={"table-content-items"} key={index}>
+            <div className={styles.tableContentItems} key={index}>
               {tableHead.map((i) => (
-                <div key={i.item} className={`table-content-item ${i.secondColor ? i.secondColor : ""}`} style={{ flex: i.flex || 1 }}>
+                <div key={i.item} className={`${styles.tableContentItem} ${i.secondColor ? i.secondColor : ""}`} style={{ flex: i.flex || 1 }}>
                   {get(item, i.item)}
                 </div>
               ))}

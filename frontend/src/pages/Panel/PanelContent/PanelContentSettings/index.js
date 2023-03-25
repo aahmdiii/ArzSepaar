@@ -4,17 +4,18 @@ import SettingsNotifications from "./SettingsNotifications";
 import SettingsSecurity from "./SettingsSecurity";
 import SettingsShopSettings from "./SettingsShopSettings";
 import PanelContentTableTab from "../../../../components/elements/PanelContentTableTab";
+import styles from "./index.module.scss";
 
 export default function PanelContentSettings() {
   const [type] = useState("Provider"); // devMode
   const [items] = useState(PROVIDER_SETTINGS_OPTIONS.filter((option) => option.type === type).map((option) => option.value));
   const [selectedTab, setSelectedTab] = useState(PROVIDER_SETTINGS_OPTIONS[0].value);
   return (
-    <div className={"panel-content-settings"}>
-      <div className={"panel-content-table-tab-container"}>
+    <div className={styles.panelContentSettings}>
+      <div className={styles.panelContentTableTabContainer}>
         <PanelContentTableTab items={items || []} selectedTab={selectedTab} setSelectedTab={setSelectedTab} />
       </div>
-      <div className={"panel-content-table-body-wrapper"}>
+      <div className={styles.panelContentTableBodyWrapper}>
         {selectedTab === "Security" && <SettingsSecurity />}
         {selectedTab === "Notifications" && <SettingsNotifications />}
         {selectedTab === "Shop settings" && <SettingsShopSettings />}

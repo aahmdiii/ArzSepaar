@@ -3,6 +3,7 @@ import {getSessions} from "../../../../apis";
 import ContainerBox from "../../../../components/elements/ContainerBox";
 import Table from "./Table";
 import useWindowDimensions from "../../../../helpers/windowDimensions";
+import styles from "./SettingsSecurity.module.scss";
 
 const tHead = [
   {item: "created_at", title: "Date"},
@@ -40,7 +41,7 @@ export default function SettingsSecurity() {
   return (
     <div>
       <ContainerBox title={"Latest sessions"} subTitle={"Here you can see all the latest logins into your account"}>
-        <div className="divider"/>
+        <div className={styles.divider}/>
         <Table tableHead={tableHead} list={data}/>
       </ContainerBox>
     </div>
