@@ -2,6 +2,7 @@ from typing import (
     List,
     Optional,
 )
+from backend.srvs.gateway.gateway.settings import GATEWAY_TYPE
 
 from django.conf import settings
 from django.contrib import admin
@@ -88,15 +89,19 @@ self_router.register(r"exchanges", SelfExchangeViewSet, basename="self_exchanges
 
 urlpatterns: List[URLPattern | URLResolver]
 urlpatterns = [
-    path("", include("backend.srvs.gateway.gateway.frontend.urls")),
-    path("", include("django.contrib.auth.urls")),
-    path("_api/", include(_api_router.urls)),
-    path("api/", include(api_router.urls)),
-    path("self/", include(self_router.urls)),
     path("liveness/", liveness),
 ]
 
-if settings.DEBUG:
+if GATEWAY_TYPE in ["PRIVATE", "ALL"]:
+    urlpatterns += [path("_api/", include(_api_router.urls))]
+if GATEWAY_TYPE in ["PUBLIC", "ALL"]:
+    urlpatterns += [
+        path("", include("backend.srvs.gateway.gateway.frontend.urls")),
+        path("", include("django.contrib.auth.urls")),
+        path("api/", include(api_router.urls)),
+        path("self/", include(self_router.urls)),
+    ]
+if GATEWAY_TYPE in ["ADMIN", "ALL"]:
     from drf_yasg import openapi
     from drf_yasg.generators import OpenAPISchemaGenerator
     from drf_yasg.openapi import Swagger

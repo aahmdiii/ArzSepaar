@@ -28,11 +28,11 @@ services:
       - '127.0.0.1:5432:5432'
     volumes:
       - /data/postgres:/var/lib/postgresql/data
-  gateway:
+  gateway-admin:
     image: ghcr.io/solarina/gateway
     restart: always
     ports:
-      - "127.0.0.1:8000:80"
+      - "127.0.0.1:8002:8080"
     environment:
       - DEBUG=${DEBUG:-false}
       - DISABLE_WITHDRAW=${DEBUG:-false}
@@ -55,6 +55,69 @@ services:
       - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
       - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
       - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
+      - GATEWAY_TYPE=ADMIN
+    depends_on:
+      - postgres
+      - rabbit
+  gateway-private:
+    image: ghcr.io/solarina/gateway
+    restart: always
+    ports:
+      - "127.0.0.1:8001:8080"
+    environment:
+      - DEBUG=${DEBUG:-false}
+      - DISABLE_WITHDRAW=${DEBUG:-false}
+      - DISABLE_CSRF=${DISABLE_CSRF:-false}
+      - SECRET_KEY=${SECRET_KEY?}
+      - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
+      - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
+      - DATABASES_NAME=gateway
+      - DATABASES_USER=${DATABASES_USER?}
+      - DATABASES_PASSWORD=${DATABASES_PASSWORD?}
+      - DATABASES_HOST=postgres
+      - DATABASES_BACKEND=postgres
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - WITHDRAW_RABBIT_QUEUE=withdrawals
+      - HOOKER_QUEUE=hooks
+      - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
+      - SELF_RATE_LIMIT=${SELF_RATE_LIMIT?}
+      - BINANCE_API_URL=http://binance-api/
+      - COIN_MARKET_CAP_API_URL=https://pro-api.coinmarketcap.com/
+      - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
+      - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
+      - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
+      - GATEWAY_TYPE=PRIVATE
+    depends_on:
+      - postgres
+      - rabbit
+  gateway-public:
+    image: ghcr.io/solarina/gateway
+    restart: always
+    ports:
+      - "127.0.0.1:8000:8080"
+    environment:
+      - DEBUG=${DEBUG:-false}
+      - DISABLE_WITHDRAW=${DEBUG:-false}
+      - DISABLE_CSRF=${DISABLE_CSRF:-false}
+      - SECRET_KEY=${SECRET_KEY?}
+      - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
+      - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
+      - DATABASES_NAME=gateway
+      - DATABASES_USER=${DATABASES_USER?}
+      - DATABASES_PASSWORD=${DATABASES_PASSWORD?}
+      - DATABASES_HOST=postgres
+      - DATABASES_BACKEND=postgres
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - WITHDRAW_RABBIT_QUEUE=withdrawals
+      - HOOKER_QUEUE=hooks
+      - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
+      - SELF_RATE_LIMIT=${SELF_RATE_LIMIT?}
+      - BINANCE_API_URL=http://binance-api/
+      - COIN_MARKET_CAP_API_URL=https://pro-api.coinmarketcap.com/
+      - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
+      - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
+      - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
+      - GATEWAY_TYPE=PUBLIC
     depends_on:
       - postgres
       - rabbit
@@ -161,7 +224,7 @@ services:
     restart: always
     environment:
       - BLOCKCHAIN_API_URL=http://btc-api
-      - GATEWAY_URL=http://gateway
+      - GATEWAY_URL=http://gateway-private:8080
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
       - QUEUE=gateway-requests
       - NETWORK=btc
@@ -169,13 +232,13 @@ services:
     depends_on:
       - rabbit
       - btc-api
-      - gateway
+      - gateway-private
   ltc-extractor:
     image: ghcr.io/solarina/extractor
     restart: always
     environment:
       - BLOCKCHAIN_API_URL=http://ltc-api
-      - GATEWAY_URL=http://gateway
+      - GATEWAY_URL=http://gateway-private:8080
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
       - QUEUE=gateway-requests
       - NETWORK=ltc
@@ -183,13 +246,13 @@ services:
     depends_on:
       - rabbit
       - ltc-api
-      - gateway
+      - gateway-private
   doge-extractor:
     image: ghcr.io/solarina/extractor
     restart: always
     environment:
       - BLOCKCHAIN_API_URL=http://doge-api
-      - GATEWAY_URL=http://gateway
+      - GATEWAY_URL=http://gateway-private:8080
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
       - QUEUE=gateway-requests
       - NETWORK=doge
@@ -197,13 +260,13 @@ services:
     depends_on:
       - rabbit
       - doge-api
-      - gateway
+      - gateway-private
   dash-extractor:
     image: ghcr.io/solarina/extractor
     restart: always
     environment:
       - BLOCKCHAIN_API_URL=http://dash-api
-      - GATEWAY_URL=http://gateway
+      - GATEWAY_URL=http://gateway-private:8080
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
       - QUEUE=gateway-requests
       - NETWORK=dash
@@ -211,13 +274,13 @@ services:
     depends_on:
       - rabbit
       - dash-api
-      - gateway
+      - gateway-private
   bch-extractor:
     image: ghcr.io/solarina/extractor
     restart: always
     environment:
       - BLOCKCHAIN_API_URL=http://bch-api
-      - GATEWAY_URL=http://gateway
+      - GATEWAY_URL=http://gateway-private:8080
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
       - QUEUE=gateway-requests
       - NETWORK=bch
@@ -225,13 +288,13 @@ services:
     depends_on:
       - rabbit
       - bch-api
-      - gateway
+      - gateway-private
   eth-extractor:
     image: ghcr.io/solarina/extractor
     restart: always
     environment:
       - BLOCKCHAIN_API_URL=http://eth-api
-      - GATEWAY_URL=http://gateway
+      - GATEWAY_URL=http://gateway-private:8080
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
       - QUEUE=gateway-requests
       - NETWORK=eth
@@ -239,13 +302,13 @@ services:
     depends_on:
       - rabbit
       - eth-api
-      - gateway
+      - gateway-private
   zec-extractor:
     image: ghcr.io/solarina/extractor
     restart: always
     environment:
       - BLOCKCHAIN_API_URL=http://zec-api
-      - GATEWAY_URL=http://gateway
+      - GATEWAY_URL=http://gateway-private:8080
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
       - QUEUE=gateway-requests
       - NETWORK=zec
@@ -253,13 +316,13 @@ services:
     depends_on:
       - rabbit
       - zec-api
-      - gateway
+      - gateway-private
   trx-extractor:
     image: ghcr.io/solarina/extractor
     restart: always
     environment:
       - BLOCKCHAIN_API_URL=http://trx-api
-      - GATEWAY_URL=http://gateway
+      - GATEWAY_URL=http://gateway-private:8080
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
       - QUEUE=gateway-requests
       - NETWORK=trx
@@ -267,13 +330,13 @@ services:
     depends_on:
       - rabbit
       - trx-api
-      - gateway
+      - gateway-private
   bnb-extractor:
     image: ghcr.io/solarina/extractor
     restart: always
     environment:
       - BLOCKCHAIN_API_URL=http://bnb-api
-      - GATEWAY_URL=http://gateway
+      - GATEWAY_URL=http://gateway-private:8080
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
       - QUEUE=gateway-requests
       - NETWORK=bnb
@@ -281,13 +344,13 @@ services:
     depends_on:
       - rabbit
       - bnb-api
-      - gateway
+      - gateway-private
   xrp-extractor:
     image: ghcr.io/solarina/extractor
     restart: always
     environment:
       - BLOCKCHAIN_API_URL=http://xrp-api
-      - GATEWAY_URL=http://gateway
+      - GATEWAY_URL=http://gateway-private:8080
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
       - QUEUE=gateway-requests
       - NETWORK=xrp
@@ -295,7 +358,7 @@ services:
     depends_on:
       - rabbit
       - xrp-api
-      - gateway
+      - gateway-private
   btc-requestor:
     image: ghcr.io/solarina/blockchain-requestor
     restart: always
@@ -416,11 +479,11 @@ services:
     image: ghcr.io/solarina/scheduler
     restart: always
     environment:
-      - GATEWAY_URL=http://gateway/
+      - GATEWAY_URL=http://gateway-private:8080/
       - BROKER_URL=redis://redis:6379/0
     depends_on:
       - redis
-      - gateway
+      - gateway-private
   binance-api:
     image: ghcr.io/solarina/binance-api
     restart: always
@@ -444,7 +507,7 @@ services:
     environment:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
       - QUEUE=gateway-requests
-      - GATEWAY_URL=http://gateway
+      - GATEWAY_URL=http://gateway-private:8080
     depends_on:
       - rabbit
-      - gateway
+      - gateway-private
