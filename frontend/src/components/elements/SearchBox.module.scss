@@ -1,4 +1,7 @@
-.panel-content-table-filter-form-search-button {
+@import "../../styles/variables/variables";
+@import "../../styles/variables/media";
+
+.panelContentTableFilterFormSearchButton {
   display: inline-flex;
   align-content: center;
   align-items: center;
@@ -12,17 +15,19 @@
   color: var(--disabled-header-color);
 }
 
-.panel-content-table-filter-form-search-button-icon {
+.panelContentTableFilterFormSearchButtonIcon {
   width: 20px;
   fill: var(--disabled-header-color);
 }
 
-.panel-content-table-filter-form-search-field {
+.panelContentTableFilterFormSearchField {
   @include small-down {
     width: 7.5rem;
   }
 
-  display: inline-flex;
+  display: flex;
+  flex: 1;
+  max-width: 250px;
   background-color: var(--Searchbox-background-color);
   align-content: center;
   align-items: center;

@@ -1,4 +1,7 @@
-.panel-content-footer-container {
+@import "../../../styles/variables/variables";
+@import "../../../styles/variables/media";
+
+.panelContentFooterContainer {
   @include small-down {
     display: none;
   }
@@ -11,29 +14,15 @@
   border-top: 1px solid var(--light-border-color);
 }
 
-.panel-content-footer-container-mobile {
-  @include small-up {
-    display: none;
-  }
-
-  display: flex;
-  position: static;
-  bottom: 0;
-  height: auto;
-  width: 100%;
-  border-top: 1px solid var(--light-border-color);
-}
-
-.panel-content-footer {
+.panelContentFooter {
   min-height: 69px;
   display: flex;
   width: 100%;
   flex-direction: row;
-  // justify-content: space-between;
   align-items: center;
   font-weight: 500;
 
-  &-mobile {
+  &Mobile {
     padding: 0 5px;
     display: flex;
     flex-direction: column;
@@ -46,7 +35,7 @@
   }
 }
 
-.zion-2022 {
+.zion2022 {
   @include small-up {
     width: 25%;
     text-align: center;
@@ -59,10 +48,9 @@
 
   height: 13px;
   font-size: 10px;
-
 }
 
-.words-in-footer-wrapper {
+.wordsInFooterWrapper {
   @include small-up {
     width: 70%;
   }
@@ -73,7 +61,7 @@
   flex-wrap: wrap;
 }
 
-.words-in-footer {
+.wordsInFooter {
   font-size: 10px;
   min-width: 50px;
   color: #94a3b8;
@@ -83,7 +71,7 @@
   cursor: pointer;
 }
 
-.icon-social-wrapper {
+.iconSocialWrapper {
   @include small-up {
     justify-content: center;
   }
@@ -91,27 +79,17 @@
   min-width: 25%;
   display: flex;
   overflow: hidden;
-
 }
 
-.footer-social-border {
-  width: 26px;
-  height: 26px;
-  margin: 5px;
-  background: #F8FAFC 0% 0% no-repeat padding-box;
-  border: 1px solid #E5E7EB;
-  border-radius: 8px;
-  display: flex;
-  justify-self: center;
-  align-items: center;
-
-  svg {
-    margin: auto;
+.panelContentFooterContainerMobile {
+  @include small-up {
+    display: none;
   }
-}
 
-.icon-social {
-  color: #2563eb;
-  margin: auto;
-  cursor: pointer;
+  display: flex;
+  position: static;
+  bottom: 0;
+  height: auto;
+  width: 100%;
+  border-top: 1px solid var(--light-border-color);
 }

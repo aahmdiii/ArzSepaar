@@ -16,6 +16,7 @@ import {useSelector} from "react-redux";
 import ExportFile from "./ExportFile";
 import TransactionInfo from "./TransactionInfo";
 import BottomSheetInvoices from "./BottomSheetInvoices";
+import styles from "./index.module.scss";
 
 const perPage = 7;
 const tableHead = [
@@ -38,7 +39,7 @@ const PanelContentTablePaymentsDetail = ({items}) => {
   };
 
   return (
-    <div className={"panel-content-table-payments-tab-table-wallet"}>
+    <div className={styles.panelContentTablePaymentsTabTableWallet}>
       <Table invoices={items} showDetails={showDetails}/>
       {isModal && (
         <Modal setIsOpen={setModal} minWidth={750}>
@@ -52,12 +53,12 @@ const PanelContentTablePaymentsDetail = ({items}) => {
 };
 const PanelContentTablePaymentsDetailMobile = ({setItem, items}) => {
   return (
-    <div className={"panel-content-table-payments-tab-table-mobile"}>
-      <div className={"panel-content-table-payments-tab-container"}>
+    <div className={styles.panelContentTablePaymentsTabTableMobile}>
+      <div className={styles.panelContentTablePaymentsTabContainer}>
         {tableHeadMobile.map((item) => {
           return (
             <div
-              className={`panel-content-table-payments-tab-table-head ${item.item === "Date" ? "wlp" : item.item === "Status" ? "wmp" : "wl"}`}
+              className={`${styles.panelContentTablePaymentsTabTableHead} ${item.item === "Date" ? styles.wlp : item.item === "Status" ? styles.wmp : styles.wl}`}
               style={{textAlign: item.item === "Status" ? "center" : "left"}}
               key={item.item}
             >
@@ -65,26 +66,26 @@ const PanelContentTablePaymentsDetailMobile = ({setItem, items}) => {
             </div>
           );
         })}
-        <div className="wm"/>
+        <div className={styles.wm}/>
       </div>
-      <div className={"panel-content-table-payments-content-container"}>
+      <div className={styles.panelContentTablePaymentsContentContainer}>
         {items?.map((i, index) => {
           Counter.item++;
           return (
-            <div className={`panel-content-table-payments-content-row ${Counter.item % 2 === 0 ? "dark-bg" : ""}`} key={index}>
-              <div className={`panel-content-table-payments-content wl`}> {Number(i.amount) + " $"}</div>
-              <div style={{padding: 0}} className={`panel-content-table-payments-content wmp ${i.status}`}>
+            <div className={`${styles.panelContentTablePaymentsContentRow} ${Counter.item % 2 === 0 ? styles.darkBg : ""}`} key={index}>
+              <div className={`${styles.panelContentTablePaymentsContent} ${styles.wl}`}> {Number(i.amount) + " $"}</div>
+              <div style={{padding: 0}} className={`${styles.panelContentTablePaymentsContent} ${styles.wmp} ${i.status}`}>
                 <img
                   src={i.status === "Completed" ? CompletedImg : i.status === "Expired" ? CanceledImg : PendingImg}
                   alt="horse"
-                  className="completed-img"
+                  className={styles.completedImg}
                   style={{margin: "auto"}}
                 />
               </div>
-              <div className={`panel-content-table-payments-content wlp`}>{i.created_at.substring(0, 10)}</div>
-              <div className={`panel-content-table-payments-content wm`} style={{justifyContent: "flex-end", padding: 0}}>
+              <div className={`${styles.panelContentTablePaymentsContent} ${styles.wlp}`}>{i.created_at.substring(0, 10)}</div>
+              <div className={`${styles.panelContentTablePaymentsContent} ${styles.wm} ${styles.section}`}>
                 <div onClick={() => setItem(i)}>
-                  <ArrowRightOutline className={"panel-mobile-arrow-right-outline"}/>
+                  <ArrowRightOutline className={styles.panelMobileArrowRightOutline}/>
                 </div>
               </div>
             </div>
@@ -178,11 +179,11 @@ export default function PanelContentTablePaymentsTab({setPages, page, setPage, t
   }, [defaultShop]);
   return (
     <>
-      <div className={"panel-content-table-filter"}>
-        <div className={"panel-content-table-filter-form"}>
-          <div style={{display: "inline-flex", alignItems: "center", marginTop: 12, justifyContent: "space-between"}}>
+      <div className={styles.panelContentTableFilter}>
+        <div className={styles.panelContentTableFilterForm}>
+          <div className={styles.searchBox} >
             <SearchBox setWalletAddress={setWalletAddress} walletAddress={walletAddress} style={{display: "flex", flex: 1, marginRight: 15}}/>
-            <div className="tablet-only" style={{marginRight: 10, display: "flex", alignItems: "center", justifyContent: "space-between"}}>
+            <div className={`${styles.tableOnly} ${styles.datePicker}`} >
               <DatePicker
                 selected={startDate}
                 onChange={setDate}
@@ -197,43 +198,26 @@ export default function PanelContentTablePaymentsTab({setPages, page, setPage, t
                     alt={"calendar"}
                     width={20}
                     height={20}
-                    // style={{ marginLeft: 20, marginRight: 20 }}
                   />
                 }
               />
-              <div style={{marginLeft: 20}} onClick={() => openExport((old) => !old)}>
-                <MoreDotsSvg className={"more-dot-icon"}/>
+              <div className={styles.moreDotsSvg} onClick={() => openExport((old) => !old)}>
+                <MoreDotsSvg className={styles.moreDotIcon}/>
               </div>
             </div>
           </div>
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "row",
-              alignItems: "center",
-              justifyContent: "space-between",
-              flexWrap: "wrap",
-              flex: 1,
-            }}
-          >
-            <div style={{display: "flex", marginTop: 10}}>
-              <div style={{width: 134, marginRight: 10}}>
+          <div className={styles.filter}>
+            <div className={styles.filterWrapper}>
+              <div className={styles.allStatus}>
                 <DropDownMenu itemsList={PAYMENTS_STATUS_OPTIONS} selectedItem={status} setSelectedItem={setStatus}/>
               </div>
-              <div style={{width: 134}}>
+              <div className={styles.allCurrencies}>
                 <DropDownMenu itemsList={currencies} selectedItem={currency} setSelectedItem={setCurrency}/>
               </div>
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "row",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                }}
-              >
-                <div style={{cursor: "pointer"}}>
+              <div className={styles.datePickerWrapper}>
+                <div>
                   <DatePicker
-                    className="desktop-only"
+                    className={styles.desktopOnly}
                     selected={startDate}
                     onChange={setDate}
                     startDate={startDate}
@@ -241,14 +225,14 @@ export default function PanelContentTablePaymentsTab({setPages, page, setPage, t
                     selectsRange
                     withPortal
                     customInput={
-                      <img src={require("../../../../../media/svg/calendar.svg").default} alt={"calendar"} width={20} height={20} style={{marginLeft: 20}}/>
+                      <img src={require("../../../../../media/svg/calendar.svg").default} alt={"calendar"} className={styles.calendar}/>
                     }
                   />
                 </div>
               </div>
             </div>
-            <div className="desktop-only" style={{marginTop: 10}} onClick={() => openExport((old) => !old)}>
-              <MoreDotsSvg className={"more-dot-icon"}/>
+            <div className={`${styles.desktopOnly} ${styles.more}`} onClick={() => openExport((old) => !old)}>
+              <MoreDotsSvg className={styles.moreDotIcon}/>
             </div>
           </div>
           {openedExport && <ExportFile shop={defaultShop} openExport={openExport}/>}

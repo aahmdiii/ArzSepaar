@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import ArrowDown from "../../media/svg/Arrow-down.svg";
 import { DropdownItems } from "../../configs/mockarrays";
+import styles from "./DropDownList.module.scss";
 
-const DropDownList = ({ title, list, setTitle }) => {
+export default function DropDownList({ title, list, setTitle }) {
   const [isOpen, setIsOpen] = useState(false);
   const [headerTitle, setHeaderTitle] = useState(title);
   const [itemsList] = useState(DropdownItems);
@@ -13,17 +14,17 @@ const DropDownList = ({ title, list, setTitle }) => {
     setIsOpen(!isOpen);
   };
   return (
-    <div className={"dropdown-wrapper"}>
-      <div className="dropdown-list-head" onClick={() => setIsOpen(!isOpen)}>
+    <div className={styles.dropdownWrapper}>
+      <div className={styles.dropdownListHead} onClick={() => setIsOpen(!isOpen)}>
         <div>
-          <div className={"header-title"}>{headerTitle}</div>
+          <div className={styles.headerTitle}>{headerTitle}</div>
         </div>
-        <ArrowDown className="icon-dropdown" />
+        <ArrowDown className={styles.iconDropdown} />
       </div>
-      <div className={`dropdown-options-wrapper ${isOpen ? "show-dd" : ""}`}>
+      <div className={`${styles.dropdownOptionsWrapper} ${isOpen ? styles.showDd : ""}`}>
         {list?.map((item) => {
           return (
-            <div className={"dropdown-option header-title"} onClick={() => (item.id === 5 ? null : dropdownOnClickHandler(item))} key={item.id}>
+            <div className={`${styles.dropdownOption} ${styles.headerTitle}`} onClick={() => (item.id === 5 ? null : dropdownOnClickHandler(item))} key={item.id}>
               {item.title || item.name}
             </div>
           );
@@ -32,5 +33,3 @@ const DropDownList = ({ title, list, setTitle }) => {
     </div>
   );
 };
-
-export default DropDownList;

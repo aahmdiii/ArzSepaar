@@ -60,6 +60,7 @@ function getPrivateBase() {
   // }
 }
 
+
 function getSocketBase() {
   if (!process.env.NODE_ENV || process.env.NODE_ENV === "development") {
     return `wss://${document.location.hostname + (["", "80", "443"].indexOf(document.location.port) < 0 ? ":" + document.location.port : "")}/ws/v1`;

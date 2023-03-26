@@ -1,0 +1,15 @@
+.footerSocialBorder {
+  width: 26px;
+  height: 26px;
+  margin: 5px;
+  background: #F8FAFC 0% 0% no-repeat padding-box;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  display: flex;
+  justify-self: center;
+  align-items: center;
+
+  svg {
+    margin: auto;
+  }
+}

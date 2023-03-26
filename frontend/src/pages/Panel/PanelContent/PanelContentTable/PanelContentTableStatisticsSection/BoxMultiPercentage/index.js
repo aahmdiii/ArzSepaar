@@ -2,17 +2,18 @@ import React from "react";
 import ReactTooltip from "react-tooltip";
 import { CoinColors } from "../../../../../../configs/consts";
 import TooltipNetwork from "./TooltipNetwork";
+import styles from "./index.module.scss";
 
 export default function BoxMultiPercentage({ data }) {
   return (
-    <div className="panel-content-table-statistics-box">
+    <div className={styles.panelContentTableStatisticsBox}>
       {data?.map((item, index) => {
         return (
           <>
             <div
               data-for="soclose"
               data-tip={index}
-              className="cursor-pointer"
+              className={styles.cursorPointer}
               key={item.currency_code + item.network_name}
               style={{ width: `${item.percent}%`, height: "100%", backgroundColor: CoinColors[item.currency_code] }}
             ></div>

@@ -7,6 +7,7 @@ import PanelContentTableStatisticsSection from "./PanelContentTableStatisticsSec
 import Pagination from "./pagination";
 import { getNetworkPercentage } from "../../../../apis";
 import { useSelector } from "react-redux";
+import styles from "./index.module.scss";
 
 export default function PanelContentTable({ selectedTab, setSelectedTab, stateType, title }) {
   const [type] = useState("Provider"); // devMode
@@ -25,13 +26,13 @@ export default function PanelContentTable({ selectedTab, setSelectedTab, stateTy
   }, [defaultShop, dateGt, dateLt]);
 
   return (
-    <div className="w-100">
-      <div className={"panel-content-table-wrapper"}>
-        <h1 className={"panel-content-table-header"}>{title}</h1>
-        <div className={"panel-content-table-tab-container"}>
+    <div className={styles.container}>
+      <div className={styles.panelContentTableWrapper}>
+        <h1 className={styles.panelContentTableHeader}>{title}</h1>
+        <div className={styles.panelContentTableTabContainer}>
           {stateType === "Wallet" && <PanelContentTableTab items={items} selectedTab={selectedTab} setSelectedTab={setSelectedTab} />}
         </div>
-        <div className={"panel-content-table-body-wrapper"} style={{ minHeight: 400 }}>
+        <div className={styles.panelContentTableBodyWrapper} style={{ minHeight: 400 }}>
           {stateType === "Statistics" && <PanelContentTableStatisticsSection data={data} />}
           {stateType === "Wallet" && <PanelContentTablePaymentsTab tabs={selectedTab} setPages={setPages} setPage={setPage} page={page} />}
 

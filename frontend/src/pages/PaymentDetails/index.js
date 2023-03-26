@@ -12,6 +12,7 @@ import { PROVIDER_PAYMENT_METHODS } from "../../configs/consts";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { IoMdSearch } from "react-icons/io";
 import {getOrderInstance, generatePayment, getCurrencies } from "../../apis";
+import styles from "./index.module.scss";
 
 export default function PaymentDetails() {
   const [searchParams] = useSearchParams();
@@ -104,44 +105,44 @@ export default function PaymentDetails() {
   if (statusErr === 0) return <ActivityIndicator />;
   if (statusErr === 200)
     return (
-      <div style={{ height: "100vh", display: "flex", position: "relative", flexDirection: "column", justifyContent: "space-between" }}>
-        <div className="payment-header">
+      <div className={styles.container}>
+        <div className={styles.paymentHeader}>
           <h2>
             <span>DB Zion</span>
           </h2>
         </div>
-        <div className="payment-details-wrapper">
-          <div className="title-style-1" style={{ marginBottom: 10 }}>
+        <div className={styles.paymentDetailsWrapper}>
+          <div className={styles.titleStyle1}>
             Payment Details
           </div>
-          <div className="flex-row" style={{ margin: 0, padding: 0 }}>
-            <div className="sub-title">
-              Shop:<span className="sub-title-bold">{orderInfo?.shop_name}</span>
+          <div className={styles.flexRow}>
+            <div className={styles.subTitle}>
+              Shop:<span className={styles.subTitleBold}>{orderInfo?.shop_name}</span>
             </div>
           </div>
-          <div className="payment-amount-container">
+          <div className={styles.paymentAmountContainer}>
             <p>Order amount</p>
-            <div className="payment-amount-price">
+            <div className={styles.paymentAmountPrice}>
               {Number(orderInfo?.amount).toLocaleString("US-en", { maximumFractionDigits: 7, minimumFractionDigits: 2 })}
-              <span className="payment-amount-symbol">$</span>
+              <span className={styles.paymentAmountSymbol}>$</span>
             </div>
           </div>
-          <div className="divider" />
-          <div className="sub-title-1">Please select one of these payment methods</div>
-          <div className={"panel-content-table-tab-container"}>
+          <div className={styles.divider} />
+          <div className={styles.subTitle1}>Please select one of these payment methods</div>
+          <div className={styles.panelContentTableTabContainer}>
             <PanelContentTableTab items={items || []} selectedTab={selectedTab} setSelectedTab={setSelectedTab} />
           </div>
-          <div className={`input-field-wrapper`}>
-            <IoMdSearch className="icon" size={25} />
-            <input className="sub-title-2" value={searchValue} onChange={filterBySearch} placeholder={"BTC, ETC. USDT..."} type={"text"} />
+          <div className={styles.inputFieldWrapper}>
+            <IoMdSearch className={styles.icon} />
+            <input className={styles.subTitle2} value={searchValue} onChange={filterBySearch} placeholder={"BTC, ETC. USDT..."} type={"text"} />
           </div>
-          <div className="payment-coin-container">
+          <div className={styles.paymentCoinContainer}>
             {data.map((i) => (
-              <div key={i.id} id={i.id} className="payment-coin-wrapper" onClick={() => sendData(i)}>
-                <img src={IMG[i.coin_name]} alt="coin" className="coin-img" />
+              <div key={i.id} id={i.id} className={styles.paymentCoinWrapper} onClick={() => sendData(i)}>
+                <img src={IMG[i.coin_name]} alt="coin" className={styles.coinImg} />
                 <div>
-                  <div className="sub-title-11">{i.coin_name}</div>
-                  <div className="sub-title-2">{i.name}</div>
+                  <div className={styles.subTitle11}>{i.coin_name}</div>
+                  <div className={styles.subTitle2}>{i.name}</div>
                 </div>
               </div>
             ))}

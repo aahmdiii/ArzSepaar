@@ -1,0 +1,206 @@
+@import "../../../../../styles/variables/variables";
+@import "../../../../../styles/variables/media";
+@import "../../../../../styles/variables/mixins";
+
+
+.panelContentTablePaymentsTabTableWallet {
+  @include small-down {
+    display: none;
+  }
+
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.panelContentTablePaymentsTabTableMobile {
+  @include small-up {
+    display: none;
+  }
+
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.panelContentTablePaymentsTabContainer {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  top: 0;
+  position: sticky;
+  background-color: var(--widgets-background-color);
+}
+
+.panelContentTablePaymentsTabTableHead {
+  @include text-overflow-ellipsis;
+
+  color: var(--disabled-header-color);
+  font-weight: 600;
+  padding: 1.8rem 1.5rem 1rem 1rem;
+  font-size: 12px;
+  margin-left: 0;
+}
+
+.wlp {
+  width: 33%;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.wmp {
+  width: 22%;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.wl {
+  width: 28%;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.wm {
+  width: 14%;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.panelContentTablePaymentsContentContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.panelContentTablePaymentsContentRow {
+  display: inline-flex;
+  margin: 0;
+  padding: 0;
+}
+
+.darkBg {
+  background-color: var(--panel-sidebar-background-color);
+}
+
+.panelContentTablePaymentsContent {
+  @include text-overflow-ellipsis;
+
+  display: inline-flex;
+  font-weight: 600;
+  font-size: 12px;
+  height: 50px;
+  align-items: center;
+  padding: 0.5rem 1.2rem 0.5rem 1rem;
+  margin: 0;
+}
+
+.completedImg {
+  height: 20px;
+  width: 20px;
+  margin-left: 15px;
+}
+
+.panelMobileArrowRightOutline {
+  height: 23px;
+  width: 23px;
+  fill: var(--disabled-header-color);
+}
+
+.section{
+  justify-content: flex-end;
+  padding: 0
+}
+
+.panelContentTableFilter {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  border-bottom: 1px solid var(--light-border-color);
+}
+
+.panelContentTableFilterForm {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-content: center;
+  padding: 0 1rem 1rem 1rem;
+  width: 100%;
+}
+
+.searchBox{
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.tableOnly {
+  @include medium-only-up {
+    display: none !important;
+  }
+}
+
+.datePicker{
+  margin-right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.moreDotIcon {
+  width: 19px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.moreDotsSvg{
+  margin-left: 20px;
+}
+
+.filter{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.filterWrapper{
+  display: flex;
+  margin-top: 10px;
+}
+
+.allStatus{
+  width: 134px;
+  margin-right: 10px;
+}
+
+.allCurrencies{
+  width: 134px;
+}
+
+.datePickerWrapper{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.desktopOnly {
+  @include medium-only-down {
+    display: none !important;
+  }
+}
+
+.more{
+  margin-top: 10px;
+}
+
+.calendar{
+  width: 20px;
+  height: 20px;
+  margin-left: 20px;
+}

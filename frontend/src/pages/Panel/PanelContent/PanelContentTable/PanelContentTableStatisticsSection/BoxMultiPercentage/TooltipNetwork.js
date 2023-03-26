@@ -1,16 +1,17 @@
 import {IMG} from "../../../../../../helpers/images";
 import {CoinColors} from "../../../../../../configs/consts";
+import styles from "./TooltipNetwork.module.scss";
 
 export default function TooltipNetwork({data, index}) {
   return (
-    <div style={{width: 150}}>
-      <div style={{display: "flex", flexDirection: "row"}}>
-        <img src={IMG[data[index]?.currency_code]} alt={data[index]?.currency_code} className="coin-icon"/>
-        <h3 className="coin-name">{`${data[index]?.currency_code} (${data[index]?.network_name})`}</h3>
+    <div className={styles.tooltipNetwork}>
+      <div className={styles.tooltipNetworkWrapper}>
+        <img src={IMG[data[index]?.currency_code]} alt={data[index]?.currency_code} className={styles.coinIcon}/>
+        <h3 className={styles.coinName}>{`${data[index]?.currency_code} (${data[index]?.network_name})`}</h3>
       </div>
-      <div className="tooltip-divider" style={{backgroundColor: CoinColors[data[index]?.currency_code]}}/>
+      <div className={styles.tooltipDivider} style={{backgroundColor: CoinColors[data[index]?.currency_code]}}/>
       <div>
-        <h3 className="coin-info">
+        <h3 className={styles.coinInfo}>
         <pre>{`${data[index]?.network_total}$${"  "}${data[index]?.percent.toLocaleString("US-en", {
           maximumFractionDigits: 0,
         })}%`}</pre>

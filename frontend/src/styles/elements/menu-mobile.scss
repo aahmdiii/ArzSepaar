@@ -13,14 +13,3 @@
 
 
 
-.desktop-only {
-  @include medium-only-down {
-    display: none !important;
-  }
-}
-
-.tablet-only {
-  @include medium-only-up {
-    display: none !important;
-  }
-}
