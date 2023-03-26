@@ -6,6 +6,7 @@ from time import sleep
 from typing import List
 from uuid import uuid4
 
+from django.db import IntegrityError
 from django.db.models import (
     RESTRICT,
     BigIntegerField,
@@ -575,8 +576,8 @@ class Payment(BaseAbstractModel):
     )
     address: TextField[str] = TextField(unique=True, db_index=True)
     private_key: TextField[str] = TextField()
-    completed_at: DateTimeField[datetime] = DateTimeField(null=True)
-    expired_at: DateTimeField[datetime] = DateTimeField(null=True)
+    completed_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
+    expired_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
     due_date: DateTimeField[datetime] = DateTimeField(null=True)
     fee: DecimalField[Decimal] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
@@ -687,6 +688,56 @@ class Payment(BaseAbstractModel):
         )['amount__sum'] or 0
 
         return total_deposit - total_transfer
+
+    def extract_transaction(self):
+        transactions = self.blockchain_adapter.get_transaction(
+            self.address,
+        )
+
+        for tx in transactions:
+            deposit_condition = (
+                self.address == tx['receiver'] and
+                self.currency.coin.code == tx['currency'] and
+                self.enough(int(tx['amount']))
+            )
+            transfer_condition = (
+                self.address == tx['sender'] and
+                self.currency.coin.code == tx['currency']
+            )
+            loan_condition = (
+                self.currency.network.bank_wallet == tx['sender'] and
+                tx['currency'] == self.currency.network.native_coin.code
+            )
+            repay_condition = (
+                self.currency.network.bank_wallet == tx['receiver'] and
+                self.currency.network.native_coin.code == tx['currency']
+            )
+
+            if deposit_condition:
+                model = Deposit
+            elif transfer_condition:
+                model = Transfer
+            elif loan_condition:
+                model = Loan
+            elif repay_condition:
+                model = Repay
+            else:
+                continue
+
+            try:
+                block_date = timezone.datetime.fromtimestamp(tx["time"])
+                transaction = {
+                    "transaction_hash": tx['hash'],
+                    "sender": tx['sender'],
+                    "receiver": tx['receiver'],
+                    "amount": int(tx['amount']),
+                    "currency": self.currency,
+                    "block_date": block_date,
+                    "payment": self,
+                }
+                model.objects.create(**transaction)
+            except IntegrityError:
+                pass
 
     def standardize_crypto(self, crypto_amount: Decimal) -> float:
         decimals: int = self.currency.coin.decimals

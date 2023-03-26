@@ -1,5 +1,11 @@
 from django.contrib import admin
+from django.contrib.admin import DateFieldListFilter
+from django.db.models import QuerySet
 
+from backend.srvs.gateway.gateway.crypto.exceptions import (
+    InvalidCurrency,
+    InsufficientNativeCurrency
+)
 from backend.srvs.gateway.gateway.crypto.models import (
     Coin,
     Network,
@@ -76,9 +82,53 @@ class PaymentAdmin(admin.ModelAdmin):
         "due_date",
         "created_at",
     )
-    list_filter = ("currency",)
+    list_filter = ("currency", ('created_at', DateFieldListFilter))
     search_fields = ("standard_currency",)
     ordering = ("-created_at",)
+    actions = [
+        "extract_transactions",
+        "transfer_transactions",
+        "loan_transactions",
+        "repay_transactions",
+    ]
+
+    @admin.action(description='extract transactions')
+    def extract_transactions(self, request, queryset: QuerySet):
+        _ = request
+        del request
+        for payment in queryset:
+            payment.extract_transaction()
+
+    @admin.action(description='transfer transactions')
+    def transfer_transactions(self, request, queryset: QuerySet):
+        _ = request
+        del request
+        for payment in queryset:
+            try:
+                payment.transfer()
+            except InsufficientNativeCurrency:
+                pass
+
+    @admin.action(description='loan transactions')
+    def loan_transactions(self, request, queryset: QuerySet):
+        _ = request
+        del request
+        for payment in queryset:
+            try:
+                payment.loan()
+            except InvalidCurrency:
+                pass
+                pass
+
+    @admin.action(description='repay transactions')
+    def repay_transactions(self, request, queryset: QuerySet):
+        _ = request
+        del request
+        for payment in queryset:
+            try:
+                payment.repay()
+            except InvalidCurrency:
+                pass
 
 
 @admin.register(Network)
