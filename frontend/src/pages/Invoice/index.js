@@ -13,6 +13,7 @@ import { IoMdCopy } from "react-icons/io";
 import moment from "moment";
 import { getOrder } from "../../apis";
 import { ceilPrecised } from "../../helpers/funcs";
+import styles from './index.module.scss';
 
 export default function Invoice() {
   const [searchParams] = useSearchParams();
@@ -44,53 +45,53 @@ export default function Invoice() {
   if (statusErr !== 200 || expired) return <ErrorScreen status={expired ? 999 : statusErr} />;
   return (
     <div style={{ height: "100vh", display: "flex", position: "relative", flexDirection: "column", justifyContent: "space-between" }}>
-      <div className="payment-header">
+      <div className={styles.paymentHeader}>
         <h2>
           <span>DB Zion</span>
         </h2>
       </div>
-      <div className="invoice-container">
-        <div className="invoice-wrapper">
-          <div className="title-style-1" style={{ marginBottom: 10 }}>
+      <div className={styles.invoiceContainer}>
+        <div className={styles.invoiceWrapper}>
+          <div className={styles.titleStyle1} style={{ marginBottom: 10 }}>
             Invoice
           </div>
-          <div className="sub-title-1">
+          <div className={styles.subTitle1}>
             Send exactly <span>{`${ceilPrecised(Number(data?.amount), 6) || ""} ${data?.coin_code || ""}(${data?.network_name || ""}) `}</span> to the
             address or scan the QR code.
           </div>
-          <div className="sub-title-2">Check that the wallet address is correct before sending the transaction.</div>
-          <div className="divider" style={{ marginTop: 20, marginBottom: 20 }} />
-          <div className="sub-title-2" style={{ opacity: 1 }}>
+          <div className={styles.subTitle2}>Check that the wallet address is correct before sending the transaction.</div>
+          <div className={styles.divider} style={{ marginTop: 20, marginBottom: 20 }} />
+          <div className={styles.subTitle2} style={{ opacity: 1 }}>
             The address is valid for the specified period only
           </div>
           {timer.fill && <Timer timer={timer.value} setData={setData} setExp={setExpired} />}
-          <div className="inner-wrapper">
-            <div className="flex-row flex-wrap">
-              {data?.address && <QRCode value={data?.address} className="qr-code" />}
-              <div className="qr-code-p" style={{ wordWrap: "break-word" }}>
-                <div className="sub-title-inner">Payment address</div>
+          <div className={styles.innerWrapper}>
+            <div className={`${styles.flexRow} ${styles.flexWrap}`}>
+              {data?.address && <QRCode value={data?.address} className={styles.qrCode} />}
+              <div className={styles.qrCodeP} style={{ wordWrap: "break-word" }}>
+                <div className={styles.subTitleInner}>Payment address</div>
                 <div>
-                  <div className="sub-title-2" style={{ opacity: 1 }}>
+                  <div className={styles.subTitle2} style={{ opacity: 1 }}>
                     This wallet address is for <span>one transaction only</span>.
                   </div>
                 </div>
-                <div className="sub-title-2" style={{ opacity: 1, wordWrap: "break-word" }}>
+                <div className={styles.subTitle2} style={{ opacity: 1, wordWrap: "break-word" }}>
                   For the next payment, you will need to request a new invoice.
                 </div>
-                <div className="address" style={{ wordBreak: "break-all" }}>
+                <div className={styles.address} style={{ wordBreak: "break-all" }}>
                   {data?.address}
                 </div>
               </div>
             </div>
             <div
-              className="button"
+              className={styles.button}
               onClick={() => {
                 navigator.clipboard.writeText(data?.address);
                 notify();
               }}
             >
               <IoMdCopy size={25} />
-              <div className="button-title">Copy address</div>
+              <div className={styles.buttonTitle}>Copy address</div>
             </div>
           </div>
         </div>
