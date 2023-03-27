@@ -118,7 +118,13 @@ class TronAdapter(BlockchainAdapterInterface):
             raise Exception("token is not supported!")  # TODO: raise a custom error
 
         contract_obj: Contract = self.client.get_contract(addr=contract_address)
-        tx = contract_obj.functions.transfer(receiver, amount).with_owner(sender)
+        tx = (
+            contract_obj
+            .functions
+            .fee_limit(50_000_000)
+            .transfer(receiver, amount)
+            .with_owner(sender)
+        )
 
         return tx
 
