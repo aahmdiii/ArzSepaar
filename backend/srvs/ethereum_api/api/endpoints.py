@@ -14,7 +14,8 @@ from backend.srvs.ethereum_api.settings import (
     RPC_URL,
     CHAIN_ID,
     REST_URL,
-    API_KEY
+    API_KEY,
+    NETWORK
 )
 from backend.libs.blockchains.ethereum import EthereumAdapter
 
@@ -22,7 +23,8 @@ ethereum = EthereumAdapter(
     rpc_url=RPC_URL,
     rest_url=REST_URL,
     api_key=API_KEY,
-    chain_id=CHAIN_ID
+    chain_id=CHAIN_ID,
+    network=NETWORK,
 )
 
 

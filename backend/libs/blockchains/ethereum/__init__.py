@@ -19,14 +19,20 @@ from backend.libs.networks.rest import Rest
 from backend.types import BlockchainAdapterInterface, Wallet, Block, HashedTransaction, TimedTransaction
 
 CONTRACT_ADDRESSES: dict = {
-    "USDT": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
-}
-CONTRACT_ADDRESSES_REVERSED: dict = {
-    v: k for k, v in CONTRACT_ADDRESSES.items()
+    "ETH": {
+        "USDT": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+    },
+    "BNB": {
+        "BUSD": "0xe9e7CEA3DedcA5984780Bafc599bD69ADd087D56",
+        "USDT": "0x55d398326f99059fF775485246999027B3197955",
+    }
 }
 
 
 class EthereumAdapter(BlockchainAdapterInterface):
+    network: str
+    CONTRACT_ADDRESSES_REVERSED: dict
+
     w3: Web3
     chain_id: int = 56
     abi: str = json.dumps([
@@ -58,12 +64,17 @@ class EthereumAdapter(BlockchainAdapterInterface):
         }
     ])
 
-    def __init__(self, rpc_url: str, rest_url: str, api_key: str, chain_id: int = 56):
+    def __init__(self, rpc_url: str, rest_url: str, api_key: str, chain_id: int, network: str):
         url = urljoin(rpc_url, api_key)
         self.w3 = Web3(Web3.HTTPProvider(url))
         self.w3.middleware_onion.inject(geth_poa_middleware, layer=0)
         self.chain_id = chain_id
         self.rest_url = rest_url
+        self.network = network
+        self.CONTRACT_ADDRESSES_REVERSED: dict = {
+            v: k for k, v in CONTRACT_ADDRESSES[network].items()
+        }
+
         headers = {
             "api-key": api_key,
         }
@@ -112,7 +123,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
             "chainId": self.chain_id,
         }
 
-        if not currency or currency == "ETH":
+        if not currency or currency == self.network:
             tx_dict |= {
                 "to": receiver,
                 "value": amount,
@@ -122,7 +133,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
             tx_dict["gas"] = gas
             tx_dict["value"] = amount - (gas * gas_price)
         else:
-            contract_addresses = CONTRACT_ADDRESSES[currency]
+            contract_addresses = CONTRACT_ADDRESSES[self.network][currency]
             tx_dict = self._generate_contract_tx_dict(
                 account=account,
                 to=receiver,
@@ -151,12 +162,12 @@ class EthereumAdapter(BlockchainAdapterInterface):
                 "sender": Web3.to_checksum_address(transaction["from"]),
                 "receiver": Web3.to_checksum_address(transaction['to']),
                 "amount": transaction['value'],
-                "currency": "ETH",
+                "currency": self.network,
             }
 
         data = transaction["input"]
         contract_address = transaction['to']
-        if contract_address not in CONTRACT_ADDRESSES.values():
+        if contract_address not in CONTRACT_ADDRESSES[self.network].values():
             return
 
         if data[0:10] != '0xa9059cbb':
@@ -178,7 +189,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
             'sender': Web3.to_checksum_address(transaction["from"]),
             'receiver': Web3.to_checksum_address(to),
             'amount': amount,
-            "currency": CONTRACT_ADDRESSES_REVERSED[contract_address],
+            "currency": self.CONTRACT_ADDRESSES_REVERSED[contract_address],
         }
 
     def _generate_contract_tx_dict(self, account: LocalAccount, to: str, value: int, contract_address: str) -> dict:
@@ -194,12 +205,12 @@ class EthereumAdapter(BlockchainAdapterInterface):
             "nonce": self.w3.eth.get_transaction_count(account.address),
             "gasPrice": self.w3.eth.gas_price,
             "from": account.address,
-            "chainId": 5,
+            "chainId": self.chain_id,
         })
 
     def get_fee(self, token: str = None) -> int:
         gas_price = self.w3.eth.gas_price
-        if not token or token == "ETH":
+        if not token or token == self.network:
             return 21000 * gas_price
         return 154000 * gas_price
 
@@ -232,8 +243,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
 
         return resp
 
-    @staticmethod
-    def _parse_transaction_(transaction: TxData) -> TimedTransaction | None:
+    def _parse_transaction_(self, transaction: TxData) -> TimedTransaction | None:
         hash_ = transaction['txid']
         vin = transaction['vin'][0]
         vout = transaction['vout'][0]
@@ -244,13 +254,13 @@ class EthereumAdapter(BlockchainAdapterInterface):
                 "sender": Web3.to_checksum_address(vin["addresses"][0]),
                 "receiver": Web3.to_checksum_address(vout["addresses"][0]),
                 "amount": vout['value'],
-                "currency": "ETH",
+                "currency": self.network,
                 "time": time
             }
 
         data = transaction["ethereumSpecific"]['data']
         contract_address = vout["addresses"][0]
-        if contract_address not in CONTRACT_ADDRESSES.values():
+        if contract_address not in CONTRACT_ADDRESSES[self.network].values():
             return
 
         if data[0:10] != '0xa9059cbb':
@@ -272,6 +282,6 @@ class EthereumAdapter(BlockchainAdapterInterface):
             'sender': Web3.to_checksum_address(vin["addresses"][0]),
             'receiver': Web3.to_checksum_address(to),
             'amount': amount,
-            "currency": CONTRACT_ADDRESSES_REVERSED[contract_address],
+            "currency": self.CONTRACT_ADDRESSES_REVERSED[contract_address],
             "time": time
         }

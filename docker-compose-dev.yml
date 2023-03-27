@@ -30,7 +30,7 @@ services:
       - ./data/postgres8:/var/lib/postgresql/data
   gateway-admin:
     image: ${REGISTRY_URL}/gateway:${DEV_IMAGE_TAG}
-    command: ["/bin/bash","-c","bin/manage.pex migrate && /bin/manage.pex runserver 0:8080 --noreload"]
+    command: [ "/bin/bash","-c","bin/manage.pex migrate && /bin/manage.pex runserver 0:8080 --noreload" ]
     restart: always
     ports:
       - "0.0.0.0:8002:8080"
@@ -62,7 +62,7 @@ services:
       - rabbit
   gateway-private:
     image: ${REGISTRY_URL}/gateway:${DEV_IMAGE_TAG}
-    command: ["/bin/bash","-c","bin/manage.pex migrate && /bin/manage.pex runserver 0:8080 --noreload"]
+    command: [ "/bin/bash","-c","bin/manage.pex migrate && /bin/manage.pex runserver 0:8080 --noreload" ]
     restart: always
     ports:
       - "0.0.0.0:8001:8080"
@@ -94,7 +94,7 @@ services:
       - rabbit
   gateway-public:
     image: ${REGISTRY_URL}/gateway:${DEV_IMAGE_TAG}
-    command: ["/bin/bash","-c","bin/manage.pex migrate && /bin/manage.pex runserver 0:8080 --noreload"]
+    command: [ "/bin/bash","-c","bin/manage.pex migrate && /bin/manage.pex runserver 0:8080 --noreload" ]
     restart: always
     ports:
       - "0.0.0.0:8000:8080"
@@ -190,6 +190,7 @@ services:
       - CHAIN_ID=1
       - REST_URL=${ETHEREUM_REST_URL?}
       - API_KEY=${NOW_NODES_API_KEY?}
+      - NETWORK=ETH
   zec-api:
     image: ${REGISTRY_URL}/zec-api:${DEV_IMAGE_TAG}
     restart: always
@@ -207,7 +208,7 @@ services:
       - TRON_API_KEY=${TRON_API_KEY?}
       - NETWORK=mainnet
   bnb-api:
-    image: ${REGISTRY_URL}/bnb-api:${DEV_IMAGE_TAG}
+    image: ${REGISTRY_URL}/eth-api:${DEV_IMAGE_TAG}
     restart: always
     ports:
       - "0.0.0.0:3003:80"
@@ -215,6 +216,8 @@ services:
       - RPC_URL=${BSC_RPC_URL?}
       - REST_URL=${BSC_REST_URL?}
       - API_KEY=${NOW_NODES_API_KEY?}
+      - CHAIN_ID=56
+      - NETWORK=BNB
   xrp-api:
     image: ${REGISTRY_URL}/xrp-api:${DEV_IMAGE_TAG}
     restart: always
