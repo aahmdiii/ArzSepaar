@@ -2,13 +2,13 @@ import { useState, useEffect } from "react";
 import ArrowDown from "../../media/svg/Arrow-down.svg";
 import { DropdownItems } from "../../configs/mockarrays";
 import { months } from "../../configs/consts";
+import styles from "./dropDownMenuCuston.module.scss";
 
 const DropDownMenuCustom = ({ setDateLt, setDateGt }) => {
   const [daysRange, setDayRange] = useState();
   const [range, setRange] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
   const [headerTitle, setHeaderTitle] = useState("Today");
-  // const [selectedItem, setSelectedItem] = useState(headerTitle && setSelectedItem(headerTitle));
   const [itemsList] = useState(DropdownItems);
 
   const dayCalculator = () => {
@@ -33,20 +33,19 @@ const DropDownMenuCustom = ({ setDateLt, setDateGt }) => {
     setIsOpen(!isOpen);
   };
   return (
-    <div className={"panel-content-table-payments-tab-filter-dropdown-wrapper"}>
-      <div className="panel-content-dropdown-head" onClick={() => setIsOpen(!isOpen)}>
+    <div className={styles.panelContentTablePaymentsTabFilterDropdownWrapper}>
+      <div className={styles.panelContentDropdownHead} onClick={() => setIsOpen(!isOpen)}>
         <div>
-          <div className={"title-8"}>{headerTitle}</div>
-          <div className={"title-6-sb-3"}>{daysRange}</div>
+          <div className={styles.title8}>{headerTitle}</div>
+          <div className={styles.title6Sb3}>{daysRange}</div>
         </div>
-        <ArrowDown className="icon-dropdown" />
+        <ArrowDown className={styles.iconDropdown} />
       </div>
-      <div className={`panel-content-table-payments-tab-filter-dropdown-options-wrapper ${isOpen ? "show-dd" : ""}`}>
+      <div className={`${styles.panelContentTablePaymentsTabFilterDropDownOptionsWrapper} ${isOpen ? styles.showDD : ""}`}>
         {itemsList.map((item) => {
           return (
             <div
-              className={"panel-content-table-payments-tab-filter-dropdown-option title-5"}
-              // onClick={selectedItem === item ? setHeaderTitle(item) : null}
+              className={`${styles.panelContentTablePaymentsTabFilterDropdownOption} ${styles.title5}`}
               onClick={() => (item.id === 5 ? null : dropdownOnClickHandler(item))}
               key={item.id}
             >
@@ -54,7 +53,6 @@ const DropDownMenuCustom = ({ setDateLt, setDateGt }) => {
             </div>
           );
         })}
-        {/* <div className="title-5 panel-content-dropdown-custom">Custom</div> */}
       </div>
     </div>
   );

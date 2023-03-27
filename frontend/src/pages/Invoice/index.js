@@ -45,17 +45,17 @@ export default function Invoice() {
   if (statusErr !== 200 || expired) return <ErrorScreen status={expired ? 999 : statusErr} />;
   return (
     <div style={{ height: "100vh", display: "flex", position: "relative", flexDirection: "column", justifyContent: "space-between" }}>
-      <div className={styles.paymentHeader}>
+      <div className={styles.header}>
         <h2>
           <span>DB Zion</span>
         </h2>
       </div>
-      <div className={styles.invoiceContainer}>
-        <div className={styles.invoiceWrapper}>
+      <div className={styles.container}>
+        <div className={styles.wrapper}>
           <div className={styles.titleStyle1} style={{ marginBottom: 10 }}>
             Invoice
           </div>
-          <div className={styles.subTitle1}>
+          <div className={styles.description}>
             Send exactly <span>{`${ceilPrecised(Number(data?.amount), 6) || ""} ${data?.coin_code || ""}(${data?.network_name || ""}) `}</span> to the
             address or scan the QR code.
           </div>
@@ -65,17 +65,17 @@ export default function Invoice() {
             The address is valid for the specified period only
           </div>
           {timer.fill && <Timer timer={timer.value} setData={setData} setExp={setExpired} />}
-          <div className={styles.innerWrapper}>
-            <div className={`${styles.flexRow} ${styles.flexWrap}`}>
+          <div className={styles.qrContainer}>
+            <div className={styles.qrWrapper}>
               {data?.address && <QRCode value={data?.address} className={styles.qrCode} />}
-              <div className={styles.qrCodeP} style={{ wordWrap: "break-word" }}>
-                <div className={styles.subTitleInner}>Payment address</div>
+              <div className={styles.qrAddress} style={{ wordWrap: "break-word" }}>
+                <div className={styles.addressTitle}>Payment address</div>
                 <div>
-                  <div className={styles.subTitle2} style={{ opacity: 1 }}>
+                  <div className={styles.addressDescription} style={{ opacity: 1 }}>
                     This wallet address is for <span>one transaction only</span>.
                   </div>
                 </div>
-                <div className={styles.subTitle2} style={{ opacity: 1, wordWrap: "break-word" }}>
+                <div className={styles.addressDescription} style={{ opacity: 1, wordWrap: "break-word" }}>
                   For the next payment, you will need to request a new invoice.
                 </div>
                 <div className={styles.address} style={{ wordBreak: "break-all" }}>

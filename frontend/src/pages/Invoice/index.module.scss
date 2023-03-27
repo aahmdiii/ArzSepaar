@@ -1,7 +1,16 @@
 @import "../../styles/variables/media";
 @import "../../styles/variables/mixins";
 
-.invoiceContainer {
+.header {
+    background-color: var(--panel-sidebar-background-color);
+    border: 1px solid #E5E7EB;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
     width: 70%;
     margin: 30px auto;
     @include hideScrollbar;
@@ -10,13 +19,13 @@
         width: 95%;
     }
 
-    .invoiceWrapper {
+    .wrapper {
         background: #FFF;
         border: 1px solid #E7E5E4;
         border-radius: 8px;
         padding: 20px;
 
-        .innerWrapper {
+        .qrContainer {
             display: flex;
             flex-direction: row;
             flex-wrap: wrap;
@@ -27,23 +36,20 @@
             padding: 10px;
         }
 
-        .flexRow {
+        .qrWrapper {
             display:flex;
             flex-direction:row;
-        }
-
-        .flexWrap {
             flex-wrap:wrap;
-        }
 
-        .qrCode {
-            margin: 0 10px 10px 0;
-        }
+            .qrCode {
+                margin: 0 10px 10px 0;
+            }
 
-        .qrCodeP {
-            display: flex;
-            flex-direction: column;
-            flex-wrap: wrap;
+            .qrAddress {
+                display: flex;
+                flex-direction: column;
+                flex-wrap: wrap;
+            }
         }
 
         .button {
@@ -64,7 +70,7 @@
         }
 
 
-        .subTitle1 {
+        .description {
             font-size: 17px;
             font-weight: 500;
             color: var(--text-color);
@@ -75,7 +81,7 @@
             }
         }
 
-        .subTitleInner {
+        .addressTitle {
             font-size: 17px;
             font-weight: 700;
             color: var(--text-color);
@@ -92,7 +98,7 @@
             }
         }
 
-        .subTitle2 {
+        .addressDescription {
             font-size: 14px;
             font-weight: 500;
             color: var(--panel-sidebar-header-color);
@@ -125,13 +131,4 @@
             text-align:left;
         }
     }
-}
-
-.paymentHeader {
-    background-color: var(--panel-sidebar-background-color);
-    border: 1px solid #E5E7EB;
-    height: 60px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
 }
