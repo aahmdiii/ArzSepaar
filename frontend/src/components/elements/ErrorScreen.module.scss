@@ -1,0 +1,20 @@
+.container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.font24b {
+  font-size: 24px;
+  font-weight: 700;
+  margin-top: 40px;
+}
+
+.font16m {
+  font-size: 16px;
+  font-weight: 500;
+  margin-top: 10px;
+  color: var(--disabled-header-color);
+}

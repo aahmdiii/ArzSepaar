@@ -1,40 +1,41 @@
 import React from "react";
 import MenuClose from "../../../../../media/svg/close-menu.svg";
+import styles from "./BottomSheetInvoices.module.scss";
 
 export default function BottomSheetInvoices({ item, setItem }) {
   return (
-    <div className="bottom-sheet-shadow" onClick={() => setItem()}>
-      <div className="bottom-sheet-container">
-        <div className="bottom-sheet-header">
-          <div className="bottom-sheet-header-title">Payment {item.reference}</div>
-          <MenuClose className="top-menu-close" />
+    <div className={styles.bottomSheetShadow} onClick={() => setItem()}>
+      <div className={styles.bottomSheetContainer}>
+        <div className={styles.bottomSheetHeader}>
+          <div className={styles.bottomSheetHeaderTitle}>Payment {item.reference}</div>
+          <MenuClose className={styles.topMenuClose} />
         </div>
-        <div className="bottom-sheet-body">
-          <table className="invoices-bottom-sheet-table">
+        <div className={styles.bottomSheetBody}>
+          <table className={styles.invoicesBottomSheetTable}>
             <tbody>
               <tr>
-                <td className="invoices-bottom-sheet-title">Original Price</td>
-                <td className="invoices-bottom-sheet-value">{item.amount + " " + item.currency}</td>
+                <td className={styles.invoicesBottomSheetTitle}>Original Price</td>
+                <td className={styles.invoicesBottomSheetValue}>{item.amount + " " + item.currency}</td>
               </tr>
               <tr>
-                <td className="invoices-bottom-sheet-title">Amount sent</td>
-                <td className="invoices-bottom-sheet-value">{(item.payment_amount || "") + " " + (item.payment_currency || "-")}</td>
+                <td className={styles.invoicesBottomSheetTitle}>Amount sent</td>
+                <td className={styles.invoicesBottomSheetValue}>{(item.payment_amount || "") + " " + (item.payment_currency || "-")}</td>
               </tr>
               <tr>
-                <td className="invoices-bottom-sheet-title">Amount received</td>
-                <td className="invoices-bottom-sheet-value">{(item.payment_outcome_amount || "") + " " + (item.payment_currency || "-")}</td>
+                <td className={styles.invoicesBottomSheetTitle}>Amount received</td>
+                <td className={styles.invoicesBottomSheetValue}>{(item.payment_outcome_amount || "") + " " + (item.payment_currency || "-")}</td>
               </tr>
               <tr>
-                <td className="invoices-bottom-sheet-title">Status</td>
-                <td className={`invoices-bottom-sheet-value ${item.status}`}>{item.status}</td>
+                <td className={styles.invoicesBottomSheetTitle}>Status</td>
+                <td className={`${styles.invoicesBottomSheetValue} ${item.status}`}>{item.status}</td>
               </tr>
               <tr>
-                <td className="invoices-bottom-sheet-title">Created at</td>
-                <td className="invoices-bottom-sheet-value">{item.created_at?.substring(0, 10) + ", " + item.created_at?.substring(10, 5)}</td>
+                <td className={styles.invoicesBottomSheetTitle}>Created at</td>
+                <td className={styles.invoicesBottomSheetValue}>{item.created_at?.substring(0, 10) + ", " + item.created_at?.substring(10, 5)}</td>
               </tr>
               <tr>
-                <td className="invoices-bottom-sheet-title">Last updated at</td>
-                <td className="invoices-bottom-sheet-value">{item.modified_at?.substring(0, 10) + ", " + item.modified_at?.substring(10, 5)}</td>
+                <td className={styles.invoicesBottomSheetTitle}>Last updated at</td>
+                <td className={styles.invoicesBottomSheetValue}>{item.modified_at?.substring(0, 10) + ", " + item.modified_at?.substring(10, 5)}</td>
               </tr>
             </tbody>
           </table>

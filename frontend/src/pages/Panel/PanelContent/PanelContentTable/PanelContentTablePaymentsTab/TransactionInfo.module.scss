@@ -1,0 +1,39 @@
+@import "../../../../../styles/variables/variables";
+
+.transactionInfoContainer {
+  .items {
+    border: 1px solid blue;
+  }
+
+  td {
+    padding-bottom: 16px;
+  }
+
+  .itemTitle {
+    color: var(--disabled-header-color);
+    padding-right: 24px;
+  }
+
+  .itemValue {
+    color: var(--text-color)
+  }
+}
+
+.titleStyle1{
+  text-align: left;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin-bottom: 20px;
+  color: var(--text-color);
+}
+
+.font12Sb{
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.font12m{
+  font-size: 12px;
+  font-weight: 500;
+}

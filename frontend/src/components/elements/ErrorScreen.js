@@ -1,13 +1,14 @@
-import { ErrorNumbers } from "../../configs/consts";
+import {ErrorNumbers} from "../../configs/consts";
+import styles from "./ErrorScreen.module.scss";
 
 export default function ErrorScreen(props) {
   return (
-    <div style={{ height: "100vh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-      <img src={require("../../media/svg/error_img.svg").default} width={200} height={300} alt={"error"} />
-      <div className="font-24-b" style={{ marginTop: 40 }}>
+    <div className={styles.container}>
+      <img src={require("../../media/svg/error_img.svg").default} width={200} height={300} alt={"error"}/>
+      <div className={styles.font24b}>
         {ErrorNumbers[props?.status]?.title || props?.title}
       </div>
-      <div className="font-16-m" style={{ marginTop: 10, color: "#94A3B8" }}>
+      <div className={styles.font16m}>
         {ErrorNumbers[props?.status]?.subTitle || props?.subTitle}
       </div>
     </div>

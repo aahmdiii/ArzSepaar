@@ -1,9 +1,10 @@
 import jsPDF from "jspdf";
 import "jspdf-autotable";
 import * as XLSX from "xlsx";
-import { getInvoices } from "../../../../../apis";
+import {getInvoices} from "../../../../../apis";
+import styles from "./ExportFile.module.scss";
 
-export default function ExportFile({ shop, openExport }) {
+export default function ExportFile({shop, openExport}) {
   const openInNewTab = (url) => {
     openExport(false);
     window.open(url, "_self");
@@ -70,25 +71,25 @@ export default function ExportFile({ shop, openExport }) {
       }),
     ]);
 
-    XLSX.writeFile(workbook, "Report.xlsx", { compression: true });
+    XLSX.writeFile(workbook, "Report.xlsx", {compression: true});
   };
   return (
-    <div className="container">
-      <div className="export-items">
-        <img src={require("../../../../../media/svg/download.svg").default} width={17} height={19} alt={""} />
-        <div className="export-item font-14-m" onClick={() => openInNewTab(document.location.origin + "/self/invoices/export/")}>
+    <div className={styles.container}>
+      <div className={styles.exportItems}>
+        <img src={require("../../../../../media/svg/download.svg").default} width={17} height={19} alt={""}/>
+        <div className={`${styles.exportItem} ${styles.font14m}`} onClick={() => openInNewTab(document.location.origin + "/self/invoices/export/")}>
           Export (CSV)
         </div>
       </div>
-      <div className="export-items">
-        <img src={require("../../../../../media/svg/download.svg").default} width={17} height={19} alt={""} />
-        <div className="export-item font-14-m" onClick={exportXlsx}>
+      <div className={styles.exportItems}>
+        <img src={require("../../../../../media/svg/download.svg").default} width={17} height={19} alt={""}/>
+        <div className={`${styles.exportItem} ${styles.font14m}`} onClick={exportXlsx}>
           Export (XLSX)
         </div>
       </div>
-      <div className="export-items">
-        <img src={require("../../../../../media/svg/download.svg").default} width={17} height={19} alt={""} />
-        <div className="export-item font-14-m" onClick={exportPDF}>
+      <div className={styles.exportItems}>
+        <img src={require("../../../../../media/svg/download.svg").default} width={17} height={19} alt={""}/>
+        <div className={`${styles.exportItem} ${styles.font14m}`} onClick={exportPDF}>
           Export (PDF)
         </div>
       </div>

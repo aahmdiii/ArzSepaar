@@ -1,4 +1,5 @@
 import { Capitalize } from "../../../../../helpers/funcs";
+import styles from "./TransactionInfo.module.scss";
 
 const transactionDetails = [
   { id: 0, title: "Order id", value: "id" },
@@ -22,15 +23,15 @@ const transactionDetails = [
 ];
 export default function TransactionInfo({ invoices }) {
   return (
-    <div className="transaction-info-container">
-      <div className="title-style-1" style={{ marginBottom: 20 }}>
+    <div className={styles.transactionInfoContainer}>
+      <div className={styles.titleStyle1}>
         Payment {invoices["reference"]}
       </div>
       <table>
         {transactionDetails.map((item) => (
-          <tr className="items">
-            <td className="item-title font-12-sb">{item.title}</td>
-            <td className={`item-value font-12-m ${invoices[item.value]}`}>
+          <tr className={styles.items}>
+            <td className={`${styles.itemTitle} ${styles.font12Sb}`}>{item.title}</td>
+            <td className={`${styles.itemValue} ${styles.font12m} ${invoices[item.value]}`}>
               {invoices[item.value]
                 ? `${
                     item.value === "payment_fixed_rate" || item.value === "payment_fee_paid_by_user"
