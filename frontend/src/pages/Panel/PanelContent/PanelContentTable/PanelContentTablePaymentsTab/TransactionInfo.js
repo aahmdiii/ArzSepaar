@@ -20,6 +20,7 @@ const transactionDetails = [
   // { id: 16, title: "Payout hash", value: "" },
   { id: 17, title: "Fixed rate", value: "payment_fixed_rate" },
   { id: 18, title: "Fee paid by user", value: "payment_fee_paid_by_user" },
+  { id: 19, title: "Deposit at", value: "deposited_at" },
 ];
 export default function TransactionInfo({ invoices }) {
   return (
