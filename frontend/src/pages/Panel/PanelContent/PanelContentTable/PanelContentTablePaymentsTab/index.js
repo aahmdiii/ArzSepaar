@@ -118,7 +118,6 @@ export default function PanelContentTablePaymentsTab({setPages, page, setPage, t
       });
       coins.unshift({id: 0, value: "All currencies", code: null});
       setCurrencies(coins);
-      console.log("coins", coins);
     });
   };
 

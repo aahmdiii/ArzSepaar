@@ -325,15 +325,7 @@
     }
 }
 
-.responsive-width-withdrawal {
-    @include small-down {
-        width: 100%;
-    }
 
-    @include small-up {
-        width: 50%;
-    }
-}
 
 .display {
     &-flex {

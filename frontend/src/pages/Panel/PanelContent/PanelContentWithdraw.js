@@ -7,6 +7,7 @@ import InputField from "../../../components/elements/InputField";
 import Button from "../../../components/elements/Button";
 import CompletedImg from "../../../media/png/check-mark.png";
 import InCompletedImg from "../../../media/png/uncheck-mark.png";
+import styles from "./PanelContentWithdraw.module.scss";
 
 export default function PanelContentWithdraw({ value, title }) {
   const { defaultShop } = useSelector((state) => state.app);
@@ -40,52 +41,52 @@ export default function PanelContentWithdraw({ value, title }) {
   };
   useEffect(() => {
     getCurrencies().then((res) => {
-      let tether = res.results.filter((i) => i.name === "Tether")[0];
+      let tether = res.results.filter((i) => i.name === "Tether");
       setCoin(tether);
       setInputs({ ...inputs, coin: tether.id, network: tether.networks.find((i) => i.name === "Tron").id });
     });
   }, []);
 
   return (
-    <div className="w-100">
-      <div className={"panel-content-table-wrapper"}>
-        <div className="p-1_5-rem">
-          <div className="title-style-1">{title}</div>
-          <div className="title-style-3">Here you can withdraw your money. Please fill in all the field below and press Withdraw button</div>
-          <div className="font-17-b" style={{ marginBottom: 10, marginTop: 30 }}>
+    <div className={styles.container}>
+      <div className={styles.panelContentTableWrapper}>
+        <div className={styles.paddingRem}>
+          <div className={styles.titleStyle1}>{title}</div>
+          <div className={styles.titleStyle3}>Here you can withdraw your money. Please fill in all the field below and press Withdraw button</div>
+          <div className={styles.font17b}>
             Choose cryptocurrency
           </div>
-          <div className="responsive-width-withdrawal">
+          <div className={styles.responsiveWidthWithdrawal}>
             <DropDownMenu itemsList={[{ id: 0, value: "USDT (Tron)" }]} selectedItem={status} setSelectedItem={setStatus} withoutMargin />
-            <div className="font-12-m" style={{ marginTop: 10 }}>
+            <div className={styles.font12m}>
               Available: {value} {coin.code} ≈ {value} $
             </div>
-            <div className="font-17-b" style={{ marginBottom: 10, marginTop: 30 }}>
+            <div className={styles.font17b}>
               Wallet address
             </div>
             <InputField value={inputs.address} setValue={(text) => onChangeHandler(text, "address")} placeholder="Wallet address" />
-            <div className="font-17-b" style={{ marginBottom: 10, marginTop: 30 }}>
+            <div className={styles.font17b}>
               Amount
             </div>
             <InputField value={inputs.fiat_amount} setValue={(text) => onChangeHandler(text, "fiat_amount")} placeholder="Withdrawal amount" />
-            <div className="font-12-m" style={{ marginTop: 10 }}>
+            <div className={styles.font12m}>
               Network fee: 0 ${/* 0.00012338 ETH (0.24 $) */}
             </div>
-            <div className="font-17-b" style={{ marginBottom: 10, marginTop: 30 }}>
+            <div className={styles.font17b}>
               Note
             </div>
             <textarea
               value={inputs.note}
               onChange={(e) => onChangeHandler(e.target.value, "note")}
-              className="input-field-wrapper"
+              className={styles.inputFieldWrapper}
               placeholder="Note (Optional)"
             />
           </div>
-          <div className="divider" style={{ marginTop: 30 }} />
-          <div className="font-17-b" style={{ marginBottom: 10, marginTop: 30 }}>
+          <div className={styles.divider} style={{ marginTop: 30 }} />
+          <div className={styles.font17b}>
             You receive
           </div>
-          <div className="font-24-b color-gray-light" style={{ marginBottom: 10, marginTop: 10 }}>
+          <div className={styles.font24b}>
             {value} {coin.code} ( {value} $)
           </div>
           <Button title="Withdraw" fill style={{ width: 175 }} onClick={withdraw} />

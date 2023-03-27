@@ -32,6 +32,7 @@ export default function PanelContent({selectedItem}) {
 
   const [selectedTab, setSelectedTab] = useState(PROVIDER_TRANSACTION_OPTIONS[0].value);
   const [withdrawTab, setWithdrawTab] = useState(false);
+
   return (
     <div className={styles.panelContentWrapper}>
       {selectedItem === PROVIDER_PANEL_OPTIONS[0].value && <div></div>}

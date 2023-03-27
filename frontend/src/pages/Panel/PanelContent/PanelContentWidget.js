@@ -3,7 +3,7 @@ import ArrowRight from "../../../media/svg/arrow-right.svg";
 import GearSVG from "../../../media/svg/gear.svg";
 import styles from "./PanelContentWidget.module.scss";
 
-export default function PanelContentWidget({ title, value, secValue, currencyLocale, actionURL, actionText, setWithdrawTab }) {
+export default function PanelContentWidget({title, value, secValue, currencyLocale, actionURL, actionText, setWithdrawTab}) {
   value = CurrencyFormatter(value, currencyLocale);
   actionURL = "#";
 
@@ -30,9 +30,9 @@ export default function PanelContentWidget({ title, value, secValue, currencyLoc
           >
             {actionText}
             {actionText === "Hedge fund settings" ? (
-              <GearSVG className={styles.panelContentWidgetSvg} />
+              <GearSVG className={styles.panelContentWidgetSvg}/>
             ) : (
-              <ArrowRight className={styles.panelContentWidgetSvg} />
+              <ArrowRight className={styles.panelContentWidgetSvg}/>
             )}
           </div>
         )}

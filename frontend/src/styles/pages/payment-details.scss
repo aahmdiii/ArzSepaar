@@ -34,21 +34,6 @@
         }
     }
 
-
-
-    .input-field-wrapper {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        margin-top: 20px;
-        margin-bottom: 10px;
-        width: calc(48% - 22px);
-
-        @include small-down {
-            width: calc(100% - 22px);
-        }
-    }
-
     .icon {
         fill: var(--disabled-header-color);
         margin-right: 16px;
