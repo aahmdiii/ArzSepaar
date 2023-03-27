@@ -20,8 +20,8 @@ rabbit = RabbitAdapter(
 def callback(request: Request):
     # TODO: deposit with this transaction hash already exists
     transaction: TimedTransaction = request["payload"]
-    match request['function']:
-        case 'create_deposit_and_transfer_or_loan':
+    match request["function"]:
+        case "create_deposit_and_transfer_or_loan":
             try:
                 deposit = gateway.create_deposit(transaction)
                 log.info(f"create deposit f{deposit}")
@@ -36,7 +36,7 @@ def callback(request: Request):
                     log.warn(f"transaction is dust {transaction}")
                     return
                 raise e
-        case 'create_transfer_and_repay':
+        case "create_transfer_and_repay":
             try:
                 transfer = gateway.create_transfer(transaction)
                 log.info(f"create transfer f{transfer}")
@@ -48,7 +48,7 @@ def callback(request: Request):
                     log.warn(f"transaction already exists {transaction}")
                     return
                 raise e
-        case 'create_loan_and_transfer':
+        case "create_loan_and_transfer":
             try:
                 loan = gateway.create_loan(transaction)
                 log.info(f"create loan f{loan}")
@@ -60,7 +60,7 @@ def callback(request: Request):
                     log.warn(f"transaction already exists {transaction}")
                     return
                 raise e
-        case 'create_repay':
+        case "create_repay":
             gateway.create_repay(transaction)
 
     log.info(f"{request['function']}: hash={transaction['hash']}")
@@ -71,5 +71,5 @@ def main():
     rabbit_connection.start_consuming()
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

@@ -28,7 +28,9 @@ class Rest(BaseHttpClient):
 
         return f"?{query_params_str}"
 
-    def _request(self, *, method: str, url: str, data: dict = None, headers: dict = None) -> dict:
+    def _request(
+        self, *, method: str, url: str, data: dict = None, headers: dict = None
+    ) -> dict:
         _data = None
         if data:
             _data = json.dumps(data)

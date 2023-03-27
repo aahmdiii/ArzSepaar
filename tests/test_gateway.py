@@ -10,7 +10,7 @@ from settings import (
     BSC_DECIMALS,
     TRX_DECIMALS,
     TRX_URL,
-    PRIVATE_KEY
+    PRIVATE_KEY,
 )
 
 project_root = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
@@ -35,7 +35,19 @@ env = Env()
 env.read_env()
 
 WEBHOOK_URL = "https://www.putsreq.com/"
-coins = ["trx", "eth", "bnb", "xrp", "ltc", "usdc", "busd", "doge", "xmr", "dash", "zec"]
+coins = [
+    "trx",
+    "eth",
+    "bnb",
+    "xrp",
+    "ltc",
+    "usdc",
+    "busd",
+    "doge",
+    "xmr",
+    "dash",
+    "zec",
+]
 SLEEP_DURATION = 5
 ORDER_AMOUNT = 1
 
@@ -83,7 +95,7 @@ def login(driver):
 
     sleep(SLEEP_DURATION)
 
-    element = driver.find_elements(by=By.CSS_SELECTOR, value='iframe')[0]
+    element = driver.find_elements(by=By.CSS_SELECTOR, value="iframe")[0]
     driver.switch_to.frame(element)
 
     driver.find_element(by=By.XPATH, value='//*[@id="recaptcha-anchor"]/div[1]').click()
@@ -105,7 +117,7 @@ def login(driver):
 
 def get_api_key(driver):
     driver.get(f"{GATEWAY_URL}/panel/")
-    elem = driver.find_element(by=By.XPATH,value='//p[normalize-space()="Account"]')
+    elem = driver.find_element(by=By.XPATH, value='//p[normalize-space()="Account"]')
     elem.click()
 
     sleep(SLEEP_DURATION)
@@ -123,14 +135,14 @@ def get_api_key(driver):
     # get data
     elems = find_elements_by_text_inclusion(driver, "div.container-box", "API Key")
     parent = elems[0]
-    content = parent.text.split('\n')
+    content = parent.text.split("\n")
     api_key = content[2]
     return api_key
 
 
 def get_shop_id(driver):
     driver.get(f"{GATEWAY_URL}/panel/")
-    elem = driver.find_element(by=By.XPATH,value='//p[normalize-space()="Settings"]')
+    elem = driver.find_element(by=By.XPATH, value='//p[normalize-space()="Settings"]')
     while True:
         try:
             elem.click()
@@ -143,7 +155,7 @@ def get_shop_id(driver):
 
     elems = find_elements_by_text_inclusion(driver, "div.container-box", "Shop ID")
     elem = elems[0]
-    content = elem.text.split('\n')
+    content = elem.text.split("\n")
     shop_id = content[2]
     return shop_id
 
@@ -152,7 +164,9 @@ def generate_request_catcher():
     driver = webdriver.Chrome()
     driver.maximize_window()
     driver.get(WEBHOOK_URL)
-    subdomain_btn = driver.find_element(by=By.XPATH,value='//button[normalize-space()="Create a PutsReq"]')
+    subdomain_btn = driver.find_element(
+        by=By.XPATH, value='//button[normalize-space()="Create a PutsReq"]'
+    )
     subdomain_btn.click()
     url = driver.current_url
     print(url)
@@ -161,10 +175,14 @@ def generate_request_catcher():
 
 
 def get_webhook_sent_request(request_catcher_driver):
-    update_btn = request_catcher_driver.find_element(by=By.CSS_SELECTOR, value=".btn.btn-primary.tm10")
+    update_btn = request_catcher_driver.find_element(
+        by=By.CSS_SELECTOR, value=".btn.btn-primary.tm10"
+    )
     update_btn.click()
 
-    request_result = request_catcher_driver.find_element(by=By.CSS_SELECTOR, value="#collapseTwo")
+    request_result = request_catcher_driver.find_element(
+        by=By.CSS_SELECTOR, value="#collapseTwo"
+    )
     content = request_result.text
     result = json.loads(content)
     return result
@@ -172,34 +190,42 @@ def get_webhook_sent_request(request_catcher_driver):
 
 def set_hooker_url(driver, url):
     driver.get(f"{GATEWAY_URL}/panel/")
-    elem = driver.find_element(by=By.XPATH,value='//p[normalize-space()="Settings"]')
+    elem = driver.find_element(by=By.XPATH, value='//p[normalize-space()="Settings"]')
     elem.click()
 
     elem = find_element_by_text(driver, "div.panel-content-table-tab", "Shop settings")
     elem.click()
 
-    edit_button = driver.find_element(by=By.CSS_SELECTOR, value=".title-style-blue-3.cursor-pointer")
+    edit_button = driver.find_element(
+        by=By.CSS_SELECTOR, value=".title-style-blue-3.cursor-pointer"
+    )
     edit_button.click()
 
-    url_input = find_element_by_placeholder(driver, ".title-style-input", "http://www.example.com")
-    url_input.send_keys(Keys.CONTROL, 'a')
+    url_input = find_element_by_placeholder(
+        driver, ".title-style-input", "http://www.example.com"
+    )
+    url_input.send_keys(Keys.CONTROL, "a")
     url_input.send_keys(Keys.BACKSPACE)
     url_input.send_keys(url)
-    password_input = find_element_by_placeholder(driver, ".title-style-input", "Your current password")
+    password_input = find_element_by_placeholder(
+        driver, ".title-style-input", "Your current password"
+    )
     password_input.send_keys(PASSWORD)
 
-    submit_button = driver.find_element(by=By.CSS_SELECTOR, value=".button.button-fill-blue")
+    submit_button = driver.find_element(
+        by=By.CSS_SELECTOR, value=".button.button-fill-blue"
+    )
     submit_button.click()
 
 
 def create_order(shop_id, api_key):
-    payload = {
-        "amount": ORDER_AMOUNT
-    }
-    headers = {
-        "Authorization": f"TOKEN {api_key}"
-    }
-    response = requests.post(url=f"{GATEWAY_URL}/self/shops/{shop_id}/generate-invoice/", data=payload, headers=headers)
+    payload = {"amount": ORDER_AMOUNT}
+    headers = {"Authorization": f"TOKEN {api_key}"}
+    response = requests.post(
+        url=f"{GATEWAY_URL}/self/shops/{shop_id}/generate-invoice/",
+        data=payload,
+        headers=headers,
+    )
 
     if not response.ok:
         print(response, response.text)
@@ -224,11 +250,13 @@ def get_order_status(driver, reference):
                 by=By.CSS_SELECTOR,
                 value=".panel-content-table-filter-form-search-field",
             )
-            reference_input.send_keys(Keys.CONTROL, 'a')
+            reference_input.send_keys(Keys.CONTROL, "a")
             reference_input.send_keys(Keys.BACKSPACE)
             reference_input.send_keys(reference)
 
-            elems = find_elements_by_text_inclusion(driver, ".panel-content-table-payments-content-row", reference)
+            elems = find_elements_by_text_inclusion(
+                driver, ".panel-content-table-payments-content-row", reference
+            )
             order_row = elems[0]
             order_text = order_row.text
             break
@@ -257,8 +285,10 @@ def create_payment(driver, order_id, coin="trx"):
     driver.get(f"{GATEWAY_URL}/payment/?id={order_id}")
     driver.implicitly_wait(SLEEP_DURATION * 4)
     # WebDriverWait(driver, 100).until(lambda driver: driver.execute_script('return document.readyState') == 'complete')
-    coin_search = driver.find_element(by=By.CSS_SELECTOR, value=".input-field-wrapper .sub-title-2")
-    coin_search.send_keys(Keys.CONTROL, 'a')
+    coin_search = driver.find_element(
+        by=By.CSS_SELECTOR, value=".input-field-wrapper .sub-title-2"
+    )
+    coin_search.send_keys(Keys.CONTROL, "a")
     coin_search.send_keys(Keys.BACKSPACE)
     coin_search.send_keys(coin)
 
@@ -266,16 +296,22 @@ def create_payment(driver, order_id, coin="trx"):
     coin_button.click()
 
     sleep(SLEEP_DURATION)
-    payment_address_elem = driver.find_element(by=By.CSS_SELECTOR, value=".flex-row.flex-wrap .address")
+    payment_address_elem = driver.find_element(
+        by=By.CSS_SELECTOR, value=".flex-row.flex-wrap .address"
+    )
     payment_address = payment_address_elem.text
 
-    payment_value_elem = driver.find_element(by=By.CSS_SELECTOR, value=".sub-title-1 span")
+    payment_value_elem = driver.find_element(
+        by=By.CSS_SELECTOR, value=".sub-title-1 span"
+    )
     payment_value_text = payment_value_elem.text
     payment_value = payment_value_text.split(" ")[0]
 
     payment_expiration = driver.find_element(by=By.CSS_SELECTOR, value=".timer")
     expiration_text = payment_expiration.text.replace("\n", "")
-    expiration_time = dtt.strptime(expiration_text, "%H:%M:%S") - dtt.strptime("00:00", "%H:%M")
+    expiration_time = dtt.strptime(expiration_text, "%H:%M:%S") - dtt.strptime(
+        "00:00", "%H:%M"
+    )
 
     return payment_address, payment_value, expiration_time
 
@@ -299,7 +335,7 @@ def pay_order(address, value):
         "sender": ADDRESS,
         "receiver": address,
         "currency": COIN.upper(),
-        "amount": int((float(value) + float(value) * 0.2) * 10 ** decimals),
+        "amount": int((float(value) + float(value) * 0.2) * 10**decimals),
         # "amount": value,
     }
     print("payload ", payload)
@@ -326,7 +362,7 @@ def test_check_order_becomes_new():
 
     order = create_order_print_details(shop_id=shop_id, api_key=api_key)
 
-    status = get_order_status(driver, order['reference'])
+    status = get_order_status(driver, order["reference"])
     driver.close()
     assert status == "New"
 
@@ -359,8 +395,8 @@ def test_check_order_becomes_pending():
 
     order = create_order_print_details(shop_id=shop_id, api_key=api_key)
 
-    address, value, expire = create_payment(driver, order['id'], COIN)
-    status = get_order_status(driver, order['reference'])
+    address, value, expire = create_payment(driver, order["id"], COIN)
+    status = get_order_status(driver, order["reference"])
     driver.close()
     assert status == "Pending"
 
@@ -391,10 +427,10 @@ def test_check_order_becomes_expired():
 
     order = create_order_print_details(shop_id=shop_id, api_key=api_key)
 
-    address, value, expire = create_payment(driver, order['id'], COIN)
+    address, value, expire = create_payment(driver, order["id"], COIN)
     sleep(expire.seconds + int(expire.seconds * 0.2))
 
-    status = get_order_status(driver, order['reference'])
+    status = get_order_status(driver, order["reference"])
     driver.close()
     assert status == "Expired"
 
@@ -425,7 +461,7 @@ def test_check_order_becomes_completed():
 
     order = create_order_print_details(shop_id=shop_id, api_key=api_key)
 
-    address, value, expire = create_payment(driver, order['id'], COIN)
+    address, value, expire = create_payment(driver, order["id"], COIN)
     try:
         pay_result = pay_order(address, value)
     except HTTPError as e:
@@ -436,7 +472,7 @@ def test_check_order_becomes_completed():
 
     status = "Pending"
     while status != "Expired":
-        status = get_order_status(driver, order['reference'])
+        status = get_order_status(driver, order["reference"])
         if status == "Completed":
             break
         sleep(SLEEP_DURATION)
@@ -456,7 +492,7 @@ def test_check_order_becomes_completed():
     assert respond["status"] == "Completed"
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     rq_driver = generate_request_catcher()
     # sleep(3)
 

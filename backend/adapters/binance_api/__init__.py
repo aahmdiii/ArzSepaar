@@ -25,14 +25,14 @@ class BinanceApiAdapter:
 
     def get_currency_price(self, currency: str) -> int:
         if currency == "USDT":
-            return 1 * (10 ** self.price_decimals)
+            return 1 * (10**self.price_decimals)
 
         try:
             currency_with_price = self._get_currency_price(currency)
         except (ConnectionError, HTTPError) as e:
             raise BinanceConnectionError() from e
 
-        return int(float(currency_with_price['price']) * (10 ** self.price_decimals))
+        return int(float(currency_with_price["price"]) * (10**self.price_decimals))
 
     def post_withdrawal(
         self,

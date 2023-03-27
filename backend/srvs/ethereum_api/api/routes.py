@@ -8,7 +8,7 @@ from backend.srvs.ethereum_api.api.endpoints import (
     get_ping,
     get_fee,
     get_balance,
-    get_transactions
+    get_transactions,
 )
 
 routes = [
@@ -19,5 +19,5 @@ routes = [
     Route(path="/transaction/", endpoint=post_transaction, methods=["POST"]),
     Route(path="/fee/", endpoint=get_fee, methods=["GET"]),
     Route(path="/balance/", endpoint=get_balance, methods=["GET"]),
-    Route(path='/transaction/', endpoint=get_transactions, methods=['GET']),
+    Route(path="/transaction/", endpoint=get_transactions, methods=["GET"]),
 ]

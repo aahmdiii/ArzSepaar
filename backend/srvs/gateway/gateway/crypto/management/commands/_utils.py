@@ -12,12 +12,12 @@ def get_sample_string(length: int):
             else int(length / len(chars)) + 1
         )
 
-    result = ''.join(
+    result = "".join(
         sample(
             chars,
             # without this line it won't create with replacement
             counts=[len(chars) for _ in range(len(chars))],
-            k=length
+            k=length,
         )
     )
-    return f'0x{result}'
+    return f"0x{result}"

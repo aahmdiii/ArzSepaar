@@ -19,7 +19,7 @@ from rest_framework.routers import BaseRouter
 from backend.srvs.gateway.gateway.account.views import (
     SessionViewSet,
     SelfSessionViewSet,
-    SelfUserViewSet
+    SelfUserViewSet,
 )
 from backend.srvs.gateway.gateway.crypto.views import (
     ShopViewSet,
@@ -82,7 +82,9 @@ self_router.register(r"profile", SelfUserViewSet, basename="self_profile")
 self_router.register(r"sessions", SelfSessionViewSet, basename="self_sessions")
 self_router.register(r"shops", SelfShopViewSet, basename="self_shops")
 self_router.register(r"invoices", SelfInvoiceViewSet, basename="self_invoices")
-self_router.register(r"temp_invoices", SelfTempInvoiceViewSet, basename="self_temp_invoices")
+self_router.register(
+    r"temp_invoices", SelfTempInvoiceViewSet, basename="self_temp_invoices"
+)
 self_router.register(r"deposits", SelfDepositViewSet, basename="self_deposits")
 self_router.register(r"withdrawals", SelfWithdrawalViewSet, basename="self_withdrawals")
 self_router.register(r"exchanges", SelfExchangeViewSet, basename="self_exchanges")
@@ -107,7 +109,6 @@ if GATEWAY_TYPE in ["ADMIN", "ALL"]:
     from drf_yasg.openapi import Swagger
     from drf_yasg.views import get_schema_view
 
-
     class HttpAndHttpsSchemaGenerator(OpenAPISchemaGenerator):
         def get_schema(
             self,
@@ -117,7 +118,6 @@ if GATEWAY_TYPE in ["ADMIN", "ALL"]:
             schema = super().get_schema(request, public)
             schema.schemes = ["http", "https"]
             return schema
-
 
     schema_view = get_schema_view(
         openapi.Info(

@@ -6,7 +6,7 @@ log.setLevel(logging.DEBUG)
 
 datefmt = "%Y-%m-%dT%H:%M:%S%z"  # ISO 8601
 formatter = logging.Formatter(
-    '%(asctime)s:%(name)s:%(levelname)s:%(message)s',
+    "%(asctime)s:%(name)s:%(levelname)s:%(message)s",
     datefmt=datefmt,
 )
 

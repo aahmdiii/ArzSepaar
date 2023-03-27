@@ -4,7 +4,7 @@ from django.db.models import QuerySet
 
 from backend.srvs.gateway.gateway.crypto.exceptions import (
     InvalidCurrency,
-    InsufficientNativeCurrency
+    InsufficientNativeCurrency,
 )
 from backend.srvs.gateway.gateway.crypto.models import (
     Coin,
@@ -60,7 +60,7 @@ class InvoiceAdmin(admin.ModelAdmin):
         "payment_currency_name",
         "payment_standard_received_amount",
         "status",
-        "created_at"
+        "created_at",
     )
     list_filter = ("currency", "status")
     search_fields = ("reference",)
@@ -82,7 +82,7 @@ class PaymentAdmin(admin.ModelAdmin):
         "due_date",
         "created_at",
     )
-    list_filter = ("currency", ('created_at', DateFieldListFilter))
+    list_filter = ("currency", ("created_at", DateFieldListFilter))
     search_fields = ("standard_currency",)
     ordering = ("-created_at",)
     actions = [
@@ -92,14 +92,14 @@ class PaymentAdmin(admin.ModelAdmin):
         "repay_transactions",
     ]
 
-    @admin.action(description='extract transactions')
+    @admin.action(description="extract transactions")
     def extract_transactions(self, request, queryset: QuerySet):
         _ = request
         del request
         for payment in queryset:
             payment.extract_transaction()
 
-    @admin.action(description='transfer transactions')
+    @admin.action(description="transfer transactions")
     def transfer_transactions(self, request, queryset: QuerySet):
         _ = request
         del request
@@ -109,7 +109,7 @@ class PaymentAdmin(admin.ModelAdmin):
             except InsufficientNativeCurrency:
                 pass
 
-    @admin.action(description='loan transactions')
+    @admin.action(description="loan transactions")
     def loan_transactions(self, request, queryset: QuerySet):
         _ = request
         del request
@@ -120,7 +120,7 @@ class PaymentAdmin(admin.ModelAdmin):
                 pass
                 pass
 
-    @admin.action(description='repay transactions')
+    @admin.action(description="repay transactions")
     def repay_transactions(self, request, queryset: QuerySet):
         _ = request
         del request

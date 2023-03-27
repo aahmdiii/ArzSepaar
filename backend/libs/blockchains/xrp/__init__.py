@@ -8,13 +8,16 @@ from xrpl.models.requests import Ledger
 from xrpl.wallet import Wallet as XRPWallet
 
 from backend.types import BlockchainAdapterInterface, Wallet, Block, TimedTransaction
-from backend.libs.blockchains.xrp.exceptions import BlockNotValidatedError, InsufficientBalanceError
+from backend.libs.blockchains.xrp.exceptions import (
+    BlockNotValidatedError,
+    InsufficientBalanceError,
+)
 
 
 class XRPAdapter(BlockchainAdapterInterface):
     def __init__(self, testnet: bool = False):
         self.testnet = testnet
-        self.asyncRPC = AsyncJsonRpcClient('https://xrpl.ws/')
+        self.asyncRPC = AsyncJsonRpcClient("https://xrpl.ws/")
         if testnet:
             self.asyncRPC = AsyncJsonRpcClient("https://s.altnet.rippletest.net:51234")
 
@@ -32,16 +35,14 @@ class XRPAdapter(BlockchainAdapterInterface):
         return height
 
     async def get_block(self, height: int = None) -> Block:
-        response = await self.asyncRPC.request(Ledger(
-            ledger_index=height - 4,
-            transactions=True,
-            expand=True
-        ))
-        if not response.result['validated']:
+        response = await self.asyncRPC.request(
+            Ledger(ledger_index=height - 4, transactions=True, expand=True)
+        )
+        if not response.result["validated"]:
             raise BlockNotValidatedError()
 
         _transactions = []
-        for transaction in response.result['ledger']['transactions']:
+        for transaction in response.result["ledger"]["transactions"]:
             tx = self._parse_transaction(transaction)
             if not tx:
                 continue
@@ -49,19 +50,31 @@ class XRPAdapter(BlockchainAdapterInterface):
         b = Block()
         b.transactions = _transactions
         b.height = height
-        b.time = response.result['ledger']['close_time'] + 946684800
+        b.time = response.result["ledger"]["close_time"] + 946684800
         return b
 
-    async def send_tx(self, *, priv_key: str, sender: str, receiver: str, amount: int, token: str = None,
-                      memo: int = 0) -> str:
+    async def send_tx(
+        self,
+        *,
+        priv_key: str,
+        sender: str,
+        receiver: str,
+        amount: int,
+        token: str = None,
+        memo: int = 0
+    ) -> str:
         if not memo:
             memo = 0
         balance = await self.get_balance(address=sender)
         wallet = XRPWallet(priv_key, 0)
-        current_validated_ledger = await get_latest_validated_ledger_sequence(self.asyncRPC)
-        wallet.sequence = await get_next_valid_seq_number(wallet.classic_address, self.asyncRPC)
+        current_validated_ledger = await get_latest_validated_ledger_sequence(
+            self.asyncRPC
+        )
+        wallet.sequence = await get_next_valid_seq_number(
+            wallet.classic_address, self.asyncRPC
+        )
         fee = await get_fee(self.asyncRPC)
-        left = 10 ** 7
+        left = 10**7
         if balance < (amount + left + int(fee)):
             amount = amount - (left + int(fee))
         if amount < 0:
@@ -79,41 +92,45 @@ class XRPAdapter(BlockchainAdapterInterface):
         my_tx_payment_signed = await safe_sign_transaction(my_tx_payment, wallet)
 
         # submit the transaction
-        tx_response = await send_reliable_submission(my_tx_payment_signed, self.asyncRPC)
-        return tx_response.result['hash']
+        tx_response = await send_reliable_submission(
+            my_tx_payment_signed, self.asyncRPC
+        )
+        return tx_response.result["hash"]
 
     def _parse_transaction(self, transaction):
-        if transaction['TransactionType'] != 'Payment':
+        if transaction["TransactionType"] != "Payment":
             return None
-        hash_ = transaction['hash']
-        sender = transaction['Account']
-        receiver = transaction['Destination']
-        amount = transaction['Amount']
-        if 'currency' in amount:
+        hash_ = transaction["hash"]
+        sender = transaction["Account"]
+        receiver = transaction["Destination"]
+        amount = transaction["Amount"]
+        if "currency" in amount:
             return None
         return {
             "hash": hash_,
             "sender": sender,
             "receiver": receiver,
             "amount": int(amount),
-            "currency": 'XRP',
+            "currency": "XRP",
         }
 
     async def get_fee(self, token: str = None) -> int:
         fee = await get_fee(self.asyncRPC)
-        return int(fee) + 10 ** 7
+        return int(fee) + 10**7
 
     async def get_transactions(self, address: str) -> list[TimedTransaction]:
-        response = await self.asyncRPC.request(AccountTx(
-            account=address,
-        ))
+        response = await self.asyncRPC.request(
+            AccountTx(
+                account=address,
+            )
+        )
 
         _transactions = []
-        for transaction in response.result['transactions']:
-            tx = self._parse_transaction(transaction['tx'])
+        for transaction in response.result["transactions"]:
+            tx = self._parse_transaction(transaction["tx"])
             if not tx:
                 continue
-            time = transaction['tx']['date'] + 946684800
+            time = transaction["tx"]["date"] + 946684800
             timed_tx: TimedTransaction = dict(tx) | {"time": time}
             _transactions.append(timed_tx)
         return _transactions
@@ -125,5 +142,5 @@ class XRPAdapter(BlockchainAdapterInterface):
             strict=True,
         )
         response = await self.asyncRPC.request(acct_info)
-        balance = response.result['account_data']['Balance']
+        balance = response.result["account_data"]["Balance"]
         return int(balance)

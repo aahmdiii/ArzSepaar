@@ -4,17 +4,11 @@ from datetime import timedelta
 from uuid import uuid4
 
 import requests
+
 # TODO: Replace Django exceptions with DRF ones
 from django.core.exceptions import ObjectDoesNotExist
 from django.core.exceptions import ValidationError
-from django.db import IntegrityError
-from django.db.models import (
-    F,
-    Q,
-    Sum,
-    QuerySet,
-    FloatField
-)
+from django.db.models import F, Q, Sum, QuerySet, FloatField
 from django.db.models.functions import (
     Cast,
 )
@@ -100,7 +94,8 @@ from backend.srvs.gateway.gateway.crypto.serializers import (
     LoanSerializer,
     RepaySerializer,
     ExchangeSerializer,
-    SelfExchangeSerializer, SelfTempInvoiceSerializer,
+    SelfExchangeSerializer,
+    SelfTempInvoiceSerializer,
 )
 from backend.srvs.gateway.gateway.crypto.settings import (
     PRICE_DECIMALS,
@@ -135,7 +130,7 @@ def calculate_total_transactions_income(shop_id: str) -> int:
     )
     invoices_total_worth = 0
     for invoice in invoices:
-        if not hasattr(invoice, 'payment'):
+        if not hasattr(invoice, "payment"):
             continue
 
         payment: Payment = invoice.payment
@@ -144,11 +139,8 @@ def calculate_total_transactions_income(shop_id: str) -> int:
         received_crypto = payment.received_amount
         if received_crypto > 0:
             invoices_total_worth += (
-                (
-                    (received_crypto - fee_crypto) /
-                    10 ** payment.currency.coin.decimals
-                ) / rate
-            )
+                (received_crypto - fee_crypto) / 10**payment.currency.coin.decimals
+            ) / rate
 
     invoices_total_worth_int: int
     if invoices_total_worth is None:
@@ -160,15 +152,15 @@ def calculate_total_transactions_income(shop_id: str) -> int:
     countable_withdrawals = Withdrawal.objects.filter(
         ~Q(status=Invoice.Status.EXPIRED) and Q(shop=shop_id)
     )
-    withdrawals_total_worth = countable_withdrawals.aggregate(
-        Sum("fiat_amount")
-    )["fiat_amount__sum"]
+    withdrawals_total_worth = countable_withdrawals.aggregate(Sum("fiat_amount"))[
+        "fiat_amount__sum"
+    ]
 
     withdrawals_total_worth_int: int
     if withdrawals_total_worth is None:
         withdrawals_total_worth_int = 0
     else:
-        withdrawals_total_worth /= (10 ** PRICE_DECIMALS)
+        withdrawals_total_worth /= 10**PRICE_DECIMALS
         withdrawals_total_worth_int = withdrawals_total_worth
 
     balance = invoices_total_worth_int - withdrawals_total_worth_int
@@ -369,13 +361,13 @@ class PaymentViewSet(ModelViewSet):
         transactions = network.blockchain_adapter.get_transaction(address)
 
         for tx in transactions:
-            if address == tx['receiver'] and currency.coin.code == tx['currency']:
+            if address == tx["receiver"] and currency.coin.code == tx["currency"]:
                 block_date = datetime.datetime.fromtimestamp(tx["time"])
                 Deposit.objects.create(
-                    transaction_hash=tx['hash'],
-                    sender=tx['sender'],
-                    receiver=tx['receiver'],
-                    amount=tx['amount'],
+                    transaction_hash=tx["hash"],
+                    sender=tx["sender"],
+                    receiver=tx["receiver"],
+                    amount=tx["amount"],
                     currency=currency,
                     block_date=block_date,
                     payment=payment,
@@ -399,7 +391,9 @@ class PaymentViewSet(ModelViewSet):
         _ = request
         del request
 
-        payments: list[Payment] = self.filter_queryset(self.queryset).order_by('-created_at')
+        payments: list[Payment] = self.filter_queryset(self.queryset).order_by(
+            "-created_at"
+        )
         for payment in payments:
             payment.extract_transaction()
         return Response(status=HTTP_200_OK)
@@ -414,7 +408,9 @@ class PaymentViewSet(ModelViewSet):
         _ = request
         del request
 
-        payments: list[Payment] = Payment.objects.filter(currency__coin__disable=False).order_by('-created_at')
+        payments: list[Payment] = Payment.objects.filter(
+            currency__coin__disable=False
+        ).order_by("-created_at")
         for payment in payments:
             try:
                 payment.transfer()
@@ -432,7 +428,9 @@ class PaymentViewSet(ModelViewSet):
         _ = request
         del request
 
-        payments = Payment.objects.filter(currency__coin__disable=False).order_by('-created_at')
+        payments = Payment.objects.filter(currency__coin__disable=False).order_by(
+            "-created_at"
+        )
         for payment in payments:
             try:
                 payment.loan()
@@ -450,7 +448,9 @@ class PaymentViewSet(ModelViewSet):
         _ = request
         del request
 
-        payments = Payment.objects.filter(currency__coin__disable=False).order_by('-created_at')
+        payments = Payment.objects.filter(currency__coin__disable=False).order_by(
+            "-created_at"
+        )
         for payment in payments:
             try:
                 payment.repay()
@@ -487,7 +487,7 @@ class WithdrawalViewSet(ModelViewSet):
         detail=True,
         serializer_class=ValidateWithdrawalSerializer,
         url_path="validate",
-        methods=["post"]
+        methods=["post"],
     )
     def validate(self, request: Request, pk=None) -> Response:
         data = dict(request.data)
@@ -502,10 +502,7 @@ class WithdrawalViewSet(ModelViewSet):
             "id": instance.id,
         }
 
-        serializer = ValidateWithdrawalSerializer(
-            instance=instance,
-            data=data
-        )
+        serializer = ValidateWithdrawalSerializer(instance=instance, data=data)
         serializer.is_valid(raise_exception=True)
         serializer.save()
         return Response(serializer.data, status=HTTP_200_OK)
@@ -518,7 +515,7 @@ class WithdrawalViewSet(ModelViewSet):
 
 
 class PublicCoinViewSet(ReadOnlyModelViewSet):
-    throttle_scope = 'public'
+    throttle_scope = "public"
     queryset = Coin.objects.all()
     serializer_class = PublicCoinSerializer
     filter_backends = [OrderingFilter]
@@ -526,7 +523,7 @@ class PublicCoinViewSet(ReadOnlyModelViewSet):
 
 
 class PublicInvoiceViewSet(RetrieveModelMixin, GenericViewSet):
-    throttle_scope = 'public'
+    throttle_scope = "public"
     queryset = Invoice.objects.all()
     serializer_class = PublicInvoiceSerializer
 
@@ -542,7 +539,7 @@ class PublicInvoiceViewSet(RetrieveModelMixin, GenericViewSet):
         validated_data = serializer.validated_data
 
         invoice = get_object_or_404(Invoice, pk=pk)
-        if hasattr(invoice, 'payment'):
+        if hasattr(invoice, "payment"):
             raise Duplicate("duplicate payment, please create another invoice")
 
         network: Network = validated_data["currency"].network
@@ -554,9 +551,7 @@ class PublicInvoiceViewSet(RetrieveModelMixin, GenericViewSet):
             try:
                 wallet = network.blockchain_adapter.get_wallet()
             except requests.exceptions.ConnectionError:
-                raise ServiceUnavailable(
-                    detail=f"{network.name} API is unavailable"
-                )
+                raise ServiceUnavailable(detail=f"{network.name} API is unavailable")
         else:
             wallet = {
                 "address": str(uuid4()),
@@ -579,7 +574,7 @@ class PublicInvoiceViewSet(RetrieveModelMixin, GenericViewSet):
 
 
 class PublicPaymentViewSet(ReadOnlyModelViewSet):
-    throttle_scope = 'public'
+    throttle_scope = "public"
     queryset = Payment.objects.all()
     serializer_class = PublicPaymentSerializer
 
@@ -598,9 +593,10 @@ class PublicCurrencyViewSet(ReadOnlyModelViewSet):
 
 # region Selves
 
+
 class SelfInvoiceViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated]
-    throttle_scope = 'self'
+    throttle_scope = "self"
     queryset = Invoice.objects.all()
     serializer_class = SelfInvoiceSerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]
@@ -616,11 +612,7 @@ class SelfInvoiceViewSet(ReadOnlyModelViewSet):
     def get_queryset(self) -> QuerySet:
         return self.queryset.filter(shop__owner=self.request.user.pk)
 
-    @action(
-        methods=["get"],
-        detail=False,
-        url_path="export"
-    )
+    @action(methods=["get"], detail=False, url_path="export")
     def export(self, request: Request) -> HttpResponse:
         _ = request
         del request
@@ -630,8 +622,8 @@ class SelfInvoiceViewSet(ReadOnlyModelViewSet):
         serializer = SelfInvoiceSerializer(self.get_queryset(), many=True)
         data = serializer.data
 
-        response = HttpResponse(content_type='text/csv')
-        response['Content-Disposition'] = 'attachment; filename="export.csv"'
+        response = HttpResponse(content_type="text/csv")
+        response["Content-Disposition"] = 'attachment; filename="export.csv"'
 
         if not data:
             return response
@@ -645,7 +637,7 @@ class SelfInvoiceViewSet(ReadOnlyModelViewSet):
 
 class SelfTempInvoiceViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated]
-    throttle_scope = 'self'
+    throttle_scope = "self"
     queryset = Invoice.objects.all()
     serializer_class = SelfTempInvoiceSerializer
 
@@ -655,18 +647,14 @@ class SelfTempInvoiceViewSet(ReadOnlyModelViewSet):
 
 class SelfExchangeViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated]
-    throttle_scope = 'self'
+    throttle_scope = "self"
     queryset = Exchange.objects.all()
     serializer_class = SelfExchangeSerializer
 
     def get_queryset(self) -> QuerySet:
         return self.queryset.filter(shop__owner=self.request.user.pk)
 
-    @action(
-        methods=["post"],
-        detail=False,
-        url_path="save-shop-exchange"
-    )
+    @action(methods=["post"], detail=False, url_path="save-shop-exchange")
     def save_shop_exchange(self, request: Request) -> Response:
         serializer = SelfExchangeSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -674,23 +662,23 @@ class SelfExchangeViewSet(ReadOnlyModelViewSet):
 
         shop = get_object_or_404(
             klass=Shop,
-            pk=validated_data['shop'].pk,
+            pk=validated_data["shop"].pk,
             owner=self.request.user.pk,
         )
 
         obj, created = Exchange.objects.get_or_create(
             shop=shop,
-            network=validated_data['network'],
-            currency=validated_data['currency'],
+            network=validated_data["network"],
+            currency=validated_data["currency"],
         )
-        obj.percentage = validated_data['percentage']
+        obj.percentage = validated_data["percentage"]
         obj.save()
         return Response(serializer.data)
 
 
 class SelfShopViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated]
-    throttle_scope = 'self'
+    throttle_scope = "self"
     serializer_class = SelfShopSerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     ordering_fields = ["created_at"]
@@ -709,14 +697,10 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
     )
     def network_percentage(self, request: Request, pk=None) -> Response:
         shop = get_object_or_404(Shop, pk=pk)
-        invoices = Invoice.objects.filter(
-            shop=shop
-        )
+        invoices = Invoice.objects.filter(shop=shop)
 
-        countable_invoices = (
-            invoices
-            .prefetch_related("payment")
-            .filter(payment__received_amount__gt=0)
+        countable_invoices = invoices.prefetch_related("payment").filter(
+            payment__received_amount__gt=0
         )
 
         if "created_at__gt" in request.query_params:
@@ -731,31 +715,29 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         invoices_total_worth = countable_invoices.aggregate(
             amount__sum=Sum(
                 (
-                    (F("payment__received_amount") - F("payment__fee")) /
-                    10 ** F("payment__currency__coin__decimals")
-                ) / F("payment__rate")
+                    (F("payment__received_amount") - F("payment__fee"))
+                    / 10 ** F("payment__currency__coin__decimals")
+                )
+                / F("payment__rate")
             )
-        )[
-            "amount__sum"
-        ]
+        )["amount__sum"]
 
         invoices_grouped_by = countable_invoices.values(
             "payment__currency__network"
         ).annotate(
             network_total=Sum(
                 (
-                    (F("payment__received_amount") - F("payment__fee")) /
-                    10 ** F("payment__currency__coin__decimals")
-                ) / F("payment__rate")
+                    (F("payment__received_amount") - F("payment__fee"))
+                    / 10 ** F("payment__currency__coin__decimals")
+                )
+                / F("payment__rate")
             ),
             network_name=F("payment__currency__network__name"),
             currency_code=F("payment__currency__coin__code"),
         )
 
         invoices_grouped_by_extended = invoices_grouped_by.annotate(
-            network_total_int=Cast(
-                "network_total", output_field=FloatField()
-            )
+            network_total_int=Cast("network_total", output_field=FloatField())
         )
 
         invoices_grouped_by_extended = invoices_grouped_by_extended.order_by(
@@ -766,8 +748,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         if invoices_total_worth:
             results = invoices_grouped_by_extended.annotate(
                 percent=(
-                    (F("network_total_int") / float(invoices_total_worth)) *
-                    float(100)
+                    (F("network_total_int") / float(invoices_total_worth)) * float(100)
                 )
             )
 
@@ -784,7 +765,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
     def create_with_password(self, request: Request) -> Response:
         serializer = SelfShopWithPasswordSerializer(
             data=request.data,
-            context={'request': request},
+            context={"request": request},
         )
         serializer.is_valid(raise_exception=True)
         serializer.save()
@@ -806,7 +787,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         serializer = SelfShopWithPasswordSerializer(
             instance=instance,
             data=request.data,
-            context={'request': request},
+            context={"request": request},
         )
         serializer.is_valid(raise_exception=True)
         serializer.save()
@@ -846,13 +827,12 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         invoices_total_worth = countable_invoices.aggregate(
             amount__sum=Sum(
                 (
-                    (F("payment__received_amount") - F("payment__fee")) /
-                    10 ** F("payment__currency__coin__decimals")
-                ) / F("payment__rate")
+                    (F("payment__received_amount") - F("payment__fee"))
+                    / 10 ** F("payment__currency__coin__decimals")
+                )
+                / F("payment__rate")
             )
-        )[
-            "amount__sum"
-        ]
+        )["amount__sum"]
 
         invoices_total_worth_int: int
         if invoices_total_worth is None:
@@ -906,17 +886,17 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
 
         currency: Currency = get_object_or_404(
             Currency,
-            name=validated_data['currency'],
+            name=validated_data["currency"],
         )
 
-        amount = int(validated_data["amount"] * 10 ** currency.coin.decimals)
+        amount = int(validated_data["amount"] * 10**currency.coin.decimals)
 
         invoice = Invoice.objects.create(
             shop=shop,
             amount=amount,
             currency=currency,
             method=Invoice.Method.ONLINE,
-            description=validated_data['description'],
+            description=validated_data["description"],
         )
 
         serializer = BaseInvoiceSerializer(invoice)
@@ -926,7 +906,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
 class SelfDepositViewSet(ReadOnlyModelViewSet):
     serializer_class = SelfDepositSerializer
     permission_classes = [IsAuthenticated]
-    throttle_scope = 'self'
+    throttle_scope = "self"
     queryset = Deposit.objects.all()
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     ordering_fields = ["created_at"]
@@ -947,7 +927,7 @@ class SelfWithdrawalViewSet(
     GenericViewSet,
 ):
     permission_classes = [IsAuthenticated]
-    throttle_scope = 'self'
+    throttle_scope = "self"
     queryset = Withdrawal.objects.all()
     serializer_class = SelfWithdrawalSerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]
@@ -992,16 +972,15 @@ class SelfWithdrawalViewSet(
             shops = request.user.shops  # noqa
             shops.get(id=shop.id)
         except ObjectDoesNotExist:
-            raise ValidationError(
-                message=f"{shop.name} shop does not belong to you"
-            )
+            raise ValidationError(message=f"{shop.name} shop does not belong to you")
 
         # calculate expected_crypto
         input_fiat_amount = serializer.validated_data["fiat_amount"]
-        serializer.validated_data["fiat_amount"] *= 10 ** PRICE_DECIMALS
+        serializer.validated_data["fiat_amount"] *= 10**PRICE_DECIMALS
         expected_amount = (
-            serializer.validated_data["fiat_amount"] /
-            currency.coin.price * 10 ** currency.decimals
+            serializer.validated_data["fiat_amount"]
+            / currency.coin.price
+            * 10**currency.decimals
         )
         serializer.validated_data["expected_crypto"] = expected_amount
 
@@ -1013,16 +992,19 @@ class SelfWithdrawalViewSet(
         serializer.validated_data["expected_crypto"] = expected_amount
         withdrawal = serializer.save()
 
-        real_expected_amount = expected_amount / 10 ** currency.decimals
+        real_expected_amount = expected_amount / 10**currency.decimals
         # add to queue to be processed by binance
-        withdraw_queue.publish({
-            'withdrawal_id': str(withdrawal.id),
-            'currency': currency.name,
-            'network': network.name,
-            'amount': round(real_expected_amount, currency.decimals),
-            'address': serializer.validated_data["address"],
-        })
+        withdraw_queue.publish(
+            {
+                "withdrawal_id": str(withdrawal.id),
+                "currency": currency.name,
+                "network": network.name,
+                "amount": round(real_expected_amount, currency.decimals),
+                "address": serializer.validated_data["address"],
+            }
+        )
 
         return Response(serializer.data)
+
 
 # endregion

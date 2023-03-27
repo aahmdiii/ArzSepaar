@@ -12,11 +12,7 @@ from rest_framework.fields import (
     DecimalField,
 )
 from rest_framework.relations import PrimaryKeyRelatedField
-from rest_framework.serializers import (
-    ModelSerializer,
-    Serializer,
-    CurrentUserDefault
-)
+from rest_framework.serializers import ModelSerializer, Serializer, CurrentUserDefault
 
 from backend.srvs.gateway.gateway.crypto.models import (
     Coin,
@@ -58,7 +54,7 @@ class BaseSerializer(ModelSerializer):
 
 class BaseInvoiceSerializer(Serializer):
     id: UUIDField = UUIDField(read_only=True)
-    status: CharField = CharField(source='get_status_display', read_only=True)
+    status: CharField = CharField(source="get_status_display", read_only=True)
     amount: DecimalField = DecimalField(
         source="standard_amount",
         read_only=True,
@@ -148,7 +144,7 @@ class InvoiceSerializer(BaseSerializer):
             "method",
             "status",
             "description",
-            "currency"
+            "currency",
         ]
 
 
@@ -369,6 +365,7 @@ class PublicTransactionSerializer(Serializer):
 # endregion
 # region Self
 
+
 class SelfShopSerializer(ShopSerializer):
     owner = HiddenField(default=CurrentUserDefault())
 
@@ -444,9 +441,7 @@ class SelfShopGenerateInvoiceSerializer(Serializer):
         required=False,
         default=None,
     )
-    currency: CharField = CharField(
-        default='USDTERC20'
-    )
+    currency: CharField = CharField(default="USDTERC20")
 
 
 class SelfInvoiceSerializer(BaseInvoiceSerializer):
@@ -456,7 +451,7 @@ class SelfInvoiceSerializer(BaseInvoiceSerializer):
     payment_address: CharField = CharField(read_only=True)
     payment_currency: CharField = CharField(
         read_only=True,
-        source='payment_standard_currency',
+        source="payment_standard_currency",
     )
     payment_amount: DecimalField = DecimalField(
         read_only=True,
@@ -567,10 +562,7 @@ class SelfDepositSerializer(ModelSerializer):
 
 class SelfWithdrawalSerializer(ModelSerializer):
     date: DateTimeField = DateTimeField(source="created_at", read_only=True)
-    reference: CharField = CharField(
-        source="external_reference",
-        read_only=True
-    )
+    reference: CharField = CharField(source="external_reference", read_only=True)
     crypto_amount: IntegerField = IntegerField(read_only=True)
     status: IntegerField = IntegerField(read_only=True)
     transaction_hash: CharField = CharField(read_only=True)
@@ -594,5 +586,6 @@ class SelfWithdrawalSerializer(ModelSerializer):
             "delivered_at",
             "note",
         ]
+
 
 # endregion

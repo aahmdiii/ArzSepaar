@@ -1,9 +1,19 @@
 from typing import Literal
 
-from py_crypto_hd_wallet import HdWalletBipFactory, HdWalletBip44Coins, HdWalletBipWordsNum, \
-    HdWalletBipKeys
+from py_crypto_hd_wallet import (
+    HdWalletBipFactory,
+    HdWalletBip44Coins,
+    HdWalletBipWordsNum,
+    HdWalletBipKeys,
+)
 
-from backend.types import BlockchainAdapterInterface, Wallet, Block, HashedTransaction, TimedTransaction
+from backend.types import (
+    BlockchainAdapterInterface,
+    Wallet,
+    Block,
+    HashedTransaction,
+    TimedTransaction,
+)
 from backend.libs.blockchains.bitcoin.exceptions import (
     NowNodesError,
     BlockNotFoundError,
@@ -45,13 +55,15 @@ class ZcashAdapter(BlockchainAdapterInterface):
 
     def gen_wallet(self) -> Wallet:
         hd_wallet_fact = HdWalletBipFactory(HdWalletBip44Coins.ZCASH)
-        hd_wallet = hd_wallet_fact.CreateRandom("eth_wallet", HdWalletBipWordsNum.WORDS_NUM_24)
+        hd_wallet = hd_wallet_fact.CreateRandom(
+            "eth_wallet", HdWalletBipWordsNum.WORDS_NUM_24
+        )
         hd_wallet.Generate(addr_num=0)
-        keys: HdWalletBipKeys = hd_wallet.m_dict_data['master_key']
+        keys: HdWalletBipKeys = hd_wallet.m_dict_data["master_key"]
 
         wallet = Wallet()
-        wallet.address = keys.m_dict_data['address']
-        wallet.private_key = keys.m_dict_data['wif_priv']
+        wallet.address = keys.m_dict_data["address"]
+        wallet.private_key = keys.m_dict_data["wif_priv"]
 
         return wallet
 
@@ -63,12 +75,9 @@ class ZcashAdapter(BlockchainAdapterInterface):
         if not height:
             height = self.get_height()
 
-        result = self._rpc_get(
-            method="getblock",
-            params=[str(height), 2]
-        )
+        result = self._rpc_get(method="getblock", params=[str(height), 2])
 
-        result = result['result']
+        result = result["result"]
 
         _transactions = []
         for transaction in result["tx"]:
@@ -84,14 +93,14 @@ class ZcashAdapter(BlockchainAdapterInterface):
 
         return block
 
-    def send_tx(self, *, priv_key, sender, receiver, amount, token=None, memo: int = None) -> str:
+    def send_tx(
+        self, *, priv_key, sender, receiver, amount, token=None, memo: int = None
+    ) -> str:
         utxos = self._rest_get(f"v2/utxo/{sender}")
         if len(utxos) == 0:
             raise InsufficientBalanceError("Zero UTX")
 
-        tx = self._create_tx(
-            priv_key, sender, receiver, amount, utxos
-        )
+        tx = self._create_tx(priv_key, sender, receiver, amount, utxos)
 
         result = self._rpc.call(
             method="sendrawtransaction",
@@ -109,7 +118,7 @@ class ZcashAdapter(BlockchainAdapterInterface):
         try:
             resp = self._rest.get(url=url)
         except HTTPError as e:
-            if 'height out of range' in e.strerror:
+            if "height out of range" in e.strerror:
                 raise BlockNotFoundError("block not found") from e
             else:
                 raise NetworkError(f"{e.errno}: {e.strerror}") from e
@@ -126,7 +135,7 @@ class ZcashAdapter(BlockchainAdapterInterface):
                 params=params,
             )
         except HTTPError as e:
-            if 'height out of range' in e.strerror:
+            if "height out of range" in e.strerror:
                 raise BlockNotFoundError("block not found") from e
             else:
                 raise NetworkError(f"{e.errno}: {e.strerror}") from e
@@ -154,21 +163,16 @@ class ZcashAdapter(BlockchainAdapterInterface):
             }
             transaction_inputs.append(transaction_input)
         if not transaction_inputs:
-            raise InsufficientBalanceError(f"No input transaction")
+            raise InsufficientBalanceError("No input transaction")
 
         change = balance - amount - 1000
         if change > 0:
             change_zec = change / 100000000
             amount_zec = amount / 100000000
-            outs = {
-                sender: change_zec,
-                receiver: amount_zec
-            }
+            outs = {sender: change_zec, receiver: amount_zec}
         else:
             change_zec = (amount - 1000) / 100000000
-            outs = {
-                receiver: change_zec
-            }
+            outs = {receiver: change_zec}
 
         result = self._rpc.call(
             method="createrawtransaction",
@@ -182,19 +186,19 @@ class ZcashAdapter(BlockchainAdapterInterface):
             method="signrawtransaction",
             params=[result["result"], None, [private_key], "ALL", None],
         )
-        return result["result"]['hex']
+        return result["result"]["hex"]
 
     @staticmethod
     def _parse_transaction_rpc(transaction: dict) -> list[HashedTransaction] | None:
         hash_ = transaction["txid"]
-        if len(transaction["vin"]) > 0 and 'txid' not in transaction["vin"][0]:
+        if len(transaction["vin"]) > 0 and "txid" not in transaction["vin"][0]:
             return
 
-        sender = 'PROTECTED'
+        sender = "PROTECTED"
         transactions = []
         for vout in transaction["vout"]:
-            receiver = vout['scriptPubKey']["addresses"][0]
-            amount = int(vout["value"] * 10 ** 8)
+            receiver = vout["scriptPubKey"]["addresses"][0]
+            amount = int(vout["value"] * 10**8)
 
             tx = {
                 "hash": hash_,
@@ -210,14 +214,16 @@ class ZcashAdapter(BlockchainAdapterInterface):
         return 1000
 
     def get_transactions(self, address: str) -> list[TimedTransaction]:
-        result = self._rest_get(f'v2/address/{address}')
+        result = self._rest_get(f"v2/address/{address}")
         _transactions: list[TimedTransaction] = []
-        for tx_hash in result['txids']:
-            tx_result = self._rest_get(f'v2/tx/{tx_hash}')
+        for tx_hash in result["txids"]:
+            tx_result = self._rest_get(f"v2/tx/{tx_hash}")
             txs: list[HashedTransaction] = self._parse_transaction_rest(tx_result)
             for tx in txs:
-                if tx['sender'] == address or tx['receiver'] == address:
-                    timed_tx: TimedTransaction = dict(tx) | {"time": tx_result['blockTime']}
+                if tx["sender"] == address or tx["receiver"] == address:
+                    timed_tx: TimedTransaction = dict(tx) | {
+                        "time": tx_result["blockTime"]
+                    }
                     _transactions.append(timed_tx)
 
         return _transactions

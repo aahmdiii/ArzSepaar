@@ -7,13 +7,19 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('account', '0003_alter_session_ip_address'),
+        ("account", "0003_alter_session_ip_address"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='user',
-            name='phone',
-            field=models.BigIntegerField(null=True, validators=[django.core.validators.MaxValueValidator(1e+16), django.core.validators.MinValueValidator(1)]),
+            model_name="user",
+            name="phone",
+            field=models.BigIntegerField(
+                null=True,
+                validators=[
+                    django.core.validators.MaxValueValidator(1e16),
+                    django.core.validators.MinValueValidator(1),
+                ],
+            ),
         ),
     ]

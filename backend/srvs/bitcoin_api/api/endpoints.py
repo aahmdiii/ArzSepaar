@@ -4,7 +4,7 @@ from starlette.responses import PlainTextResponse, JSONResponse, Response
 from backend.srvs.bitcoin_api.api.models import (
     BlockValidator,
     TransactionValidator,
-    AddressValidator
+    AddressValidator,
 )
 from backend.srvs.bitcoin_api.settings import (
     API_KEY,

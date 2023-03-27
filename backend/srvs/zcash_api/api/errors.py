@@ -38,5 +38,5 @@ exception_handlers = {
     NetworkError: internal_error,
     BlockNotFoundError: block_not_found_error,
     InsufficientBalanceError: insufficient_balance_error,
-    **pydantic_validation_handlers
+    **pydantic_validation_handlers,
 }

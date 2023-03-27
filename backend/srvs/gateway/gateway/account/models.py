@@ -21,11 +21,7 @@ class User(AbstractUser):
         db_index=True,
     )
     phone: BigIntegerField = BigIntegerField(
-        null=True,
-        validators=[
-            MaxValueValidator(1e16),
-            MinValueValidator(1)
-        ]
+        null=True, validators=[MaxValueValidator(1e16), MinValueValidator(1)]
     )
 
 
@@ -41,10 +37,7 @@ class Session(Model):
         db_index=True,
     )
     user: ForeignKey = ForeignKey(
-        to=User,
-        on_delete=RESTRICT,
-        related_name="login_sessions",
-        db_index=True
+        to=User, on_delete=RESTRICT, related_name="login_sessions", db_index=True
     )
     ip_address: CharField = CharField(max_length=39)
     ordering_fields = ["-created_at"]

@@ -9,9 +9,7 @@ from backend.srvs.xrp_api.api.models import (
 )
 from backend.srvs.xrp_api.settings import TESTNET
 
-xrp = XRPAdapter(
-    testnet=TESTNET
-)
+xrp = XRPAdapter(testnet=TESTNET)
 
 
 async def get_ping(request: Request) -> Response:

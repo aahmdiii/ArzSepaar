@@ -18,7 +18,11 @@ from backend.srvs.binance_api.settings import (
 )
 
 if TEST_API_KEY or TEST_SECRET_KEY:
-    client = Spot(base_url='https://testnet.binance.vision', key=TEST_API_KEY, secret=TEST_SECRET_KEY)
+    client = Spot(
+        base_url="https://testnet.binance.vision",
+        key=TEST_API_KEY,
+        secret=TEST_SECRET_KEY,
+    )
 else:
     client = Spot(key=API_KEY, secret=SECRET_KEY)
 
@@ -54,10 +58,10 @@ async def post_order(request: Request) -> Response:
     body = await request.json()
     validated = OrderValidator(**body)
     params = {
-        'symbol': f'{validated.symbol}USDT',
-        'side': validated.side,
-        'type': 'MARKET',
-        'quantity': validated.quantity,
+        "symbol": f"{validated.symbol}USDT",
+        "side": validated.side,
+        "type": "MARKET",
+        "quantity": validated.quantity,
     }
 
     data = client.new_order(**params)
@@ -68,11 +72,11 @@ async def post_withdraw(request: Request) -> Response:
     body = await request.json()
     validated = WithdrawValidator(**body)
     params = {
-        'coin': validated.currency,
-        'network': validated.network,
-        'amount': validated.amount,
-        'address': validated.address,
-        'withdrawOrderId': validated.tracking_code
+        "coin": validated.currency,
+        "network": validated.network,
+        "amount": validated.amount,
+        "address": validated.address,
+        "withdrawOrderId": validated.tracking_code,
     }
     data = client.withdraw(**params)
     return JSONResponse(data)
@@ -81,7 +85,7 @@ async def post_withdraw(request: Request) -> Response:
 async def get_withdraw(request: Request) -> Response:
     validated = WithdrawDetailsValidator(**dict(request.path_params))
     params = {
-        'withdrawOrderId': validated.tracking_code,
+        "withdrawOrderId": validated.tracking_code,
     }
 
     data = client.withdraw_history(**params)
@@ -97,8 +101,8 @@ async def get_deposit_address(request: Request) -> Response:
     validated = DepositAddressValidator(**dict(request.query_params))
 
     params = {
-        'coin': validated.currency,
-        'network': validated.network,
+        "coin": validated.currency,
+        "network": validated.network,
     }
 
     data = client.deposit_address(**params)

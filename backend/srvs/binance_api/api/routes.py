@@ -12,21 +12,17 @@ from backend.srvs.binance_api.api.endpoints import (
 )
 
 routes = [
-    Route(path='/ping/', endpoint=get_ping, methods=['GET']),
-    Route(path='/balance/', endpoint=get_balance, methods=['GET']),
-    Route(path='/price/', endpoint=get_price, methods=['GET']),
-    Route(path='/order/', endpoint=post_order, methods=['POST']),
+    Route(path="/ping/", endpoint=get_ping, methods=["GET"]),
+    Route(path="/balance/", endpoint=get_balance, methods=["GET"]),
+    Route(path="/price/", endpoint=get_price, methods=["GET"]),
+    Route(path="/order/", endpoint=post_order, methods=["POST"]),
     Mount(
-        path='/withdraw',
+        path="/withdraw",
         routes=[
-            Route(path='/{tracking_code}/', endpoint=get_withdraw, methods=['GET']),
-            Route(path='/', endpoint=post_withdraw, methods=['POST']),
-        ]
+            Route(path="/{tracking_code}/", endpoint=get_withdraw, methods=["GET"]),
+            Route(path="/", endpoint=post_withdraw, methods=["POST"]),
+        ],
     ),
-    Route(
-        path='/deposit-address/',
-        endpoint=get_deposit_address,
-        methods=['GET']
-    ),
-    Route(path='/get_all_currencies/', endpoint=get_all_currencies, methods=['GET']),
+    Route(path="/deposit-address/", endpoint=get_deposit_address, methods=["GET"]),
+    Route(path="/get_all_currencies/", endpoint=get_all_currencies, methods=["GET"]),
 ]

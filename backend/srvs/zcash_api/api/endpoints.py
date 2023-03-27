@@ -5,7 +5,7 @@ from backend.libs.blockchains.zcash import ZcashAdapter
 from backend.srvs.zcash_api.api.models import (
     BlockValidator,
     TransactionValidator,
-    AddressValidator
+    AddressValidator,
 )
 from backend.srvs.zcash_api.settings import (
     API_KEY,

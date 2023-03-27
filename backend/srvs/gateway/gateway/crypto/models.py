@@ -101,7 +101,7 @@ class BaseAbstractModel(Model):
 
 
 class ShopManager(Manager):
-    def get_by_natural_key(self, name: str) -> 'Shop':
+    def get_by_natural_key(self, name: str) -> "Shop":
         return self.get(name=name)
 
 
@@ -136,7 +136,7 @@ class Shop(BaseAbstractModel):
         return self.name
 
     def natural_key(self) -> tuple:
-        return self.name,
+        return (self.name,)
 
 
 class NetworkManager(Manager):
@@ -146,10 +146,10 @@ class NetworkManager(Manager):
 
 class Network(BaseAbstractModel):
     name: TextField[str] = TextField(unique=True)
-    native_coin: OneToOneField['Coin'] = OneToOneField(
-        to='Coin',
+    native_coin: OneToOneField["Coin"] = OneToOneField(
+        to="Coin",
         on_delete=RESTRICT,
-        related_name='native_network',
+        related_name="native_network",
         null=True,
     )
     hot_wallet: TextField[str] = TextField()
@@ -172,7 +172,7 @@ class Network(BaseAbstractModel):
         return self.name
 
     def natural_key(self) -> tuple:
-        return self.name,
+        return (self.name,)
 
     @property
     def async_blockchain_adapter(self) -> AsyncBlockchainAdapter:
@@ -206,7 +206,7 @@ class Coin(BaseAbstractModel):
     networks: ManyToManyField[List[Network]] = ManyToManyField(
         to=Network,
         related_name="currencies",
-        through='Currency',
+        through="Currency",
     )
     price: DecimalField[Decimal] = DecimalField(
         max_digits=PRICE_MAX_DIGITS + PRICE_DECIMALS,
@@ -220,11 +220,11 @@ class Coin(BaseAbstractModel):
         return f"{self.name} ({self.code})"
 
     def natural_key(self) -> tuple:
-        return self.code,
+        return (self.code,)
 
     @property
     def standard_price(self) -> float:
-        return self.price / 10 ** PRICE_DECIMALS
+        return self.price / 10**PRICE_DECIMALS
 
 
 class Currency(BaseAbstractModel):
@@ -429,34 +429,18 @@ class Invoice(BaseAbstractModel):
 
     def update_status(self):
         deposits = self.payment.deposits
-        total_deposit = deposits.aggregate(Sum('amount'))['amount__sum'] or 0
+        total_deposit = deposits.aggregate(Sum("amount"))["amount__sum"] or 0
         if total_deposit > 0:
-            first_deposit_date = deposits.aggregate(
-                Min('block_date')
-            )['block_date__min']
-            deposit_count = deposits.aggregate(
-                Count('block_date')
-            )['block_date__count']
+            first_deposit_date = deposits.aggregate(Min("block_date"))[
+                "block_date__min"
+            ]
+            deposit_count = deposits.aggregate(Count("block_date"))["block_date__count"]
 
-            overpaid = (
-                total_deposit >
-                (
-                    self.payment.amount +
-                    (
-                        self.payment.amount *
-                        self.overpaid_threshold
-                    )
-                )
+            overpaid = total_deposit > (
+                self.payment.amount + (self.payment.amount * self.overpaid_threshold)
             )
-            underpaid = (
-                total_deposit <
-                (
-                    self.payment.amount -
-                    (
-                        self.payment.amount *
-                        self.underpaid_threshold
-                    )
-                )
+            underpaid = total_deposit < (
+                self.payment.amount - (self.payment.amount * self.underpaid_threshold)
             )
             delayed = first_deposit_date > self.payment.due_date
             multiple = deposit_count > 1
@@ -471,70 +455,67 @@ class Invoice(BaseAbstractModel):
                 self.status = Invoice.Status.OVERPAID
             else:
                 self.status = Invoice.Status.COMPLETED
-        elif (
-            hasattr(self, 'payment') and
-            self.payment.due_date < timezone.now()
-        ):
+        elif hasattr(self, "payment") and self.payment.due_date < timezone.now():
             self.status = Invoice.Status.EXPIRED
 
         self.save()
 
     @property
     def standard_amount(self) -> float:
-        return float(self.amount / (10 ** self.currency.coin.decimals))
+        return float(self.amount / (10**self.currency.coin.decimals))
 
     @property
-    def payment(self) -> 'Payment':
+    def payment(self) -> "Payment":
         raise NotImplementedError()
 
     @property
     def payment_address(self) -> str | None:
-        if hasattr(self, 'payment'):
+        if hasattr(self, "payment"):
             return self.payment.address
 
     @property
     def payment_currency_name(self) -> str | None:
-        if hasattr(self, 'payment'):
+        if hasattr(self, "payment"):
             return self.payment.currency.name
 
     @property
     def payment_standard_amount(self) -> float | None:
-        if hasattr(self, 'payment'):
+        if hasattr(self, "payment"):
             return self.payment.standard_amount
 
     @property
     def payment_standard_received_amount(self) -> float | None:
-        if hasattr(self, 'payment'):
+        if hasattr(self, "payment"):
             return self.payment.standard_received_amount
 
     @property
     def payment_standard_outcome_amount(self) -> float | None:
-        if hasattr(self, 'payment'):
+        if hasattr(self, "payment"):
             return self.payment.standard_outcome_amount
 
     @property
     def payment_fixed_rate(self) -> bool | None:
-        if hasattr(self, 'payment'):
+        if hasattr(self, "payment"):
             return self.payment.fixed_rate
 
     @property
     def payment_fee_paid_by_user(self) -> bool | None:
-        if hasattr(self, 'payment'):
+        if hasattr(self, "payment"):
             return self.payment.fee_paid_by_user
 
     @property
     def payment_rate(self) -> float | None:
-        if hasattr(self, 'payment'):
+        if hasattr(self, "payment"):
             return self.payment.rate
 
     @property
     def deposit_hash(self) -> str | None:
-        if hasattr(self, 'payment'):
+        if hasattr(self, "payment"):
             return self.payment.deposit_hash
 
     @property
     def deposited_at(self) -> DateTimeField | None:
-        if hasattr(self, 'payment'):
+        if hasattr(self, "payment"):
             return self.payment.deposited_at
 
 
@@ -655,19 +636,19 @@ class Payment(BaseAbstractModel):
         return self.deposits.first().block_date
 
     @property
-    def deposits(self) -> ManyToManyField[List['Deposit']]:
+    def deposits(self) -> ManyToManyField[List["Deposit"]]:
         raise NotImplementedError()
 
     @property
-    def transfers(self) -> ManyToManyField[List['Transfer']]:
+    def transfers(self) -> ManyToManyField[List["Transfer"]]:
         raise NotImplementedError()
 
     @property
-    def loans(self) -> ManyToManyField[List['Loan']]:
+    def loans(self) -> ManyToManyField[List["Loan"]]:
         raise NotImplementedError()
 
     @property
-    def repays(self) -> ManyToManyField[List['Repay']]:
+    def repays(self) -> ManyToManyField[List["Repay"]]:
         raise NotImplementedError()
 
     @property
@@ -680,12 +661,8 @@ class Payment(BaseAbstractModel):
 
     @property
     def balance(self) -> int:
-        total_transfer = self.transfers.aggregate(
-            Sum('amount')
-        )['amount__sum'] or 0
-        total_deposit = self.deposits.aggregate(
-            Sum('amount')
-        )['amount__sum'] or 0
+        total_transfer = self.transfers.aggregate(Sum("amount"))["amount__sum"] or 0
+        total_deposit = self.deposits.aggregate(Sum("amount"))["amount__sum"] or 0
 
         return total_deposit - total_transfer
 
@@ -696,21 +673,21 @@ class Payment(BaseAbstractModel):
 
         for tx in transactions:
             deposit_condition = (
-                self.address == tx['receiver'] and
-                self.currency.coin.code == tx['currency'] and
-                self.enough(int(tx['amount']))
+                self.address == tx["receiver"]
+                and self.currency.coin.code == tx["currency"]
+                and self.enough(int(tx["amount"]))
             )
             transfer_condition = (
-                self.address == tx['sender'] and
-                self.currency.coin.code == tx['currency']
+                self.address == tx["sender"]
+                and self.currency.coin.code == tx["currency"]
             )
             loan_condition = (
-                self.currency.network.bank_wallet == tx['sender'] and
-                tx['currency'] == self.currency.network.native_coin.code
+                self.currency.network.bank_wallet == tx["sender"]
+                and tx["currency"] == self.currency.network.native_coin.code
             )
             repay_condition = (
-                self.currency.network.bank_wallet == tx['receiver'] and
-                self.currency.network.native_coin.code == tx['currency']
+                self.currency.network.bank_wallet == tx["receiver"]
+                and self.currency.network.native_coin.code == tx["currency"]
             )
 
             if deposit_condition:
@@ -727,10 +704,10 @@ class Payment(BaseAbstractModel):
             try:
                 block_date = timezone.datetime.fromtimestamp(tx["time"])
                 transaction = {
-                    "transaction_hash": tx['hash'],
-                    "sender": tx['sender'],
-                    "receiver": tx['receiver'],
-                    "amount": int(tx['amount']),
+                    "transaction_hash": tx["hash"],
+                    "sender": tx["sender"],
+                    "receiver": tx["receiver"],
+                    "amount": int(tx["amount"]),
                     "currency": self.currency,
                     "block_date": block_date,
                     "payment": self,
@@ -741,11 +718,11 @@ class Payment(BaseAbstractModel):
 
     def standardize_crypto(self, crypto_amount: Decimal) -> float:
         decimals: int = self.currency.coin.decimals
-        return float(crypto_amount / (10 ** decimals))
+        return float(crypto_amount / (10**decimals))
 
     def transfer(self):
         if not self.currency.native and not self.loans.exists():
-            raise InsufficientNativeCurrency(detail='Not enough native currency')
+            raise InsufficientNativeCurrency(detail="Not enough native currency")
 
         if self.enough(self.balance):
             transaction = {
@@ -759,7 +736,7 @@ class Payment(BaseAbstractModel):
 
     def loan(self):
         if self.currency.native:
-            raise InvalidCurrency(detail='Native currency cant have loan')
+            raise InvalidCurrency(detail="Native currency cant have loan")
 
         if self.enough(self.balance):
             transaction = {
@@ -777,7 +754,7 @@ class Payment(BaseAbstractModel):
 
     def repay(self):
         if self.currency.native:
-            raise InvalidCurrency(detail='Native currency cant have repay')
+            raise InvalidCurrency(detail="Native currency cant have repay")
 
         sleep(9)  # TODO: remove this after implementation of block confirmation
 
@@ -825,38 +802,30 @@ class Payment(BaseAbstractModel):
             currency: Currency = self.currency
             fee = currency.fee
             if not currency.native:
-                native_currency = Currency.objects.get(coin=currency.network.native_coin)
+                native_currency = Currency.objects.get(
+                    coin=currency.network.native_coin
+                )
                 fee += native_currency.fee * 2
 
                 # Convert decimal points from native coin to payment coin
-                fee = fee / 10 ** currency.network.native_coin.decimals
-                fee = fee * 10 ** currency.coin.decimals
+                fee = fee / 10**currency.network.native_coin.decimals
+                fee = fee * 10**currency.coin.decimals
 
             # We calculate exchange rate between invoice currency and payment
             # currency and store it, because it is going to change over time.
-            rate = (
-                invoice.currency.coin.price /
-                currency.coin.price
-            )
+            rate = invoice.currency.coin.price / currency.coin.price
             self.rate = rate
 
             # This the base amount of the payment, without fee and commission
             base_amount = (
-                (
-                    invoice.amount /
-                    (
-                        10 ** invoice.currency.coin.decimals
-                    )
-                )
-                * 10 ** self.currency.coin.decimals * rate
+                (invoice.amount / (10**invoice.currency.coin.decimals))
+                * 10**self.currency.coin.decimals
+                * rate
             )
 
             # We have to consider exchange rate between native coin and coin
             # because "fee" currency is same as native coin
-            native_rate = (
-                currency.network.native_coin.price /
-                currency.coin.price
-            )
+            native_rate = currency.network.native_coin.price / currency.coin.price
             self.fee = fee * native_rate
 
             # We include network fluctuate in commission
@@ -873,7 +842,7 @@ class Payment(BaseAbstractModel):
             decimal_diff = currency.coin.decimals - ROUND_DECIMAL
             denominator = 1
             if decimal_diff > 0:
-                denominator = 10 ** decimal_diff
+                denominator = 10**decimal_diff
             total_amount = (total_amount // denominator) * denominator
 
             self.amount = total_amount

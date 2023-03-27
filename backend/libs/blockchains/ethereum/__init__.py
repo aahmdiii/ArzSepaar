@@ -16,7 +16,13 @@ from backend.libs.blockchains.ethereum.exceptions import NetworkError, NowNodesE
 from backend.libs.networks.http import HTTPError
 from backend.libs.networks.rest import Rest
 
-from backend.types import BlockchainAdapterInterface, Wallet, Block, HashedTransaction, TimedTransaction
+from backend.types import (
+    BlockchainAdapterInterface,
+    Wallet,
+    Block,
+    HashedTransaction,
+    TimedTransaction,
+)
 
 CONTRACT_ADDRESSES: dict = {
     "ETH": {
@@ -25,7 +31,7 @@ CONTRACT_ADDRESSES: dict = {
     "BNB": {
         "BUSD": "0xe9e7CEA3DedcA5984780Bafc599bD69ADd087D56",
         "USDT": "0x55d398326f99059fF775485246999027B3197955",
-    }
+    },
 }
 
 
@@ -35,36 +41,26 @@ class EthereumAdapter(BlockchainAdapterInterface):
 
     w3: Web3
     chain_id: int = 56
-    abi: str = json.dumps([
-        {
-            "constant": False,
-            "inputs": [
-                {
-                    "internalType": "address",
-                    "name": "recipient",
-                    "type": "address"
-                },
-                {
-                    "internalType": "uint256",
-                    "name": "amount",
-                    "type": "uint256"
-                }
-            ],
-            "name": "transfer",
-            "outputs": [
-                {
-                    "internalType": "bool",
-                    "name": "",
-                    "type": "bool"
-                }
-            ],
-            "payable": False,
-            "stateMutability": "nonpayable",
-            "type": "function"
-        }
-    ])
+    abi: str = json.dumps(
+        [
+            {
+                "constant": False,
+                "inputs": [
+                    {"internalType": "address", "name": "recipient", "type": "address"},
+                    {"internalType": "uint256", "name": "amount", "type": "uint256"},
+                ],
+                "name": "transfer",
+                "outputs": [{"internalType": "bool", "name": "", "type": "bool"}],
+                "payable": False,
+                "stateMutability": "nonpayable",
+                "type": "function",
+            }
+        ]
+    )
 
-    def __init__(self, rpc_url: str, rest_url: str, api_key: str, chain_id: int, network: str):
+    def __init__(
+        self, rpc_url: str, rest_url: str, api_key: str, chain_id: int, network: str
+    ):
         url = urljoin(rpc_url, api_key)
         self.w3 = Web3(Web3.HTTPProvider(url))
         self.w3.middleware_onion.inject(geth_poa_middleware, layer=0)
@@ -112,8 +108,16 @@ class EthereumAdapter(BlockchainAdapterInterface):
 
         return block
 
-    def send_tx(self, *, priv_key: str, sender: str, receiver: str, amount: int, currency: str = "",
-                memo: int = None) -> str:
+    def send_tx(
+        self,
+        *,
+        priv_key: str,
+        sender: str,
+        receiver: str,
+        amount: int,
+        currency: str = "",
+        memo: int = None,
+    ) -> str:
         account: LocalAccount = self.w3.eth.account.from_key(priv_key)
         gas_price = self.w3.eth.gas_price
         tx_dict: dict = {
@@ -143,7 +147,9 @@ class EthereumAdapter(BlockchainAdapterInterface):
             gas: Wei = Wei(self.w3.eth.estimate_gas(tx_dict))
             tx_dict["gas"] = gas
 
-        tx_signed: SignedTransaction = self.w3.eth.account.sign_transaction(tx_dict, account.__bytes__())
+        tx_signed: SignedTransaction = self.w3.eth.account.sign_transaction(
+            tx_dict, account.__bytes__()
+        )
 
         tx: HexBytes = self.w3.eth.send_raw_transaction(tx_signed.rawTransaction)
         tx_hash: HexStr = self.w3.to_hex(tx)
@@ -153,24 +159,24 @@ class EthereumAdapter(BlockchainAdapterInterface):
     def _parse_transaction(self, transaction: TxData) -> HashedTransaction | None:
         hash_ = self.w3.to_hex(transaction["hash"])
 
-        if not transaction['to']:
+        if not transaction["to"]:
             return
 
         if transaction["input"] == "0x":
             return {
                 "hash": hash_,
                 "sender": Web3.to_checksum_address(transaction["from"]),
-                "receiver": Web3.to_checksum_address(transaction['to']),
-                "amount": transaction['value'],
+                "receiver": Web3.to_checksum_address(transaction["to"]),
+                "amount": transaction["value"],
                 "currency": self.network,
             }
 
         data = transaction["input"]
-        contract_address = transaction['to']
+        contract_address = transaction["to"]
         if contract_address not in CONTRACT_ADDRESSES[self.network].values():
             return
 
-        if data[0:10] != '0xa9059cbb':
+        if data[0:10] != "0xa9059cbb":
             return
 
         # first 10 characters are the method ID, but we only need arguments
@@ -178,35 +184,43 @@ class EthereumAdapter(BlockchainAdapterInterface):
 
         # if address start with 41, we have to remove it to prevent padding error
         if "41" == args[22:24]:
-            args = args.replace('41', '00', 1)
+            args = args.replace("41", "00", 1)
 
         args_bytes = bytes.fromhex(args)
-        types = ['address', 'uint256']
+        types = ["address", "uint256"]
         to, amount = decode(types, args_bytes)
 
         return {
             "hash": hash_,
-            'sender': Web3.to_checksum_address(transaction["from"]),
-            'receiver': Web3.to_checksum_address(to),
-            'amount': amount,
+            "sender": Web3.to_checksum_address(transaction["from"]),
+            "receiver": Web3.to_checksum_address(to),
+            "amount": amount,
             "currency": self.CONTRACT_ADDRESSES_REVERSED[contract_address],
         }
 
-    def _generate_contract_tx_dict(self, account: LocalAccount, to: str, value: int, contract_address: str) -> dict:
-        contract_address: ChecksumAddress = self.w3.to_checksum_address(contract_address)
-        contract: Contract = self.w3.eth.contract(address=contract_address, abi=self.abi)
+    def _generate_contract_tx_dict(
+        self, account: LocalAccount, to: str, value: int, contract_address: str
+    ) -> dict:
+        contract_address: ChecksumAddress = self.w3.to_checksum_address(
+            contract_address
+        )
+        contract: Contract = self.w3.eth.contract(
+            address=contract_address, abi=self.abi
+        )
 
         transfer_func: ContractFunction = contract.functions.transfer(
             to,
             value,
         )
 
-        return transfer_func.build_transaction({
-            "nonce": self.w3.eth.get_transaction_count(account.address),
-            "gasPrice": self.w3.eth.gas_price,
-            "from": account.address,
-            "chainId": self.chain_id,
-        })
+        return transfer_func.build_transaction(
+            {
+                "nonce": self.w3.eth.get_transaction_count(account.address),
+                "gasPrice": self.w3.eth.gas_price,
+                "from": account.address,
+                "chainId": self.chain_id,
+            }
+        )
 
     def get_fee(self, token: str = None) -> int:
         gas_price = self.w3.eth.gas_price
@@ -220,11 +234,11 @@ class EthereumAdapter(BlockchainAdapterInterface):
         return balance
 
     def get_transactions(self, address: str) -> list[TimedTransaction]:
-        result = self._rest_get(f'address/{address}?details=txs')
+        result = self._rest_get(f"address/{address}?details=txs")
         transactions = []
-        if 'transactions' not in result:
+        if "transactions" not in result:
             return transactions
-        result = result['transactions']
+        result = result["transactions"]
         for transaction in result:
             tx = self._parse_transaction_(transaction)
             if not tx:
@@ -244,26 +258,26 @@ class EthereumAdapter(BlockchainAdapterInterface):
         return resp
 
     def _parse_transaction_(self, transaction: TxData) -> TimedTransaction | None:
-        hash_ = transaction['txid']
-        vin = transaction['vin'][0]
-        vout = transaction['vout'][0]
-        time = transaction['blockTime']
-        if 'tokenTransfers' not in transaction:
+        hash_ = transaction["txid"]
+        vin = transaction["vin"][0]
+        vout = transaction["vout"][0]
+        time = transaction["blockTime"]
+        if "tokenTransfers" not in transaction:
             return {
                 "hash": hash_,
                 "sender": Web3.to_checksum_address(vin["addresses"][0]),
                 "receiver": Web3.to_checksum_address(vout["addresses"][0]),
-                "amount": vout['value'],
+                "amount": vout["value"],
                 "currency": self.network,
-                "time": time
+                "time": time,
             }
 
-        data = transaction["ethereumSpecific"]['data']
+        data = transaction["ethereumSpecific"]["data"]
         contract_address = vout["addresses"][0]
         if contract_address not in CONTRACT_ADDRESSES[self.network].values():
             return
 
-        if data[0:10] != '0xa9059cbb':
+        if data[0:10] != "0xa9059cbb":
             return
 
         # first 10 characters are the method ID, but we only need arguments
@@ -271,17 +285,17 @@ class EthereumAdapter(BlockchainAdapterInterface):
 
         # if address start with 41, we have to remove it to prevent padding error
         if "41" == args[22:24]:
-            args = args.replace('41', '00', 1)
+            args = args.replace("41", "00", 1)
 
         args_bytes = bytes.fromhex(args)
-        types = ['address', 'uint256']
+        types = ["address", "uint256"]
         to, amount = decode(types, args_bytes)
 
         return {
             "hash": hash_,
-            'sender': Web3.to_checksum_address(vin["addresses"][0]),
-            'receiver': Web3.to_checksum_address(to),
-            'amount': amount,
+            "sender": Web3.to_checksum_address(vin["addresses"][0]),
+            "receiver": Web3.to_checksum_address(to),
+            "amount": amount,
             "currency": self.CONTRACT_ADDRESSES_REVERSED[contract_address],
-            "time": time
+            "time": time,
         }

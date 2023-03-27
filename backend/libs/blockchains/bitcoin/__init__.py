@@ -1,21 +1,25 @@
 from enum import Enum
 from typing import Literal
 
-import bitcoinlib.scripts
 from bitcoinlib.keys import HDKey, Key  # type: ignore
 from bitcoinlib.services.services import Service  # type: ignore
 from bitcoinlib.transactions import (  # type: ignore
     Input,
     Transaction as BitcoinTransaction,
 )
-from bitcoinlib.values import Value  # type: ignore
 from bitcoinlib.wallets import (  # type: ignore
     Wallet as BitcoinWallet,
     wallet_delete,
     wallet_delete_if_exists,
 )
 
-from backend.types import BlockchainAdapterInterface, Wallet, Block, HashedTransaction, TimedTransaction
+from backend.types import (
+    BlockchainAdapterInterface,
+    Wallet,
+    Block,
+    HashedTransaction,
+    TimedTransaction,
+)
 from backend.libs.blockchains.bitcoin.exceptions import (
     NowNodesError,
     BlockNotFoundError,
@@ -53,15 +57,15 @@ class RpcProviders(Enum):
 class BitcoinAdapter(BlockchainAdapterInterface):
     witness_type: Literal["segwit", "p2sh-segwit", "legacy"] | None
     network: Literal[
-                 "bitcoin",
-                 "testnet",
-                 "dogecoin",
-                 "dogecoin_testnet",
-                 "litecoin",
-                 "litecoin_testnet",
-                 "dash",
-                 "dash_testnet"
-             ] | None
+        "bitcoin",
+        "testnet",
+        "dogecoin",
+        "dogecoin_testnet",
+        "litecoin",
+        "litecoin_testnet",
+        "dash",
+        "dash_testnet",
+    ] | None
     symbol: str
     fee: int = None
 
@@ -77,7 +81,7 @@ class BitcoinAdapter(BlockchainAdapterInterface):
             "litecoin",
             "litecoin_testnet",
             "dash",
-            "dash_testnet"
+            "dash_testnet",
         ],
         base_url: str,
         rpc_base_url: str,
@@ -113,45 +117,32 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         return wallet
 
     def get_height(self) -> int:
-        blockchain_info = self._rpc_get(
-            method="getblockchaininfo",
-            params=[]
-        )
-        return blockchain_info['result']['blocks']
+        blockchain_info = self._rpc_get(method="getblockchaininfo", params=[])
+        return blockchain_info["result"]["blocks"]
         # resp = self._rest_get("")
         # return resp["blockbook"]["bestHeight"]
 
     def get_block(self, height: int = None) -> Block:
         if not height:
             height = self.get_height()
-        block_hash = self._rpc_get(
-            method="getblockhash",
-            params=[height]
-        )
+        block_hash = self._rpc_get(method="getblockhash", params=[height])
 
         txs = []
-        if self.symbol == 'DOGE':
-            block_info = self._rpc_get(
-                method="getblock",
-                params=[block_hash['result']]
-            )
-            result = block_info['result']
-            for tx in result['tx']:
-                tx_info = self._rpc_get(
-                    method="getrawtransaction",
-                    params=[tx]
-                )
-                tx_obj = BitcoinTransaction.parse(tx_info['result'])
+        if self.symbol == "DOGE":
+            block_info = self._rpc_get(method="getblock", params=[block_hash["result"]])
+            result = block_info["result"]
+            for tx in result["tx"]:
+                tx_info = self._rpc_get(method="getrawtransaction", params=[tx])
+                tx_obj = BitcoinTransaction.parse(tx_info["result"])
                 txs.append(tx_obj)
         else:
             block_info = self._rpc_get(
-                method="getblock",
-                params=[block_hash['result'], 2]
+                method="getblock", params=[block_hash["result"], 2]
             )
-            result = block_info['result']
-            for tx in result['tx']:
+            result = block_info["result"]
+            for tx in result["tx"]:
                 try:
-                    tx_obj = BitcoinTransaction.parse(tx['hex'])
+                    tx_obj = BitcoinTransaction.parse(tx["hex"])
                     txs.append(tx_obj)
                 except Exception as e:
                     print(e)
@@ -170,14 +161,14 @@ class BitcoinAdapter(BlockchainAdapterInterface):
 
         return block
 
-    def send_tx(self, *, priv_key, sender, receiver, amount, token=None, memo: int = None) -> str:
+    def send_tx(
+        self, *, priv_key, sender, receiver, amount, token=None, memo: int = None
+    ) -> str:
         utxos = self._rest_get(f"v2/utxo/{sender}")
         if len(utxos) == 0:
             raise InsufficientBalanceError("Zero UTX")
 
-        tx = self._create_tx(
-            priv_key, sender, receiver, amount, utxos
-        )
+        tx = self._create_tx(priv_key, sender, receiver, amount, utxos)
 
         result = self._rpc.call(
             method="sendrawtransaction",
@@ -195,7 +186,7 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         try:
             resp = self._rest.get(url=url)
         except HTTPError as e:
-            if 'Block not found' in e.strerror:
+            if "Block not found" in e.strerror:
                 raise BlockNotFoundError("block not found") from e
             else:
                 raise NetworkError(f"{e.errno}: {e.strerror}") from e
@@ -212,7 +203,7 @@ class BitcoinAdapter(BlockchainAdapterInterface):
                 params=params,
             )
         except HTTPError as e:
-            if 'height out of range' in e.strerror:
+            if "height out of range" in e.strerror:
                 raise BlockNotFoundError("block not found") from e
             else:
                 raise NetworkError(f"{e.errno}: {e.strerror}") from e
@@ -247,7 +238,7 @@ class BitcoinAdapter(BlockchainAdapterInterface):
             transaction_inputs.append(transaction_input)
 
         if not transaction_inputs:
-            raise InsufficientBalanceError(f"No input transaction")
+            raise InsufficientBalanceError("No input transaction")
 
         fee = self.fee
         if self.fee is None:
@@ -275,9 +266,11 @@ class BitcoinAdapter(BlockchainAdapterInterface):
 
         return transaction
 
-    def _parse_transaction_rpc(self, transaction: BitcoinTransaction) -> list[HashedTransaction] | None:
+    def _parse_transaction_rpc(
+        self, transaction: BitcoinTransaction
+    ) -> list[HashedTransaction] | None:
         hash_ = transaction.txid
-        if len(transaction.inputs) > 0 and transaction.inputs[0].address == '':
+        if len(transaction.inputs) > 0 and transaction.inputs[0].address == "":
             return
 
         sender = transaction.inputs[0].address
@@ -328,23 +321,23 @@ class BitcoinAdapter(BlockchainAdapterInterface):
     def get_fee(self, token: str = None) -> int:
         fee = self.fee
         if self.fee is None:
-            fee = Service(network=self.network).estimatefee(
-                4, priority="medium"
-            )
+            fee = Service(network=self.network).estimatefee(4, priority="medium")
         return fee
 
     def get_transactions(self, address: str) -> list[TimedTransaction]:
-        result = self._rest_get(f'v2/address/{address}')
+        result = self._rest_get(f"v2/address/{address}")
         _transactions: list[TimedTransaction] = []
-        if 'txids' not in result:
+        if "txids" not in result:
             return _transactions
 
-        for tx_hash in result['txids']:
-            tx_result = self._rest_get(f'v2/tx/{tx_hash}')
+        for tx_hash in result["txids"]:
+            tx_result = self._rest_get(f"v2/tx/{tx_hash}")
             txs: list[HashedTransaction] = self._parse_transaction(tx_result)
             for tx in txs:
-                if tx['sender'] == address or tx['receiver'] == address:
-                    timed_tx: TimedTransaction = dict(tx) | {"time": tx_result['blockTime']}
+                if tx["sender"] == address or tx["receiver"] == address:
+                    timed_tx: TimedTransaction = dict(tx) | {
+                        "time": tx_result["blockTime"]
+                    }
                     _transactions.append(timed_tx)
 
         return _transactions

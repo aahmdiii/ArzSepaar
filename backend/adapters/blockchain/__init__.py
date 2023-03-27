@@ -48,7 +48,7 @@ class BlockchainAdapter:
 
     def get_balance(self, address: str) -> int:
         result = self.rest.get(url=f"/balance/?address={address}")
-        return result['balance']
+        return result["balance"]
 
     def get_transaction(self, address: str) -> list[TimedTransaction]:
         result = self.rest.get(url=f"/transaction/?address={address}")
@@ -59,7 +59,7 @@ class BlockchainAdapter:
         return result["fee"]
 
     def get_wallet(self) -> dict:
-        result = self.rest.get(url=f"/wallet/?")
+        result = self.rest.get(url="/wallet/?")
         return result
 
 
@@ -72,13 +72,17 @@ class AsyncBlockchainAdapter:
         )
 
     def send_transaction(self, transaction: PrivateTransaction) -> None:
-        self.rabbit.publish({
-            'function': 'send_transaction',
-            'payload': transaction,
-        })
+        self.rabbit.publish(
+            {
+                "function": "send_transaction",
+                "payload": transaction,
+            }
+        )
 
     def send_bank_transaction(self, transaction: BankTransaction) -> None:
-        self.rabbit.publish({
-            'function': 'send_bank_transaction',
-            'payload': transaction,
-        })
+        self.rabbit.publish(
+            {
+                "function": "send_bank_transaction",
+                "payload": transaction,
+            }
+        )

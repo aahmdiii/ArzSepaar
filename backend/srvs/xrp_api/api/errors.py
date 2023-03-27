@@ -6,7 +6,8 @@ from backend.libs.blockchains.xrp.exceptions import (
     NetworkError,
     BlockChainError,
     BlockNotFoundError,
-    InsufficientBalanceError, BlockNotValidatedError,
+    InsufficientBalanceError,
+    BlockNotValidatedError,
 )
 from backend.libs.rest.errors import pydantic_validation_handlers
 
@@ -46,5 +47,5 @@ exception_handlers = {
     BlockNotFoundError: block_not_found_error,
     BlockNotValidatedError: block_not_validated_error,
     InsufficientBalanceError: insufficient_balance_error,
-    **pydantic_validation_handlers
+    **pydantic_validation_handlers,
 }

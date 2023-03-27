@@ -6,18 +6,18 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('crypto', '0005_remove_shop_unique_lower_name'),
+        ("crypto", "0005_remove_shop_unique_lower_name"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='payment',
-            name='completed_at',
+            model_name="payment",
+            name="completed_at",
             field=models.DateTimeField(blank=True, null=True),
         ),
         migrations.AlterField(
-            model_name='payment',
-            name='expired_at',
+            model_name="payment",
+            name="expired_at",
             field=models.DateTimeField(blank=True, null=True),
         ),
     ]

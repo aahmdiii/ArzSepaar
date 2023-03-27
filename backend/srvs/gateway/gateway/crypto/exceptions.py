@@ -4,47 +4,47 @@ from rest_framework.exceptions import APIException
 
 class ServiceUnavailable(APIException):
     status_code = status.HTTP_503_SERVICE_UNAVAILABLE
-    default_detail = 'service temporarily unavailable, try again later.'
-    default_code = 'service_unavailable'
+    default_detail = "service temporarily unavailable, try again later."
+    default_code = "service_unavailable"
 
 
 class InvalidCurrency(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
-    default_detail = 'this currency is not valid'
-    default_code = 'invalid_currency'
+    default_detail = "this currency is not valid"
+    default_code = "invalid_currency"
 
 
 class InsufficientNativeCurrency(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
-    default_detail = 'this currency is not valid'
-    default_code = 'invalid_currency'
+    default_detail = "this currency is not valid"
+    default_code = "invalid_currency"
 
 
 class EmptyWebhook(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
-    default_detail = 'webhook should not be empty'
-    default_code = 'empty_webhook'
+    default_detail = "webhook should not be empty"
+    default_code = "empty_webhook"
 
 
 class Duplicate(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
-    default_detail = 'duplicate record'
-    default_code = 'duplicate_order'
+    default_detail = "duplicate record"
+    default_code = "duplicate_order"
 
 
 class EmptyPayment(APIException):
     status_code = status.HTTP_500_INTERNAL_SERVER_ERROR
-    default_detail = 'Payment dose not exist'
-    default_code = 'empty_payment'
+    default_detail = "Payment dose not exist"
+    default_code = "empty_payment"
 
 
 class DustTransaction(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
-    default_detail = 'transaction is dust'
-    default_code = 'dust'
+    default_detail = "transaction is dust"
+    default_code = "dust"
 
 
 class DisabledCoin(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
-    default_detail = 'disabled coin'
-    default_code = 'disabled_coin'
+    default_detail = "disabled coin"
+    default_code = "disabled_coin"

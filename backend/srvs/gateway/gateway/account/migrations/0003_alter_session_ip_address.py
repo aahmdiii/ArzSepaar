@@ -6,13 +6,13 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('account', '0002_alter_user_phone'),
+        ("account", "0002_alter_user_phone"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='session',
-            name='ip_address',
+            model_name="session",
+            name="ip_address",
             field=models.CharField(max_length=39),
         ),
     ]

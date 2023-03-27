@@ -13,7 +13,7 @@ from backend.srvs.extractor.settings import (
 from backend.adapters.blockchain import (
     BlockchainAdapter,
     BlockNotFound,
-    BlockNotValidated
+    BlockNotValidated,
 )
 from backend.adapters.gateway import GatewayAdapter, AsyncGatewayAdapter
 from backend.libs.log import log
@@ -40,7 +40,7 @@ def main():
         log.info(f"found {len(wallets)} active wallets")
 
         if not wallets:
-            log.info(f"no wallet found, sleep for 1 second")
+            log.info("no wallet found, sleep for 1 second")
             time.sleep(1)
             last_height = 0
             continue

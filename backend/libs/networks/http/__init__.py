@@ -9,7 +9,9 @@ class HTTPError(RequestsHTTPError):
     pass
 
 
-def _request(*, method: str, url: str, data: str = None, headers: dict = None) -> Response:
+def _request(
+    *, method: str, url: str, data: str = None, headers: dict = None
+) -> Response:
     resp = request(
         method=method,
         url=url,
@@ -44,7 +46,7 @@ def post(*, url: str, data: str = None, headers: dict) -> Response:
 class BaseHttpClient:
     base_url: str = None
     headers: dict = {
-        'User-Agent': f'Sun 0.1.1',
+        "User-Agent": "Sun 0.1.1",
     }
 
     def __init__(self, *, base_url: str = None, headers: dict = None):
@@ -52,7 +54,9 @@ class BaseHttpClient:
         if headers:
             self.headers |= headers
 
-    def _request(self, *, method: str, url: str, data: str = None, headers: dict = None) -> Response:
+    def _request(
+        self, *, method: str, url: str, data: str = None, headers: dict = None
+    ) -> Response:
         if self.base_url:
             _url = urljoin(self.base_url, url)
         else:

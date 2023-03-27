@@ -3,7 +3,13 @@ from typing import Literal
 from bitcash import Key
 from bitcash.network.meta import Unspent
 
-from backend.types import BlockchainAdapterInterface, Wallet, Block, HashedTransaction, TimedTransaction
+from backend.types import (
+    BlockchainAdapterInterface,
+    Wallet,
+    Block,
+    HashedTransaction,
+    TimedTransaction,
+)
 from backend.libs.blockchains.bitcoin_cash.exceptions import (
     NowNodesError,
     BlockNotFoundError,
@@ -56,26 +62,17 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
         return wallet
 
     def get_height(self) -> int:
-        blockchain_info = self._rpc_get(
-            method="getblockchaininfo",
-            params=[]
-        )
-        return blockchain_info['result']['blocks']
+        blockchain_info = self._rpc_get(method="getblockchaininfo", params=[])
+        return blockchain_info["result"]["blocks"]
 
     def get_block(self, height: int = None) -> Block:
         if not height:
             height = self.get_height()
 
-        block_hash = self._rpc_get(
-            method="getblockhash",
-            params=[height]
-        )
+        block_hash = self._rpc_get(method="getblockhash", params=[height])
 
-        result = self._rpc_get(
-            method="getblock",
-            params=[block_hash['result'], 2]
-        )
-        result = result['result']
+        result = self._rpc_get(method="getblock", params=[block_hash["result"], 2])
+        result = result["result"]
 
         _transactions = []
         for transaction in result["tx"]:
@@ -91,14 +88,14 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
 
         return block
 
-    def send_tx(self, *, priv_key, sender, receiver, amount, token=None, memo: int = None) -> str:
+    def send_tx(
+        self, *, priv_key, sender, receiver, amount, token=None, memo: int = None
+    ) -> str:
         utxos = self._rest_get(f"v2/utxo/{sender}")
         if len(utxos) == 0:
             raise InsufficientBalanceError("Zero UTX")
 
-        tx = self._create_tx(
-            priv_key, sender, receiver, amount, utxos
-        )
+        tx = self._create_tx(priv_key, sender, receiver, amount, utxos)
 
         result = self._rpc.call(
             method="sendrawtransaction",
@@ -116,7 +113,7 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
         try:
             resp = self._rest.get(url=url)
         except HTTPError as e:
-            if 'Block not found' in e.strerror:
+            if "Block not found" in e.strerror:
                 raise BlockNotFoundError("block not found") from e
             else:
                 raise NetworkError(f"{e.errno}: {e.strerror}") from e
@@ -133,7 +130,7 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
                 params=params,
             )
         except HTTPError as e:
-            if 'height out of range' in e.strerror:
+            if "height out of range" in e.strerror:
                 raise BlockNotFoundError("block not found") from e
             else:
                 raise NetworkError(f"{e.errno}: {e.strerror}") from e
@@ -159,29 +156,26 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
             item = Unspent(
                 amount=int(utxo["value"]),
                 confirmations=utxo["confirmations"],
-                script='',
+                script="",
                 txid=utxo["txid"],
-                txindex=utxo["vout"]
+                txindex=utxo["vout"],
             )
             unspents.append(item)
 
         if not unspents:
-            raise InsufficientBalanceError(f"No input transaction")
+            raise InsufficientBalanceError("No input transaction")
 
         fee = 9
         if balance != amount:
             transaction = ki.create_transaction(
-                outputs=[(receiver, amount / 100000000, 'bch')],
+                outputs=[(receiver, amount / 100000000, "bch")],
                 fee=fee,
                 leftover=sender,
-                unspents=unspents
+                unspents=unspents,
             )
         else:
             transaction = ki.create_transaction(
-                outputs=[],
-                fee=fee,
-                leftover=receiver,
-                unspents=unspents
+                outputs=[], fee=fee, leftover=receiver, unspents=unspents
             )
 
         return transaction
@@ -215,17 +209,17 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
     @staticmethod
     def _parse_transaction_rpc(transaction: dict) -> list[HashedTransaction] | None:
         hash_ = transaction["txid"]
-        if len(transaction["vin"]) > 0 and 'txid' not in transaction["vin"][0]:
+        if len(transaction["vin"]) > 0 and "txid" not in transaction["vin"][0]:
             return
 
-        sender = 'PROTECTED'
+        sender = "PROTECTED"
         transactions = []
         for vout in transaction["vout"]:
-            if 'addresses' not in vout['scriptPubKey']:
+            if "addresses" not in vout["scriptPubKey"]:
                 continue
 
-            receiver = vout['scriptPubKey']["addresses"][0]
-            amount = int(vout["value"] * 10 ** 8)
+            receiver = vout["scriptPubKey"]["addresses"][0]
+            amount = int(vout["value"] * 10**8)
 
             tx = {
                 "hash": hash_,
@@ -241,14 +235,16 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
         return 197 * 9
 
     def get_transactions(self, address: str) -> list[TimedTransaction]:
-        result = self._rest_get(f'v2/address/{address}')
+        result = self._rest_get(f"v2/address/{address}")
         _transactions: list[TimedTransaction] = []
-        for tx_hash in result['txids']:
-            tx_result = self._rest_get(f'v2/tx/{tx_hash}')
+        for tx_hash in result["txids"]:
+            tx_result = self._rest_get(f"v2/tx/{tx_hash}")
             txs: list[HashedTransaction] = self._parse_transaction(tx_result)
             for tx in txs:
-                if tx['sender'] == address or tx['receiver'] == address:
-                    timed_tx: TimedTransaction = dict(tx) | {"time": tx_result['blockTime']}
+                if tx["sender"] == address or tx["receiver"] == address:
+                    timed_tx: TimedTransaction = dict(tx) | {
+                        "time": tx_result["blockTime"]
+                    }
                     _transactions.append(timed_tx)
 
         return _transactions

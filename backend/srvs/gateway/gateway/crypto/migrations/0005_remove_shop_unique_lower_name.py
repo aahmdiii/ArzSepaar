@@ -6,12 +6,12 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('crypto', '0004_alter_coin_price'),
+        ("crypto", "0004_alter_coin_price"),
     ]
 
     operations = [
         migrations.RemoveConstraint(
-            model_name='shop',
-            name='unique_lower_name',
+            model_name="shop",
+            name="unique_lower_name",
         ),
     ]

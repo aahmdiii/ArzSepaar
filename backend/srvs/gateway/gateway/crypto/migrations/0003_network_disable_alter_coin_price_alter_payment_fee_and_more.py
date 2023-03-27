@@ -6,28 +6,28 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('crypto', '0002_seed_data'),
+        ("crypto", "0002_seed_data"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='network',
-            name='disable',
+            model_name="network",
+            name="disable",
             field=models.BooleanField(default=False),
         ),
         migrations.AlterField(
-            model_name='coin',
-            name='price',
+            model_name="coin",
+            name="price",
             field=models.DecimalField(decimal_places=0, default=0, max_digits=10),
         ),
         migrations.AlterField(
-            model_name='payment',
-            name='fee',
+            model_name="payment",
+            name="fee",
             field=models.DecimalField(decimal_places=0, max_digits=30),
         ),
         migrations.AlterField(
-            model_name='payment',
-            name='rate',
+            model_name="payment",
+            name="rate",
             field=models.DecimalField(decimal_places=6, max_digits=30),
         ),
     ]

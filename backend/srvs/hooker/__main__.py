@@ -22,10 +22,10 @@ def hooker(hook: dict):
     for _ in range(3):
         try:
             data = json.dumps(hook["invoice"])
-            resp = client.post(url=hook["url"], data=data)
+            client.post(url=hook["url"], data=data)
             log.info("done!")
             break
-        except Exception as e:
+        except Exception:
             log.warning("error")
             sleep(5)
 

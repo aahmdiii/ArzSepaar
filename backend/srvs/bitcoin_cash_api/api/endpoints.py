@@ -5,7 +5,7 @@ from backend.libs.blockchains.bitcoin_cash import BitcoinCashRepo
 from backend.srvs.bitcoin_cash_api.api.models import (
     BlockValidator,
     TransactionValidator,
-    AddressValidator
+    AddressValidator,
 )
 from backend.srvs.bitcoin_cash_api.settings import API_KEY, NETWORK, WITNESS_TYPE
 

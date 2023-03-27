@@ -22,17 +22,11 @@ from backend.types import (
 )
 
 CONTRACT_ADDRESSES: dict = {"USDT": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"}
-CONTRACT_ADDRESSES_REVERSED: dict = {
-    v: k for k, v in CONTRACT_ADDRESSES.items()
-}
+CONTRACT_ADDRESSES_REVERSED: dict = {v: k for k, v in CONTRACT_ADDRESSES.items()}
 
 
 class TronAdapter(BlockchainAdapterInterface):
-    def __init__(
-        self,
-        api_key: str,
-        network: Literal["mainnet", "nile"] = 'mainnet'
-    ):
+    def __init__(self, api_key: str, network: Literal["mainnet", "nile"] = "mainnet"):
         self.client = TronPy(HTTPProvider(api_key=api_key), network=network)
         headers = {
             "Tron-Pro-Api-Key": api_key,
@@ -73,7 +67,9 @@ class TronAdapter(BlockchainAdapterInterface):
 
         return block
 
-    def send_tx(self, *, priv_key, sender, receiver, amount, currency=None, memo: int = None):
+    def send_tx(
+        self, *, priv_key, sender, receiver, amount, currency=None, memo: int = None
+    ):
         private_key_obj = PrivateKey.fromhex(hex_str=priv_key)
 
         if not currency or currency == "TRX":
@@ -122,10 +118,7 @@ class TronAdapter(BlockchainAdapterInterface):
             raise Exception("token is not supported!")  # TODO: raise a custom error
 
         contract_obj: Contract = self.client.get_contract(addr=contract_address)
-        tx = contract_obj \
-            .functions \
-            .transfer(receiver, amount) \
-            .with_owner(sender)
+        tx = contract_obj.functions.transfer(receiver, amount).with_owner(sender)
 
         return tx
 
@@ -135,8 +128,8 @@ class TronAdapter(BlockchainAdapterInterface):
         if ret != "SUCCESS":
             return
 
-        contract = transaction['raw_data']['contract'][0]
-        if contract["type"] not in ("TransferContract", 'TriggerSmartContract'):
+        contract = transaction["raw_data"]["contract"][0]
+        if contract["type"] not in ("TransferContract", "TriggerSmartContract"):
             return
 
         hash_ = transaction["txID"]
@@ -145,13 +138,13 @@ class TronAdapter(BlockchainAdapterInterface):
             return {
                 "hash": hash_,
                 "sender": to_base58check_address(value["owner_address"]),
-                "receiver": to_base58check_address(value['to_address']),
-                "amount": value['amount'],
+                "receiver": to_base58check_address(value["to_address"]),
+                "amount": value["amount"],
                 "currency": "TRX",
             }
 
         data = value["data"]
-        contract_address = to_base58check_address(value['contract_address'])
+        contract_address = to_base58check_address(value["contract_address"])
         if contract_address not in CONTRACT_ADDRESSES.values():
             return
 
@@ -160,59 +153,63 @@ class TronAdapter(BlockchainAdapterInterface):
 
         # if address start with 41, we have to remove it to prevent padding error
         if "41" == args[22:24]:
-            args = args.replace('41', '00', 1)
+            args = args.replace("41", "00", 1)
 
         args_bytes = bytes.fromhex(args)
-        types = ['address', 'uint256']
+        types = ["address", "uint256"]
         to, amount = trx_abi.decode_abi(types, args_bytes)
 
         return {
             "hash": hash_,
-            'sender': to_base58check_address(value["owner_address"]),
-            'receiver': to_base58check_address(to),
-            'amount': amount,
+            "sender": to_base58check_address(value["owner_address"]),
+            "receiver": to_base58check_address(to),
+            "amount": amount,
             "currency": CONTRACT_ADDRESSES_REVERSED[contract_address],
         }
 
     def get_fee(self, token: str = None) -> int:
         if not token or token == "TRX":
             return 100000
-        return self.get_contract_estimate_gas(contract_address=CONTRACT_ADDRESSES.get(token))
+        return self.get_contract_estimate_gas(
+            contract_address=CONTRACT_ADDRESSES.get(token)
+        )
 
     def get_balance(self, address: str) -> int:
         try:
             balance = self.client.get_account_balance(address)
             return int(balance * 1000000)
         except:  # TODO: limit this exception
-            raise Exception('address not found..!')  # TODO: raise a custom error
+            raise Exception("address not found..!")  # TODO: raise a custom error
 
     def get_contract_estimate_gas(self, contract_address) -> int:
         parameters = self.client.get_chain_parameters()
         price = None
         for item in parameters:
-            if item["key"] == 'getEnergyFee':
-                price = item['value']
+            if item["key"] == "getEnergyFee":
+                price = item["value"]
         if not price:
             raise Exception("price not found")  # TODO: raise a custom error
 
         payload = self._rest_get(
-            f'accounts/{contract_address}/transactions?'
-            'only_confirmed=true&'
-            'only_to=true&'
-            'limit=200&'
-            'search_internal=false'
+            f"accounts/{contract_address}/transactions?"
+            "only_confirmed=true&"
+            "only_to=true&"
+            "limit=200&"
+            "search_internal=false"
         )
-        transactions = payload['data']
+        transactions = payload["data"]
 
         fees = []
         for tx in transactions:
-            contract_address = tx['raw_data']['contract'][0]['parameter']['value']['contract_address']
-            status = tx['ret'][0]['contractRet']
-            energy_usage = tx.get('energy_usage_total', 0)
+            contract_address = tx["raw_data"]["contract"][0]["parameter"]["value"][
+                "contract_address"
+            ]
+            status = tx["ret"][0]["contractRet"]
+            energy_usage = tx.get("energy_usage_total", 0)
             condition = (
                 energy_usage > 0
                 and contract_address == to_hex_address(contract_address)
-                and status == 'SUCCESS'
+                and status == "SUCCESS"
             )
             if condition:
                 fees.append(energy_usage)
@@ -220,18 +217,20 @@ class TronAdapter(BlockchainAdapterInterface):
         return max(fees) * price
 
     def get_transactions(self, address: str) -> list[TimedTransaction]:
-        result = self._rest_get(f'accounts/{address}/transactions?limit=100')
+        result = self._rest_get(f"accounts/{address}/transactions?limit=100")
         transactions = []
         for transaction in result["data"]:
             tx = self._parse_transaction(transaction)
-            if not tx or tx['currency'] != 'TRX':
+            if not tx or tx["currency"] != "TRX":
                 continue
 
-            time = int(transaction['block_timestamp'] / 1000)
+            time = int(transaction["block_timestamp"] / 1000)
             timed_tx: TimedTransaction = dict(tx) | {"time": time}
             transactions.append(timed_tx)
 
-        token_result = self._rest_get(f'accounts/{address}/transactions/trc20?limit=100')
+        token_result = self._rest_get(
+            f"accounts/{address}/transactions/trc20?limit=100"
+        )
         for transaction in token_result["data"]:
             tx = self._parse_transaction_trc20(transaction)
             if not tx:
@@ -256,12 +255,12 @@ class TronAdapter(BlockchainAdapterInterface):
         receiver = transaction["to"]
         currency = CONTRACT_ADDRESSES_REVERSED[transaction["token_info"]["address"]]
         hash_ = transaction["transaction_id"]
-        time = int(transaction['block_timestamp'] / 1000)
+        time = int(transaction["block_timestamp"] / 1000)
         return {
             "hash": hash_,
-            'sender': sender,
-            'receiver': receiver,
-            'amount': amount,
+            "sender": sender,
+            "receiver": receiver,
+            "amount": amount,
             "currency": currency,
             "time": time,
         }

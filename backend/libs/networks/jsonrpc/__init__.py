@@ -17,7 +17,9 @@ class JsonRpc(BaseHttpClient):
 
         super().__init__(base_url=base_url, headers=_headers)
 
-    def call(self, method: str, *, id_: str = None, params: list = None, url: str = None):
+    def call(
+        self, method: str, *, id_: str = None, params: list = None, url: str = None
+    ):
         if id_:
             _id = id_
         else:

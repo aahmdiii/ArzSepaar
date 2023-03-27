@@ -15,7 +15,7 @@ SECRET_KEY = env.str(
     "SECRET_KEY",
     default="NLzN1V2y3NKf6kMt1NuV9dFobI2e4d5j6i9p1yXkVFLmF4fErgsJ2",
 )
-ALLOWED_HOSTS_LIST = env.list("ALLOWED_HOSTS", default=[]),
+ALLOWED_HOSTS_LIST = (env.list("ALLOWED_HOSTS", default=[]),)
 ALLOWED_HOSTS = [
     "localhost",
     "gateway",
@@ -25,7 +25,7 @@ ALLOWED_HOSTS = [
 
 # CSRF
 DISABLE_CSRF = env.bool("DISABLE_CSRF", default=False)
-CSRF_TRUSTED_ORIGINS_LIST = env.list("CSRF_TRUSTED_ORIGINS", default=[]),
+CSRF_TRUSTED_ORIGINS_LIST = (env.list("CSRF_TRUSTED_ORIGINS", default=[]),)
 CSRF_TRUSTED_ORIGINS = []
 for HOST in ALLOWED_HOSTS:  # We add all hosts in ALLOWED_HOSTS
     CSRF_TRUSTED_ORIGINS.append(f"http://{HOST}")
@@ -53,7 +53,7 @@ INSTALLED_APPS = [
     "backend.srvs.gateway.gateway.frontend",
     "backend.srvs.gateway.gateway.health",
     "rest_framework.authtoken",
-    'captcha',
+    "captcha",
 ]
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
@@ -98,13 +98,13 @@ match DB:
         }
     case "postgres":
         DATABASES = {
-            'default': {
-                'ENGINE': 'django.db.backends.postgresql_psycopg2',
-                'NAME': env.str('DATABASES_NAME', default="gateway"),
-                'USER': env.str('DATABASES_USER'),
-                'PASSWORD': env.str('DATABASES_PASSWORD'),
-                'HOST': env.str('DATABASES_HOST', default="127.0.0.1"),
-                'PORT': env.int('DATABASES_PORT', default=5432),
+            "default": {
+                "ENGINE": "django.db.backends.postgresql_psycopg2",
+                "NAME": env.str("DATABASES_NAME", default="gateway"),
+                "USER": env.str("DATABASES_USER"),
+                "PASSWORD": env.str("DATABASES_PASSWORD"),
+                "HOST": env.str("DATABASES_HOST", default="127.0.0.1"),
+                "PORT": env.int("DATABASES_PORT", default=5432),
             },
         }
 
@@ -117,13 +117,11 @@ USE_TZ = True
 
 # Django Rest Framework
 REST_FRAMEWORK = {
-    'DEFAULT_AUTHENTICATION_CLASSES': [],
+    "DEFAULT_AUTHENTICATION_CLASSES": [],
     "DEFAULT_FILTER_BACKENDS": [
         "django_filters.rest_framework.DjangoFilterBackend",
     ],
-    "DEFAULT_PAGINATION_CLASS": (
-        "rest_framework.pagination.LimitOffsetPagination"
-    ),
+    "DEFAULT_PAGINATION_CLASS": ("rest_framework.pagination.LimitOffsetPagination"),
     "PAGE_SIZE": 10,
     "DEFAULT_THROTTLE_CLASSES": [
         "rest_framework.throttling.ScopedRateThrottle",
@@ -135,22 +133,22 @@ REST_FRAMEWORK = {
 }
 if DEBUG:
     REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
-        'rest_framework.authentication.BasicAuthentication',
+        "rest_framework.authentication.BasicAuthentication",
     ]
 if DISABLE_CSRF and DEBUG:
     REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
         (
-            'backend.srvs.gateway.gateway.account.authentication.'
-            'CsrfExemptSessionAuthentication'
+            "backend.srvs.gateway.gateway.account.authentication."
+            "CsrfExemptSessionAuthentication"
         ),
     ]
 else:
     REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
-        'rest_framework.authentication.SessionAuthentication',
+        "rest_framework.authentication.SessionAuthentication",
     ]
 
 REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
-    'rest_framework.authentication.TokenAuthentication',
+    "rest_framework.authentication.TokenAuthentication",
 ]
 # Authentication
 AUTH_USER_MODEL = "account.User"
@@ -160,33 +158,30 @@ LOGOUT_REDIRECT_URL = "/"
 if not DEBUG:
     AUTH_PASSWORD_VALIDATORS = [
         {
-            'NAME': (
-                'django.contrib.auth.password_validation.'
-                'UserAttributeSimilarityValidator'
+            "NAME": (
+                "django.contrib.auth.password_validation."
+                "UserAttributeSimilarityValidator"
             ),
         },
         {
-            'NAME': (
-                'django.contrib.auth.password_validation.'
-                'MinimumLengthValidator'
+            "NAME": (
+                "django.contrib.auth.password_validation." "MinimumLengthValidator"
             ),
         },
         {
-            'NAME': (
-                'django.contrib.auth.password_validation.'
-                'CommonPasswordValidator'
+            "NAME": (
+                "django.contrib.auth.password_validation." "CommonPasswordValidator"
             ),
         },
         {
-            'NAME': (
-                'django.contrib.auth.password_validation.'
-                'NumericPasswordValidator'
+            "NAME": (
+                "django.contrib.auth.password_validation." "NumericPasswordValidator"
             ),
         },
     ]
 
 if DEBUG:
-    SILENCED_SYSTEM_CHECKS = ['captcha.recaptcha_test_key_error']
+    SILENCED_SYSTEM_CHECKS = ["captcha.recaptcha_test_key_error"]
 else:
     RECAPTCHA_PUBLIC_KEY = env.str("RECAPTCHA_PUBLIC_KEY")
     RECAPTCHA_PRIVATE_KEY = env.str("RECAPTCHA_PRIVATE_KEY")

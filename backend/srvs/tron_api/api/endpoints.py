@@ -1,7 +1,7 @@
-import tronpy.exceptions  # type: ignore
 from starlette.requests import Request
 from starlette.responses import (
-    Response, JSONResponse,
+    Response,
+    JSONResponse,
 )
 
 from backend.libs.blockchains.tron import TronAdapter

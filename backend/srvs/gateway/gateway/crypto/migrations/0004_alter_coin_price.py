@@ -6,13 +6,13 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('crypto', '0003_network_disable_alter_coin_price_alter_payment_fee_and_more'),
+        ("crypto", "0003_network_disable_alter_coin_price_alter_payment_fee_and_more"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='coin',
-            name='price',
+            model_name="coin",
+            name="price",
             field=models.DecimalField(decimal_places=0, default=0, max_digits=40),
         ),
     ]

@@ -7,23 +7,17 @@ from django.http import QueryDict
 from rest_framework import status
 from rest_framework.authtoken.models import Token
 from rest_framework.decorators import action
-from rest_framework.permissions import (
-    IsAuthenticated,
-    IsAdminUser
-)
+from rest_framework.permissions import IsAuthenticated, IsAdminUser
 from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.viewsets import ReadOnlyModelViewSet
 
-from backend.srvs.gateway.gateway.account.models import (
-    User,
-    Session
-)
+from backend.srvs.gateway.gateway.account.models import User, Session
 from backend.srvs.gateway.gateway.account.serializers import (
     SelfUserSerializer,
     SelfUpdateUserWithPasswordSerializer,
     UserSerializer,
-    SessionSerializer
+    SessionSerializer,
 )
 
 
@@ -35,7 +29,7 @@ class SessionViewSet(ReadOnlyModelViewSet):
 
 class SelfSessionViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated]
-    throttle_scope = 'self'
+    throttle_scope = "self"
     serializer_class = SessionSerializer
 
     def get_queryset(self) -> QuerySet:
@@ -45,7 +39,7 @@ class SelfSessionViewSet(ReadOnlyModelViewSet):
 
 class SelfUserViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated]
-    throttle_scope = 'self'
+    throttle_scope = "self"
     serializer_class = SelfUpdateUserWithPasswordSerializer
 
     def get_queryset(self) -> QuerySet:
@@ -75,16 +69,22 @@ class SelfUserViewSet(ReadOnlyModelViewSet):
         password = data.pop("password")
         is_valid = self.request.user.check_password(password)
         if not is_valid:
-            return Response(None, status=status.HTTP_403_FORBIDDEN, )
+            return Response(
+                None,
+                status=status.HTTP_403_FORBIDDEN,
+            )
 
         # if no field is sent to be updated
         if (
-            not data["first_name"] and
-            not data["last_name"] and
-            not data["email"] and
-            not data["phone"]
+            not data["first_name"]
+            and not data["last_name"]
+            and not data["email"]
+            and not data["phone"]
         ):
-            return Response(None, status=status.HTTP_400_BAD_REQUEST, )
+            return Response(
+                None,
+                status=status.HTTP_400_BAD_REQUEST,
+            )
 
         user_id = request.user.id
         try:
@@ -102,10 +102,7 @@ class SelfUserViewSet(ReadOnlyModelViewSet):
         else:
             data["username"] = instance.username
 
-        serializer = UserSerializer(
-            instance=instance,
-            data=data
-        )
+        serializer = UserSerializer(instance=instance, data=data)
         serializer.is_valid(raise_exception=True)
         serializer.save()
         return Response(serializer.data, status=status.HTTP_200_OK)
@@ -119,4 +116,4 @@ class SelfUserViewSet(ReadOnlyModelViewSet):
         Token.objects.filter(user_id=request.user.pk).delete()
         token = Token.objects.create(user_id=request.user.pk)
 
-        return JsonResponse({'token': token.key})
+        return JsonResponse({"token": token.key})

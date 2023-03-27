@@ -19,5 +19,5 @@ async def block_not_found_error(request: Request, exc: BlockNotFound):
 exception_handlers = {
     BadAddress: bad_address_error,
     BlockNotFound: block_not_found_error,
-    **pydantic_validation_handlers
+    **pydantic_validation_handlers,
 }

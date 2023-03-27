@@ -1,21 +1,22 @@
-import web3.exceptions  # type: ignore
 from starlette.requests import Request
 from starlette.responses import (
-    Response, JSONResponse,
+    Response,
+    JSONResponse,
 )
 
 from backend.srvs.ethereum_api.api.models import (
     BlockValidator,
     TransactionValidator,
     FeeValidator,
-    BalanceValidator, AddressValidator,
+    BalanceValidator,
+    AddressValidator,
 )
 from backend.srvs.ethereum_api.settings import (
     RPC_URL,
     CHAIN_ID,
     REST_URL,
     API_KEY,
-    NETWORK
+    NETWORK,
 )
 from backend.libs.blockchains.ethereum import EthereumAdapter
 

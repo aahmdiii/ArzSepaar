@@ -9,19 +9,17 @@ from django.core.exceptions import ObjectDoesNotExist
 from django.core.management.base import BaseCommand
 from django.utils import timezone
 
-from backend.srvs.gateway.gateway.crypto.management.commands._utils import get_sample_string
-from backend.srvs.gateway.gateway.crypto.models import (
-    Shop,
-    Coin,
-    Withdrawal
+from backend.srvs.gateway.gateway.crypto.management.commands._utils import (
+    get_sample_string,
 )
+from backend.srvs.gateway.gateway.crypto.models import Shop, Coin, Withdrawal
 from backend.srvs.gateway.gateway.crypto.settings import PRICE_DECIMALS
 
 User = get_user_model()
 
 
 class Command(BaseCommand):
-    help = 'Add random withdraw'
+    help = "Add random withdraw"
 
     def __init__(self):
         super().__init__()
@@ -29,19 +27,30 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         # Optional argument
-        parser.add_argument('-s', '--shop', type=str, help='Shop name', )
-        parser.add_argument('-n', '--number', type=int, help='Number of withdrawals to be generated', default=10)
+        parser.add_argument(
+            "-s",
+            "--shop",
+            type=str,
+            help="Shop name",
+        )
+        parser.add_argument(
+            "-n",
+            "--number",
+            type=int,
+            help="Number of withdrawals to be generated",
+            default=10,
+        )
 
     def handle(self, *args, **kwargs):
-        shop_name = kwargs['shop']
-        count = kwargs['number']
+        shop_name = kwargs["shop"]
+        count = kwargs["number"]
 
         if shop_name:
             shop = Shop.objects.filter(name=shop_name).first()
             if shop is None:
                 raise ObjectDoesNotExist(f"Shop [{shop_name}] does not exist!")
         else:
-            shop = Shop.objects.order_by('?').first()
+            shop = Shop.objects.order_by("?").first()
 
         for _ in range(count):
             now = timezone.now()
@@ -58,13 +67,13 @@ class Command(BaseCommand):
                 "address": get_sample_string(64),
             }
 
-            currency = Coin.objects.get(code='USDT')
+            currency = Coin.objects.get(code="USDT")
             withdraw["currency"] = currency
-            withdraw["network"] = currency.networks.order_by('?').first()
+            withdraw["network"] = currency.networks.order_by("?").first()
 
             amount = randint(1, 2200)
-            withdraw["fiat_amount"] = amount * 10 ** PRICE_DECIMALS
-            withdraw["crypto_amount"] = amount * 10 ** currency.decimals
+            withdraw["fiat_amount"] = amount * 10**PRICE_DECIMALS
+            withdraw["crypto_amount"] = amount * 10**currency.decimals
 
             is_successful = uniform(0, 100) > self.UNSUCCESSFUL_RATE
             if is_successful:

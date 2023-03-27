@@ -17,12 +17,7 @@ from backend.srvs.gateway.gateway.account.models import User, Session
 class SessionSerializer(ModelSerializer):
     class Meta:
         model = Session
-        fields = [
-            "id",
-            "created_at",
-            "ip_address",
-            "user"
-        ]
+        fields = ["id", "created_at", "ip_address", "user"]
 
 
 class UserSerializer(ModelSerializer):
@@ -35,7 +30,7 @@ class UserSerializer(ModelSerializer):
             "username",
             "email",
             "phone",
-            "is_active"
+            "is_active",
         ]
 
 

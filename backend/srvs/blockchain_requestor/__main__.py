@@ -43,8 +43,8 @@ rabbit = RabbitAdapter(
 
 
 def callback(request: Request):
-    match request['function']:
-        case 'send_transaction':
+    match request["function"]:
+        case "send_transaction":
             transaction: PrivateTransaction = request["payload"]
             _transaction = {
                 "sender": transaction["sender"],
@@ -73,7 +73,7 @@ def callback(request: Request):
                 )
 
             log.info(f"Transaction has been send {result['tx_hash']}")
-        case 'send_bank_transaction':
+        case "send_bank_transaction":
             # TODO: IMPORTANT security issue: we should validate each transaction
             # TODO: do not print private key in logs
             transaction: BankTransaction = request["payload"]
@@ -105,5 +105,5 @@ def main():
     rabbit_connection.start_consuming()
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

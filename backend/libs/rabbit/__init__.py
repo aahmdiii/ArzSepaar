@@ -37,7 +37,7 @@ class RabbitConnection:
 
 
 class RabbitAdapter:
-    exchange: str = ''
+    exchange: str = ""
 
     def __init__(self, connection: RabbitConnection, queue: str):
         self.connection = connection
@@ -52,7 +52,7 @@ class RabbitAdapter:
 
     def publish(self, message: dict) -> None:
         message_str = json.dumps(message)
-        message_bytes = message_str.encode(encoding='utf-8')
+        message_bytes = message_str.encode(encoding="utf-8")
 
         while True:
             try:
@@ -62,7 +62,7 @@ class RabbitAdapter:
                     body=message_bytes,
                     properties=pika.BasicProperties(
                         delivery_mode=pika.spec.PERSISTENT_DELIVERY_MODE,
-                    )
+                    ),
                 )
                 break
             except AMQPConnectionError:
@@ -73,7 +73,7 @@ class RabbitAdapter:
             channel: BlockingChannel,
             method: spec.Basic.Deliver,
             properties: spec.BasicProperties,
-            body: bytes
+            body: bytes,
         ):
             body_str = body.decode(encoding="utf-8")
             body_dict = json.loads(body_str)
