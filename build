@@ -5,7 +5,6 @@ set -eou pipefail
 pants package backend/srvs/gateway:manage
 pants package backend/srvs/bitcoin_api:run
 pants package backend/srvs/tron_api:run
-pants package backend/srvs/bsc_api:run
 pants package backend/srvs/xrp_api:run
 pants package backend/srvs/bitcoin_cash_api:run
 pants package backend/srvs/zcash_api:run
@@ -24,7 +23,6 @@ pants package backend/srvs/bitcoin_cash_api:docker
 pants package backend/srvs/zcash_api:docker
 pants package backend/srvs/ethereum_api:docker
 pants package backend/srvs/tron_api:docker
-pants package backend/srvs/bsc_api:docker
 pants package backend/srvs/xrp_api:docker
 pants package backend/srvs/extractor:docker
 pants package backend/srvs/blockchain_requestor:docker
