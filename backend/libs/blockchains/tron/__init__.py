@@ -121,9 +121,9 @@ class TronAdapter(BlockchainAdapterInterface):
         tx = (
             contract_obj
             .functions
-            .fee_limit(50_000_000)
             .transfer(receiver, amount)
             .with_owner(sender)
+            .fee_limit(50_000_000)
         )
 
         return tx
@@ -220,7 +220,7 @@ class TronAdapter(BlockchainAdapterInterface):
             if condition:
                 fees.append(energy_usage)
 
-        return max(fees) * price
+        return min(fees) * price
 
     def get_transactions(self, address: str) -> list[TimedTransaction]:
         result = self._rest_get(f"accounts/{address}/transactions?limit=100")
