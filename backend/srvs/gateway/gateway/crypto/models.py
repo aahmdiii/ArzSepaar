@@ -825,7 +825,8 @@ class Payment(BaseAbstractModel):
             currency: Currency = self.currency
             fee = currency.fee
             if not currency.native:
-                fee = fee * 3
+                native_currency = Currency.objects.get(coin=currency.network.native_coin)
+                fee += native_currency.fee * 2
 
                 # Convert decimal points from native coin to payment coin
                 fee = fee / 10 ** currency.network.native_coin.decimals
