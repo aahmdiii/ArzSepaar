@@ -17,6 +17,6 @@ pex_binary(
 
 docker_image(
     name="docker",
-    repository="registry.digitalocean.com/zion-registry/extractor",
+    repository="registry.digitalocean.com/zion-registry/withdrawer",
     image_tags=["{build_args.CI_IMAGE_TAG}","{build_args.CI_IMAGE_TAG_LATEST}"],
 )
