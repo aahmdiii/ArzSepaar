@@ -1,0 +1,41 @@
+@import "../../styles/variables/variables";
+
+.inputFieldWrapper {
+  height: 30px;
+  background: var(--Searchbox-background-color);
+  border-radius: 8px;
+  padding: 6px 13px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.titleStyle11 {
+  font-size: 9px;
+  margin-left: 3px;
+  font-weight: 600;
+  letter-spacing: 0px;
+  color: var(--disabled-header-color);
+}
+
+.inputWrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.input {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--panel-sidebar-header-color);
+  background: none;
+  outline: none;
+  border: none;
+  height: 22px;
+  width: 95%;
+}
+
+.cursorPointer{
+  cursor: pointer;
+}

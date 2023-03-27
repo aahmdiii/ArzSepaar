@@ -1,7 +1,9 @@
+import styles from "./Button.module.scss";
+
 export default function Button({ title, fill = false, onClick, style }) {
   return (
-    <div className={`button ${fill ? "button-fill-blue" : ""}`} style={style} onClick={onClick}>
-      <div className="button-title">{title}</div>
+    <div className={`${styles.button} ${fill ? styles.buttonFillBlue : ""}`} style={style} onClick={onClick}>
+      <div className={styles.buttonTitle}>{title}</div>
     </div>
   );
 };
