@@ -134,7 +134,7 @@ export default function PaymentDetails() {
           </div>
           <div className={styles.inputFieldWrapper}>
             <IoMdSearch className={styles.icon} />
-            <input className={styles.subTitle2} value={searchValue} onChange={filterBySearch} placeholder={"BTC, ETC. USDT..."} type={"text"} />
+            <input className={`${styles.subTitle2} ${styles.input}`} value={searchValue} onChange={filterBySearch} placeholder={"BTC, ETC. USDT..."} type={"text"} />
           </div>
           <div className={styles.paymentCoinContainer}>
             {data.map((i) => (
