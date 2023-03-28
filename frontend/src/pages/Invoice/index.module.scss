@@ -2,133 +2,59 @@
 @import "../../styles/variables/mixins";
 
 .header {
-    background-color: var(--panel-sidebar-background-color);
-    border: 1px solid #E5E7EB;
-    height: 60px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  background-color: var(--panel-sidebar-background-color);
+  border: 1px solid #E5E7EB;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .container {
-    width: 70%;
-    margin: 30px auto;
-    @include hideScrollbar;
+  width: 70%;
+  margin: 30px auto;
+  @include hideScrollbar;
 
-    @include small-down {
-        width: 95%;
+  @include small-down {
+    width: 95%;
+  }
+
+  .wrapper {
+    background: #FFF;
+    border: 1px solid #E7E5E4;
+    border-radius: 8px;
+    padding: 20px;
+
+    .description {
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--text-color);
+
+      span {
+        font-weight: 700;
+        color: var(--accent-color)
+      }
     }
 
-    .wrapper {
-        background: #FFF;
-        border: 1px solid #E7E5E4;
-        border-radius: 8px;
-        padding: 20px;
-
-        .qrContainer {
-            display: flex;
-            flex-direction: row;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            background: #FFF;
-            border: 1px solid #E7E5E4;
-            border-radius: 8px;
-            padding: 10px;
-        }
-
-        .qrWrapper {
-            display:flex;
-            flex-direction:row;
-            flex-wrap:wrap;
-
-            .qrCode {
-                margin: 0 10px 10px 0;
-            }
-
-            .qrAddress {
-                display: flex;
-                flex-direction: column;
-                flex-wrap: wrap;
-            }
-        }
-
-        .button {
-            background: var(--accent-color);
-            color: var(--widgets-background-color);
-            height: fit-content;
-            display: inline-flex;
-            align-items: center;
-            padding: 12px;
-            margin-top: 22px;
-
-            .buttonTitle {
-                font-weight: 500;
-                font-size: 14px;
-                white-space: nowrap;
-                margin-left: 10px;
-            }
-        }
-
-
-        .description {
-            font-size: 17px;
-            font-weight: 500;
-            color: var(--text-color);
-
-            span {
-                font-weight: 700;
-                color: var(--accent-color)
-            }
-        }
-
-        .addressTitle {
-            font-size: 17px;
-            font-weight: 700;
-            color: var(--text-color);
-        }
-
-        .sub-title-inner-1 {
-            font-size: 17px;
-            font-weight: 500;
-            color: var(--text-color);
-
-            span {
-                font-weight: 700;
-                color: var(--accent-color)
-            }
-        }
-
-        .addressDescription {
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--panel-sidebar-header-color);
-            margin-top: 10px;
-            opacity: 0.68;
-
-            span {
-                font-weight: 700;
-            }
-        }
-
-        .divider {
-            background-color:var(--border);
-            height:1.8px;
-            margin-left:-20px;
-            opacity:.5;
-            width:calc(100% + 40px);
-        }
-
-        .address {
-            font-size: 16px;
-            font-weight: 600;
-            color: var(--panel-sidebar-header-color);
-            margin-top: 20px;
-        }
-
-        .titleStyle1{
-            font-size:24px;
-            margin-bottom:10px;
-            text-align:left;
-        }
+    .divider {
+      background-color: var(--border);
+      height: 1.8px;
+      margin-left: -20px;
+      opacity: .5;
+      width: calc(100% + 40px);
     }
+
+    .titleStyle1 {
+      font-size: 24px;
+      margin-bottom: 10px;
+      text-align: left;
+    }
+  }
+}
+
+.subTitle2{
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--expired-shops-contact);
+  margin-top: 10px;
 }

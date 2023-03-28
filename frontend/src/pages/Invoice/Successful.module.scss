@@ -1,0 +1,48 @@
+@import "../../styles/variables/variables";
+
+.container {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  border: 1px solid var(--accent-color);
+  background-color: var(--success);
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.success {
+  font-size: 17px;
+  font-weight: 700;
+  text-align: left;
+  color: var(--accent-color);
+}
+
+.canClose {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--expired-shops-contact);
+  margin: 10px 0 18.5px 0;
+}
+
+.separator {
+  height: 1px;
+  background-color: var(--accent-color);
+}
+
+.nextPayment{
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+}
+
+.walletAddress{
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--expired-shops-contact);
+}
+
+.transaction{
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--expired-shops-contact);
+}

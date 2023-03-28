@@ -36,14 +36,17 @@
   --tether: #26A17B;
   --usd-coin: #2675CA;
   --zcash: #E5AB24;
+  --expired-background: #FFF2F4;
+  --expired-shops-contact: #1E293B;
+  --success: #E7FCE7;
 
 }
 
 $breakpoints: (
-  phone: 640px,
-  tablet: 768px,
-  desktop: 1024px,
-  ) !default;
+        phone: 640px,
+        tablet: 768px,
+        desktop: 1024px,
+) !default;
 
 $animation-short: 0.25s;
 $animation-medium: 0.5s;

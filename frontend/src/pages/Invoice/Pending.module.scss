@@ -1,0 +1,70 @@
+@import "../../styles/variables/variables";
+
+.qrContainer {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  background: var(--widgets-background-color);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.qrWrapper {
+  display:flex;
+  flex-direction:row;
+  flex-wrap:wrap;
+
+  .qrCode {
+    margin: 0 10px 10px 0;
+  }
+
+  .qrAddress {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+  }
+}
+
+.addressTitle {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.addressDescription {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--panel-sidebar-header-color);
+  margin-top: 10px;
+  opacity: 0.68;
+
+  span {
+    font-weight: 700;
+  }
+}
+
+.address {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--panel-sidebar-header-color);
+  margin-top: 20px;
+}
+
+.button {
+  background: var(--accent-color);
+  color: var(--widgets-background-color);
+  height: fit-content;
+  display: inline-flex;
+  align-items: center;
+  padding: 12px;
+  margin-top: 22px;
+
+  .buttonTitle {
+    font-weight: 500;
+    font-size: 14px;
+    white-space: nowrap;
+    margin-left: 10px;
+  }
+}
