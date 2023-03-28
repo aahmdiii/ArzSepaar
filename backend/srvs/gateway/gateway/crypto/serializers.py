@@ -333,6 +333,7 @@ class PublicPaymentSerializer(BaseSerializer):
             "amount",
             "fee",
             "due_date",
+            "completed_at",
         ]
 
 
