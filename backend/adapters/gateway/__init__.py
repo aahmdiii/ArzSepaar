@@ -1,9 +1,9 @@
 from datetime import datetime, timedelta
 from typing import List, TypedDict, Literal
 
-from backend.types import Wallet, TimedTransaction
 from backend.libs.networks.rest import Rest
 from backend.libs.rabbit import RabbitConnection, RabbitAdapter
+from backend.types import Wallet, TimedTransaction
 
 
 class InvoiceNotFound(Exception):
@@ -133,7 +133,11 @@ class GatewayAdapter:
         return self._create_transaction("repay", transaction)
 
     def validate_withdrawal(
-        self, *, withdrawal_id: str, external_reference: str, transaction_hash: str
+        self,
+        *,
+        withdrawal_id: str,
+        external_reference: str,
+        transaction_hash: str,
     ) -> dict:
         url = f"_api/withdrawal/{withdrawal_id}/validate/"
         data = {
