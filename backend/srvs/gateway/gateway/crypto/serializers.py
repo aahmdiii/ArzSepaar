@@ -452,7 +452,7 @@ class SelfInvoiceSerializer(BaseInvoiceSerializer):
     payment_address: CharField = CharField(read_only=True)
     payment_currency: CharField = CharField(
         read_only=True,
-        source="payment_standard_currency",
+        source="payment_currency_name",
     )
     payment_amount: DecimalField = DecimalField(
         read_only=True,
