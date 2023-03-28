@@ -722,7 +722,7 @@ class Payment(BaseAbstractModel):
 
     def transfer(self):
         if not self.currency.native and not self.loans.exists():
-            raise InsufficientNativeCurrency(detail="Not enough native currency")
+            raise InsufficientNativeCurrency(detail="not enough native currency")
 
         if self.enough(self.balance):
             transaction = {
@@ -736,7 +736,7 @@ class Payment(BaseAbstractModel):
 
     def loan(self):
         if self.currency.native:
-            raise InvalidCurrency(detail="Native currency cant have loan")
+            raise InvalidCurrency(detail="native currency cant have loan")
 
         if self.enough(self.balance):
             transaction = {
@@ -754,7 +754,7 @@ class Payment(BaseAbstractModel):
 
     def repay(self):
         if self.currency.native:
-            raise InvalidCurrency(detail="Native currency cant have repay")
+            raise InvalidCurrency(detail="native currency cant have repay")
 
         sleep(9)  # TODO: remove this after implementation of block confirmation
 
