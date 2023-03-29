@@ -9,7 +9,7 @@ import "react-toastify/dist/ReactToastify.min.css";
 import moment from "moment";
 import { getOrder } from "../../apis";
 import { ceilPrecised } from "../../helpers/funcs";
-import styles from './index.module.scss';
+import styles from "./index.module.scss";
 import Expired from "./Expired";
 import Pending from "./Pending";
 import Successful from "./Successful";
@@ -19,7 +19,7 @@ export default function Invoice() {
   const id = searchParams.get("id");
   const [statusErr, setStatusErr] = useState(0);
   const [data, setData] = useState([]);
-  console.log(data)
+  console.log(data);
   const [expired, setExpired] = useState(false);
   const [timer, setTimer] = useState({ fill: false, value: "" });
 
@@ -28,6 +28,8 @@ export default function Invoice() {
       const now = moment();
       const date = moment(res.due_date);
       let diff = date.diff(now);
+      console.log("date", date);
+      console.log("now", now);
       setTimer({ fill: true, value: diff });
       setData(res);
 
@@ -39,12 +41,10 @@ export default function Invoice() {
 
   if (statusErr === 0) return <ActivityIndicator />;
   let x = <Pending data={data} />;
-  if(data.completed_at){
-    x=<Successful/>
-  }
-
-  else if(statusErr!== 200 || expired){
-    x= <Expired />
+  if (data.completed_at) {
+    x = <Successful />;
+  } else if (statusErr !== 200 || expired) {
+    x = <Expired />;
   }
   return (
     <div style={{ height: "100vh", display: "flex", position: "relative", flexDirection: "column", justifyContent: "space-between" }}>
@@ -67,7 +67,7 @@ export default function Invoice() {
           <div className={styles.caption} style={{ opacity: 1 }}>
             The address is valid for the specified period only
           </div>
-          {timer.fill && <Timer timer={timer.value} setData={setData} setExp={setExpired} completed_at={data.completed_at}/>}
+          {timer.fill && <Timer timer={timer.value} setData={setData} setExp={setExpired} completed_at={data.completed_at} />}
           {x}
         </div>
         <ContainerBox
@@ -81,4 +81,4 @@ export default function Invoice() {
       <Footer />
     </div>
   );
-};
+}

@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
-import styles from './Timer.module.scss';
+import styles from "./Timer.module.scss";
 import { HiOutlineClock } from "react-icons/hi";
 import moment from "moment";
 
-export default function Timer ({ timer, setExp,completed_at }) {
+export default function Timer({ timer, setExp, completed_at }) {
   const [tempTime, setTime] = useState(timer);
   const [expired, setExpired] = useState(false);
   const [hr, setHr] = useState(0);
@@ -27,16 +27,14 @@ export default function Timer ({ timer, setExp,completed_at }) {
     }, 1000);
 
     return () => clearInterval(secTimer);
-  }, [])
+  }, []);
 
-  let x ="";
-  if(completed_at){
-    x="Successful";
+  let x = "";
+  if (completed_at) {
+    x = "Successful";
+  } else if (expired) {
+    x = "Expired";
   }
-  else if(expired){
-    x="Expired";
-  }
-  console.log(completed_at)
 
   return (
     <div className={styles.wrapper}>
@@ -53,5 +51,4 @@ export default function Timer ({ timer, setExp,completed_at }) {
       <div>{x}</div>
     </div>
   );
-};
-
+}

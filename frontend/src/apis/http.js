@@ -10,6 +10,9 @@ let APIKit = axios.create({
 
 APIKit.interceptors.request.use(
   (config) => {
+    if (DEBUG === true) {
+      config.headers["Authorization"] = "Basic bWF4QHppb24uYWU6bWF4";
+    }
     const cookieValue = document.cookie
       .split("; ")
       .find((row) => row.startsWith("csrftoken="))
