@@ -10,12 +10,6 @@
   width: 100%;
 }
 
-.panel-content-table-payments-tab-table-statistics {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-}
-
 .panel-content-table-payments-tab-container {
   display: flex;
   flex-direction: row;
@@ -78,33 +72,9 @@
   @include text-overflow-ellipsis;
 }
 
-.panel-content-table-statictics-content-header {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  width: 100%;
-  top: 0;
-  position: sticky;
-  background-color: var(--widgets-background-color);
-}
-
-.panel-content-table-statictics-details-content {
-  display: flex;
-  // justify-content: space-between;
-  // width: 100%;
-  height: 42px;
-  padding: 0 10px;
-}
-
 .panel-content-dropdown-custom {
   padding-top: 10px;
   border-top: 1px solid var(--light-border-color);
-}
-
-.icon-currency {
-  margin: auto 0;
-  width: 24px;
-  height: 24px;
 }
 
 .New {

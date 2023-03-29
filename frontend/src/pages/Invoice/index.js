@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import ActivityIndicator from "../../components/containers/LoadingPage";
+import ActivityIndicator from "../../components/elements/LoadingPage";
 import ContainerBox from "../../components/elements/ContainerBox";
 import Footer from "../../components/elements/MainFooter";
 import Timer from "./Timer";

@@ -1,8 +1,9 @@
 import { ThreeDots } from "react-loader-spinner";
+import styles from "./LoadingPage.module.scss";
 
 export default function ActivityIndicator () {
   return (
-    <div style={{ height: "100vh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
+    <div className={styles.activityIndicatorContainer}>
       <ThreeDots
         height="80"
         width="80"

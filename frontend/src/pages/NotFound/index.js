@@ -1,11 +1,13 @@
+import styles from "./index.module.scss";
+
 export default function NotFound() {
   return (
-    <div style={{ height: "100vh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
+    <div className={styles.container}>
       <img src={require("../../media/svg/error_img.svg").default} width={200} height={300} alt={"error"} />
-      <div className="font-24-b" style={{ marginTop: 40, textAlign: "center" }}>
+      <div className={styles.font24b}>
         This page doesn't exist
       </div>
-      <div className="font-16-m" style={{ marginTop: 10, color: "#94A3B8" }}>
+      <div className={styles.font16m}>
         Error 404
       </div>
     </div>

@@ -3,7 +3,7 @@
 
 .header {
   background-color: var(--panel-sidebar-background-color);
-  border: 1px solid #E5E7EB;
+  border: 1px solid var(--light-border-color);
   height: 60px;
   display: flex;
   justify-content: center;
@@ -11,17 +11,18 @@
 }
 
 .container {
-  width: 70%;
-  margin: 30px auto;
   @include hideScrollbar;
 
   @include small-down {
     width: 95%;
   }
 
+  width: 70%;
+  margin: 30px auto;
+
   .wrapper {
-    background: #FFF;
-    border: 1px solid #E7E5E4;
+    background: var(--widgets-background-color);
+    border: 1px solid var(--light-border-color);
     border-radius: 8px;
     padding: 20px;
 
@@ -46,6 +47,7 @@
 
     .mainTitle {
       font-size: 24px;
+      font-weight: 700;
       margin-bottom: 10px;
       text-align: left;
     }

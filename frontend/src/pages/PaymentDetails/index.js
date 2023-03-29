@@ -4,7 +4,7 @@ import PanelContentTableTab from "../../components/elements/PanelContentTableTab
 import CompletedImg from "../../media/png/check-mark.png";
 import InCompletedImg from "../../media/png/uncheck-mark.png";
 import ErrorScreen from "../../components/elements/ErrorScreen";
-import ActivityIndicator from "../../components/containers/LoadingPage";
+import ActivityIndicator from "../../components/elements/LoadingPage";
 import { IMG } from "../../helpers/images";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.min.css";

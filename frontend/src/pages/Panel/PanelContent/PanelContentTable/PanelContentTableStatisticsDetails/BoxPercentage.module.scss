@@ -1,0 +1,14 @@
+@import "../../../../../styles/variables/variables";
+
+.panelContentTableStatisticsPercentage {
+  width: 31vw;
+  height: 10px;
+  background-color: var(--disabled-color);
+  border-radius: 5px;
+  margin-left: 10px;
+}
+
+.boxPercentage{
+  height: 100%;
+  border-radius: 5px;
+}

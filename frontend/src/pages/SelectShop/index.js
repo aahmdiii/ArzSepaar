@@ -1,12 +1,13 @@
-import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { ToastContainer, toast } from "react-toastify";
+import React, {useEffect, useState} from "react";
+import {useNavigate} from "react-router-dom";
+import {ToastContainer, toast} from "react-toastify";
 import "react-toastify/dist/ReactToastify.min.css";
 import InCompletedImg from "../../media/png/uncheck-mark.png";
-import { getShops, generateInvoice, getCurrencies } from "../../apis";
+import {getShops, generateInvoice, getCurrencies} from "../../apis";
 import Button from "../../components/elements/Button";
 import DropDownList from "../../components/elements/DropDownList";
 import InputField from "../../components/elements/InputField";
+import styles from "./index.module.scss";
 
 export default function SelectShop() {
   const history = useNavigate();
@@ -18,7 +19,7 @@ export default function SelectShop() {
 
   const notify = (title = "", status = true) =>
     toast(title, {
-      icon: <img src={InCompletedImg} alt="checkMark" />,
+      icon: <img src={InCompletedImg} alt="checkMark"/>,
     });
 
   const ConfirmHandler = () => {
@@ -26,7 +27,7 @@ export default function SelectShop() {
       notify("Invalid input");
       return;
     }
-    const d = { amount: value, price_currency: currency.id };
+    const d = {amount: value, price_currency: currency.id};
     generateInvoice(shop.id, d).then((res) => history(`/payment/?id=${res.id}`));
   };
 
@@ -41,13 +42,15 @@ export default function SelectShop() {
 
   return (
     <div>
-      <DropDownList title={"Select shop"} list={data} setTitle={setShop} />
-      <DropDownList title={"Select currency"} list={currencies} setTitle={setCurrency} />
-      <div style={{ width: 300, marginLeft: 20 }}>
-        <InputField isNumber title="" placeholder="amount" setValue={setValue} />
+      <DropDownList title={"Select shop"} list={data} setTitle={setShop}/>
+      <DropDownList title={"Select currency"} list={currencies} setTitle={setCurrency}/>
+      <div className={styles.input}>
+        <InputField isNumber title="" placeholder="amount" setValue={setValue}/>
       </div>
-      <Button title="Confirm" fill style={{ width: 100, marginLeft: 20 }} onClick={ConfirmHandler} />
-      <ToastContainer hideProgressBar={true} closeButton={false} />
+      <div className={styles.button}>
+        <Button title="Confirm" fill onClick={ConfirmHandler}/>
+      </div>
+      <ToastContainer hideProgressBar={true} closeButton={false}/>
     </div>
   );
 };

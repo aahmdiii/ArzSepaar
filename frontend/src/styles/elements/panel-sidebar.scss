@@ -2,51 +2,11 @@
 @import "../variables/mixins";
 @import "../variables/media";
 
-.panel-top-menu {
-  @include medium-up {
-    display: none;
-  }
-
-  position: fixed;
-  top:0;
-  left:0;
-  right: 0;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 20px;
-  height: 60px;
-  background-color: var(--panel-sidebar-background-color);
-  border-bottom: 1px solid var(--light-border-color);
-  overflow: hidden;
-  z-index: 100;
-
-  h2 {
-    font-weight: 900;
-    font-size: 22px;
-    color: var(--panel-sidebar-header-color);
-  }
-}
-
-.panel-top-section {
-  display: inline-flex;
-  align-items: center;
-}
-
 .top-menu {
   height: 2.5rem;
   width: 2.5rem;
   margin-left: 0.7rem;
   fill: black;
-  cursor: pointer;
-}
-
-.top-menu-close {
-  height: 2.5rem;
-  width: 1.7rem;
-  margin-left: 1.5rem;
-  fill: var(--panel-sidebar-header-color);
   cursor: pointer;
 }
 
@@ -57,12 +17,6 @@
   cursor: pointer;
 }
 
-.sidebar-bell-mobile {
-  height: 1.4rem;
-  width: 1.4rem;
-  fill: var(--panel-sidebar-hover-color);
-  cursor: pointer;
-}
 
 .user-image {
   width: 80px;

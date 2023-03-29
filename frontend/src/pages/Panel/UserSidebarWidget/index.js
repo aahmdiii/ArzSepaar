@@ -36,7 +36,7 @@ export default function UserSidebarWidget({mobile}) {
       {modalVis && (
         <Modal setIsOpen={setModalVis}>
           <div>
-            <div>Switch account</div>
+            <div className={styles.textTitle}>Switch account</div>
             <div className={styles.text} style={{marginLeft: 0}}>
               Here you can switch between your shops or add a new one. You can see and edit your shops any time from Account settings in the menu
               section.

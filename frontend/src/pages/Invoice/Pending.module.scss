@@ -45,11 +45,19 @@
   }
 }
 
+.addressSection{
+  background-color: var(--success);
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+  border-radius: 8px;
+}
+
 .address {
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 700;
   color: var(--panel-sidebar-header-color);
-  margin-top: 20px;
 }
 
 .button {
@@ -58,8 +66,10 @@
   height: fit-content;
   display: inline-flex;
   align-items: center;
-  padding: 12px;
-  margin-top: 22px;
+  padding: 8px;
+  margin: 10px 0 0 10px;
+  border-radius: 8px;
+  cursor: pointer;
 
   .buttonTitle {
     font-weight: 500;
@@ -67,4 +77,15 @@
     white-space: nowrap;
     margin-left: 10px;
   }
+}
+
+.button:hover{
+  background-color: var(--tether);
+}
+
+.addressAndButton{
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
 }

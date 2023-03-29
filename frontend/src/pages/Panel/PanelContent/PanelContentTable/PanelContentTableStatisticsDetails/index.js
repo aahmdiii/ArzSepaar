@@ -2,6 +2,7 @@ import {CoinColors} from "../../../../../configs/consts";
 import {IMG} from "../../../../../helpers/images";
 import useWindowDimensions from "../../../../../helpers/windowDimensions";
 import BoxPercentage from "./BoxPercentage";
+import styles from "./index.module.scss";
 
 const tableHead = [
   {title: "Currency", flex: 1.15},
@@ -13,11 +14,11 @@ const Counter = {item: 1};
 export default function PanelContentTableStatisticsDetails({data}) {
   const {height, width} = useWindowDimensions();
   return (
-    <div className={"panel-content-table-payments-tab-table-statistics"}>
-      <div className={"panel-content-table-statictics-content-header"}>
+    <div className={styles.panelContentTablePaymentsTabTableStatistics}>
+      <div className={styles.panelContentTableStatisticsContentHeader}>
         {tableHead.map((item) => (
           <div
-            className={"panel-content-table-payments-tab-table-head"}
+            className={styles.panelContentTablePaymentsTabTableHead}
             style={{flex: item.flex, textAlign: item.title === "Sum" ? "end" : item.title === "Percent" ? "center" : "start"}}
             key={item.title}
           >
@@ -25,23 +26,22 @@ export default function PanelContentTableStatisticsDetails({data}) {
           </div>
         ))}
       </div>
-      <div className={"panel-content-table-payments-content-container"}>
+      <div className={styles.panelContentTablePaymentsContentContainer}>
         {data?.map((item, index) => {
           Counter.item++;
           return (
-            <div className={`panel-content-table-statictics-details-content ${Counter.item % 2 === 0 ? "dark-bg" : ""}`} key={index}>
-              <div style={{display: "flex", flex: 1.25, alignItems: "center"}}>
-                <img src={IMG[item.currency_code]} alt={item.coin_name} className="icon-currency"/>
-                {/* <Tether className="icon-currency" /> */}
-                <div className={"title-6"}>{` ${item.currency_code} ${width >= 480 ? `(${item.network_name})` : ""}`}</div>
+            <div className={`${styles.panelContentTableStatisticsDetailsContent} ${Counter.item % 2 === 0 ? styles.darkBg : ""}`} key={index}>
+              <div className={styles.statisticsSection}>
+                <img src={IMG[item.currency_code]} alt={item.coin_name} className={styles.iconCurrency}/>
+                <div className={styles.title6}>{` ${item.currency_code} ${width >= 480 ? `(${item.network_name})` : ""}`}</div>
               </div>
-              <div className={"flex-row m-y-auto title-6"} style={{display: "flex", flex: 2, justifyContent: "center"}}>
+              <div className={`${styles.flexRow} ${styles.title6}`}>
                 {item.percent.toLocaleString("US-en", {maximumFractionDigits: 0})}%
-                <div className=" display-extra-small-up">
+                <div className={styles.displayExtraSmallUp}>
                   <BoxPercentage percent={item.percent} color={CoinColors[item.currency_code]}/>
                 </div>
               </div>
-              <div className={"title-6-b"} style={{display: "flex", flex: 1, justifyContent: "end", alignItems: "center"}}>
+              <div className={styles.title6b}>
                 {item.network_total.toLocaleString("US-en").replace(",", " ") + " $"}
               </div>
             </div>

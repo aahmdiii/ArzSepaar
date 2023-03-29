@@ -1,0 +1,53 @@
+@import "../../../../../styles/variables/variables";
+@import "../../../../../styles/variables/mixins";
+@import "../../../../../styles/variables/media";
+
+
+.tableRowContainer {
+  overflow-x: auto;
+
+  th {
+    font-weight: 600;
+    padding: 1.8rem 1.5rem 1rem 1rem;
+    font-size: 12px;
+    margin-left: 0;
+    text-align: center;
+    @include text-overflow-ellipsis;
+    color: var(--disabled-header-color);
+
+    @include small-up {
+      padding: 1.8rem 1rem 1rem 0.7rem;
+    }
+  }
+
+  td {
+    @include text-overflow-ellipsis;
+
+    @include small-up {
+      padding: 1.8rem 1rem 1rem 0.7rem;
+    }
+
+    font-weight: 600;
+    font-size: 12px;
+    height: 50px;
+    text-align: center;
+    align-items: center;
+    padding: 0.5rem 1.2rem 0.5rem 1rem;
+    min-width: 30px;
+    margin: 0;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+
+  }
+
+  tbody tr:nth-child(odd) {
+    background-color: var(--panel-sidebar-background-color);
+  }
+
+  .details {
+    cursor: pointer;
+  }
+}
