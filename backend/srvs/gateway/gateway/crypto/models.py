@@ -821,16 +821,21 @@ class Payment(BaseAbstractModel):
                 * 10**self.currency.coin.decimals
                 * rate
             )
+            native_rate = currency.network.native_coin.price / currency.coin.price
+
+            # Total payment amount is depend on who going to pay the fee
+            decimal_diff = currency.coin.decimals - ROUND_DECIMAL
+            denominator = 1
+            if decimal_diff > 0:
+                denominator = 10**decimal_diff
 
             # We have to consider exchange rate between native coin and coin
             # because "fee" currency is same as native coin
-            native_rate = currency.network.native_coin.price / currency.coin.price
-            self.fee = fee * native_rate
+            self.fee = ((fee * native_rate) // denominator) * denominator
 
             # We include network fluctuate in commission
             self.commission = base_amount * currency.coin.fluctuate
 
-            # Total payment amount is depend on who going to pay the fee
             total_amount: Decimal
             if self.fee_paid_by_user:
                 total_amount = base_amount + self.commission + self.fee
@@ -838,10 +843,6 @@ class Payment(BaseAbstractModel):
                 total_amount = base_amount + self.commission
 
             # This algorithm is going to round our total amount
-            decimal_diff = currency.coin.decimals - ROUND_DECIMAL
-            denominator = 1
-            if decimal_diff > 0:
-                denominator = 10**decimal_diff
             total_amount = (total_amount // denominator) * denominator
 
             self.amount = total_amount
