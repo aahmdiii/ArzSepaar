@@ -4,7 +4,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ("crypto", "0003_network_disable_alter_coin_price_alter_payment_fee_and_more"),
     ]

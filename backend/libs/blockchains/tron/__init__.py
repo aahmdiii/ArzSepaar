@@ -119,9 +119,7 @@ class TronAdapter(BlockchainAdapterInterface):
 
         contract_obj: Contract = self.client.get_contract(addr=contract_address)
         tx = (
-            contract_obj
-            .functions
-            .transfer(receiver, amount)
+            contract_obj.functions.transfer(receiver, amount)
             .with_owner(sender)
             .fee_limit(50_000_000)
         )

@@ -787,7 +787,6 @@ class Payment(BaseAbstractModel):
     def save(self, *args, **kwargs):
         invoice: Invoice = self.invoice
         if self._state.adding:
-
             # If user did not provide these options we will read them from shop
             if self.fixed_rate is None:
                 self.fixed_rate = invoice.shop.fixed_rate

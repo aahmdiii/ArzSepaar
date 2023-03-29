@@ -4,7 +4,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ("crypto", "0005_remove_shop_unique_lower_name"),
     ]
