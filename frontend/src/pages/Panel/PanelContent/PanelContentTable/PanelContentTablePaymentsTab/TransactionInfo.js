@@ -25,9 +25,7 @@ const transactionDetails = [
 export default function TransactionInfo({ invoices }) {
   return (
     <div className={styles.transactionInfoContainer}>
-      <div className={styles.titleStyle1}>
-        Payment {invoices["reference"]}
-      </div>
+      <div className={styles.titleStyle1}>Payment {invoices["reference"]}</div>
       <table>
         {transactionDetails.map((item) => (
           <tr className={styles.items}>
@@ -39,7 +37,7 @@ export default function TransactionInfo({ invoices }) {
                       ? Capitalize(invoices[item.value]?.toString()) || ""
                       : item.value === "created_at" || item.value === "modified_at" || item.value === "deposited_at"
                       ? invoices[item.value]
-                        ? invoices[item.value]?.substring(0, 10) + ", " + invoices[item.value]?.substring(10, 5)
+                        ? invoices[item.value]?.substring(0, 10) + ", " + invoices[item.value]?.substring(11, 16)
                         : ""
                       : invoices[item.value]?.toString() || ""
                   }  
@@ -59,4 +57,4 @@ export default function TransactionInfo({ invoices }) {
       </table>
     </div>
   );
-};
+}

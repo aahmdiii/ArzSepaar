@@ -4,26 +4,27 @@ import { HiOutlineClock } from "react-icons/hi";
 import moment from "moment";
 
 export default function Timer({ timer, setExp, completed_at }) {
-  const [tempTime, setTime] = useState(timer);
   const [expired, setExpired] = useState(false);
   const [hr, setHr] = useState(0);
   const [min, setMin] = useState(0);
   const [sec, setSec] = useState(0);
 
-  useEffect(() => {
-    if (tempTime < 0) {
+  const timeCounter = () => {
+    const now = moment();
+    let diff = timer?.date.diff(now);
+    if (diff < 0) {
       setExpired(true);
       setExp([]);
     }
-    setHr(moment.duration(tempTime)._data.hours < 10 ? "0" + moment.duration(tempTime)._data.hours : moment.duration(tempTime)._data.hours);
-    setMin(moment.duration(tempTime)._data.minutes < 10 ? "0" + moment.duration(tempTime)._data.minutes : moment.duration(tempTime)._data.minutes);
-    setSec(moment.duration(tempTime)._data.seconds < 10 ? "0" + moment.duration(tempTime)._data.seconds : moment.duration(tempTime)._data.seconds);
-  }, [tempTime]);
+    setHr(moment.duration(diff)._data.hours < 10 ? "0" + moment.duration(diff)._data.hours : moment.duration(diff)._data.hours);
+    setMin(moment.duration(diff)._data.minutes < 10 ? "0" + moment.duration(diff)._data.minutes : moment.duration(diff)._data.minutes);
+    setSec(moment.duration(diff)._data.seconds < 10 ? "0" + moment.duration(diff)._data.seconds : moment.duration(diff)._data.seconds);
+  };
 
   useEffect(() => {
     let secTimer = setInterval(() => {
       if (expired) clearInterval(secTimer);
-      else setTime((old) => old - 1000);
+      timeCounter();
     }, 1000);
 
     return () => clearInterval(secTimer);

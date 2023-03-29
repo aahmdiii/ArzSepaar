@@ -31,11 +31,11 @@ export default function BottomSheetInvoices({ item, setItem }) {
               </tr>
               <tr>
                 <td className={styles.invoicesBottomSheetTitle}>Created at</td>
-                <td className={styles.invoicesBottomSheetValue}>{item.created_at?.substring(0, 10) + ", " + item.created_at?.substring(10, 5)}</td>
+                <td className={styles.invoicesBottomSheetValue}>{item.created_at?.substring(0, 10) + ", " + item.created_at?.substring(11, 16)}</td>
               </tr>
               <tr>
                 <td className={styles.invoicesBottomSheetTitle}>Last updated at</td>
-                <td className={styles.invoicesBottomSheetValue}>{item.modified_at?.substring(0, 10) + ", " + item.modified_at?.substring(10, 5)}</td>
+                <td className={styles.invoicesBottomSheetValue}>{item.modified_at?.substring(0, 10) + ", " + item.modified_at?.substring(11, 16)}</td>
               </tr>
             </tbody>
           </table>
@@ -43,4 +43,4 @@ export default function BottomSheetInvoices({ item, setItem }) {
       </div>
     </div>
   );
-};
+}

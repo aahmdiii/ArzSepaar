@@ -19,18 +19,14 @@ export default function Invoice() {
   const id = searchParams.get("id");
   const [statusErr, setStatusErr] = useState(0);
   const [data, setData] = useState([]);
-  console.log(data);
   const [expired, setExpired] = useState(false);
   const [timer, setTimer] = useState({ fill: false, value: "" });
 
   useEffect(() => {
     getOrder(id).then((res) => {
-      const now = moment();
       const date = moment(res.due_date);
-      let diff = date.diff(now);
-      console.log("date", date);
-      console.log("now", now);
-      setTimer({ fill: true, value: diff });
+
+      setTimer({ fill: true, date: date });
       setData(res);
 
       if (res.error) {
@@ -67,7 +63,7 @@ export default function Invoice() {
           <div className={styles.caption} style={{ opacity: 1 }}>
             The address is valid for the specified period only
           </div>
-          {timer.fill && <Timer timer={timer.value} setData={setData} setExp={setExpired} completed_at={data.completed_at} />}
+          {timer.fill && <Timer timer={timer} setData={setData} setExp={setExpired} completed_at={data.completed_at} />}
           {x}
         </div>
         <ContainerBox
