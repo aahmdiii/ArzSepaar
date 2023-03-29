@@ -17,6 +17,7 @@ export const IMG = {
 
   USDTERC20: require("../media/svg/usdt.svg").default,
   USDTTRC20: require("../media/svg/usdt.svg").default,
+  USDT: require("../media/svg/usdt.svg").default,
   BTC: require("../media/svg/btc.svg").default,
   TRX: require("../media/svg/trx.svg").default,
   BCH: require("../media/svg/bch.svg").default,

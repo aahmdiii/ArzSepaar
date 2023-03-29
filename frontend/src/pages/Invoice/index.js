@@ -55,16 +55,16 @@ export default function Invoice() {
       </div>
       <div className={styles.container}>
         <div className={styles.wrapper}>
-          <div className={styles.titleStyle1} style={{ marginBottom: 10 }}>
+          <div className={styles.mainTitle} style={{ marginBottom: 10 }}>
             Invoice
           </div>
           <div className={styles.description}>
             Send exactly <span>{`${ceilPrecised(Number(data?.amount), 6) || ""} ${data?.coin_code || ""}(${data?.network_name || ""}) `}</span> to the
             address or scan the QR code.
           </div>
-          <div className={styles.subTitle2}>Check that the wallet address is correct before sending the transaction.</div>
+          <div className={styles.caption}>Check that the wallet address is correct before sending the transaction.</div>
           <div className={styles.divider} style={{ marginTop: 20, marginBottom: 20 }} />
-          <div className={styles.subTitle2} style={{ opacity: 1 }}>
+          <div className={styles.caption} style={{ opacity: 1 }}>
             The address is valid for the specified period only
           </div>
           {timer.fill && <Timer timer={timer.value} setData={setData} setExp={setExpired} completed_at={data.completed_at}/>}

@@ -1,6 +1,6 @@
 @import "../../styles/variables/variables";
 
-.dropdownWrapper {
+.wrapper {
   display: flex;
   flex-direction: column;
   width: 296px;
@@ -11,9 +11,10 @@
   margin: 15px 0 20px 20px;
   background-color: var(--widgets-background-color);
   cursor: pointer;
+  user-select: none;
 }
 
-.dropdownListHead {
+.listHead {
   margin: auto;
   width: 90%;
   display: flex;
@@ -22,19 +23,19 @@
   align-items: center;
 }
 
-.headerTitle {
+.title {
   font-size: 14px;
   font-weight: 500;
   color: var(--panel-sidebar-header-color);
 }
 
-.iconDropdown {
+.arrow {
   margin: auto 0;
   width: 20px;
   height: 24px;
 }
 
-.dropdownOptionsWrapper {
+.optionsWrapper {
   display: none;
 
   &.showDd {
@@ -47,12 +48,14 @@
     flex-direction: column;
     border: 1px solid var(--light-border-color);
     border-radius: 0 0 12px 12px;
+    padding: 5px 0 0 0;
+    z-index: 5000;
   }
 }
 
-.dropdownOption {
+.option {
   width: 100%;
   display: flex;
   align-items: center;
-  padding: 0 10px;
+  padding: 5px 10px;
 }

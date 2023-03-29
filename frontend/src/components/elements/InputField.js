@@ -5,9 +5,9 @@ import styles from "./InputField.module.scss";
 export default function InputField({title = "", placeholder = "Shop Example", value, setValue, style, isPassword, isNumber, readOnly}) {
   const [isHidden, setHidden] = useState(true);
   return (
-    <div className={styles.inputFieldWrapper} style={style}>
-      <div className={styles.titleStyle11}>{title}</div>
-      <div className={styles.inputWrapper}>
+    <div className={styles.container} style={style}>
+      <div className={styles.title}>{title}</div>
+      <div className={styles.wrapper}>
         <input
           className={styles.input}
           defaultValue={value}
@@ -16,8 +16,8 @@ export default function InputField({title = "", placeholder = "Shop Example", va
           placeholder={placeholder}
           type={isNumber ? "number" : isPassword && isHidden ? "password" : "text"}
         />
-        {isPassword && isHidden && <HiOutlineEyeOff size={20} onClick={() => setHidden(false)} className={styles.cursorPointer}/>}
-        {isPassword && !isHidden && <HiOutlineEye size={20} onClick={() => setHidden(true)} className={styles.cursorPointer}/>}
+        {isPassword && isHidden && <HiOutlineEyeOff size={20} onClick={() => setHidden(false)} className={styles.displayStatus}/>}
+        {isPassword && !isHidden && <HiOutlineEye size={20} onClick={() => setHidden(true)} className={styles.displayStatus}/>}
       </div>
     </div>
   );

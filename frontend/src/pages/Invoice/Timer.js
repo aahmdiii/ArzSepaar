@@ -39,7 +39,7 @@ export default function Timer ({ timer, setExp,completed_at }) {
   console.log(completed_at)
 
   return (
-    <div className={styles.timer}>
+    <div className={styles.wrapper}>
       <HiOutlineClock className={styles.icon} />
       {!expired && (
         <>

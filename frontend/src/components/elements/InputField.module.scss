@@ -1,6 +1,6 @@
 @import "../../styles/variables/variables";
 
-.inputFieldWrapper {
+.container {
   height: 30px;
   background: var(--Searchbox-background-color);
   border-radius: 8px;
@@ -10,15 +10,16 @@
   justify-content: center;
 }
 
-.titleStyle11 {
+.title {
   font-size: 9px;
   margin-left: 3px;
   font-weight: 600;
-  letter-spacing: 0px;
+  letter-spacing: 0;
   color: var(--disabled-header-color);
+  user-select: none;
 }
 
-.inputWrapper {
+.wrapper {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -36,6 +37,6 @@
   width: 95%;
 }
 
-.cursorPointer{
+.displayStatus{
   cursor: pointer;
 }

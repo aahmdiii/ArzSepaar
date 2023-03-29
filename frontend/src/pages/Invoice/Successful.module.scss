@@ -10,14 +10,14 @@
   border-radius: 8px;
 }
 
-.success {
+.message {
   font-size: 17px;
   font-weight: 700;
   text-align: left;
   color: var(--accent-color);
 }
 
-.canClose {
+.description {
   font-size: 14px;
   font-weight: 500;
   color: var(--expired-shops-contact);
@@ -29,19 +29,19 @@
   background-color: var(--accent-color);
 }
 
-.nextPayment{
+.altMessageWrapper{
   margin-top: 25px;
   display: flex;
   flex-direction: column;
 }
 
-.walletAddress{
+.defaultText{
   font-size: 14px;
   font-weight: 500;
   color: var(--expired-shops-contact);
 }
 
-.transaction{
+.boldText{
   font-size: 14px;
   font-weight: 700;
   color: var(--expired-shops-contact);
