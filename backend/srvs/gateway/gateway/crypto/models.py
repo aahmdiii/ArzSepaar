@@ -771,16 +771,13 @@ class Payment(BaseAbstractModel):
 
     # TODO: Maybe move this to Fee model
     def enough(self, amount: int) -> bool:
-        fee = Currency.objects.get(
-            coin=self.currency.coin,
-            network=self.currency.network,
-        ).fee
+        fee = self.currency.fee
 
         native_rate = self.currency.network.native_coin.price
-        fee_fiat = fee * native_rate
+        fee_fiat = fee * native_rate / 10**self.currency.network.native_coin.decimals
 
         rate = self.currency.coin.price
-        currency_fiat = amount * rate
+        currency_fiat = amount * rate / 10**self.currency.coin.decimals
 
         return fee_fiat < currency_fiat
 
@@ -846,6 +843,12 @@ class Payment(BaseAbstractModel):
             total_amount = (total_amount // denominator) * denominator
 
             self.amount = total_amount
+
+            if not self.enough(int(base_amount)):
+                raise DustTransaction(
+                    f"your invoice amount should be more than network fee "
+                    f"({self.standard_fee:.2f} {invoice.currency.coin.code})"
+                )
 
             # When we have a payment for our invoice we change it status from
             # "NEW" to "PENDING"
