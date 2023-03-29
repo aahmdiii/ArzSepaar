@@ -281,8 +281,7 @@ class PaymentViewSet(ModelViewSet):
     filter_backends = [DjangoFilterBackend]
     filterset_fields = {
         "address": ["exact"],
-        # "currency__network__code": ["exact"],
-        # "currency": ["exact"],
+        "currency__network__native_coin__code": ["exact"],
         "created_at": ["gt"],
         "completed_at": ["isnull"],
         "expired_at": ["isnull"],

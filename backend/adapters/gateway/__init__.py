@@ -13,8 +13,7 @@ class InvoiceNotFound(Exception):
 class PaymentFilter(TypedDict, total=False):
     limit: int
     offset: int
-    currency__code: str
-    network__code: str
+    currency__network__native_coin__code: str
     due_date__gt: str
     address: str
     expired_at__isnull: str
@@ -62,11 +61,11 @@ class GatewayAdapter:
         network: str,
     ) -> List[Wallet] | None:
         now = str(datetime.utcnow() - timedelta(minutes=15))
-
+        network = network.upper()
         payments = self.get_payments(
             filter_={
                 "limit": 1000000,
-                "network__code": network,
+                "currency__network__native_coin__code": network,
                 "due_date__gt": now,
                 "expired_at__isnull": "true",
                 "completed_at__isnull": "true",
