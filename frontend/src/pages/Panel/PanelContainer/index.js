@@ -1,20 +1,20 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { getShops } from "../../../apis";
 import { setDefault, setShops } from "../../../redux/app.slice";
-import Loading from "./Loading";
 import ErrorScreen from "../../../components/elements/ErrorScreen";
+import ActivityIndicator from "../../../components/elements/LoadingPage";
 
-export default function PanelContainer({ children, loading, className }) {
+export default function PanelContainer({ children, loadShop, className }) {
   const dispatch = useDispatch();
-  const { defaultShop } = useSelector((state) => state.app);
   const { errorScreen } = useSelector((state) => state.temp);
-
+  const [loading, setLoading] = useState(true);
   const getAllShops = () => {
     getShops().then((res) => {
       dispatch(setShops(res.data.results));
-      const shopId = res.data.results.find(({ id }) => id === defaultShop?.id);
-      if (!defaultShop || !shopId) dispatch(setDefault(res.data.results[0]));
+      const defShop = res.data.results.filter((i) => i.default === true)?.at(0);
+      dispatch(setDefault(defShop));
+      setLoading(false);
     });
   };
 
@@ -22,5 +22,9 @@ export default function PanelContainer({ children, loading, className }) {
     getAllShops();
   }, []);
 
-  return <div className={`${className && className}`}>{loading ? <Loading /> : errorScreen ? <ErrorScreen status={errorScreen} /> : children}</div>;
+  return (
+    <div className={`${className && className}`}>
+      {loading ? <ActivityIndicator /> : errorScreen ? <ErrorScreen status={errorScreen} /> : children}
+    </div>
+  );
 }
