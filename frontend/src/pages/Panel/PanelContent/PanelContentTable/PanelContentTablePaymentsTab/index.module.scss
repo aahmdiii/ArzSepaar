@@ -106,7 +106,7 @@
   fill: var(--disabled-header-color);
 }
 
-.section{
+.section {
   justify-content: flex-end;
   padding: 0
 }
@@ -128,7 +128,7 @@
   width: 100%;
 }
 
-.searchBox{
+.searchBox {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
@@ -141,7 +141,7 @@
   }
 }
 
-.datePicker{
+.datePicker {
   margin-right: 10px;
   display: flex;
   align-items: center;
@@ -154,11 +154,11 @@
   cursor: pointer;
 }
 
-.moreDotsSvg{
+.moreDotsSvg {
   margin-left: 20px;
 }
 
-.filter{
+.filter {
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -167,21 +167,21 @@
   flex: 1;
 }
 
-.filterWrapper{
+.filterWrapper {
   display: flex;
   margin-top: 10px;
 }
 
-.allStatus{
+.allStatus {
   width: 134px;
   margin-right: 10px;
 }
 
-.allCurrencies{
+.allCurrencies {
   width: 134px;
 }
 
-.datePickerWrapper{
+.datePickerWrapper {
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -195,11 +195,11 @@
   }
 }
 
-.more{
+.more {
   margin-top: 10px;
 }
 
-.calendar{
+.calendar {
   width: 20px;
   height: 20px;
   margin-left: 20px;

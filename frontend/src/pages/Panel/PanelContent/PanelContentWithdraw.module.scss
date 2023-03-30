@@ -2,7 +2,7 @@
 @import "../../../styles/variables/media";
 
 
-.container{
+.container {
   width: 100%;
 }
 
@@ -23,7 +23,7 @@
   padding: 1.5rem;
 }
 
-.titleStyle1{
+.titleStyle1 {
   text-align: left;
   font-size: 24px;
   font-weight: 700;
@@ -32,7 +32,7 @@
   color: var(--text-color);
 }
 
-.titleStyle3{
+.titleStyle3 {
   text-align: left;
   font-weight: 500;
   font-size: 14px;
@@ -42,7 +42,7 @@
   margin: 0 0 20px 0;
 }
 
-.font17b{
+.font17b {
   font-size: 17px;
   font-weight: 700;
   margin: 30px 0 10px 0;
@@ -58,7 +58,7 @@
   }
 }
 
-.font12m{
+.font12m {
   font-size: 12px;
   font-weight: 500;
   margin-top: 10px;
@@ -85,7 +85,7 @@
   opacity: 0.5;
 }
 
-.font24b{
+.font24b {
   font-size: 24px;
   font-weight: 700;
   color: var(--disabled-header-color);

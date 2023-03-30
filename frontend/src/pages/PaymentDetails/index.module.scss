@@ -1,7 +1,7 @@
 @import "../../styles/variables/variables";
 @import "../../styles/variables/media";
 
-.container {
+.paymentContainer {
   display: flex;
   flex-direction: column;
   position: relative;
@@ -9,7 +9,7 @@
   justify-content: space-between;
 }
 
-.paymentHeader {
+.mainHeader {
   background-color: var(--panel-sidebar-background-color);
   border: 1px solid var(--light-border-color);
   height: 60px;
@@ -18,7 +18,7 @@
   align-items: center;
 }
 
-.paymentDetailsWrapper {
+.paymentWrapper {
   @include small-down {
     width: 85%;
   }
@@ -31,7 +31,7 @@
   padding: 20px 20px 0 20px;
 }
 
-.titleStyle1{
+.paymentDetailsText {
   text-align: left;
   font-size: 24px;
   font-weight: 700;
@@ -40,7 +40,7 @@
   color: var(--text-color);
 }
 
-.flexRow{
+.top {
   display: flex;
   flex-direction: row;
   margin: 0;
@@ -62,7 +62,7 @@
   }
 }
 
-.paymentAmountContainer {
+.orderAmount {
   background: var(--panel-sidebar-header-color);
   border-radius: 8px;
   width: fit-content;
@@ -105,7 +105,7 @@
   opacity: 0.5;
 }
 
-.subTitle1 {
+.select {
   font-size: 17px;
   font-weight: 700;
   color: var(--text-color);
@@ -114,7 +114,7 @@
 }
 
 
-.panelContentTableTabContainer {
+.tableContainer {
   display: flex;
   flex-grow: 0;
   width: calc(100% - 3rem);
@@ -139,17 +139,19 @@
   padding: 10px;
 }
 
-.icon {
+.iconSearch {
   margin-right: 12px;
   font-size: 25px;
+  color: var(--disabled-header-color);
 }
 
-.input{
+.input {
   background-color: var(--Searchbox-background-color);
   width: calc(48% - 22px);
   outline: none;
 }
-.subTitle2 {
+
+.search {
   font-size: 14px;
   font-weight: 600;
   color: var(--widget-header-color);
@@ -170,7 +172,7 @@
   }
 }
 
-.paymentCoinContainer {
+.coins {
   @include small-down {
     flex-direction: column;
   }
@@ -180,7 +182,7 @@
   padding: 10px 0;
 }
 
-.paymentCoinWrapper {
+.coinsWrapper {
   @include small-down {
     width: 100%;
   }
@@ -203,7 +205,7 @@
   }
 }
 
-.subTitle11 {
+.coinsName {
   font-size: 17px;
   font-weight: 700;
   color: var(--text-color);

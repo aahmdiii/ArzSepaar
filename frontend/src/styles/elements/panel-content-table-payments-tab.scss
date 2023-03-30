@@ -1,77 +1,5 @@
 @import "src/styles/variables/mixins";
 
-.panel-content-table-payments-tab-table-wallet {
-  @include small-down {
-    display: none;
-  }
-
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-}
-
-.panel-content-table-payments-tab-container {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  top: 0;
-  position: sticky;
-  background-color: var(--widgets-background-color);
-}
-
-.panel-content-table-filter {
-  // @include small-down {
-  //   width: 20%;
-  // }
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  border-bottom: 1px solid var(--light-border-color);
-}
-
-.panel-content-table-filter-form {
-  position: relative;
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-content: center;
-  padding: 1rem;
-  padding-top: 0;
-  width: 100%;
-}
-
-.panel-content-table-payments-tab-table-head {
-  font-weight: 600;
-  padding: 1.8rem 1.5rem 1rem 1rem;
-  font-size: 12px;
-  margin-left: 0;
-  @include text-overflow-ellipsis;
-  color: var(--disabled-header-color);
-}
-
-.panel-content-table-payments-content-container {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-}
-
-.panel-content-table-payments-content-row {
-  display: inline-flex;
-  margin: 0;
-  padding: 0;
-}
-
-.panel-content-table-payments-content {
-  display: inline-flex;
-  font-weight: 600;
-  font-size: 12px;
-  height: 50px;
-  align-items: center;
-  padding: 0.5rem 1.2rem 0.5rem 1rem;
-  margin: 0;
-  @include text-overflow-ellipsis;
-}
-
 .panel-content-dropdown-custom {
   padding-top: 10px;
   border-top: 1px solid var(--light-border-color);
@@ -108,37 +36,6 @@
   color: var(--blue-color) !important;
 }
 
-
-
-
-
-// black or gray :          //New
-// yellow :  //PENDING, //CONFIRMING, //REFUNDING
-// red:            //EXPIRED, //REJECTED, //CANCELED
-// orange:     DELAYED, UNDERPAID, OVERPAID, MULTIPLE
-// green:      // COMPLETED
-// blue:         //REFUNDED
-
-.dark-bg {
-  background-color: var(--panel-sidebar-background-color);
-}
-
-.ws {
-  width: 12%;
-  box-sizing: border-box;
-  white-space: nowrap;
-}
-
-
-
-
-
-.wl {
-  width: 28%;
-  box-sizing: border-box;
-  white-space: nowrap;
-}
-
 .setting-container-mobile {
   display: flex;
   margin-top: 10px;
@@ -154,4 +51,3 @@
   fill: #2563eb;
   cursor: pointer;
 }
-

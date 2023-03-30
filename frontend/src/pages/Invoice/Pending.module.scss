@@ -12,9 +12,9 @@
 }
 
 .qrWrapper {
-  display:flex;
-  flex-direction:row;
-  flex-wrap:wrap;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
 
   .qrCode {
     margin: 0 10px 10px 0;
@@ -45,7 +45,7 @@
   }
 }
 
-.addressSection{
+.addressSection {
   background-color: var(--success);
   padding: 10px 20px;
   display: flex;
@@ -79,11 +79,11 @@
   }
 }
 
-.button:hover{
+.button:hover {
   background-color: var(--tether);
 }
 
-.addressAndButton{
+.addressAndButton {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;

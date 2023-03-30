@@ -39,11 +39,12 @@
   height: 42px;
   padding: 0 10px;
 }
+
 .darkBg {
   background-color: var(--panel-sidebar-background-color);
 }
 
-.statisticsSection{
+.statisticsSection {
   display: flex;
   flex: 1.25;
   align-items: center;
@@ -55,7 +56,7 @@
   height: 24px;
 }
 
-.flexRow{
+.flexRow {
   display: flex;
   flex-direction: row;
   margin: auto 0;
@@ -64,13 +65,13 @@
   align-items: center;
 }
 
-.displayExtraSmallUp{
+.displayExtraSmallUp {
   @include extra-small {
     display: none !important;
   }
 }
 
-.title6b{
+.title6b {
   font-size: 12px;
   font-weight: 700;
   margin: 0 5px;
@@ -82,7 +83,7 @@
   align-items: center;
 }
 
-.title6{
+.title6 {
   font-size: 12px;
   font-weight: 500;
   margin-left: 10px;

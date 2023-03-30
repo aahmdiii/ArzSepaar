@@ -18,12 +18,12 @@
     cursor: pointer;
   }
 
-  .wrapper{
+  .wrapper {
     display: flex;
     flex-direction: column;
   }
 
-  .titleStyle3{
+  .titleStyle3 {
     text-align: left;
     font-weight: 500;
     font-size: 14px;
@@ -33,7 +33,7 @@
     margin: 0 0 20px 0;
   }
 
-  .box{
+  .box {
     @include small-up {
       display: flex;
       flex-direction: row;
@@ -72,7 +72,7 @@
   }
 }
 
-.titleStyleBlue2{
+.titleStyleBlue2 {
   text-align: left;
   font-size: 24px;
   font-weight: 700;
@@ -81,11 +81,11 @@
   color: var(--accent-color);
 }
 
-.titleStyleDisable{
+.titleStyleDisable {
   color: var(--disabled-header-color)
 }
 
-.titleStyleBlue3{
+.titleStyleBlue3 {
   text-align: left;
   font-size: 14px;
   font-weight: 500;
@@ -94,7 +94,7 @@
   cursor: pointer;
 }
 
-.title6Sb4{
+.title6Sb4 {
   font-size: 12px;
   font-weight: 600;
   margin-right: 16px;

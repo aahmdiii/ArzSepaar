@@ -7,7 +7,6 @@
     opacity: 40%;
     width: 100vw;
     height: 100vh;
-    z-index: 0;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
@@ -38,10 +37,10 @@
   }
 
   @include small-down {
-    right: 0px;
+    right: 0;
     left: 0;
     position: fixed;
-    bottom: 0px;
+    bottom: 0;
     border-radius: 8px;
     animation-duration: 300ms;
     animation-name: slide-up;

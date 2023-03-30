@@ -36,7 +36,7 @@
     opacity: 1;
   }
 
-  input:checked+label:after {
+  input:checked + label:after {
     left: calc(100% - 5px);
     transform: translateX(-100%);
     background: var(--completed-task-color);
