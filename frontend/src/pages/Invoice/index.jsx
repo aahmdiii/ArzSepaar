@@ -36,11 +36,11 @@ export default function Invoice() {
   }, []);
 
   if (statusErr === 0) return <ActivityIndicator/>;
-  let x = <Pending data={data}/>;
+  let statusBox = <Pending data={data}/>;
   if (data.completed_at) {
-    x = <Successful/>;
+    statusBox = <Successful/>;
   } else if (statusErr !== 200 || expired) {
-    x = <Expired/>;
+    statusBox = <Expired/>;
   }
   return (
     <div style={{height: "100vh", display: "flex", position: "relative", flexDirection: "column", justifyContent: "space-between"}}>
@@ -64,7 +64,7 @@ export default function Invoice() {
             The address is valid for the specified period only
           </div>
           {timer.fill && <Timer timer={timer} setData={setData} setExp={setExpired} completed_at={data.completed_at}/>}
-          {x}
+          {statusBox}
         </div>
         <ContainerBox
           title={"How long will payment take?"}

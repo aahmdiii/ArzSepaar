@@ -30,26 +30,28 @@ export default function Timer({timer, setExp, completed_at}) {
     return () => clearInterval(secTimer);
   }, []);
 
-  let x = "";
+  let message = "";
+  let time = "";
   if (completed_at) {
-    x = "Successful";
+    message = "Successful";
   } else if (expired) {
-    x = "Expired";
+    message = "Expired";
+  }
+  else{
+    time =<>
+      <div>{hr ?? "00"}</div>
+      <div>:</div>
+      <div>{min ?? "00"}</div>
+      <div>:</div>
+      <div>{sec ?? "00"}</div>
+    </>
   }
 
   return (
     <div className={styles.wrapper}>
       <HiOutlineClock className={styles.icon}/>
-      {!expired && (
-        <>
-          <div>{hr ?? "00"}</div>
-          <div>:</div>
-          <div>{min ?? "00"}</div>
-          <div>:</div>
-          <div>{sec ?? "00"}</div>
-        </>
-      )}
-      <div>{x}</div>
+      {time}
+      <div>{message}</div>
     </div>
   );
 }
