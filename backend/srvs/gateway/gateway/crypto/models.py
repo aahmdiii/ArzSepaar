@@ -736,7 +736,7 @@ class Payment(BaseAbstractModel):
 
     def loan(self):
         if self.currency.native:
-            raise InvalidCurrency(detail="native currency cant have loan")
+            raise InvalidCurrency(detail="native currencies cannot have loan")
 
         native_currency = Currency.objects.get(
             coin=self.currency.network.native_coin,
