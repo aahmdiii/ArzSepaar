@@ -193,7 +193,7 @@ class TronAdapter(BlockchainAdapterInterface):
             balance = self.client.get_account_balance(address)
             return int(balance * 1000000)
         except:  # TODO: limit this exception
-            raise Exception("address not found..!")  # TODO: raise a custom error
+            raise Exception("address not found")  # TODO: raise a custom error
 
     def get_contract_estimate_gas(self, contract_address) -> int:
         parameters = self.client.get_chain_parameters()
