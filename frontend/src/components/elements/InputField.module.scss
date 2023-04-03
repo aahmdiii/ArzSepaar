@@ -1,6 +1,6 @@
 @import "../../styles/variables/variables";
 
-.container {
+.inputFieldContainer {
   height: 30px;
   background: var(--Searchbox-background-color);
   border-radius: 8px;
@@ -25,7 +25,7 @@
   align-items: center;
 }
 
-.input {
+.inputSection {
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0;
@@ -38,6 +38,6 @@
   width: 95%;
 }
 
-.displayStatus {
+.pointer {
   cursor: pointer;
 }

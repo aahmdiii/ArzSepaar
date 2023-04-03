@@ -1,21 +1,11 @@
-@import "../variables/variables";
-@import "../variables/mixins";
+@import "../../../styles/variables/variables";
 
-.loader-container {
-  @include flex-center-base;
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  bottom: 0;
-}
-
-.loader-circular {
+.loaderCircular {
   animation: rotate 2s linear infinite;
   transform-origin: center center;
 }
 
-.loader-path {
+.loaderPath {
   stroke-dasharray: 1, 200;
   stroke-dashoffset: 0;
   animation: dash 1.5s ease-in-out infinite, color 6s ease-in-out infinite;

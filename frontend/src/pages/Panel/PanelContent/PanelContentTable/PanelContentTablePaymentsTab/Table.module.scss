@@ -51,3 +51,34 @@
     cursor: pointer;
   }
 }
+
+.New {
+  color: var(--panel-sidebar-header-color) !important;
+}
+
+.Pending,
+.Confirming,
+.Refunding {
+  color: var(--busd) !important;
+}
+
+.Expired,
+.Rejected,
+.Canceled {
+  color: var(--incompleted-task-color) !important;
+}
+
+.Delayed,
+.Underpaid,
+.Overpaid,
+.Multiple {
+  color: var(--orange-color) !important;
+}
+
+.Completed {
+  color: var(--completed-task-color) !important;
+}
+
+.Refunded {
+  color: var(--blue-color) !important;
+}

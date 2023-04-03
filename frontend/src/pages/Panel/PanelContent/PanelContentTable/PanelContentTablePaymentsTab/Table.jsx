@@ -2,7 +2,6 @@ import styles from "./Table.module.scss";
 
 const items = [
   {id: 0, title: "Payment ID", value: "reference", extraValue: ""},
-  //   { id: 1, title: "Order ID", value: "", extraValue: "" },
   {id: 2, title: "Original Price", value: "amount", extraValue: "currency"},
   {id: 3, title: "Amount sent", value: "payment_amount", extraValue: "payment_currency"},
   {id: 3, title: "Amount received", value: "payment_outcome_amount", extraValue: "payment_currency"},
@@ -27,7 +26,7 @@ export default function Table({invoices, showDetails}) {
         {invoices?.map((invoice) => (
           <tr>
             {items.map((item) => (
-              <td className={invoice[item.value]}>
+              <td className={styles[invoice[item.value]]}>
                 {item.title !== "Actions" ? (
                   invoice[item.value] ? (
                     item.value === "created_at" || item.value === "modified_at" ? (

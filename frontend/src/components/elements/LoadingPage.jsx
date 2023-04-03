@@ -3,7 +3,7 @@ import styles from "./LoadingPage.module.scss";
 
 export default function ActivityIndicator() {
   return (
-    <div className={styles.activityIndicatorContainer}>
+    <div className={styles.container}>
       <ThreeDots
         height="80"
         width="80"

@@ -6,7 +6,7 @@ export default function PanelContentTableTab({items, selectedTab, setSelectedTab
     items.map((itemText) => {
       return (
         <div
-          className={`${styles.panelContentTableTab} ${selectedTab === itemText ? styles.selected : ""}`}
+          className={`${styles.top} ${selectedTab === itemText ? styles.selected : ""}`}
           key={itemText}
           onClick={() => {
             itemText !== "Hedge fund" && setSelectedTab(itemText);
