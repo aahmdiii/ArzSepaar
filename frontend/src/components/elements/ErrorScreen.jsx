@@ -13,4 +13,4 @@ export default function ErrorScreen(props) {
       </div>
     </div>
   );
-};
+}

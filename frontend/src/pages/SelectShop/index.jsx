@@ -53,4 +53,4 @@ export default function SelectShop() {
       <ToastContainer hideProgressBar={true} closeButton={false}/>
     </div>
   );
-};
+}

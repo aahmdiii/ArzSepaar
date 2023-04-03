@@ -19,4 +19,4 @@ export default function TooltipNetwork({data, index}) {
       </div>
     </div>
   );
-};
+}

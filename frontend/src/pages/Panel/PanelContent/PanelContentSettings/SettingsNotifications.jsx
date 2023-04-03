@@ -30,4 +30,4 @@ export default function SettingsNotifications() {
       </ContainerBox>
     </div>
   );
-};
+}

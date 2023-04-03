@@ -21,4 +21,4 @@ export default function InputField({title = "", placeholder = "Shop Example", va
       </div>
     </div>
   );
-};
+}

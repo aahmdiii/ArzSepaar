@@ -70,4 +70,4 @@ export default function ChangePassword({ setIsOpen, shop, changeName, defaultSho
       <ToastContainer hideProgressBar={true} closeButton={false} />
     </div>
   );
-};
+}

@@ -72,4 +72,4 @@ export default function AccountShop() {
       {statusModalIsOpen && <ChangePassword setIsOpen={setStatusModalIsOpen} shop={selectedShop} changeName={changeName} defaultShop={defaultShop} />}
     </div>
   );
-};
+}

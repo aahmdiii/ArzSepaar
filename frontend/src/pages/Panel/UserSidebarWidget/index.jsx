@@ -49,4 +49,4 @@ export default function UserSidebarWidget({mobile}) {
       {newShopModalIsOpen && <NewShop setIsOpen={setNewShopModalIsOpen}/>}
     </div>
   );
-};
+}

@@ -31,4 +31,4 @@ export default function DropDownMenu({ itemsList, selectedItem, setSelectedItem 
       </div>
     </div>
   );
-};
+}

@@ -21,4 +21,4 @@ export default function PanelContentAccount() {
       </div>
     </div>
   );
-};
+}

@@ -22,4 +22,4 @@ export default function PanelContentSettings() {
       </div>
     </div>
   );
-};
+}

@@ -18,4 +18,4 @@ export default function PanelContentTableStatisticsSection({ data }) {
       <BoxMultiPercentage data={data} />
     </div>
   );
-};
+}

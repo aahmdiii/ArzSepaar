@@ -95,4 +95,4 @@ export default function ExportFile({shop, openExport}) {
       </div>
     </div>
   );
-};
+}

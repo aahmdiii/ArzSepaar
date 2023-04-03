@@ -74,4 +74,4 @@ export default function SettingsShopSettings() {
       <ToastContainer hideProgressBar={true} closeButton={false}/>
     </div>
   );
-};
+}

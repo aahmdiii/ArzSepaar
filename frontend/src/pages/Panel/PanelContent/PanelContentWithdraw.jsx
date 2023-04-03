@@ -95,4 +95,4 @@ export default function PanelContentWithdraw({value, title}) {
       </div>
     </div>
   );
-};
+}

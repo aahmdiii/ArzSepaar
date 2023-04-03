@@ -32,4 +32,4 @@ export default function DropDownList({title, list, setTitle}) {
       </div>
     </div>
   );
-};
+}

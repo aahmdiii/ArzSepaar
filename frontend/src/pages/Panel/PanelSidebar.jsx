@@ -49,7 +49,7 @@ export default function PanelSidebar({selectedItem, setSelectedItem}) {
       </section>
     </div>
   );
-};
+}
 
 PanelSidebar.propTypes = {
   selectedItem: PropTypes.string,

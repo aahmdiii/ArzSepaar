@@ -153,4 +153,4 @@ export default function PaymentDetails() {
       </div>
     );
   else return <ErrorScreen status={statusErr}/>;
-};
+}

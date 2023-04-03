@@ -242,4 +242,4 @@ export default function PanelContentTablePaymentsTab({setPages, page, setPage, t
       {item && <BottomSheetInvoices item={item} setItem={setItem}/>}
     </>
   );
-};
+}

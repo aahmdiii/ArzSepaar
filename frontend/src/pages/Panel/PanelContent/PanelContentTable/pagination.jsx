@@ -28,4 +28,4 @@ export default function Pagination({pages, page = 1, setPage}) {
       </div>
     </div>
   );
-};
+}

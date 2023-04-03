@@ -26,4 +26,4 @@ export default function SelectField(props) {
       ))}
     </div>
   );
-};
+}

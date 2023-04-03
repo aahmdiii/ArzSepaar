@@ -7,4 +7,4 @@ export default function ToggleSwitch({ item, id, checked, onClick }) {
       <label for={id}>Toggle</label>
     </div>
   );
-};
+}

@@ -50,4 +50,4 @@ export default function MenuMobile({selectedItem, setSelectedItem, menuStatus, o
       </section>
     </div>
   );
-};
+}

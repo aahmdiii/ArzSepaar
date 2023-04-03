@@ -39,4 +39,4 @@ export default function PanelContentWidget({title, value, secValue, currencyLoca
       </div>
     </div>
   );
-};
+}

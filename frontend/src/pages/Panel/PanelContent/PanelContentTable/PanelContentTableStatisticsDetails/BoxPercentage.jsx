@@ -7,4 +7,4 @@ export default function BoxPercentage({percent, color}) {
       <div className={styles.progressBarFill} style={{width: `${percent}%`, backgroundColor: color}}> </div>
     </div>
   );
-};
+}

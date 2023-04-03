@@ -61,4 +61,4 @@ export default function Table({ tableHead, list, notification, onChange }) {
       </div>
     </div>
   );
-};
+}

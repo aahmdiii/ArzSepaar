@@ -28,7 +28,7 @@ export default function AccountSettings() {
   const ModalOpenHandler = (i) => {
     selected = i;
     setModalOpen(true);
-  };
+  }
 
   const recreateHandler = () => {
     showApiKeyPopup(false);
@@ -171,4 +171,4 @@ export default function AccountSettings() {
       <ToastContainer hideProgressBar={true} closeButton={false} />
     </div>
   );
-};
+}

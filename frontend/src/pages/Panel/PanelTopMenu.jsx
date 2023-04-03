@@ -20,7 +20,7 @@ export default function PanelTopMenu({menuStatus, openMenu}) {
       </div>
     </div>
   );
-};
+}
 
 PanelTopMenu.propTypes = {
   selectedItem: PropTypes.string,

@@ -61,4 +61,4 @@ export default function WithInputPopup({ setIsOpen, shop, title, description, pl
       </Modal>
     </div>
   );
-};
+}

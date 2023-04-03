@@ -71,4 +71,4 @@ export default function NewShop({setIsOpen}) {
       <ToastContainer hideProgressBar={true} closeButton={false}/>
     </div>
   );
-};
+}

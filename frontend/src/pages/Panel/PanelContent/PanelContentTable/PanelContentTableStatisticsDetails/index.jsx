@@ -50,4 +50,4 @@ export default function PanelContentTableStatisticsDetails({data}) {
       </div>
     </div>
   );
-};
+}

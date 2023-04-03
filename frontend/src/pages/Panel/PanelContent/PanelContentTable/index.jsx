@@ -42,4 +42,4 @@ export default function PanelContentTable({ selectedTab, setSelectedTab, stateTy
       <Pagination pages={pages} page={page} setPage={setPage} />
     </div>
   );
-};
+}

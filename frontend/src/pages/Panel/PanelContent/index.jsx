@@ -91,7 +91,7 @@ export default function PanelContent({selectedItem}) {
       <Footer/>
     </div>
   );
-};
+}
 
 PanelContent.propTypes = {
   selectedItem: PropTypes.string,

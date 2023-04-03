@@ -17,4 +17,4 @@ export default function PanelContentTableTab({items, selectedTab, setSelectedTab
       );
     })
   );
-};
+}
