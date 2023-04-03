@@ -91,7 +91,7 @@ class TronAdapter(BlockchainAdapterInterface):
             partial_transaction.build()
             .sign(private_key_obj)
             .broadcast()
-            .wait(timeout=600, solid=True)
+            .wait(timeout=600)
         )
 
         if currency and currency != "TRX":
