@@ -116,7 +116,7 @@ class TronAdapter(BlockchainAdapterInterface):
     ) -> TransactionBuilder:
         contract_address = CONTRACT_ADDRESSES.get(token)
         if contract_address is None:
-            raise Exception("token is not supported!")  # TODO: raise a custom error
+            raise Exception("token is not supported")  # TODO: raise a custom error
 
         contract_obj: Contract = self.client.get_contract(addr=contract_address)
         tx = (
