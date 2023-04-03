@@ -30,7 +30,7 @@ class GatewayAdapter:
 
         currencies = self.get_currencies()
         for currency in currencies:
-            self._currencies[currency["coin_code"]] = currency["id"]
+            self._currencies[currency["name"]] = currency["id"]
 
         return self._currencies
 

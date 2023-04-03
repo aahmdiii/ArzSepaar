@@ -729,7 +729,7 @@ class Payment(BaseAbstractModel):
                 "sender": self.address,
                 "receiver": self.currency.network.hot_wallet,
                 "amount": int(self.balance),
-                "currency": self.currency.coin.code,
+                "currency": self.currency.name,
                 "private_key": self.private_key,
             }
             self.async_blockchain_adapter.send_transaction(transaction)
@@ -738,11 +738,14 @@ class Payment(BaseAbstractModel):
         if self.currency.native:
             raise InvalidCurrency(detail="native currency cant have loan")
 
+        native_currency = Currency.objects.get(
+            coin=self.currency.network.native_coin,
+        )
         if self.enough(self.balance):
             transaction = {
                 "receiver": self.address,
                 "amount": int(self.currency.network.loan_amount),
-                "currency": self.currency.network.native_coin.code,
+                "currency": native_currency.name,
             }
             self.async_blockchain_adapter.send_bank_transaction(transaction)
 
@@ -758,13 +761,16 @@ class Payment(BaseAbstractModel):
 
         sleep(9)  # TODO: remove this after implementation of block confirmation
 
+        native_currency = Currency.objects.get(
+            coin=self.currency.network.native_coin,
+        )
         balance = self.blockchain_adapter.get_balance(self.address)
         if balance > 0:
             transaction = {
                 "sender": self.address,
                 "receiver": self.currency.network.bank_wallet,
                 "amount": int(balance),
-                "currency": self.currency.network.native_coin.code,
+                "currency": native_currency.name,
                 "private_key": self.private_key,
             }
             self.async_blockchain_adapter.send_transaction(transaction)

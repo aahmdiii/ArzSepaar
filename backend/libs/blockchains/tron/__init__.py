@@ -22,7 +22,7 @@ from backend.types import (
     TimedTransaction,
 )
 
-CONTRACT_ADDRESSES: dict = {"USDT": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"}
+CONTRACT_ADDRESSES: dict = {"USDTTRC20": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"}
 CONTRACT_ADDRESSES_REVERSED: dict = {v: k for k, v in CONTRACT_ADDRESSES.items()}
 
 
