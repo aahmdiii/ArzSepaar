@@ -16,8 +16,8 @@ class InvalidCurrency(APIException):
 
 class InsufficientNativeCurrency(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
-    default_detail = "this currency is not valid"
-    default_code = "invalid_currency"
+    default_detail = "not enough native currency"
+    default_code = "insufficient_native_currency"
 
 
 class EmptyWebhook(APIException):
