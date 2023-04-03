@@ -1,13 +1,13 @@
-import {useState} from "react";
-import {useDispatch} from "react-redux";
-import {setDefault, setShops} from "../../../../../redux/app.slice";
-import {getShops, updateWithPassShop} from "../../../../../apis";
+import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { setDefault, setShops} from "../../../../../redux/app.slice";
+import { getShops, updateWithPassShop } from "../../../../../apis";
 import Button from "../../../../../components/elements/Button";
 import InputField from "../../../../../components/elements/InputField";
 import Modal from "../../../Modal";
 import styles from "./WithInputPopup.module.scss";
 
-export default function WithInputPopup({setIsOpen, shop, title, description, placeholder, minWidth, notify, defaultInput}) {
+export default function WithInputPopup({ setIsOpen, shop, title, description, placeholder, minWidth, notify, defaultInput }) {
   const dispatch = useDispatch();
   const [shopPassword, setShopPassword] = useState("");
   const [webhook, setWebhook] = useState(defaultInput);
@@ -17,7 +17,7 @@ export default function WithInputPopup({setIsOpen, shop, title, description, pla
     getShops().then((res) => {
       if (res.status === 200) {
         dispatch(setShops(res.data.results));
-        const ShopDefault = res.data.results.find(({id}) => id === shop?.id);
+        const ShopDefault = res.data.results.find(({ id }) => id === shop?.id);
         dispatch(setDefault(ShopDefault));
       }
     });
@@ -52,11 +52,11 @@ export default function WithInputPopup({setIsOpen, shop, title, description, pla
     <div>
       <Modal setIsOpen={setIsOpen} minWidth={minWidth}>
         <div>
-          <div className={styles.titleStyle1}>{title}</div>
-          <div className={styles.titleStyle3}>{description}</div>
-          <InputField value={webhook} setValue={setWebhook} style={{marginBottom: 7}} placeholder={placeholder}/>
-          <InputField value={shopPassword} setValue={setShopPassword} placeholder="Your current password" isPassword/>
-          <Button fill title={"Submit"} style={{marginTop: 20}} onClick={onStatusChange}/>
+          <div className={styles.title}>{title}</div>
+          <div className={styles.description}>{description}</div>
+          <InputField value={webhook} setValue={setWebhook} style={{ marginBottom: 7 }} placeholder={placeholder} />
+          <InputField value={shopPassword} setValue={setShopPassword} placeholder="Your current password" isPassword />
+          <Button fill title={"Submit"} style={{ marginTop: 20 }} onClick={onStatusChange} />
         </div>
       </Modal>
     </div>

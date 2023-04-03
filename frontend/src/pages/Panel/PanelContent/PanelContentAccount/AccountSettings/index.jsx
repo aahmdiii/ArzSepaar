@@ -1,11 +1,11 @@
-import React, {useCallback, useEffect, useState} from "react";
-import {ToastContainer, toast} from "react-toastify";
+import React, { useCallback, useEffect, useState } from "react";
+import { ToastContainer, toast } from "react-toastify";
 import Button from "../../../../../components/elements/Button";
 import ContainerBox from "../../../../../components/elements/ContainerBox";
 import InputField from "../../../../../components/elements/InputField";
 import Modal from "../../../Modal";
-import {debounce} from "lodash";
-import {generateToken, getProfile, updateWithPass} from "../../../../../apis";
+import { debounce } from "lodash";
+import { generateToken, getProfile, updateWithPass } from "../../../../../apis";
 import CompletedImg from "../../../../../media/png/check-mark.png";
 import UnCompletedImg from "../../../../../media/png/uncheck-mark.png";
 import AlertPopup from "./AlertPopup";
@@ -13,7 +13,7 @@ import styles from "./index.module.scss";
 
 const notify = (title = "New shop added", status = true) =>
   toast(title, {
-    icon: <img src={status ? CompletedImg : UnCompletedImg} alt="checkMark"/>,
+    icon: <img src={status ? CompletedImg : UnCompletedImg} alt="checkMark" />,
   });
 
 let selected = {};
@@ -24,7 +24,7 @@ export default function AccountSettings() {
   const [value, setValue] = useState("");
   const [APIKeyPopup, showApiKeyPopup] = useState(false);
   const [secValue, setSecValue] = useState("");
-  const [profile, setProfile] = useState({first_name: "", last_name: "", email: "", phone: "", password: ""});
+  const [profile, setProfile] = useState({ first_name: "", last_name: "", email: "", phone: "", password: "" });
   const ModalOpenHandler = (i) => {
     selected = i;
     setModalOpen(true);
@@ -51,7 +51,7 @@ export default function AccountSettings() {
   const onEditHandler = () => {
     if (locked) return;
 
-    let t = {...profile};
+    let t = { ...profile };
     if (value.length) t[selected.item1] = value;
     if (selected.name === "Name" && secValue.length) t[selected.item2] = secValue;
     t["password"] = password;
@@ -80,7 +80,7 @@ export default function AccountSettings() {
         notify("API Key copied to clipboard");
       },
       10000,
-      {leading: true, trailing: false, maxWait: 10000}
+      { leading: true, trailing: false, maxWait: 10000 }
     ),
     []
   );
@@ -94,40 +94,40 @@ export default function AccountSettings() {
   return (
     <div>
       <ContainerBox title={"Name"} subTitle={"This only visible for you"} id="name">
-        <div style={{flexWrap: "wrap", wordWrap: "break-word"}}>
-          <div className={styles.titleStyleBlue2}>{profile?.first_name + " " + profile?.last_name}</div>
+        <div style={{ flexWrap: "wrap", wordWrap: "break-word" }}>
+          <div className={styles.settingTitle}>{profile?.first_name + " " + profile?.last_name}</div>
         </div>
         <div
-          className={styles.titleStyleBlue3}
-          onClick={() => ModalOpenHandler({name: "Name", item1: "first_name", item2: "last_name"})}
+          className={styles.settingAction}
+          onClick={() => ModalOpenHandler({ name: "Name", item1: "first_name", item2: "last_name" })}
         >
           Edit
         </div>
       </ContainerBox>
       <ContainerBox title={"Email"} subTitle={"This only visible for you"} id="email">
-        <div style={{flexWrap: "wrap", wordWrap: "break-word"}}>
-          <div className={styles.titleStyleBlue2}>{profile?.email}</div>
+        <div style={{ flexWrap: "wrap", wordWrap: "break-word" }}>
+          <div className={styles.settingTitle}>{profile?.email}</div>
         </div>
-        <div className={styles.titleStyleBlue3} onClick={() => ModalOpenHandler({name: "Email", item1: "email", item2: ""})}>
+        <div className={styles.settingAction} onClick={() => ModalOpenHandler({ name: "Email", item1: "email", item2: "" })}>
           Edit
         </div>
       </ContainerBox>
       <ContainerBox title={"Phone number"} subTitle={"This only visible for you"} id="phone">
-        <div style={{flexWrap: "wrap", wordWrap: "break-word"}}>
-          <div className={styles.titleStyleBlue2}>{profile?.phone}</div>
+        <div style={{ flexWrap: "wrap", wordWrap: "break-word" }}>
+          <div className={styles.settingTitle}>{profile?.phone}</div>
         </div>
-        <div className={styles.titleStyleBlue3} onClick={() => ModalOpenHandler({name: "Phone Number", item1: "phone", item2: ""})}>
+        <div className={styles.settingAction} onClick={() => ModalOpenHandler({ name: "Phone Number", item1: "phone", item2: "" })}>
           Edit
         </div>
       </ContainerBox>
 
       <ContainerBox title={"API Key"} subTitle={"Use this API key to connect your server to our services"} id="api">
-        <div style={{wordWrap: "break-word"}}>
-          <div className={styles.titleStyleBlue2} onClick={() => copyToClipboard(profile?.token)}>
+        <div style={{ wordWrap: "break-word" }}>
+          <div className={styles.settingTitle} onClick={() => copyToClipboard(profile?.token)}>
             {profile?.token}
           </div>
         </div>
-        <Button title={"Recreate"} style={{marginTop: 20}} onClick={() => showApiKeyPopup(true)}/>
+        <Button title={"Recreate"} style={{ marginTop: 20 }} onClick={() => showApiKeyPopup(true)} />
       </ContainerBox>
 
       <ContainerBox
@@ -135,7 +135,7 @@ export default function AccountSettings() {
         subTitle={"We recommend to change your password at least once in a few months for security reasons"}
         id="password"
       >
-        <Button title={"Change password"} onClick={changePassPage}/>
+        <Button title={"Change password"} onClick={changePassPage} />
       </ContainerBox>
       {APIKeyPopup && (
         <AlertPopup
@@ -149,26 +149,26 @@ export default function AccountSettings() {
       {isModalOpen && (
         <Modal setIsOpen={setModalOpen}>
           <div>
-            <div className={styles.titleStyle1}>{selected.name}</div>
-            <div className={styles.titleStyle3}>
+            <div className={styles.modalTitle}>{selected.name}</div>
+            <div className={styles.modalDescription}>
               {selected.name === "Email" ? "You will have to verify your email again if you decide to change it" : ""}
             </div>
             <InputField
               value={profile[selected.item1]}
               setValue={setValue}
               placeholder={selected?.item2 === "last_name" ? "First name" : selected.name}
-              style={{marginBottom: 10}}
+              style={{ marginBottom: 10 }}
               isPassword={selected?.name === "New Password"}
             />
             {selected?.item2 === "last_name" && (
-              <InputField value={profile[selected.item2]} setValue={setSecValue} placeholder={"Last name"} style={{marginBottom: 10}}/>
+              <InputField value={profile[selected.item2]} setValue={setSecValue} placeholder={"Last name"} style={{ marginBottom: 10 }} />
             )}
-            <InputField value={""} setValue={setPassword} placeholder="Your current password" isPassword/>
-            <Button fill title={"Save"} style={{marginTop: 20}} onClick={onEditHandler}/>
+            <InputField value={""} setValue={setPassword} placeholder="Your current password" isPassword />
+            <Button fill title={"Save"} style={{ marginTop: 20 }} onClick={onEditHandler} />
           </div>
         </Modal>
       )}
-      <ToastContainer hideProgressBar={true} closeButton={false}/>
+      <ToastContainer hideProgressBar={true} closeButton={false} />
     </div>
   );
 };

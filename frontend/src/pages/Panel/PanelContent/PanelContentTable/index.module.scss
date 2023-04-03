@@ -5,7 +5,7 @@
   width: 100%;
 }
 
-.panelContentTableWrapper {
+.wrapper {
   @include small-down {
     width: 93%;
     margin: auto;
@@ -18,7 +18,7 @@
   border: 1px solid var(--light-border-color);
 }
 
-.panelContentTableHeader {
+.header {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -27,7 +27,7 @@
   font-size: 24px;
 }
 
-.panelContentTableTabContainer {
+.tabWrapper {
   display: flex;
   flex-grow: 0;
   width: calc(100% - 3rem);
@@ -36,7 +36,7 @@
   border-bottom: 1px solid var(--light-border-color);
 }
 
-.panelContentTableBodyWrapper {
+.contentWrapper {
   display: flex;
   flex-direction: column;
   width: 100%;

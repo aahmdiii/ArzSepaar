@@ -1,6 +1,6 @@
 @import "../../../../../styles/variables/variables";
 
-.panelContentTableStatisticsSection {
+.container {
   display: flex;
   width: calc(100% - 3rem);
   flex-direction: column;
@@ -10,7 +10,7 @@
   border-bottom: 1px solid var(--light-border-color);
 }
 
-.title7{
+.title{
   font-size: 12px;
   font-weight: 500;
   margin: 20px 0 2px 0;
@@ -18,19 +18,19 @@
   opacity: 0.5;
 }
 
-.displayInlineFlex{
+.totalAmountWrapper{
   display: inline-flex;
   align-items: center;
 }
 
-.title31b{
+.amount{
   font-size: 24px;
   font-weight: 700;
   margin: 2px 0 10px 0;
   color: var(--text-color);
 }
 
-.title31{
+.currencySymbol{
   font-size: 14px;
   font-weight: 500;
   margin: 2px 0 10px 0;

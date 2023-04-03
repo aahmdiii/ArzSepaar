@@ -1,9 +1,9 @@
-import {useState} from "react";
-import {ToastContainer, toast} from "react-toastify";
-import {useDispatch} from "react-redux";
-import {setDefault, setShops} from "../../../../../redux/app.slice";
+import { useState } from "react";
+import { ToastContainer, toast } from "react-toastify";
+import { useDispatch } from "react-redux";
+import { setDefault, setShops } from "../../../../../redux/app.slice";
 import "react-toastify/dist/ReactToastify.min.css";
-import {getShops, updateWithPassShop} from "../../../../../apis";
+import { getShops, updateWithPassShop } from "../../../../../apis";
 import CompletedImg from "../../../../../media/png/check-mark.png";
 import InCompletedImg from "../../../../../media/png/uncheck-mark.png";
 import Button from "../../../../../components/elements/Button";
@@ -13,10 +13,10 @@ import styles from "./ChangePassword.module.scss";
 
 const notify = (title = "", status = true) =>
   toast(title, {
-    icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark"/>,
+    icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
   });
 
-export default function ChangePassword({setIsOpen, shop, changeName, defaultShop}) {
+export default function ChangePassword({ setIsOpen, shop, changeName, defaultShop }) {
   const dispatch = useDispatch();
   const [shopPassword, setShopPassword] = useState("");
   const [shopName, setShopName] = useState("");
@@ -26,7 +26,7 @@ export default function ChangePassword({setIsOpen, shop, changeName, defaultShop
     getShops().then((res) => {
       if (res.status === 200) {
         dispatch(setShops(res.data.results));
-        const ShopDefault = res.data.results.find(({id}) => id === defaultShop?.id);
+        const ShopDefault = res.data.results.find(({ id }) => id === defaultShop?.id);
         dispatch(setDefault(ShopDefault));
       }
     });
@@ -60,14 +60,14 @@ export default function ChangePassword({setIsOpen, shop, changeName, defaultShop
     <div>
       <Modal setIsOpen={setIsOpen}>
         <div>
-          <div className={styles.titleStyle1}>{changeName ? "Edit shop" : "Enter password"}</div>
-          <div className={styles.titleStyle3}>New shop will be added to your account</div>
-          {changeName && <InputField value={shopName} setValue={setShopName} style={{marginBottom: 7}} placeholder="Your shop name"/>}
-          <InputField value={shopPassword} setValue={setShopPassword} placeholder="Your current password" isPassword/>
-          <Button fill title={defaultShop ? "Submit" : "Create shop"} style={{marginTop: 20}} onClick={onStatusChange}/>
+          <div className={styles.title}>{changeName ? "Edit shop" : "Enter password"}</div>
+          <div className={styles.caption}>New shop will be added to your account</div>
+          {changeName && <InputField value={shopName} setValue={setShopName} style={{ marginBottom: 7 }} placeholder="Your shop name" />}
+          <InputField value={shopPassword} setValue={setShopPassword} placeholder="Your current password" isPassword />
+          <Button fill title={defaultShop ? "Submit" : "Create shop"} style={{ marginTop: 20 }} onClick={onStatusChange} />
         </div>
       </Modal>
-      <ToastContainer hideProgressBar={true} closeButton={false}/>
+      <ToastContainer hideProgressBar={true} closeButton={false} />
     </div>
   );
 };

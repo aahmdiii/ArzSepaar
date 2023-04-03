@@ -8,31 +8,31 @@ export default function PanelContentWidget({title, value, secValue, currencyLoca
   actionURL = "#";
 
   return (
-    <div className={styles.panelContentWidget}>
-      <div className={styles.panelContentWidgetHeader}>{title}</div>
-      <div className={styles.panelContentWidgetBody}>
-        <div className={styles.panelContentWidgetBodyHor}>
+    <div className={styles.container}>
+      <div className={styles.header}>{title}</div>
+      <div className={styles.contentWrapper}>
+        <div className={styles.content}>
           <div className={styles.display}>
-            <div className={styles.panelContentWidgetCurrencyContainer}>{value}</div>
-            <p className={styles.panelContentWidgetCurrencySymbol}>$</p>
+            <div className={styles.currency}>{value}</div>
+            <p className={styles.symbol}>$</p>
           </div>
           {secValue !== -1 && (
             <div className={styles.display}>
-              <div className={styles.panelContentWidgetCurrencySecondValue}>{secValue}</div>
-              <p className={`${styles.panelContentWidgetCurrencySymbol} ${styles.symbolSmall}`}>$</p>
+              <div className={styles.altCurrency}>{secValue}</div>
+              <p className={`${styles.symbol} ${styles.symbolSmall}`}>$</p>
             </div>
           )}
         </div>
         {actionText && (
           <div
-            className={styles.panelContentWidgetLink}
+            className={styles.link}
             // onClick={() => setWithdrawTab((old) => !old)}
           >
             {actionText}
             {actionText === "Hedge fund settings" ? (
-              <GearSVG className={styles.panelContentWidgetSvg}/>
+              <GearSVG className={styles.svg}/>
             ) : (
-              <ArrowRight className={styles.panelContentWidgetSvg}/>
+              <ArrowRight className={styles.svg}/>
             )}
           </div>
         )}

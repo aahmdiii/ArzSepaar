@@ -1,7 +1,7 @@
 @import "../../../styles/variables/mixins";
 @import "../../../styles/variables/variables";
 
-.userSidebarWidgetContainerMobile {
+.containerMobile {
   @include flex-start-base;
   width: 50%;
   border-radius: 8px;
@@ -11,7 +11,7 @@
   border: 1px solid var(--light-border-color);
 }
 
-.userSidebarWidgetContainer {
+.container {
   @include flex-start-base;
   width: calc(100% - 3rem);
   border-radius: 8px;
@@ -20,7 +20,7 @@
   border: 1px solid var(--light-border-color);
 }
 
-.userWidgetImage {
+.shopImage {
   height: 40px;
   width: 40px;
   object-fit: fill;
@@ -29,14 +29,7 @@
   border: 1px solid var(--light-border-color);
 }
 
-.text {
-  font-size: 12px;
-  font-weight: 500;
-  margin: 0 5px;
-  color: var(--panel-sidebar-header-color);
-}
-
-.userWidgetText {
+.shopName {
   @include none-selectable-text;
 
   p {
@@ -53,7 +46,7 @@
     margin: 0 0 0 10px;
   }
 
-  .userWidgetTextBlue {
+  .action {
     font-size: 12px;
     color: var(--accent-color);
     font-weight: 500;
@@ -62,9 +55,16 @@
   }
 }
 
-.textTitle {
+.title {
   font-size: 24px;
   font-weight: 700;
   color: var(--text-color);
   margin-bottom: 20px;
+}
+
+.caption {
+  font-size: 12px;
+  font-weight: 500;
+  margin: 0 5px;
+  color: var(--panel-sidebar-header-color);
 }

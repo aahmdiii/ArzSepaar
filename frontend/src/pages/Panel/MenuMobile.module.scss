@@ -2,7 +2,7 @@
 @import "../../styles/variables/variables";
 @import "../../styles/variables/mixins";
 
-.menuMobileContainer {
+.container {
   @include medium-up {
     display: none;
   }
@@ -25,7 +25,7 @@
   display: none;
 }
 
-.menuMobileSection {
+.section {
   @include flex-start-base;
   flex-direction: column;
   align-items: stretch;
@@ -40,7 +40,7 @@
   }
 }
 
-.menuMobile {
+.pageWrapper {
   @include flex-start-base;
   color: var(--panel-sidebar-color);
   position: relative;
@@ -65,13 +65,13 @@
     }
   }
 
-  .menuMobileItemSvg {
+  .pageSVG {
     width: 23px;
     height: 23px;
     //fill: var(--panel-sidebar-color);
   }
 
-  .menuMobileText {
+  .pageName {
     @include none-selectable-text;
     letter-spacing: 0;
     margin-left: 1rem;

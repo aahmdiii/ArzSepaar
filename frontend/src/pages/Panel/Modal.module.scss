@@ -1,7 +1,7 @@
 @import "../../styles/variables/media";
 @import "../../styles/variables/variables";
 
-.darkBG {
+.backDrop {
   @include small-up {
     background-color: var(--panel-sidebar-header-color);
     opacity: 40%;
@@ -25,7 +25,7 @@
   }
 }
 
-.centered {
+.wrapper {
   @include small-up {
     position: fixed;
     top: 50%;

@@ -14,11 +14,11 @@ const Counter = {item: 1};
 export default function PanelContentTableStatisticsDetails({data}) {
   const {height, width} = useWindowDimensions();
   return (
-    <div className={styles.panelContentTablePaymentsTabTableStatistics}>
-      <div className={styles.panelContentTableStatisticsContentHeader}>
+    <div className={styles.container}>
+      <div className={styles.tableHeadWrapper}>
         {tableHead.map((item) => (
           <div
-            className={styles.panelContentTablePaymentsTabTableHead}
+            className={styles.tableHead}
             style={{flex: item.flex, textAlign: item.title === "Sum" ? "end" : item.title === "Percent" ? "center" : "start"}}
             key={item.title}
           >
@@ -26,18 +26,18 @@ export default function PanelContentTableStatisticsDetails({data}) {
           </div>
         ))}
       </div>
-      <div className={styles.panelContentTablePaymentsContentContainer}>
+      <div className={styles.tableContentWrapper}>
         {data?.map((item, index) => {
           Counter.item++;
           return (
-            <div className={`${styles.panelContentTableStatisticsDetailsContent} ${Counter.item % 2 === 0 ? styles.darkBg : ""}`} key={index}>
-              <div className={styles.statisticsSection}>
+            <div className={`${styles.tableRow} ${Counter.item % 2 === 0 ? styles.darkBg : ""}`} key={index}>
+              <div className={styles.currencyDetailWrapper}>
                 <img src={IMG[item.currency_code]} alt={item.coin_name} className={styles.iconCurrency}/>
                 <div className={styles.title6}>{` ${item.currency_code} ${width >= 480 ? `(${item.network_name})` : ""}`}</div>
               </div>
-              <div className={`${styles.flexRow} ${styles.title6}`}>
+              <div className={`${styles.percentageWrapper} ${styles.title6}`}>
                 {item.percent.toLocaleString("US-en", {maximumFractionDigits: 0})}%
-                <div className={styles.displayExtraSmallUp}>
+                <div className={styles.progressBarWrapper}>
                   <BoxPercentage percent={item.percent} color={CoinColors[item.currency_code]}/>
                 </div>
               </div>

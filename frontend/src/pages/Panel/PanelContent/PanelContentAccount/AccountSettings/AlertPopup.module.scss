@@ -1,6 +1,15 @@
 @import "../../../../../styles/variables/variables";
 
-.titleStyle3 {
+.title{
+  font-size: 24px;
+  text-align: left;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin-bottom: 10px;
+  color: var(--text-color);
+}
+
+.description{
   text-align: left;
   font-weight: 500;
   font-size: 14px;
@@ -10,16 +19,7 @@
   margin: 0 0 20px 0;
 }
 
-.titleStyle1 {
-  font-size: 24px;
-  text-align: left;
-  font-weight: 700;
-  letter-spacing: 0;
-  margin-bottom: 10px;
-  color: var(--text-color);
-}
-
-.alertPopupWrapper {
+.wrapper{
   display: flex;
   flex-direction: row;
   justify-content: space-around;

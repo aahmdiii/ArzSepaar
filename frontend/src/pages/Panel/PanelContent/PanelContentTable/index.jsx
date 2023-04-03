@@ -1,15 +1,15 @@
-import {PROVIDER_TRANSACTION_OPTIONS} from "../../../../configs/consts";
-import {useState, useEffect} from "react";
+import { PROVIDER_TRANSACTION_OPTIONS } from "../../../../configs/consts";
+import { useState, useEffect } from "react";
 import PanelContentTableTab from "../../../../components/elements/PanelContentTableTab";
 import PanelContentTablePaymentsTab from "./PanelContentTablePaymentsTab";
 import PanelContentTableStatisticsDetails from "./PanelContentTableStatisticsDetails";
 import PanelContentTableStatisticsSection from "./PanelContentTableStatisticsSection";
 import Pagination from "./pagination";
-import {getNetworkPercentage} from "../../../../apis";
-import {useSelector} from "react-redux";
+import { getNetworkPercentage } from "../../../../apis";
+import { useSelector } from "react-redux";
 import styles from "./index.module.scss";
 
-export default function PanelContentTable({selectedTab, setSelectedTab, stateType, title}) {
+export default function PanelContentTable({ selectedTab, setSelectedTab, stateType, title }) {
   const [type] = useState("Provider"); // devMode
   const [items] = useState(PROVIDER_TRANSACTION_OPTIONS.filter((option) => option.type === type).map((option) => option.value));
   const [page, setPage] = useState(1);
@@ -17,7 +17,7 @@ export default function PanelContentTable({selectedTab, setSelectedTab, stateTyp
   const [data, setData] = useState([]);
   const [dateGt] = useState();
   const [dateLt] = useState();
-  const {defaultShop} = useSelector((state) => state.app);
+  const { defaultShop } = useSelector((state) => state.app);
 
   useEffect(() => {
     getNetworkPercentage(dateGt, dateLt).then((res) => {
@@ -27,19 +27,19 @@ export default function PanelContentTable({selectedTab, setSelectedTab, stateTyp
 
   return (
     <div className={styles.container}>
-      <div className={styles.panelContentTableWrapper}>
-        <h1 className={styles.panelContentTableHeader}>{title}</h1>
-        <div className={styles.panelContentTableTabContainer}>
-          {stateType === "Wallet" && <PanelContentTableTab items={items} selectedTab={selectedTab} setSelectedTab={setSelectedTab}/>}
+      <div className={styles.wrapper}>
+        <h1 className={styles.header}>{title}</h1>
+        <div className={styles.tabWrapper}>
+          {stateType === "Wallet" && <PanelContentTableTab items={items} selectedTab={selectedTab} setSelectedTab={setSelectedTab} />}
         </div>
-        <div className={styles.panelContentTableBodyWrapper} style={{minHeight: 400}}>
-          {stateType === "Statistics" && <PanelContentTableStatisticsSection data={data}/>}
-          {stateType === "Wallet" && <PanelContentTablePaymentsTab tabs={selectedTab} setPages={setPages} setPage={setPage} page={page}/>}
+        <div className={styles.contentWrapper} style={{ minHeight: 400 }}>
+          {stateType === "Statistics" && <PanelContentTableStatisticsSection data={data} />}
+          {stateType === "Wallet" && <PanelContentTablePaymentsTab tabs={selectedTab} setPages={setPages} setPage={setPage} page={page} />}
 
-          {stateType === "Statistics" && <PanelContentTableStatisticsDetails data={data}/>}
+          {stateType === "Statistics" && <PanelContentTableStatisticsDetails data={data} />}
         </div>
       </div>
-      <Pagination pages={pages} page={page} setPage={setPage}/>
+      <Pagination pages={pages} page={page} setPage={setPage} />
     </div>
   );
 };

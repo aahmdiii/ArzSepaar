@@ -75,21 +75,21 @@ export default function ExportFile({shop, openExport}) {
   };
   return (
     <div className={styles.container}>
-      <div className={styles.exportItems}>
+      <div className={styles.itemWrapper}>
         <img src={require("../../../../../media/svg/download.svg").default} width={17} height={19} alt={""}/>
-        <div className={`${styles.exportItem} ${styles.font14m}`} onClick={() => openInNewTab(document.location.origin + "/self/invoices/export/")}>
+        <div className={styles.item} onClick={() => openInNewTab(document.location.origin + "/self/invoices/export/")}>
           Export (CSV)
         </div>
       </div>
-      <div className={styles.exportItems}>
+      <div className={styles.itemWrapper}>
         <img src={require("../../../../../media/svg/download.svg").default} width={17} height={19} alt={""}/>
-        <div className={`${styles.exportItem} ${styles.font14m}`} onClick={exportXlsx}>
+        <div className={styles.item} onClick={exportXlsx}>
           Export (XLSX)
         </div>
       </div>
-      <div className={styles.exportItems}>
+      <div className={styles.itemWrapper}>
         <img src={require("../../../../../media/svg/download.svg").default} width={17} height={19} alt={""}/>
-        <div className={`${styles.exportItem} ${styles.font14m}`} onClick={exportPDF}>
+        <div className={styles.item} onClick={exportPDF}>
           Export (PDF)
         </div>
       </div>

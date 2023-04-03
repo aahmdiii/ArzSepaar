@@ -24,8 +24,8 @@ const transactionDetails = [
 ];
 export default function TransactionInfo({invoices}) {
   return (
-    <div className={styles.transactionInfoContainer}>
-      <div className={styles.titleStyle1}>Payment {invoices["reference"]}</div>
+    <div className={styles.container}>
+      <div className={styles.title}>Payment {invoices["reference"]}</div>
       <table>
         {transactionDetails.map((item) => (
           <tr className={styles.items}>

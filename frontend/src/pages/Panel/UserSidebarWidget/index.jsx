@@ -26,18 +26,18 @@ export default function UserSidebarWidget({mobile}) {
 
   return (
     <div>
-      <div className={`${mobile ? styles.userSidebarWidgetContainerMobile : styles.userSidebarWidgetContainer}`} onClick={() => setModalVis(true)}>
-        <img className={styles.userWidgetImage} alt="profile" src={PngImags.shop}/>
-        <div className={styles.userWidgetText}>
+      <div className={`${mobile ? styles.containerMobile : styles.container}`} onClick={() => setModalVis(true)}>
+        <img className={styles.shopImage} alt="profile" src={PngImags.shop}/>
+        <div className={styles.shopName}>
           <p>{defaultShop?.name}</p>
-          <p className={styles.userWidgetTextBlue}>Switch account</p>
+          <p className={styles.action}>Switch account</p>
         </div>
       </div>
       {modalVis && (
         <Modal setIsOpen={setModalVis}>
           <div>
-            <div className={styles.textTitle}>Switch account</div>
-            <div className={styles.text} style={{marginLeft: 0}}>
+            <div className={styles.title}>Switch account</div>
+            <div className={styles.caption} style={{marginLeft: 0}}>
               Here you can switch between your shops or add a new one. You can see and edit your shops any time from Account settings in the menu
               section.
             </div>

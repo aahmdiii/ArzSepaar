@@ -7,15 +7,15 @@ import styles from "./PanelTopMenu.module.scss";
 
 export default function PanelTopMenu({menuStatus, openMenu}) {
   return (
-    <div className={styles.panelTopMenu}>
+    <div className={styles.container}>
       <h2>
         <span>DB Zion</span>
       </h2>
-      <div className={styles.panelTopSection}>
-        <BellSolidSvg className={styles.sidebarBellMobile}/>
+      <div className={styles.section}>
+        <BellSolidSvg className={styles.bellMobile}/>
         <div onClick={() => openMenu(!menuStatus)}>
-          {!menuStatus && <MenuBtn className={styles.topMenu}/>}
-          {menuStatus && <MenuClose className={styles.topMenuClose}/>}
+          {!menuStatus && <MenuBtn className={styles.menu}/>}
+          {menuStatus && <MenuClose className={styles.menuClose}/>}
         </div>
       </div>
     </div>

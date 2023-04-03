@@ -1,6 +1,6 @@
 @import "../../../styles/variables/variables";
 
-.dropdownMenuWrapper {
+.container {
   display: flex;
   flex-direction: row;
   height: 42px;
@@ -14,7 +14,7 @@
   margin-right: 10px;
   width: 100%;
 
-  .dropdownMenuHead {
+  .headWrapper {
     display: flex;
     width: 100%;
     align-items: center;
@@ -22,29 +22,29 @@
     padding: 0 8px;
   }
 
-  .dropdownMenuTitle {
+  .title {
     font-size: 14px;
     font-weight: 500;
   }
 
-  .dropdownMenuItem {
+  .item {
     font-size: 14px;
     font-weight: 400;
   }
 
-  .dropdownMenuItemSelected {
+  .itemSelected {
     font-size: 13px;
     font-weight: 400;
     color: var(--blue-color)
   }
 
-  .dropdownOption {
+  .option {
     display: flex;
     justify-content: space-between;
     padding: 6px 7px;
   }
 
-  .dropdownOptions {
+  .optionsWrapper {
     display: none;
 
     &.showDd {
@@ -53,8 +53,8 @@
       position: absolute;
       padding: 12px 0 10px 0;
       top: 50px;
-      left: 0px;
-      right: 0px;
+      left: 0;
+      right: 0;
       width: call(100% -16px);
       flex-direction: column;
       border: 1px solid var(--light-border-color);
@@ -64,7 +64,7 @@
   }
 }
 
-.iconDropdown {
+.arrowDown {
   margin: auto 0;
   width: 20px;
   height: 24px;

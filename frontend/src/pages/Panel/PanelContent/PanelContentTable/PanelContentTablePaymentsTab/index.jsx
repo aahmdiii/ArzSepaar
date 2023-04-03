@@ -39,7 +39,7 @@ const PanelContentTablePaymentsDetail = ({items}) => {
   };
 
   return (
-    <div className={styles.panelContentTablePaymentsTabTableWallet}>
+    <div className={styles.desktopTableContainer}>
       <Table invoices={items} showDetails={showDetails}/>
       {isModal && (
         <Modal setIsOpen={setModal} minWidth={750}>
@@ -53,12 +53,12 @@ const PanelContentTablePaymentsDetail = ({items}) => {
 };
 const PanelContentTablePaymentsDetailMobile = ({setItem, items}) => {
   return (
-    <div className={styles.panelContentTablePaymentsTabTableMobile}>
-      <div className={styles.panelContentTablePaymentsTabContainer}>
+    <div className={styles.mobileTableContainer}>
+      <div className={styles.tabsWrapper}>
         {tableHeadMobile.map((item) => {
           return (
             <div
-              className={`${styles.panelContentTablePaymentsTabTableHead} ${item.item === "Date" ? styles.wlp : item.item === "Status" ? styles.wmp : styles.wl}`}
+              className={`${styles.tableHead} ${item.item === "Date" ? styles.wlp : item.item === "Status" ? styles.wmp : styles.wl}`}
               style={{textAlign: item.item === "Status" ? "center" : "left"}}
               key={item.item}
             >
@@ -68,13 +68,13 @@ const PanelContentTablePaymentsDetailMobile = ({setItem, items}) => {
         })}
         <div className={styles.wm}/>
       </div>
-      <div className={styles.panelContentTablePaymentsContentContainer}>
+      <div className={styles.contentWrapper}>
         {items?.map((i, index) => {
           Counter.item++;
           return (
-            <div className={`${styles.panelContentTablePaymentsContentRow} ${Counter.item % 2 === 0 ? styles.darkBg : ""}`} key={index}>
-              <div className={`${styles.panelContentTablePaymentsContent} ${styles.wl}`}> {Number(i.amount) + " $"}</div>
-              <div style={{padding: 0}} className={`${styles.panelContentTablePaymentsContent} ${styles.wmp} ${i.status}`}>
+            <div className={`${styles.tableRow} ${Counter.item % 2 === 0 ? styles.darkBg : ""}`} key={index}>
+              <div className={`${styles.rowItem} ${styles.wl}`}> {Number(i.amount) + " $"}</div>
+              <div style={{padding: 0}} className={`${styles.rowItem} ${styles.wmp} ${i.status}`}>
                 <img
                   src={i.status === "Completed" ? CompletedImg : i.status === "Expired" ? CanceledImg : PendingImg}
                   alt="horse"
@@ -82,10 +82,10 @@ const PanelContentTablePaymentsDetailMobile = ({setItem, items}) => {
                   style={{margin: "auto"}}
                 />
               </div>
-              <div className={`${styles.panelContentTablePaymentsContent} ${styles.wlp}`}>{i.created_at.substring(0, 10)}</div>
-              <div className={`${styles.panelContentTablePaymentsContent} ${styles.wm} ${styles.section}`}>
+              <div className={`${styles.rowItem} ${styles.wlp}`}>{i.created_at.substring(0, 10)}</div>
+              <div className={`${styles.rowItem} ${styles.wm} ${styles.section}`}>
                 <div onClick={() => setItem(i)}>
-                  <ArrowRightOutline className={styles.panelMobileArrowRightOutline}/>
+                  <ArrowRightOutline className={styles.arrowRightOutline}/>
                 </div>
               </div>
             </div>
@@ -178,11 +178,11 @@ export default function PanelContentTablePaymentsTab({setPages, page, setPage, t
   }, [defaultShop]);
   return (
     <>
-      <div className={styles.panelContentTableFilter}>
-        <div className={styles.panelContentTableFilterForm}>
-          <div className={styles.searchBox}>
+      <div className={styles.searchFilterWrapper}>
+        <div className={styles.form}>
+          <div className={styles.searchBoxWrapper} >
             <SearchBox setWalletAddress={setWalletAddress} walletAddress={walletAddress} style={{display: "flex", flex: 1, marginRight: 15}}/>
-            <div className={`${styles.tableOnly} ${styles.datePicker}`}>
+            <div className={`${styles.tableOnly} ${styles.datePicker}`} >
               <DatePicker
                 selected={startDate}
                 onChange={setDate}
@@ -200,17 +200,17 @@ export default function PanelContentTablePaymentsTab({setPages, page, setPage, t
                   />
                 }
               />
-              <div className={styles.moreDotsSvg} onClick={() => openExport((old) => !old)}>
-                <MoreDotsSvg className={styles.moreDotIcon}/>
+              <div className={styles.moreIconWrapper} onClick={() => openExport((old) => !old)}>
+                <MoreDotsSvg className={styles.moreIcon}/>
               </div>
             </div>
           </div>
-          <div className={styles.filter}>
+          <div className={styles.filterSection}>
             <div className={styles.filterWrapper}>
-              <div className={styles.allStatus}>
+              <div className={styles.statusWrapper}>
                 <DropDownMenu itemsList={PAYMENTS_STATUS_OPTIONS} selectedItem={status} setSelectedItem={setStatus}/>
               </div>
-              <div className={styles.allCurrencies}>
+              <div className={styles.currencyTypeWrapper}>
                 <DropDownMenu itemsList={currencies} selectedItem={currency} setSelectedItem={setCurrency}/>
               </div>
               <div className={styles.datePickerWrapper}>
@@ -231,7 +231,7 @@ export default function PanelContentTablePaymentsTab({setPages, page, setPage, t
               </div>
             </div>
             <div className={`${styles.desktopOnly} ${styles.more}`} onClick={() => openExport((old) => !old)}>
-              <MoreDotsSvg className={styles.moreDotIcon}/>
+              <MoreDotsSvg className={styles.moreIcon}/>
             </div>
           </div>
           {openedExport && <ExportFile shop={defaultShop} openExport={openExport}/>}

@@ -2,13 +2,13 @@
 @import "../../../../../styles/variables/mixins";
 @import "../../../../../styles/variables/media";
 
-.panelContentTablePaymentsTabTableStatistics {
+.container {
   display: flex;
   flex-direction: column;
   width: 100%;
 }
 
-.panelContentTableStatisticsContentHeader {
+.tableHeadWrapper {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
@@ -18,7 +18,7 @@
   background-color: var(--widgets-background-color);
 }
 
-.panelContentTablePaymentsTabTableHead {
+.tableHead {
   @include text-overflow-ellipsis;
 
   font-weight: 600;
@@ -28,23 +28,22 @@
   color: var(--disabled-header-color);
 }
 
-.panelContentTablePaymentsContentContainer {
+.tableContentWrapper {
   display: flex;
   flex-direction: column;
   width: 100%;
 }
 
-.panelContentTableStatisticsDetailsContent {
+.tableRow {
   display: flex;
   height: 42px;
   padding: 0 10px;
 }
-
 .darkBg {
   background-color: var(--panel-sidebar-background-color);
 }
 
-.statisticsSection {
+.currencyDetailWrapper{
   display: flex;
   flex: 1.25;
   align-items: center;
@@ -56,7 +55,7 @@
   height: 24px;
 }
 
-.flexRow {
+.percentageWrapper{
   display: flex;
   flex-direction: row;
   margin: auto 0;
@@ -65,13 +64,13 @@
   align-items: center;
 }
 
-.displayExtraSmallUp {
+.progressBarWrapper{
   @include extra-small {
     display: none !important;
   }
 }
 
-.title6b {
+.title6b{
   font-size: 12px;
   font-weight: 700;
   margin: 0 5px;
@@ -83,7 +82,7 @@
   align-items: center;
 }
 
-.title6 {
+.title6{
   font-size: 12px;
   font-weight: 500;
   margin-left: 10px;

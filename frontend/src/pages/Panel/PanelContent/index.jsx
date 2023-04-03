@@ -34,11 +34,11 @@ export default function PanelContent({selectedItem}) {
   const [withdrawTab, setWithdrawTab] = useState(false);
 
   return (
-    <div className={styles.panelContentWrapper}>
+    <div className={styles.container}>
       {selectedItem === PROVIDER_PANEL_OPTIONS[0].value && <div></div>}
       {selectedItem === PROVIDER_PANEL_OPTIONS[1].value && (
         <div className={styles.size}>
-          <div className={`${styles.panelContentWidgetWrapperSingle} ${styles.size}`}>
+          <div className={`${styles.widgetWrapperSingle} ${styles.size}`}>
             <PanelContentWidget
               title={"Available Balance"}
               value={total}
@@ -67,10 +67,10 @@ export default function PanelContent({selectedItem}) {
       {selectedItem === PROVIDER_PANEL_OPTIONS[2].value && (
         <div className={styles.size}>
           <div className={styles.wrapperCustom}>
-            <div className={styles.panelContentWidgetWrapper}>
+            <div className={styles.widgetWrapper}>
               <PanelContentWidget title={"Total amount received"} value={total} currencyLocale={"en-US"} secValue={-1}
                                   withMargin/>
-              <div className={`${styles.panelContentWidgetDivider} display-small-up`}/>
+              <div className={`${styles.widgetDivider} display-small-up`}/>
               <PanelContentWidget title={"Average per month"} value={monthly} currencyLocale={"en-US"} secValue={-1}/>
             </div>
           </div>

@@ -35,27 +35,27 @@ export default function SettingsShopSettings() {
       <ContainerBox title={"General settings"}
                     subTitle={"Here you can choose what types of notifications you'd like to receive"} id="general">
         <div className={styles.divider}/>
-        <div className={styles.titleStyle2}>Shop name</div>
-        <div className={styles.titleStyle3}>This name will be only shown in your account</div>
+        <div className={styles.shopTitle}>Shop name</div>
+        <div className={styles.shopCaption}>This name will be only shown in your account</div>
         <div className={styles.shopName}>
           <InputField title={"Shop name"} placeholder={defaultShop?.name} readOnly={true}/>
         </div>
       </ContainerBox>
       <ContainerBox title={"Shop ID"}
                     subTitle={"Here you can find your shop ID a mong with the instructions how to use it"} id="shopId">
-        <div className={styles.titleStyleBlue2} onClick={() => copyToClipboard(defaultShop.id)}>
+        <div className={styles.shopID} onClick={() => copyToClipboard(defaultShop.id)}>
           {defaultShop.id}
         </div>
-        <div className={styles.titleStyleBlue3}>How to setup payments?</div>
+        <div className={styles.shopIDAction}>How to setup payments?</div>
       </ContainerBox>
       <ContainerBox title={"Financial settings"}
                     subTitle={"Here you can choose what types of notifications you'd like to receive"} id="financial">
         <div className={styles.divider}/>
-        <div className={styles.titleStyle2}>Callback URL</div>
+        <div className={styles.shopTitle}>Callback URL</div>
         <div className={styles.url}>
           <InputField title={"Callback URL"} placeholder={defaultShop?.webhook_url} wide={true} readOnly={true}/>
         </div>
-        <div className={`${styles.titleStyleBlue3} ${styles.edit}`} onClick={() => setUrlPopup(true)}>
+        <div className={`${styles.shopIDAction} ${styles.edit}`} onClick={() => setUrlPopup(true)}>
           Edit
         </div>
       </ContainerBox>

@@ -1,6 +1,6 @@
 @import "../../../../../styles/variables/variables";
 
-.panelContentTableStatisticsPercentage {
+.container {
   width: 31vw;
   height: 10px;
   background-color: var(--disabled-color);
@@ -8,7 +8,7 @@
   margin-left: 10px;
 }
 
-.boxPercentage {
+.progressBarFill{
   height: 100%;
   border-radius: 5px;
 }

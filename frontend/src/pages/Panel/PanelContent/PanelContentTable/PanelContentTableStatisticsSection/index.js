@@ -9,11 +9,11 @@ export default function PanelContentTableStatisticsSection({ data }) {
   let total = 0;
   data?.map((i) => (total += parseInt(i.network_total)));
   return (
-    <div className={styles.panelContentTableStatisticsSection}>
-      <div className={styles.title7}>Total amount for chosen period</div>
-      <div className={styles.displayInlineFlex}>
-        <div className={styles.title31b}>{CurrencyFormatter(total, "en-US")}</div>
-        <p className={styles.title31}>$</p>
+    <div className={styles.container}>
+      <div className={styles.title}>Total amount for chosen period</div>
+      <div className={styles.totalAmountWrapper}>
+        <div className={styles.amount}>{CurrencyFormatter(total, "en-US")}</div>
+        <p className={styles.currencySymbol}>$</p>
       </div>
       <BoxMultiPercentage data={data} />
     </div>

@@ -62,7 +62,7 @@ export default function NewShop({setIsOpen}) {
       <Modal setIsOpen={setIsOpen}>
         <div>
           <div className={styles.title}>Add new shop</div>
-          <div className={styles.newShop}>New shop will be added to your account</div>
+          <div className={styles.caption}>New shop will be added to your account</div>
           <InputField value={shopNameValue} setValue={setShopNameValue} placeholder="Shop name" style={{marginBottom: 10}}/>
           <InputField value={shopPassword} setValue={setShopPassword} placeholder="Your current password" isPassword/>
           <Button fill title={"Create shop"} style={{marginTop: 20}} onClick={AddShopHandler}/>

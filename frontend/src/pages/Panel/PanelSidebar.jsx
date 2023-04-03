@@ -14,35 +14,35 @@ export default function PanelSidebar({selectedItem, setSelectedItem}) {
   };
 
   return (
-    <div className={styles.panelSidebarWrapper}>
-      <section className={styles.panelSidebarSection}>
+    <div className={styles.container}>
+      <section className={styles.section}>
         <h2>
           <span>DB Zion</span>
         </h2>
-        <div className={styles.panelItemsWrapper}>
+        <div className={styles.pageWrapper}>
           {items.map(
             (itemText) =>
               itemText !== "Dashboard" && (
-                <div className={`${styles.panelItem} ${selectedItem === itemText ? styles.selected : ""}`} key={itemText} onClick={() => selectHandler(itemText)}>
-                  <SvgGetter name={itemText} className={styles.panelItemSvg}/>
-                  <p className={styles.panelItemText}>{itemText}</p>
+                <div className={`${styles.page} ${selectedItem === itemText ? styles.selected : ""}`} key={itemText} onClick={() => selectHandler(itemText)}>
+                  <SvgGetter name={itemText} className={styles.pageSVG}/>
+                  <p className={styles.pageName}>{itemText}</p>
                 </div>
               )
           )}
         </div>
       </section>
-      <section className={styles.panelSidebarSection}>
+      <section className={styles.section}>
         <UserSidebarWidget/>
         {subItems.map(
           (itemText) =>
             itemText !== "Referral Program" && (
               <div
-                className={`${styles.panelItem} ${selectedItem === itemText ? styles.selected : ""}`}
+                className={`${styles.page} ${selectedItem === itemText ? styles.selected : ""}`}
                 key={itemText}
                 onClick={() => (itemText === "Logout" ? (window.location.href = document.location.origin + "/logout/") : setSelectedItem(itemText))}
               >
-                <SvgGetter name={itemText} className={styles.panelItemSvg}/>
-                <p className={styles.panelItemText}>{itemText}</p>
+                <SvgGetter name={itemText} className={styles.pageSVG}/>
+                <p className={styles.pageName}>{itemText}</p>
               </div>
             )
         )}

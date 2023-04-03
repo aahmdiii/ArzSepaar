@@ -1,7 +1,7 @@
 @import "../../styles/variables/variables";
 @import "../../styles/variables/media";
 
-.panelTopMenu {
+.container {
   @include medium-up {
     display: none;
   }
@@ -28,19 +28,19 @@
   }
 }
 
-.panelTopSection {
+.section {
   display: inline-flex;
   align-items: center;
 }
 
-.sidebarBellMobile {
+.bellMobile {
   height: 1.4rem;
   width: 1.4rem;
   fill: var(--panel-sidebar-hover-color);
   cursor: pointer;
 }
 
-.topMenu {
+.menu {
   height: 2.5rem;
   width: 2.5rem;
   margin-left: 0.7rem;
@@ -48,7 +48,7 @@
   cursor: pointer;
 }
 
-.topMenuClose {
+.menuClose {
   height: 2.5rem;
   width: 1.7rem;
   margin-left: 1.5rem;

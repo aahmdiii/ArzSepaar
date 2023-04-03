@@ -9,14 +9,14 @@ export default function SelectField(props) {
       {props.list.map((i) => (
         <div
           key={i.id}
-          className={`${props.default.id !== i.id ? styles.selectorContainerSelected : styles.selectorContainer}`}
+          className={`${props.default.id !== i.id ? styles.containerSelected : styles.container}`}
           onClick={() => props.onSelect(i)}
         >
-          <div className={styles.selectorWrapper}>
-            <img className={styles.selectorImg} alt="profile" src={PngImags.shop}/>
-            <div className={styles.selectorTextWrapper}>
-              <div className={styles.titleText}>{i.name}</div>
-              <div className={`${styles.titleSubText} ${props.default.id !== i.id ? styles.titleSubTextBlue : ""}`}>
+          <div className={styles.wrapper}>
+            <img className={styles.image} alt="profile" src={PngImags.shop}/>
+            <div className={styles.title}>
+              <div className={styles.shopName}>{i.name}</div>
+              <div className={`${styles.status} ${props.default.id !== i.id ? styles.statusSelected : ""}`}>
                 {props.default.id === i.id ? "Current shop" : "Choose"}
               </div>
             </div>

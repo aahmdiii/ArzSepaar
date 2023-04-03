@@ -6,8 +6,8 @@ import styles from "./Modal.module.scss"
 export default function Modal(props) {
   return (
     <>
-      <div className={styles.darkBG} onClick={() => props.setIsOpen(false)}/>
-      <div className={styles.centered}>
+      <div className={styles.backDrop} onClick={() => props.setIsOpen(false)}/>
+      <div className={styles.wrapper}>
         <div className={styles.modal} style={{maxWidth: props.maxWidth || null, minWidth: props.minWidth}}>
           <FontAwesomeIcon className={styles.closeBtn} icon={faXmark} onClick={() => props.setIsOpen(false)}/>
           {props.children}

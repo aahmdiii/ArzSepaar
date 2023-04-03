@@ -1,12 +1,12 @@
 @import "../../../../styles/variables/variables";
 @import "../../../../styles/variables/media";
 
-.tableContainer {
+.container {
   background-color: var(--widgets-background-color);
 
-  .tableHeader {
+  .tab {
     @include small-down {
-      padding-left: 0px;
+      padding-left: 0;
     }
 
     display: flex;
@@ -18,28 +18,28 @@
     font-weight: 600;
   }
 
-  .tableContentContainer {
+  .contentWrapper {
     display: flex;
     width: 100%;
     flex-direction: column;
 
   }
 
-  .tableContentItems {
+  .row {
     height: 42px;
     display: inline-flex;
     background-color: white;
     padding-left: 22px;
 
     @include small-down {
-      padding-left: 0px;
+      padding-left: 0;
     }
 
     &:nth-child(odd) {
       background-color: var(--panel-sidebar-background-color);
     }
 
-    .tableContentItem {
+    .item {
       display: flex;
       margin: auto;
       font-size: 12px;

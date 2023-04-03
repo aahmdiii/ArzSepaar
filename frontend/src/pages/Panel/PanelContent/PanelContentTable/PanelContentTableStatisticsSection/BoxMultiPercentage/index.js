@@ -6,18 +6,18 @@ import styles from "./index.module.scss";
 
 export default function BoxMultiPercentage({ data }) {
   return (
-    <div className={styles.panelContentTableStatisticsBox}>
+    <div className={styles.container}>
       {data?.map((item, index) => {
         return (
           <>
             <div
               data-for="soclose"
               data-tip={index}
-              className={styles.cursorPointer}
+              className={styles.coinStatics}
               key={item.currency_code + item.network_name}
               style={{ width: `${item.percent}%`, height: "100%", backgroundColor: CoinColors[item.currency_code] }}
-            ></div>
-            <ReactTooltip id="soclose" getContent={(index) => <TooltipNetwork index={index} data={data} />} place="bottom" effect="solid" />
+            > </div>
+            <ReactTooltip className={styles.reactTooltipContainer} id="soclose" getContent={(index) => <TooltipNetwork index={index} data={data} />} place="bottom" effect="solid" />
           </>
         );
       })}
