@@ -3,6 +3,7 @@
 
 .containerMobile {
   @include flex-start-base;
+
   width: 50%;
   border-radius: 8px;
   padding: 10px;
@@ -13,6 +14,7 @@
 
 .container {
   @include flex-start-base;
+
   width: calc(100% - 3rem);
   border-radius: 8px;
   padding: 10px;
@@ -33,38 +35,38 @@
   @include none-selectable-text;
 
   p {
-    font-size: 14px;
+    @include smallBold;
+
     color: var(--text-color);
-    font-weight: 700;
     margin: 0 0 0 10px;
   }
 
   a {
-    font-size: 12px;
+    @include xxSmallMedium;
+
     color: var(--accent-color);
-    font-weight: 500;
     margin: 0 0 0 10px;
   }
 
   .action {
-    font-size: 12px;
+    @include xxSmallMedium;
+
     color: var(--accent-color);
-    font-weight: 500;
     margin: 0 0 0 10px;
     cursor: pointer;
   }
 }
 
 .title {
-  font-size: 24px;
-  font-weight: 700;
+  @include regularBold;
+
   color: var(--text-color);
   margin-bottom: 20px;
 }
 
 .caption {
-  font-size: 12px;
-  font-weight: 500;
+  @include xxSmallMedium;
+
   margin: 0 5px;
   color: var(--panel-sidebar-header-color);
 }

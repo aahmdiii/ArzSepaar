@@ -27,12 +27,13 @@
     padding: 20px;
 
     .description {
-      font-size: 17px;
-      font-weight: 500;
+      @include largeMedium;
+
       color: var(--text-color);
 
       span {
-        font-weight: 700;
+        @include large;
+
         color: var(--accent-color)
       }
     }
@@ -46,8 +47,8 @@
     }
 
     .mainTitle {
-      font-size: 24px;
-      font-weight: 700;
+      @include xLarge;
+
       margin-bottom: 10px;
       text-align: left;
     }
@@ -55,8 +56,8 @@
 }
 
 .caption {
-  font-size: 14px;
-  font-weight: 500;
+  @include smallMedium;
+
   color: var(--expired-shops-contact);
   margin-top: 10px;
 }

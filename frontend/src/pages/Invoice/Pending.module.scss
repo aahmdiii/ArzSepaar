@@ -1,4 +1,5 @@
 @import "../../styles/variables/variables";
+@import "../../styles/variables/mixins";
 
 .qrContainer {
   display: flex;
@@ -28,20 +29,20 @@
 }
 
 .addressTitle {
-  font-size: 17px;
-  font-weight: 700;
+  @include large;
+
   color: var(--text-color);
 }
 
 .addressDescription {
-  font-size: 14px;
-  font-weight: 500;
+  @include smallMedium;
+
   color: var(--panel-sidebar-header-color);
   margin-top: 10px;
   opacity: 0.68;
 
   span {
-    font-weight: 700;
+    @include smallBold;
   }
 }
 
@@ -55,8 +56,8 @@
 }
 
 .address {
-  font-size: 18px;
-  font-weight: 700;
+  @include large;
+
   color: var(--panel-sidebar-header-color);
 }
 
@@ -72,8 +73,8 @@
   cursor: pointer;
 
   .buttonTitle {
-    font-weight: 500;
-    font-size: 14px;
+    @include smallMedium;
+
     white-space: nowrap;
     margin-left: 10px;
   }

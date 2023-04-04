@@ -1,5 +1,6 @@
 @import "../../styles/variables/variables";
 @import "../../styles/variables/media";
+@import "../../styles/variables/mixins";
 
 .searchBox {
   display: inline-flex;
@@ -21,6 +22,7 @@
 }
 
 .searchSection {
+  @include medium;
   @include small-down {
     width: 7.5rem;
   }
@@ -31,7 +33,6 @@
   background-color: var(--Searchbox-background-color);
   align-content: center;
   align-items: center;
-  font-size: 16px;
   height: 25px;
   min-width: 6rem;
   padding: 10px;

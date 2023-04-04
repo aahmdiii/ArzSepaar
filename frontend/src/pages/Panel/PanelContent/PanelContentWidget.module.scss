@@ -1,5 +1,6 @@
 @import "../../../styles/variables/media";
 @import "../../../styles/variables/variables";
+@import "../../../styles/variables/mixins";
 
 .container {
   @include small-down {
@@ -13,12 +14,12 @@
 }
 
 .header {
+  @include smallMedium;
+
   display: flex;
   justify-content: flex-start;
   align-items: center;
   height: 3.7rem;
-  font-weight: 500;
-  font-size: 14px;
   padding-left: 1.5rem;
   color: var(--widget-header-color);
   border-bottom: 0.1rem solid var(--light-border-color);
@@ -44,29 +45,29 @@
 }
 
 .currency {
+  @include xLarge;
+
   display: inline-flex;
-  font-weight: 700;
-  font-size: 24px;
 }
 
 .symbol {
+  @include xLargeMedium;
+
   display: inline-block;
-  font-weight: 400;
-  font-size: 24px;
   margin: 0 5px;
 }
 
 .altCurrency {
-  font-weight: 700;
-  font-size: 20px;
+  @include regularBold;
+
   display: inline-flex;
   color: var(--completed-task-color);
 }
 
 .symbolSmall {
+  @include regular;
+
   display: inline-block;
-  font-weight: 100;
-  font-size: 20px;
   margin: 0 10px;
   color: var(--disabled-header-color);
 }
@@ -80,8 +81,8 @@
 }
 
 .link {
-  font-size: 12px;
-  font-weight: 600;
+  @include xxSmallSemiBold;
+
   text-decoration: none;
   color: var(--accent-color);
   padding-top: 1rem;

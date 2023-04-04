@@ -1,4 +1,5 @@
 @import "../../styles/variables/variables";
+@import "../../styles/variables/mixins";
 
 .container {
   height: 100vh;
@@ -9,15 +10,15 @@
 }
 
 .font24b {
-  font-size: 24px;
-  font-weight: 700;
+  @include xLarge;
+
   margin-top: 40px;
   text-align: center;
 }
 
 .font16m {
-  font-size: 16px;
-  font-weight: 500;
+  @include mediumSemiBold;
+
   margin-top: 10px;
   color: var(--disabled-header-color);
 }

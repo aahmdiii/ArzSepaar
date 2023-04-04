@@ -1,4 +1,5 @@
 @import "../../styles/variables/variables";
+@import "../../styles/variables/mixins";
 
 .inputFieldContainer {
   height: 30px;
@@ -11,9 +12,9 @@
 }
 
 .title {
-  font-size: 9px;
+  @include xxxSmall;
+
   margin-left: 3px;
-  font-weight: 600;
   letter-spacing: 0;
   color: var(--disabled-header-color);
   user-select: none;
@@ -26,10 +27,10 @@
 }
 
 .inputSection {
-  font-size: 14px;
-  font-weight: 600;
+  @include smallSemiBold;
+
   letter-spacing: 0;
-  font-family: Montserrat, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  font-family: inherit;
   color: var(--panel-sidebar-header-color);
   background: none;
   outline: none;

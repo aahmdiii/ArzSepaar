@@ -41,16 +41,17 @@
 }
 
 .pageWrapper {
+  @include medium;
   @include flex-start-base;
+
   color: var(--panel-sidebar-color);
   position: relative;
-  font-size: 16px;
-  font-weight: 500;
   height: 60px;
   cursor: pointer;
 
   &.selected {
-    font-weight: 600;
+    @include mediumSemiBold;
+
     color: var(--accent-color);
 
     &:after {
@@ -68,13 +69,13 @@
   .pageSVG {
     width: 23px;
     height: 23px;
-    //fill: var(--panel-sidebar-color);
   }
 
   .pageName {
     @include none-selectable-text;
+    @include medium;
+
     letter-spacing: 0;
     margin-left: 1rem;
-    font-size: 16px;
   }
 }

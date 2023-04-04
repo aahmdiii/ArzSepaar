@@ -1,5 +1,6 @@
 @import "../../styles/variables/variables";
 @import "../../styles/variables/media";
+@import "../../styles/variables/mixins";
 
 .paymentContainer {
   display: flex;
@@ -32,9 +33,9 @@
 }
 
 .paymentDetailsText {
+  @include xLarge;
+
   text-align: left;
-  font-size: 24px;
-  font-weight: 700;
   letter-spacing: 0;
   margin-bottom: 10px;
   color: var(--text-color);
@@ -48,15 +49,15 @@
 }
 
 .subTitle {
-  font-size: 12px;
-  font-weight: 500;
+  @include xxSmallMedium;
+
   color: var(--panel-sidebar-header-color);
   opacity: 0.77;
   margin-bottom: 16px;
 
   &Bold {
-    font-size: 12px;
-    font-weight: 700;
+    @include smallMedium;
+
     margin-left: 2px;
     margin-right: 20px;
   }
@@ -75,8 +76,8 @@
   opacity: 1;
 
   p {
-    font-size: 12px;
-    font-weight: 500;
+    @include xxSmallMedium;
+
     color: var(--panel-sidebar-background-color);
     margin: 0 40px 0 0;
     opacity: 0.77;
@@ -84,16 +85,16 @@
 }
 
 .paymentAmountPrice {
-  font-size: 24px;
-  font-weight: 700;
+  @include xLarge;
+
   margin: 0;
   color: var(--panel-sidebar-background-color);
 }
 
 .paymentAmountSymbol {
-  font-size: 24px;
-  font-weight: 500;
-  margin: 0;
+  @include xLargeMedium;
+
+  margin-left: 6px;
   color: var(--panel-sidebar-background-color);
 }
 
@@ -106,8 +107,8 @@
 }
 
 .select {
-  font-size: 17px;
-  font-weight: 700;
+  @include large;
+
   color: var(--text-color);
   margin-bottom: 16px;
   margin-top: 16px;
@@ -152,8 +153,8 @@
 }
 
 .search {
-  font-size: 14px;
-  font-weight: 600;
+  @include smallSemiBold;
+
   color: var(--widget-header-color);
   margin-top: 2px;
   border: none;
@@ -206,7 +207,7 @@
 }
 
 .coinsName {
-  font-size: 17px;
-  font-weight: 700;
+  @include large;
+
   color: var(--text-color);
 }

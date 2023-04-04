@@ -1,4 +1,5 @@
 @import "../../styles/variables/variables";
+@import "../../styles/variables/mixins";
 
 .container {
   display: flex;
@@ -11,15 +12,15 @@
 }
 
 .message {
-  font-size: 17px;
-  font-weight: 700;
+  @include large;
+
   text-align: left;
   color: var(--accent-color);
 }
 
 .description {
-  font-size: 14px;
-  font-weight: 500;
+  @include smallMedium;
+
   color: var(--expired-shops-contact);
   margin: 10px 0 18.5px 0;
 }
@@ -36,13 +37,13 @@
 }
 
 .defaultText {
-  font-size: 14px;
-  font-weight: 500;
+  @include smallMedium;
+
   color: var(--expired-shops-contact);
 }
 
 .boldText {
-  font-size: 14px;
-  font-weight: 700;
+  @include smallBold;
+
   color: var(--expired-shops-contact);
 }

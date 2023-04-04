@@ -1,5 +1,6 @@
 @import "../../../../styles/variables/variables";
 @import "../../../../styles/variables/media";
+@import "../../../../styles/variables/mixins";
 
 .container {
   width: 100%;
@@ -19,12 +20,13 @@
 }
 
 .header {
+  @include xLarge;
+
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   width: calc(100% - 3rem);
   margin: 2rem 0 1rem 1.5rem;
-  font-size: 24px;
 }
 
 .tabWrapper {

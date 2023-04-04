@@ -1,83 +1,5 @@
 @import "./media.scss";
 
-.font {
-    &-10-m {
-        font-size: 10px;
-        font-weight: 500;
-    }
-
-    &-12-m {
-        font-size: 12px;
-        font-weight: 500;
-    }
-
-    &-12-sb {
-        font-size: 12px;
-        font-weight: 600;
-    }
-
-    &-14-m {
-        font-size: 14px;
-        font-weight: 500;
-    }
-
-    &-14-sb {
-        font-size: 14px;
-        font-weight: 600;
-    }
-
-    &-14-b {
-        font-size: 14px;
-        font-weight: 700;
-    }
-
-    &-16-m {
-        font-size: 16px;
-        font-weight: 500;
-    }
-
-    &-16-sb {
-        font-size: 16px;
-        font-weight: 600;
-    }
-
-    &-16-b {
-        font-size: 16px;
-        font-weight: 700;
-    }
-
-    &-17-b {
-        font-size: 17px;
-        font-weight: 700;
-    }
-
-    &-24-b {
-        font-size: 24px;
-        font-weight: 700;
-    }
-
-    &-30-r {
-        font-size: 30px;
-        font-weight: 400;
-    }
-
-    &-30-b {
-        font-size: 30px;
-        font-weight: 700;
-    }
-}
-
-// --black: #000;
-// --background-color: #fafaf9;
-// --widgets-background-color: #fff;
-// --panel-sidebar-background-color: #f8fafc;
-// --panel-sidebar-hover-color: #93c5fd;
-// --incompleted-task-color: #ff2121;
-
-// --Searchbox-background-color: #f3f4f6;
-// --disabled-color: #e2e8f0;
-
-
 .color {
     &-dark {
         color: var(--panel-sidebar-header-color) // #1e293b;
@@ -370,7 +292,7 @@
 textarea {
     resize: none !important;
     width: 95%;
-    border: 0px;
+    border: 0;
     height: 100px !important;
 }
 

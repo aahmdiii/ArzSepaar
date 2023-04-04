@@ -46,16 +46,17 @@
 }
 
 .page {
+  @include medium;
   @include flex-start-base;
+
   color: var(--panel-sidebar-color);
   position: relative;
-  font-size: 16px;
-  font-weight: 500;
   height: 60px;
   cursor: pointer;
 
   &.selected {
-    font-weight: 600;
+    @include mediumSemiBold;
+
     color: var(--accent-color);
 
     &:after {

@@ -1,36 +1,37 @@
 @import "../../../../../styles/variables/variables";
+@import "../../../../../styles/variables/mixins";
 
 .settingTitle{
+  @include xLarge;
+
   text-align: left;
-  font-size: 24px;
-  font-weight: 700;
   letter-spacing: 0;
   margin-bottom: 11px;
   color: var(--accent-color);
 }
 
 .settingAction{
+  @include smallMedium;
+
   text-align: left;
-  font-size: 14px;
-  font-weight: 500;
   letter-spacing: 0;
   color: var(--accent-color);
   cursor: pointer;
 }
 
 .modalTitle{
-  font-size: 24px;
+  @include xLarge;
+
   text-align: left;
-  font-weight: 700;
   letter-spacing: 0;
   margin-bottom: 10px;
   color: var(--text-color);
 }
 
 .modalDescription{
+  @include smallMedium;
+
   text-align: left;
-  font-weight: 500;
-  font-size: 14px;
   letter-spacing: 0;
   color: var(--panel-sidebar-header-color);
   opacity: 0.68;

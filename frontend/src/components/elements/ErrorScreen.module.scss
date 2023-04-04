@@ -1,3 +1,5 @@
+@import "../../styles/variables/mixins";
+
 .errorScreenContainer {
   height: 100vh;
   display: flex;
@@ -7,14 +9,14 @@
 }
 
 .title {
-  font-size: 24px;
-  font-weight: 700;
+  @include xLarge;
+
   margin-top: 40px;
 }
 
 .description {
-  font-size: 16px;
-  font-weight: 500;
+  @include medium;
+
   margin-top: 10px;
   color: var(--disabled-header-color);
 }

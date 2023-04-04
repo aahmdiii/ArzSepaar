@@ -1,4 +1,4 @@
-import {useState, useEffect} from "react";
+import {useState} from "react";
 import ArrowDown from "../../media/svg/Arrow-down.svg";
 import {DropdownItems} from "../../configs/mockarrays";
 import styles from "./DropDownList.module.scss";

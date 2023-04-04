@@ -1,4 +1,5 @@
 @import "../../../../../styles/variables/variables";
+@import "../../../../../styles/variables/mixins";
 
 .container {
   display: flex;
@@ -11,8 +12,8 @@
 }
 
 .title{
-  font-size: 12px;
-  font-weight: 500;
+  @include xxSmallMedium;
+
   margin: 20px 0 2px 0;
   color: var(--text-color);
   opacity: 0.5;
@@ -24,15 +25,15 @@
 }
 
 .amount{
-  font-size: 24px;
-  font-weight: 700;
+  @include xLarge;
+
   margin: 2px 0 10px 0;
   color: var(--text-color);
 }
 
 .currencySymbol{
-  font-size: 14px;
-  font-weight: 500;
+  @include smallMedium;
+
   margin: 2px 0 10px 0;
   color: var(--text-color);
 }

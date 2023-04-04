@@ -26,7 +26,7 @@ export default function PanelContentWidget({title, value, secValue, currencyLoca
         {actionText && (
           <div
             className={styles.link}
-            // onClick={() => setWithdrawTab((old) => !old)}
+            onClick={() => setWithdrawTab((old) => !old)}
           >
             {actionText}
             {actionText === "Hedge fund settings" ? (

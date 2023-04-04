@@ -7,28 +7,25 @@
   overflow-x: auto;
 
   th {
-    font-weight: 600;
-    padding: 1.8rem 1.5rem 1rem 1rem;
-    font-size: 12px;
-    margin-left: 0;
-    text-align: center;
+    @include xxSmallSemiBold;
     @include text-overflow-ellipsis;
-    color: var(--disabled-header-color);
-
     @include small-up {
       padding: 1.8rem 1rem 1rem 0.7rem;
     }
+
+    padding: 1.8rem 1.5rem 1rem 1rem;
+    margin-left: 0;
+    text-align: center;
+    color: var(--disabled-header-color);
   }
 
   td {
+    @include xxSmallSemiBold;
     @include text-overflow-ellipsis;
-
     @include small-up {
       padding: 1.8rem 1rem 1rem 0.7rem;
     }
 
-    font-weight: 600;
-    font-size: 12px;
     height: 50px;
     text-align: center;
     align-items: center;

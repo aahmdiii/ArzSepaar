@@ -1,5 +1,6 @@
 @import "../../../../../styles/variables/media";
 @import "../../../../../styles/variables/variables";
+@import "../../../../../styles/variables/mixins";
 
 .container {
   .checkCircleIcon {
@@ -19,9 +20,9 @@
   }
 
   .description {
+    @include smallMedium;
+
     text-align: left;
-    font-weight: 500;
-    font-size: 14px;
     letter-spacing: 0;
     color: var(--panel-sidebar-header-color);
     opacity: 0.68;
@@ -73,9 +74,9 @@
 }
 
 .title {
+  @include xLarge;
+
   text-align: left;
-  font-size: 24px;
-  font-weight: 700;
   letter-spacing: 0;
   margin-bottom: 11px;
   color: var(--accent-color);
@@ -86,17 +87,17 @@
 }
 
 .action {
+  @include smallMedium;
+
   text-align: left;
-  font-size: 14px;
-  font-weight: 500;
   letter-spacing: 0;
   color: var(--accent-color);
   cursor: pointer;
 }
 
 .itemTitle {
-  font-size: 12px;
-  font-weight: 600;
+  @include xxSmallSemiBold;
+
   margin-right: 16px;
   color: var(--disabled-header-color);
 }

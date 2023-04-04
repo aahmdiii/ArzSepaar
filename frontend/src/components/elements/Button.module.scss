@@ -1,4 +1,5 @@
 @import "../../styles/variables/variables";
+@import "../../styles/variables/mixins";
 
 .button {
   background: var(--widgets-background-color);
@@ -19,9 +20,9 @@
   }
 
   .title {
+    @include smallMedium;
+
     text-align: center;
-    font-weight: 500;
-    font-size: 14px;
     letter-spacing: 0;
   }
 }

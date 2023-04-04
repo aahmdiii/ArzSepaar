@@ -2,17 +2,19 @@
 @import "../../styles/variables/variables";
 
 .top {
+  @include medium;
+  @include none-selectable-text;
+
   display: flex;
   flex-direction: column;
   margin: 1.2rem 0 0 0;
   padding-bottom: 1rem;
-  font-weight: 500;
   color: var(--disabled-header-color);
   border-bottom: 2px solid var(--background-color);
-  @include none-selectable-text;
 
   &.selected {
-    font-weight: 600;
+    @include mediumSemiBold;
+
     color: var(--text-color);
     border-bottom: 2px solid var(--accent-color);
   }

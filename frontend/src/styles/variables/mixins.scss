@@ -38,3 +38,103 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+@mixin xxxSmall {
+  font-size: 10px;
+  font-weight: 500;
+}
+
+@mixin xxSmallMedium {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+@mixin xxSmallSemiBold {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@mixin xxSmallBold {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@mixin small {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+@mixin smallMedium {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+@mixin smallSemiBold {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@mixin smallBold {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+@mixin medium {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+@mixin mediumSemiBold {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+@mixin mediumBold {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+@mixin large {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+@mixin largeMedium {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+@mixin largeBold {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+@mixin regular {
+  font-size: 20px;
+  font-weight: 100;
+}
+
+@mixin regularBold {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+@mixin xLarge {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+@mixin xLargeMedium {
+  font-size: 24px;
+  font-weight: 500;
+}
+
+@mixin xxLarge {
+  font-size: 30px;
+  font-weight: 400;
+}
+
+@mixin xxxLarge {
+  font-size: 30px;
+  font-weight: 700;
+}

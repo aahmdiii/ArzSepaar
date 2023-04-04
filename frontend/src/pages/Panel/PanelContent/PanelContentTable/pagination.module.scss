@@ -1,5 +1,6 @@
 @import "../../../../styles/variables/variables";
 @import "../../../../styles/variables/media";
+@import "../../../../styles/variables/mixins";
 
 .paginationContainer {
   @include small-down {
@@ -30,8 +31,8 @@
 }
 
 .paginationPage {
-  font-size: 14px;
-  font-weight: 700;
+  @include smallBold;
+
   color: var(--disabled-header-color);
   text-align: center;
   padding-top: 2px;
