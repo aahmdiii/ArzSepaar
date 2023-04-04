@@ -672,22 +672,25 @@ class Payment(BaseAbstractModel):
         )
 
         for tx in transactions:
+            native_currency = Currency.objects.get(
+                coin=self.currency.network.native_coin,
+            )
             deposit_condition = (
                 self.address == tx["receiver"]
-                and self.currency.coin.code == tx["currency"]
+                and self.currency.name == tx["currency"]
                 and self.enough(int(tx["amount"]))
             )
             transfer_condition = (
                 self.address == tx["sender"]
-                and self.currency.coin.code == tx["currency"]
+                and self.currency.name == tx["currency"]
             )
             loan_condition = (
                 self.currency.network.bank_wallet == tx["sender"]
-                and tx["currency"] == self.currency.network.native_coin.code
+                and tx["currency"] == native_currency.name
             )
             repay_condition = (
                 self.currency.network.bank_wallet == tx["receiver"]
-                and self.currency.network.native_coin.code == tx["currency"]
+                and native_currency.name == tx["currency"]
             )
 
             if deposit_condition:
