@@ -1,16 +1,30 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import ArrowDown from '../../../media/svg/Arrow-down.svg';
 import styles from './DropDownMenu.module.scss';
 
 export default function DropDownMenu({ itemsList, selectedItem, setSelectedItem }) {
   const [isOpen, setIsOpen] = useState(false);
+  const ddWrapperRef = useRef();
 
   const dropdownOnClickHandler = (item) => {
     setSelectedItem(item.value);
     setIsOpen(!isOpen);
   };
+
+  useEffect(() => {
+    const checkIfClickedOutside = (e) => {
+      if (isOpen && ddWrapperRef.current && !ddWrapperRef.current.contains(e.target)) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', checkIfClickedOutside);
+    return () => {
+      document.removeEventListener('mousedown', checkIfClickedOutside);
+    };
+  }, [isOpen]);
+
   return (
-    <div className={styles.container}>
+    <div className={styles.container} ref={ddWrapperRef}>
       <div className={styles.headWrapper} onClick={() => setIsOpen(!isOpen)}>
         <div className={styles.title}>{selectedItem || itemsList?.at(0).value}</div>
         <ArrowDown className={styles.arrowDown} />

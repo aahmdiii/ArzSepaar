@@ -1,19 +1,32 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import ArrowDown from '../../media/svg/Arrow-down.svg';
-import { DropdownItems } from '../../configs/mockarrays';
 import styles from './DropDownList.module.scss';
 
 export default function DropDownList({ title, list, setTitle }) {
   const [isOpen, setIsOpen] = useState(false);
   const [headerTitle, setHeaderTitle] = useState(title);
+  const ddWrapperRef = useRef();
 
   const dropdownOnClickHandler = (item) => {
     setHeaderTitle(item.title || item.name);
     setTitle(item);
     setIsOpen(!isOpen);
   };
+
+  useEffect(() => {
+    const checkIfClickedOutside = (e) => {
+      if (isOpen && ddWrapperRef.current && !ddWrapperRef.current.contains(e.target)) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', checkIfClickedOutside);
+    return () => {
+      document.removeEventListener('mousedown', checkIfClickedOutside);
+    };
+  }, [isOpen]);
+
   return (
-    <div className={styles.wrapper}>
+    <div className={styles.wrapper} ref={ddWrapperRef}>
       <div className={styles.listHead} onClick={() => setIsOpen(!isOpen)}>
         <div>
           <div className={styles.title}>{headerTitle}</div>

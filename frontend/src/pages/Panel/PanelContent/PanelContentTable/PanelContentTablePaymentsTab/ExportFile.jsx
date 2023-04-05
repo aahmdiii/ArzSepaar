@@ -1,10 +1,11 @@
+import React from 'react';
 import jsPDF from 'jspdf';
 import 'jspdf-autotable';
 import * as XLSX from 'xlsx';
 import { getInvoices } from '../../../../../apis';
 import styles from './ExportFile.module.scss';
 
-export default function ExportFile({ shop, openExport }) {
+export default function ExportFile({ shop, openExport, ref }) {
   const openInNewTab = (url) => {
     openExport(false);
     window.open(url, '_self');
@@ -60,7 +61,7 @@ export default function ExportFile({ shop, openExport }) {
     XLSX.writeFile(workbook, 'Report.xlsx', { compression: true });
   };
   return (
-    <div className={styles.container}>
+    <div className={styles.container} ref={ref}>
       <div className={styles.itemWrapper}>
         <img src={require('../../../../../media/svg/download.svg').default} width={17} height={19} alt="" />
         <div className={styles.item} onClick={() => openInNewTab(`${document.location.origin}/self/invoices/export/`)}>

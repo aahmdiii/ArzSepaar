@@ -1,3 +1,4 @@
+import React, { useRef } from 'react';
 import DatePicker from 'react-datepicker';
 import SearchBox from '../../../../../components/elements/SearchBox';
 import 'react-datepicker/dist/react-datepicker.css';
@@ -113,6 +114,7 @@ export default function PanelContentTablePaymentsTab({
   const [endDate, setEndDate] = useState(null);
   const [endDateString, setEndDateString] = useState(null);
   const { defaultShop } = useSelector((state) => state.app);
+  const refWrapper = useRef();
 
   const getCurrenciesData = () => {
     getCurrencies().then((res) => {
@@ -177,6 +179,19 @@ export default function PanelContentTablePaymentsTab({
     if (page === 1) getData();
     else setPage(1);
   }, [defaultShop]);
+
+  useEffect(() => {
+    const checkIfClickedOutside = (e) => {
+      if (openedExport && refWrapper.current && !refWrapper.current.contains(e.target)) {
+        openExport(false);
+      }
+    };
+    document.addEventListener('mousedown', checkIfClickedOutside);
+    return () => {
+      document.removeEventListener('mousedown', checkIfClickedOutside);
+    };
+  }, [openedExport]);
+
   return (
     <>
       <div className={styles.searchFilterWrapper}>
@@ -231,7 +246,7 @@ export default function PanelContentTablePaymentsTab({
                 </div>
               </div>
             </div>
-            <div className={`${styles.desktopOnly} ${styles.more}`} onClick={() => openExport((old) => !old)}>
+            <div className={`${styles.desktopOnly} ${styles.more}`} onClick={() => openExport((old) => !old)} ref={refWrapper}>
               <MoreDotsSvg className={styles.moreIcon} />
             </div>
           </div>
