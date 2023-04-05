@@ -1,6 +1,6 @@
-import React from "react";
+import React from 'react';
 
-const Twitter = ({ className }) => {
+function Twitter({ className }) {
   return (
     <svg className={className} width="14.18" height="11.525" viewBox="0 0 14.18 11.525">
       <path
@@ -12,6 +12,6 @@ const Twitter = ({ className }) => {
       />
     </svg>
   );
-};
+}
 
 export default Twitter;

@@ -1,13 +1,13 @@
-import React, { useEffect, useState } from "react";
-import { useSelector, useDispatch } from "react-redux";
-import { setDefault } from "../../../../../redux/app.slice";
-import CheckCircle from "../../../../../media/svg/circle-check-solid.svg";
-import Button from "../../../../../components/elements/Button";
-import ToggleSwitch from "../../ToggleSwitch";
-import { ToastContainer } from "react-toastify";
-import NewShop from "../../../NewShop";
-import ChangePassword from "./ChangePassword";
-import styles from "./index.module.scss";
+import React, { useEffect, useState } from 'react';
+import { useSelector, useDispatch } from 'react-redux';
+import { ToastContainer } from 'react-toastify';
+import { setDefault } from '../../../../../redux/app.slice';
+import CheckCircle from '../../../../../media/svg/circle-check-solid.svg';
+import Button from '../../../../../components/elements/Button';
+import ToggleSwitch from '../../ToggleSwitch';
+import NewShop from '../../../NewShop';
+import ChangePassword from './ChangePassword';
+import styles from './index.module.scss';
 
 export default function AccountShop() {
   const dispatch = useDispatch();
@@ -43,10 +43,10 @@ export default function AccountShop() {
           Here you can control your existing shops. Choose the one which gonna be opened by default when you login into your account, make them
           inactive if you're no more using some of your shops or create new ones.
         </div>
-        <Button title={"Add new shop"} onClick={addNewShop} />
+        <Button title="Add new shop" onClick={addNewShop} />
       </div>
       {data?.map((i) => (
-        <div key={i.id} className={`${styles.cardWrapper} ${styles.box}`} >
+        <div key={i.id} className={`${styles.cardWrapper} ${styles.box}`}>
           <div>
             <div className={`${styles.title}  ${!i.active && styles.disabledTitle}`}>{i.name}</div>
             <div className={styles.action} onClick={() => changeStatus(i, true)}>
@@ -67,7 +67,7 @@ export default function AccountShop() {
         </div>
       ))}
 
-      <ToastContainer hideProgressBar={true} closeButton={false} />
+      <ToastContainer hideProgressBar closeButton={false} />
       {newShopModalIsOpen && <NewShop setIsOpen={setNewShopModalIsOpen} />}
       {statusModalIsOpen && <ChangePassword setIsOpen={setStatusModalIsOpen} shop={selectedShop} changeName={changeName} defaultShop={defaultShop} />}
     </div>

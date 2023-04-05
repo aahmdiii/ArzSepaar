@@ -1,6 +1,6 @@
-import React from "react";
+import React from 'react';
 
-const MenuBtn = ({ className }) => {
+function MenuBtn({ className }) {
   return (
     <svg viewBox="0 0 50 40" className={className}>
       <g id="Group_1" transform="translate(3 -5)">
@@ -10,6 +10,6 @@ const MenuBtn = ({ className }) => {
       </g>
     </svg>
   );
-};
+}
 
 export default MenuBtn;

@@ -1,6 +1,6 @@
-import React from "react";
+import React from 'react';
 
-const MoreDotsSvg = ({ className }) => {
+function MoreDotsSvg({ className }) {
   return (
     <svg viewBox="0 0 612 612" className={className}>
       <g>
@@ -16,6 +16,6 @@ const MoreDotsSvg = ({ className }) => {
       </g>
     </svg>
   );
-};
+}
 
 export default MoreDotsSvg;

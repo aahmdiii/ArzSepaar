@@ -1,25 +1,26 @@
-import { useState } from "react";
-import { ToastContainer, toast } from "react-toastify";
-import { useDispatch } from "react-redux";
-import { setDefault, setShops } from "../../../../../redux/app.slice";
-import "react-toastify/dist/ReactToastify.min.css";
-import { getShops, updateWithPassShop } from "../../../../../apis";
-import CompletedImg from "../../../../../media/png/check-mark.png";
-import InCompletedImg from "../../../../../media/png/uncheck-mark.png";
-import Button from "../../../../../components/elements/Button";
-import InputField from "../../../../../components/elements/InputField";
-import Modal from "../../../Modal";
-import styles from "./ChangePassword.module.scss";
+import { useState } from 'react';
+import { ToastContainer, toast } from 'react-toastify';
+import { useDispatch } from 'react-redux';
+import { setDefault, setShops } from '../../../../../redux/app.slice';
+import 'react-toastify/dist/ReactToastify.min.css';
+import { getShops, updateWithPassShop } from '../../../../../apis';
+import CompletedImg from '../../../../../media/png/check-mark.png';
+import InCompletedImg from '../../../../../media/png/uncheck-mark.png';
+import Button from '../../../../../components/elements/Button';
+import InputField from '../../../../../components/elements/InputField';
+import Modal from '../../../Modal';
+import styles from './ChangePassword.module.scss';
 
-const notify = (title = "", status = true) =>
-  toast(title, {
-    icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
-  });
+const notify = (title = '', status = true) => toast(title, {
+  icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
+});
 
-export default function ChangePassword({ setIsOpen, shop, changeName, defaultShop }) {
+export default function ChangePassword({
+  setIsOpen, shop, changeName, defaultShop,
+}) {
   const dispatch = useDispatch();
-  const [shopPassword, setShopPassword] = useState("");
-  const [shopName, setShopName] = useState("");
+  const [shopPassword, setShopPassword] = useState('');
+  const [shopName, setShopName] = useState('');
   const [isLocked, setLock] = useState(false);
 
   const getAllShops = () => {
@@ -37,7 +38,7 @@ export default function ChangePassword({ setIsOpen, shop, changeName, defaultSho
     setLock(true);
     const sendData = {
       id: shop.id,
-      name: shopName ? shopName : shop.name,
+      name: shopName || shop.name,
       active: shopName ? shop.active : !shop.active,
       password: shopPassword,
     };
@@ -45,12 +46,12 @@ export default function ChangePassword({ setIsOpen, shop, changeName, defaultSho
     updateWithPassShop(sendData).then((res) => {
       if (res?.status === 201) {
         getAllShops();
-        notify(`Status changed successfully`);
+        notify('Status changed successfully');
       } else if (res.error) {
         notify(res.msg, false);
         setLock(false);
         return;
-      } else notify("Error!", false);
+      } else notify('Error!', false);
       setIsOpen(false);
       setLock(false);
     });
@@ -60,14 +61,14 @@ export default function ChangePassword({ setIsOpen, shop, changeName, defaultSho
     <div>
       <Modal setIsOpen={setIsOpen}>
         <div>
-          <div className={styles.title}>{changeName ? "Edit shop" : "Enter password"}</div>
+          <div className={styles.title}>{changeName ? 'Edit shop' : 'Enter password'}</div>
           <div className={styles.caption}>New shop will be added to your account</div>
           {changeName && <InputField value={shopName} setValue={setShopName} style={{ marginBottom: 7 }} placeholder="Your shop name" />}
           <InputField value={shopPassword} setValue={setShopPassword} placeholder="Your current password" isPassword />
-          <Button fill title={defaultShop ? "Submit" : "Create shop"} style={{ marginTop: 20 }} onClick={onStatusChange} />
+          <Button fill title={defaultShop ? 'Submit' : 'Create shop'} style={{ marginTop: 20 }} onClick={onStatusChange} />
         </div>
       </Modal>
-      <ToastContainer hideProgressBar={true} closeButton={false} />
+      <ToastContainer hideProgressBar closeButton={false} />
     </div>
   );
 }

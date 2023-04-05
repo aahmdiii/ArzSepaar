@@ -1,6 +1,6 @@
-import React from "react";
+import React from 'react';
 
-const MenuClose = ({ className }) => {
+function MenuClose({ className }) {
   return (
     <svg viewBox="0 0 500 300" className={className}>
       <path
@@ -10,6 +10,6 @@ const MenuClose = ({ className }) => {
       />
     </svg>
   );
-};
+}
 
 export default MenuClose;

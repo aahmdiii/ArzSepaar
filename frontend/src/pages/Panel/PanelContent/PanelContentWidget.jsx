@@ -1,11 +1,13 @@
-import CurrencyFormatter from "../../../helpers/currency-formatter";
-import ArrowRight from "../../../media/svg/arrow-right.svg";
-import GearSVG from "../../../media/svg/gear.svg";
-import styles from "./PanelContentWidget.module.scss";
+import CurrencyFormatter from '../../../helpers/currency-formatter';
+import ArrowRight from '../../../media/svg/arrow-right.svg';
+import GearSVG from '../../../media/svg/gear.svg';
+import styles from './PanelContentWidget.module.scss';
 
-export default function PanelContentWidget({title, value, secValue, currencyLocale, actionURL, actionText, setWithdrawTab}) {
+export default function PanelContentWidget({
+  title, value, secValue, currencyLocale, actionURL, actionText, setWithdrawTab,
+}) {
   value = CurrencyFormatter(value, currencyLocale);
-  actionURL = "#";
+  actionURL = '#';
 
   return (
     <div className={styles.container}>
@@ -29,10 +31,10 @@ export default function PanelContentWidget({title, value, secValue, currencyLoca
             onClick={() => setWithdrawTab((old) => !old)}
           >
             {actionText}
-            {actionText === "Hedge fund settings" ? (
-              <GearSVG className={styles.svg}/>
+            {actionText === 'Hedge fund settings' ? (
+              <GearSVG className={styles.svg} />
             ) : (
-              <ArrowRight className={styles.svg}/>
+              <ArrowRight className={styles.svg} />
             )}
           </div>
         )}

@@ -1,12 +1,12 @@
 /* eslint-disable no-param-reassign */
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice } from '@reduxjs/toolkit';
 
 // ------------------------------------
 // Constants
 // ------------------------------------
 
 const initialState = {
-  defaultShop: "",
+  defaultShop: '',
   allShops: [],
 };
 
@@ -15,7 +15,7 @@ const initialState = {
 // ------------------------------------
 
 const appSlice = createSlice({
-  name: "app",
+  name: 'app',
   initialState,
   reducers: {
     setDefault: (state, { payload }) => {

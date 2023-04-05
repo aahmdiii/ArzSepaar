@@ -1,6 +1,6 @@
-import React from "react";
+import React from 'react';
 
-const Youtube = ({ className }) => {
+function Youtube({ className }) {
   return (
     <svg className={className} width="14.767" height="10.32" viewBox="0 0 14.767 10.32">
       <path
@@ -12,6 +12,6 @@ const Youtube = ({ className }) => {
       />
     </svg>
   );
-};
+}
 
 export default Youtube;

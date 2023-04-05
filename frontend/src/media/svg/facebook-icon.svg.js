@@ -1,6 +1,6 @@
-import React from "react";
+import React from 'react';
 
-const Facebook = ({ className }) => {
+function Facebook({ className }) {
   return (
     <svg className={className} width="7.833" height="14.625" viewBox="0 0 7.833 14.625">
       <path
@@ -12,6 +12,6 @@ const Facebook = ({ className }) => {
       />
     </svg>
   );
-};
+}
 
 export default Facebook;

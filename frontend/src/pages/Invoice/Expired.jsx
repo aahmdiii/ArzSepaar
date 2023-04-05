@@ -1,5 +1,5 @@
-import React from "react";
-import styles from "./Expired.module.scss";
+import React from 'react';
+import styles from './Expired.module.scss';
 
 export default function Expired() {
   return (
@@ -10,12 +10,12 @@ export default function Expired() {
       <span className={styles.shopsContact}>
         If you already sent the money please contact the shop
       </span>
-      <div className={styles.separator}/>
+      <div className={styles.separator} />
       <div className={styles.nextPayment}>
         <div>
           <span className={styles.walletAddress}>
-          This wallet address is for
-        </span>
+            This wallet address is for
+          </span>
           <span className={styles.transaction}> one transaction only.</span>
         </div>
         <span className={styles.walletAddress}>

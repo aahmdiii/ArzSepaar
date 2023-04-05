@@ -1,13 +1,13 @@
-import React, {useEffect, useState} from "react";
-import {useNavigate} from "react-router-dom";
-import {ToastContainer, toast} from "react-toastify";
-import "react-toastify/dist/ReactToastify.min.css";
-import InCompletedImg from "../../media/png/uncheck-mark.png";
-import {getShops, generateInvoice, getCurrencies} from "../../apis";
-import Button from "../../components/elements/Button";
-import DropDownList from "../../components/elements/DropDownList";
-import InputField from "../../components/elements/InputField";
-import styles from "./index.module.scss";
+import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.min.css';
+import InCompletedImg from '../../media/png/uncheck-mark.png';
+import { getShops, generateInvoice, getCurrencies } from '../../apis';
+import Button from '../../components/elements/Button';
+import DropDownList from '../../components/elements/DropDownList';
+import InputField from '../../components/elements/InputField';
+import styles from './index.module.scss';
 
 export default function SelectShop() {
   const history = useNavigate();
@@ -17,17 +17,16 @@ export default function SelectShop() {
   const [shop, setShop] = useState({});
   const [value, setValue] = useState();
 
-  const notify = (title = "", status = true) =>
-    toast(title, {
-      icon: <img src={InCompletedImg} alt="checkMark"/>,
-    });
+  const notify = (title = '', status = true) => toast(title, {
+    icon: <img src={InCompletedImg} alt="checkMark" />,
+  });
 
   const ConfirmHandler = () => {
     if (!shop.id || !Number(value)) {
-      notify("Invalid input");
+      notify('Invalid input');
       return;
     }
-    const d = {amount: value, price_currency: currency.id};
+    const d = { amount: value, price_currency: currency.id };
     generateInvoice(shop.id, d).then((res) => history(`/payment/?id=${res.id}`));
   };
 
@@ -42,15 +41,15 @@ export default function SelectShop() {
 
   return (
     <div>
-      <DropDownList title={"Select shop"} list={data} setTitle={setShop}/>
-      <DropDownList title={"Select currency"} list={currencies} setTitle={setCurrency}/>
+      <DropDownList title="Select shop" list={data} setTitle={setShop} />
+      <DropDownList title="Select currency" list={currencies} setTitle={setCurrency} />
       <div className={styles.amount}>
-        <InputField isNumber title="" placeholder="amount" setValue={setValue}/>
+        <InputField isNumber title="" placeholder="amount" setValue={setValue} />
       </div>
       <div className={styles.Confirm}>
-        <Button title="Confirm" fill onClick={ConfirmHandler}/>
+        <Button title="Confirm" fill onClick={ConfirmHandler} />
       </div>
-      <ToastContainer hideProgressBar={true} closeButton={false}/>
+      <ToastContainer hideProgressBar closeButton={false} />
     </div>
   );
 }

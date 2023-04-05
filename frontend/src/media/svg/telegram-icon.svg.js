@@ -1,6 +1,6 @@
-import React from "react";
+import React from 'react';
 
-const Telegram = ({ className }) => {
+function Telegram({ className }) {
   return (
     <svg className={className} width="12.562" height="10.535" viewBox="0 0 12.562 10.535">
       <path
@@ -12,6 +12,6 @@ const Telegram = ({ className }) => {
       />
     </svg>
   );
-};
+}
 
 export default Telegram;

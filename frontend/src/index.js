@@ -1,15 +1,15 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
-import "./index.css";
-import Panel from "./pages/Panel";
-import reportWebVitals from "./reportWebVitals";
-import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
-import PaymentDetails from "./pages/PaymentDetails";
-import Invoice from "./pages/Invoice";
-import SelectShop from "./pages/SelectShop";
-import NotFound from "./pages/NotFound";
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import './index.css';
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import Panel from './pages/Panel';
+import reportWebVitals from './reportWebVitals';
+import PaymentDetails from './pages/PaymentDetails';
+import Invoice from './pages/Invoice';
+import SelectShop from './pages/SelectShop';
+import NotFound from './pages/NotFound';
 
-const root = ReactDOM.createRoot(document.getElementById("root"));
+const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
     <Router>
@@ -21,6 +21,6 @@ root.render(
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Router>
-  </React.StrictMode>
+  </React.StrictMode>,
 );
 reportWebVitals(console.log);

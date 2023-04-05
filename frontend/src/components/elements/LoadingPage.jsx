@@ -1,5 +1,6 @@
-import {ThreeDots} from "react-loader-spinner";
-import styles from "./LoadingPage.module.scss";
+import React from 'react';
+import { ThreeDots } from 'react-loader-spinner';
+import styles from './LoadingPage.module.scss';
 
 export default function ActivityIndicator() {
   return (
@@ -12,8 +13,8 @@ export default function ActivityIndicator() {
         ariaLabel="three-dots-loading"
         wrapperStyle={{}}
         wrapperClassName=""
-        visible={true}
+        visible
       />
     </div>
-  )
+  );
 }

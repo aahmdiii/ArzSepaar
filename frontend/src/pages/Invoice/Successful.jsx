@@ -1,5 +1,5 @@
-import React from "react";
-import styles from "./Successful.module.scss";
+import React from 'react';
+import styles from './Successful.module.scss';
 
 export default function Successful() {
   return (
@@ -10,12 +10,12 @@ export default function Successful() {
       <span className={styles.description}>
         You can close this window
       </span>
-      <div className={styles.separator}/>
+      <div className={styles.separator} />
       <div className={styles.altMessageWrapper}>
         <div>
           <span className={styles.defaultText}>
-          This wallet address is for
-        </span>
+            This wallet address is for
+          </span>
           <span className={styles.boldText}> one transaction only.</span>
         </div>
         <span className={styles.defaultText}>

@@ -1,8 +1,8 @@
-import React from "react";
+import React from 'react';
 
-const ArrowDown = ({ className }) => {
+function ArrowDown({ className }) {
   return (
-    <svg viewBox="0 0 960 560" enable-background="new 0 0 960 560" className={className}>
+    <svg viewBox="0 0 960 560" enableBackground="new 0 0 960 560" className={className}>
       <g>
         <path
           d="M480,344.181L268.869,131.889c-15.756-15.859-41.3-15.859-57.054,0c-15.754,15.857-15.754,41.57,0,57.431l237.632,238.937
@@ -12,6 +12,6 @@ const ArrowDown = ({ className }) => {
       </g>
     </svg>
   );
-};
+}
 
 export default ArrowDown;

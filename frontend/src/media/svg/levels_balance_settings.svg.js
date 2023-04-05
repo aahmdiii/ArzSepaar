@@ -1,6 +1,6 @@
-import React from "react";
+import React from 'react';
 
-const SettingsSvg = ({ className }) => {
+function SettingsSvg({ className }) {
   return (
     <svg viewBox="0 0 268.476 268.476" className={className}>
       <g id="EQ__x2F__Equalizer__x2F__Mixer">
@@ -20,6 +20,6 @@ const SettingsSvg = ({ className }) => {
       </g>
     </svg>
   );
-};
+}
 
 export default SettingsSvg;

@@ -1,5 +1,5 @@
 /* eslint-disable no-param-reassign */
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice } from '@reduxjs/toolkit';
 
 // ------------------------------------
 // Constants
@@ -14,7 +14,7 @@ const initialState = {
 // ------------------------------------
 
 const tempSlice = createSlice({
-  name: "temp",
+  name: 'temp',
   initialState,
   reducers: {
     setError: (state, { payload }) => {

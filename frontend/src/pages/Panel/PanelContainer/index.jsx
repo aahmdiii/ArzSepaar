@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react";
-import { useSelector, useDispatch } from "react-redux";
-import { getShops } from "../../../apis";
-import { setDefault, setShops } from "../../../redux/app.slice";
-import ErrorScreen from "../../../components/elements/ErrorScreen";
-import ActivityIndicator from "../../../components/elements/LoadingPage";
+import { useEffect, useState } from 'react';
+import { useSelector, useDispatch } from 'react-redux';
+import { getShops } from '../../../apis';
+import { setDefault, setShops } from '../../../redux/app.slice';
+import ErrorScreen from '../../../components/elements/ErrorScreen';
+import ActivityIndicator from '../../../components/elements/LoadingPage';
 
 export default function PanelContainer({ children, loadShop, className }) {
   const dispatch = useDispatch();
