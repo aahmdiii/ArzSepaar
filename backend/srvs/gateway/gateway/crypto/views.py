@@ -263,7 +263,7 @@ class CurrencyViewSet(ModelViewSet):
         )
         for currency in currencies:
             blockchain = currency.blockchain_adapter
-            fee_amount = blockchain.get_fee(currency.coin.code.upper())
+            fee_amount = blockchain.get_fee(currency.name.upper())
             currency.fee = fee_amount
             currency.save()
 
