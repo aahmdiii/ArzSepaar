@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import BellSolidSvg from '../../media/svg/bell-solid-svg';
 import MenuBtn from '../../media/svg/menu-button-black.svg';
 import MenuClose from '../../media/svg/close-menu.svg';
@@ -21,8 +20,3 @@ export default function PanelTopMenu({ menuStatus, openMenu }) {
     </div>
   );
 }
-
-PanelTopMenu.propTypes = {
-  selectedItem: PropTypes.string,
-  setSelectedItem: PropTypes.func.isRequired,
-};

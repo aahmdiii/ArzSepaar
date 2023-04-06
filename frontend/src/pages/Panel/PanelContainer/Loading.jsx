@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import styles from './Loading.module.scss';
 
 export default function Loading({ className, width }) {
@@ -9,7 +8,3 @@ export default function Loading({ className, width }) {
     </svg>
   );
 }
-Loading.propTypes = {
-  className: PropTypes.string,
-  width: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-};

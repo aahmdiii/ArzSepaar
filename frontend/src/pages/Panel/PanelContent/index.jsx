@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import PropTypes from 'prop-types';
 import { useSelector } from 'react-redux';
 import PanelContentWidget from './PanelContentWidget';
 import PanelContentTable from './PanelContentTable';
@@ -104,8 +103,3 @@ export default function PanelContent({ selectedItem }) {
     </div>
   );
 }
-
-PanelContent.propTypes = {
-  selectedItem: PropTypes.string,
-  setSelectedItem: PropTypes.func.isRequired,
-};
