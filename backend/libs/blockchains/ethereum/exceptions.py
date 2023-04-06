@@ -16,3 +16,7 @@ class BlockChainError(Exception):
 
 class NetworkError(Exception):
     pass
+
+
+class Web3Error(Exception):
+    pass

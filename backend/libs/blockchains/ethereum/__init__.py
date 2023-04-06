@@ -1,21 +1,25 @@
 import json
+from urllib.parse import urljoin
 
 from eth_abi.abi import decode
 from eth_account.datastructures import SignedTransaction
 from eth_account.signers.local import LocalAccount
 from eth_typing import ChecksumAddress, HexStr
 from hexbytes import HexBytes
+from requests import HTTPError as RequestsHttpError
 from web3 import Web3
 from web3.contract import Contract
 from web3.contract.contract import ContractFunction
 from web3.middleware import geth_poa_middleware
 from web3.types import Wei, TxData
-from urllib.parse import urljoin
 
-from backend.libs.blockchains.ethereum.exceptions import NetworkError, NowNodesError
+from backend.libs.blockchains.ethereum.exceptions import (
+    NetworkError,
+    NowNodesError,
+    Web3Error,
+)
 from backend.libs.networks.http import HTTPError
 from backend.libs.networks.rest import Rest
-
 from backend.types import (
     BlockchainAdapterInterface,
     Wallet,
@@ -214,14 +218,22 @@ class EthereumAdapter(BlockchainAdapterInterface):
             value,
         )
 
-        return transfer_func.build_transaction(
-            {
-                "nonce": self.w3.eth.get_transaction_count(account.address),
-                "gasPrice": self.w3.eth.gas_price,
-                "from": account.address,
-                "chainId": self.chain_id,
-            }
-        )
+        nonce = self.w3.eth.get_transaction_count(account.address)
+
+        try:
+            result = transfer_func.build_transaction(
+                {
+                    "nonce": nonce,
+                    "gasPrice": self.w3.eth.gas_price,
+                    "from": account.address,
+                    "chainId": self.chain_id,
+                }
+            )
+
+        except RequestsHttpError as e:
+            raise Web3Error(e.response.text) from e
+
+        return result
 
     def get_fee(self, token: str = None) -> int:
         gas_price = self.w3.eth.gas_price
