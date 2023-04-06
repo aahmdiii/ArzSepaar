@@ -1,3 +1,4 @@
+import React from 'react';
 import { CoinColors } from '../../../../../configs/consts';
 import { IMG } from '../../../../../helpers/images';
 import useWindowDimensions from '../../../../../helpers/windowDimensions';
@@ -19,7 +20,10 @@ export default function PanelContentTableStatisticsDetails({ data }) {
         {tableHead.map((item) => (
           <div
             className={styles.tableHead}
-            style={{ flex: item.flex, textAlign: item.title === 'Sum' ? 'end' : item.title === 'Percent' ? 'center' : 'start' }}
+            style={{
+              flex: item.flex,
+              textAlign: item.title === 'Sum' ? 'end' : item.title === 'Percent' ? 'center' : 'start',
+            }}
             key={item.title}
           >
             {item.title}

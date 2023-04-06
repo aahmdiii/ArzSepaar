@@ -7,8 +7,16 @@ import styles from './PanelSidebar.module.scss';
 
 export default function PanelSidebar({ selectedItem, setSelectedItem }) {
   const [type] = useState('Provider'); // devMode
-  const [items] = useState(PROVIDER_PANEL_OPTIONS.filter((option) => option.type === type).map((option) => option.value));
-  const [subItems] = useState(PROVIDER_PANEL_SUB_OPTIONS.filter((option) => option.type === type).map((option) => option.value));
+  const [items] = useState(PROVIDER_PANEL_OPTIONS.filter(
+    (option) => option.type === type,
+  ).map(
+    (option) => option.value,
+  ));
+  const [subItems] = useState(PROVIDER_PANEL_SUB_OPTIONS.filter(
+    (option) => option.type === type,
+  ).map(
+    (option) => option.value,
+  ));
   const selectHandler = (itemText) => {
     if (itemText !== 'Dashboard') setSelectedItem(itemText);
   };

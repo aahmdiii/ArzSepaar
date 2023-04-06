@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { PROVIDER_TRANSACTION_OPTIONS } from '../../../../configs/consts';
 import PanelContentTableTab from '../../../../components/elements/PanelContentTableTab';
@@ -13,7 +13,11 @@ export default function PanelContentTable({
   selectedTab, setSelectedTab, stateType, title,
 }) {
   const [type] = useState('Provider'); // devMode
-  const [items] = useState(PROVIDER_TRANSACTION_OPTIONS.filter((option) => option.type === type).map((option) => option.value));
+  const [items] = useState(PROVIDER_TRANSACTION_OPTIONS.filter(
+    (option) => option.type === type,
+  ).map(
+    (option) => option.value,
+  ));
   const [page, setPage] = useState(1);
   const [pages, setPages] = useState(0);
   const [data, setData] = useState([]);
@@ -32,11 +36,24 @@ export default function PanelContentTable({
       <div className={styles.wrapper}>
         <h1 className={styles.header}>{title}</h1>
         <div className={styles.tabWrapper}>
-          {stateType === 'Wallet' && <PanelContentTableTab items={items} selectedTab={selectedTab} setSelectedTab={setSelectedTab} />}
+          {stateType === 'Wallet' && (
+          <PanelContentTableTab
+            items={items}
+            selectedTab={selectedTab}
+            setSelectedTab={setSelectedTab}
+          />
+          )}
         </div>
         <div className={styles.contentWrapper} style={{ minHeight: 400 }}>
           {stateType === 'Statistics' && <PanelContentTableStatisticsSection data={data} />}
-          {stateType === 'Wallet' && <PanelContentTablePaymentsTab tabs={selectedTab} setPages={setPages} setPage={setPage} page={page} />}
+          {stateType === 'Wallet' && (
+          <PanelContentTablePaymentsTab
+            tabs={selectedTab}
+            setPages={setPages}
+            setPage={setPage}
+            page={page}
+          />
+          )}
 
           {stateType === 'Statistics' && <PanelContentTableStatisticsDetails data={data} />}
         </div>

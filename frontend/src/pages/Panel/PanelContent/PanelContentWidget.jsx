@@ -1,3 +1,4 @@
+import React from 'react';
 import CurrencyFormatter from '../../../helpers/currency-formatter';
 import ArrowRight from '../../../media/svg/arrow-right.svg';
 import GearSVG from '../../../media/svg/gear.svg';

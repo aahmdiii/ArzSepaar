@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { PROVIDER_ACCOUNTS_OPTIONS } from '../../../../configs/consts';
 import AccountSettings from './AccountSettings';
 import AccountShop from './AccountShop';

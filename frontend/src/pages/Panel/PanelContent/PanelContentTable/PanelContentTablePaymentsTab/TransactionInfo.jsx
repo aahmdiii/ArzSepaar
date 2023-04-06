@@ -1,3 +1,4 @@
+import React from 'react';
 import { Capitalize } from '../../../../../helpers/funcs';
 import styles from './TransactionInfo.module.scss';
 

@@ -5,7 +5,9 @@ import styles from './SelectField.module.scss';
 
 export default function SelectField(props) {
   return (
-    <div style={props.style}>
+    <div
+      style={props.style}
+    >
       {props.list.map((i) => (
         <div
           key={i.id}

@@ -1,3 +1,4 @@
+import React from 'react';
 import SearchBox from './SearchBox';
 import styles from './PanelContentTableWithdrawalsTab.module.scss';
 
@@ -476,7 +477,9 @@ function PanelContentTableWithdrawalsDetail() {
         {tableHead.map((item) => (
           <div
             className={`${styles.panelContentTablePaymentsTabTableHead}${
-              item.item === 'Cryptocurrency Amount' || item.item === 'Wallet address' ? styles.wl : styles.ws
+              item.item === 'Cryptocurrency Amount'
+              || item.item === 'Wallet address'
+                ? styles.wl : styles.ws
             }`}
             key={item.item}
           >
@@ -488,13 +491,49 @@ function PanelContentTableWithdrawalsDetail() {
         {mockTableData.map((item, index) => {
           Counter.item++;
           return (
-            <div className={`${styles.panelContentTablePaymentsContentRow} ${Counter.item % 2 === 0 ? styles.darkBg : ''}`} key={index}>
-              <div className={`${styles.panelContentTablePaymentsContent} ${styles.ws}`}>{item.id}</div>
-              <div className={`${styles.panelContentTablePaymentsContent} ${styles.ws}`}>{item.amount}</div>
-              <div className={`${styles.panelContentTablePaymentsContent} ${styles.wl}`}>{item.cryptocurrency_amount}</div>
-              <div className={`${styles.panelContentTablePaymentsContent} ${styles.ws} ${item.status === 'Completed' ? styles.completed : styles.canceled}`}>{item.status}</div>
-              <div className={`${styles.panelContentTablePaymentsContent} ${styles.wl}`}>{item.wallet_address}</div>
-              <div className={`${styles.panelContentTablePaymentsContent} ${styles.ws}`}>{item.date}</div>
+            <div
+              className={`
+              ${styles.panelContentTablePaymentsContentRow}
+              ${Counter.item % 2 === 0 ? styles.darkBg : ''}`}
+              key={index}
+            >
+              <div className={`
+                ${styles.panelContentTablePaymentsContent}
+                ${styles.ws}`}
+              >
+                {item.id}
+              </div>
+              <div className={`
+                ${styles.panelContentTablePaymentsContent}
+                ${styles.ws}`}
+              >
+                {item.amount}
+              </div>
+              <div className={`
+                ${styles.panelContentTablePaymentsContent}
+                ${styles.wl}`}
+              >
+                {item.cryptocurrency_amount}
+              </div>
+              <div className={`
+                ${styles.panelContentTablePaymentsContent}
+                ${styles.ws}
+                ${item.status === 'Completed' ? styles.completed : styles.canceled}`}
+              >
+                {item.status}
+              </div>
+              <div className={`
+                ${styles.panelContentTablePaymentsContent}
+                ${styles.wl}`}
+              >
+                {item.wallet_address}
+              </div>
+              <div className={`
+                ${styles.panelContentTablePaymentsContent}
+                ${styles.ws}`}
+              >
+                {item.date}
+              </div>
             </div>
           );
         })}

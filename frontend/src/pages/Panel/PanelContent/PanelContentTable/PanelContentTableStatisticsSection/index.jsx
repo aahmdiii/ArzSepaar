@@ -1,3 +1,4 @@
+import React from 'react';
 import BoxMultiPercentage from './BoxMultiPercentage';
 import CurrencyFormatter from '../../../../../helpers/currency-formatter';
 import styles from './index.module.scss';

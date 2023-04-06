@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import '../../styles/app.scss';
 import { Provider as StoreProvider } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
@@ -21,12 +21,22 @@ export default function Panel() {
       <PersistGate loading={null} persistor={persistor}>
         <PanelContainer className={styles.panelContainer}>
           <div className={styles.panelWrapper}>
-            <PanelTopMenu selectedItem={selectedItem} setSelectedItem={setSelectedItem} menuStatus={menuIsOpen} openMenu={openMenu} />
+            <PanelTopMenu
+              selectedItem={selectedItem}
+              setSelectedItem={setSelectedItem}
+              menuStatus={menuIsOpen}
+              openMenu={openMenu}
+            />
             <div className={styles.customDiv}>
               <PanelSidebar selectedItem={selectedItem} setSelectedItem={setSelectedItem} />
               <PanelContent selectedItem={selectedItem} setSelectedItem={setSelectedItem} />
             </div>
-            <MenuMobile selectedItem={selectedItem} setSelectedItem={setSelectedItem} menuStatus={menuIsOpen} openMenu={openMenu} />
+            <MenuMobile
+              selectedItem={selectedItem}
+              setSelectedItem={setSelectedItem}
+              menuStatus={menuIsOpen}
+              openMenu={openMenu}
+            />
           </div>
         </PanelContainer>
       </PersistGate>

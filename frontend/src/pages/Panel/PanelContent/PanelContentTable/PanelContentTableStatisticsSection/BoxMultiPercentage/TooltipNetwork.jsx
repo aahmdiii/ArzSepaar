@@ -1,3 +1,4 @@
+import React from 'react';
 import { IMG } from '../../../../../../helpers/images';
 import { CoinColors } from '../../../../../../configs/consts';
 import styles from './TooltipNetwork.module.scss';

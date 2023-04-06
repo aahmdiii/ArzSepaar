@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { ToastContainer, toast } from 'react-toastify';
 import { getCurrencies, withdrawals } from '../../../apis';
@@ -51,12 +51,20 @@ export default function PanelContentWithdraw({ value, title }) {
       <div className={styles.wrapper}>
         <div className={styles.paddingWrapper}>
           <div className={styles.title}>{title}</div>
-          <div className={styles.caption}>Here you can withdraw your money. Please fill in all the field below and press Withdraw button</div>
+          <div className={styles.caption}>
+            Here you can withdraw your money.
+            Please fill in all the field below and press Withdraw button
+          </div>
           <div className={styles.titleCase}>
             Choose cryptocurrency
           </div>
           <div className={styles.elementsWrapper}>
-            <DropDownMenu itemsList={[{ id: 0, value: 'USDT (Tron)' }]} selectedItem={status} setSelectedItem={setStatus} withoutMargin />
+            <DropDownMenu
+              itemsList={[{ id: 0, value: 'USDT (Tron)' }]}
+              selectedItem={status}
+              setSelectedItem={setStatus}
+              withoutMargin
+            />
             <div className={styles.hint}>
               Available:
               {' '}

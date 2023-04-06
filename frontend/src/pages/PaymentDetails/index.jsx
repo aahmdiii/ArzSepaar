@@ -18,7 +18,13 @@ export default function PaymentDetails() {
   const [searchParams] = useSearchParams();
   const id = searchParams.get('id');
   const [type] = useState('Provider');
-  const [items] = useState(PROVIDER_PAYMENT_METHODS?.filter((option) => option.type === type).map((option) => option.value));
+  const [items] = useState(
+    PROVIDER_PAYMENT_METHODS?.filter(
+      (option) => option.type === type,
+    ).map(
+      (option) => option.value,
+    ),
+  );
   const [selectedTab, setSelectedTab] = useState(PROVIDER_PAYMENT_METHODS[0].value);
   const [searchValue] = useState();
   const [data, setData] = useState([]);
@@ -35,7 +41,9 @@ export default function PaymentDetails() {
   const filterBySearch = (event) => {
     const query = event.target.value;
     let updatedList = [...dataOrigin];
-    updatedList = updatedList?.filter((item) => item.name.toLowerCase().indexOf(query.toLowerCase()) !== -1);
+    updatedList = updatedList?.filter(
+      (item) => item.name.toLowerCase().indexOf(query.toLowerCase()) !== -1,
+    );
     setData(updatedList);
   };
 
@@ -64,7 +72,9 @@ export default function PaymentDetails() {
 
   useEffect(() => {
     if (selectedTab === 'Stable coins') {
-      const updatedList = dataOrigin?.filter((i) => i.coin_name === 'Tether' || i.coin_name === 'USD Coin' || i.coin_name === 'Binance USD');
+      const updatedList = dataOrigin?.filter(
+        (i) => i.coin_name === 'Tether' || i.coin_name === 'USD Coin' || i.coin_name === 'Binance USD',
+      );
       setData(updatedList);
     }
     if (selectedTab === 'Popular') {
@@ -120,18 +130,31 @@ export default function PaymentDetails() {
           <div className={styles.orderAmount}>
             <p>Order amount</p>
             <div className={styles.paymentAmountPrice}>
-              {Number(orderInfo?.amount).toLocaleString('US-en', { maximumFractionDigits: 7, minimumFractionDigits: 2 })}
+              {Number(orderInfo?.amount).toLocaleString(
+                'US-en',
+                { maximumFractionDigits: 7, minimumFractionDigits: 2 },
+              )}
               <span className={styles.paymentAmountSymbol}>$</span>
             </div>
           </div>
           <div className={styles.divider} />
           <div className={styles.select}>Please select one of these payment methods</div>
           <div className={styles.tableContainer}>
-            <PanelContentTableTab items={items || []} selectedTab={selectedTab} setSelectedTab={setSelectedTab} />
+            <PanelContentTableTab
+              items={items || []}
+              selectedTab={selectedTab}
+              setSelectedTab={setSelectedTab}
+            />
           </div>
           <div className={styles.inputFieldWrapper}>
             <IoMdSearch className={styles.iconSearch} />
-            <input className={`${styles.search} ${styles.input}`} value={searchValue} onChange={filterBySearch} placeholder="BTC, ETC. USDT..." type="text" />
+            <input
+              className={`${styles.search} ${styles.input}`}
+              value={searchValue}
+              onChange={filterBySearch}
+              placeholder="BTC, ETC. USDT..."
+              type="text"
+            />
           </div>
           <div className={styles.coins}>
             {data.map((i) => (

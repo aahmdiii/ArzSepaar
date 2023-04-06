@@ -1,3 +1,4 @@
+import React from 'react';
 import { get } from 'lodash';
 import ToggleSwitch from '../ToggleSwitch';
 import styles from './Table.module.scss';

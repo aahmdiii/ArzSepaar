@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { PROVIDER_SETTINGS_OPTIONS } from '../../../../configs/consts';
 import SettingsNotifications from './SettingsNotifications';
 import SettingsSecurity from './SettingsSecurity';
