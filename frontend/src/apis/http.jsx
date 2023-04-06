@@ -11,7 +11,7 @@ const APIKit = axios.create({
 APIKit.interceptors.request.use(
   (config) => {
     if (DEBUG === true) {
-      config.headers.Authorization = 'Basic bWF4QHppb24uYWU6bWF4';
+      config.headers.Authorization = process.env.REACT_APP_AUTH_KEY;
     }
     const cookieValue = document.cookie
       .split('; ')
