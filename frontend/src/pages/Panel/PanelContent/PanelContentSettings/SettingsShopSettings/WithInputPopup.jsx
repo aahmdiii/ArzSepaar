@@ -56,7 +56,12 @@ export default function WithInputPopup({
         <div>
           <div className={styles.title}>{title}</div>
           <div className={styles.description}>{description}</div>
-          <InputField value={webhook} setValue={setWebhook} style={{ marginBottom: 7 }} placeholder={placeholder} />
+          <InputField
+            value={webhook}
+            setValue={setWebhook}
+            style={{ marginBottom: 7 }}
+            placeholder={placeholder}
+          />
           <InputField value={shopPassword} setValue={setShopPassword} placeholder="Your current password" isPassword />
           <Button fill title="Submit" style={{ marginTop: 20 }} onClick={onStatusChange} />
         </div>

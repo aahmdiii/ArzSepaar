@@ -5,7 +5,7 @@ import { setDefault, setShops } from '../../../redux/app.slice';
 import ErrorScreen from '../../../components/elements/ErrorScreen';
 import ActivityIndicator from '../../../components/elements/LoadingPage';
 
-export default function PanelContainer({ children, loadShop, className }) {
+export default function PanelContainer({ children, className }) {
   const dispatch = useDispatch();
   const { errorScreen } = useSelector((state) => state.temp);
   const [loading, setLoading] = useState(true);
@@ -24,7 +24,10 @@ export default function PanelContainer({ children, loadShop, className }) {
 
   return (
     <div className={`${className && className}`}>
-      {loading ? <ActivityIndicator /> : errorScreen ? <ErrorScreen status={errorScreen} /> : children}
+      {
+        loading ? <ActivityIndicator />
+          : errorScreen ? <ErrorScreen status={errorScreen} /> : children
+      }
     </div>
   );
 }

@@ -12,7 +12,8 @@ export const SHOPS = () => `${BASE_URL()}/shops/`;
 export const TRANSACTIONS = (address) => `${BASE_URL()}/deposits/?payment=${address}`;
 export const PROFILE = () => `${BASE_URL()}/profile/`;
 export const NETWORK_PERCENTAGE = (gt, lt) => `${BASE_URL()}/shops/${getShopId()}/network-percentage/?ordering=-created_at__gt=${gt}`;
-// `${BASE_URL()}/orders/network-percentage/?shop=${getShopId()}&created_at__gt=${gt}&created_at__lt=${lt}`;
+// `${BASE_URL()}/orders/network-percentage/?shop=${getShopId()}
+// &created_at__gt=${gt}&created_at__lt=${lt}`;
 export const ORDERS = (endpoint) => `${BASE_URL()}/shops/${getShopId()}/${endpoint}/`;
 export const INVOICES_PER_PAGE = (shop, perPage, page, status, currency, reference, startDateString, endDateString) => `${BASE_URL()}/invoices/?shop=${shop}&ordering=-created_at&limit=${perPage}&offset=${
   (page - 1) * perPage

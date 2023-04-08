@@ -28,7 +28,7 @@ const list = [
   },
 ];
 export default function SettingsNotifications() {
-  const onChange = (i) => {
+  const onChange = () => {
   };
   return (
     <div>

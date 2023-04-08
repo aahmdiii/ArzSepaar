@@ -18,7 +18,14 @@ export default function Footer() {
             <div className={styles.footersWords}>Help</div>
           </div>
           <div className={styles.iconSocialWrapper}>
-            {SOCIAL_ICONS.map((i) => <FooterSocialWrapper key={i.component} component={i.component} />)}
+            {
+              SOCIAL_ICONS.map((i) => (
+                <FooterSocialWrapper
+                  key={i.component}
+                  component={i.component}
+                />
+              ))
+            }
           </div>
         </div>
       </div>
@@ -33,7 +40,14 @@ export default function Footer() {
             <div className={styles.footersWords}>Help</div>
           </div>
           <div className={styles.iconSocialWrapper}>
-            {SOCIAL_ICONS.map((i) => <FooterSocialWrapper key={i.component} component={i.component} />)}
+            {
+              SOCIAL_ICONS.map((i) => (
+                <FooterSocialWrapper
+                  key={i.component}
+                  component={i.component}
+                />
+              ))
+            }
           </div>
           <div className={styles.zion2022}>© DB Zion, 2022</div>
         </div>

@@ -86,14 +86,32 @@ export const getOrder = (id) => axios
     return { status: 0, error: err };
   });
 
-export const getInvoices = (shop, perPage, page, status, currency, reference, startDateString, endDateString) => axios
+export const getInvoices = (
+  shop,
+  perPage,
+  page,
+  status,
+  currency,
+  reference,
+  startDateString,
+  endDateString,
+) => axios
   .get(INVOICES_PER_PAGE(shop, perPage, page, status || '', currency || '', reference || '', startDateString || '', endDateString || ''), {
     withCredentials: true,
   })
   .then((res) => res.data)
   .catch((err) => console.log(err));
 
-export const getWithdrawals = (shop, perPage, page, status, currency, reference, startDateString, endDateString) => axios
+export const getWithdrawals = (
+  shop,
+  perPage,
+  page,
+  status,
+  currency,
+  reference,
+  startDateString,
+  endDateString,
+) => axios
   .get(WITHDRAWALS_PER_PAGE(shop, perPage, page, status || '', currency || '', reference || '', startDateString || '', endDateString || ''), {
     withCredentials: true,
   })

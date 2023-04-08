@@ -40,7 +40,8 @@ export default function AccountShop() {
     <div className={styles.container}>
       <div className={`${styles.cardWrapper} ${styles.columnar}`}>
         <div className={styles.description}>
-          Here you can control your existing shops. Choose the one which gonna be opened by default when you login into your account, make them
+          Here you can control your existing shops. Choose the one which gonna be opened by
+          default when you login into your account, make them
           inactive if you're no more using some of your shops or create new ones.
         </div>
         <Button title="Add new shop" onClick={addNewShop} />
@@ -57,7 +58,13 @@ export default function AccountShop() {
             <div className={styles.option}>
               <div className={styles.itemTitle}>Default</div>
               {i?.id === defaultShop.id && <CheckCircle className={styles.checkCircleIcon} />}
-              {i?.id !== defaultShop.id && <div className={styles.checkCircleEmpty} onClick={() => setDefaultShop(i)} />}
+              {
+                i?.id !== defaultShop.id
+                && <div
+                  className={styles.checkCircleEmpty}
+                  onClnick={() => setDefaultShop(i)}
+                />
+              }
             </div>
             <div className={styles.option}>
               <div className={styles.itemTitle}>Active</div>
@@ -69,7 +76,15 @@ export default function AccountShop() {
 
       <ToastContainer hideProgressBar closeButton={false} />
       {newShopModalIsOpen && <NewShop setIsOpen={setNewShopModalIsOpen} />}
-      {statusModalIsOpen && <ChangePassword setIsOpen={setStatusModalIsOpen} shop={selectedShop} changeName={changeName} defaultShop={defaultShop} />}
+      {statusModalIsOpen
+        && (
+          <ChangePassword
+            setIsOpen={setStatusModalIsOpen}
+            shop={selectedShop}
+            changeName={changeName}
+            defaultShop={defaultShop}
+          />
+        )}
     </div>
   );
 }

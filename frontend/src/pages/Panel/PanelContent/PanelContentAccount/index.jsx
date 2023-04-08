@@ -7,13 +7,20 @@ import styles from './index.module.scss';
 
 export default function PanelContentAccount() {
   const [type] = useState('Provider'); // devMode
-  const [items] = useState(PROVIDER_ACCOUNTS_OPTIONS.filter((option) => option.type === type).map((option) => option.value));
+  const [items] = useState(
+    PROVIDER_ACCOUNTS_OPTIONS.filter((option) => option.type === type)
+      .map((option) => option.value),
+  );
   const [selectedTab, setSelectedTab] = useState(PROVIDER_ACCOUNTS_OPTIONS[0].value);
 
   return (
     <div className={styles.accountSettingsContainer}>
       <div className={styles.tabsWrapper}>
-        <PanelContentTableTab items={items || []} selectedTab={selectedTab} setSelectedTab={setSelectedTab} />
+        <PanelContentTableTab
+          items={items || []}
+          selectedTab={selectedTab}
+          setSelectedTab={setSelectedTab}
+        />
       </div>
       <div className={styles.tabsContentWrapper}>
         {selectedTab === 'Account settings' && <AccountSettings />}

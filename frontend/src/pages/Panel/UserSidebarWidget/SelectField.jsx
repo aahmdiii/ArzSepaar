@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { BsChevronRight } from 'react-icons/bs';
 import { PngImags } from '../../../helpers/images';
 import styles from './SelectField.module.scss';

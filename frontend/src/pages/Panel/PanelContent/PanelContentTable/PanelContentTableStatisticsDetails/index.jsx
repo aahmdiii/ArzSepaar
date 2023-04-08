@@ -36,7 +36,11 @@ export default function PanelContentTableStatisticsDetails({ data }) {
           return (
             <div className={`${styles.tableRow} ${Counter.item % 2 === 0 ? styles.darkBg : ''}`} key={index}>
               <div className={styles.currencyDetailWrapper}>
-                <img src={IMG[item.currency_code]} alt={item.coin_name} className={styles.iconCurrency} />
+                <img
+                  src={IMG[item.currency_code]}
+                  alt={item.coin_name}
+                  className={styles.iconCurrency}
+                />
                 <div className={styles.title6}>{` ${item.currency_code} ${width >= 480 ? `(${item.network_name})` : ''}`}</div>
               </div>
               <div className={`${styles.percentageWrapper} ${styles.title6}`}>

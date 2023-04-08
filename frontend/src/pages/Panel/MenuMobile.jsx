@@ -8,8 +8,15 @@ export default function MenuMobile({
   selectedItem, setSelectedItem, menuStatus, openMenu,
 }) {
   const [type] = useState('Provider'); // devMode
-  const [items] = useState(PROVIDER_PANEL_OPTIONS.filter((option) => option.type === type).map((option) => option.value));
-  const [subItems] = useState(PROVIDER_PANEL_SUB_OPTIONS.filter((option) => option.type === type).map((option) => option.value));
+  const [items] = useState(
+    PROVIDER_PANEL_OPTIONS.filter((option) => option.type === type).map((option) => option.value),
+  );
+  const [subItems] = useState(
+    PROVIDER_PANEL_SUB_OPTIONS.filter(
+      (option) => option.type === type,
+    )
+      .map((option) => option.value),
+  );
 
   const ItemClickHandler = (item) => {
     setSelectedItem(item);

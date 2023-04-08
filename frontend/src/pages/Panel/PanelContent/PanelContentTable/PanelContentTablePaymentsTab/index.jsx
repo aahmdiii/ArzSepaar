@@ -223,10 +223,18 @@ export default function PanelContentTablePaymentsTab({
           <div className={styles.filterSection}>
             <div className={styles.filterWrapper}>
               <div className={styles.statusWrapper}>
-                <DropDownMenu itemsList={PAYMENTS_STATUS_OPTIONS} selectedItem={status} setSelectedItem={setStatus} />
+                <DropDownMenu
+                  itemsList={PAYMENTS_STATUS_OPTIONS}
+                  selectedItem={status}
+                  setSelectedItem={setStatus}
+                />
               </div>
               <div className={styles.currencyTypeWrapper}>
-                <DropDownMenu itemsList={currencies} selectedItem={currency} setSelectedItem={setCurrency} />
+                <DropDownMenu
+                  itemsList={currencies}
+                  selectedItem={currency}
+                  setSelectedItem={setCurrency}
+                />
               </div>
               <div className={styles.datePickerWrapper}>
                 <div>
@@ -253,7 +261,11 @@ export default function PanelContentTablePaymentsTab({
         </div>
       </div>
       <PanelContentTablePaymentsDetail items={items} defaultShop={defaultShop} />
-      <PanelContentTablePaymentsDetailMobile items={items} setItem={setItem} defaultShop={defaultShop} />
+      <PanelContentTablePaymentsDetailMobile
+        items={items}
+        setItem={setItem}
+        defaultShop={defaultShop}
+      />
       {item && <BottomSheetInvoices item={item} setItem={setItem} />}
     </>
   );

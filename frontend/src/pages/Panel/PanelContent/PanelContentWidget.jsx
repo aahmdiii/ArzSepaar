@@ -5,7 +5,7 @@ import GearSVG from '../../../media/svg/gear.svg';
 import styles from './PanelContentWidget.module.scss';
 
 export default function PanelContentWidget({
-  title, value, secValue, currencyLocale, actionURL, actionText, setWithdrawTab,
+  title, value, secValue, currencyLocale, actionURL, actionText,
 }) {
   value = CurrencyFormatter(value, currencyLocale);
   actionURL = '#';

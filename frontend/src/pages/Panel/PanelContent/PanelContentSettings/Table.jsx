@@ -24,7 +24,12 @@ export default function Table({
                   {idx === 0 ? (
                     <div>{item.title}</div>
                   ) : (
-                    <ToggleSwitch id={i.title + item.title} checked={item[i.item]} item={[item.id, i.item]} onClick={onChange} />
+                    <ToggleSwitch
+                      id={i.title + item.title}
+                      checked={item[i.item]}
+                      item={[item.id, i.item]}
+                      onClick={onChange}
+                    />
                   )}
                 </div>
               ))}

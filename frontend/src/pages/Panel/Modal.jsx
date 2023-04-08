@@ -8,8 +8,14 @@ export default function Modal(props) {
     <>
       <div className={styles.backDrop} onClick={() => props.setIsOpen(false)} />
       <div className={styles.wrapper}>
-        <div className={styles.modal} style={{ maxWidth: props.maxWidth || null, minWidth: props.minWidth }}>
-          <FontAwesomeIcon className={styles.closeBtn} icon={faXmark} onClick={() => props.setIsOpen(false)} />
+        <div
+          className={styles.modal}
+          style={{ maxWidth: props.maxWidth || null, minWidth: props.minWidth }}
+        >
+          <FontAwesomeIcon
+            className={styles.closeBtn}
+            icon={faXmark} onClick={() => props.setIsOpen(false)}
+          />
           {props.children}
         </div>
       </div>

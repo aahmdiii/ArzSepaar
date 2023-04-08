@@ -65,12 +65,24 @@ export default function Invoice() {
             to the
             address or scan the QR code.
           </div>
-          <div className={styles.caption}>Check that the wallet address is correct before sending the transaction.</div>
+          <div
+            className={styles.caption}
+          >
+            Check that the wallet address is correct before sending the transaction.
+          </div>
           <div className={styles.divider} style={{ marginTop: 20, marginBottom: 20 }} />
           <div className={styles.caption} style={{ opacity: 1 }}>
             The address is valid for the specified period only
           </div>
-          {timer.fill && <Timer timer={timer} setData={setData} setExp={setExpired} completed_at={data.completed_at} />}
+          {timer.fill
+            && (
+              <Timer
+                timer={timer}
+                setData={setData}
+                setExp={setExpired}
+                completed_at={data.completed_at}
+              />
+            )}
           {statusBox}
         </div>
         <ContainerBox

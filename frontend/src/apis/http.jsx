@@ -32,7 +32,8 @@ APIKit.interceptors.response.use(
     }
     // return Promise.reject([
     //   err.response?.data?.statusCode,
-    //   Array.isArray(err.response?.data?.message) ? err.response?.data?.message[0] : err.response?.data?.message,
+    //   Array.isArray(err.response?.data?.message) ?
+    //   err.response?.data?.message[0] : err.response?.data?.message,
     // ]);
     return Promise.reject(err);
   },
