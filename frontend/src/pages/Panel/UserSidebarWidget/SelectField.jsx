@@ -13,7 +13,7 @@ export default function SelectField(props) {
       style={style}
     >
       {list.map((i) => (
-        <div
+        <button
           key={i.id}
           className={`${defaultShop.id !== i.id ? styles.containerSelected : styles.container}`}
           onClick={() => onSelect(i)}
@@ -28,7 +28,7 @@ export default function SelectField(props) {
             </div>
           </div>
           {defaultShop.id !== i.id && <BsChevronRight size={20} style={{ marginRight: 10, color: '#2563EB' }} />}
-        </div>
+        </button>
       ))}
     </div>
   );

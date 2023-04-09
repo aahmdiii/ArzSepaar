@@ -50,9 +50,9 @@ export default function AccountShop() {
         <div key={i.id} className={`${styles.cardWrapper} ${styles.box}`}>
           <div>
             <div className={`${styles.title}  ${!i.active && styles.disabledTitle}`}>{i.name}</div>
-            <div className={styles.action} onClick={() => changeStatus(i, true)}>
+            <button className={styles.action} onClick={() => changeStatus(i, true)}>
               Edit
-            </div>
+            </button>
           </div>
           <div className={styles.optionsWrapper}>
             <div className={styles.option}>
@@ -61,7 +61,7 @@ export default function AccountShop() {
               {
                 i?.id !== defaultShop.id
                 && (
-                <div
+                <button
                   className={styles.checkCircleEmpty}
                   onClnick={() => setDefaultShop(i)}
                 />
@@ -69,8 +69,8 @@ export default function AccountShop() {
               }
             </div>
             <div className={styles.option}>
-              <div className={styles.itemTitle}>Active</div>
-              <ToggleSwitch id={i.id} item={i} checked={i.active} onClick={() => changeStatus(i)} />
+              <button className={styles.itemTitle}>Active</button>
+              <ToggleSwitch id={i.id} item={i} checked={i.active} onClick={() => changeStatus(i)}/>
             </div>
           </div>
         </div>

@@ -98,37 +98,37 @@ export default function AccountSettings() {
         <div style={{ flexWrap: 'wrap', wordWrap: 'break-word' }}>
           <div className={styles.settingTitle}>{`${profile?.first_name} ${profile?.last_name}`}</div>
         </div>
-        <div
+        <button
           className={styles.settingAction}
           onClick={() => ModalOpenHandler({ name: 'Name', item1: 'first_name', item2: 'last_name' })}
         >
           Edit
-        </div>
+        </button>
       </ContainerBox>
       <ContainerBox title="Email" subTitle="This only visible for you" id="email">
         <div style={{ flexWrap: 'wrap', wordWrap: 'break-word' }}>
           <div className={styles.settingTitle}>{profile?.email}</div>
         </div>
-        <div className={styles.settingAction} onClick={() => ModalOpenHandler({ name: 'Email', item1: 'email', item2: '' })}>
+        <button className={styles.settingAction} onClick={() => ModalOpenHandler({ name: 'Email', item1: 'email', item2: '' })}>
           Edit
-        </div>
+        </button>
       </ContainerBox>
       <ContainerBox title="Phone number" subTitle="This only visible for you" id="phone">
         <div style={{ flexWrap: 'wrap', wordWrap: 'break-word' }}>
           <div className={styles.settingTitle}>{profile?.phone}</div>
         </div>
-        <div className={styles.settingAction} onClick={() => ModalOpenHandler({ name: 'Phone Number', item1: 'phone', item2: '' })}>
+        <button className={styles.settingAction} onClick={() => ModalOpenHandler({ name: 'Phone Number', item1: 'phone', item2: '' })}>
           Edit
-        </div>
+        </button>
       </ContainerBox>
 
       <ContainerBox title="API Key" subTitle="Use this API key to connect your server to our services" id="api">
         <div style={{ wordWrap: 'break-word' }}>
-          <div className={styles.settingTitle} onClick={() => copyToClipboard(profile?.token)}>
+          <button className={styles.settingTitle} onClick={() => copyToClipboard(profile?.token)}>
             {profile?.token}
-          </div>
+          </button>
         </div>
-        <Button title="Recreate" style={{ marginTop: 20 }} onClick={() => showApiKeyPopup(true)} />
+        <Button title="Recreate" style={{ marginTop: 20 }} onClick={() => showApiKeyPopup(true)}/>
       </ContainerBox>
 
       <ContainerBox
@@ -136,7 +136,7 @@ export default function AccountSettings() {
         subTitle="We recommend to change your password at least once in a few months for security reasons"
         id="password"
       >
-        <Button title="Change password" onClick={changePassPage} />
+        <Button title="Change password" onClick={changePassPage}/>
       </ContainerBox>
       {APIKeyPopup && (
         <AlertPopup
@@ -165,7 +165,7 @@ export default function AccountSettings() {
               <InputField value={profile[selected.item2]} setValue={setSecValue} placeholder="Last name" style={{ marginBottom: 10 }} />
             )}
             <InputField value="" setValue={setPassword} placeholder="Your current password" isPassword />
-            <Button fill title="Save" style={{ marginTop: 20 }} onClick={onEditHandler} />
+            <Button fill title="Save" style={{ marginTop: 20 }} onClick={onEditHandler}/>
           </div>
         </Modal>
       )}

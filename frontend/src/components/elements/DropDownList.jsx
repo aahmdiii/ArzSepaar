@@ -26,20 +26,20 @@ export default function DropDownList({ title, list, setTitle }) {
   }, [isOpen]);
 
   return (
-    <div className={styles.wrapper} ref={ddWrapperRef}>
-      <div className={styles.listHead} onClick={() => setIsOpen(!isOpen)}>
+    <button className={styles.wrapper} ref={ddWrapperRef}>
+      <button className={styles.listHead} onClick={() => setIsOpen(!isOpen)}>
         <div>
           <div className={styles.title}>{headerTitle}</div>
         </div>
         <ArrowDown className={styles.arrow} />
-      </div>
+      </button>
       <div className={`${styles.optionsWrapper} ${isOpen ? styles.showDd : ''}`}>
         {list?.map((item) => (
-          <div className={`${styles.option} ${styles.title}`} onClick={() => (item.id === 5 ? null : dropdownOnClickHandler(item))} key={item.id}>
+          <button className={`${styles.option} ${styles.title}`} onClick={() => (item.id === 5 ? null : dropdownOnClickHandler(item))} key={item.id}>
             {item.title || item.name}
-          </div>
+          </button>
         ))}
       </div>
-    </div>
+    </button>
   );
 }

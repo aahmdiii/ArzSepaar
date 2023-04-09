@@ -48,9 +48,9 @@ export default function SettingsShopSettings() {
         subTitle="Here you can find your shop ID a mong with the instructions how to use it"
         id="shopId"
       >
-        <div className={styles.shopID} onClick={() => copyToClipboard(defaultShop.id)}>
+        <button className={styles.shopID} onClick={() => copyToClipboard(defaultShop.id)}>
           {defaultShop.id}
-        </div>
+        </button>
         <div className={styles.shopIDAction}>How to setup payments?</div>
       </ContainerBox>
       <ContainerBox
@@ -63,9 +63,9 @@ export default function SettingsShopSettings() {
         <div className={styles.url}>
           <InputField title="Callback URL" placeholder={defaultShop?.webhook_url} wide readOnly />
         </div>
-        <div className={`${styles.shopIDAction} ${styles.edit}`} onClick={() => setUrlPopup(true)}>
+        <button className={`${styles.shopIDAction} ${styles.edit}`} onClick={() => setUrlPopup(true)}>
           Edit
-        </div>
+        </button>
       </ContainerBox>
       {urlPopup && (
         <WithInputPopup

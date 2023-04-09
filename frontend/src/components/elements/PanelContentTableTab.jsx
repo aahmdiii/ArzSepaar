@@ -5,7 +5,7 @@ export default function PanelContentTableTab({ items, selectedTab, setSelectedTa
   return (
     items
     && items.map((itemText) => (
-      <div
+      <button
         className={`${styles.top} ${selectedTab === itemText ? styles.selected : ''}`}
         key={itemText}
         onClick={() => {
@@ -13,7 +13,7 @@ export default function PanelContentTableTab({ items, selectedTab, setSelectedTa
         }}
       >
         {itemText}
-      </div>
+      </button>
     ))
   );
 }

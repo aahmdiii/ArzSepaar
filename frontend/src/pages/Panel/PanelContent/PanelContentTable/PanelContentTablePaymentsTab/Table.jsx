@@ -59,9 +59,9 @@ export default function Table({ invoices, showDetails }) {
                       '-'
                     )
                   ) : (
-                    <div className={styles.details} onClick={() => showDetails(invoice)}>
+                    <button className={styles.details} onClick={() => showDetails(invoice)}>
                       <img src={require('../../../../../media/svg/eye.svg').default} width={25} height={20} alt="details" />
-                    </div>
+                    </button>
                   )}
                 </td>
               ))}

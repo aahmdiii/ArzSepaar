@@ -25,20 +25,20 @@ export default function DropDownMenu({ itemsList, selectedItem, setSelectedItem 
 
   return (
     <div className={styles.container} ref={ddWrapperRef}>
-      <div className={styles.headWrapper} onClick={() => setIsOpen(!isOpen)}>
+      <button className={styles.headWrapper} onClick={() => setIsOpen(!isOpen)}>
         <div className={styles.title}>{selectedItem || itemsList?.at(0).value}</div>
         <ArrowDown className={styles.arrowDown} />
-      </div>
+      </button>
       <div className={`${styles.optionsWrapper} ${isOpen ? styles.showDd : ''}`}>
         {itemsList?.map((item) => (
-          <div
+          <button
             className={`${styles.option} ${styles.item} ${item.value === selectedItem && styles.itemSelected}`}
             onClick={() => dropdownOnClickHandler(item)}
             key={item.id}
           >
             {item.value}
             {item.value === selectedItem && <img src={require('../../../media/svg/check-mark.svg').default} alt="check" width={17} height={17} />}
-          </div>
+          </button>
         ))}
       </div>
     </div>

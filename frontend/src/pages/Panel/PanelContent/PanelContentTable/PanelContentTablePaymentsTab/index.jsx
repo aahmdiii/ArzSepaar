@@ -77,9 +77,9 @@ function PanelContentTablePaymentsDetailMobile({ setItem, items }) {
               </div>
               <div className={`${styles.rowItem} ${styles.wlp}`}>{i.created_at.substring(0, 10)}</div>
               <div className={`${styles.rowItem} ${styles.wm} ${styles.section}`}>
-                <div onClick={() => setItem(i)}>
+                <button onClick={() => setItem(i)}>
                   <ArrowRightOutline className={styles.arrowRightOutline} />
-                </div>
+                </button>
               </div>
             </div>
           );
@@ -92,7 +92,6 @@ function PanelContentTablePaymentsDetailMobile({ setItem, items }) {
 export default function PanelContentTablePaymentsTab({
   setPages, page, setPage, tabs,
 }) {
-  // const list = {"All Statuses": "All Statuses", "Completed": "Completed", "Canceled": "Canceled"}
   const [item, setItem] = useState();
   const [items, setItems] = useState();
   const [openedExport, openExport] = useState(false);
@@ -196,7 +195,6 @@ export default function PanelContentTablePaymentsTab({
                 startDate={startDate}
                 endDate={endDate}
                 selectsRange
-                // onChange={(date) => setDate(date)}
                 withPortal
                 customInput={(
                   <img
@@ -207,9 +205,9 @@ export default function PanelContentTablePaymentsTab({
                   />
                 )}
               />
-              <div className={styles.moreIconWrapper} onClick={() => openExport((old) => !old)}>
+              <button className={styles.moreIconWrapper} onClick={() => openExport((old) => !old)}>
                 <MoreDotsSvg className={styles.moreIcon} />
-              </div>
+              </button>
             </div>
           </div>
           <div className={styles.filterSection}>
@@ -245,9 +243,9 @@ export default function PanelContentTablePaymentsTab({
                 </div>
               </div>
             </div>
-            <div className={`${styles.desktopOnly} ${styles.more}`} onClick={() => openExport((old) => !old)} ref={refWrapper}>
+            <button className={`${styles.desktopOnly} ${styles.more}`} onClick={() => openExport((old) => !old)} ref={refWrapper}>
               <MoreDotsSvg className={styles.moreIcon} />
-            </div>
+            </button>
           </div>
           {openedExport && <ExportFile shop={defaultShop} openExport={openExport} />}
         </div>

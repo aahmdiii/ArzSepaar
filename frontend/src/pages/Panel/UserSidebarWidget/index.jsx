@@ -26,7 +26,7 @@ export default function UserSidebarWidget({ mobile }) {
 
   return (
     <div>
-      <div
+      <button
         className={`${mobile ? styles.containerMobile : styles.container}`}
         onClick={() => setModalVis(true)}
       >
@@ -35,7 +35,7 @@ export default function UserSidebarWidget({ mobile }) {
           <p>{defaultShop?.name}</p>
           <p className={styles.action}>Switch account</p>
         </div>
-      </div>
+      </button>
       {modalVis && (
         <Modal setIsOpen={setModalVis}>
           <div>

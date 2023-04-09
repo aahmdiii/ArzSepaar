@@ -29,10 +29,10 @@ export default function PanelSidebar({ selectedItem, setSelectedItem }) {
         <div className={styles.pageWrapper}>
           {items.map(
             (itemText) => itemText !== 'Dashboard' && (
-            <div className={`${styles.page} ${selectedItem === itemText ? styles.selected : ''}`} key={itemText} onClick={() => selectHandler(itemText)}>
+            <button className={`${styles.page} ${selectedItem === itemText ? styles.selected : ''}`} key={itemText} onClick={() => selectHandler(itemText)}>
               <SvgGetter name={itemText} className={styles.pageSVG} />
               <p className={styles.pageName}>{itemText}</p>
-            </div>
+            </button>
             ),
           )}
         </div>
@@ -41,14 +41,14 @@ export default function PanelSidebar({ selectedItem, setSelectedItem }) {
         <UserSidebarWidget />
         {subItems.map(
           (itemText) => itemText !== 'Referral Program' && (
-          <div
+          <button
             className={`${styles.page} ${selectedItem === itemText ? styles.selected : ''}`}
             key={itemText}
             onClick={() => (itemText === 'Logout' ? (window.location.href = `${document.location.origin}/logout/`) : setSelectedItem(itemText))}
           >
             <SvgGetter name={itemText} className={styles.pageSVG} />
             <p className={styles.pageName}>{itemText}</p>
-          </div>
+          </button>
           ),
         )}
       </section>

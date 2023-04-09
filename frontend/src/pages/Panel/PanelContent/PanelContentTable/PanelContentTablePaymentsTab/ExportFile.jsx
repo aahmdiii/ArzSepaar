@@ -47,7 +47,6 @@ export default function ExportFile({ shop, openExport, ref }) {
     openExport(false);
     const data = await getData();
     const rows = data.results.map((i) => Object.values(i).map((v) => v));
-    // create workbook and worksheet
     const workbook = XLSX.utils.book_new();
     const worksheet = XLSX.utils.json_to_sheet(rows);
 
@@ -64,21 +63,21 @@ export default function ExportFile({ shop, openExport, ref }) {
     <div className={styles.container} ref={ref}>
       <div className={styles.itemWrapper}>
         <img src={require('../../../../../media/svg/download.svg').default} width={17} height={19} alt="" />
-        <div className={styles.item} onClick={() => openInNewTab(`${document.location.origin}/self/invoices/export/`)}>
+        <button className={styles.item} onClick={() => openInNewTab(`${document.location.origin}/self/invoices/export/`)}>
           Export (CSV)
-        </div>
+        </button>
       </div>
       <div className={styles.itemWrapper}>
         <img src={require('../../../../../media/svg/download.svg').default} width={17} height={19} alt="" />
-        <div className={styles.item} onClick={exportXlsx}>
+        <button className={styles.item} onClick={exportXlsx}>
           Export (XLSX)
-        </div>
+        </button>
       </div>
       <div className={styles.itemWrapper}>
         <img src={require('../../../../../media/svg/download.svg').default} width={17} height={19} alt="" />
-        <div className={styles.item} onClick={exportPDF}>
+        <button className={styles.item} onClick={exportPDF}>
           Export (PDF)
-        </div>
+        </button>
       </div>
     </div>
   );

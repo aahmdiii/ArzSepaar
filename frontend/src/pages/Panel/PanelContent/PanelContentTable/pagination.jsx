@@ -6,25 +6,33 @@ import FastBackwardPng from '../../../../media/png/fast-backward.png';
 import styles from './pagination.module.scss';
 
 export default function Pagination({ pages, page = 1, setPage }) {
-  if (!pages && pages == 0) return null;
+  if (!pages && pages === 0) return null;
   return (
     <div className={styles.paginationContainer}>
       <div className={styles.wrapper}>
-        <img src={FastBackwardPng} alt="FastBackwardPng" className={styles.paginationIconBig} onClick={() => setPage(1)} />
-        <img src={BackwardPng} alt="BackwardPng" className={styles.paginationIcon} onClick={() => setPage(Math.max(page - 1, 1))} />
+        <button onClick={() => setPage(1)}>
+          <img src={FastBackwardPng} alt="FastBackwardPng" className={styles.paginationIconBig} />
+        </button>
+        <button onClick={() => setPage(Math.max(page - 1, 1))}>
+          <img src={BackwardPng} alt="BackwardPng" className={styles.paginationIcon} />
+        </button>
         <div className={styles.paginationPages}>
           {[...Array(Math.min(pages, 15))].map((x, i) => {
             const addPage = page < 8 ? page : Math.max(8, page - pages + 15);
             const newI = page - addPage + i + 1;
             return (
-              <div key={i} className={`${styles.paginationPage} ${newI === page ? styles.pageSelected : ''}`} onClick={() => setPage(newI)}>
+              <button key={i} className={`${styles.paginationPage} ${newI === page ? styles.pageSelected : ''}`} onClick={() => setPage(newI)}>
                 {newI}
-              </div>
+              </button>
             );
           })}
         </div>
-        <img src={ForwardPng} alt="ForwardPng" className={styles.paginationIcon} onClick={() => setPage(Math.min(page + 1, pages))} />
-        <img src={FastForwardPng} alt="FastForwardPng" className={styles.paginationIconBig} onClick={() => setPage(pages)} />
+        <button onClick={() => setPage(Math.min(page + 1, pages))}>
+          <img src={ForwardPng} alt="ForwardPng" className={styles.paginationIcon} />
+        </button>
+        <button onClick={() => setPage(pages)}>
+          <img src={FastForwardPng} alt="FastForwardPng" className={styles.paginationIconBig}/>
+        </button>
       </div>
     </div>
   );

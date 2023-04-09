@@ -28,7 +28,7 @@ export default function MenuMobile({
         <div>
           {items.map(
             (itemText) => itemText !== 'Dashboard' && (
-            <div
+            <button
               className={`${styles.pageWrapper} ${selectedItem === itemText ? styles.selected : ''}`}
               key={itemText}
               onClick={() => {
@@ -38,7 +38,7 @@ export default function MenuMobile({
             >
               <SvgGetter name={itemText} className={styles.pageSVG} />
               <p className={styles.pageName}>{itemText}</p>
-            </div>
+            </button>
             ),
           )}
         </div>
@@ -46,14 +46,14 @@ export default function MenuMobile({
       <section className={styles.section}>
         <UserSidebarWidget mobile />
         {subItems.map((itemText) => (
-          <div
+          <button
             className={`${styles.pageWrapper} ${selectedItem === itemText ? styles.selected : ''}`}
             key={itemText}
             onClick={() => (itemText === 'Logout' ? (window.location.href = `${document.location.origin}/logout/`) : ItemClickHandler(itemText))}
           >
             <SvgGetter name={itemText} className={styles.pageSVG} />
             <p className={styles.pageName}>{itemText}</p>
-          </div>
+          </button>
         ))}
       </section>
     </div>

@@ -10,7 +10,7 @@ export default function Modal(props) {
 
   return (
     <>
-      <div className={styles.backDrop} onClick={() => setIsOpen(false)} />
+      <button className={styles.backDrop} onClick={() => setIsOpen(false)}/>
       <div className={styles.wrapper}>
         <div
           className={styles.modal}

@@ -32,7 +32,7 @@ export default function Pending({ data }) {
                 {data?.address}
               </div>
             </div>
-            <div
+            <button
               className={styles.button}
               onClick={() => {
                 navigator.clipboard.writeText(data?.address);
@@ -41,7 +41,7 @@ export default function Pending({ data }) {
             >
               <IoMdCopy size={25} />
               <div className={styles.buttonTitle}>Copy address</div>
-            </div>
+            </button>
           </div>
         </div>
       </div>
