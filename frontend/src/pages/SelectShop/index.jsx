@@ -40,7 +40,7 @@ export default function SelectShop() {
   }, []);
 
   return (
-    <div>
+    <div className={styles.wrapper}>
       <DropDownList title="Select shop" list={data} setTitle={setShop} />
       <DropDownList title="Select currency" list={currencies} setTitle={setCurrency} />
       <div className={styles.amount}>
