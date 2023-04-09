@@ -1,38 +1,53 @@
-export const IMG = {
-  Tether: require('../media/svg/usdt.svg').default,
-  Bitcoin: require('../media/svg/btc.svg').default,
-  Tron: require('../media/svg/trx.svg').default,
-  'Bitcoin Cash': require('../media/svg/bch.svg').default,
-  BNB: require('../media/svg/bnb.svg').default,
-  'Binance USD': require('../media/svg/busd.svg').default,
-  Dash: require('../media/svg/dash.svg').default,
-  Dogecoin: require('../media/svg/doge.svg').default,
-  Ethereum: require('../media/svg/eth.svg').default,
-  Litecoin: require('../media/svg/ltc.svg').default,
-  Monero: require('../media/svg/xmr.svg').default,
-  XRP: require('../media/svg/xrp.svg').default,
-  'USD Coin': require('../media/svg/usdc.svg').default,
-  Zcash: require('../media/svg/zec.svg').default,
+import Tether from '../media/svg/usdt.svg';
+import Bitcoin from '../media/svg/btc.svg';
+import Tron from '../media/svg/trx.svg';
+import BitcoinCash from '../media/svg/bch.svg';
+import BNB from '../media/svg/bnb.svg';
+import BinanceUSD from '../media/svg/busd.svg';
+import Dash from '../media/svg/dash.svg';
+import Dogecoin from '../media/svg/doge.svg';
+import Ethereum from '../media/svg/eth.svg';
+import Litecoin from '../media/svg/ltc.svg';
+import Monero from '../media/svg/xmr.svg';
+import XRP from '../media/svg/xrp.svg';
+import USDCoin from '../media/svg/usdc.svg';
+import Zcash from '../media/svg/zec.svg';
+import Shop from '../media/png/shop-icon.png';
 
-  USDTERC20: require('../media/svg/usdt.svg').default,
-  USDTTRC20: require('../media/svg/usdt.svg').default,
-  USDT: require('../media/svg/usdt.svg').default,
-  BTC: require('../media/svg/btc.svg').default,
-  TRX: require('../media/svg/trx.svg').default,
-  BCH: require('../media/svg/bch.svg').default,
-  BUSDBEP20: require('../media/svg/busd.svg').default,
-  BUSD: require('../media/svg/busd.svg').default,
-  DASH: require('../media/svg/dash.svg').default,
-  DOGE: require('../media/svg/doge.svg').default,
-  ETH: require('../media/svg/eth.svg').default,
-  LTC: require('../media/svg/ltc.svg').default,
-  XMR: require('../media/svg/xmr.svg').default,
-  USDCERC20: require('../media/svg/usdc.svg').default,
-  USDC: require('../media/svg/usdc.svg').default,
-  ZEC: require('../media/svg/zec.svg').default,
+export const IMG = {
+  Tether,
+  Bitcoin,
+  Tron,
+  'Bitcoin Cash': BitcoinCash,
+  BNB,
+  'Binance USD': BinanceUSD,
+  Dash,
+  Dogecoin,
+  Ethereum,
+  Litecoin,
+  Monero,
+  XRP,
+  'USD Coin': USDCoin,
+  Zcash,
+  USDTERC20: Tether,
+  USDTTRC20: Tether,
+  USDT: Tether,
+  BTC: Bitcoin,
+  TRX: Tron,
+  BCH: BitcoinCash,
+  BUSDBEP20: BinanceUSD,
+  BUSD: BinanceUSD,
+  DASH: Dash,
+  DOGE: Dogecoin,
+  ETH: Ethereum,
+  LTC: Litecoin,
+  XMR: Monero,
+  USDCERC20: USDCoin,
+  USDC: USDCoin,
+  ZEC: Zcash,
 
 };
 
 export const PngImags = {
-  shop: require('../media/png/shop-icon.png'),
+  shop: Shop,
 };
