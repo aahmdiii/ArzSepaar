@@ -19,7 +19,6 @@ const tHeadFiltered = [
 export default function SettingsSecurity() {
   const [tableHead, setTableHead] = useState(tHead);
   const { width } = useWindowDimensions();
-  const [TFA, setTFA] = useState(false);
   const [data, setData] = useState([]);
 
   useEffect(() => {

@@ -17,7 +17,7 @@ export default function SelectShop() {
   const [shop, setShop] = useState({});
   const [value, setValue] = useState();
 
-  const notify = (title = '', status = true) => toast(title, {
+  const notify = (title = '') => toast(title, {
     icon: <img src={InCompletedImg} alt="checkMark" />,
   });
 

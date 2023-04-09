@@ -3,9 +3,6 @@ import BoxMultiPercentage from './BoxMultiPercentage';
 import CurrencyFormatter from '../../../../../helpers/currency-formatter';
 import styles from './index.module.scss';
 
-const tableHead = [{ item: 'Currency' }, { item: 'Percent' }, { item: 'Sum' }];
-const Counter = { item: 1 };
-
 export default function PanelContentTableStatisticsSection({ data }) {
   let total = 0;
   data?.map((i) => (total += parseInt(i.network_total, 10)));

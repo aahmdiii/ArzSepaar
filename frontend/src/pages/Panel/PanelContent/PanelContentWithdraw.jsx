@@ -22,12 +22,12 @@ export default function PanelContentWithdraw({ value, title }) {
     note: '',
   });
 
-  const notify = (title = 'New shop added', status = true) => toast(title, {
-    icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
+  const notify = (notifTitle = 'New shop added', notifStatus = true) => toast(notifTitle, {
+    icon: <img src={notifStatus ? CompletedImg : InCompletedImg} alt="checkMark" />,
   });
 
   const onChangeHandler = (text, input) => {
-    setInputs((prev) => ({ ...inputs, [input]: text }));
+    setInputs(() => ({ ...inputs, [input]: text }));
   };
 
   const withdraw = () => {

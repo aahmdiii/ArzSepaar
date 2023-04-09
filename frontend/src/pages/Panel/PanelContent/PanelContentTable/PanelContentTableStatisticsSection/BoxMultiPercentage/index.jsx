@@ -16,7 +16,13 @@ export default function BoxMultiPercentage({ data }) {
             key={item.currency_code + item.network_name}
             style={{ width: `${item.percent}%`, height: '100%', backgroundColor: CoinColors[item.currency_code] }}
           />
-          <ReactTooltip className={styles.reactTooltipContainer} id="soclose" getContent={(index) => <TooltipNetwork index={index} data={data} />} place="bottom" effect="solid" />
+          <ReactTooltip
+            className={styles.reactTooltipContainer}
+            id="soclose"
+            getContent={(barIndex) => <TooltipNetwork index={barIndex} data={data} />}
+            place="bottom"
+            effect="solid"
+          />
         </>
       ))}
     </div>

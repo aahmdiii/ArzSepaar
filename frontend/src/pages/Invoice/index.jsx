@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { ToastContainer, toast } from 'react-toastify';
+import { ToastContainer } from 'react-toastify';
 import ActivityIndicator from '../../components/elements/LoadingPage';
 import ContainerBox from '../../components/elements/ContainerBox';
 import Footer from '../../components/elements/MainFooter';

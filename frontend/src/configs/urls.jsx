@@ -11,7 +11,7 @@ const BASE_PRIVATE_URL = () => getPrivateBase();
 export const SHOPS = () => `${BASE_URL()}/shops/`;
 export const TRANSACTIONS = (address) => `${BASE_URL()}/deposits/?payment=${address}`;
 export const PROFILE = () => `${BASE_URL()}/profile/`;
-export const NETWORK_PERCENTAGE = (gt, lt) => `${BASE_URL()}/shops/${getShopId()}/network-percentage/?ordering=-created_at__gt=${gt}`;
+export const NETWORK_PERCENTAGE = (gt) => `${BASE_URL()}/shops/${getShopId()}/network-percentage/?ordering=-created_at__gt=${gt}`;
 // `${BASE_URL()}/orders/network-percentage/?shop=${getShopId()}
 // &created_at__gt=${gt}&created_at__lt=${lt}`;
 export const ORDERS = (endpoint) => `${BASE_URL()}/shops/${getShopId()}/${endpoint}/`;
@@ -26,7 +26,7 @@ export const SESSIONS = () => `${BASE_URL()}/sessions/?shop=${getShopId()}`;
 export const CREATE_WITH_PASSWORD = () => `${BASE_URL()}/shops/create-with-password/?shop=${getShopId()}`;
 export const UPDATE_WITH_PASSWORD_SHOP = (id) => `${BASE_URL()}/shops/${id}/update-with-password/`;
 export const UPDATE_WITH_PASSWORD = () => `${BASE_URL()}/profile/update-with-password/`;
-export const WITHDRAWALS = (data) => `${BASE_URL()}/withdrawals/`;
+export const WITHDRAWALS = () => `${BASE_URL()}/withdrawals/`;
 // publics
 export const GENERATE_PAYMENT = (id) => `${BASE_PUBLIC_URL()}/invoices/${id}/generate-payment/`;
 export const GENERATE_TOKEN = () => `${BASE_URL()}/profile/generate-token/`;
@@ -56,13 +56,6 @@ function getPrivateBase() {
     return 'https://dev-zion.devastation.ru/_api';
   }
   return `${document.location.origin}/_api`;
-}
-
-function getSocketBase() {
-  if (!process.env.NODE_ENV || process.env.NODE_ENV === 'development') {
-    return `wss://${document.location.hostname + (['', '80', '443'].indexOf(document.location.port) < 0 ? `:${document.location.port}` : '')}/ws/v1`;
-  }
-  return `wss://${document.location.hostname + (['', '80', '443'].indexOf(document.location.port) < 0 ? `:${document.location.port}` : '')}/ws/v1`;
 }
 
 function getShopId() {

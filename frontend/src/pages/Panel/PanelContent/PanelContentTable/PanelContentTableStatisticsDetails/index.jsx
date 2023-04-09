@@ -13,7 +13,7 @@ const tableHead = [
 const Counter = { item: 1 };
 
 export default function PanelContentTableStatisticsDetails({ data }) {
-  const { height, width } = useWindowDimensions();
+  const { width } = useWindowDimensions();
   return (
     <div className={styles.container}>
       <div className={styles.tableHeadWrapper}>
@@ -32,7 +32,7 @@ export default function PanelContentTableStatisticsDetails({ data }) {
       </div>
       <div className={styles.tableContentWrapper}>
         {data?.map((item, index) => {
-          Counter.item++;
+          Counter.item += 1;
           return (
             <div className={`${styles.tableRow} ${Counter.item % 2 === 0 ? styles.darkBg : ''}`} key={index}>
               <div className={styles.currencyDetailWrapper}>

@@ -19,14 +19,6 @@ import BottomSheetInvoices from './BottomSheetInvoices';
 import styles from './index.module.scss';
 
 const perPage = 7;
-const tableHead = [
-  { item: 'id' },
-  { item: 'Amount' },
-  { item: 'Cryptocurrency Amount' },
-  { item: 'Status' },
-  { item: 'Wallet address' },
-  { item: 'Date' },
-];
 const tableHeadMobile = [{ item: 'Amount' }, { item: 'Status' }, { item: 'Date' }];
 const Counter = { item: 1 };
 
@@ -68,7 +60,7 @@ function PanelContentTablePaymentsDetailMobile({ setItem, items }) {
       </div>
       <div className={styles.contentWrapper}>
         {items?.map((i, index) => {
-          Counter.item++;
+          Counter.item += 1;
           return (
             <div className={`${styles.tableRow} ${Counter.item % 2 === 0 ? styles.darkBg : ''}`} key={index}>
               <div className={`${styles.rowItem} ${styles.wl}`}>
@@ -117,7 +109,7 @@ export default function PanelContentTablePaymentsTab({
 
   const getCurrenciesData = () => {
     getCurrencies().then((res) => {
-      const coins = res.results.map((item) => ({ ...item, value: item.name }));
+      const coins = res.results.map((prev) => ({ ...item, value: prev.name }));
       coins.unshift({ id: 0, value: 'All currencies', code: null });
       setCurrencies(coins);
     });
@@ -127,11 +119,11 @@ export default function PanelContentTablePaymentsTab({
     const [start, end] = dates;
     setStartDate(start);
     setEndDate(end);
-    const startDate = `${start?.getFullYear()}-${(`0${Number(start?.getMonth()) + 1}`).slice(-2)}-${(`0${start?.getDate()}`).slice(-2)}`;
-    const endDate = `${end?.getFullYear()}-${(`0${Number(end?.getMonth()) + 1}`).slice(-2)}-${(`0${end?.getDate()}`).slice(-2)}T23:59:58`;
-    console.log('start,end', startDate, endDate);
-    start ? setStartDateString(startDate) : setStartDateString(endDate);
-    end ? setEndDateString(endDate) : setEndDateString(startDate);
+    const startingDate = `${start?.getFullYear()}-${(`0${Number(start?.getMonth()) + 1}`).slice(-2)}-${(`0${start?.getDate()}`).slice(-2)}`;
+    const endingDate = `${end?.getFullYear()}-${(`0${Number(end?.getMonth()) + 1}`).slice(-2)}-${(`0${end?.getDate()}`).slice(-2)}T23:59:58`;
+    console.log('start,end', startingDate, endingDate);
+    start ? setStartDateString(startingDate) : setStartDateString(endingDate);
+    end ? setEndDateString(endingDate) : setEndDateString(startingDate);
   };
 
   useEffect(() => {
