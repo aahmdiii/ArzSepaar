@@ -26,8 +26,8 @@ export default function DropDownList({ title, list, setTitle }) {
   }, [isOpen]);
 
   return (
-    <button className={styles.wrapper} ref={ddWrapperRef}>
-      <button className={styles.listHead} onClick={() => setIsOpen(!isOpen)}>
+    <button type="button" className={styles.wrapper} ref={ddWrapperRef}>
+      <button type="button" className={styles.listHead} onClick={() => setIsOpen(!isOpen)}>
         <div>
           <div className={styles.title}>{headerTitle}</div>
         </div>
@@ -35,7 +35,7 @@ export default function DropDownList({ title, list, setTitle }) {
       </button>
       <div className={`${styles.optionsWrapper} ${isOpen ? styles.showDd : ''}`}>
         {list?.map((item) => (
-          <button className={`${styles.option} ${styles.title}`} onClick={() => (item.id === 5 ? null : dropdownOnClickHandler(item))} key={item.id}>
+          <button type="button" className={`${styles.option} ${styles.title}`} onClick={() => (item.id === 5 ? null : dropdownOnClickHandler(item))} key={item.id}>
             {item.title || item.name}
           </button>
         ))}

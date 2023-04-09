@@ -17,13 +17,14 @@ export default function SelectField(props) {
           key={i.id}
           className={`${defaultShop.id !== i.id ? styles.containerSelected : styles.container}`}
           onClick={() => onSelect(i)}
+          type="button"
         >
           <div className={styles.wrapper}>
             <img className={styles.image} alt="profile" src={PngImags.shop} />
             <div className={styles.title}>
               <div className={styles.shopName}>{i.name}</div>
               <div className={`${styles.status} ${defaultShop.id !== i.id ? styles.statusSelected : ''}`}>
-                {props.default.id === i.id ? 'Current shop' : 'Choose'}
+                {defaultShop.id === i.id ? 'Current shop' : 'Choose'}
               </div>
             </div>
           </div>

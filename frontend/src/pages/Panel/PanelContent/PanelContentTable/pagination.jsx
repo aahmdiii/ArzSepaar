@@ -10,10 +10,10 @@ export default function Pagination({ pages, page = 1, setPage }) {
   return (
     <div className={styles.paginationContainer}>
       <div className={styles.wrapper}>
-        <button onClick={() => setPage(1)}>
+        <button type="button" onClick={() => setPage(1)}>
           <img src={FastBackwardPng} alt="FastBackwardPng" className={styles.paginationIconBig} />
         </button>
-        <button onClick={() => setPage(Math.max(page - 1, 1))}>
+        <button type="button" onClick={() => setPage(Math.max(page - 1, 1))}>
           <img src={BackwardPng} alt="BackwardPng" className={styles.paginationIcon} />
         </button>
         <div className={styles.paginationPages}>
@@ -21,17 +21,17 @@ export default function Pagination({ pages, page = 1, setPage }) {
             const addPage = page < 8 ? page : Math.max(8, page - pages + 15);
             const newI = page - addPage + i + 1;
             return (
-              <button key={i} className={`${styles.paginationPage} ${newI === page ? styles.pageSelected : ''}`} onClick={() => setPage(newI)}>
+              <button type="button" key={i} className={`${styles.paginationPage} ${newI === page ? styles.pageSelected : ''}`} onClick={() => setPage(newI)}>
                 {newI}
               </button>
             );
           })}
         </div>
-        <button onClick={() => setPage(Math.min(page + 1, pages))}>
+        <button type="button" onClick={() => setPage(Math.min(page + 1, pages))}>
           <img src={ForwardPng} alt="ForwardPng" className={styles.paginationIcon} />
         </button>
-        <button onClick={() => setPage(pages)}>
-          <img src={FastForwardPng} alt="FastForwardPng" className={styles.paginationIconBig}/>
+        <button type="button" onClick={() => setPage(pages)}>
+          <img src={FastForwardPng} alt="FastForwardPng" className={styles.paginationIconBig} />
         </button>
       </div>
     </div>

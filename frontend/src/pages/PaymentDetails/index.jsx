@@ -158,7 +158,13 @@ export default function PaymentDetails() {
           </div>
           <div className={styles.coins}>
             {data.map((i) => (
-              <button key={i.id} id={i.id} className={styles.coinsWrapper} onClick={() => sendData(i)}>
+              <button
+                key={i.id}
+                id={i.id}
+                className={styles.coinsWrapper}
+                onClick={() => sendData(i)}
+                type="button"
+              >
                 <img src={IMG[i.coin_name]} alt="coin" className={styles.coinImg} />
                 <div>
                   <div className={styles.coinsName}>{i.coin_name}</div>

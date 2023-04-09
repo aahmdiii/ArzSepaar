@@ -11,6 +11,7 @@ export default function PanelContentTableTab({ items, selectedTab, setSelectedTa
         onClick={() => {
           itemText !== 'Hedge fund' && setSelectedTab(itemText);
         }}
+        type="button"
       >
         {itemText}
       </button>

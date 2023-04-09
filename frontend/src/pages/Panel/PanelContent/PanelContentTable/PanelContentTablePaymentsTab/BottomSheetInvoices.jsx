@@ -4,7 +4,7 @@ import styles from './BottomSheetInvoices.module.scss';
 
 export default function BottomSheetInvoices({ item, setItem }) {
   return (
-    <button className={styles.shadow} onClick={() => setItem()}>
+    <button type="button" className={styles.shadow} onClick={() => setItem()}>
       <div className={styles.container}>
         <div className={styles.header}>
           <div className={styles.headerTitle}>

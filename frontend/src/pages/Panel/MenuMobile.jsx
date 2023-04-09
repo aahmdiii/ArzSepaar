@@ -35,6 +35,7 @@ export default function MenuMobile({
                 setSelectedItem(itemText);
                 openMenu(false);
               }}
+              type="button"
             >
               <SvgGetter name={itemText} className={styles.pageSVG} />
               <p className={styles.pageName}>{itemText}</p>
@@ -50,6 +51,7 @@ export default function MenuMobile({
             className={`${styles.pageWrapper} ${selectedItem === itemText ? styles.selected : ''}`}
             key={itemText}
             onClick={() => (itemText === 'Logout' ? (window.location.href = `${document.location.origin}/logout/`) : ItemClickHandler(itemText))}
+            type="button"
           >
             <SvgGetter name={itemText} className={styles.pageSVG} />
             <p className={styles.pageName}>{itemText}</p>

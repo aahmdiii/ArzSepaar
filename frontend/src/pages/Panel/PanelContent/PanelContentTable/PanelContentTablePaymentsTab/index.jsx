@@ -77,7 +77,7 @@ function PanelContentTablePaymentsDetailMobile({ setItem, items }) {
               </div>
               <div className={`${styles.rowItem} ${styles.wlp}`}>{i.created_at.substring(0, 10)}</div>
               <div className={`${styles.rowItem} ${styles.wm} ${styles.section}`}>
-                <button onClick={() => setItem(i)}>
+                <button type="button" onClick={() => setItem(i)}>
                   <ArrowRightOutline className={styles.arrowRightOutline} />
                 </button>
               </div>

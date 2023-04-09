@@ -12,7 +12,7 @@ export default function PanelTopMenu({ menuStatus, openMenu }) {
       </h2>
       <div className={styles.section}>
         <BellSolidSvg className={styles.bellMobile} />
-        <button onClick={() => openMenu(!menuStatus)}>
+        <button type="button" onClick={() => openMenu(!menuStatus)}>
           {!menuStatus && <MenuBtn className={styles.menu} />}
           {menuStatus && <MenuClose className={styles.menuClose} />}
         </button>

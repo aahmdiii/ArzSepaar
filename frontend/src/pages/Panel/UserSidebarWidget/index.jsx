@@ -29,6 +29,7 @@ export default function UserSidebarWidget({ mobile }) {
       <button
         className={`${mobile ? styles.containerMobile : styles.container}`}
         onClick={() => setModalVis(true)}
+        type="button"
       >
         <img className={styles.shopImage} alt="profile" src={PngImags.shop} />
         <div className={styles.shopName}>

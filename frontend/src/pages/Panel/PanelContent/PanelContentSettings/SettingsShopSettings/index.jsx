@@ -1,10 +1,10 @@
 import React, { useCallback, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { ToastContainer, toast } from 'react-toastify';
+import { debounce } from 'lodash';
 import CompletedImg from '../../../../../media/png/check-mark.png';
 import InCompletedImg from '../../../../../media/png/uncheck-mark.png';
 import 'react-toastify/dist/ReactToastify.min.css';
-import { debounce } from 'lodash';
 import ContainerBox from '../../../../../components/elements/ContainerBox';
 import InputField from '../../../../../components/elements/InputField';
 import WithInputPopup from './WithInputPopup';
@@ -48,7 +48,7 @@ export default function SettingsShopSettings() {
         subTitle="Here you can find your shop ID a mong with the instructions how to use it"
         id="shopId"
       >
-        <button className={styles.shopID} onClick={() => copyToClipboard(defaultShop.id)}>
+        <button type="button" className={styles.shopID} onClick={() => copyToClipboard(defaultShop.id)}>
           {defaultShop.id}
         </button>
         <div className={styles.shopIDAction}>How to setup payments?</div>
@@ -63,7 +63,7 @@ export default function SettingsShopSettings() {
         <div className={styles.url}>
           <InputField title="Callback URL" placeholder={defaultShop?.webhook_url} wide readOnly />
         </div>
-        <button className={`${styles.shopIDAction} ${styles.edit}`} onClick={() => setUrlPopup(true)}>
+        <button type="button" className={`${styles.shopIDAction} ${styles.edit}`} onClick={() => setUrlPopup(true)}>
           Edit
         </button>
       </ContainerBox>

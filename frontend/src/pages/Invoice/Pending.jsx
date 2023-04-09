@@ -38,6 +38,7 @@ export default function Pending({ data }) {
                 navigator.clipboard.writeText(data?.address);
                 notify();
               }}
+              type="button"
             >
               <IoMdCopy size={25} />
               <div className={styles.buttonTitle}>Copy address</div>
