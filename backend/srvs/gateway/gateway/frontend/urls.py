@@ -18,8 +18,8 @@ urlpatterns = [
     path("", ru_index, name="pdp"),
     path("", ru_index, name="cmp"),
     path("panel/", moon, name="panel"),
-    path("pay/", moon, name="panel"),
-    path("payment/", moon, name="panel"),
-    path("invoice/", moon, name="panel"),
+    path("pay/", moon, name="pay"),
+    path("payment/", moon, name="payment"),
+    path("invoice/", moon, name="invoice"),
     path("login/", LoginView.as_view(), name="login"),
 ]
