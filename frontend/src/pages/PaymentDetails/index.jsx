@@ -55,11 +55,11 @@ export default function PaymentDetails() {
 
     if (locked) return;
     setLock(true);
-    const data = {
+    const currency = {
       currency: item.id,
     };
 
-    generatePayment(id, data).then((res) => {
+    generatePayment(id, currency).then((res) => {
       if (res.address) history(`/invoice/?id=${res.id}`);
       else if (res.error) {
         notify(Object.values(res.msg)[0], false);

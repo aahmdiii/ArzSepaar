@@ -60,10 +60,12 @@ export default function AccountShop() {
               {i?.id === defaultShop.id && <CheckCircle className={styles.checkCircleIcon} />}
               {
                 i?.id !== defaultShop.id
-                && <div
+                && (
+                <div
                   className={styles.checkCircleEmpty}
                   onClnick={() => setDefaultShop(i)}
                 />
+                )
               }
             </div>
             <div className={styles.option}>

@@ -4,7 +4,9 @@ import { faXmark } from '@fortawesome/free-solid-svg-icons';
 import styles from './Modal.module.scss';
 
 export default function Modal(props) {
-  const { setIsOpen, maxWidth, minWidth, children } = props;
+  const {
+    setIsOpen, maxWidth, minWidth, children,
+  } = props;
 
   return (
     <>
@@ -12,7 +14,7 @@ export default function Modal(props) {
       <div className={styles.wrapper}>
         <div
           className={styles.modal}
-          style={{ maxWidth: maxWidth || null, minWidth: minWidth }}
+          style={{ maxWidth: maxWidth || null, minWidth }}
         >
           <FontAwesomeIcon
             className={styles.closeBtn}

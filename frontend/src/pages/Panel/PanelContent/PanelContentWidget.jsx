@@ -7,8 +7,7 @@ import styles from './PanelContentWidget.module.scss';
 export default function PanelContentWidget({
   title, value, secValue, currencyLocale, actionURL, actionText,
 }) {
-  value = CurrencyFormatter(value, currencyLocale);
-  actionURL = '#';
+  const formattedValue = CurrencyFormatter(value, currencyLocale);
 
   return (
     <div className={styles.container}>
@@ -16,7 +15,7 @@ export default function PanelContentWidget({
       <div className={styles.contentWrapper}>
         <div className={styles.content}>
           <div className={styles.display}>
-            <div className={styles.currency}>{value}</div>
+            <div className={styles.currency}>{formattedValue}</div>
             <p className={styles.symbol}>$</p>
           </div>
           {secValue !== -1 && (

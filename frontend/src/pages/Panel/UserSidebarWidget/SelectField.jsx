@@ -4,7 +4,9 @@ import { PngImags } from '../../../helpers/images';
 import styles from './SelectField.module.scss';
 
 export default function SelectField(props) {
-  const { style, list, onSelect, defaultShop } = props;
+  const {
+    style, list, onSelect, defaultShop,
+  } = props;
 
   return (
     <div
