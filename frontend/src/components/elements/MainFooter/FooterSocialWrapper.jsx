@@ -9,9 +9,11 @@ const components = {
   Facebook: <Facebook />, Telegram: <Telegram />, Twitter: <Twitter />, Youtube: <Youtube />,
 };
 export default function FooterSocialWrapper(props) {
+  const { component } = props;
+
   return (
     <div className={styles.footerSocialWrapper}>
-      {components[props.component]}
+      {components[component]}
     </div>
   );
 }

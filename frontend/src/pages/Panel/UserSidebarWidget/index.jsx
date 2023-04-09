@@ -48,7 +48,8 @@ export default function UserSidebarWidget({ mobile }) {
             <SelectField
               list={shopList}
               style={{ marginBottom: 10, marginTop: 20 }}
-              default={defaultShop} onSelect={onSelect}
+              defaultShop={defaultShop}
+              onSelect={onSelect}
             />
             <Button title="Add new shop" style={{ marginTop: 20, paddingRight: 18, paddingLeft: 18 }} onClick={AddNewShopHandler} />
           </div>

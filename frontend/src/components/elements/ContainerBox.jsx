@@ -2,15 +2,17 @@ import React from 'react';
 import styles from './ContainerBox.module.scss';
 
 export default function ContainerBox(props) {
+  const { title, subTitle, children, id } = props;
+
   return (
-    <div className={styles.containerBoxWrapper} id={props.id || 'noId'}>
+    <div className={styles.containerBoxWrapper} id={id || 'noId'}>
       <div className={styles.title}>
-        {props.title}
+        {title}
       </div>
       <div className={styles.description}>
-        {props.subTitle}
+        {subTitle}
       </div>
-      {props.children}
+      {children}
     </div>
   );
 }
