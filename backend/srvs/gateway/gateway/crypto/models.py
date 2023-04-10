@@ -165,6 +165,7 @@ class Network(BaseAbstractModel):
         max_length=10,
         null=True,
     )
+    api: TextField[str] = TextField()
 
     objects = NetworkManager()
 
@@ -184,7 +185,7 @@ class Network(BaseAbstractModel):
     @property
     def blockchain_adapter(self) -> BlockchainAdapter:
         return BlockchainAdapter(
-            api_url=f"{self.native_coin.code.lower()}-api",
+            api_url=self.api,
         )
 
 
