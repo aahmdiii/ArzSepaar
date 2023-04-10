@@ -59,10 +59,10 @@ function PanelContentTablePaymentsDetailMobile({ setItem, items }) {
         <div className={styles.wm} />
       </div>
       <div className={styles.contentWrapper}>
-        {items?.map((i, index) => {
+        {items?.map((i) => {
           Counter.item += 1;
           return (
-            <div className={`${styles.tableRow} ${Counter.item % 2 === 0 ? styles.darkBg : ''}`} key={index}>
+            <div className={`${styles.tableRow} ${Counter.item % 2 === 0 ? styles.darkBg : ''}`} key={Math.random()}>
               <div className={`${styles.rowItem} ${styles.wl}`}>
                 {' '}
                 {`${Number(i.amount)} $`}

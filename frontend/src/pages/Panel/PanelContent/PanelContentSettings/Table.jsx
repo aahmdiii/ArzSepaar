@@ -17,8 +17,8 @@ export default function Table({
           ))}
         </div>
         <div className={styles.contentWrapper}>
-          {list?.map((item, index) => (
-            <div className={styles.row} key={index}>
+          {list?.map((item) => (
+            <div className={styles.row} key={Math.random()}>
               {tableHead.map((i, idx) => (
                 <div key={i.item} className={`${styles.item} ${i.secondColor ? i.secondColor : ''}`} style={{ flex: i.flex || 1 }}>
                   {idx === 0 ? (
@@ -50,8 +50,8 @@ export default function Table({
         ))}
       </div>
       <div className={styles.contentWrapper}>
-        {list?.map((item, index) => (
-          <div className={styles.row} key={index}>
+        {list?.map((item) => (
+          <div className={styles.row} key={Math.random()}>
             {tableHead.map((i) => (
               <div key={i.item} className={`${styles.item} ${i.secondColor ? i.secondColor : ''}`} style={{ flex: i.flex || 1 }}>
                 {get(item, i.item)}

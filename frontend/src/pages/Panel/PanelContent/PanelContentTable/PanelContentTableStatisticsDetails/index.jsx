@@ -31,10 +31,10 @@ export default function PanelContentTableStatisticsDetails({ data }) {
         ))}
       </div>
       <div className={styles.tableContentWrapper}>
-        {data?.map((item, index) => {
+        {data?.map((item) => {
           Counter.item += 1;
           return (
-            <div className={`${styles.tableRow} ${Counter.item % 2 === 0 ? styles.darkBg : ''}`} key={index}>
+            <div className={`${styles.tableRow} ${Counter.item % 2 === 0 ? styles.darkBg : ''}`} key={Math.random()}>
               <div className={styles.currencyDetailWrapper}>
                 <img
                   src={IMG[item.currency_code]}

@@ -21,7 +21,7 @@ export default function Pagination({ pages, page = 1, setPage }) {
             const addPage = page < 8 ? page : Math.max(8, page - pages + 15);
             const newI = page - addPage + i + 1;
             return (
-              <button type="button" key={i} className={`${styles.paginationPage} ${newI === page ? styles.pageSelected : ''}`} onClick={() => setPage(newI)}>
+              <button type="button" key={Math.random()} className={`${styles.paginationPage} ${newI === page ? styles.pageSelected : ''}`} onClick={() => setPage(newI)}>
                 {newI}
               </button>
             );
