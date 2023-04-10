@@ -22,6 +22,11 @@ export default function MenuMobile({
     setSelectedItem(item);
     openMenu(false);
   };
+
+  function logout(itemText) {
+    if (itemText === 'Logout') (window.location.href = `${document.location.origin}/logout/`);
+    return ItemClickHandler(itemText);
+  }
   return (
     <div className={` ${styles.container} + ${menuStatus ? '' : styles.closed}`}>
       <section className={styles.section}>
@@ -50,7 +55,7 @@ export default function MenuMobile({
           <button
             className={`${styles.pageWrapper} ${selectedItem === itemText ? styles.selected : ''}`}
             key={itemText}
-            onClick={() => (itemText === 'Logout' ? (window.location.href = `${document.location.origin}/logout/`) : ItemClickHandler(itemText))}
+            onClick={() => (logout(itemText))}
             type="button"
           >
             <SvgGetter name={itemText} className={styles.pageSVG} />

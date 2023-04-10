@@ -19,6 +19,10 @@ export default function PanelSidebar({ selectedItem, setSelectedItem }) {
   const selectHandler = (itemText) => {
     if (itemText !== 'Dashboard') setSelectedItem(itemText);
   };
+  function logout(itemText) {
+    if (itemText === 'Logout') (window.location.href = `${document.location.origin}/logout/`);
+    return setSelectedItem(itemText);
+  }
 
   return (
     <div className={styles.container}>
@@ -44,7 +48,7 @@ export default function PanelSidebar({ selectedItem, setSelectedItem }) {
           <button
             className={`${styles.page} ${selectedItem === itemText ? styles.selected : ''}`}
             key={itemText}
-            onClick={() => (itemText === 'Logout' ? (window.location.href = `${document.location.origin}/logout/`) : setSelectedItem(itemText))}
+            onClick={() => logout(itemText)}
             type="button"
           >
             <SvgGetter name={itemText} className={styles.pageSVG} />

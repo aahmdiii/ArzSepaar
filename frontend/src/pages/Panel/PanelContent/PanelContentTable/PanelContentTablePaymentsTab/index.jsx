@@ -205,7 +205,7 @@ export default function PanelContentTablePaymentsTab({
                   />
                 )}
               />
-              <button className={styles.moreIconWrapper} onClick={() => openExport((old) => !old)}>
+              <button type="button" className={styles.moreIconWrapper} onClick={() => openExport((old) => !old)}>
                 <MoreDotsSvg className={styles.moreIcon} />
               </button>
             </div>
@@ -243,7 +243,7 @@ export default function PanelContentTablePaymentsTab({
                 </div>
               </div>
             </div>
-            <button className={`${styles.desktopOnly} ${styles.more}`} onClick={() => openExport((old) => !old)} ref={refWrapper}>
+            <button type="button" className={`${styles.desktopOnly} ${styles.more}`} onClick={() => openExport((old) => !old)} ref={refWrapper}>
               <MoreDotsSvg className={styles.moreIcon} />
             </button>
           </div>

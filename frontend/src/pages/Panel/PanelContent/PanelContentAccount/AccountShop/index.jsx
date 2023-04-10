@@ -56,21 +56,24 @@ export default function AccountShop() {
           </div>
           <div className={styles.optionsWrapper}>
             <div className={styles.option}>
-              <div className={styles.itemTitle}>Default</div>
-              {i?.id === defaultShop.id && <CheckCircle className={styles.checkCircleIcon} />}
-              {
-                i?.id !== defaultShop.id
-                && (
-                <button
-                  className={styles.checkCircleEmpty}
-                  onClnick={() => setDefaultShop(i)}
-                  type="button"
-                />
-                )
-              }
+              <label className={styles.itemTitle} htmlFor={i.id}>
+                Default
+                {i?.id === defaultShop.id && <CheckCircle className={styles.checkCircleIcon} />}
+                {
+                  i?.id !== defaultShop.id
+                  && (
+                  <input
+                    id={i.id}
+                    className={styles.checkCircleEmpty}
+                    onClick={() => setDefaultShop(i)}
+                    type="button"
+                  />
+                  )
+                }
+              </label>
             </div>
             <div className={styles.option}>
-              <button type="button" className={styles.itemTitle}>Active</button>
+              <div className={styles.itemTitle}>Active</div>
               <ToggleSwitch id={i.id} item={i} checked={i.active} onClick={() => changeStatus(i)} />
             </div>
           </div>

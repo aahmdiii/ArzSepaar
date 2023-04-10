@@ -5,7 +5,10 @@ import styles from './index.module.scss';
 
 export default function PanelContentTableStatisticsSection({ data }) {
   let total = 0;
-  data?.map((i) => (total += parseInt(i.network_total, 10)));
+  function totalAmount(i) {
+    (total += parseInt(i.network_total, 10));
+  }
+  data?.map((i) => totalAmount(i));
   return (
     <div className={styles.container}>
       <div className={styles.title}>Total amount for chosen period</div>

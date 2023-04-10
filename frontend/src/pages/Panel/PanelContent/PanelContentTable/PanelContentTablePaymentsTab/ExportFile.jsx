@@ -63,19 +63,19 @@ export default function ExportFile({ shop, openExport, ref }) {
     <div className={styles.container} ref={ref}>
       <div className={styles.itemWrapper}>
         <img src={require('../../../../../media/svg/download.svg').default} width={17} height={19} alt="" />
-        <button className={styles.item} onClick={() => openInNewTab(`${document.location.origin}/self/invoices/export/`)}>
+        <button type="button" className={styles.item} onClick={() => openInNewTab(`${document.location.origin}/self/invoices/export/`)}>
           Export (CSV)
         </button>
       </div>
       <div className={styles.itemWrapper}>
         <img src={require('../../../../../media/svg/download.svg').default} width={17} height={19} alt="" />
-        <button className={styles.item} onClick={exportXlsx}>
+        <button type="button" className={styles.item} onClick={exportXlsx}>
           Export (XLSX)
         </button>
       </div>
       <div className={styles.itemWrapper}>
         <img src={require('../../../../../media/svg/download.svg').default} width={17} height={19} alt="" />
-        <button className={styles.item} onClick={exportPDF}>
+        <button type="button" className={styles.item} onClick={exportPDF}>
           Export (PDF)
         </button>
       </div>
