@@ -60,17 +60,16 @@ def main():
             time.sleep(INTERVAL * 2)
             continue
 
-        addresses = []
-        for wallet in wallets:
-            addresses.append(wallet.address)
-
         for transaction in block.transactions:
-            if transaction["receiver"] in addresses:
-                log.info(f"found transaction ({transaction['hash']})")
-                timed_transaction = dict(transaction) | {"time": block.time}
-                async_gateway.create_deposit_and_transfer_or_loan(
-                    transaction=timed_transaction,
-                )
+            for wallet in wallets:
+                if transaction["receiver"].lower() == wallet.address.lower():
+                    if wallet.coin_code != transaction['currency']:
+                        continue
+                    log.info(f"found transaction ({transaction['hash']})")
+                    timed_transaction = dict(transaction) | {"time": block.time}
+                    async_gateway.create_deposit_and_transfer_or_loan(
+                        transaction=timed_transaction,
+                    )
 
         last_height += 1
 

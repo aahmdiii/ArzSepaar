@@ -149,6 +149,8 @@ class InvoiceSerializer(BaseSerializer):
 
 
 class PaymentSerializer(BaseSerializer):
+    coin_code: CharField = CharField(source='currency.coin.code')
+
     class Meta:
         model = Payment
         fields = [
@@ -166,6 +168,7 @@ class PaymentSerializer(BaseSerializer):
             "rate",
             "fixed_rate",
             "fee_paid_by_user",
+            "coin_code",
         ]
 
 
@@ -587,6 +590,5 @@ class SelfWithdrawalSerializer(ModelSerializer):
             "delivered_at",
             "note",
         ]
-
 
 # endregion
