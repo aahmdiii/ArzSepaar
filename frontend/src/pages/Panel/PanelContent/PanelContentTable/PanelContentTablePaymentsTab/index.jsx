@@ -44,12 +44,30 @@ function PanelContentTablePaymentsDetail({ items }) {
   );
 }
 function PanelContentTablePaymentsDetailMobile({ setItem, items }) {
+  function headMobile(item) {
+    if (item.item === 'Date') {
+      return styles.wlp;
+    }
+    if (item.item === 'Status') {
+      return styles.wmp;
+    }
+    return styles.wl;
+  }
+  function statusImage(i) {
+    if (i.status === 'Completed') {
+      return CompletedImg;
+    }
+    if (i.status === 'Expired') {
+      return CanceledImg;
+    }
+    return PendingImg;
+  }
   return (
     <div className={styles.mobileTableContainer}>
       <div className={styles.tabsWrapper}>
         {tableHeadMobile.map((item) => (
           <div
-            className={`${styles.tableHead} ${item.item === 'Date' ? styles.wlp : item.item === 'Status' ? styles.wmp : styles.wl}`}
+            className={`${styles.tableHead} ${headMobile(item)}`}
             style={{ textAlign: item.item === 'Status' ? 'center' : 'left' }}
             key={item.item}
           >
@@ -69,7 +87,7 @@ function PanelContentTablePaymentsDetailMobile({ setItem, items }) {
               </div>
               <div style={{ padding: 0 }} className={`${styles.rowItem} ${styles.wmp} ${i.status}`}>
                 <img
-                  src={i.status === 'Completed' ? CompletedImg : i.status === 'Expired' ? CanceledImg : PendingImg}
+                  src={statusImage(i)}
                   alt="horse"
                   className={styles.completedImg}
                   style={{ margin: 'auto' }}
@@ -120,7 +138,6 @@ export default function PanelContentTablePaymentsTab({
     setEndDate(end);
     const startingDate = `${start?.getFullYear()}-${(`0${Number(start?.getMonth()) + 1}`).slice(-2)}-${(`0${start?.getDate()}`).slice(-2)}`;
     const endingDate = `${end?.getFullYear()}-${(`0${Number(end?.getMonth()) + 1}`).slice(-2)}-${(`0${end?.getDate()}`).slice(-2)}T23:59:58`;
-    console.log('start,end', startingDate, endingDate);
     start ? setStartDateString(startingDate) : setStartDateString(endingDate);
     end ? setEndDateString(endingDate) : setEndDateString(startingDate);
   };
@@ -130,7 +147,6 @@ export default function PanelContentTablePaymentsTab({
   }, []);
 
   const getData = () => {
-    console.log('currencies', currencies, currency, currencies?.find((i) => i.value === currency)?.coin_name);
     if (tabs === 'Withdrawals') {
       getWithdrawals(
         defaultShop.id,

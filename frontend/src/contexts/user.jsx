@@ -17,7 +17,9 @@ const reducer = (state, action) => {
   }
 };
 
-const initializer = (arg) => console.log('USER INITIALIZED.', arg);
+const initializer = (arg) => {
+  throw ('USER INITIALIZED.', arg);
+};
 
 export const UserContext = createContext(null);
 

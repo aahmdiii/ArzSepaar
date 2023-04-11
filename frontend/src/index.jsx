@@ -3,7 +3,6 @@ import ReactDOM from 'react-dom/client';
 import './index.css';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import Panel from './pages/Panel';
-import reportWebVitals from './reportWebVitals';
 import PaymentDetails from './pages/PaymentDetails';
 import Invoice from './pages/Invoice';
 import SelectShop from './pages/SelectShop';
@@ -23,4 +22,3 @@ root.render(
     </Router>
   </React.StrictMode>,
 );
-reportWebVitals(console.log);

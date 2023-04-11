@@ -12,7 +12,7 @@ export const useGetUser = () => {
       await dispatch({ type: 'setUser', payload: { user: res.data } });
     } catch (e) {
       if (!e.response) dispatch({ type: 'error', payload: { error: e.message } });
-      else console.log(e.response.status, (dispatch({ type: 'error', payload: { error: e.response.data.error } })));
+      else throw (e.response.status, (dispatch({ type: 'error', payload: { error: e.response.data.error } })));
     }
   };
 };

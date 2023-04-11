@@ -100,7 +100,9 @@ export const getInvoices = (
     withCredentials: true,
   })
   .then((res) => res.data)
-  .catch((err) => console.log(err));
+  .catch((err) => {
+    throw (err);
+  });
 
 export const getWithdrawals = (
   shop,
@@ -116,17 +118,23 @@ export const getWithdrawals = (
     withCredentials: true,
   })
   .then((res) => res.data)
-  .catch((err) => console.log(err));
+  .catch((err) => {
+    throw (err);
+  });
 
 export const getStatistics = (endpoint) => axios
   .get(ORDERS(endpoint), { withCredentials: true })
   .then((res) => res.data)
-  .catch((err) => console.log(err));
+  .catch((err) => {
+    throw (err);
+  });
 
 export const getSessions = () => axios
   .get(SESSIONS(), { withCredentials: true })
   .then((res) => res.data)
-  .catch((err) => console.log(err));
+  .catch((err) => {
+    throw (err);
+  });
 
 // posts
 
@@ -161,10 +169,7 @@ export const getOrderInstance = (id) => axios
   .get(ORDER_INSTANCE(id), { withCredentials: true })
   .then((res) => res.data)
   .catch((err) => {
-    // if (err?.response?.data) return err.response;
     if (err?.response?.data) return { msg: err?.response, error: true };
-    // if (err?.response?.status === 403) return { error: true, msg: "Authorization failed" };
-    // else if (err?.response?.data) return { error: true, msg: err?.response?.data };
     return err;
   });
 
@@ -198,7 +203,6 @@ export const withdrawals = (data) => axios
   .post(WITHDRAWALS(data), data, { withCredentials: true })
   .then((res) => res)
   .catch((err) => {
-    console.log('catch', Object.entries(err.response?.data)[0]);
     if (err?.response?.status === 403) return { error: true, msg: 'Authorization failed' };
     if (err?.response?.data) return { error: true, msg: Object.entries(err.response?.data)[0] };
     return err;

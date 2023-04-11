@@ -26,15 +26,10 @@ APIKit.interceptors.request.use(
 APIKit.interceptors.response.use(
   (res) => res,
   (err) => {
-    if (err?.response) console.log('Axios-Error', err.response);
+    if (err?.response) throw (err.response);
     if (err.response.status) {
       store.dispatch(setError(err.response.status));
     }
-    // return Promise.reject([
-    //   err.response?.data?.statusCode,
-    //   Array.isArray(err.response?.data?.message) ?
-    //   err.response?.data?.message[0] : err.response?.data?.message,
-    // ]);
     return Promise.reject(err);
   },
 );

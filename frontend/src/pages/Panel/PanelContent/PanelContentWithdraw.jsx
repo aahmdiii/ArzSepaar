@@ -34,7 +34,6 @@ export default function PanelContentWithdraw({ value, title }) {
     withdrawals(inputs).then((res) => {
       if (res.error) {
         notify(res.msg[1][0], false);
-        console.log('error', res.msg[0], res.msg[1][0]);
       }
     });
   };

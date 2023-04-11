@@ -17,7 +17,9 @@ const reducer = (state, action) => {
   }
 };
 
-const initializer = (arg) => console.log('TRANSACTIONS INITIALIZED.', arg);
+const initializer = (arg) => {
+  throw ('TRANSACTIONS INITIALIZED.', arg);
+};
 
 export const TransactionContext = createContext(null);
 

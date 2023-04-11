@@ -13,6 +13,15 @@ const tableHead = [
 const Counter = { item: 1 };
 
 export default function PanelContentTableStatisticsDetails({ data }) {
+  function textAlign(item) {
+    if (item.title === 'Sum') {
+      return 'end';
+    }
+    if (item.title === 'Percent') {
+      return 'center';
+    }
+    return 'start';
+  }
   const { width } = useWindowDimensions();
   return (
     <div className={styles.container}>
@@ -22,7 +31,7 @@ export default function PanelContentTableStatisticsDetails({ data }) {
             className={styles.tableHead}
             style={{
               flex: item.flex,
-              textAlign: item.title === 'Sum' ? 'end' : item.title === 'Percent' ? 'center' : 'start',
+              textAlign: textAlign(item),
             }}
             key={item.title}
           >

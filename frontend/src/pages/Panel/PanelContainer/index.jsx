@@ -21,13 +21,18 @@ export default function PanelContainer({ children, className }) {
   useEffect(() => {
     getAllShops();
   }, []);
-
+  function panelContainer() {
+    if (loading) {
+      return <ActivityIndicator />;
+    }
+    if (errorScreen) {
+      return <ErrorScreen status={errorScreen} />;
+    }
+    return children;
+  }
   return (
     <div className={`${className && className}`}>
-      {
-        loading ? <ActivityIndicator />
-          : errorScreen ? <ErrorScreen status={errorScreen} /> : children
-      }
+      {panelContainer()}
     </div>
   );
 }

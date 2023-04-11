@@ -17,7 +17,9 @@ const reducer = (state, action) => {
   }
 };
 
-const initializer = (arg) => console.log('CURRENCIES INITIALIZED.', arg);
+const initializer = (arg) => {
+  throw ('CURRENCIES INITIALIZED.', arg);
+};
 
 export const CurrenciesContext = createContext(null);
 

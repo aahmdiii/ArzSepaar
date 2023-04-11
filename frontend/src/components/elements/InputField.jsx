@@ -13,6 +13,15 @@ export default function InputField({
   readOnly,
 }) {
   const [isHidden, setHidden] = useState(true);
+  function input() {
+    if (isNumber) {
+      return 'number';
+    }
+    if (isPassword && isHidden) {
+      return 'password';
+    }
+    return 'text';
+  }
   return (
     <div className={styles.inputFieldContainer} style={style}>
       <div className={styles.title}>
@@ -25,7 +34,7 @@ export default function InputField({
           readOnly={readOnly}
           onChange={(e) => setValue(e.target.value)}
           placeholder={placeholder}
-          type={isNumber ? 'number' : isPassword && isHidden ? 'password' : 'text'}
+          type={input()}
         />
         {isPassword && isHidden && (
         <HiOutlineEyeOff
