@@ -24,10 +24,11 @@ const initializer = (arg) => {
 export const UserContext = createContext(null);
 
 export function UserProvider(props) {
+  const { children } = props;
   const [user, dispatch] = useReducer(reducer, initialState, initializer);
   return (
     <UserContext.Provider value={[user, dispatch]}>
-      {props.children}
+      {children}
     </UserContext.Provider>
   );
 }

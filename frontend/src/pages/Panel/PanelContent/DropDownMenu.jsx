@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import ArrowDown from '../../../media/svg/Arrow-down.svg';
 import styles from './DropDownMenu.module.scss';
+import CheckMark from '../../../media/svg/check-mark.svg';
 
 export default function DropDownMenu({ itemsList, selectedItem, setSelectedItem }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -25,7 +26,7 @@ export default function DropDownMenu({ itemsList, selectedItem, setSelectedItem 
 
   return (
     <div className={styles.container} ref={ddWrapperRef}>
-      <button type="button" className={styles.headWrapper} onClick={() => setIsOpen(!isOpen)}>
+      <button key={Math.random()} type="button" className={styles.headWrapper} onClick={() => setIsOpen(!isOpen)}>
         <div className={styles.title}>{selectedItem || itemsList?.at(0).value}</div>
         <ArrowDown className={styles.arrowDown} />
       </button>
@@ -38,7 +39,7 @@ export default function DropDownMenu({ itemsList, selectedItem, setSelectedItem 
             type="button"
           >
             {item.value}
-            {item.value === selectedItem && <img src={require('../../../media/svg/check-mark.svg').default} alt="check" width={17} height={17} />}
+            {item.value === selectedItem && <img src={CheckMark} alt="check" width={17} height={17} />}
           </button>
         ))}
       </div>

@@ -24,10 +24,11 @@ const initializer = (arg) => {
 export const CurrenciesContext = createContext(null);
 
 export function CurrenciesProvider(props) {
+  const { children } = props;
   const [data, dispatch] = useReducer(reducer, initialState, initializer);
   return (
     <CurrenciesContext.Provider value={[data, dispatch]}>
-      {props.children}
+      {children}
     </CurrenciesContext.Provider>
   );
 }

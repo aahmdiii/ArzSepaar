@@ -5,6 +5,5 @@ export function ceilPrecised(number, precision) {
 }
 
 export function Capitalize(str) {
-  if (!str) return;
-  return str.charAt(0).toUpperCase() + str.slice(1);
+  if (str) return str.charAt(0).toUpperCase() + str.slice(1);
 }

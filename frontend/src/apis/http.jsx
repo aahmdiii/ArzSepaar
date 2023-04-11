@@ -10,14 +10,16 @@ const APIKit = axios.create({
 
 APIKit.interceptors.request.use(
   (config) => {
+    const authoredConfig = config;
+
     if (DEBUG === true) {
-      config.headers.Authorization = process.env.REACT_APP_AUTH_KEY;
+      authoredConfig.headers.Authorization = process.env.REACT_APP_AUTH_KEY;
     }
     const cookieValue = document.cookie
       .split('; ')
       .find((row) => row.startsWith('csrftoken='))
       ?.split('=')[1];
-    config.headers['X-CSRFToken'] = cookieValue;
+    authoredConfig.headers['X-CSRFToken'] = cookieValue;
     return config;
   },
   (error) => Promise.reject(error),

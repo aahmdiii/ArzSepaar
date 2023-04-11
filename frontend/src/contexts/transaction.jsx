@@ -24,10 +24,11 @@ const initializer = (arg) => {
 export const TransactionContext = createContext(null);
 
 export function TransactionProvider(props) {
+  const { children } = props;
   const [data, dispatch] = useReducer(reducer, initialState, initializer);
   return (
     <TransactionContext.Provider value={[data, dispatch]}>
-      {props.children}
+      {children}
     </TransactionContext.Provider>
   );
 }

@@ -3,7 +3,7 @@ import { useContext } from 'react';
 import { USER } from '../configs/urls';
 import { UserContext } from '../contexts/user';
 
-export const useGetUser = () => {
+export default function useGetUser() {
   const [, dispatch] = useContext(UserContext);
   return async () => {
     try {
@@ -15,4 +15,4 @@ export const useGetUser = () => {
       else throw (e.response.status, (dispatch({ type: 'error', payload: { error: e.response.data.error } })));
     }
   };
-};
+}
