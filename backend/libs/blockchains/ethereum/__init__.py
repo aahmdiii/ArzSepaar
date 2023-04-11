@@ -1,4 +1,6 @@
 import json
+import math
+from statistics import median
 from urllib.parse import urljoin
 
 from eth_abi.abi import decode
@@ -64,14 +66,21 @@ class EthereumAdapter(BlockchainAdapterInterface):
     )
 
     def __init__(
-        self, rpc_url: str, rest_url: str, api_key: str, chain_id: int, network: str
+        self,
+        rpc_url: str,
+        rest_url: str,
+        api_key: str,
+        chain_id: int,
+        network: str,
+        fee_wallet: str,
     ):
-        url = urljoin(rpc_url, api_key)
-        self.w3 = Web3(Web3.HTTPProvider(url))
+        self.w3 = Web3(Web3.HTTPProvider(rpc_url))
         self.w3.middleware_onion.inject(geth_poa_middleware, layer=0)
         self.chain_id = chain_id
         self.rest_url = rest_url
         self.network = network
+        self.fee_wallet = fee_wallet
+
         self.CONTRACT_ADDRESSES_REVERSED: dict = {
             v: k for k, v in CONTRACT_ADDRESSES[network].items()
         }
@@ -149,8 +158,6 @@ class EthereumAdapter(BlockchainAdapterInterface):
                 value=amount,
                 contract_address=contract_addresses,
             )
-            gas: Wei = Wei(self.w3.eth.estimate_gas(tx_dict))
-            tx_dict["gas"] = gas
 
         tx_signed: SignedTransaction = self.w3.eth.account.sign_transaction(
             tx_dict, account.__bytes__()
@@ -221,14 +228,38 @@ class EthereumAdapter(BlockchainAdapterInterface):
         nonce = self.w3.eth.get_transaction_count(account.address)
 
         try:
-            result = transfer_func.build_transaction(
-                {
+            if self.network == "BNB":
+                result = transfer_func.build_transaction(
+                    {
+                        "nonce": nonce,
+                        "gasPrice": self.w3.eth.gas_price,
+                        "from": account.address,
+                        "chainId": self.chain_id,
+                    }
+                )
+                gas: Wei = Wei(self.w3.eth.estimate_gas(result))
+                result["gas"] = gas
+            else:
+                gas = Wei(transfer_func.estimate_gas({
                     "nonce": nonce,
-                    "gasPrice": self.w3.eth.gas_price,
                     "from": account.address,
                     "chainId": self.chain_id,
-                }
-            )
+                }) * 2)
+
+                base_fee_per_gas = self.get_base_fee_per_gas()
+                max_priority_fee = self.w3.eth.max_priority_fee
+                next_gas_price = math.ceil(base_fee_per_gas * 1.251)
+                max_fee_oer_gas = base_fee_per_gas + max_priority_fee
+                result = transfer_func.build_transaction(
+                    {
+                        "nonce": nonce,
+                        "from": account.address,
+                        'gas': gas,
+                        'maxFeePerGas': max_fee_oer_gas,
+                        'maxPriorityFeePerGas': max_priority_fee,
+                        "chainId": self.chain_id,
+                    }
+                )
 
         except RequestsHttpError as e:
             raise Web3Error(e.response.text) from e
@@ -239,7 +270,34 @@ class EthereumAdapter(BlockchainAdapterInterface):
         gas_price = self.w3.eth.gas_price
         if not token or token == self.network:
             return 21000 * gas_price
-        return 154000 * gas_price
+
+        contract_addresses = CONTRACT_ADDRESSES[self.network][token]
+        gas = self.get_estimate_gas(contract_addresses)
+        return gas * gas_price
+
+    def get_estimate_gas(self, contract_address: str) -> int:
+        contract_address: ChecksumAddress = self.w3.to_checksum_address(
+            contract_address
+        )
+        contract: Contract = self.w3.eth.contract(
+            address=contract_address, abi=self.abi
+        )
+
+        transfer_func: ContractFunction = contract.functions.transfer(
+            "0xe61E5a84b8BD05740A635eB069597880E6533868",
+            1_000_000,
+        )
+        gas = transfer_func.estimate_gas({
+            "nonce": 0,
+            "from": self.fee_wallet,
+            "chainId": self.chain_id,
+        })
+        return gas
+
+    def get_base_fee_per_gas(self) -> int:
+        fee_history = self.w3.eth.fee_history(4, 'latest')
+        base_fee_per_gas = int(fee_history["baseFeePerGas"][0])
+        return base_fee_per_gas
 
     def get_balance(self, address: str) -> int:
         address = Web3.to_checksum_address(address)
