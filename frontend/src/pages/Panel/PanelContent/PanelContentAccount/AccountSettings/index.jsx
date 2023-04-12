@@ -31,6 +31,9 @@ export default function AccountSettings() {
     setModalOpen(true);
   };
 
+  const getProfileInfo = () => {
+    getProfile().then((res) => setProfile(res[0]));
+  };
   const recreateHandler = () => {
     showApiKeyPopup(false);
     generateToken().then((res) => {
@@ -39,10 +42,6 @@ export default function AccountSettings() {
         notify('New API Key Created!');
       }
     });
-  };
-
-  const getProfileInfo = () => {
-    getProfile().then((res) => setProfile(res[0]));
   };
 
   const setPassword = (p) => {

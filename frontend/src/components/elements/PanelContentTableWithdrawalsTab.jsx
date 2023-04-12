@@ -488,14 +488,14 @@ function PanelContentTableWithdrawalsDetail() {
         ))}
       </div>
       <div className={styles.panelContentTablePaymentsContentContainer}>
-        {mockTableData.map((item, index) => {
-          Counter.item++;
+        {mockTableData.map((item) => {
+          Counter.item += 1;
           return (
             <div
               className={`
               ${styles.panelContentTablePaymentsContentRow}
               ${Counter.item % 2 === 0 ? styles.darkBg : ''}`}
-              key={index}
+              key={Math.random()}
             >
               <div className={`
                 ${styles.panelContentTablePaymentsContent}

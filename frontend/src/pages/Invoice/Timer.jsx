@@ -3,7 +3,7 @@ import { HiOutlineClock } from 'react-icons/hi';
 import moment from 'moment';
 import styles from './Timer.module.scss';
 
-export default function Timer({ timer, setExp, completed_at }) {
+export default function Timer({ timer, setExp, completedAt }) {
   const [expired, setExpired] = useState(false);
   const [hr, setHr] = useState(0);
   const [min, setMin] = useState(0);
@@ -16,8 +16,11 @@ export default function Timer({ timer, setExp, completed_at }) {
       setExpired(true);
       setExp([]);
     }
+    // eslint-disable-next-line
     setHr(moment.duration(diff)._data.hours < 10 ? `0${moment.duration(diff)._data.hours}` : moment.duration(diff)._data.hours);
+    // eslint-disable-next-line
     setMin(moment.duration(diff)._data.minutes < 10 ? `0${moment.duration(diff)._data.minutes}` : moment.duration(diff)._data.minutes);
+    // eslint-disable-next-line
     setSec(moment.duration(diff)._data.seconds < 10 ? `0${moment.duration(diff)._data.seconds}` : moment.duration(diff)._data.seconds);
   };
 
@@ -32,7 +35,7 @@ export default function Timer({ timer, setExp, completed_at }) {
 
   let message = '';
   let time = '';
-  if (completed_at) {
+  if (completedAt) {
     message = 'Successful';
   } else if (expired) {
     message = 'Expired';

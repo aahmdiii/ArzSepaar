@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
+import moment from 'moment';
 import ActivityIndicator from '../../components/elements/LoadingPage';
 import ContainerBox from '../../components/elements/ContainerBox';
 import Footer from '../../components/elements/MainFooter';
 import Timer from './Timer';
 import 'react-toastify/dist/ReactToastify.min.css';
-import moment from 'moment';
 import { getOrder } from '../../apis';
 import { ceilPrecised } from '../../helpers/funcs';
 import styles from './index.module.scss';
@@ -80,7 +80,7 @@ export default function Invoice() {
                 timer={timer}
                 setData={setData}
                 setExp={setExpired}
-                completed_at={data.completed_at}
+                completedAt={data.completed_at}
               />
             )}
           {statusBox}

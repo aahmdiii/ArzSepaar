@@ -131,15 +131,24 @@ export default function PanelContentTablePaymentsTab({
       setCurrencies(coins);
     });
   };
-
   const setDate = (dates) => {
     const [start, end] = dates;
     setStartDate(start);
     setEndDate(end);
     const startingDate = `${start?.getFullYear()}-${(`0${Number(start?.getMonth()) + 1}`).slice(-2)}-${(`0${start?.getDate()}`).slice(-2)}`;
     const endingDate = `${end?.getFullYear()}-${(`0${Number(end?.getMonth()) + 1}`).slice(-2)}-${(`0${end?.getDate()}`).slice(-2)}T23:59:58`;
-    start ? setStartDateString(startingDate) : setStartDateString(endingDate);
-    end ? setEndDateString(endingDate) : setEndDateString(startingDate);
+
+    /* TODO: not sure if these are used anywhere, so maybe we can remove them */
+    if (start) {
+      setStartDateString(startingDate);
+    } else {
+      setStartDateString(endingDate);
+    }
+    if (end) {
+      setEndDateString(endingDate);
+    } else {
+      setEndDateString(startingDate);
+    }
   };
 
   useEffect(() => {
