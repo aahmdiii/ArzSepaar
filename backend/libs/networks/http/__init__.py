@@ -2,7 +2,7 @@ from urllib.parse import urljoin
 
 from requests import HTTPError as RequestsHTTPError, request, Response
 
-TIMEOUT = 21
+TIMEOUT = 600
 
 
 class HTTPError(RequestsHTTPError):
