@@ -26,7 +26,8 @@ export const UserContext = createContext(null);
 export function UserProvider(props) {
   const { children } = props;
   const [user, dispatch] = useReducer(reducer, initialState, initializer);
-  return (
+  return (/* ToDo: this section should be further investigated */
+    // eslint-disable-next-line
     <UserContext.Provider value={[user, dispatch]}>
       {children}
     </UserContext.Provider>

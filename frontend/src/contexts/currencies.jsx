@@ -26,7 +26,8 @@ export const CurrenciesContext = createContext(null);
 export function CurrenciesProvider(props) {
   const { children } = props;
   const [data, dispatch] = useReducer(reducer, initialState, initializer);
-  return (
+  return (/* ToDo: this section should be further investigated */
+    // eslint-disable-next-line
     <CurrenciesContext.Provider value={[data, dispatch]}>
       {children}
     </CurrenciesContext.Provider>

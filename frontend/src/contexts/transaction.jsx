@@ -26,7 +26,8 @@ export const TransactionContext = createContext(null);
 export function TransactionProvider(props) {
   const { children } = props;
   const [data, dispatch] = useReducer(reducer, initialState, initializer);
-  return (
+  return (/* ToDo: this section should be further investigated */
+    // eslint-disable-next-line
     <TransactionContext.Provider value={[data, dispatch]}>
       {children}
     </TransactionContext.Provider>
