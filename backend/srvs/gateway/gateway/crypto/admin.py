@@ -1,6 +1,7 @@
 from django.contrib import admin
 from django.contrib.admin import DateFieldListFilter
 from django.db.models import QuerySet
+from django.utils.html import format_html
 
 from backend.srvs.gateway.gateway.crypto.exceptions import (
     InvalidCurrency,
@@ -61,10 +62,17 @@ class InvoiceAdmin(admin.ModelAdmin):
         "payment_standard_received_amount",
         "status",
         "created_at",
+        "payment_link",
     )
     list_filter = ("currency", "status")
     search_fields = ("reference",)
     ordering = ("-created_at",)
+
+    def payment_link(self, obj):
+        return format_html(f'<a href="/admin/crypto/payment/{obj.payment.id}/">{obj.payment.id}</a>')
+
+    payment_link.allow_tags = True
+    payment_link.short_description = "Payment"
 
 
 @admin.register(Payment)
@@ -81,6 +89,7 @@ class PaymentAdmin(admin.ModelAdmin):
         "expired_at",
         "due_date",
         "created_at",
+        "invoice_link",
     )
     list_filter = ("currency", ("created_at", DateFieldListFilter))
     search_fields = ("id", "address")
@@ -91,6 +100,12 @@ class PaymentAdmin(admin.ModelAdmin):
         "loan_transactions",
         "repay_transactions",
     ]
+
+    def invoice_link(self, obj):
+        return format_html(f'<a href="/admin/crypto/invoice/{obj.invoice.id}/">{obj.invoice}</a>')
+
+    invoice_link.allow_tags = True
+    invoice_link.short_description = "Invoice"
 
     @admin.action(description="extract transactions")
     def extract_transactions(self, request, queryset: QuerySet):
@@ -154,10 +169,17 @@ class TransactionAdmin(admin.ModelAdmin):
         "currency",
         "block_date",
         "created_at",
+        "payment_link",
     )
     list_filter = ("currency",)
     search_fields = ("sender", "receiver", "transaction_hash")
     ordering = ("-created_at",)
+
+    def payment_link(self, obj):
+        return format_html(f'<a href="/admin/crypto/payment/{obj.payment.id}/">{obj.payment.id}</a>')
+
+    payment_link.allow_tags = True
+    payment_link.short_description = "Payment"
 
 
 @admin.register(Deposit)
