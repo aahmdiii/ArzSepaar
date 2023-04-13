@@ -67,11 +67,6 @@
     }
   }
 
-  .pageSVG {
-    width: 23px;
-    height: 23px;
-  }
-
   .pageName {
     @include none-selectable-text;
     @include medium;

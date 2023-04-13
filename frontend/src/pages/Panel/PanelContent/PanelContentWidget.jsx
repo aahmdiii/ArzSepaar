@@ -1,7 +1,7 @@
 import React from 'react';
 import CurrencyFormatter from '../../../helpers/currency-formatter';
-import ArrowRight from '../../../media/svg/arrow-right.svg';
-import GearSVG from '../../../media/svg/gear.svg';
+import { ReactComponent as ArrowRight } from '../../../media/svg/arrow-right.svg';
+import { ReactComponent as GearSVG } from '../../../media/svg/gear.svg';
 import styles from './PanelContentWidget.module.scss';
 
 export default function PanelContentWidget({
@@ -32,9 +32,9 @@ export default function PanelContentWidget({
           >
             {actionText}
             {actionText === 'Hedge fund settings' ? (
-              <GearSVG className={styles.svg} />
+              <GearSVG />
             ) : (
-              <ArrowRight className={styles.svg} />
+              <ArrowRight />
             )}
           </div>
         )}

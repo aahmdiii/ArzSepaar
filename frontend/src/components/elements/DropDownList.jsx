@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import ArrowDown from '../../media/svg/Arrow-down.svg';
+import { ReactComponent as ArrowDown } from '../../media/svg/Arrow-down.svg';
 import styles from './DropDownList.module.scss';
 
 export default function DropDownList({ title, list, setTitle }) {

@@ -4,6 +4,7 @@ import 'jspdf-autotable';
 import * as XLSX from 'xlsx';
 import { getInvoices } from '../../../../../apis';
 import styles from './ExportFile.module.scss';
+import DownloadSVG from '../../../../../media/svg/download.svg';
 
 export default function ExportFile({ shop, openExport, ref }) {
   const openInNewTab = (url) => {
@@ -62,19 +63,19 @@ export default function ExportFile({ shop, openExport, ref }) {
   return (
     <div className={styles.container} ref={ref}>
       <div className={styles.itemWrapper}>
-        <img src={require('../../../../../media/svg/download.svg').default} width={17} height={19} alt="" />
+        <img src={DownloadSVG} width={17} height={19} alt="" />
         <button type="button" className={styles.item} onClick={() => openInNewTab(`${document.location.origin}/self/invoices/export/`)}>
           Export (CSV)
         </button>
       </div>
       <div className={styles.itemWrapper}>
-        <img src={require('../../../../../media/svg/download.svg').default} width={17} height={19} alt="" />
+        <img src={DownloadSVG} width={17} height={19} alt="" />
         <button type="button" className={styles.item} onClick={exportXlsx}>
           Export (XLSX)
         </button>
       </div>
       <div className={styles.itemWrapper}>
-        <img src={require('../../../../../media/svg/download.svg').default} width={17} height={19} alt="" />
+        <img src={DownloadSVG} width={17} height={19} alt="" />
         <button type="button" className={styles.item} onClick={exportPDF}>
           Export (PDF)
         </button>

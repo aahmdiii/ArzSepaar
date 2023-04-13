@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import ArrowDown from '../../../media/svg/Arrow-down.svg';
+import { ReactComponent as ArrowDown } from '../../../media/svg/Arrow-down.svg';
 import styles from './DropDownMenu.module.scss';
 import CheckMark from '../../../media/svg/check-mark.svg';
 
@@ -28,7 +28,7 @@ export default function DropDownMenu({ itemsList, selectedItem, setSelectedItem 
     <div className={styles.container} ref={ddWrapperRef}>
       <button key={Math.random()} type="button" className={styles.headWrapper} onClick={() => setIsOpen(!isOpen)}>
         <div className={styles.title}>{selectedItem || itemsList?.at(0).value}</div>
-        <ArrowDown className={styles.arrowDown} />
+        <ArrowDown />
       </button>
       <div className={`${styles.optionsWrapper} ${isOpen ? styles.showDd : ''}`}>
         {itemsList?.map((item) => (

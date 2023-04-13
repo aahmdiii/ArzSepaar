@@ -34,7 +34,7 @@ export default function PanelSidebar({ selectedItem, setSelectedItem }) {
           {items.map(
             (itemText) => itemText !== 'Dashboard' && (
             <button type="button" className={`${styles.page} ${selectedItem === itemText ? styles.selected : ''}`} key={itemText} onClick={() => selectHandler(itemText)}>
-              <SvgGetter name={itemText} className={styles.pageSVG} />
+              <SvgGetter name={itemText} width={20} heigt={20} />
               <p className={styles.pageName}>{itemText}</p>
             </button>
             ),
@@ -51,7 +51,7 @@ export default function PanelSidebar({ selectedItem, setSelectedItem }) {
             onClick={() => logout(itemText)}
             type="button"
           >
-            <SvgGetter name={itemText} className={styles.pageSVG} />
+            <SvgGetter name={itemText} width={20} heigt={20} />
             <p className={styles.pageName}>{itemText}</p>
           </button>
           ),

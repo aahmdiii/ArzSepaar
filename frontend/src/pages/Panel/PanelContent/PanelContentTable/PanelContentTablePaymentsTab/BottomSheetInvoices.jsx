@@ -1,5 +1,5 @@
 import React from 'react';
-import MenuClose from '../../../../../media/svg/close-menu.svg';
+import { ReactComponent as MenuClose } from '../../../../../media/svg/close-menu.svg';
 import styles from './BottomSheetInvoices.module.scss';
 
 export default function BottomSheetInvoices({ item, setItem }) {

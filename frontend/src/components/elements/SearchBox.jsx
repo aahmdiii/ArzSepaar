@@ -1,5 +1,5 @@
 import React from 'react';
-import MagnifierSVG from '../../media/svg/magnifier.svg';
+import { ReactComponent as MagnifierSVG } from '../../media/svg/magnifier.svg';
 import styles from './SearchBox.module.scss';
 
 export default function SearchBox({ walletAddress, setWalletAddress, style }) {
@@ -9,7 +9,7 @@ export default function SearchBox({ walletAddress, setWalletAddress, style }) {
     }}
     >
       <div className={styles.searchBox}>
-        <MagnifierSVG className={styles.iconSearch} />
+        <MagnifierSVG />
       </div>
       <input
         className={styles.searchSection}

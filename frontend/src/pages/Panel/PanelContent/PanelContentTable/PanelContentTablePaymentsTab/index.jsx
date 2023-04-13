@@ -6,17 +6,18 @@ import 'react-datepicker/dist/react-datepicker.css';
 import CompletedImg from '../../../../../media/png/check-mark.png';
 import CanceledImg from '../../../../../media/png/uncheck-mark.png';
 import PendingImg from '../../../../../media/png/pending-mark.png';
-import ArrowRightOutline from '../../../../../media/svg/arrow-circle-right-outline.svg';
+import { ReactComponent as ArrowRightOutline } from '../../../../../media/svg/arrow-circle-right-outline.svg';
 import { getCurrencies, getInvoices, getWithdrawals } from '../../../../../apis';
 import DropDownMenu from '../../DropDownMenu';
 import { COIN_STATUS, PAYMENTS_STATUS_OPTIONS, TransactionTableHead } from '../../../../../configs/consts';
-import MoreDotsSvg from '../../../../../media/svg/more-dots-icon.svg';
+import { ReactComponent as MoreDotsSvg } from '../../../../../media/svg/more-dots-icon.svg';
 import Modal from '../../../Modal';
 import Table from './Table';
 import ExportFile from './ExportFile';
 import TransactionInfo from './TransactionInfo';
 import BottomSheetInvoices from './BottomSheetInvoices';
 import styles from './index.module.scss';
+import CalendarSVG from '../../../../../media/svg/calendar.svg';
 
 const perPage = 7;
 const tableHeadMobile = [{ item: 'Amount' }, { item: 'Status' }, { item: 'Date' }];
@@ -96,7 +97,7 @@ function PanelContentTablePaymentsDetailMobile({ setItem, items }) {
               <div className={`${styles.rowItem} ${styles.wlp}`}>{i.created_at.substring(0, 10)}</div>
               <div className={`${styles.rowItem} ${styles.wm} ${styles.section}`}>
                 <button type="button" onClick={() => setItem(i)}>
-                  <ArrowRightOutline className={styles.arrowRightOutline} />
+                  <ArrowRightOutline />
                 </button>
               </div>
             </div>
@@ -223,7 +224,7 @@ export default function PanelContentTablePaymentsTab({
                 withPortal
                 customInput={(
                   <img
-                    src={require('../../../../../media/svg/calendar.svg').default}
+                    src={CalendarSVG}
                     alt="calendar"
                     width={20}
                     height={20}
@@ -262,7 +263,7 @@ export default function PanelContentTablePaymentsTab({
                     selectsRange
                     withPortal
                     customInput={
-                      <img src={require('../../../../../media/svg/calendar.svg').default} alt="calendar" className={styles.calendar} />
+                      <img src={CalendarSVG} alt="calendar" className={styles.calendar} />
                     }
                   />
                 </div>

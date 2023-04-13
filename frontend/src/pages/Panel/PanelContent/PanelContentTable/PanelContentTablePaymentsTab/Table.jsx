@@ -1,5 +1,6 @@
 import React from 'react';
 import styles from './Table.module.scss';
+import EyeSVG from '../../../../../media/svg/eye.svg';
 
 const items = [
   {
@@ -44,7 +45,7 @@ export default function Table({ invoices, showDetails }) {
     }
     return (
       <button type="button" className={styles.details} onClick={() => showDetails(invoice)}>
-        <img src={require('../../../../../media/svg/eye.svg').default} width={25} height={20} alt="details" />
+        <img src={EyeSVG} width={25} height={20} alt="details" />
       </button>
     );
   }

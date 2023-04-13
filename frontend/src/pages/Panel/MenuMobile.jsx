@@ -42,7 +42,7 @@ export default function MenuMobile({
               }}
               type="button"
             >
-              <SvgGetter name={itemText} className={styles.pageSVG} />
+              <SvgGetter name={itemText} width={23} heigt={23} />
               <p className={styles.pageName}>{itemText}</p>
             </button>
             ),
@@ -58,7 +58,7 @@ export default function MenuMobile({
             onClick={() => (logout(itemText))}
             type="button"
           >
-            <SvgGetter name={itemText} className={styles.pageSVG} />
+            <SvgGetter name={itemText} width={23} heigt={23} />
             <p className={styles.pageName}>{itemText}</p>
           </button>
         ))}

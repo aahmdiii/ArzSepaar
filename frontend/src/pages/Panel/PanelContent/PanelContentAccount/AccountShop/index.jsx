@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { ToastContainer } from 'react-toastify';
 import { setDefault } from '../../../../../redux/app.slice';
-import CheckCircle from '../../../../../media/svg/circle-check-solid.svg';
+import { ReactComponent as CheckCircle } from '../../../../../media/svg/circle-check-solid.svg';
 import Button from '../../../../../components/elements/Button';
 import ToggleSwitch from '../../ToggleSwitch';
 import NewShop from '../../../NewShop';
@@ -58,7 +58,7 @@ export default function AccountShop() {
             <div className={styles.option}>
               <label className={styles.itemTitle} htmlFor={i.id}>
                 Default
-                {i?.id === defaultShop.id && <CheckCircle className={styles.checkCircleIcon} />}
+                {i?.id === defaultShop.id && <CheckCircle />}
                 {
                   i?.id !== defaultShop.id
                   && (
