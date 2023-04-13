@@ -20,7 +20,7 @@ export default function BoxMultiPercentage({ data }) {
           <ReactTooltip
             className={styles.reactTooltipContainer}
             id="soclose"
-            getContent={() => bar(index)}
+            getContent={(i) => bar(i)}
             place="bottom"
             effect="solid"
           />
