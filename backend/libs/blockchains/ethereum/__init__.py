@@ -1,7 +1,5 @@
 import json
 import math
-from statistics import median
-from urllib.parse import urljoin
 
 from eth_abi.abi import decode
 from eth_account.datastructures import SignedTransaction
@@ -240,23 +238,28 @@ class EthereumAdapter(BlockchainAdapterInterface):
                 gas: Wei = Wei(self.w3.eth.estimate_gas(result))
                 result["gas"] = gas
             else:
-                gas = Wei(transfer_func.estimate_gas({
-                    "nonce": nonce,
-                    "from": account.address,
-                    "chainId": self.chain_id,
-                }) * 2)
+                gas = Wei(
+                    transfer_func.estimate_gas(
+                        {
+                            "nonce": nonce,
+                            "from": account.address,
+                            "chainId": self.chain_id,
+                        }
+                    )
+                    * 2
+                )
 
                 base_fee_per_gas = self.get_base_fee_per_gas()
                 max_priority_fee = self.w3.eth.max_priority_fee
-                next_gas_price = math.ceil(base_fee_per_gas * 1.251)
+                math.ceil(base_fee_per_gas * 1.251)
                 max_fee_oer_gas = base_fee_per_gas + max_priority_fee
                 result = transfer_func.build_transaction(
                     {
                         "nonce": nonce,
                         "from": account.address,
-                        'gas': gas,
-                        'maxFeePerGas': max_fee_oer_gas,
-                        'maxPriorityFeePerGas': max_priority_fee,
+                        "gas": gas,
+                        "maxFeePerGas": max_fee_oer_gas,
+                        "maxPriorityFeePerGas": max_priority_fee,
                         "chainId": self.chain_id,
                     }
                 )
@@ -287,15 +290,17 @@ class EthereumAdapter(BlockchainAdapterInterface):
             "0xe61E5a84b8BD05740A635eB069597880E6533868",
             1_000_000,
         )
-        gas = transfer_func.estimate_gas({
-            "nonce": 0,
-            "from": self.fee_wallet,
-            "chainId": self.chain_id,
-        })
+        gas = transfer_func.estimate_gas(
+            {
+                "nonce": 0,
+                "from": self.fee_wallet,
+                "chainId": self.chain_id,
+            }
+        )
         return gas
 
     def get_base_fee_per_gas(self) -> int:
-        fee_history = self.w3.eth.fee_history(4, 'latest')
+        fee_history = self.w3.eth.fee_history(4, "latest")
         base_fee_per_gas = int(fee_history["baseFeePerGas"][0])
         return base_fee_per_gas
 

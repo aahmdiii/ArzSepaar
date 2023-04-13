@@ -88,16 +88,15 @@ class TronAdapter(BlockchainAdapterInterface):
             )
 
         txn = (
-            partial_transaction.
-            build()
+            partial_transaction.build()
             .sign(private_key_obj)
             .broadcast()
             .wait(timeout=600, solid=True)
         )
 
         if currency and currency != "TRX":
-            if txn['receipt']['result'] != "SUCCESS":
-                raise TransactionError(txn['receipt']['result'])
+            if txn["receipt"]["result"] != "SUCCESS":
+                raise TransactionError(txn["receipt"]["result"])
 
         tx_hash = txn["id"]
 

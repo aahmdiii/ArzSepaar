@@ -69,7 +69,9 @@ class InvoiceAdmin(admin.ModelAdmin):
     ordering = ("-created_at",)
 
     def payment_link(self, obj):
-        return format_html(f'<a href="/admin/crypto/payment/{obj.payment.id}/">{obj.payment.id}</a>')
+        return format_html(
+            f'<a href="/admin/crypto/payment/{obj.payment.id}/">{obj.payment.id}</a>'
+        )
 
     payment_link.allow_tags = True
     payment_link.short_description = "Payment"
@@ -79,7 +81,7 @@ class InvoiceAdmin(admin.ModelAdmin):
 class PaymentAdmin(admin.ModelAdmin):
     list_display = (
         "standard_currency",
-        "address",
+        "explorer_link",
         "rate",
         "standard_amount",
         "standard_fee",
@@ -102,10 +104,20 @@ class PaymentAdmin(admin.ModelAdmin):
     ]
 
     def invoice_link(self, obj):
-        return format_html(f'<a href="/admin/crypto/invoice/{obj.invoice.id}/">{obj.invoice}</a>')
+        return format_html(
+            f'<a href="/admin/crypto/invoice/{obj.invoice.id}/">{obj.invoice}</a>'
+        )
 
     invoice_link.allow_tags = True
     invoice_link.short_description = "Invoice"
+
+    def explorer_link(self, obj):
+        return format_html(
+            f'<a href="{obj.currency.network.explorer_url}/{obj.address}/">{obj.address}</a>'
+        )
+
+    explorer_link.allow_tags = True
+    explorer_link.short_description = "Address"
 
     @admin.action(description="extract transactions")
     def extract_transactions(self, request, queryset: QuerySet):
@@ -176,7 +188,9 @@ class TransactionAdmin(admin.ModelAdmin):
     ordering = ("-created_at",)
 
     def payment_link(self, obj):
-        return format_html(f'<a href="/admin/crypto/payment/{obj.payment.id}/">{obj.payment.id}</a>')
+        return format_html(
+            f'<a href="/admin/crypto/payment/{obj.payment.id}/">{obj.payment.id}</a>'
+        )
 
     payment_link.allow_tags = True
     payment_link.short_description = "Payment"

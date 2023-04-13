@@ -63,7 +63,7 @@ def main():
         for transaction in block.transactions:
             for wallet in wallets:
                 if transaction["receiver"].lower() == wallet.address.lower():
-                    if wallet.coin_code != transaction['currency']:
+                    if wallet.coin_code != transaction["currency"]:
                         continue
                     log.info(f"found transaction ({transaction['hash']})")
                     timed_transaction = dict(transaction) | {"time": block.time}

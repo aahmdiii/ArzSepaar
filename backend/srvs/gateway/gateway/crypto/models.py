@@ -166,6 +166,7 @@ class Network(BaseAbstractModel):
         null=True,
     )
     api: TextField[str] = TextField()
+    explorer_url: TextField[str] = TextField(null=True)
 
     objects = NetworkManager()
 
@@ -527,6 +528,7 @@ class PaymentManager(Manager):
             due_date__lt=now,
             completed_at__isnull=True,
             expired_at__isnull=True,
+            method=Payment.Method.ONLINE,
         )
 
         for payment in payments:
@@ -535,6 +537,10 @@ class PaymentManager(Manager):
 
 
 class Payment(BaseAbstractModel):
+    class Method(IntegerChoices):
+        ONLINE: int = 1
+        MANUAL: int = 2
+
     invoice: OneToOneField[Invoice] = OneToOneField(
         to=Invoice,
         on_delete=RESTRICT,
@@ -575,6 +581,11 @@ class Payment(BaseAbstractModel):
     )
     fixed_rate: BooleanField[bool] = BooleanField()
     fee_paid_by_user: BooleanField[bool] = BooleanField()
+
+    method: SmallIntegerField[int] = SmallIntegerField(
+        choices=Method.choices,
+        default=Method.ONLINE,
+    )
 
     objects = PaymentManager()
 
@@ -682,8 +693,7 @@ class Payment(BaseAbstractModel):
                 and self.enough(int(tx["amount"]))
             )
             transfer_condition = (
-                self.address == tx["sender"]
-                and self.currency.name == tx["currency"]
+                self.address == tx["sender"] and self.currency.name == tx["currency"]
             )
             loan_condition = (
                 self.currency.network.bank_wallet == tx["sender"]

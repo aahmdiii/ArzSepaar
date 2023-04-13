@@ -4,16 +4,15 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('crypto', '0006_alter_payment_completed_at_alter_payment_expired_at'),
+        ("crypto", "0006_alter_payment_completed_at_alter_payment_expired_at"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='network',
-            name='api',
-            field=models.TextField(default='api'),
+            model_name="network",
+            name="api",
+            field=models.TextField(default="api"),
             preserve_default=False,
         ),
     ]
