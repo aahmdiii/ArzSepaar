@@ -5,6 +5,7 @@ import TooltipNetwork from './TooltipNetwork';
 import styles from './index.module.scss';
 
 export default function BoxMultiPercentage({ data }) {
+  const bar = (idx) => <TooltipNetwork index={idx} data={data} />;
   return (
     <div className={styles.container}>
       {data?.map((item, index) => (
@@ -19,7 +20,7 @@ export default function BoxMultiPercentage({ data }) {
           <ReactTooltip
             className={styles.reactTooltipContainer}
             id="soclose"
-            getContent={(barIndex) => <TooltipNetwork index={barIndex} data={data} />}
+            getContent={() => bar(index)}
             place="bottom"
             effect="solid"
           />

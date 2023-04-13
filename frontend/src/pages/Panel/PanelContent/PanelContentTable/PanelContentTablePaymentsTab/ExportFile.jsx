@@ -1,5 +1,5 @@
 import React from 'react';
-import jsPDF from 'jspdf';
+import { jsPDF as JsPDF } from 'jspdf';
 import 'jspdf-autotable';
 import * as XLSX from 'xlsx';
 import { getInvoices } from '../../../../../apis';
@@ -22,7 +22,7 @@ export default function ExportFile({ shop, openExport, ref }) {
     const orientation = 'landscape'; // portrait or landscape
 
     const marginLeft = 40;
-    const doc = new jsPDF(orientation, unit, size);
+    const doc = new JsPDF(orientation, unit, size);
 
     doc.setFontSize(15);
 
