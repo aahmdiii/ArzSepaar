@@ -12,16 +12,15 @@ export default function Timer({ timer, setExp, completedAt }) {
   const timeCounter = () => {
     const now = moment();
     const diff = timer?.date.diff(now);
+    // eslint-disable-next-line
+    const data = moment.duration(diff)._data;
     if (diff < 0) {
       setExpired(true);
       setExp([]);
     }
-    // eslint-disable-next-line
-    setHr(moment.duration(diff)._data.hours < 10 ? `0${moment.duration(diff)._data.hours}` : moment.duration(diff)._data.hours);
-    // eslint-disable-next-line
-    setMin(moment.duration(diff)._data.minutes < 10 ? `0${moment.duration(diff)._data.minutes}` : moment.duration(diff)._data.minutes);
-    // eslint-disable-next-line
-    setSec(moment.duration(diff)._data.seconds < 10 ? `0${moment.duration(diff)._data.seconds}` : moment.duration(diff)._data.seconds);
+    setHr(data.hours < 10 ? `0${data.hours}` : data.hours);
+    setMin(data.minutes < 10 ? `0${data.minutes}` : data.minutes);
+    setSec(data.seconds < 10 ? `0${data.seconds}` : data.seconds);
   };
 
   useEffect(() => {
