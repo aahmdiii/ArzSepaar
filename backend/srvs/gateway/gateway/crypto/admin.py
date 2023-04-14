@@ -92,6 +92,10 @@ class PaymentAdmin(admin.ModelAdmin):
         "due_date",
         "created_at",
         "invoice_link",
+        "deposits_count",
+        "loans_count",
+        "transfers_count",
+        "repays_count",
     )
     list_filter = ("currency", ("created_at", DateFieldListFilter))
     search_fields = ("id", "address")

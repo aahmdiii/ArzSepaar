@@ -5,49 +5,21 @@ from django.db import migrations
 network_explorer_urls = [
     {
         "name": "Bitcoin",
-        "explorer_url": "https://www.blockchain.com/explorer/addresses/btc"
+        "explorer_url": "https://www.blockchain.com/explorer/addresses/btc",
     },
-    {
-        "name": "Ethereum",
-        "explorer_url": "https://etherscan.io/address"
-
-    },
-    {
-        "name": "Binance Smart Chain",
-        "explorer_url": "https://bscscan.com/address"
-    },
-    {
-        "name": "Ripple",
-        "explorer_url": "https://xrpscan.com/account"
-    },
-    {
-        "name": "Dogecoin",
-        "explorer_url": "https://blockchair.com/dogecoin/address"
-    },
-    {
-        "name": "Litecoin",
-        "explorer_url": "https://blockchair.com/litecoin/address"
-    },
-    {
-        "name": "Tron",
-        "explorer_url": "https://tronscan.org/#/address"
-    },
-    {
-        "name": "Monero",
-        "explorer_url": ""
-    },
+    {"name": "Ethereum", "explorer_url": "https://etherscan.io/address"},
+    {"name": "Binance Smart Chain", "explorer_url": "https://bscscan.com/address"},
+    {"name": "Ripple", "explorer_url": "https://xrpscan.com/account"},
+    {"name": "Dogecoin", "explorer_url": "https://blockchair.com/dogecoin/address"},
+    {"name": "Litecoin", "explorer_url": "https://blockchair.com/litecoin/address"},
+    {"name": "Tron", "explorer_url": "https://tronscan.org/#/address"},
+    {"name": "Monero", "explorer_url": ""},
     {
         "name": "Bitcoin Cash",
-        "explorer_url": "https://blockchair.com/bitcoin-cash/address"
+        "explorer_url": "https://blockchair.com/bitcoin-cash/address",
     },
-    {
-        "name": "Zcash",
-        "explorer_url": "https://blockchair.com/zcash/address"
-    },
-    {
-        "name": "Dash",
-        "explorer_url": "https://blockchair.com/dash/address"
-    },
+    {"name": "Zcash", "explorer_url": "https://blockchair.com/zcash/address"},
+    {"name": "Dash", "explorer_url": "https://blockchair.com/dash/address"},
 ]
 
 

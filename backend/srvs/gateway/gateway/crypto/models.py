@@ -664,6 +664,30 @@ class Payment(BaseAbstractModel):
         raise NotImplementedError()
 
     @property
+    def deposits_count(self) -> int:
+        if not self.deposits.exists():
+            return 0
+        return len(self.deposits.all())
+
+    @property
+    def transfers_count(self) -> int:
+        if not self.transfers.exists():
+            return 0
+        return len(self.transfers.all())
+
+    @property
+    def loans_count(self) -> int:
+        if not self.loans.exists():
+            return 0
+        return len(self.loans.all())
+
+    @property
+    def repays_count(self) -> int:
+        if not self.repays.exists():
+            return 0
+        return len(self.repays.all())
+
+    @property
     def async_blockchain_adapter(self) -> AsyncBlockchainAdapter:
         return self.currency.async_blockchain_adapter
 
