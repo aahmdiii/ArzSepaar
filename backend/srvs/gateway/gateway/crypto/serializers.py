@@ -105,7 +105,6 @@ class CoinSerializer(BaseSerializer):
             "price",
             "fluctuate",
             "decimals",
-            "disable",
         ]
 
 
@@ -121,6 +120,7 @@ class CurrencySerializer(ModelSerializer):
             "coin_code",
             "network",
             "fee",
+            "disable",
         ]
 
 

@@ -199,8 +199,10 @@ class CoinViewSet(ModelViewSet):
         _ = request
         del request
 
-        coins = Coin.objects.filter(disable=False)
+        coins = Coin.objects.all()
         for coin in coins:
+            if not Currency.objects.filter(coin=coin, disable=False).exists():
+                continue
             price: int = coin_market_cap.get_currency_price(coin.code)
             coin.price = price
             coin.save()
@@ -258,8 +260,7 @@ class CurrencyViewSet(ModelViewSet):
         del request
 
         currencies = Currency.objects.filter(
-            coin__disable=False,
-            network__disable=False,
+            disable=False,
         )
         for currency in currencies:
             blockchain = currency.blockchain_adapter
@@ -382,7 +383,7 @@ class PaymentViewSet(ModelViewSet):
         serializer_class=EmptySerializer,
         filterset_fields={
             "created_at": ["lt", "gt"],
-            "currency__coin__disable": ["exact"],
+            "currency__disable": ["exact"],
         },
         pagination_class=None,
     )
@@ -408,7 +409,7 @@ class PaymentViewSet(ModelViewSet):
         del request
 
         payments: list[Payment] = Payment.objects.filter(
-            currency__coin__disable=False
+            currency__disable=False
         ).order_by("-created_at")
         for payment in payments:
             try:
@@ -427,7 +428,7 @@ class PaymentViewSet(ModelViewSet):
         _ = request
         del request
 
-        payments = Payment.objects.filter(currency__coin__disable=False).order_by(
+        payments = Payment.objects.filter(currency__disable=False).order_by(
             "-created_at"
         )
         for payment in payments:
@@ -447,7 +448,7 @@ class PaymentViewSet(ModelViewSet):
         _ = request
         del request
 
-        payments = Payment.objects.filter(currency__coin__disable=False).order_by(
+        payments = Payment.objects.filter(currency__disable=False).order_by(
             "-created_at"
         )
         for payment in payments:
@@ -543,8 +544,10 @@ class PublicInvoiceViewSet(RetrieveModelMixin, GenericViewSet):
 
         network: Network = validated_data["currency"].network
 
-        if validated_data["currency"].coin.disable:
-            raise DisabledCoin("selected coin is disable please select another coin")
+        if validated_data["currency"].disable:
+            raise DisabledCoin(
+                "selected currency is disable please select another coin"
+            )
 
         if not FAKE_WALLET:
             try:
@@ -583,7 +586,7 @@ class PublicCurrencyViewSet(ReadOnlyModelViewSet):
     serializer_class = PublicCurrencySerializer
     filter_backends = [DjangoFilterBackend]
     filterset_fields = {
-        "coin__disable": ["exact"],
+        "disable": ["exact"],
     }
 
 

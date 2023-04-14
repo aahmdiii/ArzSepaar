@@ -45,9 +45,8 @@ class CoinAdmin(admin.ModelAdmin):
         "price",
         "decimals",
         "fluctuate",
-        "disable",
     )
-    list_filter = ("disable", "networks")
+    list_filter = ("networks",)
     search_fields = ("name", "code")
     ordering = ("name",)
 
@@ -167,11 +166,10 @@ class NetworkAdmin(admin.ModelAdmin):
     list_display = (
         "name",
         "native_coin",
-        "disable",
         "loan_amount",
         "token_standard",
     )
-    list_filter = ("name", "disable")
+    list_filter = ("name",)
     search_fields = ("name",)
     ordering = ("name",)
 
@@ -222,7 +220,13 @@ class RepayAdmin(TransactionAdmin):
 
 @admin.register(Currency)
 class CurrencyAdmin(admin.ModelAdmin):
-    list_display = ("name", "coin", "network", "fee")
-    list_filter = ("coin", "network")
+    list_display = (
+        "name",
+        "coin",
+        "network",
+        "fee",
+        "disable",
+    )
+    list_filter = ("coin", "network", "disable")
     search_fields = ("name",)
     ordering = ("name",)

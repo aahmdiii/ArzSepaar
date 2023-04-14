@@ -155,7 +155,6 @@ class Network(BaseAbstractModel):
     )
     hot_wallet: TextField[str] = TextField()
     bank_wallet: TextField[str] = TextField(null=True)
-    disable: BooleanField[bool] = BooleanField(default=False, null=False)
     loan_amount: DecimalField[Decimal] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
@@ -205,7 +204,6 @@ class Coin(BaseAbstractModel):
         default=0,
     )
     decimals: SmallIntegerField[int] = SmallIntegerField()
-    disable: BooleanField[bool] = BooleanField(default=False, null=False)
     networks: ManyToManyField[List[Network]] = ManyToManyField(
         to=Network,
         related_name="currencies",
@@ -245,6 +243,7 @@ class Currency(BaseAbstractModel):
         decimal_places=CRYPTO_DECIMAL_PLACES,
         default=0,
     )
+    disable: BooleanField[bool] = BooleanField(default=False, null=False)
 
     def __str__(self) -> str:
         return self.name
@@ -944,7 +943,7 @@ class Deposit(TransactionAbstractModel):
 
     def save(self, *args, **kwargs):
         self.fill_payment(address=self.receiver)
-        payment:Payment = self.payment
+        payment: Payment = self.payment
 
         if not payment.enough(self.amount):
             raise DustTransaction()
