@@ -14,6 +14,12 @@ class InvalidCurrency(APIException):
     default_code = "invalid_currency"
 
 
+class MultipleDeposit(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "this payment already have deposit"
+    default_code = "multiple_deposit"
+
+
 class InsufficientNativeCurrency(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "not enough native currency"

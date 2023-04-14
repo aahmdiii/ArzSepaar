@@ -53,6 +53,7 @@ from backend.srvs.gateway.gateway.crypto.exceptions import (
     InvalidCurrency,
     InsufficientNativeCurrency,
     DustTransaction,
+    MultipleDeposit,
 )
 from backend.srvs.gateway.gateway.crypto.settings import (
     CRYPTO_DECIMAL_PLACES,
@@ -943,13 +944,16 @@ class Deposit(TransactionAbstractModel):
 
     def save(self, *args, **kwargs):
         self.fill_payment(address=self.receiver)
-        payment = self.payment
+        payment:Payment = self.payment
 
         if not payment.enough(self.amount):
             raise DustTransaction()
 
         if payment.currency != self.currency:
             raise InvalidCurrency()
+
+        if payment.deposits.exists():
+            raise MultipleDeposit()
 
         super().save(*args, **kwargs)
 

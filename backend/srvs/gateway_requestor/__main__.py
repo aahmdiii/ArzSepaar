@@ -35,6 +35,9 @@ def callback(request: Request):
                 if "transaction is dust" in e.strerror:
                     log.warn(f"transaction is dust {transaction}")
                     return
+                if "this payment already have deposit" in e.strerror:
+                    log.warn(f"this payment already have deposit {transaction}")
+                    return
                 raise e
         case "create_transfer_and_repay":
             try:
