@@ -267,7 +267,9 @@ class TronAdapter(BlockchainAdapterInterface):
         amount = int(transaction["value"])
         sender = transaction["from"]
         receiver = transaction["to"]
-        currency = CONTRACT_ADDRESSES_REVERSED[transaction["token_info"]["address"]]
+        currency = CONTRACT_ADDRESSES_REVERSED.get(transaction["token_info"]["address"])
+        if not currency:
+            return
         hash_ = transaction["transaction_id"]
         time = int(transaction["block_timestamp"] / 1000)
         return {
