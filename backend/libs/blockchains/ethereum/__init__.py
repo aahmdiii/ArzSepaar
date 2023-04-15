@@ -12,6 +12,7 @@ from web3.contract import Contract
 from web3.contract.contract import ContractFunction
 from web3.middleware import geth_poa_middleware
 from web3.types import Wei, TxData
+from web3.exceptions import InvalidTransaction
 
 from backend.libs.blockchains.ethereum.exceptions import (
     NetworkError,
@@ -163,7 +164,10 @@ class EthereumAdapter(BlockchainAdapterInterface):
 
         tx: HexBytes = self.w3.eth.send_raw_transaction(tx_signed.rawTransaction)
         tx_hash: HexStr = self.w3.to_hex(tx)
+        receipt = self.w3.eth.wait_for_transaction_receipt(transaction_hash=tx_hash, timeout=600)
 
+        if receipt.status != 1:
+            raise InvalidTransaction("Invalid transaction")
         return str(tx_hash)
 
     def _parse_transaction(self, transaction: TxData) -> HashedTransaction | None:
