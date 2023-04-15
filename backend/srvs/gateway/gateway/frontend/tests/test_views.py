@@ -2,7 +2,7 @@ import os
 from copy import deepcopy
 from unittest import mock
 
-from django.http.response import HttpResponseRedirect
+from django.http.response import HttpResponseBase
 from django.test import (
     TestCase,
     Client,
@@ -171,14 +171,13 @@ class TestViews(TestCase):
             "Please enter a correct username and password. Note that both fields may be case-sensitive."
         )
 
-    def _signup_without_captcha(self, payload: dict) -> HttpResponseRedirect:
+    def _signup_without_captcha(self, payload: dict) -> HttpResponseBase:
         return self._post_without_captcha(reverse('signup'), payload)
 
-    def _signin_without_captcha(self, payload: dict) -> HttpResponseRedirect:
+    def _signin_without_captcha(self, payload: dict) -> HttpResponseBase:
         return self._post_without_captcha(reverse('login'), payload)
 
-    def _post_without_captcha(self, url: str, payload: dict) -> HttpResponseRedirect:
-        response = None
+    def _post_without_captcha(self, url: str, payload: dict) -> HttpResponseBase:
         with mock.patch.dict(os.environ, {"RECAPTCHA_TESTING": "True"}):
             response = self.client.post(url, payload)
         return response
