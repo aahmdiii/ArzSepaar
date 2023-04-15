@@ -55,15 +55,15 @@ export default function Table({ invoices, showDetails }) {
         <thead>
           <tr>
             {items.map((ele) => (
-              <th>{ele.title}</th>
+              <th key={Math.random()}>{ele.title}</th>
             ))}
           </tr>
         </thead>
         <tbody>
           {invoices?.map((invoice) => (
-            <tr>
+            <tr key={Math.random()}>
               {items.map((item) => (
-                <td className={styles[invoice[item.value]]}>
+                <td key={Math.random()} className={styles[invoice[item.value]]}>
                   {record(item, invoice)}
                 </td>
               ))}

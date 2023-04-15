@@ -35,7 +35,7 @@ export default function DropDownMenu({ itemsList, selectedItem, setSelectedItem 
           <button
             className={`${styles.option} ${styles.item} ${item.value === selectedItem && styles.itemSelected}`}
             onClick={() => dropdownOnClickHandler(item)}
-            key={item.id}
+            key={item.id + Math.random()}
             type="button"
           >
             {item.value}
