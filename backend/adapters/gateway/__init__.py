@@ -78,6 +78,7 @@ class GatewayAdapter:
             wallet.address = payment["address"]
             wallet.private_key = payment["private_key"]
             wallet.coin_code = payment["coin_code"]
+            wallet.currency_name = payment["currency_name"]
             wallets.append(wallet)
 
         return wallets

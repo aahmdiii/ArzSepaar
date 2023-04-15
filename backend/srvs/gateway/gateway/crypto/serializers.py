@@ -150,6 +150,7 @@ class InvoiceSerializer(BaseSerializer):
 
 class PaymentSerializer(BaseSerializer):
     coin_code: CharField = CharField(source="currency.coin.code")
+    currency_name: CharField = CharField(source="currency.name")
 
     class Meta:
         model = Payment
@@ -169,6 +170,7 @@ class PaymentSerializer(BaseSerializer):
             "fixed_rate",
             "fee_paid_by_user",
             "coin_code",
+            "currency_name",
         ]
 
 
