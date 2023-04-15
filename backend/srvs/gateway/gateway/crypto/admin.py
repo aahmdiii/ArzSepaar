@@ -1,4 +1,4 @@
-from django.contrib import admin
+from django.contrib import admin, messages
 from django.contrib.admin import DateFieldListFilter
 from django.db.models import QuerySet
 from django.utils.html import format_html
@@ -6,6 +6,8 @@ from django.utils.html import format_html
 from backend.srvs.gateway.gateway.crypto.exceptions import (
     InvalidCurrency,
     InsufficientNativeCurrency,
+    MultipleDeposit,
+    DustTransaction,
 )
 from backend.srvs.gateway.gateway.crypto.models import (
     Coin,
@@ -124,10 +126,13 @@ class PaymentAdmin(admin.ModelAdmin):
 
     @admin.action(description="extract transactions")
     def extract_transactions(self, request, queryset: QuerySet):
-        _ = request
-        del request
         for payment in queryset:
-            payment.extract_transaction()
+            try:
+                payment.extract_transaction()
+            except (MultipleDeposit, DustTransaction, InvalidCurrency) as e:
+                messages.warning(request, str(e))
+            except Exception as e:
+                messages.error(request, str(e))
 
     @admin.action(description="transfer transactions")
     def transfer_transactions(self, request, queryset: QuerySet):
