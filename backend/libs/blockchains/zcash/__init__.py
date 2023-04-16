@@ -37,7 +37,7 @@ class ZcashAdapter(BlockchainAdapterInterface):
     def __init__(
         self,
         api_key: str,
-        network: Literal["zcash", "testnet"] = "bitcoin",
+        network: Literal["zcash", "testnet"] = "zcash",
     ):
         self.api_key = api_key
         self.network = network

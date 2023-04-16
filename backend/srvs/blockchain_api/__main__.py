@@ -1,9 +1,10 @@
 import uvicorn
+
 from starlette.applications import Starlette
 
-from backend.srvs.tron_api.api.errors import exception_handlers
-from backend.srvs.tron_api.api.routes import routes
-from backend.srvs.tron_api.settings import DEBUG, PORT
+from backend.srvs.blockchain_api.api.errors import exception_handlers
+from backend.srvs.blockchain_api.api.routes import routes
+from backend.srvs.blockchain_api.settings import DEBUG, PORT
 
 app = Starlette(
     debug=DEBUG,

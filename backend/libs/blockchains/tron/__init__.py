@@ -1,5 +1,3 @@
-from typing import Literal
-
 from tronpy import Tron as TronPy  # type: ignore
 from tronpy.abi import trx_abi
 from tronpy.keys import (  # type: ignore
@@ -27,8 +25,8 @@ CONTRACT_ADDRESSES_REVERSED: dict = {v: k for k, v in CONTRACT_ADDRESSES.items()
 
 
 class TronAdapter(BlockchainAdapterInterface):
-    def __init__(self, api_key: str, network: Literal["mainnet", "nile"] = "mainnet"):
-        self.client = TronPy(HTTPProvider(api_key=api_key), network=network)
+    def __init__(self, api_key: str):
+        self.client = TronPy(HTTPProvider(api_key=api_key), network="mainnet")
         headers = {
             "Tron-Pro-Api-Key": api_key,
         }
