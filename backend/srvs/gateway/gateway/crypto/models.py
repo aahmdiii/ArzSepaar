@@ -526,7 +526,7 @@ class PaymentManager(Manager):
         now = timezone.now()
         payments = self.get_queryset().filter(
             due_date__lt=now,
-            completed_at__isnull=True,
+            received_amount=0,
             expired_at__isnull=True,
             method=Payment.Method.ONLINE,
         )
