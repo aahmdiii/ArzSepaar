@@ -564,7 +564,6 @@ class Payment(BaseAbstractModel):
     )
     address: TextField[str] = TextField(unique=True, db_index=True)
     private_key: TextField[str] = TextField()
-    completed_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
     expired_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
     due_date: DateTimeField[datetime] = DateTimeField(null=True)
     fee: DecimalField[Decimal] = DecimalField(
@@ -957,8 +956,6 @@ class Deposit(TransactionAbstractModel):
         super().save(*args, **kwargs)
 
         payment.received_amount += self.amount
-        if payment.received_amount >= payment.amount:
-            payment.completed_at = timezone.now()
 
         payment.save()
 

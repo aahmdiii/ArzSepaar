@@ -55,7 +55,7 @@ class Command(BaseCommand):
         for _ in range(count):
             now = timezone.now()
             created_at = now - datetime.timedelta(days=randint(1, 15))
-            completed_at = created_at + datetime.timedelta(minutes=randint(1, 59))
+            execution_at = created_at + datetime.timedelta(minutes=randint(1, 59))
 
             # create payment
             withdraw = {
@@ -78,11 +78,11 @@ class Command(BaseCommand):
             is_successful = uniform(0, 100) > self.UNSUCCESSFUL_RATE
             if is_successful:
                 withdraw["status"] = Withdrawal.Status.COMPLETED
-                withdraw["delivered_at"] = completed_at
+                withdraw["delivered_at"] = execution_at
                 withdraw["transaction_hash"] = get_sample_string(80)
             else:
                 withdraw["status"] = Withdrawal.Status.FAILED
-                withdraw["failed_at"] = completed_at
+                withdraw["failed_at"] = execution_at
 
             withdraw_obj = Withdrawal(**withdraw)
             withdraw_obj.save()

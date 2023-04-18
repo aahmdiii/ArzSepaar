@@ -284,7 +284,7 @@ class PaymentViewSet(ModelViewSet):
         "address": ["exact"],
         "currency__network__native_coin__code": ["exact"],
         "created_at": ["gt"],
-        "completed_at": ["isnull"],
+        "received_amount": ["exact"],
         "expired_at": ["isnull"],
         "due_date": ["lt", "gt"],
     }

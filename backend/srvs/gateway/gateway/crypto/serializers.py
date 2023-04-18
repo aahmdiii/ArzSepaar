@@ -162,7 +162,6 @@ class PaymentSerializer(BaseSerializer):
             "received_amount",
             "address",
             "private_key",
-            "completed_at",
             "expired_at",
             "due_date",
             "fee",
@@ -338,7 +337,6 @@ class PublicPaymentSerializer(BaseSerializer):
             "amount",
             "fee",
             "due_date",
-            "completed_at",
         ]
 
 

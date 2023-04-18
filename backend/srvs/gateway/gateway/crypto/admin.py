@@ -88,7 +88,6 @@ class PaymentAdmin(admin.ModelAdmin):
         "standard_fee",
         "standard_received_amount",
         "standard_outcome_amount",
-        "completed_at",
         "expired_at",
         "due_date",
         "created_at",

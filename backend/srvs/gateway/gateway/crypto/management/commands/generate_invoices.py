@@ -69,7 +69,6 @@ class Command(BaseCommand):
         }
 
         payment_template = {
-            "completed_at": None,
             "expired_at": None,
         }
 
@@ -134,11 +133,7 @@ class Command(BaseCommand):
             deposit_obj.save()
             payment_obj.received_crypto = received_amount
 
-            if is_successful:
-                payment_obj.completed_at = init_at + datetime.timedelta(
-                    minutes=randint(3, 15)
-                )
-            else:
+            if not is_successful:
                 payment_obj.expired_at = init_at + datetime.timedelta(
                     minutes=randint(16, 20)
                 )

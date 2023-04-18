@@ -17,7 +17,7 @@ class PaymentFilter(TypedDict, total=False):
     due_date__gt: str
     address: str
     expired_at__isnull: str
-    completed_at__isnull: str
+    received_amount: int
 
 
 class GatewayAdapter:
@@ -68,7 +68,7 @@ class GatewayAdapter:
                 "currency__network__native_coin__code": network,
                 "due_date__gt": now,
                 "expired_at__isnull": "true",
-                "completed_at__isnull": "true",
+                "received_amount": 0,
             },
         )
 

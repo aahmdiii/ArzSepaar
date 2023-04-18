@@ -164,7 +164,9 @@ class EthereumAdapter(BlockchainAdapterInterface):
 
         tx: HexBytes = self.w3.eth.send_raw_transaction(tx_signed.rawTransaction)
         tx_hash: HexStr = self.w3.to_hex(tx)
-        receipt = self.w3.eth.wait_for_transaction_receipt(transaction_hash=tx_hash, timeout=600)
+        receipt = self.w3.eth.wait_for_transaction_receipt(
+            transaction_hash=tx_hash, timeout=600
+        )
 
         if receipt.status != 1:
             raise InvalidTransaction("Invalid transaction")
