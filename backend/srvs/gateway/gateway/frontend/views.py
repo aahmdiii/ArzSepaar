@@ -1,3 +1,5 @@
+from typing import Any
+
 from django.contrib.auth.views import (
     LoginView as DjangoLoginView,
     RedirectURLMixin,
@@ -7,7 +9,9 @@ from django.http import (
 )
 from django.shortcuts import (
     render,
+    redirect,
 )
+from django.urls import reverse
 from django.views.generic.edit import CreateView
 from rest_framework.authtoken.models import Token
 
@@ -43,6 +47,11 @@ class SignUpView(RedirectURLMixin, CreateView):
 
 class LoginView(DjangoLoginView):
     form_class = UserLoginForm
+
+    def render_to_response(self, context: dict[str, Any], **response_kwargs: Any) -> HttpResponse:
+        if self.request.user.is_authenticated:
+            return redirect(reverse("panel"))
+        return super().render_to_response(context, **response_kwargs)
 
 
 def en_index(request):
