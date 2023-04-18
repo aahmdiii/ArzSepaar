@@ -23,31 +23,33 @@ const transactionDetails = [
 ];
 export default function TransactionInfo({ invoices }) {
   function details(item) {
-    if (invoices[item.value]) {
-      if (item.value === 'payment_fixed_rate' || item.value === 'payment_fee_paid_by_user') {
-        return Capitalize(invoices[item.value]?.toString()) || '';
-      }
-      if (item.value === 'created_at' || item.value === 'modified_at' || item.value === 'deposited_at') {
-        if (invoices[item.value]) {
-          return `${invoices[item.value]?.substring(0, 10)}, ${invoices[item.value]?.substring(11, 16)}`;
-        }
-        return '';
-      }
-      return invoices[item.value]?.toString() || '';
-    }
-    if (item?.value === 'amount') {
-      return invoices.currency;
-    }
     if (item.title === 'Type') {
       return 'crypto2crypto';
     }
-    if (item.value === 'payment_outcome_amount' || item.value === 'payment_received_amount' || item.value === 'payment_amount') {
-      if (invoices[item.value]) {
-        return invoices.payment_currency || '';
-      }
-      return '';
+    if (!invoices[item.value]) {
+      return '-';
     }
-    return '-';
+
+    let cleanedValued;
+    if (item.value === 'payment_fixed_rate' || item.value === 'payment_fee_paid_by_user') {
+      cleanedValued = Capitalize(invoices[item.value].toString());
+    } else if (item.value === 'created_at' || item.value === 'modified_at' || item.value === 'deposited_at') {
+      cleanedValued = `${invoices[item.value].substring(0, 10)}, ${invoices[item.value].substring(11, 16)}`;
+    } else {
+      cleanedValued = invoices[item.value].toString();
+    }
+
+    if (item.value === 'amount') {
+      cleanedValued += ` ${invoices.currency}`;
+    } else if (
+      item.value === 'payment_outcome_amount'
+      || item.value === 'payment_received_amount'
+      || item.value === 'payment_amount'
+    ) {
+      cleanedValued += ` ${invoices.payment_currency}`;
+    }
+
+    return cleanedValued;
   }
 
   return (
