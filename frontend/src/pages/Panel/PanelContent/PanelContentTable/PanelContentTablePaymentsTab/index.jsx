@@ -127,7 +127,7 @@ export default function PanelContentTablePaymentsTab({
 
   const getCurrenciesData = () => {
     getCurrencies().then((res) => {
-      const coins = res.results.map((prev) => ({ ...item, value: prev.name }));
+      const coins = res.results.map((prev) => ({ ...prev, value: prev.name }));
       coins.unshift({ id: 0, value: 'All currencies', code: null });
       setCurrencies(coins);
     });
@@ -269,11 +269,18 @@ export default function PanelContentTablePaymentsTab({
                 </div>
               </div>
             </div>
-            <button type="button" className={`${styles.desktopOnly} ${styles.more}`} onClick={() => openExport((old) => !old)} ref={refWrapper}>
+            <button type="button" className={`${styles.desktopOnly} ${styles.more}`} onClick={() => openExport((old) => !old)}>
               <MoreDotsSvg className={styles.moreIcon} />
             </button>
           </div>
-          {openedExport && <ExportFile shop={defaultShop} openExport={openExport} />}
+          {openedExport && (
+          <div ref={refWrapper}>
+            <ExportFile
+              shop={defaultShop}
+              openExport={openExport}
+            />
+          </div>
+          )}
         </div>
       </div>
       <PanelContentTablePaymentsDetail items={items} defaultShop={defaultShop} />

@@ -31,11 +31,12 @@ export default function DropDownMenu({ itemsList, selectedItem, setSelectedItem 
         <ArrowDown />
       </button>
       <div className={`${styles.optionsWrapper} ${isOpen ? styles.showDd : ''}`}>
+
         {itemsList?.map((item) => (
           <button
             className={`${styles.option} ${styles.item} ${item.value === selectedItem && styles.itemSelected}`}
             onClick={() => dropdownOnClickHandler(item)}
-            key={item.id + Math.random()}
+            key={Math.random()}
             type="button"
           >
             {item.value}

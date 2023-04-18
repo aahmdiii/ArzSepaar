@@ -39,10 +39,10 @@ export const NETWORK_PERCENTAGE = (gt) => `${BASE_URL()}/shops/${getShopId()}/ne
 export const ORDERS = (endpoint) => `${BASE_URL()}/shops/${getShopId()}/${endpoint}/`;
 export const INVOICES_PER_PAGE = (shop, perPage, page, status, currency, reference, startDateString, endDateString) => `${BASE_URL()}/invoices/?shop=${shop}&ordering=-created_at&limit=${perPage}&offset=${
   (page - 1) * perPage
-}&payment__currency=${currency}&reference=${reference}&status=${status}&created_at__gt=${startDateString}&created_at__lt=${endDateString}`;
+}&payment__currency=${currency}&payment__address=${reference}&status=${status}&created_at__gt=${startDateString}&created_at__lt=${endDateString}`;
 export const WITHDRAWALS_PER_PAGE = (shop, perPage, page, status, currency, reference, startDateString, endDateString) => `${BASE_URL()}/withdrawals/?order__shop=${shop}&ordering=-created_at&limit=${perPage}&offset=${
   (page - 1) * perPage
-}&currency__code=${currency}&order__reference=${reference}&order__status=${status}&created_at__gt=${startDateString}&created_at__lt=${endDateString}`;
+}&currency__code=${currency}&payment__address=${reference}&order__status=${status}&created_at__gt=${startDateString}&created_at__lt=${endDateString}`;
 
 export const SESSIONS = () => `${BASE_URL()}/sessions/?shop=${getShopId()}`;
 export const CREATE_WITH_PASSWORD = () => `${BASE_URL()}/shops/create-with-password/?shop=${getShopId()}`;
