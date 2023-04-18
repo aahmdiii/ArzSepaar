@@ -7,9 +7,9 @@ from tronpy.keys import (  # type: ignore
 )
 from tronpy.providers import HTTPProvider  # type: ignore
 from tronpy.tron import Contract, TransactionBuilder  # type: ignore
-from tronpy.exceptions import TransactionError
+from tronpy.exceptions import TransactionError, BlockNotFound, BadAddress
 
-from backend.libs.blockchains.tron.exceptions import NetworkError
+from backend.types.exceptions import NetworkError, BlockNotFoundError, InvalidAddress
 from backend.libs.networks.http import HTTPError
 from backend.libs.networks.rest import Rest
 from backend.types import (
@@ -49,22 +49,25 @@ class TronAdapter(BlockchainAdapterInterface):
         return self.client.get_latest_block_number()
 
     def get_block(self, *, height=None):
-        raw_block = self.client.get_block(id_or_num=height)
-        block_timestamp_ms = raw_block["block_header"]["raw_data"]["timestamp"]
-        block_timestamp = block_timestamp_ms / 1000
-        transactions = []
-        for transaction in raw_block["transactions"]:
-            tx = self._parse_transaction(transaction)
-            if not tx:
-                continue
-            transactions.append(tx)
+        try:
+            raw_block = self.client.get_block(id_or_num=height)
+            block_timestamp_ms = raw_block["block_header"]["raw_data"]["timestamp"]
+            block_timestamp = block_timestamp_ms / 1000
+            transactions = []
+            for transaction in raw_block["transactions"]:
+                tx = self._parse_transaction(transaction)
+                if not tx:
+                    continue
+                transactions.append(tx)
 
-        block = Block()
-        block.height = raw_block["block_header"]["raw_data"]["number"]
-        block.time = block_timestamp
-        block.transactions = transactions
+            block = Block()
+            block.height = raw_block["block_header"]["raw_data"]["number"]
+            block.time = block_timestamp
+            block.transactions = transactions
 
-        return block
+            return block
+        except BlockNotFound as e:
+            raise BlockNotFoundError("block not found") from e
 
     def send_tx(
         self, *, priv_key, sender, receiver, amount, currency=None, memo: int = None
@@ -190,8 +193,8 @@ class TronAdapter(BlockchainAdapterInterface):
         try:
             balance = self.client.get_account_balance(address)
             return int(balance * 1000000)
-        except:  # TODO: limit this exception
-            raise Exception("address not found")  # TODO: raise a custom error
+        except BadAddress as e:
+            raise InvalidAddress("invalid address") from e
 
     def get_contract_estimate_gas(self, contract_address) -> int:
         parameters = self.client.get_chain_parameters()

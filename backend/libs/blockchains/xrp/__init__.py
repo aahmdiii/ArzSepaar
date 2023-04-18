@@ -8,8 +8,8 @@ from xrpl.models.requests import Ledger
 from xrpl.wallet import Wallet as XRPWallet
 
 from backend.types import BlockchainAdapterInterface, Wallet, Block, TimedTransaction
-from backend.libs.blockchains.xrp.exceptions import (
-    BlockNotValidatedError,
+from backend.types.exceptions import (
+    BlockNotFoundError,
     InsufficientBalanceError,
 )
 
@@ -39,7 +39,7 @@ class XRPAdapter(BlockchainAdapterInterface):
             Ledger(ledger_index=height - 4, transactions=True, expand=True)
         )
         if not response.result["validated"]:
-            raise BlockNotValidatedError()
+            raise BlockNotFoundError()
 
         _transactions = []
         for transaction in response.result["ledger"]["transactions"]:

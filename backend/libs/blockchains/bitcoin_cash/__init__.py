@@ -10,7 +10,7 @@ from backend.types import (
     HashedTransaction,
     TimedTransaction,
 )
-from backend.libs.blockchains.bitcoin_cash.exceptions import (
+from backend.types.exceptions import (
     NowNodesError,
     BlockNotFoundError,
     NetworkError,

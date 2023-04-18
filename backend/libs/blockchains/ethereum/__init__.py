@@ -12,12 +12,13 @@ from web3.contract import Contract
 from web3.contract.contract import ContractFunction
 from web3.middleware import geth_poa_middleware
 from web3.types import Wei, TxData
-from web3.exceptions import InvalidTransaction
+from web3.exceptions import InvalidTransaction, BlockNotFound
 
-from backend.libs.blockchains.ethereum.exceptions import (
+from backend.types.exceptions import (
     NetworkError,
     NowNodesError,
-    Web3Error,
+    BlockNotFoundError,
+    BlockChainError, InvalidAddress,
 )
 from backend.libs.networks.http import HTTPError
 from backend.libs.networks.rest import Rest
@@ -101,25 +102,28 @@ class EthereumAdapter(BlockchainAdapterInterface):
         return block_number
 
     def get_block(self, *, height: int = None) -> Block:
-        if not height:
-            height = self.get_height()
+        try:
+            if not height:
+                height = self.get_height()
 
-        raw_block = self.w3.eth.get_block(height, full_transactions=True)
-        block_timestamp_ms = raw_block["timestamp"]
-        block_timestamp = block_timestamp_ms
-        transactions = []
-        for transaction in raw_block["transactions"]:
-            tx = self._parse_transaction(transaction)
-            if not tx:
-                continue
-            transactions.append(tx)
+            raw_block = self.w3.eth.get_block(height, full_transactions=True)
+            block_timestamp_ms = raw_block["timestamp"]
+            block_timestamp = block_timestamp_ms
+            transactions = []
+            for transaction in raw_block["transactions"]:
+                tx = self._parse_transaction(transaction)
+                if not tx:
+                    continue
+                transactions.append(tx)
 
-        block = Block()
-        block.height = raw_block["number"]
-        block.time = block_timestamp
-        block.transactions = transactions
+            block = Block()
+            block.height = raw_block["number"]
+            block.time = block_timestamp
+            block.transactions = transactions
 
-        return block
+            return block
+        except BlockNotFound as e:
+            raise BlockNotFoundError("block not found") from e
 
     def send_tx(
         self,
@@ -271,7 +275,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
                 )
 
         except RequestsHttpError as e:
-            raise Web3Error(e.response.text) from e
+            raise BlockChainError(e.response.text) from e
 
         return result
 
@@ -311,9 +315,12 @@ class EthereumAdapter(BlockchainAdapterInterface):
         return base_fee_per_gas
 
     def get_balance(self, address: str) -> int:
-        address = Web3.to_checksum_address(address)
-        balance = self.w3.eth.get_balance(address)
-        return balance
+        try:
+            address = Web3.to_checksum_address(address)
+            balance = self.w3.eth.get_balance(address)
+            return balance
+        except ValueError as e:
+            raise InvalidAddress("invalid address") from e
 
     def get_transactions(self, address: str) -> list[TimedTransaction]:
         result = self._rest_get(f"address/{address}?details=txs")

@@ -18,5 +18,5 @@ class NetworkError(Exception):
     pass
 
 
-class Web3Error(Exception):
+class InvalidAddress(Exception):
     pass
