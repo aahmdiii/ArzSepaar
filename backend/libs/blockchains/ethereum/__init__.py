@@ -18,7 +18,8 @@ from backend.types.exceptions import (
     NetworkError,
     NowNodesError,
     BlockNotFoundError,
-    BlockChainError, InvalidAddress,
+    BlockChainError,
+    InvalidAddress,
 )
 from backend.libs.networks.http import HTTPError
 from backend.libs.networks.rest import Rest
