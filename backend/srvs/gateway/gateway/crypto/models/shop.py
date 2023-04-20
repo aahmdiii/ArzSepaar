@@ -16,7 +16,7 @@ from backend.srvs.gateway.gateway.crypto.models._abstract_base import BaseAbstra
 from backend.srvs.gateway.gateway.account.models import User
 from backend.srvs.gateway.gateway.crypto.settings import (
     PERCENTAGE_MAX_DIGITS,
-    PERCENTAGE_DECIMAL_PLACES
+    PERCENTAGE_DECIMAL_PLACES,
 )
 
 

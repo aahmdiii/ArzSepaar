@@ -5,7 +5,9 @@ from django.db.models import (
     Manager,
     DecimalField,
     RESTRICT,
-    TextField, OneToOneField, Model,
+    TextField,
+    OneToOneField,
+    Model,
 )
 
 from backend.adapters.blockchain import AsyncBlockchainAdapter, BlockchainAdapter

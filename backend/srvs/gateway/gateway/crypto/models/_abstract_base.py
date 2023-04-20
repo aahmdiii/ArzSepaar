@@ -6,7 +6,8 @@ from uuid import uuid4
 from django.db.models import (
     Model,
     UUIDField,
-    DateTimeField, )
+    DateTimeField,
+)
 
 
 class BaseAbstractModel(Model):

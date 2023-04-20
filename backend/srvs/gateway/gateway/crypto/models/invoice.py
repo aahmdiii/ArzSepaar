@@ -2,15 +2,33 @@ from __future__ import annotations
 from decimal import Decimal
 from datetime import timedelta
 
-from django.db.models import Manager, IntegerChoices, ForeignKey, RESTRICT, DecimalField, SmallIntegerField, TextField, \
-    Model, Sum, Min, Count, DateTimeField
+from django.db.models import (
+    Manager,
+    IntegerChoices,
+    ForeignKey,
+    RESTRICT,
+    DecimalField,
+    SmallIntegerField,
+    TextField,
+    Model,
+    Sum,
+    Min,
+    Count,
+    DateTimeField,
+)
 from django.utils import timezone
 
 from backend.adapters.hooker import HookerAdapter
 from backend.srvs.gateway.gateway.crypto.models._abstract_base import BaseAbstractModel
 from backend.srvs.gateway.gateway.crypto.models import Shop, Currency
-from backend.srvs.gateway.gateway.crypto.settings import CRYPTO_MAX_DIGITS, CRYPTO_DECIMAL_PLACES, \
-    PERCENTAGE_MAX_DIGITS, PERCENTAGE_DECIMAL_PLACES, RABBIT_URL, HOOKER_QUEUE
+from backend.srvs.gateway.gateway.crypto.settings import (
+    CRYPTO_MAX_DIGITS,
+    CRYPTO_DECIMAL_PLACES,
+    PERCENTAGE_MAX_DIGITS,
+    PERCENTAGE_DECIMAL_PLACES,
+    RABBIT_URL,
+    HOOKER_QUEUE,
+)
 from backend.srvs.gateway.gateway.crypto.utils import random_reference
 
 hooker = HookerAdapter(rabbit_url=RABBIT_URL, queue=HOOKER_QUEUE)
@@ -197,7 +215,7 @@ class Invoice(BaseAbstractModel):
 
     @property
     def standard_amount(self) -> float:
-        return float(self.amount / (10 ** self.currency.coin.decimals))
+        return float(self.amount / (10**self.currency.coin.decimals))
 
     @property
     def payment(self) -> "Payment":

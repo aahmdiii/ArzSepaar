@@ -593,3 +593,45 @@ class SelfWithdrawalSerializer(ModelSerializer):
 
 
 # endregion
+
+
+# region provider
+class ProviderInvoiceSerializer(BaseInvoiceSerializer):
+    created_at: DateTimeField = DateTimeField(read_only=True)
+    modified_at: DateTimeField = DateTimeField(read_only=True)
+    description: CharField = CharField(read_only=True)
+    payment_address: CharField = CharField(read_only=True)
+    payment_currency: CharField = CharField(
+        read_only=True,
+        source="payment_currency_name",
+    )
+    payment_amount: DecimalField = DecimalField(
+        read_only=True,
+        source="payment_standard_amount",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
+    payment_received_amount: DecimalField = DecimalField(
+        read_only=True,
+        source="payment_standard_received_amount",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
+    payment_outcome_amount: DecimalField = DecimalField(
+        read_only=True,
+        source="payment_standard_outcome_amount",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
+    payment_fixed_rate: BooleanField = BooleanField(read_only=True)
+    payment_fee_paid_by_user: BooleanField = BooleanField(read_only=True)
+    payment_rate: DecimalField = DecimalField(
+        read_only=True,
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
+    deposit_hash: CharField = CharField(read_only=True)
+    deposited_at: DateTimeField = DateTimeField(read_only=True)
+
+
+# endregion

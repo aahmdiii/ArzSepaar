@@ -96,6 +96,7 @@ from backend.srvs.gateway.gateway.crypto.serializers import (
     ExchangeSerializer,
     SelfExchangeSerializer,
     SelfTempInvoiceSerializer,
+    ProviderInvoiceSerializer,
 )
 from backend.srvs.gateway.gateway.crypto.settings import (
     PRICE_DECIMALS,
@@ -1008,6 +1009,29 @@ class SelfWithdrawalViewSet(
         )
 
         return Response(serializer.data)
+
+
+# endregion
+
+
+# region Provider
+
+
+class ProviderInvoiceViewSet(ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated]
+    throttle_scope = "provider"
+    queryset = Invoice.objects.all()
+    serializer_class = ProviderInvoiceSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "shop": ["exact"],
+        "payment__currency__coin__code": ["exact"],
+        "payment__address": ["exact"],
+        "status": ["exact"],
+        "payment__currency": ["exact"],
+        "created_at": ["gt", "lt"],
+    }
+    ordering_fields = ["created_at"]
 
 
 # endregion

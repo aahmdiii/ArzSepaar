@@ -1,4 +1,6 @@
-from backend.srvs.gateway.gateway.crypto.models._abstract_transaction import TransactionAbstractModel
+from backend.srvs.gateway.gateway.crypto.models._abstract_transaction import (
+    TransactionAbstractModel,
+)
 
 
 class Loan(TransactionAbstractModel):

@@ -2,7 +2,6 @@ from typing import (
     List,
     Optional,
 )
-from backend.srvs.gateway.gateway.settings import GATEWAY_TYPE
 
 from django.conf import settings
 from django.contrib import admin
@@ -44,20 +43,25 @@ from backend.srvs.gateway.gateway.crypto.views import (
     RepayViewSet,
     SelfExchangeViewSet,
     ExchangeViewSet,
+    ProviderInvoiceViewSet,
 )
 from backend.srvs.gateway.gateway.health.views import liveness
+from backend.srvs.gateway.gateway.settings import GATEWAY_TYPE
 
 _api_router: BaseRouter
 api_router: BaseRouter
 self_router: BaseRouter
+provider_router: BaseRouter
 if settings.DEBUG:
     _api_router = routers.DefaultRouter()
     api_router = routers.DefaultRouter()
     self_router = routers.DefaultRouter()
+    provider_router = routers.DefaultRouter()
 else:
     _api_router = routers.SimpleRouter()
     api_router = routers.SimpleRouter()
     self_router = routers.SimpleRouter()
+    provider_router = routers.SimpleRouter()
 
 _api_router.register(r"shops", ShopViewSet, basename="_shops")
 _api_router.register(r"coins", CoinViewSet, basename="_currencies")
@@ -89,6 +93,10 @@ self_router.register(r"deposits", SelfDepositViewSet, basename="self_deposits")
 self_router.register(r"withdrawals", SelfWithdrawalViewSet, basename="self_withdrawals")
 self_router.register(r"exchanges", SelfExchangeViewSet, basename="self_exchanges")
 
+provider_router.register(
+    "invoices", ProviderInvoiceViewSet, basename="provider_invoices"
+)
+
 urlpatterns: List[URLPattern | URLResolver]
 urlpatterns = [
     path("liveness/", liveness),
@@ -102,6 +110,12 @@ if GATEWAY_TYPE in ["PUBLIC", "ALL"]:
         path("", include("django.contrib.auth.urls")),
         path("api/", include(api_router.urls)),
         path("self/", include(self_router.urls)),
+    ]
+if GATEWAY_TYPE in ["PROVIDER", "ALL"]:
+    urlpatterns += [
+        path("", include("backend.srvs.gateway.gateway.frontend.urls")),
+        path("", include("django.contrib.auth.urls")),
+        path("provider/", include(provider_router.urls)),
     ]
 if GATEWAY_TYPE in ["ADMIN", "ALL"]:
     from drf_yasg import openapi

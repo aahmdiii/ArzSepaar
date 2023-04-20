@@ -2,17 +2,26 @@ from __future__ import annotations
 from decimal import Decimal
 from datetime import datetime
 
-from django.db.models import ForeignKey, RESTRICT, TextField, DecimalField, DateTimeField
+from django.db.models import (
+    ForeignKey,
+    RESTRICT,
+    TextField,
+    DecimalField,
+    DateTimeField,
+)
 from django.shortcuts import get_object_or_404
 
 from backend.srvs.gateway.gateway.crypto.models import Currency
 from backend.srvs.gateway.gateway.crypto.models._abstract_base import BaseAbstractModel
-from backend.srvs.gateway.gateway.crypto.settings import CRYPTO_MAX_DIGITS, CRYPTO_DECIMAL_PLACES
+from backend.srvs.gateway.gateway.crypto.settings import (
+    CRYPTO_MAX_DIGITS,
+    CRYPTO_DECIMAL_PLACES,
+)
 
 
 class TransactionAbstractModel(BaseAbstractModel):
     payment: ForeignKey = ForeignKey(
-        to='Payment',
+        to="Payment",
         on_delete=RESTRICT,
         db_index=True,
         related_name="%(class)ss",
@@ -33,7 +42,7 @@ class TransactionAbstractModel(BaseAbstractModel):
 
     def fill_payment(self, **query):
         payment = get_object_or_404(
-            'Payment',
+            "Payment",
             **query,
         )
         self.payment = payment

@@ -5,21 +5,41 @@ from time import sleep
 from typing import List
 
 from django.db import IntegrityError
-from django.db.models import Manager, IntegerChoices, OneToOneField, RESTRICT, ForeignKey, DecimalField, TextField, \
-    DateTimeField, BooleanField, SmallIntegerField, ManyToManyField, Sum
+from django.db.models import (
+    Manager,
+    IntegerChoices,
+    OneToOneField,
+    RESTRICT,
+    ForeignKey,
+    DecimalField,
+    TextField,
+    DateTimeField,
+    BooleanField,
+    SmallIntegerField,
+    ManyToManyField,
+    Sum,
+)
 from django.utils import timezone
 
 from backend.adapters.blockchain import AsyncBlockchainAdapter, BlockchainAdapter
-from backend.srvs.gateway.gateway.crypto.exceptions import InsufficientNativeCurrency, InvalidCurrency, DustTransaction
-from backend.srvs.gateway.gateway.crypto.models import (Invoice, Currency)
+from backend.srvs.gateway.gateway.crypto.exceptions import (
+    InsufficientNativeCurrency,
+    InvalidCurrency,
+    DustTransaction,
+)
+from backend.srvs.gateway.gateway.crypto.models import Invoice, Currency
 from backend.srvs.gateway.gateway.crypto.models.deposit import Deposit
 from backend.srvs.gateway.gateway.crypto.models.transfer import Transfer
 from backend.srvs.gateway.gateway.crypto.models.repay import Repay
 from backend.srvs.gateway.gateway.crypto.models.loan import Loan
 
 from backend.srvs.gateway.gateway.crypto.models._abstract_base import BaseAbstractModel
-from backend.srvs.gateway.gateway.crypto.settings import CRYPTO_MAX_DIGITS, CRYPTO_DECIMAL_PLACES, ROUND_DECIMAL, \
-    INVOICE_EXPIRATION
+from backend.srvs.gateway.gateway.crypto.settings import (
+    CRYPTO_MAX_DIGITS,
+    CRYPTO_DECIMAL_PLACES,
+    ROUND_DECIMAL,
+    INVOICE_EXPIRATION,
+)
 
 
 class PaymentManager(Manager):
@@ -255,7 +275,7 @@ class Payment(BaseAbstractModel):
 
     def standardize_crypto(self, crypto_amount: Decimal) -> float:
         decimals: int = self.currency.coin.decimals
-        return float(crypto_amount / (10 ** decimals))
+        return float(crypto_amount / (10**decimals))
 
     def transfer(self):
         if not self.currency.native and not self.loans.exists():
@@ -317,10 +337,10 @@ class Payment(BaseAbstractModel):
         fee = self.currency.fee
 
         native_rate = self.currency.network.native_coin.price
-        fee_fiat = fee * native_rate / 10 ** self.currency.network.native_coin.decimals
+        fee_fiat = fee * native_rate / 10**self.currency.network.native_coin.decimals
 
         rate = self.currency.coin.price
-        currency_fiat = amount * rate / 10 ** self.currency.coin.decimals
+        currency_fiat = amount * rate / 10**self.currency.coin.decimals
 
         return fee_fiat < currency_fiat
 
@@ -347,8 +367,8 @@ class Payment(BaseAbstractModel):
                 fee += native_currency.fee * 2
 
                 # Convert decimal points from native coin to payment coin
-                fee = fee / 10 ** currency.network.native_coin.decimals
-                fee = fee * 10 ** currency.coin.decimals
+                fee = fee / 10**currency.network.native_coin.decimals
+                fee = fee * 10**currency.coin.decimals
 
             # We calculate exchange rate between invoice currency and payment
             # currency and store it, because it is going to change over time.
@@ -357,8 +377,8 @@ class Payment(BaseAbstractModel):
 
             # This the base amount of the payment, without fee and commission
             base_amount = (
-                (invoice.amount / (10 ** invoice.currency.coin.decimals))
-                * 10 ** self.currency.coin.decimals
+                (invoice.amount / (10**invoice.currency.coin.decimals))
+                * 10**self.currency.coin.decimals
                 * rate
             )
             native_rate = currency.network.native_coin.price / currency.coin.price
@@ -367,7 +387,7 @@ class Payment(BaseAbstractModel):
             decimal_diff = currency.coin.decimals - ROUND_DECIMAL
             denominator = 1
             if decimal_diff > 0:
-                denominator = 10 ** decimal_diff
+                denominator = 10**decimal_diff
 
             # We have to consider exchange rate between native coin and coin
             # because "fee" currency is same as native coin

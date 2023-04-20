@@ -16,7 +16,7 @@ from backend.srvs.gateway.gateway.crypto.models.coin import Coin
 from backend.srvs.gateway.gateway.crypto.models.network import Network
 from backend.srvs.gateway.gateway.crypto.settings import (
     CRYPTO_MAX_DIGITS,
-    CRYPTO_DECIMAL_PLACES
+    CRYPTO_DECIMAL_PLACES,
 )
 
 

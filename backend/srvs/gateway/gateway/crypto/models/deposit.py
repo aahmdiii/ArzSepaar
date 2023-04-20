@@ -1,9 +1,15 @@
 from __future__ import annotations
 from django.db.models import BigIntegerField
 
-from backend.srvs.gateway.gateway.crypto.exceptions import DustTransaction, InvalidCurrency, MultipleDeposit
+from backend.srvs.gateway.gateway.crypto.exceptions import (
+    DustTransaction,
+    InvalidCurrency,
+    MultipleDeposit,
+)
 
-from backend.srvs.gateway.gateway.crypto.models._abstract_transaction import TransactionAbstractModel
+from backend.srvs.gateway.gateway.crypto.models._abstract_transaction import (
+    TransactionAbstractModel,
+)
 
 
 class Deposit(TransactionAbstractModel):

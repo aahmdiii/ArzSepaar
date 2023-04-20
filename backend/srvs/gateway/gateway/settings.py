@@ -129,6 +129,7 @@ REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_RATES": {
         "public": f"{env.int('PUBLIC_RATE_LIMIT', 1)}/min",
         "self": f"{env.int('SELF_RATE_LIMIT', 3)}/min",
+        "provider": f"{env.int('PROVIDER_RATE_LIMIT', 5)}/min",
     },
 }
 if DEBUG:
@@ -153,7 +154,7 @@ REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
 # Authentication
 AUTH_USER_MODEL = "account.User"
 LOGIN_URL = "/login/"
-LOGIN_REDIRECT_URL = "/panel/"
+LOGIN_REDIRECT_URL = env.str("LOGIN_REDIRECT_URL", "/panel/")
 LOGOUT_REDIRECT_URL = "/"
 if not DEBUG:
     AUTH_PASSWORD_VALIDATORS = [

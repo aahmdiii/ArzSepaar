@@ -124,6 +124,39 @@ services:
     depends_on:
       - postgres
       - rabbit
+  gateway-support:
+    image: ${REGISTRY_URL}/gateway:${DEV_IMAGE_TAG}
+    command: [ "/bin/bash","-c","bin/manage.pex migrate && /bin/manage.pex runserver 0:8080 --noreload" ]
+    restart: always
+    ports:
+      - "0.0.0.0:8003:8080"
+    environment:
+      - DEBUG=${DEBUG:-false}
+      - DISABLE_WITHDRAW=${DEBUG:-false}
+      - DISABLE_CSRF=${DISABLE_CSRF:-false}
+      - SECRET_KEY=${SECRET_KEY?}
+      - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
+      - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
+      - DATABASES_NAME=gateway
+      - DATABASES_USER=${DATABASES_USER?}
+      - DATABASES_PASSWORD=${DATABASES_PASSWORD?}
+      - DATABASES_HOST=postgres
+      - DATABASES_BACKEND=postgres
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - WITHDRAW_RABBIT_QUEUE=withdrawals
+      - HOOKER_QUEUE=hooks
+      - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
+      - SELF_RATE_LIMIT=${SELF_RATE_LIMIT?}
+      - BINANCE_API_URL=http://binance-api/
+      - COIN_MARKET_CAP_API_URL=https://pro-api.coinmarketcap.com/
+      - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
+      - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
+      - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
+      - GATEWAY_TYPE=PROVIDER
+      - LOGIN_REDIRECT_URL=/support-panel/
+    depends_on:
+      - postgres
+      - rabbit
   btc-api:
     image: ${REGISTRY_URL}/blockchain-api:${DEV_IMAGE_TAG}
     restart: always

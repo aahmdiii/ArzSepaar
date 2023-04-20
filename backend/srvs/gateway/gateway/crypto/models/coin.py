@@ -5,17 +5,19 @@ from typing import List
 from django.db.models import (
     Manager,
     DecimalField,
-    RESTRICT,
-    TextField, OneToOneField, Model, SmallIntegerField, ManyToManyField,
+    TextField,
+    Model,
+    SmallIntegerField,
+    ManyToManyField,
 )
 
-from backend.adapters.blockchain import AsyncBlockchainAdapter, BlockchainAdapter
 from backend.srvs.gateway.gateway.crypto.models import Network
 from backend.srvs.gateway.gateway.crypto.models._abstract_base import BaseAbstractModel
 from backend.srvs.gateway.gateway.crypto.settings import (
-    CRYPTO_MAX_DIGITS,
-    CRYPTO_DECIMAL_PLACES,
-    RABBIT_URL, PERCENTAGE_MAX_DIGITS, PERCENTAGE_DECIMAL_PLACES, PRICE_MAX_DIGITS, PRICE_DECIMALS,
+    PERCENTAGE_MAX_DIGITS,
+    PERCENTAGE_DECIMAL_PLACES,
+    PRICE_MAX_DIGITS,
+    PRICE_DECIMALS,
 )
 
 
@@ -54,4 +56,4 @@ class Coin(BaseAbstractModel):
 
     @property
     def standard_price(self) -> float:
-        return self.price / 10 ** PRICE_DECIMALS
+        return self.price / 10**PRICE_DECIMALS

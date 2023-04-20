@@ -1,7 +1,6 @@
 import json
 from time import sleep
 from typing import Callable
-from datetime import datetime, timedelta
 
 import pika
 from pika import spec
@@ -46,27 +45,29 @@ class RabbitAdapter:
 
         self.queue = queue
 
-        self.channel.exchange_declare(exchange='dlx', exchange_type='direct')
+        self.channel.exchange_declare(exchange="dlx", exchange_type="direct")
 
-        self.delay_queue = self.queue + '-delay'
+        self.delay_queue = self.queue + "-delay"
         delay_queue_args = {
-            'x-message-ttl': 5000,
-            'x-dead-letter-exchange': 'amq.direct',
-            'x-dead-letter-routing-key': self.queue
+            "x-message-ttl": 5000,
+            "x-dead-letter-exchange": "amq.direct",
+            "x-dead-letter-routing-key": self.queue,
         }
-        self.channel.queue_declare(queue=self.delay_queue, arguments=delay_queue_args, durable=True)
-        self.channel.queue_bind(exchange='dlx', queue=self.delay_queue)
+        self.channel.queue_declare(
+            queue=self.delay_queue, arguments=delay_queue_args, durable=True
+        )
+        self.channel.queue_bind(exchange="dlx", queue=self.delay_queue)
 
-        self.dl_queue = self.queue + '-dl'
+        self.dl_queue = self.queue + "-dl"
         self.channel.queue_declare(queue=self.dl_queue, durable=True)
-        self.channel.queue_bind(exchange='dlx', queue=self.dl_queue)
+        self.channel.queue_bind(exchange="dlx", queue=self.dl_queue)
 
         queue_args = {
-            'x-dead-letter-exchange': 'dlx',
-            'x-dead-letter-routing-key': self.delay_queue
+            "x-dead-letter-exchange": "dlx",
+            "x-dead-letter-routing-key": self.delay_queue,
         }
         self.channel.queue_declare(queue=self.queue, durable=True, arguments=queue_args)
-        self.channel.queue_bind(exchange='amq.direct', queue=queue)
+        self.channel.queue_bind(exchange="amq.direct", queue=queue)
 
     @property
     def channel(self):
@@ -107,18 +108,19 @@ class RabbitAdapter:
                 log.error(
                     f"queue={method.routing_key} message={body_str} error={e}",
                 )
-                if (properties.headers.get('x-death') is None or
-                    properties.headers.get('x-death')[0].get('count') < 5
+                if (
+                    properties.headers.get("x-death") is None
+                    or properties.headers.get("x-death")[0].get("count") < 5
                 ):
                     channel.basic_reject(method.delivery_tag, requeue=False)
                 else:
                     channel.basic_publish(
-                        exchange='dlx',
+                        exchange="dlx",
                         routing_key=self.dl_queue,
                         body=body,
                         properties=pika.BasicProperties(
                             delivery_mode=pika.spec.PERSISTENT_DELIVERY_MODE,
-                        )
+                        ),
                     )
                     channel.basic_ack(delivery_tag=method.delivery_tag)
 
