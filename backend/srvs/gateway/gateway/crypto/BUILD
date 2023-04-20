@@ -1,6 +1,7 @@
 python_sources(
     dependencies=[
         "backend/srvs/gateway/gateway/crypto/migrations",
+        "backend/srvs/gateway/gateway/crypto/models",
         "backend/srvs/gateway/gateway/crypto/fixtures",
         "backend/srvs/gateway/gateway/crypto/management/commands",
         "backend/libs/rabbit",
