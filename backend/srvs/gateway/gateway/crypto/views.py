@@ -876,20 +876,17 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         url_path="default",
     )
     def default(self, request: Request, pk=None) -> Response:
-        try:
-            Shop.objects.get(id=pk)
-        except ValidationError:
-            return Response(None, status=status.HTTP_404_NOT_FOUND)
+        shop: Shop = get_object_or_404(Shop, pk=pk)
 
         # set all shops to not default
         Shop.objects.filter(owner=request.user).update(default=False)
 
         # set selected shop to default
-        instance = Shop.objects.get(id=pk)
-        instance.default = True
-        instance.save()
+        shop.default = True
+        shop.active = True
+        shop.save()
 
-        serializer = SelfShopSerializer(instance, many=False)
+        serializer = SelfShopSerializer(shop, many=False)
         return Response(serializer.data)
 
     @action(
