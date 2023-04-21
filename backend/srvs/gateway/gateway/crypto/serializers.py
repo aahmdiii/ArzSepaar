@@ -435,6 +435,10 @@ class SelfShopNetworkPercentageSerializer(Serializer):
     )
 
 
+class SelfShopChangeStateSerializer(Serializer):
+    active: BooleanField = BooleanField()
+
+
 class SelfShopGenerateInvoiceSerializer(Serializer):
     amount: FloatField = FloatField(
         min_value=1,

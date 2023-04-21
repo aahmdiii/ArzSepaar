@@ -54,3 +54,9 @@ class DisabledCoin(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "disabled coin"
     default_code = "disabled_coin"
+
+
+class DeactivateDefaultShopException(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "default shop can't deactivate"
+    default_code = "deactivate_shop"

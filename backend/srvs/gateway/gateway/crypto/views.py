@@ -49,6 +49,7 @@ from backend.srvs.gateway.gateway.crypto.exceptions import (
     InsufficientNativeCurrency,
     InvalidCurrency,
     DisabledCoin,
+    DeactivateDefaultShopException,
 )
 from backend.srvs.gateway.gateway.crypto.models import (
     Coin,
@@ -96,6 +97,7 @@ from backend.srvs.gateway.gateway.crypto.serializers import (
     ExchangeSerializer,
     SelfExchangeSerializer,
     SelfTempInvoiceSerializer,
+    SelfShopChangeStateSerializer,
     ProviderInvoiceSerializer,
 )
 from backend.srvs.gateway.gateway.crypto.settings import (
@@ -693,6 +695,23 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
     def get_queryset(self) -> QuerySet:
         user = self.request.user
         return Shop.objects.filter(owner=user).all()
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=SelfShopChangeStateSerializer,
+        url_path="change-state",
+    )
+    def change_state(self, request: Request, pk=None) -> Response:
+        shop: Shop = get_object_or_404(Shop, pk=pk)
+        if shop.default:
+            raise DeactivateDefaultShopException()
+        serializer = SelfShopChangeStateSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+        shop.active = validated_data["active"]
+        shop.save()
+        return Response(data=validated_data)
 
     @action(
         detail=True,
