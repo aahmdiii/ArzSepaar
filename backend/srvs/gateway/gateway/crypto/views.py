@@ -2,7 +2,6 @@ import csv
 import datetime
 from datetime import timedelta
 
-
 # TODO: Replace Django exceptions with DRF ones
 from django.core.exceptions import ObjectDoesNotExist
 from django.core.exceptions import ValidationError
@@ -14,6 +13,7 @@ from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django_filters.rest_framework import DjangoFilterBackend
+from drf_ip_restrictions import AllowedIpList
 from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.filters import OrderingFilter
@@ -1018,7 +1018,7 @@ class SelfWithdrawalViewSet(
 
 
 class ProviderInvoiceViewSet(ReadOnlyModelViewSet):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, AllowedIpList]
     throttle_scope = "provider"
     queryset = Invoice.objects.all()
     serializer_class = ProviderInvoiceSerializer

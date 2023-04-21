@@ -15,12 +15,12 @@ SECRET_KEY = env.str(
     "SECRET_KEY",
     default="NLzN1V2y3NKf6kMt1NuV9dFobI2e4d5j6i9p1yXkVFLmF4fErgsJ2",
 )
-ALLOWED_HOSTS_LIST = (env.list("ALLOWED_HOSTS", default=[]),)
+ALLOWED_HOSTS_LIST = env.list("ALLOWED_HOSTS", default=[])
 ALLOWED_HOSTS = [
     "localhost",
     "gateway",
     "127.0.0.1",
-    *ALLOWED_HOSTS_LIST[0],
+    *ALLOWED_HOSTS_LIST,
 ]
 
 # CSRF
@@ -54,6 +54,7 @@ INSTALLED_APPS = [
     "backend.srvs.gateway.gateway.health",
     "rest_framework.authtoken",
     "captcha",
+    "drf_ip_restrictions",
 ]
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
@@ -199,4 +200,12 @@ CRYPTO = {
     "COIN_MARKET_CAP_SECRET_KEY": env.str("COIN_MARKET_CAP_SECRET_KEY"),
     "FAKE_WALLET": env.bool("FAKE_WALLET", False),
     "DISABLE_WITHDRAW": env.bool("DISABLE_WITHDRAW", False),
+}
+
+ALLOWED_IP_LIST = env.list("ALLOWED_IP_LIST", default=[])
+DRF_IP_RESTRICTION_SETTINGS = {
+    "ALLOWED_IP_LIST": [
+        "127.0.0.1",
+        *ALLOWED_IP_LIST,
+    ]
 }
