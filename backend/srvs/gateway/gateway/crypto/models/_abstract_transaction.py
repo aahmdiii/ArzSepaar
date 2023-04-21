@@ -10,6 +10,7 @@ from django.db.models import (
     DateTimeField,
 )
 from django.shortcuts import get_object_or_404
+import backend.srvs.gateway.gateway.crypto.models.payment
 
 from backend.srvs.gateway.gateway.crypto.models import Currency
 from backend.srvs.gateway.gateway.crypto.models._abstract_base import BaseAbstractModel
@@ -42,7 +43,8 @@ class TransactionAbstractModel(BaseAbstractModel):
 
     def fill_payment(self, **query):
         payment = get_object_or_404(
-            "Payment",
+            # TODO: remove this after merged transactions
+            backend.srvs.gateway.gateway.crypto.models.payment.Payment,
             **query,
         )
         self.payment = payment

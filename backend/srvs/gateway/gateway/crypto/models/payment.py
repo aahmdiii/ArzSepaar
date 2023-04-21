@@ -1,9 +1,12 @@
 from __future__ import annotations
 from decimal import Decimal
 from datetime import datetime, timedelta
+from random import randint
 from time import sleep
 from typing import List
+from uuid import uuid4
 
+import requests
 from django.db import IntegrityError
 from django.db.models import (
     Manager,
@@ -26,6 +29,7 @@ from backend.srvs.gateway.gateway.crypto.exceptions import (
     InsufficientNativeCurrency,
     InvalidCurrency,
     DustTransaction,
+    ServiceUnavailable,
 )
 from backend.srvs.gateway.gateway.crypto.models import Invoice, Currency
 from backend.srvs.gateway.gateway.crypto.models.deposit import Deposit
@@ -39,6 +43,7 @@ from backend.srvs.gateway.gateway.crypto.settings import (
     CRYPTO_DECIMAL_PLACES,
     ROUND_DECIMAL,
     INVOICE_EXPIRATION,
+    FAKE_WALLET,
 )
 
 
@@ -61,6 +66,7 @@ class Payment(BaseAbstractModel):
     class Method(IntegerChoices):
         ONLINE: int = 1
         MANUAL: int = 2
+        MOCK: int = 3
 
     invoice: OneToOneField[Invoice] = OneToOneField(
         to=Invoice,
@@ -420,3 +426,39 @@ class Payment(BaseAbstractModel):
 
         invoice.update_status()
         super().save(*args, **kwargs)
+
+    @staticmethod
+    def mock(invoice: Invoice) -> Payment:
+        payment: Payment = Payment()
+
+        payment.invoice = invoice
+        payment.method = Payment.Method.MOCK
+
+        created_at = invoice.created_at + timedelta(minutes=randint(1, 15))
+        payment.created_at = created_at
+        payment.modified_at = created_at
+
+        currency = Currency.objects.order_by("?").first()
+        payment.currency = currency
+
+        wallet = payment.get_wallet(currency)
+        payment.private_key = wallet["private_key"]
+        payment.address = wallet["address"]
+
+        return payment
+
+    @staticmethod
+    def get_wallet(currency: Currency) -> dict:
+        if not FAKE_WALLET:
+            try:
+                wallet = currency.blockchain_adapter.get_wallet()
+            except requests.exceptions.ConnectionError:
+                raise ServiceUnavailable(
+                    detail=f"{currency.network.name} API is unavailable"
+                )
+        else:
+            wallet = {
+                "address": str(uuid4()),
+                "private_key": str(uuid4()),
+            }
+        return wallet

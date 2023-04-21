@@ -1,6 +1,7 @@
 from __future__ import annotations
 from decimal import Decimal
 from datetime import timedelta
+from random import randint
 
 from django.db.models import (
     Manager,
@@ -28,6 +29,7 @@ from backend.srvs.gateway.gateway.crypto.settings import (
     PERCENTAGE_DECIMAL_PLACES,
     RABBIT_URL,
     HOOKER_QUEUE,
+    PRICE_DECIMALS,
 )
 from backend.srvs.gateway.gateway.crypto.utils import random_reference
 
@@ -56,6 +58,7 @@ class Invoice(BaseAbstractModel):
     class Method(IntegerChoices):
         ONLINE: int = 1
         MANUAL: int = 2
+        MOCK: int = 3
 
     class Status(IntegerChoices):
         NEW: int = 1
@@ -146,6 +149,8 @@ class Invoice(BaseAbstractModel):
         return status
 
     def publish(self):
+        if self.method == Invoice.Method.MOCK:
+            return
         deposited_at = None
         if self.deposited_at:
             deposited_at = str(self.deposited_at)
@@ -270,3 +275,24 @@ class Invoice(BaseAbstractModel):
     def deposited_at(self) -> DateTimeField | None:
         if hasattr(self, "payment"):
             return self.payment.deposited_at
+
+    @staticmethod
+    def mock(shop: Shop) -> Invoice:
+        invoice: Invoice = Invoice()
+
+        invoice.shop = shop
+        invoice.method = Invoice.Method.MOCK
+
+        now = timezone.now()
+        created_at = now - timedelta(days=randint(1, 15))
+        invoice.created_at = created_at
+        invoice.modified_at = created_at
+
+        amount = randint(10, 1000)
+        amount *= 10**PRICE_DECIMALS
+        invoice.amount = Decimal(amount)
+
+        currency = Currency.objects.filter(coin__code="USDT").first()
+        invoice.currency = currency
+
+        return invoice

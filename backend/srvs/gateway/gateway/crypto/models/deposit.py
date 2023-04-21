@@ -1,4 +1,7 @@
 from __future__ import annotations
+
+from uuid import uuid4
+
 from django.db.models import BigIntegerField
 
 from backend.srvs.gateway.gateway.crypto.exceptions import (
@@ -36,3 +39,19 @@ class Deposit(TransactionAbstractModel):
         payment.received_amount += self.amount
 
         payment.save()
+
+    @staticmethod
+    def mock(payment) -> Deposit:
+        deposit: Deposit = Deposit()
+        deposit.payment = payment
+
+        deposit.created_at = payment.created_at
+        deposit.modified_at = payment.modified_at
+        deposit.block_date = payment.created_at
+        deposit.transaction_hash = str(uuid4())
+        deposit.sender = str(uuid4())
+        deposit.receiver = payment.address
+        deposit.amount = payment.amount
+        deposit.currency = payment.currency
+
+        return deposit

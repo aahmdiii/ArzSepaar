@@ -1,9 +1,7 @@
 import csv
 import datetime
 from datetime import timedelta
-from uuid import uuid4
 
-import requests
 
 # TODO: Replace Django exceptions with DRF ones
 from django.core.exceptions import ObjectDoesNotExist
@@ -104,7 +102,6 @@ from backend.srvs.gateway.gateway.crypto.settings import (
     PRICE_DECIMALS,
     RABBIT_URL,
     WITHDRAW_RABBIT_QUEUE,
-    FAKE_WALLET,
     DISABLE_WITHDRAW,
     COIN_MARKET_CAP_API_URL,
     COIN_MARKET_CAP_SECRET_KEY,
@@ -545,26 +542,13 @@ class PublicInvoiceViewSet(RetrieveModelMixin, GenericViewSet):
         if hasattr(invoice, "payment"):
             raise Duplicate("duplicate payment, please create another invoice")
 
-        network: Network = validated_data["currency"].network
-
         if validated_data["currency"].disable:
             raise DisabledCoin(
                 "selected currency is disable please select another coin"
             )
 
-        if not FAKE_WALLET:
-            try:
-                wallet = network.blockchain_adapter.get_wallet()
-            except requests.exceptions.ConnectionError:
-                raise ServiceUnavailable(detail=f"{network.name} API is unavailable")
-        else:
-            wallet = {
-                "address": str(uuid4()),
-                "private_key": str(uuid4()),
-            }
-
-        # TODO: we can use serializer validation for this purpose
         currency = validated_data["currency"]
+        wallet = Payment.get_wallet(currency=currency)
 
         payment = Payment(
             invoice=invoice,
