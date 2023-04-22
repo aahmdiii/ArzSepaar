@@ -13,7 +13,6 @@ from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django_filters.rest_framework import DjangoFilterBackend
-from drf_ip_restrictions import AllowedIpList
 from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.filters import OrderingFilter
@@ -63,7 +62,10 @@ from backend.srvs.gateway.gateway.crypto.models import (
     Repay,
     Exchange,
 )
-from backend.srvs.gateway.gateway.crypto.permissions import CustomDjangoModelPermission
+from backend.srvs.gateway.gateway.crypto.permissions import (
+    CustomDjangoModelPermission,
+    AllowedIpList,
+)
 from backend.srvs.gateway.gateway.crypto.serializers import (
     CoinSerializer,
     NetworkSerializer,

@@ -7,6 +7,7 @@ from .models import User
 class UserAdmin(BaseUserAdmin):
     _fieldsets = BaseUserAdmin.fieldsets
     _fieldsets[1][1]["fields"] += ("phone",)
+    _fieldsets[1][1]["fields"] += ("allowed_ip",)
 
     fieldsets = _fieldsets
 

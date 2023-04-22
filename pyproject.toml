@@ -30,7 +30,7 @@ web3 = "^6.0.0"
 xrpl-py = "^1.7.0"
 binance-connector = "^2.0.0"
 redis = "^4.5.1"
-drf-ip-restrictions = "^1.1.1"
+django-ipware = "^5.0.0"
 
 
 [tool.poetry.group.dev.dependencies]

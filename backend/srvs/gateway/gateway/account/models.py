@@ -23,6 +23,7 @@ class User(AbstractUser):
     phone: BigIntegerField = BigIntegerField(
         null=True, validators=[MaxValueValidator(1e16), MinValueValidator(1)]
     )
+    allowed_ip: CharField = CharField(max_length=39, null=True)
 
 
 class Session(Model):

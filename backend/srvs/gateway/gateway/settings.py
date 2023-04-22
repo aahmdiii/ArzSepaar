@@ -54,7 +54,6 @@ INSTALLED_APPS = [
     "backend.srvs.gateway.gateway.health",
     "rest_framework.authtoken",
     "captcha",
-    "drf_ip_restrictions",
 ]
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
@@ -192,6 +191,7 @@ else:
 #  refer to https://docs.djangoproject.com/en/4.1/topics/email/#smtp-backend
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 
+ALLOWED_IP_LIST = env.list("ALLOWED_IP_LIST", default=[])
 # Crypto
 CRYPTO = {
     "RABBIT_URL": env.str("RABBIT_URL"),
@@ -200,12 +200,8 @@ CRYPTO = {
     "COIN_MARKET_CAP_SECRET_KEY": env.str("COIN_MARKET_CAP_SECRET_KEY"),
     "FAKE_WALLET": env.bool("FAKE_WALLET", False),
     "DISABLE_WITHDRAW": env.bool("DISABLE_WITHDRAW", False),
-}
-
-ALLOWED_IP_LIST = env.list("ALLOWED_IP_LIST", default=[])
-DRF_IP_RESTRICTION_SETTINGS = {
     "ALLOWED_IP_LIST": [
         "127.0.0.1",
         *ALLOWED_IP_LIST,
-    ]
+    ],
 }

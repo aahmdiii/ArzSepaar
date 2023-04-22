@@ -11,7 +11,7 @@ python_sources(
         "//:poetry#psycopg2-binary",
         "//:poetry#cachetools",
         "//:poetry#django-recaptcha",
-        "//:poetry#drf-ip-restrictions",
+        "//:poetry#django-ipware",
         "backend/srvs/gateway/gateway",
         "backend/adapters/binance_api",
     ],
