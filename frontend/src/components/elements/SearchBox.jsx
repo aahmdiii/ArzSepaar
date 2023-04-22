@@ -9,7 +9,7 @@ export default function SearchBox({ walletAddress, setWalletAddress, style }) {
     }}
     >
       <div className={styles.searchBox}>
-        <MagnifierSVG />
+        <MagnifierSVG className={styles.iconSearch} />
       </div>
       <input
         className={styles.searchSection}

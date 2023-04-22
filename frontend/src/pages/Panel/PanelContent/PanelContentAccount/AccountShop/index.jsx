@@ -56,7 +56,7 @@ export default function AccountShop() {
           </div>
           <div className={styles.optionsWrapper}>
             <div className={styles.option}>
-              <label className={styles.itemTitle} htmlFor={i.id}>
+              <div className={styles.itemTitle}>
                 Default
                 {i?.id === defaultShop.id && <CheckCircle />}
                 {
@@ -70,7 +70,7 @@ export default function AccountShop() {
                   />
                   )
                 }
-              </label>
+              </div>
             </div>
             <div className={styles.option}>
               <div className={styles.itemTitle}>Active</div>

@@ -158,6 +158,7 @@
   color: var(--widget-header-color);
   margin-top: 2px;
   border: none;
+  display: flex;
 
   &::placeholder {
     color: var(--disabled-header-color);
@@ -210,4 +211,5 @@
   @include large;
 
   color: var(--text-color);
+  display: flex;
 }
