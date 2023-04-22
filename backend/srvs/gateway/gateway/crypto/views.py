@@ -63,6 +63,7 @@ from backend.srvs.gateway.gateway.crypto.models import (
     Repay,
     Exchange,
 )
+from backend.srvs.gateway.gateway.crypto.permissions import CustomDjangoModelPermission
 from backend.srvs.gateway.gateway.crypto.serializers import (
     CoinSerializer,
     NetworkSerializer,
@@ -1018,7 +1019,7 @@ class SelfWithdrawalViewSet(
 
 
 class ProviderInvoiceViewSet(ReadOnlyModelViewSet):
-    permission_classes = [IsAuthenticated, AllowedIpList]
+    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
     throttle_scope = "provider"
     queryset = Invoice.objects.all()
     serializer_class = ProviderInvoiceSerializer
@@ -1032,6 +1033,21 @@ class ProviderInvoiceViewSet(ReadOnlyModelViewSet):
         "created_at": ["gt", "lt"],
     }
     ordering_fields = ["created_at"]
+
+    @action(
+        methods=["get"],
+        detail=True,
+        url_path="get-payment",
+        permission_classes=[
+            IsAuthenticated,
+            CustomDjangoModelPermission,
+            AllowedIpList,
+        ],
+    )
+    def get_payment(self, request: Request, pk) -> Response:
+        invoice: Invoice = self.get_queryset().get(pk=pk)
+        serializer = PaymentSerializer(instance=invoice.payment, many=False)
+        return Response(data=serializer.data)
 
 
 # endregion
