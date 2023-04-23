@@ -11,7 +11,7 @@ from backend.srvs.gateway.gateway.crypto.models import (
     Shop,
     Invoice,
     Payment,
-    Deposit,
+    Transaction,
 )
 
 User = get_user_model()
@@ -67,7 +67,7 @@ class Command(BaseCommand):
             if not is_successful:
                 payment.expired_at = payment.created_at + datetime.timedelta(minutes=40)
             else:
-                deposit = Deposit.mock(payment)
+                deposit = Transaction.mock(payment, Transaction.Type.DEPOSIT)
                 deposit.save()
 
             payment.save()

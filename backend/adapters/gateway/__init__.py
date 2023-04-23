@@ -1,5 +1,6 @@
 from datetime import datetime, timedelta
-from typing import List, TypedDict, Literal
+from enum import Enum
+from typing import List, TypedDict
 
 from backend.libs.networks.rest import Rest
 from backend.libs.rabbit import RabbitConnection, RabbitAdapter
@@ -83,14 +84,15 @@ class GatewayAdapter:
 
         return wallets
 
+    class TransactionType(Enum):
+        Deposit = 1
+        Loan = 2
+        Transfer = 3
+        Repay = 4
+
     def _create_transaction(
         self,
-        type_: Literal[
-            "deposit",
-            "loan",
-            "repay",
-            "transfer",
-        ],
+        type_: TransactionType,
         transaction: TimedTransaction,
     ) -> dict:
         currency_name = transaction["currency"]
@@ -103,17 +105,17 @@ class GatewayAdapter:
             "amount": transaction["amount"],
             "currency": currency_id,
             "block_date": block_date,
-            "type": 1,
+            "type": type_.value,
         }
         new_transactions = self.rest.post(
-            url=f"_api/{type_}s/",
+            url="_api/transactions/",
             data=data,
         )
 
         return new_transactions
 
     def create_deposit(self, transaction: TimedTransaction) -> dict:
-        return self._create_transaction("deposit", transaction)
+        return self._create_transaction(self.TransactionType.Deposit, transaction)
 
     def transfer_or_loan(self, payment_id: str) -> dict:
         return self.rest.post(url=f"_api/payments/{payment_id}/transfer-or-loan/")
@@ -125,13 +127,13 @@ class GatewayAdapter:
         return self.rest.post(url=f"_api/payments/{payment_id}/repay/")
 
     def create_transfer(self, transaction: TimedTransaction) -> dict:
-        return self._create_transaction("transfer", transaction)
+        return self._create_transaction(self.TransactionType.Transfer, transaction)
 
     def create_loan(self, transaction: TimedTransaction) -> dict:
-        return self._create_transaction("loan", transaction)
+        return self._create_transaction(self.TransactionType.Loan, transaction)
 
     def create_repay(self, transaction: TimedTransaction) -> dict:
-        return self._create_transaction("repay", transaction)
+        return self._create_transaction(self.TransactionType.Repay, transaction)
 
     def validate_withdrawal(
         self,

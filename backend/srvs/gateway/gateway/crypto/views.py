@@ -53,13 +53,10 @@ from backend.srvs.gateway.gateway.crypto.models import (
     Network,
     Invoice,
     Shop,
-    Deposit,
+    Transaction,
     Withdrawal,
     Payment,
     Currency,
-    Transfer,
-    Loan,
-    Repay,
     Exchange,
 )
 from backend.srvs.gateway.gateway.crypto.permissions import (
@@ -74,7 +71,6 @@ from backend.srvs.gateway.gateway.crypto.serializers import (
     ValidateWithdrawalSerializer,
     ShopSerializer,
     PaymentSerializer,
-    DepositSerializer,
     PublicCoinSerializer,
     PublicInvoiceSerializer,
     PublicPaymentSerializer,
@@ -89,17 +85,14 @@ from backend.srvs.gateway.gateway.crypto.serializers import (
     PublicCurrencySerializer,
     SelfInvoiceSerializer,
     BaseInvoiceSerializer,
-    SelfDepositSerializer,
     EmptySerializer,
     CurrencySerializer,
-    TransferSerializer,
-    LoanSerializer,
-    RepaySerializer,
     ExchangeSerializer,
     SelfExchangeSerializer,
     SelfTempInvoiceSerializer,
     SelfShopChangeStateSerializer,
     ProviderInvoiceSerializer,
+    TransactionSerializer,
 )
 from backend.srvs.gateway.gateway.crypto.settings import (
     PRICE_DECIMALS,
@@ -366,7 +359,7 @@ class PaymentViewSet(ModelViewSet):
         for tx in transactions:
             if address == tx["receiver"] and currency.coin.code == tx["currency"]:
                 block_date = datetime.datetime.fromtimestamp(tx["time"])
-                Deposit.objects.create(
+                Transaction.objects.create(
                     transaction_hash=tx["hash"],
                     sender=tx["sender"],
                     receiver=tx["receiver"],
@@ -374,6 +367,7 @@ class PaymentViewSet(ModelViewSet):
                     currency=currency,
                     block_date=block_date,
                     payment=payment,
+                    type=Transaction.Type.DEPOSIT,
                 )
                 return Response(status=HTTP_201_CREATED)
 
@@ -462,24 +456,9 @@ class PaymentViewSet(ModelViewSet):
         return Response(status=HTTP_200_OK)
 
 
-class DepositViewSet(ModelViewSet):
-    queryset = Deposit.objects.all()
-    serializer_class = DepositSerializer
-
-
-class TransferViewSet(ModelViewSet):
-    queryset = Transfer.objects.all()
-    serializer_class = TransferSerializer
-
-
-class LoanViewSet(ModelViewSet):
-    queryset = Loan.objects.all()
-    serializer_class = LoanSerializer
-
-
-class RepayViewSet(ModelViewSet):
-    queryset = Repay.objects.all()
-    serializer_class = RepaySerializer
+class TransactionViewSet(ModelViewSet):
+    queryset = Transaction.objects.all()
+    serializer_class = TransactionSerializer
 
 
 class WithdrawalViewSet(ModelViewSet):
@@ -908,23 +887,6 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
 
         serializer = BaseInvoiceSerializer(invoice)
         return Response(serializer.data)
-
-
-class SelfDepositViewSet(ReadOnlyModelViewSet):
-    serializer_class = SelfDepositSerializer
-    permission_classes = [IsAuthenticated]
-    throttle_scope = "self"
-    queryset = Deposit.objects.all()
-    filter_backends = [OrderingFilter, DjangoFilterBackend]
-    ordering_fields = ["created_at"]
-    filterset_fields = {
-        "payment": ["exact"],
-    }
-
-    def get_queryset(self) -> QuerySet:
-        return self.queryset.filter(
-            payment__invoice__shop__owner=self.request.user.pk,
-        )
 
 
 class SelfWithdrawalViewSet(

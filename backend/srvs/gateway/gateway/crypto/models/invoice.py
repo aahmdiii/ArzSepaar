@@ -186,8 +186,11 @@ class Invoice(BaseAbstractModel):
         hooker.publish_hook(hook)
 
     def update_status(self):
-        deposits = self.payment.deposits
-        total_deposit = deposits.aggregate(Sum("amount"))["amount__sum"] or 0
+        total_deposit = 0
+        deposits = None
+        if self.payment.transactions.filter(type=1).exists():
+            deposits = self.payment.transactions.filter(type=1)
+            total_deposit = deposits.aggregate(Sum("amount"))["amount__sum"] or 0
         if total_deposit > 0:
             first_deposit_date = deposits.aggregate(Min("block_date"))[
                 "block_date__min"

@@ -1,6 +1,8 @@
 from __future__ import annotations
-from decimal import Decimal
+
 from datetime import datetime
+from decimal import Decimal
+from uuid import uuid4
 
 from django.db.models import (
     ForeignKey,
@@ -8,10 +10,12 @@ from django.db.models import (
     TextField,
     DecimalField,
     DateTimeField,
+    IntegerChoices,
+    SmallIntegerField,
 )
 from django.shortcuts import get_object_or_404
-import backend.srvs.gateway.gateway.crypto.models.payment
 
+import backend.srvs.gateway.gateway.crypto.models.payment
 from backend.srvs.gateway.gateway.crypto.models import Currency
 from backend.srvs.gateway.gateway.crypto.models._abstract_base import BaseAbstractModel
 from backend.srvs.gateway.gateway.crypto.settings import (
@@ -20,7 +24,13 @@ from backend.srvs.gateway.gateway.crypto.settings import (
 )
 
 
-class TransactionAbstractModel(BaseAbstractModel):
+class Transaction(BaseAbstractModel):
+    class Type(IntegerChoices):
+        DEPOSIT: int = 1
+        LOAN: int = 2
+        TRANSFER: int = 3
+        REPAY: int = 4
+
     payment: ForeignKey = ForeignKey(
         to="Payment",
         on_delete=RESTRICT,
@@ -40,6 +50,9 @@ class TransactionAbstractModel(BaseAbstractModel):
         on_delete=RESTRICT,
         related_name="%(class)ss",
     )
+    type: SmallIntegerField[int] = SmallIntegerField(
+        choices=Type.choices,
+    )
 
     def fill_payment(self, **query):
         payment = get_object_or_404(
@@ -49,5 +62,28 @@ class TransactionAbstractModel(BaseAbstractModel):
         )
         self.payment = payment
 
-    class Meta:
-        abstract = True
+    def save(self, *args, **kwargs):
+        address = None
+        if self.type in (self.Type.DEPOSIT, self.Type.LOAN):
+            address = self.receiver
+        elif self.type in (self.Type.TRANSFER, self.Type.REPAY):
+            address = self.sender
+        self.fill_payment(address=address)
+        super().save(*args, **kwargs)
+
+    @staticmethod
+    def mock(payment, transaction_type: int) -> Transaction:
+        transaction: Transaction = Transaction()
+        transaction.payment = payment
+
+        transaction.created_at = payment.created_at
+        transaction.modified_at = payment.modified_at
+        transaction.block_date = payment.created_at
+        transaction.transaction_hash = str(uuid4())
+        transaction.sender = str(uuid4())
+        transaction.receiver = payment.address
+        transaction.amount = payment.amount
+        transaction.currency = payment.currency
+        transaction.type = transaction_type
+
+        return transaction

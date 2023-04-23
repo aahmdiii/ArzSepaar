@@ -14,11 +14,8 @@ from backend.srvs.gateway.gateway.crypto.models import (
     Network,
     Invoice,
     Shop,
-    Deposit,
+    Transaction,
     Currency,
-    Transfer,
-    Loan,
-    Repay,
     Payment,
 )
 
@@ -178,6 +175,7 @@ class NetworkAdmin(admin.ModelAdmin):
     ordering = ("name",)
 
 
+@admin.register(Transaction)
 class TransactionAdmin(admin.ModelAdmin):
     list_display = (
         "transaction_hash",
@@ -200,26 +198,6 @@ class TransactionAdmin(admin.ModelAdmin):
 
     payment_link.allow_tags = True
     payment_link.short_description = "Payment"
-
-
-@admin.register(Deposit)
-class DepositAdmin(TransactionAdmin):
-    pass
-
-
-@admin.register(Transfer)
-class TransferAdmin(TransactionAdmin):
-    pass
-
-
-@admin.register(Loan)
-class LoanAdmin(TransactionAdmin):
-    pass
-
-
-@admin.register(Repay)
-class RepayAdmin(TransactionAdmin):
-    pass
 
 
 @admin.register(Currency)

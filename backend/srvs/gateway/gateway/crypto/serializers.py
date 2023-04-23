@@ -19,14 +19,11 @@ from backend.srvs.gateway.gateway.crypto.models import (
     Network,
     Invoice,
     Shop,
-    Deposit,
     Withdrawal,
     Payment,
     Currency,
-    Transfer,
-    Loan,
-    Repay,
     Exchange,
+    Transaction,
 )
 from backend.srvs.gateway.gateway.crypto.settings import (
     PRICE_DECIMALS,
@@ -177,6 +174,7 @@ class TransactionSerializer(BaseSerializer):
     payment: UUIDField = UUIDField(source="payment.id", read_only=True)
 
     class Meta:
+        model = Transaction
         fields = [
             *BaseSerializer.Meta.fields,
             "payment",
@@ -186,36 +184,8 @@ class TransactionSerializer(BaseSerializer):
             "amount",
             "currency",
             "block_date",
+            "type",
         ]
-
-
-class DepositSerializer(TransactionSerializer):
-    fiat_amount: IntegerField = IntegerField(read_only=True)
-
-    class Meta:
-        model = Deposit
-        fields = [
-            *TransactionSerializer.Meta.fields,
-            "fiat_amount",
-        ]
-
-
-class TransferSerializer(TransactionSerializer):
-    class Meta:
-        model = Transfer
-        fields = TransactionSerializer.Meta.fields
-
-
-class LoanSerializer(TransactionSerializer):
-    class Meta:
-        model = Loan
-        fields = TransactionSerializer.Meta.fields
-
-
-class RepaySerializer(TransactionSerializer):
-    class Meta:
-        model = Repay
-        fields = TransactionSerializer.Meta.fields
 
 
 class WithdrawalSerializer(BaseSerializer):
@@ -547,24 +517,6 @@ class SelfExchangeSerializer(ModelSerializer):
             "currency_name",
             "currency_code",
             "shop_name",
-        ]
-
-
-class SelfDepositSerializer(ModelSerializer):
-    fiat_amount: SerializerMethodField = SerializerMethodField()
-
-    @staticmethod
-    def get_fiat_amount(obj):
-        return f"{obj.fiat_amount / (10 ** PRICE_DECIMALS):.18f}"
-
-    class Meta:
-        model = Deposit
-        fields = [
-            "id",
-            "created_at",
-            "transaction_hash",
-            "sender",
-            "fiat_amount",
         ]
 
 

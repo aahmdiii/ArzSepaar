@@ -32,10 +32,7 @@ from backend.srvs.gateway.gateway.crypto.exceptions import (
     ServiceUnavailable,
 )
 from backend.srvs.gateway.gateway.crypto.models import Invoice, Currency
-from backend.srvs.gateway.gateway.crypto.models.deposit import Deposit
-from backend.srvs.gateway.gateway.crypto.models.transfer import Transfer
-from backend.srvs.gateway.gateway.crypto.models.repay import Repay
-from backend.srvs.gateway.gateway.crypto.models.loan import Loan
+from backend.srvs.gateway.gateway.crypto.models.transaction import Transaction
 
 from backend.srvs.gateway.gateway.crypto.models._abstract_base import BaseAbstractModel
 from backend.srvs.gateway.gateway.crypto.settings import (
@@ -161,57 +158,45 @@ class Payment(BaseAbstractModel):
 
     @property
     def deposit_hash(self) -> str | None:
-        if not self.deposits.exists():
+        if not self.transactions.filter(type=1).exists():
             return None
 
-        return self.deposits.first().transaction_hash
+        return self.transactions.get(type=1).transaction_hash
 
     @property
     def deposited_at(self) -> DateTimeField | None:
-        if not self.deposits.exists():
+        if not self.transactions.filter(type=1).exists():
             return None
 
-        return self.deposits.first().block_date
+        return self.transactions.get(type=1)().block_date
 
     @property
-    def deposits(self) -> ManyToManyField[List["Deposit"]]:
-        raise NotImplementedError()
-
-    @property
-    def transfers(self) -> ManyToManyField[List["Transfer"]]:
-        raise NotImplementedError()
-
-    @property
-    def loans(self) -> ManyToManyField[List["Loan"]]:
-        raise NotImplementedError()
-
-    @property
-    def repays(self) -> ManyToManyField[List["Repay"]]:
+    def transactions(self) -> ManyToManyField[List["Transaction"]]:
         raise NotImplementedError()
 
     @property
     def deposits_count(self) -> int:
-        if not self.deposits.exists():
+        if not self.transactions.filter(type=1).exists():
             return 0
-        return len(self.deposits.all())
+        return len(self.transactions.filter(type=1))
 
     @property
     def transfers_count(self) -> int:
-        if not self.transfers.exists():
+        if not self.transactions.filter(type=3).exists():
             return 0
-        return len(self.transfers.all())
+        return len(self.transactions.filter(type=3))
 
     @property
     def loans_count(self) -> int:
-        if not self.loans.exists():
+        if not self.transactions.filter(type=2).exists():
             return 0
-        return len(self.loans.all())
+        return len(self.transactions.filter(type=2))
 
     @property
     def repays_count(self) -> int:
-        if not self.repays.exists():
+        if not self.transactions.filter(type=4).exists():
             return 0
-        return len(self.repays.all())
+        return len(self.transactions.filter(type=4))
 
     @property
     def async_blockchain_adapter(self) -> AsyncBlockchainAdapter:
@@ -223,8 +208,14 @@ class Payment(BaseAbstractModel):
 
     @property
     def balance(self) -> int:
-        total_transfer = self.transfers.aggregate(Sum("amount"))["amount__sum"] or 0
-        total_deposit = self.deposits.aggregate(Sum("amount"))["amount__sum"] or 0
+        total_transfer = (
+            self.transactions.filter(type=3).aggregate(Sum("amount"))["amount__sum"]
+            or 0
+        )
+        total_deposit = (
+            self.transactions.filter(type=1).aggregate(Sum("amount"))["amount__sum"]
+            or 0
+        )
 
         return total_deposit - total_transfer
 
@@ -254,28 +245,30 @@ class Payment(BaseAbstractModel):
                 and native_currency.name == tx["currency"]
             )
             if deposit_condition:
-                model = Deposit
+                transaction_type = 1
             elif transfer_condition:
-                model = Transfer
+                transaction_type = 3
             elif loan_condition:
-                model = Loan
+                transaction_type = 2
             elif repay_condition:
-                model = Repay
+                transaction_type = 4
             else:
                 continue
 
             try:
                 block_date = timezone.datetime.fromtimestamp(tx["time"])
-                transaction = {
-                    "transaction_hash": tx["hash"],
-                    "sender": tx["sender"],
-                    "receiver": tx["receiver"],
-                    "amount": int(tx["amount"]),
-                    "currency": self.currency,
-                    "block_date": block_date,
-                    "payment": self,
-                }
-                model.objects.create(**transaction)
+                transaction = Transaction(
+                    transaction_hash=tx["hash"],
+                    sender=tx["sender"],
+                    receiver=tx["receiver"],
+                    amount=int(tx["amount"]),
+                    currency=self.currency,
+                    block_date=block_date,
+                    payment=self,
+                    type=transaction_type,
+                )
+
+                transaction.save()
             except IntegrityError:
                 pass
 
@@ -284,7 +277,7 @@ class Payment(BaseAbstractModel):
         return float(crypto_amount / (10**decimals))
 
     def transfer(self):
-        if not self.currency.native and not self.loans.exists():
+        if not self.currency.native and not self.transactions.filter(type=2).exists():
             raise InsufficientNativeCurrency(detail="not enough native currency")
 
         if self.enough(self.balance):
