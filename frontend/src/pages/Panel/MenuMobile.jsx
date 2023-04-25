@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import SvgGetter from '../../helpers/svg-getter';
 import UserSidebarWidget from './UserSidebarWidget';
 import { PROVIDER_PANEL_OPTIONS, PROVIDER_PANEL_SUB_OPTIONS } from '../../configs/consts';
@@ -27,41 +28,59 @@ export default function MenuMobile({
     if (itemText === 'Logout') (window.location.href = `${document.location.origin}/logout/`);
     return ItemClickHandler(itemText);
   }
+  const navigate = useNavigate();
   return (
     <div className={` ${styles.container} + ${menuStatus ? '' : styles.closed}`}>
       <section className={styles.section}>
         <div>
-          {items.map(
-            (itemText) => itemText !== 'Dashboard' && (
+          {items.map((itemText) => {
+            let url = '';
+            if (itemText === 'Statistics') {
+              url = 'statistics';
+            }
+            if (itemText === 'Settings') {
+              url = 'settings';
+            }
+            if (itemText !== 'Dashboard') {
+              return (
+                <button
+                  className={`${styles.pageWrapper} ${selectedItem === itemText ? styles.selected : ''}`}
+                  key={itemText}
+                  onClick={() => {
+                    setSelectedItem(itemText);
+                    openMenu(false);
+                    navigate(url);
+                  }}
+                  type="button"
+                >
+                  <SvgGetter name={itemText} width={23} heigt={23} />
+                  <p className={styles.pageName}>{itemText}</p>
+                </button>
+              );
+            }
+            return null;
+          })}
+        </div>
+      </section>
+      <section className={styles.section}>
+        <UserSidebarWidget mobile />
+        {subItems.map((itemText) => {
+          let url = '';
+          if (itemText === 'Account') {
+            url = 'account';
+          }
+          return (
             <button
               className={`${styles.pageWrapper} ${selectedItem === itemText ? styles.selected : ''}`}
               key={itemText}
-              onClick={() => {
-                setSelectedItem(itemText);
-                openMenu(false);
-              }}
+              onClick={() => { (logout(itemText)); navigate(url); }}
               type="button"
             >
               <SvgGetter name={itemText} width={23} heigt={23} />
               <p className={styles.pageName}>{itemText}</p>
             </button>
-            ),
-          )}
-        </div>
-      </section>
-      <section className={styles.section}>
-        <UserSidebarWidget mobile />
-        {subItems.map((itemText) => (
-          <button
-            className={`${styles.pageWrapper} ${selectedItem === itemText ? styles.selected : ''}`}
-            key={itemText}
-            onClick={() => (logout(itemText))}
-            type="button"
-          >
-            <SvgGetter name={itemText} width={23} heigt={23} />
-            <p className={styles.pageName}>{itemText}</p>
-          </button>
-        ))}
+          );
+        })}
       </section>
     </div>
   );
