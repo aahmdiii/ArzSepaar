@@ -3,7 +3,7 @@ from xrpl.asyncio.clients import AsyncJsonRpcClient
 from xrpl.asyncio.ledger import get_latest_validated_ledger_sequence, get_fee
 from xrpl.asyncio.transaction import safe_sign_transaction, send_reliable_submission
 from xrpl.asyncio.wallet import generate_faucet_wallet
-from xrpl.models import Payment, AccountTx, AccountInfo
+from xrpl.models import Payment, AccountTx, AccountInfo, Tx
 from xrpl.models.requests import Ledger
 from xrpl.wallet import Wallet as XRPWallet
 
@@ -144,3 +144,14 @@ class XRPAdapter(BlockchainAdapterInterface):
         response = await self.asyncRPC.request(acct_info)
         balance = response.result["account_data"]["Balance"]
         return int(balance)
+
+    async def get_transaction(self, tx_hash: str) -> list[TimedTransaction]:
+        tx_request = Tx(transaction=tx_hash)
+        response = await self.asyncRPC.request(tx_request)
+        tx = self._parse_transaction(response.result)
+        time = response.result["date"] + 946684800
+        timed_tx = TimedTransaction(
+            **tx,
+            time=time,
+        )
+        return [timed_tx]

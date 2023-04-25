@@ -32,7 +32,7 @@ from backend.srvs.gateway.gateway.crypto.exceptions import (
     ServiceUnavailable,
 )
 from backend.srvs.gateway.gateway.crypto.models import Invoice, Currency
-from backend.srvs.gateway.gateway.crypto.models.transaction import Transaction
+import backend.srvs.gateway.gateway.crypto.models
 
 from backend.srvs.gateway.gateway.crypto.models._abstract_base import BaseAbstractModel
 from backend.srvs.gateway.gateway.crypto.settings import (
@@ -168,7 +168,7 @@ class Payment(BaseAbstractModel):
         if not self.transactions.filter(type=1).exists():
             return None
 
-        return self.transactions.get(type=1)().block_date
+        return self.transactions.get(type=1).block_date
 
     @property
     def transactions(self) -> ManyToManyField[List["Transaction"]]:
@@ -220,7 +220,7 @@ class Payment(BaseAbstractModel):
         return total_deposit - total_transfer
 
     def extract_transaction(self):
-        transactions = self.blockchain_adapter.get_transaction(
+        transactions = self.blockchain_adapter.get_transactions(
             self.address,
         )
 
@@ -257,15 +257,17 @@ class Payment(BaseAbstractModel):
 
             try:
                 block_date = timezone.datetime.fromtimestamp(tx["time"])
-                transaction = Transaction(
-                    transaction_hash=tx["hash"],
-                    sender=tx["sender"],
-                    receiver=tx["receiver"],
-                    amount=int(tx["amount"]),
-                    currency=self.currency,
-                    block_date=block_date,
-                    payment=self,
-                    type=transaction_type,
+                transaction = (
+                    backend.srvs.gateway.gateway.crypto.models.transaction.Transaction(
+                        transaction_hash=tx["hash"],
+                        sender=tx["sender"],
+                        receiver=tx["receiver"],
+                        amount=int(tx["amount"]),
+                        currency=self.currency,
+                        block_date=block_date,
+                        payment=self,
+                        type=transaction_type,
+                    )
                 )
 
                 transaction.save()

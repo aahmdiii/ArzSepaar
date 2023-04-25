@@ -34,6 +34,7 @@ from rest_framework.viewsets import (
     GenericViewSet,
 )
 
+from backend.adapters.blockchain import BlockchainAdapter
 from backend.libs.coinmarketcap import CoinMarketCapAdapter
 from backend.libs.rabbit import (
     RabbitConnection,
@@ -93,6 +94,7 @@ from backend.srvs.gateway.gateway.crypto.serializers import (
     SelfShopChangeStateSerializer,
     ProviderInvoiceSerializer,
     TransactionSerializer,
+    ProviderResolvePayment,
 )
 from backend.srvs.gateway.gateway.crypto.settings import (
     PRICE_DECIMALS,
@@ -354,7 +356,7 @@ class PaymentViewSet(ModelViewSet):
         address = payment.address
         network: Network = payment.currency.network
         currency: Currency = payment.currency
-        transactions = network.blockchain_adapter.get_transaction(address)
+        transactions = network.blockchain_adapter.get_transactions(address)
 
         for tx in transactions:
             if address == tx["receiver"] and currency.coin.code == tx["currency"]:
@@ -1012,6 +1014,57 @@ class ProviderInvoiceViewSet(ReadOnlyModelViewSet):
         invoice: Invoice = self.get_queryset().get(pk=pk)
         serializer = PaymentSerializer(instance=invoice.payment, many=False)
         return Response(data=serializer.data)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        url_path="manual-transfer",
+        permission_classes=[
+            IsAuthenticated,
+            CustomDjangoModelPermission,
+            AllowedIpList,
+        ],
+        serializer_class=ProviderResolvePayment,
+    )
+    def manual_transfer(self, request: Request, pk) -> Response:
+        serializer = ProviderResolvePayment(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        invoice: Invoice = self.get_queryset().get(pk=pk)
+
+        blockchain_adapter: BlockchainAdapter = invoice.payment.blockchain_adapter
+        txs_info = blockchain_adapter.get_transaction(validated_data["tx_hash"])
+
+        currency = Currency.objects.get(name=txs_info[0]["currency"])
+        for tx in txs_info:
+            if tx["receiver"] == currency.network.hot_wallet:
+                block_date = str(datetime.datetime.fromtimestamp(tx["time"]))
+
+                transaction = Transaction()
+
+                transaction.transaction_hash = tx["hash"]
+                transaction.amount = tx["amount"]
+                transaction.receiver = tx["receiver"]
+                transaction.sender = tx["sender"]
+                transaction.type = Transaction.Type.MANUAL_TRANSFER
+                transaction.currency = currency
+                transaction.payment = invoice.payment
+                transaction.block_date = block_date
+
+                transaction.save()
+
+                invoice.method = Invoice.Method.MANUAL
+                invoice.status = Invoice.Status.RESOLVED
+                invoice.save()
+
+                invoice.payment.method = Payment.Method.MANUAL
+                invoice.payment.save()
+
+                response_serializer = TransactionSerializer(instance=transaction)
+                return Response(data=response_serializer.data)
+
+        return Response(status=status.HTTP_404_NOT_FOUND)
 
 
 # endregion

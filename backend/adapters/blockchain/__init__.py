@@ -50,8 +50,12 @@ class BlockchainAdapter:
         result = self.rest.get(url=f"/balance/?address={address}")
         return result["balance"]
 
-    def get_transaction(self, address: str) -> list[TimedTransaction]:
+    def get_transactions(self, address: str) -> list[TimedTransaction]:
         result = self.rest.get(url=f"/transaction/?address={address}")
+        return list(result)
+
+    def get_transaction(self, tx_hash: str) -> list[TimedTransaction]:
+        result = self.rest.get(url=f"/transaction/{tx_hash}/")
         return list(result)
 
     def get_fee(self, token: str) -> int:

@@ -86,3 +86,6 @@ class BlockchainAdapterInterface(ABC):
 
     def get_transactions(self, address: str) -> list[TimedTransaction]:
         ...
+
+    def get_transaction(self, tx_hash: str) -> list[TimedTransaction]:
+        ...

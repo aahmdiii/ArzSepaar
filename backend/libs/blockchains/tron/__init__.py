@@ -281,3 +281,13 @@ class TronAdapter(BlockchainAdapterInterface):
             "currency": currency,
             "time": time,
         }
+
+    def get_transaction(self, tx_hash: str) -> list[TimedTransaction]:
+        result = self.client.get_transaction(tx_hash)
+        tx = self._parse_transaction(result)
+        timed_tx = TimedTransaction(
+            **tx,
+            time=int(result["raw_data"]["timestamp"] / 1000),
+        )
+
+        return [timed_tx]

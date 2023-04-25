@@ -74,6 +74,7 @@ class Invoice(BaseAbstractModel):
         UNDERPAID: int = 11
         OVERPAID: int = 12
         MULTIPLE: int = 13
+        RESOLVED: int = 14
 
     shop: ForeignKey[Shop] = ForeignKey(
         to=Shop,

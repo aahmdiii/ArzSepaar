@@ -15,8 +15,12 @@ from django.db.models import (
 )
 from django.shortcuts import get_object_or_404
 
-import backend.srvs.gateway.gateway.crypto.models.payment
-from backend.srvs.gateway.gateway.crypto.models import Currency
+from backend.srvs.gateway.gateway.crypto.exceptions import (
+    DustTransaction,
+    InvalidCurrency,
+    MultipleDeposit,
+)
+from backend.srvs.gateway.gateway.crypto.models import Currency, Payment
 from backend.srvs.gateway.gateway.crypto.models._abstract_base import BaseAbstractModel
 from backend.srvs.gateway.gateway.crypto.settings import (
     CRYPTO_MAX_DIGITS,
@@ -30,9 +34,10 @@ class Transaction(BaseAbstractModel):
         LOAN: int = 2
         TRANSFER: int = 3
         REPAY: int = 4
+        MANUAL_TRANSFER: int = 5
 
-    payment: ForeignKey = ForeignKey(
-        to="Payment",
+    payment: ForeignKey[Payment] = ForeignKey(
+        to=Payment,
         on_delete=RESTRICT,
         db_index=True,
         related_name="%(class)ss",
@@ -56,20 +61,38 @@ class Transaction(BaseAbstractModel):
 
     def fill_payment(self, **query):
         payment = get_object_or_404(
-            # TODO: remove this after merged transactions
-            backend.srvs.gateway.gateway.crypto.models.payment.Payment,
+            Payment,
             **query,
         )
         self.payment = payment
 
     def save(self, *args, **kwargs):
-        address = None
-        if self.type in (self.Type.DEPOSIT, self.Type.LOAN):
-            address = self.receiver
-        elif self.type in (self.Type.TRANSFER, self.Type.REPAY):
-            address = self.sender
-        self.fill_payment(address=address)
-        super().save(*args, **kwargs)
+        if not hasattr(self, "payment"):
+            address = None
+            if self.type in (self.Type.DEPOSIT, self.Type.LOAN):
+                address = self.receiver
+            elif self.type in (self.Type.TRANSFER, self.Type.REPAY):
+                address = self.sender
+            self.fill_payment(address=address)
+
+        if self.type in (self.Type.DEPOSIT, self.Type.MANUAL_TRANSFER):
+            payment: Payment = self.payment
+            if not payment.enough(self.amount):
+                raise DustTransaction()
+
+            if payment.currency != self.currency:
+                raise InvalidCurrency()
+
+            if payment.transactions.filter(type=self.Type.DEPOSIT).exists():
+                raise MultipleDeposit()
+
+            super().save(*args, **kwargs)
+
+            payment.received_amount += self.amount
+
+            payment.save()
+        else:
+            super().save(*args, **kwargs)
 
     @staticmethod
     def mock(payment, transaction_type: int) -> Transaction:

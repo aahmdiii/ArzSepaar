@@ -253,3 +253,13 @@ class ZcashAdapter(BlockchainAdapterInterface):
             }
             transactions.append(tx)
         return transactions
+
+    def get_transaction(self, tx_hash: str) -> list[TimedTransaction]:
+        tx_result = self._rest_get(f"v2/tx/{tx_hash}")
+
+        timed_txs: list[TimedTransaction] = []
+        txs: list[HashedTransaction] = self._parse_transaction_rest(tx_result)
+        for tx in txs:
+            timed_tx: TimedTransaction = dict(tx) | {"time": tx_result["blockTime"]}
+            timed_txs.append(timed_tx)
+        return timed_txs

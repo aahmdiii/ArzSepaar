@@ -341,3 +341,10 @@ class BitcoinAdapter(BlockchainAdapterInterface):
                     _transactions.append(timed_tx)
 
         return _transactions
+
+    def get_transaction(self, tx_hash: str) -> list[TimedTransaction]:
+        tx_info = self._rpc_get(method="getrawtransaction", params=[tx_hash])
+        tx_obj = BitcoinTransaction.parse(tx_info["result"])
+
+        txs = self._parse_transaction_rpc(tx_obj)
+        return txs

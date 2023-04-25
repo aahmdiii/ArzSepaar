@@ -248,3 +248,12 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
                     _transactions.append(timed_tx)
 
         return _transactions
+
+    def get_transaction(self, tx_hash: str) -> list[TimedTransaction]:
+        _transactions: list[TimedTransaction] = []
+        tx_result = self._rest_get(f"v2/tx/{tx_hash}")
+        txs: list[HashedTransaction] = self._parse_transaction(tx_result)
+        for tx in txs:
+            timed_tx: TimedTransaction = dict(tx) | {"time": tx_result["blockTime"]}
+            _transactions.append(timed_tx)
+        return _transactions

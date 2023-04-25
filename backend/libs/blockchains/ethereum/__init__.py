@@ -389,3 +389,9 @@ class EthereumAdapter(BlockchainAdapterInterface):
             "currency": self.CONTRACT_ADDRESSES_REVERSED[contract_address],
             "time": time,
         }
+
+    def get_transaction(self, tx_hash: str) -> list[TimedTransaction]:
+        result = self._rest_get(f"tx/{tx_hash}")
+        tx = self._parse_transaction_(result)
+
+        return [tx]

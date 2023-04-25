@@ -123,3 +123,10 @@ async def get_transactions(request: Request) -> Response:
     txs = blockchain.get_transactions(validated.address)
 
     return JSONResponse(txs)
+
+
+async def get_transaction(request: Request) -> Response:
+    tx_hash = request.path_params["tx_hash"]
+    tx = blockchain.get_transaction(tx_hash=tx_hash)
+
+    return JSONResponse(tx)
