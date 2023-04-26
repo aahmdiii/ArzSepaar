@@ -4,6 +4,7 @@ from datetime import datetime
 from decimal import Decimal
 from uuid import uuid4
 
+from django.db import IntegrityError
 from django.db.models import (
     ForeignKey,
     RESTRICT,
@@ -14,6 +15,7 @@ from django.db.models import (
     SmallIntegerField,
 )
 from django.shortcuts import get_object_or_404
+from django.utils import timezone
 
 from backend.srvs.gateway.gateway.crypto.exceptions import (
     DustTransaction,
@@ -110,3 +112,60 @@ class Transaction(BaseAbstractModel):
         transaction.type = transaction_type
 
         return transaction
+
+    @staticmethod
+    def extract(payment: Payment):
+        if payment.method == Payment.Method.MOCK:
+            return
+
+        transactions = payment.blockchain_adapter.get_transactions(
+            payment.address,
+        )
+
+        for tx in transactions:
+            native_currency = Currency.objects.get(
+                coin=payment.currency.network.native_coin,
+            )
+            deposit_condition = (
+                payment.address == tx["receiver"]
+                and payment.currency.name == tx["currency"]
+                and payment.enough(int(tx["amount"]))
+            )
+            transfer_condition = (
+                payment.address == tx["sender"] and payment.currency.name == tx["currency"]
+            )
+            loan_condition = (
+                payment.currency.network.bank_wallet == tx["sender"]
+                and tx["currency"] == native_currency.name
+            )
+            repay_condition = (
+                payment.currency.network.bank_wallet == tx["receiver"]
+                and native_currency.name == tx["currency"]
+            )
+            if deposit_condition:
+                transaction_type = 1
+            elif transfer_condition:
+                transaction_type = 3
+            elif loan_condition:
+                transaction_type = 2
+            elif repay_condition:
+                transaction_type = 4
+            else:
+                continue
+
+            try:
+                block_date = timezone.datetime.fromtimestamp(tx["time"])
+                transaction = Transaction(
+                    transaction_hash=tx["hash"],
+                    sender=tx["sender"],
+                    receiver=tx["receiver"],
+                    amount=int(tx["amount"]),
+                    currency=payment.currency,
+                    block_date=block_date,
+                    payment=payment,
+                    type=transaction_type,
+                )
+
+                transaction.save()
+            except IntegrityError:
+                pass

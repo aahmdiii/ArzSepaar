@@ -7,7 +7,6 @@ from typing import List
 from uuid import uuid4
 
 import requests
-from django.db import IntegrityError
 from django.db.models import (
     Manager,
     IntegerChoices,
@@ -32,7 +31,6 @@ from backend.srvs.gateway.gateway.crypto.exceptions import (
     ServiceUnavailable,
 )
 from backend.srvs.gateway.gateway.crypto.models import Invoice, Currency
-import backend.srvs.gateway.gateway.crypto.models
 
 from backend.srvs.gateway.gateway.crypto.models._abstract_base import BaseAbstractModel
 from backend.srvs.gateway.gateway.crypto.settings import (
@@ -219,64 +217,9 @@ class Payment(BaseAbstractModel):
 
         return total_deposit - total_transfer
 
-    def extract_transaction(self):
-        transactions = self.blockchain_adapter.get_transactions(
-            self.address,
-        )
-
-        for tx in transactions:
-            native_currency = Currency.objects.get(
-                coin=self.currency.network.native_coin,
-            )
-            deposit_condition = (
-                self.address == tx["receiver"]
-                and self.currency.name == tx["currency"]
-                and self.enough(int(tx["amount"]))
-            )
-            transfer_condition = (
-                self.address == tx["sender"] and self.currency.name == tx["currency"]
-            )
-            loan_condition = (
-                self.currency.network.bank_wallet == tx["sender"]
-                and tx["currency"] == native_currency.name
-            )
-            repay_condition = (
-                self.currency.network.bank_wallet == tx["receiver"]
-                and native_currency.name == tx["currency"]
-            )
-            if deposit_condition:
-                transaction_type = 1
-            elif transfer_condition:
-                transaction_type = 3
-            elif loan_condition:
-                transaction_type = 2
-            elif repay_condition:
-                transaction_type = 4
-            else:
-                continue
-
-            try:
-                block_date = timezone.datetime.fromtimestamp(tx["time"])
-                transaction = (
-                    backend.srvs.gateway.gateway.crypto.models.transaction.Transaction(
-                        transaction_hash=tx["hash"],
-                        sender=tx["sender"],
-                        receiver=tx["receiver"],
-                        amount=int(tx["amount"]),
-                        currency=self.currency,
-                        block_date=block_date,
-                        payment=self,
-                        type=transaction_type,
-                    )
-                )
-
-                transaction.save()
-            except IntegrityError:
-                pass
-
     def standardize_crypto(self, crypto_amount: Decimal) -> float:
         decimals: int = self.currency.coin.decimals
-        return float(crypto_amount / (10**decimals))
+        return float(crypto_amount / (10 ** decimals))
 
     def transfer(self):
         if not self.currency.native and not self.transactions.filter(type=2).exists():
@@ -338,10 +281,10 @@ class Payment(BaseAbstractModel):
         fee = self.currency.fee
 
         native_rate = self.currency.network.native_coin.price
-        fee_fiat = fee * native_rate / 10**self.currency.network.native_coin.decimals
+        fee_fiat = fee * native_rate / 10 ** self.currency.network.native_coin.decimals
 
         rate = self.currency.coin.price
-        currency_fiat = amount * rate / 10**self.currency.coin.decimals
+        currency_fiat = amount * rate / 10 ** self.currency.coin.decimals
 
         return fee_fiat < currency_fiat
 
@@ -368,8 +311,8 @@ class Payment(BaseAbstractModel):
                 fee += native_currency.fee * 2
 
                 # Convert decimal points from native coin to payment coin
-                fee = fee / 10**currency.network.native_coin.decimals
-                fee = fee * 10**currency.coin.decimals
+                fee = fee / 10 ** currency.network.native_coin.decimals
+                fee = fee * 10 ** currency.coin.decimals
 
             # We calculate exchange rate between invoice currency and payment
             # currency and store it, because it is going to change over time.
@@ -378,8 +321,8 @@ class Payment(BaseAbstractModel):
 
             # This the base amount of the payment, without fee and commission
             base_amount = (
-                (invoice.amount / (10**invoice.currency.coin.decimals))
-                * 10**self.currency.coin.decimals
+                (invoice.amount / (10 ** invoice.currency.coin.decimals))
+                * 10 ** self.currency.coin.decimals
                 * rate
             )
             native_rate = currency.network.native_coin.price / currency.coin.price
@@ -388,7 +331,7 @@ class Payment(BaseAbstractModel):
             decimal_diff = currency.coin.decimals - ROUND_DECIMAL
             denominator = 1
             if decimal_diff > 0:
-                denominator = 10**decimal_diff
+                denominator = 10 ** decimal_diff
 
             # We have to consider exchange rate between native coin and coin
             # because "fee" currency is same as native coin
