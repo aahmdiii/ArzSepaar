@@ -137,8 +137,8 @@ def calculate_total_transactions_income(shop_id: str) -> int:
         received_crypto = payment.received_amount
         if received_crypto > 0:
             invoices_total_worth += (
-                (received_crypto - fee_crypto) / 10**payment.currency.coin.decimals
-            ) / rate
+                                        (received_crypto - fee_crypto) / 10 ** payment.currency.coin.decimals
+                                    ) / rate
 
     invoices_total_worth_int: int
     if invoices_total_worth is None:
@@ -158,7 +158,7 @@ def calculate_total_transactions_income(shop_id: str) -> int:
     if withdrawals_total_worth is None:
         withdrawals_total_worth_int = 0
     else:
-        withdrawals_total_worth /= 10**PRICE_DECIMALS
+        withdrawals_total_worth /= 10 ** PRICE_DECIMALS
         withdrawals_total_worth_int = withdrawals_total_worth
 
     balance = invoices_total_worth_int - withdrawals_total_worth_int
@@ -592,8 +592,8 @@ class SelfInvoiceViewSet(ReadOnlyModelViewSet):
         del request
 
         # TODO: maybe renderer classes
-        # TODO: Check filterset
-        serializer = SelfInvoiceSerializer(self.get_queryset(), many=True)
+        invoices = self.filter_queryset(self.get_queryset())
+        serializer = SelfInvoiceSerializer(invoices, many=True)
         data = serializer.data
 
         response = HttpResponse(content_type="text/csv")
@@ -877,7 +877,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
             name=validated_data["currency"],
         )
 
-        amount = int(validated_data["amount"] * 10**currency.coin.decimals)
+        amount = int(validated_data["amount"] * 10 ** currency.coin.decimals)
 
         invoice = Invoice.objects.create(
             shop=shop,
@@ -947,11 +947,11 @@ class SelfWithdrawalViewSet(
 
         # calculate expected_crypto
         input_fiat_amount = serializer.validated_data["fiat_amount"]
-        serializer.validated_data["fiat_amount"] *= 10**PRICE_DECIMALS
+        serializer.validated_data["fiat_amount"] *= 10 ** PRICE_DECIMALS
         expected_amount = (
             serializer.validated_data["fiat_amount"]
             / currency.coin.price
-            * 10**currency.decimals
+            * 10 ** currency.decimals
         )
         serializer.validated_data["expected_crypto"] = expected_amount
 
@@ -963,7 +963,7 @@ class SelfWithdrawalViewSet(
         serializer.validated_data["expected_crypto"] = expected_amount
         withdrawal = serializer.save()
 
-        real_expected_amount = expected_amount / 10**currency.decimals
+        real_expected_amount = expected_amount / 10 ** currency.decimals
         # add to queue to be processed by binance
         withdraw_queue.publish(
             {
@@ -1065,6 +1065,5 @@ class ProviderInvoiceViewSet(ReadOnlyModelViewSet):
                 return Response(data=response_serializer.data)
 
         return Response(status=status.HTTP_404_NOT_FOUND)
-
 
 # endregion
