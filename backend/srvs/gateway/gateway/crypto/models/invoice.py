@@ -21,8 +21,9 @@ from django.db.models import (
 from django.utils import timezone
 
 from backend.adapters.hooker import HookerAdapter
-from backend.srvs.gateway.gateway.crypto.models import Currency, Shop
+from backend.srvs.gateway.gateway.crypto.models import Currency
 from backend.srvs.gateway.gateway.crypto.models._abstract_base import BaseAbstractModel
+from backend.srvs.gateway.gateway.crypto.models.shop import Shop
 from backend.srvs.gateway.gateway.crypto.settings import (
     CRYPTO_DECIMAL_PLACES,
     CRYPTO_MAX_DIGITS,

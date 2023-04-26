@@ -11,7 +11,6 @@ from django.db.models import (
     TextField,
 )
 
-from backend.srvs.gateway.gateway.crypto.models import Network
 from backend.srvs.gateway.gateway.crypto.models._abstract_base import BaseAbstractModel
 from backend.srvs.gateway.gateway.crypto.settings import (
     PERCENTAGE_DECIMAL_PLACES,
@@ -35,8 +34,8 @@ class Coin(BaseAbstractModel):
         default=0,
     )
     decimals: SmallIntegerField[int] = SmallIntegerField()
-    networks: ManyToManyField[list[Network]] = ManyToManyField(
-        to=Network,
+    networks: ManyToManyField = ManyToManyField(
+        to="Network",
         related_name="currencies",
         through="Currency",
     )
@@ -56,4 +55,4 @@ class Coin(BaseAbstractModel):
 
     @property
     def standard_price(self) -> float:
-        return self.price / 10**PRICE_DECIMALS
+        return self.price / 10 ** PRICE_DECIMALS

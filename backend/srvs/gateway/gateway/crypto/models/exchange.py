@@ -7,7 +7,8 @@ from django.db.models import (
     SmallIntegerField,
 )
 
-from backend.srvs.gateway.gateway.crypto.models import Currency, Shop
+from backend.srvs.gateway.gateway.crypto.models import Currency
+from backend.srvs.gateway.gateway.crypto.models.shop import Shop
 
 
 class Exchange(Model):

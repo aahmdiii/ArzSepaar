@@ -13,6 +13,7 @@ from django.db.models import (
 
 from backend.adapters.blockchain import AsyncBlockchainAdapter, BlockchainAdapter
 from backend.srvs.gateway.gateway.crypto.models._abstract_base import BaseAbstractModel
+from backend.srvs.gateway.gateway.crypto.models.coin import Coin
 from backend.srvs.gateway.gateway.crypto.settings import (
     CRYPTO_DECIMAL_PLACES,
     CRYPTO_MAX_DIGITS,
@@ -28,7 +29,7 @@ class NetworkManager(Manager):
 class Network(BaseAbstractModel):
     name: TextField[str] = TextField(unique=True)
     native_coin: OneToOneField[Coin] = OneToOneField(
-        to="Coin",
+        to=Coin,
         on_delete=RESTRICT,
         related_name="native_network",
         null=True,
