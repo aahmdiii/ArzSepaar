@@ -36,6 +36,13 @@ CSRF_TRUSTED_ORIGINS += CSRF_TRUSTED_ORIGINS_LIST[0]
 CORS_ALLOW_ALL_ORIGINS = True
 CORS_ALLOW_CREDENTIALS = True
 
+# Health check
+HEALTH_CHECK = {
+    'DISK_USAGE_MAX': 90,  # percent
+    'MEMORY_MIN': 100,  # in MB
+}
+BROKER_URL = env.str("RABBIT_URL")
+
 # Application definition
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -54,6 +61,13 @@ INSTALLED_APPS = [
     "backend.srvs.gateway.gateway.health",
     "rest_framework.authtoken",
     "captcha",
+    'health_check',
+    'health_check.db',
+    'health_check.cache',
+    'health_check.storage',
+    'health_check.contrib.migrations',
+    'health_check.contrib.psutil',
+    'health_check.contrib.rabbitmq',
 ]
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",

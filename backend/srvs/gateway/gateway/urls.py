@@ -92,6 +92,7 @@ provider_router.register(
 urlpatterns: List[URLPattern | URLResolver]
 urlpatterns = [
     path("liveness/", liveness),
+    path("ht/", include("health_check.urls", namespace="health_check")),
 ]
 
 if GATEWAY_TYPE in ["PRIVATE", "ALL"]:
