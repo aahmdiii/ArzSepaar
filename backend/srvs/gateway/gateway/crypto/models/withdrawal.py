@@ -1,22 +1,23 @@
 from __future__ import annotations
-from decimal import Decimal
+
 from datetime import datetime
+from decimal import Decimal
 
 from django.db.models import (
-    IntegerChoices,
-    ForeignKey,
     RESTRICT,
     BigIntegerField,
-    DecimalField,
-    TextField,
     DateTimeField,
+    DecimalField,
+    ForeignKey,
+    IntegerChoices,
+    TextField,
 )
 
-from backend.srvs.gateway.gateway.crypto.models import Shop, Network, Coin
+from backend.srvs.gateway.gateway.crypto.models import Coin, Network, Shop
 from backend.srvs.gateway.gateway.crypto.models._abstract_base import BaseAbstractModel
 from backend.srvs.gateway.gateway.crypto.settings import (
-    CRYPTO_MAX_DIGITS,
     CRYPTO_DECIMAL_PLACES,
+    CRYPTO_MAX_DIGITS,
 )
 
 

@@ -1,6 +1,6 @@
 import json
+from collections.abc import Callable
 from time import sleep
-from typing import Callable
 
 import pika
 from pika import spec
@@ -18,7 +18,7 @@ class RabbitConnection:
     channel: BlockingChannel
     _connection: BlockingConnection
 
-    def __init__(self, url: str):
+    def __init__(self, url: str) -> None:
         self._connection_parameters = pika.URLParameters(url)
 
     def connect(self) -> None:
@@ -39,7 +39,7 @@ class RabbitConnection:
 class RabbitAdapter:
     exchange: str = ""
 
-    def __init__(self, connection: RabbitConnection, queue: str):
+    def __init__(self, connection: RabbitConnection, queue: str) -> None:
         self.connection = connection
         self.connection.connect()
 
@@ -54,7 +54,7 @@ class RabbitAdapter:
             "x-dead-letter-routing-key": self.queue,
         }
         self.channel.queue_declare(
-            queue=self.delay_queue, arguments=delay_queue_args, durable=True
+            queue=self.delay_queue, arguments=delay_queue_args, durable=True,
         )
         self.channel.queue_bind(exchange="dlx", queue=self.delay_queue)
 

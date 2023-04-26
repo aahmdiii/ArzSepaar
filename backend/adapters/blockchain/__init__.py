@@ -1,7 +1,7 @@
-from backend.types import Block, TimedTransaction, PrivateTransaction, BankTransaction
 from backend.libs.networks.http import HTTPError
 from backend.libs.networks.rest import Rest
-from backend.libs.rabbit import RabbitConnection, RabbitAdapter
+from backend.libs.rabbit import RabbitAdapter, RabbitConnection
+from backend.types import BankTransaction, Block, PrivateTransaction, TimedTransaction
 
 
 class BlockNotFound(Exception):
@@ -17,7 +17,7 @@ class BlockNotValidated(Exception):
 
 
 class BlockchainAdapter:
-    def __init__(self, api_url: str):
+    def __init__(self, api_url: str) -> None:
         if "http" not in api_url:
             api_url = f"http://{api_url}"
 
@@ -32,9 +32,9 @@ class BlockchainAdapter:
             result = self.rest.get(url=f"/block/?height={height}")
         except HTTPError as e:
             if e.errno == 444:
-                raise BlockNotFound() from e
+                raise BlockNotFound from e
             if e.errno == 445:
-                raise BlockNotValidated() from e
+                raise BlockNotValidated from e
             raise e
         block = Block(dict_=result)
 
@@ -68,7 +68,7 @@ class BlockchainAdapter:
 
 
 class AsyncBlockchainAdapter:
-    def __init__(self, rabbit_url: str, queue: str):
+    def __init__(self, rabbit_url: str, queue: str) -> None:
         rabbit_connection = RabbitConnection(url=rabbit_url)
         self.rabbit = RabbitAdapter(
             connection=rabbit_connection,
@@ -80,7 +80,7 @@ class AsyncBlockchainAdapter:
             {
                 "function": "send_transaction",
                 "payload": transaction,
-            }
+            },
         )
 
     def send_bank_transaction(self, transaction: BankTransaction) -> None:
@@ -88,5 +88,5 @@ class AsyncBlockchainAdapter:
             {
                 "function": "send_bank_transaction",
                 "payload": transaction,
-            }
+            },
         )

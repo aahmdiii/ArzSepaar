@@ -46,7 +46,7 @@ class Migration(migrations.Migration):
                     (3, "Transfer"),
                     (4, "Repay"),
                     (5, "Manual Transfer"),
-                ]
+                ],
             ),
         ),
     ]

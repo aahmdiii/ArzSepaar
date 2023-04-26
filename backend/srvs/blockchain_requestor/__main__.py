@@ -1,30 +1,30 @@
 from datetime import datetime
 
-from backend.srvs.blockchain_requestor.settings import (
-    RABBIT_URL,
-    GATEWAY_REQUESTS_QUEUE,
-    BLOCKCHAIN_REQUESTS_QUEUE,
-    BLOCKCHAIN_API_URL,
-    BANK_PRIVATE_KEY,
-    BANK_ADDRESS,
-)
-from backend.types import (
-    PrivateTransaction,
-    Request,
-    BankTransaction,
-    TimedTransaction,
-)
 from backend.adapters.blockchain import (
     BlockchainAdapter,
 )
 from backend.adapters.gateway import (
     AsyncGatewayAdapter,
 )
+from backend.libs.log import log
 from backend.libs.rabbit import (
     RabbitAdapter,
     RabbitConnection,
 )
-from backend.libs.log import log
+from backend.srvs.blockchain_requestor.settings import (
+    BANK_ADDRESS,
+    BANK_PRIVATE_KEY,
+    BLOCKCHAIN_API_URL,
+    BLOCKCHAIN_REQUESTS_QUEUE,
+    GATEWAY_REQUESTS_QUEUE,
+    RABBIT_URL,
+)
+from backend.types import (
+    BankTransaction,
+    PrivateTransaction,
+    Request,
+    TimedTransaction,
+)
 
 gateway = AsyncGatewayAdapter(
     rabbit_url=RABBIT_URL,

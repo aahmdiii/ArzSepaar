@@ -4,19 +4,19 @@ from django.db.models import QuerySet
 from django.utils.html import format_html
 
 from backend.srvs.gateway.gateway.crypto.exceptions import (
-    InvalidCurrency,
-    InsufficientNativeCurrency,
-    MultipleDeposit,
     DustTransaction,
+    InsufficientNativeCurrency,
+    InvalidCurrency,
+    MultipleDeposit,
 )
 from backend.srvs.gateway.gateway.crypto.models import (
     Coin,
-    Network,
+    Currency,
     Invoice,
+    Network,
+    Payment,
     Shop,
     Transaction,
-    Currency,
-    Payment,
 )
 
 
@@ -68,7 +68,7 @@ class InvoiceAdmin(admin.ModelAdmin):
 
     def payment_link(self, obj):
         return format_html(
-            f'<a href="/admin/crypto/payment/{obj.payment.id}/">{obj.payment.id}</a>'
+            f'<a href="/admin/crypto/payment/{obj.payment.id}/">{obj.payment.id}</a>',
         )
 
     payment_link.allow_tags = True
@@ -106,7 +106,7 @@ class PaymentAdmin(admin.ModelAdmin):
 
     def invoice_link(self, obj):
         return format_html(
-            f'<a href="/admin/crypto/invoice/{obj.invoice.id}/">{obj.invoice}</a>'
+            f'<a href="/admin/crypto/invoice/{obj.invoice.id}/">{obj.invoice}</a>',
         )
 
     invoice_link.allow_tags = True
@@ -114,7 +114,7 @@ class PaymentAdmin(admin.ModelAdmin):
 
     def explorer_link(self, obj):
         return format_html(
-            f'<a href="{obj.currency.network.explorer_url}/{obj.address}/">{obj.address}</a>'
+            f'<a href="{obj.currency.network.explorer_url}/{obj.address}/">{obj.address}</a>',
         )
 
     explorer_link.allow_tags = True
@@ -193,7 +193,7 @@ class TransactionAdmin(admin.ModelAdmin):
 
     def payment_link(self, obj):
         return format_html(
-            f'<a href="/admin/crypto/payment/{obj.payment.id}/">{obj.payment.id}</a>'
+            f'<a href="/admin/crypto/payment/{obj.payment.id}/">{obj.payment.id}</a>',
         )
 
     payment_link.allow_tags = True

@@ -1,5 +1,6 @@
 from tronpy import Tron as TronPy  # type: ignore
 from tronpy.abi import trx_abi
+from tronpy.exceptions import BadAddress, BlockNotFound, TransactionError
 from tronpy.keys import (  # type: ignore
     PrivateKey,
     to_base58check_address,
@@ -7,25 +8,24 @@ from tronpy.keys import (  # type: ignore
 )
 from tronpy.providers import HTTPProvider  # type: ignore
 from tronpy.tron import Contract, TransactionBuilder  # type: ignore
-from tronpy.exceptions import TransactionError, BlockNotFound, BadAddress
 
-from backend.types.exceptions import NetworkError, BlockNotFoundError, InvalidAddress
 from backend.libs.networks.http import HTTPError
 from backend.libs.networks.rest import Rest
 from backend.types import (
-    BlockchainAdapterInterface,
     Block,
-    Wallet,
+    BlockchainAdapterInterface,
     HashedTransaction,
     TimedTransaction,
+    Wallet,
 )
+from backend.types.exceptions import BlockNotFoundError, InvalidAddress, NetworkError
 
 CONTRACT_ADDRESSES: dict = {"USDTTRC20": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"}
 CONTRACT_ADDRESSES_REVERSED: dict = {v: k for k, v in CONTRACT_ADDRESSES.items()}
 
 
 class TronAdapter(BlockchainAdapterInterface):
-    def __init__(self, api_key: str):
+    def __init__(self, api_key: str) -> None:
         self.client = TronPy(HTTPProvider(api_key=api_key), network="mainnet")
         headers = {
             "Tron-Pro-Api-Key": api_key,
@@ -70,7 +70,7 @@ class TronAdapter(BlockchainAdapterInterface):
             raise BlockNotFoundError("block not found") from e
 
     def send_tx(
-        self, *, priv_key, sender, receiver, amount, currency=None, memo: int = None
+        self, *, priv_key, sender, receiver, amount, currency=None, memo: int = None,
     ):
         private_key_obj = PrivateKey.fromhex(hex_str=priv_key)
 
@@ -95,9 +95,8 @@ class TronAdapter(BlockchainAdapterInterface):
             .wait(timeout=600, solid=True)
         )
 
-        if currency and currency != "TRX":
-            if txn["receipt"]["result"] != "SUCCESS":
-                raise TransactionError(txn["receipt"]["result"])
+        if currency and currency != "TRX" and txn["receipt"]["result"] != "SUCCESS":
+            raise TransactionError(txn["receipt"]["result"])
 
         tx_hash = txn["id"]
 
@@ -141,11 +140,11 @@ class TronAdapter(BlockchainAdapterInterface):
     def _parse_transaction(transaction: dict) -> HashedTransaction | None:
         ret = transaction["ret"][0]["contractRet"]
         if ret != "SUCCESS":
-            return
+            return None
 
         contract = transaction["raw_data"]["contract"][0]
         if contract["type"] not in ("TransferContract", "TriggerSmartContract"):
-            return
+            return None
 
         hash_ = transaction["txID"]
         value = contract["parameter"]["value"]
@@ -161,13 +160,13 @@ class TronAdapter(BlockchainAdapterInterface):
         data = value["data"]
         contract_address = to_base58check_address(value["contract_address"])
         if contract_address not in CONTRACT_ADDRESSES.values():
-            return
+            return None
 
         # first 8 characters are the method ID, but we only need arguments
         args = data[8:]
 
         # if address start with 41, we have to remove it to prevent padding error
-        if "41" == args[22:24]:
+        if args[22:24] == "41":
             args = args.replace("41", "00", 1)
 
         args_bytes = bytes.fromhex(args)
@@ -186,7 +185,7 @@ class TronAdapter(BlockchainAdapterInterface):
         if not token or token == "TRX":
             return 100000
         return self.get_contract_estimate_gas(
-            contract_address=CONTRACT_ADDRESSES.get(token)
+            contract_address=CONTRACT_ADDRESSES.get(token),
         )
 
     def get_balance(self, address: str) -> int:
@@ -210,7 +209,7 @@ class TronAdapter(BlockchainAdapterInterface):
             "only_confirmed=true&"
             "only_to=true&"
             "limit=200&"
-            "search_internal=false"
+            "search_internal=false",
         )
         transactions = payload["data"]
 
@@ -244,7 +243,7 @@ class TronAdapter(BlockchainAdapterInterface):
             transactions.append(timed_tx)
 
         token_result = self._rest_get(
-            f"accounts/{address}/transactions/trc20?limit=100"
+            f"accounts/{address}/transactions/trc20?limit=100",
         )
         for transaction in token_result["data"]:
             tx = self._parse_transaction_trc20(transaction)
@@ -270,7 +269,7 @@ class TronAdapter(BlockchainAdapterInterface):
         receiver = transaction["to"]
         currency = CONTRACT_ADDRESSES_REVERSED.get(transaction["token_info"]["address"])
         if not currency:
-            return
+            return None
         hash_ = transaction["transaction_id"]
         time = int(transaction["block_timestamp"] / 1000)
         return {

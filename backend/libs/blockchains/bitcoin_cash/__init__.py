@@ -3,23 +3,23 @@ from typing import Literal
 from bitcash import Key
 from bitcash.network.meta import Unspent
 
-from backend.types import (
-    BlockchainAdapterInterface,
-    Wallet,
-    Block,
-    HashedTransaction,
-    TimedTransaction,
-)
-from backend.types.exceptions import (
-    NowNodesError,
-    BlockNotFoundError,
-    NetworkError,
-    BlockChainError,
-    InsufficientBalanceError,
-)
 from backend.libs.networks.http import HTTPError
 from backend.libs.networks.jsonrpc import JsonRpc
 from backend.libs.networks.rest import Rest
+from backend.types import (
+    Block,
+    BlockchainAdapterInterface,
+    HashedTransaction,
+    TimedTransaction,
+    Wallet,
+)
+from backend.types.exceptions import (
+    BlockChainError,
+    BlockNotFoundError,
+    InsufficientBalanceError,
+    NetworkError,
+    NowNodesError,
+)
 
 BASE_URL = "https://bchbook.nownodes.io/api/"
 BASE_URL_TESTNET = "https://bchbook-testnet.nownodes.io/api/"
@@ -36,7 +36,7 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
         api_key: str,
         witness_type: Literal["segwit", "p2sh-segwit"] = None,
         network: Literal["main", "test"] = "main",
-    ):
+    ) -> None:
         self.api_key = api_key
         self.witness_type = witness_type
         self.network = network
@@ -89,7 +89,7 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
         return block
 
     def send_tx(
-        self, *, priv_key, sender, receiver, amount, token=None, memo: int = None
+        self, *, priv_key, sender, receiver, amount, token=None, memo: int = None,
     ) -> str:
         utxos = self._rest_get(f"v2/utxo/{sender}")
         if len(utxos) == 0:
@@ -175,7 +175,7 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
             )
         else:
             transaction = ki.create_transaction(
-                outputs=[], fee=fee, leftover=receiver, unspents=unspents
+                outputs=[], fee=fee, leftover=receiver, unspents=unspents,
             )
 
         return transaction
@@ -185,13 +185,13 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
         hash_ = transaction["txid"]
         vin = transaction["vin"][0]
         if not vin["isAddress"]:
-            return
+            return None
 
         sender = vin["addresses"][0]
         transactions = []
         for vout in transaction["vout"]:
             if not vout["isAddress"]:
-                return
+                return None
 
             receiver = vout["addresses"][0]
             amount = vout["value"]
@@ -210,7 +210,7 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
     def _parse_transaction_rpc(transaction: dict) -> list[HashedTransaction] | None:
         hash_ = transaction["txid"]
         if len(transaction["vin"]) > 0 and "txid" not in transaction["vin"][0]:
-            return
+            return None
 
         sender = "PROTECTED"
         transactions = []
@@ -243,7 +243,7 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
             for tx in txs:
                 if tx["sender"] == address or tx["receiver"] == address:
                     timed_tx: TimedTransaction = dict(tx) | {
-                        "time": tx_result["blockTime"]
+                        "time": tx_result["blockTime"],
                     }
                     _transactions.append(timed_tx)
 

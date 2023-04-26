@@ -2,7 +2,7 @@ from backend.libs.rabbit import RabbitAdapter, RabbitConnection
 
 
 class HookerAdapter:
-    def __init__(self, rabbit_url: str, queue: str):
+    def __init__(self, rabbit_url: str, queue: str) -> None:
         rabbit_connection = RabbitConnection(rabbit_url)
         self.rabbit = RabbitAdapter(rabbit_connection, queue)
 

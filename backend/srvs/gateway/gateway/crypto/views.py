@@ -3,9 +3,8 @@ import datetime
 from datetime import timedelta
 
 # TODO: Replace Django exceptions with DRF ones
-from django.core.exceptions import ObjectDoesNotExist
-from django.core.exceptions import ValidationError
-from django.db.models import F, Q, Sum, QuerySet, FloatField
+from django.core.exceptions import ObjectDoesNotExist, ValidationError
+from django.db.models import F, FloatField, Q, QuerySet, Sum
 from django.db.models.functions import (
     Cast,
 )
@@ -17,9 +16,9 @@ from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.filters import OrderingFilter
 from rest_framework.mixins import (
-    RetrieveModelMixin,
-    ListModelMixin,
     CreateModelMixin,
+    ListModelMixin,
+    RetrieveModelMixin,
 )
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.request import Request
@@ -29,80 +28,80 @@ from rest_framework.status import (
     HTTP_201_CREATED,
 )
 from rest_framework.viewsets import (
+    GenericViewSet,
     ModelViewSet,
     ReadOnlyModelViewSet,
-    GenericViewSet,
 )
 
 from backend.adapters.blockchain import BlockchainAdapter
 from backend.libs.coinmarketcap import CoinMarketCapAdapter
 from backend.libs.rabbit import (
-    RabbitConnection,
     RabbitAdapter,
+    RabbitConnection,
 )
 from backend.srvs.gateway.gateway.crypto.exceptions import (
-    ServiceUnavailable,
-    EmptyWebhook,
+    DeactivateDefaultShopException,
+    DisabledCoin,
     Duplicate,
+    EmptyWebhook,
     InsufficientNativeCurrency,
     InvalidCurrency,
-    DisabledCoin,
-    DeactivateDefaultShopException,
+    ServiceUnavailable,
 )
 from backend.srvs.gateway.gateway.crypto.models import (
     Coin,
-    Network,
+    Currency,
+    Exchange,
     Invoice,
+    Network,
+    Payment,
     Shop,
     Transaction,
     Withdrawal,
-    Payment,
-    Currency,
-    Exchange,
 )
 from backend.srvs.gateway.gateway.crypto.permissions import (
-    CustomDjangoModelPermission,
     AllowedIpList,
+    CustomDjangoModelPermission,
 )
 from backend.srvs.gateway.gateway.crypto.serializers import (
+    BaseInvoiceSerializer,
     CoinSerializer,
-    NetworkSerializer,
+    CurrencySerializer,
+    EmptySerializer,
+    ExchangeSerializer,
     InvoiceSerializer,
-    WithdrawalSerializer,
-    ValidateWithdrawalSerializer,
-    ShopSerializer,
+    NetworkSerializer,
     PaymentSerializer,
+    ProviderInvoiceSerializer,
+    ProviderResolvePayment,
     PublicCoinSerializer,
+    PublicCurrencySerializer,
+    PublicInvoiceGeneratePaymentSerializer,
     PublicInvoiceSerializer,
     PublicPaymentSerializer,
-    PublicInvoiceGeneratePaymentSerializer,
+    SelfExchangeSerializer,
+    SelfInvoiceSerializer,
+    SelfShopBalanceSerializer,
+    SelfShopChangeStateSerializer,
     SelfShopGenerateInvoiceSerializer,
-    SelfShopNetworkPercentageSerializer,
     SelfShopMonthlyAverageSerializer,
+    SelfShopNetworkPercentageSerializer,
     SelfShopSerializer,
     SelfShopWithPasswordSerializer,
-    SelfShopBalanceSerializer,
-    SelfWithdrawalSerializer,
-    PublicCurrencySerializer,
-    SelfInvoiceSerializer,
-    BaseInvoiceSerializer,
-    EmptySerializer,
-    CurrencySerializer,
-    ExchangeSerializer,
-    SelfExchangeSerializer,
     SelfTempInvoiceSerializer,
-    SelfShopChangeStateSerializer,
-    ProviderInvoiceSerializer,
+    SelfWithdrawalSerializer,
+    ShopSerializer,
     TransactionSerializer,
-    ProviderResolvePayment,
+    ValidateWithdrawalSerializer,
+    WithdrawalSerializer,
 )
 from backend.srvs.gateway.gateway.crypto.settings import (
+    COIN_MARKET_CAP_API_URL,
+    COIN_MARKET_CAP_SECRET_KEY,
+    DISABLE_WITHDRAW,
     PRICE_DECIMALS,
     RABBIT_URL,
     WITHDRAW_RABBIT_QUEUE,
-    DISABLE_WITHDRAW,
-    COIN_MARKET_CAP_API_URL,
-    COIN_MARKET_CAP_SECRET_KEY,
 )
 
 # region helpers
@@ -148,7 +147,7 @@ def calculate_total_transactions_income(shop_id: str) -> int:
 
     # withdrawals
     countable_withdrawals = Withdrawal.objects.filter(
-        ~Q(status=Invoice.Status.EXPIRED) and Q(shop=shop_id)
+        ~Q(status=Invoice.Status.EXPIRED) and Q(shop=shop_id),
     )
     withdrawals_total_worth = countable_withdrawals.aggregate(Sum("fiat_amount"))[
         "fiat_amount__sum"
@@ -391,7 +390,7 @@ class PaymentViewSet(ModelViewSet):
         del request
 
         payments: list[Payment] = self.filter_queryset(self.queryset).order_by(
-            "-created_at"
+            "-created_at",
         )
         for payment in payments:
             payment.extract_transaction()
@@ -408,7 +407,7 @@ class PaymentViewSet(ModelViewSet):
         del request
 
         payments: list[Payment] = Payment.objects.filter(
-            currency__disable=False
+            currency__disable=False,
         ).order_by("-created_at")
         for payment in payments:
             try:
@@ -428,7 +427,7 @@ class PaymentViewSet(ModelViewSet):
         del request
 
         payments = Payment.objects.filter(currency__disable=False).order_by(
-            "-created_at"
+            "-created_at",
         )
         for payment in payments:
             try:
@@ -448,7 +447,7 @@ class PaymentViewSet(ModelViewSet):
         del request
 
         payments = Payment.objects.filter(currency__disable=False).order_by(
-            "-created_at"
+            "-created_at",
         )
         for payment in payments:
             try:
@@ -528,7 +527,7 @@ class PublicInvoiceViewSet(RetrieveModelMixin, GenericViewSet):
 
         if validated_data["currency"].disable:
             raise DisabledCoin(
-                "selected currency is disable please select another coin"
+                "selected currency is disable please select another coin",
             )
 
         currency = validated_data["currency"]
@@ -673,7 +672,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
     def change_state(self, request: Request, pk=None) -> Response:
         shop: Shop = get_object_or_404(Shop, pk=pk)
         if shop.default:
-            raise DeactivateDefaultShopException()
+            raise DeactivateDefaultShopException
         serializer = SelfShopChangeStateSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
@@ -691,7 +690,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         invoices = Invoice.objects.filter(shop=shop)
 
         countable_invoices = invoices.prefetch_related("payment").filter(
-            payment__received_amount__gt=0
+            payment__received_amount__gt=0,
         )
 
         if "created_at__gt" in request.query_params:
@@ -709,26 +708,26 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
                     (F("payment__received_amount") - F("payment__fee"))
                     / 10 ** F("payment__currency__coin__decimals")
                 )
-                / F("payment__rate")
-            )
+                / F("payment__rate"),
+            ),
         )["amount__sum"]
 
         invoices_grouped_by = countable_invoices.values(
-            "payment__currency__network"
+            "payment__currency__network",
         ).annotate(
             network_total=Sum(
                 (
                     (F("payment__received_amount") - F("payment__fee"))
                     / 10 ** F("payment__currency__coin__decimals")
                 )
-                / F("payment__rate")
+                / F("payment__rate"),
             ),
             network_name=F("payment__currency__network__name"),
             currency_code=F("payment__currency__coin__code"),
         )
 
         invoices_grouped_by_extended = invoices_grouped_by.annotate(
-            network_total_int=Cast("network_total", output_field=FloatField())
+            network_total_int=Cast("network_total", output_field=FloatField()),
         )
 
         invoices_grouped_by_extended = invoices_grouped_by_extended.order_by(
@@ -740,7 +739,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
             results = invoices_grouped_by_extended.annotate(
                 percent=(
                     (F("network_total_int") / float(invoices_total_worth)) * float(100)
-                )
+                ),
             )
 
         serializer = SelfShopNetworkPercentageSerializer(results, many=True)
@@ -821,8 +820,8 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
                     (F("payment__received_amount") - F("payment__fee"))
                     / 10 ** F("payment__currency__coin__decimals")
                 )
-                / F("payment__rate")
-            )
+                / F("payment__rate"),
+            ),
         )["amount__sum"]
 
         invoices_total_worth_int: int
@@ -870,7 +869,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
 
         shop = get_object_or_404(Shop, pk=pk)
         if not shop.webhook_url:
-            raise EmptyWebhook()
+            raise EmptyWebhook
 
         currency: Currency = get_object_or_404(
             Currency,
@@ -920,7 +919,7 @@ class SelfWithdrawalViewSet(
 
     def create(self, request, *args, **kwargs):
         if DISABLE_WITHDRAW:
-            raise ServiceUnavailable()
+            raise ServiceUnavailable
 
         serializer = SelfWithdrawalSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -934,13 +933,13 @@ class SelfWithdrawalViewSet(
             currency.networks.get(id=network.id)
         except ObjectDoesNotExist:
             raise ValidationError(
-                message=f"{network.name} network is not valid for selected currency"
+                message=f"{network.name} network is not valid for selected currency",
             )
 
         # check shop validation
         try:
             # TODO: Improve this logic
-            shops = request.user.shops  # noqa
+            shops = request.user.shops
             shops.get(id=shop.id)
         except ObjectDoesNotExist:
             raise ValidationError(message=f"{shop.name} shop does not belong to you")
@@ -972,7 +971,7 @@ class SelfWithdrawalViewSet(
                 "network": network.name,
                 "amount": round(real_expected_amount, currency.decimals),
                 "address": serializer.validated_data["address"],
-            }
+            },
         )
 
         return Response(serializer.data)

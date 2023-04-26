@@ -1,6 +1,6 @@
 from cachetools import (
-    cached,
     TTLCache,
+    cached,
 )
 from requests.exceptions import ConnectionError
 
@@ -13,7 +13,7 @@ class BinanceConnectionError(Exception):
 
 
 class BinanceApiAdapter:
-    def __init__(self, binance_api_url: str, cache_ttl: int = 600, price_decimals=10):
+    def __init__(self, binance_api_url: str, cache_ttl: int = 600, price_decimals=10) -> None:
         self.rest = Rest(base_url=binance_api_url)
         self.price_decimals = price_decimals
 
@@ -30,7 +30,7 @@ class BinanceApiAdapter:
         try:
             currency_with_price = self._get_currency_price(currency)
         except (ConnectionError, HTTPError) as e:
-            raise BinanceConnectionError() from e
+            raise BinanceConnectionError from e
 
         return int(float(currency_with_price["price"]) * (10**self.price_decimals))
 
@@ -52,7 +52,7 @@ class BinanceApiAdapter:
         try:
             result = self.rest.post(url="/withdraw/", data=payload)
         except (ConnectionError, HTTPError) as e:
-            raise BinanceConnectionError() from e
+            raise BinanceConnectionError from e
         return result
 
     def get_withdraw_details(
@@ -65,5 +65,5 @@ class BinanceApiAdapter:
             if "txId" not in result:
                 raise ValueError("Transaction Not Found")
         except (ConnectionError, HTTPError) as e:
-            raise BinanceConnectionError() from e
+            raise BinanceConnectionError from e
         return result

@@ -1,36 +1,36 @@
 from rest_framework.fields import (
-    CharField,
-    FloatField,
-    IntegerField,
-    HiddenField,
-    DateTimeField,
     BooleanField,
-    SerializerMethodField,
-    UUIDField,
-    URLField,
-    RegexField,
+    CharField,
+    DateTimeField,
     DecimalField,
+    FloatField,
+    HiddenField,
+    IntegerField,
+    RegexField,
+    SerializerMethodField,
+    URLField,
+    UUIDField,
 )
 from rest_framework.relations import PrimaryKeyRelatedField
-from rest_framework.serializers import ModelSerializer, Serializer, CurrentUserDefault
+from rest_framework.serializers import CurrentUserDefault, ModelSerializer, Serializer
 
 from backend.srvs.gateway.gateway.crypto.models import (
     Coin,
-    Network,
-    Invoice,
-    Shop,
-    Withdrawal,
-    Payment,
     Currency,
     Exchange,
+    Invoice,
+    Network,
+    Payment,
+    Shop,
     Transaction,
+    Withdrawal,
 )
 from backend.srvs.gateway.gateway.crypto.settings import (
-    PRICE_DECIMALS,
+    CRYPTO_MAX_DIGITS,
     PERCENTAGE_DECIMAL_PLACES,
     PERCENTAGE_MAX_DIGITS,
+    PRICE_DECIMALS,
     ROUND_DECIMAL,
-    CRYPTO_MAX_DIGITS,
 )
 from backend.srvs.gateway.gateway.crypto.utils import (
     ModelWithPasswordSerializer,

@@ -1,27 +1,28 @@
 from __future__ import annotations
-from django.db.models import (
-    Manager,
-    ForeignKey,
-    BooleanField,
-    DecimalField,
-    RESTRICT,
-    URLField,
-    SmallIntegerField,
-    TextField,
-)
+
 from decimal import Decimal
 
-from backend.srvs.gateway.gateway.crypto.models._abstract_base import BaseAbstractModel
+from django.db.models import (
+    RESTRICT,
+    BooleanField,
+    DecimalField,
+    ForeignKey,
+    Manager,
+    SmallIntegerField,
+    TextField,
+    URLField,
+)
 
 from backend.srvs.gateway.gateway.account.models import User
+from backend.srvs.gateway.gateway.crypto.models._abstract_base import BaseAbstractModel
 from backend.srvs.gateway.gateway.crypto.settings import (
-    PERCENTAGE_MAX_DIGITS,
     PERCENTAGE_DECIMAL_PLACES,
+    PERCENTAGE_MAX_DIGITS,
 )
 
 
 class ShopManager(Manager):
-    def get_by_natural_key(self, name: str) -> "Shop":
+    def get_by_natural_key(self, name: str) -> Shop:
         return self.get(name=name)
 
 

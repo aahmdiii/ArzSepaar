@@ -1,23 +1,23 @@
 from __future__ import annotations
+
 from decimal import Decimal
-from typing import List
 
 from django.db.models import (
-    Manager,
     DecimalField,
-    TextField,
+    Manager,
+    ManyToManyField,
     Model,
     SmallIntegerField,
-    ManyToManyField,
+    TextField,
 )
 
 from backend.srvs.gateway.gateway.crypto.models import Network
 from backend.srvs.gateway.gateway.crypto.models._abstract_base import BaseAbstractModel
 from backend.srvs.gateway.gateway.crypto.settings import (
-    PERCENTAGE_MAX_DIGITS,
     PERCENTAGE_DECIMAL_PLACES,
-    PRICE_MAX_DIGITS,
+    PERCENTAGE_MAX_DIGITS,
     PRICE_DECIMALS,
+    PRICE_MAX_DIGITS,
 )
 
 
@@ -35,7 +35,7 @@ class Coin(BaseAbstractModel):
         default=0,
     )
     decimals: SmallIntegerField[int] = SmallIntegerField()
-    networks: ManyToManyField[List[Network]] = ManyToManyField(
+    networks: ManyToManyField[list[Network]] = ManyToManyField(
         to=Network,
         related_name="currencies",
         through="Currency",

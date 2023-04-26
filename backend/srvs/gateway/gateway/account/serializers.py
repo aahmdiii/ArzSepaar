@@ -1,9 +1,9 @@
 from rest_framework.authtoken.models import Token
 from rest_framework.fields import (
-    RegexField,
+    CharField,
     EmailField,
     IntegerField,
-    CharField,
+    RegexField,
     SerializerMethodField,
 )
 from rest_framework.serializers import (
@@ -11,7 +11,7 @@ from rest_framework.serializers import (
     Serializer,
 )
 
-from backend.srvs.gateway.gateway.account.models import User, Session
+from backend.srvs.gateway.gateway.account.models import Session, User
 
 
 class SessionSerializer(ModelSerializer):

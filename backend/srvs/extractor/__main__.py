@@ -1,22 +1,22 @@
 import time
 
-from backend.srvs.extractor.settings import (
-    DEBUG,
-    BLOCKCHAIN_API_URL,
-    GATEWAY_URL,
-    INTERVAL,
-    NETWORK,
-    RABBIT_URL,
-    QUEUE,
-    START_BLOCK,
-)
 from backend.adapters.blockchain import (
     BlockchainAdapter,
     BlockNotFound,
     BlockNotValidated,
 )
-from backend.adapters.gateway import GatewayAdapter, AsyncGatewayAdapter
+from backend.adapters.gateway import AsyncGatewayAdapter, GatewayAdapter
 from backend.libs.log import log
+from backend.srvs.extractor.settings import (
+    BLOCKCHAIN_API_URL,
+    DEBUG,
+    GATEWAY_URL,
+    INTERVAL,
+    NETWORK,
+    QUEUE,
+    RABBIT_URL,
+    START_BLOCK,
+)
 
 gateway = GatewayAdapter(
     api_url=GATEWAY_URL,

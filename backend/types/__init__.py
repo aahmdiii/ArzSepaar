@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from typing import TypedDict, List
+from typing import TypedDict
 
 
 class Request(TypedDict):
@@ -33,9 +33,9 @@ class PrivateTransaction(Transaction):
 class Block:
     time: int
     height: int
-    transactions: List[HashedTransaction]
+    transactions: list[HashedTransaction]
 
-    def __init__(self, *, dict_: dict = None):
+    def __init__(self, *, dict_: dict = None) -> None:
         if dict_:
             self.time = dict_["time"]
             self.height = dict_["height"]

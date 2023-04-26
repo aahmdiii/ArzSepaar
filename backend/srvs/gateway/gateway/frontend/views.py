@@ -2,14 +2,16 @@ from typing import Any
 
 from django.contrib.auth.views import (
     LoginView as DjangoLoginView,
+)
+from django.contrib.auth.views import (
     RedirectURLMixin,
 )
 from django.http import (
     HttpResponse,
 )
 from django.shortcuts import (
-    render,
     redirect,
+    render,
 )
 from django.urls import reverse
 from django.views.generic.edit import CreateView
@@ -18,8 +20,8 @@ from rest_framework.authtoken.models import Token
 from backend.srvs.gateway.gateway.account.models import User
 from backend.srvs.gateway.gateway.crypto.models import Shop
 from backend.srvs.gateway.gateway.frontend.forms import (
-    UserRegisterForm,
     UserLoginForm,
+    UserRegisterForm,
 )
 from backend.srvs.gateway.gateway.settings import LOGIN_URL
 
@@ -49,7 +51,7 @@ class LoginView(DjangoLoginView):
     form_class = UserLoginForm
 
     def render_to_response(
-        self, context: dict[str, Any], **response_kwargs: Any
+        self, context: dict[str, Any], **response_kwargs: Any,
     ) -> HttpResponse:
         if self.request.user.is_authenticated:
             return redirect(reverse("panel"))

@@ -1,16 +1,17 @@
 import os
 import sys
+
 from settings import (
-    PASSWORD,
-    GATEWAY_URL,
-    USER_NAME,
-    COIN,
     ADDRESS,
-    BSC_URL,
     BSC_DECIMALS,
+    BSC_URL,
+    COIN,
+    GATEWAY_URL,
+    PASSWORD,
+    PRIVATE_KEY,
     TRX_DECIMALS,
     TRX_URL,
-    PRIVATE_KEY,
+    USER_NAME,
 )
 
 project_root = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
@@ -28,8 +29,8 @@ from selenium.common.exceptions import ElementClickInterceptedException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 
-from backend.libs.networks.http import HTTPError
 from backend.adapters.blockchain import BlockchainAdapter
+from backend.libs.networks.http import HTTPError
 
 env = Env()
 env.read_env()
@@ -165,7 +166,7 @@ def generate_request_catcher():
     driver.maximize_window()
     driver.get(WEBHOOK_URL)
     subdomain_btn = driver.find_element(
-        by=By.XPATH, value='//button[normalize-space()="Create a PutsReq"]'
+        by=By.XPATH, value='//button[normalize-space()="Create a PutsReq"]',
     )
     subdomain_btn.click()
     url = driver.current_url
@@ -176,12 +177,12 @@ def generate_request_catcher():
 
 def get_webhook_sent_request(request_catcher_driver):
     update_btn = request_catcher_driver.find_element(
-        by=By.CSS_SELECTOR, value=".btn.btn-primary.tm10"
+        by=By.CSS_SELECTOR, value=".btn.btn-primary.tm10",
     )
     update_btn.click()
 
     request_result = request_catcher_driver.find_element(
-        by=By.CSS_SELECTOR, value="#collapseTwo"
+        by=By.CSS_SELECTOR, value="#collapseTwo",
     )
     content = request_result.text
     result = json.loads(content)
@@ -197,23 +198,23 @@ def set_hooker_url(driver, url):
     elem.click()
 
     edit_button = driver.find_element(
-        by=By.CSS_SELECTOR, value=".title-style-blue-3.cursor-pointer"
+        by=By.CSS_SELECTOR, value=".title-style-blue-3.cursor-pointer",
     )
     edit_button.click()
 
     url_input = find_element_by_placeholder(
-        driver, ".title-style-input", "http://www.example.com"
+        driver, ".title-style-input", "http://www.example.com",
     )
     url_input.send_keys(Keys.CONTROL, "a")
     url_input.send_keys(Keys.BACKSPACE)
     url_input.send_keys(url)
     password_input = find_element_by_placeholder(
-        driver, ".title-style-input", "Your current password"
+        driver, ".title-style-input", "Your current password",
     )
     password_input.send_keys(PASSWORD)
 
     submit_button = driver.find_element(
-        by=By.CSS_SELECTOR, value=".button.button-fill-blue"
+        by=By.CSS_SELECTOR, value=".button.button-fill-blue",
     )
     submit_button.click()
 
@@ -255,7 +256,7 @@ def get_order_status(driver, reference):
             reference_input.send_keys(reference)
 
             elems = find_elements_by_text_inclusion(
-                driver, ".panel-content-table-payments-content-row", reference
+                driver, ".panel-content-table-payments-content-row", reference,
             )
             order_row = elems[0]
             order_text = order_row.text
@@ -284,9 +285,8 @@ def get_order_status(driver, reference):
 def create_payment(driver, order_id, coin="trx"):
     driver.get(f"{GATEWAY_URL}/payment/?id={order_id}")
     driver.implicitly_wait(SLEEP_DURATION * 4)
-    # WebDriverWait(driver, 100).until(lambda driver: driver.execute_script('return document.readyState') == 'complete')
     coin_search = driver.find_element(
-        by=By.CSS_SELECTOR, value=".input-field-wrapper .sub-title-2"
+        by=By.CSS_SELECTOR, value=".input-field-wrapper .sub-title-2",
     )
     coin_search.send_keys(Keys.CONTROL, "a")
     coin_search.send_keys(Keys.BACKSPACE)
@@ -297,12 +297,12 @@ def create_payment(driver, order_id, coin="trx"):
 
     sleep(SLEEP_DURATION)
     payment_address_elem = driver.find_element(
-        by=By.CSS_SELECTOR, value=".flex-row.flex-wrap .address"
+        by=By.CSS_SELECTOR, value=".flex-row.flex-wrap .address",
     )
     payment_address = payment_address_elem.text
 
     payment_value_elem = driver.find_element(
-        by=By.CSS_SELECTOR, value=".sub-title-1 span"
+        by=By.CSS_SELECTOR, value=".sub-title-1 span",
     )
     payment_value_text = payment_value_elem.text
     payment_value = payment_value_text.split(" ")[0]
@@ -310,7 +310,7 @@ def create_payment(driver, order_id, coin="trx"):
     payment_expiration = driver.find_element(by=By.CSS_SELECTOR, value=".timer")
     expiration_text = payment_expiration.text.replace("\n", "")
     expiration_time = dtt.strptime(expiration_text, "%H:%M:%S") - dtt.strptime(
-        "00:00", "%H:%M"
+        "00:00", "%H:%M",
     )
 
     return payment_address, payment_value, expiration_time
@@ -326,7 +326,7 @@ def pay_order(address, value):
         decimals = BSC_DECIMALS
     else:
         raise Exception(
-            f"COIN and/or [{COIN.upper()}]_URL, [{COIN.upper()}]_DECIMALS variables are not set in environment or invalid value for coin"
+            f"COIN and/or [{COIN.upper()}]_URL, [{COIN.upper()}]_DECIMALS variables are not set in environment or invalid value for coin",
         )
 
     if not ADDRESS or not PRIVATE_KEY:
@@ -336,7 +336,6 @@ def pay_order(address, value):
         "receiver": address,
         "currency": COIN.upper(),
         "amount": int((float(value) + float(value) * 0.2) * 10**decimals),
-        # "amount": value,
     }
     print("payload ", payload)
     sent_result = blockchain.send_transaction(PRIVATE_KEY, payload)
@@ -494,10 +493,8 @@ def test_check_order_becomes_completed():
 
 if __name__ == "__main__":
     rq_driver = generate_request_catcher()
-    # sleep(3)
 
     gateway_driver = webdriver.Chrome()
-    # gateway_driver = webdriver.Firefox()
     gateway_driver.maximize_window()
 
     login(gateway_driver)
@@ -512,18 +509,9 @@ if __name__ == "__main__":
     shop_id = get_shop_id(gateway_driver)
     print(f"Shop ID: {shop_id}")
 
-    # print("Checking order becomes [New]")
-    # check_order_becomes_new(driver=gateway_driver, shop_id=shop_id, api_key=api_key)
 
-    # print("Checking order becomes [Pending]")
-    # check_order_becomes_pending(driver=gateway_driver, shop_id=shop_id, api_key=api_key)
 
-    # print("Checking order becomes [Expired]")
-    # check_order_becomes_expired(driver=gateway_driver, shop_id=shop_id, api_key=api_key)
 
-    # print("Checking order becomes [Completed]")
-    # check_order_becomes_completed(driver=gateway_driver, shop_id=shop_id, api_key=api_key)
 
     sleep(SLEEP_DURATION * 2)
     gateway_driver.close()
-    # rq_driver.close()

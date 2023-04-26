@@ -5,7 +5,7 @@ from backend.libs.networks.http import BaseHttpClient
 
 
 class Rest(BaseHttpClient):
-    def __init__(self, *, base_url: str = None, headers: dict = None):
+    def __init__(self, *, base_url: str = None, headers: dict = None) -> None:
         _headers = {
             "content-type": "application/json",
         }
@@ -29,7 +29,7 @@ class Rest(BaseHttpClient):
         return f"?{query_params_str}"
 
     def _request(
-        self, *, method: str, url: str, data: dict = None, headers: dict = None
+        self, *, method: str, url: str, data: dict = None, headers: dict = None,
     ) -> dict:
         _data = None
         if data:

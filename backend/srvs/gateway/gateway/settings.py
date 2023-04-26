@@ -38,8 +38,8 @@ CORS_ALLOW_CREDENTIALS = True
 
 # Health check
 HEALTH_CHECK = {
-    'DISK_USAGE_MAX': 90,  # percent
-    'MEMORY_MIN': 100,  # in MB
+    "DISK_USAGE_MAX": 90,  # percent
+    "MEMORY_MIN": 100,  # in MB
 }
 BROKER_URL = env.str("RABBIT_URL")
 
@@ -61,13 +61,13 @@ INSTALLED_APPS = [
     "backend.srvs.gateway.gateway.health",
     "rest_framework.authtoken",
     "captcha",
-    'health_check',
-    'health_check.db',
-    'health_check.cache',
-    'health_check.storage',
-    'health_check.contrib.migrations',
-    'health_check.contrib.psutil',
-    'health_check.contrib.rabbitmq',
+    "health_check",
+    "health_check.db",
+    "health_check.cache",
+    "health_check.storage",
+    "health_check.contrib.migrations",
+    "health_check.contrib.psutil",
+    "health_check.contrib.rabbitmq",
 ]
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
@@ -108,7 +108,7 @@ match DB:
             "default": {
                 "ENGINE": "django.db.backends.sqlite3",
                 "NAME": BASE_DIR / "db.sqlite3",
-            }
+            },
         }
     case "postgres":
         DATABASES = {

@@ -1,6 +1,6 @@
 from cachetools import (
-    cached,
     TTLCache,
+    cached,
 )
 
 from backend.libs.networks.http import HTTPError
@@ -18,7 +18,7 @@ class CoinMarketCapAdapter:
         coin_market_cap_secret_key: str,
         cache_ttl: int = 7200,
         price_decimals=10,
-    ):
+    ) -> None:
         self.rest = Rest(
             base_url=coin_market_cap_api_url,
             headers={"X-CMC_PRO_API_KEY": coin_market_cap_secret_key},

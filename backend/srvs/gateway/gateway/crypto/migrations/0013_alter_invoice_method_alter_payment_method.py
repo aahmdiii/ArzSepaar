@@ -13,14 +13,14 @@ class Migration(migrations.Migration):
             model_name="invoice",
             name="method",
             field=models.SmallIntegerField(
-                choices=[(1, "Online"), (2, "Manual"), (3, "Mock")]
+                choices=[(1, "Online"), (2, "Manual"), (3, "Mock")],
             ),
         ),
         migrations.AlterField(
             model_name="payment",
             name="method",
             field=models.SmallIntegerField(
-                choices=[(1, "Online"), (2, "Manual"), (3, "Mock")], default=1
+                choices=[(1, "Online"), (2, "Manual"), (3, "Mock")], default=1,
             ),
         ),
     ]

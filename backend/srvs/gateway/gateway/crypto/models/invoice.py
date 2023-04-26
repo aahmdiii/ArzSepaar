@@ -1,35 +1,36 @@
 from __future__ import annotations
-from decimal import Decimal
+
 from datetime import timedelta
+from decimal import Decimal
 from random import randint
 
 from django.db.models import (
-    Manager,
-    IntegerChoices,
-    ForeignKey,
     RESTRICT,
-    DecimalField,
-    SmallIntegerField,
-    TextField,
-    Model,
-    Sum,
-    Min,
     Count,
     DateTimeField,
+    DecimalField,
+    ForeignKey,
+    IntegerChoices,
+    Manager,
+    Min,
+    Model,
+    SmallIntegerField,
+    Sum,
+    TextField,
 )
 from django.utils import timezone
 
 from backend.adapters.hooker import HookerAdapter
+from backend.srvs.gateway.gateway.crypto.models import Currency, Shop
 from backend.srvs.gateway.gateway.crypto.models._abstract_base import BaseAbstractModel
-from backend.srvs.gateway.gateway.crypto.models import Shop, Currency
 from backend.srvs.gateway.gateway.crypto.settings import (
-    CRYPTO_MAX_DIGITS,
     CRYPTO_DECIMAL_PLACES,
-    PERCENTAGE_MAX_DIGITS,
-    PERCENTAGE_DECIMAL_PLACES,
-    RABBIT_URL,
+    CRYPTO_MAX_DIGITS,
     HOOKER_QUEUE,
+    PERCENTAGE_DECIMAL_PLACES,
+    PERCENTAGE_MAX_DIGITS,
     PRICE_DECIMALS,
+    RABBIT_URL,
 )
 from backend.srvs.gateway.gateway.crypto.utils import random_reference
 
@@ -227,58 +228,68 @@ class Invoice(BaseAbstractModel):
         return float(self.amount / (10**self.currency.coin.decimals))
 
     @property
-    def payment(self) -> "Payment":
-        raise NotImplementedError()
+    def payment(self) -> Payment:
+        raise NotImplementedError
 
     @property
     def payment_address(self) -> str | None:
         if hasattr(self, "payment"):
             return self.payment.address
+        return None
 
     @property
     def payment_currency_name(self) -> str | None:
         if hasattr(self, "payment"):
             return self.payment.currency.name
+        return None
 
     @property
     def payment_standard_amount(self) -> float | None:
         if hasattr(self, "payment"):
             return self.payment.standard_amount
+        return None
 
     @property
     def payment_standard_received_amount(self) -> float | None:
         if hasattr(self, "payment"):
             return self.payment.standard_received_amount
+        return None
 
     @property
     def payment_standard_outcome_amount(self) -> float | None:
         if hasattr(self, "payment"):
             return self.payment.standard_outcome_amount
+        return None
 
     @property
     def payment_fixed_rate(self) -> bool | None:
         if hasattr(self, "payment"):
             return self.payment.fixed_rate
+        return None
 
     @property
     def payment_fee_paid_by_user(self) -> bool | None:
         if hasattr(self, "payment"):
             return self.payment.fee_paid_by_user
+        return None
 
     @property
     def payment_rate(self) -> float | None:
         if hasattr(self, "payment"):
             return self.payment.rate
+        return None
 
     @property
     def deposit_hash(self) -> str | None:
         if hasattr(self, "payment"):
             return self.payment.deposit_hash
+        return None
 
     @property
     def deposited_at(self) -> DateTimeField | None:
         if hasattr(self, "payment"):
             return self.payment.deposited_at
+        return None
 
     @staticmethod
     def mock(shop: Shop) -> Invoice:

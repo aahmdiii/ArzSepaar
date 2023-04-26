@@ -1,14 +1,14 @@
-from starlette.routing import Route, Mount
+from starlette.routing import Mount, Route
 
 from backend.srvs.binance_api.api.endpoints import (
-    get_ping,
+    get_all_currencies,
     get_balance,
+    get_deposit_address,
+    get_ping,
     get_price,
+    get_withdraw,
     post_order,
     post_withdraw,
-    get_withdraw,
-    get_deposit_address,
-    get_all_currencies,
 )
 
 routes = [

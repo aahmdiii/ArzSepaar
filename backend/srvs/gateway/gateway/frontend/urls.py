@@ -1,11 +1,11 @@
 from django.urls import path
 
 from backend.srvs.gateway.gateway.frontend.views import (
+    LoginView,
     SignUpView,
     en_index,
-    ru_index,
     moon,
-    LoginView,
+    ru_index,
 )
 
 urlpatterns = [

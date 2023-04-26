@@ -1,20 +1,21 @@
 from __future__ import annotations
+
 from decimal import Decimal
 
 from django.db.models import (
-    Manager,
-    DecimalField,
     RESTRICT,
-    TextField,
-    OneToOneField,
+    DecimalField,
+    Manager,
     Model,
+    OneToOneField,
+    TextField,
 )
 
 from backend.adapters.blockchain import AsyncBlockchainAdapter, BlockchainAdapter
 from backend.srvs.gateway.gateway.crypto.models._abstract_base import BaseAbstractModel
 from backend.srvs.gateway.gateway.crypto.settings import (
-    CRYPTO_MAX_DIGITS,
     CRYPTO_DECIMAL_PLACES,
+    CRYPTO_MAX_DIGITS,
     RABBIT_URL,
 )
 
@@ -26,7 +27,7 @@ class NetworkManager(Manager):
 
 class Network(BaseAbstractModel):
     name: TextField[str] = TextField(unique=True)
-    native_coin: OneToOneField["Coin"] = OneToOneField(
+    native_coin: OneToOneField[Coin] = OneToOneField(
         to="Coin",
         on_delete=RESTRICT,
         related_name="native_network",

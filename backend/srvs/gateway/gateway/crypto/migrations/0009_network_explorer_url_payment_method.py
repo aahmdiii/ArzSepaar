@@ -18,7 +18,7 @@ class Migration(migrations.Migration):
             model_name="payment",
             name="method",
             field=models.SmallIntegerField(
-                choices=[(1, "Online"), (2, "Manual")], default=1
+                choices=[(1, "Online"), (2, "Manual")], default=1,
             ),
         ),
     ]

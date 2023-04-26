@@ -12,7 +12,7 @@ from django.utils import timezone
 from backend.srvs.gateway.gateway.crypto.management.commands._utils import (
     get_sample_string,
 )
-from backend.srvs.gateway.gateway.crypto.models import Shop, Coin, Withdrawal
+from backend.srvs.gateway.gateway.crypto.models import Coin, Shop, Withdrawal
 from backend.srvs.gateway.gateway.crypto.settings import PRICE_DECIMALS
 
 User = get_user_model()
@@ -21,7 +21,7 @@ User = get_user_model()
 class Command(BaseCommand):
     help = "Add random withdraw"
 
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__()
         self.UNSUCCESSFUL_RATE = 25
 
@@ -88,5 +88,5 @@ class Command(BaseCommand):
             withdraw_obj.save()
 
         self.stdout.write(
-            f"Added {count} orders for shop: [{shop.name}] with id [{shop.id}]"
+            f"Added {count} orders for shop: [{shop.name}] with id [{shop.id}]",
         )

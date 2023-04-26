@@ -1,10 +1,10 @@
 from datetime import datetime, timedelta
 from enum import Enum
-from typing import List, TypedDict
+from typing import TypedDict
 
 from backend.libs.networks.rest import Rest
-from backend.libs.rabbit import RabbitConnection, RabbitAdapter
-from backend.types import Wallet, TimedTransaction
+from backend.libs.rabbit import RabbitAdapter, RabbitConnection
+from backend.types import TimedTransaction, Wallet
 
 
 class InvoiceNotFound(Exception):
@@ -35,7 +35,7 @@ class GatewayAdapter:
 
         return self._currencies
 
-    def __init__(self, api_url: str):
+    def __init__(self, api_url: str) -> None:
         self.rest = Rest(base_url=api_url)
 
     def get_currencies(self) -> list:
@@ -60,7 +60,7 @@ class GatewayAdapter:
         self,
         *,
         network: str,
-    ) -> List[Wallet] | None:
+    ) -> list[Wallet] | None:
         now = str(datetime.utcnow() - timedelta(minutes=15))
         network = network.upper()
         payments = self.get_payments(
@@ -166,7 +166,7 @@ class GatewayAdapter:
 
 
 class AsyncGatewayAdapter:
-    def __init__(self, rabbit_url: str, queue: str):
+    def __init__(self, rabbit_url: str, queue: str) -> None:
         rabbit_connection = RabbitConnection(url=rabbit_url)
         self.rabbit = RabbitAdapter(
             connection=rabbit_connection,
@@ -174,13 +174,13 @@ class AsyncGatewayAdapter:
         )
 
     def create_deposit_and_transfer_or_loan(
-        self, transaction: TimedTransaction
+        self, transaction: TimedTransaction,
     ) -> None:
         self.rabbit.publish(
             {
                 "function": "create_deposit_and_transfer_or_loan",
                 "payload": transaction,
-            }
+            },
         )
 
     def create_transfer_and_repay(self, transaction: TimedTransaction) -> None:
@@ -188,7 +188,7 @@ class AsyncGatewayAdapter:
             {
                 "function": "create_transfer_and_repay",
                 "payload": transaction,
-            }
+            },
         )
 
     def create_loan_and_transfer(self, transaction: TimedTransaction) -> None:
@@ -196,7 +196,7 @@ class AsyncGatewayAdapter:
             {
                 "function": "create_loan_and_transfer",
                 "payload": transaction,
-            }
+            },
         )
 
     def create_repay(self, transaction: TimedTransaction) -> None:
@@ -204,5 +204,5 @@ class AsyncGatewayAdapter:
             {
                 "function": "create_repay",
                 "payload": transaction,
-            }
+            },
         )

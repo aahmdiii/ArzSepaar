@@ -3,11 +3,11 @@ from __future__ import annotations
 from decimal import Decimal
 
 from django.db.models import (
+    RESTRICT,
+    BooleanField,
+    DecimalField,
     ForeignKey,
     TextField,
-    RESTRICT,
-    DecimalField,
-    BooleanField,
 )
 
 from backend.adapters.blockchain import AsyncBlockchainAdapter, BlockchainAdapter
@@ -15,8 +15,8 @@ from backend.srvs.gateway.gateway.crypto.models._abstract_base import BaseAbstra
 from backend.srvs.gateway.gateway.crypto.models.coin import Coin
 from backend.srvs.gateway.gateway.crypto.models.network import Network
 from backend.srvs.gateway.gateway.crypto.settings import (
-    CRYPTO_MAX_DIGITS,
     CRYPTO_DECIMAL_PLACES,
+    CRYPTO_MAX_DIGITS,
 )
 
 

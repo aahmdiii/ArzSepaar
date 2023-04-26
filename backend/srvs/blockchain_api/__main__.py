@@ -1,5 +1,4 @@
 import uvicorn
-
 from starlette.applications import Starlette
 
 from backend.srvs.blockchain_api.api.errors import exception_handlers

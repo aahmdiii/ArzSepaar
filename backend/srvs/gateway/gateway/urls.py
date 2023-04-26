@@ -1,7 +1,3 @@
-from typing import (
-    List,
-    Optional,
-)
 
 from django.conf import settings
 from django.contrib import admin
@@ -16,30 +12,30 @@ from rest_framework.request import Request
 from rest_framework.routers import BaseRouter
 
 from backend.srvs.gateway.gateway.account.views import (
-    SessionViewSet,
     SelfSessionViewSet,
     SelfUserViewSet,
+    SessionViewSet,
 )
 from backend.srvs.gateway.gateway.crypto.views import (
-    ShopViewSet,
     CoinViewSet,
+    CurrencyViewSet,
+    ExchangeViewSet,
     InvoiceViewSet,
     NetworkViewSet,
+    PaymentViewSet,
+    ProviderInvoiceViewSet,
+    PublicCoinViewSet,
+    PublicCurrencyViewSet,
+    PublicInvoiceViewSet,
+    PublicPaymentViewSet,
+    SelfExchangeViewSet,
+    SelfInvoiceViewSet,
+    SelfShopViewSet,
+    SelfTempInvoiceViewSet,
+    SelfWithdrawalViewSet,
+    ShopViewSet,
     TransactionViewSet,
     WithdrawalViewSet,
-    PublicCoinViewSet,
-    PublicInvoiceViewSet,
-    SelfShopViewSet,
-    SelfWithdrawalViewSet,
-    PublicPaymentViewSet,
-    PaymentViewSet,
-    PublicCurrencyViewSet,
-    SelfInvoiceViewSet,
-    SelfTempInvoiceViewSet,
-    CurrencyViewSet,
-    SelfExchangeViewSet,
-    ExchangeViewSet,
-    ProviderInvoiceViewSet,
 )
 from backend.srvs.gateway.gateway.health.views import liveness
 from backend.srvs.gateway.gateway.settings import GATEWAY_TYPE
@@ -80,16 +76,16 @@ self_router.register(r"sessions", SelfSessionViewSet, basename="self_sessions")
 self_router.register(r"shops", SelfShopViewSet, basename="self_shops")
 self_router.register(r"invoices", SelfInvoiceViewSet, basename="self_invoices")
 self_router.register(
-    r"temp_invoices", SelfTempInvoiceViewSet, basename="self_temp_invoices"
+    r"temp_invoices", SelfTempInvoiceViewSet, basename="self_temp_invoices",
 )
 self_router.register(r"withdrawals", SelfWithdrawalViewSet, basename="self_withdrawals")
 self_router.register(r"exchanges", SelfExchangeViewSet, basename="self_exchanges")
 
 provider_router.register(
-    "invoices", ProviderInvoiceViewSet, basename="provider_invoices"
+    "invoices", ProviderInvoiceViewSet, basename="provider_invoices",
 )
 
-urlpatterns: List[URLPattern | URLResolver]
+urlpatterns: list[URLPattern | URLResolver]
 urlpatterns = [
     path("liveness/", liveness),
     path("ht/", include("health_check.urls", namespace="health_check")),
@@ -119,7 +115,7 @@ if GATEWAY_TYPE in ["ADMIN", "ALL"]:
     class HttpAndHttpsSchemaGenerator(OpenAPISchemaGenerator):
         def get_schema(
             self,
-            request: Optional[Request] = None,
+            request: Request | None = None,
             public: bool = False,
         ) -> Swagger:
             schema = super().get_schema(request, public)

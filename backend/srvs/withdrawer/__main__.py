@@ -1,17 +1,17 @@
-from backend.srvs.withdrawer.settings import (
-    BINANCE_API_URL,
-    WITHDRAW_RABBIT_URL,
-    WITHDRAW_RABBIT_QUEUE,
-    VALIDATE_WITHDRAW_RABBIT_QUEUE,
-    GATEWAY_URL,
-)
 from backend.adapters.binance_api import BinanceApiAdapter
 from backend.adapters.gateway import GatewayAdapter
-from backend.libs.rabbit import (
-    RabbitConnection,
-    RabbitAdapter,
-)
 from backend.libs.log import log
+from backend.libs.rabbit import (
+    RabbitAdapter,
+    RabbitConnection,
+)
+from backend.srvs.withdrawer.settings import (
+    BINANCE_API_URL,
+    GATEWAY_URL,
+    VALIDATE_WITHDRAW_RABBIT_QUEUE,
+    WITHDRAW_RABBIT_QUEUE,
+    WITHDRAW_RABBIT_URL,
+)
 
 rabbit_connection = RabbitConnection(url=WITHDRAW_RABBIT_URL)
 withdraw_queue = RabbitAdapter(
@@ -42,7 +42,7 @@ def post_withdraw_request(withdrawal: dict):
         {
             "withdrawal_id": withdrawal["withdrawal_id"],
             "reference": reference,
-        }
+        },
     )
 
     log.info(
@@ -50,7 +50,7 @@ def post_withdraw_request(withdrawal: dict):
         f"withdrawal {withdrawal['withdrawal_id']} "
         f"sent {withdrawal['amount']} "
         f"{withdrawal['currency']}-{withdrawal['network']} to "
-        f"{withdrawal['address']}"
+        f"{withdrawal['address']}",
     )
 
 
@@ -67,7 +67,7 @@ def validate_withdrawal(withdrawal: dict):
     log.info(
         f"withdraw updated with returned with "
         f"external_reference {withdrawal['reference']} "
-        f"transaction_hash {withdrawal['transaction_hash']}"
+        f"transaction_hash {withdrawal['transaction_hash']}",
     )
 
 

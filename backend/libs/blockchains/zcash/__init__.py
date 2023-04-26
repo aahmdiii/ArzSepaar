@@ -1,29 +1,29 @@
 from typing import Literal
 
 from py_crypto_hd_wallet import (
-    HdWalletBipFactory,
     HdWalletBip44Coins,
-    HdWalletBipWordsNum,
+    HdWalletBipFactory,
     HdWalletBipKeys,
+    HdWalletBipWordsNum,
 )
 
-from backend.types import (
-    BlockchainAdapterInterface,
-    Wallet,
-    Block,
-    HashedTransaction,
-    TimedTransaction,
-)
-from backend.types.exceptions import (
-    NowNodesError,
-    BlockNotFoundError,
-    NetworkError,
-    BlockChainError,
-    InsufficientBalanceError,
-)
 from backend.libs.networks.http import HTTPError
 from backend.libs.networks.jsonrpc import JsonRpc
 from backend.libs.networks.rest import Rest
+from backend.types import (
+    Block,
+    BlockchainAdapterInterface,
+    HashedTransaction,
+    TimedTransaction,
+    Wallet,
+)
+from backend.types.exceptions import (
+    BlockChainError,
+    BlockNotFoundError,
+    InsufficientBalanceError,
+    NetworkError,
+    NowNodesError,
+)
 
 BASE_URL = "https://zecbook.nownodes.io/api/"
 BASE_URL_TESTNET = "https://zecbook-testnet.nownodes.io/api/"
@@ -38,7 +38,7 @@ class ZcashAdapter(BlockchainAdapterInterface):
         self,
         api_key: str,
         network: Literal["zcash", "testnet"] = "zcash",
-    ):
+    ) -> None:
         self.api_key = api_key
         self.network = network
 
@@ -56,7 +56,7 @@ class ZcashAdapter(BlockchainAdapterInterface):
     def gen_wallet(self) -> Wallet:
         hd_wallet_fact = HdWalletBipFactory(HdWalletBip44Coins.ZCASH)
         hd_wallet = hd_wallet_fact.CreateRandom(
-            "eth_wallet", HdWalletBipWordsNum.WORDS_NUM_24
+            "eth_wallet", HdWalletBipWordsNum.WORDS_NUM_24,
         )
         hd_wallet.Generate(addr_num=0)
         keys: HdWalletBipKeys = hd_wallet.m_dict_data["master_key"]
@@ -94,7 +94,7 @@ class ZcashAdapter(BlockchainAdapterInterface):
         return block
 
     def send_tx(
-        self, *, priv_key, sender, receiver, amount, token=None, memo: int = None
+        self, *, priv_key, sender, receiver, amount, token=None, memo: int = None,
     ) -> str:
         utxos = self._rest_get(f"v2/utxo/{sender}")
         if len(utxos) == 0:
@@ -192,7 +192,7 @@ class ZcashAdapter(BlockchainAdapterInterface):
     def _parse_transaction_rpc(transaction: dict) -> list[HashedTransaction] | None:
         hash_ = transaction["txid"]
         if len(transaction["vin"]) > 0 and "txid" not in transaction["vin"][0]:
-            return
+            return None
 
         sender = "PROTECTED"
         transactions = []
@@ -222,7 +222,7 @@ class ZcashAdapter(BlockchainAdapterInterface):
             for tx in txs:
                 if tx["sender"] == address or tx["receiver"] == address:
                     timed_tx: TimedTransaction = dict(tx) | {
-                        "time": tx_result["blockTime"]
+                        "time": tx_result["blockTime"],
                     }
                     _transactions.append(timed_tx)
 
@@ -233,13 +233,13 @@ class ZcashAdapter(BlockchainAdapterInterface):
         hash_ = transaction["txid"]
         vin = transaction["vin"][0]
         if not vin["isAddress"]:
-            return
+            return None
 
         sender = vin["addresses"][0]
         transactions = []
         for vout in transaction["vout"]:
             if not vout["isAddress"]:
-                return
+                return None
 
             receiver = vout["addresses"][0]
             amount = vout["value"]

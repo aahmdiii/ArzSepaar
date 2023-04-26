@@ -3,9 +3,9 @@ from backend.libs.log import log
 from backend.libs.networks.http import HTTPError
 from backend.libs.rabbit import RabbitAdapter, RabbitConnection
 from backend.srvs.gateway_requestor.settings import (
-    RABBIT_URL,
-    QUEUE,
     GATEWAY_URL,
+    QUEUE,
+    RABBIT_URL,
 )
 from backend.types import Request, TimedTransaction
 
@@ -30,13 +30,13 @@ def callback(request: Request):
                 log.info(f"transfer or loan payment {deposit['payment']}")
             except HTTPError as e:
                 if "transaction hash already exists" in e.strerror:
-                    log.warn(f"transaction already exists {transaction}")
+                    log.warning(f"transaction already exists {transaction}")
                     return
                 if "transaction is dust" in e.strerror:
-                    log.warn(f"transaction is dust {transaction}")
+                    log.warning(f"transaction is dust {transaction}")
                     return
                 if "this payment already have deposit" in e.strerror:
-                    log.warn(f"this payment already have deposit {transaction}")
+                    log.warning(f"this payment already have deposit {transaction}")
                     return
                 raise e
         case "create_transfer_and_repay":
@@ -48,7 +48,7 @@ def callback(request: Request):
                 log.info(f"repay payment {transfer['payment']}")
             except HTTPError as e:
                 if "transaction hash already exists" in e.strerror:
-                    log.warn(f"transaction already exists {transaction}")
+                    log.warning(f"transaction already exists {transaction}")
                     return
                 raise e
         case "create_loan_and_transfer":
@@ -60,7 +60,7 @@ def callback(request: Request):
                 log.info(f"transfer payment {loan['payment']}")
             except HTTPError as e:
                 if "transaction hash already exists" in e.strerror:
-                    log.warn(f"transaction already exists {transaction}")
+                    log.warning(f"transaction already exists {transaction}")
                     return
                 raise e
         case "create_repay":

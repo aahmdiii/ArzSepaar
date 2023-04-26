@@ -58,7 +58,7 @@ cryptocurrencies = [
                 "code": "BUSD",
                 "fluctuate": 0.0,
                 "decimals": 18,
-            }
+            },
         ],
     },
     {
@@ -109,7 +109,7 @@ cryptocurrencies = [
                 "code": "USDT",
                 "fluctuate": 0.0,
                 "decimals": 6,
-            }
+            },
         ],
     },
     {

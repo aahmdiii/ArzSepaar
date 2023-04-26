@@ -3,8 +3,8 @@ from time import sleep
 
 from backend.libs.log import log
 from backend.libs.networks.http import HttpClient
-from backend.libs.rabbit import RabbitConnection, RabbitAdapter
-from backend.srvs.hooker.settings import RABBIT_URL, QUEUE
+from backend.libs.rabbit import RabbitAdapter, RabbitConnection
+from backend.srvs.hooker.settings import QUEUE, RABBIT_URL
 
 connection = RabbitConnection(url=RABBIT_URL)
 client = HttpClient(

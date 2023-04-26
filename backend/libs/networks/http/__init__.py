@@ -1,6 +1,7 @@
 from urllib.parse import urljoin
 
-from requests import HTTPError as RequestsHTTPError, request, Response
+from requests import HTTPError as RequestsHTTPError
+from requests import Response, request
 
 TIMEOUT = 600
 
@@ -10,7 +11,7 @@ class HTTPError(RequestsHTTPError):
 
 
 def _request(
-    *, method: str, url: str, data: str = None, headers: dict = None
+    *, method: str, url: str, data: str = None, headers: dict = None,
 ) -> Response:
     resp = request(
         method=method,
@@ -49,18 +50,15 @@ class BaseHttpClient:
         "User-Agent": "Sun 0.1.1",
     }
 
-    def __init__(self, *, base_url: str = None, headers: dict = None):
+    def __init__(self, *, base_url: str = None, headers: dict = None) -> None:
         self.base_url = base_url
         if headers:
             self.headers |= headers
 
     def _request(
-        self, *, method: str, url: str, data: str = None, headers: dict = None
+        self, *, method: str, url: str, data: str = None, headers: dict = None,
     ) -> Response:
-        if self.base_url:
-            _url = urljoin(self.base_url, url)
-        else:
-            _url = url
+        _url = urljoin(self.base_url, url) if self.base_url else url
 
         _headers = self.headers
         if headers:

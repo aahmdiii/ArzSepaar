@@ -10,25 +10,25 @@ from requests import HTTPError as RequestsHttpError
 from web3 import Web3
 from web3.contract import Contract
 from web3.contract.contract import ContractFunction
+from web3.exceptions import BlockNotFound, InvalidTransaction
 from web3.middleware import geth_poa_middleware
-from web3.types import Wei, TxData
-from web3.exceptions import InvalidTransaction, BlockNotFound
+from web3.types import TxData, Wei
 
-from backend.types.exceptions import (
-    NetworkError,
-    NowNodesError,
-    BlockNotFoundError,
-    BlockChainError,
-    InvalidAddress,
-)
 from backend.libs.networks.http import HTTPError
 from backend.libs.networks.rest import Rest
 from backend.types import (
-    BlockchainAdapterInterface,
-    Wallet,
     Block,
+    BlockchainAdapterInterface,
     HashedTransaction,
     TimedTransaction,
+    Wallet,
+)
+from backend.types.exceptions import (
+    BlockChainError,
+    BlockNotFoundError,
+    InvalidAddress,
+    NetworkError,
+    NowNodesError,
 )
 
 CONTRACT_ADDRESSES: dict = {
@@ -62,8 +62,8 @@ class EthereumAdapter(BlockchainAdapterInterface):
                 "payable": False,
                 "stateMutability": "nonpayable",
                 "type": "function",
-            }
-        ]
+            },
+        ],
     )
 
     def __init__(
@@ -74,7 +74,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
         chain_id: int,
         network: str,
         fee_wallet: str,
-    ):
+    ) -> None:
         self.w3 = Web3(Web3.HTTPProvider(rpc_url))
         self.w3.middleware_onion.inject(geth_poa_middleware, layer=0)
         self.chain_id = chain_id
@@ -164,13 +164,13 @@ class EthereumAdapter(BlockchainAdapterInterface):
             )
 
         tx_signed: SignedTransaction = self.w3.eth.account.sign_transaction(
-            tx_dict, account.__bytes__()
+            tx_dict, account.__bytes__(),
         )
 
         tx: HexBytes = self.w3.eth.send_raw_transaction(tx_signed.rawTransaction)
         tx_hash: HexStr = self.w3.to_hex(tx)
         receipt = self.w3.eth.wait_for_transaction_receipt(
-            transaction_hash=tx_hash, timeout=600
+            transaction_hash=tx_hash, timeout=600,
         )
 
         if receipt.status != 1:
@@ -181,7 +181,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
         hash_ = self.w3.to_hex(transaction["hash"])
 
         if not transaction["to"]:
-            return
+            return None
 
         if transaction["input"] == "0x":
             return {
@@ -195,16 +195,16 @@ class EthereumAdapter(BlockchainAdapterInterface):
         data = transaction["input"]
         contract_address = transaction["to"]
         if contract_address not in CONTRACT_ADDRESSES[self.network].values():
-            return
+            return None
 
         if data[0:10] != "0xa9059cbb":
-            return
+            return None
 
         # first 10 characters are the method ID, but we only need arguments
         args = data[10:]
 
         # if address start with 41, we have to remove it to prevent padding error
-        if "41" == args[22:24]:
+        if args[22:24] == "41":
             args = args.replace("41", "00", 1)
 
         args_bytes = bytes.fromhex(args)
@@ -220,13 +220,13 @@ class EthereumAdapter(BlockchainAdapterInterface):
         }
 
     def _generate_contract_tx_dict(
-        self, account: LocalAccount, to: str, value: int, contract_address: str
+        self, account: LocalAccount, to: str, value: int, contract_address: str,
     ) -> dict:
         contract_address: ChecksumAddress = self.w3.to_checksum_address(
-            contract_address
+            contract_address,
         )
         contract: Contract = self.w3.eth.contract(
-            address=contract_address, abi=self.abi
+            address=contract_address, abi=self.abi,
         )
 
         transfer_func: ContractFunction = contract.functions.transfer(
@@ -244,7 +244,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
                         "gasPrice": self.w3.eth.gas_price,
                         "from": account.address,
                         "chainId": self.chain_id,
-                    }
+                    },
                 )
                 gas: Wei = Wei(self.w3.eth.estimate_gas(result))
                 result["gas"] = gas
@@ -255,9 +255,9 @@ class EthereumAdapter(BlockchainAdapterInterface):
                             "nonce": nonce,
                             "from": account.address,
                             "chainId": self.chain_id,
-                        }
+                        },
                     )
-                    * 2
+                    * 2,
                 )
 
                 base_fee_per_gas = self.get_base_fee_per_gas()
@@ -272,7 +272,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
                         "maxFeePerGas": max_fee_oer_gas,
                         "maxPriorityFeePerGas": max_priority_fee,
                         "chainId": self.chain_id,
-                    }
+                    },
                 )
 
         except RequestsHttpError as e:
@@ -291,10 +291,10 @@ class EthereumAdapter(BlockchainAdapterInterface):
 
     def get_estimate_gas(self, contract_address: str) -> int:
         contract_address: ChecksumAddress = self.w3.to_checksum_address(
-            contract_address
+            contract_address,
         )
         contract: Contract = self.w3.eth.contract(
-            address=contract_address, abi=self.abi
+            address=contract_address, abi=self.abi,
         )
 
         transfer_func: ContractFunction = contract.functions.transfer(
@@ -306,7 +306,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
                 "nonce": 0,
                 "from": self.fee_wallet,
                 "chainId": self.chain_id,
-            }
+            },
         )
         return gas
 
@@ -365,16 +365,16 @@ class EthereumAdapter(BlockchainAdapterInterface):
         data = transaction["ethereumSpecific"]["data"]
         contract_address = vout["addresses"][0]
         if contract_address not in CONTRACT_ADDRESSES[self.network].values():
-            return
+            return None
 
         if data[0:10] != "0xa9059cbb":
-            return
+            return None
 
         # first 10 characters are the method ID, but we only need arguments
         args = data[10:]
 
         # if address start with 41, we have to remove it to prevent padding error
-        if "41" == args[22:24]:
+        if args[22:24] == "41":
             args = args.replace("41", "00", 1)
 
         args_bytes = bytes.fromhex(args)

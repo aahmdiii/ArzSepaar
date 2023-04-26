@@ -1,44 +1,43 @@
 from __future__ import annotations
-from decimal import Decimal
+
 from datetime import datetime, timedelta
+from decimal import Decimal
 from random import randint
 from time import sleep
-from typing import List
 from uuid import uuid4
 
 import requests
 from django.db.models import (
-    Manager,
-    IntegerChoices,
-    OneToOneField,
     RESTRICT,
-    ForeignKey,
-    DecimalField,
-    TextField,
-    DateTimeField,
     BooleanField,
-    SmallIntegerField,
+    DateTimeField,
+    DecimalField,
+    ForeignKey,
+    IntegerChoices,
+    Manager,
     ManyToManyField,
+    OneToOneField,
+    SmallIntegerField,
     Sum,
+    TextField,
 )
 from django.utils import timezone
 
 from backend.adapters.blockchain import AsyncBlockchainAdapter, BlockchainAdapter
 from backend.srvs.gateway.gateway.crypto.exceptions import (
+    DustTransaction,
     InsufficientNativeCurrency,
     InvalidCurrency,
-    DustTransaction,
     ServiceUnavailable,
 )
-from backend.srvs.gateway.gateway.crypto.models import Invoice, Currency
-
+from backend.srvs.gateway.gateway.crypto.models import Currency, Invoice
 from backend.srvs.gateway.gateway.crypto.models._abstract_base import BaseAbstractModel
 from backend.srvs.gateway.gateway.crypto.settings import (
-    CRYPTO_MAX_DIGITS,
     CRYPTO_DECIMAL_PLACES,
-    ROUND_DECIMAL,
-    INVOICE_EXPIRATION,
+    CRYPTO_MAX_DIGITS,
     FAKE_WALLET,
+    INVOICE_EXPIRATION,
+    ROUND_DECIMAL,
 )
 
 
@@ -169,8 +168,8 @@ class Payment(BaseAbstractModel):
         return self.transactions.get(type=1).block_date
 
     @property
-    def transactions(self) -> ManyToManyField[List["Transaction"]]:
-        raise NotImplementedError()
+    def transactions(self) -> ManyToManyField[list[Transaction]]:
+        raise NotImplementedError
 
     @property
     def deposits_count(self) -> int:
@@ -306,7 +305,7 @@ class Payment(BaseAbstractModel):
             fee = currency.fee
             if not currency.native:
                 native_currency = Currency.objects.get(
-                    coin=currency.network.native_coin
+                    coin=currency.network.native_coin,
                 )
                 fee += native_currency.fee * 2
 
@@ -354,7 +353,7 @@ class Payment(BaseAbstractModel):
             if not self.enough(int(base_amount)):
                 raise DustTransaction(
                     f"your invoice amount should be more than network fee "
-                    f"({self.standard_fee:.2f} {invoice.currency.coin.code})"
+                    f"({self.standard_fee:.2f} {invoice.currency.coin.code})",
                 )
 
             # When we have a payment for our invoice we change it status from
@@ -392,7 +391,7 @@ class Payment(BaseAbstractModel):
                 wallet = currency.blockchain_adapter.get_wallet()
             except requests.exceptions.ConnectionError:
                 raise ServiceUnavailable(
-                    detail=f"{currency.network.name} API is unavailable"
+                    detail=f"{currency.network.name} API is unavailable",
                 )
         else:
             wallet = {

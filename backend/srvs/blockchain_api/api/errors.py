@@ -1,8 +1,8 @@
 from starlette.requests import Request
 from starlette.responses import JSONResponse
-from backend.types.exceptions import InvalidAddress, BlockNotFoundError
 
 from backend.libs.rest.errors import pydantic_validation_handlers
+from backend.types.exceptions import BlockNotFoundError, InvalidAddress
 
 
 async def bad_address_error(request: Request, exc: InvalidAddress):

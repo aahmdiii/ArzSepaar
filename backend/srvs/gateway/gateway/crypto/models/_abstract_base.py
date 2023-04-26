@@ -4,9 +4,9 @@ from datetime import datetime
 from uuid import uuid4
 
 from django.db.models import (
+    DateTimeField,
     Model,
     UUIDField,
-    DateTimeField,
 )
 
 

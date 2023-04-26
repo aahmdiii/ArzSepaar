@@ -1,15 +1,15 @@
 from starlette.routing import Route
 
 from backend.srvs.blockchain_api.api.endpoints import (
-    post_transaction,
-    get_wallet,
+    get_balance,
     get_block,
+    get_fee,
     get_height,
     get_ping,
-    get_fee,
-    get_balance,
-    get_transactions,
     get_transaction,
+    get_transactions,
+    get_wallet,
+    post_transaction,
 )
 
 routes = [

@@ -1,7 +1,7 @@
 from django.conf import settings
 
 if not hasattr(settings, "CRYPTO"):
-    settings.CRYPTO = dict()
+    settings.CRYPTO = {}
 
 DEBUG = settings.DEBUG
 CRYPTO_MAX_DIGITS = settings.CRYPTO.get("CRYPTO_MAX_DIGITS", 30)
@@ -14,7 +14,7 @@ DISABLE_WITHDRAW: bool = settings.CRYPTO.get("DISABLE_WITHDRAW")
 WITHDRAW_RABBIT_QUEUE = settings.CRYPTO.get("WITHDRAW_RABBIT_QUEUE")
 BINANCE_API_URL = settings.CRYPTO.get("BINANCE_API_URL", "http://binance-api/")
 COIN_MARKET_CAP_API_URL = settings.CRYPTO.get(
-    "COIN_MARKET_CAP_API_URL", "https://pro-api.coinmarketcap.com/v2/tools/"
+    "COIN_MARKET_CAP_API_URL", "https://pro-api.coinmarketcap.com/v2/tools/",
 )
 COIN_MARKET_CAP_SECRET_KEY = settings.CRYPTO.get("COIN_MARKET_CAP_SECRET_KEY")
 HOOKER_QUEUE = settings.CRYPTO.get("HOOKER_QUEUE")

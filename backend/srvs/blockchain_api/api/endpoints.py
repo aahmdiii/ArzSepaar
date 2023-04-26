@@ -1,34 +1,34 @@
 from starlette.requests import Request
 from starlette.responses import (
-    Response,
     JSONResponse,
+    Response,
 )
 
 from backend.libs.blockchains.bitcoin import BitcoinAdapter
 from backend.libs.blockchains.bitcoin_cash import BitcoinCashRepo
+from backend.libs.blockchains.ethereum import EthereumAdapter
 from backend.libs.blockchains.tron import TronAdapter
 from backend.libs.blockchains.xrp import XRPAdapter
 from backend.libs.blockchains.zcash import ZcashAdapter
 from backend.srvs.blockchain_api.api.models import (
-    BlockValidator,
-    TransactionValidator,
-    FeeValidator,
-    BalanceValidator,
     AddressValidator,
+    BalanceValidator,
+    BlockValidator,
+    FeeValidator,
+    TransactionValidator,
 )
 from backend.srvs.blockchain_api.settings import (
-    RPC_URL,
-    CHAIN_ID,
-    REST_URL,
     API_KEY,
-    NETWORK,
-    FEE_WALLET,
+    BLOCKCHAIN_NETWORK,
+    CHAIN_ID,
     FEE,
+    FEE_WALLET,
+    NETWORK,
+    REST_URL,
+    RPC_URL,
     SYMBOL,
     WITNESS_TYPE,
-    BLOCKCHAIN_NETWORK,
 )
-from backend.libs.blockchains.ethereum import EthereumAdapter
 from backend.types import BlockchainAdapterInterface
 
 blockchain: BlockchainAdapterInterface

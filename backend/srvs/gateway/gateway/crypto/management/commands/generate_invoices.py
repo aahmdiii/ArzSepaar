@@ -8,9 +8,9 @@ from django.core.exceptions import ObjectDoesNotExist
 from django.core.management.base import BaseCommand
 
 from backend.srvs.gateway.gateway.crypto.models import (
-    Shop,
     Invoice,
     Payment,
+    Shop,
     Transaction,
 )
 
@@ -20,7 +20,7 @@ User = get_user_model()
 class Command(BaseCommand):
     help = "Add random invoices"
 
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__()
         self.INVOICES_IN_MONTH = 30
         self.UNSUCCESSFUL_RATE = 25
@@ -73,5 +73,5 @@ class Command(BaseCommand):
             payment.save()
 
         self.stdout.write(
-            f"Added {count} invoices for shop: [{shop.name}] with id [{shop.id}]"
+            f"Added {count} invoices for shop: [{shop.name}] with id [{shop.id}]",
         )

@@ -2,22 +2,21 @@ from django.core.exceptions import ValidationError
 from django.db.models import (
     QuerySet,
 )
-from django.http import JsonResponse
-from django.http import QueryDict
+from django.http import JsonResponse, QueryDict
 from rest_framework import status
 from rest_framework.authtoken.models import Token
 from rest_framework.decorators import action
-from rest_framework.permissions import IsAuthenticated, IsAdminUser
+from rest_framework.permissions import IsAdminUser, IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.viewsets import ReadOnlyModelViewSet
 
-from backend.srvs.gateway.gateway.account.models import User, Session
+from backend.srvs.gateway.gateway.account.models import Session, User
 from backend.srvs.gateway.gateway.account.serializers import (
-    SelfUserSerializer,
     SelfUpdateUserWithPasswordSerializer,
-    UserSerializer,
+    SelfUserSerializer,
     SessionSerializer,
+    UserSerializer,
 )
 
 
@@ -97,10 +96,7 @@ class SelfUserViewSet(ReadOnlyModelViewSet):
         data["id"] = user_id
 
         # exception is username should be changed if email has been changed
-        if "email" in data:
-            data["username"] = data["email"]
-        else:
-            data["username"] = instance.username
+        data["username"] = data.get("email", instance.username)
 
         serializer = UserSerializer(instance=instance, data=data)
         serializer.is_valid(raise_exception=True)

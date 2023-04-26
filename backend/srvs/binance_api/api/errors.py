@@ -1,4 +1,4 @@
-from binance.error import ServerError, ClientError
+from binance.error import ClientError, ServerError
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 

@@ -18,6 +18,6 @@ def get_sample_string(length: int):
             # without this line it won't create with replacement
             counts=[len(chars) for _ in range(len(chars))],
             k=length,
-        )
+        ),
     )
     return f"0x{result}"

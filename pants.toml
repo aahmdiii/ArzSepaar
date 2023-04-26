@@ -53,7 +53,6 @@ args = [
     "--select SIM",
     "--select TID",
     "--select TCH",
-    "--select INT",
     "--select ARG",
     "--select PTH",
     "--select ERA",

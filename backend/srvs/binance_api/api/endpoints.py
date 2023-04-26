@@ -1,20 +1,20 @@
 from binance.spot import Spot
 from starlette.requests import Request
-from starlette.responses import PlainTextResponse, JSONResponse, Response
+from starlette.responses import JSONResponse, PlainTextResponse, Response
 
 from backend.srvs.binance_api.api.models import (
-    PriceValidator,
-    OrderValidator,
-    WithdrawValidator,
-    WithdrawDetailsValidator,
     DepositAddressValidator,
+    OrderValidator,
+    PriceValidator,
+    WithdrawDetailsValidator,
+    WithdrawValidator,
 )
 from backend.srvs.binance_api.settings import (
     API_KEY,
-    SECRET_KEY,
-    TEST_SECRET_KEY,
-    TEST_API_KEY,
     AVAILABLE_CURRENCIES,
+    SECRET_KEY,
+    TEST_API_KEY,
+    TEST_SECRET_KEY,
 )
 
 if TEST_API_KEY or TEST_SECRET_KEY:
@@ -33,7 +33,7 @@ async def get_ping(request: Request) -> Response:
 
 async def get_balance(request: Request) -> Response:
     data = client.account()
-    balances = list()
+    balances = []
     for b in data["balances"]:
         balance = float(b["free"])
         if balance > 0:

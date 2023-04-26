@@ -5,31 +5,35 @@ from bitcoinlib.keys import HDKey, Key  # type: ignore
 from bitcoinlib.services.services import Service  # type: ignore
 from bitcoinlib.transactions import (  # type: ignore
     Input,
+)
+from bitcoinlib.transactions import (
     Transaction as BitcoinTransaction,
 )
 from bitcoinlib.wallets import (  # type: ignore
     Wallet as BitcoinWallet,
+)
+from bitcoinlib.wallets import (
     wallet_delete,
     wallet_delete_if_exists,
 )
 
-from backend.types import (
-    BlockchainAdapterInterface,
-    Wallet,
-    Block,
-    HashedTransaction,
-    TimedTransaction,
-)
-from backend.types.exceptions import (
-    NowNodesError,
-    BlockNotFoundError,
-    NetworkError,
-    BlockChainError,
-    InsufficientBalanceError,
-)
 from backend.libs.networks.http import HTTPError
 from backend.libs.networks.jsonrpc import JsonRpc
 from backend.libs.networks.rest import Rest
+from backend.types import (
+    Block,
+    BlockchainAdapterInterface,
+    HashedTransaction,
+    TimedTransaction,
+    Wallet,
+)
+from backend.types.exceptions import (
+    BlockChainError,
+    BlockNotFoundError,
+    InsufficientBalanceError,
+    NetworkError,
+    NowNodesError,
+)
 
 
 class RestProviders(Enum):
@@ -87,7 +91,7 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         rpc_base_url: str,
         symbol: str,
         fee: int = None,
-    ):
+    ) -> None:
         self.api_key = api_key
         self.witness_type = witness_type
         self.network = network
@@ -119,8 +123,6 @@ class BitcoinAdapter(BlockchainAdapterInterface):
     def get_height(self) -> int:
         blockchain_info = self._rpc_get(method="getblockchaininfo", params=[])
         return blockchain_info["result"]["blocks"]
-        # resp = self._rest_get("")
-        # return resp["blockbook"]["bestHeight"]
 
     def get_block(self, height: int = None) -> Block:
         if not height:
@@ -137,7 +139,7 @@ class BitcoinAdapter(BlockchainAdapterInterface):
                 txs.append(tx_obj)
         else:
             block_info = self._rpc_get(
-                method="getblock", params=[block_hash["result"], 2]
+                method="getblock", params=[block_hash["result"], 2],
             )
             result = block_info["result"]
             for tx in result["tx"]:
@@ -162,7 +164,7 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         return block
 
     def send_tx(
-        self, *, priv_key, sender, receiver, amount, token=None, memo: int = None
+        self, *, priv_key, sender, receiver, amount, token=None, memo: int = None,
     ) -> str:
         utxos = self._rest_get(f"v2/utxo/{sender}")
         if len(utxos) == 0:
@@ -243,7 +245,7 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         fee = self.fee
         if self.fee is None:
             fee = Service(network=self.network).estimatefee(
-                len(utxos) + 2, priority="medium"
+                len(utxos) + 2, priority="medium",
             )
 
         transaction = BitcoinTransaction(
@@ -267,11 +269,11 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         return transaction
 
     def _parse_transaction_rpc(
-        self, transaction: BitcoinTransaction
+        self, transaction: BitcoinTransaction,
     ) -> list[HashedTransaction] | None:
         hash_ = transaction.txid
         if len(transaction.inputs) > 0 and transaction.inputs[0].address == "":
-            return
+            return None
 
         sender = transaction.inputs[0].address
         transactions = []
@@ -293,17 +295,17 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         hash_ = transaction["txid"]
 
         if len(transaction["vin"]) == 0:
-            return
+            return None
 
         vin = transaction["vin"][0]
         if not vin["isAddress"]:
-            return
+            return None
 
         sender = vin["addresses"][0]
         transactions = []
         for vout in transaction["vout"]:
             if not vout["isAddress"]:
-                return
+                return None
 
             receiver = vout["addresses"][0]
             amount = vout["value"]
@@ -336,7 +338,7 @@ class BitcoinAdapter(BlockchainAdapterInterface):
             for tx in txs:
                 if tx["sender"] == address or tx["receiver"] == address:
                     timed_tx: TimedTransaction = dict(tx) | {
-                        "time": tx_result["blockTime"]
+                        "time": tx_result["blockTime"],
                     }
                     _transactions.append(timed_tx)
 

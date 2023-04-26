@@ -6,13 +6,13 @@ from uuid import uuid4
 
 from django.db import IntegrityError
 from django.db.models import (
-    ForeignKey,
     RESTRICT,
-    TextField,
-    DecimalField,
     DateTimeField,
+    DecimalField,
+    ForeignKey,
     IntegerChoices,
     SmallIntegerField,
+    TextField,
 )
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -25,8 +25,8 @@ from backend.srvs.gateway.gateway.crypto.exceptions import (
 from backend.srvs.gateway.gateway.crypto.models import Currency, Payment
 from backend.srvs.gateway.gateway.crypto.models._abstract_base import BaseAbstractModel
 from backend.srvs.gateway.gateway.crypto.settings import (
-    CRYPTO_MAX_DIGITS,
     CRYPTO_DECIMAL_PLACES,
+    CRYPTO_MAX_DIGITS,
 )
 
 
@@ -80,13 +80,13 @@ class Transaction(BaseAbstractModel):
         if self.type in (self.Type.DEPOSIT, self.Type.MANUAL_TRANSFER):
             payment: Payment = self.payment
             if not payment.enough(self.amount):
-                raise DustTransaction()
+                raise DustTransaction
 
             if payment.currency != self.currency:
-                raise InvalidCurrency()
+                raise InvalidCurrency
 
             if payment.transactions.filter(type=self.Type.DEPOSIT).exists():
-                raise MultipleDeposit()
+                raise MultipleDeposit
 
             super().save(*args, **kwargs)
 
