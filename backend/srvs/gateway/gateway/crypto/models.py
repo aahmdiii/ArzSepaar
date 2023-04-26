@@ -896,6 +896,62 @@ class Payment(BaseAbstractModel):
             }
         return wallet
 
+    def extract_transactions(self):
+        if self.method == Payment.Method.MOCK:
+            return
+
+        transactions = self.blockchain_adapter.get_transactions(
+            self.address,
+        )
+
+        for tx in transactions:
+            native_currency = Currency.objects.get(
+                coin=self.currency.network.native_coin,
+            )
+            deposit_condition = (
+                self.address == tx["receiver"]
+                and self.currency.name == tx["currency"]
+                and self.enough(int(tx["amount"]))
+            )
+            transfer_condition = (
+                self.address == tx["sender"] and self.currency.name == tx["currency"]
+            )
+            loan_condition = (
+                self.currency.network.bank_wallet == tx["sender"]
+                and tx["currency"] == native_currency.name
+            )
+            repay_condition = (
+                self.currency.network.bank_wallet == tx["receiver"]
+                and native_currency.name == tx["currency"]
+            )
+            if deposit_condition:
+                transaction_type = 1
+            elif transfer_condition:
+                transaction_type = 3
+            elif loan_condition:
+                transaction_type = 2
+            elif repay_condition:
+                transaction_type = 4
+            else:
+                continue
+
+            try:
+                block_date = timezone.datetime.fromtimestamp(tx["time"])
+                transaction = Transaction(
+                    transaction_hash=tx["hash"],
+                    sender=tx["sender"],
+                    receiver=tx["receiver"],
+                    amount=int(tx["amount"]),
+                    currency=self.currency,
+                    block_date=block_date,
+                    payment=self,
+                    type=transaction_type,
+                )
+
+                transaction.save()
+            except IntegrityError:
+                pass
+
 
 class Transaction(BaseAbstractModel):
     class Type(IntegerChoices):
@@ -979,63 +1035,6 @@ class Transaction(BaseAbstractModel):
         transaction.type = transaction_type
 
         return transaction
-
-    @staticmethod
-    def extract(payment: Payment):
-        if payment.method == Payment.Method.MOCK:
-            return
-
-        transactions = payment.blockchain_adapter.get_transactions(
-            payment.address,
-        )
-
-        for tx in transactions:
-            native_currency = Currency.objects.get(
-                coin=payment.currency.network.native_coin,
-            )
-            deposit_condition = (
-                payment.address == tx["receiver"]
-                and payment.currency.name == tx["currency"]
-                and payment.enough(int(tx["amount"]))
-            )
-            transfer_condition = (
-                payment.address == tx["sender"] and payment.currency.name == tx["currency"]
-            )
-            loan_condition = (
-                payment.currency.network.bank_wallet == tx["sender"]
-                and tx["currency"] == native_currency.name
-            )
-            repay_condition = (
-                payment.currency.network.bank_wallet == tx["receiver"]
-                and native_currency.name == tx["currency"]
-            )
-            if deposit_condition:
-                transaction_type = 1
-            elif transfer_condition:
-                transaction_type = 3
-            elif loan_condition:
-                transaction_type = 2
-            elif repay_condition:
-                transaction_type = 4
-            else:
-                continue
-
-            try:
-                block_date = timezone.datetime.fromtimestamp(tx["time"])
-                transaction = Transaction(
-                    transaction_hash=tx["hash"],
-                    sender=tx["sender"],
-                    receiver=tx["receiver"],
-                    amount=int(tx["amount"]),
-                    currency=payment.currency,
-                    block_date=block_date,
-                    payment=payment,
-                    type=transaction_type,
-                )
-
-                transaction.save()
-            except IntegrityError:
-                pass
 
 
 class Withdrawal(BaseAbstractModel):

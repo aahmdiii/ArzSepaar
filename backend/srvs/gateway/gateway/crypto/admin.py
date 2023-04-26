@@ -124,7 +124,7 @@ class PaymentAdmin(admin.ModelAdmin):
     def extract_transactions(self, request, queryset: QuerySet):
         for payment in queryset:
             try:
-                Transaction.extract(payment)
+                payment.extract_transactions()
             except (MultipleDeposit, DustTransaction, InvalidCurrency) as e:
                 messages.warning(request, str(e))
             except Exception as e:
