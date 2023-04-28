@@ -911,7 +911,6 @@ class Payment(BaseAbstractModel):
             deposit_condition = (
                 self.address == tx["receiver"]
                 and self.currency.name == tx["currency"]
-                and self.enough(int(tx["amount"]))
             )
             transfer_condition = (
                 self.address == tx["sender"] and self.currency.name == tx["currency"]
@@ -949,7 +948,7 @@ class Payment(BaseAbstractModel):
                 )
 
                 transaction.save()
-            except IntegrityError:
+            except (IntegrityError, DustTransaction):
                 pass
 
 
