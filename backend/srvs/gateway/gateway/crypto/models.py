@@ -1012,7 +1012,7 @@ class Transaction(BaseAbstractModel):
 
             super().save(*args, **kwargs)
 
-            payment.received_amount += self.amount
+            payment.received_amount = self.amount
 
             payment.save()
         else:
