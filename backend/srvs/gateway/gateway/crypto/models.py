@@ -720,7 +720,7 @@ class Payment(BaseAbstractModel):
         if not self.currency.native and not self.transactions.filter(type=2).exists():
             raise InsufficientNativeCurrency(detail="not enough native currency")
 
-        if self.enough(self.balance):
+        if self.balance > 0:
             transaction = {
                 "sender": self.address,
                 "receiver": self.currency.network.hot_wallet,
@@ -737,7 +737,7 @@ class Payment(BaseAbstractModel):
         native_currency = Currency.objects.get(
             coin=self.currency.network.native_coin,
         )
-        if self.enough(self.balance):
+        if self.balance > 0:
             transaction = {
                 "receiver": self.address,
                 "amount": int(self.currency.network.loan_amount),
@@ -771,17 +771,9 @@ class Payment(BaseAbstractModel):
             }
             self.async_blockchain_adapter.send_transaction(transaction)
 
-    # TODO: Maybe move this to Fee model
-    def enough(self, amount: int) -> bool:
-        fee = self.currency.fee
-
-        native_rate = self.currency.network.native_coin.price
-        fee_fiat = fee * native_rate / 10 ** self.currency.network.native_coin.decimals
-
-        rate = self.currency.coin.price
-        currency_fiat = amount * rate / 10 ** self.currency.coin.decimals
-
-        return fee_fiat < currency_fiat
+    @property
+    def dust(self) -> bool:
+        return self.fee > self.amount
 
     def save(self, *args, **kwargs):
         invoice: Invoice = self.invoice
@@ -846,7 +838,7 @@ class Payment(BaseAbstractModel):
 
             self.amount = total_amount
 
-            if not self.enough(int(base_amount)):
+            if self.dust:
                 raise DustTransaction(
                     f"your invoice amount should be more than network fee "
                     f"({self.standard_fee:.2f} {invoice.currency.coin.code})",
@@ -983,12 +975,9 @@ class Transaction(BaseAbstractModel):
         choices=Type.choices,
     )
 
-    def fill_payment(self, **query):
-        payment = get_object_or_404(
-            Payment,
-            **query,
-        )
-        self.payment = payment
+    @property
+    def dust(self) -> bool:
+        return self.payment.fee > self.amount
 
     def save(self, *args, **kwargs):
         if not hasattr(self, "payment"):
@@ -997,12 +986,15 @@ class Transaction(BaseAbstractModel):
                 address = self.receiver
             elif self.type in (self.Type.TRANSFER, self.Type.REPAY):
                 address = self.sender
-            self.fill_payment(address=address)
+
+            payment = get_object_or_404(
+                Payment,
+                address=address,
+            )
+            self.payment = payment
 
         if self.type in (self.Type.DEPOSIT, self.Type.MANUAL_TRANSFER):
             payment: Payment = self.payment
-            if not payment.enough(self.amount):
-                raise DustTransaction
 
             if payment.currency != self.currency:
                 raise InvalidCurrency
@@ -1013,6 +1005,9 @@ class Transaction(BaseAbstractModel):
             super().save(*args, **kwargs)
 
             payment.received_amount = self.amount
+
+            if self.dust:
+                raise DustTransaction
 
             payment.save()
         else:
