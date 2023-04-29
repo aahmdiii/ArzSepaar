@@ -14,7 +14,7 @@ import PanelContentAccount from './PanelContentAccount';
 import PanelContentWithdraw from './PanelContentWithdraw';
 import styles from './index.module.scss';
 
-export default function PanelContent({ selectedItem }) {
+export default function PanelContent({ selectedItem, typePanel }) {
   const [monthly, setMonthly] = useState(0);
   const [total, setTotal] = useState(0);
   const { defaultShop } = useSelector((state) => state.app);
@@ -52,6 +52,7 @@ export default function PanelContent({ selectedItem }) {
               selectedTab={selectedTab}
               setSelectedTab={setSelectedTab}
               stateType={selectedItem}
+              typePanel={typePanel}
             />
           )}
           {withdrawTab && (

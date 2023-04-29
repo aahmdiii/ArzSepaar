@@ -29,7 +29,7 @@ export default function Panel() {
             />
             <div className={styles.customDiv}>
               <PanelSidebar selectedItem={selectedItem} setSelectedItem={setSelectedItem} />
-              <PanelContent selectedItem={selectedItem} setSelectedItem={setSelectedItem} />
+              <PanelContent selectedItem={selectedItem} setSelectedItem={setSelectedItem} typePanel="mainPanel" />
             </div>
             <MenuMobile
               selectedItem={selectedItem}

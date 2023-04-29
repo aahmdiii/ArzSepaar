@@ -10,7 +10,7 @@ import { getNetworkPercentage } from '../../../../apis';
 import styles from './index.module.scss';
 
 export default function PanelContentTable({
-  selectedTab, setSelectedTab, stateType, title,
+  selectedTab, setSelectedTab, stateType, title, support, typePanel,
 }) {
   const [type] = useState('Provider'); // devMode
   const [items] = useState(PROVIDER_TRANSACTION_OPTIONS.filter(
@@ -36,22 +36,25 @@ export default function PanelContentTable({
       <div className={styles.wrapper}>
         <h1 className={styles.header}>{title}</h1>
         <div className={styles.tabWrapper}>
-          {stateType === 'Wallet' && (
+          {(stateType === 'Wallet') && (
           <PanelContentTableTab
             items={items}
             selectedTab={selectedTab}
             setSelectedTab={setSelectedTab}
+            stateType={stateType}
+            support={support}
           />
           )}
         </div>
         <div className={styles.contentWrapper} style={{ minHeight: 400 }}>
           {stateType === 'Statistics' && <PanelContentTableStatisticsSection data={data} />}
-          {stateType === 'Wallet' && (
+          {(stateType === 'Wallet' || support === 'Invoices') && (
           <PanelContentTablePaymentsTab
             tabs={selectedTab}
             setPages={setPages}
             setPage={setPage}
             page={page}
+            typePanel={typePanel}
           />
           )}
 

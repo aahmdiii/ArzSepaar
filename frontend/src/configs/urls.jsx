@@ -7,6 +7,13 @@ function getRestBase() {
   return `${document.location.origin}/self`;
 }
 
+function getRestBase2() {
+  if (!process.env.NODE_ENV || process.env.NODE_ENV === 'development') {
+    return 'http://158.160.5.44:8003';
+  }
+  return `${document.location.origin}/self`;
+}
+
 function getPublicBase() {
   if (!process.env.NODE_ENV || process.env.NODE_ENV === 'development') {
     return 'https://dev-zion.devastation.ru/api';
@@ -27,9 +34,9 @@ function getShopId() {
 }
 
 const BASE_URL = () => getRestBase();
+const BASE_URL2 = () => getRestBase2();
 const BASE_PUBLIC_URL = () => getPublicBase();
 const BASE_PRIVATE_URL = () => getPrivateBase();
-
 export const SHOPS = () => `${BASE_URL()}/shops/`;
 export const TRANSACTIONS = (address) => `${BASE_URL()}/deposits/?payment=${address}`;
 export const PROFILE = () => `${BASE_URL()}/profile/`;
@@ -40,6 +47,9 @@ export const ORDERS = (endpoint) => `${BASE_URL()}/shops/${getShopId()}/${endpoi
 export const INVOICES_PER_PAGE = (shop, perPage, page, status, currency, reference, startDateString, endDateString) => `${BASE_URL()}/invoices/?shop=${shop}&ordering=-created_at&limit=${perPage}&offset=${
   (page - 1) * perPage
 }&payment__currency=${currency}&payment__address=${reference}&status=${status}&created_at__gt=${startDateString}&created_at__lt=${endDateString}`;
+export const INVOICES_SUPPORT = (shop, perPage, page) => `${BASE_URL2()}/provider/invoices/?limit=${perPage}&offset=${
+  (page - 1) * perPage
+}`;
 export const WITHDRAWALS_PER_PAGE = (shop, perPage, page, status, currency, reference, startDateString, endDateString) => `${BASE_URL()}/withdrawals/?order__shop=${shop}&ordering=-created_at&limit=${perPage}&offset=${
   (page - 1) * perPage
 }&currency__code=${currency}&payment__address=${reference}&order__status=${status}&created_at__gt=${startDateString}&created_at__lt=${endDateString}`;

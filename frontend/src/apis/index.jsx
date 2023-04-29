@@ -20,6 +20,7 @@ import {
   INVOICES_PER_PAGE,
   CURRENCIES,
   GENERATE_INVOICE,
+  INVOICES_SUPPORT,
 } from '../configs/urls';
 
 export const getShops = () => axios
@@ -104,6 +105,19 @@ export const getInvoices = (
     throw (err);
   });
 
+export const getInvoicesSupport = (
+  shop,
+  perPage,
+  page,
+) => axios
+  .get(INVOICES_SUPPORT(shop, perPage, page), {
+    withCredentials: true,
+  })
+  .then((res) => res.data)
+  .catch((err) => {
+    throw (err);
+  });
+
 export const getWithdrawals = (
   shop,
   perPage,
@@ -181,7 +195,6 @@ export const createWithPass = (data) => axios
     if (err?.response?.data?.name) return { error: true, msg: err?.response?.data?.name[0] };
     return err;
   });
-
 export const updateWithPassShop = (data) => axios
   .post(UPDATE_WITH_PASSWORD_SHOP(data.id), data, { withCredentials: true })
   .then((res) => res)
@@ -190,7 +203,6 @@ export const updateWithPassShop = (data) => axios
     if (err?.response?.data) return { error: true, msg: err?.response?.data };
     return err;
   });
-
 export const updateWithPass = (data) => axios
   .post(UPDATE_WITH_PASSWORD(), data, { withCredentials: true })
   .then((res) => res)
@@ -199,6 +211,7 @@ export const updateWithPass = (data) => axios
     if (err?.response?.data?.name) return { error: true, msg: err?.response?.data?.name[0] };
     return err;
   });
+
 export const withdrawals = (data) => axios
   .post(WITHDRAWALS(data), data, { withCredentials: true })
   .then((res) => res)

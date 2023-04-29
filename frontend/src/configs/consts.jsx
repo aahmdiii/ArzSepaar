@@ -5,6 +5,14 @@ export const PROVIDER_PANEL_OPTIONS = [
   { type: 'Provider', value: 'Settings' },
 ];
 
+export const PROVIDER_PANEL_SUPPORT_OPTIONS = [
+  { type: 'Provider', value: 'Invoices' },
+];
+
+export const PROVIDER_PANEL_LOGIN_OPTIONS = [
+  { type: 'Provider', value: 'Logout' },
+];
+
 export const PROVIDER_PANEL_SUB_OPTIONS = [
   { type: 'Provider', value: 'Account' },
   // { type: "Provider", value: "Referral Program" },
@@ -15,7 +23,6 @@ export const PROVIDER_TRANSACTION_OPTIONS = [
   { type: 'Provider', value: 'Payments' },
   { type: 'Provider', value: 'Withdrawals' },
 ];
-
 export const PROVIDER_SETTINGS_OPTIONS = [
   // { type: "Provider", id: 1, value: "Hedge fund" },
   { type: 'Provider', id: 2, value: 'Security' },

@@ -7,7 +7,12 @@ import CompletedImg from '../../../../../media/png/check-mark.png';
 import CanceledImg from '../../../../../media/png/uncheck-mark.png';
 import PendingImg from '../../../../../media/png/pending-mark.png';
 import { ReactComponent as ArrowRightOutline } from '../../../../../media/svg/arrow-circle-right-outline.svg';
-import { getCurrencies, getInvoices, getWithdrawals } from '../../../../../apis';
+import {
+  getCurrencies,
+  getInvoices,
+  getWithdrawals,
+  getInvoicesSupport,
+} from '../../../../../apis';
 import DropDownMenu from '../../DropDownMenu';
 import { COIN_STATUS, PAYMENTS_STATUS_OPTIONS, TransactionTableHead } from '../../../../../configs/consts';
 import { ReactComponent as MoreDotsSvg } from '../../../../../media/svg/more-dots-icon.svg';
@@ -23,7 +28,7 @@ const perPage = 7;
 const tableHeadMobile = [{ item: 'Amount' }, { item: 'Status' }, { item: 'Date' }];
 const Counter = { item: 1 };
 
-function PanelContentTablePaymentsDetail({ items }) {
+function PanelContentTablePaymentsDetail({ items, supportItems, typePanel }) {
   const [isModal, setModal] = useState(false);
   const [TransactionId, setTransactionId] = useState('0');
   const showDetails = (item) => {
@@ -33,7 +38,12 @@ function PanelContentTablePaymentsDetail({ items }) {
 
   return (
     <div className={styles.desktopTableContainer}>
-      <Table invoices={items} showDetails={showDetails} />
+      <Table
+        invoices={items}
+        supportInvoices={supportItems}
+        showDetails={showDetails}
+        typePanel={typePanel}
+      />
       {isModal && (
         <Modal setIsOpen={setModal} minWidth={750}>
           <div>
@@ -109,10 +119,11 @@ function PanelContentTablePaymentsDetailMobile({ setItem, items }) {
 }
 
 export default function PanelContentTablePaymentsTab({
-  setPages, page, setPage, tabs,
+  setPages, page, setPage, tabs, typePanel,
 }) {
   const [item, setItem] = useState();
   const [items, setItems] = useState();
+  const [supportItems, setSupportItems] = useState();
   const [openedExport, openExport] = useState(false);
   const [status, setStatus] = useState('All statuses');
   const [currency, setCurrency] = useState('All currencies');
@@ -187,12 +198,25 @@ export default function PanelContentTablePaymentsTab({
       });
     }
   };
+  const getDataSupport = () => {
+    getInvoicesSupport(
+      defaultShop.id,
+      perPage,
+      page,
+    ).then((res) => {
+      setPages(Math.ceil(res.count / perPage));
+      setSupportItems(res.results);
+    });
+  };
   useEffect(() => {
     getData();
   }, [page, status, currency, walletAddress, startDateString, endDateString, tabs]);
-
   useEffect(() => {
-    if (page === 1) getData();
+    getDataSupport();
+  }, [page, status, currency, walletAddress, startDateString, endDateString, tabs]);
+  useEffect(() => {
+    if (page === 1 && typePanel === 'mainPanel') getData();
+    else if (page === 1 && typePanel === 'support') getDataSupport();
     else setPage(1);
   }, [defaultShop]);
 
@@ -283,9 +307,15 @@ export default function PanelContentTablePaymentsTab({
           )}
         </div>
       </div>
-      <PanelContentTablePaymentsDetail items={items} defaultShop={defaultShop} />
+      <PanelContentTablePaymentsDetail
+        items={items}
+        defaultShop={defaultShop}
+        typePanel={typePanel}
+        supportItems={supportItems}
+      />
       <PanelContentTablePaymentsDetailMobile
         items={items}
+        supportItems={supportItems}
         setItem={setItem}
         defaultShop={defaultShop}
       />
