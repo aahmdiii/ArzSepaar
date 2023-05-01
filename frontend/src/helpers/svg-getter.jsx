@@ -23,9 +23,11 @@ function SvgGetter({ name }) {
       return <HomeOutlineSvg />;
     case PROVIDER_PANEL_OPTIONS[1].value:
       return <CashOutlineSvg />;
-    case PROVIDER_PANEL_OPTIONS[2].value:
-      return <StatisticsOutlineSvg />;
     case PROVIDER_PANEL_OPTIONS[3].value:
+      return <StatisticsOutlineSvg />;
+    case PROVIDER_PANEL_OPTIONS[4].value:
+      return <CogOutlineSvg />;
+    case PROVIDER_PANEL_OPTIONS[2].value:
       return <CogOutlineSvg />;
     case PROVIDER_PANEL_SUB_OPTIONS[0].value:
       return <UserCircleOutlineSvg />;

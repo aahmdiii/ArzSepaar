@@ -8,9 +8,10 @@ import PanelContentTableStatisticsSection from './PanelContentTableStatisticsSec
 import Pagination from './pagination';
 import { getNetworkPercentage } from '../../../../apis';
 import styles from './index.module.scss';
+import PaymentLink from '../PaymentLink';
 
 export default function PanelContentTable({
-  selectedTab, setSelectedTab, stateType, title, support, typePanel,
+  selectedTab, setSelectedTab, stateType, support, typePanel,
 }) {
   const [type] = useState('Provider'); // devMode
   const [items] = useState(PROVIDER_TRANSACTION_OPTIONS.filter(
@@ -33,22 +34,24 @@ export default function PanelContentTable({
 
   return (
     <div className={styles.container}>
-      <div className={styles.wrapper}>
-        <h1 className={styles.header}>{title}</h1>
+      <div className={styles.tabContainer}>
         <div className={styles.tabWrapper}>
-          {(stateType === 'Wallet') && (
-          <PanelContentTableTab
-            items={items}
-            selectedTab={selectedTab}
-            setSelectedTab={setSelectedTab}
-            stateType={stateType}
-            support={support}
-          />
+          {(stateType === 'Payment tools') && (
+            <PanelContentTableTab
+              items={items}
+              selectedTab={selectedTab}
+              setSelectedTab={setSelectedTab}
+              stateType={stateType}
+              support={support}
+            />
           )}
         </div>
+      </div>
+      <div className={styles.wrapper}>
+        <PaymentLink />
         <div className={styles.contentWrapper} style={{ minHeight: 400 }}>
           {stateType === 'Statistics' && <PanelContentTableStatisticsSection data={data} />}
-          {(stateType === 'Wallet' || support === 'Invoices') && (
+          {(stateType === 'Payment tools' || support === 'Invoices') && (
           <PanelContentTablePaymentsTab
             tabs={selectedTab}
             setPages={setPages}

@@ -1,6 +1,7 @@
 export const PROVIDER_PANEL_OPTIONS = [
   { type: 'Provider', value: 'Dashboard' },
   { type: 'Provider', value: 'Wallet' },
+  { type: 'Provider', value: 'Payment tools' },
   { type: 'Provider', value: 'Statistics' },
   { type: 'Provider', value: 'Settings' },
 ];
@@ -20,8 +21,11 @@ export const PROVIDER_PANEL_SUB_OPTIONS = [
 ];
 
 export const PROVIDER_TRANSACTION_OPTIONS = [
-  { type: 'Provider', value: 'Payments' },
-  { type: 'Provider', value: 'Withdrawals' },
+  { type: 'Provider', value: 'Payments links' },
+  { type: 'Provider', value: 'Donation' },
+  { type: 'Provider', value: 'Subscriptions' },
+  { type: 'Provider', value: 'POS Terminal link' },
+  { type: 'Provider', value: 'Mass Payouts' },
 ];
 export const PROVIDER_SETTINGS_OPTIONS = [
   // { type: "Provider", id: 1, value: "Hedge fund" },

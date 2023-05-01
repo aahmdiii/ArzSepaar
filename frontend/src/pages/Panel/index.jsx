@@ -13,7 +13,7 @@ import store from '../../redux/store';
 import { PROVIDER_PANEL_OPTIONS } from '../../configs/consts';
 
 export default function Panel() {
-  const [selectedItem, setSelectedItem] = useState(PROVIDER_PANEL_OPTIONS[1].value);
+  const [selectedItem, setSelectedItem] = useState(PROVIDER_PANEL_OPTIONS[2].value);
   const [menuIsOpen, openMenu] = useState(false);
   const persistor = persistStore(store);
   return (

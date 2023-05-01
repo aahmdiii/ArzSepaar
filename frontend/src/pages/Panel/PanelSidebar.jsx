@@ -29,7 +29,7 @@ export default function PanelSidebar({ selectedItem, setSelectedItem }) {
     <div className={styles.container}>
       <section className={styles.section}>
         <h2>
-          <span>DB Zion</span>
+          <span>Zion</span>
         </h2>
         <div className={styles.pageWrapper}>
           {items.map((itemText) => {

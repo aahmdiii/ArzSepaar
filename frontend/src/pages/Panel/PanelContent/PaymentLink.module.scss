@@ -1,0 +1,38 @@
+@import "../../../styles/variables/variables";
+@import "../../../styles/variables/mixins";
+
+.container {
+  width: 100%;
+  border-bottom: 1px solid var(--light-border-color);
+}
+
+.paymentLink {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 20px 0 20px;
+  flex-wrap: wrap;
+}
+
+.topText {
+  @include xLarge;
+
+  color: var(--text-color);
+}
+
+.button {
+  background-color: green;
+}
+
+.createText{
+  @include smallMedium;
+
+  color: var(--panel-sidebar-header-color);
+  padding: 0 20px 20px 20px;
+  flex-wrap: wrap;
+  width: 85%;
+  line-height: 22px;
+
+  span {
+    color: var(--accent-color);
+  }
+}

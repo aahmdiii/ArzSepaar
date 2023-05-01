@@ -34,21 +34,10 @@ export default function PanelContent({ selectedItem, typePanel }) {
   return (
     <div className={styles.container}>
       {selectedItem === PROVIDER_PANEL_OPTIONS[0].value && <div />}
-      {selectedItem === PROVIDER_PANEL_OPTIONS[1].value && (
+      {selectedItem === PROVIDER_PANEL_OPTIONS[2].value && (
         <div className={styles.size}>
-          <div className={`${styles.widgetWrapperSingle} ${styles.size}`}>
-            <PanelContentWidget
-              title="Available Balance"
-              value={total}
-              currencyLocale="en-US"
-              actionText="Withdraw"
-              secValue={-1}
-              setWithdrawTab={setWithdrawTab}
-            />
-          </div>
           {!withdrawTab && (
             <PanelContentTable
-              title="Transaction history"
               selectedTab={selectedTab}
               setSelectedTab={setSelectedTab}
               stateType={selectedItem}
@@ -67,7 +56,7 @@ export default function PanelContent({ selectedItem, typePanel }) {
           )}
         </div>
       )}
-      {selectedItem === PROVIDER_PANEL_OPTIONS[2].value && (
+      {selectedItem === PROVIDER_PANEL_OPTIONS[3].value && (
         <div className={styles.size}>
           <div className={styles.wrapperCustom}>
             <div className={styles.widgetWrapper}>
@@ -90,7 +79,7 @@ export default function PanelContent({ selectedItem, typePanel }) {
           />
         </div>
       )}
-      {selectedItem === PROVIDER_PANEL_OPTIONS[3].value && (
+      {selectedItem === PROVIDER_PANEL_OPTIONS[4].value && (
         <div className={styles.size}>
           <PanelContentSettings />
         </div>

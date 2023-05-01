@@ -182,7 +182,7 @@ export default function PanelContentTablePaymentsTab({
         setPages(Math.ceil(res.count / perPage));
         setItems(res.results);
       });
-    } else {
+    } else if (tabs === 'Payments links') {
       getInvoices(
         defaultShop.id,
         perPage,
