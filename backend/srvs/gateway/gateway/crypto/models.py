@@ -15,6 +15,7 @@ from django.db.models import (
     Count,
     DateTimeField,
     DecimalField,
+    F,
     ForeignKey,
     IntegerChoices,
     Manager,
@@ -116,6 +117,26 @@ class Shop(BaseAbstractModel):
 
     def natural_key(self) -> tuple:
         return (self.name,)
+
+    @property
+    def balances(self) -> list[Invoice]:
+        invoices: list[Invoice] = Invoice.objects.prefetch_related("payment").filter(
+            shop=self.id,
+            payment__received_amount__gt=0,
+        )
+        invoices_grouped_by = invoices.values(
+            "payment__currency",
+        ).annotate(
+            balance=Sum(
+                (
+                    (F("payment__received_amount") - F("payment__fee"))
+                    / 10 ** F("payment__currency__coin__decimals")
+                )
+                / F("payment__rate"),
+            ),
+            currency_name=F("payment__currency__name"),
+        )
+        return invoices_grouped_by
 
 
 class NetworkManager(Manager):

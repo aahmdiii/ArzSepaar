@@ -381,6 +381,7 @@ class SelfShopWithPasswordSerializer(ModelWithPasswordSerializer):
 
 class SelfShopBalanceSerializer(Serializer):
     balance: DecimalField = DecimalField(max_digits=20, decimal_places=2)
+    currency_name: CharField = CharField()
 
 
 class SelfShopMonthlyAverageSerializer(Serializer):

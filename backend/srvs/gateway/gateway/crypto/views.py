@@ -44,8 +44,6 @@ from backend.srvs.gateway.gateway.crypto.exceptions import (
     DisabledCoin,
     Duplicate,
     EmptyWebhook,
-    InsufficientNativeCurrency,
-    InvalidCurrency,
     ServiceUnavailable,
 )
 from backend.srvs.gateway.gateway.crypto.models import (
@@ -372,88 +370,6 @@ class PaymentViewSet(ModelViewSet):
                 )
                 return Response(status=HTTP_201_CREATED)
 
-        return Response(status=HTTP_200_OK)
-
-    @action(
-        methods=["get"],
-        detail=False,
-        url_path="extract-transactions",
-        serializer_class=EmptySerializer,
-        filterset_fields={
-            "created_at": ["lt", "gt"],
-            "currency__disable": ["exact"],
-        },
-        pagination_class=None,
-    )
-    def extract_transactions(self, request: Request) -> Response:
-        _ = request
-        del request
-
-        payments: list[Payment] = self.filter_queryset(self.queryset).order_by(
-            "-created_at",
-        )
-        for payment in payments:
-            payment.extract_transaction()
-        return Response(status=HTTP_200_OK)
-
-    @action(
-        methods=["post"],
-        detail=False,
-        url_path="transfer-transactions",
-        serializer_class=EmptySerializer,
-    )
-    def transfer_transactions(self, request: Request) -> Response:
-        _ = request
-        del request
-
-        payments: list[Payment] = Payment.objects.filter(
-            currency__disable=False,
-        ).order_by("-created_at")
-        for payment in payments:
-            try:
-                payment.transfer()
-            except InsufficientNativeCurrency:
-                pass
-        return Response(status=HTTP_200_OK)
-
-    @action(
-        methods=["post"],
-        detail=False,
-        url_path="loan-transactions",
-        serializer_class=EmptySerializer,
-    )
-    def loan_transactions(self, request: Request) -> Response:
-        _ = request
-        del request
-
-        payments = Payment.objects.filter(currency__disable=False).order_by(
-            "-created_at",
-        )
-        for payment in payments:
-            try:
-                payment.loan()
-            except InvalidCurrency:
-                pass
-        return Response(status=HTTP_200_OK)
-
-    @action(
-        methods=["post"],
-        detail=False,
-        url_path="repay-transactions",
-        serializer_class=EmptySerializer,
-    )
-    def repay_transactions(self, request: Request) -> Response:
-        _ = request
-        del request
-
-        payments = Payment.objects.filter(currency__disable=False).order_by(
-            "-created_at",
-        )
-        for payment in payments:
-            try:
-                payment.repay()
-            except InvalidCurrency:
-                pass
         return Response(status=HTTP_200_OK)
 
 
@@ -793,9 +709,8 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         _ = request
         del request
 
-        # invoices
-        result = {"balance": calculate_total_transactions_income(shop_id=pk)}
-        serializer = SelfShopBalanceSerializer(result, many=False)
+        shop: Shop = get_object_or_404(Shop, id=pk)
+        serializer = SelfShopBalanceSerializer(shop.balances, many=True)
         return Response(serializer.data)
 
     @action(
@@ -955,6 +870,7 @@ class SelfWithdrawalViewSet(
         serializer.validated_data["expected_crypto"] = expected_amount
 
         # check withdraw validation wrt balance
+        # TODO: change this for support multiple balance
         balance = calculate_total_transactions_income(shop_id=shop.id)
         if input_fiat_amount > balance:
             raise ValidationError("Withdraw value cannot be more than balance")
