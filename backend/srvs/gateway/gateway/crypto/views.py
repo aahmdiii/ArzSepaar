@@ -654,7 +654,11 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         if invoices_total_worth:
             results = invoices_grouped_by_extended.annotate(
                 percent=(
-                    (F("network_total_int") / float(invoices_total_worth)) * float(100)
+                    (
+                        F("network_total_int")
+                        / float(invoices_total_worth)
+                    )
+                    * float(100)
                 ),
             )
 
