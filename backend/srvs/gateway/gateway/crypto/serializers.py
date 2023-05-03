@@ -591,7 +591,7 @@ class ProviderInvoiceSerializer(BaseInvoiceSerializer):
     deposited_at: DateTimeField = DateTimeField(read_only=True)
 
 
-class ProviderResolvePayment(Serializer):
+class ProviderManualTransferPayment(Serializer):
     tx_hash: CharField = CharField(max_length=256, write_only=True)
 
 

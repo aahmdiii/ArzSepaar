@@ -71,7 +71,7 @@ from backend.srvs.gateway.gateway.crypto.serializers import (
     NetworkSerializer,
     PaymentSerializer,
     ProviderInvoiceSerializer,
-    ProviderResolvePayment,
+    ProviderManualTransferPayment,
     PublicCoinSerializer,
     PublicCurrencySerializer,
     PublicInvoiceGeneratePaymentSerializer,
@@ -918,17 +918,23 @@ class ProviderInvoiceViewSet(ReadOnlyModelViewSet):
     @action(
         methods=["get"],
         detail=True,
-        url_path="get-payment",
+        url_path="private-key",
         permission_classes=[
             IsAuthenticated,
             CustomDjangoModelPermission,
             AllowedIpList,
         ],
     )
-    def get_payment(self, request: Request, pk) -> Response:
+    def private_key(self, request: Request, pk) -> Response:
+        _ = request
+        del request
+
         invoice: Invoice = self.get_queryset().get(pk=pk)
-        serializer = PaymentSerializer(instance=invoice.payment, many=False)
-        return Response(data=serializer.data)
+        return Response(
+            data={
+                "private_key": invoice.payment.private_key,
+            },
+        )
 
     @action(
         methods=["post"],
@@ -939,10 +945,10 @@ class ProviderInvoiceViewSet(ReadOnlyModelViewSet):
             CustomDjangoModelPermission,
             AllowedIpList,
         ],
-        serializer_class=ProviderResolvePayment,
+        serializer_class=ProviderManualTransferPayment,
     )
     def manual_transfer(self, request: Request, pk) -> Response:
-        serializer = ProviderResolvePayment(data=request.data)
+        serializer = ProviderManualTransferPayment(data=request.data)
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
 
