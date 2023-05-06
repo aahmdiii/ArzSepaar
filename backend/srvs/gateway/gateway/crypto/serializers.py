@@ -550,9 +550,7 @@ class SelfWithdrawalSerializer(ModelSerializer):
 
 
 # endregion
-
-
-# region provider
+# region Provider
 class ProviderInvoiceSerializer(BaseInvoiceSerializer):
     created_at: DateTimeField = DateTimeField(read_only=True)
     modified_at: DateTimeField = DateTimeField(read_only=True)
@@ -593,6 +591,5 @@ class ProviderInvoiceSerializer(BaseInvoiceSerializer):
 
 class ProviderManualTransferPayment(Serializer):
     tx_hash: CharField = CharField(max_length=256, write_only=True)
-
 
 # endregion
