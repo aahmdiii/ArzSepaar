@@ -858,7 +858,7 @@ class SelfWithdrawalViewSet(
         # check shop validation
         try:
             # TODO: Improve this logic
-            shops = request.user.shops  # noqa
+            shops = request.user.shops
             shops.get(id=shop.id)
         except ObjectDoesNotExist:
             raise ValidationError(message=f"{shop.name} shop does not belong to you")
@@ -880,7 +880,7 @@ class SelfWithdrawalViewSet(
             raise ValidationError("Withdraw value cannot be more than balance")
 
         serializer.validated_data["expected_crypto"] = expected_amount
-        withdrawal = serializer.save() # noqa
+        withdrawal = serializer.save()
 
         real_expected_amount = expected_amount / 10 ** currency.decimals
         # add to queue to be processed by binance
