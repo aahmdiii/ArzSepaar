@@ -858,7 +858,7 @@ class SelfWithdrawalViewSet(
         # check shop validation
         try:
             # TODO: Improve this logic
-            shops = request.user.shops
+            shops = request.user.shops  # noqa
             shops.get(id=shop.id)
         except ObjectDoesNotExist:
             raise ValidationError(message=f"{shop.name} shop does not belong to you")
