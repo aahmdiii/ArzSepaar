@@ -5,7 +5,7 @@ import { ReactComponent as GearSVG } from '../../../media/svg/gear.svg';
 import styles from './PanelContentWidget.module.scss';
 
 export default function PanelContentWidget({
-  title, value, secValue, currencyLocale, actionText,
+  title, value, secValue, currencyLocale, actionText, children,
 }) {
   const formattedValue = CurrencyFormatter(value, currencyLocale);
 
@@ -38,6 +38,7 @@ export default function PanelContentWidget({
             )}
           </div>
         )}
+        {children}
       </div>
     </div>
   );

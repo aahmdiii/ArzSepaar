@@ -13,6 +13,9 @@ import PanelContentSettings from './PanelContentSettings';
 import PanelContentAccount from './PanelContentAccount';
 import PanelContentWithdraw from './PanelContentWithdraw';
 import styles from './index.module.scss';
+import Wallet from '../Wallet';
+import Button from '../../../components/elements/Button';
+import ArrowRight from '../../../media/svg/green-arrow-right.svg';
 
 export default function PanelContent({ selectedItem, typePanel }) {
   const [monthly, setMonthly] = useState(0);
@@ -34,6 +37,35 @@ export default function PanelContent({ selectedItem, typePanel }) {
   return (
     <div className={styles.container}>
       {selectedItem === PROVIDER_PANEL_OPTIONS[0].value && <div />}
+      {selectedItem === PROVIDER_PANEL_OPTIONS[1].value && (
+        <div className={styles.size}>
+          <div className={styles.wrapperCustom}>
+            <div className={styles.widgetWrapper}>
+              <PanelContentWidget title="TAvailable balance">
+                <Button title="Withdrawal" style={{ padding: 1, marginTop: 5 }}>
+                  <img className={styles.image} src={ArrowRight} alt="ArrowRight" />
+                </Button>
+              </PanelContentWidget>
+              <div className={`${styles.widgetDivider} display-small-up`} />
+              <PanelContentWidget title="Hedge fund">
+                <Button
+                  title="Settings"
+                  style={{
+                    padding: 0,
+                    marginTop: 5,
+                    fontsize: 12,
+                  }}
+                >
+                  <img className={styles.image} src={ArrowRight} alt="ArrowRight" />
+                </Button>
+              </PanelContentWidget>
+            </div>
+            <div className={styles.widgetWrapper}>
+              <Wallet />
+            </div>
+          </div>
+        </div>
+      )}
       {selectedItem === PROVIDER_PANEL_OPTIONS[2].value && (
         <div className={styles.size}>
           {!withdrawTab && (
