@@ -20,12 +20,6 @@ from backend.srvs.gateway.gateway.account.serializers import (
 )
 
 
-class SessionViewSet(ReadOnlyModelViewSet):
-    permission_classes = [IsAuthenticated, IsAdminUser]
-    queryset = Session.objects.all()
-    serializer_class = SessionSerializer
-
-
 class SelfSessionViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated]
     throttle_scope = "self"

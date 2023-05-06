@@ -83,15 +83,6 @@ class ShopSerializer(BaseSerializer):
         ]
 
 
-class NetworkSerializer(BaseSerializer):
-    class Meta:
-        model = Network
-        fields = [
-            *BaseSerializer.Meta.fields,
-            "name",
-        ]
-
-
 class CoinSerializer(BaseSerializer):
     class Meta:
         model = Coin

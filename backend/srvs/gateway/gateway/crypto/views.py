@@ -68,7 +68,6 @@ from backend.srvs.gateway.gateway.crypto.serializers import (
     EmptySerializer,
     ExchangeSerializer,
     InvoiceSerializer,
-    NetworkSerializer,
     PaymentSerializer,
     ProviderInvoiceSerializer,
     ProviderManualTransferPayment,
@@ -88,7 +87,6 @@ from backend.srvs.gateway.gateway.crypto.serializers import (
     SelfShopWithPasswordSerializer,
     SelfTempInvoiceSerializer,
     SelfWithdrawalSerializer,
-    ShopSerializer,
     TransactionSerializer,
     ValidateWithdrawalSerializer,
     WithdrawalSerializer,
@@ -166,23 +164,11 @@ def calculate_total_transactions_income(shop_id: str) -> int:
 
 
 # region Core
-class ShopViewSet(ModelViewSet):
-    queryset = Shop.objects.all()
-    serializer_class = ShopSerializer
-
-
-class NetworkViewSet(ModelViewSet):
-    queryset = Network.objects.all()
-    serializer_class = NetworkSerializer
-    filter_backends = [DjangoFilterBackend]
-    filterset_fields = ["name"]
 
 
 class CoinViewSet(ModelViewSet):
     queryset = Coin.objects.all()
     serializer_class = CoinSerializer
-    filter_backends = [DjangoFilterBackend]
-    filterset_fields = ["name", "code"]
 
     @action(
         methods=["post"],
