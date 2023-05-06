@@ -880,7 +880,7 @@ class SelfWithdrawalViewSet(
             raise ValidationError("Withdraw value cannot be more than balance")
 
         serializer.validated_data["expected_crypto"] = expected_amount
-        withdrawal = serializer.save()
+        withdrawal = serializer.save() # noqa
 
         real_expected_amount = expected_amount / 10 ** currency.decimals
         # add to queue to be processed by binance
