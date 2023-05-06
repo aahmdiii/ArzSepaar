@@ -23,6 +23,7 @@ from django.db.models import (
     Min,
     Model,
     OneToOneField,
+    QuerySet,
     SmallIntegerField,
     Sum,
     TextField,
@@ -120,7 +121,7 @@ class Shop(BaseAbstractModel):
 
     @property
     def balances(self) -> list[Invoice]:
-        invoices: list[Invoice] = Invoice.objects.prefetch_related("payment").filter(
+        invoices: QuerySet[Invoice] = Invoice.objects.prefetch_related("payment").filter(
             shop=self.id,
             payment__received_amount__gt=0,
         )
