@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useSelector } from 'react-redux';
-import { PROVIDER_TRANSACTION_OPTIONS } from '../../../../configs/consts';
+import { PROVIDER_TRANSACTION_OPTIONS, PROVIDER_TRANSACTIONS_OPTIONS } from '../../../../configs/consts';
 import PanelContentTableTab from '../../../../components/elements/PanelContentTableTab';
 import PanelContentTablePaymentsTab from './PanelContentTablePaymentsTab';
 import PanelContentTableStatisticsDetails from './PanelContentTableStatisticsDetails';
@@ -9,16 +9,24 @@ import Pagination from './pagination';
 import { getNetworkPercentage } from '../../../../apis';
 import styles from './index.module.scss';
 import PaymentLink from '../PaymentLink';
+import Transactions from '../Transactions';
 
 export default function PanelContentTable({
   selectedTab, setSelectedTab, stateType, support, typePanel,
 }) {
   const [type] = useState('Provider'); // devMode
-  const [items] = useState(PROVIDER_TRANSACTION_OPTIONS.filter(
+  let [items] = useState(PROVIDER_TRANSACTION_OPTIONS.filter(
     (option) => option.type === type,
   ).map(
     (option) => option.value,
   ));
+  if (stateType === 'Transactions') {
+    [items] = useState(PROVIDER_TRANSACTIONS_OPTIONS.filter(
+      (option) => option.type === type,
+    ).map(
+      (option) => option.value,
+    ));
+  }
   const [page, setPage] = useState(1);
   const [pages, setPages] = useState(0);
   const [data, setData] = useState([]);
@@ -34,9 +42,9 @@ export default function PanelContentTable({
 
   return (
     <div className={styles.container}>
-      <div className={styles.tabContainer}>
-        <div className={styles.tabWrapper}>
-          {(stateType === 'Payment tools') && (
+      {(stateType === 'Payment tools') && (
+        <div className={styles.tabContainer}>
+          <div className={styles.tabWrapper}>
             <PanelContentTableTab
               items={items}
               selectedTab={selectedTab}
@@ -44,14 +52,32 @@ export default function PanelContentTable({
               stateType={stateType}
               support={support}
             />
-          )}
+          </div>
         </div>
-      </div>
+      )}
       <div className={styles.wrapper}>
-        <PaymentLink />
+        {(stateType === 'Payment tools') && (
+          <PaymentLink />
+        )}
+        {(stateType === 'Transactions') && (
+          <Transactions />
+        )}
+        {(stateType === 'Transactions') && (
+          <div className={styles.tabContainerTransaction}>
+            <div className={styles.tabWrapper}>
+              <PanelContentTableTab
+                items={items}
+                selectedTab={selectedTab}
+                setSelectedTab={setSelectedTab}
+                stateType={stateType}
+                support={support}
+              />
+            </div>
+          </div>
+        )}
         <div className={styles.contentWrapper} style={{ minHeight: 400 }}>
           {stateType === 'Statistics' && <PanelContentTableStatisticsSection data={data} />}
-          {(stateType === 'Payment tools' || support === 'Invoices') && (
+          {(stateType === 'Payment tools' || support === 'Invoices' || stateType === 'Transactions') && (
           <PanelContentTablePaymentsTab
             tabs={selectedTab}
             setPages={setPages}

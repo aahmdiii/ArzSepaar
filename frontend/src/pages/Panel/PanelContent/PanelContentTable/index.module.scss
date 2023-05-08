@@ -19,14 +19,28 @@
   border: 1px solid var(--light-border-color);
 }
 
+.tabContainerTransaction {
+  @include small-down {
+    width: 93%;
+    margin: auto;
+  }
+
+  width: 100%;
+}
 .tabContainer {
   @include small-down {
     width: 93%;
     margin: auto;
   }
 
-  margin: 1.5rem 3.5rem 1.2rem 2rem;
   width: 90%;
+  margin: 1.5rem 3.5rem 0 2rem;
+}
+
+.contentWrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
 }
 
 .tabWrapper {
@@ -38,8 +52,3 @@
   border-bottom: 1px solid var(--light-border-color);
 }
 
-.contentWrapper {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-}

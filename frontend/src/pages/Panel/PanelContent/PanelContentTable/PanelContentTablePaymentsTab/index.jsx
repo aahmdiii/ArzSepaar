@@ -231,11 +231,16 @@ export default function PanelContentTablePaymentsTab({
       document.removeEventListener('mousedown', checkIfClickedOutside);
     };
   }, [openedExport]);
-
+  const [style, setStyle] = useState();
+  const [filter, setFilter] = useState();
+  useEffect(() => {
+    setStyle(styles.disable);
+    setFilter(styles.openFilter);
+  }, []);
   return (
     <>
       <div className={styles.searchFilterWrapper}>
-        <div className={styles.form}>
+        <div className={style}>
           <div className={styles.searchBoxWrapper}>
             <SearchBox setWalletAddress={setWalletAddress} walletAddress={walletAddress} style={{ display: 'flex', flex: 1, marginRight: 15 }} />
             <div className={`${styles.tableOnly} ${styles.datePicker}`}>
@@ -306,6 +311,16 @@ export default function PanelContentTablePaymentsTab({
           </div>
           )}
         </div>
+        <button
+          type="button"
+          className={filter}
+          onClick={() => {
+            setFilter(styles.disable);
+            setStyle(styles.form);
+          }}
+        >
+          Open filter
+        </button>
       </div>
       <PanelContentTablePaymentsDetail
         items={items}

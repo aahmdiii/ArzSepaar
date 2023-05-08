@@ -41,7 +41,7 @@ export default function PanelContent({ selectedItem, typePanel }) {
         <div className={styles.size}>
           <div className={styles.wrapperCustom}>
             <div className={styles.widgetWrapper}>
-              <PanelContentWidget title="TAvailable balance">
+              <PanelContentWidget title="Available balance">
                 <Button title="Withdrawal" style={{ padding: 1, marginTop: 5 }}>
                   <img className={styles.image} src={ArrowRight} alt="ArrowRight" />
                 </Button>
@@ -90,6 +90,16 @@ export default function PanelContent({ selectedItem, typePanel }) {
       )}
       {selectedItem === PROVIDER_PANEL_OPTIONS[3].value && (
         <div className={styles.size}>
+          <PanelContentTable
+            selectedTab={selectedTab}
+            setSelectedTab={setSelectedTab}
+            stateType={selectedItem}
+            typePanel={typePanel}
+          />
+        </div>
+      )}
+      {selectedItem === PROVIDER_PANEL_OPTIONS[4].value && (
+        <div className={styles.size}>
           <div className={styles.wrapperCustom}>
             <div className={styles.widgetWrapper}>
               <PanelContentWidget
@@ -111,7 +121,7 @@ export default function PanelContent({ selectedItem, typePanel }) {
           />
         </div>
       )}
-      {selectedItem === PROVIDER_PANEL_OPTIONS[4].value && (
+      {selectedItem === PROVIDER_PANEL_OPTIONS[5].value && (
         <div className={styles.size}>
           <PanelContentSettings />
         </div>

@@ -125,11 +125,29 @@
   width: 100%;
 }
 
+.openFilter {
+  @include smallSemiBold;
+
+  color: var(--accent-color);
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-content: center;
+  padding: 1rem;
+  width: 100%;
+}
+
+.disable {
+  display: none;
+}
+
 .searchBoxWrapper{
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
   margin-top: 12px;
+  flex-direction: column;
 }
 
 .tableOnly {
