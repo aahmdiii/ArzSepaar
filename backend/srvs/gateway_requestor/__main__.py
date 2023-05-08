@@ -7,7 +7,7 @@ from backend.srvs.gateway_requestor.settings import (
     QUEUE,
     RABBIT_URL,
 )
-from backend.types import Request, TimedTransaction
+from backend.types import Block, Request, TimedTransaction
 
 gateway = GatewayAdapter(api_url=GATEWAY_URL)
 rabbit_connection = RabbitConnection(url=RABBIT_URL)
@@ -28,6 +28,7 @@ def callback(request: Request):
 
                 gateway.transfer_or_loan(deposit["payment"])
                 log.info(f"transfer or loan payment {deposit['payment']}")
+                log.info(f"{request['function']}: hash={transaction['hash']}")
             except HTTPError as e:
                 if "transaction hash already exists" in e.strerror:
                     log.warning(f"transaction already exists {transaction}")
@@ -46,6 +47,7 @@ def callback(request: Request):
 
                 gateway.repay(transfer["payment"])
                 log.info(f"repay payment {transfer['payment']}")
+                log.info(f"{request['function']}: hash={transaction['hash']}")
             except HTTPError as e:
                 if "transaction hash already exists" in e.strerror:
                     log.warning(f"transaction already exists {transaction}")
@@ -58,6 +60,7 @@ def callback(request: Request):
 
                 gateway.transfer(loan["payment"])
                 log.info(f"transfer payment {loan['payment']}")
+                log.info(f"{request['function']}: hash={transaction['hash']}")
             except HTTPError as e:
                 if "transaction hash already exists" in e.strerror:
                     log.warning(f"transaction already exists {transaction}")
@@ -65,8 +68,11 @@ def callback(request: Request):
                 raise e
         case "create_repay":
             gateway.create_repay(transaction)
-
-    log.info(f"{request['function']}: hash={transaction['hash']}")
+            log.info(f"{request['function']}: hash={transaction['hash']}")
+        case "create_block":
+            block: Block = request["payload"]
+            gateway.create_block(block)
+            log.info(f"{request['function']}: height={block['height']}")
 
 
 def main():

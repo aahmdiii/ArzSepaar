@@ -12,8 +12,8 @@ from tronpy.tron import Contract, TransactionBuilder  # type: ignore
 from backend.libs.networks.http import HTTPError
 from backend.libs.networks.rest import Rest
 from backend.types import (
-    Block,
     BlockchainAdapterInterface,
+    BlockTransaction,
     HashedTransaction,
     TimedTransaction,
     Wallet,
@@ -60,7 +60,7 @@ class TronAdapter(BlockchainAdapterInterface):
                     continue
                 transactions.append(tx)
 
-            block = Block()
+            block = BlockTransaction()
             block.height = raw_block["block_header"]["raw_data"]["number"]
             block.time = block_timestamp
             block.transactions = transactions

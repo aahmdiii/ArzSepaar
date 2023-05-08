@@ -21,8 +21,8 @@ from backend.libs.networks.http import HTTPError
 from backend.libs.networks.jsonrpc import JsonRpc
 from backend.libs.networks.rest import Rest
 from backend.types import (
-    Block,
     BlockchainAdapterInterface,
+    BlockTransaction,
     HashedTransaction,
     TimedTransaction,
     Wallet,
@@ -124,7 +124,7 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         blockchain_info = self._rpc_get(method="getblockchaininfo", params=[])
         return blockchain_info["result"]["blocks"]
 
-    def get_block(self, height: int = None) -> Block:
+    def get_block(self, height: int = None) -> BlockTransaction:
         if not height:
             height = self.get_height()
         block_hash = self._rpc_get(method="getblockhash", params=[height])
@@ -156,7 +156,7 @@ class BitcoinAdapter(BlockchainAdapterInterface):
                 continue
             _transactions += txs
 
-        block = Block()
+        block = BlockTransaction()
         block.height = result["height"]
         block.time = result["time"]
         block.transactions = _transactions

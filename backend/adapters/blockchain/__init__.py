@@ -1,7 +1,12 @@
 from backend.libs.networks.http import HTTPError
 from backend.libs.networks.rest import Rest
 from backend.libs.rabbit import RabbitAdapter, RabbitConnection
-from backend.types import BankTransaction, Block, PrivateTransaction, TimedTransaction
+from backend.types import (
+    BankTransaction,
+    BlockTransaction,
+    PrivateTransaction,
+    TimedTransaction,
+)
 
 
 class BlockNotFound(Exception):
@@ -27,7 +32,7 @@ class BlockchainAdapter:
         result = self.rest.get(url="/height/")
         return result["height"]
 
-    def get_block(self, height: int) -> Block:
+    def get_block(self, height: int) -> BlockTransaction:
         try:
             result = self.rest.get(url=f"/block/?height={height}")
         except HTTPError as e:
@@ -36,7 +41,7 @@ class BlockchainAdapter:
             if e.errno == 445:
                 raise BlockNotValidated from e
             raise e
-        block = Block(dict_=result)
+        block = BlockTransaction(dict_=result)
 
         return block
 

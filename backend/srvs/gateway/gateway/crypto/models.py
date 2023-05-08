@@ -34,6 +34,7 @@ from django.shortcuts import get_object_or_404
 from django.utils import timezone
 
 from backend.adapters.blockchain import AsyncBlockchainAdapter, BlockchainAdapter
+from backend.adapters.extractor import AsyncExtractorAdapter
 from backend.adapters.hooker import HookerAdapter
 from backend.srvs.gateway.gateway.account.models import User
 from backend.srvs.gateway.gateway.crypto.exceptions import (
@@ -187,6 +188,13 @@ class Network(BaseAbstractModel):
     def blockchain_adapter(self) -> BlockchainAdapter:
         return BlockchainAdapter(
             api_url=self.api,
+        )
+
+    @property
+    def async_extractor_adapter(self) -> AsyncExtractorAdapter:
+        return AsyncExtractorAdapter(
+            rabbit_url=RABBIT_URL,
+            queue=f"{self.native_coin.code.lower()}-wallets",
         )
 
 
@@ -1094,3 +1102,44 @@ class Withdrawal(BaseAbstractModel):
     external_reference: TextField[str] = TextField(null=True)
     transaction_hash: TextField[str] = TextField(unique=True, null=True)
     note: TextField[str] = TextField(null=True)
+
+
+class Block(BaseAbstractModel):
+    height: BigIntegerField[int] = BigIntegerField()
+    date: DateTimeField[datetime] = DateTimeField()
+    network: ForeignKey[Network] = ForeignKey(
+        to=Network,
+        on_delete=RESTRICT,
+    )
+
+    def publish_active_payments(self):
+        date = str(self.date - timedelta(minutes=15))
+        payments = Payment.objects.filter(
+            currency__network=self.network,
+            due_date__gt=date,
+            received_amount=0,
+            expired_at__isnull=True,
+        )
+        active_wallets = []
+        for payment in payments:
+            active_wallets.append({
+                "address": payment.address,
+                "currency_name": payment.currency.name,
+            })
+
+        if len(active_wallets) == 0:
+            return
+
+        network: Network = self.network
+        network.async_extractor_adapter.public_active_wallet(
+            {
+                "height": self.height,
+                "time": int(self.date.timestamp()),
+                "network": network.native_coin.code,
+            },
+            active_wallets,
+        )
+
+    def save(self, *args, **kwargs) -> None:
+        super().save(*args, **kwargs)
+        self.publish_active_payments()

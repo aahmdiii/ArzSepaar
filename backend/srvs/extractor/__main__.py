@@ -1,21 +1,16 @@
-import time
 
 from backend.adapters.blockchain import (
     BlockchainAdapter,
-    BlockNotFound,
-    BlockNotValidated,
 )
 from backend.adapters.gateway import AsyncGatewayAdapter, GatewayAdapter
 from backend.libs.log import log
+from backend.libs.rabbit import RabbitAdapter, RabbitConnection
 from backend.srvs.extractor.settings import (
     BLOCKCHAIN_API_URL,
-    DEBUG,
+    DETECTOR_QUEUE,
+    GATEWAY_QUEUE,
     GATEWAY_URL,
-    INTERVAL,
-    NETWORK,
-    QUEUE,
     RABBIT_URL,
-    START_BLOCK,
 )
 
 gateway = GatewayAdapter(
@@ -23,55 +18,40 @@ gateway = GatewayAdapter(
 )
 async_gateway = AsyncGatewayAdapter(
     rabbit_url=RABBIT_URL,
-    queue=QUEUE,
+    queue=GATEWAY_QUEUE,
 )
 blockchain = BlockchainAdapter(api_url=BLOCKCHAIN_API_URL)
+rabbit_connection = RabbitConnection(url=RABBIT_URL)
+rabbit = RabbitAdapter(
+    connection=rabbit_connection,
+    queue=DETECTOR_QUEUE,
+)
+
+
+def callback(request):
+    wallets = request["active_wallets"]
+    height = request["block"]["height"]
+
+    log.info(f"found {len(wallets)} active wallets")
+    log.info(f"current height is {height}")
+
+    block = blockchain.get_block(height)
+
+    for transaction in block.transactions:
+        for wallet in wallets:
+            if transaction["receiver"].lower() == wallet["address"].lower():
+                if wallet["currency_name"] != transaction["currency"]:
+                    return
+                log.info(f"found transaction ({transaction['hash']})")
+                timed_transaction = dict(transaction) | {"time": block.time}
+                async_gateway.create_deposit_and_transfer_or_loan(
+                    transaction=timed_transaction,
+                )
 
 
 def main():
-    last_height = None
-    if DEBUG and START_BLOCK:
-        last_height = START_BLOCK
-
-    while True:
-        wallets = gateway.get_active_wallets(
-            network=NETWORK,
-        )
-        log.info(f"found {len(wallets)} active wallets")
-
-        if not wallets:
-            log.info("no wallet found, sleep for 1 second")
-            time.sleep(1)
-            last_height = 0
-            continue
-
-        if not last_height:
-            last_height = blockchain.get_height()
-        log.info(f"current height is {last_height}")
-
-        try:
-            block = blockchain.get_block(last_height)
-        except BlockNotFound:
-            log.info(f"block not found, sleep for {INTERVAL} seconds")
-            time.sleep(INTERVAL)
-            continue
-        except BlockNotValidated:
-            log.info(f"block not Validated, sleep for {INTERVAL * 2} seconds")
-            time.sleep(INTERVAL * 2)
-            continue
-
-        for transaction in block.transactions:
-            for wallet in wallets:
-                if transaction["receiver"].lower() == wallet.address.lower():
-                    if wallet.currency_name != transaction["currency"]:
-                        continue
-                    log.info(f"found transaction ({transaction['hash']})")
-                    timed_transaction = dict(transaction) | {"time": block.time}
-                    async_gateway.create_deposit_and_transfer_or_loan(
-                        transaction=timed_transaction,
-                    )
-
-        last_height += 1
+    rabbit.consume(callback=callback)
+    rabbit_connection.start_consuming()
 
 
 if __name__ == "__main__":

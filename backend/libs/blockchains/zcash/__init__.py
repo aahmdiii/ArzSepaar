@@ -11,8 +11,8 @@ from backend.libs.networks.http import HTTPError
 from backend.libs.networks.jsonrpc import JsonRpc
 from backend.libs.networks.rest import Rest
 from backend.types import (
-    Block,
     BlockchainAdapterInterface,
+    BlockTransaction,
     HashedTransaction,
     TimedTransaction,
     Wallet,
@@ -71,7 +71,7 @@ class ZcashAdapter(BlockchainAdapterInterface):
         resp = self._rest_get("")
         return resp["blockbook"]["bestHeight"]
 
-    def get_block(self, height: int = None) -> Block:
+    def get_block(self, height: int = None) -> BlockTransaction:
         if not height:
             height = self.get_height()
 
@@ -86,7 +86,7 @@ class ZcashAdapter(BlockchainAdapterInterface):
                 continue
             _transactions += txs
 
-        block = Block()
+        block = BlockTransaction()
         block.height = result["height"]
         block.time = result["time"]
         block.transactions = _transactions

@@ -17,8 +17,8 @@ from web3.types import TxData, Wei
 from backend.libs.networks.http import HTTPError
 from backend.libs.networks.rest import Rest
 from backend.types import (
-    Block,
     BlockchainAdapterInterface,
+    BlockTransaction,
     HashedTransaction,
     TimedTransaction,
     Wallet,
@@ -102,7 +102,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
         block_number = self.w3.eth.block_number
         return block_number
 
-    def get_block(self, *, height: int = None) -> Block:
+    def get_block(self, *, height: int = None) -> BlockTransaction:
         try:
             if not height:
                 height = self.get_height()
@@ -117,7 +117,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
                     continue
                 transactions.append(tx)
 
-            block = Block()
+            block = BlockTransaction()
             block.height = raw_block["number"]
             block.time = block_timestamp
             block.transactions = transactions

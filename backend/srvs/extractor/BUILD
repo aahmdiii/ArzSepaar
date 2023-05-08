@@ -5,7 +5,7 @@ python_sources(
         "backend/libs/log",
         "backend/adapters/gateway",
         "backend/adapters/blockchain",
-        "backend/adapters/transporter",
+        "backend/libs/rabbit",
     ],
 )
 

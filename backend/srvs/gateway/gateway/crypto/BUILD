@@ -5,5 +5,6 @@ python_sources(
         "backend/srvs/gateway/gateway/crypto/management/commands",
         "backend/libs/rabbit",
         "backend/adapters/binance_api",
+        "backend/adapters/extractor",
     ],
 )

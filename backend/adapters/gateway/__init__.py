@@ -2,9 +2,11 @@ from datetime import datetime, timedelta
 from enum import Enum
 from typing import TypedDict
 
+import pytz
+
 from backend.libs.networks.rest import Rest
 from backend.libs.rabbit import RabbitAdapter, RabbitConnection
-from backend.types import TimedTransaction, Wallet
+from backend.types import Block, TimedTransaction, Wallet
 
 
 class InvoiceNotFound(Exception):
@@ -23,6 +25,7 @@ class PaymentFilter(TypedDict, total=False):
 
 class GatewayAdapter:
     _currencies = {}
+    _networks = {}
 
     @property
     def currencies(self):
@@ -35,11 +38,28 @@ class GatewayAdapter:
 
         return self._currencies
 
+    @property
+    def networks(self):
+        if self._networks:
+            return self._networks
+
+        networks = self.get_networks()
+        for network in networks:
+            self._networks[network["network_code"]] = network["id"]
+
+        return self._networks
+
     def __init__(self, api_url: str) -> None:
         self.rest = Rest(base_url=api_url)
 
     def get_currencies(self) -> list:
         url = "_api/currencies/?limit=1000"
+        resp = self.rest.get(url=url)
+
+        return resp["results"]
+
+    def get_networks(self) -> list:
+        url = "_api/networks/?limit=1000"
         resp = self.rest.get(url=url)
 
         return resp["results"]
@@ -114,6 +134,25 @@ class GatewayAdapter:
 
         return new_transactions
 
+    def _create_block(
+        self,
+        block: Block,
+    ) -> dict:
+        network_name = block["network"]
+        network_id = self.networks[network_name]
+        block_date = str(datetime.fromtimestamp(block["time"], pytz.UTC))
+        data = {
+            "height": block["height"],
+            "date": block_date,
+            "network": network_id,
+        }
+        new_block = self.rest.post(
+            url="_api/blocks/",
+            data=data,
+        )
+
+        return new_block
+
     def create_deposit(self, transaction: TimedTransaction) -> dict:
         return self._create_transaction(self.TransactionType.Deposit, transaction)
 
@@ -134,6 +173,9 @@ class GatewayAdapter:
 
     def create_repay(self, transaction: TimedTransaction) -> dict:
         return self._create_transaction(self.TransactionType.Repay, transaction)
+
+    def create_block(self, block: Block) -> dict:
+        return self._create_block(block)
 
     def validate_withdrawal(
         self,
@@ -204,5 +246,13 @@ class AsyncGatewayAdapter:
             {
                 "function": "create_repay",
                 "payload": transaction,
+            },
+        )
+
+    def create_block(self, block: Block) -> None:
+        self.rabbit.publish(
+            {
+                "function": "create_block",
+                "payload": block,
             },
         )

@@ -7,7 +7,12 @@ from xrpl.models import AccountInfo, AccountTx, Payment, Tx
 from xrpl.models.requests import Ledger
 from xrpl.wallet import Wallet as XRPWallet
 
-from backend.types import Block, BlockchainAdapterInterface, TimedTransaction, Wallet
+from backend.types import (
+    BlockchainAdapterInterface,
+    BlockTransaction,
+    TimedTransaction,
+    Wallet,
+)
 from backend.types.exceptions import (
     BlockNotFoundError,
     InsufficientBalanceError,
@@ -34,7 +39,7 @@ class XRPAdapter(BlockchainAdapterInterface):
         height = await get_latest_validated_ledger_sequence(self.asyncRPC)
         return height
 
-    async def get_block(self, height: int = None) -> Block:
+    async def get_block(self, height: int = None) -> BlockTransaction:
         response = await self.asyncRPC.request(
             Ledger(ledger_index=height - 4, transactions=True, expand=True),
         )
@@ -47,7 +52,7 @@ class XRPAdapter(BlockchainAdapterInterface):
             if not tx:
                 continue
             _transactions.append(tx)
-        b = Block()
+        b = BlockTransaction()
         b.transactions = _transactions
         b.height = height
         b.time = response.result["ledger"]["close_time"] + 946684800

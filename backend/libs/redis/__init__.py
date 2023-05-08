@@ -9,9 +9,12 @@ class RedisAdapter:
             url=url,
         )
 
-    def get(self, name: str) -> dict:
+    def get(self, name: str) -> dict | None:
         value_bytes = self.client.get(name)
-        value = json.loads(value_bytes)
+
+        value = None
+        if value_bytes:
+            value = json.loads(value_bytes)
 
         return value
 

@@ -47,6 +47,7 @@ from backend.srvs.gateway.gateway.crypto.exceptions import (
     ServiceUnavailable,
 )
 from backend.srvs.gateway.gateway.crypto.models import (
+    Block,
     Coin,
     Currency,
     Exchange,
@@ -63,6 +64,7 @@ from backend.srvs.gateway.gateway.crypto.permissions import (
 )
 from backend.srvs.gateway.gateway.crypto.serializers import (
     BaseInvoiceSerializer,
+    BlockSerialiser,
     CoinSerializer,
     CurrencySerializer,
     EmptySerializer,
@@ -391,6 +393,11 @@ class WithdrawalViewSet(ModelViewSet):
         serializer.is_valid(raise_exception=True)
         serializer.save()
         return Response(serializer.data, status=HTTP_200_OK)
+
+
+class BlockViewSet(ModelViewSet):
+    queryset = Block.objects.all()
+    serializer_class = BlockSerialiser
 
 
 # endregion

@@ -30,16 +30,27 @@ class PrivateTransaction(Transaction):
     private_key: str
 
 
-class Block:
+class Block(TypedDict):
+    time: int
+    height: int
+    network: str
+
+
+class ActiveWallet(TypedDict):
+    address: int
+    currency_name: int
+
+
+class BlockTransaction:
     time: int
     height: int
     transactions: list[HashedTransaction]
 
     def __init__(self, *, dict_: dict = None) -> None:
         if dict_:
+            self.transactions = dict_["transactions"]
             self.time = dict_["time"]
             self.height = dict_["height"]
-            self.transactions = dict_["transactions"]
 
     def __repr__(self):
         return f"<Block {self.height}>"
@@ -63,7 +74,7 @@ class BlockchainAdapterInterface(ABC):
         ...
 
     @abstractmethod
-    def get_block(self, height: int = None) -> Block:
+    def get_block(self, height: int = None) -> BlockTransaction:
         ...
 
     # TODO: we can use a better type for this method
