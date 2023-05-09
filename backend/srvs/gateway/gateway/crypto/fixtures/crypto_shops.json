@@ -5,6 +5,9 @@
       "created_at": "2022-08-29T15:35:27.634Z",
       "modified_at": "2022-08-29T15:35:27.634Z",
       "name": "Walmart",
+      "default": true,
+      "active": true,
+      "webhook_url": "https://www.walmart.com/wh/zion/",
       "owner": [
         "pavel@zion.ae"
       ]
@@ -16,6 +19,9 @@
       "created_at": "2022-08-29T15:34:09.576Z",
       "modified_at": "2022-08-29T15:34:09.576Z",
       "name": "Google",
+      "default": true,
+      "active": true,
+      "webhook_url": "https://www.Google.com/wh/zion/",
       "owner": [
         "georg@zion.ae"
       ]
@@ -27,6 +33,9 @@
       "created_at": "2022-08-29T15:34:56.462Z",
       "modified_at": "2022-08-29T15:34:56.462Z",
       "name": "eBay",
+      "default": true,
+      "active": true,
+      "webhook_url": "https://www.eBay.com/wh/zion/",
       "owner": [
         "max@zion.ae"
       ]
@@ -38,6 +47,9 @@
       "created_at": "2022-08-29T15:35:11.304Z",
       "modified_at": "2022-08-29T15:35:11.304Z",
       "name": "Mercari",
+      "default": true,
+      "active": true,
+      "webhook_url": "https://www.Mercari.com/wh/zion/",
       "owner": [
         "milad@zion.ae"
       ]
@@ -49,6 +61,9 @@
       "created_at": "2022-08-29T15:34:20.876Z",
       "modified_at": "2022-08-29T15:34:27.320Z",
       "name": "Shopify",
+      "default": true,
+      "active": true,
+      "webhook_url": "https://www.Shopify.com/wh/zion/",
       "owner": [
         "julia@zion.ae"
       ]
@@ -60,6 +75,9 @@
       "created_at": "2022-08-29T15:35:39.714Z",
       "modified_at": "2022-08-29T15:35:39.714Z",
       "name": "Kroger",
+      "default": true,
+      "active": true,
+      "webhook_url": "https://www.Kroger.com/wh/zion/",
       "owner": [
         "vitaly@zion.ae"
       ]
@@ -71,6 +89,9 @@
       "created_at": "2022-08-29T15:33:58.256Z",
       "modified_at": "2022-08-29T15:33:58.256Z",
       "name": "Amazon",
+      "default": true,
+      "active": true,
+      "webhook_url": "https://www.Amazon.com/wh/zion/",
       "owner": [
         "ali@zion.ae"
       ]
@@ -82,6 +103,9 @@
       "created_at": "2022-08-29T15:36:06.318Z",
       "modified_at": "2022-08-29T15:36:06.318Z",
       "name": "Meijer",
+      "default": false,
+      "active": true,
+      "webhook_url": "https://www.Meijer.com/wh/zion/",
       "owner": [
         "ali@zion.ae"
       ]

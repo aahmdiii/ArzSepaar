@@ -236,6 +236,11 @@ class Coin(BaseAbstractModel):
         return self.price / 10 ** PRICE_DECIMALS
 
 
+class CurrencyManager(Manager):
+    def get_by_natural_key(self, name: str) -> Model:
+        return self.get(name=name)
+
+
 class Currency(BaseAbstractModel):
     name: TextField[str] = TextField(unique=True)
     coin: ForeignKey[Coin] = ForeignKey(
@@ -252,6 +257,8 @@ class Currency(BaseAbstractModel):
         default=0,
     )
     disable: BooleanField[bool] = BooleanField(default=False, null=False)
+
+    objects = CurrencyManager()
 
     def __str__(self) -> str:
         return self.name

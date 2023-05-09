@@ -777,6 +777,9 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         url_path="generate-invoice",
     )
     def generate_invoice(self, request: Request, pk=None) -> Response:
+        # TODO check for shop activation
+        #  deactivated shops must not be able to generate invoice
+
         serializer = SelfShopGenerateInvoiceSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
