@@ -2,25 +2,6 @@
 @import "../../styles/variables/media";
 @import "../../styles/variables/mixins";
 
-.searchBox {
-  display: inline-flex;
-  align-content: center;
-  align-items: center;
-  font-size: 1rem;
-  height: 25px;
-  padding: 10px 15px;
-  border: none;
-  border-radius: 8px 0 0 8px;
-  cursor: pointer;
-  background-color: var(--Searchbox-background-color);
-  color: var(--disabled-header-color);
-}
-
-.iconSearch {
-  width: 20px;
-  fill: var(--disabled-header-color);
-}
-
 .searchSection {
   @include medium;
   @include small-down {
@@ -29,7 +10,6 @@
 
   display: flex;
   flex: 1;
-  max-width: 250px;
   background-color: var(--Searchbox-background-color);
   align-content: center;
   align-items: center;
@@ -37,9 +17,11 @@
   min-width: 6rem;
   padding: 10px;
   border: none;
-  border-radius: 0 8px 8px 0;
+  border-radius: 8px;
 
   &::placeholder {
+    @include smallMedium;
+
     color: var(--disabled-header-color);
   }
 

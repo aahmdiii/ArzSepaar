@@ -44,9 +44,11 @@ export const NETWORK_PERCENTAGE = (gt) => `${BASE_URL()}/shops/${getShopId()}/ne
 // `${BASE_URL()}/orders/network-percentage/?shop=${getShopId()}
 // &created_at__gt=${gt}&created_at__lt=${lt}`;
 export const ORDERS = (endpoint) => `${BASE_URL()}/shops/${getShopId()}/${endpoint}/`;
-export const INVOICES_PER_PAGE = (shop, perPage, page, status, currency, reference, startDateString, endDateString) => `${BASE_URL()}/invoices/?shop=${shop}&ordering=-created_at&limit=${perPage}&offset=${
+export const INVOICES_PER_PAGE = (shop, perPage, page, status, currency, walletAddress, reference, hash, fixedRate, feePaidByUser) => `${BASE_URL()}/invoices/?shop=${shop}&ordering=-created_at&limit=${perPage}&offset=${
   (page - 1) * perPage
-}&payment__currency=${currency}&payment__address=${reference}&status=${status}&created_at__gt=${startDateString}&created_at__lt=${endDateString}`;
+}&payment__currency=${currency}&reference=${reference}&payment__address=${walletAddress}
+&status=${status}&payment__transactions__transaction_hash=${hash}
+&payment__fixed_rate=${fixedRate}&payment__fee_paid_by_user=${feePaidByUser}`;
 export const INVOICES_SUPPORT = (shop, perPage, page) => `${BASE_URL2()}/provider/invoices/?limit=${perPage}&offset=${
   (page - 1) * perPage
 }`;

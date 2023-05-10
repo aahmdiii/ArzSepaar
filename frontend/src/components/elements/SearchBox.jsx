@@ -1,23 +1,29 @@
-import React from 'react';
-import { ReactComponent as MagnifierSVG } from '../../media/svg/magnifier.svg';
+import React, { useRef } from 'react';
 import styles from './SearchBox.module.scss';
 
-export default function SearchBox({ walletAddress, setWalletAddress, style }) {
+export default function SearchBox({
+  walletSearch,
+  setWalletSearch,
+  style,
+  placeholder,
+}) {
+  const ref = useRef();
+  const func = () => {
+    setWalletSearch(ref.current.value);
+  };
   return (
     <div style={{
       alignItems: 'center', display: 'flex', minWidth: 100, ...style,
     }}
     >
-      <div className={styles.searchBox}>
-        <MagnifierSVG className={styles.iconSearch} />
-      </div>
       <input
+        ref={ref}
         className={styles.searchSection}
         type="text"
-        placeholder="Wallet address"
+        placeholder={placeholder}
         name="search"
-        value={walletAddress}
-        onChange={(e) => setWalletAddress(e.target.value)}
+        defaultValue={walletSearch}
+        onChange={func}
       />
     </div>
   );

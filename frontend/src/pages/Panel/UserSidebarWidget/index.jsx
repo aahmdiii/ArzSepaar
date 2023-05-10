@@ -34,7 +34,7 @@ export default function UserSidebarWidget({ mobile }) {
         <img className={styles.shopImage} alt="profile" src={PngImags.shop} />
         <div className={styles.shopName}>
           <p>{defaultShop?.name}</p>
-          <p className={styles.action}>Switch account</p>
+          <p className={styles.action}>Switch shop</p>
         </div>
       </button>
       {modalVis && (

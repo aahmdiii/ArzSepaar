@@ -12,7 +12,13 @@ import PaymentLink from '../PaymentLink';
 import Transactions from '../Transactions';
 
 export default function PanelContentTable({
-  selectedTab, setSelectedTab, stateType, support, typePanel,
+  selectedTab,
+  setSelectedTab,
+  stateType,
+  support,
+  typePanel,
+  selectedTabTransaction,
+  setSelectedTabTransaction,
 }) {
   const [type] = useState('Provider'); // devMode
   let [items] = useState(PROVIDER_TRANSACTION_OPTIONS.filter(
@@ -67,8 +73,8 @@ export default function PanelContentTable({
             <div className={styles.tabWrapper}>
               <PanelContentTableTab
                 items={items}
-                selectedTab={selectedTab}
-                setSelectedTab={setSelectedTab}
+                selectedTab={selectedTabTransaction}
+                setSelectedTab={setSelectedTabTransaction}
                 stateType={stateType}
                 support={support}
               />

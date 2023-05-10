@@ -93,11 +93,13 @@ export const getInvoices = (
   page,
   status,
   currency,
+  walletAddress,
   reference,
-  startDateString,
-  endDateString,
+  hash,
+  fixedRate,
+  feePaidByUser,
 ) => axios
-  .get(INVOICES_PER_PAGE(shop, perPage, page, status || '', currency || '', reference || '', startDateString || '', endDateString || ''), {
+  .get(INVOICES_PER_PAGE(shop, perPage, page, status || '', currency || '', walletAddress || '', reference || '', hash || '', fixedRate || '', feePaidByUser || ''), {
     withCredentials: true,
   })
   .then((res) => res.data)
@@ -125,10 +127,8 @@ export const getWithdrawals = (
   status,
   currency,
   reference,
-  startDateString,
-  endDateString,
 ) => axios
-  .get(WITHDRAWALS_PER_PAGE(shop, perPage, page, status || '', currency || '', reference || '', startDateString || '', endDateString || ''), {
+  .get(WITHDRAWALS_PER_PAGE(shop, perPage, page, status || '', currency || '', reference || ''), {
     withCredentials: true,
   })
   .then((res) => res.data)

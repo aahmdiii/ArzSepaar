@@ -6,6 +6,7 @@ import {
   PROVIDER_PANEL_OPTIONS,
   PROVIDER_PANEL_SUB_OPTIONS,
   PROVIDER_TRANSACTION_OPTIONS,
+  PROVIDER_TRANSACTIONS_OPTIONS,
 } from '../../../configs/consts';
 import Footer from '../../../components/elements/MainFooter';
 import { getStatistics } from '../../../apis';
@@ -32,6 +33,8 @@ export default function PanelContent({ selectedItem, typePanel }) {
   }, [defaultShop]);
 
   const [selectedTab, setSelectedTab] = useState(PROVIDER_TRANSACTION_OPTIONS[0].value);
+  const [selectedTabTransaction,
+    setSelectedTabTransaction] = useState(PROVIDER_TRANSACTIONS_OPTIONS[0].value);
   const [withdrawTab, setWithdrawTab] = useState(false);
 
   return (
@@ -95,6 +98,8 @@ export default function PanelContent({ selectedItem, typePanel }) {
             setSelectedTab={setSelectedTab}
             stateType={selectedItem}
             typePanel={typePanel}
+            selectedTabTransaction={selectedTabTransaction}
+            setSelectedTabTransaction={setSelectedTabTransaction}
           />
         </div>
       )}

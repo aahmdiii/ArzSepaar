@@ -63,7 +63,7 @@ export const SOCIAL_ICONS = [
 export const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 export const PAYMENTS_STATUS_OPTIONS = [
-  { id: 0, value: 'All statuses' },
+  { id: 0, value: 'All Status' },
   { id: 1, value: 'New' },
   { id: 2, value: 'Pending' },
   { id: 3, value: 'Confirming' },
@@ -95,6 +95,31 @@ export const COIN_STATUS = {
   Overpaid: 12,
   Multiple: 13,
 };
+
+export const FIXED_RATE = [
+  { id: 0, value: 'Fixed Rate' },
+  { id: 1, value: 'true' },
+  { id: 2, value: 'false' },
+];
+
+export const FIXED_RATE_KEY = {
+  'Fixed Rate': '',
+  true: 'true',
+  false: 'false',
+};
+
+export const FEE_PAID_BY_USER = [
+  { id: 0, value: 'Fee paid by user' },
+  { id: 1, value: 'true' },
+  { id: 2, value: 'false' },
+];
+
+export const FEE_PAID_BY_USER_KEY = {
+  'Fee paid by user': '',
+  true: 'true',
+  false: 'false',
+};
+
 export const PAYMENTS_CURRENCY_OPTIONS = [
   { value: 'All currencies' },
   { value: 'BTC' },

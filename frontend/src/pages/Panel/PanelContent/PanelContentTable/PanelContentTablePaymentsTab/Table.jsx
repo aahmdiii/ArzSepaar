@@ -4,7 +4,7 @@ import EyeSVG from '../../../../../media/svg/eye.svg';
 
 const items = [
   {
-    id: 0, title: 'Payment ID', value: 'reference', extraValue: '',
+    id: 0, title: 'Reference', value: 'reference', extraValue: '',
   },
   {
     id: 2, title: 'Original Price', value: 'amount', extraValue: 'currency',
