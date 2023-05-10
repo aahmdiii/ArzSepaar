@@ -11,6 +11,7 @@ export default function InputField({
   isPassword,
   isNumber,
   readOnly,
+  id,
 }) {
   const [isHidden, setHidden] = useState(true);
   function input() {
@@ -23,7 +24,7 @@ export default function InputField({
     return 'text';
   }
   return (
-    <div className={styles.inputFieldContainer} style={style}>
+    <div className={styles.inputFieldContainer} style={style} id={id}>
       <div className={styles.title}>
         {title}
       </div>

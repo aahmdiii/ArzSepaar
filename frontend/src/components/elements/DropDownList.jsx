@@ -2,7 +2,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ReactComponent as ArrowDown } from '../../media/svg/Arrow-down.svg';
 import styles from './DropDownList.module.scss';
 
-export default function DropDownList({ title, list, setTitle }) {
+export default function DropDownList({
+  title, list, setTitle, id,
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const [headerTitle, setHeaderTitle] = useState(title);
   const ddWrapperRef = useRef();
@@ -26,7 +28,7 @@ export default function DropDownList({ title, list, setTitle }) {
   }, [isOpen]);
 
   return (
-    <button type="button" className={styles.wrapper} ref={ddWrapperRef}>
+    <button type="button" className={styles.wrapper} ref={ddWrapperRef} id={id}>
       <button type="button" className={styles.listHead} onClick={() => setIsOpen(!isOpen)}>
         <div>
           <div className={styles.title}>{headerTitle}</div>
@@ -35,7 +37,13 @@ export default function DropDownList({ title, list, setTitle }) {
       </button>
       <div className={`${styles.optionsWrapper} ${isOpen ? styles.showDd : ''}`}>
         {list?.map((item) => (
-          <button type="button" className={`${styles.option} ${styles.title}`} onClick={() => (item.id === 5 ? null : dropdownOnClickHandler(item))} key={item.id}>
+          <button
+            type="button"
+            className={`${styles.option} ${styles.title}`}
+            onClick={() => (item.id === 5 ? null : dropdownOnClickHandler(item))}
+            key={item.id}
+            id={item.id}
+          >
             {item.title || item.name}
           </button>
         ))}

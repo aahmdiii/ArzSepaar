@@ -3,7 +3,8 @@ import { ToastContainer, toast } from 'react-toastify';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { IoMdSearch } from 'react-icons/io';
 import Footer from '../../components/elements/MainFooter';
-import PanelContentTableTab from '../../components/elements/PanelContentTableTab';
+import PanelContentTableTab
+  from '../../components/elements/PanelContentTableTab';
 import CompletedImg from '../../media/png/check-mark.png';
 import InCompletedImg from '../../media/png/uncheck-mark.png';
 import ErrorScreen from '../../components/elements/ErrorScreen';
@@ -11,7 +12,8 @@ import ActivityIndicator from '../../components/elements/LoadingPage';
 import { IMG } from '../../helpers/images';
 import 'react-toastify/dist/ReactToastify.min.css';
 import { PROVIDER_PAYMENT_METHODS } from '../../configs/consts';
-import { getOrderInstance, generatePayment, getCurrencies } from '../../apis';
+import { getOrderInstance, generatePayment, getCurrencies }
+  from '../../apis';
 import styles from './index.module.scss';
 
 export default function PaymentDetails() {
@@ -20,12 +22,16 @@ export default function PaymentDetails() {
   const [type] = useState('Provider');
   const [items] = useState(
     PROVIDER_PAYMENT_METHODS?.filter(
-      (option) => option.type === type,
+      (
+        option,
+      ) => option.type === type,
     ).map(
       (option) => option.value,
     ),
   );
-  const [selectedTab, setSelectedTab] = useState(PROVIDER_PAYMENT_METHODS[0].value);
+  const [selectedTab, setSelectedTab] = useState(
+    PROVIDER_PAYMENT_METHODS[0].value,
+  );
   const [searchValue] = useState();
   const [data, setData] = useState([]);
   const [statusErr, setStatusErr] = useState(0);
@@ -42,7 +48,8 @@ export default function PaymentDetails() {
     const query = event.target.value;
     let updatedList = [...dataOrigin];
     updatedList = updatedList?.filter(
-      (item) => item.name.toLowerCase().indexOf(query.toLowerCase()) !== -1,
+      (item) => item.name.toLowerCase()
+        .indexOf(query.toLowerCase()) !== -1,
     );
     setData(updatedList);
   };
@@ -73,7 +80,9 @@ export default function PaymentDetails() {
   useEffect(() => {
     if (selectedTab === 'Stable coins') {
       const updatedList = dataOrigin?.filter(
-        (i) => i.coin_name === 'Tether' || i.coin_name === 'USD Coin' || i.coin_name === 'Binance USD',
+        (i) => i.coin_name === 'Tether'
+          || i.coin_name === 'USD Coin'
+          || i.coin_name === 'Binance USD',
       );
       setData(updatedList);
     }
@@ -96,7 +105,9 @@ export default function PaymentDetails() {
   }, [selectedTab, dataOrigin]);
 
   useEffect(() => {
-    Promise.all([getCurrencies(), getOrderInstance(id)]).then((res) => {
+    Promise.all(
+      [getCurrencies(), getOrderInstance(id)],
+    ).then((res) => {
       if (res[0].error || res[1].error) {
         if (res[0].error) setStatusErr(res[0].msg.status);
         if (res[1].error) setStatusErr(res[1].msg.status);
@@ -124,7 +135,11 @@ export default function PaymentDetails() {
           <div className={styles.top}>
             <div className={styles.subTitle}>
               Shop:
-              <span className={styles.subTitleBold}>{orderInfo?.shop_name}</span>
+              <span
+                className={styles.subTitleBold}
+              >
+                {orderInfo?.shop_name}
+              </span>
             </div>
           </div>
           <div className={styles.orderAmount}>
@@ -138,7 +153,9 @@ export default function PaymentDetails() {
             </div>
           </div>
           <div className={styles.divider} />
-          <div className={styles.select}>Please select one of these payment methods</div>
+          <div className={styles.select}>
+            Please select one of these payment methods
+          </div>
           <div className={styles.tableContainer}>
             <PanelContentTableTab
               items={items || []}
@@ -161,11 +178,16 @@ export default function PaymentDetails() {
               <button
                 key={i.id}
                 id={i.id}
+                name={`coin ${i.coin_name} ${i.name}`}
                 className={styles.coinsWrapper}
                 onClick={() => sendData(i)}
                 type="button"
               >
-                <img src={IMG[i.coin_name]} alt="coin" className={styles.coinImg} />
+                <img
+                  src={IMG[i.coin_name]}
+                  alt="coin"
+                  className={styles.coinImg}
+                />
                 <div>
                   <div className={styles.coinsName}>{i.coin_name}</div>
                   <div className={styles.search}>{i.name}</div>

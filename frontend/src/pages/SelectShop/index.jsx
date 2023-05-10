@@ -26,8 +26,14 @@ export default function SelectShop() {
       notify('Invalid input');
       return;
     }
-    const d = { amount: value, price_currency: currency.id };
-    generateInvoice(shop.id, d).then((res) => history(`/payment/?id=${res.id}`));
+    const d = {
+      amount: value,
+      price_currency: currency.id,
+    };
+    generateInvoice(shop.id, d)
+      .then((res) => history(
+        `/payment/?id=${res.id}`,
+      ));
   };
 
   useEffect(() => {
@@ -41,15 +47,38 @@ export default function SelectShop() {
 
   return (
     <div className={styles.wrapper}>
-      <DropDownList title="Select shop" list={data} setTitle={setShop} />
-      <DropDownList title="Select currency" list={currencies} setTitle={setCurrency} />
+      <DropDownList
+        title="Select shop"
+        list={data}
+        setTitle={setShop}
+        id="shop-select"
+      />
+      <DropDownList
+        title="Select currency"
+        list={currencies}
+        setTitle={setCurrency}
+        id="currency-select"
+      />
       <div className={styles.amount}>
-        <InputField isNumber title="" placeholder="amount" setValue={setValue} />
+        <InputField
+          isNumber
+          title=""
+          placeholder="amount"
+          setValue={setValue}
+          id="amount"
+        />
       </div>
       <div className={styles.Confirm}>
-        <Button title="Confirm" fill onClick={ConfirmHandler} />
+        <Button
+          title="Confirm"
+          fill
+          onClick={ConfirmHandler}
+        />
       </div>
-      <ToastContainer hideProgressBar closeButton={false} />
+      <ToastContainer
+        hideProgressBar
+        closeButton={false}
+      />
     </div>
   );
 }
