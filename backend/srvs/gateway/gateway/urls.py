@@ -19,6 +19,7 @@ from backend.srvs.gateway.gateway.crypto.views import (
     CurrencyViewSet,
     ExchangeViewSet,
     InvoiceViewSet,
+    NetworkViewSet,
     PaymentViewSet,
     ProviderInvoiceViewSet,
     PublicCoinViewSet,
@@ -52,6 +53,7 @@ else:
     self_router = routers.SimpleRouter()
     provider_router = routers.SimpleRouter()
 
+private_router.register(r"networks", NetworkViewSet, basename="_networks")
 private_router.register(r"coins", CoinViewSet, basename="_coins")
 private_router.register(r"invoices", InvoiceViewSet, basename="_invoices")
 private_router.register(r"currencies", CurrencyViewSet, basename="_currencies")

@@ -70,6 +70,7 @@ from backend.srvs.gateway.gateway.crypto.serializers import (
     EmptySerializer,
     ExchangeSerializer,
     InvoiceSerializer,
+    NetworkSerializer,
     PaymentSerializer,
     ProviderInvoiceSerializer,
     ProviderManualTransferPayment,
@@ -166,6 +167,12 @@ def calculate_total_transactions_income(shop_id: str) -> int:
 
 
 # region Core
+
+class NetworkViewSet(ModelViewSet):
+    queryset = Network.objects.all()
+    serializer_class = NetworkSerializer
+    filter_backends = [DjangoFilterBackend]
+    filterset_fields = ["name"]
 
 
 class CoinViewSet(ModelViewSet):
