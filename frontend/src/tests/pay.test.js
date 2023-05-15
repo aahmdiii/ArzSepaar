@@ -1,4 +1,4 @@
-// eslint-disable-next-line import/no-extraneous-dependencies
+/* eslint-disable */
 import { firefox } from 'playwright';
 import { expect, test } from '@playwright/test';
 
@@ -21,7 +21,6 @@ const networks = [
   'Binance USD BUSD (BEP20)',
 ];
 
-// eslint-disable-next-line
 for (const network in networks) {
   test(`network:=> ${networks[network]}`, async ({ page }) => {
     const browser = await firefox.launch({
