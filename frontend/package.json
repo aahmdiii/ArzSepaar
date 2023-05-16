@@ -40,7 +40,11 @@
     "start-8000": "set PORT=8000&& react-scripts start",
     "start": "react-scripts start",
     "build": "react-scripts build",
-    "test": "react-scripts test",
+    "test": "npx playwright test",
+    "playwright": "npx playwright test --project=chromium",
+    "playwright:debug": "npx playwright test --project=chromium --debug",
+    "playwright:ui": "npx playwright test --project=chromium --ui",
+    "playwright:report": "npx playwright show-report",
     "eject": "react-scripts eject",
     "lint": "eslint . --fix src/**/*.js src/**/*.jsx"
   },
