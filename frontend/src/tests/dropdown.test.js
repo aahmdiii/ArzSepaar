@@ -2,7 +2,7 @@
 import { firefox } from 'playwright';
 import { test, expect } from '@playwright/test';
 
-function DropDown(head, item, reference, expectedRows, testCell) {
+function dropDown(head, item, reference, expectedRows, testCell) {
   test(
     `DropDown test => ${head}: ${item}`,
     async ({ page }) => {
@@ -43,7 +43,7 @@ function DropDown(head, item, reference, expectedRows, testCell) {
     })
 }
 
-DropDown('Status', 'Completed', '76ffd18a07', 8, 5)
-DropDown('Currencies', 'DASH', 'f39b332b08', 1, 3)
-DropDown('Fixed rate', 'true', '4bde5686a1', 1, 3)
-DropDown('Fee paid by user', 'true', '4bde5686a1', 1, 3)
+dropDown('Status', 'Completed', '76ffd18a07', 8, 5)
+dropDown('Currencies', 'DASH', 'f39b332b08', 1, 3)
+dropDown('Fixed rate', 'true', '4bde5686a1', 1, 3)
+dropDown('Fee paid by user', 'true', '4bde5686a1', 1, 3)
