@@ -1,8 +1,6 @@
 /* eslint-disable */
 import { expect, test } from '@playwright/test';
 
-const base = 'http://localhost:3000';
-
 const prefix = 'coin';
 const networks = [
   'Dogecoin DOGE',
@@ -23,7 +21,7 @@ const networks = [
 for (const network in networks) {
   test(`network:=> ${networks[network]}`, async ({ page }) => {
 
-    await page.goto(`${base}/pay`);
+    await page.goto(`/pay`);
 
     const roleGetter = (role, name, exact) => page.getByRole(role, { name, exact });
 
@@ -44,7 +42,7 @@ for (const network in networks) {
     await roleGetter('button', 'Confirm').click();
     await roleGetter('button', `${prefix} ${networks[network]}`).click();
 
-    const url = `${base}/payment/?id=undefined`;
+    const url = `/payment/?id=undefined`;
     await expect(page.url()).not.toBe(url);
   });
 }

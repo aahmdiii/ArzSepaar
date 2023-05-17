@@ -6,7 +6,7 @@ function dropDown(head, item, reference, expectedRows, testCell) {
     `DropDown test => ${head}: ${item}`,
     async ({ page }) => {
 
-      await page.goto('http://localhost:3000/panel', { waitUntil: 'networkidle' });
+      await page.goto('/panel', { waitUntil: 'networkidle' });
 
       await page.getByRole('button', { name: 'Transactions' }).click();
       await page.getByRole('button', { name: 'Open filter' }).click();
