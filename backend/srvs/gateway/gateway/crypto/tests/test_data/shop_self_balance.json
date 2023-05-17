@@ -1,0 +1,58 @@
+[
+  {
+    "balance": "8029707.91",
+    "currency_name": "BCH"
+  },
+  {
+    "balance": "8975373.19",
+    "currency_name": "BNB"
+  },
+  {
+    "balance": "19054754.73",
+    "currency_name": "BTC"
+  },
+  {
+    "balance": "8990004.03",
+    "currency_name": "BUSDBEP20"
+  },
+  {
+    "balance": "469986.42",
+    "currency_name": "DASH"
+  },
+  {
+    "balance": "10000000.39",
+    "currency_name": "DOGE"
+  },
+  {
+    "balance": "9250742.75",
+    "currency_name": "ETH"
+  },
+  {
+    "balance": "11185132.26",
+    "currency_name": "LTC"
+  },
+  {
+    "balance": "1739999.66",
+    "currency_name": "USDCERC20"
+  },
+  {
+    "balance": "7030000.00",
+    "currency_name": "USDTERC20"
+  },
+  {
+    "balance": "7050000.00",
+    "currency_name": "USDTTRC20"
+  },
+  {
+    "balance": "5760164.71",
+    "currency_name": "XMR"
+  },
+  {
+    "balance": "13730000.63",
+    "currency_name": "XRP"
+  },
+  {
+    "balance": "10099937.66",
+    "currency_name": "ZEC"
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "network_name": "Bitcoin",
+    "currency_code": "BTC",
+    "percent": "15.700267",
+    "network_total": "19054754.727273"
+  },
+  {
+    "network_name": "Ripple",
+    "currency_code": "XRP",
+    "percent": "11.312907",
+    "network_total": "13730000.630207"
+  },
+  {
+    "network_name": "Litecoin",
+    "currency_code": "LTC",
+    "percent": "9.216049",
+    "network_total": "11185132.259615"
+  },
+  {
+    "network_name": "Zcash",
+    "currency_code": "ZEC",
+    "percent": "8.321897",
+    "network_total": "10099937.655398"
+  },
+  {
+    "network_name": "Dogecoin",
+    "currency_code": "DOGE",
+    "percent": "8.239554",
+    "network_total": "10000000.393926"
+  },
+  {
+    "network_name": "Ethereum",
+    "currency_code": "ETH",
+    "percent": "7.622199",
+    "network_total": "9250742.753138"
+  },
+  {
+    "network_name": "Binance Smart Chain",
+    "currency_code": "BUSD",
+    "percent": "7.407362",
+    "network_total": "8990004.027581"
+  },
+  {
+    "network_name": "Binance Smart Chain",
+    "currency_code": "BNB",
+    "percent": "7.395306",
+    "network_total": "8975373.185111"
+  },
+  {
+    "network_name": "Bitcoin Cash",
+    "currency_code": "BCH",
+    "percent": "6.616121",
+    "network_total": "8029707.907900"
+  },
+  {
+    "network_name": "Tron",
+    "currency_code": "USDT",
+    "percent": "5.808885",
+    "network_total": "7050000.000000"
+  },
+  {
+    "network_name": "Ethereum",
+    "currency_code": "USDT",
+    "percent": "5.792406",
+    "network_total": "7030000.000000"
+  },
+  {
+    "network_name": "Monero",
+    "currency_code": "XMR",
+    "percent": "4.746118",
+    "network_total": "5760164.711582"
+  },
+  {
+    "network_name": "Ethereum",
+    "currency_code": "USDC",
+    "percent": "1.433682",
+    "network_total": "1739999.659516"
+  },
+  {
+    "network_name": "Dash",
+    "currency_code": "DASH",
+    "percent": "0.387248",
+    "network_total": "469986.421158"
+  }
+]

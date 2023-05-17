@@ -232,7 +232,7 @@ class InvoiceViewSet(ModelViewSet):
             invoice = payment.invoice
             invoice.update_status()
 
-        return Response(status=HTTP_200_OK)
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class CurrencyViewSet(ModelViewSet):
@@ -333,39 +333,6 @@ class PaymentViewSet(ModelViewSet):
         payment: Payment = Payment.objects.get(pk=pk)
         payment.repay()
         return Response(status=status.HTTP_204_NO_CONTENT)
-
-    @action(
-        methods=["post"],
-        detail=True,
-        url_path="extract-deposit",
-        serializer_class=EmptySerializer,
-    )
-    def extract_deposit(self, request: Request, pk=None) -> Response:
-        _ = request
-        del request
-
-        payment: Payment = Payment.objects.get(pk=pk)
-        address = payment.address
-        network: Network = payment.currency.network
-        currency: Currency = payment.currency
-        transactions = network.blockchain_adapter.get_transactions(address)
-
-        for tx in transactions:
-            if address == tx["receiver"] and currency.coin.code == tx["currency"]:
-                block_date = datetime.datetime.fromtimestamp(tx["time"])
-                Transaction.objects.create(
-                    transaction_hash=tx["hash"],
-                    sender=tx["sender"],
-                    receiver=tx["receiver"],
-                    amount=tx["amount"],
-                    currency=currency,
-                    block_date=block_date,
-                    payment=payment,
-                    type=Transaction.Type.DEPOSIT,
-                )
-                return Response(status=HTTP_201_CREATED)
-
-        return Response(status=HTTP_200_OK)
 
 
 class TransactionViewSet(ModelViewSet):

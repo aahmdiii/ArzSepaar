@@ -383,18 +383,6 @@ class PublicCurrencySerializer(BaseSerializer):
         ]
 
 
-class PublicTransactionSerializer(Serializer):
-    address = CharField(source="receiver")
-    amount = SerializerMethodField()
-    time = DateTimeField(source="block_date")
-
-    @staticmethod
-    def get_amount(obj):
-        return f"{obj.amount / (10 ** PRICE_DECIMALS):.18f}"
-
-    # endregion
-
-
 # endregion
 # region Self
 
@@ -618,6 +606,5 @@ class ProviderInvoiceSerializer(BaseInvoiceSerializer):
 
 class ProviderResolvePayment(Serializer):
     tx_hash: CharField = CharField(max_length=256, write_only=True)
-
 
 # endregion

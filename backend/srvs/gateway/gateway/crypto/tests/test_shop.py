@@ -1,7 +1,12 @@
+import datetime
+import json
+import os
 from unittest.mock import patch
 
 from django.urls import reverse
+from django.utils import timezone
 from rest_framework import status
+from rest_framework.response import Response
 from rest_framework.test import (
     APITestCase,
     APIClient,
@@ -16,13 +21,16 @@ from backend.srvs.gateway.gateway.crypto.serializers import (
     SelfShopSerializer,
 )
 
+TESTS_DIR = os.path.dirname(os.path.abspath(__file__))
+TEST_DATA_DIR = os.path.join(TESTS_DIR, 'test_data')
 
-class CoinViewSetTestCase(APITestCase):
+
+class ShopViewSetTestCase(APITestCase):
     fixtures = [
         "account_users.json",
         "crypto_shops.json",
-        "crypto_invoices.json",
-        "crypto_payments.json",
+        "crypto_invoices_generated.json",
+        "crypto_payments_generated.json",
     ]
 
     @patch('backend.srvs.gateway.gateway.account.signals.get_client_ip')
@@ -181,6 +189,11 @@ class CoinViewSetTestCase(APITestCase):
         invoices = Invoice.objects.filter(shop=self.default_shop.id).all()
         self.assertEqual(len(invoices), invoices_count + 1)
 
+        # check invoice values are correct
+        self.assertEqual(response.data["status"], "New")
+        self.assertEqual(float(response.data["amount"]), payload["amount"])
+        self.assertEqual(response.data["currency"], payload["currency"])
+
     def test_self_generate_invoice_shop_not_successful_for_deactivated_shop(self):
         second_shop = Shop.objects.create(
             name=self.shop2["name"],
@@ -207,28 +220,9 @@ class CoinViewSetTestCase(APITestCase):
         response = self.client.get(url)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
 
-        expected_data = [
-            {
-                'balance': '51.00',
-                'currency_name': 'BNB'
-            },
-            {
-                'balance': '205.12',
-                'currency_name': 'BTC'
-            },
-            {
-                'balance': '152.99',
-                'currency_name': 'ETH'
-            },
-            {
-                'balance': '150.00',
-                'currency_name': 'USDTERC20'
-            },
-            {
-                'balance': '100.00',
-                'currency_name': 'USDTTRC20'
-            },
-        ]
+        expected_data_path = os.path.join(TEST_DATA_DIR, 'shop_self_balance.json')
+        with open(expected_data_path, 'r') as f:
+            expected_data = json.load(f)
 
         response_data = [dict(item) for item in response.data]
         response_data = sorted(response_data, key=lambda x: x['currency_name'])
@@ -252,11 +246,15 @@ class CoinViewSetTestCase(APITestCase):
 
     def test_self_monthly_average_shop(self):
         url = reverse('self_shops-detail', args=[self.default_shop.id]) + "monthly-average/"
-        response = self.client.get(url)
+
+        response: Response
+        with patch('django.utils.timezone.now') as mock_now:
+            mock_now.return_value = timezone.make_aware(timezone.datetime(2023, 5, 15), timezone=datetime.timezone.utc)
+            response = self.client.get(url)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
 
         expected_data = {
-            'average': '659.11',
+            'average': '4045526.811080',
         }
 
         self.assertDictEqual(response.data, expected_data)
@@ -285,38 +283,10 @@ class CoinViewSetTestCase(APITestCase):
         response = self.client.get(url)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
 
-        expected_data = [
-            {
-                'network_name': 'Bitcoin',
-                'currency_code': 'BTC',
-                'percent': '31.121189',
-                'network_total': '205.121212'
-            },
-            {
-                'network_name': 'Ethereum',
-                'currency_code': 'ETH',
-                'percent': '23.211404',
-                'network_total': '152.987448'
-            },
-            {
-                'network_name': 'Ethereum',
-                'currency_code': 'USDT',
-                'percent': '22.758145',
-                'network_total': '150.000000'
-            },
-            {
-                'network_name': 'Tron',
-                'currency_code': 'USDT',
-                'percent': '15.172097',
-                'network_total': '100.000000'
-            },
-            {
-                'network_name': 'Binance Smart Chain',
-                'currency_code': 'BNB',
-                'percent': '7.737164',
-                'network_total': '50.996012'
-            }
-        ]
+        expected_data_path = os.path.join(TEST_DATA_DIR, 'shop_self_network_percentage.json')
+        with open(expected_data_path, 'r') as f:
+            expected_data = json.load(f)
+
         response_data = [dict(item) for item in response.data]
         self.assertListEqual(response_data, expected_data)
 

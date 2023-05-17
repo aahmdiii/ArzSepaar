@@ -451,6 +451,7 @@ class Invoice(BaseAbstractModel):
     def update_status(self):
         total_deposit = 0
         deposits = None
+        # TODO remove redundant query to db
         if self.payment.transactions.filter(type=1).exists():
             deposits = self.payment.transactions.filter(type=1)
             total_deposit = deposits.aggregate(Sum("amount"))["amount__sum"] or 0
