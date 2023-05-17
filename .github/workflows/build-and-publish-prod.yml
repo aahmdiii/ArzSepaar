@@ -1,9 +1,8 @@
 name: Build and Publish prod
 
 on:
-  push:
-    tags:        
-      - v*.*
+  release:
+    types: [released]
 
 jobs:
   build_and_push:

@@ -2,8 +2,8 @@ name: Build and Publish dev
 
 on:
   push:
-    branches: [master]
-
+    tags:
+      - v*.*.*a*
 jobs:
   build_and_push:
     runs-on: ubuntu-latest

@@ -2,8 +2,8 @@ name: Build and Publish stage
 
 on:
   push:
-    tags:        
-      - beta-v*.*
+    tags:
+      - v*.*.*b*
 
 jobs:
   build_and_push:
