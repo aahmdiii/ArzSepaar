@@ -1,15 +1,11 @@
 /* eslint-disable */
-import { firefox } from 'playwright';
 import { test, expect } from '@playwright/test';
 
 function dropDown(head, item, reference, expectedRows, testCell) {
   test(
     `DropDown test => ${head}: ${item}`,
     async ({ page }) => {
-      const browser = await firefox.launch({
-        headless: false,
-      });
-      const context = await browser.newContext();
+
       await page.goto('http://localhost:3000/panel', { waitUntil: 'networkidle' });
 
       await page.getByRole('button', { name: 'Transactions' }).click();
@@ -37,9 +33,6 @@ function dropDown(head, item, reference, expectedRows, testCell) {
           'td:nth-child(1)')
         ).toContainText(reference);
       }
-
-      await context.close();
-      await browser.close();
     })
 }
 

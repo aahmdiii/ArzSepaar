@@ -1,5 +1,4 @@
 /* eslint-disable */
-import { firefox } from 'playwright';
 import { expect, test } from '@playwright/test';
 
 const base = 'http://localhost:3000';
@@ -23,10 +22,7 @@ const networks = [
 
 for (const network in networks) {
   test(`network:=> ${networks[network]}`, async ({ page }) => {
-    const browser = await firefox.launch({
-      headless: false,
-    });
-    const context = await browser.newContext();
+
     await page.goto(`${base}/pay`);
 
     const roleGetter = (role, name, exact) => page.getByRole(role, { name, exact });
@@ -50,8 +46,5 @@ for (const network in networks) {
 
     const url = `${base}/payment/?id=undefined`;
     await expect(page.url()).not.toBe(url);
-
-    await context.close();
-    await browser.close();
   });
 }
