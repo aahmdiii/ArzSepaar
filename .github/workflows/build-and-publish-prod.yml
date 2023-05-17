@@ -2,45 +2,45 @@ name: Build and Publish prod
 
 on:
   release:
-    types: [released]
+    types: [ released ]
 
 jobs:
   build_and_push:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ['3.10']
+        python-version: [ '3.10' ]
     steps:
-    - name: Set variables
-      run: |
+      - name: Set variables
+        run: |
           echo "CI_IMAGE_TAG=${GITHUB_REF##*/}" >> $GITHUB_ENV
           echo "CI_IMAGE_TAG_LATEST=latest" >> $GITHUB_ENV
-    - name: Checkout the repo 
-      uses: actions/checkout@v3
-    - name: Install doctl 
-      uses: digitalocean/action-doctl@v2
-      with:
-        token: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
-    - name: Log in to DO Container Registry 
-      run: doctl registry login --expiry-seconds 6000
-    - uses: actions/setup-python@v4
-      with:
-        python-version: ${{ matrix.python-version }}
-    - uses: pantsbuild/actions/init-pants@v4-scie-pants
-      # This action bootstraps pants and manages 2-3 GHA caches.
-      # See: github.com/pantsbuild/actions/tree/main/init-pants/
-      with:
-        gha-cache-key: cache0-py${{ matrix.python-version }}
-        named-caches-hash: ${{ hashFiles('/3rdparty/requirements.txt') }}
-        cache-lmdb-store: 'true'  # defaults to 'false'
-        base-branch: master
-    - name: Bootstrap Pants
-      run: pants --version
-    - name: Package
-      env:
-        DYNAMIC_TAG: workflow
-      run: | 
-        pants package ::
-    - name: Publish
-      run: |
-        pants publish ::
+      - name: Checkout the repo
+        uses: actions/checkout@v3
+      - name: Install doctl
+        uses: digitalocean/action-doctl@v2
+        with:
+          token: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
+      - name: Log in to DO Container Registry
+        run: doctl registry login --expiry-seconds 6000
+      - uses: actions/setup-python@v4
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: pantsbuild/actions/init-pants@v4-scie-pants
+        # This action bootstraps pants and manages 2-3 GHA caches.
+        # See: github.com/pantsbuild/actions/tree/main/init-pants/
+        with:
+          gha-cache-key: cache0-py${{ matrix.python-version }}
+          named-caches-hash: ${{ hashFiles('/3rdparty/requirements.txt') }}
+          cache-lmdb-store: 'true'  # defaults to 'false'
+          base-branch: master
+      - name: Bootstrap Pants
+        run: pants --version
+      - name: Package
+        env:
+          DYNAMIC_TAG: workflow
+        run: |
+          pants package ::
+      - name: Publish
+        run: |
+          pants publish ::
