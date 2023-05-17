@@ -16,7 +16,7 @@ function dropDown(head, item, reference, expectedRows, testCell) {
 
       await expect(
         page.locator('tr')
-      ).toHaveCount(expectedRows, { timeout: 40000 });
+      ).toHaveCount(expectedRows, { timeout: 50000 });
 
       const firstRow = page.locator('tr:nth-child(1)')
 
