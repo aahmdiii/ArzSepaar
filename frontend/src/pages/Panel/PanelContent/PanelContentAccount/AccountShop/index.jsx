@@ -29,12 +29,46 @@ export default function AccountShop() {
   };
 
   const setDefaultShop = (i) => {
-    dispatch(setDefault(i));
+    if (i.active) dispatch(setDefault(i));
   };
 
   useEffect(() => {
     if (!statusModalIsOpen) setChangeName(false);
   }, [statusModalIsOpen]);
+
+  const CardRenderer = () => data?.map((i) => (
+    <div key={i.id} className={`${styles.cardWrapper} ${styles.box}`}>
+      <div>
+        <div className={`${styles.title}  ${!i.active && styles.disabledTitle}`}>{i.name}</div>
+        <button type="button" className={styles.action} onClick={() => changeStatus(i, true)}>
+          Edit
+        </button>
+      </div>
+      <div className={styles.optionsWrapper}>
+        <div className={styles.option}>
+          <div className={styles.itemTitle}>
+            Default
+            {i?.id === defaultShop.id && <CheckCircle />}
+            {
+                i?.id !== defaultShop.id
+                && (
+                  <input
+                    id={i.id}
+                    className={styles.checkCircleEmpty}
+                    onClick={() => setDefaultShop(i)}
+                    type="button"
+                  />
+                )
+              }
+          </div>
+        </div>
+        <div className={styles.option}>
+          <div className={styles.itemTitle}>Active</div>
+          <ToggleSwitch id={i.id} item={i} checked={i.active} onClick={() => changeStatus(i)} />
+        </div>
+      </div>
+    </div>
+  ));
 
   return (
     <div className={styles.container}>
@@ -46,39 +80,7 @@ export default function AccountShop() {
         </div>
         <Button title="Add new shop" onClick={addNewShop} />
       </div>
-      {data?.map((i) => (
-        <div key={i.id} className={`${styles.cardWrapper} ${styles.box}`}>
-          <div>
-            <div className={`${styles.title}  ${!i.active && styles.disabledTitle}`}>{i.name}</div>
-            <button type="button" className={styles.action} onClick={() => changeStatus(i, true)}>
-              Edit
-            </button>
-          </div>
-          <div className={styles.optionsWrapper}>
-            <div className={styles.option}>
-              <div className={styles.itemTitle}>
-                Default
-                {i?.id === defaultShop.id && <CheckCircle />}
-                {
-                  i?.id !== defaultShop.id
-                  && (
-                  <input
-                    id={i.id}
-                    className={styles.checkCircleEmpty}
-                    onClick={() => setDefaultShop(i)}
-                    type="button"
-                  />
-                  )
-                }
-              </div>
-            </div>
-            <div className={styles.option}>
-              <div className={styles.itemTitle}>Active</div>
-              <ToggleSwitch id={i.id} item={i} checked={i.active} onClick={() => changeStatus(i)} />
-            </div>
-          </div>
-        </div>
-      ))}
+      <CardRenderer />
 
       <ToastContainer hideProgressBar closeButton={false} />
       {newShopModalIsOpen && <NewShop setIsOpen={setNewShopModalIsOpen} />}

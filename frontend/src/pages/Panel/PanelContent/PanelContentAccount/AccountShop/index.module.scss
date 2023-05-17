@@ -4,21 +4,21 @@
 
 .container {
   .checkCircleIcon {
-    width: 24px;
-    height: 24px;
+    width: 25px;
+    height: 25px;
     fill: var(--accent-color);
     cursor: pointer;
     margin-left: 5px;
   }
 
   .checkCircleEmpty {
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
     background-color: var(--panel-sidebar-background-color);
     border: 1px solid var(--light-border-color);
     border-radius: 12px;
     cursor: pointer;
-    margin-left: 18px;
+    margin-left: 5px;
   }
 
   .description {
