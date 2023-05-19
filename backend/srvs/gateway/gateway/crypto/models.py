@@ -378,6 +378,10 @@ class Invoice(BaseAbstractModel):
         max_length=100,
         null=True,
     )
+    order_id: TextField[str] = TextField(
+        max_length=100,
+        null=True,
+    )
     currency: ForeignKey[Currency] = ForeignKey(
         to=Currency,
         on_delete=RESTRICT,
@@ -428,7 +432,7 @@ class Invoice(BaseAbstractModel):
             "url": self.shop.webhook_url,
             "invoice": {
                 "shop_name": self.shop.name,
-                "order_id": "",
+                "order_id": self.order_id,
                 "order_description": self.description,
                 "order_token": "",
                 "invoice_id": str(self.id),

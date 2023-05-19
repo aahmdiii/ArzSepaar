@@ -466,6 +466,7 @@ class SelfInvoiceViewSet(ReadOnlyModelViewSet):
         "payment__transactions__transaction_hash": ["exact"],
         "payment__fixed_rate": ["exact"],
         "payment__fee_paid_by_user": ["exact"],
+        "order_id": ["exact"],
     }
     ordering_fields = ["created_at"]
 
@@ -777,6 +778,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
             currency=currency,
             method=Invoice.Method.ONLINE,
             description=validated_data["description"],
+            order_id=validated_data["order_id"],
         )
 
         serializer = BaseInvoiceSerializer(invoice)

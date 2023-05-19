@@ -7,7 +7,6 @@ from rest_framework.fields import (
     HiddenField,
     IntegerField,
     RegexField,
-    SerializerMethodField,
     URLField,
     UUIDField,
 )
@@ -30,7 +29,6 @@ from backend.srvs.gateway.gateway.crypto.settings import (
     CRYPTO_MAX_DIGITS,
     PERCENTAGE_DECIMAL_PLACES,
     PERCENTAGE_MAX_DIGITS,
-    PRICE_DECIMALS,
     ROUND_DECIMAL,
 )
 from backend.srvs.gateway.gateway.crypto.utils import (
@@ -60,6 +58,7 @@ class BaseInvoiceSerializer(Serializer):
         decimal_places=ROUND_DECIMAL,
     )
     description: CharField = CharField(read_only=True)
+    order_id: CharField = CharField(read_only=True)
     currency: CharField = CharField(source="currency.name")
     reference: CharField = CharField(read_only=True)
 
@@ -246,6 +245,7 @@ class ProviderInvoiceSerializer(BaseInvoiceSerializer):
     created_at: DateTimeField = DateTimeField(read_only=True)
     modified_at: DateTimeField = DateTimeField(read_only=True)
     description: CharField = CharField(read_only=True)
+    order_id: CharField = CharField(read_only=True)
     payment_address: CharField = CharField(read_only=True)
     payment_currency: CharField = CharField(
         read_only=True,
@@ -464,6 +464,11 @@ class SelfShopGenerateInvoiceSerializer(Serializer):
         max_value=1000,
     )
     description: CharField = CharField(
+        max_length=100,
+        required=False,
+        default=None,
+    )
+    order_id: CharField = CharField(
         max_length=100,
         required=False,
         default=None,
