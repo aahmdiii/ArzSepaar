@@ -270,11 +270,9 @@ services:
     restart: always
     environment:
       - BLOCKCHAIN_API_URL=http://btc-api
-      - GATEWAY_URL=http://gateway-private:8080
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=gateway-requests
-      - NETWORK=btc
-      - INTERVAL=200
+      - GATEWAY_QUEUE=gateway-requests
+      - WALLET_QUEUE=btc-wallets
     depends_on:
       - rabbit
       - btc-api
@@ -284,11 +282,9 @@ services:
     restart: always
     environment:
       - BLOCKCHAIN_API_URL=http://ltc-api
-      - GATEWAY_URL=http://gateway-private:8080
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=gateway-requests
-      - NETWORK=ltc
-      - INTERVAL=60
+      - GATEWAY_QUEUE=gateway-requests
+      - WALLET_QUEUE=ltc-wallets
     depends_on:
       - rabbit
       - ltc-api
@@ -298,11 +294,9 @@ services:
     restart: always
     environment:
       - BLOCKCHAIN_API_URL=http://doge-api
-      - GATEWAY_URL=http://gateway-private:8080
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=gateway-requests
-      - NETWORK=doge
-      - INTERVAL=30
+      - GATEWAY_QUEUE=gateway-requests
+      - WALLET_QUEUE=doge-wallets
     depends_on:
       - rabbit
       - doge-api
@@ -312,11 +306,9 @@ services:
     restart: always
     environment:
       - BLOCKCHAIN_API_URL=http://dash-api
-      - GATEWAY_URL=http://gateway-private:8080
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=gateway-requests
-      - NETWORK=dash
-      - INTERVAL=60
+      - GATEWAY_QUEUE=gateway-requests
+      - WALLET_QUEUE=dash-wallets
     depends_on:
       - rabbit
       - dash-api
@@ -326,11 +318,9 @@ services:
     restart: always
     environment:
       - BLOCKCHAIN_API_URL=http://bch-api
-      - GATEWAY_URL=http://gateway-private:8080
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=gateway-requests
-      - NETWORK=bch
-      - INTERVAL=200
+      - GATEWAY_QUEUE=gateway-requests
+      - WALLET_QUEUE=bch-wallets
     depends_on:
       - rabbit
       - bch-api
@@ -340,11 +330,9 @@ services:
     restart: always
     environment:
       - BLOCKCHAIN_API_URL=http://eth-api
-      - GATEWAY_URL=http://gateway-private:8080
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=gateway-requests
-      - NETWORK=eth
-      - INTERVAL=9
+      - GATEWAY_QUEUE=gateway-requests
+      - WALLET_QUEUE=eth-wallets
     depends_on:
       - rabbit
       - eth-api
@@ -354,11 +342,9 @@ services:
     restart: always
     environment:
       - BLOCKCHAIN_API_URL=http://zec-api
-      - GATEWAY_URL=http://gateway-private:8080
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=gateway-requests
-      - NETWORK=zec
-      - INTERVAL=30
+      - GATEWAY_QUEUE=gateway-requests
+      - WALLET_QUEUE=zec-wallets
     depends_on:
       - rabbit
       - zec-api
@@ -368,11 +354,9 @@ services:
     restart: always
     environment:
       - BLOCKCHAIN_API_URL=http://trx-api
-      - GATEWAY_URL=http://gateway-private:8080
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=gateway-requests
-      - NETWORK=trx
-      - INTERVAL=1
+      - GATEWAY_QUEUE=gateway-requests
+      - WALLET_QUEUE=trx-wallets
     depends_on:
       - rabbit
       - trx-api
@@ -382,11 +366,9 @@ services:
     restart: always
     environment:
       - BLOCKCHAIN_API_URL=http://bnb-api
-      - GATEWAY_URL=http://gateway-private:8080
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=gateway-requests
-      - NETWORK=bnb
-      - INTERVAL=1
+      - GATEWAY_QUEUE=gateway-requests
+      - WALLET_QUEUE=bnb-wallets
     depends_on:
       - rabbit
       - bnb-api
@@ -396,11 +378,9 @@ services:
     restart: always
     environment:
       - BLOCKCHAIN_API_URL=http://xrp-api
-      - GATEWAY_URL=http://gateway-private:8080
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=gateway-requests
-      - NETWORK=xrp
-      - INTERVAL=1
+      - GATEWAY_QUEUE=gateway-requests
+      - WALLET_QUEUE=xrp-wallets
     depends_on:
       - rabbit
       - xrp-api
@@ -557,3 +537,129 @@ services:
     depends_on:
       - rabbit
       - gateway-private
+  btc-detector:
+    image: ${REGISTRY_URL}/detector:${DEV_IMAGE_TAG}
+    restart: always
+    environment:
+      - BLOCKCHAIN_API_URL=http://btc-api
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - GATEWAY_QUEUE=gateway-requests
+      - NETWORK=BTC
+      - BLOCK_TIME=600
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - rabbit
+      - redis
+      - btc-api
+  doge-detector:
+    image: ${REGISTRY_URL}/detector:${DEV_IMAGE_TAG}
+    restart: always
+    environment:
+      - BLOCKCHAIN_API_URL=http://doge-api
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - GATEWAY_QUEUE=gateway-requests
+      - NETWORK=DOGE
+      - BLOCK_TIME=60
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - rabbit
+      - redis
+      - doge-api
+  ltc-detector:
+    image: ${REGISTRY_URL}/detector:${DEV_IMAGE_TAG}
+    restart: always
+    environment:
+      - BLOCKCHAIN_API_URL=http://ltc-api
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - GATEWAY_QUEUE=gateway-requests
+      - NETWORK=LTC
+      - BLOCK_TIME=150
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - rabbit
+      - redis
+      - ltc-api
+  bch-detector:
+    image: ${REGISTRY_URL}/detector:${DEV_IMAGE_TAG}
+    restart: always
+    environment:
+      - BLOCKCHAIN_API_URL=http://bch-api
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - GATEWAY_QUEUE=gateway-requests
+      - NETWORK=BCH
+      - BLOCK_TIME=600
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - rabbit
+      - redis
+      - bch-api
+  dash-detector:
+    image: ${REGISTRY_URL}/detector:${DEV_IMAGE_TAG}
+    restart: always
+    environment:
+      - BLOCKCHAIN_API_URL=http://dash-api
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - GATEWAY_QUEUE=gateway-requests
+      - NETWORK=DASH
+      - BLOCK_TIME=150
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - rabbit
+      - redis
+      - dash-api
+  eth-detector:
+    image: ${REGISTRY_URL}/detector:${DEV_IMAGE_TAG}
+    restart: always
+    environment:
+      - BLOCKCHAIN_API_URL=http://eth-api
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - GATEWAY_QUEUE=gateway-requests
+      - NETWORK=ETH
+      - BLOCK_TIME=12
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - rabbit
+      - redis
+      - eth-api
+  bnb-detector:
+    image: ${REGISTRY_URL}/detector:${DEV_IMAGE_TAG}
+    restart: always
+    environment:
+      - BLOCKCHAIN_API_URL=http://bnb-api
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - GATEWAY_QUEUE=gateway-requests
+      - NETWORK=BNB
+      - BLOCK_TIME=3
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - rabbit
+      - redis
+      - bnb-api
+  trx-detector:
+    image: ${REGISTRY_URL}/detector:${DEV_IMAGE_TAG}
+    restart: always
+    environment:
+      - BLOCKCHAIN_API_URL=http://trx-api
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - GATEWAY_QUEUE=gateway-requests
+      - NETWORK=TRX
+      - BLOCK_TIME=3
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - rabbit
+      - redis
+      - trx-api
+  xrp-detector:
+    image: ${REGISTRY_URL}/detector:${DEV_IMAGE_TAG}
+    restart: always
+    environment:
+      - BLOCKCHAIN_API_URL=http://xrp-api
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - GATEWAY_QUEUE=gateway-requests
+      - NETWORK=XRP
+      - BLOCK_TIME=10
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - rabbit
+      - redis
+      - xrp-api
