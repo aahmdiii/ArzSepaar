@@ -501,42 +501,6 @@ services:
     depends_on:
       - rabbit
       - xrp-api
-  scheduler:
-    image: ${REGISTRY_URL}/scheduler:${DEV_IMAGE_TAG}
-    restart: always
-    environment:
-      - GATEWAY_URL=http://gateway-private:8080
-      - BROKER_URL=redis://redis:6379/0
-    depends_on:
-      - redis
-      - gateway-private
-  binance-api:
-    image: ${REGISTRY_URL}/binance-api:${DEV_IMAGE_TAG}
-    restart: always
-    ports:
-      - "127.0.0.1:3000:80"
-    environment:
-      - API_KEY=${BINANCE_API_KEY?}
-      - SECRET_KEY=${BINANCE_SECRET_KEY?}
-      - TEST_API_KEY=${BINANCE_TEST_API_KEY}
-      - TEST_SECRET_KEY=${BINANCE_TEST_SECRET_KEY}
-      - AVAILABLE_CURRENCIES="BTCUSDT"
-  hooker:
-    image: ${REGISTRY_URL}/hooker:${DEV_IMAGE_TAG}
-    restart: always
-    environment:
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=hooks
-  gateway-requestor:
-    image: ${REGISTRY_URL}/gateway-requestor:${DEV_IMAGE_TAG}
-    restart: always
-    environment:
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=gateway-requests
-      - GATEWAY_URL=http://gateway-private:8080
-    depends_on:
-      - rabbit
-      - gateway-private
   btc-detector:
     image: ${REGISTRY_URL}/detector:${DEV_IMAGE_TAG}
     restart: always
@@ -663,3 +627,39 @@ services:
       - rabbit
       - redis
       - xrp-api
+  scheduler:
+    image: ${REGISTRY_URL}/scheduler:${DEV_IMAGE_TAG}
+    restart: always
+    environment:
+      - GATEWAY_URL=http://gateway-private:8080
+      - BROKER_URL=redis://redis:6379/0
+    depends_on:
+      - redis
+      - gateway-private
+  binance-api:
+    image: ${REGISTRY_URL}/binance-api:${DEV_IMAGE_TAG}
+    restart: always
+    ports:
+      - "127.0.0.1:3000:80"
+    environment:
+      - API_KEY=${BINANCE_API_KEY?}
+      - SECRET_KEY=${BINANCE_SECRET_KEY?}
+      - TEST_API_KEY=${BINANCE_TEST_API_KEY}
+      - TEST_SECRET_KEY=${BINANCE_TEST_SECRET_KEY}
+      - AVAILABLE_CURRENCIES="BTCUSDT"
+  hooker:
+    image: ${REGISTRY_URL}/hooker:${DEV_IMAGE_TAG}
+    restart: always
+    environment:
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - QUEUE=hooks
+  gateway-requestor:
+    image: ${REGISTRY_URL}/gateway-requestor:${DEV_IMAGE_TAG}
+    restart: always
+    environment:
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - QUEUE=gateway-requests
+      - GATEWAY_URL=http://gateway-private:8080
+    depends_on:
+      - rabbit
+      - gateway-private
