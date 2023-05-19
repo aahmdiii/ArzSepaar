@@ -93,6 +93,7 @@ export default function PanelContentTable({
             setPage={setPage}
             page={page}
             typePanel={typePanel}
+            stateType={stateType}
           />
           )}
 

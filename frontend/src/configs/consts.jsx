@@ -31,7 +31,6 @@ export const PROVIDER_TRANSACTION_OPTIONS = [
 
 export const PROVIDER_TRANSACTIONS_OPTIONS = [
   { type: 'Provider', value: 'Payments' },
-  { type: 'Provider', value: 'Purchases' },
   { type: 'Provider', value: 'Conversions' },
   { type: 'Provider', value: 'Withdrawals' },
 ];

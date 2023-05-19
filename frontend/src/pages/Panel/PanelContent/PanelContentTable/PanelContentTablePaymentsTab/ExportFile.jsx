@@ -6,10 +6,10 @@ import { getInvoices } from '../../../../../apis';
 import styles from './ExportFile.module.scss';
 
 export default function ExportFile({ shop, openExport, ref }) {
-  // const openInNewTab = (url) => {
-  //   openExport(false);
-  //   window.open(url, '_self');
-  // };
+  const openInNewTab = (url) => {
+    openExport(false);
+    window.open(url, '_self');
+  };
 
   const getData = () => getInvoices(shop.id, 9999999, 1);
 
@@ -61,13 +61,17 @@ export default function ExportFile({ shop, openExport, ref }) {
   };
   return (
     <div className={styles.container} ref={ref}>
-      { /* <div className={styles.itemWrapper}> */ }
-      { /*  <img src={DownloadSVG} width={17} height={19} alt="" /> */ }
-      { /*  <button type="button" className={styles.item} onClick={() =>
-       openInNewTab(`${document.location.origin}/self/invoices/export/`)}> */ }
-      { /*    Export (CSV) */ }
-      { /*  </button> */ }
-      { /* </div> */ }
+      <div className={styles.itemWrapper}>
+        <button
+          type="button"
+          className={styles.item}
+          onClick={
+          () => openInNewTab(`${document.location.origin}/self/invoices/export/`)
+          }
+        >
+          Download CSV
+        </button>
+      </div>
       <div className={styles.itemWrapper}>
         <button type="button" className={styles.item} onClick={exportPDF}>
           Download PDF

@@ -3,12 +3,17 @@ import { ReactComponent as ArrowDown } from '../../../media/svg/Arrow-down.svg';
 import styles from './DropDownMenu.module.scss';
 import CheckMark from '../../../media/svg/check-mark.svg';
 
-export default function DropDownMenu({ itemsList, selectedItem, setSelectedItem }) {
+export default function DropDownMenu({
+  itemsList,
+  selectedItem,
+  dispatch,
+  field,
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const ddWrapperRef = useRef();
 
   const dropdownOnClickHandler = (item) => {
-    setSelectedItem(item.value);
+    dispatch({ field, value: item.value });
     setIsOpen(!isOpen);
   };
 

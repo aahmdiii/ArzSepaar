@@ -1,6 +1,9 @@
-import React, { useRef, useEffect, useState } from 'react';
+import React, {
+  useEffect,
+  useState,
+  useReducer,
+} from 'react';
 import { useSelector } from 'react-redux';
-import SearchBox from '../../../../../components/elements/SearchBox';
 import 'react-datepicker/dist/react-datepicker.css';
 import CompletedImg from '../../../../../media/png/check-mark.png';
 import CanceledImg from '../../../../../media/png/uncheck-mark.png';
@@ -12,22 +15,18 @@ import {
   getWithdrawals,
   getInvoicesSupport,
 } from '../../../../../apis';
-import DropDownMenu from '../../DropDownMenu';
 import {
-  COIN_STATUS, FEE_PAID_BY_USER, FEE_PAID_BY_USER_KEY,
-  FIXED_RATE, FIXED_RATE_KEY,
-  PAYMENTS_STATUS_OPTIONS,
+  COIN_STATUS, FEE_PAID_BY_USER_KEY,
+  FIXED_RATE_KEY,
   TransactionTableHead,
 } from '../../../../../configs/consts';
 import Modal from '../../../Modal';
 import Table from './Table';
-import ExportFile from './ExportFile';
 import TransactionInfo from './TransactionInfo';
 import BottomSheetInvoices from './BottomSheetInvoices';
 import styles from './index.module.scss';
-import Button from '../../../../../components/elements/Button';
-import download from '../../../../../media/svg/green-download.svg';
-import close from '../../../../../media/svg/close-menu.svg';
+import TransactionSearch from './TransactionSearch';
+import PaymentToolSearch from './PaymentToolSearch';
 
 const perPage = 7;
 const tableHeadMobile = [{ item: 'Amount' }, { item: 'Status' }, { item: 'Date' }];
@@ -124,22 +123,13 @@ function PanelContentTablePaymentsDetailMobile({ setItem, items }) {
 }
 
 export default function PanelContentTablePaymentsTab({
-  setPages, page, setPage, tabs, typePanel,
+  setPages, page, setPage, tabs, typePanel, stateType,
 }) {
   const [item, setItem] = useState();
   const [items, setItems] = useState();
   const [supportItems, setSupportItems] = useState();
-  const [openedExport, openExport] = useState(false);
-  const [status, setStatus] = useState('Status');
-  const [currency, setCurrency] = useState('Currencies');
-  const [fixedRate, setFixedRate] = useState('Fixed rate');
-  const [feePaidByUser, setFeePaidByUser] = useState('Fee paid by user');
   const [currencies, setCurrencies] = useState();
-  const [walletAddress, setWalletAddress] = useState();
-  const [reference, setReference] = useState();
-  const [hash, setHash] = useState();
   const { defaultShop } = useSelector((state) => state.app);
-  const refWrapper = useRef();
 
   const getCurrenciesData = () => {
     getCurrencies().then((res) => {
@@ -148,20 +138,17 @@ export default function PanelContentTablePaymentsTab({
       setCurrencies(coins);
     });
   };
-
+  const reducer = (state, action) => ({ ...state, [action.field]: action.value });
+  const [filterSearch, dispatch] = useReducer(reducer, {});
   useEffect(() => {
     getCurrenciesData();
   }, []);
-
   const getData = () => {
     if (tabs === 'Withdrawals') {
       getWithdrawals(
         defaultShop.id,
         perPage,
         page,
-        COIN_STATUS[status],
-        currencies?.find((i) => i.value === currency)?.value,
-        walletAddress,
       ).then((res) => {
         setPages(Math.ceil(res.count / perPage));
         setItems(res.results);
@@ -171,13 +158,13 @@ export default function PanelContentTablePaymentsTab({
         defaultShop.id,
         perPage,
         page,
-        COIN_STATUS[status],
-        currencies?.find((i) => i.value === currency)?.id,
-        walletAddress,
-        reference,
-        hash,
-        FIXED_RATE_KEY[fixedRate],
-        FEE_PAID_BY_USER_KEY[feePaidByUser],
+        COIN_STATUS[filterSearch.status],
+        currencies?.find((i) => i.value === filterSearch.payment__currency)?.id,
+        filterSearch.payment__address,
+        filterSearch.reference,
+        filterSearch.payment__transactions__transaction_hash,
+        FIXED_RATE_KEY[filterSearch.payment__fixed_rate],
+        FEE_PAID_BY_USER_KEY[filterSearch.payment__fee_paid_by_user],
       ).then((res) => {
         setPages(Math.ceil(res.count / perPage));
         setItems(res.results);
@@ -199,142 +186,38 @@ export default function PanelContentTablePaymentsTab({
   }, [page, tabs]);
   useEffect(() => {
     getDataSupport();
-  }, [page, status, currency, walletAddress, tabs]);
+  }, [page, tabs]);
   useEffect(() => {
     if (page === 1 && typePanel === 'mainPanel') getData();
     else if (page === 1 && typePanel === 'support') getDataSupport();
     else setPage(1);
   }, [defaultShop]);
 
-  useEffect(() => {
-    const checkIfClickedOutside = (e) => {
-      if (openedExport && refWrapper.current && !refWrapper.current.contains(e.target)) {
-        openExport(false);
-      }
-    };
-    document.addEventListener('mousedown', checkIfClickedOutside);
-    return () => {
-      document.removeEventListener('mousedown', checkIfClickedOutside);
-    };
-  }, [openedExport]);
-  const [style, setStyle] = useState();
-  const [filter, setFilter] = useState();
-  useEffect(() => {
-    setStyle(styles.disable);
-    setFilter(styles.openFilter);
-  }, []);
+  function search() {
+    if (stateType === 'Transactions') {
+      return (
+        <TransactionSearch
+          getData={getData}
+          filterSearch={filterSearch}
+          dispatch={dispatch}
+          currencies={currencies}
+          defaultShop={defaultShop}
+        />
+      );
+    }
+    return (
+      <PaymentToolSearch
+        getData={getData}
+        filterSearch={filterSearch}
+        dispatch={dispatch}
+        defaultShop={defaultShop}
+      />
+    );
+  }
+
   return (
     <>
-      <div className={styles.searchFilterWrapper}>
-        <div className={style}>
-          <div className={styles.searchWrapper}>
-            <SearchBox
-              placeholder="Reference"
-              style={{
-                display: 'flex',
-                flex: 1,
-                marginRight: 15,
-                marginTop: 10,
-              }}
-              setWalletSearch={setReference}
-              walletSearch={reference}
-            />
-            <SearchBox
-              placeholder="Payin hash"
-              style={{
-                display: 'flex',
-                flex: 1,
-                marginRight: 15,
-                marginTop: 10,
-              }}
-              setWalletSearch={setHash}
-              walletSearch={hash}
-            />
-            <div className={styles.bottom}>
-              <Button
-                title="Apply"
-                style={{ backgroundColor: '#65B567', color: 'white', marginTop: 10 }}
-                onClick={() => getData()}
-              />
-              <div className={styles.exportWrapper}>
-                <button className={styles.export} type="button" onClick={() => openExport((old) => !old)}>
-                  <div className={styles.download}>
-                    Export
-                    <img className={styles.downloadImg} src={download} alt="download" />
-                  </div>
-                </button>
-                {openedExport && (
-                  <div ref={refWrapper}>
-                    <ExportFile
-                      shop={defaultShop}
-                      openExport={openExport}
-                    />
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-          <div className={styles.searchWrapper}>
-            <SearchBox
-              placeholder="Payin address"
-              style={{
-                display: 'flex',
-                flex: 1,
-                marginRight: 15,
-                marginTop: 10,
-              }}
-              setWalletSearch={setWalletAddress}
-              walletSearch={walletAddress}
-            />
-            <div className={styles.dropDown}>
-              <DropDownMenu
-                itemsList={PAYMENTS_STATUS_OPTIONS}
-                selectedItem={status}
-                setSelectedItem={setStatus}
-              />
-            </div>
-            <div className={styles.dropDown}>
-              <DropDownMenu
-                itemsList={FIXED_RATE}
-                selectedItem={fixedRate}
-                setSelectedItem={setFixedRate}
-              />
-            </div>
-          </div>
-          <div className={styles.searchWrapper}>
-            <div className={styles.dropDown}>
-              <DropDownMenu
-                itemsList={currencies}
-                selectedItem={currency}
-                setSelectedItem={setCurrency}
-              />
-            </div>
-            <div className={styles.dropDown}>
-              <DropDownMenu
-                itemsList={FEE_PAID_BY_USER}
-                selectedItem={feePaidByUser}
-                setSelectedItem={setFeePaidByUser}
-              />
-            </div>
-          </div>
-          <div className={styles.close}>
-            <button type="button" onClick={() => { setStyle(styles.disable); setFilter(styles.openFilter); }}>
-              <img className={styles.closeImage} src={close} alt="close" />
-            </button>
-          </div>
-        </div>
-        <button
-          type="button"
-          className={filter}
-          onClick={() => {
-            setFilter(styles.disable);
-            setStyle(styles.form);
-          }}
-        >
-          Open filter
-        </button>
-      </div>
-
+      {search()}
       <PanelContentTablePaymentsDetail
         items={items}
         defaultShop={defaultShop}

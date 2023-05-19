@@ -2,15 +2,19 @@ import React, { useRef } from 'react';
 import styles from './SearchBox.module.scss';
 
 export default function SearchBox({
-  walletSearch,
-  setWalletSearch,
+  dispatch,
+  field,
+  value,
   style,
   placeholder,
 }) {
   const ref = useRef();
-  const func = () => {
-    setWalletSearch(ref.current.value);
-  };
+  function dispatcher(e) {
+    dispatch({
+      field,
+      value: e.target.value,
+    });
+  }
   return (
     <div style={{
       alignItems: 'center', display: 'flex', minWidth: 100, ...style,
@@ -22,8 +26,8 @@ export default function SearchBox({
         type="text"
         placeholder={placeholder}
         name="search"
-        defaultValue={walletSearch}
-        onChange={func}
+        defaultValue={value}
+        onChange={dispatcher}
       />
     </div>
   );
