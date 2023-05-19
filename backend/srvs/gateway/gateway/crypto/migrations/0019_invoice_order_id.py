@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ("crypto", "0016_block"),
+        ("crypto", "0018_network_min_confirmation_payment_confirmed_at"),
     ]
 
     operations = [
