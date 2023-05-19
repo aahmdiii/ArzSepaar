@@ -35,6 +35,7 @@ django-health-check = "^3.17.0"
 psutil = "^5.9.5"
 amqp = "^5.1.1"
 kombu = "^5.2.4"
+pytz = "^2023.3"
 
 
 [tool.poetry.group.dev.dependencies]
