@@ -1,4 +1,3 @@
-
 from backend.adapters.blockchain import (
     BlockchainAdapter,
 )
@@ -43,9 +42,11 @@ def callback(request):
                 if wallet["currency_name"] != transaction["currency"]:
                     return
                 log.info(f"found transaction ({transaction['hash']})")
-                timed_transaction = dict(transaction) | {"time": block.time}
+                dict(transaction) | {"time": block.time}
+                height_transaction = dict(transaction) | {"height": block.height}
+                height_transaction = height_transaction | {"time": block.time}
                 async_gateway.create_deposit_and_transfer_or_loan(
-                    transaction=timed_transaction,
+                    transaction=height_transaction,
                 )
 
 

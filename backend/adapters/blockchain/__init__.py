@@ -4,6 +4,7 @@ from backend.libs.rabbit import RabbitAdapter, RabbitConnection
 from backend.types import (
     BankTransaction,
     BlockTransaction,
+    HeightTransaction,
     PrivateTransaction,
     TimedTransaction,
 )
@@ -59,7 +60,7 @@ class BlockchainAdapter:
         result = self.rest.get(url=f"/transaction/?address={address}")
         return list(result)
 
-    def get_transaction(self, tx_hash: str) -> list[TimedTransaction]:
+    def get_transaction(self, tx_hash: str) -> list[HeightTransaction]:
         result = self.rest.get(url=f"/transaction/{tx_hash}/")
         return list(result)
 

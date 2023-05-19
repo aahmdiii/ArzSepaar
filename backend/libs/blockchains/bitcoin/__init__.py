@@ -24,6 +24,7 @@ from backend.types import (
     BlockchainAdapterInterface,
     BlockTransaction,
     HashedTransaction,
+    HeightTransaction,
     TimedTransaction,
     Wallet,
 )
@@ -61,15 +62,15 @@ class RpcProviders(Enum):
 class BitcoinAdapter(BlockchainAdapterInterface):
     witness_type: Literal["segwit", "p2sh-segwit", "legacy"] | None
     network: Literal[
-        "bitcoin",
-        "testnet",
-        "dogecoin",
-        "dogecoin_testnet",
-        "litecoin",
-        "litecoin_testnet",
-        "dash",
-        "dash_testnet",
-    ] | None
+                 "bitcoin",
+                 "testnet",
+                 "dogecoin",
+                 "dogecoin_testnet",
+                 "litecoin",
+                 "litecoin_testnet",
+                 "dash",
+                 "dash_testnet",
+             ] | None
     symbol: str
     fee: int = None
 
@@ -344,9 +345,21 @@ class BitcoinAdapter(BlockchainAdapterInterface):
 
         return _transactions
 
-    def get_transaction(self, tx_hash: str) -> list[TimedTransaction]:
-        tx_info = self._rpc_get(method="getrawtransaction", params=[tx_hash])
-        tx_obj = BitcoinTransaction.parse(tx_info["result"])
+    def get_transaction(self, tx_hash: str) -> list[HeightTransaction]:
+        tx_info = self._rpc_get(method="getrawtransaction", params=[tx_hash, True])
+        tx_info = tx_info["result"]
 
+        block_info = self._rpc_get(method="getblock", params=[tx_info["blockhash"]])
+
+        tx_obj = BitcoinTransaction.parse(tx_info["hex"])
         txs = self._parse_transaction_rpc(tx_obj)
-        return txs
+
+        results = []
+        for tx in txs:
+            height_tx = HeightTransaction(
+                **tx,
+                height=block_info["result"]["height"],
+            )
+            results.append(height_tx)
+
+        return results

@@ -6,7 +6,7 @@ import pytz
 
 from backend.libs.networks.rest import Rest
 from backend.libs.rabbit import RabbitAdapter, RabbitConnection
-from backend.types import Block, TimedTransaction, Wallet
+from backend.types import Block, HeightTransaction, TimedTransaction, Wallet
 
 
 class InvoiceNotFound(Exception):
@@ -113,9 +113,10 @@ class GatewayAdapter:
     def _create_transaction(
         self,
         type_: TransactionType,
-        transaction: TimedTransaction,
+        transaction: HeightTransaction,
     ) -> dict:
         currency_name = transaction["currency"]
+        height = transaction["height"]
         currency_id = self.currencies[currency_name]
         block_date = str(datetime.fromtimestamp(transaction["time"]))
         data = {
@@ -126,6 +127,7 @@ class GatewayAdapter:
             "currency": currency_id,
             "block_date": block_date,
             "type": type_.value,
+            "height": height,
         }
         new_transactions = self.rest.post(
             url="_api/transactions/",
@@ -153,7 +155,7 @@ class GatewayAdapter:
 
         return new_block
 
-    def create_deposit(self, transaction: TimedTransaction) -> dict:
+    def create_deposit(self, transaction: HeightTransaction) -> dict:
         return self._create_transaction(self.TransactionType.Deposit, transaction)
 
     def transfer_or_loan(self, payment_id: str) -> dict:
@@ -216,7 +218,7 @@ class AsyncGatewayAdapter:
         )
 
     def create_deposit_and_transfer_or_loan(
-        self, transaction: TimedTransaction,
+        self, transaction: HeightTransaction,
     ) -> None:
         self.rabbit.publish(
             {

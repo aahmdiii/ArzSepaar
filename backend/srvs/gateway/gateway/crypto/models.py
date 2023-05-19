@@ -58,6 +58,7 @@ from backend.srvs.gateway.gateway.crypto.settings import (
     ROUND_DECIMAL,
 )
 from backend.srvs.gateway.gateway.crypto.utils import random_reference
+from backend.types import HeightTransaction
 
 hooker = HookerAdapter(rabbit_url=RABBIT_URL, queue=HOOKER_QUEUE)
 
@@ -168,6 +169,7 @@ class Network(BaseAbstractModel):
     )
     api: TextField[str] = TextField()
     explorer_url: TextField[str] = TextField(null=True)
+    min_confirmation: SmallIntegerField[str] = SmallIntegerField(default=10)
 
     objects = NetworkManager()
 
@@ -640,6 +642,7 @@ class Payment(BaseAbstractModel):
         choices=Method.choices,
         default=Method.ONLINE,
     )
+    confirmed_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
 
     objects = PaymentManager()
 
@@ -1012,10 +1015,17 @@ class Transaction(BaseAbstractModel):
     type: SmallIntegerField[int] = SmallIntegerField(
         choices=Type.choices,
     )
+    height: BigIntegerField[int] = BigIntegerField(null=True)
 
     @property
     def dust(self) -> bool:
         return self.payment.fee > self.amount
+
+    def confirmations(self):
+        current_block: Block = Block.objects.filter(network=self.currency.network).order_by("-height").first()
+        if self.height:
+            return current_block.height - self.height
+        return 0
 
     def save(self, *args, **kwargs):
         if not hasattr(self, "payment"):
@@ -1031,7 +1041,7 @@ class Transaction(BaseAbstractModel):
             )
             self.payment = payment
 
-        if self.type in (self.Type.DEPOSIT, self.Type.MANUAL_TRANSFER):
+        if self.type == self.Type.MANUAL_TRANSFER:
             payment: Payment = self.payment
 
             if payment.currency != self.currency:
@@ -1049,6 +1059,8 @@ class Transaction(BaseAbstractModel):
 
             payment.save()
         else:
+            if self.type == self.Type.DEPOSIT and self.dust:
+                raise DustTransaction
             super().save(*args, **kwargs)
 
     @staticmethod
@@ -1151,3 +1163,26 @@ class Block(BaseAbstractModel):
     def save(self, *args, **kwargs) -> None:
         super().save(*args, **kwargs)
         self.publish_active_payments()
+        self.confirm_payments()
+
+    def confirm_payments(self):
+        network: Network = self.network
+        payments = Payment.objects.filter(
+            currency__network=network,
+            received_amount=0,
+            transactions__isnull=False,
+            transactions__type=Transaction.Type.DEPOSIT,
+            transactions__height__lt=self.height - network.min_confirmation,
+        )
+        for payment in payments:
+            payment: Payment = payment
+            for transaction in payment.transactions.filter(type=Transaction.Type.DEPOSIT):
+                txs: list[HeightTransaction] = payment.blockchain_adapter.get_transaction(
+                    transaction.transaction_hash,
+                )
+                for tx in txs:
+                    if tx["receiver"].lower() == payment.address.lower():
+                        if tx["height"] == transaction.height:
+                            payment.received_amount = transaction.amount
+                            payment.confirmed_at = timezone.now()
+                            payment.save()

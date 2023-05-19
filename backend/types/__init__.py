@@ -26,6 +26,10 @@ class TimedTransaction(HashedTransaction):
     time: int
 
 
+class HeightTransaction(TimedTransaction):
+    height: int | None
+
+
 class PrivateTransaction(Transaction):
     private_key: str
 

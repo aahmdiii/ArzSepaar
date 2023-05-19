@@ -20,6 +20,7 @@ from backend.types import (
     BlockchainAdapterInterface,
     BlockTransaction,
     HashedTransaction,
+    HeightTransaction,
     TimedTransaction,
     Wallet,
 )
@@ -347,11 +348,13 @@ class EthereumAdapter(BlockchainAdapterInterface):
 
         return resp
 
-    def _parse_transaction_(self, transaction: TxData) -> TimedTransaction | None:
+    def _parse_transaction_(self, transaction: TxData) -> HeightTransaction | None:
         hash_ = transaction["txid"]
+        height = transaction["blockHeight"]
         vin = transaction["vin"][0]
         vout = transaction["vout"][0]
         time = transaction["blockTime"]
+
         if "tokenTransfers" not in transaction:
             return {
                 "hash": hash_,
@@ -360,6 +363,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
                 "amount": vout["value"],
                 "currency": self.network,
                 "time": time,
+                "height": height,
             }
 
         data = transaction["ethereumSpecific"]["data"]
@@ -388,9 +392,10 @@ class EthereumAdapter(BlockchainAdapterInterface):
             "amount": amount,
             "currency": self.CONTRACT_ADDRESSES_REVERSED[contract_address],
             "time": time,
+            "height": height,
         }
 
-    def get_transaction(self, tx_hash: str) -> list[TimedTransaction]:
+    def get_transaction(self, tx_hash: str) -> list[HeightTransaction]:
         result = self._rest_get(f"tx/{tx_hash}")
         tx = self._parse_transaction_(result)
 

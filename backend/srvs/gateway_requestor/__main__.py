@@ -7,7 +7,7 @@ from backend.srvs.gateway_requestor.settings import (
     QUEUE,
     RABBIT_URL,
 )
-from backend.types import Block, Request, TimedTransaction
+from backend.types import Block, HeightTransaction, Request
 
 gateway = GatewayAdapter(api_url=GATEWAY_URL)
 rabbit_connection = RabbitConnection(url=RABBIT_URL)
@@ -19,7 +19,7 @@ rabbit = RabbitAdapter(
 
 def callback(request: Request):
     # TODO: deposit with this transaction hash already exists
-    transaction: TimedTransaction = request["payload"]
+    transaction: HeightTransaction = request["payload"]
     match request["function"]:
         case "create_deposit_and_transfer_or_loan":
             try:

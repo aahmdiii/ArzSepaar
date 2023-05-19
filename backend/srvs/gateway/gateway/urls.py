@@ -15,6 +15,7 @@ from backend.srvs.gateway.gateway.account.views import (
     SelfUserViewSet,
 )
 from backend.srvs.gateway.gateway.crypto.views import (
+    BlockViewSet,
     CoinViewSet,
     CurrencyViewSet,
     ExchangeViewSet,
@@ -61,6 +62,7 @@ private_router.register(r"payments", PaymentViewSet, basename="_payments")
 private_router.register(r"transactions", TransactionViewSet, basename="_transactions")
 private_router.register(r"withdrawals", WithdrawalViewSet, basename="_withdrawals")
 private_router.register(r"exchanges", ExchangeViewSet, basename="_exchanges")
+private_router.register(r"blocks", BlockViewSet, basename="_blocks")
 
 public_router.register(r"coins", PublicCoinViewSet, basename="coins")
 public_router.register(r"currencies", PublicCurrencyViewSet, basename="currencies")

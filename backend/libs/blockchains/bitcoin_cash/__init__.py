@@ -10,6 +10,7 @@ from backend.types import (
     BlockchainAdapterInterface,
     BlockTransaction,
     HashedTransaction,
+    HeightTransaction,
     TimedTransaction,
     Wallet,
 )
@@ -219,7 +220,7 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
                 continue
 
             receiver = vout["scriptPubKey"]["addresses"][0]
-            amount = int(vout["value"] * 10**8)
+            amount = int(vout["value"] * 10 ** 8)
 
             tx = {
                 "hash": hash_,
@@ -249,11 +250,12 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
 
         return _transactions
 
-    def get_transaction(self, tx_hash: str) -> list[TimedTransaction]:
-        _transactions: list[TimedTransaction] = []
+    def get_transaction(self, tx_hash: str) -> list[HeightTransaction]:
+        height_txs: list[HeightTransaction] = []
         tx_result = self._rest_get(f"v2/tx/{tx_hash}")
         txs: list[HashedTransaction] = self._parse_transaction(tx_result)
         for tx in txs:
             timed_tx: TimedTransaction = dict(tx) | {"time": tx_result["blockTime"]}
-            _transactions.append(timed_tx)
-        return _transactions
+            height_tx: HeightTransaction = dict(timed_tx) | {"height": tx_result["blockHeight"]}
+            height_txs.append(height_tx)
+        return height_txs

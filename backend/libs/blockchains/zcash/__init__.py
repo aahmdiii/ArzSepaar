@@ -14,6 +14,7 @@ from backend.types import (
     BlockchainAdapterInterface,
     BlockTransaction,
     HashedTransaction,
+    HeightTransaction,
     TimedTransaction,
     Wallet,
 )
@@ -254,12 +255,13 @@ class ZcashAdapter(BlockchainAdapterInterface):
             transactions.append(tx)
         return transactions
 
-    def get_transaction(self, tx_hash: str) -> list[TimedTransaction]:
+    def get_transaction(self, tx_hash: str) -> list[HeightTransaction]:
         tx_result = self._rest_get(f"v2/tx/{tx_hash}")
 
-        timed_txs: list[TimedTransaction] = []
+        height_txs: list[HeightTransaction] = []
         txs: list[HashedTransaction] = self._parse_transaction_rest(tx_result)
         for tx in txs:
             timed_tx: TimedTransaction = dict(tx) | {"time": tx_result["blockTime"]}
-            timed_txs.append(timed_tx)
-        return timed_txs
+            height_tx: HeightTransaction = dict(timed_tx) | {"height": tx_result["blockHeight"]}
+            height_txs.append(height_tx)
+        return height_txs

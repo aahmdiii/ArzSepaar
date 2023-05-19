@@ -15,6 +15,7 @@ from backend.types import (
     BlockchainAdapterInterface,
     BlockTransaction,
     HashedTransaction,
+    HeightTransaction,
     TimedTransaction,
     Wallet,
 )
@@ -281,12 +282,14 @@ class TronAdapter(BlockchainAdapterInterface):
             "time": time,
         }
 
-    def get_transaction(self, tx_hash: str) -> list[TimedTransaction]:
+    def get_transaction(self, tx_hash: str) -> list[HeightTransaction]:
         result = self.client.get_transaction(tx_hash)
+        tx_info = self.client.get_transaction_info(tx_hash)
         tx = self._parse_transaction(result)
-        timed_tx = TimedTransaction(
+        timed_tx = HeightTransaction(
             **tx,
             time=int(result["raw_data"]["timestamp"] / 1000),
+            height=tx_info["blockNumber"],
         )
 
         return [timed_tx]

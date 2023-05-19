@@ -10,6 +10,7 @@ from xrpl.wallet import Wallet as XRPWallet
 from backend.types import (
     BlockchainAdapterInterface,
     BlockTransaction,
+    HeightTransaction,
     TimedTransaction,
     Wallet,
 )
@@ -79,7 +80,7 @@ class XRPAdapter(BlockchainAdapterInterface):
             wallet.classic_address, self.asyncRPC,
         )
         fee = await get_fee(self.asyncRPC)
-        left = 10**7
+        left = 10 ** 7
         if balance < (amount + left + int(fee)):
             amount = amount - (left + int(fee))
         if amount < 0:
@@ -121,7 +122,7 @@ class XRPAdapter(BlockchainAdapterInterface):
 
     async def get_fee(self, token: str = None) -> int:
         fee = await get_fee(self.asyncRPC)
-        return int(fee) + 10**7
+        return int(fee) + 10 ** 7
 
     async def get_transactions(self, address: str) -> list[TimedTransaction]:
         response = await self.asyncRPC.request(
@@ -150,13 +151,14 @@ class XRPAdapter(BlockchainAdapterInterface):
         balance = response.result["account_data"]["Balance"]
         return int(balance)
 
-    async def get_transaction(self, tx_hash: str) -> list[TimedTransaction]:
+    async def get_transaction(self, tx_hash: str) -> list[HeightTransaction]:
         tx_request = Tx(transaction=tx_hash)
         response = await self.asyncRPC.request(tx_request)
         tx = self._parse_transaction(response.result)
         time = response.result["date"] + 946684800
-        timed_tx = TimedTransaction(
+        height_tx = HeightTransaction(
             **tx,
             time=time,
+            height=response.result["inLedger"],
         )
-        return [timed_tx]
+        return [height_tx]
