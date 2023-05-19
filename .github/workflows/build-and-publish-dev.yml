@@ -42,9 +42,9 @@ jobs:
       - name: Package
         env:
           DYNAMIC_TAG: workflow
-        run: pants --changed-since=origin/${GITHUB_REF##*/} --changed-diffspec=${{ github.event.before }} --changed-dependees=transitive package
+        run: pants package ::
       - name: Publish
-        run: pants --changed-since=origin/${GITHUB_REF##*/} --changed-diffspec=${{ github.event.before }} --changed-dependees=transitive publish
+        run: pants publish ::
   deploy_dev:
     runs-on: zion-dev
     needs: build_and_push
