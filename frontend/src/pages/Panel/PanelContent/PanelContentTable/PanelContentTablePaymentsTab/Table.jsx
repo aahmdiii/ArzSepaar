@@ -29,6 +29,30 @@ const items = [
   },
 ];
 
+const paymentItems = [
+  {
+    id: 0, title: 'Link Id', value: 'reference', extraValue: '',
+  },
+  {
+    id: 2, title: 'Order Id', value: 'order_id', extraValue: '',
+  },
+  {
+    id: 3, title: 'Price', value: 'amount', extraValue: 'currency',
+  },
+  {
+    id: 4, title: 'Currency', value: 'currency',
+  },
+  {
+    id: 5, title: 'Invoice URL ', value: 'id', extraValue: 'https://zion.ae/payment/?id=',
+  },
+  {
+    id: 6, title: 'Created at', value: 'created_at', extraValue: '',
+  },
+  {
+    id: 7, title: 'Actions', value: '', extraValue: '',
+  },
+];
+
 const itemsSupport = [
   {
     id: 0, title: 'ID', value: 'id', extraValue: '',
@@ -93,20 +117,24 @@ export default function Table({
   typePanel,
 }) {
   const [invoicesDetails, setInvoicesDetails] = useState();
-  let invoicesItem;
-  if (typePanel === 'support') {
-    invoicesItem = itemsSupport;
-    useEffect(() => {
-      setInvoicesDetails(supportInvoices);
-    });
-  }
-  if (typePanel === 'mainPanel') {
-    invoicesItem = items;
-    useEffect(() => {
-      setInvoicesDetails(invoices);
-    });
-  }
+  const [invoicesItems, setInvoicesItems] = useState([]);
 
+  useEffect(() => {
+    if (typePanel === 'support') {
+      setInvoicesItems(itemsSupport);
+      setInvoicesDetails(supportInvoices);
+    }
+
+    if (typePanel === 'mainPanel') {
+      setInvoicesItems(items);
+      setInvoicesDetails(invoices);
+    }
+
+    if (typePanel !== 'mainPanel' && typePanel !== 'support') {
+      setInvoicesItems(paymentItems);
+      setInvoicesDetails(invoices);
+    }
+  });
   function record(item, invoice) {
     if (item.title !== 'Actions') {
       if (invoice[item.value]) {
@@ -115,6 +143,9 @@ export default function Table({
             return `${invoice[item.value]?.substring(0, 10)}, ${invoice[item.value]?.substring(11, 16)}`;
           }
           return '';
+        }
+        if (item.value === 'id') {
+          return `${item.extraValue}${invoice[item.value]}`;
         }
         return `${invoice[item.value]} ${invoice[item.extraValue] || ''}` || '';
       }
@@ -131,7 +162,7 @@ export default function Table({
       <table>
         <thead>
           <tr>
-            {invoicesItem?.map((ele) => (
+            {invoicesItems?.map((ele) => (
               <th key={Math.random()}>{ele.title}</th>
             ))}
           </tr>
@@ -139,7 +170,7 @@ export default function Table({
         <tbody>
           {invoicesDetails?.map((invoice) => (
             <tr key={Math.random()}>
-              {invoicesItem.map((item) => (
+              {invoicesItems.map((item) => (
                 <td key={Math.random()} className={styles[invoice[item.value]]}>
                   {record(item, invoice)}
                 </td>

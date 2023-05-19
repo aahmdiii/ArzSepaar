@@ -46,6 +46,9 @@ export default function PanelContentTable({
     });
   }, [defaultShop, dateGt, dateLt]);
 
+  if (stateType === 'Payment tools') {
+    typePanel = 'Payment tools';
+  }
   return (
     <div className={styles.container}>
       {(stateType === 'Payment tools') && (
