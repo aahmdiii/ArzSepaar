@@ -42,9 +42,9 @@ jobs:
       - name: Package
         env:
           DYNAMIC_TAG: workflow
-        run: pants package ::
+        run: pants package
       - name: Publish
-        run: pants publish ::
+        run: pants publish
   deploy_dev:
     runs-on: zion-dev
     needs: build_and_push
