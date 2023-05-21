@@ -88,6 +88,9 @@ from backend.srvs.gateway.gateway.crypto.serializers import (
     SelfShopNetworkPercentageSerializer,
     SelfShopSerializer,
     SelfShopWithPasswordSerializer,
+    SelfShopTotalInvoicesPerDayInputSerializer,
+    SelfShopTotalInvoicesPerDayOutputSerializer,
+    SelfShopTotalInvoicesDigestSerializer,
     SelfTempInvoiceSerializer,
     SelfWithdrawalSerializer,
     TransactionSerializer,
@@ -550,6 +553,39 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
     def get_queryset(self) -> QuerySet:
         user = self.request.user
         return Shop.objects.filter(owner=user).all()
+
+    @action(
+        methods=["get"],
+        detail=True,
+        url_path="total-invoices-per-day",
+    )
+    def total_invoices_per_day(self, request: Request, pk=None) -> Response:
+        shop: Shop = get_object_or_404(Shop, pk=pk)
+
+        # Deserialize the input data
+        serializer = SelfShopTotalInvoicesPerDayInputSerializer(data=request.query_params)
+        serializer.is_valid(raise_exception=True)
+
+        received_amounts = shop.get_total_invoices_per_day(
+            serializer.validated_data["since"],
+            serializer.validated_data["until"],
+        )
+        result_serializer = SelfShopTotalInvoicesPerDayOutputSerializer(received_amounts, many=True)
+        return Response(result_serializer.data)
+
+    @action(
+        methods=["get"],
+        detail=True,
+        url_path="total-invoices-summary",
+    )
+    def total_invoices_summary(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        shop: Shop = get_object_or_404(Shop, pk=pk)
+        summary = shop.get_total_invoices_summary()
+        result_serializer = SelfShopTotalInvoicesDigestSerializer(summary)
+        return Response(result_serializer.data)
 
     @action(
         methods=["post"],

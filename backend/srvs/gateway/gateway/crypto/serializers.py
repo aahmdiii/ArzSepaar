@@ -1,6 +1,7 @@
 from rest_framework.fields import (
     BooleanField,
     CharField,
+    DateField,
     DateTimeField,
     DecimalField,
     FloatField,
@@ -12,7 +13,8 @@ from rest_framework.fields import (
 )
 from rest_framework.relations import PrimaryKeyRelatedField
 from rest_framework.serializers import CurrentUserDefault, ModelSerializer, Serializer
-
+from datetime import timedelta
+from django.utils import timezone
 from backend.srvs.gateway.gateway.crypto.models import (
     Block,
     Coin,
@@ -456,6 +458,23 @@ class SelfShopNetworkPercentageSerializer(Serializer):
 
 class SelfShopChangeStateSerializer(Serializer):
     active: BooleanField = BooleanField()
+
+
+class SelfShopTotalInvoicesPerDayInputSerializer(Serializer):
+    since = DateField(default=timezone.now() - timedelta(days=30))
+    until = DateField(default=timezone.now())
+
+
+class SelfShopTotalInvoicesPerDayOutputSerializer(Serializer):
+    date = DateTimeField()
+    sum = FloatField()
+
+
+class SelfShopTotalInvoicesDigestSerializer(Serializer):
+    all_time = FloatField()
+    last_month = FloatField()
+    last_week = FloatField()
+    today = FloatField()
 
 
 class SelfShopGenerateInvoiceSerializer(Serializer):

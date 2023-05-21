@@ -1,6 +1,10 @@
 from __future__ import annotations
 
-from datetime import datetime, timedelta
+from datetime import (
+    datetime,
+    timedelta,
+    date,
+)
 from decimal import Decimal
 from random import randint
 from time import sleep
@@ -23,6 +27,7 @@ from django.db.models import (
     Min,
     Model,
     OneToOneField,
+    Q,
     QuerySet,
     SmallIntegerField,
     Sum,
@@ -30,6 +35,7 @@ from django.db.models import (
     URLField,
     UUIDField,
 )
+from django.db.models.functions import Trunc
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 
@@ -140,6 +146,85 @@ class Shop(BaseAbstractModel):
             currency_name=F("payment__currency__name"),
         )
         return invoices_grouped_by
+
+    def get_total_invoices_per_day(self, since: date, until: date) -> QuerySet[Invoice]:
+        invoices: QuerySet[Invoice] = Invoice.objects.filter(
+            Q(shop=self.id) &
+            Q(payment__received_amount__gt=0)
+        ).annotate(
+            date=Trunc("created_at", "day"),
+        ).filter(
+            date__gte=since,
+            date__lte=until,
+        ).annotate(
+            estimated_price=(
+                (
+                    ((F("payment__received_amount") - (F("payment__fee") + F("payment__commission")))
+                     * F("payment__currency__coin__price")) / 10 ** F("payment__currency__coin__decimals")
+                )
+                / (10 ** PRICE_DECIMALS)
+            ),
+        ).values(
+            "date"
+        ).annotate(
+            sum=Sum("estimated_price"),
+        )
+
+        return invoices
+
+    def get_total_invoices_summary(self) -> dict:
+        result = {
+            "all_time": self._get_total_invoices_all_time()
+        }
+
+        today = timezone.now().date()
+        last_month_beginning = today - timedelta(days=30)
+
+        invoices = self.get_total_invoices_per_day(last_month_beginning, today)
+
+        # last month
+        last_month_aggregated = invoices.aggregate(sum=Sum('sum'))
+        result["last_month"] = 0
+        if last_month_aggregated["sum"]:
+            result["last_month"] = last_month_aggregated["sum"]
+
+        # last week
+        last_week_beginning = today - timedelta(days=7)
+        last_week_aggregated = invoices.filter(
+            date__gte=last_week_beginning,
+            date__lte=today
+        ).aggregate(sum=Sum('sum'))
+        result["last_week"] = 0
+        if last_week_aggregated["sum"]:
+            result["last_week"] = last_week_aggregated["sum"]
+
+        # today
+        today_aggregated = invoices.filter(date=today).aggregate(sum=Sum('sum'))
+        result["today"] = 0
+        if today_aggregated["sum"]:
+            result["today"] = today_aggregated["sum"]
+
+        return result
+
+    def _get_total_invoices_all_time(self) -> float:
+        invoices: QuerySet[Invoice] = Invoice.objects.filter(
+            Q(shop=self.id) &
+            Q(payment__received_amount__gt=0)
+        ).annotate(
+            estimated_price=(
+                (
+                    ((F("payment__received_amount") - (F("payment__fee") + F("payment__commission")))
+                     * F("payment__currency__coin__price")) / 10 ** F("payment__currency__coin__decimals")
+                )
+                / (10 ** PRICE_DECIMALS)
+            ),
+        )
+        aggregated_invoices = invoices.aggregate(sum=Sum('estimated_price'))
+        total_sum = 0
+        if aggregated_invoices["sum"]:
+            total_sum = aggregated_invoices["sum"]
+
+        return total_sum
 
 
 class NetworkManager(Manager):
