@@ -19,6 +19,18 @@
   color: var(--text-color);
 }
 
+.links {
+  @include mediumSemiBold;
+
+  font-size: medium;
+  color: var(--accent-color);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
 .description {
   @include medium;
 

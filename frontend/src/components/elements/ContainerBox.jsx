@@ -3,7 +3,7 @@ import styles from './ContainerBox.module.scss';
 
 export default function ContainerBox(props) {
   const {
-    title, subTitle, children, id,
+    title, subTitle, subTitleLink, subTitleLinkText, children, id,
   } = props;
 
   return (
@@ -13,6 +13,12 @@ export default function ContainerBox(props) {
       </div>
       <div className={styles.description}>
         {subTitle}
+        {' '}
+        {subTitleLink && (
+          <a className={styles.links} id={subTitleLink} href={subTitleLink}>
+            {subTitleLinkText}
+          </a>
+        )}
       </div>
       {children}
     </div>

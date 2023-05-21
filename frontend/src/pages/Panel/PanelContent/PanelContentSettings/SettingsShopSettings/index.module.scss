@@ -23,8 +23,37 @@
   text-align: left;
   letter-spacing: 0;
   color: var(--panel-sidebar-header-color);
-  opacity: 0.68;
   margin: 0 0 20px 0;
+}
+
+.profileImage {
+
+}
+
+.title {
+  @include xLarge;
+
+  text-align: left;
+  letter-spacing: 0;
+  margin-bottom: 11px;
+  color: var(--accent-color);
+}
+
+.disabledTitle {
+  color: var(--disabled-header-color)
+}
+
+.action {
+  @include smallMedium;
+
+  text-align: left;
+  letter-spacing: 0;
+  color: var(--accent-color);
+  cursor: pointer;
+}
+
+.defaultCurrencyDropDownContainer {
+  width: 20%;
 }
 
 .shopID{
@@ -35,6 +64,11 @@
   margin-bottom: 11px;
   color: var(--accent-color);
   cursor: pointer;
+
+  &:hover(::after) {
+    width: 22px;
+    background: url("./../../../../../media/svg/copy.svg");
+  }
 }
 
 .shopIDAction{
@@ -51,11 +85,63 @@
 }
 
 .shopName{
+  @include xLarge;
+
   width: 30%;
   min-width: 185px;
+  text-align: left;
+  letter-spacing: 0;
+  margin-bottom: 11px;
+  color: var(--accent-color);
+  cursor: pointer;
 }
 
 .url{
   width: 70%;
   min-width: 190px;
+}
+
+.links {
+  @include mediumSemiBold;
+
+  font-size: medium;
+  color: var(--accent-color);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.createAPIsection {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.createAPIText {
+  display: flex;
+  flex-flow: column nowrap;
+}
+
+.buttonFilled {
+  @include medium;
+
+  display: flex;
+  align-items: center;
+  height: 45px;
+  padding: 15px 20px;
+  border: 1px solid var(--accent-color);
+  border-radius: 8px;
+  background-color: var(--accent-color);
+  color: var(--widgets-background-color);
+}
+
+.tabContainer {
+  display: flex;
+}
+
+.tabWrapper {
+  display: flex;
 }

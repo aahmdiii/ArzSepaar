@@ -43,10 +43,11 @@ export const PROVIDER_TRANSACTIONS_OPTIONS = [
 ];
 
 export const PROVIDER_SETTINGS_OPTIONS = [
-  // { type: "Provider", id: 1, value: "Hedge fund" },
-  { type: 'Provider', id: 2, value: 'Security' },
-  // { type: "Provider", id: 3, value: "Notifications" },
-  { type: 'Provider', id: 4, value: 'Shop settings' },
+  { type: 'Provider', id: 1, value: 'General' },
+  { type: 'Provider', id: 2, value: 'Payments' },
+  { type: 'Provider', id: 3, value: 'Coin Settings' },
+  // { type: "Provider", id: 4, value: "Notifications" },
+  // { type: 'Provider', id: 5, value: 'Shop settings' },
 ];
 export const PROVIDER_ACCOUNTS_OPTIONS = [
   { type: 'Provider', id: 1, value: 'Account settings' },

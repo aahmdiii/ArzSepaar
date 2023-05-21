@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { ToastContainer, toast } from 'react-toastify';
 import { debounce } from 'lodash';
@@ -6,23 +6,59 @@ import CompletedImg from '../../../../../media/png/check-mark.png';
 import InCompletedImg from '../../../../../media/png/uncheck-mark.png';
 import 'react-toastify/dist/ReactToastify.min.css';
 import ContainerBox from '../../../../../components/elements/ContainerBox';
-import InputField from '../../../../../components/elements/InputField';
 import WithInputPopup from './WithInputPopup';
 import styles from './index.module.scss';
+import ChangePassword from '../../PanelContentAccount/AccountShop/ChangePassword';
+import ProfilePic from '../../../../../media/png/shop-icon.png';
+import DropDownMenu from '../../DropDownMenu';
+import { getCurrencies, getProfile } from '../../../../../apis';
 
 export default function SettingsShopSettings() {
   const { defaultShop } = useSelector((state) => state.app);
   const [urlPopup, setUrlPopup] = useState(false);
+  const [statusModalIsOpen, setStatusModalIsOpen] = useState(false);
+  const [selectedShop, setSelectedShop] = useState(-1);
+  const [changeName, setChangeName] = useState(false);
+  const [currencies, setCurrencies] = useState();
+  const [profile, setProfile] = useState();
+  const getProfileInfo = () => {
+    getProfile().then((res) => setProfile(res[0]));
+  };
+  useEffect(() => {
+    getProfileInfo();
+  }, []);
+
+  const getCurrenciesData = () => {
+    getCurrencies().then((res) => {
+      const coins = res.results.map((prev) => ({ ...prev, value: prev.name }));
+      coins.unshift({ id: 0, value: 'All currencies', code: null });
+      setCurrencies(coins);
+    });
+  };
+
+  useEffect(() => {
+    getCurrenciesData();
+  }, []);
 
   const notify = (title = '', status = true) => toast(title, {
     icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
   });
 
+  const changeStatus = (i, editName = false) => {
+    if (editName) setChangeName(true);
+    setSelectedShop(i);
+    setStatusModalIsOpen(true);
+  };
+
+  useEffect(() => {
+    if (!statusModalIsOpen) setChangeName(false);
+  }, [statusModalIsOpen]);
+
   const copyToClipboard = useCallback(
     debounce(
-      (text) => {
+      (text, message) => {
         navigator.clipboard.writeText(text);
-        notify('Shop ID copied to clipboard');
+        notify(`${message} copied to clipboard`);
       },
       10000,
       { leading: true, trailing: false, maxWait: 10000 },
@@ -39,34 +75,97 @@ export default function SettingsShopSettings() {
         <div className={styles.divider} />
         <div className={styles.shopTitle}>Shop name</div>
         <div className={styles.shopCaption}>This name will be only shown in your account</div>
-        <div className={styles.shopName}>
-          <InputField title="Shop name" placeholder={defaultShop?.name} readOnly />
-        </div>
-      </ContainerBox>
-      <ContainerBox
-        title="Shop ID"
-        subTitle="Here you can find your shop ID a mong with the instructions how to use it"
-        id="shopId"
-      >
-        <button type="button" className={styles.shopID} onClick={() => copyToClipboard(defaultShop.id)}>
-          {defaultShop.id}
-        </button>
-        <div className={styles.shopIDAction}>How to setup payments?</div>
-      </ContainerBox>
-      <ContainerBox
-        title="Financial settings"
-        subTitle={"Here you can choose what types of notifications you'd like to receive"}
-        id="financial"
-      >
-        <div className={styles.divider} />
-        <div className={styles.shopTitle}>Callback URL</div>
-        <div className={styles.url}>
-          <InputField title="Callback URL" placeholder={defaultShop?.webhook_url} wide readOnly />
-        </div>
-        <button type="button" className={`${styles.shopIDAction} ${styles.edit}`} onClick={() => setUrlPopup(true)}>
+        <div className={`${styles.title}  ${!defaultShop.active && styles.disabledTitle}`}>{defaultShop.name}</div>
+        <button type="button" className={styles.action} onClick={() => changeStatus(defaultShop, true)}>
           Edit
         </button>
+        <div className={styles.shopTitle}>Shop image</div>
+        <div className={styles.shopCaption}>This image will be displayed in your account</div>
+        <div className={styles.profileImage}>
+          <img
+            src={ProfilePic}
+            alt={`${defaultShop?.name}-profile`}
+            style={{
+              width: 80,
+              height: 80,
+              display: 'flex',
+              flexFlow: 'row nowrap',
+              marginBottom: '1rem',
+              border: '1px solid #c2c2c2',
+              borderRadius: 10,
+              backgroundColor: 'var(--background-color)',
+            }}
+          />
+          <button type="button" className={styles.action}>
+            Upload another image
+          </button>
+        </div>
       </ContainerBox>
+      <ContainerBox
+        title="Default currency"
+        subTitle="This will be used to show prices in your shop"
+        id="shopCurrency"
+      >
+        <div className={styles.defaultCurrencyDropDownContainer}>
+          <DropDownMenu itemsList={currencies} />
+        </div>
+      </ContainerBox>
+      <ContainerBox
+        title="Shop Settings"
+        subTitle="Here you can find your shop ID and API key among with the instructions how to use it."
+        subTitleLink="#"
+        subTitleLinkText="How to set up payments?"
+        id="shopId"
+      >
+        <div className={styles.divider} />
+        <div className={styles.shopTitle}>Shop ID</div>
+        <button type="button" className={styles.shopID} onClick={() => copyToClipboard(defaultShop.id, 'Shop ID')}>
+          {defaultShop.id}
+        </button>
+        <div className={styles.divider} />
+        <div className={styles.createAPIsection}>
+          <div className={styles.createAPIText}>
+            <div className={styles.shopTitle}>API Key</div>
+            <div className={styles.shopCaption}>
+              Required to receive updates on the payment status via API plugins.
+              {' '}
+              {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
+              <a className={styles.links} href="#">
+                Check API documentation.
+              </a>
+            </div>
+          </div>
+          <button className={styles.buttonFilled} type="button">
+            Create new key
+          </button>
+        </div>
+        <button type="button" className={styles.shopID} onClick={() => copyToClipboard(profile?.token, 'API Key')}>
+          {profile?.token}
+        </button>
+      </ContainerBox>
+      {/* <ContainerBox */}
+      {/*  title="Financial settings" */}
+      {/*  subTitle={"Here you can choose what types of notifications you'd like to receive"} */}
+      {/*  id="financial" */}
+      {/* > */}
+      {/*  <div className={styles.divider} /> */}
+      {/*  <div className={styles.shopTitle}>Callback URL</div> */}
+      {/*  <div className={styles.url}> */}
+      {/*    <InputField */}
+      {/*      title="Callback URL" */}
+      {/*      placeholder={defaultShop?.webhook_url} */}
+      {/*      wide */}
+      {/*      readOnly */}
+      {/*    /> */}
+      {/*  </div> */}
+      {/*  <button */}
+      {/*    type="button" */}
+      {/*    className={`${styles.shopIDAction} ${styles.edit}`} */}
+      {/*    onClick={() => setUrlPopup(true)} */}
+      {/*  > */}
+      {/*    Edit */}
+      {/*  </button> */}
+      {/* </ContainerBox> */}
       {urlPopup && (
         <WithInputPopup
           setIsOpen={setUrlPopup}
@@ -80,6 +179,15 @@ export default function SettingsShopSettings() {
         />
       )}
       <ToastContainer hideProgressBar closeButton={false} />
+      {statusModalIsOpen
+        && (
+          <ChangePassword
+            setIsOpen={setStatusModalIsOpen}
+            shop={selectedShop}
+            changeName={changeName}
+            defaultShop={defaultShop}
+          />
+        )}
     </div>
   );
 }
