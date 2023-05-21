@@ -460,7 +460,7 @@ class SelfShopChangeStateSerializer(Serializer):
     active: BooleanField = BooleanField()
 
 
-class SelfShopTotalInvoicesPerDayInputSerializer(Serializer):
+class SelfShopDateFilterSerializer(Serializer):
     since = DateField(default=timezone.now() - timedelta(days=30))
     until = DateField(default=timezone.now())
 
@@ -468,6 +468,12 @@ class SelfShopTotalInvoicesPerDayInputSerializer(Serializer):
 class SelfShopTotalInvoicesPerDayOutputSerializer(Serializer):
     date = DateTimeField()
     sum = FloatField()
+
+
+class SelfShopTotalInvoicesCurrencyOutputSerializer(Serializer):
+    currency = CharField()
+    sum = FloatField()
+    percentage = FloatField()
 
 
 class SelfShopTotalInvoicesDigestSerializer(Serializer):

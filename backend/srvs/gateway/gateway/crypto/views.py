@@ -88,9 +88,10 @@ from backend.srvs.gateway.gateway.crypto.serializers import (
     SelfShopNetworkPercentageSerializer,
     SelfShopSerializer,
     SelfShopWithPasswordSerializer,
-    SelfShopTotalInvoicesPerDayInputSerializer,
+    SelfShopDateFilterSerializer,
     SelfShopTotalInvoicesPerDayOutputSerializer,
     SelfShopTotalInvoicesDigestSerializer,
+    SelfShopTotalInvoicesCurrencyOutputSerializer,
     SelfTempInvoiceSerializer,
     SelfWithdrawalSerializer,
     TransactionSerializer,
@@ -563,7 +564,7 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         shop: Shop = get_object_or_404(Shop, pk=pk)
 
         # Deserialize the input data
-        serializer = SelfShopTotalInvoicesPerDayInputSerializer(data=request.query_params)
+        serializer = SelfShopDateFilterSerializer(data=request.query_params)
         serializer.is_valid(raise_exception=True)
 
         received_amounts = shop.get_total_invoices_per_day(
@@ -585,6 +586,25 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         shop: Shop = get_object_or_404(Shop, pk=pk)
         summary = shop.get_total_invoices_summary()
         result_serializer = SelfShopTotalInvoicesDigestSerializer(summary)
+        return Response(result_serializer.data)
+
+    @action(
+        methods=["get"],
+        detail=True,
+        url_path="total-invoices-currency",
+    )
+    def total_invoices_currency(self, request: Request, pk=None) -> Response:
+        shop: Shop = get_object_or_404(Shop, pk=pk)
+
+        # Deserialize the input data
+        serializer = SelfShopDateFilterSerializer(data=request.query_params)
+        serializer.is_valid(raise_exception=True)
+
+        received_amounts = shop.get_total_invoices_currency(
+            serializer.validated_data["since"],
+            serializer.validated_data["until"],
+        )
+        result_serializer = SelfShopTotalInvoicesCurrencyOutputSerializer(received_amounts, many=True)
         return Response(result_serializer.data)
 
     @action(

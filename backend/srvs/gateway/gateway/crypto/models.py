@@ -34,6 +34,7 @@ from django.db.models import (
     TextField,
     URLField,
     UUIDField,
+    Value,
 )
 from django.db.models.functions import Trunc
 from django.shortcuts import get_object_or_404
@@ -225,6 +226,41 @@ class Shop(BaseAbstractModel):
             total_sum = aggregated_invoices["sum"]
 
         return total_sum
+
+    def get_total_invoices_currency(self, since: date, until: date) -> QuerySet[Invoice]:
+        invoices: QuerySet[Invoice] = Invoice.objects.filter(
+            Q(shop=self.id) &
+            Q(payment__received_amount__gt=0)
+        ).annotate(
+            date=Trunc("created_at", "day"),
+        ).filter(
+            date__gte=since,
+            date__lte=until,
+        ).annotate(
+            estimated_price=(
+                (
+                    ((F("payment__received_amount") - (F("payment__fee") + F("payment__commission")))
+                     * F("payment__currency__coin__price")) / 10 ** F("payment__currency__coin__decimals")
+                )
+                / (10 ** PRICE_DECIMALS)
+            ),
+        ).values(
+            "payment__currency"
+        ).annotate(
+            sum=Sum("estimated_price"),
+            currency=F("payment__currency__name")
+        )
+
+        total = 0
+        invoices_total = invoices.aggregate(total_value=Sum("sum"))
+        if invoices_total["total_value"]:
+            total = invoices_total["total_value"]
+
+        invoices_annotated = invoices.annotate(
+            percentage=(F("sum") * Value(100, output_field=DecimalField())) / Value(total, output_field=DecimalField())
+        )
+
+        return invoices_annotated
 
 
 class NetworkManager(Manager):
