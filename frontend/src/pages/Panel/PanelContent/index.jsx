@@ -4,6 +4,7 @@ import PanelContentWidget from './PanelContentWidget';
 import PanelContentTable from './PanelContentTable';
 import {
   PROVIDER_PANEL_OPTIONS,
+  PROVIDER_PANEL_SETTINGS_OPTIONS,
   PROVIDER_PANEL_SUB_OPTIONS,
   PROVIDER_TRANSACTION_OPTIONS,
   PROVIDER_TRANSACTIONS_OPTIONS,
@@ -126,14 +127,29 @@ export default function PanelContent({ selectedItem, typePanel }) {
           />
         </div>
       )}
-      {selectedItem === PROVIDER_PANEL_OPTIONS[5].value && (
+      {selectedItem === PROVIDER_PANEL_SETTINGS_OPTIONS[0].value && (
         <div className={styles.size}>
           <PanelContentSettings />
         </div>
       )}
-      {selectedItem === PROVIDER_PANEL_SUB_OPTIONS[0].value && (
+      {selectedItem === PROVIDER_PANEL_SETTINGS_OPTIONS[1].value && (
         <div className={styles.size}>
           <PanelContentAccount />
+        </div>
+      )}
+      {selectedItem === PROVIDER_PANEL_SUB_OPTIONS[0].value && (
+        <div className={styles.size}>
+          Lang
+        </div>
+      )}
+      {selectedItem === PROVIDER_PANEL_SUB_OPTIONS[1].value && (
+        <div className={styles.size}>
+          API docs
+        </div>
+      )}
+      {selectedItem === PROVIDER_PANEL_SUB_OPTIONS[2].value && (
+        <div className={styles.size}>
+          Logout
         </div>
       )}
       <Footer />

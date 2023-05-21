@@ -47,6 +47,7 @@ export default function PanelContentTable({
   }, [defaultShop, dateGt, dateLt]);
 
   if (stateType === 'Payment tools') {
+    // eslint-disable-next-line no-param-reassign
     typePanel = 'Payment tools';
   }
   return (
@@ -85,7 +86,7 @@ export default function PanelContentTable({
           </div>
         )}
         <div className={styles.contentWrapper} style={{ minHeight: 400 }}>
-          {stateType === 'Statistics' && <PanelContentTableStatisticsSection data={data} />}
+          {stateType === 'Analytics' && <PanelContentTableStatisticsSection data={data} />}
           {(stateType === 'Payment tools' || support === 'Invoices' || stateType === 'Transactions') && (
           <PanelContentTablePaymentsTab
             tabs={selectedTab}
@@ -97,7 +98,7 @@ export default function PanelContentTable({
           />
           )}
 
-          {stateType === 'Statistics' && <PanelContentTableStatisticsDetails data={data} />}
+          {stateType === 'Analytics' && <PanelContentTableStatisticsDetails data={data} />}
         </div>
       </div>
       <Pagination pages={pages} page={page} setPage={setPage} />

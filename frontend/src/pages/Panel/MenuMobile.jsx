@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import SvgGetter from '../../helpers/svg-getter';
 import UserSidebarWidget from './UserSidebarWidget';
-import { PROVIDER_PANEL_OPTIONS, PROVIDER_PANEL_SUB_OPTIONS } from '../../configs/consts';
+import { PROVIDER_PANEL_OPTIONS, PROVIDER_PANEL_SETTINGS_OPTIONS } from '../../configs/consts';
 import styles from './MenuMobile.module.scss';
 
 export default function MenuMobile({
@@ -13,7 +13,7 @@ export default function MenuMobile({
     PROVIDER_PANEL_OPTIONS.filter((option) => option.type === type).map((option) => option.value),
   );
   const [subItems] = useState(
-    PROVIDER_PANEL_SUB_OPTIONS.filter(
+    PROVIDER_PANEL_SETTINGS_OPTIONS.filter(
       (option) => option.type === type,
     )
       .map((option) => option.value),

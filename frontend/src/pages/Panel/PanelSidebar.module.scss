@@ -14,17 +14,22 @@
   background-color: var(--panel-sidebar-background-color);
   width: 20%;
   min-width: 210px;
-  padding-left: 2rem;
   height: 100vh;
   border-right: 1px solid var(--light-border-color);
+}
+
+.horizontalRule {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--light-border-color);
 }
 
 .section {
   @include flex-start-base;
   flex-direction: column;
   align-items: stretch;
-  flex-grow: 1;
   overflow: hidden;
+  padding-left: 2rem;
 
   h2 {
     @include flex-space-between;
@@ -34,15 +39,65 @@
   }
 
   &:last-child {
+    flex-grow: 1.5;
     justify-content: flex-end;
-    margin-bottom: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  &:first-child {
+    flex-grow: .5;
+    overflow-y: scroll;
+  }
+
+  &:nth-last-child(1) {
+    max-height: calc( 180px + 1rem );
+  }
+
+  &.shopWidget {
+    display: flex;
+    flex-flow: column nowrap;
+    flex-grow: .5;
+    max-height: 4rem;
+    margin: auto 0;
+    width: 100%;
+  }
+
+  &:last-child {
+    max-height: calc( 120px + 1rem );
+    min-height: 120px;
+    overflow-y: scroll;
+  }
+}
+
+.subSection {
+
+  .page {
+    height: 40px;
+
+    .pageName {
+      margin-left: 0;
+    }
+
+    &:first-child {
+      margin: 20px 0 10px 0;
+
+      .lang {
+        height: 30px;
+        width: fit-content;
+        padding: .5rem .7rem;
+        border: 1px solid var(--green-color);
+        line-height: 10px;
+        border-radius: 10px;
+        color: var(--green-color);
+      }
+    }
   }
 }
 
 .pageWrapper {
   margin-top: 2rem;
   width: 100%;
-  padding: 0;
+  padding: 0 0 15px 0;
 }
 
 .page {
@@ -79,7 +134,14 @@
 
   .pageName {
     @include none-selectable-text;
+    @include medium;
+
+    font-size: 15px;
     letter-spacing: 0;
     margin-left: 1rem;
+
+    &:last-child > p.pageName[content='Logout'] + svg {
+      margin-left: 0;
+    }
   }
 }

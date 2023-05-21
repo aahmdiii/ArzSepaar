@@ -8,7 +8,7 @@ import SelectField from './SelectField';
 import NewShop from '../NewShop';
 import styles from './index.module.scss';
 
-export default function UserSidebarWidget({ mobile }) {
+export default function UserSidebarWidget({ mobile, classnames }) {
   const dispatch = useDispatch();
   const [modalVis, setModalVis] = useState(false);
   const [newShopModalIsOpen, setNewShopModalIsOpen] = useState(false);
@@ -24,39 +24,45 @@ export default function UserSidebarWidget({ mobile }) {
     dispatch(setDefault(i));
   };
 
-  return (
-    <div>
-      <button
-        className={`${mobile ? styles.containerMobile : styles.container}`}
-        onClick={() => setModalVis(true)}
-        type="button"
-      >
-        <img className={styles.shopImage} alt="profile" src={PngImags.shop} />
-        <div className={styles.shopName}>
-          <p>{defaultShop?.name}</p>
-          <p className={styles.action}>Switch shop</p>
-        </div>
-      </button>
-      {modalVis && (
-        <Modal setIsOpen={setModalVis}>
-          <div>
-            <div className={styles.title}>Switch account</div>
-            <div className={styles.caption} style={{ marginLeft: 0 }}>
-              Here you can switch between your shops or add a new one.
-              You can see and edit your shops any time from Account settings in the menu
-              section.
-            </div>
-            <SelectField
-              list={shopList}
-              style={{ marginBottom: 10, marginTop: 20 }}
-              defaultShop={defaultShop}
-              onSelect={onSelect}
-            />
-            <Button title="Add new shop" style={{ marginTop: 20, paddingRight: 18, paddingLeft: 18 }} onClick={AddNewShopHandler} />
+  if (shopList.length > 1) {
+    return (
+      <div className={classnames}>
+        <button
+          className={`${mobile ? styles.containerMobile : styles.container}`}
+          onClick={() => setModalVis(true)}
+          type="button"
+        >
+          <img className={styles.shopImage} alt="profile" src={PngImags.shop} />
+          <div className={styles.shopName}>
+            <p>{defaultShop?.name}</p>
+            <p className={styles.action}>Switch shop</p>
           </div>
-        </Modal>
-      )}
-      {newShopModalIsOpen && <NewShop setIsOpen={setNewShopModalIsOpen} />}
-    </div>
-  );
+        </button>
+        {modalVis && (
+          <Modal setIsOpen={setModalVis}>
+            <div>
+              <div className={styles.title}>Switch account</div>
+              <div className={styles.caption} style={{ marginLeft: 0 }}>
+                Here you can switch between your shops or add a new one.
+                You can see and edit your shops any time from Account settings in the menu
+                section.
+              </div>
+              <SelectField
+                list={shopList}
+                style={{ marginBottom: 10, marginTop: 20 }}
+                defaultShop={defaultShop}
+                onSelect={onSelect}
+              />
+              <Button
+                title="Add new shop"
+                style={{ marginTop: 20, paddingRight: 18, paddingLeft: 18 }}
+                onClick={AddNewShopHandler}
+              />
+            </div>
+          </Modal>
+        )}
+        {newShopModalIsOpen && <NewShop setIsOpen={setNewShopModalIsOpen} />}
+      </div>
+    );
+  }
 }

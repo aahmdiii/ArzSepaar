@@ -21,6 +21,17 @@
   width: 100%;
 }
 
+.outlinedOption {
+  width: 100%;
+  padding: 5px;
+  border: 2px solid var(--green-color);
+}
+
+.subOption {
+  width: 100%;
+  font-size: 1rem;
+}
+
 .wrapperCustom {
   @include small-down {
     overflow: auto;
