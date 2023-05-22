@@ -7,7 +7,7 @@ from backend.srvs.gateway_requestor.settings import (
     QUEUE,
     RABBIT_URL,
 )
-from backend.types import Block, HeightTransaction, Request
+from backend.types import HeightTransaction, Request
 
 gateway = GatewayAdapter(api_url=GATEWAY_URL)
 rabbit_connection = RabbitConnection(url=RABBIT_URL)
@@ -70,9 +70,10 @@ def callback(request: Request):
             gateway.create_repay(transaction)
             log.info(f"{request['function']}: hash={transaction['hash']}")
         case "create_block":
-            block: Block = request["payload"]
-            gateway.create_block(block)
-            log.info(f"{request['function']}: height={block['height']}")
+            blocks = request["payload"]
+            for block in blocks:
+                gateway.create_block(block)
+                log.info(f"{request['function']}: height={block['height']}")
 
 
 def main():

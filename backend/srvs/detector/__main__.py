@@ -1,4 +1,4 @@
-import datetime
+from time import sleep
 
 from backend.adapters.blockchain import (
     BlockchainAdapter,
@@ -9,6 +9,7 @@ from backend.srvs.detector.settings import (
     BLOCK_TIME,
     BLOCKCHAIN_API_URL,
     GATEWAY_QUEUE,
+    INTERVAL,
     NETWORK,
     RABBIT_URL,
     REDIS_URL,
@@ -31,23 +32,31 @@ def main():
         last_height = last["last_height"]
         last_time = last["last_time"]
     while True:
-        height = blockchain.get_height()
+        block_info = blockchain.get_block()
+        height = block_info.height
+        time = block_info.time
+
+        blocks = []
         while last_height < height:
             if last_height == 0:
                 last_height = height
-                last_time = int(datetime.datetime.timestamp(datetime.datetime.now()))
+                last_time = time
             else:
                 last_height += 1
                 last_time += BLOCK_TIME
-            async_gateway.create_block({
+                if height == last_height:
+                    last_time = time
+            blocks.append({
                 "time": last_time,
                 "height": last_height,
                 "network": NETWORK,
             })
-            redis_adapter.set(NETWORK, {
-                "last_height": last_height,
-                "last_time": last_time,
-            })
+        async_gateway.create_block(blocks)
+        redis_adapter.set(NETWORK, {
+            "last_height": last_height,
+            "last_time": last_time,
+        })
+        sleep(INTERVAL)
 
 
 if __name__ == "__main__":

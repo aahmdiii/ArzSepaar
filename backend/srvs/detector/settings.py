@@ -10,4 +10,4 @@ GATEWAY_QUEUE = env.str("GATEWAY_QUEUE")
 NETWORK = env.str("NETWORK")
 BLOCK_TIME = env.int("BLOCK_TIME")
 REDIS_URL = env.str("REDIS_URL")
-
+INTERVAL = env.int("INTERVAL", 60)

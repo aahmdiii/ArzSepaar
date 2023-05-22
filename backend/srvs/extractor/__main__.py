@@ -6,9 +6,9 @@ from backend.libs.log import log
 from backend.libs.rabbit import RabbitAdapter, RabbitConnection
 from backend.srvs.extractor.settings import (
     BLOCKCHAIN_API_URL,
-    WALLET_QUEUE,
     GATEWAY_QUEUE,
     RABBIT_URL,
+    WALLET_QUEUE,
 )
 
 async_gateway = AsyncGatewayAdapter(

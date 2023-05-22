@@ -33,9 +33,12 @@ class BlockchainAdapter:
         result = self.rest.get(url="/height/")
         return result["height"]
 
-    def get_block(self, height: int) -> BlockTransaction:
+    def get_block(self, height: int = None) -> BlockTransaction:
         try:
-            result = self.rest.get(url=f"/block/?height={height}")
+            url = "/block/"
+            if height:
+                url = f"{url}?height={height}"
+            result = self.rest.get(url=url)
         except HTTPError as e:
             if e.errno == 444:
                 raise BlockNotFound from e

@@ -251,7 +251,7 @@ class AsyncGatewayAdapter:
             },
         )
 
-    def create_block(self, block: Block) -> None:
+    def create_block(self, block: [Block]) -> None:
         self.rabbit.publish(
             {
                 "function": "create_block",
