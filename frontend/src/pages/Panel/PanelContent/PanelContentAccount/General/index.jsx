@@ -1,8 +1,7 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ToastContainer, toast } from 'react-toastify';
-import { debounce } from 'lodash';
 import Button from '../../../../../components/elements/Button';
-import ContainerBox from '../../../../../components/elements/ContainerBox';
+// import ContainerBox from '../../../../../components/elements/ContainerBox';
 import InputField from '../../../../../components/elements/InputField';
 import Modal from '../../../Modal';
 import { generateToken, getProfile, updateWithPass } from '../../../../../apis';
@@ -17,7 +16,7 @@ const notify = (title = 'New shop added', status = true) => toast(title, {
 
 let selected = {};
 let password = '';
-export default function AccountSettings() {
+export default function General() {
   const [isModalOpen, setModalOpen] = useState(false);
   const [locked, setLock] = useState(false);
   const [value, setValue] = useState('');
@@ -73,27 +72,26 @@ export default function AccountSettings() {
     });
   };
 
-  const copyToClipboard = useCallback(
-    debounce(
-      (text) => {
-        navigator.clipboard.writeText(text);
-        notify('API Key copied to clipboard');
-      },
-      10000,
-      { leading: true, trailing: false, maxWait: 10000 },
-    ),
-    [],
-  );
-
-  const changePassPage = () => {
-    window.location.href = 'https://zion.ae/password_change/';
-  };
+  // const changePassPage = () => {
+  //   window.location.href = 'https://zion.ae/password_change/';
+  // };
   useEffect(() => {
     getProfileInfo();
   }, []);
   return (
-    <div>
-      <ContainerBox title="Name" subTitle="This only visible for you" id="name">
+    <div className={styles.container}>
+      <div className={styles.top}>
+        <span className={styles.mainTitle}>Profile</span>
+        <span className={styles.text}>
+          Here you can change your personal information, it won&apos;t be shown to anyone
+        </span>
+      </div>
+      <div className={styles.separator} />
+      <div className={styles.box}>
+        <div className={styles.title}>
+          Your Name
+        </div>
+        <div className={styles.text}>This only visible for you</div>
         <div style={{ flexWrap: 'wrap', wordWrap: 'break-word' }}>
           <div className={styles.settingTitle}>{`${profile?.first_name} ${profile?.last_name}`}</div>
         </div>
@@ -104,40 +102,65 @@ export default function AccountSettings() {
         >
           Edit
         </button>
-      </ContainerBox>
-      <ContainerBox title="Email" subTitle="This only visible for you" id="email">
-        <div style={{ flexWrap: 'wrap', wordWrap: 'break-word' }}>
-          <div className={styles.settingTitle}>{profile?.email}</div>
+      </div>
+      <div className={styles.box}>
+        <div className={styles.title}>
+          Company
         </div>
-        <button type="button" className={styles.settingAction} onClick={() => ModalOpenHandler({ name: 'Email', item1: 'email', item2: '' })}>
+        <div className={styles.text}>This only visible for you</div>
+        {/* <div style={{ flexWrap: 'wrap', wordWrap: 'break-word' }}> */}
+        {/*  <div className={styles.settingTitle}>
+        {`${profile?.first_name} ${profile?.last_name}`}</div> */}
+        {/* </div> */}
+        <button
+          className={styles.settingAction}
+          // onClick={() => ModalOpenHandler
+          // ({ name: 'Name', item1: 'first_name', item2: 'last_name' })}
+          type="button"
+        >
           Edit
         </button>
-      </ContainerBox>
-      <ContainerBox title="Phone number" subTitle="This only visible for you" id="phone">
-        <div style={{ flexWrap: 'wrap', wordWrap: 'break-word' }}>
-          <div className={styles.settingTitle}>{profile?.phone}</div>
+      </div>
+      <div className={styles.box}>
+        <div className={styles.title}>
+          Email
         </div>
-        <button type="button" className={styles.settingAction} onClick={() => ModalOpenHandler({ name: 'Phone Number', item1: 'phone', item2: '' })}>
+        <div className={styles.text}>This only visible for you</div>
+        <div style={{ flexWrap: 'wrap', wordWrap: 'break-word' }}>
+          <div className={styles.settingTitle}>{`${profile?.email}`}</div>
+        </div>
+        <button
+          className={styles.settingAction}
+          onClick={() => ModalOpenHandler({ name: 'Email', item1: 'email', item2: '' })}
+          type="button"
+        >
           Edit
         </button>
-      </ContainerBox>
-
-      <ContainerBox title="API Key" subTitle="Use this API key to connect your server to our services" id="api">
-        <div style={{ wordWrap: 'break-word' }}>
-          <button type="button" className={styles.settingTitle} onClick={() => copyToClipboard(profile?.token)}>
-            {profile?.token}
-          </button>
+      </div>
+      <div className={styles.box}>
+        <div className={styles.title}>
+          Phone number
         </div>
-        <Button title="Recreate" style={{ marginTop: 20 }} onClick={() => showApiKeyPopup(true)} />
-      </ContainerBox>
-
-      <ContainerBox
-        title="Password"
-        subTitle="We recommend to change your password at least once in a few months for security reasons"
-        id="password"
-      >
-        <Button title="Change password" onClick={changePassPage} />
-      </ContainerBox>
+        <div className={styles.text}>This only visible for you</div>
+        <div style={{ flexWrap: 'wrap', wordWrap: 'break-word' }}>
+          <div className={styles.settingTitle}>{`${profile?.phone}`}</div>
+        </div>
+        <button
+          className={styles.settingAction}
+          onClick={() => ModalOpenHandler({ name: 'Phone Number', item1: 'phone', item2: '' })}
+          type="button"
+        >
+          Edit
+        </button>
+      </div>
+      {/* <ContainerBox */}
+      {/*  title="Password" */}
+      {/*  subTitle="We recommend to change your password
+      at least once in a few months for security reasons" */}
+      {/*  id="password" */}
+      {/* > */}
+      {/*  <Button title="Change password" onClick={changePassPage} /> */}
+      {/* </ContainerBox> */}
       {APIKeyPopup && (
         <AlertPopup
           setIsOpen={showApiKeyPopup}

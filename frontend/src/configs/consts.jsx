@@ -49,7 +49,7 @@ export const PROVIDER_SETTINGS_OPTIONS = [
   // { type: 'Provider', id: 5, value: 'Shop settings' },
 ];
 export const PROVIDER_ACCOUNTS_OPTIONS = [
-  { type: 'Provider', id: 1, value: 'Account settings' },
+  { type: 'Provider', id: 1, value: 'General' },
   { type: 'Provider', id: 2, value: 'Shops' },
 ];
 

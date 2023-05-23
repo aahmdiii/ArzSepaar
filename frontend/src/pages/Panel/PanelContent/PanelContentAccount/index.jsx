@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { PROVIDER_ACCOUNTS_OPTIONS } from '../../../../configs/consts';
-import AccountSettings from './AccountSettings';
+import General from './General';
 import AccountShop from './AccountShop';
 import PanelContentTableTab from '../../../../components/elements/PanelContentTableTab';
 import styles from './index.module.scss';
@@ -23,7 +23,7 @@ export default function PanelContentAccount() {
         />
       </div>
       <div className={styles.tabsContentWrapper}>
-        {selectedTab === 'Account settings' && <AccountSettings />}
+        {selectedTab === 'General' && <General />}
         {selectedTab === 'Shops' && <AccountShop />}
       </div>
     </div>
