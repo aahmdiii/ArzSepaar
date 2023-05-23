@@ -116,7 +116,7 @@ class GatewayAdapter:
         transaction: HeightTransaction,
     ) -> dict:
         currency_name = transaction["currency"]
-        height = transaction["height"]
+        height = transaction.get("height")
         currency_id = self.currencies[currency_name]
         block_date = str(datetime.fromtimestamp(transaction["time"]))
         data = {

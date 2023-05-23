@@ -1,9 +1,9 @@
 from __future__ import annotations
 
 from datetime import (
+    date,
     datetime,
     timedelta,
-    date,
 )
 from decimal import Decimal
 from random import randint
@@ -151,7 +151,7 @@ class Shop(BaseAbstractModel):
     def get_total_invoices_per_day(self, since: date, until: date) -> QuerySet[Invoice]:
         invoices: QuerySet[Invoice] = Invoice.objects.filter(
             Q(shop=self.id) &
-            Q(payment__received_amount__gt=0)
+            Q(payment__received_amount__gt=0),
         ).annotate(
             date=Trunc("created_at", "day"),
         ).filter(
@@ -166,7 +166,7 @@ class Shop(BaseAbstractModel):
                 / (10 ** PRICE_DECIMALS)
             ),
         ).values(
-            "date"
+            "date",
         ).annotate(
             sum=Sum("estimated_price"),
         )
@@ -175,7 +175,7 @@ class Shop(BaseAbstractModel):
 
     def get_total_invoices_summary(self) -> dict:
         result = {
-            "all_time": self._get_total_invoices_all_time()
+            "all_time": self._get_total_invoices_all_time(),
         }
 
         today = timezone.now().date()
@@ -184,7 +184,7 @@ class Shop(BaseAbstractModel):
         invoices = self.get_total_invoices_per_day(last_month_beginning, today)
 
         # last month
-        last_month_aggregated = invoices.aggregate(sum=Sum('sum'))
+        last_month_aggregated = invoices.aggregate(sum=Sum("sum"))
         result["last_month"] = 0
         if last_month_aggregated["sum"]:
             result["last_month"] = last_month_aggregated["sum"]
@@ -193,14 +193,14 @@ class Shop(BaseAbstractModel):
         last_week_beginning = today - timedelta(days=7)
         last_week_aggregated = invoices.filter(
             date__gte=last_week_beginning,
-            date__lte=today
-        ).aggregate(sum=Sum('sum'))
+            date__lte=today,
+        ).aggregate(sum=Sum("sum"))
         result["last_week"] = 0
         if last_week_aggregated["sum"]:
             result["last_week"] = last_week_aggregated["sum"]
 
         # today
-        today_aggregated = invoices.filter(date=today).aggregate(sum=Sum('sum'))
+        today_aggregated = invoices.filter(date=today).aggregate(sum=Sum("sum"))
         result["today"] = 0
         if today_aggregated["sum"]:
             result["today"] = today_aggregated["sum"]
@@ -210,7 +210,7 @@ class Shop(BaseAbstractModel):
     def _get_total_invoices_all_time(self) -> float:
         invoices: QuerySet[Invoice] = Invoice.objects.filter(
             Q(shop=self.id) &
-            Q(payment__received_amount__gt=0)
+            Q(payment__received_amount__gt=0),
         ).annotate(
             estimated_price=(
                 (
@@ -220,7 +220,7 @@ class Shop(BaseAbstractModel):
                 / (10 ** PRICE_DECIMALS)
             ),
         )
-        aggregated_invoices = invoices.aggregate(sum=Sum('estimated_price'))
+        aggregated_invoices = invoices.aggregate(sum=Sum("estimated_price"))
         total_sum = 0
         if aggregated_invoices["sum"]:
             total_sum = aggregated_invoices["sum"]
@@ -230,7 +230,7 @@ class Shop(BaseAbstractModel):
     def get_total_invoices_currency(self, since: date, until: date) -> QuerySet[Invoice]:
         invoices: QuerySet[Invoice] = Invoice.objects.filter(
             Q(shop=self.id) &
-            Q(payment__received_amount__gt=0)
+            Q(payment__received_amount__gt=0),
         ).annotate(
             date=Trunc("created_at", "day"),
         ).filter(
@@ -245,10 +245,10 @@ class Shop(BaseAbstractModel):
                 / (10 ** PRICE_DECIMALS)
             ),
         ).values(
-            "payment__currency"
+            "payment__currency",
         ).annotate(
             sum=Sum("estimated_price"),
-            currency=F("payment__currency__name")
+            currency=F("payment__currency__name"),
         )
 
         total = 0
@@ -257,7 +257,7 @@ class Shop(BaseAbstractModel):
             total = invoices_total["total_value"]
 
         invoices_annotated = invoices.annotate(
-            percentage=(F("sum") * Value(100, output_field=DecimalField())) / Value(total, output_field=DecimalField())
+            percentage=(F("sum") * Value(100, output_field=DecimalField())) / Value(total, output_field=DecimalField()),
         )
 
         return invoices_annotated
