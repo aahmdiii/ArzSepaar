@@ -1,14 +1,10 @@
-@import "../../../../../styles/variables/variables";
-@import "../../../../../styles/variables/mixins";
+@import "../../../styles/variables/variables";
+@import "../../../styles/variables/mixins";
 
 .container {
   display: flex;
   width: calc(100% - 3rem);
   flex-direction: column;
-  height: 150px;
-  padding: 0 1.5rem;
-  margin-bottom: 5px;
-  border-bottom: 1px solid var(--light-border-color);
 }
 
 .title{
@@ -32,7 +28,7 @@
 }
 
 .currencySymbol{
-  @include smallMedium;
+  @include xLargeMedium;
 
   margin: 2px 0 10px 0;
   color: var(--text-color);

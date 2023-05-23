@@ -2,7 +2,7 @@ import React from 'react';
 import { CoinColors } from '../../../../../configs/consts';
 import { IMG } from '../../../../../helpers/images';
 import useWindowDimensions from '../../../../../helpers/windowDimensions';
-import BoxPercentage from './BoxPercentage';
+import BoxPercentage from '../../../../../components/elements/BoxPercentage';
 import styles from './index.module.scss';
 
 const tableHead = [

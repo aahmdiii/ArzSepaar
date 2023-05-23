@@ -21,7 +21,7 @@ export default function PanelContentWidget({
           {secValue !== -1 && (
             <div className={styles.display}>
               <div className={styles.altCurrency}>{secValue}</div>
-              <p className={`${styles.symbol} ${styles.symbolSmall}`}>$</p>
+              {/* <p className={`${styles.symbol} ${styles.symbolSmall}`}>$</p> */}
             </div>
           )}
         </div>

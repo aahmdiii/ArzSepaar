@@ -5,12 +5,13 @@ import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import Panel from './pages/Panel';
 import PaymentDetails from './pages/PaymentDetails';
 import Invoice from './pages/Invoice';
-import SelectShop from './pages/SelectShop';
+// import SelectShop from './pages/SelectShop';
 import NotFound from './pages/NotFound';
 import PanelContent from './pages/Panel/PanelContent';
 import PanelContentSettings from './pages/Panel/PanelContent/PanelContentSettings';
 import PanelContentAccount from './pages/Panel/PanelContent/PanelContentAccount';
 import Support from './pages/Support';
+import Chart from './pages/Panel/Analytics/BarChart';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
@@ -24,7 +25,7 @@ root.render(
         </Route>
         <Route exact path="/payment" element={<PaymentDetails />} />
         <Route exact path="/invoice" element={<Invoice />} />
-        <Route exact path="/pay" element={<SelectShop />} />
+        <Route exact path="/pay" element={<Chart />} />
         <Route exact path="/support" element={<Support />} />
         <Route path="*" element={<NotFound />} />
       </Routes>

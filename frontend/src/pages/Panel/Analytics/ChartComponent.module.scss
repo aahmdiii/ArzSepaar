@@ -1,0 +1,38 @@
+@import "../../../styles/variables/media";
+@import "../../../styles/variables/variables";
+@import "../../../styles/variables/mixins";
+
+.colorChart {
+  background-color: var(--panel-sidebar-background-color);
+  border-radius: 8px;
+}
+
+.bar {
+  width: 20px;
+}
+
+.buttonBar {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.areaButton {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px;
+  margin-left: 10px;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+}
+
+.clicked {
+  background-color: var(--chart-button);
+}
+
+.chartBarSvg {
+  stroke: var(--accent-color);
+}

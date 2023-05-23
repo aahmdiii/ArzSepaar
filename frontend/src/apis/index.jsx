@@ -21,6 +21,9 @@ import {
   CURRENCIES,
   GENERATE_INVOICE,
   INVOICES_SUPPORT,
+  TOTAL_INVOICES,
+  GET_SUMMARY,
+  NETWORK_PERCENTAGE_ANALYTICS,
 } from '../configs/urls';
 
 export const getShops = () => axios
@@ -49,6 +52,14 @@ export const getTransactions = (address) => axios
 
 export const getNetworkPercentage = (gt, lt) => axios
   .get(NETWORK_PERCENTAGE(gt, lt), { withCredentials: true })
+  .then((res) => res.data)
+  .catch((err) => {
+    if (err?.response?.data) return err.response.data;
+    return { status: 0, error: err };
+  });
+
+export const getNetworkPercentageAnalytics = () => axios
+  .get(NETWORK_PERCENTAGE_ANALYTICS(), { withCredentials: true })
   .then((res) => res.data)
   .catch((err) => {
     if (err?.response?.data) return err.response.data;
@@ -106,6 +117,16 @@ export const getInvoices = (
   .catch((err) => {
     throw (err);
   });
+
+export const totalInvoices = () => axios
+  .get(TOTAL_INVOICES(), {
+    withCredentials: true,
+  })
+  .then((res) => res.data);
+
+export const getSummary = () => axios
+  .get(GET_SUMMARY(), { withCredentials: true })
+  .then((res) => res.data);
 
 export const getInvoicesSupport = (
   shop,

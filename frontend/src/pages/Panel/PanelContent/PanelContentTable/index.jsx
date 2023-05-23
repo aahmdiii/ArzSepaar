@@ -4,7 +4,7 @@ import { PROVIDER_TRANSACTION_OPTIONS, PROVIDER_TRANSACTIONS_OPTIONS } from '../
 import PanelContentTableTab from '../../../../components/elements/PanelContentTableTab';
 import PanelContentTablePaymentsTab from './PanelContentTablePaymentsTab';
 import PanelContentTableStatisticsDetails from './PanelContentTableStatisticsDetails';
-import PanelContentTableStatisticsSection from './PanelContentTableStatisticsSection';
+import PanelContentTableStatisticsSection from '../../Analytics/TotalAmount';
 import Pagination from './pagination';
 import { getNetworkPercentage } from '../../../../apis';
 import styles from './index.module.scss';

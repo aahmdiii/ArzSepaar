@@ -41,9 +41,10 @@ export const SHOPS = () => `${BASE_URL()}/shops/`;
 export const TRANSACTIONS = (address) => `${BASE_URL()}/deposits/?payment=${address}`;
 export const PROFILE = () => `${BASE_URL()}/profile/`;
 export const NETWORK_PERCENTAGE = (gt) => `${BASE_URL()}/shops/${getShopId()}/network-percentage/?ordering=-created_at__gt=${gt}`;
+export const NETWORK_PERCENTAGE_ANALYTICS = () => `${BASE_URL()}/shops/${getShopId()}/total-invoices-currency/?since=&until=`;
 // `${BASE_URL()}/orders/network-percentage/?shop=${getShopId()}
 // &created_at__gt=${gt}&created_at__lt=${lt}`;
-export const ORDERS = (endpoint) => `${BASE_URL()}/shops/${getShopId()}/${endpoint}/`;
+export const ORDERS = (endpoint) => `${BASE_URL}/shops/${getShopId()}/${endpoint}/`;
 export const INVOICES_PER_PAGE = (shop, perPage, page, status, currency, walletAddress, reference, hash, fixedRate, feePaidByUser) => `${BASE_URL()}/invoices/?shop=${shop}&ordering=-created_at&limit=${perPage}&offset=${
   (page - 1) * perPage
 }&payment__currency=${currency}&reference=${reference}&payment__address=${walletAddress}
@@ -56,6 +57,8 @@ export const WITHDRAWALS_PER_PAGE = (shop, perPage, page, status, currency, refe
   (page - 1) * perPage
 }&currency__code=${currency}&payment__address=${reference}&order__status=${status}&created_at__gt=${startDateString}&created_at__lt=${endDateString}`;
 
+export const TOTAL_INVOICES = () => `${BASE_URL()}/shops/${getShopId()}/total-invoices-per-day/?since=&until=`;
+export const GET_SUMMARY = () => `${BASE_URL()}/shops/${getShopId()}/total-invoices-summary/`;
 export const SESSIONS = () => `${BASE_URL()}/sessions/?shop=${getShopId()}`;
 export const CREATE_WITH_PASSWORD = () => `${BASE_URL()}/shops/create-with-password/?shop=${getShopId()}`;
 export const UPDATE_WITH_PASSWORD_SHOP = (id) => `${BASE_URL()}/shops/${id}/update-with-password/`;

@@ -8,6 +8,7 @@ import {
   PROVIDER_PANEL_SUB_OPTIONS,
   PROVIDER_TRANSACTION_OPTIONS,
   PROVIDER_TRANSACTIONS_OPTIONS,
+  PROVIDER_ANALYTICS_OPTIONS,
 } from '../../../configs/consts';
 import Footer from '../../../components/elements/MainFooter';
 import { getStatistics } from '../../../apis';
@@ -18,22 +19,24 @@ import styles from './index.module.scss';
 import Wallet from '../Wallet';
 import Button from '../../../components/elements/Button';
 import ArrowRight from '../../../media/svg/green-arrow-right.svg';
+import Analytics from '../Analytics';
 
 export default function PanelContent({ selectedItem, typePanel }) {
-  const [monthly, setMonthly] = useState(0);
   const [total, setTotal] = useState(0);
   const { defaultShop } = useSelector((state) => state.app);
 
   useEffect(() => {
-    getStatistics('monthly-average').then((res) => {
-      setMonthly(res.average);
-    });
+    // getStatistics('monthly-average').then((res) => {
+    //   setMonthly(res.average);
+    // });
     getStatistics('balance').then((res) => {
       setTotal(res?.balance || 0);
     });
   }, [defaultShop]);
 
   const [selectedTab, setSelectedTab] = useState(PROVIDER_TRANSACTION_OPTIONS[0].value);
+  const [selectedAnalyticsTab,
+    setSelectedAnalyticsTab] = useState(PROVIDER_ANALYTICS_OPTIONS[0].value);
   const [selectedTabTransaction,
     setSelectedTabTransaction] = useState(PROVIDER_TRANSACTIONS_OPTIONS[0].value);
   const [withdrawTab, setWithdrawTab] = useState(false);
@@ -106,24 +109,9 @@ export default function PanelContent({ selectedItem, typePanel }) {
       )}
       {selectedItem === PROVIDER_PANEL_OPTIONS[4].value && (
         <div className={styles.size}>
-          <div className={styles.wrapperCustom}>
-            <div className={styles.widgetWrapper}>
-              <PanelContentWidget
-                title="Total amount received"
-                value={total}
-                currencyLocale="en-US"
-                secValue={-1}
-                withMargin
-              />
-              <div className={`${styles.widgetDivider} display-small-up`} />
-              <PanelContentWidget title="Average per month" value={monthly} currencyLocale="en-US" secValue={-1} />
-            </div>
-          </div>
-          <PanelContentTable
-            title="Income analysis"
-            selectedTab={selectedTab}
-            setSelectedTab={setSelectedTab}
-            stateType={selectedItem}
+          <Analytics
+            selectedTab={selectedAnalyticsTab}
+            setSelectedTab={setSelectedAnalyticsTab}
           />
         </div>
       )}

@@ -1,6 +1,6 @@
 import React from 'react';
 import ReactTooltip from 'react-tooltip';
-import { CoinColors } from '../../../../../../configs/consts';
+import { CoinColorsName } from '../../../../configs/consts';
 import TooltipNetwork from './TooltipNetwork';
 import styles from './index.module.scss';
 
@@ -14,8 +14,8 @@ export default function BoxMultiPercentage({ data }) {
             data-for="soclose"
             data-tip={index}
             className={styles.coinStatics}
-            key={item.currency_code + item.network_name}
-            style={{ width: `${item.percent}%`, height: '100%', backgroundColor: CoinColors[item.currency_code] }}
+            key={item.currency + item.currency}
+            style={{ width: `${item.percentage}%`, height: '100%', backgroundColor: CoinColorsName[item.currency] }}
           />
           <ReactTooltip
             className={styles.reactTooltipContainer}

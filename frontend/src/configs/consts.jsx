@@ -30,16 +30,15 @@ export const PROVIDER_PANEL_SUB_OPTIONS = [
 
 export const PROVIDER_TRANSACTION_OPTIONS = [
   { type: 'Provider', value: 'Payments links' },
-  { type: 'Provider', value: 'Donation' },
-  { type: 'Provider', value: 'Subscriptions' },
-  { type: 'Provider', value: 'POS Terminal link' },
-  { type: 'Provider', value: 'Mass Payouts' },
+];
+
+export const PROVIDER_ANALYTICS_OPTIONS = [
+  { type: 'Provider', value: 'Payment statistics' },
+  { type: 'Provider', value: 'Currency statistics' },
 ];
 
 export const PROVIDER_TRANSACTIONS_OPTIONS = [
   { type: 'Provider', value: 'Payments' },
-  { type: 'Provider', value: 'Conversions' },
-  { type: 'Provider', value: 'Withdrawals' },
 ];
 
 export const PROVIDER_SETTINGS_OPTIONS = [
@@ -157,6 +156,24 @@ export const CoinColors = {
   XRP: '#23292F',
   TRX: '#EB0029',
   USDT: '#26A17B',
+  USDC: '#2675CA',
+  ZEC: '#E5AB24',
+};
+
+export const CoinColorsName = {
+  BTC: '#F7931A',
+  BCH: '#0AC18E',
+  BNB: '#FBC132',
+  BUSDBEP20: '#F0B90B',
+  DASH: '#008DE4',
+  DOGE: '#BA9F33',
+  ETH: '#C7C7C6',
+  LTC: '#345D9D',
+  XMR: '#FF6600',
+  XRP: '#23292F',
+  TRX: '#EB0029',
+  USDTERC20: '#26A17B',
+  USDTTRC20: '#26A17B',
   USDC: '#2675CA',
   ZEC: '#E5AB24',
 };
