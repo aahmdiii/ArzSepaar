@@ -143,29 +143,6 @@ export default function SettingsShopSettings() {
           {profile?.token}
         </button>
       </ContainerBox>
-      {/* <ContainerBox */}
-      {/*  title="Financial settings" */}
-      {/*  subTitle={"Here you can choose what types of notifications you'd like to receive"} */}
-      {/*  id="financial" */}
-      {/* > */}
-      {/*  <div className={styles.divider} /> */}
-      {/*  <div className={styles.shopTitle}>Callback URL</div> */}
-      {/*  <div className={styles.url}> */}
-      {/*    <InputField */}
-      {/*      title="Callback URL" */}
-      {/*      placeholder={defaultShop?.webhook_url} */}
-      {/*      wide */}
-      {/*      readOnly */}
-      {/*    /> */}
-      {/*  </div> */}
-      {/*  <button */}
-      {/*    type="button" */}
-      {/*    className={`${styles.shopIDAction} ${styles.edit}`} */}
-      {/*    onClick={() => setUrlPopup(true)} */}
-      {/*  > */}
-      {/*    Edit */}
-      {/*  </button> */}
-      {/* </ContainerBox> */}
       {urlPopup && (
         <WithInputPopup
           setIsOpen={setUrlPopup}
