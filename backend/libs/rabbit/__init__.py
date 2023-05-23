@@ -109,8 +109,11 @@ class RabbitAdapter:
                     f"queue={method.routing_key} message={body_str} error={e}",
                 )
                 if (
-                    properties.headers.get("x-death") is None
-                    or properties.headers.get("x-death")[0].get("count") < 5
+                    properties.headers
+                    and (
+                        properties.headers.get("x-death") is None
+                        or properties.headers.get("x-death")[0].get("count") < 5
+                    )
                 ):
                     channel.basic_reject(method.delivery_tag, requeue=False)
                 else:
