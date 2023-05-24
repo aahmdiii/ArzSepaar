@@ -4,7 +4,7 @@ python_sources(
         "backend/srvs/gateway/gateway/crypto/fixtures",
         "backend/srvs/gateway/gateway/crypto/management/commands",
         "backend/libs/rabbit",
-        "backend/clients/binance_api",
+        "backend/clients/binance",
         "backend/clients/extractor",
     ],
 )
