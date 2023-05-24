@@ -1,33 +1,25 @@
-# sun
+# Zion: A New Generation Digital Bank
 
-create a virtualenv and install dependencies:
+In this project, we are combining
+[microservices](https://en.wikipedia.org/wiki/Microservices) architecture with
+the [monorepo](https://en.wikipedia.org/wiki/Monorepo) pattern. That is, we have
+all the microservices and frontend code in this repository.
+
+We utilize [Pants](https://www.pantsbuild.org) to develop both frontend and
+backend code, and you can always use
+[Docker Compose](https://docs.docker.com/compose) to run everything.
+
+## Build and Run
+
+You can simply build everything with a single Pants command:
 
 ```shell
-python -m venv venvs/bitcoin_api
-venvs/bitcoin_api/bin/python -m pip install -r sun/srvs/bitcoin_api/requirements.txt
-venvs/bitcoin_api/bin/python -m pip install -r sun/libs/bitcoin/requirements.txt
+pants build ::
 ```
 
-build and run a service:
+after Pants build everything you can then run the whole system with one docker
+command:
 
 ```shell
-./pants run sun/srvs/bitcoin_api:run
-```
-
-build docker image:
-
-```shell
-./pants package sun/srvs/bitcoin_api:docker
-```
-
-run a container:
-
-```shell
-docker run --rm -p 80:80 --env-file .env --name bitcoin-api ghcr.io/solarina/bitcoin-api
-```
-
-publish image:
-
-```shell
-./pants publish sun/srvs/bitcoin_api:docker
+docker compose up
 ```
