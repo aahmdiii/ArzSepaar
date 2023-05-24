@@ -1297,12 +1297,12 @@ class Block(BaseAbstractModel):
     )
 
     def publish_active_payments(self):
-        date = str(self.date - timedelta(minutes=15))
         payments = Payment.objects.filter(
             currency__network=self.network,
-            due_date__gt=date,
+            due_date__gt=self.date,
             received_amount=0,
             expired_at__isnull=True,
+            transactions__isnull=True,
         )
         active_wallets = []
         for payment in payments:
