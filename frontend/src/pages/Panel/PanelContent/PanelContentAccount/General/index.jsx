@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ToastContainer, toast } from 'react-toastify';
 import Button from '../../../../../components/elements/Button';
-// import ContainerBox from '../../../../../components/elements/ContainerBox';
 import InputField from '../../../../../components/elements/InputField';
 import Modal from '../../../Modal';
 import { generateToken, getProfile, updateWithPass } from '../../../../../apis';
@@ -72,9 +71,6 @@ export default function General() {
     });
   };
 
-  // const changePassPage = () => {
-  //   window.location.href = 'https://zion.ae/password_change/';
-  // };
   useEffect(() => {
     getProfileInfo();
   }, []);
@@ -153,14 +149,6 @@ export default function General() {
           Edit
         </button>
       </div>
-      {/* <ContainerBox */}
-      {/*  title="Password" */}
-      {/*  subTitle="We recommend to change your password
-      at least once in a few months for security reasons" */}
-      {/*  id="password" */}
-      {/* > */}
-      {/*  <Button title="Change password" onClick={changePassPage} /> */}
-      {/* </ContainerBox> */}
       {APIKeyPopup && (
         <AlertPopup
           setIsOpen={showApiKeyPopup}

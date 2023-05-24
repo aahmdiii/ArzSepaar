@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { getSessions } from '../../../../apis';
 import ContainerBox from '../../../../components/elements/ContainerBox';
-import Table from './Table';
+import Table from '../PanelContentAccount/Security/Table';
 import useWindowDimensions from '../../../../helpers/windowDimensions';
 import styles from './SettingsSecurity.module.scss';
 

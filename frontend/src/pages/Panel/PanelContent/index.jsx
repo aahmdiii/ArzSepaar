@@ -26,9 +26,6 @@ export default function PanelContent({ selectedItem, typePanel }) {
   const { defaultShop } = useSelector((state) => state.app);
 
   useEffect(() => {
-    // getStatistics('monthly-average').then((res) => {
-    //   setMonthly(res.average);
-    // });
     getStatistics('balance').then((res) => {
       setTotal(res?.balance || 0);
     });

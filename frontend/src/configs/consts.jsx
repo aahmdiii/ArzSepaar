@@ -50,7 +50,8 @@ export const PROVIDER_SETTINGS_OPTIONS = [
 ];
 export const PROVIDER_ACCOUNTS_OPTIONS = [
   { type: 'Provider', id: 1, value: 'General' },
-  { type: 'Provider', id: 2, value: 'Shops' },
+  { type: 'Provider', id: 2, value: 'Security' },
+  { type: 'Provider', id: 3, value: 'Shops' },
 ];
 
 export const PROVIDER_PAYMENT_METHODS = [

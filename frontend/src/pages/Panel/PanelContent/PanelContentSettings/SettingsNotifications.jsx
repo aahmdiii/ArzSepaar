@@ -1,7 +1,7 @@
 import React from 'react';
 import ContainerBox from '../../../../components/elements/ContainerBox';
 import DropDownList from '../../../../components/elements/DropDownList';
-import Table from './Table';
+import Table from '../PanelContentAccount/Security/Table';
 
 const tableHead = [
   { item: 'typeOfNotification', title: 'Type of notification', flex: 2 },
