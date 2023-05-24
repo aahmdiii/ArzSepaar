@@ -2,7 +2,7 @@ from backend.libs.rabbit import RabbitAdapter, RabbitConnection
 from backend.types import ActiveWallet, Block
 
 
-class AsyncExtractorAdapter:
+class AsyncExtractorClient:
     def __init__(self, rabbit_url: str, queue: str) -> None:
         rabbit_connection = RabbitConnection(url=rabbit_url)
         self.rabbit = RabbitAdapter(

@@ -1,5 +1,5 @@
-from backend.adapters.binance_api import BinanceApiAdapter
-from backend.adapters.gateway import GatewayAdapter
+from backend.clients.binance import BinanceClient
+from backend.clients.gateway import GatewayClient
 from backend.libs.log import log
 from backend.libs.rabbit import (
     RabbitAdapter,
@@ -24,8 +24,8 @@ validate_withdraw_queue = RabbitAdapter(
     queue=VALIDATE_WITHDRAW_RABBIT_QUEUE,
 )
 
-binance = BinanceApiAdapter(BINANCE_API_URL)
-gateway = GatewayAdapter(api_url=GATEWAY_URL)
+binance = BinanceClient(BINANCE_API_URL)
+gateway = GatewayClient(api_url=GATEWAY_URL)
 
 
 def post_withdraw_request(withdrawal: dict):

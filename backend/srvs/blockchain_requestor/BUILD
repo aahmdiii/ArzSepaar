@@ -3,7 +3,7 @@ python_sources(
     dependencies=[
         "//:poetry#environs",
         "backend/types",
-        "backend/adapters/blockchain",
+        "backend/clients/blockchain",
         "backend/libs/rabbit",
         "backend/libs/log",
     ],

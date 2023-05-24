@@ -1,10 +1,10 @@
 from time import sleep
 
-from backend.adapters.gateway import GatewayAdapter
+from backend.clients.gateway import GatewayClient
 from backend.libs.log import log
 from backend.srvs.scheduler.settings import GATEWAY_URL
 
-gateway = GatewayAdapter(api_url=GATEWAY_URL)
+gateway = GatewayClient(api_url=GATEWAY_URL)
 
 
 def main():

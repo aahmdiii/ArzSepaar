@@ -1,7 +1,7 @@
-from backend.adapters.blockchain import (
-    BlockchainAdapter,
+from backend.clients.blockchain import (
+    BlockchainClient,
 )
-from backend.adapters.gateway import AsyncGatewayAdapter
+from backend.clients.gateway import AsyncGatewayClient
 from backend.libs.log import log
 from backend.libs.rabbit import RabbitAdapter, RabbitConnection
 from backend.srvs.extractor.settings import (
@@ -11,11 +11,11 @@ from backend.srvs.extractor.settings import (
     WALLET_QUEUE,
 )
 
-async_gateway = AsyncGatewayAdapter(
+async_gateway = AsyncGatewayClient(
     rabbit_url=RABBIT_URL,
     queue=GATEWAY_QUEUE,
 )
-blockchain = BlockchainAdapter(api_url=BLOCKCHAIN_API_URL)
+blockchain = BlockchainClient(api_url=BLOCKCHAIN_API_URL)
 rabbit_connection = RabbitConnection(url=RABBIT_URL)
 rabbit = RabbitAdapter(
     connection=rabbit_connection,

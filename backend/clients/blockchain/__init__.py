@@ -22,7 +22,7 @@ class BlockNotValidated(Exception):
     pass
 
 
-class BlockchainAdapter:
+class BlockchainClient:
     def __init__(self, api_url: str) -> None:
         if "http" not in api_url:
             api_url = f"http://{api_url}"
@@ -76,7 +76,7 @@ class BlockchainAdapter:
         return result
 
 
-class AsyncBlockchainAdapter:
+class AsyncBlockchainClient:
     def __init__(self, rabbit_url: str, queue: str) -> None:
         rabbit_connection = RabbitConnection(url=rabbit_url)
         self.rabbit = RabbitAdapter(

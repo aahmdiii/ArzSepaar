@@ -1,4 +1,4 @@
-from backend.adapters.gateway import GatewayAdapter
+from backend.clients.gateway import GatewayClient
 from backend.libs.log import log
 from backend.libs.networks.http import HTTPError
 from backend.libs.rabbit import RabbitAdapter, RabbitConnection
@@ -9,7 +9,7 @@ from backend.srvs.gateway_requestor.settings import (
 )
 from backend.types import HeightTransaction, Request
 
-gateway = GatewayAdapter(api_url=GATEWAY_URL)
+gateway = GatewayClient(api_url=GATEWAY_URL)
 rabbit_connection = RabbitConnection(url=RABBIT_URL)
 rabbit = RabbitAdapter(
     connection=rabbit_connection,

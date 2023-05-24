@@ -1,10 +1,10 @@
 from datetime import datetime
 
-from backend.adapters.blockchain import (
-    BlockchainAdapter,
+from backend.clients.blockchain import (
+    BlockchainClient,
 )
-from backend.adapters.gateway import (
-    AsyncGatewayAdapter,
+from backend.clients.gateway import (
+    AsyncGatewayClient,
 )
 from backend.libs.log import log
 from backend.libs.rabbit import (
@@ -26,11 +26,11 @@ from backend.types import (
     TimedTransaction,
 )
 
-gateway = AsyncGatewayAdapter(
+gateway = AsyncGatewayClient(
     rabbit_url=RABBIT_URL,
     queue=GATEWAY_REQUESTS_QUEUE,
 )
-blockchain = BlockchainAdapter(
+blockchain = BlockchainClient(
     api_url=BLOCKCHAIN_API_URL,
 )
 rabbit_connection = RabbitConnection(

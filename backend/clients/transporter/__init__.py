@@ -1,10 +1,11 @@
 from backend.libs.rabbit import RabbitAdapter, RabbitConnection
+from backend.types import TimedTransaction
 
 
-class HookerAdapter:
+class TransporterClient:
     def __init__(self, rabbit_url: str, queue: str) -> None:
         rabbit_connection = RabbitConnection(rabbit_url)
         self.rabbit = RabbitAdapter(rabbit_connection, queue)
 
-    def publish_hook(self, hook: dict) -> None:
-        self.rabbit.publish(hook)
+    def transfer_transaction(self, transaction: TimedTransaction) -> None:
+        self.rabbit.publish(transaction)

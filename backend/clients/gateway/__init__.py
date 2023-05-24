@@ -23,7 +23,7 @@ class PaymentFilter(TypedDict, total=False):
     received_amount: int
 
 
-class GatewayAdapter:
+class GatewayClient:
     _currencies = {}
     _networks = {}
 
@@ -209,7 +209,7 @@ class GatewayAdapter:
         self.rest.post(url="_api/coins/update-prices/")
 
 
-class AsyncGatewayAdapter:
+class AsyncGatewayClient:
     def __init__(self, rabbit_url: str, queue: str) -> None:
         rabbit_connection = RabbitConnection(url=rabbit_url)
         self.rabbit = RabbitAdapter(

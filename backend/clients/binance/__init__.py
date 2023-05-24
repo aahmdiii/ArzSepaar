@@ -12,7 +12,7 @@ class BinanceConnectionError(Exception):
     pass
 
 
-class BinanceApiAdapter:
+class BinanceClient:
     def __init__(self, binance_api_url: str, cache_ttl: int = 600, price_decimals=10) -> None:
         self.rest = Rest(base_url=binance_api_url)
         self.price_decimals = price_decimals

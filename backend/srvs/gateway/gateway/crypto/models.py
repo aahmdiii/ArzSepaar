@@ -41,9 +41,9 @@ from django.db.models.functions import Trunc
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 
-from backend.adapters.blockchain import AsyncBlockchainAdapter, BlockchainAdapter
-from backend.adapters.extractor import AsyncExtractorAdapter
-from backend.adapters.hooker import HookerAdapter
+from backend.clients.blockchain import AsyncBlockchainClient, BlockchainClient
+from backend.clients.extractor import AsyncExtractorClient
+from backend.clients.hooker import HookerClient
 from backend.srvs.gateway.gateway.account.models import User
 from backend.srvs.gateway.gateway.crypto.exceptions import (
     DustTransaction,
@@ -68,7 +68,7 @@ from backend.srvs.gateway.gateway.crypto.settings import (
 from backend.srvs.gateway.gateway.crypto.utils import random_reference
 from backend.types import HeightTransaction
 
-hooker = HookerAdapter(rabbit_url=RABBIT_URL, queue=HOOKER_QUEUE)
+hooker = HookerClient(rabbit_url=RABBIT_URL, queue=HOOKER_QUEUE)
 
 
 class BaseAbstractModel(Model):
@@ -340,21 +340,21 @@ class Network(BaseAbstractModel):
         return (self.name,)
 
     @property
-    def async_blockchain_adapter(self) -> AsyncBlockchainAdapter:
-        return AsyncBlockchainAdapter(
+    def async_blockchain_client(self) -> AsyncBlockchainClient:
+        return AsyncBlockchainClient(
             rabbit_url=RABBIT_URL,
             queue=f"{self.native_coin.code.lower()}-requests",
         )
 
     @property
-    def blockchain_adapter(self) -> BlockchainAdapter:
-        return BlockchainAdapter(
+    def blockchain_client(self) -> BlockchainClient:
+        return BlockchainClient(
             api_url=self.api,
         )
 
     @property
-    def async_extractor_adapter(self) -> AsyncExtractorAdapter:
-        return AsyncExtractorAdapter(
+    def async_extractor_client(self) -> AsyncExtractorClient:
+        return AsyncExtractorClient(
             rabbit_url=RABBIT_URL,
             queue=f"{self.native_coin.code.lower()}-wallets",
         )
@@ -440,12 +440,12 @@ class Currency(BaseAbstractModel):
         return self.network.native_coin == self.coin
 
     @property
-    def async_blockchain_adapter(self) -> AsyncBlockchainAdapter:
-        return self.network.async_blockchain_adapter
+    def async_blockchain_client(self) -> AsyncBlockchainClient:
+        return self.network.async_blockchain_client
 
     @property
-    def blockchain_adapter(self) -> BlockchainAdapter:
-        return self.network.blockchain_adapter
+    def blockchain_client(self) -> BlockchainClient:
+        return self.network.blockchain_client
 
 
 class Exchange(Model):
@@ -897,12 +897,12 @@ class Payment(BaseAbstractModel):
         return len(self.transactions.filter(type=4))
 
     @property
-    def async_blockchain_adapter(self) -> AsyncBlockchainAdapter:
-        return self.currency.async_blockchain_adapter
+    def async_blockchain_client(self) -> AsyncBlockchainClient:
+        return self.currency.async_blockchain_client
 
     @property
-    def blockchain_adapter(self) -> BlockchainAdapter:
-        return self.currency.blockchain_adapter
+    def blockchain_client(self) -> BlockchainClient:
+        return self.currency.blockchain_client
 
     @property
     def balance(self) -> int:
@@ -933,7 +933,7 @@ class Payment(BaseAbstractModel):
                 "currency": self.currency.name,
                 "private_key": self.private_key,
             }
-            self.async_blockchain_adapter.send_transaction(transaction)
+            self.async_blockchain_client.send_transaction(transaction)
 
     def loan(self):
         if self.currency.native:
@@ -948,7 +948,7 @@ class Payment(BaseAbstractModel):
                 "amount": int(self.currency.network.loan_amount),
                 "currency": native_currency.name,
             }
-            self.async_blockchain_adapter.send_bank_transaction(transaction)
+            self.async_blockchain_client.send_bank_transaction(transaction)
 
     def transfer_or_loan(self):
         if self.currency.native:
@@ -965,7 +965,7 @@ class Payment(BaseAbstractModel):
         native_currency = Currency.objects.get(
             coin=self.currency.network.native_coin,
         )
-        balance = self.blockchain_adapter.get_balance(self.address)
+        balance = self.blockchain_client.get_balance(self.address)
         if balance > 0:
             transaction = {
                 "sender": self.address,
@@ -974,7 +974,7 @@ class Payment(BaseAbstractModel):
                 "currency": native_currency.name,
                 "private_key": self.private_key,
             }
-            self.async_blockchain_adapter.send_transaction(transaction)
+            self.async_blockchain_client.send_transaction(transaction)
 
     @property
     def dust(self) -> bool:
@@ -1081,7 +1081,7 @@ class Payment(BaseAbstractModel):
     def get_wallet(currency: Currency) -> dict:
         if not FAKE_WALLET:
             try:
-                wallet = currency.blockchain_adapter.get_wallet()
+                wallet = currency.blockchain_client.get_wallet()
             except requests.exceptions.ConnectionError:
                 raise ServiceUnavailable(
                     detail=f"{currency.network.name} API is unavailable",
@@ -1097,7 +1097,7 @@ class Payment(BaseAbstractModel):
         if self.method == Payment.Method.MOCK:
             return
 
-        transactions = self.blockchain_adapter.get_transactions(
+        transactions = self.blockchain_client.get_transactions(
             self.address,
         )
 
@@ -1315,7 +1315,7 @@ class Block(BaseAbstractModel):
             return
 
         network: Network = self.network
-        network.async_extractor_adapter.public_active_wallet(
+        network.async_extractor_client.public_active_wallet(
             {
                 "height": self.height,
                 "time": int(self.date.timestamp()),
@@ -1341,7 +1341,7 @@ class Block(BaseAbstractModel):
         for payment in payments:
             payment: Payment = payment
             for transaction in payment.transactions.filter(type=Transaction.Type.DEPOSIT):
-                txs: list[HeightTransaction] = payment.blockchain_adapter.get_transaction(
+                txs: list[HeightTransaction] = payment.blockchain_client.get_transaction(
                     transaction.transaction_hash,
                 )
                 for tx in txs:

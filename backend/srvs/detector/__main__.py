@@ -1,9 +1,9 @@
 from time import sleep
 
-from backend.adapters.blockchain import (
-    BlockchainAdapter,
+from backend.clients.blockchain import (
+    BlockchainClient,
 )
-from backend.adapters.gateway import AsyncGatewayAdapter
+from backend.clients.gateway import AsyncGatewayClient
 from backend.libs.redis import RedisAdapter
 from backend.srvs.detector.settings import (
     BLOCK_TIME,
@@ -15,16 +15,16 @@ from backend.srvs.detector.settings import (
     REDIS_URL,
 )
 
-blockchain = BlockchainAdapter(api_url=BLOCKCHAIN_API_URL)
-async_gateway = AsyncGatewayAdapter(
+blockchain = BlockchainClient(api_url=BLOCKCHAIN_API_URL)
+gateway = AsyncGatewayClient(
     rabbit_url=RABBIT_URL,
     queue=GATEWAY_QUEUE,
 )
-redis_adapter = RedisAdapter(REDIS_URL)
+redis = RedisAdapter(REDIS_URL)
 
 
 def main():
-    last = redis_adapter.get(NETWORK)
+    last = redis.get(NETWORK)
 
     last_height = 0
     last_time = 0
@@ -51,8 +51,8 @@ def main():
                 "height": last_height,
                 "network": NETWORK,
             })
-        async_gateway.create_block(blocks)
-        redis_adapter.set(NETWORK, {
+        gateway.create_block(blocks)
+        redis.set(NETWORK, {
             "last_height": last_height,
             "last_time": last_time,
         })

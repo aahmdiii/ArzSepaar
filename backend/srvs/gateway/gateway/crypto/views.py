@@ -33,7 +33,7 @@ from rest_framework.viewsets import (
     ReadOnlyModelViewSet,
 )
 
-from backend.adapters.blockchain import BlockchainAdapter
+from backend.clients.blockchain import BlockchainClient
 from backend.libs.coinmarketcap import CoinMarketCapAdapter
 from backend.libs.rabbit import (
     RabbitAdapter,
@@ -111,7 +111,7 @@ from backend.srvs.gateway.gateway.crypto.settings import (
 )
 
 # region helpers
-# TODO: replace these with microservices adapter
+# TODO: replace these with microservices clients
 rabbit_connection = RabbitConnection(url=RABBIT_URL)
 withdraw_queue = RabbitAdapter(
     connection=rabbit_connection,
@@ -260,7 +260,7 @@ class CurrencyViewSet(ModelViewSet):
             disable=False,
         )
         for currency in currencies:
-            blockchain = currency.blockchain_adapter
+            blockchain = currency.blockchain_client
             fee_amount = blockchain.get_fee(currency.name.upper())
             currency.fee = fee_amount
             currency.save()
@@ -1042,8 +1042,8 @@ class ProviderInvoiceViewSet(ReadOnlyModelViewSet):
 
         invoice: Invoice = self.get_queryset().get(pk=pk)
 
-        blockchain_adapter: BlockchainAdapter = invoice.payment.blockchain_adapter
-        txs_info = blockchain_adapter.get_transaction(validated_data["tx_hash"])
+        blockchain: BlockchainClient = invoice.payment.blockchain_client
+        txs_info = blockchain.get_transaction(validated_data["tx_hash"])
 
         currency = Currency.objects.get(name=txs_info[0]["currency"])
         for tx in txs_info:
