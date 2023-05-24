@@ -14,7 +14,7 @@ jobs:
     steps:
       - name: Set variables
         run: |
-          echo "CI_IMAGE_TAG=dev-`echo ${GITHUB_SHA} | cut -c1-8`" >> $GITHUB_ENV
+          echo "CI_IMAGE_TAG=${GITHUB_REF##*/}" >> $GITHUB_ENV
           echo "CI_IMAGE_TAG_LATEST=dev-latest" >> $GITHUB_ENV
       - name: Checkout the repo
         uses: actions/checkout@v3
