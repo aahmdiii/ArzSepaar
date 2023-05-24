@@ -34,13 +34,13 @@ docker compose up
 
 ## Links
 
-| Name    | Environment | URL                                         |
-|---------|-------------|---------------------------------------------|
+|  Name   | Environment | URL                                         |
+|:-------:|:-----------:|---------------------------------------------|
 | website | production  | https://zion.ae/                            |
 | grafana | production  | https://zion-grafana.devastation.ru/        |
-| admin   | production  | https://zion-admin.devastation.ru/          |
+|  admin  | production  | https://zion-admin.devastation.ru/          |
 | rabbit  | production  | https://zion-rabbitmq-admin.devastation.ru/ |
-| website | stage       | https://stage-zion.devastation.ru/          |
-| admin   | stage       | https://stage-zion-admin.devastation.ru/    |
+| website |    stage    | https://stage-zion.devastation.ru/          |
+|  admin  |    stage    | https://stage-zion-admin.devastation.ru/    |
 | website | development | https://dev-zion.devastation.ru/            |
-| admin   | development | https://dev-zion-admin.devastation.ru/      |
+|  admin  | development | https://dev-zion-admin.devastation.ru/      |
