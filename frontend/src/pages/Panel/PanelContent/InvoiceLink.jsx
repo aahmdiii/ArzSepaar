@@ -1,22 +1,22 @@
 import React from 'react';
-import style from './PaymentLink.module.scss';
+import style from './InvoiceLink.module.scss';
 import Button from '../../../components/elements/Button';
 
-export default function PaymentLink() {
+export default function InvoiceLink() {
   return (
     <div className={style.container}>
       <div className={style.paymentLink}>
         <span className={style.topText}>
-          Create payment link
+          Create invoice link
         </span>
         <Button title="Create" style={{ backgroundColor: '#65B567', color: 'white' }} />
       </div>
       <div className={style.createText}>
-        Here you can create a payment link and share it with your customer.
+        Here you can create a invoice link and share it with your customer.
         This can be used in case they
-        didn&apos;t pay enough by using regular payment tools.
+        didn&apos;t pay enough by using regular invoice tools.
         <span>
-          How to create payment link?
+          How to create invoice link?
         </span>
       </div>
     </div>

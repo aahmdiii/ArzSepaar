@@ -1,7 +1,7 @@
 export const PROVIDER_PANEL_OPTIONS = [
   { type: 'Provider', value: 'Start' },
   { type: 'Provider', value: 'Wallet' },
-  { type: 'Provider', value: 'Payment tools' },
+  { type: 'Provider', value: 'Invoice tools' },
   { type: 'Provider', value: 'Transactions' },
   { type: 'Provider', value: 'Analytics' },
   { type: 'Provider', value: 'Affiliate program' },
@@ -29,7 +29,7 @@ export const PROVIDER_PANEL_SUB_OPTIONS = [
 ];
 
 export const PROVIDER_TRANSACTION_OPTIONS = [
-  { type: 'Provider', value: 'Payments links' },
+  { type: 'Provider', value: 'Invoice links' },
 ];
 
 export const PROVIDER_ANALYTICS_OPTIONS = [

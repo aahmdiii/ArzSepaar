@@ -8,7 +8,7 @@ import PanelContentTableStatisticsSection from '../../Analytics/TotalAmount';
 import Pagination from './pagination';
 import { getNetworkPercentage } from '../../../../apis';
 import styles from './index.module.scss';
-import PaymentLink from '../PaymentLink';
+import InvoiceLink from '../InvoiceLink';
 import Transactions from '../Transactions';
 
 export default function PanelContentTable({
@@ -46,13 +46,13 @@ export default function PanelContentTable({
     });
   }, [defaultShop, dateGt, dateLt]);
 
-  if (stateType === 'Payment tools') {
+  if (stateType === 'Invoice tools') {
     // eslint-disable-next-line no-param-reassign
-    typePanel = 'Payment tools';
+    typePanel = 'Invoice tools';
   }
   return (
     <div className={styles.container}>
-      {(stateType === 'Payment tools') && (
+      {(stateType === 'Invoice tools') && (
         <div className={styles.tabContainer}>
           <div className={styles.tabWrapper}>
             <PanelContentTableTab
@@ -66,8 +66,8 @@ export default function PanelContentTable({
         </div>
       )}
       <div className={styles.wrapper}>
-        {(stateType === 'Payment tools') && (
-          <PaymentLink />
+        {(stateType === 'Invoice tools') && (
+          <InvoiceLink />
         )}
         {(stateType === 'Transactions') && (
           <Transactions />
@@ -87,7 +87,7 @@ export default function PanelContentTable({
         )}
         <div className={styles.contentWrapper} style={{ minHeight: 400 }}>
           {stateType === 'Analytics' && <PanelContentTableStatisticsSection data={data} />}
-          {(stateType === 'Payment tools' || support === 'Invoices' || stateType === 'Transactions') && (
+          {(stateType === 'Invoice tools' || support === 'Invoices' || stateType === 'Transactions') && (
           <PanelContentTablePaymentsTab
             tabs={selectedTab}
             setPages={setPages}

@@ -109,8 +109,21 @@ export const getInvoices = (
   hash,
   fixedRate,
   feePaidByUser,
+  orderId,
 ) => axios
-  .get(INVOICES_PER_PAGE(shop, perPage, page, status || '', currency || '', walletAddress || '', reference || '', hash || '', fixedRate || '', feePaidByUser || ''), {
+  .get(INVOICES_PER_PAGE(
+    shop,
+    perPage,
+    page,
+    status || '',
+    currency || '',
+    walletAddress || '',
+    reference || '',
+    hash || '',
+    fixedRate || '',
+    feePaidByUser || '',
+    orderId || '',
+  ), {
     withCredentials: true,
   })
   .then((res) => res.data)

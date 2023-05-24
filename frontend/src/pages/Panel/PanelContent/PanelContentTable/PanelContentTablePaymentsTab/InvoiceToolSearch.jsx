@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import styles from './PaymentToolSearch.module.scss';
+import styles from './InvoiceToolSearch.module.scss';
 import close from '../../../../../media/svg/close-menu.svg';
 import SearchBox from '../../../../../components/elements/SearchBox';
 import DropDownMenu from '../../DropDownMenu';
@@ -7,7 +7,7 @@ import download from '../../../../../media/svg/green-download.svg';
 import ExportFile from './ExportFile';
 import Button from '../../../../../components/elements/Button';
 
-export default function PaymentToolSearch({
+export default function InvoiceToolSearch({
   filterSearch,
   dispatch,
   defaultShop,
@@ -60,6 +60,9 @@ export default function PaymentToolSearch({
                 marginRight: 15,
                 marginTop: 10,
               }}
+              dispatch={dispatch}
+              field="order_id"
+              value={filterSearch.order_id}
             />
           </div>
           <div className={styles.searchWrapper}>

@@ -26,7 +26,7 @@ import TransactionInfo from './TransactionInfo';
 import BottomSheetInvoices from './BottomSheetInvoices';
 import styles from './index.module.scss';
 import TransactionSearch from './TransactionSearch';
-import PaymentToolSearch from './PaymentToolSearch';
+import InvoiceToolSearch from './InvoiceToolSearch';
 
 const perPage = 7;
 const tableHeadMobile = [{ item: 'Amount' }, { item: 'Status' }, { item: 'Date' }];
@@ -153,7 +153,7 @@ export default function PanelContentTablePaymentsTab({
         setPages(Math.ceil(res.count / perPage));
         setItems(res.results);
       });
-    } else if (tabs === 'Payments links') {
+    } else if (tabs === 'Invoice links' || tabs === 'Transactions') {
       getInvoices(
         defaultShop.id,
         perPage,
@@ -165,6 +165,7 @@ export default function PanelContentTablePaymentsTab({
         filterSearch.payment__transactions__transaction_hash,
         FIXED_RATE_KEY[filterSearch.payment__fixed_rate],
         FEE_PAID_BY_USER_KEY[filterSearch.payment__fee_paid_by_user],
+        filterSearch.order_id,
       ).then((res) => {
         setPages(Math.ceil(res.count / perPage));
         setItems(res.results);
@@ -206,7 +207,7 @@ export default function PanelContentTablePaymentsTab({
       );
     }
     return (
-      <PaymentToolSearch
+      <InvoiceToolSearch
         getData={getData}
         filterSearch={filterSearch}
         dispatch={dispatch}
