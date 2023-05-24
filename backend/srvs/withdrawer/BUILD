@@ -6,7 +6,7 @@ python_sources(
         "backend/clients/gateway",
         "backend/clients/blockchain",
         "backend/clients/transporter",
-        "backend/clients/binance_api",
+        "backend/clients/binance",
     ],
 )
 

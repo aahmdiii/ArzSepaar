@@ -17,7 +17,7 @@ python_sources(
         "//:poetry#amqp",
         "//:poetry#kombu",
         "backend/srvs/gateway/gateway",
-        "backend/clients/binance_api",
+        "backend/clients/binance",
     ],
 )
 
