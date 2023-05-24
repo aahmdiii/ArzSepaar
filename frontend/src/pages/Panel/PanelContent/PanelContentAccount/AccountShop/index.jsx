@@ -78,10 +78,21 @@ export default function AccountShop() {
           default when you login into your account, make them
           inactive if you&apos;re no more using some of your shops or create new ones.
         </div>
-        <Button title="Add new shop" onClick={addNewShop} />
+        <div className={styles.button}>
+          <Button
+            title="Add new shop"
+            onClick={addNewShop}
+            style={
+              {
+                backgroundColor: '#65B567',
+                color: '#fff',
+                height: 42,
+              }
+            }
+          />
+        </div>
       </div>
       <CardRenderer />
-
       <ToastContainer hideProgressBar closeButton={false} />
       {newShopModalIsOpen && <NewShop setIsOpen={setNewShopModalIsOpen} />}
       {statusModalIsOpen

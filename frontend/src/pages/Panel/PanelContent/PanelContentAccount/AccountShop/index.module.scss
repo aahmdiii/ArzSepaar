@@ -29,6 +29,9 @@
     color: var(--panel-sidebar-header-color);
     opacity: 0.68;
     margin: 0 0 20px 0;
+    display: flex;
+    flex-wrap: wrap;
+    width: 77%;
   }
 
   .box{
@@ -41,7 +44,7 @@
 
   .columnar {
     display: flex;
-    flex-direction: column;
+    justify-content: space-between;
   }
 
   .cardWrapper {
@@ -97,4 +100,10 @@
   color: var(--disabled-header-color);
   display: flex;
   align-items: center;
+}
+
+.button {
+  width: 25%;
+  display: flex;
+  justify-content: end;
 }
