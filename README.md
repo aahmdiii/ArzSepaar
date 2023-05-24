@@ -23,3 +23,11 @@ command:
 ```shell
 docker compose up
 ```
+
+## Documents and Designs
+
+- [UI Designs v2](https://xd.adobe.com/view/a67df9e1-1e46-4127-a2bc-160da3efda51-f32e)
+- [UI Designs v1](https://xd.adobe.com/view/18f4cbb3-07d7-4e8a-822f-235b3a10e47f-4da7)
+- [Icons](https://heroicons.com)
+- [Miro](https://miro.com/app/board/uXjVMbLxY9k=)
+- [Admin v1](https://solargroup.notion.site/v1-b7de206a101849febb2635a2c75c7461)
