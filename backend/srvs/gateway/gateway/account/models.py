@@ -24,6 +24,7 @@ class User(AbstractUser):
         null=True, validators=[MaxValueValidator(1e16), MinValueValidator(1)],
     )
     allowed_ip: CharField = CharField(max_length=39, null=True)
+    company: CharField = CharField(max_length=50, null=False, default="")
 
 
 class Session(Model):
