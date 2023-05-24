@@ -31,3 +31,16 @@ docker compose up
 - [Icons](https://heroicons.com)
 - [Miro](https://miro.com/app/board/uXjVMbLxY9k=)
 - [Admin v1](https://solargroup.notion.site/v1-b7de206a101849febb2635a2c75c7461)
+
+## Links
+
+| Name    | Environment | URL                                         |
+|---------|-------------|---------------------------------------------|
+| website | production  | https://zion.ae/                            |
+| grafana | production  | https://zion-grafana.devastation.ru/        |
+| admin   | production  | https://zion-admin.devastation.ru/          |
+| rabbit  | production  | https://zion-rabbitmq-admin.devastation.ru/ |
+| website | stage       | https://stage-zion.devastation.ru/          |
+| admin   | stage       | https://stage-zion-admin.devastation.ru/    |
+| website | development | https://dev-zion.devastation.ru/            |
+| admin   | development | https://dev-zion-admin.devastation.ru/      |
