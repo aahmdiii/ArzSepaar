@@ -55,6 +55,7 @@ from backend.srvs.gateway.gateway.crypto.models import (
     Network,
     Payment,
     Shop,
+    ShopCurrency,
     Transaction,
     Withdrawal,
 )
@@ -79,6 +80,7 @@ from backend.srvs.gateway.gateway.crypto.serializers import (
     PublicInvoiceGeneratePaymentSerializer,
     PublicInvoiceSerializer,
     PublicPaymentSerializer,
+    PublicShopCurrencySerializer,
     SelfExchangeSerializer,
     SelfInvoiceSerializer,
     SelfShopBalanceSerializer,
@@ -94,6 +96,7 @@ from backend.srvs.gateway.gateway.crypto.serializers import (
     SelfShopWithPasswordSerializer,
     SelfTempInvoiceSerializer,
     SelfWithdrawalSerializer,
+    SelfShopCurrencySerializer,
     TransactionSerializer,
     ValidateWithdrawalSerializer,
     WithdrawalSerializer,
@@ -430,6 +433,27 @@ class PublicInvoiceViewSet(RetrieveModelMixin, GenericViewSet):
 
         serializer = PublicPaymentSerializer(instance=payment)
         return Response(serializer.data)
+
+
+class PublicShopViewSet(GenericViewSet):
+    throttle_scope = "public"
+    queryset = Shop.objects.all()
+
+    @action(
+        methods=["get"],
+        detail=True,
+        url_path="currencies",
+    )
+    def get_currencies(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        shop = get_object_or_404(Shop, pk=pk)
+        result_serializer = PublicShopCurrencySerializer(
+            shop.shopcurrency_set.filter(active=True),
+            many=True
+        )
+        return Response(result_serializer.data)
 
 
 class PublicPaymentViewSet(ReadOnlyModelViewSet):
@@ -839,6 +863,34 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
 
         serializer = BaseInvoiceSerializer(invoice)
         return Response(serializer.data)
+
+    @action(
+        methods=["get"],
+        detail=True,
+        serializer_class=SelfShopCurrencySerializer,
+        url_path="currencies",
+    )
+    def get_currencies(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        shop = get_object_or_404(Shop, pk=pk)
+        result_serializer = SelfShopCurrencySerializer(shop.shopcurrency_set, many=True)
+        return Response(result_serializer.data)
+
+    @get_currencies.mapping.patch
+    def update_currency(self, request: Request, pk=None) -> Response:
+        _ = pk
+        del pk
+
+        serializer = SelfShopCurrencySerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        shop_currency = get_object_or_404(ShopCurrency, pk=validated_data["id"])
+        serializer.update(shop_currency, validated_data)
+
+        return Response(validated_data)
 
 
 class SelfWithdrawalViewSet(

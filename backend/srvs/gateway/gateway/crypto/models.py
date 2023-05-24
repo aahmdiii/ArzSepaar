@@ -12,8 +12,8 @@ from uuid import uuid4
 
 import requests
 from django.db import IntegrityError
+from django.db import transaction
 from django.db.models import (
-    RESTRICT,
     BigIntegerField,
     BooleanField,
     Count,
@@ -29,6 +29,7 @@ from django.db.models import (
     OneToOneField,
     Q,
     QuerySet,
+    RESTRICT,
     SmallIntegerField,
     Sum,
     TextField,
@@ -119,6 +120,11 @@ class Shop(BaseAbstractModel):
     )
     fixed_rate: BooleanField = BooleanField(default=True)
     fee_paid_by_user: BooleanField = BooleanField(default=True)
+    currencies: ManyToManyField = ManyToManyField(
+        to="Currency",
+        related_name="shops",
+        through="ShopCurrency",
+    )
 
     objects = ShopManager()
 
@@ -261,6 +267,39 @@ class Shop(BaseAbstractModel):
         )
 
         return invoices_annotated
+
+    def save(self, *args, **kwargs) -> None:
+        adding = self._state.adding
+
+        if adding:
+            with transaction.atomic():
+                super().save(*args, **kwargs)
+                for currency in Currency.objects.all():
+                    ShopCurrency.objects.create(
+                        shop=self,
+                        currency=currency
+                    )
+            return
+
+        super().save(*args, **kwargs)
+
+
+class ShopCurrency(BaseAbstractModel):
+    class Meta:
+        verbose_name_plural = "ShopCurrencies"
+
+    shop: ForeignKey[Shop] = ForeignKey(
+        to=Shop,
+        on_delete=RESTRICT,
+    )
+    currency: ForeignKey[Currency] = ForeignKey(
+        to="Currency",
+        on_delete=RESTRICT,
+    )
+    active: BooleanField[bool] = BooleanField(default=True, null=False)
+    auto_exchange: BooleanField[bool] = BooleanField(default=False, null=False)
+    commission: BooleanField[bool] = BooleanField(default=True, null=False)
+    fee: BooleanField[bool] = BooleanField(default=True, null=False)
 
 
 class NetworkManager(Manager):

@@ -10,6 +10,7 @@ from rest_framework.fields import (
     FloatField,
     HiddenField,
     IntegerField,
+    ReadOnlyField,
     RegexField,
     URLField,
     UUIDField,
@@ -26,6 +27,7 @@ from backend.srvs.gateway.gateway.crypto.models import (
     Network,
     Payment,
     Shop,
+    ShopCurrency,
     Transaction,
     Withdrawal,
 )
@@ -312,6 +314,18 @@ class PublicShopSerializer(BaseSerializer):
         ]
 
 
+class PublicShopCurrencySerializer(BaseSerializer):
+    currency_id = ReadOnlyField(source="currency.id")
+    currency_name = ReadOnlyField(source="currency.name")
+
+    class Meta:
+        model = ShopCurrency
+        fields = [
+            "currency_id",
+            "currency_name",
+        ]
+
+
 class PublicCoinSerializer(BaseSerializer):
     networks = PublicNetworkSerializer(many=True)
     price: FloatField = FloatField(
@@ -501,6 +515,24 @@ class SelfShopGenerateInvoiceSerializer(Serializer):
         default=None,
     )
     currency: CharField = CharField(default="USDTERC20")
+
+
+class SelfShopCurrencySerializer(BaseSerializer):
+    id = UUIDField()
+    currency_id = ReadOnlyField(source="currency.id")
+    currency_name = ReadOnlyField(source="currency.name")
+
+    class Meta:
+        model = ShopCurrency
+        fields = [
+            "id",
+            "currency_id",
+            "currency_name",
+            "active",
+            "auto_exchange",
+            "commission",
+            "fee",
+        ]
 
 
 class SelfInvoiceSerializer(ProviderInvoiceSerializer):
