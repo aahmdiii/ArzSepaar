@@ -85,6 +85,7 @@ from backend.srvs.gateway.gateway.crypto.serializers import (
     SelfInvoiceSerializer,
     SelfShopBalanceSerializer,
     SelfShopChangeStateSerializer,
+    SelfShopCurrencySerializer,
     SelfShopDateFilterSerializer,
     SelfShopGenerateInvoiceSerializer,
     SelfShopMonthlyAverageSerializer,
@@ -96,7 +97,6 @@ from backend.srvs.gateway.gateway.crypto.serializers import (
     SelfShopWithPasswordSerializer,
     SelfTempInvoiceSerializer,
     SelfWithdrawalSerializer,
-    SelfShopCurrencySerializer,
     TransactionSerializer,
     ValidateWithdrawalSerializer,
     WithdrawalSerializer,
@@ -451,7 +451,7 @@ class PublicShopViewSet(GenericViewSet):
         shop = get_object_or_404(Shop, pk=pk)
         result_serializer = PublicShopCurrencySerializer(
             shop.shopcurrency_set.filter(active=True),
-            many=True
+            many=True,
         )
         return Response(result_serializer.data)
 

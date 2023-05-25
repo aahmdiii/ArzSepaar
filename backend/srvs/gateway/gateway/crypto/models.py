@@ -11,9 +11,9 @@ from time import sleep
 from uuid import uuid4
 
 import requests
-from django.db import IntegrityError
-from django.db import transaction
+from django.db import IntegrityError, transaction
 from django.db.models import (
+    RESTRICT,
     BigIntegerField,
     BooleanField,
     Count,
@@ -29,7 +29,6 @@ from django.db.models import (
     OneToOneField,
     Q,
     QuerySet,
-    RESTRICT,
     SmallIntegerField,
     Sum,
     TextField,
@@ -277,7 +276,7 @@ class Shop(BaseAbstractModel):
                 for currency in Currency.objects.all():
                     ShopCurrency.objects.create(
                         shop=self,
-                        currency=currency
+                        currency=currency,
                     )
             return
 
@@ -616,12 +615,12 @@ class Invoice(BaseAbstractModel):
 
     def update_status(self):
         total_deposit = 0
-        deposits = None
-        # TODO remove redundant query to db
-        if self.payment.transactions.filter(type=1).exists():
-            deposits = self.payment.transactions.filter(type=1)
-            total_deposit = deposits.aggregate(Sum("amount"))["amount__sum"] or 0
-        if total_deposit > 0:
+        deposits = self.payment.transactions.filter(type=Transaction.Type.DEPOSIT)
+        if self.payment_rejected_at:
+            self.status = Invoice.Status.REJECTED
+        elif self.payment_received_amount == 0 and deposits.exists():
+            self.status = Invoice.Status.CONFIRMING
+        elif self.payment_received_amount > 0 and deposits.exists():
             first_deposit_date = deposits.aggregate(Min("block_date"))[
                 "block_date__min"
             ]
@@ -681,6 +680,18 @@ class Invoice(BaseAbstractModel):
     def payment_standard_received_amount(self) -> float | None:
         if hasattr(self, "payment"):
             return self.payment.standard_received_amount
+        return None
+
+    @property
+    def payment_received_amount(self) -> int | None:
+        if hasattr(self, "payment"):
+            return self.payment.received_amount
+        return None
+
+    @property
+    def payment_rejected_at(self) -> datetime | None:
+        if hasattr(self, "payment"):
+            return self.payment.rejected_at
         return None
 
     @property
@@ -807,6 +818,7 @@ class Payment(BaseAbstractModel):
         default=Method.ONLINE,
     )
     confirmed_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
+    rejected_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
 
     objects = PaymentManager()
 
@@ -1340,13 +1352,15 @@ class Block(BaseAbstractModel):
         )
         for payment in payments:
             payment: Payment = payment
-            for transaction in payment.transactions.filter(type=Transaction.Type.DEPOSIT):
+            for transaction_ in payment.transactions.filter(type=Transaction.Type.DEPOSIT):
                 txs: list[HeightTransaction] = payment.blockchain_client.get_transaction(
-                    transaction.transaction_hash,
+                    transaction_.transaction_hash,
                 )
                 for tx in txs:
                     if tx["receiver"].lower() == payment.address.lower():
-                        if tx["height"] == transaction.height:
-                            payment.received_amount = transaction.amount
+                        if tx["height"] == transaction_.height:
+                            payment.received_amount = transaction_.amount
                             payment.confirmed_at = timezone.now()
-                            payment.save()
+                        else:
+                            payment.rejected_at = timezone.now()
+                        payment.save()

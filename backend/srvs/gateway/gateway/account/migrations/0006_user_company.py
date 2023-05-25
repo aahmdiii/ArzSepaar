@@ -6,13 +6,13 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('account', '0005_user_allowed_ip'),
+        ("account", "0005_user_allowed_ip"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='user',
-            name='company',
-            field=models.CharField(default='', max_length=50),
+            model_name="user",
+            name="company",
+            field=models.CharField(default="", max_length=50),
         ),
     ]
