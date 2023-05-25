@@ -407,11 +407,13 @@ class PublicInvoiceViewSet(RetrieveModelMixin, GenericViewSet):
         url_path="generate-payment",
     )
     def generate_payment(self, request: Request, pk=None) -> Response:
+        invoice = get_object_or_404(Invoice, pk=pk)
+
         serializer = PublicInvoiceGeneratePaymentSerializer(data=request.data)
+        serializer.initial_data["invoice"] = invoice
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
 
-        invoice = get_object_or_404(Invoice, pk=pk)
         if hasattr(invoice, "payment"):
             raise Duplicate("duplicate payment, please create another invoice")
 
@@ -492,8 +494,9 @@ class SelfInvoiceViewSet(ReadOnlyModelViewSet):
         "created_at": ["gt", "lt"],
         "reference": ["exact"],
         "payment__transactions__transaction_hash": ["exact"],
-        "payment__fixed_rate": ["exact"],
+        "fixed_rate": ["exact"],
         "payment__fee_paid_by_user": ["exact"],
+        "payment__commission_paid_by_user": ["exact"],
         "order_id": ["exact"],
     }
     ordering_fields = ["created_at"]
@@ -859,6 +862,9 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
             method=Invoice.Method.ONLINE,
             description=validated_data["description"],
             order_id=validated_data["order_id"],
+            fixed_rate=validated_data["fixed_rate"],
+            fee_paid_by_user=validated_data.get("fee_paid_by_user"),
+            commission_paid_by_user=validated_data.get("commission_paid_by_user"),
         )
 
         serializer = BaseInvoiceSerializer(invoice)

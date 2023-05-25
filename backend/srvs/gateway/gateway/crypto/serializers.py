@@ -16,7 +16,12 @@ from rest_framework.fields import (
     UUIDField,
 )
 from rest_framework.relations import PrimaryKeyRelatedField
-from rest_framework.serializers import CurrentUserDefault, ModelSerializer, Serializer
+from rest_framework.serializers import (
+    CurrentUserDefault,
+    ModelSerializer,
+    Serializer,
+    ValidationError,
+)
 
 from backend.srvs.gateway.gateway.crypto.models import (
     Block,
@@ -172,8 +177,8 @@ class PaymentSerializer(BaseSerializer):
             "due_date",
             "fee",
             "rate",
-            "fixed_rate",
-            "fee_paid_by_user",
+            "invoice__fixed_rate",
+            "invoice__fee_paid_by_user",
             "coin_code",
             "currency_name",
         ]
@@ -360,6 +365,12 @@ class PublicInvoiceGeneratePaymentSerializer(Serializer):
         write_only=True,
     )
 
+    def validate_currency(self, value):
+        shop_currency = self.initial_data['invoice'].shop.shopcurrency_set.get(currency__name=value)
+        if not shop_currency.active:
+            raise ValidationError('Currently, the benefiter is not accepting this currency.')
+        return value
+
 
 class PublicPaymentSerializer(BaseSerializer):
     coin_code: CharField = CharField(source="currency.coin.code")
@@ -515,6 +526,14 @@ class SelfShopGenerateInvoiceSerializer(Serializer):
         default=None,
     )
     currency: CharField = CharField(default="USDTERC20")
+    fixed_rate: BooleanField = BooleanField(default=True)
+    fee_paid_by_user: BooleanField = BooleanField(default=None)
+    commission_paid_by_user: BooleanField = BooleanField(default=None)
+
+    def validate_fee_paid_by_user(self, value):
+        if value and not self.fixed_rate:
+            raise ValidationError("'fixed_rate' can not be False when 'fee_paid_by_user' is True")
+        return value
 
 
 class SelfShopCurrencySerializer(BaseSerializer):

@@ -551,6 +551,9 @@ class Invoice(BaseAbstractModel):
         null=True,
         default=random_reference,
     )
+    fixed_rate: BooleanField[bool] = BooleanField(default=True)
+    fee_paid_by_user: BooleanField[bool] = BooleanField(null=True)
+    commission_paid_by_user: BooleanField[bool] = BooleanField(null=True)
 
     objects = InvoiceManager()
 
@@ -810,8 +813,8 @@ class Payment(BaseAbstractModel):
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
     )
-    fixed_rate: BooleanField[bool] = BooleanField()
-    fee_paid_by_user: BooleanField[bool] = BooleanField()
+    fee_paid_by_user: BooleanField[bool] = BooleanField(default=False)
+    commission_paid_by_user: BooleanField[bool] = BooleanField(default=False)
 
     method: SmallIntegerField[int] = SmallIntegerField(
         choices=Method.choices,
@@ -859,7 +862,7 @@ class Payment(BaseAbstractModel):
         if self.received_amount == 0:
             return 0.0
 
-        outcome_amount = self.received_amount - self.fee
+        outcome_amount = self.received_amount - (self.fee + self.commission)
         standard_outcome_amount = self.standardize_crypto(
             outcome_amount,
         )
@@ -995,11 +998,15 @@ class Payment(BaseAbstractModel):
     def save(self, *args, **kwargs):
         invoice: Invoice = self.invoice
         if self._state.adding:
-            # If user did not provide these options we will read them from shop
-            if self.fixed_rate is None:
-                self.fixed_rate = invoice.shop.fixed_rate
-            if self.fee_paid_by_user is None:
-                self.fee_paid_by_user = invoice.shop.fee_paid_by_user
+            # set fee_by_shop and commission_by_shop
+            shop_currency = self.invoice.shop.shopcurrency_set.get(currency__name=self.currency.name)
+
+            if invoice.fee_paid_by_user:
+                self.fee_paid_by_user = not invoice.fee_paid_by_user
+            else:
+                self.fee_paid_by_user = shop_currency.fee
+
+            self.commission_paid_by_user = shop_currency.commission
 
             # As the price of the coins changes a lot, we need this
             due_date = timezone.now() + timedelta(seconds=INVOICE_EXPIRATION)
@@ -1044,11 +1051,12 @@ class Payment(BaseAbstractModel):
             # We include network fluctuate in commission
             self.commission = base_amount * currency.coin.fluctuate
 
-            total_amount: Decimal
+            total_amount = base_amount
             if self.fee_paid_by_user:
-                total_amount = base_amount + self.commission + self.fee
-            else:
-                total_amount = base_amount + self.commission
+                total_amount += self.fee
+
+            if self.commission_paid_by_user:
+                total_amount += self.commission
 
             # This algorithm is going to round our total amount
             total_amount = (total_amount // denominator) * denominator
