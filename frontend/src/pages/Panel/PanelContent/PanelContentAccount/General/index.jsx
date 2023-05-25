@@ -24,6 +24,7 @@ export default function General() {
   const [profile, setProfile] = useState({
     first_name: '', last_name: '', email: '', phone: '', password: '',
   });
+  console.log(profile);
   const ModalOpenHandler = (i) => {
     selected = i;
     setModalOpen(true);
@@ -104,14 +105,14 @@ export default function General() {
           Company
         </div>
         <div className={styles.text}>This only visible for you</div>
-        {/* <div style={{ flexWrap: 'wrap', wordWrap: 'break-word' }}> */}
-        {/*  <div className={styles.settingTitle}>
-        {`${profile?.first_name} ${profile?.last_name}`}</div> */}
-        {/* </div> */}
+        <div style={{ flexWrap: 'wrap', wordWrap: 'break-word' }}>
+          <div className={styles.settingTitle}>
+            {`${profile?.company}`}
+          </div>
+        </div>
         <button
           className={styles.settingAction}
-          // onClick={() => ModalOpenHandler
-          // ({ name: 'Name', item1: 'first_name', item2: 'last_name' })}
+          onClick={() => ModalOpenHandler({ name: 'Company', item1: 'company', item2: '' })}
           type="button"
         >
           Edit
