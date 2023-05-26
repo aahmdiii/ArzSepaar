@@ -28,69 +28,7 @@ services:
       - '127.0.0.1:5432:5432'
     volumes:
       - /data/postgres:/var/lib/postgresql/data
-  gateway-admin:
-    image: ghcr.io/solarina/gateway
-    restart: always
-    ports:
-      - "127.0.0.1:8002:8080"
-    environment:
-      - DEBUG=${DEBUG:-false}
-      - DISABLE_WITHDRAW=${DEBUG:-false}
-      - DISABLE_CSRF=${DISABLE_CSRF:-false}
-      - SECRET_KEY=${SECRET_KEY?}
-      - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
-      - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
-      - DATABASES_NAME=gateway
-      - DATABASES_USER=${DATABASES_USER?}
-      - DATABASES_PASSWORD=${DATABASES_PASSWORD?}
-      - DATABASES_HOST=postgres
-      - DATABASES_BACKEND=postgres
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - WITHDRAW_RABBIT_QUEUE=withdrawals
-      - HOOKER_QUEUE=hooks
-      - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
-      - SELF_RATE_LIMIT=${SELF_RATE_LIMIT?}
-      - BINANCE_API_URL=http://binance-api/
-      - COIN_MARKET_CAP_API_URL=https://pro-api.coinmarketcap.com/
-      - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
-      - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
-      - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
-      - GATEWAY_TYPE=ADMIN
-    depends_on:
-      - postgres
-      - rabbit
-  gateway-private:
-    image: ghcr.io/solarina/gateway
-    restart: always
-    ports:
-      - "127.0.0.1:8001:8080"
-    environment:
-      - DEBUG=${DEBUG:-false}
-      - DISABLE_WITHDRAW=${DEBUG:-false}
-      - DISABLE_CSRF=${DISABLE_CSRF:-false}
-      - SECRET_KEY=${SECRET_KEY?}
-      - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
-      - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
-      - DATABASES_NAME=gateway
-      - DATABASES_USER=${DATABASES_USER?}
-      - DATABASES_PASSWORD=${DATABASES_PASSWORD?}
-      - DATABASES_HOST=postgres
-      - DATABASES_BACKEND=postgres
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - WITHDRAW_RABBIT_QUEUE=withdrawals
-      - HOOKER_QUEUE=hooks
-      - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
-      - SELF_RATE_LIMIT=${SELF_RATE_LIMIT?}
-      - BINANCE_API_URL=http://binance-api/
-      - COIN_MARKET_CAP_API_URL=https://pro-api.coinmarketcap.com/
-      - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
-      - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
-      - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
-      - GATEWAY_TYPE=PRIVATE
-    depends_on:
-      - postgres
-      - rabbit
-  gateway-public:
+  migrate: &gateway
     image: ghcr.io/solarina/gateway
     restart: always
     ports:
@@ -117,10 +55,22 @@ services:
       - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
       - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
       - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
-      - GATEWAY_TYPE=PUBLIC
+      - GATEWAY_TYPE=PRIVATE
     depends_on:
       - postgres
       - rabbit
+  gateway-private:
+    <<: *gateway
+    ports:
+      - "127.0.0.1:8001:8080"
+    environment:
+      - GATEWAY_TYPE=PRIVATE
+  gateway-public:
+    <<: *gateway
+    ports:
+      - "127.0.0.1:8002:8080"
+    environment:
+      - GATEWAY_TYPE=PUBLIC
   btc-api:
     image: ghcr.io/solarina/btc-api
     restart: always
