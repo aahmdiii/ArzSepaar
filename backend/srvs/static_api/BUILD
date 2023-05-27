@@ -9,6 +9,7 @@ docker_image(
     image_tags=["{build_args.CI_IMAGE_TAG}","{build_args.CI_IMAGE_TAG_LATEST}"],
     dependencies=[
         "backend/srvs/gateway/gateway",
+        ":files",
     ],
 )
 
@@ -17,5 +18,6 @@ docker_image(
     repository="ghcr.io/xeptan/zion-static",
     dependencies=[
         "backend/srvs/gateway/gateway",
+        ":files",
     ],
 )
