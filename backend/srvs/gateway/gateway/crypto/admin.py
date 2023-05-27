@@ -178,6 +178,7 @@ class NetworkAdmin(admin.ModelAdmin):
 @admin.register(Transaction)
 class TransactionAdmin(admin.ModelAdmin):
     list_display = (
+        "type",
         "transaction_hash",
         "sender",
         "receiver",
@@ -187,7 +188,7 @@ class TransactionAdmin(admin.ModelAdmin):
         "created_at",
         "payment_link",
     )
-    list_filter = ("currency",)
+    list_filter = ("currency","type")
     search_fields = ("sender", "receiver", "transaction_hash")
     ordering = ("-created_at",)
 
