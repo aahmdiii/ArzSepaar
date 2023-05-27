@@ -10,7 +10,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Security
 DEBUG = env.bool("DEBUG", default=False)
-GATEWAY_TYPE = env.str("GATEWAY_TYPE", "ALL")
+GATEWAY_TYPE = env.str("GATEWAY_TYPE", "PUBLIC")
 SECRET_KEY = env.str(
     "SECRET_KEY",
     default="NLzN1V2y3NKf6kMt1NuV9dFobI2e4d5j6i9p1yXkVFLmF4fErgsJ2",

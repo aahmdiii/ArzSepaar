@@ -84,31 +84,37 @@ provider_router.register(
 )
 
 urlpatterns: list[URLPattern | URLResolver]
-urlpatterns = [
-    path("liveness/", liveness),
-    path("ht/", include("health_check.urls", namespace="health_check")),
-]
+urlpatterns = []
 
-if GATEWAY_TYPE in ["PRIVATE", "ALL"]:
+if GATEWAY_TYPE == "HEALTH":
+    urlpatterns += [
+        path("liveness/", liveness),
+        path("ht/", include("health_check.urls", namespace="health_check")),
+    ]
+if GATEWAY_TYPE == "PRIVATE":
     urlpatterns += [
         path("_api/", include(private_router.urls)),
     ]
-if GATEWAY_TYPE in ["PUBLIC", "ALL"]:
+if GATEWAY_TYPE == "PUBLIC":
     urlpatterns += [
-        path("", include("backend.srvs.gateway.gateway.frontend.urls")),
-        path("", include("django.contrib.auth.urls")),
         path("api/", include(public_router.urls)),
         path("self/", include(self_router.urls)),
     ]
-if GATEWAY_TYPE in ["PROVIDER", "ALL"]:
+if GATEWAY_TYPE == "PROVIDER":
     urlpatterns += [
-        path("", include("backend.srvs.gateway.gateway.frontend.urls")),
-        path("", include("django.contrib.auth.urls")),
         path("provider/", include(provider_router.urls)),
     ]
-if GATEWAY_TYPE in ["ADMIN", "ALL"]:
+if GATEWAY_TYPE == "ADMIN":
     urlpatterns += [
         path("admin/", admin.site.urls),
+    ]
+if GATEWAY_TYPE == "FRONTEND":
+    urlpatterns += [
+        path("", include("backend.srvs.gateway.gateway.frontend.urls")),
+    ]
+if GATEWAY_TYPE == "AUTH":
+    urlpatterns += [
+        path("", include("django.contrib.auth.urls")),
     ]
 
 if settings.DEBUG:
