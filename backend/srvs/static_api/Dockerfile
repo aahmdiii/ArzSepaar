@@ -3,12 +3,24 @@ FROM python:3.10-slim-bullseye as BUILD
 # copy codes
 COPY backend.srvs.gateway/manage.pex /bin
 
+ENV DEBUG=false
+ENV DISABLE_CSRF=true
+ENV DISABLE_WITHDRAW=true
+ENV DATABASES_USER=postgres
+ENV DATABASES_PASSWORD=postgres
+ENV RECAPTCHA_PUBLIC_KEY=xxx
+ENV RECAPTCHA_PRIVATE_KEY=xxx
+ENV RABBIT_URL=amqp://guest:guest@127.0.0.1:5672/
+ENV WITHDRAW_RABBIT_QUEUE=xxx
+ENV HOOKER_QUEUE=xxx
+ENV COIN_MARKET_CAP_SECRET_KEY=xxx
+
 # extract static files
 RUN /bin/manage.pex collectstatic --noinput
 
 FROM nginx:1.24.0-alpine3.17-slim
 
-COPY nginx/nginx.conf /etc/nginx/conf.d/layer.conf
+COPY backend/srvs/static_api/nginx.conf /etc/nginx/conf.d/layer.conf
 
 # remove default nginx index page
 RUN rm -rf /usr/share/nginx/html/*
