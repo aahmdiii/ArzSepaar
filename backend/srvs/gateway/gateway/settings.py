@@ -95,7 +95,7 @@ TEMPLATES = [
         },
     },
 ]
-STATIC_URL = "/static/"
+STATIC_URL = env.str("STATIC_URL", default="/static/")
 ROOT_URLCONF = "backend.srvs.gateway.gateway.urls"
 WSGI_APPLICATION = "backend.srvs.gateway.gateway.wsgi.application"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
