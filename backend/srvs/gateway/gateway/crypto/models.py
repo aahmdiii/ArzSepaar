@@ -1002,11 +1002,14 @@ class Payment(BaseAbstractModel):
             shop_currency = self.invoice.shop.shopcurrency_set.get(currency__name=self.currency.name)
 
             if invoice.fee_paid_by_user:
-                self.fee_paid_by_user = not invoice.fee_paid_by_user
+                self.fee_paid_by_user = invoice.fee_paid_by_user
             else:
                 self.fee_paid_by_user = shop_currency.fee
 
-            self.commission_paid_by_user = shop_currency.commission
+            if invoice.commission_paid_by_user:
+                self.commission_paid_by_user = invoice.commission_paid_by_user
+            else:
+                self.commission_paid_by_user = shop_currency.commission
 
             # As the price of the coins changes a lot, we need this
             due_date = timezone.now() + timedelta(seconds=INVOICE_EXPIRATION)
