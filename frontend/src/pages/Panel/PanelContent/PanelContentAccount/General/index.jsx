@@ -24,7 +24,6 @@ export default function General() {
   const [profile, setProfile] = useState({
     first_name: '', last_name: '', email: '', phone: '', password: '',
   });
-  console.log(profile);
   const ModalOpenHandler = (i) => {
     selected = i;
     setModalOpen(true);

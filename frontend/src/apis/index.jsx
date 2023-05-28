@@ -24,6 +24,7 @@ import {
   TOTAL_INVOICES,
   GET_SUMMARY,
   NETWORK_PERCENTAGE_ANALYTICS,
+  CREATE_INVOICE,
 } from '../configs/urls';
 
 export const getShops = () => axios
@@ -254,3 +255,8 @@ export const withdrawals = (data) => axios
     if (err?.response?.data) return { error: true, msg: Object.entries(err.response?.data)[0] };
     return err;
   });
+
+export const createInvoice = (items) => axios
+  .post(CREATE_INVOICE(), items, { withCredentials: true })
+  .then((res) => res)
+  .catch((err) => (err));

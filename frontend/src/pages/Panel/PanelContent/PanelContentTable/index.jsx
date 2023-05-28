@@ -10,6 +10,7 @@ import { getNetworkPercentage } from '../../../../apis';
 import styles from './index.module.scss';
 import InvoiceLink from '../InvoiceLink';
 import Transactions from '../Transactions';
+import CreateInvoice from '../InvoiceLink/CreatInvoice';
 
 export default function PanelContentTable({
   selectedTab,
@@ -39,6 +40,7 @@ export default function PanelContentTable({
   const [dateGt] = useState();
   const [dateLt] = useState();
   const { defaultShop } = useSelector((state) => state.app);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     getNetworkPercentage(dateGt, dateLt).then((res) => {
@@ -49,6 +51,27 @@ export default function PanelContentTable({
   if (stateType === 'Invoice tools') {
     // eslint-disable-next-line no-param-reassign
     typePanel = 'Invoice tools';
+  }
+
+  if (open) {
+    return (
+      <>
+        {(stateType === 'Invoice tools') && (
+          <div className={styles.tabContainer}>
+            <div className={styles.tabWrapper}>
+              <PanelContentTableTab
+                items={items}
+                selectedTab={selectedTab}
+                setSelectedTab={setSelectedTab}
+                stateType={stateType}
+                support={support}
+              />
+            </div>
+          </div>
+        )}
+        <CreateInvoice setOpen={setOpen} />
+      </>
+    );
   }
   return (
     <div className={styles.container}>
@@ -67,7 +90,7 @@ export default function PanelContentTable({
       )}
       <div className={styles.wrapper}>
         {(stateType === 'Invoice tools') && (
-          <InvoiceLink />
+          <InvoiceLink setOpen={setOpen} />
         )}
         {(stateType === 'Transactions') && (
           <Transactions />

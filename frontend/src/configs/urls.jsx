@@ -73,3 +73,4 @@ export const ORDER = (id) => `${BASE_PUBLIC_URL()}/payments/${id}/`;
 export const CURRENCIES = () => `${BASE_PUBLIC_URL()}/currencies/?limit=100&disable=false`;
 export const PUBLIC_SHOPS = () => `${BASE_PRIVATE_URL()}/shops/`;
 export const SHOP = (id) => `${BASE_PUBLIC_URL()}/shops/${id}/`;
+export const CREATE_INVOICE = () => `${BASE_URL()}/shops/${getShopId()}/generate-invoice/`;
