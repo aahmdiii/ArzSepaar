@@ -1,5 +1,5 @@
 @import "../../../../styles/variables/mixins";
-
+@import "../../../../styles/variables/media";
 .container {
   width: 100%;
   border-bottom: 1px solid var(--light-border-color);
@@ -36,3 +36,17 @@
   }
 }
 
+.buttonMobile {
+  @include small-down {
+    display: block;
+    margin-top: 20px;
+  }
+
+  display: none;
+}
+
+.createButton {
+  @include small-down {
+    display: none;
+  }
+}

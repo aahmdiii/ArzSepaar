@@ -38,6 +38,9 @@
 }
 
 .close {
+  @include small-down {
+    margin-left: 20px;
+  }
   margin-top: 10px;
   margin-left: 43px;
 }
@@ -47,17 +50,21 @@
 }
 
 .searchWrapper {
-  width: 30%;
-}
-
-.dropDown {
-  width: 95%;
-  margin-top: 10px;
+  width: 100%;
 }
 
 .top {
   width: 100%;
   display: flex;
+  justify-content: space-between;
+}
+
+.search {
+  @include small-down {
+    width: 100%;
+  }
+  display: flex;
+  width: 60%;
 }
 
 .bottom{

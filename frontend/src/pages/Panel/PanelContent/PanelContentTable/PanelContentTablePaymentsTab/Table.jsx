@@ -31,7 +31,7 @@ const items = [
 
 const paymentItems = [
   {
-    id: 0, title: 'Link Id', value: 'reference', extraValue: '',
+    id: 0, title: 'Reference', value: 'reference', extraValue: '',
   },
   {
     id: 2, title: 'Order Id', value: 'order_id', extraValue: '',

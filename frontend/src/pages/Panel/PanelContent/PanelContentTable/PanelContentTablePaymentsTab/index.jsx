@@ -27,6 +27,7 @@ import BottomSheetInvoices from './BottomSheetInvoices';
 import styles from './index.module.scss';
 import TransactionSearch from './TransactionSearch';
 import InvoiceToolSearch from './InvoiceToolSearch';
+import InvoiceLinkMobile from './InvoiceLinkMobile';
 
 const perPage = 7;
 const tableHeadMobile = [{ item: 'Amount' }, { item: 'Status' }, { item: 'Date' }];
@@ -58,6 +59,7 @@ function PanelContentTablePaymentsDetail({ items, supportItems, typePanel }) {
     </div>
   );
 }
+
 function PanelContentTablePaymentsDetailMobile({ setItem, items }) {
   function headMobile(item) {
     if (item.item === 'Date') {
@@ -197,22 +199,33 @@ export default function PanelContentTablePaymentsTab({
   function search() {
     if (stateType === 'Transactions') {
       return (
-        <TransactionSearch
-          getData={getData}
-          filterSearch={filterSearch}
-          dispatch={dispatch}
-          currencies={currencies}
-          defaultShop={defaultShop}
-        />
+        <>
+          <TransactionSearch
+            getData={getData}
+            filterSearch={filterSearch}
+            dispatch={dispatch}
+            currencies={currencies}
+            defaultShop={defaultShop}
+          />
+          <PanelContentTablePaymentsDetailMobile
+            items={items}
+            supportItems={supportItems}
+            setItem={setItem}
+            defaultShop={defaultShop}
+          />
+        </>
       );
     }
     return (
-      <InvoiceToolSearch
-        getData={getData}
-        filterSearch={filterSearch}
-        dispatch={dispatch}
-        defaultShop={defaultShop}
-      />
+      <>
+        <InvoiceToolSearch
+          getData={getData}
+          filterSearch={filterSearch}
+          dispatch={dispatch}
+          defaultShop={defaultShop}
+        />
+        <InvoiceLinkMobile items={items} setItem={setItem} />
+      </>
     );
   }
 
@@ -225,12 +238,7 @@ export default function PanelContentTablePaymentsTab({
         typePanel={typePanel}
         supportItems={supportItems}
       />
-      <PanelContentTablePaymentsDetailMobile
-        items={items}
-        supportItems={supportItems}
-        setItem={setItem}
-        defaultShop={defaultShop}
-      />
+
       {item && <BottomSheetInvoices item={item} setItem={setItem} />}
     </>
   );

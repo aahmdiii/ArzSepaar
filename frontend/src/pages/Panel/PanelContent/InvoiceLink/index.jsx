@@ -6,12 +6,14 @@ import Button from '../../../../components/elements/Button';
 export default function InvoiceLink({ setOpen }) {
   return (
     <div className={style.container}>
-      <ToastContainer className={style.toastContainer} hideProgressBar closeButton={false} />
+      <ToastContainer hideProgressBar closeButton={false} />
       <div className={style.paymentLink}>
         <span className={style.topText}>
           Create invoice link
         </span>
-        <Button onClick={() => setOpen(true)} title="Create" style={{ backgroundColor: '#65B567', color: 'white' }} />
+        <div className={style.createButton}>
+          <Button onClick={() => setOpen(true)} title="Create" style={{ backgroundColor: '#65B567', color: 'white' }} />
+        </div>
       </div>
       <div className={style.createText}>
         Here you can create a invoice link and share it with your customer.
@@ -20,6 +22,9 @@ export default function InvoiceLink({ setOpen }) {
         <span>
           How to create invoice link?
         </span>
+        <div className={style.buttonMobile}>
+          <Button onClick={() => setOpen(true)} title="Create" style={{ backgroundColor: '#65B567', color: 'white' }} />
+        </div>
       </div>
     </div>
   );

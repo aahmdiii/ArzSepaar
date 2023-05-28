@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import styles from './InvoiceToolSearch.module.scss';
 import close from '../../../../../media/svg/close-menu.svg';
 import SearchBox from '../../../../../components/elements/SearchBox';
-import DropDownMenu from '../../DropDownMenu';
 import download from '../../../../../media/svg/green-download.svg';
 import ExportFile from './ExportFile';
 import Button from '../../../../../components/elements/Button';
@@ -37,37 +36,34 @@ export default function InvoiceToolSearch({
     <div className={styles.searchFilterWrapper}>
       <div className={style}>
         <div className={styles.top}>
-          <div className={styles.searchWrapper}>
-            <SearchBox
-              placeholder="Link ID"
-              style={{
-                display: 'flex',
-                flex: 1,
-                marginRight: 15,
-                marginTop: 10,
-              }}
-              dispatch={dispatch}
-              field="reference"
-              value={filterSearch.reference}
-            />
-          </div>
-          <div className={styles.searchWrapper}>
-            <SearchBox
-              placeholder="Order ID"
-              style={{
-                display: 'flex',
-                flex: 1,
-                marginRight: 15,
-                marginTop: 10,
-              }}
-              dispatch={dispatch}
-              field="order_id"
-              value={filterSearch.order_id}
-            />
-          </div>
-          <div className={styles.searchWrapper}>
-            <div className={styles.dropDown}>
-              <DropDownMenu />
+          <div className={styles.search}>
+            <div className={styles.searchWrapper}>
+              <SearchBox
+                placeholder="Link ID"
+                style={{
+                  display: 'flex',
+                  flex: 1,
+                  marginRight: 15,
+                  marginTop: 10,
+                }}
+                dispatch={dispatch}
+                field="reference"
+                value={filterSearch.reference}
+              />
+            </div>
+            <div className={styles.searchWrapper}>
+              <SearchBox
+                placeholder="Order ID"
+                style={{
+                  display: 'flex',
+                  flex: 1,
+                  marginRight: 15,
+                  marginTop: 10,
+                }}
+                dispatch={dispatch}
+                field="order_id"
+                value={filterSearch.order_id}
+              />
             </div>
           </div>
           <div className={styles.close}>
