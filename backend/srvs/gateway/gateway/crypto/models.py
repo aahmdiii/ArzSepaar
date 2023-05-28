@@ -6,7 +6,7 @@ from datetime import (
     timedelta,
 )
 from decimal import Decimal
-from random import randint, choice
+from random import choice, randint
 from time import sleep
 from uuid import uuid4
 
@@ -1278,7 +1278,7 @@ class Transaction(BaseAbstractModel):
                 payment.amount,
                 round(payment.amount + payment.amount * Decimal(0.1)),
                 round(payment.amount - payment.amount * Decimal(0.1)),
-            ]
+            ],
         )
         transaction.currency = payment.currency
         transaction.type = transaction_type

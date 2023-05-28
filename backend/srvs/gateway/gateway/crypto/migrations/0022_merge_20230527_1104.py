@@ -6,8 +6,8 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('crypto', '0021_payment_rejected_at'),
-        ('crypto', '0021_remove_payment_fixed_rate_and_more'),
+        ("crypto", "0021_payment_rejected_at"),
+        ("crypto", "0021_remove_payment_fixed_rate_and_more"),
     ]
 
     operations = [

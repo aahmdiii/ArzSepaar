@@ -6,37 +6,37 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('crypto', '0020_shopcurrency_shop_currencies'),
+        ("crypto", "0020_shopcurrency_shop_currencies"),
     ]
 
     operations = [
         migrations.RemoveField(
-            model_name='payment',
-            name='fixed_rate',
+            model_name="payment",
+            name="fixed_rate",
         ),
         migrations.AddField(
-            model_name='invoice',
-            name='commission_paid_by_user',
+            model_name="invoice",
+            name="commission_paid_by_user",
             field=models.BooleanField(null=True),
         ),
         migrations.AddField(
-            model_name='invoice',
-            name='fee_paid_by_user',
+            model_name="invoice",
+            name="fee_paid_by_user",
             field=models.BooleanField(null=True),
         ),
         migrations.AddField(
-            model_name='invoice',
-            name='fixed_rate',
+            model_name="invoice",
+            name="fixed_rate",
             field=models.BooleanField(default=True),
         ),
         migrations.AddField(
-            model_name='payment',
-            name='commission_paid_by_user',
+            model_name="payment",
+            name="commission_paid_by_user",
             field=models.BooleanField(default=False),
         ),
         migrations.AlterField(
-            model_name='payment',
-            name='fee_paid_by_user',
+            model_name="payment",
+            name="fee_paid_by_user",
             field=models.BooleanField(default=False),
         ),
     ]
