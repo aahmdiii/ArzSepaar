@@ -28,7 +28,6 @@ class ShopAdmin(admin.ModelAdmin):
         "active",
         "default",
         "webhook_url",
-        "commission",
         "created_at",
     )
     list_filter = ("active",)

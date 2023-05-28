@@ -106,7 +106,6 @@ class Shop(BaseAbstractModel):
     active: BooleanField[bool] = BooleanField(default=True)
     default: BooleanField[bool] = BooleanField(default=False)
     webhook_url: URLField[str] = URLField(null=True)
-    commission: SmallIntegerField[int] = SmallIntegerField(default=0)
     underpaid_threshold: DecimalField[Decimal] = DecimalField(
         max_digits=PERCENTAGE_MAX_DIGITS,
         decimal_places=PERCENTAGE_DECIMAL_PLACES,
@@ -117,8 +116,6 @@ class Shop(BaseAbstractModel):
         decimal_places=PERCENTAGE_DECIMAL_PLACES,
         default=0,
     )
-    fixed_rate: BooleanField = BooleanField(default=True)
-    fee_paid_by_user: BooleanField = BooleanField(default=True)
     currencies: ManyToManyField = ManyToManyField(
         to="Currency",
         related_name="shops",
@@ -297,8 +294,8 @@ class ShopCurrency(BaseAbstractModel):
     )
     active: BooleanField[bool] = BooleanField(default=True, null=False)
     auto_exchange: BooleanField[bool] = BooleanField(default=False, null=False)
-    commission: BooleanField[bool] = BooleanField(default=True, null=False)
-    fee: BooleanField[bool] = BooleanField(default=True, null=False)
+    fee_paid_by_user: BooleanField[bool] = BooleanField(default=True, null=False)
+    commission_paid_by_user: BooleanField[bool] = BooleanField(default=True, null=False)
 
 
 class NetworkManager(Manager):
@@ -447,18 +444,6 @@ class Currency(BaseAbstractModel):
         return self.network.blockchain_client
 
 
-class Exchange(Model):
-    currency: ForeignKey[Currency] = ForeignKey(
-        to=Currency,
-        on_delete=RESTRICT,
-    )
-    shop: ForeignKey[Shop] = ForeignKey(
-        to=Shop,
-        on_delete=RESTRICT,
-    )
-    percentage: SmallIntegerField[int] = SmallIntegerField(default=0)
-
-
 class InvoiceManager(Manager):
     def update_expired_statuses(self):
         now = timezone.now()
@@ -518,11 +503,6 @@ class Invoice(BaseAbstractModel):
         default=Status.NEW,
         db_index=True,
     )
-    commission: DecimalField[Decimal] = DecimalField(
-        max_digits=PERCENTAGE_MAX_DIGITS,
-        decimal_places=PERCENTAGE_DECIMAL_PLACES,
-        default=0,
-    )
     underpaid_threshold: DecimalField[Decimal] = DecimalField(
         max_digits=PERCENTAGE_MAX_DIGITS,
         decimal_places=PERCENTAGE_DECIMAL_PLACES,
@@ -562,7 +542,6 @@ class Invoice(BaseAbstractModel):
 
     def save(self, *args, **kwargs):
         if self._state.adding:
-            self.commission = self.shop.commission
             self.underpaid_threshold = self.shop.underpaid_threshold
             self.overpaid_threshold = self.shop.overpaid_threshold
 
@@ -821,9 +800,9 @@ class Payment(BaseAbstractModel):
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
     )
+    fixed_rate: BooleanField[bool] = BooleanField(default=True)
     fee_paid_by_user: BooleanField[bool] = BooleanField(default=False)
     commission_paid_by_user: BooleanField[bool] = BooleanField(default=False)
-
     method: SmallIntegerField[int] = SmallIntegerField(
         choices=Method.choices,
         default=Method.ONLINE,
@@ -1006,18 +985,20 @@ class Payment(BaseAbstractModel):
     def save(self, *args, **kwargs):
         invoice: Invoice = self.invoice
         if self._state.adding:
-            # set fee_by_shop and commission_by_shop
             shop_currency = self.invoice.shop.shopcurrency_set.get(currency__name=self.currency.name)
 
-            if invoice.fee_paid_by_user:
+            self.fixed_rate = invoice.fixed_rate
+            if not self.fixed_rate:
+                self.fee_paid_by_user = False
+            elif invoice.fee_paid_by_user:
                 self.fee_paid_by_user = invoice.fee_paid_by_user
             else:
-                self.fee_paid_by_user = shop_currency.fee
+                self.fee_paid_by_user = shop_currency.fee_paid_by_user
 
             if invoice.commission_paid_by_user:
                 self.commission_paid_by_user = invoice.commission_paid_by_user
             else:
-                self.commission_paid_by_user = shop_currency.commission
+                self.commission_paid_by_user = shop_currency.commission_paid_by_user
 
             # As the price of the coins changes a lot, we need this
             due_date = timezone.now() + timedelta(seconds=INVOICE_EXPIRATION)

@@ -50,7 +50,6 @@ from backend.srvs.gateway.gateway.crypto.models import (
     Block,
     Coin,
     Currency,
-    Exchange,
     Invoice,
     Network,
     Payment,
@@ -69,7 +68,6 @@ from backend.srvs.gateway.gateway.crypto.serializers import (
     CoinSerializer,
     CurrencySerializer,
     EmptySerializer,
-    ExchangeSerializer,
     InvoiceSerializer,
     NetworkSerializer,
     PaymentSerializer,
@@ -81,7 +79,6 @@ from backend.srvs.gateway.gateway.crypto.serializers import (
     PublicInvoiceSerializer,
     PublicPaymentSerializer,
     PublicShopCurrencySerializer,
-    SelfExchangeSerializer,
     SelfInvoiceSerializer,
     SelfShopBalanceSerializer,
     SelfShopChangeStateSerializer,
@@ -266,11 +263,6 @@ class CurrencyViewSet(ModelViewSet):
             currency.save()
 
         return Response(status=status.HTTP_204_NO_CONTENT)
-
-
-class ExchangeViewSet(ModelViewSet):
-    queryset = Exchange.objects.all()
-    serializer_class = ExchangeSerializer
 
 
 class PaymentViewSet(ModelViewSet):
@@ -535,37 +527,6 @@ class SelfTempInvoiceViewSet(ReadOnlyModelViewSet):
 
     def get_queryset(self) -> QuerySet:
         return self.queryset.filter(shop__owner=self.request.user.pk)
-
-
-class SelfExchangeViewSet(ReadOnlyModelViewSet):
-    permission_classes = [IsAuthenticated]
-    throttle_scope = "self"
-    queryset = Exchange.objects.all()
-    serializer_class = SelfExchangeSerializer
-
-    def get_queryset(self) -> QuerySet:
-        return self.queryset.filter(shop__owner=self.request.user.pk)
-
-    @action(methods=["post"], detail=False, url_path="save-shop-exchange")
-    def save_shop_exchange(self, request: Request) -> Response:
-        serializer = SelfExchangeSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        validated_data = serializer.validated_data
-
-        shop = get_object_or_404(
-            klass=Shop,
-            pk=validated_data["shop"].pk,
-            owner=self.request.user.pk,
-        )
-
-        obj, created = Exchange.objects.get_or_create(
-            shop=shop,
-            network=validated_data["network"],
-            currency=validated_data["currency"],
-        )
-        obj.percentage = validated_data["percentage"]
-        obj.save()
-        return Response(serializer.data)
 
 
 class SelfShopViewSet(ReadOnlyModelViewSet):

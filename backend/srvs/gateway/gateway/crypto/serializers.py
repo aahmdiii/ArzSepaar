@@ -27,7 +27,6 @@ from backend.srvs.gateway.gateway.crypto.models import (
     Block,
     Coin,
     Currency,
-    Exchange,
     Invoice,
     Network,
     Payment,
@@ -132,16 +131,6 @@ class CurrencySerializer(ModelSerializer):
             "network",
             "fee",
             "disable",
-        ]
-
-
-class ExchangeSerializer(ModelSerializer):
-    class Meta:
-        model = Exchange
-        fields = [
-            "currency",
-            "shop",
-            "percentage",
         ]
 
 
@@ -280,8 +269,9 @@ class ProviderInvoiceSerializer(BaseInvoiceSerializer):
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
     )
-    payment_fixed_rate: BooleanField = BooleanField(read_only=True)
-    payment_fee_paid_by_user: BooleanField = BooleanField(read_only=True)
+    fixed_rate: BooleanField = BooleanField(read_only=True)
+    fee_paid_by_user: BooleanField = BooleanField(read_only=True)
+    commission_paid_by_user: BooleanField = BooleanField(read_only=True)
     payment_rate: DecimalField = DecimalField(
         read_only=True,
         max_digits=CRYPTO_MAX_DIGITS,
@@ -439,8 +429,6 @@ class SelfShopWithPasswordSerializer(ModelWithPasswordSerializer):
         max_value=0.1,
         required=False,
     )
-    fixed_rate: BooleanField = BooleanField(required=False)
-    fee_paid_by_user: BooleanField = BooleanField(required=False)
 
     class Meta:
         model = Shop
@@ -450,8 +438,6 @@ class SelfShopWithPasswordSerializer(ModelWithPasswordSerializer):
             "webhook_url",
             "underpaid_threshold",
             "overpaid_threshold",
-            "fixed_rate",
-            "fee_paid_by_user",
             "password",
         ]
 
@@ -531,7 +517,7 @@ class SelfShopGenerateInvoiceSerializer(Serializer):
     commission_paid_by_user: BooleanField = BooleanField(default=None)
 
     def validate_fee_paid_by_user(self, value):
-        if value and not self.fixed_rate:
+        if (value is not None) and value and not self.initial_data["fixed_rate"]:
             raise ValidationError("'fixed_rate' can not be False when 'fee_paid_by_user' is True")
         return value
 
@@ -549,8 +535,8 @@ class SelfShopCurrencySerializer(BaseSerializer):
             "currency_name",
             "active",
             "auto_exchange",
-            "commission",
-            "fee",
+            "commission_paid_by_user",
+            "fee_paid_by_user",
         ]
 
 
@@ -596,26 +582,6 @@ class SelfTempInvoiceSerializer(Serializer):
     created_at: DateTimeField = DateTimeField()
     modified_at: DateTimeField = DateTimeField()
     deposited_at: DateTimeField = DateTimeField()
-
-
-class SelfExchangeSerializer(ModelSerializer):
-    network_name: CharField = CharField(source="currency.network.name", read_only=True)
-    currency_name: CharField = CharField(source="currency.name", read_only=True)
-    currency_code: CharField = CharField(source="currency.coin.code", read_only=True)
-    shop_name: CharField = CharField(source="shop.name", read_only=True)
-    percentage: IntegerField = IntegerField(min_value=0, max_value=100)
-
-    class Meta:
-        model = Exchange
-        fields = [
-            "currency",
-            "shop",
-            "percentage",
-            "network_name",
-            "currency_name",
-            "currency_code",
-            "shop_name",
-        ]
 
 
 class SelfWithdrawalSerializer(ModelSerializer):
