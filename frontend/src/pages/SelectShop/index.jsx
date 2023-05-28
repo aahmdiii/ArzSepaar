@@ -28,8 +28,9 @@ export default function SelectShop() {
     }
     const d = {
       amount: value,
-      price_currency: currency.id,
+      // currency: currency.id,
     };
+    console.log(currency.id);
     generateInvoice(shop.id, d)
       .then((res) => history(
         `/payment/?id=${res.id}`,
