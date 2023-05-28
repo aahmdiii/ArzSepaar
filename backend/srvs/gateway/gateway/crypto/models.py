@@ -6,7 +6,7 @@ from datetime import (
     timedelta,
 )
 from decimal import Decimal
-from random import randint
+from random import randint, choice
 from time import sleep
 from uuid import uuid4
 
@@ -734,25 +734,33 @@ class Invoice(BaseAbstractModel):
         return None
 
     @staticmethod
-    def mock(shop: Shop) -> Invoice:
+    def mock(shop: Shop) -> tuple[Invoice, int, datetime]:
         invoice: Invoice = Invoice()
+
+        now = timezone.now()
+        created_at = now - timedelta(days=randint(1, 15))
 
         invoice.shop = shop
         invoice.method = Invoice.Method.MOCK
 
-        now = timezone.now()
-        created_at = now - timedelta(days=randint(1, 15))
-        invoice.created_at = created_at
-        invoice.modified_at = created_at
+        invoice.fixed_rate = choice([True, False])
+        if invoice.fixed_rate:
+            invoice.fee_paid_by_user = True
+        else:
+            invoice.fee_paid_by_user = choice([True, False, None])
+        invoice.commission_paid_by_user = choice([True, False, None])
 
-        amount = randint(10, 1000)
-        amount *= 10 ** PRICE_DECIMALS
-        invoice.amount = Decimal(amount)
-
-        currency = Currency.objects.filter(coin__code="USDT").first()
+        currency = choice(Currency.objects.all())
         invoice.currency = currency
 
-        return invoice
+        invoice_value_in_dollars = randint(100, 1000)
+        amount = (
+            ((invoice_value_in_dollars * (10 ** PRICE_DECIMALS)) / currency.coin.price)
+            * 10 ** currency.coin.decimals
+        )
+        invoice.amount = Decimal(round(amount))
+
+        return invoice, invoice_value_in_dollars, created_at
 
 
 class PaymentManager(Manager):
@@ -1091,7 +1099,7 @@ class Payment(BaseAbstractModel):
         payment.created_at = created_at
         payment.modified_at = created_at
 
-        currency = Currency.objects.order_by("?").first()
+        currency = choice(Currency.objects.all())
         payment.currency = currency
 
         wallet = payment.get_wallet(currency)
@@ -1251,17 +1259,27 @@ class Transaction(BaseAbstractModel):
             super().save(*args, **kwargs)
 
     @staticmethod
-    def mock(payment, transaction_type: int) -> Transaction:
+    def mock(payment, transaction_type: int, delayed: bool = False) -> Transaction:
         transaction: Transaction = Transaction()
         transaction.payment = payment
 
-        transaction.created_at = payment.created_at
-        transaction.modified_at = payment.modified_at
-        transaction.block_date = payment.created_at
+        transaction_date = payment.created_at
+        if delayed:
+            transaction_date += timedelta(hours=4)
+
+        transaction.created_at = transaction_date
+        transaction.modified_at = transaction_date
+        transaction.block_date = transaction_date
         transaction.transaction_hash = str(uuid4())
         transaction.sender = str(uuid4())
         transaction.receiver = payment.address
-        transaction.amount = payment.amount
+        transaction.amount = choice(
+            [
+                payment.amount,
+                round(payment.amount + payment.amount * Decimal(0.1)),
+                round(payment.amount - payment.amount * Decimal(0.1)),
+            ]
+        )
         transaction.currency = payment.currency
         transaction.type = transaction_type
 

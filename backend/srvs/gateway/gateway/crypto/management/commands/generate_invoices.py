@@ -7,6 +7,7 @@ from django.contrib.auth import get_user_model
 from django.core.exceptions import ObjectDoesNotExist
 from django.core.management.base import BaseCommand
 
+from backend.srvs.gateway.gateway.crypto.exceptions import DustTransaction
 from backend.srvs.gateway.gateway.crypto.models import (
     Invoice,
     Payment,
@@ -22,10 +23,9 @@ class Command(BaseCommand):
 
     def __init__(self) -> None:
         super().__init__()
-        self.INVOICES_IN_MONTH = 30
         self.UNSUCCESSFUL_RATE = 25
-        self.UNSUCCESSFUL_HAS_TRANSACTION_RATE = 50
-        self.PRICES = [100, 10, 500, 300]
+        self.MULTIPLE_TRANSACTION_RATE = 25
+        self.DELAYED_TRANSACTION_RATE = 25
 
     def add_arguments(self, parser):
         # Optional argument
@@ -55,22 +55,45 @@ class Command(BaseCommand):
             shop = Shop.objects.order_by("?").first()
 
         for _ in range(count):
-            invoice: Invoice = Invoice.mock(shop)
+            invoice, invoice_value_in_dollars, created_at = Invoice.mock(shop)
+            invoice.save()
+
+            # this will fix the problem with creating all invoices in a single day (today)
+            invoice.created_at = created_at
             invoice.save()
 
             payment: Payment = Payment.mock(invoice)
             payment.save()
 
             # decide whether payment is successful or not
-            is_successful = uniform(0, 100) < self.UNSUCCESSFUL_RATE
+            is_successful = uniform(0, 100) > self.UNSUCCESSFUL_RATE
 
             if not is_successful:
                 payment.expired_at = payment.created_at + datetime.timedelta(minutes=40)
             else:
-                deposit = Transaction.mock(payment, Transaction.Type.DEPOSIT)
-                deposit.save()
+                # decide whether payment has multiple transactions or not
+                transactions_count = 1
+                if uniform(0, 100) < self.MULTIPLE_TRANSACTION_RATE:
+                    transactions_count = 2
+
+                for _ in range(transactions_count):
+                    deposit = Transaction.mock(
+                        payment,
+                        Transaction.Type.DEPOSIT,
+                        delayed=uniform(0, 100) < self.DELAYED_TRANSACTION_RATE,
+                    )
+                    try:
+                        deposit.save()
+                    except DustTransaction:
+                        pass
+                    payment.received_amount += deposit.amount
 
             payment.save()
+            self.stdout.write(
+                f"Added {invoice_value_in_dollars}$ "
+                f"invoice: [{invoice.created_at} - {invoice.amount} {invoice.currency.name}] - "
+                f"Payment: [{payment.received_amount} {payment.currency.name}]",
+            )
 
         self.stdout.write(
             f"Added {count} invoices for shop: [{shop.name}] with id [{shop.id}]",
