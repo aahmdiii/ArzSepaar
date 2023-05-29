@@ -15,50 +15,70 @@ from backend.libs.log import log
 
 class RabbitAdapter:
     reconnect_delay: int = 3
-    channel: BlockingChannel
-    _connection: BlockingConnection
     exchange: str = ""
+    _declare: bool = False
+    _channel: BlockingChannel
+    _connection: BlockingConnection
+    _queue: str
+    _dl_queue: str
 
     def __init__(self, url: str, queue: str) -> None:
         self._connection_parameters = pika.URLParameters(url)
-        self.connect()
+        self._queue = queue
 
-        self.queue = queue
+    def declare(self) -> None:
+        self._channel.exchange_declare(exchange="dlx", exchange_type="direct")
 
-        self.channel.exchange_declare(exchange="dlx", exchange_type="direct")
-
-        self.delay_queue = self.queue + "-delay"
+        delay_queue = self._queue + "-delay"
         delay_queue_args = {
             "x-message-ttl": 5000,
             "x-dead-letter-exchange": "amq.direct",
-            "x-dead-letter-routing-key": self.queue,
+            "x-dead-letter-routing-key": self._queue,
         }
-        self.channel.queue_declare(
-            queue=self.delay_queue, arguments=delay_queue_args, durable=True,
+        self._channel.queue_declare(
+            queue=delay_queue,
+            durable=True,
+            arguments=delay_queue_args,
         )
-        self.channel.queue_bind(exchange="dlx", queue=self.delay_queue)
+        self._channel.queue_bind(exchange="dlx", queue=delay_queue)
 
-        self.dl_queue = self.queue + "-dl"
-        self.channel.queue_declare(queue=self.dl_queue, durable=True)
-        self.channel.queue_bind(exchange="dlx", queue=self.dl_queue)
+        self._dl_queue = self._queue + "-dl"
+        self._channel.queue_declare(queue=self._dl_queue, durable=True)
+        self._channel.queue_bind(exchange="dlx", queue=self._dl_queue)
 
         queue_args = {
             "x-dead-letter-exchange": "dlx",
-            "x-dead-letter-routing-key": self.delay_queue,
+            "x-dead-letter-routing-key": delay_queue,
         }
-        self.channel.queue_declare(queue=self.queue, durable=True, arguments=queue_args)
-        self.channel.queue_bind(exchange="amq.direct", queue=queue)
+        self._channel.queue_declare(
+            queue=self._queue,
+            durable=True,
+            arguments=queue_args,
+        )
+        self._channel.queue_bind(exchange="amq.direct", queue=self._queue)
 
     def connect(self) -> None:
         while True:
             try:
                 self._connection = BlockingConnection(self._connection_parameters)
-                self.channel = self._connection.channel()
+                self._channel = self._connection.channel()
+
+                if not self._declare:
+                    self.declare()
+                    self._declare = True
+
                 break
             except AMQPConnectionError:
                 log.error("AMQP connection error")
                 log.info(f"Reconnect after {self.reconnect_delay} seconds")
                 sleep(self.reconnect_delay)
+
+    @property
+    def channel(self) -> BlockingChannel:
+        if not hasattr(self, "_channel"):
+            self.connect()
+
+        return self._channel
 
     def publish(self, message: dict) -> None:
         message_str = json.dumps(message)
@@ -68,7 +88,7 @@ class RabbitAdapter:
             try:
                 self.channel.basic_publish(
                     exchange=self.exchange,
-                    routing_key=self.queue,
+                    routing_key=self._queue,
                     body=message_bytes,
                     properties=pika.BasicProperties(
                         delivery_mode=pika.spec.PERSISTENT_DELIVERY_MODE,
@@ -106,7 +126,7 @@ class RabbitAdapter:
                 else:
                     channel.basic_publish(
                         exchange="dlx",
-                        routing_key=self.dl_queue,
+                        routing_key=self._dl_queue,
                         body=body,
                         properties=pika.BasicProperties(
                             delivery_mode=pika.spec.PERSISTENT_DELIVERY_MODE,
@@ -118,7 +138,7 @@ class RabbitAdapter:
             try:
                 self.channel.basic_qos(prefetch_count=1)
                 self.channel.basic_consume(
-                    queue=self.queue,
+                    queue=self._queue,
                     on_message_callback=_callback,
                     auto_ack=False,
                 )
