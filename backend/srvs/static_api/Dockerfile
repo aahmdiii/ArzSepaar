@@ -16,7 +16,7 @@ ENV HOOKER_QUEUE=xxx
 ENV COIN_MARKET_CAP_SECRET_KEY=xxx
 
 # extract static files
-RUN /bin/manage.pex collectstatic --noinput
+RUN #/bin/manage.pex collectstatic --noinput
 
 FROM nginx:1.24.0-alpine3.17-slim
 
@@ -26,4 +26,4 @@ COPY backend/srvs/static_api/nginx.conf /etc/nginx/conf.d/layer.conf
 RUN rm -rf /usr/share/nginx/html/*
 
 # copy Django static files
-COPY --from=BUILD /build /usr/share/nginx/html
+#COPY --from=BUILD /build /usr/share/nginx/html
