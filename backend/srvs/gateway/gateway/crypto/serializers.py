@@ -590,6 +590,48 @@ class SelfTempInvoiceSerializer(Serializer):
     deposited_at: DateTimeField = DateTimeField()
 
 
+class SelfPaymentSerializer(BaseInvoiceSerializer):
+    created_at: DateTimeField = DateTimeField(read_only=True)
+    modified_at: DateTimeField = DateTimeField(read_only=True)
+    deposited_at: DateTimeField = DateTimeField()
+    currency: CharField = CharField(source="currency.name")
+    amount: DecimalField = DecimalField(
+        source="standard_amount",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
+    received_amount: DecimalField = DecimalField(
+        source="standard_received_amount",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
+    outcome_amount: DecimalField = DecimalField(
+        source="standard_outcome_amount",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
+    rate: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
+    address: CharField = CharField(read_only=True)
+    fixed_rate: BooleanField = BooleanField(read_only=True)
+    fee_paid_by_user: BooleanField = BooleanField(read_only=True)
+    commission_paid_by_user: BooleanField = BooleanField(read_only=True)
+    deposit_hash: CharField = CharField(read_only=True)
+
+    invoice_order_id: CharField = CharField(source="invoice.order_id")
+    invoice_description: CharField = CharField(source="invoice.description")
+    invoice_reference: CharField = CharField(source="invoice.reference")
+    invoice_currency: CharField = CharField(source="invoice.currency.name")
+    invoice_amount: DecimalField = DecimalField(
+        source="invoice.standard_amount",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
+    invoice_status: CharField = CharField(source="invoice.standard_status")
+
+
 class SelfWithdrawalSerializer(ModelSerializer):
     date: DateTimeField = DateTimeField(source="created_at", read_only=True)
     reference: CharField = CharField(source="external_reference", read_only=True)

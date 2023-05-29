@@ -125,8 +125,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -143,8 +143,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -161,8 +161,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -179,8 +179,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -197,8 +197,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -215,8 +215,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -233,8 +233,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -251,8 +251,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -269,8 +269,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -287,8 +287,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -305,8 +305,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -323,8 +323,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -341,8 +341,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -359,8 +359,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -377,8 +377,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -395,8 +395,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -413,8 +413,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -431,8 +431,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -449,8 +449,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -467,8 +467,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -485,8 +485,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -503,8 +503,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -521,8 +521,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -539,8 +539,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -557,8 +557,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -575,8 +575,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -593,8 +593,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -611,8 +611,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -629,8 +629,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -647,8 +647,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -665,8 +665,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -683,8 +683,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -701,8 +701,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -719,8 +719,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -737,8 +737,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -755,8 +755,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -773,8 +773,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -791,8 +791,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -809,8 +809,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -827,8 +827,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -845,8 +845,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -863,8 +863,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -881,8 +881,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -899,8 +899,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -917,8 +917,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -935,8 +935,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -953,8 +953,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -971,8 +971,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -989,8 +989,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1007,8 +1007,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1025,8 +1025,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1043,8 +1043,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1061,8 +1061,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1079,8 +1079,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1097,8 +1097,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1115,8 +1115,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1133,8 +1133,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1151,8 +1151,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1169,8 +1169,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1187,8 +1187,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1205,8 +1205,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1223,8 +1223,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1241,8 +1241,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1259,8 +1259,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1277,8 +1277,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1295,8 +1295,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1313,8 +1313,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1331,8 +1331,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1349,8 +1349,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1367,8 +1367,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1385,8 +1385,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1403,8 +1403,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1421,8 +1421,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1439,8 +1439,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1457,8 +1457,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1475,8 +1475,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1493,8 +1493,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1511,8 +1511,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1529,8 +1529,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1547,8 +1547,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1565,8 +1565,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1583,8 +1583,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1601,8 +1601,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1619,8 +1619,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1637,8 +1637,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1655,8 +1655,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1673,8 +1673,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1691,8 +1691,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1709,8 +1709,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1727,8 +1727,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1745,8 +1745,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1763,8 +1763,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1781,8 +1781,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1799,8 +1799,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1817,8 +1817,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1835,8 +1835,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1853,8 +1853,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1871,8 +1871,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1889,8 +1889,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1907,8 +1907,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1925,8 +1925,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1943,8 +1943,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1961,8 +1961,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1979,8 +1979,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -1997,8 +1997,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -2015,8 +2015,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -2033,8 +2033,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -2051,8 +2051,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -2069,8 +2069,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -2087,8 +2087,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -2105,8 +2105,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -2123,8 +2123,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -2141,8 +2141,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -2159,8 +2159,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -2177,8 +2177,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -2195,8 +2195,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -2213,8 +2213,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -2231,8 +2231,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -2249,8 +2249,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   },
   {
@@ -2267,8 +2267,8 @@
       ],
       "active": true,
       "auto_exchange": false,
-      "commission": true,
-      "fee": true
+      "commission_paid_by_user": true,
+      "fee_paid_by_user": true
     }
   }
 ]
