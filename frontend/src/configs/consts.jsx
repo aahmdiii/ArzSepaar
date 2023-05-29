@@ -1,10 +1,9 @@
 export const PROVIDER_PANEL_OPTIONS = [
-  { type: 'Provider', value: 'Start' },
+  // { type: 'Provider', value: 'Start' },
   { type: 'Provider', value: 'Wallet' },
   { type: 'Provider', value: 'Invoice tools' },
   { type: 'Provider', value: 'Transactions' },
   { type: 'Provider', value: 'Analytics' },
-  { type: 'Provider', value: 'Affiliate program' },
 ];
 
 export const PROVIDER_PANEL_SUPPORT_OPTIONS = [
@@ -18,13 +17,11 @@ export const PROVIDER_PANEL_LOGIN_OPTIONS = [
 export const PROVIDER_PANEL_SETTINGS_OPTIONS = [
   { type: 'Provider', value: 'Settings' },
   { type: 'Provider', value: 'Account' },
-  { type: 'Provider', value: 'Help' },
 ];
 
 export const PROVIDER_PANEL_SUB_OPTIONS = [
   // TODO: make Languages dynamic
   { type: 'Provider', value: 'English' },
-  { type: 'Provider', value: 'API documentation' },
   { type: 'Provider', value: 'Logout' },
 ];
 

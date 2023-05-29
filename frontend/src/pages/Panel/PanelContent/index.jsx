@@ -1,11 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useSelector } from 'react-redux';
-import PanelContentWidget from './PanelContentWidget';
 import PanelContentTable from './PanelContentTable';
 import {
   PROVIDER_PANEL_OPTIONS,
   PROVIDER_PANEL_SETTINGS_OPTIONS,
-  PROVIDER_PANEL_SUB_OPTIONS,
   PROVIDER_TRANSACTION_OPTIONS,
   PROVIDER_TRANSACTIONS_OPTIONS,
   PROVIDER_ANALYTICS_OPTIONS,
@@ -17,8 +15,6 @@ import PanelContentAccount from './PanelContentAccount';
 import PanelContentWithdraw from './PanelContentWithdraw';
 import styles from './index.module.scss';
 import Wallet from '../Wallet';
-import Button from '../../../components/elements/Button';
-import ArrowRight from '../../../media/svg/green-arrow-right.svg';
 import Analytics from '../Analytics';
 
 export default function PanelContent({ selectedItem, typePanel }) {
@@ -40,37 +36,16 @@ export default function PanelContent({ selectedItem, typePanel }) {
 
   return (
     <div className={styles.container}>
-      {selectedItem === PROVIDER_PANEL_OPTIONS[0].value && <div />}
-      {selectedItem === PROVIDER_PANEL_OPTIONS[1].value && (
+      {selectedItem === PROVIDER_PANEL_OPTIONS[0].value && (
         <div className={styles.size}>
           <div className={styles.wrapperCustom}>
-            <div className={styles.widgetWrapper}>
-              <PanelContentWidget title="Available balance">
-                <Button title="Withdrawal" style={{ padding: 1, marginTop: 5 }}>
-                  <img className={styles.image} src={ArrowRight} alt="ArrowRight" />
-                </Button>
-              </PanelContentWidget>
-              <div className={`${styles.widgetDivider} display-small-up`} />
-              <PanelContentWidget title="Hedge fund">
-                <Button
-                  title="Settings"
-                  style={{
-                    padding: 0,
-                    marginTop: 5,
-                    fontsize: 12,
-                  }}
-                >
-                  <img className={styles.image} src={ArrowRight} alt="ArrowRight" />
-                </Button>
-              </PanelContentWidget>
-            </div>
             <div className={styles.widgetWrapper}>
               <Wallet />
             </div>
           </div>
         </div>
       )}
-      {selectedItem === PROVIDER_PANEL_OPTIONS[2].value && (
+      {selectedItem === PROVIDER_PANEL_OPTIONS[1].value && (
         <div className={styles.size}>
           {!withdrawTab && (
             <PanelContentTable
@@ -92,7 +67,7 @@ export default function PanelContent({ selectedItem, typePanel }) {
           )}
         </div>
       )}
-      {selectedItem === PROVIDER_PANEL_OPTIONS[3].value && (
+      {selectedItem === PROVIDER_PANEL_OPTIONS[2].value && (
         <div className={styles.size}>
           <PanelContentTable
             selectedTab={selectedTab}
@@ -104,7 +79,7 @@ export default function PanelContent({ selectedItem, typePanel }) {
           />
         </div>
       )}
-      {selectedItem === PROVIDER_PANEL_OPTIONS[4].value && (
+      {selectedItem === PROVIDER_PANEL_OPTIONS[3].value && (
         <div className={styles.size}>
           <Analytics
             selectedTab={selectedAnalyticsTab}
@@ -120,21 +95,6 @@ export default function PanelContent({ selectedItem, typePanel }) {
       {selectedItem === PROVIDER_PANEL_SETTINGS_OPTIONS[1].value && (
         <div className={styles.size}>
           <PanelContentAccount />
-        </div>
-      )}
-      {selectedItem === PROVIDER_PANEL_SUB_OPTIONS[0].value && (
-        <div className={styles.size}>
-          Lang
-        </div>
-      )}
-      {selectedItem === PROVIDER_PANEL_SUB_OPTIONS[1].value && (
-        <div className={styles.size}>
-          API docs
-        </div>
-      )}
-      {selectedItem === PROVIDER_PANEL_SUB_OPTIONS[2].value && (
-        <div className={styles.size}>
-          Logout
         </div>
       )}
       <Footer />

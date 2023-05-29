@@ -21,6 +21,9 @@
   }
 
   .description {
+    @include small-down {
+      width: 100%;
+    }
     @include smallMedium;
 
     text-align: left;
@@ -47,6 +50,10 @@
   }
 
   .cardWrapper {
+    @include small-down {
+      display: flex;
+      flex-direction: column;
+    }
     background-color: var(--widgets-background-color);
     overflow: hidden;
     border: 1px solid var(--border);
@@ -102,6 +109,10 @@
 }
 
 .button {
+  @include small-down {
+    width: 50%;
+    justify-content: left;
+  }
   width: 25%;
   display: flex;
   justify-content: end;

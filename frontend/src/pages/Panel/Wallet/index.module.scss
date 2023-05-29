@@ -1,4 +1,6 @@
 @import "../../../styles/variables/mixins";
+@import "../../../styles/variables/media";
+
 
 .container {
   width: 100%;
@@ -61,4 +63,31 @@
 
   color: var(--panel-sidebar-header-color);
   margin-top: 5px;
+}
+
+
+.widgetWrapper {
+  @include small-down {
+    display: inline-flex;
+    flex-wrap: wrap;
+    width: unset;
+  }
+
+  display: inline-flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.widgetDivider {
+  width: 2rem;
+}
+
+@media screen and (max-width: 1000px) {
+  .size {
+    margin-top: 23px;
+  }
+}
+
+.image {
+  width: 20px;
 }

@@ -8,7 +8,7 @@ import {
   PROVIDER_PANEL_SUB_OPTIONS,
 } from '../../configs/consts';
 import styles from './PanelSidebar.module.scss';
-import FastBackward from '../../media/png/fast-backward.png';
+// import FastBackward from '../../media/png/fast-backward.png';
 
 export default function PanelSidebar({ selectedItem, setSelectedItem }) {
   const [type] = useState('Provider'); // devMode
@@ -99,7 +99,6 @@ export default function PanelSidebar({ selectedItem, setSelectedItem }) {
               <button
                 className={`${styles.page} ${selectedItem === itemText ? styles.selected : ''}`}
                 key={itemText}
-                onClick={() => { selectHandler(itemText); }}
                 type="button"
                 style={{
                   width: 'calc(100%-2rem)',
@@ -140,18 +139,18 @@ export default function PanelSidebar({ selectedItem, setSelectedItem }) {
                 }}
               >
                 <p className={styles.pageName}>{itemText}</p>
-                <img
-                  src={FastBackward}
-                  alt={`${PROVIDER_PANEL_SUB_OPTIONS[2].value}-icon`}
-                  style={{
-                    width: 15,
-                    height: 15,
-                    display: 'flex',
-                    filter: 'brightness(.5)',
-                    alignItems: 'flex-end',
-                    marginRight: '2.1rem',
-                  }}
-                />
+                {/* <img */}
+                {/*  src={FastBackward} */}
+                {/*  alt={`${PROVIDER_PANEL_SUB_OPTIONS[1].value}-icon`} */}
+                {/*  style={{* /}
+                {/*    width: 15, */}
+                {/*    height: 15, */}
+                {/*    display: 'flex', */}
+                {/*    filter: 'brightness(.5)', */}
+                {/*    alignItems: 'flex-end', */}
+                {/*    marginRight: '2.1rem', */}
+                {/*  }} */}
+                {/* /> */}
                 {/* <SvgGetter name={itemText} width={20} heigt={20} /> */}
               </button>
             );

@@ -140,7 +140,12 @@ export default function SettingsShopSettings() {
           </button>
         </div>
         <button type="button" className={styles.shopID} onClick={() => copyToClipboard(profile?.token, 'API Key')}>
-          {profile?.token}
+          <span className={styles.api}>
+            {profile?.token}
+          </span>
+        </button>
+        <button className={styles.button} type="button">
+          Create new key
         </button>
       </ContainerBox>
       {urlPopup && (

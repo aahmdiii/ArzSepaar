@@ -4,6 +4,7 @@
 .container {
   @include small-down {
     min-width: 240px;
+    margin-bottom: 10px;
   }
 
   flex: 1;
@@ -88,4 +89,10 @@
   display: inline-flex;
   align-items: center;
   cursor: pointer;
+}
+
+.hedgeFund {
+  @include xxSmallMedium;
+
+  color: var(--panel-sidebar-header-color);
 }

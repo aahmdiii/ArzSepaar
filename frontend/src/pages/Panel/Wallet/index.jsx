@@ -4,6 +4,8 @@ import style from './index.module.scss';
 import Button from '../../../components/elements/Button';
 import PanelContentTableStatisticsDetails from '../PanelContent/PanelContentTable/PanelContentTableStatisticsDetails';
 import { getNetworkPercentage } from '../../../apis';
+import PanelContentWidget from '../PanelContent/PanelContentWidget';
+import ArrowRight from '../../../media/svg/green-arrow-right.svg';
 
 export default function Wallet() {
   const [data, setData] = useState([]);
@@ -18,6 +20,26 @@ export default function Wallet() {
   }, [defaultShop, dateGt, dateLt]);
   return (
     <div className={style.container}>
+      <div className={style.widgetWrapper}>
+        <PanelContentWidget title="Available balance">
+          <Button title="Withdrawal" style={{ padding: 1, marginTop: 5 }}>
+            <img className={style.image} src={ArrowRight} alt="ArrowRight" />
+          </Button>
+        </PanelContentWidget>
+        <div className={`${style.widgetDivider} display-small-up`} />
+        <PanelContentWidget title="Hedge fund" type="hedgeFund">
+          <Button
+            title="Settings"
+            style={{
+              padding: 0,
+              marginTop: 5,
+              fontsize: 12,
+            }}
+          >
+            <img className={style.image} src={ArrowRight} alt="ArrowRight" />
+          </Button>
+        </PanelContentWidget>
+      </div>
       <div className={style.wrapper}>
         <div className={style.topSection}>
           <div className={style.textSection}>

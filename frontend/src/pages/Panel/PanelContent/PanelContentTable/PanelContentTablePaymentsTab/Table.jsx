@@ -153,7 +153,7 @@ export default function Table({
     }
     return (
       <button type="button" className={styles.details} onClick={() => showDetails(invoice)}>
-        <img src={EyeSVG} width={25} height={20} alt="details" />
+        <img style={{ opacity: '.5' }} src={EyeSVG} width={25} height={20} alt="details" />
       </button>
     );
   }

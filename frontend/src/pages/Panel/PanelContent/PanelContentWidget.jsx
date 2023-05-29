@@ -5,9 +5,32 @@ import { ReactComponent as GearSVG } from '../../../media/svg/gear.svg';
 import styles from './PanelContentWidget.module.scss';
 
 export default function PanelContentWidget({
-  title, value, secValue, currencyLocale, actionText, children,
+  title,
+  value,
+  secValue,
+  currencyLocale,
+  actionText,
+  children,
+  type,
 }) {
   const formattedValue = CurrencyFormatter(value, currencyLocale);
+  function bodyWidget() {
+    if (type === 'hedgeFund') {
+      return (
+        <div className={styles.hedgeFund}>
+          You haven&apos;t set up your hedge fund yet. Please,
+          go to settings and choose parameters you&apos;d
+          like to have for hedging.
+        </div>
+      );
+    }
+    return (
+      <div>
+        <div className={styles.currency}>{formattedValue}</div>
+        <p className={styles.symbol}>$</p>
+      </div>
+    );
+  }
 
   return (
     <div className={styles.container}>
@@ -15,8 +38,7 @@ export default function PanelContentWidget({
       <div className={styles.contentWrapper}>
         <div className={styles.content}>
           <div className={styles.display}>
-            <div className={styles.currency}>{formattedValue}</div>
-            <p className={styles.symbol}>$</p>
+            {bodyWidget()}
           </div>
           {secValue !== -1 && (
             <div className={styles.display}>

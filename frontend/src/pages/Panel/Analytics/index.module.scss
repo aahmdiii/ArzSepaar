@@ -2,13 +2,16 @@
 @import "../../../styles/variables/mixins";
 
 .container {
+  @include small-down {
+    margin: 1.5rem 1rem 1.2rem 1rem;
+  }
   margin: 1.5rem 3.5rem 1.2rem 2rem;
   width: 100%;
 }
 
 .widgetWrapper {
   @include small-down {
-    display: inline-flex;
+    display: flex;
     flex-wrap: wrap;
     width: unset;
   }
@@ -20,6 +23,9 @@
 }
 
 .widgetWrapperSize {
+  @include small-down {
+    width: 90%;
+  }
   width: 23%;
 }
 
