@@ -6,42 +6,42 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('crypto', '0023_seed_network_min_confirmation'),
+        ("crypto", "0023_seed_network_min_confirmation"),
     ]
 
     operations = [
         migrations.RenameField(
-            model_name='shopcurrency',
-            old_name='commission',
-            new_name='commission_paid_by_user',
+            model_name="shopcurrency",
+            old_name="commission",
+            new_name="commission_paid_by_user",
         ),
         migrations.RenameField(
-            model_name='shopcurrency',
-            old_name='fee',
-            new_name='fee_paid_by_user',
+            model_name="shopcurrency",
+            old_name="fee",
+            new_name="fee_paid_by_user",
         ),
         migrations.RemoveField(
-            model_name='invoice',
-            name='commission',
+            model_name="invoice",
+            name="commission",
         ),
         migrations.RemoveField(
-            model_name='shop',
-            name='commission',
+            model_name="shop",
+            name="commission",
         ),
         migrations.RemoveField(
-            model_name='shop',
-            name='fee_paid_by_user',
+            model_name="shop",
+            name="fee_paid_by_user",
         ),
         migrations.RemoveField(
-            model_name='shop',
-            name='fixed_rate',
+            model_name="shop",
+            name="fixed_rate",
         ),
         migrations.AddField(
-            model_name='payment',
-            name='fixed_rate',
+            model_name="payment",
+            name="fixed_rate",
             field=models.BooleanField(default=True),
         ),
         migrations.DeleteModel(
-            name='Exchange',
+            name="Exchange",
         ),
     ]
