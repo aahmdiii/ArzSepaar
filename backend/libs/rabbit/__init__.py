@@ -13,35 +13,15 @@ from pika.exceptions import AMQPConnectionError
 from backend.libs.log import log
 
 
-class RabbitConnection:
+class RabbitAdapter:
     reconnect_delay: int = 3
     channel: BlockingChannel
     _connection: BlockingConnection
-
-    def __init__(self, url: str) -> None:
-        self._connection_parameters = pika.URLParameters(url)
-
-    def connect(self) -> None:
-        while True:
-            try:
-                self._connection = BlockingConnection(self._connection_parameters)
-                self.channel = self._connection.channel()
-                break
-            except AMQPConnectionError:
-                log.error("AMQP connection error")
-                log.info(f"Reconnect after {self.reconnect_delay} seconds")
-                sleep(self.reconnect_delay)
-
-    def start_consuming(self):
-        self.channel.start_consuming()
-
-
-class RabbitAdapter:
     exchange: str = ""
 
-    def __init__(self, connection: RabbitConnection, queue: str) -> None:
-        self.connection = connection
-        self.connection.connect()
+    def __init__(self, url: str, queue: str) -> None:
+        self._connection_parameters = pika.URLParameters(url)
+        self.connect()
 
         self.queue = queue
 
@@ -69,9 +49,16 @@ class RabbitAdapter:
         self.channel.queue_declare(queue=self.queue, durable=True, arguments=queue_args)
         self.channel.queue_bind(exchange="amq.direct", queue=queue)
 
-    @property
-    def channel(self):
-        return self.connection.channel
+    def connect(self) -> None:
+        while True:
+            try:
+                self._connection = BlockingConnection(self._connection_parameters)
+                self.channel = self._connection.channel()
+                break
+            except AMQPConnectionError:
+                log.error("AMQP connection error")
+                log.info(f"Reconnect after {self.reconnect_delay} seconds")
+                sleep(self.reconnect_delay)
 
     def publish(self, message: dict) -> None:
         message_str = json.dumps(message)
@@ -89,7 +76,7 @@ class RabbitAdapter:
                 )
                 break
             except AMQPConnectionError:
-                self.connection.connect()
+                self.connect()
 
     def consume(self, callback: Callable[[dict], None]) -> None:
         def _callback(
@@ -135,6 +122,7 @@ class RabbitAdapter:
                     on_message_callback=_callback,
                     auto_ack=False,
                 )
+                self.channel.start_consuming()
                 break
             except AMQPConnectionError:
-                self.connection.connect()
+                self.connect()

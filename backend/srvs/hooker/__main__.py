@@ -3,17 +3,16 @@ from time import sleep
 
 from backend.libs.log import log
 from backend.libs.networks.http import HttpClient
-from backend.libs.rabbit import RabbitAdapter, RabbitConnection
+from backend.libs.rabbit import RabbitAdapter
 from backend.srvs.hooker.settings import QUEUE, RABBIT_URL
 
-connection = RabbitConnection(url=RABBIT_URL)
 client = HttpClient(
     headers={
         "content-type": "application/json",
     },
 )
 queue = RabbitAdapter(
-    connection=connection,
+    url=RABBIT_URL,
     queue=QUEUE,
 )
 
@@ -34,7 +33,6 @@ def main():
     log.info("hooker is dancing!")
 
     queue.consume(hooker)
-    connection.start_consuming()
 
 
 if __name__ == "__main__":

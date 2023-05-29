@@ -3,7 +3,6 @@ from backend.clients.gateway import GatewayClient
 from backend.libs.log import log
 from backend.libs.rabbit import (
     RabbitAdapter,
-    RabbitConnection,
 )
 from backend.srvs.withdrawer.settings import (
     BINANCE_API_URL,
@@ -13,14 +12,13 @@ from backend.srvs.withdrawer.settings import (
     WITHDRAW_RABBIT_URL,
 )
 
-rabbit_connection = RabbitConnection(url=WITHDRAW_RABBIT_URL)
 withdraw_queue = RabbitAdapter(
-    connection=rabbit_connection,
+    url=WITHDRAW_RABBIT_URL,
     queue=WITHDRAW_RABBIT_QUEUE,
 )
 
 validate_withdraw_queue = RabbitAdapter(
-    connection=rabbit_connection,
+    url=WITHDRAW_RABBIT_URL,
     queue=VALIDATE_WITHDRAW_RABBIT_QUEUE,
 )
 
@@ -74,7 +72,6 @@ def validate_withdrawal(withdrawal: dict):
 def main():
     withdraw_queue.consume(post_withdraw_request)
     validate_withdraw_queue.consume(validate_withdrawal)
-    rabbit_connection.start_consuming()
 
 
 if __name__ == "__main__":

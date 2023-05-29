@@ -1,6 +1,6 @@
 from backend.libs.networks.http import HTTPError
 from backend.libs.networks.rest import Rest
-from backend.libs.rabbit import RabbitAdapter, RabbitConnection
+from backend.libs.rabbit import RabbitAdapter
 from backend.types import (
     BankTransaction,
     BlockTransaction,
@@ -78,9 +78,8 @@ class BlockchainClient:
 
 class AsyncBlockchainClient:
     def __init__(self, rabbit_url: str, queue: str) -> None:
-        rabbit_connection = RabbitConnection(url=rabbit_url)
         self.rabbit = RabbitAdapter(
-            connection=rabbit_connection,
+            url=rabbit_url,
             queue=queue,
         )
 

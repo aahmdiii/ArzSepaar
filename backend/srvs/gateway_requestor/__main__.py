@@ -1,7 +1,7 @@
 from backend.clients.gateway import GatewayClient
 from backend.libs.log import log
 from backend.libs.networks.http import HTTPError
-from backend.libs.rabbit import RabbitAdapter, RabbitConnection
+from backend.libs.rabbit import RabbitAdapter
 from backend.srvs.gateway_requestor.settings import (
     GATEWAY_URL,
     QUEUE,
@@ -10,9 +10,8 @@ from backend.srvs.gateway_requestor.settings import (
 from backend.types import HeightTransaction, Request
 
 gateway = GatewayClient(api_url=GATEWAY_URL)
-rabbit_connection = RabbitConnection(url=RABBIT_URL)
 rabbit = RabbitAdapter(
-    connection=rabbit_connection,
+    url=RABBIT_URL,
     queue=QUEUE,
 )
 
@@ -78,7 +77,6 @@ def callback(request: Request):
 
 def main():
     rabbit.consume(callback=callback)
-    rabbit_connection.start_consuming()
 
 
 if __name__ == "__main__":

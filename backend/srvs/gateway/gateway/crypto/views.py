@@ -37,7 +37,6 @@ from backend.clients.blockchain import BlockchainClient
 from backend.libs.coinmarketcap import CoinMarketCapAdapter
 from backend.libs.rabbit import (
     RabbitAdapter,
-    RabbitConnection,
 )
 from backend.srvs.gateway.gateway.crypto.exceptions import (
     DeactivateDefaultShopException,
@@ -109,9 +108,8 @@ from backend.srvs.gateway.gateway.crypto.settings import (
 
 # region helpers
 # TODO: replace these with microservices clients
-rabbit_connection = RabbitConnection(url=RABBIT_URL)
 withdraw_queue = RabbitAdapter(
-    connection=rabbit_connection,
+    url=RABBIT_URL,
     queue=WITHDRAW_RABBIT_QUEUE,
 )
 coin_market_cap = CoinMarketCapAdapter(

@@ -1,10 +1,9 @@
-from backend.libs.rabbit import RabbitAdapter, RabbitConnection
+from backend.libs.rabbit import RabbitAdapter
 
 
 class HookerClient:
     def __init__(self, rabbit_url: str, queue: str) -> None:
-        rabbit_connection = RabbitConnection(rabbit_url)
-        self.rabbit = RabbitAdapter(rabbit_connection, queue)
+        self.rabbit = RabbitAdapter(url=rabbit_url, queue=queue)
 
     def publish_hook(self, hook: dict) -> None:
         self.rabbit.publish(hook)

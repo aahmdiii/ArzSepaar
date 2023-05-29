@@ -3,7 +3,7 @@ from backend.clients.blockchain import (
 )
 from backend.clients.gateway import AsyncGatewayClient
 from backend.libs.log import log
-from backend.libs.rabbit import RabbitAdapter, RabbitConnection
+from backend.libs.rabbit import RabbitAdapter
 from backend.srvs.extractor.settings import (
     BLOCKCHAIN_API_URL,
     GATEWAY_QUEUE,
@@ -16,9 +16,8 @@ async_gateway = AsyncGatewayClient(
     queue=GATEWAY_QUEUE,
 )
 blockchain = BlockchainClient(api_url=BLOCKCHAIN_API_URL)
-rabbit_connection = RabbitConnection(url=RABBIT_URL)
 rabbit = RabbitAdapter(
-    connection=rabbit_connection,
+    url=RABBIT_URL,
     queue=WALLET_QUEUE,
 )
 
@@ -48,7 +47,6 @@ def callback(request):
 
 def main():
     rabbit.consume(callback=callback)
-    rabbit_connection.start_consuming()
 
 
 if __name__ == "__main__":
