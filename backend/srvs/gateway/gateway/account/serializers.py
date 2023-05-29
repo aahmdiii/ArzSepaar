@@ -1,4 +1,5 @@
 from rest_framework.authtoken.models import Token
+from rest_framework.exceptions import ValidationError
 from rest_framework.fields import (
     CharField,
     EmailField,
@@ -36,11 +37,11 @@ class UserSerializer(ModelSerializer):
 
 
 class SelfUserSerializer(Serializer):
-    first_name: RegexField = RegexField("^[a-zA-Z ]{2,32}$")
-    last_name: RegexField = RegexField("^[a-zA-Z ]{2,32}$")
+    first_name: RegexField = RegexField("^[a-zA-Z ]{0,32}$")
+    last_name: RegexField = RegexField("^[a-zA-Z ]{0,32}$")
     email: EmailField = EmailField(min_length=4, max_length=100)
     phone: IntegerField = IntegerField()
-    company: RegexField = RegexField("^[a-zA-Z ]{1,32}$")
+    company: RegexField = RegexField("^[a-zA-Z ]{0,32}$")
     token: SerializerMethodField = SerializerMethodField()
 
     @staticmethod
@@ -52,9 +53,25 @@ class SelfUserSerializer(Serializer):
 
 
 class SelfUpdateUserWithPasswordSerializer(Serializer):
-    first_name: RegexField = RegexField("^[a-zA-Z ]{2,32}$")
-    last_name: RegexField = RegexField("^[a-zA-Z ]{2,32}$")
+    first_name: RegexField = RegexField("^[a-zA-Z ]{0,32}$", required=False)
+    last_name: RegexField = RegexField("^[a-zA-Z ]{0,32}$", required=False)
     email: EmailField = EmailField(min_length=4, max_length=100, required=False)
     phone: IntegerField = IntegerField(required=False)
-    company: RegexField = RegexField("^[a-zA-Z ]{1,32}$")
+    company: RegexField = RegexField("^[a-zA-Z ]{0,32}$", required=False)
     password: CharField = CharField(max_length=128)
+
+    def validate_password(self, value):
+        if not self.context["request"].user.check_password(value):
+            raise ValidationError("Invalid password")
+        return value
+
+    def save(self, **kwargs):
+        instance = kwargs["user"]
+
+        self.validated_data.pop("password")
+
+        instance.__dict__.update(self.validated_data)
+        instance.username = instance.email
+        instance.save()
+
+        return instance

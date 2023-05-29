@@ -50,52 +50,11 @@ class SelfUserViewSet(ReadOnlyModelViewSet):
         url_path="update-with-password",
     )
     def update_with_password(self, request: Request) -> Response:
-        validator_serializer = SelfUpdateUserWithPasswordSerializer(data=request.data)
-        validator_serializer.is_valid(raise_exception=True)
-
-        request_data = request.data  # We need to do this to avoid type error!
-        if isinstance(request_data, QueryDict):
-            data = request_data.dict()
-        else:
-            data = dict(request_data)
-
-        password = data.pop("password")
-        is_valid = self.request.user.check_password(password)
-        if not is_valid:
-            return Response(
-                None,
-                status=status.HTTP_403_FORBIDDEN,
-            )
-
-        # if no field is sent to be updated
-        if (
-            not data["first_name"]
-            and not data["last_name"]
-            and not data["email"]
-            and not data["phone"]
-        ):
-            return Response(
-                None,
-                status=status.HTTP_400_BAD_REQUEST,
-            )
-
-        user_id = request.user.id
-        try:
-            instance: User = User.objects.get(id=user_id)
-        except ValidationError:
-            return Response(None, status=status.HTTP_404_NOT_FOUND)
-
-        # create payload with only valid inputs
-        data = {k: v for k, v in data.items() if v}
-        data["id"] = user_id
-
-        # exception is username should be changed if email has been changed
-        data["username"] = data.get("email", instance.username)
-
-        serializer = UserSerializer(instance=instance, data=data)
+        serializer = SelfUpdateUserWithPasswordSerializer(data=request.data, context={'request': request})
         serializer.is_valid(raise_exception=True)
-        serializer.save()
-        return Response(serializer.data, status=status.HTTP_200_OK)
+        instance = serializer.save(user=request.user)
+        result_serializer = UserSerializer(instance)
+        return Response(result_serializer.data, status=status.HTTP_200_OK)
 
     @action(
         methods=["post"],
