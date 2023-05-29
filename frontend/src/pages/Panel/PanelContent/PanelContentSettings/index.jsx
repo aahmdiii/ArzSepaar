@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { PROVIDER_SETTINGS_OPTIONS } from '../../../../configs/consts';
 import SettingsShopSettings from './SettingsShopSettings';
 import PanelContentTableTab from '../../../../components/elements/PanelContentTableTab';
+import PaymentsSettings from './PaymentsSettings';
 import styles from './index.module.scss';
 
 export default function PanelContentSettings() {
@@ -23,8 +24,8 @@ export default function PanelContentSettings() {
       <div className={styles.contentWrapper}>
         {/* {selectedTab === 'Security' && <SettingsSecurity />} */}
         {selectedTab === 'General' && <SettingsShopSettings />}
+        {selectedTab === 'Payments' && <PaymentsSettings />}
         {/* {selectedTab === 'Coin Settings' && <SettingsShopSettings />} */}
-        {/* {selectedTab === 'Payments' && < />} */}
       </div>
     </div>
   );

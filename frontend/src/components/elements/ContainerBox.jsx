@@ -3,11 +3,11 @@ import styles from './ContainerBox.module.scss';
 
 export default function ContainerBox(props) {
   const {
-    title, subTitle, subTitleLink, subTitleLinkText, children, id,
+    title, subTitle, subTitleLink, subTitleLinkText, children, id, className,
   } = props;
 
   return (
-    <div className={styles.containerBoxWrapper} id={id || 'noId'}>
+    <div className={`${styles.containerBoxWrapper} ${className}`} id={id || 'noId'}>
       <div className={styles.title}>
         {title}
       </div>

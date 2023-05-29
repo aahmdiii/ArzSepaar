@@ -1,0 +1,134 @@
+@import './../../../../../../../frontend/src/styles/variables/mixins';
+@import './../../../../../../../frontend/src/styles/variables/variables';
+
+.container {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.divider {
+  height: 1.8px;
+  width: calc(100% + 40px);
+  margin-left: -20px;
+  background-color: var(--border);
+  opacity: 0.5;
+}
+
+.shopTitle {
+  @include large;
+
+  letter-spacing: 0;
+  margin: 20px 0 10px 0;
+  color: var(--text-color);
+}
+
+.shopCaption {
+  @include smallMedium;
+
+  text-align: left;
+  letter-spacing: 0;
+  color: var(--panel-sidebar-header-color);
+  margin: 0 0 20px 0;
+}
+
+.subTitle {
+  @include smallMedium;
+
+  text-align: left;
+  letter-spacing: 0;
+  color: var(--disabled-header-color);
+  margin: .5rem 0 20px 0;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.netFee {
+  display: flex;
+  flex-flow: row nowrap;
+}
+
+.commissionSection {
+  padding: 0;
+
+  & > div:not(.divider):not(div:last-child) {
+    padding: 15px 20px 0 20px;
+  }
+
+  & > div.divider {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .commissionTable {
+    width: 100%;
+    display: flex;
+    flex-flow: column nowrap;
+
+    .tabsWrapper {
+      display: flex;
+      flex-flow: row nowrap;
+      padding: 1.8rem 1.2rem 1rem 1rem;
+      align-items: center;
+      color: var(--disabled-header-color);
+
+      .tab {
+        display: flex;
+        flex: .7;
+        justify-content: center;
+
+        &:first-child {
+          flex: 1;
+        }
+      }
+    }
+
+    .contentWrapper {
+      width: inherit;
+      display: flex;
+      flex-flow: column nowrap;
+
+      .row {
+        display: flex;
+        flex-flow: row nowrap;
+        flex: 1;
+        justify-content: center;
+        padding: 0 10px;
+        height: 42px;
+
+        &.darkRow {
+          background-color: var(--panel-sidebar-background-color);
+        }
+
+        .data {
+          display: flex;
+          flex-flow: row nowrap;
+          flex: .7;
+          align-items: center;
+          justify-content: center;
+          max-height: 42px;
+          padding: 10px 5px;
+
+          &:first-child {
+            flex: 1;
+          }
+
+          .coinIcon {
+            margin-right: 10px;
+          }
+
+          .radioGroup {
+            input {
+
+            }
+          }
+
+          .netCommission {
+
+          }
+        }
+      }
+    }
+  }
+}
