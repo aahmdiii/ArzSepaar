@@ -24,7 +24,6 @@ class Command(BaseCommand):
     def __init__(self) -> None:
         super().__init__()
         self.UNSUCCESSFUL_RATE = 25
-        self.MULTIPLE_TRANSACTION_RATE = 25
         self.DELAYED_TRANSACTION_RATE = 25
 
     def add_arguments(self, parser):
@@ -71,22 +70,16 @@ class Command(BaseCommand):
             if not is_successful:
                 payment.expired_at = payment.created_at + datetime.timedelta(minutes=40)
             else:
-                # decide whether payment has multiple transactions or not
-                transactions_count = 1
-                if uniform(0, 100) < self.MULTIPLE_TRANSACTION_RATE:
-                    transactions_count = 2
-
-                for _ in range(transactions_count):
-                    deposit = Transaction.mock(
-                        payment,
-                        Transaction.Type.DEPOSIT,
-                        delayed=uniform(0, 100) < self.DELAYED_TRANSACTION_RATE,
-                    )
-                    try:
-                        deposit.save()
-                    except DustTransaction:
-                        pass
-                    payment.received_amount += deposit.amount
+                deposit = Transaction.mock(
+                    payment,
+                    Transaction.Type.DEPOSIT,
+                    delayed=uniform(0, 100) < self.DELAYED_TRANSACTION_RATE,
+                )
+                try:
+                    deposit.save()
+                    payment.received_amount = deposit.amount
+                except DustTransaction:
+                    pass
 
             payment.save()
             self.stdout.write(
