@@ -363,9 +363,12 @@ class PublicInvoiceGeneratePaymentSerializer(Serializer):
 
 
 class PublicPaymentSerializer(BaseSerializer):
-    order_reference: CharField = CharField(source="invoice.reference")
-    order_description: CharField = CharField(source="invoice.description")
-    order_status: CharField = CharField(source="invoice.status")
+    invoice_reference: CharField = CharField(source="invoice.reference")
+    invoice_description: CharField = CharField(source="invoice.description")
+    invoice_status: CharField = CharField(
+        source="invoice.get_status_display",
+        read_only=True,
+    )
     coin_code: CharField = CharField(source="currency.coin.code")
     network_name: CharField = CharField(source="currency.network.name")
     amount: DecimalField = DecimalField(
@@ -384,9 +387,9 @@ class PublicPaymentSerializer(BaseSerializer):
         fields = [
             "id",
             "address",
-            "order_reference",
-            "order_description",
-            "order_status",
+            "invoice_reference",
+            "invoice_description",
+            "invoice_status",
             "coin_code",
             "network_name",
             "amount",
