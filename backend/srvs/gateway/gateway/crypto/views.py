@@ -63,7 +63,7 @@ from backend.srvs.gateway.gateway.crypto.permissions import (
 )
 from backend.srvs.gateway.gateway.crypto.serializers import (
     BaseInvoiceSerializer,
-    BlockSerialiser,
+    BlockSerializer,
     CoinSerializer,
     CurrencySerializer,
     EmptySerializer,
@@ -369,7 +369,7 @@ class WithdrawalViewSet(ModelViewSet):
 
 class BlockViewSet(ModelViewSet):
     queryset = Block.objects.all()
-    serializer_class = BlockSerialiser
+    serializer_class = BlockSerializer
 
 
 # endregion

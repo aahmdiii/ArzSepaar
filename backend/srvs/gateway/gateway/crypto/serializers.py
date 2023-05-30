@@ -166,8 +166,8 @@ class PaymentSerializer(BaseSerializer):
             "due_date",
             "fee",
             "rate",
-            "invoice__fixed_rate",
-            "invoice__fee_paid_by_user",
+            "fixed_rate",
+            "fee_paid_by_user",
             "coin_code",
             "currency_name",
         ]
@@ -214,7 +214,7 @@ class WithdrawalSerializer(BaseSerializer):
         ]
 
 
-class BlockSerialiser(BaseSerializer):
+class BlockSerializer(BaseSerializer):
     class Meta:
         model = Block
         fields = [
