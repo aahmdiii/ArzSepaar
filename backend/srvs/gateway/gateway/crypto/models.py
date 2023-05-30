@@ -516,10 +516,12 @@ class Invoice(BaseAbstractModel):
     description: TextField[str] = TextField(
         max_length=100,
         null=True,
+        blank=True,
     )
     order_id: TextField[str] = TextField(
         max_length=100,
         null=True,
+        blank=True,
     )
     currency: ForeignKey[Currency] = ForeignKey(
         to=Currency,
