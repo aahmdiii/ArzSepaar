@@ -6,12 +6,12 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('crypto', '0025_transaction_fee'),
+        ("crypto", "0025_transaction_fee"),
     ]
 
     operations = [
         migrations.AlterUniqueTogether(
-            name='transaction',
-            unique_together={('type', 'payment')},
+            name="transaction",
+            unique_together={("type", "payment")},
         ),
     ]

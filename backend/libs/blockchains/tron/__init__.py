@@ -14,7 +14,6 @@ from backend.libs.networks.rest import Rest
 from backend.types import (
     BlockchainAdapterInterface,
     BlockTransaction,
-    HashedTransaction,
     HeightTransaction,
     TimedTransaction,
     Wallet,
@@ -138,7 +137,7 @@ class TronAdapter(BlockchainAdapterInterface):
         return tx
 
     @staticmethod
-    def _parse_transaction(transaction: dict) -> HashedTransaction | None:
+    def _parse_transaction(transaction: dict) -> HeightTransaction | None:
         ret = transaction["ret"][0]["contractRet"]
         if ret != "SUCCESS":
             return None
@@ -148,6 +147,12 @@ class TronAdapter(BlockchainAdapterInterface):
             return None
 
         hash_ = transaction["txID"]
+        fee = transaction["ret"][0].get("fee")
+        height = transaction.get("blockNumber")
+        time = transaction.get("block_timestamp")
+        if time:
+            time = int(time / 1000)
+
         value = contract["parameter"]["value"]
         if "to_address" in value:  # If it's TRX
             return {
@@ -156,6 +161,9 @@ class TronAdapter(BlockchainAdapterInterface):
                 "receiver": to_base58check_address(value["to_address"]),
                 "amount": value["amount"],
                 "currency": "TRX",
+                "fee": fee,
+                "height": height,
+                "time": time,
             }
 
         data = value["data"]
@@ -180,6 +188,9 @@ class TronAdapter(BlockchainAdapterInterface):
             "receiver": to_base58check_address(to),
             "amount": amount,
             "currency": CONTRACT_ADDRESSES_REVERSED[contract_address],
+            "fee": fee,
+            "height": height,
+            "time": time,
         }
 
     def get_fee(self, token: str = None) -> int:
@@ -236,19 +247,16 @@ class TronAdapter(BlockchainAdapterInterface):
         transactions = []
         for transaction in result["data"]:
             tx = self._parse_transaction(transaction)
-            if not tx or tx["currency"] != "TRX":
+            if not tx:
                 continue
-
-            time = int(transaction["block_timestamp"] / 1000)
-            timed_tx: TimedTransaction = dict(tx) | {"time": time}
-            transactions.append(timed_tx)
+            transactions.append(tx)
 
         token_result = self._rest_get(
             f"accounts/{address}/transactions/trc20?limit=100",
         )
         for transaction in token_result["data"]:
             tx = self._parse_transaction_trc20(transaction)
-            if not tx:
+            if not tx or tx["sender"].lower() == address.lower():
                 continue
             transactions.append(tx)
         return transactions
@@ -262,7 +270,7 @@ class TronAdapter(BlockchainAdapterInterface):
         return resp
 
     @staticmethod
-    def _parse_transaction_trc20(transaction) -> TimedTransaction | None:
+    def _parse_transaction_trc20(transaction) -> HeightTransaction | None:
         if transaction["type"] != "Transfer":
             return None
         amount = int(transaction["value"])
@@ -280,6 +288,8 @@ class TronAdapter(BlockchainAdapterInterface):
             "amount": amount,
             "currency": currency,
             "time": time,
+            "fee": 0,
+            "height": 0,
         }
 
     def get_transaction(self, tx_hash: str) -> list[HeightTransaction]:
@@ -290,7 +300,7 @@ class TronAdapter(BlockchainAdapterInterface):
             **tx,
             time=int(result["raw_data"]["timestamp"] / 1000),
             height=tx_info["blockNumber"],
-            fee=tx_info.get('fee'),
+            fee=tx_info.get("fee"),
         )
 
         return [timed_tx]

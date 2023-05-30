@@ -25,7 +25,6 @@ from backend.types import (
     BlockTransaction,
     HashedTransaction,
     HeightTransaction,
-    TimedTransaction,
     Wallet,
 )
 from backend.types.exceptions import (
@@ -292,8 +291,11 @@ class BitcoinAdapter(BlockchainAdapterInterface):
             transactions.append(tx)
         return transactions
 
-    def _parse_transaction(self, transaction: dict) -> list[HashedTransaction] | None:
+    def _parse_transaction(self, transaction: dict) -> list[HeightTransaction] | None:
         hash_ = transaction["txid"]
+        fee = int(transaction["fees"])
+        height = int(transaction["fees"])
+        time = int(transaction["blockTime"])
 
         if len(transaction["vin"]) == 0:
             return None
@@ -317,6 +319,9 @@ class BitcoinAdapter(BlockchainAdapterInterface):
                 "receiver": receiver,
                 "amount": amount,
                 "currency": self.symbol,
+                "fee": fee,
+                "height": height,
+                "time": time,
             }
             transactions.append(tx)
         return transactions
@@ -327,21 +332,18 @@ class BitcoinAdapter(BlockchainAdapterInterface):
             fee = Service(network=self.network).estimatefee(4, priority="medium")
         return fee
 
-    def get_transactions(self, address: str) -> list[TimedTransaction]:
+    def get_transactions(self, address: str) -> list[HeightTransaction]:
         result = self._rest_get(f"v2/address/{address}")
-        _transactions: list[TimedTransaction] = []
+        _transactions: list[HeightTransaction] = []
         if "txids" not in result:
             return _transactions
 
         for tx_hash in result["txids"]:
             tx_result = self._rest_get(f"v2/tx/{tx_hash}")
-            txs: list[HashedTransaction] = self._parse_transaction(tx_result)
+            txs: list[HeightTransaction] = self._parse_transaction(tx_result)
             for tx in txs:
                 if tx["sender"] == address or tx["receiver"] == address:
-                    timed_tx: TimedTransaction = dict(tx) | {
-                        "time": tx_result["blockTime"],
-                    }
-                    _transactions.append(timed_tx)
+                    _transactions.append(tx)
 
         return _transactions
 

@@ -1,8 +1,7 @@
-from django.core.exceptions import ValidationError
 from django.db.models import (
     QuerySet,
 )
-from django.http import JsonResponse, QueryDict
+from django.http import JsonResponse
 from rest_framework import status
 from rest_framework.authtoken.models import Token
 from rest_framework.decorators import action
@@ -50,7 +49,7 @@ class SelfUserViewSet(ReadOnlyModelViewSet):
         url_path="update-with-password",
     )
     def update_with_password(self, request: Request) -> Response:
-        serializer = SelfUpdateUserWithPasswordSerializer(data=request.data, context={'request': request})
+        serializer = SelfUpdateUserWithPasswordSerializer(data=request.data, context={"request": request})
         serializer.is_valid(raise_exception=True)
         instance = serializer.save(user=request.user)
         result_serializer = UserSerializer(instance)

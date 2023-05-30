@@ -1,4 +1,3 @@
-from datetime import datetime
 
 from backend.clients.blockchain import (
     BlockchainClient,
@@ -22,7 +21,6 @@ from backend.types import (
     BankTransaction,
     PrivateTransaction,
     Request,
-    TimedTransaction,
 )
 
 gateway = AsyncGatewayClient(

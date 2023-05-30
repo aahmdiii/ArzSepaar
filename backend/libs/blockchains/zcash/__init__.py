@@ -214,18 +214,21 @@ class ZcashAdapter(BlockchainAdapterInterface):
     def get_fee(self, token: str = None) -> int:
         return 1000
 
-    def get_transactions(self, address: str) -> list[TimedTransaction]:
+    def get_transactions(self, address: str) -> list[HeightTransaction]:
         result = self._rest_get(f"v2/address/{address}")
-        _transactions: list[TimedTransaction] = []
+        _transactions: list[HeightTransaction] = []
         for tx_hash in result["txids"]:
             tx_result = self._rest_get(f"v2/tx/{tx_hash}")
             txs: list[HashedTransaction] = self._parse_transaction_rest(tx_result)
             for tx in txs:
                 if tx["sender"] == address or tx["receiver"] == address:
-                    timed_tx: TimedTransaction = dict(tx) | {
-                        "time": tx_result["blockTime"],
-                    }
-                    _transactions.append(timed_tx)
+                    height_tx = HeightTransaction(
+                        **tx,
+                        time=tx_result["blockTime"],
+                        fee=int(tx_result["fees"]),
+                        height=tx_result["blockHeight"],
+                    )
+                    _transactions.append(height_tx)
 
         return _transactions
 
@@ -263,6 +266,6 @@ class ZcashAdapter(BlockchainAdapterInterface):
         for tx in txs:
             timed_tx: TimedTransaction = dict(tx) | {"time": tx_result["blockTime"]}
             height_tx: HeightTransaction = dict(timed_tx) | {"height": tx_result["blockHeight"]}
-            height_tx = dict(height_tx) | {"fee": int(tx_result['fees'])}
+            height_tx = dict(height_tx) | {"fee": int(tx_result["fees"])}
             height_txs.append(height_tx)
         return height_txs

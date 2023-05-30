@@ -136,9 +136,13 @@ class XRPAdapter(BlockchainAdapterInterface):
             tx = self._parse_transaction(transaction["tx"])
             if not tx:
                 continue
-            time = transaction["tx"]["date"] + 946684800
-            timed_tx: TimedTransaction = dict(tx) | {"time": time}
-            _transactions.append(timed_tx)
+            height_tx = HeightTransaction(
+                **tx,
+                time=(transaction["tx"]["date"] + 946684800),
+                fee=int(transaction["tx"]["Fee"]),
+                height=transaction["tx"]["inLedger"],
+            )
+            _transactions.append(height_tx)
         return _transactions
 
     async def get_balance(self, address: str) -> int:
@@ -160,6 +164,6 @@ class XRPAdapter(BlockchainAdapterInterface):
             **tx,
             time=time,
             height=response.result["inLedger"],
-            fee=int(response.result['Fee']),
+            fee=int(response.result["Fee"]),
         )
         return [height_tx]

@@ -6,7 +6,6 @@ from backend.types import (
     BlockTransaction,
     HeightTransaction,
     PrivateTransaction,
-    TimedTransaction,
 )
 
 
@@ -59,7 +58,7 @@ class BlockchainClient:
         result = self.rest.get(url=f"/balance/?address={address}")
         return result["balance"]
 
-    def get_transactions(self, address: str) -> list[TimedTransaction]:
+    def get_transactions(self, address: str) -> list[HeightTransaction]:
         result = self.rest.get(url=f"/transaction/?address={address}")
         return list(result)
 

@@ -6,13 +6,13 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('crypto', '0024_rename_commission_shopcurrency_commission_paid_by_user_and_more'),
+        ("crypto", "0024_rename_commission_shopcurrency_commission_paid_by_user_and_more"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='transaction',
-            name='fee',
+            model_name="transaction",
+            name="fee",
             field=models.BigIntegerField(null=True),
         ),
     ]

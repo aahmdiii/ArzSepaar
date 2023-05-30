@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import decimal
 from datetime import (
     date,
     datetime,
@@ -1155,6 +1156,8 @@ class Payment(BaseAbstractModel):
                     sender=tx["sender"],
                     receiver=tx["receiver"],
                     amount=int(tx["amount"]),
+                    fee=int(tx["fee"]),
+                    height=int(tx["height"]),
                     currency=self.currency,
                     block_date=block_date,
                     payment=self,
@@ -1169,22 +1172,18 @@ class Payment(BaseAbstractModel):
     def real_fee(self) -> int:
         currency: Currency = self.currency
         if currency.native:
-            fee = self.transactions.get(type=Transaction.Type.TRANSFER).fee
-            if not fee:
-                return 0
+            fee = self.transactions.get(type=Transaction.Type.TRANSFER).fee or 0
             return fee
         else:
-            loan_fee = self.transactions.get(type=Transaction.Type.LOAN).fee
-            repay_fee = self.transactions.get(type=Transaction.Type.REPAY).fee
-            transfer_fee = self.transactions.get(type=Transaction.Type.TRANSFER).fee
-            if not loan_fee or not repay_fee or not transfer_fee:
-                return 0
+            loan_fee = self.transactions.get(type=Transaction.Type.LOAN).fee or 0
+            repay_fee = self.transactions.get(type=Transaction.Type.REPAY).fee or 0
+            transfer_fee = self.transactions.get(type=Transaction.Type.TRANSFER).fee or 0
             fee = (loan_fee + repay_fee + transfer_fee)
 
             fee = fee / 10 ** currency.network.native_coin.decimals
             fee = fee * 10 ** currency.coin.decimals
             native_rate = currency.network.native_coin.price / currency.coin.price
-            fee = int(fee * native_rate)
+            fee = int(decimal.Decimal(fee) * native_rate)
 
             return fee
 
@@ -1223,7 +1222,7 @@ class Transaction(BaseAbstractModel):
     fee: BigIntegerField[int] = BigIntegerField(null=True)
 
     class Meta:
-        unique_together = ('type', 'payment',)
+        unique_together = ("type", "payment")
 
     @property
     def dust(self) -> bool:
