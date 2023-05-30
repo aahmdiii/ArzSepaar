@@ -364,6 +364,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
                 "currency": self.network,
                 "time": time,
                 "height": height,
+                "fee": transaction["fees"],
             }
 
         data = transaction["ethereumSpecific"]["data"]
@@ -393,6 +394,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
             "currency": self.CONTRACT_ADDRESSES_REVERSED[contract_address],
             "time": time,
             "height": height,
+            "fee": transaction["fees"],
         }
 
     def get_transaction(self, tx_hash: str) -> list[HeightTransaction]:

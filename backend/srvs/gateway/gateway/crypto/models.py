@@ -1040,7 +1040,10 @@ class Payment(BaseAbstractModel):
 
             # We have to consider exchange rate between native coin and coin
             # because "fee" currency is same as native coin
-            self.fee = ((fee * native_rate) // denominator) * denominator
+            if self.invoice.fixed_rate:
+                self.fee = ((fee * native_rate) // denominator) * denominator
+            else:
+                self.fee = 0
 
             # We include network fluctuate in commission
             self.commission = base_amount * currency.coin.fluctuate
@@ -1162,6 +1165,29 @@ class Payment(BaseAbstractModel):
             except (IntegrityError, DustTransaction):
                 pass
 
+    @property
+    def real_fee(self) -> int:
+        currency: Currency = self.currency
+        if currency.native:
+            fee = self.transactions.get(type=Transaction.Type.TRANSFER).fee
+            if not fee:
+                return 0
+            return fee
+        else:
+            loan_fee = self.transactions.get(type=Transaction.Type.LOAN).fee
+            repay_fee = self.transactions.get(type=Transaction.Type.REPAY).fee
+            transfer_fee = self.transactions.get(type=Transaction.Type.TRANSFER).fee
+            if not loan_fee or not repay_fee or not transfer_fee:
+                return 0
+            fee = (loan_fee + repay_fee + transfer_fee)
+
+            fee = fee / 10 ** currency.network.native_coin.decimals
+            fee = fee * 10 ** currency.coin.decimals
+            native_rate = currency.network.native_coin.price / currency.coin.price
+            fee = int(fee * native_rate)
+
+            return fee
+
 
 class Transaction(BaseAbstractModel):
     class Type(IntegerChoices):
@@ -1194,6 +1220,10 @@ class Transaction(BaseAbstractModel):
         choices=Type.choices,
     )
     height: BigIntegerField[int] = BigIntegerField(null=True)
+    fee: BigIntegerField[int] = BigIntegerField(null=True)
+
+    class Meta:
+        unique_together = ('type', 'payment',)
 
     @property
     def dust(self) -> bool:
@@ -1370,9 +1400,20 @@ class Block(BaseAbstractModel):
                 )
                 for tx in txs:
                     if tx["receiver"].lower() == payment.address.lower():
-                        if tx["height"] == transaction_.height:
-                            payment.received_amount = transaction_.amount
-                            payment.confirmed_at = timezone.now()
+                        completed = False
+                        if payment.currency.native:
+                            if payment.transfers_count > 0:
+                                completed = True
                         else:
-                            payment.rejected_at = timezone.now()
-                        payment.save()
+                            if payment.transfers_count > 0 and payment.repays_count > 0:
+                                completed = True
+                        if completed:
+                            if tx["height"] == transaction_.height:
+                                payment.received_amount = transaction_.amount
+                                payment.confirmed_at = timezone.now()
+
+                                if not payment.invoice.fixed_rate:
+                                    payment.fee = payment.real_fee
+                            else:
+                                payment.rejected_at = timezone.now()
+                            payment.save()

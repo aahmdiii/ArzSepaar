@@ -189,6 +189,7 @@ class TransactionSerializer(BaseSerializer):
             "block_date",
             "type",
             "height",
+            "fee",
         ]
 
 

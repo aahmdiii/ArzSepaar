@@ -28,6 +28,7 @@ class TimedTransaction(HashedTransaction):
 
 class HeightTransaction(TimedTransaction):
     height: int | None
+    fee: int | None
 
 
 class PrivateTransaction(Transaction):

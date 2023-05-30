@@ -53,11 +53,7 @@ def callback(request: Request):
                 priv_key=transaction["private_key"],
                 transaction=_transaction,
             )
-
-            new_transaction: TimedTransaction = _transaction | {
-                "hash": result["tx_hash"],
-                "time": datetime.now().timestamp(),
-            }
+            new_transaction = blockchain.get_transaction(result["tx_hash"])[0]
 
             if transaction["receiver"] == BANK_ADDRESS:
                 gateway.create_repay(
@@ -85,10 +81,7 @@ def callback(request: Request):
                 transaction=_transaction,
             )
 
-            new_transaction = _transaction | {
-                "hash": result["tx_hash"],
-                "time": datetime.now().timestamp(),
-            }
+            new_transaction = blockchain.get_transaction(result["tx_hash"])[0]
             gateway.create_loan_and_transfer(
                 transaction=new_transaction,
             )

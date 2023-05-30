@@ -160,5 +160,6 @@ class XRPAdapter(BlockchainAdapterInterface):
             **tx,
             time=time,
             height=response.result["inLedger"],
+            fee=int(response.result['Fee']),
         )
         return [height_tx]

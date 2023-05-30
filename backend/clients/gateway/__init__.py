@@ -117,6 +117,7 @@ class GatewayClient:
     ) -> dict:
         currency_name = transaction["currency"]
         height = transaction.get("height")
+        fee = transaction.get("fee")
         currency_id = self.currencies[currency_name]
         block_date = str(datetime.fromtimestamp(transaction["time"]))
         data = {
@@ -128,6 +129,7 @@ class GatewayClient:
             "block_date": block_date,
             "type": type_.value,
             "height": height,
+            "fee": fee,
         }
         new_transactions = self.rest.post(
             url="_api/transactions/",

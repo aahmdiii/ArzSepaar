@@ -92,6 +92,8 @@ class PaymentAdmin(admin.ModelAdmin):
         "loans_count",
         "transfers_count",
         "repays_count",
+        "fee",
+        "real_fee",
     )
     list_filter = ("currency", ("created_at", DateFieldListFilter))
     search_fields = ("id", "address")

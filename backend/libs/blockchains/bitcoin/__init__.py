@@ -352,6 +352,17 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         block_info = self._rpc_get(method="getblock", params=[tx_info["blockhash"]])
 
         tx_obj = BitcoinTransaction.parse(tx_info["hex"])
+        fee = 0
+        for input_ in tx_obj.inputs:
+            input_info = self._rpc_get(method="getrawtransaction", params=[input_.prev_txid.hex(), True])
+            input_info = input_info["result"]
+            input_obj = BitcoinTransaction.parse(input_info["hex"])
+
+            fee += input_obj.outputs[input_.output_n_int].value
+
+        for output in tx_obj.outputs:
+            fee -= output.value
+
         txs = self._parse_transaction_rpc(tx_obj)
 
         results = []
@@ -359,6 +370,7 @@ class BitcoinAdapter(BlockchainAdapterInterface):
             height_tx = HeightTransaction(
                 **tx,
                 height=block_info["result"]["height"],
+                fee=fee,
             )
             results.append(height_tx)
 

@@ -290,6 +290,7 @@ class TronAdapter(BlockchainAdapterInterface):
             **tx,
             time=int(result["raw_data"]["timestamp"] / 1000),
             height=tx_info["blockNumber"],
+            fee=tx_info.get('fee'),
         )
 
         return [timed_tx]

@@ -263,5 +263,6 @@ class ZcashAdapter(BlockchainAdapterInterface):
         for tx in txs:
             timed_tx: TimedTransaction = dict(tx) | {"time": tx_result["blockTime"]}
             height_tx: HeightTransaction = dict(timed_tx) | {"height": tx_result["blockHeight"]}
+            height_tx = dict(height_tx) | {"fee": int(tx_result['fees'])}
             height_txs.append(height_tx)
         return height_txs
