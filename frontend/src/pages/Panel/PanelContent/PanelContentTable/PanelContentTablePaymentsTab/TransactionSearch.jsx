@@ -54,19 +54,6 @@ export default function TransactionSearch({
           </div>
           <div className={styles.searchBox}>
             <SearchBox
-              placeholder="Reference"
-              style={{
-                display: 'flex',
-                flex: 1,
-                marginTop: 10,
-              }}
-              dispatch={dispatch}
-              field="reference"
-              value={filterSearch.reference}
-            />
-          </div>
-          <div className={styles.searchBox}>
-            <SearchBox
               placeholder="Payin hash"
               style={{
                 display: 'flex',
