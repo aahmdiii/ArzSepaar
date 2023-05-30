@@ -14,7 +14,7 @@ export default function Transactions() {
         made by your customers and your own transactions
         when using conversions and withdraw your income.
         <span>
-          Learn more about transactions.
+          &nbsp;Learn more about transactions.
         </span>
       </div>
     </div>

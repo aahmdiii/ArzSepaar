@@ -77,7 +77,7 @@
 
 .api {
   @include small-down {
-    @include smallSemiBold;
+    @include xxSmallBold;
   }
 }
 

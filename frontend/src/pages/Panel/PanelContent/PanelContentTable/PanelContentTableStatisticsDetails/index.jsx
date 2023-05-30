@@ -1,13 +1,10 @@
 import React from 'react';
-import { CoinColors } from '../../../../../configs/consts';
 import { IMG } from '../../../../../helpers/images';
 import useWindowDimensions from '../../../../../helpers/windowDimensions';
-import BoxPercentage from '../../../../../components/elements/BoxPercentage';
 import styles from './index.module.scss';
 
 const tableHead = [
   { title: 'Currency', flex: 1.15 },
-  { title: 'Percent', flex: 2 },
   { title: 'Sum', flex: 1 },
 ];
 const Counter = { item: 1 };
@@ -52,15 +49,8 @@ export default function PanelContentTableStatisticsDetails({ data }) {
                 />
                 <div className={styles.title6}>{` ${item.currency_code} ${width >= 480 ? `(${item.network_name})` : ''}`}</div>
               </div>
-              <div className={`${styles.percentageWrapper} ${styles.title6}`}>
-                {item.percent.toLocaleString('US-en', { maximumFractionDigits: 0 })}
-                %
-                <div className={styles.progressBarWrapper}>
-                  <BoxPercentage percent={item.percent} color={CoinColors[item.currency_code]} />
-                </div>
-              </div>
               <div className={styles.title6b}>
-                {`${item.network_total.toLocaleString('US-en').replace(',', ' ')} $`}
+                {`${item.network_total.toLocaleString('US-en').replace(',', ' ')}`}
               </div>
             </div>
           );

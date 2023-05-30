@@ -39,17 +39,17 @@ const paymentItems = [
   {
     id: 3, title: 'Price', value: 'amount', extraValue: 'currency',
   },
+  // {
+  //   id: 4, title: 'Currency', value: 'currency',
+  // },
   {
-    id: 4, title: 'Currency', value: 'currency',
+    id: 4, title: 'Invoice URL ', value: 'id', extraValue: 'https://zion.ae/payment/?id=',
   },
   {
-    id: 5, title: 'Invoice URL ', value: 'id', extraValue: 'https://zion.ae/payment/?id=',
+    id: 5, title: 'Created at', value: 'created_at', extraValue: '',
   },
   {
-    id: 6, title: 'Created at', value: 'created_at', extraValue: '',
-  },
-  {
-    id: 7, title: 'Actions', value: '', extraValue: '',
+    id: 6, title: 'Actions', value: '', extraValue: '',
   },
 ];
 

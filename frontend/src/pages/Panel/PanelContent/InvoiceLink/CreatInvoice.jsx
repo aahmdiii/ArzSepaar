@@ -56,7 +56,7 @@ export default function CreateInvoice({ setOpen }) {
         <span className={style.text}>
           Here you can create a payment link and share it with your customer.
           This can be used in case they didn&apos;t pay enough by using regular payment tools.
-          <span>How to create payment link?</span>
+          <span>&nbsp;How to create payment link?</span>
         </span>
         <span className={style.choose}>
           Choose a cryptocurrency

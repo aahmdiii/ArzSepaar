@@ -20,7 +20,7 @@ export default function InvoiceLink({ setOpen }) {
         This can be used in case they
         didn&apos;t pay enough by using regular invoice tools.
         <span>
-          How to create invoice link?
+          &nbsp;How to create invoice link?
         </span>
         <div className={style.buttonMobile}>
           <Button onClick={() => setOpen(true)} title="Create" style={{ backgroundColor: '#65B567', color: 'white' }} />

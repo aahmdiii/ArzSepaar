@@ -29,7 +29,7 @@ export default function Analytics({ selectedTab, setSelectedTab }) {
     totalInvoices().then((res) => {
       setTotalInvoice(res);
     });
-  }, []);
+  }, [selectedTab]);
   useEffect(() => {
     getSummary().then((res) => {
       setTotal(res.all_time);
@@ -87,7 +87,7 @@ export default function Analytics({ selectedTab, setSelectedTab }) {
             Here you can see detailed information about payments you received,
             you can filter it by certain period of time
             and switch between payment and currency statistics.
-            <span>Reed more about analytics.</span>
+            <span>&nbsp;Reed more about analytics.</span>
           </div>
         </div>
         <div className={styles.tabContainer}>

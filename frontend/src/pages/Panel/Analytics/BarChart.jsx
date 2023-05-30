@@ -1,7 +1,7 @@
 import React from 'react';
 import ReactEcharts from 'echarts-for-react';
 
-export default function MyChart({ xAxis, yAxis }) {
+export default function BarChart({ xAxis, yAxis }) {
   const options = {
     tooltip: {},
     xAxis: {

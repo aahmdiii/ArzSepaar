@@ -29,7 +29,7 @@ export default function InvoiceLinkMobile({ setItem, items }) {
               <div style={{ padding: 0 }} className={`${styles.rowItem} ${styles.wmp}`}>
                 {i.order_id ? i.order_id : '_'}
               </div>
-              <div className={`${styles.rowItem} ${styles.wlp}`}>{`${Number(i.amount)} $`}</div>
+              <div className={`${styles.rowItem} ${styles.wlp}`}>{`${Number(i.amount)}`}</div>
               <div className={`${styles.rowItem} ${styles.wm} ${styles.section}`}>
                 <button type="button" onClick={() => setItem(i)}>
                   <EyeSVG style={{ opacity: '.5' }} />
