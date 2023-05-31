@@ -526,11 +526,6 @@ class SelfShopGenerateInvoiceSerializer(Serializer):
     fee_paid_by_user: BooleanField = BooleanField(default=None)
     commission_paid_by_user: BooleanField = BooleanField(default=None)
 
-    def validate_fee_paid_by_user(self, value):
-        if (value is not None) and value and not self.initial_data["fixed_rate"]:
-            raise ValidationError("'fixed_rate' can not be False when 'fee_paid_by_user' is True")
-        return value
-
 
 class SelfShopCurrencySerializer(BaseSerializer):
     id = CharField()

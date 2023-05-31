@@ -49,6 +49,7 @@ from backend.srvs.gateway.gateway.crypto.exceptions import (
     DustTransaction,
     InsufficientNativeCurrency,
     InvalidCurrency,
+    InvalidInvoice,
     MultipleDeposit,
     ServiceUnavailable,
 )
@@ -547,6 +548,11 @@ class Invoice(BaseAbstractModel):
         return f"${self.amount} {self.shop.name}"
 
     def save(self, *args, **kwargs):
+        if self.fee_paid_by_user and not self.fixed_rate:
+            raise InvalidInvoice(
+                "'fixed_rate' can not be false when 'fee_paid_by_user' is true",
+            )
+
         if self._state.adding:
             self.underpaid_threshold = self.shop.underpaid_threshold
             self.overpaid_threshold = self.shop.overpaid_threshold

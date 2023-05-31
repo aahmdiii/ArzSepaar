@@ -32,6 +32,12 @@ class EmptyWebhook(APIException):
     default_code = "empty_webhook"
 
 
+class InvalidInvoice(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "invalid invoice"
+    default_code = "invalid_invoice"
+
+
 class GenerateInvoiceForDeactivatedShop(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "deactivated shop can not generate invoice"
