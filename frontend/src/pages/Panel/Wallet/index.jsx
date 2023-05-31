@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 import style from './index.module.scss';
 import Button from '../../../components/elements/Button';
 import PanelContentTableStatisticsDetails from '../PanelContent/PanelContentTable/PanelContentTableStatisticsDetails';
-import { getNetworkPercentage } from '../../../apis';
+import { getNetworkPercentage, getSummary } from '../../../apis';
 import PanelContentWidget from '../PanelContent/PanelContentWidget';
 import ArrowRight from '../../../media/svg/green-arrow-right.svg';
 
@@ -12,16 +12,22 @@ export default function Wallet() {
   const [dateGt] = useState();
   const [dateLt] = useState();
   const { defaultShop } = useSelector((state) => state.app);
+  const [allTimes, setAllTimes] = useState(0);
 
   useEffect(() => {
     getNetworkPercentage(dateGt, dateLt).then((res) => {
       setData(res);
     });
   }, [defaultShop, dateGt, dateLt]);
+  useEffect(() => {
+    getSummary().then((res) => {
+      setAllTimes(res.all_time);
+    });
+  });
   return (
     <div className={style.container}>
       <div className={style.widgetWrapper}>
-        <PanelContentWidget title="Available balance">
+        <PanelContentWidget title="Available balance" value={allTimes}>
           <Button title="Withdrawal" style={{ padding: 1, marginTop: 5 }}>
             <img className={style.image} src={ArrowRight} alt="ArrowRight" />
           </Button>
