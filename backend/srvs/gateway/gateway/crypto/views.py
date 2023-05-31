@@ -402,7 +402,7 @@ class PublicInvoiceViewSet(RetrieveModelMixin, GenericViewSet):
         invoice = get_object_or_404(Invoice, pk=pk)
 
         serializer = PublicInvoiceGeneratePaymentSerializer(data=request.data)
-        serializer.initial_data["invoice"] = invoice
+        serializer.context["invoice"] = invoice
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
 

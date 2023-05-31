@@ -357,7 +357,7 @@ class PublicInvoiceGeneratePaymentSerializer(Serializer):
     )
 
     def validate_currency(self, value):
-        shop_currency = self.initial_data["invoice"].shop.shopcurrency_set.get(currency__name=value)
+        shop_currency = self.context["invoice"].shop.shopcurrency_set.get(currency__name=value)
         if not shop_currency.active:
             raise ValidationError("Currently, the benefiter is not accepting this currency.")
         return value
