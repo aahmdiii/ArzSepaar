@@ -1,0 +1,122 @@
+[
+  {
+    "id": "16b1c1dd-49ae-4b5e-b68d-cab0a5489d45",
+    "currency_name": "BNB",
+    "active": true,
+    "auto_exchange": false,
+    "commission_paid_by_user": true,
+    "fee_paid_by_user": true
+  },
+  {
+    "id": "1fa715a3-2276-448f-9f23-5c4bdbb032d1",
+    "currency_name": "ZEC",
+    "active": true,
+    "auto_exchange": false,
+    "commission_paid_by_user": true,
+    "fee_paid_by_user": true
+  },
+  {
+    "id": "447e4184-5c6c-4df8-bb30-cd73df44ed77",
+    "currency_name": "USDTERC20",
+    "active": true,
+    "auto_exchange": false,
+    "commission_paid_by_user": true,
+    "fee_paid_by_user": true
+  },
+  {
+    "id": "55bb2f01-272f-4494-9d18-a5f747543212",
+    "currency_name": "TRX",
+    "active": true,
+    "auto_exchange": false,
+    "commission_paid_by_user": true,
+    "fee_paid_by_user": true
+  },
+  {
+    "id": "59706c42-4a6d-4134-903e-2b4ec44c7a59",
+    "currency_name": "DOGE",
+    "active": true,
+    "auto_exchange": false,
+    "commission_paid_by_user": true,
+    "fee_paid_by_user": true
+  },
+  {
+    "id": "ad31e10d-9d3b-4ea7-99e0-52b340d15303",
+    "currency_name": "USDCERC20",
+    "active": true,
+    "auto_exchange": false,
+    "commission_paid_by_user": true,
+    "fee_paid_by_user": true
+  },
+  {
+    "id": "b3edd357-7c84-4617-998a-5636b2d20461",
+    "currency_name": "BCH",
+    "active": true,
+    "auto_exchange": false,
+    "commission_paid_by_user": true,
+    "fee_paid_by_user": true
+  },
+  {
+    "id": "bbd16a75-b10e-4554-90b9-0774b4c00d4d",
+    "currency_name": "LTC",
+    "active": true,
+    "auto_exchange": false,
+    "commission_paid_by_user": true,
+    "fee_paid_by_user": true
+  },
+  {
+    "id": "bed23fc5-a816-4090-9888-cfd7123df23b",
+    "currency_name": "XRP",
+    "active": true,
+    "auto_exchange": false,
+    "commission_paid_by_user": true,
+    "fee_paid_by_user": true
+  },
+  {
+    "id": "d04374ce-45d6-41ef-8393-b673551d49b1",
+    "currency_name": "BTC",
+    "active": true,
+    "auto_exchange": false,
+    "commission_paid_by_user": true,
+    "fee_paid_by_user": true
+  },
+  {
+    "id": "d51e7ddc-af39-4f83-aa40-710834c8f2b3",
+    "currency_name": "ETH",
+    "active": true,
+    "auto_exchange": false,
+    "commission_paid_by_user": true,
+    "fee_paid_by_user": true
+  },
+  {
+    "id": "dc62f6ba-1a0d-4463-87c5-2059745cd06c",
+    "currency_name": "DASH",
+    "active": true,
+    "auto_exchange": false,
+    "commission_paid_by_user": true,
+    "fee_paid_by_user": true
+  },
+  {
+    "id": "e3d67506-f011-4fdb-9a2b-95589bcd507e",
+    "currency_name": "USDTTRC20",
+    "active": true,
+    "auto_exchange": false,
+    "commission_paid_by_user": true,
+    "fee_paid_by_user": true
+  },
+  {
+    "id": "f67394c3-6a93-41ba-abb9-6f7d1ca0ecc1",
+    "currency_name": "BUSDBEP20",
+    "active": true,
+    "auto_exchange": false,
+    "commission_paid_by_user": true,
+    "fee_paid_by_user": true
+  },
+  {
+    "id": "f9903d67-b842-4edf-9256-380592842948",
+    "currency_name": "XMR",
+    "active": true,
+    "auto_exchange": false,
+    "commission_paid_by_user": true,
+    "fee_paid_by_user": true
+  }
+]

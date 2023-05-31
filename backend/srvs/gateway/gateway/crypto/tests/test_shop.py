@@ -17,9 +17,7 @@ from backend.srvs.gateway.gateway.crypto.models import (
     Shop,
     Invoice,
 )
-from backend.srvs.gateway.gateway.crypto.serializers import (
-    SelfShopSerializer,
-)
+from backend.srvs.gateway.gateway.crypto.serializers import SelfShopSerializer
 
 TESTS_DIR = os.path.dirname(os.path.abspath(__file__))
 TEST_DATA_DIR = os.path.join(TESTS_DIR, 'test_data')
@@ -29,8 +27,7 @@ class ShopViewSetTestCase(APITestCase):
     fixtures = [
         "account_users.json",
         "crypto_shops.json",
-        "crypto_invoices_generated.json",
-        "crypto_payments_generated.json",
+        "crypto_generated.json",
     ]
 
     @patch('backend.srvs.gateway.gateway.account.signals.get_client_ip')
@@ -249,12 +246,12 @@ class ShopViewSetTestCase(APITestCase):
 
         response: Response
         with patch('django.utils.timezone.now') as mock_now:
-            mock_now.return_value = timezone.make_aware(timezone.datetime(2023, 5, 15), timezone=datetime.timezone.utc)
+            mock_now.return_value = timezone.make_aware(timezone.datetime(2023, 5, 31), timezone=datetime.timezone.utc)
             response = self.client.get(url)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
 
         expected_data = {
-            'average': '4045526.811080',
+            'average': '2206.526041',
         }
 
         self.assertDictEqual(response.data, expected_data)
@@ -278,27 +275,80 @@ class ShopViewSetTestCase(APITestCase):
 
         self.assertDictEqual(response.data, expected_data)
 
-    def test_self_network_percentage_shop(self):
-        url = reverse('self_shops-detail', args=[self.default_shop.id]) + "network-percentage/"
+    def test_self_total_invoices_per_day_shop(self):
+        url = reverse('self_shops-detail', args=[self.default_shop.id]) + "total-invoices-per-day/"
         response = self.client.get(url)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
 
-        expected_data_path = os.path.join(TEST_DATA_DIR, 'shop_self_network_percentage.json')
+        expected_data_path = os.path.join(TEST_DATA_DIR, 'shop_self_total_invoices_per_day.json')
         with open(expected_data_path, 'r') as f:
             expected_data = json.load(f)
 
         response_data = [dict(item) for item in response.data]
         self.assertListEqual(response_data, expected_data)
 
-    def test_self_network_percentage_shop_empty_because_of_no_invoice(self):
-        second_shop = Shop.objects.create(
-            name=self.shop2["name"],
-            owner=self.user,
-            active=False,
-            default=False,
-            webhook_url=self.shop2["webhook_url"],
-        )
-        url = reverse('self_shops-detail', args=[second_shop.id]) + "network-percentage/"
+    def test_self_total_invoices_summary_shop(self):
+        url = reverse('self_shops-detail', args=[self.default_shop.id]) + "total-invoices-summary/"
         response = self.client.get(url)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertListEqual(response.data, list())
+
+        expected_data = {
+            'all_time': 8003.38521207304,
+            'last_month': 8003.38521207304,
+            'last_week': 3810.37873298085,
+            'today': 0.0,
+        }
+
+        self.assertDictEqual(response.data, expected_data)
+
+    def test_self_total_invoices_currency_shop(self):
+        url = reverse('self_shops-detail', args=[self.default_shop.id]) + "total-invoices-currency/"
+        response = self.client.get(url)
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+
+        expected_data_path = os.path.join(TEST_DATA_DIR, 'shop_self_total_invoices_currency.json')
+        with open(expected_data_path, 'r') as f:
+            expected_data = json.load(f)
+
+        response_data = [dict(item) for item in response.data]
+        response_data = sorted(response_data, key=lambda x: x['percentage'])
+        self.assertListEqual(response_data, expected_data)
+
+    def test_self_get_currencies_shop(self):
+        url = reverse('self_shops-detail', args=[self.default_shop.id]) + "currencies/"
+        response = self.client.get(url)
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+
+        expected_data_path = os.path.join(TEST_DATA_DIR, 'shop_self_get_currencies.json')
+        with open(expected_data_path, 'r') as f:
+            expected_data = json.load(f)
+
+        response_data = []
+        for item in response.data:
+            item_dict = dict(item)
+            item_dict.pop("currency_id")
+            response_data.append(item_dict)
+        response_data = sorted(response_data, key=lambda x: x['id'])
+
+        self.assertListEqual(response_data, expected_data)
+
+    def test_self_patch_currencies_shop(self):
+        url = reverse('self_shops-detail', args=[self.default_shop.id]) + "currencies/"
+
+        shop_currency = self.default_shop.shopcurrency_set.first()
+        payload = {
+            "id": shop_currency.id,
+            "active": not shop_currency.active,
+            "auto_exchange": not shop_currency.auto_exchange,
+            "commission_paid_by_user": not shop_currency.commission_paid_by_user,
+            "fee_paid_by_user": not shop_currency.fee_paid_by_user,
+        }
+
+        response = self.client.patch(url, payload, format='json')
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+
+        shop_currency_after = self.default_shop.shopcurrency_set.get(id=shop_currency.id)
+        self.assertEqual(shop_currency.active, not shop_currency_after.active)
+        self.assertEqual(shop_currency.auto_exchange, not shop_currency_after.auto_exchange)
+        self.assertEqual(shop_currency.commission_paid_by_user, not shop_currency_after.commission_paid_by_user)
+        self.assertEqual(shop_currency.fee_paid_by_user, not shop_currency_after.fee_paid_by_user)

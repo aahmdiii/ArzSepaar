@@ -533,9 +533,9 @@ class SelfShopGenerateInvoiceSerializer(Serializer):
 
 
 class SelfShopCurrencySerializer(BaseSerializer):
-    id = UUIDField()
-    currency_id = ReadOnlyField(source="currency.id")
-    currency_name = ReadOnlyField(source="currency.name")
+    id = CharField()
+    currency_id = CharField(source="currency.id", read_only=True)
+    currency_name = CharField(source="currency.name", read_only=True)
 
     class Meta:
         model = ShopCurrency

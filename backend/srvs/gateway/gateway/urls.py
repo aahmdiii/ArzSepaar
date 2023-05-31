@@ -112,6 +112,19 @@ if GATEWAY_TYPE == "FRONTEND":
         path("", include("django.contrib.auth.urls")),
     ]
 
+if GATEWAY_TYPE == "TEST":
+    urlpatterns += [
+        path("liveness/", liveness),
+        path("ht/", include("health_check.urls", namespace="health_check")),
+        path("_api/", include(private_router.urls)),
+        path("provider/", include(provider_router.urls)),
+        path("api/", include(public_router.urls)),
+        path("self/", include(self_router.urls)),
+        path("admin/", admin.site.urls),
+        path("", include("backend.srvs.gateway.gateway.frontend.urls")),
+        path("", include("django.contrib.auth.urls")),
+    ]
+
 if settings.DEBUG:
     from drf_yasg import openapi
     from drf_yasg.generators import OpenAPISchemaGenerator

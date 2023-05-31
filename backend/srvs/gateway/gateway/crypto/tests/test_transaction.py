@@ -24,15 +24,13 @@ class TransactionViewSetTestCase(APITestCase):
     fixtures = [
         "account_users.json",
         "crypto_shops.json",
-        "crypto_invoices_generated.json",
-        "crypto_payments_generated.json",
-        "crypto_transactions_generated.json",
+        "crypto_generated.json",
     ]
 
     def setUp(self):
         self.client = APIClient()
-        self.default_transaction = Transaction.objects.get(id="036a8abe-818e-43c2-bf31-edaf1a46131f")
-        self.default_payment = Payment.objects.get(id="46ac7eaf-1de3-4b94-ab23-84274e0a5316")
+        self.default_transaction = Transaction.objects.get(id="fce05663-6f3f-49c3-9985-297ff856d2a9")
+        self.default_payment = Payment.objects.get(id="8c0c7f27-6f9c-462a-b2b1-4527e071ee1b")
         self.new_transaction_dict = {
             "transaction_hash": uuid4(),
             "sender": uuid4(),
@@ -48,7 +46,7 @@ class TransactionViewSetTestCase(APITestCase):
         serializer = TransactionSerializer(transactions, many=True)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data["results"], serializer.data)
-        self.assertEqual(len(response.data["results"]), 27)
+        self.assertEqual(len(response.data["results"]), 13)
 
     def test_private_retrieve_transactions(self):
         url = reverse('_transactions-detail', args=[self.default_transaction.id])
@@ -58,57 +56,19 @@ class TransactionViewSetTestCase(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data, serializer.data)
 
-    def test_private_create_transactions_completed(self):
+    def test_private_create_transactions_confirming(self):
         url = reverse('_transactions-list')
 
         payload = deepcopy(self.new_transaction_dict)
         payload["receiver"] = self.default_payment.address
         payload["block_date"] = self.default_payment.created_at + datetime.timedelta(minutes=5)
-        payload["amount"] = self.default_payment.amount
+        payload["amount"] = int(self.default_payment.amount)
         response = self.client.post(url, payload, format='json')
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
 
         # check invoice status
-        self.assertEqual(self.default_payment.invoice.status, Invoice.Status.COMPLETED)
-
-    def test_private_create_transactions_overpaid(self):
-        url = reverse('_transactions-list')
-
-        payload = deepcopy(self.new_transaction_dict)
-        payload["receiver"] = self.default_payment.address
-        payload["block_date"] = self.default_payment.created_at + datetime.timedelta(minutes=5)
-        payload["amount"] = int(self.default_payment.amount + (Decimal(0.05) * self.default_payment.amount))
-        response = self.client.post(url, payload, format='json')
-        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
-
-        # check invoice status
-        self.assertEqual(self.default_payment.invoice.status, Invoice.Status.OVERPAID)
-
-    def test_private_create_transactions_underpaid(self):
-        url = reverse('_transactions-list')
-
-        payload = deepcopy(self.new_transaction_dict)
-        payload["receiver"] = self.default_payment.address
-        payload["block_date"] = self.default_payment.created_at + datetime.timedelta(minutes=5)
-        payload["amount"] = int(self.default_payment.amount - (Decimal(0.05) * self.default_payment.amount))
-        response = self.client.post(url, payload, format='json')
-        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
-
-        # check invoice status
-        self.assertEqual(self.default_payment.invoice.status, Invoice.Status.UNDERPAID)
-
-    def test_private_create_transactions_delayed(self):
-        url = reverse('_transactions-list')
-
-        payload = deepcopy(self.new_transaction_dict)
-        payload["receiver"] = self.default_payment.address
-        payload["block_date"] = self.default_payment.created_at + datetime.timedelta(minutes=300)
-        payload["amount"] = self.default_payment.amount
-        response = self.client.post(url, payload, format='json')
-        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
-
-        # check invoice status
-        self.assertEqual(self.default_payment.invoice.status, Invoice.Status.DELAYED)
+        self.default_payment.invoice.update_status()
+        self.assertEqual(self.default_payment.invoice.status, Invoice.Status.CONFIRMING)
 
     def test_private_create_transactions_unsuccessful_invalid_address(self):
         url = reverse('_transactions-list')

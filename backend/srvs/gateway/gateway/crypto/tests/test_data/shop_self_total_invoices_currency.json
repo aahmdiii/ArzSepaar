@@ -1,0 +1,47 @@
+[
+  {
+    "currency": "ZEC",
+    "sum": 161.999957157569,
+    "percentage": 2.0241429453276
+  },
+  {
+    "currency": "TRX",
+    "sum": 290.000000015541,
+    "percentage": 3.62346672478139
+  },
+  {
+    "currency": "USDCERC20",
+    "sum": 296.779321612389,
+    "percentage": 3.70817240140709
+  },
+  {
+    "currency": "BTC",
+    "sum": 568.934314684578,
+    "percentage": 7.10867088874274
+  },
+  {
+    "currency": "LTC",
+    "sum": 786.903248657888,
+    "percentage": 9.83213012752218
+  },
+  {
+    "currency": "DOGE",
+    "sum": 1117.99823149866,
+    "percentage": 13.9690668620094
+  },
+  {
+    "currency": "BCH",
+    "sum": 1257.29530019787,
+    "percentage": 15.709543735334
+  },
+  {
+    "currency": "DASH",
+    "sum": 1600.19934684855,
+    "percentage": 19.9940313310756
+  },
+  {
+    "currency": "USDTERC20",
+    "sum": 1923.2754914,
+    "percentage": 24.0307749838
+  }
+]
