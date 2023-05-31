@@ -209,7 +209,7 @@ class ShopViewSetTestCase(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
 
         # check an invoice is not created
-        invoices = Invoice.objects.filter(shop=self.default_shop.id).all()
+        invoices = Invoice.objects.filter(shop=second_shop.id).all()
         self.assertEqual(len(invoices), 0)
 
     def test_self_balance_shop(self):

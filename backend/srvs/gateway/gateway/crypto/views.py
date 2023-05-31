@@ -43,6 +43,7 @@ from backend.srvs.gateway.gateway.crypto.exceptions import (
     DisabledCoin,
     Duplicate,
     EmptyWebhook,
+    GenerateInvoiceForDeactivatedShop,
     ServiceUnavailable,
 )
 from backend.srvs.gateway.gateway.crypto.models import (
@@ -833,6 +834,9 @@ class SelfShopViewSet(ReadOnlyModelViewSet):
         shop = get_object_or_404(Shop, pk=pk)
         if not shop.webhook_url:
             raise EmptyWebhook
+
+        if not shop.active:
+            raise GenerateInvoiceForDeactivatedShop
 
         currency: Currency = get_object_or_404(
             Currency,
