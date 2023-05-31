@@ -608,7 +608,6 @@ class Invoice(BaseAbstractModel):
         hooker.publish_hook(hook)
 
     def update_status(self):
-        total_deposit = 0
         deposits = self.payment.transactions.filter(type=Transaction.Type.DEPOSIT)
         if self.payment_rejected_at:
             self.status = Invoice.Status.REJECTED
@@ -620,10 +619,10 @@ class Invoice(BaseAbstractModel):
             ]
             deposit_count = deposits.aggregate(Count("block_date"))["block_date__count"]
 
-            overpaid = total_deposit > (
+            overpaid = self.payment_received_amount > (
                 self.payment.amount + (self.payment.amount * self.overpaid_threshold)
             )
-            underpaid = total_deposit < (
+            underpaid = self.payment_received_amount < (
                 self.payment.amount - (self.payment.amount * self.underpaid_threshold)
             )
             delayed = first_deposit_date > self.payment.due_date

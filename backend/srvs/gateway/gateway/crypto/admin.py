@@ -64,6 +64,17 @@ class InvoiceAdmin(admin.ModelAdmin):
     list_filter = ("currency", "status")
     search_fields = ("reference",)
     ordering = ("-created_at",)
+    actions = [
+        "update_status",
+    ]
+
+    @admin.action(description="update status")
+    def update_status(self, request, queryset: QuerySet):
+        _ = request
+        del request
+
+        for invoice in queryset:
+            invoice.update_status()
 
     def payment_link(self, obj):
         return format_html(
@@ -189,7 +200,7 @@ class TransactionAdmin(admin.ModelAdmin):
         "created_at",
         "payment_link",
     )
-    list_filter = ("currency","type")
+    list_filter = ("currency", "type")
     search_fields = ("sender", "receiver", "transaction_hash")
     ordering = ("-created_at",)
 
