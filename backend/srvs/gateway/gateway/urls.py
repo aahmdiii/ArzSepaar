@@ -97,6 +97,9 @@ if GATEWAY_TYPE == "PUBLIC":
     urlpatterns += [
         path("api/", include(public_router.urls)),
         path("self/", include(self_router.urls)),
+        # TODO: remove these URL in enw version
+        path("", include("backend.srvs.gateway.gateway.frontend.urls")),
+        path("", include("django.contrib.auth.urls")),
     ]
 if GATEWAY_TYPE == "PROVIDER":
     urlpatterns += [
