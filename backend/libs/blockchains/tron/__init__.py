@@ -296,11 +296,8 @@ class TronAdapter(BlockchainAdapterInterface):
         result = self.client.get_transaction(tx_hash)
         tx_info = self.client.get_transaction_info(tx_hash)
         tx = self._parse_transaction(result)
-        timed_tx = HeightTransaction(
-            **tx,
-            time=int(result["raw_data"]["timestamp"] / 1000),
-            height=tx_info["blockNumber"],
-            fee=tx_info.get("fee"),
-        )
+        tx["fee"] = tx_info.get("fee")
+        tx["height"] = tx_info["blockNumber"]
+        tx["time"] = int(result["raw_data"]["timestamp"] / 1000)
 
-        return [timed_tx]
+        return [tx]
