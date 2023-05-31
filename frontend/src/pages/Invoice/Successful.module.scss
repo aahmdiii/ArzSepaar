@@ -4,8 +4,8 @@
   display: flex;
   flex-direction: column;
   flex-wrap: wrap;
-  border: 1px solid var(--accent-color);
-  background-color: var(--success);
+  border: 1px solid #E7E5E4;
+  background-color: white;
   padding: 20px;
   border-radius: 8px;
 }
@@ -15,6 +15,8 @@
 
   text-align: left;
   color: var(--accent-color);
+  font-size: 25px;
+  font-weight: bold;
 }
 
 .description {
@@ -39,6 +41,8 @@
   @include smallMedium;
 
   color: var(--expired-shops-contact);
+  font-size: 25px !important;
+  font-weight: bold;
 }
 
 .boldText {
@@ -46,3 +50,15 @@
 
   color: var(--expired-shops-contact);
 }
+
+.successIcon {
+  width: 45px;
+  height: 45px;
+  background-image: url("../../media/svg/check-mark.svg");
+  border: 1px solid green !important;
+  border-radius: 100%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+

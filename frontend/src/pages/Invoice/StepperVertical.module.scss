@@ -1,0 +1,64 @@
+.list {
+  li {
+    &::before {
+      content: '';
+      position: absolute;
+      width: 25px;
+      height: 25px;
+      border: 1px solid black;
+      border-radius: 100%;
+      left: -33px;
+    }
+  }
+}
+.pending {
+  color: var(--bitcoin);
+  position: relative;
+  &::before {
+    content: '';
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background-image: url("../../media/svg/clock.svg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    left: -33px;
+    border: 0 !important;
+  }
+}
+
+.success {
+  color: var(--accent-color);
+  position: relative;
+  &::before {
+    content: '';
+    position: absolute;
+    width: 23px;
+    height: 23px;
+    background-image: url("../../media/svg/check-mark.svg");
+    border: 1px solid green !important;
+    border-radius: 100%;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    left: -33px;
+  }
+}
+
+.error {
+  color: var(--red-color);
+  position: relative;
+  &::before {
+    content: '';
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background-image: url("../../media/svg/clock-red.svg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    left: -33px;
+    border: 0 !important;
+  }
+}

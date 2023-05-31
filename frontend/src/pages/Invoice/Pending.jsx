@@ -4,27 +4,38 @@ import { IoMdCopy } from 'react-icons/io';
 import { toast } from 'react-toastify';
 import CompletedImg from '../../media/png/check-mark.png';
 import styles from './Pending.module.scss';
+import { ceilPrecised } from '../../helpers/funcs';
+import TipTextBox from './TipTextBox';
 
 export default function Pending({ data }) {
   const notify = () => toast('Address copied to clipboard', {
     icon: <img src={CompletedImg} alt="Address copied" />,
   });
+
+  const dataForTipTextBox = {
+    title: 'Important!',
+    text: `This wallet address is for one transaction only. For the next payment, you will need to request a new invoice Send exactly ${data.amount} ${data.coin_code} (${data.network_name}) to the address. Check that the wallet address is correct before sending the transaction.`,
+  };
+
   return (
     <div className={styles.qrContainer}>
       <div className={styles.qrWrapper}>
         {data?.address && <QRCode value={data?.address} className={styles.qrCode} />}
         <div className={styles.qrAddress} style={{ wordWrap: 'break-word' }}>
-          <div className={styles.addressTitle}>Payment address</div>
           <div>
             <div className={styles.addressDescription} style={{ opacity: 1 }}>
-              This wallet address is for
+              Amount to transfer
+              <br />
               {' '}
-              <span>one transaction only</span>
-              .
+              <div className={styles.addressTitle} style={{ marginTop: 8, marginBottom: 10 }}>
+                <span>
+                  {`${ceilPrecised(Number(data?.amount), 6) || ''} ${data?.coin_code || ''}(${data?.network_name || ''}) `}
+                </span>
+              </div>
             </div>
           </div>
           <div className={styles.addressDescription} style={{ opacity: 1, wordWrap: 'break-word' }}>
-            For the next payment, you will need to request a new invoice.
+            Address for this transaction
           </div>
           <div className={styles.addressAndButton}>
             <div className={styles.addressSection}>
@@ -45,6 +56,7 @@ export default function Pending({ data }) {
             </button>
           </div>
         </div>
+        <TipTextBox data={dataForTipTextBox} />
       </div>
     </div>
   );

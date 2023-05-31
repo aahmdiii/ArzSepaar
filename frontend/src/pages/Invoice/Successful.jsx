@@ -4,23 +4,19 @@ import styles from './Successful.module.scss';
 export default function Successful() {
   return (
     <div className={styles.container}>
+      <div className={styles.successIcon} />
       <span className={styles.message}>
         Success! Your transaction was successful and has been sent to seller
       </span>
       <span className={styles.description}>
-        You can close this window
+        If you already sent the money please contact the shop
       </span>
-      <div className={styles.separator} />
       <div className={styles.altMessageWrapper}>
         <div>
           <span className={styles.defaultText}>
-            This wallet address is for
+            Do not try to send money to the same address again!
           </span>
-          <span className={styles.boldText}> one transaction only.</span>
         </div>
-        <span className={styles.defaultText}>
-          For the next payment, you will need to request a new invoice.
-        </span>
       </div>
     </div>
   );

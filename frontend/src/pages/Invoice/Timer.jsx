@@ -45,9 +45,9 @@ export default function Timer({ timer, setExp, completedAt }) {
   let message = '';
   let time = '';
   if (completedAt) {
-    message = 'Successful';
+    message = '00:00:00';
   } else if (expired) {
-    message = 'Expired';
+    message = '00:00:00';
   } else {
     time = (
       <>

@@ -1,26 +1,31 @@
 import React from 'react';
 import styles from './Expired.module.scss';
+import { ReactComponent as ExclamationCircle } from '../../media/svg/exclamation-circle.svg';
 
-export default function Expired() {
+export default function Expired({ data }) {
   return (
     <div className={styles.container}>
-      <span className={styles.limit}>
-        Time limit for this address has expired. Please, create a new one
-      </span>
+      <ExclamationCircle className={styles.expiredIcon} />
+      {data.invoice_status === 'Expired'
+        ? (
+          <span className={styles.limit}>
+            Time limit for this address has expired. Please, create a new one
+          </span>
+        ) : (
+          <span className={styles.limit}>
+            {data.invoice_status}
+            Please, create a new one
+          </span>
+        )}
       <span className={styles.shopsContact}>
         If you already sent the money please contact the shop
       </span>
-      <div className={styles.separator} />
       <div className={styles.nextPayment}>
         <div>
           <span className={styles.walletAddress}>
-            This wallet address is for
+            Do not try to send money to the same address again!
           </span>
-          <span className={styles.transaction}> one transaction only.</span>
         </div>
-        <span className={styles.walletAddress}>
-          For the next payment, you will need to request a new invoice.
-        </span>
       </div>
     </div>
   );

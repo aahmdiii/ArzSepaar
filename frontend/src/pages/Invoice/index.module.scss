@@ -2,12 +2,36 @@
 @import "../../styles/variables/mixins";
 
 .header {
-  background-color: var(--panel-sidebar-background-color);
-  border: 1px solid var(--light-border-color);
-  height: 60px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  display: none;
+  @include medium-only-down {
+    background-color: var(--panel-sidebar-background-color);
+    border: 1px solid var(--light-border-color);
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+.statusBox {
+  width: 58%;
+  @include medium-only-down {
+    width: 100%;
+  }
+}
+
+.sideStatus {
+  width: 35%;
+  @include medium-only-down {
+    width: 100%;
+  }
+}
+
+.qrContainer {
+  border: 1px solid #E7E5E4;
+  padding: 28px;
+  border-radius: 8px;
+  background-color: white;
 }
 
 .container {
@@ -21,10 +45,15 @@
   margin: 30px auto;
 
   .wrapper {
-    background: var(--widgets-background-color);
-    border: 1px solid var(--light-border-color);
+    //background: var(--widgets-background-color);
+    //border: 1px solid var(--light-border-color);
     border-radius: 8px;
     padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    @include medium-only-down {
+      flex-direction: column-reverse;
+    }
 
     .description {
       @include largeMedium;
@@ -41,9 +70,8 @@
     .divider {
       background-color: var(--border);
       height: 1.8px;
-      margin-left: -20px;
       opacity: .5;
-      width: calc(100% + 40px);
+      width: calc(90% + 10px);
     }
 
     .mainTitle {
@@ -60,4 +88,21 @@
 
   color: var(--expired-shops-contact);
   margin-top: 10px;
+}
+
+.iconSocialWrapper {
+  @include small-up {
+    justify-content: flex-start;
+  }
+  display: flex;
+}
+
+.error-process {
+  color: red !important;
+}
+
+.headerTitle {
+  @include medium-only-down {
+    display: none;
+  }
 }
