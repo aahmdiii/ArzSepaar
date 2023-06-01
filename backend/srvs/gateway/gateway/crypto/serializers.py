@@ -247,6 +247,7 @@ class ProviderInvoiceSerializer(BaseInvoiceSerializer):
     modified_at: DateTimeField = DateTimeField(read_only=True)
     description: CharField = CharField(read_only=True)
     order_id: CharField = CharField(read_only=True)
+    payment_id: CharField = CharField(source="payment.id", read_only=True)
     payment_address: CharField = CharField(read_only=True)
     payment_currency: CharField = CharField(
         read_only=True,
