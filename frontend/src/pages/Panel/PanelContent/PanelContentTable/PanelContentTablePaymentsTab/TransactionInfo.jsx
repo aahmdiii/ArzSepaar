@@ -3,12 +3,14 @@ import { Capitalize } from '../../../../../helpers/funcs';
 import styles from './TransactionInfo.module.scss';
 
 const transactionDetails = [
-  { id: 0, title: 'Order id', value: 'id' },
-  { id: 1, title: 'Order description', value: 'description' },
-  { id: 2, title: 'Original price', value: 'amount' },
-  { id: 3, title: 'Pay price', value: 'payment_amount' },
-  { id: 4, title: 'Actually paid', value: 'payment_received_amount' },
-  { id: 5, title: 'Currency rate', value: 'payment_rate' },
+  { id: -1, title: 'Invoice id', value: 'id' },
+  { id: 0, title: 'Payment id', value: 'payment_id' },
+  { id: 1, title: 'Order id', value: 'order_id' },
+  { id: 2, title: 'Order description', value: 'description' },
+  { id: 3, title: 'Original price', value: 'amount' },
+  { id: 4, title: 'Pay price', value: 'payment_amount' },
+  { id: 5, title: 'Actually paid', value: 'payment_received_amount' },
+  { id: 6, title: 'Currency rate', value: 'payment_rate' },
   { id: 7, title: 'Amount received', value: 'payment_outcome_amount' },
   { id: 8, title: 'Funds transfer date', value: 'deposited_at' },
   { id: 9, title: 'Type', value: 'crypto2crypto' },
@@ -55,7 +57,8 @@ export default function TransactionInfo({ invoices }) {
   return (
     <div className={styles.container}>
       <div className={styles.title}>
-        Payment
+        Invoice
+        &nbsp;
         {invoices.reference}
       </div>
       <table>
