@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
@@ -45,7 +46,10 @@ export default function Invoice() {
   }, []);
   if (statusErr === 0) return <ActivityIndicator />;
   let statusBox = <Pending data={data} />;
-  if (data.invoice_status !== 'Expired' && data.invoice_status !== 'Confirming' && data.invoice_status !== 'Rejected') {
+
+  if(data.invoice_status === 'Pending' ){
+    <Pending data={data} />;
+  }else  if (data.invoice_status !== 'Expired' && data.invoice_status !== 'Confirming' && data.invoice_status !== 'Rejected') {
     statusBox = <Successful />;
   } else if (data.invoice_status === 'Expired' || expired || data.invoice_status === 'Rejected') {
     statusBox = <Expired data={data} />;
