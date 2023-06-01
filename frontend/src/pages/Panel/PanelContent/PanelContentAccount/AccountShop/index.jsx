@@ -36,7 +36,17 @@ export default function AccountShop() {
     if (!statusModalIsOpen) setChangeName(false);
   }, [statusModalIsOpen]);
 
-  const CardRenderer = () => data?.map((i) => (
+  function compare(a, b) {
+    if (a.name < b.name) {
+      return -1;
+    }
+    if (a.name > b.name) {
+      return 1;
+    }
+    return 0;
+  }
+
+  const CardRenderer = () => [...data]?.sort(compare).map((i) => (
     <div key={i.id} className={`${styles.cardWrapper} ${styles.box}`}>
       <div>
         <div className={`${styles.title}  ${!i.active && styles.disabledTitle}`}>{i.name}</div>
@@ -50,21 +60,26 @@ export default function AccountShop() {
             Default
             {i?.id === defaultShop.id && <CheckCircle />}
             {
-                i?.id !== defaultShop.id
-                && (
-                  <input
-                    id={i.id}
-                    className={styles.checkCircleEmpty}
-                    onClick={() => setDefaultShop(i)}
-                    type="button"
-                  />
-                )
-              }
+              i?.id !== defaultShop.id
+              && (
+                <input
+                  id={i.id}
+                  className={styles.checkCircleEmpty}
+                  onClick={() => setDefaultShop(i)}
+                  type="button"
+                />
+              )
+            }
           </div>
         </div>
         <div className={styles.option}>
           <div className={styles.itemTitle}>Active</div>
-          <ToggleSwitch id={i.id} item={i} checked={i.active} onClick={() => changeStatus(i)} />
+          <ToggleSwitch
+            id={Math.random()}
+            item={i}
+            checked={i.active}
+            onClick={() => changeStatus(i)}
+          />
         </div>
       </div>
     </div>

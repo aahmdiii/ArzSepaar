@@ -44,7 +44,7 @@ export default function ChangePassword({
     };
 
     updateWithPassShop(sendData).then((res) => {
-      if (res?.status === 201) {
+      if (res?.status === 200) {
         getAllShops();
         notify('Status changed successfully');
       } else if (res.error) {
