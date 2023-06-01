@@ -47,6 +47,7 @@
 
 .closeImage {
   width: 20px;
+  fill: var(--panel-sidebar-color);
 }
 
 .searchWrapper {
@@ -70,6 +71,8 @@
 .bottom{
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  width: 100%;
 }
 
 .exportWrapper {
@@ -93,4 +96,27 @@
   width: 16px;
   margin-left: 5px;
   height: 15px;
+}
+
+.countSection{
+  width: 100%;
+  display: flex;
+  justify-content: right;
+  margin-top: 30px;
+}
+
+.count {
+  @include xxSmallSemiBold;
+
+  background-color: var(--light-green);
+  color: var(--text-green);
+  padding: 5px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.closeCount {
+  width: 14px;
+  fill: var(--text-green);
 }

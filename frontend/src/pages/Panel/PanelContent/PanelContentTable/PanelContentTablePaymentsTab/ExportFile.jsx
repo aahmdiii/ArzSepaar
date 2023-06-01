@@ -4,14 +4,33 @@ import 'jspdf-autotable';
 import * as XLSX from 'xlsx';
 import { getInvoices } from '../../../../../apis';
 import styles from './ExportFile.module.scss';
+import { COIN_STATUS, FEE_PAID_BY_USER_KEY, FIXED_RATE_KEY } from '../../../../../configs/consts';
 
-export default function ExportFile({ shop, openExport, ref }) {
-  const openInNewTab = (url) => {
-    openExport(false);
-    window.open(url, '_self');
-  };
+export default function ExportFile({
+  shop,
+  openExport,
+  ref,
+  filterSearch,
+  currencies,
+}) {
+  // const openInNewTab = (url) => {
+  //   openExport(false);
+  //   window.open(url, '_self');
+  // };
 
-  const getData = () => getInvoices(shop.id, 9999999, 1);
+  const getData = () => getInvoices(
+    shop.id,
+    9999999,
+    1,
+    COIN_STATUS[filterSearch.status],
+    currencies?.find((i) => i.value === filterSearch.payment__currency)?.id,
+    filterSearch.payment__address,
+    filterSearch.reference,
+    filterSearch.payment__transactions__transaction_hash,
+    FIXED_RATE_KEY[filterSearch.payment__fixed_rate],
+    FEE_PAID_BY_USER_KEY[filterSearch.payment__fee_paid_by_user],
+    filterSearch.order_id,
+  );
 
   const exportPDF = async () => {
     openExport(false);
@@ -61,17 +80,17 @@ export default function ExportFile({ shop, openExport, ref }) {
   };
   return (
     <div className={styles.container} ref={ref}>
-      <div className={styles.itemWrapper}>
-        <button
-          type="button"
-          className={styles.item}
-          onClick={
-          () => openInNewTab(`${document.location.origin}/self/invoices/export/`)
-          }
-        >
-          Download CSV
-        </button>
-      </div>
+      {/* <div className={styles.itemWrapper}> */}
+      {/*  <button */}
+      {/*    type="button" */}
+      {/*    className={styles.item} */}
+      {/*    onClick={ */}
+      {/*    () => openInNewTab(`${document.location.origin}/self/invoices/export/`) */}
+      {/*    } */}
+      {/*  > */}
+      {/*    Download CSV */}
+      {/*  </button> */}
+      {/* </div> */}
       <div className={styles.itemWrapper}>
         <button type="button" className={styles.item} onClick={exportPDF}>
           Download PDF

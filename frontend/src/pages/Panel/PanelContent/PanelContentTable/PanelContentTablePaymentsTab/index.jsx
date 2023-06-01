@@ -131,6 +131,7 @@ export default function PanelContentTablePaymentsTab({
   const [items, setItems] = useState();
   const [supportItems, setSupportItems] = useState();
   const [currencies, setCurrencies] = useState();
+  const [count, setCount] = useState();
   const { defaultShop } = useSelector((state) => state.app);
 
   const getCurrenciesData = () => {
@@ -140,7 +141,11 @@ export default function PanelContentTablePaymentsTab({
       setCurrencies(coins);
     });
   };
-  const reducer = (state, action) => ({ ...state, [action.field]: action.value });
+  const reducer = (state, action) => {
+    if (action.field === '') {
+      return {};
+    } return { ...state, [action.field]: action.value };
+  };
   const [filterSearch, dispatch] = useReducer(reducer, {});
   useEffect(() => {
     getCurrenciesData();
@@ -171,6 +176,7 @@ export default function PanelContentTablePaymentsTab({
       ).then((res) => {
         setPages(Math.ceil(res.count / perPage));
         setItems(res.results);
+        setCount(res.count);
       });
     }
   };
@@ -206,6 +212,7 @@ export default function PanelContentTablePaymentsTab({
             dispatch={dispatch}
             currencies={currencies}
             defaultShop={defaultShop}
+            count={count}
           />
           <PanelContentTablePaymentsDetailMobile
             items={items}
@@ -223,6 +230,7 @@ export default function PanelContentTablePaymentsTab({
           filterSearch={filterSearch}
           dispatch={dispatch}
           defaultShop={defaultShop}
+          count={count}
         />
         <InvoiceLinkMobile items={items} setItem={setItem} />
       </>

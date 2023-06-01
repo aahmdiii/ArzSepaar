@@ -6,7 +6,7 @@ import download from '../../../../../media/svg/green-download.svg';
 import ExportFile from './ExportFile';
 import DropDownMenu from '../../DropDownMenu';
 import { FEE_PAID_BY_USER, FIXED_RATE, PAYMENTS_STATUS_OPTIONS } from '../../../../../configs/consts';
-import close from '../../../../../media/svg/close-menu.svg';
+import { ReactComponent as Close } from '../../../../../media/svg/close-menu.svg';
 
 export default function TransactionSearch({
   getData,
@@ -14,6 +14,7 @@ export default function TransactionSearch({
   dispatch,
   currencies,
   defaultShop,
+  count,
 }) {
   const [style, setStyle] = useState();
   const [filter, setFilter] = useState();
@@ -113,7 +114,7 @@ export default function TransactionSearch({
         </div>
         <div className={styles.close}>
           <button type="button" onClick={() => { setStyle(styles.disable); setFilter(styles.openFilter); }}>
-            <img className={styles.closeImage} src={close} alt="close" />
+            <Close className={styles.closeImage} />
           </button>
         </div>
         <div className={styles.bottom}>
@@ -134,9 +135,19 @@ export default function TransactionSearch({
                 <ExportFile
                   shop={defaultShop}
                   openExport={openExport}
+                  filterSearch={filterSearch}
+                  currencies={currencies}
                 />
               </div>
             )}
+          </div>
+          <div className={styles.countSection}>
+            <div className={styles.count}>
+              Results found:
+              &nbsp;
+              {count}
+              &nbsp;
+            </div>
           </div>
         </div>
       </div>

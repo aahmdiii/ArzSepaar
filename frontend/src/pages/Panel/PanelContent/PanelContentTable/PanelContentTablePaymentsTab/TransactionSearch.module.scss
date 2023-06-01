@@ -41,6 +41,7 @@
 
 .closeImage {
   width: 20px;
+  fill: var(--panel-sidebar-color);
 }
 
 .dropDown {
@@ -56,6 +57,8 @@
   display: flex;
   align-items: center;
   margin-left: 15px;
+  width: 100%;
+  justify-content: space-between;
 }
 
 .exportWrapper {
@@ -97,4 +100,27 @@
   }
   width: 30%;
   margin-left: 15px;
+}
+
+.countSection{
+  width: 100%;
+  display: flex;
+  justify-content: right;
+  margin-top: 30px;
+}
+
+.count {
+  @include xxSmallSemiBold;
+
+  background-color: var(--light-green);
+  color: var(--text-green);
+  padding: 5px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.closeCount {
+  width: 14px;
+  fill: var(--text-green);
 }

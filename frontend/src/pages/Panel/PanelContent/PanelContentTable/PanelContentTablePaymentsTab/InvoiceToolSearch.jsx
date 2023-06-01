@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import styles from './InvoiceToolSearch.module.scss';
-import close from '../../../../../media/svg/close-menu.svg';
+import { ReactComponent as Close } from '../../../../../media/svg/close-menu.svg';
 import SearchBox from '../../../../../components/elements/SearchBox';
 import download from '../../../../../media/svg/green-download.svg';
 import ExportFile from './ExportFile';
@@ -11,6 +11,7 @@ export default function InvoiceToolSearch({
   dispatch,
   defaultShop,
   getData,
+  count,
 }) {
   const [style, setStyle] = useState();
   const [filter, setFilter] = useState();
@@ -68,7 +69,7 @@ export default function InvoiceToolSearch({
           </div>
           <div className={styles.close}>
             <button type="button" onClick={() => { setStyle(styles.disable); setFilter(styles.openFilter); }}>
-              <img className={styles.closeImage} src={close} alt="close" />
+              <Close className={styles.closeImage} />
             </button>
           </div>
         </div>
@@ -90,9 +91,18 @@ export default function InvoiceToolSearch({
                 <ExportFile
                   shop={defaultShop}
                   openExport={openExport}
+                  filterSearch={filterSearch}
                 />
               </div>
             )}
+          </div>
+          <div className={styles.countSection}>
+            <div className={styles.count}>
+              Results found:
+              &nbsp;
+              {count}
+              &nbsp;
+            </div>
           </div>
         </div>
       </div>
