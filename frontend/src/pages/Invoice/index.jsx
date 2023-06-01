@@ -41,7 +41,7 @@ export default function Invoice() {
           setStatusErr(res.msg.status);
         } else setStatusErr(200);
       });
-    }, 10000)
+    }, 10000);
   }, []);
   if (statusErr === 0) return <ActivityIndicator />;
   let statusBox = <Pending data={data} />;

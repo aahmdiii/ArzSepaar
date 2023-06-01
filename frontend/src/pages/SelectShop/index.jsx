@@ -13,7 +13,7 @@ export default function SelectShop() {
   const history = useNavigate();
   const [data, setData] = useState([]);
   const [currencies, setCurrencies] = useState([]);
-  const [currency, setCurrency] = useState();
+  const [, setCurrency] = useState();
   const [shop, setShop] = useState({});
   const [value, setValue] = useState();
 
@@ -30,7 +30,6 @@ export default function SelectShop() {
       amount: value,
       // currency: currency.id,
     };
-    console.log(currency.id);
     generateInvoice(shop.id, d)
       .then((res) => history(
         `/payment/?id=${res.id}`,

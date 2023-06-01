@@ -1,0 +1,104 @@
+@import "../../../../../styles/variables/mixins";
+.container {
+
+  .containerBoxOverwrite {
+
+    & .div:nth-child(1) {
+      margin-bottom: 0 !important;
+    }
+  }
+
+  .disabler {
+    display: none;
+  }
+
+  .modalTitle {
+    @include mediumBold;
+
+    font-size: 24px;
+    margin-bottom: 1rem;
+  }
+
+  .modalSubTitle {
+    margin-bottom: 1rem;
+  }
+
+  .textField {
+    position: relative;
+
+    svg {
+      position: absolute;
+      height: 20px;
+      top: 10px;
+      left: 12px;
+      fill: var(--widget-header-color);
+    }
+
+    .input {
+      padding-left: 37px;
+    }
+  }
+
+  .modalOptionsWrapper {
+    width: 100%;
+    max-height: 320px;
+    overflow-y: scroll;
+    margin-top: 1rem;
+
+    .modalOption {
+      display: flex;
+      flex-flow: row nowrap;
+      align-items: center;
+      justify-items: start;
+      text-align: left;
+
+      padding: 5px;
+      background-color: var(--background-color);
+      max-height: 42px;
+
+      &:nth-of-type(odd) {
+        background-color: var(--odd-table-row-background);
+      }
+
+      &:nth-of-type(even) {
+        background-color: var(--even-table-row-background);
+      }
+
+      &:first-of-type {
+        border-radius: 8px 8px 0 0;
+      }
+
+      &:last-of-type {
+        border-radius: 0 0 8px 8px;
+      }
+
+      .modalImages {
+        display: flex;
+        flex-flow: column nowrap;
+        flex: .05;
+
+        width: 32px;
+        height: 32px;
+        margin: 5px 10px 5px 5px ;
+      }
+
+      .modalCoinName {
+        @include smallSemiBold;
+
+        display: flex;
+        flex: .9;
+        align-items: center;
+
+        font-family: inherit;
+        font-size: 13.5px;
+      }
+
+      .modalSubmit {
+        width: 140px;
+        max-width: 140px;
+        height: 40px ;
+        max-height: 40px ;
+      }
+    }
+  }
+}

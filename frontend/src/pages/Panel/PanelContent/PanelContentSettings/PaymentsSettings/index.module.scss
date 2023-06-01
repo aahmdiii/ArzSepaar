@@ -1,4 +1,5 @@
 @import './../../../../../../../frontend/src/styles/variables/mixins';
+@import './../../../../../../../frontend/src/styles/variables/media';
 @import './../../../../../../../frontend/src/styles/variables/variables';
 
 .container {
@@ -126,6 +127,10 @@
 
           .netCommission {
 
+          }
+
+          @include semi-medium-down {
+            flex-flow: row wrap;
           }
         }
       }

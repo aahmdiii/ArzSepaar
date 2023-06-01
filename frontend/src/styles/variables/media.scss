@@ -1,5 +1,6 @@
 $extra-small-width: 360px;
 $small-width: 480px;
+$semi-medium: 560px;
 $medium-width: 768px;
 $large-width: 1024px;
 
@@ -59,6 +60,12 @@ $large-width: 1024px;
 
 @mixin medium-down {
   @media (max-width: #{$large-width - 1px}) {
+    @content;
+  }
+}
+
+@mixin semi-medium-down {
+  @media (max-width: #{$semi-medium - 1px}) {
     @content;
   }
 }

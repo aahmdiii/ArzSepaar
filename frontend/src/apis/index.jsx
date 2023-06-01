@@ -281,23 +281,21 @@ export const getCommissions = (shopId) => axios
     return err;
   });
 
-export const setCommission = (shopId, data) => {
-  axios
-    .patch(SHOP_COMMISSIONS(shopId), data, { withCredentials: true })
-    .then((res) => res)
-    .catch((err) => {
-      if (err?.response?.status === 403) {
-        return {
-          error: true,
-          msg: 'Authorization failed',
-        };
-      }
-      if (err?.response?.data) {
-        return {
-          error: true,
-          msg: Object.entries(err.response?.data)[0],
-        };
-      }
-      return err;
-    });
-};
+export const setCommission = (shopId, data) => axios
+  .patch(SHOP_COMMISSIONS(shopId), data, { withCredentials: true })
+  .then((res) => res)
+  .catch((err) => {
+    if (err?.response?.status === 403) {
+      return {
+        error: true,
+        msg: 'Authorization failed',
+      };
+    }
+    if (err?.response?.data) {
+      return {
+        error: true,
+        msg: Object.entries(err.response?.data)[0],
+      };
+    }
+    return err;
+  });

@@ -5,11 +5,11 @@ import styles from './Modal.module.scss';
 
 export default function Modal(props) {
   const {
-    setIsOpen, maxWidth, minWidth, children,
+    className, setIsOpen, maxWidth, minWidth, children,
   } = props;
 
   return (
-    <>
+    <div className={className}>
       <input type="button" className={styles.backDrop} onClick={() => setIsOpen(false)} />
       <div className={styles.wrapper}>
         <div
@@ -24,6 +24,6 @@ export default function Modal(props) {
           {children}
         </div>
       </div>
-    </>
+    </div>
   );
 }

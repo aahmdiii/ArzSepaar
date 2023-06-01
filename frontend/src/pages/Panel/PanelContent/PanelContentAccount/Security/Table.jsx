@@ -6,7 +6,6 @@ import styles from './Table.module.scss';
 export default function Table({
   tableHead, list, notification, onChange,
 }) {
-  console.log(tableHead);
   if (notification) {
     return (
       <div className={styles.container}>

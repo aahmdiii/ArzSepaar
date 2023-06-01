@@ -11,33 +11,24 @@ import styles from './index.module.scss';
 import ChangePassword from '../../PanelContentAccount/AccountShop/ChangePassword';
 import ProfilePic from '../../../../../media/png/shop-icon.png';
 import DropDownMenu from '../../DropDownMenu';
-import { getCurrencies, getProfile } from '../../../../../apis';
+import { getProfile } from '../../../../../apis';
 
-export default function SettingsShopSettings() {
+export default function GeneralSettings() {
   const { defaultShop } = useSelector((state) => state.app);
   const [urlPopup, setUrlPopup] = useState(false);
   const [statusModalIsOpen, setStatusModalIsOpen] = useState(false);
   const [selectedShop, setSelectedShop] = useState(-1);
   const [changeName, setChangeName] = useState(false);
-  const [currencies, setCurrencies] = useState();
+  const [fiat, setFiat] = useState();
   const [profile, setProfile] = useState();
   const getProfileInfo = () => {
     getProfile().then((res) => setProfile(res[0]));
   };
   useEffect(() => {
     getProfileInfo();
-  }, []);
-
-  const getCurrenciesData = () => {
-    getCurrencies().then((res) => {
-      const coins = res.results.map((prev) => ({ ...prev, value: prev.name }));
-      coins.unshift({ id: 0, value: 'All currencies', code: null });
-      setCurrencies(coins);
-    });
-  };
-
-  useEffect(() => {
-    getCurrenciesData();
+    setFiat([
+      { id: 0, value: 'USD', code: null },
+    ]);
   }, []);
 
   const notify = (title = '', status = true) => toast(title, {
@@ -107,7 +98,7 @@ export default function SettingsShopSettings() {
         id="shopCurrency"
       >
         <div className={styles.defaultCurrencyDropDownContainer}>
-          <DropDownMenu itemsList={currencies} />
+          <DropDownMenu itemsList={fiat} dispatch={() => ('moz')} />
         </div>
       </ContainerBox>
       <ContainerBox

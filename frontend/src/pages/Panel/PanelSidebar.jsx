@@ -66,7 +66,7 @@ export default function PanelSidebar({ selectedItem, setSelectedItem }) {
           })}
         </div>
       </section>
-      <section className={`${styles.section} ${styles.shopSection}`}>
+      <section className={`${styles.section}`}>
         <UserSidebarWidget classnames={styles.shopWidget} />
       </section>
       <section className={styles.section}>
