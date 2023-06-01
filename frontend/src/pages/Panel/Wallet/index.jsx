@@ -28,7 +28,7 @@ export default function Wallet() {
     <div className={style.container}>
       <div className={style.widgetWrapper}>
         <PanelContentWidget title="Available balance" value={allTimes}>
-          <Button title="Withdrawal" style={{ padding: 1, marginTop: 5 }}>
+          <Button title="Withdrawal" style={{ padding: 1, marginTop: 5, opacity: 0.5 }}>
             <img className={style.image} src={ArrowRight} alt="ArrowRight" />
           </Button>
         </PanelContentWidget>
@@ -40,6 +40,7 @@ export default function Wallet() {
               padding: 0,
               marginTop: 5,
               fontsize: 12,
+              opacity: 0.5,
             }}
           >
             <img className={style.image} src={ArrowRight} alt="ArrowRight" />
@@ -57,7 +58,7 @@ export default function Wallet() {
             </span>
           </div>
           <div>
-            <Button title="Exchange" />
+            <Button title="Exchange" style={{ opacity: 0.5 }} />
           </div>
         </div>
       </div>

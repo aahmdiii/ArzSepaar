@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ToastContainer } from 'react-toastify';
 import { PROVIDER_SETTINGS_OPTIONS } from '../../../../configs/consts';
 import GeneralSettings from './GeneralSettings';
 import PanelContentTableTab from '../../../../components/elements/PanelContentTableTab';
@@ -28,6 +29,7 @@ export default function PanelContentSettings() {
         {selectedTab === 'Payments' && <PaymentsSettings />}
         {selectedTab === 'Coin Settings' && <CoinSettings />}
       </div>
+      <ToastContainer hideProgressBar closeButton={false} />
     </div>
   );
 }

@@ -1,6 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
+import { toast } from 'react-toastify';
+import { debounce } from 'lodash';
 import styles from './Table.module.scss';
 import EyeSVG from '../../../../../media/svg/eye.svg';
+import CompletedImg from '../../../../../media/png/check-mark.png';
+import InCompletedImg from '../../../../../media/png/uncheck-mark.png';
 
 const items = [
   {
@@ -118,6 +122,21 @@ export default function Table({
 }) {
   const [invoicesDetails, setInvoicesDetails] = useState();
   const [invoicesItems, setInvoicesItems] = useState([]);
+  const notify = (title = '', status = true) => toast(title, {
+    icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
+  });
+
+  const copyToClipboard = useCallback(
+    debounce(
+      (text, message) => {
+        navigator.clipboard.writeText(text);
+        notify(`${message} copied to clipboard`);
+      },
+      10000,
+      { leading: true, trailing: false, maxWait: 10000 },
+    ),
+    [],
+  );
 
   useEffect(() => {
     if (typePanel === 'support') {
@@ -145,7 +164,21 @@ export default function Table({
           return '';
         }
         if (item.value === 'id') {
-          return `${item.extraValue}${invoice[item.value]}`;
+          return (
+            <button
+              type="button"
+              onClick={() => copyToClipboard(
+                `${item.extraValue}${invoice[item.value]}`,
+                'Invoice Url',
+              )}
+            >
+              `$
+              {item.extraValue}
+              $
+              {invoice[item.value]}
+              `
+            </button>
+          );
         }
         return `${invoice[item.value]} ${invoice[item.extraValue] || ''}` || '';
       }
