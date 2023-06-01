@@ -42,10 +42,16 @@ export default function Invoice() {
           setStatusErr(res.msg.status);
         } else setStatusErr(200);
       });
-    }, 10000);
+    }, 5000);
   }, []);
+  let timerComponent = <Timer
+      timer={timer}
+      setData={setData}
+      setExp={setExpired}
+      completedAt={data.completed_at}
+  />;
   if (statusErr === 0) return <ActivityIndicator />;
-  let statusBox = <Pending data={data} />;
+  let statusBox = <Pending data={data} timer={timerComponent} />;
 
   if(data.invoice_status === 'Pending' ){
     <Pending data={data} />;
@@ -72,20 +78,23 @@ export default function Invoice() {
               The address is valid for the specified period only
             </div>
             {timer.fill
-            && (
-            <Timer
-              timer={timer}
-              setData={setData}
-              setExp={setExpired}
-              completedAt={data.completed_at}
-            />
+            &&
+            (
+                <div className={styles.timerSection}>
+                  <Timer
+                      timer={timer}
+                      setData={setData}
+                      setExp={setExpired}
+                      completedAt={data.completed_at}
+                  />
+                </div>
             )}
             <div>
               <p>
-                Order Reference:
+                <span style={{ fontWeight: 'bold' }}>Order Reference: </span>
                 { data.invoice_reference }
               </p>
-              <p>Order description: Premium subscription payment for my blog</p>
+              <p><span style={{ fontWeight: 'bold' }}>Order description: </span>Premium subscription payment for my blog</p>
             </div>
             <div className={styles.divider} style={{ marginTop: 20, marginBottom: 20 }} />
             <StepperVertical data={data} />
@@ -96,12 +105,12 @@ export default function Invoice() {
             <div className={styles.divider} style={{ marginTop: 20, marginBottom: 20 }} />
             <div>
               <h5>Zion</h5>
-              <div style={{ display: 'flex', justifyContent: 'space-between', width: '85%' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                 <p>Commission</p>
                 <p>Referral program</p>
                 <p>Privacy policy</p>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', width: '60%' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                 <p>Terms of use</p>
                 <p>About us</p>
                 <p>Help</p>

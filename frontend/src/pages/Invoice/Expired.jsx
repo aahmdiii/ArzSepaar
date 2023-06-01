@@ -14,7 +14,7 @@ export default function Expired({ data }) {
         ) : (
           <span className={styles.limit}>
             {data.invoice_status}
-            Please, create a new one
+            <span> Please, create a new one</span>
           </span>
         )}
       <span className={styles.shopsContact}>

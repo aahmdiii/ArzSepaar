@@ -106,3 +106,19 @@
     display: none;
   }
 }
+
+.timerSection {
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+
+.btnAccording {
+  font-weight: bold;
+  font-size: 17px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}

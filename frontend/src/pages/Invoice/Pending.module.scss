@@ -20,6 +20,10 @@
     margin: 0 10px 0 0;
     width: 163px !important;
     height: 163px !important;
+    @media (max-width: 768px) {
+      width: 100px !important;
+      height: 100px !important;
+    }
   }
 
   .qrAddress {
@@ -92,4 +96,10 @@
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
+}
+
+.timerBox {
+  @media (min-width: 769px) {
+    display: none;
+  }
 }

@@ -7,7 +7,7 @@ import styles from './Pending.module.scss';
 import { ceilPrecised } from '../../helpers/funcs';
 import TipTextBox from './TipTextBox';
 
-export default function Pending({ data }) {
+export default function Pending({ data, timer }) {
   const notify = () => toast('Address copied to clipboard', {
     icon: <img src={CompletedImg} alt="Address copied" />,
   });
@@ -20,7 +20,14 @@ export default function Pending({ data }) {
   return (
     <div className={styles.qrContainer}>
       <div className={styles.qrWrapper}>
-        {data?.address && <QRCode value={data?.address} className={styles.qrCode} />}
+        {data?.address && (
+        <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+          <QRCode value={data?.address} className={styles.qrCode} />
+          <div className={styles.timerBox}>
+            {timer}
+          </div>
+        </div>
+        ) }
         <div className={styles.qrAddress} style={{ wordWrap: 'break-word' }}>
           <div>
             <div className={styles.addressDescription} style={{ opacity: 1 }}>

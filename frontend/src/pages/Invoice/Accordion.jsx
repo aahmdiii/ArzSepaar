@@ -1,4 +1,7 @@
 import React, { useState } from 'react';
+import { ReactComponent as ArrowBottom } from '../../media/svg/arrow-bottom.svg';
+import { ReactComponent as ArrowTop } from '../../media/svg/arrow-top.svg';
+import styles from './index.module.scss';
 
 export default function Accordion({ data }) {
   const [expandedItems, setExpandedItems] = useState([]);
@@ -12,12 +15,12 @@ export default function Accordion({ data }) {
   };
 
   return (
-    <div>
+    <div style={{ width: '90%' }}>
       {data.map((item) => (
         <div key={item.id}>
           <button
             type="button"
-            style={{ fontWeight: 'bold', fontSize: '17px', marginBottom: '10px' }}
+            className={styles.btnAccording}
             onClick={() => toggleItem(item.id)}
             onKeyDown={(event) => {
               if (event.key === 'Enter') {
@@ -27,7 +30,11 @@ export default function Accordion({ data }) {
           >
             {item.title}
             {' '}
-            {expandedItems.includes(item.id) ? '-' : '+'}
+            {expandedItems.includes(item.id) ? (
+              <ArrowTop style={{ width: '30px' }} />
+            ) : (
+              <ArrowBottom style={{ width: '30px' }} />
+            )}
           </button>
           <div>
             {expandedItems.includes(item.id) && <div>{item.content}</div>}
