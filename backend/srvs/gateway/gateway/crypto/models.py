@@ -733,11 +733,12 @@ class Invoice(BaseAbstractModel):
         invoice.shop = shop
         invoice.method = Invoice.Method.MOCK
 
-        invoice.fixed_rate = choice([True, False])
-        if invoice.fixed_rate:
-            invoice.fee_paid_by_user = True
+        invoice.fee_paid_by_user = choice([True, False, None])
+        if invoice.fee_paid_by_user:
+            invoice.fixed_rate = True
         else:
-            invoice.fee_paid_by_user = choice([True, False, None])
+            invoice.fixed_rate = choice([True, False])
+
         invoice.commission_paid_by_user = choice([True, False, None])
 
         currency = choice(Currency.objects.all())

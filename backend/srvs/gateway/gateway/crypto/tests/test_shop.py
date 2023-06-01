@@ -191,6 +191,23 @@ class ShopViewSetTestCase(APITestCase):
         self.assertEqual(float(response.data["amount"]), payload["amount"])
         self.assertEqual(response.data["currency"], payload["currency"])
 
+    def test_self_generate_invoice_shop_not_successful_fixed_rate_false_paid_by_user_true(self):
+        invoices_count = Invoice.objects.filter(shop=self.default_shop.id).count()
+
+        url = reverse('self_shops-detail', args=[self.default_shop.id]) + "generate-invoice/"
+        payload = {
+            "amount": 1,
+            "currency": "USDTERC20",
+            "fixed_rate": False,
+            "fee_paid_by_user": True,
+        }
+        response = self.client.post(url, payload, format='json')
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+
+        # check an invoice is created
+        invoices = Invoice.objects.filter(shop=self.default_shop.id).all()
+        self.assertEqual(len(invoices), invoices_count)
+
     def test_self_generate_invoice_shop_not_successful_for_deactivated_shop(self):
         second_shop = Shop.objects.create(
             name=self.shop2["name"],

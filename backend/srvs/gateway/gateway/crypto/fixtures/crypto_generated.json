@@ -94,7 +94,7 @@
         "BCH"
       ],
       "reference": "03e5b0b387",
-      "fixed_rate": false,
+      "fixed_rate": true,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -144,7 +144,7 @@
         "TRX"
       ],
       "reference": "fdecd1d1ce",
-      "fixed_rate": false,
+      "fixed_rate": true,
       "fee_paid_by_user": true,
       "commission_paid_by_user": null
     }
@@ -319,7 +319,7 @@
         "USDCERC20"
       ],
       "reference": "fa69882fae",
-      "fixed_rate": false,
+      "fixed_rate": true,
       "fee_paid_by_user": true,
       "commission_paid_by_user": null
     }
@@ -344,7 +344,7 @@
         "LTC"
       ],
       "reference": "533251b856",
-      "fixed_rate": false,
+      "fixed_rate": true,
       "fee_paid_by_user": true,
       "commission_paid_by_user": false
     }
