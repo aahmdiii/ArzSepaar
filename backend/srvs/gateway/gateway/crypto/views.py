@@ -19,6 +19,7 @@ from rest_framework.mixins import (
     CreateModelMixin,
     ListModelMixin,
     RetrieveModelMixin,
+    UpdateModelMixin,
 )
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.request import Request
@@ -555,7 +556,12 @@ class SelfPaymentViewSet(ReadOnlyModelViewSet):
         return self.queryset.filter(invoice__shop__owner=self.request.user.pk)
 
 
-class SelfShopViewSet(ReadOnlyModelViewSet):
+class SelfShopViewSet(
+    RetrieveModelMixin,
+    ListModelMixin,
+    UpdateModelMixin,  # TODO this should be removed asap
+    GenericViewSet,
+):
     permission_classes = [IsAuthenticated]
     throttle_scope = "self"
     serializer_class = SelfShopSerializer
