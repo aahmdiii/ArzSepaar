@@ -51,7 +51,7 @@ class SelfUserViewSet(ReadOnlyModelViewSet):
     def update_with_password(self, request: Request) -> Response:
         serializer = SelfUpdateUserWithPasswordSerializer(data=request.data, context={"request": request})
         serializer.is_valid(raise_exception=True)
-        instance = serializer.save(user=request.user)
+        instance = serializer.save(user_id=request.user.id)
         result_serializer = UserSerializer(instance)
         return Response(result_serializer.data, status=status.HTTP_200_OK)
 

@@ -66,7 +66,7 @@ class SelfUpdateUserWithPasswordSerializer(Serializer):
         return value
 
     def save(self, **kwargs):
-        instance = kwargs["user"]
+        instance = User.objects.get(id=kwargs["user_id"])
 
         self.validated_data.pop("password")
 
