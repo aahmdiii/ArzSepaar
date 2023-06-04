@@ -5,13 +5,15 @@ import React, {
 import { useSelector } from 'react-redux';
 import styles from './index.module.scss';
 import ContainerBox from '../../../../../components/elements/ContainerBox';
-import InputField from '../../../../../components/elements/InputField';
-import ToggleSwitch from '../../ToggleSwitch';
+// import ToggleSwitch from '../../ToggleSwitch';
 import { IMG } from '../../../../../helpers/images';
 import RadioGroupSingleChoice from '../../../../../components/elements/RadioGroupSingleChoice';
+import { AMOUNT_THRESHOLD } from '../../../../../configs/consts';
 import {
   getCommissions,
+  setThreshold,
 } from '../../../../../apis';
+import DropDownMenu from '../../DropDownMenu';
 
 const tableHeads = [
   { title: 'Currency', key: '86as7dft98a7sd56f98asd76', field: 'currency_name' },
@@ -26,10 +28,12 @@ function textJustifier(item) {
 }
 
 export default function PaymentsSettings() {
-  const [netFeeActive, setNetFeeActive] = useState(false);
+  // const [netFeeActive, setNetFeeActive] = useState(false);
   const { defaultShop } = useSelector((state) => state.app);
   const [currencyComList, setCurrencyComList] = useState(null);
   const [change, setChanger] = useState(null);
+  const [op, setOPaid] = useState(defaultShop.overpaid_threshold);
+  const [up, setUPaid] = useState(defaultShop.underpaid_threshold);
   let counter = 0;
 
   useEffect(() => {
@@ -39,8 +43,15 @@ export default function PaymentsSettings() {
       });
   }, [defaultShop, change]);
 
-  function checkStatus(state) {
-    setNetFeeActive(state);
+  // function checkStatus(state) {
+  //   setNetFeeActive(state);
+  // }
+  function setOverPaid(data) {
+    setThreshold(defaultShop.id, data).then();
+  }
+
+  function setUnderPaid(data) {
+    setThreshold(defaultShop.id, data).then();
   }
 
   return (
@@ -53,21 +64,29 @@ export default function PaymentsSettings() {
         id="paymentsSettings"
       >
         <div className={styles.divider} />
-        <div className={styles.shopTitle}>Network fee optimization</div>
-        <div className={styles.netFee}>
-          <div className={styles.subTitle}>{netFeeActive ? 'On' : 'Off'}</div>
-          <ToggleSwitch
-            id={2}
-            item="moz"
-            checked={netFeeActive}
-            onClick={() => checkStatus(!netFeeActive)}
-          />
-        </div>
+        {/* <div className={styles.shopTitle}>Network fee optimization</div> */}
+        {/* <div className={styles.netFee}> */}
+        {/*  <div className={styles.subTitle}>{netFeeActive ? 'On' : 'Off'}</div> */}
+        {/*  <ToggleSwitch */}
+        {/*    id={2} */}
+        {/*    item="moz" */}
+        {/*    checked={netFeeActive} */}
+        {/*    onClick={() => checkStatus(!netFeeActive)} */}
+        {/*  /> */}
+        {/* </div> */}
 
         <div className={styles.shopTitle}>
           Payment markup
         </div>
-        <InputField title="Amount %" placeholder="0.00" wide readOnly />
+        <div className={styles.dropDown}>
+          <DropDownMenu
+            itemsList={AMOUNT_THRESHOLD}
+            dispatch={(data) => setOverPaid(data)}
+            setSelected={setOPaid}
+            selectedItem={op}
+            field="overpaid_threshold"
+          />
+        </div>
         <div className={styles.subTitle}>
           This name will be only shown in your account
         </div>
@@ -75,7 +94,15 @@ export default function PaymentsSettings() {
         <div className={styles.shopTitle}>
           Payment covering
         </div>
-        <InputField title="Amount %" placeholder="0.00" wide readOnly />
+        <div className={styles.dropDown}>
+          <DropDownMenu
+            itemsList={AMOUNT_THRESHOLD}
+            dispatch={(data) => setUnderPaid(data)}
+            setSelected={setUPaid}
+            selectedItem={up}
+            field="underpaid_threshold"
+          />
+        </div>
         <div className={styles.subTitle}>
           This name will be only shown in your account
         </div>

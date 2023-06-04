@@ -6,6 +6,7 @@ import CheckMark from '../../../media/svg/check-mark.svg';
 export default function DropDownMenu({
   itemsList,
   selectedItem,
+  setSelected,
   dispatch,
   field,
 }) {
@@ -13,7 +14,14 @@ export default function DropDownMenu({
   const ddWrapperRef = useRef();
 
   const dropdownOnClickHandler = (item) => {
-    dispatch({ field, value: item.value });
+    if (field === 'overpaid_threshold' || field === 'underpaid_threshold') {
+      dispatch({ [field]: item.value });
+    }
+    // eslint-disable-next-line no-unused-expressions
+    setSelected && setSelected(item.value);
+    if (field !== 'overpaid_threshold' && field !== 'underpaid_threshold') {
+      dispatch({ field, value: item.value });
+    }
     setIsOpen(!isOpen);
   };
 

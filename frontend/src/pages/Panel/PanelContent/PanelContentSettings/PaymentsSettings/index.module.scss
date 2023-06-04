@@ -45,6 +45,13 @@
   }
 }
 
+.dropDown {
+  @include small-down {
+    width: 45%;
+  }
+  width: 30%;
+}
+
 .netFee {
   display: flex;
   flex-flow: row nowrap;

@@ -100,6 +100,20 @@ export const COIN_STATUS = {
   Multiple: 13,
 };
 
+export const AMOUNT_THRESHOLD = [
+  { id: 0, value: '0.00' },
+  { id: 1, value: '0.01' },
+  { id: 2, value: '0.02' },
+  { id: 3, value: '0.03' },
+  { id: 4, value: '0.04' },
+  { id: 5, value: '0.05' },
+  { id: 6, value: '0.06' },
+  { id: 7, value: '0.07' },
+  { id: 8, value: '0.08' },
+  { id: 9, value: '0.09' },
+  { id: 10, value: '0.10' },
+];
+
 export const FIXED_RATE = [
   { id: 0, value: 'Fixed Rate' },
   { id: 1, value: 'true' },

@@ -87,9 +87,9 @@ export default function GeneralSettings() {
               backgroundColor: 'var(--background-color)',
             }}
           />
-          <button type="button" className={styles.action}>
-            Upload another image
-          </button>
+          {/* <button type="button" className={styles.action}> */}
+          {/*  Upload another image */}
+          {/* </button> */}
         </div>
       </ContainerBox>
       <ContainerBox
