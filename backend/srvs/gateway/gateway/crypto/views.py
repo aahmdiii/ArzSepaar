@@ -487,7 +487,7 @@ class SelfInvoiceViewSet(ReadOnlyModelViewSet):
         "created_at": ["gt", "lt"],
         "reference": ["exact"],
         "payment__transactions__transaction_hash": ["exact"],
-        "fixed_rate": ["exact"],
+        "payment__fixed_rate": ["exact"],
         "payment__fee_paid_by_user": ["exact"],
         "payment__commission_paid_by_user": ["exact"],
         "order_id": ["exact"],
