@@ -40,7 +40,7 @@ export default function InvoiceToolSearch({
           <div className={styles.search}>
             <div className={styles.searchWrapper}>
               <SearchBox
-                placeholder="Link ID"
+                placeholder="Reference"
                 style={{
                   display: 'flex',
                   flex: 1,

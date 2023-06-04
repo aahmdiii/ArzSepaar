@@ -41,13 +41,13 @@ const paymentItems = [
     id: 2, title: 'Order Id', value: 'order_id', extraValue: '',
   },
   {
-    id: 3, title: 'Price', value: 'amount', extraValue: 'currency',
+    id: 3, title: 'Amount', value: 'amount', extraValue: 'currency',
   },
   // {
   //   id: 4, title: 'Currency', value: 'currency',
   // },
   {
-    id: 4, title: 'Invoice URL ', value: 'id', extraValue: 'https://zion.ae/payment/?id=',
+    id: 4, title: 'Invoice URL', value: 'id', extraValue: 'https://zion.ae/payment/?id=',
   },
   {
     id: 5, title: 'Created at', value: 'created_at', extraValue: '',
@@ -172,11 +172,8 @@ export default function Table({
                 'Invoice Url',
               )}
             >
-              `$
               {item.extraValue}
-              $
               {invoice[item.value]}
-              `
             </button>
           );
         }
