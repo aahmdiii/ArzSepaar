@@ -1266,17 +1266,21 @@ class Transaction(BaseAbstractModel):
             if payment.transactions.filter(type=self.Type.DEPOSIT).exists():
                 raise MultipleDeposit
 
-            super().save(*args, **kwargs)
-
-            payment.received_amount = self.amount
-
             if self.dust:
                 raise DustTransaction
 
+            super().save(*args, **kwargs)
+
+            payment.received_amount = self.amount
             payment.save()
-        else:
-            if self.type == self.Type.DEPOSIT and self.dust:
+        elif self.type == self.Type.DEPOSIT:
+            if self.dust:
                 raise DustTransaction
+
+            super().save(*args, **kwargs)
+
+            self.payment.invoice.update_status()
+        else:
             super().save(*args, **kwargs)
 
     @staticmethod
