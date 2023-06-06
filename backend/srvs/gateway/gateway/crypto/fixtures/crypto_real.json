@@ -1,0 +1,158 @@
+[
+  {
+    "model": "crypto.invoice",
+    "pk": "495fa7d0-a523-46d5-8691-c1e196a91ae0",
+    "fields": {
+      "created_at": "2023-05-31T21:00:10.769142Z",
+      "modified_at": "2023-05-31T22:08:07.816915Z",
+      "shop": [
+        "eBay"
+      ],
+      "underpaid_threshold": "0.00",
+      "overpaid_threshold": "0.00",
+      "amount": "1000000",
+      "method": 1,
+      "status": 1,
+      "order_id": null,
+      "description": null,
+      "currency": [
+        "USDTERC20"
+      ],
+      "reference": "b6d27f069e",
+      "fixed_rate": true,
+      "fee_paid_by_user": null,
+      "commission_paid_by_user": null
+    }
+  },
+  {
+    "model": "crypto.invoice",
+    "pk": "cf7448aa-db87-41ac-bbe7-119bbd5ee0d1",
+    "fields": {
+      "created_at": "2023-03-22T18:03:45.684923Z",
+      "modified_at": "2023-03-22T18:49:13.312634Z",
+      "shop": [
+        "eBay"
+      ],
+      "underpaid_threshold": "0.00",
+      "overpaid_threshold": "0.00",
+      "amount": "1000000",
+      "method": 1,
+      "status": 1,
+      "order_id": null,
+      "description": null,
+      "currency": [
+        "USDTERC20"
+      ],
+      "reference": "18d39bee7f",
+      "fixed_rate": true,
+      "fee_paid_by_user": null,
+      "commission_paid_by_user": null
+    }
+  },
+  {
+    "model": "crypto.invoice",
+    "pk": "8a32f907-5351-49a4-91fa-43a9fdaccc9d",
+    "fields": {
+      "created_at": "2023-04-18T21:59:28.534037Z",
+      "modified_at": "2023-05-30T14:41:53.454345Z",
+      "shop": [
+        "eBay"
+      ],
+      "underpaid_threshold": "0.00",
+      "overpaid_threshold": "0.00",
+      "amount": "100000000",
+      "method": 1,
+      "status": 1,
+      "order_id": null,
+      "description": null,
+      "currency": [
+        "USDTERC20"
+      ],
+      "reference": "3962ee0364",
+      "fixed_rate": true,
+      "fee_paid_by_user": null,
+      "commission_paid_by_user": null
+    }
+  },
+  {
+    "model": "crypto.payment",
+    "pk": "68b1f618-ad91-43f6-8346-a4ab2441a9bb",
+    "fields": {
+      "created_at": "2023-05-31T21:01:56.801085Z",
+      "modified_at": "2023-05-31T21:09:52.816203Z",
+      "invoice": "495fa7d0-a523-46d5-8691-c1e196a91ae0",
+      "currency": [
+        "USDTTRC20"
+      ],
+      "amount": "2031801",
+      "received_amount": "2031801",
+      "address": "TAVu3Tp11yqWnYkWsCZdV6kkxvfbpMxydJ",
+      "private_key": "3628a41775b7f7f3176c839564993e0e05de90691808b99e34f78ace8b37c2b4",
+      "expired_at": null,
+      "due_date": "2023-05-31T21:21:56.783730Z",
+      "fee": "1031801",
+      "commission": "0",
+      "rate": "1.000000",
+      "fixed_rate": true,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true,
+      "method": 3,
+      "confirmed_at": null,
+      "rejected_at": null
+    }
+  },
+  {
+    "model": "crypto.payment",
+    "pk": "b7011aed-9a15-42bd-a76a-25bc081baae9",
+    "fields": {
+      "created_at": "2023-05-31T21:01:56.801085Z",
+      "modified_at": "2023-05-31T21:09:52.816203Z",
+      "invoice": "cf7448aa-db87-41ac-bbe7-119bbd5ee0d1",
+      "currency": [
+        "BNB"
+      ],
+      "amount": "3051000000000000",
+      "received_amount": "3556200000000000",
+      "address": "0xa512De3DC18bA83Be0DAfB88FbB30F967e3072dd",
+      "private_key": "0xc0174e4d7a104782a640f05f88882d761b340c8ff286a2e472d456dd1c25a968",
+      "expired_at": null,
+      "due_date": "2023-03-22T18:13:48.580083Z",
+      "fee": "0",
+      "commission": "0",
+      "rate": "0.002992",
+      "fixed_rate": true,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true,
+      "method": 3,
+      "confirmed_at": null,
+      "rejected_at": null
+    }
+  },
+  {
+    "model": "crypto.payment",
+    "pk": "a74ac31c-51a8-4872-990d-c924b931938e",
+    "fields": {
+      "created_at": "2023-04-18T21:59:38.081769Z",
+      "modified_at": "2023-04-27T15:23:36.975868Z",
+      "invoice": "8a32f907-5351-49a4-91fa-43a9fdaccc9d",
+      "currency": [
+        "USDTERC20"
+      ],
+      "amount": "95896193",
+      "received_amount": "95890000",
+      "address": "TJpaMr8QdtWDwgVt56hWNAemi3nKDQKSFp",
+      "private_key": "4531fb909815683a90260f8ad866d763ea7d64be6b1ea482560391d2f36f510c",
+      "expired_at": null,
+      "due_date": "2023-04-18T22:19:38.065365Z",
+      "fee": "896193",
+      "commission": "0",
+      "rate": "1.000000",
+      "fixed_rate": true,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true,
+      "method": 3,
+      "confirmed_at": null,
+      "rejected_at": null
+    }
+  }
+]

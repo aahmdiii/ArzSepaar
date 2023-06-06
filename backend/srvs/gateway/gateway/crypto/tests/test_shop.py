@@ -90,7 +90,7 @@ class ShopViewSetTestCase(APITestCase):
             "password": self.user_password + "!",
         }
         response = self.client.post(url, payload, format='json')
-        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
 
         self_shops = Shop.objects.filter(owner=self.user).all()
         self.assertEqual(len(self_shops), 1)
@@ -118,7 +118,7 @@ class ShopViewSetTestCase(APITestCase):
         }
 
         response = self.client.post(url, payload, format='json')
-        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
 
         default_shop = Shop.objects.get(id=self.default_shop.id)
         self.assertEqual(default_shop.name, self.default_shop.name)
@@ -294,7 +294,12 @@ class ShopViewSetTestCase(APITestCase):
 
     def test_self_total_invoices_per_day_shop(self):
         url = reverse('self_shops-detail', args=[self.default_shop.id]) + "total-invoices-per-day/"
-        response = self.client.get(url)
+
+        response: Response
+        with patch('django.utils.timezone.now') as mock_now:
+            mock_now.return_value = timezone.make_aware(timezone.datetime(2023, 5, 31), timezone=datetime.timezone.utc)
+            response = self.client.get(url)
+
         self.assertEqual(response.status_code, status.HTTP_200_OK)
 
         expected_data_path = os.path.join(TEST_DATA_DIR, 'shop_self_total_invoices_per_day.json')
@@ -306,7 +311,12 @@ class ShopViewSetTestCase(APITestCase):
 
     def test_self_total_invoices_summary_shop(self):
         url = reverse('self_shops-detail', args=[self.default_shop.id]) + "total-invoices-summary/"
-        response = self.client.get(url)
+
+        response: Response
+        with patch('django.utils.timezone.now') as mock_now:
+            mock_now.return_value = timezone.make_aware(timezone.datetime(2023, 5, 31), timezone=datetime.timezone.utc)
+            response = self.client.get(url)
+
         self.assertEqual(response.status_code, status.HTTP_200_OK)
 
         expected_data = {

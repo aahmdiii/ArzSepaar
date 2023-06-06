@@ -132,7 +132,10 @@ USE_TZ = True
 
 # Django Rest Framework
 REST_FRAMEWORK = {
-    "DEFAULT_AUTHENTICATION_CLASSES": [],
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework.authentication.SessionAuthentication",
+        "rest_framework.authentication.TokenAuthentication",
+    ],
     "DEFAULT_FILTER_BACKENDS": [
         "django_filters.rest_framework.DjangoFilterBackend",
     ],
@@ -158,14 +161,7 @@ if DISABLE_CSRF and DEBUG:
             "CsrfExemptSessionAuthentication"
         ),
     ]
-else:
-    REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
-        "rest_framework.authentication.SessionAuthentication",
-    ]
 
-REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
-    "rest_framework.authentication.TokenAuthentication",
-]
 # Authentication
 AUTH_USER_MODEL = "account.User"
 LOGIN_URL = "/login/"
