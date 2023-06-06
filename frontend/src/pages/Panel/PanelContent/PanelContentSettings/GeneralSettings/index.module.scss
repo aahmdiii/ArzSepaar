@@ -10,7 +10,7 @@
 }
 
 .shopTitle {
-  @include large;
+  @include largeBold;
 
   letter-spacing: 0;
   margin: 20px 0 10px 0;
@@ -173,4 +173,29 @@
 
 .tabWrapper {
   display: flex;
+}
+
+.callBack {
+  @include small-down {
+    @include xxSmallSemiBold;
+    width: 90%;
+  }
+  @include smallSemiBold;
+
+  width: 60%;
+  min-width: 190px;
+  padding: 10px;
+  border-radius: 8px;
+  background-color: var(--Searchbox-background-color);
+  color: var(--widget-header-color);
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+
+  span {
+    @include xxSmallMedium;
+
+    margin-bottom: 5px;
+    color: var(--time);
+  }
 }

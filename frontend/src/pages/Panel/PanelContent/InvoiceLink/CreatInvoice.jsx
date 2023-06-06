@@ -96,7 +96,7 @@ export default function CreateInvoice({ setOpen }) {
         </span>
         <div className={style.dropdown}>
           <div className={style.describeSection}>
-            <input
+            <textarea
               placeholder="Describe your order here"
               className={style.describe}
               defaultValue={items.description}

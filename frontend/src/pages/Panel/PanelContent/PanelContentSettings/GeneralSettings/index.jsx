@@ -70,6 +70,19 @@ export default function GeneralSettings() {
         <button type="button" className={styles.action} onClick={() => changeStatus(defaultShop, true)}>
           Edit
         </button>
+        <div className={styles.shopTitle}>Callback URL</div>
+        <div className={styles.shopCaption}>
+          This is a URL that will be called every time an invoice is updated
+        </div>
+        <div className={styles.callBack}>
+          <span>
+            Callback URL
+          </span>
+          {defaultShop?.webhook_url}
+        </div>
+        <button type="button" className="title-style-blue-3 cursor-pointer" style={{ margin: 10 }} onClick={() => setUrlPopup(true)}>
+          Edit
+        </button>
         <div className={styles.shopTitle}>Shop image</div>
         <div className={styles.shopCaption}>This image will be displayed in your account</div>
         <div className={styles.profileImage}>
