@@ -17,7 +17,7 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name="coin",
             name="price",
-            field=models.DecimalField(decimal_places=0, default=0, max_digits=10),
+            field=models.DecimalField(decimal_places=0, default=0, max_digits=30),
         ),
         migrations.AlterField(
             model_name="payment",
