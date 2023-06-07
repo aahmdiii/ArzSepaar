@@ -188,26 +188,26 @@ class Shop(BaseAbstractModel):
         invoices = self.get_total_invoices_per_day(last_month_beginning, today)
 
         # last month
-        last_month_aggregated = invoices.aggregate(sum=Sum("sum"))
+        last_month_aggregated = invoices.aggregate(total_sum=Sum("sum"))
         result["last_month"] = 0
-        if last_month_aggregated["sum"]:
-            result["last_month"] = last_month_aggregated["sum"]
+        if last_month_aggregated["total_sum"]:
+            result["last_month"] = last_month_aggregated["total_sum"]
 
         # last week
         last_week_beginning = today - timedelta(days=7)
         last_week_aggregated = invoices.filter(
             date__gte=last_week_beginning,
             date__lte=today,
-        ).aggregate(sum=Sum("sum"))
+        ).aggregate(total_sum=Sum("sum"))
         result["last_week"] = 0
-        if last_week_aggregated["sum"]:
-            result["last_week"] = last_week_aggregated["sum"]
+        if last_week_aggregated["total_sum"]:
+            result["last_week"] = last_week_aggregated["total_sum"]
 
         # today
-        today_aggregated = invoices.filter(date=today).aggregate(sum=Sum("sum"))
+        today_aggregated = invoices.filter(date=today).aggregate(total_sum=Sum("sum"))
         result["today"] = 0
-        if today_aggregated["sum"]:
-            result["today"] = today_aggregated["sum"]
+        if today_aggregated["total_sum"]:
+            result["today"] = today_aggregated["total_sum"]
 
         return result
 
