@@ -1035,12 +1035,9 @@ class Payment(BaseAbstractModel):
             self.rate = rate
 
             # This the base amount of the payment, without fee and commission
-            invoice_amount = invoice.amount
-            invoice_decimals = invoice.currency.coin.decimals
-            payment_decimals = self.currency.coin.decimals
             base_amount = (
-                (invoice_amount / (10 ** invoice_decimals))
-                * 10 ** payment_decimals
+                (invoice.amount / (10 ** invoice.currency.coin.decimals))
+                * 10 ** self.currency.coin.decimals
                 * rate
             )
             native_rate = currency.network.native_coin.price / currency.coin.price
