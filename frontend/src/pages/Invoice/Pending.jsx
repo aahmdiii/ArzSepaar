@@ -4,7 +4,6 @@ import { IoMdCopy } from 'react-icons/io';
 import { toast } from 'react-toastify';
 import CompletedImg from '../../media/png/check-mark.png';
 import styles from './Pending.module.scss';
-import { ceilPrecised } from '../../helpers/funcs';
 import TipTextBox from './TipTextBox';
 
 export default function Pending({ data, timer }) {
@@ -36,7 +35,7 @@ export default function Pending({ data, timer }) {
               {' '}
               <div className={styles.addressTitle} style={{ marginTop: 8, marginBottom: 10 }}>
                 <span>
-                  {`${ceilPrecised(Number(data?.amount), 6) || ''} ${data?.coin_code || ''}(${data?.network_name || ''}) `}
+                  {`${data?.amount || ''} ${data?.coin_code || ''}(${data?.network_name || ''}) `}
                 </span>
               </div>
             </div>
