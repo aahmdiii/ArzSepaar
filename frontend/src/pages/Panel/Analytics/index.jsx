@@ -9,7 +9,7 @@ import Search from './Search';
 import Statistic from './Statistic';
 import BoxMultiPercentage from './BoxMultiPercentage';
 import TotalAmount from './TotalAmount';
-import ChartComponent from './ChartComponent';
+import ChartComponent from './ChartCotainer/insex';
 
 export default function Analytics({ selectedTab, setSelectedTab }) {
   const [type] = useState('Provider');

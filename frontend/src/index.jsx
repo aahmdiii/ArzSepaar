@@ -14,20 +14,18 @@ import Support from './pages/Support';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
-  <React.StrictMode>
-    <Router>
-      <Routes>
-        <Route exact path="panel" element={<Panel />}>
-          <Route path="statistics" element={<PanelContent />} />
-          <Route path="settings" element={<PanelContentSettings />} />
-          <Route path="account" element={<PanelContentAccount />} />
-        </Route>
-        <Route exact path="/payment" element={<PaymentDetails />} />
-        <Route exact path="/invoice" element={<Invoice />} />
-        <Route exact path="/pay" element={<SelectShop />} />
-        <Route exact path="/support" element={<Support />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-    </Router>
-  </React.StrictMode>,
+  <Router>
+    <Routes>
+      <Route exact path="panel" element={<Panel />}>
+        <Route path="statistics" element={<PanelContent />} />
+        <Route path="settings" element={<PanelContentSettings />} />
+        <Route path="account" element={<PanelContentAccount />} />
+      </Route>
+      <Route exact path="/payment" element={<PaymentDetails />} />
+      <Route exact path="/invoice" element={<Invoice />} />
+      <Route exact path="/pay" element={<SelectShop />} />
+      <Route exact path="/support" element={<Support />} />
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  </Router>,
 );

@@ -1,7 +1,7 @@
 import React from 'react';
-import { IMG } from '../../../../helpers/images';
-import { CoinColors } from '../../../../configs/consts';
-import styles from './TooltipNetwork.module.scss';
+import { IMG } from '../../../../../helpers/images';
+import { CoinColors } from '../../../../../configs/consts';
+import styles from './index.module.scss';
 
 export default function TooltipNetwork({ data, index }) {
   return (

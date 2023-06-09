@@ -1,6 +1,6 @@
 import React from 'react';
-import CurrencyFormatter from '../../../helpers/currency-formatter';
-import styles from './TotalAmount.module.scss';
+import CurrencyFormatter from '../../../../helpers/currency-formatter';
+import styles from './index.module.scss';
 
 export default function TotalAmount({ data }) {
   let total = 0;

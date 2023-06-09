@@ -1,8 +1,8 @@
 import React from 'react';
-import { CoinColorsName } from '../../../configs/consts';
-import { IMG } from '../../../helpers/images';
-import BoxPercentage from '../../../components/elements/BoxPercentage';
-import styles from './Statistic.module.scss';
+import { CoinColorsName } from '../../../../configs/consts';
+import { IMG } from '../../../../helpers/images';
+import BoxPercentage from '../../../../components/elements/BoxPercentage';
+import styles from './index.module.scss';
 
 const tableHead = [
   { title: 'Currency', flex: 1.15 },

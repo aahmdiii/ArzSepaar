@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import moment from 'moment/moment';
-import styles from './ChartComponent.module.scss';
-import { ReactComponent as ChartBar } from '../../../media/svg/chartBar.svg';
-import { ReactComponent as ChartArea } from '../../../media/svg/areaChart.svg';
-import Search from './Search';
+import styles from './index.module.scss';
+import { ReactComponent as ChartBar } from '../../../../media/svg/chartBar.svg';
+import { ReactComponent as ChartArea } from '../../../../media/svg/areaChart.svg';
+import Search from '../Search';
 import BarChart from './BarChart';
 import AreaChart from './AreaChart';
-import TotalAmount from './TotalAmount';
+import TotalAmount from '../TotalAmount';
 
 export default function ChartComponent({ totalInvoice, data }) {
   const [xAxis, setXAxis] = useState([]);

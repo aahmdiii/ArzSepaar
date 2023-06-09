@@ -1,4 +1,4 @@
-@import "../../../styles/variables/mixins";
+@import "../../../../styles/variables/mixins";
 
 .filter {
   display: flex;
@@ -23,7 +23,7 @@
   margin: 15px 0 20px 15px;
 }
 
-.a {
+.children {
   height: 42px;
   margin-left: 100px;
 }

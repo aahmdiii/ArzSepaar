@@ -1,5 +1,5 @@
 import React from 'react';
-import styles from './Search.module.scss';
+import styles from './index.module.scss';
 // import DropDownList from '../../../components/elements/DropDownList';
 
 export default function Search({ children }) {
@@ -12,7 +12,7 @@ export default function Search({ children }) {
       {/*  <button className={styles.button} type="button">This month</button> */}
       {/*  <button className={styles.button} type="button">All time</button> */}
       {/* </div> */}
-      <div className={styles.a}>
+      <div className={styles.children}>
         {children}
       </div>
     </div>
