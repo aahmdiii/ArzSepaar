@@ -1160,6 +1160,7 @@ class Payment(BaseAbstractModel):
 
             try:
                 block_date = timezone.datetime.fromtimestamp(tx["time"])
+                currency = Currency.objects.get(name=tx["currency"])
                 transaction = Transaction(
                     transaction_hash=tx["hash"],
                     sender=tx["sender"],
@@ -1167,7 +1168,7 @@ class Payment(BaseAbstractModel):
                     amount=int(tx["amount"]),
                     fee=int(tx["fee"]),
                     height=int(tx["height"]),
-                    currency=self.currency,
+                    currency=currency,
                     block_date=block_date,
                     payment=self,
                     type=transaction_type,

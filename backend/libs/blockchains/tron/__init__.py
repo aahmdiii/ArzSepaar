@@ -287,6 +287,8 @@ class TronAdapter(BlockchainAdapterInterface):
         hash_ = transaction["transaction_id"]
         time = int(transaction["block_timestamp"] / 1000)
         tx_info = self.client.get_transaction_info(hash_)
+        fee = tx_info.get("fee") or 0
+        height = tx_info["blockNumber"]
         return {
             "hash": hash_,
             "sender": sender,
@@ -294,8 +296,8 @@ class TronAdapter(BlockchainAdapterInterface):
             "amount": amount,
             "currency": currency,
             "time": time,
-            "fee": tx_info.get("fee"),
-            "height": tx_info["blockNumber"],
+            "fee": fee,
+            "height":height,
         }
 
     def get_transaction(self, tx_hash: str) -> list[HeightTransaction]:
