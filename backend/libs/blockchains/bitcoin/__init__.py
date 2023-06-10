@@ -5,14 +5,10 @@ from bitcoinlib.keys import HDKey, Key  # type: ignore
 from bitcoinlib.services.services import Service  # type: ignore
 from bitcoinlib.transactions import (  # type: ignore
     Input,
-)
-from bitcoinlib.transactions import (
     Transaction as BitcoinTransaction,
 )
 from bitcoinlib.wallets import (  # type: ignore
     Wallet as BitcoinWallet,
-)
-from bitcoinlib.wallets import (
     wallet_delete,
     wallet_delete_if_exists,
 )

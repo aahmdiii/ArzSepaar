@@ -1,7 +1,10 @@
 from urllib.parse import urljoin
 
-from requests import HTTPError as RequestsHTTPError
-from requests import Response, request
+from requests import (
+    HTTPError as RequestsHTTPError,
+    Response,
+    request,
+)
 
 TIMEOUT = 600
 

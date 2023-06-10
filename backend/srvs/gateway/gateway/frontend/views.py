@@ -2,8 +2,6 @@ from typing import Any
 
 from django.contrib.auth.views import (
     LoginView as DjangoLoginView,
-)
-from django.contrib.auth.views import (
     RedirectURLMixin,
 )
 from django.http import (
