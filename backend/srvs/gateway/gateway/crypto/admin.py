@@ -10,6 +10,7 @@ from backend.srvs.gateway.gateway.crypto.exceptions import (
     MultipleDeposit,
 )
 from backend.srvs.gateway.gateway.crypto.models import (
+    Block,
     Coin,
     Currency,
     Invoice,
@@ -225,3 +226,15 @@ class CurrencyAdmin(admin.ModelAdmin):
     list_filter = ("coin", "network", "disable")
     search_fields = ("name",)
     ordering = ("name",)
+
+
+@admin.register(Block)
+class BlockAdmin(admin.ModelAdmin):
+    list_display = (
+        "height",
+        "date",
+        "network",
+    )
+    list_filter = ("network",)
+    search_fields = ("height",)
+    ordering = ("-date",)
