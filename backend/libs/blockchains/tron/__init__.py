@@ -302,6 +302,6 @@ class TronAdapter(BlockchainAdapterInterface):
         tx = self._parse_transaction(result)
         tx["fee"] = tx_info.get("fee")
         tx["height"] = tx_info["blockNumber"]
-        tx["time"] = int(result["raw_data"]["timestamp"] / 1000)
+        tx["time"] = int(tx_info["blockTimeStamp"] / 1000)
 
         return [tx]
