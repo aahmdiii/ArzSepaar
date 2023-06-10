@@ -259,8 +259,10 @@ class TronAdapter(BlockchainAdapterInterface):
             f"accounts/{address}/transactions/trc20?limit=100",
         )
         for transaction in token_result["data"]:
+            if transaction["from"].lower() == address.replace("/", "").lower():
+                continue
             tx = self._parse_transaction_trc20(transaction)
-            if not tx or tx["sender"].lower() == address.lower():
+            if not tx:
                 continue
             transactions.append(tx)
         return transactions
@@ -273,8 +275,7 @@ class TronAdapter(BlockchainAdapterInterface):
 
         return resp
 
-    @staticmethod
-    def _parse_transaction_trc20(transaction) -> HeightTransaction | None:
+    def _parse_transaction_trc20(self, transaction) -> HeightTransaction | None:
         if transaction["type"] != "Transfer":
             return None
         amount = int(transaction["value"])
@@ -285,6 +286,7 @@ class TronAdapter(BlockchainAdapterInterface):
             return None
         hash_ = transaction["transaction_id"]
         time = int(transaction["block_timestamp"] / 1000)
+        tx_info = self.client.get_transaction_info(hash_)
         return {
             "hash": hash_,
             "sender": sender,
@@ -292,8 +294,8 @@ class TronAdapter(BlockchainAdapterInterface):
             "amount": amount,
             "currency": currency,
             "time": time,
-            "fee": 0,
-            "height": 0,
+            "fee": tx_info.get("fee"),
+            "height": tx_info["blockNumber"],
         }
 
     def get_transaction(self, tx_hash: str) -> list[HeightTransaction]:
