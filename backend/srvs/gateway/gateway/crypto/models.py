@@ -1400,6 +1400,7 @@ class Block(BaseAbstractModel):
         payments = Payment.objects.filter(
             currency__network=network,
             received_amount=0,
+            rejected_at__isnull=True,
             transactions__isnull=False,
             transactions__type=Transaction.Type.DEPOSIT,
             transactions__height__lt=self.height - network.min_confirmation,
