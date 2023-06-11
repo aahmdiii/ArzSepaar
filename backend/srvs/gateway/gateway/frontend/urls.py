@@ -5,6 +5,7 @@ from backend.srvs.gateway.gateway.frontend.views import (
     SignUpView,
     en_index,
     moon,
+    referral_view,
     ru_index,
 )
 
@@ -22,4 +23,5 @@ urlpatterns = [
     path("payment/", moon, name="payment"),
     path("invoice/", moon, name="invoice"),
     path("login/", LoginView.as_view(), name="login"),
+    path("ref/", referral_view, name="referral"),
 ]

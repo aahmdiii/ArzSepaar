@@ -5,13 +5,26 @@ from django.http import JsonResponse
 from rest_framework import status
 from rest_framework.authtoken.models import Token
 from rest_framework.decorators import action
+from rest_framework.mixins import (
+    CreateModelMixin,
+    ListModelMixin,
+    RetrieveModelMixin,
+)
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
-from rest_framework.viewsets import ReadOnlyModelViewSet
+from rest_framework.viewsets import (
+    GenericViewSet,
+    ReadOnlyModelViewSet,
+)
 
-from backend.srvs.gateway.gateway.account.models import Session, User
+from backend.srvs.gateway.gateway.account.models import (
+    ReferralLink,
+    Session,
+    User,
+)
 from backend.srvs.gateway.gateway.account.serializers import (
+    ReferralLinkSerializer,
     SelfUpdateUserWithPasswordSerializer,
     SelfUserSerializer,
     SessionSerializer,
@@ -27,6 +40,21 @@ class SelfSessionViewSet(ReadOnlyModelViewSet):
     def get_queryset(self) -> QuerySet:
         user = self.request.user
         return Session.objects.filter(user=user).all()
+
+
+class SelfReferralLinkViewSet(
+    RetrieveModelMixin,
+    ListModelMixin,
+    CreateModelMixin,
+    GenericViewSet,
+):
+    permission_classes = [IsAuthenticated]
+    throttle_scope = "self"
+    serializer_class = ReferralLinkSerializer
+
+    def get_queryset(self) -> QuerySet:
+        user = self.request.user
+        return ReferralLink.objects.filter(owner=user).all()
 
 
 class SelfUserViewSet(ReadOnlyModelViewSet):

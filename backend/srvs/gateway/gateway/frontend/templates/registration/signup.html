@@ -13,6 +13,11 @@
             <form class="login-form-wrapper" method="post">
                 {% csrf_token %}
                 <input
+                        type="hidden"
+                        name="referral"
+                        value="{{ form.initial.referral }}"
+                >
+                <input
                         id="id_first_name"
                         name="first_name"
                         class="arrival"
@@ -143,6 +148,7 @@
                         {{ form.errors.password1 }}
                         {{ form.errors.password2 }}
                         {{ form.errors.captcha }}
+                        {{ form.errors.referral }}
                     </div>
                 </div>
                 {% endif %}

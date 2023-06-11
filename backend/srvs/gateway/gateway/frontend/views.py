@@ -5,23 +5,32 @@ from django.contrib.auth.views import (
     RedirectURLMixin,
 )
 from django.http import (
+    HttpRequest,
     HttpResponse,
+    HttpResponseBadRequest,
+    HttpResponseRedirect,
 )
 from django.shortcuts import (
+    get_object_or_404,
     redirect,
     render,
 )
 from django.urls import reverse
+from django.views.decorators.http import require_GET
 from django.views.generic.edit import CreateView
 from rest_framework.authtoken.models import Token
 
-from backend.srvs.gateway.gateway.account.models import User
+from backend.srvs.gateway.gateway.account.models import ReferralLink, User
 from backend.srvs.gateway.gateway.crypto.models import Shop
 from backend.srvs.gateway.gateway.frontend.forms import (
     UserLoginForm,
     UserRegisterForm,
 )
-from backend.srvs.gateway.gateway.settings import LOGIN_URL
+from backend.srvs.gateway.gateway.settings import (
+    LOGIN_URL,
+    SIGNUP_URL,
+    WEBSITE_FIRST_PAGE,
+)
 
 
 class SignUpView(RedirectURLMixin, CreateView):
@@ -31,8 +40,14 @@ class SignUpView(RedirectURLMixin, CreateView):
     def get_success_url(self):
         return LOGIN_URL
 
-    def form_valid(self, form) -> HttpResponse:
+    def get_initial(self):
+        initial = super().get_initial()
+        initial["referral"] = self.request.COOKIES.get("referral")
+        return initial
+
+    def form_valid(self, form: UserRegisterForm) -> HttpResponse:
         user: User = form.instance
+        user.referral_link = form.cleaned_data["referral"]
 
         form.instance.username = user.email
         response = super().form_valid(form)
@@ -54,6 +69,25 @@ class LoginView(DjangoLoginView):
         if self.request.user.is_authenticated:
             return redirect(reverse("panel"))
         return super().render_to_response(context, **response_kwargs)
+
+
+@require_GET
+def referral_view(request: HttpRequest) -> HttpResponse:
+    redirect_type = request.GET.get("type")
+    redirect_url = SIGNUP_URL
+    if redirect_type and redirect_type.lower() == "website":
+        redirect_url = WEBSITE_FIRST_PAGE
+
+    referral_id = request.GET.get("referral")
+    if not referral_id:
+        return HttpResponseBadRequest("Invalid referral link.")
+
+    referral: ReferralLink = get_object_or_404(ReferralLink, id=referral_id)
+
+    response = HttpResponseRedirect(redirect_url)
+    response.set_cookie("referral", str(referral.id))
+
+    return response
 
 
 def en_index(request):

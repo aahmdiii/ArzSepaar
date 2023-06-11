@@ -5,11 +5,19 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.core.exceptions import ValidationError
 
+from backend.srvs.gateway.gateway.account.models import ReferralLink
+
 
 class UserRegisterForm(UserCreationForm):
     phone = forms.CharField(max_length=15)
     shop = forms.CharField(max_length=20)
     captcha = ReCaptchaField(widget=ReCaptchaV2Checkbox)
+    referral = forms.UUIDField(
+        required=False,
+        error_messages={
+            "invalid": "Referral Link is invalid",
+        },
+    )
 
     def clean_email(self):
         email = self.cleaned_data.get("email")
@@ -23,6 +31,16 @@ class UserRegisterForm(UserCreationForm):
             raise ValidationError("phone already exists.")
         return phone
 
+    def clean_referral(self):
+        referral_id = self.cleaned_data.get("referral")
+        referral = None
+        if referral_id:
+            referral = ReferralLink.objects.filter(id=referral_id)
+            if not referral.exists():
+                raise ValidationError("Referral Link is invalid")
+            referral = referral.first()
+        return referral
+
     class Meta:
         model = get_user_model()
         fields = [
@@ -33,6 +51,7 @@ class UserRegisterForm(UserCreationForm):
             "phone",
             "password1",
             "password2",
+            "referral",
         ]
 
 

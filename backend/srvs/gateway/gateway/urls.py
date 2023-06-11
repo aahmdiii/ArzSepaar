@@ -11,6 +11,7 @@ from rest_framework.request import Request
 from rest_framework.routers import BaseRouter
 
 from backend.srvs.gateway.gateway.account.views import (
+    SelfReferralLinkViewSet,
     SelfSessionViewSet,
     SelfUserViewSet,
 )
@@ -70,6 +71,7 @@ public_router.register(r"invoices", PublicInvoiceViewSet, basename="invoices")
 public_router.register(r"payments", PublicPaymentViewSet, basename="payments")
 
 self_router.register(r"profile", SelfUserViewSet, basename="self_profile")
+self_router.register(r"referrals", SelfReferralLinkViewSet, basename="self_referrals")
 self_router.register(r"sessions", SelfSessionViewSet, basename="self_sessions")
 self_router.register(r"shops", SelfShopViewSet, basename="self_shops")
 self_router.register(r"invoices", SelfInvoiceViewSet, basename="self_invoices")

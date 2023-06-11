@@ -2,6 +2,7 @@ from rest_framework.authtoken.models import Token
 from rest_framework.exceptions import ValidationError
 from rest_framework.fields import (
     CharField,
+    ChoiceField,
     EmailField,
     IntegerField,
     RegexField,
@@ -12,13 +13,47 @@ from rest_framework.serializers import (
     Serializer,
 )
 
-from backend.srvs.gateway.gateway.account.models import Session, User
+from backend.srvs.gateway.gateway.account.models import (
+    ReferralLink,
+    Session,
+    User,
+)
 
 
 class SessionSerializer(ModelSerializer):
     class Meta:
         model = Session
-        fields = ["id", "created_at", "ip_address", "user"]
+        fields = [
+            "id",
+            "created_at",
+            "ip_address",
+            "user",
+        ]
+
+
+class ReferralLinkSerializer(ModelSerializer):
+    standard_page: CharField = CharField(
+        read_only=True,
+    )
+    page: ChoiceField = ChoiceField(
+        choices=ReferralLink.PageType,
+        write_only=True,
+    )
+
+    class Meta:
+        model = ReferralLink
+        fields = [
+            "id",
+            "created_at",
+            "name",
+            "page",
+            "standard_page",
+        ]
+
+    def create(self, validated_data):
+        user = User.objects.get(id=self.context["request"].user.id)
+        validated_data["owner"] = user
+        return ReferralLink.objects.create(**validated_data)
 
 
 class UserSerializer(ModelSerializer):

@@ -165,6 +165,8 @@ if DISABLE_CSRF and DEBUG:
 # Authentication
 AUTH_USER_MODEL = "account.User"
 LOGIN_URL = "/login/"
+SIGNUP_URL = "/signup/"
+WEBSITE_FIRST_PAGE = "/"
 LOGIN_REDIRECT_URL = env.str("LOGIN_REDIRECT_URL", "/panel/")
 LOGOUT_REDIRECT_URL = "/"
 if not DEBUG:
