@@ -1,0 +1,96 @@
+@import "../../../styles/variables/media";
+@import "../../../styles/variables/mixins";
+
+.panelContentTablePaymentsTabTableWallet {
+  @include small-down {
+    display: none;
+  }
+
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.panelContentTablePaymentsTabContainer {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  top: 0;
+  position: sticky;
+  background-color: var(--widgets-background-color);
+}
+
+.panelContentTablePaymentsTabTableHead {
+  @include text-overflow-ellipsis;
+
+  font-weight: 600;
+  padding: 1.8rem 1.5rem 1rem 1rem;
+  font-size: 12px;
+  margin-left: 0;
+  color: var(--disabled-header-color);
+}
+
+.wl {
+  width: 28%;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.ws {
+  width: 12%;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.panelContentTablePaymentsContentContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.panelContentTablePaymentsContentRow {
+  display: inline-flex;
+  margin: 0;
+  padding: 0;
+}
+
+.darkBg {
+  background-color: var(--panel-sidebar-background-color);
+}
+
+.panelContentTablePaymentsContent {
+  @include text-overflow-ellipsis;
+
+  display: inline-flex;
+  font-weight: 600;
+  font-size: 12px;
+  height: 50px;
+  align-items: center;
+  padding: 0.5rem 1.2rem 0.5rem 1rem;
+  margin: 0;
+}
+
+.completed {
+  color: var(--completed-task-color);
+}
+
+.canceled {
+  color: var(--incompleted-task-color);
+}
+
+.panelContentTableFilter {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  border-bottom: 1px solid var(--light-border-color);
+}
+
+.panelContentTableFilterForm {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-content: center;
+  padding:0 1rem 1rem 1rem;
+  width: 100%;
+}

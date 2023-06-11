@@ -10,9 +10,9 @@ import {
 } from '../../../configs/consts';
 import Footer from '../../../components/elements/MainFooter';
 import { getStatistics } from '../../../apis';
-import PanelContentSettings from './PanelContentSettings';
-import PanelContentAccount from './PanelContentAccount';
-import PanelContentWithdraw from './PanelContentWithdraw';
+import PanelContentSettings from './Settings';
+import PanelContentAccount from './Account';
+import PanelContentWithdraw from './Withdraw';
 import styles from './index.module.scss';
 import Wallet from '../Wallet';
 import Analytics from '../Analytics';

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import style from './index.module.scss';
 import Button from '../../../components/elements/Button';
-import PanelContentTableStatisticsDetails from '../PanelContent/PanelContentTable/PanelContentTableStatisticsDetails';
+import TableStatistics from './TableStatistics';
 import { getNetworkPercentage, getSummary } from '../../../apis';
 import PanelContentWidget from '../PanelContent/PanelContentWidget';
 import ArrowRight from '../../../media/svg/green-arrow-right.svg';
@@ -71,7 +71,7 @@ export default function Wallet() {
             Here you can see your current available balance divided by currency
           </span>
         </div>
-        <PanelContentTableStatisticsDetails data={data} />
+        <TableStatistics data={data} />
       </div>
     </div>
   );

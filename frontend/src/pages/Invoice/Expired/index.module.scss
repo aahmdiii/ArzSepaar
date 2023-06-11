@@ -1,0 +1,56 @@
+@import "../../../styles/variables/mixins";
+
+.container {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  border: 1px solid #E7E5E4;
+  background-color: white;
+  padding: 40px;
+  border-radius: 8px;
+}
+
+.limit {
+  @include large;
+
+  font-size: 24px;
+  text-align: left;
+  color: var(--red-color);
+}
+
+.shopsContact {
+  @include smallMedium;
+  color: var(--expired-shops-contact);
+  margin: 10px 0 5px 0;
+}
+
+.separator {
+  height: 1px;
+  background-color: white;
+}
+
+.nextPayment {
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+}
+
+.walletAddress {
+  @include smallMedium;
+
+  color: var(--expired-shops-contact);
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.transaction {
+  @include smallBold;
+
+  color: var(--expired-shops-contact);
+}
+
+.expiredIcon {
+  width: 10%;
+  stroke: var(--red-color) !important;
+  stroke-width: 1px;
+}

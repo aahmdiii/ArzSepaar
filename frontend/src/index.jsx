@@ -8,8 +8,8 @@ import Invoice from './pages/Invoice';
 import SelectShop from './pages/SelectShop';
 import NotFound from './pages/NotFound';
 import PanelContent from './pages/Panel/PanelContent';
-import PanelContentSettings from './pages/Panel/PanelContent/PanelContentSettings';
-import PanelContentAccount from './pages/Panel/PanelContent/PanelContentAccount';
+import PanelContentSettings from './pages/Panel/PanelContent/Settings';
+import PanelContentAccount from './pages/Panel/PanelContent/Account';
 import Support from './pages/Support';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));

@@ -1,0 +1,54 @@
+@import "../../../../../styles/variables/media";
+@import "../../../../../styles/variables/mixins";
+
+.paginationContainer {
+  @include small-down {
+    width: 80%;
+    margin: 1rem auto;
+  }
+
+  margin: 2.5rem 3.5rem 1.2rem 2.2rem;
+}
+
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+}
+
+.paginationIconBig {
+  width: 11px;
+  height: 10px;
+  margin-right: 16px;
+  cursor: pointer;
+}
+
+.paginationIcon {
+  width: 7px;
+  height: 10px;
+  margin-right: 14px;
+  cursor: pointer;
+}
+
+.paginationPage {
+  @include smallBold;
+
+  color: var(--disabled-header-color);
+  text-align: center;
+  padding-top: 2px;
+  margin-right: 8px;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+}
+
+.paginationPages {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.pageSelected {
+  background-color: var(--disabled-color);
+  border-radius: 4px;
+  color: var(--panel-sidebar-header-color);
+}

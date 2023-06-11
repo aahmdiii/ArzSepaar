@@ -1,0 +1,37 @@
+@import "../../../../../../styles/variables/mixins";
+
+.container {
+  .items {
+    border: 1px solid blue;
+  }
+
+  td {
+    padding-bottom: 16px;
+  }
+
+  .itemTitle {
+    color: var(--disabled-header-color);
+    padding-right: 24px;
+  }
+
+  .itemValue {
+    color: var(--text-color)
+  }
+}
+
+.title{
+  @include xLarge;
+
+  text-align: left;
+  letter-spacing: 0;
+  margin-bottom: 20px;
+  color: var(--text-color);
+}
+
+.font12Sb{
+  @include xxSmallSemiBold;
+}
+
+.font12m{
+  @include xxSmallMedium;
+}

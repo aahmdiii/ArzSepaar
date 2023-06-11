@@ -1,0 +1,64 @@
+@import "../../../styles/variables/mixins";
+
+.container {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  border: 1px solid #E7E5E4;
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.message {
+  @include large;
+
+  text-align: left;
+  color: var(--accent-color);
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.description {
+  @include smallMedium;
+
+  color: var(--expired-shops-contact);
+  margin: 10px 0 18.5px 0;
+}
+
+.separator {
+  height: 1px;
+  background-color: var(--accent-color);
+}
+
+.altMessageWrapper {
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+}
+
+.defaultText {
+  @include smallMedium;
+
+  color: var(--expired-shops-contact);
+  font-size: 25px !important;
+  font-weight: bold;
+}
+
+.boldText {
+  @include smallBold;
+
+  color: var(--expired-shops-contact);
+}
+
+.successIcon {
+  width: 45px;
+  height: 45px;
+  background-image: url("../../../media/svg/check-mark.svg");
+  border: 1px solid green !important;
+  border-radius: 100%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+

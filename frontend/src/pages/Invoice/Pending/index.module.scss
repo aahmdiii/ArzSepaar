@@ -1,0 +1,105 @@
+@import "../../../styles/variables/mixins";
+
+.qrContainer {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  background: var(--widgets-background-color);
+  //border: 1px solid var(--border);
+  border: 1px solid #E7E5E4;
+  padding: 28px;
+  border-radius: 8px;
+  background-color: white;
+}
+
+.qrWrapper {
+  display: flex;
+  flex-direction: column;
+  .qrCode {
+    margin: 0 10px 0 0;
+    width: 163px !important;
+    height: 163px !important;
+    @media (max-width: 768px) {
+      width: 100px !important;
+      height: 100px !important;
+    }
+  }
+
+  .qrAddress {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+  }
+}
+
+.addressTitle {
+  //@include xLargeMedium;
+  span {
+    font-size: 20px !important;
+  }
+  color: var(--text-color);
+}
+
+.addressDescription {
+  @include smallMedium;
+
+  color: var(--panel-sidebar-header-color);
+  margin-top: 10px;
+  opacity: 0.68;
+
+  span {
+    @include smallBold;
+  }
+}
+
+.addressSection {
+  background-color: var(--success);
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+  border-radius: 8px;
+}
+
+.address {
+  @include large;
+
+  color: var(--panel-sidebar-header-color);
+}
+
+.button {
+  background: var(--accent-color);
+  color: var(--widgets-background-color);
+  height: fit-content;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px;
+  margin: 10px 0 0 10px;
+  border-radius: 8px;
+  cursor: pointer;
+
+  .buttonTitle {
+    @include smallMedium;
+
+    white-space: nowrap;
+    margin-left: 10px;
+  }
+}
+
+.button:hover {
+  background-color: var(--tether);
+}
+
+.addressAndButton {
+  //display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.timerBox {
+  @media (min-width: 769px) {
+    display: none;
+  }
+}

@@ -37,7 +37,6 @@ export default function Invoice() {
 
         setTimer({ fill: true, date });
         setData(res);
-        console.log(res);
         if (res.error) {
           setStatusErr(res.msg.status);
         } else setStatusErr(200);
