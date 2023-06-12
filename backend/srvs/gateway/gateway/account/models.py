@@ -75,6 +75,10 @@ class User(AbstractUser):
         null=True,
     )
 
+    def save(self, *args, **kwargs) -> None:
+        self.username = self.email
+        super().save(*args, **kwargs)
+
 
 class Session(Model):
     id: UUIDField = UUIDField(

@@ -88,11 +88,11 @@ class SelfUserSerializer(Serializer):
 
 
 class SelfUpdateUserWithPasswordSerializer(Serializer):
-    first_name: RegexField = RegexField("^[a-zA-Z ]{0,32}$", required=False)
-    last_name: RegexField = RegexField("^[a-zA-Z ]{0,32}$", required=False)
+    first_name: RegexField = RegexField("^[a-zA-Z ]{0,32}$", required=False, allow_blank=True)
+    last_name: RegexField = RegexField("^[a-zA-Z ]{0,32}$", required=False, allow_blank=True)
     email: EmailField = EmailField(min_length=4, max_length=100, required=False)
     phone: IntegerField = IntegerField(required=False)
-    company: RegexField = RegexField("^[a-zA-Z ]{0,32}$", required=False)
+    company: RegexField = RegexField("^[a-zA-Z ]{0,32}$", required=False, allow_blank=True)
     password: CharField = CharField(max_length=128)
 
     def validate_password(self, value):
@@ -101,12 +101,12 @@ class SelfUpdateUserWithPasswordSerializer(Serializer):
         return value
 
     def save(self, **kwargs):
-        instance = User.objects.get(id=kwargs["user_id"])
+        user = User.objects.get(id=kwargs["user_id"])
 
         self.validated_data.pop("password")
 
-        instance.__dict__.update(self.validated_data)
-        instance.username = instance.email
-        instance.save()
+        for attr, value in self.validated_data.items():
+            setattr(user, attr, value)
+        user.save()
 
-        return instance
+        return user
