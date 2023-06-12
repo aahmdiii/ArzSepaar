@@ -1,6 +1,5 @@
 import React from 'react';
 import { IMG } from '../../../../helpers/images';
-import useWindowDimensions from '../../../../helpers/windowDimensions';
 import styles from './index.module.scss';
 
 const tableHead = [
@@ -19,7 +18,6 @@ export default function TableStatistics({ data }) {
     }
     return 'start';
   }
-  const { width } = useWindowDimensions();
   return (
     <div className={styles.container}>
       <div className={styles.tableHeadWrapper}>
@@ -43,14 +41,14 @@ export default function TableStatistics({ data }) {
             <div className={`${styles.tableRow} ${Counter.item % 2 === 0 ? styles.darkBg : ''}`} key={Math.random()}>
               <div className={styles.currencyDetailWrapper}>
                 <img
-                  src={IMG[item.currency_code]}
-                  alt={item.coin_name}
+                  src={IMG[item.currency_name]}
+                  alt={item.currency_name}
                   className={styles.iconCurrency}
                 />
-                <div className={styles.title6}>{` ${item.currency_code} ${width >= 480 ? `(${item.network_name})` : ''}`}</div>
+                <div className={styles.title6}>{` ${item.currency_name} `}</div>
               </div>
               <div className={styles.title6b}>
-                {`${item.network_total.toLocaleString('US-en').replace(',', ' ')}`}
+                {`${item.balance.toLocaleString('US-en').replace(',', ' ')}`}
               </div>
             </div>
           );

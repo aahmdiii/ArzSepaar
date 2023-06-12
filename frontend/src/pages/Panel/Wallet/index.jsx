@@ -3,22 +3,20 @@ import { useSelector } from 'react-redux';
 import style from './index.module.scss';
 import Button from '../../../components/elements/Button';
 import TableStatistics from './TableStatistics';
-import { getNetworkPercentage, getSummary } from '../../../apis';
+import { balance, getSummary } from '../../../apis';
 import PanelContentWidget from '../PanelContent/PanelContentWidget';
 import ArrowRight from '../../../media/svg/green-arrow-right.svg';
 
 export default function Wallet() {
   const [data, setData] = useState([]);
-  const [dateGt] = useState();
-  const [dateLt] = useState();
   const { defaultShop } = useSelector((state) => state.app);
   const [allTimes, setAllTimes] = useState(0);
 
   useEffect(() => {
-    getNetworkPercentage(dateGt, dateLt).then((res) => {
+    balance().then((res) => {
       setData(res);
     });
-  }, [defaultShop, dateGt, dateLt]);
+  }, [defaultShop]);
   useEffect(() => {
     getSummary().then((res) => {
       setAllTimes(res.all_time);

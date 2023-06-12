@@ -6,7 +6,7 @@ import PanelContentTablePaymentsTab from './TablePaymentsTab';
 import PanelContentTableStatisticsDetails from '../../Wallet/TableStatistics';
 import PanelContentTableStatisticsSection from '../../Analytics/TotalAmount';
 import Pagination from './pagination';
-import { getNetworkPercentage } from '../../../../apis';
+import { getNetworkPercentageAnalytics } from '../../../../apis';
 import styles from './index.module.scss';
 import InvoiceLink from '../InvoiceLink';
 import Transactions from '../Transactions';
@@ -43,7 +43,7 @@ export default function PanelContentTable({
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    getNetworkPercentage(dateGt, dateLt).then((res) => {
+    getNetworkPercentageAnalytics().then((res) => {
       setData(res);
     });
   }, [defaultShop, dateGt, dateLt]);

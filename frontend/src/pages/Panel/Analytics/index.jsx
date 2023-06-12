@@ -58,7 +58,7 @@ export default function Analytics({ selectedTab, setSelectedTab }) {
     }
     return (
       <div>
-        <ChartComponent totalInvoice={totalInvoice} data={data} />
+        <ChartComponent totalInvoice={totalInvoice} data={totalInvoice} />
       </div>
     );
   }

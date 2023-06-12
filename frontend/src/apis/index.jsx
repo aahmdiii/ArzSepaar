@@ -27,6 +27,7 @@ import {
   GET_SUMMARY,
   NETWORK_PERCENTAGE_ANALYTICS,
   CREATE_INVOICE,
+  BALANCE,
 } from '../configs/urls';
 
 export const getShops = () => axios
@@ -281,6 +282,10 @@ export const getCommissions = (shopId) => axios
     }
     return err;
   });
+
+export const balance = () => axios
+  .get(BALANCE(), { withCredentials: true })
+  .then((res) => res.data);
 
 export const setCommission = (shopId, data) => axios
   .patch(SHOP_COMMISSIONS(shopId), data, { withCredentials: true })
