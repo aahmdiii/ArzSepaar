@@ -71,7 +71,7 @@ export default function PaymentDetails() {
       else if (res.error) {
         notify(Object.values(res.msg)[0], false);
       } else {
-        notify('Error', false);
+        notify(res.data.detail, false);
       }
       setLock(false);
     });
