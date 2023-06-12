@@ -4,7 +4,6 @@ import { IoMdCopy } from 'react-icons/io';
 import { toast } from 'react-toastify';
 import CompletedImg from '../../../media/png/check-mark.png';
 import styles from './index.module.scss';
-import { ceilPrecised } from '../../../helpers/funcs';
 import TipTextBox from '../Tip';
 
 export default function Pending({ data, timer }) {
