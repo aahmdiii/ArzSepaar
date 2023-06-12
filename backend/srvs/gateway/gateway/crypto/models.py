@@ -741,7 +741,7 @@ class Invoice(BaseAbstractModel):
 
         invoice.commission_paid_by_user = choice([True, False, None])
 
-        currency = choice(Currency.objects.all())
+        currency = choice(Currency.objects.filter(disable=False).all())
         invoice.currency = currency
 
         invoice_value_in_dollars = randint(100, 1000)
@@ -1095,7 +1095,7 @@ class Payment(BaseAbstractModel):
         payment.created_at = created_at
         payment.modified_at = created_at
 
-        currency = choice(Currency.objects.all())
+        currency = choice(Currency.objects.filter(disable=False).all())
         payment.currency = currency
 
         wallet = payment.get_wallet(currency)

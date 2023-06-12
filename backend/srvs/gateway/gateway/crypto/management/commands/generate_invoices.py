@@ -84,8 +84,8 @@ class Command(BaseCommand):
             payment.save()
             self.stdout.write(
                 f"Added {invoice_value_in_dollars}$ "
-                f"invoice: [{invoice.created_at} - {invoice.amount} {invoice.currency.name}] - "
-                f"Payment: [{payment.received_amount} {payment.currency.name}]",
+                f"invoice: [{invoice.standard_status} @ {invoice.created_at} - {invoice.amount} {invoice.currency.name}] - "
+                f"Payment: [{payment.received_amount} {payment.currency.name}] ",
             )
 
         self.stdout.write(
