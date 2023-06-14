@@ -485,8 +485,8 @@ class SelfShopChangeStateSerializer(Serializer):
 
 
 class SelfShopDateFilterSerializer(Serializer):
-    since = DateField(default=timezone.now() - timedelta(days=30))
-    until = DateField(default=timezone.now())
+    since = DateField(default=timezone.now().date() - timedelta(days=30))
+    until = DateField(default=timezone.now().date())
 
 
 class SelfShopTotalInvoicesPerDayOutputSerializer(Serializer):

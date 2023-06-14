@@ -22,6 +22,7 @@ from django.db.models import (
     DecimalField,
     F,
     ForeignKey,
+    Func,
     IntegerChoices,
     Manager,
     ManyToManyField,
@@ -153,6 +154,11 @@ class Shop(BaseAbstractModel):
         return invoices_grouped_by
 
     def get_total_invoices_per_day(self, since: date, until: date) -> QuerySet[Invoice]:
+
+        class Round2(Func):
+            function = "ROUND"
+            template = "%(function)s(%(expressions)s::numeric, 2)"
+
         invoices: QuerySet[Invoice] = Invoice.objects.filter(
             Q(shop=self.id) &
             Q(payment__received_amount__gt=0),
@@ -169,10 +175,12 @@ class Shop(BaseAbstractModel):
                 )
                 / (10 ** PRICE_DECIMALS)
             ),
+        ).annotate(
+            estimated_price_round=Round2("estimated_price"),
         ).values(
             "date",
         ).annotate(
-            sum=Sum("estimated_price"),
+            sum=Sum("estimated_price_round"),
         )
 
         return invoices
