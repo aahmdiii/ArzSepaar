@@ -31,6 +31,7 @@ export default function CoinSettings() {
           || item.currency_name === 'Litecoin'
           || item.currency_name === 'BTC'
           || item.currency_name === 'DASH'
+          || item.currency_name === 'ETH'
         ) {
           const enabledItem = item;
           enabledItem.enabled = true;
@@ -41,8 +42,9 @@ export default function CoinSettings() {
       setStable(res.data.filter((item) => {
         if (item.currency_name === 'USDTERC20'
           || item.currency_name === 'USDTTRC20'
-          || item.currency_name === 'BUSD'
+          || item.currency_name === 'BUSDBEP20'
           || item.currency_name === 'USDC'
+          || item.currency_name === 'USDCERC20'
         ) return item;
       }));
       // eslint-disable-next-line array-callback-return,consistent-return
@@ -50,7 +52,7 @@ export default function CoinSettings() {
         if (item.currency_name !== 'Tether'
           && item.currency_name !== 'USDC'
           && item.currency_name !== 'BUSD'
-          && item.currency_name !== 'Ethereum'
+          && item.currency_name !== 'ETH'
           && item.currency_name !== 'BNB'
           && item.currency_name !== 'Bitcoin'
           && item.currency_name !== 'XRP'
@@ -59,10 +61,11 @@ export default function CoinSettings() {
           && item.currency_name !== 'BTC'
           && item.currency_name !== 'DASH'
           && item.currency_name !== 'Tether'
-          && item.currency_name !== 'Binance USD'
+          && item.currency_name !== 'BUSDBEP20'
           && item.currency_name !== 'USD Coin'
           && item.currency_name !== 'USDTTRC20'
           && item.currency_name !== 'USDTERC20'
+          && item.currency_name !== 'USDCERC20'
         ) return item;
       }));
     });

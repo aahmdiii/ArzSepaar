@@ -14,7 +14,7 @@ export default function RadioGroupSingleChoice({
   function onClickHandler(elem) {
     setCommission(defaultShop.id, {
       id: `${currencyId}`,
-      [field]: elem.target.value === 'Shop' ? 'true' : 'false',
+      [field]: elem.target.value !== 'Shop' ? 'true' : 'false',
     });
   }
 
