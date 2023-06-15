@@ -4,10 +4,7 @@ from datetime import timedelta
 
 # TODO: Replace Django exceptions with DRF ones
 from django.core.exceptions import ObjectDoesNotExist, ValidationError
-from django.db.models import F, FloatField, Q, QuerySet, Sum
-from django.db.models.functions import (
-    Cast,
-)
+from django.db.models import F, Q, QuerySet, Sum
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -650,69 +647,10 @@ class SelfShopViewSet(
         url_path="network-percentage",
     )
     def network_percentage(self, request: Request, pk=None) -> Response:
-        shop = get_object_or_404(Shop, pk=pk)
-        invoices = Invoice.objects.filter(shop=shop)
+        get_object_or_404(Shop, pk=pk)
+        # TODO: please fix it with inter transactions and calculate total worth with correct way
 
-        countable_invoices = invoices.prefetch_related("payment").filter(
-            payment__received_amount__gt=0,
-        )
-
-        if "created_at__gt" in request.query_params:
-            countable_invoices = countable_invoices.filter(
-                created_at__gt=request.query_params["created_at__gt"],
-            )
-        if "created_at__lt" in request.query_params:
-            countable_invoices = countable_invoices.filter(
-                created_at__lt=request.query_params["created_at__lt"],
-            )
-
-        invoices_total_worth = countable_invoices.aggregate(
-            amount__sum=Sum(
-                (
-                    (F("payment__received_amount") - F("payment__fee"))
-                    / 10 ** F("payment__currency__coin__decimals")
-                )
-                / F("payment__rate"),
-            ),
-        )["amount__sum"]
-
-        invoices_grouped_by = countable_invoices.values(
-            "payment__currency__network",
-        ).annotate(
-            network_total=Sum(
-                (
-                    (F("payment__received_amount") - F("payment__fee"))
-                    / 10 ** F("payment__currency__coin__decimals")
-                )
-                / F("payment__rate"),
-            ),
-            network_name=F("payment__currency__network__name"),
-            currency_code=F("payment__currency__coin__code"),
-        )
-
-        invoices_grouped_by_extended = invoices_grouped_by.annotate(
-            network_total_int=Cast("network_total", output_field=FloatField()),
-        )
-
-        invoices_grouped_by_extended = invoices_grouped_by_extended.order_by(
-            "-network_total",
-        )
-
-        results: list = []
-        if invoices_total_worth:
-            results = invoices_grouped_by_extended.annotate(
-                percent=(
-                    (
-                        F("network_total_int")
-                        / float(invoices_total_worth)
-                    )
-                    * float(100)
-                ),
-            )
-
-        serializer = SelfShopNetworkPercentageSerializer(results, many=True)
-
-        return Response(serializer.data)
+        return Response()
 
     @action(
         methods=["post"],

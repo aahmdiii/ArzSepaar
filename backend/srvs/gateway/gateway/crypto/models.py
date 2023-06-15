@@ -22,7 +22,6 @@ from django.db.models import (
     DecimalField,
     F,
     ForeignKey,
-    Func,
     IntegerChoices,
     Manager,
     ManyToManyField,
@@ -38,7 +37,7 @@ from django.db.models import (
     UUIDField,
     Value,
 )
-from django.db.models.functions import Trunc
+from django.db.models.functions import Coalesce, Trunc
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 
@@ -135,55 +134,48 @@ class Shop(BaseAbstractModel):
 
     @property
     def balances(self) -> list[Invoice]:
-        invoices: QuerySet[Invoice] = Invoice.objects.prefetch_related("payment").filter(
+        internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
             shop=self.id,
-            payment__received_amount__gt=0,
         )
-        invoices_grouped_by = invoices.values(
-            "payment__currency",
+        ins = Sum((F("amount")/10 ** F("currency__coin__decimals")), filter=Q(type=InternalTransaction.Type.Deposit))
+        outs = Sum((F("amount")/10 ** F("currency__coin__decimals")), filter=Q(type=InternalTransaction.Type.Withdraw))
+
+        internal_txs_grouped_by = internal_txs.values(
+            "currency",
         ).annotate(
-            balance=Sum(
-                (
-                    (F("payment__received_amount") - F("payment__fee"))
-                    / 10 ** F("payment__currency__coin__decimals")
-                )
-                / F("payment__rate"),
-            ),
-            currency_name=F("payment__currency__name"),
+            balance=(Coalesce(ins, decimal.Decimal(0)) - Coalesce(outs, decimal.Decimal(0))),
+            currency_name=F("currency__name"),
         )
-        return invoices_grouped_by
+        return internal_txs_grouped_by
 
     def get_total_invoices_per_day(self, since: date, until: date) -> QuerySet[Invoice]:
+        internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
+            shop=self.id,
+        )
+        estimated_price = (
+            (
+                (
+                    F("amount") *
+                    F("currency__coin__price")
+                ) / 10 **
+                F("currency__coin__decimals")
+            ) / (10 ** PRICE_DECIMALS)
+        )
+        ins = Sum(estimated_price, filter=Q(type=InternalTransaction.Type.Deposit))
+        outs = Sum(estimated_price, filter=Q(type=InternalTransaction.Type.Withdraw))
 
-        class Round2(Func):
-            function = "ROUND"
-            template = "%(function)s(%(expressions)s::numeric, 2)"
-
-        invoices: QuerySet[Invoice] = Invoice.objects.filter(
-            Q(shop=self.id) &
-            Q(payment__received_amount__gt=0),
-        ).annotate(
+        internal_txs = internal_txs.annotate(
             date=Trunc("created_at", "day"),
         ).filter(
             date__gte=since,
             date__lte=until,
         ).annotate(
-            estimated_price=(
-                (
-                    ((F("payment__received_amount") - (F("payment__fee") + F("payment__commission")))
-                     * F("payment__currency__coin__price")) / 10 ** F("payment__currency__coin__decimals")
-                )
-                / (10 ** PRICE_DECIMALS)
-            ),
-        ).annotate(
-            estimated_price_round=Round2("estimated_price"),
-        ).values(
-            "date",
-        ).annotate(
-            sum=Sum("estimated_price_round"),
+            total=(Coalesce(ins, decimal.Decimal(0)) - Coalesce(outs, decimal.Decimal(0))),
+        ).values("date").annotate(
+            sum=Coalesce("total", decimal.Decimal(0)),
         )
 
-        return invoices
+        return internal_txs
 
     def get_total_invoices_summary(self) -> dict:
         result = {
@@ -220,22 +212,28 @@ class Shop(BaseAbstractModel):
         return result
 
     def _get_total_invoices_all_time(self) -> float:
-        invoices: QuerySet[Invoice] = Invoice.objects.filter(
-            Q(shop=self.id) &
-            Q(payment__received_amount__gt=0),
-        ).annotate(
-            estimated_price=(
-                (
-                    ((F("payment__received_amount") - (F("payment__fee") + F("payment__commission")))
-                     * F("payment__currency__coin__price")) / 10 ** F("payment__currency__coin__decimals")
-                )
-                / (10 ** PRICE_DECIMALS)
-            ),
+        internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
+            shop=self.id,
         )
-        aggregated_invoices = invoices.aggregate(sum=Sum("estimated_price"))
+        estimated_price = (
+            (
+                (
+                    F("amount") *
+                    F("currency__coin__price")
+                ) / 10 **
+                F("currency__coin__decimals")
+            ) / (10 ** PRICE_DECIMALS)
+        )
+        ins = Sum(estimated_price, filter=Q(type=InternalTransaction.Type.Deposit))
+        outs = Sum(estimated_price, filter=Q(type=InternalTransaction.Type.Withdraw))
+
+        internal_txs = internal_txs.annotate(
+            total=(ins - outs),
+        )
+        internal_txs_grouped_by = internal_txs.aggregate(sum=Sum("total"))
         total_sum = 0
-        if aggregated_invoices["sum"]:
-            total_sum = aggregated_invoices["sum"]
+        if internal_txs_grouped_by["sum"]:
+            total_sum = internal_txs_grouped_by["sum"]
 
         return total_sum
 
@@ -798,12 +796,6 @@ class Payment(BaseAbstractModel):
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
     )
-    received_amount: DecimalField[Decimal] = DecimalField(
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=CRYPTO_DECIMAL_PLACES,
-        null=False,
-        default=0,
-    )
     address: TextField[str] = TextField(unique=True, db_index=True)
     private_key: TextField[str] = TextField()
     expired_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
@@ -831,6 +823,15 @@ class Payment(BaseAbstractModel):
     rejected_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
 
     objects = PaymentManager()
+
+    @property
+    def received_amount(self) -> int:
+        deposit_tx = self.transactions.get(type=Transaction.Type.DEPOSIT)
+        if deposit_tx:
+            in_tx = InternalTransaction.objects.get(transaction=deposit_tx, type=InternalTransaction.Type.Deposit)
+            out_tx = InternalTransaction.objects.get(transaction=deposit_tx, type=InternalTransaction.Type.Withdraw)
+            return in_tx.amount - out_tx.amount
+        return 0
 
     @property
     def standard_currency(self) -> str:
@@ -1431,11 +1432,78 @@ class Block(BaseAbstractModel):
                                 completed = True
                         if completed:
                             if tx["height"] == transaction_.height:
-                                payment.received_amount = transaction_.amount
                                 payment.confirmed_at = timezone.now()
-
                                 if not payment.invoice.fixed_rate:
                                     payment.fee = payment.real_fee
+
+                                InternalTransaction.add_deposit(
+                                    amount=(transaction_.amount - (payment.fee + payment.commission)),
+                                    shop=payment.invoice.shop,
+                                    currency=payment.currency,
+                                    transaction=transaction_,
+                                )
+
                             else:
                                 payment.rejected_at = timezone.now()
                             payment.save()
+
+
+class InternalTransaction(BaseAbstractModel):
+    class Type(IntegerChoices):
+        Deposit: int = 1
+        Withdraw: int = 2
+        Affiliate: int = 3
+        Affiliate_Withdraw: int = 4
+
+    class ReferenceType(IntegerChoices):
+        Invoice: int = 1
+        Withdrawal: int = 2
+
+    amount: DecimalField[decimal] = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+    )
+    type: SmallIntegerField[int] = SmallIntegerField(
+        choices=Type.choices,
+        db_index=True,
+    )
+    transaction: ForeignKey[Transaction] = ForeignKey(
+        to=Transaction,
+        on_delete=RESTRICT,
+        related_name="transactions",
+        db_index=True,
+        null=True,
+        unique=True,
+    )
+
+    shop: ForeignKey[Shop] = ForeignKey(
+        to=Shop,
+        on_delete=RESTRICT,
+        related_name="shops",
+        db_index=True,
+        null=True,
+    )
+    user: ForeignKey[User] = ForeignKey(
+        to=User,
+        on_delete=RESTRICT,
+        related_name="users",
+        db_index=True,
+        null=True,
+    )
+    currency: ForeignKey[Currency] = ForeignKey(
+        to=Currency,
+        on_delete=RESTRICT,
+        related_name="currencies",
+        db_index=True,
+    )
+
+    @staticmethod
+    def add_deposit(amount: int, shop: Shop, currency: Currency, transaction: Transaction = None):
+        input_tx: InternalTransaction = InternalTransaction(
+            amount=amount,
+            type=InternalTransaction.Type.Deposit,
+            shop=shop,
+            currency=currency,
+            transaction=transaction,
+        )
+        input_tx.save()

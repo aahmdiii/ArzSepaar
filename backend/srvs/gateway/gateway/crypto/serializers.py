@@ -493,7 +493,10 @@ class SelfShopDateFilterSerializer(Serializer):
 
 class SelfShopTotalInvoicesPerDayOutputSerializer(Serializer):
     date = DateTimeField()
-    sum = FloatField()
+    sum = DecimalField(
+        decimal_places=2,
+        max_digits=CRYPTO_MAX_DIGITS,
+    )
 
 
 class SelfShopTotalInvoicesCurrencyOutputSerializer(Serializer):
