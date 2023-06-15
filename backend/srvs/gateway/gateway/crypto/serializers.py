@@ -314,12 +314,14 @@ class PublicShopSerializer(BaseSerializer):
 class PublicShopCurrencySerializer(BaseSerializer):
     currency_id = ReadOnlyField(source="currency.id")
     currency_name = ReadOnlyField(source="currency.name")
+    coin_name = ReadOnlyField(source="currency.coin.name")
 
     class Meta:
         model = ShopCurrency
         fields = [
             "currency_id",
             "currency_name",
+            "coin_name",
         ]
 
 
