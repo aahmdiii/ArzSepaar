@@ -31,13 +31,6 @@
     padding: 0.5rem 1.2rem 0.5rem 1rem;
     min-width: 30px;
     margin: 0;
-
-    &:nth-child(4){
-      max-width: 100px;
-      text-overflow: ellipsis;
-      overflow: hidden;
-      white-space: nowrap;
-    }
   }
 
   table {
@@ -84,4 +77,26 @@
 
 .Refunded {
   color: var(--blue-color) !important;
+}
+
+.url {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.copy {
+  width: 15px;
+  opacity: 0.5;
+}
+
+.btn {
+  display: flex;
+
+  div {
+    max-width: 200px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+  }
 }

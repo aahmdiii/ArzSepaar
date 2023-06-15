@@ -5,6 +5,7 @@ import styles from './index.module.scss';
 import EyeSVG from '../../../../../../media/svg/eye.svg';
 import CompletedImg from '../../../../../../media/png/check-mark.png';
 import InCompletedImg from '../../../../../../media/png/uncheck-mark.png';
+import { ReactComponent as Copy } from '../../../../../../media/svg/copyMini.svg';
 
 const items = [
   {
@@ -165,16 +166,22 @@ export default function Table({
         }
         if (item.value === 'id') {
           return (
-            <button
-              type="button"
-              onClick={() => copyToClipboard(
-                `${item.extraValue}${invoice[item.value]}`,
-                'Invoice Url',
-              )}
-            >
-              {item.extraValue}
-              {invoice[item.value]}
-            </button>
+            <div className={styles.url}>
+              <button
+                className={styles.btn}
+                type="button"
+                onClick={() => copyToClipboard(
+                  `${item.extraValue}${invoice[item.value]}`,
+                  'Invoice Url',
+                )}
+              >
+                <div>
+                  {item.extraValue}
+                  {invoice[item.value]}
+                </div>
+                <Copy className={styles.copy} />
+              </button>
+            </div>
           );
         }
         return `${invoice[item.value]} ${invoice[item.extraValue] || ''}` || '';
