@@ -12,6 +12,7 @@ from tronpy.tron import Contract, TransactionBuilder  # type: ignore
 from backend.libs.networks.http import HTTPError
 from backend.libs.networks.rest import Rest
 from backend.types import (
+    Block,
     BlockchainAdapterInterface,
     BlockTransaction,
     HeightTransaction,
@@ -297,7 +298,7 @@ class TronAdapter(BlockchainAdapterInterface):
             "currency": currency,
             "time": time,
             "fee": fee,
-            "height":height,
+            "height": height,
         }
 
     def get_transaction(self, tx_hash: str) -> list[HeightTransaction]:
@@ -309,3 +310,15 @@ class TronAdapter(BlockchainAdapterInterface):
         tx["time"] = int(tx_info["blockTimeStamp"] / 1000)
 
         return [tx]
+
+    def get_simple_block(self) -> Block:
+        raw_block = self.client.get_block(id_or_num=None)
+        block_timestamp_ms = raw_block["block_header"]["raw_data"]["timestamp"]
+        block_timestamp = block_timestamp_ms / 1000
+
+        block: Block = Block(
+            height=raw_block["block_header"]["raw_data"]["number"],
+            time=block_timestamp,
+        )
+
+        return block

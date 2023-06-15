@@ -11,6 +11,7 @@ from xrpl.models.requests import Ledger
 from xrpl.wallet import Wallet as XRPWallet
 
 from backend.types import (
+    Block,
     BlockchainAdapterInterface,
     BlockTransaction,
     HeightTransaction,
@@ -170,3 +171,18 @@ class XRPAdapter(BlockchainAdapterInterface):
             fee=int(response.result["Fee"]),
         )
         return [height_tx]
+
+    async def get_simple_block(self) -> Block:
+        height: int = await self.get_height()
+        response = await self.asyncRPC.request(
+            Ledger(ledger_index=height - 4, transactions=True, expand=True),
+        )
+        if not response.result["validated"]:
+            raise BlockNotFoundError
+
+        block: Block = Block(
+            height=height,
+            time=response.result["ledger"]["close_time"] + 946684800,
+        )
+
+        return block

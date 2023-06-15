@@ -6,6 +6,7 @@ from backend.srvs.blockchain_api.api.endpoints import (
     get_fee,
     get_height,
     get_ping,
+    get_simple_block,
     get_transaction,
     get_transactions,
     get_wallet,
@@ -22,4 +23,5 @@ routes = [
     Route(path="/balance/", endpoint=get_balance, methods=["GET"]),
     Route(path="/transaction/", endpoint=get_transactions, methods=["GET"]),
     Route(path="/transaction/{tx_hash}/", endpoint=get_transaction, methods=["GET"]),
+    Route(path="/simple-block/", endpoint=get_simple_block, methods=["GET"]),
 ]

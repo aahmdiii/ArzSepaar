@@ -3,6 +3,7 @@ from backend.libs.networks.rest import Rest
 from backend.libs.rabbit import RabbitAdapter
 from backend.types import (
     BankTransaction,
+    Block,
     BlockTransaction,
     HeightTransaction,
     PrivateTransaction,
@@ -47,6 +48,11 @@ class BlockchainClient:
         block = BlockTransaction(dict_=result)
 
         return block
+
+    def get_simple_block(self) -> Block:
+        url = "/simple-block/"
+        result = self.rest.get(url=url)
+        return result
 
     def send_transaction(self, priv_key: str, transaction: dict) -> dict:
         data = dict(transaction) | {"private_key": priv_key}

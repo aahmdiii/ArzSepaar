@@ -33,9 +33,9 @@ def main():
         last_height = last["last_height"]
         last_time = last["last_time"]
     while True:
-        block_info = blockchain.get_block()
-        height = block_info.height
-        time = block_info.time
+        block_info = blockchain.get_simple_block()
+        height = block_info["height"]
+        time = block_info["time"]
 
         blocks = []
         while last_height < height:

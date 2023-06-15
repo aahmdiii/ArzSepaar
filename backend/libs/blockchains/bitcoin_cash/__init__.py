@@ -7,6 +7,7 @@ from backend.libs.networks.http import HTTPError
 from backend.libs.networks.jsonrpc import JsonRpc
 from backend.libs.networks.rest import Rest
 from backend.types import (
+    Block,
     BlockchainAdapterInterface,
     BlockTransaction,
     HashedTransaction,
@@ -263,3 +264,17 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
             height_tx = dict(height_tx) | {"fee": int(tx_result["fees"])}
             height_txs.append(height_tx)
         return height_txs
+
+    def get_simple_block(self) -> Block:
+        height = self.get_height()
+        block_hash = self._rpc_get(method="getblockhash", params=[height])
+
+        result = self._rpc_get(method="getblock", params=[block_hash["result"], 2])
+        result = result["result"]
+
+        block: Block = Block(
+            height=result["height"],
+            time=result["time"],
+        )
+
+        return block

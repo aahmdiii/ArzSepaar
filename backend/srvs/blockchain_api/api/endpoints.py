@@ -130,3 +130,11 @@ async def get_transaction(request: Request) -> Response:
     tx = blockchain.get_transaction(tx_hash=tx_hash)
 
     return JSONResponse(tx)
+
+
+async def get_simple_block(request: Request) -> Response:
+    _ = request
+    del request
+
+    block = blockchain.get_simple_block()
+    return JSONResponse(block)

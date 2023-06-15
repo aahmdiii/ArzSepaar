@@ -105,3 +105,6 @@ class BlockchainAdapterInterface(ABC):
 
     def get_transaction(self, tx_hash: str) -> list[TimedTransaction]:
         ...
+
+    def get_simple_block(self) -> Block:
+        ...
