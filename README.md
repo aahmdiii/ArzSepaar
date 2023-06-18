@@ -30,7 +30,8 @@ docker compose up
 - [UI Designs v1](https://xd.adobe.com/view/18f4cbb3-07d7-4e8a-822f-235b3a10e47f-4da7)
 - [Icons](https://heroicons.com)
 - [Miro](https://miro.com/app/board/uXjVMbLxY9k=)
-- [Admin v1](https://solargroup.notion.site/v1-b7de206a101849febb2635a2c75c7461)
+- [Admin v1 (Russian)](https://solargroup.notion.site/v1-b7de206a101849febb2635a2c75c7461)
+- [Admin v1 (English)](https://solargroup.notion.site/v1-ENGLISH-57d7b5190dcf42d78d7dd91d09f9595e)
 - [Money Movement](https://miro.com/app/board/uXjVMH_fxmU=/)
 
 ## Links
