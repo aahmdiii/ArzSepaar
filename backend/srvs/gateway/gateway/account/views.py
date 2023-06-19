@@ -23,9 +23,12 @@ from backend.srvs.gateway.gateway.account.models import (
     Session,
     User,
 )
+from backend.srvs.gateway.gateway.account.permissions import (
+    WithPasswordPermission,
+)
 from backend.srvs.gateway.gateway.account.serializers import (
     ReferralLinkSerializer,
-    SelfUpdateUserWithPasswordSerializer,
+    SelfUpdateUserSerializer,
     SelfUserSerializer,
     SessionSerializer,
     UserSerializer,
@@ -60,7 +63,7 @@ class SelfReferralLinkViewSet(
 class SelfUserViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated]
     throttle_scope = "self"
-    serializer_class = SelfUpdateUserWithPasswordSerializer
+    serializer_class = UserSerializer
 
     def get_queryset(self) -> QuerySet:
         user = self.request.user
@@ -73,11 +76,12 @@ class SelfUserViewSet(ReadOnlyModelViewSet):
     @action(
         methods=["post"],
         detail=False,
-        serializer_class=SelfUpdateUserWithPasswordSerializer,
+        serializer_class=SelfUpdateUserSerializer,
         url_path="update-with-password",
+        permission_classes=[IsAuthenticated, WithPasswordPermission],
     )
     def update_with_password(self, request: Request) -> Response:
-        serializer = SelfUpdateUserWithPasswordSerializer(data=request.data, context={"request": request})
+        serializer = SelfUpdateUserSerializer(data=request.data, context={"request": request})
         serializer.is_valid(raise_exception=True)
         instance = serializer.save(user_id=request.user.id)
         result_serializer = UserSerializer(instance)

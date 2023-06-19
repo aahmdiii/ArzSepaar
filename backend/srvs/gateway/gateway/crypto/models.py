@@ -34,7 +34,6 @@ from django.db.models import (
     Sum,
     TextField,
     URLField,
-    UUIDField,
     Value,
 )
 from django.db.models.functions import Coalesce, Trunc
@@ -67,29 +66,10 @@ from backend.srvs.gateway.gateway.crypto.settings import (
     ROUND_DECIMAL,
 )
 from backend.srvs.gateway.gateway.crypto.utils import random_reference
+from backend.srvs.gateway.gateway.shared.models import BaseAbstractModel
 from backend.types import HeightTransaction
 
 hooker = HookerClient(rabbit_url=RABBIT_URL, queue=HOOKER_QUEUE)
-
-
-class BaseAbstractModel(Model):
-    id: UUIDField = UUIDField(
-        primary_key=True,
-        default=uuid4,
-        editable=False,
-        db_index=True,
-    )
-    created_at: DateTimeField[datetime] = DateTimeField(
-        auto_now_add=True,
-        db_index=True,
-    )
-    modified_at: DateTimeField[datetime] = DateTimeField(
-        auto_now=True,
-        db_index=True,
-    )
-
-    class Meta:
-        abstract = True
 
 
 class ShopManager(Manager):

@@ -8,30 +8,20 @@ from django.db.models import (
     RESTRICT,
     BigIntegerField,
     CharField,
-    DateTimeField,
     ForeignKey,
     IntegerChoices,
-    Model,
     SmallIntegerField,
     UUIDField,
 )
 
+from backend.srvs.gateway.gateway.shared.models import BaseAbstractModel
 
-class ReferralLink(Model):
+
+class ReferralLink(BaseAbstractModel):
     class PageType(IntegerChoices):
         WEBSITE: int = 1
         REGISTER: int = 2
 
-    id: UUIDField = UUIDField(
-        primary_key=True,
-        default=uuid4,
-        editable=False,
-        db_index=True,
-    )
-    created_at: DateTimeField = DateTimeField(
-        auto_now_add=True,
-        db_index=True,
-    )
     name: CharField = CharField(max_length=50, null=False, blank=True, default="")
     page: SmallIntegerField[int] = SmallIntegerField(
         choices=PageType.choices,
@@ -80,17 +70,7 @@ class User(AbstractUser):
         super().save(*args, **kwargs)
 
 
-class Session(Model):
-    id: UUIDField = UUIDField(
-        primary_key=True,
-        default=uuid4,
-        editable=False,
-        db_index=True,
-    )
-    created_at: DateTimeField = DateTimeField(
-        auto_now_add=True,
-        db_index=True,
-    )
+class Session(BaseAbstractModel):
     user: ForeignKey = ForeignKey(
         to=User, on_delete=RESTRICT, related_name="login_sessions", db_index=True,
     )

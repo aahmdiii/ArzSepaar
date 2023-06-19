@@ -41,9 +41,6 @@ from backend.srvs.gateway.gateway.crypto.settings import (
     PERCENTAGE_MAX_DIGITS,
     ROUND_DECIMAL,
 )
-from backend.srvs.gateway.gateway.crypto.utils import (
-    ModelWithPasswordSerializer,
-)
 
 
 class BaseSerializer(ModelSerializer):
@@ -424,7 +421,7 @@ class SelfShopSerializer(ShopSerializer):
     owner = HiddenField(default=CurrentUserDefault())
 
 
-class SelfShopWithPasswordSerializer(ModelWithPasswordSerializer):
+class SelfShopWithPasswordSerializer(ModelSerializer):
     name: RegexField = RegexField("^[a-zA-Z1-9 ]{2,32}$", required=False)
     active: BooleanField = BooleanField(required=False)
     webhook_url: URLField = URLField(max_length=500, required=False)
@@ -451,8 +448,14 @@ class SelfShopWithPasswordSerializer(ModelWithPasswordSerializer):
             "webhook_url",
             "underpaid_threshold",
             "overpaid_threshold",
-            "password",
         ]
+
+    def create(self, validated_data):
+        validated_data["owner"] = self.context["request"].user
+        return super().create(validated_data)
+
+    def update(self, instance, validated_data):
+        return super().update(instance, validated_data)
 
 
 class SelfShopBalanceSerializer(Serializer):

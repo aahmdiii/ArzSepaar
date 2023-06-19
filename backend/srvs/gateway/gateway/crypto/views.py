@@ -36,6 +36,9 @@ from backend.libs.coinmarketcap import CoinMarketCapAdapter
 from backend.libs.rabbit import (
     RabbitAdapter,
 )
+from backend.srvs.gateway.gateway.account.permissions import (
+    WithPasswordPermission,
+)
 from backend.srvs.gateway.gateway.crypto.exceptions import (
     DeactivateDefaultShopException,
     DisabledCoin,
@@ -657,6 +660,7 @@ class SelfShopViewSet(
         detail=False,
         serializer_class=SelfShopWithPasswordSerializer,
         url_path="create-with-password",
+        permission_classes=[IsAuthenticated, WithPasswordPermission],
     )
     def create_with_password(self, request: Request) -> Response:
         serializer = SelfShopWithPasswordSerializer(
@@ -673,12 +677,9 @@ class SelfShopViewSet(
         detail=True,
         serializer_class=SelfShopWithPasswordSerializer,
         url_path="update-with-password",
+        permission_classes=[IsAuthenticated, WithPasswordPermission],
     )
-    def update_with_password(
-        self,
-        request: Request,
-        pk=None,
-    ) -> Response:
+    def update_with_password(self, request: Request, pk=None) -> Response:
         instance: Shop = get_object_or_404(Shop, pk=pk)
         serializer = SelfShopWithPasswordSerializer(
             instance=instance,

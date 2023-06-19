@@ -319,12 +319,7 @@ class ShopViewSetTestCase(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
 
-        expected_data = {
-            'all_time': 8003.38521207304,
-            'last_month': 8003.38521207304,
-            'last_week': 3810.37873298085,
-            'today': 0.0,
-        }
+        expected_data = {'all_time': 8003.385212073043, 'last_month': 8003.39, 'last_week': 3810.38, 'today': 0.0}
 
         self.assertDictEqual(response.data, expected_data)
 

@@ -55,6 +55,7 @@ INSTALLED_APPS = [
     "django_filters",
     "corsheaders",
     "drf_yasg",
+    "backend.srvs.gateway.gateway.shared",
     "backend.srvs.gateway.gateway.crypto",
     "backend.srvs.gateway.gateway.account",
     "backend.srvs.gateway.gateway.frontend",
