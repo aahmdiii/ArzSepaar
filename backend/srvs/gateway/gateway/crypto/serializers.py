@@ -310,15 +310,15 @@ class PublicShopSerializer(BaseSerializer):
 
 class PublicShopCurrencySerializer(BaseSerializer):
     currency_id = ReadOnlyField(source="currency.id")
-    currency_name = ReadOnlyField(source="currency.name")
     coin_name = ReadOnlyField(source="currency.coin.name")
+    name = CharField(source="currency.standard_name")
 
     class Meta:
         model = ShopCurrency
         fields = [
             "currency_id",
-            "currency_name",
             "coin_name",
+            "name",
         ]
 
 
@@ -348,6 +348,7 @@ class PublicInvoiceSerializer(BaseInvoiceSerializer):
         source="shop.active",
         read_only=True,
     )
+    shop_currencies = PublicShopCurrencySerializer(source="shop.shopcurrency_set", read_only=True, many=True)
 
 
 class PublicInvoiceGeneratePaymentSerializer(Serializer):
