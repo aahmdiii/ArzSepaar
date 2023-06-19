@@ -20,11 +20,17 @@ import Analytics from '../Analytics';
 export default function PanelContent({ selectedItem, typePanel }) {
   const [total, setTotal] = useState(0);
   const { defaultShop } = useSelector((state) => state.app);
+  const getStatics = () => {
+    getStatistics('balance').then((res) => {
+      console.log(res, 'res');
+      setTotal(0 || res?.balance);
+    }).catch((e) => {
+      console.log(e, 'error');
+    });
+  };
 
   useEffect(() => {
-    getStatistics('balance').then((res) => {
-      setTotal(res?.balance || 0);
-    });
+    getStatics();
   }, [defaultShop]);
 
   const [selectedTab, setSelectedTab] = useState(PROVIDER_TRANSACTION_OPTIONS[0].value);

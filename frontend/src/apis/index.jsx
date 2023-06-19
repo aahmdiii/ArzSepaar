@@ -285,7 +285,10 @@ export const getCommissions = (shopId) => axios
 
 export const balance = () => axios
   .get(BALANCE(), { withCredentials: true })
-  .then((res) => res.data);
+  .then((res) => res.data)
+  .catch((e) => {
+    throw e;
+  });
 
 export const setCommission = (shopId, data) => axios
   .patch(SHOP_COMMISSIONS(shopId), data, { withCredentials: true })
