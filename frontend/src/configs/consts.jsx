@@ -4,6 +4,7 @@ export const PROVIDER_PANEL_OPTIONS = [
   { type: 'Provider', value: 'Invoice tools' },
   { type: 'Provider', value: 'Transactions' },
   { type: 'Provider', value: 'Analytics' },
+  { type: 'Provider', value: 'Affiliate program' },
 ];
 
 export const PROVIDER_PANEL_SUPPORT_OPTIONS = [
@@ -45,6 +46,18 @@ export const PROVIDER_SETTINGS_OPTIONS = [
   // { type: "Provider", id: 4, value: "Notifications" },
   // { type: 'Provider', id: 5, value: 'Shop settings' },
 ];
+
+export const PROVIDER_AFFILIATE_PROGRAM = [
+  { type: 'Provider', id: 1, value: 'Dashboard' },
+  { type: 'Provider', id: 2, value: 'Referral links' },
+];
+
+export const PROVIDER_AFFILIATE_DASHBOARD = [
+  { type: 'Provider', id: 1, value: 'Income' },
+  { type: 'Provider', id: 2, value: 'Referrals' },
+  { type: 'Provider', id: 3, value: 'Withdrawal history' },
+];
+
 export const PROVIDER_ACCOUNTS_OPTIONS = [
   { type: 'Provider', id: 1, value: 'General' },
   { type: 'Provider', id: 2, value: 'Security' },

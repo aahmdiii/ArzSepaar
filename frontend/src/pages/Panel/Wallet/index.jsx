@@ -4,7 +4,7 @@ import style from './index.module.scss';
 import Button from '../../../components/elements/Button';
 import TableStatistics from './TableStatistics';
 import { balance, getSummary } from '../../../apis';
-import PanelContentWidget from '../PanelContent/PanelContentWidget';
+import PanelContentWidget from '../../../components/elements/PanelContentWidget';
 import ArrowRight from '../../../media/svg/green-arrow-right.svg';
 
 export default function Wallet() {
@@ -22,18 +22,26 @@ export default function Wallet() {
       setAllTimes(res.all_time);
     });
   });
+
+  const hedgeFund = (
+    <div className={style.hedgeFund}>
+      You haven&apos;t set up your hedge fund yet. Please,
+      go to settings and choose parameters you&apos;d
+      like to have for hedging.
+    </div>
+  );
   return (
     <div className={style.container}>
       <div className={style.widgetWrapper}>
         <PanelContentWidget title="Available balance" value={allTimes}>
-          <Button title="Withdrawal" style={{ padding: 1, marginTop: 5, opacity: 0.5 }}>
+          <Button smallTitle="Withdrawal" style={{ padding: 1, marginTop: 5, opacity: 0.5 }}>
             <img className={style.image} src={ArrowRight} alt="ArrowRight" />
           </Button>
         </PanelContentWidget>
         <div className={`${style.widgetDivider} display-small-up`} />
-        <PanelContentWidget title="Hedge fund" type="hedgeFund">
+        <PanelContentWidget title="Hedge fund" text={hedgeFund}>
           <Button
-            title="Settings"
+            smallTitle="Settings"
             style={{
               padding: 0,
               marginTop: 5,

@@ -1,7 +1,7 @@
 import React from 'react';
-import CurrencyFormatter from '../../../../helpers/currency-formatter';
-import { ReactComponent as ArrowRight } from '../../../../media/svg/arrow-right.svg';
-import { ReactComponent as GearSVG } from '../../../../media/svg/gear.svg';
+import CurrencyFormatter from '../../../helpers/currency-formatter';
+import { ReactComponent as ArrowRight } from '../../../media/svg/arrow-right.svg';
+import { ReactComponent as GearSVG } from '../../../media/svg/gear.svg';
 import styles from './index.module.scss';
 
 export default function PanelContentWidget({
@@ -11,16 +11,14 @@ export default function PanelContentWidget({
   currencyLocale,
   actionText,
   children,
-  type,
+  text,
 }) {
   const formattedValue = CurrencyFormatter(value, currencyLocale);
-  function bodyWidget() {
-    if (type === 'hedgeFund') {
+  function content() {
+    if (title === 'Total amount of referrals') {
       return (
-        <div className={styles.hedgeFund}>
-          You haven&apos;t set up your hedge fund yet. Please,
-          go to settings and choose parameters you&apos;d
-          like to have for hedging.
+        <div>
+          <div className={styles.currency}>{formattedValue}</div>
         </div>
       );
     }
@@ -31,14 +29,20 @@ export default function PanelContentWidget({
       </div>
     );
   }
-
   return (
     <div className={styles.container}>
       <div className={styles.header}>{title}</div>
       <div className={styles.contentWrapper}>
         <div className={styles.content}>
           <div className={styles.display}>
-            {bodyWidget()}
+            {!text && (
+              content()
+            )}
+            {text && (
+              <div>
+                {text}
+              </div>
+            )}
           </div>
           {secValue !== -1 && (
             <div className={styles.display}>

@@ -1,0 +1,125 @@
+@import "../../../../../../styles/variables/media";
+@import "../../../../../../styles/variables/mixins";
+
+.searchFilterWrapper {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  border-bottom: 1px solid var(--light-border-color);
+}
+
+.form {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-content: center;
+  padding: 0 1rem 1rem 0;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.openFilter {
+  @include smallSemiBold;
+
+  color: var(--accent-color);
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  padding: 1rem;
+  width: 100%;
+  margin-left: 7px;
+}
+
+.disable {
+  display: none;
+}
+
+.close {
+  margin-top: 10px;
+}
+
+.closeImage {
+  width: 20px;
+  fill: var(--panel-sidebar-color);
+}
+
+.dropDown {
+  @include small-down {
+    width: 45%;
+  }
+  width: 30%;
+  margin-top: 10px;
+  margin-left: 15px;
+}
+
+.bottom{
+  display: flex;
+  align-items: center;
+  margin-left: 15px;
+  width: 100%;
+}
+
+.exportWrapper {
+  position: relative;
+}
+
+.export {
+  @include smallMedium;
+
+  color: var(--accent-color);
+}
+
+.download {
+  display: flex;
+  align-items: center;
+  padding: 12px 24px;
+  margin-top: 10px;
+}
+
+.downloadImg {
+  width: 16px;
+  margin-left: 5px;
+  height: 15px;
+}
+
+.search {
+  @include small-down {
+    width: 91%;
+    justify-content: space-between;
+  }
+  width: 93%;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.searchBox {
+  @include small-down {
+    width: 45%;
+  }
+  width: 30%;
+  margin-left: 15px;
+}
+
+.countSection{
+  width: 100%;
+  display: flex;
+  justify-content: right;
+  margin-top: 30px;
+}
+
+.count {
+  @include xxSmallSemiBold;
+
+  background-color: var(--light-green);
+  color: var(--text-green);
+  padding: 5px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.closeCount {
+  width: 14px;
+  fill: var(--text-green);
+}

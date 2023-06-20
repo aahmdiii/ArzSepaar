@@ -45,24 +45,21 @@ export default function PanelSidebar({ selectedItem, setSelectedItem }) {
             if (itemText === 'Settings') {
               url = 'settings';
             }
-            if (itemText !== 'Affiliate program') {
-              return (
-                <button
-                  type="button"
-                  className={`${styles.page}
-                 ${selectedItem === itemText ? styles.selected : ''}`}
-                  key={itemText}
-                  onClick={() => {
-                    selectHandler(itemText);
-                    navigate(url);
-                  }}
-                >
-                  <SvgGetter name={itemText} width={20} heigt={20} />
-                  <p className={styles.pageName}>{itemText}</p>
-                </button>
-              );
-            }
-            return null;
+            return (
+              <button
+                type="button"
+                className={`${styles.page}
+               ${selectedItem === itemText ? styles.selected : ''}`}
+                key={itemText}
+                onClick={() => {
+                  selectHandler(itemText);
+                  navigate(url);
+                }}
+              >
+                <SvgGetter name={itemText} width={20} heigt={20} />
+                <p className={styles.pageName}>{itemText}</p>
+              </button>
+            );
           })}
         </div>
       </section>

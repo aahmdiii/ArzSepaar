@@ -12,6 +12,7 @@ import { ReactComponent as BriefcaseSvg } from '../media/svg/Briefcase.svg';
 import { ReactComponent as LogoutOutlineSvg } from '../media/svg/logout-outline.svg';
 import { ReactComponent as StatisticsOutlineSvg } from '../media/svg/statistics-outline.svg';
 import { ReactComponent as UserCircleOutlineSvg } from '../media/svg/user-circle-outline.svg';
+import { ReactComponent as Group } from '../media/svg/group.svg';
 
 function SvgGetter({ name }) {
   switch (name) {
@@ -27,6 +28,8 @@ function SvgGetter({ name }) {
       return <QueueListSvg />;
     case PROVIDER_PANEL_OPTIONS[3].value:
       return <StatisticsOutlineSvg />;
+    case PROVIDER_PANEL_OPTIONS[4].value:
+      return <Group />;
     case PROVIDER_PANEL_SETTINGS_OPTIONS[0].value:
       return <CogOutlineSvg />;
     case PROVIDER_PANEL_SETTINGS_OPTIONS[1].value:

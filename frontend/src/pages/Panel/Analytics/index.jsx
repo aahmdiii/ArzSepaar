@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import styles from './index.module.scss';
-import PanelContentWidget from '../PanelContent/PanelContentWidget';
+import PanelContentWidget from '../../../components/elements/PanelContentWidget';
 import PanelContentTableTab from '../../../components/elements/PanelContentTableTab';
 import { PROVIDER_ANALYTICS_OPTIONS } from '../../../configs/consts';
 import { getNetworkPercentageAnalytics, getSummary, totalInvoices } from '../../../apis';

@@ -7,6 +7,7 @@ import {
   PROVIDER_TRANSACTION_OPTIONS,
   PROVIDER_TRANSACTIONS_OPTIONS,
   PROVIDER_ANALYTICS_OPTIONS,
+  PROVIDER_AFFILIATE_PROGRAM,
 } from '../../../configs/consts';
 import Footer from '../../../components/elements/MainFooter';
 import { getStatistics } from '../../../apis';
@@ -16,6 +17,7 @@ import PanelContentWithdraw from './Withdraw';
 import styles from './index.module.scss';
 import Wallet from '../Wallet';
 import Analytics from '../Analytics';
+import Affiliate from '../Affiliate';
 
 export default function PanelContent({ selectedItem, typePanel }) {
   const [total, setTotal] = useState(0);
@@ -38,6 +40,8 @@ export default function PanelContent({ selectedItem, typePanel }) {
     setSelectedAnalyticsTab] = useState(PROVIDER_ANALYTICS_OPTIONS[0].value);
   const [selectedTabTransaction,
     setSelectedTabTransaction] = useState(PROVIDER_TRANSACTIONS_OPTIONS[0].value);
+  const [selectedAffiliate,
+    setSelectedAffiliate] = useState(PROVIDER_AFFILIATE_PROGRAM[0].value);
   const [withdrawTab, setWithdrawTab] = useState(false);
 
   return (
@@ -90,6 +94,14 @@ export default function PanelContent({ selectedItem, typePanel }) {
           <Analytics
             selectedTab={selectedAnalyticsTab}
             setSelectedTab={setSelectedAnalyticsTab}
+          />
+        </div>
+      )}
+      {selectedItem === PROVIDER_PANEL_OPTIONS[4].value && (
+        <div className={styles.size}>
+          <Affiliate
+            selectedTab={selectedAffiliate}
+            setSelectedTab={setSelectedAffiliate}
           />
         </div>
       )}

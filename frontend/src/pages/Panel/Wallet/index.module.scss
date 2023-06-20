@@ -91,3 +91,9 @@
 .image {
   width: 20px;
 }
+
+.hedgeFund {
+  @include xxSmallMedium;
+
+  color: var(--panel-sidebar-header-color);
+}
