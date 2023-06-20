@@ -39,6 +39,7 @@ from backend.srvs.gateway.gateway.crypto.settings import (
     CRYPTO_MAX_DIGITS,
     PERCENTAGE_DECIMAL_PLACES,
     PERCENTAGE_MAX_DIGITS,
+    PRICE_MAX_DIGITS,
     ROUND_DECIMAL,
 )
 
@@ -498,22 +499,40 @@ class SelfShopDateFilterSerializer(Serializer):
 class SelfShopTotalInvoicesPerDayOutputSerializer(Serializer):
     date = DateTimeField()
     sum = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
         decimal_places=2,
-        max_digits=CRYPTO_MAX_DIGITS,
     )
 
 
 class SelfShopTotalInvoicesCurrencyOutputSerializer(Serializer):
     currency = CharField()
-    sum = FloatField()
-    percentage = FloatField()
+    sum = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=2,
+    )
+    percentage = DecimalField(
+        max_digits=4,
+        decimal_places=2,
+    )
 
 
 class SelfShopTotalInvoicesDigestSerializer(Serializer):
-    all_time = FloatField()
-    last_month = FloatField()
-    last_week = FloatField()
-    today = FloatField()
+    all_time = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=2,
+    )
+    last_month = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=2,
+    )
+    last_week = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=2,
+    )
+    today = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=2,
+    )
 
 
 class SelfShopGenerateInvoiceSerializer(Serializer):

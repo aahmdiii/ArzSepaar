@@ -36,6 +36,7 @@ from django.db.models import (
     URLField,
     Value,
 )
+from django.db.models.expressions import CombinedExpression
 from django.db.models.functions import Coalesce, Trunc
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -117,8 +118,9 @@ class Shop(BaseAbstractModel):
         internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
             shop=self.id,
         )
-        ins = Sum((F("amount")/10 ** F("currency__coin__decimals")), filter=Q(type=InternalTransaction.Type.Deposit))
-        outs = Sum((F("amount")/10 ** F("currency__coin__decimals")), filter=Q(type=InternalTransaction.Type.Withdraw))
+        ins = Sum((F("amount") / 10 ** F("currency__coin__decimals")), filter=Q(type=InternalTransaction.Type.Deposit))
+        outs = Sum((F("amount") / 10 ** F("currency__coin__decimals")),
+                   filter=Q(type=InternalTransaction.Type.Withdraw))
 
         internal_txs_grouped_by = internal_txs.values(
             "currency",
@@ -132,17 +134,7 @@ class Shop(BaseAbstractModel):
         internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
             shop=self.id,
         )
-        estimated_price = (
-            (
-                (
-                    F("amount") *
-                    F("currency__coin__price")
-                ) / 10 **
-                F("currency__coin__decimals")
-            ) / (10 ** PRICE_DECIMALS)
-        )
-        ins = Sum(estimated_price, filter=Q(type=InternalTransaction.Type.Deposit))
-        outs = Sum(estimated_price, filter=Q(type=InternalTransaction.Type.Withdraw))
+        ins = Sum(InternalTransaction.estimated_value_calculator(), filter=Q(type=InternalTransaction.Type.Deposit))
 
         internal_txs = internal_txs.annotate(
             date=Trunc("created_at", "day"),
@@ -150,8 +142,10 @@ class Shop(BaseAbstractModel):
             date__gte=since,
             date__lte=until,
         ).annotate(
-            total=(Coalesce(ins, decimal.Decimal(0)) - Coalesce(outs, decimal.Decimal(0))),
-        ).values("date").annotate(
+            total=(Coalesce(ins, decimal.Decimal(0))),
+        ).values(
+            "date",
+        ).annotate(
             sum=Coalesce("total", decimal.Decimal(0)),
         )
 
@@ -195,20 +189,11 @@ class Shop(BaseAbstractModel):
         internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
             shop=self.id,
         )
-        estimated_price = (
-            (
-                (
-                    F("amount") *
-                    F("currency__coin__price")
-                ) / 10 **
-                F("currency__coin__decimals")
-            ) / (10 ** PRICE_DECIMALS)
-        )
-        ins = Sum(estimated_price, filter=Q(type=InternalTransaction.Type.Deposit))
-        outs = Sum(estimated_price, filter=Q(type=InternalTransaction.Type.Withdraw))
+
+        ins = Sum(InternalTransaction.estimated_value_calculator(), filter=Q(type=InternalTransaction.Type.Deposit))
 
         internal_txs = internal_txs.annotate(
-            total=(ins - outs),
+            total=ins,
         )
         internal_txs_grouped_by = internal_txs.aggregate(sum=Sum("total"))
         total_sum = 0
@@ -218,35 +203,29 @@ class Shop(BaseAbstractModel):
         return total_sum
 
     def get_total_invoices_currency(self, since: date, until: date) -> QuerySet[Invoice]:
-        invoices: QuerySet[Invoice] = Invoice.objects.filter(
-            Q(shop=self.id) &
-            Q(payment__received_amount__gt=0),
-        ).annotate(
+        internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
+            shop=self.id,
+        )
+
+        internal_txs = internal_txs.annotate(
             date=Trunc("created_at", "day"),
         ).filter(
             date__gte=since,
             date__lte=until,
         ).annotate(
-            estimated_price=(
-                (
-                    ((F("payment__received_amount") - (F("payment__fee") + F("payment__commission")))
-                     * F("payment__currency__coin__price")) / 10 ** F("payment__currency__coin__decimals")
-                )
-                / (10 ** PRICE_DECIMALS)
-            ),
+            estimated_value=InternalTransaction.estimated_value_calculator(),
         ).values(
-            "payment__currency",
+            "currency",
         ).annotate(
-            sum=Sum("estimated_price"),
-            currency=F("payment__currency__name"),
+            sum=Sum("estimated_value"),
         )
 
         total = 0
-        invoices_total = invoices.aggregate(total_value=Sum("sum"))
+        invoices_total = internal_txs.aggregate(total_value=Sum("sum"))
         if invoices_total["total_value"]:
             total = invoices_total["total_value"]
 
-        invoices_annotated = invoices.annotate(
+        invoices_annotated = internal_txs.annotate(
             percentage=(F("sum") * Value(100, output_field=DecimalField())) / Value(total, output_field=DecimalField()),
         )
 
@@ -804,13 +783,15 @@ class Payment(BaseAbstractModel):
 
     objects = PaymentManager()
 
+    # TODO rename this to transaction_received_amount
     @property
     def received_amount(self) -> int:
+        if not self.confirmed_at:
+            return 0
         deposit_tx = self.transactions.get(type=Transaction.Type.DEPOSIT)
         if deposit_tx:
             in_tx = InternalTransaction.objects.get(transaction=deposit_tx, type=InternalTransaction.Type.Deposit)
-            out_tx = InternalTransaction.objects.get(transaction=deposit_tx, type=InternalTransaction.Type.Withdraw)
-            return in_tx.amount - out_tx.amount
+            return in_tx.amount
         return 0
 
     @property
@@ -1476,6 +1457,16 @@ class InternalTransaction(BaseAbstractModel):
         related_name="currencies",
         db_index=True,
     )
+
+    @classmethod
+    def estimated_value_calculator(cls) -> CombinedExpression:
+        return (
+            (
+                F("amount") *
+                F("currency__coin__price")
+            ) / 10 **
+            F("currency__coin__decimals")
+        ) / (10 ** PRICE_DECIMALS)
 
     @staticmethod
     def add_deposit(amount: int, shop: Shop, currency: Currency, transaction: Transaction = None):
