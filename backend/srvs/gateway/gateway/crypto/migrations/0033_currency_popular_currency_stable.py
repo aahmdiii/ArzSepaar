@@ -6,18 +6,18 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('crypto', '0032_alter_internaltransaction_transaction'),
+        ("crypto", "0032_alter_internaltransaction_transaction"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='currency',
-            name='popular',
+            model_name="currency",
+            name="popular",
             field=models.BooleanField(default=False),
         ),
         migrations.AddField(
-            model_name='currency',
-            name='stable',
+            model_name="currency",
+            name="stable",
             field=models.BooleanField(default=False),
         ),
     ]

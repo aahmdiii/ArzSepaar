@@ -12,6 +12,7 @@ from rest_framework.fields import (
     IntegerField,
     ReadOnlyField,
     RegexField,
+    SerializerMethodField,
     URLField,
     UUIDField,
 )
@@ -360,7 +361,11 @@ class PublicInvoiceSerializer(BaseInvoiceSerializer):
         source="shop.active",
         read_only=True,
     )
-    shop_currencies = PublicShopCurrencySerializer(source="shop.shopcurrency_set", read_only=True, many=True)
+    shop_currencies = SerializerMethodField()
+
+    @staticmethod
+    def get_shop_currencies(obj: Invoice):
+        return PublicShopCurrencySerializer(obj.shop.shopcurrency_set.filter(active=True).all(), many=True).data
 
 
 class PublicInvoiceGeneratePaymentSerializer(Serializer):
