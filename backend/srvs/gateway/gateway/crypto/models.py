@@ -578,9 +578,9 @@ class Invoice(BaseAbstractModel):
         deposits = self.payment.transactions.filter(type=Transaction.Type.DEPOSIT)
         if self.payment_rejected_at:
             self.status = Invoice.Status.REJECTED
-        elif self.payment_received_amount == 0 and deposits.exists():
+        elif not self.payment_confirmed_at and deposits.exists():
             self.status = Invoice.Status.CONFIRMING
-        elif self.payment_received_amount > 0 and deposits.exists():
+        elif self.payment_confirmed_at:
             first_deposit_date = deposits.aggregate(Min("block_date"))[
                 "block_date__min"
             ]
@@ -652,6 +652,12 @@ class Invoice(BaseAbstractModel):
     def payment_rejected_at(self) -> datetime | None:
         if hasattr(self, "payment"):
             return self.payment.rejected_at
+        return None
+
+    @property
+    def payment_confirmed_at(self) -> datetime | None:
+        if hasattr(self, "payment"):
+            return self.payment.confirmed_at
         return None
 
     @property
@@ -1154,10 +1160,11 @@ class Payment(BaseAbstractModel):
                     payment=self,
                     type=transaction_type,
                 )
-
                 transaction.save()
+                self.expired_at = None
             except (IntegrityError, DustTransaction):
                 pass
+        self.save()
 
     @property
     def real_fee(self) -> int:
@@ -1252,8 +1259,7 @@ class Transaction(BaseAbstractModel):
                 raise DustTransaction
 
             super().save(*args, **kwargs)
-
-            payment.received_amount = self.amount
+            payment.confirmed_at = timezone.now()
             payment.save()
         elif self.type == self.Type.DEPOSIT:
             if self.dust:
