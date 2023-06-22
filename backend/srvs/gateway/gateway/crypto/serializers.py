@@ -129,6 +129,8 @@ class CurrencySerializer(ModelSerializer):
             "network",
             "fee",
             "disable",
+            "popular",
+            "stable",
         ]
 
 
@@ -318,6 +320,8 @@ class PublicShopCurrencySerializer(BaseSerializer):
     currency_id = ReadOnlyField(source="currency.id")
     coin_name = ReadOnlyField(source="currency.coin.name")
     name = CharField(source="currency.standard_name")
+    currency_popular = CharField(source="currency.popular", read_only=True)
+    currency_stable = CharField(source="currency.stable", read_only=True)
 
     class Meta:
         model = ShopCurrency
@@ -325,6 +329,8 @@ class PublicShopCurrencySerializer(BaseSerializer):
             "currency_id",
             "coin_name",
             "name",
+            "currency_popular",
+            "currency_stable",
         ]
 
 
@@ -417,6 +423,8 @@ class PublicCurrencySerializer(BaseSerializer):
             "name",
             "coin_name",
             "fee",
+            "popular",
+            "stable",
         ]
 
 
@@ -543,6 +551,8 @@ class SelfShopCurrencySerializer(BaseSerializer):
     id = CharField()
     currency_id = CharField(source="currency.id", read_only=True)
     currency_name = CharField(source="currency.name", read_only=True)
+    currency_popular = CharField(source="currency.popular", read_only=True)
+    currency_stable = CharField(source="currency.stable", read_only=True)
 
     class Meta:
         model = ShopCurrency
@@ -550,6 +560,8 @@ class SelfShopCurrencySerializer(BaseSerializer):
             "id",
             "currency_id",
             "currency_name",
+            "currency_popular",
+            "currency_stable",
             "active",
             "auto_exchange",
             "commission_paid_by_user",

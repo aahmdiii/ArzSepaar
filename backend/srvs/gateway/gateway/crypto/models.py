@@ -382,6 +382,8 @@ class Currency(BaseAbstractModel):
         default=0,
     )
     disable: BooleanField[bool] = BooleanField(default=False, null=False)
+    popular: BooleanField[bool] = BooleanField(default=False, null=False)
+    stable: BooleanField[bool] = BooleanField(default=False, null=False)
 
     objects = CurrencyManager()
 
