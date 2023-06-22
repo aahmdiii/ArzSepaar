@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta
+from datetime import datetime
 from enum import Enum
 from typing import TypedDict
 
@@ -6,7 +6,7 @@ import pytz
 
 from backend.libs.networks.rest import Rest
 from backend.libs.rabbit import RabbitAdapter
-from backend.types import Block, HeightTransaction, TimedTransaction, Wallet
+from backend.types import Block, HeightTransaction, TimedTransaction
 
 
 class InvoiceNotFound(Exception):
@@ -63,46 +63,6 @@ class GatewayClient:
         resp = self.rest.get(url=url)
 
         return resp["results"]
-
-    def get_payments(self, filter_: PaymentFilter) -> list:
-        url = "_api/payments/"
-        resp = self.rest.get(url=url, query_params=filter_)
-
-        return resp["results"]
-
-    def get_invoice(self, filter_: PaymentFilter) -> dict:
-        invoices = self.get_payments(filter_=filter_)
-        if not invoices:
-            raise InvoiceNotFound(f"not invoice found with {str(filter_)}")
-        return invoices.pop()
-
-    def get_active_wallets(
-        self,
-        *,
-        network: str,
-    ) -> list[Wallet] | None:
-        now = str(datetime.utcnow() - timedelta(minutes=15))
-        network = network.upper()
-        payments = self.get_payments(
-            filter_={
-                "limit": 1000000,
-                "currency__network__native_coin__code": network,
-                "due_date__gt": now,
-                "expired_at__isnull": "true",
-                "received_amount": 0,
-            },
-        )
-
-        wallets = []
-        for payment in payments:
-            wallet = Wallet()
-            wallet.address = payment["address"]
-            wallet.private_key = payment["private_key"]
-            wallet.coin_code = payment["coin_code"]
-            wallet.currency_name = payment["currency_name"]
-            wallets.append(wallet)
-
-        return wallets
 
     class TransactionType(Enum):
         Deposit = 1

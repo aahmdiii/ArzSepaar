@@ -215,7 +215,7 @@ class Shop(BaseAbstractModel):
         ).annotate(
             estimated_value=InternalTransaction.estimated_value_calculator(),
         ).values(
-            "currency",
+            "currency__name",
         ).annotate(
             sum=Sum("estimated_value"),
         )
@@ -724,8 +724,10 @@ class PaymentManager(Manager):
         now = timezone.now()
         payments = self.get_queryset().filter(
             due_date__lt=now,
-            received_amount=0,
             expired_at__isnull=True,
+            confirmed_at__isnull=True,
+            rejected_at__isnull=True,
+            transactions__isnull=True,
             method=Payment.Method.ONLINE,
         )
 
@@ -785,14 +787,14 @@ class Payment(BaseAbstractModel):
 
     # TODO rename this to transaction_received_amount
     @property
-    def received_amount(self) -> int:
+    def received_amount(self) -> Decimal:
         if not self.confirmed_at:
-            return 0
+            return Decimal(0)
         deposit_tx = self.transactions.get(type=Transaction.Type.DEPOSIT)
         if deposit_tx:
             in_tx = InternalTransaction.objects.get(transaction=deposit_tx, type=InternalTransaction.Type.Deposit)
             return in_tx.amount
-        return 0
+        return Decimal(0)
 
     @property
     def standard_currency(self) -> str:
@@ -1050,7 +1052,14 @@ class Payment(BaseAbstractModel):
             # "NEW" to "PENDING"
             invoice.status = Invoice.Status.PENDING
             invoice.save()
-
+        elif self.confirmed_at:
+            transaction_ = self.transactions.get(type=Transaction.Type.DEPOSIT)
+            InternalTransaction.add_deposit(
+                amount=(transaction_.amount - (self.fee + self.commission)),
+                shop=self.invoice.shop,
+                currency=self.currency,
+                transaction=transaction_,
+            )
         invoice.update_status()
         super().save(*args, **kwargs)
 
@@ -1337,8 +1346,9 @@ class Block(BaseAbstractModel):
         payments = Payment.objects.filter(
             currency__network=self.network,
             due_date__gt=self.date,
-            received_amount=0,
             expired_at__isnull=True,
+            confirmed_at__isnull=True,
+            rejected_at_isnull=True,
             transactions__isnull=True,
         )
         active_wallets = []
@@ -1370,9 +1380,8 @@ class Block(BaseAbstractModel):
         network: Network = self.network
         payments = Payment.objects.filter(
             currency__network=network,
-            received_amount=0,
+            expired_at__isnull=True,
             rejected_at__isnull=True,
-            transactions__isnull=False,
             transactions__type=Transaction.Type.DEPOSIT,
             transactions__height__lt=self.height - network.min_confirmation,
         )
@@ -1396,14 +1405,6 @@ class Block(BaseAbstractModel):
                                 payment.confirmed_at = timezone.now()
                                 if not payment.invoice.fixed_rate:
                                     payment.fee = payment.real_fee
-
-                                InternalTransaction.add_deposit(
-                                    amount=(transaction_.amount - (payment.fee + payment.commission)),
-                                    shop=payment.invoice.shop,
-                                    currency=payment.currency,
-                                    transaction=transaction_,
-                                )
-
                             else:
                                 payment.rejected_at = timezone.now()
                             payment.save()
@@ -1415,10 +1416,6 @@ class InternalTransaction(BaseAbstractModel):
         Withdraw: int = 2
         Affiliate: int = 3
         Affiliate_Withdraw: int = 4
-
-    class ReferenceType(IntegerChoices):
-        Invoice: int = 1
-        Withdrawal: int = 2
 
     amount: DecimalField[decimal] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,

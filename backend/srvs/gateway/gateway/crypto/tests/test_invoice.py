@@ -32,8 +32,8 @@ class InvoiceViewSetTestCase(APITestCase):
     def setUp(self):
         self.client = APIClient()
 
-        self.invoice_with_no_payment = Invoice.objects.get(reference="b6d27f069e")
-        self.invoice_with_payment = Invoice.objects.get(reference="36c7cd061e")
+        self.invoice_with_no_payment = Invoice.objects.get(reference="7b1dc5d8e7")
+        self.invoice_with_payment = Invoice.objects.get(reference="c14643d4fc")
 
     def test_public_generate_payment_invoice(self):
         url = reverse('invoices-detail', args=[self.invoice_with_no_payment.id]) + "generate-payment/"
@@ -48,7 +48,7 @@ class InvoiceViewSetTestCase(APITestCase):
 
         # check payment values are correct
         self.assertEqual(response.data["coin_code"], currency.name)
-        self.assertEqual(float(response.data["amount"]), 0.006052)
+        self.assertEqual(float(response.data["amount"]), 0.226993)
         self.assertEqual(float(response.data["fee"]), 0.001000)
 
     def test_public_generate_payment_invoice_not_successful_invoice_already_has_payment(self):
@@ -73,7 +73,7 @@ class InvoiceViewSetTestCase(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
 
         # check invoices got expired
-        self.assertEqual(Invoice.objects.filter(status=Invoice.Status.EXPIRED).count(), 1)
+        self.assertEqual(Invoice.objects.filter(status=Invoice.Status.EXPIRED).count(), 0)
 
     def test_private_update_statuses_invoice(self):
         url = reverse('_invoices-list') + "update-statuses/"
@@ -86,7 +86,7 @@ class InvoiceViewSetTestCase(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
 
         # check invoices got expired
-        self.assertEqual(Invoice.objects.filter(status=Invoice.Status.EXPIRED).count(), 8)
+        self.assertEqual(Invoice.objects.filter(status=Invoice.Status.EXPIRED).count(), 0)
 
     def test_self_export_invoice(self):
         self.user = User.objects.get(username="max@zion.ae")

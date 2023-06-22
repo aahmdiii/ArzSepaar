@@ -149,6 +149,11 @@ class InvoiceSerializer(BaseSerializer):
 class PaymentSerializer(BaseSerializer):
     coin_code: CharField = CharField(source="currency.coin.code")
     currency_name: CharField = CharField(source="currency.name")
+    received_amount: DecimalField = DecimalField(
+        read_only=True,
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
 
     class Meta:
         model = Payment
@@ -465,28 +470,6 @@ class SelfShopBalanceSerializer(Serializer):
     currency_name: CharField = CharField()
 
 
-class SelfShopMonthlyAverageSerializer(Serializer):
-    average: DecimalField = DecimalField(
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=ROUND_DECIMAL,
-    )
-
-
-class SelfShopNetworkPercentageSerializer(Serializer):
-    network_name: CharField = CharField()
-    currency_code: CharField = CharField()
-    percent: DecimalField = DecimalField(
-        read_only=True,
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=ROUND_DECIMAL,
-    )
-    network_total: DecimalField = DecimalField(
-        read_only=True,
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=ROUND_DECIMAL,
-    )
-
-
 class SelfShopChangeStateSerializer(Serializer):
     active: BooleanField = BooleanField()
 
@@ -505,7 +488,7 @@ class SelfShopTotalInvoicesPerDayOutputSerializer(Serializer):
 
 
 class SelfShopTotalInvoicesCurrencyOutputSerializer(Serializer):
-    currency = CharField()
+    currency = CharField(source="currency__name")
     sum = DecimalField(
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=2,

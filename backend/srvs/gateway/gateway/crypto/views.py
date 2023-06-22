@@ -1,10 +1,9 @@
 import csv
 import datetime
-from datetime import timedelta
 
 # TODO: Replace Django exceptions with DRF ones
 from django.core.exceptions import ObjectDoesNotExist, ValidationError
-from django.db.models import F, Q, QuerySet, Sum
+from django.db.models import Q, QuerySet, Sum
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -87,8 +86,6 @@ from backend.srvs.gateway.gateway.crypto.serializers import (
     SelfShopCurrencySerializer,
     SelfShopDateFilterSerializer,
     SelfShopGenerateInvoiceSerializer,
-    SelfShopMonthlyAverageSerializer,
-    SelfShopNetworkPercentageSerializer,
     SelfShopSerializer,
     SelfShopTotalInvoicesCurrencyOutputSerializer,
     SelfShopTotalInvoicesDigestSerializer,
@@ -274,7 +271,6 @@ class PaymentViewSet(ModelViewSet):
         "address": ["exact"],
         "currency__network__native_coin__code": ["exact"],
         "created_at": ["gt"],
-        "received_amount": ["exact"],
         "expired_at": ["isnull"],
         "due_date": ["lt", "gt"],
     }
@@ -645,17 +641,6 @@ class SelfShopViewSet(
         return Response(data=validated_data)
 
     @action(
-        detail=True,
-        serializer_class=SelfShopNetworkPercentageSerializer,
-        url_path="network-percentage",
-    )
-    def network_percentage(self, request: Request, pk=None) -> Response:
-        get_object_or_404(Shop, pk=pk)
-        # TODO: please fix it with inter transactions and calculate total worth with correct way
-
-        return Response()
-
-    @action(
         methods=["post"],
         detail=False,
         serializer_class=SelfShopWithPasswordSerializer,
@@ -702,44 +687,6 @@ class SelfShopViewSet(
 
         shop: Shop = get_object_or_404(Shop, id=pk)
         serializer = SelfShopBalanceSerializer(shop.balances, many=True)
-        return Response(serializer.data)
-
-    @action(
-        detail=True,
-        serializer_class=SelfShopMonthlyAverageSerializer,
-        url_path="monthly-average",
-    )
-    def monthly_average(self, request: Request, pk=None) -> Response:
-        _ = request
-        del request
-
-        # invoices
-        start = timezone.now() - timedelta(days=30)
-        countable_invoices = Invoice.objects.filter(
-            shop=pk,
-            payment__received_amount__gt=0,
-            created_at__gt=start,
-        )
-        invoices_total_worth = countable_invoices.aggregate(
-            amount__sum=Sum(
-                (
-                    (F("payment__received_amount") - F("payment__fee"))
-                    / 10 ** F("payment__currency__coin__decimals")
-                )
-                / F("payment__rate"),
-            ),
-        )["amount__sum"]
-
-        invoices_total_worth_int: int
-        if invoices_total_worth is None:
-            invoices_total_worth_int = 0
-        else:
-            invoices_total_worth_int = invoices_total_worth
-
-        result = {"average": float(invoices_total_worth_int / 30)}
-
-        serializer = SelfShopMonthlyAverageSerializer(result, many=False)
-
         return Response(serializer.data)
 
     @action(

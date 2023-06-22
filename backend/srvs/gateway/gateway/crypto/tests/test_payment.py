@@ -32,7 +32,7 @@ class PaymentViewSetTestCase(APITestCase):
 
     def setUp(self):
         self.client = APIClient()
-        self.default_payment = Payment.objects.get(id="6cbbc21e-2963-4ae9-a1ae-2024cf3e921e")
+        self.default_payment = Payment.objects.get(id="18af20a3-1424-49fe-806a-f8da88cf5393")
 
     def test_private_list_payments(self):
         url = reverse('_payments-list') + "?limit=100"
@@ -41,7 +41,7 @@ class PaymentViewSetTestCase(APITestCase):
         serializer = PaymentSerializer(payments, many=True)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data["results"], serializer.data)
-        self.assertEqual(len(response.data["results"]), 22)
+        self.assertEqual(len(response.data["results"]), 19)
 
     def test_private_retrieve_payment(self):
         url = reverse('_payments-detail', args=[self.default_payment.id])
@@ -63,7 +63,7 @@ class PaymentViewSetTestCase(APITestCase):
 
         payments = Payment.objects.filter(expired_at__isnull=False)
         serializer = PaymentSerializer(payments, many=True)
-        self.assertEqual(len(serializer.data), 8)
+        self.assertEqual(len(serializer.data), 5)
 
     def test_public_list_payment(self):
         url = reverse('payments-list') + "?limit=100"
@@ -72,7 +72,7 @@ class PaymentViewSetTestCase(APITestCase):
         serializer = PublicPaymentSerializer(payments, many=True)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data["results"], serializer.data)
-        self.assertEqual(len(response.data["results"]), 22)
+        self.assertEqual(len(response.data["results"]), 19)
 
     def test_public_retrieve_payment(self):
         url = reverse('payments-detail', args=[self.default_payment.id])
@@ -112,27 +112,14 @@ class PaymentViewSetTestCase(APITestCase):
         response = self.client.get(url)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
 
-        expected_data = {
-            "id": "6cbbc21e-2963-4ae9-a1ae-2024cf3e921e",
-            "amount": "139.403942",
-            "currency": "DASH",
-            "created_at": "2023-05-30T09:46:16.738000Z",
-            "modified_at": "2023-05-30T09:46:17.525000Z",
-            "deposited_at": "2023-05-30T09:46:16.738000Z",
-            "received_amount": "125.463548",
-            "outcome_amount": "125.463448",
-            "rate": "2.241515",
-            "address": "21118a2a-d262-44bf-8023-0e84d51695e5",
-            "fixed_rate": False,
-            "fee_paid_by_user": False,
-            "commission_paid_by_user": True,
-            "deposit_hash": "cc50df81-67f0-4e2d-a4dc-ad870b230a28",
-            "invoice_order_id": None,
-            "invoice_description": None,
-            "invoice_reference": "03e5b0b387",
-            "invoice_currency": "BCH",
-            "invoice_amount": "62.191848",
-            "invoice_status": "UNDERPAID"
-        }
+        expected_data = {'id': '18af20a3-1424-49fe-806a-f8da88cf5393', 'amount': '0.993020', 'currency': 'LTC',
+                         'created_at': '2023-06-21T08:06:41.108000Z', 'modified_at': '2023-06-21T08:06:41.132000Z',
+                         'deposited_at': '2023-06-21T08:06:41.108000Z', 'received_amount': '0.893718',
+                         'outcome_amount': '0.893618', 'rate': '0.034520',
+                         'address': 'd8602d6c-c30a-4acc-90c2-b186ea8cb827', 'fixed_rate': True,
+                         'fee_paid_by_user': True, 'commission_paid_by_user': True,
+                         'deposit_hash': '339b1572-4f00-40ac-9f1e-fef779dac8cd', 'invoice_order_id': None,
+                         'invoice_description': None, 'invoice_reference': 'e724e6197e', 'invoice_currency': 'BNB',
+                         'invoice_amount': '28.763868', 'invoice_status': 'UNDERPAID'}
 
         self.assertEqual(response.data, expected_data)

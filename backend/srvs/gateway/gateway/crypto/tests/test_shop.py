@@ -258,40 +258,6 @@ class ShopViewSetTestCase(APITestCase):
 
         self.assertEqual(response.data, list())
 
-    def test_self_monthly_average_shop(self):
-        url = reverse('self_shops-detail', args=[self.default_shop.id]) + "monthly-average/"
-
-        response: Response
-        with patch('django.utils.timezone.now') as mock_now:
-            mock_now.return_value = timezone.make_aware(timezone.datetime(2023, 5, 31), timezone=datetime.timezone.utc)
-            response = self.client.get(url)
-        self.assertEqual(response.status_code, status.HTTP_200_OK)
-
-        expected_data = {
-            'average': '2206.526041',
-        }
-
-        self.assertDictEqual(response.data, expected_data)
-
-    def test_self_monthly_average_shop_zero_because_of_no_invoice(self):
-        second_shop = Shop.objects.create(
-            name=self.shop2["name"],
-            owner=self.user,
-            active=False,
-            default=False,
-            webhook_url=self.shop2["webhook_url"],
-        )
-
-        url = reverse('self_shops-detail', args=[second_shop.id]) + "monthly-average/"
-        response = self.client.get(url)
-        self.assertEqual(response.status_code, status.HTTP_200_OK)
-
-        expected_data = {
-            'average': '0.000000',
-        }
-
-        self.assertDictEqual(response.data, expected_data)
-
     def test_self_total_invoices_per_day_shop(self):
         url = reverse('self_shops-detail', args=[self.default_shop.id]) + "total-invoices-per-day/"
 
@@ -319,7 +285,7 @@ class ShopViewSetTestCase(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
 
-        expected_data = {'all_time': 8003.385212073043, 'last_month': 8003.39, 'last_week': 3810.38, 'today': 0.0}
+        expected_data = {'all_time': '5920.92', 'last_month': '0.00', 'last_week': '0.00', 'today': '0.00'}
 
         self.assertDictEqual(response.data, expected_data)
 

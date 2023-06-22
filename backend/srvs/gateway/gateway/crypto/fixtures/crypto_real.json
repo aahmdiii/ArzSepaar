@@ -85,7 +85,6 @@
         "USDTTRC20"
       ],
       "amount": "2031801",
-      "received_amount": "2031801",
       "address": "TAVu3Tp11yqWnYkWsCZdV6kkxvfbpMxydJ",
       "private_key": "3628a41775b7f7f3176c839564993e0e05de90691808b99e34f78ace8b37c2b4",
       "expired_at": null,
@@ -112,7 +111,6 @@
         "BNB"
       ],
       "amount": "3051000000000000",
-      "received_amount": "3556200000000000",
       "address": "0xa512De3DC18bA83Be0DAfB88FbB30F967e3072dd",
       "private_key": "0xc0174e4d7a104782a640f05f88882d761b340c8ff286a2e472d456dd1c25a968",
       "expired_at": null,
@@ -139,7 +137,6 @@
         "USDTERC20"
       ],
       "amount": "95896193",
-      "received_amount": "95890000",
       "address": "TJpaMr8QdtWDwgVt56hWNAemi3nKDQKSFp",
       "private_key": "4531fb909815683a90260f8ad866d763ea7d64be6b1ea482560391d2f36f510c",
       "expired_at": null,
