@@ -1350,7 +1350,7 @@ class Block(BaseAbstractModel):
             due_date__gt=self.date,
             expired_at__isnull=True,
             confirmed_at__isnull=True,
-            rejected_at_isnull=True,
+            rejected_at__isnull=True,
             transactions__isnull=True,
         )
         active_wallets = []
