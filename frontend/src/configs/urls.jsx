@@ -75,5 +75,5 @@ export const CURRENCIES = () => `${BASE_PUBLIC_URL()}/currencies/?limit=100&disa
 export const PUBLIC_SHOPS = () => `${BASE_PRIVATE_URL()}/shops/`;
 export const SHOP = (id) => `${BASE_PUBLIC_URL()}/shops/${id}/`;
 export const CREATE_INVOICE = () => `${BASE_URL()}/shops/${getShopId()}/generate-invoice/`;
-export const SHOP_COMMISSIONS = (shopId) => `${BASE_URL()}/shops/${shopId}/currencies/`;
+export const SHOP_DETAIL = (shopId) => `${BASE_URL()}/shops/${shopId}/currencies/`;
 export const BALANCE = () => `${BASE_URL()}/shops/${getShopId()}/balance/`;

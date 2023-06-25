@@ -22,7 +22,7 @@ import {
   CURRENCIES,
   GENERATE_INVOICE,
   INVOICES_SUPPORT,
-  SHOP_COMMISSIONS,
+  SHOP_DETAIL,
   TOTAL_INVOICES,
   GET_SUMMARY,
   NETWORK_PERCENTAGE_ANALYTICS,
@@ -265,7 +265,7 @@ export const createInvoice = (items) => axios
   .catch((err) => (err));
 
 export const getCommissions = (shopId) => axios
-  .get(SHOP_COMMISSIONS(shopId), { withCredentials: true })
+  .get(SHOP_DETAIL(shopId))
   .then((res) => res)
   .catch((err) => {
     if (err?.response?.status === 403) {
@@ -291,7 +291,7 @@ export const balance = () => axios
   });
 
 export const setCommission = (shopId, data) => axios
-  .patch(SHOP_COMMISSIONS(shopId), data, { withCredentials: true })
+  .patch(SHOP_DETAIL(shopId), data, { withCredentials: true })
   .then((res) => res)
   .catch((err) => {
     if (err?.response?.status === 403) {

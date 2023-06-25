@@ -23,16 +23,7 @@ export default function CoinSettings() {
     getCommissions(defaultShop.id).then((res) => {
       // eslint-disable-next-line array-callback-return,consistent-return
       setEnabled(res.data.filter((item) => {
-        if (item.currency_name === 'Ethereum'
-          || item.currency_name === 'BNB'
-          || item.currency_name === 'Bitcoin'
-          || item.currency_name === 'XRP'
-          || item.currency_name === 'Dogecoin'
-          || item.currency_name === 'Litecoin'
-          || item.currency_name === 'BTC'
-          || item.currency_name === 'DASH'
-          || item.currency_name === 'ETH'
-        ) {
+        if (item.currency_popular === 'True') {
           const enabledItem = item;
           enabledItem.enabled = true;
           return enabledItem;
@@ -40,33 +31,11 @@ export default function CoinSettings() {
       }));
       // eslint-disable-next-line array-callback-return,consistent-return
       setStable(res.data.filter((item) => {
-        if (item.currency_name === 'USDTERC20'
-          || item.currency_name === 'USDTTRC20'
-          || item.currency_name === 'BUSDBEP20'
-          || item.currency_name === 'USDC'
-          || item.currency_name === 'USDCERC20'
-        ) return item;
+        if (item.currency_stable === 'True' && item.currency_popular === 'False') return item;
       }));
       // eslint-disable-next-line array-callback-return,consistent-return
       setOther(res.data.filter((item) => {
-        if (item.currency_name !== 'Tether'
-          && item.currency_name !== 'USDC'
-          && item.currency_name !== 'BUSD'
-          && item.currency_name !== 'ETH'
-          && item.currency_name !== 'BNB'
-          && item.currency_name !== 'Bitcoin'
-          && item.currency_name !== 'XRP'
-          && item.currency_name !== 'Dogecoin'
-          && item.currency_name !== 'Litecoin'
-          && item.currency_name !== 'BTC'
-          && item.currency_name !== 'DASH'
-          && item.currency_name !== 'Tether'
-          && item.currency_name !== 'BUSDBEP20'
-          && item.currency_name !== 'USD Coin'
-          && item.currency_name !== 'USDTTRC20'
-          && item.currency_name !== 'USDTERC20'
-          && item.currency_name !== 'USDCERC20'
-        ) return item;
+        if (item.currency_stable === 'False' && item.currency_popular === 'False') return item;
       }));
     });
   }, [defaultShop]);

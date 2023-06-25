@@ -12,7 +12,11 @@ import ActivityIndicator from '../../components/elements/LoadingPage';
 import { IMG } from '../../helpers/images';
 import 'react-toastify/dist/ReactToastify.min.css';
 import { PROVIDER_PAYMENT_METHODS } from '../../configs/consts';
-import { getOrderInstance, generatePayment, getCurrencies }
+import {
+  getOrderInstance,
+  generatePayment,
+  getCurrencies,
+}
   from '../../apis';
 import styles from './index.module.scss';
 
@@ -79,27 +83,23 @@ export default function PaymentDetails() {
 
   useEffect(() => {
     if (selectedTab === 'Stable coins') {
-      const updatedList = dataOrigin?.filter(
-        (i) => i.coin_name === 'Tether'
-          || i.coin_name === 'USD Coin'
-          || i.coin_name === 'Binance USD',
-      );
-      setData(updatedList);
+      // eslint-disable-next-line array-callback-return,consistent-return
+      setData(dataOrigin.filter((item) => {
+        if (item.stable === true) {
+          const enabledItem = item;
+          enabledItem.enabled = true;
+          return enabledItem;
+        }
+      }));
     }
     if (selectedTab === 'Popular') {
-      const updatedList = dataOrigin?.filter(
-        (i) => i.coin_name === 'Tether'
-          || i.coin_name === 'USD Coin'
-          || i.coin_name === 'Binance USD'
-          || i.coin_name === 'Ethereum'
-          || i.coin_name === 'BNB'
-          || i.coin_name === 'Bitcoin'
-          || i.coin_name === 'XRP'
-          || i.coin_name === 'Dogecoin',
-      );
-      setData(updatedList);
+      // eslint-disable-next-line array-callback-return,consistent-return
+      setData(dataOrigin.filter((item) => {
+        if (item.popular === true) return item;
+      }));
     }
     if (selectedTab === 'All') {
+      // eslint-disable-next-line array-callback-return,consistent-return
       setData(dataOrigin);
     }
   }, [selectedTab, dataOrigin]);

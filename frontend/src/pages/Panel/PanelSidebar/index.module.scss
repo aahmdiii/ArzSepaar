@@ -45,7 +45,7 @@
 
   &:first-child {
     flex-grow: .5;
-    overflow-y: scroll;
+    overflow-y: hidden;
   }
 
   &:first-child::-webkit-scrollbar {
@@ -68,7 +68,7 @@
   &:last-child {
     max-height: calc( 120px + 1rem );
     min-height: 120px;
-    overflow-y: scroll;
+    overflow-y: hidden;
   }
 
   &:last-child::-webkit-scrollbar {
