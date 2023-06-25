@@ -20,7 +20,7 @@ export default function WidgetCards() {
               <Button
                 smallTitle="Withdrawal"
                 style={{
-                  padding: 0,
+                  padding: '0 5px',
                   marginTop: 5,
                   opacity: 0.5,
                 }}
@@ -30,7 +30,7 @@ export default function WidgetCards() {
               <Button
                 smallTitle="FIAT withdrawal"
                 style={{
-                  padding: 0,
+                  padding: '0 5px',
                   marginTop: 5,
                   opacity: 0.5,
                   marginLeft: 5,
@@ -46,7 +46,7 @@ export default function WidgetCards() {
             <Button
               smallTitle="Tools"
               style={{
-                padding: 0,
+                padding: '0 5px',
                 marginTop: 5,
                 paddingLeft: 5,
                 paddingRight: 5,

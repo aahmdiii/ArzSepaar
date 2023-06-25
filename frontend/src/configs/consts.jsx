@@ -1,5 +1,5 @@
 export const PROVIDER_PANEL_OPTIONS = [
-  // { type: 'Provider', value: 'Start' },
+  { type: 'Provider', value: 'Start' },
   { type: 'Provider', value: 'Wallet' },
   { type: 'Provider', value: 'Invoice tools' },
   { type: 'Provider', value: 'Transactions' },

@@ -13,6 +13,7 @@ import { ReactComponent as LogoutOutlineSvg } from '../media/svg/logout-outline.
 import { ReactComponent as StatisticsOutlineSvg } from '../media/svg/statistics-outline.svg';
 import { ReactComponent as UserCircleOutlineSvg } from '../media/svg/user-circle-outline.svg';
 import { ReactComponent as Group } from '../media/svg/group.svg';
+import { ReactComponent as Start } from '../media/svg/StartLinear.svg';
 
 function SvgGetter({ name }) {
   switch (name) {
@@ -21,14 +22,16 @@ function SvgGetter({ name }) {
     case PROVIDER_PANEL_SUPPORT_OPTIONS[0].value:
       return <CashOutlineSvg />;
     case PROVIDER_PANEL_OPTIONS[0].value:
-      return <CashOutlineSvg />;
+      return <Start />;
     case PROVIDER_PANEL_OPTIONS[1].value:
-      return <BriefcaseSvg />;
+      return <CashOutlineSvg />;
     case PROVIDER_PANEL_OPTIONS[2].value:
-      return <QueueListSvg />;
+      return <BriefcaseSvg />;
     case PROVIDER_PANEL_OPTIONS[3].value:
-      return <StatisticsOutlineSvg />;
+      return <QueueListSvg />;
     case PROVIDER_PANEL_OPTIONS[4].value:
+      return <StatisticsOutlineSvg />;
+    case PROVIDER_PANEL_OPTIONS[5].value:
       return <Group />;
     case PROVIDER_PANEL_SETTINGS_OPTIONS[0].value:
       return <CogOutlineSvg />;

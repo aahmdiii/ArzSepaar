@@ -1,0 +1,43 @@
+@import "../../../../styles/variables/mixins";
+
+.container{
+  width: 100%;
+  display: flex;
+  margin-top: 30px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  flex-direction: column;
+}
+
+.top {
+  padding: 15px;
+  border-bottom: 1px solid var(--border);
+}
+
+.title {
+  @include largeBold;
+
+  color: var(--text-color);
+  line-height: 23px;
+}
+
+.text {
+  @include smallMedium;
+
+  color: var(--panel-sidebar-header-color);
+  margin-top: 10px;
+}
+
+.bottom {
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.download {
+  @include smallMedium;
+
+  color: var(--accent-color);
+  margin-right: 10px;
+  opacity: 0.5
+}

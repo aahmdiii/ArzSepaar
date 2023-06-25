@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 function accountNewShop(name, password, text) {
-  test(name,async ({page}) => {
+  test(name, async ({ page }) => {
     test.setTimeout(1200000);
 
     await page.goto('/panel', { waitUntil: 'networkidle' });
@@ -14,9 +14,9 @@ function accountNewShop(name, password, text) {
     await page.getByPlaceholder('Your current password').click();
     await page.getByPlaceholder('Your current password').fill(password);
     await page.getByRole('button', { name: 'Create shop' }).click();
-    await expect (page.getByRole('alert')).toContainText(text);
+    await expect(page.getByRole('alert')).toContainText(text);
   });
 }
 
-accountNewShop('accountShopSuccessful','max','New shop added');
-accountNewShop('accountShopError','123','Error!');
+accountNewShop('accountShopSuccessful', 'max', 'New shop added');
+accountNewShop('accountShopError', '123', 'Error!');

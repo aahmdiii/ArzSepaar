@@ -18,6 +18,7 @@ import styles from './index.module.scss';
 import Wallet from '../Wallet';
 import Analytics from '../Analytics';
 import Affiliate from '../Affiliate';
+import Start from '../Start';
 
 export default function PanelContent({ selectedItem, typePanel }) {
   const [total, setTotal] = useState(0);
@@ -50,12 +51,21 @@ export default function PanelContent({ selectedItem, typePanel }) {
         <div className={styles.size}>
           <div className={styles.wrapperCustom}>
             <div className={styles.widgetWrapper}>
-              <Wallet />
+              <Start />
             </div>
           </div>
         </div>
       )}
       {selectedItem === PROVIDER_PANEL_OPTIONS[1].value && (
+        <div className={styles.size}>
+          <div className={styles.wrapperCustom}>
+            <div className={styles.widgetWrapper}>
+              <Wallet />
+            </div>
+          </div>
+        </div>
+      )}
+      {selectedItem === PROVIDER_PANEL_OPTIONS[2].value && (
         <div className={styles.size}>
           {!withdrawTab && (
             <PanelContentTable
@@ -77,7 +87,7 @@ export default function PanelContent({ selectedItem, typePanel }) {
           )}
         </div>
       )}
-      {selectedItem === PROVIDER_PANEL_OPTIONS[2].value && (
+      {selectedItem === PROVIDER_PANEL_OPTIONS[3].value && (
         <div className={styles.size}>
           <PanelContentTable
             selectedTab={selectedTab}
@@ -89,7 +99,7 @@ export default function PanelContent({ selectedItem, typePanel }) {
           />
         </div>
       )}
-      {selectedItem === PROVIDER_PANEL_OPTIONS[3].value && (
+      {selectedItem === PROVIDER_PANEL_OPTIONS[4].value && (
         <div className={styles.size}>
           <Analytics
             selectedTab={selectedAnalyticsTab}
@@ -97,7 +107,7 @@ export default function PanelContent({ selectedItem, typePanel }) {
           />
         </div>
       )}
-      {selectedItem === PROVIDER_PANEL_OPTIONS[4].value && (
+      {selectedItem === PROVIDER_PANEL_OPTIONS[5].value && (
         <div className={styles.size}>
           <Affiliate
             selectedTab={selectedAffiliate}
