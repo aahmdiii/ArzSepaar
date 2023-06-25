@@ -20,8 +20,7 @@ from django.views.decorators.http import require_GET
 from django.views.generic.edit import CreateView
 from rest_framework.authtoken.models import Token
 
-from backend.srvs.gateway.gateway.account.models import ReferralLink, User
-from backend.srvs.gateway.gateway.crypto.models import Shop
+from backend.srvs.gateway.gateway.api.models import ReferralLink, Shop, User
 from backend.srvs.gateway.gateway.frontend.forms import (
     UserLoginForm,
     UserRegisterForm,

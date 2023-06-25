@@ -1,0 +1,10 @@
+python_sources(
+    dependencies=[
+        "backend/srvs/gateway/gateway/api/migrations",
+        "backend/srvs/gateway/gateway/api/fixtures",
+        "backend/srvs/gateway/gateway/api/management/commands",
+        "backend/libs/rabbit",
+        "backend/clients/binance",
+        "backend/clients/extractor",
+    ],
+)

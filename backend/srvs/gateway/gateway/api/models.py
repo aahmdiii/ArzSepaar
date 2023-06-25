@@ -1,0 +1,1568 @@
+from __future__ import annotations
+
+import decimal
+from datetime import (
+    date,
+    datetime,
+    timedelta,
+)
+from decimal import Decimal
+from random import choice, randint
+from time import sleep
+from uuid import uuid4
+
+import requests
+from django.contrib.auth.models import AbstractUser
+from django.core.validators import MaxValueValidator, MinValueValidator
+from django.db import IntegrityError, transaction
+from django.db.models import (
+    RESTRICT,
+    BigIntegerField,
+    BooleanField,
+    CharField,
+    Count,
+    DateTimeField,
+    DecimalField,
+    F,
+    ForeignKey,
+    IntegerChoices,
+    Manager,
+    ManyToManyField,
+    Min,
+    Model,
+    OneToOneField,
+    Q,
+    QuerySet,
+    SmallIntegerField,
+    Sum,
+    TextField,
+    URLField,
+    UUIDField,
+    Value,
+)
+from django.db.models.expressions import CombinedExpression
+from django.db.models.functions import Coalesce, Trunc
+from django.shortcuts import get_object_or_404
+from django.utils import timezone
+
+from backend.clients.blockchain import AsyncBlockchainClient, BlockchainClient
+from backend.clients.extractor import AsyncExtractorClient
+from backend.clients.hooker import HookerClient
+from backend.srvs.gateway.gateway.api.exceptions import (
+    DustTransaction,
+    InsufficientNativeCurrency,
+    InvalidCurrency,
+    InvalidInvoice,
+    MultipleDeposit,
+    ServiceUnavailable,
+)
+from backend.srvs.gateway.gateway.api.settings import (
+    CRYPTO_DECIMAL_PLACES,
+    CRYPTO_MAX_DIGITS,
+    FAKE_WALLET,
+    HOOKER_QUEUE,
+    INVOICE_EXPIRATION,
+    PERCENTAGE_DECIMAL_PLACES,
+    PERCENTAGE_MAX_DIGITS,
+    PRICE_DECIMALS,
+    PRICE_MAX_DIGITS,
+    RABBIT_URL,
+    ROUND_DECIMAL,
+)
+from backend.srvs.gateway.gateway.api.utils import random_reference
+from backend.types import HeightTransaction
+
+hooker = HookerClient(rabbit_url=RABBIT_URL, queue=HOOKER_QUEUE)
+
+
+class BaseAbstractModel(Model):
+    id: UUIDField = UUIDField(
+        primary_key=True,
+        default=uuid4,
+        editable=False,
+        db_index=True,
+    )
+    created_at: DateTimeField[datetime] = DateTimeField(
+        auto_now_add=True,
+        db_index=True,
+    )
+    modified_at: DateTimeField[datetime] = DateTimeField(
+        auto_now=True,
+        db_index=True,
+    )
+
+    class Meta:
+        abstract = True
+
+
+class ReferralLink(BaseAbstractModel):
+    class PageType(IntegerChoices):
+        WEBSITE: int = 1
+        REGISTER: int = 2
+
+    name: CharField = CharField(max_length=50, null=False, blank=True, default="")
+    page: SmallIntegerField[int] = SmallIntegerField(
+        choices=PageType.choices,
+        default=PageType.REGISTER,
+        db_index=True,
+    )
+    owner: ForeignKey = ForeignKey(
+        to="User",
+        on_delete=RESTRICT,
+        related_name="referral_links",
+        db_index=True,
+    )
+
+    @property
+    def standard_page(self) -> str:
+        page = None
+        for page_type in self.PageType.choices:
+            value, name = page_type
+            if value == self.page:
+                page = name.upper()
+        return page
+
+
+class User(AbstractUser):
+    id: UUIDField = UUIDField(
+        primary_key=True,
+        default=uuid4,
+        editable=False,
+        db_index=True,
+    )
+    phone: BigIntegerField = BigIntegerField(
+        null=True, validators=[MaxValueValidator(1e16), MinValueValidator(1)],
+    )
+    allowed_ip: CharField = CharField(max_length=39, null=True)
+    company: CharField = CharField(max_length=50, null=False, default="")
+    referral_link: ForeignKey[ReferralLink] = ForeignKey(
+        to=ReferralLink,
+        on_delete=RESTRICT,
+        related_name="registered_users",
+        db_index=True,
+        null=True,
+    )
+
+    def save(self, *args, **kwargs) -> None:
+        self.username = self.email
+        super().save(*args, **kwargs)
+
+
+class Session(BaseAbstractModel):
+    user: ForeignKey = ForeignKey(
+        to=User, on_delete=RESTRICT, related_name="login_sessions", db_index=True,
+    )
+    ip_address: CharField = CharField(max_length=39)
+    ordering_fields = ["-created_at"]
+
+
+class ShopManager(Manager):
+    def get_by_natural_key(self, name: str) -> Shop:
+        return self.get(name=name)
+
+
+class Shop(BaseAbstractModel):
+    name: TextField[str] = TextField()
+    owner: ForeignKey[User] = ForeignKey(
+        to=User,
+        on_delete=RESTRICT,
+        related_name="shops",
+        db_index=True,
+    )
+    active: BooleanField[bool] = BooleanField(default=True)
+    default: BooleanField[bool] = BooleanField(default=False)
+    webhook_url: URLField[str] = URLField(null=True)
+    underpaid_threshold: DecimalField[Decimal] = DecimalField(
+        max_digits=PERCENTAGE_MAX_DIGITS,
+        decimal_places=PERCENTAGE_DECIMAL_PLACES,
+        default=0,
+    )
+    overpaid_threshold: DecimalField[Decimal] = DecimalField(
+        max_digits=PERCENTAGE_MAX_DIGITS,
+        decimal_places=PERCENTAGE_DECIMAL_PLACES,
+        default=0,
+    )
+    currencies: ManyToManyField = ManyToManyField(
+        to="Currency",
+        related_name="shops",
+        through="ShopCurrency",
+    )
+
+    objects = ShopManager()
+
+    def __str__(self) -> str:
+        return self.name
+
+    def natural_key(self) -> tuple:
+        return (self.name,)
+
+    @property
+    def balances(self) -> list[Invoice]:
+        internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
+            shop=self.id,
+        )
+        ins = Sum((F("amount") / 10 ** F("currency__coin__decimals")), filter=Q(type=InternalTransaction.Type.Deposit))
+        outs = Sum((F("amount") / 10 ** F("currency__coin__decimals")),
+                   filter=Q(type=InternalTransaction.Type.Withdraw))
+
+        internal_txs_grouped_by = internal_txs.values(
+            "currency",
+        ).annotate(
+            balance=(Coalesce(ins, decimal.Decimal(0)) - Coalesce(outs, decimal.Decimal(0))),
+            currency_name=F("currency__name"),
+        )
+        return internal_txs_grouped_by
+
+    def get_total_invoices_per_day(self, since: date, until: date) -> QuerySet[Invoice]:
+        internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
+            shop=self.id,
+        )
+        ins = Sum(InternalTransaction.estimated_value_calculator(), filter=Q(type=InternalTransaction.Type.Deposit))
+
+        internal_txs = internal_txs.annotate(
+            date=Trunc("created_at", "day"),
+        ).filter(
+            date__gte=since,
+            date__lte=until,
+        ).annotate(
+            total=(Coalesce(ins, decimal.Decimal(0))),
+        ).values(
+            "date",
+        ).annotate(
+            sum=Coalesce("total", decimal.Decimal(0)),
+        )
+
+        return internal_txs
+
+    def get_total_invoices_summary(self) -> dict:
+        result = {
+            "all_time": self._get_total_invoices_all_time(),
+        }
+
+        today = timezone.now().date()
+        last_month_beginning = today - timedelta(days=30)
+
+        invoices = self.get_total_invoices_per_day(last_month_beginning, today)
+
+        # last month
+        last_month_aggregated = invoices.aggregate(total_sum=Sum("sum"))
+        result["last_month"] = 0
+        if last_month_aggregated["total_sum"]:
+            result["last_month"] = last_month_aggregated["total_sum"]
+
+        # last week
+        last_week_beginning = today - timedelta(days=7)
+        last_week_aggregated = invoices.filter(
+            date__gte=last_week_beginning,
+            date__lte=today,
+        ).aggregate(total_sum=Sum("sum"))
+        result["last_week"] = 0
+        if last_week_aggregated["total_sum"]:
+            result["last_week"] = last_week_aggregated["total_sum"]
+
+        # today
+        today_aggregated = invoices.filter(date=today).aggregate(total_sum=Sum("sum"))
+        result["today"] = 0
+        if today_aggregated["total_sum"]:
+            result["today"] = today_aggregated["total_sum"]
+
+        return result
+
+    def _get_total_invoices_all_time(self) -> float:
+        internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
+            shop=self.id,
+        )
+
+        ins = Sum(InternalTransaction.estimated_value_calculator(), filter=Q(type=InternalTransaction.Type.Deposit))
+
+        internal_txs = internal_txs.annotate(
+            total=ins,
+        )
+        internal_txs_grouped_by = internal_txs.aggregate(sum=Sum("total"))
+        total_sum = 0
+        if internal_txs_grouped_by["sum"]:
+            total_sum = internal_txs_grouped_by["sum"]
+
+        return total_sum
+
+    def get_total_invoices_currency(self, since: date, until: date) -> QuerySet[Invoice]:
+        internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
+            shop=self.id,
+        )
+
+        internal_txs = internal_txs.annotate(
+            date=Trunc("created_at", "day"),
+        ).filter(
+            date__gte=since,
+            date__lte=until,
+        ).annotate(
+            estimated_value=InternalTransaction.estimated_value_calculator(),
+        ).values(
+            "currency__name",
+        ).annotate(
+            sum=Sum("estimated_value"),
+        )
+
+        total = 0
+        invoices_total = internal_txs.aggregate(total_value=Sum("sum"))
+        if invoices_total["total_value"]:
+            total = invoices_total["total_value"]
+
+        invoices_annotated = internal_txs.annotate(
+            percentage=(F("sum") * Value(100, output_field=DecimalField())) / Value(total, output_field=DecimalField()),
+        )
+
+        return invoices_annotated
+
+    def save(self, *args, **kwargs) -> None:
+        adding = self._state.adding
+
+        if adding:
+            with transaction.atomic():
+                super().save(*args, **kwargs)
+                for currency in Currency.objects.all():
+                    ShopCurrency.objects.create(
+                        shop=self,
+                        currency=currency,
+                    )
+            return
+
+        super().save(*args, **kwargs)
+
+
+class ShopCurrency(BaseAbstractModel):
+    class Meta:
+        verbose_name_plural = "ShopCurrencies"
+
+    shop: ForeignKey[Shop] = ForeignKey(
+        to=Shop,
+        on_delete=RESTRICT,
+    )
+    currency: ForeignKey[Currency] = ForeignKey(
+        to="Currency",
+        on_delete=RESTRICT,
+    )
+    active: BooleanField[bool] = BooleanField(default=True, null=False)
+    auto_exchange: BooleanField[bool] = BooleanField(default=False, null=False)
+    fee_paid_by_user: BooleanField[bool] = BooleanField(default=True, null=False)
+    commission_paid_by_user: BooleanField[bool] = BooleanField(default=True, null=False)
+
+
+class NetworkManager(Manager):
+    def get_by_natural_key(self, name: str) -> Model:
+        return self.get(name=name)
+
+
+class Network(BaseAbstractModel):
+    name: TextField[str] = TextField(unique=True)
+    native_coin: OneToOneField[Coin] = OneToOneField(
+        to="Coin",
+        on_delete=RESTRICT,
+        related_name="native_network",
+        null=True,
+    )
+    hot_wallet: TextField[str] = TextField()
+    bank_wallet: TextField[str] = TextField(null=True)
+    loan_amount: DecimalField[Decimal] = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+        null=True,
+    )
+    token_standard: TextField[str] = TextField(
+        unique=True,
+        max_length=10,
+        null=True,
+    )
+    api: TextField[str] = TextField()
+    explorer_url: TextField[str] = TextField(null=True)
+    min_confirmation: SmallIntegerField[str] = SmallIntegerField(default=10)
+
+    objects = NetworkManager()
+
+    def __str__(self) -> str:
+        return self.name
+
+    def natural_key(self) -> tuple:
+        return (self.name,)
+
+    @property
+    def async_blockchain_client(self) -> AsyncBlockchainClient:
+        return AsyncBlockchainClient(
+            rabbit_url=RABBIT_URL,
+            queue=f"{self.native_coin.code.lower()}-requests",
+        )
+
+    @property
+    def blockchain_client(self) -> BlockchainClient:
+        return BlockchainClient(
+            api_url=self.api,
+        )
+
+    @property
+    def async_extractor_client(self) -> AsyncExtractorClient:
+        return AsyncExtractorClient(
+            rabbit_url=RABBIT_URL,
+            queue=f"{self.native_coin.code.lower()}-wallets",
+        )
+
+
+class CoinManager(Manager):
+    def get_by_natural_key(self, code: str) -> Model:
+        return self.get(code=code)
+
+
+class Coin(BaseAbstractModel):
+    name: TextField[str] = TextField(unique=True)
+    code: TextField[str] = TextField(unique=True)
+    fluctuate: DecimalField[Decimal] = DecimalField(
+        max_digits=PERCENTAGE_MAX_DIGITS,
+        decimal_places=PERCENTAGE_DECIMAL_PLACES,
+        default=0,
+    )
+    decimals: SmallIntegerField[int] = SmallIntegerField()
+    networks: ManyToManyField = ManyToManyField(
+        to="Network",
+        related_name="currencies",
+        through="Currency",
+    )
+    price: DecimalField[Decimal] = DecimalField(
+        max_digits=PRICE_MAX_DIGITS + PRICE_DECIMALS,
+        decimal_places=0,
+        default=0,
+    )
+
+    objects = CoinManager()
+
+    def __str__(self) -> str:
+        return f"{self.name} ({self.code})"
+
+    def natural_key(self) -> tuple:
+        return (self.code,)
+
+    @property
+    def standard_price(self) -> float:
+        return self.price / 10 ** PRICE_DECIMALS
+
+
+class CurrencyManager(Manager):
+    def get_by_natural_key(self, name: str) -> Model:
+        return self.get(name=name)
+
+
+class Currency(BaseAbstractModel):
+    name: TextField[str] = TextField(unique=True)
+    coin: ForeignKey[Coin] = ForeignKey(
+        to=Coin,
+        on_delete=RESTRICT,
+    )
+    network: ForeignKey[Network] = ForeignKey(
+        to=Network,
+        on_delete=RESTRICT,
+    )
+    fee: DecimalField[Decimal] = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+        default=0,
+    )
+    disable: BooleanField[bool] = BooleanField(default=False, null=False)
+    popular: BooleanField[bool] = BooleanField(default=False, null=False)
+    stable: BooleanField[bool] = BooleanField(default=False, null=False)
+
+    objects = CurrencyManager()
+
+    def __str__(self) -> str:
+        return self.name
+
+    def natural_key(self) -> tuple:
+        return (self.name,)
+
+    @property
+    def standard_name(self) -> str:
+        token_standard = self.network.token_standard
+
+        standard_name = self.coin.code
+        if token_standard and self.coin.code != self.network.native_coin.code:
+            standard_name += f" ({token_standard})"
+
+        return standard_name
+
+    @property
+    def native(self) -> bool:
+        return self.network.native_coin == self.coin
+
+    @property
+    def async_blockchain_client(self) -> AsyncBlockchainClient:
+        return self.network.async_blockchain_client
+
+    @property
+    def blockchain_client(self) -> BlockchainClient:
+        return self.network.blockchain_client
+
+
+class InvoiceManager(Manager):
+    def update_expired_statuses(self):
+        now = timezone.now()
+        ago = now - timedelta(minutes=60)
+
+        invoices = self.get_queryset().filter(
+            created_at__lt=ago,
+            status=Invoice.Status.NEW,
+        )
+
+        for invoice in invoices:
+            invoice.status = Invoice.Status.EXPIRED
+            invoice.save()
+
+    def get_by_natural_key(self, address: str) -> Model:
+        return self.get(address=address)
+
+
+class Invoice(BaseAbstractModel):
+    class Method(IntegerChoices):
+        ONLINE: int = 1
+        MANUAL: int = 2
+        MOCK: int = 3
+
+    class Status(IntegerChoices):
+        NEW: int = 1
+        PENDING: int = 2
+        CONFIRMING: int = 3
+        EXPIRED: int = 4
+        COMPLETED: int = 5
+        REJECTED: int = 6
+        REFUNDING: int = 7
+        REFUNDED: int = 8
+        CANCELED: int = 9
+        DELAYED: int = 10
+        UNDERPAID: int = 11
+        OVERPAID: int = 12
+        MULTIPLE: int = 13
+        RESOLVED: int = 14
+
+    shop: ForeignKey[Shop] = ForeignKey(
+        to=Shop,
+        on_delete=RESTRICT,
+        related_name="invoices",
+        db_index=True,
+    )
+    amount: DecimalField[Decimal] = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+        default=0,
+    )
+    method: SmallIntegerField[int] = SmallIntegerField(
+        choices=Method.choices,
+    )
+    status: SmallIntegerField[int] = SmallIntegerField(
+        choices=Status.choices,
+        default=Status.NEW,
+        db_index=True,
+    )
+    underpaid_threshold: DecimalField[Decimal] = DecimalField(
+        max_digits=PERCENTAGE_MAX_DIGITS,
+        decimal_places=PERCENTAGE_DECIMAL_PLACES,
+        default=0,
+    )
+    overpaid_threshold: DecimalField[Decimal] = DecimalField(
+        max_digits=PERCENTAGE_MAX_DIGITS,
+        decimal_places=PERCENTAGE_DECIMAL_PLACES,
+        default=0,
+    )
+    description: TextField[str] = TextField(
+        max_length=100,
+        null=True,
+        blank=True,
+    )
+    order_id: TextField[str] = TextField(
+        max_length=100,
+        null=True,
+        blank=True,
+    )
+    currency: ForeignKey[Currency] = ForeignKey(
+        to=Currency,
+        on_delete=RESTRICT,
+        related_name="invoices",
+        db_index=True,
+    )
+    reference: TextField[str] = TextField(
+        null=True,
+        default=random_reference,
+    )
+    fixed_rate: BooleanField[bool] = BooleanField(default=True)
+    fee_paid_by_user: BooleanField[bool] = BooleanField(null=True)
+    commission_paid_by_user: BooleanField[bool] = BooleanField(null=True)
+
+    objects = InvoiceManager()
+
+    def __str__(self) -> str:
+        return f"${self.amount} {self.shop.name}"
+
+    def save(self, *args, **kwargs):
+        if self.fee_paid_by_user and not self.fixed_rate:
+            raise InvalidInvoice(
+                "'fixed_rate' can not be false when 'fee_paid_by_user' is true",
+            )
+
+        if self._state.adding:
+            self.underpaid_threshold = self.shop.underpaid_threshold
+            self.overpaid_threshold = self.shop.overpaid_threshold
+
+        super().save(*args, **kwargs)
+
+        self.publish()
+
+    @property
+    def standard_status(self) -> str:
+        status = None
+        for choice in self.Status.choices:
+            value, name = choice
+            if value == self.status:
+                status = name.upper()
+        return status
+
+    def publish(self):
+        if self.method == Invoice.Method.MOCK:
+            return
+        deposited_at = None
+        if self.deposited_at:
+            deposited_at = str(self.deposited_at)
+
+        payment_rate = None
+        if self.payment_rate:
+            payment_rate = float(self.payment_rate)
+
+        hook = {
+            "url": self.shop.webhook_url,
+            "invoice": {
+                "shop_name": self.shop.name,
+                "order_id": self.order_id,
+                "order_description": self.description,
+                "order_token": "",
+                "invoice_id": str(self.id),
+                "invoice_currency": self.currency.name,
+                "invoice_amount": self.standard_amount,
+                "invoice_reference": self.reference,
+                "invoice_status": self.standard_status,
+                "payment_address": self.payment_address,
+                "payment_currency": self.payment_currency_name,
+                "payment_amount": self.payment_standard_amount,
+                "payment_received_amount": self.payment_standard_received_amount,
+                "payment_outcome_amount": self.payment_standard_outcome_amount,
+                "payment_rate": payment_rate,
+                "created_at": str(self.created_at),
+                "modified_at": str(self.modified_at),
+                "deposited_at": deposited_at,
+            },
+        }
+
+        hooker.publish_hook(hook)
+
+    def update_status(self):
+        deposits = self.payment.transactions.filter(type=Transaction.Type.DEPOSIT)
+        if self.payment_rejected_at:
+            self.status = Invoice.Status.REJECTED
+        elif not self.payment_confirmed_at and deposits.exists():
+            self.status = Invoice.Status.CONFIRMING
+        elif self.payment_confirmed_at:
+            first_deposit_date = deposits.aggregate(Min("block_date"))[
+                "block_date__min"
+            ]
+            deposit_count = deposits.aggregate(Count("block_date"))["block_date__count"]
+
+            overpaid = self.payment_received_amount > (
+                self.payment.amount + (self.payment.amount * self.overpaid_threshold)
+            )
+            underpaid = self.payment_received_amount < (
+                self.payment.amount - (self.payment.amount * self.underpaid_threshold)
+            )
+            delayed = first_deposit_date > self.payment.due_date
+            multiple = deposit_count > 1
+
+            if delayed:
+                self.status = Invoice.Status.DELAYED
+            elif multiple:
+                self.status = Invoice.Status.MULTIPLE
+            elif underpaid:
+                self.status = Invoice.Status.UNDERPAID
+            elif overpaid:
+                self.status = Invoice.Status.OVERPAID
+            else:
+                self.status = Invoice.Status.COMPLETED
+        elif hasattr(self, "payment") and self.payment.due_date < timezone.now():
+            self.status = Invoice.Status.EXPIRED
+
+        self.save()
+
+    @property
+    def standard_amount(self) -> float:
+        return float(self.amount / (10 ** self.currency.coin.decimals))
+
+    @property
+    def payment(self) -> Payment:
+        raise NotImplementedError
+
+    @property
+    def payment_address(self) -> str | None:
+        if hasattr(self, "payment"):
+            return self.payment.address
+        return None
+
+    @property
+    def payment_currency_name(self) -> str | None:
+        if hasattr(self, "payment"):
+            return self.payment.currency.name
+        return None
+
+    @property
+    def payment_standard_amount(self) -> float | None:
+        if hasattr(self, "payment"):
+            return self.payment.standard_amount
+        return None
+
+    @property
+    def payment_standard_received_amount(self) -> float | None:
+        if hasattr(self, "payment"):
+            return self.payment.standard_received_amount
+        return None
+
+    @property
+    def payment_received_amount(self) -> int | None:
+        if hasattr(self, "payment"):
+            return self.payment.received_amount
+        return None
+
+    @property
+    def payment_rejected_at(self) -> datetime | None:
+        if hasattr(self, "payment"):
+            return self.payment.rejected_at
+        return None
+
+    @property
+    def payment_confirmed_at(self) -> datetime | None:
+        if hasattr(self, "payment"):
+            return self.payment.confirmed_at
+        return None
+
+    @property
+    def payment_standard_outcome_amount(self) -> float | None:
+        if hasattr(self, "payment"):
+            return self.payment.standard_outcome_amount
+        return None
+
+    @property
+    def payment_fixed_rate(self) -> bool | None:
+        if hasattr(self, "payment"):
+            return self.payment.fixed_rate
+        return None
+
+    @property
+    def payment_fee_paid_by_user(self) -> bool | None:
+        if hasattr(self, "payment"):
+            return self.payment.fee_paid_by_user
+        return None
+
+    @property
+    def payment_rate(self) -> float | None:
+        if hasattr(self, "payment"):
+            return self.payment.rate
+        return None
+
+    @property
+    def deposit_hash(self) -> str | None:
+        if hasattr(self, "payment"):
+            return self.payment.deposit_hash
+        return None
+
+    @property
+    def deposited_at(self) -> DateTimeField | None:
+        if hasattr(self, "payment"):
+            return self.payment.deposited_at
+        return None
+
+    @staticmethod
+    def mock(shop: Shop) -> tuple[Invoice, int, datetime]:
+        invoice: Invoice = Invoice()
+
+        now = timezone.now()
+        created_at = now - timedelta(days=randint(1, 15))
+
+        invoice.shop = shop
+        invoice.method = Invoice.Method.MOCK
+
+        invoice.fee_paid_by_user = choice([True, False, None])
+        if invoice.fee_paid_by_user:
+            invoice.fixed_rate = True
+        else:
+            invoice.fixed_rate = choice([True, False])
+
+        invoice.commission_paid_by_user = choice([True, False, None])
+
+        currency = choice(Currency.objects.filter(disable=False).all())
+        invoice.currency = currency
+
+        invoice_value_in_dollars = randint(100, 1000)
+        amount = (
+            ((invoice_value_in_dollars * (10 ** PRICE_DECIMALS)) / currency.coin.price)
+            * 10 ** currency.coin.decimals
+        )
+        invoice.amount = Decimal(round(amount))
+
+        return invoice, invoice_value_in_dollars, created_at
+
+
+class PaymentManager(Manager):
+    def update_expired_date(self):
+        now = timezone.now()
+        payments = self.get_queryset().filter(
+            due_date__lt=now,
+            expired_at__isnull=True,
+            confirmed_at__isnull=True,
+            rejected_at__isnull=True,
+            transactions__isnull=True,
+            method=Payment.Method.ONLINE,
+        )
+
+        for payment in payments:
+            payment.expired_at = now
+            payment.save()
+
+
+class Payment(BaseAbstractModel):
+    class Method(IntegerChoices):
+        ONLINE: int = 1
+        MANUAL: int = 2
+        MOCK: int = 3
+
+    invoice: OneToOneField[Invoice] = OneToOneField(
+        to=Invoice,
+        on_delete=RESTRICT,
+        db_index=True,
+    )
+    currency: ForeignKey[Currency] = ForeignKey(
+        to=Currency,
+        on_delete=RESTRICT,
+        related_name="payments",
+        db_index=True,
+    )
+    amount: DecimalField[Decimal] = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+    )
+    address: TextField[str] = TextField(unique=True, db_index=True)
+    private_key: TextField[str] = TextField()
+    expired_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
+    due_date: DateTimeField[datetime] = DateTimeField(null=True)
+    fee: DecimalField[Decimal] = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+    )
+    commission: DecimalField[Decimal] = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+    )
+    rate: DecimalField[Decimal] = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
+    fixed_rate: BooleanField[bool] = BooleanField(default=True)
+    fee_paid_by_user: BooleanField[bool] = BooleanField(default=False)
+    commission_paid_by_user: BooleanField[bool] = BooleanField(default=False)
+    method: SmallIntegerField[int] = SmallIntegerField(
+        choices=Method.choices,
+        default=Method.ONLINE,
+    )
+    confirmed_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
+    rejected_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
+
+    objects = PaymentManager()
+
+    # TODO rename this to transaction_received_amount
+    @property
+    def received_amount(self) -> Decimal:
+        if not self.confirmed_at:
+            return Decimal(0)
+        deposit_tx = self.transactions.get(type=Transaction.Type.DEPOSIT)
+        if deposit_tx:
+            in_tx = InternalTransaction.objects.get(transaction=deposit_tx, type=InternalTransaction.Type.Deposit)
+            return in_tx.amount
+        return Decimal(0)
+
+    @property
+    def standard_currency(self) -> str:
+        name: str = self.currency.coin.code
+        if self.currency.network.token_standard:
+            name += self.currency.network.token_standard
+
+        return name.upper()
+
+    @property
+    def standard_amount(self) -> float:
+        standard_amount = self.standardize_crypto(
+            self.amount,
+        )
+
+        return standard_amount
+
+    @property
+    def standard_fee(self) -> float:
+        standard_fee = self.standardize_crypto(
+            self.fee,
+        )
+
+        return standard_fee
+
+    @property
+    def standard_received_amount(self) -> float:
+        received_amount = self.standardize_crypto(
+            self.received_amount,
+        )
+
+        return received_amount
+
+    @property
+    def standard_outcome_amount(self) -> float:
+        if self.received_amount == 0:
+            return 0.0
+
+        outcome_amount = self.received_amount - (self.fee + self.commission)
+        standard_outcome_amount = self.standardize_crypto(
+            outcome_amount,
+        )
+
+        return standard_outcome_amount
+
+    @property
+    def deposit_hash(self) -> str | None:
+        if not self.transactions.filter(type=1).exists():
+            return None
+
+        return self.transactions.get(type=1).transaction_hash
+
+    @property
+    def deposited_at(self) -> DateTimeField | None:
+        if not self.transactions.filter(type=1).exists():
+            return None
+
+        return self.transactions.get(type=1).block_date
+
+    @property
+    def transactions(self) -> ManyToManyField[list[Transaction]]:
+        raise NotImplementedError
+
+    @property
+    def deposits_count(self) -> int:
+        if not self.transactions.filter(type=1).exists():
+            return 0
+        return len(self.transactions.filter(type=1))
+
+    @property
+    def transfers_count(self) -> int:
+        if not self.transactions.filter(type=3).exists():
+            return 0
+        return len(self.transactions.filter(type=3))
+
+    @property
+    def loans_count(self) -> int:
+        if not self.transactions.filter(type=2).exists():
+            return 0
+        return len(self.transactions.filter(type=2))
+
+    @property
+    def repays_count(self) -> int:
+        if not self.transactions.filter(type=4).exists():
+            return 0
+        return len(self.transactions.filter(type=4))
+
+    @property
+    def async_blockchain_client(self) -> AsyncBlockchainClient:
+        return self.currency.async_blockchain_client
+
+    @property
+    def blockchain_client(self) -> BlockchainClient:
+        return self.currency.blockchain_client
+
+    @property
+    def balance(self) -> int:
+        total_transfer = (
+            self.transactions.filter(type=3).aggregate(Sum("amount"))["amount__sum"]
+            or 0
+        )
+        total_deposit = (
+            self.transactions.filter(type=1).aggregate(Sum("amount"))["amount__sum"]
+            or 0
+        )
+
+        return total_deposit - total_transfer
+
+    def standardize_crypto(self, crypto_amount: Decimal) -> float:
+        decimals: int = self.currency.coin.decimals
+        return float(crypto_amount / (10 ** decimals))
+
+    def transfer(self):
+        if not self.currency.native and not self.transactions.filter(type=2).exists():
+            raise InsufficientNativeCurrency(detail="not enough native currency")
+
+        if self.balance > 0:
+            transaction = {
+                "sender": self.address,
+                "receiver": self.currency.network.hot_wallet,
+                "amount": int(self.balance),
+                "currency": self.currency.name,
+                "private_key": self.private_key,
+            }
+            self.async_blockchain_client.send_transaction(transaction)
+
+    def loan(self):
+        if self.currency.native:
+            raise InvalidCurrency(detail="native currencies cannot have loan")
+
+        native_currency = Currency.objects.get(
+            coin=self.currency.network.native_coin,
+        )
+        if self.balance > 0:
+            transaction = {
+                "receiver": self.address,
+                "amount": int(self.currency.network.loan_amount),
+                "currency": native_currency.name,
+            }
+            self.async_blockchain_client.send_bank_transaction(transaction)
+
+    def transfer_or_loan(self):
+        if self.currency.native:
+            self.transfer()
+        else:  # We loan some money to the wallet
+            self.loan()
+
+    def repay(self):
+        if self.currency.native:
+            raise InvalidCurrency(detail="native currency cant have repay")
+
+        sleep(9)  # TODO: remove this after implementation of block confirmation
+
+        native_currency = Currency.objects.get(
+            coin=self.currency.network.native_coin,
+        )
+        balance = self.blockchain_client.get_balance(self.address)
+        if balance > 0:
+            transaction = {
+                "sender": self.address,
+                "receiver": self.currency.network.bank_wallet,
+                "amount": int(balance),
+                "currency": native_currency.name,
+                "private_key": self.private_key,
+            }
+            self.async_blockchain_client.send_transaction(transaction)
+
+    @property
+    def dust(self) -> bool:
+        return self.fee > self.amount
+
+    def save(self, *args, **kwargs):
+        invoice: Invoice = self.invoice
+        if self._state.adding:
+            shop_currency = self.invoice.shop.shopcurrency_set.get(currency__name=self.currency.name)
+
+            self.fixed_rate = invoice.fixed_rate
+            if not self.fixed_rate:
+                self.fee_paid_by_user = False
+            elif invoice.fee_paid_by_user:
+                self.fee_paid_by_user = invoice.fee_paid_by_user
+            else:
+                self.fee_paid_by_user = shop_currency.fee_paid_by_user
+
+            if invoice.commission_paid_by_user:
+                self.commission_paid_by_user = invoice.commission_paid_by_user
+            else:
+                self.commission_paid_by_user = shop_currency.commission_paid_by_user
+
+            # As the price of the coins changes a lot, we need this
+            due_date = timezone.now() + timedelta(seconds=INVOICE_EXPIRATION)
+            self.due_date = due_date
+
+            # We have to pay network fee three times for non-native coins
+            currency: Currency = self.currency
+            fee = currency.fee
+            if not currency.native:
+                native_currency = Currency.objects.get(
+                    coin=currency.network.native_coin,
+                )
+                fee += native_currency.fee * 2
+
+                # Convert decimal points from native coin to payment coin
+                fee = fee / 10 ** currency.network.native_coin.decimals
+                fee = fee * 10 ** currency.coin.decimals
+
+            # We calculate exchange rate between invoice currency and payment
+            # currency and store it, because it is going to change over time.
+            rate = invoice.currency.coin.price / currency.coin.price
+            self.rate = rate
+
+            # This the base amount of the payment, without fee and commission
+            base_amount = (
+                (invoice.amount / (10 ** invoice.currency.coin.decimals))
+                * 10 ** self.currency.coin.decimals
+                * rate
+            )
+            native_rate = currency.network.native_coin.price / currency.coin.price
+
+            # Total payment amount is depend on who going to pay the fee
+            decimal_diff = currency.coin.decimals - ROUND_DECIMAL
+            denominator = 1
+            if decimal_diff > 0:
+                denominator = 10 ** decimal_diff
+
+            # We have to consider exchange rate between native coin and coin
+            # because "fee" currency is same as native coin
+            if self.invoice.fixed_rate:
+                self.fee = ((fee * native_rate) // denominator) * denominator
+            else:
+                self.fee = 0
+
+            # We include network fluctuate in commission
+            self.commission = base_amount * currency.coin.fluctuate
+
+            total_amount = base_amount
+            if self.fee_paid_by_user:
+                total_amount += self.fee
+
+            if self.commission_paid_by_user:
+                total_amount += self.commission
+
+            # This algorithm is going to round our total amount
+            total_amount = (total_amount // denominator) * denominator
+
+            self.amount = total_amount
+
+            if self.dust:
+                raise DustTransaction(
+                    f"your invoice amount should be more than network fee "
+                    f"({self.standard_fee:.2f} {invoice.currency.coin.code})",
+                )
+
+            # When we have a payment for our invoice we change it status from
+            # "NEW" to "PENDING"
+            invoice.status = Invoice.Status.PENDING
+            invoice.save()
+        elif self.confirmed_at:
+            transaction_ = self.transactions.get(type=Transaction.Type.DEPOSIT)
+            InternalTransaction.add_deposit(
+                amount=(transaction_.amount - (self.fee + self.commission)),
+                shop=self.invoice.shop,
+                currency=self.currency,
+                transaction=transaction_,
+            )
+        invoice.update_status()
+        super().save(*args, **kwargs)
+
+    @staticmethod
+    def mock(invoice: Invoice) -> Payment:
+        payment: Payment = Payment()
+
+        payment.invoice = invoice
+        payment.method = Payment.Method.MOCK
+
+        created_at = invoice.created_at + timedelta(minutes=randint(1, 15))
+        payment.created_at = created_at
+        payment.modified_at = created_at
+
+        currency = choice(Currency.objects.filter(disable=False).all())
+        payment.currency = currency
+
+        wallet = payment.get_wallet(currency)
+        payment.private_key = wallet["private_key"]
+        payment.address = wallet["address"]
+
+        return payment
+
+    @staticmethod
+    def get_wallet(currency: Currency) -> dict:
+        if not FAKE_WALLET:
+            try:
+                wallet = currency.blockchain_client.get_wallet()
+            except requests.exceptions.ConnectionError:
+                raise ServiceUnavailable(
+                    detail=f"{currency.network.name} API is unavailable",
+                )
+        else:
+            wallet = {
+                "address": str(uuid4()),
+                "private_key": str(uuid4()),
+            }
+        return wallet
+
+    def extract_transactions(self):
+        if self.method == Payment.Method.MOCK:
+            return
+
+        transactions = self.blockchain_client.get_transactions(
+            self.address,
+        )
+
+        for tx in transactions:
+            native_currency = Currency.objects.get(
+                coin=self.currency.network.native_coin,
+            )
+            deposit_condition = (
+                self.address == tx["receiver"]
+                and self.currency.name == tx["currency"]
+            )
+            transfer_condition = (
+                self.address == tx["sender"] and self.currency.name == tx["currency"]
+            )
+            loan_condition = (
+                self.currency.network.bank_wallet == tx["sender"]
+                and tx["currency"] == native_currency.name
+            )
+            repay_condition = (
+                self.currency.network.bank_wallet == tx["receiver"]
+                and native_currency.name == tx["currency"]
+            )
+            if deposit_condition:
+                transaction_type = 1
+            elif transfer_condition:
+                transaction_type = 3
+            elif loan_condition:
+                transaction_type = 2
+            elif repay_condition:
+                transaction_type = 4
+            else:
+                continue
+
+            try:
+                block_date = timezone.datetime.fromtimestamp(tx["time"])
+                currency = Currency.objects.get(name=tx["currency"])
+                transaction = Transaction(
+                    transaction_hash=tx["hash"],
+                    sender=tx["sender"],
+                    receiver=tx["receiver"],
+                    amount=int(tx["amount"]),
+                    fee=int(tx["fee"]),
+                    height=int(tx["height"]),
+                    currency=currency,
+                    block_date=block_date,
+                    payment=self,
+                    type=transaction_type,
+                )
+                transaction.save()
+                self.expired_at = None
+            except (IntegrityError, DustTransaction):
+                pass
+        self.save()
+
+    @property
+    def real_fee(self) -> int:
+        currency: Currency = self.currency
+        if currency.native:
+            fee = self.transactions.get(type=Transaction.Type.TRANSFER).fee or 0
+            return fee
+        else:
+            loan_fee = self.transactions.get(type=Transaction.Type.LOAN).fee or 0
+            repay_fee = self.transactions.get(type=Transaction.Type.REPAY).fee or 0
+            transfer_fee = self.transactions.get(type=Transaction.Type.TRANSFER).fee or 0
+            fee = (loan_fee + repay_fee + transfer_fee)
+
+            fee = fee / 10 ** currency.network.native_coin.decimals
+            fee = fee * 10 ** currency.coin.decimals
+            native_rate = currency.network.native_coin.price / currency.coin.price
+            fee = int(decimal.Decimal(fee) * native_rate)
+
+            return fee
+
+
+class Transaction(BaseAbstractModel):
+    class Type(IntegerChoices):
+        DEPOSIT: int = 1
+        LOAN: int = 2
+        TRANSFER: int = 3
+        REPAY: int = 4
+        MANUAL_TRANSFER: int = 5
+
+    payment: ForeignKey[Payment] = ForeignKey(
+        to=Payment,
+        on_delete=RESTRICT,
+        db_index=True,
+        related_name="%(class)ss",
+    )
+    transaction_hash: TextField[str] = TextField(unique=True)
+    sender: TextField[str] = TextField()
+    receiver: TextField[str] = TextField()
+    amount: DecimalField[Decimal] = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+    )
+    block_date: DateTimeField[datetime] = DateTimeField()
+    currency: ForeignKey[Currency] = ForeignKey(
+        to=Currency,
+        on_delete=RESTRICT,
+        related_name="%(class)ss",
+    )
+    type: SmallIntegerField[int] = SmallIntegerField(
+        choices=Type.choices,
+    )
+    height: BigIntegerField[int] = BigIntegerField(null=True)
+    fee: BigIntegerField[int] = BigIntegerField(null=True)
+
+    class Meta:
+        unique_together = ("type", "payment")
+
+    @property
+    def dust(self) -> bool:
+        return self.payment.fee > self.amount
+
+    def confirmations(self):
+        current_block: Block = Block.objects.filter(network=self.currency.network).order_by("-height").first()
+        if self.height:
+            return current_block.height - self.height
+        return 0
+
+    def save(self, *args, **kwargs):
+        if not hasattr(self, "payment"):
+            address = None
+            if self.type in (self.Type.DEPOSIT, self.Type.LOAN):
+                address = self.receiver
+            elif self.type in (self.Type.TRANSFER, self.Type.REPAY):
+                address = self.sender
+
+            payment = get_object_or_404(
+                Payment,
+                address=address,
+            )
+            self.payment = payment
+
+        if self.type == self.Type.MANUAL_TRANSFER:
+            payment: Payment = self.payment
+
+            if payment.currency != self.currency:
+                raise InvalidCurrency
+
+            if payment.transactions.filter(type=self.Type.DEPOSIT).exists():
+                raise MultipleDeposit
+
+            if self.dust:
+                raise DustTransaction
+
+            super().save(*args, **kwargs)
+            payment.confirmed_at = timezone.now()
+            payment.save()
+        elif self.type == self.Type.DEPOSIT:
+            if self.dust:
+                raise DustTransaction
+
+            super().save(*args, **kwargs)
+
+            self.payment.invoice.update_status()
+        else:
+            super().save(*args, **kwargs)
+
+    @staticmethod
+    def mock(payment, transaction_type: int, delayed: bool = False) -> Transaction:
+        transaction: Transaction = Transaction()
+        transaction.payment = payment
+
+        transaction_date = payment.created_at
+        if delayed:
+            transaction_date += timedelta(hours=4)
+
+        transaction.created_at = transaction_date
+        transaction.modified_at = transaction_date
+        transaction.block_date = transaction_date
+        transaction.transaction_hash = str(uuid4())
+        transaction.sender = str(uuid4())
+        transaction.receiver = payment.address
+        transaction.amount = choice(
+            [
+                payment.amount,
+                round(payment.amount + payment.amount * Decimal(0.1)),
+                round(payment.amount - payment.amount * Decimal(0.1)),
+            ],
+        )
+        transaction.currency = payment.currency
+        transaction.type = transaction_type
+
+        return transaction
+
+
+class Withdrawal(BaseAbstractModel):
+    class Status(IntegerChoices):
+        PENDING: int = 1
+        COMPLETED: int = 2
+        FAILED: int = 3
+
+    shop: ForeignKey[Shop] = ForeignKey(
+        to=Shop,
+        on_delete=RESTRICT,
+        related_name="withdrawals",
+        db_index=True,
+    )
+    network: ForeignKey[Network] = ForeignKey(
+        to=Network,
+        on_delete=RESTRICT,
+        related_name="withdrawals",
+        db_index=True,
+    )
+    currency: ForeignKey[Coin] = ForeignKey(
+        to=Coin,
+        on_delete=RESTRICT,
+        related_name="withdrawals",
+        db_index=True,
+    )
+    fiat_amount: BigIntegerField[int] = BigIntegerField()
+    crypto_amount: DecimalField[Decimal] = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+    )
+    address: TextField[str] = TextField(unique=True, db_index=True)
+    delivered_at: DateTimeField[datetime] = DateTimeField(null=True)
+    failed_at: DateTimeField[datetime] = DateTimeField(null=True)
+    failed_reason: TextField[str] = TextField(null=True)
+    status: TextField[str] = TextField(
+        choices=Status.choices,
+        default=Status.PENDING,
+        db_index=True,
+    )
+    external_reference: TextField[str] = TextField(null=True)
+    transaction_hash: TextField[str] = TextField(unique=True, null=True)
+    note: TextField[str] = TextField(null=True)
+
+
+class Block(BaseAbstractModel):
+    height: BigIntegerField[int] = BigIntegerField()
+    date: DateTimeField[datetime] = DateTimeField()
+    network: ForeignKey[Network] = ForeignKey(
+        to=Network,
+        on_delete=RESTRICT,
+    )
+
+    def publish_active_payments(self):
+        payments = Payment.objects.filter(
+            currency__network=self.network,
+            due_date__gt=self.date,
+            expired_at__isnull=True,
+            confirmed_at__isnull=True,
+            rejected_at__isnull=True,
+            transactions__isnull=True,
+        )
+        active_wallets = []
+        for payment in payments:
+            active_wallets.append({
+                "address": payment.address,
+                "currency_name": payment.currency.name,
+            })
+
+        if len(active_wallets) == 0:
+            return
+
+        network: Network = self.network
+        network.async_extractor_client.public_active_wallet(
+            {
+                "height": self.height,
+                "time": int(self.date.timestamp()),
+                "network": network.native_coin.code,
+            },
+            active_wallets,
+        )
+
+    def save(self, *args, **kwargs) -> None:
+        super().save(*args, **kwargs)
+        self.publish_active_payments()
+        self.confirm_payments()
+
+    def confirm_payments(self):
+        network: Network = self.network
+        payments = Payment.objects.filter(
+            currency__network=network,
+            expired_at__isnull=True,
+            rejected_at__isnull=True,
+            transactions__type=Transaction.Type.DEPOSIT,
+            transactions__height__lt=self.height - network.min_confirmation,
+        )
+        for payment in payments:
+            payment: Payment = payment
+            for transaction_ in payment.transactions.filter(type=Transaction.Type.DEPOSIT):
+                txs: list[HeightTransaction] = payment.blockchain_client.get_transaction(
+                    transaction_.transaction_hash,
+                )
+                for tx in txs:
+                    if tx["receiver"].lower() == payment.address.lower():
+                        completed = False
+                        if payment.currency.native:
+                            if payment.transfers_count > 0:
+                                completed = True
+                        else:
+                            if payment.transfers_count > 0 and payment.repays_count > 0:
+                                completed = True
+                        if completed:
+                            if tx["height"] == transaction_.height:
+                                payment.confirmed_at = timezone.now()
+                                if not payment.invoice.fixed_rate:
+                                    payment.fee = payment.real_fee
+                            else:
+                                payment.rejected_at = timezone.now()
+                            payment.save()
+
+
+class InternalTransaction(BaseAbstractModel):
+    class Type(IntegerChoices):
+        Deposit: int = 1
+        Withdraw: int = 2
+        Affiliate: int = 3
+        Affiliate_Withdraw: int = 4
+
+    amount: DecimalField[decimal] = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+    )
+    type: SmallIntegerField[int] = SmallIntegerField(
+        choices=Type.choices,
+        db_index=True,
+    )
+    transaction: ForeignKey[Transaction] = ForeignKey(
+        to=Transaction,
+        on_delete=RESTRICT,
+        related_name="transactions",
+        db_index=True,
+        null=True,
+        unique=True,
+    )
+
+    shop: ForeignKey[Shop] = ForeignKey(
+        to=Shop,
+        on_delete=RESTRICT,
+        related_name="shops",
+        db_index=True,
+        null=True,
+    )
+    user: ForeignKey[User] = ForeignKey(
+        to=User,
+        on_delete=RESTRICT,
+        related_name="users",
+        db_index=True,
+        null=True,
+    )
+    currency: ForeignKey[Currency] = ForeignKey(
+        to=Currency,
+        on_delete=RESTRICT,
+        related_name="currencies",
+        db_index=True,
+    )
+
+    @classmethod
+    def estimated_value_calculator(cls) -> CombinedExpression:
+        return (
+            (
+                F("amount") *
+                F("currency__coin__price")
+            ) / 10 **
+            F("currency__coin__decimals")
+        ) / (10 ** PRICE_DECIMALS)
+
+    @staticmethod
+    def add_deposit(amount: int, shop: Shop, currency: Currency, transaction: Transaction = None):
+        input_tx: InternalTransaction = InternalTransaction(
+            amount=amount,
+            type=InternalTransaction.Type.Deposit,
+            shop=shop,
+            currency=currency,
+            transaction=transaction,
+        )
+        input_tx.save()

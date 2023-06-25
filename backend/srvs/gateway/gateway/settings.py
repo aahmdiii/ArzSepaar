@@ -55,9 +55,7 @@ INSTALLED_APPS = [
     "django_filters",
     "corsheaders",
     "drf_yasg",
-    "backend.srvs.gateway.gateway.shared",
-    "backend.srvs.gateway.gateway.crypto",
-    "backend.srvs.gateway.gateway.account",
+    "backend.srvs.gateway.gateway.api",
     "backend.srvs.gateway.gateway.frontend",
     "backend.srvs.gateway.gateway.health",
     "rest_framework.authtoken",
@@ -158,13 +156,13 @@ if DEBUG:
 if DISABLE_CSRF and DEBUG:
     REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
         (
-            "backend.srvs.gateway.gateway.account.authentication."
+            "backend.srvs.gateway.gateway.api.authentication."
             "CsrfExemptSessionAuthentication"
         ),
     ]
 
 # Authentication
-AUTH_USER_MODEL = "account.User"
+AUTH_USER_MODEL = "api.User"
 LOGIN_URL = "/login/"
 SIGNUP_URL = "/signup/"
 WEBSITE_FIRST_PAGE = "/"
@@ -207,7 +205,7 @@ EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 
 ALLOWED_IP_LIST = env.list("ALLOWED_IP_LIST", default=[])
 # Crypto
-CRYPTO = {
+API = {
     "RABBIT_URL": env.str("RABBIT_URL"),
     "WITHDRAW_RABBIT_QUEUE": env.str("WITHDRAW_RABBIT_QUEUE"),
     "HOOKER_QUEUE": env.str("HOOKER_QUEUE"),

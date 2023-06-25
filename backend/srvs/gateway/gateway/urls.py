@@ -10,12 +10,7 @@ from rest_framework import routers
 from rest_framework.request import Request
 from rest_framework.routers import BaseRouter
 
-from backend.srvs.gateway.gateway.account.views import (
-    SelfReferralLinkViewSet,
-    SelfSessionViewSet,
-    SelfUserViewSet,
-)
-from backend.srvs.gateway.gateway.crypto.views import (
+from backend.srvs.gateway.gateway.api.views import (
     BlockViewSet,
     CoinViewSet,
     CurrencyViewSet,
@@ -30,8 +25,11 @@ from backend.srvs.gateway.gateway.crypto.views import (
     PublicShopViewSet,
     SelfInvoiceViewSet,
     SelfPaymentViewSet,
+    SelfReferralLinkViewSet,
+    SelfSessionViewSet,
     SelfShopViewSet,
     SelfTempInvoiceViewSet,
+    SelfUserViewSet,
     SelfWithdrawalViewSet,
     TransactionViewSet,
     WithdrawalViewSet,

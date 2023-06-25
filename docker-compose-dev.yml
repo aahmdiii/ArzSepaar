@@ -18,7 +18,7 @@ services:
     volumes:
       - ./data/rabbitmq:/var/lib/rabbitmq/
   postgres:
-    image: postgres:14.5-alpine3.16
+    image: postgres:15.3-alpine3.18
     restart: always
     environment:
       - POSTGRES_USER=${DATABASES_USER?}
