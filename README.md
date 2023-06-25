@@ -36,13 +36,14 @@ docker compose up
 
 ## Links
 
-|  Name   | Environment |    Server    | URL                                         |
-|:-------:|:-----------:|:------------:|---------------------------------------------|
-| website | production  |  kubernetes  | https://zion.ae/                            |
-| grafana | production  |  kubernetes  | https://zion-grafana.devastation.ru/        |
-|  admin  | production  |  kubernetes  | https://zion-admin.devastation.ru/          |
-| rabbit  | production  |  kubernetes  | https://zion-rabbitmq-admin.devastation.ru/ |
-| website |    stage    |  kubernetes  | https://stage-zion.devastation.ru/          |
-|  admin  |    stage    |  kubernetes  | https://stage-zion-admin.devastation.ru/    |
-| website | development | 158.160.5.44 | https://dev-zion.devastation.ru/            |
-|  admin  | development | 158.160.5.44 | https://dev-zion-admin.devastation.ru/      |
+|  Name   | Environment |    Server    | URL                                               |
+|:-------:|:-----------:|:------------:|---------------------------------------------------|
+| website | production  |  kubernetes  | https://zion.ae/                                  |
+| grafana | production  |  kubernetes  | https://zion-grafana.devastation.ru/              |
+|  admin  | production  |  kubernetes  | https://zion-admin.devastation.ru/                |
+| rabbit  | production  |  kubernetes  | https://zion-rabbitmq-admin.devastation.ru/       |
+| website |    stage    |  kubernetes  | https://stage-zion.devastation.ru/                |
+|  admin  |    stage    |  kubernetes  | https://stage-zion-admin.devastation.ru/          |
+| rabbit  |    stage    |  kubernetes  | https://zion-rabbitmq-admin-stage.devastation.ru/ |
+| website | development | 158.160.5.44 | https://dev-zion.devastation.ru/                  |
+|  admin  | development | 158.160.5.44 | https://dev-zion-admin.devastation.ru/            |
