@@ -1473,6 +1473,7 @@ class Block(BaseAbstractModel):
             currency__network=network,
             expired_at__isnull=True,
             rejected_at__isnull=True,
+            confirmed_at__isnull=True,
             transactions__type=Transaction.Type.DEPOSIT,
             transactions__height__lt=self.height - network.min_confirmation,
         )
