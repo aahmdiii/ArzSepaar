@@ -1,5 +1,7 @@
 import React from 'react';
 import styles from './index.module.scss';
+import mobile from './assets/mobile.png';
+import laptop from './assets/laptop.png';
 
 export default function Offers() {
   return (
@@ -14,7 +16,7 @@ export default function Offers() {
       </div>
       <div className={styles.bottom}>
         <div className={styles.bottomSection}>
-          <div className={styles.img} />
+          <img className={styles.img} src={mobile} alt="mobile" />
           <span className={styles.title}>
             0% commission during the first 3 months
           </span>
@@ -24,7 +26,7 @@ export default function Offers() {
           </div>
         </div>
         <div className={`${styles.right} ${styles.bottomSection}`}>
-          <div className={styles.img} />
+          <img className={styles.img} src={laptop} alt="laptop" />
           <span className={styles.title}>
             Lower commission for new clients
           </span>

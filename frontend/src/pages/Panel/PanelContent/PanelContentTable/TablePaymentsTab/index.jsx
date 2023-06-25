@@ -13,7 +13,6 @@ import {
   getCurrencies,
   getInvoices,
   getWithdrawals,
-  getInvoicesSupport,
 } from '../../../../../apis';
 import {
   COIN_STATUS, FEE_PAID_BY_USER_KEY,
@@ -33,7 +32,7 @@ const perPage = 7;
 const tableHeadMobile = [{ item: 'Amount' }, { item: 'Status' }, { item: 'Date' }];
 const Counter = { item: 1 };
 
-function TablePaymentsDetail({ items, supportItems, typePanel }) {
+function TablePaymentsDetail({ items, typePanel }) {
   const [isModal, setModal] = useState(false);
   const [TransactionId, setTransactionId] = useState('0');
   const showDetails = (item) => {
@@ -45,7 +44,6 @@ function TablePaymentsDetail({ items, supportItems, typePanel }) {
     <div className={styles.desktopTableContainer}>
       <Table
         invoices={items}
-        supportInvoices={supportItems}
         showDetails={showDetails}
         typePanel={typePanel}
       />
@@ -129,7 +127,6 @@ export default function PanelContentTablePaymentsTab({
 }) {
   const [item, setItem] = useState();
   const [items, setItems] = useState();
-  const [supportItems, setSupportItems] = useState();
   const [currencies, setCurrencies] = useState();
   const [count, setCount] = useState();
   const { defaultShop } = useSelector((state) => state.app);
@@ -180,25 +177,12 @@ export default function PanelContentTablePaymentsTab({
       });
     }
   };
-  const getDataSupport = () => {
-    getInvoicesSupport(
-      defaultShop.id,
-      perPage,
-      page,
-    ).then((res) => {
-      setPages(Math.ceil(res.count / perPage));
-      setSupportItems(res.results);
-    });
-  };
   useEffect(() => {
     getData();
   }, [page, tabs]);
+
   useEffect(() => {
-    getDataSupport();
-  }, [page, tabs]);
-  useEffect(() => {
-    if (page === 1 && typePanel === 'mainPanel') getData();
-    else if (page === 1 && typePanel === 'support') getDataSupport();
+    if (page === 1) getData();
     else setPage(1);
   }, [defaultShop]);
 
@@ -216,7 +200,6 @@ export default function PanelContentTablePaymentsTab({
           />
           <PanelContentTablePaymentsDetailMobile
             items={items}
-            supportItems={supportItems}
             setItem={setItem}
             defaultShop={defaultShop}
           />
@@ -244,7 +227,6 @@ export default function PanelContentTablePaymentsTab({
         items={items}
         defaultShop={defaultShop}
         typePanel={typePanel}
-        supportItems={supportItems}
       />
 
       {item && <BottomSheetInvoices item={item} setItem={setItem} />}

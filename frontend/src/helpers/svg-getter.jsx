@@ -2,7 +2,6 @@ import React from 'react';
 import {
   PROVIDER_PANEL_LOGIN_OPTIONS,
   PROVIDER_PANEL_OPTIONS,
-  PROVIDER_PANEL_SUPPORT_OPTIONS,
   PROVIDER_PANEL_SETTINGS_OPTIONS,
 } from '../configs/consts';
 import { ReactComponent as CashOutlineSvg } from '../media/svg/BankNotes.svg';
@@ -19,8 +18,6 @@ function SvgGetter({ name }) {
   switch (name) {
     case PROVIDER_PANEL_LOGIN_OPTIONS[0].value:
       return <LogoutOutlineSvg />;
-    case PROVIDER_PANEL_SUPPORT_OPTIONS[0].value:
-      return <CashOutlineSvg />;
     case PROVIDER_PANEL_OPTIONS[0].value:
       return <Start />;
     case PROVIDER_PANEL_OPTIONS[1].value:

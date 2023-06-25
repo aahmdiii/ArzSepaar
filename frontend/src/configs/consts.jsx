@@ -7,10 +7,6 @@ export const PROVIDER_PANEL_OPTIONS = [
   { type: 'Provider', value: 'Affiliate program' },
 ];
 
-export const PROVIDER_PANEL_SUPPORT_OPTIONS = [
-  { type: 'Provider', value: 'Invoices' },
-];
-
 export const PROVIDER_PANEL_LOGIN_OPTIONS = [
   { type: 'Provider', value: 'Logout' },
 ];

@@ -64,7 +64,6 @@ export default function PanelContentTable({
                 selectedTab={selectedTab}
                 setSelectedTab={setSelectedTab}
                 stateType={stateType}
-                support={support}
               />
             </div>
           </div>
@@ -83,7 +82,6 @@ export default function PanelContentTable({
               selectedTab={selectedTab}
               setSelectedTab={setSelectedTab}
               stateType={stateType}
-              support={support}
             />
           </div>
         </div>
@@ -103,7 +101,6 @@ export default function PanelContentTable({
                 selectedTab={selectedTabTransaction}
                 setSelectedTab={setSelectedTabTransaction}
                 stateType={stateType}
-                support={support}
               />
             </div>
           </div>

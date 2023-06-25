@@ -21,7 +21,6 @@ import {
   INVOICES_PER_PAGE,
   CURRENCIES,
   GENERATE_INVOICE,
-  INVOICES_SUPPORT,
   SHOP_DETAIL,
   TOTAL_INVOICES,
   GET_SUMMARY,
@@ -144,19 +143,6 @@ export const totalInvoices = () => axios
 export const getSummary = () => axios
   .get(GET_SUMMARY(), { withCredentials: true })
   .then((res) => res.data);
-
-export const getInvoicesSupport = (
-  shop,
-  perPage,
-  page,
-) => axios
-  .get(INVOICES_SUPPORT(shop, perPage, page), {
-    withCredentials: true,
-  })
-  .then((res) => res.data)
-  .catch((err) => {
-    throw (err);
-  });
 
 export const getWithdrawals = (
   shop,

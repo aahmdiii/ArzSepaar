@@ -58,67 +58,9 @@ const paymentItems = [
   },
 ];
 
-const itemsSupport = [
-  {
-    id: 0, title: 'ID', value: 'id', extraValue: '',
-  },
-  {
-    id: 1, title: 'Status', value: 'status', extraValue: '',
-  },
-  {
-    id: 2, title: 'Amount', value: 'amount', extraValue: 'currency',
-  },
-  {
-    id: 3, title: 'Description', value: 'description', extraValue: '',
-  },
-  {
-    id: 4, title: 'Currency', value: 'currency', extraValue: '',
-  },
-  {
-    id: 5, title: 'Reference', value: 'reference', extraValue: '',
-  },
-  {
-    id: 6, title: 'Created at', value: 'created_at', extraValue: '',
-  },
-  {
-    id: 7, title: 'Last updated at', value: 'modified_at', extraValue: '',
-  },
-  {
-    id: 8, title: 'Payment address', value: 'payment_address', extraValue: '',
-  },
-  {
-    id: 9, title: 'Payment currency', value: 'payment_currency', extraValue: '',
-  },
-  {
-    id: 10, title: 'Amount sent', value: 'payment_amount', extraValue: 'payment_currency',
-  },
-  {
-    id: 11, title: 'Payment received amount', value: 'payment_received_amount', extraValue: '',
-  },
-  {
-    id: 12, title: 'Amount received', value: 'payment_outcome_amount', extraValue: 'payment_currency',
-  },
-  {
-    id: 13, title: 'Payment fixed rate', value: 'payment_fixed_rate', extraValue: '',
-  },
-  {
-    id: 14, title: 'Payment fee paid by user', value: 'payment_fee_paid_by_user', extraValue: '',
-  },
-  {
-    id: 15, title: 'Payment rate', value: 'payment_rate', extraValue: '',
-  },
-  {
-    id: 16, title: 'Deposit hash', value: 'deposit_hash', extraValue: '',
-  },
-  {
-    id: 17, title: 'Deposited at', value: 'deposited_at', extraValue: '',
-  },
-];
-
 export default function Table({
   invoices,
   showDetails,
-  supportInvoices,
   typePanel,
 }) {
   const [invoicesDetails, setInvoicesDetails] = useState();
@@ -140,17 +82,12 @@ export default function Table({
   );
 
   useEffect(() => {
-    if (typePanel === 'support') {
-      setInvoicesItems(itemsSupport);
-      setInvoicesDetails(supportInvoices);
-    }
-
     if (typePanel === 'mainPanel') {
       setInvoicesItems(items);
       setInvoicesDetails(invoices);
     }
 
-    if (typePanel !== 'mainPanel' && typePanel !== 'support') {
+    if (typePanel !== 'mainPanel') {
       setInvoicesItems(paymentItems);
       setInvoicesDetails(invoices);
     }
