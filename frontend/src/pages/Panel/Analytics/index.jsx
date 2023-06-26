@@ -9,7 +9,7 @@ import Search from './Search';
 import Statistic from './Statistic';
 import BoxMultiPercentage from './BoxMultiPercentage';
 import TotalAmount from './TotalAmount';
-import ChartComponent from './ChartCotainer/insex';
+import ChartComponent from './ChartCotainer';
 
 export default function Analytics({ selectedTab, setSelectedTab }) {
   const [type] = useState('Provider');
@@ -20,16 +20,21 @@ export default function Analytics({ selectedTab, setSelectedTab }) {
   const [lastMonth, setLastMonth] = useState(0);
   const { defaultShop } = useSelector((state) => state.app);
   const [totalInvoice, setTotalInvoice] = useState([]);
+  const [since, setSince] = useState();
+  const [until, setUntil] = useState();
   const [items] = useState(PROVIDER_ANALYTICS_OPTIONS.filter(
     (option) => option.type === type,
   ).map(
     (option) => option.value,
   ));
   useEffect(() => {
-    totalInvoices().then((res) => {
+    totalInvoices(
+      since,
+      until,
+    ).then((res) => {
       setTotalInvoice(res);
     });
-  }, [selectedTab]);
+  }, [since, until, selectedTab]);
   useEffect(() => {
     getSummary().then((res) => {
       setTotal(res.all_time);
@@ -40,16 +45,19 @@ export default function Analytics({ selectedTab, setSelectedTab }) {
   }, []);
 
   useEffect(() => {
-    getNetworkPercentageAnalytics().then((res) => {
+    getNetworkPercentageAnalytics(
+      since,
+      until,
+    ).then((res) => {
       setData(res);
     });
-  }, [defaultShop]);
+  }, [defaultShop, since, until]);
 
   function statistic() {
     if (selectedTab === 'Currency statistics') {
       return (
         <>
-          <Search />
+          <Search setSince={setSince} setUntil={setUntil} />
           <TotalAmount data={data} />
           <BoxMultiPercentage data={data} />
           <Statistic data={data} />
@@ -58,10 +66,15 @@ export default function Analytics({ selectedTab, setSelectedTab }) {
     }
     return (
       <div>
-        <ChartComponent totalInvoice={totalInvoice} data={totalInvoice} />
+        <ChartComponent
+          setSince={setSince}
+          setUntil={setUntil}
+          totalInvoice={totalInvoice}
+        />
       </div>
     );
   }
+
   return (
     <div className={styles.container}>
       <div className={styles.widgetWrapper}>

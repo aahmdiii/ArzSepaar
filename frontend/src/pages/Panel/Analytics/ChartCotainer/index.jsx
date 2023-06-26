@@ -8,7 +8,11 @@ import BarChart from './BarChart';
 import AreaChart from './AreaChart';
 import TotalAmount from '../TotalAmount';
 
-export default function ChartComponent({ totalInvoice, data }) {
+export default function ChartComponent({
+  totalInvoice,
+  setSince,
+  setUntil,
+}) {
   const [xAxis, setXAxis] = useState([]);
   const [yAxis, setYAxis] = useState([]);
   const bar = <BarChart xAxis={xAxis} yAxis={yAxis} />;
@@ -35,7 +39,7 @@ export default function ChartComponent({ totalInvoice, data }) {
 
   return (
     <>
-      <Search>
+      <Search setSince={setSince} setUntil={setUntil}>
         <div className={styles.search}>
           <button
             type="button"
@@ -69,7 +73,7 @@ export default function ChartComponent({ totalInvoice, data }) {
           </button>
         </div>
       </Search>
-      <TotalAmount data={data} />
+      <TotalAmount data={totalInvoice} />
       <div className={styles.colorChart}>
         {charts}
       </div>

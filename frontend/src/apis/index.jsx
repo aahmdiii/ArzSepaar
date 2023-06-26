@@ -70,8 +70,8 @@ export const getNetworkPercentage = (gt, lt) => axios
     return { status: 0, error: err };
   });
 
-export const getNetworkPercentageAnalytics = () => axios
-  .get(NETWORK_PERCENTAGE_ANALYTICS(), { withCredentials: true })
+export const getNetworkPercentageAnalytics = (since, until) => axios
+  .get(NETWORK_PERCENTAGE_ANALYTICS(since || '', until || ''), { withCredentials: true })
   .then((res) => res.data)
   .catch((err) => {
     if (err?.response?.data) return err.response.data;
@@ -143,8 +143,11 @@ export const getInvoices = (
     throw (err);
   });
 
-export const totalInvoices = () => axios
-  .get(TOTAL_INVOICES(), {
+export const totalInvoices = (
+  since,
+  until,
+) => axios
+  .get(TOTAL_INVOICES(since || '', until || ''), {
     withCredentials: true,
   })
   .then((res) => res.data);

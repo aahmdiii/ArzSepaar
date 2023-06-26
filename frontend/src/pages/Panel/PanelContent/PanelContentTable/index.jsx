@@ -1,12 +1,8 @@
-import React, { useState, useEffect } from 'react';
-import { useSelector } from 'react-redux';
+import React, { useState } from 'react';
 import { PROVIDER_TRANSACTION_OPTIONS, PROVIDER_TRANSACTIONS_OPTIONS } from '../../../../configs/consts';
 import PanelContentTableTab from '../../../../components/elements/PanelContentTableTab';
 import PanelContentTablePaymentsTab from './TablePaymentsTab';
-import PanelContentTableStatisticsDetails from '../../Wallet/TableStatistics';
-import PanelContentTableStatisticsSection from '../../Analytics/TotalAmount';
 import Pagination from './pagination';
-import { getNetworkPercentageAnalytics } from '../../../../apis';
 import styles from './index.module.scss';
 import InvoiceLink from '../InvoiceLink';
 import Transactions from '../Transactions';
@@ -36,17 +32,7 @@ export default function PanelContentTable({
   }
   const [page, setPage] = useState(1);
   const [pages, setPages] = useState(0);
-  const [data, setData] = useState([]);
-  const [dateGt] = useState();
-  const [dateLt] = useState();
-  const { defaultShop } = useSelector((state) => state.app);
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    getNetworkPercentageAnalytics().then((res) => {
-      setData(res);
-    });
-  }, [defaultShop, dateGt, dateLt]);
 
   if (stateType === 'Invoice tools') {
     // eslint-disable-next-line no-param-reassign
@@ -106,7 +92,6 @@ export default function PanelContentTable({
           </div>
         )}
         <div className={styles.contentWrapper} style={{ minHeight: 400 }}>
-          {stateType === 'Analytics' && <PanelContentTableStatisticsSection data={data} />}
           {(stateType === 'Invoice tools' || support === 'Invoices' || stateType === 'Transactions') && (
           <PanelContentTablePaymentsTab
             tabs={selectedTab}
@@ -117,8 +102,6 @@ export default function PanelContentTable({
             stateType={stateType}
           />
           )}
-
-          {stateType === 'Analytics' && <PanelContentTableStatisticsDetails data={data} />}
         </div>
       </div>
       <Pagination pages={pages} page={page} setPage={setPage} />

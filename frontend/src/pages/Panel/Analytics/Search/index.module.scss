@@ -3,7 +3,7 @@
 .filter {
   display: flex;
   align-items: center;
-  justify-content: end;
+  justify-content: space-between;
 }
 
 .filterSection {
@@ -20,7 +20,10 @@
   color: var(--time);
   height: 40px;
   padding: 0 15px;
-  margin: 15px 0 20px 15px;
+  margin: 15px 0 20px 0;
+  &:not(:first-child) {
+    margin-left: 15px;
+  }
 }
 
 .children {
