@@ -1,29 +1,17 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
-import Panel from './pages/Panel';
-import PaymentDetails from './pages/PaymentDetails';
-import Invoice from './pages/Invoice';
-import SelectShop from './pages/SelectShop';
-import NotFound from './pages/NotFound';
-import PanelContent from './pages/Panel/PanelContent';
-import PanelContentSettings from './pages/Panel/PanelContent/Settings';
-import PanelContentAccount from './pages/Panel/PanelContent/Account';
+import './styles/app.scss';
+import { BrowserRouter } from 'react-router-dom';
+import { Provider } from 'react-redux';
+import Router from './routes';
+import store from './redux/store';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
-  <Router>
-    <Routes>
-      <Route exact path="panel" element={<Panel />}>
-        <Route path="statistics" element={<PanelContent />} />
-        <Route path="settings" element={<PanelContentSettings />} />
-        <Route path="account" element={<PanelContentAccount />} />
-      </Route>
-      <Route exact path="/payment" element={<PaymentDetails />} />
-      <Route exact path="/invoice" element={<Invoice />} />
-      <Route exact path="/pay" element={<SelectShop />} />
-      <Route path="*" element={<NotFound />} />
-    </Routes>
-  </Router>,
+  <Provider store={store}>
+    <BrowserRouter>
+      <Router />
+    </BrowserRouter>
+  </Provider>,
 );

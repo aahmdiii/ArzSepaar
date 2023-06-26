@@ -32,6 +32,7 @@ const BASE_PUBLIC_URL = () => getPublicBase();
 const BASE_PRIVATE_URL = () => getPrivateBase();
 export const SHOPS = () => `${BASE_URL()}/shops/`;
 export const TRANSACTIONS = (address) => `${BASE_URL()}/deposits/?payment=${address}`;
+export const TRANSACTIONLIST = (limit, offset) => `${BASE_URL()}/payments/?limit=${limit}&offset=${offset}`;
 export const PROFILE = () => `${BASE_URL()}/profile/`;
 export const NETWORK_PERCENTAGE = (gt) => `${BASE_URL()}/shops/${getShopId()}/network-percentage/?ordering=-created_at__gt=${gt}`;
 export const NETWORK_PERCENTAGE_ANALYTICS = () => `${BASE_URL()}/shops/${getShopId()}/total-invoices-currency/?since=&until=`;

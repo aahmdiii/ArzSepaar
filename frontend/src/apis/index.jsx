@@ -27,6 +27,7 @@ import {
   NETWORK_PERCENTAGE_ANALYTICS,
   CREATE_INVOICE,
   BALANCE,
+  TRANSACTIONLIST,
 } from '../configs/urls';
 
 export const getShops = () => axios
@@ -47,6 +48,14 @@ export const getShop = (id) => axios
 
 export const getTransactions = (address) => axios
   .get(TRANSACTIONS(address), { withCredentials: true })
+  .then((res) => res.data)
+  .catch((err) => {
+    if (err?.response?.data) return err.response.data;
+    return { status: 0, error: err };
+  });
+
+export const getTransactionList = (limit, offset) => axios
+  .get(TRANSACTIONLIST(limit, offset), { withCredentials: true })
   .then((res) => res.data)
   .catch((err) => {
     if (err?.response?.data) return err.response.data;

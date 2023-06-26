@@ -1,0 +1,132 @@
+import PropTypes from 'prop-types';
+import React, { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+// @mui
+import {
+  Box, Button, Drawer, Stack, Typography,
+} from '@mui/material';
+// hooks
+import useResponsive from '../../hooks/useResponsive';
+// components
+import Scrollbar from './scrollbar';
+import NavSection from './nav-section';
+//
+import { navConfig, navConfigSetting } from './config';
+
+// ----------------------------------------------------------------------
+
+const NAV_WIDTH = 385;
+
+// ----------------------------------------------------------------------
+
+const styleForContent = {
+  height: 1,
+  display: 'flex',
+  flexDirection: 'column',
+  '& .simplebar-content': {
+    height: '100vh',
+    display: 'flex',
+    flexDirection: 'column',
+    backgroundColor: '#f8fafc',
+  },
+};
+
+export default function Nav({ openNav, onCloseNav }) {
+  const { pathname } = useLocation();
+  const isDesktop = useResponsive('up', 'lg');
+  useEffect(() => {
+    if (openNav) {
+      onCloseNav();
+    }
+  }, [pathname]);
+
+  const renderContent = (
+    <Scrollbar
+      sx={styleForContent}
+    >
+      <Typography component="div">
+        <Box sx={{
+          fontSize: 'h4.fontSize', pt: 2, px: 2.5, display: 'inline-flex', fontWeight: 'bold',
+        }}
+        >
+          Zion
+        </Box>
+      </Typography>
+
+      <NavSection data={navConfig} />
+
+      <Box sx={{
+        flexGrow: 1, display: 'flex', flexDirection: 'column', placeContent: 'end',
+      }}
+      >
+        <NavSection data={navConfigSetting} />
+      </Box>
+
+      <Box sx={{
+        px: 2.5, pb: 3, mt: 10, borderTop: '1px solid #e5e7eb',
+      }}
+      >
+        <Stack spacing={3} sx={{ pt: 5, borderRadius: 2, position: 'relative' }}>
+          <Box>
+            <Button
+              gutterBottom
+              variant="outlined"
+              sx={{ color: '#28D139', borderColor: '#28D139', borderRadius: 3 }}
+            >
+              English
+            </Button>
+          </Box>
+
+          <Box>
+            <Typography disableTypography>
+              Log out
+            </Typography>
+          </Box>
+        </Stack>
+      </Box>
+    </Scrollbar>
+  );
+
+  return (
+    <Box
+      component="nav"
+      sx={{
+        flexShrink: { lg: 0 },
+        width: { lg: NAV_WIDTH },
+      }}
+    >
+      {isDesktop ? (
+        <Drawer
+          open
+          variant="permanent"
+          PaperProps={{
+            sx: {
+              width: NAV_WIDTH,
+              bgcolor: 'background.default',
+            },
+          }}
+        >
+          {renderContent}
+        </Drawer>
+      ) : (
+        <Drawer
+          open={openNav}
+          onClose={onCloseNav}
+          ModalProps={{
+            keepMounted: true,
+          }}
+          PaperProps={{
+            sx: { width: NAV_WIDTH },
+          }}
+        >
+          {renderContent}
+        </Drawer>
+      )}
+    </Box>
+  );
+}
+
+Nav.propTypes = {
+  openNav: PropTypes.bool.isRequired,
+  onCloseNav: PropTypes.func.isRequired,
+};

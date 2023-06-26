@@ -6,13 +6,9 @@ import TableCell, { tableCellClasses } from '@mui/material/TableCell';
 import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
-import Paper from '@mui/material/Paper';
-import Pagination from '@mui/material/Pagination';
-import {
-  Button, Stack, useMediaQuery,
-} from '@mui/material';
+import { Button, useMediaQuery } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faEye, faCircleArrowRight } from '@fortawesome/free-solid-svg-icons';
+import { faCircleArrowRight, faEye, faCopy } from '@fortawesome/free-solid-svg-icons';
 
 const styleForIconColor = {
   color: '#aadcac',
@@ -32,46 +28,41 @@ const StyledTableHeaderCell = styled(TableCell)(() => ({
   fontWeight: 'bold',
 }));
 
-function getStatusColor(status) {
-  let color;
-  if (status === 'Success' || status === 'Completed' || status === 'finished') {
-    color = 'green';
-  } else if (status === 'Overpaid' || status === 'Delayed' || status === 'Underpaid' || status === 'processing') {
-    color = '#FBC132';
-  } else if (status === 'Expired') {
-    color = '#ff2121';
-  } else {
-    color = 'inherit';
-  }
-  return color;
-}
-
-const StyledTableRow = styled(TableRow)(({ status }) => ({
-  '&:nth-of-type(odd)': {
-    backgroundColor: '#f8fafc',
-  },
-  '& td, & th': {
-    border: 0,
-    fontWeight: 'bold',
-    textTransform: 'capitalize',
-    textAlign: 'center',
-    padding: 20,
-  },
-  '& td.status': {
-    color: getStatusColor(status),
-  },
-}));
+const StyledTableRow = styled(TableRow)(({ status }) => {
+  const colors = {
+    success: 'green',
+    completed: 'green',
+    finished: 'green',
+    expired: '#ff2121',
+    pending: '#FBC132',
+    overpaid: '#FBC132',
+    delayed: '#FBC132',
+    underpaid: '#FBC132',
+    processing: '#FBC132',
+    confirming: '#FBC132',
+  };
+  return {
+    '&:nth-of-type(odd)': {
+      backgroundColor: '#f8fafc',
+    },
+    '& td, & th': {
+      border: 0,
+      fontWeight: 'bold',
+      textTransform: 'capitalize',
+      textAlign: 'center',
+      padding: 20,
+    },
+    '& td.status': {
+      color: colors[status],
+    },
+  };
+});
 
 function CustomizedTable({
-  rows, rowsForMobile, onAction, pageCount, itemsPerPage,
+  rows, rowsForMobile, onAction, itemsPerPage,
 }) {
   const [page, setPage] = useState(1);
   const isMobile = useMediaQuery('(max-width:600px)');
-
-  const handleChangePage = (event, newPage) => {
-    setPage(newPage);
-  };
-
   const startIndex = (page - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
   const paginatedRows = rows.slice(startIndex, endIndex);
@@ -80,9 +71,9 @@ function CustomizedTable({
 
   const columnKeysForResponsive = Object.keys(rowsForMobile[0]);
   return (
-    <TableContainer component={Paper}>
+    <TableContainer>
       {isMobile ? (
-        <Table sx={{ minWidth: 300 }} aria-label="customized table">
+        <Table sx={{ minWidth: 200 }} aria-label="customized table-mobile">
           <TableHead>
             <TableRow>
               {columnKeysForResponsive.map((column) => (
@@ -98,7 +89,7 @@ function CustomizedTable({
               <StyledTableRow key={row.id} status={row.status || 'default'}>
                 {columnKeysForResponsive.map((column) => (
                   <StyledTableCell key={column} className={column === 'status' ? 'status' : ''}>
-                    {row[column] !== undefined ? row[column] : '-'}
+                    {row[column] !== null ? row[column] : '-'}
                   </StyledTableCell>
                 ))}
                 {onAction && (
@@ -129,7 +120,14 @@ function CustomizedTable({
               <StyledTableRow key={row.id} status={row.status || 'default'}>
                 {columnKeys.map((column) => (
                   <StyledTableCell key={column} className={column === 'status' ? 'status' : ''}>
-                    {row[column] !== undefined ? row[column] : '-'}
+                    {column === 'Invoice Link' ? (
+                      <>
+                        {row[column] !== null ? row[column] : '-'}
+                        <FontAwesomeIcon icon={faCopy} style={styleForIconColor} />
+                      </>
+                    ) : (
+                      row[column] !== null ? row[column] : '-'
+                    )}
                   </StyledTableCell>
                 ))}
                 {onAction && (
@@ -144,17 +142,6 @@ function CustomizedTable({
           </TableBody>
         </Table>
       )}
-      <Stack>
-        <Pagination
-          count={pageCount}
-          page={page}
-          shape="rounded"
-          showFirstButton={pageCount}
-          showLastButton={pageCount}
-          onChange={handleChangePage}
-          size="small"
-        />
-      </Stack>
     </TableContainer>
   );
 }

@@ -25,7 +25,6 @@ export default function PanelContent({ selectedItem, typePanel }) {
   const { defaultShop } = useSelector((state) => state.app);
   const getStatics = () => {
     getStatistics('balance').then((res) => {
-      console.log(res, 'res');
       setTotal(0 || res?.balance);
     }).catch((e) => {
       console.log(e, 'error');
