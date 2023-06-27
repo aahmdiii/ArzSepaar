@@ -11,14 +11,14 @@ import {
 } from '../../../configs/consts';
 import Footer from '../../../components/elements/MainFooter';
 import { getStatistics } from '../../../apis';
-import PanelContentSettings from './Settings';
-import PanelContentAccount from './Account';
+import PanelContentSettings from '../../Settings';
+import PanelContentAccount from '../../Account';
 import PanelContentWithdraw from './Withdraw';
 import styles from './index.module.scss';
-import Wallet from '../Wallet';
-import Analytics from '../Analytics';
-import Affiliate from '../Affiliate';
-import Start from '../Start';
+import Wallet from '../../Wallet';
+import Analytics from '../../Analytics';
+import Affiliate from '../../Affiliate';
+import Start from '../../Start';
 
 export default function PanelContent({ selectedItem, typePanel }) {
   const [total, setTotal] = useState(0);

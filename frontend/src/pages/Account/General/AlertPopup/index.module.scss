@@ -1,0 +1,27 @@
+@import "../../../../styles/variables/mixins";
+
+.title{
+  @include xLarge;
+
+  text-align: left;
+  letter-spacing: 0;
+  margin-bottom: 10px;
+  color: var(--text-color);
+}
+
+.description{
+  @include smallMedium;
+
+  text-align: left;
+  letter-spacing: 0;
+  color: var(--panel-sidebar-header-color);
+  opacity: 0.68;
+  margin: 0 0 20px 0;
+}
+
+.wrapper{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+}

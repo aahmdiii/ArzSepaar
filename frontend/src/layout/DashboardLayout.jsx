@@ -35,8 +35,8 @@ const SpaceMain = styled('div')(({ theme }) => ({
   padding: theme.spacing(4),
   paddingTop: theme.spacing(10),
   [theme.breakpoints.up('lg')]: {
-    paddingLeft: theme.spacing(4),
-    paddingRight: theme.spacing(15),
+    paddingLeft: theme.spacing(6),
+    paddingRight: theme.spacing(6),
     paddingTop: theme.spacing(3),
   },
 }));

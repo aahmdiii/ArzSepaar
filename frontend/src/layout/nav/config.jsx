@@ -1,5 +1,10 @@
 const navConfig = [
   {
+    title: 'Start',
+    path: '/start',
+    icon: 'start',
+  },
+  {
     title: 'Wallet',
     path: '/wallet',
     icon: 'wallet',
@@ -18,6 +23,11 @@ const navConfig = [
     title: 'Analytics',
     path: '/analytics',
     icon: 'analytics',
+  },
+  {
+    title: 'Affiliate program',
+    path: '/affiliate',
+    icon: 'affiliate',
   },
 ];
 

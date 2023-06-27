@@ -1,0 +1,65 @@
+@import "../../../../styles/variables/media";
+@import "../../../../styles/variables/mixins";
+
+.container {
+  background-color: var(--widgets-background-color);
+
+  .tab {
+    @include xxSmallSemiBold;
+    @include small-down {
+      padding-left: 0;
+    }
+
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    padding: 35px 0 16px 0;
+    color: var(--disabled-header-color);
+  }
+
+  .titleLeft {
+    margin-left: 20px;
+  }
+
+  .titleRight {
+    margin-left: 0px;
+  }
+
+  .contentWrapper {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+
+  }
+
+  .row {
+    height: 42px;
+    display: inline-flex;
+    background-color: white;
+    padding-left: 22px;
+
+    @include small-down {
+      padding-left: 0;
+    }
+
+    &:nth-child(odd) {
+      background-color: var(--panel-sidebar-background-color);
+    }
+
+    .item {
+      @include xxSmallMedium;
+
+      display: flex;
+      margin: auto;
+      color: var(--panel-sidebar-header-color);
+    }
+
+    .status {
+      @include xxSmallMedium;
+
+      display: flex;
+      margin: auto;
+      color: var(--completed-task-color);
+    }
+  }
+}

@@ -4,9 +4,9 @@ import PanelContentTableTab from '../../../../components/elements/PanelContentTa
 import PanelContentTablePaymentsTab from './TablePaymentsTab';
 import Pagination from './pagination';
 import styles from './index.module.scss';
-import InvoiceLink from '../InvoiceLink';
+import InvoiceLink from '../../../InvoiceLink';
 import Transactions from '../Transactions';
-import CreateInvoice from '../InvoiceLink/CreatInvoice';
+import CreateInvoice from '../../../InvoiceLink/CreatInvoice';
 
 export default function PanelContentTable({
   selectedTab,

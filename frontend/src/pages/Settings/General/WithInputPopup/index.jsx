@@ -1,0 +1,71 @@
+import React, { useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { setDefault, setShops } from '../../../../redux/app.slice';
+import { getShops, updateWithPassShop } from '../../../../apis';
+import Button from '../../../../components/elements/Button';
+import InputField from '../../../../components/elements/InputField';
+import Modal from '../../../Panel/Modal';
+import styles from './index.module.scss';
+
+export default function WithInputPopup({
+  setIsOpen, shop, title, description, placeholder, minWidth, notify, defaultInput,
+}) {
+  const dispatch = useDispatch();
+  const [shopPassword, setShopPassword] = useState('');
+  const [webhook, setWebhook] = useState(defaultInput);
+  const [isLocked, setLock] = useState(false);
+
+  const getAllShops = () => {
+    getShops().then((res) => {
+      if (res.status === 200) {
+        dispatch(setShops(res.data.results));
+        const ShopDefault = res.data.results.find(({ id }) => id === shop?.id);
+        dispatch(setDefault(ShopDefault));
+      }
+    });
+  };
+
+  const onStatusChange = () => {
+    if (isLocked) return;
+    setLock(true);
+    const sendData = {
+      id: shop.id,
+      name: shop.name,
+      active: shop.active,
+      webhook_url: webhook,
+      password: shopPassword,
+    };
+
+    updateWithPassShop(sendData).then((res) => {
+      if (res.status === 200) {
+        getAllShops();
+        notify('Callback URL changed successfully');
+      } else if (res.error) {
+        notify(Object.values(res.msg)[0][0], false);
+        setLock(false);
+        return;
+      } else notify('Error!', false);
+      setIsOpen(false);
+      setLock(false);
+    });
+  };
+
+  return (
+    <div>
+      <Modal setIsOpen={setIsOpen} minWidth={minWidth}>
+        <div>
+          <div className={styles.title}>{title}</div>
+          <div className={styles.description}>{description}</div>
+          <InputField
+            value={webhook}
+            setValue={setWebhook}
+            style={{ marginBottom: 7 }}
+            placeholder={placeholder}
+          />
+          <InputField value={shopPassword} setValue={setShopPassword} placeholder="Your current password" isPassword />
+          <Button fill title="Submit" style={{ marginTop: 20 }} onClick={onStatusChange} />
+        </div>
+      </Modal>
+    </div>
+  );
+}
