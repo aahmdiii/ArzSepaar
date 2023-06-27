@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import PropTypes from 'prop-types';
 import moment from 'moment/moment';
 import styles from './index.module.scss';
 import { ReactComponent as ChartBar } from '../../../media/svg/chartBar.svg';
@@ -8,27 +9,27 @@ import BarChart from './BarChart';
 import AreaChart from './AreaChart';
 import TotalAmount from '../TotalAmount';
 
+let bar = <BarChart />;
+let area = <AreaChart />;
+
 export default function ChartComponent({
   totalInvoice,
   setSince,
   setUntil,
 }) {
-  const [xAxis, setXAxis] = useState([]);
-  const [yAxis, setYAxis] = useState([]);
-  const bar = <BarChart xAxis={xAxis} yAxis={yAxis} />;
-  const area = <AreaChart xAxis={xAxis} yAxis={yAxis} />;
   const [charts, setCharts] = useState();
   const [barButton, setBarButton] = useState();
   const [areaButton, setAreaButton] = useState();
 
   function chart() {
-    setXAxis([]);
-    setYAxis([]);
-    totalInvoice.map((i) => {
-      setXAxis((prevState) => [...prevState, moment(i.date).format('ll')]);
-      setYAxis((prevState) => [...prevState, i.sum]);
-      return null;
+    const newXAxis = [];
+    const newYAxis = [];
+    totalInvoice.forEach((i) => {
+      newXAxis.push(moment(i.date).format('ll'));
+      newYAxis.push(i.sum);
     });
+    bar = <BarChart xAxis={newXAxis} yAxis={newYAxis} />;
+    area = <AreaChart xAxis={newXAxis} yAxis={newYAxis} />;
   }
   useEffect(() => {
     chart();
@@ -53,7 +54,7 @@ export default function ChartComponent({
             <ChartBar
               className={`${styles.bar}
                  ${(barButton !== styles.buttonBar)
-              && styles.chartBarSvg}`}
+                            && styles.chartBarSvg}`}
             />
           </button>
           <button
@@ -68,7 +69,7 @@ export default function ChartComponent({
             <ChartArea
               className={`${styles.bar}
                  ${(areaButton !== styles.areaButton)
-              && styles.chartBarSvg}`}
+                            && styles.chartBarSvg}`}
             />
           </button>
         </div>
@@ -80,3 +81,9 @@ export default function ChartComponent({
     </>
   );
 }
+
+ChartComponent.propTypes = {
+  totalInvoice: PropTypes.number.isRequired,
+  setSince: PropTypes.number.isRequired,
+  setUntil: PropTypes.number.isRequired,
+};
