@@ -3,8 +3,11 @@ import PropTypes from 'prop-types';
 // @mui
 import { styled } from '@mui/material/styles';
 import {
-  AppBar, Button, IconButton, Toolbar,
+  AppBar, Button, IconButton, Toolbar, Typography,
 } from '@mui/material';
+
+import { ReactComponent as MenuBtn } from '../../media/svg/menu-button-black.svg';
+import styles from '../../pages/Panel/PanelTopMenu/index.module.scss';
 
 // ----------------------------------------------------------------------
 
@@ -13,6 +16,7 @@ const HEADER_DESKTOP = 92;
 
 const StyledRoot = styled(AppBar)(({ theme }) => ({
   backgroundColor: '#F8FAFC',
+  borderBottom: '1px solid #e5e7eb',
   fontWeight: 'bold',
   color: 'black',
   boxShadow: 'none',
@@ -25,6 +29,7 @@ const StyledToolbar = styled(Toolbar)(({ theme }) => ({
   minHeight: HEADER_MOBILE,
   display: 'flex',
   justifyContent: 'space-between',
+  padding: theme.spacing(0, 0, 0, 5),
   [theme.breakpoints.up('lg')]: {
     minHeight: HEADER_DESKTOP,
     padding: theme.spacing(0, 5),
@@ -46,10 +51,12 @@ export default function Header({ onOpenNav }) {
           }}
         />
         <div>
-          DB Zion
+          <Typography variant="h5">
+            DB Zion
+          </Typography>
         </div>
-        <Button onClick={onOpenNav}>
-          HumberGerIcon
+        <Button onClick={onOpenNav} sx={{ width: '1/6', height: '50%' }}>
+          <MenuBtn className={styles.menu} />
         </Button>
       </StyledToolbar>
     </StyledRoot>

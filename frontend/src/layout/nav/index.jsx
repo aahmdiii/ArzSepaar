@@ -12,7 +12,7 @@ import Scrollbar from './scrollbar';
 import NavSection from './nav-section';
 //
 import { navConfig, navConfigSetting } from './config';
-
+import { ReactComponent as CloseMenu } from '../../media/svg/close-menu.svg';
 // ----------------------------------------------------------------------
 
 const NAV_WIDTH = 385;
@@ -44,13 +44,20 @@ export default function Nav({ openNav, onCloseNav }) {
     <Scrollbar
       sx={styleForContent}
     >
-      <Typography component="div">
-        <Box sx={{
-          fontSize: 'h4.fontSize', pt: 2, px: 2.5, display: 'inline-flex', fontWeight: 'bold',
+      <Typography
+        component="div"
+        sx={{
+          fontSize: 'h4.fontSize', pt: 2, px: 2.5, display: 'inline-flex', fontWeight: 'bold', justifyContent: 'space-between',
         }}
-        >
+      >
+        <Box>
           Zion
         </Box>
+        { !isDesktop && (
+          <Box onClick={() => onCloseNav()}>
+            <CloseMenu />
+          </Box>
+        ) }
       </Typography>
 
       <NavSection data={navConfig} />
@@ -112,11 +119,9 @@ export default function Nav({ openNav, onCloseNav }) {
         <Drawer
           open={openNav}
           onClose={onCloseNav}
+          anchor="bottom"
           ModalProps={{
             keepMounted: true,
-          }}
-          PaperProps={{
-            sx: { width: NAV_WIDTH },
           }}
         >
           {renderContent}
