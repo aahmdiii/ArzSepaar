@@ -1143,14 +1143,7 @@ class Payment(BaseAbstractModel):
             # "NEW" to "PENDING"
             invoice.status = Invoice.Status.PENDING
             invoice.save()
-        elif self.confirmed_at:
-            transaction_ = self.transactions.get(type=Transaction.Type.DEPOSIT)
-            InternalTransaction.add_deposit(
-                amount=(transaction_.amount - (self.fee + self.commission)),
-                shop=self.invoice.shop,
-                currency=self.currency,
-                transaction=transaction_,
-            )
+
         invoice.update_status()
         super().save(*args, **kwargs)
 
@@ -1248,6 +1241,22 @@ class Payment(BaseAbstractModel):
             except (IntegrityError, DustTransaction):
                 pass
         self.save()
+
+    def extract_internal_transactions(self):
+        if self.method == Payment.Method.MOCK:
+            return
+
+        transaction_ = self.transactions.filter(type=Transaction.Type.DEPOSIT)
+        if transaction_.exists():
+            transaction_ = transaction_.first()
+            InternalTransaction.add_deposit(
+                amount=(transaction_.amount - (self.fee + self.commission)),
+                shop=self.invoice.shop,
+                currency=self.currency,
+                transaction=transaction_,
+            )
+            self.confirmed_at = timezone.now()
+            self.save()
 
     @property
     def real_fee(self) -> int:
@@ -1494,9 +1503,12 @@ class Block(BaseAbstractModel):
                                 completed = True
                         if completed:
                             if tx["height"] == transaction_.height:
-                                payment.confirmed_at = timezone.now()
+
                                 if not payment.invoice.fixed_rate:
                                     payment.fee = payment.real_fee
+
+                                payment.extract_internal_transactions()
+
                             else:
                                 payment.rejected_at = timezone.now()
                             payment.save()

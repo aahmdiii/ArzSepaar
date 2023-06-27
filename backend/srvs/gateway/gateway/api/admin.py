@@ -1,6 +1,7 @@
 from django.contrib import admin, messages
 from django.contrib.admin import DateFieldListFilter
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
+from django.db import IntegrityError
 from django.db.models import QuerySet
 from django.utils.html import format_html
 
@@ -126,6 +127,7 @@ class PaymentAdmin(admin.ModelAdmin):
     ordering = ("-created_at",)
     actions = [
         "extract_transactions",
+        "extract_internal_transactions",
         "transfer_transactions",
         "loan_transactions",
         "repay_transactions",
@@ -156,6 +158,14 @@ class PaymentAdmin(admin.ModelAdmin):
                 messages.warning(request, str(e))
             except Exception as e:
                 messages.error(request, str(e))
+
+    @admin.action(description="extract internal-transactions")
+    def extract_internal_transactions(self, request, queryset: QuerySet):
+        for payment in queryset:
+            try:
+                payment.extract_internal_transactions()
+            except IntegrityError as e:
+                messages.warning(request, str(e))
 
     @admin.action(description="transfer transactions")
     def transfer_transactions(self, request, queryset: QuerySet):
