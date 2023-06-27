@@ -30,7 +30,7 @@ class ShopViewSetTestCase(APITestCase):
         "api_generated.json",
     ]
 
-    @patch('backend.srvs.gateway.gateway.account.signals.get_client_ip')
+    @patch('backend.srvs.gateway.gateway.api.signals.get_client_ip')
     def setUp(self, mock_get_client_ip):
         self.client = APIClient()
 

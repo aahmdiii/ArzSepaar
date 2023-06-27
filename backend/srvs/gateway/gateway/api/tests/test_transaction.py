@@ -22,7 +22,7 @@ from backend.srvs.gateway.gateway.api.serializers import (
 
 class TransactionViewSetTestCase(APITestCase):
     fixtures = [
-        "account_users.json",
+        "api_users.json",
         "api_shops.json",
         "api_generated.json",
         "api_real.json",

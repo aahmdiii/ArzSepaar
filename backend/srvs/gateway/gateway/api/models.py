@@ -23,6 +23,7 @@ from django.db.models import (
     Count,
     DateTimeField,
     DecimalField,
+    EmailField,
     F,
     ForeignKey,
     IntegerChoices,
@@ -36,6 +37,7 @@ from django.db.models import (
     SmallIntegerField,
     Sum,
     TextField,
+    UniqueConstraint,
     URLField,
     UUIDField,
     Value,
@@ -73,6 +75,11 @@ from backend.srvs.gateway.gateway.api.utils import random_reference
 from backend.types import HeightTransaction
 
 hooker = HookerClient(rabbit_url=RABBIT_URL, queue=HOOKER_QUEUE)
+AFFILIATION_REWARD_RATE = {
+    1: 40,
+    2: 9,
+    3: 1,
+}
 
 
 class BaseAbstractModel(Model):
@@ -95,6 +102,111 @@ class BaseAbstractModel(Model):
         abstract = True
 
 
+class User(AbstractUser):
+    id: UUIDField = UUIDField(
+        primary_key=True,
+        default=uuid4,
+        editable=False,
+        db_index=True,
+    )
+    phone: BigIntegerField = BigIntegerField(
+        null=True, validators=[MaxValueValidator(1e16), MinValueValidator(1)],
+    )
+    allowed_ip: CharField = CharField(max_length=39, null=True)
+    company: CharField = CharField(max_length=50, null=False, default="")
+    referral_link: ForeignKey[ReferralLink] = ForeignKey(
+        to="ReferralLink",
+        on_delete=RESTRICT,
+        related_name="registered_users",
+        db_index=True,
+        null=True,
+    )
+
+    @property
+    def referral_links(self) -> ForeignKey[list[ReferralLink]]:
+        raise NotImplementedError
+
+    def save(self, *args, **kwargs) -> None:
+        self.username = self.email
+        super().save(*args, **kwargs)
+
+    def affiliate_total(self) -> [float, int]:
+        internal_txs: QuerySet[UserTransaction] = UserTransaction.objects.filter(
+            user=self,
+            type=InternalTransaction.Type.Deposit,
+        )
+        return InternalTransaction.transactions_accumulated(internal_txs), internal_txs.count()
+
+    def affiliate_withdrew(self) -> float:
+        internal_txs: QuerySet[UserTransaction] = UserTransaction.objects.filter(
+            user=self,
+            type=InternalTransaction.Type.Withdraw,
+        )
+        return InternalTransaction.transactions_accumulated(internal_txs)
+
+    def affiliate_expected(self) -> float:
+        until = timezone.now().date()
+        since = until - timedelta(days=30)
+
+        internal_txs: QuerySet[UserTransaction] = UserTransaction.objects.filter(
+            user=self,
+            type=InternalTransaction.Type.Deposit,
+        )
+
+        internal_txs = internal_txs.annotate(
+            date=Trunc("created_at", "day"),
+        ).filter(
+            date__gte=since,
+            date__lte=until,
+        )
+
+        total = InternalTransaction.transactions_accumulated(internal_txs)
+        total = 5 * 12 * total
+
+        return total
+
+    def affiliate_incomes(
+        self,
+        since=None,
+        until=None,
+        reference=None,
+        amount=None,
+        email=None,
+    ) -> QuerySet[UserTransaction]:
+
+        internal_txs: QuerySet[UserTransaction] = UserTransaction.objects.filter(
+            user=self,
+            type=InternalTransaction.Type.Deposit,
+        ).order_by("-created_at")
+
+        internal_txs_filtered = internal_txs
+        if reference:
+            internal_txs_filtered = internal_txs_filtered.filter(transaction__payment__invoice__reference=reference)
+        if amount:
+            internal_txs_filtered = internal_txs_filtered.filter(amount=amount)
+        if email:
+            internal_txs_filtered = internal_txs_filtered.filter(email=email)
+        if since or until:
+            internal_txs_filtered = internal_txs_filtered.annotate(
+                date=Trunc("created_at", "day"),
+            )
+            if since:
+                internal_txs_filtered = internal_txs_filtered.filter(
+                    date__gte=since,
+                )
+
+            if until:
+                internal_txs_filtered = internal_txs_filtered.filter(
+                    date__lte=until,
+                )
+
+        internal_txs_annotated = internal_txs_filtered.annotate(
+            amount=InternalTransaction.estimated_value_calculator(),
+        )
+
+        return internal_txs_annotated
+
+
 class ReferralLink(BaseAbstractModel):
     class PageType(IntegerChoices):
         WEBSITE: int = 1
@@ -113,6 +225,9 @@ class ReferralLink(BaseAbstractModel):
         db_index=True,
     )
 
+    class Meta:
+        ordering = ["-created_at"]
+
     @property
     def standard_page(self) -> str:
         page = None
@@ -121,31 +236,6 @@ class ReferralLink(BaseAbstractModel):
             if value == self.page:
                 page = name.upper()
         return page
-
-
-class User(AbstractUser):
-    id: UUIDField = UUIDField(
-        primary_key=True,
-        default=uuid4,
-        editable=False,
-        db_index=True,
-    )
-    phone: BigIntegerField = BigIntegerField(
-        null=True, validators=[MaxValueValidator(1e16), MinValueValidator(1)],
-    )
-    allowed_ip: CharField = CharField(max_length=39, null=True)
-    company: CharField = CharField(max_length=50, null=False, default="")
-    referral_link: ForeignKey[ReferralLink] = ForeignKey(
-        to=ReferralLink,
-        on_delete=RESTRICT,
-        related_name="registered_users",
-        db_index=True,
-        null=True,
-    )
-
-    def save(self, *args, **kwargs) -> None:
-        self.username = self.email
-        super().save(*args, **kwargs)
 
 
 class Session(BaseAbstractModel):
@@ -1249,12 +1339,23 @@ class Payment(BaseAbstractModel):
         transaction_ = self.transactions.filter(type=Transaction.Type.DEPOSIT)
         if transaction_.exists():
             transaction_ = transaction_.first()
-            InternalTransaction.add_deposit(
+            ShopTransaction.add_deposit(
                 amount=(transaction_.amount - (self.fee + self.commission)),
                 shop=self.invoice.shop,
                 currency=self.currency,
                 transaction=transaction_,
             )
+
+            commission_value_in_dollars = (
+                (self.commission * self.currency.coin.price) / 10 ** (self.currency.coin.decimals - PRICE_DECIMALS)
+            )
+
+            UserTransaction.add_deposit(
+                amount=commission_value_in_dollars,
+                shop=self.invoice.shop,
+                transaction=transaction_,
+            )
+
             self.confirmed_at = timezone.now()
             self.save()
 
@@ -1515,11 +1616,12 @@ class Block(BaseAbstractModel):
 
 
 class InternalTransaction(BaseAbstractModel):
+    class Meta:
+        abstract = True
+
     class Type(IntegerChoices):
         Deposit: int = 1
         Withdraw: int = 2
-        Affiliate: int = 3
-        Affiliate_Withdraw: int = 4
 
     amount: DecimalField[decimal] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
@@ -1532,31 +1634,8 @@ class InternalTransaction(BaseAbstractModel):
     transaction: ForeignKey[Transaction] = ForeignKey(
         to=Transaction,
         on_delete=RESTRICT,
-        related_name="transactions",
         db_index=True,
         null=True,
-        unique=True,
-    )
-
-    shop: ForeignKey[Shop] = ForeignKey(
-        to=Shop,
-        on_delete=RESTRICT,
-        related_name="shops",
-        db_index=True,
-        null=True,
-    )
-    user: ForeignKey[User] = ForeignKey(
-        to=User,
-        on_delete=RESTRICT,
-        related_name="users",
-        db_index=True,
-        null=True,
-    )
-    currency: ForeignKey[Currency] = ForeignKey(
-        to=Currency,
-        on_delete=RESTRICT,
-        related_name="currencies",
-        db_index=True,
     )
 
     @classmethod
@@ -1570,8 +1649,46 @@ class InternalTransaction(BaseAbstractModel):
         ) / (10 ** PRICE_DECIMALS)
 
     @staticmethod
+    def annotate_estimated_value(transactions: QuerySet[InternalTransaction]) -> QuerySet[InternalTransaction]:
+        internal_txs_annotated = transactions.annotate(
+            estimated_price=InternalTransaction.estimated_value_calculator(),
+        )
+        return internal_txs_annotated
+
+    @staticmethod
+    def transactions_accumulated(transactions: QuerySet[InternalTransaction]) -> float:
+        internal_txs_annotated = InternalTransaction.annotate_estimated_value(transactions)
+        internal_txs_grouped_by = internal_txs_annotated.aggregate(total=Sum("estimated_price"))
+        total = 0
+        if internal_txs_grouped_by["total"]:
+            total = internal_txs_grouped_by["total"]
+
+        return total
+
+
+class ShopTransaction(InternalTransaction):
+    class Meta:
+        constraints = [
+            UniqueConstraint(fields=["transaction" ], name="unique_transaction"),
+        ]
+
+    shop: ForeignKey[Shop] = ForeignKey(
+        to=Shop,
+        on_delete=RESTRICT,
+        related_name="shops",
+        db_index=True,
+        null=True,
+    )
+    currency: ForeignKey[Currency] = ForeignKey(
+        to=Currency,
+        on_delete=RESTRICT,
+        related_name="currencies",
+        db_index=True,
+    )
+
+    @staticmethod
     def add_deposit(amount: int, shop: Shop, currency: Currency, transaction: Transaction = None):
-        input_tx: InternalTransaction = InternalTransaction(
+        input_tx: ShopTransaction = ShopTransaction(
             amount=amount,
             type=InternalTransaction.Type.Deposit,
             shop=shop,
@@ -1579,3 +1696,41 @@ class InternalTransaction(BaseAbstractModel):
             transaction=transaction,
         )
         input_tx.save()
+
+
+class UserTransaction(InternalTransaction):
+    class Meta:
+        unique_together = ("transaction", "user")
+
+    user: ForeignKey[User] = ForeignKey(
+        to=User,
+        on_delete=RESTRICT,
+        related_name="users",
+        db_index=True,
+        null=True,
+    )
+    level: SmallIntegerField = SmallIntegerField(null=True, blank=True)
+    email: EmailField = EmailField(null=True, blank=True)
+
+    @staticmethod
+    def add_deposit(amount: int, shop: Shop, transaction: Transaction = None):
+        max_levels = max(list(AFFILIATION_REWARD_RATE.keys()))
+
+        level = 1
+        current_user = shop.owner
+        while level <= max_levels:
+            referral_link = current_user.referral_link
+            if not referral_link:
+                break
+
+            input_tx: UserTransaction = UserTransaction(
+                amount=amount * AFFILIATION_REWARD_RATE[level],
+                type=InternalTransaction.Type.Deposit,
+                user=referral_link.owner,
+                transaction=transaction,
+                level=level,
+                affiliate_email=shop.owner.email,
+            )
+            input_tx.save()
+            level += 1
+            current_user = referral_link.owner

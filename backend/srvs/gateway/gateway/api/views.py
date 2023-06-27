@@ -86,6 +86,9 @@ from backend.srvs.gateway.gateway.api.serializers import (
     PublicPaymentSerializer,
     PublicShopCurrencySerializer,
     ReferralLinkSerializer,
+    SelfAffiliateIncomeFilterSerializer,
+    SelfAffiliateIncomeSerializer,
+    SelfAffiliateStatsSerializer,
     SelfInvoiceSerializer,
     SelfPaymentSerializer,
     SelfShopBalanceSerializer,
@@ -177,69 +180,6 @@ def calculate_total_transactions_income(shop_id: str) -> int:
 
 
 # endregion
-
-class SelfSessionViewSet(ReadOnlyModelViewSet):
-    permission_classes = [IsAuthenticated]
-    throttle_scope = "self"
-    serializer_class = SessionSerializer
-
-    def get_queryset(self) -> QuerySet:
-        user = self.request.user
-        return Session.objects.filter(user=user).all()
-
-
-class SelfReferralLinkViewSet(
-    RetrieveModelMixin,
-    ListModelMixin,
-    CreateModelMixin,
-    GenericViewSet,
-):
-    permission_classes = [IsAuthenticated]
-    throttle_scope = "self"
-    serializer_class = ReferralLinkSerializer
-
-    def get_queryset(self) -> QuerySet:
-        user = self.request.user
-        return ReferralLink.objects.filter(owner=user).all()
-
-
-class SelfUserViewSet(ReadOnlyModelViewSet):
-    permission_classes = [IsAuthenticated]
-    throttle_scope = "self"
-    serializer_class = UserSerializer
-
-    def get_queryset(self) -> QuerySet:
-        user = self.request.user
-        return User.objects.filter(id=user.id).all()
-
-    def list(self, request: Request, *args, **kwargs) -> Response:
-        serializer = SelfUserSerializer(self.get_queryset(), many=True)
-        return Response(serializer.data)
-
-    @action(
-        methods=["post"],
-        detail=False,
-        serializer_class=SelfUpdateUserSerializer,
-        url_path="update-with-password",
-        permission_classes=[IsAuthenticated, WithPasswordPermission],
-    )
-    def update_with_password(self, request: Request) -> Response:
-        serializer = SelfUpdateUserSerializer(data=request.data, context={"request": request})
-        serializer.is_valid(raise_exception=True)
-        instance = serializer.save(user_id=request.user.id)
-        result_serializer = UserSerializer(instance)
-        return Response(result_serializer.data, status=status.HTTP_200_OK)
-
-    @action(
-        methods=["post"],
-        detail=False,
-        url_path="generate-token",
-    )
-    def generate_token(self, request) -> JsonResponse:
-        Token.objects.filter(user_id=request.user.pk).delete()
-        token = Token.objects.create(user_id=request.user.pk)
-
-        return JsonResponse({"token": token.key})
 
 
 # region Core
@@ -540,6 +480,120 @@ class PublicCurrencyViewSet(ReadOnlyModelViewSet):
 
 
 # region Selves
+
+class SelfUserViewSet(ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated]
+    throttle_scope = "self"
+    serializer_class = UserSerializer
+
+    def get_queryset(self) -> QuerySet:
+        user = self.request.user
+        return User.objects.filter(id=user.id).all()
+
+    def list(self, request: Request, *args, **kwargs) -> Response:
+        serializer = SelfUserSerializer(self.get_queryset(), many=True)
+        return Response(serializer.data)
+
+    @action(
+        methods=["post"],
+        detail=False,
+        serializer_class=SelfUpdateUserSerializer,
+        url_path="update-with-password",
+        permission_classes=[IsAuthenticated, WithPasswordPermission],
+    )
+    def update_with_password(self, request: Request) -> Response:
+        serializer = SelfUpdateUserSerializer(data=request.data, context={"request": request})
+        serializer.is_valid(raise_exception=True)
+        instance = serializer.save(user_id=request.user.id)
+        result_serializer = UserSerializer(instance)
+        return Response(result_serializer.data, status=status.HTTP_200_OK)
+
+    @action(
+        methods=["post"],
+        detail=False,
+        url_path="generate-token",
+    )
+    def generate_token(self, request) -> JsonResponse:
+        Token.objects.filter(user_id=request.user.pk).delete()
+        token = Token.objects.create(user_id=request.user.pk)
+
+        return JsonResponse({"token": token.key})
+
+
+class SelfAffiliationViewSet(GenericViewSet):
+    permission_classes = [IsAuthenticated]
+    throttle_scope = "self"
+
+    @action(
+        methods=["get"],
+        detail=False,
+        serializer_class=SelfAffiliateStatsSerializer,
+        url_path="stats",
+    )
+    def stats(self, request: Request) -> Response:
+        user: User = User.objects.get(id=request.user)
+        total, referral_count = user.affiliate_total()
+        withdrawals = user.affiliate_withdrew()
+        expected = user.affiliate_expected()
+
+        referral_link = user.referral_links.first()
+
+        result_serializer = SelfAffiliateStatsSerializer(
+            {
+                "total": total,
+                "balance": total - withdrawals,
+                "expected": expected,
+                "referral_count": referral_count,
+                "referral_link": referral_link,
+            },
+        )
+        return Response(result_serializer.data)
+
+    @action(
+        methods=["get"],
+        detail=False,
+        serializer_class=SelfAffiliateIncomeSerializer,
+        url_path="incomes",
+    )
+    def incomes(self, request: Request) -> Response:
+        query_params_serializer: SelfAffiliateIncomeFilterSerializer = SelfAffiliateIncomeFilterSerializer(
+            data=request.query_params,
+        )
+        query_params_serializer.is_valid(raise_exception=True)
+
+        user: User = User.objects.get(id=request.user)
+        txs = user.affiliate_incomes(
+            reference=query_params_serializer.reference,
+            amount=query_params_serializer.amount,
+            email=query_params_serializer.email,
+        )
+
+        return Response(SelfAffiliateStatsSerializer(txs, many=True).data)
+
+
+class SelfSessionViewSet(ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated]
+    throttle_scope = "self"
+    serializer_class = SessionSerializer
+
+    def get_queryset(self) -> QuerySet:
+        user = self.request.user
+        return Session.objects.filter(user=user).all()
+
+
+class SelfReferralLinkViewSet(
+    RetrieveModelMixin,
+    ListModelMixin,
+    CreateModelMixin,
+    GenericViewSet,
+):
+    permission_classes = [IsAuthenticated]
+    throttle_scope = "self"
+    serializer_class = ReferralLinkSerializer
+
+    def get_queryset(self) -> QuerySet:
+        user = self.request.user
+        return ReferralLink.objects.filter(owner=user).all()
 
 
 class SelfInvoiceViewSet(ReadOnlyModelViewSet):

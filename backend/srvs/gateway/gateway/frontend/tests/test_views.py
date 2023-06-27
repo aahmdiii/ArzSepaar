@@ -9,7 +9,7 @@ from django.test import (
 )
 from django.urls import reverse
 
-from backend.srvs.gateway.gateway.account.models import User
+from backend.srvs.gateway.gateway.api.models import User
 
 
 class TestViews(TestCase):

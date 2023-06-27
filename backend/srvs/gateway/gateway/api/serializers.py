@@ -51,40 +51,20 @@ from backend.srvs.gateway.gateway.api.settings import (
 )
 
 
-class SessionSerializer(ModelSerializer):
+class EmptySerializer(Serializer):
+    pass
+
+
+class BaseSerializer(ModelSerializer):
+    created_at: DateTimeField = DateTimeField(read_only=True)
+    modified_at: DateTimeField = DateTimeField(read_only=True)
+
     class Meta:
-        model = Session
         fields = [
             "id",
             "created_at",
-            "ip_address",
-            "user",
+            "modified_at",
         ]
-
-
-class ReferralLinkSerializer(ModelSerializer):
-    standard_page: CharField = CharField(
-        read_only=True,
-    )
-    page: ChoiceField = ChoiceField(
-        choices=ReferralLink.PageType,
-        write_only=True,
-    )
-
-    class Meta:
-        model = ReferralLink
-        fields = [
-            "id",
-            "created_at",
-            "name",
-            "page",
-            "standard_page",
-        ]
-
-    def create(self, validated_data):
-        user = User.objects.get(id=self.context["request"].user.id)
-        validated_data["owner"] = user
-        return ReferralLink.objects.create(**validated_data)
 
 
 class UserSerializer(ModelSerializer):
@@ -134,16 +114,81 @@ class SelfUpdateUserSerializer(Serializer):
         return user
 
 
-class BaseSerializer(ModelSerializer):
-    created_at: DateTimeField = DateTimeField(read_only=True)
-    modified_at: DateTimeField = DateTimeField(read_only=True)
+class SelfAffiliateStatsSerializer(Serializer):
+    balance: FloatField = FloatField()
+    total: FloatField = FloatField()
+    expected: FloatField = FloatField()
+    referral_count: IntegerField = IntegerField()
+    referral_link: CharField = CharField()
+
+
+class SelfAffiliateIncomeFilterSerializer(Serializer):
+    since = DateField(default=None)
+    until = DateField(default=None)
+    reference = UUIDField(default=None)
+    amount = FloatField(default=None)
+    email = EmailField(default=None)
+
+
+class SelfAffiliateIncomeSerializer(Serializer):
+    amount: FloatField = FloatField()
+    email: CharField = CharField()
 
     class Meta:
+        model = Transaction
         fields = [
             "id",
             "created_at",
-            "modified_at",
+            "amount",
+            "email",
         ]
+
+
+class SelfAffiliateReferralFilterSerializer(Serializer):
+    level: IntegerField = IntegerField()
+    email: CharField = CharField()
+
+
+class SelfAffiliateReferralSerializer(Serializer):
+    level: IntegerField = IntegerField()
+    email: CharField = CharField()
+    count: IntegerField = IntegerField()
+
+
+class SessionSerializer(ModelSerializer):
+    class Meta:
+        model = Session
+        fields = [
+            "id",
+            "created_at",
+            "ip_address",
+            "user",
+        ]
+
+
+class ReferralLinkSerializer(ModelSerializer):
+    standard_page: CharField = CharField(
+        read_only=True,
+    )
+    page: ChoiceField = ChoiceField(
+        choices=ReferralLink.PageType,
+        write_only=True,
+    )
+
+    class Meta:
+        model = ReferralLink
+        fields = [
+            "id",
+            "created_at",
+            "name",
+            "page",
+            "standard_page",
+        ]
+
+    def create(self, validated_data):
+        user = User.objects.get(id=self.context["request"].user.id)
+        validated_data["owner"] = user
+        return ReferralLink.objects.create(**validated_data)
 
 
 class BaseInvoiceSerializer(Serializer):
@@ -159,10 +204,6 @@ class BaseInvoiceSerializer(Serializer):
     order_id: CharField = CharField(read_only=True)
     currency: CharField = CharField(source="currency.name")
     reference: CharField = CharField(read_only=True)
-
-
-class EmptySerializer(Serializer):
-    pass
 
 
 # region Core

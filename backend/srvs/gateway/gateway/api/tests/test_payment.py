@@ -12,7 +12,7 @@ from rest_framework.test import (
     APIClient,
 )
 
-from backend.srvs.gateway.gateway.account.models import User
+from backend.srvs.gateway.gateway.api.models import User
 from backend.srvs.gateway.gateway.api.models import Payment
 from backend.srvs.gateway.gateway.api.serializers import (
     PaymentSerializer,
@@ -25,7 +25,7 @@ TEST_DATA_DIR = os.path.join(TESTS_DIR, 'test_data')
 
 class PaymentViewSetTestCase(APITestCase):
     fixtures = [
-        "account_users.json",
+        "api_users.json",
         "api_shops.json",
         "api_generated.json",
     ]
@@ -85,7 +85,7 @@ class PaymentViewSetTestCase(APITestCase):
     def test_self_list_payment(self):
         self.user = User.objects.get(username="max@zion.ae")
 
-        with patch('backend.srvs.gateway.gateway.account.signals.get_client_ip') as mock_get_client_ip:
+        with patch('backend.srvs.gateway.gateway.api.signals.get_client_ip') as mock_get_client_ip:
             mock_get_client_ip.return_value = "localhost"
             self.client.force_login(user=self.user)
 
@@ -104,7 +104,7 @@ class PaymentViewSetTestCase(APITestCase):
     def test_self_retrieve_payment(self):
         self.user = User.objects.get(username="max@zion.ae")
 
-        with patch('backend.srvs.gateway.gateway.account.signals.get_client_ip') as mock_get_client_ip:
+        with patch('backend.srvs.gateway.gateway.api.signals.get_client_ip') as mock_get_client_ip:
             mock_get_client_ip.return_value = "localhost"
             self.client.force_login(user=self.user)
 

@@ -1,6 +1,6 @@
 [
   {
-    "model": "crypto.invoice",
+    "model": "api.invoice",
     "pk": "495fa7d0-a523-46d5-8691-c1e196a91ae0",
     "fields": {
       "created_at": "2023-05-31T21:00:10.769142Z",
@@ -25,7 +25,7 @@
     }
   },
   {
-    "model": "crypto.invoice",
+    "model": "api.invoice",
     "pk": "cf7448aa-db87-41ac-bbe7-119bbd5ee0d1",
     "fields": {
       "created_at": "2023-03-22T18:03:45.684923Z",
@@ -50,7 +50,7 @@
     }
   },
   {
-    "model": "crypto.invoice",
+    "model": "api.invoice",
     "pk": "8a32f907-5351-49a4-91fa-43a9fdaccc9d",
     "fields": {
       "created_at": "2023-04-18T21:59:28.534037Z",
@@ -75,7 +75,7 @@
     }
   },
   {
-    "model": "crypto.payment",
+    "model": "api.payment",
     "pk": "68b1f618-ad91-43f6-8346-a4ab2441a9bb",
     "fields": {
       "created_at": "2023-05-31T21:01:56.801085Z",
@@ -101,7 +101,7 @@
     }
   },
   {
-    "model": "crypto.payment",
+    "model": "api.payment",
     "pk": "b7011aed-9a15-42bd-a76a-25bc081baae9",
     "fields": {
       "created_at": "2023-05-31T21:01:56.801085Z",
@@ -127,7 +127,7 @@
     }
   },
   {
-    "model": "crypto.payment",
+    "model": "api.payment",
     "pk": "a74ac31c-51a8-4872-990d-c924b931938e",
     "fields": {
       "created_at": "2023-04-18T21:59:38.081769Z",
