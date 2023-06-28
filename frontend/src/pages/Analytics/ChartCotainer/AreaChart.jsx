@@ -5,6 +5,11 @@ export default function AreaChart({ xAxis, yAxis }) {
   const options = {
     grid: {
       show: true,
+      width: '90%',
+      height: '80%',
+      top: '10%',
+      left: '5%',
+      position: 'center',
     },
     tooltip: {
       backgroundColor: '#0F172A',
@@ -23,6 +28,7 @@ export default function AreaChart({ xAxis, yAxis }) {
       position: 'right',
     },
     series: [{
+      position: 'center',
       data: yAxis,
       name: yAxis,
       type: 'line',
@@ -40,7 +46,7 @@ export default function AreaChart({ xAxis, yAxis }) {
   return (
     <ReactEcharts
       option={options}
-      style={{ height: '372px', width: '100%', border: '1px' }}
+      style={{ height: '400px', width: '100%' }}
       className="chart"
     />
   );

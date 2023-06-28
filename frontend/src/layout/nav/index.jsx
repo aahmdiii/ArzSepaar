@@ -1,3 +1,4 @@
+/* eslint-disable */
 import PropTypes from 'prop-types';
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
@@ -18,6 +19,17 @@ import { ReactComponent as CloseMenu } from '../../media/svg/close-menu.svg';
 const NAV_WIDTH = 385;
 
 // ----------------------------------------------------------------------
+
+const LangButton = {
+  color: '#28D139',
+  borderColor: '#28D139',
+  borderRadius: 2.5,
+  lineHeight: 1.1,
+  paddingTop: 1.2,
+  '&:hover': {
+    borderColor: '#28D139',
+  },
+};
 
 const styleForContent = {
   height: 1,
@@ -47,7 +59,12 @@ export default function Nav({ openNav, onCloseNav }) {
       <Typography
         component="div"
         sx={{
-          fontSize: 'h4.fontSize', pt: 2, px: 2.5, display: 'inline-flex', fontWeight: 'bold', justifyContent: 'space-between',
+          fontSize: 'h4.fontSize',
+          pt: 2,
+          px: 2.5,
+          display: 'inline-flex',
+          fontWeight: 'bold',
+          justifyContent: 'space-between',
         }}
       >
         <Box>
@@ -63,7 +80,10 @@ export default function Nav({ openNav, onCloseNav }) {
       <NavSection data={navConfig} />
 
       <Box sx={{
-        flexGrow: 1, display: 'flex', flexDirection: 'column', placeContent: 'end',
+        flexGrow: 1,
+        display: 'flex',
+        flexDirection: 'column',
+        placeContent: 'end',
       }}
       >
         <NavSection data={navConfigSetting} />
@@ -78,7 +98,7 @@ export default function Nav({ openNav, onCloseNav }) {
             <Button
               gutterBottom
               variant="outlined"
-              sx={{ color: '#28D139', borderColor: '#28D139', borderRadius: 3 }}
+              sx={LangButton}
             >
               English
             </Button>

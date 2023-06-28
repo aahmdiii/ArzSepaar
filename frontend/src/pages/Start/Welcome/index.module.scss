@@ -66,6 +66,8 @@
 }
 
 .img {
+  min-width: 1.5rem;
+  max-width: 1.5rem;
   fill: var(--accent-color);
   margin: 0 10px 0 0;
 }
