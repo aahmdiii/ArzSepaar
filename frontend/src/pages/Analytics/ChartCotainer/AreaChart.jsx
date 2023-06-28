@@ -3,7 +3,15 @@ import ReactEcharts from 'echarts-for-react';
 
 export default function AreaChart({ xAxis, yAxis }) {
   const options = {
-    tooltip: {},
+    grid: {
+      show: true,
+    },
+    tooltip: {
+      backgroundColor: '#0F172A',
+      textStyle: {
+        color: '#E2E8F0',
+      },
+    },
     xAxis: {
       data: xAxis,
     },
@@ -16,7 +24,7 @@ export default function AreaChart({ xAxis, yAxis }) {
     },
     series: [{
       data: yAxis,
-      name: 'Sales',
+      name: yAxis,
       type: 'line',
       smooth: true,
       itemStyle: {

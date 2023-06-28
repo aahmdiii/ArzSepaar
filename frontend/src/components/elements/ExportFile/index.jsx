@@ -2,9 +2,9 @@ import React from 'react';
 import { jsPDF as JsPDF } from 'jspdf';
 import 'jspdf-autotable';
 import * as XLSX from 'xlsx';
-import { getInvoices } from '../../../../../../apis';
+import { getInvoices } from '../../../apis';
 import styles from './index.module.scss';
-import { COIN_STATUS, FEE_PAID_BY_USER_KEY, FIXED_RATE_KEY } from '../../../../../../configs/consts';
+import { COIN_STATUS, FEE_PAID_BY_USER_KEY, FIXED_RATE_KEY } from '../../../configs/consts';
 
 export default function ExportFile({
   shop,

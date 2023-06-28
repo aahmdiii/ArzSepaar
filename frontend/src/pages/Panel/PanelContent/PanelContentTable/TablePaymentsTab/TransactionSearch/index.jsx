@@ -3,7 +3,7 @@ import styles from './index.module.scss';
 import SearchBox from '../../../../../../components/elements/SearchBox';
 import Button from '../../../../../../components/elements/Button';
 import download from '../../../../../../media/svg/green-download.svg';
-import ExportFile from '../ExportFile';
+import ExportFile from '../../../../../../components/elements/ExportFile';
 import DropDownMenu from '../../../DropDownMenu';
 import { FEE_PAID_BY_USER, FIXED_RATE, PAYMENTS_STATUS_OPTIONS } from '../../../../../../configs/consts';
 import { ReactComponent as Close } from '../../../../../../media/svg/close-menu.svg';

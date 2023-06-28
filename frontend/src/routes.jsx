@@ -8,6 +8,9 @@ import Analytics from './pages/Analytics';
 import PanelContentAccount from './pages/Account';
 import Start from './pages/Start';
 import Affiliate from './pages/Affiliate';
+import SelectShop from './pages/SelectShop';
+import PaymentDetails from './pages/PaymentDetails';
+import Invoice from './pages/Invoice';
 
 export default function Router() {
   const routes = useRoutes([
@@ -25,6 +28,18 @@ export default function Router() {
         { path: 'affiliate', element: <Affiliate /> },
         { path: '*', element: <Navigate to="/404" replace /> },
       ],
+    },
+    {
+      path: 'pay',
+      element: <SelectShop />,
+    },
+    {
+      path: 'payment',
+      element: <PaymentDetails />,
+    },
+    {
+      path: 'Invoice',
+      element: <Invoice />,
     },
   ]);
   return routes;

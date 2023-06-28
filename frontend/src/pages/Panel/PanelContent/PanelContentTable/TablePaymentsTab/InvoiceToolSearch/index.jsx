@@ -3,7 +3,7 @@ import styles from './index.module.scss';
 import { ReactComponent as Close } from '../../../../../../media/svg/close-menu.svg';
 import SearchBox from '../../../../../../components/elements/SearchBox';
 import download from '../../../../../../media/svg/green-download.svg';
-import ExportFile from '../ExportFile';
+import ExportFile from '../../../../../../components/elements/ExportFile';
 import Button from '../../../../../../components/elements/Button';
 
 export default function InvoiceToolSearch({

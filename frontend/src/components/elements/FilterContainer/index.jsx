@@ -1,12 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import styles from './index.module.scss';
-import SearchBox from '../../../../../components/elements/SearchBox';
-import Button from '../../../../../components/elements/Button';
-import { ReactComponent as Close } from '../../../../../media/svg/close-menu.svg';
-import download from '../../../../../media/svg/green-download.svg';
-import ExportFile from '../../../../Panel/PanelContent/PanelContentTable/TablePaymentsTab/ExportFile';
+import Button from '../Button';
+import { ReactComponent as Close } from '../../../media/svg/close-menu.svg';
+import download from '../../../media/svg/green-download.svg';
+import ExportFile from '../ExportFile';
 
-export default function Search() {
+export default function FilterContainer({ children }) {
   const [style, setStyle] = useState();
   const [filter, setFilter] = useState();
   const refWrapper = useRef();
@@ -30,38 +29,7 @@ export default function Search() {
   return (
     <div className={styles.searchFilterWrapper}>
       <div className={style}>
-        <div className={styles.search}>
-          <div className={styles.searchBox}>
-            <SearchBox
-              placeholder="ID"
-              style={{
-                display: 'flex',
-                flex: 1,
-                marginTop: 10,
-              }}
-            />
-          </div>
-          <div className={styles.searchBox}>
-            <SearchBox
-              placeholder="Amount"
-              style={{
-                display: 'flex',
-                flex: 1,
-                marginTop: 10,
-              }}
-            />
-          </div>
-          <div className={styles.searchBox}>
-            <SearchBox
-              placeholder="Email"
-              style={{
-                display: 'flex',
-                flex: 1,
-                marginTop: 10,
-              }}
-            />
-          </div>
-        </div>
+        {children}
         <div className={styles.close}>
           <button type="button" onClick={() => { setStyle(styles.disable); setFilter(styles.openFilter); }}>
             <Close className={styles.closeImage} />

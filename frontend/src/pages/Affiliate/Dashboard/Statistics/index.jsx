@@ -2,7 +2,9 @@ import React, { useState } from 'react';
 import styles from './index.module.scss';
 import { PROVIDER_AFFILIATE_DASHBOARD } from '../../../../configs/consts';
 import PanelContentTableTab from '../../../../components/elements/PanelContentTableTab';
-import Search from './Search';
+import Income from './Filter/Income';
+import Referrals from './Filter/Referrals';
+import WithdrawalHistory from './Filter/WithdrawalHistory';
 
 export default function Statistics() {
   const [selectedTab, setSelectedTab] = useState(PROVIDER_AFFILIATE_DASHBOARD[0].value);
@@ -12,6 +14,20 @@ export default function Statistics() {
   ).map(
     (option) => option.value,
   ));
+
+  function filter() {
+    if (selectedTab === 'Income') {
+      return (
+        <Income />
+      );
+    }
+    if (selectedTab === 'Referrals') {
+      return (
+        <Referrals />
+      );
+    }
+    return <WithdrawalHistory />;
+  }
   return (
     <div className={styles.container}>
       <div className={styles.wrapper}>
@@ -33,7 +49,7 @@ export default function Statistics() {
           </div>
         </div>
       </div>
-      <Search />
+      {filter()}
     </div>
   );
 }

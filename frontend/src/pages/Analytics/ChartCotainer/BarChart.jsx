@@ -3,7 +3,15 @@ import ReactEcharts from 'echarts-for-react';
 
 export default function BarChart({ xAxis, yAxis }) {
   const options = {
-    tooltip: {},
+    grid: {
+      show: true,
+    },
+    tooltip: {
+      backgroundColor: '#0F172A',
+      textStyle: {
+        color: '#E2E8F0',
+      },
+    },
     xAxis: {
       data: xAxis,
     },
@@ -15,7 +23,7 @@ export default function BarChart({ xAxis, yAxis }) {
       position: 'right',
     },
     series: [{
-      name: 'Sales',
+      name: yAxis,
       type: 'bar',
       data: yAxis,
       barWidth: '10%',
