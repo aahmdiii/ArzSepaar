@@ -17,6 +17,27 @@
                         name="referral"
                         value="{{ form.initial.referral }}"
                 >
+                {% if form.initial.referral %}
+                <label for="id_referral" style="font-size: 10pt">Referral Code</label>
+                <input
+                        id="id_referral"
+                        class="arrival"
+                        type="text"
+                        style="border: none;font-size: 8pt;background-color: #d8e9f0;padding: 5pt;text-align: center;"
+                        value="{{ form.initial.referral }}"
+                        disabled
+                >
+                <label for="id_referral_mail" style="font-size: 10pt">Referral User Email</label>
+                <input
+                        id="id_referral_mail"
+                        class="arrival"
+                        type="text"
+                        style="border: none;font-size: 8pt;background-color: #d8e9f0;padding: 5pt;text-align: center;"
+                        value="{{ form.initial.referral_email }}"
+                        disabled
+                >
+                {% endif %}
+
                 <input
                         id="id_first_name"
                         name="first_name"
