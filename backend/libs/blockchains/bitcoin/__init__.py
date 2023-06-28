@@ -161,7 +161,7 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         return block
 
     def send_tx(
-        self, *, priv_key, sender, receiver, amount, token=None, memo: int = None,
+        self, *, priv_key, sender, receiver, amount, currency=None, memo: int = None,
     ) -> str:
         utxos = self._rest_get(f"v2/utxo/{sender}")
         if len(utxos) == 0:
@@ -291,7 +291,7 @@ class BitcoinAdapter(BlockchainAdapterInterface):
     def _parse_transaction(self, transaction: dict) -> list[HeightTransaction] | None:
         hash_ = transaction["txid"]
         fee = int(transaction["fees"])
-        height = int(transaction["fees"])
+        height = int(transaction["blockHeight"])
         time = int(transaction["blockTime"])
 
         if len(transaction["vin"]) == 0:

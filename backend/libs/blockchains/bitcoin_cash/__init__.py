@@ -91,7 +91,7 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
         return block
 
     def send_tx(
-        self, *, priv_key, sender, receiver, amount, token=None, memo: int = None,
+        self, *, priv_key, sender, receiver, amount, currency=None, memo: int = None,
     ) -> str:
         utxos = self._rest_get(f"v2/utxo/{sender}")
         if len(utxos) == 0:

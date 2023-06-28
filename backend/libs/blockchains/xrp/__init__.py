@@ -70,7 +70,7 @@ class XRPAdapter(BlockchainAdapterInterface):
         sender: str,
         receiver: str,
         amount: int,
-        token: str = None,
+        currency: str = None,
         memo: int = 0,
     ) -> str:
         if not memo:
