@@ -61,7 +61,7 @@ const StyledTableRow = styled(TableRow)(({ status }) => {
 function CustomizedTable({
   rows, rowsForMobile, onAction, itemsPerPage,
 }) {
-  const [page, setPage] = useState(1);
+  const [page] = useState(1);
   const isMobile = useMediaQuery('(max-width:600px)');
   const startIndex = (page - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
@@ -120,6 +120,7 @@ function CustomizedTable({
               <StyledTableRow key={row.id} status={row.status || 'default'}>
                 {columnKeys.map((column) => (
                   <StyledTableCell key={column} className={column === 'status' ? 'status' : ''}>
+                    {/* eslint-disable-next-line no-nested-ternary */}
                     {column === 'Invoice Link' ? (
                       <>
                         {row[column] !== null ? row[column] : '-'}

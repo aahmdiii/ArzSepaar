@@ -17,7 +17,7 @@ const SvgSelector = (img) => {
     analytics: <ChartBarSvg />,
     setting: <CogOutlineSvg />,
     account: <Account />,
-    affiliate: <Affiliate />
+    affiliate: <Affiliate />,
   };
   return svgImages[img];
 };

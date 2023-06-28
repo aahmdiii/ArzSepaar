@@ -3,7 +3,7 @@ import { ReactComponent as ArrowDown } from '../../../media/svg/Arrow-down.svg';
 import styles from './index.module.scss';
 
 export default function DropDownList({
-  title, list, setTitle, id,
+  className, title, list, setTitle, id,
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [headerTitle, setHeaderTitle] = useState(title);
@@ -28,7 +28,7 @@ export default function DropDownList({
   }, [isOpen]);
 
   return (
-    <button type="button" className={styles.wrapper} ref={ddWrapperRef} id={id}>
+    <button type="button" className={`${styles.wrapper} ${className}`} ref={ddWrapperRef} id={id}>
       <button type="button" className={styles.listHead} onClick={() => setIsOpen(!isOpen)}>
         <div>
           <div className={styles.title}>{headerTitle}</div>

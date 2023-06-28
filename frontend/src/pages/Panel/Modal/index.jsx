@@ -3,11 +3,9 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faXmark } from '@fortawesome/free-solid-svg-icons';
 import styles from './index.module.scss';
 
-export default function Modal(props) {
-  const {
-    className, setIsOpen, maxWidth, minWidth, children,
-  } = props;
-
+export default function Modal({
+  className, setIsOpen, maxWidth, minWidth, children,
+}) {
   return (
     <div className={className}>
       <input type="button" className={styles.backDrop} onClick={() => setIsOpen(false)} />

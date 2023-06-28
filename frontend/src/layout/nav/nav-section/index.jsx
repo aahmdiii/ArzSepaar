@@ -1,4 +1,5 @@
 import React from 'react';
+// eslint-disable-next-line import/no-extraneous-dependencies
 import PropTypes from 'prop-types';
 import { NavLink as RouterLink } from 'react-router-dom';
 // @mui
@@ -11,6 +12,7 @@ import SvgSelector from './svg-selector';
 
 export default function NavSection({ data = [], ...other }) {
   return (
+    // eslint-disable-next-line react/jsx-props-no-spreading
     <Box {...other}>
       <List disablePadding sx={{ p: 2.5, paddingRight: 0 }}>
         {data.map((item) => (
@@ -62,9 +64,11 @@ function NavItem({ item }) {
 }
 
 NavSection.propTypes = {
+  // eslint-disable-next-line react/forbid-prop-types,react/require-default-props
   data: PropTypes.array,
 };
 
 NavItem.propTypes = {
+  // eslint-disable-next-line react/forbid-prop-types,react/require-default-props
   item: PropTypes.object,
 };

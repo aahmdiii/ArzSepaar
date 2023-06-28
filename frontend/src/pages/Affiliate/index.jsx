@@ -3,9 +3,10 @@ import styles from './index.module.scss';
 import PanelContentTableTab from '../../components/elements/PanelContentTableTab';
 import { PROVIDER_AFFILIATE_PROGRAM } from '../../configs/consts';
 import Dashboard from './Dashboard';
+import ReferralLinks from './ReferralLinks';
 
 export default function Affiliate() {
-  const [selectedTab, setSelectedTab] = useState(PROVIDER_AFFILIATE_PROGRAM[0]);
+  const [selectedTab, setSelectedTab] = useState(PROVIDER_AFFILIATE_PROGRAM[0].value);
   const [type] = useState('Provider');
   const [items] = useState(PROVIDER_AFFILIATE_PROGRAM.filter(
     (option) => option.type === type,
@@ -23,9 +24,8 @@ export default function Affiliate() {
           />
         </div>
       </div>
-      <div className={styles.widgetWrapper}>
-        <Dashboard />
-      </div>
+      {selectedTab === 'Dashboard' && <Dashboard />}
+      {selectedTab === 'Referral links' && <ReferralLinks />}
     </div>
   );
 }
