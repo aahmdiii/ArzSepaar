@@ -135,14 +135,14 @@ class User(AbstractUser):
             user=self,
             type=InternalTransaction.Type.Deposit,
         )
-        return InternalTransaction.transactions_accumulated(internal_txs), internal_txs.count()
+        return UserTransaction.transactions_accumulated(internal_txs), internal_txs.count()
 
     def affiliate_withdrew(self) -> float:
         internal_txs: QuerySet[UserTransaction] = UserTransaction.objects.filter(
             user=self,
             type=InternalTransaction.Type.Withdraw,
         )
-        return InternalTransaction.transactions_accumulated(internal_txs)
+        return UserTransaction.transactions_accumulated(internal_txs)
 
     def affiliate_expected(self) -> float:
         until = timezone.now().date()
@@ -160,7 +160,7 @@ class User(AbstractUser):
             date__lte=until,
         )
 
-        total = InternalTransaction.transactions_accumulated(internal_txs)
+        total = UserTransaction.transactions_accumulated(internal_txs)
         total = 5 * 12 * total
 
         return total
@@ -178,6 +178,9 @@ class User(AbstractUser):
             user=self,
             type=InternalTransaction.Type.Deposit,
         ).order_by("-created_at")
+        internal_txs = internal_txs.annotate(
+            reference=F("transaction__payment__invoice__reference"),
+        )
 
         internal_txs_filtered = internal_txs
         if reference:
@@ -201,7 +204,7 @@ class User(AbstractUser):
                 )
 
         internal_txs_annotated = internal_txs_filtered.annotate(
-            amount=InternalTransaction.estimated_value_calculator(),
+            estimated_amount=UserTransaction.estimated_value_calculator(),
         )
 
         return internal_txs_annotated
@@ -236,6 +239,9 @@ class ReferralLink(BaseAbstractModel):
             if value == self.page:
                 page = name.upper()
         return page
+
+    def __str__(self):
+        return f"/ref/?referral={self.id}"
 
 
 class Session(BaseAbstractModel):
@@ -277,6 +283,11 @@ class Shop(BaseAbstractModel):
         related_name="shops",
         through="ShopCurrency",
     )
+    commission_rate: DecimalField[Decimal] = DecimalField(
+        max_digits=3,
+        decimal_places=2,
+        default=0.01,
+    )
 
     objects = ShopManager()
 
@@ -288,7 +299,7 @@ class Shop(BaseAbstractModel):
 
     @property
     def balances(self) -> list[Invoice]:
-        internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
+        internal_txs: QuerySet[InternalTransaction] = ShopTransaction.objects.filter(
             shop=self.id,
         )
         ins = Sum((F("amount") / 10 ** F("currency__coin__decimals")), filter=Q(type=InternalTransaction.Type.Deposit))
@@ -304,10 +315,10 @@ class Shop(BaseAbstractModel):
         return internal_txs_grouped_by
 
     def get_total_invoices_per_day(self, since: date, until: date) -> QuerySet[Invoice]:
-        internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
+        internal_txs: QuerySet[InternalTransaction] = ShopTransaction.objects.filter(
             shop=self.id,
         )
-        ins = Sum(InternalTransaction.estimated_value_calculator(), filter=Q(type=InternalTransaction.Type.Deposit))
+        ins = Sum(ShopTransaction.estimated_value_calculator(), filter=Q(type=InternalTransaction.Type.Deposit))
 
         internal_txs = internal_txs.annotate(
             date=Trunc("created_at", "day"),
@@ -359,11 +370,11 @@ class Shop(BaseAbstractModel):
         return result
 
     def _get_total_invoices_all_time(self) -> float:
-        internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
+        internal_txs: QuerySet[InternalTransaction] = ShopTransaction.objects.filter(
             shop=self.id,
         )
 
-        ins = Sum(InternalTransaction.estimated_value_calculator(), filter=Q(type=InternalTransaction.Type.Deposit))
+        ins = Sum(ShopTransaction.estimated_value_calculator(), filter=Q(type=InternalTransaction.Type.Deposit))
 
         internal_txs = internal_txs.annotate(
             total=ins,
@@ -376,7 +387,7 @@ class Shop(BaseAbstractModel):
         return total_sum
 
     def get_total_invoices_currency(self, since: date, until: date) -> QuerySet[Invoice]:
-        internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
+        internal_txs: QuerySet[InternalTransaction] = ShopTransaction.objects.filter(
             shop=self.id,
         )
 
@@ -386,7 +397,7 @@ class Shop(BaseAbstractModel):
             date__gte=since,
             date__lte=until,
         ).annotate(
-            estimated_value=InternalTransaction.estimated_value_calculator(),
+            estimated_value=ShopTransaction.estimated_value_calculator(),
         ).values(
             "currency__name",
         ).annotate(
@@ -973,7 +984,7 @@ class Payment(BaseAbstractModel):
             return Decimal(0)
         deposit_tx = self.transactions.get(type=Transaction.Type.DEPOSIT)
         if deposit_tx:
-            in_tx = InternalTransaction.objects.get(transaction=deposit_tx, type=InternalTransaction.Type.Deposit)
+            in_tx = ShopTransaction.objects.get(transaction=deposit_tx, type=InternalTransaction.Type.Deposit)
             return in_tx.amount
         return Decimal(0)
 
@@ -1208,8 +1219,9 @@ class Payment(BaseAbstractModel):
             else:
                 self.fee = 0
 
+            self.commission = base_amount * invoice.shop.commission_rate
             # We include network fluctuate in commission
-            self.commission = base_amount * currency.coin.fluctuate
+            self.commission += base_amount * currency.coin.fluctuate
 
             total_amount = base_amount
             if self.fee_paid_by_user:
@@ -1250,6 +1262,53 @@ class Payment(BaseAbstractModel):
 
         currency = choice(Currency.objects.filter(disable=False).all())
         payment.currency = currency
+        fee = currency.fee
+        if not currency.native:
+            native_currency = Currency.objects.get(
+                coin=currency.network.native_coin,
+            )
+            fee += native_currency.fee * 2
+
+            # Convert decimal points from native coin to payment coin
+            fee = fee / 10 ** currency.network.native_coin.decimals
+            fee = fee * 10 ** currency.coin.decimals
+
+        rate = invoice.currency.coin.price / currency.coin.price
+        payment.rate = rate
+        base_amount = (
+            (invoice.amount / (10 ** invoice.currency.coin.decimals))
+            * 10 ** payment.currency.coin.decimals
+            * rate
+        )
+        native_rate = currency.network.native_coin.price / currency.coin.price
+
+        # Total payment amount is depend on who going to pay the fee
+        decimal_diff = currency.coin.decimals - ROUND_DECIMAL
+        denominator = 1
+        if decimal_diff > 0:
+            denominator = 10 ** decimal_diff
+
+        # We have to consider exchange rate between native coin and coin
+        # because "fee" currency is same as native coin
+        if payment.invoice.fixed_rate:
+            payment.fee = ((fee * native_rate) // denominator) * denominator
+        else:
+            payment.fee = 0
+
+        payment.commission = base_amount * invoice.shop.commission_rate
+        # We include network fluctuate in commission
+        payment.commission += base_amount * currency.coin.fluctuate
+
+        total_amount = base_amount
+        if payment.fee_paid_by_user:
+            total_amount += payment.fee
+
+        if payment.commission_paid_by_user:
+            total_amount += payment.commission
+
+        # This algorithm is going to round our total amount
+        total_amount = (total_amount // denominator) * denominator
+        payment.amount = total_amount
 
         wallet = payment.get_wallet(currency)
         payment.private_key = wallet["private_key"]
@@ -1333,9 +1392,6 @@ class Payment(BaseAbstractModel):
         self.save()
 
     def extract_internal_transactions(self):
-        if self.method == Payment.Method.MOCK:
-            return
-
         transaction_ = self.transactions.filter(type=Transaction.Type.DEPOSIT)
         if transaction_.exists():
             transaction_ = transaction_.first()
@@ -1347,7 +1403,8 @@ class Payment(BaseAbstractModel):
             )
 
             commission_value_in_dollars = (
-                (self.commission * self.currency.coin.price) / 10 ** (self.currency.coin.decimals - PRICE_DECIMALS)
+                (self.commission * self.currency.coin.price) /
+                Decimal(10 ** (self.currency.coin.decimals + PRICE_DECIMALS))
             )
 
             UserTransaction.add_deposit(
@@ -1638,38 +1695,11 @@ class InternalTransaction(BaseAbstractModel):
         null=True,
     )
 
-    @classmethod
-    def estimated_value_calculator(cls) -> CombinedExpression:
-        return (
-            (
-                F("amount") *
-                F("currency__coin__price")
-            ) / 10 **
-            F("currency__coin__decimals")
-        ) / (10 ** PRICE_DECIMALS)
-
-    @staticmethod
-    def annotate_estimated_value(transactions: QuerySet[InternalTransaction]) -> QuerySet[InternalTransaction]:
-        internal_txs_annotated = transactions.annotate(
-            estimated_price=InternalTransaction.estimated_value_calculator(),
-        )
-        return internal_txs_annotated
-
-    @staticmethod
-    def transactions_accumulated(transactions: QuerySet[InternalTransaction]) -> float:
-        internal_txs_annotated = InternalTransaction.annotate_estimated_value(transactions)
-        internal_txs_grouped_by = internal_txs_annotated.aggregate(total=Sum("estimated_price"))
-        total = 0
-        if internal_txs_grouped_by["total"]:
-            total = internal_txs_grouped_by["total"]
-
-        return total
-
 
 class ShopTransaction(InternalTransaction):
     class Meta:
         constraints = [
-            UniqueConstraint(fields=["transaction" ], name="unique_transaction"),
+            UniqueConstraint(fields=["transaction"], name="unique_transaction"),
         ]
 
     shop: ForeignKey[Shop] = ForeignKey(
@@ -1685,6 +1715,16 @@ class ShopTransaction(InternalTransaction):
         related_name="currencies",
         db_index=True,
     )
+
+    @classmethod
+    def estimated_value_calculator(cls) -> CombinedExpression:
+        return (
+            (
+                F("amount") *
+                F("currency__coin__price")
+            ) / 10 **
+            F("currency__coin__decimals")
+        ) / (10 ** PRICE_DECIMALS)
 
     @staticmethod
     def add_deposit(amount: int, shop: Shop, currency: Currency, transaction: Transaction = None):
@@ -1712,6 +1752,27 @@ class UserTransaction(InternalTransaction):
     level: SmallIntegerField = SmallIntegerField(null=True, blank=True)
     email: EmailField = EmailField(null=True, blank=True)
 
+    @classmethod
+    def estimated_value_calculator(cls) -> CombinedExpression:
+        return F("amount") / (10 ** PRICE_DECIMALS)
+
+    @staticmethod
+    def annotate_estimated_value(transactions: QuerySet[InternalTransaction]) -> QuerySet[InternalTransaction]:
+        internal_txs_annotated = transactions.annotate(
+            estimated_price=UserTransaction.estimated_value_calculator(),
+        )
+        return internal_txs_annotated
+
+    @staticmethod
+    def transactions_accumulated(transactions: QuerySet[InternalTransaction]) -> float:
+        internal_txs_annotated = UserTransaction.annotate_estimated_value(transactions)
+        internal_txs_grouped_by = internal_txs_annotated.aggregate(total=Sum("estimated_price"))
+        total = 0
+        if internal_txs_grouped_by["total"]:
+            total = internal_txs_grouped_by["total"]
+
+        return total
+
     @staticmethod
     def add_deposit(amount: int, shop: Shop, transaction: Transaction = None):
         max_levels = max(list(AFFILIATION_REWARD_RATE.keys()))
@@ -1729,7 +1790,7 @@ class UserTransaction(InternalTransaction):
                 user=referral_link.owner,
                 transaction=transaction,
                 level=level,
-                affiliate_email=shop.owner.email,
+                email=shop.owner.email,
             )
             input_tx.save()
             level += 1

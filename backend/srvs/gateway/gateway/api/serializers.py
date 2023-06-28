@@ -115,6 +115,7 @@ class SelfUpdateUserSerializer(Serializer):
 
 
 class SelfAffiliateStatsSerializer(Serializer):
+    reference: CharField = CharField()
     balance: FloatField = FloatField()
     total: FloatField = FloatField()
     expected: FloatField = FloatField()
@@ -125,13 +126,13 @@ class SelfAffiliateStatsSerializer(Serializer):
 class SelfAffiliateIncomeFilterSerializer(Serializer):
     since = DateField(default=None)
     until = DateField(default=None)
-    reference = UUIDField(default=None)
+    reference: CharField = CharField(default=None)
     amount = FloatField(default=None)
     email = EmailField(default=None)
 
 
 class SelfAffiliateIncomeSerializer(Serializer):
-    amount: FloatField = FloatField()
+    estimated_amount: FloatField = FloatField()
     email: CharField = CharField()
 
     class Meta:
@@ -139,7 +140,7 @@ class SelfAffiliateIncomeSerializer(Serializer):
         fields = [
             "id",
             "created_at",
-            "amount",
+            "estimated_amount",
             "email",
         ]
 

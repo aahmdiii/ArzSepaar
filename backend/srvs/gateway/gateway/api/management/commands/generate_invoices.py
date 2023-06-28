@@ -9,7 +9,6 @@ from django.core.management.base import BaseCommand
 
 from backend.srvs.gateway.gateway.api.exceptions import DustTransaction
 from backend.srvs.gateway.gateway.api.models import (
-    InternalTransaction,
     Invoice,
     Payment,
     Shop,
@@ -78,13 +77,7 @@ class Command(BaseCommand):
                 )
                 try:
                     deposit.save()
-                    InternalTransaction.add_deposit(
-                        amount=deposit.amount,
-                        shop=payment.invoice.shop,
-                        currency=deposit.currency,
-                        transaction=deposit,
-                    )
-                    payment.confirmed_at = deposit.created_at
+                    payment.extract_internal_transactions()
                 except DustTransaction:
                     pass
 

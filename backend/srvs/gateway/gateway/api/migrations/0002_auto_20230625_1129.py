@@ -303,21 +303,32 @@ def add_cryptocurrencies(apps, schema_editor):
         native_coin_disable = native_coin_dict.pop("disable")
         native_coin_popular = native_coin_dict.pop("popular")
         native_coin_stable = native_coin_dict.pop("stable")
-        native_coin, _ = coin_model.objects.get_or_create(**native_coin_dict)
+        native_coin, _ = coin_model.objects.get_or_create(
+            code=native_coin_dict["code"],
+            defaults={
+                **native_coin_dict,
+            },
+        )
 
         network, _ = network_model.objects.get_or_create(
-            **network,
-            native_coin=native_coin,
+            name=network["name"],
+            defaults={
+                **network,
+                "native_coin": native_coin,
+            },
         )
 
         currency, _ = currency_model.objects.get_or_create(
             name=native_coin.code,
-            coin=native_coin,
-            network=network,
-            fee=native_coin_fee,
-            disable=native_coin_disable,
-            popular=native_coin_popular,
-            stable=native_coin_stable,
+            defaults={
+                "name": native_coin.code,
+                "coin": native_coin,
+                "network": network,
+                "fee": native_coin_fee,
+                "disable": native_coin_disable,
+                "popular": native_coin_popular,
+                "stable": native_coin_stable,
+            },
         )
 
         for token in non_native:
@@ -327,16 +338,24 @@ def add_cryptocurrencies(apps, schema_editor):
             popular = token.pop("popular")
             stable = token.pop("stable")
 
-            coin, _ = coin_model.objects.get_or_create(**token)
+            coin, _ = coin_model.objects.get_or_create(
+                code=token["code"],
+                defaults={
+                    **token,
+                },
+            )
 
-            currency_model.objects.create(
+            currency, _ = currency_model.objects.get_or_create(
                 name=coin.code + network.token_standard,
-                coin=coin,
-                network=network,
-                fee=fee,
-                disable=disable,
-                popular=popular,
-                stable=stable,
+                defaults={
+                    "name": coin.code + network.token_standard,
+                    "coin": coin,
+                    "network": network,
+                    "fee": fee,
+                    "disable": disable,
+                    "popular": popular,
+                    "stable": stable,
+                },
             )
 
 
@@ -350,9 +369,13 @@ def add_currencies_to_shops(apps, schema_editor):
 
     for shop in shop_model.objects.all():
         for currency in currency_model.objects.all():
-            shop_currency_model.objects.create(
+            shop_currency, _ = shop_currency_model.objects.get_or_create(
                 shop=shop,
                 currency=currency,
+                defaults={
+                    "shop": shop,
+                    "currency": currency,
+                },
             )
 
 

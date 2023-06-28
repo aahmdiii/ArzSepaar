@@ -61,6 +61,7 @@ from backend.srvs.gateway.gateway.api.models import (
     ShopCurrency,
     Transaction,
     User,
+    UserTransaction,
     Withdrawal,
 )
 from backend.srvs.gateway.gateway.api.permissions import (
@@ -523,6 +524,7 @@ class SelfUserViewSet(ReadOnlyModelViewSet):
 class SelfAffiliationViewSet(GenericViewSet):
     permission_classes = [IsAuthenticated]
     throttle_scope = "self"
+    queryset = UserTransaction.objects.all()
 
     @action(
         methods=["get"],
@@ -531,7 +533,7 @@ class SelfAffiliationViewSet(GenericViewSet):
         url_path="stats",
     )
     def stats(self, request: Request) -> Response:
-        user: User = User.objects.get(id=request.user)
+        user: User = User.objects.get(id=request.user.id)
         total, referral_count = user.affiliate_total()
         withdrawals = user.affiliate_withdrew()
         expected = user.affiliate_expected()
@@ -561,14 +563,16 @@ class SelfAffiliationViewSet(GenericViewSet):
         )
         query_params_serializer.is_valid(raise_exception=True)
 
-        user: User = User.objects.get(id=request.user)
+        user: User = User.objects.get(id=request.user.id)
         txs = user.affiliate_incomes(
-            reference=query_params_serializer.reference,
-            amount=query_params_serializer.amount,
-            email=query_params_serializer.email,
+            reference=query_params_serializer.validated_data["reference"],
+            amount=query_params_serializer.validated_data["amount"],
+            email=query_params_serializer.validated_data["email"],
+            since=query_params_serializer.validated_data["since"],
+            until=query_params_serializer.validated_data["until"],
         )
 
-        return Response(SelfAffiliateStatsSerializer(txs, many=True).data)
+        return Response(SelfAffiliateIncomeSerializer(txs, many=True).data)
 
 
 class SelfSessionViewSet(ReadOnlyModelViewSet):
