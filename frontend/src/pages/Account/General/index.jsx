@@ -3,10 +3,9 @@ import { ToastContainer, toast } from 'react-toastify';
 import Button from '../../../components/elements/Button';
 import InputField from '../../../components/elements/InputField';
 import Modal from '../../Panel/Modal';
-import { generateToken, getProfile, updateWithPass } from '../../../apis';
+import { getProfile, updateWithPass } from '../../../apis';
 import CompletedImg from '../../../media/png/check-mark.png';
 import UnCompletedImg from '../../../media/png/uncheck-mark.png';
-import AlertPopup from './AlertPopup';
 import styles from './index.module.scss';
 
 const notify = (title = 'New shop added', status = true) => toast(title, {
@@ -19,7 +18,6 @@ export default function General() {
   const [isModalOpen, setModalOpen] = useState(false);
   const [locked, setLock] = useState(false);
   const [value, setValue] = useState('');
-  const [APIKeyPopup, showApiKeyPopup] = useState(false);
   const [secValue, setSecValue] = useState('');
   const [profile, setProfile] = useState({
     first_name: '', last_name: '', email: '', phone: '', password: '',
@@ -31,15 +29,6 @@ export default function General() {
 
   const getProfileInfo = () => {
     getProfile().then((res) => setProfile(res[0]));
-  };
-  const recreateHandler = () => {
-    showApiKeyPopup(false);
-    generateToken().then((res) => {
-      if (res.token) {
-        getProfileInfo();
-        notify('New API Key Created!');
-      }
-    });
   };
 
   const setPassword = (p) => {
@@ -149,15 +138,6 @@ export default function General() {
           Edit
         </button>
       </div>
-      {APIKeyPopup && (
-        <AlertPopup
-          setIsOpen={showApiKeyPopup}
-          title="Recreate API Key"
-          description="Are you sure you want to permanently delete this api key and recreate a new one?"
-          confirm={recreateHandler}
-          cancel
-        />
-      )}
       {isModalOpen && (
         <Modal setIsOpen={setModalOpen}>
           <div>

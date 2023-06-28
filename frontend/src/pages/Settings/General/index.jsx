@@ -11,7 +11,8 @@ import styles from './index.module.scss';
 import ChangePassword from './ChangePassword';
 import ProfilePic from '../../../media/png/shop-icon.png';
 import DropDownMenu from '../../Panel/PanelContent/DropDownMenu';
-import { getProfile } from '../../../apis';
+import { generateToken, getProfile } from '../../../apis';
+import AlertPopup from '../../Account/General/AlertPopup';
 
 export default function GeneralSettings() {
   const { defaultShop } = useSelector((state) => state.app);
@@ -21,6 +22,7 @@ export default function GeneralSettings() {
   const [changeName, setChangeName] = useState(false);
   const [fiat, setFiat] = useState();
   const [profile, setProfile] = useState();
+  const [APIKeyPopup, showApiKeyPopup] = useState(false);
   const getProfileInfo = () => {
     getProfile().then((res) => setProfile(res[0]));
   };
@@ -56,6 +58,16 @@ export default function GeneralSettings() {
     ),
     [],
   );
+
+  const recreateHandler = () => {
+    showApiKeyPopup(false);
+    generateToken().then((res) => {
+      if (res.token) {
+        getProfileInfo();
+        notify('New API Key Created!');
+      }
+    });
+  };
   return (
     <div>
       <ContainerBox
@@ -139,7 +151,7 @@ export default function GeneralSettings() {
               </a>
             </div>
           </div>
-          <button className={styles.buttonFilled} type="button">
+          <button onClick={() => showApiKeyPopup(true)} className={styles.buttonFilled} type="button">
             Create new key
           </button>
         </div>
@@ -165,6 +177,15 @@ export default function GeneralSettings() {
         />
       )}
       <ToastContainer hideProgressBar closeButton={false} />
+      {APIKeyPopup && (
+        <AlertPopup
+          setIsOpen={showApiKeyPopup}
+          title="Recreate API Key"
+          description="Are you sure you want to permanently delete this api key and recreate a new one?"
+          confirm={recreateHandler}
+          cancel
+        />
+      )}
       {statusModalIsOpen
         && (
           <ChangePassword
