@@ -19,8 +19,10 @@ from backend.srvs.gateway.gateway.api.models import (
     Network,
     Payment,
     Shop,
+    ShopTransaction,
     Transaction,
     User,
+    UserTransaction,
 )
 
 
@@ -262,3 +264,74 @@ class BlockAdmin(admin.ModelAdmin):
     list_filter = ("network",)
     search_fields = ("height",)
     ordering = ("-date",)
+
+
+@admin.register(ShopTransaction)
+class ShopInternalTransactionAdmin(admin.ModelAdmin):
+    list_display = (
+        "type",
+        "amount",
+        "currency",
+        "transaction_link",
+        "shop",
+        "created_at",
+        "payment_link",
+    )
+    list_filter = ("currency", "type")
+    search_fields = ("shop__name", "transaction__sender", "transaction__receiver", "transaction__transaction_hash")
+    ordering = ("-created_at",)
+
+    def payment_link(self, obj):
+        return format_html(
+            f'<a href="/admin/api/payment/{obj.transaction.payment.id}/">{obj.transaction.payment.id}</a>',
+        )
+
+    payment_link.allow_tags = True
+    payment_link.short_description = "Payment"
+
+    def transaction_link(self, obj):
+        return format_html(
+            f'<a href="/admin/api/transaction/{obj.transaction.id}/">{obj.transaction.id}</a>',
+        )
+
+    transaction_link.allow_tags = True
+    transaction_link.short_description = "transaction"
+
+
+@admin.register(UserTransaction)
+class UserInternalTransactionAdmin(admin.ModelAdmin):
+    list_display = (
+        "type",
+        "amount",
+        "level",
+        "email",
+        "transaction_link",
+        "user",
+        "created_at",
+        "payment_link",
+    )
+    list_filter = ("type",)
+    search_fields = (
+        "email",
+        "user__email",
+        "transaction__sender",
+        "transaction__receiver",
+        "transaction__transaction_hash",
+    )
+    ordering = ("-created_at",)
+
+    def payment_link(self, obj):
+        return format_html(
+            f'<a href="/admin/api/payment/{obj.transaction.payment.id}/">{obj.transaction.payment.id}</a>',
+        )
+
+    payment_link.allow_tags = True
+    payment_link.short_description = "Payment"
+
+    def transaction_link(self, obj):
+        return format_html(
+            f'<a href="/admin/api/transaction/{obj.transaction.id}/">{obj.transaction.id}</a>',
+        )
+
+    transaction_link.allow_tags = True
+    transaction_link.short_description = "transaction"
