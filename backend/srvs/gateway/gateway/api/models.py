@@ -90,7 +90,7 @@ class BaseAbstractModel(Model):
         db_index=True,
     )
     created_at: DateTimeField[datetime] = DateTimeField(
-        auto_now_add=True,
+        default=timezone.now,
         db_index=True,
     )
     modified_at: DateTimeField[datetime] = DateTimeField(
@@ -884,7 +884,7 @@ class Invoice(BaseAbstractModel):
         return None
 
     @staticmethod
-    def mock(shop: Shop) -> tuple[Invoice, int, datetime]:
+    def mock(shop: Shop) -> Invoice:
         invoice: Invoice = Invoice()
 
         now = timezone.now()
@@ -904,14 +904,15 @@ class Invoice(BaseAbstractModel):
         currency = choice(Currency.objects.filter(disable=False).all())
         invoice.currency = currency
 
-        invoice_value_in_dollars = randint(100, 1000)
+        dollar_amount = randint(100, 1000)
         amount = (
-            ((invoice_value_in_dollars * (10 ** PRICE_DECIMALS)) / currency.coin.price)
+            ((dollar_amount * (10 ** PRICE_DECIMALS)) / currency.coin.price)
             * 10 ** currency.coin.decimals
         )
         invoice.amount = Decimal(round(amount))
+        invoice.created_at = created_at
 
-        return invoice, invoice_value_in_dollars, created_at
+        return invoice
 
 
 class PaymentManager(Manager):
