@@ -2,7 +2,7 @@
 name = "zion"
 version = "0.2.24"
 description = "New generation digital bank"
-authors = ["Xurvan <xurvan@tutanota.com>"]
+authors = []
 readme = "README.md"
 
 [tool.poetry.dependencies]
