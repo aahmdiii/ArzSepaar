@@ -14,7 +14,10 @@ from uuid import uuid4
 import requests
 from django.contrib.auth.models import AbstractUser
 from django.core.validators import MaxValueValidator, MinValueValidator
-from django.db import IntegrityError, transaction as db_transaction
+from django.db import (
+    IntegrityError,
+    transaction as db_transaction,
+)
 from django.db.models import (
     RESTRICT,
     BigIntegerField,
@@ -1265,6 +1268,10 @@ class Payment(BaseAbstractModel):
 
         currency = choice(Currency.objects.filter(disable=False).all())
         payment.currency = currency
+
+        is_successful = randint(1, 100) > 30
+        if is_successful:
+            payment.expired_at = payment.created_at + datetime.timedelta(minutes=40)
 
         wallet = payment.get_wallet(currency, fake=True)
         payment.private_key = wallet["private_key"]

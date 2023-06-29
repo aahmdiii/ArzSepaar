@@ -6,12 +6,12 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('api', '0005_shop_commission_rate'),
+        ("api", "0005_shop_commission_rate"),
     ]
 
     operations = [
         migrations.AlterModelOptions(
-            name='currency',
-            options={'verbose_name_plural': 'currencies'},
+            name="currency",
+            options={"verbose_name_plural": "currencies"},
         ),
     ]
