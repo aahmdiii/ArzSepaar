@@ -827,7 +827,7 @@ class Invoice(BaseAbstractModel):
         return None
 
     @property
-    def payment_received_amount(self) -> int | None:
+    def payment_received_amount(self) -> Decimal | None:
         if hasattr(self, "payment"):
             return self.payment.received_amount
         return None
@@ -1371,7 +1371,7 @@ class Payment(BaseAbstractModel):
                 continue
 
             try:
-                block_date = timezone.datetime.fromtimestamp(tx["time"])
+                block_date = datetime.fromtimestamp(tx["time"])
                 currency = Currency.objects.get(name=tx["currency"])
                 transaction = Transaction(
                     transaction_hash=tx["hash"],
