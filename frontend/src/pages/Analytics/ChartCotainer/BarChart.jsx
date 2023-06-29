@@ -21,7 +21,7 @@ export default function BarChart({ xAxis, yAxis }) {
       data: xAxis,
     },
     yAxis: {
-      interval: 100,
+      splitNumber: 10,
       axisLabel: {
         formatter: '{value} $',
       },

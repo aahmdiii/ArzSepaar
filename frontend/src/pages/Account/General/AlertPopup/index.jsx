@@ -6,11 +6,11 @@ import Modal from '../../../Panel/Modal';
 import styles from './index.module.scss';
 
 export default function AlertPopup({
-  setIsOpen, title, description, confirm, cancel,
+  setIsOpen, title, description, confirm, cancel, open,
 }) {
   return (
     <div>
-      <Modal setIsOpen={setIsOpen}>
+      <Modal setModalOpen={setIsOpen} open={open} handleClose={() => setIsOpen(false)}>
         <div>
           <div className={styles.title}>{title}</div>
           <div className={styles.description}>{description}</div>

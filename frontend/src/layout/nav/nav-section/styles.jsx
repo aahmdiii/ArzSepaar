@@ -19,6 +19,7 @@ export const StyledNavItem = styled(
     fontSize: 16,
     fontWeight: 'bold',
     padding: '30px 8px',
+    overflow: 'scrole',
 
     '&:hover': {
       background: 'transparent',

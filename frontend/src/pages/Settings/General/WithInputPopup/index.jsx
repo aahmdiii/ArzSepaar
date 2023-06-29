@@ -8,7 +8,15 @@ import Modal from '../../../Panel/Modal';
 import styles from './index.module.scss';
 
 export default function WithInputPopup({
-  setIsOpen, shop, title, description, placeholder, minWidth, notify, defaultInput,
+  setIsOpen,
+  shop,
+  title,
+  description,
+  placeholder,
+  minWidth,
+  notify,
+  defaultInput,
+  open,
 }) {
   const dispatch = useDispatch();
   const [shopPassword, setShopPassword] = useState('');
@@ -52,7 +60,12 @@ export default function WithInputPopup({
 
   return (
     <div>
-      <Modal setIsOpen={setIsOpen} minWidth={minWidth}>
+      <Modal
+        setModalOpen={setIsOpen}
+        minWidth={minWidth}
+        open={open}
+        handleClose={() => setIsOpen(false)}
+      >
         <div>
           <div className={styles.title}>{title}</div>
           <div className={styles.description}>{description}</div>

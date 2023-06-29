@@ -109,11 +109,13 @@ export default function AccountShop() {
       </div>
       <CardRenderer />
       <ToastContainer hideProgressBar closeButton={false} />
-      {newShopModalIsOpen && <NewShop setIsOpen={setNewShopModalIsOpen} />}
+      {newShopModalIsOpen
+        && <NewShop setIsOpen={setNewShopModalIsOpen} open={newShopModalIsOpen} />}
       {statusModalIsOpen
         && (
           <ChangePassword
             setIsOpen={setStatusModalIsOpen}
+            open={statusModalIsOpen}
             shop={selectedShop}
             changeName={changeName}
             defaultShop={defaultShop}

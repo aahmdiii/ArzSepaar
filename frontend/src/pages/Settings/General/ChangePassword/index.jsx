@@ -16,7 +16,7 @@ const notify = (title = '', status = true) => toast(title, {
 });
 
 export default function ChangePassword({
-  setIsOpen, shop, changeName, defaultShop,
+  setIsOpen, shop, changeName, defaultShop, open,
 }) {
   const dispatch = useDispatch();
   const [shopPassword, setShopPassword] = useState('');
@@ -59,7 +59,11 @@ export default function ChangePassword({
 
   return (
     <div>
-      <Modal setIsOpen={setIsOpen}>
+      <Modal
+        setModalOpen={setIsOpen}
+        open={open}
+        handleClose={() => setIsOpen(false)}
+      >
         <div>
           <div className={styles.title}>{changeName ? 'Edit shop' : 'Enter password'}</div>
           <div className={styles.caption}>New shop will be added to your account</div>

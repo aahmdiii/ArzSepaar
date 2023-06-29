@@ -169,6 +169,7 @@ export default function GeneralSettings() {
           setIsOpen={setUrlPopup}
           shop={defaultShop}
           title="Edit Callback URL"
+          open={urlPopup}
           description=""
           defaultInput={defaultShop?.webhook_url}
           placeholder="http://www.example.com"
@@ -179,6 +180,7 @@ export default function GeneralSettings() {
       <ToastContainer hideProgressBar closeButton={false} />
       {APIKeyPopup && (
         <AlertPopup
+          open={APIKeyPopup}
           setIsOpen={showApiKeyPopup}
           title="Recreate API Key"
           description="Are you sure you want to permanently delete this api key and recreate a new one?"
@@ -189,6 +191,7 @@ export default function GeneralSettings() {
       {statusModalIsOpen
         && (
           <ChangePassword
+            open={statusModalIsOpen}
             setIsOpen={setStatusModalIsOpen}
             shop={selectedShop}
             changeName={changeName}

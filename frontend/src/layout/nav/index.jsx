@@ -14,9 +14,10 @@ import NavSection from './nav-section';
 //
 import { navConfig, navConfigSetting } from './config';
 import { ReactComponent as CloseMenu } from '../../media/svg/close-menu.svg';
+import UserSidebarWidget from '../../pages/Panel/UserSidebarWidget';
 // ----------------------------------------------------------------------
 
-const NAV_WIDTH = 385;
+const NAV_WIDTH = 320;
 
 // ----------------------------------------------------------------------
 
@@ -76,9 +77,18 @@ export default function Nav({ openNav, onCloseNav }) {
           </Box>
         ) }
       </Typography>
-
-      <NavSection data={navConfig} />
-
+      <Box sx={{
+        flexGrow: 1,
+        display: 'flex',
+        flexDirection: 'column',
+        placeContent: 'end',
+        overflowY: 'auto',
+      }}
+      >
+      <NavSection data={navConfig} other={{ overflowY: 'auto', '&::-webkit-scrollbar': {
+          display: "none"
+        } }} />
+      </Box>
       <Box sx={{
         flexGrow: 1,
         display: 'flex',
@@ -86,14 +96,17 @@ export default function Nav({ openNav, onCloseNav }) {
         placeContent: 'end',
       }}
       >
+        <Box sx={{ px: 2.5 }}>
+          <UserSidebarWidget />
+        </Box>
         <NavSection data={navConfigSetting} />
       </Box>
 
       <Box sx={{
-        px: 2.5, pb: 3, mt: 10, borderTop: '1px solid #e5e7eb',
+        px: 2.5, pb: 3, borderTop: '1px solid #e5e7eb',
       }}
       >
-        <Stack spacing={3} sx={{ pt: 5, borderRadius: 2, position: 'relative' }}>
+        <Stack spacing={3} sx={{ pt: 2, borderRadius: 2, position: 'relative' }}>
           <Box>
             <Button
               gutterBottom

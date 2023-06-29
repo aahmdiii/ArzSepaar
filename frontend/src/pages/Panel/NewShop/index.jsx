@@ -15,7 +15,7 @@ const notify = (title = 'New shop added', status = true) => toast(title, {
   icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
 });
 
-export default function NewShop({ setIsOpen }) {
+export default function NewShop({ setIsOpen, open }) {
   const dispatch = useDispatch();
   const [shopNameValue, setShopNameValue] = useState('');
   const [shopPassword, setShopPassword] = useState('');
@@ -58,7 +58,7 @@ export default function NewShop({ setIsOpen }) {
   };
   return (
     <div>
-      <Modal setIsOpen={setIsOpen}>
+      <Modal open={open} setModalOpen={setIsOpen} handleClose={() => setIsOpen(false)}>
         <div>
           <div className={styles.title}>Add new shop</div>
           <div className={styles.caption}>New shop will be added to your account</div>

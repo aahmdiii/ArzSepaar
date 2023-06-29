@@ -139,7 +139,7 @@ export default function General() {
         </button>
       </div>
       {isModalOpen && (
-        <Modal setIsOpen={setModalOpen}>
+        <Modal open={isModalOpen} setModalOpen={setModalOpen} handleClose={() => setModalOpen(false)}>
           <div>
             <div className={styles.modalTitle}>{selected.name}</div>
             <div className={styles.modalDescription}>

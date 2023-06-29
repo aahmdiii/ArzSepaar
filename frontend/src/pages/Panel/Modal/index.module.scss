@@ -9,7 +9,6 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    position: absolute;
     z-index: 999;
   }
 
@@ -52,13 +51,9 @@
     min-width: unset;
     max-width: unset;
   }
-
   min-width: 320px;
   max-width: 270px;
-  background-color: var(--widgets-background-color);
   padding: 30px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
 }
 
 .closeBtn {

@@ -51,8 +51,10 @@ export default function ReferralLinks() {
           <Modal
             className={styles.Modal}
             minWidth={406}
-            setIsOpen={setIsOpen}
             maxWidth={456}
+            setModalOpen={setIsOpen}
+            open={isOpen}
+            handleClose={() => setIsOpen(false)}
           >
             <div className={styles.detail}>
               <strong className={styles.heading}>New referral link</strong>

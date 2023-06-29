@@ -10,10 +10,10 @@ import SvgSelector from './svg-selector';
 
 // ----------------------------------------------------------------------
 
-export default function NavSection({ data = [], ...other }) {
+export default function NavSection({ data = [], other }) {
   return (
     // eslint-disable-next-line react/jsx-props-no-spreading
-    <Box {...other}>
+    <Box sx={other}>
       <List disablePadding sx={{ p: 2.5, paddingRight: 0 }}>
         {data.map((item) => (
           <NavItem key={item.title} item={item} />

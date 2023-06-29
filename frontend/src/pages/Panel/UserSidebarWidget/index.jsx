@@ -39,7 +39,7 @@ export default function UserSidebarWidget({ mobile, classnames }) {
           </div>
         </button>
         {modalVis && (
-          <Modal setIsOpen={setModalVis}>
+          <Modal setModalOpen={setModalVis} open={modalVis} handleClose={() => setModalVis(false)}>
             <div>
               <div className={styles.title}>Switch account</div>
               <div className={styles.caption} style={{ marginLeft: 0 }}>
@@ -61,7 +61,8 @@ export default function UserSidebarWidget({ mobile, classnames }) {
             </div>
           </Modal>
         )}
-        {newShopModalIsOpen && <NewShop setIsOpen={setNewShopModalIsOpen} />}
+        {newShopModalIsOpen
+          && <NewShop setIsOpen={setNewShopModalIsOpen} open={newShopModalIsOpen} />}
       </div>
     );
   }
