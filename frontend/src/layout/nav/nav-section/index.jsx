@@ -26,6 +26,10 @@ export default function NavSection({ data = [], other }) {
 // ----------------------------------------------------------------------
 
 const ActiveNavBar = {
+  fontWeight: 'medium',
+  fontSize: '1rem',
+  textAlign: 'left',
+  verticalAlign: 'middle',
   '&.active': {
     color: '#65b567',
     fontWeight: 'bold',
@@ -56,7 +60,13 @@ function NavItem({ item }) {
       <StyledNavItemIcon>
         {SvgSelector(icon)}
       </StyledNavItemIcon>
-      <ListItemText disableTypography primary={title} />
+      <ListItemText
+        disableTypography
+        primary={title}
+        sx={{
+          paddingTop: 0.6,
+        }}
+      />
 
       {info && info}
     </StyledNavItem>
