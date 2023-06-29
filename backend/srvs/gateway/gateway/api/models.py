@@ -1262,67 +1262,19 @@ class Payment(BaseAbstractModel):
 
         created_at = invoice.created_at + timedelta(minutes=randint(1, 15))
         payment.created_at = created_at
-        payment.modified_at = created_at
 
         currency = choice(Currency.objects.filter(disable=False).all())
         payment.currency = currency
-        fee = currency.fee
-        if not currency.native:
-            native_currency = Currency.objects.get(
-                coin=currency.network.native_coin,
-            )
-            fee += native_currency.fee * 2
 
-            # Convert decimal points from native coin to payment coin
-            fee = fee / 10 ** currency.network.native_coin.decimals
-            fee = fee * 10 ** currency.coin.decimals
-
-        rate = invoice.currency.coin.price / currency.coin.price
-        payment.rate = rate
-        base_amount = (
-            (invoice.amount / (10 ** invoice.currency.coin.decimals))
-            * 10 ** payment.currency.coin.decimals
-            * rate
-        )
-        native_rate = currency.network.native_coin.price / currency.coin.price
-
-        # Total payment amount is depend on who going to pay the fee
-        decimal_diff = currency.coin.decimals - ROUND_DECIMAL
-        denominator = 1
-        if decimal_diff > 0:
-            denominator = 10 ** decimal_diff
-
-        # We have to consider exchange rate between native coin and coin
-        # because "fee" currency is same as native coin
-        if payment.invoice.fixed_rate:
-            payment.fee = ((fee * native_rate) // denominator) * denominator
-        else:
-            payment.fee = 0
-
-        payment.commission = base_amount * invoice.shop.commission_rate
-        # We include network fluctuate in commission
-        payment.commission += base_amount * currency.coin.fluctuate
-
-        total_amount = base_amount
-        if payment.fee_paid_by_user:
-            total_amount += payment.fee
-
-        if payment.commission_paid_by_user:
-            total_amount += payment.commission
-
-        # This algorithm is going to round our total amount
-        total_amount = (total_amount // denominator) * denominator
-        payment.amount = total_amount
-
-        wallet = payment.get_wallet(currency)
+        wallet = payment.get_wallet(currency, fake=True)
         payment.private_key = wallet["private_key"]
         payment.address = wallet["address"]
 
         return payment
 
     @staticmethod
-    def get_wallet(currency: Currency) -> dict:
-        if not FAKE_WALLET:
+    def get_wallet(currency: Currency, fake: bool = FAKE_WALLET) -> dict:
+        if not fake:
             try:
                 wallet = currency.blockchain_client.get_wallet()
             except requests.exceptions.ConnectionError:
