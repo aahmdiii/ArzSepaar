@@ -571,6 +571,9 @@ class Currency(BaseAbstractModel):
 
     objects = CurrencyManager()
 
+    class Meta:
+        verbose_name_plural = "currencies"
+
     def __str__(self) -> str:
         return self.name
 
