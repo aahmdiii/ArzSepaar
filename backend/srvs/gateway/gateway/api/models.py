@@ -14,7 +14,7 @@ from uuid import uuid4
 import requests
 from django.contrib.auth.models import AbstractUser
 from django.core.validators import MaxValueValidator, MinValueValidator
-from django.db import IntegrityError, transaction
+from django.db import IntegrityError, transaction as db_transaction
 from django.db.models import (
     RESTRICT,
     BigIntegerField,
@@ -419,7 +419,7 @@ class Shop(BaseAbstractModel):
         adding = self._state.adding
 
         if adding:
-            with transaction.atomic():
+            with db_transaction.atomic():
                 super().save(*args, **kwargs)
                 for currency in Currency.objects.all():
                     ShopCurrency.objects.create(
@@ -715,8 +715,8 @@ class Invoice(BaseAbstractModel):
     @property
     def standard_status(self) -> str:
         status = None
-        for choice in self.Status.choices:
-            value, name = choice
+        for choose in self.Status.choices:
+            value, name = choose
             if value == self.status:
                 status = name.upper()
         return status
