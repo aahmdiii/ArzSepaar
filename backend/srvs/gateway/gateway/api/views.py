@@ -89,6 +89,8 @@ from backend.srvs.gateway.gateway.api.serializers import (
     ReferralLinkSerializer,
     SelfAffiliateIncomeFilterSerializer,
     SelfAffiliateIncomeSerializer,
+    SelfAffiliateReferralFilterSerializer,
+    SelfAffiliateReferralSerializer,
     SelfAffiliateStatsSerializer,
     SelfInvoiceSerializer,
     SelfPaymentSerializer,
@@ -573,6 +575,26 @@ class SelfAffiliationViewSet(GenericViewSet):
         )
 
         return Response(SelfAffiliateIncomeSerializer(txs, many=True).data)
+
+    @action(
+        methods=["get"],
+        detail=False,
+        serializer_class=SelfAffiliateReferralSerializer,
+        url_path="referrals",
+    )
+    def referrals(self, request: Request) -> Response:
+        query_params_serializer: SelfAffiliateReferralFilterSerializer = SelfAffiliateReferralFilterSerializer(
+            data=request.query_params,
+        )
+        query_params_serializer.is_valid(raise_exception=True)
+
+        user: User = User.objects.get(id=request.user.id)
+        referrals = user.affiliate_referrals(
+            level=query_params_serializer.validated_data["level"],
+            email=query_params_serializer.validated_data["email"],
+        )
+
+        return Response(SelfAffiliateReferralSerializer(referrals, many=True).data)
 
 
 class SelfSessionViewSet(ReadOnlyModelViewSet):

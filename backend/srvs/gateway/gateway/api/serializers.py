@@ -146,14 +146,18 @@ class SelfAffiliateIncomeSerializer(Serializer):
 
 
 class SelfAffiliateReferralFilterSerializer(Serializer):
-    level: IntegerField = IntegerField()
-    email: CharField = CharField()
+    level: IntegerField = IntegerField(default=None)
+    email: CharField = CharField(default=None)
 
 
 class SelfAffiliateReferralSerializer(Serializer):
     level: IntegerField = IntegerField()
     email: CharField = CharField()
-    count: IntegerField = IntegerField()
+    transaction_count: IntegerField = IntegerField()
+    total_amount: DecimalField = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=2,
+    )
 
 
 class SessionSerializer(ModelSerializer):

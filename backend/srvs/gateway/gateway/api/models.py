@@ -212,6 +212,29 @@ class User(AbstractUser):
 
         return internal_txs_annotated
 
+    def affiliate_referrals(self, level: int, email: str):
+        referrals = UserTransaction.objects.filter(
+            user=self.id,
+        )
+        if email:
+            referrals = referrals.filter(
+                transaction__payment__invoice__shop__owner__email=email,
+            )
+        if level:
+            referrals = referrals.filter(
+                level=level,
+            )
+        referrals = referrals.values(
+            "transaction__payment__invoice__shop__owner__email",
+        ).annotate(
+            transaction_count=Count("transaction"),
+            total_amount=Sum(F("amount") / 10 ** PRICE_DECIMALS),
+            email=F("transaction__payment__invoice__shop__owner__email"),
+            level=F("level"),
+        )
+
+        return referrals
+
 
 class ReferralLink(BaseAbstractModel):
     class PageType(IntegerChoices):
