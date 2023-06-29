@@ -12,7 +12,7 @@ backend_packages = [
 enabled = false
 
 [python]
-interpreter_constraints = ["CPython==3.10.*"]
+interpreter_constraints = ["CPython==3.11.*"]
 
 [ruff]
 args = [
