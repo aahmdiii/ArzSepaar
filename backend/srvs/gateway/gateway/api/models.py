@@ -1268,7 +1268,7 @@ class Payment(BaseAbstractModel):
             if self.dust:
                 raise DustTransaction(
                     f"your invoice amount should be more than network fee "
-                    f"({self.standard_fee:.2f} {invoice.currency.coin.code})",
+                    f"({self.standard_fee:.8f} {invoice.currency.coin.code})",
                 )
 
             # When we have a payment for our invoice we change it status from
