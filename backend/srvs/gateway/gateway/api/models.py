@@ -1189,6 +1189,23 @@ class Payment(BaseAbstractModel):
     def dust(self) -> bool:
         return self.fee > self.amount
 
+    @property
+    def calculated_fee(self) -> int:
+        currency: Currency = self.currency
+
+        fee = currency.fee
+        if not currency.native:
+            native_currency = Currency.objects.get(
+                coin=currency.network.native_coin,
+            )
+            fee += native_currency.fee * 2
+
+            # Convert decimal points from native coin to payment coin
+            fee = fee / 10 ** currency.network.native_coin.decimals
+            fee = fee * 10 ** currency.coin.decimals
+        native_rate = currency.network.native_coin.price / currency.coin.price
+        return fee * native_rate
+
     def save(self, *args, **kwargs):
         invoice: Invoice = self.invoice
         if self._state.adding:
@@ -1211,19 +1228,7 @@ class Payment(BaseAbstractModel):
             due_date = timezone.now() + timedelta(seconds=INVOICE_EXPIRATION)
             self.due_date = due_date
 
-            # We have to pay network fee three times for non-native coins
             currency: Currency = self.currency
-            fee = currency.fee
-            if not currency.native:
-                native_currency = Currency.objects.get(
-                    coin=currency.network.native_coin,
-                )
-                fee += native_currency.fee * 2
-
-                # Convert decimal points from native coin to payment coin
-                fee = fee / 10 ** currency.network.native_coin.decimals
-                fee = fee * 10 ** currency.coin.decimals
-
             # We calculate exchange rate between invoice currency and payment
             # currency and store it, because it is going to change over time.
             rate = invoice.currency.coin.price / currency.coin.price
@@ -1235,7 +1240,6 @@ class Payment(BaseAbstractModel):
                 * 10 ** self.currency.coin.decimals
                 * rate
             )
-            native_rate = currency.network.native_coin.price / currency.coin.price
 
             # Total payment amount is depend on who going to pay the fee
             decimal_diff = currency.coin.decimals - ROUND_DECIMAL
@@ -1246,7 +1250,7 @@ class Payment(BaseAbstractModel):
             # We have to consider exchange rate between native coin and coin
             # because "fee" currency is same as native coin
             if self.invoice.fixed_rate:
-                self.fee = ((fee * native_rate) // denominator) * denominator
+                self.fee = (self.calculated_fee // denominator) * denominator
             else:
                 self.fee = 0
 
@@ -1654,6 +1658,9 @@ class Block(BaseAbstractModel):
 
                                 if not payment.invoice.fixed_rate:
                                     payment.fee = payment.real_fee
+
+                                if transaction_.type == Transaction.Type.MANUAL_TRANSFER:
+                                    payment.fee = (payment.calculated_fee * 2)
 
                                 payment.extract_internal_transactions()
 
