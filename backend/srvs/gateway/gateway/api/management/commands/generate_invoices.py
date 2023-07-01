@@ -1,6 +1,5 @@
-import datetime
 from random import (
-    uniform,
+    random,
 )
 
 from django.contrib.auth import get_user_model
@@ -14,6 +13,9 @@ from backend.srvs.gateway.gateway.api.models import (
     Shop,
     Transaction,
 )
+from backend.srvs.gateway.gateway.api.settings import (
+    MOCK_TRANSACTION_EXPIRED_RATE,
+)
 
 User = get_user_model()
 
@@ -23,8 +25,6 @@ class Command(BaseCommand):
 
     def __init__(self) -> None:
         super().__init__()
-        self.UNSUCCESSFUL_RATE = 25
-        self.DELAYED_TRANSACTION_RATE = 25
 
     def add_arguments(self, parser):
         # Optional argument
@@ -60,24 +60,20 @@ class Command(BaseCommand):
             payment: Payment = Payment.mock(invoice)
             payment.save()
 
-            # decide whether payment is successful or not
-            is_successful = uniform(0, 100) > self.UNSUCCESSFUL_RATE
-
-            if not is_successful:
-                payment.expired_at = payment.created_at + datetime.timedelta(minutes=40)
-            else:
+            if random() > MOCK_TRANSACTION_EXPIRED_RATE:
                 deposit = Transaction.mock(
                     payment,
                     Transaction.Type.DEPOSIT,
-                    delayed=uniform(0, 100) < self.DELAYED_TRANSACTION_RATE,
                 )
+
                 try:
                     deposit.save()
-                    payment.extract_internal_transactions()
                 except DustTransaction:
                     pass
 
+            payment.extract_internal_transactions()
             payment.save()
+
             self.stdout.write(
                 f"Added {invoice.standard_amount} {invoice.currency.name} "
                 f"invoice: [{invoice.standard_status} @ {invoice.created_at} - {invoice.amount} {invoice.currency.name}] - "

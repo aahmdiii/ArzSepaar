@@ -7,7 +7,7 @@ from datetime import (
     timedelta,
 )
 from decimal import Decimal
-from random import choice, randint
+from random import choice, randint, random
 from time import sleep
 from uuid import uuid4
 
@@ -67,6 +67,7 @@ from backend.srvs.gateway.gateway.api.settings import (
     FAKE_WALLET,
     HOOKER_QUEUE,
     INVOICE_EXPIRATION,
+    MOCK_TRANSACTION_DELAYED_RATE,
     PERCENTAGE_DECIMAL_PLACES,
     PERCENTAGE_MAX_DIGITS,
     PRICE_DECIMALS,
@@ -1292,10 +1293,6 @@ class Payment(BaseAbstractModel):
         currency = choice(Currency.objects.filter(disable=False).all())
         payment.currency = currency
 
-        is_successful = randint(1, 100) > 30
-        if is_successful:
-            payment.expired_at = payment.created_at + datetime.timedelta(minutes=40)
-
         wallet = payment.get_wallet(currency, fake=True)
         payment.private_key = wallet["private_key"]
         payment.address = wallet["address"]
@@ -1508,16 +1505,15 @@ class Transaction(BaseAbstractModel):
             super().save(*args, **kwargs)
 
     @staticmethod
-    def mock(payment, transaction_type: int, delayed: bool = False) -> Transaction:
+    def mock(payment, transaction_type: int) -> Transaction:
         transaction: Transaction = Transaction()
         transaction.payment = payment
 
         transaction_date = payment.created_at
-        if delayed:
+        if random() < MOCK_TRANSACTION_DELAYED_RATE:
             transaction_date += timedelta(hours=4)
 
         transaction.created_at = transaction_date
-        transaction.modified_at = transaction_date
         transaction.block_date = transaction_date
         transaction.transaction_hash = str(uuid4())
         transaction.sender = str(uuid4())
