@@ -81,7 +81,7 @@ export default function Nav({ openNav, onCloseNav }) {
         flexGrow: 1,
         display: 'flex',
         flexDirection: 'column',
-        placeContent: 'end',
+        placeContent: 'start',
         overflowY: 'auto',
       }}
       >
