@@ -77,9 +77,20 @@ export default function GeneralSettings() {
       >
         <div className={styles.divider} />
         <div className={styles.shopTitle}>Shop name</div>
-        <div className={styles.shopCaption}>This name will be only shown in your account</div>
-        <div className={`${styles.title}  ${!defaultShop.active && styles.disabledTitle}`}>{defaultShop.name}</div>
-        <button type="button" className={styles.action} onClick={() => changeStatus(defaultShop, true)}>
+        <div className={styles.shopCaption}>
+          This name will be only shown in your account
+        </div>
+        <div
+          className={`${styles.title} 
+           ${!defaultShop.active && styles.disabledTitle}`}
+        >
+          {defaultShop.name}
+        </div>
+        <button
+          type="button"
+          className={styles.action}
+          onClick={() => changeStatus(defaultShop, true)}
+        >
           Edit
         </button>
         <div className={styles.shopTitle}>Callback URL</div>
@@ -92,7 +103,12 @@ export default function GeneralSettings() {
           </span>
           {defaultShop?.webhook_url}
         </div>
-        <button type="button" className="title-style-blue-3 cursor-pointer" style={{ margin: 10 }} onClick={() => setUrlPopup(true)}>
+        <button
+          type="button"
+          className="title-style-blue-3 cursor-pointer"
+          style={{ margin: 10 }}
+          onClick={() => setUrlPopup(true)}
+        >
           Edit
         </button>
         <div className={styles.shopTitle}>Shop image</div>
@@ -134,8 +150,14 @@ export default function GeneralSettings() {
         id="shopId"
       >
         <div className={styles.divider} />
-        <div className={styles.shopTitle}>Shop ID</div>
-        <button type="button" className={styles.shopID} onClick={() => copyToClipboard(defaultShop.id, 'Shop ID')}>
+        <div className={styles.shopTitle}>
+          Shop ID
+        </div>
+        <button
+          type="button"
+          className={styles.shopID}
+          onClick={() => copyToClipboard(defaultShop.id, 'Shop ID')}
+        >
           {defaultShop.id}
         </button>
         <div className={styles.divider} />
@@ -151,11 +173,19 @@ export default function GeneralSettings() {
               </a>
             </div>
           </div>
-          <button onClick={() => showApiKeyPopup(true)} className={styles.buttonFilled} type="button">
+          <button
+            onClick={() => showApiKeyPopup(true)}
+            className={styles.buttonFilled}
+            type="button"
+          >
             Create new key
           </button>
         </div>
-        <button type="button" className={styles.shopID} onClick={() => copyToClipboard(profile?.token, 'API Key')}>
+        <button
+          type="button"
+          className={styles.shopID}
+          onClick={() => copyToClipboard(profile?.token, 'API Key')}
+        >
           <span className={styles.api}>
             {profile?.token}
           </span>

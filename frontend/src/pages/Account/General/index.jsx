@@ -139,7 +139,11 @@ export default function General() {
         </button>
       </div>
       {isModalOpen && (
-        <Modal open={isModalOpen} setModalOpen={setModalOpen} handleClose={() => setModalOpen(false)}>
+        <Modal
+          open={isModalOpen}
+          setModalOpen={setModalOpen}
+          handleClose={() => setModalOpen(false)}
+        >
           <div>
             <div className={styles.modalTitle}>{selected.name}</div>
             <div className={styles.modalDescription}>
@@ -153,7 +157,12 @@ export default function General() {
               isPassword={selected?.name === 'New Password'}
             />
             {selected?.item2 === 'last_name' && (
-              <InputField value={profile[selected.item2]} setValue={setSecValue} placeholder="Last name" style={{ marginBottom: 10 }} />
+              <InputField
+                value={profile[selected.item2]}
+                setValue={setSecValue}
+                placeholder="Last name"
+                style={{ marginBottom: 10 }}
+              />
             )}
             <InputField value="" setValue={setPassword} placeholder="Your current password" isPassword />
             <Button fill title="Save" style={{ marginTop: 20 }} onClick={onEditHandler} />
