@@ -1,4 +1,5 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import { jsPDF as JsPDF } from 'jspdf';
 import 'jspdf-autotable';
 import * as XLSX from 'xlsx';
@@ -104,3 +105,19 @@ export default function ExportFile({
     </div>
   );
 }
+
+ExportFile.propTypes = {
+  shop: PropTypes.number,
+  openExport: PropTypes.func,
+  ref: PropTypes.oneOfType([PropTypes.any]),
+  filterSearch: PropTypes.oneOfType([PropTypes.any]),
+  currencies: PropTypes.oneOfType([PropTypes.any]),
+};
+
+ExportFile.defaultProps = {
+  shop: null,
+  openExport: () => {},
+  ref: null,
+  filterSearch: null,
+  currencies: null,
+};

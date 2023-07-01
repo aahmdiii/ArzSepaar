@@ -74,11 +74,10 @@ function NavItem({ item }) {
 }
 
 NavSection.propTypes = {
-  // eslint-disable-next-line react/forbid-prop-types,react/require-default-props
-  data: PropTypes.array,
+  data: PropTypes.oneOfType([PropTypes.array]).isRequired,
+  other: PropTypes.oneOfType([PropTypes.any]).isRequired,
 };
 
 NavItem.propTypes = {
-  // eslint-disable-next-line react/forbid-prop-types,react/require-default-props
-  item: PropTypes.object,
+  item: PropTypes.oneOfType([PropTypes.object]).isRequired,
 };

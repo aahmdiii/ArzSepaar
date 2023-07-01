@@ -1,9 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
+import PropTypes from 'prop-types';
 import { ReactComponent as ArrowDown } from '../../../media/svg/Arrow-down.svg';
 import styles from './index.module.scss';
 
 export default function DropDownList({
-  className, title, list, setTitle, id,
+  className,
+  title,
+  list,
+  setTitle,
+  id,
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [headerTitle, setHeaderTitle] = useState(title);
@@ -51,3 +56,19 @@ export default function DropDownList({
     </button>
   );
 }
+
+DropDownList.propTypes = {
+  className: PropTypes.string,
+  title: PropTypes.string,
+  list: PropTypes.oneOfType([PropTypes.array, PropTypes.object]),
+  setTitle: PropTypes.func,
+  id: PropTypes.number,
+};
+
+DropDownList.defaultProps = {
+  className: '',
+  title: '',
+  list: [],
+  setTitle: () => {},
+  id: 0,
+};

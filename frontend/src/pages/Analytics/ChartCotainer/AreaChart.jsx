@@ -1,4 +1,5 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import ReactEcharts from 'echarts-for-react';
 
 export default function AreaChart({ xAxis, yAxis }) {
@@ -51,3 +52,8 @@ export default function AreaChart({ xAxis, yAxis }) {
     />
   );
 }
+
+AreaChart.propTypes = {
+  xAxis: PropTypes.oneOfType([PropTypes.any]).isRequired,
+  yAxis: PropTypes.oneOfType([PropTypes.any]).isRequired,
+};

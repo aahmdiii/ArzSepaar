@@ -8,6 +8,8 @@ import Analytics from './pages/Analytics';
 import PanelContentAccount from './pages/Account';
 import Start from './pages/Start';
 import Affiliate from './pages/Affiliate';
+import TransactionTable from './pages/Transaction';
+import InvoicesTools from './pages/InvoiceTools';
 import SelectShop from './pages/SelectShop';
 import PaymentDetails from './pages/PaymentDetails';
 import Invoice from './pages/Invoice';
@@ -23,6 +25,8 @@ export default function Router() {
         { path: '404', element: <PageNotFound /> },
         { path: 'account', element: <PanelContentAccount /> },
         { path: 'analytics', element: <Analytics /> },
+        { path: 'invoices_tools', element: <InvoicesTools /> },
+        { path: 'transactions', element: <TransactionTable /> },
         { path: 'setting', element: <PanelContentSettings /> },
         { path: 'start', element: <Start /> },
         { path: 'affiliate', element: <Affiliate /> },

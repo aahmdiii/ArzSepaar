@@ -76,20 +76,20 @@ export const SOCIAL_ICONS = [
 export const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 export const PAYMENTS_STATUS_OPTIONS = [
-  { id: 0, value: 'All Status' },
-  { id: 1, value: 'New' },
-  { id: 2, value: 'Pending' },
-  { id: 3, value: 'Confirming' },
-  { id: 4, value: 'Expired' },
-  { id: 5, value: 'Completed' },
-  { id: 6, value: 'Rejected' },
-  { id: 7, value: 'Refunding' },
-  { id: 8, value: 'Refunded' },
-  { id: 9, value: 'Canceled' },
-  { id: 10, value: 'Delayed' },
-  { id: 11, value: 'Underpaid' },
-  { id: 12, value: 'Overpaid' },
-  { id: 13, value: 'Multiple' },
+  { value: 0, label: 'All Status' },
+  { value: 1, label: 'New' },
+  { value: 2, label: 'Pending' },
+  { value: 3, label: 'Confirming' },
+  { value: 4, label: 'Expired' },
+  { value: 5, label: 'Completed' },
+  { value: 6, label: 'Rejected' },
+  { value: 7, label: 'Refunding' },
+  { value: 8, label: 'Refunded' },
+  { value: 9, label: 'Canceled' },
+  { value: 10, label: 'Delayed' },
+  { value: 11, label: 'Underpaid' },
+  { value: 12, label: 'Overpaid' },
+  { value: 13, label: 'Multiple' },
 ];
 
 export const COIN_STATUS = {
@@ -124,9 +124,9 @@ export const AMOUNT_THRESHOLD = [
 ];
 
 export const FIXED_RATE = [
-  { id: 0, value: 'Fixed Rate' },
-  { id: 1, value: 'true' },
-  { id: 2, value: 'false' },
+  { value: '', label: 'Fixed Rate' },
+  { value: 'true', label: 'True' },
+  { value: 'false', label: 'False' },
 ];
 
 export const FIXED_RATE_KEY = {
@@ -136,9 +136,9 @@ export const FIXED_RATE_KEY = {
 };
 
 export const FEE_PAID_BY_USER = [
-  { id: 0, value: 'Fee paid by user' },
-  { id: 1, value: 'true' },
-  { id: 2, value: 'false' },
+  { value: '', label: 'Fee paid by user' },
+  { value: 'true', label: 'True' },
+  { value: 'false', label: 'False' },
 ];
 
 export const FEE_PAID_BY_USER_KEY = {
@@ -148,14 +148,14 @@ export const FEE_PAID_BY_USER_KEY = {
 };
 
 export const PAYMENTS_CURRENCY_OPTIONS = [
-  { value: 'All currencies' },
-  { value: 'BTC' },
-  { value: 'ETH' },
-  { value: 'USDT' },
-  { value: 'USDC' },
-  { value: 'BNB' },
-  { value: 'BUSD' },
-  { value: 'XRP' },
+  { label: 'All currencies', value: '' },
+  { label: 'BTC', value: 'BTC' },
+  { label: 'ETH', value: 'ETH' },
+  { label: 'USDT', value: 'USDT' },
+  { label: 'USDC', value: 'USDC' },
+  { label: 'BNB', value: 'BNB' },
+  { label: 'BUSD', value: 'BUSD' },
+  { label: 'XRP', value: 'XRP' },
 ];
 
 export const TransactionTableHead = [

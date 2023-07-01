@@ -1,14 +1,19 @@
-import React, { useState } from 'react';
-import { styled } from '@mui/material/styles';
+/* eslint-disable */
+import React, {useCallback, useState} from 'react';
+import {styled} from '@mui/material/styles';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
-import TableCell, { tableCellClasses } from '@mui/material/TableCell';
+import TableCell, {tableCellClasses} from '@mui/material/TableCell';
 import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import { Button, useMediaQuery } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCircleArrowRight, faEye, faCopy } from '@fortawesome/free-solid-svg-icons';
+import {faCircleArrowRight, faCopy, faEye} from '@fortawesome/free-solid-svg-icons';
+import { debounce } from 'lodash';
+import { toast } from 'react-toastify';
+import CompletedImg from "../../../media/png/check-mark.png";
+import InCompletedImg from "../../../media/png/uncheck-mark.png";
 
 const styleForIconColor = {
   color: '#aadcac',
@@ -58,7 +63,7 @@ const StyledTableRow = styled(TableRow)(({ status }) => {
   };
 });
 
-function CustomizedTable({
+export default function CustomizedTable({
   rows, rowsForMobile, onAction, itemsPerPage,
 }) {
   const [page] = useState(1);
@@ -68,6 +73,22 @@ function CustomizedTable({
   const paginatedRows = rows.slice(startIndex, endIndex);
   const rowsMobile = rowsForMobile.slice(startIndex, endIndex);
   const columnKeys = Object.keys(rows[0]);
+
+  const notify = (title = '', status = true) => toast(title, {
+    icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
+  });
+
+  const copyToClipBoard = useCallback(
+      debounce(
+          (text, message) => {
+            navigator.clipboard.writeText(text);
+            notify(`${message} copied to clipboard`);
+          },
+          10000,
+          { leading: true, trailing: false, maxWait: 10000 },
+      ),
+          [],
+  );
 
   const columnKeysForResponsive = Object.keys(rowsForMobile[0]);
   return (
@@ -119,12 +140,17 @@ function CustomizedTable({
             {paginatedRows.map((row) => (
               <StyledTableRow key={row.id} status={row.status || 'default'}>
                 {columnKeys.map((column) => (
-                  <StyledTableCell key={column} className={column === 'status' ? 'status' : ''}>
-                    {/* eslint-disable-next-line no-nested-ternary */}
+                  <StyledTableCell key={column} sx={{ textTransform: 'lowerCase' }} className={column === 'status' ? 'status' : ''}>
                     {column === 'Invoice Link' ? (
                       <>
-                        {row[column] !== null ? row[column] : '-'}
-                        <FontAwesomeIcon icon={faCopy} style={styleForIconColor} />
+                        { row[column] !== null && (
+                            <>
+                              <button onClick={() => copyToClipBoard(row[column], 'Invoice Url')}>
+                                {row[column] !== null ? row[column].toLowerCase().substr(0, 30) + '...' : '-'}
+                                <FontAwesomeIcon icon={faCopy} style={styleForIconColor} />
+                              </button>
+                            </>
+                        ) }
                       </>
                     ) : (
                       row[column] !== null ? row[column] : '-'
@@ -146,5 +172,3 @@ function CustomizedTable({
     </TableContainer>
   );
 }
-
-export default CustomizedTable;

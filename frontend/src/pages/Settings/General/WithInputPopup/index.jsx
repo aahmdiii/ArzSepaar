@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import PropTypes from 'prop-types';
 import { useDispatch } from 'react-redux';
 import { setDefault, setShops } from '../../../../redux/app.slice';
 import { getShops, updateWithPassShop } from '../../../../apis';
@@ -82,3 +83,15 @@ export default function WithInputPopup({
     </div>
   );
 }
+
+WithInputPopup.propTypes = {
+  setIsOpen: PropTypes.func.isRequired,
+  shop: PropTypes.oneOfType([PropTypes.any]).isRequired,
+  title: PropTypes.string.isRequired,
+  description: PropTypes.string.isRequired,
+  placeholder: PropTypes.string.isRequired,
+  minWidth: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+  notify: PropTypes.oneOfType([PropTypes.any]).isRequired,
+  defaultInput: PropTypes.oneOfType([PropTypes.any]).isRequired,
+  open: PropTypes.func.isRequired,
+};

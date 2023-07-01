@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import PropTypes from 'prop-types';
 import { ToastContainer, toast } from 'react-toastify';
 import { useDispatch } from 'react-redux';
 import { setShops } from '../../../redux/app.slice';
@@ -71,3 +72,8 @@ export default function NewShop({ setIsOpen, open }) {
     </div>
   );
 }
+
+NewShop.propTypes = {
+  setIsOpen: PropTypes.func.isRequired,
+  open: PropTypes.bool.isRequired,
+};

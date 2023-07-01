@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import PropTypes from 'prop-types';
 import styles from './index.module.scss';
 import Button from '../Button';
 import { ReactComponent as Close } from '../../../media/svg/close-menu.svg';
@@ -68,3 +69,11 @@ export default function FilterContainer({ children }) {
     </div>
   );
 }
+
+FilterContainer.propTypes = {
+  children: PropTypes.oneOfType([PropTypes.any]).isRequired,
+};
+
+FilterContainer.defaultProp = {
+  children: null,
+};

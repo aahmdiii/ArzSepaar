@@ -19,12 +19,15 @@
   }
 }
 
+.tableContent {
+  padding: 20px;
+}
+
 .title{
   @include xLarge;
 
   text-align: left;
   letter-spacing: 0;
-  margin-bottom: 20px;
   color: var(--text-color);
 }
 

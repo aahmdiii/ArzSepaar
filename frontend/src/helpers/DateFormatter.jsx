@@ -1,6 +1,6 @@
-export default function DateFormatToLocalString(date) {
-  const dateFormat = new Date(date);
+import moment from 'moment';
 
-  const formattedDate = dateFormat.toISOString();
-  return formattedDate.replaceAll('/', '-');
+export default function DateFormatToLocalString(date) {
+  const momentObj = moment.utc(date);
+  return momentObj.format('YYYY-MM-DD HH:mm');
 }

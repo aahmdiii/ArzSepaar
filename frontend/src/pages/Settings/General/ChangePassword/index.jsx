@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import PropTypes from 'prop-types';
 import { ToastContainer, toast } from 'react-toastify';
 import { useDispatch } from 'react-redux';
 import { setDefault, setShops } from '../../../../redux/app.slice';
@@ -76,3 +77,11 @@ export default function ChangePassword({
     </div>
   );
 }
+
+ChangePassword.propTypes = {
+  setIsOpen: PropTypes.func.isRequired,
+  shop: PropTypes.oneOfType([PropTypes.any]).isRequired,
+  changeName: PropTypes.oneOfType([PropTypes.any]).isRequired,
+  defaultShop: PropTypes.oneOfType([PropTypes.any]).isRequired,
+  open: PropTypes.func.isRequired,
+};

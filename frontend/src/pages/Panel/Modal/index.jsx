@@ -1,4 +1,5 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faXmark } from '@fortawesome/free-solid-svg-icons';
 import Modal from '@mui/material/Modal';
@@ -51,3 +52,18 @@ export default function Modals({
     </Modal>
   );
 }
+
+Modals.propTypes = {
+  setModalOpen: PropTypes.func.isRequired,
+  open: PropTypes.func.isRequired,
+  maxWidth: PropTypes.string.isRequired,
+  minWidth: PropTypes.string.isRequired,
+  children: PropTypes.oneOfType([PropTypes.any]).isRequired,
+  handleClose: PropTypes.func.isRequired,
+  className: PropTypes.oneOfType([PropTypes.any]).isRequired,
+};
+
+Modal.defaultProp = {
+  children: null,
+  className: '',
+};

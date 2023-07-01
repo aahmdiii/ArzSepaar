@@ -1,4 +1,5 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.min.css';
 import Button from '../../../../components/elements/Button';
@@ -25,3 +26,16 @@ export default function AlertPopup({
     </div>
   );
 }
+
+AlertPopup.propTypes = {
+  setIsOpen: PropTypes.func.isRequired,
+  title: PropTypes.string.isRequired,
+  description: PropTypes.string.isRequired,
+  confirm: PropTypes.func.isRequired,
+  cancel: PropTypes.func.isRequired,
+  open: PropTypes.func.isRequired,
+};
+
+AlertPopup.dafulatProp = {
+  setIsOpen: () => {},
+};

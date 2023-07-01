@@ -1,5 +1,6 @@
 import React from 'react';
 import ReactEcharts from 'echarts-for-react';
+import PropTypes from 'prop-types';
 
 export default function BarChart({ xAxis, yAxis }) {
   const options = {
@@ -48,3 +49,8 @@ export default function BarChart({ xAxis, yAxis }) {
     />
   );
 }
+
+BarChart.propTypes = {
+  xAxis: PropTypes.oneOfType([PropTypes.any]).isRequired,
+  yAxis: PropTypes.oneOfType([PropTypes.any]).isRequired,
+};

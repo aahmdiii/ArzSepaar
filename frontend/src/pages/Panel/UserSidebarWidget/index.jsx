@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import PropType from 'prop-types';
 import { useSelector, useDispatch } from 'react-redux';
 import { PngImags } from '../../../helpers/images';
 import { setDefault } from '../../../redux/app.slice';
@@ -67,3 +68,12 @@ export default function UserSidebarWidget({ mobile, classnames }) {
     );
   }
 }
+
+UserSidebarWidget.propTypes = {
+  mobile: PropType.bool.isRequired,
+  classnames: PropType.oneOfType([PropType.any]).isRequired,
+};
+
+UserSidebarWidget.defaultProp = {
+  classnames: null,
+};

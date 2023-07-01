@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import styles from './index.module.scss';
 import Modal from '../../Panel/Modal';
 import DropDownList from '../../../components/elements/DropDownList';
-import CustomizedTable from '../../../components/elements/table';
+import Table from '../../../components/elements/CustomizedTable';
 
 export default function ReferralLinks() {
   const [isOpen, setIsOpen] = useState(false);
@@ -32,7 +32,7 @@ export default function ReferralLinks() {
         </button>
       </div>
       <div className={styles.divider} />
-      <CustomizedTable
+      <Table
         itemsPerPage={8}
         // onAction={}
         rows={[

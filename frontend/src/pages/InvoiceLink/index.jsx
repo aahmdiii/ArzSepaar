@@ -1,7 +1,8 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import { ToastContainer } from 'react-toastify';
-import style from './index.module.scss';
 import Button from '../../components/elements/Button';
+import style from './index.module.scss';
 
 export default function InvoiceLink({ setOpen }) {
   return (
@@ -16,11 +17,10 @@ export default function InvoiceLink({ setOpen }) {
         </div>
       </div>
       <div className={style.createText}>
-        Here you can create a invoice link and share it with your customer.
-        This can be used in case they
-        didn&apos;t pay enough by using regular invoice tools.
+        Here you can create an invoice link and share it with your customer.
+        This can be used in case they didn&apos;t pay enough by using regular invoice tools.
         <span>
-          &nbsp;How to create invoice link?
+          &nbsp;How to create an invoice link?
         </span>
         <div className={style.buttonMobile}>
           <Button onClick={() => setOpen(true)} title="Create" style={{ backgroundColor: '#65B567', color: 'white' }} />
@@ -29,3 +29,11 @@ export default function InvoiceLink({ setOpen }) {
     </div>
   );
 }
+
+InvoiceLink.propTypes = {
+  setOpen: PropTypes.func,
+};
+
+InvoiceLink.defaultProps = {
+  setOpen: () => {},
+};

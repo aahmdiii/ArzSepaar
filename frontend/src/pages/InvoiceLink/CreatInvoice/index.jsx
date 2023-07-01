@@ -1,10 +1,12 @@
 import React, { useEffect, useReducer, useState } from 'react';
+import PropTypes from 'prop-types';
 import { toast } from 'react-toastify';
 import style from './index.module.scss';
 import DropDownMenu from '../../Panel/PanelContent/DropDownMenu';
 import { createInvoice, getCurrencies } from '../../../apis';
 import SearchBox from '../../../components/elements/SearchBox';
 import Button from '../../../components/elements/Button';
+import CheckBox from '../../../components/CheckBox';
 import CompletedImg from '../../../media/png/check-mark.png';
 import UnCompletedImg from '../../../media/png/uncheck-mark.png';
 
@@ -113,78 +115,59 @@ export default function CreateInvoice({ setOpen }) {
           Rate and fee settings
         </span>
         <div className={style.checkBox}>
-          <label className={style.fixAndFee} htmlFor="Fix">
-            <input
-              type="checkbox"
-              id="Fix"
-              name="Fix"
-              checked={checkedFix}
-              value={!checkedFix}
-              onChange={(e) => {
-                setCheckedFix((prev) => !prev);
-                dispatch(
-                  {
-                    field: 'fixed_rate',
-                    value: e.target.value,
-                  },
-                );
-              }}
-            />
-            <span className={style.checkmark} />
-            <span className={style.label}>
-              Fix rate
-            </span>
-          </label>
-          <label className={style.fixAndFee} htmlFor="Fee">
-            <input
-              type="checkbox"
-              id="Fee"
-              name="Fee"
-              checked={checkedFee}
-              value={!checkedFee}
-              onChange={(e) => {
-                setCheckedFee((prev) => !prev);
-                dispatch(
-                  {
-                    field: 'fee_paid_by_user',
-                    value: e.target.value,
-                  },
-                );
-              }}
-            />
-            <span className={style.checkmark} />
-            <span className={style.label}>
-              Fee paid by user
-            </span>
-          </label>
-          <label className={style.fixAndFee} htmlFor="Commission">
-            <input
-              type="checkbox"
-              id="Commission"
-              name="Commission"
-              checked={checkedCommission}
-              value={!checkedCommission}
-              onChange={(e) => {
-                setCheckedCommission((prev) => !prev);
-                dispatch(
-                  {
-                    field: 'commission_paid_by_user',
-                    value: e.target.value,
-                  },
-                );
-              }}
-            />
-            <span className={style.checkmark} />
-            <span className={style.label}>
-              Commission paid by user
-            </span>
-          </label>
+          <CheckBox
+            onChange={(e) => {
+              setCheckedFix((prev) => !prev);
+              dispatch(
+                {
+                  field: 'fixed_rate',
+                  value: e.target.value,
+                },
+              );
+            }}
+            label="Fix rate"
+            checked={checkedFix}
+          />
+          <CheckBox
+            onChange={(e) => {
+              setCheckedFee((prev) => !prev);
+              dispatch(
+                {
+                  field: 'fee_paid_by_user',
+                  value: e.target.value,
+                },
+              );
+            }}
+            label="Fee paid by user"
+            checked={checkedFee}
+          />
+          <CheckBox
+            onChange={(e) => {
+              setCheckedCommission((prev) => !prev);
+              dispatch(
+                {
+                  field: 'commission_paid_by_user',
+                  value: e.target.value,
+                },
+              );
+            }}
+            label="Commission paid by user"
+            checked={checkedCommission}
+          />
         </div>
         <div className={style.buttons}>
-          <Button onClick={() => { invoice(); setOpen(false); }} style={{ backgroundColor: '#65B567', color: '#fff' }}>Create invoice link</Button>
+          <Button title="Create invoice link" onClick={() => { invoice(); setOpen(false); }} style={{ backgroundColor: '#65B567', color: '#fff' }} />
           <button className={style.cancel} type="button" onClick={() => setOpen(false)}>Cancel</button>
         </div>
       </div>
     </div>
   );
 }
+
+CreateInvoice.propTypes = {
+  setOpen: PropTypes.func,
+};
+
+CreateInvoice.defaultProps = {
+  setOpen: () => {},
+};

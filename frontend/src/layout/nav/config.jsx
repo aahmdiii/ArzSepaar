@@ -11,7 +11,7 @@ const navConfig = [
   },
   {
     title: 'Invoice tools',
-    path: '/invoice-tools',
+    path: '/invoices_tools',
     icon: 'invoice',
   },
   {

@@ -31,7 +31,11 @@ const BASE_PUBLIC_URL = () => getPublicBase();
 const BASE_PRIVATE_URL = () => getPrivateBase();
 export const SHOPS = () => `${BASE_URL()}/shops/`;
 export const TRANSACTIONS = (address) => `${BASE_URL()}/deposits/?payment=${address}`;
-export const TRANSACTIONLIST = (limit, offset) => `${BASE_URL()}/payments/?limit=${limit}&offset=${offset}`;
+export const TRANSACTION_LIST = (limit, offset, invoiceReference, payinAddress, payinHash, invoiceStatus, fixedRate, currency, paidByUser) => `${BASE_URL()}/payments/?limit=${limit}&offset=${offset}
+&invoice__reference=${invoiceReference}&address=${payinAddress}&transactions__transaction_hash=${payinHash}&invoice__status=${invoiceStatus}&currency=${currency}
+&fixed_rate=${fixedRate}&fee_paid_by_user=${paidByUser}`;
+export const GET_INVOICES = (limit, offset, reference, orderId) => `${BASE_URL()}/invoices/?limit=${limit}&offset=${offset}
+&reference=${reference}&order_id=${orderId}`;
 export const PROFILE = () => `${BASE_URL()}/profile/`;
 export const NETWORK_PERCENTAGE = (gt) => `${BASE_URL()}/shops/${getShopId()}/network-percentage/?ordering=-created_at__gt=${gt}`;
 export const NETWORK_PERCENTAGE_ANALYTICS = (since, until) => `${BASE_URL()}/shops/${getShopId()}/total-invoices-currency/?since=${since}&until=${until}`;
