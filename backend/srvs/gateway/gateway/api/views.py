@@ -1099,6 +1099,7 @@ class ProviderInvoiceViewSet(ReadOnlyModelViewSet):
                 transaction.currency = currency
                 transaction.payment = invoice.payment
                 transaction.block_date = block_date
+                transaction.height = tx["height"]
 
                 transaction.save()
 

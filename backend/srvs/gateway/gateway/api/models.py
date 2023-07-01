@@ -1623,7 +1623,7 @@ class Block(BaseAbstractModel):
             expired_at__isnull=True,
             rejected_at__isnull=True,
             confirmed_at__isnull=True,
-            transactions__type=Transaction.Type.DEPOSIT,
+            transactions__type__in=(Transaction.Type.DEPOSIT, Transaction.Type.MANUAL_TRANSFER),
             transactions__height__lt=self.height - network.min_confirmation,
         )
         for payment in payments:
@@ -1633,13 +1633,21 @@ class Block(BaseAbstractModel):
                     transaction_.transaction_hash,
                 )
                 for tx in txs:
-                    if tx["receiver"].lower() == payment.address.lower():
+                    if (transaction_.type == Transaction.Type.DEPOSIT and
+                        tx["receiver"].lower() == payment.address.lower()
+                    ) or (
+                        transaction_.type == Transaction.Type.MANUAL_TRANSFER and
+                        tx["receiver"].lower() == payment.currency.network.hot_wallet.lower()
+                    ):
                         completed = False
                         if payment.currency.native:
                             if payment.transfers_count > 0:
                                 completed = True
                         else:
-                            if payment.transfers_count > 0 and payment.repays_count > 0:
+                            if (
+                                payment.transfers_count > 0 and
+                                payment.repays_count > 0
+                            ) or transaction_.type == Transaction.Type.MANUAL_TRANSFER:
                                 completed = True
                         if completed:
                             if tx["height"] == transaction_.height:
