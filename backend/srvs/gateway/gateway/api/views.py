@@ -1108,6 +1108,7 @@ class ProviderInvoiceViewSet(ReadOnlyModelViewSet):
                 invoice.save()
 
                 invoice.payment.method = Payment.Method.MANUAL
+                invoice.payment.expired_at = None
                 invoice.payment.save()
 
                 response_serializer = TransactionSerializer(instance=transaction)
