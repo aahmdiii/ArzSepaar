@@ -10,6 +10,7 @@ import Start from './pages/Start';
 import Affiliate from './pages/Affiliate';
 import TransactionTable from './pages/Transaction';
 import InvoicesTools from './pages/InvoiceTools';
+import TransactionTable from './pages/Transaction';
 import SelectShop from './pages/SelectShop';
 import PaymentDetails from './pages/PaymentDetails';
 import Invoice from './pages/Invoice';

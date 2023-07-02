@@ -1,9 +1,18 @@
 import React, { useEffect, useState } from 'react';
 import Pagination from '@mui/material/Pagination';
-import {
-  Accordion, AccordionDetails, AccordionSummary, Box, CircularProgress, Grid, Stack, Typography,
-} from '@mui/material';
 import { styled } from '@mui/material/styles';
+import {
+  Accordion,
+  AccordionDetails,
+  AccordionSummary,
+  Box,
+  CircularProgress,
+  Grid,
+  Menu,
+  MenuItem,
+  Stack,
+  Typography,
+} from '@mui/material';
 import { getTransactionList } from '../../apis';
 import Transactions from '../Panel/PanelContent/Transactions';
 import Table from '../../components/CustomizedTable';
@@ -16,6 +25,9 @@ import {
   PAYMENTS_STATUS_OPTIONS, FIXED_RATE, PAYMENTS_CURRENCY_OPTIONS, FEE_PAID_BY_USER,
 } from '../../configs/consts';
 import { ReactComponent as NotFoundData } from '../../media/svg/not-found-data.svg';
+import { ReactComponent as ExportIcon } from '../../media/svg/green-download.svg';
+import ExportExcel from '../../components/ExportExcel';
+import ExportPdf from '../../components/ExportPdf';
 
 const titles = {
   id: 'Payment Id',
@@ -185,6 +197,16 @@ export default function TransactionTable() {
     );
   };
 
+  const [anchorEl, setAnchorEl] = useState(null);
+
+  const openExport = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const closeExport = () => {
+    setAnchorEl(null);
+  };
+
   return (
     <div>
       {targetTransactions && (
@@ -242,8 +264,24 @@ export default function TransactionTable() {
                 }}
               >
                 <div style={{ marginTop: '15px' }}>
-                  <Button onClick={() => filterApply()} title="Apply" style={{ backgroundColor: '#65b567', color: 'white' }} />
-                  <Button title="Export" style={{ border: 'none' }} />
+                  <div style={{ marginTop: '15px', display: 'flex' }}>
+                    <Button onClick={() => filterApply()} title="Apply" style={{ backgroundColor: '#65b567', color: 'white' }} />
+                    <Button title="Export" onClick={openExport} style={{ border: 'none' }}>
+                      <ExportIcon />
+                    </Button>
+                    <Menu
+                      anchorEl={anchorEl}
+                      open={Boolean(anchorEl)}
+                      onClose={closeExport}
+                    >
+                      <MenuItem onClick={closeExport}>
+                        <ExportExcel data={transactionList} fileName="Invoice List" />
+                      </MenuItem>
+                      <MenuItem onClick={closeExport}>
+                        <ExportPdf listItem={transactionList} fileName="Invoice" />
+                      </MenuItem>
+                    </Menu>
+                  </div>
                 </div>
                 <div style={{ backgroundColor: '#D9F99D', padding: '7px', borderRadius: '4px' }}>
                   Result found

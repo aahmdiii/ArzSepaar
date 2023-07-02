@@ -7,6 +7,8 @@ import {
   Box,
   CircularProgress,
   Grid,
+  Menu,
+  MenuItem,
   Stack,
   Typography,
 } from '@mui/material';
@@ -19,6 +21,9 @@ import Button from '../../components/Button';
 import InvoiceLink from '../InvoiceLink';
 import CreateInvoice from '../InvoiceLink/CreatInvoice/index';
 import { ReactComponent as NotFoundData } from '../../media/svg/not-found-data.svg';
+import { ReactComponent as ExportIcon } from '../../media/svg/green-download.svg';
+import ExportExcel from '../../components/ExportExcel';
+import ExportPdf from '../../components/ExportPdf';
 
 const titles = {
   id: 'Payment Id',
@@ -78,7 +83,7 @@ export default function InvoiceTools() {
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
   const [rowsForMobile, setRowsForMobile] = useState();
-  const [transactionList, setTransactionList] = useState([]);
+  const [invoiceList, setInvoiceList] = useState([]);
   const [pageCount, setPageCount] = useState();
   const [informationModal, setInformationModal] = useState();
   const [openModal, setOpenModal] = useState(false);
@@ -102,7 +107,7 @@ export default function InvoiceTools() {
       orderID,
     ).then((res) => {
       console.log(invoiceReference, 'invoice');
-      setTransactionList([]);
+      setInvoiceList([]);
       const dataForTransactionList = res.results.map((f) => ({
         reference: f.reference,
         'order Id': f.order_id,
@@ -118,7 +123,7 @@ export default function InvoiceTools() {
       setRowsForMobile(dataForMobile);
       setTotalCount(res.count);
       setPageCount(Math.ceil(res.count / 10));
-      setTransactionList(dataForTransactionList);
+      setInvoiceList(dataForTransactionList);
       setInformationModal(res.results);
     }).catch((err) => {
       console.log(err, 'err');
@@ -166,6 +171,16 @@ export default function InvoiceTools() {
     );
   };
 
+  const [anchorEl, setAnchorEl] = useState(null);
+
+  const handleMenuClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleMenuClose = () => {
+    setAnchorEl(null);
+  };
+
   const [openCreateInvoice, setOpenCreateInvoice] = useState(false);
   return (
     <div>
@@ -206,9 +221,23 @@ export default function InvoiceTools() {
                       display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center',
                     }}
                   >
-                    <div style={{ marginTop: '15px' }}>
+                    <div style={{ marginTop: '15px', display: 'flex' }}>
                       <Button onClick={() => filterApply()} title="Apply" style={{ backgroundColor: '#65b567', color: 'white' }} />
-                      <Button title="Export" style={{ border: 'none' }} />
+                      <Button title="Export" onClick={handleMenuClick} style={{ border: 'none' }}>
+                        <ExportIcon />
+                      </Button>
+                      <Menu
+                        anchorEl={anchorEl}
+                        open={Boolean(anchorEl)}
+                        onClose={handleMenuClose}
+                      >
+                        <MenuItem onClick={handleMenuClose}>
+                          <ExportExcel data={invoiceList} fileName="Invoice List" />
+                        </MenuItem>
+                        <MenuItem onClick={handleMenuClose}>
+                          <ExportPdf listItem={invoiceList} fileName="Invoice" />
+                        </MenuItem>
+                      </Menu>
                     </div>
                     <div style={{ backgroundColor: '#D9F99D', padding: '7px', borderRadius: '4px' }}>
                       Result found
@@ -218,23 +247,22 @@ export default function InvoiceTools() {
                 </AccordionDetails>
               </Accordion>
             </div>
-
             <div style={{ minHeight: 400 }}>
               {loading && (
                 <div style={{ display: 'flex', justifyContent: 'center' }}>
                   <CircularProgress />
                 </div>
               )}
-              {transactionList.length === 0 && !loading && (
+              {invoiceList.length === 0 && !loading && (
                 <div style={{ display: 'flex', alignItems: 'center', flexDirection: 'column' }}>
                   <NotFoundData style={{ width: '25%' }} />
                   <Typography>Not found data</Typography>
                 </div>
               )}
-              {transactionList.length > 0 && !loading && (
+              {invoiceList.length > 0 && !loading && (
                 <Table
                   rowsForMobile={rowsForMobile}
-                  rows={transactionList}
+                  rows={invoiceList}
                   onAction={handleAction}
                   itemsPerPage={10}
                 />
@@ -242,7 +270,7 @@ export default function InvoiceTools() {
 
             </div>
           </StyledRoot>
-          {transactionList.length > 0 && !loading && (
+          {invoiceList.length > 0 && !loading && (
             <Stack>
               <Pagination
                 count={pageCount}
