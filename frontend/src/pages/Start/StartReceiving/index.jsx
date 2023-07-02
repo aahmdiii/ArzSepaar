@@ -17,7 +17,7 @@ export default function StartReceiving() {
         <div className={styles.text}>
           API documentation
         </div>
-        <div>
+        <div className={styles.buttons}>
           <button className={styles.download} type="button">
             Download
           </button>

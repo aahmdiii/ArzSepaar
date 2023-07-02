@@ -2,9 +2,6 @@
 @import "../../../styles/variables/mixins";
 
 .container {
-  @include small-down {
-    margin: 1.5rem 1rem 1.2rem 1rem;
-  }
   width: 100%;
 }
 
@@ -12,10 +9,8 @@
   @include small-down {
     display: flex;
     flex-wrap: wrap;
-    width: unset;
   }
 
-  width: 100%;
   display: flex;
   justify-content: space-between;
 }
@@ -23,6 +18,7 @@
 .wrapper {
   display: flex;
   flex-direction: column;
+  width: 100%;
 }
 
 .title {
@@ -36,6 +32,7 @@
 
   color: var(--panel-sidebar-header-color);
   margin-bottom: 15px;
+  width: 100%;
   span {
     color: var(--accent-color);
     cursor: pointer;

@@ -1,11 +1,6 @@
 @import "../../styles/variables/media";
 
 .container {
-  @include small-down {
-    margin: 0.7rem 1.5rem 1.2rem 1.5rem;
-    width: calc(100% - 3rem);
-  }
-
   width: 100%;
 }
 

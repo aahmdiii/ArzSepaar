@@ -47,10 +47,6 @@
 }
 
 .modal {
-  @include small-down {
-    min-width: unset;
-    max-width: unset;
-  }
   min-width: 320px;
   max-width: 270px;
   padding: 30px;

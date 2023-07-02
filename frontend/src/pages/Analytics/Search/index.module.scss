@@ -1,16 +1,29 @@
 @import "../../../styles/variables/mixins";
+@import "../../../styles/variables/media";
 
 .filter {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
 }
 
 .filterSection {
   display: flex;
+  flex-wrap: wrap;
+}
+
+.buttonSection {
+  display: flex;
+  flex-wrap: wrap;
 }
 
 .button {
+  @include small-down {
+    padding: 0 7px;
+    margin-bottom: 5px;
+    margin-top: 0;
+  }
   @include smallMedium;
 
   border-radius: 8px;
@@ -21,12 +34,27 @@
   height: 40px;
   padding: 0 15px;
   margin: 15px 0 20px 0;
-  &:not(:first-child) {
+  &:not(:first-child):not(:nth-child(4)) {
     margin-left: 15px;
+  }
+  &:nth-child(3) {
+    margin-right: 15px;
   }
 }
 
 .children {
+  @include small-down {
+    display: none;
+  }
   height: 42px;
   margin-left: 100px;
+}
+
+.mobileChildren {
+  @include small-down {
+    display: flex;
+    margin-right: 15px;
+    margin-left: 15px;
+  }
+  display: none;
 }

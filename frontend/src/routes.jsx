@@ -8,7 +8,7 @@ import Analytics from './pages/Analytics';
 import PanelContentAccount from './pages/Account';
 import Start from './pages/Start';
 import Affiliate from './pages/Affiliate';
-import TransactionTable from './pages/Transaction';
+import TransactionTable from './pages/Transaction/Index';
 import InvoicesTools from './pages/InvoiceTools';
 import SelectShop from './pages/SelectShop';
 import PaymentDetails from './pages/PaymentDetails';

@@ -1,4 +1,5 @@
 @import "../../../styles/variables/mixins";
+@import "../../../styles/variables/media";
 
 .container{
   width: 100%;
@@ -28,10 +29,17 @@
   margin-top: 10px;
 }
 
+.buttons {
+  @include small-down{
+    margin-top: 10px;
+  }
+}
+
 .bottom {
   padding: 15px;
   display: flex;
   justify-content: space-between;
+  flex-wrap: wrap;
 }
 
 .download {

@@ -70,6 +70,9 @@
   @include extra-small {
     display: none !important;
   }
+  @include small-down {
+    display: none !important;
+  }
 }
 
 .title6b {

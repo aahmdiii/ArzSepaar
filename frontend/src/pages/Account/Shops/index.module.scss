@@ -52,7 +52,7 @@
   .cardWrapper {
     @include small-down {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
     }
     background-color: var(--widgets-background-color);
     overflow: hidden;
@@ -62,6 +62,7 @@
     padding: 20px;
     margin: 20px 0;
 
+
     .optionsWrapper {
       display: flex;
       flex-direction: row;
@@ -69,6 +70,9 @@
       flex-wrap: wrap;
 
       .option {
+        @include small-down {
+          margin-left: 5px;
+        }
         display: inline-flex;
         align-items: center;
         margin-left: 30px;

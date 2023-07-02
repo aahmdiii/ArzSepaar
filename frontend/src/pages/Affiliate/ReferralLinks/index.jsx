@@ -3,6 +3,7 @@ import styles from './index.module.scss';
 import Modal from '../../Panel/Modal';
 import DropDownList from '../../../components/elements/DropDownList';
 import Table from '../../../components/elements/CustomizedTable';
+import Button from '../../../components/elements/Button';
 
 export default function ReferralLinks() {
   const [isOpen, setIsOpen] = useState(false);
@@ -23,13 +24,13 @@ export default function ReferralLinks() {
             </a>
           </div>
         </div>
-        <button
-          className={styles.createLink}
-          type="button"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          Create
-        </button>
+        <div className={styles.createLink}>
+          <Button
+            title="Create"
+            style={{ backgroundColor: '#65b567', color: '#fff' }}
+            onClick={() => setIsOpen(!isOpen)}
+          />
+        </div>
       </div>
       <div className={styles.divider} />
       <Table
@@ -50,8 +51,6 @@ export default function ReferralLinks() {
         && (
           <Modal
             className={styles.Modal}
-            minWidth={406}
-            maxWidth={456}
             setModalOpen={setIsOpen}
             open={isOpen}
             handleClose={() => setIsOpen(false)}

@@ -26,7 +26,12 @@ export default function Search({ children, setSince, setUntil }) {
         <button className={styles.button} type="button" onClick={today}>Today</button>
         <button className={styles.button} type="button" onClick={week}>This week</button>
         <button className={styles.button} type="button" onClick={month}>This month</button>
-        <button className={styles.button} type="button" onClick={years}>All time</button>
+        <div className={styles.buttonSection}>
+          <button className={styles.button} type="button" onClick={years}>All time</button>
+          <div className={styles.mobileChildren}>
+            {children}
+          </div>
+        </div>
       </div>
       <div className={styles.children}>
         {children}

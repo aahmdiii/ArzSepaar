@@ -1,6 +1,10 @@
 @import "../../../styles/variables/mixins";
+@import "../../../styles/variables/media";
 
 .top {
+  @include small-down {
+    @include smallMedium;
+  }
   @include medium;
   @include none-selectable-text;
 
@@ -10,8 +14,12 @@
   padding-bottom: 1rem;
   color: var(--disabled-header-color);
   border-bottom: 2px solid var(--background-color);
+  white-space: nowrap;
 
   &.selected {
+    @include small-down {
+      @include medium;
+    }
     @include mediumSemiBold;
 
     color: var(--text-color);
