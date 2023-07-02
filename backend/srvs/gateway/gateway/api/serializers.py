@@ -115,7 +115,6 @@ class SelfUpdateUserSerializer(Serializer):
 
 
 class SelfAffiliateStatsSerializer(Serializer):
-    reference: CharField = CharField()
     balance: FloatField = FloatField()
     total: FloatField = FloatField()
     expected: FloatField = FloatField()
@@ -172,12 +171,13 @@ class SessionSerializer(ModelSerializer):
 
 
 class ReferralLinkSerializer(ModelSerializer):
-    standard_page: CharField = CharField(
-        read_only=True,
-    )
+    created_at: DateTimeField = DateTimeField(read_only=True)
     page: ChoiceField = ChoiceField(
         choices=ReferralLink.PageType,
         write_only=True,
+    )
+    standard_page: CharField = CharField(
+        read_only=True,
     )
 
     class Meta:
