@@ -789,7 +789,9 @@ class Invoice(BaseAbstractModel):
         hooker.publish_hook(hook)
 
     def update_status(self):
-        deposits = self.payment.transactions.filter(type=Transaction.Type.DEPOSIT)
+        deposits = self.payment.transactions.filter(
+            type__in=(Transaction.Type.DEPOSIT, Transaction.Type.MANUAL_TRANSFER),
+        )
         if self.payment_rejected_at:
             self.status = Invoice.Status.REJECTED
         elif not self.payment_confirmed_at and deposits.exists():
@@ -1013,11 +1015,9 @@ class Payment(BaseAbstractModel):
     def received_amount(self) -> Decimal:
         if not self.confirmed_at:
             return Decimal(0)
-        deposit_tx = self.transactions.get(type=Transaction.Type.DEPOSIT)
-        if deposit_tx:
-            in_tx = ShopTransaction.objects.get(transaction=deposit_tx, type=InternalTransaction.Type.Deposit)
-            return in_tx.amount
-        return Decimal(0)
+        deposit_tx = self.transactions.get(type__in=(Transaction.Type.DEPOSIT, Transaction.Type.MANUAL_TRANSFER))
+        in_tx = ShopTransaction.objects.get(transaction=deposit_tx, type=InternalTransaction.Type.Deposit)
+        return in_tx.amount
 
     @property
     def standard_currency(self) -> str:
@@ -1379,7 +1379,7 @@ class Payment(BaseAbstractModel):
         self.save()
 
     def extract_internal_transactions(self):
-        transaction_ = self.transactions.filter(type=Transaction.Type.DEPOSIT)
+        transaction_ = self.transactions.filter(type__in=(Transaction.Type.DEPOSIT, Transaction.Type.MANUAL_TRANSFER))
         if transaction_.exists():
             transaction_ = transaction_.first()
             ShopTransaction.add_deposit(
@@ -1496,7 +1496,6 @@ class Transaction(BaseAbstractModel):
                 raise DustTransaction
 
             super().save(*args, **kwargs)
-            payment.confirmed_at = timezone.now()
             payment.save()
         elif self.type == self.Type.DEPOSIT:
             if self.dust:
@@ -1632,7 +1631,9 @@ class Block(BaseAbstractModel):
         )
         for payment in payments:
             payment: Payment = payment
-            for transaction_ in payment.transactions.filter(type=Transaction.Type.DEPOSIT):
+            for transaction_ in payment.transactions.filter(
+                type__in=(Transaction.Type.DEPOSIT, Transaction.Type.MANUAL_TRANSFER),
+            ):
                 txs: list[HeightTransaction] = payment.blockchain_client.get_transaction(
                     transaction_.transaction_hash,
                 )
