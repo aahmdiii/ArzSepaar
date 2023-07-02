@@ -1,7 +1,7 @@
 import React from 'react';
 import { CoinColorsName } from '../../../configs/consts';
 import { IMG } from '../../../helpers/images';
-import BoxPercentage from '../../../components/elements/BoxPercentage';
+import BoxPercentage from '../../../components/BoxPercentage';
 import styles from './index.module.scss';
 
 const tableHead = [

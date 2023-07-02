@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import styles from './index.module.scss';
 import { PROVIDER_AFFILIATE_DASHBOARD } from '../../../../configs/consts';
-import PanelContentTableTab from '../../../../components/elements/PanelContentTableTab';
+import PanelContentTableTab from '../../../../components/PanelContentTableTab';
 import Income from './Filter/Income';
 import Referrals from './Filter/Referrals';
 import WithdrawalHistory from './Filter/WithdrawalHistory';

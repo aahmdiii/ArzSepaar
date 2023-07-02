@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
 import moment from 'moment';
-import ActivityIndicator from '../../components/elements/LoadingPage';
+import ActivityIndicator from '../../components/LoadingPage';
 import Timer from './Timer';
 import 'react-toastify/dist/ReactToastify.min.css';
 import { getOrder } from '../../apis';
@@ -14,7 +14,7 @@ import Successful from './Successful';
 import Accordion from './Accordion';
 import StepperVertical from './StepperVertical';
 import { SOCIAL_ICONS } from '../../configs/consts';
-import FooterSocialWrapper from '../../components/elements/MainFooter/FooterSocialWrapper';
+import FooterSocialWrapper from '../../components/MainFooter/FooterSocialWrapper';
 
 export default function Invoice() {
   const [searchParams] = useSearchParams();

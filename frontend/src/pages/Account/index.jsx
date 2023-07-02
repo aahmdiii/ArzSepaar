@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { PROVIDER_ACCOUNTS_OPTIONS } from '../../configs/consts';
 import General from './General';
 import AccountShop from './Shops';
-import PanelContentTableTab from '../../components/elements/PanelContentTableTab';
+import PanelContentTableTab from '../../components/PanelContentTableTab';
 import styles from './index.module.scss';
 import Security from './Security';
 

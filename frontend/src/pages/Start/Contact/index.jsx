@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from './index.module.scss';
-import Button from '../../../components/elements/Button';
+import Button from '../../../components/Button';
 import { ReactComponent as Telegram } from '../../../media/svg/telegram.svg';
 
 export default function Contact() {

@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import styles from './index.module.scss';
-import ContainerBox from '../../../components/elements/ContainerBox';
+import ContainerBox from '../../../components/ContainerBox';
 import ConfigContainer from './ConfigContainer';
 import { getCommissions } from '../../../apis';
 import Modal from '../../Panel/Modal';
-import InputField from '../../../components/elements/InputField';
+import InputField from '../../../components/InputField';
 import { IMG } from '../../../helpers/images';
 import { ReactComponent as MagSvg } from '../../../media/svg/magnifier.svg';
-import ClassicCheckBox from '../../../components/elements/ClassicCheckBox';
+import ClassicCheckBox from '../../../components/ClassicCheckBox';
 
 export default function CoinSettings() {
   const { defaultShop } = useSelector((state) => state.app);

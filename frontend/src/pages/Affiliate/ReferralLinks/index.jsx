@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import styles from './index.module.scss';
 import Modal from '../../Panel/Modal';
-import DropDownList from '../../../components/elements/DropDownList';
-import Table from '../../../components/elements/CustomizedTable';
-import Button from '../../../components/elements/Button';
+import DropDownList from '../../../components/DropDownList';
+import Table from '../../../components/CustomizedTable';
+import Button from '../../../components/Button';
 
 export default function ReferralLinks() {
   const [isOpen, setIsOpen] = useState(false);

@@ -12,10 +12,10 @@ import {
 } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import { getInvoicesList } from '../../apis';
-import Table from '../../components/elements/CustomizedTable';
-import BasicModal from '../../components/elements/BasicModal';
+import Table from '../../components/CustomizedTable';
+import BasicModal from '../../components/BasicModal';
 import CustomInput from '../../components/CustomInput/index';
-import Button from '../../components/elements/Button';
+import Button from '../../components/Button';
 import InvoiceLink from '../InvoiceLink';
 import CreateInvoice from '../InvoiceLink/CreatInvoice/index';
 import { ReactComponent as NotFoundData } from '../../media/svg/not-found-data.svg';

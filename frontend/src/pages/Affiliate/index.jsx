@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import styles from './index.module.scss';
-import PanelContentTableTab from '../../components/elements/PanelContentTableTab';
+import PanelContentTableTab from '../../components/PanelContentTableTab';
 import { PROVIDER_AFFILIATE_PROGRAM } from '../../configs/consts';
 import Dashboard from './Dashboard';
 import ReferralLinks from './ReferralLinks';

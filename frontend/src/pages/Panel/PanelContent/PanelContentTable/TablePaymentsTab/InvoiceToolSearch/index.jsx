@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import styles from './index.module.scss';
 import { ReactComponent as Close } from '../../../../../../media/svg/close-menu.svg';
-import SearchBox from '../../../../../../components/elements/SearchBox';
+import SearchBox from '../../../../../../components/SearchBox';
 import download from '../../../../../../media/svg/green-download.svg';
-import ExportFile from '../../../../../../components/elements/ExportFile';
-import Button from '../../../../../../components/elements/Button';
+import ExportFile from '../../../../../../components/ExportFile';
+import Button from '../../../../../../components/Button';
 
 export default function InvoiceToolSearch({
   filterSearch,

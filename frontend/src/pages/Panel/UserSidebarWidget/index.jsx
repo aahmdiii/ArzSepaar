@@ -3,7 +3,7 @@ import PropType from 'prop-types';
 import { useSelector, useDispatch } from 'react-redux';
 import { PngImags } from '../../../helpers/images';
 import { setDefault } from '../../../redux/app.slice';
-import Button from '../../../components/elements/Button';
+import Button from '../../../components/Button';
 import Modal from '../Modal';
 import SelectField from './SelectField';
 import NewShop from '../NewShop';

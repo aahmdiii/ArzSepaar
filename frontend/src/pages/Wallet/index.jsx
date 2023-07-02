@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import style from './index.module.scss';
-import Button from '../../components/elements/Button';
+import Button from '../../components/Button';
 import TableStatistics from './TableStatistics';
 import { balance, getSummary } from '../../apis';
-import PanelContentWidget from '../../components/elements/PanelContentWidget';
+import PanelContentWidget from '../../components/PanelContentWidget';
 import ArrowRight from '../../media/svg/green-arrow-right.svg';
 
 export default function Wallet() {

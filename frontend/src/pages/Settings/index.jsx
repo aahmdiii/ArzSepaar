@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { ToastContainer } from 'react-toastify';
 import { PROVIDER_SETTINGS_OPTIONS } from '../../configs/consts';
 import GeneralSettings from './General';
-import PanelContentTableTab from '../../components/elements/PanelContentTableTab';
+import PanelContentTableTab from '../../components/PanelContentTableTab';
 import PaymentsSettings from './Payments';
 import CoinSettings from './CoinSettings';
 import styles from './index.module.scss';

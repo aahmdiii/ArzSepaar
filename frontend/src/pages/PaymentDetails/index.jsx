@@ -2,13 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { ToastContainer, toast } from 'react-toastify';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { IoMdSearch } from 'react-icons/io';
-import Footer from '../../components/elements/MainFooter';
+import Footer from '../../components/MainFooter';
 import PanelContentTableTab
-  from '../../components/elements/PanelContentTableTab';
+  from '../../components/PanelContentTableTab';
 import CompletedImg from '../../media/png/check-mark.png';
 import InCompletedImg from '../../media/png/uncheck-mark.png';
-import ErrorScreen from '../../components/elements/ErrorScreen';
-import ActivityIndicator from '../../components/elements/LoadingPage';
+import ErrorScreen from '../../components/ErrorScreen';
+import ActivityIndicator from '../../components/LoadingPage';
 import { IMG } from '../../helpers/images';
 import 'react-toastify/dist/ReactToastify.min.css';
 import { PROVIDER_PAYMENT_METHODS } from '../../configs/consts';

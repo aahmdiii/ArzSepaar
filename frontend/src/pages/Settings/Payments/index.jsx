@@ -4,10 +4,10 @@ import React, {
 } from 'react';
 import { useSelector } from 'react-redux';
 import styles from './index.module.scss';
-import ContainerBox from '../../../components/elements/ContainerBox';
+import ContainerBox from '../../../components/ContainerBox';
 // import ToggleSwitch from '../../ToggleSwitch';
 import { IMG } from '../../../helpers/images';
-import RadioGroupSingleChoice from '../../../components/elements/RadioGroupSingleChoice';
+import RadioGroupSingleChoice from '../../../components/RadioGroupSingleChoice';
 import { AMOUNT_THRESHOLD } from '../../../configs/consts';
 import {
   getCommissions,

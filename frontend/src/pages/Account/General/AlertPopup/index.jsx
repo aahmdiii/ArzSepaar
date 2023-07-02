@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.min.css';
-import Button from '../../../../components/elements/Button';
+import Button from '../../../../components/Button';
 import Modal from '../../../Panel/Modal';
 import styles from './index.module.scss';
 

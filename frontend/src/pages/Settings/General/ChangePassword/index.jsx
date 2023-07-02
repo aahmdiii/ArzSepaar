@@ -7,8 +7,8 @@ import 'react-toastify/dist/ReactToastify.min.css';
 import { getShops, updateWithPassShop } from '../../../../apis';
 import CompletedImg from '../../../../media/png/check-mark.png';
 import InCompletedImg from '../../../../media/png/uncheck-mark.png';
-import Button from '../../../../components/elements/Button';
-import InputField from '../../../../components/elements/InputField';
+import Button from '../../../../components/Button';
+import InputField from '../../../../components/InputField';
 import Modal from '../../../Panel/Modal';
 import styles from './index.module.scss';
 

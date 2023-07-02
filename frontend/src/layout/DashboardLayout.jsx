@@ -6,10 +6,10 @@ import { styled } from '@mui/material/styles';
 import { useDispatch } from 'react-redux';
 import Header from './header';
 import Nav from './nav';
-import Footer from '../components/elements/MainFooter';
+import Footer from '../components/MainFooter';
 import { getShops } from '../apis';
 import { setDefault, setShops } from '../redux/app.slice';
-import ActivityIndicator from '../components/elements/LoadingPage';
+import ActivityIndicator from '../components/LoadingPage';
 
 // ----------------------------------------------------------------------
 // const APP_BAR_MOBILE = 64;

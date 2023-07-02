@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from './index.module.scss';
-import Button from '../../../components/elements/Button';
+import Button from '../../../components/Button';
 
 export default function About() {
   return (

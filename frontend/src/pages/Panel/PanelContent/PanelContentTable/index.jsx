@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { PROVIDER_TRANSACTION_OPTIONS, PROVIDER_TRANSACTIONS_OPTIONS } from '../../../../configs/consts';
-import PanelContentTableTab from '../../../../components/elements/PanelContentTableTab';
+import PanelContentTableTab from '../../../../components/PanelContentTableTab';
 import PanelContentTablePaymentsTab from './TablePaymentsTab';
 import Pagination from './pagination';
 import styles from './index.module.scss';

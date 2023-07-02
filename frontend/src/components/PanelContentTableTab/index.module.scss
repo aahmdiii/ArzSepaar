@@ -1,0 +1,36 @@
+@import "src/styles/variables/mixins";
+@import "src/styles/variables/media";
+
+.top {
+  @include small-down {
+    @include smallMedium;
+  }
+  @include medium;
+  @include none-selectable-text;
+
+  display: flex;
+  flex-direction: column;
+  margin: 1.2rem 0 0 0;
+  padding-bottom: 1rem;
+  color: var(--disabled-header-color);
+  border-bottom: 2px solid var(--background-color);
+  white-space: nowrap;
+
+  &.selected {
+    @include small-down {
+      @include medium;
+    }
+    @include mediumSemiBold;
+
+    color: var(--text-color);
+    border-bottom: 2px solid var(--accent-color);
+  }
+
+  &:not(.selected) {
+    cursor: pointer;
+  }
+
+  &:not(:last-child) {
+    margin-right: 1.2rem;
+  }
+}

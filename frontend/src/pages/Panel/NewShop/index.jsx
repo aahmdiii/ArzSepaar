@@ -8,8 +8,8 @@ import { createWithPass, getShops } from '../../../apis';
 import CompletedImg from '../../../media/png/check-mark.png';
 import InCompletedImg from '../../../media/png/uncheck-mark.png';
 import styles from './index.module.scss';
-import Button from '../../../components/elements/Button';
-import InputField from '../../../components/elements/InputField';
+import Button from '../../../components/Button';
+import InputField from '../../../components/InputField';
 import Modal from '../Modal';
 
 const notify = (title = 'New shop added', status = true) => toast(title, {

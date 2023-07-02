@@ -3,8 +3,8 @@ import PropTypes from 'prop-types';
 import { useDispatch } from 'react-redux';
 import { setDefault, setShops } from '../../../../redux/app.slice';
 import { getShops, updateWithPassShop } from '../../../../apis';
-import Button from '../../../../components/elements/Button';
-import InputField from '../../../../components/elements/InputField';
+import Button from '../../../../components/Button';
+import InputField from '../../../../components/InputField';
 import Modal from '../../../Panel/Modal';
 import styles from './index.module.scss';
 

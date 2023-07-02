@@ -5,7 +5,7 @@ import { debounce } from 'lodash';
 import CompletedImg from '../../../media/png/check-mark.png';
 import InCompletedImg from '../../../media/png/uncheck-mark.png';
 import 'react-toastify/dist/ReactToastify.min.css';
-import ContainerBox from '../../../components/elements/ContainerBox';
+import ContainerBox from '../../../components/ContainerBox';
 import WithInputPopup from './WithInputPopup';
 import styles from './index.module.scss';
 import ChangePassword from './ChangePassword';

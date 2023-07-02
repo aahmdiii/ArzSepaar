@@ -4,9 +4,9 @@ import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.min.css';
 import InCompletedImg from '../../media/png/uncheck-mark.png';
 import { getShops, generateInvoice, getCurrencies } from '../../apis';
-import Button from '../../components/elements/Button';
-import DropDownList from '../../components/elements/DropDownList';
-import InputField from '../../components/elements/InputField';
+import Button from '../../components/Button';
+import DropDownList from '../../components/DropDownList';
+import InputField from '../../components/InputField';
 import styles from './index.module.scss';
 
 export default function SelectShop() {

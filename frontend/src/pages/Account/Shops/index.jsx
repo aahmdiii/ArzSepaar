@@ -3,7 +3,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { ToastContainer } from 'react-toastify';
 import { setDefault } from '../../../redux/app.slice';
 import { ReactComponent as CheckCircle } from '../../../media/svg/circle-check-solid.svg';
-import Button from '../../../components/elements/Button';
+import Button from '../../../components/Button';
 import ToggleSwitch from '../../Panel/PanelContent/ToggleSwitch';
 import NewShop from '../../Panel/NewShop';
 import ChangePassword from '../../Settings/General/ChangePassword';

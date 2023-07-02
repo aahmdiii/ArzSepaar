@@ -9,7 +9,7 @@ import {
   PROVIDER_ANALYTICS_OPTIONS,
   PROVIDER_AFFILIATE_PROGRAM,
 } from '../../../configs/consts';
-import Footer from '../../../components/elements/MainFooter';
+import Footer from '../../../components/MainFooter';
 import { getStatistics } from '../../../apis';
 import PanelContentSettings from '../../Settings';
 import PanelContentAccount from '../../Account';
