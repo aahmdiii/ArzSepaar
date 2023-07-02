@@ -29,6 +29,7 @@ import {
   BALANCE,
   TRANSACTION_LIST,
   GET_INVOICES,
+  STATS,
 } from '../configs/urls';
 
 export const getShops = () => axios
@@ -363,4 +364,13 @@ export const setThreshold = (shopId, data) => axios
       };
     }
     return err;
+  });
+
+export const stats = () => axios
+  .get(STATS(), {
+    withCredentials: true,
+  })
+  .then((res) => res.data)
+  .catch((err) => {
+    throw (err);
   });

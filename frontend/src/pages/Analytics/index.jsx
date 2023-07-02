@@ -12,7 +12,7 @@ import TotalAmount from './TotalAmount';
 import ChartComponent from './ChartCotainer';
 
 export default function Analytics() {
-  const [selectedTab, setSelectedTab] = useState(PROVIDER_ANALYTICS_OPTIONS[0]);
+  const [selectedTab, setSelectedTab] = useState(PROVIDER_ANALYTICS_OPTIONS[0].value);
   const [type] = useState('Provider');
   const [data, setData] = useState([]);
   const [total, setTotal] = useState(0);

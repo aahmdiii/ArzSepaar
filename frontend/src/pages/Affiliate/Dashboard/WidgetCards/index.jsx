@@ -1,9 +1,14 @@
-import React from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
+import { debounce } from 'lodash';
+import { ToastContainer, toast } from 'react-toastify';
 import styles from './index.module.scss';
 import PanelContentWidget from '../../../../components/elements/PanelContentWidget';
 import Button from '../../../../components/elements/Button';
 import style from '../../../Wallet/index.module.scss';
 import ArrowRight from '../../../../media/svg/green-arrow-right.svg';
+import { stats } from '../../../../apis';
+import CompletedImg from '../../../../media/png/check-mark.png';
+import InCompletedImg from '../../../../media/png/uncheck-mark.png';
 
 export default function WidgetCards() {
   const txt = (
@@ -11,11 +16,47 @@ export default function WidgetCards() {
       Link is not available yet
     </div>
   );
+  const notify = (title = '', status = true) => toast(title, {
+    icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
+  });
+  const [data, setData] = useState();
+  const [link, setLink] = useState(txt);
+
+  const copyToClipboard = useCallback(
+    debounce(
+      (text, message) => {
+        navigator.clipboard.writeText(text);
+        notify(`${message} copied to clipboard`);
+      },
+      10000,
+      { leading: true, trailing: false, maxWait: 10000 },
+    ),
+    [],
+  );
+
+  const linkButton = (
+    <button className={styles.linkSection} type="button" onClick={() => copyToClipboard(`${window.location.href}${data?.referral_link}`, 'link')}>
+      {window.location.href}
+      {data?.referral_link}
+    </button>
+  );
+  function cardData() {
+    stats().then((res) => {
+      setData(res);
+    });
+  }
+  useEffect(() => {
+    cardData();
+
+    if (data?.referral_link) {
+      setLink(linkButton);
+    }
+  }, [data]);
   return (
     <>
       <div className={styles.widgetWrapper}>
         <div className={styles.widget}>
-          <PanelContentWidget title="Available for withdrawal" value={0}>
+          <PanelContentWidget max={8} title="Available for withdrawal" value={data?.balance || ''}>
             <div className={styles.buttons}>
               <Button
                 smallTitle="Withdrawal"
@@ -42,7 +83,7 @@ export default function WidgetCards() {
           </PanelContentWidget>
         </div>
         <div className={`${styles.widget} ${styles.widgetMargin}`}>
-          <PanelContentWidget title="Referral link" text={txt}>
+          <PanelContentWidget title="Referral link" text={link}>
             <Button
               smallTitle="Tools"
               style={{
@@ -59,15 +100,16 @@ export default function WidgetCards() {
       </div>
       <div className={styles.widgetWrapper}>
         <div className={styles.widgetCard}>
-          <PanelContentWidget title="Total amount of referrals" value={0} />
+          <PanelContentWidget max={8} title="Total amount of referrals" value={data?.total || ''} />
         </div>
         <div className={`${styles.widgetCard} ${styles.widgetCardMargin}`}>
-          <PanelContentWidget title="Received income" value={0} />
+          <PanelContentWidget max={8} title="Received income" value={data?.referral_count || ''} />
         </div>
         <div className={`${styles.widgetCard} ${styles.widgetCardMargin}`}>
-          <PanelContentWidget title="Expected income" value={0} />
+          <PanelContentWidget max={8} title="Expected income" value={data?.expected || ''} />
         </div>
       </div>
+      <ToastContainer hideProgressBar closeButton={false} />
     </>
   );
 }

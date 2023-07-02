@@ -12,8 +12,10 @@ export default function PanelContentWidget({
   actionText,
   children,
   text,
+  min,
+  max,
 }) {
-  const formattedValue = CurrencyFormatter(value, currencyLocale);
+  const formattedValue = CurrencyFormatter(value, currencyLocale, min, max);
   function content() {
     if (title === 'Total amount of referrals') {
       return (
@@ -39,7 +41,7 @@ export default function PanelContentWidget({
               content()
             )}
             {text && (
-              <div>
+              <div className={styles.txt}>
                 {text}
               </div>
             )}

@@ -43,6 +43,12 @@
 
 .display {
   display: flex;
+
+  .txt {
+    @include smallSemiBold;
+
+    color: var(--panel-sidebar-header-color);
+  }
 }
 
 .currency {
