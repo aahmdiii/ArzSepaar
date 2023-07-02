@@ -86,6 +86,7 @@ from backend.srvs.gateway.gateway.api.serializers import (
     PublicInvoiceSerializer,
     PublicPaymentSerializer,
     PublicShopCurrencySerializer,
+    PublicShopSerializer,
     ReferralLinkSerializer,
     SelfAffiliateIncomeFilterSerializer,
     SelfAffiliateIncomeSerializer,
@@ -446,6 +447,7 @@ class PublicInvoiceViewSet(RetrieveModelMixin, GenericViewSet):
 class PublicShopViewSet(GenericViewSet):
     throttle_scope = "public"
     queryset = Shop.objects.all()
+    serializer_class = PublicShopSerializer
 
     @action(
         methods=["get"],
@@ -604,7 +606,7 @@ class SelfSessionViewSet(ReadOnlyModelViewSet):
 
     def get_queryset(self) -> QuerySet:
         user = self.request.user
-        return Session.objects.filter(user=user).all()
+        return Session.objects.filter(user=user.id).all()
 
 
 class SelfReferralLinkViewSet(
@@ -619,7 +621,7 @@ class SelfReferralLinkViewSet(
 
     def get_queryset(self) -> QuerySet:
         user = self.request.user
-        return ReferralLink.objects.filter(owner=user).all()
+        return ReferralLink.objects.filter(owner=user.id).all()
 
 
 class SelfInvoiceViewSet(ReadOnlyModelViewSet):
@@ -723,7 +725,7 @@ class SelfShopViewSet(
 
     def get_queryset(self) -> QuerySet:
         user = self.request.user
-        return Shop.objects.filter(owner=user).all()
+        return Shop.objects.filter(owner=user.id).all()
 
     @action(
         methods=["get"],

@@ -315,6 +315,7 @@ def add_cryptocurrencies(apps, schema_editor):
             defaults={
                 **network,
                 "native_coin": native_coin,
+                "api": f"{native_coin.code.lower()}-api",
             },
         )
 
