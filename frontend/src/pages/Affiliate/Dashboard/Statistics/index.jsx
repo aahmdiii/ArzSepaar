@@ -1,12 +1,15 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import styles from './index.module.scss';
 import { PROVIDER_AFFILIATE_DASHBOARD } from '../../../../configs/consts';
 import PanelContentTableTab from '../../../../components/PanelContentTableTab';
-import Income from './Filter/Income';
-import Referrals from './Filter/Referrals';
-import WithdrawalHistory from './Filter/WithdrawalHistory';
+import Table from '../../../../components/CustomizedTable';
+import { getAffiliate } from '../../../../apis';
+import Loading from '../../../../components/MuiLoading';
 
 export default function Statistics() {
+  const [loading, setLoading] = useState(true);
+  const [IPC, setIPC] = useState(0);
+  const [RPC, setRPC] = useState(0);
   const [selectedTab, setSelectedTab] = useState(PROVIDER_AFFILIATE_DASHBOARD[0].value);
   const [type] = useState('Provider');
   const [items] = useState(PROVIDER_AFFILIATE_DASHBOARD.filter(
@@ -14,19 +17,79 @@ export default function Statistics() {
   ).map(
     (option) => option.value,
   ));
+  const [incomes, setIncomes] = useState();
+  const [referrals, setReferrals] = useState();
 
+  const getAffiliateData = (section) => {
+    const data = [];
+    getAffiliate(section).then((res) => {
+      if (section === 'incomes') {
+        setIPC(Math.ceil(res.data.length / 8));
+        setIncomes(
+          res.data.map(
+            (item) => ({
+              amount: item.estimated_amount,
+              referral: item.email,
+            }),
+          ),
+        );
+      }
+      if (section === 'referrals') {
+        setRPC(Math.ceil(res.data.length / 8));
+        setReferrals(
+          res.data.map(
+            (item) => ({
+              level: item.level,
+              email: item.email,
+              'finished transactions': item.transaction_count,
+              'total amount': `${[item.total_amount]} USDT`,
+            }),
+          ),
+        );
+      }
+    });
+    setLoading(false);
+    return data;
+  };
+
+  useEffect(() => {
+    if (selectedTab === 'Income') getAffiliateData('incomes');
+    if (selectedTab === 'Referrals') getAffiliateData('referrals');
+  }, [selectedTab]);
+
+  // eslint-disable-next-line consistent-return
   function filter() {
     if (selectedTab === 'Income') {
       return (
-        <Income />
+        <>
+          {/* <Income /> */}
+          <div className={styles.divider} />
+          {loading ? <Loading /> : incomes && (
+            <Table
+              rows={incomes}
+              rowsForMobile={incomes}
+              itemsPerPage={IPC}
+            />
+          )}
+        </>
       );
     }
     if (selectedTab === 'Referrals') {
       return (
-        <Referrals />
+        <>
+          {/* <Referrals /> */}
+          <div className={styles.divider} />
+          {loading ? <Loading /> : referrals && (
+            <Table
+              rows={referrals}
+              rowsForMobile={referrals}
+              itemsPerPage={RPC}
+            />
+          )}
+
+        </>
       );
     }
-    return <WithdrawalHistory />;
   }
   return (
     <div className={styles.container}>

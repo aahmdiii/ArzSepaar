@@ -35,7 +35,11 @@ export default function WidgetCards() {
   );
 
   const linkButton = (
-    <button className={styles.linkSection} type="button" onClick={() => copyToClipboard(`${window.location.href}${data?.referral_link}`, 'link')}>
+    <button
+      className={styles.linkSection}
+      type="button"
+      onClick={() => copyToClipboard(`${window.location.href}${data?.referral_link}`, 'link')}
+    >
       {window.location.href}
       {data?.referral_link}
     </button>
@@ -43,15 +47,16 @@ export default function WidgetCards() {
   function cardData() {
     stats().then((res) => {
       setData(res);
+      if (res.referral_link) {
+        setLink(linkButton);
+      }
     });
   }
+
   useEffect(() => {
     cardData();
+  }, []);
 
-    if (data?.referral_link) {
-      setLink(linkButton);
-    }
-  }, [data]);
   return (
     <>
       <div className={styles.widgetWrapper}>

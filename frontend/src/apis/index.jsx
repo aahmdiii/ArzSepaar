@@ -28,6 +28,8 @@ import {
   CREATE_INVOICE,
   BALANCE,
   TRANSACTION_LIST,
+  REFERRALS,
+  AFFILIATE,
   GET_INVOICES,
   STATS,
 } from '../configs/urls';
@@ -349,6 +351,65 @@ export const setCommission = (shopId, data) => axios
 
 export const setThreshold = (shopId, data) => axios
   .patch(SET_THRESHOLD(shopId), data, { withCredentials: true })
+  .then((res) => res)
+  .catch((err) => {
+    if (err?.response?.status === 403) {
+      return {
+        error: true,
+        msg: 'Authorization failed',
+      };
+    }
+    if (err?.response?.data) {
+      return {
+        error: true,
+        msg: Object.entries(err.response?.data)[0],
+      };
+    }
+    return err;
+  });
+
+export const getREFERRALS = (id) => axios
+  .get(REFERRALS(id), { withCredentials: true })
+  .then((res) => res)
+  .catch((err) => {
+    if (err?.response?.status === 403) {
+      return {
+        error: true,
+        msg: 'Authorization failed',
+      };
+    }
+    if (err?.response?.data) {
+      return {
+        error: true,
+        msg: Object.entries(err.response?.data)[0],
+      };
+    }
+    return err;
+  });
+
+export const setREFERRALS = (data) => axios
+  .post(REFERRALS(), data, { withCredentials: true })
+  .then((res) => res)
+  .catch((err) => {
+    if (err?.response?.status === 403) {
+      return {
+        error: true,
+        msg: 'Authorization failed',
+      };
+    }
+    if (err?.response?.data) {
+      return {
+        error: true,
+        msg: Object.entries(err.response?.data)[0],
+      };
+    }
+    return err;
+  });
+
+export const getAffiliate = (section) => axios
+  .get(AFFILIATE(section), {
+    withCredentials: true,
+  })
   .then((res) => res)
   .catch((err) => {
     if (err?.response?.status === 403) {

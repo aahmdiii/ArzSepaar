@@ -23,6 +23,7 @@
     display: flex;
     padding: 1.5rem;
     position: relative;
+    justify-content: space-between;
 
     .detail {
       display: flex;
@@ -57,7 +58,12 @@
       @include small-down{
         margin-top: 10px;
       }
-      height: 42px;
+
+      padding: 1rem 2rem;
+      background-color: var(--accent-color);
+      border-radius: 8px;
+      color: var(--background-color);
+      height: 50px;
     }
 
     .divider {
@@ -75,7 +81,7 @@
   }
 
   min-width: 406px;
-  max-width: 406px;
+  max-width: 100%;
 
   .detail {
     display: flex;
@@ -139,45 +145,11 @@
     }
   }
 
-  .url {
-    display: flex;
-    flex-direction: column;
-    flex-wrap: wrap;
-
-    margin-top: 1rem;
-    padding: 10px;
-
-    border-radius: 8px;
-    background-color: var(--Searchbox-background-color);
-    color: var(--widget-header-color);
-
-    span {
-      @include xxSmallMedium;
-
-      margin-bottom: 5px;
-      color: var(--time);
-    }
-
-    .linkSection {
-      display: flex;
-      flex-flow: row nowrap;
-
-      input {
-        @include mediumSemiBold;
-        background-color: var(--Searchbox-background-color);
-        border: none;
-        outline: none;
-        width: 100%;
-      }
-    }
-  }
-
   .submit {
+    margin: .5rem 0 0 0;
     padding: 1rem 2rem;
-    margin: 2rem 0 0 0;
     background-color: var(--accent-color);
     border-radius: 8px;
     color: var(--background-color);
-
   }
 }

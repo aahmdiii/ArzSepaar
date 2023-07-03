@@ -51,7 +51,7 @@ export const PROVIDER_AFFILIATE_PROGRAM = [
 export const PROVIDER_AFFILIATE_DASHBOARD = [
   { type: 'Provider', id: 1, value: 'Income' },
   { type: 'Provider', id: 2, value: 'Referrals' },
-  { type: 'Provider', id: 3, value: 'Withdrawal history' },
+  // { type: 'Provider', id: 3, value: 'Withdrawal history' },
 ];
 
 export const PROVIDER_ACCOUNTS_OPTIONS = [

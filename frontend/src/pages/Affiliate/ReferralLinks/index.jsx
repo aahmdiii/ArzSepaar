@@ -1,13 +1,48 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import styles from './index.module.scss';
 import Modal from '../../Panel/Modal';
 import DropDownList from '../../../components/DropDownList';
-import Table from '../../../components/CustomizedTable';
-import Button from '../../../components/Button';
+import CustomizedTable from '../../../components/CustomizedTable';
+import { getREFERRALS, setREFERRALS } from '../../../apis';
+import Loading from '../../../components/MuiLoading';
 
 export default function ReferralLinks() {
   const [isOpen, setIsOpen] = useState(false);
-  const [, setTitle] = useState('Choose a link ...');
+  const [pageType, setPageType] = useState('Choose a link ...');
+  const [loading, setLoading] = useState(false);
+  const [refData, setRefData] = useState();
+  const [linkName, setLinkName] = useState();
+
+  function tableData() {
+    getREFERRALS().then((res) => {
+      setLoading(true);
+      setRefData(res.data.results.map((item) => ({
+        id: item.id,
+        name: item.name,
+        page: item.standard_page,
+        'Created at': item.created_at.split(':')[0]
+          .split('T')[0]
+          .replaceAll('-', '/'),
+      })));
+      setLoading(false);
+    }).finally(() => setLoading(false));
+  }
+
+  function setData() {
+    if (linkName !== undefined && linkName.length > 0 && linkName !== '') {
+      setREFERRALS({
+        name: linkName,
+        page: pageType.name,
+      }).then((res) => {
+        if (res.status === 200 || res.status === 201) setIsOpen(false);
+      });
+    }
+  }
+
+  useEffect(() => {
+    tableData();
+  }, []);
+
   return (
     <div className={styles.container}>
       <div className={styles.wrapper}>
@@ -24,33 +59,28 @@ export default function ReferralLinks() {
             </a>
           </div>
         </div>
-        <div className={styles.createLink}>
-          <Button
-            title="Create"
-            style={{ backgroundColor: '#65b567', color: '#fff' }}
-            onClick={() => setIsOpen(!isOpen)}
-          />
-        </div>
+        <button
+          className={styles.createLink}
+          type="button"
+          onClick={() => setIsOpen(!isOpen)}
+        >
+          Create
+        </button>
       </div>
       <div className={styles.divider} />
-      <Table
-        itemsPerPage={8}
-        // onAction={}
-        rows={[
-          {
-            Name: 'Website',
-            Page: 'Zion Website',
-            Link: 'https://zion.ae/ref/example',
-            Earnings: '260 $',
-            Details: '',
-          },
-        ]}
-        rowsForMobile={['', '', '']}
-      />
+      {loading ? <Loading /> : refData && (
+        <CustomizedTable
+          itemsPerPage={8}
+          rows={refData || ['']}
+          rowsForMobile={['', '', '']}
+        />
+      )}
       {isOpen
         && (
           <Modal
             className={styles.Modal}
+            minWidth="380"
+            maxWidth="410"
             setModalOpen={setIsOpen}
             open={isOpen}
             handleClose={() => setIsOpen(false)}
@@ -65,33 +95,27 @@ export default function ReferralLinks() {
             <DropDownList
               className={styles.dropDown}
               list={[
-                { title: 'Website', name: '' },
-                { title: 'Registration page', name: '' },
-                { title: 'Registration page', name: '' },
-                { title: 'Registration page', name: '' },
+                { title: 'Website', name: 1 },
+                { title: 'Registration Page', name: 2 },
               ]}
               title="Website"
-              setTitle={setTitle}
+              setTitle={setPageType}
             />
             <div className={styles.linkName}>
               <span>
                 Link Name
               </span>
-              <input type="text" />
+              <input
+                type="text"
+                onChange={(e) => setLinkName(e.target.value)}
+                value={linkName}
+              />
             </div>
-            <span className={styles.caption}>
-              Add a slag at the end of this address. That will be you referral link for this page.
-            </span>
-            <div className={styles.url}>
-              <span>
-                Referral Link
-              </span>
-              <div className={styles.linkSection}>
-                https://zion.ae/donate/
-                <input type="text" />
-              </div>
-            </div>
-            <button className={styles.submit} type="button">
+            <button
+              className={styles.submit}
+              type="button"
+              onClick={setData}
+            >
               Create Link
             </button>
           </Modal>

@@ -72,4 +72,6 @@ export const SHOP = (id) => `${BASE_PUBLIC_URL()}/shops/${id}/`;
 export const CREATE_INVOICE = () => `${BASE_URL()}/shops/${getShopId()}/generate-invoice/`;
 export const SHOP_DETAIL = (shopId) => `${BASE_URL()}/shops/${shopId}/currencies/`;
 export const BALANCE = () => `${BASE_URL()}/shops/${getShopId()}/balance/`;
+export const REFERRALS = () => `${BASE_URL()}/referrals/`;
+export const AFFILIATE = (section) => `${BASE_URL()}/affiliation/${section}/`;
 export const STATS = () => `${BASE_URL()}/affiliation/stats/`;
