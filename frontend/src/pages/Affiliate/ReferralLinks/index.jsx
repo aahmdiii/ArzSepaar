@@ -1,10 +1,13 @@
 import React, { useEffect, useState } from 'react';
+import { toast, ToastContainer } from 'react-toastify';
 import styles from './index.module.scss';
 import Modal from '../../Panel/Modal';
 import DropDownList from '../../../components/DropDownList';
 import CustomizedTable from '../../../components/CustomizedTable';
 import { getREFERRALS, setREFERRALS } from '../../../apis';
 import Loading from '../../../components/MuiLoading';
+import CompletedImg from '../../../media/png/check-mark.png';
+import UnCompletedImg from '../../../media/png/uncheck-mark.png';
 
 export default function ReferralLinks() {
   const [isOpen, setIsOpen] = useState(false);
@@ -28,15 +31,22 @@ export default function ReferralLinks() {
     }).finally(() => setLoading(false));
   }
 
+  const InvoiceNotify = (title = 'New invoice added', status = true) => toast(title, {
+    icon: <img src={status ? CompletedImg : UnCompletedImg} alt="checkMark" />,
+  });
+
   function setData() {
-    if (linkName !== undefined && linkName.length > 0 && linkName !== '') {
-      setREFERRALS({
-        name: linkName,
-        page: pageType.name,
-      }).then((res) => {
-        if (res.status === 200 || res.status === 201) setIsOpen(false);
-      });
-    }
+    setREFERRALS({
+      name: linkName,
+      page: pageType.name,
+    }).then((res) => {
+      if (res.status === 200 || res.status === 201) {
+        setIsOpen(false);
+        InvoiceNotify('New invoice link was successfully created.');
+      } else {
+        InvoiceNotify('This field is required.', false);
+      }
+    });
   }
 
   useEffect(() => {
@@ -98,7 +108,7 @@ export default function ReferralLinks() {
                 { title: 'Website', name: 1 },
                 { title: 'Registration Page', name: 2 },
               ]}
-              title="Website"
+              title="Choose link"
               setTitle={setPageType}
             />
             <div className={styles.linkName}>
@@ -120,6 +130,7 @@ export default function ReferralLinks() {
             </button>
           </Modal>
         )}
+      <ToastContainer hideProgressBar closeButton={false} />
     </div>
   );
 }
