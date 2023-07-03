@@ -275,10 +275,10 @@ export default function TransactionTable() {
                       onClose={closeExport}
                     >
                       <MenuItem onClick={closeExport}>
-                        <ExportExcel data={transactionList} fileName="Invoice List" />
+                        <ExportExcel data={transactionList} fileName="TransactionReport" />
                       </MenuItem>
                       <MenuItem onClick={closeExport}>
-                        <ExportPdf listItem={transactionList} fileName="Invoice" />
+                        <ExportPdf listItem={transactionList} fileName="TransactionReport" />
                       </MenuItem>
                     </Menu>
                   </div>

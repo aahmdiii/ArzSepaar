@@ -232,10 +232,10 @@ export default function InvoiceTools() {
                         onClose={handleMenuClose}
                       >
                         <MenuItem onClick={handleMenuClose}>
-                          <ExportExcel data={invoiceList} fileName="Invoice List" />
+                          <ExportExcel data={invoiceList} fileName="InvoiceReport" />
                         </MenuItem>
                         <MenuItem onClick={handleMenuClose}>
-                          <ExportPdf listItem={invoiceList} fileName="Invoice" />
+                          <ExportPdf listItem={invoiceList} fileName="InvoiceReport" />
                         </MenuItem>
                       </Menu>
                     </div>
