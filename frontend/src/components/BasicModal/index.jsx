@@ -78,7 +78,7 @@ export default function BasicModal({
               <tr className={styles.items}>
                 <td className={`${styles.itemTitle} ${styles.font12Sb}`}>{item.title}</td>
                 <td>
-                  {item.item.value ? item.value : '-'}
+                  {item.value ? item.value : '-'}
                 </td>
               </tr>
             ))}
