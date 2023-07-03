@@ -30,6 +30,7 @@ from django.db.models import (
     F,
     ForeignKey,
     IntegerChoices,
+    IntegerField,
     Manager,
     ManyToManyField,
     Min,
@@ -254,6 +255,7 @@ class ReferralLink(BaseAbstractModel):
         related_name="referral_links",
         db_index=True,
     )
+    visited_count: IntegerField = IntegerField(default=0)
 
     class Meta:
         ordering = ["-created_at"]

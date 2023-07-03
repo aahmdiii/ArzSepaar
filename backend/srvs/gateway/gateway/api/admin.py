@@ -18,6 +18,7 @@ from backend.srvs.gateway.gateway.api.models import (
     Invoice,
     Network,
     Payment,
+    ReferralLink,
     Shop,
     ShopTransaction,
     Transaction,
@@ -36,6 +37,37 @@ class UserAdmin(BaseUserAdmin):
 
 
 admin.site.register(User, UserAdmin)
+
+
+@admin.register(ReferralLink)
+class ReferralLinkAdmin(admin.ModelAdmin):
+    list_display = (
+        "id",
+        "name",
+        "page",
+        "visited_count",
+        "creator",
+        "link",
+    )
+    list_filter = ("page",)
+    search_fields = ("id", "name")
+    ordering = ("id",)
+
+    def creator(self, obj):
+        return format_html(
+            f'<a href="/admin/api/user/{obj.owner.id}/">{obj.owner.username}</a>',
+        )
+
+    creator.allow_tags = True
+    creator.short_description = "Owner"
+
+    def link(self, obj):
+        return format_html(
+            f'<a href="{obj}">link</a>',
+        )
+
+    link.allow_tags = True
+    link.short_description = "Link"
 
 
 @admin.register(Shop)

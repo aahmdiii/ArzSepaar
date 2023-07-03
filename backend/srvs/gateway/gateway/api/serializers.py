@@ -172,6 +172,7 @@ class SessionSerializer(ModelSerializer):
 
 class ReferralLinkSerializer(ModelSerializer):
     created_at: DateTimeField = DateTimeField(read_only=True)
+    visited_count: IntegerField = IntegerField(read_only=True)
     page: ChoiceField = ChoiceField(
         choices=ReferralLink.PageType,
         write_only=True,
@@ -188,6 +189,7 @@ class ReferralLinkSerializer(ModelSerializer):
             "name",
             "page",
             "standard_page",
+            "visited_count",
         ]
 
     def create(self, validated_data):

@@ -92,6 +92,9 @@ def referral_view(request: HttpRequest) -> HttpResponse:
         redirect_url = WEBSITE_FIRST_PAGE
         cookie_max_age = 30 * 60
 
+    referral.visited_count += 1
+    referral.save()
+
     response = HttpResponseRedirect(redirect_url)
     response.set_cookie(
         key="referral",
