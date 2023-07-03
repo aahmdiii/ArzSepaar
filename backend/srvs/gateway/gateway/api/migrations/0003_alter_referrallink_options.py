@@ -6,7 +6,7 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ("api", "0002_auto_20230625_1129"),
+        ("api", "0002_seed_data"),
     ]
 
     operations = [
