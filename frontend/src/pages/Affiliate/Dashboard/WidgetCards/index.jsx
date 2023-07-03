@@ -6,11 +6,10 @@ import PanelContentWidget from '../../../../components/PanelContentWidget';
 import Button from '../../../../components/Button';
 import style from '../../../Wallet/index.module.scss';
 import ArrowRight from '../../../../media/svg/green-arrow-right.svg';
-import { stats } from '../../../../apis';
 import CompletedImg from '../../../../media/png/check-mark.png';
 import InCompletedImg from '../../../../media/png/uncheck-mark.png';
 
-export default function WidgetCards() {
+export default function WidgetCards({ data }) {
   const txt = (
     <div className={styles.txt}>
       Link is not available yet
@@ -19,7 +18,7 @@ export default function WidgetCards() {
   const notify = (title = '', status = true) => toast(title, {
     icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
   });
-  const [data, setData] = useState();
+
   const [link, setLink] = useState(txt);
 
   const copyToClipboard = useCallback(
@@ -44,19 +43,11 @@ export default function WidgetCards() {
       {data?.referral_link}
     </button>
   );
-  function cardData() {
-    stats().then((res) => {
-      setData(res);
-      if (res.referral_link) {
-        setLink(linkButton);
-      }
-    });
-  }
-
   useEffect(() => {
-    cardData();
-  }, []);
-
+    if (data?.referral_link) {
+      setLink(linkButton);
+    }
+  }, [data?.referral_link]);
   return (
     <>
       <div className={styles.widgetWrapper}>

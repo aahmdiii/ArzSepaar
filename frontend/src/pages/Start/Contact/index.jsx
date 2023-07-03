@@ -2,6 +2,9 @@ import React from 'react';
 import styles from './index.module.scss';
 import Button from '../../../components/Button';
 import { ReactComponent as Telegram } from '../../../media/svg/telegram.svg';
+import { ReactComponent as Whatsapp } from '../../../media/svg/whatsapp.svg';
+import { ReactComponent as Phone } from '../../../media/svg/phone.svg';
+import { ReactComponent as Letter } from '../../../media/svg/letter.svg';
 
 export default function Contact() {
   return (
@@ -48,19 +51,19 @@ export default function Contact() {
               </div>
             </div>
             <div className={styles.social}>
-              <Telegram className={styles.telegram} />
+              <Whatsapp className={styles.telegram} />
               <div className={styles.word}>
                 Whatsapp
               </div>
             </div>
             <div className={styles.social}>
-              <Telegram className={styles.telegram} />
+              <Phone className={styles.telegram} />
               <div className={styles.word}>
                 8-800-9999-6547
               </div>
             </div>
             <div className={styles.social}>
-              <Telegram className={styles.telegram} />
+              <Letter className={styles.telegram} />
               <div className={styles.word}>
                 support@zion.ae
               </div>

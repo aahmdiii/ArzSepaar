@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import styles from './index.module.scss';
 import TipTextBox from '../../Invoice/Tip';
 import Button from '../../../components/Button';
 import WidgetCards from './WidgetCards';
 import Statistics from './Statistics';
 import Offers from './Offers';
+import { stats } from '../../../apis';
 
 export default function Dashboard() {
   const dataForTipTextBox = {
@@ -31,12 +32,21 @@ export default function Dashboard() {
     />
   </div>,
   };
+  const [data, setData] = useState();
+  function cardData() {
+    stats().then((res) => {
+      setData(res);
+    });
+  }
+  useEffect(() => {
+    cardData();
+  }, []);
   return (
     <div className={styles.container}>
       <div className={styles.dashboardWrapper}>
         <div className={styles.wrapper}>
           <TipTextBox data={dataForTipTextBox} />
-          <WidgetCards />
+          <WidgetCards data={data} />
           <Statistics />
           <Offers />
         </div>
