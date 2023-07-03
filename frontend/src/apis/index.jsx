@@ -38,6 +38,9 @@ export const getShops = () => axios
   .get(SHOPS(), { withCredentials: true })
   .then((res) => res)
   .catch((err) => {
+    if (err.status === 401 || err.status === 403) {
+      window.location.href = 'https://zion.ae/login/';
+    }
     if (err?.response?.data) return err.response.data;
     return { status: 0, error: err };
   });

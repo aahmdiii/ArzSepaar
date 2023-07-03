@@ -14,6 +14,9 @@ import { debounce } from 'lodash';
 import { toast } from 'react-toastify';
 import CompletedImg from "../../media/png/check-mark.png";
 import InCompletedImg from "../../media/png/uncheck-mark.png";
+import success from '../../media/png/check-mark.png';
+import pending from '../../media/png/pending-mark.png';
+import expired from '../../media/png/uncheck-mark.png';
 
 const styleForIconColor = {
   color: '#aadcac',
@@ -32,6 +35,13 @@ const StyledTableHeaderCell = styled(TableCell)(() => ({
   textAlign: 'center',
   fontWeight: 'bold',
 }));
+
+const StyledImageForStatus = styled('div')`
+  img {
+    width: 25px;
+    height: 25px;
+  },
+`
 
 const StyledTableRow = styled(TableRow)(({ status }) => {
   const colors = {
@@ -55,13 +65,27 @@ const StyledTableRow = styled(TableRow)(({ status }) => {
       fontWeight: 'bold',
       textTransform: 'capitalize',
       textAlign: 'center',
-      padding: 20,
+      padding: 10,
     },
     '& td.status': {
       color: colors[status],
     },
   };
 });
+
+const statusImage = {
+  success: success,
+  completed: success,
+  finished: success,
+  expired: expired,
+  pending: pending,
+  overpaid: pending,
+  delayed: pending,
+  underpaid: pending,
+  processing: pending,
+  confirming: pending,
+
+}
 
 export default function CustomizedTable({
   rows, rowsForMobile, onAction, itemsPerPage,
@@ -102,7 +126,7 @@ export default function CustomizedTable({
                   {column}
                 </StyledTableHeaderCell>
               ))}
-              {onAction && <StyledTableHeaderCell> </StyledTableHeaderCell>}
+              {onAction && <StyledTableHeaderCell></StyledTableHeaderCell>}
             </TableRow>
           </TableHead>
           <TableBody>
@@ -110,11 +134,20 @@ export default function CustomizedTable({
               <StyledTableRow key={row.id} status={row.status || 'default'}>
                 {columnKeysForResponsive.map((column) => (
                   <StyledTableCell key={column} className={column === 'status' ? 'status' : ''}>
-                    {row[column] !== null ? row[column] : '-'}
+                    {column === 'status' ? (
+                      <StyledImageForStatus>
+                        <img src={statusImage[`${row[column]}`]} alt="" />
+                      </StyledImageForStatus>
+                    ) : (
+                      <div>
+                        {row[column] !== null ? row[column] : '-'}
+                      </div>
+                    )
+                    }
                   </StyledTableCell>
                 ))}
                 {onAction && (
-                  <StyledTableCell>
+                  <StyledTableCell sx={{ width: '25px' }}>
                     <Button onClick={() => onAction(row)}>
                       <FontAwesomeIcon icon={faCircleArrowRight} style={styleForIconColor} />
                     </Button>

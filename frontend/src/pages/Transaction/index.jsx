@@ -137,9 +137,8 @@ export default function TransactionTable() {
       }));
       const dataForMobile = res.results.map((f) => ({
         reference: f.invoice_reference,
-        'Payment Amount': f.amount,
+        amount: f.amount,
         status: f.invoice_status.toLowerCase(),
-        date: f.created_at.split('T')[0],
       }));
       setRowsForMobile(dataForMobile);
       setTotalCount(res.count);

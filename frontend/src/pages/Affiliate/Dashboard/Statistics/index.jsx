@@ -19,6 +19,7 @@ export default function Statistics() {
   ));
   const [incomes, setIncomes] = useState();
   const [referrals, setReferrals] = useState();
+  const [rowsForMobile, setRowsForMobile] = useState();
 
   const getAffiliateData = (section) => {
     const data = [];
@@ -36,16 +37,19 @@ export default function Statistics() {
       }
       if (section === 'referrals') {
         setRPC(Math.ceil(res.data.length / 8));
-        setReferrals(
-          res.data.map(
-            (item) => ({
-              level: item.level,
-              email: item.email,
-              'finished transactions': item.transaction_count,
-              'total amount': `${[item.total_amount]} USDT`,
-            }),
-          ),
-        );
+        const referralsList = res.data.map((item) => ({
+          level: item.level,
+          email: item.email,
+          'finished transactions': item.transaction_count,
+          'total amount': `${[item.total_amount]} USDT`,
+        }));
+        const dataForMobile = res.data.map((item) => ({
+          email: item.email,
+          'finished transactions': item.transaction_count,
+          'total amount': `${[item.total_amount]} USDT`,
+        }));
+        setReferrals(referralsList);
+        setRowsForMobile(dataForMobile);
       }
     });
     setLoading(false);
@@ -82,7 +86,7 @@ export default function Statistics() {
           {loading ? <Loading /> : referrals && (
             <Table
               rows={referrals}
-              rowsForMobile={referrals}
+              rowsForMobile={rowsForMobile}
               itemsPerPage={RPC}
             />
           )}
