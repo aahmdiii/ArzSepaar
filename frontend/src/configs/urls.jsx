@@ -32,7 +32,7 @@ const BASE_PRIVATE_URL = () => getPrivateBase();
 export const SHOPS = () => `${BASE_URL()}/shops/`;
 export const TRANSACTIONS = (address) => `${BASE_URL()}/deposits/?payment=${address}`;
 export const TRANSACTION_LIST = (limit, offset, invoiceReference, payinAddress, payinHash, invoiceStatus, fixedRate, currency, paidByUser) => `${BASE_URL()}/payments/?limit=${limit}&offset=${offset}
-&invoice__reference=${invoiceReference}&address=${payinAddress}&transactions__transaction_hash=${payinHash}&invoice__status=${invoiceStatus}&currency=${currency}
+&invoice__reference=${invoiceReference}&address=${payinAddress}&transactions__transaction_hash=${payinHash}&invoice__status=${invoiceStatus}&currency__coin__code=${currency}
 &fixed_rate=${fixedRate}&fee_paid_by_user=${paidByUser}`;
 export const GET_INVOICES = (limit, offset, reference, orderId) => `${BASE_URL()}/invoices/?limit=${limit}&offset=${offset}
 &reference=${reference}&order_id=${orderId}`;
