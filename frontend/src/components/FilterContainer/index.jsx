@@ -4,7 +4,6 @@ import styles from './index.module.scss';
 import Button from '../Button';
 import download from '../../media/svg/green-download.svg';
 import { ReactComponent as Close } from '../../media/svg/close-menu.svg';
-import ExportFile from '../ExportFile';
 
 export default function FilterContainer({ children }) {
   const [style, setStyle] = useState();
@@ -48,11 +47,6 @@ export default function FilterContainer({ children }) {
                 <img className={styles.downloadImg} src={download} alt="download" />
               </div>
             </button>
-            {openedExport && (
-              <div ref={refWrapper}>
-                <ExportFile />
-              </div>
-            )}
           </div>
         </div>
       </div>
