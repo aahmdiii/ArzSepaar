@@ -5,7 +5,6 @@ from rest_framework.authtoken.models import Token
 from rest_framework.fields import (
     BooleanField,
     CharField,
-    ChoiceField,
     DateField,
     DateTimeField,
     DecimalField,
@@ -131,17 +130,14 @@ class SelfAffiliateIncomeFilterSerializer(Serializer):
 
 
 class SelfAffiliateIncomeSerializer(Serializer):
-    estimated_amount: FloatField = FloatField()
+    id: UUIDField = UUIDField(read_only=True)
+    reference: CharField = CharField(read_only=True)
+    created_at: DateTimeField = DateTimeField(read_only=True)
+    estimated_amount: DecimalField = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
     email: CharField = CharField()
-
-    class Meta:
-        model = Transaction
-        fields = [
-            "id",
-            "created_at",
-            "estimated_amount",
-            "email",
-        ]
 
 
 class SelfAffiliateReferralFilterSerializer(Serializer):
@@ -170,16 +166,11 @@ class SessionSerializer(ModelSerializer):
         ]
 
 
-class ReferralLinkSerializer(ModelSerializer):
-    created_at: DateTimeField = DateTimeField(read_only=True)
-    visited_count: IntegerField = IntegerField(read_only=True)
-    page: ChoiceField = ChoiceField(
-        choices=ReferralLink.PageType,
-        write_only=True,
-    )
-    standard_page: CharField = CharField(
-        read_only=True,
-    )
+class SelfReferralLinkSerializer(ModelSerializer):
+    earnings: DecimalField = DecimalField(max_digits=20, decimal_places=2, read_only=True)
+    standard_page: CharField = CharField(read_only=True)
+    link: CharField = CharField(read_only=True)
+    registrations_count: IntegerField = IntegerField(read_only=True)
 
     class Meta:
         model = ReferralLink
@@ -187,9 +178,20 @@ class ReferralLinkSerializer(ModelSerializer):
             "id",
             "created_at",
             "name",
-            "page",
             "standard_page",
+            "link",
             "visited_count",
+            "registrations_count",
+            "earnings",
+        ]
+
+
+class SelfReferralLinkCreateSerializer(ModelSerializer):
+    class Meta:
+        model = ReferralLink
+        fields = [
+            "name",
+            "page",
         ]
 
     def create(self, validated_data):

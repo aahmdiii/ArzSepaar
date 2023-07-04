@@ -81,9 +81,9 @@ from backend.types import HeightTransaction
 
 hooker = HookerClient(rabbit_url=RABBIT_URL, queue=HOOKER_QUEUE)
 AFFILIATION_REWARD_RATE = {
-    1: 40,
-    2: 9,
-    3: 1,
+    1: Decimal(0.4) * Decimal(10 ** PRICE_DECIMALS),
+    2: Decimal(0.09) * Decimal(10 ** PRICE_DECIMALS),
+    3: Decimal(0.01) * Decimal(10 ** PRICE_DECIMALS),
 }
 
 
@@ -268,6 +268,26 @@ class ReferralLink(BaseAbstractModel):
             if value == self.page:
                 page = name.upper()
         return page
+
+    @property
+    def earnings(self) -> float:
+        txs = UserTransaction.objects.filter(
+            user=self.owner,
+            transaction__payment__invoice__shop__owner__referral_link__id=self.id,
+        )
+        return UserTransaction.transactions_accumulated(txs)
+
+    @property
+    def registered_users(self) -> QuerySet[User]:
+        raise NotImplementedError
+
+    @property
+    def registrations_count(self) -> int:
+        return self.registered_users.count()
+
+    @property
+    def link(self) -> str:
+        return f"/ref/?referral={self.id}"
 
     def __str__(self):
         return f"/ref/?referral={self.id}"

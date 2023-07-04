@@ -87,7 +87,6 @@ from backend.srvs.gateway.gateway.api.serializers import (
     PublicPaymentSerializer,
     PublicShopCurrencySerializer,
     PublicShopSerializer,
-    ReferralLinkSerializer,
     SelfAffiliateIncomeFilterSerializer,
     SelfAffiliateIncomeSerializer,
     SelfAffiliateReferralFilterSerializer,
@@ -95,6 +94,8 @@ from backend.srvs.gateway.gateway.api.serializers import (
     SelfAffiliateStatsSerializer,
     SelfInvoiceSerializer,
     SelfPaymentSerializer,
+    SelfReferralLinkCreateSerializer,
+    SelfReferralLinkSerializer,
     SelfShopBalanceSerializer,
     SelfShopChangeStateSerializer,
     SelfShopCurrencySerializer,
@@ -612,16 +613,30 @@ class SelfSessionViewSet(ReadOnlyModelViewSet):
 class SelfReferralLinkViewSet(
     RetrieveModelMixin,
     ListModelMixin,
-    CreateModelMixin,
     GenericViewSet,
 ):
     permission_classes = [IsAuthenticated]
     throttle_scope = "self"
-    serializer_class = ReferralLinkSerializer
+    serializer_class = SelfReferralLinkSerializer
 
     def get_queryset(self) -> QuerySet:
         user = self.request.user
         return ReferralLink.objects.filter(owner=user.id).all()
+
+    @action(
+        methods=["post"],
+        detail=False,
+        serializer_class=SelfReferralLinkCreateSerializer,
+        url_path="generate",
+    )
+    def generate(self, request: Request) -> Response:
+        serializer = self.serializer_class(
+            data=request.data,
+            context={"request": request},
+        )
+        serializer.is_valid(raise_exception=True)
+        instance = serializer.save()
+        return Response(SelfReferralLinkSerializer(instance).data)
 
 
 class SelfInvoiceViewSet(ReadOnlyModelViewSet):
