@@ -1,9 +1,6 @@
 import React from 'react';
-// @mui
 import { styled } from '@mui/material/styles';
 import { ListItemIcon, ListItemButton } from '@mui/material';
-
-// ----------------------------------------------------------------------
 
 export const StyledNavItem = styled(
   // eslint-disable-next-line react/jsx-props-no-spreading
@@ -11,6 +8,7 @@ export const StyledNavItem = styled(
 )(
   ({ theme }) => ({
     ...theme.typography.body2,
+    fontFamily: 'Montserrat, -apple-system, BlinkMacSystemFont, \'Segoe UI\', \'Roboto\', \'Oxygen\', \'Ubuntu\', \'Cantarell\', \'Fira Sans\', \'Droid Sans\', \'Helvetica Neue\', sans-serif;',
     height: 48,
     position: 'relative',
     textTransform: 'capitalize',

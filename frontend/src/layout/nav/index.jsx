@@ -2,24 +2,17 @@
 import PropTypes from 'prop-types';
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-// @mui
 import {
   Box, Button, Drawer, Stack, Typography,
 } from '@mui/material';
-// hooks
 import useResponsive from '../../hooks/useResponsive';
-// components
 import Scrollbar from './scrollbar';
 import NavSection from './nav-section';
-//
 import { navConfig, navConfigSetting } from './config';
 import { ReactComponent as CloseMenu } from '../../media/svg/close-menu.svg';
 import UserSidebarWidget from '../../pages/Panel/UserSidebarWidget';
 // ----------------------------------------------------------------------
-
 const NAV_WIDTH = 320;
-
-// ----------------------------------------------------------------------
 
 const LangButton = {
   color: '#28D139',

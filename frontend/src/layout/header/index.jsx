@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-// @mui
 import { styled } from '@mui/material/styles';
 import {
   AppBar, Button, IconButton, Toolbar, Typography,
@@ -8,8 +7,6 @@ import {
 
 import { ReactComponent as MenuBtn } from '../../media/svg/menu-button-black.svg';
 import styles from '../../pages/Panel/PanelTopMenu/index.module.scss';
-
-// ----------------------------------------------------------------------
 
 const HEADER_MOBILE = 64;
 const HEADER_DESKTOP = 92;
@@ -35,8 +32,6 @@ const StyledToolbar = styled(Toolbar)(({ theme }) => ({
     padding: theme.spacing(0, 5),
   },
 }));
-
-// ----------------------------------------------------------------------
 
 export default function Header({ onOpenNav }) {
   return (

@@ -2,17 +2,12 @@ import React from 'react';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import PropTypes from 'prop-types';
 import { NavLink as RouterLink } from 'react-router-dom';
-// @mui
 import { Box, List, ListItemText } from '@mui/material';
-//
 import { StyledNavItem, StyledNavItemIcon } from './styles';
 import SvgSelector from './svg-selector';
 
-// ----------------------------------------------------------------------
-
 export default function NavSection({ data = [], other }) {
   return (
-    // eslint-disable-next-line react/jsx-props-no-spreading
     <Box sx={other}>
       <List disablePadding sx={{ p: 2.5, paddingRight: 0 }}>
         {data.map((item) => (
@@ -22,8 +17,6 @@ export default function NavSection({ data = [], other }) {
     </Box>
   );
 }
-
-// ----------------------------------------------------------------------
 
 const ActiveNavBar = {
   fontWeight: 'medium',

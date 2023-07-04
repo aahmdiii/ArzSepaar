@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Outlet } from 'react-router-dom';
-// @mui
 import { styled } from '@mui/material/styles';
-//
 import { useDispatch } from 'react-redux';
 import Header from './header';
 import Nav from './nav';
@@ -10,10 +8,6 @@ import Footer from '../components/MainFooter';
 import { getShops } from '../apis';
 import { setDefault, setShops } from '../redux/app.slice';
 import ActivityIndicator from '../components/LoadingPage';
-
-// ----------------------------------------------------------------------
-// const APP_BAR_MOBILE = 64;
-// const APP_BAR_DESKTOP = 92;
 
 const StyledRoot = styled('div')({
   display: 'flex',
@@ -41,8 +35,6 @@ const SpaceMain = styled('div')(({ theme }) => ({
     paddingTop: theme.spacing(3),
   },
 }));
-
-// ----------------------------------------------------------------------
 
 export default function DashboardLayout() {
   const [open, setOpen] = useState(false);

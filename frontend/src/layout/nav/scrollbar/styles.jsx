@@ -1,9 +1,6 @@
-// @mui
 import { alpha, styled } from '@mui/material/styles';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import SimpleBar from 'simplebar-react';
-
-// ----------------------------------------------------------------------
 
 export const StyledRootScrollbar = styled('div')(() => ({
   flexGrow: 1,

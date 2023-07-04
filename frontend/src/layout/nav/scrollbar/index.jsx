@@ -1,11 +1,7 @@
 import React, { memo } from 'react';
 import PropTypes from 'prop-types';
-// @mui
 import { Box } from '@mui/material';
-//
 import { StyledRootScrollbar, StyledScrollbar } from './styles';
-
-// ----------------------------------------------------------------------
 
 function Index({ children, sx }) {
   const userAgent = typeof navigator === 'undefined' ? 'SSR' : navigator.userAgent;
