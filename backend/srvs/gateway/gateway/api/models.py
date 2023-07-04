@@ -172,11 +172,11 @@ class User(AbstractUser):
 
     def affiliate_incomes(
         self,
-        since=None,
-        until=None,
-        reference=None,
-        amount=None,
-        email=None,
+        since: date,
+        until: date,
+        reference: str,
+        amount: float,
+        email: str,
     ) -> QuerySet[UserTransaction]:
 
         internal_txs: QuerySet[UserTransaction] = UserTransaction.objects.filter(

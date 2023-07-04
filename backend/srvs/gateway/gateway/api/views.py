@@ -12,7 +12,7 @@ from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django_filters.rest_framework import DjangoFilterBackend
-from rest_framework import status
+from rest_framework import pagination, status
 from rest_framework.authtoken.models import Token
 from rest_framework.decorators import action
 from rest_framework.filters import OrderingFilter
@@ -530,6 +530,7 @@ class SelfAffiliationViewSet(GenericViewSet):
     permission_classes = [IsAuthenticated]
     throttle_scope = "self"
     queryset = UserTransaction.objects.all()
+    pagination_class = pagination.LimitOffsetPagination
 
     @action(
         methods=["get"],
@@ -577,6 +578,8 @@ class SelfAffiliationViewSet(GenericViewSet):
             until=query_params_serializer.validated_data["until"],
         )
 
+        txs = self.paginate_queryset(txs)
+
         return Response(SelfAffiliateIncomeSerializer(txs, many=True).data)
 
     @action(
@@ -596,6 +599,8 @@ class SelfAffiliationViewSet(GenericViewSet):
             level=query_params_serializer.validated_data["level"],
             email=query_params_serializer.validated_data["email"],
         )
+
+        referrals = self.paginate_queryset(referrals)
 
         return Response(SelfAffiliateReferralSerializer(referrals, many=True).data)
 
