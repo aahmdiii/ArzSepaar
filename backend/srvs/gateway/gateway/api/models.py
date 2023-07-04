@@ -1152,6 +1152,40 @@ class Payment(BaseAbstractModel):
         decimals: int = self.currency.coin.decimals
         return float(crypto_amount / (10 ** decimals))
 
+    def manual_transfer(self, tx_hash: str):
+        txs_info = self.blockchain_client.get_transaction(tx_hash)
+
+        currency = Currency.objects.get(name=txs_info[0]["currency"])
+        for tx in txs_info:
+            if tx["receiver"] == currency.network.hot_wallet:
+                block_date = str(datetime.fromtimestamp(tx["time"]))
+
+                transaction = Transaction()
+
+                transaction.transaction_hash = tx["hash"]
+                transaction.amount = tx["amount"]
+                transaction.receiver = tx["receiver"]
+                transaction.sender = tx["sender"]
+                transaction.type = Transaction.Type.MANUAL_TRANSFER
+                transaction.currency = currency
+                transaction.payment = self
+                transaction.block_date = block_date
+                transaction.height = tx["height"]
+
+                transaction.save()
+
+                self.invoice.method = Invoice.Method.MANUAL
+                self.invoice.status = Invoice.Status.RESOLVED
+                self.invoice.save()
+
+                self.method = Payment.Method.MANUAL
+                self.expired_at = None
+                self.save()
+
+                return transaction
+            else:
+                return None
+
     def transfer(self):
         if not self.currency.native and not self.transactions.filter(type=2).exists():
             raise InsufficientNativeCurrency(detail="not enough native currency")

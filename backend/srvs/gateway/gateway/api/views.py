@@ -1,5 +1,4 @@
 import csv
-import datetime
 
 # TODO: Replace Django exceptions with DRF ones
 from django.core.exceptions import ObjectDoesNotExist, ValidationError
@@ -35,7 +34,6 @@ from rest_framework.viewsets import (
     ReadOnlyModelViewSet,
 )
 
-from backend.clients.blockchain import BlockchainClient
 from backend.libs.coinmarketcap import CoinMarketCapAdapter
 from backend.libs.rabbit import (
     RabbitAdapter,
@@ -1102,40 +1100,10 @@ class ProviderInvoiceViewSet(ReadOnlyModelViewSet):
         validated_data = serializer.validated_data
 
         invoice: Invoice = self.get_queryset().get(pk=pk)
-
-        blockchain: BlockchainClient = invoice.payment.blockchain_client
-        txs_info = blockchain.get_transaction(validated_data["tx_hash"])
-
-        currency = Currency.objects.get(name=txs_info[0]["currency"])
-        for tx in txs_info:
-            if tx["receiver"] == currency.network.hot_wallet:
-                block_date = str(datetime.datetime.fromtimestamp(tx["time"]))
-
-                transaction = Transaction()
-
-                transaction.transaction_hash = tx["hash"]
-                transaction.amount = tx["amount"]
-                transaction.receiver = tx["receiver"]
-                transaction.sender = tx["sender"]
-                transaction.type = Transaction.Type.MANUAL_TRANSFER
-                transaction.currency = currency
-                transaction.payment = invoice.payment
-                transaction.block_date = block_date
-                transaction.height = tx["height"]
-
-                transaction.save()
-
-                invoice.method = Invoice.Method.MANUAL
-                invoice.status = Invoice.Status.RESOLVED
-                invoice.save()
-
-                invoice.payment.method = Payment.Method.MANUAL
-                invoice.payment.expired_at = None
-                invoice.payment.save()
-
-                response_serializer = TransactionSerializer(instance=transaction)
-                return Response(data=response_serializer.data)
-
+        transaction = invoice.payment.manual_transfer(validated_data["tx_hash"])
+        if transaction:
+            response_serializer = TransactionSerializer(instance=transaction)
+            return Response(data=response_serializer.data)
         return Response(status=status.HTTP_404_NOT_FOUND)
 
 # endregion

@@ -3,6 +3,8 @@ from django.contrib.admin import DateFieldListFilter
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.db import IntegrityError
 from django.db.models import QuerySet
+from django.http import HttpResponseRedirect
+from django.shortcuts import render
 from django.utils.html import format_html
 
 from backend.srvs.gateway.gateway.api.exceptions import (
@@ -165,6 +167,7 @@ class PaymentAdmin(admin.ModelAdmin):
         "transfer_transactions",
         "loan_transactions",
         "repay_transactions",
+        "manual_transfer",
     ]
 
     def invoice_link(self, obj):
@@ -231,6 +234,34 @@ class PaymentAdmin(admin.ModelAdmin):
                 payment.repay()
             except InvalidCurrency:
                 pass
+
+    @admin.action(description="manual transfer")
+    def manual_transfer(self, request, queryset):
+        if queryset.count() > 1:
+            messages.error(request, "Please just select one item")
+            return
+
+        if "apply" in request.POST:
+            payment: Payment = queryset.first()
+            transaction = payment.manual_transfer(request.POST["tx_id"])
+            if transaction:
+                self.message_user(
+                    request,
+                    "Manual transfer Submitted",
+                )
+                return HttpResponseRedirect(request.get_full_path())
+            else:
+                self.message_user(
+                    request,
+                    "Invalid Transaction id",
+                )
+                return HttpResponseRedirect(request.get_full_path())
+
+        return render(
+            request,
+            "admin/manual_transfer.html",
+            context={"payment": queryset.first()},
+        )
 
 
 @admin.register(Network)
