@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import {
   FormControl, Grid, MenuItem,
 } from '@mui/material';
-import { CustomSelected } from './styled';
+import { CustomSelected, MenuProps } from './styled';
 import { ReactComponent as IconBottom } from '../../media/svg/arrow-bottom.svg';
 
 function CustomSelect({
@@ -19,7 +19,7 @@ function CustomSelect({
           value={value}
           onChange={(event) => onChange(event.target.value)}
           displayEmpty
-          inputProps={{ 'aria-label': 'Without label' }}
+          MenuProps={MenuProps}
         >
           {options.map((option) => (
             <MenuItem key={option.value} value={option.value}>

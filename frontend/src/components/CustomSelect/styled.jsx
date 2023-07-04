@@ -7,6 +7,7 @@ export const CustomSelected = styled(Select)(() => ({
 
   '& .MuiOutlinedInput-notchedOutline': {
     borderColor: '#e5e7eb',
+    borderRadius: '8px',
   },
 
   '&:hover .MuiOutlinedInput-notchedOutline': {
@@ -17,4 +18,13 @@ export const CustomSelected = styled(Select)(() => ({
   },
 }));
 
-export default CustomSelected;
+export const MenuProps = {
+  PaperProps: {
+    sx: {
+      marginTop: '5px',
+      boxShadow: 'none',
+      border: '1px solid #e5e7eb',
+      borderRadius: '8px',
+    },
+  },
+};
