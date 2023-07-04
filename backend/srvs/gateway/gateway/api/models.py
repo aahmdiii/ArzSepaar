@@ -1037,9 +1037,33 @@ class Payment(BaseAbstractModel):
     def received_amount(self) -> Decimal:
         if not self.confirmed_at:
             return Decimal(0)
-        deposit_tx = self.transactions.get(type__in=(Transaction.Type.DEPOSIT, Transaction.Type.MANUAL_TRANSFER))
-        in_tx = ShopTransaction.objects.get(transaction=deposit_tx, type=InternalTransaction.Type.Deposit)
-        return in_tx.amount
+
+        transaction: Transaction = self.transactions.get(
+            type__in=(
+                Transaction.Type.DEPOSIT,
+                Transaction.Type.MANUAL_TRANSFER,
+            ),
+        )
+
+        return transaction.amount
+
+    @property
+    def outcome_amount(self) -> Decimal:
+        if not self.confirmed_at:
+            return Decimal(0)
+
+        transaction: Transaction = self.transactions.get(
+            type__in=(
+                Transaction.Type.DEPOSIT,
+                Transaction.Type.MANUAL_TRANSFER,
+            ),
+        )
+        shop_transaction = ShopTransaction.objects.get(
+            transaction=transaction,
+            type=InternalTransaction.Type.Deposit,
+        )
+
+        return shop_transaction.amount
 
     @property
     def standard_currency(self) -> str:
@@ -1066,6 +1090,14 @@ class Payment(BaseAbstractModel):
         return standard_fee
 
     @property
+    def standard_commission(self) -> float:
+        standard_commission = self.standardize_crypto(
+            self.commission,
+        )
+
+        return standard_commission
+
+    @property
     def standard_received_amount(self) -> float:
         received_amount = self.standardize_crypto(
             self.received_amount,
@@ -1075,15 +1107,11 @@ class Payment(BaseAbstractModel):
 
     @property
     def standard_outcome_amount(self) -> float:
-        if self.received_amount == 0:
-            return 0.0
-
-        outcome_amount = self.received_amount - (self.fee + self.commission)
-        standard_outcome_amount = self.standardize_crypto(
-            outcome_amount,
+        outcome_amount = self.standardize_crypto(
+            self.outcome_amount,
         )
 
-        return standard_outcome_amount
+        return outcome_amount
 
     @property
     def deposit_hash(self) -> str | None:
