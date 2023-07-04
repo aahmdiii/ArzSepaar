@@ -57,7 +57,7 @@ class ReferralLinkAdmin(admin.ModelAdmin):
 
     def creator(self, obj):
         return format_html(
-            f'<a href="/admin/api/user/{obj.owner.id}/">{obj.owner.username}</a>',
+            f'<a href="/admin/api/user/{obj.owner.pk}/">{obj.owner.username}</a>',
         )
 
     creator.allow_tags = True
@@ -130,7 +130,7 @@ class InvoiceAdmin(admin.ModelAdmin):
 
     def payment_link(self, obj):
         return format_html(
-            f'<a href="/admin/api/payment/{obj.payment.id}/">{obj.payment.id}</a>',
+            f'<a href="/admin/api/payment/{obj.payment.pk}/">{obj.payment.pk}</a>',
         )
 
     payment_link.allow_tags = True
@@ -152,10 +152,10 @@ class PaymentAdmin(admin.ModelAdmin):
         "due_date",
         "created_at",
         "invoice_link",
-        "deposits_count",
-        "loans_count",
-        "transfers_count",
-        "repays_count",
+        "deposit_link",
+        "loan_link",
+        "transfer_link",
+        "repay_link",
         "fee",
         "real_fee",
     )
@@ -171,20 +171,70 @@ class PaymentAdmin(admin.ModelAdmin):
         "manual_transfer",
     ]
 
-    def invoice_link(self, obj):
+    def deposit_link(self, obj: Payment):
+        if not obj.transaction_deposit:
+            return "-"
+
         return format_html(
-            f'<a href="/admin/api/invoice/{obj.invoice.id}/">{obj.invoice}</a>',
+            f'<a href="/admin/api/transaction/{obj.transaction_deposit.pk}/">'
+            f'{obj.transaction_deposit}'
+            f'</a>'
         )
 
-    invoice_link.allow_tags = True
+    deposit_link.short_description = "Deposit"
+
+    def transfer_link(self, obj: Payment):
+        if not obj.transaction_transfer:
+            return "-"
+
+        return format_html(
+            f'<a href="/admin/api/transaction/{obj.transaction_transfer.pk}/">'
+            f'{obj.transaction_transfer}'
+            f'</a>'
+        )
+
+    transfer_link.short_description = "Transfer"
+
+    def loan_link(self, obj: Payment):
+        if not obj.transaction_loan:
+            return "-"
+
+        return format_html(
+            f'<a href="/admin/api/transaction/{obj.transaction_loan.pk}/">'
+            f'{obj.transaction_loan}'
+            f'</a>'
+        )
+
+    loan_link.short_description = "Loan"
+
+    def repay_link(self, obj: Payment):
+        if not obj.transaction_repay:
+            return "-"
+
+        return format_html(
+            f'<a href="/admin/api/transaction/{obj.transaction_repay.pk}/">'
+            f'{obj.transaction_repay}'
+            f'</a>'
+        )
+
+    repay_link.short_description = "Repay"
+
+    def invoice_link(self, obj):
+        return format_html(
+            f'<a href="/admin/api/invoice/{obj.invoice.pk}/">'
+            f'{obj.invoice}'
+            f'</a>'
+        )
+
     invoice_link.short_description = "Invoice"
 
     def explorer_link(self, obj):
         return format_html(
-            f'<a href="{obj.currency.network.explorer_url}/{obj.address}/">{obj.address}</a>',
+            f'<a href="{obj.currency.network.explorer_url}/{obj.address}/">'
+            f'{obj.address}'
+            f'</a>'
         )
 
-    explorer_link.allow_tags = True
     explorer_link.short_description = "Address"
 
     @admin.action(description="extract transactions")
@@ -297,7 +347,7 @@ class TransactionAdmin(admin.ModelAdmin):
 
     def payment_link(self, obj):
         return format_html(
-            f'<a href="/admin/api/payment/{obj.payment.id}/">{obj.payment.id}</a>',
+            f'<a href="/admin/api/payment/{obj.payment.pk}/">{obj.payment.pk}</a>',
         )
 
     payment_link.allow_tags = True
@@ -347,7 +397,7 @@ class ShopInternalTransactionAdmin(admin.ModelAdmin):
 
     def payment_link(self, obj):
         return format_html(
-            f'<a href="/admin/api/payment/{obj.transaction.payment.id}/">{obj.transaction.payment.id}</a>',
+            f'<a href="/admin/api/payment/{obj.transaction.payment.pk}/">{obj.transaction.payment.pk}</a>',
         )
 
     payment_link.allow_tags = True
@@ -355,7 +405,7 @@ class ShopInternalTransactionAdmin(admin.ModelAdmin):
 
     def transaction_link(self, obj):
         return format_html(
-            f'<a href="/admin/api/transaction/{obj.transaction.id}/">{obj.transaction.id}</a>',
+            f'<a href="/admin/api/transaction/{obj.transaction.pk}/">{obj.transaction.pk}</a>',
         )
 
     transaction_link.allow_tags = True
@@ -386,7 +436,7 @@ class UserInternalTransactionAdmin(admin.ModelAdmin):
 
     def payment_link(self, obj):
         return format_html(
-            f'<a href="/admin/api/payment/{obj.transaction.payment.id}/">{obj.transaction.payment.id}</a>',
+            f'<a href="/admin/api/payment/{obj.transaction.payment.pk}/">{obj.transaction.payment.pk}</a>',
         )
 
     payment_link.allow_tags = True
@@ -394,7 +444,7 @@ class UserInternalTransactionAdmin(admin.ModelAdmin):
 
     def transaction_link(self, obj):
         return format_html(
-            f'<a href="/admin/api/transaction/{obj.transaction.id}/">{obj.transaction.id}</a>',
+            f'<a href="/admin/api/transaction/{obj.transaction.pk}/">{obj.transaction.pk}</a>',
         )
 
     transaction_link.allow_tags = True

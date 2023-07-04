@@ -1132,28 +1132,39 @@ class Payment(BaseAbstractModel):
         raise NotImplementedError
 
     @property
-    def deposits_count(self) -> int:
-        if not self.transactions.filter(type=1).exists():
-            return 0
-        return len(self.transactions.filter(type=1))
+    def transaction_deposit(self) -> Transaction:
+        transaction = self.transactions.filter(
+            type__in=(
+                Transaction.Type.DEPOSIT,
+                Transaction.Type.MANUAL_TRANSFER,
+            ),
+        ).first()
+
+        return transaction
 
     @property
-    def transfers_count(self) -> int:
-        if not self.transactions.filter(type=3).exists():
-            return 0
-        return len(self.transactions.filter(type=3))
+    def transaction_transfer(self) -> Transaction:
+        transaction = self.transactions.filter(
+            type=Transaction.Type.TRANSFER,
+        ).first()
+
+        return transaction
 
     @property
-    def loans_count(self) -> int:
-        if not self.transactions.filter(type=2).exists():
-            return 0
-        return len(self.transactions.filter(type=2))
+    def transaction_loan(self) -> Transaction:
+        transaction = self.transactions.filter(
+            type=Transaction.Type.LOAN,
+        ).first()
+
+        return transaction
 
     @property
-    def repays_count(self) -> int:
-        if not self.transactions.filter(type=4).exists():
-            return 0
-        return len(self.transactions.filter(type=4))
+    def transaction_repay(self) -> Transaction:
+        transaction = self.transactions.filter(
+            type=Transaction.Type.REPAY,
+        ).first()
+
+        return transaction
 
     @property
     def async_blockchain_client(self) -> AsyncBlockchainClient:
@@ -1617,6 +1628,9 @@ class Transaction(BaseAbstractModel):
 
         return transaction
 
+    def __str__(self):
+        return str(self.id)
+
 
 class Withdrawal(BaseAbstractModel):
     class Status(IntegerChoices):
@@ -1730,12 +1744,12 @@ class Block(BaseAbstractModel):
                     ):
                         completed = False
                         if payment.currency.native:
-                            if payment.transfers_count > 0:
+                            if payment.transaction_transfer:
                                 completed = True
                         else:
                             if (
-                                payment.transfers_count > 0 and
-                                payment.repays_count > 0
+                                payment.transaction_transfer and
+                                payment.transaction_repay
                             ) or transaction_.type == Transaction.Type.MANUAL_TRANSFER:
                                 completed = True
                         if completed:
