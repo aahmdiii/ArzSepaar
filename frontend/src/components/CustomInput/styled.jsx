@@ -12,7 +12,7 @@ export const CustomTextField = styled(TextField)(() => ({
   },
   '& .MuiOutlinedInput-notchedOutline': {
     border: 'none',
-    borderRadius: '11px',
+    borderRadius: '8px',
   },
 }));
 

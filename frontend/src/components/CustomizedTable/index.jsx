@@ -9,7 +9,7 @@ import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import { Button, useMediaQuery } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import {faCircleArrowRight, faCopy, faEye} from '@fortawesome/free-solid-svg-icons';
+import {faCircleArrowRight, faEye} from '@fortawesome/free-solid-svg-icons';
 import { debounce } from 'lodash';
 import { toast } from 'react-toastify';
 import CompletedImg from "../../media/png/check-mark.png";
@@ -17,6 +17,8 @@ import InCompletedImg from "../../media/png/uncheck-mark.png";
 import success from '../../media/png/check-mark.png';
 import pending from '../../media/png/pending-mark.png';
 import expired from '../../media/png/uncheck-mark.png';
+import { ReactComponent as CopyIcon } from '../../media/svg/copyMini.svg';
+
 
 const styleForIconColor = {
   color: '#aadcac',
@@ -179,8 +181,8 @@ export default function CustomizedTable({
                         { row[column] !== null && (
                             <>
                               <button onClick={() => copyToClipBoard(row[column], 'Invoice Url')}>
-                                {row[column] !== null ? row[column].toLowerCase().substr(0, 30) + '...' : '-'}
-                                <FontAwesomeIcon icon={faCopy} style={styleForIconColor} />
+                                {row[column] !== null ? row[column].toLowerCase().substr(0, 30) + '... ' : '-'}
+                                <CopyIcon width="25px"/>
                               </button>
                             </>
                         ) }

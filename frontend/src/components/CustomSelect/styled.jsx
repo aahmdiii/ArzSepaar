@@ -4,8 +4,16 @@ export const CustomSelected = styled(Select)(() => ({
   '& .MuiInputBase-input': {
     padding: '10px',
   },
-  '& .Mui-focused .MuiOutlinedInput-notchedOutline': {
-    borderColor: '#aadcac',
+
+  '& .MuiOutlinedInput-notchedOutline': {
+    borderColor: '#e5e7eb',
+  },
+
+  '&:hover .MuiOutlinedInput-notchedOutline': {
+    borderColor: '#e5e7eb',
+  },
+  '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+    borderColor: '#e5e7eb',
   },
 }));
 
