@@ -15,7 +15,6 @@ from django.shortcuts import (
     redirect,
     render,
 )
-from django.urls import reverse
 from django.views.decorators.http import require_GET
 from django.views.generic.edit import CreateView
 from rest_framework.authtoken.models import Token

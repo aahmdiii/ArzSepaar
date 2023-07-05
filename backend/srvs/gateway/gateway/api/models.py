@@ -249,7 +249,7 @@ class ReferralLink(BaseAbstractModel):
         default=PageType.REGISTER,
         db_index=True,
     )
-    owner: ForeignKey = ForeignKey(
+    owner: ForeignKey[User] = ForeignKey(
         to="User",
         on_delete=RESTRICT,
         related_name="referral_links",
@@ -1736,7 +1736,8 @@ class Block(BaseAbstractModel):
                     transaction_.transaction_hash,
                 )
                 for tx in txs:
-                    if (transaction_.type == Transaction.Type.DEPOSIT and
+                    if (
+                        transaction_.type == Transaction.Type.DEPOSIT and
                         tx["receiver"].lower() == payment.address.lower()
                     ) or (
                         transaction_.type == Transaction.Type.MANUAL_TRANSFER and
