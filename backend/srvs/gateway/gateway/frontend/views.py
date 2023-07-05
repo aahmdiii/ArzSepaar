@@ -20,6 +20,7 @@ from django.views.decorators.http import require_GET
 from django.views.generic.edit import CreateView
 from rest_framework.authtoken.models import Token
 
+from backend.srvs.gateway.gateway import settings
 from backend.srvs.gateway.gateway.api.models import ReferralLink, Shop, User
 from backend.srvs.gateway.gateway.frontend.forms import (
     UserLoginForm,
@@ -74,7 +75,7 @@ class LoginView(DjangoLoginView):
         self, context: dict[str, Any], **response_kwargs: Any,
     ) -> HttpResponse:
         if self.request.user.is_authenticated:
-            return redirect(reverse("panel"))
+            return redirect(settings.LOGIN_REDIRECT_URL)
         return super().render_to_response(context, **response_kwargs)
 
 
