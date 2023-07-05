@@ -11,7 +11,7 @@ from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django_filters.rest_framework import DjangoFilterBackend
-from rest_framework import pagination, status
+from rest_framework import status
 from rest_framework.authtoken.models import Token
 from rest_framework.decorators import action
 from rest_framework.filters import OrderingFilter
@@ -24,6 +24,7 @@ from rest_framework.mixins import (
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
+from rest_framework.settings import api_settings
 from rest_framework.status import (
     HTTP_200_OK,
     HTTP_201_CREATED,
@@ -528,7 +529,7 @@ class SelfAffiliationViewSet(GenericViewSet):
     permission_classes = [IsAuthenticated]
     throttle_scope = "self"
     queryset = UserTransaction.objects.all()
-    pagination_class = pagination.LimitOffsetPagination
+    pagination_class = api_settings.DEFAULT_PAGINATION_CLASS
 
     @action(
         methods=["get"],

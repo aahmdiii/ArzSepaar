@@ -59,7 +59,7 @@ class ReferralLinkAdmin(admin.ModelAdmin):
         return format_html(
             f'<a href="/admin/api/user/{obj.owner.pk}/">'
             f'{obj.owner.username}'
-            f'</a>'
+            f'</a>',
         )
 
     creator.allow_tags = True
@@ -134,7 +134,7 @@ class InvoiceAdmin(admin.ModelAdmin):
         return format_html(
             f'<a href="/admin/api/payment/{obj.payment.pk}/">'
             f'{obj.payment.pk}'
-            f'</a>'
+            f'</a>',
         )
 
     payment_link.allow_tags = True
@@ -182,7 +182,7 @@ class PaymentAdmin(admin.ModelAdmin):
         return format_html(
             f'<a href="/admin/api/transaction/{obj.transaction_deposit.pk}/">'
             f'{obj.transaction_deposit}'
-            f'</a>'
+            f'</a>',
         )
 
     deposit_link.short_description = "Deposit"
@@ -194,7 +194,7 @@ class PaymentAdmin(admin.ModelAdmin):
         return format_html(
             f'<a href="/admin/api/transaction/{obj.transaction_transfer.pk}/">'
             f'{obj.transaction_transfer}'
-            f'</a>'
+            f'</a>',
         )
 
     transfer_link.short_description = "Transfer"
@@ -206,7 +206,7 @@ class PaymentAdmin(admin.ModelAdmin):
         return format_html(
             f'<a href="/admin/api/transaction/{obj.transaction_loan.pk}/">'
             f'{obj.transaction_loan}'
-            f'</a>'
+            f'</a>',
         )
 
     loan_link.short_description = "Loan"
@@ -218,7 +218,7 @@ class PaymentAdmin(admin.ModelAdmin):
         return format_html(
             f'<a href="/admin/api/transaction/{obj.transaction_repay.pk}/">'
             f'{obj.transaction_repay}'
-            f'</a>'
+            f'</a>',
         )
 
     repay_link.short_description = "Repay"
@@ -227,7 +227,7 @@ class PaymentAdmin(admin.ModelAdmin):
         return format_html(
             f'<a href="/admin/api/invoice/{obj.invoice.pk}/">'
             f'{obj.invoice}'
-            f'</a>'
+            f'</a>',
         )
 
     invoice_link.short_description = "Invoice"
@@ -236,7 +236,7 @@ class PaymentAdmin(admin.ModelAdmin):
         return format_html(
             f'<a href="{obj.currency.network.explorer_url}/{obj.address}/">'
             f'{obj.address}'
-            f'</a>'
+            f'</a>',
         )
 
     explorer_link.short_description = "Address"
@@ -353,7 +353,7 @@ class TransactionAdmin(admin.ModelAdmin):
         return format_html(
             f'<a href="/admin/api/payment/{obj.payment.pk}/">'
             f'{obj.payment.pk}'
-            f'</a>'
+            f'</a>',
         )
 
     payment_link.allow_tags = True
@@ -410,7 +410,7 @@ class ShopInternalTransactionAdmin(admin.ModelAdmin):
         return format_html(
             f'<a href="/admin/api/payment/{obj.transaction.payment.pk}/">'
             f'{obj.transaction.payment.pk}'
-            f'</a>'
+            f'</a>',
         )
 
     payment_link.allow_tags = True
@@ -420,7 +420,7 @@ class ShopInternalTransactionAdmin(admin.ModelAdmin):
         return format_html(
             f'<a href="/admin/api/transaction/{obj.transaction.pk}/">'
             f'{obj.transaction.pk}'
-            f'</a>'
+            f'</a>',
         )
 
     transaction_link.allow_tags = True
@@ -453,7 +453,7 @@ class UserInternalTransactionAdmin(admin.ModelAdmin):
         return format_html(
             f'<a href="/admin/api/payment/{obj.transaction.payment.pk}/">'
             f'{obj.transaction.payment.pk}'
-            f'</a>'
+            f'</a>',
         )
 
     payment_link.allow_tags = True
@@ -463,7 +463,7 @@ class UserInternalTransactionAdmin(admin.ModelAdmin):
         return format_html(
             f'<a href="/admin/api/transaction/{obj.transaction.pk}/">'
             f'{obj.transaction.pk}'
-            f'</a>'
+            f'</a>',
         )
 
     transaction_link.allow_tags = True
