@@ -68,7 +68,7 @@ export default function Statistics() {
         <>
           {/* <Income /> */}
           <div className={styles.divider} />
-          {loading ? <Loading /> : incomes && (
+          {loading ? <Loading /> : incomes?.length > 0 && (
             <Table
               rows={incomes}
               rowsForMobile={incomes}
@@ -83,7 +83,7 @@ export default function Statistics() {
         <>
           {/* <Referrals /> */}
           <div className={styles.divider} />
-          {loading ? <Loading /> : referrals && (
+          {loading ? <Loading /> : referrals?.length > 0 && (
             <Table
               rows={referrals}
               rowsForMobile={rowsForMobile}

@@ -18,7 +18,9 @@ const style = {
   boxShadow: 24,
   p: 4,
   pr: 6,
-  fontSize: 14,
+  color: '#1e293b',
+  fontSize: 12,
+  fontFamily: 'Montserrat, -apple-system, BlinkMacSystemFont, \'Segoe UI\', \'Roboto\', \'Oxygen\', \'Ubuntu\', \'Cantarell\', \'Fira Sans\', \'Droid Sans\', \'Helvetica Neue\', sans-serif;',
 };
 
 export default function BasicModal({

@@ -82,6 +82,21 @@ const StyledRoot = styled('div')({
   border: '1px solid #e5e7eb',
   borderRadius: '12px',
 });
+const StyledResult = styled('div')({
+  backgroundColor: '#D9F99D',
+  color: '#65A30D',
+  padding: '5px 10px',
+  borderRadius: '4px',
+  fontWeight: '500',
+  fontSize: 12,
+  fontFamily: 'Montserrat, -apple-system, BlinkMacSystemFont, \'Segoe UI\', \'Roboto\', \'Oxygen\', \'Ubuntu\', \'Cantarell\', \'Fira Sans\', \'Droid Sans\', \'Helvetica Neue\', sans-serif;',
+});
+
+const StyledText = styled('span')({
+  fontWeight: '600',
+  fontSize: 14,
+  fontFamily: 'Montserrat, -apple-system, BlinkMacSystemFont, \'Segoe UI\', \'Roboto\', \'Oxygen\', \'Ubuntu\', \'Cantarell\', \'Fira Sans\', \'Droid Sans\', \'Helvetica Neue\', sans-serif;',
+});
 
 export default function TransactionTable() {
   const [loading, setLoading] = useState(true);
@@ -227,7 +242,7 @@ export default function TransactionTable() {
               aria-controls="panel1a-content"
               id="panel1a-header"
             >
-              <Typography>Open Filter</Typography>
+              <StyledText>Open Filter</StyledText>
             </AccordionSummary>
             <AccordionDetails>
               <Grid container spacing={2}>
@@ -263,8 +278,15 @@ export default function TransactionTable() {
                 }}
               >
                 <div style={{ marginTop: '15px' }}>
-                  <div style={{ marginTop: '15px', display: 'flex' }}>
-                    <Button onClick={() => filterApply()} title="Apply" style={{ backgroundColor: '#65b567', color: 'white' }} />
+                  <div style={{ marginTop: '15px', display: 'flex', height: '42px' }}>
+                    <Button
+                      onClick={() => filterApply()}
+                      title="Apply"
+                      style={{
+                        backgroundColor: '#65b567',
+                        color: 'white',
+                      }}
+                    />
                     <Button title="Export" onClick={openExport} style={{ border: 'none' }}>
                       <ExportIcon />
                     </Button>
@@ -282,10 +304,11 @@ export default function TransactionTable() {
                     </Menu>
                   </div>
                 </div>
-                <div style={{ backgroundColor: '#D9F99D', padding: '7px', borderRadius: '4px' }}>
-                  Result found
+                <StyledResult>
+                  Result found:
+                  &nbsp;
                   {totalCount}
-                </div>
+                </StyledResult>
               </Box>
             </AccordionDetails>
           </Accordion>

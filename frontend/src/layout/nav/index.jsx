@@ -1,7 +1,7 @@
 /* eslint-disable */
 import PropTypes from 'prop-types';
 import React, { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import {NavLink as RouterLink, useLocation} from 'react-router-dom';
 import {
   Box, Button, Drawer, Stack, Typography,
 } from '@mui/material';
@@ -19,9 +19,12 @@ const LangButton = {
   borderColor: '#28D139',
   borderRadius: 2.5,
   lineHeight: 1.1,
-  paddingTop: 1.2,
+  fontSize: '12px',
+  fontFamily:
+    'Montserrat, -apple-system, BlinkMacSystemFont, \'Segoe UI\', \'Roboto\', \'Oxygen\', \'Ubuntu\', \'Cantarell\', \'Fira Sans\', \'Droid Sans\', \'Helvetica Neue\', sans-serif;',
   '&:hover': {
     borderColor: '#28D139',
+    backgroundColor: 'transparent',
   },
 };
 
@@ -61,7 +64,7 @@ export default function Nav({ openNav, onCloseNav }) {
           justifyContent: 'space-between',
         }}
       >
-        <Box>
+        <Box component={Typography} sx={{ fontSize: '24px', fontWeight: '800' }}>
           Zion
         </Box>
         { !isDesktop && (
@@ -111,7 +114,7 @@ export default function Nav({ openNav, onCloseNav }) {
           </Box>
 
           <Box>
-            <Typography disableTypography>
+            <Typography component={RouterLink} sx={{ textDecoration: 'unset', color: '#475569' }} to='/logout/' disableTypography>
               Log out
             </Typography>
           </Box>

@@ -7,7 +7,7 @@ import TableCell, {tableCellClasses} from '@mui/material/TableCell';
 import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
-import { Button, useMediaQuery } from '@mui/material';
+import {Button, Typography, useMediaQuery} from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {faCircleArrowRight, faEye} from '@fortawesome/free-solid-svg-icons';
 import { debounce } from 'lodash';
@@ -26,16 +26,17 @@ const styleForIconColor = {
 
 const StyledTableCell = styled(TableCell)(() => ({
   [`&.${tableCellClasses.body}`]: {
-    fontSize: 14,
+    fontFamily: 'Montserrat, -apple-system, BlinkMacSystemFont, \'Segoe UI\', \'Roboto\', \'Oxygen\', \'Ubuntu\', \'Cantarell\', \'Fira Sans\', \'Droid Sans\', \'Helvetica Neue\', sans-serif;',
+    fontSize: 12,
+    fontWeight: '500',
   },
 }));
 
-const StyledTableHeaderCell = styled(TableCell)(() => ({
+const StyledTableHeaderCell = styled(TableCell)((theme) => ({
   borderBottom: '0',
   textTransform: 'capitalize',
   color: '#94a3b8',
   textAlign: 'center',
-  fontWeight: 'bold',
 }));
 
 const StyledImageForStatus = styled('div')`
@@ -47,9 +48,9 @@ const StyledImageForStatus = styled('div')`
 
 const StyledTableRow = styled(TableRow)(({ status }) => {
   const colors = {
-    success: 'green',
-    completed: 'green',
-    finished: 'green',
+    success: '#84cc16',
+    completed: '#84cc16',
+    finished: '#84cc16',
     expired: '#ff2121',
     pending: '#FBC132',
     overpaid: '#FBC132',
@@ -64,10 +65,12 @@ const StyledTableRow = styled(TableRow)(({ status }) => {
     },
     '& td, & th': {
       border: 0,
-      fontWeight: 'bold',
       textTransform: 'capitalize',
       textAlign: 'center',
-      padding: 10,
+      padding: 14,
+    },
+    '& td': {
+      fontWeight: '500',
     },
     '& td.status': {
       color: colors[status],
@@ -180,9 +183,11 @@ export default function CustomizedTable({
                       <>
                         { row[column] !== null && (
                             <>
-                              <button onClick={() => copyToClipBoard(row[column], 'Invoice Url')}>
-                                {row[column] !== null ? row[column].toLowerCase().substr(0, 30) + '... ' : '-'}
-                                <CopyIcon width="25px"/>
+                              <button style={{ display: 'flex', alignItems: 'center', margin: '0 auto' }} onClick={() => copyToClipBoard(row[column], 'Invoice Url')}>
+                                <Typography>
+                                  {row[column] !== null ? row[column].toLowerCase().substr(0, 30) + '... ' : '-'}
+                                </Typography>
+                                <CopyIcon width="20px" opacity="0.5"/>
                               </button>
                             </>
                         ) }

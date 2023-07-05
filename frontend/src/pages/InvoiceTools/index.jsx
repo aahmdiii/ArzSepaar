@@ -79,6 +79,21 @@ const StyledRoot = styled('div')({
   borderRadius: '12px',
 });
 
+const StyledResult = styled('div')({
+  backgroundColor: '#D9F99D',
+  color: '#65A30D',
+  padding: '5px 10px',
+  borderRadius: '4px',
+  fontWeight: '500',
+  fontSize: 12,
+  fontFamily: 'Montserrat, -apple-system, BlinkMacSystemFont, \'Segoe UI\', \'Roboto\', \'Oxygen\', \'Ubuntu\', \'Cantarell\', \'Fira Sans\', \'Droid Sans\', \'Helvetica Neue\', sans-serif;',
+});
+const StyledText = styled('span')({
+  fontWeight: '600',
+  fontSize: 14,
+  fontFamily: 'Montserrat, -apple-system, BlinkMacSystemFont, \'Segoe UI\', \'Roboto\', \'Oxygen\', \'Ubuntu\', \'Cantarell\', \'Fira Sans\', \'Droid Sans\', \'Helvetica Neue\', sans-serif;',
+});
+
 export default function InvoiceTools() {
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
@@ -209,7 +224,7 @@ export default function InvoiceTools() {
                   aria-controls="panel1a-content"
                   id="panel1a-header"
                 >
-                  <Typography>Open Filter</Typography>
+                  <StyledText>Open Filter</StyledText>
                 </AccordionSummary>
                 <AccordionDetails>
                   <Grid container spacing={2}>
@@ -221,8 +236,8 @@ export default function InvoiceTools() {
                       display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center',
                     }}
                   >
-                    <div style={{ marginTop: '15px', display: 'flex' }}>
-                      <Button onClick={() => filterApply()} title="Apply" style={{ backgroundColor: '#65b567', color: 'white' }} />
+                    <div style={{ marginTop: '15px', display: 'flex', height: '42px' }}>
+                      <Button onClick={() => filterApply()} title="Apply" style={{ color: '#65b567' }} />
                       <Button title="Export" onClick={handleMenuClick} style={{ border: 'none' }}>
                         <ExportIcon />
                       </Button>
@@ -239,10 +254,11 @@ export default function InvoiceTools() {
                         </MenuItem>
                       </Menu>
                     </div>
-                    <div style={{ backgroundColor: '#D9F99D', padding: '7px', borderRadius: '4px' }}>
-                      Result found
+                    <StyledResult>
+                      Result found:
+                      &nbsp;
                       {totalCount}
-                    </div>
+                    </StyledResult>
                   </Box>
                 </AccordionDetails>
               </Accordion>
@@ -277,7 +293,6 @@ export default function InvoiceTools() {
                 page={page}
                 shape="rounded"
                 onChange={handleChangePage}
-                size="small"
               />
             </Stack>
           )}

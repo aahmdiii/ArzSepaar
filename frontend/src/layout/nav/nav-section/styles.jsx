@@ -14,8 +14,6 @@ export const StyledNavItem = styled(
     textTransform: 'capitalize',
     color: theme.palette.text.secondary,
     borderRadius: theme.shape.borderRadius,
-    fontSize: 16,
-    fontWeight: 'bold',
     padding: '30px 8px',
     overflow: 'scrole',
 

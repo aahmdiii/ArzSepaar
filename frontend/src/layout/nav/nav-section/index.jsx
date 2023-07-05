@@ -19,13 +19,16 @@ export default function NavSection({ data = [], other }) {
 }
 
 const ActiveNavBar = {
-  fontWeight: 'medium',
-  fontSize: '1rem',
   textAlign: 'left',
   verticalAlign: 'middle',
+  fontWeight: 500,
+  fontSize: '16px',
+  color: '#475569',
+  fontFamily:
+    'Montserrat, -apple-system, BlinkMacSystemFont, \'Segoe UI\', \'Roboto\', \'Oxygen\', \'Ubuntu\', \'Cantarell\', \'Fira Sans\', \'Droid Sans\', \'Helvetica Neue\', sans-serif;',
   '&.active': {
     color: '#65b567',
-    fontWeight: 'bold',
+    fontWeight: '600',
     '&.active::after': {
       content: "''",
       position: 'absolute',

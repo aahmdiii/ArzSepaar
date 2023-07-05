@@ -34,7 +34,7 @@ export default function BarChart({ xAxis, yAxis }) {
       data: yAxis,
       barWidth: '10%',
       itemStyle: {
-        barWidth: '4%',
+        barWidth: '8%',
         color: '#A5E6A7',
         borderType: 'dashed',
         barBorderRadius: [5, 5, 0, 0],

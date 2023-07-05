@@ -32,6 +32,7 @@ import {
   AFFILIATE,
   GET_INVOICES,
   STATS,
+  GET_REFERRALS,
 } from '../configs/urls';
 
 export const getShops = () => axios
@@ -372,7 +373,7 @@ export const setThreshold = (shopId, data) => axios
   });
 
 export const getREFERRALS = (id) => axios
-  .get(REFERRALS(id), { withCredentials: true })
+  .get(GET_REFERRALS(id), { withCredentials: true })
   .then((res) => res)
   .catch((err) => {
     if (err?.response?.status === 403) {

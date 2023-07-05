@@ -42,6 +42,7 @@ export default function ReferralLinks() {
     }).then((res) => {
       if (res.status === 200 || res.status === 201) {
         setIsOpen(false);
+        tableData();
         InvoiceNotify('New invoice link was successfully created.');
       } else {
         InvoiceNotify('This field is required.', false);
@@ -78,7 +79,7 @@ export default function ReferralLinks() {
         </button>
       </div>
       <div className={styles.divider} />
-      {loading ? <Loading /> : refData && (
+      {loading ? <Loading /> : refData?.length > 0 && (
         <CustomizedTable
           itemsPerPage={8}
           rows={refData || ['']}
