@@ -6,6 +6,7 @@ from requests.exceptions import ConnectionError
 
 from backend.libs.networks.http import HTTPError
 from backend.libs.networks.rest import Rest
+from backend.libs.rabbit import RabbitAdapter
 
 
 class BinanceConnectionError(Exception):
@@ -25,14 +26,14 @@ class BinanceClient:
 
     def get_currency_price(self, currency: str) -> int:
         if currency == "USDT":
-            return 1 * (10**self.price_decimals)
+            return 1 * (10 ** self.price_decimals)
 
         try:
             currency_with_price = self._get_currency_price(currency)
         except (ConnectionError, HTTPError) as e:
             raise BinanceConnectionError from e
 
-        return int(float(currency_with_price["price"]) * (10**self.price_decimals))
+        return int(float(currency_with_price["price"]) * (10 ** self.price_decimals))
 
     def post_withdrawal(
         self,
@@ -67,3 +68,70 @@ class BinanceClient:
         except (ConnectionError, HTTPError) as e:
             raise BinanceConnectionError from e
         return result
+
+    def convert_to_stable(
+        self,
+        currency_title: str,
+        amount: float,
+    ) -> dict:
+        payload = {
+            "symbol": currency_title,
+            "side": "SELL",
+            "quantity": amount,
+        }
+        try:
+            result = self.rest.post(url="/order/", data=payload)
+        except (ConnectionError, HTTPError) as e:
+            raise BinanceConnectionError from e
+        return result
+
+
+class AsyncBinanceClient:
+    def __init__(self, rabbit_url: str, queue: str) -> None:
+        self.rabbit = RabbitAdapter(
+            url=rabbit_url,
+            queue=queue,
+        )
+
+    def post_withdrawal(
+        self,
+        withdrawal_id: str,
+        currency_title: str,
+        network_title: str,
+        amount: float,
+        address: str,
+    ) -> None:
+        payload = {
+            "coin": currency_title,
+            "network": network_title,
+            "amount": amount,
+            "address": address,
+            "tracking_code": withdrawal_id,
+        }
+
+        self.rabbit.publish(
+            {
+                "function": "post_withdrawal",
+                "payload": payload,
+            },
+        )
+
+    def convert_to_stable(
+        self,
+        user_id: str,
+        currency_title: str,
+        amount: float,
+    ) -> None:
+        payload = {
+            "user_id": user_id,
+            "symbol": currency_title,
+            "side": "SELL",
+            "quantity": amount,
+        }
+
+        self.rabbit.publish(
+            {
+                "function": "convert_to_stable",
+                "payload": payload,
+            },
+        )
