@@ -73,6 +73,7 @@ export const CREATE_INVOICE = () => `${BASE_URL()}/shops/${getShopId()}/generate
 export const SHOP_DETAIL = (shopId) => `${BASE_URL()}/shops/${shopId}/currencies/`;
 export const BALANCE = () => `${BASE_URL()}/shops/${getShopId()}/balance/`;
 export const REFERRALS = () => `${BASE_URL()}/referrals/generate/`;
-export const GET_REFERRALS = () => `${BASE_URL()}/referrals/`;
+export const GET_REFERRALS = (id = '', limit = '', offset = '') => `${BASE_URL()}/referrals/${id || `?limit=${limit}&offset=${offset}`}/`;
+
 export const AFFILIATE = (section) => `${BASE_URL()}/affiliation/${section}/`;
 export const STATS = () => `${BASE_URL()}/affiliation/stats/`;

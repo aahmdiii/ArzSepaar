@@ -372,8 +372,11 @@ export const setThreshold = (shopId, data) => axios
     return err;
   });
 
-export const getREFERRALS = (id) => axios
-  .get(GET_REFERRALS(id), { withCredentials: true })
+export const getREFERRALS = (id, limit, offset) => axios
+  .get(
+    GET_REFERRALS(id, limit, offset),
+    { withCredentials: true },
+  )
   .then((res) => res)
   .catch((err) => {
     if (err?.response?.status === 403) {

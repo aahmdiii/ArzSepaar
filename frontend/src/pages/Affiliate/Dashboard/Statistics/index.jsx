@@ -81,7 +81,7 @@ export default function Statistics() {
     if (selectedTab === 'Referrals') {
       return (
         <>
-          {/* <Referrals /> */}
+          {/* <ReferralsReferrals /> */}
           <div className={styles.divider} />
           {loading ? <Loading /> : referrals?.length > 0 && (
             <Table
