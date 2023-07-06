@@ -13,18 +13,24 @@ export default function ReferralLinks() {
   const [isOpen, setIsOpen] = useState(false);
   const [pageType, setPageType] = useState('Choose a link ...');
   const [loading, setLoading] = useState(false);
-  const [refData, setRefData] = useState(['']);
+  const [refData, setRefData] = useState();
   const [linkName, setLinkName] = useState();
   const [refMobile, setRefMobile] = useState(['']);
+
+  const InputFixFocus = (e) => {
+    const blurEl = e.target;
+    setTimeout(() => {
+      blurEl.focus();
+    }, 1);
+  };
 
   function tableData(id, limit, offset) {
     getREFERRALS(id, limit, offset).then((res) => {
       setLoading(true);
       setRefData(res.data.results.map((item) => ({
+        id: item.id,
         name: item.name,
         page: item.standard_page,
-        link: item.link,
-        earnings: item.earnings,
         // 'Created at': item.created_at.split(':')[0]
         //   .split('T')[0]
         //   .replaceAll('-', '/'),
@@ -125,6 +131,7 @@ export default function ReferralLinks() {
                 <input
                   type="text"
                   onChange={(e) => setLinkName(e.target.value)}
+                  onBlur={(e) => InputFixFocus(e)}
                   value={linkName}
                 />
               </div>
