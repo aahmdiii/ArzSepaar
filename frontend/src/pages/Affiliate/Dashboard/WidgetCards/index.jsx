@@ -37,9 +37,9 @@ export default function WidgetCards({ data }) {
     <button
       className={styles.linkSection}
       type="button"
-      onClick={() => copyToClipboard(`${window.location.href}${data?.referral_link}`, 'link')}
+      onClick={() => copyToClipboard(`${window.location.origin}${data?.referral_link}`, 'link')}
     >
-      {window.location.href}
+      {window.location.origin}
       {data?.referral_link}
     </button>
   );

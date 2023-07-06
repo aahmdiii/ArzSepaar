@@ -31,6 +31,8 @@ export default function ReferralLinks() {
         id: item.id,
         name: item.name,
         page: item.standard_page,
+        link: `${window.location.origin} ${item.link}`,
+        earnings: item.earnings,
         // 'Created at': item.created_at.split(':')[0]
         //   .split('T')[0]
         //   .replaceAll('-', '/'),

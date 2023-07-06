@@ -28,6 +28,7 @@ export default function Dashboard() {
         height: 42,
         paddingTop: 0,
         paddingBottom: 0,
+        opacity: 0.5,
       }}
     />
   </div>,
