@@ -1,32 +1,32 @@
 const navConfig = [
   {
     title: 'Start',
-    path: '/start',
+    path: '/start/',
     icon: 'start',
   },
   {
     title: 'Wallet',
-    path: '/wallet',
+    path: '/wallet/',
     icon: 'wallet',
   },
   {
     title: 'Invoice tools',
-    path: '/invoices_tools',
+    path: '/invoices_tools/',
     icon: 'invoice',
   },
   {
     title: 'Transactions',
-    path: '/transactions',
+    path: '/transactions/',
     icon: 'transaction',
   },
   {
     title: 'Analytics',
-    path: '/analytics',
+    path: '/analytics/',
     icon: 'analytics',
   },
   {
     title: 'Affiliate program',
-    path: '/affiliate',
+    path: '/affiliate/',
     icon: 'affiliate',
   },
 ];
@@ -34,12 +34,12 @@ const navConfig = [
 const navConfigSetting = [
   {
     title: 'Setting',
-    path: '/setting',
+    path: '/setting/',
     icon: 'setting',
   },
   {
     title: 'Account',
-    path: '/account',
+    path: '/account/',
     icon: 'account',
   },
 ];
