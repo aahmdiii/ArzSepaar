@@ -8,6 +8,7 @@ import Modal from '../Modal';
 import SelectField from './SelectField';
 import NewShop from '../NewShop';
 import styles from './index.module.scss';
+import { updateShops } from '../../../apis';
 
 export default function UserSidebarWidget({ mobile, classnames }) {
   const dispatch = useDispatch();
@@ -21,8 +22,9 @@ export default function UserSidebarWidget({ mobile, classnames }) {
     setNewShopModalIsOpen(true);
   };
 
-  const onSelect = (i) => {
-    dispatch(setDefault(i));
+  const onSelect = (shop) => {
+    updateShops(shop.id).then((res) => res).catch((e) => e);
+    dispatch(setDefault(shop));
   };
 
   if (shopList.length > 1) {

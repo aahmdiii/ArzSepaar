@@ -30,6 +30,7 @@ const BASE_URL = () => getRestBase();
 const BASE_PUBLIC_URL = () => getPublicBase();
 const BASE_PRIVATE_URL = () => getPrivateBase();
 export const SHOPS = () => `${BASE_URL()}/shops/`;
+export const UPDATE_SHOP = (shopId) => `${BASE_URL()}/shops/${shopId}/default/`;
 export const TRANSACTIONS = (address) => `${BASE_URL()}/deposits/?payment=${address}`;
 export const TRANSACTION_LIST = (limit, offset, invoiceReference, payinAddress, payinHash, invoiceStatus, fixedRate, currency, paidByUser) => `${BASE_URL()}/payments/?limit=${limit}&offset=${offset}
 &invoice__reference=${invoiceReference}&address=${payinAddress}&transactions__transaction_hash=${payinHash}&invoice__status=${invoiceStatus}&currency__coin__code=${currency}
