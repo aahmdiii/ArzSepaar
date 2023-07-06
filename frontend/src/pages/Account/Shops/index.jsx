@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { ToastContainer } from 'react-toastify';
 import { setDefault } from '../../../redux/app.slice';
+import { updateShops } from '../../../apis';
 import { ReactComponent as CheckCircle } from '../../../media/svg/circle-check-solid.svg';
 import Button from '../../../components/Button';
 import ToggleSwitch from '../../Panel/PanelContent/ToggleSwitch';
@@ -28,8 +29,10 @@ export default function AccountShop() {
     setStatusModalIsOpen(true);
   };
 
-  const setDefaultShop = (i) => {
-    if (i.active) dispatch(setDefault(i));
+  const setDefaultShop = (shop) => {
+    updateShops(shop.id)
+      .then((res) => res).catch((e) => e);
+    if (shop.active) dispatch(setDefault(shop));
   };
 
   useEffect(() => {
