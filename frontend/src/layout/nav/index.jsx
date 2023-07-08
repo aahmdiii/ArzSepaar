@@ -114,9 +114,9 @@ export default function Nav({ openNav, onCloseNav }) {
           </Box>
 
           <Box>
-            <Typography component={RouterLink} sx={{ textDecoration: 'unset', color: '#475569' }} to='/logout/' disableTypography>
+            <a href="/logout/" style={{ textDecoration: 'unset', color: '#475569' }} disableTypography>
               Log out
-            </Typography>
+            </a>
           </Box>
         </Stack>
       </Box>
