@@ -1,10 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import {
-  FormControl, Grid, MenuItem,
+  FormControl, Grid,
 } from '@mui/material';
-import { CustomSelected, MenuProps } from './styled';
-import { ReactComponent as IconBottom } from '../../media/svg/arrow-bottom.svg';
+import { CustomSelected, MenuProps, MenuItems } from './styled';
+import { ReactComponent as IconBottom } from '../../media/svg/Arrow-down.svg';
 
 function CustomSelect({
   options, value, onChange,
@@ -15,16 +15,16 @@ function CustomSelect({
         <CustomSelected
           fullWidth
           IconComponent={IconBottom}
-          sx={{ svg: { width: '25px', height: '25px', top: '20%' } }}
+          sx={{ svg: { width: '15px', height: '15px', top: '35%' } }}
           value={value}
           onChange={(event) => onChange(event.target.value)}
           displayEmpty
           MenuProps={MenuProps}
         >
           {options.map((option) => (
-            <MenuItem key={option.value} value={option.value}>
+            <MenuItems key={option.value} value={option.value}>
               {option.label}
-            </MenuItem>
+            </MenuItems>
           ))}
         </CustomSelected>
       </FormControl>

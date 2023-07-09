@@ -10,7 +10,7 @@ import { IMG } from '../../../helpers/images';
 import RadioGroupSingleChoice from '../../../components/RadioGroupSingleChoice';
 import { AMOUNT_THRESHOLD } from '../../../configs/consts';
 import {
-  getCommissions,
+  getCommissions, setCommission,
   setThreshold,
 } from '../../../apis';
 import DropDownMenu from '../../Panel/PanelContent/DropDownMenu';
@@ -53,6 +53,21 @@ export default function PaymentsSettings() {
   function setUnderPaid(data) {
     setThreshold(defaultShop.id, data).then();
   }
+
+  const updatePaidUser = (currencyId, status, statusField) => {
+    setCommission(defaultShop.id, {
+      id: currencyId,
+      [statusField]: !status,
+    }).then((response) => {
+      if (response.status === 200) {
+        getCommissions(defaultShop.id)
+          .then((res) => {
+            setCurrencyComList(res.data);
+          });
+      }
+    });
+    console.log(currencyId, !status);
+  };
 
   return (
     <div className={styles.container}>
@@ -168,6 +183,7 @@ export default function PaymentsSettings() {
                           setChanger={setChanger}
                           currencyId={row.id}
                           field={`${head.field}_paid_by_user`}
+                          updatelist={() => updatePaidUser(row.id, row[`${head.field}_paid_by_user`], 'commission_paid_by_user')}
                         />
                         )}
                         { head.field === 'fee' && (
@@ -180,6 +196,7 @@ export default function PaymentsSettings() {
                           setChanger={setChanger}
                           currencyId={row.id}
                           field={`${head.field}_paid_by_user`}
+                          updatelist={() => updatePaidUser(row.id, row[`${head.field}_paid_by_user`], 'fee_paid_by_user')}
                         />
                         )}
                       </div>

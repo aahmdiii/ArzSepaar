@@ -1,4 +1,5 @@
-import { Select, styled } from '@mui/material';
+import { Select, styled, MenuItem } from '@mui/material';
+import checkedIcon from '../../media/svg/check-mark.svg';
 
 export const CustomSelected = styled(Select)(() => ({
   '& .MuiInputBase-input': {
@@ -15,6 +16,25 @@ export const CustomSelected = styled(Select)(() => ({
   },
   '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
     borderColor: '#e5e7eb',
+  },
+}));
+
+export const MenuItems = styled(MenuItem)(() => ({
+  '&.Mui-selected': {
+    color: '#65B567',
+    background: 'transparent',
+  },
+  '&.Mui-selected::before': {
+    content: '""',
+    position: 'absolute',
+    top: '50%',
+    right: '8px',
+    transform: 'translateY(-50%)',
+    width: '16px',
+    height: '16px',
+    display: 'block',
+    background: `url(${checkedIcon}) no-repeat center center`,
+    backgroundSize: 'contain',
   },
 }));
 

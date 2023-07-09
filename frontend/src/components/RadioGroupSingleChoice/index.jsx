@@ -1,26 +1,21 @@
 import React from 'react';
-import { useSelector } from 'react-redux';
 import styles from './index.module.scss';
-import { setCommission } from '../../apis';
 
 export default function RadioGroupSingleChoice({
   list,
   defaultChecked,
   currencyId,
   field,
+  updatelist,
 }) {
-  const { defaultShop } = useSelector((state) => state.app);
-
-  function onClickHandler(elem) {
-    setCommission(defaultShop.id, {
-      id: `${currencyId}`,
-      [field]: elem.target.value !== 'Shop' ? 'true' : 'false',
-    });
-  }
-
   // eslint-disable-next-line consistent-return
-  function isChecked(item) {
-    return defaultChecked === true ? item === 'Shop' && true : item === 'Client' && true;
+  function isChecked(item, status) {
+    if (status === false) {
+      return item === 'Shop';
+    } if (status === true) {
+      return item === 'Client';
+    }
+    return false;
   }
 
   return (
@@ -34,10 +29,10 @@ export default function RadioGroupSingleChoice({
         <input
           type="radio"
           name={`${currencyId}-${field}`}
-          defaultChecked={isChecked(item)}
+          checked={isChecked(item, defaultChecked)}
           value={item}
           id={`${currencyId}-${field}-${item}-radio-option`}
-          onChange={onClickHandler}
+          onChange={updatelist}
         />
         <span className={styles.checkmark} />
       </label>
