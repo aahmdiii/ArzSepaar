@@ -201,7 +201,7 @@ class TronAdapter(BlockchainAdapterInterface):
     def get_fee(self, token: str = None) -> int:
         # TODO: Read fe from blkChain
         if not token or token == "TRX":
-            return 100000
+            return 550000
         return self.get_contract_estimate_gas(
             contract_address=CONTRACT_ADDRESSES.get(token),
         )
