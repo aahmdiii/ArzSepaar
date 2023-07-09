@@ -84,6 +84,7 @@ export default function General() {
           className={styles.settingAction}
           onClick={() => ModalOpenHandler({ name: 'Name', item1: 'first_name', item2: 'last_name' })}
           type="button"
+          id="nameButton"
         >
           Edit
         </button>
@@ -102,6 +103,7 @@ export default function General() {
           className={styles.settingAction}
           onClick={() => ModalOpenHandler({ name: 'Company', item1: 'company', item2: '' })}
           type="button"
+          id="companyButton"
         >
           Edit
         </button>
@@ -118,6 +120,7 @@ export default function General() {
           className={styles.settingAction}
           onClick={() => ModalOpenHandler({ name: 'Email', item1: 'email', item2: '' })}
           type="button"
+          id="emailButton"
         >
           Edit
         </button>
@@ -134,6 +137,7 @@ export default function General() {
           className={styles.settingAction}
           onClick={() => ModalOpenHandler({ name: 'Phone Number', item1: 'phone', item2: '' })}
           type="button"
+          id="phoneButton"
         >
           Edit
         </button>

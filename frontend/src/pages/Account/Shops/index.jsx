@@ -53,7 +53,7 @@ export default function AccountShop() {
     <div key={i.id} className={`${styles.cardWrapper} ${styles.box}`}>
       <div>
         <div className={`${styles.title}  ${!i.active && styles.disabledTitle}`}>{i.name}</div>
-        <button type="button" className={styles.action} onClick={() => changeStatus(i, true)}>
+        <button id={i.name} type="button" className={styles.action} onClick={() => changeStatus(i, true)}>
           Edit
         </button>
       </div>
