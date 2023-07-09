@@ -100,7 +100,7 @@ export default function InvoiceTools() {
   const [pageCount, setPageCount] = useState();
   const [informationModal, setInformationModal] = useState();
   const [openModal, setOpenModal] = useState(false);
-  const [targetTransactions, setTargetTransactions] = useState();
+  const [targetInvoiceTools, setTargetInvoiceTools] = useState();
   const [totalCount, setTotalCount] = useState(0);
   const [inputValues, setInputValues] = useState({
     invoiceReference: '',
@@ -119,7 +119,6 @@ export default function InvoiceTools() {
       invoiceReference,
       orderID,
     ).then((res) => {
-      console.log(invoiceReference, 'invoice');
       setInvoiceList([]);
       const dataForTransactionList = res.results.map((f) => ({
         reference: f.reference,
@@ -158,13 +157,18 @@ export default function InvoiceTools() {
       title: titles[field],
       value: filteredItems[0][field],
     }));
-    setTargetTransactions(objectForModal);
+    setTargetInvoiceTools(objectForModal);
   };
   const handleChangePage = (event, newPage) => {
     setLoading(true);
     const limit = 10;
     const offset = (newPage - 1) * limit;
-    getTransaction(limit, offset);
+    getTransaction(
+      limit,
+      offset,
+      inputValues.invoiceReference,
+      inputValues.orderID,
+    );
     setPage(newPage);
   };
 
@@ -179,7 +183,7 @@ export default function InvoiceTools() {
     getTransaction(
       10,
       0,
-      inputValues.invoiceReference,
+      inputValues.invoiceReference.toLowerCase(),
       inputValues.orderID,
     );
   };
@@ -203,10 +207,10 @@ export default function InvoiceTools() {
         </div>
       ) : (
         <div>
-          {targetTransactions && (
+          {targetInvoiceTools && (
             <BasicModal
               headerTitle={headerTitleForModal}
-              data={targetTransactions}
+              data={targetInvoiceTools}
               open={openModal}
               handleClose={() => setOpenModal(false)}
             />
@@ -245,7 +249,17 @@ export default function InvoiceTools() {
                         onClose={handleMenuClose}
                       >
                         <MenuItem onClick={handleMenuClose}>
-                          <ExportExcel data={invoiceList} fileName="InvoiceReport" />
+                          <ExportExcel
+                            clickForDownload={
+                            () => getInvoicesList(
+                              10000,
+                              0,
+                              inputValues.invoiceReference,
+                              inputValues.orderID,
+                            )
+                          }
+                            fileName="InvoiceReport"
+                          />
                         </MenuItem>
                         <MenuItem onClick={handleMenuClose}>
                           <ExportPdf listItem={invoiceList} fileName="InvoiceReport" />

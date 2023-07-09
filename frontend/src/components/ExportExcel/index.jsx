@@ -2,7 +2,7 @@
 import React from 'react';
 import XLSX from 'xlsx';
 
-export default function ExportExcel({ data, fileName }) {
+export default function ExportExcel({ fileName, clickForDownload }) {
   const saveAsExcelFile = (buffer, file) => {
     const dataExport = new Blob([buffer], { type: 'application/octet-stream' });
     const url = window.URL.createObjectURL(dataExport);
@@ -15,7 +15,6 @@ export default function ExportExcel({ data, fileName }) {
   };
 
   const exportToExcel = (allData, filePath) => {
-    console.log(data, 'data');
     const worksheet = XLSX.utils.json_to_sheet(allData);
     const workbook = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(workbook, worksheet, 'Sheet1');
@@ -26,9 +25,19 @@ export default function ExportExcel({ data, fileName }) {
     saveAsExcelFile(excelBuffer, filePath);
   };
 
+  const downloadExcel = (excel, pathFile) => {
+    excel().then((data) => {
+      if (data.count !== 0 ) {
+        exportToExcel(data.results, pathFile);
+      }
+    }).catch((error) => {
+      console.log(error);
+    });
+  }
+
   return (
     <div>
-      <button onClick={() => exportToExcel(data, fileName)}>Download Excel</button>
+      <button onClick={() => downloadExcel(clickForDownload, fileName)}>Download Excel</button>
     </div>
   );
 }

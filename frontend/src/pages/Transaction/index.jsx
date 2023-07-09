@@ -107,7 +107,7 @@ export default function TransactionTable() {
   const [targetTransactions, setTargetTransactions] = useState();
   const [totalCount, setTotalCount] = useState(0);
   const [inputValues, setInputValues] = useState({
-    allStatus: 0,
+    invoiceStatus: 0,
     fixedRate: '',
     currencies: '',
     paidByUser: '',
@@ -184,7 +184,17 @@ export default function TransactionTable() {
     setLoading(true);
     const limit = 10;
     const offset = (newPage - 1) * limit;
-    getTransaction(limit, offset);
+    getTransaction(
+      limit,
+      offset,
+      inputValues.invoiceReference,
+      inputValues.payinAddress,
+      inputValues.payinHash,
+      inputValues.invoiceStatus,
+      inputValues.fixedRate,
+      inputValues.currencies,
+      inputValues.paidByUser,
+    );
     setPage(newPage);
   };
 
@@ -199,10 +209,10 @@ export default function TransactionTable() {
     getTransaction(
       10,
       0,
-      inputValues.invoiceReference,
+      inputValues.invoiceReference.toLowerCase(),
       inputValues.payinAddress,
       inputValues.payinHash,
-      inputValues.allStatus,
+      inputValues.invoiceStatus,
       inputValues.fixedRate,
       inputValues.currencies,
       inputValues.paidByUser,
@@ -249,8 +259,8 @@ export default function TransactionTable() {
                 <CustomInput placeHolder="Payin address" label="input test" value={inputValues.payinAddress} onChange={(value) => handleInputChange('payinAddress', value)} />
                 <CustomSelect
                   options={PAYMENTS_STATUS_OPTIONS}
-                  value={inputValues.allStatus}
-                  onChange={(value) => handleInputChange('allStatus', value)}
+                  value={inputValues.invoiceStatus}
+                  onChange={(value) => handleInputChange('invoiceStatus', value)}
                 />
 
                 <CustomSelect
@@ -294,7 +304,22 @@ export default function TransactionTable() {
                       onClose={closeExport}
                     >
                       <MenuItem onClick={closeExport}>
-                        <ExportExcel data={transactionList} fileName="TransactionReport" />
+                        <ExportExcel
+                          clickForDownload={
+                          () => getTransactionList(
+                            10000,
+                            0,
+                            inputValues.invoiceReference,
+                            inputValues.payinAddress,
+                            inputValues.payinHash,
+                            inputValues.invoiceStatus,
+                            inputValues.currencies,
+                            inputValues.fixedRate,
+                            inputValues.paidByUser,
+                          )
+                        }
+                          fileName="TransactionReport"
+                        />
                       </MenuItem>
                       <MenuItem onClick={closeExport}>
                         <ExportPdf listItem={transactionList} fileName="TransactionReport" />

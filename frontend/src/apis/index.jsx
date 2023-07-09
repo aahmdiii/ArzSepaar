@@ -89,8 +89,8 @@ export const getInvoicesList = (
   orderId,
 ) => axios
   .get(GET_INVOICES(
-    limit,
-    offset,
+    limit || '',
+    offset || '',
     reference || '',
     orderId || '',
   ), { withCredentials: true })
