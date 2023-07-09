@@ -361,16 +361,17 @@ class Shop(BaseAbstractModel):
             balance=(Coalesce(ins, decimal.Decimal(0)) - Coalesce(outs, decimal.Decimal(0))),
             currency_name=F("currency__name"),
         )
+        internal_txs_grouped_by = internal_txs_grouped_by.order_by("-balance")
         return internal_txs_grouped_by
 
-    def get_total_invoices_per_day(self, since: date, until: date) -> QuerySet[Invoice]:
+    def get_total_invoices_per_interval(self, since: date, until: date, interval: str = "day") -> QuerySet[Invoice]:
         internal_txs: QuerySet[InternalTransaction] = ShopTransaction.objects.filter(
             shop=self.id,
         )
         ins = Sum(ShopTransaction.estimated_value_calculator(), filter=Q(type=InternalTransaction.Type.Deposit))
 
         internal_txs = internal_txs.annotate(
-            date=Trunc("created_at", "day"),
+            date=Trunc("created_at", interval),
         ).filter(
             date__gte=since,
             date__lte=until,
@@ -392,7 +393,7 @@ class Shop(BaseAbstractModel):
         today = timezone.now().date()
         last_month_beginning = today - timedelta(days=30)
 
-        invoices = self.get_total_invoices_per_day(last_month_beginning, today)
+        invoices = self.get_total_invoices_per_interval(last_month_beginning, today)
 
         # last month
         last_month_aggregated = invoices.aggregate(total_sum=Sum("sum"))
@@ -461,6 +462,7 @@ class Shop(BaseAbstractModel):
         invoices_annotated = internal_txs.annotate(
             percentage=(F("sum") * Value(100, output_field=DecimalField())) / Value(total, output_field=DecimalField()),
         )
+        invoices_annotated = invoices_annotated.order_by("-percentage")
 
         return invoices_annotated
 

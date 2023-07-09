@@ -626,8 +626,13 @@ class SelfShopChangeStateSerializer(Serializer):
     active: BooleanField = BooleanField()
 
 
-class SelfShopDateFilterSerializer(Serializer):
+class SelfShopPerDayDateFilterSerializer(Serializer):
     since = DateField(default=timezone.now().date() - timedelta(days=30))
+    until = DateField(default=timezone.now().date())
+
+
+class SelfShopPerMonthDateFilterSerializer(Serializer):
+    since = DateField(default=timezone.now().date() - timedelta(days=365))
     until = DateField(default=timezone.now().date())
 
 

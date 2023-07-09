@@ -1,4 +1,7 @@
 import csv
+import datetime
+from collections import OrderedDict
+from datetime import timedelta
 
 # TODO: Replace Django exceptions with DRF ones
 from django.core.exceptions import ObjectDoesNotExist, ValidationError
@@ -98,8 +101,9 @@ from backend.srvs.gateway.gateway.api.serializers import (
     SelfShopBalanceSerializer,
     SelfShopChangeStateSerializer,
     SelfShopCurrencySerializer,
-    SelfShopDateFilterSerializer,
     SelfShopGenerateInvoiceSerializer,
+    SelfShopPerDayDateFilterSerializer,
+    SelfShopPerMonthDateFilterSerializer,
     SelfShopSerializer,
     SelfShopTotalInvoicesCurrencyOutputSerializer,
     SelfShopTotalInvoicesDigestSerializer,
@@ -755,15 +759,78 @@ class SelfShopViewSet(
         shop: Shop = get_object_or_404(Shop, pk=pk)
 
         # Deserialize the input data
-        serializer = SelfShopDateFilterSerializer(data=request.query_params)
+        serializer = SelfShopPerDayDateFilterSerializer(data=request.query_params)
         serializer.is_valid(raise_exception=True)
 
-        received_amounts = shop.get_total_invoices_per_day(
-            serializer.validated_data["since"],
-            serializer.validated_data["until"],
+        received_amounts = shop.get_total_invoices_per_interval(
+            since=serializer.validated_data["since"],
+            until=serializer.validated_data["until"],
         )
         result_serializer = SelfShopTotalInvoicesPerDayOutputSerializer(received_amounts, many=True)
-        return Response(result_serializer.data)
+        result = result_serializer.data
+
+        for item in result:
+            item["date"] = datetime.datetime.strptime(item["date"], "%Y-%m-%dT%H:%M:%SZ").date()
+
+        date_range = []
+        current_date = serializer.validated_data["since"]
+
+        while current_date <= serializer.validated_data["until"]:
+            items = list(filter(lambda x: x["date"] == current_date, result))
+
+            if len(items) > 0:
+                date_range.append(items[0])
+            else:
+                ordered_dict = OrderedDict()
+                ordered_dict["date"] = current_date
+                ordered_dict["sum"] = 0
+                date_range.append(ordered_dict)
+
+            current_date += timedelta(days=1)
+
+        return Response(date_range)
+
+    @action(
+        methods=["get"],
+        detail=True,
+        url_path="total-invoices-per-month",
+    )
+    def total_invoices_per_month(self, request: Request, pk=None) -> Response:
+        shop: Shop = get_object_or_404(Shop, pk=pk)
+
+        # Deserialize the input data
+        serializer = SelfShopPerMonthDateFilterSerializer(data=request.query_params)
+        serializer.is_valid(raise_exception=True)
+
+        received_amounts = shop.get_total_invoices_per_interval(
+            since=serializer.validated_data["since"],
+            until=serializer.validated_data["until"],
+            interval="month",
+        )
+        result_serializer = SelfShopTotalInvoicesPerDayOutputSerializer(received_amounts, many=True)
+        result = result_serializer.data
+
+        for item in result:
+            item["date"] = datetime.datetime.strptime(item["date"], "%Y-%m-%dT%H:%M:%SZ").date()
+
+        date_range = []
+        current_date = min(serializer.validated_data["since"], result[0]["date"])
+        current_date = current_date.replace(day=1)
+
+        while current_date <= serializer.validated_data["until"]:
+            items = list(filter(lambda x: x["date"] == current_date, result))
+
+            if len(items) > 0:
+                date_range.append(items[0])
+            else:
+                ordered_dict = OrderedDict()
+                ordered_dict["date"] = current_date
+                ordered_dict["sum"] = 0
+                date_range.append(ordered_dict)
+
+            current_date = (current_date + timedelta(days=31)).replace(day=1)
+
+        return Response(date_range)
 
     @action(
         methods=["get"],
@@ -788,12 +855,12 @@ class SelfShopViewSet(
         shop: Shop = get_object_or_404(Shop, pk=pk)
 
         # Deserialize the input data
-        serializer = SelfShopDateFilterSerializer(data=request.query_params)
+        serializer = SelfShopPerDayDateFilterSerializer(data=request.query_params)
         serializer.is_valid(raise_exception=True)
 
         received_amounts = shop.get_total_invoices_currency(
-            serializer.validated_data["since"],
-            serializer.validated_data["until"],
+            since=serializer.validated_data["since"],
+            until=serializer.validated_data["until"],
         )
         result_serializer = SelfShopTotalInvoicesCurrencyOutputSerializer(received_amounts, many=True)
         return Response(result_serializer.data)
