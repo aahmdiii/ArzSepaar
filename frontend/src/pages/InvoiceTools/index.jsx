@@ -124,7 +124,7 @@ export default function InvoiceTools() {
         reference: f.reference,
         'order Id': f.order_id,
         amount: `${f.amount} $`,
-        'Invoice Link': `https://zion.ae/payment/?id=${f.id}`,
+        'Invoice Link': `${window.location.origin}/payment/?id=${f.id}`,
         'Created at': f.created_at.split('T')[0],
       }));
       const dataForMobile = res.results.map((f) => ({

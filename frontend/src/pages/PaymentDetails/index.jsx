@@ -144,7 +144,7 @@ export default function PaymentDetails() {
           </div>
           <div className={styles.orderAmount}>
             <p>Order amount</p>
-            <div className={styles.paymentAmountPrice}>
+            <div id="amountOfPayment" className={styles.paymentAmountPrice}>
               {Number(orderInfo?.amount).toLocaleString(
                 'US-en',
                 { maximumFractionDigits: 7, minimumFractionDigits: 2 },
