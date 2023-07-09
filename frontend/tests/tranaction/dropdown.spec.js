@@ -6,13 +6,14 @@ function dropDown(head, item, reference, expectedRows, testCell) {
     `DropDown test => ${head}: ${item}`,
     async ({ page }) => {
 
-      await page.goto('/panel', { waitUntil: 'networkidle' });
+      await page.goto('/transactions', { waitUntil: 'networkidle' });
 
-      await page.getByRole('button', { name: 'Transactions' }).click();
+      await page.getByRole('link', { name: 'Transactions' }).click();
       await page.getByRole('button', { name: 'Open filter' }).click();
       await page.getByRole('button', { name: head }).click();
-      await page.getByRole('button', { name: item }).click();
+      await page.getByRole('option', { name: item }).click();
       await page.getByRole('button', { name: 'Apply' }).click();
+      await new Promise((r) => setTimeout(r, 10000));
 
       await expect(
         page.locator('tr')
@@ -36,7 +37,7 @@ function dropDown(head, item, reference, expectedRows, testCell) {
     })
 }
 
-dropDown('Status', 'Completed', '76ffd18a07', 8, 5)
-dropDown('Currencies', 'DASH', 'f39b332b08', 1, 3)
-dropDown('Fixed rate', 'true', '4bde5686a1', 1, 3)
-dropDown('Fee paid by user', 'true', '4bde5686a1', 1, 3)
+dropDown('All Status', 'Completed', '9923079fc7', 11, 5)
+dropDown('All Currencies', 'USDT', 'd3e6c80e1c', 11, 3)
+dropDown('Fixed Rate', 'true', '390cd3b7ca', 11, 3)
+dropDown('Fee paid by user', 'true', '390cd3b7ca', 11, 3)
