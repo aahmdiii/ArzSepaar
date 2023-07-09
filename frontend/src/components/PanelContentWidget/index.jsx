@@ -25,7 +25,7 @@ export default function PanelContentWidget({
       );
     }
     return (
-      <div>
+      <div id="estimatedBalanceWallet">
         <div className={styles.currency}>{formattedValue}</div>
         <p className={styles.symbol}>$</p>
       </div>

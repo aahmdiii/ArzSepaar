@@ -13,7 +13,7 @@ function dropDown(head, item, reference, expectedRows, testCell) {
       await page.getByRole('button', { name: head }).click();
       await page.getByRole('option', { name: item }).click();
       await page.getByRole('button', { name: 'Apply' }).click();
-      await new Promise((r) => setTimeout(r, 10000));
+      await page.waitForSelector('tr:nth-child(1)');
 
       await expect(
         page.locator('tr')

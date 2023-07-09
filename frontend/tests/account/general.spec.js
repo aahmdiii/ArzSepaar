@@ -7,7 +7,7 @@ function name(accountName, password, text, id) {
     await page.goto('/account');
 
     await page.getByRole('link', { name: 'Account', exact: true }).click();
-    await new Promise((r) => setTimeout(r, 10000));
+    await page.waitForSelector(id);
     await page.getByRole('button', { name: 'General' }).click();
     await page.locator(id).click({ timeout: 50000 });
     await page.getByPlaceholder('First name').click();
@@ -27,7 +27,7 @@ function emailPhoneCompany(name, edit, textInput, fill, pass, text, id) {
     await page.goto('/account', { waitUntil: 'networkidle' });
 
     await page.getByRole('link', { name: 'Account', exact: true }).click();
-    await new Promise((r) => setTimeout(r, 10000));
+    await page.waitForSelector(id);
     await page.getByRole('button', { name: 'General' }).click();
     await page.locator(id).click({ timeout: 50000 });
     await page.getByPlaceholder(textInput).click();

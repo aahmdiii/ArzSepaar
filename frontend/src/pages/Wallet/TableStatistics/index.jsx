@@ -38,7 +38,7 @@ export default function TableStatistics({ data }) {
         {data?.map((item) => {
           Counter.item += 1;
           return (
-            <div className={`${styles.tableRow} ${Counter.item % 2 === 0 ? styles.darkBg : ''}`} key={Math.random()}>
+            <div id={item.currency_name} className={`${styles.tableRow} ${Counter.item % 2 === 0 ? styles.darkBg : ''}`} key={Math.random()}>
               <div className={styles.currencyDetailWrapper}>
                 <img
                   src={IMG[item.currency_name]}
