@@ -1530,7 +1530,7 @@ class Transaction(BaseAbstractModel):
         to=Payment,
         on_delete=RESTRICT,
         db_index=True,
-        related_name="%(class)ss",
+        related_name="transactions",
     )
     transaction_hash: TextField[str] = TextField(unique=True)
     sender: TextField[str] = TextField()
@@ -1543,7 +1543,7 @@ class Transaction(BaseAbstractModel):
     currency: ForeignKey[Currency] = ForeignKey(
         to=Currency,
         on_delete=RESTRICT,
-        related_name="%(class)ss",
+        related_name="transactions",
     )
     type: SmallIntegerField[int] = SmallIntegerField(
         choices=Type.choices,
