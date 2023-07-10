@@ -1002,7 +1002,9 @@ class SelfShopViewSet(
         del request
 
         shop = get_object_or_404(Shop, pk=pk)
-        result_serializer = SelfShopCurrencySerializer(shop.shopcurrency_set, many=True)
+        shop_currencies: QuerySet = shop.shopcurrency_set
+        shop_currencies = shop_currencies.order_by("currency__name")
+        result_serializer = SelfShopCurrencySerializer(shop_currencies, many=True)
         return Response(result_serializer.data)
 
     @get_currencies.mapping.patch
