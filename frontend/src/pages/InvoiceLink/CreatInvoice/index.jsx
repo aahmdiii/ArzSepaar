@@ -1,11 +1,11 @@
 import React, { useEffect, useReducer, useState } from 'react';
+import { Button } from '@mui/material';
 import PropTypes from 'prop-types';
 import { toast } from 'react-toastify';
 import style from './index.module.scss';
 import DropDownMenu from '../../Panel/PanelContent/DropDownMenu';
 import { createInvoice, getCurrencies } from '../../../apis';
 import SearchBox from '../../../components/SearchBox';
-import Button from '../../../components/Button';
 import CheckBox from '../../../components/CheckBox';
 import CompletedImg from '../../../media/png/check-mark.png';
 import UnCompletedImg from '../../../media/png/uncheck-mark.png';
@@ -156,8 +156,12 @@ export default function CreateInvoice({ setOpen }) {
           />
         </div>
         <div className={style.buttons}>
-          <Button title="Create invoice link" onClick={() => { invoice(); setOpen(false); }} style={{ backgroundColor: '#65B567', color: '#fff' }} />
-          <button className={style.cancel} type="button" onClick={() => setOpen(false)}>Cancel</button>
+          <Button variant="contained" color="greenBtn" onClick={() => { invoice(); setOpen(false); }}>
+            Create invoice link
+          </Button>
+          <Button variant="text" type="button" onClick={() => setOpen(false)}>
+            Cancel
+          </Button>
         </div>
       </div>
     </div>

@@ -1,6 +1,6 @@
 import React from 'react';
+import { Button } from '@mui/material';
 import styles from './index.module.scss';
-import Button from '../../../components/Button';
 
 export default function About() {
   return (
@@ -36,14 +36,11 @@ export default function About() {
           <span className={styles.text}>
             When can I withdraw my money?
           </span>
-          <Button
-            smallTitle="More questions"
-            style={{
-              padding: '3px 10px 3px 10px',
-              marginTop: 20,
-              opacity: 0.5,
-            }}
-          />
+          <div>
+            <Button variant="outlined" size="small" disabled>
+              More questions
+            </Button>
+          </div>
         </div>
       </div>
     </div>

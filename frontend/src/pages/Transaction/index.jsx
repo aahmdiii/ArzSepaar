@@ -12,6 +12,7 @@ import {
   MenuItem,
   Stack,
   Typography,
+  Button,
 } from '@mui/material';
 import { getTransactionList } from '../../apis';
 import Transactions from '../Panel/PanelContent/Transactions';
@@ -20,7 +21,6 @@ import BasicModal from '../../components/BasicModal';
 import CustomSelect from '../../components/CustomSelect';
 import styles from './Index.madule.scss';
 import CustomInput from '../../components/CustomInput';
-import Button from '../../components/Button';
 import {
   PAYMENTS_STATUS_OPTIONS, FIXED_RATE, PAYMENTS_CURRENCY_OPTIONS, FEE_PAID_BY_USER,
 } from '../../configs/consts';
@@ -87,13 +87,11 @@ const StyledResult = styled('div')({
   borderRadius: '4px',
   fontWeight: '500',
   fontSize: 12,
-  fontFamily: 'Montserrat, -apple-system, BlinkMacSystemFont, \'Segoe UI\', \'Roboto\', \'Oxygen\', \'Ubuntu\', \'Cantarell\', \'Fira Sans\', \'Droid Sans\', \'Helvetica Neue\', sans-serif;',
 });
 
 const StyledText = styled('span')({
   fontWeight: '600',
   fontSize: 14,
-  fontFamily: 'Montserrat, -apple-system, BlinkMacSystemFont, \'Segoe UI\', \'Roboto\', \'Oxygen\', \'Ubuntu\', \'Cantarell\', \'Fira Sans\', \'Droid Sans\', \'Helvetica Neue\', sans-serif;',
 });
 
 export default function TransactionTable() {
@@ -210,8 +208,8 @@ export default function TransactionTable() {
       10,
       0,
       inputValues.invoiceReference.toLowerCase(),
-      inputValues.payinAddress,
-      inputValues.payinHash,
+      inputValues.payinAddress.toLowerCase(),
+      inputValues.payinHash.toLowerCase(),
       inputValues.invoiceStatus,
       inputValues.fixedRate,
       inputValues.currencies,
@@ -285,17 +283,16 @@ export default function TransactionTable() {
                   display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center',
                 }}
               >
-                <div style={{ marginTop: '15px' }}>
-                  <div style={{ marginTop: '15px', display: 'flex', height: '42px' }}>
+                <div>
+                  <div style={{ display: 'flex' }}>
                     <Button
                       onClick={() => filterApply()}
-                      title="Apply"
-                      style={{
-                        backgroundColor: '#65b567',
-                        color: 'white',
-                      }}
-                    />
-                    <Button title="Export" onClick={openExport} style={{ border: 'none' }}>
+                      variant="outlined"
+                    >
+                      Apply
+                    </Button>
+                    <Button variant="text" onClick={openExport} style={{ border: 'none' }}>
+                      Export
                       <ExportIcon />
                     </Button>
                     <Menu

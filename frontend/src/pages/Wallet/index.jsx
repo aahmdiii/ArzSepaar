@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
+import { Button } from '@mui/material';
 import { useSelector } from 'react-redux';
 import style from './index.module.scss';
-import Button from '../../components/Button';
 import TableStatistics from './TableStatistics';
 import { balance, getSummary } from '../../apis';
 import PanelContentWidget from '../../components/PanelContentWidget';
@@ -34,23 +34,21 @@ export default function Wallet() {
     <div className={style.container}>
       <div className={style.widgetWrapper}>
         <PanelContentWidget title="Estimated Balance" value={allTimes}>
-          <Button smallTitle="Withdrawal" style={{ padding: '0 5px', marginTop: 5, opacity: 0.5 }}>
-            <img className={style.image} src={ArrowRight} alt="ArrowRight" />
-          </Button>
+          <div>
+            <Button variant="outlined" size="small" disabled>
+              Withdrawal
+              <img className={style.image} src={ArrowRight} alt="ArrowRight" />
+            </Button>
+          </div>
         </PanelContentWidget>
         <div className={`${style.widgetDivider} display-small-up`} />
         <PanelContentWidget title="Hedge fund" text={hedgeFund}>
-          <Button
-            smallTitle="Settings"
-            style={{
-              padding: '0 5px',
-              marginTop: 5,
-              fontsize: 12,
-              opacity: 0.5,
-            }}
-          >
-            <img className={style.image} src={ArrowRight} alt="ArrowRight" />
-          </Button>
+          <div>
+            <Button variant="outlined" size="small" disabled>
+              Settings
+              <img className={style.image} src={ArrowRight} alt="ArrowRight" />
+            </Button>
+          </div>
         </PanelContentWidget>
       </div>
       <div className={style.wrapper}>
@@ -64,7 +62,9 @@ export default function Wallet() {
             </span>
           </div>
           <div>
-            <Button title="Exchange" style={{ opacity: 0.5 }} />
+            <Button variant="outlined" disabled>
+              Exchange
+            </Button>
           </div>
         </div>
       </div>

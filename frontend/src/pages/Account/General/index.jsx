@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import { Button } from '@mui/material';
 import { ToastContainer, toast } from 'react-toastify';
-import Button from '../../../components/Button';
 import InputField from '../../../components/InputField';
 import Modal from '../../Panel/Modal';
 import { getProfile, updateWithPass } from '../../../apis';
@@ -80,14 +80,13 @@ export default function General() {
         <div style={{ flexWrap: 'wrap', wordWrap: 'break-word' }}>
           <div className={styles.settingTitle}>{`${profile?.first_name} ${profile?.last_name}`}</div>
         </div>
-        <button
-          className={styles.settingAction}
+        <Button
+          variant="text"
+          size="small"
           onClick={() => ModalOpenHandler({ name: 'Name', item1: 'first_name', item2: 'last_name' })}
-          type="button"
-          id="nameButton"
         >
           Edit
-        </button>
+        </Button>
       </div>
       <div className={styles.box}>
         <div className={styles.title}>
@@ -99,14 +98,13 @@ export default function General() {
             {`${profile?.company}`}
           </div>
         </div>
-        <button
-          className={styles.settingAction}
+        <Button
+          variant="text"
+          size="small"
           onClick={() => ModalOpenHandler({ name: 'Company', item1: 'company', item2: '' })}
-          type="button"
-          id="companyButton"
         >
           Edit
-        </button>
+        </Button>
       </div>
       <div className={styles.box}>
         <div className={styles.title}>
@@ -116,14 +114,13 @@ export default function General() {
         <div style={{ flexWrap: 'wrap', wordWrap: 'break-word' }}>
           <div className={styles.settingTitle}>{`${profile?.email}`}</div>
         </div>
-        <button
-          className={styles.settingAction}
+        <Button
+          variant="text"
+          size="small"
           onClick={() => ModalOpenHandler({ name: 'Email', item1: 'email', item2: '' })}
-          type="button"
-          id="emailButton"
         >
           Edit
-        </button>
+        </Button>
       </div>
       <div className={styles.box}>
         <div className={styles.title}>
@@ -133,14 +130,13 @@ export default function General() {
         <div style={{ flexWrap: 'wrap', wordWrap: 'break-word' }}>
           <div className={styles.settingTitle}>{`${profile?.phone}`}</div>
         </div>
-        <button
-          className={styles.settingAction}
+        <Button
+          variant="text"
+          size="small"
           onClick={() => ModalOpenHandler({ name: 'Phone Number', item1: 'phone', item2: '' })}
-          type="button"
-          id="phoneButton"
         >
           Edit
-        </button>
+        </Button>
       </div>
       {isModalOpen && (
         <Modal
@@ -161,15 +157,17 @@ export default function General() {
               isPassword={selected?.name === 'New Password'}
             />
             {selected?.item2 === 'last_name' && (
-              <InputField
-                value={profile[selected.item2]}
-                setValue={setSecValue}
-                placeholder="Last name"
-                style={{ marginBottom: 10 }}
-              />
+            <InputField
+              value={profile[selected.item2]}
+              setValue={setSecValue}
+              placeholder="Last name"
+              style={{ marginBottom: 10 }}
+            />
             )}
             <InputField value="" setValue={setPassword} placeholder="Your current password" isPassword />
-            <Button fill title="Save" style={{ marginTop: 20 }} onClick={onEditHandler} />
+            <Button variant="contained" color="greenBtn" onClick={onEditHandler}>
+              Save
+            </Button>
           </div>
         </Modal>
       )}

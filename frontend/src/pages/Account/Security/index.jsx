@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import { Button } from '@mui/material';
 import ContainerBox from '../../../components/ContainerBox';
-import Button from '../../../components/Button';
 import useWindowDimensions from '../../../helpers/windowDimensions';
 import { getSessions } from '../../../apis';
 import Table from './Table';
@@ -42,7 +42,9 @@ export default function Security() {
         subTitle="We recommend to change your password at least once in a few months for security reasons"
         id="password"
       >
-        <Button title="Change password" onClick={changePassPage} />
+        <Button variant="outlined" color="greenBtn" onClick={changePassPage}>
+          Change password
+        </Button>
       </ContainerBox>
       <div>
         <ContainerBox title="Latest sessions" subTitle="Here you can see all the latest logins into your account">

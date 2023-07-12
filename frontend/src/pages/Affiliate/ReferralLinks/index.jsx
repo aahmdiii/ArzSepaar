@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Button } from '@mui/material';
 import { toast, ToastContainer } from 'react-toastify';
 import styles from './index.module.scss';
 import Modal from '../../Panel/Modal';
@@ -31,7 +32,7 @@ export default function ReferralLinks() {
         id: item.id,
         name: item.name,
         page: item.standard_page,
-        link: `${window.location.origin} ${item.link}`,
+        link: `${window.location.origin}${item.link}`,
         earnings: item.earnings,
         // 'Created at': item.created_at.split(':')[0]
         //   .split('T')[0]
@@ -84,13 +85,14 @@ export default function ReferralLinks() {
             </a>
           </div>
         </div>
-        <button
-          className={styles.createLink}
-          type="button"
+        <Button
+          variant="contained"
+          color="greenBtn"
+          size="large"
           onClick={() => setIsOpen(!isOpen)}
         >
           Create
-        </button>
+        </Button>
       </div>
       <div className={styles.divider} />
       {loading ? <Loading /> : refData?.length > 0 && (

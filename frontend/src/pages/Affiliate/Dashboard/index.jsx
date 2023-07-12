@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
+import { Button } from '@mui/material';
 import styles from './index.module.scss';
 import TipTextBox from '../../Invoice/Tip';
-import Button from '../../../components/Button';
 import WidgetCards from './WidgetCards';
 import Statistics from './Statistics';
 import Offers from './Offers';
@@ -20,17 +20,9 @@ export default function Dashboard() {
       To join affiliate program and start inviting users
       you will need to sign additional agreement.
     </div>
-    <Button
-      title="Become a partner"
-      style={{
-        color: '#fff',
-        backgroundColor: '#65B567',
-        height: 42,
-        paddingTop: 0,
-        paddingBottom: 0,
-        opacity: 0.5,
-      }}
-    />
+    <Button variant="contained" disabled>
+      Become a partner
+    </Button>
   </div>,
   };
   const [data, setData] = useState();

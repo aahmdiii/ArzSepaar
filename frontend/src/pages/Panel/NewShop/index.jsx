@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Button } from '@mui/material';
 import PropTypes from 'prop-types';
 import { ToastContainer, toast } from 'react-toastify';
 import { useDispatch } from 'react-redux';
@@ -8,7 +9,6 @@ import { createWithPass, getShops } from '../../../apis';
 import CompletedImg from '../../../media/png/check-mark.png';
 import InCompletedImg from '../../../media/png/uncheck-mark.png';
 import styles from './index.module.scss';
-import Button from '../../../components/Button';
 import InputField from '../../../components/InputField';
 import Modal from '../Modal';
 
@@ -65,7 +65,9 @@ export default function NewShop({ setIsOpen, open }) {
           <div className={styles.caption}>New shop will be added to your account</div>
           <InputField value={shopNameValue} setValue={setShopNameValue} placeholder="Shop name" style={{ marginBottom: 10 }} />
           <InputField value={shopPassword} setValue={setShopPassword} placeholder="Your current password" isPassword />
-          <Button fill title="Create shop" style={{ marginTop: 20 }} onClick={AddShopHandler} />
+          <Button variant="contained" color="greenBtn" onClick={AddShopHandler}>
+            Create shop
+          </Button>
         </div>
       </Modal>
       <ToastContainer hideProgressBar closeButton={false} />

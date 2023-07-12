@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { Button } from '@mui/material';
 import { useSelector } from 'react-redux';
 import { ToastContainer, toast } from 'react-toastify';
 import { debounce } from 'lodash';
@@ -86,13 +87,13 @@ export default function GeneralSettings() {
         >
           {defaultShop.name}
         </div>
-        <button
-          type="button"
-          className={styles.action}
+        <Button
+          variant="text"
+          size="small"
           onClick={() => changeStatus(defaultShop, true)}
         >
           Edit
-        </button>
+        </Button>
         <div className={styles.shopTitle}>Callback URL</div>
         <div className={styles.shopCaption}>
           This is a URL that will be called every time an invoice is updated
@@ -103,14 +104,13 @@ export default function GeneralSettings() {
           </span>
           {defaultShop?.webhook_url}
         </div>
-        <button
-          type="button"
-          className="title-style-blue-3 cursor-pointer"
-          style={{ margin: 10 }}
+        <Button
+          variant="text"
+          size="small"
           onClick={() => setUrlPopup(true)}
         >
           Edit
-        </button>
+        </Button>
         <div className={styles.shopTitle}>Shop image</div>
         <div className={styles.shopCaption}>This image will be displayed in your account</div>
         <div className={styles.profileImage}>
@@ -173,13 +173,14 @@ export default function GeneralSettings() {
               </a>
             </div>
           </div>
-          <button
+          <Button
+            variant="contained"
+            size="medium"
+            color="greenBtn"
             onClick={() => showApiKeyPopup(true)}
-            className={styles.buttonFilled}
-            type="button"
           >
             Create new key
-          </button>
+          </Button>
         </div>
         <button
           type="button"

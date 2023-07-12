@@ -1,12 +1,11 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Grid } from '@mui/material';
-import { CustomTextField } from './styled';
+import { Grid, TextField } from '@mui/material';
 
 export default function CustomInput({ value, onChange, placeHolder }) {
   return (
     <Grid item xs={12} sm={4}>
-      <CustomTextField
+      <TextField
         value={value}
         variant="outlined"
         fullWidth

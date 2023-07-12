@@ -11,13 +11,13 @@ import {
   MenuItem,
   Stack,
   Typography,
+  Button,
 } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import { getInvoicesList } from '../../apis';
 import Table from '../../components/CustomizedTable';
 import BasicModal from '../../components/BasicModal';
 import CustomInput from '../../components/CustomInput/index';
-import Button from '../../components/Button';
 import InvoiceLink from '../InvoiceLink';
 import CreateInvoice from '../InvoiceLink/CreatInvoice/index';
 import { ReactComponent as NotFoundData } from '../../media/svg/not-found-data.svg';
@@ -84,12 +84,10 @@ const StyledResult = styled('div')({
   borderRadius: '4px',
   fontWeight: '500',
   fontSize: 12,
-  fontFamily: 'Montserrat, -apple-system, BlinkMacSystemFont, \'Segoe UI\', \'Roboto\', \'Oxygen\', \'Ubuntu\', \'Cantarell\', \'Fira Sans\', \'Droid Sans\', \'Helvetica Neue\', sans-serif;',
 });
 const StyledText = styled('span')({
   fontWeight: '600',
   fontSize: 14,
-  fontFamily: 'Montserrat, -apple-system, BlinkMacSystemFont, \'Segoe UI\', \'Roboto\', \'Oxygen\', \'Ubuntu\', \'Cantarell\', \'Fira Sans\', \'Droid Sans\', \'Helvetica Neue\', sans-serif;',
 });
 
 export default function InvoiceTools() {
@@ -238,9 +236,12 @@ export default function InvoiceTools() {
                       display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center',
                     }}
                   >
-                    <div style={{ marginTop: '15px', display: 'flex', height: '42px' }}>
-                      <Button onClick={() => filterApply()} title="Apply" style={{ color: '#65b567' }} />
-                      <Button title="Export" onClick={handleMenuClick} style={{ border: 'none' }}>
+                    <div style={{ display: 'flex' }}>
+                      <Button variant="contained" color="greenBtn" onClick={() => filterApply()}>
+                        Apply
+                      </Button>
+                      <Button variant="text" onClick={handleMenuClick}>
+                        Export
                         <ExportIcon />
                       </Button>
                       <Menu

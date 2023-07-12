@@ -1,6 +1,6 @@
 import React from 'react';
+import { Button } from '@mui/material';
 import styles from './index.module.scss';
-import Button from '../../../components/Button';
 import { ReactComponent as Telegram } from '../../../media/svg/telegram.svg';
 import { ReactComponent as Whatsapp } from '../../../media/svg/whatsapp.svg';
 import { ReactComponent as Phone } from '../../../media/svg/phone.svg';
@@ -27,17 +27,9 @@ export default function Contact() {
           </div>
           <input placeholder="Your name" />
           <input className={styles.phone} placeholder="Phone number" />
-          <Button
-            title="Send"
-            style={{
-              backgroundColor: '#65B567',
-              color: '#FFF',
-              paddingRight: 40,
-              paddingLeft: 40,
-              marginTop: 20,
-              opacity: 0.5,
-            }}
-          />
+          <Button variant="contained" color="greenBtn" disabled size="large">
+            Send
+          </Button>
         </div>
         <div className={styles.right}>
           <div className={styles.bottomTitle}>

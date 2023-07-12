@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { ToastContainer } from 'react-toastify';
-import Button from '../../components/Button';
+import { Button } from '@mui/material';
 import style from './index.module.scss';
 
 export default function InvoiceLink({ setOpen }) {
@@ -13,7 +13,9 @@ export default function InvoiceLink({ setOpen }) {
           Create invoice link
         </span>
         <div className={style.createButton}>
-          <Button onClick={() => setOpen(true)} title="Create" style={{ backgroundColor: '#65B567', color: 'white' }} />
+          <Button variant="contained" color="greenBtn" size="large" onClick={() => setOpen(true)}>
+            Create
+          </Button>
         </div>
       </div>
       <div className={style.createText}>
@@ -23,7 +25,9 @@ export default function InvoiceLink({ setOpen }) {
           &nbsp;How to create an invoice link?
         </span>
         <div className={style.buttonMobile}>
-          <Button onClick={() => setOpen(true)} title="Create" style={{ backgroundColor: '#65B567', color: 'white' }} />
+          <Button variant="contained" size="large" onClick={() => setOpen(true)}>
+            Create
+          </Button>
         </div>
       </div>
     </div>

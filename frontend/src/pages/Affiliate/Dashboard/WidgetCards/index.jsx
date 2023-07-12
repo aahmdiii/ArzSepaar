@@ -1,9 +1,9 @@
 import React, { useEffect, useState, useCallback } from 'react';
+import { Button } from '@mui/material';
 import { debounce } from 'lodash';
 import { ToastContainer, toast } from 'react-toastify';
 import styles from './index.module.scss';
 import PanelContentWidget from '../../../../components/PanelContentWidget';
-import Button from '../../../../components/Button';
 import style from '../../../Wallet/index.module.scss';
 import ArrowRight from '../../../../media/svg/green-arrow-right.svg';
 import CompletedImg from '../../../../media/png/check-mark.png';
@@ -53,26 +53,13 @@ export default function WidgetCards({ data }) {
       <div className={styles.widgetWrapper}>
         <div className={styles.widget}>
           <PanelContentWidget max={8} title="Available for withdrawal" value={data?.balance || ''}>
-            <div className={styles.buttons}>
-              <Button
-                smallTitle="Withdrawal"
-                style={{
-                  padding: '0 5px',
-                  marginTop: 5,
-                  opacity: 0.5,
-                }}
-              >
+            <div>
+              <Button variant="outlined" size="small" disabled>
+                Withdrawal
                 <img className={style.image} src={ArrowRight} alt="ArrowRight" />
               </Button>
-              <Button
-                smallTitle="FIAT withdrawal"
-                style={{
-                  padding: '0 5px',
-                  marginTop: 5,
-                  opacity: 0.5,
-                  marginLeft: 5,
-                }}
-              >
+              <Button variant="outlined" size="small" disabled sx={{ marginLeft: 1 }}>
+                FIAT withdrawal
                 <img className={style.image} src={ArrowRight} alt="ArrowRight" />
               </Button>
             </div>
@@ -80,17 +67,12 @@ export default function WidgetCards({ data }) {
         </div>
         <div className={`${styles.widget} ${styles.widgetMargin}`}>
           <PanelContentWidget title="Referral link" text={link}>
-            <Button
-              smallTitle="Tools"
-              style={{
-                padding: '0 5px',
-                marginTop: 5,
-                paddingLeft: 5,
-                paddingRight: 5,
-              }}
-            >
-              <img className={style.image} src={ArrowRight} alt="ArrowRight" />
-            </Button>
+            <div>
+              <Button variant="outlined" size="small" disabled>
+                Tools
+                <img className={style.image} src={ArrowRight} alt="ArrowRight" />
+              </Button>
+            </div>
           </PanelContentWidget>
         </div>
       </div>

@@ -2,7 +2,9 @@ import React from 'react';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import PropTypes from 'prop-types';
 import { NavLink as RouterLink } from 'react-router-dom';
-import { Box, List, ListItemText } from '@mui/material';
+import {
+  Box, List, ListItemText,
+} from '@mui/material';
 import { StyledNavItem, StyledNavItemIcon } from './styles';
 import SvgSelector from './svg-selector';
 
@@ -21,11 +23,7 @@ export default function NavSection({ data = [], other }) {
 const ActiveNavBar = {
   textAlign: 'left',
   verticalAlign: 'middle',
-  fontWeight: 500,
-  fontSize: '16px',
   color: '#475569',
-  fontFamily:
-    'Montserrat, -apple-system, BlinkMacSystemFont, \'Segoe UI\', \'Roboto\', \'Oxygen\', \'Ubuntu\', \'Cantarell\', \'Fira Sans\', \'Droid Sans\', \'Helvetica Neue\', sans-serif;',
   '&.active': {
     color: '#65b567',
     fontWeight: '600',

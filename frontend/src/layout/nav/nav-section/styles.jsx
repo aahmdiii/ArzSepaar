@@ -8,14 +8,12 @@ export const StyledNavItem = styled(
 )(
   ({ theme }) => ({
     ...theme.typography.body2,
-    fontFamily: 'Montserrat, -apple-system, BlinkMacSystemFont, \'Segoe UI\', \'Roboto\', \'Oxygen\', \'Ubuntu\', \'Cantarell\', \'Fira Sans\', \'Droid Sans\', \'Helvetica Neue\', sans-serif;',
     height: 48,
     position: 'relative',
     textTransform: 'capitalize',
     color: theme.palette.text.secondary,
     borderRadius: theme.shape.borderRadius,
     padding: '30px 8px',
-    overflow: 'scrole',
 
     '&:hover': {
       background: 'transparent',

@@ -1,6 +1,6 @@
 import React from 'react';
+import { Button } from '@mui/material';
 import styles from './index.module.scss';
-import Button from '../../../components/Button';
 
 export default function StartReceiving() {
   return (
@@ -18,10 +18,12 @@ export default function StartReceiving() {
           API documentation
         </div>
         <div className={styles.buttons}>
-          <button className={styles.download} type="button">
+          <Button variant="text" disabled>
             Download
-          </button>
-          <Button title="See documentation" style={{ color: '#FFFF', backgroundColor: '#65b567', opacity: 0.5 }} />
+          </Button>
+          <Button variant="contained" color="greenBtn" disabled>
+            See documentation
+          </Button>
         </div>
       </div>
     </div>

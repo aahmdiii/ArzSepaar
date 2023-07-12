@@ -26,13 +26,13 @@ const styleForIconColor = {
 
 const StyledTableCell = styled(TableCell)(() => ({
   [`&.${tableCellClasses.body}`]: {
-    fontFamily: 'Montserrat, -apple-system, BlinkMacSystemFont, \'Segoe UI\', \'Roboto\', \'Oxygen\', \'Ubuntu\', \'Cantarell\', \'Fira Sans\', \'Droid Sans\', \'Helvetica Neue\', sans-serif;',
     fontSize: 12,
     fontWeight: '500',
   },
 }));
 
-const StyledTableHeaderCell = styled(TableCell)((theme) => ({
+const StyledTableHeaderCell = styled(TableCell)(({theme}) => ({
+  ...theme.typography.body1,
   borderBottom: '0',
   textTransform: 'capitalize',
   color: '#94a3b8',

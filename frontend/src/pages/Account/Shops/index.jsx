@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
+import { Button } from '@mui/material';
 import { useSelector, useDispatch } from 'react-redux';
 import { ToastContainer } from 'react-toastify';
 import { setDefault } from '../../../redux/app.slice';
 import { updateShops } from '../../../apis';
 import { ReactComponent as CheckCircle } from '../../../media/svg/circle-check-solid.svg';
-import Button from '../../../components/Button';
 import ToggleSwitch from '../../Panel/PanelContent/ToggleSwitch';
 import NewShop from '../../Panel/NewShop';
 import ChangePassword from '../../Settings/General/ChangePassword';
@@ -97,17 +97,9 @@ export default function AccountShop() {
           inactive if you&apos;re no more using some of your shops or create new ones.
         </div>
         <div className={styles.button}>
-          <Button
-            title="Add new shop"
-            onClick={addNewShop}
-            style={
-              {
-                backgroundColor: '#65B567',
-                color: '#fff',
-                height: 42,
-              }
-            }
-          />
+          <Button variant="contained" color="greenBtn" onClick={addNewShop}>
+            Add new shop
+          </Button>
         </div>
       </div>
       <CardRenderer />
