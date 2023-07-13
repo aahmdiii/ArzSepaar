@@ -75,18 +75,18 @@ async def get_ping(request: Request) -> Response:
 
 
 async def get_wallet(request: Request) -> Response:
-    wallet = blockchain.gen_wallet()
+    wallet = await blockchain.gen_wallet()
     return JSONResponse(wallet.__dict__)
 
 
 async def get_height(request: Request) -> Response:
-    height = blockchain.get_height()
+    height = await blockchain.get_height()
     return JSONResponse({"height": height})
 
 
 async def get_block(request: Request) -> Response:
     validated = BlockValidator(**dict(request.query_params))
-    block = blockchain.get_block(height=validated.height)
+    block = await blockchain.get_block(height=validated.height)
     return JSONResponse(block.__dict__)
 
 
@@ -95,7 +95,7 @@ async def post_transaction(request: Request) -> Response:
     body = await request.json()
     validated = TransactionValidator(**body)
 
-    tx_hash = blockchain.send_tx(
+    tx_hash = await blockchain.send_tx(
         priv_key=validated.private_key,
         sender=validated.sender,
         receiver=validated.receiver,
@@ -108,26 +108,26 @@ async def post_transaction(request: Request) -> Response:
 
 async def get_fee(request: Request) -> Response:
     validated = FeeValidator(**dict(request.query_params))
-    fee = blockchain.get_fee(validated.token)
+    fee = await blockchain.get_fee(validated.token)
     return JSONResponse({"fee": fee})
 
 
 async def get_balance(request: Request) -> Response:
     validated = BalanceValidator(**dict(request.query_params))
-    balance = blockchain.get_balance(validated.address)
+    balance = await blockchain.get_balance(validated.address)
     return JSONResponse({"balance": balance})
 
 
 async def get_transactions(request: Request) -> Response:
     validated = AddressValidator(**dict(request.query_params))
-    txs = blockchain.get_transactions(validated.address)
+    txs = await blockchain.get_transactions(validated.address)
 
     return JSONResponse(txs)
 
 
 async def get_transaction(request: Request) -> Response:
     tx_hash = request.path_params["tx_hash"]
-    tx = blockchain.get_transaction(tx_hash=tx_hash)
+    tx = await blockchain.get_transaction(tx_hash=tx_hash)
 
     return JSONResponse(tx)
 
@@ -136,5 +136,5 @@ async def get_simple_block(request: Request) -> Response:
     _ = request
     del request
 
-    block = blockchain.get_simple_block()
+    block = await blockchain.get_simple_block()
     return JSONResponse(block)

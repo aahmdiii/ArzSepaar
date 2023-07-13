@@ -45,6 +45,8 @@ class XRPAdapter(BlockchainAdapterInterface):
         return height
 
     async def get_block(self, height: int = None) -> BlockTransaction:
+        if not height:
+            height = await self.get_height()
         response = await self.asyncRPC.request(
             Ledger(ledger_index=height - 4, transactions=True, expand=True),
         )

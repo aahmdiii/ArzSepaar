@@ -71,40 +71,44 @@ class Wallet:
 
 class BlockchainAdapterInterface(ABC):
     @abstractmethod
-    def gen_wallet(self) -> Wallet:
+    async def gen_wallet(self) -> Wallet:
         ...
 
     @abstractmethod
-    def get_height(self) -> int:
+    async def get_height(self) -> int:
         ...
 
     @abstractmethod
-    def get_block(self, height: int = None) -> BlockTransaction:
+    async def get_block(self, height: int = None) -> BlockTransaction:
         ...
 
     # TODO: we can use a better type for this method
     @abstractmethod
-    def send_tx(
-        self,
-        *,
-        priv_key: str,
-        sender: str,
-        receiver: str,
-        amount: int,
-        currency: str = None,
-        memo: int = None,
+    async def send_tx(
+            self,
+            *,
+            priv_key: str,
+            sender: str,
+            receiver: str,
+            amount: int,
+            currency: str = None,
+            memo: int = None,
     ) -> str:
         ...
 
     @abstractmethod
-    def get_fee(self, token: str = None) -> int:
+    async def get_fee(self, token: str = None) -> int:
         ...
 
-    def get_transactions(self, address: str) -> list[TimedTransaction]:
+    async def get_transactions(self, address: str) -> list[TimedTransaction]:
         ...
 
-    def get_transaction(self, tx_hash: str) -> list[TimedTransaction]:
+    async def get_transaction(self, tx_hash: str) -> list[TimedTransaction]:
         ...
 
-    def get_simple_block(self) -> Block:
+    async def get_simple_block(self) -> Block:
+        ...
+
+    @abstractmethod
+    async def get_balance(self, address) -> int:
         ...

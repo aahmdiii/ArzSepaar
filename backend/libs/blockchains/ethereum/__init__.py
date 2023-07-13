@@ -69,13 +69,13 @@ class EthereumAdapter(BlockchainAdapterInterface):
     )
 
     def __init__(
-        self,
-        rpc_url: str,
-        rest_url: str,
-        api_key: str,
-        chain_id: int,
-        network: str,
-        fee_wallet: str,
+            self,
+            rpc_url: str,
+            rest_url: str,
+            api_key: str,
+            chain_id: int,
+            network: str,
+            fee_wallet: str,
     ) -> None:
         self.w3 = Web3(Web3.HTTPProvider(rpc_url))
         self.w3.middleware_onion.inject(geth_poa_middleware, layer=0)
@@ -93,21 +93,21 @@ class EthereumAdapter(BlockchainAdapterInterface):
         }
         self._rest = Rest(base_url=rest_url, headers=headers)
 
-    def gen_wallet(self) -> Wallet:
+    async def gen_wallet(self) -> Wallet:
         account: LocalAccount = self.w3.eth.account.create()
         wallet = Wallet()
         wallet.address = account.address
         wallet.private_key = self.w3.to_hex(account.__bytes__())
         return wallet
 
-    def get_height(self) -> int:
+    async def get_height(self) -> int:
         block_number = self.w3.eth.block_number
         return block_number
 
-    def get_block(self, *, height: int = None) -> BlockTransaction:
+    async def get_block(self, *, height: int = None) -> BlockTransaction:
         try:
             if not height:
-                height = self.get_height()
+                height = await self.get_height()
 
             raw_block = self.w3.eth.get_block(height, full_transactions=True)
             block_timestamp_ms = raw_block["timestamp"]
@@ -128,15 +128,15 @@ class EthereumAdapter(BlockchainAdapterInterface):
         except BlockNotFound as e:
             raise BlockNotFoundError("block not found") from e
 
-    def send_tx(
-        self,
-        *,
-        priv_key: str,
-        sender: str,
-        receiver: str,
-        amount: int,
-        currency: str = "",
-        memo: int = None,
+    async def send_tx(
+            self,
+            *,
+            priv_key: str,
+            sender: str,
+            receiver: str,
+            amount: int,
+            currency: str = "",
+            memo: int = None,
     ) -> str:
         account: LocalAccount = self.w3.eth.account.from_key(priv_key)
         gas_price = self.w3.eth.gas_price
@@ -222,7 +222,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
         }
 
     def _generate_contract_tx_dict(
-        self, account: LocalAccount, to: str, value: int, contract_address: str,
+            self, account: LocalAccount, to: str, value: int, contract_address: str,
     ) -> dict:
         contract_address: ChecksumAddress = self.w3.to_checksum_address(
             contract_address,
@@ -282,7 +282,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
 
         return result
 
-    def get_fee(self, token: str = None) -> int:
+    async def get_fee(self, token: str = None) -> int:
         gas_price = self.w3.eth.gas_price
         if not token or token == self.network:
             return 21000 * gas_price
@@ -317,7 +317,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
         base_fee_per_gas = int(fee_history["baseFeePerGas"][0])
         return base_fee_per_gas
 
-    def get_balance(self, address: str) -> int:
+    async def get_balance(self, address: str) -> int:
         try:
             address = Web3.to_checksum_address(address)
             balance = self.w3.eth.get_balance(address)
@@ -325,7 +325,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
         except ValueError as e:
             raise InvalidAddress("invalid address") from e
 
-    def get_transactions(self, address: str) -> list[TimedTransaction]:
+    async def get_transactions(self, address: str) -> list[TimedTransaction]:
         result = self._rest_get(f"address/{address}?details=txs")
         transactions = []
         if "transactions" not in result:
@@ -398,14 +398,14 @@ class EthereumAdapter(BlockchainAdapterInterface):
             "fee": transaction["fees"],
         }
 
-    def get_transaction(self, tx_hash: str) -> list[HeightTransaction]:
+    async def get_transaction(self, tx_hash: str) -> list[HeightTransaction]:
         result = self._rest_get(f"tx/{tx_hash}")
         tx = self._parse_transaction_(result)
 
         return [tx]
 
-    def get_simple_block(self) -> Block:
-        height = self.get_height()
+    async def get_simple_block(self) -> Block:
+        height = await self.get_height()
 
         raw_block = self.w3.eth.get_block(height, full_transactions=True)
 

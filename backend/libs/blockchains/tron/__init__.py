@@ -37,7 +37,7 @@ class TronAdapter(BlockchainAdapterInterface):
         }
         self._rest = Rest(base_url="https://api.trongrid.io/v1/", headers=headers)
 
-    def gen_wallet(self):
+    async def gen_wallet(self):
         private_key = PrivateKey.random()
         print("Private Key is ", private_key)
 
@@ -50,10 +50,10 @@ class TronAdapter(BlockchainAdapterInterface):
 
         return wallet
 
-    def get_height(self) -> int:
+    async def get_height(self) -> int:
         return self.client.get_latest_block_number()
 
-    def get_block(self, *, height=None):
+    async def get_block(self, *, height=None):
         try:
             raw_block = self.client.get_block(id_or_num=height)
             block_timestamp_ms = raw_block["block_header"]["raw_data"]["timestamp"]
@@ -74,8 +74,8 @@ class TronAdapter(BlockchainAdapterInterface):
         except BlockNotFound as e:
             raise BlockNotFoundError("block not found") from e
 
-    def send_tx(
-        self, *, priv_key, sender, receiver, amount, currency=None, memo: int = None,
+    async def send_tx(
+            self, *, priv_key, sender, receiver, amount, currency=None, memo: int = None,
     ):
         private_key_obj = PrivateKey.fromhex(hex_str=priv_key)
 
@@ -108,10 +108,10 @@ class TronAdapter(BlockchainAdapterInterface):
         return tx_hash
 
     def _create_trx_transfer(
-        self,
-        sender: str,
-        receiver: str,
-        amount: int,
+            self,
+            sender: str,
+            receiver: str,
+            amount: int,
     ) -> TransactionBuilder:
         account_resource = self.client.get_account_resource(sender)
         free_net_limit = account_resource["freeNetLimit"]
@@ -132,11 +132,11 @@ class TronAdapter(BlockchainAdapterInterface):
         return tx
 
     def _create_contract_transfer(
-        self,
-        sender: str,
-        receiver: str,
-        amount: int,
-        token: str,
+            self,
+            sender: str,
+            receiver: str,
+            amount: int,
+            token: str,
     ) -> TransactionBuilder:
         contract_address = CONTRACT_ADDRESSES.get(token)
         if contract_address is None:
@@ -208,7 +208,7 @@ class TronAdapter(BlockchainAdapterInterface):
             "time": time,
         }
 
-    def get_fee(self, token: str = None) -> int:
+    async def get_fee(self, token: str = None) -> int:
         # TODO: Read fe from blkChain
         if not token or token == "TRX":
             return 550000
@@ -216,7 +216,7 @@ class TronAdapter(BlockchainAdapterInterface):
             contract_address=CONTRACT_ADDRESSES.get(token),
         )
 
-    def get_balance(self, address: str) -> int:
+    async def get_balance(self, address: str) -> int:
         try:
             balance = self.client.get_account_balance(address)
             return int(balance * 1000000)
@@ -249,16 +249,16 @@ class TronAdapter(BlockchainAdapterInterface):
             status = tx["ret"][0]["contractRet"]
             energy_usage = tx.get("energy_usage_total", 0)
             condition = (
-                energy_usage > 0
-                and contract_address == to_hex_address(contract_address)
-                and status == "SUCCESS"
+                    energy_usage > 0
+                    and contract_address == to_hex_address(contract_address)
+                    and status == "SUCCESS"
             )
             if condition:
                 fees.append(energy_usage)
 
         return min(fees) * price
 
-    def get_transactions(self, address: str) -> list[TimedTransaction]:
+    async def get_transactions(self, address: str) -> list[TimedTransaction]:
         result = self._rest_get(f"accounts/{address}/transactions?limit=100")
         transactions = []
         for transaction in result["data"]:
@@ -312,7 +312,7 @@ class TronAdapter(BlockchainAdapterInterface):
             "height": height,
         }
 
-    def get_transaction(self, tx_hash: str) -> list[HeightTransaction]:
+    async def get_transaction(self, tx_hash: str) -> list[HeightTransaction]:
         result = self.client.get_transaction(tx_hash)
         tx_info = self.client.get_transaction_info(tx_hash)
         tx = self._parse_transaction(result)
@@ -322,7 +322,7 @@ class TronAdapter(BlockchainAdapterInterface):
 
         return [tx]
 
-    def get_simple_block(self) -> Block:
+    async def get_simple_block(self) -> Block:
         raw_block = self.client.get_block(id_or_num=None)
         block_timestamp_ms = raw_block["block_header"]["raw_data"]["timestamp"]
         block_timestamp = block_timestamp_ms / 1000

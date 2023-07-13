@@ -34,10 +34,10 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
     network: Literal["main", "test"] | None
 
     def __init__(
-        self,
-        api_key: str,
-        witness_type: Literal["segwit", "p2sh-segwit"] = None,
-        network: Literal["main", "test"] = "main",
+            self,
+            api_key: str,
+            witness_type: Literal["segwit", "p2sh-segwit"] = None,
+            network: Literal["main", "test"] = "main",
     ) -> None:
         self.api_key = api_key
         self.witness_type = witness_type
@@ -54,7 +54,7 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
         self._rest = Rest(base_url=rest_base, headers=headers)
         self._rpc = JsonRpc(base_url=rpc_base, headers=headers)
 
-    def gen_wallet(self) -> Wallet:
+    async def gen_wallet(self) -> Wallet:
         key = Key(network=self.network)
 
         wallet = Wallet()
@@ -63,13 +63,13 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
 
         return wallet
 
-    def get_height(self) -> int:
+    async def get_height(self) -> int:
         blockchain_info = self._rpc_get(method="getblockchaininfo", params=[])
         return blockchain_info["result"]["blocks"]
 
-    def get_block(self, height: int = None) -> BlockTransaction:
+    async def get_block(self, height: int = None) -> BlockTransaction:
         if not height:
-            height = self.get_height()
+            height = await self.get_height()
 
         block_hash = self._rpc_get(method="getblockhash", params=[height])
 
@@ -90,8 +90,8 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
 
         return block
 
-    def send_tx(
-        self, *, priv_key, sender, receiver, amount, currency=None, memo: int = None,
+    async def send_tx(
+            self, *, priv_key, sender, receiver, amount, currency=None, memo: int = None,
     ) -> str:
         utxos = self._rest_get(f"v2/utxo/{sender}")
         if len(utxos) == 0:
@@ -143,12 +143,12 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
         return resp
 
     def _create_tx(
-        self,
-        private_key: str,
-        sender: str,
-        receiver: str,
-        amount: int,
-        utxos: dict,
+            self,
+            private_key: str,
+            sender: str,
+            receiver: str,
+            amount: int,
+            utxos: dict,
     ) -> str:
         unspents = []
         ki = Key(wif=private_key, network=self.network)
@@ -233,10 +233,10 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
             transactions.append(tx)
         return transactions
 
-    def get_fee(self, token: str = None) -> int:
+    async def get_fee(self, token: str = None) -> int:
         return 197 * 9
 
-    def get_transactions(self, address: str) -> list[HeightTransaction]:
+    async def get_transactions(self, address: str) -> list[HeightTransaction]:
         result = self._rest_get(f"v2/address/{address}")
         _transactions: list[HeightTransaction] = []
         for tx_hash in result["txids"]:
@@ -254,7 +254,7 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
 
         return _transactions
 
-    def get_transaction(self, tx_hash: str) -> list[HeightTransaction]:
+    async def get_transaction(self, tx_hash: str) -> list[HeightTransaction]:
         height_txs: list[HeightTransaction] = []
         tx_result = self._rest_get(f"v2/tx/{tx_hash}")
         txs: list[HashedTransaction] = self._parse_transaction(tx_result)
@@ -265,8 +265,8 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
             height_txs.append(height_tx)
         return height_txs
 
-    def get_simple_block(self) -> Block:
-        height = self.get_height()
+    async def get_simple_block(self) -> Block:
+        height = await self.get_height()
         block_hash = self._rpc_get(method="getblockhash", params=[height])
 
         result = self._rpc_get(method="getblock", params=[block_hash["result"], 2])
