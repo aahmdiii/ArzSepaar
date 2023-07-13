@@ -31,7 +31,7 @@ export default function CoinSettings() {
       }));
       // eslint-disable-next-line array-callback-return,consistent-return
       setStable(res.data.filter((item) => {
-        if (item.currency_stable === 'True' && item.currency_popular === 'False') return item;
+        if (item.currency_stable.toLowerCase() === 'true') return item;
       }));
       // eslint-disable-next-line array-callback-return,consistent-return
       setOther(res.data.filter((item) => {
