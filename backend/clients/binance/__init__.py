@@ -44,7 +44,7 @@ class BinanceClient:
         address: str,
     ) -> dict:
         payload = {
-            "coin": currency_title,
+            "currency": currency_title,
             "network": network_title,
             "amount": amount,
             "address": address,

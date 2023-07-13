@@ -12,19 +12,17 @@ from backend.srvs.binance_api.api.models import (
 from backend.srvs.binance_api.settings import (
     API_KEY,
     AVAILABLE_CURRENCIES,
+    BASE_URL,
+    PROXY,
     SECRET_KEY,
-    TEST_API_KEY,
-    TEST_SECRET_KEY,
 )
 
-if TEST_API_KEY or TEST_SECRET_KEY:
-    client = Spot(
-        base_url="https://testnet.binance.vision",
-        key=TEST_API_KEY,
-        secret=TEST_SECRET_KEY,
-    )
-else:
-    client = Spot(key=API_KEY, secret=SECRET_KEY)
+client = Spot(
+    base_url=BASE_URL,
+    api_key=API_KEY,
+    api_secret=SECRET_KEY,
+    proxies={"https": PROXY},
+)
 
 
 async def get_ping(request: Request) -> Response:
@@ -37,7 +35,11 @@ async def get_balance(request: Request) -> Response:
     for b in data["balances"]:
         balance = float(b["free"])
         if balance > 0:
-            balances.append(balance)
+            balances.append(
+                {
+                    b["asset"]: balance
+                }
+            )
 
     return JSONResponse(balances)
 

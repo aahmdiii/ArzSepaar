@@ -112,3 +112,17 @@ class BlockchainAdapterInterface(ABC):
     @abstractmethod
     async def get_balance(self, address) -> int:
         ...
+
+
+class Withdrawal(TypedDict):
+    currency_title: str
+    network_title: str
+    amount: int
+    address: str
+    withdrawal_id: str
+
+
+class BinanceOrder(TypedDict):
+    user_id: str
+    currency_title: str
+    amount: int
