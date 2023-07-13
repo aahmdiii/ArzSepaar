@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import PropTypes from 'prop-types';
 import { useSelector } from 'react-redux';
 import styles from './index.module.scss';
 import ToggleSwitch from '../../../Panel/PanelContent/ToggleSwitch';
@@ -13,6 +14,16 @@ function ItemGen({
   const [selected, setSelected] = useState(list[coin].active);
 
   function onClickHandler() {
+    // eslint-disable-next-line array-callback-return,no-param-reassign
+    list = list.filter((f) => {
+      if (f.id === cList[coin].id) {
+        // eslint-disable-next-line no-param-reassign
+        f.active = !!f.active;
+        return true;
+      }
+      return true;
+    });
+    console.log(list, 'list');
     setCommission(defaultShop.id, {
       id: cList[coin].id,
       active: !cList[coin].active,
@@ -103,3 +114,13 @@ export default function ConfigContainer({
     </div>
   );
 }
+
+ConfigContainer.propTypes = {
+  title: PropTypes.string.isRequired,
+  list: PropTypes.oneOfType([PropTypes.array]).isRequired,
+};
+
+ConfigContainer.dafulatProp = {
+  list: [],
+  title: '',
+};

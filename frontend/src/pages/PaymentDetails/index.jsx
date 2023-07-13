@@ -42,8 +42,8 @@ export default function PaymentDetails() {
   const [locked, setLock] = useState(false);
   const [dataOrigin, setDataOrigin] = useState([]);
   const [orderInfo, setOrderInfo] = useState([]);
+  const [orderAmount, setOrderAmount] = useState();
   const history = useNavigate();
-
   const notify = (title = '', status = true) => toast(title, {
     icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
   });
@@ -85,7 +85,7 @@ export default function PaymentDetails() {
     if (selectedTab === 'Stable coins') {
       // eslint-disable-next-line array-callback-return,consistent-return
       setData(dataOrigin.filter((item) => {
-        if (item.stable === true) {
+        if (item.currency_stable.toLowerCase() === 'true') {
           const enabledItem = item;
           enabledItem.enabled = true;
           return enabledItem;
@@ -95,7 +95,7 @@ export default function PaymentDetails() {
     if (selectedTab === 'Popular') {
       // eslint-disable-next-line array-callback-return,consistent-return
       setData(dataOrigin.filter((item) => {
-        if (item.popular === true) return item;
+        if (item.currency_popular.toLowerCase() === 'true') return item;
       }));
     }
     if (selectedTab === 'All') {
@@ -112,8 +112,9 @@ export default function PaymentDetails() {
         if (res[0].error) setStatusErr(res[0].msg.status);
         if (res[1].error) setStatusErr(res[1].msg.status);
       } else {
-        setDataOrigin(res[0].results);
-        setOrderInfo(res[1]);
+        setDataOrigin(res[1].shop_currencies);
+        setOrderInfo(res[1].shop_currencies);
+        setOrderAmount(res[1].amount);
         setStatusErr(200);
       }
     });
@@ -145,7 +146,7 @@ export default function PaymentDetails() {
           <div className={styles.orderAmount}>
             <p>Order amount</p>
             <div id="amountOfPayment" className={styles.paymentAmountPrice}>
-              {Number(orderInfo?.amount).toLocaleString(
+              {Number(orderAmount).toLocaleString(
                 'US-en',
                 { maximumFractionDigits: 7, minimumFractionDigits: 2 },
               )}
