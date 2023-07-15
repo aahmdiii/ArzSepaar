@@ -42,7 +42,6 @@ export default function PaymentDetails() {
   const [locked, setLock] = useState(false);
   const [dataOrigin, setDataOrigin] = useState([]);
   const [orderInfo, setOrderInfo] = useState([]);
-  const [orderAmount, setOrderAmount] = useState();
   const history = useNavigate();
   const notify = (title = '', status = true) => toast(title, {
     icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
@@ -67,7 +66,7 @@ export default function PaymentDetails() {
     if (locked) return;
     setLock(true);
     const currency = {
-      currency: item.id,
+      currency: item.currency_id,
     };
 
     generatePayment(id, currency).then((res) => {
@@ -113,8 +112,7 @@ export default function PaymentDetails() {
         if (res[1].error) setStatusErr(res[1].msg.status);
       } else {
         setDataOrigin(res[1].shop_currencies);
-        setOrderInfo(res[1].shop_currencies);
-        setOrderAmount(res[1].amount);
+        setOrderInfo(res[1]);
         setStatusErr(200);
       }
     });
@@ -146,7 +144,7 @@ export default function PaymentDetails() {
           <div className={styles.orderAmount}>
             <p>Order amount</p>
             <div id="amountOfPayment" className={styles.paymentAmountPrice}>
-              {Number(orderAmount).toLocaleString(
+              {Number(orderInfo.amount).toLocaleString(
                 'US-en',
                 { maximumFractionDigits: 7, minimumFractionDigits: 2 },
               )}

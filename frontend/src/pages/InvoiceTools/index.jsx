@@ -141,9 +141,11 @@ export default function InvoiceTools() {
       setLoading(false);
     });
   };
+  const [openCreateInvoice, setOpenCreateInvoice] = useState(false);
+
   useEffect(() => {
     getTransaction(10, 0);
-  }, []);
+  }, [openCreateInvoice]);
 
   const handleAction = (row) => {
     setOpenModal(true);
@@ -196,7 +198,6 @@ export default function InvoiceTools() {
     setAnchorEl(null);
   };
 
-  const [openCreateInvoice, setOpenCreateInvoice] = useState(false);
   return (
     <div>
       {openCreateInvoice ? (
