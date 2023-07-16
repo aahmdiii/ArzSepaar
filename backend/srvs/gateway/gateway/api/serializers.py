@@ -459,6 +459,7 @@ class PublicShopSerializer(BaseSerializer):
 class PublicShopCurrencySerializer(BaseSerializer):
     currency_id = ReadOnlyField(source="currency.id")
     coin_name = ReadOnlyField(source="currency.coin.name")
+    currency_name = ReadOnlyField(source="currency.name")
     name = CharField(source="currency.standard_name")
     currency_popular = CharField(source="currency.popular", read_only=True)
     currency_stable = CharField(source="currency.stable", read_only=True)
@@ -468,6 +469,7 @@ class PublicShopCurrencySerializer(BaseSerializer):
         fields = [
             "currency_id",
             "coin_name",
+            "currency_name",
             "name",
             "currency_popular",
             "currency_stable",

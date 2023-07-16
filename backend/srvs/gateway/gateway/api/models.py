@@ -1817,13 +1817,7 @@ class ShopTransaction(InternalTransaction):
 
     @classmethod
     def estimated_value_calculator(cls) -> CombinedExpression:
-        return (
-            (
-                F("amount") *
-                F("currency__coin__price")
-            ) / 10 **
-            F("currency__coin__decimals")
-        ) / (10 ** PRICE_DECIMALS)
+        return (F("amount") * F("currency__coin__price")) / (10 ** (F("currency__coin__decimals") + PRICE_DECIMALS))
 
     @staticmethod
     def add_deposit(amount: int, shop: Shop, currency: Currency, transaction: Transaction = None):
