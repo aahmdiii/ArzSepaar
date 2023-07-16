@@ -159,7 +159,11 @@ export default function CoinSettings() {
                     alt={pop[key].currency_name}
                     src={IMG[pop[key].currency_name]}
                   />
-                  <span className={styles.modalCoinName}>{pop[key].currency_name}</span>
+                  <span
+                    className={styles.modalCoinName}
+                  >
+                    {pop[key].currency_name}
+                  </span>
                   <ClassicCheckBox
                     id={`${pop[key].currency_name} checkBox`}
                     type="checkbox"

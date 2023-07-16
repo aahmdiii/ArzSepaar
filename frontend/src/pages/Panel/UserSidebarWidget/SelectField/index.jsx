@@ -7,7 +7,6 @@ export default function SelectField(props) {
   const {
     style, list, onSelect, defaultShop,
   } = props;
-
   return (
     <div
       style={style}
@@ -18,6 +17,7 @@ export default function SelectField(props) {
           className={`${defaultShop.id !== i.id ? styles.containerSelected : styles.container}`}
           onClick={() => onSelect(i)}
           type="button"
+          id={i.name}
         >
           <div className={styles.wrapper}>
             <img className={styles.image} alt="profile" src={PngImags.shop} />

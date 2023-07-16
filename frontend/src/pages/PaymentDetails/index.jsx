@@ -46,7 +46,6 @@ export default function PaymentDetails() {
   const notify = (title = '', status = true) => toast(title, {
     icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
   });
-
   const filterBySearch = (event) => {
     const query = event.target.value;
     let updatedList = [...dataOrigin];
@@ -117,7 +116,6 @@ export default function PaymentDetails() {
       }
     });
   }, []);
-
   if (statusErr === 0) return <ActivityIndicator />;
   if (statusErr === 200) {
     return (
@@ -168,15 +166,15 @@ export default function PaymentDetails() {
               className={`${styles.search} ${styles.input}`}
               value={searchValue}
               onChange={filterBySearch}
-              placeholder="BTC, ETC. USDT..."
+              placeholder="BTC, ETC, USDT..."
               type="text"
             />
           </div>
-          <div className={styles.coins}>
+          <div className={styles.coins} id="coins">
             {data.map((i) => (
               <button
                 key={i.id}
-                id={i.id}
+                id={i.currency_name}
                 name={`coin ${i.coin_name} ${i.name}`}
                 className={styles.coinsWrapper}
                 onClick={() => sendData(i)}

@@ -7,6 +7,7 @@ export default function RadioGroupSingleChoice({
   currencyId,
   field,
   updatelist,
+  currencyName,
 }) {
   // eslint-disable-next-line consistent-return
   function isChecked(item, status) {
@@ -23,7 +24,7 @@ export default function RadioGroupSingleChoice({
       <label
         key={`${currencyId}-${field}-${item}-radio-option`}
         className={styles.container}
-        htmlFor={`${currencyId}-${field}-${item}-radio-option`}
+        htmlFor={`${currencyName}_${field}_${item}`}
       >
         {item}
         <input
@@ -31,7 +32,7 @@ export default function RadioGroupSingleChoice({
           name={`${currencyId}-${field}`}
           checked={isChecked(item, defaultChecked)}
           value={item}
-          id={`${currencyId}-${field}-${item}-radio-option`}
+          id={`${currencyName}_${field}_${item}`}
           onChange={updatelist}
         />
         <span className={styles.checkmark} />

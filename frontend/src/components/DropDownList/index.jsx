@@ -47,7 +47,7 @@ export default function DropDownList({
             className={`${styles.option} ${styles.title}`}
             onClick={() => (item.id === 5 ? null : dropdownOnClickHandler(item))}
             key={item.id}
-            id={item.id}
+            id={item.name}
           >
             {item.title || item.name}
           </button>

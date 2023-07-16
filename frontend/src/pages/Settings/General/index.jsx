@@ -91,6 +91,7 @@ export default function GeneralSettings() {
           variant="text"
           size="small"
           onClick={() => changeStatus(defaultShop, true)}
+          id="shopNameEdit"
         >
           Edit
         </Button>
@@ -108,6 +109,7 @@ export default function GeneralSettings() {
           variant="text"
           size="small"
           onClick={() => setUrlPopup(true)}
+          id="callbackEdit"
         >
           Edit
         </Button>
@@ -186,6 +188,7 @@ export default function GeneralSettings() {
           type="button"
           className={styles.shopID}
           onClick={() => copyToClipboard(profile?.token, 'API Key')}
+          id="apiKey"
         >
           <span className={styles.api}>
             {profile?.token}

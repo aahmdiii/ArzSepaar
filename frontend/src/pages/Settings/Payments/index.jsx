@@ -179,6 +179,7 @@ export default function PaymentsSettings() {
                             'Shop',
                             'Client',
                           ]}
+                          currencyName={row.currency_name}
                           defaultChecked={row[`${head.field}_paid_by_user`]}
                           setChanger={setChanger}
                           currencyId={row.id}
@@ -192,6 +193,7 @@ export default function PaymentsSettings() {
                             'Shop',
                             'Client',
                           ]}
+                          currencyName={row.currency_name}
                           defaultChecked={row[`${head.field}_paid_by_user`]}
                           setChanger={setChanger}
                           currencyId={row.id}

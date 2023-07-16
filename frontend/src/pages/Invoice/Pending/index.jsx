@@ -34,7 +34,7 @@ export default function Pending({ data, timer }) {
               <br />
               {' '}
               <div className={styles.addressTitle} style={{ marginTop: 8, marginBottom: 10 }}>
-                <span>
+                <span id="amount">
                   {`${data?.amount || ''} ${data?.coin_code || ''}(${data?.network_name || ''}) `}
                 </span>
               </div>
