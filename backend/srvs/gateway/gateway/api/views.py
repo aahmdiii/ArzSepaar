@@ -5,6 +5,7 @@ from datetime import timedelta
 
 # TODO: Replace Django exceptions with DRF ones
 from django.core.exceptions import ObjectDoesNotExist, ValidationError
+from django.core.management import call_command
 from django.db.models import (
     Q,
     QuerySet,
@@ -31,6 +32,7 @@ from rest_framework.settings import api_settings
 from rest_framework.status import (
     HTTP_200_OK,
     HTTP_201_CREATED,
+    HTTP_403_FORBIDDEN,
 )
 from rest_framework.viewsets import (
     GenericViewSet,
@@ -41,6 +43,9 @@ from rest_framework.viewsets import (
 from backend.libs.coinmarketcap import CoinMarketCapAdapter
 from backend.libs.rabbit import (
     RabbitAdapter,
+)
+from backend.srvs.gateway.gateway.api.authentication import (
+    CustomTestAuthentication,
 )
 from backend.srvs.gateway.gateway.api.exceptions import (
     DeactivateDefaultShopException,
@@ -127,6 +132,7 @@ from backend.srvs.gateway.gateway.api.settings import (
     RABBIT_URL,
     WITHDRAW_RABBIT_QUEUE,
 )
+from backend.srvs.gateway.gateway.settings import DEBUG
 
 # region helpers
 # TODO: replace these with microservices clients
@@ -483,6 +489,84 @@ class PublicCurrencyViewSet(ReadOnlyModelViewSet):
     filterset_fields = {
         "disable": ["exact"],
     }
+
+
+class PublicDataViewSet(GenericViewSet):
+    permission_classes = [IsAuthenticated]
+    authentication_classes = [CustomTestAuthentication]
+
+    @action(methods=["post"], detail=False, url_path="flush")
+    def flush(self, request: Request) -> HttpResponse:
+        _ = request
+        del request
+
+        if not DEBUG:
+            return Response(data="Forbidden.", status=HTTP_403_FORBIDDEN)
+
+        call_command("flush", interactive=False)
+        return JsonResponse(
+            data={"message": "All database's tables have been flushed."},
+            status=200,
+        )
+
+    @action(methods=["post"], detail=False, url_path="load-currencies")
+    def load_currencies(self, request: Request) -> HttpResponse:
+        _ = request
+        del request
+
+        if not DEBUG:
+            return Response(data="Forbidden.", status=HTTP_403_FORBIDDEN)
+
+        call_command("loaddata", "currency_data")
+        return JsonResponse(
+            data={"message": "Currencies data have been loaded."},
+            status=200,
+        )
+
+    @action(methods=["post"], detail=False, url_path="load-users")
+    def load_users(self, request: Request) -> HttpResponse:
+        _ = request
+        del request
+
+        if not DEBUG:
+            return Response(data="Forbidden.", status=HTTP_403_FORBIDDEN)
+
+        call_command("loaddata", "users_data")
+        return JsonResponse(
+            data={"message": "User data have been loaded."},
+            status=200,
+        )
+
+    @action(methods=["post"], detail=False, url_path="load-transactions")
+    def load_transactions(self, request: Request) -> HttpResponse:
+        _ = request
+        del request
+
+        if not DEBUG:
+            return Response(data="Forbidden.", status=HTTP_403_FORBIDDEN)
+
+        call_command("loaddata", "transactions_data")
+        return JsonResponse(
+            data={"message": "Transactions data have been loaded."},
+            status=200,
+        )
+
+    @action(methods=["post"], detail=False, url_path="reset")
+    def reset(self, request: Request) -> HttpResponse:
+        _ = request
+        del request
+
+        if not DEBUG:
+            return Response(data="Forbidden.", status=HTTP_403_FORBIDDEN)
+
+        call_command("flush", interactive=False)
+        call_command("loaddata", "currency_data")
+        call_command("loaddata", "users_data")
+        call_command("loaddata", "transactions_data")
+        return JsonResponse(
+            data={"message": "Database have been reset."},
+            status=200,
+        )
 
 
 # endregion

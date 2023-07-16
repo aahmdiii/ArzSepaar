@@ -37,8 +37,8 @@ async def get_balance(request: Request) -> Response:
         if balance > 0:
             balances.append(
                 {
-                    b["asset"]: balance
-                }
+                    b["asset"]: balance,
+                },
             )
 
     return JSONResponse(balances)

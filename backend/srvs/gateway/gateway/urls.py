@@ -20,6 +20,7 @@ from backend.srvs.gateway.gateway.api.views import (
     ProviderInvoiceViewSet,
     PublicCoinViewSet,
     PublicCurrencyViewSet,
+    PublicDataViewSet,
     PublicInvoiceViewSet,
     PublicPaymentViewSet,
     PublicShopViewSet,
@@ -36,7 +37,7 @@ from backend.srvs.gateway.gateway.api.views import (
     WithdrawalViewSet,
 )
 from backend.srvs.gateway.gateway.health.views import liveness
-from backend.srvs.gateway.gateway.settings import GATEWAY_TYPE
+from backend.srvs.gateway.gateway.settings import DEBUG, GATEWAY_TYPE
 
 private_router: BaseRouter
 public_router: BaseRouter
@@ -68,6 +69,8 @@ public_router.register(r"currencies", PublicCurrencyViewSet, basename="currencie
 public_router.register(r"shops", PublicShopViewSet, basename="shops")
 public_router.register(r"invoices", PublicInvoiceViewSet, basename="invoices")
 public_router.register(r"payments", PublicPaymentViewSet, basename="payments")
+if DEBUG:
+    public_router.register(r"data", PublicDataViewSet, basename="data")
 
 self_router.register(r"profile", SelfUserViewSet, basename="self_profile")
 self_router.register(r"affiliation", SelfAffiliationViewSet, basename="self_affiliation")
