@@ -104,7 +104,7 @@ export default function InvoiceTools() {
     invoiceReference: '',
     orderID: '',
   });
-  const getTransaction = (
+  const getInvoiceTools = (
     limit,
     offset,
     invoiceReference,
@@ -144,7 +144,7 @@ export default function InvoiceTools() {
   const [openCreateInvoice, setOpenCreateInvoice] = useState(false);
 
   useEffect(() => {
-    getTransaction(10, 0);
+    getInvoiceTools(10, 0);
   }, [openCreateInvoice]);
 
   const handleAction = (row) => {
@@ -163,7 +163,7 @@ export default function InvoiceTools() {
     setLoading(true);
     const limit = 10;
     const offset = (newPage - 1) * limit;
-    getTransaction(
+    getInvoiceTools(
       limit,
       offset,
       inputValues.invoiceReference,
@@ -180,7 +180,7 @@ export default function InvoiceTools() {
   };
 
   const filterApply = () => {
-    getTransaction(
+    getInvoiceTools(
       10,
       0,
       inputValues.invoiceReference.toLowerCase(),
@@ -264,7 +264,17 @@ export default function InvoiceTools() {
                           />
                         </MenuItem>
                         <MenuItem onClick={handleMenuClose}>
-                          <ExportPdf listItem={invoiceList} fileName="InvoiceReport" />
+                          <ExportPdf
+                            clickForDownload={
+                                () => getInvoicesList(
+                                  10000,
+                                  0,
+                                  inputValues.invoiceReference,
+                                  inputValues.orderID,
+                                )
+                              }
+                            fileName="InvoiceReport"
+                          />
                         </MenuItem>
                       </Menu>
                     </div>

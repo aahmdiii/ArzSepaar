@@ -319,7 +319,22 @@ export default function TransactionTable() {
                         />
                       </MenuItem>
                       <MenuItem onClick={closeExport}>
-                        <ExportPdf listItem={transactionList} fileName="TransactionReport" />
+                        <ExportPdf
+                          clickForDownload={
+                              () => getTransactionList(
+                                10000,
+                                0,
+                                inputValues.invoiceReference,
+                                inputValues.payinAddress,
+                                inputValues.payinHash,
+                                inputValues.invoiceStatus,
+                                inputValues.currencies,
+                                inputValues.fixedRate,
+                                inputValues.paidByUser,
+                              )
+                            }
+                          fileName="TransactionReport"
+                        />
                       </MenuItem>
                     </Menu>
                   </div>
