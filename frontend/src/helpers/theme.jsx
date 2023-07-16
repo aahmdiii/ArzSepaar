@@ -36,11 +36,7 @@ const customTheme = createTheme({
     },
     body2: {
       fontSize: 16,
-      fontWeight: 650,
-    },
-    xxxSmall: {
-      fontSize: 45,
-      color: 'red',
+      fontWeight: 600,
     },
   },
   components: {
