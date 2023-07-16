@@ -45,7 +45,7 @@ from backend.libs.rabbit import (
     RabbitAdapter,
 )
 from backend.srvs.gateway.gateway.api.authentication import (
-    CustomTestAuthentication,
+    TestEnvironmentAuthentication,
 )
 from backend.srvs.gateway.gateway.api.exceptions import (
     DeactivateDefaultShopException,
@@ -493,7 +493,7 @@ class PublicCurrencyViewSet(ReadOnlyModelViewSet):
 
 class PublicDataViewSet(GenericViewSet):
     permission_classes = [IsAuthenticated]
-    authentication_classes = [CustomTestAuthentication]
+    authentication_classes = [TestEnvironmentAuthentication]
 
     @action(methods=["post"], detail=False, url_path="flush")
     def flush(self, request: Request) -> HttpResponse:
