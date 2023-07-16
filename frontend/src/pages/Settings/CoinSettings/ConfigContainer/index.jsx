@@ -14,19 +14,18 @@ function ItemGen({
   const [selected, setSelected] = useState(list[coin].active);
 
   function onClickHandler() {
-    // eslint-disable-next-line array-callback-return,no-param-reassign
+    // eslint-disable-next-line no-param-reassign
     list = list.filter((f) => {
       if (f.id === cList[coin].id) {
         // eslint-disable-next-line no-param-reassign
-        f.active = !!f.active;
+        f.active = !f.active;
         return true;
       }
       return true;
     });
-    console.log(list, 'list');
     setCommission(defaultShop.id, {
       id: cList[coin].id,
-      active: !cList[coin].active,
+      active: cList[coin].active,
     }).then((res) => {
       if (res.request.status === 200) setSelected(!selected);
     });
