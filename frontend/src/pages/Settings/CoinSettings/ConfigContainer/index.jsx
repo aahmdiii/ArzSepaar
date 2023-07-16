@@ -1,40 +1,19 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
-import { useSelector } from 'react-redux';
 import styles from './index.module.scss';
 import ToggleSwitch from '../../../Panel/PanelContent/ToggleSwitch';
 import { IMG } from '../../../../helpers/images';
-import { setCommission } from '../../../../apis';
 
 function ItemGen({
-  list, coin,
+  list, coin, changeStatusCoin,
 }) {
-  const { defaultShop } = useSelector((state) => state.app);
   const [cList, setCList] = useState(list);
-  const [selected, setSelected] = useState(list[coin].active);
-
-  function onClickHandler() {
-    // eslint-disable-next-line no-param-reassign
-    list = list.filter((f) => {
-      if (f.id === cList[coin].id) {
-        // eslint-disable-next-line no-param-reassign
-        f.active = !f.active;
-        return true;
-      }
-      return true;
-    });
-    setCommission(defaultShop.id, {
-      id: cList[coin].id,
-      active: cList[coin].active,
-    }).then((res) => {
-      if (res.request.status === 200) setSelected(!selected);
-    });
-  }
   return (
     <button
       type="button"
-      className={`${styles.options} ${selected === true ? styles.selected : ''}`}
+      className={`${styles.options} ${cList[coin].active === true ? styles.selected : ''}`}
       key={cList[coin].currency_id}
+      id={cList[coin].currency_name}
       onClick={() => {
         const data = {
           [coin]: {
@@ -42,7 +21,7 @@ function ItemGen({
           },
         };
         setCList(() => [...cList, data]);
-        onClickHandler();
+        changeStatusCoin();
       }}
     >
       <img
@@ -55,7 +34,7 @@ function ItemGen({
 }
 
 export default function ConfigContainer({
-  title, list,
+  title, list, changeCoinStatus,
 }) {
   const [sectionStatus, setStatus] = useState(true);
   const [cList, setCList] = useState(list);
@@ -69,18 +48,6 @@ export default function ConfigContainer({
           {title}
         </div>
         <div className={styles.containerStatusSection}>
-          {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
-          {/* { !readOnly */}
-          {/*   && ( */}
-          {/*     <button */}
-          {/*       type="button" */}
-          {/*       onClick={ */}
-          {/*     () => setIsOpen(true) */}
-          {/*   } */}
-          {/*     > */}
-          {/*       Edit */}
-          {/*     </button> */}
-          {/*   )} */}
           <div className={styles.sectionStatusIdentifier}>
             {sectionStatus === true
               ? <span style={{ color: 'gray' }}>On</span>
@@ -106,6 +73,7 @@ export default function ConfigContainer({
               list={cList}
               coin={coin}
               setList={setCList}
+              changeStatusCoin={() => changeCoinStatus(cList[coin].active, cList[coin].id)}
             />
           ))
         }

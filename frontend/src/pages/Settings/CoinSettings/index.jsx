@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
+import { ToastContainer, toast } from 'react-toastify';
 import styles from './index.module.scss';
 import ContainerBox from '../../../components/ContainerBox';
-import { getCommissions } from '../../../apis';
+import { getCommissions, setCommission } from '../../../apis';
 import Modal from '../../Panel/Modal';
 import InputField from '../../../components/InputField';
 import { IMG } from '../../../helpers/images';
@@ -16,7 +17,7 @@ export default function CoinSettings() {
   const [editIsOpen, setEditIsOpen] = useState(false);
   const [enableds, setEnabled] = useState();
   const [pop] = useState(undefined);
-  const [stable, setStable] = useState(undefined);
+  const [stable, setStable] = useState();
   const [other, setOther] = useState(undefined);
 
   useEffect(() => {
@@ -39,7 +40,57 @@ export default function CoinSettings() {
       }));
     });
   }, [defaultShop]);
-
+  const changeCoinStatus = (status, currencyId) => {
+    // eslint-disable-next-line array-callback-return
+    let newList = [];
+    let newOtherList = [];
+    setCommission(defaultShop.id, {
+      id: currencyId,
+      active: !status,
+    }).then((res) => {
+      if (res.request.status === 200) {
+        toast.success('Success change Status coin');
+        newList = enableds.filter((item) => {
+          if (item.id === currencyId) {
+            // eslint-disable-next-line no-param-reassign
+            item.active = !item.active;
+            return true;
+          }
+          return true;
+        });
+        newOtherList = other.filter((item) => {
+          if (item.id === currencyId) {
+            // eslint-disable-next-line no-param-reassign
+            item.active = !item.active;
+            return true;
+          }
+          return true;
+        });
+        setEnabled(newList);
+        setOther(newOtherList);
+      }
+    });
+  };
+  const changeStableCoinStatus = (status, currencyId) => {
+    let newList = [];
+    setCommission(defaultShop.id, {
+      id: currencyId,
+      active: !status,
+    }).then((res) => {
+      if (res.request.status === 200) {
+        toast.success('Success change Status coin');
+        newList = enableds.filter((item) => {
+          if (item.id === currencyId) {
+            // eslint-disable-next-line no-param-reassign
+            item.active = !item.active;
+            return true;
+          }
+          return true;
+        });
+        setStable(newList);
+      }
+    });
+  };
   if (!pop && !stable && !other) return;
   // eslint-disable-next-line consistent-return
   return (
@@ -61,12 +112,14 @@ export default function CoinSettings() {
           setList={setEnabled}
           setIsOpen={setEditIsOpen}
           isOpen={editIsOpen}
+          changeCoinStatus={(active, id) => changeCoinStatus(active, id)}
         />
       )}
       { stable && (
         <ConfigContainer
           title="Stable Coins"
           list={stable}
+          changeCoinStatus={(active, id) => changeStableCoinStatus(active, id)}
           readOnly
         />
       )}
@@ -74,6 +127,7 @@ export default function CoinSettings() {
         <ConfigContainer
           title="Other Coins"
           list={other}
+          changeCoinStatus={(active, id) => changeCoinStatus(active, id)}
           readOnly
         />
       )}
@@ -130,6 +184,7 @@ export default function CoinSettings() {
           </div>
         </Modal>
       )}
+      <ToastContainer hideProgressBar closeButton={false} />
     </div>
   );
 }
