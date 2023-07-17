@@ -898,7 +898,11 @@ class SelfShopViewSet(
             item["date"] = datetime.datetime.strptime(item["date"], "%Y-%m-%dT%H:%M:%SZ").date()
 
         date_range = []
-        current_date = min(serializer.validated_data["since"], result[0]["date"])
+
+        if len(result):
+            current_date = min(serializer.validated_data["since"], result[0]["date"])
+        else:
+            current_date = serializer.validated_data["since"]
         current_date = current_date.replace(day=1)
 
         while current_date <= serializer.validated_data["until"]:
