@@ -46,6 +46,7 @@ export default function CreateInvoice({ setOpen }) {
       if (res?.status === 200) {
         InvoiceNotify('New invoice link was successfully created');
         setLock(false);
+        setOpen(false);
         return;
       } InvoiceNotify('Error!', false);
       setLock(false);
@@ -156,7 +157,7 @@ export default function CreateInvoice({ setOpen }) {
           />
         </div>
         <div className={style.buttons}>
-          <Button variant="contained" color="greenBtn" onClick={() => { invoice(); setOpen(false); }}>
+          <Button variant="contained" color="greenBtn" onClick={() => { invoice(); }}>
             Create invoice link
           </Button>
           <Button variant="text" type="button" onClick={() => setOpen(false)}>
