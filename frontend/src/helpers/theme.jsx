@@ -117,6 +117,12 @@ const customTheme = createTheme({
             borderColor: `${colors.bgGreen}!important`,
           },
         },
+        {
+          props: { variant: 'outlined', colorText: 'black' },
+          style: {
+            color: '#000',
+          },
+        },
       ],
     },
   },

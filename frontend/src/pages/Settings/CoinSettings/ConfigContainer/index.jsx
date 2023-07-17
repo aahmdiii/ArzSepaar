@@ -1,16 +1,18 @@
 import React, { useState } from 'react';
+import { Button } from '@mui/material';
 import PropTypes from 'prop-types';
 import styles from './index.module.scss';
 import ToggleSwitch from '../../../Panel/PanelContent/ToggleSwitch';
 import { IMG } from '../../../../helpers/images';
 
-function ItemGen({
+function ItemCoin({
   list, coin, changeStatusCoin,
 }) {
   const [cList, setCList] = useState(list);
   return (
-    <button
-      type="button"
+    <Button
+      variant="outlined"
+      colorText="black"
       className={`${styles.options} ${cList[coin].active === true ? styles.selected : ''}`}
       key={cList[coin].currency_id}
       id={cList[coin].currency_name}
@@ -29,7 +31,7 @@ function ItemGen({
         alt={IMG[cList[coin].currency_name]}
       />
       <span>{cList[coin].currency_name}</span>
-    </button>
+    </Button>
   );
 }
 
@@ -69,7 +71,7 @@ export default function ConfigContainer({
       >
         {
           cList.length > 1 && Object.keys(cList).map((coin) => (
-            <ItemGen
+            <ItemCoin
               list={cList}
               coin={coin}
               setList={setCList}
