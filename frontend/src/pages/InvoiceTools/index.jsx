@@ -316,6 +316,7 @@ export default function InvoiceTools() {
                 count={pageCount}
                 page={page}
                 shape="rounded"
+                size="small"
                 onChange={handleChangePage}
               />
             </Stack>

@@ -208,7 +208,7 @@ export default function TransactionTable() {
       10,
       0,
       inputValues.invoiceReference.toLowerCase(),
-      inputValues.payinAddress.toLowerCase(),
+      inputValues.payinAddress,
       inputValues.payinHash.toLowerCase(),
       inputValues.invoiceStatus,
       inputValues.fixedRate,

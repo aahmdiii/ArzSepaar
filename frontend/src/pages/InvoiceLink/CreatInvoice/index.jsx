@@ -37,6 +37,12 @@ export default function CreateInvoice({ setOpen }) {
   }
   useEffect(() => {
     if (checkedFee === true && checkedFix === false) {
+      dispatch(
+        {
+          field: 'fixed_rate',
+          value: !checkedFix,
+        },
+      );
       setCheckedFix(!checkedFix);
     }
   }, [checkedFee]);
@@ -118,11 +124,11 @@ export default function CreateInvoice({ setOpen }) {
         <div className={style.checkBox}>
           <CheckBox
             onChange={(e) => {
-              setCheckedFix((prev) => !prev);
+              setCheckedFix(e.target.checked);
               dispatch(
                 {
                   field: 'fixed_rate',
-                  value: e.target.value,
+                  value: e.target.checked,
                 },
               );
             }}
@@ -131,11 +137,11 @@ export default function CreateInvoice({ setOpen }) {
           />
           <CheckBox
             onChange={(e) => {
-              setCheckedFee((prev) => !prev);
+              setCheckedFee(e.target.checked);
               dispatch(
                 {
                   field: 'fee_paid_by_user',
-                  value: e.target.value,
+                  value: e.target.checked,
                 },
               );
             }}
@@ -144,11 +150,11 @@ export default function CreateInvoice({ setOpen }) {
           />
           <CheckBox
             onChange={(e) => {
-              setCheckedCommission((prev) => !prev);
+              setCheckedCommission(e.target.checked);
               dispatch(
                 {
                   field: 'commission_paid_by_user',
-                  value: e.target.value,
+                  value: e.target.checked,
                 },
               );
             }}

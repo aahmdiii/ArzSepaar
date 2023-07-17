@@ -24,6 +24,7 @@
     padding: 1.5rem;
     position: relative;
     justify-content: space-between;
+    align-items: center;
 
     .detail {
       display: flex;
@@ -71,6 +72,9 @@
       max-height: 1px;
       border-bottom: 1px solid var(--light-border-color);
       margin: 0 0 1rem 0;
+    }
+    button {
+      height: 10%;
     }
   }
 }
