@@ -482,9 +482,17 @@ class Shop(BaseAbstractModel):
         super().save(*args, **kwargs)
 
 
+class ShopCurrencyManager(Manager):
+
+    def get_queryset(self):
+        return super().get_queryset().filter(currency__disable=False)
+
+
 class ShopCurrency(BaseAbstractModel):
     class Meta:
         verbose_name_plural = "ShopCurrencies"
+
+    objects = ShopCurrencyManager()
 
     shop: ForeignKey[Shop] = ForeignKey(
         to=Shop,
