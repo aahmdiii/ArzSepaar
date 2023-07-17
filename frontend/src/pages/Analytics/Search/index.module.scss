@@ -11,40 +11,12 @@
 .filterSection {
   display: flex;
   flex-wrap: wrap;
+  gap: 5px;
 }
 
 .buttonSection {
   display: flex;
   flex-wrap: wrap;
-}
-
-.button {
-  @include small-down {
-    padding: 0 7px;
-    margin-bottom: 5px;
-    margin-top: 0;
-  }
-  @include smallMedium;
-
-  border-radius: 8px;
-  border: 1px solid var(--light-border-color);
-  display: flex;
-  align-items: center;
-  color: var(--time);
-  height: 40px;
-  padding: 0 15px;
-  margin: 15px 0 20px 0;
-  transaction: 0.3s all ease-in-out;
-  &:not(:first-child):not(:nth-child(4)) {
-    margin-left: 15px;
-  }
-  &:nth-child(3) {
-    margin-right: 15px;
-  }
-  &:hover {
-    border-color: var(--accent-color);
-    color: var(--accent-color);
-  }
 }
 
 .children {

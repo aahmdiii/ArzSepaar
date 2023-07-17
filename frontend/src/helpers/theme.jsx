@@ -11,6 +11,9 @@ const customTheme = createTheme({
       light: colors.bgGreen,
       dark: colors.success,
     },
+    grey: {
+      main: colors.grey,
+    },
     baGray: {
       main: colors.bgGray,
     },
