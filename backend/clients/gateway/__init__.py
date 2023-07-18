@@ -157,11 +157,8 @@ class GatewayClient:
         result = self.rest.post(url=url, data=data)
         return result
 
-    def update_expired_invoices_and_payments(self) -> None:
+    def update_expired_payments(self) -> None:
         url = "_api/payments/update-expired-date/"
-        self.rest.post(url=url)
-
-        url = "_api/invoices/update-expired-statuses/"
         self.rest.post(url=url)
 
     def update_fees(self) -> None:

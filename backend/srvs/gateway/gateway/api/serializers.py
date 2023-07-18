@@ -202,7 +202,6 @@ class SelfReferralLinkCreateSerializer(ModelSerializer):
 
 class BaseInvoiceSerializer(Serializer):
     id: UUIDField = UUIDField(read_only=True)
-    status: CharField = CharField(source="get_status_display", read_only=True)
     amount: DecimalField = DecimalField(
         source="standard_amount",
         read_only=True,
@@ -282,7 +281,6 @@ class InvoiceSerializer(BaseSerializer):
             "shop",
             "amount",
             "method",
-            "status",
             "description",
             "currency",
         ]
@@ -525,8 +523,7 @@ class PublicInvoiceGeneratePaymentSerializer(Serializer):
 class PublicPaymentSerializer(BaseSerializer):
     invoice_reference: CharField = CharField(source="invoice.reference")
     invoice_description: CharField = CharField(source="invoice.description")
-    invoice_status: CharField = CharField(
-        source="invoice.get_status_display",
+    status: CharField = CharField(
         read_only=True,
     )
     coin_code: CharField = CharField(source="currency.coin.code")
@@ -549,7 +546,7 @@ class PublicPaymentSerializer(BaseSerializer):
             "address",
             "invoice_reference",
             "invoice_description",
-            "invoice_status",
+            "status",
             "coin_code",
             "network_name",
             "amount",
@@ -724,46 +721,6 @@ class SelfInvoiceSerializer(ProviderInvoiceSerializer):
     pass
 
 
-class SelfTempInvoiceSerializer(Serializer):
-    shop_name: CharField = CharField(source="shop.name")
-    order_id: CharField = CharField(default="")
-    order_token: CharField = CharField(default="")
-    order_description: CharField = CharField(source="description")
-    invoice_id: UUIDField = UUIDField(source="id")
-    invoice_currency: CharField = CharField(source="currency.name")
-    invoice_amount: DecimalField = DecimalField(
-        source="standard_amount",
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=ROUND_DECIMAL,
-    )
-    invoice_reference: CharField = CharField(source="reference")
-    invoice_status: CharField = CharField(source="standard_status")
-    payment_address: CharField = CharField()
-    payment_currency: CharField = CharField(source="payment_currency_name")
-    payment_amount: DecimalField = DecimalField(
-        source="payment_standard_amount",
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=ROUND_DECIMAL,
-    )
-    payment_received_amount: DecimalField = DecimalField(
-        source="payment_standard_received_amount",
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=ROUND_DECIMAL,
-    )
-    payment_outcome_amount: DecimalField = DecimalField(
-        source="payment_standard_outcome_amount",
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=ROUND_DECIMAL,
-    )
-    payment_rate: DecimalField = DecimalField(
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=ROUND_DECIMAL,
-    )
-    created_at: DateTimeField = DateTimeField()
-    modified_at: DateTimeField = DateTimeField()
-    deposited_at: DateTimeField = DateTimeField()
-
-
 class SelfPaymentSerializer(BaseInvoiceSerializer):
     created_at: DateTimeField = DateTimeField(read_only=True)
     modified_at: DateTimeField = DateTimeField(read_only=True)
@@ -803,35 +760,7 @@ class SelfPaymentSerializer(BaseInvoiceSerializer):
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
     )
-    invoice_status: CharField = CharField(source="invoice.standard_status")
-
-
-class SelfWithdrawalSerializer(ModelSerializer):
-    date: DateTimeField = DateTimeField(source="created_at", read_only=True)
-    reference: CharField = CharField(source="external_reference", read_only=True)
-    crypto_amount: IntegerField = IntegerField(read_only=True)
-    status: IntegerField = IntegerField(read_only=True)
-    transaction_hash: CharField = CharField(read_only=True)
-    delivered_at: DateTimeField = DateTimeField(read_only=True)
-    address: RegexField = RegexField("^[a-zA-Z1-9]{20,100}$")
-
-    class Meta:
-        model = Withdrawal
-        fields = [
-            *BaseSerializer.Meta.fields,
-            "reference",
-            "fiat_amount",
-            "status",
-            "date",
-            "network",
-            "currency",
-            "shop",
-            "address",
-            "crypto_amount",
-            "transaction_hash",
-            "delivered_at",
-            "note",
-        ]
+    status: CharField = CharField(source="standard_status")
 
 
 # endregion

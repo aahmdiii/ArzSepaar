@@ -663,19 +663,6 @@ class Currency(BaseAbstractModel):
 
 
 class InvoiceManager(Manager):
-    def update_expired_statuses(self):
-        now = timezone.now()
-        ago = now - timedelta(minutes=60)
-
-        invoices = self.get_queryset().filter(
-            created_at__lt=ago,
-            status=Invoice.Status.NEW,
-        )
-
-        for invoice in invoices:
-            invoice.status = Invoice.Status.EXPIRED
-            invoice.save()
-
     def get_by_natural_key(self, address: str) -> Model:
         return self.get(address=address)
 
@@ -685,22 +672,6 @@ class Invoice(BaseAbstractModel):
         ONLINE: int = 1
         MANUAL: int = 2
         MOCK: int = 3
-
-    class Status(IntegerChoices):
-        NEW: int = 1
-        PENDING: int = 2
-        CONFIRMING: int = 3
-        EXPIRED: int = 4
-        COMPLETED: int = 5
-        REJECTED: int = 6
-        REFUNDING: int = 7
-        REFUNDED: int = 8
-        CANCELED: int = 9
-        DELAYED: int = 10
-        UNDERPAID: int = 11
-        OVERPAID: int = 12
-        MULTIPLE: int = 13
-        RESOLVED: int = 14
 
     shop: ForeignKey[Shop] = ForeignKey(
         to=Shop,
@@ -715,11 +686,6 @@ class Invoice(BaseAbstractModel):
     )
     method: SmallIntegerField[int] = SmallIntegerField(
         choices=Method.choices,
-    )
-    status: SmallIntegerField[int] = SmallIntegerField(
-        choices=Status.choices,
-        default=Status.NEW,
-        db_index=True,
     )
     underpaid_threshold: DecimalField[Decimal] = DecimalField(
         max_digits=PERCENTAGE_MAX_DIGITS,
@@ -774,15 +740,6 @@ class Invoice(BaseAbstractModel):
 
         self.publish()
 
-    @property
-    def standard_status(self) -> str:
-        status = None
-        for choose in self.Status.choices:
-            value, name = choose
-            if value == self.status:
-                status = name.upper()
-        return status
-
     def publish(self):
         if self.method == Invoice.Method.MOCK:
             return
@@ -805,7 +762,7 @@ class Invoice(BaseAbstractModel):
                 "invoice_currency": self.currency.name,
                 "invoice_amount": self.standard_amount,
                 "invoice_reference": self.reference,
-                "invoice_status": self.standard_status,
+                "invoice_status": self.payment.standard_status,
                 "payment_address": self.payment_address,
                 "payment_currency": self.payment_currency_name,
                 "payment_amount": self.payment_standard_amount,
@@ -819,44 +776,6 @@ class Invoice(BaseAbstractModel):
         }
 
         hooker.publish_hook(hook)
-
-    def update_status(self):
-        deposits = self.payment.transactions.filter(
-            type__in=(Transaction.Type.DEPOSIT, Transaction.Type.MANUAL_TRANSFER),
-        )
-        if self.payment_rejected_at:
-            self.status = Invoice.Status.REJECTED
-        elif not self.payment_confirmed_at and deposits.exists():
-            self.status = Invoice.Status.CONFIRMING
-        elif self.payment_confirmed_at:
-            first_deposit_date = deposits.aggregate(Min("block_date"))[
-                "block_date__min"
-            ]
-            deposit_count = deposits.aggregate(Count("block_date"))["block_date__count"]
-
-            overpaid = self.payment_received_amount > (
-                self.payment.amount + (self.payment.amount * self.overpaid_threshold)
-            )
-            underpaid = self.payment_received_amount < (
-                self.payment.amount - (self.payment.amount * self.underpaid_threshold)
-            )
-            delayed = first_deposit_date > self.payment.due_date
-            multiple = deposit_count > 1
-
-            if delayed:
-                self.status = Invoice.Status.DELAYED
-            elif multiple:
-                self.status = Invoice.Status.MULTIPLE
-            elif underpaid:
-                self.status = Invoice.Status.UNDERPAID
-            elif overpaid:
-                self.status = Invoice.Status.OVERPAID
-            else:
-                self.status = Invoice.Status.COMPLETED
-        elif hasattr(self, "payment") and self.payment.due_date < timezone.now():
-            self.status = Invoice.Status.EXPIRED
-
-        self.save()
 
     @property
     def standard_amount(self) -> float:
@@ -990,6 +909,7 @@ class PaymentManager(Manager):
 
         for payment in payments:
             payment.expired_at = now
+            payments.status = Payment.Status.EXPIRED
             payment.save()
 
 
@@ -998,6 +918,21 @@ class Payment(BaseAbstractModel):
         ONLINE: int = 1
         MANUAL: int = 2
         MOCK: int = 3
+
+    class Status(IntegerChoices):
+        PENDING: int = 2
+        CONFIRMING: int = 3
+        EXPIRED: int = 4
+        COMPLETED: int = 5
+        REJECTED: int = 6
+        REFUNDING: int = 7
+        REFUNDED: int = 8
+        CANCELED: int = 9
+        DELAYED: int = 10
+        UNDERPAID: int = 11
+        OVERPAID: int = 12
+        MULTIPLE: int = 13
+        RESOLVED: int = 14
 
     invoice: OneToOneField[Invoice] = OneToOneField(
         to=Invoice,
@@ -1039,6 +974,12 @@ class Payment(BaseAbstractModel):
     )
     confirmed_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
     rejected_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
+
+    status: SmallIntegerField[int] = SmallIntegerField(
+        choices=Status.choices,
+        default=Status.PENDING,
+        db_index=True,
+    )
 
     objects = PaymentManager()
 
@@ -1224,7 +1165,7 @@ class Payment(BaseAbstractModel):
                 transaction.save()
 
                 self.invoice.method = Invoice.Method.MANUAL
-                self.invoice.status = Invoice.Status.RESOLVED
+                self.status = Payment.Status.RESOLVED
                 self.invoice.save()
 
                 self.method = Payment.Method.MANUAL
@@ -1381,12 +1322,7 @@ class Payment(BaseAbstractModel):
                     f"({self.standard_fee:.8f} {invoice.currency.coin.code})",
                 )
 
-            # When we have a payment for our invoice we change it status from
-            # "NEW" to "PENDING"
-            invoice.status = Invoice.Status.PENDING
-            invoice.save()
-
-        invoice.update_status()
+        self.update_status()
         super().save(*args, **kwargs)
 
     @staticmethod
@@ -1527,6 +1463,53 @@ class Payment(BaseAbstractModel):
 
             return fee
 
+    def update_status(self):
+        deposits = self.transactions.filter(
+            type__in=(Transaction.Type.DEPOSIT, Transaction.Type.MANUAL_TRANSFER),
+        )
+        if self.received_amount:
+            self.status = Payment.Status.REJECTED
+        elif not self.confirmed_at and deposits.exists():
+            self.status = Payment.Status.CONFIRMING
+        elif self.confirmed_at:
+            first_deposit_date = deposits.aggregate(Min("block_date"))[
+                "block_date__min"
+            ]
+            deposit_count = deposits.aggregate(Count("block_date"))["block_date__count"]
+
+            overpaid = self.received_amount > (
+                self.amount + (self.amount * self.invoice.overpaid_threshold)
+            )
+            underpaid = self.received_amount < (
+                self.amount - (self.amount * self.invoice.underpaid_threshold)
+            )
+            delayed = first_deposit_date > self.due_date
+            multiple = deposit_count > 1
+
+            if delayed:
+                self.status = Payment.Status.DELAYED
+            elif multiple:
+                self.status = Payment.Status.MULTIPLE
+            elif underpaid:
+                self.status = Payment.Status.UNDERPAID
+            elif overpaid:
+                self.status = Payment.Status.OVERPAID
+            else:
+                self.status = Payment.Status.COMPLETED
+        elif hasattr(self, "payment") and self.due_date < timezone.now():
+            self.status = Payment.Status.EXPIRED
+
+        self.save()
+
+    @property
+    def standard_status(self) -> str:
+        status = None
+        for choose in self.Status.choices:
+            value, name = choose
+            if value == self.status:
+                status = name.upper()
+        return status
+
 
 class Transaction(BaseAbstractModel):
     class Type(IntegerChoices):
@@ -1608,7 +1591,7 @@ class Transaction(BaseAbstractModel):
 
             super().save(*args, **kwargs)
 
-            self.payment.invoice.update_status()
+            self.payment.update_status()
         else:
             super().save(*args, **kwargs)
 

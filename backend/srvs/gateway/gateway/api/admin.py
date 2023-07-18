@@ -111,24 +111,12 @@ class InvoiceAdmin(admin.ModelAdmin):
         "standard_amount",
         "payment_currency_name",
         "payment_standard_received_amount",
-        "status",
         "created_at",
         "payment_link",
     )
-    list_filter = ("currency", "status")
+    list_filter = ("currency",)
     search_fields = ("reference",)
     ordering = ("-created_at",)
-    actions = [
-        "update_status",
-    ]
-
-    @admin.action(description="update status")
-    def update_status(self, request, queryset: QuerySet):
-        _ = request
-        del request
-
-        for invoice in queryset:
-            invoice.update_status()
 
     def payment_link(self, obj):
         return format_html(
@@ -173,6 +161,7 @@ class PaymentAdmin(admin.ModelAdmin):
         "loan_transactions",
         "repay_transactions",
         "manual_transfer",
+        "update_status",
     ]
 
     def deposit_link(self, obj: Payment):
@@ -317,6 +306,14 @@ class PaymentAdmin(admin.ModelAdmin):
             "admin/manual_transfer.html",
             context={"payment": queryset.first()},
         )
+
+    @admin.action(description="update status")
+    def update_status(self, request, queryset: QuerySet):
+        _ = request
+        del request
+
+        for payment in queryset:
+            payment.update_status()
 
 
 @admin.register(Network)

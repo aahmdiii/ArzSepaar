@@ -30,9 +30,7 @@ from backend.srvs.gateway.gateway.api.views import (
     SelfReferralLinkViewSet,
     SelfSessionViewSet,
     SelfShopViewSet,
-    SelfTempInvoiceViewSet,
     SelfUserViewSet,
-    SelfWithdrawalViewSet,
     TransactionViewSet,
     WithdrawalViewSet,
 )
@@ -78,9 +76,7 @@ self_router.register(r"referrals", SelfReferralLinkViewSet, basename="self_refer
 self_router.register(r"sessions", SelfSessionViewSet, basename="self_sessions")
 self_router.register(r"shops", SelfShopViewSet, basename="self_shops")
 self_router.register(r"invoices", SelfInvoiceViewSet, basename="self_invoices")
-self_router.register(r"temp_invoices", SelfTempInvoiceViewSet, basename="self_temp_invoices")
 self_router.register(r"payments", SelfPaymentViewSet, basename="self_payments")
-self_router.register(r"withdrawals", SelfWithdrawalViewSet, basename="self_withdrawals")
 
 provider_router.register(
     "invoices", ProviderInvoiceViewSet, basename="provider_invoices",

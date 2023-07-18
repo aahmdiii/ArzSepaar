@@ -4,12 +4,10 @@ from collections import OrderedDict
 from datetime import timedelta
 
 # TODO: Replace Django exceptions with DRF ones
-from django.core.exceptions import ObjectDoesNotExist, ValidationError
+from django.core.exceptions import ValidationError
 from django.core.management import call_command
 from django.db.models import (
-    Q,
     QuerySet,
-    Sum,
 )
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404
@@ -20,7 +18,6 @@ from rest_framework.authtoken.models import Token
 from rest_framework.decorators import action
 from rest_framework.filters import OrderingFilter
 from rest_framework.mixins import (
-    CreateModelMixin,
     ListModelMixin,
     RetrieveModelMixin,
     UpdateModelMixin,
@@ -53,7 +50,6 @@ from backend.srvs.gateway.gateway.api.exceptions import (
     Duplicate,
     EmptyWebhook,
     GenerateInvoiceForDeactivatedShop,
-    ServiceUnavailable,
 )
 from backend.srvs.gateway.gateway.api.models import (
     Block,
@@ -114,10 +110,8 @@ from backend.srvs.gateway.gateway.api.serializers import (
     SelfShopTotalInvoicesDigestSerializer,
     SelfShopTotalInvoicesPerDayOutputSerializer,
     SelfShopWithPasswordSerializer,
-    SelfTempInvoiceSerializer,
     SelfUpdateUserSerializer,
     SelfUserSerializer,
-    SelfWithdrawalSerializer,
     SessionSerializer,
     TransactionSerializer,
     UserSerializer,
@@ -127,8 +121,6 @@ from backend.srvs.gateway.gateway.api.serializers import (
 from backend.srvs.gateway.gateway.api.settings import (
     COIN_MARKET_CAP_API_URL,
     COIN_MARKET_CAP_SECRET_KEY,
-    DISABLE_WITHDRAW,
-    PRICE_DECIMALS,
     RABBIT_URL,
     WITHDRAW_RABBIT_QUEUE,
 )
@@ -144,53 +136,6 @@ coin_market_cap = CoinMarketCapAdapter(
     coin_market_cap_api_url=COIN_MARKET_CAP_API_URL,
     coin_market_cap_secret_key=COIN_MARKET_CAP_SECRET_KEY,
 )
-
-
-def calculate_total_transactions_income(shop_id: str) -> int:
-    # check shop validation
-    get_object_or_404(Shop, id=shop_id)
-
-    # invoices
-    invoices: list[Invoice] = Invoice.objects.prefetch_related("payment").filter(
-        shop=shop_id,
-    )
-    invoices_total_worth = 0
-    for invoice in invoices:
-        if not hasattr(invoice, "payment"):
-            continue
-
-        payment: Payment = invoice.payment
-        rate = payment.rate
-        fee_crypto = payment.fee
-        received_crypto = payment.received_amount
-        if received_crypto > 0:
-            invoices_total_worth += (
-                                        (received_crypto - fee_crypto) / 10 ** payment.currency.coin.decimals
-                                    ) / rate
-
-    invoices_total_worth_int: int
-    if invoices_total_worth is None:
-        invoices_total_worth_int = 0
-    else:
-        invoices_total_worth_int = invoices_total_worth
-
-    # withdrawals
-    countable_withdrawals = Withdrawal.objects.filter(
-        ~Q(status=Invoice.Status.EXPIRED) and Q(shop=shop_id),
-    )
-    withdrawals_total_worth = countable_withdrawals.aggregate(Sum("fiat_amount"))[
-        "fiat_amount__sum"
-    ]
-
-    withdrawals_total_worth_int: int
-    if withdrawals_total_worth is None:
-        withdrawals_total_worth_int = 0
-    else:
-        withdrawals_total_worth /= 10 ** PRICE_DECIMALS
-        withdrawals_total_worth_int = withdrawals_total_worth
-
-    balance = invoices_total_worth_int - withdrawals_total_worth_int
-    return balance
 
 
 # endregion
@@ -233,36 +178,6 @@ class CoinViewSet(ModelViewSet):
 class InvoiceViewSet(ModelViewSet):
     queryset = Invoice.objects.all()
     serializer_class = InvoiceSerializer
-
-    @action(
-        methods=["post"],
-        detail=False,
-        serializer_class=EmptySerializer,
-        url_path="update-expired-statuses",
-    )
-    def update_expired_statuses(self, request: Request) -> Response:
-        _ = request
-        del request
-
-        Invoice.objects.update_expired_statuses()
-        return Response(status=status.HTTP_204_NO_CONTENT)
-
-    @action(
-        methods=["post"],
-        detail=False,
-        url_path="update-statuses",
-        serializer_class=EmptySerializer,
-    )
-    def update_statuses(self, request: Request) -> Response:
-        _ = request
-        del request
-
-        payments = Payment.objects.filter(due_date__lt=timezone.now())
-        for payment in payments:
-            invoice = payment.invoice
-            invoice.update_status()
-
-        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class CurrencyViewSet(ModelViewSet):
@@ -356,6 +271,22 @@ class PaymentViewSet(ModelViewSet):
 
         payment: Payment = Payment.objects.get(pk=pk)
         payment.repay()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+    @action(
+        methods=["post"],
+        detail=False,
+        url_path="update-statuses",
+        serializer_class=EmptySerializer,
+    )
+    def update_statuses(self, request: Request) -> Response:
+        _ = request
+        del request
+
+        payments = Payment.objects.filter(due_date__lt=timezone.now())
+        for payment in payments:
+            payment.update_status()
+
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
@@ -741,7 +672,7 @@ class SelfInvoiceViewSet(ReadOnlyModelViewSet):
         "shop": ["exact"],
         "payment__currency__coin__code": ["exact"],
         "payment__address": ["exact"],
-        "status": ["exact"],
+        "payment__status": ["exact"],
         "payment__currency": ["exact"],
         "created_at": ["gt", "lt"],
         "reference": ["exact"],
@@ -779,16 +710,6 @@ class SelfInvoiceViewSet(ReadOnlyModelViewSet):
         return response
 
 
-class SelfTempInvoiceViewSet(ReadOnlyModelViewSet):
-    permission_classes = [IsAuthenticated]
-    throttle_scope = "self"
-    queryset = Invoice.objects.all()
-    serializer_class = SelfTempInvoiceSerializer
-
-    def get_queryset(self) -> QuerySet:
-        return self.queryset.filter(shop__owner=self.request.user.pk)
-
-
 class SelfPaymentViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated]
     throttle_scope = "self"
@@ -799,7 +720,7 @@ class SelfPaymentViewSet(ReadOnlyModelViewSet):
         "invoice__shop": ["exact"],
         "currency__coin__code": ["exact"],
         "address": ["exact"],
-        "invoice__status": ["exact"],
+        "status": ["exact"],
         "currency": ["exact"],
         "created_at": ["gt", "lt"],
         "invoice__reference": ["exact"],
@@ -1110,94 +1031,6 @@ class SelfShopViewSet(
         return Response(validated_data)
 
 
-class SelfWithdrawalViewSet(
-    RetrieveModelMixin,
-    ListModelMixin,
-    CreateModelMixin,
-    GenericViewSet,
-):
-    permission_classes = [IsAuthenticated]
-    throttle_scope = "self"
-    queryset = Withdrawal.objects.all()
-    serializer_class = SelfWithdrawalSerializer
-    filter_backends = [OrderingFilter, DjangoFilterBackend]
-    filterset_fields = {
-        "shop__name": ["exact"],
-        "shop": ["exact"],
-        "network": ["exact"],
-        "network__name": ["exact"],
-        "currency": ["exact"],
-        "currency__name": ["exact"],
-        "created_at": ["gt", "lt"],
-        "external_reference": ["exact"],
-        "status": ["exact"],
-    }
-    ordering_fields = ["created_at"]
-
-    def get_queryset(self) -> QuerySet:
-        return self.queryset.filter(shop__owner=self.request.user.pk)
-
-    def create(self, request, *args, **kwargs):
-        if DISABLE_WITHDRAW:
-            raise ServiceUnavailable
-
-        serializer = SelfWithdrawalSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-
-        shop = serializer.validated_data["shop"]
-        currency = serializer.validated_data["currency"]
-        network = serializer.validated_data["network"]
-
-        # check network validation
-        try:
-            currency.networks.get(id=network.id)
-        except ObjectDoesNotExist:
-            raise ValidationError(
-                message=f"{network.name} network is not valid for selected currency",
-            )
-
-        # check shop validation
-        try:
-            # TODO: Improve this logic
-            shops = request.user.shops
-            shops.get(id=shop.id)
-        except ObjectDoesNotExist:
-            raise ValidationError(message=f"{shop.name} shop does not belong to you")
-
-        # calculate expected_crypto
-        input_fiat_amount = serializer.validated_data["fiat_amount"]
-        serializer.validated_data["fiat_amount"] *= 10 ** PRICE_DECIMALS
-        expected_amount = (
-            serializer.validated_data["fiat_amount"]
-            / currency.coin.price
-            * 10 ** currency.decimals
-        )
-        serializer.validated_data["expected_crypto"] = expected_amount
-
-        # check withdraw validation wrt balance
-        # TODO: change this for support multiple balance
-        balance = calculate_total_transactions_income(shop_id=shop.id)
-        if input_fiat_amount > balance:
-            raise ValidationError("Withdraw value cannot be more than balance")
-
-        serializer.validated_data["expected_crypto"] = expected_amount
-        withdrawal = serializer.save()
-
-        real_expected_amount = expected_amount / 10 ** currency.decimals
-        # add to queue to be processed by binance
-        withdraw_queue.publish(
-            {
-                "withdrawal_id": str(withdrawal.id),
-                "currency": currency.name,
-                "network": network.name,
-                "amount": round(real_expected_amount, currency.decimals),
-                "address": serializer.validated_data["address"],
-            },
-        )
-
-        return Response(serializer.data)
-
-
 # endregion
 
 
@@ -1214,7 +1047,7 @@ class ProviderInvoiceViewSet(ReadOnlyModelViewSet):
         "shop": ["exact"],
         "payment__currency__coin__code": ["exact"],
         "payment__address": ["exact"],
-        "status": ["exact"],
+        "payment__status": ["exact"],
         "payment__currency": ["exact"],
         "created_at": ["gt", "lt"],
     }

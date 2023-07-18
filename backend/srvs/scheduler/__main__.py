@@ -10,7 +10,7 @@ gateway = GatewayClient(api_url=GATEWAY_URL)
 def main():
     while True:
         try:
-            gateway.update_expired_invoices_and_payments()
+            gateway.update_expired_payments()
             log.info("orders and payments has been updated")
         except Exception as e:
             log.error(e)
