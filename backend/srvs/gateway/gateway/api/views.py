@@ -11,7 +11,6 @@ from django.db.models import (
 )
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404
-from django.utils import timezone
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import status
 from rest_framework.authtoken.models import Token
@@ -271,22 +270,6 @@ class PaymentViewSet(ModelViewSet):
 
         payment: Payment = Payment.objects.get(pk=pk)
         payment.repay()
-        return Response(status=status.HTTP_204_NO_CONTENT)
-
-    @action(
-        methods=["post"],
-        detail=False,
-        url_path="update-statuses",
-        serializer_class=EmptySerializer,
-    )
-    def update_statuses(self, request: Request) -> Response:
-        _ = request
-        del request
-
-        payments = Payment.objects.filter(due_date__lt=timezone.now())
-        for payment in payments:
-            payment.update_status()
-
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 

@@ -524,6 +524,7 @@ class PublicPaymentSerializer(BaseSerializer):
     invoice_reference: CharField = CharField(source="invoice.reference")
     invoice_description: CharField = CharField(source="invoice.description")
     status: CharField = CharField(
+        source="get_status_display",
         read_only=True,
     )
     coin_code: CharField = CharField(source="currency.coin.code")

@@ -313,7 +313,7 @@ class PaymentAdmin(admin.ModelAdmin):
         del request
 
         for payment in queryset:
-            payment.update_status()
+            payment.save()
 
 
 @admin.register(Network)

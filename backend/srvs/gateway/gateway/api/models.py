@@ -738,45 +738,6 @@ class Invoice(BaseAbstractModel):
 
         super().save(*args, **kwargs)
 
-        self.publish()
-
-    def publish(self):
-        if self.method == Invoice.Method.MOCK:
-            return
-        deposited_at = None
-        if self.deposited_at:
-            deposited_at = str(self.deposited_at)
-
-        payment_rate = None
-        if self.payment_rate:
-            payment_rate = float(self.payment_rate)
-
-        hook = {
-            "url": self.shop.webhook_url,
-            "invoice": {
-                "shop_name": self.shop.name,
-                "order_id": self.order_id,
-                "order_description": self.description,
-                "order_token": "",
-                "invoice_id": str(self.id),
-                "invoice_currency": self.currency.name,
-                "invoice_amount": self.standard_amount,
-                "invoice_reference": self.reference,
-                "invoice_status": self.payment.standard_status,
-                "payment_address": self.payment_address,
-                "payment_currency": self.payment_currency_name,
-                "payment_amount": self.payment_standard_amount,
-                "payment_received_amount": self.payment_standard_received_amount,
-                "payment_outcome_amount": self.payment_standard_outcome_amount,
-                "payment_rate": payment_rate,
-                "created_at": str(self.created_at),
-                "modified_at": str(self.modified_at),
-                "deposited_at": deposited_at,
-            },
-        }
-
-        hooker.publish_hook(hook)
-
     @property
     def standard_amount(self) -> float:
         return float(self.amount / (10 ** self.currency.coin.decimals))
@@ -1324,6 +1285,7 @@ class Payment(BaseAbstractModel):
 
         self.update_status()
         super().save(*args, **kwargs)
+        self.publish()
 
     @staticmethod
     def mock(invoice: Invoice) -> Payment:
@@ -1496,10 +1458,8 @@ class Payment(BaseAbstractModel):
                 self.status = Payment.Status.OVERPAID
             else:
                 self.status = Payment.Status.COMPLETED
-        elif hasattr(self, "payment") and self.due_date < timezone.now():
+        elif self.due_date < timezone.now():
             self.status = Payment.Status.EXPIRED
-
-        self.save()
 
     @property
     def standard_status(self) -> str:
@@ -1509,6 +1469,41 @@ class Payment(BaseAbstractModel):
             if value == self.status:
                 status = name.upper()
         return status
+
+    def publish(self):
+        invoice: Invoice = self.invoice
+        if invoice.method == Invoice.Method.MOCK:
+            return
+        deposited_at = None
+        if invoice.deposited_at:
+            deposited_at = str(invoice.deposited_at)
+
+        shop: Shop = self.invoice.shop
+        hook = {
+            "url": shop.webhook_url,
+            "invoice": {
+                "shop_name": shop.name,
+                "order_id": self.invoice.order_id,
+                "order_description": invoice.description,
+                "order_token": "",
+                "invoice_id": str(invoice.id),
+                "invoice_currency": invoice.currency.name,
+                "invoice_amount": invoice.standard_amount,
+                "invoice_reference": invoice.reference,
+                "invoice_status": self.standard_status,
+                "payment_address": self.address,
+                "payment_currency": self.currency.name,
+                "payment_amount": self.standard_amount,
+                "payment_received_amount": self.standard_received_amount,
+                "payment_outcome_amount": self.standard_outcome_amount,
+                "payment_rate": float(self.rate),
+                "created_at": str(self.created_at),
+                "modified_at": str(self.modified_at),
+                "deposited_at": deposited_at,
+            },
+        }
+
+        hooker.publish_hook(hook)
 
 
 class Transaction(BaseAbstractModel):
@@ -1591,7 +1586,7 @@ class Transaction(BaseAbstractModel):
 
             super().save(*args, **kwargs)
 
-            self.payment.update_status()
+            self.payment.save()
         else:
             super().save(*args, **kwargs)
 
