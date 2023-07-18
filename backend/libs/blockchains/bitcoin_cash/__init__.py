@@ -34,10 +34,10 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
     network: Literal["main", "test"] | None
 
     def __init__(
-            self,
-            api_key: str,
-            witness_type: Literal["segwit", "p2sh-segwit"] = None,
-            network: Literal["main", "test"] = "main",
+        self,
+        api_key: str,
+        witness_type: Literal["segwit", "p2sh-segwit"] = None,
+        network: Literal["main", "test"] = "main",
     ) -> None:
         self.api_key = api_key
         self.witness_type = witness_type
@@ -91,7 +91,7 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
         return block
 
     async def send_tx(
-            self, *, priv_key, sender, receiver, amount, currency=None, memo: int = None,
+        self, *, priv_key, sender, receiver, amount, currency=None, memo: int = None,
     ) -> str:
         utxos = self._rest_get(f"v2/utxo/{sender}")
         if len(utxos) == 0:
@@ -143,12 +143,12 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
         return resp
 
     def _create_tx(
-            self,
-            private_key: str,
-            sender: str,
-            receiver: str,
-            amount: int,
-            utxos: dict,
+        self,
+        private_key: str,
+        sender: str,
+        receiver: str,
+        amount: int,
+        utxos: dict,
     ) -> str:
         unspents = []
         ki = Key(wif=private_key, network=self.network)

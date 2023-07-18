@@ -12,11 +12,11 @@ from rest_framework.test import (
     APIClient,
 )
 
-from backend.srvs.gateway.gateway.api.models import User
 from backend.srvs.gateway.gateway.api.models import (
     Shop,
     Invoice,
 )
+from backend.srvs.gateway.gateway.api.models import User
 from backend.srvs.gateway.gateway.api.serializers import SelfShopSerializer
 
 TESTS_DIR = os.path.dirname(os.path.abspath(__file__))

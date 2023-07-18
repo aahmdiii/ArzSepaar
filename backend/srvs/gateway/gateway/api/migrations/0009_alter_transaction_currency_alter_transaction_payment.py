@@ -5,7 +5,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ("api", "0008_referrallink_visited_count"),
     ]
@@ -14,11 +13,13 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name="transaction",
             name="currency",
-            field=models.ForeignKey(on_delete=django.db.models.deletion.RESTRICT, related_name="transactions", to="api.currency"),
+            field=models.ForeignKey(on_delete=django.db.models.deletion.RESTRICT, related_name="transactions",
+                                    to="api.currency"),
         ),
         migrations.AlterField(
             model_name="transaction",
             name="payment",
-            field=models.ForeignKey(on_delete=django.db.models.deletion.RESTRICT, related_name="transactions", to="api.payment"),
+            field=models.ForeignKey(on_delete=django.db.models.deletion.RESTRICT, related_name="transactions",
+                                    to="api.payment"),
         ),
     ]

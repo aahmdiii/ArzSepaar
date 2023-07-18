@@ -69,13 +69,13 @@ class EthereumAdapter(BlockchainAdapterInterface):
     )
 
     def __init__(
-            self,
-            rpc_url: str,
-            rest_url: str,
-            api_key: str,
-            chain_id: int,
-            network: str,
-            fee_wallet: str,
+        self,
+        rpc_url: str,
+        rest_url: str,
+        api_key: str,
+        chain_id: int,
+        network: str,
+        fee_wallet: str,
     ) -> None:
         self.w3 = Web3(Web3.HTTPProvider(rpc_url))
         self.w3.middleware_onion.inject(geth_poa_middleware, layer=0)
@@ -129,14 +129,14 @@ class EthereumAdapter(BlockchainAdapterInterface):
             raise BlockNotFoundError("block not found") from e
 
     async def send_tx(
-            self,
-            *,
-            priv_key: str,
-            sender: str,
-            receiver: str,
-            amount: int,
-            currency: str = "",
-            memo: int = None,
+        self,
+        *,
+        priv_key: str,
+        sender: str,
+        receiver: str,
+        amount: int,
+        currency: str = "",
+        memo: int = None,
     ) -> str:
         account: LocalAccount = self.w3.eth.account.from_key(priv_key)
         gas_price = self.w3.eth.gas_price
@@ -222,7 +222,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
         }
 
     def _generate_contract_tx_dict(
-            self, account: LocalAccount, to: str, value: int, contract_address: str,
+        self, account: LocalAccount, to: str, value: int, contract_address: str,
     ) -> dict:
         contract_address: ChecksumAddress = self.w3.to_checksum_address(
             contract_address,

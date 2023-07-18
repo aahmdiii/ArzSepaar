@@ -71,23 +71,23 @@ class BitcoinAdapter(BlockchainAdapterInterface):
     fee: int = None
 
     def __init__(
-            self,
-            api_key: str,
-            witness_type: Literal["segwit", "p2sh-segwit", "legacy"],
-            network: Literal[
-                "bitcoin",
-                "testnet",
-                "dogecoin",
-                "dogecoin_testnet",
-                "litecoin",
-                "litecoin_testnet",
-                "dash",
-                "dash_testnet",
-            ],
-            base_url: str,
-            rpc_base_url: str,
-            symbol: str,
-            fee: int = None,
+        self,
+        api_key: str,
+        witness_type: Literal["segwit", "p2sh-segwit", "legacy"],
+        network: Literal[
+            "bitcoin",
+            "testnet",
+            "dogecoin",
+            "dogecoin_testnet",
+            "litecoin",
+            "litecoin_testnet",
+            "dash",
+            "dash_testnet",
+        ],
+        base_url: str,
+        rpc_base_url: str,
+        symbol: str,
+        fee: int = None,
     ) -> None:
         self.api_key = api_key
         self.witness_type = witness_type
@@ -161,7 +161,7 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         return block
 
     async def send_tx(
-            self, *, priv_key, sender, receiver, amount, currency=None, memo: int = None,
+        self, *, priv_key, sender, receiver, amount, currency=None, memo: int = None,
     ) -> str:
         utxos = self._rest_get(f"v2/utxo/{sender}")
         if len(utxos) == 0:
@@ -213,12 +213,12 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         return resp
 
     def _create_tx(
-            self,
-            private_key: str,
-            sender: str,
-            receiver: str,
-            amount: int,
-            utxos: dict,
+        self,
+        private_key: str,
+        sender: str,
+        receiver: str,
+        amount: int,
+        utxos: dict,
     ) -> BitcoinTransaction:
         transaction_inputs = []
         ki = HDKey(private_key, network=self.network)
@@ -266,7 +266,7 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         return transaction
 
     def _parse_transaction_rpc(
-            self, transaction: BitcoinTransaction,
+        self, transaction: BitcoinTransaction,
     ) -> list[HashedTransaction] | None:
         hash_ = transaction.txid
         if len(transaction.inputs) > 0 and transaction.inputs[0].address == "":

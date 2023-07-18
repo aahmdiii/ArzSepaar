@@ -4,7 +4,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ("api", "0007_alter_block_created_at_alter_coin_created_at_and_more"),
     ]

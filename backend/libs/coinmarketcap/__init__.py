@@ -40,7 +40,7 @@ class CoinMarketCapAdapter:
 
     def get_currency_price(self, currency: str) -> int:
         if currency == "USDT":
-            return 1 * (10**self.price_decimals)
+            return 1 * (10 ** self.price_decimals)
 
         try:
             currency_with_price = self._get_currency_price(currency)
@@ -57,4 +57,4 @@ class CoinMarketCapAdapter:
             # TODO: raise a custom error
             raise Exception("Price not found")
 
-        return int(price_ * (10**self.price_decimals))
+        return int(price_ * (10 ** self.price_decimals))

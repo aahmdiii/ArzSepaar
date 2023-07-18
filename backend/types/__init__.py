@@ -85,14 +85,14 @@ class BlockchainAdapterInterface(ABC):
     # TODO: we can use a better type for this method
     @abstractmethod
     async def send_tx(
-            self,
-            *,
-            priv_key: str,
-            sender: str,
-            receiver: str,
-            amount: int,
-            currency: str = None,
-            memo: int = None,
+        self,
+        *,
+        priv_key: str,
+        sender: str,
+        receiver: str,
+        amount: int,
+        currency: str = None,
+        memo: int = None,
     ) -> str:
         ...
 

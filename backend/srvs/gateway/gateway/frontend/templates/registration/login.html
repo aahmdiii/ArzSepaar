@@ -12,37 +12,37 @@
         <form class="login-form-wrapper" method="post">
             {% csrf_token %}
             <input
-                    id="id_username"
-                    name="username"
-                    class="arrival"
+                    %}
+                    %}
+                    %}
+                    %}
+                    %}
+                    class="arrival" else endif endif
+                    form.errors
+                    form.username.value id="id_username" if
+                    if
+                    name="username" placeholder="Username" style="border: 2px solid lightcoral" style="border: none"
                     type="text"
-                    placeholder="Username"
-                    {% if form.errors %}
-                    style="border: 2px solid lightcoral"
-                    {% else %}
-                    style="border: none"
-                    {% if form.username.value %}
-                    value="{{ form.username.value }}"
-                    {% endif %}
-                    {% endif %}
+                    value="{{ form.username.value }}" {% {%
+                    {% {% {%
             >
             <div class="login-form-pass-wrapper" id="pass">
                 <input
-                        id="id_password"
-                        name="password"
+                        %}
+                        %}
+                        %}
                         class="arrival"
+                        else
+                        endif form.errors id="id_password" if
+                        name="password"
+                        placeholder="Password" style="border: 2px solid lightcoral" style="border: none"
                         type="password"
-                        placeholder="Password"
-                        {% if form.errors %}
-                        style="border: 2px solid lightcoral"
-                        {% else %}
-                        style="border: none"
-                        {% endif %}
+                        {% {% {%
                 >
                 <div class="eyes-icon">
                     <img class="closed-eye" src="{% static '/registration/eyeClosed.svg' %}" width="20"/>
-                    <img class="opened-eye" src="{% static '/registration/eyeOpened.svg' %}" width="20"
-                         style="display: none"/>
+                    <img class="opened-eye" src="{% static '/registration/eyeOpened.svg' %}" style="display: none"
+                         width="20"/>
                 </div>
             </div>
             {{ form.captcha }}
@@ -55,7 +55,7 @@
                 </div>
             </div>
             {% endif %}
-            <input type="submit" class="login-button" value="Login"/>
+            <input class="login-button" type="submit" value="Login"/>
         </form>
         <div class="redirect-section-wrapper">
             <div class="redirect-tip">

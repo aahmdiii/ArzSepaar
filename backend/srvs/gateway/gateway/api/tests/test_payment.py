@@ -12,8 +12,8 @@ from rest_framework.test import (
     APIClient,
 )
 
-from backend.srvs.gateway.gateway.api.models import User
 from backend.srvs.gateway.gateway.api.models import Payment
+from backend.srvs.gateway.gateway.api.models import User
 from backend.srvs.gateway.gateway.api.serializers import (
     PaymentSerializer,
     PublicPaymentSerializer,

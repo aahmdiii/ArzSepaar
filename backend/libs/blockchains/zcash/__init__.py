@@ -37,9 +37,9 @@ class ZcashAdapter(BlockchainAdapterInterface):
     network: Literal["zcash", "testnet"] | None
 
     def __init__(
-            self,
-            api_key: str,
-            network: Literal["zcash", "testnet"] = "zcash",
+        self,
+        api_key: str,
+        network: Literal["zcash", "testnet"] = "zcash",
     ) -> None:
         self.api_key = api_key
         self.network = network
@@ -96,7 +96,7 @@ class ZcashAdapter(BlockchainAdapterInterface):
         return block
 
     async def send_tx(
-            self, *, priv_key, sender, receiver, amount, currency=None, memo: int = None,
+        self, *, priv_key, sender, receiver, amount, currency=None, memo: int = None,
     ) -> str:
         utxos = self._rest_get(f"v2/utxo/{sender}")
         if len(utxos) == 0:
@@ -148,12 +148,12 @@ class ZcashAdapter(BlockchainAdapterInterface):
         return resp
 
     def _create_tx(
-            self,
-            private_key: str,
-            sender: str,
-            receiver: str,
-            amount: int,
-            utxos: dict,
+        self,
+        private_key: str,
+        sender: str,
+        receiver: str,
+        amount: int,
+        utxos: dict,
     ):
         transaction_inputs = []
         balance = 0

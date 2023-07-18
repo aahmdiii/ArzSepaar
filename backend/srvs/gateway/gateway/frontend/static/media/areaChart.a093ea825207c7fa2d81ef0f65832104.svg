@@ -3,7 +3,7 @@
      xmlns="http://www.w3.org/2000/svg"
      viewBox="0 0 50 50"
      fill="none"
-     stroke="black" >
-<path stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="
+     stroke="black">
+    <path stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="
   M3,44.76c8.76,0,5.84-23.43,12.52-23.43c3.4,0,3.13,2.86,6.71,2.86c8.67,0,7.64-19.41,13.41-19.41c8.23,0,4.02,40.42,11.36,40.42"/>
 </svg>

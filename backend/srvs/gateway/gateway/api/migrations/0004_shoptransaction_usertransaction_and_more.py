@@ -8,7 +8,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ("api", "0003_alter_referrallink_options"),
     ]
@@ -17,28 +16,37 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name="ShopTransaction",
             fields=[
-                ("id", models.UUIDField(db_index=True, default=uuid.uuid4, editable=False, primary_key=True, serialize=False)),
+                ("id", models.UUIDField(db_index=True, default=uuid.uuid4, editable=False, primary_key=True,
+                                        serialize=False)),
                 ("created_at", models.DateTimeField(auto_now_add=True, db_index=True)),
                 ("modified_at", models.DateTimeField(auto_now=True, db_index=True)),
                 ("amount", models.DecimalField(decimal_places=0, max_digits=30)),
                 ("type", models.SmallIntegerField(choices=[(1, "Deposit"), (2, "Withdraw")], db_index=True)),
-                ("currency", models.ForeignKey(on_delete=django.db.models.deletion.RESTRICT, related_name="currencies", to="api.currency")),
-                ("shop", models.ForeignKey(null=True, on_delete=django.db.models.deletion.RESTRICT, related_name="shops", to="api.shop")),
-                ("transaction", models.ForeignKey(null=True, on_delete=django.db.models.deletion.RESTRICT, to="api.transaction")),
+                ("currency", models.ForeignKey(on_delete=django.db.models.deletion.RESTRICT, related_name="currencies",
+                                               to="api.currency")),
+                ("shop",
+                 models.ForeignKey(null=True, on_delete=django.db.models.deletion.RESTRICT, related_name="shops",
+                                   to="api.shop")),
+                ("transaction",
+                 models.ForeignKey(null=True, on_delete=django.db.models.deletion.RESTRICT, to="api.transaction")),
             ],
         ),
         migrations.CreateModel(
             name="UserTransaction",
             fields=[
-                ("id", models.UUIDField(db_index=True, default=uuid.uuid4, editable=False, primary_key=True, serialize=False)),
+                ("id", models.UUIDField(db_index=True, default=uuid.uuid4, editable=False, primary_key=True,
+                                        serialize=False)),
                 ("created_at", models.DateTimeField(auto_now_add=True, db_index=True)),
                 ("modified_at", models.DateTimeField(auto_now=True, db_index=True)),
                 ("amount", models.DecimalField(decimal_places=0, max_digits=30)),
                 ("type", models.SmallIntegerField(choices=[(1, "Deposit"), (2, "Withdraw")], db_index=True)),
                 ("level", models.SmallIntegerField(blank=True, null=True)),
                 ("email", models.EmailField(blank=True, max_length=254, null=True)),
-                ("transaction", models.ForeignKey(null=True, on_delete=django.db.models.deletion.RESTRICT, to="api.transaction")),
-                ("user", models.ForeignKey(null=True, on_delete=django.db.models.deletion.RESTRICT, related_name="users", to=settings.AUTH_USER_MODEL)),
+                ("transaction",
+                 models.ForeignKey(null=True, on_delete=django.db.models.deletion.RESTRICT, to="api.transaction")),
+                ("user",
+                 models.ForeignKey(null=True, on_delete=django.db.models.deletion.RESTRICT, related_name="users",
+                                   to=settings.AUTH_USER_MODEL)),
             ],
             options={
                 "unique_together": {("transaction", "user")},

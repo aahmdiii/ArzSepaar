@@ -75,7 +75,7 @@ class TronAdapter(BlockchainAdapterInterface):
             raise BlockNotFoundError("block not found") from e
 
     async def send_tx(
-            self, *, priv_key, sender, receiver, amount, currency=None, memo: int = None,
+        self, *, priv_key, sender, receiver, amount, currency=None, memo: int = None,
     ):
         private_key_obj = PrivateKey.fromhex(hex_str=priv_key)
 
@@ -108,10 +108,10 @@ class TronAdapter(BlockchainAdapterInterface):
         return tx_hash
 
     def _create_trx_transfer(
-            self,
-            sender: str,
-            receiver: str,
-            amount: int,
+        self,
+        sender: str,
+        receiver: str,
+        amount: int,
     ) -> TransactionBuilder:
         account_resource = self.client.get_account_resource(sender)
         free_net_limit = account_resource["freeNetLimit"]
@@ -132,11 +132,11 @@ class TronAdapter(BlockchainAdapterInterface):
         return tx
 
     def _create_contract_transfer(
-            self,
-            sender: str,
-            receiver: str,
-            amount: int,
-            token: str,
+        self,
+        sender: str,
+        receiver: str,
+        amount: int,
+        token: str,
     ) -> TransactionBuilder:
         contract_address = CONTRACT_ADDRESSES.get(token)
         if contract_address is None:
@@ -249,9 +249,9 @@ class TronAdapter(BlockchainAdapterInterface):
             status = tx["ret"][0]["contractRet"]
             energy_usage = tx.get("energy_usage_total", 0)
             condition = (
-                    energy_usage > 0
-                    and contract_address == to_hex_address(contract_address)
-                    and status == "SUCCESS"
+                energy_usage > 0
+                and contract_address == to_hex_address(contract_address)
+                and status == "SUCCESS"
             )
             if condition:
                 fees.append(energy_usage)

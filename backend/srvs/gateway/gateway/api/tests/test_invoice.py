@@ -12,11 +12,11 @@ from rest_framework.test import (
     APIClient,
 )
 
-from backend.srvs.gateway.gateway.api.models import User
 from backend.srvs.gateway.gateway.api.models import (
     Currency,
     Invoice,
 )
+from backend.srvs.gateway.gateway.api.models import User
 
 TESTS_DIR = os.path.dirname(os.path.abspath(__file__))
 TEST_DATA_DIR = os.path.join(TESTS_DIR, 'test_data')

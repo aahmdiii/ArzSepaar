@@ -15,10 +15,10 @@
     <p>
         Currency:{{ payment.currency.name }}
     </p>
-    Transaction ID:<input type="text" name="tx_id"/>
-    <input type="hidden" name="_selected_action" value="{{ payment.pk }}" />
+    Transaction ID:<input name="tx_id" type="text"/>
+    <input name="_selected_action" type="hidden" value="{{ payment.pk }}"/>
 
-    <input type="hidden" name="action" value="manual_transfer"/>
-    <input type="submit" name="apply" value="Submit"/>
+    <input name="action" type="hidden" value="manual_transfer"/>
+    <input name="apply" type="submit" value="Submit"/>
 </form>
 {% endblock %}

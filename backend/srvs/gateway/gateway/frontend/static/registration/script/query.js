@@ -1,20 +1,20 @@
-$( document ).ready(function() {
-    for(const item of ['#pass','#pass1','#pass2']) {
+$(document).ready(function () {
+    for (const item of ['#pass', '#pass1', '#pass2']) {
         $(item).on('click', '.eyes-icon', function () {
             const icons = $(`${item} .eyes-icon`);
             switch ($(item).children('input').attr('type')) {
                 case 'password': {
                     icons.children('.closed-eye').toggle();
                     icons.children('.opened-eye').toggle();
-                    $(`${item} input`).attr('type','text');
+                    $(`${item} input`).attr('type', 'text');
                 }
-                break;
+                    break;
                 case 'text': {
                     icons.children('.opened-eye').toggle();
                     icons.children('.closed-eye').toggle();
-                    $(`${item} input`).attr('type','password');
+                    $(`${item} input`).attr('type', 'password');
                 }
-                break;
+                    break;
             }
         });
     }

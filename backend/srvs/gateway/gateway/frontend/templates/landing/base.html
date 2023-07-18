@@ -5,19 +5,20 @@
 <head>
     <meta charset="UTF-8"/>
     <title>Global payment system</title>
-    <meta http-equiv="content-type" content="text/html;charset=UTF-8"/>
-    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, maximum-scale=1.0"/>
-    <meta name="format-detection" content="telephone=no"/>
-    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
-    <link rel="icon" href="{% static 'favicon.svg' %}" type="image/x-icon"/>
-    <link rel="stylesheet" href="{% static 'landing/styles.css' %}">
+    <meta content="text/html;charset=UTF-8" http-equiv="content-type"/>
+    <meta content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, maximum-scale=1.0"
+          name="viewport"/>
+    <meta content="telephone=no" name="format-detection"/>
+    <meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+    <link href="{% static 'favicon.svg' %}" rel="icon" type="image/x-icon"/>
+    <link href="{% static 'landing/styles.css' %}" rel="stylesheet">
 </head>
 <body>
 <div class="layout">
     <div class="layout__header">
         <div class="header header_standalone">
             <div class="header__logo">
-                <a href="{% url 'home' %}" class="logo">
+                <a class="logo" href="{% url 'home' %}">
                     <div class="logo__text"></div>
                 </a>
             </div>
@@ -28,13 +29,13 @@
                             <div class="nav__bars"></div>
                         </div>
                         <div class="nav__links">
-                            <a href="{% url 'services' %}" class="nav__link">
+                            <a class="nav__link" href="{% url 'services' %}">
                                 {% block our_services %}{% endblock %}
                             </a>
-                            <a href="{% url 'contacts' %}" class="nav__link">
+                            <a class="nav__link" href="{% url 'contacts' %}">
                                 {% block contacts %}{% endblock %}
                             </a>
-                            <a href="/api/" class="nav__link">
+                            <a class="nav__link" href="/api/">
                                 {% block api %}{% endblock %}
                             </a>
                         </div>
@@ -61,7 +62,7 @@
                 </div>
             </div>
             <div class="header__login">
-                <a href="/login/" class="btn btn_login">{% block link_text %}{% endblock %}</a>
+                <a class="btn btn_login" href="/login/">{% block link_text %}{% endblock %}</a>
             </div>
         </div>
     </div>
@@ -130,32 +131,32 @@
                     </div>
                     <div class="footer__nav">
                         <div class="footer__nav-link">
-                            <a href="{% url 'aml' %}" class="footer__link">
+                            <a class="footer__link" href="{% url 'aml' %}">
                                 Terms of Service
                             </a>
                         </div>
                         <div class="footer__nav-link">
-                            <a href="{% url 'pdp' %}" class="footer__link">
+                            <a class="footer__link" href="{% url 'pdp' %}">
                                 Privacy Policy
                             </a>
                         </div>
                         <div class="footer__nav-link">
-                            <a href="{% url 'cmp' %}" class="footer__link">
+                            <a class="footer__link" href="{% url 'cmp' %}">
                                 Complaint Management Policy
                             </a>
                         </div>
                         <div class="footer__nav-link">
-                            <a href="{% url 'pdp' %}" class="footer__link">
+                            <a class="footer__link" href="{% url 'pdp' %}">
                                 Personal Data Processing
                             </a>
                         </div>
                         <div class="footer__nav-link">
-                            <a href="{% url 'aml' %}" class="footer__link">
+                            <a class="footer__link" href="{% url 'aml' %}">
                                 AML Policy
                             </a>
                         </div>
                     </div>
-                    <a href="https://solargroup.pro" target="_blank" class="footer__content-mercurius"></a>
+                    <a class="footer__content-mercurius" href="https://solargroup.pro" target="_blank"></a>
                 </div>
             </div>
         </div>

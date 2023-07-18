@@ -38,7 +38,7 @@ body {
 
 .main-content-container {
     width: 100%;
-    min-height: calc(95vh - ( 49px + 61px ));
+    min-height: calc(95vh - (49px + 61px));
     display: flex;
     flex-direction: column;
     justify-content: center;
