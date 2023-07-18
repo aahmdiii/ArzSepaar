@@ -1,15 +1,15 @@
 import React from 'react';
+import { Checkbox, FormControlLabel } from '@mui/material';
 import PropTypes from 'prop-types';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCheckCircle, faCircle } from '@fortawesome/free-solid-svg-icons';
-import { StyledCheckbox, StyledFormControlLabel } from './styled';
 
 export default function CheckBox({ checked, onChange, label }) {
   return (
     <div>
-      <StyledFormControlLabel
+      <FormControlLabel
         control={(
-          <StyledCheckbox
+          <Checkbox
             checked={checked}
             id={`checkbox-${label}`}
             name={`checkbox-${label}`}

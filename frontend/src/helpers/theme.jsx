@@ -128,6 +128,14 @@ const customTheme = createTheme({
         },
       ],
     },
+    MuiFormControlLabel: {
+      cursor: 'pointer',
+      '& .MuiFormControlLabel-label': {
+        fontSize: '12px',
+        fontWeight: 600,
+        marginLeft: '6px',
+      },
+    },
   },
 });
 
