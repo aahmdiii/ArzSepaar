@@ -38,6 +38,7 @@ export default function WidgetCards({ data }) {
       className={styles.linkSection}
       type="button"
       onClick={() => copyToClipboard(`${window.location.origin}${data?.referral_link}`, 'link')}
+      id="referralLink"
     >
       {window.location.origin}
       {data?.referral_link}
@@ -52,7 +53,7 @@ export default function WidgetCards({ data }) {
     <>
       <div className={styles.widgetWrapper}>
         <div className={styles.widget}>
-          <PanelContentWidget max={8} title="Available for withdrawal" value={data?.balance || ''}>
+          <PanelContentWidget max={8} title="Available for withdrawal" value={data?.balance || ''} id="AvailableForWithdrawal">
             <div>
               <Button variant="outlined" size="small" disabled>
                 Withdrawal
@@ -78,13 +79,13 @@ export default function WidgetCards({ data }) {
       </div>
       <div className={styles.widgetWrapper}>
         <div className={styles.widgetCard}>
-          <PanelContentWidget max={8} title="Total amount of referrals" value={data?.total || ''} />
+          <PanelContentWidget max={8} title="Total amount of referrals" value={data?.total || ''} id="total" />
         </div>
         <div className={`${styles.widgetCard} ${styles.widgetCardMargin}`}>
-          <PanelContentWidget max={8} title="Received income" value={data?.referral_count || ''} />
+          <PanelContentWidget max={8} title="Received income" value={data?.referral_count || ''} id="received" />
         </div>
         <div className={`${styles.widgetCard} ${styles.widgetCardMargin}`}>
-          <PanelContentWidget max={8} title="Expected income" value={data?.expected || ''} />
+          <PanelContentWidget max={8} title="Expected income" value={data?.expected || ''} id="expected" />
         </div>
       </div>
       <ToastContainer hideProgressBar closeButton={false} />

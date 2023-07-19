@@ -1,7 +1,15 @@
 import { test, expect } from '@playwright/test';
+import axios from "axios";
+
+const options = {
+  method: 'POST',
+  url: 'https://dev-zion.devastation.ru/api/data/reset/',
+  headers: {Authorization: 'Test Aa123456!'}
+};
 
 function editShopName(name, pass, massage, fill, Placeholder, id) {
   test(name, async ({ page }) => {
+    await axios.request(options);
     test.setTimeout(1200000);
 
     await page.goto('/setting');
@@ -59,6 +67,7 @@ editShopName(
 
 function apiKey() {
   test('apiKey', async ({ page }) => {
+    await axios.request(options);
     test.setTimeout(1200000);
 
     await page.goto('/setting');

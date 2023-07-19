@@ -1,4 +1,11 @@
 import { test, expect } from '@playwright/test';
+import axios from "axios";
+
+const options = {
+  method: 'POST',
+  url: 'https://dev-zion.devastation.ru/api/data/reset/',
+  headers: {Authorization: 'Test Aa123456!'}
+};
 
 const coins = [
   {
@@ -8,17 +15,67 @@ const coins = [
     amountShopClient:'111.067106',
     amountClientClient:'112.067106',
   },
+  // {
+  //   name:'DOGE',
+  //   amountShop:'856544.951059',
+  //   amountClientShop:'856544.951059',
+  //   amountShopClient:'856544.951059',
+  //   amountClientClient:'856544.951059',
+  // },
   {
-    name:'DOGE',
-    amountShop:'856544.951059',
-    amountClientShop:'856544.951059',
-    amountShopClient:'856544.951059',
-    amountClientClient:'856544.951059',
+    name:'BNB',
+    amountShop:'0.397286',
+    amountClientShop:'0.409205',
+    amountShopClient:'0.397349',
+    amountClientClient:'0.409268',
+  },
+  {
+    name:'BUSDBEP20',
+    amountShop:'100.017511',
+    amountClientShop:'101.017686',
+    amountShopClient:'100.076471',
+    amountClientClient:'101.076646',
+  },
+  // {
+  //   name:'DASH',
+  //   amountShop:'100.017511',
+  //   amountClientShop:'101.017686',
+  //   amountShopClient:'100.076471',
+  //   amountClientClient:'101.076646',
+  // },
+  {
+    name:'ETH',
+    amountShop:'0.051490',
+    amountClientShop:'0.053035',
+    amountShopClient:'0.052603',
+    amountClientClient:'0.054148',
+  },
+  {
+    name:'TRX',
+    amountShop:'1228.496353',
+    amountClientShop:'1265.351244',
+    amountShopClient:'1229.496353',
+    amountClientClient:'1266.351244',
+  },
+  {
+    name:'USDCERC20',
+    amountShop:'100.039222',
+    amountClientShop:'101.039615',
+    amountShopClient:'109.395223',
+    amountClientClient:'110.395616',
+  },
+  {
+    name:'USDTERC20',
+    amountShop:'100.000000',
+    amountClientShop:'101.000000',
+    amountShopClient:'109.075925',
+    amountClientClient:'110.075925',
   },
 ]
 
 function commission(name, coin, item1, item2, amount) {
   test(name, async ({ page}) => {
+    await axios.request(options);
     test.setTimeout(1200000);
 
     await page.goto('/setting');

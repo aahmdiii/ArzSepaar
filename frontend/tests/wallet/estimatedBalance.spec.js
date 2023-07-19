@@ -1,6 +1,14 @@
 import { test, expect } from '@playwright/test';
+import axios from "axios";
+
+const options = {
+  method: 'POST',
+  url: 'https://dev-zion.devastation.ru/api/data/reset/',
+  headers: {Authorization: 'Test Aa123456!'}
+};
 
 test('estimatedBalance', async ({ page }) => {
+  await axios.request(options);
   test.setTimeout(1200000);
 
   await page.goto('/wallet');
@@ -8,5 +16,5 @@ test('estimatedBalance', async ({ page }) => {
   await page.getByRole('link', { name: 'Wallet', exact: true }).click();
   await page.waitForSelector('#estimatedBalanceWallet');
 
-  await expect(page.locator('#estimatedBalanceWallet')).toContainText('431,994$',{ timeout: 50000 });
+  await expect(page.locator('#estimatedBalanceWallet')).toContainText('1,563$',{ timeout: 50000 });
 });

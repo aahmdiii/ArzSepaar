@@ -14,18 +14,19 @@ export default function PanelContentWidget({
   text,
   min,
   max,
+  id,
 }) {
   const formattedValue = CurrencyFormatter(value, currencyLocale, min, max);
   function content() {
     if (title === 'Total amount of referrals') {
       return (
-        <div>
+        <div id={id}>
           <div className={styles.currency}>{formattedValue}</div>
         </div>
       );
     }
     return (
-      <div id="estimatedBalanceWallet">
+      <div id={id}>
         <div className={styles.currency}>{formattedValue}</div>
         <p className={styles.symbol}>$</p>
       </div>

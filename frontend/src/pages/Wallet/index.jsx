@@ -33,7 +33,7 @@ export default function Wallet() {
   return (
     <div className={style.container}>
       <div className={style.widgetWrapper}>
-        <PanelContentWidget title="Estimated Balance" value={allTimes}>
+        <PanelContentWidget title="Estimated Balance" value={allTimes} id="estimatedBalanceWallet">
           <div>
             <Button variant="outlined" size="small" disabled>
               Withdrawal

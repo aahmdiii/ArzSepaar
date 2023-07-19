@@ -84,6 +84,7 @@ export default function General() {
           variant="text"
           size="small"
           onClick={() => ModalOpenHandler({ name: 'Name', item1: 'first_name', item2: 'last_name' })}
+          id="nameButton"
         >
           Edit
         </Button>
@@ -102,6 +103,7 @@ export default function General() {
           variant="text"
           size="small"
           onClick={() => ModalOpenHandler({ name: 'Company', item1: 'company', item2: '' })}
+          id="companyButton"
         >
           Edit
         </Button>
@@ -118,6 +120,7 @@ export default function General() {
           variant="text"
           size="small"
           onClick={() => ModalOpenHandler({ name: 'Email', item1: 'email', item2: '' })}
+          id="emailButton"
         >
           Edit
         </Button>
@@ -134,6 +137,7 @@ export default function General() {
           variant="text"
           size="small"
           onClick={() => ModalOpenHandler({ name: 'Phone Number', item1: 'phone', item2: '' })}
+          id="phoneButton"
         >
           Edit
         </Button>
