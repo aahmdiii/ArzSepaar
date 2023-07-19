@@ -19,6 +19,7 @@ export default function Analytics() {
   const [today, setToday] = useState(0);
   const [lastWeek, setLastWeek] = useState(0);
   const [lastMonth, setLastMonth] = useState(0);
+  const [typeUnit, setTypeUnit] = useState();
   const { defaultShop } = useSelector((state) => state.app);
   const [totalInvoice, setTotalInvoice] = useState([]);
   const [since, setSince] = useState();
@@ -32,6 +33,7 @@ export default function Analytics() {
     totalInvoices(
       since,
       until,
+      typeUnit,
     ).then((res) => {
       setTotalInvoice(res);
     });
@@ -49,16 +51,17 @@ export default function Analytics() {
     getNetworkPercentageAnalytics(
       since,
       until,
+      typeUnit,
     ).then((res) => {
       setData(res);
     });
-  }, [defaultShop, since, until]);
+  }, [defaultShop, since, until, typeUnit]);
 
   function statistic() {
     if (selectedTab === 'Currency statistics') {
       return (
         <>
-          <Search setSince={setSince} setUntil={setUntil} />
+          <Search setSince={setSince} setUntil={setUntil} setTypeUnit={setTypeUnit} />
           <TotalAmount data={data} />
           <BoxMultiPercentage data={data} />
           <Statistic data={data} />
@@ -70,6 +73,7 @@ export default function Analytics() {
         <ChartComponent
           setSince={setSince}
           setUntil={setUntil}
+          setTypeUnit={setTypeUnit}
           totalInvoice={totalInvoice}
         />
       </div>

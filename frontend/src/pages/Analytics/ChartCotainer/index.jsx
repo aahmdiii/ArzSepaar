@@ -17,6 +17,7 @@ export default function ChartComponent({
   totalInvoice,
   setSince,
   setUntil,
+  setTypeUnit,
 }) {
   const [charts, setCharts] = useState();
   const [barButton, setBarButton] = useState();
@@ -41,7 +42,7 @@ export default function ChartComponent({
 
   return (
     <>
-      <Search setSince={setSince} setUntil={setUntil}>
+        <Search setSince={setSince} setUntil={setUntil} setTypeUnit={setTypeUnit} >
         <div className={styles.search}>
           <button
             type="button"

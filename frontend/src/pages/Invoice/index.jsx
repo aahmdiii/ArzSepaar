@@ -52,11 +52,11 @@ export default function Invoice() {
   if (statusErr === 0) return <ActivityIndicator />;
   let statusBox = <Pending data={data} timer={timerComponent} />;
 
-  if(data.invoice_status === 'Pending' ){
+  if(data.status === 'Pending' ){
     <Pending data={data} />;
-  }else  if (data.invoice_status !== 'Expired' && data.invoice_status !== 'Confirming' && data.invoice_status !== 'Rejected') {
+  }else  if (data.status !== 'Expired' && data.status !== 'Confirming' && data.status !== 'Rejected') {
     statusBox = <Successful />;
-  } else if (data.invoice_status === 'Expired' || expired || data.invoice_status === 'Rejected') {
+  } else if (data.status === 'Expired' || expired || data.status === 'Rejected') {
     statusBox = <Expired data={data} />;
   }
   return (

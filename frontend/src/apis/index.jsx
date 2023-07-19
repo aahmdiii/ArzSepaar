@@ -212,8 +212,9 @@ export const getInvoices = (
 export const totalInvoices = (
   since,
   until,
+  typeUnit,
 ) => axios
-  .get(TOTAL_INVOICES(since || '', until || ''), {
+  .get(TOTAL_INVOICES(since || '', until || '', typeUnit || 'day'), {
     withCredentials: true,
   })
   .then((res) => res.data);
