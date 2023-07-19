@@ -10,7 +10,6 @@
       ],
       "amount": "302000000",
       "method": 1,
-      "status": 12,
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
       "description": null,
@@ -35,7 +34,6 @@
       ],
       "amount": "250000000",
       "method": 1,
-      "status": 12,
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
       "description": null,
@@ -60,7 +58,6 @@
       ],
       "amount": "293000000",
       "method": 1,
-      "status": 5,
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
       "description": null,
@@ -85,7 +82,6 @@
       ],
       "amount": "450000000",
       "method": 1,
-      "status": 5,
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
       "description": null,
@@ -110,7 +106,6 @@
       ],
       "amount": "145000000",
       "method": 1,
-      "status": 12,
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
       "description": null,
@@ -135,7 +130,6 @@
       ],
       "amount": "50000000",
       "method": 1,
-      "status": 12,
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
       "description": null,
@@ -160,7 +154,6 @@
       ],
       "amount": "5000000",
       "method": 1,
-      "status": 12,
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
       "description": null,
@@ -185,7 +178,6 @@
       ],
       "amount": "26000000",
       "method": 1,
-      "status": 12,
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
       "description": null,
@@ -210,7 +202,6 @@
       ],
       "amount": "667000000",
       "method": 1,
-      "status": 12,
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
       "description": null,
@@ -235,7 +226,6 @@
       ],
       "amount": "1000000",
       "method": 1,
-      "status": 6,
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
       "description": null,
@@ -260,7 +250,6 @@
       ],
       "amount": "10000000",
       "method": 1,
-      "status": 4,
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
       "description": null,
@@ -285,7 +274,6 @@
       ],
       "amount": "250000000",
       "method": 1,
-      "status": 12,
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
       "description": null,
@@ -310,7 +298,6 @@
       ],
       "amount": "500000000",
       "method": 1,
-      "status": 5,
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
       "description": null,
@@ -342,6 +329,7 @@
       "fee": "896193",
       "commission": "6678961",
       "rate": "1.000000",
+      "status": 12,
       "fixed_rate": true,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true,
@@ -361,6 +349,7 @@
         "USDTTRC20"
       ],
       "amount": "302955517",
+      "status": 12,
       "address": "TVJ4JYXkW8xLubz4NLFX96rYE5sTTfbpN1",
       "private_key": "25e1c157d454faa94905a6af32c58cc36350f62bc563a50a7fd36e3dfad8e438",
       "expired_at": null,
@@ -387,6 +376,7 @@
         "BTC"
       ],
       "amount": "24955",
+      "status": 6,
       "address": "bc1qqn6lw7krx6n2rt3fh4ygav36jx52j3erfmagl8",
       "private_key": "zprvAgdKFAgT7hREgbnPt85xTyRsWPe4C8SzVWSpndmZ7SfofrdUnR6RdrJ5JzNYwKGJFTxaHeKjzcWc5kr194wN63y7rAFdfoKCvEnJcCfZtTx",
       "expired_at": null,
@@ -412,6 +402,7 @@
       "currency": [
         "BUSDBEP20"
       ],
+      "status": 5,
       "amount": "500613455000000000000",
       "address": "0x9d18Db557577eBc4864e99cD2dA6F97848C4Bb15",
       "private_key": "0x231d6b64a3873c96c0a04d6183e73469c0f66ae5c8e080bcd06a5a99ab8ad45e",
@@ -442,6 +433,7 @@
       "address": "0x2149C5c6501Ac9B32B5130918Ab1A7297BA17B2D",
       "private_key": "0xfd63369a8f731514c7669961853ea5ff5c7e082975b0069b744c64db54c6fd2a",
       "expired_at": null,
+      "status": 12,
       "due_date": "2023-04-22T20:57:43.497Z",
       "fee": "77827000000000000",
       "commission": "500701129999999960",
@@ -465,6 +457,7 @@
         "USDTTRC20"
       ],
       "amount": "450955517",
+      "status": 5,
       "address": "TDbDK72yxJ9LW29NdCuR2DFSYErnJDGw6D",
       "private_key": "03f2741ed1757e1b5c12499aca9c0dabbec81f5322ae30744ee2b1367bfca507",
       "expired_at": null,
@@ -491,6 +484,7 @@
         "USDTTRC20"
       ],
       "amount": "26896193",
+      "status": 12,
       "address": "TPquarDkDPfbfwXmQ95AfjxCtvGkGrstRQ",
       "private_key": "2dee32bb9c9761ad9befc9b042a402131f225e86fd871421b4ea3e3e5f3e3f3d",
       "expired_at": null,
@@ -517,6 +511,7 @@
         "USDTTRC20"
       ],
       "amount": "145000000",
+      "status": 12,
       "address": "TMA238oCjzDbRCQoZf2amhhao77z199qXP",
       "private_key": "2d98ac8dedb94c2c7d80dcc34aaa47f93ac484a7cef4332f7ec53a8038d85ae5",
       "expired_at": null,
@@ -542,6 +537,7 @@
       "currency": [
         "ETH"
       ],
+      "status": 4,
       "amount": "5973076436313997",
       "address": "0xCDB9e4F7Ee7BF85D8348039F84319d8B4E0d096B",
       "private_key": "0xb379f9633d91aab2900710ae3d8cc1e32eebebc2dff425e06654b9411bbc87aa",
@@ -568,6 +564,7 @@
       "currency": [
         "USDTTRC20"
       ],
+      "status": 12,
       "amount": "250000000",
       "address": "TYN7arWQ4KjNJJCUwbhjDbxojDQnFbKyvX",
       "private_key": "6fac2ea82fe636de7f30c75ba9c09f16eb589da59d96db5c9532e0b907961992",
@@ -595,6 +592,7 @@
         "USDTTRC20"
       ],
       "amount": "293000000",
+      "status": 5,
       "address": "TWZUxykgFcXuh3SGuTwzDbbiffFQeA5wGQ",
       "private_key": "768a5fc5b0892af0bc975e7c4ddc4a0bc8ace9108953ced1fa4a568f5462b05c",
       "expired_at": null,
@@ -621,6 +619,7 @@
         "BNB"
       ],
       "amount": "15373941961320008",
+      "status": 12,
       "address": "0xd61401716b93f882A2A9B5278C34A814526f673A",
       "private_key": "0x93f821cc3435d3809d8cf5bee6bcbdd23a9a491dde1118d17968c72a88161f39",
       "expired_at": "2023-06-26T13:44:33.240Z",
@@ -646,6 +645,7 @@
       "currency": [
         "USDTTRC20"
       ],
+      "status": 12,
       "amount": "250955517",
       "address": "THsGW5xHSBSp9oJwJ7P3Wo5CzPkbgLFw34",
       "private_key": "128fb82f976560f63e8115f9babd0228485afe99ddaeeb79a8109c6fd5e674eb",
