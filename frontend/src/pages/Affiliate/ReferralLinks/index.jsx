@@ -3,16 +3,16 @@ import { Button } from '@mui/material';
 import { toast, ToastContainer } from 'react-toastify';
 import styles from './index.module.scss';
 import Modal from '../../Panel/Modal';
-import DropDownList from '../../../components/DropDownList';
 import CustomizedTable from '../../../components/CustomizedTable';
 import { getREFERRALS, setREFERRALS } from '../../../apis';
 import Loading from '../../../components/MuiLoading';
 import CompletedImg from '../../../media/png/check-mark.png';
 import UnCompletedImg from '../../../media/png/uncheck-mark.png';
+import CustomSelect from '../../../components/CustomSelect';
 
 export default function ReferralLinks() {
   const [isOpen, setIsOpen] = useState(false);
-  const [pageType, setPageType] = useState('Choose a link ...');
+  const [pageType, setPageType] = useState('1');
   const [loading, setLoading] = useState(false);
   const [refData, setRefData] = useState();
   const [linkName, setLinkName] = useState();
@@ -53,7 +53,7 @@ export default function ReferralLinks() {
   function setData() {
     setREFERRALS({
       name: linkName,
-      page: pageType.name,
+      page: pageType,
     }).then((res) => {
       if (res.status === 200 || res.status === 201) {
         setIsOpen(false);
@@ -119,14 +119,12 @@ export default function ReferralLinks() {
                   (ex., Prices, Contacts etc).
                 </span>
               </div>
-              <DropDownList
-                className={styles.dropDown}
-                list={[
-                  { title: 'Website', name: 1 },
-                  { title: 'Registration Page', name: 2 },
-                ]}
-                title="Choose link"
-                setTitle={setPageType}
+              <CustomSelect
+                onChange={(value) => setPageType(value)}
+                value={pageType}
+                options={[
+                  { label: 'Website', value: 1 },
+                  { label: 'Registration Page', value: 2 }]}
               />
               <div className={styles.linkName}>
                 <span>

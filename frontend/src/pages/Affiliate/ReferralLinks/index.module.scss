@@ -29,7 +29,6 @@
     .detail {
       display: flex;
       flex-flow: column;
-
       max-width: 90%;
 
       .heading {
@@ -38,7 +37,7 @@
       }
 
       .caption {
-        @include small-down{
+        @include small-down {
           max-width: 100%;
         }
         @include smallMedium;
@@ -56,7 +55,7 @@
     }
 
     .createLink {
-      @include small-down{
+      @include small-down {
         margin-top: 10px;
       }
 
@@ -73,6 +72,7 @@
       border-bottom: 1px solid var(--light-border-color);
       margin: 0 0 1rem 0;
     }
+
     button {
       height: 10%;
     }
@@ -80,7 +80,7 @@
 }
 
 .Modal {
-  @include small-down{
+  @include small-down {
     min-width: 200px;
   }
 
@@ -90,7 +90,7 @@
   .detail {
     display: flex;
     flex-flow: column;
-
+  margin-bottom: 1rem;
     .heading {
       display: flex;
 
@@ -125,7 +125,7 @@
     display: flex;
     flex-direction: column;
     flex-wrap: wrap;
-
+    margin-top: 1rem;
     width: calc(100% - 20px);
     margin-bottom: 1rem;
     padding: 10px;
