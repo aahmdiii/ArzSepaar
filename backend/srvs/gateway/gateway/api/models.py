@@ -435,7 +435,8 @@ class Shop(BaseAbstractModel):
         if amount:
             internal_txs_filtered = internal_txs_filtered.filter(amount=amount)
         if email:
-            internal_txs_filtered = internal_txs_filtered.filter(transaction__payment__invoice__shop__owner__email=email)
+            internal_txs_filtered = internal_txs_filtered.filter(
+                transaction__payment__invoice__shop__owner__email=email)
         if since or until:
             internal_txs_filtered = internal_txs_filtered.annotate(
                 date=Trunc("created_at", "day"),
@@ -1391,13 +1392,8 @@ class Payment(BaseAbstractModel):
                 transaction=transaction_,
             )
 
-            commission_value_in_dollars = (
-                (self.commission * self.currency.coin.price) /
-                Decimal(10 ** (self.currency.coin.decimals + PRICE_DECIMALS))
-            )
-
             InternalTransaction.add_affiliate(
-                amount=commission_value_in_dollars,
+                amount=self.commission,
                 shop=self.invoice.shop,
                 transaction=transaction_,
             )
@@ -1831,6 +1827,15 @@ class InternalTransaction(BaseAbstractModel):
 
     @staticmethod
     def add_affiliate(amount: int, shop: Shop, transaction: Transaction = None):
+        affiliation_currency: Currency = Currency.objects.get(name="USDTTRC20")
+        rate = transaction.currency.coin.price / affiliation_currency.coin.price
+
+        amount_in_affiliate_currency = (
+            (amount / (10 ** transaction.currency.coin.decimals))
+            * 10 ** affiliation_currency.coin.decimals
+            * rate
+        )
+
         max_levels = max(list(AFFILIATION_REWARD_RATE.keys()))
 
         level = 1
@@ -1841,11 +1846,12 @@ class InternalTransaction(BaseAbstractModel):
                 break
 
             input_tx: InternalTransaction = InternalTransaction(
-                amount=amount * AFFILIATION_REWARD_RATE[level],
+                amount=amount_in_affiliate_currency * AFFILIATION_REWARD_RATE[level],
                 type=InternalTransaction.Type.Affiliate,
                 shop=referral_link.shop,
                 transaction=transaction,
                 level=level,
+                currency=affiliation_currency,
             )
             input_tx.save()
             level += 1
