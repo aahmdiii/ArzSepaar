@@ -186,7 +186,7 @@ class SelfReferralLinkSerializer(ModelSerializer):
         ]
 
 
-class SelfReferralLinkCreateSerializer(ModelSerializer):
+class SelfGenerateReferralLinkSerializer(ModelSerializer):
     class Meta:
         model = ReferralLink
         fields = [
@@ -195,8 +195,7 @@ class SelfReferralLinkCreateSerializer(ModelSerializer):
         ]
 
     def create(self, validated_data):
-        user = User.objects.get(id=self.context["request"].user.id)
-        validated_data["owner"] = user
+        validated_data["shop"] = self.context["shop"]
         return ReferralLink.objects.create(**validated_data)
 
 

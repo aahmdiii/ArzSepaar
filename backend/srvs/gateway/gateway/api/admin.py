@@ -17,15 +17,14 @@ from backend.srvs.gateway.gateway.api.models import (
     Block,
     Coin,
     Currency,
+    InternalTransaction,
     Invoice,
     Network,
     Payment,
     ReferralLink,
     Shop,
-    ShopTransaction,
     Transaction,
     User,
-    UserTransaction,
 )
 
 
@@ -383,7 +382,7 @@ class BlockAdmin(admin.ModelAdmin):
     ordering = ("-date",)
 
 
-@admin.register(ShopTransaction)
+@admin.register(InternalTransaction)
 class ShopInternalTransactionAdmin(admin.ModelAdmin):
     list_display = (
         "type",
@@ -397,49 +396,6 @@ class ShopInternalTransactionAdmin(admin.ModelAdmin):
     list_filter = ("currency", "type")
     search_fields = (
         "shop__name",
-        "transaction__sender",
-        "transaction__receiver",
-        "transaction__transaction_hash",
-    )
-    ordering = ("-created_at",)
-
-    def payment_link(self, obj):
-        return format_html(
-            f'<a href="/admin/api/payment/{obj.transaction.payment.pk}/">'
-            f'{obj.transaction.payment.pk}'
-            f'</a>',
-        )
-
-    payment_link.allow_tags = True
-    payment_link.short_description = "Payment"
-
-    def transaction_link(self, obj):
-        return format_html(
-            f'<a href="/admin/api/transaction/{obj.transaction.pk}/">'
-            f'{obj.transaction.pk}'
-            f'</a>',
-        )
-
-    transaction_link.allow_tags = True
-    transaction_link.short_description = "transaction"
-
-
-@admin.register(UserTransaction)
-class UserInternalTransactionAdmin(admin.ModelAdmin):
-    list_display = (
-        "type",
-        "amount",
-        "level",
-        "email",
-        "transaction_link",
-        "user",
-        "created_at",
-        "payment_link",
-    )
-    list_filter = ("type",)
-    search_fields = (
-        "email",
-        "user__email",
         "transaction__sender",
         "transaction__receiver",
         "transaction__transaction_hash",

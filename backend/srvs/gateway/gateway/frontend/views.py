@@ -48,7 +48,7 @@ class SignUpView(RedirectURLMixin, CreateView):
 
         referral: ReferralLink = get_object_or_404(ReferralLink, id=referral_id)
         initial["referral"] = referral.id
-        initial["referral_email"] = referral.owner.email
+        initial["referral_email"] = referral.shop.owner.email
 
         return initial
 

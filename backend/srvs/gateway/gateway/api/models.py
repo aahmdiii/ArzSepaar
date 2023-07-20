@@ -26,7 +26,6 @@ from django.db.models import (
     Count,
     DateTimeField,
     DecimalField,
-    EmailField,
     F,
     ForeignKey,
     IntegerChoices,
@@ -119,123 +118,10 @@ class User(AbstractUser):
     )
     allowed_ip: CharField = CharField(max_length=39, null=True)
     company: CharField = CharField(max_length=50, null=False, default="")
-    referral_link: ForeignKey[ReferralLink] = ForeignKey(
-        to="ReferralLink",
-        on_delete=RESTRICT,
-        related_name="registered_users",
-        db_index=True,
-        null=True,
-    )
-
-    @property
-    def referral_links(self) -> ForeignKey[list[ReferralLink]]:
-        raise NotImplementedError
 
     def save(self, *args, **kwargs) -> None:
         self.username = self.email
         super().save(*args, **kwargs)
-
-    def affiliate_total(self) -> [float, int]:
-        internal_txs: QuerySet[UserTransaction] = UserTransaction.objects.filter(
-            user=self,
-            type=InternalTransaction.Type.Deposit,
-        )
-        return UserTransaction.transactions_accumulated(internal_txs), internal_txs.count()
-
-    def affiliate_withdrew(self) -> float:
-        internal_txs: QuerySet[UserTransaction] = UserTransaction.objects.filter(
-            user=self,
-            type=InternalTransaction.Type.Withdraw,
-        )
-        return UserTransaction.transactions_accumulated(internal_txs)
-
-    def affiliate_expected(self) -> float:
-        until = timezone.now().date()
-        since = until - timedelta(days=30)
-
-        internal_txs: QuerySet[UserTransaction] = UserTransaction.objects.filter(
-            user=self,
-            type=InternalTransaction.Type.Deposit,
-        )
-
-        internal_txs = internal_txs.annotate(
-            date=Trunc("created_at", "day"),
-        ).filter(
-            date__gte=since,
-            date__lte=until,
-        )
-
-        total = UserTransaction.transactions_accumulated(internal_txs)
-        total = 5 * 12 * total
-
-        return total
-
-    def affiliate_incomes(
-        self,
-        since: date,
-        until: date,
-        reference: str,
-        amount: float,
-        email: str,
-    ) -> QuerySet[UserTransaction]:
-
-        internal_txs: QuerySet[UserTransaction] = UserTransaction.objects.filter(
-            user=self,
-            type=InternalTransaction.Type.Deposit,
-        ).order_by("-created_at")
-        internal_txs = internal_txs.annotate(
-            reference=F("transaction__payment__invoice__reference"),
-        )
-
-        internal_txs_filtered = internal_txs
-        if reference:
-            internal_txs_filtered = internal_txs_filtered.filter(transaction__payment__invoice__reference=reference)
-        if amount:
-            internal_txs_filtered = internal_txs_filtered.filter(amount=amount)
-        if email:
-            internal_txs_filtered = internal_txs_filtered.filter(email=email)
-        if since or until:
-            internal_txs_filtered = internal_txs_filtered.annotate(
-                date=Trunc("created_at", "day"),
-            )
-            if since:
-                internal_txs_filtered = internal_txs_filtered.filter(
-                    date__gte=since,
-                )
-
-            if until:
-                internal_txs_filtered = internal_txs_filtered.filter(
-                    date__lte=until,
-                )
-
-        internal_txs_annotated = internal_txs_filtered.annotate(
-            estimated_amount=UserTransaction.estimated_value_calculator(),
-        )
-
-        return internal_txs_annotated
-
-    def affiliate_referrals(self, level: int, email: str):
-        referrals = UserTransaction.objects.filter(
-            user=self.id,
-        )
-        if email:
-            referrals = referrals.filter(
-                transaction__payment__invoice__shop__owner__email=email,
-            )
-        if level:
-            referrals = referrals.filter(
-                level=level,
-            )
-        referrals = referrals.values(
-            "transaction__payment__invoice__shop__owner__email",
-        ).annotate(
-            transaction_count=Count("transaction"),
-            total_amount=Sum(F("amount") / 10 ** PRICE_DECIMALS),
-            email=F("transaction__payment__invoice__shop__owner__email"),
-            level=F("level"),
-        )
-
-        return referrals
 
 
 class ReferralLink(BaseAbstractModel):
@@ -249,11 +135,12 @@ class ReferralLink(BaseAbstractModel):
         default=PageType.REGISTER,
         db_index=True,
     )
-    owner: ForeignKey[User] = ForeignKey(
-        to="User",
+    shop: ForeignKey[Shop] = ForeignKey(
+        to="Shop",
         on_delete=RESTRICT,
         related_name="referral_links",
         db_index=True,
+        null=True,
     )
     visited_count: IntegerField = IntegerField(default=0)
 
@@ -271,11 +158,11 @@ class ReferralLink(BaseAbstractModel):
 
     @property
     def earnings(self) -> float:
-        txs = UserTransaction.objects.filter(
+        txs = InternalTransaction.objects.filter(
             user=self.owner,
             transaction__payment__invoice__shop__owner__referral_link__id=self.id,
         )
-        return UserTransaction.transactions_accumulated(txs)
+        return InternalTransaction.transactions_accumulated(txs)
 
     @property
     def registered_users(self) -> QuerySet[User]:
@@ -337,7 +224,13 @@ class Shop(BaseAbstractModel):
         decimal_places=2,
         default=0.01,
     )
-
+    referral_link: ForeignKey[ReferralLink] = ForeignKey(
+        to="ReferralLink",
+        on_delete=RESTRICT,
+        related_name="registered_users",
+        db_index=True,
+        null=True,
+    )
     objects = ShopManager()
 
     def __str__(self) -> str:
@@ -348,7 +241,7 @@ class Shop(BaseAbstractModel):
 
     @property
     def balances(self) -> list[Invoice]:
-        internal_txs: QuerySet[InternalTransaction] = ShopTransaction.objects.filter(
+        internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
             shop=self.id,
         )
         ins = Sum((F("amount") / 10 ** F("currency__coin__decimals")), filter=Q(type=InternalTransaction.Type.Deposit))
@@ -365,10 +258,10 @@ class Shop(BaseAbstractModel):
         return internal_txs_grouped_by
 
     def get_total_invoices_per_interval(self, since: date, until: date, interval: str = "day") -> QuerySet[Invoice]:
-        internal_txs: QuerySet[InternalTransaction] = ShopTransaction.objects.filter(
+        internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
             shop=self.id,
         )
-        ins = Sum(ShopTransaction.estimated_value_calculator(), filter=Q(type=InternalTransaction.Type.Deposit))
+        ins = Sum(InternalTransaction.estimated_value_calculator(), filter=Q(type=InternalTransaction.Type.Deposit))
 
         internal_txs = internal_txs.annotate(
             date=Trunc("created_at", interval),
@@ -420,11 +313,11 @@ class Shop(BaseAbstractModel):
         return result
 
     def _get_total_invoices_all_time(self) -> float:
-        internal_txs: QuerySet[InternalTransaction] = ShopTransaction.objects.filter(
+        internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
             shop=self.id,
         )
 
-        ins = Sum(ShopTransaction.estimated_value_calculator(), filter=Q(type=InternalTransaction.Type.Deposit))
+        ins = Sum(InternalTransaction.estimated_value_calculator(), filter=Q(type=InternalTransaction.Type.Deposit))
 
         internal_txs = internal_txs.annotate(
             total=ins,
@@ -437,7 +330,7 @@ class Shop(BaseAbstractModel):
         return total_sum
 
     def get_total_invoices_currency(self, since: date, until: date) -> QuerySet[Invoice]:
-        internal_txs: QuerySet[InternalTransaction] = ShopTransaction.objects.filter(
+        internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
             shop=self.id,
         )
 
@@ -447,7 +340,7 @@ class Shop(BaseAbstractModel):
             date__gte=since,
             date__lte=until,
         ).annotate(
-            estimated_value=ShopTransaction.estimated_value_calculator(),
+            estimated_value=InternalTransaction.estimated_value_calculator(),
         ).values(
             "currency__name",
         ).annotate(
@@ -480,6 +373,113 @@ class Shop(BaseAbstractModel):
             return
 
         super().save(*args, **kwargs)
+
+    @property
+    def referral_links(self) -> ForeignKey[list[ReferralLink]]:
+        raise NotImplementedError
+
+    def affiliate_total(self) -> [float, int]:
+        internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
+            shop=self,
+            type=InternalTransaction.Type.Affiliate,
+        )
+        return InternalTransaction.transactions_accumulated(internal_txs), internal_txs.count()
+
+    def affiliate_withdrew(self) -> float:
+        internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
+            shop=self,
+            type=InternalTransaction.Type.Withdraw_Affiliate,
+        )
+        return InternalTransaction.transactions_accumulated(internal_txs)
+
+    def affiliate_expected(self) -> float:
+        until = timezone.now().date()
+        since = until - timedelta(days=30)
+
+        internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
+            shop=self,
+            type=InternalTransaction.Type.Affiliate,
+        )
+
+        internal_txs = internal_txs.annotate(
+            date=Trunc("created_at", "day"),
+        ).filter(
+            date__gte=since,
+            date__lte=until,
+        )
+
+        total = InternalTransaction.transactions_accumulated(internal_txs)
+        total = 5 * 12 * total
+
+        return total
+
+    def affiliate_incomes(
+        self,
+        since: date,
+        until: date,
+        reference: str,
+        amount: float,
+        email: str,
+    ) -> QuerySet[InternalTransaction]:
+
+        internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
+            shop=self,
+            type=InternalTransaction.Type.Affiliate,
+        ).order_by("-created_at")
+        internal_txs = internal_txs.annotate(
+            reference=F("transaction__payment__invoice__reference"),
+        )
+
+        internal_txs_filtered = internal_txs
+        if reference:
+            internal_txs_filtered = internal_txs_filtered.filter(transaction__payment__invoice__reference=reference)
+        if amount:
+            internal_txs_filtered = internal_txs_filtered.filter(amount=amount)
+        if email:
+            internal_txs_filtered = internal_txs_filtered.filter(email=email)
+        if since or until:
+            internal_txs_filtered = internal_txs_filtered.annotate(
+                date=Trunc("created_at", "day"),
+            )
+            if since:
+                internal_txs_filtered = internal_txs_filtered.filter(
+                    date__gte=since,
+                )
+
+            if until:
+                internal_txs_filtered = internal_txs_filtered.filter(
+                    date__lte=until,
+                )
+
+        internal_txs_annotated = internal_txs_filtered.annotate(
+            estimated_amount=InternalTransaction.estimated_value_calculator(),
+        )
+
+        return internal_txs_annotated
+
+    def affiliate_referrals(self, level: int, email: str):
+        referrals = InternalTransaction.objects.filter(
+            shop=self.id,
+            type=InternalTransaction.Type.Affiliate,
+        )
+        if email:
+            referrals = referrals.filter(
+                transaction__payment__invoice__shop__owner__email=email,
+            )
+        if level:
+            referrals = referrals.filter(
+                level=level,
+            )
+        referrals = referrals.values(
+            "transaction__payment__invoice__shop__owner__email",
+        ).annotate(
+            transaction_count=Count("transaction"),
+            total_amount=Sum(F("amount") / 10 ** PRICE_DECIMALS),
+            email=F("transaction__payment__invoice__shop__owner__email"),
+            level=F("level"),
+        )
+
+        return referrals
 
 
 class ShopCurrencyManager(Manager):
@@ -970,7 +970,7 @@ class Payment(BaseAbstractModel):
                 Transaction.Type.MANUAL_TRANSFER,
             ),
         )
-        shop_transaction = ShopTransaction.objects.get(
+        shop_transaction = InternalTransaction.objects.get(
             transaction=transaction,
             type=InternalTransaction.Type.Deposit,
         )
@@ -1385,7 +1385,7 @@ class Payment(BaseAbstractModel):
         transaction_ = self.transactions.filter(type__in=(Transaction.Type.DEPOSIT, Transaction.Type.MANUAL_TRANSFER))
         if transaction_.exists():
             transaction_ = transaction_.first()
-            ShopTransaction.add_deposit(
+            InternalTransaction.add_deposit(
                 amount=(transaction_.amount - (self.fee + self.commission)),
                 shop=self.invoice.shop,
                 currency=self.currency,
@@ -1397,7 +1397,7 @@ class Payment(BaseAbstractModel):
                 Decimal(10 ** (self.currency.coin.decimals + PRICE_DECIMALS))
             )
 
-            UserTransaction.add_deposit(
+            InternalTransaction.add_affiliate(
                 amount=commission_value_in_dollars,
                 shop=self.invoice.shop,
                 transaction=transaction_,
@@ -1758,12 +1758,11 @@ class Block(BaseAbstractModel):
 
 
 class InternalTransaction(BaseAbstractModel):
-    class Meta:
-        abstract = True
-
     class Type(IntegerChoices):
         Deposit: int = 1
         Withdraw: int = 2
+        Affiliate: int = 3
+        Withdraw_Affiliate: int = 4
 
     amount: DecimalField[decimal] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
@@ -1780,8 +1779,6 @@ class InternalTransaction(BaseAbstractModel):
         null=True,
     )
 
-
-class ShopTransaction(InternalTransaction):
     class Meta:
         constraints = [
             UniqueConstraint(fields=["transaction"], name="unique_transaction"),
@@ -1807,44 +1804,27 @@ class ShopTransaction(InternalTransaction):
 
     @staticmethod
     def add_deposit(amount: int, shop: Shop, currency: Currency, transaction: Transaction = None):
-        input_tx: ShopTransaction = ShopTransaction(
+        input_tx: InternalTransaction = InternalTransaction(
             amount=amount,
-            type=InternalTransaction.Type.Deposit,
+            type=InternalTransaction.Type.Affiliate,
             shop=shop,
             currency=currency,
             transaction=transaction,
         )
         input_tx.save()
 
-
-class UserTransaction(InternalTransaction):
-    class Meta:
-        unique_together = ("transaction", "user")
-
-    user: ForeignKey[User] = ForeignKey(
-        to=User,
-        on_delete=RESTRICT,
-        related_name="users",
-        db_index=True,
-        null=True,
-    )
     level: SmallIntegerField = SmallIntegerField(null=True, blank=True)
-    email: EmailField = EmailField(null=True, blank=True)
-
-    @classmethod
-    def estimated_value_calculator(cls) -> CombinedExpression:
-        return F("amount") / (10 ** PRICE_DECIMALS)
 
     @staticmethod
     def annotate_estimated_value(transactions: QuerySet[InternalTransaction]) -> QuerySet[InternalTransaction]:
         internal_txs_annotated = transactions.annotate(
-            estimated_price=UserTransaction.estimated_value_calculator(),
+            estimated_price=InternalTransaction.estimated_value_calculator(),
         )
         return internal_txs_annotated
 
     @staticmethod
     def transactions_accumulated(transactions: QuerySet[InternalTransaction]) -> float:
-        internal_txs_annotated = UserTransaction.annotate_estimated_value(transactions)
+        internal_txs_annotated = InternalTransaction.annotate_estimated_value(transactions)
         internal_txs_grouped_by = internal_txs_annotated.aggregate(total=Sum("estimated_price"))
         total = 0
         if internal_txs_grouped_by["total"]:
@@ -1853,7 +1833,7 @@ class UserTransaction(InternalTransaction):
         return total
 
     @staticmethod
-    def add_deposit(amount: int, shop: Shop, transaction: Transaction = None):
+    def add_affiliate(amount: int, shop: Shop, transaction: Transaction = None):
         max_levels = max(list(AFFILIATION_REWARD_RATE.keys()))
 
         level = 1
@@ -1863,9 +1843,9 @@ class UserTransaction(InternalTransaction):
             if not referral_link:
                 break
 
-            input_tx: UserTransaction = UserTransaction(
+            input_tx: InternalTransaction = InternalTransaction(
                 amount=amount * AFFILIATION_REWARD_RATE[level],
-                type=InternalTransaction.Type.Deposit,
+                type=InternalTransaction.Type.Affiliate,
                 user=referral_link.owner,
                 transaction=transaction,
                 level=level,

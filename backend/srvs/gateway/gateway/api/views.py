@@ -24,7 +24,6 @@ from rest_framework.mixins import (
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
-from rest_framework.settings import api_settings
 from rest_framework.status import (
     HTTP_200_OK,
     HTTP_201_CREATED,
@@ -57,13 +56,11 @@ from backend.srvs.gateway.gateway.api.models import (
     Invoice,
     Network,
     Payment,
-    ReferralLink,
     Session,
     Shop,
     ShopCurrency,
     Transaction,
     User,
-    UserTransaction,
     Withdrawal,
 )
 from backend.srvs.gateway.gateway.api.permissions import (
@@ -94,9 +91,9 @@ from backend.srvs.gateway.gateway.api.serializers import (
     SelfAffiliateReferralFilterSerializer,
     SelfAffiliateReferralSerializer,
     SelfAffiliateStatsSerializer,
+    SelfGenerateReferralLinkSerializer,
     SelfInvoiceSerializer,
     SelfPaymentSerializer,
-    SelfReferralLinkCreateSerializer,
     SelfReferralLinkSerializer,
     SelfShopBalanceSerializer,
     SelfShopChangeStateSerializer,
@@ -527,85 +524,6 @@ class SelfUserViewSet(ReadOnlyModelViewSet):
         return JsonResponse({"token": token.key})
 
 
-class SelfAffiliationViewSet(GenericViewSet):
-    permission_classes = [IsAuthenticated]
-    throttle_scope = "self"
-    queryset = UserTransaction.objects.all()
-    pagination_class = api_settings.DEFAULT_PAGINATION_CLASS
-
-    @action(
-        methods=["get"],
-        detail=False,
-        serializer_class=SelfAffiliateStatsSerializer,
-        url_path="stats",
-    )
-    def stats(self, request: Request) -> Response:
-        user: User = User.objects.get(id=request.user.id)
-        total, referral_count = user.affiliate_total()
-        withdrawals = user.affiliate_withdrew()
-        expected = user.affiliate_expected()
-
-        referral_link = user.referral_links.first()
-
-        result_serializer = SelfAffiliateStatsSerializer(
-            {
-                "total": total,
-                "balance": total - withdrawals,
-                "expected": expected,
-                "referral_count": referral_count,
-                "referral_link": referral_link,
-            },
-        )
-        return Response(result_serializer.data)
-
-    @action(
-        methods=["get"],
-        detail=False,
-        serializer_class=SelfAffiliateIncomeSerializer,
-        url_path="incomes",
-    )
-    def incomes(self, request: Request) -> Response:
-        query_params_serializer: SelfAffiliateIncomeFilterSerializer = SelfAffiliateIncomeFilterSerializer(
-            data=request.query_params,
-        )
-        query_params_serializer.is_valid(raise_exception=True)
-
-        user: User = User.objects.get(id=request.user.id)
-        txs = user.affiliate_incomes(
-            reference=query_params_serializer.validated_data["reference"],
-            amount=query_params_serializer.validated_data["amount"],
-            email=query_params_serializer.validated_data["email"],
-            since=query_params_serializer.validated_data["since"],
-            until=query_params_serializer.validated_data["until"],
-        )
-
-        txs = self.paginate_queryset(txs)
-
-        return Response(SelfAffiliateIncomeSerializer(txs, many=True).data)
-
-    @action(
-        methods=["get"],
-        detail=False,
-        serializer_class=SelfAffiliateReferralSerializer,
-        url_path="referrals",
-    )
-    def referrals(self, request: Request) -> Response:
-        query_params_serializer: SelfAffiliateReferralFilterSerializer = SelfAffiliateReferralFilterSerializer(
-            data=request.query_params,
-        )
-        query_params_serializer.is_valid(raise_exception=True)
-
-        user: User = User.objects.get(id=request.user.id)
-        referrals = user.affiliate_referrals(
-            level=query_params_serializer.validated_data["level"],
-            email=query_params_serializer.validated_data["email"],
-        )
-
-        referrals = self.paginate_queryset(referrals)
-
-        return Response(SelfAffiliateReferralSerializer(referrals, many=True).data)
-
-
 class SelfSessionViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated]
     throttle_scope = "self"
@@ -614,35 +532,6 @@ class SelfSessionViewSet(ReadOnlyModelViewSet):
     def get_queryset(self) -> QuerySet:
         user = self.request.user
         return Session.objects.filter(user=user.id).all()
-
-
-class SelfReferralLinkViewSet(
-    RetrieveModelMixin,
-    ListModelMixin,
-    GenericViewSet,
-):
-    permission_classes = [IsAuthenticated]
-    throttle_scope = "self"
-    serializer_class = SelfReferralLinkSerializer
-
-    def get_queryset(self) -> QuerySet:
-        user = self.request.user
-        return ReferralLink.objects.filter(owner=user.id).all()
-
-    @action(
-        methods=["post"],
-        detail=False,
-        serializer_class=SelfReferralLinkCreateSerializer,
-        url_path="generate",
-    )
-    def generate(self, request: Request) -> Response:
-        serializer = self.serializer_class(
-            data=request.data,
-            context={"request": request},
-        )
-        serializer.is_valid(raise_exception=True)
-        instance = serializer.save()
-        return Response(SelfReferralLinkSerializer(instance).data)
 
 
 class SelfInvoiceViewSet(ReadOnlyModelViewSet):
@@ -1012,6 +901,94 @@ class SelfShopViewSet(
         serializer.update(shop_currency, validated_data)
 
         return Response(validated_data)
+
+    @action(
+        methods=["get"],
+        detail=True,
+        serializer_class=SelfAffiliateStatsSerializer,
+        url_path="affiliate-stats",
+    )
+    def affiliate_stats(self, request: Request, pk=None) -> Response:
+        shop = get_object_or_404(Shop, pk=pk)
+        total, referral_count = shop.affiliate_total()
+        withdrawals = shop.affiliate_withdrew()
+        expected = shop.affiliate_expected()
+
+        referral_link = shop.referral_links.first()
+
+        result_serializer = SelfAffiliateStatsSerializer(
+            {
+                "total": total,
+                "balance": total - withdrawals,
+                "expected": expected,
+                "referral_count": referral_count,
+                "referral_link": referral_link,
+            },
+        )
+        return Response(result_serializer.data)
+
+    @action(
+        methods=["get"],
+        detail=True,
+        serializer_class=SelfAffiliateIncomeSerializer,
+        url_path="affiliate-incomes",
+    )
+    def affiliate_incomes(self, request: Request, pk=None) -> Response:
+        query_params_serializer: SelfAffiliateIncomeFilterSerializer = SelfAffiliateIncomeFilterSerializer(
+            data=request.query_params,
+        )
+        query_params_serializer.is_valid(raise_exception=True)
+
+        shop = get_object_or_404(Shop, pk=pk)
+        txs = shop.affiliate_incomes(
+            reference=query_params_serializer.validated_data["reference"],
+            amount=query_params_serializer.validated_data["amount"],
+            email=query_params_serializer.validated_data["email"],
+            since=query_params_serializer.validated_data["since"],
+            until=query_params_serializer.validated_data["until"],
+        )
+
+        txs = self.paginate_queryset(txs)
+
+        return Response(SelfAffiliateIncomeSerializer(txs, many=True).data)
+
+    @action(
+        methods=["get"],
+        detail=True,
+        serializer_class=SelfAffiliateReferralSerializer,
+        url_path="affiliate-referrals",
+    )
+    def affiliate_referrals(self, request: Request, pk=None) -> Response:
+        query_params_serializer: SelfAffiliateReferralFilterSerializer = SelfAffiliateReferralFilterSerializer(
+            data=request.query_params,
+        )
+        query_params_serializer.is_valid(raise_exception=True)
+
+        shop = get_object_or_404(Shop, pk=pk)
+        referrals = shop.affiliate_referrals(
+            level=query_params_serializer.validated_data["level"],
+            email=query_params_serializer.validated_data["email"],
+        )
+
+        referrals = self.paginate_queryset(referrals)
+
+        return Response(SelfAffiliateReferralSerializer(referrals, many=True).data)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=SelfGenerateReferralLinkSerializer,
+        url_path="generate-referral-link",
+    )
+    def generate_referral_link(self, request: Request, pk=None) -> Response:
+        shop = get_object_or_404(Shop, pk=pk)
+        serializer = self.serializer_class(
+            data=request.data,
+            context={"shop": shop},
+        )
+        serializer.is_valid(raise_exception=True)
+        instance = serializer.save()
+        return Response(SelfReferralLinkSerializer(instance).data)
 
 
 # endregion
