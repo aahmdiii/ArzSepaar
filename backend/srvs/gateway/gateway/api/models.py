@@ -435,7 +435,7 @@ class Shop(BaseAbstractModel):
         if amount:
             internal_txs_filtered = internal_txs_filtered.filter(amount=amount)
         if email:
-            internal_txs_filtered = internal_txs_filtered.filter(email=email)
+            internal_txs_filtered = internal_txs_filtered.filter(transaction__payment__invoice__shop__owner__email=email)
         if since or until:
             internal_txs_filtered = internal_txs_filtered.annotate(
                 date=Trunc("created_at", "day"),
@@ -1834,20 +1834,19 @@ class InternalTransaction(BaseAbstractModel):
         max_levels = max(list(AFFILIATION_REWARD_RATE.keys()))
 
         level = 1
-        current_user = shop.owner
+        current_shop = shop
         while level <= max_levels:
-            referral_link = current_user.referral_link
+            referral_link: ReferralLink = current_shop.referral_link
             if not referral_link:
                 break
 
             input_tx: InternalTransaction = InternalTransaction(
                 amount=amount * AFFILIATION_REWARD_RATE[level],
                 type=InternalTransaction.Type.Affiliate,
-                user=referral_link.owner,
+                shop=referral_link.shop,
                 transaction=transaction,
                 level=level,
-                email=shop.owner.email,
             )
             input_tx.save()
             level += 1
-            current_user = referral_link.owner
+            current_shop = referral_link.shop
