@@ -34,6 +34,94 @@ const customTheme = createTheme({
     subtitle1: {
       fontSize: '1.2rem',
     },
+    small: {
+      fontSize: '14px',
+      fontWeight: '400',
+    },
+    smallSemiBold: {
+      fontSize: '14px',
+      fontWeight: '600',
+    },
+    smallBold: {
+      fontSize: '14px',
+      fontWeight: '700',
+    },
+    smallMedium: {
+      fontSize: '14px',
+      fontWeight: '500',
+    },
+    smallMediumSemiBold: {
+      fontSize: '14px',
+      fontWeight: '600',
+    },
+    smallMediumBold: {
+      fontSize: '14px',
+      fontWeight: '700',
+    },
+    xxxSmall: {
+      fontSize: '10px',
+      fontWeight: '500',
+    },
+    xxSmallSemiBold: {
+      fontSize: '12px',
+      fontWeight: '600',
+    },
+    xxSmallBold: {
+      fontSize: '12px',
+      fontWeight: '700',
+    },
+    xxSmallMedium: {
+      fontSize: '12px',
+      fontWeight: '500',
+    },
+    medium: {
+      fontSize: '16px',
+      fontWeight: '500',
+    },
+    mediumSemiBold: {
+      fontSize: '16px',
+      fontWeight: '600',
+    },
+    mediumBold: {
+      fontSize: '16px',
+      fontWeight: '700',
+    },
+    large: {
+      fontSize: '17px',
+      fontWeight: '400',
+    },
+    largeMedium: {
+      fontSize: '17px',
+      fontWeight: '500',
+    },
+    largeBold: {
+      fontSize: '17px',
+      fontWeight: '700',
+    },
+    xLarge: {
+      fontSize: '24px',
+      fontWeight: '700',
+    },
+    xLargeMedium: {
+      fontSize: '24px',
+      fontWeight: '500',
+    },
+    xxLarge: {
+      fontSize: '30px',
+      fontWeight: '400',
+    },
+    xxxLarge: {
+      fontSize: '30px',
+      fontWeight: '700',
+    },
+    regular: {
+      fontSize: '20px',
+      fontWeight: '100',
+    },
+    regularBold: {
+      fontSize: '20px',
+      fontWeight: '700',
+    },
     body1: {
       fontSize: 14,
     },
