@@ -40,7 +40,6 @@ from django.db.models import (
     SmallIntegerField,
     Sum,
     TextField,
-    UniqueConstraint,
     URLField,
     UUIDField,
     Value,
@@ -1780,9 +1779,7 @@ class InternalTransaction(BaseAbstractModel):
     )
 
     class Meta:
-        constraints = [
-            UniqueConstraint(fields=["transaction"], name="unique_transaction"),
-        ]
+        unique_together = ("type", "transaction")
 
     shop: ForeignKey[Shop] = ForeignKey(
         to=Shop,
