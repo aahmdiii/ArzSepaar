@@ -181,11 +181,11 @@ export default function CustomizedTable({
               <StyledTableRow key={row.id} status={row.status || 'default'}>
                 {columnKeys.map((column) => (
                   <StyledTableCell key={column} sx={{ textTransform: 'lowerCase' }} className={column === 'status' ? 'status' : ''}>
-                    {column === 'Invoice Link' || column === 'Link' ? (
+                    {column === 'Invoice Link' || column.toLowerCase() === 'link' ? (
                       <>
                         { row[column] !== null && (
                             <>
-                              <button style={{ display: 'flex', alignItems: 'center', margin: '0 auto' }} onClick={() => copyToClipBoard(row[column], 'Invoice Url')}>
+                              <button  style={{ display: 'flex', alignItems: 'center',     margin: column === 'Invoice Link' ? '0 auto' : '0'}} onClick={() => copyToClipBoard(row[column], column)}>
                                 <Typography>
                                   {row[column] !== null ? row[column].toLowerCase().substr(0, 30) + '... ' : '-'}
                                 </Typography>
