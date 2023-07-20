@@ -55,9 +55,11 @@ class ReferralLinkAdmin(admin.ModelAdmin):
     ordering = ("id",)
 
     def creator(self, obj):
+        if not obj.shop:
+            return None
         return format_html(
-            f'<a href="/admin/api/user/{obj.owner.pk}/">'
-            f'{obj.owner.username}'
+            f'<a href="/admin/api/shop/{obj.shop.id}/">'
+            f'{obj.shop.name}'
             f'</a>',
         )
 
