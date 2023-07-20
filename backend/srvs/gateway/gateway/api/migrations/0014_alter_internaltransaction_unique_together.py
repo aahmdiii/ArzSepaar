@@ -6,12 +6,12 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('api', '0013_remove_internaltransaction_unique_transaction_and_more'),
+        ("api", "0013_remove_internaltransaction_unique_transaction_and_more"),
     ]
 
     operations = [
         migrations.AlterUniqueTogether(
-            name='internaltransaction',
-            unique_together={('type', 'transaction')},
+            name="internaltransaction",
+            unique_together={("type", "transaction")},
         ),
     ]

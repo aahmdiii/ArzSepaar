@@ -1779,7 +1779,7 @@ class InternalTransaction(BaseAbstractModel):
     )
 
     class Meta:
-        unique_together = ("type", "transaction")
+        unique_together = ("type", "shop", "transaction")
 
     shop: ForeignKey[Shop] = ForeignKey(
         to=Shop,
@@ -1803,7 +1803,7 @@ class InternalTransaction(BaseAbstractModel):
     def add_deposit(amount: int, shop: Shop, currency: Currency, transaction: Transaction = None):
         input_tx: InternalTransaction = InternalTransaction(
             amount=amount,
-            type=InternalTransaction.Type.Affiliate,
+            type=InternalTransaction.Type.Deposit,
             shop=shop,
             currency=currency,
             transaction=transaction,
