@@ -22,7 +22,7 @@ export default function Exchange({ setOpen }) {
         </Button>
       </Box>
       <Divider />
-      <ContentPage sx={{ mt: 5 }}>
+      <ContentPage sx={{ mt: 3 }}>
         <Box padding="15px">
           <Box display="flex" flexDirection="column">
             <Typography variant="xLarge" color="text.primary">
@@ -33,13 +33,13 @@ export default function Exchange({ setOpen }) {
               To do this specify the amount and price of cryptocurrency.
             </Typography>
           </Box>
-          <Box sx={{ mt: 5 }}>
+          <Box sx={{ mt: 3 }}>
             <Box>
               <Typography variant="largeBold" color="text.primary">
                 Choose a cryptocurrency for sale
               </Typography>
               <Box width="55%" marginTop="10px" marginBottom="5px">
-                <CustomSelect options={FIXED_RATE} />
+                <CustomSelect value="" options={FIXED_RATE} />
               </Box>
               <Typography variant="xxSmallMedium" color="text.secondary">
                 Available: 0.13307635 ETH ≈ 245.43 $
@@ -50,7 +50,7 @@ export default function Exchange({ setOpen }) {
                 Choose a currency of purchase
               </Typography>
               <Box width="55%" marginTop="10px" marginBottom="5px">
-                <CustomSelect options={FIXED_RATE} />
+                <CustomSelect value="" options={FIXED_RATE} />
               </Box>
             </Box>
             <Box marginTop="30px">
@@ -72,7 +72,7 @@ export default function Exchange({ setOpen }) {
           </Box>
         </Box>
         <Divider />
-        <Box padding="15px" marginTop="20px" display="flex" flexDirection="column">
+        <Box padding="15px" marginTop="5px" display="flex" flexDirection="column">
           <Typography variant="xxSmallMedium" color="text.secondary">
             After this action your balance will be replenished.
           </Typography>

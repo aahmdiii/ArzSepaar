@@ -25,7 +25,7 @@ const customTheme = createTheme({
       primary: colors.primaryText,
       secondary: colors.secondaryText,
       alpha: colors.alphaText,
-    }
+    },
   },
   typography: {
     fontFamily: 'Montserrat, -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;',

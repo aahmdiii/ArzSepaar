@@ -7,12 +7,14 @@ import { balance, getSummary } from '../../apis';
 import PanelContentWidget from '../../components/PanelContentWidget';
 import ArrowRight from '../../media/svg/green-arrow-right.svg';
 import Exchange from './Exchange';
+import Withdrawal from './Withdrawal';
 
 export default function Wallet() {
   const [data, setData] = useState([]);
   const { defaultShop } = useSelector((state) => state.app);
   const [allTimes, setAllTimes] = useState(0);
   const [open, setOpen] = useState(false);
+  const [openWithdrawal, setOpenWithdrawal] = useState(false);
 
   useEffect(() => {
     balance().then((res) => {
@@ -37,12 +39,15 @@ export default function Wallet() {
     if (open) {
       return <Exchange setOpen={setOpen} />;
     }
+    if (openWithdrawal) {
+      return <Withdrawal setOpenWithdrawal={setOpenWithdrawal} />;
+    }
     return (
       <div className={style.container}>
         <div className={style.widgetWrapper}>
           <PanelContentWidget title="Estimated Balance" value={allTimes} id="estimatedBalanceWallet">
             <div>
-              <Button variant="outlined" size="small" disabled>
+              <Button variant="outlined" size="small" onClick={() => setOpenWithdrawal(true)}>
                 Withdrawal
                 <img className={style.image} src={ArrowRight} alt="ArrowRight" />
               </Button>
