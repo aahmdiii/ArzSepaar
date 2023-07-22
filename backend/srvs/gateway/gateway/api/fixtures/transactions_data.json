@@ -903,7 +903,7 @@
     }
   },
   {
-    "model": "api.shoptransaction",
+    "model": "api.internaltransaction",
     "pk": "0409075b-fd3d-4788-96d1-a20e18c90068",
     "fields": {
       "created_at": "2023-07-13T08:58:44.620Z",
@@ -920,7 +920,7 @@
     }
   },
   {
-    "model": "api.shoptransaction",
+    "model": "api.internaltransaction",
     "pk": "19bc9e17-269f-40a1-84aa-69c61daf5ace",
     "fields": {
       "created_at": "2023-07-13T15:23:55.358Z",
@@ -937,7 +937,7 @@
     }
   },
   {
-    "model": "api.shoptransaction",
+    "model": "api.internaltransaction",
     "pk": "2146eefa-2d03-417a-9f1d-4339304ee2cc",
     "fields": {
       "created_at": "2023-07-12T13:25:24.230Z",
@@ -954,7 +954,7 @@
     }
   },
   {
-    "model": "api.shoptransaction",
+    "model": "api.internaltransaction",
     "pk": "3360bf1d-8be5-4bb7-a1ce-279dde96cd70",
     "fields": {
       "created_at": "2023-07-13T07:37:31.847Z",
@@ -971,7 +971,7 @@
     }
   },
   {
-    "model": "api.shoptransaction",
+    "model": "api.internaltransaction",
     "pk": "40dc514a-bf0b-40ba-a417-6c2de6f67cac",
     "fields": {
       "created_at": "2023-07-13T08:53:47.325Z",
@@ -988,7 +988,7 @@
     }
   },
   {
-    "model": "api.shoptransaction",
+    "model": "api.internaltransaction",
     "pk": "78d0c488-6c68-4411-9f3b-8cdec772d2fe",
     "fields": {
       "created_at": "2023-07-12T13:35:40.590Z",
@@ -1005,7 +1005,7 @@
     }
   },
   {
-    "model": "api.shoptransaction",
+    "model": "api.internaltransaction",
     "pk": "ac5bf49a-7298-4b9b-9c7f-839393c3eec2",
     "fields": {
       "created_at": "2023-07-13T14:46:05.936Z",
@@ -1022,7 +1022,7 @@
     }
   },
   {
-    "model": "api.shoptransaction",
+    "model": "api.internaltransaction",
     "pk": "b7e4acd1-7ed5-4375-a925-6f3f9395cea0",
     "fields": {
       "created_at": "2023-07-13T13:45:37.025Z",
@@ -1039,7 +1039,7 @@
     }
   },
   {
-    "model": "api.shoptransaction",
+    "model": "api.internaltransaction",
     "pk": "e8a37bc2-5106-41da-9b2e-2c48a733d12e",
     "fields": {
       "created_at": "2023-07-15T08:53:20.912Z",
@@ -1056,7 +1056,7 @@
     }
   },
   {
-    "model": "api.shoptransaction",
+    "model": "api.internaltransaction",
     "pk": "eabf36c2-6848-4556-800e-4754756bad97",
     "fields": {
       "created_at": "2023-07-12T13:50:30.531Z",
@@ -1073,7 +1073,7 @@
     }
   },
   {
-    "model": "api.shoptransaction",
+    "model": "api.internaltransaction",
     "pk": "ff4572f1-07cd-494c-b439-65c3dbfa0c14",
     "fields": {
       "created_at": "2023-07-13T08:19:50.608Z",
@@ -1090,87 +1090,97 @@
     }
   },
   {
-    "model": "api.usertransaction",
+    "model": "api.internaltransaction",
     "pk": "324f05a4-0701-4c84-b4ce-fc89ca3c281c",
     "fields": {
       "created_at": "2023-07-13T08:19:50.629Z",
       "modified_at": "2023-07-13T08:19:50.629Z",
       "amount": "1305000000",
-      "type": 1,
+      "type": 3,
       "transaction": "407702d6-306e-4479-ae72-4b91dd416cb2",
-      "user": [
-        "max@zion.ae"
+      "shop": [
+        "eBay"
       ],
       "level": 2,
-      "email": "pavel@zion.ae"
+      "currency": [
+        "USDTTRC20"
+      ]
     }
   },
   {
-    "model": "api.usertransaction",
+    "model": "api.internaltransaction",
     "pk": "382d45a5-e64e-43da-a856-a1ccfc0a63ca",
     "fields": {
       "created_at": "2023-07-13T08:19:50.624Z",
       "modified_at": "2023-07-13T08:19:50.624Z",
       "amount": "5800000000",
-      "type": 1,
+      "type": 3,
       "transaction": "407702d6-306e-4479-ae72-4b91dd416cb2",
-      "user": [
-        "john.smith@gmail.com"
+      "shop": [
+        "Adidas"
       ],
       "level": 1,
-      "email": "pavel@zion.ae"
+      "currency": [
+        "USDTTRC20"
+      ]
     }
   },
   {
-    "model": "api.usertransaction",
+    "model": "api.internaltransaction",
     "pk": "3df675cf-8043-43fd-81eb-1cd7dfbb1381",
     "fields": {
       "created_at": "2023-07-13T07:37:31.864Z",
       "modified_at": "2023-07-13T07:37:31.865Z",
       "amount": "12118220000",
-      "type": 1,
+      "type": 3,
       "transaction": "3b270c8f-407f-4e4a-af67-3c257d4e98ae",
-      "user": [
-        "max@zion.ae"
+      "shop": [
+        "eBay"
       ],
       "level": 1,
-      "email": "vitaly@zion.ae"
+      "currency": [
+        "USDTTRC20"
+      ]
     }
   },
   {
-    "model": "api.usertransaction",
+    "model": "api.internaltransaction",
     "pk": "3fbb4609-b538-4bc7-a3ad-f46c84e0a4ad",
     "fields": {
       "created_at": "2023-07-12T13:50:30.547Z",
       "modified_at": "2023-07-12T13:50:30.547Z",
       "amount": "26715844000",
-      "type": 1,
+      "type": 3,
       "transaction": "43f8e3bf-49ab-4fa4-b8e2-ae97df4b1714",
-      "user": [
-        "max@zion.ae"
+      "shop": [
+        "eBay"
       ],
       "level": 1,
-      "email": "john.smith@gmail.com"
+      "currency": [
+        "USDTTRC20"
+      ]
     }
   },
   {
-    "model": "api.usertransaction",
+    "model": "api.internaltransaction",
     "pk": "8d0df1fa-0072-4be6-9fe1-e8f627c5fa4e",
     "fields": {
       "created_at": "2023-07-15T08:53:20.939Z",
       "modified_at": "2023-07-15T08:53:20.939Z",
       "amount": "25095550",
-      "type": 1,
+      "type": 3,
       "transaction": "368fd338-6988-41a6-adfb-3370b894426c",
-      "user": [
-        "max@zion.ae"
+      "shop": [
+        "eBay"
       ],
       "level": 3,
-      "email": "georg@zion.ae"
+      "currency": [
+        "USDTTRC20"
+      ]
     }
   },
   {
-    "model": "api.usertransaction",
+    "model": "api.internaltransaction",
     "pk": "9376f5fc-8b55-468a-a9e3-e319f4a2685f",
     "fields": {
       "created_at": "2023-07-15T08:53:20.933Z",
@@ -1178,27 +1188,31 @@
       "amount": "225859950",
       "type": 1,
       "transaction": "368fd338-6988-41a6-adfb-3370b894426c",
-      "user": [
-        "john.smith@gmail.com"
+      "shop": [
+        "Adidas"
       ],
       "level": 2,
-      "email": "georg@zion.ae"
+      "currency": [
+        "USDTTRC20"
+      ]
     }
   },
   {
-    "model": "api.usertransaction",
+    "model": "api.internaltransaction",
     "pk": "c3027c69-1b4a-4742-9935-c35e9014bd6a",
     "fields": {
       "created_at": "2023-07-15T08:53:20.927Z",
       "modified_at": "2023-07-15T08:53:20.928Z",
       "amount": "1003822000",
-      "type": 1,
+      "type": 3,
       "transaction": "368fd338-6988-41a6-adfb-3370b894426c",
-      "user": [
-        "pavel@zion.ae"
+      "shop": [
+        "Walmart"
       ],
       "level": 1,
-      "email": "georg@zion.ae"
+      "currency": [
+        "USDTTRC20"
+      ]
     }
   }
 ]

@@ -16,7 +16,6 @@
       "phone": 0,
       "allowed_ip": null,
       "company": "",
-      "referral_link": null,
       "groups": [],
       "user_permissions": []
     }
@@ -38,7 +37,6 @@
       "phone": 0,
       "allowed_ip": null,
       "company": "",
-      "referral_link": null,
       "groups": [],
       "user_permissions": []
     }
@@ -60,7 +58,6 @@
       "phone": 0,
       "allowed_ip": null,
       "company": "",
-      "referral_link": null,
       "groups": [],
       "user_permissions": []
     }
@@ -82,7 +79,6 @@
       "phone": 0,
       "allowed_ip": null,
       "company": "",
-      "referral_link": null,
       "groups": [],
       "user_permissions": []
     }
@@ -104,7 +100,6 @@
       "phone": 0,
       "allowed_ip": null,
       "company": "",
-      "referral_link": "12299177-c098-4ba7-bfd1-d9acb05b925c",
       "groups": [],
       "user_permissions": []
     }
@@ -126,7 +121,6 @@
       "phone": 0,
       "allowed_ip": null,
       "company": "",
-      "referral_link": null,
       "groups": [],
       "user_permissions": []
     }
@@ -148,7 +142,6 @@
       "phone": 0,
       "allowed_ip": null,
       "company": "",
-      "referral_link": "1a8ea23e-50e2-4f3c-b934-5024dfde45f7",
       "groups": [],
       "user_permissions": []
     }
@@ -170,7 +163,6 @@
       "phone": 989122002021,
       "allowed_ip": null,
       "company": "",
-      "referral_link": "12299177-c098-4ba7-bfd1-d9acb05b925c",
       "groups": [],
       "user_permissions": []
     }
@@ -192,7 +184,6 @@
       "phone": 0,
       "allowed_ip": null,
       "company": "",
-      "referral_link": "382180ee-7e64-41c7-a52a-14e2e8df1c01",
       "groups": [],
       "user_permissions": []
     }
@@ -212,7 +203,8 @@
       "webhook_url": "https://www.Kroger.com/wh/zion/",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "commission_rate": "0.01"
+      "commission_rate": "0.01",
+      "referral_link": "12299177-c098-4ba7-bfd1-d9acb05b925c"
     }
   },
   {
@@ -302,7 +294,8 @@
       "webhook_url": "https://www.Google.com/wh/zion/",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "commission_rate": "0.01"
+      "commission_rate": "0.01",
+      "referral_link": "1a8ea23e-50e2-4f3c-b934-5024dfde45f7"
     }
   },
   {
@@ -320,7 +313,8 @@
       "webhook_url": null,
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "commission_rate": "0.01"
+      "commission_rate": "0.01",
+      "referral_link": "12299177-c098-4ba7-bfd1-d9acb05b925c"
     }
   },
   {
@@ -356,7 +350,8 @@
       "webhook_url": "https://www.walmart.com/wh/zion/",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "commission_rate": "0.01"
+      "commission_rate": "0.01",
+      "referral_link": "382180ee-7e64-41c7-a52a-14e2e8df1c01"
     }
   },
   {
@@ -367,9 +362,7 @@
       "modified_at": "2023-07-10T06:28:12.368Z",
       "name": "telegram",
       "page": 2,
-      "owner": [
-        "max@zion.ae"
-      ],
+      "shop": "1f6aac0b-46aa-4dae-8025-8471400e566a",
       "visited_count": 1
     }
   },
@@ -381,9 +374,7 @@
       "modified_at": "2023-07-10T07:44:16.602Z",
       "name": "Advertisement",
       "page": 2,
-      "owner": [
-        "john.smith@gmail.com"
-      ],
+      "shop": "bebbc786-2c77-416e-ae63-e358ee1451f6",
       "visited_count": 0
     }
   },
@@ -395,9 +386,7 @@
       "modified_at": "2023-07-10T07:44:16.602Z",
       "name": "telegram",
       "page": 2,
-      "owner": [
-        "pavel@zion.ae"
-      ],
+      "shop": "ee3f736c-daba-476d-9756-d73a94730f01",
       "visited_count": 0
     }
   },
