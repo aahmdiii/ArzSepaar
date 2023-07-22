@@ -118,6 +118,14 @@ class User(AbstractUser):
     allowed_ip: CharField = CharField(max_length=39, null=True)
     company: CharField = CharField(max_length=50, null=False, default="")
 
+    referral_link: ForeignKey[ReferralLink] = ForeignKey(
+        to="ReferralLink",
+        on_delete=RESTRICT,
+        related_name="registered_users",
+        db_index=True,
+        null=True,
+    )
+
     def save(self, *args, **kwargs) -> None:
         self.username = self.email
         super().save(*args, **kwargs)
@@ -222,13 +230,6 @@ class Shop(BaseAbstractModel):
         max_digits=3,
         decimal_places=2,
         default=0.01,
-    )
-    referral_link: ForeignKey[ReferralLink] = ForeignKey(
-        to="ReferralLink",
-        on_delete=RESTRICT,
-        related_name="registered_users",
-        db_index=True,
-        null=True,
     )
     objects = ShopManager()
 
@@ -372,10 +373,6 @@ class Shop(BaseAbstractModel):
             return
 
         super().save(*args, **kwargs)
-
-    @property
-    def referral_links(self) -> ForeignKey[list[ReferralLink]]:
-        raise NotImplementedError
 
     def affiliate_total(self) -> [float, int]:
         internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
@@ -1838,9 +1835,9 @@ class InternalTransaction(BaseAbstractModel):
         max_levels = max(list(AFFILIATION_REWARD_RATE.keys()))
 
         level = 1
-        current_shop = shop
+        current_user = shop.owner
         while level <= max_levels:
-            referral_link: ReferralLink = current_shop.referral_link
+            referral_link: ReferralLink = current_user.referral_link
             if not referral_link:
                 break
 
@@ -1854,4 +1851,4 @@ class InternalTransaction(BaseAbstractModel):
             )
             input_tx.save()
             level += 1
-            current_shop = referral_link.shop
+            current_user = referral_link.shop.owner
