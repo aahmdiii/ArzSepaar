@@ -1773,10 +1773,6 @@ class InternalTransaction(BaseAbstractModel):
         db_index=True,
         null=True,
     )
-
-    class Meta:
-        unique_together = ("type", "shop", "transaction")
-
     shop: ForeignKey[Shop] = ForeignKey(
         to=Shop,
         on_delete=RESTRICT,
@@ -1790,6 +1786,9 @@ class InternalTransaction(BaseAbstractModel):
         related_name="currencies",
         db_index=True,
     )
+
+    class Meta:
+        unique_together = ("type", "shop", "transaction")
 
     @classmethod
     def estimated_value_calculator(cls) -> CombinedExpression:
