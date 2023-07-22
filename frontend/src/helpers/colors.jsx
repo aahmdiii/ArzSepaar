@@ -5,5 +5,8 @@ const colors = {
   primary: '#1976d2',
   bgGreen: '#65B567',
   success: '#4caf50',
+  disableInput: '#F3F4F6',
+  disableInputText: '#64748b',
+  disableInputLabel: '#8f95b7',
 };
 export default colors;

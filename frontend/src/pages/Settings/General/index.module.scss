@@ -135,38 +135,8 @@
   flex-flow: column nowrap;
 }
 
-.buttonFilled {
-  @include small-down {
-    display: none;
-  }
-  @include medium;
-
-  display: flex;
-  align-items: center;
-  height: 45px;
-  padding: 15px 20px;
-  border: 1px solid var(--accent-color);
-  border-radius: 8px;
-  background-color: var(--accent-color);
-  color: var(--widgets-background-color);
-  white-space: nowrap;
-}
-
-.button {
-  @include small-down {
-    @include medium;
-
-    display: flex;
-    align-items: center;
-    height: 45px;
-    padding: 15px 20px;
-    border: 1px solid var(--accent-color);
-    border-radius: 8px;
-    background-color: var(--accent-color);
-    color: var(--widgets-background-color);
-  }
-  display: none;
-}
+.buttonFilled {}
+.button {}
 
 .tabContainer {
   display: flex;
@@ -177,27 +147,6 @@
 }
 
 .callBack {
-  margin-bottom: 10px;
-  @include small-down {
-    @include xxSmallSemiBold;
-    width: 90%;
-  }
-  @include smallSemiBold;
-
   width: 60%;
-  min-width: 190px;
-  padding: 10px;
-  border-radius: 8px;
-  background-color: var(--Searchbox-background-color);
-  color: var(--widget-header-color);
-  display: flex;
-  flex-direction: column;
-  flex-wrap: wrap;
-
-  span {
-    @include xxSmallMedium;
-
-    margin-bottom: 5px;
-    color: var(--time);
-  }
+  margin-bottom: 12px;
 }

@@ -126,27 +126,8 @@
     flex-direction: column;
     flex-wrap: wrap;
     margin-top: 1rem;
-    width: calc(100% - 20px);
     margin-bottom: 1rem;
-    padding: 10px;
 
-    border-radius: 8px;
-    background-color: var(--Searchbox-background-color);
-    color: var(--widget-header-color);
-
-    span {
-      @include xxSmallMedium;
-
-      margin-bottom: 5px;
-      color: var(--time);
-    }
-
-    input {
-      @include mediumSemiBold;
-      background-color: var(--Searchbox-background-color);
-      border: none;
-      outline: none;
-    }
   }
 
   .submit {

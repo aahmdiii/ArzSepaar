@@ -134,6 +134,7 @@ const customTheme = createTheme({
     MuiTextField: {
       styleOverrides: {
         root: {
+          width: '100%',
           '& .MuiInputBase-input': {
             padding: '10px',
             backgroundColor: colors.bgGray,
@@ -147,6 +148,37 @@ const customTheme = createTheme({
           },
         },
       },
+      variants: [
+        {
+          props: { variant: 'filled' },
+          style: {
+            '& .MuiInputBase-input': {
+              paddingTop: 25,
+            },
+          },
+        },
+        {
+          props: { variant: 'filled', disabled: true },
+          style: {
+            '& .Mui-disabled:before': {
+              borderBottom: 'none!important',
+            },
+            '& .Mui-disabled': {
+              backgroundColor: 'unset!important',
+              color: `${colors.disableInputLabel}!important`,
+              fontWeight: '600!important',
+              fontSize: '14px!important',
+            },
+            '& .MuiInputBase-input': {
+              paddingTop: 25,
+              backgroundColor: `${colors.disableInput}!important`,
+              color: `${colors.disableInputText}!important`,
+              '-webkit-text-fill-color': 'unset!important',
+              fontWeight: '600!important',
+            },
+          },
+        },
+      ],
     },
     MuiButton: {
       styleOverrides: {

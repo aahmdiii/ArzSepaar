@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Button } from '@mui/material';
+import { Button, TextField } from '@mui/material';
 import { useSelector } from 'react-redux';
 import { ToastContainer, toast } from 'react-toastify';
 import { debounce } from 'lodash';
@@ -100,10 +100,7 @@ export default function GeneralSettings() {
           This is a URL that will be called every time an invoice is updated
         </div>
         <div className={styles.callBack}>
-          <span>
-            Callback URL
-          </span>
-          {defaultShop?.webhook_url}
+          <TextField variant="filled" disableUnderline disabled label="Callback URL" value={defaultShop?.webhook_url} />
         </div>
         <Button
           variant="text"

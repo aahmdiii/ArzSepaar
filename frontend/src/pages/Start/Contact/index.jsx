@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button } from '@mui/material';
+import { Button, TextField } from '@mui/material';
 import styles from './index.module.scss';
 import { ReactComponent as Telegram } from '../../../media/svg/telegram.svg';
 import { ReactComponent as Whatsapp } from '../../../media/svg/whatsapp.svg';
@@ -25,8 +25,8 @@ export default function Contact() {
           <div className={styles.bottomTitle}>
             Send request
           </div>
-          <input placeholder="Your name" />
-          <input className={styles.phone} placeholder="Phone number" />
+          <TextField placeholder="Your name" />
+          <TextField placeholder="Phone number" marginTop="12px" sx={{ mt: 2 }} />
           <Button variant="contained" color="greenBtn" disabled size="large">
             Send
           </Button>

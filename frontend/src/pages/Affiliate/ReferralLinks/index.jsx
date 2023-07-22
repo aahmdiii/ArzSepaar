@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Button } from '@mui/material';
+import { Button, TextField } from '@mui/material';
 import { toast, ToastContainer } from 'react-toastify';
 import styles from './index.module.scss';
 import Modal from '../../Panel/Modal';
@@ -17,13 +17,6 @@ export default function ReferralLinks() {
   const [refData, setRefData] = useState();
   const [linkName, setLinkName] = useState();
   const [refMobile, setRefMobile] = useState(['']);
-
-  const InputFixFocus = (e) => {
-    const blurEl = e.target;
-    setTimeout(() => {
-      blurEl.focus();
-    }, 1);
-  };
 
   function tableData(id, limit, offset) {
     getREFERRALS(id, limit, offset).then((res) => {
@@ -127,14 +120,11 @@ export default function ReferralLinks() {
                   { label: 'Registration Page', value: 2 }]}
               />
               <div className={styles.linkName}>
-                <span>
-                  Link Name
-                </span>
-                <input
-                  type="text"
-                  onChange={(e) => setLinkName(e.target.value)}
-                  onBlur={(e) => InputFixFocus(e)}
+                <TextField
+                  label="Link name"
+                  variant="filled"
                   value={linkName}
+                  onChange={(event) => setLinkName(event.target.value)}
                 />
               </div>
               <button

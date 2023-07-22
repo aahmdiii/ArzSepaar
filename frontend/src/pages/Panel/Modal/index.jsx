@@ -30,9 +30,8 @@ export default function Modals({
     <Modal
       open={open}
       onClose={handleClose}
+      disableRestoreFocus
       BackdropProps={{ style: { backgroundColor: '#1e293b', opacity: '40%' } }}
-      aria-labelledby="modal-modal-title"
-      aria-describedby="modal-modal-description"
     >
       <Box sx={style} className={className}>
         <div>
