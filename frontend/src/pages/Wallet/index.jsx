@@ -6,11 +6,13 @@ import TableStatistics from './TableStatistics';
 import { balance, getSummary } from '../../apis';
 import PanelContentWidget from '../../components/PanelContentWidget';
 import ArrowRight from '../../media/svg/green-arrow-right.svg';
+import Exchange from './Exchange';
 
 export default function Wallet() {
   const [data, setData] = useState([]);
   const { defaultShop } = useSelector((state) => state.app);
   const [allTimes, setAllTimes] = useState(0);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     balance().then((res) => {
@@ -30,55 +32,64 @@ export default function Wallet() {
       like to have for hedging.
     </div>
   );
+
+  function page() {
+    if (open) {
+      return <Exchange setOpen={setOpen} />;
+    }
+    return (
+      <div className={style.container}>
+        <div className={style.widgetWrapper}>
+          <PanelContentWidget title="Estimated Balance" value={allTimes} id="estimatedBalanceWallet">
+            <div>
+              <Button variant="outlined" size="small" disabled>
+                Withdrawal
+                <img className={style.image} src={ArrowRight} alt="ArrowRight" />
+              </Button>
+            </div>
+          </PanelContentWidget>
+          <div className={`${style.widgetDivider} display-small-up`} />
+          <PanelContentWidget title="Hedge fund" text={hedgeFund}>
+            <div>
+              <Button variant="outlined" size="small" disabled>
+                Settings
+                <img className={style.image} src={ArrowRight} alt="ArrowRight" />
+              </Button>
+            </div>
+          </PanelContentWidget>
+        </div>
+        <div className={style.wrapper}>
+          <div className={style.topSection}>
+            <div className={style.textSection}>
+              <span>
+                Balance conversions
+              </span>
+              <span className={style.exchange}>
+                Here you can manually exchange you cryptocurrencies from hedge fund
+              </span>
+            </div>
+            <div>
+              <Button variant="outlined" onClick={() => setOpen(true)}>
+                Exchange
+              </Button>
+            </div>
+          </div>
+        </div>
+        <div className={style.bottom}>
+          <div className={style.texts}>
+            <span className={style.balance}>
+              Available balance
+            </span>
+            <span className={style.availableBalance}>
+              Here you can see your current available balance divided by currency
+            </span>
+          </div>
+          <TableStatistics data={data} />
+        </div>
+      </div>
+    );
+  }
   return (
-    <div className={style.container}>
-      <div className={style.widgetWrapper}>
-        <PanelContentWidget title="Estimated Balance" value={allTimes} id="estimatedBalanceWallet">
-          <div>
-            <Button variant="outlined" size="small" disabled>
-              Withdrawal
-              <img className={style.image} src={ArrowRight} alt="ArrowRight" />
-            </Button>
-          </div>
-        </PanelContentWidget>
-        <div className={`${style.widgetDivider} display-small-up`} />
-        <PanelContentWidget title="Hedge fund" text={hedgeFund}>
-          <div>
-            <Button variant="outlined" size="small" disabled>
-              Settings
-              <img className={style.image} src={ArrowRight} alt="ArrowRight" />
-            </Button>
-          </div>
-        </PanelContentWidget>
-      </div>
-      <div className={style.wrapper}>
-        <div className={style.topSection}>
-          <div className={style.textSection}>
-            <span>
-              Balance conversions
-            </span>
-            <span className={style.exchange}>
-              Here you can manually exchange you cryptocurrencies from hedge fund
-            </span>
-          </div>
-          <div>
-            <Button variant="outlined" disabled>
-              Exchange
-            </Button>
-          </div>
-        </div>
-      </div>
-      <div className={style.bottom}>
-        <div className={style.texts}>
-          <span className={style.balance}>
-            Available balance
-          </span>
-          <span className={style.availableBalance}>
-            Here you can see your current available balance divided by currency
-          </span>
-        </div>
-        <TableStatistics data={data} />
-      </div>
-    </div>
+    page()
   );
 }

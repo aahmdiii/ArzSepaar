@@ -8,5 +8,8 @@ const colors = {
   disableInput: '#F3F4F6',
   disableInputText: '#64748b',
   disableInputLabel: '#8f95b7',
+  primaryText: '#0F172A',
+  secondaryText: '#1E293B',
+  alphaText: '#94A3B8',
 };
 export default colors;
