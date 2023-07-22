@@ -1095,7 +1095,7 @@
     "fields": {
       "created_at": "2023-07-13T08:19:50.629Z",
       "modified_at": "2023-07-13T08:19:50.629Z",
-      "amount": "1305000000",
+      "amount": "130500",
       "type": 3,
       "transaction": "407702d6-306e-4479-ae72-4b91dd416cb2",
       "shop": [
@@ -1113,7 +1113,7 @@
     "fields": {
       "created_at": "2023-07-13T08:19:50.624Z",
       "modified_at": "2023-07-13T08:19:50.624Z",
-      "amount": "5800000000",
+      "amount": "580000",
       "type": 3,
       "transaction": "407702d6-306e-4479-ae72-4b91dd416cb2",
       "shop": [
@@ -1131,7 +1131,7 @@
     "fields": {
       "created_at": "2023-07-13T07:37:31.864Z",
       "modified_at": "2023-07-13T07:37:31.865Z",
-      "amount": "12118220000",
+      "amount": "1211822",
       "type": 3,
       "transaction": "3b270c8f-407f-4e4a-af67-3c257d4e98ae",
       "shop": [
@@ -1149,7 +1149,7 @@
     "fields": {
       "created_at": "2023-07-12T13:50:30.547Z",
       "modified_at": "2023-07-12T13:50:30.547Z",
-      "amount": "26715844000",
+      "amount": "2671584",
       "type": 3,
       "transaction": "43f8e3bf-49ab-4fa4-b8e2-ae97df4b1714",
       "shop": [
@@ -1167,7 +1167,7 @@
     "fields": {
       "created_at": "2023-07-15T08:53:20.939Z",
       "modified_at": "2023-07-15T08:53:20.939Z",
-      "amount": "25095550",
+      "amount": "2509",
       "type": 3,
       "transaction": "368fd338-6988-41a6-adfb-3370b894426c",
       "shop": [
@@ -1185,8 +1185,8 @@
     "fields": {
       "created_at": "2023-07-15T08:53:20.933Z",
       "modified_at": "2023-07-15T08:53:20.933Z",
-      "amount": "225859950",
-      "type": 1,
+      "amount": "22585",
+      "type": 3,
       "transaction": "368fd338-6988-41a6-adfb-3370b894426c",
       "shop": [
         "Adidas"
@@ -1203,7 +1203,7 @@
     "fields": {
       "created_at": "2023-07-15T08:53:20.927Z",
       "modified_at": "2023-07-15T08:53:20.928Z",
-      "amount": "1003822000",
+      "amount": "100382",
       "type": 3,
       "transaction": "368fd338-6988-41a6-adfb-3370b894426c",
       "shop": [

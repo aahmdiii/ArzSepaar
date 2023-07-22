@@ -137,7 +137,7 @@ class SelfAffiliateIncomeSerializer(Serializer):
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
     )
-    email: CharField = CharField()
+    email: CharField = CharField(source="transaction.payment.invoice.shop.owner.email")
 
 
 class SelfAffiliateReferralFilterSerializer(Serializer):
