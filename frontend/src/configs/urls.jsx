@@ -33,7 +33,7 @@ export const SHOPS = () => `${BASE_URL()}/shops/`;
 export const UPDATE_SHOP = (shopId) => `${BASE_URL()}/shops/${shopId}/default/`;
 export const TRANSACTIONS = (address) => `${BASE_URL()}/deposits/?payment=${address}`;
 export const TRANSACTION_LIST = (limit, offset, invoiceReference, payinAddress, payinHash, invoiceStatus, fixedRate, currency, paidByUser) => `${BASE_URL()}/payments/?limit=${limit}&offset=${offset}
-&invoice__reference=${invoiceReference}&address=${payinAddress}&transactions__transaction_hash=${payinHash}&invoice__status=${invoiceStatus}&currency__coin__code=${currency}
+&invoice__reference=${invoiceReference}&address=${payinAddress}&transactions__transaction_hash=${payinHash}&status=${invoiceStatus}&currency__coin__code=${currency}
 &fixed_rate=${fixedRate}&fee_paid_by_user=${paidByUser}&ordering=-created_at`;
 export const GET_INVOICES = (limit, offset, reference, orderId) => `${BASE_URL()}/invoices/?limit=${limit}&offset=${offset}
 &reference=${reference}&order_id=${orderId}&ordering=-created_at`;
@@ -73,8 +73,8 @@ export const SHOP = (id) => `${BASE_PUBLIC_URL()}/shops/${id}/`;
 export const CREATE_INVOICE = () => `${BASE_URL()}/shops/${getShopId()}/generate-invoice/`;
 export const SHOP_DETAIL = (shopId) => `${BASE_URL()}/shops/${shopId}/currencies/?ordering=-created_at`;
 export const BALANCE = () => `${BASE_URL()}/shops/${getShopId()}/balance/`;
-export const REFERRALS = () => `${BASE_URL()}/referrals/generate/`;
+export const REFERRALS = () => `${BASE_URL()}/shops/${getShopId()}/generate-referral-link/`;
 export const GET_REFERRALS = (id = '', limit = '', offset = '') => `${BASE_URL()}/referrals/${id || `?limit=${limit}&offset=${offset}`}/`;
 
-export const AFFILIATE = (section) => `${BASE_URL()}/affiliation/${section}/`;
-export const STATS = () => `${BASE_URL()}/affiliation/stats/`;
+export const AFFILIATE = (section) => `${BASE_URL()}/shops/${getShopId()}/affiliate-${section}/`;
+export const STATS = () => `${BASE_URL()}/shops/${getShopId()}/affiliate-stats/`;

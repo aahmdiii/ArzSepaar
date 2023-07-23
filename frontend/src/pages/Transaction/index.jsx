@@ -142,14 +142,14 @@ export default function TransactionTable() {
         'Payment Amount': f.amount,
         'Receive Amount': f.received_amount,
         'outcome Amount': f.outcome_amount,
-        status: f.invoice_status.toLowerCase(),
+        status: f.status.toLowerCase(),
         'Created at': f.created_at.split('T')[0],
         'Last updated at': f.modified_at.split('T')[0],
       }));
       const dataForMobile = res.results.map((f) => ({
         reference: f.invoice_reference,
         amount: f.amount,
-        status: f.invoice_status.toLowerCase(),
+        status: f.status.toLowerCase(),
       }));
       setRowsForMobile(dataForMobile);
       setTotalCount(res.count);
@@ -165,7 +165,6 @@ export default function TransactionTable() {
   useEffect(() => {
     getTransaction(10, 0);
   }, []);
-
   const handleAction = (row) => {
     setOpenModal(true);
     const filteredItems = informationModal.filter(
