@@ -14,18 +14,18 @@
 {% endblock %}
 
 {% block active_lang %}
-    <a class="lang-item" href="{% url 'ru_home' %}">
+    <a href="{% url 'ru_home' %}" class="lang-item">
         <div class="lang-item__flag">
-            <img alt="russian" src="{% static 'landing/images/png/lang_flag/ru.png' %}">
+            <img src="{% static 'landing/images/png/lang_flag/ru.png' %}" alt="russian">
         </div>
         <div class="lang-item__text">ru</div>
     </a>
 {% endblock %}
 
 {% block second_lang %}
-    <a class="lang-item" href="{% url 'home' %}">
+        <a href="{% url 'home' %}" class="lang-item">
         <div class="lang-item__flag">
-            <img alt="english" src="{% static 'landing/images/png/lang_flag/en.png' %}">
+            <img src="{% static 'landing/images/png/lang_flag/en.png' %}" alt="english">
         </div>
         <div class="lang-item__text">en</div>
     </a>
