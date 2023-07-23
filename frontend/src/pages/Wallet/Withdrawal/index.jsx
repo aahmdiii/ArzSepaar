@@ -75,7 +75,6 @@ export default function Withdrawal({ setOpenWithdrawal }) {
             <Box width="55%" marginTop="10px">
               <TextField
                 variant="outlined"
-                fullWidth
                 placeholder="Note (Optional)"
                 multiline
                 maxRows={4}

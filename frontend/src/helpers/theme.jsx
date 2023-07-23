@@ -21,11 +21,6 @@ const customTheme = createTheme({
       main: colors.bgGreen,
       contrastText: colors.textWhite,
     },
-    text: {
-      primary: colors.primaryText,
-      secondary: colors.secondaryText,
-      alpha: colors.alphaText,
-    },
   },
   typography: {
     fontFamily: 'Montserrat, -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;',
@@ -183,6 +178,14 @@ const customTheme = createTheme({
             },
           },
         },
+        {
+          props: { variant: 'outlined', multiline: true },
+          style: {
+            '& .MuiInputBase-multiline': {
+              padding: 0,
+            },
+          },
+        },
       ],
     },
     MuiButton: {
@@ -266,6 +269,13 @@ const customTheme = createTheme({
         fontSize: '12px',
         fontWeight: 600,
         marginLeft: '6px',
+      },
+    },
+    MuiCheckbox: {
+      styleOverrides: {
+        root: {
+          color: colors.bgGray,
+        },
       },
     },
   },
