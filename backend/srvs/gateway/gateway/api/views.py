@@ -633,7 +633,7 @@ class SelfShopViewSet(
         url_path="total-invoices-per-day",
     )
     def total_invoices_per_day(self, request: Request, pk=None) -> Response:
-        shop: Shop = get_object_or_404(Shop, pk=pk)
+        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
 
         # Deserialize the input data
         serializer = SelfShopPerDayDateFilterSerializer(data=request.query_params)
@@ -673,7 +673,7 @@ class SelfShopViewSet(
         url_path="total-invoices-per-month",
     )
     def total_invoices_per_month(self, request: Request, pk=None) -> Response:
-        shop: Shop = get_object_or_404(Shop, pk=pk)
+        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
 
         # Deserialize the input data
         serializer = SelfShopPerMonthDateFilterSerializer(data=request.query_params)
@@ -722,7 +722,7 @@ class SelfShopViewSet(
         _ = request
         del request
 
-        shop: Shop = get_object_or_404(Shop, pk=pk)
+        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
         summary = shop.get_total_invoices_summary()
         result_serializer = SelfShopTotalInvoicesDigestSerializer(summary)
         return Response(result_serializer.data)
@@ -733,7 +733,7 @@ class SelfShopViewSet(
         url_path="total-invoices-currency",
     )
     def total_invoices_currency(self, request: Request, pk=None) -> Response:
-        shop: Shop = get_object_or_404(Shop, pk=pk)
+        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
 
         # Deserialize the input data
         serializer = SelfShopPerDayDateFilterSerializer(data=request.query_params)
@@ -753,7 +753,7 @@ class SelfShopViewSet(
         url_path="change-state",
     )
     def change_state(self, request: Request, pk=None) -> Response:
-        shop: Shop = get_object_or_404(Shop, pk=pk)
+        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
         if shop.default:
             raise DeactivateDefaultShopException
         serializer = SelfShopChangeStateSerializer(data=request.data)
@@ -788,7 +788,7 @@ class SelfShopViewSet(
         permission_classes=[IsAuthenticated, WithPasswordPermission],
     )
     def update_with_password(self, request: Request, pk=None) -> Response:
-        instance: Shop = get_object_or_404(Shop, pk=pk)
+        instance: Shop = get_object_or_404(self.get_queryset(), pk=pk)
         serializer = SelfShopWithPasswordSerializer(
             instance=instance,
             data=request.data,
@@ -808,7 +808,7 @@ class SelfShopViewSet(
         _ = request
         del request
 
-        shop: Shop = get_object_or_404(Shop, id=pk)
+        shop: Shop = get_object_or_404(self.get_queryset(), id=pk)
         serializer = SelfShopBalanceSerializer(shop.balances, many=True)
         return Response(serializer.data)
 
@@ -819,7 +819,7 @@ class SelfShopViewSet(
         url_path="default",
     )
     def default(self, request: Request, pk=None) -> Response:
-        shop: Shop = get_object_or_404(Shop, pk=pk)
+        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
 
         # set all shops to not default
         Shop.objects.filter(owner=request.user).update(default=False)
@@ -843,7 +843,7 @@ class SelfShopViewSet(
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
 
-        shop = get_object_or_404(Shop, pk=pk)
+        shop = get_object_or_404(self.get_queryset(), pk=pk)
         if not shop.webhook_url:
             raise EmptyWebhook
 
@@ -882,7 +882,7 @@ class SelfShopViewSet(
         _ = request
         del request
 
-        shop = get_object_or_404(Shop, pk=pk)
+        shop = get_object_or_404(self.get_queryset(), pk=pk)
         shop_currencies: QuerySet = shop.shopcurrency_set
         shop_currencies = shop_currencies.order_by("currency__name")
         result_serializer = SelfShopCurrencySerializer(shop_currencies, many=True)
@@ -909,7 +909,10 @@ class SelfShopViewSet(
         url_path="affiliate-stats",
     )
     def affiliate_stats(self, request: Request, pk=None) -> Response:
-        shop = get_object_or_404(Shop, pk=pk)
+        _ = request
+        del request
+
+        shop = get_object_or_404(self.get_queryset(), pk=pk)
         total, referral_count = shop.affiliate_total()
         withdrawals = shop.affiliate_withdrew()
         expected = shop.affiliate_expected()
@@ -939,7 +942,7 @@ class SelfShopViewSet(
         )
         query_params_serializer.is_valid(raise_exception=True)
 
-        shop = get_object_or_404(Shop, pk=pk)
+        shop = get_object_or_404(self.get_queryset(), pk=pk)
         txs = shop.affiliate_incomes(
             reference=query_params_serializer.validated_data["reference"],
             amount=query_params_serializer.validated_data["amount"],
@@ -964,7 +967,7 @@ class SelfShopViewSet(
         )
         query_params_serializer.is_valid(raise_exception=True)
 
-        shop = get_object_or_404(Shop, pk=pk)
+        shop = get_object_or_404(self.get_queryset(), pk=pk)
         referrals = shop.affiliate_referrals(
             level=query_params_serializer.validated_data["level"],
             email=query_params_serializer.validated_data["email"],
@@ -981,7 +984,7 @@ class SelfShopViewSet(
         url_path="generate-referral-link",
     )
     def generate_referral_link(self, request: Request, pk=None) -> Response:
-        shop = get_object_or_404(Shop, pk=pk)
+        shop = get_object_or_404(self.get_queryset(), pk=pk)
         serializer = self.serializer_class(
             data=request.data,
             context={"shop": shop},
