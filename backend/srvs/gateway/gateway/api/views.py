@@ -49,6 +49,10 @@ from backend.srvs.gateway.gateway.api.exceptions import (
     EmptyWebhook,
     GenerateInvoiceForDeactivatedShop,
 )
+from backend.srvs.gateway.gateway.api.filters import (
+    SelfInvoiceFilter,
+    SelfPaymentFilter,
+)
 from backend.srvs.gateway.gateway.api.models import (
     Block,
     Coin,
@@ -205,14 +209,6 @@ class CurrencyViewSet(ModelViewSet):
 class PaymentViewSet(ModelViewSet):
     queryset = Payment.objects.all()
     serializer_class = PaymentSerializer
-    filter_backends = [DjangoFilterBackend]
-    filterset_fields = {
-        "address": ["exact"],
-        "currency__network__native_coin__code": ["exact"],
-        "created_at": ["gt"],
-        "expired_at": ["isnull"],
-        "due_date": ["lt", "gt"],
-    }
 
     @action(
         methods=["post"],
@@ -540,20 +536,7 @@ class SelfInvoiceViewSet(ReadOnlyModelViewSet):
     queryset = Invoice.objects.all()
     serializer_class = SelfInvoiceSerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]
-    filterset_fields = {
-        "shop": ["exact"],
-        "payment__currency__coin__code": ["exact"],
-        "payment__address": ["exact"],
-        "payment__status": ["exact"],
-        "payment__currency": ["exact"],
-        "created_at": ["gt", "lt"],
-        "reference": ["exact"],
-        "payment__transactions__transaction_hash": ["exact"],
-        "payment__fixed_rate": ["exact"],
-        "payment__fee_paid_by_user": ["exact"],
-        "payment__commission_paid_by_user": ["exact"],
-        "order_id": ["exact"],
-    }
+    filterset_class = SelfInvoiceFilter
     ordering_fields = ["created_at"]
 
     def get_queryset(self) -> QuerySet:
@@ -588,20 +571,7 @@ class SelfPaymentViewSet(ReadOnlyModelViewSet):
     queryset = Payment.objects.all()
     serializer_class = SelfPaymentSerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]
-    filterset_fields = {
-        "invoice__shop": ["exact"],
-        "currency__coin__code": ["exact"],
-        "address": ["exact"],
-        "status": ["exact"],
-        "currency": ["exact"],
-        "created_at": ["gt", "lt"],
-        "invoice__reference": ["exact"],
-        "transactions__transaction_hash": ["exact"],
-        "fixed_rate": ["exact"],
-        "fee_paid_by_user": ["exact"],
-        "commission_paid_by_user": ["exact"],
-        "invoice__order_id": ["exact"],
-    }
+    filterset_class = SelfPaymentFilter
     ordering_fields = ["created_at"]
 
     def get_queryset(self) -> QuerySet:
@@ -1009,8 +979,8 @@ class ProviderInvoiceViewSet(ReadOnlyModelViewSet):
     filterset_fields = {
         "shop": ["exact"],
         "payment__currency__coin__code": ["exact"],
-        "payment__address": ["exact"],
-        "payment__status": ["exact"],
+        "payment__address": ["icontains"],
+        "status": ["exact"],
         "payment__currency": ["exact"],
         "created_at": ["gt", "lt"],
     }
