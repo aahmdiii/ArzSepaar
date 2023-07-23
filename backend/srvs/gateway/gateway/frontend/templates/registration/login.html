@@ -4,70 +4,70 @@
 {% block title %} Login {% endblock %}
 
 {% block content %}
-<div class="main-content-container">
-    <div class="login">
-        <div class="word-login">
-            Login
-        </div>
-        <form class="login-form-wrapper" method="post">
-            {% csrf_token %}
-            <input
-                    %}
-                    %}
-                    %}
-                    %}
-                    %}
-                    class="arrival" else endif endif
-                    form.errors
-                    form.username.value id="id_username" if
-                    if
-                    name="username" placeholder="Username" style="border: 2px solid lightcoral" style="border: none"
-                    type="text"
-                    value="{{ form.username.value }}" {% {%
-                    {% {% {%
-            >
-            <div class="login-form-pass-wrapper" id="pass">
+    <div class="main-content-container">
+        <div class="login">
+            <div class="word-login">
+                Login
+            </div>
+            <form class="login-form-wrapper" method="post">
+                {% csrf_token %}
                 <input
-                        %}
-                        %}
-                        %}
+                        id="id_username"
+                        name="username"
                         class="arrival"
-                        else
-                        endif form.errors id="id_password" if
-                        name="password"
-                        placeholder="Password" style="border: 2px solid lightcoral" style="border: none"
-                        type="password"
-                        {% {% {%
+                        type="text"
+                        placeholder="Username"
+                        {% if form.errors %}
+                        style="border: 2px solid lightcoral"
+                        {% else %}
+                        style="border: none"
+                            {% if form.username.value %}
+                        value="{{ form.username.value }}"
+                            {% endif %}
+                        {% endif %}
                 >
-                <div class="eyes-icon">
-                    <img class="closed-eye" src="{% static '/registration/eyeClosed.svg' %}" width="20"/>
-                    <img class="opened-eye" src="{% static '/registration/eyeOpened.svg' %}" style="display: none"
-                         width="20"/>
+                <div class="login-form-pass-wrapper" id="pass">
+                    <input
+                            id="id_password"
+                            name="password"
+                            class="arrival"
+                            type="password"
+                            placeholder="Password"
+                            {% if form.errors %}
+                            style="border: 2px solid lightcoral"
+                            {% else %}
+                            style="border: none"
+                            {% endif %}
+                    >
+                    <div class="eyes-icon">
+                        <img class="closed-eye" src="{% static '/registration/eyeClosed.svg' %}" width="20"/>
+                        <img class="opened-eye" src="{% static '/registration/eyeOpened.svg' %}" width="20"
+                             style="display: none"/>
+                    </div>
                 </div>
-            </div>
-            {{ form.captcha }}
+                {{ form.captcha }}
 
-            {% if form.errors %}
-            <div class="validation-container">
-                <div class="validation"
-                     style="margin-left: auto; margin-right: auto ">
-                    {{ form.non_field_errors }}
+                {% if form.errors %}
+                    <div class="validation-container">
+                        <div class="validation"
+                             style="margin-left: auto; margin-right: auto ">
+                            {{ form.non_field_errors }}
+                        </div>
+                    </div>
+                {% endif %}
+                <input type="submit" class="login-button" value="Login"/>
+            </form>
+            <div class="redirect-section-wrapper">
+                <div class="redirect-tip">
+                    Don't have an account yet?
                 </div>
+                <a class="redirect-link" href="{% url 'signup' %}">
+                    sign up
+                </a>
+                <a class="forget-password" href="{% url 'password_reset' %}">
+                    Forgot your password?
+                </a>
             </div>
-            {% endif %}
-            <input class="login-button" type="submit" value="Login"/>
-        </form>
-        <div class="redirect-section-wrapper">
-            <div class="redirect-tip">
-                Don't have an account yet?
-            </div>
-            <a class="redirect-link" href="{% url 'signup' %}">
-                sign up
-            </a>
-            <a class="forget-password" href="{% url 'password_reset' %}">
-                Forgot your password?
-            </a>
         </div>
     </div>
-</div>
 {% endblock content %}
