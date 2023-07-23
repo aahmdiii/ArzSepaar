@@ -4,186 +4,192 @@
 {% block title %}Signup{% endblock %}
 
 {% block content %}
-<div class="main-content-container">
-    <div class="login-main-wrapper">
-        <div class="login">
-            <div class="word-login">
-                Signup
-            </div>
-            <form class="login-form-wrapper" method="post">
-                {% csrf_token %}
-                <input
-                        name="referral"
-                        type="hidden"
-                        value="{{ form.initial.referral }}"
-                >
-                {% if form.initial.referral %}
-                <label for="id_referral" style="font-size: 10pt">Referral Code</label>
-                <input
-                        class="arrival"
-                        disabled
-                        id="id_referral"
-                        style="border: none;font-size: 8pt;background-color: #d8e9f0;padding: 5pt;text-align: center;"
-                        type="text"
-                        value="{{ form.initial.referral }}"
-                >
-                <label for="id_referral_mail" style="font-size: 10pt">Referral User Email</label>
-                <input
-                        class="arrival"
-                        disabled
-                        id="id_referral_mail"
-                        style="border: none;font-size: 8pt;background-color: #d8e9f0;padding: 5pt;text-align: center;"
-                        type="text"
-                        value="{{ form.initial.referral_email }}"
-                >
-                {% endif %}
+    <div class="main-content-container">
+        <div class="login-main-wrapper">
+            <div class="login">
+                <div class="word-login">
+                    Signup
+                </div>
+                <form class="login-form-wrapper" method="post">
+                    {% csrf_token %}
+                    <input
+                            name="referral"
+                            type="hidden"
+                            value="{{ form.initial.referral }}"
+                    >
+                    {% if form.initial.referral %}
+                        <label for="id_referral" style="font-size: 10pt">Referral Code</label>
+                        <input
+                                class="arrival"
+                                disabled
+                                id="id_referral"
+                                style="border: none;font-size: 8pt;background-color: #d8e9f0;padding: 5pt;text-align: center;"
+                                type="text"
+                                value="{{ form.initial.referral }}"
+                        >
+                        <label for="id_referral_mail" style="font-size: 10pt">Referral User Email</label>
+                        <input
+                                class="arrival"
+                                disabled
+                                id="id_referral_mail"
+                                style="border: none;font-size: 8pt;background-color: #d8e9f0;padding: 5pt;text-align: center;"
+                                type="text"
+                                value="{{ form.initial.referral_email }}"
+                        >
+                    {% endif %}
 
-                <input
-                        %}
-                        %}
-                        %}
-                        %}
-                        %}
-                        class="arrival" else endif endif
-                        form.errors.first_name
-                        form.first_name.value id="id_first_name" if
-                        if
-                        name="first_name" placeholder="Name" style="border: 2px solid lightcoral" style="border: none"
-                        type="text"
-                        value="{{ form.first_name.value }}" {% {%
-                        {% {% {%
-                >
-
-                <input
-                        %}
-                        %}
-                        %}
-                        %}
-                        %}
-                        class="arrival" else endif endif
-                        form.errors.last_name
-                        form.last_name.value id="id_last_name" if
-                        if
-                        name="last_name" placeholder="Surname" style="border: 2px solid lightcoral" style="border: none"
-                        type="text"
-                        value="{{ form.last_name.value }}" {% {%
-                        {% {% {%
-                />
-
-                <input
-                        %}
-                        %}
-                        %}
-                        %}
-                        %}
-                        class="arrival" else endif endif
-                        form.email.value
-                        form.errors.email id="id_email" if
-                        if
-                        name="email" placeholder="Email" style="border: 2px solid lightcoral" style="border: none"
-                        type="email"
-                        value="{{ form.email.value }}" {% {%
-                        {% {% {%
-                />
-
-                <input
-                        %}
-                        %}
-                        %}
-                        %}
-                        %}
-                        class="arrival" else endif endif
-                        form.errors.phone
-                        form.phone.value id="id_phone" if
-                        if
-                        name="phone" placeholder="Phone Number" style="border: 2px solid lightcoral" style="border: none"
-                        type="text"
-                        value="{{ form.phone.value }}" {% {%
-                        {% {% {%
-                />
-
-                <input
-                        %}
-                        %}
-                        %}
-                        %}
-                        %}
-                        class="arrival" else endif endif
-                        form.errors.shop
-                        form.shop.value id="id_shop" if
-                        if
-                        name="shop" placeholder="Shop Name" style="border: 2px solid lightcoral" style="border: none"
-                        type="text"
-                        value="{{ form.shop.value }}" {% {%
-                        {% {% {%
-                />
-
-                <div class="login-form-pass-wrapper" id="pass1">
                     <input
                             %}
                             %}
                             %}
-                            class="arrival"
-                            else
-                            endif form.errors.password1 id="id_password1" if
-                            name="password1"
-                            placeholder="Password" style="border: 2px solid lightcoral" style="border: none"
-                            type="password"
+                            %}
+                            %}
+                            class="arrival" else endif endif
+                            form.errors.first_name
+                            form.first_name.value id="id_first_name" if
+                            if
+                            name="first_name" placeholder="Name" style="border: 2px solid lightcoral"
+                            style="border: none"
+                            type="text"
+                            value="{{ form.first_name.value }}" {% {%
                             {% {% {%
-                    />
-                    <div class="eyes-icon">
-                        <img class="closed-eye" src="{% static '/registration/eyeClosed.svg' %}" width="20"/>
-                        <img class="opened-eye" src="{% static '/registration/eyeOpened.svg' %}" style="display: none"
-                             width="20"/>
-                    </div>
-                </div>
-                <div class="login-form-pass-wrapper" id="pass2">
+                    >
+
                     <input
                             %}
                             %}
                             %}
-                            class="arrival"
-                            else
-                            endif form.errors.password2 id="id_password2" if
-                            name="password2"
-                            placeholder="Repeat Password" style="border: 2px solid lightcoral" style="border: none"
-                            type="password"
+                            %}
+                            %}
+                            class="arrival" else endif endif
+                            form.errors.last_name
+                            form.last_name.value id="id_last_name" if
+                            if
+                            name="last_name" placeholder="Surname" style="border: 2px solid lightcoral"
+                            style="border: none"
+                            type="text"
+                            value="{{ form.last_name.value }}" {% {%
                             {% {% {%
                     />
-                    <div class="eyes-icon">
-                        <img class="closed-eye" src="{% static '/registration/eyeClosed.svg' %}" width="20"/>
-                        <img class="opened-eye" src="{% static '/registration/eyeOpened.svg' %}" style="display: none"
-                             width="20"/>
+
+                    <input
+                            %}
+                            %}
+                            %}
+                            %}
+                            %}
+                            class="arrival" else endif endif
+                            form.email.value
+                            form.errors.email id="id_email" if
+                            if
+                            name="email" placeholder="Email" style="border: 2px solid lightcoral" style="border: none"
+                            type="email"
+                            value="{{ form.email.value }}" {% {%
+                            {% {% {%
+                    />
+
+                    <input
+                            %}
+                            %}
+                            %}
+                            %}
+                            %}
+                            class="arrival" else endif endif
+                            form.errors.phone
+                            form.phone.value id="id_phone" if
+                            if
+                            name="phone" placeholder="Phone Number" style="border: 2px solid lightcoral"
+                            style="border: none"
+                            type="text"
+                            value="{{ form.phone.value }}" {% {%
+                            {% {% {%
+                    />
+
+                    <input
+                            %}
+                            %}
+                            %}
+                            %}
+                            %}
+                            class="arrival" else endif endif
+                            form.errors.shop
+                            form.shop.value id="id_shop" if
+                            if
+                            name="shop" placeholder="Shop Name" style="border: 2px solid lightcoral"
+                            style="border: none"
+                            type="text"
+                            value="{{ form.shop.value }}" {% {%
+                            {% {% {%
+                    />
+
+                    <div class="login-form-pass-wrapper" id="pass1">
+                        <input
+                                %}
+                                %}
+                                %}
+                                class="arrival"
+                                else
+                                endif form.errors.password1 id="id_password1" if
+                                name="password1"
+                                placeholder="Password" style="border: 2px solid lightcoral" style="border: none"
+                                type="password"
+                                {% {% {%
+                        />
+                        <div class="eyes-icon">
+                            <img class="closed-eye" src="{% static '/registration/eyeClosed.svg' %}" width="20"/>
+                            <img class="opened-eye" src="{% static '/registration/eyeOpened.svg' %}"
+                                 style="display: none"
+                                 width="20"/>
+                        </div>
                     </div>
-                </div>
-                {{ form.captcha }}
-                {% if form.errors %}
-                <div class="validation-container">
-                    <div class="validation"
-                         style="margin-left: auto; margin-right: auto ">
-                        {{ form.errors.first_name }}
-                        {{ form.errors.last_name }}
-                        {{ form.errors.email }}
-                        {{ form.errors.phone }}
-                        {{ form.errors.shop }}
-                        {{ form.errors.password1 }}
-                        {{ form.errors.password2 }}
-                        {{ form.errors.captcha }}
-                        {{ form.errors.referral }}
+                    <div class="login-form-pass-wrapper" id="pass2">
+                        <input
+                                %}
+                                %}
+                                %}
+                                class="arrival"
+                                else
+                                endif form.errors.password2 id="id_password2" if
+                                name="password2"
+                                placeholder="Repeat Password" style="border: 2px solid lightcoral" style="border: none"
+                                type="password"
+                                {% {% {%
+                        />
+                        <div class="eyes-icon">
+                            <img class="closed-eye" src="{% static '/registration/eyeClosed.svg' %}" width="20"/>
+                            <img class="opened-eye" src="{% static '/registration/eyeOpened.svg' %}"
+                                 style="display: none"
+                                 width="20"/>
+                        </div>
                     </div>
+                    {{ form.captcha }}
+                    {% if form.errors %}
+                        <div class="validation-container">
+                            <div class="validation"
+                                 style="margin-left: auto; margin-right: auto ">
+                                {{ form.errors.first_name }}
+                                {{ form.errors.last_name }}
+                                {{ form.errors.email }}
+                                {{ form.errors.phone }}
+                                {{ form.errors.shop }}
+                                {{ form.errors.password1 }}
+                                {{ form.errors.password2 }}
+                                {{ form.errors.captcha }}
+                                {{ form.errors.referral }}
+                            </div>
+                        </div>
+                    {% endif %}
+                    <input class="login-button" type="submit" value="Sign Up"/>
+                </form>
+                <div class="redirect-section-wrapper">
+                    <div class="redirect-tip">
+                        Already have an account yet?
+                    </div>
+                    <a class="redirect-link" href="{% url 'login' %}">
+                        login
+                    </a>
                 </div>
-                {% endif %}
-                <input class="login-button" type="submit" value="Sign Up"/>
-            </form>
-            <div class="redirect-section-wrapper">
-                <div class="redirect-tip">
-                    Already have an account yet?
-                </div>
-                <a class="redirect-link" href="{% url 'login' %}">
-                    login
-                </a>
             </div>
         </div>
     </div>
-</div>
 {% endblock content %}
