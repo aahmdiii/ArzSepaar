@@ -520,6 +520,11 @@ class Network(BaseAbstractModel):
     )
     hot_wallet: TextField[str] = TextField()
     bank_wallet: TextField[str] = TextField(null=True)
+    bank_balance: DecimalField[Decimal] = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+        null=True,
+    )
     loan_amount: DecimalField[Decimal] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
@@ -561,6 +566,9 @@ class Network(BaseAbstractModel):
             rabbit_url=RABBIT_URL,
             queue=f"{self.native_coin.code.lower()}-wallets",
         )
+
+    def get_balance(self) -> int:
+        return self.blockchain_client.get_balance(self.bank_wallet)
 
 
 class CoinManager(Manager):

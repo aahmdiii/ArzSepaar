@@ -167,6 +167,9 @@ class GatewayClient:
     def update_prices(self) -> None:
         self.rest.post(url="_api/coins/update-prices/")
 
+    def update_balances(self) -> None:
+        self.rest.post(url="_api/networks/update-balances/")
+
 
 class AsyncGatewayClient:
     def __init__(self, rabbit_url: str, queue: str) -> None:

@@ -149,6 +149,26 @@ class NetworkViewSet(ModelViewSet):
     filter_backends = [DjangoFilterBackend]
     filterset_fields = ["name"]
 
+    @action(
+        methods=["post"],
+        detail=False,
+        serializer_class=EmptySerializer,
+        url_path="update-balances",
+    )
+    def update_balances(self, request: Request) -> Response:
+        _ = request
+        del request
+
+        networks: list[Network] = Network.objects.all()
+        for network in networks:
+            if not Currency.objects.filter(network=network, disable=False).exists():
+                continue
+            balance: int = network.get_balance()
+            network.bank_balance = balance
+            network.save()
+
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
 
 class CoinViewSet(ModelViewSet):
     queryset = Coin.objects.all()
