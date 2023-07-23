@@ -3,7 +3,7 @@ import styles from './index.module.scss';
 
 export default function PanelContentTableTab({ items, selectedTab, setSelectedTab }) {
   function buttons(itemText) {
-    return itemText !== 'Hedge fund' && setSelectedTab(itemText);
+    return setSelectedTab(itemText);
   }
   return (
     items

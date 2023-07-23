@@ -11,5 +11,6 @@ const colors = {
   primaryText: '#0F172A',
   secondaryText: '#1E293B',
   alphaText: '#94A3B8',
+  disableText: '#D2D3D7',
 };
 export default colors;

@@ -21,6 +21,12 @@ const customTheme = createTheme({
       main: colors.bgGreen,
       contrastText: colors.textWhite,
     },
+    grayText: {
+      primary: colors.primaryText,
+      secondary: colors.secondaryText,
+      alpha: colors.alphaText,
+      beta: colors.disableText,
+    },
   },
   typography: {
     fontFamily: 'Montserrat, -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;',
@@ -258,6 +264,13 @@ const customTheme = createTheme({
           props: { variant: 'text', colorText: 'black' },
           style: {
             color: '#1E293B',
+            padding: 0,
+          },
+        },
+        {
+          props: { variant: 'text', colorText: 'green' },
+          style: {
+            color: 'bgGreen',
             padding: 0,
           },
         },

@@ -25,28 +25,28 @@ export default function Exchange({ setOpen }) {
       <ContentPage sx={{ mt: 3 }}>
         <Box padding="15px">
           <Box display="flex" flexDirection="column">
-            <Typography variant="xLarge" color="text.primary">
+            <Typography variant="xLarge" color="grayText.primary">
               Balance exchange
             </Typography>
-            <Typography sx={{ mt: 1 }} variant="smallMedium" color="text.secondary">
+            <Typography sx={{ mt: 1 }} variant="smallMedium" color="grayText.secondary">
               You can sell cryptocurrencies from your shop&apos;s current balance.
               To do this specify the amount and price of cryptocurrency.
             </Typography>
           </Box>
           <Box sx={{ mt: 3 }}>
             <Box>
-              <Typography variant="largeBold" color="text.primary">
+              <Typography variant="largeBold" color="grayText.primary">
                 Choose a cryptocurrency for sale
               </Typography>
               <Box width="55%" marginTop="10px" marginBottom="5px">
                 <CustomSelect value="" options={FIXED_RATE} />
               </Box>
-              <Typography variant="xxSmallMedium" color="text.secondary">
+              <Typography variant="xxSmallMedium" color="grayText.secondary">
                 Available: 0.13307635 ETH ≈ 245.43 $
               </Typography>
             </Box>
             <Box marginTop="30px">
-              <Typography variant="largeBold" color="text.primary">
+              <Typography variant="largeBold" color="grayText.primary">
                 Choose a currency of purchase
               </Typography>
               <Box width="55%" marginTop="10px" marginBottom="5px">
@@ -54,7 +54,7 @@ export default function Exchange({ setOpen }) {
               </Box>
             </Box>
             <Box marginTop="30px">
-              <Typography variant="largeBold" color="text.primary">
+              <Typography variant="largeBold" color="grayText.primary">
                 Sell price per 1 ETH
               </Typography>
               <Box width="55%" marginTop="10px" marginBottom="5px">
@@ -62,7 +62,7 @@ export default function Exchange({ setOpen }) {
               </Box>
             </Box>
             <Box marginTop="30px">
-              <Typography variant="largeBold" color="text.primary">
+              <Typography variant="largeBold" color="grayText.primary">
                 Quantity
               </Typography>
               <Box width="55%" marginTop="10px" marginBottom="5px">
@@ -73,16 +73,16 @@ export default function Exchange({ setOpen }) {
         </Box>
         <Divider />
         <Box padding="15px" marginTop="5px" display="flex" flexDirection="column">
-          <Typography variant="xxSmallMedium" color="text.secondary">
+          <Typography variant="xxSmallMedium" color="grayText.secondary">
             After this action your balance will be replenished.
           </Typography>
-          <Typography variant="xxSmallSemiBold" color="text.secondary" marginTop="5px">
+          <Typography variant="xxSmallSemiBold" color="grayText.secondary" marginTop="5px">
             Network fee: 0.00012338 ETH (0.24 $)
           </Typography>
-          <Typography variant="largeBold" color="text.primary" marginTop="24px">
+          <Typography variant="largeBold" color="grayText.primary" marginTop="24px">
             You receive
           </Typography>
-          <Typography variant="xLarge" color="text.alpha" marginTop="5px">
+          <Typography variant="xLarge" color="grayText.alpha" marginTop="5px">
             0 ETH (0.00 $)
           </Typography>
           <Box>

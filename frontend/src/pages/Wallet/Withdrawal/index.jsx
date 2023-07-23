@@ -25,28 +25,28 @@ export default function Withdrawal({ setOpenWithdrawal }) {
       <ContentPage sx={{ mt: 3 }}>
         <Box padding="15px">
           <Box display="flex" flexDirection="column">
-            <Typography variant="xLarge" color="text.primary">
+            <Typography variant="xLarge" color="grayText.primary">
               Withdrawal
             </Typography>
-            <Typography sx={{ mt: 1 }} variant="smallMedium" color="text.secondary">
+            <Typography sx={{ mt: 1 }} variant="smallMedium" color="grayText.secondary">
               Here you can withdraw your money.
               Please fill in all the field below and press Withdraw button
             </Typography>
           </Box>
           <Box sx={{ mt: 3 }}>
             <Box>
-              <Typography variant="largeBold" color="text.primary">
+              <Typography variant="largeBold" color="grayText.primary">
                 Choose cryptocurrency
               </Typography>
               <Box width="55%" marginTop="10px" marginBottom="5px">
                 <CustomSelect options={FIXED_RATE} />
               </Box>
-              <Typography variant="xxSmallMedium" color="text.secondary">
+              <Typography variant="xxSmallMedium" color="grayText.secondary">
                 Available: 0.13307635 ETH ≈ 245.43 $
               </Typography>
             </Box>
             <Box marginTop="20px">
-              <Typography variant="largeBold" color="text.primary">
+              <Typography variant="largeBold" color="grayText.primary">
                 Wallet address
               </Typography>
               <Box width="55%" marginTop="10px" marginBottom="5px">
@@ -58,18 +58,18 @@ export default function Withdrawal({ setOpenWithdrawal }) {
         <Divider />
         <Box padding="15px" display="flex" flexDirection="column">
           <Box>
-            <Typography variant="largeBold" color="text.primary">
+            <Typography variant="largeBold" color="grayText.primary">
               Amount
             </Typography>
             <Box width="55%" marginTop="10px">
               <CustomInput placeHolder="Withdrawal amount" />
             </Box>
-            <Typography variant="xxSmallMedium" color="text.secondary">
+            <Typography variant="xxSmallMedium" color="grayText.secondary">
               Network fee: 0.00012338 ETH (0.24 $)
             </Typography>
           </Box>
           <Box marginTop="30px">
-            <Typography variant="largeBold" color="text.primary">
+            <Typography variant="largeBold" color="grayText.primary">
               Note
             </Typography>
             <Box width="55%" marginTop="10px">
@@ -84,16 +84,16 @@ export default function Withdrawal({ setOpenWithdrawal }) {
         </Box>
         <Divider />
         <Box padding="15px" display="flex" flexDirection="column">
-          <Typography variant="xxSmallMedium" color="text.secondary">
+          <Typography variant="xxSmallMedium" color="grayText.secondary">
             After this action your balance will be replenished.
           </Typography>
-          <Typography variant="xxSmallSemiBold" color="text.secondary" marginTop="5px">
+          <Typography variant="xxSmallSemiBold" color="grayText.secondary" marginTop="5px">
             Network fee: 0.00012338 ETH (0.24 $)
           </Typography>
-          <Typography variant="largeBold" color="text.primary" marginTop="20px">
+          <Typography variant="largeBold" color="grayText.primary" marginTop="20px">
             You receive
           </Typography>
-          <Typography variant="xLarge" color="text.alpha" marginTop="5px">
+          <Typography variant="xLarge" color="grayText.alpha" marginTop="5px">
             0 ETH (0.00 $)
           </Typography>
           <Box>
