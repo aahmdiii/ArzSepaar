@@ -245,7 +245,25 @@
       ],
       "active": true,
       "default": true,
-      "webhook_url": "https://www.eBay.com/wh/zion/",
+      "webhook_url": "https://zion.ae/wh/zion/",
+      "underpaid_threshold": "0.00",
+      "overpaid_threshold": "0.00",
+      "commission_rate": "0.01"
+    }
+  },
+  {
+    "model": "api.shop",
+    "pk": "da03001e-f863-4fca-8afb-9ddc3717a39c",
+    "fields": {
+      "created_at": "2023-07-23T07:41:16.382Z",
+      "modified_at": "2023-07-23T07:41:16.383Z",
+      "name": "Netflix",
+      "owner": [
+        "max@zion.ae"
+      ],
+      "active": true,
+      "default": false,
+      "webhook_url": "https://zion.ae/wh/zion/",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
       "commission_rate": "0.01"
@@ -659,7 +677,7 @@
       "currency": [
         "ZEC"
       ],
-      "active": true,
+      "active": false,
       "auto_exchange": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
