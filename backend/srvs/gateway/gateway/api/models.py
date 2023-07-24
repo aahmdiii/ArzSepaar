@@ -167,7 +167,7 @@ class ReferralLink(BaseAbstractModel):
     def earnings(self) -> float:
         txs = InternalTransaction.objects.filter(
             user=self.owner,
-            transaction__transaction_request__invoice__shop__owner__referral_link__id=self.id,
+            transaction__payment__invoice__shop__owner__referral_link__id=self.id,
         )
         return InternalTransaction.transactions_accumulated(txs)
 
@@ -423,18 +423,17 @@ class Shop(BaseAbstractModel):
             type=InternalTransaction.Type.Affiliate,
         ).order_by("-created_at")
         internal_txs = internal_txs.annotate(
-            reference=F("transaction__transaction_request__invoice__reference"),
+            reference=F("transaction__payment__invoice__reference"),
         )
 
         internal_txs_filtered = internal_txs
         if reference:
-            internal_txs_filtered = internal_txs_filtered.filter(
-                transaction__transaction_request__invoice__reference=reference)
+            internal_txs_filtered = internal_txs_filtered.filter(transaction__payment__invoice__reference=reference)
         if amount:
             internal_txs_filtered = internal_txs_filtered.filter(amount=amount)
         if email:
             internal_txs_filtered = internal_txs_filtered.filter(
-                transaction__transaction_request__invoice__shop__owner__email=email)
+                transaction__payment__invoice__shop__owner__email=email)
         if since or until:
             internal_txs_filtered = internal_txs_filtered.annotate(
                 date=Trunc("created_at", "day"),
@@ -462,18 +461,18 @@ class Shop(BaseAbstractModel):
         )
         if email:
             referrals = referrals.filter(
-                transaction__transaction_request__invoice__shop__owner__email=email,
+                transaction__payment__invoice__shop__owner__email=email,
             )
         if level:
             referrals = referrals.filter(
                 level=level,
             )
         referrals = referrals.values(
-            "transaction__transaction_request__invoice__shop__owner__email",
+            "transaction__payment__invoice__shop__owner__email",
         ).annotate(
             transaction_count=Count("transaction"),
             total_amount=Sum(F("amount") / 10 ** PRICE_DECIMALS),
-            email=F("transaction__transaction_request__invoice__shop__owner__email"),
+            email=F("transaction__payment__invoice__shop__owner__email"),
             level=F("level"),
         )
 
@@ -749,7 +748,7 @@ class Invoice(BaseAbstractModel):
         return float(self.amount / (10 ** self.currency.coin.decimals))
 
     @property
-    def transaction_request(self) -> TransactionRequest:
+    def payment(self) -> Payment:
         raise NotImplementedError
 
     @property
@@ -862,7 +861,7 @@ class Invoice(BaseAbstractModel):
         return invoice
 
 
-class TransactionRequestManager(Manager):
+class PaymentManager(Manager):
     def update_expired_date(self):
         now = timezone.now()
         payments = self.get_queryset().filter(
@@ -871,17 +870,16 @@ class TransactionRequestManager(Manager):
             confirmed_at__isnull=True,
             rejected_at__isnull=True,
             transactions__isnull=True,
-            method=TransactionRequest.Method.ONLINE,
-            type=TransactionRequest.Type.INVOICE_PAYMENT,
+            method=Payment.Method.ONLINE,
         )
 
         for payment in payments:
             payment.expired_at = now
-            payments.status = TransactionRequest.Status.EXPIRED
+            payments.status = Payment.Status.EXPIRED
             payment.save()
 
 
-class TransactionRequest(BaseAbstractModel):
+class Payment(BaseAbstractModel):
     class Method(IntegerChoices):
         ONLINE: int = 1
         MANUAL: int = 2
@@ -902,21 +900,10 @@ class TransactionRequest(BaseAbstractModel):
         MULTIPLE: int = 13
         RESOLVED: int = 14
 
-    class Type(IntegerChoices):
-        INVOICE_PAYMENT: int = 1
-        WITHDRAW: int = 2
-        AFFILIATE_WITHDRAW: int = 3
-        POS_PAYMENT: int = 4
-        DONATION_PAYMENT: int = 5
-        SUBSCRIBE_PAYMENT: int = 6
-        CONVERT: int = 7
-
     invoice: OneToOneField[Invoice] = OneToOneField(
         to=Invoice,
         on_delete=RESTRICT,
         db_index=True,
-        null=True,
-        related_name="transaction_request",
     )
     currency: ForeignKey[Currency] = ForeignKey(
         to=Currency,
@@ -929,7 +916,7 @@ class TransactionRequest(BaseAbstractModel):
         decimal_places=CRYPTO_DECIMAL_PLACES,
     )
     address: TextField[str] = TextField(unique=True, db_index=True)
-    private_key: TextField[str] = TextField(null=True)
+    private_key: TextField[str] = TextField()
     expired_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
     due_date: DateTimeField[datetime] = DateTimeField(null=True)
     fee: DecimalField[Decimal] = DecimalField(
@@ -959,12 +946,8 @@ class TransactionRequest(BaseAbstractModel):
         default=Status.PENDING,
         db_index=True,
     )
-    type: SmallIntegerField[int] = SmallIntegerField(
-        choices=Type.choices,
-        db_index=True,
-    )
 
-    objects = TransactionRequestManager()
+    objects = PaymentManager()
 
     # TODO rename this to transaction_received_amount
     @property
@@ -1141,17 +1124,17 @@ class TransactionRequest(BaseAbstractModel):
                 transaction.sender = tx["sender"]
                 transaction.type = Transaction.Type.MANUAL_TRANSFER
                 transaction.currency = currency
-                transaction.transaction_request = self
+                transaction.payment = self
                 transaction.block_date = block_date
                 transaction.height = tx["height"]
 
                 transaction.save()
 
                 self.invoice.method = Invoice.Method.MANUAL
-                self.status = TransactionRequest.Status.RESOLVED
+                self.status = Payment.Status.RESOLVED
                 self.invoice.save()
 
-                self.method = TransactionRequest.Method.MANUAL
+                self.method = Payment.Method.MANUAL
                 self.expired_at = None
                 self.save()
 
@@ -1310,11 +1293,11 @@ class TransactionRequest(BaseAbstractModel):
         self.publish()
 
     @staticmethod
-    def mock(invoice: Invoice) -> TransactionRequest:
-        payment: TransactionRequest = TransactionRequest()
+    def mock(invoice: Invoice) -> Payment:
+        payment: Payment = Payment()
 
         payment.invoice = invoice
-        payment.method = TransactionRequest.Method.MOCK
+        payment.method = Payment.Method.MOCK
 
         created_at = invoice.created_at + timedelta(minutes=randint(1, 15))
         payment.created_at = created_at
@@ -1325,7 +1308,6 @@ class TransactionRequest(BaseAbstractModel):
         wallet = payment.get_wallet(currency, fake=True)
         payment.private_key = wallet["private_key"]
         payment.address = wallet["address"]
-        payment.type = TransactionRequest.Type.INVOICE_PAYMENT
 
         return payment
 
@@ -1346,7 +1328,7 @@ class TransactionRequest(BaseAbstractModel):
         return wallet
 
     def extract_transactions(self):
-        if self.method == TransactionRequest.Method.MOCK:
+        if self.method == Payment.Method.MOCK:
             return
 
         transactions = self.blockchain_client.get_transactions(
@@ -1448,9 +1430,9 @@ class TransactionRequest(BaseAbstractModel):
             type__in=(Transaction.Type.DEPOSIT, Transaction.Type.MANUAL_TRANSFER),
         )
         if self.received_amount:
-            self.status = TransactionRequest.Status.REJECTED
+            self.status = Payment.Status.REJECTED
         elif not self.confirmed_at and deposits.exists():
-            self.status = TransactionRequest.Status.CONFIRMING
+            self.status = Payment.Status.CONFIRMING
         elif self.confirmed_at:
             first_deposit_date = deposits.aggregate(Min("block_date"))[
                 "block_date__min"
@@ -1467,17 +1449,17 @@ class TransactionRequest(BaseAbstractModel):
             multiple = deposit_count > 1
 
             if delayed:
-                self.status = TransactionRequest.Status.DELAYED
+                self.status = Payment.Status.DELAYED
             elif multiple:
-                self.status = TransactionRequest.Status.MULTIPLE
+                self.status = Payment.Status.MULTIPLE
             elif underpaid:
-                self.status = TransactionRequest.Status.UNDERPAID
+                self.status = Payment.Status.UNDERPAID
             elif overpaid:
-                self.status = TransactionRequest.Status.OVERPAID
+                self.status = Payment.Status.OVERPAID
             else:
-                self.status = TransactionRequest.Status.COMPLETED
+                self.status = Payment.Status.COMPLETED
         elif self.due_date < timezone.now():
-            self.status = TransactionRequest.Status.EXPIRED
+            self.status = Payment.Status.EXPIRED
 
     @property
     def standard_status(self) -> str:
@@ -1532,8 +1514,8 @@ class Transaction(BaseAbstractModel):
         REPAY: int = 4
         MANUAL_TRANSFER: int = 5
 
-    transaction_request: ForeignKey[TransactionRequest] = ForeignKey(
-        to=TransactionRequest,
+    payment: ForeignKey[Payment] = ForeignKey(
+        to=Payment,
         on_delete=RESTRICT,
         db_index=True,
         related_name="transactions",
@@ -1558,11 +1540,11 @@ class Transaction(BaseAbstractModel):
     fee: BigIntegerField[int] = BigIntegerField(null=True)
 
     class Meta:
-        unique_together = ("type", "transaction_request")
+        unique_together = ("type", "payment")
 
     @property
     def dust(self) -> bool:
-        return self.transaction_request.fee > self.amount
+        return self.payment.fee > self.amount
 
     def confirmations(self):
         current_block: Block = Block.objects.filter(network=self.currency.network).order_by("-height").first()
@@ -1579,13 +1561,13 @@ class Transaction(BaseAbstractModel):
                 address = self.sender
 
             payment = get_object_or_404(
-                TransactionRequest,
+                Payment,
                 address=address,
             )
-            self.transaction_request = payment
+            self.payment = payment
 
         if self.type == self.Type.MANUAL_TRANSFER:
-            payment: TransactionRequest = self.transaction_request
+            payment: Payment = self.payment
 
             if payment.currency != self.currency:
                 raise InvalidCurrency
@@ -1604,14 +1586,14 @@ class Transaction(BaseAbstractModel):
 
             super().save(*args, **kwargs)
 
-            self.transaction_request.save()
+            self.payment.save()
         else:
             super().save(*args, **kwargs)
 
     @staticmethod
     def mock(payment, transaction_type: int) -> Transaction:
         transaction: Transaction = Transaction()
-        transaction.transaction_request = payment
+        transaction.payment = payment
 
         transaction_date = payment.created_at
         if random() < MOCK_TRANSACTION_DELAYED_RATE:
@@ -1690,14 +1672,13 @@ class Block(BaseAbstractModel):
     )
 
     def publish_active_payments(self):
-        payments = TransactionRequest.objects.filter(
+        payments = Payment.objects.filter(
             currency__network=self.network,
             due_date__gt=self.date,
             expired_at__isnull=True,
             confirmed_at__isnull=True,
             rejected_at__isnull=True,
             transactions__isnull=True,
-            type=TransactionRequest.Type.INVOICE_PAYMENT,
         )
         active_wallets = []
         for payment in payments:
@@ -1726,17 +1707,16 @@ class Block(BaseAbstractModel):
 
     def confirm_payments(self):
         network: Network = self.network
-        payments = TransactionRequest.objects.filter(
+        payments = Payment.objects.filter(
             currency__network=network,
             expired_at__isnull=True,
             rejected_at__isnull=True,
             confirmed_at__isnull=True,
             transactions__type__in=(Transaction.Type.DEPOSIT, Transaction.Type.MANUAL_TRANSFER),
             transactions__height__lt=self.height - network.min_confirmation,
-            type=TransactionRequest.Type.INVOICE_PAYMENT,
         )
         for payment in payments:
-            payment: TransactionRequest = payment
+            payment: Payment = payment
             for transaction_ in payment.transactions.filter(
                 type__in=(Transaction.Type.DEPOSIT, Transaction.Type.MANUAL_TRANSFER),
             ):

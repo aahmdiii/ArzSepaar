@@ -32,12 +32,12 @@ from backend.srvs.gateway.gateway.api.models import (
     Currency,
     Invoice,
     Network,
+    Payment,
     ReferralLink,
     Session,
     Shop,
     ShopCurrency,
     Transaction,
-    TransactionRequest,
     User,
     Withdrawal,
 )
@@ -137,7 +137,7 @@ class SelfAffiliateIncomeSerializer(Serializer):
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
     )
-    email: CharField = CharField(source="transaction.transaction_request.invoice.shop.owner.email")
+    email: CharField = CharField(source="transaction.payment.invoice.shop.owner.email")
 
 
 class SelfAffiliateReferralFilterSerializer(Serializer):
@@ -285,7 +285,7 @@ class InvoiceSerializer(BaseSerializer):
         ]
 
 
-class TransactionRequestSerializer(BaseSerializer):
+class PaymentSerializer(BaseSerializer):
     coin_code: CharField = CharField(source="currency.coin.code")
     currency_name: CharField = CharField(source="currency.name")
     received_amount: DecimalField = DecimalField(
@@ -295,7 +295,7 @@ class TransactionRequestSerializer(BaseSerializer):
     )
 
     class Meta:
-        model = TransactionRequest
+        model = Payment
         fields = [
             *BaseSerializer.Meta.fields,
             "invoice",
@@ -519,7 +519,7 @@ class PublicInvoiceGeneratePaymentSerializer(Serializer):
         return value
 
 
-class PublicTransactionRequestSerializer(BaseSerializer):
+class PublicPaymentSerializer(BaseSerializer):
     invoice_reference: CharField = CharField(source="invoice.reference")
     invoice_description: CharField = CharField(source="invoice.description")
     status: CharField = CharField(
@@ -540,7 +540,7 @@ class PublicTransactionRequestSerializer(BaseSerializer):
     )
 
     class Meta:
-        model = TransactionRequest
+        model = Payment
         fields = [
             "id",
             "address",
@@ -721,7 +721,9 @@ class SelfInvoiceSerializer(ProviderInvoiceSerializer):
     pass
 
 
-class SelfPaymentSerializer(BaseSerializer):
+class SelfPaymentSerializer(BaseInvoiceSerializer):
+    created_at: DateTimeField = DateTimeField(read_only=True)
+    modified_at: DateTimeField = DateTimeField(read_only=True)
     deposited_at: DateTimeField = DateTimeField()
     currency: CharField = CharField(source="currency.name")
     amount: DecimalField = DecimalField(
@@ -759,30 +761,6 @@ class SelfPaymentSerializer(BaseSerializer):
         decimal_places=ROUND_DECIMAL,
     )
     status: CharField = CharField(source="standard_status")
-
-    class Meta:
-        model = TransactionRequest
-        fields = [
-            "created_at",
-            "modified_at",
-            "deposited_at",
-            "currency",
-            "amount",
-            "received_amount",
-            "outcome_amount",
-            "rate",
-            "address",
-            "fixed_rate",
-            "fee_paid_by_user",
-            "commission_paid_by_user",
-            "deposit_hash",
-            "invoice_order_id",
-            "invoice_description",
-            "invoice_reference",
-            "invoice_currency",
-            "invoice_amount",
-            "status",
-        ]
 
 
 # endregion

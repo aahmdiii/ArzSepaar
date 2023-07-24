@@ -9,9 +9,9 @@ from django.core.management.base import BaseCommand
 from backend.srvs.gateway.gateway.api.exceptions import DustTransaction
 from backend.srvs.gateway.gateway.api.models import (
     Invoice,
+    Payment,
     Shop,
     Transaction,
-    TransactionRequest,
 )
 from backend.srvs.gateway.gateway.api.settings import (
     MOCK_TRANSACTION_EXPIRED_RATE,
@@ -57,12 +57,12 @@ class Command(BaseCommand):
             invoice = Invoice.mock(shop)
             invoice.save()
 
-            transaction_request: TransactionRequest = TransactionRequest.mock(invoice)
-            transaction_request.save()
+            payment: Payment = Payment.mock(invoice)
+            payment.save()
 
             if random() > MOCK_TRANSACTION_EXPIRED_RATE:
                 deposit = Transaction.mock(
-                    transaction_request,
+                    payment,
                     Transaction.Type.DEPOSIT,
                 )
 
@@ -71,13 +71,13 @@ class Command(BaseCommand):
                 except DustTransaction:
                     pass
 
-            transaction_request.extract_internal_transactions()
-            transaction_request.save()
+            payment.extract_internal_transactions()
+            payment.save()
 
             self.stdout.write(
                 f"Added {invoice.standard_amount} {invoice.currency.name} "
-                f"invoice: [{transaction_request.standard_status} @ {invoice.created_at} - {invoice.amount} {invoice.currency.name}] - "
-                f"Payment: [{transaction_request.received_amount} {transaction_request.currency.name}] ",
+                f"invoice: [{invoice.standard_status} @ {invoice.created_at} - {invoice.amount} {invoice.currency.name}] - "
+                f"Payment: [{payment.received_amount} {payment.currency.name}] ",
             )
 
         self.stdout.write(
