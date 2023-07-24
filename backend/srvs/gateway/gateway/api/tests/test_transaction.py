@@ -12,7 +12,7 @@ from rest_framework.test import (
 from backend.srvs.gateway.gateway.api.models import (
     Transaction,
     Currency,
-    Payment,
+    TransactionRequest,
 )
 from backend.srvs.gateway.gateway.api.serializers import (
     TransactionSerializer,
@@ -30,7 +30,7 @@ class TransactionViewSetTestCase(APITestCase):
     def setUp(self):
         self.client = APIClient()
         self.default_transaction = Transaction.objects.get(id="b50e051a-4fc9-4ab5-9afb-d6f8b61d4e88")
-        self.default_payment = Payment.objects.get(id="18af20a3-1424-49fe-806a-f8da88cf5393")
+        self.default_payment = TransactionRequest.objects.get(id="18af20a3-1424-49fe-806a-f8da88cf5393")
         self.new_transaction_dict = {
             "transaction_hash": uuid4(),
             "sender": uuid4(),

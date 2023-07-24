@@ -312,7 +312,7 @@
     }
   },
   {
-    "model": "api.payment",
+    "model": "api.transactionrequest",
     "pk": "0334ae51-510f-4b40-af73-0c9f3d11c249",
     "fields": {
       "created_at": "2023-07-10T13:37:49.287Z",
@@ -335,11 +335,12 @@
       "commission_paid_by_user": true,
       "method": 1,
       "confirmed_at": "2023-07-12T13:50:30.549Z",
-      "rejected_at": null
+      "rejected_at": null,
+      "type": 1
     }
   },
   {
-    "model": "api.payment",
+    "model": "api.transactionrequest",
     "pk": "03cff439-6713-49bf-9f5a-af6aee398392",
     "fields": {
       "created_at": "2023-07-12T17:21:49.503Z",
@@ -362,11 +363,12 @@
       "commission_paid_by_user": true,
       "method": 1,
       "confirmed_at": "2023-07-13T07:37:31.869Z",
-      "rejected_at": null
+      "rejected_at": null,
+      "type": 1
     }
   },
   {
-    "model": "api.payment",
+    "model": "api.transactionrequest",
     "pk": "17d9fcd5-4b2a-40f8-85e7-cb938a381c22",
     "fields": {
       "created_at": "2023-03-14T17:01:48.542Z",
@@ -389,11 +391,12 @@
       "commission_paid_by_user": false,
       "method": 1,
       "confirmed_at": "2023-07-13T10:08:39.173Z",
-      "rejected_at": "2023-06-28T18:17:04.522Z"
+      "rejected_at": "2023-06-28T18:17:04.522Z",
+      "type": 1
     }
   },
   {
-    "model": "api.payment",
+    "model": "api.transactionrequest",
     "pk": "54ffd17f-46e4-4d68-8de3-691442572ace",
     "fields": {
       "created_at": "2023-04-04T07:20:33.714Z",
@@ -416,11 +419,12 @@
       "commission_paid_by_user": false,
       "method": 1,
       "confirmed_at": "2023-07-13T13:45:37.037Z",
-      "rejected_at": null
+      "rejected_at": null,
+      "type": 1
     }
   },
   {
-    "model": "api.payment",
+    "model": "api.transactionrequest",
     "pk": "5f3f4e39-edcb-43e6-8be1-4af03d31e5df",
     "fields": {
       "created_at": "2023-04-22T20:37:43.539Z",
@@ -443,11 +447,12 @@
       "commission_paid_by_user": false,
       "method": 1,
       "confirmed_at": "2023-07-13T08:53:47.335Z",
-      "rejected_at": null
+      "rejected_at": null,
+      "type": 1
     }
   },
   {
-    "model": "api.payment",
+    "model": "api.transactionrequest",
     "pk": "80819f7a-2a24-4042-9a22-20c14e83ab65",
     "fields": {
       "created_at": "2023-07-12T13:40:59.461Z",
@@ -470,11 +475,12 @@
       "commission_paid_by_user": true,
       "method": 1,
       "confirmed_at": "2023-07-13T08:58:44.634Z",
-      "rejected_at": null
+      "rejected_at": null,
+      "type": 1
     }
   },
   {
-    "model": "api.payment",
+    "model": "api.transactionrequest",
     "pk": "8b76181e-86ac-4ca7-b1e6-0bcfb14502c0",
     "fields": {
       "created_at": "2023-07-08T22:21:05.441Z",
@@ -497,11 +503,12 @@
       "commission_paid_by_user": true,
       "method": 1,
       "confirmed_at": "2023-07-12T13:25:24.238Z",
-      "rejected_at": null
+      "rejected_at": null,
+      "type": 1
     }
   },
   {
-    "model": "api.payment",
+    "model": "api.transactionrequest",
     "pk": "a2df37c8-1d20-4219-b165-cb77e0a3fc15",
     "fields": {
       "created_at": "2023-06-22T23:03:01.210Z",
@@ -524,11 +531,12 @@
       "commission_paid_by_user": false,
       "method": 1,
       "confirmed_at": "2023-07-13T08:19:50.631Z",
-      "rejected_at": null
+      "rejected_at": null,
+      "type": 1
     }
   },
   {
-    "model": "api.payment",
+    "model": "api.transactionrequest",
     "pk": "aa60badf-3d56-4ed6-8633-5837f1a9d816",
     "fields": {
       "created_at": "2023-03-18T21:06:27.910Z",
@@ -551,11 +559,12 @@
       "commission_paid_by_user": false,
       "method": 1,
       "confirmed_at": null,
-      "rejected_at": null
+      "rejected_at": null,
+      "type": 1
     }
   },
   {
-    "model": "api.payment",
+    "model": "api.transactionrequest",
     "pk": "b3192a3c-d7a6-47d4-9dc3-168f9f3c98ac",
     "fields": {
       "created_at": "2023-06-30T20:26:40.323Z",
@@ -578,11 +587,12 @@
       "commission_paid_by_user": false,
       "method": 1,
       "confirmed_at": "2023-07-12T13:35:40.604Z",
-      "rejected_at": null
+      "rejected_at": null,
+      "type": 1
     }
   },
   {
-    "model": "api.payment",
+    "model": "api.transactionrequest",
     "pk": "bb92719e-a3fb-4af7-964f-b49be21c6ac7",
     "fields": {
       "created_at": "2023-06-22T13:41:44.281Z",
@@ -605,11 +615,12 @@
       "commission_paid_by_user": false,
       "method": 1,
       "confirmed_at": "2023-07-13T15:23:55.365Z",
-      "rejected_at": null
+      "rejected_at": null,
+      "type": 1
     }
   },
   {
-    "model": "api.payment",
+    "model": "api.transactionrequest",
     "pk": "cbcfa69c-0975-4654-8b8f-26c65264cafa",
     "fields": {
       "created_at": "2023-03-22T11:01:03.577Z",
@@ -632,11 +643,12 @@
       "commission_paid_by_user": false,
       "method": 1,
       "confirmed_at": "2023-07-13T14:46:44.122Z",
-      "rejected_at": null
+      "rejected_at": null,
+      "type": 1
     }
   },
   {
-    "model": "api.payment",
+    "model": "api.transactionrequest",
     "pk": "f32d8668-7da9-4d80-b7e6-2f62e24f25df",
     "fields": {
       "created_at": "2023-07-13T17:59:53.170Z",
@@ -659,7 +671,8 @@
       "commission_paid_by_user": true,
       "method": 1,
       "confirmed_at": "2023-07-15T08:53:20.942Z",
-      "rejected_at": null
+      "rejected_at": null,
+      "type": 1
     }
   },
   {
@@ -668,7 +681,7 @@
     "fields": {
       "created_at": "2023-06-27T12:12:35.703Z",
       "modified_at": "2023-06-27T12:12:35.703Z",
-      "payment": "cbcfa69c-0975-4654-8b8f-26c65264cafa",
+      "transaction_request": "cbcfa69c-0975-4654-8b8f-26c65264cafa",
       "transaction_hash": "0x30aee115bc157a1ba98eee9b4258414b8586df2795c109dc27a4b567f974558b",
       "sender": "0x8894E0a0c962CB723c1976a4421c95949bE2D4E3",
       "receiver": "0xd61401716b93f882A2A9B5278C34A814526f673A",
@@ -688,7 +701,7 @@
     "fields": {
       "created_at": "2023-07-13T18:03:17.289Z",
       "modified_at": "2023-07-13T18:03:17.293Z",
-      "payment": "f32d8668-7da9-4d80-b7e6-2f62e24f25df",
+      "transaction_request": "f32d8668-7da9-4d80-b7e6-2f62e24f25df",
       "transaction_hash": "ec90907e6a4c8ea5e9e0ddd034a136307d981660686fbd5c9795f79de9ac2934",
       "sender": "TQrY8tryqsYVCYS3MFbtffiPp2ccyn4STm",
       "receiver": "THsGW5xHSBSp9oJwJ7P3Wo5CzPkbgLFw34",
@@ -708,7 +721,7 @@
     "fields": {
       "created_at": "2023-07-12T17:24:39.704Z",
       "modified_at": "2023-07-12T17:24:39.706Z",
-      "payment": "03cff439-6713-49bf-9f5a-af6aee398392",
+      "transaction_request": "03cff439-6713-49bf-9f5a-af6aee398392",
       "transaction_hash": "bb30d9df8772a720b6e13321e864271f963c4590791ceb0fbaa8618d0bb01937",
       "sender": "TAzsQ9Gx8eqFNFSKbeXrbi45CuVPHzA8wr",
       "receiver": "TVJ4JYXkW8xLubz4NLFX96rYE5sTTfbpN1",
@@ -728,7 +741,7 @@
     "fields": {
       "created_at": "2023-06-22T23:06:04.482Z",
       "modified_at": "2023-06-22T23:06:04.482Z",
-      "payment": "a2df37c8-1d20-4219-b165-cb77e0a3fc15",
+      "transaction_request": "a2df37c8-1d20-4219-b165-cb77e0a3fc15",
       "transaction_hash": "2011246640f316f3ab27726f127642313e26b22c17cadb1d2d280126b3fd85ac",
       "sender": "TPRZtpGEA4cN7gEEMhECb92iTGg9KcneH5",
       "receiver": "TMA238oCjzDbRCQoZf2amhhao77z199qXP",
@@ -748,7 +761,7 @@
     "fields": {
       "created_at": "2023-07-10T13:40:45.159Z",
       "modified_at": "2023-07-10T13:40:45.164Z",
-      "payment": "0334ae51-510f-4b40-af73-0c9f3d11c249",
+      "transaction_request": "0334ae51-510f-4b40-af73-0c9f3d11c249",
       "transaction_hash": "86bf0da92042eda73c641ebd2fdbbb3d9901e2e424c6282d42ebdf96be1abbde",
       "sender": "TU4vEruvZwLLkSfV9bNw12EJTPvNr7Pvaa",
       "receiver": "TA3yEWUpe34QdDXtc5A9u1DozU7UtwpfDa",
@@ -768,7 +781,7 @@
     "fields": {
       "created_at": "2023-06-22T13:43:46.540Z",
       "modified_at": "2023-06-22T13:43:46.540Z",
-      "payment": "bb92719e-a3fb-4af7-964f-b49be21c6ac7",
+      "transaction_request": "bb92719e-a3fb-4af7-964f-b49be21c6ac7",
       "transaction_hash": "489eb5f2c2d0e0cef613f90203ecb313aa7534505e59bc509ba72b388bef6257",
       "sender": "TNXoiAJ3dct8Fjg4M9fkLFh9S2v9TXc32G",
       "receiver": "TWZUxykgFcXuh3SGuTwzDbbiffFQeA5wGQ",
@@ -788,7 +801,7 @@
     "fields": {
       "created_at": "2023-06-08T16:25:21.396Z",
       "modified_at": "2023-06-08T16:25:21.397Z",
-      "payment": "5f3f4e39-edcb-43e6-8be1-4af03d31e5df",
+      "transaction_request": "5f3f4e39-edcb-43e6-8be1-4af03d31e5df",
       "transaction_hash": "0x3b5c4d643b39e5914d5c2b8b21b0036fe1c931f49cef1e9f49334cc4e8156391",
       "sender": "0x8894E0a0c962CB723c1976a4421c95949bE2D4E3",
       "receiver": "0x2149C5c6501Ac9B32B5130918Ab1A7297BA17B2D",
@@ -808,7 +821,7 @@
     "fields": {
       "created_at": "2023-06-27T12:12:47.445Z",
       "modified_at": "2023-06-27T12:12:47.445Z",
-      "payment": "17d9fcd5-4b2a-40f8-85e7-cb938a381c22",
+      "transaction_request": "17d9fcd5-4b2a-40f8-85e7-cb938a381c22",
       "transaction_hash": "e924be03049e83bd637958802a348614ec0aaab63409e61d53d7e5cd5834b19a",
       "sender": "bc1q08seevm422mh7322wq6pqg7e203xcfg4ltzed2",
       "receiver": "bc1qqn6lw7krx6n2rt3fh4ygav36jx52j3erfmagl8",
@@ -828,7 +841,7 @@
     "fields": {
       "created_at": "2023-06-30T20:41:36.134Z",
       "modified_at": "2023-06-30T20:41:36.134Z",
-      "payment": "b3192a3c-d7a6-47d4-9dc3-168f9f3c98ac",
+      "transaction_request": "b3192a3c-d7a6-47d4-9dc3-168f9f3c98ac",
       "transaction_hash": "79de11241e9118e645e90b1b7ba70ae963548b7c6a130f1fa46dfc975a51f84c",
       "sender": "TAzsQ9Gx8eqFNFSKbeXrbi45CuVPHzA8wr",
       "receiver": "TYN7arWQ4KjNJJCUwbhjDbxojDQnFbKyvX",
@@ -848,7 +861,7 @@
     "fields": {
       "created_at": "2023-06-27T12:14:58.184Z",
       "modified_at": "2023-06-27T12:14:58.184Z",
-      "payment": "54ffd17f-46e4-4d68-8de3-691442572ace",
+      "transaction_request": "54ffd17f-46e4-4d68-8de3-691442572ace",
       "transaction_hash": "0xf4833ebb35c2b83a156ea491bf8bb5b7935ccf4bd69ed298bb897329da0439ad",
       "sender": "0xe2fc31F816A9b94326492132018C3aEcC4a93aE1",
       "receiver": "0x9d18Db557577eBc4864e99cD2dA6F97848C4Bb15",
@@ -868,7 +881,7 @@
     "fields": {
       "created_at": "2023-07-08T22:25:53.372Z",
       "modified_at": "2023-07-08T22:25:53.375Z",
-      "payment": "8b76181e-86ac-4ca7-b1e6-0bcfb14502c0",
+      "transaction_request": "8b76181e-86ac-4ca7-b1e6-0bcfb14502c0",
       "transaction_hash": "9acc74310de71919c393a88e83cc2262a9ae2a2f5949c6a5e255e044f157c7bb",
       "sender": "TQrY8tryqsYVCYS3MFbtffiPp2ccyn4STm",
       "receiver": "TPquarDkDPfbfwXmQ95AfjxCtvGkGrstRQ",
@@ -888,7 +901,7 @@
     "fields": {
       "created_at": "2023-07-12T13:45:35.196Z",
       "modified_at": "2023-07-12T13:45:35.201Z",
-      "payment": "80819f7a-2a24-4042-9a22-20c14e83ab65",
+      "transaction_request": "80819f7a-2a24-4042-9a22-20c14e83ab65",
       "transaction_hash": "3353e99478df6b645ff94035d7fd4f0c4bca34d3e04b454cb7e09c6a954fae62",
       "sender": "TSaRZDiBPD8Rd5vrvX8a4zgunHczM9mj8S",
       "receiver": "TDbDK72yxJ9LW29NdCuR2DFSYErnJDGw6D",
