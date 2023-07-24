@@ -16,19 +16,18 @@ from backend.srvs.gateway.gateway.api.views import (
     CurrencyViewSet,
     InvoiceViewSet,
     NetworkViewSet,
-    PaymentViewSet,
     ProviderInvoiceViewSet,
     PublicCoinViewSet,
     PublicCurrencyViewSet,
     PublicDataViewSet,
     PublicInvoiceViewSet,
-    PublicPaymentViewSet,
     PublicShopViewSet,
+    PublicTransactionRequestViewSet,
     SelfInvoiceViewSet,
-    SelfPaymentViewSet,
     SelfSessionViewSet,
     SelfShopViewSet,
     SelfUserViewSet,
+    TransactionRequestViewSet,
     TransactionViewSet,
     WithdrawalViewSet,
 )
@@ -55,7 +54,7 @@ private_router.register(r"networks", NetworkViewSet, basename="_networks")
 private_router.register(r"coins", CoinViewSet, basename="_coins")
 private_router.register(r"invoices", InvoiceViewSet, basename="_invoices")
 private_router.register(r"currencies", CurrencyViewSet, basename="_currencies")
-private_router.register(r"payments", PaymentViewSet, basename="_payments")
+private_router.register(r"transaction-requests", TransactionRequestViewSet, basename="_transaction_requests")
 private_router.register(r"transactions", TransactionViewSet, basename="_transactions")
 private_router.register(r"withdrawals", WithdrawalViewSet, basename="_withdrawals")
 private_router.register(r"blocks", BlockViewSet, basename="_blocks")
@@ -64,7 +63,7 @@ public_router.register(r"coins", PublicCoinViewSet, basename="coins")
 public_router.register(r"currencies", PublicCurrencyViewSet, basename="currencies")
 public_router.register(r"shops", PublicShopViewSet, basename="shops")
 public_router.register(r"invoices", PublicInvoiceViewSet, basename="invoices")
-public_router.register(r"payments", PublicPaymentViewSet, basename="payments")
+public_router.register(r"transaction-requests", PublicTransactionRequestViewSet, basename="transaction_requests")
 if DEBUG:
     public_router.register(r"data", PublicDataViewSet, basename="data")
 
@@ -72,7 +71,6 @@ self_router.register(r"profile", SelfUserViewSet, basename="self_profile")
 self_router.register(r"sessions", SelfSessionViewSet, basename="self_sessions")
 self_router.register(r"shops", SelfShopViewSet, basename="self_shops")
 self_router.register(r"invoices", SelfInvoiceViewSet, basename="self_invoices")
-self_router.register(r"payments", SelfPaymentViewSet, basename="self_payments")
 
 provider_router.register(
     "invoices", ProviderInvoiceViewSet, basename="provider_invoices",

@@ -6,9 +6,7 @@ from django_filters import (
     FilterSet,
 )
 
-from backend.srvs.gateway.gateway.api.models import (
-    Payment,
-)
+from backend.srvs.gateway.gateway.api.models import TransactionRequest
 
 
 class SelfInvoiceFilter(FilterSet):
@@ -37,7 +35,7 @@ class SelfPaymentFilter(FilterSet):
     )
     status = ChoiceFilter(
         field_name="status",
-        choices=Payment.Status.choices,
+        choices=TransactionRequest.Status.choices,
         lookup_expr="exact",
         label="Status",
     )

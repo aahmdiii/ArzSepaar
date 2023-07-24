@@ -59,11 +59,11 @@ from backend.srvs.gateway.gateway.api.models import (
     Currency,
     Invoice,
     Network,
-    Payment,
     Session,
     Shop,
     ShopCurrency,
     Transaction,
+    TransactionRequest,
     User,
     Withdrawal,
 )
@@ -80,16 +80,15 @@ from backend.srvs.gateway.gateway.api.serializers import (
     EmptySerializer,
     InvoiceSerializer,
     NetworkSerializer,
-    PaymentSerializer,
     ProviderInvoiceSerializer,
     ProviderManualTransferPayment,
     PublicCoinSerializer,
     PublicCurrencySerializer,
     PublicInvoiceGeneratePaymentSerializer,
     PublicInvoiceSerializer,
-    PublicPaymentSerializer,
     PublicShopCurrencySerializer,
     PublicShopSerializer,
+    PublicTransactionRequestSerializer,
     SelfAffiliateIncomeFilterSerializer,
     SelfAffiliateIncomeSerializer,
     SelfAffiliateReferralFilterSerializer,
@@ -113,6 +112,7 @@ from backend.srvs.gateway.gateway.api.serializers import (
     SelfUpdateUserSerializer,
     SelfUserSerializer,
     SessionSerializer,
+    TransactionRequestSerializer,
     TransactionSerializer,
     UserSerializer,
     ValidateWithdrawalSerializer,
@@ -226,9 +226,17 @@ class CurrencyViewSet(ModelViewSet):
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
-class PaymentViewSet(ModelViewSet):
-    queryset = Payment.objects.all()
-    serializer_class = PaymentSerializer
+class TransactionRequestViewSet(ModelViewSet):
+    queryset = TransactionRequest.objects.all()
+    serializer_class = TransactionRequestSerializer
+    filter_backends = [DjangoFilterBackend]
+    filterset_fields = {
+        "address": ["exact"],
+        "currency__network__native_coin__code": ["exact"],
+        "created_at": ["gt"],
+        "expired_at": ["isnull"],
+        "due_date": ["lt", "gt"],
+    }
 
     @action(
         methods=["post"],
@@ -240,7 +248,7 @@ class PaymentViewSet(ModelViewSet):
         _ = request
         del request
 
-        Payment.objects.update_expired_date()
+        TransactionRequest.objects.update_expired_date()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
     @action(
@@ -253,7 +261,7 @@ class PaymentViewSet(ModelViewSet):
         _ = request
         del request
 
-        payment: Payment = Payment.objects.get(pk=pk)
+        payment: TransactionRequest = TransactionRequest.objects.get(pk=pk)
         payment.transfer_or_loan()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
@@ -267,7 +275,7 @@ class PaymentViewSet(ModelViewSet):
         _ = request
         del request
 
-        payment: Payment = Payment.objects.get(pk=pk)
+        payment: TransactionRequest = TransactionRequest.objects.get(pk=pk)
         payment.transfer()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
@@ -281,7 +289,7 @@ class PaymentViewSet(ModelViewSet):
         _ = request
         del request
 
-        payment: Payment = Payment.objects.get(pk=pk)
+        payment: TransactionRequest = TransactionRequest.objects.get(pk=pk)
         payment.repay()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
@@ -348,9 +356,9 @@ class PublicInvoiceViewSet(RetrieveModelMixin, GenericViewSet):
         methods=["post"],
         detail=True,
         serializer_class=PublicInvoiceGeneratePaymentSerializer,
-        url_path="generate-payment",
+        url_path="generate-invoice-payment",
     )
-    def generate_payment(self, request: Request, pk=None) -> Response:
+    def generate_invoice_payment(self, request: Request, pk=None) -> Response:
         invoice = get_object_or_404(Invoice, pk=pk)
 
         serializer = PublicInvoiceGeneratePaymentSerializer(data=request.data)
@@ -367,17 +375,18 @@ class PublicInvoiceViewSet(RetrieveModelMixin, GenericViewSet):
             )
 
         currency = validated_data["currency"]
-        wallet = Payment.get_wallet(currency=currency)
+        wallet = TransactionRequest.get_wallet(currency=currency)
 
-        payment = Payment(
+        payment = TransactionRequest(
             invoice=invoice,
             currency=currency,
             private_key=wallet["private_key"],
             address=wallet["address"],
+            type=TransactionRequest.Type.INVOICE_PAYMENT,
         )
         payment.save()
 
-        serializer = PublicPaymentSerializer(instance=payment)
+        serializer = PublicTransactionRequestSerializer(instance=payment)
         return Response(serializer.data)
 
 
@@ -403,10 +412,10 @@ class PublicShopViewSet(GenericViewSet):
         return Response(result_serializer.data)
 
 
-class PublicPaymentViewSet(ReadOnlyModelViewSet):
+class PublicTransactionRequestViewSet(ReadOnlyModelViewSet):
     throttle_scope = "public"
-    queryset = Payment.objects.all()
-    serializer_class = PublicPaymentSerializer
+    queryset = TransactionRequest.objects.all()
+    serializer_class = PublicTransactionRequestSerializer
 
 
 class PublicCurrencyViewSet(ReadOnlyModelViewSet):
@@ -583,19 +592,6 @@ class SelfInvoiceViewSet(ReadOnlyModelViewSet):
         writer.writerows(data)
 
         return response
-
-
-class SelfPaymentViewSet(ReadOnlyModelViewSet):
-    permission_classes = [IsAuthenticated]
-    throttle_scope = "self"
-    queryset = Payment.objects.all()
-    serializer_class = SelfPaymentSerializer
-    filter_backends = [OrderingFilter, DjangoFilterBackend]
-    filterset_class = SelfPaymentFilter
-    ordering_fields = ["created_at"]
-
-    def get_queryset(self) -> QuerySet:
-        return self.queryset.filter(invoice__shop__owner=self.request.user.pk)
 
 
 class SelfShopViewSet(
@@ -983,6 +979,23 @@ class SelfShopViewSet(
         instance = serializer.save()
         return Response(SelfReferralLinkSerializer(instance).data)
 
+    @action(
+        methods=["get"],
+        detail=True,
+        serializer_class=SelfPaymentSerializer,
+        url_path="invoice-payments",
+        queryset=TransactionRequest.objects.all(),
+        ordering_fields=["created_at"],
+    )
+    def invoice_payments(self, request: Request, pk=None) -> Response:
+        payments = TransactionRequest.objects.filter(
+            type=TransactionRequest.Type.INVOICE_PAYMENT,
+            invoice__shop__id=pk,
+        )
+        filtered_data = SelfPaymentFilter(data=request.query_params, queryset=payments, request=request)
+        result_serializer = SelfPaymentSerializer(filtered_data.qs, many=True)
+        return Response(result_serializer.data)
+
 
 # endregion
 
@@ -997,11 +1010,6 @@ class ProviderInvoiceViewSet(ReadOnlyModelViewSet):
     serializer_class = ProviderInvoiceSerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     filterset_fields = {
-        "shop": ["exact"],
-        "payment__currency__coin__code": ["exact"],
-        "payment__address": ["icontains"],
-        "status": ["exact"],
-        "payment__currency": ["exact"],
         "created_at": ["gt", "lt"],
     }
     ordering_fields = ["created_at"]
