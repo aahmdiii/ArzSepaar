@@ -54,7 +54,7 @@ export const WITHDRAWALS_PER_PAGE = (shop, perPage, page, status, currency, refe
 }&currency__code=${currency}&payment__address=${reference}&order__status=${status}&created_at__gt=${startDateString}&created_at__lt=${endDateString}`;
 
 export const SET_THRESHOLD = (shopId) => `${BASE_URL()}/shops/${shopId}/`;
-export const TOTAL_INVOICES = (since, until) => `${BASE_URL()}/shops/${getShopId()}/total-invoices-per-day/?since=${since}&until=${until}`;
+export const TOTAL_INVOICES = (since, until, typeUnit) => `${BASE_URL()}/shops/${getShopId()}/total-invoices-per-${typeUnit}/?since=${since}&until=${until}`;
 export const GET_SUMMARY = () => `${BASE_URL()}/shops/${getShopId()}/total-invoices-summary/`;
 export const SESSIONS = () => `${BASE_URL()}/sessions/?shop=${getShopId()}`;
 export const CREATE_WITH_PASSWORD = () => `${BASE_URL()}/shops/create-with-password/?shop=${getShopId()}`;
