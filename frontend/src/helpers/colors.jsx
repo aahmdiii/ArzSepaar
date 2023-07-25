@@ -5,6 +5,7 @@ const colors = {
   primary: '#1976d2',
   bgGreen: '#65B567',
   success: '#4caf50',
+  lightGreen: 'rgba(101, 181, 103, 0.5)',
   disableInput: '#F3F4F6',
   disableInputText: '#64748b',
   disableInputLabel: '#8f95b7',

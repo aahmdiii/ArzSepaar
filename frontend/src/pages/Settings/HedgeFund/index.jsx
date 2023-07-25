@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Box,
   Typography,
@@ -8,25 +8,111 @@ import {
   Checkbox,
 } from '@mui/material';
 import { styled } from '@mui/material/styles';
+import { useSelector } from 'react-redux';
 import { IoMdSearch } from 'react-icons/io';
 import { ContentPage } from '../../../components/Content';
 import ToggleSwitch from '../../Panel/PanelContent/ToggleSwitch';
 import Modals from '../../Panel/Modal';
-import { FIXED_RATE } from '../../../configs/consts';
 import CustomSelect from '../../../components/CustomSelect';
+import { getCommissions, setCommission } from '../../../apis';
+import { IMG } from '../../../helpers/images';
 
 const CoinsStyle = styled('div')(() => ({
   width: '95%',
-  backgroundColor: '#F8FAFC',
   padding: '3px 13px',
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'space-between',
 }));
 
+const CoinsContainerStyle = styled('div')(() => ({
+  marginTop: '20px',
+  height: '300px',
+  overflowY: 'auto',
+}));
+
 export default function HedgeFund() {
   const [status, setStatus] = useState(false);
   const [openModal, setOpenModal] = useState(false);
+  const [data, setData] = useState([]);
+  const [list, setList] = useState([]);
+  const [coinList, setCoinList] = useState();
+  const [currencyName, setCurrencyName] = useState();
+  const [searchValue] = useState();
+  const { defaultShop } = useSelector((state) => state.app);
+  useEffect(() => {
+    getCommissions(defaultShop.id).then((res) => {
+      setData(res.data);
+      setList(res.data);
+      const coins = [];
+      setCurrencyName(res.data[0].currency_name);
+      res.data.map((item) => (
+        coins.push({
+          label: item.currency_name,
+          value: item.currency_name,
+        })
+      ));
+      setCoinList(coins);
+    });
+  }, []);
+
+  const updateHedgeFund = (currencyId, auto, statusField) => {
+    setCommission(defaultShop.id, {
+      id: currencyId,
+      [statusField]: !auto,
+    }).then((res) => {
+      /* eslint no-param-reassign: "error" */
+      const newList = list.filter((item) => {
+        if (item.id === res.data.id) {
+          item.auto_exchange = !item.auto_exchange;
+        }
+        return list;
+      });
+      setList(newList);
+    });
+  };
+  const Counter = { item: 1 };
+
+  const filterBySearch = (event) => {
+    const query = event.target.value;
+    let updatedList = [...data];
+    updatedList = updatedList?.filter(
+      (item) => item.currency_name.toLowerCase()
+        .indexOf(query.toLowerCase()) !== -1,
+    );
+    setList(updatedList);
+  };
+
+  function coinsExchange() {
+    if (!status) {
+      return (
+        <Box
+          style={{
+            width: '50px',
+            height: '10px',
+            backgroundColor: '#D2D3D7',
+            borderRadius: '8px',
+            marginTop: '5px',
+          }}
+        />
+      );
+    }
+    return (
+      list.map((item) => {
+        if (item.auto_exchange === true) {
+          return (
+            <Box display="flex" alignItems="center" gap={1} p={1} borderRadius={2} border={1} borderColor="success.main">
+              <img
+                src={IMG[item.currency_name]}
+                alt={IMG[item.currency_name]}
+              />
+              <Typography variant="smallMedium">{item.currency_name}</Typography>
+            </Box>
+          );
+        } return null;
+      })
+    );
+  }
   return (
     <ContentPage sx={{ mt: 3, paddingBottom: '15px' }}>
       <Box padding="15px 15px 0 15px">
@@ -56,18 +142,6 @@ export default function HedgeFund() {
             />
           </Box>
         </Box>
-        <Box marginTop="30px" display="flex" flexDirection="column">
-          <Typography variant="largeBold" color="grayText.primary">
-            Hedging amount
-          </Typography>
-          <Typography variant="smallMedium" color="grayText.secondary" marginTop="5px">
-            Choose amount for hedging
-          </Typography>
-          <Typography variant="xLarge" color="grayText.beta" marginTop="5px">
-            0
-            <Typography variant="xLargeMedium" marginLeft="5px">$</Typography>
-          </Typography>
-        </Box>
         <Box marginTop="20px" display="flex" flexDirection="column">
           <Typography variant="largeBold" color="grayText.primary">
             Hedge fund currency
@@ -92,15 +166,9 @@ export default function HedgeFund() {
           <Typography variant="smallMedium" color="grayText.secondary" marginTop="5px">
             Choose coins to be converted
           </Typography>
-          <Box
-            style={{
-              width: '50px',
-              height: '10px',
-              backgroundColor: '#D2D3D7',
-              borderRadius: '8px',
-              marginTop: '5px',
-            }}
-          />
+          <Box display="flex" gap={2} mt={2}>
+            {coinsExchange()}
+          </Box>
         </Box>
       </Box>
       <Button variant="text" colorText="green" onClick={() => setOpenModal(true)} disabled={!status}>
@@ -131,7 +199,7 @@ export default function HedgeFund() {
                   Choose hedge fund cryptocurrency
                 </Typography>
                 <Box width="30%" marginTop="10px">
-                  <CustomSelect value="" options={FIXED_RATE} />
+                  <CustomSelect value={currencyName} options={coinList} />
                 </Box>
               </Box>
               <Box marginTop="20px">
@@ -142,30 +210,45 @@ export default function HedgeFund() {
                   <TextField
                     InputProps={{
                       startAdornment: (
-                        <InputAdornment position="start"><IoMdSearch style={{ fontSize: '22px', fontWeight: '600', color: '#94A3B8' }} /></InputAdornment>
+                        <InputAdornment position="start">
+                          <IoMdSearch style={{ fontSize: '22px', fontWeight: '600', color: '#94A3B8' }} />
+                        </InputAdornment>
                       ),
                     }}
                     placeholder="BTC, ETC, USDT..."
+                    onChange={filterBySearch}
+                    value={searchValue}
                   />
                 </Box>
               </Box>
-              <Box marginTop="20px">
-                <CoinsStyle>
-                  <Typography color="grayText.secondary" variant="xxSmallMedium">
-                    USDT (TRC20)
-                  </Typography>
-                  <Box>
-                    <Checkbox />
-                  </Box>
-                </CoinsStyle>
-              </Box>
-              <Box>
-                <Button variant="contained" color="greenBtn">
-                  <Typography variant="smallMedium">
-                    Save changes
-                  </Typography>
-                </Button>
-              </Box>
+              <CoinsContainerStyle>
+                {
+                  list.map((item) => {
+                    Counter.item += 1;
+                    let background = '';
+                    if (Counter.item % 2 === 0) {
+                      background = '#F8FAFC';
+                    }
+                    return (
+                      <CoinsStyle sx={{ backgroundColor: background }}>
+                        <Box display="flex" alignItems="center">
+                          <img
+                            alt={item.currency_name}
+                            src={IMG[item.currency_name]}
+                            style={{ marginRight: '10px' }}
+                          />
+                          <Typography color="grayText.secondary" variant="xxSmallMedium">
+                            {item.currency_name}
+                          </Typography>
+                        </Box>
+                        <Box>
+                          <Checkbox checked={item.auto_exchange} onChange={() => updateHedgeFund(item.id, item.auto_exchange, 'auto_exchange')} />
+                        </Box>
+                      </CoinsStyle>
+                    );
+                  })
+                }
+              </CoinsContainerStyle>
             </Box>
           </Modals>
         )
