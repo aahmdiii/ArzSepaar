@@ -32,7 +32,7 @@ export default function BarChart({ xAxis, yAxis }) {
       name: yAxis,
       type: 'bar',
       data: yAxis,
-      barWidth: '10%',
+      barWidth: '40%',
       itemStyle: {
         barWidth: '8%',
         color: '#A5E6A7',

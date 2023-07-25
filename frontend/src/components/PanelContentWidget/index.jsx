@@ -18,7 +18,7 @@ export default function PanelContentWidget({
 }) {
   const formattedValue = CurrencyFormatter(value, currencyLocale, min, max);
   function content() {
-    if (title === 'Total amount of referrals') {
+    if (title === 'Total number of referrals') {
       return (
         <div id={id}>
           <div className={styles.currency}>{formattedValue}</div>

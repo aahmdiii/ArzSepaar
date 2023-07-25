@@ -139,9 +139,9 @@ export default function TransactionTable() {
       setTransactionList([]);
       const dataForTransactionList = res.results.map((f) => ({
         reference: f.invoice_reference,
-        'Payment Amount': f.amount,
-        'Receive Amount': f.received_amount,
-        'outcome Amount': f.outcome_amount,
+        'Payment Amount': `${f.amount} ${f.currency}`,
+        'Receive Amount': `${f.received_amount} ${f.currency}`,
+        'outcome Amount': `${f.outcome_amount} ${f.currency}`,
         status: f.status.toLowerCase(),
         'Created at': f.created_at.split('T')[0],
         'Last updated at': f.modified_at.split('T')[0],
@@ -201,7 +201,6 @@ export default function TransactionTable() {
       [inputName]: value,
     }));
   };
-
   const filterApply = () => {
     getTransaction(
       10,

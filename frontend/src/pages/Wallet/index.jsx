@@ -8,6 +8,7 @@ import PanelContentWidget from '../../components/PanelContentWidget';
 import ArrowRight from '../../media/svg/green-arrow-right.svg';
 import Exchange from './Exchange';
 import Withdrawal from './Withdrawal';
+import HedgeFund from '../Settings/HedgeFund';
 
 export default function Wallet() {
   const [data, setData] = useState([]);
@@ -15,6 +16,7 @@ export default function Wallet() {
   const [allTimes, setAllTimes] = useState(0);
   const [open, setOpen] = useState(false);
   const [openWithdrawal, setOpenWithdrawal] = useState(false);
+  const [openHedgeFund, setOpenHedgeFund] = useState(false);
 
   useEffect(() => {
     balance().then((res) => {
@@ -42,6 +44,9 @@ export default function Wallet() {
     if (openWithdrawal) {
       return <Withdrawal setOpenWithdrawal={setOpenWithdrawal} />;
     }
+    if (openHedgeFund) {
+      return <HedgeFund />;
+    }
     return (
       <div className={style.container}>
         <div className={style.widgetWrapper}>
@@ -56,7 +61,7 @@ export default function Wallet() {
           <div className={`${style.widgetDivider} display-small-up`} />
           <PanelContentWidget title="Hedge fund" text={hedgeFund}>
             <div>
-              <Button variant="outlined" size="small" disabled>
+              <Button variant="outlined" size="small" onClick={() => setOpenHedgeFund(true)}>
                 Settings
                 <img className={style.image} src={ArrowRight} alt="ArrowRight" />
               </Button>

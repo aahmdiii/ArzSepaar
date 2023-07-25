@@ -8,8 +8,6 @@ import Loading from '../../../../components/MuiLoading';
 
 export default function Statistics() {
   const [loading, setLoading] = useState(true);
-  const [IPC, setIPC] = useState(0);
-  const [RPC, setRPC] = useState(0);
   const [selectedTab, setSelectedTab] = useState(PROVIDER_AFFILIATE_DASHBOARD[0].value);
   const [type] = useState('Provider');
   const [items] = useState(PROVIDER_AFFILIATE_DASHBOARD.filter(
@@ -20,23 +18,22 @@ export default function Statistics() {
   const [incomes, setIncomes] = useState();
   const [referrals, setReferrals] = useState();
   const [rowsForMobile, setRowsForMobile] = useState();
-
   const getAffiliateData = (section) => {
     const data = [];
     getAffiliate(section).then((res) => {
       if (section === 'incomes') {
-        setIPC(Math.ceil(res.data.length / 8));
         setIncomes(
           res.data.map(
             (item) => ({
+              Reference: item.reference,
               amount: item.estimated_amount,
+              Date: item.created_at,
               referral: item.email,
             }),
           ),
         );
       }
       if (section === 'referrals') {
-        setRPC(Math.ceil(res.data.length / 8));
         const referralsList = res.data.map((item) => ({
           level: item.level,
           email: item.email,
@@ -72,7 +69,7 @@ export default function Statistics() {
             <Table
               rows={incomes}
               rowsForMobile={incomes}
-              itemsPerPage={IPC}
+              itemsPerPage={10}
             />
           )}
         </>
@@ -87,7 +84,7 @@ export default function Statistics() {
             <Table
               rows={referrals}
               rowsForMobile={rowsForMobile}
-              itemsPerPage={RPC}
+              itemsPerPage={10}
             />
           )}
 

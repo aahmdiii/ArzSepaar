@@ -79,7 +79,7 @@ export default function WidgetCards({ data }) {
       </div>
       <div className={styles.widgetWrapper}>
         <div className={styles.widgetCard}>
-          <PanelContentWidget max={8} title="Total amount of referrals" value={data?.total || ''} id="total" />
+          <PanelContentWidget max={8} title="Total number of referrals" value={data?.total || ''} id="total" />
         </div>
         <div className={`${styles.widgetCard} ${styles.widgetCardMargin}`}>
           <PanelContentWidget max={8} title="Received income" value={data?.referral_count || ''} id="received" />
