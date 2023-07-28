@@ -981,6 +981,33 @@ class SelfShopViewSet(
         return Response(SelfReferralLinkSerializer(instance).data)
 
     @action(
+        methods=["GET"],
+        detail=True,
+        url_path="referral-links",
+    )
+    def referral_links(self, request, pk=None):
+        _ = request
+        del request
+
+        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
+        serializer = SelfReferralLinkSerializer(shop.referral_links.all(), many=True)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+    @action(
+        methods=["GET"],
+        detail=True,
+        url_path="referral-links/(?P<link_id>[^/.]+)",
+    )
+    def referral_link(self, request, pk=None, link_id=None):
+        _ = request
+        del request
+
+        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
+        referral_link = get_object_or_404(shop.referral_links.all(), pk=link_id)
+        serializer = SelfReferralLinkSerializer(referral_link)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+    @action(
         methods=["get"],
         detail=True,
         serializer_class=SelfPaymentSerializer,

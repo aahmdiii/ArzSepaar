@@ -240,6 +240,10 @@ class Shop(BaseAbstractModel):
         return (self.name,)
 
     @property
+    def referral_links(self) -> ForeignKey[QuerySet]:
+        raise NotImplementedError
+
+    @property
     def balances(self) -> list[Invoice]:
         internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
             shop=self.id,
