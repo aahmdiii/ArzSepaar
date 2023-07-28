@@ -423,7 +423,7 @@ class Shop(BaseAbstractModel):
             type=InternalTransaction.Type.Affiliate,
         ).order_by("-created_at")
         internal_txs = internal_txs.annotate(
-            reference=F("transaction__transaction_request__invoice__reference"),
+            reference=F("transaction__transaction_request__payment__invoice__reference"),
         )
 
         internal_txs_filtered = internal_txs
@@ -462,18 +462,18 @@ class Shop(BaseAbstractModel):
         )
         if email:
             referrals = referrals.filter(
-                transaction__transaction_request__invoice__shop__owner__email=email,
+                transaction__transaction_request__payment__invoice__shop__owner__email=email,
             )
         if level:
             referrals = referrals.filter(
                 level=level,
             )
         referrals = referrals.values(
-            "transaction__transaction_request__invoice__shop__owner__email",
+            "transaction__transaction_request__payment__invoice__shop__owner__email",
         ).annotate(
             transaction_count=Count("transaction"),
             total_amount=Sum(F("amount") / 10 ** PRICE_DECIMALS),
-            email=F("transaction__transaction_request__invoice__shop__owner__email"),
+            email=F("transaction__transaction_request__payment__invoice__shop__owner__email"),
             level=F("level"),
         )
 
@@ -749,7 +749,7 @@ class Invoice(BaseAbstractModel):
         return float(self.amount / (10 ** self.currency.coin.decimals))
 
     @property
-    def transaction_request(self) -> TransactionRequest:
+    def payment(self) -> Payment:
         raise NotImplementedError
 
     @property
@@ -862,25 +862,6 @@ class Invoice(BaseAbstractModel):
         return invoice
 
 
-class TransactionRequestManager(Manager):
-    def update_expired_date(self):
-        now = timezone.now()
-        payments = self.get_queryset().filter(
-            due_date__lt=now,
-            expired_at__isnull=True,
-            confirmed_at__isnull=True,
-            rejected_at__isnull=True,
-            transactions__isnull=True,
-            method=TransactionRequest.Method.ONLINE,
-            type=TransactionRequest.Type.INVOICE_PAYMENT,
-        )
-
-        for payment in payments:
-            payment.expired_at = now
-            payments.status = TransactionRequest.Status.EXPIRED
-            payment.save()
-
-
 class TransactionRequest(BaseAbstractModel):
     class Method(IntegerChoices):
         ONLINE: int = 1
@@ -911,13 +892,6 @@ class TransactionRequest(BaseAbstractModel):
         SUBSCRIBE_PAYMENT: int = 6
         CONVERT: int = 7
 
-    invoice: OneToOneField[Invoice] = OneToOneField(
-        to=Invoice,
-        on_delete=RESTRICT,
-        db_index=True,
-        null=True,
-        related_name="transaction_request",
-    )
     currency: ForeignKey[Currency] = ForeignKey(
         to=Currency,
         on_delete=RESTRICT,
@@ -928,10 +902,7 @@ class TransactionRequest(BaseAbstractModel):
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
     )
-    address: TextField[str] = TextField(unique=True, db_index=True)
-    private_key: TextField[str] = TextField(null=True)
     expired_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
-    due_date: DateTimeField[datetime] = DateTimeField(null=True)
     fee: DecimalField[Decimal] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
@@ -944,9 +915,6 @@ class TransactionRequest(BaseAbstractModel):
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
     )
-    fixed_rate: BooleanField[bool] = BooleanField(default=True)
-    fee_paid_by_user: BooleanField[bool] = BooleanField(default=False)
-    commission_paid_by_user: BooleanField[bool] = BooleanField(default=False)
     method: SmallIntegerField[int] = SmallIntegerField(
         choices=Method.choices,
         default=Method.ONLINE,
@@ -963,41 +931,6 @@ class TransactionRequest(BaseAbstractModel):
         choices=Type.choices,
         db_index=True,
     )
-
-    objects = TransactionRequestManager()
-
-    # TODO rename this to transaction_received_amount
-    @property
-    def received_amount(self) -> Decimal:
-        if not self.confirmed_at:
-            return Decimal(0)
-
-        transaction: Transaction = self.transactions.get(
-            type__in=(
-                Transaction.Type.DEPOSIT,
-                Transaction.Type.MANUAL_TRANSFER,
-            ),
-        )
-
-        return transaction.amount
-
-    @property
-    def outcome_amount(self) -> Decimal:
-        if not self.confirmed_at:
-            return Decimal(0)
-
-        transaction: Transaction = self.transactions.get(
-            type__in=(
-                Transaction.Type.DEPOSIT,
-                Transaction.Type.MANUAL_TRANSFER,
-            ),
-        )
-        shop_transaction = InternalTransaction.objects.get(
-            transaction=transaction,
-            type=InternalTransaction.Type.Deposit,
-        )
-
-        return shop_transaction.amount
 
     @property
     def standard_currency(self) -> str:
@@ -1032,6 +965,118 @@ class TransactionRequest(BaseAbstractModel):
         return standard_commission
 
     @property
+    def transactions(self) -> ManyToManyField[list[Transaction]]:
+        raise NotImplementedError
+
+    @property
+    def async_blockchain_client(self) -> AsyncBlockchainClient:
+        return self.currency.async_blockchain_client
+
+    @property
+    def blockchain_client(self) -> BlockchainClient:
+        return self.currency.blockchain_client
+
+    def standardize_crypto(self, crypto_amount: Decimal) -> float:
+        decimals: int = self.currency.coin.decimals
+        return float(crypto_amount / (10 ** decimals))
+
+    @property
+    def dust(self) -> bool:
+        return self.fee > self.amount
+
+    @property
+    def calculated_fee(self) -> int:
+        currency: Currency = self.currency
+
+        fee = currency.fee
+        if not currency.native:
+            native_currency = Currency.objects.get(
+                coin=currency.network.native_coin,
+            )
+            fee += native_currency.fee * 2
+
+            # Convert decimal points from native coin to payment coin
+            fee = fee / 10 ** currency.network.native_coin.decimals
+            fee = fee * 10 ** currency.coin.decimals
+        native_rate = currency.network.native_coin.price / currency.coin.price
+        return fee * native_rate
+
+    @property
+    def standard_status(self) -> str:
+        status = None
+        for choose in self.Status.choices:
+            value, name = choose
+            if value == self.status:
+                status = name.upper()
+        return status
+
+
+class PaymentManager(Manager):
+    def update_expired_date(self):
+        now = timezone.now()
+        payments = self.get_queryset().filter(
+            due_date__lt=now,
+            expired_at__isnull=True,
+            confirmed_at__isnull=True,
+            rejected_at__isnull=True,
+            transactions__isnull=True,
+            method=TransactionRequest.Method.ONLINE,
+        )
+
+        for payment in payments:
+            payment.expired_at = now
+            payments.status = TransactionRequest.Status.EXPIRED
+            payment.save()
+
+
+class Payment(TransactionRequest):
+    invoice: OneToOneField[Invoice] = OneToOneField(
+        to=Invoice,
+        on_delete=RESTRICT,
+        null=True,
+        related_name="payment",
+    )
+    private_key: TextField[str] = TextField()
+    fixed_rate: BooleanField[bool] = BooleanField(default=True)
+    fee_paid_by_user: BooleanField[bool] = BooleanField(default=False)
+    commission_paid_by_user: BooleanField[bool] = BooleanField(default=False)
+    due_date: DateTimeField[datetime] = DateTimeField(null=True)
+    address: TextField[str] = TextField(unique=True, db_index=True)
+    objects = PaymentManager()
+
+    @property
+    def received_amount(self) -> Decimal:
+        if not self.confirmed_at:
+            return Decimal(0)
+
+        transaction: Transaction = self.transactions.get(
+            type__in=(
+                Transaction.Type.DEPOSIT,
+                Transaction.Type.MANUAL_TRANSFER,
+            ),
+        )
+
+        return transaction.amount
+
+    @property
+    def outcome_amount(self) -> Decimal:
+        if not self.confirmed_at:
+            return Decimal(0)
+
+        transaction: Transaction = self.transactions.get(
+            type__in=(
+                Transaction.Type.DEPOSIT,
+                Transaction.Type.MANUAL_TRANSFER,
+            ),
+        )
+        shop_transaction = InternalTransaction.objects.get(
+            transaction=transaction,
+            type=InternalTransaction.Type.Deposit,
+        )
+
+        return shop_transaction.amount
+
+    @property
     def standard_received_amount(self) -> float:
         received_amount = self.standardize_crypto(
             self.received_amount,
@@ -1060,10 +1105,6 @@ class TransactionRequest(BaseAbstractModel):
             return None
 
         return self.transactions.get(type=1).block_date
-
-    @property
-    def transactions(self) -> ManyToManyField[list[Transaction]]:
-        raise NotImplementedError
 
     @property
     def transaction_deposit(self) -> Transaction:
@@ -1101,14 +1142,6 @@ class TransactionRequest(BaseAbstractModel):
         return transaction
 
     @property
-    def async_blockchain_client(self) -> AsyncBlockchainClient:
-        return self.currency.async_blockchain_client
-
-    @property
-    def blockchain_client(self) -> BlockchainClient:
-        return self.currency.blockchain_client
-
-    @property
     def balance(self) -> int:
         total_transfer = (
             self.transactions.filter(type=3).aggregate(Sum("amount"))["amount__sum"]
@@ -1120,10 +1153,6 @@ class TransactionRequest(BaseAbstractModel):
         )
 
         return total_deposit - total_transfer
-
-    def standardize_crypto(self, crypto_amount: Decimal) -> float:
-        decimals: int = self.currency.coin.decimals
-        return float(crypto_amount / (10 ** decimals))
 
     def manual_transfer(self, tx_hash: str):
         txs_info = self.blockchain_client.get_transaction(tx_hash)
@@ -1214,27 +1243,6 @@ class TransactionRequest(BaseAbstractModel):
             }
             self.async_blockchain_client.send_transaction(transaction)
 
-    @property
-    def dust(self) -> bool:
-        return self.fee > self.amount
-
-    @property
-    def calculated_fee(self) -> int:
-        currency: Currency = self.currency
-
-        fee = currency.fee
-        if not currency.native:
-            native_currency = Currency.objects.get(
-                coin=currency.network.native_coin,
-            )
-            fee += native_currency.fee * 2
-
-            # Convert decimal points from native coin to payment coin
-            fee = fee / 10 ** currency.network.native_coin.decimals
-            fee = fee * 10 ** currency.coin.decimals
-        native_rate = currency.network.native_coin.price / currency.coin.price
-        return fee * native_rate
-
     def save(self, *args, **kwargs):
         invoice: Invoice = self.invoice
         if self._state.adding:
@@ -1305,13 +1313,13 @@ class TransactionRequest(BaseAbstractModel):
                     f"({self.standard_fee:.8f} {invoice.currency.coin.code})",
                 )
 
-        self.update_status()
         super().save(*args, **kwargs)
+        self.update_status()
         self.publish()
 
     @staticmethod
     def mock(invoice: Invoice) -> TransactionRequest:
-        payment: TransactionRequest = TransactionRequest()
+        payment: Payment = Payment()
 
         payment.invoice = invoice
         payment.method = TransactionRequest.Method.MOCK
@@ -1479,15 +1487,6 @@ class TransactionRequest(BaseAbstractModel):
         elif self.due_date < timezone.now():
             self.status = TransactionRequest.Status.EXPIRED
 
-    @property
-    def standard_status(self) -> str:
-        status = None
-        for choose in self.Status.choices:
-            value, name = choose
-            if value == self.status:
-                status = name.upper()
-        return status
-
     def publish(self):
         invoice: Invoice = self.invoice
         if invoice.method == Invoice.Method.MOCK:
@@ -1524,6 +1523,22 @@ class TransactionRequest(BaseAbstractModel):
         hooker.publish_hook(hook)
 
 
+class Withdrawal(TransactionRequest):
+    shop: ForeignKey[Shop] = ForeignKey(
+        to=Shop,
+        on_delete=RESTRICT,
+        related_name="withdrawals",
+        db_index=True,
+    )
+    address: TextField[str] = TextField(unique=False, db_index=True)
+    external_reference: TextField[str] = TextField(null=True)
+    note: TextField[str] = TextField(null=True)
+
+
+class Conversion(TransactionRequest):
+    pass
+
+
 class Transaction(BaseAbstractModel):
     class Type(IntegerChoices):
         DEPOSIT: int = 1
@@ -1533,7 +1548,7 @@ class Transaction(BaseAbstractModel):
         MANUAL_TRANSFER: int = 5
 
     transaction_request: ForeignKey[TransactionRequest] = ForeignKey(
-        to=TransactionRequest,
+        TransactionRequest,
         on_delete=RESTRICT,
         db_index=True,
         related_name="transactions",
@@ -1571,7 +1586,7 @@ class Transaction(BaseAbstractModel):
         return 0
 
     def save(self, *args, **kwargs):
-        if not hasattr(self, "payment"):
+        if not hasattr(self, "transaction_request"):
             address = None
             if self.type in (self.Type.DEPOSIT, self.Type.LOAN):
                 address = self.receiver
@@ -1579,13 +1594,13 @@ class Transaction(BaseAbstractModel):
                 address = self.sender
 
             payment = get_object_or_404(
-                TransactionRequest,
+                Payment,
                 address=address,
             )
             self.transaction_request = payment
 
         if self.type == self.Type.MANUAL_TRANSFER:
-            payment: TransactionRequest = self.transaction_request
+            payment: Payment = self.transaction_request
 
             if payment.currency != self.currency:
                 raise InvalidCurrency
@@ -1638,49 +1653,6 @@ class Transaction(BaseAbstractModel):
         return str(self.id)
 
 
-class Withdrawal(BaseAbstractModel):
-    class Status(IntegerChoices):
-        PENDING: int = 1
-        COMPLETED: int = 2
-        FAILED: int = 3
-
-    shop: ForeignKey[Shop] = ForeignKey(
-        to=Shop,
-        on_delete=RESTRICT,
-        related_name="withdrawals",
-        db_index=True,
-    )
-    network: ForeignKey[Network] = ForeignKey(
-        to=Network,
-        on_delete=RESTRICT,
-        related_name="withdrawals",
-        db_index=True,
-    )
-    currency: ForeignKey[Coin] = ForeignKey(
-        to=Coin,
-        on_delete=RESTRICT,
-        related_name="withdrawals",
-        db_index=True,
-    )
-    fiat_amount: BigIntegerField[int] = BigIntegerField()
-    crypto_amount: DecimalField[Decimal] = DecimalField(
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=CRYPTO_DECIMAL_PLACES,
-    )
-    address: TextField[str] = TextField(unique=True, db_index=True)
-    delivered_at: DateTimeField[datetime] = DateTimeField(null=True)
-    failed_at: DateTimeField[datetime] = DateTimeField(null=True)
-    failed_reason: TextField[str] = TextField(null=True)
-    status: TextField[str] = TextField(
-        choices=Status.choices,
-        default=Status.PENDING,
-        db_index=True,
-    )
-    external_reference: TextField[str] = TextField(null=True)
-    transaction_hash: TextField[str] = TextField(unique=True, null=True)
-    note: TextField[str] = TextField(null=True)
-
-
 class Block(BaseAbstractModel):
     height: BigIntegerField[int] = BigIntegerField()
     date: DateTimeField[datetime] = DateTimeField()
@@ -1690,14 +1662,13 @@ class Block(BaseAbstractModel):
     )
 
     def publish_active_payments(self):
-        payments = TransactionRequest.objects.filter(
+        payments = Payment.objects.filter(
             currency__network=self.network,
             due_date__gt=self.date,
             expired_at__isnull=True,
             confirmed_at__isnull=True,
             rejected_at__isnull=True,
             transactions__isnull=True,
-            type=TransactionRequest.Type.INVOICE_PAYMENT,
         )
         active_wallets = []
         for payment in payments:
@@ -1726,14 +1697,13 @@ class Block(BaseAbstractModel):
 
     def confirm_payments(self):
         network: Network = self.network
-        payments = TransactionRequest.objects.filter(
+        payments = Payment.objects.filter(
             currency__network=network,
             expired_at__isnull=True,
             rejected_at__isnull=True,
             confirmed_at__isnull=True,
             transactions__type__in=(Transaction.Type.DEPOSIT, Transaction.Type.MANUAL_TRANSFER),
             transactions__height__lt=self.height - network.min_confirmation,
-            type=TransactionRequest.Type.INVOICE_PAYMENT,
         )
         for payment in payments:
             payment: TransactionRequest = payment

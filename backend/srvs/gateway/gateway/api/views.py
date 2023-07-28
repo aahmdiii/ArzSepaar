@@ -59,6 +59,7 @@ from backend.srvs.gateway.gateway.api.models import (
     Currency,
     Invoice,
     Network,
+    Payment,
     Session,
     Shop,
     ShopCurrency,
@@ -375,9 +376,9 @@ class PublicInvoiceViewSet(RetrieveModelMixin, GenericViewSet):
             )
 
         currency = validated_data["currency"]
-        wallet = TransactionRequest.get_wallet(currency=currency)
+        wallet = Payment.get_wallet(currency=currency)
 
-        payment = TransactionRequest(
+        payment = Payment(
             invoice=invoice,
             currency=currency,
             private_key=wallet["private_key"],
@@ -988,7 +989,7 @@ class SelfShopViewSet(
         ordering_fields=["created_at"],
     )
     def invoice_payments(self, request: Request, pk=None) -> Response:
-        payments = TransactionRequest.objects.filter(
+        payments = Payment.objects.filter(
             type=TransactionRequest.Type.INVOICE_PAYMENT,
             invoice__shop__id=pk,
         )

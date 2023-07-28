@@ -20,6 +20,7 @@ from backend.srvs.gateway.gateway.api.models import (
     InternalTransaction,
     Invoice,
     Network,
+    Payment,
     ReferralLink,
     Shop,
     Transaction,
@@ -113,25 +114,25 @@ class InvoiceAdmin(admin.ModelAdmin):
         "payment_currency_name",
         "payment_standard_received_amount",
         "created_at",
-        "transaction_request_link",
+        "payment_link",
     )
     list_filter = ("currency",)
     search_fields = ("reference",)
     ordering = ("-created_at",)
 
-    def transaction_request_link(self, obj):
+    def payment_link(self, obj):
         return format_html(
-            f'<a href="/admin/api/transactionrequest/{obj.transaction_request.pk}/">'
-            f'{obj.transaction_request.pk}'
+            f'<a href="/admin/api/payment/{obj.payment.pk}/">'
+            f'{obj.payment.pk}'
             f'</a>',
         )
 
-    transaction_request_link.allow_tags = True
-    transaction_request_link.short_description = "Transaction Request"
+    payment_link.allow_tags = True
+    payment_link.short_description = "Payment"
 
 
-@admin.register(TransactionRequest)
-class TransactionRequestAdmin(admin.ModelAdmin):
+@admin.register(Payment)
+class PaymentAdmin(admin.ModelAdmin):
     list_display = (
         "standard_currency",
         "explorer_link",
@@ -165,7 +166,7 @@ class TransactionRequestAdmin(admin.ModelAdmin):
         "update_status",
     ]
 
-    def deposit_link(self, obj: TransactionRequest):
+    def deposit_link(self, obj: Payment):
         if not obj.transaction_deposit:
             return "-"
 
@@ -177,7 +178,7 @@ class TransactionRequestAdmin(admin.ModelAdmin):
 
     deposit_link.short_description = "Deposit"
 
-    def transfer_link(self, obj: TransactionRequest):
+    def transfer_link(self, obj: Payment):
         if not obj.transaction_transfer:
             return "-"
 
@@ -189,7 +190,7 @@ class TransactionRequestAdmin(admin.ModelAdmin):
 
     transfer_link.short_description = "Transfer"
 
-    def loan_link(self, obj: TransactionRequest):
+    def loan_link(self, obj: Payment):
         if not obj.transaction_loan:
             return "-"
 
@@ -201,7 +202,7 @@ class TransactionRequestAdmin(admin.ModelAdmin):
 
     loan_link.short_description = "Loan"
 
-    def repay_link(self, obj: TransactionRequest):
+    def repay_link(self, obj: Payment):
         if not obj.transaction_repay:
             return "-"
 
@@ -286,13 +287,13 @@ class TransactionRequestAdmin(admin.ModelAdmin):
             messages.error(request, "Please just select one item")
             return
 
-        transation_request: TransactionRequest = queryset.first()
-        if transation_request.type != TransactionRequest.Type.INVOICE_PAYMENT:
+        payment: Payment = queryset.first()
+        if payment.type != TransactionRequest.Type.INVOICE_PAYMENT:
             messages.error(request, "Invalid type")
             return
 
         if "apply" in request.POST:
-            transaction = transation_request.manual_transfer(request.POST["tx_id"])
+            transaction = payment.manual_transfer(request.POST["tx_id"])
             if transaction:
                 self.message_user(
                     request,
@@ -309,7 +310,7 @@ class TransactionRequestAdmin(admin.ModelAdmin):
         return render(
             request,
             "admin/manual_transfer.html",
-            context={"transation_request": transation_request},
+            context={"payment": payment},
         )
 
     @admin.action(description="update status")
@@ -352,11 +353,13 @@ class TransactionAdmin(admin.ModelAdmin):
     ordering = ("-created_at",)
 
     def transaction_request_link(self, obj):
-        return format_html(
-            f'<a href="/admin/api/transactionrequest/{obj.transaction_request.pk}/">'
-            f'{obj.transaction_request.pk}'
-            f'</a>',
-        )
+        if hasattr(obj.transaction_request, "payment"):
+            return format_html(
+                f'<a href="/admin/api/payment/{obj.transaction_request.payment.pk}/">'
+                f'{obj.transaction_request.payment.pk}'
+                f'</a>',
+            )
+        return None
 
     transaction_request_link.allow_tags = True
     transaction_request_link.short_description = "Transaction Request"
@@ -409,11 +412,13 @@ class InternalTransactionAdmin(admin.ModelAdmin):
     ordering = ("-created_at",)
 
     def transaction_request_link(self, obj):
-        return format_html(
-            f'<a href="/admin/api/transactionrequest/{obj.transaction.transaction_request.pk}/">'
-            f'{obj.transaction.transaction_request.pk}'
-            f'</a>',
-        )
+        if hasattr(obj.transaction.transaction_request, "payment"):
+            return format_html(
+                f'<a href="/admin/api/payment/{obj.transaction.transaction_request.payment.pk}/">'
+                f'{obj.transaction.transaction_request.payment.pk}'
+                f'</a>',
+            )
+        return None
 
     transaction_request_link.allow_tags = True
     transaction_request_link.short_description = "Transaction Request"
