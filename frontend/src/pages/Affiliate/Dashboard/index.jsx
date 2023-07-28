@@ -26,11 +26,11 @@ export default function Dashboard() {
   </div>,
   };
   const [data, setData] = useState();
-  function cardData() {
+  const cardData = () => {
     stats().then((res) => {
       setData(res);
     });
-  }
+  };
   useEffect(() => {
     cardData();
   }, []);

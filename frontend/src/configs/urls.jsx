@@ -76,5 +76,6 @@ export const BALANCE = () => `${BASE_URL()}/shops/${getShopId()}/balance/`;
 export const REFERRALS = () => `${BASE_URL()}/shops/${getShopId()}/generate-referral-link/`;
 export const GET_REFERRALS = (id = '', limit = '', offset = '') => `${BASE_URL()}/referrals/${id || `?limit=${limit}&offset=${offset}`}/`;
 
-export const AFFILIATE = (section) => `${BASE_URL()}/shops/${getShopId()}/affiliate-${section}/`;
+export const AFFILIATE_INCOME = (reference, estimatedAmount, email) => `${BASE_URL()}/shops/${getShopId()}/affiliate-incomes/?reference=${reference}&estimated_amount=${estimatedAmount}&email=${email}`;
+export const AFFILIATE_REFERRAL = (level, email) => `${BASE_URL()}/shops/${getShopId()}/affiliate-referrals/?level=${level}&email=${email}`;
 export const STATS = () => `${BASE_URL()}/shops/${getShopId()}/affiliate-stats/`;

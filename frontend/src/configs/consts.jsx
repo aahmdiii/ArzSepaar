@@ -130,23 +130,18 @@ export const FIXED_RATE = [
   { value: 'false', label: 'False' },
 ];
 
-export const FIXED_RATE_KEY = {
-  'Fixed Rate': '',
-  true: 'true',
-  false: 'false',
-};
+export const LEVEL = [
+  { value: '', label: 'Level' },
+  { value: '1', label: 'Level 1' },
+  { value: '2', label: 'Level 2' },
+  { value: '3', label: 'Level 3' },
+];
 
 export const FEE_PAID_BY_USER = [
   { value: '', label: 'Fee paid by user' },
   { value: 'true', label: 'True' },
   { value: 'false', label: 'False' },
 ];
-
-export const FEE_PAID_BY_USER_KEY = {
-  'Fee paid by user': '',
-  true: 'true',
-  false: 'false',
-};
 
 export const PAYMENTS_CURRENCY_OPTIONS = [
   { label: 'All currencies', value: '' },

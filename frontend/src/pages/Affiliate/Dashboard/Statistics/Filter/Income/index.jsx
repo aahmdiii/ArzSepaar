@@ -1,43 +1,28 @@
 import React from 'react';
-import styles from './index.module.scss';
+import { Box } from '@mui/material';
 import FilterContainer from '../../../../../../components/FilterContainer';
-import SearchBox from '../../../../../../components/SearchBox';
+import CustomInput from '../../../../../../components/CustomInput';
 
-export default function Income() {
+export default function Income({ setInputValues, inputValues, url }) {
+  const handleInputChange = (inputName, value) => {
+    setInputValues((prevInputValues) => ({
+      ...prevInputValues,
+      [inputName]: value,
+    }));
+  };
   return (
-    <FilterContainer>
-      <div className={styles.search}>
-        <div className={styles.searchBox}>
-          <SearchBox
-            placeholder="ID"
-            style={{
-              display: 'flex',
-              flex: 1,
-              marginTop: 10,
-            }}
-          />
-        </div>
-        <div className={styles.searchBox}>
-          <SearchBox
-            placeholder="Amount"
-            style={{
-              display: 'flex',
-              flex: 1,
-              marginTop: 10,
-            }}
-          />
-        </div>
-        <div className={styles.searchBox}>
-          <SearchBox
-            placeholder="Email"
-            style={{
-              display: 'flex',
-              flex: 1,
-              marginTop: 10,
-            }}
-          />
-        </div>
-      </div>
+    <FilterContainer url={url} fileNme="Incomes">
+      <Box display="flex" width="100%">
+        <Box width="30%">
+          <CustomInput placeHolder="ID" label="input test" value={inputValues.invoiceReference} onChange={(value) => handleInputChange('reference', value)} />
+        </Box>
+        <Box width="30%" marginLeft="20px">
+          <CustomInput placeHolder="Amount" label="input test" value={inputValues.estimatedAmount} onChange={(value) => handleInputChange('estimatedAmount', value)} />
+        </Box>
+        <Box width="30%" marginLeft="20px">
+          <CustomInput placeHolder="Email" label="input test" value={inputValues.email} onChange={(value) => handleInputChange('email', value)} />
+        </Box>
+      </Box>
     </FilterContainer>
   );
 }

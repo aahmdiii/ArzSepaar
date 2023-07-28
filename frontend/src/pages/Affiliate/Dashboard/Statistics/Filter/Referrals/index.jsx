@@ -1,37 +1,32 @@
 import React from 'react';
-import styles from './index.module.scss';
+import { Box } from '@mui/material';
 import FilterContainer from '../../../../../../components/FilterContainer';
-import SearchBox from '../../../../../../components/SearchBox';
-import DropDownMenu from '../../../../../Panel/PanelContent/DropDownMenu';
+import CustomInput from '../../../../../../components/CustomInput';
+import CustomSelect from '../../../../../../components/CustomSelect';
+import { LEVEL } from '../../../../../../configs/consts';
 
-export default function Referrals() {
+export default function Referrals({ setInputValues, inputValues, url }) {
+  const handleInputChange = (inputName, value) => {
+    setInputValues((prevInputValues) => ({
+      ...prevInputValues,
+      [inputName]: value,
+    }));
+  };
+
   return (
-    <FilterContainer>
-      <div className={styles.search}>
-        <div className={styles.searchBox}>
-          <SearchBox
-            placeholder="ID"
-            style={{
-              display: 'flex',
-              flex: 1,
-              marginTop: 10,
-            }}
+    <FilterContainer url={url} fileNme="Referrals">
+      <Box display="flex" width="100%">
+        <Box width="30%">
+          <CustomSelect
+            options={LEVEL}
+            value={inputValues.level}
+            onChange={(value) => handleInputChange('level', value)}
           />
-        </div>
-        <div className={styles.dropDown}>
-          <DropDownMenu />
-        </div>
-        <div className={styles.searchBox}>
-          <SearchBox
-            placeholder="Email"
-            style={{
-              display: 'flex',
-              flex: 1,
-              marginTop: 10,
-            }}
-          />
-        </div>
-      </div>
+        </Box>
+        <Box width="30%" marginLeft="20px">
+          <CustomInput placeHolder="Email" label="input test" value={inputValues.referralsEmail} onChange={(value) => handleInputChange('referralsEmail', value)} />
+        </Box>
+      </Box>
     </FilterContainer>
   );
 }

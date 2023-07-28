@@ -3,8 +3,10 @@ import styles from './index.module.scss';
 import { PROVIDER_AFFILIATE_DASHBOARD } from '../../../../configs/consts';
 import PanelContentTableTab from '../../../../components/PanelContentTableTab';
 import Table from '../../../../components/CustomizedTable';
-import { getAffiliate } from '../../../../apis';
+import { getAffiliateIncomes, getAffiliateReferrals } from '../../../../apis';
 import Loading from '../../../../components/MuiLoading';
+import Income from './Filter/Income';
+import Referrals from './Filter/Referrals';
 
 export default function Statistics() {
   const [loading, setLoading] = useState(true);
@@ -18,53 +20,71 @@ export default function Statistics() {
   const [incomes, setIncomes] = useState();
   const [referrals, setReferrals] = useState();
   const [rowsForMobile, setRowsForMobile] = useState();
-  const getAffiliateData = (section) => {
+  const [inputValues, setInputValues] = useState({
+    reference: '',
+    estimatedAmount: '',
+    email: '',
+    level: '',
+    referralsEmail: '',
+  });
+  const getIncomes = () => {
     const data = [];
-    getAffiliate(section).then((res) => {
-      if (section === 'incomes') {
-        setIncomes(
-          res.data.map(
-            (item) => ({
-              Reference: item.reference,
-              amount: item.estimated_amount,
-              Date: item.created_at,
-              referral: item.email,
-            }),
-          ),
-        );
-      }
-      if (section === 'referrals') {
-        const referralsList = res.data.map((item) => ({
-          level: item.level,
-          email: item.email,
-          'finished transactions': item.transaction_count,
-          'total amount': `${[item.total_amount]} USDT`,
-        }));
-        const dataForMobile = res.data.map((item) => ({
-          email: item.email,
-          'finished transactions': item.transaction_count,
-          'total amount': `${[item.total_amount]} USDT`,
-        }));
-        setReferrals(referralsList);
-        setRowsForMobile(dataForMobile);
-      }
+    getAffiliateIncomes(
+      inputValues.reference,
+      inputValues.estimatedAmount,
+      inputValues.email.toLowerCase(),
+    ).then((res) => {
+      setIncomes(
+        res.data.map(
+          (item) => ({
+            Reference: item.reference,
+            amount: item.estimated_amount,
+            Date: item.created_at,
+            Email: item.email,
+          }),
+        ),
+      );
     });
     setLoading(false);
     return data;
   };
 
+  const getReferrals = () => {
+    getAffiliateReferrals(
+      inputValues.level,
+      inputValues.referralsEmail.toLowerCase(),
+    ).then((res) => {
+      const referralsList = res.data.map((item) => ({
+        level: item.level,
+        email: item.email,
+        'finished transactions': item.transaction_count,
+        'total amount': `${[item.total_amount]} USDT`,
+      }));
+      const dataForMobile = res.data.map((item) => ({
+        email: item.email,
+        'finished transactions': item.transaction_count,
+        'total amount': `${[item.total_amount]} USDT`,
+      }));
+      setReferrals(referralsList);
+      setRowsForMobile(dataForMobile);
+    });
+  };
+
   useEffect(() => {
-    if (selectedTab === 'Income') getAffiliateData('incomes');
-    if (selectedTab === 'Referrals') getAffiliateData('referrals');
-  }, [selectedTab]);
+    getReferrals();
+    getIncomes();
+  }, []);
 
   // eslint-disable-next-line consistent-return
   function filter() {
     if (selectedTab === 'Income') {
       return (
         <>
-          {/* <Income /> */}
-          <div className={styles.divider} />
+          <Income
+            setInputValues={setInputValues}
+            inputValues={inputValues}
+            url={getIncomes}
+          />
           {loading ? <Loading /> : incomes?.length > 0 && (
             <Table
               rows={incomes}
@@ -78,8 +98,11 @@ export default function Statistics() {
     if (selectedTab === 'Referrals') {
       return (
         <>
-          {/* <ReferralsReferrals /> */}
-          <div className={styles.divider} />
+          <Referrals
+            setInputValues={setInputValues}
+            inputValues={inputValues}
+            url={getReferrals}
+          />
           {loading ? <Loading /> : referrals?.length > 0 && (
             <Table
               rows={referrals}

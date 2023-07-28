@@ -29,11 +29,11 @@ import {
   BALANCE,
   TRANSACTION_LIST,
   REFERRALS,
-  AFFILIATE,
+  AFFILIATE_REFERRAL,
   GET_INVOICES,
   STATS,
   GET_REFERRALS,
-  UPDATE_SHOP,
+  UPDATE_SHOP, AFFILIATE_INCOME,
 } from '../configs/urls';
 
 export const getShops = () => axios
@@ -434,8 +434,33 @@ export const setREFERRALS = (data) => axios
     return err;
   });
 
-export const getAffiliate = (section) => axios
-  .get(AFFILIATE(section), {
+export const getAffiliateIncomes = (
+  reference,
+  estimatedAmount,
+  email,
+) => axios
+  .get(AFFILIATE_INCOME(reference || '', estimatedAmount || '', email || ''), {
+    withCredentials: true,
+  })
+  .then((res) => res)
+  .catch((err) => {
+    if (err?.response?.status === 403) {
+      return {
+        error: true,
+        msg: 'Authorization failed',
+      };
+    }
+    if (err?.response?.data) {
+      return {
+        error: true,
+        msg: Object.entries(err.response?.data)[0],
+      };
+    }
+    return err;
+  });
+
+export const getAffiliateReferrals = (level, email) => axios
+  .get(AFFILIATE_REFERRAL(level || '', email || ''), {
     withCredentials: true,
   })
   .then((res) => res)

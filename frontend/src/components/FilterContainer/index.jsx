@@ -1,65 +1,79 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
+import {
+  Accordion,
+  AccordionDetails,
+  AccordionSummary,
+  Box,
+  Typography,
+  Menu,
+  MenuItem,
+  Button,
+} from '@mui/material';
 import PropTypes from 'prop-types';
-import styles from './index.module.scss';
-import Button from '../Button';
-import download from '../../media/svg/green-download.svg';
-import { ReactComponent as Close } from '../../media/svg/close-menu.svg';
+import { ReactComponent as ExportIcon } from '../../media/svg/green-download.svg';
+import ExportExcel from '../ExportExcel';
+import ExportPdf from '../ExportPdf';
 
-export default function FilterContainer({ children }) {
-  const [style, setStyle] = useState();
-  const [filter, setFilter] = useState();
-  const refWrapper = useRef();
-  const [openedExport, openExport] = useState(false);
+export default function FilterContainer({
+  children,
+  url,
+  fileNme,
+}) {
+  const [anchorEl, setAnchorEl] = useState(null);
 
-  useEffect(() => {
-    const checkIfClickedOutside = (e) => {
-      if (openedExport && refWrapper.current && !refWrapper.current.contains(e.target)) {
-        openExport(false);
-      }
-    };
-    document.addEventListener('mousedown', checkIfClickedOutside);
-    return () => {
-      document.removeEventListener('mousedown', checkIfClickedOutside);
-    };
-  }, [openedExport]);
-  useEffect(() => {
-    setStyle(styles.disable);
-    setFilter(styles.openFilter);
-  }, []);
+  const openExport = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const closeExport = () => {
+    setAnchorEl(null);
+  };
+
   return (
-    <div className={styles.searchFilterWrapper}>
-      <div className={style}>
-        {children}
-        <div className={styles.close}>
-          <button type="button" onClick={() => { setStyle(styles.disable); setFilter(styles.openFilter); }}>
-            <Close className={styles.closeImage} />
-          </button>
-        </div>
-        <div className={styles.bottom}>
-          <Button
-            title="Apply"
-            style={{ marginTop: 10 }}
-          />
-          <div className={styles.exportWrapper}>
-            <button className={styles.export} type="button" onClick={() => openExport((old) => !old)}>
-              <div className={styles.download}>
-                Export
-                <img className={styles.downloadImg} src={download} alt="download" />
-              </div>
-            </button>
-          </div>
-        </div>
-      </div>
-      <button
-        type="button"
-        className={filter}
-        onClick={() => {
-          setFilter(styles.disable);
-          setStyle(styles.form);
-        }}
+    <div>
+      <Accordion sx={{
+        boxShadow: '0 0 0', borderWidth: '0 0 1px 0', borderColor: '#e5e7eb', borderStyle: 'solid', color: '#65b567',
+      }}
       >
-        Open filter
-      </button>
+        <AccordionSummary
+          aria-controls="panel1a-content"
+          id="panel1a-header"
+        >
+          <Typography variant="smallMediumSemiBold">Open Filter</Typography>
+        </AccordionSummary>
+        <AccordionDetails>
+          {children}
+          <Box
+            sx={{
+              display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center',
+            }}
+          >
+            <div>
+              <div style={{ display: 'flex' }}>
+                <Button variant="outlined" onClick={url}>
+                  <Typography variant="smallMedium">Apply</Typography>
+                </Button>
+                <Button variant="text" onClick={openExport} style={{ border: 'none' }}>
+                  Export
+                  <ExportIcon />
+                </Button>
+                <Menu
+                  anchorEl={anchorEl}
+                  open={Boolean(anchorEl)}
+                  onClose={closeExport}
+                >
+                  <MenuItem onClick={closeExport}>
+                    <ExportExcel fileName={fileNme} />
+                  </MenuItem>
+                  <MenuItem onClick={closeExport}>
+                    <ExportPdf fileName={fileNme} />
+                  </MenuItem>
+                </Menu>
+              </div>
+            </div>
+          </Box>
+        </AccordionDetails>
+      </Accordion>
     </div>
   );
 }
