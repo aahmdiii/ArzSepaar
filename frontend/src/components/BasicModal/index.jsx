@@ -16,8 +16,9 @@ const style = {
   borderRadius: '7px',
   lineHeight: 2,
   boxShadow: 24,
-  p: 4,
-  pr: 6,
+  width: '50%',
+  py: 3,
+  px: 4,
   color: '#1e293b',
   fontSize: 12,
 };
@@ -32,8 +33,7 @@ export default function BasicModal({
         <Modal
           open={open}
           onClose={handleClose}
-          aria-labelledby="modal-modal-title"
-          aria-describedby="modal-modal-description"
+          disableAutoFocus
         >
           <Box sx={style}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -42,9 +42,9 @@ export default function BasicModal({
                 &nbsp;
               </div>
               <div>
-                <Button onClick={handleClose}>
+                <button type="button" onClick={handleClose}>
                   <IconClose />
-                </Button>
+                </button>
               </div>
             </div>
             <table>
