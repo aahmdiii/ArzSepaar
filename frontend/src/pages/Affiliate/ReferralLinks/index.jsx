@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Button, TextField } from '@mui/material';
+import { Box, Button, TextField } from '@mui/material';
 import { toast, ToastContainer } from 'react-toastify';
 import styles from './index.module.scss';
 import Modal from '../../Panel/Modal';
@@ -127,13 +127,22 @@ export default function ReferralLinks() {
                   onChange={(event) => setLinkName(event.target.value)}
                 />
               </div>
-              <button
-                className={styles.submit}
-                type="button"
-                onClick={setData}
-              >
-                Create Link
-              </button>
+              <Box display="flex" gap={1}>
+                <Button
+                  variant="contained"
+                  color="greenBtn"
+                  onClick={() => setData}
+                >
+                  Create Link
+                </Button>
+                <Button
+                  variant="text"
+                  color="error"
+                  onClick={() => setIsOpen(false)}
+                >
+                  Cancel
+                </Button>
+              </Box>
             </Modal>
           )}
       <ToastContainer hideProgressBar closeButton={false} />

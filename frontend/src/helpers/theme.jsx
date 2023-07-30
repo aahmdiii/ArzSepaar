@@ -11,6 +11,10 @@ const customTheme = createTheme({
       light: colors.bgGreen,
       dark: colors.success,
     },
+    error: {
+      main: colors.red,
+      contrastText: colors.red,
+    },
     grey: {
       main: colors.grey,
     },
