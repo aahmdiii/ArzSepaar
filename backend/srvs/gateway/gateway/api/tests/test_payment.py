@@ -15,8 +15,8 @@ from rest_framework.test import (
 from backend.srvs.gateway.gateway.api.models import TransactionRequest
 from backend.srvs.gateway.gateway.api.models import User
 from backend.srvs.gateway.gateway.api.serializers import (
-    TransactionRequestSerializer,
-    PublicTransactionRequestSerializer,
+    PaymentSerializer,
+    PublicPaymentSerializer,
 )
 
 TESTS_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -38,7 +38,7 @@ class PaymentViewSetTestCase(APITestCase):
         url = reverse('_payments-list') + "?limit=100"
         response = self.client.get(url)
         payments = TransactionRequest.objects.all()
-        serializer = TransactionRequestSerializer(payments, many=True)
+        serializer = PaymentSerializer(payments, many=True)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data["results"], serializer.data)
         self.assertEqual(len(response.data["results"]), 19)
@@ -47,7 +47,7 @@ class PaymentViewSetTestCase(APITestCase):
         url = reverse('_payments-detail', args=[self.default_payment.id])
         response = self.client.get(url)
         default_shop = TransactionRequest.objects.get(id=self.default_payment.id)
-        serializer = TransactionRequestSerializer(default_shop)
+        serializer = PaymentSerializer(default_shop)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data, serializer.data)
 
@@ -62,14 +62,14 @@ class PaymentViewSetTestCase(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
 
         payments = TransactionRequest.objects.filter(expired_at__isnull=False)
-        serializer = TransactionRequestSerializer(payments, many=True)
+        serializer = PaymentSerializer(payments, many=True)
         self.assertEqual(len(serializer.data), 5)
 
     def test_public_list_payment(self):
         url = reverse('payments-list') + "?limit=100"
         response = self.client.get(url)
         payments = TransactionRequest.objects.all()
-        serializer = PublicTransactionRequestSerializer(payments, many=True)
+        serializer = PublicPaymentSerializer(payments, many=True)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data["results"], serializer.data)
         self.assertEqual(len(response.data["results"]), 19)
@@ -78,7 +78,7 @@ class PaymentViewSetTestCase(APITestCase):
         url = reverse('payments-detail', args=[self.default_payment.id])
         response = self.client.get(url)
         default_shop = TransactionRequest.objects.get(id=self.default_payment.id)
-        serializer = PublicTransactionRequestSerializer(default_shop)
+        serializer = PublicPaymentSerializer(default_shop)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data, serializer.data)
 

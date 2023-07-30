@@ -81,15 +81,16 @@ from backend.srvs.gateway.gateway.api.serializers import (
     EmptySerializer,
     InvoiceSerializer,
     NetworkSerializer,
+    PaymentSerializer,
     ProviderInvoiceSerializer,
     ProviderManualTransferPayment,
     PublicCoinSerializer,
     PublicCurrencySerializer,
     PublicInvoiceGeneratePaymentSerializer,
     PublicInvoiceSerializer,
+    PublicPaymentSerializer,
     PublicShopCurrencySerializer,
     PublicShopSerializer,
-    PublicTransactionRequestSerializer,
     SelfAffiliateIncomeFilterSerializer,
     SelfAffiliateIncomeSerializer,
     SelfAffiliateReferralFilterSerializer,
@@ -113,7 +114,6 @@ from backend.srvs.gateway.gateway.api.serializers import (
     SelfUpdateUserSerializer,
     SelfUserSerializer,
     SessionSerializer,
-    TransactionRequestSerializer,
     TransactionSerializer,
     UserSerializer,
     ValidateWithdrawalSerializer,
@@ -227,9 +227,9 @@ class CurrencyViewSet(ModelViewSet):
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
-class TransactionRequestViewSet(ModelViewSet):
-    queryset = TransactionRequest.objects.all()
-    serializer_class = TransactionRequestSerializer
+class PaymentViewSet(ModelViewSet):
+    queryset = Payment.objects.all()
+    serializer_class = PaymentSerializer
     filter_backends = [DjangoFilterBackend]
     filterset_fields = {
         "address": ["exact"],
@@ -249,7 +249,7 @@ class TransactionRequestViewSet(ModelViewSet):
         _ = request
         del request
 
-        TransactionRequest.objects.update_expired_date()
+        Payment.objects.update_expired_date()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
     @action(
@@ -262,7 +262,7 @@ class TransactionRequestViewSet(ModelViewSet):
         _ = request
         del request
 
-        payment: TransactionRequest = TransactionRequest.objects.get(pk=pk)
+        payment: Payment = Payment.objects.get(pk=pk)
         payment.transfer_or_loan()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
@@ -276,7 +276,7 @@ class TransactionRequestViewSet(ModelViewSet):
         _ = request
         del request
 
-        payment: TransactionRequest = TransactionRequest.objects.get(pk=pk)
+        payment: Payment = Payment.objects.get(pk=pk)
         payment.transfer()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
@@ -290,7 +290,7 @@ class TransactionRequestViewSet(ModelViewSet):
         _ = request
         del request
 
-        payment: TransactionRequest = TransactionRequest.objects.get(pk=pk)
+        payment: Payment = Payment.objects.get(pk=pk)
         payment.repay()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
@@ -387,7 +387,7 @@ class PublicInvoiceViewSet(RetrieveModelMixin, GenericViewSet):
         )
         payment.save()
 
-        serializer = PublicTransactionRequestSerializer(instance=payment)
+        serializer = PublicPaymentSerializer(instance=payment)
         return Response(serializer.data)
 
 
@@ -413,10 +413,10 @@ class PublicShopViewSet(GenericViewSet):
         return Response(result_serializer.data)
 
 
-class PublicTransactionRequestViewSet(ReadOnlyModelViewSet):
+class PublicPaymentViewSet(ReadOnlyModelViewSet):
     throttle_scope = "public"
-    queryset = TransactionRequest.objects.all()
-    serializer_class = PublicTransactionRequestSerializer
+    queryset = Payment.objects.all()
+    serializer_class = PublicPaymentSerializer
 
 
 class PublicCurrencyViewSet(ReadOnlyModelViewSet):

@@ -16,19 +16,18 @@ from backend.srvs.gateway.gateway.api.views import (
     CurrencyViewSet,
     InvoiceViewSet,
     NetworkViewSet,
+    PaymentViewSet,
     ProviderInvoiceViewSet,
     PublicCoinViewSet,
     PublicCurrencyViewSet,
     PublicDataViewSet,
     PublicInvoiceViewSet,
+    PublicPaymentViewSet,
     PublicShopViewSet,
-    PublicTransactionRequestViewSet,
     SelfInvoiceViewSet,
     SelfSessionViewSet,
     SelfShopViewSet,
     SelfUserViewSet,
-    TransactionRequestViewSet,
-    TransactionViewSet,
     WithdrawalViewSet,
 )
 from backend.srvs.gateway.gateway.health.views import liveness
@@ -54,8 +53,7 @@ private_router.register(r"networks", NetworkViewSet, basename="_networks")
 private_router.register(r"coins", CoinViewSet, basename="_coins")
 private_router.register(r"invoices", InvoiceViewSet, basename="_invoices")
 private_router.register(r"currencies", CurrencyViewSet, basename="_currencies")
-private_router.register(r"transaction-requests", TransactionRequestViewSet, basename="_transaction_requests")
-private_router.register(r"transactions", TransactionViewSet, basename="_transactions")
+private_router.register(r"payments", PaymentViewSet, basename="_payments")
 private_router.register(r"withdrawals", WithdrawalViewSet, basename="_withdrawals")
 private_router.register(r"blocks", BlockViewSet, basename="_blocks")
 
@@ -63,7 +61,7 @@ public_router.register(r"coins", PublicCoinViewSet, basename="coins")
 public_router.register(r"currencies", PublicCurrencyViewSet, basename="currencies")
 public_router.register(r"shops", PublicShopViewSet, basename="shops")
 public_router.register(r"invoices", PublicInvoiceViewSet, basename="invoices")
-public_router.register(r"transaction-requests", PublicTransactionRequestViewSet, basename="transaction_requests")
+public_router.register(r"payments", PublicPaymentViewSet, basename="payments")
 if DEBUG:
     public_router.register(r"data", PublicDataViewSet, basename="data")
 

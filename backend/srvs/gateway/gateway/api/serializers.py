@@ -286,7 +286,7 @@ class InvoiceSerializer(BaseSerializer):
         ]
 
 
-class TransactionRequestSerializer(BaseSerializer):
+class PaymentSerializer(BaseSerializer):
     coin_code: CharField = CharField(source="currency.coin.code")
     currency_name: CharField = CharField(source="currency.name")
     received_amount: DecimalField = DecimalField(
@@ -296,7 +296,7 @@ class TransactionRequestSerializer(BaseSerializer):
     )
 
     class Meta:
-        model = TransactionRequest
+        model = Payment
         fields = [
             *BaseSerializer.Meta.fields,
             "invoice",
@@ -520,7 +520,7 @@ class PublicInvoiceGeneratePaymentSerializer(Serializer):
         return value
 
 
-class PublicTransactionRequestSerializer(BaseSerializer):
+class PublicPaymentSerializer(BaseSerializer):
     invoice_reference: CharField = CharField(source="invoice.reference")
     invoice_description: CharField = CharField(source="invoice.description")
     status: CharField = CharField(
