@@ -1,13 +1,11 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { ToastContainer } from 'react-toastify';
 import { Button } from '@mui/material';
 import style from './index.module.scss';
 
 export default function InvoiceLink({ setOpen }) {
   return (
     <div className={style.container}>
-      <ToastContainer hideProgressBar closeButton={false} />
       <div className={style.paymentLink}>
         <span className={style.topText}>
           Create invoice link

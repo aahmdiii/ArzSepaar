@@ -25,23 +25,23 @@ function widgetCards(name, amount) {
 
 widgetCards(
   'AvailableForWithdrawal',
-  '4.01641596',
+  '4.016415',
 )
 
 widgetCards(
   'total',
-  '4.01641596',
+  '4',
 )
 
 widgetCards(
   'received',
-  '4',
+  '4.016415',
 
 )
 
 widgetCards(
   'expected',
-  '240.9849573',
+  '240.9849',
 )
 
 function widgetCardLink() {

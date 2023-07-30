@@ -7,6 +7,7 @@ import { getProfile, updateWithPass } from '../../../apis';
 import CompletedImg from '../../../media/png/check-mark.png';
 import UnCompletedImg from '../../../media/png/uncheck-mark.png';
 import styles from './index.module.scss';
+import Profile from './Profile';
 
 const notify = (title = 'New shop added', status = true) => toast(title, {
   icon: <img src={status ? CompletedImg : UnCompletedImg} alt="checkMark" />,
@@ -63,6 +64,7 @@ export default function General() {
   useEffect(() => {
     getProfileInfo();
   }, []);
+
   return (
     <div className={styles.container}>
       <div className={styles.top}>
@@ -73,74 +75,36 @@ export default function General() {
       </div>
       <div className={styles.separator} />
       <div className={styles.box}>
-        <div className={styles.title}>
-          Your Name
-        </div>
-        <div className={styles.text}>This only visible for you</div>
-        <div style={{ flexWrap: 'wrap', wordWrap: 'break-word' }}>
-          <div className={styles.settingTitle}>{`${profile?.first_name} ${profile?.last_name}`}</div>
-        </div>
-        <Button
-          variant="text"
-          size="small"
-          onClick={() => ModalOpenHandler({ name: 'Name', item1: 'first_name', item2: 'last_name' })}
-          id="nameButton"
-        >
-          Edit
-        </Button>
+        <Profile
+          title="Your Name"
+          text="This only visible for you"
+          ModalOpenHandler={() => ModalOpenHandler({ name: 'Name', item1: 'first_name', item2: 'last_name' })}
+          data={`${profile?.first_name} ${profile?.last_name}`}
+        />
       </div>
       <div className={styles.box}>
-        <div className={styles.title}>
-          Company
-        </div>
-        <div className={styles.text}>This only visible for you</div>
-        <div style={{ flexWrap: 'wrap', wordWrap: 'break-word' }}>
-          <div className={styles.settingTitle}>
-            {`${profile?.company}`}
-          </div>
-        </div>
-        <Button
-          variant="text"
-          size="small"
-          onClick={() => ModalOpenHandler({ name: 'Company', item1: 'company', item2: '' })}
-          id="companyButton"
-        >
-          Edit
-        </Button>
+        <Profile
+          title="Company"
+          text="This only visible for you"
+          ModalOpenHandler={() => ModalOpenHandler({ name: 'Company', item1: 'company', item2: '' })}
+          data={profile?.company}
+        />
       </div>
       <div className={styles.box}>
-        <div className={styles.title}>
-          Email
-        </div>
-        <div className={styles.text}>This only visible for you</div>
-        <div style={{ flexWrap: 'wrap', wordWrap: 'break-word' }}>
-          <div className={styles.settingTitle}>{`${profile?.email}`}</div>
-        </div>
-        <Button
-          variant="text"
-          size="small"
-          onClick={() => ModalOpenHandler({ name: 'Email', item1: 'email', item2: '' })}
-          id="emailButton"
-        >
-          Edit
-        </Button>
+        <Profile
+          title="Email"
+          text="This only visible for you"
+          ModalOpenHandler={() => ModalOpenHandler({ name: 'Email', item1: 'email', item2: '' })}
+          data={profile?.email}
+        />
       </div>
       <div className={styles.box}>
-        <div className={styles.title}>
-          Phone number
-        </div>
-        <div className={styles.text}>This only visible for you</div>
-        <div style={{ flexWrap: 'wrap', wordWrap: 'break-word' }}>
-          <div className={styles.settingTitle}>{`${profile?.phone}`}</div>
-        </div>
-        <Button
-          variant="text"
-          size="small"
-          onClick={() => ModalOpenHandler({ name: 'Phone Number', item1: 'phone', item2: '' })}
-          id="phoneButton"
-        >
-          Edit
-        </Button>
+        <Profile
+          title="Phone number"
+          text="This only visible for you"
+          ModalOpenHandler={() => ModalOpenHandler({ name: 'Phone Number', item1: 'phone', item2: '' })}
+          data={profile?.phone}
+        />
       </div>
       {isModalOpen && (
         <Modal

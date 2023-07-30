@@ -1,0 +1,28 @@
+@import "../../../../styles/variables/mixins";
+
+.title {
+  @include largeBold;
+
+  color: var(--text-color) ;
+}
+
+.text {
+  @include smallMedium;
+
+  color: var(--panel-sidebar-header-color);
+  margin-top: 7px;
+}
+
+.settingTitle{
+  @include xLarge;
+
+  text-align: left;
+  letter-spacing: 0;
+  margin-bottom: 11px;
+  color: var(--accent-color);
+}
+
+.noData {
+  color: var(--text-color);
+  opacity: 0.2;
+}

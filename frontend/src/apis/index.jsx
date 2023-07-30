@@ -436,13 +436,12 @@ export const setREFERRALS = (data) => axios
 
 export const getAffiliateIncomes = (
   reference,
-  estimatedAmount,
   email,
 ) => axios
-  .get(AFFILIATE_INCOME(reference || '', estimatedAmount || '', email || ''), {
+  .get(AFFILIATE_INCOME(reference || '', email || ''), {
     withCredentials: true,
   })
-  .then((res) => res)
+  .then((res) => res.data)
   .catch((err) => {
     if (err?.response?.status === 403) {
       return {
@@ -463,7 +462,7 @@ export const getAffiliateReferrals = (level, email) => axios
   .get(AFFILIATE_REFERRAL(level || '', email || ''), {
     withCredentials: true,
   })
-  .then((res) => res)
+  .then((res) => res.data)
   .catch((err) => {
     if (err?.response?.status === 403) {
       return {

@@ -19,7 +19,7 @@ test('link', async ({ page }) => {
   await firstRow.locator(
     `td:nth-child(4)`).click();
 
-  await expect(page.getByRole('alert')).toContainText('Invoice Url copied to clipboard', { timeout: 50000 });
+  await expect(page.getByRole('alert')).toContainText('Invoice Link copied to clipboard', { timeout: 50000 });
   await page.goto('http://localhost:3000/payment/?id=39e6d863-d9a5-4f64-b206-211fe8f2eb39');
   await page.locator('#amountOfPayment').click();
   await expect(page.locator('#amountOfPayment')).toContainText('450.00$');

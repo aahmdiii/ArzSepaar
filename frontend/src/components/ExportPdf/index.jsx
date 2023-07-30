@@ -37,8 +37,12 @@ export default function ExportPdf({fileName, clickForDownload}) {
   };
   const downloadPdf = (pdf, fileName) => {
     pdf().then((data) => {
-      if (data.count !== 0) {
+      if (data.length !== 0) {
+        if (data.count) {
         exportPdf(data.results, fileName);
+        } else {
+          exportPdf(data, fileName);
+        }
       }
     }).catch((error) => {
       console.log(error);

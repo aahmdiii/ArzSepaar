@@ -18,6 +18,7 @@ export default function FilterContainer({
   children,
   url,
   fileNme,
+  dataExport,
 }) {
   const [anchorEl, setAnchorEl] = useState(null);
 
@@ -63,10 +64,10 @@ export default function FilterContainer({
                   onClose={closeExport}
                 >
                   <MenuItem onClick={closeExport}>
-                    <ExportExcel fileName={fileNme} />
+                    <ExportExcel fileName={fileNme} clickForDownload={dataExport} />
                   </MenuItem>
                   <MenuItem onClick={closeExport}>
-                    <ExportPdf fileName={fileNme} />
+                    <ExportPdf fileName={fileNme} clickForDownload={dataExport} />
                   </MenuItem>
                 </Menu>
               </div>

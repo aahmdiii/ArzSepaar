@@ -22,7 +22,6 @@ export default function Statistics() {
   const [rowsForMobile, setRowsForMobile] = useState();
   const [inputValues, setInputValues] = useState({
     reference: '',
-    estimatedAmount: '',
     email: '',
     level: '',
     referralsEmail: '',
@@ -31,11 +30,10 @@ export default function Statistics() {
     const data = [];
     getAffiliateIncomes(
       inputValues.reference,
-      inputValues.estimatedAmount,
       inputValues.email.toLowerCase(),
     ).then((res) => {
       setIncomes(
-        res.data.map(
+        res?.map(
           (item) => ({
             Reference: item.reference,
             amount: item.estimated_amount,
@@ -54,13 +52,13 @@ export default function Statistics() {
       inputValues.level,
       inputValues.referralsEmail.toLowerCase(),
     ).then((res) => {
-      const referralsList = res.data.map((item) => ({
+      const referralsList = res?.map((item) => ({
         level: item.level,
         email: item.email,
         'finished transactions': item.transaction_count,
         'total amount': `${[item.total_amount]} USDT`,
       }));
-      const dataForMobile = res.data.map((item) => ({
+      const dataForMobile = res?.map((item) => ({
         email: item.email,
         'finished transactions': item.transaction_count,
         'total amount': `${[item.total_amount]} USDT`,

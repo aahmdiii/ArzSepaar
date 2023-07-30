@@ -166,12 +166,12 @@ export default function HedgeFund() {
           <Typography variant="smallMedium" color="grayText.secondary" marginTop="5px">
             Choose coins to be converted
           </Typography>
-          <Box display="flex" gap={2} mt={2}>
+          <Box display="flex" gap={2} mt={2} id="coinsToExchange">
             {coinsExchange()}
           </Box>
         </Box>
       </Box>
-      <Button variant="text" colorText="green" onClick={() => setOpenModal(true)} disabled={!status}>
+      <Button variant="text" colorText="green" onClick={() => setOpenModal(true)} sx={!status ? { display: 'none' } : { display: 'flex' }}>
         <Typography variant="smallMedium">
           Edit
         </Typography>
@@ -184,6 +184,7 @@ export default function HedgeFund() {
             handleClose={() => setOpenModal(false)}
             minWidth="800px"
             maxWidth="1000px"
+            id="modal"
           >
             <Box>
               <Box display="flex" flexDirection="column">
@@ -221,7 +222,7 @@ export default function HedgeFund() {
                   />
                 </Box>
               </Box>
-              <CoinsContainerStyle>
+              <CoinsContainerStyle id="coins">
                 {
                   list.map((item) => {
                     Counter.item += 1;
@@ -242,7 +243,7 @@ export default function HedgeFund() {
                           </Typography>
                         </Box>
                         <Box>
-                          <Checkbox checked={item.auto_exchange} onChange={() => updateHedgeFund(item.id, item.auto_exchange, 'auto_exchange')} />
+                          <Checkbox id={item.currency_name} checked={item.auto_exchange} onChange={() => updateHedgeFund(item.id, item.auto_exchange, 'auto_exchange')} />
                         </Box>
                       </CoinsStyle>
                     );

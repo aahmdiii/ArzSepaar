@@ -46,6 +46,7 @@ function emailPhoneCompany(name, edit, textInput, fill, pass, text, id) {
     await page.getByPlaceholder('Your current password').fill(pass);
 
     await page.getByRole('button', { name: 'Save' }).click();
+    await new Promise((r) => setTimeout(r, 5000));
     await expect(page.getByRole('alert')).toContainText(text, { timeout: 50000 });
   });
 }

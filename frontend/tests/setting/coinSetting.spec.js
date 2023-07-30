@@ -7,7 +7,7 @@ const options = {
   headers: {Authorization: 'Test Aa123456!'}
 };
 
-function coinSetting(name) {
+function coinSetting(name, coin) {
   test(name, async ({ page }) => {
     await axios.request(options);
     test.setTimeout(1200000);
@@ -16,9 +16,8 @@ function coinSetting(name) {
     await page.getByRole('link', { name: 'Setting' }).click();
     await page.getByRole('button', { name: 'Coin Settings' }).click();
 
-    await page.waitForSelector('#LTC');
-    await page.locator('#LTC').click();
-    await new Promise((r) => setTimeout(r, 10000));
+    await page.waitForSelector(`#${coin}`);
+    await page.locator(`#${coin}`).click();
 
     await page.goto('/pay');
     await page.locator('#shop-select').click();
@@ -28,10 +27,10 @@ function coinSetting(name) {
     await page.getByPlaceholder('amount').fill('1');
     await page.getByRole('button', { name: 'Confirm' }).click();
 
-    await page.getByPlaceholder('BTC, ETC, USDT...').fill('LTC');
+    await page.getByPlaceholder('BTC, ETC, USDT...').fill(coin);
 
     if (name === 'coinSettingActive') {
-      await expect(page.locator('#coins')).toContainText('LTC', {timeout:50000});
+      await expect(page.locator('#coins')).toContainText(coin, {timeout:50000});
     }
     else{
       await expect(page.locator('#coins')).toBeEmpty();
@@ -39,5 +38,5 @@ function coinSetting(name) {
   });
 }
 
-coinSetting('coinSettingDeActive');
-coinSetting('coinSettingActive');
+coinSetting('coinSettingDeActive', 'ZEC');
+coinSetting('coinSettingActive', 'LTC');

@@ -191,9 +191,6 @@ export default function GeneralSettings() {
             {profile?.token}
           </span>
         </button>
-        <button className={styles.button} type="button">
-          Create new key
-        </button>
       </ContainerBox>
       {urlPopup && (
         <WithInputPopup

@@ -25,4 +25,4 @@ function filterInvoiceTools(textSearch, text, value) {
 }
 
 filterInvoiceTools('reference', 'Reference', '91e606b1f8');
-filterInvoiceTools('orderId', 'Order ID', 'e90b1b');
+filterInvoiceTools('orderId', 'Order ID', 'E90b1b');

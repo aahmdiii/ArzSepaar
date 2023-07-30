@@ -33,10 +33,10 @@ export const SHOPS = () => `${BASE_URL()}/shops/`;
 export const UPDATE_SHOP = (shopId) => `${BASE_URL()}/shops/${shopId}/default/`;
 export const TRANSACTIONS = (address) => `${BASE_URL()}/deposits/?payment=${address}`;
 export const TRANSACTION_LIST = (limit, offset, invoiceReference, payinAddress, payinHash, invoiceStatus, fixedRate, currency, paidByUser) => `${BASE_URL()}/payments/?limit=${limit}&offset=${offset}
-&invoice__reference=${invoiceReference}&address=${payinAddress}&transactions__transaction_hash=${payinHash}&status=${invoiceStatus}&currency__coin__code=${currency}
+&invoice__reference__icontains=${invoiceReference}&address__icontains=${payinAddress}&transactions__transaction_hash__icontains=${payinHash}&status=${invoiceStatus}&currency__coin__code=${currency}
 &fixed_rate=${fixedRate}&fee_paid_by_user=${paidByUser}&ordering=-created_at`;
 export const GET_INVOICES = (limit, offset, reference, orderId) => `${BASE_URL()}/invoices/?limit=${limit}&offset=${offset}
-&reference=${reference}&order_id=${orderId}&ordering=-created_at`;
+&reference__icontains=${reference}&order_id__icontains=${orderId}&ordering=-created_at`;
 export const PROFILE = () => `${BASE_URL()}/profile/`;
 export const NETWORK_PERCENTAGE = (gt) => `${BASE_URL()}/shops/${getShopId()}/network-percentage/?ordering=-created_at__gt=${gt}`;
 export const NETWORK_PERCENTAGE_ANALYTICS = (since, until) => `${BASE_URL()}/shops/${getShopId()}/total-invoices-currency/?since=${since}&until=${until}`;
@@ -56,13 +56,13 @@ export const WITHDRAWALS_PER_PAGE = (shop, perPage, page, status, currency, refe
 export const SET_THRESHOLD = (shopId) => `${BASE_URL()}/shops/${shopId}/`;
 export const TOTAL_INVOICES = (since, until, typeUnit) => `${BASE_URL()}/shops/${getShopId()}/total-invoices-per-${typeUnit}/?since=${since}&until=${until}`;
 export const GET_SUMMARY = () => `${BASE_URL()}/shops/${getShopId()}/total-invoices-summary/`;
-export const SESSIONS = () => `${BASE_URL()}/sessions/?shop=${getShopId()}`;
+export const SESSIONS = () => `${BASE_URL()}/sessions/?shop=${getShopId()}/`;
 export const CREATE_WITH_PASSWORD = () => `${BASE_URL()}/shops/create-with-password/?shop=${getShopId()}`;
 export const UPDATE_WITH_PASSWORD_SHOP = (id) => `${BASE_URL()}/shops/${id}/update-with-password/`;
 export const UPDATE_WITH_PASSWORD = () => `${BASE_URL()}/profile/update-with-password/`;
 export const WITHDRAWALS = () => `${BASE_URL()}/withdrawals/`;
 // publics
-export const GENERATE_PAYMENT = (id) => `${BASE_PUBLIC_URL()}/invoices/${id}/generate-payment/`;
+export const GENERATE_PAYMENT = (id) => `${BASE_PUBLIC_URL()}/invoices/${id}/generate-invoice-payment/`;
 export const GENERATE_TOKEN = () => `${BASE_URL()}/profile/generate-token/`;
 export const GENERATE_INVOICE = (id) => `${BASE_URL()}/shops/${id}/generate-invoice/`;
 export const ORDER_INSTANCE = (id) => `${BASE_PUBLIC_URL()}/invoices/${id}/`;
@@ -76,6 +76,6 @@ export const BALANCE = () => `${BASE_URL()}/shops/${getShopId()}/balance/`;
 export const REFERRALS = () => `${BASE_URL()}/shops/${getShopId()}/generate-referral-link/`;
 export const GET_REFERRALS = (id = '', limit = '', offset = '') => `${BASE_URL()}/referrals/${id || `?limit=${limit}&offset=${offset}`}/`;
 
-export const AFFILIATE_INCOME = (reference, estimatedAmount, email) => `${BASE_URL()}/shops/${getShopId()}/affiliate-incomes/?reference=${reference}&estimated_amount=${estimatedAmount}&email=${email}`;
-export const AFFILIATE_REFERRAL = (level, email) => `${BASE_URL()}/shops/${getShopId()}/affiliate-referrals/?level=${level}&email=${email}`;
+export const AFFILIATE_INCOME = (reference, email) => `${BASE_URL()}/shops/${getShopId()}/affiliate-incomes/?reference__icontains=${reference}&email__icontains=${email}`;
+export const AFFILIATE_REFERRAL = (level, email) => `${BASE_URL()}/shops/${getShopId()}/affiliate-referrals/?level=${level}&email__icontains=${email}`;
 export const STATS = () => `${BASE_URL()}/shops/${getShopId()}/affiliate-stats/`;

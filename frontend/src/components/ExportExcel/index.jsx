@@ -27,8 +27,11 @@ export default function ExportExcel({ fileName, clickForDownload }) {
 
   const downloadExcel = (excel, pathFile) => {
     excel().then((data) => {
-      if (data.count !== 0 ) {
-        exportToExcel(data.results, pathFile);
+      if (data.length !== 0) {
+        if (data.count) {
+          exportToExcel(data.results, pathFile);
+        }
+        exportToExcel(data, fileName);
       }
     }).catch((error) => {
       console.log(error);

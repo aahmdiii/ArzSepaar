@@ -14,6 +14,7 @@ import {
   Button,
 } from '@mui/material';
 import { styled } from '@mui/material/styles';
+import { ToastContainer } from 'react-toastify';
 import { getInvoicesList } from '../../apis';
 import Table from '../../components/CustomizedTable';
 import BasicModal from '../../components/BasicModal';
@@ -104,6 +105,7 @@ export default function InvoiceTools() {
     invoiceReference: '',
     orderID: '',
   });
+
   const getInvoiceTools = (
     limit,
     offset,
@@ -323,6 +325,7 @@ export default function InvoiceTools() {
           )}
         </div>
       )}
+      <ToastContainer hideProgressBar closeButton={false} />
     </div>
   );
 }

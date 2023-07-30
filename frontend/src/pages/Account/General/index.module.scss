@@ -36,21 +36,6 @@
   padding: 20px;
 }
 
-.title {
-  @include largeBold;
-
-  color: var(--text-color) ;
-}
-
-.settingTitle{
-  @include xLarge;
-
-  text-align: left;
-  letter-spacing: 0;
-  margin-bottom: 11px;
-  color: var(--accent-color);
-}
-
 .settingAction{
   @include smallMedium;
 
