@@ -46,11 +46,10 @@ export default function Security() {
           Change password
         </Button>
       </ContainerBox>
-      <div>
-        <ContainerBox title="Latest sessions" subTitle="Here you can see all the latest logins into your account">
-          <div className={styles.divider} />
-          <Table tableHead={tableHead} list={data} />
-        </ContainerBox>
+      <div className={styles.sessions}>
+        <ContainerBox className={styles.container} title="Latest sessions" subTitle="Here you can see all the latest logins into your account" />
+        <div className={styles.divider} />
+        <Table tableHead={tableHead} list={data} />
       </div>
     </>
   );

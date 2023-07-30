@@ -110,7 +110,6 @@ export default function Statistics() {
               itemsPerPage={10}
             />
           )}
-
         </>
       );
     }

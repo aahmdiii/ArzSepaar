@@ -3,6 +3,7 @@
 
 .container {
   background-color: var(--widgets-background-color);
+  border-radius: 8px;
 
   .tab {
     @include xxSmallSemiBold;
@@ -29,7 +30,6 @@
     display: flex;
     width: 100%;
     flex-direction: column;
-
   }
 
   .row {
@@ -37,6 +37,7 @@
     display: inline-flex;
     background-color: white;
     padding-left: 22px;
+    border-radius: 8px;
 
     @include small-down {
       padding-left: 0;
