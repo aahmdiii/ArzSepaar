@@ -45,7 +45,7 @@ from django.db.models import (
     Value,
 )
 from django.db.models.expressions import CombinedExpression
-from django.db.models.functions import Coalesce, Trunc
+from django.db.models.functions import Coalesce, Lower, Trunc
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 
@@ -418,10 +418,8 @@ class Shop(BaseAbstractModel):
         since: date,
         until: date,
         reference: str,
-        amount: float,
         email: str,
     ) -> QuerySet[InternalTransaction]:
-
         internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
             shop=self,
             type=InternalTransaction.Type.Affiliate,
@@ -432,13 +430,18 @@ class Shop(BaseAbstractModel):
 
         internal_txs_filtered = internal_txs
         if reference:
-            internal_txs_filtered = internal_txs_filtered.filter(
-                transaction__transaction_request__invoice__reference=reference)
-        if amount:
-            internal_txs_filtered = internal_txs_filtered.filter(amount=amount)
+            internal_txs_filtered = internal_txs_filtered.annotate(
+                reference_lower=Lower("transaction__transaction_request__payment__invoice__reference"),
+            ).filter(
+                reference_lower__icontains=reference.lower(),
+            )
         if email:
-            internal_txs_filtered = internal_txs_filtered.filter(
-                transaction__transaction_request__invoice__shop__owner__email=email)
+            internal_txs_filtered = internal_txs_filtered.annotate(
+                email_lower=Lower("transaction__transaction_request__payment__invoice__shop__owner__email"),
+            ).filter(
+                email_lower__icontains=email.lower(),
+            )
+
         if since or until:
             internal_txs_filtered = internal_txs_filtered.annotate(
                 date=Trunc("created_at", "day"),
@@ -465,8 +468,10 @@ class Shop(BaseAbstractModel):
             type=InternalTransaction.Type.Affiliate,
         )
         if email:
-            referrals = referrals.filter(
-                transaction__transaction_request__payment__invoice__shop__owner__email=email,
+            referrals = referrals.annotate(
+                email_lower=Lower("transaction__transaction_request__payment__invoice__shop__owner__email"),
+            ).filter(
+                email_lower__icontains=email.lower(),
             )
         if level:
             referrals = referrals.filter(

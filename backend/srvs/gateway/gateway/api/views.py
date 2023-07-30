@@ -931,9 +931,8 @@ class SelfShopViewSet(
 
         shop = get_object_or_404(self.get_queryset(), pk=pk)
         txs = shop.affiliate_incomes(
-            reference=query_params_serializer.validated_data["reference"],
-            amount=query_params_serializer.validated_data["amount"],
-            email=query_params_serializer.validated_data["email"],
+            reference=query_params_serializer.validated_data["reference__icontains"],
+            email=query_params_serializer.validated_data["email__icontains"],
             since=query_params_serializer.validated_data["since"],
             until=query_params_serializer.validated_data["until"],
         )
@@ -957,7 +956,7 @@ class SelfShopViewSet(
         shop = get_object_or_404(self.get_queryset(), pk=pk)
         referrals = shop.affiliate_referrals(
             level=query_params_serializer.validated_data["level"],
-            email=query_params_serializer.validated_data["email"],
+            email=query_params_serializer.validated_data["email__icontains"],
         )
 
         referrals = self.paginate_queryset(referrals)

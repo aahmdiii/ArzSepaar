@@ -125,9 +125,8 @@ class SelfAffiliateStatsSerializer(Serializer):
 class SelfAffiliateIncomeFilterSerializer(Serializer):
     since = DateField(default=None)
     until = DateField(default=None)
-    reference: CharField = CharField(default=None)
-    amount = FloatField(default=None)
-    email = EmailField(default=None)
+    reference__icontains: CharField = CharField(default=None)
+    email__icontains = CharField(default=None)
 
 
 class SelfAffiliateIncomeSerializer(Serializer):
@@ -143,7 +142,7 @@ class SelfAffiliateIncomeSerializer(Serializer):
 
 class SelfAffiliateReferralFilterSerializer(Serializer):
     level: IntegerField = IntegerField(default=None)
-    email: CharField = CharField(default=None)
+    email__icontains: CharField = CharField(default=None)
 
 
 class SelfAffiliateReferralSerializer(Serializer):
