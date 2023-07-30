@@ -82,6 +82,7 @@
 
       &.unselected {
         border: 1px solid var(--border);
+        filter: grayscale(100%);
       }
 
       img {

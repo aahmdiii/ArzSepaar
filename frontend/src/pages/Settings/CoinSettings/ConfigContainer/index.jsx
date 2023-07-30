@@ -13,7 +13,7 @@ function ItemCoin({
     <Button
       variant="outlined"
       colorText="black"
-      className={`${styles.options} ${cList[coin].active === true ? styles.selected : ''}`}
+      className={`${styles.options} ${cList[coin].active === true ? styles.selected : styles.unselected}`}
       key={cList[coin].currency_id}
       id={cList[coin].currency_name}
       onClick={() => {
