@@ -939,7 +939,7 @@ class SelfShopViewSet(
 
         txs = self.paginate_queryset(txs)
 
-        return Response(SelfAffiliateIncomeSerializer(txs, many=True).data)
+        return self.get_paginated_response(SelfAffiliateIncomeSerializer(txs, many=True).data)
 
     @action(
         methods=["get"],
@@ -961,7 +961,7 @@ class SelfShopViewSet(
 
         referrals = self.paginate_queryset(referrals)
 
-        return Response(SelfAffiliateReferralSerializer(referrals, many=True).data)
+        return self.get_paginated_response(SelfAffiliateReferralSerializer(referrals, many=True).data)
 
     @action(
         methods=["post"],
