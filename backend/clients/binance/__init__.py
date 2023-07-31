@@ -85,6 +85,18 @@ class BinanceClient:
             raise BinanceConnectionError from e
         return result
 
+    def buy(self, currency_title: str, amount: float) -> dict:
+        payload = {
+            "symbol": currency_title,
+            "side": "BUY",
+            "quantity": amount,
+        }
+        try:
+            result = self.rest.post(url="/order/", data=payload)
+        except (ConnectionError, HTTPError) as e:
+            raise BinanceConnectionError from e
+        return result
+
 
 class AsyncBinanceClient:
     def __init__(self, rabbit_url: str, queue: str) -> None:
@@ -102,11 +114,11 @@ class AsyncBinanceClient:
         address: str,
     ) -> None:
         payload = {
-            "coin": currency_title,
-            "network": network_title,
+            "currency_title": currency_title,
+            "network_title": network_title,
             "amount": amount,
             "address": address,
-            "tracking_code": withdrawal_id,
+            "withdrawal_id": withdrawal_id,
         }
 
         self.rabbit.publish(
@@ -124,14 +136,27 @@ class AsyncBinanceClient:
     ) -> None:
         payload = {
             "user_id": user_id,
-            "symbol": currency_title,
-            "side": "SELL",
-            "quantity": amount,
+            "currency_title": currency_title,
+            "amount": amount,
         }
 
         self.rabbit.publish(
             {
                 "function": "convert_to_stable",
+                "payload": payload,
+            },
+        )
+
+    def buy(self, network_id: str, currency_title: str, amount: float) -> None:
+        payload = {
+            "network_id": network_id,
+            "currency_title": currency_title,
+            "amount": amount,
+        }
+
+        self.rabbit.publish(
+            {
+                "function": "buy",
                 "payload": payload,
             },
         )

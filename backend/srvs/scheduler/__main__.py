@@ -11,21 +11,28 @@ def main():
     while True:
         try:
             gateway.update_expired_payments()
-            log.info("orders and payments has been updated")
+            log.info("orders and payments have been updated")
         except Exception as e:
             log.error(e)
 
         try:
             gateway.update_fees()
-            log.info("update fees")
+            log.info("fees have been updated")
         except Exception as e:
             log.error(e)
 
         try:
             gateway.update_prices()
-            log.info("update prices")
+            log.info("prices have been updated")
         except Exception as e:
             log.error(e)
+
+        try:
+            gateway.update_balances()
+            log.info("balances have been updated")
+        except Exception as e:
+            log.error(e)
+
         sleep(60)
 
 

@@ -13,6 +13,7 @@ from backend.srvs.binance_requestor.settings import (
     RABBIT_URL,
 )
 from backend.types import (
+    BinanceBuyOrder,
     BinanceOrder,
     Request,
     Withdrawal,
@@ -36,9 +37,18 @@ def callback(request: Request):
     match request["function"]:
         case "post_withdrawal":
             withdrawal: Withdrawal = request["payload"]
-            binance.post_withdrawal(**withdrawal)
+            binance.post_withdrawal(
+                withdrawal_id=withdrawal["withdrawal_id"],
+                network_title=withdrawal["network_title"],
+                currency_title=withdrawal["currency_title"],
+                amount=withdrawal["amount"],
+                address=withdrawal["address"],
+            )
 
             # TODO send updates to gateway
+
+            # CAUTION
+            # this function is used for both 1. user/shop withdraw and 2. bank charging
 
             log.info(
                 f"Withdraw [{withdrawal['withdrawal_id']}] "
@@ -59,6 +69,28 @@ def callback(request: Request):
             # TODO send updates to gateway
 
             log.info(f"Sold [{order['amount']} {order['currency_title']}] for user: [{user_id}]")
+
+        case "buy":
+            order: BinanceBuyOrder = request["payload"]
+
+            binance.buy(currency_title=order["currency_title"], amount=order["amount"])
+
+            # this try/except block guarantees that running into some problem while adding request to gateway queue
+            # won't result in buying the coin for several times in binance
+            try:
+                gateway.transfer_asset(
+                    details={
+                        "network_id": order["network_id"],
+                        "amount": order["amount"],
+                    },
+
+                )
+            except Exception as e:
+                log.error(
+                    f"There was a problem while tried to send request to gateway. Please transfer_asset manually.")
+                return
+
+            log.info(f"Bought [{order['amount']} {order['currency_title']}]")
 
 
 def main():

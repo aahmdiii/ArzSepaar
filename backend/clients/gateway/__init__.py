@@ -6,7 +6,12 @@ import pytz
 
 from backend.libs.networks.rest import Rest
 from backend.libs.rabbit import RabbitAdapter
-from backend.types import Block, HeightTransaction, TimedTransaction
+from backend.types import (
+    Block,
+    HeightTransaction,
+    TimedTransaction,
+    TransferAssetNetwork,
+)
 
 
 class InvoiceNotFound(Exception):
@@ -170,6 +175,11 @@ class GatewayClient:
     def update_balances(self) -> None:
         self.rest.post(url="_api/networks/update-balances/")
 
+    def transfer_asset(self, *, network_id: str, amount: float) -> None:
+        url = f"_api/networks/{network_id}/transfer-asset/"
+        data = {"amount": amount}
+        self.rest.post(url=url, data=data)
+
 
 class AsyncGatewayClient:
     def __init__(self, rabbit_url: str, queue: str) -> None:
@@ -217,5 +227,13 @@ class AsyncGatewayClient:
             {
                 "function": "create_block",
                 "payload": block,
+            },
+        )
+
+    def transfer_asset(self, details: TransferAssetNetwork) -> None:
+        self.rabbit.publish(
+            {
+                "function": "transfer_asset",
+                "payload": details,
             },
         )

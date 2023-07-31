@@ -73,6 +73,10 @@ def callback(request: Request):
             for block in blocks:
                 gateway.create_block(block)
                 log.info(f"{request['function']}: height={block['height']}")
+        case "transfer_asset":
+            details = request["payload"]
+            gateway.transfer_asset(network_id=details["network_id"], amount=details["amount"])
+            log.info(f"{request['function']}: details={details['amount']} -> {details['network_id']}")
 
 
 def main():

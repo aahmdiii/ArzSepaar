@@ -82,8 +82,10 @@ from backend.srvs.gateway.gateway.api.serializers import (
     InvoiceSerializer,
     NetworkSerializer,
     PaymentSerializer,
+    ProviderBuyNetworkSerializer,
     ProviderInvoiceSerializer,
     ProviderManualTransferPayment,
+    ProviderNetworkSerializer,
     PublicCoinSerializer,
     PublicCurrencySerializer,
     PublicInvoiceGeneratePaymentSerializer,
@@ -117,6 +119,7 @@ from backend.srvs.gateway.gateway.api.serializers import (
     SelfWithdrawalSerializer,
     SessionSerializer,
     TransactionSerializer,
+    TransferAssetNetworkSerializer,
     UserSerializer,
     ValidateWithdrawalSerializer,
     WithdrawalSerializer,
@@ -171,6 +174,25 @@ class NetworkViewSet(ModelViewSet):
             network.save()
 
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+    # TODO there may be some better place to put this function in
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=TransferAssetNetworkSerializer,
+        url_path="transfer-asset",
+    )
+    def transfer_asset(self, request: Request, pk=None) -> Response:
+        network: Network = get_object_or_404(Network, pk=pk)
+
+        # TODO add logs or transactions to database
+
+        serializer = TransferAssetNetworkSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        network.transfer_asset(validated_data["amount"])
+        return Response(status=HTTP_200_OK)
 
 
 class CoinViewSet(ModelViewSet):
@@ -1140,5 +1162,33 @@ class ProviderInvoiceViewSet(ReadOnlyModelViewSet):
             response_serializer = TransactionSerializer(instance=transaction)
             return Response(data=response_serializer.data)
         return Response(status=status.HTTP_404_NOT_FOUND)
+
+
+class ProviderNetworkViewSet(ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated]
+    throttle_scope = "provider"
+    queryset = Network.objects.all()
+    serializer_class = ProviderNetworkSerializer
+    filter_backends = [OrderingFilter]
+    ordering_fields = ["name"]
+
+    @action(
+        methods=["post"],
+        detail=True,
+        url_name="buy",
+        serializer_class=ProviderBuyNetworkSerializer,
+    )
+    def buy(self, request: Request, pk=None) -> Response:
+        network: Network = get_object_or_404(Network, pk=pk)
+
+        serializer = ProviderBuyNetworkSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        network.buy(validated_data["amount"])
+        return Response(
+            data={"message": "This request has been enqueued in process queue."},
+            status=HTTP_200_OK,
+        )
 
 # endregion

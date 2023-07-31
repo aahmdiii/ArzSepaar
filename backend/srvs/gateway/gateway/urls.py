@@ -18,6 +18,7 @@ from backend.srvs.gateway.gateway.api.views import (
     NetworkViewSet,
     PaymentViewSet,
     ProviderInvoiceViewSet,
+    ProviderNetworkViewSet,
     PublicCoinViewSet,
     PublicCurrencyViewSet,
     PublicDataViewSet,
@@ -70,9 +71,8 @@ self_router.register(r"sessions", SelfSessionViewSet, basename="self_sessions")
 self_router.register(r"shops", SelfShopViewSet, basename="self_shops")
 self_router.register(r"invoices", SelfInvoiceViewSet, basename="self_invoices")
 
-provider_router.register(
-    "invoices", ProviderInvoiceViewSet, basename="provider_invoices",
-)
+provider_router.register("invoices", ProviderInvoiceViewSet, basename="provider_invoices")
+provider_router.register("networks", ProviderNetworkViewSet, basename="provider_networks")
 
 urlpatterns: list[URLPattern | URLResolver]
 urlpatterns = []

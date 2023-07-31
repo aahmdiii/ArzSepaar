@@ -241,6 +241,13 @@ class NetworkSerializer(BaseSerializer):
         ]
 
 
+class TransferAssetNetworkSerializer(Serializer):
+    amount: FloatField = FloatField(
+        min_value=0,
+        max_value=1000,
+    )
+
+
 class CoinSerializer(BaseSerializer):
     class Meta:
         model = Coin
@@ -872,5 +879,26 @@ class ProviderInvoiceSerializer(BaseInvoiceSerializer):
 
 class ProviderResolvePayment(Serializer):
     tx_hash: CharField = CharField(max_length=256, write_only=True)
+
+
+class ProviderNetworkSerializer(BaseSerializer):
+    network_code: CharField = CharField(source="native_coin.code")
+    balance: FloatField = FloatField(source="standard_balance")
+
+    class Meta:
+        model = Network
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "name",
+            "balance",
+            "network_code",
+        ]
+
+
+class ProviderBuyNetworkSerializer(Serializer):
+    amount: FloatField = FloatField(
+        min_value=0,
+        max_value=1000,
+    )
 
 # endregion

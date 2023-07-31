@@ -49,6 +49,7 @@ from django.db.models.functions import Coalesce, Lower, Trunc
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 
+from backend.clients.binance import AsyncBinanceClient
 from backend.clients.blockchain import AsyncBlockchainClient, BlockchainClient
 from backend.clients.extractor import AsyncExtractorClient
 from backend.clients.hooker import HookerClient
@@ -61,6 +62,7 @@ from backend.srvs.gateway.gateway.api.exceptions import (
     ServiceUnavailable,
 )
 from backend.srvs.gateway.gateway.api.settings import (
+    BINANCE_QUEUE,
     CRYPTO_DECIMAL_PLACES,
     CRYPTO_MAX_DIGITS,
     FAKE_WALLET,
@@ -78,6 +80,7 @@ from backend.srvs.gateway.gateway.api.utils import random_reference
 from backend.types import HeightTransaction
 
 hooker = HookerClient(rabbit_url=RABBIT_URL, queue=HOOKER_QUEUE)
+binance = AsyncBinanceClient(rabbit_url=RABBIT_URL, queue=BINANCE_QUEUE)
 AFFILIATION_REWARD_RATE = {
     1: Decimal(0.4) * Decimal(10 ** PRICE_DECIMALS),
     2: Decimal(0.09) * Decimal(10 ** PRICE_DECIMALS),
@@ -577,8 +580,30 @@ class Network(BaseAbstractModel):
             queue=f"{self.native_coin.code.lower()}-wallets",
         )
 
+    @property
+    def standard_balance(self) -> float:
+        if not self.bank_balance:
+            return 0
+        return float(self.bank_balance / (10 ** self.native_coin.decimals))
+
     def get_balance(self) -> int:
         return self.blockchain_client.get_balance(self.bank_wallet)
+
+    def buy(self, amount: float):
+        # this is because binance api does not need extra decimals
+        binance.buy(network_id=str(self.id), currency_title=self.native_coin.code, amount=amount)
+
+    def transfer_asset(self, amount: float):
+        # TODO this may be needed
+        tracking_id = str(uuid4())
+
+        binance.post_withdrawal(
+            withdrawal_id=tracking_id,
+            currency_title=self.native_coin.code,
+            network_title=self.name,
+            amount=amount,
+            address=self.bank_wallet,
+        )
 
 
 class CoinManager(Manager):

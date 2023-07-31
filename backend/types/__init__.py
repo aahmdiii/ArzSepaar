@@ -125,3 +125,14 @@ class BinanceOrder(TypedDict):
     user_id: str
     currency_title: str
     amount: int
+
+
+class BinanceBuyOrder(TypedDict):
+    currency_title: str
+    network_id: str
+    amount: int
+
+
+class TransferAssetNetwork(TypedDict):
+    network_id: str
+    amount: int
