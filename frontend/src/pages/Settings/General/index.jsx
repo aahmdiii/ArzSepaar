@@ -12,7 +12,8 @@ import styles from './index.module.scss';
 import ChangePassword from './ChangePassword';
 import ProfilePic from '../../../media/png/shop-icon.png';
 import DropDownMenu from '../../Panel/PanelContent/DropDownMenu';
-import { generateToken, getProfile } from '../../../apis';
+import { generateToken } from '../../../apis';
+import { shopsApi } from '../../../services/_shops';
 import AlertPopup from '../../Account/General/AlertPopup';
 
 export default function GeneralSettings() {
@@ -22,11 +23,8 @@ export default function GeneralSettings() {
   const [selectedShop, setSelectedShop] = useState(-1);
   const [changeName, setChangeName] = useState(false);
   const [fiat, setFiat] = useState();
-  const [profile, setProfile] = useState();
   const [APIKeyPopup, showApiKeyPopup] = useState(false);
-  const getProfileInfo = () => {
-    getProfile().then((res) => setProfile(res[0]));
-  };
+  const { mutate: getProfileInfo, data: profile } = shopsApi.useGetProfile();
   useEffect(() => {
     getProfileInfo();
     setFiat([
@@ -184,11 +182,11 @@ export default function GeneralSettings() {
         <button
           type="button"
           className={styles.shopID}
-          onClick={() => copyToClipboard(profile?.token, 'API Key')}
+          onClick={() => copyToClipboard(profile?.data[0].token, 'API Key')}
           id="apiKey"
         >
           <span className={styles.api}>
-            {profile?.token}
+            {profile?.data[0].token}
           </span>
         </button>
       </ContainerBox>
@@ -216,15 +214,15 @@ export default function GeneralSettings() {
         />
       )}
       {statusModalIsOpen
-        && (
-          <ChangePassword
-            open={statusModalIsOpen}
-            setIsOpen={setStatusModalIsOpen}
-            shop={selectedShop}
-            changeName={changeName}
-            defaultShop={defaultShop}
-          />
-        )}
+            && (
+            <ChangePassword
+              open={statusModalIsOpen}
+              setIsOpen={setStatusModalIsOpen}
+              shop={selectedShop}
+              changeName={changeName}
+              defaultShop={defaultShop}
+            />
+            )}
     </div>
   );
 }

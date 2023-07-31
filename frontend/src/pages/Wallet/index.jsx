@@ -3,31 +3,32 @@ import { Button } from '@mui/material';
 import { useSelector } from 'react-redux';
 import style from './index.module.scss';
 import TableStatistics from './TableStatistics';
-import { balance, getSummary } from '../../apis';
 import PanelContentWidget from '../../components/PanelContentWidget';
 import ArrowRight from '../../media/svg/green-arrow-right.svg';
 import Exchange from './Exchange';
 import Withdrawal from './Withdrawal';
 import HedgeFund from '../Settings/HedgeFund';
+import { shopsApi } from '../../services/_shops';
 
 export default function Wallet() {
-  const [data, setData] = useState([]);
   const { defaultShop } = useSelector((state) => state.app);
-  const [allTimes, setAllTimes] = useState(0);
   const [open, setOpen] = useState(false);
   const [openWithdrawal, setOpenWithdrawal] = useState(false);
   const [openHedgeFund, setOpenHedgeFund] = useState(false);
 
+  const { mutate: getBalance, data: balances } = shopsApi.useGetBalance();
+
+  const {
+    mutate: getTotalInvoiceSummary,
+    data: totalInvoiceSummary,
+  } = shopsApi.useGetTotalInvoiceSummary();
+
   useEffect(() => {
-    balance().then((res) => {
-      setData(res);
-    });
+    if (defaultShop) {
+      getBalance();
+      getTotalInvoiceSummary();
+    }
   }, [defaultShop]);
-  useEffect(() => {
-    getSummary().then((res) => {
-      setAllTimes(res.all_time);
-    });
-  });
 
   const hedgeFund = (
     <div className={style.hedgeFund}>
@@ -50,7 +51,7 @@ export default function Wallet() {
     return (
       <div className={style.container}>
         <div className={style.widgetWrapper}>
-          <PanelContentWidget title="Estimated Balance" value={allTimes} id="estimatedBalanceWallet">
+          <PanelContentWidget title="Estimated Balance" value={totalInvoiceSummary?.data ? totalInvoiceSummary?.data.all_time : '0'} id="estimatedBalanceWallet">
             <div>
               <Button variant="outlined" size="small" onClick={() => setOpenWithdrawal(true)}>
                 Withdrawal
@@ -94,7 +95,7 @@ export default function Wallet() {
               Here you can see your current available balance divided by currency
             </span>
           </div>
-          <TableStatistics data={data} />
+          <TableStatistics data={balances?.data} />
         </div>
       </div>
     );

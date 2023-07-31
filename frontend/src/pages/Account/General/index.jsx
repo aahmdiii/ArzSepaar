@@ -3,10 +3,11 @@ import { Button } from '@mui/material';
 import { ToastContainer, toast } from 'react-toastify';
 import InputField from '../../../components/InputField';
 import Modal from '../../Panel/Modal';
-import { getProfile, updateWithPass } from '../../../apis';
+import { updateWithPass } from '../../../apis';
 import CompletedImg from '../../../media/png/check-mark.png';
 import UnCompletedImg from '../../../media/png/uncheck-mark.png';
 import styles from './index.module.scss';
+import { shopsApi } from '../../../services/_shops';
 import Profile from './Profile';
 import Error from '../../../components/Error';
 
@@ -21,16 +22,12 @@ export default function General() {
   const [locked, setLock] = useState(false);
   const [value, setValue] = useState('');
   const [secValue, setSecValue] = useState('');
-  const [profile, setProfile] = useState({
-    first_name: '', last_name: '', email: '', phone: '', password: '',
-  });
+
+  const { mutate: getProfile, data: profile } = shopsApi.useGetProfile();
+
   const ModalOpenHandler = (i) => {
     selected = i;
     setModalOpen(true);
-  };
-
-  const getProfileInfo = () => {
-    getProfile().then((res) => setProfile(res[0]));
   };
 
   const setPassword = (p) => {
@@ -48,9 +45,7 @@ export default function General() {
     setLock(true);
     updateWithPass(t).then((res) => {
       if (res?.status === 200) {
-        setProfile(t);
         notify(`${selected.name} changed successfully`);
-        getProfileInfo();
       } else if (res.error) {
         notify(res.msg, false);
         setLock(false);
@@ -63,7 +58,7 @@ export default function General() {
   };
 
   useEffect(() => {
-    getProfileInfo();
+    getProfile();
   }, []);
 
   return (
@@ -76,29 +71,39 @@ export default function General() {
       </div>
       <div className={styles.separator} />
       <div className={styles.box}>
-        <Profile
-          title="Your Name"
-          text="This only visible for you"
-          ModalOpenHandler={() => ModalOpenHandler({ name: 'Name', item1: 'first_name', item2: 'last_name' })}
-          data={`${profile?.first_name} ${profile?.last_name}`}
-          id="nameButton"
-        />
+        <div className={styles.title}>
+          Your Name
+        </div>
+        <div className={styles.text}>This only visible for you</div>
+        <div style={{ flexWrap: 'wrap', wordWrap: 'break-word' }}>
+          <Profile
+            title="Email"
+            text="This only visible for you"
+            ModalOpenHandler={() => ModalOpenHandler({ name: 'Name', item1: 'first_name', item2: 'last_name' })}
+            data={profile?.data[0]?.last_name ?? `${profile?.data[0]?.first_name}` ?? ''}
+            id="emailButton"
+          />
+        </div>
       </div>
       <div className={styles.box}>
-        <Profile
-          title="Company"
-          text="This only visible for you"
-          ModalOpenHandler={() => ModalOpenHandler({ name: 'Company', item1: 'company', item2: '' })}
-          data={profile?.company}
-          id="companyButton"
-        />
+        <div style={{ flexWrap: 'wrap', wordWrap: 'break-word' }}>
+          <div className={styles.settingTitle}>
+            <Profile
+              title="Company"
+              text="This only visible for you"
+              ModalOpenHandler={() => ModalOpenHandler({ name: 'Company', item1: 'company', item2: '' })}
+              data={profile?.data[0].company}
+              id="emailButton"
+            />
+          </div>
+        </div>
       </div>
       <div className={styles.box}>
         <Profile
           title="Email"
           text="This only visible for you"
           ModalOpenHandler={() => ModalOpenHandler({ name: 'Email', item1: 'email', item2: '' })}
-          data={profile?.email}
+          data={profile?.data[0].email}
           id="emailButton"
         />
       </div>
@@ -107,7 +112,7 @@ export default function General() {
           title="Phone number"
           text="This only visible for you"
           ModalOpenHandler={() => ModalOpenHandler({ name: 'Phone Number', item1: 'phone', item2: '' })}
-          data={profile?.phone}
+          data={profile?.data[0].phone}
           id="phoneButton"
         />
       </div>

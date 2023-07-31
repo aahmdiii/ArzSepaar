@@ -4,7 +4,6 @@ import {
   SHOP,
   TRANSACTIONS,
   NETWORK_PERCENTAGE,
-  PROFILE,
   PUBLIC_SHOPS,
   ORDERS,
   ORDER,
@@ -138,14 +137,6 @@ export const getNetworkPercentage = (gt, lt) => axios
 
 export const getNetworkPercentageAnalytics = (since, until) => axios
   .get(NETWORK_PERCENTAGE_ANALYTICS(since || '', until || ''), { withCredentials: true })
-  .then((res) => res.data)
-  .catch((err) => {
-    if (err?.response?.data) return err.response.data;
-    return { status: 0, error: err };
-  });
-
-export const getProfile = () => axios
-  .get(PROFILE(), { withCredentials: true })
   .then((res) => res.data)
   .catch((err) => {
     if (err?.response?.data) return err.response.data;

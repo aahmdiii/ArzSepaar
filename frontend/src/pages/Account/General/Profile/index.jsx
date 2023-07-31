@@ -11,9 +11,9 @@ export default function Profile({
 }) {
   let profileData = data;
   let edit = 'Edit';
-  if (data === ' ') {
+  if (!data || data === '') {
     profileData = <div className={styles.noData}>No data</div>;
-  } else if (data === '') {
+  } else if (data === 0) {
     profileData = <div className={styles.noData}>No data</div>;
   }
   if (profileData !== data) {

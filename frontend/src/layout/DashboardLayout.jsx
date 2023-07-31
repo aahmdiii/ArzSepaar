@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from 'react';
+import { useDispatch } from 'react-redux';
 import { Outlet } from 'react-router-dom';
 import { styled } from '@mui/material/styles';
-import { useDispatch } from 'react-redux';
 import Header from './header';
 import Nav from './nav';
 import Footer from '../components/MainFooter';
-import { getShops } from '../apis';
-import { setDefault, setShops } from '../redux/app.slice';
 import ActivityIndicator from '../components/LoadingPage';
+import { shopsApi } from '../services/_shops';
+import { setDefault, setShops } from '../redux/app.slice';
 
 const StyledRoot = styled('div')({
   display: 'flex',
@@ -37,23 +37,22 @@ const SpaceMain = styled('div')(({ theme }) => ({
 
 export default function DashboardLayout() {
   const [open, setOpen] = useState(false);
-  const [loading, setLoading] = useState(true);
   const dispatch = useDispatch();
-
-  const getAllShops = () => {
-    getShops().then((res) => {
-      dispatch(setShops(res.data.results));
-      const defShop = res.data.results.filter((i) => i.default === true)?.at(0);
-      dispatch(setDefault(defShop));
-      setLoading(false);
-    });
-  };
+  const { mutate: getShops, data: shops } = shopsApi.useGetShops();
 
   useEffect(() => {
-    getAllShops();
-  });
+    getShops();
+  }, []);
 
-  if (loading) {
+  useEffect(() => {
+    if (shops) {
+      dispatch(setShops(shops.data.results));
+      const defShop = shops.data.results.filter((i) => i.default === true)?.at(0);
+      dispatch(setDefault(defShop));
+    }
+  }, [shops]);
+
+  if (!shops) {
     return <ActivityIndicator />;
   }
 
