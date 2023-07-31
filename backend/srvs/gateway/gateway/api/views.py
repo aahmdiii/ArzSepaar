@@ -584,41 +584,6 @@ class SelfSessionViewSet(ReadOnlyModelViewSet):
         return Session.objects.filter(user=user.id).all()
 
 
-class SelfInvoiceViewSet(ReadOnlyModelViewSet):
-    permission_classes = [IsAuthenticated]
-    throttle_scope = "self"
-    queryset = Invoice.objects.all()
-    serializer_class = SelfInvoiceSerializer
-    filter_backends = [OrderingFilter, DjangoFilterBackend]
-    filterset_class = SelfInvoiceFilter
-    ordering_fields = ["created_at"]
-
-    def get_queryset(self) -> QuerySet:
-        return self.queryset.filter(shop__owner=self.request.user.pk)
-
-    @action(methods=["get"], detail=False, url_path="export")
-    def export(self, request: Request) -> HttpResponse:
-        _ = request
-        del request
-
-        # TODO: maybe renderer classes
-        invoices = self.filter_queryset(self.get_queryset())
-        serializer = SelfInvoiceSerializer(invoices, many=True)
-        data = serializer.data
-
-        response = HttpResponse(content_type="text/csv")
-        response["Content-Disposition"] = 'attachment; filename="export.csv"'
-
-        if not data:
-            return response
-
-        writer = csv.DictWriter(response, fieldnames=data[0].keys())
-        writer.writeheader()
-        writer.writerows(data)
-
-        return response
-
-
 class SelfShopViewSet(
     RetrieveModelMixin,
     ListModelMixin,
