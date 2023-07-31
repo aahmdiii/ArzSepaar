@@ -15,6 +15,7 @@ import {
 } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import { ToastContainer } from 'react-toastify';
+import moment from 'moment';
 import { getInvoicesList } from '../../apis';
 import Table from '../../components/CustomizedTable';
 import BasicModal from '../../components/BasicModal';
@@ -127,7 +128,7 @@ export default function InvoiceTools() {
         'order Id': f.order_id,
         amount: `${f.amount} $`,
         'Invoice Link': `${window.location.origin}/payment/?id=${f.id}`,
-        'Created at': f.created_at.split('T')[0],
+        'Created at': moment.utc(new Date(f.created_at).toISOString()).format('D MMM YYYY, hh:mma'),
       }));
       const dataForMobile = res.results.map((f) => ({
         reference: f.reference,

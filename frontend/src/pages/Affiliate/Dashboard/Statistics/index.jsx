@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Stack } from '@mui/material';
 import Pagination from '@mui/material/Pagination';
+import moment from 'moment/moment';
 import styles from './index.module.scss';
 import { PROVIDER_AFFILIATE_DASHBOARD } from '../../../../configs/consts';
 import PanelContentTableTab from '../../../../components/PanelContentTableTab';
@@ -46,7 +47,7 @@ export default function Statistics() {
           (item) => ({
             Reference: item.reference,
             amount: item.estimated_amount,
-            Date: item.created_at,
+            Date: moment.utc(new Date(item.created_at).toISOString()).format('D MMM YYYY, hh:mma'),
             Email: item.email,
           }),
         ),
