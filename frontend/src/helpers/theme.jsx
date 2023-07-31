@@ -23,13 +23,16 @@ const customTheme = createTheme({
     },
     greenBtn: {
       main: colors.bgGreen,
-      contrastText: colors.textWhite,
+      contrastText: colors.white,
     },
     grayText: {
       primary: colors.primaryText,
       secondary: colors.secondaryText,
       alpha: colors.alphaText,
       beta: colors.disableText,
+    },
+    white: {
+      main: colors.white,
     },
   },
   typography: {
@@ -216,7 +219,7 @@ const customTheme = createTheme({
           style: {
             backgroundColor: colors.bgGreen,
             padding: '10px 40px',
-            color: colors.textWhite,
+            color: colors.white,
           },
         },
         {
@@ -247,7 +250,7 @@ const customTheme = createTheme({
         {
           props: { variant: 'contained', disabled: true },
           style: {
-            color: `${colors.textWhite}!important`,
+            color: `${colors.white}!important`,
             backgroundColor: `${colors.bgGreen}!important`,
           },
         },
@@ -296,6 +299,25 @@ const customTheme = createTheme({
           color: colors.bgGray,
         },
       },
+      variants: [
+        {
+          props: { variant: 'transparent' },
+          style: {
+            color: colors.gray300,
+            backgroundColor: colors.gray200,
+            width: 24,
+            height: 26,
+            padding: 1,
+            border: '1px solid',
+            borderRadius: 7,
+            borderColor: colors.gray300,
+            '&.Mui-checked': {
+              color: colors.white,
+              backgroundColor: colors.white,
+            },
+          },
+        },
+      ],
     },
   },
 });

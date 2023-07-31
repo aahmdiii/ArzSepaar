@@ -16,6 +16,8 @@ import Modals from '../../Panel/Modal';
 import CustomSelect from '../../../components/CustomSelect';
 import { getCommissions, setCommission } from '../../../apis';
 import { IMG } from '../../../helpers/images';
+import { ReactComponent as CheckIcon } from '../../../media/svg/check-icon.svg';
+import { ReactComponent as SquareIcon } from '../../../media/svg/square-icon.svg';
 
 const CoinsStyle = styled('div')(() => ({
   width: '95%',
@@ -243,7 +245,7 @@ export default function HedgeFund() {
                           </Typography>
                         </Box>
                         <Box>
-                          <Checkbox id={item.currency_name} checked={item.auto_exchange} onChange={() => updateHedgeFund(item.id, item.auto_exchange, 'auto_exchange')} />
+                          <Checkbox variant="transparent" disableRipple icon={<SquareIcon />} checkedIcon={<CheckIcon />} id={item.currency_name} checked={item.auto_exchange} onChange={() => updateHedgeFund(item.id, item.auto_exchange, 'auto_exchange')} />
                         </Box>
                       </CoinsStyle>
                     );

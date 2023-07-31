@@ -1,6 +1,8 @@
 const colors = {
-  textWhite: '#fff',
+  white: '#fff',
   bgGray: '#f3f4f6',
+  gray200: '#F5F5F5',
+  gray300: '#E7E5E4',
   grey: 'rgba(174,174,174,0.56)',
   primary: '#1976d2',
   bgGreen: '#65B567',
