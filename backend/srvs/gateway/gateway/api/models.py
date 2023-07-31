@@ -59,7 +59,7 @@ from backend.srvs.gateway.gateway.api.exceptions import (
     InvalidCurrency,
     InvalidInvoice,
     MultipleDeposit,
-    ServiceUnavailable,
+    ServiceUnavailable, InsufficientBalance,
 )
 from backend.srvs.gateway.gateway.api.settings import (
     BINANCE_QUEUE,
@@ -263,6 +263,29 @@ class Shop(BaseAbstractModel):
         )
         internal_txs_grouped_by = internal_txs_grouped_by.order_by("-balance")
         return internal_txs_grouped_by
+
+    def balance(self, currency: Currency) -> int:
+        internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
+            shop=self.id,
+            currency=currency
+        )
+        ins = Sum(F("amount"), filter=Q(type=InternalTransaction.Type.Deposit))
+        outs = Sum(F("amount"), filter=Q(type=InternalTransaction.Type.Withdraw))
+
+        internal_txs_grouped_by = internal_txs.annotate(
+            balance=(Coalesce(ins, decimal.Decimal(0)) - Coalesce(outs, decimal.Decimal(0)))
+        )
+
+
+        pending_withdrawals: QuerySet[Withdrawal] = Withdrawal.objects.filter(
+            shop=self.id,
+            currency=currency
+        )
+        pending = Sum(F("amount"), filter=Q(type=TransactionRequest.Status.PENDING))
+        pending_withdrawals_grouped_by = pending_withdrawals.annotate(
+            total=(Coalesce(pending, decimal.Decimal(0)))
+        )
+        return internal_txs_grouped_by.first().balance - pending_withdrawals_grouped_by.first().total
 
     def get_total_invoices_per_interval(self, since: date, until: date, interval: str = "day") -> QuerySet[Invoice]:
         internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
@@ -945,10 +968,6 @@ class TransactionRequest(BaseAbstractModel):
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
     )
-    rate: DecimalField[Decimal] = DecimalField(
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=ROUND_DECIMAL,
-    )
     method: SmallIntegerField[int] = SmallIntegerField(
         choices=Method.choices,
         default=Method.ONLINE,
@@ -1076,6 +1095,10 @@ class Payment(TransactionRequest):
     commission_paid_by_user: BooleanField[bool] = BooleanField(default=False)
     due_date: DateTimeField[datetime] = DateTimeField(null=True)
     address: TextField[str] = TextField(unique=True, db_index=True)
+    rate: DecimalField[Decimal] = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
     objects = PaymentManager()
 
     @property
@@ -1570,9 +1593,15 @@ class Withdrawal(TransactionRequest):
 
     def save(self, *args, **kwargs):
         if self._state.adding:
-            self.fee = self.calculated_fee
+            balance = self.shop.balance(self.currency)
+            self.fee = self.calculated_fee * 2
             self.commission = self.amount * self.shop.commission_rate
-            self.rate = 1
+            if (self.fee + self.commission) >= self.amount:
+                raise DustTransaction
+
+            if self.amount > balance:
+                raise InsufficientBalance
+
             self.status = TransactionRequest.Status.PENDING
         super().save(*args, **kwargs)
 
@@ -1597,15 +1626,6 @@ class Withdrawal(TransactionRequest):
                 transaction.height = tx["height"]
 
                 transaction.save()
-
-                internal_transaction = InternalTransaction(
-                    type=InternalTransaction.Type.Withdraw,
-                    amount=(transaction.amount + self.fee + self.commission),
-                    transaction=transaction,
-                    shop=self.shop,
-                    currency=currency,
-                )
-                internal_transaction.save()
 
                 self.method = TransactionRequest.Method.MANUAL
                 self.expired_at = None
@@ -1734,6 +1754,21 @@ class Transaction(BaseAbstractModel):
 
     def __str__(self):
         return str(self.id)
+
+    def extract_withdraw(self) -> InternalTransaction:
+        if not hasattr(self.transaction_request, 'withdrawal'):
+            raise Exception
+        withdraw: Withdrawal = self.transaction_request.withdrawal
+        internal_transaction = InternalTransaction(
+            type=InternalTransaction.Type.Withdraw,
+            amount=(self.amount + withdraw.fee + withdraw.commission),
+            transaction=self,
+            shop=withdraw.shop,
+            currency=self.currency,
+        )
+        internal_transaction.save()
+
+        return internal_transaction
 
 
 class Block(BaseAbstractModel):

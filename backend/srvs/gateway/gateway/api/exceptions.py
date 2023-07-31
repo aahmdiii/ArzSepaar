@@ -72,3 +72,9 @@ class DeactivateDefaultShopException(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "default shop can't deactivate"
     default_code = "deactivate_shop"
+
+
+class InsufficientBalance(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "not enough currency"
+    default_code = "insufficient_currency"

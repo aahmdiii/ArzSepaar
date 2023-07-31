@@ -1081,12 +1081,11 @@ class SelfShopViewSet(
         ordering_fields=["created_at"],
     )
     def generate_withdraw(self, request: Request, pk=None) -> Response:
-        shop = get_object_or_404(self.get_queryset(), pk=pk)
+        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
         serializer = SelfRequestWithdraw(data=request.data)
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
         currency: Currency = get_object_or_404(Currency, name=validated_data["currency"])
-
         withdrawal = Withdrawal(
             shop=shop,
             currency=currency,

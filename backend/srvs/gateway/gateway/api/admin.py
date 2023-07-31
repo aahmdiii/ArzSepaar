@@ -368,7 +368,7 @@ class WithdrawalAdmin(admin.ModelAdmin):
             if transaction:
                 self.message_user(
                     request,
-                    "Manual transfer Submitted",
+                    "Manual withdraw Submitted",
                 )
                 return HttpResponseRedirect(request.get_full_path())
             else:
@@ -414,6 +414,7 @@ class TransactionAdmin(admin.ModelAdmin):
     list_filter = ("currency", "type")
     search_fields = ("sender", "receiver", "transaction_hash")
     ordering = ("-created_at",)
+    actions = ['extract_withdrawals']
 
     def transaction_request_link(self, obj):
         if hasattr(obj.transaction_request, "payment"):
@@ -432,6 +433,14 @@ class TransactionAdmin(admin.ModelAdmin):
 
     transaction_request_link.allow_tags = True
     transaction_request_link.short_description = "Transaction Request"
+
+    @admin.action(description="extract withdrawals")
+    def extract_withdrawals(self, request, queryset: QuerySet):
+        for transaction in queryset:
+            try:
+                transaction.extract_withdraw()
+            except IntegrityError as e:
+                messages.warning(request, str(e))
 
 
 @admin.register(Currency)
