@@ -165,7 +165,8 @@ export const getCurrencies = () => axios
   .then((res) => res.data)
   .catch((err) => {
     if (err?.response?.data) return { msg: err?.response, error: true };
-    return { status: err?.response.status, error: err };
+    // return { status: err?.response.status, error: err };
+    return null;
   });
 
 export const getOrder = (id) => axios
@@ -437,8 +438,10 @@ export const setREFERRALS = (data) => axios
 export const getAffiliateIncomes = (
   reference,
   email,
+  limit,
+  offset,
 ) => axios
-  .get(AFFILIATE_INCOME(reference || '', email || ''), {
+  .get(AFFILIATE_INCOME(reference || '', email || '', limit || '', offset || ''), {
     withCredentials: true,
   })
   .then((res) => res.data)

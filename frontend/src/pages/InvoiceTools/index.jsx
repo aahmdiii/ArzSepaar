@@ -85,6 +85,8 @@ const StyledResult = styled('div')({
   borderRadius: '4px',
   fontWeight: '500',
   fontSize: 12,
+  display: 'flex',
+  alignItems: 'center',
 });
 const StyledText = styled('span')({
   fontWeight: '600',

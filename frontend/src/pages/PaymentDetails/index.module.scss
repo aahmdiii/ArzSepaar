@@ -207,7 +207,7 @@
 }
 
 .coinsName {
-  @include large;
+  @include largeSemiBold;
 
   color: var(--text-color);
   display: flex;

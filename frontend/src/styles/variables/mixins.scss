@@ -102,6 +102,11 @@
   font-weight: 500;
 }
 
+@mixin largeSemiBold {
+  font-size: 17px;
+  font-weight: 700;
+}
+
 @mixin largeBold {
   font-size: 17px;
   font-weight: 700;

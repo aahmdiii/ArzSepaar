@@ -37,10 +37,14 @@
     display: inline-flex;
     background-color: white;
     padding-left: 22px;
-    border-radius: 8px;
 
     @include small-down {
       padding-left: 0;
+    }
+
+    &:last-child{
+      border-bottom-right-radius: 8px;
+      border-bottom-left-radius: 8px;
     }
 
     &:nth-child(odd) {

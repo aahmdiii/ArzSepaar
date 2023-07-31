@@ -8,10 +8,12 @@ export default function Profile({
   ModalOpenHandler,
   data,
 }) {
-  let profileData = <div className={styles.noData}>No data</div>;
+  let profileData = data;
   let edit = 'Edit';
-  if (data !== '') {
-    profileData = data;
+  if (data === ' ') {
+    profileData = <div className={styles.noData}>No data</div>;
+  } else if (data === '') {
+    profileData = <div className={styles.noData}>No data</div>;
   }
   if (profileData !== data) {
     edit = 'Add';

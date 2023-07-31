@@ -34,7 +34,7 @@
 }
 
 .title {
-  @include large;
+  @include largeSemiBold;
 
   color: var(--panel-sidebar-header-color);
 }
