@@ -21,6 +21,8 @@ class TestEnvironmentAuthentication(BaseAuthentication):
             return None
 
         authorization_header: str = request.META.get("HTTP_AUTHORIZATION")
+        if (authorization_header is None) or (authorization_header == ""):
+            return None
 
         authorization_header_parts = authorization_header.split(" ")
         if len(authorization_header_parts) < 2 or authorization_header_parts[0] != "Test":
