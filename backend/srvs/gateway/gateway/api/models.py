@@ -55,11 +55,12 @@ from backend.clients.extractor import AsyncExtractorClient
 from backend.clients.hooker import HookerClient
 from backend.srvs.gateway.gateway.api.exceptions import (
     DustTransaction,
+    InsufficientBalance,
     InsufficientNativeCurrency,
     InvalidCurrency,
     InvalidInvoice,
     MultipleDeposit,
-    ServiceUnavailable, InsufficientBalance,
+    ServiceUnavailable,
 )
 from backend.srvs.gateway.gateway.api.settings import (
     BINANCE_QUEUE,
@@ -267,23 +268,23 @@ class Shop(BaseAbstractModel):
     def balance(self, currency: Currency) -> int:
         internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
             shop=self.id,
-            currency=currency
+            currency=currency,
         )
         ins = Sum(F("amount"), filter=Q(type=InternalTransaction.Type.Deposit))
         outs = Sum(F("amount"), filter=Q(type=InternalTransaction.Type.Withdraw))
 
         internal_txs_grouped_by = internal_txs.annotate(
-            balance=(Coalesce(ins, decimal.Decimal(0)) - Coalesce(outs, decimal.Decimal(0)))
+            balance=(Coalesce(ins, decimal.Decimal(0)) - Coalesce(outs, decimal.Decimal(0))),
         )
 
 
         pending_withdrawals: QuerySet[Withdrawal] = Withdrawal.objects.filter(
             shop=self.id,
-            currency=currency
+            currency=currency,
         )
         pending = Sum(F("amount"), filter=Q(type=TransactionRequest.Status.PENDING))
         pending_withdrawals_grouped_by = pending_withdrawals.annotate(
-            total=(Coalesce(pending, decimal.Decimal(0)))
+            total=(Coalesce(pending, decimal.Decimal(0))),
         )
         return internal_txs_grouped_by.first().balance - pending_withdrawals_grouped_by.first().total
 
@@ -1756,7 +1757,7 @@ class Transaction(BaseAbstractModel):
         return str(self.id)
 
     def extract_withdraw(self) -> InternalTransaction:
-        if not hasattr(self.transaction_request, 'withdrawal'):
+        if not hasattr(self.transaction_request, "withdrawal"):
             raise Exception
         withdraw: Withdrawal = self.transaction_request.withdrawal
         internal_transaction = InternalTransaction(

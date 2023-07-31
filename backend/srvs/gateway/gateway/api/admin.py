@@ -414,7 +414,7 @@ class TransactionAdmin(admin.ModelAdmin):
     list_filter = ("currency", "type")
     search_fields = ("sender", "receiver", "transaction_hash")
     ordering = ("-created_at",)
-    actions = ['extract_withdrawals']
+    actions = ["extract_withdrawals"]
 
     def transaction_request_link(self, obj):
         if hasattr(obj.transaction_request, "payment"):

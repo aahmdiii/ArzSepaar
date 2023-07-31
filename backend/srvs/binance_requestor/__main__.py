@@ -85,9 +85,9 @@ def callback(request: Request):
                     },
 
                 )
-            except Exception as e:
+            except Exception:
                 log.error(
-                    f"There was a problem while tried to send request to gateway. Please transfer_asset manually.")
+                    "There was a problem while tried to send request to gateway. Please transfer_asset manually.")
                 return
 
             log.info(f"Bought [{order['amount']} {order['currency_title']}]")

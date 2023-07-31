@@ -6,23 +6,23 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('api', '0026_withdrawal'),
+        ("api", "0026_withdrawal"),
     ]
 
     operations = [
         migrations.RemoveField(
-            model_name='transactionrequest',
-            name='rate',
+            model_name="transactionrequest",
+            name="rate",
         ),
         migrations.AddField(
-            model_name='payment',
-            name='rate',
+            model_name="payment",
+            name="rate",
             field=models.DecimalField(decimal_places=6, default=0, max_digits=30),
             preserve_default=False,
         ),
         migrations.AlterField(
-            model_name='transaction',
-            name='type',
-            field=models.SmallIntegerField(choices=[(1, 'Deposit'), (2, 'Loan'), (3, 'Transfer'), (4, 'Repay'), (5, 'Manual Transfer'), (6, 'Withdraw'), (7, 'Manual Withdraw')]),
+            model_name="transaction",
+            name="type",
+            field=models.SmallIntegerField(choices=[(1, "Deposit"), (2, "Loan"), (3, "Transfer"), (4, "Repay"), (5, "Manual Transfer"), (6, "Withdraw"), (7, "Manual Withdraw")]),
         ),
     ]
