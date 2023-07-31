@@ -100,6 +100,7 @@ from backend.srvs.gateway.gateway.api.serializers import (
     SelfInvoiceSerializer,
     SelfPaymentSerializer,
     SelfReferralLinkSerializer,
+    SelfRequestWithdraw,
     SelfShopBalanceSerializer,
     SelfShopChangeStateSerializer,
     SelfShopCurrencySerializer,
@@ -113,6 +114,7 @@ from backend.srvs.gateway.gateway.api.serializers import (
     SelfShopWithPasswordSerializer,
     SelfUpdateUserSerializer,
     SelfUserSerializer,
+    SelfWithdrawalSerializer,
     SessionSerializer,
     TransactionSerializer,
     UserSerializer,
@@ -1022,6 +1024,35 @@ class SelfShopViewSet(
         filtered_data = SelfPaymentFilter(data=request.query_params, queryset=payments, request=request)
         result_serializer = SelfPaymentSerializer(filtered_data.qs, many=True)
         return Response(result_serializer.data)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=SelfRequestWithdraw,
+        url_path="generate-withdraw",
+        queryset=TransactionRequest.objects.all(),
+        ordering_fields=["created_at"],
+    )
+    def generate_withdraw(self, request: Request, pk=None) -> Response:
+        shop = get_object_or_404(self.get_queryset(), pk=pk)
+        serializer = SelfRequestWithdraw(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+        currency: Currency = get_object_or_404(Currency, name=validated_data["currency"])
+
+        withdrawal = Withdrawal(
+            shop=shop,
+            currency=currency,
+            amount=(validated_data["amount"] * 10 ** currency.coin.decimals),
+            note=validated_data["note"],
+            address=validated_data["address"],
+            type=TransactionRequest.Type.WITHDRAW,
+        )
+        withdrawal.save()
+
+        request_serializer = SelfWithdrawalSerializer(instance=withdrawal)
+
+        return Response(request_serializer.data)
 
 
 # endregion

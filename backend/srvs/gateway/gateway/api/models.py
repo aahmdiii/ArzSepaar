@@ -1543,6 +1543,53 @@ class Withdrawal(TransactionRequest):
     external_reference: TextField[str] = TextField(null=True)
     note: TextField[str] = TextField(null=True)
 
+    def save(self, *args, **kwargs):
+        if self._state.adding:
+            self.fee = self.calculated_fee
+            self.commission = self.amount * self.shop.commission_rate
+            self.rate = 1
+            self.status = TransactionRequest.Status.PENDING
+        super().save(*args, **kwargs)
+
+    def manual_withdraw(self, tx_hash: str):
+        txs_info = self.blockchain_client.get_transaction(tx_hash)
+
+        currency = Currency.objects.get(name=txs_info[0]["currency"])
+        for tx in txs_info:
+            if tx["sender"] == currency.network.hot_wallet and tx["receiver"] == self.address:
+                block_date = str(datetime.fromtimestamp(tx["time"]))
+
+                transaction = Transaction()
+
+                transaction.transaction_hash = tx["hash"]
+                transaction.amount = tx["amount"]
+                transaction.receiver = tx["receiver"]
+                transaction.sender = tx["sender"]
+                transaction.type = Transaction.Type.MANUAL_WITHDRAW
+                transaction.currency = currency
+                transaction.transaction_request = self
+                transaction.block_date = block_date
+                transaction.height = tx["height"]
+
+                transaction.save()
+
+                internal_transaction = InternalTransaction(
+                    type=InternalTransaction.Type.Withdraw,
+                    amount=(transaction.amount + self.fee + self.commission),
+                    transaction=transaction,
+                    shop=self.shop,
+                    currency=currency,
+                )
+                internal_transaction.save()
+
+                self.method = TransactionRequest.Method.MANUAL
+                self.expired_at = None
+                self.save()
+
+                return transaction
+            else:
+                return None
+
 
 class Conversion(TransactionRequest):
     pass
@@ -1555,6 +1602,8 @@ class Transaction(BaseAbstractModel):
         TRANSFER: int = 3
         REPAY: int = 4
         MANUAL_TRANSFER: int = 5
+        WITHDRAW: int = 6
+        MANUAL_WITHDRAW: int = 7
 
     transaction_request: ForeignKey[TransactionRequest] = ForeignKey(
         TransactionRequest,

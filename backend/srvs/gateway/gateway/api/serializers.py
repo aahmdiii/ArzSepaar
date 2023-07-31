@@ -341,17 +341,10 @@ class WithdrawalSerializer(BaseSerializer):
         fields = [
             *BaseSerializer.Meta.fields,
             "shop",
-            "network",
             "currency",
-            "fiat_amount",
-            "crypto_amount",
+            "amount",
             "address",
-            "delivered_at",
-            "failed_at",
-            "failed_reason",
             "status",
-            "external_reference",
-            "transaction_hash",
             "note",
         ]
 
@@ -782,6 +775,56 @@ class SelfPaymentSerializer(BaseSerializer):
             "invoice_currency",
             "invoice_amount",
             "status",
+        ]
+
+
+class SelfRequestWithdraw(Serializer):
+    amount: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=16,
+
+    )
+    currency: CharField = CharField()
+    address: CharField = CharField(max_length=100)
+    note: CharField = CharField(max_length=64)
+
+
+class SelfWithdrawalSerializer(ModelSerializer):
+    amount: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=16,
+        source="standard_amount",
+    )
+    status: CharField = CharField(
+        source="get_status_display",
+    )
+    currency_name: CharField = CharField(
+        source="currency.name",
+    )
+    fee: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=16,
+        source="standard_fee",
+    )
+    commission: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=16,
+        source="standard_commission",
+    )
+
+    class Meta:
+        model = Withdrawal
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "shop",
+            "currency",
+            "currency_name",
+            "amount",
+            "address",
+            "status",
+            "note",
+            "fee",
+            "commission",
         ]
 
 

@@ -26,6 +26,7 @@ from backend.srvs.gateway.gateway.api.models import (
     Transaction,
     TransactionRequest,
     User,
+    Withdrawal,
 )
 
 
@@ -322,6 +323,68 @@ class PaymentAdmin(admin.ModelAdmin):
             payment.save()
 
 
+@admin.register(Withdrawal)
+class WithdrawalAdmin(admin.ModelAdmin):
+    list_display = (
+        "standard_currency",
+        "standard_amount",
+        "standard_fee",
+        "standard_commission",
+        "created_at",
+        "transaction_link",
+    )
+    list_filter = ("currency", ("created_at", DateFieldListFilter))
+    search_fields = ("id", "address")
+    ordering = ("-created_at",)
+    actions = [
+        "manual_withdraw",
+    ]
+
+    def transaction_link(self, obj: Payment):
+        if len(obj.transactions.all()) == 0:
+            return "-"
+        transaction = obj.transactions.first()
+        return format_html(
+            f'<a href="/admin/api/transaction/{transaction.pk}/">'
+            f'{transaction}'
+            f'</a>',
+        )
+
+    transaction_link.short_description = "Transaction"
+
+    @admin.action(description="manual transfer")
+    def manual_withdraw(self, request, queryset):
+        if queryset.count() > 1:
+            messages.error(request, "Please just select one item")
+            return
+
+        withdraw: Withdrawal = queryset.first()
+        if withdraw.type != TransactionRequest.Type.WITHDRAW:
+            messages.error(request, "Invalid type")
+            return
+
+        if "apply" in request.POST:
+            transaction = withdraw.manual_withdraw(request.POST["tx_id"])
+            if transaction:
+                self.message_user(
+                    request,
+                    "Manual transfer Submitted",
+                )
+                return HttpResponseRedirect(request.get_full_path())
+            else:
+                self.message_user(
+                    request,
+                    "Invalid Transaction id",
+                )
+                return HttpResponseRedirect(request.get_full_path())
+
+        return render(
+            request,
+            "admin/manual_withdraw.html",
+            context={"withdraw": withdraw},
+        )
+
+
 @admin.register(Network)
 class NetworkAdmin(admin.ModelAdmin):
     list_display = (
@@ -357,6 +420,12 @@ class TransactionAdmin(admin.ModelAdmin):
             return format_html(
                 f'<a href="/admin/api/payment/{obj.transaction_request.payment.pk}/">'
                 f'{obj.transaction_request.payment.pk}'
+                f'</a>',
+            )
+        if hasattr(obj.transaction_request, "withdrawal"):
+            return format_html(
+                f'<a href="/admin/api/withdrawal/{obj.transaction_request.withdrawal.pk}/">'
+                f'{obj.transaction_request.withdrawal.pk}'
                 f'</a>',
             )
         return None

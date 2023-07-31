@@ -1,0 +1,24 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<form action="" method="post">
+    {% csrf_token %}
+    <h1>
+        Manual Withdraw
+    </h1>
+    <p>
+        Amount:{{ withdraw.standard_amount }}
+    </p>
+    <p>
+        Address:{{withdraw.address}}
+    </p>
+    <p>
+        Currency:{{ withdraw.currency.name }}
+    </p>
+    Transaction ID:<input name="tx_id" type="text"/>
+    <input name="_selected_action" type="hidden" value="{{ withdraw.pk }}"/>
+
+    <input name="action" type="hidden" value="manual_withdraw"/>
+    <input name="apply" type="submit" value="Submit"/>
+</form>
+{% endblock %}
