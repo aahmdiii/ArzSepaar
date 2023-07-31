@@ -926,12 +926,13 @@ class SelfShopViewSet(
         url_path="affiliate-incomes",
     )
     def affiliate_incomes(self, request: Request, pk=None) -> Response:
+        shop = get_object_or_404(self.get_queryset(), pk=pk)
+
         query_params_serializer: SelfAffiliateIncomeFilterSerializer = SelfAffiliateIncomeFilterSerializer(
             data=request.query_params,
         )
         query_params_serializer.is_valid(raise_exception=True)
 
-        shop = get_object_or_404(self.get_queryset(), pk=pk)
         txs = shop.affiliate_incomes(
             reference=query_params_serializer.validated_data["reference__icontains"],
             email=query_params_serializer.validated_data["email__icontains"],
@@ -950,12 +951,13 @@ class SelfShopViewSet(
         url_path="affiliate-referrals",
     )
     def affiliate_referrals(self, request: Request, pk=None) -> Response:
+        shop = get_object_or_404(self.get_queryset(), pk=pk)
+
         query_params_serializer: SelfAffiliateReferralFilterSerializer = SelfAffiliateReferralFilterSerializer(
             data=request.query_params,
         )
         query_params_serializer.is_valid(raise_exception=True)
 
-        shop = get_object_or_404(self.get_queryset(), pk=pk)
         referrals = shop.affiliate_referrals(
             level=query_params_serializer.validated_data["level"],
             email=query_params_serializer.validated_data["email__icontains"],
@@ -1012,18 +1014,41 @@ class SelfShopViewSet(
         methods=["get"],
         detail=True,
         serializer_class=SelfPaymentSerializer,
-        url_path="invoice-payments",
+        url_path="payments",
         queryset=TransactionRequest.objects.all(),
         ordering_fields=["created_at"],
     )
-    def invoice_payments(self, request: Request, pk=None) -> Response:
+    def payments(self, request: Request, pk=None) -> Response:
+        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
         payments = Payment.objects.filter(
             type=TransactionRequest.Type.INVOICE_PAYMENT,
-            invoice__shop__id=pk,
+            invoice__shop__id=shop.id,
         )
         filtered_data = SelfPaymentFilter(data=request.query_params, queryset=payments, request=request)
-        result_serializer = SelfPaymentSerializer(filtered_data.qs, many=True)
-        return Response(result_serializer.data)
+
+        payments = self.paginate_queryset(filtered_data.qs)
+
+        result_serializer = SelfPaymentSerializer(payments, many=True)
+        return self.get_paginated_response(result_serializer.data)
+
+    @action(
+        methods=["get"],
+        detail=True,
+        serializer_class=SelfPaymentSerializer,
+        url_path="invoices",
+        queryset=TransactionRequest.objects.all(),
+        ordering_fields=["created_at"],
+    )
+    def invoices(self, request: Request, pk=None) -> Response:
+        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
+        invoices = Invoice.objects.filter(shop__id=shop.id)
+
+        filtered_data = SelfInvoiceFilter(data=request.query_params, queryset=invoices, request=request)
+
+        invoices = self.paginate_queryset(filtered_data.qs)
+
+        result_serializer = SelfInvoiceSerializer(invoices, many=True)
+        return self.get_paginated_response(result_serializer.data)
 
     @action(
         methods=["post"],
