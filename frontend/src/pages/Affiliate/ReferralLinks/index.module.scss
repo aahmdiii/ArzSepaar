@@ -140,25 +140,46 @@
 }
 
 .detailWrapper {
-  min-width: 350px;
-  max-width: 450px;
+  @include mediumSemiBold;
+
+  &>div>div {
+    min-width: 350px;
+    max-width: 850px;
+  }
 
   .detailHeader {
 
   }
 
-  .detailTitle {
-    min-width: 50px;
-    text-align: right;
-  }
+  .row {
+    display: flex;
+    flex-flow: row nowrap;
+    height: 40px;
 
-  .detailValue {
-    padding-left: 1rem;
+    .detailTitle {
+      min-width: 140px;
+      text-align: right;
+      opacity: .5;
+    }
+
+    .detailValue {
+      padding-left: .5rem;
+      text-align: left;
+      vertical-align: middle;
+      cursor: pointer;
+      max-width: 280px;
+      min-width: 180px;
+      color: var(--text-dark);
+      overflow: hidden !important;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      height: 20px;
+    }
   }
 
   .divider {
     width: 100%;
-    max-height: 1px;
+    min-height: 20px;
     margin: 0 0 1rem 0;
   }
 }
