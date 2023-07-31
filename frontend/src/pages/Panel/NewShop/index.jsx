@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Button } from '@mui/material';
 import PropTypes from 'prop-types';
-import { ToastContainer, toast } from 'react-toastify';
+import { toast } from 'react-toastify';
 import { useDispatch } from 'react-redux';
 import { setShops } from '../../../redux/app.slice';
 import 'react-toastify/dist/ReactToastify.min.css';
@@ -70,7 +70,6 @@ export default function NewShop({ setIsOpen, open }) {
           </Button>
         </div>
       </Modal>
-      <ToastContainer hideProgressBar closeButton={false} />
     </div>
   );
 }

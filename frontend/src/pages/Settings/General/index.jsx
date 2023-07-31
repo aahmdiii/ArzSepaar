@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Button, TextField } from '@mui/material';
 import { useSelector } from 'react-redux';
-import { ToastContainer, toast } from 'react-toastify';
+import { toast } from 'react-toastify';
 import { debounce } from 'lodash';
 import CompletedImg from '../../../media/png/check-mark.png';
 import InCompletedImg from '../../../media/png/uncheck-mark.png';
@@ -205,7 +205,6 @@ export default function GeneralSettings() {
           notify={notify}
         />
       )}
-      <ToastContainer hideProgressBar closeButton={false} />
       {APIKeyPopup && (
         <AlertPopup
           open={APIKeyPopup}

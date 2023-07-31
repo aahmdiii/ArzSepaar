@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
-import { ToastContainer, toast } from 'react-toastify';
+import { toast } from 'react-toastify';
 import { useDispatch } from 'react-redux';
 import { setDefault, setShops } from '../../../../redux/app.slice';
 import 'react-toastify/dist/ReactToastify.min.css';
@@ -11,6 +11,7 @@ import Button from '../../../../components/Button';
 import InputField from '../../../../components/InputField';
 import Modal from '../../../Panel/Modal';
 import styles from './index.module.scss';
+import Error from '../../../../components/Error';
 
 const notify = (title = '', status = true) => toast(title, {
   icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
@@ -52,7 +53,7 @@ export default function ChangePassword({
         notify(res.msg, false);
         setLock(false);
         return;
-      } else notify('Error!', false);
+      } else notify(<Error errorData={res.data} />, false);
       setIsOpen(false);
       setLock(false);
     });
@@ -73,7 +74,6 @@ export default function ChangePassword({
           <Button fill title={defaultShop ? 'Submit' : 'Create shop'} style={{ marginTop: 20 }} onClick={onStatusChange} />
         </div>
       </Modal>
-      <ToastContainer hideProgressBar closeButton={false} />
     </div>
   );
 }

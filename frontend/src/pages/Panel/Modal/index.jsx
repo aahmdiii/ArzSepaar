@@ -43,6 +43,7 @@ export default function Modals({
               className={styles.closeBtn}
               icon={faXmark}
               onClick={() => setModalOpen(false)}
+              id="close"
             />
             {children}
           </div>

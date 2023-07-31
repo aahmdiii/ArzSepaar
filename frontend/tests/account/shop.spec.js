@@ -52,7 +52,7 @@ function editShop(name, password, text) {
 }
 
 editShop('editSuccessful', 'max', 'Status changed successfully');
-editShop('editError', '123', 'Error!');
+editShop('editError', '123', 'This action needs your valid password to be performed. Invalid password.');
 
 function activeShop(name, password, text) {
   test(name, async ({ page }) => {
@@ -74,7 +74,7 @@ function activeShop(name, password, text) {
 }
 
 activeShop('activeSuccessful', 'max', 'Status changed successfully');
-activeShop('activeError', '123', 'Error!');
+activeShop('activeError', '123', 'This action needs your valid password to be performed. Invalid password.');
 
 function defaultShop() {
   test('default', async ({ page }) => {

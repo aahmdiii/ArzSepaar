@@ -11,6 +11,7 @@ import ErrorScreen from '../../components/ErrorScreen';
 import ActivityIndicator from '../../components/LoadingPage';
 import { IMG } from '../../helpers/images';
 import 'react-toastify/dist/ReactToastify.min.css';
+import Error from '../../components/Error';
 import { PROVIDER_PAYMENT_METHODS } from '../../configs/consts';
 import {
   getOrderInstance,
@@ -73,7 +74,7 @@ export default function PaymentDetails() {
       else if (res.error) {
         notify(Object.values(res.msg)[0], false);
       } else {
-        notify(res.data.detail, false);
+        notify(<Error errorData={res.data} />, false);
       }
       setLock(false);
     });

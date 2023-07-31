@@ -15,6 +15,19 @@ function create(name, amount, alert) {
     await page.goto('/invoices_tools', { waitUntil: 'networkidle' });
     await page.getByRole('link', { name: 'Invoice Tools' }).click();
 
+    if (name === 'callBack') {
+      await page.locator('#switchShop').click();
+      await page.getByRole('button', { name: 'Add new shop' }).click();
+      await page.getByPlaceholder('Shop name').click();
+      await page.getByPlaceholder('Shop name').fill('max');
+      await page.getByPlaceholder('Your current password').click();
+      await page.getByPlaceholder('Your current password').fill('max');
+      await page.getByRole('button', { name: 'Create shop' }).click();
+      await page.locator('#switchShop').click();
+      await page.locator('#max').click();
+      await page.locator('#close').click();
+    }
+
     await page.getByRole('button', { name: 'Create' }).click();
     await page.getByRole('button', { name: 'All currencies' }).click();
     await page.getByRole('button', { name: 'USDT (TRC20)' }).click();
@@ -25,5 +38,6 @@ function create(name, amount, alert) {
   });
 }
 
-create('createSuccessfully', '400', 'New invoice link was successfully created');
-create('createError', '', 'Error');
+create('createSuccessfully', '100', 'New invoice link was successfully created');
+create('createError', '', 'Amount: This field is required.');
+create('callBack', '100', 'webhook should not be empty');

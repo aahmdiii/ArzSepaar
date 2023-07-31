@@ -60,7 +60,7 @@ name(
 name(
   'nameError',
   '1234',
-  'Error!',
+  'This action needs your valid password to be performed. Invalid password.',
   '#nameButton',
   );
 
@@ -80,7 +80,7 @@ emailPhoneCompany(
   'Email',
   'max@zion.ae',
   '1234',
-  'Error!',
+  'This action needs your valid password to be performed. Invalid password.',
   '#emailButton'
 );
 
@@ -101,7 +101,7 @@ emailPhoneCompany(
   'Phone Number',
   '0915',
   '1234',
-  'Error!',
+  'This action needs your valid password to be performed. Invalid password.',
   '#phoneButton'
 );
 
@@ -121,6 +121,6 @@ emailPhoneCompany(
   'Company',
   'max',
   '123',
-  'Error!',
+  'This action needs your valid password to be performed. Invalid password.',
   '#companyButton'
 );

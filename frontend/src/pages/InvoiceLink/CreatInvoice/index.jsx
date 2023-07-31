@@ -9,6 +9,7 @@ import SearchBox from '../../../components/SearchBox';
 import CheckBox from '../../../components/CheckBox';
 import CompletedImg from '../../../media/png/check-mark.png';
 import UnCompletedImg from '../../../media/png/uncheck-mark.png';
+import Error from '../../../components/Error';
 
 export default function CreateInvoice({ setOpen }) {
   const [currencies, setCurrencies] = useState();
@@ -54,7 +55,7 @@ export default function CreateInvoice({ setOpen }) {
         setLock(false);
         setOpen(false);
         return;
-      } InvoiceNotify('Error!', false);
+      } InvoiceNotify(<Error errorData={res.data} />, false);
       setLock(false);
     });
   }

@@ -7,6 +7,7 @@ import Button from '../../../../components/Button';
 import InputField from '../../../../components/InputField';
 import Modal from '../../../Panel/Modal';
 import styles from './index.module.scss';
+import Error from '../../../../components/Error';
 
 export default function WithInputPopup({
   setIsOpen,
@@ -53,7 +54,7 @@ export default function WithInputPopup({
         notify(Object.values(res.msg)[0][0], false);
         setLock(false);
         return;
-      } else notify('Error!', false);
+      } else notify(<Error errorData={res.data} />, false);
       setIsOpen(false);
       setLock(false);
     });

@@ -8,6 +8,7 @@ import CompletedImg from '../../../media/png/check-mark.png';
 import UnCompletedImg from '../../../media/png/uncheck-mark.png';
 import styles from './index.module.scss';
 import Profile from './Profile';
+import Error from '../../../components/Error';
 
 const notify = (title = 'New shop added', status = true) => toast(title, {
   icon: <img src={status ? CompletedImg : UnCompletedImg} alt="checkMark" />,
@@ -54,7 +55,7 @@ export default function General() {
         notify(res.msg, false);
         setLock(false);
         return;
-      } else notify('Error!', false);
+      } else notify(<Error errorData={res.data} />, false);
       setLock(false);
       setModalOpen(false);
       selected = '';
@@ -80,6 +81,7 @@ export default function General() {
           text="This only visible for you"
           ModalOpenHandler={() => ModalOpenHandler({ name: 'Name', item1: 'first_name', item2: 'last_name' })}
           data={`${profile?.first_name} ${profile?.last_name}`}
+          id="nameButton"
         />
       </div>
       <div className={styles.box}>
@@ -88,6 +90,7 @@ export default function General() {
           text="This only visible for you"
           ModalOpenHandler={() => ModalOpenHandler({ name: 'Company', item1: 'company', item2: '' })}
           data={profile?.company}
+          id="companyButton"
         />
       </div>
       <div className={styles.box}>
@@ -96,6 +99,7 @@ export default function General() {
           text="This only visible for you"
           ModalOpenHandler={() => ModalOpenHandler({ name: 'Email', item1: 'email', item2: '' })}
           data={profile?.email}
+          id="emailButton"
         />
       </div>
       <div className={styles.box}>
@@ -104,6 +108,7 @@ export default function General() {
           text="This only visible for you"
           ModalOpenHandler={() => ModalOpenHandler({ name: 'Phone Number', item1: 'phone', item2: '' })}
           data={profile?.phone}
+          id="phoneButton"
         />
       </div>
       {isModalOpen && (
@@ -139,7 +144,7 @@ export default function General() {
           </div>
         </Modal>
       )}
-      <ToastContainer hideProgressBar closeButton={false} />
+      <ToastContainer className={styles.toastContainer} hideProgressBar closeButton={false} />
     </div>
   );
 }

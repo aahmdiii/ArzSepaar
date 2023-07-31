@@ -7,6 +7,7 @@ export default function Profile({
   text,
   ModalOpenHandler,
   data,
+  id,
 }) {
   let profileData = data;
   let edit = 'Edit';
@@ -31,7 +32,7 @@ export default function Profile({
         variant="text"
         size="small"
         onClick={ModalOpenHandler}
-        id="nameButton"
+        id={id}
       >
         {edit}
       </Button>

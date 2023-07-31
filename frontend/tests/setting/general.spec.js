@@ -25,7 +25,7 @@ function editShopName(name, pass, massage, fill, Placeholder, id) {
     await page.getByPlaceholder('Your current password').fill(pass);
     await page.getByRole('button', { name: 'Submit' }).click();
 
-    await expect(page.getByRole('alert').nth(1)).toContainText(massage,{ timeout: 50000 });
+    await expect(page.getByRole('alert')).toContainText(massage,{ timeout: 50000 });
   });
 }
 
@@ -41,7 +41,7 @@ editShopName(
 editShopName(
   'editShopError',
   '123',
-  'Error!',
+  'This action needs your valid password to be performed. Invalid password.',
   'shop',
   'Your shop name',
   '#shopNameEdit',
@@ -59,8 +59,17 @@ editShopName(
 editShopName(
   'editCallbackError',
   '123',
-  'Error!',
+  'This action needs your valid password to be performed. Invalid password.',
   'https://www.google.com/',
+  'http://www.example.com',
+  '#callbackEdit',
+);
+
+editShopName(
+  'emptyCallBAck',
+  'max',
+  'Webhook_url: This field may not be blank.',
+  '',
   'http://www.example.com',
   '#callbackEdit',
 );
@@ -79,10 +88,11 @@ function apiKey() {
     await page.getByRole('button', { name: 'Yes' }).click({timeout:50000});
     await page.waitForSelector('#apiKey');
 
-    await expect(page.getByRole('alert').nth(1)).toContainText('New API Key Created!',{ timeout: 50000 });
-
+    await expect(page.getByRole('alert')).toContainText('New API Key Created!',{ timeout: 50000 });
+    await new Promise((r) => setTimeout(r, 5000));
     await page.locator('#apiKey').click();
-    await expect(page.getByRole('alert').nth(1)).toContainText('API Key copied to clipboard',{ timeout: 50000 });
+
+    await expect(page.getByRole('alert')).toContainText('API Key copied to clipboard',{ timeout: 50000 });
 
   });
 }
