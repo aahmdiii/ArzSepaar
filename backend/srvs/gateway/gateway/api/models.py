@@ -170,8 +170,8 @@ class ReferralLink(BaseAbstractModel):
     @property
     def earnings(self) -> float:
         txs = InternalTransaction.objects.filter(
-            user=self.owner,
-            transaction__transaction_request__invoice__shop__owner__referral_link__id=self.id,
+            shop=self.shop,
+            transaction__transaction_request__payment__invoice__shop__owner__referral_link__id=self.id,
         )
         return InternalTransaction.transactions_accumulated(txs)
 
