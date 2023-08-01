@@ -20,6 +20,16 @@ class SelfInvoiceFilter(FilterSet):
         lookup_expr="icontains",
         label="Order id",
     )
+    created_at__lt = DateTimeFilter(
+        field_name="created_at",
+        lookup_expr="lt",
+        label="Created at lower than",
+    )
+    created_at__gt = DateTimeFilter(
+        field_name="created_at",
+        lookup_expr="gt",
+        label="Created at greater than",
+    )
 
 
 class SelfPaymentFilter(FilterSet):
