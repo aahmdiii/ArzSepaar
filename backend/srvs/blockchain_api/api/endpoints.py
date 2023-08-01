@@ -1,3 +1,8 @@
+import base64
+
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric import padding
 from starlette.requests import Request
 from starlette.responses import (
     JSONResponse,
@@ -28,6 +33,7 @@ from backend.srvs.blockchain_api.settings import (
     RPC_URL,
     SYMBOL,
     WITNESS_TYPE,
+    ENCRYPTION_SECRET,
 )
 from backend.types import BlockchainAdapterInterface
 
@@ -69,6 +75,10 @@ match NETWORK:
             network=BLOCKCHAIN_NETWORK,
         )
 
+private_key_binary = base64.b64decode(ENCRYPTION_SECRET)
+private_key = serialization.load_pem_private_key(private_key_binary, password=None)
+public_key = private_key.public_key()
+
 
 async def get_ping(request: Request) -> Response:
     return JSONResponse({"result": "Pong"})
@@ -76,6 +86,18 @@ async def get_ping(request: Request) -> Response:
 
 async def get_wallet(request: Request) -> Response:
     wallet = await blockchain.gen_wallet()
+
+    # encrypt private key
+    encrypted_wallet_private_key = public_key.encrypt(
+        wallet.private_key.encode(),
+        padding.OAEP(
+            mgf=padding.MGF1(algorithm=hashes.SHA256()),
+            algorithm=hashes.SHA256(),
+            label=None,
+        ),
+    )
+    wallet.private_key = f"ENCRYPTED {base64.b64encode(encrypted_wallet_private_key).decode()}"
+
     return JSONResponse(wallet.__dict__)
 
 
@@ -90,13 +112,30 @@ async def get_block(request: Request) -> Response:
     return JSONResponse(block.__dict__)
 
 
-# TODO: not tested
 async def post_transaction(request: Request) -> Response:
     body = await request.json()
     validated = TransactionValidator(**body)
 
+    private_key_parts = validated.private_key.split(" ")
+    if len(private_key_parts) != 2:
+        raise Exception("Invalid encrypted private key entered")
+    raw_private_key = private_key_parts[1]
+    encrypted_wallet_private_key = base64.b64decode(raw_private_key)
+    try:
+        decrypted_wallet_private_key = private_key.decrypt(
+            encrypted_wallet_private_key,
+            padding.OAEP(
+                mgf=padding.MGF1(algorithm=hashes.SHA256()),
+                algorithm=hashes.SHA256(),
+                label=None,
+            ),
+        )
+    except Exception as ex:
+        raise Exception("Invalid encrypted private key entered")
+    decrypted_wallet_private_key = decrypted_wallet_private_key.decode()
+
     tx_hash = await blockchain.send_tx(
-        priv_key=validated.private_key,
+        priv_key=decrypted_wallet_private_key,
         sender=validated.sender,
         receiver=validated.receiver,
         amount=validated.amount,
