@@ -71,16 +71,12 @@ export default function General() {
       </div>
       <div className={styles.separator} />
       <div className={styles.box}>
-        <div className={styles.title}>
-          Your Name
-        </div>
-        <div className={styles.text}>This only visible for you</div>
         <div style={{ flexWrap: 'wrap', wordWrap: 'break-word' }}>
           <Profile
-            title="Email"
+            title="Your Name"
             text="This only visible for you"
             ModalOpenHandler={() => ModalOpenHandler({ name: 'Name', item1: 'first_name', item2: 'last_name' })}
-            data={profile?.data[0]?.last_name ?? `${profile?.data[0]?.first_name}` ?? ''}
+            data={`${profile?.data[0]?.last_name} ${profile?.data[0]?.last_name}`}
             id="emailButton"
           />
         </div>

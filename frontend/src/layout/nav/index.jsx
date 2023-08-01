@@ -1,18 +1,21 @@
 /* eslint-disable */
 import PropTypes from 'prop-types';
-import React, { useEffect } from 'react';
-import {NavLink as RouterLink, useLocation} from 'react-router-dom';
+import React, {useEffect, useState} from 'react';
+import {useLocation} from 'react-router-dom';
 import {
   Box, Button, Drawer, Stack, Typography,
 } from '@mui/material';
 import useResponsive from '../../hooks/useResponsive';
 import Scrollbar from './scrollbar';
 import NavSection from './nav-section';
-import { navConfig, navConfigSetting } from './config';
-import { ReactComponent as CloseMenu } from '../../media/svg/close-menu.svg';
+import {navConfig, navConfigSetting} from './config';
+import {ReactComponent as CloseMenu} from '../../media/svg/close-menu.svg';
 import UserSidebarWidget from '../../pages/Panel/UserSidebarWidget';
+import {ReactComponent as ArrowLeft} from '../../media/svg/chevron-double-left.svg';
+import {ReactComponent as ArrowRight} from '../../media/svg/chevron-double-right.svg';
+import {ReactComponent as Language} from '../../media/svg/language.svg';
+import {ReactComponent as LogOut} from '../../media/svg/log-out-left.svg';
 // ----------------------------------------------------------------------
-const NAV_WIDTH = 320;
 
 const LangButton = {
   color: '#28D139',
@@ -37,18 +40,24 @@ const styleForContent = {
     display: 'flex',
     flexDirection: 'column',
     backgroundColor: '#f8fafc',
+    overflow: 'hidden',
   },
 };
 
-export default function Nav({ openNav, onCloseNav }) {
-  const { pathname } = useLocation();
+export default function Nav({openNav, onCloseNav}) {
+  let NAV_WIDTH = 320;
+  const [close, setClose] = useState(false);
+
+  const {pathname} = useLocation();
   const isDesktop = useResponsive('up', 'lg');
   useEffect(() => {
     if (openNav) {
       onCloseNav();
     }
   }, [pathname]);
-
+  if (close) {
+    NAV_WIDTH = 68;
+  }
   const renderContent = (
     <Scrollbar
       sx={styleForContent}
@@ -64,14 +73,14 @@ export default function Nav({ openNav, onCloseNav }) {
           justifyContent: 'space-between',
         }}
       >
-        <Box component={Typography} sx={{ fontSize: '24px', fontWeight: '800' }}>
+        <Box component={Typography} sx={ close ? {fontSize:'17px', fontWeight: 800} : {fontSize: '24px', fontWeight: '800'}}>
           Zion
         </Box>
-        { !isDesktop && (
+        {!isDesktop && (
           <Box onClick={() => onCloseNav()}>
-            <CloseMenu />
+            <CloseMenu/>
           </Box>
-        ) }
+        )}
       </Typography>
       <Box sx={{
         flexGrow: 1,
@@ -81,9 +90,11 @@ export default function Nav({ openNav, onCloseNav }) {
         overflowY: 'auto',
       }}
       >
-      <NavSection data={navConfig} other={{ overflowY: 'auto', '&::-webkit-scrollbar': {
-          display: "none"
-        } }} />
+        <NavSection close={close} data={navConfig} other={{
+          overflowY: 'auto', '&::-webkit-scrollbar': {
+            display: "none"
+          }
+        }}/>
       </Box>
       <Box sx={{
         flexGrow: 1,
@@ -92,32 +103,48 @@ export default function Nav({ openNav, onCloseNav }) {
         placeContent: 'end',
       }}
       >
-        <Box sx={{ px: 2.5 }}>
-          <UserSidebarWidget />
-        </Box>
-        <NavSection data={navConfigSetting} />
+        {close ? '' :
+          <Box sx={{px: 2.5}}>
+            <UserSidebarWidget/>
+          </Box>
+        }
+        <NavSection data={navConfigSetting} close={close} />
       </Box>
 
       <Box sx={{
-        px: 2.5, pb: 3, borderTop: '1px solid #e5e7eb',
+        px: 3, pb: 3, borderTop: '1px solid #e5e7eb',
       }}
       >
-        <Stack spacing={3} sx={{ pt: 2, borderRadius: 2, position: 'relative' }}>
-          <Box>
-            <Button
-              gutterBottom
-              variant="outlined"
-              sx={LangButton}
-            >
-              English
-            </Button>
-          </Box>
-
-          <Box>
-            <a href="/logout/" style={{ textDecoration: 'unset', color: '#475569' }} disableTypography>
-              Log out
-            </a>
-          </Box>
+        <Stack spacing={3} sx={{pt: 2, borderRadius: 2, position: 'relative'}}>
+          {close ?
+            <Language width="22px" color="#475569" />:
+            <Box>
+              <Button
+                gutterBottom
+                variant="outlined"
+                sx={LangButton}
+              >
+                English
+              </Button>
+            </Box>
+          }
+          <Box sx={close ? {display: "block"} : {display: 'flex', justifyContent:'space-between', alignItems:'center'}}>
+            {close ? <a href="/logout/" style={{textDecoration: 'unset', color: '#475569'}}><LogOut width="25px" /></a> :
+              <a href="/logout/" style={{textDecoration: 'unset', color: '#475569'}}>
+                <Typography variant="xxSmallMedium">
+                  Log out
+                </Typography>
+              </a>
+            }
+            {close ?
+              <button style={{ marginTop:'20px' }} onClick={() => setClose(!close)}>
+                <ArrowRight width="20px" color="#475569"/>
+              </button> :
+              <Button variant="text" colorText="black" onClick={() => setClose(!close)}>
+                <ArrowLeft width="20px" color="#475569"/>
+              </Button>
+            }
+              </Box>
         </Stack>
       </Box>
     </Scrollbar>

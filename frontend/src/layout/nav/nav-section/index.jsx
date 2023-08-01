@@ -8,12 +8,12 @@ import {
 import { StyledNavItem, StyledNavItemIcon } from './styles';
 import SvgSelector from './svg-selector';
 
-export default function NavSection({ data = [], other }) {
+export default function NavSection({ data = [], other, close }) {
   return (
     <Box sx={other}>
       <List disablePadding sx={{ p: 2.5, paddingRight: 0 }}>
         {data.map((item) => (
-          <NavItem key={item.title} item={item} />
+          <NavItem key={item.title} item={item} close={close} />
         ))}
       </List>
     </Box>
@@ -40,7 +40,7 @@ const ActiveNavBar = {
   },
 };
 
-function NavItem({ item }) {
+function NavItem({ item, close }) {
   const {
     title, path, icon, info,
   } = item;
@@ -50,6 +50,7 @@ function NavItem({ item }) {
       component={RouterLink}
       to={path}
       sx={ActiveNavBar}
+      disableRipple={close ? true : undefined}
     >
       <StyledNavItemIcon>
         {SvgSelector(icon)}

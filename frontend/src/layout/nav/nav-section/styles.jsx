@@ -14,6 +14,7 @@ export const StyledNavItem = styled(
     color: theme.palette.text.secondary,
     borderRadius: theme.shape.borderRadius,
     padding: '30px 8px',
+    overflow: 'hidden',
 
     '&:hover': {
       background: 'transparent',
