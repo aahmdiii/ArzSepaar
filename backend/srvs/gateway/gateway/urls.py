@@ -25,7 +25,6 @@ from backend.srvs.gateway.gateway.api.views import (
     PublicInvoiceViewSet,
     PublicPaymentViewSet,
     PublicShopViewSet,
-    SelfInvoiceViewSet,
     SelfSessionViewSet,
     SelfShopViewSet,
     SelfUserViewSet,
@@ -69,7 +68,6 @@ if DEBUG:
 self_router.register(r"profile", SelfUserViewSet, basename="self_profile")
 self_router.register(r"sessions", SelfSessionViewSet, basename="self_sessions")
 self_router.register(r"shops", SelfShopViewSet, basename="self_shops")
-self_router.register(r"invoices", SelfInvoiceViewSet, basename="self_invoices")
 
 provider_router.register("invoices", ProviderInvoiceViewSet, basename="provider_invoices")
 provider_router.register("networks", ProviderNetworkViewSet, basename="provider_networks")
