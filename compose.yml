@@ -77,6 +77,7 @@ services:
       - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
       - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
       - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
+      - BINANCE_QUEUE=binance-requests
   scheduler:
     image: ${REGISTRY_URL}/scheduler:${DEV_IMAGE_TAG}
     restart: always
@@ -144,6 +145,7 @@ services:
       - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
       - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
       - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
+      - BINANCE_QUEUE=binance-requests
       - GATEWAY_TYPE=PRIVATE
   gateway-public:
     <<: *gateway
@@ -171,6 +173,7 @@ services:
       - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
       - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
       - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
+      - BINANCE_QUEUE=binance-requests
       - GATEWAY_TYPE=PUBLIC
   gateway-self:
     <<: *gateway
@@ -198,6 +201,7 @@ services:
       - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
       - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
       - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
+      - BINANCE_QUEUE=binance-requests
       - GATEWAY_TYPE=SELF
   gateway-provider:
     <<: *gateway
@@ -225,6 +229,7 @@ services:
       - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
       - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
       - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
+      - BINANCE_QUEUE=binance-requests
       - GATEWAY_TYPE=PROVIDER
   gateway-admin:
     <<: *gateway
@@ -252,6 +257,7 @@ services:
       - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
       - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
       - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
+      - BINANCE_QUEUE=binance-requests
       - GATEWAY_TYPE=ADMIN
   gateway-auth:
     <<: *gateway
@@ -279,6 +285,7 @@ services:
       - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
       - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
       - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
+      - BINANCE_QUEUE=binance-requests
       - GATEWAY_TYPE=AUTH
   gateway-frontend:
     <<: *gateway
@@ -306,6 +313,7 @@ services:
       - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
       - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
       - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
+      - BINANCE_QUEUE=binance-requests
       - GATEWAY_TYPE=FRONTEND
   btc-api:
     <<: *blockchain-api
