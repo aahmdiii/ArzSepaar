@@ -97,6 +97,7 @@ if GATEWAY_TYPE == "ADMIN":
     ]
 if GATEWAY_TYPE == "AUTH":
     urlpatterns += [
+        path("", include("backend.srvs.gateway.gateway.auth.urls")),
         path("", include("django.contrib.auth.urls")),
     ]
 if GATEWAY_TYPE == "FRONTEND":

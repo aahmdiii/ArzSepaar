@@ -82,6 +82,7 @@ TEMPLATES = [
         "BACKEND": "django.template.backends.django.DjangoTemplates",
         "DIRS": [
             BASE_DIR / "gateway" / "frontend" / "templates",
+            BASE_DIR / "gateway" / "auth" / "templates",
         ],
         "APP_DIRS": True,
         "OPTIONS": {
@@ -93,6 +94,10 @@ TEMPLATES = [
             ],
         },
     },
+]
+STATICFILES_DIRS = [
+    BASE_DIR / "gateway" / "frontend" / "static",
+    BASE_DIR / "gateway" / "auth" / "static",
 ]
 STATIC_URL = env.str("STATIC_URL", default="/static/")
 STATIC_ROOT = "build/"
