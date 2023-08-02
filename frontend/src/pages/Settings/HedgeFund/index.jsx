@@ -107,6 +107,7 @@ export default function HedgeFund() {
               <img
                 src={IMG[item.currency_name]}
                 alt={IMG[item.currency_name]}
+                width={24}
               />
               <Typography variant="smallMedium">{item.currency_name}</Typography>
             </Box>
