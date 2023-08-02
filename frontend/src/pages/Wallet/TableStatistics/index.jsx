@@ -1,14 +1,16 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { IMG } from '../../../helpers/images';
 import styles from './index.module.scss';
 
-const tableHead = [
-  { title: 'Currency', flex: 1.15 },
-  { title: 'Sum', flex: 1 },
-];
-const Counter = { item: 1 };
-
 export default function TableStatistics({ data }) {
+  const { t } = useTranslation();
+
+  const tableHead = [
+    { title: `${t('wallet.currency')}`, flex: 1.15 },
+    { title: `${t('wallet.sum')}`, flex: 1 },
+  ];
+  const Counter = { item: 1 };
   function textAlign(item) {
     if (item.title === 'Sum') {
       return 'end';

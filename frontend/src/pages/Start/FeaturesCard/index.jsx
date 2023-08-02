@@ -1,20 +1,21 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import styles from './index.module.scss';
 import rocket from './asset/rocket.png';
 import face from './asset/face.png';
 
 export default function FeaturesCard() {
+  const { t } = useTranslation();
   return (
     <div className={styles.container}>
       <div className={styles.card}>
         <img className={styles.image} alt="rocket" src={rocket} />
         <div className={styles.text}>
           <span className={styles.title}>
-            Enjoy this great deal — 0% commission for the first 3 months
+            {t('start.enjoyThisGreatDeal')}
           </span>
           <span className={styles.bottomText}>
-            Just learn about Zion, test all our features,
-            try to use it for your shop and pay nothing
+            {t('start.learnAboutZion')}
           </span>
         </div>
       </div>
@@ -22,10 +23,10 @@ export default function FeaturesCard() {
         <img className={styles.image} alt="face" src={face} />
         <div className={styles.text}>
           <span className={styles.title}>
-            Already using another service to receive payments?
+            {t('start.usingAnotherService')}
           </span>
           <span className={styles.bottomText}>
-            Okay, we will make commission at Zion 50% less than you current crypto acquiring
+            {t('start.weWillMakeCommission')}
           </span>
         </div>
       </div>

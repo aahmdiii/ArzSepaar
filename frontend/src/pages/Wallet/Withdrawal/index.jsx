@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Box,
   Button,
@@ -13,12 +14,13 @@ import { FIXED_RATE } from '../../../configs/consts';
 import CustomInput from '../../../components/CustomInput';
 
 export default function Withdrawal({ setOpenWithdrawal }) {
+  const { t } = useTranslation();
   return (
     <Box>
       <Box display="flex" alignItems="center" marginBottom="15px">
         <Button variant="text" colorText="black">
           <ArrowLeft />
-          <Typography variant="mediumSemiBold" onClick={() => setOpenWithdrawal(false)}>Back</Typography>
+          <Typography variant="mediumSemiBold" onClick={() => setOpenWithdrawal(false)}>{t('wallet.back')}</Typography>
         </Button>
       </Box>
       <Divider />
@@ -26,31 +28,31 @@ export default function Withdrawal({ setOpenWithdrawal }) {
         <Box padding="15px">
           <Box display="flex" flexDirection="column">
             <Typography variant="xLarge" color="grayText.primary">
-              Withdrawal
+              {t('global.withdrawal')}
             </Typography>
             <Typography sx={{ mt: 1 }} variant="smallMedium" color="grayText.secondary">
-              Here you can withdraw your money.
-              Please fill in all the field below and press Withdraw button
+              {t('wallet.withdrawYourMoney')}
             </Typography>
           </Box>
           <Box sx={{ mt: 3 }}>
             <Box>
               <Typography variant="largeBold" color="grayText.primary">
-                Choose cryptocurrency
+                {t('wallet.ChooseCryptocurrency')}
               </Typography>
               <Box width="55%" marginTop="10px" marginBottom="5px">
                 <CustomSelect options={FIXED_RATE} />
               </Box>
               <Typography variant="xxSmallMedium" color="grayText.secondary">
-                Available: 0.13307635 ETH ≈ 245.43 $
+                {t('wallet.available')}
+                : 0.13307635 ETH ≈ 245.43 $
               </Typography>
             </Box>
             <Box marginTop="20px">
               <Typography variant="largeBold" color="grayText.primary">
-                Wallet address
+                {t('wallet.walletAddress')}
               </Typography>
               <Box width="55%" marginTop="10px" marginBottom="5px">
-                <CustomInput placeHolder="Wallet address" />
+                <CustomInput placeHolder={t('wallet.walletAddress')} />
               </Box>
             </Box>
           </Box>
@@ -59,23 +61,24 @@ export default function Withdrawal({ setOpenWithdrawal }) {
         <Box padding="15px" display="flex" flexDirection="column">
           <Box>
             <Typography variant="largeBold" color="grayText.primary">
-              Amount
+              {t('global.amount')}
             </Typography>
             <Box width="55%" marginTop="10px">
-              <CustomInput placeHolder="Withdrawal amount" />
+              <CustomInput placeHolder={t('wallet.withdrawalAmount')} />
             </Box>
             <Typography variant="xxSmallMedium" color="grayText.secondary">
-              Network fee: 0.00012338 ETH (0.24 $)
+              {t('wallet.networkFee')}
+              : 0.00012338 ETH (0.24 $)
             </Typography>
           </Box>
           <Box marginTop="30px">
             <Typography variant="largeBold" color="grayText.primary">
-              Note
+              {t('wallet.note')}
             </Typography>
             <Box width="55%" marginTop="10px">
               <TextField
                 variant="outlined"
-                placeholder="Note (Optional)"
+                placeholder={t('wallet.noteOptional')}
                 multiline
                 maxRows={4}
               />
@@ -85,13 +88,14 @@ export default function Withdrawal({ setOpenWithdrawal }) {
         <Divider />
         <Box padding="15px" display="flex" flexDirection="column">
           <Typography variant="xxSmallMedium" color="grayText.secondary">
-            After this action your balance will be replenished.
+            {t('wallet.afterThisAction')}
           </Typography>
           <Typography variant="xxSmallSemiBold" color="grayText.secondary" marginTop="5px">
-            Network fee: 0.00012338 ETH (0.24 $)
+            {t('wallet.networkFee')}
+            : 0.00012338 ETH (0.24 $)
           </Typography>
           <Typography variant="largeBold" color="grayText.primary" marginTop="20px">
-            You receive
+            {t('wallet.youReceive')}
           </Typography>
           <Typography variant="xLarge" color="grayText.alpha" marginTop="5px">
             0 ETH (0.00 $)
@@ -99,7 +103,7 @@ export default function Withdrawal({ setOpenWithdrawal }) {
           <Box>
             <Button variant="contained" color="greenBtn">
               <Typography variant="smallMedium">
-                Withdraw
+                {t('global.withdrawal')}
               </Typography>
             </Button>
           </Box>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Box,
   Button,
@@ -13,12 +14,13 @@ import { FIXED_RATE } from '../../../configs/consts';
 import CustomInput from '../../../components/CustomInput';
 
 export default function Exchange({ setOpen }) {
+  const { t } = useTranslation();
   return (
     <Box>
       <Box display="flex" alignItems="center" marginBottom="15px">
         <Button variant="text" colorText="black" onClick={() => setOpen(false)}>
           <ArrowLeft />
-          <Typography variant="mediumSemiBold">Back</Typography>
+          <Typography variant="mediumSemiBold">{t('wallet.back')}</Typography>
         </Button>
       </Box>
       <Divider />
@@ -26,28 +28,28 @@ export default function Exchange({ setOpen }) {
         <Box padding="15px">
           <Box display="flex" flexDirection="column">
             <Typography variant="xLarge" color="grayText.primary">
-              Balance exchange
+              {t('wallet.balanceExchange')}
             </Typography>
             <Typography sx={{ mt: 1 }} variant="smallMedium" color="grayText.secondary">
-              You can sell cryptocurrencies from your shop&apos;s current balance.
-              To do this specify the amount and price of cryptocurrency.
+              {t('wallet.sellCryptocurrencies')}
             </Typography>
           </Box>
           <Box sx={{ mt: 3 }}>
             <Box>
               <Typography variant="largeBold" color="grayText.primary">
-                Choose a cryptocurrency for sale
+                {t('wallet.chooseCryptocurrencyForSale')}
               </Typography>
               <Box width="55%" marginTop="10px" marginBottom="5px">
                 <CustomSelect value="" options={FIXED_RATE} />
               </Box>
               <Typography variant="xxSmallMedium" color="grayText.secondary">
-                Available: 0.13307635 ETH ≈ 245.43 $
+                {t('wallet.available')}
+                : 0.13307635 ETH ≈ 245.43 $
               </Typography>
             </Box>
             <Box marginTop="30px">
               <Typography variant="largeBold" color="grayText.primary">
-                Choose a currency of purchase
+                {t('wallet.chooseCurrencyOfPurchase')}
               </Typography>
               <Box width="55%" marginTop="10px" marginBottom="5px">
                 <CustomSelect value="" options={FIXED_RATE} />
@@ -55,7 +57,7 @@ export default function Exchange({ setOpen }) {
             </Box>
             <Box marginTop="30px">
               <Typography variant="largeBold" color="grayText.primary">
-                Sell price per 1 ETH
+                {t('wallet.sellPrice')}
               </Typography>
               <Box width="55%" marginTop="10px" marginBottom="5px">
                 <CustomInput placeHolder="0,00" />
@@ -63,7 +65,7 @@ export default function Exchange({ setOpen }) {
             </Box>
             <Box marginTop="30px">
               <Typography variant="largeBold" color="grayText.primary">
-                Quantity
+                {t('wallet.quantity')}
               </Typography>
               <Box width="55%" marginTop="10px" marginBottom="5px">
                 <CustomInput placeHolder="0,00" />
@@ -74,13 +76,14 @@ export default function Exchange({ setOpen }) {
         <Divider />
         <Box padding="15px" marginTop="5px" display="flex" flexDirection="column">
           <Typography variant="xxSmallMedium" color="grayText.secondary">
-            After this action your balance will be replenished.
+            {t('wallet.afterThisAction')}
           </Typography>
           <Typography variant="xxSmallSemiBold" color="grayText.secondary" marginTop="5px">
-            Network fee: 0.00012338 ETH (0.24 $)
+            {t('wallet.networkFee')}
+            : 0.00012338 ETH (0.24 $)
           </Typography>
           <Typography variant="largeBold" color="grayText.primary" marginTop="24px">
-            You receive
+            {t('wallet.youReceive')}
           </Typography>
           <Typography variant="xLarge" color="grayText.alpha" marginTop="5px">
             0 ETH (0.00 $)
@@ -88,7 +91,7 @@ export default function Exchange({ setOpen }) {
           <Box>
             <Button variant="contained" color="greenBtn">
               <Typography variant="smallMedium">
-                Create a request
+                {t('wallet.createRequest')}
               </Typography>
             </Button>
           </Box>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import styles from './index.module.scss';
 import { ReactComponent as Dollar } from '../../../media/svg/dollar.svg';
 import { ReactComponent as Fire } from '../../../media/svg/fire.svg';
@@ -6,19 +7,17 @@ import { ReactComponent as Lightning } from '../../../media/svg/lightning.svg';
 import { ReactComponent as Chat } from '../../../media/svg/chat.svg';
 
 export default function Welcome() {
+  const { t } = useTranslation();
   return (
     <div className={styles.container}>
       <div className={styles.mainWrapper}>
         <div className={styles.wrapper}>
           <div className={styles.top}>
             <span className={styles.title}>
-              Welcome to Zion
+              {t('start.WelcomeToZion')}
             </span>
             <div className={styles.text}>
-              Thank you for choosing Zion as your digital bank.
-              Receiving payments with Zion will become much easier.
-              Watch our video to learn about all the features you&apos;ll
-              be able to use for your business.
+              {t('start.thankYou')}
             </div>
           </div>
           <div className={styles.right}>
@@ -36,9 +35,9 @@ export default function Welcome() {
         </div>
         <div>
           <span className={styles.title}>
-            Start receiving payments
+            {t('start.startReceiving')}
             <br />
-            in cryptocurrencies today
+            {t('start.inCryptocurrencies')}
           </span>
           <div className={styles.bottom}>
             <div className={styles.bottomSection}>
@@ -47,29 +46,38 @@ export default function Welcome() {
               </div>
               <div className={styles.receiving}>
                 <span>50+&nbsp;</span>
-                cryptocurrencies available
+                {t('start.cryptocurrenciesAvailable')}
               </div>
             </div>
             <div className={styles.bottomSection}>
               <Fire className={styles.img} />
               <div className={styles.receiving}>
                 <span>0,5%&nbsp;</span>
-                commission for each transaction
+                {t('start.commissionForEachTransaction')}
               </div>
             </div>
             <div className={styles.bottomSection}>
               <Lightning className={styles.img} />
               <div className={styles.receiving}>
-                All
-                <span>&nbsp;useful features&nbsp;</span>
-                you need
+                {t('start.all')}
+                <span>
+                  &nbsp;
+                  {t('start.usefulFeatures')}
+                  &nbsp;
+                </span>
+                {t('start.youNeed')}
               </div>
             </div>
             <div className={styles.bottomSection}>
               <Chat className={styles.img} />
               <div className={styles.receiving}>
-                Personal manager and
-                <span>&nbsp;24/7 support&nbsp;</span>
+                {t('start.PersonalManager')}
+                <span>
+                  &nbsp;
+                  24/7
+                  &nbsp;
+                  {t('start.support')}
+                </span>
               </div>
             </div>
           </div>

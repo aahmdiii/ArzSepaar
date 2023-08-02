@@ -1,4 +1,5 @@
 /* eslint-disable */
+import { useTranslation } from 'react-i18next';
 import PropTypes from 'prop-types';
 import React, {useEffect, useState} from 'react';
 import {useLocation} from 'react-router-dom';
@@ -47,7 +48,15 @@ const styleForContent = {
 export default function Nav({openNav, onCloseNav}) {
   let NAV_WIDTH = 320;
   const [close, setClose] = useState(false);
-
+  const [language, setLanguage] = useState(false);
+  let lng = "Russian";
+  let value= 'english';
+  if(language) {
+    lng = "English";
+  }
+  if (lng==='Russian'){
+    value='russian';
+  }
   const {pathname} = useLocation();
   const isDesktop = useResponsive('up', 'lg');
   useEffect(() => {
@@ -57,6 +66,11 @@ export default function Nav({openNav, onCloseNav}) {
   }, [pathname]);
   if (close) {
     NAV_WIDTH = 68;
+  }
+  const { i18n } = useTranslation();
+  function changeLanguage(e) {
+    setLanguage(!language);
+    i18n.changeLanguage(e.target.value);
   }
   const renderContent = (
     <Scrollbar
@@ -122,9 +136,13 @@ export default function Nav({openNav, onCloseNav}) {
               <Button
                 gutterBottom
                 variant="outlined"
+                value={value}
                 sx={LangButton}
+                onClick={
+                  changeLanguage
+                }
               >
-                English
+                {lng}
               </Button>
             </Box>
           }

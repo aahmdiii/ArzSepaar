@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button, TextField } from '@mui/material';
 import styles from './index.module.scss';
 import { ReactComponent as Telegram } from '../../../media/svg/telegram.svg';
@@ -7,45 +8,45 @@ import { ReactComponent as Phone } from '../../../media/svg/phone.svg';
 import { ReactComponent as Letter } from '../../../media/svg/letter.svg';
 
 export default function Contact() {
+  const { t } = useTranslation();
   return (
     <div className={styles.container}>
       <div className={styles.wrapper}>
         <div className={styles.top}>
           <span className={styles.title}>
-            Contact us
+            {t('start.contact')}
           </span>
           <span className={styles.topText}>
-            Still have some questions? Contact us by a mail,
-            messenger or send us a request and we will call you back
+            {t('start.StillHaveSomeQuestions')}
           </span>
         </div>
       </div>
       <div className={styles.bottom}>
         <div className={styles.left}>
           <div className={styles.bottomTitle}>
-            Send request
+            {t('start.SendRequest')}
           </div>
-          <TextField placeholder="Your name" />
-          <TextField placeholder="Phone number" marginTop="12px" sx={{ mt: 2 }} />
+          <TextField placeholder={t('start.YourName')} />
+          <TextField placeholder={t('start.PhoneNumber')} marginTop="12px" sx={{ mt: 2 }} />
           <Button variant="contained" color="greenBtn" disabled size="large">
-            Send
+            {t('start.Send')}
           </Button>
         </div>
         <div className={styles.right}>
           <div className={styles.bottomTitle}>
-            Other options
+            {t('start.otherOptions')}
           </div>
           <div className={styles.socialMedia}>
             <div className={styles.social}>
               <Telegram className={styles.telegram} />
               <div className={styles.word}>
-                Telegram
+                {t('start.Telegram')}
               </div>
             </div>
             <div className={styles.social}>
               <Whatsapp className={styles.telegram} />
               <div className={styles.word}>
-                Whatsapp
+                {t('start.Whatsapp')}
               </div>
             </div>
             <div className={styles.social}>

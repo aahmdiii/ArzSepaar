@@ -9,6 +9,7 @@ import { Provider } from 'react-redux';
 import Router from './routes';
 import store from './redux/store';
 import customTheme from './helpers/theme';
+import './i18n/config';
 
 const queryClient = new QueryClient();
 const root = ReactDOM.createRoot(document.getElementById('root'));

@@ -1,13 +1,15 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@mui/material';
 import styles from './index.module.scss';
 
 export default function About() {
+  const { t } = useTranslation();
   return (
     <div className={styles.container}>
       <div className={styles.top}>
         <div className={styles.title}>
-          Learn more about ZION
+          {t('start.LearnMore')}
         </div>
       </div>
       <div className={styles.bottom}>
@@ -25,20 +27,20 @@ export default function About() {
         </div>
         <div className={styles.textWrapper}>
           <span className={styles.text}>
-            When can I start receiving payments?
+            {t('start.WhenCanIStart')}
           </span>
           <span className={styles.text}>
-            I already use another crypto acquiring. Why should I switch to Zion?
+            {t('start.IAlreadyUseAnotherCrypto')}
           </span>
           <span className={styles.text}>
-            Is Zion secure?
+            {t('start.IsZionSecure')}
           </span>
           <span className={styles.text}>
-            When can I withdraw my money?
+            {t('start.WhenCanIWithdraw')}
           </span>
           <div>
             <Button variant="outlined" size="small" disabled>
-              More questions
+              {t('start.MoreQuestions')}
             </Button>
           </div>
         </div>

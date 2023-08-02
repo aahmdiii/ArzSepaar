@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@mui/material';
 import { useSelector } from 'react-redux';
 import style from './index.module.scss';
@@ -17,6 +18,7 @@ export default function Wallet() {
   const [openHedgeFund, setOpenHedgeFund] = useState(false);
 
   const { mutate: getBalance, data: balances } = shopsApi.useGetBalance();
+  const { t } = useTranslation();
 
   const {
     mutate: getTotalInvoiceSummary,
@@ -32,9 +34,7 @@ export default function Wallet() {
 
   const hedgeFund = (
     <div className={style.hedgeFund}>
-      You haven&apos;t set up your hedge fund yet. Please,
-      go to settings and choose parameters you&apos;d
-      like to have for hedging.
+      {t('wallet.youHaveNotSetUp')}
     </div>
   );
 
@@ -51,19 +51,19 @@ export default function Wallet() {
     return (
       <div className={style.container}>
         <div className={style.widgetWrapper}>
-          <PanelContentWidget title="Estimated Balance" value={totalInvoiceSummary?.data ? totalInvoiceSummary?.data.all_time : '0'} id="estimatedBalanceWallet">
+          <PanelContentWidget title={t('wallet.estimatedBalance')} value={totalInvoiceSummary?.data ? totalInvoiceSummary?.data.all_time : '0'} id="estimatedBalanceWallet">
             <div>
               <Button variant="outlined" size="small" onClick={() => setOpenWithdrawal(true)}>
-                Withdrawal
+                {t('global.withdrawal')}
                 <img className={style.image} src={ArrowRight} alt="ArrowRight" />
               </Button>
             </div>
           </PanelContentWidget>
           <div className={`${style.widgetDivider} display-small-up`} />
-          <PanelContentWidget title="Hedge fund" text={hedgeFund}>
+          <PanelContentWidget title={t('global.hedgeFund')} text={hedgeFund}>
             <div>
               <Button variant="outlined" size="small" onClick={() => setOpenHedgeFund(true)}>
-                Settings
+                {t('wallet.settings')}
                 <img className={style.image} src={ArrowRight} alt="ArrowRight" />
               </Button>
             </div>
@@ -73,15 +73,15 @@ export default function Wallet() {
           <div className={style.topSection}>
             <div className={style.textSection}>
               <span>
-                Balance conversions
+                {t('wallet.balanceConversions')}
               </span>
               <span className={style.exchange}>
-                Here you can manually exchange you cryptocurrencies from hedge fund
+                {t('wallet.hereYouCanExchange')}
               </span>
             </div>
             <div>
               <Button variant="outlined" onClick={() => setOpen(true)}>
-                Exchange
+                {t('wallet.exchange')}
               </Button>
             </div>
           </div>
@@ -89,10 +89,10 @@ export default function Wallet() {
         <div className={style.bottom}>
           <div className={style.texts}>
             <span className={style.balance}>
-              Available balance
+              {t('wallet.availableBalance')}
             </span>
             <span className={style.availableBalance}>
-              Here you can see your current available balance divided by currency
+              {t('wallet.yourAvailableBalance')}
             </span>
           </div>
           <TableStatistics data={balances?.data} />
