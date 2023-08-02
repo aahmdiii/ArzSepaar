@@ -320,6 +320,7 @@ services:
     ports:
       - "127.0.0.1:3001:80"
     environment:
+      - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
       - API_KEY=${NOW_NODES_API_KEY?}
       - BLOCKCHAIN_NETWORK=bitcoin
       - WITNESS_TYPE=segwit
@@ -332,6 +333,7 @@ services:
     ports:
       - "127.0.0.1:3005:80"
     environment:
+      - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
       - API_KEY=${NOW_NODES_API_KEY?}
       - BLOCKCHAIN_NETWORK=dogecoin
       - WITNESS_TYPE=legacy
@@ -344,6 +346,7 @@ services:
     ports:
       - "127.0.0.1:3004:80"
     environment:
+      - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
       - API_KEY=${NOW_NODES_API_KEY?}
       - BLOCKCHAIN_NETWORK=litecoin
       - WITNESS_TYPE=legacy
@@ -356,6 +359,7 @@ services:
     ports:
       - "127.0.0.1:3006:80"
     environment:
+      - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
       - API_KEY=${NOW_NODES_API_KEY?}
       - BLOCKCHAIN_NETWORK=dash
       - WITNESS_TYPE=legacy
@@ -368,6 +372,7 @@ services:
     ports:
       - "127.0.0.1:3007:80"
     environment:
+      - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
       - API_KEY=${NOW_NODES_API_KEY?}
       - NETWORK=BCH
       - BLOCKCHAIN_NETWORK=main
@@ -377,6 +382,7 @@ services:
     ports:
       - "127.0.0.1:3008:80"
     environment:
+      - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
       - RPC_URL=${ETHEREUM_RPC_URL?}
       - CHAIN_ID=1
       - REST_URL=${ETHEREUM_REST_URL?}
@@ -387,6 +393,7 @@ services:
     ports:
       - "127.0.0.1:3009:80"
     environment:
+      - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
       - API_KEY=${NOW_NODES_API_KEY?}
       - BLOCKCHAIN_NETWORK=zcash
       - NETWORK=ZEC
@@ -395,6 +402,7 @@ services:
     ports:
       - "127.0.0.1:3002:80"
     environment:
+      - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
       - API_KEY=${TRON_API_KEY?}
       - NETWORK=TRX
   bnb-api:
@@ -402,6 +410,7 @@ services:
     ports:
       - "0.0.0.0:3003:80"
     environment:
+      - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
       - RPC_URL=${BSC_RPC_URL?}
       - REST_URL=${BSC_REST_URL?}
       - API_KEY=${NOW_NODES_API_KEY?}
@@ -412,6 +421,7 @@ services:
     ports:
       - "127.0.0.1:3010:80"
     environment:
+      - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
       - NETWORK=XRP
   btc-requestor:
     <<: *blockchain-requestor
