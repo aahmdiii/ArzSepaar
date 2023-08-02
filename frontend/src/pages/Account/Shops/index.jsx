@@ -60,10 +60,10 @@ export default function AccountShop() {
       <div className={styles.optionsWrapper}>
         <div className={styles.option}>
           <div className={styles.itemTitle}>
-            Default
+            {i?.active === true && 'Default'}
             {i?.id === defaultShop.id && <CheckCircle />}
             {
-              i?.id !== defaultShop.id
+              (i?.id !== defaultShop.id && i?.active === true)
               && (
                 <input
                   id={i.id}
