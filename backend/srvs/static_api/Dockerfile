@@ -14,6 +14,7 @@ ENV RABBIT_URL=amqp://guest:guest@127.0.0.1:5672/
 ENV WITHDRAW_RABBIT_QUEUE=xxx
 ENV HOOKER_QUEUE=xxx
 ENV COIN_MARKET_CAP_SECRET_KEY=xxx
+ENV BINANCE_QUEUE=xxx
 
 # extract static files
 RUN /bin/manage.pex collectstatic --noinput
