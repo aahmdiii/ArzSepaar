@@ -1,4 +1,27 @@
-version: "3.9"
+version: "3.8"
+
+x-gateway: &gateway
+  image: ${REGISTRY_URL}/gateway:${DEV_IMAGE_TAG}
+  restart: always
+  depends_on:
+    - postgres
+    - rabbit
+
+x-blockchain-api: &blockchain-api
+  image: ${REGISTRY_URL}/blockchain-api:${DEV_IMAGE_TAG}
+  restart: always
+
+x-blockchain-requestor: &blockchain-requestor
+  image: ${REGISTRY_URL}/blockchain-requestor:${DEV_IMAGE_TAG}
+  restart: always
+
+x-extractor: &extractor
+  image: ${REGISTRY_URL}/extractor:${DEV_IMAGE_TAG}
+  restart: always
+
+x-detector: &detector
+  image: ${REGISTRY_URL}/detector:${DEV_IMAGE_TAG}
+  restart: always
 
 services:
   redis:
@@ -7,7 +30,7 @@ services:
     ports:
       - "127.0.0.1:6379:6379"
     volumes:
-      - ./data/redis:/data
+      - /tmp/redis:/data
   rabbit:
     image: rabbitmq:3.10-management-alpine
     restart: always
@@ -16,7 +39,7 @@ services:
       - "127.0.0.1:5672:5672"
       - "0.0.0.0:15672:15672"
     volumes:
-      - ./data/rabbitmq:/var/lib/rabbitmq/
+      - /tmp/rabbitmq:/var/lib/rabbitmq
   postgres:
     image: postgres:15.3-alpine3.18
     restart: always
@@ -27,13 +50,11 @@ services:
     ports:
       - '127.0.0.1:5432:5432'
     volumes:
-      - ./data/postgres8:/var/lib/postgresql/data
-  gateway-admin:
-    image: ${REGISTRY_URL}/gateway:${DEV_IMAGE_TAG}
-    command: [ "/bin/bash","-c","bin/manage.pex migrate && /bin/manage.pex runserver 0:8080 --noreload" ]
-    restart: always
-    ports:
-      - "0.0.0.0:8002:8080"
+      - /tmp/postgres:/var/lib/postgresql/data
+  migrate:
+    <<: *gateway
+    command: [ "/bin/bash", "-c", "bin/manage.pex migrate" ]
+    restart: no
     environment:
       - DEBUG=${DEBUG:-false}
       - DISABLE_WITHDRAW=${DEBUG:-false}
@@ -56,16 +77,51 @@ services:
       - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
       - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
       - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
-      - GATEWAY_TYPE=ADMIN
+  scheduler:
+    image: ${REGISTRY_URL}/scheduler:${DEV_IMAGE_TAG}
+    restart: always
+    environment:
+      - GATEWAY_URL=http://gateway-private:8080
+      - BROKER_URL=redis://redis:6379/0
     depends_on:
-      - postgres
-      - rabbit
-  gateway-private:
-    image: ${REGISTRY_URL}/gateway:${DEV_IMAGE_TAG}
-    command: [ "/bin/bash","-c","bin/manage.pex migrate && /bin/manage.pex runserver 0:8080 --noreload" ]
+      - redis
+      - gateway-private
+  hooker:
+    image: ${REGISTRY_URL}/hooker:${DEV_IMAGE_TAG}
+    restart: always
+    environment:
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - QUEUE=hooks
+  static-api:
+    image: ${REGISTRY_URL}/static-api:${DEV_IMAGE_TAG}
     restart: always
     ports:
-      - "0.0.0.0:8001:8080"
+      - "127.0.0.1:8000:80"
+  binance-api:
+    image: ${REGISTRY_URL}/binance-api:${DEV_IMAGE_TAG}
+    restart: always
+    ports:
+      - "127.0.0.1:5000:80"
+    environment:
+      - API_KEY=${BINANCE_API_KEY?}
+      - SECRET_KEY=${BINANCE_SECRET_KEY?}
+      - TEST_API_KEY=${BINANCE_TEST_API_KEY}
+      - TEST_SECRET_KEY=${BINANCE_TEST_SECRET_KEY}
+      - AVAILABLE_CURRENCIES="BTCUSDT"
+  gateway-requestor:
+    image: ${REGISTRY_URL}/gateway-requestor:${DEV_IMAGE_TAG}
+    restart: always
+    environment:
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - QUEUE=gateway-requests
+      - GATEWAY_URL=http://gateway-private:8080
+    depends_on:
+      - rabbit
+      - gateway-private
+  gateway-private:
+    <<: *gateway
+    ports:
+      - "127.0.0.1:8001:80"
     environment:
       - DEBUG=${DEBUG:-false}
       - DISABLE_WITHDRAW=${DEBUG:-false}
@@ -89,15 +145,10 @@ services:
       - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
       - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
       - GATEWAY_TYPE=PRIVATE
-    depends_on:
-      - postgres
-      - rabbit
   gateway-public:
-    image: ${REGISTRY_URL}/gateway:${DEV_IMAGE_TAG}
-    command: [ "/bin/bash","-c","bin/manage.pex migrate && /bin/manage.pex runserver 0:8080 --noreload" ]
-    restart: always
+    <<: *gateway
     ports:
-      - "0.0.0.0:8000:8080"
+      - "127.0.0.1:8002:80"
     environment:
       - DEBUG=${DEBUG:-false}
       - DISABLE_WITHDRAW=${DEBUG:-false}
@@ -121,15 +172,37 @@ services:
       - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
       - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
       - GATEWAY_TYPE=PUBLIC
-    depends_on:
-      - postgres
-      - rabbit
-  gateway-support:
-    image: ${REGISTRY_URL}/gateway:${DEV_IMAGE_TAG}
-    command: [ "/bin/bash","-c","bin/manage.pex migrate && /bin/manage.pex runserver 0:8080 --noreload" ]
-    restart: always
+  gateway-self:
+    <<: *gateway
     ports:
-      - "0.0.0.0:8003:8080"
+      - "127.0.0.1:8003:80"
+    environment:
+      - DEBUG=${DEBUG:-false}
+      - DISABLE_WITHDRAW=${DEBUG:-false}
+      - DISABLE_CSRF=${DISABLE_CSRF:-false}
+      - SECRET_KEY=${SECRET_KEY?}
+      - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
+      - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
+      - DATABASES_NAME=gateway
+      - DATABASES_USER=${DATABASES_USER?}
+      - DATABASES_PASSWORD=${DATABASES_PASSWORD?}
+      - DATABASES_HOST=postgres
+      - DATABASES_BACKEND=postgres
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - WITHDRAW_RABBIT_QUEUE=withdrawals
+      - HOOKER_QUEUE=hooks
+      - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
+      - SELF_RATE_LIMIT=${SELF_RATE_LIMIT?}
+      - BINANCE_API_URL=http://binance-api/
+      - COIN_MARKET_CAP_API_URL=https://pro-api.coinmarketcap.com/
+      - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
+      - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
+      - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
+      - GATEWAY_TYPE=SELF
+  gateway-provider:
+    <<: *gateway
+    ports:
+      - "127.0.0.1:8004:80"
     environment:
       - DEBUG=${DEBUG:-false}
       - DISABLE_WITHDRAW=${DEBUG:-false}
@@ -153,13 +226,89 @@ services:
       - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
       - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
       - GATEWAY_TYPE=PROVIDER
-      - LOGIN_REDIRECT_URL=/support-panel/
-    depends_on:
-      - postgres
-      - rabbit
+  gateway-admin:
+    <<: *gateway
+    ports:
+      - "127.0.0.1:8005:80"
+    environment:
+      - DEBUG=${DEBUG:-false}
+      - DISABLE_WITHDRAW=${DEBUG:-false}
+      - DISABLE_CSRF=${DISABLE_CSRF:-false}
+      - SECRET_KEY=${SECRET_KEY?}
+      - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
+      - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
+      - DATABASES_NAME=gateway
+      - DATABASES_USER=${DATABASES_USER?}
+      - DATABASES_PASSWORD=${DATABASES_PASSWORD?}
+      - DATABASES_HOST=postgres
+      - DATABASES_BACKEND=postgres
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - WITHDRAW_RABBIT_QUEUE=withdrawals
+      - HOOKER_QUEUE=hooks
+      - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
+      - SELF_RATE_LIMIT=${SELF_RATE_LIMIT?}
+      - BINANCE_API_URL=http://binance-api/
+      - COIN_MARKET_CAP_API_URL=https://pro-api.coinmarketcap.com/
+      - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
+      - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
+      - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
+      - GATEWAY_TYPE=ADMIN
+  gateway-auth:
+    <<: *gateway
+    ports:
+      - "127.0.0.1:8006:80"
+    environment:
+      - DEBUG=${DEBUG:-false}
+      - DISABLE_WITHDRAW=${DEBUG:-false}
+      - DISABLE_CSRF=${DISABLE_CSRF:-false}
+      - SECRET_KEY=${SECRET_KEY?}
+      - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
+      - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
+      - DATABASES_NAME=gateway
+      - DATABASES_USER=${DATABASES_USER?}
+      - DATABASES_PASSWORD=${DATABASES_PASSWORD?}
+      - DATABASES_HOST=postgres
+      - DATABASES_BACKEND=postgres
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - WITHDRAW_RABBIT_QUEUE=withdrawals
+      - HOOKER_QUEUE=hooks
+      - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
+      - SELF_RATE_LIMIT=${SELF_RATE_LIMIT?}
+      - BINANCE_API_URL=http://binance-api/
+      - COIN_MARKET_CAP_API_URL=https://pro-api.coinmarketcap.com/
+      - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
+      - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
+      - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
+      - GATEWAY_TYPE=AUTH
+  gateway-frontend:
+    <<: *gateway
+    ports:
+      - "127.0.0.1:8007:80"
+    environment:
+      - DEBUG=${DEBUG:-false}
+      - DISABLE_WITHDRAW=${DEBUG:-false}
+      - DISABLE_CSRF=${DISABLE_CSRF:-false}
+      - SECRET_KEY=${SECRET_KEY?}
+      - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
+      - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
+      - DATABASES_NAME=gateway
+      - DATABASES_USER=${DATABASES_USER?}
+      - DATABASES_PASSWORD=${DATABASES_PASSWORD?}
+      - DATABASES_HOST=postgres
+      - DATABASES_BACKEND=postgres
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - WITHDRAW_RABBIT_QUEUE=withdrawals
+      - HOOKER_QUEUE=hooks
+      - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
+      - SELF_RATE_LIMIT=${SELF_RATE_LIMIT?}
+      - BINANCE_API_URL=http://binance-api/
+      - COIN_MARKET_CAP_API_URL=https://pro-api.coinmarketcap.com/
+      - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
+      - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
+      - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
+      - GATEWAY_TYPE=FRONTEND
   btc-api:
-    image: ${REGISTRY_URL}/blockchain-api:${DEV_IMAGE_TAG}
-    restart: always
+    <<: *blockchain-api
     ports:
       - "127.0.0.1:3001:80"
     environment:
@@ -171,8 +320,7 @@ services:
       - REST_URL=https://btcbook.nownodes.io/api/
       - RPC_URL=https://btc.nownodes.io/
   doge-api:
-    image: ${REGISTRY_URL}/blockchain-api:${DEV_IMAGE_TAG}
-    restart: always
+    <<: *blockchain-api
     ports:
       - "127.0.0.1:3005:80"
     environment:
@@ -184,8 +332,7 @@ services:
       - REST_URL=https://dogebook.nownodes.io/api/
       - RPC_URL=https://doge.nownodes.io/
   ltc-api:
-    image: ${REGISTRY_URL}/blockchain-api:${DEV_IMAGE_TAG}
-    restart: always
+    <<: *blockchain-api
     ports:
       - "127.0.0.1:3004:80"
     environment:
@@ -197,8 +344,7 @@ services:
       - REST_URL=https://ltcbook.nownodes.io/api/
       - RPC_URL=https://ltc.nownodes.io/
   dash-api:
-    image: ${REGISTRY_URL}/blockchain-api:${DEV_IMAGE_TAG}
-    restart: always
+    <<: *blockchain-api
     ports:
       - "127.0.0.1:3006:80"
     environment:
@@ -210,8 +356,7 @@ services:
       - REST_URL=https://dashbook.nownodes.io/api/
       - RPC_URL=https://dash.nownodes.io
   bch-api:
-    image: ${REGISTRY_URL}/blockchain-api:${DEV_IMAGE_TAG}
-    restart: always
+    <<: *blockchain-api
     ports:
       - "127.0.0.1:3007:80"
     environment:
@@ -220,8 +365,7 @@ services:
       - BLOCKCHAIN_NETWORK=main
       - WITNESS_TYPE=segwit
   eth-api:
-    image: ${REGISTRY_URL}/blockchain-api:${DEV_IMAGE_TAG}
-    restart: always
+    <<: *blockchain-api
     ports:
       - "127.0.0.1:3008:80"
     environment:
@@ -231,8 +375,7 @@ services:
       - API_KEY=${NOW_NODES_API_KEY?}
       - NETWORK=ETH
   zec-api:
-    image: ${REGISTRY_URL}/blockchain-api:${DEV_IMAGE_TAG}
-    restart: always
+    <<: *blockchain-api
     ports:
       - "127.0.0.1:3009:80"
     environment:
@@ -240,16 +383,14 @@ services:
       - BLOCKCHAIN_NETWORK=zcash
       - NETWORK=ZEC
   trx-api:
-    image: ${REGISTRY_URL}/blockchain-api:${DEV_IMAGE_TAG}
-    restart: always
+    <<: *blockchain-api
     ports:
       - "127.0.0.1:3002:80"
     environment:
       - API_KEY=${TRON_API_KEY?}
       - NETWORK=TRX
   bnb-api:
-    image: ${REGISTRY_URL}/blockchain-api:${DEV_IMAGE_TAG}
-    restart: always
+    <<: *blockchain-api
     ports:
       - "0.0.0.0:3003:80"
     environment:
@@ -259,135 +400,13 @@ services:
       - CHAIN_ID=56
       - NETWORK=BNB
   xrp-api:
-    image: ${REGISTRY_URL}/blockchain-api:${DEV_IMAGE_TAG}
-    restart: always
+    <<: *blockchain-api
     ports:
       - "127.0.0.1:3010:80"
     environment:
       - NETWORK=XRP
-  btc-extractor:
-    image: ${REGISTRY_URL}/extractor:${DEV_IMAGE_TAG}
-    restart: always
-    environment:
-      - BLOCKCHAIN_API_URL=http://btc-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - GATEWAY_QUEUE=gateway-requests
-      - WALLET_QUEUE=btc-wallets
-    depends_on:
-      - rabbit
-      - btc-api
-      - gateway-private
-  ltc-extractor:
-    image: ${REGISTRY_URL}/extractor:${DEV_IMAGE_TAG}
-    restart: always
-    environment:
-      - BLOCKCHAIN_API_URL=http://ltc-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - GATEWAY_QUEUE=gateway-requests
-      - WALLET_QUEUE=ltc-wallets
-    depends_on:
-      - rabbit
-      - ltc-api
-      - gateway-private
-  doge-extractor:
-    image: ${REGISTRY_URL}/extractor:${DEV_IMAGE_TAG}
-    restart: always
-    environment:
-      - BLOCKCHAIN_API_URL=http://doge-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - GATEWAY_QUEUE=gateway-requests
-      - WALLET_QUEUE=doge-wallets
-    depends_on:
-      - rabbit
-      - doge-api
-      - gateway-private
-  dash-extractor:
-    image: ${REGISTRY_URL}/extractor:${DEV_IMAGE_TAG}
-    restart: always
-    environment:
-      - BLOCKCHAIN_API_URL=http://dash-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - GATEWAY_QUEUE=gateway-requests
-      - WALLET_QUEUE=dash-wallets
-    depends_on:
-      - rabbit
-      - dash-api
-      - gateway-private
-  bch-extractor:
-    image: ${REGISTRY_URL}/extractor:${DEV_IMAGE_TAG}
-    restart: always
-    environment:
-      - BLOCKCHAIN_API_URL=http://bch-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - GATEWAY_QUEUE=gateway-requests
-      - WALLET_QUEUE=bch-wallets
-    depends_on:
-      - rabbit
-      - bch-api
-      - gateway-private
-  eth-extractor:
-    image: ${REGISTRY_URL}/extractor:${DEV_IMAGE_TAG}
-    restart: always
-    environment:
-      - BLOCKCHAIN_API_URL=http://eth-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - GATEWAY_QUEUE=gateway-requests
-      - WALLET_QUEUE=eth-wallets
-    depends_on:
-      - rabbit
-      - eth-api
-      - gateway-private
-  zec-extractor:
-    image: ${REGISTRY_URL}/extractor:${DEV_IMAGE_TAG}
-    restart: always
-    environment:
-      - BLOCKCHAIN_API_URL=http://zec-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - GATEWAY_QUEUE=gateway-requests
-      - WALLET_QUEUE=zec-wallets
-    depends_on:
-      - rabbit
-      - zec-api
-      - gateway-private
-  trx-extractor:
-    image: ${REGISTRY_URL}/extractor:${DEV_IMAGE_TAG}
-    restart: always
-    environment:
-      - BLOCKCHAIN_API_URL=http://trx-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - GATEWAY_QUEUE=gateway-requests
-      - WALLET_QUEUE=trx-wallets
-    depends_on:
-      - rabbit
-      - trx-api
-      - gateway-private
-  bnb-extractor:
-    image: ${REGISTRY_URL}/extractor:${DEV_IMAGE_TAG}
-    restart: always
-    environment:
-      - BLOCKCHAIN_API_URL=http://bnb-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - GATEWAY_QUEUE=gateway-requests
-      - WALLET_QUEUE=bnb-wallets
-    depends_on:
-      - rabbit
-      - bnb-api
-      - gateway-private
-  xrp-extractor:
-    image: ${REGISTRY_URL}/extractor:${DEV_IMAGE_TAG}
-    restart: always
-    environment:
-      - BLOCKCHAIN_API_URL=http://xrp-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - GATEWAY_QUEUE=gateway-requests
-      - WALLET_QUEUE=xrp-wallets
-    depends_on:
-      - rabbit
-      - xrp-api
-      - gateway-private
   btc-requestor:
-    image: ${REGISTRY_URL}/blockchain-requestor:${DEV_IMAGE_TAG}
-    restart: always
+    <<: *blockchain-requestor
     environment:
       - BLOCKCHAIN_API_URL=http://btc-api/
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
@@ -397,8 +416,7 @@ services:
       - rabbit
       - btc-api
   ltc-requestor:
-    image: ${REGISTRY_URL}/blockchain-requestor:${DEV_IMAGE_TAG}
-    restart: always
+    <<: *blockchain-requestor
     environment:
       - BLOCKCHAIN_API_URL=http://ltc-api/
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
@@ -408,8 +426,7 @@ services:
       - rabbit
       - ltc-api
   doge-requestor:
-    image: ${REGISTRY_URL}/blockchain-requestor:${DEV_IMAGE_TAG}
-    restart: always
+    <<: *blockchain-requestor
     environment:
       - BLOCKCHAIN_API_URL=http://doge-api/
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
@@ -419,8 +436,7 @@ services:
       - rabbit
       - doge-api
   dash-requestor:
-    image: ${REGISTRY_URL}/blockchain-requestor:${DEV_IMAGE_TAG}
-    restart: always
+    <<: *blockchain-requestor
     environment:
       - BLOCKCHAIN_API_URL=http://dash-api/
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
@@ -430,8 +446,7 @@ services:
       - rabbit
       - dash-api
   bch-requestor:
-    image: ${REGISTRY_URL}/blockchain-requestor:${DEV_IMAGE_TAG}
-    restart: always
+    <<: *blockchain-requestor
     environment:
       - BLOCKCHAIN_API_URL=http://bch-api/
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
@@ -441,8 +456,7 @@ services:
       - rabbit
       - bch-api
   eth-requestor:
-    image: ${REGISTRY_URL}/blockchain-requestor:${DEV_IMAGE_TAG}
-    restart: always
+    <<: *blockchain-requestor
     environment:
       - BLOCKCHAIN_API_URL=http://eth-api/
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
@@ -454,8 +468,7 @@ services:
       - rabbit
       - eth-api
   zec-requestor:
-    image: ${REGISTRY_URL}/blockchain-requestor:${DEV_IMAGE_TAG}
-    restart: always
+    <<: *blockchain-requestor
     environment:
       - BLOCKCHAIN_API_URL=http://zec-api/
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
@@ -465,8 +478,7 @@ services:
       - rabbit
       - zec-api
   trx-requestor:
-    image: ${REGISTRY_URL}/blockchain-requestor:${DEV_IMAGE_TAG}
-    restart: always
+    <<: *blockchain-requestor
     environment:
       - BLOCKCHAIN_API_URL=http://trx-api/
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
@@ -478,8 +490,7 @@ services:
       - rabbit
       - trx-api
   bnb-requestor:
-    image: ${REGISTRY_URL}/blockchain-requestor:${DEV_IMAGE_TAG}
-    restart: always
+    <<: *blockchain-requestor
     environment:
       - BLOCKCHAIN_API_URL=http://bnb-api/
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
@@ -491,8 +502,7 @@ services:
       - rabbit
       - bnb-api
   xrp-requestor:
-    image: ${REGISTRY_URL}/blockchain-requestor:${DEV_IMAGE_TAG}
-    restart: always
+    <<: *blockchain-requestor
     environment:
       - BLOCKCHAIN_API_URL=http://xrp-api/
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
@@ -502,8 +512,7 @@ services:
       - rabbit
       - xrp-api
   btc-detector:
-    image: ${REGISTRY_URL}/detector:${DEV_IMAGE_TAG}
-    restart: always
+    <<: *detector
     environment:
       - BLOCKCHAIN_API_URL=http://btc-api
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
@@ -516,8 +525,7 @@ services:
       - redis
       - btc-api
   doge-detector:
-    image: ${REGISTRY_URL}/detector:${DEV_IMAGE_TAG}
-    restart: always
+    <<: *detector
     environment:
       - BLOCKCHAIN_API_URL=http://doge-api
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
@@ -530,8 +538,7 @@ services:
       - redis
       - doge-api
   ltc-detector:
-    image: ${REGISTRY_URL}/detector:${DEV_IMAGE_TAG}
-    restart: always
+    <<: *detector
     environment:
       - BLOCKCHAIN_API_URL=http://ltc-api
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
@@ -544,8 +551,7 @@ services:
       - redis
       - ltc-api
   bch-detector:
-    image: ${REGISTRY_URL}/detector:${DEV_IMAGE_TAG}
-    restart: always
+    <<: *detector
     environment:
       - BLOCKCHAIN_API_URL=http://bch-api
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
@@ -558,8 +564,7 @@ services:
       - redis
       - bch-api
   dash-detector:
-    image: ${REGISTRY_URL}/detector:${DEV_IMAGE_TAG}
-    restart: always
+    <<: *detector
     environment:
       - BLOCKCHAIN_API_URL=http://dash-api
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
@@ -572,8 +577,7 @@ services:
       - redis
       - dash-api
   eth-detector:
-    image: ${REGISTRY_URL}/detector:${DEV_IMAGE_TAG}
-    restart: always
+    <<: *detector
     environment:
       - BLOCKCHAIN_API_URL=http://eth-api
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
@@ -586,8 +590,7 @@ services:
       - redis
       - eth-api
   bnb-detector:
-    image: ${REGISTRY_URL}/detector:${DEV_IMAGE_TAG}
-    restart: always
+    <<: *detector
     environment:
       - BLOCKCHAIN_API_URL=http://bnb-api
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
@@ -600,8 +603,7 @@ services:
       - redis
       - bnb-api
   trx-detector:
-    image: ${REGISTRY_URL}/detector:${DEV_IMAGE_TAG}
-    restart: always
+    <<: *detector
     environment:
       - BLOCKCHAIN_API_URL=http://trx-api
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
@@ -614,8 +616,7 @@ services:
       - redis
       - trx-api
   xrp-detector:
-    image: ${REGISTRY_URL}/detector:${DEV_IMAGE_TAG}
-    restart: always
+    <<: *detector
     environment:
       - BLOCKCHAIN_API_URL=http://xrp-api
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
@@ -627,39 +628,113 @@ services:
       - rabbit
       - redis
       - xrp-api
-  scheduler:
-    image: ${REGISTRY_URL}/scheduler:${DEV_IMAGE_TAG}
-    restart: always
+  btc-extractor:
+    <<: *extractor
     environment:
-      - GATEWAY_URL=http://gateway-private:8080
-      - BROKER_URL=redis://redis:6379/0
-    depends_on:
-      - redis
-      - gateway-private
-  binance-api:
-    image: ${REGISTRY_URL}/binance-api:${DEV_IMAGE_TAG}
-    restart: always
-    ports:
-      - "127.0.0.1:3000:80"
-    environment:
-      - API_KEY=${BINANCE_API_KEY?}
-      - SECRET_KEY=${BINANCE_SECRET_KEY?}
-      - TEST_API_KEY=${BINANCE_TEST_API_KEY}
-      - TEST_SECRET_KEY=${BINANCE_TEST_SECRET_KEY}
-      - AVAILABLE_CURRENCIES="BTCUSDT"
-  hooker:
-    image: ${REGISTRY_URL}/hooker:${DEV_IMAGE_TAG}
-    restart: always
-    environment:
+      - BLOCKCHAIN_API_URL=http://btc-api
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=hooks
-  gateway-requestor:
-    image: ${REGISTRY_URL}/gateway-requestor:${DEV_IMAGE_TAG}
-    restart: always
-    environment:
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - QUEUE=gateway-requests
-      - GATEWAY_URL=http://gateway-private:8080
+      - GATEWAY_QUEUE=gateway-requests
+      - WALLET_QUEUE=btc-wallets
     depends_on:
       - rabbit
+      - btc-api
+      - gateway-private
+  ltc-extractor:
+    <<: *extractor
+    environment:
+      - BLOCKCHAIN_API_URL=http://ltc-api
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - GATEWAY_QUEUE=gateway-requests
+      - WALLET_QUEUE=ltc-wallets
+    depends_on:
+      - rabbit
+      - ltc-api
+      - gateway-private
+  doge-extractor:
+    <<: *extractor
+    environment:
+      - BLOCKCHAIN_API_URL=http://doge-api
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - GATEWAY_QUEUE=gateway-requests
+      - WALLET_QUEUE=doge-wallets
+    depends_on:
+      - rabbit
+      - doge-api
+      - gateway-private
+  dash-extractor:
+    <<: *extractor
+    environment:
+      - BLOCKCHAIN_API_URL=http://dash-api
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - GATEWAY_QUEUE=gateway-requests
+      - WALLET_QUEUE=dash-wallets
+    depends_on:
+      - rabbit
+      - dash-api
+      - gateway-private
+  bch-extractor:
+    <<: *extractor
+    environment:
+      - BLOCKCHAIN_API_URL=http://bch-api
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - GATEWAY_QUEUE=gateway-requests
+      - WALLET_QUEUE=bch-wallets
+    depends_on:
+      - rabbit
+      - bch-api
+      - gateway-private
+  eth-extractor:
+    <<: *extractor
+    environment:
+      - BLOCKCHAIN_API_URL=http://eth-api
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - GATEWAY_QUEUE=gateway-requests
+      - WALLET_QUEUE=eth-wallets
+    depends_on:
+      - rabbit
+      - eth-api
+      - gateway-private
+  zec-extractor:
+    <<: *extractor
+    environment:
+      - BLOCKCHAIN_API_URL=http://zec-api
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - GATEWAY_QUEUE=gateway-requests
+      - WALLET_QUEUE=zec-wallets
+    depends_on:
+      - rabbit
+      - zec-api
+      - gateway-private
+  trx-extractor:
+    <<: *extractor
+    environment:
+      - BLOCKCHAIN_API_URL=http://trx-api
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - GATEWAY_QUEUE=gateway-requests
+      - WALLET_QUEUE=trx-wallets
+    depends_on:
+      - rabbit
+      - trx-api
+      - gateway-private
+  bnb-extractor:
+    <<: *extractor
+    environment:
+      - BLOCKCHAIN_API_URL=http://bnb-api
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - GATEWAY_QUEUE=gateway-requests
+      - WALLET_QUEUE=bnb-wallets
+    depends_on:
+      - rabbit
+      - bnb-api
+      - gateway-private
+  xrp-extractor:
+    <<: *extractor
+    environment:
+      - BLOCKCHAIN_API_URL=http://xrp-api
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - GATEWAY_QUEUE=gateway-requests
+      - WALLET_QUEUE=xrp-wallets
+    depends_on:
+      - rabbit
+      - xrp-api
       - gateway-private

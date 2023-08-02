@@ -75,37 +75,39 @@ provider_router.register("networks", ProviderNetworkViewSet, basename="provider_
 urlpatterns: list[URLPattern | URLResolver]
 urlpatterns = []
 
+if GATEWAY_TYPE == "PRIVATE":
+    urlpatterns += [
+        path("", include(private_router.urls)),
+    ]
+if GATEWAY_TYPE == "PUBLIC":
+    urlpatterns += [
+        path("", include(public_router.urls)),
+    ]
+if GATEWAY_TYPE == "SELF":
+    urlpatterns += [
+        path("", include(self_router.urls)),
+    ]
+if GATEWAY_TYPE == "PROVIDER":
+    urlpatterns += [
+        path("", include(provider_router.urls)),
+    ]
+if GATEWAY_TYPE == "ADMIN":
+    urlpatterns += [
+        path("", admin.site.urls),
+    ]
+if GATEWAY_TYPE == "AUTH":
+    urlpatterns += [
+        path("", include("django.contrib.auth.urls")),
+    ]
+if GATEWAY_TYPE == "FRONTEND":
+    urlpatterns += [
+        path("", include("backend.srvs.gateway.gateway.frontend.urls")),
+    ]
 if GATEWAY_TYPE == "HEALTH":
     urlpatterns += [
         path("liveness/", liveness),
         path("ht/", include("health_check.urls", namespace="health_check")),
     ]
-if GATEWAY_TYPE == "PRIVATE":
-    urlpatterns += [
-        path("_api/", include(private_router.urls)),
-    ]
-if GATEWAY_TYPE == "PUBLIC":
-    urlpatterns += [
-        path("api/", include(public_router.urls)),
-        path("self/", include(self_router.urls)),
-        # TODO: remove these URL in enw version
-        path("", include("backend.srvs.gateway.gateway.frontend.urls")),
-        path("", include("django.contrib.auth.urls")),
-    ]
-if GATEWAY_TYPE == "PROVIDER":
-    urlpatterns += [
-        path("provider/", include(provider_router.urls)),
-    ]
-if GATEWAY_TYPE == "ADMIN":
-    urlpatterns += [
-        path("admin/", admin.site.urls),
-    ]
-if GATEWAY_TYPE == "FRONTEND":
-    urlpatterns += [
-        path("", include("backend.srvs.gateway.gateway.frontend.urls")),
-        path("", include("django.contrib.auth.urls")),
-    ]
-
 if GATEWAY_TYPE == "TEST":
     urlpatterns += [
         path("liveness/", liveness),
