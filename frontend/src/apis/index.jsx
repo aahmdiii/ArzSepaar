@@ -86,12 +86,16 @@ export const getInvoicesList = (
   offset,
   reference,
   orderId,
+  greaterThan,
+  lessThan,
 ) => axios
   .get(GET_INVOICES(
     limit || '',
     offset || '',
     reference || '',
     orderId || '',
+    greaterThan || '',
+    lessThan || '',
   ), { withCredentials: true })
   .then((res) => res.data)
   .catch((err) => {

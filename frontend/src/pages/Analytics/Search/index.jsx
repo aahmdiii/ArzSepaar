@@ -2,10 +2,18 @@ import React, { useState } from 'react';
 import { Button } from '@mui/material';
 import moment from 'moment';
 import styles from './index.module.scss';
+import DateRangePicker from '../../../components/DateRangePicker';
 
 export default function Search({
   children, setSince, setTypeUnit, setUntil,
 }) {
+  const [calc, setCalc] = useState([{
+    startDate: new Date(),
+    endDate: new Date(),
+    key: 'selection',
+    color: 'var(--accent-color)',
+  }]);
+  const [showCalc, setShowCalc] = useState(false);
   const [timeUnit, setTimeUnit] = useState('month');
   const date = moment.now();
   const month = () => {
@@ -38,9 +46,23 @@ export default function Search({
     setTypeUnit('month');
     setTimeUnit('years');
   };
+
+  const calcOpener = () => {
+    setShowCalc(true);
+  };
+
+  const calcOnAcceptHandler = () => {
+    setShowCalc(false);
+    setUntil(moment(calc[0].endDate).format('YYYY-MM-DD'));
+    setSince(moment(calc[0].startDate).format('YYYY-MM-DD'));
+    setTypeUnit('day');
+    setTimeUnit('moz');
+  };
+
   return (
     <div className={styles.filter}>
       <div className={styles.filterSection}>
+        <Button variant="contained" color="greenBtn" onClick={calcOpener}>Calendar</Button>
         <Button variant="outlined" color={timeUnit === 'week' ? 'success' : 'grey'} onClick={week}>This week</Button>
         <Button variant="outlined" color={timeUnit === 'month' ? 'success' : 'grey'} onClick={month}>This month</Button>
         <Button variant="outlined" color={timeUnit === 'year' ? 'success' : 'grey'} onClick={years}>This year</Button>
@@ -54,13 +76,20 @@ export default function Search({
           </Button>
           <div className={styles.mobileChildren}>
             {children}
-
           </div>
         </div>
       </div>
       <div className={styles.children}>
         {children}
       </div>
+      <DateRangePicker
+        state={calc}
+        setState={setCalc}
+        open={showCalc}
+        handleCloseModal={() => setShowCalc(false)}
+        setModalOpen={() => setShowCalc(true)}
+        onAccept={calcOnAcceptHandler}
+      />
     </div>
   );
 }
