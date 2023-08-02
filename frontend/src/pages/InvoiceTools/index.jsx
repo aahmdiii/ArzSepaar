@@ -26,6 +26,7 @@ import { ReactComponent as NotFoundData } from '../../media/svg/not-found-data.s
 import { ReactComponent as ExportIcon } from '../../media/svg/green-download.svg';
 import ExportExcel from '../../components/ExportExcel';
 import ExportPdf from '../../components/ExportPdf';
+import DateRangePicker from '../../components/DateRangePicker';
 
 const titles = {
   id: 'Payment Id',
@@ -95,6 +96,13 @@ const StyledText = styled('span')({
 });
 
 export default function InvoiceTools() {
+  const [date, setDate] = useState([{
+    startDate: new Date(),
+    endDate: new Date(),
+    key: 'selection',
+    color: 'var(--accent-color)',
+  }]);
+  const [showDatePicker, setShowDatePicker] = useState(false);
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
   const [rowsForMobile, setRowsForMobile] = useState();
@@ -114,6 +122,8 @@ export default function InvoiceTools() {
     offset,
     invoiceReference,
     orderID,
+    greaterThan,
+    lessThan,
   ) => {
     setLoading(true);
     getInvoicesList(
@@ -121,6 +131,8 @@ export default function InvoiceTools() {
       offset,
       invoiceReference,
       orderID,
+      greaterThan,
+      lessThan,
     ).then((res) => {
       setInvoiceList([]);
       const dataForTransactionList = res.results.map((f) => ({
@@ -164,6 +176,7 @@ export default function InvoiceTools() {
     }));
     setTargetInvoiceTools(objectForModal);
   };
+
   const handleChangePage = (event, newPage) => {
     setLoading(true);
     const limit = 10;
@@ -184,12 +197,23 @@ export default function InvoiceTools() {
     }));
   };
 
+  const getStartDate = () => {
+    if (date[0].startDate !== 'NaN') {
+      return moment(date[0].startDate).format('YYYY-MM-DD');
+    }
+    return moment(date[0].endDate).format('YYYY-MM-DD');
+  };
+
+  const getEndDate = () => moment(date[0].endDate).format('YYYY-MM-DD');
+
   const filterApply = () => {
     getInvoiceTools(
       10,
       0,
       inputValues.invoiceReference.toLowerCase(),
       inputValues.orderID,
+      getStartDate(),
+      getEndDate(),
     );
   };
 
@@ -201,6 +225,10 @@ export default function InvoiceTools() {
 
   const handleMenuClose = () => {
     setAnchorEl(null);
+  };
+
+  const datePickerOnAcceptHandler = () => {
+    setShowDatePicker(false);
   };
 
   return (
@@ -236,6 +264,19 @@ export default function InvoiceTools() {
                   <Grid container spacing={2}>
                     <CustomInput placeHolder="Reference" label="input test" value={inputValues.invoiceReference} onChange={(value) => handleInputChange('invoiceReference', value)} />
                     <CustomInput placeHolder="Order ID" label="input test" value={inputValues.orderID} onChange={(value) => handleInputChange('orderID', value)} />
+                    <Button
+                      variant="contained"
+                      color="greenBtn"
+                      size="small"
+                      onClick={() => {
+                        setShowDatePicker(true);
+                      }}
+                      style={{
+                        marginLeft: '16px',
+                      }}
+                    >
+                      Calendar
+                    </Button>
                   </Grid>
                   <Box
                     sx={{
@@ -328,6 +369,13 @@ export default function InvoiceTools() {
           )}
         </div>
       )}
+      <DateRangePicker
+        open={showDatePicker}
+        handleCloseModal={() => setShowDatePicker(false)}
+        state={date}
+        setState={setDate}
+        onAccept={datePickerOnAcceptHandler}
+      />
       <ToastContainer hideProgressBar closeButton={false} />
     </div>
   );

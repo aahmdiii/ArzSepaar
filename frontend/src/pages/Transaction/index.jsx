@@ -14,6 +14,7 @@ import {
   Typography,
   Button,
 } from '@mui/material';
+import moment from 'moment/moment';
 import { getTransactionList } from '../../apis';
 import Transactions from '../Panel/PanelContent/Transactions';
 import Table from '../../components/CustomizedTable';
@@ -28,6 +29,7 @@ import { ReactComponent as NotFoundData } from '../../media/svg/not-found-data.s
 import { ReactComponent as ExportIcon } from '../../media/svg/green-download.svg';
 import ExportExcel from '../../components/ExportExcel';
 import ExportPdf from '../../components/ExportPdf';
+import DateRangePicker from '../../components/DateRangePicker';
 
 const titles = {
   id: 'Payment Id',
@@ -95,6 +97,13 @@ const StyledText = styled('span')({
 });
 
 export default function TransactionTable() {
+  const [date, setDate] = useState([{
+    startDate: new Date(),
+    endDate: new Date(),
+    key: 'selection',
+    color: 'var(--accent-color)',
+  }]);
+  const [datePickerModalShow, setDatePickerModalShow] = useState(false);
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
   const [rowsForMobile, setRowsForMobile] = useState();
@@ -113,6 +122,9 @@ export default function TransactionTable() {
     payinHash: '',
     payinAddress: '',
   });
+  const dateOnAcceptHandleDatePicker = () => {
+    setDatePickerModalShow(false);
+  };
   const getTransaction = (
     limit,
     offset,
@@ -123,6 +135,8 @@ export default function TransactionTable() {
     currency,
     fixedRate,
     paidByUser,
+    greaterThan,
+    lessThan,
   ) => {
     setLoading(true);
     getTransactionList(
@@ -135,6 +149,8 @@ export default function TransactionTable() {
       currency,
       fixedRate,
       paidByUser,
+      greaterThan,
+      lessThan,
     ).then((res) => {
       setTransactionList([]);
       const dataForTransactionList = res.results.map((f) => ({
@@ -201,6 +217,16 @@ export default function TransactionTable() {
       [inputName]: value,
     }));
   };
+
+  const getStartDate = () => {
+    if (date[0].startDate !== 'NaN') {
+      return moment(date[0].startDate).format('YYYY-MM-DD');
+    }
+    return moment(date[0].endDate).format('YYYY-MM-DD');
+  };
+
+  const getEndDate = () => moment(date[0].endDate).format('YYYY-MM-DD');
+
   const filterApply = () => {
     getTransaction(
       10,
@@ -212,6 +238,8 @@ export default function TransactionTable() {
       inputValues.fixedRate,
       inputValues.currencies,
       inputValues.paidByUser,
+      getStartDate(),
+      getEndDate(),
     );
   };
 
@@ -275,6 +303,19 @@ export default function TransactionTable() {
                   value={inputValues.paidByUser}
                   onChange={(value) => handleInputChange('paidByUser', value)}
                 />
+                <Button
+                  variant="contained"
+                  value="DatePicker"
+                  color="greenBtn"
+                  onClick={() => {
+                    setDatePickerModalShow(true);
+                  }}
+                  style={{
+                    marginLeft: '16px',
+                  }}
+                >
+                  Calendar
+                </Button>
               </Grid>
               <Box
                 sx={{
@@ -381,6 +422,13 @@ export default function TransactionTable() {
         />
       </Stack>
       )}
+      <DateRangePicker
+        open={datePickerModalShow}
+        handleCloseModal={setDatePickerModalShow}
+        state={date}
+        setState={setDate}
+        onAccept={dateOnAcceptHandleDatePicker}
+      />
     </div>
   );
 }

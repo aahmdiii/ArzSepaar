@@ -113,6 +113,8 @@ export const getTransactionList = (
   currency,
   fixedRate,
   paidByUser,
+  greaterThan,
+  lessThan,
 ) => axios
   .get(TRANSACTION_LIST(
     limit,
@@ -124,6 +126,8 @@ export const getTransactionList = (
     currency || '',
     fixedRate || '',
     paidByUser || '',
+    greaterThan || '',
+    lessThan || '',
   ), { withCredentials: true })
   .then((res) => res.data)
   .catch((err) => {
