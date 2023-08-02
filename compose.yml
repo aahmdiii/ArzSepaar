@@ -1,39 +1,44 @@
 version: "3.8"
 
-x-gateway: &gateway
-  image: ${REGISTRY_URL}/gateway:${DEV_IMAGE_TAG}
+x-common: &common
   restart: always
+  networks:
+    - zion-overlay
+
+x-gateway: &gateway
+  <<: *common
+  image: ${REGISTRY_URL}/gateway:${DEV_IMAGE_TAG}
   depends_on:
     - postgres
     - rabbit
 
 x-blockchain-api: &blockchain-api
+  <<: *common
   image: ${REGISTRY_URL}/blockchain-api:${DEV_IMAGE_TAG}
-  restart: always
 
 x-blockchain-requestor: &blockchain-requestor
+  <<: *common
   image: ${REGISTRY_URL}/blockchain-requestor:${DEV_IMAGE_TAG}
-  restart: always
 
 x-extractor: &extractor
+  <<: *common
   image: ${REGISTRY_URL}/extractor:${DEV_IMAGE_TAG}
-  restart: always
 
 x-detector: &detector
+  <<: *common
   image: ${REGISTRY_URL}/detector:${DEV_IMAGE_TAG}
-  restart: always
 
 services:
   redis:
+    <<: *common
     image: redis:7.0-alpine3.16
-    restart: always
     ports:
       - "127.0.0.1:6379:6379"
     volumes:
       - /tmp/redis:/data
   rabbit:
+    <<: *common
     image: rabbitmq:3.10-management-alpine
-    restart: always
     hostname: alpha
     ports:
       - "127.0.0.1:5672:5672"
@@ -41,8 +46,8 @@ services:
     volumes:
       - /tmp/rabbitmq:/var/lib/rabbitmq
   postgres:
+    <<: *common
     image: postgres:15.3-alpine3.18
-    restart: always
     environment:
       - POSTGRES_USER=${DATABASES_USER?}
       - POSTGRES_PASSWORD=${DATABASES_PASSWORD?}
@@ -54,7 +59,6 @@ services:
   migrate:
     <<: *gateway
     command: [ "/bin/bash", "-c", "bin/manage.pex migrate" ]
-    restart: no
     environment:
       - DEBUG=${DEBUG:-false}
       - DISABLE_WITHDRAW=${DEBUG:-false}
@@ -79,8 +83,8 @@ services:
       - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
       - BINANCE_QUEUE=binance-requests
   scheduler:
+    <<: *common
     image: ${REGISTRY_URL}/scheduler:${DEV_IMAGE_TAG}
-    restart: always
     environment:
       - GATEWAY_URL=http://gateway-private:8080
       - BROKER_URL=redis://redis:6379/0
@@ -88,19 +92,19 @@ services:
       - redis
       - gateway-private
   hooker:
+    <<: *common
     image: ${REGISTRY_URL}/hooker:${DEV_IMAGE_TAG}
-    restart: always
     environment:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
       - QUEUE=hooks
   static-api:
+    <<: *common
     image: ${REGISTRY_URL}/static-api:${DEV_IMAGE_TAG}
-    restart: always
     ports:
       - "127.0.0.1:8000:80"
   binance-api:
+    <<: *common
     image: ${REGISTRY_URL}/binance-api:${DEV_IMAGE_TAG}
-    restart: always
     ports:
       - "127.0.0.1:5000:80"
     environment:
@@ -111,7 +115,6 @@ services:
       - AVAILABLE_CURRENCIES="BTCUSDT"
   gateway-requestor:
     image: ${REGISTRY_URL}/gateway-requestor:${DEV_IMAGE_TAG}
-    restart: always
     environment:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
       - QUEUE=gateway-requests
@@ -756,3 +759,6 @@ services:
       - rabbit
       - xrp-api
       - gateway-private
+
+networks:
+  zion-overlay:
