@@ -2,21 +2,21 @@ import store from '../redux/store';
 
 function getRestBase() {
   if (!process.env.NODE_ENV || process.env.NODE_ENV === 'development') {
-    return 'https://dev-zion.devastation.ru/self';
+    return 'https://dev-zion-api.devastation.ru/';
   }
-  return `${document.location.origin}/self`;
+  return `${document.location.origin}/`;
 }
 
 function getPublicBase() {
   if (!process.env.NODE_ENV || process.env.NODE_ENV === 'development') {
-    return 'https://dev-zion.devastation.ru/api';
+    return 'https://dev-zion-api.devastation.ru/';
   }
   return `${document.location.origin}/api`;
 }
 
 function getPrivateBase() {
   if (!process.env.NODE_ENV || process.env.NODE_ENV === 'development') {
-    return 'https://dev-zion.devastation.ru/_api';
+    return 'https://dev-zion-api.devastation.ru/';
   }
   return `${document.location.origin}/_api`;
 }
@@ -35,7 +35,7 @@ export const TRANSACTIONS = (address) => `${BASE_URL()}/deposits/?payment=${addr
 export const TRANSACTION_LIST = (limit, offset, invoiceReference, payinAddress, payinHash, invoiceStatus, fixedRate, currency, paidByUser, greaterThan, lessThan) => `${BASE_URL()}/payments/?limit=${limit}&offset=${offset}
 &invoice__reference__icontains=${invoiceReference}&address__icontains=${payinAddress}&transactions__transaction_hash__icontains=${payinHash}&status=${invoiceStatus}&currency__coin__code=${currency}
 &fixed_rate=${fixedRate}&fee_paid_by_user=${paidByUser}&ordering=-&created_at__gt=${greaterThan}&created_at__lt=${lessThan}`;
-export const GET_INVOICES = (limit, offset, reference, orderId, greaterThan, lessThan) => `${BASE_URL()}/invoices/?limit=${limit}&offset=${offset}
+export const GET_INVOICES = (limit, offset, reference, orderId, greaterThan, lessThan) => `${BASE_URL()}/shops/${getShopId()}/invoices/?limit=${limit}&offset=${offset}
 &reference__icontains=${reference}&order_id__icontains=${orderId}&ordering=-&created_at__gt=${greaterThan}&created_at__lt=${lessThan}`;
 export const NETWORK_PERCENTAGE = (gt) => `${BASE_URL()}/shops/${getShopId()}/network-percentage/?ordering=-created_at__gt=${gt}`;
 export const NETWORK_PERCENTAGE_ANALYTICS = (since, until) => `${BASE_URL()}/shops/${getShopId()}/total-invoices-currency/?since=${since}&until=${until}`;

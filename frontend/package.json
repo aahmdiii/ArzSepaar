@@ -17,6 +17,7 @@
     "echarts-for-react": "^3.0.2",
     "file-saver": "^2.0.5",
     "html2canvas": "^1.4.1",
+    "i18n": "^0.15.1",
     "i18next": "^23.4.1",
     "include-media": "^1.4.10",
     "js-cookie": "^3.0.1",
