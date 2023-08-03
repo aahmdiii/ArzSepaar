@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@mui/material';
 import moment from 'moment';
 import styles from './index.module.scss';
@@ -59,20 +60,22 @@ export default function Search({
     setTimeUnit('moz');
   };
 
+  const { t } = useTranslation();
+
   return (
     <div className={styles.filter}>
       <div className={styles.filterSection}>
-        <Button variant="contained" color="greenBtn" onClick={calcOpener}>Calendar</Button>
-        <Button variant="outlined" color={timeUnit === 'week' ? 'success' : 'grey'} onClick={week}>This week</Button>
-        <Button variant="outlined" color={timeUnit === 'month' ? 'success' : 'grey'} onClick={month}>This month</Button>
-        <Button variant="outlined" color={timeUnit === 'year' ? 'success' : 'grey'} onClick={years}>This year</Button>
+        <Button variant="contained" color="greenBtn" onClick={calcOpener}>{t('global.calendar')}</Button>
+        <Button variant="outlined" color={timeUnit === 'week' ? 'success' : 'grey'} onClick={week}>{t('analytics.thisWeek')}</Button>
+        <Button variant="outlined" color={timeUnit === 'month' ? 'success' : 'grey'} onClick={month}>{t('analytics.thisMonth')}</Button>
+        <Button variant="outlined" color={timeUnit === 'year' ? 'success' : 'grey'} onClick={years}>{t('analytics.thisYear')}</Button>
         <div className={styles.buttonSection}>
           <Button
             variant="outlined"
             color={timeUnit === 'years' ? 'success' : 'grey'}
             onClick={allTimes}
           >
-            All time
+            {t('analytics.allTime')}
           </Button>
           <div className={styles.mobileChildren}>
             {children}

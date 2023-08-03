@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import styles from './index.module.scss';
 import PanelContentWidget from '../../components/PanelContentWidget';
@@ -13,6 +14,7 @@ import ChartComponent from './ChartCotainer';
 
 export default function Analytics() {
   const [selectedTab, setSelectedTab] = useState(PROVIDER_ANALYTICS_OPTIONS[0].value);
+  const { t } = useTranslation();
   const [type] = useState('Provider');
   const [data, setData] = useState([]);
   const [total, setTotal] = useState(0);
@@ -84,28 +86,29 @@ export default function Analytics() {
     <div className={styles.container}>
       <div className={styles.widgetWrapper}>
         <div className={styles.widgetWrapperSize}>
-          <PanelContentWidget title="Today" value={today} />
+          <PanelContentWidget title={t('analytics.today')} value={today} />
         </div>
         <div className={styles.widgetWrapperSize}>
-          <PanelContentWidget title="This week" value={lastWeek} />
+          <PanelContentWidget title={t('analytics.thisWeek')} value={lastWeek} />
         </div>
         <div className={styles.widgetWrapperSize}>
-          <PanelContentWidget title="This month" value={lastMonth} />
+          <PanelContentWidget title={t('analytics.thisMonth')} value={lastMonth} />
         </div>
         <div className={styles.widgetWrapperSize}>
-          <PanelContentWidget title="All time" value={total} />
+          <PanelContentWidget title={t('analytics.allTime')} value={total} />
         </div>
       </div>
       <div className={styles.bottomSection}>
         <div className={styles.textSection}>
           <span className={styles.title}>
-            Income analysis
+            {t('analytics.incomeAnalysis')}
           </span>
           <div className={styles.information}>
-            Here you can see detailed information about payments you received,
-            you can filter it by certain period of time
-            and switch between payment and currency statistics.
-            <span>&nbsp;Reed more about analytics.</span>
+            {t('analytics.seeDetailedInformation')}
+            <span>
+              &nbsp;
+              {t('analytics.reedAboutAnalytics')}
+            </span>
           </div>
         </div>
         <div className={styles.tabContainer}>

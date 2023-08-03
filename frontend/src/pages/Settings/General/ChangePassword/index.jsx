@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import PropTypes from 'prop-types';
 import { toast } from 'react-toastify';
 import { useDispatch } from 'react-redux';
@@ -24,6 +25,7 @@ export default function ChangePassword({
   const [shopPassword, setShopPassword] = useState('');
   const [shopName, setShopName] = useState('');
   const [isLocked, setLock] = useState(false);
+  const { t } = useTranslation();
 
   const getAllShops = () => {
     getShops().then((res) => {
@@ -67,11 +69,11 @@ export default function ChangePassword({
         handleClose={() => setIsOpen(false)}
       >
         <div>
-          <div className={styles.title}>{changeName ? 'Edit shop' : 'Enter password'}</div>
-          <div className={styles.caption}>New shop will be added to your account</div>
-          {changeName && <InputField value={shopName} setValue={setShopName} style={{ marginBottom: 7 }} placeholder="Your shop name" />}
-          <InputField value={shopPassword} setValue={setShopPassword} placeholder="Your current password" isPassword />
-          <Button fill title={defaultShop ? 'Submit' : 'Create shop'} style={{ marginTop: 20 }} onClick={onStatusChange} />
+          <div className={styles.title}>{changeName ? `${t('account.editShop')}` : `${t('account.enterPassword')}`}</div>
+          <div className={styles.caption}>{t('global.NewShopWillBeAdded')}</div>
+          {changeName && <InputField value={shopName} setValue={setShopName} style={{ marginBottom: 7 }} placeholder={t('account.yourShopName')} />}
+          <InputField value={shopPassword} setValue={setShopPassword} placeholder={t('global.currentPassword')} isPassword />
+          <Button fill title={defaultShop ? `${t('account.submit')}` : `${t('account.createShop')}`} style={{ marginTop: 20 }} onClick={onStatusChange} />
         </div>
       </Modal>
     </div>

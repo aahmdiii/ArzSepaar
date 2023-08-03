@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@mui/material';
 import { useSelector, useDispatch } from 'react-redux';
 import { ToastContainer } from 'react-toastify';
@@ -18,6 +19,7 @@ export default function AccountShop() {
   const [selectedShop, setSelectedShop] = useState(-1);
   const [changeName, setChangeName] = useState(false);
   const { defaultShop } = useSelector((state) => state.app);
+  const { t } = useTranslation();
 
   const addNewShop = () => {
     setNewShopModalIsOpen(true);
@@ -54,13 +56,13 @@ export default function AccountShop() {
       <div>
         <div className={`${styles.title}  ${!i.active && styles.disabledTitle}`}>{i.name}</div>
         <button id={i.name} type="button" className={styles.action} onClick={() => changeStatus(i, true)}>
-          Edit
+          {t('global.edit')}
         </button>
       </div>
       <div className={styles.optionsWrapper}>
         <div className={styles.option}>
           <div className={styles.itemTitle}>
-            {i?.active === true && 'Default'}
+            {i?.active === true && `${t('account.default')}`}
             {i?.id === defaultShop.id && <CheckCircle />}
             {
               (i?.id !== defaultShop.id && i?.active === true)
@@ -76,7 +78,7 @@ export default function AccountShop() {
           </div>
         </div>
         <div className={styles.option}>
-          <div className={styles.itemTitle}>Active</div>
+          <div className={styles.itemTitle}>{t('account.active')}</div>
           <ToggleSwitch
             id={Math.random()}
             item={i}
@@ -92,13 +94,11 @@ export default function AccountShop() {
     <div className={styles.container}>
       <div className={`${styles.cardWrapper} ${styles.columnar}`}>
         <div className={styles.description}>
-          Here you can control your existing shops. Choose the one which gonna be opened by
-          default when you login into your account, make them
-          inactive if you&apos;re no more using some of your shops or create new ones.
+          {t('account.controlYourExistingShops')}
         </div>
         <div className={styles.button}>
           <Button variant="contained" color="greenBtn" onClick={addNewShop}>
-            Add new shop
+            {t('global.addNewShop')}
           </Button>
         </div>
       </div>

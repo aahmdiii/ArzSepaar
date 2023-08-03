@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@mui/material';
 import PropTypes from 'prop-types';
 import { toast } from 'react-toastify';
@@ -21,6 +22,8 @@ export default function NewShop({ setIsOpen, open }) {
   const [shopNameValue, setShopNameValue] = useState('');
   const [shopPassword, setShopPassword] = useState('');
   const [isLocked, setLock] = useState(false);
+
+  const { t } = useTranslation();
 
   const getAllShops = () => {
     getShops().then((res) => {
@@ -61,12 +64,12 @@ export default function NewShop({ setIsOpen, open }) {
     <div>
       <Modal open={open} setModalOpen={setIsOpen} handleClose={() => setIsOpen(false)}>
         <div>
-          <div className={styles.title}>Add new shop</div>
-          <div className={styles.caption}>New shop will be added to your account</div>
-          <InputField value={shopNameValue} setValue={setShopNameValue} placeholder="Shop name" style={{ marginBottom: 10 }} />
-          <InputField value={shopPassword} setValue={setShopPassword} placeholder="Your current password" isPassword />
+          <div className={styles.title}>{t('global.addNewShop')}</div>
+          <div className={styles.caption}>{t('global.NewShopWillBeAdded')}</div>
+          <InputField value={shopNameValue} setValue={setShopNameValue} placeholder={t('global.shopName')} style={{ marginBottom: 10 }} />
+          <InputField value={shopPassword} setValue={setShopPassword} placeholder={t('global.currentPassword')} isPassword />
           <Button variant="contained" color="greenBtn" onClick={AddShopHandler}>
-            Create shop
+            {t('account.createShop')}
           </Button>
         </div>
       </Modal>

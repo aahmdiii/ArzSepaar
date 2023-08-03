@@ -1,17 +1,18 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { CoinColorsName } from '../../../configs/consts';
 import { IMG } from '../../../helpers/images';
 import BoxPercentage from '../../../components/BoxPercentage';
 import styles from './index.module.scss';
 
-const tableHead = [
-  { title: 'Currency', flex: 1.15 },
-  { title: 'Percent', flex: 2 },
-  { title: 'Sum', flex: 1 },
-];
-const Counter = { item: 1 };
-
 export default function Statistic({ data }) {
+  const { t } = useTranslation();
+  const tableHead = [
+    { title: `${t('analytics.currency')}`, flex: 1.15 },
+    { title: `${t('analytics.percent')}`, flex: 2 },
+    { title: `${t('analytics.sum')}`, flex: 1 },
+  ];
+  const Counter = { item: 1 };
   function textAlign(item) {
     if (item.title === 'Sum') {
       return 'end';

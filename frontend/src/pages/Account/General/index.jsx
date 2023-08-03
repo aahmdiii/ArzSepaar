@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@mui/material';
 import { ToastContainer, toast } from 'react-toastify';
 import InputField from '../../../components/InputField';
@@ -24,7 +25,7 @@ export default function General() {
   const [secValue, setSecValue] = useState('');
 
   const { mutate: getProfile, data: profile } = shopsApi.useGetProfile();
-
+  const { t } = useTranslation();
   const ModalOpenHandler = (i) => {
     selected = i;
     setModalOpen(true);
@@ -37,14 +38,15 @@ export default function General() {
   const onEditHandler = () => {
     if (locked) return;
 
-    const t = { ...profile };
-    if (value.length) t[selected.item1] = value;
-    if (selected.name === 'Name' && secValue.length) t[selected.item2] = secValue;
-    t.password = password;
+    const p = { ...profile };
+    if (value.length) p[selected.item1] = value;
+    if (selected.name === 'Name' && secValue.length) p[selected.item2] = secValue;
+    p.password = password;
     setPassword('');
     setLock(true);
-    updateWithPass(t).then((res) => {
+    updateWithPass(p).then((res) => {
       if (res?.status === 200) {
+        getProfile();
         notify(`${selected.name} changed successfully`);
       } else if (res.error) {
         notify(res.msg, false);
@@ -64,17 +66,17 @@ export default function General() {
   return (
     <div className={styles.container}>
       <div className={styles.top}>
-        <span className={styles.mainTitle}>Profile</span>
+        <span className={styles.mainTitle}>{t('account.profile')}</span>
         <span className={styles.text}>
-          Here you can change your personal information, it won&apos;t be shown to anyone
+          {t('account.changeYourPersonalInformation')}
         </span>
       </div>
       <div className={styles.separator} />
       <div className={styles.box}>
         <div style={{ flexWrap: 'wrap', wordWrap: 'break-word' }}>
           <Profile
-            title="Your Name"
-            text="This only visible for you"
+            title={t('account.yourName')}
+            text={t('account.visibleForYou')}
             ModalOpenHandler={() => ModalOpenHandler({ name: 'Name', item1: 'first_name', item2: 'last_name' })}
             data={`${profile?.data[0]?.last_name} ${profile?.data[0]?.last_name}`}
             id="emailButton"
@@ -85,8 +87,8 @@ export default function General() {
         <div style={{ flexWrap: 'wrap', wordWrap: 'break-word' }}>
           <div className={styles.settingTitle}>
             <Profile
-              title="Company"
-              text="This only visible for you"
+              title={t('account.company')}
+              text={t('account.visibleForYou')}
               ModalOpenHandler={() => ModalOpenHandler({ name: 'Company', item1: 'company', item2: '' })}
               data={profile?.data[0].company}
               id="emailButton"
@@ -96,8 +98,8 @@ export default function General() {
       </div>
       <div className={styles.box}>
         <Profile
-          title="Email"
-          text="This only visible for you"
+          title={t('account.email')}
+          text={t('account.visibleForYou')}
           ModalOpenHandler={() => ModalOpenHandler({ name: 'Email', item1: 'email', item2: '' })}
           data={profile?.data[0].email}
           id="emailButton"
@@ -105,8 +107,8 @@ export default function General() {
       </div>
       <div className={styles.box}>
         <Profile
-          title="Phone number"
-          text="This only visible for you"
+          title={t('account.phoneNumber')}
+          text={t('account.visibleForYou')}
           ModalOpenHandler={() => ModalOpenHandler({ name: 'Phone Number', item1: 'phone', item2: '' })}
           data={profile?.data[0].phone}
           id="phoneButton"
@@ -121,12 +123,12 @@ export default function General() {
           <div>
             <div className={styles.modalTitle}>{selected.name}</div>
             <div className={styles.modalDescription}>
-              {selected.name === 'Email' ? 'You will have to verify your email again if you decide to change it' : ''}
+              {selected.name === 'Email' ? `${t('account.verifyYourEmail')}` : ''}
             </div>
             <InputField
               value={profile[selected.item1]}
               setValue={setValue}
-              placeholder={selected?.item2 === 'last_name' ? 'First name' : selected.name}
+              placeholder={selected?.item2 === 'last_name' ? `${t('account.firstName')}` : selected.name}
               style={{ marginBottom: 10 }}
               isPassword={selected?.name === 'New Password'}
             />
@@ -134,13 +136,13 @@ export default function General() {
             <InputField
               value={profile[selected.item2]}
               setValue={setSecValue}
-              placeholder="Last name"
+              placeholder={t('account.lastName')}
               style={{ marginBottom: 10 }}
             />
             )}
-            <InputField value="" setValue={setPassword} placeholder="Your current password" isPassword />
+            <InputField value="" setValue={setPassword} placeholder={t('global.currentPassword')} isPassword />
             <Button variant="contained" color="greenBtn" onClick={onEditHandler}>
-              Save
+              {t('account.save')}
             </Button>
           </div>
         </Modal>
