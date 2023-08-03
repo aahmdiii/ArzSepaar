@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import Pagination from '@mui/material/Pagination';
+import moment from 'moment';
 import {
   Accordion,
   AccordionDetails,
@@ -15,9 +16,8 @@ import {
 } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import { ToastContainer } from 'react-toastify';
-import moment from 'moment';
+import TableDataInvoice from './components/TableDataInvoice';
 import { getInvoicesList } from '../../apis';
-import Table from '../../components/CustomizedTable';
 import BasicModal from '../../components/BasicModal';
 import CustomInput from '../../components/CustomInput/index';
 import InvoiceLink from '../InvoiceLink';
@@ -27,6 +27,7 @@ import { ReactComponent as ExportIcon } from '../../media/svg/green-download.svg
 import ExportExcel from '../../components/ExportExcel';
 import ExportPdf from '../../components/ExportPdf';
 import DateRangePicker from '../../components/DateRangePicker';
+import { shopsApi } from '../../services/_shops';
 
 const titles = {
   id: 'Payment Id',
@@ -79,7 +80,6 @@ const StyledRoot = styled('div')({
   border: '1px solid #e5e7eb',
   borderRadius: '12px',
 });
-
 const StyledResult = styled('div')({
   backgroundColor: '#D9F99D',
   color: '#65A30D',
@@ -103,85 +103,34 @@ export default function InvoiceTools() {
     color: 'var(--accent-color)',
   }]);
   const [showDatePicker, setShowDatePicker] = useState(false);
-  const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
-  const [rowsForMobile, setRowsForMobile] = useState();
-  const [invoiceList, setInvoiceList] = useState([]);
   const [pageCount, setPageCount] = useState();
-  const [informationModal, setInformationModal] = useState();
   const [openModal, setOpenModal] = useState(false);
   const [targetInvoiceTools, setTargetInvoiceTools] = useState();
-  const [totalCount, setTotalCount] = useState(0);
   const [inputValues, setInputValues] = useState({
     invoiceReference: '',
     orderID: '',
   });
 
-  const getInvoiceTools = (
-    limit,
-    offset,
-    invoiceReference,
-    orderID,
-    greaterThan,
-    lessThan,
-  ) => {
-    setLoading(true);
-    getInvoicesList(
-      limit,
-      offset,
-      invoiceReference,
-      orderID,
-      greaterThan,
-      lessThan,
-    ).then((res) => {
-      setInvoiceList([]);
-      const dataForTransactionList = res.results.map((f) => ({
-        reference: f.reference,
-        'order Id': f.order_id,
-        amount: `${f.amount} $`,
-        'Invoice Link': `${window.location.origin}/payment/?id=${f.id}`,
-        'Created at': moment.utc(new Date(f.created_at).toISOString()).format('D MMM YYYY, hh:mma'),
-      }));
-      const dataForMobile = res.results.map((f) => ({
-        reference: f.reference,
-        'order Id': f.order_id,
-        date: f.created_at.split('T')[0],
-      }));
-      setRowsForMobile(dataForMobile);
-      setTotalCount(res.count);
-      setPageCount(Math.ceil(res.count / 10));
-      setInvoiceList(dataForTransactionList);
-      setInformationModal(res.results);
-    }).catch((err) => {
-      console.log(err, 'err');
-    }).finally(() => {
-      setLoading(false);
+  const { mutate: getInvoices, data: listTable, isLoading: loading } = shopsApi.useGetInvoices();
+
+  const getInvoiceToolsList = (limit, offset, orderId, reference, startDate, endDate) => {
+    getInvoices({
+      params: {
+        limit,
+        offset,
+        order_id: orderId,
+        reference__icontains: reference,
+        created_at__gt: startDate,
+        created_at__lt: endDate,
+      },
     });
   };
   const [openCreateInvoice, setOpenCreateInvoice] = useState(false);
-
-  useEffect(() => {
-    getInvoiceTools(10, 0);
-  }, [openCreateInvoice]);
-
-  const handleAction = (row) => {
-    setOpenModal(true);
-    const filteredItems = informationModal.filter(
-      (item) => item.reference === row.reference,
-    );
-    headerTitleForModal = `Invoice ${filteredItems[0].reference}`;
-    const objectForModal = fieldOrder.map((field) => ({
-      title: titles[field],
-      value: filteredItems[0][field],
-    }));
-    setTargetInvoiceTools(objectForModal);
-  };
-
   const handleChangePage = (event, newPage) => {
-    setLoading(true);
     const limit = 10;
     const offset = (newPage - 1) * limit;
-    getInvoiceTools(
+    getInvoiceToolsList(
       limit,
       offset,
       inputValues.invoiceReference,
@@ -207,11 +156,11 @@ export default function InvoiceTools() {
   const getEndDate = () => moment(date[0].endDate).format('YYYY-MM-DDTHH:MM:SS.mmmmmmZ');
 
   const filterApply = () => {
-    getInvoiceTools(
+    getInvoiceToolsList(
       10,
       0,
-      inputValues.invoiceReference.toLowerCase(),
       inputValues.orderID,
+      inputValues.invoiceReference,
       getStartDate(),
       getEndDate(),
     );
@@ -230,6 +179,31 @@ export default function InvoiceTools() {
   const datePickerOnAcceptHandler = () => {
     setShowDatePicker(false);
   };
+
+  const handleAction = (row) => {
+    setOpenModal(true);
+    const filteredItems = listTable.data.results.filter(
+      (item) => item.reference === row.reference,
+    );
+    headerTitleForModal = `Invoice ${filteredItems[0].reference}`;
+    const objectForModal = fieldOrder.map((field) => ({
+      title: titles[field],
+      value: filteredItems[0][field],
+    }));
+    setTargetInvoiceTools(objectForModal);
+  };
+
+  useEffect(() => {
+    getInvoiceToolsList(10, 0);
+  }, []);
+  useEffect(() => {
+    getInvoiceToolsList(10, 0);
+  }, [openCreateInvoice]);
+  useEffect(() => {
+    if (listTable?.data) {
+      setPageCount(Math.ceil(listTable.data.count / 10));
+    }
+  }, [loading]);
 
   return (
     <div>
@@ -327,36 +301,33 @@ export default function InvoiceTools() {
                     <StyledResult>
                       Result found:
                       &nbsp;
-                      {totalCount}
+                      {listTable?.data.count}
                     </StyledResult>
                   </Box>
                 </AccordionDetails>
               </Accordion>
             </div>
-            <div style={{ minHeight: 400 }}>
+            <TableDataInvoice
+              invoiceList={listTable?.data.results}
+              onActionField={handleAction}
+            />
+            <div>
               {loading && (
                 <div style={{ display: 'flex', justifyContent: 'center' }}>
                   <CircularProgress />
                 </div>
               )}
-              {invoiceList.length === 0 && !loading && (
+              {!loading && listTable?.data.count === 0 && (
                 <div style={{ display: 'flex', alignItems: 'center', flexDirection: 'column' }}>
                   <NotFoundData style={{ width: '25%' }} />
-                  <Typography>Not found data</Typography>
+                  <Typography>
+                    Not found data
+                  </Typography>
                 </div>
               )}
-              {invoiceList.length > 0 && !loading && (
-                <Table
-                  rowsForMobile={rowsForMobile}
-                  rows={invoiceList}
-                  onAction={handleAction}
-                  itemsPerPage={10}
-                />
-              )}
-
             </div>
           </StyledRoot>
-          {invoiceList.length > 0 && !loading && (
+          {!loading && (
             <Stack>
               <Pagination
                 count={pageCount}

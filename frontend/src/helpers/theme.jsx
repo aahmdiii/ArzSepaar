@@ -1,6 +1,7 @@
 import { createTheme } from '@mui/material/styles';
 import colors from './colors';
 
+const theme = createTheme();
 const customTheme = createTheme({
   palette: {
     primary: {
@@ -318,6 +319,40 @@ const customTheme = createTheme({
           },
         },
       ],
+    },
+    MuiTableCell: {
+      styleOverrides: {
+        root: {},
+      },
+    },
+    MuiTableRow: {
+      styleOverrides: {
+        root: {
+          '&:nth-of-type(odd)': {
+            backgroundColor: colors.gray400,
+          },
+          '& td': {
+            border: 0,
+            color: colors.secondaryText,
+            padding: '16px 7px 16px 7px',
+            fontSize: 12,
+            fontWeight: '500',
+            [theme.breakpoints.down('sm')]: {
+              fontSize: 11,
+            },
+          },
+          '& th': {
+            backgroundColor: colors.white,
+            border: 0,
+            color: colors.alphaText,
+            fontSize: 12,
+            padding: '16px 7px  16px  7px',
+            [theme.breakpoints.down('sm')]: {
+              fontSize: 11,
+            },
+          },
+        },
+      },
     },
   },
 });
