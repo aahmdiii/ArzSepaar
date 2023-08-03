@@ -90,7 +90,7 @@ export default function Search({
         setState={setCalc}
         open={showCalc}
         handleCloseModal={() => setShowCalc(false)}
-        setModalOpen={() => setShowCalc(true)}
+        setModalOpen={setShowCalc}
         onAccept={calcOnAcceptHandler}
       />
     </div>

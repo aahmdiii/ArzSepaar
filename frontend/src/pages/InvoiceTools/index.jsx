@@ -199,12 +199,12 @@ export default function InvoiceTools() {
 
   const getStartDate = () => {
     if (date[0].startDate !== 'NaN') {
-      return moment(date[0].startDate).format('YYYY-MM-DD');
+      return moment(date[0].startDate).format('YYYY-MM-DDTHH:MM:SS.mmmmmmZ');
     }
-    return moment(date[0].endDate).format('YYYY-MM-DD');
+    return moment(date[0].endDate).format('YYYY-MM-DDTHH:MM:SS.mmmmmmZ');
   };
 
-  const getEndDate = () => moment(date[0].endDate).format('YYYY-MM-DD');
+  const getEndDate = () => moment(date[0].endDate).format('YYYY-MM-DDTHH:MM:SS.mmmmmmZ');
 
   const filterApply = () => {
     getInvoiceTools(
@@ -371,6 +371,7 @@ export default function InvoiceTools() {
       )}
       <DateRangePicker
         open={showDatePicker}
+        setModalOpen={setShowDatePicker}
         handleCloseModal={() => setShowDatePicker(false)}
         state={date}
         setState={setDate}

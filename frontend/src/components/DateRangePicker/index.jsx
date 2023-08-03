@@ -69,8 +69,8 @@ export default function DateRangePicker({
   return (
     <Modals
       open={open}
-      setModalOpen={() => setModalOpen}
-      handleClose={() => handleCloseModal(false)}
+      setModalOpen={setModalOpen}
+      handleClose={()=> handleCloseModal(false)}
       maxWidth={maxWidth}
       minWidth={minWidth}
       className={styles.datePickerModal}
