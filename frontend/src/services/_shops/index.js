@@ -12,11 +12,19 @@ export const GET_INVOICES = 'invoices/';
 
 export const shopsApi = {
   useGetShops: () => useMutation('getShops', () => API_SERVICE.get(GET_SHOPS)),
+  useGetShopsWithId: () => useMutation('getShops', () => API_SERVICE.get(GET_SHOPS + getShopId())),
   useGetBalance: () => useMutation('getBalance', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/balance/`)),
   useGetTotalInvoiceSummary: () => useMutation('getTotalInvoiceSummary', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/total-invoices-summary/`)),
   useGetProfile: () => useMutation('getProfile', () => API_SERVICE.get('/profile/')),
   useGetAffiliateIncomes: () => useMutation('getAffiliateStats', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/affiliate-incomes/`)),
+  useGetAffiliateReferrals: () => useMutation('getAffiliateStats', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/affiliate-referrals/`)),
   useGetCurrencies: () => useMutation('getCurrencies', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/currencies/?ordering=-created_at`)),
   useGetAffiliateStats: () => useMutation('getAffiliateStats', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/affiliate-stats/`)),
   useGetInvoices: () => useMutation('getInvoices', ({ params } = {}) => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/invoices/`, { params })),
+  useGetTransactions: () => useMutation('getTransaction', ({ params } = {}) => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/payments/`, { params })),
+  useGetReferralLinks: () => useMutation('getReferralsLink', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/referral-links/`)),
+  useGetTotalInvoiceMonth: () => useMutation('getTotalInvoiceMonth', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/total-invoices-per-month/`)),
+  useGetTotalInvoiceDay: () => useMutation('getTotalInvoiceDay', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/total-invoices-per-month/`)),
+  useGetTotalInvoiceCurrency: () => useMutation('getTotalInvoiceCurrency', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/total-invoices-currency/`)),
+  useGetDefault: () => useMutation('getDefault', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/default/`)),
 };
