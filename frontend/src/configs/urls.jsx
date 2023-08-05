@@ -66,7 +66,7 @@ export const GENERATE_TOKEN = () => `${BASE_URL()}/profile/generate-token/`;
 export const GENERATE_INVOICE = (id) => `${BASE_URL()}/shops/${id}/generate-invoice/`;
 export const ORDER_INSTANCE = (id) => `${BASE_PUBLIC_URL()}/invoices/${id}/`;
 export const ORDER = (id) => `${BASE_PUBLIC_URL()}/payments/${id}/`;
-export const CURRENCIES = () => `${BASE_PUBLIC_URL()}/currencies/?limit=100&disable=false`;
+export const CURRENCIES = () => `${BASE_PUBLIC_URL()}/shops/${getShopId()}/currencies/?limit=100&disable=false`;
 export const PUBLIC_SHOPS = () => `${BASE_PRIVATE_URL()}/shops/`;
 export const SHOP = (id) => `${BASE_PUBLIC_URL()}/shops/${id}/`;
 export const CREATE_INVOICE = () => `${BASE_URL()}/shops/${getShopId()}/generate-invoice/`;

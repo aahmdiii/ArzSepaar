@@ -24,7 +24,7 @@ export default function CreateInvoice({ setOpen }) {
   });
   const getCurrenciesData = () => {
     getCurrencies().then((res) => {
-      const coins = res.results.map((prev) => ({ ...prev, value: prev.name }));
+      const coins = res.map((prev) => ({ ...prev, value: prev.name }));
       coins.unshift({ id: 0, value: 'All currencies', code: null });
       setCurrencies(coins);
     });

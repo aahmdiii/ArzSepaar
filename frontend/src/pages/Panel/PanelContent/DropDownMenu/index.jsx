@@ -15,12 +15,12 @@ export default function DropDownMenu({
 
   const dropdownOnClickHandler = (item) => {
     if (field === 'overpaid_threshold' || field === 'underpaid_threshold') {
-      dispatch({ [field]: item.value });
+      dispatch({ [field]: item.currency_name });
     }
     // eslint-disable-next-line no-unused-expressions
-    setSelected && setSelected(item.value);
+    setSelected && setSelected(item.currency_name);
     if (field !== 'overpaid_threshold' && field !== 'underpaid_threshold') {
-      dispatch({ field, value: item.value });
+      dispatch({ field, value: item.currency_name });
     }
     setIsOpen(!isOpen);
   };
@@ -47,13 +47,13 @@ export default function DropDownMenu({
 
         {itemsList?.map((item) => (
           <button
-            className={`${styles.option} ${styles.item} ${item.value === selectedItem && styles.itemSelected}`}
+            className={`${styles.option} ${styles.item} ${item.currency_name === selectedItem && styles.itemSelected}`}
             onClick={() => dropdownOnClickHandler(item)}
             key={Math.random()}
             type="button"
           >
-            {item.value}
-            {item.value === selectedItem && <img src={CheckMark} alt="check" width={17} height={17} />}
+            {item.currency_name}
+            {item.currency_name === selectedItem && <img src={CheckMark} alt="check" width={17} height={17} />}
           </button>
         ))}
       </div>
