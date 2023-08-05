@@ -6,16 +6,17 @@ import CustomSelect from '../../../../../../components/CustomSelect';
 import { LEVEL } from '../../../../../../configs/consts';
 import { getAffiliateReferrals } from '../../../../../../apis';
 
-export default function Referrals({ setInputValues, inputValues, url }) {
+export default function Referrals({
+  setInputValues, inputValues, url, closeFilter, totalCount,
+}) {
   const handleInputChange = (inputName, value) => {
     setInputValues((prevInputValues) => ({
       ...prevInputValues,
       [inputName]: value,
     }));
   };
-
   return (
-    <FilterContainer url={url} fileNme="Referrals" dataExport={() => getAffiliateReferrals(inputValues.level, inputValues.referralsEmail)}>
+    <FilterContainer url={url} fileNme="Referrals" dataExport={() => getAffiliateReferrals(inputValues.level, inputValues.referralsEmail)} closeFilter={closeFilter} totalCount={totalCount}>
       <Box display="flex" width="100%">
         <Box width="30%">
           <CustomSelect

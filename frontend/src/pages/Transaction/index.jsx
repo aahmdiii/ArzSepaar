@@ -2,14 +2,8 @@ import React, { useEffect, useState } from 'react';
 import Pagination from '@mui/material/Pagination';
 import { styled } from '@mui/material/styles';
 import {
-  Accordion,
-  AccordionDetails,
-  AccordionSummary,
-  Box,
   CircularProgress,
   Grid,
-  Menu,
-  MenuItem,
   Stack,
   Typography,
   Button,
@@ -26,10 +20,8 @@ import {
   PAYMENTS_STATUS_OPTIONS, FIXED_RATE, PAYMENTS_CURRENCY_OPTIONS, FEE_PAID_BY_USER,
 } from '../../configs/consts';
 import { ReactComponent as NotFoundData } from '../../media/svg/not-found-data.svg';
-import { ReactComponent as ExportIcon } from '../../media/svg/green-download.svg';
-import ExportExcel from '../../components/ExportExcel';
-import ExportPdf from '../../components/ExportPdf';
 import DateRangePicker from '../../components/DateRangePicker';
+import FilterContainer from '../../components/FilterContainer';
 
 const titles = {
   id: 'Payment Id',
@@ -82,20 +74,6 @@ const StyledRoot = styled('div')({
   border: '1px solid #e5e7eb',
   borderRadius: '12px',
 });
-const StyledResult = styled('div')({
-  backgroundColor: '#D9F99D',
-  color: '#65A30D',
-  padding: '5px 10px',
-  borderRadius: '4px',
-  fontWeight: '500',
-  fontSize: 12,
-});
-
-const StyledText = styled('span')({
-  fontWeight: '600',
-  fontSize: 14,
-});
-
 export default function TransactionTable() {
   const [date, setDate] = useState([{
     startDate: new Date(),
@@ -210,7 +188,21 @@ export default function TransactionTable() {
     );
     setPage(newPage);
   };
-
+  const closeFilter = (reference, address, hash, statusInvoice, rate, currencies, paid) => {
+    if (inputValues[reference] !== '' || inputValues[address] !== '' || inputValues[hash] !== '' || inputValues[statusInvoice] !== '' || inputValues[rate] !== '' || inputValues[currencies] !== '' || inputValues[paid] !== '') {
+      setInputValues({
+        ...inputValues,
+        [reference]: '',
+        [address]: '',
+        [hash]: '',
+        [statusInvoice]: 0,
+        [rate]: '',
+        [currencies]: '',
+        [paid]: '',
+      });
+      getTransaction(10, 0, '', '', '', '', '', '', '');
+    }
+  };
   const handleInputChange = (inputName, value) => {
     setInputValues((prevInputValues) => ({
       ...prevInputValues,
@@ -242,185 +234,121 @@ export default function TransactionTable() {
       getEndDate(),
     );
   };
-
-  const [anchorEl, setAnchorEl] = useState(null);
-
-  const openExport = (event) => {
-    setAnchorEl(event.currentTarget);
-  };
-
-  const closeExport = () => {
-    setAnchorEl(null);
-  };
-
   return (
     <div>
       {targetTransactions && (
-      <BasicModal
-        headerTitle={headerTitleForModal}
-        data={targetTransactions}
-        open={openModal}
-        handleClose={() => setOpenModal(false)}
-      />
+        <BasicModal
+          headerTitle={headerTitleForModal}
+          data={targetTransactions}
+          open={openModal}
+          handleClose={() => setOpenModal(false)}
+        />
       )}
       <StyledRoot>
         <Transactions />
         <div>
-          <Accordion sx={{
-            boxShadow: '0 0 0', borderWidth: '1px 0 1px 0', borderColor: '#e5e7eb', borderStyle: 'solid', color: '#65b567',
-          }}
+          <FilterContainer
+            url={() => filterApply()}
+            fileNme="TransactionReport"
+            dataExport={() => {
+              getTransactionList(
+                10000,
+                0,
+                inputValues.invoiceReference,
+                inputValues.payinAddress,
+                inputValues.payinHash,
+                inputValues.invoiceStatus,
+                inputValues.currencies,
+                inputValues.fixedRate,
+                inputValues.paidByUser,
+              );
+            }}
+            closeFilter={() => closeFilter(
+              'invoiceReference',
+              'payinAddress',
+              'payinHash',
+              'invoiceStatus',
+              'currencies',
+              'fixedRate',
+              'paidByUser',
+            )}
+            totalCount={totalCount}
           >
-            <AccordionSummary
-              aria-controls="panel1a-content"
-              id="panel1a-header"
-            >
-              <StyledText>Open Filter</StyledText>
-            </AccordionSummary>
-            <AccordionDetails>
-              <Grid container spacing={2}>
-                <CustomInput placeHolder="Reference" label="input test" value={inputValues.invoiceReference} onChange={(value) => handleInputChange('invoiceReference', value)} />
-                <CustomInput placeHolder="Payin hash" label="input test" value={inputValues.payinHash} onChange={(value) => handleInputChange('payinHash', value)} />
-                <CustomInput placeHolder="Payin address" label="input test" value={inputValues.payinAddress} onChange={(value) => handleInputChange('payinAddress', value)} />
-                <CustomSelect
-                  options={PAYMENTS_STATUS_OPTIONS}
-                  value={inputValues.invoiceStatus}
-                  onChange={(value) => handleInputChange('invoiceStatus', value)}
-                />
+            <Grid container spacing={2}>
+              <CustomInput placeHolder="Reference" label="input test" value={inputValues.invoiceReference} onChange={(value) => handleInputChange('invoiceReference', value)} />
+              <CustomInput placeHolder="Payin hash" label="input test" value={inputValues.payinHash} onChange={(value) => handleInputChange('payinHash', value)} />
+              <CustomInput placeHolder="Payin address" label="input test" value={inputValues.payinAddress} onChange={(value) => handleInputChange('payinAddress', value)} />
+              <CustomSelect
+                options={PAYMENTS_STATUS_OPTIONS}
+                value={inputValues.invoiceStatus}
+                onChange={(value) => handleInputChange('invoiceStatus', value)}
+              />
 
-                <CustomSelect
-                  options={FIXED_RATE}
-                  value={inputValues.fixedRate}
-                  onChange={(value) => handleInputChange('fixedRate', value)}
-                />
+              <CustomSelect
+                options={FIXED_RATE}
+                value={inputValues.fixedRate}
+                onChange={(value) => handleInputChange('fixedRate', value)}
+              />
 
-                <CustomSelect
-                  options={PAYMENTS_CURRENCY_OPTIONS}
-                  value={inputValues.currencies}
-                  onChange={(value) => handleInputChange('currencies', value)}
-                />
-                <CustomSelect
-                  options={FEE_PAID_BY_USER}
-                  value={inputValues.paidByUser}
-                  onChange={(value) => handleInputChange('paidByUser', value)}
-                />
-                <Button
-                  variant="contained"
-                  value="DatePicker"
-                  color="greenBtn"
-                  onClick={() => {
-                    setDatePickerModalShow(true);
-                  }}
-                  style={{
-                    marginLeft: '16px',
-                  }}
-                >
-                  Calendar
-                </Button>
-              </Grid>
-              <Box
-                sx={{
-                  display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center',
+              <CustomSelect
+                options={PAYMENTS_CURRENCY_OPTIONS}
+                value={inputValues.currencies}
+                onChange={(value) => handleInputChange('currencies', value)}
+              />
+              <CustomSelect
+                options={FEE_PAID_BY_USER}
+                value={inputValues.paidByUser}
+                onChange={(value) => handleInputChange('paidByUser', value)}
+              />
+              <Button
+                variant="contained"
+                value="DatePicker"
+                color="greenBtn"
+                onClick={() => {
+                  setDatePickerModalShow(true);
+                }}
+                style={{
+                  marginLeft: '16px',
                 }}
               >
-                <div>
-                  <div style={{ display: 'flex' }}>
-                    <Button
-                      onClick={() => filterApply()}
-                      variant="outlined"
-                    >
-                      Apply
-                    </Button>
-                    <Button variant="text" onClick={openExport} style={{ border: 'none' }}>
-                      Export
-                      <ExportIcon />
-                    </Button>
-                    <Menu
-                      anchorEl={anchorEl}
-                      open={Boolean(anchorEl)}
-                      onClose={closeExport}
-                    >
-                      <MenuItem onClick={closeExport}>
-                        <ExportExcel
-                          clickForDownload={
-                          () => getTransactionList(
-                            10000,
-                            0,
-                            inputValues.invoiceReference,
-                            inputValues.payinAddress,
-                            inputValues.payinHash,
-                            inputValues.invoiceStatus,
-                            inputValues.currencies,
-                            inputValues.fixedRate,
-                            inputValues.paidByUser,
-                          )
-                        }
-                          fileName="TransactionReport"
-                        />
-                      </MenuItem>
-                      <MenuItem onClick={closeExport}>
-                        <ExportPdf
-                          clickForDownload={
-                              () => getTransactionList(
-                                10000,
-                                0,
-                                inputValues.invoiceReference,
-                                inputValues.payinAddress,
-                                inputValues.payinHash,
-                                inputValues.invoiceStatus,
-                                inputValues.currencies,
-                                inputValues.fixedRate,
-                                inputValues.paidByUser,
-                              )
-                            }
-                          fileName="TransactionReport"
-                        />
-                      </MenuItem>
-                    </Menu>
-                  </div>
-                </div>
-                <StyledResult>
-                  Result found:
-                  &nbsp;
-                  {totalCount}
-                </StyledResult>
-              </Box>
-            </AccordionDetails>
-          </Accordion>
+                Calendar
+              </Button>
+            </Grid>
+          </FilterContainer>
         </div>
-
         <div className={styles.contentWrapper} style={{ minHeight: 400 }}>
           {loading && (
-          <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <CircularProgress />
-          </div>
+            <div style={{ display: 'flex', justifyContent: 'center' }}>
+              <CircularProgress />
+            </div>
           )}
           {transactionList.length === 0 && !loading && (
-          <div style={{ display: 'flex', alignItems: 'center', flexDirection: 'column' }}>
-            <NotFoundData style={{ width: '25%' }} />
-            <Typography>Not found data</Typography>
-          </div>
+            <div style={{ display: 'flex', alignItems: 'center', flexDirection: 'column' }}>
+              <NotFoundData style={{ width: '25%' }} />
+              <Typography>Not found data</Typography>
+            </div>
           )}
           {transactionList.length > 0 && !loading && (
-          <Table
-            rowsForMobile={rowsForMobile}
-            rows={transactionList}
-            onAction={handleAction}
-            itemsPerPage={10}
-          />
+            <Table
+              rowsForMobile={rowsForMobile}
+              rows={transactionList}
+              onAction={handleAction}
+              itemsPerPage={10}
+            />
           )}
 
         </div>
       </StyledRoot>
       {transactionList.length > 0 && !loading && (
-      <Stack>
-        <Pagination
-          count={pageCount}
-          page={page}
-          shape="rounded"
-          onChange={handleChangePage}
-          size="small"
-        />
-      </Stack>
+        <Stack>
+          <Pagination
+            count={pageCount}
+            page={page}
+            shape="rounded"
+            onChange={handleChangePage}
+            size="small"
+          />
+        </Stack>
       )}
       <DateRangePicker
         open={datePickerModalShow}

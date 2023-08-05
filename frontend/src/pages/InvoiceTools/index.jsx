@@ -13,6 +13,7 @@ import {
   Stack,
   Typography,
   Button,
+  IconButton,
 } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import { ToastContainer } from 'react-toastify';
@@ -26,6 +27,8 @@ import { ReactComponent as NotFoundData } from '../../media/svg/not-found-data.s
 import { ReactComponent as ExportIcon } from '../../media/svg/green-download.svg';
 import ExportExcel from '../../components/ExportExcel';
 import ExportPdf from '../../components/ExportPdf';
+import { ReactComponent as IconClose } from '../../media/svg/close-menu.svg';
+import colors from '../../helpers/colors';
 import DateRangePicker from '../../components/DateRangePicker';
 import { shopsApi } from '../../services/_shops';
 
@@ -145,7 +148,6 @@ export default function InvoiceTools() {
       [inputName]: value,
     }));
   };
-
   const getStartDate = () => {
     if (date[0].startDate !== 'NaN') {
       return moment(date[0].startDate).format('YYYY-MM-DDTHH:MM:SS.mmmmmmZ');
@@ -155,25 +157,29 @@ export default function InvoiceTools() {
 
   const getEndDate = () => moment(date[0].endDate).format('YYYY-MM-DDTHH:MM:SS.mmmmmmZ');
 
-  const filterApply = () => {
+  const filterApply = (reference, order) => {
     getInvoiceToolsList(
       10,
       0,
-      inputValues.orderID,
-      inputValues.invoiceReference,
+      reference,
+      order,
       getStartDate(),
       getEndDate(),
     );
   };
-
   const [anchorEl, setAnchorEl] = useState(null);
-
   const handleMenuClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
 
   const handleMenuClose = () => {
     setAnchorEl(null);
+  };
+  const closeFilter = (reference, order) => {
+    if (inputValues[reference] !== '' || inputValues[order] !== '') {
+      setInputValues({ ...inputValues, [reference]: '', [order]: '' });
+      filterApply('', '');
+    }
   };
 
   const datePickerOnAcceptHandler = () => {
@@ -258,7 +264,7 @@ export default function InvoiceTools() {
                     }}
                   >
                     <div style={{ display: 'flex' }}>
-                      <Button variant="contained" color="greenBtn" onClick={() => filterApply()}>
+                      <Button variant="contained" color="greenBtn" onClick={() => filterApply(inputValues.invoiceReference, inputValues.orderID)}>
                         Apply
                       </Button>
                       <Button variant="text" onClick={handleMenuClick}>
@@ -273,26 +279,26 @@ export default function InvoiceTools() {
                         <MenuItem onClick={handleMenuClose}>
                           <ExportExcel
                             clickForDownload={
-                            () => getInvoicesList(
-                              10000,
-                              0,
-                              inputValues.invoiceReference,
-                              inputValues.orderID,
-                            )
-                          }
+                              () => getInvoicesList(
+                                10000,
+                                0,
+                                inputValues.invoiceReference,
+                                inputValues.orderID,
+                              )
+                            }
                             fileName="InvoiceReport"
                           />
                         </MenuItem>
                         <MenuItem onClick={handleMenuClose}>
                           <ExportPdf
                             clickForDownload={
-                                () => getInvoicesList(
-                                  10000,
-                                  0,
-                                  inputValues.invoiceReference,
-                                  inputValues.orderID,
-                                )
-                              }
+                              () => getInvoicesList(
+                                10000,
+                                0,
+                                inputValues.invoiceReference,
+                                inputValues.orderID,
+                              )
+                            }
                             fileName="InvoiceReport"
                           />
                         </MenuItem>
@@ -302,6 +308,9 @@ export default function InvoiceTools() {
                       Result found:
                       &nbsp;
                       {listTable?.data.count}
+                      <IconButton disableRipple onClick={() => { closeFilter('invoiceReference', 'orderID'); }}>
+                        <IconClose width="15px" fill={colors.green800} />
+                      </IconButton>
                     </StyledResult>
                   </Box>
                 </AccordionDetails>

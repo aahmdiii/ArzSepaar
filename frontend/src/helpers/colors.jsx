@@ -17,5 +17,6 @@ const colors = {
   alphaText: '#94A3B8',
   disableText: '#D2D3D7',
   red: '#F43F5E',
+  green800: '#65A30D',
 };
 export default colors;

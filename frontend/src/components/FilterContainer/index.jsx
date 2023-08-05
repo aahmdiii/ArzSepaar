@@ -8,17 +8,33 @@ import {
   Menu,
   MenuItem,
   Button,
+  IconButton,
 } from '@mui/material';
+import { styled } from '@mui/material/styles';
 import PropTypes from 'prop-types';
 import { ReactComponent as ExportIcon } from '../../media/svg/green-download.svg';
 import ExportExcel from '../ExportExcel';
 import ExportPdf from '../ExportPdf';
+import { ReactComponent as IconClose } from '../../media/svg/close-menu.svg';
+import colors from '../../helpers/colors';
 
+const StyledResult = styled('div')({
+  backgroundColor: '#D9F99D',
+  color: '#65A30D',
+  padding: '5px 10px',
+  borderRadius: '4px',
+  fontWeight: '500',
+  fontSize: 12,
+  display: 'flex',
+  alignItems: 'center',
+});
 export default function FilterContainer({
   children,
   url,
   fileNme,
   dataExport,
+  closeFilter,
+  totalCount,
 }) {
   const [anchorEl, setAnchorEl] = useState(null);
 
@@ -72,6 +88,14 @@ export default function FilterContainer({
                 </Menu>
               </div>
             </div>
+            <StyledResult>
+              Result found:
+              &nbsp;
+              {totalCount}
+              <IconButton disableRipple onClick={closeFilter}>
+                <IconClose width="15px" fill={colors.green800} />
+              </IconButton>
+            </StyledResult>
           </Box>
         </AccordionDetails>
       </Accordion>

@@ -32,13 +32,13 @@ export default function Statistics() {
     level: '',
     referralsEmail: '',
   });
-
+  const [totalCount, setTotalCount] = useState(0);
   const getIncomes = (limit, offset) => {
     const data = [];
     setLoading(true);
     getAffiliateIncomes(
       inputValues.reference,
-      inputValues.email.toLowerCase(),
+      inputValues.email,
       limit,
       offset,
     ).then((res) => {
@@ -53,15 +53,15 @@ export default function Statistics() {
         ),
       );
       setPageCount(Math.ceil(res.count / 10));
+      setTotalCount(res.count);
     });
     setLoading(false);
     return data;
   };
-
   const getReferrals = (limit, offset) => {
     getAffiliateReferrals(
       inputValues.level,
-      inputValues.referralsEmail.toLowerCase(),
+      inputValues.referralsEmail,
       limit,
       offset,
     ).then((res) => {
@@ -79,6 +79,7 @@ export default function Statistics() {
       setPageCountReferral(Math.ceil(res.count / 10));
       setReferrals(referralsList);
       setRowsForMobile(dataForMobile);
+      setTotalCount(res.count);
     });
   };
 
@@ -101,7 +102,61 @@ export default function Statistics() {
     );
     setPage(newPage);
   };
-
+  const handleCloseIconIncome = (reference, order) => {
+    const data = [];
+    setLoading(true);
+    getAffiliateIncomes(
+      reference,
+      order,
+      10,
+      0,
+    ).then((res) => {
+      setIncomes(
+        res?.results.map(
+          (item) => ({
+            Reference: item.reference,
+            amount: item.estimated_amount,
+            Date: moment.utc(new Date(item.created_at).toISOString()).format('D MMM YYYY, hh:mma'),
+            Email: item.email,
+          }),
+        ),
+      );
+      setPageCount(Math.ceil(res.count / 10));
+      setTotalCount(res.count);
+    });
+    setLoading(false);
+    return data;
+  };
+  const handleCloseIconReferrals = (reference, order) => {
+    getAffiliateReferrals(
+      reference,
+      order,
+      10,
+      0,
+    ).then((res) => {
+      const referralsList = res?.results.map((item) => ({
+        level: item.level,
+        email: item.email,
+        'finished transactions': item.transaction_count,
+        'total amount': `${[item.total_amount]} USDT`,
+      }));
+      const dataForMobile = res?.results.map((item) => ({
+        email: item.email,
+        'finished transactions': item.transaction_count,
+        'total amount': `${[item.total_amount]} USDT`,
+      }));
+      setPageCountReferral(Math.ceil(res.count / 10));
+      setReferrals(referralsList);
+      setRowsForMobile(dataForMobile);
+      setTotalCount(res.count);
+    });
+  };
+  const closeFilter = (reference, order, closeFunc) => {
+    if (inputValues[reference] !== '' || inputValues[order] !== '') {
+      setInputValues({ [reference]: '', [order]: '' });
+      closeFunc('', '');
+    }
+  };
   // eslint-disable-next-line consistent-return
   function filter() {
     if (selectedTab === 'Income') {
@@ -111,6 +166,8 @@ export default function Statistics() {
             setInputValues={setInputValues}
             inputValues={inputValues}
             url={getIncomes}
+            closeFilter={() => { closeFilter('reference', 'email', handleCloseIconIncome); }}
+            totalCount={totalCount}
           />
           {loading ? <Loading /> : incomes?.length > 0 && (
             <Table
@@ -129,6 +186,8 @@ export default function Statistics() {
             setInputValues={setInputValues}
             inputValues={inputValues}
             url={getReferrals}
+            closeFilter={() => { closeFilter('level', 'referralsEmail', handleCloseIconReferrals); }}
+            totalCount={totalCount}
           />
           {loading ? <Loading /> : referrals?.length > 0 && (
             <Table
