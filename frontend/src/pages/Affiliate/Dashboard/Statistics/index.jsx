@@ -238,7 +238,7 @@ export default function Statistics() {
           <div className={styles.text}>
             Here you can see detailed information about you income from referrals,
             list of those users who had registered by your link and history of your withdrawals.
-            <span>&nbsp;Reed more about this feature.</span>
+            <span>&nbsp;Read more about this feature.</span>
           </div>
         </div>
         <div className={styles.tabContainer}>

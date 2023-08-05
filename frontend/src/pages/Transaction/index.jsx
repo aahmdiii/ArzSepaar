@@ -6,7 +6,6 @@ import {
   Grid,
   Stack,
   Typography,
-  Button,
 } from '@mui/material';
 import moment from 'moment/moment';
 import { getTransactionList } from '../../apis';
@@ -16,13 +15,18 @@ import CustomSelect from '../../components/CustomSelect';
 import styles from './Index.madule.scss';
 import CustomInput from '../../components/CustomInput';
 import {
-  PAYMENTS_STATUS_OPTIONS, FIXED_RATE, PAYMENTS_CURRENCY_OPTIONS, FEE_PAID_BY_USER,
+  PAYMENTS_STATUS_OPTIONS,
+  FIXED_RATE, PAYMENTS_CURRENCY_OPTIONS,
+  FEE_PAID_BY_USER, GeneralSettings,
 } from '../../configs/consts';
-import { ReactComponent as NotFoundData } from '../../media/svg/not-found-data.svg';
+import {
+  ReactComponent as NotFoundData,
+} from '../../media/svg/not-found-data.svg';
 import DateRangePicker from '../../components/DateRangePicker';
 import { shopsApi } from '../../services/_shops';
 import TransactionTableData from './components/TransactionTableData';
 import FilterContainer from '../../components/FilterContainer';
+import DateField from '../../components/DateField';
 
 const titles = {
   id: 'Payment Id',
@@ -77,12 +81,19 @@ const StyledRoot = styled('div')({
 });
 export default function TransactionTable() {
   const [date, setDate] = useState([{
-    startDate: new Date(),
-    endDate: new Date(),
+    startDate: new Date(
+      GeneralSettings.Analytics.ChartStartDate,
+    ),
+    endDate: new Date(
+      GeneralSettings.Analytics.ChartEndDate,
+    ),
     key: 'selection',
     color: 'var(--accent-color)',
   }]);
-  const [datePickerModalShow, setDatePickerModalShow] = useState(false);
+  const [
+    datePickerModalShow,
+    setDatePickerModalShow,
+  ] = useState(false);
   const [page, setPage] = useState(1);
   const [pageCount, setPageCount] = useState();
   // const [informationModal, setInformationModal] = useState();
@@ -119,7 +130,6 @@ export default function TransactionTable() {
       },
     });
   }, []);
-
   const handleAction = (row) => {
     setOpenModal(true);
     const filteredItems = transactionLists.data.results.filter(
@@ -242,55 +252,97 @@ export default function TransactionTable() {
             totalCount={transactionLists?.data.count}
           >
             <Grid container spacing={2}>
-              <CustomInput placeHolder="Reference" label="input test" value={inputValues.invoiceReference} onChange={(value) => handleInputChange('invoiceReference', value)} />
-              <CustomInput placeHolder="Payin hash" label="input test" value={inputValues.payinHash} onChange={(value) => handleInputChange('payinHash', value)} />
-              <CustomInput placeHolder="Payin address" label="input test" value={inputValues.payinAddress} onChange={(value) => handleInputChange('payinAddress', value)} />
+              <CustomInput
+                placeHolder="Reference"
+                label="input test"
+                value={inputValues.invoiceReference}
+                onChange={(value) => handleInputChange(
+                  'invoiceReference',
+                  value,
+                )}
+              />
+              <CustomInput
+                placeHolder="Payin hash"
+                label="input test"
+                value={inputValues.payinHash}
+                onChange={(value) => handleInputChange(
+                  'payinHash',
+                  value,
+                )}
+              />
+              <CustomInput
+                placeHolder="Payin address"
+                label="input test"
+                value={inputValues.payinAddress}
+                onChange={(value) => handleInputChange(
+                  'payinAddress',
+                  value,
+                )}
+              />
               <CustomSelect
                 options={PAYMENTS_STATUS_OPTIONS}
                 value={inputValues.invoiceStatus}
-                onChange={(value) => handleInputChange('invoiceStatus', value)}
+                onChange={(value) => handleInputChange(
+                  'invoiceStatus',
+                  value,
+                )}
               />
 
               <CustomSelect
                 options={FIXED_RATE}
                 value={inputValues.fixedRate}
-                onChange={(value) => handleInputChange('fixedRate', value)}
+                onChange={(value) => handleInputChange(
+                  'fixedRate',
+                  value,
+                )}
               />
 
               <CustomSelect
                 options={PAYMENTS_CURRENCY_OPTIONS}
                 value={inputValues.currencies}
-                onChange={(value) => handleInputChange('currencies', value)}
+                onChange={(value) => handleInputChange(
+                  'currencies',
+                  value,
+                )}
               />
               <CustomSelect
                 options={FEE_PAID_BY_USER}
                 value={inputValues.paidByUser}
-                onChange={(value) => handleInputChange('paidByUser', value)}
+                onChange={(value) => handleInputChange(
+                  'paidByUser',
+                  value,
+                )}
               />
-              <Button
-                variant="contained"
-                value="DatePicker"
-                color="greenBtn"
-                onClick={() => {
-                  setDatePickerModalShow(true);
-                }}
-                style={{
-                  marginLeft: '16px',
-                }}
-              >
-                Calendar
-              </Button>
+              <DateField
+                state={date}
+                setShow={setDatePickerModalShow}
+                hasLeftMargin
+              />
             </Grid>
           </FilterContainer>
         </div>
-        <div className={styles.contentWrapper} style={{ minHeight: 400 }}>
+        <div
+          className={styles.contentWrapper}
+          style={{ minHeight: 400 }}
+        >
           {loading && (
-            <div style={{ display: 'flex', justifyContent: 'center' }}>
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'center',
+              }}
+            >
               <CircularProgress />
             </div>
           )}
           {transactionLists?.data.results === 0 && !loading && (
-          <div style={{ display: 'flex', alignItems: 'center', flexDirection: 'column' }}>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              flexDirection: 'column',
+            }}
+          >
             <NotFoundData style={{ width: '25%' }} />
             <Typography>Not found data</Typography>
           </div>

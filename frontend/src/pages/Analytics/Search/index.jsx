@@ -4,22 +4,24 @@ import { Button } from '@mui/material';
 import moment from 'moment';
 import styles from './index.module.scss';
 import DateRangePicker from '../../../components/DateRangePicker';
+import DateField from '../../../components/DateField';
+import { GeneralSettings } from '../../../configs/consts';
 
 export default function Search({
   children, setSince, setTypeUnit, setUntil,
 }) {
   const [calc, setCalc] = useState([{
-    startDate: new Date(),
-    endDate: new Date(),
+    startDate: new Date(GeneralSettings.Analytics.ChartStartDate),
+    endDate: new Date(GeneralSettings.Analytics.ChartEndDate),
     key: 'selection',
     color: 'var(--accent-color)',
   }]);
   const [showCalc, setShowCalc] = useState(false);
-  const [timeUnit, setTimeUnit] = useState('month');
+  const [timeUnit, setTimeUnit] = useState('years');
   const date = moment.now();
   const month = () => {
     const currentDate = moment();
-    const firstDayOfMonth = moment(currentDate).startOf('month');
+    const firstDayOfMonth = moment().startOf('month');
     const lastDayOfMonth = moment(currentDate).endOf('month');
 
     const firstDayFormatted = firstDayOfMonth.format('YYYY-MM-DD');
@@ -48,10 +50,6 @@ export default function Search({
     setTimeUnit('years');
   };
 
-  const calcOpener = () => {
-    setShowCalc(true);
-  };
-
   const calcOnAcceptHandler = () => {
     setShowCalc(false);
     setUntil(moment(calc[0].endDate).format('YYYY-MM-DD'));
@@ -65,7 +63,11 @@ export default function Search({
   return (
     <div className={styles.filter}>
       <div className={styles.filterSection}>
-        <Button variant="contained" color="greenBtn" onClick={calcOpener}>{t('global.calendar')}</Button>
+        <DateField
+          state={calc}
+          setShow={setShowCalc}
+          isAllTime={timeUnit === 'years'}
+        />
         <Button variant="outlined" color={timeUnit === 'week' ? 'success' : 'grey'} onClick={week}>{t('analytics.thisWeek')}</Button>
         <Button variant="outlined" color={timeUnit === 'month' ? 'success' : 'grey'} onClick={month}>{t('analytics.thisMonth')}</Button>
         <Button variant="outlined" color={timeUnit === 'year' ? 'success' : 'grey'} onClick={years}>{t('analytics.thisYear')}</Button>

@@ -4,8 +4,14 @@ import { useSelector } from 'react-redux';
 import styles from './index.module.scss';
 import PanelContentWidget from '../../components/PanelContentWidget';
 import PanelContentTableTab from '../../components/PanelContentTableTab';
-import { PROVIDER_ANALYTICS_OPTIONS } from '../../configs/consts';
-import { getNetworkPercentageAnalytics, getSummary, totalInvoices } from '../../apis';
+import {
+  PROVIDER_ANALYTICS_OPTIONS,
+} from '../../configs/consts';
+import {
+  getNetworkPercentageAnalytics,
+  getSummary,
+  totalInvoices,
+} from '../../apis';
 import Search from './Search';
 import Statistic from './Statistic';
 import BoxMultiPercentage from './BoxMultiPercentage';
@@ -21,11 +27,11 @@ export default function Analytics() {
   const [today, setToday] = useState(0);
   const [lastWeek, setLastWeek] = useState(0);
   const [lastMonth, setLastMonth] = useState(0);
-  const [typeUnit, setTypeUnit] = useState();
+  const [typeUnit, setTypeUnit] = useState('day');
   const { defaultShop } = useSelector((state) => state.app);
   const [totalInvoice, setTotalInvoice] = useState([]);
-  const [since, setSince] = useState();
-  const [until, setUntil] = useState();
+  const [since, setSince] = useState('');
+  const [until, setUntil] = useState('');
   const [items] = useState(PROVIDER_ANALYTICS_OPTIONS.filter(
     (option) => option.type === type,
   ).map(
@@ -107,7 +113,7 @@ export default function Analytics() {
             {t('analytics.seeDetailedInformation')}
             <span>
               &nbsp;
-              {t('analytics.reedAboutAnalytics')}
+              {t('analytics.readAboutAnalytics')}
             </span>
           </div>
         </div>

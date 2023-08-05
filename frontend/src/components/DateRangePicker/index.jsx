@@ -1,5 +1,5 @@
 /* eslint-disable */
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import 'react-date-range/dist/styles.css';
 import 'react-date-range/dist/theme/default.css';
 import { DateRange, DefinedRange } from 'react-date-range';
@@ -8,7 +8,7 @@ import {
   Button,
   Box,
 } from '@mui/material';
-import Modals from '../../pages/Panel/Modal';
+import Modals from "../../pages/Panel/Modal";
 import styles from './index.module.scss';
 
 export default function DateRangePicker({
@@ -23,20 +23,23 @@ export default function DateRangePicker({
 }) {
   const [dateStyle, setDateStyle] = useState(true)
   const startDateRenderer = () => {
-    if (state[0].startDate !== 'NaN') return `${
+    if (
+      state[0].startDate !== 'NaN' &&
+      state[0].startDate !== undefined
+    ) return `${
       state[0].startDate.getFullYear()
     }/${
       state[0].startDate.getMonth() + 1
     }/${
       state[0].startDate.getDate()
     }`;
-    return `${
-      state[0].endDate.getFullYear()
-    }/${
-      state[0].endDate.getMonth() + 1
-    }/${
-      state[0].endDate.getDate()
-    }`;
+  return `${
+    state[0].endDate.getFullYear()
+  }/${
+    state[0].endDate.getMonth() + 1
+  }/${
+    state[0].endDate.getDate()
+  }`;
   };
 
   // eslint-disable-next-line consistent-return
@@ -56,11 +59,21 @@ export default function DateRangePicker({
           id="outlined-adornment-weight"
           size="small"
           value={startDateRenderer()}
+          sx={{
+            '& input': {
+              cursor: 'not-allowed !important'
+            }
+          }}
         />
         <OutlinedInput
           id="outlined-adornment-weight"
           size="small"
           value={endDateRenderer()}
+          sx={{
+            '& input': {
+              cursor: 'not-allowed !important'
+            }
+          }}
         />
       </div>
     )

@@ -1,3 +1,5 @@
+import moment from 'moment/moment';
+
 export const PROVIDER_PANEL_OPTIONS = [
   { type: 'Provider', value: 'Start' },
   { type: 'Provider', value: 'Wallet' },
@@ -199,4 +201,17 @@ export const ErrorNumbers = {
   429: { title: 'You have exceeded the request limit', subTitle: 'Please try again after a few minuets' },
   404: { title: 'Order not found!', subTitle: 'Please check the url and try again' },
   999: { title: 'Payment has been expired!', subTitle: 'Please create another one' },
+};
+
+const StartDate = '2022-01-01';
+
+export const GeneralSettings = {
+  Analytics: {
+    ChartStartDate: StartDate,
+    ChartEndDate: moment(new Date()).format('YYYY-MM-DD'),
+  },
+  InvoiceTools: {
+    TableResultsStartDate: moment(new Date(StartDate)).toISOString(),
+    TableResultsEndDate: moment(new Date()).toISOString(),
+  },
 };

@@ -30,6 +30,8 @@ import ExportPdf from '../../components/ExportPdf';
 import { ReactComponent as IconClose } from '../../media/svg/close-menu.svg';
 import colors from '../../helpers/colors';
 import DateRangePicker from '../../components/DateRangePicker';
+import DateField from '../../components/DateField';
+import { GeneralSettings } from '../../configs/consts';
 import { shopsApi } from '../../services/_shops';
 
 const titles = {
@@ -100,8 +102,12 @@ const StyledText = styled('span')({
 
 export default function InvoiceTools() {
   const [date, setDate] = useState([{
-    startDate: new Date(),
-    endDate: new Date(),
+    startDate: new Date(
+      GeneralSettings.Analytics.ChartStartDate,
+    ),
+    endDate: new Date(
+      GeneralSettings.Analytics.ChartEndDate,
+    ),
     key: 'selection',
     color: 'var(--accent-color)',
   }]);
@@ -115,9 +121,29 @@ export default function InvoiceTools() {
     orderID: '',
   });
 
-  const { mutate: getInvoices, data: listTable, isLoading: loading } = shopsApi.useGetInvoices();
+  const {
+    mutate: getInvoices,
+    data: listTable,
+    isLoading: loading,
+  } = shopsApi.useGetInvoices();
 
-  const getInvoiceToolsList = (limit, offset, orderId, reference, startDate, endDate) => {
+  const getStartDate = () => {
+    if (date[0].startDate !== 'NaN') {
+      return moment(date[0].startDate).toISOString();
+    }
+    return moment(date[0].endDate).toISOString();
+  };
+
+  const getEndDate = () => moment(date[0].endDate).toISOString();
+
+  const getInvoiceToolsList = (
+    limit,
+    offset,
+    orderId,
+    reference,
+    startDate,
+    endDate,
+  ) => {
     getInvoices({
       params: {
         limit,
@@ -148,14 +174,6 @@ export default function InvoiceTools() {
       [inputName]: value,
     }));
   };
-  const getStartDate = () => {
-    if (date[0].startDate !== 'NaN') {
-      return moment(date[0].startDate).format('YYYY-MM-DDTHH:MM:SS.mmmmmmZ');
-    }
-    return moment(date[0].endDate).format('YYYY-MM-DDTHH:MM:SS.mmmmmmZ');
-  };
-
-  const getEndDate = () => moment(date[0].endDate).format('YYYY-MM-DDTHH:MM:SS.mmmmmmZ');
 
   const filterApply = (reference, order) => {
     getInvoiceToolsList(
@@ -200,7 +218,14 @@ export default function InvoiceTools() {
   };
 
   useEffect(() => {
-    getInvoiceToolsList(10, 0);
+    getInvoiceToolsList(
+      10,
+      0,
+      undefined,
+      undefined,
+      GeneralSettings.InvoiceTools.TableResultsStartDate,
+      GeneralSettings.InvoiceTools.TableResultsEndDate,
+    );
   }, []);
   useEffect(() => {
     getInvoiceToolsList(10, 0);
@@ -231,7 +256,11 @@ export default function InvoiceTools() {
             <InvoiceLink setOpen={setOpenCreateInvoice} />
             <div>
               <Accordion sx={{
-                boxShadow: '0 0 0', borderWidth: '1px 0 1px 0', borderColor: '#e5e7eb', borderStyle: 'solid', color: '#65b567',
+                boxShadow: '0 0 0',
+                borderWidth: '1px 0 1px 0',
+                borderColor: '#e5e7eb',
+                borderStyle: 'solid',
+                color: '#65b567',
               }}
               >
                 <AccordionSummary
@@ -242,29 +271,49 @@ export default function InvoiceTools() {
                 </AccordionSummary>
                 <AccordionDetails>
                   <Grid container spacing={2}>
-                    <CustomInput placeHolder="Reference" label="input test" value={inputValues.invoiceReference} onChange={(value) => handleInputChange('invoiceReference', value)} />
-                    <CustomInput placeHolder="Order ID" label="input test" value={inputValues.orderID} onChange={(value) => handleInputChange('orderID', value)} />
-                    <Button
-                      variant="contained"
-                      color="greenBtn"
-                      size="small"
-                      onClick={() => {
-                        setShowDatePicker(true);
-                      }}
-                      style={{
-                        marginLeft: '16px',
-                      }}
-                    >
-                      Calendar
-                    </Button>
+                    <CustomInput
+                      placeHolder="Reference"
+                      label="input test"
+                      value={inputValues.invoiceReference}
+                      onChange={(value) => handleInputChange(
+                        'invoiceReference',
+                        value,
+                      )}
+                    />
+                    <CustomInput
+                      placeHolder="Order ID"
+                      label="input test"
+                      value={inputValues.orderID}
+                      onChange={(value) => handleInputChange(
+                        'orderID',
+                        value,
+                      )}
+                    />
+                    <DateField
+                      state={date}
+                      setShow={setShowDatePicker}
+                      hasLeftMargin
+                    />
                   </Grid>
                   <Box
                     sx={{
-                      display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center',
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      width: '100%',
+                      alignItems: 'center',
                     }}
                   >
                     <div style={{ display: 'flex' }}>
-                      <Button variant="contained" color="greenBtn" onClick={() => filterApply(inputValues.invoiceReference, inputValues.orderID)}>
+                      <Button
+                        variant="contained"
+                        color="greenBtn"
+                        onClick={
+                          () => filterApply(
+                            inputValues.invoiceReference,
+                            inputValues.orderID,
+                          )
+                        }
+                      >
                         Apply
                       </Button>
                       <Button variant="text" onClick={handleMenuClick}>
@@ -308,8 +357,21 @@ export default function InvoiceTools() {
                       Result found:
                       &nbsp;
                       {listTable?.data.count}
-                      <IconButton disableRipple onClick={() => { closeFilter('invoiceReference', 'orderID'); }}>
-                        <IconClose width="15px" fill={colors.green800} />
+                      <IconButton
+                        disableRipple
+                        onClick={
+                          () => {
+                            closeFilter(
+                              'invoiceReference',
+                              'orderID',
+                            );
+                          }
+                        }
+                      >
+                        <IconClose
+                          width="15px"
+                          fill={colors.green800}
+                        />
                       </IconButton>
                     </StyledResult>
                   </Box>
@@ -322,12 +384,23 @@ export default function InvoiceTools() {
             />
             <div>
               {loading && (
-                <div style={{ display: 'flex', justifyContent: 'center' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'center',
+                  }}
+                >
                   <CircularProgress />
                 </div>
               )}
               {!loading && listTable?.data.count === 0 && (
-                <div style={{ display: 'flex', alignItems: 'center', flexDirection: 'column' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    flexDirection: 'column',
+                  }}
+                >
                   <NotFoundData style={{ width: '25%' }} />
                   <Typography>
                     Not found data
