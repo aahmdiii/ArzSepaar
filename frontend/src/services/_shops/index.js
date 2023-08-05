@@ -21,7 +21,10 @@ export const shopsApi = {
   useGetCurrencies: () => useMutation('getCurrencies', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/currencies/?ordering=-created_at`)),
   useGetAffiliateStats: () => useMutation('getAffiliateStats', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/affiliate-stats/`)),
   useGetInvoices: () => useMutation('getInvoices', ({ params } = {}) => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/invoices/`, { params })),
-  useGetTransactions: () => useMutation('getTransaction', ({ params } = {}) => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/payments/`, { params })),
+  useGetTransactions: () => useMutation('getTransaction', ({ params } = {}) => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/payments/`, { params }), {
+    onSuccess: (data) => data,
+    onError: (error) => error,
+  }),
   useGetReferralLinks: () => useMutation('getReferralsLink', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/referral-links/`)),
   useGetTotalInvoiceMonth: () => useMutation('getTotalInvoiceMonth', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/total-invoices-per-month/`)),
   useGetTotalInvoiceDay: () => useMutation('getTotalInvoiceDay', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/total-invoices-per-month/`)),

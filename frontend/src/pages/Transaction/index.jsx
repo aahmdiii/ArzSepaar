@@ -11,7 +11,6 @@ import {
 import moment from 'moment/moment';
 import { getTransactionList } from '../../apis';
 import Transactions from '../Panel/PanelContent/Transactions';
-import Table from '../../components/CustomizedTable';
 import BasicModal from '../../components/BasicModal';
 import CustomSelect from '../../components/CustomSelect';
 import styles from './Index.madule.scss';
@@ -21,6 +20,8 @@ import {
 } from '../../configs/consts';
 import { ReactComponent as NotFoundData } from '../../media/svg/not-found-data.svg';
 import DateRangePicker from '../../components/DateRangePicker';
+import { shopsApi } from '../../services/_shops';
+import TransactionTableData from './components/TransactionTableData';
 import FilterContainer from '../../components/FilterContainer';
 
 const titles = {
@@ -82,15 +83,11 @@ export default function TransactionTable() {
     color: 'var(--accent-color)',
   }]);
   const [datePickerModalShow, setDatePickerModalShow] = useState(false);
-  const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
-  const [rowsForMobile, setRowsForMobile] = useState();
-  const [transactionList, setTransactionList] = useState([]);
   const [pageCount, setPageCount] = useState();
-  const [informationModal, setInformationModal] = useState();
+  // const [informationModal, setInformationModal] = useState();
   const [openModal, setOpenModal] = useState(false);
   const [targetTransactions, setTargetTransactions] = useState();
-  const [totalCount, setTotalCount] = useState(0);
   const [inputValues, setInputValues] = useState({
     invoiceStatus: 0,
     fixedRate: '',
@@ -103,66 +100,30 @@ export default function TransactionTable() {
   const dateOnAcceptHandleDatePicker = () => {
     setDatePickerModalShow(false);
   };
-  const getTransaction = (
-    limit,
-    offset,
-    invoiceReference,
-    payinHash,
-    payinAddress,
-    invoiceStatus,
-    currency,
-    fixedRate,
-    paidByUser,
-    greaterThan,
-    lessThan,
-  ) => {
-    setLoading(true);
-    getTransactionList(
-      limit,
-      offset,
-      invoiceReference,
-      payinHash,
-      payinAddress,
-      invoiceStatus,
-      currency,
-      fixedRate,
-      paidByUser,
-      greaterThan,
-      lessThan,
-    ).then((res) => {
-      setTransactionList([]);
-      const dataForTransactionList = res.results.map((f) => ({
-        reference: f.invoice_reference,
-        'Payment Amount': `${f.amount} ${f.currency}`,
-        'Receive Amount': `${f.received_amount} ${f.currency}`,
-        'outcome Amount': `${f.outcome_amount} ${f.currency}`,
-        status: f.status.toLowerCase(),
-        'Created at': f.created_at.split('T')[0],
-        'Last updated at': f.modified_at.split('T')[0],
-      }));
-      const dataForMobile = res.results.map((f) => ({
-        reference: f.invoice_reference,
-        amount: f.amount,
-        status: f.status.toLowerCase(),
-      }));
-      setRowsForMobile(dataForMobile);
-      setTotalCount(res.count);
-      setPageCount(Math.ceil(res.count / 10));
-      setTransactionList(dataForTransactionList);
-      setInformationModal(res.results);
-    }).catch((err) => {
-      console.log(err, 'err');
-    }).finally(() => {
-      setLoading(false);
-    });
-  };
+
+  const {
+    mutate: getTransactions,
+    data: transactionLists,
+    isLoading: loading,
+  } = shopsApi.useGetTransactions();
+
   useEffect(() => {
-    getTransaction(10, 0);
+    getTransactions({
+      params: {
+        limit: 10,
+        offset: 0,
+      },
+    }, {
+      onSuccess: (data) => {
+        setPageCount(Math.ceil(data.data.count / 10));
+      },
+    });
   }, []);
+
   const handleAction = (row) => {
     setOpenModal(true);
-    const filteredItems = informationModal.filter(
-      (item) => item.invoice_reference === row.reference,
+    const filteredItems = transactionLists.data.results.filter(
+      (item) => item.invoice_reference === row.invoice_reference,
     );
     headerTitleForModal = `Invoice ${filteredItems[0].invoice_reference}`;
     const objectForModal = fieldOrder.map((field) => ({
@@ -171,43 +132,23 @@ export default function TransactionTable() {
     }));
     setTargetTransactions(objectForModal);
   };
-  const handleChangePage = (event, newPage) => {
-    setLoading(true);
-    const limit = 10;
-    const offset = (newPage - 1) * limit;
-    getTransaction(
-      limit,
-      offset,
-      inputValues.invoiceReference,
-      inputValues.payinAddress,
-      inputValues.payinHash,
-      inputValues.invoiceStatus,
-      inputValues.fixedRate,
-      inputValues.currencies,
-      inputValues.paidByUser,
-    );
-    setPage(newPage);
-  };
   const closeFilter = (reference, address, hash, statusInvoice, rate, currencies, paid) => {
-    if (inputValues[reference] !== '' || inputValues[address] !== '' || inputValues[hash] !== '' || inputValues[statusInvoice] !== '' || inputValues[rate] !== '' || inputValues[currencies] !== '' || inputValues[paid] !== '') {
-      setInputValues({
-        ...inputValues,
-        [reference]: '',
-        [address]: '',
-        [hash]: '',
-        [statusInvoice]: 0,
-        [rate]: '',
-        [currencies]: '',
-        [paid]: '',
-      });
-      getTransaction(10, 0, '', '', '', '', '', '', '');
-    }
-  };
-  const handleInputChange = (inputName, value) => {
-    setInputValues((prevInputValues) => ({
-      ...prevInputValues,
-      [inputName]: value,
-    }));
+    setInputValues({
+      ...inputValues,
+      [reference]: '',
+      [address]: '',
+      [hash]: '',
+      [statusInvoice]: 0,
+      [rate]: '',
+      [currencies]: '',
+      [paid]: '',
+    });
+    getTransactions({
+      params: {
+        limit: 10,
+        offset: 0,
+      },
+    });
   };
 
   const getStartDate = () => {
@@ -219,20 +160,46 @@ export default function TransactionTable() {
 
   const getEndDate = () => moment(date[0].endDate).format('YYYY-MM-DDTHH:MM:SS.mmmmmmZ');
 
+  const handleChangePage = (event, newPage) => {
+    const limit = 10;
+    const offset = (newPage - 1) * limit;
+    getTransactions({
+      params: {
+        limit,
+        offset,
+        invoice__reference__icontains: inputValues.invoiceReference,
+        address__icontains: inputValues.payinAddress,
+        transactions__transaction_hash__icontains: inputValues.payinHash,
+        status: inputValues.invoiceStatus,
+        fixed_rate: inputValues.fixedRate,
+        currency__coin__code: inputValues.currencies,
+        fee_paid_by_user: inputValues.paidByUser,
+      },
+    });
+    setPage(newPage);
+  };
+
+  const handleInputChange = (inputName, value) => {
+    setInputValues((prevInputValues) => ({
+      ...prevInputValues,
+      [inputName]: value,
+    }));
+  };
+
   const filterApply = () => {
-    getTransaction(
-      10,
-      0,
-      inputValues.invoiceReference.toLowerCase(),
-      inputValues.payinAddress,
-      inputValues.payinHash.toLowerCase(),
-      inputValues.invoiceStatus,
-      inputValues.fixedRate,
-      inputValues.currencies,
-      inputValues.paidByUser,
-      getStartDate(),
-      getEndDate(),
-    );
+    getTransactions({
+      params: {
+        invoice__reference__icontains: inputValues.invoiceReference,
+        address__icontains: inputValues.payinAddress,
+        transactions__transaction_hash__icontains: inputValues.payinHash,
+        status: inputValues.invoiceStatus,
+        fixed_rate: inputValues.fixedRate,
+        currency__coin__code: inputValues.currencies,
+        fee_paid_by_user: inputValues.paidByUser,
+        created_at__gt: getStartDate(),
+        created_at__lt: getEndDate(),
+      },
+    });
   };
   return (
     <div>
@@ -246,7 +213,7 @@ export default function TransactionTable() {
       )}
       <StyledRoot>
         <Transactions />
-        <div>
+        <div style={{ borderColor: '#e5e7eb', borderStyle: 'solid', borderWidth: '1px 0 1px 0' }}>
           <FilterContainer
             url={() => filterApply()}
             fileNme="TransactionReport"
@@ -272,7 +239,7 @@ export default function TransactionTable() {
               'fixedRate',
               'paidByUser',
             )}
-            totalCount={totalCount}
+            totalCount={transactionLists?.data.count}
           >
             <Grid container spacing={2}>
               <CustomInput placeHolder="Reference" label="input test" value={inputValues.invoiceReference} onChange={(value) => handleInputChange('invoiceReference', value)} />
@@ -322,33 +289,30 @@ export default function TransactionTable() {
               <CircularProgress />
             </div>
           )}
-          {transactionList.length === 0 && !loading && (
-            <div style={{ display: 'flex', alignItems: 'center', flexDirection: 'column' }}>
-              <NotFoundData style={{ width: '25%' }} />
-              <Typography>Not found data</Typography>
-            </div>
+          {transactionLists?.data.results === 0 && !loading && (
+          <div style={{ display: 'flex', alignItems: 'center', flexDirection: 'column' }}>
+            <NotFoundData style={{ width: '25%' }} />
+            <Typography>Not found data</Typography>
+          </div>
           )}
-          {transactionList.length > 0 && !loading && (
-            <Table
-              rowsForMobile={rowsForMobile}
-              rows={transactionList}
-              onAction={handleAction}
-              itemsPerPage={10}
-            />
+          {transactionLists?.data.results && !loading && (
+          <TransactionTableData
+            transactionList={transactionLists?.data.results}
+            onActionField={handleAction}
+          />
           )}
-
         </div>
       </StyledRoot>
-      {transactionList.length > 0 && !loading && (
-        <Stack>
-          <Pagination
-            count={pageCount}
-            page={page}
-            shape="rounded"
-            onChange={handleChangePage}
-            size="small"
-          />
-        </Stack>
+      {transactionLists?.data.count > 0 && !loading && (
+      <Stack>
+        <Pagination
+          count={pageCount}
+          page={page}
+          shape="rounded"
+          onChange={handleChangePage}
+          size="small"
+        />
+      </Stack>
       )}
       <DateRangePicker
         open={datePickerModalShow}

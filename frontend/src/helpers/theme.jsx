@@ -3,6 +3,15 @@ import colors from './colors';
 
 const theme = createTheme();
 const customTheme = createTheme({
+  breakpoints: {
+    values: {
+      xs: 370,
+      sm: 600,
+      md: 960,
+      lg: 1280,
+      xl: 1920,
+    },
+  },
   palette: {
     primary: {
       main: colors.bgGreen,
@@ -339,6 +348,11 @@ const customTheme = createTheme({
             fontWeight: '500',
             [theme.breakpoints.down('sm')]: {
               fontSize: 11,
+            },
+            [theme.breakpoints.down(500)]: {
+              padding: 0,
+              paddingLeft: 1,
+              fontSize: 10,
             },
           },
           '& th': {
