@@ -1,8 +1,3 @@
-const configuration = () => {
-  if (process.env.NODE_ENV === 'production') {
-    return process.env.REACT_APP_API_URL_PRODUCT;
-  }
-  return process.env.REACT_APP_API_URL_DEVELOP;
-};
+const configuration = () => process.env.REACT_APP_API_URL;
 
 export default configuration;

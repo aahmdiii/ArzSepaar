@@ -40,7 +40,7 @@ export const getShops = () => axios
   .then((res) => res)
   .catch((err) => {
     if (err.status === 401 || err.status === 403) {
-      window.location.href = 'https://zion.ae/login/';
+      window.location.href = `${process.env.REACT_APP_AUTH}login/`;
     }
     if (err?.response?.data) return err.response.data;
     return { status: 0, error: err };
