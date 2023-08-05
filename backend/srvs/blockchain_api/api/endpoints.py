@@ -1,7 +1,6 @@
 import base64
 
-from cryptography.hazmat.primitives import hashes
-from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import padding
 from starlette.requests import Request
 from starlette.responses import (
@@ -26,6 +25,7 @@ from backend.srvs.blockchain_api.settings import (
     API_KEY,
     BLOCKCHAIN_NETWORK,
     CHAIN_ID,
+    ENCRYPTION_SECRET,
     FEE,
     FEE_WALLET,
     NETWORK,
@@ -33,7 +33,6 @@ from backend.srvs.blockchain_api.settings import (
     RPC_URL,
     SYMBOL,
     WITNESS_TYPE,
-    ENCRYPTION_SECRET,
 )
 from backend.types import BlockchainAdapterInterface
 
@@ -130,7 +129,7 @@ async def post_transaction(request: Request) -> Response:
                 label=None,
             ),
         )
-    except Exception as ex:
+    except Exception:
         raise Exception("Invalid encrypted private key entered")
     decrypted_wallet_private_key = decrypted_wallet_private_key.decode()
 

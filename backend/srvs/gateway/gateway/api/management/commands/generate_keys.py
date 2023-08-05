@@ -39,7 +39,7 @@ class Command(BaseCommand):
         pem = private_key.private_bytes(
             encoding=serialization.Encoding.PEM,
             format=serialization.PrivateFormat.TraditionalOpenSSL,
-            encryption_algorithm=serialization.NoEncryption()
+            encryption_algorithm=serialization.NoEncryption(),
         )
 
         self.show_multiline_string(pem.decode())
@@ -50,7 +50,7 @@ class Command(BaseCommand):
 
         pem = private_key.public_key().public_bytes(
             encoding=serialization.Encoding.PEM,
-            format=serialization.PublicFormat.SubjectPublicKeyInfo
+            format=serialization.PublicFormat.SubjectPublicKeyInfo,
         )
         self.show_multiline_string(pem.decode())
 

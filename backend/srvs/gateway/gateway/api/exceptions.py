@@ -78,3 +78,9 @@ class InsufficientBalance(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "not enough currency"
     default_code = "insufficient_currency"
+
+
+class WithdrawalNotFound(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "there is no withdrawal"
+    default_code = "withdrawal_not_found"

@@ -1,4 +1,3 @@
-import csv
 import datetime
 from collections import OrderedDict
 from datetime import timedelta

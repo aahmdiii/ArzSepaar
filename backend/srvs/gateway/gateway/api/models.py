@@ -61,6 +61,7 @@ from backend.srvs.gateway.gateway.api.exceptions import (
     InvalidInvoice,
     MultipleDeposit,
     ServiceUnavailable,
+    WithdrawalNotFound,
 )
 from backend.srvs.gateway.gateway.api.settings import (
     BINANCE_QUEUE,
@@ -276,7 +277,6 @@ class Shop(BaseAbstractModel):
         internal_txs_grouped_by = internal_txs.annotate(
             balance=(Coalesce(ins, decimal.Decimal(0)) - Coalesce(outs, decimal.Decimal(0))),
         )
-
 
         pending_withdrawals: QuerySet[Withdrawal] = Withdrawal.objects.filter(
             shop=self.id,
@@ -1758,7 +1758,8 @@ class Transaction(BaseAbstractModel):
 
     def extract_withdraw(self) -> InternalTransaction:
         if not hasattr(self.transaction_request, "withdrawal"):
-            raise Exception
+            raise WithdrawalNotFound("No withdrawal found")
+
         withdraw: Withdrawal = self.transaction_request.withdrawal
         internal_transaction = InternalTransaction(
             type=InternalTransaction.Type.Withdraw,
