@@ -1,8 +1,11 @@
-/* eslint-disable */
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import XLSX from 'xlsx';
+import { Box, Button, CircularProgress } from '@mui/material';
 
-export default function ExportExcel({ fileName, clickForDownload }) {
+export default function ExportExcel({
+  fileName, clickForDownload, dataForDownload, loadingDownload,
+}) {
+  const [downloadTriggered, setDownloadTriggered] = useState(false);
   const saveAsExcelFile = (buffer, file) => {
     const dataExport = new Blob([buffer], { type: 'application/octet-stream' });
     const url = window.URL.createObjectURL(dataExport);
@@ -25,22 +28,28 @@ export default function ExportExcel({ fileName, clickForDownload }) {
     saveAsExcelFile(excelBuffer, filePath);
   };
 
-  const downloadExcel = (excel, pathFile) => {
-    excel().then((data) => {
-      if (data.length !== 0) {
-        if (data.count) {
-          exportToExcel(data.results, pathFile);
-        }
-        exportToExcel(data, fileName);
-      }
-    }).catch((error) => {
-      console.log(error);
+  useEffect(() => {
+    if (dataForDownload && downloadTriggered) {
+      if (dataForDownload.length > 0) exportToExcel(dataForDownload, fileName);
+    }
+    setDownloadTriggered(false);
+  }, [dataForDownload]);
+
+  const downloadExcel = (excel) => {
+    setDownloadTriggered(true);
+    excel({}, {
+      onSuccess: (data) => data,
     });
-  }
+  };
 
   return (
-    <div>
-      <button onClick={() => downloadExcel(clickForDownload, fileName)}>Download Excel</button>
-    </div>
+    <Box display="flex" alignItems="center">
+      <Button size="small" colorText="black" disableRipple onClick={() => downloadExcel(clickForDownload)} disabled={loadingDownload} sx={{ marginRight: 2 }}>
+        Download Excel
+      </Button>
+      {loadingDownload && (
+      <CircularProgress size={20} />
+      )}
+    </Box>
   );
 }

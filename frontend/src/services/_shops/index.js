@@ -20,7 +20,10 @@ export const shopsApi = {
   useGetAffiliateReferrals: () => useMutation('getAffiliateStats', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/affiliate-referrals/`)),
   useGetCurrencies: () => useMutation('getCurrencies', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/currencies/?ordering=-created_at`)),
   useGetAffiliateStats: () => useMutation('getAffiliateStats', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/affiliate-stats/`)),
-  useGetInvoices: () => useMutation('getInvoices', ({ params } = {}) => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/invoices/`, { params })),
+  useGetInvoices: () => useMutation('getInvoices', ({ params } = {}) => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/invoices/`, { params }), {
+    onSuccess: (data) => data,
+    onError: (error) => error,
+  }),
   useGetTransactions: () => useMutation('getTransaction', ({ params } = {}) => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/payments/`, { params }), {
     onSuccess: (data) => data,
     onError: (error) => error,

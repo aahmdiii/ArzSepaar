@@ -8,7 +8,6 @@ import {
   Typography,
 } from '@mui/material';
 import moment from 'moment/moment';
-import { getTransactionList } from '../../apis';
 import Transactions from '../Panel/PanelContent/Transactions';
 import BasicModal from '../../components/BasicModal';
 import CustomSelect from '../../components/CustomSelect';
@@ -117,6 +116,14 @@ export default function TransactionTable() {
     data: transactionLists,
     isLoading: loading,
   } = shopsApi.useGetTransactions();
+  const {
+    mutate: getTransaction,
+    isLoading: isLoadingExcel,
+  } = shopsApi.useGetTransactions();
+  const {
+    mutate: getTransactionPdf,
+    isLoading: isLoadingPdf,
+  } = shopsApi.useGetTransactions();
 
   useEffect(() => {
     getTransactions({
@@ -195,7 +202,6 @@ export default function TransactionTable() {
       [inputName]: value,
     }));
   };
-
   const filterApply = () => {
     getTransactions({
       params: {
@@ -211,6 +217,52 @@ export default function TransactionTable() {
       },
     });
   };
+
+  const [dataDownload, setDataDownload] = useState();
+  const [dataDownloadPdf, setDataDownloadPdf] = useState();
+  const downloadData = () => {
+    getTransaction({
+      params: {
+        limit: null,
+        offset: null,
+        invoice__reference__icontains: inputValues.invoiceReference,
+        address__icontains: inputValues.payinAddress,
+        transactions__transaction_hash__icontains: inputValues.payinHash,
+        status: inputValues.invoiceStatus,
+        fixed_rate: inputValues.fixedRate,
+        currency__coin__code: inputValues.currencies,
+        fee_paid_by_user: inputValues.paidByUser,
+        created_at__gt: getStartDate(),
+        created_at__lt: getEndDate(),
+      },
+    }, {
+      onSuccess: (data) => {
+        setDataDownload(data.data.results);
+      },
+    });
+  };
+  const downloadDataPdf = () => {
+    getTransactionPdf({
+      params: {
+        limit: null,
+        offset: null,
+        invoice__reference__icontains: inputValues.invoiceReference,
+        address__icontains: inputValues.payinAddress,
+        transactions__transaction_hash__icontains: inputValues.payinHash,
+        status: inputValues.invoiceStatus,
+        fixed_rate: inputValues.fixedRate,
+        currency__coin__code: inputValues.currencies,
+        fee_paid_by_user: inputValues.paidByUser,
+        created_at__gt: getStartDate(),
+        created_at__lt: getEndDate(),
+      },
+    }, {
+      onSuccess: (data) => {
+        setDataDownloadPdf(data.data.results);
+      },
+    });
+  };
+
   return (
     <div>
       {targetTransactions && (
@@ -226,20 +278,13 @@ export default function TransactionTable() {
         <div style={{ borderColor: '#e5e7eb', borderStyle: 'solid', borderWidth: '1px 0 1px 0' }}>
           <FilterContainer
             url={() => filterApply()}
+            dataExportExcel={() => downloadData()}
+            dataExportPdf={() => downloadDataPdf()}
+            isLoadingExcel={isLoadingExcel}
+            dataForDownload={dataDownload}
+            dataForDownloadPdf={dataDownloadPdf}
+            isLoadingPdf={isLoadingPdf}
             fileNme="TransactionReport"
-            dataExport={() => {
-              getTransactionList(
-                10000,
-                0,
-                inputValues.invoiceReference,
-                inputValues.payinAddress,
-                inputValues.payinHash,
-                inputValues.invoiceStatus,
-                inputValues.currencies,
-                inputValues.fixedRate,
-                inputValues.paidByUser,
-              );
-            }}
             closeFilter={() => closeFilter(
               'invoiceReference',
               'payinAddress',

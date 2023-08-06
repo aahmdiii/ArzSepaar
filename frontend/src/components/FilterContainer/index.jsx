@@ -32,18 +32,23 @@ export default function FilterContainer({
   children,
   url,
   fileNme,
-  dataExport,
+  dataExportExcel,
+  dataExportPdf,
   closeFilter,
   totalCount,
+  isLoadingExcel,
+  dataForDownload,
+  dataForDownloadPdf,
+  isLoadingPdf,
 }) {
-  const [anchorEl, setAnchorEl] = useState(null);
+  const [openMenu, setOpenMenu] = useState(null);
 
   const openExport = (event) => {
-    setAnchorEl(event.currentTarget);
+    setOpenMenu(event.currentTarget);
   };
 
   const closeExport = () => {
-    setAnchorEl(null);
+    setOpenMenu(null);
   };
 
   return (
@@ -75,15 +80,25 @@ export default function FilterContainer({
                   <ExportIcon />
                 </Button>
                 <Menu
-                  anchorEl={anchorEl}
-                  open={Boolean(anchorEl)}
+                  anchorEl={openMenu}
+                  open={Boolean(openMenu)}
                   onClose={closeExport}
                 >
-                  <MenuItem onClick={closeExport}>
-                    <ExportExcel fileName={fileNme} clickForDownload={dataExport} />
+                  <MenuItem>
+                    <ExportExcel
+                      fileName={fileNme}
+                      clickForDownload={() => dataExportExcel()}
+                      dataForDownload={dataForDownload}
+                      loadingDownload={isLoadingExcel}
+                    />
                   </MenuItem>
-                  <MenuItem onClick={closeExport}>
-                    <ExportPdf fileName={fileNme} clickForDownload={dataExport} />
+                  <MenuItem>
+                    <ExportPdf
+                      fileName={fileNme}
+                      clickForDownload={() => dataExportPdf()}
+                      dataForDownload={dataForDownloadPdf}
+                      loadingDownload={isLoadingPdf}
+                    />
                   </MenuItem>
                 </Menu>
               </div>

@@ -1,10 +1,6 @@
 import axios from './http';
 import {
   SHOPS,
-  SHOP,
-  TRANSACTIONS,
-  NETWORK_PERCENTAGE,
-  PUBLIC_SHOPS,
   ORDERS,
   ORDER,
   SESSIONS,
@@ -17,7 +13,6 @@ import {
   GENERATE_PAYMENT,
   GENERATE_TOKEN,
   WITHDRAWALS_PER_PAGE,
-  INVOICES_PER_PAGE,
   CURRENCIES,
   GENERATE_INVOICE,
   SHOP_DETAIL,
@@ -26,10 +21,8 @@ import {
   NETWORK_PERCENTAGE_ANALYTICS,
   CREATE_INVOICE,
   BALANCE,
-  TRANSACTION_LIST,
   REFERRALS,
   AFFILIATE_REFERRAL,
-  GET_INVOICES,
   STATS,
   GET_REFERRALS,
   UPDATE_SHOP, AFFILIATE_INCOME,
@@ -65,94 +58,8 @@ export const updateShops = (shopId) => axios
     return err;
   });
 
-export const getShop = (id) => axios
-  .get(SHOP(id), { withCredentials: true })
-  .then((res) => res.data)
-  .catch((err) => {
-    if (err?.response?.data) return err.response.data;
-    return { status: 0, error: err };
-  });
-
-export const getTransactions = (address) => axios
-  .get(TRANSACTIONS(address), { withCredentials: true })
-  .then((res) => res.data)
-  .catch((err) => {
-    if (err?.response?.data) return err.response.data;
-    return { status: 0, error: err };
-  });
-
-export const getInvoicesList = (
-  limit,
-  offset,
-  reference,
-  orderId,
-  greaterThan,
-  lessThan,
-) => axios
-  .get(GET_INVOICES(
-    limit || '',
-    offset || '',
-    reference || '',
-    orderId || '',
-    greaterThan || '',
-    lessThan || '',
-  ), { withCredentials: true })
-  .then((res) => res.data)
-  .catch((err) => {
-    if (err?.response?.data) return err.response.data;
-    return { status: 0, error: err };
-  });
-
-export const getTransactionList = (
-  limit,
-  offset,
-  invoiceReference,
-  payinAddress,
-  payinHash,
-  invoiceStatus,
-  currency,
-  fixedRate,
-  paidByUser,
-  greaterThan,
-  lessThan,
-) => axios
-  .get(TRANSACTION_LIST(
-    limit,
-    offset,
-    invoiceReference || '',
-    payinAddress || '',
-    payinHash || '',
-    invoiceStatus || '',
-    currency || '',
-    fixedRate || '',
-    paidByUser || '',
-    greaterThan || '',
-    lessThan || '',
-  ), { withCredentials: true })
-  .then((res) => res.data)
-  .catch((err) => {
-    if (err?.response?.data) return err.response.data;
-    return { status: 0, error: err };
-  });
-
-export const getNetworkPercentage = (gt, lt) => axios
-  .get(NETWORK_PERCENTAGE(gt, lt), { withCredentials: true })
-  .then((res) => res.data)
-  .catch((err) => {
-    if (err?.response?.data) return err.response.data;
-    return { status: 0, error: err };
-  });
-
 export const getNetworkPercentageAnalytics = (since, until) => axios
   .get(NETWORK_PERCENTAGE_ANALYTICS(since || '', until || ''), { withCredentials: true })
-  .then((res) => res.data)
-  .catch((err) => {
-    if (err?.response?.data) return err.response.data;
-    return { status: 0, error: err };
-  });
-
-export const getPublicShops = () => axios
-  .get(PUBLIC_SHOPS(), { withCredentials: true })
   .then((res) => res.data)
   .catch((err) => {
     if (err?.response?.data) return err.response.data;
@@ -174,39 +81,6 @@ export const getOrder = (id) => axios
   .catch((err) => {
     if (err?.response?.data) return { msg: err?.response, error: true };
     return { status: 0, error: err };
-  });
-
-export const getInvoices = (
-  shop,
-  perPage,
-  page,
-  status,
-  currency,
-  walletAddress,
-  reference,
-  hash,
-  fixedRate,
-  feePaidByUser,
-  orderId,
-) => axios
-  .get(INVOICES_PER_PAGE(
-    shop,
-    perPage,
-    page,
-    status || '',
-    currency || '',
-    walletAddress || '',
-    reference || '',
-    hash || '',
-    fixedRate || '',
-    feePaidByUser || '',
-    orderId || '',
-  ), {
-    withCredentials: true,
-  })
-  .then((res) => res.data)
-  .catch((err) => {
-    throw (err);
   });
 
 export const totalInvoices = (

@@ -1,32 +1,33 @@
-/* eslint-disable */
-import React from 'react';
-import jsPDF from 'jspdf';
+import React, { useEffect, useState } from 'react';
+import JSPDF from 'jspdf';
 import 'jspdf-autotable';
+import { Box, Button, CircularProgress } from '@mui/material';
 
-export default function ExportPdf({fileName, clickForDownload}) {
-
+export default function ExportPdf({
+  fileName, clickForDownload, dataForDownload, loadingDownload,
+}) {
+  const [downloadTriggered, setDownloadTriggered] = useState(false);
   const exportPdf = (data) => {
-    const doc = new jsPDF({
+    const doc = new JSPDF({
       orientation: 'l',
       unit: 'mm',
       format: 'a4',
       fontSize: '14px',
     });
-    doc.text('', 0, 0,);
+    doc.text('', 0, 0);
     const columns = Object.keys(data[0]);
     const rows = data.map((item) => Object.values(item));
-    let styles = {};
-    let headStyles = {
+    const styles = {};
+    const headStyles = {
       fillColor: '#65B567',
       fontSize: 10,
     };
 
-
     doc.autoTable({
       head: [columns],
-      headStyles: headStyles,
+      headStyles,
       body: rows,
-      styles: styles,
+      styles,
       columnStyles: {
         '*': {
           width: 'auto',
@@ -35,22 +36,27 @@ export default function ExportPdf({fileName, clickForDownload}) {
     });
     doc.save(`${fileName}.pdf`);
   };
-  const downloadPdf = (pdf, fileName) => {
-    pdf().then((data) => {
-      if (data.length !== 0) {
-        if (data.count) {
-        exportPdf(data.results, fileName);
-        } else {
-          exportPdf(data, fileName);
-        }
-      }
-    }).catch((error) => {
-      console.log(error);
+  useEffect(() => {
+    if (dataForDownload && downloadTriggered) {
+      if (dataForDownload.length > 0) exportPdf(dataForDownload);
+    }
+    setDownloadTriggered(false);
+  }, [dataForDownload]);
+  const downloadPdf = (pdf) => {
+    setDownloadTriggered(true);
+    pdf({}, {
+      onSuccess: (data) => data,
     });
-  }
+  };
+
   return (
-      <div>
-        <button onClick={() => downloadPdf(clickForDownload, fileName)}>Download PDF</button>
-      </div>
+    <Box display="flex" alignItems="center">
+      <Button size="small" colorText="black" disableRipple onClick={() => downloadPdf(clickForDownload)} disabled={loadingDownload} sx={{ marginRight: 2 }}>
+        Download PDF
+      </Button>
+      {loadingDownload && (
+        <CircularProgress size={20} />
+      )}
+    </Box>
   );
 }

@@ -18,7 +18,6 @@ import {
 import { styled } from '@mui/material/styles';
 import { ToastContainer } from 'react-toastify';
 import TableDataInvoice from './components/TableDataInvoice';
-import { getInvoicesList } from '../../apis';
 import BasicModal from '../../components/BasicModal';
 import CustomInput from '../../components/CustomInput/index';
 import InvoiceLink from '../InvoiceLink';
@@ -121,11 +120,9 @@ export default function InvoiceTools() {
     orderID: '',
   });
 
-  const {
-    mutate: getInvoices,
-    data: listTable,
-    isLoading: loading,
-  } = shopsApi.useGetInvoices();
+  const { mutate: getInvoices, data: listTable, isLoading: loading } = shopsApi.useGetInvoices();
+  const { mutate: getInvoice, isLoading: loadingDownload } = shopsApi.useGetInvoices();
+  const { mutate: getInvoicePdf, isLoading: loadingDownloadPdf } = shopsApi.useGetInvoices();
 
   const getStartDate = () => {
     if (date[0].startDate !== 'NaN') {
@@ -185,13 +182,16 @@ export default function InvoiceTools() {
       getEndDate(),
     );
   };
-  const [anchorEl, setAnchorEl] = useState(null);
+  const [openMenu, setOpenMenu] = useState(false);
+  const [excelData, setExcelData] = useState();
+  const [pdfData, setPdfData] = useState();
+
   const handleMenuClick = (event) => {
-    setAnchorEl(event.currentTarget);
+    setOpenMenu(event.currentTarget);
   };
 
   const handleMenuClose = () => {
-    setAnchorEl(null);
+    setOpenMenu(!openMenu);
   };
   const closeFilter = (reference, order) => {
     if (inputValues[reference] !== '' || inputValues[order] !== '') {
@@ -228,13 +228,43 @@ export default function InvoiceTools() {
     );
   }, []);
   useEffect(() => {
-    getInvoiceToolsList(10, 0);
-  }, [openCreateInvoice]);
-  useEffect(() => {
     if (listTable?.data) {
       setPageCount(Math.ceil(listTable.data.count / 10));
     }
   }, [loading]);
+
+  const downloadExcel = () => {
+    getInvoice({
+      params: {
+        limit: null,
+        offset: null,
+        order_id: inputValues.orderID,
+        reference__icontains: inputValues.invoiceReference,
+        created_at__gt: getStartDate(),
+        created_at__lt: getEndDate(),
+      },
+    }, {
+      onSuccess: (data) => {
+        setExcelData(data.data.results);
+      },
+    });
+  };
+  const downloadPdf = () => {
+    getInvoicePdf({
+      params: {
+        limit: null,
+        offset: null,
+        order_id: inputValues.orderID,
+        reference__icontains: inputValues.invoiceReference,
+        created_at__gt: getStartDate(),
+        created_at__lt: getEndDate(),
+      },
+    }, {
+      onSuccess: (data) => {
+        setPdfData(data.data.results);
+      },
+    });
+  };
 
   return (
     <div>
@@ -321,33 +351,23 @@ export default function InvoiceTools() {
                         <ExportIcon />
                       </Button>
                       <Menu
-                        anchorEl={anchorEl}
-                        open={Boolean(anchorEl)}
+                        anchorEl={openMenu}
+                        open={openMenu}
                         onClose={handleMenuClose}
                       >
-                        <MenuItem onClick={handleMenuClose}>
+                        <MenuItem onClick={() => handleMenuClose}>
                           <ExportExcel
-                            clickForDownload={
-                              () => getInvoicesList(
-                                10000,
-                                0,
-                                inputValues.invoiceReference,
-                                inputValues.orderID,
-                              )
-                            }
+                            clickForDownload={() => downloadExcel()}
+                            dataForDownload={excelData}
+                            loadingDownload={loadingDownload}
                             fileName="InvoiceReport"
                           />
                         </MenuItem>
-                        <MenuItem onClick={handleMenuClose}>
+                        <MenuItem>
                           <ExportPdf
-                            clickForDownload={
-                              () => getInvoicesList(
-                                10000,
-                                0,
-                                inputValues.invoiceReference,
-                                inputValues.orderID,
-                              )
-                            }
+                            clickForDownload={() => downloadPdf()}
+                            dataForDownload={pdfData}
+                            loadingDownload={loadingDownloadPdf}
                             fileName="InvoiceReport"
                           />
                         </MenuItem>
