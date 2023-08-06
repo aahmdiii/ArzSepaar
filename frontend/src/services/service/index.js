@@ -1,8 +1,6 @@
 import axios from 'axios';
-import configuration from '../config';
 
 const API_SERVICE = axios.create({
-  baseURL: configuration(),
   timeout: 120000,
   headers: {
     Authorization: process.env.REACT_APP_AUTH_KEY,

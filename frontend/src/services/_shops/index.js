@@ -7,7 +7,9 @@ function getShopId() {
   return state.app.defaultShop.id;
 }
 
-export const GET_SHOPS = 'shops/';
+const baseUrl = process.env.REACT_APP_API_URL;
+
+export const GET_SHOPS = `${baseUrl}shops/`;
 export const GET_INVOICES = 'invoices/';
 
 export const shopsApi = {
