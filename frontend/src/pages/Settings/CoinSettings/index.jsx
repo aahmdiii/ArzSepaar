@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { ToastContainer, toast } from 'react-toastify';
 import styles from './index.module.scss';
@@ -19,6 +20,7 @@ export default function CoinSettings() {
   const [pop] = useState(undefined);
   const [stable, setStable] = useState();
   const [other, setOther] = useState(undefined);
+  const { t } = useTranslation();
 
   useEffect(() => {
     getCommissions(defaultShop.id).then((res) => {
@@ -97,17 +99,13 @@ export default function CoinSettings() {
     <div className={styles.container}>
       <ContainerBox
         className={styles.containerBoxOverwrite}
-        subTitle="Here, you can choose the cryptocurrencies you want to accept.
-          You can switch off and on certain group of currencies,
-          choose to use a single currency by clicking on it or
-          changes its positions and the list by dragging a
-          currency and moving it to your preferable position."
+        subTitle={t('setting.youCanChooseTheCryptocurrencies')}
         subTitleLink="#"
-        subTitleLinkText="Read how to use these settings."
+        subTitleLinkText={t('setting.readHowToUseTheseSettings')}
       />
       { enableds && (
         <ConfigContainer
-          title="Popular Coins"
+          title={t('setting.popularCoins')}
           list={enableds}
           setList={setEnabled}
           setIsOpen={setEditIsOpen}
@@ -117,7 +115,7 @@ export default function CoinSettings() {
       )}
       { stable && (
         <ConfigContainer
-          title="Stable Coins"
+          title={t('setting.stableCoins')}
           list={stable}
           changeCoinStatus={(active, id) => changeStableCoinStatus(active, id)}
           readOnly
@@ -125,7 +123,7 @@ export default function CoinSettings() {
       )}
       { other && (
         <ConfigContainer
-          title="Other Coins"
+          title={t('setting.otherCoins')}
           list={other}
           changeCoinStatus={(active, id) => changeCoinStatus(active, id)}
           readOnly

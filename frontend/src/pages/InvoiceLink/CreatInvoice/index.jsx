@@ -1,4 +1,5 @@
 import React, { useEffect, useReducer, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@mui/material';
 import PropTypes from 'prop-types';
 import { toast } from 'react-toastify';
@@ -19,6 +20,7 @@ export default function CreateInvoice({ setOpen }) {
   const [checkedFee, setCheckedFee] = useState(false);
   const [checkedCommission, setCheckedCommission] = useState(false);
   const [locked, setLock] = useState(false);
+  const { t } = useTranslation();
   const InvoiceNotify = (title = 'New invoice added', status = true) => toast(title, {
     icon: <img src={status ? CompletedImg : UnCompletedImg} alt="checkMark" />,
   });
@@ -51,7 +53,7 @@ export default function CreateInvoice({ setOpen }) {
     if (locked) return;
     createInvoice(items).then((res) => {
       if (res?.status === 200) {
-        InvoiceNotify('New invoice link was successfully created');
+        InvoiceNotify(`${t('massage.New invoice link was successfully created')}`);
         setLock(false);
         setOpen(false);
         return;

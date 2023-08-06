@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Box,
   Typography,
@@ -42,6 +43,7 @@ export default function HedgeFund() {
   const [currencyName, setCurrencyName] = useState();
   const [searchValue] = useState();
   const { defaultShop } = useSelector((state) => state.app);
+  const { t } = useTranslation();
   useEffect(() => {
     getCommissions(defaultShop.id).then((res) => {
       setData(res.data);
@@ -121,22 +123,19 @@ export default function HedgeFund() {
       <Box padding="15px 15px 0 15px">
         <Box display="flex" flexDirection="column">
           <Typography variant="xLarge" color="grayText.primary">
-            Hedge fund
+            {t('setting.hedgeFund')}
           </Typography>
           <Typography variant="smallMedium" color="grayText.secondary" marginTop="10px" lineHeight="25px">
-            When hedging is on your incoming coins will be automatically
-            converted to the one you&apos;ve chosen.
-            If hedging is off all your earning will stay in those currencies
-            they&apos;ve been received.
+            {t('setting.hedgingAutomaticallyConverted')}
             <Typography variant="smallSemiBold" color="greenBtn.main">
               &nbsp;
-              Learn more about hedge fund.
+              {t('setting.LearnMoreAboutHedgeFund')}
             </Typography>
           </Typography>
           <Box display="flex" alignItems="center" marginTop="10px">
             {status === true
-              ? <Typography color="grayText.alpha" variant="smallSemiBold" marginRight="10px">On</Typography>
-              : <Typography color="grayText.alpha" variant="smallSemiBold" marginRight="10px">Off</Typography>}
+              ? <Typography color="grayText.alpha" variant="smallSemiBold" marginRight="10px">{t('setting.on')}</Typography>
+              : <Typography color="grayText.alpha" variant="smallSemiBold" marginRight="10px">{t('setting.off')}</Typography>}
             <ToggleSwitch
               onClick={() => setStatus(!status)}
               checked={status}
@@ -147,10 +146,10 @@ export default function HedgeFund() {
         </Box>
         <Box marginTop="20px" display="flex" flexDirection="column">
           <Typography variant="largeBold" color="grayText.primary">
-            Hedge fund currency
+            {t('setting.HedgeFundCurrency')}
           </Typography>
           <Typography variant="smallMedium" color="grayText.secondary" marginTop="5px">
-            Choose what currency will be used for hedge fund and what coins will be converted
+            {t('setting.ChooseWhatCurrency')}
           </Typography>
           <Box
             style={{
@@ -164,10 +163,10 @@ export default function HedgeFund() {
         </Box>
         <Box marginTop="20px" display="flex" flexDirection="column">
           <Typography variant="largeBold" color="grayText.primary">
-            Your coins to exchange
+            {t('setting.yourCoinsToExchange')}
           </Typography>
           <Typography variant="smallMedium" color="grayText.secondary" marginTop="5px">
-            Choose coins to be converted
+            {t('setting.chooseCoins')}
           </Typography>
           <Box display="flex" gap={2} mt={2} id="coinsToExchange">
             {coinsExchange()}
@@ -176,7 +175,7 @@ export default function HedgeFund() {
       </Box>
       <Button variant="text" colorText="green" onClick={() => setOpenModal(true)} sx={!status ? { display: 'none' } : { display: 'flex' }}>
         <Typography variant="smallMedium">
-          Edit
+          {t('global.edit')}
         </Typography>
       </Button>
       {
@@ -192,15 +191,15 @@ export default function HedgeFund() {
             <Box>
               <Box display="flex" flexDirection="column">
                 <Typography variant="xLarge" color="grayText.primary">
-                  Hedge fund settings
+                  {t('setting.hedgeFundSettings')}
                 </Typography>
                 <Typography variant="smallMedium" color="grayText.secondary">
-                  Choose what currency will be used for hedge fund and what coins will be exchanged
+                  {t('setting.usedForHedgeFund')}
                 </Typography>
               </Box>
               <Box marginTop="20px">
                 <Typography variant="largeBold" color="grayText.primary">
-                  Choose hedge fund cryptocurrency
+                  {t('setting.hedgeFundCryptocurrency')}
                 </Typography>
                 <Box width="30%" marginTop="10px">
                   <CustomSelect value={currencyName} options={coinList} />
@@ -208,7 +207,7 @@ export default function HedgeFund() {
               </Box>
               <Box marginTop="20px">
                 <Typography variant="largeBold" color="grayText.primary">
-                  Choose coins to exchange
+                  {t('setting.chooseCoinsToExchange')}
                 </Typography>
                 <Box width="50%" marginTop="10px" sx={{ backgroundColor: '#F3F4F6', borderRadius: '8px' }}>
                   <TextField

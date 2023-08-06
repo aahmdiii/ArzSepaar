@@ -42,7 +42,7 @@ export default function Router() {
       element: <PaymentDetails />,
     },
     {
-      path: 'Invoice/',
+      path: 'invoice/',
       element: <Invoice />,
     },
   ]);

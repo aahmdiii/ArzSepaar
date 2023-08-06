@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@mui/material';
 import { debounce } from 'lodash';
 import { ToastContainer, toast } from 'react-toastify';
@@ -10,9 +11,10 @@ import CompletedImg from '../../../../media/png/check-mark.png';
 import InCompletedImg from '../../../../media/png/uncheck-mark.png';
 
 export default function WidgetCards({ data }) {
+  const { t } = useTranslation();
   const txt = (
     <div className={styles.txt}>
-      Link is not available yet
+      {t('massage.Link is not available yet')}
     </div>
   );
   const notify = (title = '', status = true) => toast(title, {
@@ -25,7 +27,7 @@ export default function WidgetCards({ data }) {
     debounce(
       (text, message) => {
         navigator.clipboard.writeText(text);
-        notify(`${message} copied to clipboard`);
+        notify(`${t(`${message} copied to clipboard`)}`);
       },
       10000,
       { leading: true, trailing: false, maxWait: 10000 },

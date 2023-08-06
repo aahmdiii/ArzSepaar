@@ -17,7 +17,7 @@ export default function Footer() {
             , 2022
           </div>
           <div className={styles.wordsWrapper}>
-            <div className={styles.footersWords}>{t('footer.commission')}</div>
+            <div className={styles.footersWords}>{t('global.commission')}</div>
             <div className={styles.footersWords}>{t('footer.referralProgram')}</div>
             <div className={styles.footersWords}>{t('footer.privacyPolicy')}</div>
             <div className={styles.footersWords}>{t('footer.termsOfUse')}</div>
@@ -39,7 +39,7 @@ export default function Footer() {
       <div className={styles.mobilesFooter}>
         <div className={styles.footerMobile}>
           <div className={styles.wordsWrapper}>
-            <div className={styles.footersWords}>{t('footer.commission')}</div>
+            <div className={styles.footersWords}>{t('global.commission')}</div>
             <div className={styles.footersWords}>{t('footer.referralProgram')}</div>
             <div className={styles.footersWords}>{t('footer.privacyPolicy')}</div>
             <div className={styles.footersWords}>{t('footer.termsOfUse')}</div>

@@ -379,6 +379,7 @@ export default function InvoiceTools() {
                       {listTable?.data.count}
                       <IconButton
                         disableRipple
+                        sx={{ padding: 0 }}
                         onClick={
                           () => {
                             closeFilter(

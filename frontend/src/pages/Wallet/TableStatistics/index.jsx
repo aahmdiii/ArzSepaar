@@ -7,12 +7,12 @@ export default function TableStatistics({ data }) {
   const { t } = useTranslation();
 
   const tableHead = [
-    { title: `${t('wallet.currency')}`, flex: 1.15 },
-    { title: `${t('wallet.sum')}`, flex: 1 },
+    { title: `${t('global.currency')}`, flex: 1.15 },
+    { title: `${t('global.sum')}`, flex: 1 },
   ];
   const Counter = { item: 1 };
   function textAlign(item) {
-    if (item.title === 'Sum') {
+    if (item.title === `${t('global.sum')}`) {
       return 'end';
     }
     if (item.title === 'Percent') {

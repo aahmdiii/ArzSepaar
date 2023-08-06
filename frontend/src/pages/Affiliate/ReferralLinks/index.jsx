@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button, TextField } from '@mui/material';
 import { toast, ToastContainer } from 'react-toastify';
 import { useSelector } from 'react-redux';
@@ -31,6 +32,7 @@ export default function ReferralLinks() {
   const [detail, setDetail] = useState([]);
   const [indexed, setIndexed] = useState([]);
   const { defaultShop } = useSelector((state) => state.app);
+  const { t } = useTranslation();
 
   const notify = (title = '', status = true) => toast.success(title, {
     icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
@@ -40,7 +42,7 @@ export default function ReferralLinks() {
     debounce(
       (text) => {
         navigator.clipboard.writeText(text);
-        notify('link copied to clipboard');
+        notify(`${t('massage.link copied to clipboard')}`);
       },
       10000,
       { leading: true, trailing: false, maxWait: 10000 },

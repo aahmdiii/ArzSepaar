@@ -107,7 +107,7 @@ export default function FilterContainer({
               Result found:
               &nbsp;
               {totalCount}
-              <IconButton disableRipple onClick={closeFilter}>
+              <IconButton disableRipple onClick={closeFilter} sx={{ padding: 0 }}>
                 <IconClose width="15px" fill={colors.green800} />
               </IconButton>
             </StyledResult>

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@mui/material';
 import PropTypes from 'prop-types';
 import styles from './index.module.scss';
@@ -40,6 +41,7 @@ export default function ConfigContainer({
 }) {
   const [sectionStatus, setStatus] = useState(true);
   const [cList, setCList] = useState(list);
+  const { t } = useTranslation();
 
   if (!cList) return;
   // eslint-disable-next-line consistent-return
@@ -52,8 +54,8 @@ export default function ConfigContainer({
         <div className={styles.containerStatusSection}>
           <div className={styles.sectionStatusIdentifier}>
             {sectionStatus === true
-              ? <span style={{ color: 'gray' }}>On</span>
-              : <span style={{ color: 'gray' }}>Off</span>}
+              ? <span style={{ color: 'gray' }}>{t('setting.on')}</span>
+              : <span style={{ color: 'gray' }}>{t('setting.off')}</span>}
           </div>
           <ToggleSwitch
             id={`${title}-status-switch`}

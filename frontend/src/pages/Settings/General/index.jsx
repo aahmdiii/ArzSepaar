@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button, TextField } from '@mui/material';
 import { useSelector } from 'react-redux';
 import { toast } from 'react-toastify';
@@ -25,6 +26,7 @@ export default function GeneralSettings() {
   const [fiat, setFiat] = useState();
   const [APIKeyPopup, showApiKeyPopup] = useState(false);
   const { mutate: getProfileInfo, data: profile } = shopsApi.useGetProfile();
+  const { t } = useTranslation();
   useEffect(() => {
     getProfileInfo();
     setFiat([
@@ -70,14 +72,14 @@ export default function GeneralSettings() {
   return (
     <div>
       <ContainerBox
-        title="General settings"
-        subTitle={"Here you can choose what types of notifications you'd like to receive"}
+        title={t('setting.shopSettings')}
+        subTitle={t('setting.changeYourShopName')}
         id="general"
       >
         <div className={styles.divider} />
-        <div className={styles.shopTitle}>Shop name</div>
+        <div className={styles.shopTitle}>{t('global.shopName')}</div>
         <div className={styles.shopCaption}>
-          This name will be only shown in your account
+          {t('setting.nameShownInYourAccount')}
         </div>
         <div
           className={`${styles.title} 
@@ -91,14 +93,14 @@ export default function GeneralSettings() {
           onClick={() => changeStatus(defaultShop, true)}
           id="shopNameEdit"
         >
-          Edit
+          {t('global.edit')}
         </Button>
-        <div className={styles.shopTitle}>Callback URL</div>
+        <div className={styles.shopTitle}>{t('setting.callbackURL')}</div>
         <div className={styles.shopCaption}>
-          This is a URL that will be called every time an invoice is updated
+          {t('setting.URLWillBeCalled')}
         </div>
         <div className={styles.callBack}>
-          <TextField variant="filled" disableUnderline disabled label="Callback URL" value={defaultShop?.webhook_url} />
+          <TextField variant="filled" disableUnderline disabled label={t('setting.callbackURL')} value={defaultShop?.webhook_url} />
         </div>
         <Button
           variant="text"
@@ -106,10 +108,10 @@ export default function GeneralSettings() {
           onClick={() => setUrlPopup(true)}
           id="callbackEdit"
         >
-          Edit
+          {t('global.edit')}
         </Button>
-        <div className={styles.shopTitle}>Shop image</div>
-        <div className={styles.shopCaption}>This image will be displayed in your account</div>
+        <div className={styles.shopTitle}>{t('setting.shopImage')}</div>
+        <div className={styles.shopCaption}>{t('setting.imageWillBeDisplayed')}</div>
         <div className={styles.profileImage}>
           <img
             src={ProfilePic}
@@ -131,8 +133,8 @@ export default function GeneralSettings() {
         </div>
       </ContainerBox>
       <ContainerBox
-        title="Default currency"
-        subTitle="This will be used to show prices in your shop"
+        title={t('setting.defaultCurrency')}
+        subTitle={t('setting.usedToShowPrices')}
         id="shopCurrency"
       >
         <div className={styles.defaultCurrencyDropDownContainer}>
@@ -140,15 +142,15 @@ export default function GeneralSettings() {
         </div>
       </ContainerBox>
       <ContainerBox
-        title="Shop Settings"
-        subTitle="Here you can find your shop ID and API key among with the instructions how to use it."
+        title={t('setting.shopSettings')}
+        subTitle={t('setting.findYourShopID')}
         subTitleLink="#"
-        subTitleLinkText="How to set up payments?"
+        subTitleLinkText={t('setting.setUpPayments')}
         id="shopId"
       >
         <div className={styles.divider} />
         <div className={styles.shopTitle}>
-          Shop ID
+          {t('setting.shopID')}
         </div>
         <button
           type="button"
@@ -160,13 +162,13 @@ export default function GeneralSettings() {
         <div className={styles.divider} />
         <div className={styles.createAPIsection}>
           <div className={styles.createAPIText}>
-            <div className={styles.shopTitle}>API Key</div>
+            <div className={styles.shopTitle}>{t('setting.API')}</div>
             <div className={styles.shopCaption}>
-              Required to receive updates on the payment status via API plugins.
+              {t('setting.requiredToReceiveUpdates')}
               {' '}
               {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
               <a className={styles.links} href="frontend/src/pages/Settings/General/index#">
-                Check API documentation.
+                {t('setting.checkAPIDocumentation')}
               </a>
             </div>
           </div>
@@ -176,7 +178,7 @@ export default function GeneralSettings() {
             color="greenBtn"
             onClick={() => showApiKeyPopup(true)}
           >
-            Create new key
+            {t('setting.createNewKey')}
           </Button>
         </div>
         <button
@@ -194,7 +196,7 @@ export default function GeneralSettings() {
         <WithInputPopup
           setIsOpen={setUrlPopup}
           shop={defaultShop}
-          title="Edit Callback URL"
+          title={t('setting.editCallbackURL')}
           open={urlPopup}
           description=""
           defaultInput={defaultShop?.webhook_url}
@@ -207,8 +209,8 @@ export default function GeneralSettings() {
         <AlertPopup
           open={APIKeyPopup}
           setIsOpen={showApiKeyPopup}
-          title="Recreate API Key"
-          description="Are you sure you want to permanently delete this api key and recreate a new one?"
+          title={t('setting.recreateAPIKey')}
+          description={t('setting.recreateNewOne')}
           confirm={recreateHandler}
           cancel
         />

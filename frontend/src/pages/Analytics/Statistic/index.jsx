@@ -8,13 +8,13 @@ import styles from './index.module.scss';
 export default function Statistic({ data }) {
   const { t } = useTranslation();
   const tableHead = [
-    { title: `${t('analytics.currency')}`, flex: 1.15 },
+    { title: `${t('global.currency')}`, flex: 1.15 },
     { title: `${t('analytics.percent')}`, flex: 2 },
-    { title: `${t('analytics.sum')}`, flex: 1 },
+    { title: `${t('global.sum')}`, flex: 1 },
   ];
   const Counter = { item: 1 };
   function textAlign(item) {
-    if (item.title === 'Sum') {
+    if (item.title === `${t('global.sum')}`) {
       return 'end';
     }
     if (item.title === 'Percent') {

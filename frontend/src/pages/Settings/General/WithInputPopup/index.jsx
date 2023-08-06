@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import PropTypes from 'prop-types';
 import { useDispatch } from 'react-redux';
 import { setDefault, setShops } from '../../../../redux/app.slice';
@@ -34,6 +35,8 @@ export default function WithInputPopup({
       }
     });
   };
+
+  const { t } = useTranslation();
 
   const onStatusChange = () => {
     if (isLocked) return;
@@ -77,7 +80,7 @@ export default function WithInputPopup({
             style={{ marginBottom: 7 }}
             placeholder={placeholder}
           />
-          <InputField value={shopPassword} setValue={setShopPassword} placeholder="Your current password" isPassword />
+          <InputField value={shopPassword} setValue={setShopPassword} placeholder={t('global.currentPassword')} isPassword />
           <Button fill title="Submit" style={{ marginTop: 20 }} onClick={onStatusChange} />
         </div>
       </Modal>

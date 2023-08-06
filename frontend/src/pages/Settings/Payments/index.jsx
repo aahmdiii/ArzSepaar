@@ -2,10 +2,10 @@ import React, {
   useEffect,
   useState,
 } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import styles from './index.module.scss';
 import ContainerBox from '../../../components/ContainerBox';
-// import ToggleSwitch from '../../ToggleSwitch';
 import { IMG } from '../../../helpers/images';
 import RadioGroupSingleChoice from '../../../components/RadioGroupSingleChoice';
 import { AMOUNT_THRESHOLD } from '../../../configs/consts';
@@ -15,26 +15,26 @@ import {
 } from '../../../apis';
 import DropDownMenu from '../../Panel/PanelContent/DropDownMenu';
 
-const tableHeads = [
-  { title: 'Currency', key: '86as7dft98a7sd56f98asd76', field: 'currency_name' },
-  { title: 'Service commission', key: '679869fsa95df978a5sd98f', field: 'commission' },
-  { title: 'Network commission', key: '980af6sd79f6a98sd6f9asf', field: 'fee' },
-];
-
-function textJustifier(item) {
-  if (item === 'Currency') return 'start';
-  if (item === 'Service commission') return 'center';
-  return 'end';
-}
-
 export default function PaymentsSettings() {
-  // const [netFeeActive, setNetFeeActive] = useState(false);
   const { defaultShop } = useSelector((state) => state.app);
   const [currencyComList, setCurrencyComList] = useState(null);
   const [change, setChanger] = useState(null);
   const [op, setOPaid] = useState(defaultShop.overpaid_threshold);
   const [up, setUPaid] = useState(defaultShop.underpaid_threshold);
   let counter = 0;
+  const { t } = useTranslation();
+
+  const tableHeads = [
+    { title: `${t('global.currency')}`, key: '86as7dft98a7sd56f98asd76', field: 'currency_name' },
+    { title: `${t('setting.serviceCommission')}`, key: '679869fsa95df978a5sd98f', field: 'commission' },
+    { title: `${t('setting.networkCommission')}`, key: '980af6sd79f6a98sd6f9asf', field: 'fee' },
+  ];
+
+  function textJustifier(item) {
+    if (item === `${t('global.currency')}`) return 'start';
+    if (item === `${t('setting.serviceCommission')}`) return 'center';
+    return 'end';
+  }
 
   useEffect(() => {
     getCommissions(defaultShop.id)
@@ -43,9 +43,6 @@ export default function PaymentsSettings() {
       });
   }, [defaultShop, change]);
 
-  // function checkStatus(state) {
-  //   setNetFeeActive(state);
-  // }
   function setOverPaid(data) {
     setThreshold(defaultShop.id, data).then();
   }
@@ -72,26 +69,15 @@ export default function PaymentsSettings() {
   return (
     <div className={styles.container}>
       <ContainerBox
-        title="Payment settings"
-        subTitle="Here you can choose what types of notifications you'd like to receive."
+        title={t('setting.paymentSettings')}
+        subTitle={t('setting.chooseTypesOfNotifications')}
         subTitleLink="#"
-        subTitleLinkText="How to set up payment settings?"
+        subTitleLinkText={t('setting.setUpPaymentSettings')}
         id="paymentsSettings"
       >
         <div className={styles.divider} />
-        {/* <div className={styles.shopTitle}>Network fee optimization</div> */}
-        {/* <div className={styles.netFee}> */}
-        {/*  <div className={styles.subTitle}>{netFeeActive ? 'On' : 'Off'}</div> */}
-        {/*  <ToggleSwitch */}
-        {/*    id={2} */}
-        {/*    item="moz" */}
-        {/*    checked={netFeeActive} */}
-        {/*    onClick={() => checkStatus(!netFeeActive)} */}
-        {/*  /> */}
-        {/* </div> */}
-
         <div className={styles.shopTitle}>
-          Payment markup
+          {t('setting.paymentMarkup')}
         </div>
         <div className={styles.dropDown}>
           <DropDownMenu
@@ -103,11 +89,11 @@ export default function PaymentsSettings() {
           />
         </div>
         <div className={styles.subTitle}>
-          This name will be only shown in your account
+          {t('setting.nameShownInYourAccount')}
         </div>
 
         <div className={styles.shopTitle}>
-          Payment covering
+          {t('setting.paymentCovering')}
         </div>
         <div className={styles.dropDown}>
           <DropDownMenu
@@ -119,16 +105,16 @@ export default function PaymentsSettings() {
           />
         </div>
         <div className={styles.subTitle}>
-          This name will be only shown in your account
+          {t('setting.nameShownInYourAccount')}
         </div>
       </ContainerBox>
 
       <ContainerBox
         className={styles.commissionSection}
-        title="Commission"
-        subTitle="Choose who will be paying service and network commission."
+        title={t('global.commission')}
+        subTitle={t('setting.payingServiceAndNetworkCommission')}
         subTitleLink="#"
-        subTitleLinkText="See how to set up this feature."
+        subTitleLinkText={t('setting.setUpThisFeature')}
         id="commission"
       >
         <div className={styles.divider} />
@@ -176,8 +162,8 @@ export default function PaymentsSettings() {
                         { head.field === 'commission' && (
                         <RadioGroupSingleChoice
                           list={[
-                            'Shop',
-                            'Client',
+                            `${t('setting.shop')}`,
+                            `${t('setting.client')}`,
                           ]}
                           currencyName={row.currency_name}
                           defaultChecked={row[`${head.field}_paid_by_user`]}
@@ -190,8 +176,8 @@ export default function PaymentsSettings() {
                         { head.field === 'fee' && (
                         <RadioGroupSingleChoice
                           list={[
-                            'Shop',
-                            'Client',
+                            `${t('setting.shop')}`,
+                            `${t('setting.client')}`,
                           ]}
                           currencyName={row.currency_name}
                           defaultChecked={row[`${head.field}_paid_by_user`]}

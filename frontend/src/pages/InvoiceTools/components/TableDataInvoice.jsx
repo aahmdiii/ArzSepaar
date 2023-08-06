@@ -15,18 +15,18 @@ import InCompletedImg from '../../../media/png/uncheck-mark.png';
 import TableList from '../../../components/TableData/dataTable';
 
 const TABLE_HEAD = [
-  { id: 'name', label: 'Reference', textAlign: 'left' },
-  { id: 'orderId', label: 'OrderId', textAlign: 'left' },
-  { id: 'amount', label: 'Amount', textAlign: 'left' },
+  { id: 'name', label: 'Reference', textAlign: 'center' },
+  { id: 'orderId', label: 'OrderId', textAlign: 'center' },
+  { id: 'amount', label: 'Amount', textAlign: 'center' },
   { id: 'link', label: 'Invoice Link', textAlign: 'center' },
-  { id: 'created_at', label: 'Created At', textAlign: 'left' },
+  { id: 'created_at', label: 'Created At', textAlign: 'center' },
   { id: 'action', label: 'Action', textAlign: 'center' },
 ];
 
 const TABLE_HEAD_MOBILE = [
-  { id: 'name', label: 'Reference', textAlign: 'left' },
-  { id: 'amount', label: 'Amount', textAlign: 'left' },
-  { id: 'Created_at', label: 'Created at', textAlign: 'left' },
+  { id: 'name', label: 'Reference', textAlign: 'center' },
+  { id: 'amount', label: 'Amount', textAlign: 'center' },
+  { id: 'Created_at', label: 'Created at', textAlign: 'center' },
   { id: 'action', label: 'Action', textAlign: 'center' },
 ];
 
@@ -72,13 +72,13 @@ export default function TableDataInvoice({ invoiceList, onActionField }) {
       {invoiceList && (
         invoiceList.map((item) => (
           <TableRow key={item.id}>
-            <TableCell align="left" size="small">
+            <TableCell align="center" size="small">
               {validateString(item.reference)}
             </TableCell>
-            <TableCell align="left" sx={{ display: isMobile ? 'none' : 'table-cell' }}>
+            <TableCell align="center" sx={{ display: isMobile ? 'none' : 'table-cell' }}>
               {validateString(item.order_id)}
             </TableCell>
-            <TableCell align="left" size="small">
+            <TableCell align="center" size="small">
               {item.amount}
               $
             </TableCell>
@@ -95,7 +95,7 @@ export default function TableDataInvoice({ invoiceList, onActionField }) {
                 <CopyIcon width="20px" opacity="0.5" />
               </Box>
             </TableCell>
-            <TableCell align="left">
+            <TableCell align="center">
               { isMobile ? (
                 <span>
                   {moment.utc(new Date(item.created_at).toISOString()).format('D MMM YYYY')}

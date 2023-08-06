@@ -34,11 +34,11 @@ export default function NewShop({ setIsOpen, open }) {
   const AddShopHandler = () => {
     if (isLocked) return;
     if (shopNameValue === '') {
-      notify('Shop name is empty', false);
+      notify(`${t('massage.Shop name is empty')}`, false);
       return;
     }
     if (shopPassword === '') {
-      notify('Enter password', false);
+      notify(`${t('massage.Enter password')}`, false);
       return;
     }
 

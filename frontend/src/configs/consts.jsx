@@ -18,16 +18,6 @@ export const PROVIDER_PANEL_SETTINGS_OPTIONS = [
   { type: 'Provider', value: 'Account' },
 ];
 
-export const PROVIDER_PANEL_SUB_OPTIONS = [
-  // TODO: make Languages dynamic
-  { type: 'Provider', value: 'English' },
-  { type: 'Provider', value: 'Logout' },
-];
-
-export const PROVIDER_TRANSACTION_OPTIONS = [
-  { type: 'Provider', value: 'Invoice links' },
-];
-
 export const PROVIDER_ANALYTICS_OPTIONS = [
   { type: 'Provider', value: 'Payment statistics' },
   { type: 'Provider', value: 'Currency statistics' },

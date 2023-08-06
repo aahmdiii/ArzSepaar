@@ -1,5 +1,6 @@
 /* eslint-disable */
 import React, {useCallback, useState} from 'react';
+import { useTranslation } from 'react-i18next';
 import {styled} from '@mui/material/styles';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
@@ -104,6 +105,7 @@ export default function CustomizedTable({
   const paginatedRows = rows.slice(startIndex, endIndex);
   const rowsMobile = rowsForMobile.slice(startIndex, endIndex);
   const columnKeys = Object.keys(rows[0]);
+  const { t } = useTranslation();
 
   const notify = (title = '', status = true) => toast.success(title, {
     icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
@@ -113,7 +115,7 @@ export default function CustomizedTable({
       debounce(
           (text, message) => {
             navigator.clipboard.writeText(text);
-            notify(`${message} copied to clipboard`);
+            notify(`${t(`massage.${message} copied to clipboard`)}`);
           },
           10000,
           { leading: true, trailing: false, maxWait: 10000 },

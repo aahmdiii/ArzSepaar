@@ -47,6 +47,7 @@ export default function Nav({openNav, onCloseNav}) {
     NAV_WIDTH = 68;
   }
   const { i18n } = useTranslation();
+  const { t } = useTranslation();
 
   useEffect(()=> {
     i18n.changeLanguage(language);
@@ -68,7 +69,7 @@ export default function Nav({openNav, onCloseNav}) {
         }}
       >
         <Box component={Typography} sx={ close ? {fontSize:'17px', fontWeight: 800} : {fontSize: '24px', fontWeight: '800'}}>
-          Zion
+          {t('global.zion')}
         </Box>
         {!isDesktop && (
           <Box onClick={() => onCloseNav()}>
@@ -118,7 +119,7 @@ export default function Nav({openNav, onCloseNav}) {
             {close ? <a href={`${process.env.REACT_APP_AUTH}logout/`} style={{textDecoration: 'unset', color: '#475569'}}><LogOut width="25px" /></a> :
               <a href={`${process.env.REACT_APP_AUTH}logout/`} style={{textDecoration: 'unset', color: '#475569'}}>
                 <Typography variant="xxSmallMedium">
-                  Log out
+                  {t('sidebar.logOut')}
                 </Typography>
               </a>
             }
