@@ -61,8 +61,9 @@ def callback(request: Request):
 
             user_id = order["user_id"]
 
-            binance.convert_to_stable(
-                currency_title=order["currency_title"],
+            binance.sell(
+                origin_coin_code=order["currency_title"],
+                destination_coin_code="USDT",
                 amount=order["amount"],
             )
 
@@ -73,7 +74,11 @@ def callback(request: Request):
         case "buy":
             order: BinanceBuyOrder = request["payload"]
 
-            binance.buy(currency_title=order["currency_title"], amount=order["amount"])
+            binance.buy(
+                origin_coin_code=order["currency_title"],
+                destination_coin_code="USDT",
+                amount=order["amount"],
+            )
 
             # this try/except block guarantees that running into some problem while adding request to gateway queue
             # won't result in buying the coin for several times in binance
@@ -91,6 +96,29 @@ def callback(request: Request):
                 return
 
             log.info(f"Bought [{order['amount']} {order['currency_title']}]")
+
+        case "exchange":
+            payload = request["payload"]
+
+            result = binance.sell(
+                origin_coin_code=payload["origin_coin_code"],
+                destination_coin_code=payload["destination_coin_code"],
+                amount=payload["amount"],
+            )
+            log.info(f"Coin successfully exchange  {result['clientOrderId']}")
+            try:
+                gateway.create_exchange_and_withdraw_from_binance(
+                    payment_id=payload["payment_id"],
+                    amount=order["amount"],
+
+                )
+            except Exception as ex:
+                log.error(
+                    f"There was a problem while tried to send request to gateway. Please transfer_asset manually.{ex}",
+                )
+                return
+
+            log.info(f"exchanged [{payload['amount']} {payload['origin_coin_code']} {payload['destination_coin_code']}]")
 
 
 def main():

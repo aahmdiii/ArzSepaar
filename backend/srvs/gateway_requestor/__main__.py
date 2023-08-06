@@ -68,6 +68,33 @@ def callback(request: Request):
         case "create_repay":
             gateway.create_repay(transaction)
             log.info(f"{request['function']}: hash={transaction['hash']}")
+        case "create_binance_transfer_and_and_exchange":
+            try:
+                binance_transfer = gateway.create_binance_transfer(transaction)
+                log.info(f"create binance transfer f{binance_transfer}")
+
+                gateway.exchange(binance_transfer["payment"])
+                log.info(f"exchange payment {binance_transfer['payment']}")
+                log.info(f"{request['function']}: hash={transaction['hash']}")
+            except HTTPError as e:
+                if "transaction hash already exists" in e.strerror:
+                    log.warning(f"transaction already exists {transaction}")
+                    return
+                raise e
+        case "create_exchange_and_withdraw_from_binance":
+            try:
+                exchange_data = request["payload"]
+                gateway.update_exchanged(exchange_data)
+                log.info("successfully updated exchanged flag")
+
+                gateway.binance_withdraw(exchange_data["payment_id"])
+                log.info(f"exchange payment {binance_transfer['payment']}")
+                log.info(f"{request['function']}: hash={transaction['hash']}")
+            except HTTPError as e:
+                if "transaction hash already exists" in e.strerror:
+                    log.warning(f"transaction already exists {transaction}")
+                    return
+                raise e
         case "create_block":
             blocks = request["payload"]
             for block in blocks:

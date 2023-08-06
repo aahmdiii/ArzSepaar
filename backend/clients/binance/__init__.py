@@ -35,6 +35,15 @@ class BinanceClient:
 
         return int(float(currency_with_price["price"]) * (10 ** self.price_decimals))
 
+    def get_deposit_address(self, coin_code: str, network_name: str) -> str:
+        url = f"/deposit-address/?currency={coin_code}&network={network_name}"
+        try:
+            result = self.rest.get(url=url)
+        except (ConnectionError, HTTPError) as e:
+            raise BinanceConnectionError from e
+
+        return result["address"]
+
     def post_withdrawal(
         self,
         withdrawal_id: str,
@@ -69,13 +78,15 @@ class BinanceClient:
             raise BinanceConnectionError from e
         return result
 
-    def convert_to_stable(
+    def sell(
         self,
-        currency_title: str,
+        origin_coin_code: str,
+        destination_coin_code: str,
         amount: float,
     ) -> dict:
         payload = {
-            "symbol": currency_title,
+            "origin_coin_code": origin_coin_code,
+            "destination_coin_code": destination_coin_code,
             "side": "SELL",
             "quantity": amount,
         }
@@ -85,9 +96,15 @@ class BinanceClient:
             raise BinanceConnectionError from e
         return result
 
-    def buy(self, currency_title: str, amount: float) -> dict:
+    def buy(
+        self,
+        origin_coin_code: str,
+        destination_coin_code: str,
+        amount: float,
+    ) -> dict:
         payload = {
-            "symbol": currency_title,
+            "origin_coin_code": origin_coin_code,
+            "destination_coin_code": destination_coin_code,
             "side": "BUY",
             "quantity": amount,
         }
@@ -157,6 +174,27 @@ class AsyncBinanceClient:
         self.rabbit.publish(
             {
                 "function": "buy",
+                "payload": payload,
+            },
+        )
+
+    def exchange(
+        self,
+        payment_id: str,
+        origin_coin_code: str,
+        destination_coin_code: str,
+        amount: float,
+    ) -> None:
+        payload = {
+            "payment_id": payment_id,
+            "origin_coin_code": origin_coin_code,
+            "destination_coin_code": destination_coin_code,
+            "amount": amount,
+        }
+
+        self.rabbit.publish(
+            {
+                "function": "exchange",
                 "payload": payload,
             },
         )

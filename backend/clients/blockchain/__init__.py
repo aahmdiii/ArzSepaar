@@ -96,6 +96,14 @@ class AsyncBlockchainClient:
             },
         )
 
+    def send_binance_transaction(self, transaction: PrivateTransaction) -> None:
+        self.rabbit.publish(
+            {
+                "function": "send_binance_transaction",
+                "payload": transaction,
+            },
+        )
+
     def send_bank_transaction(self, transaction: BankTransaction) -> None:
         self.rabbit.publish(
             {

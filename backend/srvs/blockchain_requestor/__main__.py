@@ -62,6 +62,24 @@ def callback(request: Request):
                 )
 
             log.info(f"Transaction has been send {result['tx_hash']}")
+        case "send_binance_transaction":
+            transaction: PrivateTransaction = request["payload"]
+            _transaction = {
+                "sender": transaction["sender"],
+                "receiver": transaction["receiver"],
+                "amount": transaction["amount"],
+                "currency": transaction["currency"],
+            }
+            result = blockchain.send_transaction(
+                priv_key=transaction["private_key"],
+                transaction=_transaction,
+            )
+            new_transaction = blockchain.get_transaction(result["tx_hash"])[0]
+
+            gateway.create_binance_transfer_and_and_exchange(
+                transaction=new_transaction,
+            )
+            log.info(f"Binance transaction has been send {result['tx_hash']}")
         case "send_bank_transaction":
             # TODO: IMPORTANT security issue: we should validate each transaction
             # TODO: do not print private key in logs

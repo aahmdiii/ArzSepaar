@@ -8,7 +8,8 @@ class PriceValidator(PydanticValidator):
 
 
 class OrderValidator(PydanticValidator):
-    symbol: str
+    origin_coin_code: str
+    destination_coin_code: str
     side: Literal["SELL", "BUY"]
     quantity: float
 

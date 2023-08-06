@@ -74,6 +74,7 @@ class GatewayClient:
         Loan = 2
         Transfer = 3
         Repay = 4
+        TRANSFER_TO_BINANCE = 8
 
     def _create_transaction(
         self,
@@ -131,6 +132,9 @@ class GatewayClient:
     def transfer(self, payment_id: str) -> dict:
         return self.rest.post(url=f"_api/payments/{payment_id}/transfer/")
 
+    def exchange(self, payment_id: str) -> dict:
+        return self.rest.post(url=f"_api/payments/{payment_id}/exchange/")
+
     def repay(self, payment_id: str) -> dict:
         return self.rest.post(url=f"_api/payments/{payment_id}/repay/")
 
@@ -142,6 +146,14 @@ class GatewayClient:
 
     def create_repay(self, transaction: TimedTransaction) -> dict:
         return self._create_transaction(self.TransactionType.Repay, transaction)
+
+    def create_binance_transfer(self, transaction: HeightTransaction) -> dict:
+        return self._create_transaction(self.TransactionType.TRANSFER_TO_BINANCE, transaction)
+
+    def update_exchanged(self, payload):
+        self.rest.post(
+            url=f"_api/payments/{payload['payment_id']}/update-exchanged/",
+        )
 
     def create_block(self, block: Block) -> dict:
         return self._create_block(block)
@@ -179,6 +191,9 @@ class GatewayClient:
         url = f"_api/networks/{network_id}/transfer-asset/"
         data = {"amount": amount}
         self.rest.post(url=url, data=data)
+
+    def binance_withdraw(self, payment_id):
+        return self.rest.post(url=f"_api/payments/{payment_id}/binance-withdraw/")
 
 
 class AsyncGatewayClient:
@@ -222,6 +237,14 @@ class AsyncGatewayClient:
             },
         )
 
+    def create_binance_transfer_and_and_exchange(self, transaction: TimedTransaction) -> None:
+        self.rabbit.publish(
+            {
+                "function": "create_binance_transfer_and_and_exchange",
+                "payload": transaction,
+            },
+        )
+
     def create_block(self, block: [Block]) -> None:
         self.rabbit.publish(
             {
@@ -235,5 +258,16 @@ class AsyncGatewayClient:
             {
                 "function": "transfer_asset",
                 "payload": details,
+            },
+        )
+
+    def create_exchange_and_withdraw_from_binance(self, payment_id: str, amount: float) -> None:
+        self.rabbit.publish(
+            {
+                "function": "create_exchange_and_withdraw_from_binance",
+                "payload": {
+                    "payment_id": payment_id,
+                    "amount": amount,
+                },
             },
         )

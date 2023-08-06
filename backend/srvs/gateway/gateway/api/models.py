@@ -49,7 +49,7 @@ from django.db.models.functions import Coalesce, Lower, Trunc
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 
-from backend.clients.binance import AsyncBinanceClient
+from backend.clients.binance import AsyncBinanceClient, BinanceClient
 from backend.clients.blockchain import AsyncBlockchainClient, BlockchainClient
 from backend.clients.extractor import AsyncExtractorClient
 from backend.clients.hooker import HookerClient
@@ -60,7 +60,9 @@ from backend.srvs.gateway.gateway.api.exceptions import (
     InvalidCurrency,
     InvalidInvoice,
     MultipleDeposit,
+    PaymentNotExchanged,
     ServiceUnavailable,
+    TransferToBinanceNotFound,
     WithdrawalNotFound,
 )
 from backend.srvs.gateway.gateway.api.settings import (
@@ -82,7 +84,8 @@ from backend.srvs.gateway.gateway.api.utils import random_reference
 from backend.types import HeightTransaction
 
 hooker = HookerClient(rabbit_url=RABBIT_URL, queue=HOOKER_QUEUE)
-binance = AsyncBinanceClient(rabbit_url=RABBIT_URL, queue=BINANCE_QUEUE)
+async_binance = AsyncBinanceClient(rabbit_url=RABBIT_URL, queue=BINANCE_QUEUE)
+binance = BinanceClient("http://127.0.0.1:50060")
 AFFILIATION_REWARD_RATE = {
     1: Decimal(0.4) * Decimal(10 ** PRICE_DECIMALS),
     2: Decimal(0.09) * Decimal(10 ** PRICE_DECIMALS),
@@ -200,6 +203,190 @@ class Session(BaseAbstractModel):
     ordering_fields = ["-created_at"]
 
 
+class NetworkManager(Manager):
+    def get_by_natural_key(self, name: str) -> Model:
+        return self.get(name=name)
+
+
+class Network(BaseAbstractModel):
+    name: TextField[str] = TextField(unique=True)
+    native_coin: OneToOneField[Coin] = OneToOneField(
+        to="Coin",
+        on_delete=RESTRICT,
+        related_name="native_network",
+        null=True,
+    )
+    hot_wallet: TextField[str] = TextField()
+    bank_wallet: TextField[str] = TextField(null=True)
+    bank_balance: DecimalField[Decimal] = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+        null=True,
+    )
+    loan_amount: DecimalField[Decimal] = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+        null=True,
+    )
+    token_standard: TextField[str] = TextField(
+        unique=True,
+        max_length=10,
+        null=True,
+    )
+    api: TextField[str] = TextField()
+    explorer_url: TextField[str] = TextField(null=True)
+    min_confirmation: SmallIntegerField[str] = SmallIntegerField(default=10)
+
+    objects = NetworkManager()
+
+    def __str__(self) -> str:
+        return self.name
+
+    def natural_key(self) -> tuple:
+        return (self.name,)
+
+    @property
+    def async_blockchain_client(self) -> AsyncBlockchainClient:
+        return AsyncBlockchainClient(
+            rabbit_url=RABBIT_URL,
+            queue=f"{self.native_coin.code.lower()}-requests",
+        )
+
+    @property
+    def blockchain_client(self) -> BlockchainClient:
+        return BlockchainClient(
+            api_url=self.api,
+        )
+
+    @property
+    def async_extractor_client(self) -> AsyncExtractorClient:
+        return AsyncExtractorClient(
+            rabbit_url=RABBIT_URL,
+            queue=f"{self.native_coin.code.lower()}-wallets",
+        )
+
+    @property
+    def standard_balance(self) -> float:
+        if not self.bank_balance:
+            return 0
+        return float(self.bank_balance / (10 ** self.native_coin.decimals))
+
+    def get_balance(self) -> int:
+        return self.blockchain_client.get_balance(self.bank_wallet)
+
+    def buy(self, amount: float):
+        # this is because binance api does not need extra decimals
+        async_binance.buy(network_id=str(self.id), currency_title=self.native_coin.code, amount=amount)
+
+    def transfer_asset(self, amount: float):
+        # TODO this may be needed
+        tracking_id = str(uuid4())
+
+        async_binance.post_withdrawal(
+            withdrawal_id=tracking_id,
+            currency_title=self.native_coin.code,
+            network_title=self.name,
+            amount=amount,
+            address=self.bank_wallet,
+        )
+
+
+class CoinManager(Manager):
+    def get_by_natural_key(self, code: str) -> Model:
+        return self.get(code=code)
+
+
+class Coin(BaseAbstractModel):
+    name: TextField[str] = TextField(unique=True)
+    code: TextField[str] = TextField(unique=True)
+    fluctuate: DecimalField[Decimal] = DecimalField(
+        max_digits=PERCENTAGE_MAX_DIGITS,
+        decimal_places=PERCENTAGE_DECIMAL_PLACES,
+        default=0,
+    )
+    decimals: SmallIntegerField[int] = SmallIntegerField()
+    networks: ManyToManyField = ManyToManyField(
+        to="Network",
+        related_name="currencies",
+        through="Currency",
+    )
+    price: DecimalField[Decimal] = DecimalField(
+        max_digits=PRICE_MAX_DIGITS + PRICE_DECIMALS,
+        decimal_places=0,
+        default=0,
+    )
+
+    objects = CoinManager()
+
+    def __str__(self) -> str:
+        return f"{self.name} ({self.code})"
+
+    def natural_key(self) -> tuple:
+        return (self.code,)
+
+    @property
+    def standard_price(self) -> float:
+        return self.price / 10 ** PRICE_DECIMALS
+
+
+class CurrencyManager(Manager):
+    def get_by_natural_key(self, name: str) -> Model:
+        return self.get(name=name)
+
+
+class Currency(BaseAbstractModel):
+    name: TextField[str] = TextField(unique=True)
+    coin: ForeignKey[Coin] = ForeignKey(
+        to=Coin,
+        on_delete=RESTRICT,
+    )
+    network: ForeignKey[Network] = ForeignKey(
+        to=Network,
+        on_delete=RESTRICT,
+    )
+    fee: DecimalField[Decimal] = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+        default=0,
+    )
+    disable: BooleanField[bool] = BooleanField(default=False, null=False)
+    popular: BooleanField[bool] = BooleanField(default=False, null=False)
+    stable: BooleanField[bool] = BooleanField(default=False, null=False)
+
+    objects = CurrencyManager()
+
+    class Meta:
+        verbose_name_plural = "currencies"
+
+    def __str__(self) -> str:
+        return self.name
+
+    def natural_key(self) -> tuple:
+        return (self.name,)
+
+    @property
+    def standard_name(self) -> str:
+        token_standard = self.network.token_standard
+
+        standard_name = self.coin.code
+        if token_standard and self.coin.code != self.network.native_coin.code:
+            standard_name += f" ({token_standard})"
+
+        return standard_name
+
+    @property
+    def native(self) -> bool:
+        return self.network.native_coin == self.coin
+
+    @property
+    def async_blockchain_client(self) -> AsyncBlockchainClient:
+        return self.network.async_blockchain_client
+
+    @property
+    def blockchain_client(self) -> BlockchainClient:
+        return self.network.blockchain_client
+
+
 class ShopManager(Manager):
     def get_by_natural_key(self, name: str) -> Shop:
         return self.get(name=name)
@@ -235,6 +422,12 @@ class Shop(BaseAbstractModel):
         max_digits=3,
         decimal_places=2,
         default=0.01,
+    )
+    auto_exchange_destination_currency: ForeignKey[Currency] = ForeignKey(
+        to=Currency,
+        on_delete=RESTRICT,
+        db_index=True,
+        null=True,
     )
     objects = ShopManager()
 
@@ -540,190 +733,6 @@ class ShopCurrency(BaseAbstractModel):
     auto_exchange: BooleanField[bool] = BooleanField(default=False, null=False)
     fee_paid_by_user: BooleanField[bool] = BooleanField(default=True, null=False)
     commission_paid_by_user: BooleanField[bool] = BooleanField(default=True, null=False)
-
-
-class NetworkManager(Manager):
-    def get_by_natural_key(self, name: str) -> Model:
-        return self.get(name=name)
-
-
-class Network(BaseAbstractModel):
-    name: TextField[str] = TextField(unique=True)
-    native_coin: OneToOneField[Coin] = OneToOneField(
-        to="Coin",
-        on_delete=RESTRICT,
-        related_name="native_network",
-        null=True,
-    )
-    hot_wallet: TextField[str] = TextField()
-    bank_wallet: TextField[str] = TextField(null=True)
-    bank_balance: DecimalField[Decimal] = DecimalField(
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=CRYPTO_DECIMAL_PLACES,
-        null=True,
-    )
-    loan_amount: DecimalField[Decimal] = DecimalField(
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=CRYPTO_DECIMAL_PLACES,
-        null=True,
-    )
-    token_standard: TextField[str] = TextField(
-        unique=True,
-        max_length=10,
-        null=True,
-    )
-    api: TextField[str] = TextField()
-    explorer_url: TextField[str] = TextField(null=True)
-    min_confirmation: SmallIntegerField[str] = SmallIntegerField(default=10)
-
-    objects = NetworkManager()
-
-    def __str__(self) -> str:
-        return self.name
-
-    def natural_key(self) -> tuple:
-        return (self.name,)
-
-    @property
-    def async_blockchain_client(self) -> AsyncBlockchainClient:
-        return AsyncBlockchainClient(
-            rabbit_url=RABBIT_URL,
-            queue=f"{self.native_coin.code.lower()}-requests",
-        )
-
-    @property
-    def blockchain_client(self) -> BlockchainClient:
-        return BlockchainClient(
-            api_url=self.api,
-        )
-
-    @property
-    def async_extractor_client(self) -> AsyncExtractorClient:
-        return AsyncExtractorClient(
-            rabbit_url=RABBIT_URL,
-            queue=f"{self.native_coin.code.lower()}-wallets",
-        )
-
-    @property
-    def standard_balance(self) -> float:
-        if not self.bank_balance:
-            return 0
-        return float(self.bank_balance / (10 ** self.native_coin.decimals))
-
-    def get_balance(self) -> int:
-        return self.blockchain_client.get_balance(self.bank_wallet)
-
-    def buy(self, amount: float):
-        # this is because binance api does not need extra decimals
-        binance.buy(network_id=str(self.id), currency_title=self.native_coin.code, amount=amount)
-
-    def transfer_asset(self, amount: float):
-        # TODO this may be needed
-        tracking_id = str(uuid4())
-
-        binance.post_withdrawal(
-            withdrawal_id=tracking_id,
-            currency_title=self.native_coin.code,
-            network_title=self.name,
-            amount=amount,
-            address=self.bank_wallet,
-        )
-
-
-class CoinManager(Manager):
-    def get_by_natural_key(self, code: str) -> Model:
-        return self.get(code=code)
-
-
-class Coin(BaseAbstractModel):
-    name: TextField[str] = TextField(unique=True)
-    code: TextField[str] = TextField(unique=True)
-    fluctuate: DecimalField[Decimal] = DecimalField(
-        max_digits=PERCENTAGE_MAX_DIGITS,
-        decimal_places=PERCENTAGE_DECIMAL_PLACES,
-        default=0,
-    )
-    decimals: SmallIntegerField[int] = SmallIntegerField()
-    networks: ManyToManyField = ManyToManyField(
-        to="Network",
-        related_name="currencies",
-        through="Currency",
-    )
-    price: DecimalField[Decimal] = DecimalField(
-        max_digits=PRICE_MAX_DIGITS + PRICE_DECIMALS,
-        decimal_places=0,
-        default=0,
-    )
-
-    objects = CoinManager()
-
-    def __str__(self) -> str:
-        return f"{self.name} ({self.code})"
-
-    def natural_key(self) -> tuple:
-        return (self.code,)
-
-    @property
-    def standard_price(self) -> float:
-        return self.price / 10 ** PRICE_DECIMALS
-
-
-class CurrencyManager(Manager):
-    def get_by_natural_key(self, name: str) -> Model:
-        return self.get(name=name)
-
-
-class Currency(BaseAbstractModel):
-    name: TextField[str] = TextField(unique=True)
-    coin: ForeignKey[Coin] = ForeignKey(
-        to=Coin,
-        on_delete=RESTRICT,
-    )
-    network: ForeignKey[Network] = ForeignKey(
-        to=Network,
-        on_delete=RESTRICT,
-    )
-    fee: DecimalField[Decimal] = DecimalField(
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=CRYPTO_DECIMAL_PLACES,
-        default=0,
-    )
-    disable: BooleanField[bool] = BooleanField(default=False, null=False)
-    popular: BooleanField[bool] = BooleanField(default=False, null=False)
-    stable: BooleanField[bool] = BooleanField(default=False, null=False)
-
-    objects = CurrencyManager()
-
-    class Meta:
-        verbose_name_plural = "currencies"
-
-    def __str__(self) -> str:
-        return self.name
-
-    def natural_key(self) -> tuple:
-        return (self.name,)
-
-    @property
-    def standard_name(self) -> str:
-        token_standard = self.network.token_standard
-
-        standard_name = self.coin.code
-        if token_standard and self.coin.code != self.network.native_coin.code:
-            standard_name += f" ({token_standard})"
-
-        return standard_name
-
-    @property
-    def native(self) -> bool:
-        return self.network.native_coin == self.coin
-
-    @property
-    def async_blockchain_client(self) -> AsyncBlockchainClient:
-        return self.network.async_blockchain_client
-
-    @property
-    def blockchain_client(self) -> BlockchainClient:
-        return self.network.blockchain_client
 
 
 class InvoiceManager(Manager):
@@ -1100,6 +1109,7 @@ class Payment(TransactionRequest):
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
     )
+    exchanged: BooleanField[bool] = BooleanField(default=False)
     objects = PaymentManager()
 
     @property
@@ -1251,14 +1261,40 @@ class Payment(TransactionRequest):
             raise InsufficientNativeCurrency(detail="not enough native currency")
 
         if self.balance > 0:
-            transaction = {
-                "sender": self.address,
-                "receiver": self.currency.network.hot_wallet,
-                "amount": int(self.balance),
-                "currency": self.currency.name,
-                "private_key": self.private_key,
-            }
-            self.async_blockchain_client.send_transaction(transaction)
+            shop_currency: ShopCurrency = ShopCurrency.objects.get(shop=self.invoice.shop, currency=self.currency)
+            if shop_currency.auto_exchange:
+                receiver: str = binance.get_deposit_address(
+                    coin_code=self.currency.coin.code,
+                    network_name=self.currency.network.native_coin.code,
+                )
+                transaction = {
+                    "sender": self.address,
+                    "receiver": receiver,
+                    "amount": float(self.balance),
+                    "currency": self.currency.name,
+                    "private_key": self.private_key,
+                }
+                self.async_blockchain_client.send_binance_transaction(transaction)
+            else:
+                transaction = {
+                    "sender": self.address,
+                    "receiver": self.currency.network.hot_wallet,
+                    "amount": int(self.balance),
+                    "currency": self.currency.name,
+                    "private_key": self.private_key,
+                }
+                self.async_blockchain_client.send_transaction(transaction)
+
+    def exchange(self):
+        if not self.transactions.filter(type=Transaction.Type.TRANSFER_TO_BINANCE).exists():
+            raise TransferToBinanceNotFound(detail="transfer to binance not found")
+
+        async_binance.exchange(
+            payment_id=str(self.pk),
+            origin_coin_code=self.currency.coin.code,
+            destination_coin_code=self.invoice.shop.auto_exchange_destination_currency.coin.code,
+            amount=float(self.balance / 10 ** self.currency.coin.decimals),
+        )
 
     def loan(self):
         if self.currency.native:
@@ -1461,7 +1497,7 @@ class Payment(TransactionRequest):
                     height=int(tx["height"]),
                     currency=currency,
                     block_date=block_date,
-                    payment=self,
+                    transaction_request=self,
                     type=transaction_type,
                 )
                 transaction.save()
@@ -1580,6 +1616,14 @@ class Payment(TransactionRequest):
 
         hooker.publish_hook(hook)
 
+    def binance_withdraw(self):
+        if not self.exchanged:
+            raise PaymentNotExchanged(detail="transfer to binance not found")
+
+        async_binance.post_withdrawal(
+
+        )
+
 
 class Withdrawal(TransactionRequest):
     shop: ForeignKey[Shop] = ForeignKey(
@@ -1650,6 +1694,7 @@ class Transaction(BaseAbstractModel):
         MANUAL_TRANSFER: int = 5
         WITHDRAW: int = 6
         MANUAL_WITHDRAW: int = 7
+        TRANSFER_TO_BINANCE: int = 8
 
     transaction_request: ForeignKey[TransactionRequest] = ForeignKey(
         TransactionRequest,
@@ -1694,7 +1739,7 @@ class Transaction(BaseAbstractModel):
             address = None
             if self.type in (self.Type.DEPOSIT, self.Type.LOAN):
                 address = self.receiver
-            elif self.type in (self.Type.TRANSFER, self.Type.REPAY):
+            elif self.type in (self.Type.TRANSFER, self.Type.REPAY, self.Type.TRANSFER_TO_BINANCE):
                 address = self.sender
 
             payment = get_object_or_404(

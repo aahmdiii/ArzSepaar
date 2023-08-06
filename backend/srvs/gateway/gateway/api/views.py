@@ -307,6 +307,49 @@ class PaymentViewSet(ModelViewSet):
         methods=["post"],
         detail=True,
         serializer_class=EmptySerializer,
+        url_path="exchange",
+    )
+    def exchange(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        payment: Payment = Payment.objects.get(pk=pk)
+        payment.exchange()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=EmptySerializer,
+        url_path="update-exchanged",
+    )
+    def update_exchanged(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        payment: Payment = Payment.objects.get(pk=pk)
+        payment.exchanged = True
+        payment.save()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=EmptySerializer,
+        url_path="binance-withdraw",
+    )
+    def binance_withdraw(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        payment: Payment = Payment.objects.get(pk=pk)
+        payment.binance_withdraw()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=EmptySerializer,
         url_path="repay",
     )
     def repay(self, request: Request, pk=None) -> Response:

@@ -84,3 +84,15 @@ class WithdrawalNotFound(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "there is no withdrawal"
     default_code = "withdrawal_not_found"
+
+
+class TransferToBinanceNotFound(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "transfer to binance not found"
+    default_code = "ransfer_to_binance_not_found"
+
+
+class PaymentNotExchanged(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "payment mot exchanged"
+    default_code = "payment_mot_exchanged"

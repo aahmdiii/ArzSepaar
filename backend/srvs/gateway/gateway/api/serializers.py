@@ -323,7 +323,7 @@ class PaymentSerializer(BaseSerializer):
 
 
 class TransactionSerializer(BaseSerializer):
-    payment: UUIDField = UUIDField(source="payment.id", read_only=True)
+    payment: UUIDField = UUIDField(source="transaction_request.payment.pk", read_only=True)
 
     class Meta:
         model = Transaction
