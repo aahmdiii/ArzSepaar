@@ -1,5 +1,6 @@
 /* eslint-disable */
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import 'react-date-range/dist/styles.css';
 import 'react-date-range/dist/theme/default.css';
 import { DateRange, DefinedRange } from 'react-date-range';
@@ -21,6 +22,7 @@ export default function DateRangePicker({
   setState,
   onAccept,
 }) {
+  const { t } = useTranslation();
   const [dateStyle, setDateStyle] = useState(true)
   const startDateRenderer = () => {
     if (
@@ -44,15 +46,12 @@ export default function DateRangePicker({
 
   // eslint-disable-next-line consistent-return
   const endDateRenderer = () => {
-    if (state[0].endDate !== 'NaN') return `${
-      state[0].endDate.getFullYear()
-    }/${
-      state[0].endDate.getMonth() + 1
-    }/${
-      state[0].endDate.getDate()
-    }`;
+    if (state[0].endDate !== 'NaN') return `${state[0].endDate.getFullYear()
+      }/${state[0].endDate.getMonth() + 1
+      }/${state[0].endDate.getDate()
+      }`;
   };
-  const Ranger = ()=> {
+  const Ranger = () => {
     return (
       <div className={styles.inputsContainer}>
         <OutlinedInput
@@ -83,7 +82,7 @@ export default function DateRangePicker({
     <Modals
       open={open}
       setModalOpen={setModalOpen}
-      handleClose={()=> handleCloseModal(false)}
+      handleClose={() => handleCloseModal(false)}
       maxWidth={maxWidth}
       minWidth={minWidth}
       className={styles.datePickerModal}
@@ -103,49 +102,49 @@ export default function DateRangePicker({
             <div className={styles.buttonWrapper}>
               <Button
                 variant="outlined"
-                onClick={()=> setDateStyle(!dateStyle)}
+                onClick={() => setDateStyle(!dateStyle)}
               >
-                DateRange
+                {t('global.dateRange')}
               </Button>
               <Button
                 variant="contained"
                 color="greenBtn"
                 onClick={onAccept}
               >
-                Accept
+                {t('global.accept')}
               </Button>
             </div>
           </>
         )}
         {dateStyle === false && (
-        <div className={styles.calcWrapper}>
-          <Ranger />
-          <DateRange
-            className={styles.wrapper}
-            ranges={state}
-            onChange={(item) => setState([item.selection])}
-            weekStartsOn={6}
-            inputRanges={[]}
-            showDateDisplay={false}
-            retainEndDateOnFirstSelection={false}
-            maxDate={new Date()}
-            minDate={new Date("2022-1-1")}
-          />
-          <div className={styles.buttonWrapper}>
-            <Button
-              variant="outlined"
-              onClick={()=> setDateStyle(!dateStyle)}
-            >
-              DefinedRange
-            </Button>
-            <Button
-              variant="contained"
-              color="greenBtn"
-              onClick={onAccept}
-            >
-              Accept
-            </Button>
-          </div>
+          <div className={styles.calcWrapper}>
+            <Ranger />
+            <DateRange
+              className={styles.wrapper}
+              ranges={state}
+              onChange={(item) => setState([item.selection])}
+              weekStartsOn={6}
+              inputRanges={[]}
+              showDateDisplay={false}
+              retainEndDateOnFirstSelection={false}
+              maxDate={new Date()}
+              minDate={new Date("2022-1-1")}
+            />
+            <div className={styles.buttonWrapper}>
+              <Button
+                variant="outlined"
+                onClick={() => setDateStyle(!dateStyle)}
+              >
+                {t('global.dateRange')}
+              </Button>
+              <Button
+                variant="contained"
+                color="greenBtn"
+                onClick={onAccept}
+              >
+                {t('global.accept')}
+              </Button>
+            </div>
           </div>
         )}
       </Box>

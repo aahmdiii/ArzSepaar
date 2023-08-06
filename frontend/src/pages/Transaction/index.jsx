@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import Pagination from '@mui/material/Pagination';
+import { useTranslation } from 'react-i18next';
 import { styled } from '@mui/material/styles';
 import {
   CircularProgress,
@@ -26,29 +27,6 @@ import { shopsApi } from '../../services/_shops';
 import TransactionTableData from './components/TransactionTableData';
 import FilterContainer from '../../components/FilterContainer';
 import DateField from '../../components/DateField';
-
-const titles = {
-  id: 'Payment Id',
-  amount: 'Pay price',
-  currency: 'Type',
-  created_at: 'Created at',
-  modified_at: 'Updated at',
-  deposited_at: 'Funds transfer date',
-  received_amount: 'Actually paid',
-  outcome_amount: 'outcome Amount',
-  rate: 'Currency rate',
-  address: 'Payin address',
-  fixed_rate: 'Fixed rate',
-  fee_paid_by_user: 'Fee paid by user',
-  commission_paid_by_user: 'Commission paid by user',
-  deposit_hash: 'Payin hash',
-  invoice_order_id: 'Order id',
-  invoice_description: 'Order description',
-  invoice_reference: 'Invoice id',
-  invoice_currency: 'Order description',
-  invoice_amount: 'Original price',
-  invoice_status: 'Status',
-};
 
 const fieldOrder = [
   'invoice_reference',
@@ -79,6 +57,30 @@ const StyledRoot = styled('div')({
   borderRadius: '12px',
 });
 export default function TransactionTable() {
+  const { t } = useTranslation();
+  const titles = {
+    id: t('invoiceTools.paymentId'),
+    amount: t('invoiceTools.payPrice'),
+    currency: t('invoiceTools.type'),
+    created_at: t('invoiceTools.createdAt'),
+    modified_at: t('invoiceTools.updatedAt'),
+    deposited_at: t('invoiceTools.fundsTransferDate'),
+    received_amount: t('invoiceTools.actuallyPaid'),
+    outcome_amount: t('invoiceTools.outcomeAmount'),
+    rate: t('invoiceTools.currencyRate'),
+    address: t('invoiceTools.payinAddress'),
+    fixed_rate: t('invoiceTools.fixedRate'),
+    fee_paid_by_user: t('invoiceTools.feePaidUser'),
+    commission_paid_by_user: t('invoiceTools.CommissionPaidUser'),
+    deposit_hash: t('invoiceTools.payinHash'),
+    invoice_order_id: t('global.orderId'),
+    invoice_description: t('invoiceTools.orderDescriptions'),
+    reference: t('invoiceTools.invoiceId'),
+    invoice_currency: t('invoiceTools.orderDescriptions'),
+    invoice_amount: t('invoiceTools.originalPrice'),
+    invoice_status: t('global.status'),
+  };
+
   const [date, setDate] = useState([{
     startDate: new Date(
       GeneralSettings.Analytics.ChartStartDate,
@@ -298,7 +300,7 @@ export default function TransactionTable() {
           >
             <Grid container spacing={2}>
               <CustomInput
-                placeHolder="Reference"
+                placeHolder={t('global.reference')}
                 label="input test"
                 value={inputValues.invoiceReference}
                 onChange={(value) => handleInputChange(
@@ -307,7 +309,7 @@ export default function TransactionTable() {
                 )}
               />
               <CustomInput
-                placeHolder="Payin hash"
+                placeHolder={t('transactions.payinHash')}
                 label="input test"
                 value={inputValues.payinHash}
                 onChange={(value) => handleInputChange(
@@ -316,7 +318,7 @@ export default function TransactionTable() {
                 )}
               />
               <CustomInput
-                placeHolder="Payin address"
+                placeHolder={t('transactions.payinAddress')}
                 label="input test"
                 value={inputValues.payinAddress}
                 onChange={(value) => handleInputChange(
@@ -381,35 +383,35 @@ export default function TransactionTable() {
             </div>
           )}
           {transactionLists?.data.results === 0 && !loading && (
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              flexDirection: 'column',
-            }}
-          >
-            <NotFoundData style={{ width: '25%' }} />
-            <Typography>Not found data</Typography>
-          </div>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                flexDirection: 'column',
+              }}
+            >
+              <NotFoundData style={{ width: '25%' }} />
+              <Typography>{t('global.NotFoundData')}</Typography>
+            </div>
           )}
           {transactionLists?.data.results && !loading && (
-          <TransactionTableData
-            transactionList={transactionLists?.data.results}
-            onActionField={handleAction}
-          />
+            <TransactionTableData
+              transactionList={transactionLists?.data.results}
+              onActionField={handleAction}
+            />
           )}
         </div>
       </StyledRoot>
       {transactionLists?.data.count > 0 && !loading && (
-      <Stack>
-        <Pagination
-          count={pageCount}
-          page={page}
-          shape="rounded"
-          onChange={handleChangePage}
-          size="small"
-        />
-      </Stack>
+        <Stack>
+          <Pagination
+            count={pageCount}
+            page={page}
+            shape="rounded"
+            onChange={handleChangePage}
+            size="small"
+          />
+        </Stack>
       )}
       <DateRangePicker
         open={datePickerModalShow}

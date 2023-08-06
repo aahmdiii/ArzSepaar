@@ -1,6 +1,7 @@
 import React from 'react';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
+import { useTranslation } from 'react-i18next';
 import { Button, Typography } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEye } from '@fortawesome/free-solid-svg-icons';
@@ -12,28 +13,6 @@ import success from '../../../media/png/check-mark.png';
 import expired from '../../../media/png/uncheck-mark.png';
 import pending from '../../../media/png/pending-mark.png';
 
-const TABLE_HEAD = [
-  { id: 'reference', label: 'Reference', textAlign: 'left' },
-  { id: 'payment_amount', label: 'Payment Amount', textAlign: 'center' },
-  { id: 'received_amount', label: 'Receive Amount', textAlign: 'center' },
-  { id: 'outcome_amount', label: 'Outcome Amount', textAlign: 'center' },
-  { id: 'status', label: 'Status', textAlign: 'center' },
-  { id: 'Created_at', label: 'Created at', textAlign: 'center' },
-  { id: 'action', label: 'Action', textAlign: 'center' },
-];
-const TABLE_HEAD_MOBILE = [
-  { id: 'reference', label: 'Reference', textAlign: 'left' },
-  { id: 'amount', label: 'Payment Amount', textAlign: 'center' },
-  { id: 'status', label: 'Status', textAlign: 'center' },
-  { id: 'Created_at', label: 'Created at', textAlign: 'center' },
-  { id: 'action', label: 'Action', textAlign: 'center' },
-];
-const TABLE_HEAD_MINI_MOBILE = [
-  { id: 'reference', label: 'Reference', textAlign: 'left' },
-  { id: 'amount', label: 'Payment Amount', textAlign: 'center' },
-  { id: 'status', label: 'Status', textAlign: 'center' },
-  { id: 'action', label: 'Action', textAlign: 'center' },
-];
 const statusMode = {
   colorStatus: {
     success: '#84cc16',
@@ -64,6 +43,29 @@ const statusMode = {
 };
 
 export default function TransactionTableData({ transactionList, onActionField }) {
+  const { t } = useTranslation();
+  const TABLE_HEAD = [
+    { id: 'reference', label: [t('global.reference')], textAlign: 'left' },
+    { id: 'payment_amount', label: [t('transactions.paymentAmount')], textAlign: 'center' },
+    { id: 'received_amount', label: [t('transactions.receiveAmount')], textAlign: 'center' },
+    { id: 'outcome_amount', label: [t('transactions.outComeAmount')], textAlign: 'center' },
+    { id: 'status', label: [t('global.status')], textAlign: 'center' },
+    { id: 'Created_at', label: [t('transactions.createdAt')], textAlign: 'center' },
+    { id: 'action', label: [t('global.action')], textAlign: 'center' },
+  ];
+  const TABLE_HEAD_MOBILE = [
+    { id: 'reference', label: [t('global.reference')], textAlign: 'left' },
+    { id: 'amount', label: [t('transactions.paymentAmount')], textAlign: 'center' },
+    { id: 'status', label: [t('global.status')], textAlign: 'center' },
+    { id: 'Created_at', label: [t('transactions.createdAt')], textAlign: 'center' },
+    { id: 'action', label: [t('global.action')], textAlign: 'center' },
+  ];
+  const TABLE_HEAD_MINI_MOBILE = [
+    { id: 'reference', label: [t('global.reference')], textAlign: 'left' },
+    { id: 'amount', label: [t('transactions.paymentAmount')], textAlign: 'center' },
+    { id: 'status', label: [t('global.status')], textAlign: 'center' },
+    { id: 'action', label: [t('global.action')], textAlign: 'center' },
+  ];
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const isMiniMobile = useMediaQuery(theme.breakpoints.down('sm'));
@@ -106,7 +108,7 @@ export default function TransactionTableData({ transactionList, onActionField })
             </TableCell>
             <TableCell align="center" sx={{ '& td': { color: 'red' } }}>
               <Typography variant="xxSmallMedium" color={statusMode.colorStatus[item.status.toLowerCase()]}>
-                { isMobile ? (
+                {isMobile ? (
                   <img
                     width={25}
                     src={statusMode.imageStatus[item.status.toLowerCase()]}
@@ -118,7 +120,7 @@ export default function TransactionTableData({ transactionList, onActionField })
               </Typography>
             </TableCell>
             <TableCell align="center" sx={{ display: isMiniMobile ? 'none' : 'table-cell' }}>
-              { isMobile ? (
+              {isMobile ? (
                 <span>
                   {moment.utc(new Date(item.created_at).toISOString()).format('D MMM YYYY')}
                 </span>
@@ -126,7 +128,7 @@ export default function TransactionTableData({ transactionList, onActionField })
                 <span>
                   {moment.utc(new Date(item.created_at).toISOString()).format('D MMM YYYY, hh:mma')}
                 </span>
-              ) }
+              )}
 
             </TableCell>
             <TableCell align="center">

@@ -15,6 +15,7 @@ import {
   Button,
   IconButton,
 } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 import { styled } from '@mui/material/styles';
 import { ToastContainer } from 'react-toastify';
 import TableDataInvoice from './components/TableDataInvoice';
@@ -32,29 +33,6 @@ import DateRangePicker from '../../components/DateRangePicker';
 import DateField from '../../components/DateField';
 import { GeneralSettings } from '../../configs/consts';
 import { shopsApi } from '../../services/_shops';
-
-const titles = {
-  id: 'Payment Id',
-  amount: 'Pay price',
-  currency: 'Type',
-  created_at: 'Created at',
-  modified_at: 'Updated at',
-  deposited_at: 'Funds transfer date',
-  received_amount: 'Actually paid',
-  outcome_amount: 'outcome Amount',
-  rate: 'Currency rate',
-  address: 'Payin address',
-  fixed_rate: 'Fixed rate',
-  fee_paid_by_user: 'Fee paid by user',
-  commission_paid_by_user: 'Commission paid by user',
-  deposit_hash: 'Payin hash',
-  invoice_order_id: 'Order id',
-  invoice_description: 'Order description',
-  reference: 'Invoice id',
-  invoice_currency: 'Order description',
-  invoice_amount: 'Original price',
-  invoice_status: 'Status',
-};
 
 const fieldOrder = [
   'reference',
@@ -100,6 +78,29 @@ const StyledText = styled('span')({
 });
 
 export default function InvoiceTools() {
+  const { t } = useTranslation();
+  const titles = {
+    id: t('invoiceTools.paymentId'),
+    amount: t('invoiceTools.payPrice'),
+    currency: t('invoiceTools.type'),
+    created_at: t('invoiceTools.createdAt'),
+    modified_at: t('invoiceTools.updatedAt'),
+    deposited_at: t('invoiceTools.fundsTransferDate'),
+    received_amount: t('invoiceTools.actuallyPaid'),
+    outcome_amount: t('invoiceTools.outcomeAmount'),
+    rate: t('invoiceTools.currencyRate'),
+    address: t('invoiceTools.payinAddress'),
+    fixed_rate: t('invoiceTools.fixedRate'),
+    fee_paid_by_user: t('invoiceTools.feePaidUser'),
+    commission_paid_by_user: t('invoiceTools.CommissionPaidUser'),
+    deposit_hash: t('invoiceTools.payinHash'),
+    invoice_order_id: t('global.orderId'),
+    invoice_description: t('invoiceTools.orderDescriptions'),
+    reference: t('invoiceTools.invoiceId'),
+    invoice_currency: t('invoiceTools.orderDescriptions'),
+    invoice_amount: t('invoiceTools.originalPrice'),
+    invoice_status: t('global.status'),
+  };
   const [date, setDate] = useState([{
     startDate: new Date(
       GeneralSettings.Analytics.ChartStartDate,
@@ -209,7 +210,7 @@ export default function InvoiceTools() {
     const filteredItems = listTable.data.results.filter(
       (item) => item.reference === row.reference,
     );
-    headerTitleForModal = `Invoice ${filteredItems[0].reference}`;
+    headerTitleForModal = `${t('invoiceTools.invoice')} ${filteredItems[0].reference}`;
     const objectForModal = fieldOrder.map((field) => ({
       title: titles[field],
       value: filteredItems[0][field],
@@ -297,12 +298,12 @@ export default function InvoiceTools() {
                   aria-controls="panel1a-content"
                   id="panel1a-header"
                 >
-                  <StyledText>Open Filter</StyledText>
+                  <StyledText>{t('global.openFilter')}</StyledText>
                 </AccordionSummary>
                 <AccordionDetails>
                   <Grid container spacing={2}>
                     <CustomInput
-                      placeHolder="Reference"
+                      placeHolder={t('global.reference')}
                       label="input test"
                       value={inputValues.invoiceReference}
                       onChange={(value) => handleInputChange(
@@ -311,7 +312,7 @@ export default function InvoiceTools() {
                       )}
                     />
                     <CustomInput
-                      placeHolder="Order ID"
+                      placeHolder={t('global.orderId')}
                       label="input test"
                       value={inputValues.orderID}
                       onChange={(value) => handleInputChange(
@@ -344,10 +345,10 @@ export default function InvoiceTools() {
                           )
                         }
                       >
-                        Apply
+                        {t('global.apply')}
                       </Button>
                       <Button variant="text" onClick={handleMenuClick}>
-                        Export
+                        {t('global.export')}
                         <ExportIcon />
                       </Button>
                       <Menu
@@ -374,7 +375,7 @@ export default function InvoiceTools() {
                       </Menu>
                     </div>
                     <StyledResult>
-                      Result found:
+                      {t('global.resultFound')}
                       &nbsp;
                       {listTable?.data.count}
                       <IconButton
@@ -424,7 +425,7 @@ export default function InvoiceTools() {
                 >
                   <NotFoundData style={{ width: '25%' }} />
                   <Typography>
-                    Not found data
+                    {t('global.NotFoundData')}
                   </Typography>
                 </div>
               )}

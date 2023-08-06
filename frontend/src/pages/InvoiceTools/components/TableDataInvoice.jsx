@@ -9,28 +9,29 @@ import { debounce } from 'lodash';
 import { toast } from 'react-toastify';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/material/styles';
+import { useTranslation } from 'react-i18next';
 import { ReactComponent as CopyIcon } from '../../../media/svg/copyMini.svg';
 import CompletedImg from '../../../media/png/check-mark.png';
 import InCompletedImg from '../../../media/png/uncheck-mark.png';
 import TableList from '../../../components/TableData/dataTable';
 
-const TABLE_HEAD = [
-  { id: 'name', label: 'Reference', textAlign: 'center' },
-  { id: 'orderId', label: 'OrderId', textAlign: 'center' },
-  { id: 'amount', label: 'Amount', textAlign: 'center' },
-  { id: 'link', label: 'Invoice Link', textAlign: 'center' },
-  { id: 'created_at', label: 'Created At', textAlign: 'center' },
-  { id: 'action', label: 'Action', textAlign: 'center' },
-];
-
-const TABLE_HEAD_MOBILE = [
-  { id: 'name', label: 'Reference', textAlign: 'center' },
-  { id: 'amount', label: 'Amount', textAlign: 'center' },
-  { id: 'Created_at', label: 'Created at', textAlign: 'center' },
-  { id: 'action', label: 'Action', textAlign: 'center' },
-];
-
 export default function TableDataInvoice({ invoiceList, onActionField }) {
+  const { t } = useTranslation();
+  const TABLE_HEAD = [
+    { id: 'name', label: [t('global.reference')], textAlign: 'left' },
+    { id: 'orderId', label: [t('global.orderId')], textAlign: 'left' },
+    { id: 'amount', label: [t('global.amount')], textAlign: 'left' },
+    { id: 'link', label: [t('invoiceTools.invoicelink')], textAlign: 'center' },
+    { id: 'created_at', label: [t('invoiceTools.createdAt')], textAlign: 'left' },
+    { id: 'action', label: [t('global.action')], textAlign: 'center' },
+  ];
+
+  const TABLE_HEAD_MOBILE = [
+    { id: 'name', label: [t('global.reference')], textAlign: 'left' },
+    { id: 'amount', label: [t('global.amount')], textAlign: 'left' },
+    { id: 'Created_at', label: [t('invoiceTools.createdAt')], textAlign: 'left' },
+    { id: 'action', label: [t('global.action')], textAlign: 'center' },
+  ];
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const validateString = (text) => {
@@ -54,7 +55,7 @@ export default function TableDataInvoice({ invoiceList, onActionField }) {
     debounce(
       (text, message) => {
         navigator.clipboard.writeText(text);
-        notify(`${message} copied to clipboard`);
+        notify(`${message} ${t('affiliate.copiedClipboard')}`);
       },
       10000,
       { leading: true, trailing: false, maxWait: 10000 },
@@ -96,7 +97,7 @@ export default function TableDataInvoice({ invoiceList, onActionField }) {
               </Box>
             </TableCell>
             <TableCell align="center">
-              { isMobile ? (
+              {isMobile ? (
                 <span>
                   {moment.utc(new Date(item.created_at).toISOString()).format('D MMM YYYY')}
                 </span>
@@ -104,7 +105,7 @@ export default function TableDataInvoice({ invoiceList, onActionField }) {
                 <span>
                   {moment.utc(new Date(item.created_at).toISOString()).format('D MMM YYYY, hh:mma')}
                 </span>
-              ) }
+              )}
 
             </TableCell>
             <TableCell align="center">

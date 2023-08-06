@@ -13,6 +13,7 @@ import UnCompletedImg from '../../../media/png/uncheck-mark.png';
 import Error from '../../../components/Error';
 
 export default function CreateInvoice({ setOpen }) {
+  const { t } = useTranslation();
   const [currencies, setCurrencies] = useState();
   const reducer = (state, action) => ({ ...state, [action.field]: action.value });
   const [items, dispatch] = useReducer(reducer, {});
@@ -20,7 +21,6 @@ export default function CreateInvoice({ setOpen }) {
   const [checkedFee, setCheckedFee] = useState(false);
   const [checkedCommission, setCheckedCommission] = useState(false);
   const [locked, setLock] = useState(false);
-  const { t } = useTranslation();
   const InvoiceNotify = (title = 'New invoice added', status = true) => toast(title, {
     icon: <img src={status ? CompletedImg : UnCompletedImg} alt="checkMark" />,
   });
@@ -64,14 +64,16 @@ export default function CreateInvoice({ setOpen }) {
   return (
     <div className={style.container}>
       <div className={style.wrapper}>
-        <span className={style.new}>New Invoice link</span>
+        <span className={style.new}>{t('invoiceTools.newInvoiceLink')}</span>
         <span className={style.text}>
-          Here you can create a payment link and share it with your customer.
-          This can be used in case they didn&apos;t pay enough by using regular payment tools.
-          <span>&nbsp;How to create payment link?</span>
+          {t('invoiceTools.createPaymentLink')}
+          <span>
+            &nbsp;
+            {t('invoiceTools.howCreatePayment')}
+          </span>
         </span>
         <span className={style.choose}>
-          Choose a cryptocurrency
+          {t('invoiceTools.ChooseCryptocurrency')}
         </span>
         <div className={style.dropdown}>
           <DropDownMenu
@@ -82,7 +84,7 @@ export default function CreateInvoice({ setOpen }) {
           />
         </div>
         <span className={style.choose}>
-          Amount
+          {t('global.amount')}
         </span>
         <div className={style.dropdown}>
           <SearchBox
@@ -93,7 +95,7 @@ export default function CreateInvoice({ setOpen }) {
           />
         </div>
         <span className={style.choose}>
-          Order ID
+          {t('global.orderId')}
         </span>
         <div className={style.dropdown}>
           <SearchBox
@@ -104,12 +106,12 @@ export default function CreateInvoice({ setOpen }) {
           />
         </div>
         <span className={style.choose}>
-          Order description (optional)
+          {t('invoiceTools.orderDescription')}
         </span>
         <div className={style.dropdown}>
           <div className={style.describeSection}>
             <textarea
-              placeholder="Describe your order here"
+              placeholder={t('invoiceTools.describeOrder')}
               className={style.describe}
               defaultValue={items.description}
               onChange={(e) => dispatch(
@@ -122,7 +124,7 @@ export default function CreateInvoice({ setOpen }) {
           </div>
         </div>
         <span className={style.choose}>
-          Rate and fee settings
+          {t('invoiceTools.rateFeeSetting')}
         </span>
         <div className={style.checkBox}>
           <CheckBox
@@ -135,7 +137,7 @@ export default function CreateInvoice({ setOpen }) {
                 },
               );
             }}
-            label="Fix rate"
+            label={t('invoiceTools.fixRate')}
             checked={checkedFix}
           />
           <CheckBox
@@ -148,7 +150,7 @@ export default function CreateInvoice({ setOpen }) {
                 },
               );
             }}
-            label="Fee paid by user"
+            label={t('invoiceTools.feePaidUser')}
             checked={checkedFee}
           />
           <CheckBox
@@ -161,16 +163,16 @@ export default function CreateInvoice({ setOpen }) {
                 },
               );
             }}
-            label="Commission paid by user"
+            label={t('invoiceTools.CommissionPaidUser')}
             checked={checkedCommission}
           />
         </div>
         <div className={style.buttons}>
           <Button variant="contained" color="greenBtn" onClick={() => { invoice(); }}>
-            Create invoice link
+            {t('invoiceTools.createInvoiceLink')}
           </Button>
           <Button variant="text" type="button" onClick={() => setOpen(false)}>
-            Cancel
+            {t('global.cancel')}
           </Button>
         </div>
       </div>
@@ -183,5 +185,5 @@ CreateInvoice.propTypes = {
 };
 
 CreateInvoice.defaultProps = {
-  setOpen: () => {},
+  setOpen: () => { },
 };

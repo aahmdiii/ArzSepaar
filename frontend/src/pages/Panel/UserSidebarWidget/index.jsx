@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import PropType from 'prop-types';
 import { useSelector, useDispatch } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import { PngImags } from '../../../helpers/images';
 import { setDefault } from '../../../redux/app.slice';
 import Button from '../../../components/Button';
@@ -11,6 +12,7 @@ import styles from './index.module.scss';
 import { updateShops } from '../../../apis';
 
 export default function UserSidebarWidget({ mobile, classnames }) {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const [modalVis, setModalVis] = useState(false);
   const [newShopModalIsOpen, setNewShopModalIsOpen] = useState(false);
@@ -39,17 +41,15 @@ export default function UserSidebarWidget({ mobile, classnames }) {
           <img className={styles.shopImage} alt="profile" src={PngImags.shop} />
           <div className={styles.shopName}>
             <p>{defaultShop?.name}</p>
-            <p className={styles.action}>Switch shop</p>
+            <p className={styles.action}>{t('switchShop.switchShoplink')}</p>
           </div>
         </button>
         {modalVis && (
           <Modal setModalOpen={setModalVis} open={modalVis} handleClose={() => setModalVis(false)}>
             <div>
-              <div className={styles.title}>Switch account</div>
+              <div className={styles.title}>{t('switchShop.switchAccount')}</div>
               <div className={styles.caption} style={{ marginLeft: 0 }}>
-                Here you can switch between your shops or add a new one.
-                You can see and edit your shops any time from Account settings in the menu
-                section.
+                {t('switchShop.switchShopText')}
               </div>
               <SelectField
                 list={shopList}
@@ -58,7 +58,7 @@ export default function UserSidebarWidget({ mobile, classnames }) {
                 onSelect={onSelect}
               />
               <Button
-                title="Add new shop"
+                title={t('switchShop.addNewShop')}
                 style={{ marginTop: 20, paddingRight: 18, paddingLeft: 18 }}
                 onClick={AddNewShopHandler}
               />

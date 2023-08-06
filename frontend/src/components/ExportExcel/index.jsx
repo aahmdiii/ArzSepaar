@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import XLSX from 'xlsx';
 import { Box, Button, CircularProgress } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 
 export default function ExportExcel({
   fileName, clickForDownload, dataForDownload, loadingDownload,
 }) {
+  const { t } = useTranslation();
   const [downloadTriggered, setDownloadTriggered] = useState(false);
   const saveAsExcelFile = (buffer, file) => {
     const dataExport = new Blob([buffer], { type: 'application/octet-stream' });
@@ -45,10 +47,10 @@ export default function ExportExcel({
   return (
     <Box display="flex" alignItems="center">
       <Button size="small" colorText="black" disableRipple onClick={() => downloadExcel(clickForDownload)} disabled={loadingDownload} sx={{ marginRight: 2 }}>
-        Download Excel
+        {t('global.downloadExcel')}
       </Button>
       {loadingDownload && (
-      <CircularProgress size={20} />
+        <CircularProgress size={20} />
       )}
     </Box>
   );

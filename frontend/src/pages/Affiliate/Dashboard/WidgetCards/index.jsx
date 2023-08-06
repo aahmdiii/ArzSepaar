@@ -39,7 +39,7 @@ export default function WidgetCards({ data }) {
     <button
       className={styles.linkSection}
       type="button"
-      onClick={() => copyToClipboard(`${window.location.origin}${data?.referral_link}`, 'link')}
+      onClick={() => copyToClipboard(`${window.location.origin}${data?.referral_link}`, t('affiliate.link'))}
       id="referralLink"
     >
       {window.location.origin}
@@ -55,24 +55,24 @@ export default function WidgetCards({ data }) {
     <>
       <div className={styles.widgetWrapper}>
         <div className={styles.widget}>
-          <PanelContentWidget max={8} title="Available for withdrawal" value={data?.balance || ''} id="AvailableForWithdrawal">
+          <PanelContentWidget max={8} title={t('affiliate.availableWithdrawal')} value={data?.balance || ''} id="AvailableForWithdrawal">
             <div>
               <Button variant="outlined" size="small" disabled>
-                Withdrawal
+                {t('global.withdrawal')}
                 <img className={style.image} src={ArrowRight} alt="ArrowRight" />
               </Button>
               <Button variant="outlined" size="small" disabled sx={{ marginLeft: 1 }}>
-                FIAT withdrawal
+                {t('affiliate.FIATWithdrawal')}
                 <img className={style.image} src={ArrowRight} alt="ArrowRight" />
               </Button>
             </div>
           </PanelContentWidget>
         </div>
         <div className={`${styles.widget} ${styles.widgetMargin}`}>
-          <PanelContentWidget title="Referral link" text={link}>
+          <PanelContentWidget title={t('affiliate.referralLink')} text={link}>
             <div>
               <Button variant="outlined" size="small" disabled>
-                Tools
+                {t('affiliate.tools')}
                 <img className={style.image} src={ArrowRight} alt="ArrowRight" />
               </Button>
             </div>
@@ -81,13 +81,13 @@ export default function WidgetCards({ data }) {
       </div>
       <div className={styles.widgetWrapper}>
         <div className={styles.widgetCard}>
-          <PanelContentWidget max={8} title="Total number of referrals" value={data?.referral_count || ''} id="total" />
+          <PanelContentWidget max={8} title={t('affiliate.totalNumberReferrals')} value={data?.referral_count || ''} id="total" />
         </div>
         <div className={`${styles.widgetCard} ${styles.widgetCardMargin}`}>
-          <PanelContentWidget max={8} title="Received income" value={data?.total || ''} id="received" />
+          <PanelContentWidget max={8} title={t('affiliate.receivedIncome')} value={data?.total || ''} id="received" />
         </div>
         <div className={`${styles.widgetCard} ${styles.widgetCardMargin}`}>
-          <PanelContentWidget max={8} title="Expected income" value={data?.expected || ''} id="expected" />
+          <PanelContentWidget max={8} title={t('affiliate.expectedIncome')} value={data?.expected || ''} id="expected" />
         </div>
       </div>
       <ToastContainer hideProgressBar closeButton={false} />

@@ -55,7 +55,7 @@ export default function NewShop({ setIsOpen, open }) {
         notify(res.msg, false);
         setLock(false);
         return;
-      } else notify('Couldn\'t create a new shop', false);
+      } else notify(t('switchShop.couldntCreateNewShop'), false);
       setLock(false);
       setIsOpen(false);
     });

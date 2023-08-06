@@ -1,20 +1,21 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import style from './index.module.scss';
 
 export default function Transactions() {
+  const { t } = useTranslation();
   return (
     <div className={style.container}>
       <div className={style.transaction}>
         <span className={style.topText}>
-          Transactions
+          {t('transactions.transactions')}
         </span>
       </div>
       <div className={style.allTransaction}>
-        This section allows you to see all the transactions
-        made by your customers and your own transactions
-        when using conversions and withdraw your income.
+        {t('transactions.transactionExplain')}
         <span>
-          &nbsp;Learn more about transactions.
+          &nbsp;
+          {t('transactions.learnMoreTransaction')}
         </span>
       </div>
     </div>

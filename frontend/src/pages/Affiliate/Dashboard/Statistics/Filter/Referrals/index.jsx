@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Box } from '@mui/material';
 import FilterContainer from '../../../../../../components/FilterContainer';
 import CustomInput from '../../../../../../components/CustomInput';
@@ -9,6 +10,7 @@ import { getAffiliateReferrals } from '../../../../../../apis';
 export default function Referrals({
   setInputValues, inputValues, url, closeFilter, totalCount,
 }) {
+  const { t } = useTranslation();
   const handleInputChange = (inputName, value) => {
     setInputValues((prevInputValues) => ({
       ...prevInputValues,
@@ -26,7 +28,7 @@ export default function Referrals({
           />
         </Box>
         <Box width="30%" marginLeft="20px">
-          <CustomInput placeHolder="Email" label="input test" value={inputValues.referralsEmail} onChange={(value) => handleInputChange('referralsEmail', value)} />
+          <CustomInput placeHolder={t('global.email')} label="input test" value={inputValues.referralsEmail} onChange={(value) => handleInputChange('referralsEmail', value)} />
         </Box>
       </Box>
     </FilterContainer>

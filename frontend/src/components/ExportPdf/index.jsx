@@ -2,10 +2,12 @@ import React, { useEffect, useState } from 'react';
 import JSPDF from 'jspdf';
 import 'jspdf-autotable';
 import { Box, Button, CircularProgress } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 
 export default function ExportPdf({
   fileName, clickForDownload, dataForDownload, loadingDownload,
 }) {
+  const { t } = useTranslation();
   const [downloadTriggered, setDownloadTriggered] = useState(false);
   const exportPdf = (data) => {
     const doc = new JSPDF({
@@ -52,7 +54,7 @@ export default function ExportPdf({
   return (
     <Box display="flex" alignItems="center">
       <Button size="small" colorText="black" disableRipple onClick={() => downloadPdf(clickForDownload)} disabled={loadingDownload} sx={{ marginRight: 2 }}>
-        Download PDF
+        {t('global.downloadPDF')}
       </Button>
       {loadingDownload && (
         <CircularProgress size={20} />

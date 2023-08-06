@@ -1,9 +1,11 @@
 import React from 'react';
 import { BsChevronRight } from 'react-icons/bs';
+import { useTranslation } from 'react-i18next';
 import { PngImags } from '../../../../helpers/images';
 import styles from './index.module.scss';
 
 export default function SelectField(props) {
+  const { t } = useTranslation();
   const {
     style, list, onSelect, defaultShop,
   } = props;
@@ -24,7 +26,7 @@ export default function SelectField(props) {
             <div className={styles.title}>
               <div className={styles.shopName}>{i.name}</div>
               <div className={`${styles.status} ${defaultShop.id !== i.id ? styles.statusSelected : ''}`}>
-                {defaultShop.id === i.id ? 'Current shop' : 'Choose'}
+                {defaultShop.id === i.id ? t('switchShop.currentShop') : t('switchShop.chooseShop')}
               </div>
             </div>
           </div>

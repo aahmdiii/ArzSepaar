@@ -22,6 +22,7 @@ const fieldOrder = [
 ];
 
 export default function ReferralLinks() {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [pageType, setPageType] = useState('1');
   const [loading, setLoading] = useState(false);
@@ -32,7 +33,6 @@ export default function ReferralLinks() {
   const [detail, setDetail] = useState([]);
   const [indexed, setIndexed] = useState([]);
   const { defaultShop } = useSelector((state) => state.app);
-  const { t } = useTranslation();
 
   const notify = (title = '', status = true) => toast.success(title, {
     icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
@@ -61,7 +61,7 @@ export default function ReferralLinks() {
         open={() => showDetail}
         setModalOpen={setShowDetail}
       >
-        <h1 className={styles.detailHeader}>Registration Page</h1>
+        <h1 className={styles.detailHeader}>{t('affiliate.registrationPage')}</h1>
         {indexed ? fieldOrder.map((field) => (
           <div className={styles.row}>
             <span className={styles.detailTitle}>{field}</span>
@@ -168,15 +168,14 @@ export default function ReferralLinks() {
       <div className={styles.container}>
         <div className={styles.wrapper}>
           <div className={styles.detail}>
-            <div className={styles.heading}>Referral links</div>
+            <div className={styles.heading}>{t('affiliate.referralLinks')}</div>
             <div className={styles.caption}>
-              In this section you will find your default referral link
+              {t('affiliate.defaultReferralLinkTxt')}
               {/* eslint-disable-next-line react/no-unescaped-entities */}
-              or you can create your own link in case you won't to
-              drive users to a certain page from our list.
+              {t('affiliate.createOwnLink')}
               {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
               <a href="#">
-                How to use referral links.
+                {t('affiliate.howReferralLink')}
               </a>
             </div>
           </div>
@@ -186,7 +185,7 @@ export default function ReferralLinks() {
             size="large"
             onClick={() => setIsOpen(!isOpen)}
           >
-            Create
+            {t('global.create')}
           </Button>
         </div>
         <div className={styles.divider} />
@@ -199,46 +198,45 @@ export default function ReferralLinks() {
           />
         )}
         {isOpen
-        && (
-          <Modal
-            className={styles.Modal}
-            minWidth="380"
-            maxWidth="410"
-            setModalOpen={setIsOpen}
-            open={() => isOpen}
-            handleClose={() => setIsOpen(false)}
-          >
-            <div className={styles.detail}>
-              <strong className={styles.heading}>New referral link</strong>
-              <span className={styles.caption}>
-                Custom links will help you to drive users to a certain pages
-                (ex., Prices, Contacts etc).
-              </span>
-            </div>
-            <CustomSelect
-              onChange={(value) => setPageType(value)}
-              value={pageType}
-              options={[
-                { label: 'Website', value: 1 },
-                { label: 'Registration Page', value: 2 }]}
-            />
-            <div className={styles.linkName}>
-              <TextField
-                label="Link name"
-                variant="filled"
-                value={linkName}
-                onChange={(event) => setLinkName(event.target.value)}
-              />
-            </div>
-            <button
-              className={styles.submit}
-              type="button"
-              onClick={setData}
+          && (
+            <Modal
+              className={styles.Modal}
+              minWidth="380"
+              maxWidth="410"
+              setModalOpen={setIsOpen}
+              open={() => isOpen}
+              handleClose={() => setIsOpen(false)}
             >
-              Create Link
-            </button>
-          </Modal>
-        )}
+              <div className={styles.detail}>
+                <strong className={styles.heading}>{t('affiliate.newReferralLink')}</strong>
+                <span className={styles.caption}>
+                  {t('affiliate.customLinks')}
+                </span>
+              </div>
+              <CustomSelect
+                onChange={(value) => setPageType(value)}
+                value={pageType}
+                options={[
+                  { label: [t('affiliate.Website')], value: 1 },
+                  { label: [t('affiliate.registrationPage')], value: 2 }]}
+              />
+              <div className={styles.linkName}>
+                <TextField
+                  label={t('affiliate.linkName')}
+                  variant="filled"
+                  value={linkName}
+                  onChange={(event) => setLinkName(event.target.value)}
+                />
+              </div>
+              <button
+                className={styles.submit}
+                type="button"
+                onClick={setData}
+              >
+                {t('affiliate.createLink')}
+              </button>
+            </Modal>
+          )}
       </div>
       <ToastContainer hideProgressBar closeButton={false} />
       {showDetail && (<DetailRenderer />)}

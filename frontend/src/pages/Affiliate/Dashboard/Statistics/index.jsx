@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Stack } from '@mui/material';
 import Pagination from '@mui/material/Pagination';
 import moment from 'moment/moment';
@@ -12,6 +13,7 @@ import Income from './Filter/Income';
 import Referrals from './Filter/Referrals';
 
 export default function Statistics() {
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(true);
   const [selectedTab, setSelectedTab] = useState(PROVIDER_AFFILIATE_DASHBOARD[0].value);
   const [type] = useState('Provider');
@@ -66,15 +68,15 @@ export default function Statistics() {
       offset,
     ).then((res) => {
       const referralsList = res?.results.map((item) => ({
-        level: item.level,
-        email: item.email,
-        'finished transactions': item.transaction_count,
-        'total amount': `${[item.total_amount]} USDT`,
+        [t('global.level')]: item.level,
+        [t('global.email')]: item.email,
+        [t('affiliate.finishedTransactions')]: item.transaction_count,
+        [t('affiliate.totalAmount')]: `${[item.total_amount]} USDT`,
       }));
       const dataForMobile = res?.results.map((item) => ({
-        email: item.email,
-        'finished transactions': item.transaction_count,
-        'total amount': `${[item.total_amount]} USDT`,
+        [t('global.email')]: item.email,
+        [t('affiliate.finishedTransactions')]: item.transaction_count,
+        [t('affiliate.totalAmount')]: `${[item.total_amount]} USDT`,
       }));
       setPageCountReferral(Math.ceil(res.count / 10));
       setReferrals(referralsList);
@@ -135,15 +137,15 @@ export default function Statistics() {
       0,
     ).then((res) => {
       const referralsList = res?.results.map((item) => ({
-        level: item.level,
-        email: item.email,
-        'finished transactions': item.transaction_count,
-        'total amount': `${[item.total_amount]} USDT`,
+        [t('global.level')]: item.level,
+        [t('global.email')]: item.email,
+        [t('affiliate.finishedTransactions')]: item.transaction_count,
+        [t('affiliate.totalAmount')]: `${[item.total_amount]} USDT`,
       }));
       const dataForMobile = res?.results.map((item) => ({
-        email: item.email,
-        'finished transactions': item.transaction_count,
-        'total amount': `${[item.total_amount]} USDT`,
+        [t('global.email')]: item.email,
+        [t('affiliate.finishedTransactions')]: item.transaction_count,
+        [t('affiliate.totalAmount')]: `${[item.total_amount]} USDT`,
       }));
       setPageCountReferral(Math.ceil(res.count / 10));
       setReferrals(referralsList);
@@ -234,11 +236,13 @@ export default function Statistics() {
     <>
       <div className={styles.container}>
         <div className={styles.wrapper}>
-          <div className={styles.title}>Statistics</div>
+          <div className={styles.title}>{t('affiliate.statistics')}</div>
           <div className={styles.text}>
-            Here you can see detailed information about you income from referrals,
-            list of those users who had registered by your link and history of your withdrawals.
-            <span>&nbsp;Read more about this feature.</span>
+            {t('affiliate.incomeInfortaion')}
+            <span>
+              &nbsp;
+              {t('affiliate.readMoreStatistics')}
+            </span>
           </div>
         </div>
         <div className={styles.tabContainer}>

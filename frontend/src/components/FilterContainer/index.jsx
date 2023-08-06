@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Accordion,
   AccordionDetails,
@@ -41,6 +42,7 @@ export default function FilterContainer({
   dataForDownloadPdf,
   isLoadingPdf,
 }) {
+  const { t } = useTranslation();
   const [openMenu, setOpenMenu] = useState(null);
 
   const openExport = (event) => {
@@ -61,7 +63,7 @@ export default function FilterContainer({
           aria-controls="panel1a-content"
           id="panel1a-header"
         >
-          <Typography variant="smallMediumSemiBold">Open Filter</Typography>
+          <Typography variant="smallMediumSemiBold">{t('global.openFilter')}</Typography>
         </AccordionSummary>
         <AccordionDetails>
           {children}
@@ -73,10 +75,10 @@ export default function FilterContainer({
             <div>
               <div style={{ display: 'flex' }}>
                 <Button variant="outlined" onClick={url}>
-                  <Typography variant="smallMedium">Apply</Typography>
+                  <Typography variant="smallMedium">{t('global.apply')}</Typography>
                 </Button>
                 <Button variant="text" onClick={openExport} style={{ border: 'none' }}>
-                  Export
+                  {t('global.export')}
                   <ExportIcon />
                 </Button>
                 <Menu
@@ -104,7 +106,7 @@ export default function FilterContainer({
               </div>
             </div>
             <StyledResult>
-              Result found:
+              {t('global.resultFound')}
               &nbsp;
               {totalCount}
               <IconButton disableRipple onClick={closeFilter} sx={{ padding: 0 }}>
