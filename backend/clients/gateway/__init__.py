@@ -11,6 +11,7 @@ from backend.types import (
     HeightTransaction,
     TimedTransaction,
     TransferAssetNetwork,
+    WithdrawalTxHash,
 )
 
 
@@ -192,6 +193,11 @@ class GatewayClient:
         data = {"amount": amount}
         self.rest.post(url=url, data=data)
 
+    def update_withdrawal_tx_hash(self, *, withdrawal_id: str, transaction_hash: str):
+        url = f"_api/withdrawals/{withdrawal_id}/update-withdrawal-tx-hash/"
+        data = {"transaction_hash": transaction_hash}
+        self.rest.post(url=url, data=data)
+
     def binance_withdraw(self, payment_id):
         return self.rest.post(url=f"_api/payments/{payment_id}/binance-withdraw/")
 
@@ -257,6 +263,14 @@ class AsyncGatewayClient:
         self.rabbit.publish(
             {
                 "function": "transfer_asset",
+                "payload": details,
+            },
+        )
+
+    def update_withdrawal_tx_hash(self, details: WithdrawalTxHash) -> None:
+        self.rabbit.publish(
+            {
+                "function": "update_withdrawal_tx_hash",
                 "payload": details,
             },
         )

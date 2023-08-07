@@ -62,6 +62,24 @@ class DustTransaction(APIException):
     default_code = "dust"
 
 
+class DuplicateTransaction(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "transaction already exists"
+    default_code = "duplicate_transaction"
+
+
+class DuplicateInternalTransaction(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "internal transaction already exists"
+    default_code = "duplicate_internal_transaction"
+
+
+class InvalidTransactionHash(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "invalid transaction hash"
+    default_code = "invalid_tx_hash"
+
+
 class DisabledCoin(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "disabled coin"
@@ -96,3 +114,9 @@ class PaymentNotExchanged(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "payment mot exchanged"
     default_code = "payment_mot_exchanged"
+
+
+class WithdrawalAlreadyAccepted(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "Withdraw request is currently being processed"
+    default_code = "withdrawal_already_accepted"

@@ -20,6 +20,7 @@ from backend.types import (
     BankTransaction,
     PrivateTransaction,
     Request,
+    WithdrawTransaction,
 )
 
 gateway = AsyncGatewayClient(
@@ -35,23 +36,27 @@ rabbit = RabbitAdapter(
 )
 
 
+def send_transaction(target_blockchain: BlockchainClient, transaction: dict) -> dict:
+    _transaction = {
+        "sender": transaction["sender"],
+        "receiver": transaction["receiver"],
+        "amount": transaction["amount"],
+        "currency": transaction["currency"],
+    }
+    result = target_blockchain.send_transaction(
+        priv_key=transaction["private_key"],
+        transaction=_transaction,
+    )
+
+    return result
+
+
 def callback(request: Request):
     match request["function"]:
         case "send_transaction":
             transaction: PrivateTransaction = request["payload"]
-            _transaction = {
-                "sender": transaction["sender"],
-                "receiver": transaction["receiver"],
-                "amount": transaction["amount"],
-                "currency": transaction["currency"],
-            }
-            # TODO: update "send_transaction" method so be compatible with new types
-            result = blockchain.send_transaction(
-                priv_key=transaction["private_key"],
-                transaction=_transaction,
-            )
+            result = send_transaction(blockchain, transaction)
             new_transaction = blockchain.get_transaction(result["tx_hash"])[0]
-
             if transaction["receiver"] == BANK_ADDRESS:
                 gateway.create_repay(
                     transaction=new_transaction,
@@ -102,6 +107,26 @@ def callback(request: Request):
             )
 
             log.info(f"Transaction has been send {result['tx_hash']}")
+
+        case "send_withdraw_transaction":
+            transaction: WithdrawTransaction = request["payload"]
+            result = send_transaction(blockchain, transaction)
+            tx_hash = result["tx_hash"]
+            log.info(f"Withdraw transaction has been send {tx_hash}")
+
+            withdrawal_id = transaction["withdrawal_id"]
+
+            try:
+                # send results to gateway
+                details = {
+                    "withdrawal_id": withdrawal_id,
+                    "transaction_hash": tx_hash,
+                }
+                gateway.update_withdrawal_tx_hash(details)
+            except Exception:
+                log.error(
+                    f"Error in save tx hash - withdraw id: [{withdrawal_id}] - tx hash: [{tx_hash}]"
+                )
 
 
 def main():

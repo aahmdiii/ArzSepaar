@@ -35,6 +35,10 @@ class PrivateTransaction(Transaction):
     private_key: str
 
 
+class WithdrawTransaction(PrivateTransaction):
+    withdrawal_id: str
+
+
 class Block(TypedDict):
     time: int
     height: int
@@ -119,6 +123,11 @@ class Withdrawal(TypedDict):
     amount: int
     address: str
     withdrawal_id: str
+
+
+class WithdrawalTxHash(TypedDict):
+    withdrawal_id: str
+    transaction_hash: str
 
 
 class BinanceOrder(TypedDict):

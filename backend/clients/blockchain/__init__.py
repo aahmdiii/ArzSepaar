@@ -7,6 +7,7 @@ from backend.types import (
     BlockTransaction,
     HeightTransaction,
     PrivateTransaction,
+    WithdrawTransaction,
 )
 
 
@@ -108,6 +109,14 @@ class AsyncBlockchainClient:
         self.rabbit.publish(
             {
                 "function": "send_bank_transaction",
+                "payload": transaction,
+            },
+        )
+
+    def send_withdraw_transaction(self, transaction: WithdrawTransaction) -> None:
+        self.rabbit.publish(
+            {
+                "function": "send_withdraw_transaction",
                 "payload": transaction,
             },
         )

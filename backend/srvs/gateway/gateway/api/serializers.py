@@ -367,19 +367,8 @@ class BlockSerializer(BaseSerializer):
         ]
 
 
-class ValidateWithdrawalSerializer(BaseSerializer):
-    external_reference: CharField = CharField(required=True)
+class WithdrawalUpdateTransactionHashSerializer(Serializer):
     transaction_hash: CharField = CharField(required=True)
-    delivered_at: DateTimeField = DateTimeField(required=True)
-
-    class Meta:
-        model = Withdrawal
-        fields = [
-            "id",
-            "external_reference",
-            "transaction_hash",
-            "delivered_at",
-        ]
 
 
 # endregion

@@ -120,8 +120,8 @@ from backend.srvs.gateway.gateway.api.serializers import (
     TransactionSerializer,
     TransferAssetNetworkSerializer,
     UserSerializer,
-    ValidateWithdrawalSerializer,
     WithdrawalSerializer,
+    WithdrawalUpdateTransactionHashSerializer,
 )
 from backend.srvs.gateway.gateway.api.settings import (
     COIN_MARKET_CAP_API_URL,
@@ -371,28 +371,22 @@ class WithdrawalViewSet(ModelViewSet):
     serializer_class = WithdrawalSerializer
 
     @action(
-        detail=True,
-        serializer_class=ValidateWithdrawalSerializer,
-        url_path="validate",
         methods=["post"],
+        detail=True,
+        serializer_class=WithdrawalUpdateTransactionHashSerializer,
+        url_path="update-withdrawal-tx-hash",
     )
-    def validate(self, request: Request, pk=None) -> Response:
-        data = dict(request.data)
-        withdrawal: Withdrawal
-        try:
-            instance = Withdrawal.objects.get(id=pk)
-        except ValidationError:
-            return Response(None, status=status.HTTP_404_NOT_FOUND)
+    def update_withdrawal_tx_hash(self, request: Request, pk=None) -> Response:
+        withdrawal: Withdrawal = get_object_or_404(Withdrawal, pk=pk)
 
-        data = {
-            **data,
-            "id": instance.id,
-        }
-
-        serializer = ValidateWithdrawalSerializer(instance=instance, data=data)
+        serializer = WithdrawalUpdateTransactionHashSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        serializer.save()
-        return Response(serializer.data, status=HTTP_200_OK)
+        validated_data = serializer.validated_data
+
+        withdrawal.transaction_hash = validated_data["transaction_hash"]
+        withdrawal.save()
+
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class BlockViewSet(ModelViewSet):

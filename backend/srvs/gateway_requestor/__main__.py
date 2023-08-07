@@ -7,7 +7,7 @@ from backend.srvs.gateway_requestor.settings import (
     QUEUE,
     RABBIT_URL,
 )
-from backend.types import HeightTransaction, Request
+from backend.types import HeightTransaction, Request, WithdrawalTxHash
 
 gateway = GatewayClient(api_url=GATEWAY_URL)
 rabbit = RabbitAdapter(
@@ -104,6 +104,13 @@ def callback(request: Request):
             details = request["payload"]
             gateway.transfer_asset(network_id=details["network_id"], amount=details["amount"])
             log.info(f"{request['function']}: details={details['amount']} -> {details['network_id']}")
+        case "update_withdrawal_tx_hash":
+            details: WithdrawalTxHash = request["payload"]
+            gateway.update_withdrawal_tx_hash(
+                withdrawal_id=details["withdrawal_id"],
+                transaction_hash=details["transaction_hash"]
+            )
+            log.info(f"{request['function']}: withdraw:{details['withdrawal_id']} - {details['transaction_hash']}")
 
 
 def main():

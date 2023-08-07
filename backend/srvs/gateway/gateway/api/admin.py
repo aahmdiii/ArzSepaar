@@ -12,6 +12,10 @@ from backend.srvs.gateway.gateway.api.exceptions import (
     InsufficientNativeCurrency,
     InvalidCurrency,
     MultipleDeposit,
+    DuplicateTransaction,
+    InvalidTransactionHash,
+    DuplicateInternalTransaction,
+    WithdrawalAlreadyAccepted,
 )
 from backend.srvs.gateway.gateway.api.models import (
     Block,
@@ -343,12 +347,16 @@ class WithdrawalAdmin(admin.ModelAdmin):
         "standard_commission",
         "created_at",
         "transaction_link",
+        "standard_status",
     )
     list_filter = ("currency", ("created_at", DateFieldListFilter))
     search_fields = ("id", "address")
     ordering = ("-created_at",)
     actions = [
         "manual_withdraw",
+        "accept_withdraw",
+        "extract_transaction",
+        "extract_internal_transaction",
     ]
 
     def transaction_link(self, obj: Payment):
@@ -395,6 +403,59 @@ class WithdrawalAdmin(admin.ModelAdmin):
             context={"withdraw": withdraw},
         )
 
+    @admin.action(description="accept withdraw")
+    def accept_withdraw(self, request, queryset):
+        if queryset.count() > 1:
+            messages.error(request, "Please just select one item")
+            return
+
+        withdraw: Withdrawal = queryset.first()
+        if withdraw.type != TransactionRequest.Type.WITHDRAW:
+            messages.error(request, "Invalid type")
+            return
+
+        if "apply" in request.POST:
+            try:
+                withdraw.accept(
+                    hot_wallet_address=request.POST["address"],
+                    hot_wallet_pk=request.POST["private_key"],
+                )
+                self.message_user(
+                    request,
+                    "Withdraw Request Submitted",
+                )
+                return HttpResponseRedirect(request.get_full_path())
+            except WithdrawalAlreadyAccepted as e:
+                messages.warning(request, str(e))
+            except Exception as e:
+                messages.error(request, str(e))
+
+        return render(
+            request,
+            "admin/accept_withdraw.html",
+            context={"withdraw": withdraw},
+        )
+
+    @admin.action(description="extract transaction")
+    def extract_transaction(self, request, queryset: QuerySet):
+        for withdrawal in queryset:
+            try:
+                withdrawal.extract_transaction(is_manual=False)
+            except (DuplicateTransaction, InvalidTransactionHash) as e:
+                messages.warning(request, str(e))
+            except Exception as e:
+                messages.error(request, str(e))
+
+    @admin.action(description="extract internal transaction")
+    def extract_internal_transaction(self, request, queryset: QuerySet):
+        for withdrawal in queryset:
+            try:
+                withdrawal.extract_internal_transaction()
+            except DuplicateInternalTransaction as e:
+                messages.warning(request, str(e))
+            except Exception as e:
+                messages.error(request, str(e))
+
 
 @admin.register(Network)
 class NetworkAdmin(admin.ModelAdmin):
@@ -425,7 +486,6 @@ class TransactionAdmin(admin.ModelAdmin):
     list_filter = ("currency", "type")
     search_fields = ("sender", "receiver", "transaction_hash")
     ordering = ("-created_at",)
-    actions = ["extract_withdrawals"]
 
     def transaction_request_link(self, obj):
         if hasattr(obj.transaction_request, "payment"):
@@ -444,14 +504,6 @@ class TransactionAdmin(admin.ModelAdmin):
 
     transaction_request_link.allow_tags = True
     transaction_request_link.short_description = "Transaction Request"
-
-    @admin.action(description="extract withdrawals")
-    def extract_withdrawals(self, request, queryset: QuerySet):
-        for transaction in queryset:
-            try:
-                transaction.extract_withdraw()
-            except IntegrityError as e:
-                messages.warning(request, str(e))
 
 
 @admin.register(Currency)

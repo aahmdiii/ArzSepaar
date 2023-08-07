@@ -63,7 +63,10 @@ from backend.srvs.gateway.gateway.api.exceptions import (
     PaymentNotExchanged,
     ServiceUnavailable,
     TransferToBinanceNotFound,
-    WithdrawalNotFound,
+    DuplicateTransaction,
+    InvalidTransactionHash,
+    DuplicateInternalTransaction,
+    WithdrawalAlreadyAccepted,
 )
 from backend.srvs.gateway.gateway.api.settings import (
     BINANCE_QUEUE,
@@ -81,7 +84,7 @@ from backend.srvs.gateway.gateway.api.settings import (
     ROUND_DECIMAL,
 )
 from backend.srvs.gateway.gateway.api.utils import random_reference
-from backend.types import HeightTransaction
+from backend.types import HeightTransaction, WithdrawTransaction
 
 hooker = HookerClient(rabbit_url=RABBIT_URL, queue=HOOKER_QUEUE)
 async_binance = AsyncBinanceClient(rabbit_url=RABBIT_URL, queue=BINANCE_QUEUE)
@@ -465,21 +468,27 @@ class Shop(BaseAbstractModel):
             currency=currency,
         )
         ins = Sum(F("amount"), filter=Q(type=InternalTransaction.Type.Deposit))
-        outs = Sum(F("amount"), filter=Q(type=InternalTransaction.Type.Withdraw))
 
-        internal_txs_grouped_by = internal_txs.annotate(
-            balance=(Coalesce(ins, decimal.Decimal(0)) - Coalesce(outs, decimal.Decimal(0))),
+        internal_txs_with_balance = internal_txs.annotate(
+            balance=(Coalesce(ins, decimal.Decimal(0))),
         )
 
-        pending_withdrawals: QuerySet[Withdrawal] = Withdrawal.objects.filter(
+        outs_withdrawals: QuerySet[Withdrawal] = Withdrawal.objects.filter(
             shop=self.id,
             currency=currency,
         )
-        pending = Sum(F("amount"), filter=Q(type=TransactionRequest.Status.PENDING))
-        pending_withdrawals_grouped_by = pending_withdrawals.annotate(
-            total=(Coalesce(pending, decimal.Decimal(0))),
+        outs = Sum(F("amount"), filter=~Q(type=TransactionRequest.Status.CANCELED))
+        out_withdrawals_with_total = outs_withdrawals.annotate(
+            total=(Coalesce(outs, decimal.Decimal(0))),
         )
-        return internal_txs_grouped_by.first().balance - pending_withdrawals_grouped_by.first().total
+
+        if not internal_txs_with_balance.exists():
+            return 0
+
+        if not out_withdrawals_with_total.exists():
+            return internal_txs_with_balance.first().balance
+
+        return internal_txs_with_balance.first().balance - out_withdrawals_with_total.first().total
 
     def get_total_invoices_per_interval(self, since: date, until: date, interval: str = "day") -> QuerySet[Invoice]:
         internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
@@ -936,6 +945,7 @@ class TransactionRequest(BaseAbstractModel):
         MOCK: int = 3
 
     class Status(IntegerChoices):
+        ACCEPTING: int = 1
         PENDING: int = 2
         CONFIRMING: int = 3
         EXPIRED: int = 4
@@ -1635,6 +1645,8 @@ class Withdrawal(TransactionRequest):
     address: TextField[str] = TextField(unique=False, db_index=True)
     external_reference: TextField[str] = TextField(null=True)
     note: TextField[str] = TextField(null=True)
+    transaction_hash: TextField[str] = TextField(unique=True, null=True)
+    accepted_at: DateTimeField[datetime] = DateTimeField(null=True)
 
     def save(self, *args, **kwargs):
         if self._state.adding:
@@ -1647,11 +1659,27 @@ class Withdrawal(TransactionRequest):
             if self.amount > balance:
                 raise InsufficientBalance
 
+            self.status = TransactionRequest.Status.ACCEPTING
+
+        if self.accepted_at:
             self.status = TransactionRequest.Status.PENDING
+
+        if self.transaction_hash:
+            self.status = TransactionRequest.Status.CONFIRMING
+
+        if self.confirmed_at:
+            self.status = TransactionRequest.Status.COMPLETED
+
         super().save(*args, **kwargs)
 
-    def manual_withdraw(self, tx_hash: str):
-        txs_info = self.blockchain_client.get_transaction(tx_hash)
+    def extract_transaction(self, is_manual=True):
+        if not self.transaction_hash:
+            raise InvalidTransactionHash
+
+        if self.transactions.filter(type__in=(Transaction.Type.WITHDRAW, Transaction.Type.MANUAL_WITHDRAW)).exists():
+            raise DuplicateTransaction
+
+        txs_info = self.blockchain_client.get_transaction(self.transaction_hash)
 
         currency = Currency.objects.get(name=txs_info[0]["currency"])
         for tx in txs_info:
@@ -1664,21 +1692,70 @@ class Withdrawal(TransactionRequest):
                 transaction.amount = tx["amount"]
                 transaction.receiver = tx["receiver"]
                 transaction.sender = tx["sender"]
-                transaction.type = Transaction.Type.MANUAL_WITHDRAW
                 transaction.currency = currency
                 transaction.transaction_request = self
                 transaction.block_date = block_date
                 transaction.height = tx["height"]
+                transaction.fee = tx["fee"]
+
+                if is_manual:
+                    transaction.type = Transaction.Type.MANUAL_WITHDRAW
+                else:
+                    transaction.type = Transaction.Type.WITHDRAW
 
                 transaction.save()
 
-                self.method = TransactionRequest.Method.MANUAL
                 self.expired_at = None
                 self.save()
+                return
 
-                return transaction
-            else:
-                return None
+        raise InvalidTransactionHash
+
+    def extract_internal_transaction(self):
+        transactions = self.transactions.filter(type__in=(Transaction.Type.WITHDRAW, Transaction.Type.MANUAL_WITHDRAW))
+        if transactions.exists():
+            transaction: Transaction = transactions.first()
+
+            if transaction.internal_transactions.exists():
+                raise DuplicateInternalTransaction
+
+            InternalTransaction.add_withdraw(
+                amount=self.amount,
+                shop=self.shop,
+                currency=self.currency,
+                transaction=transaction
+            )
+
+            self.confirmed_at = timezone.now()
+            self.save()
+
+    def accept(self, hot_wallet_address: str, hot_wallet_pk: str):
+        if self.accepted_at:
+            raise WithdrawalAlreadyAccepted
+
+        network_client: AsyncBlockchainClient = self.currency.network.async_blockchain_client
+
+        with db_transaction.atomic():
+            self.accepted_at = timezone.now()
+            self.save()
+
+            transaction: WithdrawTransaction = {
+                "withdrawal_id": str(self.id),
+                "sender": hot_wallet_address,
+                "receiver": self.address,
+                "amount": int(self.amount - (self.fee + self.commission)),
+                "currency": self.currency.name,
+                "private_key": hot_wallet_pk,
+            }
+            network_client.send_withdraw_transaction(transaction)
+
+    def manual_withdraw(self, transaction_hash: str):
+        with db_transaction.atomic():
+            self.transaction_hash = transaction_hash
+            self.save()
+
+            self.extract_transaction()
+            self.extract_internal_transaction()
 
 
 class Conversion(TransactionRequest):
@@ -1727,6 +1804,10 @@ class Transaction(BaseAbstractModel):
     @property
     def dust(self) -> bool:
         return self.transaction_request.fee > self.amount
+
+    @property
+    def internal_transactions(self):
+        raise NotImplementedError
 
     def confirmations(self):
         current_block: Block = Block.objects.filter(network=self.currency.network).order_by("-height").first()
@@ -1801,22 +1882,6 @@ class Transaction(BaseAbstractModel):
     def __str__(self):
         return str(self.id)
 
-    def extract_withdraw(self) -> InternalTransaction:
-        if not hasattr(self.transaction_request, "withdrawal"):
-            raise WithdrawalNotFound("No withdrawal found")
-
-        withdraw: Withdrawal = self.transaction_request.withdrawal
-        internal_transaction = InternalTransaction(
-            type=InternalTransaction.Type.Withdraw,
-            amount=(self.amount + withdraw.fee + withdraw.commission),
-            transaction=self,
-            shop=withdraw.shop,
-            currency=self.currency,
-        )
-        internal_transaction.save()
-
-        return internal_transaction
-
 
 class Block(BaseAbstractModel):
     height: BigIntegerField[int] = BigIntegerField()
@@ -1871,7 +1936,7 @@ class Block(BaseAbstractModel):
             transactions__height__lt=self.height - network.min_confirmation,
         )
         for payment in payments:
-            payment: TransactionRequest = payment
+            payment: Payment = payment
             for transaction_ in payment.transactions.filter(
                 type__in=(Transaction.Type.DEPOSIT, Transaction.Type.MANUAL_TRANSFER),
             ):
@@ -1932,6 +1997,7 @@ class InternalTransaction(BaseAbstractModel):
         on_delete=RESTRICT,
         db_index=True,
         null=True,
+        related_name="internal_transactions"
     )
     shop: ForeignKey[Shop] = ForeignKey(
         to=Shop,
@@ -1946,6 +2012,7 @@ class InternalTransaction(BaseAbstractModel):
         related_name="currencies",
         db_index=True,
     )
+    level: SmallIntegerField = SmallIntegerField(null=True, blank=True)
 
     class Meta:
         unique_together = ("type", "shop", "transaction")
@@ -1964,25 +2031,6 @@ class InternalTransaction(BaseAbstractModel):
             transaction=transaction,
         )
         input_tx.save()
-
-    level: SmallIntegerField = SmallIntegerField(null=True, blank=True)
-
-    @staticmethod
-    def annotate_estimated_value(transactions: QuerySet[InternalTransaction]) -> QuerySet[InternalTransaction]:
-        internal_txs_annotated = transactions.annotate(
-            estimated_price=InternalTransaction.estimated_value_calculator(),
-        )
-        return internal_txs_annotated
-
-    @staticmethod
-    def transactions_accumulated(transactions: QuerySet[InternalTransaction]) -> float:
-        internal_txs_annotated = InternalTransaction.annotate_estimated_value(transactions)
-        internal_txs_grouped_by = internal_txs_annotated.aggregate(total=Sum("estimated_price"))
-        total = 0
-        if internal_txs_grouped_by["total"]:
-            total = internal_txs_grouped_by["total"]
-
-        return total
 
     @staticmethod
     def add_affiliate(amount: int, shop: Shop, transaction: Transaction = None):
@@ -2015,3 +2063,31 @@ class InternalTransaction(BaseAbstractModel):
             input_tx.save()
             level += 1
             current_user = referral_link.shop.owner
+
+    @staticmethod
+    def add_withdraw(amount: int, shop: Shop, currency: Currency, transaction: Transaction = None):
+        input_tx: InternalTransaction = InternalTransaction(
+            amount=amount,
+            type=InternalTransaction.Type.Withdraw,
+            shop=shop,
+            currency=currency,
+            transaction=transaction,
+        )
+        input_tx.save()
+
+    @staticmethod
+    def annotate_estimated_value(transactions: QuerySet[InternalTransaction]) -> QuerySet[InternalTransaction]:
+        internal_txs_annotated = transactions.annotate(
+            estimated_price=InternalTransaction.estimated_value_calculator(),
+        )
+        return internal_txs_annotated
+
+    @staticmethod
+    def transactions_accumulated(transactions: QuerySet[InternalTransaction]) -> float:
+        internal_txs_annotated = InternalTransaction.annotate_estimated_value(transactions)
+        internal_txs_grouped_by = internal_txs_annotated.aggregate(total=Sum("estimated_price"))
+        total = 0
+        if internal_txs_grouped_by["total"]:
+            total = internal_txs_grouped_by["total"]
+
+        return total
