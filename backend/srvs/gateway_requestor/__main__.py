@@ -88,7 +88,6 @@ def callback(request: Request):
                 log.info("successfully updated exchanged flag")
 
                 gateway.binance_withdraw(exchange_data["payment_id"])
-                log.info(f"exchange payment {binance_transfer['payment']}")
                 log.info(f"{request['function']}: hash={transaction['hash']}")
             except HTTPError as e:
                 if "transaction hash already exists" in e.strerror:
@@ -108,7 +107,7 @@ def callback(request: Request):
             details: WithdrawalTxHash = request["payload"]
             gateway.update_withdrawal_tx_hash(
                 withdrawal_id=details["withdrawal_id"],
-                transaction_hash=details["transaction_hash"]
+                transaction_hash=details["transaction_hash"],
             )
             log.info(f"{request['function']}: withdraw:{details['withdrawal_id']} - {details['transaction_hash']}")
 

@@ -6,8 +6,8 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('api', '0028_withdrawal_transaction_hash_and_more'),
-        ('api', '0029_payment_exchanged'),
+        ("api", "0028_withdrawal_transaction_hash_and_more"),
+        ("api", "0029_payment_exchanged"),
     ]
 
     operations = [

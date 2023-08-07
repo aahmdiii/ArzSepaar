@@ -125,7 +125,7 @@ def callback(request: Request):
                 gateway.update_withdrawal_tx_hash(details)
             except Exception:
                 log.error(
-                    f"Error in save tx hash - withdraw id: [{withdrawal_id}] - tx hash: [{tx_hash}]"
+                    f"Error in save tx hash - withdraw id: [{withdrawal_id}] - tx hash: [{tx_hash}]",
                 )
 
 

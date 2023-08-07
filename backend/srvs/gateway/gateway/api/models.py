@@ -54,18 +54,18 @@ from backend.clients.blockchain import AsyncBlockchainClient, BlockchainClient
 from backend.clients.extractor import AsyncExtractorClient
 from backend.clients.hooker import HookerClient
 from backend.srvs.gateway.gateway.api.exceptions import (
+    DuplicateInternalTransaction,
+    DuplicateTransaction,
     DustTransaction,
     InsufficientBalance,
     InsufficientNativeCurrency,
     InvalidCurrency,
     InvalidInvoice,
+    InvalidTransactionHash,
     MultipleDeposit,
     PaymentNotExchanged,
     ServiceUnavailable,
     TransferToBinanceNotFound,
-    DuplicateTransaction,
-    InvalidTransactionHash,
-    DuplicateInternalTransaction,
     WithdrawalAlreadyAccepted,
 )
 from backend.srvs.gateway.gateway.api.settings import (
@@ -1723,7 +1723,7 @@ class Withdrawal(TransactionRequest):
                 amount=self.amount,
                 shop=self.shop,
                 currency=self.currency,
-                transaction=transaction
+                transaction=transaction,
             )
 
             self.confirmed_at = timezone.now()
@@ -1997,7 +1997,7 @@ class InternalTransaction(BaseAbstractModel):
         on_delete=RESTRICT,
         db_index=True,
         null=True,
-        related_name="internal_transactions"
+        related_name="internal_transactions",
     )
     shop: ForeignKey[Shop] = ForeignKey(
         to=Shop,

@@ -8,13 +8,13 @@ from django.shortcuts import render
 from django.utils.html import format_html
 
 from backend.srvs.gateway.gateway.api.exceptions import (
+    DuplicateInternalTransaction,
+    DuplicateTransaction,
     DustTransaction,
     InsufficientNativeCurrency,
     InvalidCurrency,
-    MultipleDeposit,
-    DuplicateTransaction,
     InvalidTransactionHash,
-    DuplicateInternalTransaction,
+    MultipleDeposit,
     WithdrawalAlreadyAccepted,
 )
 from backend.srvs.gateway.gateway.api.models import (
@@ -407,12 +407,12 @@ class WithdrawalAdmin(admin.ModelAdmin):
     def accept_withdraw(self, request, queryset):
         if queryset.count() > 1:
             messages.error(request, "Please just select one item")
-            return
+            return None
 
         withdraw: Withdrawal = queryset.first()
         if withdraw.type != TransactionRequest.Type.WITHDRAW:
             messages.error(request, "Invalid type")
-            return
+            return None
 
         if "apply" in request.POST:
             try:

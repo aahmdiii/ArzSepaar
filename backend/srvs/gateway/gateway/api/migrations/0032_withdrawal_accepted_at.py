@@ -6,13 +6,13 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('api', '0031_alter_internaltransaction_transaction_and_more'),
+        ("api", "0031_alter_internaltransaction_transaction_and_more"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='withdrawal',
-            name='accepted_at',
+            model_name="withdrawal",
+            name="accepted_at",
             field=models.DateTimeField(null=True),
         ),
     ]

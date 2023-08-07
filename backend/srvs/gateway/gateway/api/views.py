@@ -3,7 +3,6 @@ from collections import OrderedDict
 from datetime import timedelta
 
 # TODO: Replace Django exceptions with DRF ones
-from django.core.exceptions import ValidationError
 from django.core.management import call_command
 from django.db.models import (
     QuerySet,
