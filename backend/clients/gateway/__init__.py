@@ -59,13 +59,13 @@ class GatewayClient:
         self.rest = Rest(base_url=api_url)
 
     def get_currencies(self) -> list:
-        url = "_api/currencies/?limit=1000"
+        url = "currencies/?limit=1000"
         resp = self.rest.get(url=url)
 
         return resp["results"]
 
     def get_networks(self) -> list:
-        url = "_api/networks/?limit=1000"
+        url = "networks/?limit=1000"
         resp = self.rest.get(url=url)
 
         return resp["results"]
@@ -99,7 +99,7 @@ class GatewayClient:
             "fee": fee,
         }
         new_transactions = self.rest.post(
-            url="_api/transactions/",
+            url="transactions/",
             data=data,
         )
 
@@ -118,7 +118,7 @@ class GatewayClient:
             "network": network_id,
         }
         new_block = self.rest.post(
-            url="_api/blocks/",
+            url="blocks/",
             data=data,
         )
 
@@ -128,16 +128,16 @@ class GatewayClient:
         return self._create_transaction(self.TransactionType.Deposit, transaction)
 
     def transfer_or_loan(self, payment_id: str) -> dict:
-        return self.rest.post(url=f"_api/payments/{payment_id}/transfer-or-loan/")
+        return self.rest.post(url=f"payments/{payment_id}/transfer-or-loan/")
 
     def transfer(self, payment_id: str) -> dict:
-        return self.rest.post(url=f"_api/payments/{payment_id}/transfer/")
+        return self.rest.post(url=f"payments/{payment_id}/transfer/")
 
     def exchange(self, payment_id: str) -> dict:
-        return self.rest.post(url=f"_api/payments/{payment_id}/exchange/")
+        return self.rest.post(url=f"payments/{payment_id}/exchange/")
 
     def repay(self, payment_id: str) -> dict:
-        return self.rest.post(url=f"_api/payments/{payment_id}/repay/")
+        return self.rest.post(url=f"payments/{payment_id}/repay/")
 
     def create_transfer(self, transaction: TimedTransaction) -> dict:
         return self._create_transaction(self.TransactionType.Transfer, transaction)
@@ -153,7 +153,7 @@ class GatewayClient:
 
     def update_exchanged(self, payload):
         self.rest.post(
-            url=f"_api/payments/{payload['payment_id']}/update-exchanged/",
+            url=f"payments/{payload['payment_id']}/update-exchanged/",
         )
 
     def create_block(self, block: Block) -> dict:
@@ -166,7 +166,7 @@ class GatewayClient:
         external_reference: str,
         transaction_hash: str,
     ) -> dict:
-        url = f"_api/withdrawal/{withdrawal_id}/validate/"
+        url = f"withdrawal/{withdrawal_id}/validate/"
         data = {
             "external_reference": external_reference,
             "transaction_hash": transaction_hash,
@@ -176,30 +176,30 @@ class GatewayClient:
         return result
 
     def update_expired_payments(self) -> None:
-        url = "_api/payments/update-expired-date/"
+        url = "payments/update-expired-date/"
         self.rest.post(url=url)
 
     def update_fees(self) -> None:
-        self.rest.post(url="_api/currencies/update-fees/")
+        self.rest.post(url="currencies/update-fees/")
 
     def update_prices(self) -> None:
-        self.rest.post(url="_api/coins/update-prices/")
+        self.rest.post(url="coins/update-prices/")
 
     def update_balances(self) -> None:
-        self.rest.post(url="_api/networks/update-balances/")
+        self.rest.post(url="networks/update-balances/")
 
     def transfer_asset(self, *, network_id: str, amount: float) -> None:
-        url = f"_api/networks/{network_id}/transfer-asset/"
+        url = f"networks/{network_id}/transfer-asset/"
         data = {"amount": amount}
         self.rest.post(url=url, data=data)
 
     def update_withdrawal_tx_hash(self, *, withdrawal_id: str, transaction_hash: str):
-        url = f"_api/withdrawals/{withdrawal_id}/update-withdrawal-tx-hash/"
+        url = f"withdrawals/{withdrawal_id}/update-withdrawal-tx-hash/"
         data = {"transaction_hash": transaction_hash}
         self.rest.post(url=url, data=data)
 
     def binance_withdraw(self, payment_id):
-        return self.rest.post(url=f"_api/payments/{payment_id}/binance-withdraw/")
+        return self.rest.post(url=f"payments/{payment_id}/binance-withdraw/")
 
 
 class AsyncGatewayClient:
