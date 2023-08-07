@@ -60,7 +60,7 @@ services:
     <<: *common
     image: ${REGISTRY_URL}/scheduler:${DEV_IMAGE_TAG}
     environment:
-      - GATEWAY_URL=http://gateway-private:8080
+      - GATEWAY_URL=http://gateway-private
       - BROKER_URL=redis://redis:6379/0
     depends_on:
       - redis
@@ -95,7 +95,7 @@ services:
     environment:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
       - QUEUE=gateway-requests
-      - GATEWAY_URL=http://gateway-private:8080
+      - GATEWAY_URL=http://gateway-private
     depends_on:
       - rabbit
       - gateway-private
