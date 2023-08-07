@@ -71,6 +71,11 @@ services:
     environment:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
       - QUEUE=hooks
+  merchant-frontend:
+    <<: *common
+    image: ${REGISTRY_URL}/merchant-frontend:${DEV_IMAGE_TAG}
+    ports:
+      - "127.0.0.1:9001:80"
   static-api:
     <<: *common
     image: ${REGISTRY_URL}/static-api:${DEV_IMAGE_TAG}
@@ -79,8 +84,6 @@ services:
   binance-api:
     <<: *common
     image: ${REGISTRY_URL}/binance-api:${DEV_IMAGE_TAG}
-    ports:
-      - "127.0.0.1:5000:80"
     environment:
       - API_KEY=${BINANCE_API_KEY?}
       - SECRET_KEY=${BINANCE_SECRET_KEY?}
