@@ -63,7 +63,6 @@ export default function PaymentsSettings() {
           });
       }
     });
-    console.log(currencyId, !status);
   };
 
   return (

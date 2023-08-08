@@ -97,7 +97,6 @@ export default function TransactionTable() {
   ] = useState(false);
   const [page, setPage] = useState(1);
   const [pageCount, setPageCount] = useState();
-  // const [informationModal, setInformationModal] = useState();
   const [openModal, setOpenModal] = useState(false);
   const [targetTransactions, setTargetTransactions] = useState();
   const [inputValues, setInputValues] = useState({
