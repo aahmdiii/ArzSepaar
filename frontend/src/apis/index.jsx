@@ -9,7 +9,6 @@ import {
   UPDATE_WITH_PASSWORD,
   UPDATE_WITH_PASSWORD_SHOP,
   WITHDRAWALS,
-  ORDER_INSTANCE,
   GENERATE_PAYMENT,
   GENERATE_TOKEN,
   WITHDRAWALS_PER_PAGE,
@@ -129,14 +128,6 @@ export const generateToken = () => axios
   .catch((err) => {
     if (err?.response?.status === 403) return { error: true, msg: 'Authorization failed' };
     if (err?.response?.data) return { error: true, msg: err?.response?.data };
-    return err;
-  });
-
-export const getOrderInstance = (id) => axios
-  .get(ORDER_INSTANCE(id), { withCredentials: true })
-  .then((res) => res.data)
-  .catch((err) => {
-    if (err?.response?.data) return { msg: err?.response, error: true };
     return err;
   });
 

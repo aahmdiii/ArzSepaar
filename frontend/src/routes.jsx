@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Navigate, useRoutes } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
 import DashboardLayout from './layout/DashboardLayout';
 import WalletPage from './pages/Wallet/index';
 import PageNotFound from './pages/NotFound/index';
@@ -10,11 +11,32 @@ import Start from './pages/Start';
 import Affiliate from './pages/Affiliate';
 import InvoicesTools from './pages/InvoiceTools';
 import TransactionTable from './pages/Transaction';
-import SelectShop from './pages/SelectShop';
-import PaymentDetails from './pages/PaymentDetails';
-import Invoice from './pages/Invoice';
+import Invoice from './pages/PaymentDetails';
+import Payments from './pages/Invoice';
+import { shopsApi } from './services/_shops';
+import { setDefault, setShops } from './redux/app.slice';
+import ActivityIndicator from './components/LoadingPage';
 
 export default function Router() {
+  const dispatch = useDispatch();
+  const { mutate: getShops, data: shops } = shopsApi.useGetShops();
+
+  useEffect(() => {
+    getShops();
+  }, []);
+
+  useEffect(() => {
+    if (shops) {
+      dispatch(setShops(shops.data.results));
+      const defShop = shops.data.results.filter((i) => i.default === true).at(0);
+      dispatch(setDefault(defShop));
+    }
+  }, [shops]);
+
+  if (!shops) {
+    return <ActivityIndicator />;
+  }
+
   const routes = useRoutes([
     {
       path: '/',
@@ -34,16 +56,12 @@ export default function Router() {
       ],
     },
     {
-      path: 'pay/',
-      element: <SelectShop />,
-    },
-    {
-      path: 'payment/',
-      element: <PaymentDetails />,
-    },
-    {
-      path: 'invoice/',
+      path: 'invoice/:id',
       element: <Invoice />,
+    },
+    {
+      path: 'payments/:id',
+      element: <Payments />,
     },
   ]);
   return routes;

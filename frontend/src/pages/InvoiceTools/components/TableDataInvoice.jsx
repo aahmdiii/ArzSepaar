@@ -68,6 +68,8 @@ export default function TableDataInvoice({ invoiceList, onActionField }) {
     onActionField(item);
   };
 
+  const linkInvoiceLink = (invoiceLink) => `${window.location.origin}/invoice/${invoiceLink}`;
+
   return (
     <TableList headerListLabel={dataTableLabel()}>
       {invoiceList && (
@@ -87,11 +89,10 @@ export default function TableDataInvoice({ invoiceList, onActionField }) {
               align="center"
               sx={{ display: isMobile ? 'none' : 'table-cell' }}
             >
-              <Box onClick={() => copyToClipBoard(`${window.location.origin}/payment/?id=${item.id}/`, 'Invoice Link')} display="flex" justifyContent="center" alignItems="center">
+              <Box onClick={() => copyToClipBoard(linkInvoiceLink(item.id), 'Invoice Link')} display="flex" justifyContent="center" alignItems="center">
                 <Typography sx={{ cursor: 'pointer' }} variant="xxSmallMedium">
-                  {window.location.origin}
-                  /payment/?id=
-                  {`${item.id.substr(0, 5)}...`}
+                  {linkInvoiceLink(item.id.substr(0, 5))}
+                  ...
                 </Typography>
                 <CopyIcon width="20px" opacity="0.5" />
               </Box>

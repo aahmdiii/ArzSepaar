@@ -1,6 +1,6 @@
 /* eslint-disable */
 import React, { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
 import moment from 'moment';
 import ActivityIndicator from '../../components/LoadingPage';
@@ -17,8 +17,7 @@ import { SOCIAL_ICONS } from '../../configs/consts';
 import FooterSocialWrapper from '../../components/MainFooter/FooterSocialWrapper';
 
 export default function Invoice() {
-  const [searchParams] = useSearchParams();
-  const id = searchParams.get('id');
+  const { id } = useParams();
   const [statusErr, setStatusErr] = useState(0);
   const [data, setData] = useState([]);
   const [expired, setExpired] = useState(false);

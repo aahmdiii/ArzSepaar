@@ -126,7 +126,6 @@ export default function General() {
               {selected.name === 'Email' ? `${t('account.verifyYourEmail')}` : ''}
             </div>
             <InputField
-              value={profile[selected.item1]}
               setValue={setValue}
               placeholder={selected?.item2 === 'last_name' ? `${t('account.firstName')}` : selected.name}
               style={{ marginBottom: 10 }}
@@ -134,7 +133,6 @@ export default function General() {
             />
             {selected?.item2 === 'last_name' && (
             <InputField
-              value={profile[selected.item2]}
               setValue={setSecValue}
               placeholder={t('account.lastName')}
               style={{ marginBottom: 10 }}

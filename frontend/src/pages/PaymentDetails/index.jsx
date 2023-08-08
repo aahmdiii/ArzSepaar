@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ToastContainer, toast } from 'react-toastify';
-import { useSearchParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { IoMdSearch } from 'react-icons/io';
 import Footer from '../../components/MainFooter';
 import PanelContentTableTab
@@ -14,16 +14,14 @@ import 'react-toastify/dist/ReactToastify.min.css';
 import Error from '../../components/Error';
 import { PROVIDER_PAYMENT_METHODS } from '../../configs/consts';
 import {
-  getOrderInstance,
   generatePayment,
-  getCurrencies,
 }
   from '../../apis';
 import styles from './index.module.scss';
+import { publicApi } from '../../services/_public';
 
 export default function PaymentDetails() {
-  const [searchParams] = useSearchParams();
-  const id = searchParams.get('id');
+  const { id } = useParams();
   const [type] = useState('Provider');
   const [items] = useState(
     PROVIDER_PAYMENT_METHODS?.filter(
@@ -39,10 +37,9 @@ export default function PaymentDetails() {
   );
   const [searchValue] = useState();
   const [data, setData] = useState([]);
-  const [statusErr, setStatusErr] = useState(0);
   const [locked, setLock] = useState(false);
   const [dataOrigin, setDataOrigin] = useState([]);
-  const [orderInfo, setOrderInfo] = useState([]);
+  // const [orderInfo, setOrderInfo] = useState([]);
   const history = useNavigate();
   const notify = (title = '', status = true) => toast(title, {
     icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
@@ -57,8 +54,21 @@ export default function PaymentDetails() {
     setData(updatedList);
   };
 
+  const { mutate: getCurrencyShops, data: currencyShops } = publicApi.useGetCurrencyShops();
+  const {
+    mutate: getInvoicesOrder,
+    data: orderInfo,
+    isError: statusErr,
+  } = publicApi.useGetInvoice(id);
+  useEffect(() => {
+    getCurrencyShops();
+    getInvoicesOrder();
+  }, []);
+  useEffect(() => {
+    setDataOrigin(orderInfo?.data.shop_currencies);
+  }, [orderInfo]);
   const sendData = (item) => {
-    if (!orderInfo?.shop_active) {
+    if (!orderInfo.data?.shop_active) {
       notify('This shop is not active', false);
       return;
     }
@@ -68,9 +78,8 @@ export default function PaymentDetails() {
     const currency = {
       currency: item.currency_id,
     };
-
     generatePayment(id, currency).then((res) => {
-      if (res.address) history(`/invoice/?id=${res.id}`);
+      if (res.address) history(`/payments/${res.id}`);
       else if (res.error) {
         notify(Object.values(res.msg)[0], false);
       } else {
@@ -81,44 +90,31 @@ export default function PaymentDetails() {
   };
 
   useEffect(() => {
-    if (selectedTab === 'Stable coins') {
-      // eslint-disable-next-line array-callback-return,consistent-return
-      setData(dataOrigin.filter((item) => {
-        if (item.currency_stable.toLowerCase() === 'true') {
-          const enabledItem = item;
-          enabledItem.enabled = true;
-          return enabledItem;
-        }
-      }));
-    }
-    if (selectedTab === 'Popular') {
-      // eslint-disable-next-line array-callback-return,consistent-return
-      setData(dataOrigin.filter((item) => {
-        if (item.currency_popular.toLowerCase() === 'true') return item;
-      }));
-    }
-    if (selectedTab === 'All') {
-      // eslint-disable-next-line array-callback-return,consistent-return
-      setData(dataOrigin);
+    if (dataOrigin) {
+      if (selectedTab === 'Stable coins') {
+        // eslint-disable-next-line array-callback-return,consistent-return
+        setData(dataOrigin.filter((item) => {
+          if (item.currency_stable.toLowerCase() === 'true') {
+            const enabledItem = item;
+            enabledItem.enabled = true;
+            return enabledItem;
+          }
+        }));
+      }
+      if (selectedTab === 'Popular') {
+        // eslint-disable-next-line array-callback-return,consistent-return
+        setData(dataOrigin.filter((item) => {
+          if (item.currency_popular.toLowerCase() === 'true') return item;
+        }));
+      }
+      if (selectedTab === 'All') {
+        setData(currencyShops?.data);
+      }
     }
   }, [selectedTab, dataOrigin]);
 
-  useEffect(() => {
-    Promise.all(
-      [getCurrencies(), getOrderInstance(id)],
-    ).then((res) => {
-      if (res[0].error || res[1].error) {
-        if (res[0].error) setStatusErr(res[0].msg.status);
-        if (res[1].error) setStatusErr(res[1].msg.status);
-      } else {
-        setDataOrigin(res[1].shop_currencies);
-        setOrderInfo(res[1]);
-        setStatusErr(200);
-      }
-    });
-  }, []);
-  if (statusErr === 0) return <ActivityIndicator />;
-  if (statusErr === 200) {
+  if (!currencyShops) return <ActivityIndicator />;
+  if (currencyShops) {
     return (
       <div className={styles.paymentContainer}>
         <div className={styles.mainHeader}>
@@ -136,14 +132,14 @@ export default function PaymentDetails() {
               <span
                 className={styles.subTitleBold}
               >
-                {orderInfo?.shop_name}
+                {orderInfo?.data.shop_name}
               </span>
             </div>
           </div>
           <div className={styles.orderAmount}>
             <p>Order amount</p>
             <div id="amountOfPayment" className={styles.paymentAmountPrice}>
-              {Number(orderInfo.amount).toLocaleString(
+              {Number(orderInfo?.data.amount).toLocaleString(
                 'US-en',
                 { maximumFractionDigits: 7, minimumFractionDigits: 2 },
               )}
@@ -199,5 +195,5 @@ export default function PaymentDetails() {
       </div>
     );
   }
-  return <ErrorScreen status={statusErr} />;
+  return <ErrorScreen status={statusErr?.msg.status} />;
 }

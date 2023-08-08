@@ -1,13 +1,9 @@
-import React, { useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import React, { useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { styled } from '@mui/material/styles';
 import Header from './header';
 import Nav from './nav';
 import Footer from '../components/MainFooter';
-import ActivityIndicator from '../components/LoadingPage';
-import { shopsApi } from '../services/_shops';
-import { setDefault, setShops } from '../redux/app.slice';
 
 const StyledRoot = styled('div')({
   display: 'flex',
@@ -37,24 +33,6 @@ const SpaceMain = styled('div')(({ theme }) => ({
 
 export default function DashboardLayout() {
   const [open, setOpen] = useState(false);
-  const dispatch = useDispatch();
-  const { mutate: getShops, data: shops } = shopsApi.useGetShops();
-
-  useEffect(() => {
-    getShops();
-  }, []);
-
-  useEffect(() => {
-    if (shops) {
-      dispatch(setShops(shops.data.results));
-      const defShop = shops.data.results.filter((i) => i.default === true)?.at(0);
-      dispatch(setDefault(defShop));
-    }
-  }, [shops]);
-
-  if (!shops) {
-    return <ActivityIndicator />;
-  }
 
   return (
     <StyledRoot>

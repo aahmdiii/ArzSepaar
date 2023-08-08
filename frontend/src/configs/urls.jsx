@@ -9,7 +9,7 @@ function getRestBase() {
 
 function getPublicBase() {
   if (!process.env.NODE_ENV || process.env.NODE_ENV === 'development') {
-    return 'https://dev-zion-api.devastation.ru/';
+    return 'https://dev-zion-public-api.devastation.ru/';
   }
   return `${document.location.origin}/api`;
 }
@@ -39,15 +39,13 @@ export const WITHDRAWALS = () => `${BASE_URL()}withdrawals/`;
 export const GENERATE_PAYMENT = (id) => `${BASE_PUBLIC_URL()}/invoices/${id}/generate-invoice-payment/`;
 export const GENERATE_TOKEN = () => `${BASE_URL()}profile/generate-token/`;
 export const GENERATE_INVOICE = (id) => `${BASE_URL()}shops/${id}/generate-invoice/`;
-export const ORDER_INSTANCE = (id) => `${BASE_PUBLIC_URL()}/invoices/${id}/`;
-export const ORDER = (id) => `${BASE_PUBLIC_URL()}/payments/${id}/`;
-export const CURRENCIES = () => `${BASE_PUBLIC_URL()}/shops/${getShopId()}/currencies/?limit=100&disable=false`;
+export const ORDER = (id) => `${BASE_PUBLIC_URL()}payments/${id}/`;
+export const CURRENCIES = () => `${BASE_PUBLIC_URL()}shops/${getShopId()}/currencies/?limit=100&disable=false/`;
 export const CREATE_INVOICE = () => `${BASE_URL()}/shops/${getShopId()}/generate-invoice/`;
 export const SHOP_DETAIL = (shopId) => `${BASE_URL()}/shops/${shopId}/currencies/?ordering=-created_at`;
 export const BALANCE = () => `${BASE_URL()}/shops/${getShopId()}/balance/`;
 export const REFERRALS = () => `${BASE_URL()}/shops/${getShopId()}/generate-referral-link/`;
 export const GET_REFERRALS = (ShopId) => `${BASE_URL()}/shops/${ShopId}/referral-links/`;
-
 export const AFFILIATE_INCOME = (reference, email, limit, offset) => `${BASE_URL()}shops/${getShopId()}/affiliate-incomes/?reference__icontains=${reference}&email__icontains=${email}&limit=${limit}&offset=${offset}`;
 export const AFFILIATE_REFERRAL = (level, email) => `${BASE_URL()}shops/${getShopId()}/affiliate-referrals/?level=${level}&email__icontains=${email}`;
 export const STATS = () => `${BASE_URL()}shops/${getShopId()}/affiliate-stats/`;
