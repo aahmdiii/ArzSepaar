@@ -171,7 +171,7 @@ AUTH_USER_MODEL = "api.User"
 LOGIN_URL = "/login/"
 SIGNUP_URL = "/signup/"
 WEBSITE_FIRST_PAGE = "/"
-LOGIN_REDIRECT_URL = env.str("LOGIN_REDIRECT_URL", "/start/")
+LOGIN_REDIRECT_URL = env.str("LOGIN_REDIRECT_URL", "/")
 LOGOUT_REDIRECT_URL = "/"
 if not DEBUG:
     AUTH_PASSWORD_VALIDATORS = [
@@ -197,12 +197,12 @@ if not DEBUG:
             ),
         },
     ]
-
 if DEBUG:
     SILENCED_SYSTEM_CHECKS = ["captcha.recaptcha_test_key_error"]
 else:
     RECAPTCHA_PUBLIC_KEY = env.str("RECAPTCHA_PUBLIC_KEY")
     RECAPTCHA_PRIVATE_KEY = env.str("RECAPTCHA_PRIVATE_KEY")
+SESSION_COOKIE_DOMAIN = env.str("SESSION_COOKIE_DOMAIN", "localhost")
 
 # TODO set email backend with credential data
 #  refer to https://docs.djangoproject.com/en/4.1/topics/email/#smtp-backend
@@ -222,5 +222,5 @@ API = {
         "127.0.0.1",
         *ALLOWED_IP_LIST,
     ],
-    "TEST_ENVIRONMENT_TOKEN_AUTHENTICATION": env.str("TEST_ENVIRONMENT_TOKEN_AUTHENTICATION", "Aa123456!"),
+    "TEST_ENVIRONMENT_TOKEN_AUTHENTICATION": env.str("TEST_ENVIRONMENT_TOKEN_AUTHENTICATION"),
 }

@@ -15,6 +15,7 @@ ENV WITHDRAW_RABBIT_QUEUE=xxx
 ENV HOOKER_QUEUE=xxx
 ENV COIN_MARKET_CAP_SECRET_KEY=xxx
 ENV BINANCE_QUEUE=xxx
+ENV TEST_ENVIRONMENT_TOKEN_AUTHENTICATION=xxx
 
 # extract static files
 RUN /bin/manage.pex collectstatic --noinput
