@@ -1683,31 +1683,33 @@ class Withdrawal(TransactionRequest):
 
         currency = Currency.objects.get(name=txs_info[0]["currency"])
         for tx in txs_info:
-            if tx["sender"] == currency.network.hot_wallet and tx["receiver"] == self.address:
-                block_date = str(datetime.fromtimestamp(tx["time"]))
+            if not (tx["receiver"] == self.address):
+                continue
 
-                transaction = Transaction()
+            block_date = str(datetime.fromtimestamp(tx["time"]))
 
-                transaction.transaction_hash = tx["hash"]
-                transaction.amount = tx["amount"]
-                transaction.receiver = tx["receiver"]
-                transaction.sender = tx["sender"]
-                transaction.currency = currency
-                transaction.transaction_request = self
-                transaction.block_date = block_date
-                transaction.height = tx["height"]
-                transaction.fee = tx["fee"]
+            transaction = Transaction()
 
-                if is_manual:
-                    transaction.type = Transaction.Type.MANUAL_WITHDRAW
-                else:
-                    transaction.type = Transaction.Type.WITHDRAW
+            transaction.transaction_hash = tx["hash"]
+            transaction.amount = tx["amount"]
+            transaction.receiver = tx["receiver"]
+            transaction.sender = tx["sender"]
+            transaction.currency = currency
+            transaction.transaction_request = self
+            transaction.block_date = block_date
+            transaction.height = tx["height"]
+            transaction.fee = tx["fee"]
 
-                transaction.save()
+            if is_manual:
+                transaction.type = Transaction.Type.MANUAL_WITHDRAW
+            else:
+                transaction.type = Transaction.Type.WITHDRAW
 
-                self.expired_at = None
-                self.save()
-                return
+            transaction.save()
+
+            self.expired_at = None
+            self.save()
+            return
 
         raise InvalidTransactionHash
 
