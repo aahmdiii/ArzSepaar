@@ -110,10 +110,10 @@ class TransferToBinanceNotFound(APIException):
     default_code = "ransfer_to_binance_not_found"
 
 
-class PaymentNotExchanged(APIException):
+class PaymentNotConverted(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
-    default_detail = "payment mot exchanged"
-    default_code = "payment_mot_exchanged"
+    default_detail = "payment mot converted"
+    default_code = "payment_mot_converted"
 
 
 class WithdrawalAlreadyAccepted(APIException):

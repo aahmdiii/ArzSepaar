@@ -178,7 +178,7 @@ class AsyncBinanceClient:
             },
         )
 
-    def exchange(
+    def convert(
         self,
         payment_id: str,
         origin_coin_code: str,
@@ -194,7 +194,7 @@ class AsyncBinanceClient:
 
         self.rabbit.publish(
             {
-                "function": "exchange",
+                "function": "convert",
                 "payload": payload,
             },
         )

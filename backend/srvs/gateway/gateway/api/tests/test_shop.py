@@ -327,7 +327,7 @@ class ShopViewSetTestCase(APITestCase):
         payload = {
             "id": shop_currency.id,
             "active": not shop_currency.active,
-            "auto_exchange": not shop_currency.auto_exchange,
+            "auto_exchange": not shop_currency.auto_convert,
             "commission_paid_by_user": not shop_currency.commission_paid_by_user,
             "fee_paid_by_user": not shop_currency.fee_paid_by_user,
         }
@@ -337,6 +337,6 @@ class ShopViewSetTestCase(APITestCase):
 
         shop_currency_after = self.default_shop.shopcurrency_set.get(id=shop_currency.id)
         self.assertEqual(shop_currency.active, not shop_currency_after.active)
-        self.assertEqual(shop_currency.auto_exchange, not shop_currency_after.auto_exchange)
+        self.assertEqual(shop_currency.auto_convert, not shop_currency_after.auto_convert)
         self.assertEqual(shop_currency.commission_paid_by_user, not shop_currency_after.commission_paid_by_user)
         self.assertEqual(shop_currency.fee_paid_by_user, not shop_currency_after.fee_paid_by_user)

@@ -169,7 +169,7 @@ class PaymentAdmin(admin.ModelAdmin):
         "repay_transactions",
         "manual_transfer",
         "update_status",
-        "exchange_transactions",
+        "convert_transactions",
     ]
 
     def deposit_link(self, obj: Payment):
@@ -266,13 +266,13 @@ class PaymentAdmin(admin.ModelAdmin):
             except InsufficientNativeCurrency:
                 pass
 
-    @admin.action(description="exchange transactions")
-    def exchange_transactions(self, request, queryset: QuerySet):
+    @admin.action(description="convert transactions")
+    def convert_transactions(self, request, queryset: QuerySet):
         _ = request
         del request
         for payment in queryset:
             try:
-                payment.exchange()
+                payment.convert()
             except InsufficientNativeCurrency:
                 pass
 

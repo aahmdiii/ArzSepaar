@@ -63,12 +63,13 @@ from backend.srvs.gateway.gateway.api.exceptions import (
     InvalidInvoice,
     InvalidTransactionHash,
     MultipleDeposit,
-    PaymentNotExchanged,
+    PaymentNotConverted,
     ServiceUnavailable,
     TransferToBinanceNotFound,
     WithdrawalAlreadyAccepted,
 )
 from backend.srvs.gateway.gateway.api.settings import (
+    BINANCE_API_URL,
     BINANCE_QUEUE,
     CRYPTO_DECIMAL_PLACES,
     CRYPTO_MAX_DIGITS,
@@ -88,7 +89,7 @@ from backend.types import HeightTransaction, WithdrawTransaction
 
 hooker = HookerClient(rabbit_url=RABBIT_URL, queue=HOOKER_QUEUE)
 async_binance = AsyncBinanceClient(rabbit_url=RABBIT_URL, queue=BINANCE_QUEUE)
-binance = BinanceClient("http://127.0.0.1:50060")
+binance = BinanceClient(BINANCE_API_URL)
 AFFILIATION_REWARD_RATE = {
     1: Decimal(0.4) * Decimal(10 ** PRICE_DECIMALS),
     2: Decimal(0.09) * Decimal(10 ** PRICE_DECIMALS),
@@ -426,7 +427,7 @@ class Shop(BaseAbstractModel):
         decimal_places=2,
         default=0.01,
     )
-    auto_exchange_destination_currency: ForeignKey[Currency] = ForeignKey(
+    auto_convert_destination_currency: ForeignKey[Currency] = ForeignKey(
         to=Currency,
         on_delete=RESTRICT,
         db_index=True,
@@ -739,7 +740,7 @@ class ShopCurrency(BaseAbstractModel):
         on_delete=RESTRICT,
     )
     active: BooleanField[bool] = BooleanField(default=True, null=False)
-    auto_exchange: BooleanField[bool] = BooleanField(default=False, null=False)
+    auto_convert: BooleanField[bool] = BooleanField(default=False, null=False)
     fee_paid_by_user: BooleanField[bool] = BooleanField(default=True, null=False)
     commission_paid_by_user: BooleanField[bool] = BooleanField(default=True, null=False)
 
@@ -1119,7 +1120,7 @@ class Payment(TransactionRequest):
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
     )
-    exchanged: BooleanField[bool] = BooleanField(default=False)
+    converted: BooleanField[bool] = BooleanField(default=False)
     objects = PaymentManager()
 
     @property
@@ -1272,7 +1273,7 @@ class Payment(TransactionRequest):
 
         if self.balance > 0:
             shop_currency: ShopCurrency = ShopCurrency.objects.get(shop=self.invoice.shop, currency=self.currency)
-            if shop_currency.auto_exchange:
+            if shop_currency.auto_convert:
                 receiver: str = binance.get_deposit_address(
                     coin_code=self.currency.coin.code,
                     network_name=self.currency.network.native_coin.code,
@@ -1295,14 +1296,14 @@ class Payment(TransactionRequest):
                 }
                 self.async_blockchain_client.send_transaction(transaction)
 
-    def exchange(self):
+    def convert(self):
         if not self.transactions.filter(type=Transaction.Type.TRANSFER_TO_BINANCE).exists():
             raise TransferToBinanceNotFound(detail="transfer to binance not found")
 
-        async_binance.exchange(
+        async_binance.convert(
             payment_id=str(self.pk),
             origin_coin_code=self.currency.coin.code,
-            destination_coin_code=self.invoice.shop.auto_exchange_destination_currency.coin.code,
+            destination_coin_code=self.invoice.shop.auto_convert_destination_currency.coin.code,
             amount=float(self.balance / 10 ** self.currency.coin.decimals),
         )
 
@@ -1627,8 +1628,8 @@ class Payment(TransactionRequest):
         hooker.publish_hook(hook)
 
     def binance_withdraw(self):
-        if not self.exchanged:
-            raise PaymentNotExchanged(detail="transfer to binance not found")
+        if not self.converted:
+            raise PaymentNotConverted(detail="transfer to binance not found")
 
         async_binance.post_withdrawal(
 
@@ -1683,7 +1684,7 @@ class Withdrawal(TransactionRequest):
 
         currency = Currency.objects.get(name=txs_info[0]["currency"])
         for tx in txs_info:
-            if not (tx["receiver"] == self.address):
+            if tx["receiver"] != self.address:
                 continue
 
             block_date = str(datetime.fromtimestamp(tx["time"]))

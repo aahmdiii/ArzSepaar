@@ -133,8 +133,8 @@ class GatewayClient:
     def transfer(self, payment_id: str) -> dict:
         return self.rest.post(url=f"payments/{payment_id}/transfer/")
 
-    def exchange(self, payment_id: str) -> dict:
-        return self.rest.post(url=f"payments/{payment_id}/exchange/")
+    def convert(self, payment_id: str) -> dict:
+        return self.rest.post(url=f"payments/{payment_id}/convert/")
 
     def repay(self, payment_id: str) -> dict:
         return self.rest.post(url=f"payments/{payment_id}/repay/")
@@ -151,9 +151,9 @@ class GatewayClient:
     def create_binance_transfer(self, transaction: HeightTransaction) -> dict:
         return self._create_transaction(self.TransactionType.TRANSFER_TO_BINANCE, transaction)
 
-    def update_exchanged(self, payload):
+    def update_converted(self, payload):
         self.rest.post(
-            url=f"payments/{payload['payment_id']}/update-exchanged/",
+            url=f"payments/{payload['payment_id']}/update-converted/",
         )
 
     def create_block(self, block: Block) -> dict:
@@ -243,10 +243,10 @@ class AsyncGatewayClient:
             },
         )
 
-    def create_binance_transfer_and_and_exchange(self, transaction: TimedTransaction) -> None:
+    def create_binance_transfer_and_and_convert(self, transaction: TimedTransaction) -> None:
         self.rabbit.publish(
             {
-                "function": "create_binance_transfer_and_and_exchange",
+                "function": "create_binance_transfer_and_and_convert",
                 "payload": transaction,
             },
         )
@@ -275,10 +275,10 @@ class AsyncGatewayClient:
             },
         )
 
-    def create_exchange_and_withdraw_from_binance(self, payment_id: str, amount: float) -> None:
+    def create_convert_and_withdraw_from_binance(self, payment_id: str, amount: float) -> None:
         self.rabbit.publish(
             {
-                "function": "create_exchange_and_withdraw_from_binance",
+                "function": "create_convert_and_withdraw_from_binance",
                 "payload": {
                     "payment_id": payment_id,
                     "amount": amount,

@@ -226,6 +226,7 @@ class ShopSerializer(BaseSerializer):
             "webhook_url",
             "underpaid_threshold",
             "overpaid_threshold",
+            "auto_convert_destination_currency",
         ]
 
 
@@ -700,7 +701,7 @@ class SelfShopCurrencySerializer(BaseSerializer):
             "currency_popular",
             "currency_stable",
             "active",
-            "auto_exchange",
+            "auto_convert",
             "commission_paid_by_user",
             "fee_paid_by_user",
         ]

@@ -97,7 +97,7 @@ def callback(request: Request):
 
             log.info(f"Bought [{order['amount']} {order['currency_title']}]")
 
-        case "exchange":
+        case "convert":
             payload = request["payload"]
 
             result = binance.sell(
@@ -105,9 +105,9 @@ def callback(request: Request):
                 destination_coin_code=payload["destination_coin_code"],
                 amount=payload["amount"],
             )
-            log.info(f"Coin successfully exchange  {result['clientOrderId']}")
+            log.info(f"Coin successfully convert  {result['clientOrderId']}")
             try:
-                gateway.create_exchange_and_withdraw_from_binance(
+                gateway.create_convert_and_withdraw_from_binance(
                     payment_id=payload["payment_id"],
                     amount=order["amount"],
 
@@ -118,7 +118,7 @@ def callback(request: Request):
                 )
                 return
 
-            log.info(f"exchanged [{payload['amount']} {payload['origin_coin_code']} {payload['destination_coin_code']}]")
+            log.info(f"converted [{payload['amount']} {payload['origin_coin_code']} {payload['destination_coin_code']}]")
 
 
 def main():

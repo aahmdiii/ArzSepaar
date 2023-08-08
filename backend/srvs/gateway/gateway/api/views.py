@@ -306,28 +306,28 @@ class PaymentViewSet(ModelViewSet):
         methods=["post"],
         detail=True,
         serializer_class=EmptySerializer,
-        url_path="exchange",
+        url_path="convert",
     )
-    def exchange(self, request: Request, pk=None) -> Response:
+    def convert(self, request: Request, pk=None) -> Response:
         _ = request
         del request
 
         payment: Payment = Payment.objects.get(pk=pk)
-        payment.exchange()
+        payment.convert()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
     @action(
         methods=["post"],
         detail=True,
         serializer_class=EmptySerializer,
-        url_path="update-exchanged",
+        url_path="update-converted",
     )
-    def update_exchanged(self, request: Request, pk=None) -> Response:
+    def update_converted(self, request: Request, pk=None) -> Response:
         _ = request
         del request
 
         payment: Payment = Payment.objects.get(pk=pk)
-        payment.exchanged = True
+        payment.converted = True
         payment.save()
         return Response(status=status.HTTP_204_NO_CONTENT)
 

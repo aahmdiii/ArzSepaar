@@ -81,7 +81,7 @@ def callback(request: Request):
             )
             new_transaction = blockchain.get_transaction(result["tx_hash"])[0]
 
-            gateway.create_binance_transfer_and_and_exchange(
+            gateway.create_binance_transfer_and_and_convert(
                 transaction=new_transaction,
             )
             log.info(f"Binance transaction has been send {result['tx_hash']}")
