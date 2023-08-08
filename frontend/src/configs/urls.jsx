@@ -22,7 +22,6 @@ function getShopId() {
 const BASE_URL = () => getRestBase();
 const BASE_PUBLIC_URL = () => getPublicBase();
 export const SHOPS = () => `${BASE_URL()}/shops/`;
-export const UPDATE_SHOP = (shopId) => `${BASE_URL()}/shops/${shopId}/default/`;
 export const NETWORK_PERCENTAGE_ANALYTICS = (since, until) => `${BASE_URL()}/shops/${getShopId()}/total-invoices-currency/?since=${since}&until=${until}`;
 export const ORDERS = (endpoint) => `${BASE_URL}/shops/${getShopId()}/${endpoint}/`;
 export const WITHDRAWALS_PER_PAGE = (shop, perPage, page, status, currency, reference, startDateString, endDateString) => `${BASE_URL()}/withdrawals/?order__shop=${shop}&ordering=-created_at&limit=${perPage}&offset=${

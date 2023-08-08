@@ -9,7 +9,7 @@ import Modal from '../Modal';
 import SelectField from './SelectField';
 import NewShop from '../NewShop';
 import styles from './index.module.scss';
-import { updateShops } from '../../../apis';
+import { shopsApi } from '../../../services/_shops';
 
 export default function UserSidebarWidget({ mobile, classnames }) {
   const { t } = useTranslation();
@@ -24,8 +24,9 @@ export default function UserSidebarWidget({ mobile, classnames }) {
     setNewShopModalIsOpen(true);
   };
 
+  const { mutate: getDefault } = shopsApi.useGetDefault();
   const onSelect = (shop) => {
-    updateShops(shop.id).then((res) => res).catch((e) => e);
+    getDefault();
     dispatch(setDefault(shop));
   };
 

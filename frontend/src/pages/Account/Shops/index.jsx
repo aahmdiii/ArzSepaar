@@ -4,12 +4,12 @@ import { Button } from '@mui/material';
 import { useSelector, useDispatch } from 'react-redux';
 import { ToastContainer } from 'react-toastify';
 import { setDefault } from '../../../redux/app.slice';
-import { updateShops } from '../../../apis';
 import { ReactComponent as CheckCircle } from '../../../media/svg/circle-check-solid.svg';
 import ToggleSwitch from '../../Panel/PanelContent/ToggleSwitch';
 import NewShop from '../../Panel/NewShop';
 import ChangePassword from '../../Settings/General/ChangePassword';
 import styles from './index.module.scss';
+import { shopsApi } from '../../../services/_shops';
 
 export default function AccountShop() {
   const dispatch = useDispatch();
@@ -31,9 +31,9 @@ export default function AccountShop() {
     setStatusModalIsOpen(true);
   };
 
+  const { mutate: getDefault } = shopsApi.useGetDefault();
   const setDefaultShop = (shop) => {
-    updateShops(shop.id)
-      .then((res) => res).catch((e) => e);
+    getDefault();
     if (shop.active) dispatch(setDefault(shop));
   };
 

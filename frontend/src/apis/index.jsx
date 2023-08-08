@@ -24,7 +24,7 @@ import {
   AFFILIATE_REFERRAL,
   STATS,
   GET_REFERRALS,
-  UPDATE_SHOP, AFFILIATE_INCOME,
+  AFFILIATE_INCOME,
 } from '../configs/urls';
 
 export const getShops = () => axios
@@ -36,25 +36,6 @@ export const getShops = () => axios
     }
     if (err?.response?.data) return err.response.data;
     return { status: 0, error: err };
-  });
-
-export const updateShops = (shopId) => axios
-  .get(UPDATE_SHOP(shopId), { withdrawals: true })
-  .then((res) => res.data)
-  .catch((err) => {
-    if (err?.response?.status === 403) {
-      return {
-        error: true,
-        msg: 'Authorization failed',
-      };
-    }
-    if (err?.response?.data) {
-      return {
-        error: true,
-        msg: Object.entries(err.response?.data)[0],
-      };
-    }
-    return err;
   });
 
 export const getNetworkPercentageAnalytics = (since, until) => axios
