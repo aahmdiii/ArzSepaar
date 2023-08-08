@@ -9,7 +9,6 @@ import {
 } from '../../configs/consts';
 import {
   getNetworkPercentageAnalytics,
-  getSummary,
   totalInvoices,
 } from '../../apis';
 import Search from './Search';
@@ -17,16 +16,14 @@ import Statistic from './Statistic';
 import BoxMultiPercentage from './BoxMultiPercentage';
 import TotalAmount from './TotalAmount';
 import ChartComponent from './ChartCotainer';
+import { shopsApi } from '../../services/_shops';
 
 export default function Analytics() {
   const [selectedTab, setSelectedTab] = useState(PROVIDER_ANALYTICS_OPTIONS[0].value);
   const { t } = useTranslation();
   const [type] = useState('Provider');
   const [data, setData] = useState([]);
-  const [total, setTotal] = useState(0);
-  const [today, setToday] = useState(0);
-  const [lastWeek, setLastWeek] = useState(0);
-  const [lastMonth, setLastMonth] = useState(0);
+  const { mutate: getInvoice, data: invoice } = shopsApi.useGetTotalInvoiceSummary();
   const [typeUnit, setTypeUnit] = useState('day');
   const { defaultShop } = useSelector((state) => state.app);
   const [totalInvoice, setTotalInvoice] = useState([]);
@@ -47,12 +44,7 @@ export default function Analytics() {
     });
   }, [since, until, selectedTab]);
   useEffect(() => {
-    getSummary().then((res) => {
-      setTotal(res.all_time);
-      setLastWeek(res.last_week);
-      setToday(res.today);
-      setLastMonth(res.last_month);
-    });
+    getInvoice();
   }, []);
 
   useEffect(() => {
@@ -92,16 +84,16 @@ export default function Analytics() {
     <div className={styles.container}>
       <div className={styles.widgetWrapper}>
         <div className={styles.widgetWrapperSize}>
-          <PanelContentWidget title={t('analytics.today')} value={today} />
+          <PanelContentWidget title={t('analytics.today')} value={invoice?.data.today} />
         </div>
         <div className={styles.widgetWrapperSize}>
-          <PanelContentWidget title={t('analytics.thisWeek')} value={lastWeek} />
+          <PanelContentWidget title={t('analytics.thisWeek')} value={invoice?.data.last_week} />
         </div>
         <div className={styles.widgetWrapperSize}>
-          <PanelContentWidget title={t('analytics.thisMonth')} value={lastMonth} />
+          <PanelContentWidget title={t('analytics.thisMonth')} value={invoice?.data.last_month} />
         </div>
         <div className={styles.widgetWrapperSize}>
-          <PanelContentWidget title={t('analytics.allTime')} value={total} />
+          <PanelContentWidget title={t('analytics.allTime')} value={invoice?.data.all_time} />
         </div>
       </div>
       <div className={styles.bottomSection}>

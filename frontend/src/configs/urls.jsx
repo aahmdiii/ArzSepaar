@@ -31,7 +31,6 @@ export const WITHDRAWALS_PER_PAGE = (shop, perPage, page, status, currency, refe
 
 export const SET_THRESHOLD = (shopId) => `${BASE_URL()}shops/${shopId}/`;
 export const TOTAL_INVOICES = (since, until, typeUnit) => `${BASE_URL()}shops/${getShopId()}/total-invoices-per-${typeUnit}/?since=${since}&until=${until}`;
-export const GET_SUMMARY = () => `${BASE_URL()}shops/${getShopId()}/total-invoices-summary/`;
 export const SESSIONS = () => `${BASE_URL()}sessions/?shop=${getShopId()}/`;
 export const CREATE_WITH_PASSWORD = () => `${BASE_URL()}shops/create-with-password/?shop=${getShopId()}`;
 export const UPDATE_WITH_PASSWORD_SHOP = (id) => `${BASE_URL()}shops/${id}/update-with-password/`;

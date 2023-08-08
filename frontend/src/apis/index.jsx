@@ -17,7 +17,6 @@ import {
   GENERATE_INVOICE,
   SHOP_DETAIL,
   TOTAL_INVOICES,
-  GET_SUMMARY,
   NETWORK_PERCENTAGE_ANALYTICS,
   CREATE_INVOICE,
   BALANCE,
@@ -91,10 +90,6 @@ export const totalInvoices = (
   .get(TOTAL_INVOICES(since, until, typeUnit), {
     withCredentials: true,
   })
-  .then((res) => res.data);
-
-export const getSummary = () => axios
-  .get(GET_SUMMARY(), { withCredentials: true })
   .then((res) => res.data);
 
 export const getWithdrawals = (
