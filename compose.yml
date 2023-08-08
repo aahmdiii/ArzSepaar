@@ -91,6 +91,7 @@ services:
       - TEST_SECRET_KEY=${BINANCE_TEST_SECRET_KEY}
       - AVAILABLE_CURRENCIES="BTCUSDT"
   gateway-requestor:
+    <<: *common
     image: ${REGISTRY_URL}/gateway-requestor:${DEV_IMAGE_TAG}
     environment:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672/
@@ -298,6 +299,7 @@ services:
   gateway-migrate:
     <<: *gateway
     command: [ "/bin/bash", "-c", "bin/manage.pex migrate" ]
+    restart: no
     environment:
       - DEBUG=${DEBUG:-false}
       - DISABLE_WITHDRAW=${DEBUG:-false}
