@@ -429,7 +429,7 @@
         "LTC"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -447,7 +447,7 @@
         "BUSDBEP20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -465,7 +465,7 @@
         "DASH"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -483,7 +483,7 @@
         "LTC"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -501,7 +501,7 @@
         "XMR"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -519,7 +519,7 @@
         "BCH"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -537,7 +537,7 @@
         "DOGE"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -555,7 +555,7 @@
         "BNB"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -573,7 +573,7 @@
         "DASH"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -591,7 +591,7 @@
         "BUSDBEP20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -609,7 +609,7 @@
         "BNB"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -627,7 +627,7 @@
         "XRP"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -645,7 +645,7 @@
         "BNB"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -663,7 +663,7 @@
         "BCH"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -681,7 +681,7 @@
         "ZEC"
       ],
       "active": false,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -699,7 +699,7 @@
         "DOGE"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -717,7 +717,7 @@
         "USDCERC20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -735,7 +735,7 @@
         "BTC"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -753,7 +753,7 @@
         "USDTTRC20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -771,7 +771,7 @@
         "TRX"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -789,7 +789,7 @@
         "USDCERC20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -807,7 +807,7 @@
         "DOGE"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -825,7 +825,7 @@
         "BNB"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -843,7 +843,7 @@
         "XRP"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -861,7 +861,7 @@
         "ETH"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -879,7 +879,7 @@
         "DASH"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -897,7 +897,7 @@
         "USDTTRC20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -915,7 +915,7 @@
         "LTC"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -933,7 +933,7 @@
         "BCH"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -951,7 +951,7 @@
         "ETH"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -969,7 +969,7 @@
         "USDCERC20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -987,7 +987,7 @@
         "XRP"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1005,7 +1005,7 @@
         "DASH"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1023,7 +1023,7 @@
         "ETH"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1041,7 +1041,7 @@
         "USDCERC20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1059,7 +1059,7 @@
         "BUSDBEP20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1077,7 +1077,7 @@
         "BTC"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1095,7 +1095,7 @@
         "USDTERC20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1113,7 +1113,7 @@
         "USDTERC20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1131,7 +1131,7 @@
         "LTC"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1149,7 +1149,7 @@
         "USDCERC20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1167,7 +1167,7 @@
         "ZEC"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1185,7 +1185,7 @@
         "TRX"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1203,7 +1203,7 @@
         "ZEC"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1221,7 +1221,7 @@
         "BCH"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1239,7 +1239,7 @@
         "DOGE"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1257,7 +1257,7 @@
         "DOGE"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1275,7 +1275,7 @@
         "XMR"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1293,7 +1293,7 @@
         "BCH"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1311,7 +1311,7 @@
         "DOGE"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1329,7 +1329,7 @@
         "DASH"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1347,7 +1347,7 @@
         "ETH"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1365,7 +1365,7 @@
         "USDTERC20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1383,7 +1383,7 @@
         "USDTTRC20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1401,7 +1401,7 @@
         "XMR"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1419,7 +1419,7 @@
         "ZEC"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1437,7 +1437,7 @@
         "TRX"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1455,7 +1455,7 @@
         "BCH"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1473,7 +1473,7 @@
         "XMR"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1491,7 +1491,7 @@
         "XMR"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1509,7 +1509,7 @@
         "ZEC"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1527,7 +1527,7 @@
         "DASH"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1545,7 +1545,7 @@
         "XRP"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1563,7 +1563,7 @@
         "BTC"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1581,7 +1581,7 @@
         "BUSDBEP20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1599,7 +1599,7 @@
         "ETH"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1617,7 +1617,7 @@
         "BTC"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1635,7 +1635,7 @@
         "BNB"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1653,7 +1653,7 @@
         "XMR"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1671,7 +1671,7 @@
         "XRP"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1689,7 +1689,7 @@
         "ZEC"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1707,7 +1707,7 @@
         "LTC"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1725,7 +1725,7 @@
         "XMR"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1743,7 +1743,7 @@
         "USDTTRC20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1761,7 +1761,7 @@
         "ETH"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1779,7 +1779,7 @@
         "BNB"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1797,7 +1797,7 @@
         "USDTTRC20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1815,7 +1815,7 @@
         "ZEC"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1833,7 +1833,7 @@
         "DOGE"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1851,7 +1851,7 @@
         "LTC"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1869,7 +1869,7 @@
         "XMR"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1887,7 +1887,7 @@
         "USDTERC20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1905,7 +1905,7 @@
         "ZEC"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1923,7 +1923,7 @@
         "USDTTRC20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1941,7 +1941,7 @@
         "ETH"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1959,7 +1959,7 @@
         "USDCERC20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1977,7 +1977,7 @@
         "BTC"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -1995,7 +1995,7 @@
         "TRX"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2013,7 +2013,7 @@
         "ETH"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2031,7 +2031,7 @@
         "BCH"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2049,7 +2049,7 @@
         "LTC"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2067,7 +2067,7 @@
         "USDTERC20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2085,7 +2085,7 @@
         "LTC"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2103,7 +2103,7 @@
         "TRX"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2121,7 +2121,7 @@
         "XRP"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2139,7 +2139,7 @@
         "BNB"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2157,7 +2157,7 @@
         "BTC"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2175,7 +2175,7 @@
         "DOGE"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2193,7 +2193,7 @@
         "BUSDBEP20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2211,7 +2211,7 @@
         "DASH"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2229,7 +2229,7 @@
         "USDTTRC20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2247,7 +2247,7 @@
         "BNB"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2265,7 +2265,7 @@
         "BUSDBEP20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2283,7 +2283,7 @@
         "XRP"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2301,7 +2301,7 @@
         "USDCERC20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2319,7 +2319,7 @@
         "BUSDBEP20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2337,7 +2337,7 @@
         "BTC"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2355,7 +2355,7 @@
         "TRX"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2373,7 +2373,7 @@
         "DOGE"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2391,7 +2391,7 @@
         "BUSDBEP20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2409,7 +2409,7 @@
         "ETH"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2427,7 +2427,7 @@
         "BTC"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2445,7 +2445,7 @@
         "USDTTRC20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2463,7 +2463,7 @@
         "DASH"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2481,7 +2481,7 @@
         "TRX"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2499,7 +2499,7 @@
         "USDTTRC20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2517,7 +2517,7 @@
         "TRX"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2535,7 +2535,7 @@
         "XRP"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2553,7 +2553,7 @@
         "USDCERC20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2571,7 +2571,7 @@
         "XRP"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2589,7 +2589,7 @@
         "LTC"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2607,7 +2607,7 @@
         "BCH"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2625,7 +2625,7 @@
         "USDCERC20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2643,7 +2643,7 @@
         "BNB"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2661,7 +2661,7 @@
         "TRX"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2679,7 +2679,7 @@
         "DASH"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2697,7 +2697,7 @@
         "BCH"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2715,7 +2715,7 @@
         "USDTERC20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2733,7 +2733,7 @@
         "USDTERC20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2751,7 +2751,7 @@
         "ZEC"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2769,7 +2769,7 @@
         "USDTERC20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2787,7 +2787,7 @@
         "BUSDBEP20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2805,7 +2805,7 @@
         "BTC"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2823,7 +2823,7 @@
         "XMR"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
@@ -2841,7 +2841,7 @@
         "USDTERC20"
       ],
       "active": true,
-      "auto_exchange": false,
+      "auto_convert": false,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
     }
