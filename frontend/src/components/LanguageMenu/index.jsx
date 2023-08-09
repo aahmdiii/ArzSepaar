@@ -5,6 +5,7 @@ import {
   Menu,
   MenuItem,
 } from '@mui/material';
+import { GeneralSettings } from '../../configs/consts';
 
 export default function LanguageMenu({ lang, setLang }) {
   const [anchorEl, setAnchorEl] = useState(null);
@@ -14,7 +15,12 @@ export default function LanguageMenu({ lang, setLang }) {
   };
   const handleClose = (event) => {
     setAnchorEl(null);
-    setLang(event.currentTarget.textContent);
+    setLang(
+      (
+        event.currentTarget.textContent !== ''
+        && event.currentTarget.textContent
+      ) || lang,
+    );
   };
   return (
     <Box>
@@ -39,16 +45,13 @@ export default function LanguageMenu({ lang, setLang }) {
           horizontal: 'left',
         }}
       >
-        <MenuItem
-          onClick={handleClose}
-        >
-          English
-        </MenuItem>
-        <MenuItem
-          onClick={handleClose}
-        >
-          Russian
-        </MenuItem>
+        {GeneralSettings.General.langList.map((item) => (
+          <MenuItem
+            onClick={handleClose}
+          >
+            {item}
+          </MenuItem>
+        ))}
       </Menu>
     </Box>
   );

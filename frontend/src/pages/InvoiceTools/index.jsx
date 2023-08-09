@@ -121,9 +121,11 @@ export default function InvoiceTools() {
     orderID: '',
   });
 
-  const { mutate: getInvoices, data: listTable, isLoading: loading } = shopsApi.useGetInvoices();
-  const { mutate: getInvoice, isLoading: loadingDownload } = shopsApi.useGetInvoices();
-  const { mutate: getInvoicePdf, isLoading: loadingDownloadPdf } = shopsApi.useGetInvoices();
+  const {
+    mutate: getInvoices,
+    data: listTable,
+    isLoading: loading,
+  } = shopsApi.useGetInvoices();
 
   const getStartDate = () => {
     if (date[0].startDate !== 'NaN') {

@@ -1,10 +1,11 @@
 /* eslint-disable */
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
+import {GeneralSettings} from "../configs/consts";
 
 i18n.use(initReactI18next).init({
   fallbackLng: 'english',
-  lng: 'english',
+  lng: GeneralSettings.General.userLang,
   resources: {
     english: {
       translations: require('./locales/english/translations.json'),

@@ -18,5 +18,6 @@ const colors = {
   disableText: '#D2D3D7',
   red: '#F43F5E',
   green800: '#65A30D',
+  menuItem: '#475569',
 };
 export default colors;

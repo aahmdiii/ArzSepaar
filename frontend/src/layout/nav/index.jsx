@@ -1,11 +1,9 @@
 /* eslint-disable */
-import { useTranslation } from 'react-i18next';
+import {useTranslation} from 'react-i18next';
 import PropTypes from 'prop-types';
-import React, { useEffect, useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import {useLocation} from 'react-router-dom';
-import {
-  Box, Button, Drawer, Stack, Typography,
-} from '@mui/material';
+import {Box, Button, Drawer, Stack, Typography,} from '@mui/material';
 import useResponsive from '../../hooks/useResponsive';
 import Scrollbar from './scrollbar';
 import NavSection from './nav-section';
@@ -14,9 +12,10 @@ import {ReactComponent as CloseMenu} from '../../media/svg/close-menu.svg';
 import UserSidebarWidget from '../../pages/Panel/UserSidebarWidget';
 import {ReactComponent as ArrowLeft} from '../../media/svg/chevron-double-left.svg';
 import {ReactComponent as ArrowRight} from '../../media/svg/chevron-double-right.svg';
-import {ReactComponent as Language} from '../../media/svg/language.svg';
 import {ReactComponent as LogOut} from '../../media/svg/log-out-left.svg';
 import LanguageMenu from "../../components/LanguageMenu";
+import IconedLangMenu from "../../components/LanguageMenu/Iconed";
+import {GeneralSettings} from "../../configs/consts";
 // ----------------------------------------------------------------------
 
 const styleForContent = {
@@ -35,7 +34,7 @@ const styleForContent = {
 export default function Nav({openNav, onCloseNav}) {
   let NAV_WIDTH = 320;
   const [close, setClose] = useState(false);
-  const [language, setLanguage] = useState('English');
+  const [language, setLanguage] = useState(GeneralSettings.General.userLang);
   const {pathname} = useLocation();
   const isDesktop = useResponsive('up', 'lg');
   useEffect(() => {
@@ -50,7 +49,8 @@ export default function Nav({openNav, onCloseNav}) {
   const { t } = useTranslation();
 
   useEffect(()=> {
-    i18n.changeLanguage(language);
+    localStorage.setItem(GeneralSettings.General.langKeyName, language.toLowerCase());
+    i18n.changeLanguage(localStorage.getItem(GeneralSettings.General.langKeyName));
   }, [language])
 
   const renderContent = (
@@ -110,9 +110,9 @@ export default function Nav({openNav, onCloseNav}) {
         px: 3, pb: 3, borderTop: '1px solid #e5e7eb',
       }}
       >
-        <Stack spacing={3} sx={{pt: 2, borderRadius: 2, position: 'relative'}}>
+        <Stack spacing={3} sx={{ pt: 2, borderRadius: 2, position: 'relative' }}>
           {close ?
-            <Language width="22px" color="#475569" />:
+            <IconedLangMenu lang={language} setLang={setLanguage} />:
             <LanguageMenu lang={language} setLang={setLanguage}/>
           }
           <Box sx={close ? {display: "block"} : {display: 'flex', justifyContent:'space-between', alignItems:'center'}}>

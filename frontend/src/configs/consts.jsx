@@ -196,6 +196,14 @@ export const ErrorNumbers = {
 const StartDate = '2022-01-01';
 
 export const GeneralSettings = {
+  General: {
+    langList: [
+      'English',
+      // 'Russian',
+    ],
+    langKeyName: 'i18nLang',
+    userLang: localStorage.getItem('i18nLang') || 'English',
+  },
   Analytics: {
     ChartStartDate: StartDate,
     ChartEndDate: moment(new Date()).format('YYYY-MM-DD'),
