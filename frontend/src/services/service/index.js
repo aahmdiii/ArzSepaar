@@ -2,6 +2,7 @@ import axios from 'axios';
 
 const API_SERVICE = axios.create({
   timeout: 120000,
+  withCredentials: true,
   headers: {
     Authorization: process.env.REACT_APP_AUTH_KEY,
   },
