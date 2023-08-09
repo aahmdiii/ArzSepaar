@@ -4,13 +4,14 @@ import { useSelector } from 'react-redux';
 import { ToastContainer, toast } from 'react-toastify';
 import styles from './index.module.scss';
 import ContainerBox from '../../../components/ContainerBox';
-import { getCommissions, setCommission } from '../../../apis';
+import { setCommission } from '../../../apis';
 import Modal from '../../Panel/Modal';
 import InputField from '../../../components/InputField';
 import { IMG } from '../../../helpers/images';
 import { ReactComponent as MagSvg } from '../../../media/svg/magnifier.svg';
 import ClassicCheckBox from '../../../components/ClassicCheckBox';
 import ConfigContainer from './ConfigContainer';
+import { shopsApi } from '../../../services/_shops';
 
 export default function CoinSettings() {
   const { defaultShop } = useSelector((state) => state.app);
@@ -22,26 +23,18 @@ export default function CoinSettings() {
   const [other, setOther] = useState(undefined);
   const { t } = useTranslation();
 
+  const { mutate: getCurrencies, data: currencies } = shopsApi.useGetCurrencies();
   useEffect(() => {
-    getCommissions(defaultShop.id).then((res) => {
-      // eslint-disable-next-line array-callback-return,consistent-return
-      setEnabled(res.data.filter((item) => {
-        if (item.currency_popular === 'True') {
-          const enabledItem = item;
-          enabledItem.enabled = true;
-          return enabledItem;
-        }
-      }));
-      // eslint-disable-next-line array-callback-return,consistent-return
-      setStable(res.data.filter((item) => {
-        if (item.currency_stable.toLowerCase() === 'true') return item;
-      }));
-      // eslint-disable-next-line array-callback-return,consistent-return
-      setOther(res.data.filter((item) => {
-        if (item.currency_stable === 'False' && item.currency_popular === 'False') return item;
-      }));
-    });
-  }, [defaultShop]);
+    getCurrencies();
+  }, []);
+  useEffect(() => {
+    setEnabled(currencies?.data.filter((item) => item.currency_popular === 'True'));
+
+    setStable(currencies?.data.filter((item) => item.currency_stable.toLowerCase() === 'true'));
+
+    setOther(currencies?.data.filter((item) => item.currency_stable === 'False' && item.currency_popular === 'False'));
+  }, [defaultShop, currencies]);
+
   const changeCoinStatus = (status, currencyId) => {
     // eslint-disable-next-line array-callback-return
     let newList = [];

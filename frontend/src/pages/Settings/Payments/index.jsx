@@ -10,10 +10,11 @@ import { IMG } from '../../../helpers/images';
 import RadioGroupSingleChoice from '../../../components/RadioGroupSingleChoice';
 import { AMOUNT_THRESHOLD } from '../../../configs/consts';
 import {
-  getCommissions, setCommission,
+  setCommission,
   setThreshold,
 } from '../../../apis';
 import DropDownMenu from '../../Panel/PanelContent/DropDownMenu';
+import { shopsApi } from '../../../services/_shops';
 
 export default function PaymentsSettings() {
   const { defaultShop } = useSelector((state) => state.app);
@@ -30,18 +31,19 @@ export default function PaymentsSettings() {
     { title: `${t('setting.networkCommission')}`, key: '980af6sd79f6a98sd6f9asf', field: 'fee' },
   ];
 
+  const { mutate: getCurrencies, data: currencies } = shopsApi.useGetCurrencies();
+
   function textJustifier(item) {
     if (item === `${t('global.currency')}`) return 'start';
     if (item === `${t('setting.serviceCommission')}`) return 'center';
     return 'end';
   }
 
+  useEffect(() => { getCurrencies(); }, []);
+
   useEffect(() => {
-    getCommissions(defaultShop.id)
-      .then((res) => {
-        setCurrencyComList(res.data);
-      });
-  }, [defaultShop, change]);
+    setCurrencyComList(currencies?.data);
+  }, [defaultShop, change, currencies]);
 
   function setOverPaid(data) {
     setThreshold(defaultShop.id, data).then();
@@ -57,10 +59,8 @@ export default function PaymentsSettings() {
       [statusField]: !status,
     }).then((response) => {
       if (response.status === 200) {
-        getCommissions(defaultShop.id)
-          .then((res) => {
-            setCurrencyComList(res.data);
-          });
+        getCurrencies();
+        setCurrencyComList(currencies?.data);
       }
     });
   };

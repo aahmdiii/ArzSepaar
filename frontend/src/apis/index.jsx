@@ -170,25 +170,6 @@ export const createInvoice = (items) => axios
   .then((res) => res)
   .catch((err) => (err));
 
-export const getCommissions = (shopId) => axios
-  .get(SHOP_DETAIL(shopId))
-  .then((res) => res)
-  .catch((err) => {
-    if (err?.response?.status === 403) {
-      return {
-        error: true,
-        msg: 'Authorization failed',
-      };
-    }
-    if (err?.response?.data) {
-      return {
-        error: true,
-        msg: Object.entries(err.response?.data)[0],
-      };
-    }
-    return err;
-  });
-
 export const balance = () => axios
   .get(BALANCE(), { withCredentials: true })
   .then((res) => res.data)
