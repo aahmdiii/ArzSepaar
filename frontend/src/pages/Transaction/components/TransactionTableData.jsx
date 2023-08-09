@@ -45,7 +45,7 @@ const statusMode = {
 export default function TransactionTableData({ transactionList, onActionField }) {
   const { t } = useTranslation();
   const TABLE_HEAD = [
-    { id: 'reference', label: [t('global.reference')], textAlign: 'left' },
+    { id: 'reference', label: [t('global.reference')], textAlign: 'center' },
     { id: 'payment_amount', label: [t('transactions.paymentAmount')], textAlign: 'center' },
     { id: 'received_amount', label: [t('transactions.receiveAmount')], textAlign: 'center' },
     { id: 'outcome_amount', label: [t('transactions.outComeAmount')], textAlign: 'center' },
@@ -54,14 +54,14 @@ export default function TransactionTableData({ transactionList, onActionField })
     { id: 'action', label: [t('global.action')], textAlign: 'center' },
   ];
   const TABLE_HEAD_MOBILE = [
-    { id: 'reference', label: [t('global.reference')], textAlign: 'left' },
+    { id: 'reference', label: [t('global.reference')], textAlign: 'center' },
     { id: 'amount', label: [t('transactions.paymentAmount')], textAlign: 'center' },
     { id: 'status', label: [t('global.status')], textAlign: 'center' },
     { id: 'Created_at', label: [t('transactions.createdAt')], textAlign: 'center' },
     { id: 'action', label: [t('global.action')], textAlign: 'center' },
   ];
   const TABLE_HEAD_MINI_MOBILE = [
-    { id: 'reference', label: [t('global.reference')], textAlign: 'left' },
+    { id: 'reference', label: [t('global.reference')], textAlign: 'center' },
     { id: 'amount', label: [t('transactions.paymentAmount')], textAlign: 'center' },
     { id: 'status', label: [t('global.status')], textAlign: 'center' },
     { id: 'action', label: [t('global.action')], textAlign: 'center' },
@@ -94,7 +94,7 @@ export default function TransactionTableData({ transactionList, onActionField })
       {transactionList && (
         transactionList.map((item) => (
           <TableRow key={item.id}>
-            <TableCell align="left">
+            <TableCell align="center">
               {validateString(item.invoice_reference)}
             </TableCell>
             <TableCell align="center">
