@@ -39,7 +39,6 @@ export default function PaymentDetails() {
   const [data, setData] = useState([]);
   const [locked, setLock] = useState(false);
   const [dataOrigin, setDataOrigin] = useState([]);
-  // const [orderInfo, setOrderInfo] = useState([]);
   const history = useNavigate();
   const notify = (title = '', status = true) => toast(title, {
     icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,

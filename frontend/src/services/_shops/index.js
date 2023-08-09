@@ -17,7 +17,7 @@ export const shopsApi = {
   useGetShopsWithId: () => useMutation('getShops', () => API_SERVICE.get(GET_SHOPS + getShopId())),
   useGetBalance: () => useMutation('getBalance', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/balance/`)),
   useGetTotalInvoiceSummary: () => useMutation('getTotalInvoiceSummary', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/total-invoices-summary/`)),
-  useGetProfile: () => useMutation('getProfile', () => API_SERVICE.get('/profile/')),
+  useGetProfile: () => useMutation('getProfile', () => API_SERVICE.get(`${baseUrl}profile/`)),
   useGetAffiliateIncomes: () => useMutation('getAffiliateStats', ({ params } = {}) => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/affiliate-incomes/`, { params })),
   useGetAffiliateReferrals: () => useMutation('getAffiliateStats', ({ params } = {}) => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/affiliate-referrals/`, { params })),
   useGetCurrencies: () => useMutation('getCurrencies', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/currencies/?ordering=-created_at`)),
@@ -35,4 +35,16 @@ export const shopsApi = {
   useGetTotalInvoiceDay: () => useMutation('getTotalInvoiceDay', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/total-invoices-per-month/`)),
   useGetTotalInvoiceCurrency: () => useMutation('getTotalInvoiceCurrency', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/total-invoices-currency/`)),
   useGetDefault: () => useMutation('getDefault', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/default/`)),
+  useGenerateWithdraw: () => useMutation(
+    'postGenerateWithdraw',
+    ({ payload }) => API_SERVICE.post(`${GET_SHOPS}${getShopId()}/generate-withdraw/`, { payload }),
+    {
+      onSuccess: (data) => {
+        console.log('POST request succeeded!', data);
+      },
+      onError: (error) => {
+        console.error('POST request failed!', error);
+      },
+    },
+  ),
 };
