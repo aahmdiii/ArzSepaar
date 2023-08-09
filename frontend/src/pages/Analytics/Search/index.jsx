@@ -94,6 +94,8 @@ export default function Search({
         handleCloseModal={() => setShowCalc(false)}
         setModalOpen={setShowCalc}
         onAccept={calcOnAcceptHandler}
+        hasDatePicker
+        hasDateRange={false}
       />
     </div>
   );

@@ -120,13 +120,19 @@ export default function InvoiceTools() {
     invoiceReference: '',
     orderID: '',
   });
-
   const {
     mutate: getInvoices,
     data: listTable,
     isLoading: loading,
   } = shopsApi.useGetInvoices();
-
+  const {
+    mutate: getInvoice,
+    isLoading: loadingDownload,
+  } = shopsApi.useGetInvoices();
+  const {
+    mutate: getInvoicePdf,
+    isLoading: loadingDownloadPdf,
+  } = shopsApi.useGetInvoices();
   const getStartDate = () => {
     if (date[0].startDate !== 'NaN') {
       return moment(date[0].startDate).toISOString();
@@ -480,6 +486,8 @@ export default function InvoiceTools() {
         state={date}
         setState={setDate}
         onAccept={datePickerOnAcceptHandler}
+        hasDatePicker
+        hasDateRange
       />
       <ToastContainer hideProgressBar closeButton={false} />
     </div>

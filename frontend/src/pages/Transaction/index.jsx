@@ -434,6 +434,8 @@ export default function TransactionTable() {
         state={date}
         setState={setDate}
         onAccept={dateOnAcceptHandleDatePicker}
+        hasDateRange
+        hasDatePicker
       />
     </div>
   );
