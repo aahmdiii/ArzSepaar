@@ -168,8 +168,8 @@ if DISABLE_CSRF and DEBUG:
 
 # Authentication
 AUTH_USER_MODEL = "api.User"
-LOGIN_URL = "/login/"
-SIGNUP_URL = "/signup/"
+LOGIN_URL = env.str("LOGIN_URL", "/login/")
+SIGNUP_URL = env.str("SIGNUP_URL", "/signup/")
 WEBSITE_FIRST_PAGE = "/"
 LOGIN_REDIRECT_URL = env.str("LOGIN_REDIRECT_URL", "/")
 LOGOUT_REDIRECT_URL = "/"
