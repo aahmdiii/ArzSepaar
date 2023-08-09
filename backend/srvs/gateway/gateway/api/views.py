@@ -1015,7 +1015,11 @@ class SelfShopViewSet(
         del request
 
         shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
-        serializer = SelfReferralLinkSerializer(shop.referral_links.all(), many=True)
+
+        referral_links = shop.referral_links.all()
+        referral_links = self.filter_queryset(referral_links)
+
+        serializer = SelfReferralLinkSerializer(referral_links, many=True)
         return Response(serializer.data, status=status.HTTP_200_OK)
 
     @action(
@@ -1046,6 +1050,8 @@ class SelfShopViewSet(
             type=TransactionRequest.Type.INVOICE_PAYMENT,
             invoice__shop__id=shop.id,
         )
+
+        payments = self.filter_queryset(payments)
         filtered_data = SelfPaymentFilter(data=request.query_params, queryset=payments, request=request)
 
         payments = self.paginate_queryset(filtered_data.qs)
@@ -1065,6 +1071,7 @@ class SelfShopViewSet(
         shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
         invoices = Invoice.objects.filter(shop__id=shop.id)
 
+        invoices = self.filter_queryset(invoices)
         filtered_data = SelfInvoiceFilter(data=request.query_params, queryset=invoices, request=request)
 
         invoices = self.paginate_queryset(filtered_data.qs)
