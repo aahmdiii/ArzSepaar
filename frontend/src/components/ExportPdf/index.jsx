@@ -13,8 +13,8 @@ export default function ExportPdf({
     const doc = new JSPDF({
       orientation: 'l',
       unit: 'mm',
-      format: 'a4',
-      fontSize: '14px',
+      format: 'a3',
+      fontSize: '12px',
     });
     doc.text('', 0, 0);
     const columns = Object.keys(data[0]);

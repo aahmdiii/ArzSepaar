@@ -2,19 +2,18 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Stack } from '@mui/material';
 import Pagination from '@mui/material/Pagination';
-import moment from 'moment/moment';
 import styles from './index.module.scss';
 import { PROVIDER_AFFILIATE_DASHBOARD } from '../../../../configs/consts';
 import PanelContentTableTab from '../../../../components/PanelContentTableTab';
-import Table from '../../../../components/CustomizedTable';
-import { getAffiliateIncomes, getAffiliateReferrals } from '../../../../apis';
 import Loading from '../../../../components/MuiLoading';
 import Income from './Filter/Income';
 import Referrals from './Filter/Referrals';
+import { shopsApi } from '../../../../services/_shops';
+import TableReferrals from './TableReferrals';
+import TableDataIncome from './TableIncomes';
 
 export default function Statistics() {
   const { t } = useTranslation();
-  const [loading, setLoading] = useState(true);
   const [selectedTab, setSelectedTab] = useState(PROVIDER_AFFILIATE_DASHBOARD[0].value);
   const [type] = useState('Provider');
   const [items] = useState(PROVIDER_AFFILIATE_DASHBOARD.filter(
@@ -22,9 +21,6 @@ export default function Statistics() {
   ).map(
     (option) => option.value,
   ));
-  const [incomes, setIncomes] = useState([]);
-  const [referrals, setReferrals] = useState([]);
-  const [rowsForMobile, setRowsForMobile] = useState();
   const [pageCount, setPageCount] = useState();
   const [page, setPage] = useState(1);
   const [pageCountReferral, setPageCountReferral] = useState();
@@ -35,63 +31,77 @@ export default function Statistics() {
     referralsEmail: '',
   });
   const [totalCount, setTotalCount] = useState(0);
-  const getIncomes = (limit, offset) => {
-    const data = [];
-    setLoading(true);
-    getAffiliateIncomes(
-      inputValues.reference,
-      inputValues.email,
-      limit,
-      offset,
-    ).then((res) => {
-      setIncomes(
-        res?.results.map(
-          (item) => ({
-            Reference: item.reference,
-            amount: item.estimated_amount,
-            Date: moment.utc(new Date(item.created_at).toISOString()).format('D MMM YYYY, hh:mma'),
-            Email: item.email,
-          }),
-        ),
-      );
-      setPageCount(Math.ceil(res.count / 10));
-      setTotalCount(res.count);
-    });
-    setLoading(false);
-    return data;
+  const {
+    mutate: getIncome,
+    data: listIncome,
+    isLoading: incomeLoading,
+  } = shopsApi.useGetAffiliateIncomes();
+
+  const {
+    mutate: getReferral,
+    data: listReferral,
+    isLoading: referralLoading,
+  } = shopsApi.useGetAffiliateReferrals();
+
+  const getIncomes = (limit, offset, reference, email) => {
+    getIncome(
+      {
+        params: {
+          reference__icontains: reference,
+          email__icontains: email,
+          limit,
+          offset,
+        },
+      },
+    );
   };
-  const getReferrals = (limit, offset) => {
-    getAffiliateReferrals(
-      inputValues.level,
-      inputValues.referralsEmail,
-      limit,
-      offset,
-    ).then((res) => {
-      const referralsList = res?.results.map((item) => ({
-        [t('global.level')]: item.level,
-        [t('global.email')]: item.email,
-        [t('affiliate.finishedTransactions')]: item.transaction_count,
-        [t('affiliate.totalAmount')]: `${[item.total_amount]} USDT`,
-      }));
-      const dataForMobile = res?.results.map((item) => ({
-        [t('global.email')]: item.email,
-        [t('affiliate.finishedTransactions')]: item.transaction_count,
-        [t('affiliate.totalAmount')]: `${[item.total_amount]} USDT`,
-      }));
-      setPageCountReferral(Math.ceil(res.count / 10));
-      setReferrals(referralsList);
-      setRowsForMobile(dataForMobile);
-      setTotalCount(res.count);
-    });
+  const getReferrals = (limit, offset, level, email) => {
+    getReferral(
+      {
+        params: {
+          level,
+          email__icontains: email,
+          limit,
+          offset,
+        },
+      },
+    );
   };
 
+  const filterApplyIncome = (reference, email) => {
+    getIncomes(
+      10,
+      0,
+      reference,
+      email,
+    );
+  };
+
+  const filterApplyReferral = (level, email) => {
+    getReferrals(
+      10,
+      0,
+      level,
+      email,
+    );
+  };
   useEffect(() => {
     getReferrals();
     getIncomes();
   }, []);
-
+  useEffect(() => {
+    if (listIncome) {
+      setPageCount(Math.ceil(listIncome.data.count / 10));
+      setTotalCount(listIncome?.data.count);
+    }
+  }, [listIncome]);
+  useEffect(() => {
+    if (listReferral) {
+      setPageCountReferral(Math.ceil(listReferral.data.count / 10));
+      setTotalCount(listReferral.data.count);
+    }
+  }, []);
   const handleChangePage = (event, newPage) => {
-    setLoading(true);
     const limit = 10;
     const offset = (newPage - 1) * limit;
     getIncomes(
@@ -104,99 +114,56 @@ export default function Statistics() {
     );
     setPage(newPage);
   };
-  const handleCloseIconIncome = (reference, order) => {
-    const data = [];
-    setLoading(true);
-    getAffiliateIncomes(
-      reference,
-      order,
-      10,
-      0,
-    ).then((res) => {
-      setIncomes(
-        res?.results.map(
-          (item) => ({
-            Reference: item.reference,
-            amount: item.estimated_amount,
-            Date: moment.utc(new Date(item.created_at).toISOString()).format('D MMM YYYY, hh:mma'),
-            Email: item.email,
-          }),
-        ),
-      );
-      setPageCount(Math.ceil(res.count / 10));
-      setTotalCount(res.count);
-    });
-    setLoading(false);
-    return data;
+
+  const closeFilterIncome = (reference, email) => {
+    if (inputValues[reference] !== '' || inputValues[email] !== '') {
+      setInputValues({ [reference]: '', [email]: '' });
+      filterApplyIncome('', '');
+    }
   };
-  const handleCloseIconReferrals = (reference, order) => {
-    getAffiliateReferrals(
-      reference,
-      order,
-      10,
-      0,
-    ).then((res) => {
-      const referralsList = res?.results.map((item) => ({
-        [t('global.level')]: item.level,
-        [t('global.email')]: item.email,
-        [t('affiliate.finishedTransactions')]: item.transaction_count,
-        [t('affiliate.totalAmount')]: `${[item.total_amount]} USDT`,
-      }));
-      const dataForMobile = res?.results.map((item) => ({
-        [t('global.email')]: item.email,
-        [t('affiliate.finishedTransactions')]: item.transaction_count,
-        [t('affiliate.totalAmount')]: `${[item.total_amount]} USDT`,
-      }));
-      setPageCountReferral(Math.ceil(res.count / 10));
-      setReferrals(referralsList);
-      setRowsForMobile(dataForMobile);
-      setTotalCount(res.count);
-    });
-  };
-  const closeFilter = (reference, order, closeFunc) => {
-    if (inputValues[reference] !== '' || inputValues[order] !== '') {
-      setInputValues({ [reference]: '', [order]: '' });
-      closeFunc('', '');
+  const closeFilterReferral = (level, email) => {
+    if (inputValues[level] !== '' || inputValues[email] !== '') {
+      setInputValues({ [level]: '', [email]: '' });
+      filterApplyReferral('', '');
     }
   };
   // eslint-disable-next-line consistent-return
   function filter() {
-    if (selectedTab === 'Income') {
+    if (selectedTab === `${t('affiliate.income')}`) {
       return (
         <>
           <Income
             setInputValues={setInputValues}
             inputValues={inputValues}
-            url={getIncomes}
-            closeFilter={() => { closeFilter('reference', 'email', handleCloseIconIncome); }}
+            url={() => filterApplyIncome(
+              inputValues.reference,
+              inputValues.email,
+            )}
+            closeFilter={() => { closeFilterIncome('reference', 'email'); }}
             totalCount={totalCount}
+            listIncomes={listIncome?.data.results}
           />
-          {loading ? <Loading /> : incomes?.length > 0 && (
-            <Table
-              rows={incomes}
-              rowsForMobile={incomes}
-              itemsPerPage={10}
-            />
+          {incomeLoading ? <Loading /> : listIncome?.data.results.length > 0 && (
+            <TableDataIncome listIncomes={listIncome?.data.results} />
           )}
         </>
       );
     }
-    if (selectedTab === 'Referrals') {
+    if (selectedTab === `${t('affiliate.referrals')}`) {
       return (
         <>
           <Referrals
             setInputValues={setInputValues}
             inputValues={inputValues}
-            url={getReferrals}
-            closeFilter={() => { closeFilter('level', 'referralsEmail', handleCloseIconReferrals); }}
+            url={() => filterApplyReferral(
+              inputValues.level,
+              inputValues.referralsEmail,
+            )}
+            closeFilter={() => { closeFilterReferral('level', 'referralsEmail'); }}
             totalCount={totalCount}
           />
-          {loading ? <Loading /> : referrals?.length > 0 && (
-            <Table
-              rows={referrals}
-              rowsForMobile={rowsForMobile}
-              itemsPerPage={10}
-            />
+          {referralLoading ? <Loading /> : listReferral?.data.results.length > 0 && (
+            <TableReferrals listReferrals={listReferral.data.results} />
           )}
         </>
       );
@@ -204,7 +171,7 @@ export default function Statistics() {
   }
 
   function pagination() {
-    if (selectedTab === 'Income' && incomes.length > 0 && !loading) {
+    if (selectedTab === `${t('affiliate.income')}` && listIncome?.data.results.length > 0 && !incomeLoading) {
       return (
         <Stack>
           <Pagination
@@ -217,7 +184,7 @@ export default function Statistics() {
         </Stack>
       );
     }
-    if (selectedTab === 'Referrals' && referrals.length > 0 && !loading) {
+    if (selectedTab === `${t('affiliate.referral')}` && listReferral?.data.results.length > 0 && !incomeLoading) {
       return (
         <Stack>
           <Pagination

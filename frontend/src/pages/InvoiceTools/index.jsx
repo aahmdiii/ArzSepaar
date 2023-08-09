@@ -137,8 +137,8 @@ export default function InvoiceTools() {
   const getInvoiceToolsList = (
     limit,
     offset,
-    orderId,
     reference,
+    orderId,
     startDate,
     endDate,
   ) => {
@@ -146,8 +146,8 @@ export default function InvoiceTools() {
       params: {
         limit,
         offset,
-        order_id: orderId,
         reference__icontains: reference,
+        order_id__icontains: orderId,
         created_at__gt: startDate,
         created_at__lt: endDate,
       },

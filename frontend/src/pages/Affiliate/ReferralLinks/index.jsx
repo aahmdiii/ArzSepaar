@@ -2,38 +2,41 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button, TextField } from '@mui/material';
 import { toast, ToastContainer } from 'react-toastify';
-import { useSelector } from 'react-redux';
 import { debounce } from 'lodash';
 import styles from './index.module.scss';
 import Modal from '../../Panel/Modal';
-import CustomizedTable from '../../../components/CustomizedTable';
-import { getREFERRALS, setREFERRALS } from '../../../apis';
+import { setREFERRALS } from '../../../apis';
 import Loading from '../../../components/MuiLoading';
 import CompletedImg from '../../../media/png/check-mark.png';
 import CustomSelect from '../../../components/CustomSelect';
 import { ReactComponent as CopyIcon } from '../../../media/svg/copyMini.svg';
 import InCompletedImg from '../../../media/png/uncheck-mark.png';
+import { shopsApi } from '../../../services/_shops';
+import TableReferralLink from './TableReferralLink';
 
 const fieldOrder = [
-  'Link',
-  'Name',
-  'Number of visits',
-  'Registrations',
+  'link',
+  'name',
+  'visited_count',
+  'registrations_count',
+  'earnings',
 ];
 
 export default function ReferralLinks() {
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [pageType, setPageType] = useState('1');
-  const [loading, setLoading] = useState(false);
-  const [refData, setRefData] = useState();
   const [linkName, setLinkName] = useState('');
-  const [refMobile, setRefMobile] = useState(['']);
   const [showDetail, setShowDetail] = useState(false);
   const [detail, setDetail] = useState([]);
-  const [indexed, setIndexed] = useState([]);
-  const { defaultShop } = useSelector((state) => state.app);
-
+  const [indexed, setIndexed] = useState();
+  const titles = {
+    link: t('affiliate.link'),
+    name: t('affiliate.name'),
+    visited_count: t('affiliate.visitedCount'),
+    registrations_count: t('affiliate.registrations'),
+    earnings: t('affiliate.earning'),
+  };
   const notify = (title = '', status = true) => toast.success(title, {
     icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
   });
@@ -49,86 +52,20 @@ export default function ReferralLinks() {
     ),
     [],
   );
-
-  // eslint-disable-next-line react/no-unstable-nested-components
-  function DetailRenderer() {
-    return (
-      <Modal
-        className={styles.detailWrapper}
-        minWidth="650"
-        maxWidth="850"
-        handleClose={() => setShowDetail(false)}
-        open={() => showDetail}
-        setModalOpen={setShowDetail}
-      >
-        <h1 className={styles.detailHeader}>{t('affiliate.registrationPage')}</h1>
-        {indexed ? fieldOrder.map((field) => (
-          <div className={styles.row}>
-            <span className={styles.detailTitle}>{field}</span>
-            &nbsp;:&nbsp;
-            {(field === 'link' || field === 'Link') ? (
-              <>
-                <button
-                  type="button"
-                  className={styles.detailValue}
-                  onClick={() => (field === 'link' || field === 'Link') && copyToClipBoard(indexed[field])}
-                >
-                  {indexed[field]}
-                </button>
-                {(field === 'link' || field === 'Link') && <CopyIcon height="20px" width="50px" opacity="0.5" />}
-              </>
-            ) : (<span className={styles.detailValue}>{indexed[field]}</span>)}
-            {/* <div className={styles.divider} /> */}
-          </div>
-        )) : <Loading />}
-      </Modal>
-    );
-  }
-
+  const {
+    mutate: getReferralLink,
+    data: listReferralLink,
+    isLoading: referralLinkLoading,
+  } = shopsApi.useGetReferralLinks();
   function tableData() {
-    getREFERRALS(defaultShop.id).then((res) => {
-      setLoading(true);
-      if (res.status === 200) {
-        const detailedData = [];
-        const mainList = [];
-        const mobList = [];
-        res.data.map((item) => {
-          detailedData.push({
-            Page: item.standard_page,
-            Link: `${window.location.origin}${item.link}`,
-            Name: item.name,
-            'Number of visits': item.visited_count,
-            Registrations: item.registrations_count,
-          });
-          return null;
-        });
-        res.data.map((item) => {
-          mainList.push({
-            name: item.name,
-            page: item.standard_page,
-            link: `${window.location.origin}${item.link}`,
-          });
-          return null;
-        });
-        res.data.map((item) => {
-          mobList.push({
-            name: item.name,
-            page: [item.page === 1 ? 'Website' : 'Register'],
-          });
-          return null;
-        });
-        setDetail(detailedData);
-        setRefData(mainList);
-        setRefMobile(mobList);
-      }
-    }).finally(() => setLoading(false));
+    getReferralLink();
   }
 
   // eslint-disable-next-line consistent-return
   const search = (nameKey, myArray) => {
     // eslint-disable-next-line no-plusplus
     for (let i = 0; i < myArray.length; i++) {
-      if (myArray[i].Name === nameKey) {
+      if (myArray[i].id === nameKey) {
         return myArray[i];
       }
     }
@@ -136,7 +73,7 @@ export default function ReferralLinks() {
 
   const ReferralDetail = (row) => {
     setShowDetail(true);
-    const filteredItems = search(row.name, detail);
+    const filteredItems = search(row.id, detail);
     setIndexed(filteredItems);
   };
 
@@ -159,9 +96,48 @@ export default function ReferralLinks() {
     });
   }
 
+  // eslint-disable-next-line react/no-unstable-nested-components
+  function DetailRenderer() {
+    return (
+      <Modal
+        className={styles.detailWrapper}
+        minWidth="650"
+        maxWidth="850"
+        handleClose={() => setShowDetail(false)}
+        open={() => showDetail}
+        setModalOpen={setShowDetail}
+      >
+        <h1 className={styles.detailHeader}>{t('affiliate.registrationPage')}</h1>
+        {indexed ? fieldOrder.map((field) => (
+          <div className={styles.row}>
+            <span className={styles.detailTitle}>{titles[field]}</span>
+            &nbsp;:&nbsp;
+            {(titles[field] === 'link' || titles[field] === 'Link') ? (
+              <>
+                <button
+                  type="button"
+                  className={styles.detailValue}
+                  onClick={() => (titles[field] === 'link' || titles[field] === 'Link') && copyToClipBoard(indexed[titles[field]])}
+                >
+                  {indexed[field]}
+                </button>
+                {(titles[field] === 'link' || titles[field] === 'Link') && <CopyIcon height="20px" width="50px" opacity="0.5" />}
+              </>
+            ) : (<span className={styles.detailValue}>{indexed[field]}</span>)}
+            {/* <div className={styles.divider} /> */}
+          </div>
+        )) : <Loading />}
+      </Modal>
+    );
+  }
+
   useEffect(() => {
     tableData();
   }, []);
+
+  useEffect(() => {
+    setDetail(listReferralLink?.data);
+  }, [referralLinkLoading]);
 
   return (
     <>
@@ -189,23 +165,21 @@ export default function ReferralLinks() {
           </Button>
         </div>
         <div className={styles.divider} />
-        {loading ? <Loading /> : refData?.length > 0 && (
-          <CustomizedTable
-            itemsPerPage={8}
-            rows={refData}
-            rowsForMobile={refMobile}
-            onAction={ReferralDetail}
+        {referralLinkLoading ? <Loading /> : listReferralLink?.data && (
+          <TableReferralLink
+            listReferralLink={listReferralLink?.data}
+            onActionField={ReferralDetail}
           />
         )}
         {isOpen
           && (
             <Modal
-              className={styles.Modal}
               minWidth="380"
               maxWidth="410"
               setModalOpen={setIsOpen}
               open={() => isOpen}
               handleClose={() => setIsOpen(false)}
+              className={styles.Modal}
             >
               <div className={styles.detail}>
                 <strong className={styles.heading}>{t('affiliate.newReferralLink')}</strong>

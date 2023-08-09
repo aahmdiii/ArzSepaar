@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { Button } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import styles from './index.module.scss';
@@ -6,7 +6,7 @@ import TipTextBox from '../../Invoice/Tip';
 import WidgetCards from './WidgetCards';
 import Statistics from './Statistics';
 import Offers from './Offers';
-import { stats } from '../../../apis';
+import { shopsApi } from '../../../services/_shops';
 
 export default function Dashboard() {
   const { t } = useTranslation();
@@ -29,21 +29,20 @@ export default function Dashboard() {
       </div>
     ),
   };
-  const [data, setData] = useState();
-  const cardData = () => {
-    stats().then((res) => {
-      setData(res);
-    });
-  };
+  const {
+    mutate: getCards,
+    data: cardsData,
+  } = shopsApi.useGetAffiliateStats();
+
   useEffect(() => {
-    cardData();
+    getCards();
   }, []);
   return (
     <div className={styles.container}>
       <div className={styles.dashboardWrapper}>
         <div className={styles.wrapper}>
           <TipTextBox data={dataForTipTextBox} />
-          <WidgetCards data={data} />
+          <WidgetCards data={cardsData?.data} />
           <Statistics />
           <Offers />
         </div>

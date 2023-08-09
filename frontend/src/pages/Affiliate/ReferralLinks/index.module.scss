@@ -8,14 +8,6 @@
   border: 1px solid var(--light-border-color);
   margin-top: 1.5rem;
 
-  th, td {
-    text-align: left !important;
-
-    &:last-of-type {
-      text-align: right !important;
-    }
-  }
-
   .wrapper {
     @include small-down {
       flex-wrap: wrap;

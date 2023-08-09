@@ -75,7 +75,7 @@ export default function TransactionTable() {
     deposit_hash: t('invoiceTools.payinHash'),
     invoice_order_id: t('global.orderId'),
     invoice_description: t('invoiceTools.orderDescriptions'),
-    reference: t('invoiceTools.invoiceId'),
+    invoice_reference: t('invoiceTools.invoiceId'),
     invoice_currency: t('invoiceTools.orderDescriptions'),
     invoice_amount: t('invoiceTools.originalPrice'),
     invoice_status: t('global.status'),
@@ -306,8 +306,8 @@ export default function TransactionTable() {
               'payinAddress',
               'payinHash',
               'invoiceStatus',
-              'currencies',
               'fixedRate',
+              'currencies',
               'paidByUser',
             )}
             totalCount={transactionLists?.data.count}

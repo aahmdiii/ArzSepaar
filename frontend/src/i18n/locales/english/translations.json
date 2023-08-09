@@ -106,7 +106,7 @@
     "becomePartner": "Become a partner",
     "linkNotAvailable": "Link is not available yet",
     "copiedClipboard": "copied to clipboard",
-    "link": "link",
+    "link": "Link",
     "FIATWithdrawal": "FIAT withdrawal",
     "tools": "Tools",
     "totalNumberReferrals": "Total number of referrals",
@@ -114,7 +114,7 @@
     "expectedIncome": "Expected income",
     "availableWithdrawal": "Available for withdrawal",
     "referralLink": "Referral link",
-    "finishedTransactions": "finished transactions",
+    "finishedTransactions": "Finished transactions",
     "totalAmount": "total amount",
     "statistics": "Statistics",
     "incomeInfortaion": "Here you can see detailed information about you income from referrals,list of those users who had registered by your link and history of your withdrawals.",
@@ -135,7 +135,14 @@
     "customLinks": "Custom links will help you to drive users to a certain pages(ex., Prices, Contacts etc).",
     "linkName": "Link name",
     "Website": "Website",
-    "createLink": "Create Link"
+    "createLink": "Create Link",
+    "income": "Income",
+    "referrals": "Referrals",
+    "name": "Name",
+    "page": "Page",
+    "earning": "Earnings",
+    "visitedCount": "Number of visits",
+    "registrations": "Registrations"
   },
   "analytics": {
     "today": "Today",
@@ -152,8 +159,6 @@
     "percent": "Percent"
   },
   "account": {
-    "income": "Income",
-    "referrals": "Referrals",
     "profile": "Profile",
     "changeYourPersonalInformation": "Here you can change your personal information, it won't be shown to anyone",
     "yourName": "Your Name",
