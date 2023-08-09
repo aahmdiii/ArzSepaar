@@ -152,6 +152,17 @@ const customTheme = createTheme({
       fontSize: 16,
       fontWeight: 600,
     },
+    darkText: {
+      color: colors.primaryText,
+    },
+    xSmallDarkText: {
+      fontSize: '10px',
+      fontWeight: 'bold',
+    },
+    smallDarkText: {
+      fontSize: '12px',
+      fontWeight: 'bold',
+    },
   },
   components: {
     MuiTextField: {
@@ -365,6 +376,13 @@ const customTheme = createTheme({
               fontSize: 11,
             },
           },
+        },
+      },
+    },
+    MuiSvgIcon: {
+      styleOverrides: {
+        root: {
+
         },
       },
     },

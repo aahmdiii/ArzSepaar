@@ -108,6 +108,16 @@ export default function TransactionTable() {
     payinHash: '',
     payinAddress: '',
   });
+
+  const getStartDate = () => {
+    if (date[0].startDate !== 'NaN') {
+      return moment(date[0].startDate).format('YYYY-MM-DDTHH:MM:SS.mmmmmmZ');
+    }
+    return moment(date[0].endDate).format('YYYY-MM-DDTHH:MM:SS.mmmmmmZ');
+  };
+
+  const getEndDate = () => moment(date[0].endDate).format('YYYY-MM-DDTHH:MM:SS.mmmmmmZ');
+
   const dateOnAcceptHandleDatePicker = () => {
     setDatePickerModalShow(false);
   };
@@ -131,6 +141,8 @@ export default function TransactionTable() {
       params: {
         limit: 10,
         offset: 0,
+        created_at__gt: getStartDate(),
+        created_at__lt: getEndDate(),
       },
     }, {
       onSuccess: (data) => {
@@ -151,6 +163,16 @@ export default function TransactionTable() {
     setTargetTransactions(objectForModal);
   };
   const closeFilter = (reference, address, hash, statusInvoice, rate, currencies, paid) => {
+    setDate([{
+      startDate: new Date(
+        GeneralSettings.Analytics.ChartStartDate,
+      ),
+      endDate: new Date(
+        GeneralSettings.Analytics.ChartEndDate,
+      ),
+      key: 'selection',
+      color: 'var(--accent-color)',
+    }]);
     setInputValues({
       ...inputValues,
       [reference]: '',
@@ -165,18 +187,11 @@ export default function TransactionTable() {
       params: {
         limit: 10,
         offset: 0,
+        created_at__gt: GeneralSettings.Transaction.TableResultsStartDate,
+        created_at__lt: GeneralSettings.Transaction.TableResultsEndDate,
       },
     });
   };
-
-  const getStartDate = () => {
-    if (date[0].startDate !== 'NaN') {
-      return moment(date[0].startDate).format('YYYY-MM-DDTHH:MM:SS.mmmmmmZ');
-    }
-    return moment(date[0].endDate).format('YYYY-MM-DDTHH:MM:SS.mmmmmmZ');
-  };
-
-  const getEndDate = () => moment(date[0].endDate).format('YYYY-MM-DDTHH:MM:SS.mmmmmmZ');
 
   const handleChangePage = (event, newPage) => {
     const limit = 10;

@@ -10,25 +10,15 @@ export default function DateField({
 }) {
   const Container = styled('div')({
     minWidth: '245px',
-    height: '35px',
+    height: '30px',
     border: `1px solid ${colors.grey}`,
     borderRadius: '8px',
-    padding: '0 5px 6px 5px',
+    padding: '4px 5px 5px 5px',
     textAlign: 'left',
-    margin: '14px 0 0 0',
+    margin: '16px 0 0 0',
     cursor: 'pointer',
-  });
-
-  const CalcState = styled('p')({
-    width: '100%',
-    margin: '0 0 0 5px',
-    opacity: '.4',
-    fontSize: '10px',
-    fontWeight: 'bold',
-    lineHeight: '16px',
-    padding: '0 0 0 0',
-    verticalAlign: 'middle',
-    display: 'inline',
+    display: 'flex',
+    flexFlow: 'column',
   });
   const Differencer = () => parseInt(
     (
@@ -50,9 +40,9 @@ export default function DateField({
     if (Differencer() === 0 && FromToday() > 0) return 'Yesterday';
     if (Differencer() === 6 && FromToday() <= 6) return 'This Week';
     if (Differencer() === 6 && FromToday() > 6) return 'Last Week';
-    if (Differencer() === 30 && FromToday() < 30) return 'This Month';
+    if (Differencer() === 30 && FromToday() <= 30) return 'This Month';
     if (Differencer() === 30 && FromToday() > 30) return 'Last Month';
-    return 'Selected Range';
+    return 'Period';
   };
 
   return (
@@ -62,13 +52,27 @@ export default function DateField({
       }}
       onClick={() => setShow(true)}
     >
-      <CalcState>
-        <RangeNamer />
-      </CalcState>
       <Typography
-        variant="subtitle2"
+        color="grayText.primary"
+        variant="xSmallDarkText"
+        sx={{
+          width: '100%',
+          margin: '0 0 0 5px',
+          opacity: '.4',
+          lineHeight: '16px',
+          padding: '0 0 0 0',
+          verticalAlign: 'middle',
+          display: 'inline',
+        }}
+      >
+        <RangeNamer />
+      </Typography>
+      <Typography
+        color="grayText.primary"
+        variant="smallDarkText"
         sx={{
           padding: '0 0 0 6px',
+          opacity: '.7',
           lineHeight: '1.2',
           whiteSpace: 'nowrap',
         }}

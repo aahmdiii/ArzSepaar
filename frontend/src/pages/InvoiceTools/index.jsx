@@ -173,14 +173,19 @@ export default function InvoiceTools() {
     }));
   };
 
-  const filterApply = (reference, order) => {
+  const filterApply = (
+    reference,
+    order,
+    startDate,
+    endDate,
+  ) => {
     getInvoiceToolsList(
       10,
       0,
       reference,
       order,
-      getStartDate(),
-      getEndDate(),
+      startDate,
+      endDate,
     );
   };
   const [openMenu, setOpenMenu] = useState(false);
@@ -195,9 +200,29 @@ export default function InvoiceTools() {
     setOpenMenu(!openMenu);
   };
   const closeFilter = (reference, order) => {
-    if (inputValues[reference] !== '' || inputValues[order] !== '') {
+    if (
+      inputValues[reference] !== ''
+      || inputValues[order] !== ''
+      || date.startDate !== GeneralSettings.InvoiceTools.TableResultsStartDate
+      || date.endDate !== GeneralSettings.InvoiceTools.TableResultsEndDate
+    ) {
+      setDate([{
+        startDate: new Date(
+          GeneralSettings.Analytics.ChartStartDate,
+        ),
+        endDate: new Date(
+          GeneralSettings.Analytics.ChartEndDate,
+        ),
+        key: 'selection',
+        color: 'var(--accent-color)',
+      }]);
       setInputValues({ ...inputValues, [reference]: '', [order]: '' });
-      filterApply('', '');
+      filterApply(
+        '',
+        '',
+        '',
+        '',
+      );
     }
   };
 
@@ -342,6 +367,8 @@ export default function InvoiceTools() {
                           () => filterApply(
                             inputValues.invoiceReference,
                             inputValues.orderID,
+                            getStartDate(),
+                            getEndDate(),
                           )
                         }
                       >

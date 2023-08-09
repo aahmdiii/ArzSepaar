@@ -204,4 +204,8 @@ export const GeneralSettings = {
     TableResultsStartDate: moment(new Date(StartDate)).toISOString(),
     TableResultsEndDate: moment(new Date()).toISOString(),
   },
+  Transaction: {
+    TableResultsStartDate: moment(new Date(StartDate)).toISOString(),
+    TableResultsEndDate: moment(new Date()).toISOString(),
+  },
 };
