@@ -704,6 +704,16 @@ class SelfShopCurrencySerializer(BaseSerializer):
     currency_name = CharField(source="currency.name", read_only=True)
     currency_popular = CharField(source="currency.popular", read_only=True)
     currency_stable = CharField(source="currency.stable", read_only=True)
+    currency_fee = DecimalField(
+        source="currency.original_fee",
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=4,
+    )
+    currency_price = DecimalField(
+        source="currency.coin.standard_price",
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=4,
+    )
 
     class Meta:
         model = ShopCurrency
@@ -717,6 +727,8 @@ class SelfShopCurrencySerializer(BaseSerializer):
             "auto_convert",
             "commission_paid_by_user",
             "fee_paid_by_user",
+            "currency_fee",
+            "currency_price",
         ]
 
 

@@ -392,6 +392,13 @@ class Currency(BaseAbstractModel):
     def blockchain_client(self) -> BlockchainClient:
         return self.network.blockchain_client
 
+    @property
+    def original_fee(self) -> float:
+        native_price = self.network.native_coin.price / 10 ** PRICE_DECIMALS
+        standard_fee = self.fee / (10 ** self.network.native_coin.decimals)
+
+        return standard_fee * native_price
+
 
 class ShopManager(Manager):
     def get_by_natural_key(self, name: str) -> Shop:
