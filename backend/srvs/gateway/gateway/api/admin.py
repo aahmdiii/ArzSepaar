@@ -464,10 +464,38 @@ class NetworkAdmin(admin.ModelAdmin):
         "native_coin",
         "loan_amount",
         "token_standard",
+        "standard_balance",
     )
     list_filter = ("name",)
     search_fields = ("name",)
     ordering = ("name",)
+    actions = [
+        "enhance_balance",
+    ]
+
+    @admin.action(description="enhance balance")
+    def enhance_balance(self, request, queryset):
+        if queryset.count() > 1:
+            messages.error(request, "Please just select one item")
+            return None
+
+        network: Network = queryset.first()
+
+        if "apply" in request.POST:
+            try:
+                network.buy(amount=request.POST["amount"])
+                self.message_user(request, f"Enhance Balance Request for [{network.name}] Submitted")
+                return HttpResponseRedirect(request.get_full_path())
+            except WithdrawalAlreadyAccepted as e:
+                messages.warning(request, str(e))
+            except Exception as e:
+                messages.error(request, str(e))
+
+        return render(
+            request,
+            "admin/enhance_balance.html",
+            context={"network": network},
+        )
 
 
 @admin.register(Transaction)
