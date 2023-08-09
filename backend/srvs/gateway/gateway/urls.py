@@ -121,6 +121,7 @@ if GATEWAY_TYPE == "TEST":
         path("self/", include(self_router.urls)),
         path("admin/", admin.site.urls),
         path("", include("backend.srvs.gateway.gateway.frontend.urls")),
+        path("", include("backend.srvs.gateway.gateway.auth.urls")),
         path("", include("django.contrib.auth.urls")),
     ]
 

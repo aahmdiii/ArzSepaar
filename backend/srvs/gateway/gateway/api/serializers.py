@@ -17,6 +17,7 @@ from rest_framework.fields import (
     SerializerMethodField,
     URLField,
     UUIDField,
+    SlugField,
 )
 from rest_framework.relations import PrimaryKeyRelatedField
 from rest_framework.serializers import (
@@ -25,6 +26,7 @@ from rest_framework.serializers import (
     Serializer,
     ValidationError,
 )
+from rest_framework.validators import UniqueValidator
 
 from backend.srvs.gateway.gateway.api.models import (
     Block,
@@ -187,11 +189,22 @@ class SelfReferralLinkSerializer(ModelSerializer):
 
 
 class SelfGenerateReferralLinkSerializer(ModelSerializer):
+    slug: SlugField = SlugField(
+        required=True,
+        validators=[
+            UniqueValidator(
+                queryset=ReferralLink.objects.all(),
+                message="This value have been chosen by someone else, please pick another."
+            )
+        ],
+    )
+
     class Meta:
         model = ReferralLink
         fields = [
             "name",
             "page",
+            "slug",
         ]
 
     def create(self, validated_data):

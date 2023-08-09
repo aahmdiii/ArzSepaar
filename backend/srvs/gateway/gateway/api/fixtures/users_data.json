@@ -386,7 +386,8 @@
       "name": "telegram",
       "page": 2,
       "shop": "1f6aac0b-46aa-4dae-8025-8471400e566a",
-      "visited_count": 1
+      "visited_count": 1,
+      "slug": "my-link"
     }
   },
   {
@@ -398,7 +399,8 @@
       "name": "Advertisement",
       "page": 2,
       "shop": "bebbc786-2c77-416e-ae63-e358ee1451f6",
-      "visited_count": 0
+      "visited_count": 0,
+      "slug": "my-link2"
     }
   },
   {
@@ -410,7 +412,8 @@
       "name": "telegram",
       "page": 2,
       "shop": "ee3f736c-daba-476d-9756-d73a94730f01",
-      "visited_count": 0
+      "visited_count": 0,
+      "slug": "my-link3"
     }
   },
   {

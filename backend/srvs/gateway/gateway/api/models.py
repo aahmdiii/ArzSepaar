@@ -43,6 +43,7 @@ from django.db.models import (
     URLField,
     UUIDField,
     Value,
+    SlugField,
 )
 from django.db.models.expressions import CombinedExpression
 from django.db.models.functions import Coalesce, Lower, Trunc
@@ -148,7 +149,7 @@ class ReferralLink(BaseAbstractModel):
         WEBSITE: int = 1
         REGISTER: int = 2
 
-    name: CharField = CharField(max_length=50, null=False, blank=True, default="")
+    name: CharField = CharField(max_length=50)
     page: SmallIntegerField[int] = SmallIntegerField(
         choices=PageType.choices,
         default=PageType.REGISTER,
@@ -161,6 +162,7 @@ class ReferralLink(BaseAbstractModel):
         db_index=True,
         null=True,
     )
+    slug: SlugField = SlugField(max_length=200, unique=True, null=True)
     visited_count: IntegerField = IntegerField(default=0)
 
     class Meta:
@@ -193,10 +195,10 @@ class ReferralLink(BaseAbstractModel):
 
     @property
     def link(self) -> str:
-        return f"/ref/?referral={self.id}"
+        return f"/ref/?referral={self.slug}"
 
     def __str__(self):
-        return f"/ref/?referral={self.id}"
+        return f"/ref/?referral={self.slug}"
 
 
 class Session(BaseAbstractModel):

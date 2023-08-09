@@ -42,12 +42,13 @@ class SignUpView(RedirectURLMixin, CreateView):
     def get_initial(self):
         initial = super().get_initial()
 
-        referral_id = self.request.COOKIES.get("referral")
-        if not referral_id:
+        referral_slug = self.request.COOKIES.get("referral")
+        if not referral_slug:
             return initial
 
-        referral: ReferralLink = get_object_or_404(ReferralLink, id=referral_id)
+        referral: ReferralLink = get_object_or_404(ReferralLink, slug=referral_slug)
         initial["referral"] = referral.id
+        initial["referral_slug"] = referral.slug
         initial["referral_email"] = referral.shop.owner.email
 
         return initial
@@ -80,11 +81,11 @@ class LoginView(DjangoLoginView):
 
 @require_GET
 def referral_view(request: HttpRequest) -> HttpResponse:
-    referral_id = request.GET.get("referral")
-    if not referral_id:
+    referral_slug = request.GET.get("referral")
+    if not referral_slug:
         return HttpResponseBadRequest("Invalid referral link.")
 
-    referral: ReferralLink = get_object_or_404(ReferralLink, id=referral_id)
+    referral: ReferralLink = get_object_or_404(ReferralLink, slug=referral_slug)
 
     redirect_url = SIGNUP_URL
     cookie_max_age = 60
@@ -98,7 +99,7 @@ def referral_view(request: HttpRequest) -> HttpResponse:
     response = HttpResponseRedirect(redirect_url)
     response.set_cookie(
         key="referral",
-        value=str(referral.id),
+        value=str(referral.slug),
         max_age=cookie_max_age,
     )
 
