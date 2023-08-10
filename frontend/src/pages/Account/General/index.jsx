@@ -79,7 +79,7 @@ export default function General() {
             text={t('account.visibleForYou')}
             ModalOpenHandler={() => ModalOpenHandler({ name: 'Name', item1: 'first_name', item2: 'last_name' })}
             data={`${profile?.data[0]?.last_name} ${profile?.data[0]?.last_name}`}
-            id="emailButton"
+            id="nameButton"
           />
         </div>
       </div>
@@ -91,7 +91,7 @@ export default function General() {
               text={t('account.visibleForYou')}
               ModalOpenHandler={() => ModalOpenHandler({ name: 'Company', item1: 'company', item2: '' })}
               data={profile?.data[0].company}
-              id="emailButton"
+              id="companyButton"
             />
           </div>
         </div>

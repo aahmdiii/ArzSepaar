@@ -1,27 +1,22 @@
 import { test, expect } from '@playwright/test';
-import axios from "axios";
+import API_SERVICE_RESET from "../config";
 
-const options = {
-  method: 'POST',
-  url: 'https://dev-zion.devastation.ru/api/data/reset/',
-  headers: {Authorization: 'Test Aa123456!'}
-};
 function allTransaction() {
   test('allTransaction', async ({ page }) => {
-    await axios.request(options);
+    await API_SERVICE_RESET.post('');
     test.setTimeout(1200000);
 
     await page.goto('/transactions', { waitUntil: 'networkidle' });
 
     await page.getByRole('link', { name: 'Transactions' }).click();
     await page.getByRole('row');
-    await expect(page.getByRole('row')).toHaveCount(10, { timeout: 50000 });
+    await expect(page.getByRole('row')).toHaveCount(11, { timeout: 50000 });
   });
 }
 
 function inputTextSearch(textSearch, text, value) {
   test(textSearch, async ({ page }) => {
-    await axios.request(options);
+    await API_SERVICE_RESET.post('');
     test.setTimeout(1200000);
 
     await page.goto('/transactions', { waitUntil: 'networkidle' });

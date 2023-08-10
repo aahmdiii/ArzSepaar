@@ -55,7 +55,7 @@ export default function NewShop({ setIsOpen, open }) {
         notify(res.msg, false);
         setLock(false);
         return;
-      } else notify(t('switchShop.couldntCreateNewShop'), false);
+      } else notify(t('massage.Couldnt create a new shop'), false);
       setLock(false);
       setIsOpen(false);
     });

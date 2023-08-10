@@ -270,10 +270,7 @@
     "addNewShop": "Add new shop",
     "switchShoplink": "Switch shop",
     "chooseShop": "Choose",
-    "currentShop": "Current shop",
-    "shopNameEmpty": "Shop name is empty",
-    "enterPassword": "Enter password",
-    "couldntCreateNewShop": "Couldn\\'t create a new shop"
+    "currentShop": "Current shop"
   },
   "calander": {
     "today": "Today",
@@ -349,7 +346,9 @@
     "Invoice Link copied to clipboard": "Invoice Link copied to clipboard",
     "link copied to clipboard": "link copied to clipboard",
     "Link is not available yet": "Link is not available yet",
-    "Hedge Fund update success": "Hedge fund cryptocurrency updated successfully"
+    "Hedge Fund update success": "Hedge fund cryptocurrency updated successfully",
+    "Couldnt create a new shop": "Couldn't create a new shop"
+
   },
   "sidebar": {
     "start": "Start",

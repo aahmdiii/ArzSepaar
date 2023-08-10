@@ -1,15 +1,9 @@
 import { test, expect } from '@playwright/test';
-import axios from "axios";
-
-const options = {
-  method: 'POST',
-  url: 'https://dev-zion.devastation.ru/api/data/reset/',
-  headers: {Authorization: 'Test Aa123456!'}
-};
+import API_SERVICE_RESET from "../config";
 
 function newShop(name, password, text) {
   test(name, async ({ page }) => {
-    await axios.request(options);
+    await API_SERVICE_RESET.post('');
 
     test.setTimeout(1200000);
 
@@ -33,7 +27,7 @@ newShop('shopError', '123', 'Couldn\'t create a new shop');
 
 function editShop(name, password, text) {
   test(name, async ({ page }) => {
-    await axios.request(options);
+    await API_SERVICE_RESET.post('');
     test.setTimeout(1200000);
 
     await page.goto('/account', { waitUntil: 'networkidle' });
@@ -56,7 +50,7 @@ editShop('editError', '123', 'This action needs your valid password to be perfor
 
 function activeShop(name, password, text) {
   test(name, async ({ page }) => {
-    await axios.request(options);
+    await API_SERVICE_RESET.post('');
     test.setTimeout(1200000);
 
     await page.goto('/account', { waitUntil: 'networkidle' });
@@ -78,7 +72,7 @@ activeShop('activeError', '123', 'This action needs your valid password to be pe
 
 function defaultShop() {
   test('default', async ({ page }) => {
-    await axios.request(options);
+    await API_SERVICE_RESET.post('');
     test.setTimeout(1200000);
 
     await page.goto('/account', { waitUntil: 'networkidle' });

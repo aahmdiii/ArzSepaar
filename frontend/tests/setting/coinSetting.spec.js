@@ -1,15 +1,9 @@
 const { test, expect } = require('@playwright/test');
-import axios from "axios";
-
-const options = {
-  method: 'POST',
-  url: 'https://dev-zion.devastation.ru/api/data/reset/',
-  headers: {Authorization: 'Test Aa123456!'}
-};
+const API_SERVICE_RESET = require("../config");
 
 function coinSetting(name, coin) {
   test(name, async ({ page }) => {
-    await axios.request(options);
+    await API_SERVICE_RESET.post('');
     test.setTimeout(1200000);
 
     await page.goto('/setting');

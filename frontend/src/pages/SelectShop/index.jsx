@@ -3,20 +3,21 @@ import { useNavigate } from 'react-router-dom';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.min.css';
 import InCompletedImg from '../../media/png/uncheck-mark.png';
-import { getShops, generateInvoice, getCurrencies } from '../../apis';
+import { getShops, generateInvoice } from '../../apis';
 import Button from '../../components/Button';
 import DropDownList from '../../components/DropDownList';
 import InputField from '../../components/InputField';
 import styles from './index.module.scss';
+import { publicApi } from '../../services/_public';
 
 export default function SelectShop() {
   const history = useNavigate();
   const [data, setData] = useState([]);
-  const [currencies, setCurrencies] = useState([]);
+  // const [currencies, setCurrencies] = useState([]);
   const [, setCurrency] = useState();
   const [shop, setShop] = useState({});
   const [value, setValue] = useState();
-
+  const { mutate: getCurrencyShops, data: currencies } = publicApi.useGetCurrencyShops();
   const notify = (title = '') => toast(title, {
     icon: <img src={InCompletedImg} alt="checkMark" />,
   });
@@ -32,7 +33,7 @@ export default function SelectShop() {
     };
     generateInvoice(shop.id, d)
       .then((res) => history(
-        `/payment/?id=${res.id}`,
+        `/invoice/${res.id}`,
       ));
   };
 
@@ -40,9 +41,10 @@ export default function SelectShop() {
     getShops().then((res) => {
       setData(res.data.results);
     });
-    getCurrencies().then((res) => {
-      setCurrencies(res.results);
-    });
+    getCurrencyShops();
+    // getCurrencies().then((res) => {
+    //   setCurrencies(res.results);
+    // });
   }, []);
 
   return (
@@ -55,7 +57,7 @@ export default function SelectShop() {
       />
       <DropDownList
         title="Select currency"
-        list={currencies}
+        list={currencies?.data}
         setTitle={setCurrency}
         id="currency-select"
       />

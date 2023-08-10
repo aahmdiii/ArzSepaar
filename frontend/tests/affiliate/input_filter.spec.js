@@ -1,15 +1,9 @@
 import { test, expect } from '@playwright/test';
-import axios from "axios";
-
-const options = {
-  method: 'POST',
-  url: 'https://dev-zion.devastation.ru/api/data/reset/',
-  headers: {Authorization: 'Test Aa123456!'}
-};
+import API_SERVICE_RESET from "../config";
 
 function filterAffiliate(textSearch, text, value) {
   test(textSearch, async ({ page }) => {
-    await axios.request(options);
+    await API_SERVICE_RESET.post('');
 
     test.setTimeout(1200000);
 
@@ -35,7 +29,7 @@ function filterAffiliate(textSearch, text, value) {
   });
 }
 
-filterAffiliate('ID', 'ID', '4a2316e36c');
+filterAffiliate('reference', 'Reference', '4a2316e36c');
 filterAffiliate('email', 'Email', 'Pavel@Zion.Ae');
 filterAffiliate('emailAffiliate', 'Email', 'Pavel@Zion.Ae');
 filterAffiliate('level');

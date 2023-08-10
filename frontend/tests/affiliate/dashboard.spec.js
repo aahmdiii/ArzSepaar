@@ -1,15 +1,9 @@
 const { test, expect } = require('@playwright/test');
-import axios from "axios";
-
-const options = {
-  method: 'POST',
-  url: 'https://dev-zion.devastation.ru/api/data/reset/',
-  headers: {Authorization: 'Test Aa123456!'}
-};
+const API_SERVICE_RESET = require("../config");
 
 function widgetCards(name, amount) {
   test(name, async ({ page }) => {
-    await axios.request(options);
+    // await API_SERVICE_RESET.post('');
     test.setTimeout(1200000);
 
     await page.goto('/affiliate');
@@ -46,7 +40,7 @@ widgetCards(
 
 function widgetCardLink() {
   test('widgetCardLink', async ({ page }) => {
-    await axios.request(options);
+    // await API_SERVICE_RESET.post('');
     test.setTimeout(1200000);
 
     await page.goto('/affiliate');
@@ -57,7 +51,7 @@ function widgetCardLink() {
     await page.locator('#referralLink');
 
     await page.locator('#referralLink').click();
-    await expect(page.getByRole('alert')).toContainText('link copied to clipboard',{ timeout: 50000 });
+    await expect(page.getByRole('alert')).toContainText('Link copied to clipboard',{ timeout: 50000 });
   });
 }
 

@@ -1,18 +1,11 @@
-/* eslint-disable */
 import { test, expect } from '@playwright/test';
-import axios from "axios";
-
-const options = {
-  method: 'POST',
-  url: 'https://dev-zion.devastation.ru/api/data/reset/',
-  headers: {Authorization: 'Test Aa123456!'}
-};
+import API_SERVICE_RESET from "../config";
 
 function dropDown(head, item, reference, expectedRows, testCell) {
   test(
     `DropDown test => ${head}: ${item}`,
     async ({ page }) => {
-      await axios.request(options);
+      await API_SERVICE_RESET.post('');
 
       await page.goto('/transactions', { waitUntil: 'networkidle' });
 

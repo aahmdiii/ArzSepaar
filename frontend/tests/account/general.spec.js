@@ -1,15 +1,9 @@
 import { test, expect } from '@playwright/test';
-import axios from "axios";
-
-const options = {
-  method: 'POST',
-  url: 'https://dev-zion.devastation.ru/api/data/reset/',
-  headers: {Authorization: 'Test Aa123456!'}
-};
+import API_SERVICE_RESET from "../config";
 
 function name(accountName, password, text, id) {
   test(accountName, async ({ page }) => {
-    await axios.request(options);
+    await API_SERVICE_RESET.post('');
     test.setTimeout(1200000);
 
     await page.goto('/account');
@@ -32,7 +26,7 @@ function name(accountName, password, text, id) {
 
 function emailPhoneCompany(name, edit, textInput, fill, pass, text, id) {
   test(name, async ({ page }) => {
-    await axios.request(options);
+    await API_SERVICE_RESET.post('');
     test.setTimeout(1200000);
 
     await page.goto('/account', { waitUntil: 'networkidle' });

@@ -1,11 +1,5 @@
 import { test, expect } from '@playwright/test';
-import axios from "axios";
-
-const options = {
-  method: 'POST',
-  url: 'https://dev-zion.devastation.ru/api/data/reset/',
-  headers: {Authorization: 'Test Aa123456!'}
-};
+import API_SERVICE_RESET from "../config";
 
 const coins = [
   {
@@ -75,7 +69,7 @@ const coins = [
 
 function commission(name, coin, item1, item2, amount) {
   test(name, async ({ page}) => {
-    await axios.request(options);
+    await API_SERVICE_RESET.post('');
     test.setTimeout(1200000);
 
     await page.goto('/setting');

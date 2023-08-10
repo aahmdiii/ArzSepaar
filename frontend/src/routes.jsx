@@ -11,6 +11,7 @@ import Start from './pages/Start';
 import Affiliate from './pages/Affiliate';
 import InvoicesTools from './pages/InvoiceTools';
 import TransactionTable from './pages/Transaction';
+import SelectedShop from './pages/SelectShop';
 import Invoice from './pages/PaymentDetails';
 import Payments from './pages/Invoice';
 import { shopsApi } from './services/_shops';
@@ -54,6 +55,10 @@ export default function Router() {
         { path: 'affiliate/', element: <Affiliate /> },
         { path: '*', element: <Navigate to="/404" replace /> },
       ],
+    },
+    {
+      path: 'pay',
+      element: <SelectedShop />,
     },
     {
       path: 'invoice/:id',
