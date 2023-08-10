@@ -326,6 +326,7 @@
     "yourCoinsToExchange": "Your coins to exchange",
     "chooseCoins": "Choose coins to be converted",
     "hedgeFundSettings": "Hedge fund settings",
+    "hedgeFundBack": "Back",
     "usedForHedgeFund": " Choose what currency will be used for hedge fund and what coins will be exchanged",
     "hedgeFundCryptocurrency": "Choose hedge fund cryptocurrency",
     "chooseCoinsToExchange": "Choose coins to exchange",
@@ -337,7 +338,7 @@
     "payments": "Payments",
     "coinSettings": "Coin Settings"
   },
-  "massage": {
+  "message": {
     "New invoice link was successfully created": "New invoice link was successfully created",
     "Amount_This field is required.": "Amount: This field is required.",
     "Webhook_url_This field may not be blank.": "Webhook_url: This field may not be blank.",
@@ -347,7 +348,8 @@
     "Enter password": "Enter password",
     "Invoice Link copied to clipboard": "Invoice Link copied to clipboard",
     "link copied to clipboard": "link copied to clipboard",
-    "Link is not available yet": "Link is not available yet"
+    "Link is not available yet": "Link is not available yet",
+    "Hedge Fund update success": "Hedge fund cryptocurrency updated successfully"
   },
   "sidebar": {
     "start": "Start",

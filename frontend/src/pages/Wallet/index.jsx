@@ -46,7 +46,7 @@ export default function Wallet() {
       return <Withdrawal setOpenWithdrawal={setOpenWithdrawal} />;
     }
     if (openHedgeFund) {
-      return <HedgeFund />;
+      return <HedgeFund setOpenHedgeFund={setOpenHedgeFund} />;
     }
     return (
       <div className={style.container}>
