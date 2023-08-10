@@ -51,8 +51,10 @@ docker compose up
 |  merchant panel  | development | 158.160.5.44 | https://dev-zion-merchant.devastation.ru/           |
 |   merchant api   | development | 158.160.5.44 | https://dev-zion-api.devastation.ru/                |
 | merchant swagger | development | 158.160.5.44 | https://dev-zion-api.devastation.ru/swagger/        |
+|  merchant redoc  | development | 158.160.5.44 | https://dev-zion-api.devastation.ru/redoc/          |
 |    public api    | development | 158.160.5.44 | https://dev-zion-public-api.devastation.ru/         |
 |  public swagger  | development | 158.160.5.44 | https://dev-zion-public-api.devastation.ru/swagger/ |
+|   public redoc   | development | 158.160.5.44 | https://dev-zion-public-api.devastation.ru/redoc/   |
 |      static      | development | 158.160.5.44 | https://dev-zion-static.devastation.ru/             |
 |  provider panel  | development | 158.160.5.44 | https://dev-zion-provider-panel.devastation.ru/     |
 |   provider api   | development | 158.160.5.44 | https://dev-zion-provider-api.devastation.ru/       |
