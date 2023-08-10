@@ -36,21 +36,23 @@ docker compose up
 
 ## Links
 
-|      Name      | Environment |    Server    | URL                                               |
-|:--------------:|:-----------:|:------------:|---------------------------------------------------|
-|    website     | production  |  kubernetes  | https://zion.ae/                                  |
-|    grafana     | production  |  kubernetes  | https://zion-grafana.devastation.ru/              |
-|     admin      | production  |  kubernetes  | https://zion-admin.devastation.ru/                |
-|     rabbit     | production  |  kubernetes  | https://zion-rabbitmq-admin.devastation.ru/       |
-|    website     |    stage    |  kubernetes  | https://stage-zion.devastation.ru/                |
-|     admin      |    stage    |  kubernetes  | https://stage-zion-admin.devastation.ru/          |
-|     rabbit     |    stage    |  kubernetes  | https://zion-rabbitmq-admin-stage.devastation.ru/ |
-|    landing     | development | 158.160.5.44 | https://dev-zion.devastation.ru/                  |
-|      auth      | development | 158.160.5.44 | https://dev-zion-auth.devastation.ru/             |
-|     admin      | development | 158.160.5.44 | https://dev-zion-admin.devastation.ru/            |
-| merchant panel | development | 158.160.5.44 | https://dev-zion-merchant.devastation.ru/         |
-|  merchant api  | development | 158.160.5.44 | https://dev-zion-api.devastation.ru/              |
-|   public api   | development | 158.160.5.44 | https://dev-zion-public-api.devastation.ru/       |
-|     static     | development | 158.160.5.44 | https://dev-zion-static.devastation.ru/           |
-| provider panel | development | 158.160.5.44 | https://dev-zion-provider-panel.devastation.ru/   |
-|  provider api  | development | 158.160.5.44 | https://dev-zion-provider-api.devastation.ru/     |
+|       Name       | Environment |    Server    | URL                                                 |
+|:----------------:|:-----------:|:------------:|-----------------------------------------------------|
+|     website      | production  |  kubernetes  | https://zion.ae/                                    |
+|     grafana      | production  |  kubernetes  | https://zion-grafana.devastation.ru/                |
+|      admin       | production  |  kubernetes  | https://zion-admin.devastation.ru/                  |
+|      rabbit      | production  |  kubernetes  | https://zion-rabbitmq-admin.devastation.ru/         |
+|     website      |    stage    |  kubernetes  | https://stage-zion.devastation.ru/                  |
+|      admin       |    stage    |  kubernetes  | https://stage-zion-admin.devastation.ru/            |
+|      rabbit      |    stage    |  kubernetes  | https://zion-rabbitmq-admin-stage.devastation.ru/   |
+|     landing      | development | 158.160.5.44 | https://dev-zion.devastation.ru/                    |
+|       auth       | development | 158.160.5.44 | https://dev-zion-auth.devastation.ru/               |
+|      admin       | development | 158.160.5.44 | https://dev-zion-admin.devastation.ru/              |
+|  merchant panel  | development | 158.160.5.44 | https://dev-zion-merchant.devastation.ru/           |
+|   merchant api   | development | 158.160.5.44 | https://dev-zion-api.devastation.ru/                |
+| merchant swagger | development | 158.160.5.44 | https://dev-zion-api.devastation.ru/swagger/        |
+|    public api    | development | 158.160.5.44 | https://dev-zion-public-api.devastation.ru/         |
+|  public swagger  | development | 158.160.5.44 | https://dev-zion-public-api.devastation.ru/swagger/ |
+|      static      | development | 158.160.5.44 | https://dev-zion-static.devastation.ru/             |
+|  provider panel  | development | 158.160.5.44 | https://dev-zion-provider-panel.devastation.ru/     |
+|   provider api   | development | 158.160.5.44 | https://dev-zion-provider-api.devastation.ru/       |
