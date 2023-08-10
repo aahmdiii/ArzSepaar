@@ -17,7 +17,6 @@ import {
   SHOP_DETAIL,
   TOTAL_INVOICES,
   NETWORK_PERCENTAGE_ANALYTICS,
-  CREATE_INVOICE,
   BALANCE,
   REFERRALS,
   AFFILIATE_REFERRAL,
@@ -164,11 +163,6 @@ export const withdrawals = (data) => axios
     if (err?.response?.data) return { error: true, msg: Object.entries(err.response?.data)[0] };
     return err;
   });
-
-export const createInvoice = (items) => axios
-  .post(CREATE_INVOICE(), items, { withCredentials: true })
-  .then((res) => res)
-  .catch((err) => (err));
 
 export const balance = () => axios
   .get(BALANCE(), { withCredentials: true })

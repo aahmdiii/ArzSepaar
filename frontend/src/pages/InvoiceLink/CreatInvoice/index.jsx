@@ -5,12 +5,13 @@ import PropTypes from 'prop-types';
 import { toast } from 'react-toastify';
 import style from './index.module.scss';
 import DropDownMenu from '../../Panel/PanelContent/DropDownMenu';
-import { createInvoice, getCurrencies } from '../../../apis';
+import { getCurrencies } from '../../../apis';
 import SearchBox from '../../../components/SearchBox';
 import CheckBox from '../../../components/CheckBox';
 import CompletedImg from '../../../media/png/check-mark.png';
 import UnCompletedImg from '../../../media/png/uncheck-mark.png';
 import Error from '../../../components/Error';
+import { shopsApi } from '../../../services/_shops';
 
 export default function CreateInvoice({ setOpen }) {
   const { t } = useTranslation();
@@ -49,17 +50,23 @@ export default function CreateInvoice({ setOpen }) {
       setCheckedFix(!checkedFix);
     }
   }, [checkedFee]);
+  const { mutate: generateCreatInvoice } = shopsApi.usePostGenerateInvoice();
   function invoice() {
     if (locked) return;
-    createInvoice(items).then((res) => {
-      if (res?.status === 200) {
-        InvoiceNotify(`${t('massage.New invoice link was successfully created')}`);
-        setLock(false);
-        setOpen(false);
-        return;
-      } InvoiceNotify(<Error errorData={res.data} />, false);
-      setLock(false);
-    });
+    generateCreatInvoice(
+      items,
+      {
+        onSuccess: () => {
+          InvoiceNotify(`${t('massage.New invoice link was successfully created')}`);
+          setLock(false);
+          setOpen(false);
+        },
+        onError: (error) => {
+          InvoiceNotify(<Error errorData={error.response.data} />, false);
+          setLock(false);
+        },
+      },
+    );
   }
   return (
     <div className={style.container}>

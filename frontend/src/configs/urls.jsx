@@ -41,7 +41,6 @@ export const GENERATE_TOKEN = () => `${BASE_URL()}profile/generate-token/`;
 export const GENERATE_INVOICE = (id) => `${BASE_URL()}shops/${id}/generate-invoice/`;
 export const ORDER = (id) => `${BASE_PUBLIC_URL()}payments/${id}/`;
 export const CURRENCIES = () => `${BASE_PUBLIC_URL()}shops/${getShopId()}/currencies/?limit=100&disable=false/`;
-export const CREATE_INVOICE = () => `${BASE_URL()}/shops/${getShopId()}/generate-invoice/`;
 export const SHOP_DETAIL = (shopId) => `${BASE_URL()}/shops/${shopId}/currencies/?ordering=-created_at`;
 export const BALANCE = () => `${BASE_URL()}/shops/${getShopId()}/balance/`;
 export const REFERRALS = () => `${BASE_URL()}/shops/${getShopId()}/generate-referral-link/`;

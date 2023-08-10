@@ -43,4 +43,12 @@ export const shopsApi = {
       onError: (error) => error,
     },
   ),
+  usePostGenerateInvoice: () => useMutation(
+    'generateCreatInvoice',
+    (payload) => API_SERVICE.post(`${GET_SHOPS}${getShopId()}/generate-invoice/`, payload),
+    {
+      onSuccess: (data) => data,
+      onError: (error) => error,
+    },
+  ),
 };
