@@ -61,7 +61,9 @@
                 </div>
             </div>
             <div class="header__login">
-                <a href="/login/" class="btn btn_login">{% block link_text %}{% endblock %}</a>
+                <a href="{{ login_url }}" class="btn btn_login">
+                    {% block link_text %}{% endblock %}
+                </a>
             </div>
         </div>
     </div>
