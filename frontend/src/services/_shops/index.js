@@ -37,14 +37,10 @@ export const shopsApi = {
   useGetDefault: () => useMutation('getDefault', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/default/`)),
   useGenerateWithdraw: () => useMutation(
     'postGenerateWithdraw',
-    ({ payload }) => API_SERVICE.post(`${GET_SHOPS}${getShopId()}/generate-withdraw/`, { payload }),
+    (payload) => API_SERVICE.post(`${GET_SHOPS}${getShopId()}/generate-withdraw/`, payload),
     {
-      onSuccess: (data) => {
-        console.log('POST request succeeded!', data);
-      },
-      onError: (error) => {
-        console.error('POST request failed!', error);
-      },
+      onSuccess: (data) => data,
+      onError: (error) => error,
     },
   ),
 };
