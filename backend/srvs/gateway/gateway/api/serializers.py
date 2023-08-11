@@ -708,11 +708,13 @@ class SelfShopCurrencySerializer(BaseSerializer):
         source="currency.original_fee",
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=4,
+        read_only=True,
     )
     currency_price = DecimalField(
         source="currency.coin.standard_price",
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=4,
+        read_only=True,
     )
 
     class Meta:
