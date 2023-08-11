@@ -145,8 +145,8 @@ if settings.DEBUG:
 
     schema_view = get_schema_view(
         openapi.Info(
-            title="Ronin API",
-            default_version="0.1.0",
+            title="Zion API",
+            default_version="0.2.29a30",
             description="Crypto payment gateway",
         ),
         public=True,
