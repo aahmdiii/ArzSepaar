@@ -169,7 +169,7 @@ if settings.DEBUG:
             name="schema-redoc",
         ),
         path(
-            "swagger.json",
+            "swagger<format>",
             schema_view.without_ui(cache_timeout=0),
             name="schema-json",
         ),
