@@ -51,7 +51,7 @@ export default function TableReferralLink({ listReferralLink, onActionField }) {
     debounce(
       (text) => {
         navigator.clipboard.writeText(text);
-        notify(`${t('massage.link copied to clipboard')}`);
+        notify(`${t('message.link copied to clipboard')}`);
       },
       10000,
       { leading: true, trailing: false, maxWait: 10000 },
@@ -62,6 +62,8 @@ export default function TableReferralLink({ listReferralLink, onActionField }) {
   const handleEyeButtonClick = (item) => {
     onActionField(item);
   };
+
+  const linkReferralLink = (referralLink) => `${window.location.origin}${referralLink}`;
 
   return (
     <TableList headerListLabel={dataTableLabel()}>
@@ -75,16 +77,15 @@ export default function TableReferralLink({ listReferralLink, onActionField }) {
               {item.standard_page}
             </TableCell>
             <TableCell align="center" sx={{ display: isMobile ? 'none' : 'table-cell' }}>
-              <Box onClick={() => copyToClipBoard(`${item.link}`, 'Invoice Link')} display="flex" justifyContent="center" alignItems="center">
+              <Box onClick={() => copyToClipBoard(linkReferralLink(item.link), 'Referral link')} display="flex" justifyContent="center" alignItems="center">
                 <Typography sx={{ cursor: 'pointer' }} variant="xxSmallMedium">
-                  {validateString(item.link)}
-                  {`${item.id.substr(0, 5)}...`}
+                  {linkReferralLink(`${item.link.substr(0, 10)}...`)}
                 </Typography>
                 <CopyIcon width="20px" opacity="0.5" />
               </Box>
             </TableCell>
             <TableCell align="center" size="small" sx={{ display: isMobile ? 'none' : 'table-cell' }}>
-              {item.earnings}
+              {`${item.earnings} $`}
             </TableCell>
             <TableCell align="center">
               {' '}

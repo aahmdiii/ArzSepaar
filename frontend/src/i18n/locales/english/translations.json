@@ -142,7 +142,10 @@
     "page": "Page",
     "earning": "Earnings",
     "visitedCount": "Number of visits",
-    "registrations": "Registrations"
+    "registrations": "Registrations",
+    "cancel": "Cancel",
+    "addSlag": "Add a slag at the end of this address. That will be you referral link for this page.",
+    "ReferralLink": "Referral link"
   },
   "analytics": {
     "today": "Today",
@@ -347,8 +350,11 @@
     "link copied to clipboard": "link copied to clipboard",
     "Link is not available yet": "Link is not available yet",
     "Hedge Fund update success": "Hedge fund cryptocurrency updated successfully",
-    "Couldnt create a new shop": "Couldn't create a new shop"
-
+    "Couldnt create a new shop": "Couldn't create a new shop",
+    "NewInvoiceLink": "New invoice link was successfully created.",
+    "name_This field may not be blank.": "name: This field may not be blank.",
+    "slug_This field may not be blank.": "slug: This field may not be blank.",
+    "slug_This value have been chosen by someone else, please pick another.": "slug: This value have been chosen by someone else, please pick another."
   },
   "sidebar": {
     "start": "Start",

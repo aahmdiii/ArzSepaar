@@ -34,11 +34,11 @@ export default function NewShop({ setIsOpen, open }) {
   const AddShopHandler = () => {
     if (isLocked) return;
     if (shopNameValue === '') {
-      notify(`${t('massage.Shop name is empty')}`, false);
+      notify(`${t('message.Shop name is empty')}`, false);
       return;
     }
     if (shopPassword === '') {
-      notify(`${t('massage.Enter password')}`, false);
+      notify(`${t('message.Enter password')}`, false);
       return;
     }
 
@@ -55,7 +55,7 @@ export default function NewShop({ setIsOpen, open }) {
         notify(res.msg, false);
         setLock(false);
         return;
-      } else notify(t('massage.Couldnt create a new shop'), false);
+      } else notify(t('message.Couldnt create a new shop'), false);
       setLock(false);
       setIsOpen(false);
     });

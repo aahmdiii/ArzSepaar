@@ -51,4 +51,8 @@ export const shopsApi = {
       onError: (error) => error,
     },
   ),
+  usePostGenerateReferrals: () => useMutation('generateReferrals', (payload) => API_SERVICE.post(`${GET_SHOPS}${getShopId()}/generate-referral-link/`, payload), {
+    onSuccess: (data) => data,
+    onError: (error) => error,
+  }),
 };

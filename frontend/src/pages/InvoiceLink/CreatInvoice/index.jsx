@@ -57,7 +57,7 @@ export default function CreateInvoice({ setOpen }) {
       items,
       {
         onSuccess: () => {
-          InvoiceNotify(`${t('massage.New invoice link was successfully created')}`);
+          InvoiceNotify(`${t('message.New invoice link was successfully created')}`);
           setLock(false);
           setOpen(false);
         },

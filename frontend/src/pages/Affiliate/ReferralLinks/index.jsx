@@ -1,11 +1,19 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button, TextField } from '@mui/material';
+import {
+  Button,
+  TextField,
+  Box,
+  Typography,
+  InputAdornment,
+  FilledInput,
+  InputLabel,
+  FormControl,
+} from '@mui/material';
 import { toast, ToastContainer } from 'react-toastify';
 import { debounce } from 'lodash';
 import styles from './index.module.scss';
 import Modal from '../../Panel/Modal';
-import { setREFERRALS } from '../../../apis';
 import Loading from '../../../components/MuiLoading';
 import CompletedImg from '../../../media/png/check-mark.png';
 import CustomSelect from '../../../components/CustomSelect';
@@ -27,6 +35,7 @@ export default function ReferralLinks() {
   const [isOpen, setIsOpen] = useState(false);
   const [pageType, setPageType] = useState('1');
   const [linkName, setLinkName] = useState('');
+  const [referralLink, setReferralLink] = useState('');
   const [showDetail, setShowDetail] = useState(false);
   const [detail, setDetail] = useState([]);
   const [indexed, setIndexed] = useState();
@@ -71,6 +80,13 @@ export default function ReferralLinks() {
     }
   };
 
+  useEffect(() => {
+    if (isOpen === false) {
+      setLinkName('');
+      setReferralLink('');
+    }
+  }, [isOpen]);
+
   const ReferralDetail = (row) => {
     setShowDetail(true);
     const filteredItems = search(row.id, detail);
@@ -81,21 +97,30 @@ export default function ReferralLinks() {
     icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
   });
 
+  const { mutate: generateReferrals } = shopsApi.usePostGenerateReferrals();
+
   function setData() {
-    setREFERRALS({
+    generateReferrals({
       name: linkName,
       page: pageType,
-    }).then((res) => {
-      if (res.status === 200 || res.status === 201) {
+      slug: referralLink,
+    }, {
+      onSuccess: () => {
         setIsOpen(false);
         tableData();
-        InvoiceNotify('New invoice link was successfully created.');
-      } else {
-        InvoiceNotify('This field is required.', false);
-      }
+        InvoiceNotify(`${t('message.NewInvoiceLink')}`, true);
+      },
+      onError: (error) => {
+        Object.keys(error.response.data).forEach((key) => {
+          let errors = `${key}_${error.response.data[key][0]}`;
+          if (error.response.data.detail) {
+            errors = error.response.data.detail;
+          }
+          InvoiceNotify(`${t(`message.${errors}`)}`, false);
+        });
+      },
     });
   }
-
   // eslint-disable-next-line react/no-unstable-nested-components
   function DetailRenderer() {
     return (
@@ -112,6 +137,7 @@ export default function ReferralLinks() {
           <div className={styles.row}>
             <span className={styles.detailTitle}>{titles[field]}</span>
             &nbsp;:&nbsp;
+            {/* eslint-disable-next-line no-nested-ternary */}
             {(titles[field] === 'link' || titles[field] === 'Link') ? (
               <>
                 <button
@@ -123,8 +149,7 @@ export default function ReferralLinks() {
                 </button>
                 {(titles[field] === 'link' || titles[field] === 'Link') && <CopyIcon height="20px" width="50px" opacity="0.5" />}
               </>
-            ) : (<span className={styles.detailValue}>{indexed[field]}</span>)}
-            {/* <div className={styles.divider} /> */}
+            ) : (titles[field] === 'earnings' || titles[field] === 'Earnings') ? (<span className={styles.detailValue}>{`${indexed[field]} $`}</span>) : (<span className={styles.detailValue}>{indexed[field]}</span>)}
           </div>
         )) : <Loading />}
       </Modal>
@@ -202,17 +227,41 @@ export default function ReferralLinks() {
                   onChange={(event) => setLinkName(event.target.value)}
                 />
               </div>
-              <button
-                className={styles.submit}
-                type="button"
-                onClick={setData}
-              >
-                {t('affiliate.createLink')}
-              </button>
+              <Typography variant="smallMedium" color="grayText.secondary" sx={{ opacity: '0.5' }}>
+                {t('affiliate.addSlag')}
+              </Typography>
+              <div className={styles.linkName}>
+                <FormControl fullWidth variant="filled">
+                  <InputLabel htmlFor="filled-adornment-amount">{t('affiliate.ReferralLink')}</InputLabel>
+                  <FilledInput
+                    id="filled-adornment-amount"
+                    sx={{ backgroundColor: 'baGray.main' }}
+                    startAdornment={<InputAdornment position="start">{`${window.location.origin}/ref/`}</InputAdornment>}
+                    value={referralLink}
+                    onChange={(event) => setReferralLink(event.target.value)}
+                  />
+                </FormControl>
+              </div>
+              <Box display="flex" gap={1}>
+                <Button
+                  variant="contained"
+                  size="large"
+                  onClick={() => setData()}
+                >
+                  {t('affiliate.createLink')}
+                </Button>
+                <Button
+                  variant="text"
+                  color="error"
+                  onClick={() => setIsOpen(false)}
+                >
+                  {t('affiliate.cancel')}
+                </Button>
+              </Box>
             </Modal>
           )}
       </div>
-      <ToastContainer hideProgressBar closeButton={false} />
+      <ToastContainer className={styles.toastContainer} hideProgressBar closeButton={false} />
       {showDetail && (<DetailRenderer />)}
     </>
   );

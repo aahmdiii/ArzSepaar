@@ -14,7 +14,7 @@ export default function WidgetCards({ data }) {
   const { t } = useTranslation();
   const txt = (
     <div className={styles.txt}>
-      {t('massage.Link is not available yet')}
+      {t('message.Link is not available yet')}
     </div>
   );
   const notify = (title = '', status = true) => toast(title, {
