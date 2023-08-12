@@ -195,10 +195,10 @@ class ReferralLink(BaseAbstractModel):
 
     @property
     def link(self) -> str:
-        return f"/ref/?referral={self.slug}"
+        return f"/ref/{self.slug}/"
 
     def __str__(self):
-        return f"/ref/?referral={self.slug}"
+        return f"/ref/{self.slug}/"
 
 
 class Session(BaseAbstractModel):

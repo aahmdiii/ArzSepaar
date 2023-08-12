@@ -80,8 +80,10 @@ class LoginView(DjangoLoginView):
 
 
 @require_GET
-def referral_view(request: HttpRequest) -> HttpResponse:
-    referral_slug = request.GET.get("referral")
+def referral_view(request: HttpRequest, referral_slug: str) -> HttpResponse:
+    _ = request
+    del request
+
     if not referral_slug:
         return HttpResponseBadRequest("Invalid referral link.")
 
