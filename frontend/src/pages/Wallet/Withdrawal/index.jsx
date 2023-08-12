@@ -6,8 +6,9 @@ import {
   Divider,
   Typography,
   TextField,
+  Skeleton,
 } from '@mui/material';
-import { toast, ToastContainer } from 'react-toastify';
+import { toast } from 'react-toastify';
 import { ReactComponent as ArrowLeft } from '../../../media/svg/arrow-left.svg';
 import CustomSelect from '../../../components/CustomSelect';
 import { ContentPage } from '../../../components/Content/index';
@@ -19,15 +20,19 @@ import UnCompletedImg from '../../../media/png/uncheck-mark.png';
 export default function Withdrawal({ setOpenWithdrawal }) {
   const { t } = useTranslation();
   const [currencyList, setCurrencyList] = useState();
+  const [availableCoin, setAvailableCoin] = useState(0);
   const [withdrawData, setWithDrawData] = useState({
     address: '',
     amount: '',
     currency: '',
     note: '',
   });
+  const [price, setPrice] = useState();
+  const [priceAvailable, setPriceAvailable] = useState();
   const { mutate: postGenerateWithdraw } = shopsApi.useGenerateWithdraw();
   const { mutate: getCurrencies } = shopsApi.useGetCurrencies();
-  const InvoiceNotify = (title = 'New invoice added', status = true) => {
+  const { mutate: getBalance, data: balance } = shopsApi.useGetBalance();
+  const notifyToast = (title, status = true) => {
     if (status) {
       toast.success(title, {
         icon: <img src={status ? CompletedImg : UnCompletedImg} alt="checkMark" />,
@@ -40,32 +45,39 @@ export default function Withdrawal({ setOpenWithdrawal }) {
   };
 
   const generateWithdraw = () => {
-    postGenerateWithdraw(withdrawData, {
+    postGenerateWithdraw({
+      address: withdrawData.address,
+      amount: withdrawData.amount,
+      currency: withdrawData.currency.currency_name,
+      note: withdrawData.note,
+    }, {
       onError: (error) => {
         if (error.response.data.detail) {
-          InvoiceNotify(error.response.data.detail, false);
+          notifyToast(error.response.data.detail, false);
         } else {
           Object.keys(error.response.data).forEach((key) => {
-            InvoiceNotify(`${key} ${error.response.data[key][0]}`, false);
+            notifyToast(`${key} ${error.response.data[key][0]}`, false);
           });
         }
       },
-      onSuccess: () => InvoiceNotify('Your withdraw has been sent', true),
+      onSuccess: () => notifyToast('Your withdraw has been sent', true),
     });
   };
 
   useEffect(() => {
+    getBalance();
     getCurrencies({}, {
       onSuccess: (data) => {
         const listCoins = [];
         setWithDrawData((prevDate) => ({
           ...prevDate,
-          currency: data?.data[0].currency_name,
+          currency: data?.data[0],
+          data: data?.data[0],
         }));
         // eslint-disable-next-line array-callback-return
         data?.data.map((coinName) => {
           listCoins.push({
-            value: coinName.currency_name,
+            value: coinName,
             label: coinName.currency_name,
           });
           setCurrencyList(listCoins);
@@ -73,6 +85,31 @@ export default function Withdrawal({ setOpenWithdrawal }) {
       },
     });
   }, []);
+
+  function validatePrice(value) {
+    if (value > 0) {
+      return value;
+    }
+    return 0;
+  }
+
+  useEffect(() => {
+    setPrice(withdrawData.currency.currency_fee * withdrawData.currency.currency_price);
+    const dataBalance = balance?.data.filter(
+      (item) => {
+        if (item.currency_name === withdrawData.currency.currency_name) {
+          return item;
+        }
+        return false;
+      },
+    );
+    if (dataBalance) {
+      setPriceAvailable(
+        validatePrice(dataBalance[0]?.balance) * withdrawData.currency.currency_price,
+      );
+      setAvailableCoin(dataBalance[0]);
+    }
+  }, [withdrawData.currency]);
 
   const withdrawDataChange = (name, value) => {
     setWithDrawData((prevData) => ({
@@ -83,11 +120,12 @@ export default function Withdrawal({ setOpenWithdrawal }) {
 
   return (
     <Box>
-      <ToastContainer />
       <Box display="flex" alignItems="center" marginBottom="15px">
         <Button variant="text" colorText="black">
           <ArrowLeft />
-          <Typography variant="mediumSemiBold" onClick={() => setOpenWithdrawal(false)}>{t('wallet.back')}</Typography>
+          <Typography variant="mediumSemiBold" onClick={() => setOpenWithdrawal(false)}>
+            {t('wallet.back')}
+          </Typography>
         </Button>
       </Box>
       <Divider />
@@ -107,17 +145,24 @@ export default function Withdrawal({ setOpenWithdrawal }) {
                 {t('wallet.ChooseCryptocurrency')}
               </Typography>
               <Box width="55%" marginTop="10px" marginBottom="5px">
-                {currencyList && (
-                <CustomSelect
-                  options={currencyList}
-                  value={withdrawData.currency}
-                  onChange={(selectedCurrency) => withdrawDataChange('currency', selectedCurrency)}
-                />
+                {currencyList ? (
+                  <CustomSelect
+                    options={currencyList}
+                    value={withdrawData.currency}
+                    onChange={(selectedCurrency) => withdrawDataChange('currency', selectedCurrency)}
+                  />
+                ) : (
+                  <Skeleton variant="rectangular" animation="wave" height={35} sx={{ borderRadius: 2 }} />
                 )}
               </Box>
               <Typography variant="xxSmallMedium" color="grayText.secondary">
                 {t('wallet.available')}
-                : 0.13307635 ETH ≈ 245.43 $
+                :
+                {validatePrice(availableCoin?.balance)}
+                {withdrawData.currency.currency_name}
+                ≈
+                {validatePrice(priceAvailable)}
+                $
               </Typography>
             </Box>
             <Box marginTop="20px">
@@ -144,7 +189,13 @@ export default function Withdrawal({ setOpenWithdrawal }) {
             </Box>
             <Typography variant="xxSmallMedium" color="grayText.secondary">
               {t('wallet.networkFee')}
-              : 0.00012338 ETH (0.24 $)
+              :
+              {withdrawData.currency.currency_fee}
+              {withdrawData.currency.currency_name}
+              (
+              {price}
+              $
+              )
             </Typography>
           </Box>
           <Box marginTop="30px">
@@ -169,13 +220,28 @@ export default function Withdrawal({ setOpenWithdrawal }) {
           </Typography>
           <Typography variant="xxSmallSemiBold" color="grayText.secondary" marginTop="5px">
             {t('wallet.networkFee')}
-            : 0.00012338 ETH (0.24 $)
+            :
+            {withdrawData.currency.currency_fee}
+            {withdrawData.currency.currency_name}
+            (
+            {price}
+            $
+            )
           </Typography>
           <Typography variant="largeBold" color="grayText.primary" marginTop="20px">
             {t('wallet.youReceive')}
           </Typography>
           <Typography variant="xLarge" color="grayText.alpha" marginTop="5px">
-            0 ETH (0.00 $)
+            {validatePrice(withdrawData.amount - withdrawData.currency.currency_fee)}
+            &nbsp;
+            {withdrawData.currency.currency_name}
+            (
+            {validatePrice(
+              (withdrawData.amount - withdrawData.currency.currency_fee)
+               * withdrawData.currency.currency_price,
+            )}
+            $
+            )
           </Typography>
           <Box>
             <Button variant="contained" color="greenBtn" onClick={() => generateWithdraw()}>
