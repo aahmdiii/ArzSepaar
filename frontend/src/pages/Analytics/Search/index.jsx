@@ -17,7 +17,7 @@ export default function Search({
     color: 'var(--accent-color)',
   }]);
   const [showCalc, setShowCalc] = useState(false);
-  const [timeUnit, setTimeUnit] = useState('years');
+  const [timeUnit, setTimeUnit] = useState('year');
   const date = moment.now();
   const month = () => {
     const currentDate = moment();

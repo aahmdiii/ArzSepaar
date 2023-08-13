@@ -7,10 +7,6 @@ import PanelContentTableTab from '../../components/PanelContentTableTab';
 import {
   PROVIDER_ANALYTICS_OPTIONS,
 } from '../../configs/consts';
-import {
-  getNetworkPercentageAnalytics,
-  totalInvoices,
-} from '../../apis';
 import Search from './Search';
 import Statistic from './Statistic';
 import BoxMultiPercentage from './BoxMultiPercentage';
@@ -22,7 +18,6 @@ export default function Analytics() {
   const [selectedTab, setSelectedTab] = useState(PROVIDER_ANALYTICS_OPTIONS[0].value);
   const { t } = useTranslation();
   const [type] = useState('Provider');
-  const [data, setData] = useState([]);
   const { mutate: getInvoice, data: invoice } = shopsApi.useGetTotalInvoiceSummary();
   const [typeUnit, setTypeUnit] = useState('day');
   const { defaultShop } = useSelector((state) => state.app);
@@ -34,48 +29,78 @@ export default function Analytics() {
   ).map(
     (option) => option.value,
   ));
+
+  const { mutate: getDayData } = shopsApi.useGetTotalInvoicesPerDay();
+  const { mutate: getMonthData } = shopsApi.useGetTotalInvoicesPerMonth();
+  const {
+    mutate: getThePercentage,
+    data: percentageData,
+  } = shopsApi.useGetNetworkPercentageAnalytics();
+
   useEffect(() => {
-    totalInvoices(
-      since,
-      until,
-      typeUnit,
-    ).then((res) => {
-      setTotalInvoice(res);
-    });
+    if (typeUnit === 'day') {
+      getDayData({
+        params: {
+          since,
+          until,
+        },
+      }, {
+        onSuccess: (data) => {
+          setTotalInvoice(data.data);
+        },
+      });
+    } else {
+      getMonthData({
+        params: {
+          since,
+          until,
+        },
+      }, {
+        onSuccess: (data) => {
+          setTotalInvoice(data.data);
+        },
+      });
+    }
   }, [since, until, selectedTab]);
   useEffect(() => {
     getInvoice();
+    getMonthData({}, {
+      onSuccess: (data) => {
+        setTotalInvoice(data.data);
+      },
+    });
   }, []);
 
   useEffect(() => {
-    getNetworkPercentageAnalytics(
-      since,
-      until,
-      typeUnit,
-    ).then((res) => {
-      setData(res);
+    getThePercentage({
+      params: {
+        since,
+        until,
+      },
     });
   }, [defaultShop, since, until, typeUnit]);
-
   function statistic() {
     if (selectedTab === 'Currency statistics') {
       return (
         <>
           <Search setSince={setSince} setUntil={setUntil} setTypeUnit={setTypeUnit} />
-          <TotalAmount data={data} />
-          <BoxMultiPercentage data={data} />
-          <Statistic data={data} />
+          <TotalAmount data={percentageData?.data} />
+          <BoxMultiPercentage data={percentageData?.data} />
+          <Statistic data={percentageData?.data} />
         </>
       );
     }
     return (
       <div>
-        <ChartComponent
-          setSince={setSince}
-          setUntil={setUntil}
-          setTypeUnit={setTypeUnit}
-          totalInvoice={totalInvoice}
-        />
+        {totalInvoice
+            && (
+            <ChartComponent
+              setSince={setSince}
+              setUntil={setUntil}
+              setTypeUnit={setTypeUnit}
+              totalInvoice={totalInvoice}
+            />
+            )}
       </div>
     );
   }

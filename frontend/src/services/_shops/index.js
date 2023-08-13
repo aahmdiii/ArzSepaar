@@ -10,12 +10,15 @@ function getShopId() {
 const baseUrl = process.env.REACT_APP_API_URL;
 
 export const GET_SHOPS = `${baseUrl}shops/`;
-export const GET_INVOICES = 'invoices/';
+
+function urlService(endpoint) {
+  return `${GET_SHOPS}${getShopId()}/${endpoint}/`;
+}
 
 export const shopsApi = {
   useGetShops: () => useMutation('getShops', () => API_SERVICE.get(GET_SHOPS)),
-  useGetShopsWithId: () => useMutation('getShops', () => API_SERVICE.get(GET_SHOPS + getShopId())),
-  useGetBalance: () => useMutation('getBalance', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/balance/`)),
+  useGetShopsWithId: () => useMutation('getShops', () => API_SERVICE.get(urlService())),
+  useGetBalance: () => useMutation('getBalance', () => API_SERVICE.get(urlService('balance'))),
   useGetTotalInvoiceSummary: () => useMutation('getTotalInvoiceSummary', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/total-invoices-summary/`)),
   useGetProfile: () => useMutation('getProfile', () => API_SERVICE.get(`${baseUrl}profile/`)),
   useGetAffiliateIncomes: () => useMutation('getAffiliateStats', ({ params } = {}) => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/affiliate-incomes/`, { params })),
@@ -52,6 +55,22 @@ export const shopsApi = {
       onSuccess: (data) => data,
       onError: (error) => error,
     },
+  ),
+  useGetNetworkPercentageAnalytics: () => useMutation(
+    'GetNetworkPercentageAnalytics',
+    ({ params } = {}) => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/total-invoices-currency/`, { params }),
+  ),
+  useGetTotalInvoicesPerDay: () => useMutation(
+    'GetTotalInvoicesPerDay',
+    ({ params } = {}) => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/total-invoices-per-day/`, { params }, {
+      onSuccess: (data) => data,
+    }),
+  ),
+  useGetTotalInvoicesPerMonth: () => useMutation(
+    'GetTotalInvoicesPerMonth',
+    ({ params } = {}) => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/total-invoices-per-month/`, { params }, {
+      onSuccess: (data) => data,
+    }),
   ),
   usePostGenerateInvoice: () => useMutation(
     'generateCreatInvoice',
