@@ -171,6 +171,8 @@ export default function InvoiceTools() {
       offset,
       inputValues.invoiceReference,
       inputValues.orderID,
+      getStartDate(),
+      getEndDate(),
     );
     setPage(newPage);
   };
@@ -256,12 +258,8 @@ export default function InvoiceTools() {
     getInvoiceToolsList(
       10,
       0,
-      undefined,
-      undefined,
-      GeneralSettings.InvoiceTools.TableResultsStartDate,
-      GeneralSettings.InvoiceTools.TableResultsEndDate,
     );
-  }, []);
+  }, [openCreateInvoice]);
   useEffect(() => {
     if (listTable?.data) {
       setPageCount(Math.ceil(listTable.data.count / 10));
