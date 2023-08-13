@@ -8,33 +8,38 @@
   td {
     padding-bottom: 16px;
   }
-
-  .itemTitle {
-    color: var(--disabled-header-color);
-    padding-right: 24px;
-  }
-
-  .itemValue {
-    color: var(--text-color)
-  }
 }
 
 .tableContent {
-  padding: 20px;
+  padding: 10px;
+  border-top: 2px solid #E7E5E4;
 }
 
-.title{
-  @include xLarge;
-
+.title {
+  font-size: 20px;
+  font-weight: 700;
   text-align: left;
   letter-spacing: 0;
   color: var(--text-color);
 }
 
-.font12Sb{
+.font12Sb {
   @include xxSmallSemiBold;
 }
 
-.font12m{
+.font12m {
   @include xxSmallMedium;
+}
+
+.itemTitle {
+  color: var(--disabled-header-color);
+  padding-right: 24px;
+  margin-bottom: 5px;
+}
+
+.itemValue {
+  color: var(--text-color);
+  margin-bottom: 10px;
+  font-size: 11px;
+  word-break: break-all;
 }

@@ -23,6 +23,7 @@
     width: 100%;
     margin-top: 10px;
   }
+
   width: 23%;
 }
 
@@ -68,13 +69,21 @@
 
 .tabWrapper {
   display: flex;
-  flex-grow: 0;
   width: calc(100% - 3rem);
   padding: 0 1.5rem;
   margin-bottom: 5px;
   border-bottom: 1px solid var(--light-border-color);
 }
 
+@media only screen and (max-width:470px) {
+  .tabWrapper {
+    display: flex;
+    width: calc(100% - 3rem);
+    margin-bottom: 5px;
+    border-bottom: 1px solid var(--light-border-color);
+    padding: 0;
+  }
+}
 
 .statistic {
   width: calc(100% - 3rem);

@@ -79,9 +79,9 @@ export default function Search({
           >
             {t('analytics.allTime')}
           </Button>
-          <div className={styles.mobileChildren}>
-            {children}
-          </div>
+        </div>
+        <div className={styles.mobileChildren}>
+          {children}
         </div>
       </div>
       <div className={styles.children}>

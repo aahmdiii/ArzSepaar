@@ -110,7 +110,7 @@ export default function TransactionTableData({ transactionList, onActionField })
               <Typography variant="xxSmallMedium" color={statusMode.colorStatus[item.status.toLowerCase()]}>
                 {isMobile ? (
                   <img
-                    width={25}
+                    width={17}
                     src={statusMode.imageStatus[item.status.toLowerCase()]}
                     alt={item.status}
                   />

@@ -10,8 +10,9 @@ import {
   MenuItem,
   Button,
   IconButton,
+  useMediaQuery,
 } from '@mui/material';
-import { styled } from '@mui/material/styles';
+import { styled, useTheme } from '@mui/material/styles';
 import PropTypes from 'prop-types';
 import { ReactComponent as ExportIcon } from '../../media/svg/green-download.svg';
 import ExportExcel from '../ExportExcel';
@@ -43,6 +44,8 @@ export default function FilterContainer({
   isLoadingPdf,
 }) {
   const { t } = useTranslation();
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const [openMenu, setOpenMenu] = useState(null);
 
   const openExport = (event) => {
@@ -105,7 +108,7 @@ export default function FilterContainer({
                 </Menu>
               </div>
             </div>
-            <StyledResult>
+            <StyledResult sx={{ display: isMobile ? 'none' : 'flex' }}>
               {t('global.resultFound')}
               &nbsp;
               {totalCount}

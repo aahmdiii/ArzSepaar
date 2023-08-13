@@ -1,10 +1,11 @@
-@import "src/styles/variables/mixins";
+@import "../../styles/variables/mixins.scss";
 @import "src/styles/variables/media";
 
 .top {
   @include small-down {
     @include smallMedium;
   }
+
   @include medium;
   @include none-selectable-text;
 
@@ -20,6 +21,7 @@
     @include small-down {
       @include medium;
     }
+
     @include mediumSemiBold;
 
     color: var(--text-color);
@@ -32,5 +34,28 @@
 
   &:not(:last-child) {
     margin-right: 1.2rem;
+  }
+}
+
+@media only screen and (max-width:470px) {
+  .top {
+    @include small-down {
+      @include smallMedium;
+    }
+
+    @include smallMedium;
+    @include none-selectable-text;
+
+    &.selected {
+      @include small-down {
+        @include medium;
+      }
+
+      @include smallSemiBold;
+      color: var(--text-color);
+      border-bottom: 2px solid var(--accent-color);
+      margin-right: 7px;
+      margin-left: 8px;
+    }
   }
 }

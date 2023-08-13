@@ -64,6 +64,11 @@ export default function BasicModal({
           open={open}
           onClose={handleClose}
           anchor="bottom"
+          PaperProps={{
+            sx: {
+              height: '70%',
+            },
+          }}
         >
           <div className={styles.tableContent} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div className={styles.title}>
@@ -74,16 +79,16 @@ export default function BasicModal({
               <IconClose />
             </Button>
           </div>
-          <table className={styles.tableContent}>
+          <div className={styles.tableContent}>
             {data.map((item) => (
-              <tr className={styles.items}>
-                <td className={`${styles.itemTitle} ${styles.font12Sb}`}>{item.title}</td>
-                <td>
+              <div className={styles.items}>
+                <div className={`${styles.itemTitle} ${styles.font12Sb}`}>{item.title}</div>
+                <div className={styles.itemValue}>
                   {item.value ? item.value : '-'}
-                </td>
-              </tr>
+                </div>
+              </div>
             ))}
-          </table>
+          </div>
         </Drawer>
       )}
     </div>

@@ -14,9 +14,10 @@ import {
   Typography,
   Button,
   IconButton,
+  useMediaQuery,
 } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import { styled } from '@mui/material/styles';
+import { styled, useTheme } from '@mui/material/styles';
 import { ToastContainer } from 'react-toastify';
 import TableDataInvoice from './components/TableDataInvoice';
 import BasicModal from '../../components/BasicModal';
@@ -79,6 +80,8 @@ const StyledText = styled('span')({
 
 export default function InvoiceTools() {
   const { t } = useTranslation();
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const titles = {
     id: t('invoiceTools.paymentId'),
     amount: t('invoiceTools.payPrice'),
@@ -408,7 +411,7 @@ export default function InvoiceTools() {
                         </MenuItem>
                       </Menu>
                     </div>
-                    <StyledResult>
+                    <StyledResult sx={{ display: isMobile ? 'none' : 'flex' }}>
                       {t('global.resultFound')}
                       &nbsp;
                       {listTable?.data.count}
