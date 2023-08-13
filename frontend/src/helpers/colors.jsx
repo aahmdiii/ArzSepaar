@@ -17,6 +17,7 @@ const colors = {
   alphaText: '#94A3B8',
   disableText: '#D2D3D7',
   red: '#F43F5E',
+  green600: '#D9F99D',
   green800: '#65A30D',
   menuItem: '#475569',
 };

@@ -1,10 +1,11 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import { Button, Box, Typography } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEye } from '@fortawesome/free-solid-svg-icons';
 import moment from 'moment/moment';
+import { useTranslation } from 'react-i18next';
 import { debounce } from 'lodash';
 import { toast } from 'react-toastify';
 import useMediaQuery from '@mui/material/useMediaQuery';
@@ -14,24 +15,64 @@ import CompletedImg from '../../../media/png/check-mark.png';
 import InCompletedImg from '../../../media/png/uncheck-mark.png';
 import TableList from '../../../components/TableData/dataTable';
 
-const TABLE_HEAD = [
-  { id: 'name', label: 'Reference', textAlign: 'center' },
-  { id: 'orderId', label: 'OrderId', textAlign: 'center' },
-  { id: 'amount', label: 'Amount', textAlign: 'center' },
-  { id: 'link', label: 'Invoice Link', textAlign: 'center' },
-  { id: 'created_at', label: 'Created At', textAlign: 'center' },
-  { id: 'action', label: 'Action', textAlign: 'center' },
-];
-
-const TABLE_HEAD_MOBILE = [
-  { id: 'name', label: 'Reference', textAlign: 'center' },
-  { id: 'amount', label: 'Amount', textAlign: 'center' },
-  { id: 'Created_at', label: 'Created at', textAlign: 'center' },
-  { id: 'action', label: 'Action', textAlign: 'center' },
-];
-
 export default function TableDataInvoice({ invoiceList, onActionField }) {
+  const { t } = useTranslation();
+  const [showNewInvoice, setShowNewInvoice] = useState({});
+  const TABLE_HEAD = [
+    { id: 'name', label: [t('global.reference')], textAlign: 'center' },
+    { id: 'orderId', label: [t('global.orderId')], textAlign: 'center' },
+    { id: 'amount', label: [t('global.amount')], textAlign: 'center' },
+    { id: 'link', label: [t('invoiceTools.invoicelink')], textAlign: 'center' },
+    { id: 'created_at', label: [t('invoiceTools.createdAt')], textAlign: 'center' },
+    { id: 'action', label: [t('global.action')], textAlign: 'center' },
+  ];
+
+  const TABLE_HEAD_MOBILE = [
+    { id: 'name', label: [t('global.reference')], textAlign: 'center' },
+    { id: 'amount', label: [t('global.amount')], textAlign: 'center' },
+    { id: 'Created_at', label: [t('invoiceTools.createdAt')], textAlign: 'center' },
+    { id: 'action', label: [t('global.action')], textAlign: 'center' },
+  ];
   const theme = useTheme();
+  useEffect(() => {
+    if (invoiceList) {
+      const updatedShowNewInvoice = {};
+      invoiceList.map((item, index) => {
+        const newIcon = (
+          <Box
+            sx={{
+              width: '35px',
+              marginLeft: '40px',
+              padding: '1px',
+              backgroundColor: 'green600.main',
+            }}
+          >
+            <Typography
+              variant="xxSmallMedium"
+              sx={{
+                color: '#65A30D',
+                borderRadius: '4px',
+              }}
+            >
+              New
+            </Typography>
+          </Box>
+        );
+        const newTime = new Date(item.created_at);
+        const createTime = newTime.getTime();
+        const newDate1 = new Date();
+        const newDateString = newDate1.getTime();
+        const oneDay = 24 * 60 * 60 * 1000;
+        const finalTime = newDateString - createTime;
+        if (finalTime > oneDay) {
+          updatedShowNewInvoice[index] = null;
+        } else {
+          updatedShowNewInvoice[index] = newIcon;
+        } return null;
+      });
+      setShowNewInvoice(updatedShowNewInvoice);
+    }
+  }, [invoiceList]);
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const validateString = (text) => {
     if (typeof text === 'string') {
@@ -72,10 +113,11 @@ export default function TableDataInvoice({ invoiceList, onActionField }) {
   return (
     <TableList headerListLabel={dataTableLabel()}>
       {invoiceList && (
-        invoiceList.map((item) => (
+        invoiceList.map((item, index) => (
           <TableRow key={item.id}>
             <TableCell align="center" size="small">
               {validateString(item.reference)}
+              {showNewInvoice[index]}
             </TableCell>
             <TableCell align="center" sx={{ display: isMobile ? 'none' : 'table-cell' }}>
               {validateString(item.order_id)}
@@ -97,7 +139,7 @@ export default function TableDataInvoice({ invoiceList, onActionField }) {
               </Box>
             </TableCell>
             <TableCell align="center">
-              { isMobile ? (
+              {isMobile ? (
                 <span>
                   {moment.utc(new Date(item.created_at).toISOString()).format('D MMM YYYY')}
                 </span>
@@ -105,7 +147,7 @@ export default function TableDataInvoice({ invoiceList, onActionField }) {
                 <span>
                   {moment.utc(new Date(item.created_at).toISOString()).format('D MMM YYYY, hh:mma')}
                 </span>
-              ) }
+              )}
 
             </TableCell>
             <TableCell align="center">
