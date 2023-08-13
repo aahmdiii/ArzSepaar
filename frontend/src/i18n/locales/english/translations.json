@@ -354,7 +354,8 @@
     "NewInvoiceLink": "New invoice link was successfully created.",
     "name_This field may not be blank.": "name: This field may not be blank.",
     "slug_This field may not be blank.": "slug: This field may not be blank.",
-    "slug_This value have been chosen by someone else, please pick another.": "slug: This value have been chosen by someone else, please pick another."
+    "slug_This value have been chosen by someone else, please pick another.": "slug: This value have been chosen by someone else, please pick another.",
+    "Amount_Ensure this value is less than or equal to 1000.": "Amount: Ensure this value is less than or equal to 1000."
   },
   "sidebar": {
     "start": "Start",
