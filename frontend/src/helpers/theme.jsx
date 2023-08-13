@@ -383,8 +383,6 @@ const customTheme = createTheme({
       styleOverrides: {
         root: {
           cursor: 'pointer',
-          fill: colors.white,
-          color: colors.menuItem,
           '&:hover': {
             color: colors.disableInputText,
             transitionProperty: 'color',

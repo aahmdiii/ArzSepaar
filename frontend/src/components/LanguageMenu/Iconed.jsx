@@ -29,7 +29,9 @@ export default function IconedLangMenu({ lang, setLang }) {
       <SvgIcon
         onClick={handleClick}
         component={Language}
+        sx={{ fill: 'none' }}
       />
+
       <Menu
         size="small"
         anchorEl={anchorEl}
