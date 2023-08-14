@@ -8,10 +8,10 @@ import { faEye } from '@fortawesome/free-solid-svg-icons';
 import moment from 'moment/moment';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/material/styles';
-import TableList from '../../../components/TableData/dataTable';
-import success from '../../../media/png/check-mark.png';
-import expired from '../../../media/png/uncheck-mark.png';
-import pending from '../../../media/png/pending-mark.png';
+import TableList from '../../../../components/TableData/dataTable';
+import success from '../../../../media/png/check-mark.png';
+import expired from '../../../../media/png/uncheck-mark.png';
+import pending from '../../../../media/png/pending-mark.png';
 
 const statusMode = {
   colorStatus: {

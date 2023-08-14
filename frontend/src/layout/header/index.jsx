@@ -2,11 +2,9 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { styled } from '@mui/material/styles';
 import {
-  AppBar, Button, IconButton, Toolbar, Typography,
+  AppBar, Button, IconButton, SvgIcon, Toolbar, Typography,
 } from '@mui/material';
-
 import { ReactComponent as MenuBtn } from '../../media/svg/menu-button-black.svg';
-import styles from '../../pages/Panel/PanelTopMenu/index.module.scss';
 
 const HEADER_MOBILE = 64;
 const HEADER_DESKTOP = 92;
@@ -51,7 +49,9 @@ export default function Header({ onOpenNav }) {
           </Typography>
         </div>
         <Button onClick={onOpenNav} sx={{ width: '1/6', height: '50%' }}>
-          <MenuBtn className={styles.menu} />
+          <SvgIcon sx={{ width: 40, height: 40, fill: 'black' }}>
+            <MenuBtn />
+          </SvgIcon>
         </Button>
       </StyledToolbar>
     </StyledRoot>

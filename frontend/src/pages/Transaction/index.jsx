@@ -9,7 +9,7 @@ import {
   Typography,
 } from '@mui/material';
 import moment from 'moment/moment';
-import Transactions from '../Panel/PanelContent/Transactions';
+import Transactions from './components/Transactions';
 import BasicModal from '../../components/BasicModal';
 import CustomSelect from '../../components/CustomSelect';
 import styles from './Index.madule.scss';
@@ -24,7 +24,7 @@ import {
 } from '../../media/svg/not-found-data.svg';
 import DateRangePicker from '../../components/DateRangePicker';
 import { shopsApi } from '../../services/_shops';
-import TransactionTableData from './components/TransactionTableData';
+import TransactionTableData from './components/Table/TransactionTableData';
 import FilterContainer from '../../components/FilterContainer';
 import DateField from '../../components/DateField';
 
