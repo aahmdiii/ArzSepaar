@@ -27,6 +27,7 @@ from django.db.models import (
     DateTimeField,
     DecimalField,
     F,
+    FloatField,
     ForeignKey,
     IntegerChoices,
     IntegerField,
@@ -67,6 +68,7 @@ from backend.srvs.gateway.gateway.api.exceptions import (
     PaymentNotConverted,
     ServiceUnavailable,
     TransferToBinanceNotFound,
+    UnderMinimumAcceptedAmount,
     WithdrawalAlreadyAccepted,
 )
 from backend.srvs.gateway.gateway.api.settings import (
@@ -77,6 +79,7 @@ from backend.srvs.gateway.gateway.api.settings import (
     FAKE_WALLET,
     HOOKER_QUEUE,
     INVOICE_EXPIRATION,
+    MIN_CONVERTABLE_AMOUNT,
     MOCK_TRANSACTION_DELAYED_RATE,
     PERCENTAGE_DECIMAL_PLACES,
     PERCENTAGE_MAX_DIGITS,
@@ -1064,10 +1067,6 @@ class TransactionRequest(BaseAbstractModel):
         return float(crypto_amount / (10 ** decimals))
 
     @property
-    def dust(self) -> bool:
-        return self.fee > self.amount
-
-    @property
     def calculated_fee(self) -> int:
         currency: Currency = self.currency
 
@@ -1092,6 +1091,10 @@ class TransactionRequest(BaseAbstractModel):
             if value == self.status:
                 status = name.upper()
         return status
+
+    @property
+    def dust(self) -> bool:
+        return self.fee > self.amount
 
 
 class PaymentManager(Manager):
@@ -1129,7 +1132,6 @@ class Payment(TransactionRequest):
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
     )
-    converted: BooleanField[bool] = BooleanField(default=False)
     objects = PaymentManager()
 
     @property
@@ -1287,14 +1289,27 @@ class Payment(TransactionRequest):
                     coin_code=self.currency.coin.code,
                     network_name=self.currency.network.native_coin.code,
                 )
+                conversion: Conversion = Conversion()
+                conversion.currency = self.currency
+                conversion.destination_currency = self.invoice.shop.auto_convert_destination_currency
+                conversion.amount = self.balance
+                conversion.status = TransactionRequest.Status.PENDING
+                conversion.type = TransactionRequest.Type.CONVERT
+                conversion.commission = 0
+                conversion.fee = 0
+                conversion.shop = self.invoice.shop
+                conversion.save()
+
                 transaction = {
                     "sender": self.address,
                     "receiver": receiver,
                     "amount": float(self.balance),
                     "currency": self.currency.name,
                     "private_key": self.private_key,
+                    "conversion_id": str(conversion.pk),
                 }
                 self.async_blockchain_client.send_binance_transaction(transaction)
+
             else:
                 transaction = {
                     "sender": self.address,
@@ -1304,17 +1319,6 @@ class Payment(TransactionRequest):
                     "private_key": self.private_key,
                 }
                 self.async_blockchain_client.send_transaction(transaction)
-
-    def convert(self):
-        if not self.transactions.filter(type=Transaction.Type.TRANSFER_TO_BINANCE).exists():
-            raise TransferToBinanceNotFound(detail="transfer to binance not found")
-
-        async_binance.convert(
-            payment_id=str(self.pk),
-            origin_coin_code=self.currency.coin.code,
-            destination_coin_code=self.invoice.shop.auto_convert_destination_currency.coin.code,
-            amount=float(self.balance / 10 ** self.currency.coin.decimals),
-        )
 
     def loan(self):
         if self.currency.native:
@@ -1356,6 +1360,24 @@ class Payment(TransactionRequest):
                 "private_key": self.private_key,
             }
             self.async_blockchain_client.send_transaction(transaction)
+
+    def under_amount(self) -> bool:
+        shop_currency: ShopCurrency = ShopCurrency.objects.get(
+            shop=self.invoice.shop,
+            currency=self.currency,
+        )
+        if not shop_currency.auto_convert:
+            return True
+
+        min_amount = (
+            (
+                (
+                    MIN_CONVERTABLE_AMOUNT * 10 ** PRICE_DECIMALS
+                ) / self.currency.coin.price
+            ) * 10 ** self.currency.coin.decimals
+        )
+
+        return min_amount > self.amount
 
     def save(self, *args, **kwargs):
         invoice: Invoice = self.invoice
@@ -1425,6 +1447,11 @@ class Payment(TransactionRequest):
                 raise DustTransaction(
                     f"your invoice amount should be more than network fee "
                     f"({self.standard_fee:.8f} {invoice.currency.coin.code})",
+                )
+            if self.under_amount():
+                raise UnderMinimumAcceptedAmount(
+                    f"Minimum accepted amount for this currency is "
+                    f"({MIN_CONVERTABLE_AMOUNT:.2f} USD)",
                 )
 
         super().save(*args, **kwargs)
@@ -1636,14 +1663,6 @@ class Payment(TransactionRequest):
 
         hooker.publish_hook(hook)
 
-    def binance_withdraw(self):
-        if not self.converted:
-            raise PaymentNotConverted(detail="transfer to binance not found")
-
-        async_binance.post_withdrawal(
-
-        )
-
 
 class Withdrawal(TransactionRequest):
     shop: ForeignKey[Shop] = ForeignKey(
@@ -1771,7 +1790,102 @@ class Withdrawal(TransactionRequest):
 
 
 class Conversion(TransactionRequest):
-    pass
+    converted: BooleanField[bool] = BooleanField(default=False)
+    converted_amount: FloatField[float] = FloatField(default=0)
+    binance_withdraw_id: CharField[float] = CharField(null=True)
+    destination_currency: ForeignKey[Currency] = ForeignKey(
+        to=Currency,
+        on_delete=RESTRICT,
+        db_index=True,
+    )
+    transfer_transaction: ForeignKey[Transaction] = ForeignKey(
+        to="Transaction",
+        on_delete=RESTRICT,
+        related_name="conversion",
+        null=True,
+    )
+    shop: ForeignKey[Shop] = ForeignKey(
+        to=Shop,
+        on_delete=RESTRICT,
+        related_name="conversions",
+        db_index=True,
+    )
+
+    def convert(self):
+        if not hasattr(self, "transfer_transaction"):
+            raise TransferToBinanceNotFound(detail="transfer to binance not found")
+
+        async_binance.convert(
+            conversion_id=str(self.pk),
+            origin_coin_code=self.currency.coin.code,
+            destination_coin_code=self.destination_currency.coin.code,
+            amount=float(self.amount / 10 ** self.currency.coin.decimals),
+        )
+
+    def binance_withdraw(self):
+        if not self.converted:
+            raise PaymentNotConverted(detail="transfer to binance not found")
+
+        async_binance.withdraw_and_update_conversion(
+            conversion_id=str(self.pk),
+            coin_code=self.destination_currency.coin.code,
+            native_coin_code=self.destination_currency.network.native_coin.code,
+            amount=float(self.converted_amount),
+            address=self.destination_currency.network.hot_wallet,
+
+        )
+
+    def verify_binance_withdraw(self):
+        async_binance.verify_withdraw(
+            withdraw_order_id=str(self.pk),
+
+        )
+
+    def create_binance_withdraw(
+        self,
+        receiver: str,
+        amount: float,
+        coin: str,
+        sender: str,
+        hash_: str,
+        time: str,
+        network: str,
+        fee: float,
+    ):
+        currency: Currency = Currency.objects.get(
+            coin__code=coin,
+            network__native_coin__code=network,
+        )
+
+        transaction: Transaction = Transaction()
+        transaction.sender = sender
+        transaction.receiver = receiver
+        transaction.currency = currency
+        transaction.amount = int(amount * 10 ** currency.coin.decimals)
+        transaction.fee = int(fee * 10 ** currency.coin.decimals)
+        transaction.transaction_hash = hash_
+        transaction.block_date = datetime.fromisoformat(time)
+        transaction.type = Transaction.Type.BINANCE_WITHDRAW
+        transaction.transaction_request = self
+        transaction.save()
+
+        withdraw_internal_transaction: InternalTransaction = InternalTransaction()
+        withdraw_internal_transaction.transaction = self.transfer_transaction
+        withdraw_internal_transaction.type = InternalTransaction.Type.Withdraw
+        withdraw_internal_transaction.currency = self.currency
+        withdraw_internal_transaction.amount = self.transfer_transaction.amount
+        withdraw_internal_transaction.shop = self.shop
+        withdraw_internal_transaction.save()
+
+        deposit_internal_transaction: InternalTransaction = InternalTransaction()
+        deposit_internal_transaction.transaction = transaction
+        deposit_internal_transaction.type = InternalTransaction.Type.Deposit
+        deposit_internal_transaction.currency = self.destination_currency
+        deposit_internal_transaction.amount = transaction.amount
+        deposit_internal_transaction.shop = self.shop
+        deposit_internal_transaction.save()
+
+        return transaction
 
 
 class Transaction(BaseAbstractModel):
@@ -1783,7 +1897,7 @@ class Transaction(BaseAbstractModel):
         MANUAL_TRANSFER: int = 5
         WITHDRAW: int = 6
         MANUAL_WITHDRAW: int = 7
-        TRANSFER_TO_BINANCE: int = 8
+        BINANCE_WITHDRAW: int = 8
 
     transaction_request: ForeignKey[TransactionRequest] = ForeignKey(
         TransactionRequest,
@@ -1832,7 +1946,7 @@ class Transaction(BaseAbstractModel):
             address = None
             if self.type in (self.Type.DEPOSIT, self.Type.LOAN):
                 address = self.receiver
-            elif self.type in (self.Type.TRANSFER, self.Type.REPAY, self.Type.TRANSFER_TO_BINANCE):
+            elif self.type in (self.Type.TRANSFER, self.Type.REPAY):
                 address = self.sender
 
             payment = get_object_or_404(

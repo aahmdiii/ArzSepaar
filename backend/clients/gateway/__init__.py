@@ -133,8 +133,14 @@ class GatewayClient:
     def transfer(self, payment_id: str) -> dict:
         return self.rest.post(url=f"payments/{payment_id}/transfer/")
 
-    def convert(self, payment_id: str) -> dict:
-        return self.rest.post(url=f"payments/{payment_id}/convert/")
+    def convert(self, conversion_id: str, transfer_id: str) -> dict:
+        result = self.rest.post(
+            url=f"conversions/{conversion_id}/convert/",
+            data={
+                "transfer_id": transfer_id,
+            },
+        )
+        return result
 
     def repay(self, payment_id: str) -> dict:
         return self.rest.post(url=f"payments/{payment_id}/repay/")
@@ -148,12 +154,27 @@ class GatewayClient:
     def create_repay(self, transaction: TimedTransaction) -> dict:
         return self._create_transaction(self.TransactionType.Repay, transaction)
 
-    def create_binance_transfer(self, transaction: HeightTransaction) -> dict:
-        return self._create_transaction(self.TransactionType.TRANSFER_TO_BINANCE, transaction)
+    def create_binance_withdraw(self, transaction: dict) -> dict:
+        new_transaction = self.rest.post(
+            url=f"conversions/{transaction['conversion_id']}/create-binance-withdraw/",
+            data=transaction,
+        )
+        return new_transaction
 
     def update_converted(self, payload):
         self.rest.post(
-            url=f"payments/{payload['payment_id']}/update-converted/",
+            url=f"conversions/{payload['conversion_id']}/update-converted/",
+            data={
+                "converted_amount": payload["amount"],
+            },
+        )
+
+    def update_binance_withdraw_id_and_verify(self, payload):
+        self.rest.post(
+            url=f"conversions/{payload['conversion_id']}/update-binance-withdraw-id-and-verify/",
+            data={
+                "binance_withdraw_id": payload["binance_withdraw_id"],
+            },
         )
 
     def create_block(self, block: Block) -> dict:
@@ -198,8 +219,8 @@ class GatewayClient:
         data = {"transaction_hash": transaction_hash}
         self.rest.post(url=url, data=data)
 
-    def binance_withdraw(self, payment_id):
-        return self.rest.post(url=f"payments/{payment_id}/binance-withdraw/")
+    def binance_withdraw(self, conversion_id):
+        return self.rest.post(url=f"conversions/{conversion_id}/binance-withdraw/")
 
 
 class AsyncGatewayClient:
@@ -243,10 +264,10 @@ class AsyncGatewayClient:
             },
         )
 
-    def create_binance_transfer_and_and_convert(self, transaction: TimedTransaction) -> None:
+    def create_transfer_and_convert_and_repay(self, transaction: dict) -> None:
         self.rabbit.publish(
             {
-                "function": "create_binance_transfer_and_and_convert",
+                "function": "create_transfer_and_convert_and_repay",
                 "payload": transaction,
             },
         )
@@ -275,13 +296,36 @@ class AsyncGatewayClient:
             },
         )
 
-    def create_convert_and_withdraw_from_binance(self, payment_id: str, amount: float) -> None:
+    def update_convert_and_withdraw_from_binance(self, conversion_id: str, amount: float) -> None:
         self.rabbit.publish(
             {
-                "function": "create_convert_and_withdraw_from_binance",
+                "function": "update_convert_and_withdraw_from_binance",
                 "payload": {
-                    "payment_id": payment_id,
+                    "conversion_id": conversion_id,
                     "amount": amount,
                 },
+            },
+        )
+
+    def update_conversion_binance_withdraw_id_and_verify_withdraw(
+        self,
+        binance_withdraw_id: str,
+        conversion_id: str,
+    ):
+        self.rabbit.publish(
+            {
+                "function": "update_conversion_binance_withdraw_id_and_verify_withdraw",
+                "payload": {
+                    "binance_withdraw_id": binance_withdraw_id,
+                    "conversion_id": conversion_id,
+                },
+            },
+        )
+
+    def create_binance_withdraw(self, transaction):
+        self.rabbit.publish(
+            {
+                "function": "create_binance_withdraw",
+                "payload": transaction,
             },
         )

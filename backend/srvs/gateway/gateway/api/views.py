@@ -54,6 +54,7 @@ from backend.srvs.gateway.gateway.api.filters import (
 from backend.srvs.gateway.gateway.api.models import (
     Block,
     Coin,
+    Conversion,
     Currency,
     Invoice,
     Network,
@@ -75,6 +76,11 @@ from backend.srvs.gateway.gateway.api.serializers import (
     BaseInvoiceSerializer,
     BlockSerializer,
     CoinSerializer,
+    ConversionUpdateBinanceWithdrawIdSerializer,
+    ConversionUpdateConvertedSerializer,
+    ConversionUpdateTransferTransactionSerializer,
+    ConversionSerializer,
+    CreateBinanceWithdrawSerializer,
     CurrencySerializer,
     EmptySerializer,
     InvoiceSerializer,
@@ -306,30 +312,101 @@ class PaymentViewSet(ModelViewSet):
         methods=["post"],
         detail=True,
         serializer_class=EmptySerializer,
-        url_path="convert",
+        url_path="repay",
     )
-    def convert(self, request: Request, pk=None) -> Response:
+    def repay(self, request: Request, pk=None) -> Response:
         _ = request
         del request
 
         payment: Payment = Payment.objects.get(pk=pk)
-        payment.convert()
+        payment.repay()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class ConversionViewSet(ModelViewSet):
+    queryset = Conversion.objects.all()
+    serializer_class = ConversionSerializer
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=ConversionUpdateTransferTransactionSerializer,
+        url_path="convert",
+    )
+    def convert(self, request: Request, pk=None) -> Response:
+        serializer = ConversionUpdateTransferTransactionSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        conversion: Conversion = Conversion.objects.get(pk=pk)
+
+        transfer_transaction = get_object_or_404(Transaction, pk=validated_data["transfer_id"])
+        conversion.transfer_transaction = transfer_transaction
+        conversion.save()
+
+        conversion.convert()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
     @action(
         methods=["post"],
         detail=True,
-        serializer_class=EmptySerializer,
+        serializer_class=ConversionUpdateConvertedSerializer,
         url_path="update-converted",
     )
     def update_converted(self, request: Request, pk=None) -> Response:
-        _ = request
-        del request
+        serializer = ConversionUpdateConvertedSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
 
-        payment: Payment = Payment.objects.get(pk=pk)
-        payment.converted = True
-        payment.save()
+        conversion: Conversion = Conversion.objects.get(pk=pk)
+        conversion.converted = True
+        conversion.converted_amount = validated_data["converted_amount"]
+        conversion.save()
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=ConversionUpdateBinanceWithdrawIdSerializer,
+        url_path="update-binance-withdraw-id-and-verify",
+    )
+    def update_binance_withdraw_id_and_verify(self, request: Request, pk=None) -> Response:
+        serializer = ConversionUpdateBinanceWithdrawIdSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        conversion: Conversion = Conversion.objects.get(pk=pk)
+        conversion.binance_withdraw_id = validated_data["binance_withdraw_id"]
+        conversion.save()
+
+        conversion.verify_binance_withdraw()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=CreateBinanceWithdrawSerializer,
+        url_path="create-binance-withdraw",
+    )
+    def create_binance_withdraw(self, request: Request, pk=None) -> Response:
+        serializer = CreateBinanceWithdrawSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        conversion: Conversion = Conversion.objects.get(pk=pk)
+        transaction = conversion.create_binance_withdraw(
+            receiver=validated_data["receiver"],
+            amount=validated_data["amount"],
+            coin=validated_data["coin"],
+            sender=validated_data["sender"],
+            hash_=validated_data["hash"],
+            time=validated_data["time"],
+            network=validated_data["network"],
+            fee=validated_data["fee"],
+
+        )
+        result_serializer = TransactionSerializer(instance=transaction)
+        return Response(status=status.HTTP_204_NO_CONTENT, data=result_serializer.data)
 
     @action(
         methods=["post"],
@@ -341,22 +418,8 @@ class PaymentViewSet(ModelViewSet):
         _ = request
         del request
 
-        payment: Payment = Payment.objects.get(pk=pk)
-        payment.binance_withdraw()
-        return Response(status=status.HTTP_204_NO_CONTENT)
-
-    @action(
-        methods=["post"],
-        detail=True,
-        serializer_class=EmptySerializer,
-        url_path="repay",
-    )
-    def repay(self, request: Request, pk=None) -> Response:
-        _ = request
-        del request
-
-        payment: Payment = Payment.objects.get(pk=pk)
-        payment.repay()
+        conversion: Conversion = Conversion.objects.get(pk=pk)
+        conversion.binance_withdraw()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 

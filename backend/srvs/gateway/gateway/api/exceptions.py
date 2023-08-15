@@ -120,3 +120,9 @@ class WithdrawalAlreadyAccepted(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "Withdraw request is currently being processed"
     default_code = "withdrawal_already_accepted"
+
+
+class UnderMinimumAcceptedAmount(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "under minimum accepted amount"
+    default_code = "under_minimum"

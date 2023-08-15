@@ -46,18 +46,18 @@ class BinanceClient:
 
     def post_withdrawal(
         self,
-        withdrawal_id: str,
-        currency_title: str,
-        network_title: str,
+        withdraw_order_id: str,
+        coin: str,
+        network: str,
         amount: float,
         address: str,
     ) -> dict:
         payload = {
-            "currency": currency_title,
-            "network": network_title,
+            "coin": coin,
+            "network": network,
             "amount": amount,
             "address": address,
-            "tracking_code": withdrawal_id,
+            "withdraw_order_id": withdraw_order_id,
         }
         try:
             result = self.rest.post(url="/withdraw/", data=payload)
@@ -67,9 +67,9 @@ class BinanceClient:
 
     def get_withdraw_details(
         self,
-        withdrawal_id: str,
+        withdraw_order_id: str,
     ):
-        url = f"/withdraw/{withdrawal_id}/"
+        url = f"/withdraw/{withdraw_order_id}/"
         try:
             result = self.rest.get(url=url)
             if "txId" not in result:
@@ -92,6 +92,24 @@ class BinanceClient:
         }
         try:
             result = self.rest.post(url="/order/", data=payload)
+        except (ConnectionError, HTTPError) as e:
+            raise BinanceConnectionError from e
+        return result
+
+    def convert(
+        self,
+        origin_coin_code: str,
+        destination_coin_code: str,
+        amount: float,
+    ) -> dict:
+        payload = {
+            "origin_coin_code": origin_coin_code,
+            "destination_coin_code": destination_coin_code,
+            "side": "SELL",
+            "quantity": amount,
+        }
+        try:
+            result = self.rest.post(url="/convert/", data=payload)
         except (ConnectionError, HTTPError) as e:
             raise BinanceConnectionError from e
         return result
@@ -145,6 +163,29 @@ class AsyncBinanceClient:
             },
         )
 
+    def withdraw_and_update_conversion(
+        self,
+        conversion_id: str,
+        coin_code: str,
+        native_coin_code: str,
+        amount: float,
+        address: str,
+    ) -> None:
+        payload = {
+            "coin_code": coin_code,
+            "native_coin_code": native_coin_code,
+            "amount": amount,
+            "address": address,
+            "conversion_id": conversion_id,
+        }
+
+        self.rabbit.publish(
+            {
+                "function": "withdraw_and_update_conversion",
+                "payload": payload,
+            },
+        )
+
     def convert_to_stable(
         self,
         user_id: str,
@@ -180,13 +221,13 @@ class AsyncBinanceClient:
 
     def convert(
         self,
-        payment_id: str,
+        conversion_id: str,
         origin_coin_code: str,
         destination_coin_code: str,
         amount: float,
     ) -> None:
         payload = {
-            "payment_id": payment_id,
+            "conversion_id": conversion_id,
             "origin_coin_code": origin_coin_code,
             "destination_coin_code": destination_coin_code,
             "amount": amount,
@@ -195,6 +236,17 @@ class AsyncBinanceClient:
         self.rabbit.publish(
             {
                 "function": "convert",
+                "payload": payload,
+            },
+        )
+
+    def verify_withdraw(self, withdraw_order_id: str):
+        payload = {
+            "withdraw_order_id": withdraw_order_id,
+        }
+        self.rabbit.publish(
+            {
+                "function": "verify_withdraw",
                 "payload": payload,
             },
         )

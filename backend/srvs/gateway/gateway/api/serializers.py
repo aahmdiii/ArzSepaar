@@ -31,6 +31,7 @@ from rest_framework.validators import UniqueValidator
 from backend.srvs.gateway.gateway.api.models import (
     Block,
     Coin,
+    Conversion,
     Currency,
     Invoice,
     Network,
@@ -336,6 +337,26 @@ class PaymentSerializer(BaseSerializer):
         ]
 
 
+class ConversionSerializer(BaseSerializer):
+    class Meta:
+        model = Conversion
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "currency",
+            "converted",
+            "converted_amount",
+            "binance_withdraw_id",
+            "destination_currency",
+            "transfer_transaction",
+            "shop",
+            "amount",
+            "status",
+            "fee",
+            "commission",
+            "type",
+        ]
+
+
 class TransactionSerializer(BaseSerializer):
     payment: UUIDField = UUIDField(source="transaction_request.payment.pk", read_only=True)
 
@@ -383,6 +404,29 @@ class BlockSerializer(BaseSerializer):
 
 class WithdrawalUpdateTransactionHashSerializer(Serializer):
     transaction_hash: CharField = CharField(required=True)
+
+
+class ConversionUpdateConvertedSerializer(Serializer):
+    converted_amount: FloatField = FloatField(required=True)
+
+
+class ConversionUpdateTransferTransactionSerializer(Serializer):
+    transfer_id: UUIDField = UUIDField(required=True)
+
+
+class ConversionUpdateBinanceWithdrawIdSerializer(Serializer):
+    binance_withdraw_id: CharField = CharField(required=True)
+
+
+class CreateBinanceWithdrawSerializer(Serializer):
+    receiver: CharField = CharField(required=True)
+    amount: FloatField = FloatField(required=True)
+    coin: CharField = CharField(required=True)
+    sender: CharField = CharField(required=True)
+    hash: CharField = CharField(required=True)
+    time: CharField = CharField(required=True)
+    network: CharField = CharField(required=True)
+    fee: FloatField = FloatField(required=True)
 
 
 # endregion

@@ -73,12 +73,15 @@ async def post_order(request: Request) -> Response:
 async def post_withdraw(request: Request) -> Response:
     body = await request.json()
     validated = WithdrawValidator(**body)
+    network = validated.network
+    if validated.network == "BNB":
+        network = "BSC"
     params = {
-        "coin": validated.currency,
-        "network": validated.network,
+        "coin": validated.coin,
+        "network": network,
         "amount": validated.amount,
         "address": validated.address,
-        "withdrawOrderId": validated.tracking_code,
+        "withdrawOrderId": validated.withdraw_order_id,
     }
     data = client.withdraw(**params)
     return JSONResponse(data)
@@ -87,7 +90,7 @@ async def post_withdraw(request: Request) -> Response:
 async def get_withdraw(request: Request) -> Response:
     validated = WithdrawDetailsValidator(**dict(request.path_params))
     params = {
-        "withdrawOrderId": validated.tracking_code,
+        "withdrawOrderId": validated.withdraw_order_id,
     }
 
     data = client.withdraw_history(**params)
@@ -96,6 +99,8 @@ async def get_withdraw(request: Request) -> Response:
         return JSONResponse(None, status_code=404)
 
     data = data[0]
+    if data["network"] == "BSC":
+        data["network"] = "BNB"
     return JSONResponse(data)
 
 
@@ -114,3 +119,42 @@ async def get_deposit_address(request: Request) -> Response:
 async def get_all_currencies(request: Request) -> Response:
     data = client.coin_info()
     return JSONResponse(data)
+
+
+async def post_convert(request: Request) -> Response:
+    body = await request.json()
+    validated = OrderValidator(**body)
+    params = {
+        "type": "MARKET",
+    }
+    if validated.origin_coin_code == "USDT":
+        params["symbol"] = f"{validated.destination_coin_code}USDT"
+        params["side"] = "BUY"
+        params["quoteOrderQty"] = validated.quantity
+        order = client.new_order(**params)
+        amount = float(order["executedQty"])
+    elif validated.destination_coin_code != "USDT":
+        params["symbol"] = f"{validated.origin_coin_code}USDT"
+        params["side"] = "SELL"
+        params["quantity"] = validated.quantity
+        mid_order = client.new_order(**params)
+
+        params["symbol"] = f"{validated.destination_coin_code}USDT"
+        params["side"] = "BUY"
+        params["quoteOrderQty"] = (float(mid_order["cummulativeQuoteQty"]) - float(mid_order["fills"][0]["commission"]))
+        order = client.new_order(**params)
+        amount = float(order["executedQty"])
+    else:
+        params["symbol"] = f"{validated.origin_coin_code}USDT"
+        params["side"] = "SELL"
+        params["quantity"] = validated.quantity
+        order = client.new_order(**params)
+        amount = float(order["cummulativeQuoteQty"])
+
+    commission = float(order["fills"][0]["commission"])
+
+    result = {
+        "symbol": params["symbol"],
+        "amount": amount - commission,
+    }
+    return JSONResponse(result)

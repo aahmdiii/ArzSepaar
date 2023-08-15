@@ -15,15 +15,15 @@ class OrderValidator(PydanticValidator):
 
 
 class WithdrawValidator(PydanticValidator):
-    currency: str
+    coin: str
     network: str
     amount: float
     address: str
-    tracking_code: str
+    withdraw_order_id: str
 
 
 class WithdrawDetailsValidator(PydanticValidator):
-    tracking_code: str
+    withdraw_order_id: str
 
 
 class DepositAddressValidator(PydanticValidator):

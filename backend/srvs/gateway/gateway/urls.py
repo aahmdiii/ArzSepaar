@@ -13,6 +13,7 @@ from rest_framework.routers import BaseRouter
 from backend.srvs.gateway.gateway.api.views import (
     BlockViewSet,
     CoinViewSet,
+    ConversionViewSet,
     CurrencyViewSet,
     InvoiceViewSet,
     NetworkViewSet,
@@ -55,6 +56,7 @@ private_router.register(r"coins", CoinViewSet, basename="_coins")
 private_router.register(r"invoices", InvoiceViewSet, basename="_invoices")
 private_router.register(r"currencies", CurrencyViewSet, basename="_currencies")
 private_router.register(r"payments", PaymentViewSet, basename="_payments")
+private_router.register(r"conversions", ConversionViewSet, basename="_conversions")
 private_router.register(r"withdrawals", WithdrawalViewSet, basename="_withdrawals")
 private_router.register(r"blocks", BlockViewSet, basename="_blocks")
 private_router.register(r"transactions", TransactionViewSet, basename="_transactions")

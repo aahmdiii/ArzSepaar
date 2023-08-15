@@ -1,3 +1,5 @@
+from time import sleep
+
 from backend.clients.binance import BinanceClient
 from backend.clients.gateway import (
     AsyncGatewayClient,
@@ -7,6 +9,7 @@ from backend.libs.rabbit import (
     RabbitAdapter,
 )
 from backend.srvs.binance_requestor.settings import (
+    AWAIT_DURATION,
     BINANCE_API_URL,
     BINANCE_REQUESTS_QUEUE,
     GATEWAY_REQUESTS_QUEUE,
@@ -38,9 +41,9 @@ def callback(request: Request):
         case "post_withdrawal":
             withdrawal: Withdrawal = request["payload"]
             binance.post_withdrawal(
-                withdrawal_id=withdrawal["withdrawal_id"],
-                network_title=withdrawal["network_title"],
-                currency_title=withdrawal["currency_title"],
+                withdraw_order_id=withdrawal["withdrawal_id"],
+                network=withdrawal["network_title"],
+                coin=withdrawal["currency_title"],
                 amount=withdrawal["amount"],
                 address=withdrawal["address"],
             )
@@ -100,25 +103,63 @@ def callback(request: Request):
         case "convert":
             payload = request["payload"]
 
-            result = binance.sell(
-                origin_coin_code=payload["origin_coin_code"],
-                destination_coin_code=payload["destination_coin_code"],
-                amount=payload["amount"],
-            )
-            log.info(f"Coin successfully convert  {result['clientOrderId']}")
             try:
-                gateway.create_convert_and_withdraw_from_binance(
-                    payment_id=payload["payment_id"],
-                    amount=order["amount"],
-
+                result = binance.convert(
+                    origin_coin_code=payload["origin_coin_code"],
+                    destination_coin_code=payload["destination_coin_code"],
+                    amount=payload["amount"],
                 )
-            except Exception as ex:
-                log.error(
-                    f"There was a problem while tried to send request to gateway. Please transfer_asset manually.{ex}",
-                )
-                return
+            except Exception as e:
+                log.error(f"Error binance.convert {e}")
+            log.info(f"Coin successfully convert  {result['symbol']}")
 
-            log.info(f"converted [{payload['amount']} {payload['origin_coin_code']} {payload['destination_coin_code']}]")
+            gateway.update_convert_and_withdraw_from_binance(
+                conversion_id=payload["conversion_id"],
+                amount=result["amount"],
+
+            )
+            log.info(
+                f"converted [{payload['amount']} {payload['origin_coin_code']} {payload['destination_coin_code']}]")
+        case "withdraw_and_update_conversion":
+            payload = request["payload"]
+            log.info(f"withdraw_and_update_conversion {payload}")
+            result = binance.post_withdrawal(
+                withdraw_order_id=payload["conversion_id"],
+                network=payload["native_coin_code"],
+                coin=payload["coin_code"],
+                amount=payload["amount"],
+                address=payload["address"],
+            )
+            gateway.update_conversion_binance_withdraw_id_and_verify_withdraw(
+                binance_withdraw_id=result["id"],
+                conversion_id=payload["conversion_id"],
+            )
+            log.info(f"Withdrawal {result}")
+        case "verify_withdraw":
+            payload = request["payload"]
+
+            log.info(f"verify_withdraw {payload}")
+
+            sleep(AWAIT_DURATION)
+            log.info(f"sleep {AWAIT_DURATION} for verify withdraw")
+
+            result = binance.get_withdraw_details(
+                withdraw_order_id=payload["withdraw_order_id"],
+            )
+            log.info(f"retrieve binance withraw data {result}")
+            transaction = {
+                "receiver": result["address"],
+                "amount": result["amount"],
+                "coin": result["coin"],
+                "sender": result["info"],
+                "hash": result["txId"],
+                "time": result["completeTime"],
+                "network": result["network"],
+                "fee": result["transactionFee"],
+                "conversion_id": payload["withdraw_order_id"],
+            }
+            gateway.create_binance_withdraw(transaction)
+            log.info(f"send to queue for create_binance_withdraw {transaction}")
 
 
 def main():

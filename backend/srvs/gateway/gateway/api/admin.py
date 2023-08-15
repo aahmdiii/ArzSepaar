@@ -20,6 +20,7 @@ from backend.srvs.gateway.gateway.api.exceptions import (
 from backend.srvs.gateway.gateway.api.models import (
     Block,
     Coin,
+    Conversion,
     Currency,
     InternalTransaction,
     Invoice,
@@ -27,6 +28,7 @@ from backend.srvs.gateway.gateway.api.models import (
     Payment,
     ReferralLink,
     Shop,
+    ShopCurrency,
     Transaction,
     TransactionRequest,
     User,
@@ -94,6 +96,21 @@ class ShopAdmin(admin.ModelAdmin):
     list_filter = ("active",)
     search_fields = ("name",)
     ordering = ("name",)
+
+
+@admin.register(ShopCurrency)
+class ShopCurrencyAdmin(admin.ModelAdmin):
+    list_display = (
+        "shop",
+        "currency",
+        "active",
+        "auto_convert",
+        "fee_paid_by_user",
+        "commission_paid_by_user",
+    )
+    list_filter = ("active", "auto_convert", "shop")
+    search_fields = ("shop__name",)
+    ordering = ("shop__name",)
 
 
 @admin.register(Coin)
@@ -169,7 +186,6 @@ class PaymentAdmin(admin.ModelAdmin):
         "repay_transactions",
         "manual_transfer",
         "update_status",
-        "convert_transactions",
     ]
 
     def deposit_link(self, obj: Payment):
@@ -266,16 +282,6 @@ class PaymentAdmin(admin.ModelAdmin):
             except InsufficientNativeCurrency:
                 pass
 
-    @admin.action(description="convert transactions")
-    def convert_transactions(self, request, queryset: QuerySet):
-        _ = request
-        del request
-        for payment in queryset:
-            try:
-                payment.convert()
-            except InsufficientNativeCurrency:
-                pass
-
     @admin.action(description="loan transactions")
     def loan_transactions(self, request, queryset: QuerySet):
         _ = request
@@ -336,6 +342,56 @@ class PaymentAdmin(admin.ModelAdmin):
 
         for payment in queryset:
             payment.save()
+
+
+@admin.register(Conversion)
+class ConversionAdmin(admin.ModelAdmin):
+    list_display = (
+        "converted",
+        "converted_amount",
+        "binance_withdraw_id",
+        "destination_currency",
+        "transfer_transaction",
+        "fee",
+    )
+    list_filter = ("currency", ("created_at", DateFieldListFilter))
+    search_fields = ("id",)
+    ordering = ("-created_at",)
+    actions = [
+        "convert_transactions",
+        "binance_withdraw",
+        "verify_binance_withdraw",
+    ]
+
+    @admin.action(description="convert transactions")
+    def convert_transactions(self, request, queryset: QuerySet):
+        _ = request
+        del request
+        for conversion in queryset:
+            try:
+                conversion.convert()
+            except InsufficientNativeCurrency:
+                pass
+
+    @admin.action(description="binance withdraw")
+    def binance_withdraw(self, request, queryset: QuerySet):
+        _ = request
+        del request
+        for conversion in queryset:
+            try:
+                conversion.binance_withdraw()
+            except InsufficientNativeCurrency:
+                pass
+
+    @admin.action(description="verify binance withdraw")
+    def verify_binance_withdraw(self, request, queryset: QuerySet):
+        _ = request
+        del request
+        for conversion in queryset:
+            try:
+                conversion.verify_binance_withdraw()
+            except InsufficientNativeCurrency:
+                pass
 
 
 @admin.register(Withdrawal)
@@ -583,8 +639,14 @@ class InternalTransactionAdmin(admin.ModelAdmin):
     def transaction_request_link(self, obj):
         if hasattr(obj.transaction.transaction_request, "payment"):
             return format_html(
-                f'<a href="/admin/api/payment/{obj.transaction.transaction_request.payment.pk}/">'
+                f'<a href="/api/payment/{obj.transaction.transaction_request.payment.pk}/">'
                 f'{obj.transaction.transaction_request.payment.pk}'
+                f'</a>',
+            )
+        if hasattr(obj.transaction.transaction_request, "conversion"):
+            return format_html(
+                f'<a href="/api/conversion/{obj.transaction.transaction_request.conversion.pk}/">'
+                f'{obj.transaction.transaction_request.conversion.pk}'
                 f'</a>',
             )
         return None

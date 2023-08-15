@@ -68,20 +68,21 @@ def callback(request: Request):
 
             log.info(f"Transaction has been send {result['tx_hash']}")
         case "send_binance_transaction":
-            transaction: PrivateTransaction = request["payload"]
+            data = request["payload"]
             _transaction = {
-                "sender": transaction["sender"],
-                "receiver": transaction["receiver"],
-                "amount": transaction["amount"],
-                "currency": transaction["currency"],
+                "sender": data["sender"],
+                "receiver": data["receiver"],
+                "amount": data["amount"],
+                "currency": data["currency"],
             }
             result = blockchain.send_transaction(
-                priv_key=transaction["private_key"],
+                priv_key=data["private_key"],
                 transaction=_transaction,
             )
             new_transaction = blockchain.get_transaction(result["tx_hash"])[0]
+            new_transaction = dict(new_transaction) | {"conversion_id": data["conversion_id"]}
 
-            gateway.create_binance_transfer_and_and_convert(
+            gateway.create_transfer_and_convert_and_repay(
                 transaction=new_transaction,
             )
             log.info(f"Binance transaction has been send {result['tx_hash']}")

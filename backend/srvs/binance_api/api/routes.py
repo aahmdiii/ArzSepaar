@@ -7,6 +7,7 @@ from backend.srvs.binance_api.api.endpoints import (
     get_ping,
     get_price,
     get_withdraw,
+    post_convert,
     post_order,
     post_withdraw,
 )
@@ -16,10 +17,11 @@ routes = [
     Route(path="/balance/", endpoint=get_balance, methods=["GET"]),
     Route(path="/price/", endpoint=get_price, methods=["GET"]),
     Route(path="/order/", endpoint=post_order, methods=["POST"]),
+    Route(path="/convert/", endpoint=post_convert, methods=["POST"]),
     Mount(
         path="/withdraw",
         routes=[
-            Route(path="/{tracking_code}/", endpoint=get_withdraw, methods=["GET"]),
+            Route(path="/{withdraw_order_id}/", endpoint=get_withdraw, methods=["GET"]),
             Route(path="/", endpoint=post_withdraw, methods=["POST"]),
         ],
     ),
