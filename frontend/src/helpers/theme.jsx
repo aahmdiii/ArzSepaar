@@ -47,6 +47,12 @@ const customTheme = createTheme({
     green600: {
       main: colors.green600,
     },
+    green900: {
+      main: colors.green900,
+    },
+    green500: {
+      main: colors.green500,
+    },
   },
   typography: {
     fontFamily: 'Montserrat, -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;',
@@ -87,6 +93,10 @@ const customTheme = createTheme({
     xxxSmall: {
       fontSize: '10px',
       fontWeight: '500',
+    },
+    xxxSmallSemiBold: {
+      fontSize: '10px',
+      fontWeight: '600',
     },
     xxSmallSemiBold: {
       fontSize: '12px',

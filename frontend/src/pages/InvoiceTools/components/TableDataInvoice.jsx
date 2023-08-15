@@ -41,17 +41,17 @@ export default function TableDataInvoice({ invoiceList, onActionField }) {
         const newIcon = (
           <Box
             sx={{
-              width: '35px',
-              marginLeft: '40px',
-              padding: '1px',
-              backgroundColor: 'green600.main',
+              display: 'flex',
+              justifyContent: 'center',
             }}
           >
             <Typography
-              variant="xxSmallMedium"
+              variant="xxxSmallSemiBold"
               sx={{
-                color: '#65A30D',
+                color: 'green900.main',
+                backgroundColor: 'green500.main',
                 borderRadius: '4px',
+                padding: '1px 4px',
               }}
             >
               New

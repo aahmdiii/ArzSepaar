@@ -355,7 +355,12 @@
     "name_This field may not be blank.": "name: This field may not be blank.",
     "slug_This field may not be blank.": "slug: This field may not be blank.",
     "slug_This value have been chosen by someone else, please pick another.": "slug: This value have been chosen by someone else, please pick another.",
-    "Amount_Ensure this value is less than or equal to 1000.": "Amount: Ensure this value is less than or equal to 1000."
+    "Amount_Ensure this value is less than or equal to 1000.": "Amount: Ensure this value is less than or equal to 1000.",
+    "Your withdraw has been sent": "Your withdraw has been sent",
+    "address_This field may not be blank.": "Address: This field may not be blank.",
+    "amount_A valid number is required.": "Amount: A valid number is required.",
+    "note_This field may not be blank.": "Note: This field may not be blank.",
+    "not enough currency": "not enough currency"
   },
   "sidebar": {
     "start": "Start",

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-  Box, Button, Checkbox, Divider, InputAdornment, TextField, Typography,
+  Box, Button, Checkbox, InputAdornment, TextField, Typography,
 } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import { useSelector } from 'react-redux';
@@ -14,7 +14,6 @@ import { setCommission, setThreshold } from '../../../apis';
 import { IMG } from '../../../helpers/images';
 import { ReactComponent as CheckIcon } from '../../../media/svg/check-icon.svg';
 import { ReactComponent as SquareIcon } from '../../../media/svg/square-icon.svg';
-import { ReactComponent as ArrowLeft } from '../../../media/svg/arrow-left.svg';
 import { shopsApi } from '../../../services/_shops';
 
 const CoinsStyle = styled('div')(() => ({
@@ -31,7 +30,7 @@ const CoinsContainerStyle = styled('div')(() => ({
   overflowY: 'auto',
 }));
 
-export default function HedgeFund({ setOpenHedgeFund }) {
+export default function HedgeFund() {
   const [status, setStatus] = useState(false);
   const [openModal, setOpenModal] = useState(false);
   const [data, setData] = useState([]);
@@ -144,17 +143,6 @@ export default function HedgeFund({ setOpenHedgeFund }) {
   }
   return (
     <Box>
-      <Box display="flex" alignItems="center" marginBottom="15px">
-        <Button variant="text" colorText="black" onClick={() => setOpenHedgeFund(false)}>
-          <ArrowLeft />
-          <Typography
-            variant="mediumSemiBold"
-          >
-            {t('setting.hedgeFundBack')}
-          </Typography>
-        </Button>
-      </Box>
-      <Divider />
       <ContentPage sx={{ mt: 3, paddingBottom: '15px' }}>
         <Box padding="15px 15px 0 15px">
           <Box display="flex" flexDirection="column">

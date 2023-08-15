@@ -17,6 +17,7 @@ import Payments from './pages/Invoice';
 import { shopsApi } from './services/_shops';
 import { setDefault, setShops } from './redux/app.slice';
 import ActivityIndicator from './components/LoadingPage';
+import HedgeFund from './pages/Settings/HedgeFund';
 
 export default function Router() {
   const dispatch = useDispatch();
@@ -53,6 +54,7 @@ export default function Router() {
         { path: 'setting/', element: <PanelContentSettings /> },
         { path: 'start/', element: <Start /> },
         { path: 'affiliate/', element: <Affiliate /> },
+        { path: 'hedge_fund/', element: <HedgeFund /> },
         { path: '*', element: <Navigate to="/404" replace /> },
       ],
     },

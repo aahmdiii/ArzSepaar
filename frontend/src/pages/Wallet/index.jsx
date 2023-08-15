@@ -2,23 +2,22 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@mui/material';
 import { useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 import style from './index.module.scss';
 import TableStatistics from './TableStatistics';
 import PanelContentWidget from '../../components/PanelContentWidget';
 import ArrowRight from '../../media/svg/green-arrow-right.svg';
 import Exchange from './Exchange';
 import Withdrawal from './Withdrawal';
-import HedgeFund from '../Settings/HedgeFund';
 import { shopsApi } from '../../services/_shops';
 
 export default function Wallet() {
   const { defaultShop } = useSelector((state) => state.app);
   const [open, setOpen] = useState(false);
   const [openWithdrawal, setOpenWithdrawal] = useState(false);
-  const [openHedgeFund, setOpenHedgeFund] = useState(false);
-
   const { mutate: getBalance, data: balances } = shopsApi.useGetBalance();
   const { t } = useTranslation();
+  const navigate = useNavigate();
 
   const {
     mutate: getTotalInvoiceSummary,
@@ -45,9 +44,6 @@ export default function Wallet() {
     if (openWithdrawal) {
       return <Withdrawal setOpenWithdrawal={setOpenWithdrawal} />;
     }
-    if (openHedgeFund) {
-      return <HedgeFund setOpenHedgeFund={setOpenHedgeFund} />;
-    }
     return (
       <div className={style.container}>
         <div className={style.widgetWrapper}>
@@ -62,7 +58,7 @@ export default function Wallet() {
           <div className={`${style.widgetDivider} display-small-up`} />
           <PanelContentWidget title={t('global.hedgeFund')} text={hedgeFund}>
             <div>
-              <Button variant="outlined" size="small" onClick={() => setOpenHedgeFund(true)}>
+              <Button variant="outlined" size="small" onClick={() => navigate('/hedge_fund')}>
                 {t('wallet.settings')}
                 <img className={style.image} src={ArrowRight} alt="ArrowRight" />
               </Button>

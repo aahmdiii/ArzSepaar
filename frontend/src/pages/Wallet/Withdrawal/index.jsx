@@ -53,14 +53,14 @@ export default function Withdrawal({ setOpenWithdrawal }) {
     }, {
       onError: (error) => {
         if (error.response.data.detail) {
-          notifyToast(error.response.data.detail, false);
+          notifyToast(`${t(`message.${error.response.data.detail}`)}`, false);
         } else {
           Object.keys(error.response.data).forEach((key) => {
-            notifyToast(`${key} ${error.response.data[key][0]}`, false);
+            notifyToast(`${t(`message.${key}_${error.response.data[key][0]}`)}`, false);
           });
         }
       },
-      onSuccess: () => notifyToast('Your withdraw has been sent', true),
+      onSuccess: () => notifyToast(`${t('message.Your withdraw has been sent')}`, true),
     });
   };
 
