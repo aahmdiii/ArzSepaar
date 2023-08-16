@@ -52,8 +52,8 @@ export default function DropDownMenu({
             key={Math.random()}
             type="button"
           >
-            {item.currency_name}
-            {item.currency_name === selectedItem && <img src={CheckMark} alt="check" width={17} height={17} />}
+            {item.value}
+            {item.value === selectedItem && <img src={CheckMark} alt="check" width={17} height={17} />}
           </button>
         ))}
       </div>
