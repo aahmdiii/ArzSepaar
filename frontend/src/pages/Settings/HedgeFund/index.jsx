@@ -4,13 +4,12 @@ import {
   Box, Button, Checkbox, InputAdornment, TextField, Typography,
 } from '@mui/material';
 import { styled } from '@mui/material/styles';
-import { useSelector } from 'react-redux';
 import { IoMdSearch } from 'react-icons/io';
+import { toast } from 'react-toastify';
 import { ContentPage } from '../../../components/Content';
 import ToggleSwitch from '../../Panel/PanelContent/ToggleSwitch';
 import Modals from '../../Panel/Modal';
 import CustomSelect from '../../../components/CustomSelect';
-import { setCommission, setThreshold } from '../../../apis';
 import { IMG } from '../../../helpers/images';
 import { ReactComponent as CheckIcon } from '../../../media/svg/check-icon.svg';
 import { ReactComponent as SquareIcon } from '../../../media/svg/square-icon.svg';
@@ -38,7 +37,6 @@ export default function HedgeFund() {
   const [coinList, setCoinList] = useState();
   const [currencyName, setCurrencyName] = useState();
   const [searchValue] = useState();
-  const { defaultShop } = useSelector((state) => state.app);
   const { t } = useTranslation();
 
   const { mutate: getCurrencies, data: currencies } = shopsApi.useGetCurrencies();
@@ -62,33 +60,42 @@ export default function HedgeFund() {
     setCoinList(coins);
   }, [currencies]);
 
+  const { mutate: updateCurrencies } = shopsApi.useUpdateCurrencies();
+
   const updateHedgeFund = (currencyId, auto, statusField) => {
-    setCommission(defaultShop.id, {
+    updateCurrencies({
       id: currencyId,
       [statusField]: !auto,
-    }).then((res) => {
-      /* eslint no-param-reassign: "error" */
-      const newList = list.filter((item) => {
-        if (item.id === res.data.id) {
-          item.auto_exchange = !item.auto_exchange;
-        }
-        return list;
-      });
-      setList(newList);
+    }, {
+      onSuccess: () => {
+        const newList = list.map((item) => {
+          if (item.id === currencyId) {
+            return {
+              ...item,
+              auto_convert: !item.auto_convert,
+            };
+          }
+          return item;
+        });
+        setList(newList);
+      },
     });
   };
+
+  const { mutate: updateThreshold } = shopsApi.useUpdateThreshold();
+
   const onChangeAutoConvertCurrency = (name) => {
     const selectedCoin = coinList.filter((item) => item.label === name && item.id);
-    setThreshold(defaultShop.id, {
+    updateThreshold({
       auto_convert_destination_currency: selectedCoin[0].id,
-    }).then((res) => {
-      if (res.status === 200) {
+    }, {
+      onSuccess: () => {
+        toast.success('Update Success');
         setCurrencyName(name);
-        // TODO: add toast to show success
-      }
-    }).catch((err) => {
-      // TODO: add toast to show err
-      console.log(err);
+      },
+      onError: (error) => {
+        toast.error(error.response.data.detail);
+      },
     });
   };
   const Counter = { item: 1 };
@@ -118,7 +125,7 @@ export default function HedgeFund() {
     }
     return (
       list.map((item) => {
-        if (item.auto_exchange === true) {
+        if (item.auto_convert === true) {
           return (
             <Box
               display="flex"
@@ -325,8 +332,8 @@ export default function HedgeFund() {
                             icon={<SquareIcon />}
                             checkedIcon={<CheckIcon />}
                             id={item.currency_name}
-                            checked={item.auto_exchange}
-                            onChange={() => updateHedgeFund(item.id, item.auto_exchange, 'auto_exchange')}
+                            checked={item.auto_convert}
+                            onChange={() => updateHedgeFund(item.id, item.auto_convert, 'auto_convert')}
                           />
                         </Box>
                       </CoinsStyle>

@@ -11,12 +11,7 @@ import ErrorScreen from '../../components/ErrorScreen';
 import ActivityIndicator from '../../components/LoadingPage';
 import { IMG } from '../../helpers/images';
 import 'react-toastify/dist/ReactToastify.min.css';
-import Error from '../../components/Error';
 import { PROVIDER_PAYMENT_METHODS } from '../../configs/consts';
-import {
-  generatePayment,
-}
-  from '../../apis';
 import styles from './index.module.scss';
 import { publicApi } from '../../services/_public';
 
@@ -66,25 +61,28 @@ export default function PaymentDetails() {
   useEffect(() => {
     setDataOrigin(orderInfo?.data.shop_currencies);
   }, [orderInfo]);
+  const { mutate: generateInvoicePayment } = publicApi.useGenerateInvoicePayment(id);
   const sendData = (item) => {
     if (!orderInfo.data?.shop_active) {
       notify('This shop is not active', false);
       return;
     }
-
     if (locked) return;
     setLock(true);
     const currency = {
       currency: item.currency_id,
     };
-    generatePayment(id, currency).then((res) => {
-      if (res.address) history(`/payments/${res.id}`);
-      else if (res.error) {
-        notify(Object.values(res.msg)[0], false);
-      } else {
-        notify(<Error errorData={res.data} />, false);
-      }
-      setLock(false);
+    generateInvoicePayment(currency, {
+      onSuccess: (response) => {
+        history(`/payments/${response.data.id}`);
+      },
+      onError: (error) => {
+        if (error.response.data.detail) {
+          notify(error.response.data.detail, false);
+        } else {
+          notify(Object.values(error.response.data.detail)[0], false);
+        }
+      },
     });
   };
 

@@ -4,13 +4,11 @@ import { Button } from '@mui/material';
 import { ToastContainer, toast } from 'react-toastify';
 import InputField from '../../../components/InputField';
 import Modal from '../../Panel/Modal';
-import { updateWithPass } from '../../../apis';
 import CompletedImg from '../../../media/png/check-mark.png';
 import UnCompletedImg from '../../../media/png/uncheck-mark.png';
 import styles from './index.module.scss';
 import { shopsApi } from '../../../services/_shops';
 import Profile from './Profile';
-import Error from '../../../components/Error';
 
 const notify = (title = 'New shop added', status = true) => toast(title, {
   icon: <img src={status ? CompletedImg : UnCompletedImg} alt="checkMark" />,
@@ -35,6 +33,8 @@ export default function General() {
     password = p;
   };
 
+  const { mutate: updateWithPassword } = shopsApi.useUpdatePassword();
+
   const onEditHandler = () => {
     if (locked) return;
 
@@ -44,18 +44,19 @@ export default function General() {
     p.password = password;
     setPassword('');
     setLock(true);
-    updateWithPass(p).then((res) => {
-      if (res?.status === 200) {
+    updateWithPassword(p, {
+      onSuccess: () => {
         getProfile();
         notify(`${selected.name} changed successfully`);
-      } else if (res.error) {
-        notify(res.msg, false);
         setLock(false);
-        return;
-      } else notify(<Error errorData={res.data} />, false);
-      setLock(false);
-      setModalOpen(false);
-      selected = '';
+        setModalOpen(false);
+        selected = '';
+      },
+      onError: (error) => {
+        console.log(error.response.data.detail, 'error');
+        notify(error.response.data.detail, false);
+        setLock(false);
+      },
     });
   };
 

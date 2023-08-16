@@ -6,12 +6,12 @@ import { toast } from 'react-toastify';
 import { useDispatch } from 'react-redux';
 import { setShops } from '../../../redux/app.slice';
 import 'react-toastify/dist/ReactToastify.min.css';
-import { createWithPass, getShops } from '../../../apis';
 import CompletedImg from '../../../media/png/check-mark.png';
 import InCompletedImg from '../../../media/png/uncheck-mark.png';
 import styles from './index.module.scss';
 import InputField from '../../../components/InputField';
 import Modal from '../Modal';
+import { shopsApi } from '../../../services/_shops';
 
 const notify = (title = 'New shop added', status = true) => toast(title, {
   icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
@@ -24,12 +24,14 @@ export default function NewShop({ setIsOpen, open }) {
   const [isLocked, setLock] = useState(false);
 
   const { t } = useTranslation();
-
+  const { mutate: getShops } = shopsApi.useGetShops();
   const getAllShops = () => {
-    getShops().then((res) => {
-      if (res.status === 200) dispatch(setShops(res.data.results));
+    getShops({}, {
+      onSuccess: (data) => dispatch(setShops(data.data.results)),
     });
   };
+
+  const { mutate: createWithPassword } = shopsApi.useCreateWithPassword();
 
   const AddShopHandler = () => {
     if (isLocked) return;
@@ -47,17 +49,18 @@ export default function NewShop({ setIsOpen, open }) {
       name: shopNameValue,
       password: shopPassword,
     };
-    createWithPass(sendData).then((res) => {
-      if (res?.status === 201) {
+    createWithPassword(sendData, {
+      onSuccess: () => {
+        console.log('ppppppppppppppppppp');
         notify();
         getAllShops();
-      } else if (res.error) {
-        notify(res.msg, false);
         setLock(false);
-        return;
-      } else notify(t('message.Couldnt create a new shop'), false);
-      setLock(false);
-      setIsOpen(false);
+        setIsOpen(false);
+      },
+      onError: () => {
+        notify('Can\'t add new shop. Try again!', false);
+        setLock(false);
+      },
     });
   };
   return (

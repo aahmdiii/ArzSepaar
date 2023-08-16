@@ -9,10 +9,6 @@ import ContainerBox from '../../../components/ContainerBox';
 import { IMG } from '../../../helpers/images';
 import RadioGroupSingleChoice from '../../../components/RadioGroupSingleChoice';
 import { AMOUNT_THRESHOLD } from '../../../configs/consts';
-import {
-  setCommission,
-  setThreshold,
-} from '../../../apis';
 import DropDownMenu from '../../Panel/PanelContent/DropDownMenu';
 import { shopsApi } from '../../../services/_shops';
 
@@ -44,24 +40,26 @@ export default function PaymentsSettings() {
   useEffect(() => {
     setCurrencyComList(currencies?.data);
   }, [defaultShop, change, currencies]);
-
+  const { mutate: updateThreshold } = shopsApi.useUpdateThreshold();
   function setOverPaid(data) {
-    setThreshold(defaultShop.id, data).then();
+    updateThreshold(data);
   }
 
   function setUnderPaid(data) {
-    setThreshold(defaultShop.id, data).then();
+    updateThreshold(data);
   }
 
+  const { mutate: updateCurrencies } = shopsApi.useUpdateCurrencies();
+
   const updatePaidUser = (currencyId, status, statusField) => {
-    setCommission(defaultShop.id, {
+    updateCurrencies({
       id: currencyId,
       [statusField]: !status,
-    }).then((response) => {
-      if (response.status === 200) {
+    }, {
+      onSuccess: () => {
         getCurrencies();
         setCurrencyComList(currencies?.data);
-      }
+      },
     });
   };
 

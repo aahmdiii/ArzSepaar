@@ -11,9 +11,7 @@ import ContainerBox from '../../../components/ContainerBox';
 import WithInputPopup from './WithInputPopup';
 import styles from './index.module.scss';
 import ChangePassword from './ChangePassword';
-import ProfilePic from '../../../media/png/shop-icon.png';
 import DropDownMenu from '../../Panel/PanelContent/DropDownMenu';
-import { generateToken } from '../../../apis';
 import { shopsApi } from '../../../services/_shops';
 import AlertPopup from '../../Account/General/AlertPopup';
 
@@ -26,6 +24,7 @@ export default function GeneralSettings() {
   const [fiat, setFiat] = useState();
   const [APIKeyPopup, showApiKeyPopup] = useState(false);
   const { mutate: getProfileInfo, data: profile } = shopsApi.useGetProfile();
+  const { mutate: generateReferrals } = shopsApi.useGenerateToken();
   const { t } = useTranslation();
   useEffect(() => {
     getProfileInfo();
@@ -34,9 +33,17 @@ export default function GeneralSettings() {
     ]);
   }, []);
 
-  const notify = (title = '', status = true) => toast(title, {
-    icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
-  });
+  const notify = (title = '', status = true) => {
+    if (status) {
+      toast.success(title, {
+        icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
+      });
+    } else if (!status) {
+      toast.error(title, {
+        icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
+      });
+    }
+  };
 
   const changeStatus = (i, editName = false) => {
     if (editName) setChangeName(true);
@@ -62,11 +69,12 @@ export default function GeneralSettings() {
 
   const recreateHandler = () => {
     showApiKeyPopup(false);
-    generateToken().then((res) => {
-      if (res.token) {
+    generateReferrals({}, {
+      onSuccess: () => {
         getProfileInfo();
-        notify('New API Key Created!');
-      }
+        notify('New API Key Created!', true);
+      },
+      onError: () => notify('New API Key not Created!', false),
     });
   };
   return (
@@ -110,27 +118,6 @@ export default function GeneralSettings() {
         >
           {t('global.edit')}
         </Button>
-        <div className={styles.shopTitle}>{t('setting.shopImage')}</div>
-        <div className={styles.shopCaption}>{t('setting.imageWillBeDisplayed')}</div>
-        <div className={styles.profileImage}>
-          <img
-            src={ProfilePic}
-            alt={`${defaultShop?.name}-profile`}
-            style={{
-              width: 80,
-              height: 80,
-              display: 'flex',
-              flexFlow: 'row nowrap',
-              marginBottom: '1rem',
-              border: '1px solid #c2c2c2',
-              borderRadius: 10,
-              backgroundColor: 'var(--background-color)',
-            }}
-          />
-          {/* <button type="button" className={styles.action}> */}
-          {/*  Upload another image */}
-          {/* </button> */}
-        </div>
       </ContainerBox>
       <ContainerBox
         title={t('setting.defaultCurrency')}

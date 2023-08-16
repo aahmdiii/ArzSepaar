@@ -4,7 +4,6 @@ import { useSelector } from 'react-redux';
 import { ToastContainer, toast } from 'react-toastify';
 import styles from './index.module.scss';
 import ContainerBox from '../../../components/ContainerBox';
-import { setCommission } from '../../../apis';
 import Modal from '../../Panel/Modal';
 import InputField from '../../../components/InputField';
 import { IMG } from '../../../helpers/images';
@@ -35,15 +34,17 @@ export default function CoinSettings() {
     setOther(currencies?.data.filter((item) => item.currency_stable === 'False' && item.currency_popular === 'False'));
   }, [defaultShop, currencies]);
 
+  const { mutate: updateCurrencies } = shopsApi.useUpdateCurrencies();
+
   const changeCoinStatus = (status, currencyId) => {
     // eslint-disable-next-line array-callback-return
     let newList = [];
     let newOtherList = [];
-    setCommission(defaultShop.id, {
+    updateCurrencies({
       id: currencyId,
       active: !status,
-    }).then((res) => {
-      if (res.request.status === 200) {
+    }, {
+      onSuccess: () => {
         toast.success('Success change Status coin');
         newList = enableds.filter((item) => {
           if (item.id === currencyId) {
@@ -63,27 +64,7 @@ export default function CoinSettings() {
         });
         setEnabled(newList);
         setOther(newOtherList);
-      }
-    });
-  };
-  const changeStableCoinStatus = (status, currencyId) => {
-    let newList = [];
-    setCommission(defaultShop.id, {
-      id: currencyId,
-      active: !status,
-    }).then((res) => {
-      if (res.request.status === 200) {
-        toast.success('Success change Status coin');
-        newList = enableds.filter((item) => {
-          if (item.id === currencyId) {
-            // eslint-disable-next-line no-param-reassign
-            item.active = !item.active;
-            return true;
-          }
-          return true;
-        });
-        setStable(newList);
-      }
+      },
     });
   };
   if (!pop && !stable && !other) return;
@@ -110,7 +91,7 @@ export default function CoinSettings() {
         <ConfigContainer
           title={t('setting.stableCoins')}
           list={stable}
-          changeCoinStatus={(active, id) => changeStableCoinStatus(active, id)}
+          changeCoinStatus={(active, id) => changeCoinStatus(active, id)}
           readOnly
         />
       )}

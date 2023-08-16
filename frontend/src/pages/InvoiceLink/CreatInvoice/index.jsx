@@ -5,7 +5,6 @@ import PropTypes from 'prop-types';
 import { toast } from 'react-toastify';
 import style from './index.module.scss';
 import DropDownMenu from '../../Panel/PanelContent/DropDownMenu';
-import { getCurrencies } from '../../../apis';
 import SearchBox from '../../../components/SearchBox';
 import CheckBox from '../../../components/CheckBox';
 import CompletedImg from '../../../media/png/check-mark.png';
@@ -32,17 +31,20 @@ export default function CreateInvoice({ setOpen }) {
       });
     }
   };
+
+  const { mutate: getCurrencie, data: currencie } = shopsApi.useGetCurrencies();
+
   const getCurrenciesData = () => {
-    getCurrencies().then((res) => {
-      const coins = res.map((prev) => ({ ...prev, value: prev.name }));
-      coins.unshift({ id: 0, value: 'All currencies', code: null });
-      setCurrencies(coins);
-    });
+    getCurrencie();
   };
   useEffect(() => {
     getCurrenciesData();
   }, []);
-
+  useEffect(() => {
+    const coins = currencie?.data.map((prev) => ({ ...prev, value: prev.name }));
+    if (coins) coins.unshift({ id: 0, value: 'All currencies', code: null });
+    setCurrencies(coins);
+  }, [currencie]);
   if (items.fee_paid_by_user === 'true') {
     items.fixed_rate = 'true';
   }

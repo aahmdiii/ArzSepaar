@@ -3,9 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '@mui/material';
 import ContainerBox from '../../../components/ContainerBox';
 import useWindowDimensions from '../../../helpers/windowDimensions';
-import { getSessions } from '../../../apis';
 import Table from './Table';
 import styles from './index.module.scss';
+import { shopsApi } from '../../../services/_shops';
 
 export default function Security() {
   const { t } = useTranslation();
@@ -30,13 +30,18 @@ export default function Security() {
     if (width > 480) setTableHead(tHead);
     else setTableHead(tHeadFiltered);
   }, [width]);
+  const { mutate: getSessions } = shopsApi.useGetSessions();
   useEffect(() => {
-    getSessions().then((res) => setData(res.results.map((i) => ({
-      ...i,
-      created_at: i.created_at.substring(0, 10),
-      location: `${t('account.unknown')}`,
-      status: `${t('account.successfulLogin')}`,
-    }))));
+    getSessions({}, {
+      onSuccess: (res) => {
+        setData(res.data.results.map((i) => ({
+          ...i,
+          created_at: i.created_at.substring(0, 10),
+          location: `${t('account.unknown')}`,
+          status: `${t('account.successfulLogin')}`,
+        })));
+      },
+    });
   }, []);
   return (
     <>

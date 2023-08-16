@@ -1,4 +1,3 @@
-/* eslint-disable */
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
@@ -6,7 +5,6 @@ import moment from 'moment';
 import ActivityIndicator from '../../components/LoadingPage';
 import Timer from './Timer';
 import 'react-toastify/dist/ReactToastify.min.css';
-import { getOrder } from '../../apis';
 import styles from './index.module.scss';
 import Expired from './Expired';
 import Pending from './Pending';
@@ -15,6 +13,7 @@ import Accordion from './Accordion';
 import StepperVertical from './StepperVertical';
 import { SOCIAL_ICONS } from '../../configs/consts';
 import FooterSocialWrapper from '../../components/MainFooter/FooterSocialWrapper';
+import { publicApi } from '../../services/_public';
 
 export default function Invoice() {
   const { id } = useParams();
@@ -29,31 +28,36 @@ export default function Invoice() {
       content: `After sending ${data.coin_code}(${data.network_name}) , you should wait for 3 confirmations of the blockchain. On average, one confirmation takes 10-60 minutes. As soon as the confirmation is received, amount will be sent to you account within 30 minutes - 3 hours.`,
     },
   ];
+  const { mutate: getPaymentsId } = publicApi.useGetPaymentsWidthId(id);
   useEffect(() => {
     setInterval(() => {
-      getOrder(id).then((res) => {
-        const date = moment(res.due_date);
-
-        setTimer({ fill: true, date });
-        setData(res);
-        if (res.error) {
-          setStatusErr(res.msg.status);
-        } else setStatusErr(200);
+      getPaymentsId({}, {
+        onSuccess: (res) => {
+          const date = moment(res.data.due_date);
+          setTimer({ fill: true, date });
+          setData(res.data);
+          setStatusErr(200);
+        },
+        onError: (error) => {
+          setStatusErr(error.msg.status);
+        },
       });
     }, 5000);
   }, []);
-  let timerComponent = <Timer
+  const timerComponent = (
+    <Timer
       timer={timer}
       setData={setData}
       setExp={setExpired}
       completedAt={data.completed_at}
-  />;
+    />
+  );
   if (statusErr === 0) return <ActivityIndicator />;
   let statusBox = <Pending data={data} timer={timerComponent} />;
 
-  if(data.status === 'Pending' ){
+  if (data.status === 'Pending') {
     <Pending data={data} />;
-  }else  if (data.status !== 'Expired' && data.status !== 'Confirming' && data.status !== 'Rejected') {
+  } else if (data.status !== 'Expired' && data.status !== 'Confirming' && data.status !== 'Rejected') {
     statusBox = <Successful />;
   } else if (data.status === 'Expired' || expired || data.status === 'Rejected') {
     statusBox = <Expired data={data} />;
@@ -76,23 +80,25 @@ export default function Invoice() {
               The address is valid for the specified period only
             </div>
             {timer.fill
-            &&
-            (
-                <div className={styles.timerSection}>
-                  <Timer
-                      timer={timer}
-                      setData={setData}
-                      setExp={setExpired}
-                      completedAt={data.completed_at}
-                  />
-                </div>
+            && (
+            <div className={styles.timerSection}>
+              <Timer
+                timer={timer}
+                setData={setData}
+                setExp={setExpired}
+                completedAt={data.completed_at}
+              />
+            </div>
             )}
             <div>
               <p>
                 <span style={{ fontWeight: 'bold' }}>Order Reference: </span>
                 { data.invoice_reference }
               </p>
-              <p><span style={{ fontWeight: 'bold' }}>Order description: </span>Premium subscription payment for my blog</p>
+              <p>
+                <span style={{ fontWeight: 'bold' }}>Order description: </span>
+                Premium subscription payment for my blog
+              </p>
             </div>
             <div className={styles.divider} style={{ marginTop: 20, marginBottom: 20 }} />
             <StepperVertical data={data} />

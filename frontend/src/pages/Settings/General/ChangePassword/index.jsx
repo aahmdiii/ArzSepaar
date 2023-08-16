@@ -5,14 +5,13 @@ import { toast } from 'react-toastify';
 import { useDispatch } from 'react-redux';
 import { setDefault, setShops } from '../../../../redux/app.slice';
 import 'react-toastify/dist/ReactToastify.min.css';
-import { getShops, updateWithPassShop } from '../../../../apis';
 import CompletedImg from '../../../../media/png/check-mark.png';
 import InCompletedImg from '../../../../media/png/uncheck-mark.png';
 import Button from '../../../../components/Button';
 import InputField from '../../../../components/InputField';
 import Modal from '../../../Panel/Modal';
 import styles from './index.module.scss';
-import Error from '../../../../components/Error';
+import { shopsApi } from '../../../../services/_shops';
 
 const notify = (title = '', status = true) => toast(title, {
   icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
@@ -26,17 +25,17 @@ export default function ChangePassword({
   const [shopName, setShopName] = useState('');
   const [isLocked, setLock] = useState(false);
   const { t } = useTranslation();
-
+  const { mutate: getShops } = shopsApi.useGetShops();
+  const { mutate: updateWithPasswordShops } = shopsApi.useUpdatePasswordShop();
   const getAllShops = () => {
-    getShops().then((res) => {
-      if (res.status === 200) {
-        dispatch(setShops(res.data.results));
-        const ShopDefault = res.data.results.find(({ id }) => id === defaultShop?.id);
+    getShops({}, {
+      onSuccess: (data) => {
+        dispatch(setShops(data.data.results));
+        const ShopDefault = data.data.results.find(({ id }) => id === defaultShop?.id);
         dispatch(setDefault(ShopDefault));
-      }
+      },
     });
   };
-
   const onStatusChange = () => {
     if (isLocked) return;
     setLock(true);
@@ -46,18 +45,17 @@ export default function ChangePassword({
       active: shopName ? shop.active : !shop.active,
       password: shopPassword,
     };
-
-    updateWithPassShop(sendData).then((res) => {
-      if (res?.status === 200) {
+    updateWithPasswordShops(sendData, {
+      onSuccess: () => {
         getAllShops();
         notify('Status changed successfully');
-      } else if (res.error) {
-        notify(res.msg, false);
+        setIsOpen(false);
         setLock(false);
-        return;
-      } else notify(<Error errorData={res.data} />, false);
-      setIsOpen(false);
-      setLock(false);
+      },
+      onError: (error) => {
+        notify(error.response.data.detail, false);
+        setLock(false);
+      },
     });
   };
 

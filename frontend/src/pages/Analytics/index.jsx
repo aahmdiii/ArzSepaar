@@ -19,7 +19,7 @@ export default function Analytics() {
   const { t } = useTranslation();
   const [type] = useState('Provider');
   const { mutate: getInvoice, data: invoice } = shopsApi.useGetTotalInvoiceSummary();
-  const [typeUnit, setTypeUnit] = useState('day');
+  const [typeUnit, setTypeUnit] = useState('month');
   const { defaultShop } = useSelector((state) => state.app);
   const [totalInvoice, setTotalInvoice] = useState([]);
   const [since, setSince] = useState('');

@@ -11,21 +11,23 @@ const baseUrl = process.env.REACT_APP_API_URL;
 
 export const GET_SHOPS = `${baseUrl}shops/`;
 
-function urlService(endpoint) {
+function urlServiceShops(endpoint) {
   return `${GET_SHOPS}${getShopId()}/${endpoint}/`;
 }
 
 export const shopsApi = {
-  useGetShops: () => useMutation('getShops', () => API_SERVICE.get(GET_SHOPS)),
-  useGetShopsWithId: () => useMutation('getShops', () => API_SERVICE.get(urlService())),
-  useGetBalance: () => useMutation('getBalance', () => API_SERVICE.get(urlService('balance'))),
-  useGetTotalInvoiceSummary: () => useMutation('getTotalInvoiceSummary', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/total-invoices-summary/`)),
+  useGetShops: () => useMutation('getShops', () => API_SERVICE.get(GET_SHOPS), {
+    onSuccess: (data) => data,
+    onError: (error) => error,
+  }),
+  useGetBalance: () => useMutation('getBalance', () => API_SERVICE.get(urlServiceShops('balance'))),
+  useGetTotalInvoiceSummary: () => useMutation('getTotalInvoiceSummary', () => API_SERVICE.get(urlServiceShops('total-invoices-summary'))),
   useGetProfile: () => useMutation('getProfile', () => API_SERVICE.get(`${baseUrl}profile/`)),
-  useGetAffiliateIncomes: () => useMutation('getAffiliateStats', ({ params } = {}) => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/affiliate-incomes/`, { params })),
-  useGetAffiliateReferrals: () => useMutation('getAffiliateStats', ({ params } = {}) => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/affiliate-referrals/`, { params })),
-  useGetCurrencies: () => useMutation('getCurrencies', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/currencies/?ordering=-created_at`)),
-  useGetAffiliateStats: () => useMutation('getAffiliateStats', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/affiliate-stats/`)),
-  useGetInvoices: () => useMutation('getInvoices', ({ params } = {}) => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/invoices/`, {
+  useGetAffiliateIncomes: () => useMutation('getAffiliateStats', ({ params } = {}) => API_SERVICE.get(urlServiceShops('affiliate-incomes'), { params })),
+  useGetAffiliateReferrals: () => useMutation('getAffiliateStats', ({ params } = {}) => API_SERVICE.get(urlServiceShops('affiliate-referrals'), { params })),
+  useGetCurrencies: () => useMutation('getCurrencies', () => API_SERVICE.get(urlServiceShops('currencies/?ordering=-created_at'))),
+  useGetAffiliateStats: () => useMutation('getAffiliateStats', () => API_SERVICE.get(urlServiceShops('affiliate-stats'))),
+  useGetInvoices: () => useMutation('getInvoices', ({ params } = {}) => API_SERVICE.get(urlServiceShops('invoices'), {
     params: {
       ...params,
       ordering: '-created_at',
@@ -34,7 +36,7 @@ export const shopsApi = {
     onSuccess: (data) => data,
     onError: (error) => error,
   }),
-  useGetTransactions: () => useMutation('getTransaction', ({ params } = {}) => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/payments/`, {
+  useGetTransactions: () => useMutation('getTransaction', ({ params } = {}) => API_SERVICE.get(urlServiceShops('payments'), {
     params: {
       ...params,
       ordering: '-created_at',
@@ -43,14 +45,15 @@ export const shopsApi = {
     onSuccess: (data) => data,
     onError: (error) => error,
   }),
-  useGetReferralLinks: () => useMutation('getReferralsLink', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/referral-links/`)),
-  useGetTotalInvoiceMonth: () => useMutation('getTotalInvoiceMonth', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/total-invoices-per-month/`)),
-  useGetTotalInvoiceDay: () => useMutation('getTotalInvoiceDay', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/total-invoices-per-month/`)),
-  useGetTotalInvoiceCurrency: () => useMutation('getTotalInvoiceCurrency', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/total-invoices-currency/`)),
-  useGetDefault: () => useMutation('getDefault', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/default/`)),
+  useGetReferralLinks: () => useMutation('getReferralsLink', () => API_SERVICE.get(urlServiceShops('referral-links'))),
+  useGetDefault: () => useMutation('getDefault', () => API_SERVICE.get(urlServiceShops('default'))),
+  useGetSessions: () => useMutation('getSessions', () => API_SERVICE.get(`${baseUrl}sessions/?shop=${getShopId()}`), {
+    onSuccess: (data) => data,
+    onError: (error) => error,
+  }),
   useGenerateWithdraw: () => useMutation(
     'postGenerateWithdraw',
-    (payload) => API_SERVICE.post(`${GET_SHOPS}${getShopId()}/generate-withdraw/`, payload),
+    (payload) => API_SERVICE.post(urlServiceShops('generate-withdraw'), payload),
     {
       onSuccess: (data) => data,
       onError: (error) => error,
@@ -58,29 +61,53 @@ export const shopsApi = {
   ),
   useGetNetworkPercentageAnalytics: () => useMutation(
     'GetNetworkPercentageAnalytics',
-    ({ params } = {}) => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/total-invoices-currency/`, { params }),
+    ({ params } = {}) => API_SERVICE.get(urlServiceShops('total-invoices-currency'), { params }),
   ),
   useGetTotalInvoicesPerDay: () => useMutation(
     'GetTotalInvoicesPerDay',
-    ({ params } = {}) => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/total-invoices-per-day/`, { params }, {
+    ({ params } = {}) => API_SERVICE.get(urlServiceShops('total-invoices-per-day'), { params }, {
       onSuccess: (data) => data,
     }),
   ),
   useGetTotalInvoicesPerMonth: () => useMutation(
     'GetTotalInvoicesPerMonth',
-    ({ params } = {}) => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/total-invoices-per-month/`, { params }, {
+    ({ params } = {}) => API_SERVICE.get(urlServiceShops('total-invoices-per-month'), { params }, {
       onSuccess: (data) => data,
     }),
   ),
   usePostGenerateInvoice: () => useMutation(
     'generateCreatInvoice',
-    (payload) => API_SERVICE.post(`${GET_SHOPS}${getShopId()}/generate-invoice/`, payload),
+    (payload) => API_SERVICE.post(urlServiceShops('generate-invoice'), payload),
     {
       onSuccess: (data) => data,
       onError: (error) => error,
     },
   ),
-  usePostGenerateReferrals: () => useMutation('generateReferrals', (payload) => API_SERVICE.post(`${GET_SHOPS}${getShopId()}/generate-referral-link/`, payload), {
+  usePostGenerateReferrals: () => useMutation('generateReferrals', (payload) => API_SERVICE.post(urlServiceShops('generate-referral-link'), payload), {
+    onSuccess: (data) => data,
+    onError: (error) => error,
+  }),
+  useGenerateToken: () => useMutation('generateReferrals', (payload) => API_SERVICE.post(`${baseUrl}profile/generate-token/`, payload), {
+    onSuccess: (data) => data,
+    onError: (error) => error,
+  }),
+  useUpdateCurrencies: () => useMutation('updateCurrencies', (payload) => API_SERVICE.patch(urlServiceShops('currencies'), payload), {
+    onSuccess: (data) => data,
+    onError: (error) => error,
+  }),
+  useUpdatePassword: () => useMutation('updateWithPassword', (payload) => API_SERVICE.post(`${baseUrl}profile/update-with-password/`, payload), {
+    onSuccess: (data) => data,
+    onError: (error) => error,
+  }),
+  useUpdatePasswordShop: () => useMutation('updateWithPasswordShop', (payload) => API_SERVICE.post(urlServiceShops('update-with-password'), payload), {
+    onSuccess: (data) => data,
+    onError: (error) => error,
+  }),
+  useUpdateThreshold: () => useMutation('updateThreshold', (payload) => API_SERVICE.patch(`${GET_SHOPS}${getShopId()}/`, payload), {
+    onSuccess: (data) => data,
+    onError: (error) => error,
+  }),
+  useCreateWithPassword: () => useMutation('createWithPassword', (payload) => API_SERVICE.post(`${baseUrl}shops/create-with-password/?shop=${getShopId()}/`, payload), {
     onSuccess: (data) => data,
     onError: (error) => error,
   }),

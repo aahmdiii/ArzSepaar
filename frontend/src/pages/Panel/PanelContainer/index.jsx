@@ -1,21 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
-import { getShops } from '../../../apis';
-import { setDefault, setShops } from '../../../redux/app.slice';
+import { useSelector } from 'react-redux';
 import ErrorScreen from '../../../components/ErrorScreen';
 import ActivityIndicator from '../../../components/LoadingPage';
 
 export default function PanelContainer({ children, className }) {
-  const dispatch = useDispatch();
   const { errorScreen } = useSelector((state) => state.temp);
-  const [loading, setLoading] = useState(true);
+  const [loading] = useState(true);
   const getAllShops = () => {
-    getShops().then((res) => {
-      dispatch(setShops(res.data.results));
-      const defShop = res.data.results.filter((i) => i.default === true)?.at(0);
-      dispatch(setDefault(defShop));
-      setLoading(false);
-    });
+    console.log('data');
   };
 
   useEffect(() => {

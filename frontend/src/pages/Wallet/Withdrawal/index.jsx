@@ -8,7 +8,7 @@ import {
   TextField,
   Skeleton,
 } from '@mui/material';
-import { toast } from 'react-toastify';
+import { toast, ToastContainer } from 'react-toastify';
 import { ReactComponent as ArrowLeft } from '../../../media/svg/arrow-left.svg';
 import CustomSelect from '../../../components/CustomSelect';
 import { ContentPage } from '../../../components/Content/index';
@@ -120,6 +120,7 @@ export default function Withdrawal({ setOpenWithdrawal }) {
 
   return (
     <Box>
+      <ToastContainer />
       <Box display="flex" alignItems="center" marginBottom="15px">
         <Button variant="text" colorText="black">
           <ArrowLeft />

@@ -3,12 +3,11 @@ import { useTranslation } from 'react-i18next';
 import PropTypes from 'prop-types';
 import { useDispatch } from 'react-redux';
 import { setDefault, setShops } from '../../../../redux/app.slice';
-import { getShops, updateWithPassShop } from '../../../../apis';
 import Button from '../../../../components/Button';
 import InputField from '../../../../components/InputField';
 import Modal from '../../../Panel/Modal';
 import styles from './index.module.scss';
-import Error from '../../../../components/Error';
+import { shopsApi } from '../../../../services/_shops';
 
 export default function WithInputPopup({
   setIsOpen,
@@ -24,18 +23,19 @@ export default function WithInputPopup({
   const [shopPassword, setShopPassword] = useState('');
   const [webhook, setWebhook] = useState(defaultInput);
   const [isLocked, setLock] = useState(false);
-
+  const { mutate: gerShops } = shopsApi.useGetShops();
   const getAllShops = () => {
-    getShops().then((res) => {
-      if (res.status === 200) {
-        dispatch(setShops(res.data.results));
-        const ShopDefault = res.data.results.find(({ id }) => id === shop?.id);
+    gerShops({}, {
+      onSuccess: (data) => {
+        dispatch(setShops(data.data.results));
+        const ShopDefault = data.data.results.find(({ id }) => id === shop?.id);
         dispatch(setDefault(ShopDefault));
-      }
+      },
     });
   };
 
   const { t } = useTranslation();
+  const { mutate: updateWithPasswordShops } = shopsApi.useUpdatePasswordShop();
 
   const onStatusChange = () => {
     if (isLocked) return;
@@ -47,18 +47,17 @@ export default function WithInputPopup({
       webhook_url: webhook,
       password: shopPassword,
     };
-
-    updateWithPassShop(sendData).then((res) => {
-      if (res.status === 200) {
+    updateWithPasswordShops(sendData, {
+      onSuccess: () => {
         getAllShops();
         notify('Callback URL changed successfully');
-      } else if (res.error) {
-        notify(Object.values(res.msg)[0][0], false);
+        setIsOpen(false);
         setLock(false);
-        return;
-      } else notify(<Error errorData={res.data} />, false);
-      setIsOpen(false);
-      setLock(false);
+      },
+      onError: (error) => {
+        notify(error.response.data.detail, false);
+        setLock(false);
+      },
     });
   };
 

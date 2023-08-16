@@ -6,7 +6,6 @@ import './index.css';
 import './styles/app.scss';
 import { BrowserRouter } from 'react-router-dom';
 import { Provider } from 'react-redux';
-import { ToastContainer } from 'react-toastify';
 import Router from './routes';
 import store from './redux/store';
 import customTheme from './helpers/theme';
@@ -18,7 +17,6 @@ root.render(
   <QueryClientProvider client={queryClient}>
     <ThemeProvider theme={customTheme}>
       <Provider store={store}>
-        <ToastContainer />
         <BrowserRouter>
           <Router />
         </BrowserRouter>

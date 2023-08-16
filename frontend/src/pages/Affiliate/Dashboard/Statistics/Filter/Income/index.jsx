@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { Box } from '@mui/material';
 import FilterContainer from '../../../../../../components/FilterContainer';
 import CustomInput from '../../../../../../components/CustomInput';
-import { getAffiliateIncomes } from '../../../../../../apis';
 import { shopsApi } from '../../../../../../services/_shops';
 
 export default function Income({
@@ -70,7 +69,6 @@ export default function Income({
       isLoadingPdf={isLoadingPdf}
       url={url}
       fileNme="Incomes"
-      dataExport={() => getAffiliateIncomes(inputValues.reference, inputValues.email)}
       closeFilter={closeFilter}
       totalCount={totalCount}
     >

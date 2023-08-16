@@ -5,7 +5,6 @@ import FilterContainer from '../../../../../../components/FilterContainer';
 import CustomInput from '../../../../../../components/CustomInput';
 import CustomSelect from '../../../../../../components/CustomSelect';
 import { LEVEL } from '../../../../../../configs/consts';
-import { getAffiliateReferrals } from '../../../../../../apis';
 import { shopsApi } from '../../../../../../services/_shops';
 
 export default function Referrals({
@@ -68,7 +67,6 @@ export default function Referrals({
       isLoadingPdf={isLoadingPdf}
       url={url}
       fileNme="Referrals"
-      dataExport={() => getAffiliateReferrals(inputValues.level, inputValues.referralsEmail)}
       closeFilter={closeFilter}
       totalCount={totalCount}
     >
