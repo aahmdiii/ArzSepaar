@@ -127,6 +127,8 @@ from backend.srvs.gateway.gateway.api.serializers import (
     UserSerializer,
     WithdrawalSerializer,
     WithdrawalUpdateTransactionHashSerializer,
+    SelfShopUpdateThresholdSerializer,
+    SelfShopUpdateDestinationCurrencySerializer,
 )
 from backend.srvs.gateway.gateway.api.settings import (
     COIN_MARKET_CAP_API_URL,
@@ -685,7 +687,6 @@ class SelfSessionViewSet(ReadOnlyModelViewSet):
 class SelfShopViewSet(
     RetrieveModelMixin,
     ListModelMixin,
-    UpdateModelMixin,  # TODO this should be removed asap
     GenericViewSet,
 ):
     permission_classes = [IsAuthenticated]
@@ -901,6 +902,54 @@ class SelfShopViewSet(
         # set selected shop to default
         shop.default = True
         shop.active = True
+        shop.save()
+
+        serializer = SelfShopSerializer(shop, many=False)
+        return Response(serializer.data)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=SelfShopUpdateThresholdSerializer,
+        url_path="update-threshold",
+    )
+    def update_threshold(self, request: Request, pk=None) -> Response:
+        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
+
+        serializer = SelfShopUpdateThresholdSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        underpaid_threshold = validated_data.get("underpaid_threshold")
+        overpaid_threshold = validated_data.get("overpaid_threshold")
+
+        if underpaid_threshold:
+            shop.underpaid_threshold = underpaid_threshold
+        if overpaid_threshold:
+            shop.overpaid_threshold = overpaid_threshold
+
+        shop.save()
+
+        serializer = SelfShopSerializer(shop, many=False)
+        return Response(serializer.data)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=SelfShopUpdateDestinationCurrencySerializer,
+        url_path="update-destination-currency",
+    )
+    def update_destination_currency(self, request: Request, pk=None) -> Response:
+        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
+
+        serializer = SelfShopUpdateDestinationCurrencySerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        shop.auto_convert_destination_currency = get_object_or_404(
+            Currency.objects.all(),
+            name=validated_data["currency_name"]
+        )
         shop.save()
 
         serializer = SelfShopSerializer(shop, many=False)

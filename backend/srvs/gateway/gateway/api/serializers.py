@@ -229,6 +229,11 @@ class BaseInvoiceSerializer(Serializer):
 
 # region Core
 class ShopSerializer(BaseSerializer):
+    auto_convert_destination_currency = CharField(
+        source="auto_convert_destination_currency.standard_name",
+        read_only=True
+    )
+
     class Meta:
         model = Shop
         fields = [
@@ -670,6 +675,27 @@ class SelfShopBalanceSerializer(Serializer):
 
 class SelfShopChangeStateSerializer(Serializer):
     active: BooleanField = BooleanField()
+
+
+class SelfShopUpdateThresholdSerializer(Serializer):
+    underpaid_threshold: DecimalField = DecimalField(
+        decimal_places=PERCENTAGE_DECIMAL_PLACES,
+        max_digits=PERCENTAGE_MAX_DIGITS,
+        min_value=0,
+        max_value=0.1,
+        required=False,
+    )
+    overpaid_threshold: DecimalField = DecimalField(
+        decimal_places=PERCENTAGE_DECIMAL_PLACES,
+        max_digits=PERCENTAGE_MAX_DIGITS,
+        min_value=0,
+        max_value=0.1,
+        required=False,
+    )
+
+
+class SelfShopUpdateDestinationCurrencySerializer(Serializer):
+    currency_name: CharField = CharField()
 
 
 class SelfShopPerDayDateFilterSerializer(Serializer):
