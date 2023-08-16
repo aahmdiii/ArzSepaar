@@ -33,7 +33,7 @@
   }
 
   &:not(:last-child) {
-    margin-right: 1.2rem;
+    margin-right: 1rem;
   }
 }
 
@@ -41,6 +41,7 @@
   .top {
     @include small-down {
       @include smallMedium;
+      margin-left: 4px;
     }
 
     @include smallMedium;
@@ -48,14 +49,16 @@
 
     &.selected {
       @include small-down {
-        @include medium;
+        @include smallSemiBold;
       }
 
       @include smallSemiBold;
       color: var(--text-color);
       border-bottom: 2px solid var(--accent-color);
-      margin-right: 7px;
-      margin-left: 8px;
+      margin-right: 3px;
+    }
+    &:not(:last-child) {
+      margin-right: .7rem;
     }
   }
 }

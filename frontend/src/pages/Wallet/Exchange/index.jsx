@@ -39,7 +39,7 @@ export default function Exchange({ setOpen }) {
               <Typography variant="largeBold" color="grayText.primary">
                 {t('wallet.chooseCryptocurrencyForSale')}
               </Typography>
-              <Box width="55%" marginTop="10px" marginBottom="5px">
+              <Box marginTop="10px" marginBottom="5px" sx={{ width: { xs: '70%', lg: '55%', md: '55%' } }}>
                 <CustomSelect value="" options={FIXED_RATE} />
               </Box>
               <Typography variant="xxSmallMedium" color="grayText.secondary">
@@ -51,7 +51,7 @@ export default function Exchange({ setOpen }) {
               <Typography variant="largeBold" color="grayText.primary">
                 {t('wallet.chooseCurrencyOfPurchase')}
               </Typography>
-              <Box width="55%" marginTop="10px" marginBottom="5px">
+              <Box marginTop="10px" marginBottom="5px" sx={{ width: { xs: '70%', lg: '55%', md: '55%' } }}>
                 <CustomSelect value="" options={FIXED_RATE} />
               </Box>
             </Box>
@@ -59,7 +59,7 @@ export default function Exchange({ setOpen }) {
               <Typography variant="largeBold" color="grayText.primary">
                 {t('wallet.sellPrice')}
               </Typography>
-              <Box width="55%" marginTop="10px" marginBottom="5px">
+              <Box marginTop="10px" marginBottom="5px" sx={{ width: { xs: '70%', lg: '55%', md: '55%' } }}>
                 <CustomInput placeHolder="0,00" />
               </Box>
             </Box>
@@ -67,7 +67,7 @@ export default function Exchange({ setOpen }) {
               <Typography variant="largeBold" color="grayText.primary">
                 {t('wallet.quantity')}
               </Typography>
-              <Box width="55%" marginTop="10px" marginBottom="5px">
+              <Box marginTop="10px" marginBottom="5px" sx={{ width: { xs: '70%', lg: '55%', md: '55%' } }}>
                 <CustomInput placeHolder="0,00" />
               </Box>
             </Box>

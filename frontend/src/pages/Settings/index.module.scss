@@ -5,6 +5,12 @@
 }
 
 .tabWrapper {
+  @include small-down {
+    overflow-x: scroll;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
   display: flex;
   flex-grow: 0;
   width: calc(100% - 3rem);

@@ -52,6 +52,9 @@
     }
 
     .item {
+      @include small-down {
+        margin: auto 6px;
+      }
       @include xxSmallMedium;
 
       display: flex;

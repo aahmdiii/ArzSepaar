@@ -97,7 +97,7 @@ export default function AccountShop() {
           {t('account.controlYourExistingShops')}
         </div>
         <div className={styles.button}>
-          <Button variant="contained" color="greenBtn" onClick={addNewShop}>
+          <Button variant="contained" color="greenBtn" onClick={addNewShop} sx={{ whiteSpace: 'nowrap', padding: '15px' }}>
             {t('global.addNewShop')}
           </Button>
         </div>

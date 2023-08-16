@@ -144,7 +144,7 @@ export default function Withdrawal({ setOpenWithdrawal }) {
               <Typography variant="largeBold" color="grayText.primary">
                 {t('wallet.ChooseCryptocurrency')}
               </Typography>
-              <Box width="55%" marginTop="10px" marginBottom="5px">
+              <Box marginTop="10px" marginBottom="5px" sx={{ width: { xs: '70%', lg: '55%', md: '55%' } }}>
                 {currencyList ? (
                   <CustomSelect
                     options={currencyList}
@@ -152,7 +152,7 @@ export default function Withdrawal({ setOpenWithdrawal }) {
                     onChange={(selectedCurrency) => withdrawDataChange('currency', selectedCurrency)}
                   />
                 ) : (
-                  <Skeleton variant="rectangular" animation="wave" height={35} sx={{ borderRadius: 2 }} />
+                  <Skeleton variant="rectangular" animation="wave" height={35} sx={{ width: { xs: '70%', lg: '55%', md: '55%' } }} />
                 )}
               </Box>
               <Typography variant="xxSmallMedium" color="grayText.secondary">
@@ -169,7 +169,7 @@ export default function Withdrawal({ setOpenWithdrawal }) {
               <Typography variant="largeBold" color="grayText.primary">
                 {t('wallet.walletAddress')}
               </Typography>
-              <Box width="55%" marginTop="10px" marginBottom="5px">
+              <Box marginTop="10px" marginBottom="5px" sx={{ width: { xs: '70%', lg: '55%', md: '55%' } }}>
                 <CustomInput
                   placeHolder={t('wallet.walletAddress')}
                   onChange={(value) => withdrawDataChange('address', value)}
@@ -184,7 +184,7 @@ export default function Withdrawal({ setOpenWithdrawal }) {
             <Typography variant="largeBold" color="grayText.primary">
               {t('global.amount')}
             </Typography>
-            <Box width="55%" marginTop="10px">
+            <Box marginTop="10px" sx={{ width: { xs: '70%', lg: '55%', md: '55%' } }}>
               <CustomInput placeHolder={t('wallet.withdrawalAmount')} onChange={(value) => withdrawDataChange('amount', value)} />
             </Box>
             <Typography variant="xxSmallMedium" color="grayText.secondary">
@@ -202,7 +202,7 @@ export default function Withdrawal({ setOpenWithdrawal }) {
             <Typography variant="largeBold" color="grayText.primary">
               {t('wallet.note')}
             </Typography>
-            <Box width="55%" marginTop="10px">
+            <Box width="55%" marginTop="10px" sx={{ width: { xs: '70%', lg: '55%', md: '55%' } }}>
               <TextField
                 variant="outlined"
                 placeholder={t('wallet.noteOptional')}

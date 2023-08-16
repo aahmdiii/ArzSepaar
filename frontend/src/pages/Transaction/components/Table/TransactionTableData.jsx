@@ -133,7 +133,7 @@ export default function TransactionTableData({ transactionList, onActionField })
             </TableCell>
             <TableCell align="center">
               {' '}
-              <Button onClick={() => handleEyeButtonClick(item)}>
+              <Button onClick={() => handleEyeButtonClick(item)} sx={{ marginTop: 0 }}>
                 <FontAwesomeIcon icon={faEye} color="#aadcac" />
               </Button>
             </TableCell>

@@ -58,13 +58,13 @@ export default function TableDataInvoice({ invoiceList, onActionField }) {
             </Typography>
           </Box>
         );
-        const newTime = new Date(item.created_at);
-        const createTime = newTime.getTime();
-        const newDate1 = new Date();
-        const newDateString = newDate1.getTime();
-        const oneDay = 24 * 60 * 60 * 1000;
-        const finalTime = newDateString - createTime;
-        if (finalTime > oneDay) {
+
+        const date = new Date(item.created_at).toISOString();
+        const firstTime = moment(date);
+        const current = new Date().toISOString();
+        const currentTime = moment(current);
+        const diffInDays = currentTime.diff(firstTime, 'days');
+        if (diffInDays > 0) {
           updatedShowNewInvoice[index] = null;
         } else {
           updatedShowNewInvoice[index] = newIcon;
@@ -152,7 +152,7 @@ export default function TableDataInvoice({ invoiceList, onActionField }) {
             </TableCell>
             <TableCell align="center">
               {' '}
-              <Button onClick={() => handleEyeButtonClick(item)}>
+              <Button onClick={() => handleEyeButtonClick(item)} sx={{ marginTop: 0 }}>
                 <FontAwesomeIcon icon={faEye} color="#aadcac" />
               </Button>
             </TableCell>

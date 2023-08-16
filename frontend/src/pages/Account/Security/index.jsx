@@ -21,6 +21,7 @@ export default function Security() {
   const tHeadFiltered = [
     { item: 'created_at', title: `${t('global.date')}` },
     { item: 'ip_address', title: `${t('account.IP')}` },
+    { item: 'status', title: `${t('global.status')}`, secondColor: 'success' },
   ];
   const [tableHead, setTableHead] = useState(tHead);
   const { width } = useWindowDimensions();

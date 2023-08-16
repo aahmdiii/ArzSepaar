@@ -124,10 +124,13 @@ export default function Nav({openNav, onCloseNav}) {
               </a>
             }
             {close ?
-              <button style={{ marginTop:'20px' }} onClick={() => setClose(!close)}>
-                <ArrowRight width="20px" color="#475569"/>
-              </button> :
-              <Button variant="text" colorText="black" onClick={() => setClose(!close)}>
+              <Box sx={{  display: {lg: 'block', xs: 'none'}}}>
+                <button style={{ marginTop:'20px' }} onClick={() => setClose(!close)}>
+                  <ArrowRight width="20px" color="#475569"/>
+                </button>
+              </Box>
+                :
+              <Button variant="text" colorText="black" onClick={() => setClose(!close)} sx={{  display: {lg: 'block', xs: 'none'}}}>
                 <ArrowLeft width="20px" color="#475569"/>
               </Button>
             }

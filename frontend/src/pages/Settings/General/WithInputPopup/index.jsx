@@ -16,7 +16,6 @@ export default function WithInputPopup({
   title,
   description,
   placeholder,
-  minWidth,
   notify,
   defaultInput,
   open,
@@ -67,7 +66,6 @@ export default function WithInputPopup({
     <div>
       <Modal
         setModalOpen={setIsOpen}
-        minWidth={minWidth}
         open={open}
         handleClose={() => setIsOpen(false)}
       >
@@ -94,7 +92,6 @@ WithInputPopup.propTypes = {
   title: PropTypes.string.isRequired,
   description: PropTypes.string.isRequired,
   placeholder: PropTypes.string.isRequired,
-  minWidth: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
   notify: PropTypes.oneOfType([PropTypes.any]).isRequired,
   defaultInput: PropTypes.oneOfType([PropTypes.any]).isRequired,
   open: PropTypes.func.isRequired,

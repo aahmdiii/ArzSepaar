@@ -46,7 +46,7 @@
 
 .dropDown {
   @include small-down {
-    width: 45%;
+    width: 70%;
   }
   width: 30%;
 }
@@ -58,6 +58,7 @@
 
 .commissionSection {
   padding: 0;
+  word-break: break-all;
 
   & > div:not(.divider):not(div:last-child) {
     padding: 15px 20px 0 20px;

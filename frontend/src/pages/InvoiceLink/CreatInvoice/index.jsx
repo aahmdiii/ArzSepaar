@@ -10,7 +10,6 @@ import SearchBox from '../../../components/SearchBox';
 import CheckBox from '../../../components/CheckBox';
 import CompletedImg from '../../../media/png/check-mark.png';
 import UnCompletedImg from '../../../media/png/uncheck-mark.png';
-import Error from '../../../components/Error';
 import { shopsApi } from '../../../services/_shops';
 
 export default function CreateInvoice({ setOpen }) {
@@ -22,9 +21,17 @@ export default function CreateInvoice({ setOpen }) {
   const [checkedFee, setCheckedFee] = useState(false);
   const [checkedCommission, setCheckedCommission] = useState(false);
   const [locked, setLock] = useState(false);
-  const InvoiceNotify = (title = 'New invoice added', status = true) => toast(title, {
-    icon: <img src={status ? CompletedImg : UnCompletedImg} alt="checkMark" />,
-  });
+  const InvoiceNotify = (title = 'New invoice added', status = true) => {
+    if (status) {
+      toast.success(title, {
+        icon: <img src={status ? CompletedImg : UnCompletedImg} alt="checkMark" />,
+      });
+    } else {
+      toast.error(title, {
+        icon: <img src={status ? CompletedImg : UnCompletedImg} alt="checkMark" />,
+      });
+    }
+  };
   const getCurrenciesData = () => {
     getCurrencies().then((res) => {
       const coins = res.map((prev) => ({ ...prev, value: prev.name }));
@@ -62,7 +69,10 @@ export default function CreateInvoice({ setOpen }) {
           setOpen(false);
         },
         onError: (error) => {
-          InvoiceNotify(<Error errorData={error.response.data} />, false);
+          Object.keys(error.response.data).forEach((key) => {
+            InvoiceNotify(`${key} ${error.response.data[key][0]}`, false);
+          });
+
           setLock(false);
         },
       },

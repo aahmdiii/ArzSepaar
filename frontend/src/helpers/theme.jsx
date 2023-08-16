@@ -5,7 +5,7 @@ const theme = createTheme();
 const customTheme = createTheme({
   breakpoints: {
     values: {
-      xs: 370,
+      xs: 250,
       sm: 600,
       md: 960,
       lg: 1280,
@@ -374,7 +374,7 @@ const customTheme = createTheme({
               fontSize: 11,
             },
             [theme.breakpoints.down(500)]: {
-              padding: 0,
+              padding: '16px 7px 16px 7px',
               paddingLeft: 1,
               fontSize: 10,
             },

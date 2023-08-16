@@ -184,7 +184,7 @@ export default function Statistics() {
         </Stack>
       );
     }
-    if (selectedTab === `${t('affiliate.referral')}` && listReferral?.data.results.length > 0 && !incomeLoading) {
+    if (selectedTab === `${t('affiliate.referrals')}` && listReferral?.data.results.length > 0 && !incomeLoading) {
       return (
         <Stack>
           <Pagination

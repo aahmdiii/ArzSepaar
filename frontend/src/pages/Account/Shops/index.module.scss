@@ -50,8 +50,10 @@
   }
 
   .cardWrapper {
+    @include small-only {
+      flex-wrap: wrap;
+    }
     @include small-down {
-      display: flex;
       flex-wrap: wrap;
     }
     background-color: var(--widgets-background-color);
@@ -61,6 +63,8 @@
     opacity: 1;
     padding: 20px;
     margin: 20px 0;
+    display: flex;
+    justify-content: space-between;
 
 
     .optionsWrapper {
@@ -71,7 +75,10 @@
 
       .option {
         @include small-down {
-          margin-left: 5px;
+          margin-left: 0;
+        }
+        @include extra-small {
+          margin-top: 5px;
         }
         display: inline-flex;
         align-items: center;

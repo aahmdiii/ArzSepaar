@@ -28,6 +28,9 @@
 }
 
 .bottom {
+  @include small-down {
+    flex-wrap: wrap;
+  }
   display: flex;
   padding: 15px;
   justify-content: space-between;
@@ -40,6 +43,9 @@
 }
 
 .bottomSection {
+  @include small-down {
+    width: 100%;
+  }
   width: 48%;
 }
 
@@ -50,5 +56,9 @@
 }
 
 .right {
+  @include small-down {
+    margin: 0;
+    margin-top: 20px;
+  }
   margin-left: 30px;
 }

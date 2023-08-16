@@ -491,7 +491,7 @@ export default function InvoiceTools() {
         hasDatePicker
         hasDateRange
       />
-      <ToastContainer hideProgressBar closeButton={false} />
+      <ToastContainer closeButton={false} />
     </div>
   );
 }

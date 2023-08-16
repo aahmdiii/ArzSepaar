@@ -46,6 +46,9 @@
 }
 
 .dropdown {
+  @include small-down {
+    width: 70%;
+  }
   width: 55%;
   margin-top: 10px;
 }

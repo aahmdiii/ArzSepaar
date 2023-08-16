@@ -10,7 +10,7 @@ import {
   InputLabel,
   FormControl,
 } from '@mui/material';
-import { toast, ToastContainer } from 'react-toastify';
+import { toast } from 'react-toastify';
 import { debounce } from 'lodash';
 import styles from './index.module.scss';
 import Modal from '../../Panel/Modal';
@@ -54,7 +54,7 @@ export default function ReferralLinks() {
     debounce(
       (text) => {
         navigator.clipboard.writeText(text);
-        notify(`${t('massage.link copied to clipboard')}`);
+        notify(`${t('message.link copied to clipboard')}`);
       },
       10000,
       { leading: true, trailing: false, maxWait: 10000 },
@@ -261,7 +261,6 @@ export default function ReferralLinks() {
             </Modal>
           )}
       </div>
-      <ToastContainer className={styles.toastContainer} hideProgressBar closeButton={false} />
       {showDetail && (<DetailRenderer />)}
     </>
   );

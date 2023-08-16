@@ -1,4 +1,9 @@
+@import "src/styles/variables/media";
+
 .container {
+  @include small-down {
+    margin-bottom: 5px;
+  }
   display: flex;
   flex-flow: row nowrap;
   align-items: center;

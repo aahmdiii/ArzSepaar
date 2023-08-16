@@ -177,6 +177,7 @@ export default function GeneralSettings() {
             size="medium"
             color="greenBtn"
             onClick={() => showApiKeyPopup(true)}
+            sx={{ display: { xs: 'none', lg: 'block' }, marginLeft: '10px' }}
           >
             {t('setting.createNewKey')}
           </Button>
@@ -191,6 +192,15 @@ export default function GeneralSettings() {
             {profile?.data[0].token}
           </span>
         </button>
+        <Button
+          variant="contained"
+          size="medium"
+          color="greenBtn"
+          onClick={() => showApiKeyPopup(true)}
+          sx={{ display: { xs: 'block', lg: 'none' } }}
+        >
+          {t('setting.createNewKey')}
+        </Button>
       </ContainerBox>
       {urlPopup && (
         <WithInputPopup

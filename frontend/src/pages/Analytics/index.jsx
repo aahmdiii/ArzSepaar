@@ -8,11 +8,11 @@ import {
   PROVIDER_ANALYTICS_OPTIONS,
 } from '../../configs/consts';
 import Search from './Search';
-import Statistic from './Statistic';
 import BoxMultiPercentage from './BoxMultiPercentage';
 import TotalAmount from './TotalAmount';
 import ChartComponent from './ChartCotainer';
 import { shopsApi } from '../../services/_shops';
+import TableStatistic from './TableStatistic';
 
 export default function Analytics() {
   const [selectedTab, setSelectedTab] = useState(PROVIDER_ANALYTICS_OPTIONS[0].value);
@@ -86,7 +86,7 @@ export default function Analytics() {
           <Search setSince={setSince} setUntil={setUntil} setTypeUnit={setTypeUnit} />
           <TotalAmount data={percentageData?.data} />
           <BoxMultiPercentage data={percentageData?.data} />
-          <Statistic data={percentageData?.data} />
+          <TableStatistic list={percentageData?.data} />
         </>
       );
     }

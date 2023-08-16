@@ -50,7 +50,7 @@
 
 .defaultCurrencyDropDownContainer {
   @include small-down {
-    width: 40%;
+    width: 90%;
   }
 
   width: 20%;
@@ -133,6 +133,7 @@
 .createAPIText {
   display: flex;
   flex-flow: column nowrap;
+  width: 75%;
 }
 
 .buttonFilled {}
@@ -147,6 +148,9 @@
 }
 
 .callBack {
+  @include small-down {
+    width: 90%;
+  }
   width: 60%;
   margin-bottom: 12px;
 }
