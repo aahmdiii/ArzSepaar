@@ -6,7 +6,7 @@ export default function BarChart({ xAxis, yAxis }) {
   const options = {
     grid: {
       show: true,
-      width: '90%',
+      width: '85%',
       height: '80%',
       top: '10%',
       left: '5%',
