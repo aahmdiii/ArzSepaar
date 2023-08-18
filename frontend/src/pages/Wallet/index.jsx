@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '@mui/material';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
+import { ToastContainer } from 'react-toastify';
 import style from './index.module.scss';
 import TableStatistics from './TableStatistics';
 import PanelContentWidget from '../../components/PanelContentWidget';
@@ -93,6 +94,7 @@ export default function Wallet() {
           </div>
           <TableStatistics data={balances?.data} />
         </div>
+        <ToastContainer closeButton={false} />
       </div>
     );
   }

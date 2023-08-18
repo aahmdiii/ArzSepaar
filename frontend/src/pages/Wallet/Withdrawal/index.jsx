@@ -60,7 +60,12 @@ export default function Withdrawal({ setOpenWithdrawal }) {
           });
         }
       },
-      onSuccess: () => notifyToast(`${t('message.Your withdraw has been sent')}`, true),
+      onSuccess: () => {
+        setOpenWithdrawal(false);
+        setTimeout(() => {
+          notifyToast(`${t('message.Your withdraw has been sent')}`, true);
+        }, 100);
+      },
     });
   };
 
