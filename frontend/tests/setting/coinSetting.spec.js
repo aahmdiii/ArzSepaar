@@ -1,5 +1,5 @@
 const { test, expect } = require('@playwright/test');
-const API_SERVICE_RESET = require("../config");
+import API_SERVICE_RESET from "../config";
 
 function coinSetting(name, coin) {
   test(name, async ({ page }) => {

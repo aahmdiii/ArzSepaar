@@ -25,6 +25,7 @@ export default function Modals({
   children,
   handleClose,
   className,
+  type,
 }) {
   return (
     <Modal
@@ -36,7 +37,7 @@ export default function Modals({
       <Box sx={style} className={className}>
         <div>
           <div
-            className={styles.modal}
+            className={type === 'hedgeFund' ? styles.hedgeFund : styles.modal}
             style={{ maxWidth: maxWidth || null, minWidth }}
           >
             <FontAwesomeIcon

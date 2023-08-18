@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import API_SERVICE_RESET from "../config";
 
-function newShop(name, password, text) {
+function newShop(name, password, text, type) {
   test(name, async ({ page }) => {
     await API_SERVICE_RESET.post('');
 
@@ -18,14 +18,21 @@ function newShop(name, password, text) {
     await page.getByPlaceholder('Your current password').click();
     await page.getByPlaceholder('Your current password').fill(password);
     await page.getByRole('button', { name: 'Create shop' }).click();
-    await expect(page.getByRole('alert')).toContainText(text);
+    if(type === 'error') {
+      await expect(page.getByText(text))
+        .toContainText(text, { timeout: 50000 });
+    }
+    else {
+      await expect(page.getByRole('alert')).toContainText(text, { timeout: 50000 });
+    }
   });
 }
 
 newShop('shopSuccessful', 'max', 'New shop added');
-newShop('shopError', '123', 'Couldn\'t create a new shop');
+newShop('shopError', '123', 'Can\'t add new shop. Try again!', 'error');
+newShop('shopErrorWithoutPass', '', 'Enter password', 'error');
 
-function editShop(name, password, text) {
+function editShop(name, password, text, type) {
   test(name, async ({ page }) => {
     await API_SERVICE_RESET.post('');
     test.setTimeout(1200000);
@@ -41,14 +48,20 @@ function editShop(name, password, text) {
     await page.getByPlaceholder('Your current password').click();
     await page.getByPlaceholder('Your current password').fill(password);
     await page.getByRole('button', { name: 'Submit' }).click();
-    await expect(page.getByRole('alert')).toContainText(text);
+    if(type === 'error') {
+      await expect(page.getByText(text))
+        .toContainText(text, { timeout: 50000 });
+    }
+    else {
+      await expect(page.getByRole('alert')).toContainText(text, { timeout: 50000 });
+    }
   });
 }
 
 editShop('editSuccessful', 'max', 'Status changed successfully');
-editShop('editError', '123', 'This action needs your valid password to be performed. Invalid password.');
+editShop('editError', '123', 'This action needs your valid password to be performed. Invalid password.', 'error');
 
-function activeShop(name, password, text) {
+function activeShop(name, password, text, type) {
   test(name, async ({ page }) => {
     await API_SERVICE_RESET.post('');
     test.setTimeout(1200000);
@@ -63,12 +76,18 @@ function activeShop(name, password, text) {
     await page.getByPlaceholder('Your current password').click();
     await page.getByPlaceholder('Your current password').fill(password);
     await page.getByRole('button', { name: 'Submit' }).click();
-    await expect(page.getByRole('alert')).toContainText(text);
+    if(type === 'error') {
+      await expect(page.getByText(text))
+        .toContainText(text, { timeout: 50000 });
+    }
+    else {
+      await expect(page.getByRole('alert')).toContainText(text, { timeout: 50000 });
+    }
   });
 }
 
 activeShop('activeSuccessful', 'max', 'Status changed successfully');
-activeShop('activeError', '123', 'This action needs your valid password to be performed. Invalid password.');
+activeShop('activeError', '123', 'This action needs your valid password to be performed. Invalid password.', 'error');
 
 function defaultShop() {
   test('default', async ({ page }) => {

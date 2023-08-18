@@ -51,10 +51,18 @@
 
   .cardWrapper {
     @include small-only {
-      flex-wrap: wrap;
+      flex-direction: column;
+      .button {
+        width: 50%;
+        text-align: left;
+      }
     }
     @include small-down {
       flex-wrap: wrap;
+      .button {
+        width: 100%;
+        text-align: left;
+      }
     }
     background-color: var(--widgets-background-color);
     overflow: hidden;
@@ -122,11 +130,10 @@
 .button {
   @include small-down {
     width: 50%;
-    justify-content: left;
+    text-align: left;
   }
   width: 25%;
-  display: flex;
-  justify-content: end;
+  text-align: right;
 }
 
 .toastContainer {

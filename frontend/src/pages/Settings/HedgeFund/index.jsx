@@ -27,6 +27,10 @@ const CoinsContainerStyle = styled('div')(() => ({
   marginTop: '20px',
   height: '300px',
   overflowY: 'auto',
+  '&::-webkit-scrollbar': {
+    display: 'none',
+  },
+  overflowX: 'hidden',
 }));
 
 export default function HedgeFund() {
@@ -245,8 +249,7 @@ export default function HedgeFund() {
             setModalOpen={setOpenModal}
             open={openModal}
             handleClose={() => setOpenModal(false)}
-            minWidth="800px"
-            maxWidth="1000px"
+            type="hedgeFund"
             id="modal"
           >
             <Box>
@@ -311,7 +314,9 @@ export default function HedgeFund() {
                       background = '#F8FAFC';
                     }
                     return (
-                      <CoinsStyle sx={{ backgroundColor: background }}>
+                      <CoinsStyle
+                        sx={{ backgroundColor: background }}
+                      >
                         <Box display="flex" alignItems="center">
                           <img
                             alt={item.currency_name}

@@ -232,7 +232,7 @@ export default function Withdrawal({ setOpenWithdrawal }) {
           <Typography variant="largeBold" color="grayText.primary" marginTop="20px">
             {t('wallet.youReceive')}
           </Typography>
-          <Typography variant="xLarge" color="grayText.alpha" marginTop="5px">
+          <Typography variant="xLarge" color="grayText.alpha" marginTop="5px" sx={{ wordBreak: 'break-all' }}>
             {validatePrice(withdrawData.amount - withdrawData.currency.currency_fee)}
             &nbsp;
             {withdrawData.currency.currency_name}

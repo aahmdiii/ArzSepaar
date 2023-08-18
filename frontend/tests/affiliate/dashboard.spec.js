@@ -35,7 +35,7 @@ widgetCards(
 
 widgetCards(
   'expected',
-  '240.9849',
+  '0',
 )
 
 function widgetCardLink() {

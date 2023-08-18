@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import API_SERVICE_RESET from "../config";
 
-function name(accountName, password, text, id) {
+function name(accountName, password, text, id, type) {
   test(accountName, async ({ page }) => {
     await API_SERVICE_RESET.post('');
     test.setTimeout(1200000);
@@ -20,11 +20,17 @@ function name(accountName, password, text, id) {
     await page.getByPlaceholder('Your current password').fill(password);
 
     await page.getByRole('button', { name: 'Save' }).click();
-    await expect(page.getByRole('alert')).toContainText(text, { timeout: 50000 });
+    if(type === 'error') {
+      await expect(page.getByText(text))
+        .toContainText(text, { timeout: 50000 });
+    }
+    else {
+      await expect(page.getByRole('alert')).toContainText(text, { timeout: 50000 });
+    }
   });
 }
 
-function emailPhoneCompany(name, edit, textInput, fill, pass, text, id) {
+function emailPhoneCompany(name, edit, textInput, fill, pass, text, id, type) {
   test(name, async ({ page }) => {
     await API_SERVICE_RESET.post('');
     test.setTimeout(1200000);
@@ -41,7 +47,13 @@ function emailPhoneCompany(name, edit, textInput, fill, pass, text, id) {
 
     await page.getByRole('button', { name: 'Save' }).click();
     await new Promise((r) => setTimeout(r, 5000));
-    await expect(page.getByRole('alert')).toContainText(text, { timeout: 50000 });
+    if(type === 'error') {
+      await expect(page.getByText(text))
+        .toContainText(text, { timeout: 50000 });
+    }
+    else {
+      await expect(page.getByRole('alert')).toContainText(text, { timeout: 50000 });
+    }
   });
 }
 
@@ -56,6 +68,7 @@ name(
   '1234',
   'This action needs your valid password to be performed. Invalid password.',
   '#nameButton',
+  'error',
   );
 
 emailPhoneCompany(
@@ -75,7 +88,8 @@ emailPhoneCompany(
   'max@zion.ae',
   '1234',
   'This action needs your valid password to be performed. Invalid password.',
-  '#emailButton'
+  '#emailButton',
+  'error',
 );
 
 emailPhoneCompany(
@@ -96,7 +110,8 @@ emailPhoneCompany(
   '0915',
   '1234',
   'This action needs your valid password to be performed. Invalid password.',
-  '#phoneButton'
+  '#phoneButton',
+  'error',
 );
 
 emailPhoneCompany(
@@ -116,5 +131,6 @@ emailPhoneCompany(
   'max',
   '123',
   'This action needs your valid password to be performed. Invalid password.',
-  '#companyButton'
+  '#companyButton',
+  'error',
 );

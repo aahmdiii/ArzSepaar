@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import API_SERVICE_RESET from "../config";
 
-function editShopName(name, pass, massage, fill, Placeholder, id) {
+function editShopName(name, pass, massage, fill, Placeholder, id, type) {
   test(name, async ({ page }) => {
     await API_SERVICE_RESET.post('');
     test.setTimeout(1200000);
@@ -19,7 +19,13 @@ function editShopName(name, pass, massage, fill, Placeholder, id) {
     await page.getByPlaceholder('Your current password').fill(pass);
     await page.getByRole('button', { name: 'Submit' }).click();
 
-    await expect(page.getByRole('alert')).toContainText(massage,{ timeout: 50000 });
+    if(type === 'error') {
+      await expect(page.getByText(massage))
+        .toContainText(massage, { timeout: 50000 });
+    }
+    else {
+      await expect(page.getByRole('alert')).toContainText(massage, { timeout: 50000 });
+    }
   });
 }
 
@@ -39,6 +45,7 @@ editShopName(
   'shop',
   'Your shop name',
   '#shopNameEdit',
+  'error'
 );
 
 editShopName(
@@ -57,6 +64,7 @@ editShopName(
   'https://www.google.com/',
   'http://www.example.com',
   '#callbackEdit',
+  'error'
 );
 
 editShopName(
@@ -66,6 +74,7 @@ editShopName(
   '',
   'http://www.example.com',
   '#callbackEdit',
+  'error'
 );
 
 function apiKey() {

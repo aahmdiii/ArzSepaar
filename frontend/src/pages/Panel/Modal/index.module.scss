@@ -52,6 +52,24 @@
   padding: 30px;
 }
 
+.hedgeFund {
+  @include small-down {
+    min-width: 290px;
+    max-width: 270px;
+  }
+  @include small-only {
+    min-width: 320px;
+    max-width: 270px;
+  }
+  @include medium-only {
+    min-width: 320px;
+    max-width: 270px;
+  }
+  min-width: 800px;
+  max-width: 1000px;
+  padding: 30px;
+}
+
 .closeBtn {
   cursor: pointer;
   color: #2c3e50;

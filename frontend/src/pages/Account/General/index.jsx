@@ -53,7 +53,6 @@ export default function General() {
         selected = '';
       },
       onError: (error) => {
-        console.log(error.response.data.detail, 'error');
         notify(error.response.data.detail, false);
         setLock(false);
       },
@@ -146,7 +145,7 @@ export default function General() {
           </div>
         </Modal>
       )}
-      <ToastContainer className={styles.toastContainer} hideProgressBar closeButton={false} />
+      <ToastContainer className={styles.toastContainer} hideProgressBar closeButton={false} id="toast" />
     </div>
   );
 }

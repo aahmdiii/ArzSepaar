@@ -33,5 +33,5 @@ function create(name, amount, alert) {
 }
 
 create('createSuccessfully', '100', 'New invoice link was successfully created');
-create('createError', '', 'Amount: This field is required.');
+create('createError', '', 'amount This field is required.');
 create('callBack', '100', 'webhook should not be empty');

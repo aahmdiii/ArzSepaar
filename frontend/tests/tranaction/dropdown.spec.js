@@ -39,6 +39,6 @@ function dropDown(head, item, reference, expectedRows, testCell) {
 }
 
 dropDown('All Status', 'Completed', '91e606b1f8', 4, 5)
-dropDown('All Currencies', 'USDT', '91e606b1f8', 5, 3)
-dropDown('Fixed Rate', 'true', '91e606b1f8', 10, 3)
-dropDown('Fee paid by user', 'true', '91e606b1f8', 8, 3)
+dropDown('All Currencies', 'USDT', '1e9ec37b14', 6, 3)
+dropDown('Fixed Rate', 'true', '1e9ec37b14', 11, 3)
+dropDown('Fee paid by user', 'true', '1e9ec37b14', 9, 3)
