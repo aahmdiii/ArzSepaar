@@ -55,7 +55,8 @@ export default function WithInputPopup({
         setLock(false);
       },
       onError: (error) => {
-        notify(error.response.data.detail, false);
+        if (error.response.data.detail) notify(error.response.data.detail, false);
+        if (error.response.data.webhook_url[0]) notify(error.response.data.webhook_url[0], false);
         setLock(false);
       },
     });

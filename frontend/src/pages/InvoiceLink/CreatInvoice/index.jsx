@@ -41,7 +41,7 @@ export default function CreateInvoice({ setOpen }) {
     getCurrenciesData();
   }, []);
   useEffect(() => {
-    const coins = currencie?.data.map((prev) => ({ ...prev, value: prev.name }));
+    const coins = currencie?.data.map((prev) => ({ ...prev, value: prev.currency_name }));
     if (coins) coins.unshift({ id: 0, value: 'All currencies', code: null });
     setCurrencies(coins);
   }, [currencie]);

@@ -1,6 +1,7 @@
 const colors = {
   white: '#fff',
   bgGray: '#f3f4f6',
+  gray100: '#EDEEF0',
   gray200: '#F5F5F5',
   gray300: '#E7E5E4',
   gray400: '#f8fafc',

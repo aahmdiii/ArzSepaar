@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-  Box, Button, Checkbox, InputAdornment, TextField, Typography,
+  Box, Button, Checkbox, CircularProgress, InputAdornment, TextField, Typography,
 } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import { IoMdSearch } from 'react-icons/io';
@@ -44,6 +44,11 @@ export default function HedgeFund() {
   const { t } = useTranslation();
 
   const { mutate: getCurrencies, data: currencies } = shopsApi.useGetCurrencies();
+  const {
+    mutate: updateCurrencies,
+    isLoading: updateCurrenciesLoading,
+  } = shopsApi.useUpdateCurrencies();
+  const { mutate: updateThreshold } = shopsApi.useUpdateThreshold();
 
   useEffect(() => {
     getCurrencies();
@@ -63,10 +68,9 @@ export default function HedgeFund() {
     ));
     setCoinList(coins);
   }, [currencies]);
-
-  const { mutate: updateCurrencies } = shopsApi.useUpdateCurrencies();
-
+  const [targetItem, setTargetItem] = useState();
   const updateHedgeFund = (currencyId, auto, statusField) => {
+    setTargetItem(currencyId);
     updateCurrencies({
       id: currencyId,
       [statusField]: !auto,
@@ -85,8 +89,6 @@ export default function HedgeFund() {
       },
     });
   };
-
-  const { mutate: updateThreshold } = shopsApi.useUpdateThreshold();
 
   const onChangeAutoConvertCurrency = (name) => {
     const selectedCoin = coinList.filter((item) => item.label === name && item.id);
@@ -138,7 +140,7 @@ export default function HedgeFund() {
               p={1}
               borderRadius={2}
               border={1}
-              borderColor="success.main"
+              borderColor="gray100.main"
             >
               <img
                 src={IMG[item.currency_name]}
@@ -151,6 +153,29 @@ export default function HedgeFund() {
         } return null;
       })
     );
+  }
+  function coinsCurrency() {
+    if (!status) {
+      return (
+        <Box
+          style={{
+            width: '50px',
+            height: '10px',
+            backgroundColor: '#D2D3D7',
+            borderRadius: '8px',
+            marginTop: '5px',
+          }}
+        />
+      );
+    }
+    if (status) {
+      return (
+        <Box>
+          <Typography variant="xxxLarge" color="primary">{currencyName}</Typography>
+        </Box>
+      );
+    }
+    return null;
   }
   return (
     <Box>
@@ -211,15 +236,9 @@ export default function HedgeFund() {
             >
               {t('setting.ChooseWhatCurrency')}
             </Typography>
-            <Box
-              style={{
-                width: '50px',
-                height: '10px',
-                backgroundColor: '#D2D3D7',
-                borderRadius: '8px',
-                marginTop: '5px',
-              }}
-            />
+            <Box display="flex" gap={2} mt={2} id="coinsToExchange">
+              {coinsCurrency()}
+            </Box>
           </Box>
           <Box marginTop="20px" display="flex" flexDirection="column">
             <Typography variant="largeBold" color="grayText.primary">
@@ -228,7 +247,7 @@ export default function HedgeFund() {
             <Typography variant="smallMedium" color="grayText.secondary" marginTop="5px">
               {t('setting.chooseCoins')}
             </Typography>
-            <Box display="flex" gap={2} mt={2} id="coinsToExchange">
+            <Box display="flex" flexWrap="wrap" gap={2} mt={2} id="coinsToExchange">
               {coinsExchange()}
             </Box>
           </Box>
@@ -330,16 +349,21 @@ export default function HedgeFund() {
                             {item.currency_name}
                           </Typography>
                         </Box>
-                        <Box>
-                          <Checkbox
-                            variant="transparent"
-                            disableRipple
-                            icon={<SquareIcon />}
-                            checkedIcon={<CheckIcon />}
-                            id={item.currency_name}
-                            checked={item.auto_convert}
-                            onChange={() => updateHedgeFund(item.id, item.auto_convert, 'auto_convert')}
-                          />
+                        <Box key={item.currency_name}>
+                          {updateCurrenciesLoading && targetItem === item.id ? (
+                            <CircularProgress size={25} />
+                          ) : (
+                            <Checkbox
+                              variant="transparent"
+                              disableRipple
+                              icon={<SquareIcon />}
+                              checkedIcon={<CheckIcon />}
+                              id={item.currency_name}
+                              checked={item.auto_convert}
+                              onChange={() => updateHedgeFund(item.id, item.auto_convert, 'auto_convert')}
+                              disabled={updateCurrenciesLoading}
+                            />
+                          )}
                         </Box>
                       </CoinsStyle>
                     );
