@@ -25,12 +25,6 @@ export default function NewShop({ setIsOpen, open }) {
 
   const { t } = useTranslation();
   const { mutate: getShops } = shopsApi.useGetShops();
-  const getAllShops = () => {
-    getShops({}, {
-      onSuccess: (data) => dispatch(setShops(data.data.results)),
-    });
-  };
-
   const { mutate: createWithPassword } = shopsApi.useCreateWithPassword();
 
   const AddShopHandler = () => {
@@ -51,11 +45,14 @@ export default function NewShop({ setIsOpen, open }) {
     };
     createWithPassword(sendData, {
       onSuccess: () => {
-        console.log('ppppppppppppppppppp');
         notify();
-        getAllShops();
-        setLock(false);
-        setIsOpen(false);
+        getShops({}, {
+          onSuccess: (response) => {
+            dispatch(setShops(response.data.results));
+            setLock(false);
+            setIsOpen(false);
+          },
+        });
       },
       onError: () => {
         notify('Can\'t add new shop. Try again!', false);
@@ -63,6 +60,7 @@ export default function NewShop({ setIsOpen, open }) {
       },
     });
   };
+
   return (
     <div>
       <Modal open={open} setModalOpen={setIsOpen} handleClose={() => setIsOpen(false)}>

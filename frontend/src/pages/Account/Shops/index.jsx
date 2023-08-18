@@ -105,7 +105,9 @@ export default function AccountShop() {
       <CardRenderer />
       <ToastContainer className={styles.toastContainer} hideProgressBar closeButton={false} />
       {newShopModalIsOpen
-        && <NewShop setIsOpen={setNewShopModalIsOpen} open={newShopModalIsOpen} />}
+        && (
+        <NewShop setIsOpen={setNewShopModalIsOpen} open={newShopModalIsOpen} />
+        )}
       {statusModalIsOpen
         && (
           <ChangePassword
