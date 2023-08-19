@@ -83,9 +83,11 @@ from backend.srvs.gateway.gateway.api.serializers import (
     ConversionUpdateConvertedSerializer,
     ConversionUpdateTransferTransactionSerializer,
     CreateBinanceWithdrawSerializer,
+    CreateConversionTransferSerializer,
     CreateTransactionBankDepositSerializer,
     CurrencySerializer,
     EmptySerializer,
+    GenerateConversionSerializer,
     InvoiceSerializer,
     NetworkSerializer,
     PaymentSerializer,
@@ -456,6 +458,31 @@ class ConversionViewSet(ModelViewSet):
             hash_=validated_data["hash"],
             time=validated_data["time"],
             network=validated_data["network"],
+            fee=validated_data["fee"],
+
+        )
+        result_serializer = TransactionSerializer(instance=transaction)
+        return Response(status=status.HTTP_204_NO_CONTENT, data=result_serializer.data)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=CreateConversionTransferSerializer,
+        url_path="create-conversion-transfer",
+    )
+    def create_conversion_transfer(self, request: Request, pk=None) -> Response:
+        serializer = CreateConversionTransferSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        conversion: Conversion = Conversion.objects.get(pk=pk)
+        transaction = conversion.create_transfer(
+            receiver=validated_data["receiver"],
+            amount=validated_data["amount"],
+            currency=validated_data["coin"],
+            sender=validated_data["sender"],
+            hash_=validated_data["hash"],
+            time=validated_data["time"],
             fee=validated_data["fee"],
 
         )
@@ -1270,6 +1297,32 @@ class SelfShopViewSet(
         request_serializer = SelfWithdrawalSerializer(instance=withdrawal)
 
         return Response(request_serializer.data)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        url_name="generate-conversion",
+        serializer_class=GenerateConversionSerializer,
+    )
+    def generate_conversion(self, request: Request, pk) -> Response:
+        shop = get_object_or_404(self.get_queryset(), pk=pk)
+        serializer = GenerateConversionSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+        currency: Currency = get_object_or_404(Currency, name=validated_data["currency"])
+        destination_currency: Currency = get_object_or_404(Currency, name=validated_data["destination_currency"])
+
+        conversion: Conversion = Conversion()
+        conversion.shop = shop
+        conversion.currency = currency
+        conversion.destination_currency = destination_currency
+        conversion.amount = (validated_data["amount"] * 10 ** currency.coin.decimals)
+        conversion.type = TransactionRequest.Type.MANUAL_CONVERT
+        conversion.save()
+
+        result_serializer = ConversionSerializer(instance=conversion)
+
+        return Response(status=HTTP_200_OK, data=result_serializer.data)
 
 
 # endregion

@@ -149,6 +149,23 @@ def callback(request: Request):
             transaction = request["payload"]
             gateway.create_binance_withdraw(transaction)
             log.info(f"create_binance_withdraw {transaction}")
+        case "create_conversion_transfer_and_convert":
+            try:
+                data = request["payload"]
+                transfer = gateway.create_conversion_transfer(data)
+                log.info(f"create conversion transfer f{transfer}")
+
+                gateway.convert(
+                    conversion_id=data["conversion_id"],
+                    transfer_id=transfer["id"],
+                )
+                log.info(f"transfer conversion {data['conversion_id']}")
+                log.info(f"{request['function']}: hash={transaction['hash']}")
+            except HTTPError as e:
+                if "transaction hash already exists" in e.strerror:
+                    log.warning(f"transaction already exists {transaction}")
+                    return
+                raise e
 
 
 def main():

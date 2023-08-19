@@ -56,6 +56,7 @@ from backend.clients.blockchain import AsyncBlockchainClient, BlockchainClient
 from backend.clients.extractor import AsyncExtractorClient
 from backend.clients.hooker import HookerClient
 from backend.srvs.gateway.gateway.api.exceptions import (
+    ConversionAlreadyAccepted,
     DuplicateInternalTransaction,
     DuplicateTransaction,
     DustTransaction,
@@ -993,7 +994,8 @@ class TransactionRequest(BaseAbstractModel):
         DONATION_PAYMENT: int = 5
         SUBSCRIBE_PAYMENT: int = 6
         CONVERT: int = 7
-        BANK_DEPOSIT = 8
+        MANUAL_CONVERT: int = 8
+        BANK_DEPOSIT = 9
 
     currency: ForeignKey[Currency] = ForeignKey(
         to=Currency,
@@ -1823,6 +1825,7 @@ class Conversion(TransactionRequest):
         related_name="conversions",
         db_index=True,
     )
+    accepted_at: DateTimeField[datetime] = DateTimeField(null=True)
 
     def convert(self):
         if not hasattr(self, "transfer_transaction"):
@@ -1896,6 +1899,76 @@ class Conversion(TransactionRequest):
         deposit_internal_transaction.save()
 
         return transaction
+
+    def accept(self, hot_wallet_address: str, hot_wallet_pk: str):
+        if self.accepted_at:
+            raise ConversionAlreadyAccepted
+
+        network_client: AsyncBlockchainClient = self.currency.network.async_blockchain_client
+
+        with db_transaction.atomic():
+            self.accepted_at = timezone.now()
+            self.save()
+
+            receiver: str = binance.get_deposit_address(
+                coin_code=self.currency.coin.code,
+                network_name=self.currency.network.native_coin.code,
+            )
+            transaction = {
+                "sender": hot_wallet_address,
+                "receiver": receiver,
+                "amount": float(self.amount),
+                "currency": self.currency.name,
+                "private_key": hot_wallet_pk,
+                "conversion_id": str(self.pk),
+            }
+            network_client.send_conversion_transaction(transaction)
+
+    def create_transfer(
+        self,
+        receiver: str,
+        amount: float,
+        currency: str,
+        sender: str,
+        hash_: str,
+        time: int,
+        fee: float,
+    ):
+        currency: Currency = Currency.objects.get(
+            name=currency,
+        )
+
+        transaction: Transaction = Transaction()
+        transaction.sender = sender
+        transaction.receiver = receiver
+        transaction.currency = currency
+        transaction.amount = int(amount)
+        transaction.fee = int(fee)
+        transaction.transaction_hash = hash_
+        transaction.block_date = datetime.fromtimestamp(time)
+        transaction.type = Transaction.Type.TRANSFER
+        transaction.transaction_request = self
+        transaction.save()
+
+        self.transfer_transaction = transaction
+        self.save()
+
+        return transaction
+
+    def save(self, *args, **kwargs):
+        if self._state.adding:
+            if self.type == TransactionRequest.Type.MANUAL_CONVERT:
+                self.status = TransactionRequest.Status.PENDING
+                balance = self.shop.balance(self.currency)
+                self.fee = self.calculated_fee * 2
+                self.commission = self.amount * self.shop.commission_rate
+                if (self.fee + self.commission) >= self.amount:
+                    raise DustTransaction
+
+                if self.amount > balance:
+                    raise InsufficientBalance
+
+        super().save(*args, **kwargs)
 
 
 class BankDeposit(TransactionRequest):

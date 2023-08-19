@@ -464,6 +464,16 @@ class CreateBinanceWithdrawSerializer(Serializer):
     fee: FloatField = FloatField(required=True)
 
 
+class CreateConversionTransferSerializer(Serializer):
+    receiver: CharField = CharField(required=True)
+    amount: FloatField = FloatField(required=True)
+    currency: CharField = CharField(required=True)
+    sender: CharField = CharField(required=True)
+    hash: CharField = CharField(required=True)
+    time: IntegerField = IntegerField(required=True)
+    fee: FloatField = FloatField(required=True)
+
+
 # endregion
 # region Provider
 class ProviderInvoiceSerializer(BaseInvoiceSerializer):
@@ -950,6 +960,15 @@ class SelfWithdrawalSerializer(ModelSerializer):
             "fee",
             "commission",
         ]
+
+
+class GenerateConversionSerializer(Serializer):
+    amount: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=8,
+    )
+    currency: CharField = CharField()
+    destination_currency: CharField = CharField()
 
 
 # endregion

@@ -120,3 +120,11 @@ class AsyncBlockchainClient:
                 "payload": transaction,
             },
         )
+
+    def send_conversion_transaction(self, transaction: dict) -> None:
+        self.rabbit.publish(
+            {
+                "function": "send_conversion_transaction",
+                "payload": transaction,
+            },
+        )

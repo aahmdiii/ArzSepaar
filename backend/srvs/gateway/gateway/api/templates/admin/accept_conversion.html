@@ -1,0 +1,35 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+    <form action="" method="post">
+        {% csrf_token %}
+        <h1 style="text-align: center;font-weight: bold;font-size:x-large">
+            Accept Conversion
+        </h1>
+        <h2 style="margin-top: 25px;margin-bottom: 25px">
+            Attention: After accepting the conversion request, the operation can not be undone.
+        </h2>
+        <div style="margin-left: 25px">
+            <p>
+                Amount: {{ conversion.standard_amount }}
+            </p>
+            <p>
+                Currency: <strong>{{ conversion.currency.name }}</strong>
+            </p>
+            <p>
+                Destination currency: {{ conversion.destination_currency.name }}
+            </p>
+            <p>
+                {{ conversion.currency.network.name }} Wallet Address: <input name="address" type="text"/>
+            </p>
+            <p>
+                {{ conversion.currency.network.name }} Wallet Encrypted Private Key: <input name="private_key"
+                                                                                            type="text"/>
+            </p>
+            <input name="_selected_action" type="hidden" value="{{ conversion.pk }}"/>
+            <input name="action" type="hidden" value="accept_conversion"/>
+            <input name="apply" type="submit" value="Submit"/>
+            <input name="cancel" type="submit" value="Cancel"/>
+        </div>
+    </form>
+{% endblock %}

@@ -128,6 +128,25 @@ def callback(request: Request):
                 log.error(
                     f"Error in save tx hash - withdraw id: [{withdrawal_id}] - tx hash: [{tx_hash}]",
                 )
+        case "send_conversion_transaction":
+            payload = request["payload"]
+            _transaction = {
+                "sender": payload["sender"],
+                "receiver": payload["receiver"],
+                "amount": payload["amount"],
+                "currency": payload["currency"],
+            }
+            result = blockchain.send_transaction(
+                priv_key=payload["private_key"],
+                transaction=_transaction,
+            )
+            new_transaction = blockchain.get_transaction(result["tx_hash"])[0]
+            new_transaction = dict(new_transaction) | {"conversion_id": payload["conversion_id"]}
+
+            gateway.create_conversion_transfer_and_convert(
+                transaction=new_transaction,
+            )
+            log.info(f"Binance transaction has been send {result['tx_hash']}")
 
 
 def main():

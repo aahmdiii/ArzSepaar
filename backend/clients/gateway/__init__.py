@@ -75,7 +75,6 @@ class GatewayClient:
         Loan = 2
         Transfer = 3
         Repay = 4
-        TRANSFER_TO_BINANCE = 8
 
     def _create_transaction(
         self,
@@ -147,6 +146,13 @@ class GatewayClient:
 
     def create_transfer(self, transaction: TimedTransaction) -> dict:
         return self._create_transaction(self.TransactionType.Transfer, transaction)
+
+    def create_conversion_transfer(self, transaction: dict) -> dict:
+        new_transaction = self.rest.post(
+            url=f"conversions/{transaction['conversion_id']}/create-conversion-transfer/",
+            data=transaction,
+        )
+        return new_transaction
 
     def create_loan(self, transaction: TimedTransaction) -> dict:
         return self._create_transaction(self.TransactionType.Loan, transaction)
@@ -280,6 +286,14 @@ class AsyncGatewayClient:
         self.rabbit.publish(
             {
                 "function": "create_transfer_and_convert_and_repay",
+                "payload": transaction,
+            },
+        )
+
+    def create_conversion_transfer_and_convert(self, transaction: dict) -> None:
+        self.rabbit.publish(
+            {
+                "function": "create_conversion_transfer_and_convert",
                 "payload": transaction,
             },
         )

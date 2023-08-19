@@ -348,12 +348,16 @@ class PaymentAdmin(admin.ModelAdmin):
 @admin.register(Conversion)
 class ConversionAdmin(admin.ModelAdmin):
     list_display = (
+        "shop",
+        "standard_amount",
+        "currency",
         "converted",
         "converted_amount",
         "binance_withdraw_id",
         "destination_currency",
         "transfer_transaction",
         "fee",
+        "accepted_at",
     )
     list_filter = ("currency", ("created_at", DateFieldListFilter))
     search_fields = ("id",)
@@ -362,7 +366,43 @@ class ConversionAdmin(admin.ModelAdmin):
         "convert_transactions",
         "binance_withdraw",
         "verify_binance_withdraw",
+        "accept_conversion",
     ]
+
+    @admin.action(description="Accept Conversion")
+    def accept_conversion(self, request, queryset: QuerySet):
+        if queryset.count() > 1:
+            messages.error(request, "Please just select one item")
+            return None
+
+        conversion: Conversion = queryset.first()
+        if conversion.type != TransactionRequest.Type.MANUAL_CONVERT:
+            messages.error(request, "Invalid type")
+            return None
+
+        if "apply" in request.POST:
+            try:
+                conversion.accept(
+                    hot_wallet_address=request.POST["address"],
+                    hot_wallet_pk=request.POST["private_key"],
+                )
+                self.message_user(
+                    request,
+                    "Withdraw Request Submitted",
+                )
+                return HttpResponseRedirect(request.get_full_path())
+            except ConversionAlreadyAccepted as e:
+                messages.warning(request, str(e))
+            except Exception as e:
+                messages.error(request, str(e))
+        elif "cancel" in request.POST:
+            return HttpResponseRedirect(request.get_full_path())
+
+        return render(
+            request,
+            "admin/accept_conversion.html",
+            context={"conversion": conversion},
+        )
 
     @admin.action(description="convert transactions")
     def convert_transactions(self, request, queryset: QuerySet):
