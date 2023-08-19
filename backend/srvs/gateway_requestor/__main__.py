@@ -7,8 +7,13 @@ from backend.srvs.gateway_requestor.settings import (
     QUEUE,
     RABBIT_URL,
 )
-from backend.types import HeightTransaction, Request, WithdrawalTxHash, TransferAssetBankDeposit, \
-    ConfirmTransferAssetBankDeposit
+from backend.types import (
+    ConfirmTransferAssetBankDeposit,
+    HeightTransaction,
+    Request,
+    TransferAssetBankDeposit,
+    WithdrawalTxHash,
+)
 
 gateway = GatewayClient(api_url=GATEWAY_URL)
 rabbit = RabbitAdapter(
@@ -117,11 +122,11 @@ def callback(request: Request):
             details: ConfirmTransferAssetBankDeposit = request["payload"]
             gateway.bank_deposit_verify_withdraw(
                 bank_deposit_id=details["bank_deposit_id"],
-                binance_withdraw_id=details["binance_withdraw_id"]
+                binance_withdraw_id=details["binance_withdraw_id"],
             )
             log.info(
                 f"{request['function']}: "
-                f"{details['binance_withdraw_id']} -> bank deposit:{details['bank_deposit_id']}"
+                f"{details['binance_withdraw_id']} -> bank deposit:{details['bank_deposit_id']}",
             )
 
         case "create_bank_deposit_withdraw_transaction":

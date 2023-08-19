@@ -6,23 +6,23 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('api', '0041_bankdeposit_bought_at'),
+        ("api", "0041_bankdeposit_bought_at"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='bankdeposit',
-            name='binance_withdraw_id',
+            model_name="bankdeposit",
+            name="binance_withdraw_id",
             field=models.CharField(null=True),
         ),
         migrations.AddField(
-            model_name='bankdeposit',
-            name='bought_amount',
+            model_name="bankdeposit",
+            name="bought_amount",
             field=models.FloatField(null=True),
         ),
         migrations.AddField(
-            model_name='bankdeposit',
-            name='received_amount',
+            model_name="bankdeposit",
+            name="received_amount",
             field=models.FloatField(null=True),
         ),
     ]

@@ -11,6 +11,7 @@ from rest_framework.request import Request
 from rest_framework.routers import BaseRouter
 
 from backend.srvs.gateway.gateway.api.views import (
+    BankDepositViewSet,
     BlockViewSet,
     CoinViewSet,
     ConversionViewSet,
@@ -30,7 +31,7 @@ from backend.srvs.gateway.gateway.api.views import (
     SelfShopViewSet,
     SelfUserViewSet,
     TransactionViewSet,
-    WithdrawalViewSet, BankDepositViewSet,
+    WithdrawalViewSet,
 )
 from backend.srvs.gateway.gateway.health.views import liveness
 from backend.srvs.gateway.gateway.settings import DEBUG, GATEWAY_TYPE

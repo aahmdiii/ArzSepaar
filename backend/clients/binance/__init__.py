@@ -194,7 +194,7 @@ class AsyncBinanceClient:
             "origin_coin_code": origin_coin_code,
             "destination_coin_code": "EUR",
             "amount": amount,
-            "is_quote": is_quote
+            "is_quote": is_quote,
         }
 
         self.rabbit.publish(

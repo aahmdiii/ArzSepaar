@@ -6,13 +6,13 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('api', '0040_merge_20230816_0707'),
+        ("api", "0040_merge_20230816_0707"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='bankdeposit',
-            name='bought_at',
+            model_name="bankdeposit",
+            name="bought_at",
             field=models.DateTimeField(null=True),
         ),
     ]

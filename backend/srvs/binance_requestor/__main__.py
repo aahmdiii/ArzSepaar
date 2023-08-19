@@ -17,7 +17,6 @@ from backend.srvs.binance_requestor.settings import (
 )
 from backend.types import (
     BinanceBuyOrder,
-    BinanceOrder,
     Request,
     Withdrawal,
 )

@@ -38,13 +38,13 @@ from django.db.models import (
     OneToOneField,
     Q,
     QuerySet,
+    SlugField,
     SmallIntegerField,
     Sum,
     TextField,
     URLField,
     UUIDField,
     Value,
-    SlugField,
 )
 from django.db.models.expressions import CombinedExpression
 from django.db.models.functions import Coalesce, Lower, Trunc
@@ -79,6 +79,7 @@ from backend.srvs.gateway.gateway.api.settings import (
     FAKE_WALLET,
     HOOKER_QUEUE,
     INVOICE_EXPIRATION,
+    MIN_BANK_DEPOSIT_AMOUNT,
     MIN_CONVERTABLE_AMOUNT,
     MOCK_TRANSACTION_DELAYED_RATE,
     PERCENTAGE_DECIMAL_PLACES,
@@ -87,7 +88,6 @@ from backend.srvs.gateway.gateway.api.settings import (
     PRICE_MAX_DIGITS,
     RABBIT_URL,
     ROUND_DECIMAL,
-    MIN_BANK_DEPOSIT_AMOUNT,
 )
 from backend.srvs.gateway.gateway.api.utils import random_reference
 from backend.types import HeightTransaction, WithdrawTransaction
@@ -1849,7 +1849,7 @@ class Conversion(TransactionRequest):
         )
 
     def verify_binance_withdraw(self):
-        async_binance.verify_withdraw(withdraw_order_id=str(self.pk), )
+        async_binance.verify_withdraw(withdraw_order_id=str(self.pk) )
 
     def create_binance_withdraw(
         self,
@@ -1940,7 +1940,7 @@ class BankDeposit(TransactionRequest):
     def varify_withdraw(self):
         async_binance.bank_deposit_verify_withdraw(
             bank_deposit_id=str(self.id),
-            withdraw_order_id=self.binance_withdraw_id
+            withdraw_order_id=self.binance_withdraw_id,
         )
 
     def create_transaction(

@@ -15,9 +15,9 @@ from rest_framework.fields import (
     ReadOnlyField,
     RegexField,
     SerializerMethodField,
+    SlugField,
     URLField,
     UUIDField,
-    SlugField,
 )
 from rest_framework.relations import PrimaryKeyRelatedField
 from rest_framework.serializers import (
@@ -29,6 +29,7 @@ from rest_framework.serializers import (
 from rest_framework.validators import UniqueValidator
 
 from backend.srvs.gateway.gateway.api.models import (
+    BankDeposit,
     Block,
     Coin,
     Conversion,
@@ -43,7 +44,7 @@ from backend.srvs.gateway.gateway.api.models import (
     Transaction,
     TransactionRequest,
     User,
-    Withdrawal, BankDeposit,
+    Withdrawal,
 )
 from backend.srvs.gateway.gateway.api.settings import (
     CRYPTO_MAX_DIGITS,
@@ -195,8 +196,8 @@ class SelfGenerateReferralLinkSerializer(ModelSerializer):
         validators=[
             UniqueValidator(
                 queryset=ReferralLink.objects.all(),
-                message="This value have been chosen by someone else, please pick another."
-            )
+                message="This value have been chosen by someone else, please pick another.",
+            ),
         ],
     )
 
@@ -231,7 +232,7 @@ class BaseInvoiceSerializer(Serializer):
 class ShopSerializer(BaseSerializer):
     auto_convert_destination_currency = CharField(
         source="auto_convert_destination_currency.standard_name",
-        read_only=True
+        read_only=True,
     )
 
     class Meta:

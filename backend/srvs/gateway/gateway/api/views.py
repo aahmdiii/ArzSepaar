@@ -51,6 +51,7 @@ from backend.srvs.gateway.gateway.api.filters import (
     SelfPaymentFilter,
 )
 from backend.srvs.gateway.gateway.api.models import (
+    BankDeposit,
     Block,
     Coin,
     Conversion,
@@ -65,7 +66,6 @@ from backend.srvs.gateway.gateway.api.models import (
     TransactionRequest,
     User,
     Withdrawal,
-    BankDeposit,
 )
 from backend.srvs.gateway.gateway.api.permissions import (
     AllowedIpList,
@@ -73,14 +73,17 @@ from backend.srvs.gateway.gateway.api.permissions import (
     WithPasswordPermission,
 )
 from backend.srvs.gateway.gateway.api.serializers import (
+    BankDepositSerializer,
     BaseInvoiceSerializer,
+    BinanceWithdrawBankDepositSerializer,
     BlockSerializer,
     CoinSerializer,
+    ConversionSerializer,
     ConversionUpdateBinanceWithdrawIdSerializer,
     ConversionUpdateConvertedSerializer,
     ConversionUpdateTransferTransactionSerializer,
-    ConversionSerializer,
     CreateBinanceWithdrawSerializer,
+    CreateTransactionBankDepositSerializer,
     CurrencySerializer,
     EmptySerializer,
     InvoiceSerializer,
@@ -117,6 +120,8 @@ from backend.srvs.gateway.gateway.api.serializers import (
     SelfShopTotalInvoicesCurrencyOutputSerializer,
     SelfShopTotalInvoicesDigestSerializer,
     SelfShopTotalInvoicesPerDayOutputSerializer,
+    SelfShopUpdateDestinationCurrencySerializer,
+    SelfShopUpdateThresholdSerializer,
     SelfShopWithPasswordSerializer,
     SelfUpdateUserSerializer,
     SelfUserSerializer,
@@ -124,14 +129,9 @@ from backend.srvs.gateway.gateway.api.serializers import (
     SessionSerializer,
     TransactionSerializer,
     UserSerializer,
-    WithdrawalSerializer,
-    BinanceWithdrawBankDepositSerializer,
-    BankDepositSerializer,
     VerifyWithdrawBankDepositSerializer,
-    CreateTransactionBankDepositSerializer,
+    WithdrawalSerializer,
     WithdrawalUpdateTransactionHashSerializer,
-    SelfShopUpdateThresholdSerializer,
-    SelfShopUpdateDestinationCurrencySerializer,
 )
 from backend.srvs.gateway.gateway.api.settings import (
     COIN_MARKET_CAP_API_URL,
@@ -1000,7 +1000,7 @@ class SelfShopViewSet(
 
         shop.auto_convert_destination_currency = get_object_or_404(
             Currency.objects.all(),
-            name=validated_data["currency_name"]
+            name=validated_data["currency_name"],
         )
         shop.save()
 

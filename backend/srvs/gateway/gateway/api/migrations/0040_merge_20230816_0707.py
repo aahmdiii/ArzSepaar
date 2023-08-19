@@ -6,8 +6,8 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('api', '0035_alter_currency_coin_alter_transactionrequest_type_and_more'),
-        ('api', '0039_conversion_shop'),
+        ("api", "0035_alter_currency_coin_alter_transactionrequest_type_and_more"),
+        ("api", "0039_conversion_shop"),
     ]
 
     operations = [

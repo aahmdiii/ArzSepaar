@@ -18,6 +18,7 @@ from backend.srvs.gateway.gateway.api.exceptions import (
     WithdrawalAlreadyAccepted,
 )
 from backend.srvs.gateway.gateway.api.models import (
+    BankDeposit,
     Block,
     Coin,
     Conversion,
@@ -32,7 +33,7 @@ from backend.srvs.gateway.gateway.api.models import (
     Transaction,
     TransactionRequest,
     User,
-    Withdrawal, BankDeposit,
+    Withdrawal,
 )
 
 
@@ -626,7 +627,7 @@ class BankDepositAdmin(admin.ModelAdmin):
         "standard_currency",
         "binance_withdraw_id",
     )
-    list_filter = ("currency", "status",)
+    list_filter = ("currency", "status")
     search_fields = ("binance_withdraw_id",)
     ordering = ("-created_at",)
 

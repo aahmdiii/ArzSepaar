@@ -15,18 +15,18 @@ def add_link_slag(apps, schema_editor):
 
 class Migration(migrations.Migration):
     dependencies = [
-        ('api', '0032_withdrawal_accepted_at'),
+        ("api", "0032_withdrawal_accepted_at"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='referrallink',
-            name='slug',
+            model_name="referrallink",
+            name="slug",
             field=models.SlugField(max_length=200, null=True, unique=True),
         ),
         migrations.AlterField(
-            model_name='referrallink',
-            name='name',
+            model_name="referrallink",
+            name="name",
             field=models.CharField(max_length=50),
         ),
         migrations.RunPython(add_link_slag),
