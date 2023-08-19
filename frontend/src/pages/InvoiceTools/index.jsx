@@ -234,10 +234,22 @@ export default function InvoiceTools() {
       (item) => item.reference === row.reference,
     );
     headerTitleForModal = `${t('invoiceTools.invoice')} ${filteredItems[0].reference}`;
-    const objectForModal = fieldOrder.map((field) => ({
-      title: titles[field],
-      value: filteredItems[0][field],
-    }));
+    const objectForModal = fieldOrder.map((field) => {
+      if (field === 'created_at' || field === 'modified_at') {
+        return (
+          {
+            title: titles[field],
+            value: moment.utc(filteredItems[0][field]).format('D MMM YYYY, hh:mma'),
+          }
+        );
+      }
+      return (
+        {
+          title: titles[field],
+          value: filteredItems[0][field],
+        }
+      );
+    });
     setTargetInvoiceTools(objectForModal);
   };
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@mui/material';
+import { Button, Skeleton } from '@mui/material';
 import styles from './index.module.scss';
 
 export default function Profile({
@@ -9,6 +9,7 @@ export default function Profile({
   ModalOpenHandler,
   data,
   id,
+  loading,
 }) {
   const { t } = useTranslation();
   let profileData = data;
@@ -26,7 +27,9 @@ export default function Profile({
       </div>
       <div className={styles.text}>{text}</div>
       <div style={{ flexWrap: 'wrap', wordWrap: 'break-word' }}>
-        <div className={styles.settingTitle}>{profileData}</div>
+        <div className={styles.settingTitle}>
+          {loading ? <Skeleton variant="text" animation="wave" /> : profileData}
+        </div>
       </div>
       <Button
         variant="text"

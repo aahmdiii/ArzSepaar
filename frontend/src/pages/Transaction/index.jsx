@@ -156,10 +156,22 @@ export default function TransactionTable() {
       (item) => item.invoice_reference === row.invoice_reference,
     );
     headerTitleForModal = `Invoice ${filteredItems[0].invoice_reference}`;
-    const objectForModal = fieldOrder.map((field) => ({
-      title: titles[field],
-      value: filteredItems[0][field],
-    }));
+    const objectForModal = fieldOrder.map((field) => {
+      if (field === 'created_at' || field === 'modified_at') {
+        return (
+          {
+            title: titles[field],
+            value: moment.utc(filteredItems[0][field]).format('D MMM YYYY, hh:mma'),
+          }
+        );
+      }
+      return (
+        {
+          title: titles[field],
+          value: filteredItems[0][field],
+        }
+      );
+    });
     setTargetTransactions(objectForModal);
   };
   const closeFilter = (reference, address, hash, statusInvoice, rate, currencies, paid) => {

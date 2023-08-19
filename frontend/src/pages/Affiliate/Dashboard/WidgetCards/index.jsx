@@ -2,7 +2,7 @@ import React, { useEffect, useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@mui/material';
 import { debounce } from 'lodash';
-import { ToastContainer, toast } from 'react-toastify';
+import { toast } from 'react-toastify';
 import styles from './index.module.scss';
 import PanelContentWidget from '../../../../components/PanelContentWidget';
 import style from '../../../Wallet/index.module.scss';
@@ -10,7 +10,7 @@ import ArrowRight from '../../../../media/svg/green-arrow-right.svg';
 import CompletedImg from '../../../../media/png/check-mark.png';
 import InCompletedImg from '../../../../media/png/uncheck-mark.png';
 
-export default function WidgetCards({ data }) {
+export default function WidgetCards({ data, loading }) {
   const { t } = useTranslation();
   const txt = (
     <div className={styles.txt}>
@@ -55,7 +55,13 @@ export default function WidgetCards({ data }) {
     <>
       <div className={styles.widgetWrapper}>
         <div className={styles.widget}>
-          <PanelContentWidget max={8} title={t('affiliate.availableWithdrawal')} value={data?.balance || ''} id="AvailableForWithdrawal">
+          <PanelContentWidget
+            max={8}
+            title={t('affiliate.availableWithdrawal')}
+            value={data?.balance}
+            loading={loading}
+            id="AvailableForWithdrawal"
+          >
             <div>
               <Button variant="outlined" size="small" disabled>
                 {t('global.withdrawal')}
@@ -81,16 +87,33 @@ export default function WidgetCards({ data }) {
       </div>
       <div className={styles.widgetWrapper}>
         <div className={styles.widgetCard}>
-          <PanelContentWidget max={8} title={t('affiliate.totalNumberReferrals')} value={data?.referral_count || ''} id="total" />
+          <PanelContentWidget
+            max={8}
+            title={t('affiliate.totalNumberReferrals')}
+            value={data?.referral_count}
+            loading={loading}
+            id="total"
+          />
         </div>
         <div className={`${styles.widgetCard} ${styles.widgetCardMargin}`}>
-          <PanelContentWidget max={8} title={t('affiliate.receivedIncome')} value={data?.total || ''} id="received" />
+          <PanelContentWidget
+            max={8}
+            title={t('affiliate.receivedIncome')}
+            value={data?.total}
+            loading={loading}
+            id="received"
+          />
         </div>
         <div className={`${styles.widgetCard} ${styles.widgetCardMargin}`}>
-          <PanelContentWidget max={8} title={t('affiliate.expectedIncome')} value={data?.expected || ''} id="expected" />
+          <PanelContentWidget
+            max={8}
+            title={t('affiliate.expectedIncome')}
+            value={data?.expected}
+            loading={loading}
+            id="expected"
+          />
         </div>
       </div>
-      <ToastContainer hideProgressBar closeButton={false} />
     </>
   );
 }

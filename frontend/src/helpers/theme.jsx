@@ -407,6 +407,17 @@ const customTheme = createTheme({
         },
       },
     },
+    MuiSkeleton: {
+      variants: [
+        {
+          props: { variant: 'text', animation: 'wave' },
+          style: {
+            width: '100px',
+            height: '40px',
+          },
+        },
+      ],
+    },
   },
 });
 

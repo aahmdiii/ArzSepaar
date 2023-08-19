@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ToastContainer } from 'react-toastify';
 import styles from './index.module.scss';
 import PanelContentTableTab from '../../components/PanelContentTableTab';
 import { PROVIDER_AFFILIATE_PROGRAM } from '../../configs/consts';
@@ -26,6 +27,7 @@ export default function Affiliate() {
       </div>
       {selectedTab === 'Dashboard' && <Dashboard />}
       {selectedTab === 'Referral links' && <ReferralLinks />}
+      <ToastContainer hideProgressBar closeButton={false} id="toast" />
     </div>
   );
 }

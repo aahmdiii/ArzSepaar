@@ -44,7 +44,6 @@ export default function PaymentsSettings() {
   function setOverPaid(data) {
     updateThreshold(data);
   }
-
   function setUnderPaid(data) {
     updateThreshold(data);
   }

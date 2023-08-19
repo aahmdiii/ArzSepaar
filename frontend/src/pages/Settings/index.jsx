@@ -31,7 +31,7 @@ export default function PanelContentSettings() {
         {selectedTab === 'Hedge fund' && <HedgeFund />}
         {selectedTab === 'Coin Settings' && <CoinSettings />}
       </div>
-      <ToastContainer className={styles.toastContainer} hideProgressBar closeButton={false} />
+      <ToastContainer hideProgressBar closeButton={false} />
     </div>
   );
 }

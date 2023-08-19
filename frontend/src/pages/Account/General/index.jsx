@@ -22,7 +22,11 @@ export default function General() {
   const [value, setValue] = useState('');
   const [secValue, setSecValue] = useState('');
 
-  const { mutate: getProfile, data: profile } = shopsApi.useGetProfile();
+  const {
+    mutate: getProfile,
+    data: profile,
+    isLoading: profileLoading,
+  } = shopsApi.useGetProfile();
   const { t } = useTranslation();
   const ModalOpenHandler = (i) => {
     selected = i;
@@ -80,6 +84,7 @@ export default function General() {
             ModalOpenHandler={() => ModalOpenHandler({ name: 'Name', item1: 'first_name', item2: 'last_name' })}
             data={`${profile?.data[0]?.last_name} ${profile?.data[0]?.last_name}`}
             id="nameButton"
+            loading={profileLoading}
           />
         </div>
       </div>
@@ -92,6 +97,7 @@ export default function General() {
               ModalOpenHandler={() => ModalOpenHandler({ name: 'Company', item1: 'company', item2: '' })}
               data={profile?.data[0].company}
               id="companyButton"
+              loading={profileLoading}
             />
           </div>
         </div>
@@ -103,6 +109,7 @@ export default function General() {
           ModalOpenHandler={() => ModalOpenHandler({ name: 'Email', item1: 'email', item2: '' })}
           data={profile?.data[0].email}
           id="emailButton"
+          loading={profileLoading}
         />
       </div>
       <div className={styles.box}>
@@ -112,6 +119,7 @@ export default function General() {
           ModalOpenHandler={() => ModalOpenHandler({ name: 'Phone Number', item1: 'phone', item2: '' })}
           data={profile?.data[0].phone}
           id="phoneButton"
+          loading={profileLoading}
         />
       </div>
       {isModalOpen && (

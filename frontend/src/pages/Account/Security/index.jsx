@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@mui/material';
+import { Button, CircularProgress } from '@mui/material';
 import ContainerBox from '../../../components/ContainerBox';
 import useWindowDimensions from '../../../helpers/windowDimensions';
 import Table from './Table';
@@ -30,7 +30,7 @@ export default function Security() {
     if (width > 480) setTableHead(tHead);
     else setTableHead(tHeadFiltered);
   }, [width]);
-  const { mutate: getSessions } = shopsApi.useGetSessions();
+  const { mutate: getSessions, isLoading: loading } = shopsApi.useGetSessions();
   useEffect(() => {
     getSessions({}, {
       onSuccess: (res) => {
@@ -58,6 +58,17 @@ export default function Security() {
         <ContainerBox className={styles.container} title={t('account.latestSessions')} subTitle={t('account.seeAllTheLatestLogins')} />
         <div className={styles.divider} />
         <Table tableHead={tableHead} list={data} />
+        {loading && (
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'center',
+              marginTop: '10px',
+            }}
+          >
+            <CircularProgress />
+          </div>
+        )}
       </div>
     </>
   );

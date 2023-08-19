@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
+import moment from 'moment';
 import styles from './index.module.scss';
 import PanelContentWidget from '../../components/PanelContentWidget';
 import PanelContentTableTab from '../../components/PanelContentTableTab';
@@ -18,12 +19,16 @@ export default function Analytics() {
   const [selectedTab, setSelectedTab] = useState(PROVIDER_ANALYTICS_OPTIONS[0].value);
   const { t } = useTranslation();
   const [type] = useState('Provider');
-  const { mutate: getInvoice, data: invoice } = shopsApi.useGetTotalInvoiceSummary();
+  const {
+    mutate: getInvoice,
+    data: invoice,
+    isLoading: getInvoiceLoading,
+  } = shopsApi.useGetTotalInvoiceSummary();
   const [typeUnit, setTypeUnit] = useState('month');
   const { defaultShop } = useSelector((state) => state.app);
   const [totalInvoice, setTotalInvoice] = useState([]);
-  const [since, setSince] = useState('');
-  const [until, setUntil] = useState('');
+  const [since, setSince] = useState(moment().startOf('year').format('YYYY-MM-DD'));
+  const [until, setUntil] = useState(moment().endOf('year').format('YYYY-MM-DD'));
   const [items] = useState(PROVIDER_ANALYTICS_OPTIONS.filter(
     (option) => option.type === type,
   ).map(
@@ -38,26 +43,35 @@ export default function Analytics() {
   } = shopsApi.useGetNetworkPercentageAnalytics();
 
   useEffect(() => {
-    if (typeUnit === 'day') {
-      getDayData({
-        params: {
-          since,
-          until,
-        },
-      }, {
-        onSuccess: (data) => {
-          setTotalInvoice(data.data);
-        },
-      });
+    if (selectedTab !== 'Currency statistics') {
+      if (typeUnit === 'day') {
+        getDayData({
+          params: {
+            since,
+            until,
+          },
+        }, {
+          onSuccess: (data) => {
+            setTotalInvoice(data.data);
+          },
+        });
+      } else {
+        getMonthData({
+          params: {
+            since,
+            until,
+          },
+        }, {
+          onSuccess: (data) => {
+            setTotalInvoice(data.data);
+          },
+        });
+      }
     } else {
-      getMonthData({
+      getThePercentage({
         params: {
           since,
           until,
-        },
-      }, {
-        onSuccess: (data) => {
-          setTotalInvoice(data.data);
         },
       });
     }
@@ -109,16 +123,32 @@ export default function Analytics() {
     <div className={styles.container}>
       <div className={styles.widgetWrapper}>
         <div className={styles.widgetWrapperSize}>
-          <PanelContentWidget title={t('analytics.today')} value={invoice?.data.today} />
+          <PanelContentWidget
+            title={t('analytics.today')}
+            value={invoice?.data.today}
+            loading={getInvoiceLoading}
+          />
         </div>
         <div className={styles.widgetWrapperSize}>
-          <PanelContentWidget title={t('analytics.thisWeek')} value={invoice?.data.last_week} />
+          <PanelContentWidget
+            title={t('analytics.thisWeek')}
+            value={invoice?.data.last_week}
+            loading={getInvoiceLoading}
+          />
         </div>
         <div className={styles.widgetWrapperSize}>
-          <PanelContentWidget title={t('analytics.thisMonth')} value={invoice?.data.last_month} />
+          <PanelContentWidget
+            title={t('analytics.thisMonth')}
+            value={invoice?.data.last_month}
+            loading={getInvoiceLoading}
+          />
         </div>
         <div className={styles.widgetWrapperSize}>
-          <PanelContentWidget title={t('analytics.allTime')} value={invoice?.data.all_time} />
+          <PanelContentWidget
+            title={t('analytics.allTime')}
+            value={invoice?.data.all_time}
+            loading={getInvoiceLoading}
+          />
         </div>
       </div>
       <div className={styles.bottomSection}>

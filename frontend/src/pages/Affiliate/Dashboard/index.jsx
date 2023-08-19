@@ -32,6 +32,7 @@ export default function Dashboard() {
   const {
     mutate: getCards,
     data: cardsData,
+    isLoading: cardDataLoading,
   } = shopsApi.useGetAffiliateStats();
 
   useEffect(() => {
@@ -42,7 +43,7 @@ export default function Dashboard() {
       <div className={styles.dashboardWrapper}>
         <div className={styles.wrapper}>
           <TipTextBox data={dataForTipTextBox} />
-          <WidgetCards data={cardsData?.data} />
+          <WidgetCards data={cardsData?.data} loading={cardDataLoading} />
           <Statistics />
           <Offers />
         </div>

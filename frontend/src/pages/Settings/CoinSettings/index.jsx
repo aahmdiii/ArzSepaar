@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
-import { ToastContainer, toast } from 'react-toastify';
+import { toast } from 'react-toastify';
 import styles from './index.module.scss';
 import ContainerBox from '../../../components/ContainerBox';
 import Modal from '../../Panel/Modal';
@@ -16,13 +16,16 @@ export default function CoinSettings() {
   const { defaultShop } = useSelector((state) => state.app);
   const [searchedData, setSearchedData] = useState();
   const [editIsOpen, setEditIsOpen] = useState(false);
-  const [enableds, setEnabled] = useState();
+  const [enables, setEnabled] = useState();
   const [pop] = useState(undefined);
   const [stable, setStable] = useState();
   const [other, setOther] = useState(undefined);
   const { t } = useTranslation();
 
-  const { mutate: getCurrencies, data: currencies } = shopsApi.useGetCurrencies();
+  const {
+    mutate: getCurrencies,
+    data: currencies,
+  } = shopsApi.useGetCurrencies();
   useEffect(() => {
     getCurrencies();
   }, []);
@@ -46,7 +49,7 @@ export default function CoinSettings() {
     }, {
       onSuccess: () => {
         toast.success('Success change Status coin');
-        newList = enableds.filter((item) => {
+        newList = enables.filter((item) => {
           if (item.id === currencyId) {
             // eslint-disable-next-line no-param-reassign
             item.active = !item.active;
@@ -77,10 +80,10 @@ export default function CoinSettings() {
         subTitleLink="#"
         subTitleLinkText={t('setting.readHowToUseTheseSettings')}
       />
-      { enableds && (
+      { enables && (
         <ConfigContainer
           title={t('setting.popularCoins')}
-          list={enableds}
+          list={enables}
           setList={setEnabled}
           setIsOpen={setEditIsOpen}
           isOpen={editIsOpen}
@@ -160,7 +163,6 @@ export default function CoinSettings() {
           </div>
         </Modal>
       )}
-      <ToastContainer hideProgressBar closeButton={false} />
     </div>
   );
 }
