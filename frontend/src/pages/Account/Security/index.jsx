@@ -10,7 +10,7 @@ import { shopsApi } from '../../../services/_shops';
 export default function Security() {
   const { t } = useTranslation();
   const changePassPage = () => {
-    window.location.href = 'https://zion.ae/password_change/';
+    window.location.href = `${process.env.REACT_APP_AUTH}password_reset/`;
   };
   const tHead = [
     { item: 'created_at', title: `${t('global.date')}` },

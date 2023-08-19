@@ -24,7 +24,7 @@ API_SERVICE.interceptors.response.use(
   (error) => {
     if (error.response.status === 401 || error.response.status === 403) {
       toast.error('Please login!');
-      window.location.href = process.env.REACT_APP_LOGIN;
+      window.location.href = `${process.env.REACT_APP_AUTH}login/`;
     }
   },
 );
