@@ -116,8 +116,8 @@ export default function Nav({openNav, onCloseNav}) {
             <LanguageMenu lang={language} setLang={setLanguage}/>
           }
           <Box sx={close ? {display: "block"} : {display: 'flex', justifyContent:'space-between', alignItems:'center'}}>
-            {close ? <a href={`${process.env.REACT_APP_AUTH}logout/`} style={{textDecoration: 'unset', color: '#475569'}}><LogOut width="25px" /></a> :
-              <a href={`${process.env.REACT_APP_AUTH}logout/`} style={{textDecoration: 'unset', color: '#475569'}}>
+            {close ? <a href={process.env.REACT_APP_LOGOUT} style={{textDecoration: 'unset', color: '#475569'}}><LogOut width="25px" /></a> :
+              <a href={process.env.REACT_APP_LOGOUT} style={{textDecoration: 'unset', color: '#475569'}}>
                 <Typography variant="xxSmallMedium">
                   {t('sidebar.logOut')}
                 </Typography>

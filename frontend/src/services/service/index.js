@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { toast } from 'react-toastify';
 
 const API_SERVICE = axios.create({
   timeout: 120000,
@@ -16,7 +17,16 @@ API_SERVICE.interceptors.request.use(
   (error) =>
   // eslint-disable-next-line implicit-arrow-linebreak
     Promise.reject(error),
+);
 
+API_SERVICE.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response.status === 401 || error.response.status === 403) {
+      toast.error('Please login!');
+      window.location.href = process.env.REACT_APP_LOGIN;
+    }
+  },
 );
 
 export default API_SERVICE;

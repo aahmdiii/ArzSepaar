@@ -108,7 +108,7 @@ export default function TableDataInvoice({ invoiceList, onActionField }) {
     onActionField(item);
   };
 
-  const linkInvoiceLink = (invoiceLink) => `${window.location.origin}/invoice/${invoiceLink}`;
+  const linkInvoiceLink = (invoiceLink) => `${process.env.REACT_APP_CHECKOUT}${invoiceLink}`;
 
   return (
     <TableList headerListLabel={dataTableLabel()}>
