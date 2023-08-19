@@ -149,7 +149,7 @@ if settings.DEBUG:
     schema_view = get_schema_view(
         openapi.Info(
             title="Zion API",
-            default_version="0.2.29a32",
+            default_version="0.2.29a34",
             description="Crypto payment gateway",
         ),
         public=True,
