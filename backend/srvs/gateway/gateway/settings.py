@@ -25,6 +25,7 @@ ALLOWED_HOSTS = [
 
 # CSRF
 DISABLE_CSRF = env.bool("DISABLE_CSRF", default=False)
+CSRF_COOKIE_DOMAIN = env.str("CSRF_COOKIE_DOMAIN", default="localhost")
 CSRF_TRUSTED_ORIGINS_LIST = (env.list("CSRF_TRUSTED_ORIGINS", default=[]),)
 CSRF_TRUSTED_ORIGINS = []
 for HOST in ALLOWED_HOSTS:  # We add all hosts in ALLOWED_HOSTS
