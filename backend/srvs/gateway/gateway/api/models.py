@@ -87,6 +87,7 @@ from backend.srvs.gateway.gateway.api.settings import (
     PRICE_MAX_DIGITS,
     RABBIT_URL,
     ROUND_DECIMAL,
+    MIN_BANK_DEPOSIT_AMOUNT,
 )
 from backend.srvs.gateway.gateway.api.utils import random_reference
 from backend.types import HeightTransaction, WithdrawTransaction
@@ -284,20 +285,30 @@ class Network(BaseAbstractModel):
         return self.blockchain_client.get_balance(self.bank_wallet)
 
     def buy(self, amount: float):
-        # this is because binance api does not need extra decimals
-        async_binance.buy(network_id=str(self.id), currency_title=self.native_coin.code, amount=amount)
+        if amount < MIN_BANK_DEPOSIT_AMOUNT:
+            raise UnderMinimumAcceptedAmount(
+                f"Minimum accepted amount for this currency is "
+                f"({MIN_BANK_DEPOSIT_AMOUNT:.2f} USD)",
+            )
 
-    def transfer_asset(self, amount: float):
-        # TODO this may be needed
-        tracking_id = str(uuid4())
+        with db_transaction.atomic():
+            bank_deposit = BankDeposit.objects.create(
+                currency=self.native_coin.currencies.first(),
+                amount=decimal.Decimal(amount * 10 ** PRICE_DECIMALS),
+                method=TransactionRequest.Method.MANUAL,
+                status=TransactionRequest.Status.PENDING,
+                type=TransactionRequest.Type.BANK_DEPOSIT,
+                commission=0,
+                fee=0,
+            )
 
-        async_binance.post_withdrawal(
-            withdrawal_id=tracking_id,
-            currency_title=self.native_coin.code,
-            network_title=self.name,
-            amount=amount,
-            address=self.bank_wallet,
-        )
+            # this is because binance api does not need extra decimals
+            async_binance.buy(
+                transaction_request_id=str(bank_deposit.id),
+                origin_coin_code=self.native_coin.code,
+                amount=float(round(amount, 2)),
+                is_quote=True,
+            )
 
 
 class CoinManager(Manager):
@@ -348,6 +359,7 @@ class Currency(BaseAbstractModel):
     coin: ForeignKey[Coin] = ForeignKey(
         to=Coin,
         on_delete=RESTRICT,
+        related_name="currencies",
     )
     network: ForeignKey[Network] = ForeignKey(
         to=Network,
@@ -981,6 +993,7 @@ class TransactionRequest(BaseAbstractModel):
         DONATION_PAYMENT: int = 5
         SUBSCRIBE_PAYMENT: int = 6
         CONVERT: int = 7
+        BANK_DEPOSIT = 8
 
     currency: ForeignKey[Currency] = ForeignKey(
         to=Currency,
@@ -1836,10 +1849,7 @@ class Conversion(TransactionRequest):
         )
 
     def verify_binance_withdraw(self):
-        async_binance.verify_withdraw(
-            withdraw_order_id=str(self.pk),
-
-        )
+        async_binance.verify_withdraw(withdraw_order_id=str(self.pk), )
 
     def create_binance_withdraw(
         self,
@@ -1886,6 +1896,83 @@ class Conversion(TransactionRequest):
         deposit_internal_transaction.save()
 
         return transaction
+
+
+class BankDeposit(TransactionRequest):
+    user: ForeignKey[Shop] = ForeignKey(
+        to=User,
+        on_delete=RESTRICT,
+        related_name="bank_deposits",
+        db_index=True,
+        null=True,
+    )
+    bought_at: DateTimeField[datetime] = DateTimeField(null=True)
+    bought_amount: FloatField[float] = FloatField(null=True)
+    binance_withdraw_id: CharField[str] = CharField(null=True)
+
+    def save(self, *args, **kwargs):
+        if self.bought_amount:
+            self.bought_at = timezone.now()
+
+        super().save(*args, **kwargs)
+
+    @property
+    def standard_bought_amount(self):
+        if self.bought_amount:
+            return self.bought_amount / 10 ** self.currency.coin.decimals
+        return 0
+
+    def set_bought_amount(self, amount: float):
+        self.bought_amount = amount * 10 ** self.currency.coin.decimals
+        self.save()
+
+    def binance_withdraw(self):
+        network: Network = self.currency.network
+
+        async_binance.post_withdrawal(
+            withdraw_order_id=str(self.id),
+            coin=network.native_coin.code,
+            network=network.native_coin.code,
+            amount=self.standard_bought_amount,
+            address=network.bank_wallet,
+        )
+
+    def varify_withdraw(self):
+        async_binance.bank_deposit_verify_withdraw(
+            bank_deposit_id=str(self.id),
+            withdraw_order_id=self.binance_withdraw_id
+        )
+
+    def create_transaction(
+        self,
+        receiver: str,
+        sender: str,
+        coin: str,
+        hash_: str,
+        network: str,
+        fee: float,
+        amount: float,
+        time: str,
+    ):
+        currency: Currency = Currency.objects.get(
+            coin__code=coin,
+            network__native_coin__code=network,
+        )
+
+        transaction: Transaction = Transaction()
+        transaction.sender = sender
+        transaction.receiver = receiver
+        transaction.currency = currency
+        transaction.amount = int(amount * 10 ** currency.coin.decimals)
+        transaction.fee = int(fee * 10 ** currency.coin.decimals)
+        transaction.transaction_hash = hash_
+        transaction.block_date = datetime.fromisoformat(time)
+        transaction.type = Transaction.Type.BINANCE_WITHDRAW
+        transaction.transaction_request = self
+        transaction.save()
+
+        self.status = TransactionRequest.Status.COMPLETED
+        self.save()
 
 
 class Transaction(BaseAbstractModel):

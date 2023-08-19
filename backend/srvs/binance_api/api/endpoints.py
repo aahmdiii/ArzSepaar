@@ -63,8 +63,12 @@ async def post_order(request: Request) -> Response:
         "symbol": f"{validated.origin_coin_code}{validated.destination_coin_code}",
         "side": validated.side,
         "type": "MARKET",
-        "quantity": validated.quantity,
     }
+
+    if validated.is_quote:
+        params["quoteOrderQty"] = validated.quantity
+    else:
+        params["quantity"] = validated.quantity
 
     data = client.new_order(**params)
     return JSONResponse(data)

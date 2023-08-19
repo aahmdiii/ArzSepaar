@@ -7,7 +7,8 @@ from backend.srvs.gateway_requestor.settings import (
     QUEUE,
     RABBIT_URL,
 )
-from backend.types import HeightTransaction, Request, WithdrawalTxHash
+from backend.types import HeightTransaction, Request, WithdrawalTxHash, TransferAssetBankDeposit, \
+    ConfirmTransferAssetBankDeposit
 
 gateway = GatewayClient(api_url=GATEWAY_URL)
 rabbit = RabbitAdapter(
@@ -106,10 +107,29 @@ def callback(request: Request):
             for block in blocks:
                 gateway.create_block(block)
                 log.info(f"{request['function']}: height={block['height']}")
-        case "transfer_asset":
-            details = request["payload"]
-            gateway.transfer_asset(network_id=details["network_id"], amount=details["amount"])
-            log.info(f"{request['function']}: details={details['amount']} -> {details['network_id']}")
+
+        case "bank_deposit_binance_withdraw":
+            details: TransferAssetBankDeposit = request["payload"]
+            gateway.bank_deposit_binance_withdraw(bank_deposit_id=details["bank_deposit_id"], amount=details["amount"])
+            log.info(f"{request['function']}: {details['amount']} -> bank deposit:{details['bank_deposit_id']}")
+
+        case "bank_deposit_verify_withdraw":
+            details: ConfirmTransferAssetBankDeposit = request["payload"]
+            gateway.bank_deposit_verify_withdraw(
+                bank_deposit_id=details["bank_deposit_id"],
+                binance_withdraw_id=details["binance_withdraw_id"]
+            )
+            log.info(
+                f"{request['function']}: "
+                f"{details['binance_withdraw_id']} -> bank deposit:{details['bank_deposit_id']}"
+            )
+
+        case "create_bank_deposit_withdraw_transaction":
+            data = request["payload"]
+            bank_deposit_id = data.pop("bank_deposit_id")
+            gateway.create_bank_deposit_withdraw_transaction(bank_deposit_id=bank_deposit_id, transaction=data)
+            log.info(f"create_binance_withdraw {transaction}")
+
         case "update_withdrawal_tx_hash":
             details: WithdrawalTxHash = request["payload"]
             gateway.update_withdrawal_tx_hash(

@@ -4,22 +4,22 @@
 <form action="" method="post">
     {% csrf_token %}
     <h1>
-        Enhance Balance
+        Bank Deposit
     </h1>
     <p>
-        Network:{{ network.name }}
+        Network: {{ network.name }}
     </p>
     <p>
-        Balance:{{network.bank_balance}}
+        Balance: {{network.bank_balance}}
     </p>
     <p>
-        Balance:{{network.bank_wallet}}
+        Address: {{network.bank_wallet}}
     </p>
     <p>
-        Amount:<input name="amount" type="text"/>
+        Amount in euros: <input name="amount" type="text"/>
     </p>
     <input name="_selected_action" type="hidden" value="{{ network.pk }}"/>
-    <input name="action" type="hidden" value="enhance_balance"/>
+    <input name="action" type="hidden" value="bank_deposit"/>
     <input name="apply" type="submit" value="Submit"/>
 </form>
 {% endblock %}

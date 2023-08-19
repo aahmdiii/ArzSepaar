@@ -17,7 +17,6 @@ from rest_framework.filters import OrderingFilter
 from rest_framework.mixins import (
     ListModelMixin,
     RetrieveModelMixin,
-    UpdateModelMixin,
 )
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.request import Request
@@ -66,6 +65,7 @@ from backend.srvs.gateway.gateway.api.models import (
     TransactionRequest,
     User,
     Withdrawal,
+    BankDeposit,
 )
 from backend.srvs.gateway.gateway.api.permissions import (
     AllowedIpList,
@@ -123,9 +123,12 @@ from backend.srvs.gateway.gateway.api.serializers import (
     SelfWithdrawalSerializer,
     SessionSerializer,
     TransactionSerializer,
-    TransferAssetNetworkSerializer,
     UserSerializer,
     WithdrawalSerializer,
+    BinanceWithdrawBankDepositSerializer,
+    BankDepositSerializer,
+    VerifyWithdrawBankDepositSerializer,
+    CreateTransactionBankDepositSerializer,
     WithdrawalUpdateTransactionHashSerializer,
     SelfShopUpdateThresholdSerializer,
     SelfShopUpdateDestinationCurrencySerializer,
@@ -181,23 +184,72 @@ class NetworkViewSet(ModelViewSet):
 
         return Response(status=status.HTTP_204_NO_CONTENT)
 
-    # TODO there may be some better place to put this function in
+
+class BankDepositViewSet(ModelViewSet):
+    queryset = BankDeposit.objects.all()
+    serializer_class = BankDepositSerializer
+
     @action(
         methods=["post"],
         detail=True,
-        serializer_class=TransferAssetNetworkSerializer,
-        url_path="transfer-asset",
+        serializer_class=BinanceWithdrawBankDepositSerializer,
+        url_path="binance-withdraw",
     )
-    def transfer_asset(self, request: Request, pk=None) -> Response:
-        network: Network = get_object_or_404(Network, pk=pk)
+    def binance_withdraw(self, request: Request, pk=None) -> Response:
+        bank_deposit: BankDeposit = get_object_or_404(BankDeposit, pk=pk)
 
-        # TODO add logs or transactions to database
-
-        serializer = TransferAssetNetworkSerializer(data=request.data)
+        serializer = BinanceWithdrawBankDepositSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
 
-        network.transfer_asset(validated_data["amount"])
+        bank_deposit.set_bought_amount(validated_data["amount"])
+        bank_deposit.save()
+
+        bank_deposit.binance_withdraw()
+        return Response(status=HTTP_200_OK)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=VerifyWithdrawBankDepositSerializer,
+        url_path="varify-withdraw",
+    )
+    def varify_withdraw(self, request: Request, pk=None) -> Response:
+        bank_deposit: BankDeposit = get_object_or_404(BankDeposit, pk=pk)
+
+        serializer = VerifyWithdrawBankDepositSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        bank_deposit.binance_withdraw_id = validated_data["binance_withdraw_id"]
+        bank_deposit.save()
+
+        bank_deposit.varify_withdraw()
+        return Response(status=HTTP_200_OK)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=CreateTransactionBankDepositSerializer,
+        url_path="create-transaction",
+    )
+    def create_transaction(self, request: Request, pk=None) -> Response:
+        bank_deposit: BankDeposit = get_object_or_404(BankDeposit, pk=pk)
+
+        serializer = CreateTransactionBankDepositSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        bank_deposit.create_transaction(
+            receiver=validated_data["receiver"],
+            coin=validated_data["coin"],
+            amount=validated_data["amount"],
+            network=validated_data["network"],
+            sender=validated_data["coin"],
+            hash_=validated_data["hash"],
+            fee=validated_data["fee"],
+            time=validated_data["time"],
+        )
         return Response(status=HTTP_200_OK)
 
 

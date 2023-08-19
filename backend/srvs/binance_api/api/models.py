@@ -12,6 +12,7 @@ class OrderValidator(PydanticValidator):
     destination_coin_code: str
     side: Literal["SELL", "BUY"]
     quantity: float
+    is_quote: bool = False
 
 
 class WithdrawValidator(PydanticValidator):

@@ -118,11 +118,11 @@ class BlockchainAdapterInterface(ABC):
 
 
 class Withdrawal(TypedDict):
-    currency_title: str
-    network_title: str
+    coin: str
+    network: str
     amount: int
     address: str
-    withdrawal_id: str
+    withdraw_order_id: str
 
 
 class WithdrawalTxHash(TypedDict):
@@ -137,11 +137,18 @@ class BinanceOrder(TypedDict):
 
 
 class BinanceBuyOrder(TypedDict):
-    currency_title: str
-    network_id: str
+    transaction_request_id: str
+    origin_coin_code: str
+    destination_coin_code: str
+    amount: int
+    is_quote: bool
+
+
+class TransferAssetBankDeposit(TypedDict):
+    bank_deposit_id: str
     amount: int
 
 
-class TransferAssetNetwork(TypedDict):
-    network_id: str
-    amount: int
+class ConfirmTransferAssetBankDeposit(TypedDict):
+    bank_deposit_id: str
+    binance_withdraw_id: str

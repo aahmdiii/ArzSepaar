@@ -32,7 +32,7 @@ from backend.srvs.gateway.gateway.api.models import (
     Transaction,
     TransactionRequest,
     User,
-    Withdrawal,
+    Withdrawal, BankDeposit,
 )
 
 
@@ -526,11 +526,11 @@ class NetworkAdmin(admin.ModelAdmin):
     search_fields = ("name",)
     ordering = ("name",)
     actions = [
-        "enhance_balance",
+        "bank_deposit",
     ]
 
-    @admin.action(description="enhance balance")
-    def enhance_balance(self, request, queryset):
+    @admin.action(description="bank deposit")
+    def bank_deposit(self, request, queryset):
         if queryset.count() > 1:
             messages.error(request, "Please just select one item")
             return None
@@ -539,8 +539,8 @@ class NetworkAdmin(admin.ModelAdmin):
 
         if "apply" in request.POST:
             try:
-                network.buy(amount=request.POST["amount"])
-                self.message_user(request, f"Enhance Balance Request for [{network.name}] Submitted")
+                network.buy(amount=float(request.POST["amount"]))
+                self.message_user(request, f"Bank Deposit Request for [{network.name}] Submitted")
                 return HttpResponseRedirect(request.get_full_path())
             except WithdrawalAlreadyAccepted as e:
                 messages.warning(request, str(e))
@@ -549,7 +549,7 @@ class NetworkAdmin(admin.ModelAdmin):
 
         return render(
             request,
-            "admin/enhance_balance.html",
+            "admin/bank_deposit.html",
             context={"network": network},
         )
 
@@ -614,6 +614,21 @@ class BlockAdmin(admin.ModelAdmin):
     list_filter = ("network",)
     search_fields = ("height",)
     ordering = ("-date",)
+
+
+@admin.register(BankDeposit)
+class BankDepositAdmin(admin.ModelAdmin):
+    list_display = (
+        "created_at",
+        "status",
+        "bought_at",
+        "standard_bought_amount",
+        "standard_currency",
+        "binance_withdraw_id",
+    )
+    list_filter = ("currency", "status",)
+    search_fields = ("binance_withdraw_id",)
+    ordering = ("-created_at",)
 
 
 @admin.register(InternalTransaction)

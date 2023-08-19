@@ -40,65 +40,57 @@ def callback(request: Request):
     match request["function"]:
         case "post_withdrawal":
             withdrawal: Withdrawal = request["payload"]
-            binance.post_withdrawal(
-                withdraw_order_id=withdrawal["withdrawal_id"],
-                network=withdrawal["network_title"],
-                coin=withdrawal["currency_title"],
+            response = binance.post_withdrawal(
+                withdraw_order_id=withdrawal["withdraw_order_id"],
+                network=withdrawal["network"],
+                coin=withdrawal["coin"],
                 amount=withdrawal["amount"],
                 address=withdrawal["address"],
             )
 
-            # TODO send updates to gateway
+            binance_withdraw_id = response["id"]
 
-            # CAUTION
-            # this function is used for both 1. user/shop withdraw and 2. bank charging
-
-            log.info(
-                f"Withdraw [{withdrawal['withdrawal_id']}] "
-                f"amount: [{withdrawal['amount']} {withdrawal['currency_title']} | {withdrawal['network_title']}] "
-                f"address: [{withdrawal['address']}]",
-            )
-
-        case "convert_to_stable":
-            order: BinanceOrder = request["payload"]
-
-            user_id = order["user_id"]
-
-            binance.sell(
-                origin_coin_code=order["currency_title"],
-                destination_coin_code="USDT",
-                amount=order["amount"],
-            )
-
-            # TODO send updates to gateway
-
-            log.info(f"Sold [{order['amount']} {order['currency_title']}] for user: [{user_id}]")
-
-        case "buy":
-            order: BinanceBuyOrder = request["payload"]
-
-            binance.buy(
-                origin_coin_code=order["currency_title"],
-                destination_coin_code="USDT",
-                amount=order["amount"],
-            )
-
-            # this try/except block guarantees that running into some problem while adding request to gateway queue
-            # won't result in buying the coin for several times in binance
             try:
-                gateway.transfer_asset(
+                gateway.bank_deposit_verify_withdraw(
                     details={
-                        "network_id": order["network_id"],
-                        "amount": order["amount"],
+                        "bank_deposit_id": withdrawal["withdraw_order_id"],
+                        "binance_withdraw_id": binance_withdraw_id,
                     },
 
                 )
             except Exception:
-                log.error(
-                    "There was a problem while tried to send request to gateway. Please transfer_asset manually.")
+                log.error(f"Problem in transfer asset. Binance withdrawal id:{binance_withdraw_id}")
                 return
 
-            log.info(f"Bought [{order['amount']} {order['currency_title']}]")
+            log.info(f"Bank Deposit Id:{withdrawal['withdraw_order_id']}, Binance withdrawal id:{binance_withdraw_id}")
+
+        case "buy":
+            order: BinanceBuyOrder = request["payload"]
+
+            response = binance.buy(
+                origin_coin_code=order["origin_coin_code"],
+                destination_coin_code=order["destination_coin_code"],
+                amount=order["amount"],
+                is_quote=order["is_quote"],
+            )
+
+            bought_amount = response["executedQty"]
+
+            # this try/except block guarantees that running into some problem while adding request to gateway queue
+            # won't result in buying the coin for several times in binance
+            try:
+                gateway.bank_deposit_binance_withdraw(
+                    details={
+                        "bank_deposit_id": order["transaction_request_id"],
+                        "amount": bought_amount,
+                    },
+
+                )
+            except Exception:
+                log.error(f"Problem in transfer asset. TR: {order['transaction_request_id']}")
+                return
+
+            log.info(f"Bought [{order['amount']}$ {order['origin_coin_code']}]")
 
         case "convert":
             payload = request["payload"]
@@ -159,6 +151,32 @@ def callback(request: Request):
                 "conversion_id": payload["withdraw_order_id"],
             }
             gateway.create_binance_withdraw(transaction)
+            log.info(f"send to queue for create_binance_withdraw {transaction}")
+
+        case "bank_deposit_verify_withdraw":
+            payload = request["payload"]
+
+            log.info(f"verify_withdraw for bank deposit {payload}")
+
+            sleep(AWAIT_DURATION)
+            log.info(f"sleep {AWAIT_DURATION} for verify withdraw")
+
+            result = binance.get_withdraw_details(
+                withdraw_order_id=payload["bank_deposit_id"],
+            )
+            log.info(f"retrieve binance withdrawal data {result}")
+            transaction = {
+                "receiver": result["address"],
+                "amount": result["amount"],
+                "coin": result["coin"],
+                "sender": result["info"],
+                "hash": result["txId"],
+                "time": result["completeTime"],
+                "network": result["network"],
+                "fee": result["transactionFee"],
+                "bank_deposit_id": payload["bank_deposit_id"],
+            }
+            gateway.create_bank_deposit_withdraw_transaction(transaction)
             log.info(f"send to queue for create_binance_withdraw {transaction}")
 
 

@@ -43,7 +43,7 @@ from backend.srvs.gateway.gateway.api.models import (
     Transaction,
     TransactionRequest,
     User,
-    Withdrawal,
+    Withdrawal, BankDeposit,
 )
 from backend.srvs.gateway.gateway.api.settings import (
     CRYPTO_MAX_DIGITS,
@@ -262,10 +262,39 @@ class NetworkSerializer(BaseSerializer):
 
 
 class TransferAssetNetworkSerializer(Serializer):
+    transaction_request_id: UUIDField = UUIDField()
     amount: FloatField = FloatField(
         min_value=0,
         max_value=1000,
     )
+
+
+class BankDepositSerializer(BaseSerializer):
+    class Meta:
+        model = BankDeposit
+        fields = "__all__"  # TODO
+
+
+class BinanceWithdrawBankDepositSerializer(Serializer):
+    amount: FloatField = FloatField(
+        min_value=0,
+        max_value=1000,
+    )
+
+
+class VerifyWithdrawBankDepositSerializer(Serializer):
+    binance_withdraw_id: CharField = CharField(required=True)
+
+
+class CreateTransactionBankDepositSerializer(Serializer):
+    receiver: CharField = CharField(required=True)
+    amount: FloatField = FloatField(required=True)
+    coin: CharField = CharField(required=True)
+    sender: CharField = CharField(required=True)
+    hash: CharField = CharField(required=True)
+    time: CharField = CharField(required=True)
+    network: CharField = CharField(required=True)
+    fee: FloatField = FloatField(required=True)
 
 
 class CoinSerializer(BaseSerializer):

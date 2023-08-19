@@ -119,12 +119,14 @@ class BinanceClient:
         origin_coin_code: str,
         destination_coin_code: str,
         amount: float,
+        is_quote: bool = False,
     ) -> dict:
         payload = {
             "origin_coin_code": origin_coin_code,
             "destination_coin_code": destination_coin_code,
             "side": "BUY",
             "quantity": amount,
+            "is_quote": is_quote,
         }
         try:
             result = self.rest.post(url="/order/", data=payload)
@@ -142,18 +144,18 @@ class AsyncBinanceClient:
 
     def post_withdrawal(
         self,
-        withdrawal_id: str,
-        currency_title: str,
-        network_title: str,
+        withdraw_order_id: str,
+        coin: str,
+        network: str,
         amount: float,
         address: str,
     ) -> None:
         payload = {
-            "currency_title": currency_title,
-            "network_title": network_title,
+            "coin": coin,
+            "network": network,
             "amount": amount,
             "address": address,
-            "withdrawal_id": withdrawal_id,
+            "withdraw_order_id": withdraw_order_id,
         }
 
         self.rabbit.publish(
@@ -186,30 +188,13 @@ class AsyncBinanceClient:
             },
         )
 
-    def convert_to_stable(
-        self,
-        user_id: str,
-        currency_title: str,
-        amount: float,
-    ) -> None:
+    def buy(self, transaction_request_id: str, origin_coin_code: str, amount: float, is_quote: bool = False) -> None:
         payload = {
-            "user_id": user_id,
-            "currency_title": currency_title,
+            "transaction_request_id": transaction_request_id,
+            "origin_coin_code": origin_coin_code,
+            "destination_coin_code": "EUR",
             "amount": amount,
-        }
-
-        self.rabbit.publish(
-            {
-                "function": "convert_to_stable",
-                "payload": payload,
-            },
-        )
-
-    def buy(self, network_id: str, currency_title: str, amount: float) -> None:
-        payload = {
-            "network_id": network_id,
-            "currency_title": currency_title,
-            "amount": amount,
+            "is_quote": is_quote
         }
 
         self.rabbit.publish(
@@ -247,6 +232,18 @@ class AsyncBinanceClient:
         self.rabbit.publish(
             {
                 "function": "verify_withdraw",
+                "payload": payload,
+            },
+        )
+
+    def bank_deposit_verify_withdraw(self, bank_deposit_id: str, withdraw_order_id: str):
+        payload = {
+            "withdraw_order_id": withdraw_order_id,
+            "bank_deposit_id": bank_deposit_id,
+        }
+        self.rabbit.publish(
+            {
+                "function": "bank_deposit_verify_withdraw",
                 "payload": payload,
             },
         )

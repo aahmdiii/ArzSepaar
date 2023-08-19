@@ -30,7 +30,7 @@ from backend.srvs.gateway.gateway.api.views import (
     SelfShopViewSet,
     SelfUserViewSet,
     TransactionViewSet,
-    WithdrawalViewSet,
+    WithdrawalViewSet, BankDepositViewSet,
 )
 from backend.srvs.gateway.gateway.health.views import liveness
 from backend.srvs.gateway.gateway.settings import DEBUG, GATEWAY_TYPE
@@ -60,6 +60,7 @@ private_router.register(r"conversions", ConversionViewSet, basename="_conversion
 private_router.register(r"withdrawals", WithdrawalViewSet, basename="_withdrawals")
 private_router.register(r"blocks", BlockViewSet, basename="_blocks")
 private_router.register(r"transactions", TransactionViewSet, basename="_transactions")
+private_router.register(r"bank-deposits", BankDepositViewSet, basename="_bank_deposits")
 
 public_router.register(r"coins", PublicCoinViewSet, basename="coins")
 public_router.register(r"currencies", PublicCurrencyViewSet, basename="currencies")

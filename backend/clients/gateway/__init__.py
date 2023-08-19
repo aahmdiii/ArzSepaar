@@ -10,7 +10,7 @@ from backend.types import (
     Block,
     HeightTransaction,
     TimedTransaction,
-    TransferAssetNetwork,
+    TransferAssetBankDeposit,
     WithdrawalTxHash,
 )
 
@@ -209,10 +209,22 @@ class GatewayClient:
     def update_balances(self) -> None:
         self.rest.post(url="networks/update-balances/")
 
-    def transfer_asset(self, *, network_id: str, amount: float) -> None:
-        url = f"networks/{network_id}/transfer-asset/"
+    def bank_deposit_binance_withdraw(self, *, bank_deposit_id: str, amount: float) -> None:
+        url = f"bank-deposits/{bank_deposit_id}/binance-withdraw/"
         data = {"amount": amount}
         self.rest.post(url=url, data=data)
+
+    def bank_deposit_verify_withdraw(self, *, bank_deposit_id: str, binance_withdraw_id: str) -> None:
+        url = f"bank-deposits/{bank_deposit_id}/varify-withdraw/"
+        data = {"binance_withdraw_id": binance_withdraw_id}
+        self.rest.post(url=url, data=data)
+
+    def create_bank_deposit_withdraw_transaction(self, *, bank_deposit_id: str, transaction: dict) -> dict:
+        new_transaction = self.rest.post(
+            url=f"bank-deposits/{bank_deposit_id}/create-transaction/",
+            data=transaction,
+        )
+        return new_transaction
 
     def update_withdrawal_tx_hash(self, *, withdrawal_id: str, transaction_hash: str):
         url = f"withdrawals/{withdrawal_id}/update-withdrawal-tx-hash/"
@@ -280,10 +292,18 @@ class AsyncGatewayClient:
             },
         )
 
-    def transfer_asset(self, details: TransferAssetNetwork) -> None:
+    def bank_deposit_binance_withdraw(self, details: TransferAssetBankDeposit) -> None:
         self.rabbit.publish(
             {
-                "function": "transfer_asset",
+                "function": "bank_deposit_binance_withdraw",
+                "payload": details,
+            },
+        )
+
+    def bank_deposit_verify_withdraw(self, details: dict) -> None:
+        self.rabbit.publish(
+            {
+                "function": "bank_deposit_verify_withdraw",
                 "payload": details,
             },
         )
@@ -326,6 +346,14 @@ class AsyncGatewayClient:
         self.rabbit.publish(
             {
                 "function": "create_binance_withdraw",
+                "payload": transaction,
+            },
+        )
+
+    def create_bank_deposit_withdraw_transaction(self, transaction):
+        self.rabbit.publish(
+            {
+                "function": "create_bank_deposit_withdraw_transaction",
                 "payload": transaction,
             },
         )
