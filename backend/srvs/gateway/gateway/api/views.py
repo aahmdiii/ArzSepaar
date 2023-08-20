@@ -1301,7 +1301,7 @@ class SelfShopViewSet(
     @action(
         methods=["post"],
         detail=True,
-        url_name="generate-conversion",
+        url_path="generate-conversion",
         serializer_class=GenerateConversionSerializer,
     )
     def generate_conversion(self, request: Request, pk) -> Response:
