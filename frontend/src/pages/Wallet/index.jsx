@@ -5,12 +5,12 @@ import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
 import style from './index.module.scss';
-import TableStatistics from './TableStatistics';
 import PanelContentWidget from '../../components/PanelContentWidget';
 import ArrowRight from '../../media/svg/green-arrow-right.svg';
 import Exchange from './Exchange';
 import Withdrawal from './Withdrawal';
 import { shopsApi } from '../../services/_shops';
+import TableStatistics from './TableStatistics';
 
 export default function Wallet() {
   const { defaultShop } = useSelector((state) => state.app);
@@ -98,7 +98,7 @@ export default function Wallet() {
               {t('wallet.yourAvailableBalance')}
             </span>
           </div>
-          <TableStatistics data={balances?.data} />
+          <TableStatistics list={balances?.data} />
         </div>
         <ToastContainer closeButton={false} />
       </div>

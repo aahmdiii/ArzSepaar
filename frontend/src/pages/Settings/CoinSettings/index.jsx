@@ -37,7 +37,10 @@ export default function CoinSettings() {
     setOther(currencies?.data.filter((item) => item.currency_stable === 'False' && item.currency_popular === 'False'));
   }, [defaultShop, currencies]);
 
-  const { mutate: updateCurrencies } = shopsApi.useUpdateCurrencies();
+  const {
+    mutate: updateCurrencies,
+    isLoading: currenciesUpdateLoading,
+  } = shopsApi.useUpdateCurrencies();
 
   const changeCoinStatus = (status, currencyId) => {
     // eslint-disable-next-line array-callback-return
@@ -74,6 +77,9 @@ export default function CoinSettings() {
   // eslint-disable-next-line consistent-return
   return (
     <div className={styles.container}>
+      {currenciesUpdateLoading && (
+        <span>loading .......</span>
+      )}
       <ContainerBox
         className={styles.containerBoxOverwrite}
         subTitle={t('setting.youCanChooseTheCryptocurrencies')}

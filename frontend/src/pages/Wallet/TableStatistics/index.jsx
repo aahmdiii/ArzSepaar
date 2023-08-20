@@ -1,61 +1,61 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import TableRow from '@mui/material/TableRow';
+import TableCell from '@mui/material/TableCell';
+import { Box, Typography } from '@mui/material';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { useTheme } from '@mui/material/styles';
+import TableList from '../../../components/TableData/dataTable';
 import { IMG } from '../../../helpers/images';
-import styles from './index.module.scss';
+import TableRowsLoader from '../../../components/TableSkeleton';
 
-export default function TableStatistics({ data }) {
+export default function TableStatistic({ list }) {
   const { t } = useTranslation();
-
-  const tableHead = [
-    { title: `${t('global.currency')}`, flex: 1.15 },
-    { title: `${t('global.sum')}`, flex: 1 },
+  const TABLE_HEAD = [
+    { id: 'Currency', label: [`${t('global.currency')}`], textAlign: 'left' },
+    { id: 'Sum', label: [`${t('global.sum')}`], textAlign: 'right' },
   ];
-  const Counter = { item: 1 };
-  function textAlign(item) {
-    if (item.title === `${t('global.sum')}`) {
-      return 'end';
+  const TABLE_HEAD_MOBILE = [
+    { id: 'Currency', label: [`${t('global.currency')}`], textAlign: 'left' },
+    { id: 'Sum', label: [`${t('global.sum')}`], textAlign: 'right' },
+  ];
+
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+
+  const dataTableLabel = () => {
+    if (isMobile) {
+      return TABLE_HEAD_MOBILE;
     }
-    if (item.title === 'Percent') {
-      return 'center';
-    }
-    return 'start';
-  }
+    return TABLE_HEAD;
+  };
+
   return (
-    <div className={styles.container}>
-      <div className={styles.tableHeadWrapper}>
-        {tableHead.map((item) => (
-          <div
-            className={styles.tableHead}
-            style={{
-              flex: item.flex,
-              textAlign: textAlign(item),
-            }}
-            key={item.title}
-          >
-            {item.title}
-          </div>
-        ))}
-      </div>
-      <div className={styles.tableContentWrapper}>
-        {data?.map((item) => {
-          Counter.item += 1;
-          return (
-            <div id={item.currency_name} className={`${styles.tableRow} ${Counter.item % 2 === 0 ? styles.darkBg : ''}`} key={Math.random()}>
-              <div className={styles.currencyDetailWrapper}>
+    <TableList headerListLabel={dataTableLabel()}>
+      {list ? (
+        list.map((item) => (
+          <TableRow key={item.id}>
+            <TableCell align="left">
+              <Box display="flex" alignItems="center">
                 <img
                   src={IMG[item.currency_name]}
                   alt={item.currency_name}
-                  className={styles.iconCurrency}
+                  style={{ width: '24px', height: '24px', margin: 'auto 0' }}
                 />
-                <div className={styles.title6}>{` ${item.currency_name} `}</div>
-              </div>
-              <div className={styles.title6b}>
-                {`${item.balance.toLocaleString('US-en').replace(',', ' ')}`}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </div>
+                <Typography marginLeft="5px" variant="xxSmallMedium" color="grayText.secondary">
+                  {item.currency_name}
+                </Typography>
+              </Box>
+            </TableCell>
+            <TableCell align="right">
+              <Typography variant="xxSmallBold" color="grayText.secondary">
+                {item.balance}
+              </Typography>
+            </TableCell>
+          </TableRow>
+        ))
+      )
+        : <TableRowsLoader rowsNum={10} column={2} />}
+    </TableList>
   );
 }

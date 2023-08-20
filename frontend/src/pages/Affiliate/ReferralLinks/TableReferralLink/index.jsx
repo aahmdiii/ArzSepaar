@@ -13,6 +13,7 @@ import TableList from '../../../../components/TableData/dataTable';
 import { ReactComponent as CopyIcon } from '../../../../media/svg/copyMini.svg';
 import CompletedImg from '../../../../media/png/check-mark.png';
 import InCompletedImg from '../../../../media/png/uncheck-mark.png';
+import TableRowsLoader from '../../../../components/TableSkeleton';
 
 export default function TableReferralLink({ listReferralLink, onActionField }) {
   const { t } = useTranslation();
@@ -67,7 +68,8 @@ export default function TableReferralLink({ listReferralLink, onActionField }) {
 
   return (
     <TableList headerListLabel={dataTableLabel()}>
-      {listReferralLink && (
+      {/* eslint-disable-next-line no-nested-ternary */}
+      {listReferralLink ? (
         listReferralLink.map((item) => (
           <TableRow key={item.id}>
             <TableCell align="center" size="small">
@@ -95,6 +97,10 @@ export default function TableReferralLink({ listReferralLink, onActionField }) {
             </TableCell>
           </TableRow>
         ))
+      ) : isMobile ? (
+        <TableRowsLoader rowsNum={10} column={3} />
+      ) : (
+        <TableRowsLoader rowsNum={10} column={5} />
       )}
     </TableList>
   );

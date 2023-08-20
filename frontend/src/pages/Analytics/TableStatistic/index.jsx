@@ -9,6 +9,7 @@ import TableList from '../../../components/TableData/dataTable';
 import { IMG } from '../../../helpers/images';
 import { CoinColorsName } from '../../../configs/consts';
 import BoxPercentage from '../../../components/BoxPercentage';
+import TableRowsLoader from '../../../components/TableSkeleton';
 
 export default function TableStatistic({ list }) {
   const { t } = useTranslation();
@@ -35,7 +36,7 @@ export default function TableStatistic({ list }) {
 
   return (
     <TableList headerListLabel={dataTableLabel()}>
-      {list && (
+      {list ? (
         list.map((item) => (
           <TableRow key={item.id}>
             <TableCell align="left">
@@ -67,7 +68,10 @@ export default function TableStatistic({ list }) {
             </TableCell>
           </TableRow>
         ))
-      )}
+      )
+        : (
+          <TableRowsLoader rowsNum={10} column={3} />
+        )}
     </TableList>
   );
 }

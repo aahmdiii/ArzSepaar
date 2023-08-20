@@ -23,5 +23,6 @@ const colors = {
   menuItem: '#475569',
   green900: '#39873B',
   green500: '#C9EECA',
+  green400: '#84CC16',
 };
 export default colors;

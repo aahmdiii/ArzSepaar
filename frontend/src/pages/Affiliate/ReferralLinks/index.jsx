@@ -108,7 +108,7 @@ export default function ReferralLinks() {
       onSuccess: () => {
         setIsOpen(false);
         tableData();
-        InvoiceNotify(`${t('message.NewInvoiceLink')}`, true);
+        InvoiceNotify(`${t('message.New Referral link was successfully created')}`, true);
       },
       onError: (error) => {
         Object.keys(error.response.data).forEach((key) => {
@@ -190,12 +190,10 @@ export default function ReferralLinks() {
           </Button>
         </div>
         <div className={styles.divider} />
-        {referralLinkLoading ? <Loading /> : listReferralLink?.data && (
-          <TableReferralLink
-            listReferralLink={listReferralLink?.data}
-            onActionField={ReferralDetail}
-          />
-        )}
+        <TableReferralLink
+          listReferralLink={listReferralLink?.data}
+          onActionField={ReferralDetail}
+        />
         {isOpen
           && (
             <Modal

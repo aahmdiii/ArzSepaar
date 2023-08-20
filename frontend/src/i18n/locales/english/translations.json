@@ -360,7 +360,8 @@
     "address_This field may not be blank.": "Address: This field may not be blank.",
     "amount_A valid number is required.": "Amount: A valid number is required.",
     "note_This field may not be blank.": "Note: This field may not be blank.",
-    "not enough currency": "not enough currency"
+    "not enough currency": "not enough currency",
+    "New Referral link was successfully created": "New referral link was successfully created"
   },
   "sidebar": {
     "start": "Start",

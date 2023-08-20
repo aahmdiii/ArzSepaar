@@ -56,6 +56,9 @@ const customTheme = createTheme({
     gray100: {
       main: colors.gray100,
     },
+    green400: {
+      main: colors.green400,
+    },
   },
   typography: {
     fontFamily: 'Montserrat, -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;',
@@ -370,7 +373,7 @@ const customTheme = createTheme({
           '& td': {
             border: 0,
             color: colors.secondaryText,
-            padding: '16px 7px 16px 7px',
+            padding: '16px 20px 16px 20px',
             fontSize: 12,
             fontWeight: '500',
             [theme.breakpoints.down('sm')]: {
@@ -378,7 +381,6 @@ const customTheme = createTheme({
             },
             [theme.breakpoints.down(500)]: {
               padding: '16px 7px 16px 7px',
-              paddingLeft: 1,
               fontSize: 10,
             },
           },
@@ -387,7 +389,7 @@ const customTheme = createTheme({
             border: 0,
             color: colors.alphaText,
             fontSize: 12,
-            padding: '16px 7px  16px  7px',
+            padding: '16px 20px  16px  20px',
             [theme.breakpoints.down('sm')]: {
               fontSize: 11,
             },
@@ -413,7 +415,7 @@ const customTheme = createTheme({
           props: { variant: 'text', animation: 'wave' },
           style: {
             width: '100px',
-            height: '40px',
+            height: '30px',
           },
         },
       ],

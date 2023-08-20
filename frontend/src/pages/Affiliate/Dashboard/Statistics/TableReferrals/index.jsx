@@ -5,6 +5,7 @@ import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/material/styles';
 import TableList from '../../../../../components/TableData/dataTable';
+import TableRowsLoader from '../../../../../components/TableSkeleton';
 
 export default function TableReferrals({ listReferrals }) {
   const { t } = useTranslation();
@@ -37,7 +38,8 @@ export default function TableReferrals({ listReferrals }) {
 
   return (
     <TableList headerListLabel={dataTableLabel()}>
-      {listReferrals && (
+      { /* eslint-disable-next-line no-nested-ternary */ }
+      {listReferrals ? (
         listReferrals.map((item) => (
           <TableRow>
             <TableCell align="center" size="small">
@@ -54,6 +56,10 @@ export default function TableReferrals({ listReferrals }) {
             </TableCell>
           </TableRow>
         ))
+      ) : isMobile ? (
+        <TableRowsLoader rowsNum={10} column={3} />
+      ) : (
+        <TableRowsLoader rowsNum={10} column={4} />
       )}
     </TableList>
   );

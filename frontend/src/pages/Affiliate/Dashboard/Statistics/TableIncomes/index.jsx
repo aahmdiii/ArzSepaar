@@ -6,6 +6,7 @@ import moment from 'moment/moment';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/material/styles';
 import TableList from '../../../../../components/TableData/dataTable';
+import TableRowsLoader from '../../../../../components/TableSkeleton';
 
 export default function TableDataIncome({ listIncomes }) {
   const { t } = useTranslation();
@@ -38,7 +39,8 @@ export default function TableDataIncome({ listIncomes }) {
 
   return (
     <TableList headerListLabel={dataTableLabel()}>
-      {listIncomes && (
+      { /* eslint-disable-next-line no-nested-ternary */ }
+      {listIncomes ? (
         listIncomes.map((item) => (
           <TableRow key={item.id}>
             <TableCell align="center" size="small">
@@ -63,6 +65,10 @@ export default function TableDataIncome({ listIncomes }) {
             </TableCell>
           </TableRow>
         ))
+      ) : isMobile ? (
+        <TableRowsLoader rowsNum={10} column={3} />
+      ) : (
+        <TableRowsLoader rowsNum={10} column={4} />
       )}
     </TableList>
   );

@@ -3,7 +3,6 @@ import Pagination from '@mui/material/Pagination';
 import { useTranslation } from 'react-i18next';
 import { styled } from '@mui/material/styles';
 import {
-  CircularProgress,
   Grid,
   Stack,
   Typography,
@@ -398,16 +397,6 @@ export default function TransactionTable() {
           className={styles.contentWrapper}
           style={{ minHeight: 400 }}
         >
-          {loading && (
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'center',
-              }}
-            >
-              <CircularProgress />
-            </div>
-          )}
           {transactionLists?.data.results === 0 && !loading && (
             <div
               style={{
@@ -420,12 +409,10 @@ export default function TransactionTable() {
               <Typography>{t('global.NotFoundData')}</Typography>
             </div>
           )}
-          {transactionLists?.data.results && !loading && (
-            <TransactionTableData
-              transactionList={transactionLists?.data.results}
-              onActionField={handleAction}
-            />
-          )}
+          <TransactionTableData
+            transactionList={transactionLists?.data.results}
+            onActionField={handleAction}
+          />
         </div>
       </StyledRoot>
       {transactionLists?.data.count > 0 && !loading && (

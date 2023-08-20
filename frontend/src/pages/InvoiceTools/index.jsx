@@ -6,7 +6,6 @@ import {
   AccordionDetails,
   AccordionSummary,
   Box,
-  CircularProgress,
   Grid,
   Menu,
   MenuItem,
@@ -438,16 +437,6 @@ export default function InvoiceTools() {
               onActionField={handleAction}
             />
             <div>
-              {loading && (
-                <div
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'center',
-                  }}
-                >
-                  <CircularProgress />
-                </div>
-              )}
               {!loading && listTable?.data.count === 0 && (
                 <div
                   style={{

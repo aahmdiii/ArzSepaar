@@ -5,7 +5,6 @@ import Pagination from '@mui/material/Pagination';
 import styles from './index.module.scss';
 import { PROVIDER_AFFILIATE_DASHBOARD } from '../../../../configs/consts';
 import PanelContentTableTab from '../../../../components/PanelContentTableTab';
-import Loading from '../../../../components/MuiLoading';
 import Income from './Filter/Income';
 import Referrals from './Filter/Referrals';
 import { shopsApi } from '../../../../services/_shops';
@@ -40,7 +39,6 @@ export default function Statistics() {
   const {
     mutate: getReferral,
     data: listReferral,
-    isLoading: referralLoading,
   } = shopsApi.useGetAffiliateReferrals();
 
   const getIncomes = (limit, offset, reference, email) => {
@@ -143,9 +141,7 @@ export default function Statistics() {
             totalCount={totalCount}
             listIncomes={listIncome?.data.results}
           />
-          {incomeLoading ? <Loading /> : listIncome?.data.results.length > 0 && (
-            <TableDataIncome listIncomes={listIncome?.data.results} />
-          )}
+          <TableDataIncome listIncomes={listIncome?.data.results} />
         </>
       );
     }
@@ -162,9 +158,7 @@ export default function Statistics() {
             closeFilter={() => { closeFilterReferral('level', 'referralsEmail'); }}
             totalCount={totalCount}
           />
-          {referralLoading ? <Loading /> : listReferral?.data.results.length > 0 && (
-            <TableReferrals listReferrals={listReferral.data.results} />
-          )}
+          <TableReferrals listReferrals={listReferral.data.results} />
         </>
       );
     }

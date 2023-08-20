@@ -1,7 +1,11 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
-import { Button, Box, Typography } from '@mui/material';
+import {
+  Button,
+  Box,
+  Typography,
+} from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEye } from '@fortawesome/free-solid-svg-icons';
 import moment from 'moment/moment';
@@ -14,6 +18,7 @@ import { ReactComponent as CopyIcon } from '../../../media/svg/copyMini.svg';
 import CompletedImg from '../../../media/png/check-mark.png';
 import InCompletedImg from '../../../media/png/uncheck-mark.png';
 import TableList from '../../../components/TableData/dataTable';
+import TableRowsLoader from '../../../components/TableSkeleton';
 
 export default function TableDataInvoice({ invoiceList, onActionField }) {
   const { t } = useTranslation();
@@ -112,7 +117,8 @@ export default function TableDataInvoice({ invoiceList, onActionField }) {
 
   return (
     <TableList headerListLabel={dataTableLabel()}>
-      {invoiceList && (
+      {/* eslint-disable-next-line no-nested-ternary */}
+      {invoiceList ? (
         invoiceList.map((item, index) => (
           <TableRow key={item.id}>
             <TableCell align="center" size="small">
@@ -158,6 +164,10 @@ export default function TableDataInvoice({ invoiceList, onActionField }) {
             </TableCell>
           </TableRow>
         ))
+      ) : isMobile ? (
+        <TableRowsLoader rowsNum={10} column={4} />
+      ) : (
+        <TableRowsLoader rowsNum={10} column={6} />
       )}
     </TableList>
   );

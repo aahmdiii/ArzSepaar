@@ -12,6 +12,7 @@ import TableList from '../../../../components/TableData/dataTable';
 import success from '../../../../media/png/check-mark.png';
 import expired from '../../../../media/png/uncheck-mark.png';
 import pending from '../../../../media/png/pending-mark.png';
+import TableRowsLoader from '../../../../components/TableSkeleton';
 
 const statusMode = {
   colorStatus: {
@@ -91,7 +92,8 @@ export default function TransactionTableData({ transactionList, onActionField })
 
   return (
     <TableList headerListLabel={dataTableLabel()}>
-      {transactionList && (
+      {/* eslint-disable-next-line no-nested-ternary */}
+      {transactionList ? (
         transactionList.map((item) => (
           <TableRow key={item.id}>
             <TableCell align="center">
@@ -139,7 +141,15 @@ export default function TransactionTableData({ transactionList, onActionField })
             </TableCell>
           </TableRow>
         ))
-      )}
+      )
+        /* eslint-disable-next-line no-nested-ternary */
+        : isMiniMobile ? (
+          <TableRowsLoader rowsNum={10} column={4} />
+        ) : isMobile ? (
+          <TableRowsLoader rowsNum={10} column={5} />
+        ) : (
+          <TableRowsLoader rowsNum={10} column={7} />
+        )}
     </TableList>
   );
 }
