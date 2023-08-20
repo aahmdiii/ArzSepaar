@@ -6,7 +6,7 @@ import PanelContentTableTab from '../../components/PanelContentTableTab';
 import PaymentsSettings from './Payments';
 import CoinSettings from './CoinSettings';
 import styles from './index.module.scss';
-import HedgeFund from './HedgeFund';
+import AutoConvert from './AutoConvert';
 
 export default function PanelContentSettings() {
   const [type] = useState('Provider'); // devMode
@@ -28,7 +28,7 @@ export default function PanelContentSettings() {
         {/* {selectedTab === 'Security' && <SettingsSecurity />} */}
         {selectedTab === 'General' && <GeneralSettings />}
         {selectedTab === 'Payments' && <PaymentsSettings />}
-        {selectedTab === 'Hedge fund' && <HedgeFund />}
+        {selectedTab === 'Auto Convert' && <AutoConvert />}
         {selectedTab === 'Coin Settings' && <CoinSettings />}
       </div>
       <ToastContainer hideProgressBar closeButton={false} />

@@ -59,6 +59,14 @@ export const shopsApi = {
       onError: (error) => error,
     },
   ),
+  useGenerateConversion: () => useMutation(
+    'postGenerateConversion',
+    (payload) => API_SERVICE.post(urlServiceShops('generate-conversion'), payload),
+    {
+      onSuccess: (data) => data,
+      onError: (error) => error,
+    },
+  ),
   useGetNetworkPercentageAnalytics: () => useMutation(
     'GetNetworkPercentageAnalytics',
     ({ params } = {}) => API_SERVICE.get(urlServiceShops('total-invoices-currency'), { params }),

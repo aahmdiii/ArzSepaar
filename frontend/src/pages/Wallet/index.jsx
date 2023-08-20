@@ -7,10 +7,10 @@ import { ToastContainer } from 'react-toastify';
 import style from './index.module.scss';
 import PanelContentWidget from '../../components/PanelContentWidget';
 import ArrowRight from '../../media/svg/green-arrow-right.svg';
-import Exchange from './Exchange';
 import Withdrawal from './Withdrawal';
 import { shopsApi } from '../../services/_shops';
 import TableStatistics from './TableStatistics';
+import Convert from './Convert';
 
 export default function Wallet() {
   const { defaultShop } = useSelector((state) => state.app);
@@ -41,7 +41,7 @@ export default function Wallet() {
 
   function page() {
     if (open) {
-      return <Exchange setOpen={setOpen} />;
+      return <Convert setOpen={setOpen} />;
     }
     if (openWithdrawal) {
       return <Withdrawal setOpenWithdrawal={setOpenWithdrawal} />;
@@ -63,7 +63,7 @@ export default function Wallet() {
             </div>
           </PanelContentWidget>
           <div className={`${style.widgetDivider} display-small-up`} />
-          <PanelContentWidget title={t('global.hedgeFund')} text={hedgeFund}>
+          <PanelContentWidget title={t('global.autoConvert')} text={hedgeFund}>
             <div>
               <Button variant="outlined" size="small" onClick={() => navigate('/hedge_fund')}>
                 {t('wallet.settings')}
@@ -84,7 +84,7 @@ export default function Wallet() {
             </div>
             <div>
               <Button variant="outlined" onClick={() => setOpen(true)}>
-                {t('wallet.exchange')}
+                {t('wallet.convert')}
               </Button>
             </div>
           </div>

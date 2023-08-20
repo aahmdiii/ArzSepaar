@@ -36,10 +36,11 @@ export default function Analytics() {
   ));
 
   const { mutate: getDayData } = shopsApi.useGetTotalInvoicesPerDay();
-  const { mutate: getMonthData } = shopsApi.useGetTotalInvoicesPerMonth();
+  const { mutate: getMonthData, isLoading: loading } = shopsApi.useGetTotalInvoicesPerMonth();
   const {
     mutate: getThePercentage,
     data: percentageData,
+    isLoading: percentageLoading,
   } = shopsApi.useGetNetworkPercentageAnalytics();
 
   useEffect(() => {
@@ -98,7 +99,7 @@ export default function Analytics() {
       return (
         <>
           <Search setSince={setSince} setUntil={setUntil} setTypeUnit={setTypeUnit} />
-          <TotalAmount data={percentageData?.data} />
+          <TotalAmount data={percentageData?.data} loading={percentageLoading} />
           <BoxMultiPercentage data={percentageData?.data} />
           <TableStatistic list={percentageData?.data} />
         </>
@@ -113,6 +114,7 @@ export default function Analytics() {
               setUntil={setUntil}
               setTypeUnit={setTypeUnit}
               totalInvoice={totalInvoice}
+              loading={loading}
             />
             )}
       </div>

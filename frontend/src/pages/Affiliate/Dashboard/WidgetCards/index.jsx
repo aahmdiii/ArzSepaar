@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@mui/material';
+import { Button, Skeleton } from '@mui/material';
 import { debounce } from 'lodash';
 import { toast } from 'react-toastify';
 import styles from './index.module.scss';
@@ -75,7 +75,7 @@ export default function WidgetCards({ data, loading }) {
           </PanelContentWidget>
         </div>
         <div className={`${styles.widget} ${styles.widgetMargin}`}>
-          <PanelContentWidget title={t('affiliate.referralLink')} text={link}>
+          <PanelContentWidget title={t('affiliate.referralLink')} text={loading ? <Skeleton variant="text" animation="wave" /> : link}>
             <div>
               <Button variant="outlined" size="small" disabled>
                 {t('affiliate.tools')}

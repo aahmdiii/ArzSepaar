@@ -191,7 +191,7 @@ export default function ReferralLinks() {
         </div>
         <div className={styles.divider} />
         <TableReferralLink
-          listReferralLink={listReferralLink?.data}
+          listReferralLink={listReferralLink?.data.results}
           onActionField={ReferralDetail}
         />
         {isOpen

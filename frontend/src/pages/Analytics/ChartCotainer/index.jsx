@@ -18,6 +18,7 @@ export default function ChartComponent({
   setSince,
   setUntil,
   setTypeUnit,
+  loading,
 }) {
   const [charts, setCharts] = useState();
   const [barButton, setBarButton] = useState();
@@ -76,7 +77,7 @@ export default function ChartComponent({
           </button>
         </div>
       </Search>
-      <TotalAmount data={totalInvoice} />
+      <TotalAmount data={totalInvoice} loading={loading} />
       <div className={styles.colorChart}>
         {charts}
       </div>

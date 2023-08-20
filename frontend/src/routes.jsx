@@ -17,7 +17,7 @@ import Payments from './pages/Invoice';
 import { shopsApi } from './services/_shops';
 import { setDefault, setShops } from './redux/app.slice';
 import ActivityIndicator from './components/LoadingPage';
-import HedgeFund from './pages/Settings/HedgeFund';
+import HedgeFund from './pages/Settings/AutoConvert';
 
 export default function Router() {
   const dispatch = useDispatch();

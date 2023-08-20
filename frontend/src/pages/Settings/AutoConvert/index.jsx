@@ -33,7 +33,7 @@ const CoinsContainerStyle = styled('div')(() => ({
   overflowX: 'hidden',
 }));
 
-export default function HedgeFund() {
+export default function AutoConvert() {
   const [status, setStatus] = useState(false);
   const [openModal, setOpenModal] = useState(false);
   const [data, setData] = useState([]);
@@ -183,7 +183,7 @@ export default function HedgeFund() {
         <Box padding="15px 15px 0 15px">
           <Box display="flex" flexDirection="column">
             <Typography variant="xLarge" color="grayText.primary">
-              {t('setting.hedgeFund')}
+              {t('global.autoConvert')}
             </Typography>
             <Typography
               variant="smallMedium"
@@ -191,7 +191,7 @@ export default function HedgeFund() {
               marginTop="10px"
               lineHeight="25px"
             >
-              {t('setting.hedgingAutomaticallyConverted')}
+              {t('setting.autoConvertAutomaticallyConverted')}
               <Typography variant="smallSemiBold" color="greenBtn.main">
                   &nbsp;
                 {t('setting.LearnMoreAboutHedgeFund')}
@@ -274,15 +274,15 @@ export default function HedgeFund() {
             <Box>
               <Box display="flex" flexDirection="column">
                 <Typography variant="xLarge" color="grayText.primary">
-                  {t('setting.hedgeFundSettings')}
+                  {t('setting.autoConvertSettings')}
                 </Typography>
                 <Typography variant="smallMedium" color="grayText.secondary">
-                  {t('setting.usedForHedgeFund')}
+                  {t('setting.usedForAutoConvert')}
                 </Typography>
               </Box>
               <Box marginTop="20px">
                 <Typography variant="largeBold" color="grayText.primary">
-                  {t('setting.hedgeFundCryptocurrency')}
+                  {t('setting.autoConvertCryptocurrency')}
                 </Typography>
                 <Box width="30%" marginTop="10px">
                   <CustomSelect
@@ -294,7 +294,7 @@ export default function HedgeFund() {
               </Box>
               <Box marginTop="20px">
                 <Typography variant="largeBold" color="grayText.primary">
-                  {t('setting.chooseCoinsToExchange')}
+                  {t('setting.chooseCoinsToConvert')}
                 </Typography>
                 <Box
                   width="50%"

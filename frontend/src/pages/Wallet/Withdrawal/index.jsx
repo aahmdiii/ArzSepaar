@@ -158,18 +158,25 @@ export default function Withdrawal({ setOpenWithdrawal }) {
                     onChange={(selectedCurrency) => withdrawDataChange('currency', selectedCurrency)}
                   />
                 ) : (
-                  <Skeleton variant="rectangular" animation="wave" height={35} sx={{ width: { xs: '70%', lg: '55%', md: '55%' } }} />
+                  <Skeleton variant="rounded" animation="wave" height={35} sx={{ width: { xs: '70%', lg: '55%', md: '55%' } }} />
                 )}
               </Box>
-              <Typography variant="xxSmallMedium" color="grayText.secondary">
-                {t('wallet.available')}
-                :
-                {validatePrice(availableCoin?.balance)}
-                {withdrawData.currency.currency_name}
-                ≈
-                {validatePrice(priceAvailable)}
-                $
-              </Typography>
+              {
+                withdrawData.currency.currency_name
+                  ? (
+                    <Typography variant="xxSmallMedium" color="grayText.secondary">
+                      {t('wallet.available')}
+                      :
+                      {validatePrice(availableCoin?.balance)}
+                      {withdrawData.currency.currency_name}
+                      ≈
+                      {validatePrice(priceAvailable)}
+                      $
+                    </Typography>
+                  ) : (
+                    <Skeleton variant="text" animation="wave" />
+                  )
+              }
             </Box>
             <Box marginTop="20px">
               <Typography variant="largeBold" color="grayText.primary">
@@ -193,16 +200,23 @@ export default function Withdrawal({ setOpenWithdrawal }) {
             <Box marginTop="10px" sx={{ width: { xs: '70%', lg: '55%', md: '55%' } }}>
               <CustomInput placeHolder={t('wallet.withdrawalAmount')} onChange={(value) => withdrawDataChange('amount', value)} />
             </Box>
-            <Typography variant="xxSmallMedium" color="grayText.secondary">
-              {t('wallet.networkFee')}
-              :
-              {withdrawData.currency.currency_fee}
-              {withdrawData.currency.currency_name}
-              (
-              {price}
-              $
-              )
-            </Typography>
+            {
+              withdrawData.currency.currency_name
+                ? (
+                  <Typography variant="xxSmallMedium" color="grayText.secondary">
+                    {t('wallet.networkFee')}
+                    :
+                    {withdrawData.currency.currency_fee}
+                    {withdrawData.currency.currency_name}
+                    (
+                    {price}
+                    $
+                    )
+                  </Typography>
+                ) : (
+                  <Skeleton variant="text" animation="wave" />
+                )
+            }
           </Box>
           <Box marginTop="30px">
             <Typography variant="largeBold" color="grayText.primary">
@@ -224,31 +238,45 @@ export default function Withdrawal({ setOpenWithdrawal }) {
           <Typography variant="xxSmallMedium" color="grayText.secondary">
             {t('wallet.afterThisAction')}
           </Typography>
-          <Typography variant="xxSmallSemiBold" color="grayText.secondary" marginTop="5px">
-            {t('wallet.networkFee')}
-            :
-            {withdrawData.currency.currency_fee}
-            {withdrawData.currency.currency_name}
-            (
-            {price}
-            $
-            )
-          </Typography>
+          {
+            withdrawData.currency.currency_name
+              ? (
+                <Typography variant="xxSmallSemiBold" color="grayText.secondary" marginTop="5px">
+                  {t('wallet.networkFee')}
+                  :
+                  {withdrawData.currency.currency_fee}
+                  {withdrawData.currency.currency_name}
+                  (
+                  {price}
+                  $
+                  )
+                </Typography>
+              ) : (
+                <Skeleton variant="text" animation="wave" />
+              )
+          }
           <Typography variant="largeBold" color="grayText.primary" marginTop="20px">
             {t('wallet.youReceive')}
           </Typography>
-          <Typography variant="xLarge" color="grayText.alpha" marginTop="5px" sx={{ wordBreak: 'break-all' }}>
-            {validatePrice(withdrawData.amount - withdrawData.currency.currency_fee)}
-            &nbsp;
-            {withdrawData.currency.currency_name}
-            (
-            {validatePrice(
-              (withdrawData.amount - withdrawData.currency.currency_fee)
-               * withdrawData.currency.currency_price,
-            )}
-            $
-            )
-          </Typography>
+          {
+            withdrawData.currency.currency_name
+              ? (
+                <Typography variant="xLarge" color="grayText.alpha" marginTop="5px" sx={{ wordBreak: 'break-all' }}>
+                  {validatePrice(withdrawData.amount - withdrawData.currency.currency_fee)}
+                  &nbsp;
+                  {withdrawData.currency.currency_name}
+                  (
+                  {validatePrice(
+                    (withdrawData.amount - withdrawData.currency.currency_fee)
+                    * withdrawData.currency.currency_price,
+                  )}
+                  $
+                  )
+                </Typography>
+              ) : (
+                <Skeleton variant="text" animation="wave" />
+              )
+          }
           <Box>
             <Button variant="contained" color="greenBtn" onClick={() => generateWithdraw()}>
               <Typography variant="smallMedium">
