@@ -1210,8 +1210,10 @@ class SelfShopViewSet(
         referral_links = shop.referral_links.all()
         referral_links = self.filter_queryset(referral_links)
 
+        referral_links = self.paginate_queryset(referral_links)
+
         serializer = SelfReferralLinkSerializer(referral_links, many=True)
-        return Response(serializer.data, status=status.HTTP_200_OK)
+        return self.get_paginated_response(serializer.data)
 
     @action(
         methods=["GET"],
