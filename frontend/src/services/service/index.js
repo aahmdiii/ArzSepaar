@@ -22,10 +22,12 @@ API_SERVICE.interceptors.request.use(
 API_SERVICE.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response.status === 401 || error.response.status === 403) {
+    if (error.response.status === 401) {
       toast.error('Please login!');
-      window.location.href = `${process.env.REACT_APP_AUTH}login/`;
+      window.location.replace(`${process.env.REACT_APP_AUTH}login/`);
     }
+    // eslint-disable-next-line implicit-arrow-linebreak
+    return Promise.reject(error);
   },
 );
 
