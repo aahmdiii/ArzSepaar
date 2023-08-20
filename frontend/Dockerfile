@@ -9,7 +9,10 @@ RUN yarn install
 # copy codes
 COPY frontend /code
 
+ARG REACT_APP_API_PUBLIC_URL
 ARG REACT_APP_API_URL
+ARG REACT_APP_CHECKOUT
+ARG REACT_APP_AUTH
 
 # build the project
 RUN yarn run build
