@@ -12,6 +12,11 @@ const API_SERVICE = axios.create({
 API_SERVICE.interceptors.request.use(
   (req) => {
     req.params = { ...req.params };
+    const cookiesValue = document.cookie
+      .split('; ')
+      .find((row) => row.startsWith('csrftoken='))
+      ?.split('=')[1];
+    req.headers['X-CSRFToken'] = cookiesValue;
     return req;
   },
   (error) =>
