@@ -475,14 +475,22 @@ class Shop(BaseAbstractModel):
         internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
             shop=self.id,
         )
-        ins = Sum((F("amount") / 10 ** F("currency__coin__decimals")), filter=Q(type=InternalTransaction.Type.Deposit))
-        outs = Sum((F("amount") / 10 ** F("currency__coin__decimals")),
-                   filter=Q(type=InternalTransaction.Type.Withdraw))
+        ins = Sum(
+            (F("amount") / 10 ** F("currency__coin__decimals")),
+            filter=Q(type=InternalTransaction.Type.Deposit),
+        )
+        outs = Sum(
+            (F("amount") / 10 ** F("currency__coin__decimals")),
+            filter=Q(type=InternalTransaction.Type.Withdraw),
+        )
 
         internal_txs_grouped_by = internal_txs.values(
             "currency",
         ).annotate(
-            balance=(Coalesce(ins, decimal.Decimal(0)) - Coalesce(outs, decimal.Decimal(0))),
+            balance=(
+                Coalesce(ins, decimal.Decimal(0)) -
+                Coalesce(outs, decimal.Decimal(0))
+            ),
             currency_name=F("currency__name"),
         )
         internal_txs_grouped_by = internal_txs_grouped_by.order_by("-balance")
@@ -503,7 +511,10 @@ class Shop(BaseAbstractModel):
             shop=self.id,
             currency=currency,
         )
-        outs = Sum(F("amount"), filter=~Q(type=TransactionRequest.Status.CANCELED))
+        outs = Sum(
+            F("amount"),
+            filter=~Q(type=TransactionRequest.Status.CANCELED),
+        )
         out_withdrawals_with_total = outs_withdrawals.annotate(
             total=(Coalesce(outs, decimal.Decimal(0))),
         )
@@ -514,13 +525,26 @@ class Shop(BaseAbstractModel):
         if not out_withdrawals_with_total.exists():
             return internal_txs_with_balance.first().balance
 
-        return internal_txs_with_balance.first().balance - out_withdrawals_with_total.first().total
+        balance_ = (
+            internal_txs_with_balance.first().balance -
+            out_withdrawals_with_total.first().total
+        )
 
-    def get_total_invoices_per_interval(self, since: date, until: date, interval: str = "day") -> QuerySet[Invoice]:
+        return balance_
+
+    def get_total_invoices_per_interval(
+        self,
+        since: date,
+        until: date,
+        interval: str = "day",
+    ) -> QuerySet[Invoice]:
         internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
             shop=self.id,
         )
-        ins = Sum(InternalTransaction.estimated_value_calculator(), filter=Q(type=InternalTransaction.Type.Deposit))
+        ins = Sum(
+            InternalTransaction.estimated_value_calculator(),
+            filter=Q(type=InternalTransaction.Type.Deposit),
+        )
 
         internal_txs = internal_txs.annotate(
             date=Trunc("created_at", interval),
@@ -576,7 +600,10 @@ class Shop(BaseAbstractModel):
             shop=self.id,
         )
 
-        ins = Sum(InternalTransaction.estimated_value_calculator(), filter=Q(type=InternalTransaction.Type.Deposit))
+        ins = Sum(
+            InternalTransaction.estimated_value_calculator(),
+            filter=Q(type=InternalTransaction.Type.Deposit),
+        )
 
         internal_txs = internal_txs.annotate(
             total=ins,
@@ -588,7 +615,11 @@ class Shop(BaseAbstractModel):
 
         return total_sum
 
-    def get_total_invoices_currency(self, since: date, until: date) -> QuerySet[Invoice]:
+    def get_total_invoices_currency(
+        self,
+        since: date,
+        until: date,
+    ) -> QuerySet[Invoice]:
         internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
             shop=self.id,
         )
@@ -612,7 +643,10 @@ class Shop(BaseAbstractModel):
             total = invoices_total["total_value"]
 
         invoices_annotated = internal_txs.annotate(
-            percentage=(F("sum") * Value(100, output_field=DecimalField())) / Value(total, output_field=DecimalField()),
+            percentage=(
+                (F("sum") * Value(100, output_field=DecimalField())) /
+                Value(total, output_field=DecimalField())
+            ),
         )
         invoices_annotated = invoices_annotated.order_by("-percentage")
 
@@ -1022,7 +1056,6 @@ class TransactionRequest(BaseAbstractModel):
     )
     confirmed_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
     rejected_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
-
     status: SmallIntegerField[int] = SmallIntegerField(
         choices=Status.choices,
         default=Status.PENDING,
@@ -1147,6 +1180,7 @@ class Payment(TransactionRequest):
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
     )
+
     objects = PaymentManager()
 
     @property
@@ -1259,6 +1293,61 @@ class Payment(TransactionRequest):
 
         return total_deposit - total_transfer
 
+    @property
+    def real_fee(self) -> int:
+        currency: Currency = self.currency
+        if currency.native:
+            fee = self.transactions.get(type=Transaction.Type.TRANSFER).fee or 0
+            return fee
+        else:
+            loan_fee = self.transactions.get(type=Transaction.Type.LOAN).fee or 0
+            repay_fee = self.transactions.get(type=Transaction.Type.REPAY).fee or 0
+            transfer_fee = self.transactions.get(type=Transaction.Type.TRANSFER).fee or 0
+            fee = (loan_fee + repay_fee + transfer_fee)
+
+            fee = fee / 10 ** currency.network.native_coin.decimals
+            fee = fee * 10 ** currency.coin.decimals
+            native_rate = currency.network.native_coin.price / currency.coin.price
+            fee = int(decimal.Decimal(fee) * native_rate)
+
+            return fee
+
+    @staticmethod
+    def mock(invoice: Invoice) -> TransactionRequest:
+        payment: Payment = Payment()
+
+        payment.invoice = invoice
+        payment.method = TransactionRequest.Method.MOCK
+
+        created_at = invoice.created_at + timedelta(minutes=randint(1, 15))
+        payment.created_at = created_at
+
+        currency = choice(Currency.objects.filter(disable=False).all())
+        payment.currency = currency
+
+        wallet = payment.get_wallet(currency, fake=True)
+        payment.private_key = wallet["private_key"]
+        payment.address = wallet["address"]
+        payment.type = TransactionRequest.Type.INVOICE_PAYMENT
+
+        return payment
+
+    @staticmethod
+    def get_wallet(currency: Currency, fake: bool = FAKE_WALLET) -> dict:
+        if not fake:
+            try:
+                wallet = currency.blockchain_client.get_wallet()
+            except requests.exceptions.ConnectionError:
+                raise ServiceUnavailable(
+                    detail=f"{currency.network.name} API is unavailable",
+                )
+        else:
+            wallet = {
+                "address": str(uuid4()),
+                "private_key": str(uuid4()),
+            }
+        return wallet
+
     def manual_transfer(self, tx_hash: str):
         txs_info = self.blockchain_client.get_transaction(tx_hash)
 
@@ -1298,7 +1387,10 @@ class Payment(TransactionRequest):
             raise InsufficientNativeCurrency(detail="not enough native currency")
 
         if self.balance > 0:
-            shop_currency: ShopCurrency = ShopCurrency.objects.get(shop=self.invoice.shop, currency=self.currency)
+            shop_currency: ShopCurrency = ShopCurrency.objects.get(
+                shop=self.invoice.shop,
+                currency=self.currency,
+            )
             if shop_currency.auto_convert:
                 receiver: str = binance.get_deposit_address(
                     coin_code=self.currency.coin.code,
@@ -1473,42 +1565,6 @@ class Payment(TransactionRequest):
         self.update_status()
         self.publish()
 
-    @staticmethod
-    def mock(invoice: Invoice) -> TransactionRequest:
-        payment: Payment = Payment()
-
-        payment.invoice = invoice
-        payment.method = TransactionRequest.Method.MOCK
-
-        created_at = invoice.created_at + timedelta(minutes=randint(1, 15))
-        payment.created_at = created_at
-
-        currency = choice(Currency.objects.filter(disable=False).all())
-        payment.currency = currency
-
-        wallet = payment.get_wallet(currency, fake=True)
-        payment.private_key = wallet["private_key"]
-        payment.address = wallet["address"]
-        payment.type = TransactionRequest.Type.INVOICE_PAYMENT
-
-        return payment
-
-    @staticmethod
-    def get_wallet(currency: Currency, fake: bool = FAKE_WALLET) -> dict:
-        if not fake:
-            try:
-                wallet = currency.blockchain_client.get_wallet()
-            except requests.exceptions.ConnectionError:
-                raise ServiceUnavailable(
-                    detail=f"{currency.network.name} API is unavailable",
-                )
-        else:
-            wallet = {
-                "address": str(uuid4()),
-                "private_key": str(uuid4()),
-            }
-        return wallet
-
     def extract_transactions(self):
         if self.method == TransactionRequest.Method.MOCK:
             return
@@ -1569,7 +1625,12 @@ class Payment(TransactionRequest):
         self.save()
 
     def extract_internal_transactions(self):
-        transaction_ = self.transactions.filter(type__in=(Transaction.Type.DEPOSIT, Transaction.Type.MANUAL_TRANSFER))
+        transaction_ = self.transactions.filter(
+            type__in=(
+                Transaction.Type.DEPOSIT,
+                Transaction.Type.MANUAL_TRANSFER,
+            )
+        )
         if transaction_.exists():
             transaction_ = transaction_.first()
             InternalTransaction.add_deposit(
@@ -1587,25 +1648,6 @@ class Payment(TransactionRequest):
 
             self.confirmed_at = timezone.now()
             self.save()
-
-    @property
-    def real_fee(self) -> int:
-        currency: Currency = self.currency
-        if currency.native:
-            fee = self.transactions.get(type=Transaction.Type.TRANSFER).fee or 0
-            return fee
-        else:
-            loan_fee = self.transactions.get(type=Transaction.Type.LOAN).fee or 0
-            repay_fee = self.transactions.get(type=Transaction.Type.REPAY).fee or 0
-            transfer_fee = self.transactions.get(type=Transaction.Type.TRANSFER).fee or 0
-            fee = (loan_fee + repay_fee + transfer_fee)
-
-            fee = fee / 10 ** currency.network.native_coin.decimals
-            fee = fee * 10 ** currency.coin.decimals
-            native_rate = currency.network.native_coin.price / currency.coin.price
-            fee = int(decimal.Decimal(fee) * native_rate)
-
-            return fee
 
     def update_status(self):
         deposits = self.transactions.filter(
@@ -1720,7 +1762,13 @@ class Withdrawal(TransactionRequest):
         if not self.transaction_hash:
             raise InvalidTransactionHash
 
-        if self.transactions.filter(type__in=(Transaction.Type.WITHDRAW, Transaction.Type.MANUAL_WITHDRAW)).exists():
+        condition = self.transactions.filter(
+            type__in=(
+                Transaction.Type.WITHDRAW,
+                Transaction.Type.MANUAL_WITHDRAW,
+            )
+        ).exists()
+        if condition:
             raise DuplicateTransaction
 
         txs_info = self.blockchain_client.get_transaction(self.transaction_hash)
@@ -1758,7 +1806,12 @@ class Withdrawal(TransactionRequest):
         raise InvalidTransactionHash
 
     def extract_internal_transaction(self):
-        transactions = self.transactions.filter(type__in=(Transaction.Type.WITHDRAW, Transaction.Type.MANUAL_WITHDRAW))
+        transactions = self.transactions.filter(
+            type__in=(
+                Transaction.Type.WITHDRAW,
+                Transaction.Type.MANUAL_WITHDRAW
+            )
+        )
         if transactions.exists():
             transaction: Transaction = transactions.first()
 
@@ -1852,7 +1905,7 @@ class Conversion(TransactionRequest):
         )
 
     def verify_binance_withdraw(self):
-        async_binance.verify_withdraw(withdraw_order_id=str(self.pk) )
+        async_binance.verify_withdraw(withdraw_order_id=str(self.pk))
 
     def create_binance_withdraw(
         self,
@@ -2096,7 +2149,9 @@ class Transaction(BaseAbstractModel):
         raise NotImplementedError
 
     def confirmations(self):
-        current_block: Block = Block.objects.filter(network=self.currency.network).order_by("-height").first()
+        current_block: Block = Block.objects.filter(
+            network=self.currency.network
+        ).order_by("-height").first()
         if self.height:
             return current_block.height - self.height
         return 0
@@ -2305,10 +2360,19 @@ class InternalTransaction(BaseAbstractModel):
 
     @classmethod
     def estimated_value_calculator(cls) -> CombinedExpression:
-        return (F("amount") * F("currency__coin__price")) / (10 ** (F("currency__coin__decimals") + PRICE_DECIMALS))
+        estimated_value = (
+            (F("amount") * F("currency__coin__price")) /
+            (10 ** (F("currency__coin__decimals") + PRICE_DECIMALS))
+        )
+        return estimated_value
 
     @staticmethod
-    def add_deposit(amount: int, shop: Shop, currency: Currency, transaction: Transaction = None):
+    def add_deposit(
+        amount: int,
+        shop: Shop,
+        currency: Currency,
+        transaction: Transaction = None,
+    ):
         input_tx: InternalTransaction = InternalTransaction(
             amount=amount,
             type=InternalTransaction.Type.Deposit,
@@ -2351,7 +2415,12 @@ class InternalTransaction(BaseAbstractModel):
             current_user = referral_link.shop.owner
 
     @staticmethod
-    def add_withdraw(amount: int, shop: Shop, currency: Currency, transaction: Transaction = None):
+    def add_withdraw(
+        amount: int,
+        shop: Shop,
+        currency: Currency,
+        transaction: Transaction = None,
+    ):
         input_tx: InternalTransaction = InternalTransaction(
             amount=amount,
             type=InternalTransaction.Type.Withdraw,
@@ -2362,14 +2431,18 @@ class InternalTransaction(BaseAbstractModel):
         input_tx.save()
 
     @staticmethod
-    def annotate_estimated_value(transactions: QuerySet[InternalTransaction]) -> QuerySet[InternalTransaction]:
+    def annotate_estimated_value(
+        transactions: QuerySet[InternalTransaction]
+    ) -> QuerySet[InternalTransaction]:
         internal_txs_annotated = transactions.annotate(
             estimated_price=InternalTransaction.estimated_value_calculator(),
         )
         return internal_txs_annotated
 
     @staticmethod
-    def transactions_accumulated(transactions: QuerySet[InternalTransaction]) -> float:
+    def transactions_accumulated(
+        transactions: QuerySet[InternalTransaction]
+    ) -> float:
         internal_txs_annotated = InternalTransaction.annotate_estimated_value(transactions)
         internal_txs_grouped_by = internal_txs_annotated.aggregate(total=Sum("estimated_price"))
         total = 0
