@@ -970,9 +970,9 @@ class Invoice(BaseAbstractModel):
         return None
 
     @property
-    def deposited_at(self) -> DateTimeField | None:
+    def deposit_block_date(self) -> DateTimeField | None:
         if hasattr(self, "payment"):
-            return self.payment.deposited_at
+            return self.payment.deposit_block_date
         return None
 
     @staticmethod
@@ -1248,7 +1248,7 @@ class Payment(TransactionRequest):
         return self.transactions.get(type=1).transaction_hash
 
     @property
-    def deposited_at(self) -> DateTimeField | None:
+    def deposit_block_date(self) -> DateTimeField | None:
         if not self.transactions.filter(type=1).exists():
             return None
 
@@ -1698,9 +1698,9 @@ class Payment(TransactionRequest):
         invoice: Invoice = self.invoice
         if invoice.method == Invoice.Method.MOCK:
             return
-        deposited_at = None
-        if invoice.deposited_at:
-            deposited_at = str(invoice.deposited_at)
+        deposit_block_date = None
+        if invoice.deposit_block_date:
+            deposit_block_date = str(invoice.deposit_block_date)
 
         shop: Shop = self.invoice.shop
         hook = {
@@ -1723,7 +1723,7 @@ class Payment(TransactionRequest):
                 "payment_rate": float(self.rate),
                 "created_at": str(self.created_at),
                 "modified_at": str(self.modified_at),
-                "deposited_at": deposited_at,
+                "deposit_block_date": deposit_block_date,
             },
         }
 
@@ -1869,7 +1869,7 @@ class Withdrawal(TransactionRequest):
 class Conversion(TransactionRequest):
     converted: BooleanField[bool] = BooleanField(default=False)
     converted_amount: FloatField[float] = FloatField(default=0)
-    binance_withdraw_id: CharField[float] = CharField(null=True)
+    binance_withdraw_id: CharField[float] = CharField(null=True, max_length=120)
     destination_currency: ForeignKey[Currency] = ForeignKey(
         to=Currency,
         on_delete=RESTRICT,
@@ -2043,7 +2043,7 @@ class BankDeposit(TransactionRequest):
     )
     bought_at: DateTimeField[datetime] = DateTimeField(null=True)
     bought_amount: FloatField[float] = FloatField(null=True)
-    binance_withdraw_id: CharField[str] = CharField(null=True)
+    binance_withdraw_id: CharField[str] = CharField(null=True, max_length=120)
 
     def save(self, *args, **kwargs):
         if self.bought_amount:

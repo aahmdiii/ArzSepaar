@@ -514,7 +514,7 @@ class ProviderInvoiceSerializer(BaseInvoiceSerializer):
         decimal_places=ROUND_DECIMAL,
     )
     deposit_hash: CharField = CharField(read_only=True)
-    deposited_at: DateTimeField = DateTimeField(read_only=True)
+    deposit_block_date: DateTimeField = DateTimeField(read_only=True)
 
 
 class ProviderManualTransferPayment(Serializer):
@@ -849,7 +849,7 @@ class SelfInvoiceSerializer(ProviderInvoiceSerializer):
 
 
 class SelfPaymentSerializer(BaseSerializer):
-    deposited_at: DateTimeField = DateTimeField()
+    deposit_block_date: DateTimeField = DateTimeField()
     currency: CharField = CharField(source="currency.name")
     amount: DecimalField = DecimalField(
         source="standard_amount",
@@ -892,7 +892,7 @@ class SelfPaymentSerializer(BaseSerializer):
         fields = [
             "created_at",
             "modified_at",
-            "deposited_at",
+            "deposit_block_date",
             "currency",
             "amount",
             "received_amount",
@@ -1010,7 +1010,7 @@ class ProviderInvoiceSerializer(BaseInvoiceSerializer):
         decimal_places=ROUND_DECIMAL,
     )
     deposit_hash: CharField = CharField(read_only=True)
-    deposited_at: DateTimeField = DateTimeField(read_only=True)
+    deposit_block_date: DateTimeField = DateTimeField(read_only=True)
 
 
 class ProviderResolvePayment(Serializer):
