@@ -507,28 +507,37 @@ class Shop(BaseAbstractModel):
             balance=(Coalesce(ins, decimal.Decimal(0))),
         )
 
-        outs_withdrawals: QuerySet[Withdrawal] = Withdrawal.objects.filter(
-            shop=self.id,
-            currency=currency,
-        )
         outs = Sum(
             F("amount"),
             filter=~Q(type=TransactionRequest.Status.CANCELED),
         )
-        out_withdrawals_with_total = outs_withdrawals.annotate(
+
+        out_withdrawals_with_total: QuerySet[Withdrawal] = Withdrawal.objects.filter(
+            shop=self.id,
+            currency=currency,
+        ).annotate(
+            total=(Coalesce(outs, decimal.Decimal(0))),
+        )
+
+        out_conversions_with_total: QuerySet[Conversion] = Conversion.objects.filter(
+            shop=self.id,
+            currency=currency,
+        ).annotate(
             total=(Coalesce(outs, decimal.Decimal(0))),
         )
 
         if not internal_txs_with_balance.exists():
             return 0
 
-        if not out_withdrawals_with_total.exists():
-            return internal_txs_with_balance.first().balance
+        total_withdrawals = 0
+        if out_withdrawals_with_total.exists():
+            total_withdrawals = out_withdrawals_with_total.first().total
 
-        balance_ = (
-            internal_txs_with_balance.first().balance -
-            out_withdrawals_with_total.first().total
-        )
+        total_conversions = 0
+        if out_conversions_with_total.exists():
+            total_conversions = out_conversions_with_total.first().total
+
+        balance_ = internal_txs_with_balance.first().balance - (total_withdrawals + total_conversions)
 
         return balance_
 
