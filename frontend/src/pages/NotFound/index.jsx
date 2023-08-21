@@ -1,4 +1,5 @@
 import React from 'react';
+import { Button } from '@mui/material';
 import styles from './index.module.scss';
 import ErrorSVG from '../../media/svg/error_img.svg';
 
@@ -13,6 +14,15 @@ export default function NotFound({ messageError, statusError }) {
         Error
         {statusError}
       </div>
+      {statusError === 403 && (
+        <Button
+          variant="contained"
+          color="greenBtn"
+          href={`${process.env.REACT_APP_AUTH}login/`}
+        >
+          Go to login page
+        </Button>
+      )}
     </div>
   );
 }
