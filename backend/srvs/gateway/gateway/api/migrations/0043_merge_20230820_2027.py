@@ -6,8 +6,8 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('api', '0042_bankdeposit_binance_withdraw_id_and_more'),
-        ('api', '0042_conversion_accepted_at'),
+        ("api", "0042_bankdeposit_binance_withdraw_id_and_more"),
+        ("api", "0042_conversion_accepted_at"),
     ]
 
     operations = [

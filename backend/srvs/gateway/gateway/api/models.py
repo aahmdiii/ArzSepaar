@@ -458,6 +458,7 @@ class Shop(BaseAbstractModel):
         db_index=True,
         null=True,
     )
+    auto_convert: BooleanField[bool] = BooleanField(default=False, null=False)
     objects = ShopManager()
 
     def __str__(self) -> str:
@@ -1400,7 +1401,7 @@ class Payment(TransactionRequest):
                 shop=self.invoice.shop,
                 currency=self.currency,
             )
-            if shop_currency.auto_convert:
+            if self.invoice.shop.auto_convert and shop_currency.auto_convert:
                 receiver: str = binance.get_deposit_address(
                     coin_code=self.currency.coin.code,
                     network_name=self.currency.network.native_coin.code,
@@ -1482,8 +1483,8 @@ class Payment(TransactionRequest):
             shop=self.invoice.shop,
             currency=self.currency,
         )
-        if not shop_currency.auto_convert:
-            return True
+        if not self.invoice.shop.auto_convert or not shop_currency.auto_convert:
+            return False
 
         min_amount = (
             (
@@ -1638,7 +1639,7 @@ class Payment(TransactionRequest):
             type__in=(
                 Transaction.Type.DEPOSIT,
                 Transaction.Type.MANUAL_TRANSFER,
-            )
+            ),
         )
         if transaction_.exists():
             transaction_ = transaction_.first()
@@ -1775,7 +1776,7 @@ class Withdrawal(TransactionRequest):
             type__in=(
                 Transaction.Type.WITHDRAW,
                 Transaction.Type.MANUAL_WITHDRAW,
-            )
+            ),
         ).exists()
         if condition:
             raise DuplicateTransaction
@@ -1818,8 +1819,8 @@ class Withdrawal(TransactionRequest):
         transactions = self.transactions.filter(
             type__in=(
                 Transaction.Type.WITHDRAW,
-                Transaction.Type.MANUAL_WITHDRAW
-            )
+                Transaction.Type.MANUAL_WITHDRAW,
+            ),
         )
         if transactions.exists():
             transaction: Transaction = transactions.first()
@@ -2159,7 +2160,7 @@ class Transaction(BaseAbstractModel):
 
     def confirmations(self):
         current_block: Block = Block.objects.filter(
-            network=self.currency.network
+            network=self.currency.network,
         ).order_by("-height").first()
         if self.height:
             return current_block.height - self.height
@@ -2441,7 +2442,7 @@ class InternalTransaction(BaseAbstractModel):
 
     @staticmethod
     def annotate_estimated_value(
-        transactions: QuerySet[InternalTransaction]
+        transactions: QuerySet[InternalTransaction],
     ) -> QuerySet[InternalTransaction]:
         internal_txs_annotated = transactions.annotate(
             estimated_price=InternalTransaction.estimated_value_calculator(),
@@ -2450,7 +2451,7 @@ class InternalTransaction(BaseAbstractModel):
 
     @staticmethod
     def transactions_accumulated(
-        transactions: QuerySet[InternalTransaction]
+        transactions: QuerySet[InternalTransaction],
     ) -> float:
         internal_txs_annotated = InternalTransaction.annotate_estimated_value(transactions)
         internal_txs_grouped_by = internal_txs_annotated.aggregate(total=Sum("estimated_price"))

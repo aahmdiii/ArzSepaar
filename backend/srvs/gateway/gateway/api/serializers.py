@@ -247,6 +247,7 @@ class ShopSerializer(BaseSerializer):
             "underpaid_threshold",
             "overpaid_threshold",
             "auto_convert_destination_currency",
+            "auto_convert",
         ]
 
 
