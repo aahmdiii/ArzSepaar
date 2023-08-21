@@ -35,13 +35,11 @@ const fieldOrder = [
   'invoice_amount',
   'amount',
   'received_amount',
-  'rate',
   'outcome_amount',
-  'deposited_at',
-  'currency',
   'created_at',
   'modified_at',
   'address',
+  'rate',
   'deposit_hash',
   'fixed_rate',
   'fee_paid_by_user',
@@ -60,10 +58,8 @@ export default function TransactionTable() {
   const titles = {
     id: t('invoiceTools.paymentId'),
     amount: t('invoiceTools.payPrice'),
-    currency: t('invoiceTools.type'),
     created_at: t('invoiceTools.createdAt'),
     modified_at: t('invoiceTools.updatedAt'),
-    deposited_at: t('invoiceTools.fundsTransferDate'),
     received_amount: t('invoiceTools.actuallyPaid'),
     outcome_amount: t('invoiceTools.outcomeAmount'),
     rate: t('invoiceTools.currencyRate'),
@@ -74,7 +70,7 @@ export default function TransactionTable() {
     deposit_hash: t('invoiceTools.payinHash'),
     invoice_order_id: t('global.orderId'),
     invoice_description: t('invoiceTools.orderDescriptions'),
-    invoice_reference: t('invoiceTools.invoiceId'),
+    invoice_reference: t('invoiceTools.invoiceReference'),
     invoice_currency: t('invoiceTools.orderDescriptions'),
     invoice_amount: t('invoiceTools.originalPrice'),
     invoice_status: t('global.status'),
@@ -163,6 +159,22 @@ export default function TransactionTable() {
             value: moment.utc(filteredItems[0][field]).format('D MMM YYYY, hh:mma'),
           }
         );
+      }
+      if (field === 'invoice_amount') {
+        return (
+          {
+            title: titles[field],
+            value: `${filteredItems[0][field]}
+              (${filteredItems[0].invoice_currency})`,
+          }
+        );
+      }
+      if (field === 'amount' || field === 'outcome_amount' || field === 'received_amount') {
+        return ({
+          title: titles[field],
+          value: `${filteredItems[0][field]} 
+          (${filteredItems[0].currency})`,
+        });
       }
       return (
         {

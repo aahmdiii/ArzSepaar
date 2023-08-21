@@ -16,7 +16,7 @@ const style = {
   borderRadius: '7px',
   lineHeight: 2,
   boxShadow: 24,
-  width: '50%',
+  width: '35%',
   py: 3,
   px: 4,
   color: '#1e293b',
@@ -51,8 +51,8 @@ export default function BasicModal({
               {data.map((item) => (
                 <tr className={styles.items}>
                   <td className={`${styles.itemTitle} ${styles.font12Sb}`}>{item.title}</td>
-                  <td>
-                    {item.value ? item.value : '-'}
+                  <td style={{ wordBreak: 'break-all' }}>
+                    {item.value ? item.value.toString() : '-'}
                   </td>
                 </tr>
               ))}

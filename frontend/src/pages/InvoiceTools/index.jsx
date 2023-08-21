@@ -40,7 +40,6 @@ const fieldOrder = [
   'order_id',
   'description',
   'amount',
-  'currency',
   'created_at',
   'modified_at',
   'fixed_rate',
@@ -77,7 +76,6 @@ export default function InvoiceTools() {
   const titles = {
     id: t('invoiceTools.paymentId'),
     amount: t('invoiceTools.originalPrice'),
-    currency: t('invoiceTools.type'),
     created_at: t('invoiceTools.createdAt'),
     modified_at: t('invoiceTools.updatedAt'),
     fixed_rate: t('invoiceTools.fixedRate'),
@@ -85,7 +83,7 @@ export default function InvoiceTools() {
     commission_paid_by_user: t('invoiceTools.CommissionPaidUser'),
     order_id: t('global.orderId'),
     description: t('invoiceTools.orderDescriptions'),
-    reference: t('invoiceTools.invoiceId'),
+    reference: t('invoiceTools.invoiceReference'),
   };
   const [date, setDate] = useState([{
     startDate: new Date(
@@ -241,6 +239,12 @@ export default function InvoiceTools() {
             value: moment.utc(filteredItems[0][field]).format('D MMM YYYY, hh:mma'),
           }
         );
+      } if (field === 'amount') {
+        return ({
+          title: titles[field],
+          value: `${filteredItems[0][field]} 
+          (${filteredItems[0].currency})`,
+        });
       }
       return (
         {

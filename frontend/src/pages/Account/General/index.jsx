@@ -43,8 +43,8 @@ export default function General() {
     if (locked) return;
 
     const p = { ...profile };
-    if (value.length) p[selected.item1] = value;
-    if (selected.name === 'Name' && secValue.length) p[selected.item2] = secValue;
+    if (value.length) p.first_name = value;
+    if (selected.name === 'Name' && secValue.length) p.last_name = secValue;
     p.password = password;
     setPassword('');
     setLock(true);
@@ -82,7 +82,7 @@ export default function General() {
             title={t('account.yourName')}
             text={t('account.visibleForYou')}
             ModalOpenHandler={() => ModalOpenHandler({ name: 'Name', item1: 'first_name', item2: 'last_name' })}
-            data={`${profile?.data[0]?.last_name} ${profile?.data[0]?.last_name}`}
+            data={`${profile?.data[0]?.first_name} ${profile?.data[0]?.last_name}`}
             id="nameButton"
             loading={profileLoading}
           />

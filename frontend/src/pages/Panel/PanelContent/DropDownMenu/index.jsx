@@ -15,12 +15,12 @@ export default function DropDownMenu({
 
   const dropdownOnClickHandler = (item) => {
     if (field === 'overpaid_threshold' || field === 'underpaid_threshold') {
-      dispatch({ [field]: item.currency_name });
+      dispatch({ [field]: item.value });
     }
     // eslint-disable-next-line no-unused-expressions
-    setSelected && setSelected(item.currency_name);
+    setSelected && setSelected(item.value);
     if (field !== 'overpaid_threshold' && field !== 'underpaid_threshold') {
-      dispatch({ field, value: item.currency_name });
+      dispatch({ field, value: item.value });
     }
     setIsOpen(!isOpen);
   };

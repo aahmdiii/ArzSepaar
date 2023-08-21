@@ -82,6 +82,7 @@ export default function PaymentDetails() {
         } else {
           notify(Object.values(error.response.data.detail)[0], false);
         }
+        setLock(false);
       },
     });
   };

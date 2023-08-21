@@ -70,7 +70,6 @@ export const months = ['January', 'February', 'March', 'April', 'May', 'June', '
 
 export const PAYMENTS_STATUS_OPTIONS = [
   { value: 0, label: 'All Status' },
-  { value: 1, label: 'New' },
   { value: 2, label: 'Pending' },
   { value: 3, label: 'Confirming' },
   { value: 4, label: 'Expired' },

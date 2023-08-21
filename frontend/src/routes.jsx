@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Navigate, useRoutes } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import DashboardLayout from './layout/DashboardLayout';
@@ -21,10 +21,15 @@ import HedgeFund from './pages/Settings/AutoConvert';
 
 export default function Router() {
   const dispatch = useDispatch();
+  const [errorStatus, setErrorStatus] = useState();
   const { mutate: getShops, data: shops } = shopsApi.useGetShops();
-
   useEffect(() => {
-    getShops();
+    getShops({}, {
+      onSuccess: (data) => data,
+      onError: (error) => {
+        setErrorStatus(error.response.status);
+      },
+    });
   }, []);
 
   useEffect(() => {
@@ -35,7 +40,9 @@ export default function Router() {
     }
   }, [shops]);
 
-  if (!shops) {
+  if (errorStatus === 403) {
+    return <PageNotFound statusError={errorStatus} messageError="Please Login." />;
+  } if (!shops) {
     return <ActivityIndicator />;
   }
 
@@ -46,7 +53,7 @@ export default function Router() {
       children: [
         { path: '/', element: <Navigate to="/start/" replace /> },
         { path: 'wallet/', element: <WalletPage /> },
-        { path: '404/', element: <PageNotFound /> },
+        { path: '404/', element: <PageNotFound messageError="Pagee not found." /> },
         { path: 'account/', element: <PanelContentAccount /> },
         { path: 'analytics/', element: <Analytics /> },
         { path: 'invoices_tools/', element: <InvoicesTools /> },
