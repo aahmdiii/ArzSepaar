@@ -71,10 +71,13 @@ export default function CreateInvoice({ setOpen }) {
           setOpen(false);
         },
         onError: (error) => {
-          Object.keys(error.response.data).forEach((key) => {
-            InvoiceNotify(`${key} ${error.response.data[key][0]}`, false);
-          });
-
+          if (error.response.data.detail) {
+            InvoiceNotify(error.response.data.detail, false);
+          } else {
+            Object.keys(error.response.data).forEach((key) => {
+              InvoiceNotify(`${key} ${error.response.data[key][0]}`, false);
+            });
+          }
           setLock(false);
         },
       },
