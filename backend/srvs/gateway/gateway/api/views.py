@@ -122,6 +122,7 @@ from backend.srvs.gateway.gateway.api.serializers import (
     SelfShopTotalInvoicesCurrencyOutputSerializer,
     SelfShopTotalInvoicesDigestSerializer,
     SelfShopTotalInvoicesPerDayOutputSerializer,
+    SelfShopUpdateAutoConvertSerializer,
     SelfShopUpdateDestinationCurrencySerializer,
     SelfShopUpdateThresholdSerializer,
     SelfShopWithPasswordSerializer,
@@ -1029,6 +1030,25 @@ class SelfShopViewSet(
             Currency.objects.all(),
             name=validated_data["currency_name"],
         )
+        shop.save()
+
+        serializer = SelfShopSerializer(shop, many=False)
+        return Response(serializer.data)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=SelfShopUpdateAutoConvertSerializer,
+        url_path="update-auto-convert",
+    )
+    def update_auto_convert(self, request: Request, pk=None) -> Response:
+        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
+
+        serializer = SelfShopUpdateAutoConvertSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        shop.auto_convert = validated_data["auto_convert"]
         shop.save()
 
         serializer = SelfShopSerializer(shop, many=False)

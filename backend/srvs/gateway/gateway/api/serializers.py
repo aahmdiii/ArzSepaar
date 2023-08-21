@@ -739,6 +739,10 @@ class SelfShopUpdateDestinationCurrencySerializer(Serializer):
     currency_name: CharField = CharField()
 
 
+class SelfShopUpdateAutoConvertSerializer(Serializer):
+    auto_convert: BooleanField = BooleanField()
+
+
 class SelfShopPerDayDateFilterSerializer(Serializer):
     since = DateField(default=timezone.now().date() - timedelta(days=30))
     until = DateField(default=timezone.now().date())
