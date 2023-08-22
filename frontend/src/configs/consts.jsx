@@ -122,10 +122,10 @@ export const FIXED_RATE = [
 ];
 
 export const LEVEL = [
-  { value: '', label: 'Level' },
-  { value: '1', label: 'Level 1' },
-  { value: '2', label: 'Level 2' },
-  { value: '3', label: 'Level 3' },
+  { value: 0, label: 'Level' },
+  { value: 1, label: 'Level 1' },
+  { value: 2, label: 'Level 2' },
+  { value: 3, label: 'Level 3' },
 ];
 
 export const FEE_PAID_BY_USER = [

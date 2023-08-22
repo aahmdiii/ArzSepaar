@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@mui/material';
+import { Button, Typography } from '@mui/material';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
@@ -11,12 +11,13 @@ import Withdrawal from './Withdrawal';
 import { shopsApi } from '../../services/_shops';
 import TableStatistics from './TableStatistics';
 import Convert from './Convert';
+import { ReactComponent as NotFoundData } from '../../media/svg/not-found-data.svg';
 
 export default function Wallet() {
   const { defaultShop } = useSelector((state) => state.app);
   const [open, setOpen] = useState(false);
   const [openWithdrawal, setOpenWithdrawal] = useState(false);
-  const { mutate: getBalance, data: balances } = shopsApi.useGetBalance();
+  const { mutate: getBalance, data: balances, isLoading: loading } = shopsApi.useGetBalance();
   const { t } = useTranslation();
   const navigate = useNavigate();
 
@@ -99,6 +100,18 @@ export default function Wallet() {
             </span>
           </div>
           <TableStatistics list={balances?.data} />
+          {balances?.data.count === 0 && !loading && (
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                flexDirection: 'column',
+              }}
+            >
+              <NotFoundData style={{ width: '25%' }} />
+              <Typography>{t('global.NotFoundData')}</Typography>
+            </div>
+          )}
         </div>
         <ToastContainer closeButton={false} />
       </div>

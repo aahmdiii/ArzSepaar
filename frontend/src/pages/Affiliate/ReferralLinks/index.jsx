@@ -9,7 +9,9 @@ import {
   FilledInput,
   InputLabel,
   FormControl,
+  Stack,
 } from '@mui/material';
+import Pagination from '@mui/material/Pagination';
 import { toast } from 'react-toastify';
 import { debounce } from 'lodash';
 import styles from './index.module.scss';
@@ -21,6 +23,7 @@ import { ReactComponent as CopyIcon } from '../../../media/svg/copyMini.svg';
 import InCompletedImg from '../../../media/png/uncheck-mark.png';
 import { shopsApi } from '../../../services/_shops';
 import TableReferralLink from './TableReferralLink';
+import { ReactComponent as NotFoundData } from '../../../media/svg/not-found-data.svg';
 
 const fieldOrder = [
   'link',
@@ -49,6 +52,8 @@ export default function ReferralLinks() {
   const notify = (title = '', status = true) => toast.success(title, {
     icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
   });
+  const [pageCount, setPageCount] = useState();
+  const [page, setPage] = useState(1);
 
   const copyToClipBoard = useCallback(
     debounce(
@@ -66,9 +71,26 @@ export default function ReferralLinks() {
     data: listReferralLink,
     isLoading: referralLinkLoading,
   } = shopsApi.useGetReferralLinks();
-  function tableData() {
-    getReferralLink();
+  function tableData(limit, offset) {
+    getReferralLink(
+      {
+        params: {
+          limit,
+          offset,
+        },
+      },
+    );
   }
+
+  const handleChangePage = (event, newPage) => {
+    const limit = 10;
+    const offset = (newPage - 1) * limit;
+    tableData(
+      limit,
+      offset,
+    );
+    setPage(newPage);
+  };
 
   // eslint-disable-next-line consistent-return
   const search = (nameKey, myArray) => {
@@ -92,6 +114,11 @@ export default function ReferralLinks() {
     const filteredItems = search(row.id, detail);
     setIndexed(filteredItems);
   };
+
+  useEffect(() => {
+    const count = listReferralLink?.data.count ?? 0;
+    setPageCount(Math.ceil(count / 10));
+  }, [listReferralLink]);
 
   const InvoiceNotify = (title = 'New invoice added', status = true) => toast(title, {
     icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
@@ -121,6 +148,7 @@ export default function ReferralLinks() {
       },
     });
   }
+
   // eslint-disable-next-line react/no-unstable-nested-components
   function DetailRenderer() {
     return (
@@ -194,6 +222,27 @@ export default function ReferralLinks() {
           listReferralLink={listReferralLink?.data.results}
           onActionField={ReferralDetail}
         />
+        {listReferralLink?.data.count === 0 && !referralLinkLoading && (
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              flexDirection: 'column',
+            }}
+          >
+            <NotFoundData style={{ width: '25%' }} />
+            <Typography>{t('global.NotFoundData')}</Typography>
+          </div>
+        )}
+        <Stack>
+          <Pagination
+            count={pageCount}
+            page={page}
+            shape="rounded"
+            onChange={handleChangePage}
+            size="small"
+          />
+        </Stack>
         {isOpen
           && (
             <Modal

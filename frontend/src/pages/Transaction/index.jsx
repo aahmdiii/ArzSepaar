@@ -11,7 +11,6 @@ import moment from 'moment/moment';
 import Transactions from './components/Transactions';
 import BasicModal from '../../components/BasicModal';
 import CustomSelect from '../../components/CustomSelect';
-import styles from './Index.madule.scss';
 import CustomInput from '../../components/CustomInput';
 import {
   PAYMENTS_STATUS_OPTIONS,
@@ -405,11 +404,12 @@ export default function TransactionTable() {
             </Grid>
           </FilterContainer>
         </div>
-        <div
-          className={styles.contentWrapper}
-          style={{ minHeight: 400 }}
-        >
-          {transactionLists?.data.results === 0 && !loading && (
+        <div>
+          <TransactionTableData
+            transactionList={transactionLists?.data.results}
+            onActionField={handleAction}
+          />
+          {transactionLists?.data.count === 0 && !loading && (
             <div
               style={{
                 display: 'flex',
@@ -421,10 +421,6 @@ export default function TransactionTable() {
               <Typography>{t('global.NotFoundData')}</Typography>
             </div>
           )}
-          <TransactionTableData
-            transactionList={transactionLists?.data.results}
-            onActionField={handleAction}
-          />
         </div>
       </StyledRoot>
       {transactionLists?.data.count > 0 && !loading && (

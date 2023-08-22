@@ -89,7 +89,7 @@
     "afterThisAction": "After this action your balance will be replenished.",
     "youReceive": "You receive",
     "back": "Back",
-    "balanceExchange": "Balance exchange",
+    "balanceConvert": "Balance convert",
     "sellCryptocurrencies": "You can sell cryptocurrencies from your shop's current balance. To do this specify the amount and price of cryptocurrency.",
     "chooseCryptocurrencyForSale": "Choose a cryptocurrency for sale",
     "chooseCurrencyOfPurchase": "Choose a currency of purchase",
@@ -363,7 +363,8 @@
     "not enough currency": "not enough currency",
     "New Referral link was successfully created": "New referral link was successfully created",
     "Your convert has been sent": "Your convert has been sent",
-    "amount__A valid number is required.": "Quantity: A valid number is required."
+    "amount__A valid number is required.": "Quantity: A valid number is required.",
+    "New shop added": "New shop added"
   },
   "sidebar": {
     "start": "Start",

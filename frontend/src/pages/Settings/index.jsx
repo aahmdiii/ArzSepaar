@@ -31,7 +31,7 @@ export default function PanelContentSettings() {
         {selectedTab === 'Auto Convert' && <AutoConvert />}
         {selectedTab === 'Coin Settings' && <CoinSettings />}
       </div>
-      <ToastContainer hideProgressBar closeButton={false} />
+      <ToastContainer className={styles.toastContainer} hideProgressBar closeButton={false} />
     </div>
   );
 }

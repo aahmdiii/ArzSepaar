@@ -134,7 +134,7 @@ export default function Convert({ setOpen }) {
         <Box padding="15px">
           <Box display="flex" flexDirection="column">
             <Typography variant="xLarge" color="grayText.primary">
-              {t('wallet.balanceExchange')}
+              {t('wallet.balanceConvert')}
             </Typography>
             <Typography sx={{ mt: 1 }} variant="smallMedium" color="grayText.secondary">
               {t('wallet.sellCryptocurrencies')}
@@ -262,14 +262,18 @@ export default function Convert({ setOpen }) {
             conversionData.currency.currency_name
               ? (
                 <Typography variant="xLarge" color="grayText.alpha" marginTop="5px">
-                  {validatePrice(conversionData.currency.currency_price)}
+                  {validatePrice(
+                    (conversionData.currency.currency_price
+                      / conversionData.destination_currency.currency_price)
+                    * conversionData.amount,
+                  )}
                   &nbsp;
                   {conversionData.currency.currency_name}
                   (
                   {validatePrice(
                     (conversionData.currency.currency_price
                       / conversionData.destination_currency.currency_price)
-                    * conversionData.amount,
+                    * conversionData.amount * conversionData.destination_currency.currency_price,
                   )}
                   $
                   )

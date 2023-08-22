@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Stack } from '@mui/material';
+import { Stack, Typography } from '@mui/material';
 import Pagination from '@mui/material/Pagination';
 import styles from './index.module.scss';
 import { PROVIDER_AFFILIATE_DASHBOARD } from '../../../../configs/consts';
@@ -10,6 +10,7 @@ import Referrals from './Filter/Referrals';
 import { shopsApi } from '../../../../services/_shops';
 import TableReferrals from './TableReferrals';
 import TableDataIncome from './TableIncomes';
+import { ReactComponent as NotFoundData } from '../../../../media/svg/not-found-data.svg';
 
 export default function Statistics() {
   const { t } = useTranslation();
@@ -26,10 +27,11 @@ export default function Statistics() {
   const [inputValues, setInputValues] = useState({
     reference: '',
     email: '',
-    level: '',
+    level: 0,
     referralsEmail: '',
   });
   const [totalCount, setTotalCount] = useState(0);
+  const [totalCountReferral, setTotalCountReferral] = useState(0);
   const {
     mutate: getIncome,
     data: listIncome,
@@ -39,6 +41,7 @@ export default function Statistics() {
   const {
     mutate: getReferral,
     data: listReferral,
+    isLoading: referralLoading,
   } = shopsApi.useGetAffiliateReferrals();
 
   const getIncomes = (limit, offset, reference, email) => {
@@ -86,7 +89,14 @@ export default function Statistics() {
   useEffect(() => {
     getReferrals();
     getIncomes();
-  }, []);
+    setInputValues((prevInputValues) => ({
+      ...prevInputValues,
+      reference: '',
+      email: '',
+      level: 0,
+      referralsEmail: '',
+    }));
+  }, [selectedTab]);
   useEffect(() => {
     if (listIncome) {
       setPageCount(Math.ceil(listIncome.data.count / 10));
@@ -96,9 +106,9 @@ export default function Statistics() {
   useEffect(() => {
     if (listReferral) {
       setPageCountReferral(Math.ceil(listReferral.data.count / 10));
-      setTotalCount(listReferral.data.count);
+      setTotalCountReferral(listReferral.data.count);
     }
-  }, []);
+  }, [listReferral]);
   const handleChangePage = (event, newPage) => {
     const limit = 10;
     const offset = (newPage - 1) * limit;
@@ -121,7 +131,7 @@ export default function Statistics() {
   };
   const closeFilterReferral = (level, email) => {
     if (inputValues[level] !== '' || inputValues[email] !== '') {
-      setInputValues({ [level]: '', [email]: '' });
+      setInputValues({ [level]: 0, [email]: '' });
       filterApplyReferral('', '');
     }
   };
@@ -141,7 +151,21 @@ export default function Statistics() {
             totalCount={totalCount}
             listIncomes={listIncome?.data.results}
           />
-          <TableDataIncome listIncomes={listIncome?.data.results} />
+          <div>
+            <TableDataIncome listIncomes={listIncome?.data.results} />
+            {listIncome?.data.count === 0 && !incomeLoading && (
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  flexDirection: 'column',
+                }}
+              >
+                <NotFoundData style={{ width: '25%' }} />
+                <Typography>{t('global.NotFoundData')}</Typography>
+              </div>
+            )}
+          </div>
         </>
       );
     }
@@ -156,9 +180,21 @@ export default function Statistics() {
               inputValues.referralsEmail,
             )}
             closeFilter={() => { closeFilterReferral('level', 'referralsEmail'); }}
-            totalCount={totalCount}
+            totalCount={totalCountReferral}
           />
-          <TableReferrals listReferrals={listReferral.data.results} />
+          <TableReferrals listReferrals={listReferral?.data.results} />
+          {listReferral?.data.count === 0 && !referralLoading && (
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                flexDirection: 'column',
+              }}
+            >
+              <NotFoundData style={{ width: '25%' }} />
+              <Typography>{t('global.NotFoundData')}</Typography>
+            </div>
+          )}
         </>
       );
     }

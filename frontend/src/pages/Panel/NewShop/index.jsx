@@ -45,7 +45,7 @@ export default function NewShop({ setIsOpen, open }) {
     };
     createWithPassword(sendData, {
       onSuccess: () => {
-        notify('Create new shops');
+        notify(t('message.New shop added'));
         getShops({}, {
           onSuccess: (response) => {
             dispatch(setShops(response.data.results));
