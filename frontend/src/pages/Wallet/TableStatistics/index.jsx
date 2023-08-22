@@ -34,7 +34,7 @@ export default function TableStatistic({ list }) {
     <TableList headerListLabel={dataTableLabel()}>
       {list ? (
         list.map((item) => (
-          <TableRow key={item.id}>
+          <TableRow key={item.id} id={item.currency_name}>
             <TableCell align="left">
               <Box display="flex" alignItems="center">
                 <img

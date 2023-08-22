@@ -236,7 +236,7 @@ export default function AutoConvert() {
             >
               {t('setting.ChooseWhatCurrency')}
             </Typography>
-            <Box display="flex" gap={2} mt={2} id="coinsToExchange">
+            <Box display="flex" gap={2} mt={2}>
               {coinsCurrency()}
             </Box>
           </Box>

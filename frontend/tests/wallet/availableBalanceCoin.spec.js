@@ -26,7 +26,7 @@ test('availableBalanceCoin', async ({ page }) => {
   await page.getByRole('link', { name: 'Wallet', exact: true }).click();
   await page.waitForSelector('#BNB');
   for (const coin in coins) {
-    await expect(page.locator(`#${coins[coin].coin}`)).toContainText(`${coins[coin].coin} ${coins[coin].sum}`)
+    await expect(page.locator(`#${coins[coin].coin}`)).toContainText(`${coins[coin].coin}${coins[coin].sum}`)
   }
 });
 
