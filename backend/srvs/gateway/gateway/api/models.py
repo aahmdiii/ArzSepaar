@@ -7,6 +7,7 @@ from datetime import (
     timedelta,
 )
 from decimal import Decimal
+from operator import itemgetter
 from random import choice, randint, random
 from time import sleep
 from uuid import uuid4
@@ -1582,6 +1583,7 @@ class Payment(TransactionRequest):
         transactions = self.blockchain_client.get_transactions(
             self.address,
         )
+        transactions = sorted(transactions, key=itemgetter("time"))
 
         for tx in transactions:
             native_currency = Currency.objects.get(
