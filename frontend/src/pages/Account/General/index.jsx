@@ -10,7 +10,7 @@ import styles from './index.module.scss';
 import { shopsApi } from '../../../services/_shops';
 import Profile from './Profile';
 
-const notify = (title = 'New shop added', status = true) => toast(title, {
+const notify = (title = 'Successfull', status = true) => toast(title, {
   icon: <img src={status ? CompletedImg : UnCompletedImg} alt="checkMark" />,
 });
 
@@ -43,8 +43,11 @@ export default function General() {
     if (locked) return;
 
     const p = { ...profile };
-    if (value.length) p.first_name = value;
+    if (selected.name === 'Name' && value.length) p.first_name = value;
     if (selected.name === 'Name' && secValue.length) p.last_name = secValue;
+    if (selected.name === 'Email' && value.length) p.email = value;
+    if (selected.name === 'Company' && value.length) p.company = value;
+    if (selected.name === 'Phone Number' && value.length) p.phone = value;
     p.password = password;
     setPassword('');
     setLock(true);

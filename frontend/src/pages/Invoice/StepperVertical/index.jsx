@@ -10,7 +10,7 @@ export default function StepperVertical({ data }) {
     }
     return styles.success;
   }
-  function ChekForConfirming(status) {
+  function CheckForConfirming(status) {
     if (status === 'Confirming') {
       return styles.pending;
     } if (status === 'Expired' || status === 'Rejected') {
@@ -31,11 +31,11 @@ export default function StepperVertical({ data }) {
   return (
     <div>
       <ul className={styles.list}>
-        <li className={CheckForPending(data.invoice_status)}>Waiting for payment</li>
-        <li className={ChekForConfirming(data.invoice_status)}>Confirming on blockchain</li>
-        <li className={CheckForConfirmed(data.invoice_status)}>Confirmed on blockchain</li>
-        <li className={CheckForConfirmed(data.invoice_status)}>Sending to seller</li>
-        <li className={CheckForConfirmed(data.invoice_status)}>Received by seller</li>
+        <li className={CheckForPending(data.status)}>Waiting for payment</li>
+        <li className={CheckForConfirming(data.status)}>Confirming on blockchain</li>
+        <li className={CheckForConfirmed(data.status)}>Confirmed on blockchain</li>
+        <li className={CheckForConfirmed(data.status)}>Sending to seller</li>
+        <li className={CheckForConfirmed(data.status)}>Received by seller</li>
       </ul>
     </div>
   );

@@ -11,6 +11,10 @@ const API_SERVICE = axios.create({
 
 API_SERVICE.interceptors.request.use(
   (req) => {
+    if (!navigator.onLine) {
+      toast.error('Internet connection is lost! Please check internet');
+      return Promise.reject(new Error('Internet connection is lost! Please check internet'));
+    }
     req.params = { ...req.params };
     const cookiesValue = document.cookie
       .split('; ')

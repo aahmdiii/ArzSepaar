@@ -252,12 +252,12 @@
     "invoice": "Invoice",
     "invoiceReference": "Invoice reference",
     "paymentId": "Payment Id",
-    "payPrice": "Pay price",
+    "payPrice": "Payment price",
     "type": "Type",
     "createdAt": "Created at",
     "updatedAt": "Updated at",
     "fundsTransferDate": "Funds transfer date",
-    "actuallyPaid": "Actually paid",
+    "actuallyPaid": "Received Amount",
     "outcomeAmount": "Outcome Amount",
     "currencyRate": "Currency rate",
     "payinAddress": "Payin address",
@@ -265,7 +265,7 @@
     "payinHash": "Payin hash",
     "orderDescriptions": "Order description",
     "invoiceId": "Invoice id",
-    "originalPrice": "Original price",
+    "originalPrice": "Invoice Price",
     "invoicelink": "Invoice Link"
   },
   "switchShop": {

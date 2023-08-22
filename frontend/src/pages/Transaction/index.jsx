@@ -28,7 +28,6 @@ import DateField from '../../components/DateField';
 
 const fieldOrder = [
   'invoice_reference',
-  'id',
   'invoice_order_id',
   'invoice_description',
   'invoice_amount',
@@ -55,7 +54,6 @@ const StyledRoot = styled('div')({
 export default function TransactionTable() {
   const { t } = useTranslation();
   const titles = {
-    id: t('invoiceTools.paymentId'),
     amount: t('invoiceTools.payPrice'),
     created_at: t('invoiceTools.createdAt'),
     modified_at: t('invoiceTools.updatedAt'),

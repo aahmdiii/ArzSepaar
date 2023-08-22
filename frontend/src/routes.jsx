@@ -18,6 +18,7 @@ import { shopsApi } from './services/_shops';
 import { setDefault, setShops } from './redux/app.slice';
 import ActivityIndicator from './components/LoadingPage';
 import HedgeFund from './pages/Settings/AutoConvert';
+import Error403 from './components/Error/Error403';
 
 export default function Router() {
   const dispatch = useDispatch();
@@ -76,6 +77,10 @@ export default function Router() {
     {
       path: 'payments/:id',
       element: <Payments />,
+    },
+    {
+      path: '403',
+      element: <Error403 />,
     },
   ]);
   return routes;
