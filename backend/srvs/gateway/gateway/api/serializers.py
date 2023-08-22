@@ -216,16 +216,16 @@ class SelfGenerateReferralLinkSerializer(ModelSerializer):
 
 class BaseInvoiceSerializer(Serializer):
     id: UUIDField = UUIDField(read_only=True)
+    reference: CharField = CharField(read_only=True)
+    order_id: CharField = CharField(read_only=True)
+    order_description: CharField = CharField(read_only=True)
     amount: DecimalField = DecimalField(
         source="standard_amount",
         read_only=True,
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
     )
-    description: CharField = CharField(read_only=True)
-    order_id: CharField = CharField(read_only=True)
     currency: CharField = CharField(source="currency.name")
-    reference: CharField = CharField(read_only=True)
 
 
 # region Core

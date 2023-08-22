@@ -810,6 +810,20 @@ class Invoice(BaseAbstractModel):
         MANUAL: int = 2
         MOCK: int = 3
 
+    reference: TextField[str] = TextField(
+        null=True,
+        default=random_reference,
+    )
+    order_id: TextField[str] = TextField(
+        max_length=100,
+        null=True,
+        blank=True,
+    )
+    order_description: TextField[str] = TextField(
+        max_length=100,
+        null=True,
+        blank=True,
+    )
     shop: ForeignKey[Shop] = ForeignKey(
         to=Shop,
         on_delete=RESTRICT,
@@ -820,6 +834,12 @@ class Invoice(BaseAbstractModel):
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
         default=0,
+    )
+    currency: ForeignKey[Currency] = ForeignKey(
+        to=Currency,
+        on_delete=RESTRICT,
+        related_name="invoices",
+        db_index=True,
     )
     method: SmallIntegerField[int] = SmallIntegerField(
         choices=Method.choices,
@@ -833,26 +853,6 @@ class Invoice(BaseAbstractModel):
         max_digits=PERCENTAGE_MAX_DIGITS,
         decimal_places=PERCENTAGE_DECIMAL_PLACES,
         default=0,
-    )
-    description: TextField[str] = TextField(
-        max_length=100,
-        null=True,
-        blank=True,
-    )
-    order_id: TextField[str] = TextField(
-        max_length=100,
-        null=True,
-        blank=True,
-    )
-    currency: ForeignKey[Currency] = ForeignKey(
-        to=Currency,
-        on_delete=RESTRICT,
-        related_name="invoices",
-        db_index=True,
-    )
-    reference: TextField[str] = TextField(
-        null=True,
-        default=random_reference,
     )
     fixed_rate: BooleanField[bool] = BooleanField(default=True)
     fee_paid_by_user: BooleanField[bool] = BooleanField(null=True)
