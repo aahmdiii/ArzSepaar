@@ -115,6 +115,10 @@ export const shopsApi = {
     onSuccess: (data) => data,
     onError: (error) => error,
   }),
+  useUpdatePasswordShopWithId: (shopId) => useMutation('useUpdatePasswordShopWithId', (payload) => API_SERVICE.post(`${GET_SHOPS}${shopId}/update-with-password/`, payload), {
+    onSuccess: (data) => data,
+    onError: (error) => error,
+  }),
   useUpdateThreshold: () => useMutation('updateThreshold', (payload) => API_SERVICE.patch(`${GET_SHOPS}${getShopId()}/`, payload), {
     onSuccess: (data) => data,
     onError: (error) => error,

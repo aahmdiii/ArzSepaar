@@ -25,16 +25,16 @@ export default function AccountShop() {
     setNewShopModalIsOpen(true);
   };
 
+  const { mutate: getDefault } = shopsApi.useGetDefault();
   const changeStatus = (i, editName = false) => {
     if (editName) setChangeName(true);
     setSelectedShop(i);
     setStatusModalIsOpen(true);
   };
 
-  const { mutate: getDefault } = shopsApi.useGetDefault();
   const setDefaultShop = (shop) => {
     getDefault();
-    if (shop.active) dispatch(setDefault(shop));
+    dispatch(setDefault(shop));
   };
 
   useEffect(() => {
@@ -62,10 +62,10 @@ export default function AccountShop() {
       <div className={styles.optionsWrapper}>
         <div className={styles.option}>
           <div className={styles.itemTitle}>
-            {i?.active === true && `${t('account.default')}`}
+            {t('account.default')}
             {i?.id === defaultShop.id && <CheckCircle />}
             {
-              (i?.id !== defaultShop.id && i?.active === true)
+              (i?.id !== defaultShop.id)
               && (
                 <input
                   id={i.id}

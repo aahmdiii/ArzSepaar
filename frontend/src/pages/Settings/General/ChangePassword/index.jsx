@@ -26,16 +26,7 @@ export default function ChangePassword({
   const [isLocked, setLock] = useState(false);
   const { t } = useTranslation();
   const { mutate: getShops } = shopsApi.useGetShops();
-  const { mutate: updateWithPasswordShops } = shopsApi.useUpdatePasswordShop();
-  const getAllShops = () => {
-    getShops({}, {
-      onSuccess: (data) => {
-        dispatch(setShops(data.data.results));
-        const ShopDefault = data.data.results.find(({ id }) => id === defaultShop?.id);
-        dispatch(setDefault(ShopDefault));
-      },
-    });
-  };
+  const { mutate: useUpdatePasswordShopWithId } = shopsApi.useUpdatePasswordShopWithId(shop.id);
   const onStatusChange = () => {
     if (isLocked) return;
     setLock(true);
@@ -45,12 +36,18 @@ export default function ChangePassword({
       active: shopName ? shop.active : !shop.active,
       password: shopPassword,
     };
-    updateWithPasswordShops(sendData, {
+    useUpdatePasswordShopWithId(sendData, {
       onSuccess: () => {
-        getAllShops();
+        getShops({}, {
+          onSuccess: (response) => {
+            dispatch(setShops(response.data.results));
+            const ShopDefault = response.data.results.find(({ id }) => id === defaultShop?.id);
+            dispatch(setDefault(ShopDefault));
+            setIsOpen(false);
+            setLock(false);
+          },
+        });
         notify('Status changed successfully');
-        setIsOpen(false);
-        setLock(false);
       },
       onError: (error) => {
         notify(error.response.data.detail, false);
