@@ -67,10 +67,6 @@ export default function WidgetCards({ data, loading }) {
                 {t('global.withdrawal')}
                 <img className={style.image} src={ArrowRight} alt="ArrowRight" />
               </Button>
-              <Button variant="outlined" size="small" disabled sx={{ marginLeft: 1 }}>
-                {t('affiliate.FIATWithdrawal')}
-                <img className={style.image} src={ArrowRight} alt="ArrowRight" />
-              </Button>
             </div>
           </PanelContentWidget>
         </div>

@@ -6,7 +6,7 @@ export default function ToggleSwitch({
 }) {
   return (
     <div className={styles.wrapper} onChange={() => onClick(item)}>
-      <input type="checkbox" id={id} defaultChecked={checked} />
+      <input type="checkbox" id={id} checked={checked} />
       { /* eslint-disable-next-line */ }
       <label htmlFor={id}>
         Toggle

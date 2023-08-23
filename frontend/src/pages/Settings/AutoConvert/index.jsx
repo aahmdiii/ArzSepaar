@@ -1,7 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-  Box, Button, Checkbox, CircularProgress, InputAdornment, TextField, Typography,
+  Box,
+  Button,
+  Checkbox,
+  CircularProgress,
+  InputAdornment,
+  Skeleton,
+  TextField,
+  Typography,
 } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import { IoMdSearch } from 'react-icons/io';
@@ -42,16 +49,25 @@ export default function AutoConvert() {
   const [currencyName, setCurrencyName] = useState();
   const [searchValue] = useState();
   const { t } = useTranslation();
-
   const { mutate: getCurrencies, data: currencies } = shopsApi.useGetCurrencies();
   const {
     mutate: updateCurrencies,
     isLoading: updateCurrenciesLoading,
   } = shopsApi.useUpdateCurrencies();
   const { mutate: updateThreshold } = shopsApi.useUpdateThreshold();
-
+  const { mutate: updateAutoConvert } = shopsApi.useUpdateAutoConvert();
+  const {
+    mutate: getShopDefault,
+    data: getShop,
+    isLoading: getShopLoading,
+  } = shopsApi.useGetShopsDefault();
   useEffect(() => {
     getCurrencies();
+    getShopDefault({}, {
+      onSuccess: (item) => {
+        setStatus(item.data.auto_convert);
+      },
+    });
   }, []);
 
   useEffect(() => {
@@ -90,6 +106,16 @@ export default function AutoConvert() {
     });
   };
 
+  const autoConvert = () => {
+    updateAutoConvert({
+      auto_convert: !getShop?.data.auto_convert,
+    }, {
+      onSuccess: () => {
+        setStatus(!status);
+        getShopDefault();
+      },
+    });
+  };
   const onChangeAutoConvertCurrency = (name) => {
     const selectedCoin = coinList.filter((item) => item.label === name && item.id);
     updateThreshold({
@@ -129,30 +155,34 @@ export default function AutoConvert() {
         />
       );
     }
-    return (
-      list.map((item) => {
-        if (item.auto_convert === true) {
-          return (
-            <Box
-              display="flex"
-              alignItems="center"
-              gap={1}
-              p={1}
-              borderRadius={2}
-              border={1}
-              borderColor="gray100.main"
-            >
-              <img
-                src={IMG[item.currency_name]}
-                alt={IMG[item.currency_name]}
-                width={24}
-              />
-              <Typography variant="smallMedium">{item.currency_name}</Typography>
-            </Box>
-          );
-        } return null;
-      })
-    );
+    if (list && status) {
+      return (
+        list.map((item) => {
+          if (item.auto_convert === true) {
+            return (
+              <Box
+                display="flex"
+                alignItems="center"
+                gap={1}
+                p={1}
+                borderRadius={2}
+                border={1}
+                borderColor="gray100.main"
+              >
+                <img
+                  src={IMG[item.currency_name]}
+                  alt={IMG[item.currency_name]}
+                  width={24}
+                />
+                <Typography variant="smallMedium">{item.currency_name}</Typography>
+              </Box>
+            );
+          }
+          return null;
+        })
+      );
+    }
+    return null;
   }
   function coinsCurrency() {
     if (!status) {
@@ -168,7 +198,7 @@ export default function AutoConvert() {
         />
       );
     }
-    if (status) {
+    if (status && !getShopLoading) {
       return (
         <Box>
           <Typography variant="xxxLarge" color="primary">{currencyName}</Typography>
@@ -197,33 +227,28 @@ export default function AutoConvert() {
                 {t('setting.LearnMoreAboutHedgeFund')}
               </Typography>
             </Typography>
-            <Box display="flex" alignItems="center" marginTop="10px">
-              {status === true
+            {
+              getShopLoading
                 ? (
-                  <Typography
-                    color="grayText.alpha"
-                    variant="smallSemiBold"
-                    marginRight="10px"
-                  >
-                    {t('setting.on')}
-                  </Typography>
+                  <Skeleton variant="text" animation="wave" />
+                ) : (
+                  <Box display="flex" alignItems="center" marginTop="10px">
+                    <Typography
+                      color="grayText.alpha"
+                      variant="smallSemiBold"
+                      marginRight="10px"
+                    >
+                      {getShop?.data.auto_convert ? t('setting.on') : t('setting.off')}
+                    </Typography>
+                    <ToggleSwitch
+                      onClick={() => { autoConvert(); }}
+                      checked={status}
+                      item={status}
+                      id={Math.random()}
+                    />
+                  </Box>
                 )
-                : (
-                  <Typography
-                    color="grayText.alpha"
-                    variant="smallSemiBold"
-                    marginRight="10px"
-                  >
-                    {t('setting.off')}
-                  </Typography>
-                )}
-              <ToggleSwitch
-                onClick={() => setStatus(!status)}
-                checked={status}
-                item={status}
-                id={Math.random()}
-              />
-            </Box>
+            }
           </Box>
           <Box marginTop="20px" display="flex" flexDirection="column">
             <Typography variant="largeBold" color="grayText.primary">
@@ -236,9 +261,16 @@ export default function AutoConvert() {
             >
               {t('setting.ChooseWhatCurrency')}
             </Typography>
-            <Box display="flex" gap={2} mt={2}>
-              {coinsCurrency()}
-            </Box>
+            {
+              getShopLoading
+                ? (
+                  <Skeleton variant="text" animation="wave" width="large" />
+                ) : (
+                  <Box display="flex" gap={2} mt={2}>
+                    {coinsCurrency()}
+                  </Box>
+                )
+            }
           </Box>
           <Box marginTop="20px" display="flex" flexDirection="column">
             <Typography variant="largeBold" color="grayText.primary">
@@ -247,21 +279,35 @@ export default function AutoConvert() {
             <Typography variant="smallMedium" color="grayText.secondary" marginTop="5px">
               {t('setting.chooseCoins')}
             </Typography>
-            <Box display="flex" flexWrap="wrap" gap={2} mt={2} id="coinsToExchange">
-              {coinsExchange()}
-            </Box>
+            {
+              getShopLoading
+                ? (
+                  <Skeleton variant="text" animation="wave" width="large" />
+                ) : (
+                  <Box display="flex" flexWrap="wrap" gap={2} mt={2} id="coinsToExchange">
+                    {coinsExchange()}
+                  </Box>
+                )
+            }
           </Box>
         </Box>
-        <Button
-          variant="text"
-          colorText="green"
-          onClick={() => setOpenModal(true)}
-          sx={!status ? { display: 'none' } : { display: 'flex' }}
-        >
-          <Typography variant="smallMedium">
-            {t('global.edit')}
-          </Typography>
-        </Button>
+        {
+          getShopLoading
+            ? (
+              <Skeleton variant="text" animation="wave" sx={{ marginLeft: '15px' }} />
+            ) : (
+              <Button
+                variant="text"
+                colorText="green"
+                onClick={() => setOpenModal(true)}
+                sx={!status ? { display: 'none' } : { display: 'flex' }}
+              >
+                <Typography variant="smallMedium">
+                  {t('global.edit')}
+                </Typography>
+              </Button>
+            )
+        }
         {
           openModal && (
           <Modals

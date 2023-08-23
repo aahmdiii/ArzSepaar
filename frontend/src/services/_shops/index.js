@@ -20,6 +20,10 @@ export const shopsApi = {
     onSuccess: (data) => data,
     onError: (error) => error,
   }),
+  useGetShopsDefault: () => useMutation('getShopDefault', () => API_SERVICE.get(`${GET_SHOPS}${getShopId()}/`), {
+    onSuccess: (data) => data,
+    onError: (error) => error,
+  }),
   useGetBalance: () => useMutation('getBalance', () => API_SERVICE.get(urlServiceShops('balance'))),
   useGetTotalInvoiceSummary: () => useMutation('getTotalInvoiceSummary', () => API_SERVICE.get(urlServiceShops('total-invoices-summary'))),
   useGetProfile: () => useMutation('getProfile', () => API_SERVICE.get(`${baseUrl}profile/`)),
@@ -112,6 +116,10 @@ export const shopsApi = {
     onError: (error) => error,
   }),
   useUpdateThreshold: () => useMutation('updateThreshold', (payload) => API_SERVICE.patch(`${GET_SHOPS}${getShopId()}/`, payload), {
+    onSuccess: (data) => data,
+    onError: (error) => error,
+  }),
+  useUpdateAutoConvert: () => useMutation('updateAutoConvert', (payload) => API_SERVICE.post(urlServiceShops('update-auto-convert'), payload), {
     onSuccess: (data) => data,
     onError: (error) => error,
   }),

@@ -39,7 +39,6 @@ export default function CoinSettings() {
 
   const {
     mutate: updateCurrencies,
-    isLoading: currenciesUpdateLoading,
   } = shopsApi.useUpdateCurrencies();
 
   const changeCoinStatus = (status, currencyId) => {
@@ -77,9 +76,6 @@ export default function CoinSettings() {
   // eslint-disable-next-line consistent-return
   return (
     <div className={styles.container}>
-      {currenciesUpdateLoading && (
-        <span>loading .......</span>
-      )}
       <ContainerBox
         className={styles.containerBoxOverwrite}
         subTitle={t('setting.youCanChooseTheCryptocurrencies')}

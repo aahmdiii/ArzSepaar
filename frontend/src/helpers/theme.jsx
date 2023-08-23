@@ -418,6 +418,13 @@ const customTheme = createTheme({
             height: '30px',
           },
         },
+        {
+          props: { variant: 'text', animation: 'wave', width: 'large' },
+          style: {
+            width: '100px',
+            height: '70px',
+          },
+        },
       ],
     },
   },

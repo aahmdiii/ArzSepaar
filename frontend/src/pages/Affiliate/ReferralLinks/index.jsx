@@ -95,9 +95,9 @@ export default function ReferralLinks() {
   // eslint-disable-next-line consistent-return
   const search = (nameKey, myArray) => {
     // eslint-disable-next-line no-plusplus
-    for (let i = 0; i < myArray.length; i++) {
-      if (myArray[i].id === nameKey) {
-        return myArray[i];
+    for (let i = 0; i < myArray.results.length; i++) {
+      if (myArray.results[i].id === nameKey) {
+        return myArray.results[i];
       }
     }
   };
@@ -179,7 +179,7 @@ export default function ReferralLinks() {
               </>
             ) : (titles[field] === 'earnings' || titles[field] === 'Earnings') ? (<span className={styles.detailValue}>{`${indexed[field]} $`}</span>) : (<span className={styles.detailValue}>{indexed[field]}</span>)}
           </div>
-        )) : <Loading />}
+        )) : (<Loading />)}
       </Modal>
     );
   }
