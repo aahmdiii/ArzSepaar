@@ -503,45 +503,29 @@ class Shop(BaseAbstractModel):
             shop=self.id,
             currency=currency,
         )
-        ins = Sum(F("amount"), filter=Q(type=InternalTransaction.Type.Deposit))
-
-        internal_txs_with_balance = internal_txs.annotate(
-            balance=(Coalesce(ins, decimal.Decimal(0))),
+        ins = Sum(
+            F("amount"),
+            filter=Q(type=InternalTransaction.Type.Deposit),
         )
-
         outs = Sum(
             F("amount"),
-            filter=~Q(type=TransactionRequest.Status.CANCELED),
+            filter=Q(type=InternalTransaction.Type.Withdraw),
         )
 
-        out_withdrawals_with_total: QuerySet[Withdrawal] = Withdrawal.objects.filter(
-            shop=self.id,
-            currency=currency,
+        internal_txs_grouped_by = internal_txs.values(
+            "currency",
         ).annotate(
-            total=(Coalesce(outs, decimal.Decimal(0))),
-        )
+            balance=(
+                Coalesce(ins, decimal.Decimal(0)) -
+                Coalesce(outs, decimal.Decimal(0))
+            ),
+            currency_name=F("currency__name"),
+        ).order_by("balance")
 
-        out_conversions_with_total: QuerySet[Conversion] = Conversion.objects.filter(
-            shop=self.id,
-            currency=currency,
-        ).annotate(
-            total=(Coalesce(outs, decimal.Decimal(0))),
-        )
-
-        if not internal_txs_with_balance.exists():
+        if not internal_txs_grouped_by.exists():
             return 0
 
-        total_withdrawals = 0
-        if out_withdrawals_with_total.exists():
-            total_withdrawals = out_withdrawals_with_total.first().total
-
-        total_conversions = 0
-        if out_conversions_with_total.exists():
-            total_conversions = out_conversions_with_total.first().total
-
-        balance_ = internal_txs_with_balance.first().balance - (total_withdrawals + total_conversions)
-
-        return balance_
+        return internal_txs_grouped_by.first().get("balance")
 
     def get_total_invoices_per_interval(
         self,
@@ -1747,7 +1731,8 @@ class Withdrawal(TransactionRequest):
     accepted_at: DateTimeField[datetime] = DateTimeField(null=True)
 
     def save(self, *args, **kwargs):
-        if self._state.adding:
+        is_adding = self._state.adding
+        if is_adding:
             balance = self.shop.balance(self.currency)
             self.fee = self.calculated_fee * 2
             self.commission = self.amount * self.shop.commission_rate
@@ -1769,6 +1754,23 @@ class Withdrawal(TransactionRequest):
             self.status = TransactionRequest.Status.COMPLETED
 
         super().save(*args, **kwargs)
+
+        if is_adding:
+            InternalTransaction.add_initial_withdraw(
+                shop=self.shop,
+                transaction_request=self,
+            )
+
+    def cancel(self):
+        if self.confirmed_at:
+            return
+
+        self.rejected_at = timezone.now()
+        self.save()
+        InternalTransaction.add_fake_deposit(
+            shop=self.shop,
+            transaction_request=self,
+        )
 
     def extract_transaction(self, is_manual=True):
         if not self.transaction_hash:
@@ -1830,11 +1832,9 @@ class Withdrawal(TransactionRequest):
             if transaction.internal_transactions.exists():
                 raise DuplicateInternalTransaction
 
-            InternalTransaction.add_withdraw(
-                amount=self.amount,
-                shop=self.shop,
-                currency=self.currency,
+            InternalTransaction.fill_withdrawal_transaction(
                 transaction=transaction,
+                transaction_request=self,
             )
 
             self.confirmed_at = timezone.now()
@@ -1854,7 +1854,7 @@ class Withdrawal(TransactionRequest):
                 "withdrawal_id": str(self.id),
                 "sender": hot_wallet_address,
                 "receiver": self.address,
-                "amount": int(self.amount - (self.fee + self.commission)),
+                "amount": float(self.amount - (self.fee + self.commission)),
                 "currency": self.currency.name,
                 "private_key": hot_wallet_pk,
             }
@@ -1947,13 +1947,10 @@ class Conversion(TransactionRequest):
         transaction.transaction_request = self
         transaction.save()
 
-        withdraw_internal_transaction: InternalTransaction = InternalTransaction()
-        withdraw_internal_transaction.transaction = self.transfer_transaction
-        withdraw_internal_transaction.type = InternalTransaction.Type.Withdraw
-        withdraw_internal_transaction.currency = self.currency
-        withdraw_internal_transaction.amount = self.transfer_transaction.amount
-        withdraw_internal_transaction.shop = self.shop
-        withdraw_internal_transaction.save()
+        InternalTransaction.fill_withdrawal_transaction(
+            transaction=self.transfer_transaction,
+            transaction_request=self,
+        )
 
         deposit_internal_transaction: InternalTransaction = InternalTransaction()
         deposit_internal_transaction.transaction = transaction
@@ -1982,7 +1979,7 @@ class Conversion(TransactionRequest):
             transaction = {
                 "sender": hot_wallet_address,
                 "receiver": receiver,
-                "amount": float(self.amount),
+                "amount": float(self.amount - (self.fee + self.commission)),
                 "currency": self.currency.name,
                 "private_key": hot_wallet_pk,
                 "conversion_id": str(self.pk),
@@ -2020,8 +2017,17 @@ class Conversion(TransactionRequest):
 
         return transaction
 
+    def cancel(self):
+        self.rejected_at = timezone.now()
+        self.save()
+        InternalTransaction.add_fake_deposit(
+            shop=self.shop,
+            transaction_request=self,
+        )
+
     def save(self, *args, **kwargs):
-        if self._state.adding:
+        is_adding = self._state.adding
+        if is_adding:
             if self.type == TransactionRequest.Type.MANUAL_CONVERT:
                 self.status = TransactionRequest.Status.PENDING
                 balance = self.shop.balance(self.currency)
@@ -2034,6 +2040,11 @@ class Conversion(TransactionRequest):
                     raise InsufficientBalance
 
         super().save(*args, **kwargs)
+        if is_adding:
+            InternalTransaction.add_initial_withdraw(
+                shop=self.shop,
+                transaction_request=self,
+            )
 
 
 class BankDeposit(TransactionRequest):
@@ -2352,6 +2363,13 @@ class InternalTransaction(BaseAbstractModel):
         null=True,
         related_name="internal_transactions",
     )
+    transaction_request: ForeignKey[TransactionRequest] = ForeignKey(
+        TransactionRequest,
+        on_delete=RESTRICT,
+        db_index=True,
+        null=True,
+        related_name="internal_transactions",
+    )
     shop: ForeignKey[Shop] = ForeignKey(
         to=Shop,
         on_delete=RESTRICT,
@@ -2427,18 +2445,40 @@ class InternalTransaction(BaseAbstractModel):
             current_user = referral_link.shop.owner
 
     @staticmethod
-    def add_withdraw(
-        amount: int,
+    def add_initial_withdraw(
         shop: Shop,
-        currency: Currency,
-        transaction: Transaction = None,
+        transaction_request: TransactionRequest,
     ):
         input_tx: InternalTransaction = InternalTransaction(
-            amount=amount,
+            amount=transaction_request.amount,
             type=InternalTransaction.Type.Withdraw,
             shop=shop,
-            currency=currency,
-            transaction=transaction,
+            currency=transaction_request.currency,
+            transaction_request=transaction_request
+        )
+        input_tx.save()
+
+    @staticmethod
+    def fill_withdrawal_transaction(
+        transaction: Transaction,
+        transaction_request: TransactionRequest,
+    ):
+        internal_tx: QuerySet = transaction_request.internal_transaction.filter(type=InternalTransaction.Type.Withdraw)
+        internal_tx: InternalTransaction = internal_tx.first()
+        internal_tx.transaction = transaction
+        internal_tx.save()
+
+    @staticmethod
+    def add_fake_deposit(
+        shop: Shop,
+        transaction_request: TransactionRequest,
+    ):
+        input_tx: InternalTransaction = InternalTransaction(
+            amount=transaction_request.amount,
+            type=InternalTransaction.Type.Deposit,
+            shop=shop,
+            currency=transaction_request.currency,
+            transaction_request=transaction_request
         )
         input_tx.save()
 
