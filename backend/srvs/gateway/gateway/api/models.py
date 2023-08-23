@@ -1960,6 +1960,9 @@ class Conversion(TransactionRequest):
         deposit_internal_transaction.shop = self.shop
         deposit_internal_transaction.save()
 
+        self.status = TransactionRequest.Status.COMPLETED
+        self.save()
+
         return transaction
 
     def accept(self, hot_wallet_address: str, hot_wallet_pk: str):
@@ -1970,6 +1973,7 @@ class Conversion(TransactionRequest):
 
         with db_transaction.atomic():
             self.accepted_at = timezone.now()
+            self.status = TransactionRequest.Status.PENDING
             self.save()
 
             receiver: str = binance.get_deposit_address(
@@ -1979,7 +1983,7 @@ class Conversion(TransactionRequest):
             transaction = {
                 "sender": hot_wallet_address,
                 "receiver": receiver,
-                "amount": float(self.amount - (self.fee + self.commission)),
+                "amount": int(self.amount - self.fee - self.commission),
                 "currency": self.currency.name,
                 "private_key": hot_wallet_pk,
                 "conversion_id": str(self.pk),
@@ -2029,7 +2033,7 @@ class Conversion(TransactionRequest):
         is_adding = self._state.adding
         if is_adding:
             if self.type == TransactionRequest.Type.MANUAL_CONVERT:
-                self.status = TransactionRequest.Status.PENDING
+                self.status = TransactionRequest.Status.ACCEPTING
                 balance = self.shop.balance(self.currency)
                 self.fee = self.calculated_fee * 2
                 self.commission = self.amount * self.shop.commission_rate
