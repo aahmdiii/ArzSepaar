@@ -16,6 +16,9 @@ hooker = HookerClient(rabbit_url=RABBIT_URL, queue=HOOKER_QUEUE)
 
 @receiver(post_save, sender=Payment)
 def publish_payment_hook(sender: Payment, **kwargs):
+    _ = kwargs
+    del kwargs
+
     if sender.method == Payment.Method.MOCK:
         return
 
@@ -39,6 +42,10 @@ def get_client_ip(request):
 
 
 def add_login_session(sender, user, request, **kwargs):
+    _ = sender
+    _ = kwargs
+    del sender, kwargs
+
     client_ip = get_client_ip(request)
 
     # save client ip to session
