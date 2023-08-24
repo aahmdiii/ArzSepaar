@@ -1815,7 +1815,7 @@ class Withdrawal(TransactionRequest):
                 "withdrawal_id": str(self.id),
                 "sender": hot_wallet_address,
                 "receiver": self.address,
-                "amount": float(self.amount - (self.fee + self.commission)),
+                "amount": int(self.amount - (self.fee + self.commission)),
                 "currency": self.currency.name,
                 "private_key": hot_wallet_pk,
             }
