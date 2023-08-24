@@ -4,7 +4,6 @@ from django.dispatch import receiver
 
 from backend.clients.hooker import HookerClient
 from backend.srvs.gateway.gateway.api.models import (
-    Invoice,
     Payment,
     Session,
     Shop,
@@ -17,8 +16,7 @@ hooker = HookerClient(rabbit_url=RABBIT_URL, queue=HOOKER_QUEUE)
 
 @receiver(post_save, sender=Payment)
 def publish_payment_hook(sender: Payment, **kwargs):
-    invoice: Invoice = sender.invoice
-    if invoice.method == Invoice.Method.MOCK:
+    if sender.method == Payment.Method.MOCK:
         return
 
     serializer = SelfPaymentSerializer(instance=sender)
