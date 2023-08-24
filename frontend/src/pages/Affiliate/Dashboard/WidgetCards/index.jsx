@@ -39,10 +39,10 @@ export default function WidgetCards({ data, loading }) {
     <button
       className={styles.linkSection}
       type="button"
-      onClick={() => copyToClipboard(`${window.location.origin}${data?.referral_link}`, t('affiliate.link'))}
+      onClick={() => copyToClipboard(`${process.env.REACT_APP_AUTH}${data?.referral_link}`, t('affiliate.link'))}
       id="referralLink"
     >
-      {window.location.origin}
+      {process.env.REACT_APP_AUTH}
       {data?.referral_link}
     </button>
   );

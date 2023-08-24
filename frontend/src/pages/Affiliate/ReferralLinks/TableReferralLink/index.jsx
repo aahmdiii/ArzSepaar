@@ -64,7 +64,7 @@ export default function TableReferralLink({ listReferralLink, onActionField }) {
     onActionField(item);
   };
 
-  const linkReferralLink = (referralLink) => `${window.location.origin}${referralLink}`;
+  const linkReferralLink = (referralLink) => `${process.env.REACT_APP_AUTH}${referralLink}`;
 
   return (
     <TableList headerListLabel={dataTableLabel()}>

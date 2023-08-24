@@ -58,7 +58,7 @@ export default function ReferralLinks() {
   const copyToClipBoard = useCallback(
     debounce(
       (text) => {
-        navigator.clipboard.writeText(text);
+        navigator.clipboard.writeText(process.env.REACT_APP_AUTH + text);
         notify(`${t('message.link copied to clipboard')}`);
       },
       10000,
@@ -171,8 +171,9 @@ export default function ReferralLinks() {
                 <button
                   type="button"
                   className={styles.detailValue}
-                  onClick={() => (titles[field] === 'link' || titles[field] === 'Link') && copyToClipBoard(indexed[titles[field]])}
+                  onClick={() => (titles[field].toLowerCase() === 'link') && copyToClipBoard(indexed.link)}
                 >
+                  {process.env.REACT_APP_AUTH}
                   {indexed[field]}
                 </button>
                 {(titles[field] === 'link' || titles[field] === 'Link') && <CopyIcon height="20px" width="50px" opacity="0.5" />}
