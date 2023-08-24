@@ -3,9 +3,14 @@ from django.db.models.signals import post_save
 from django.dispatch import receiver
 
 from backend.clients.hooker import HookerClient
-from backend.srvs.gateway.gateway.api.models import Session, Payment, Invoice, Shop
+from backend.srvs.gateway.gateway.api.models import (
+    Invoice,
+    Payment,
+    Session,
+    Shop,
+)
 from backend.srvs.gateway.gateway.api.serializers import SelfPaymentSerializer
-from backend.srvs.gateway.gateway.api.settings import RABBIT_URL, HOOKER_QUEUE
+from backend.srvs.gateway.gateway.api.settings import HOOKER_QUEUE, RABBIT_URL
 
 hooker = HookerClient(rabbit_url=RABBIT_URL, queue=HOOKER_QUEUE)
 

@@ -1992,17 +1992,16 @@ class Conversion(TransactionRequest):
 
     def save(self, *args, **kwargs):
         is_adding = self._state.adding
-        if is_adding:
-            if self.type == TransactionRequest.Type.MANUAL_CONVERT:
-                self.status = TransactionRequest.Status.ACCEPTING
-                balance = self.shop.balance(self.currency)
-                self.fee = self.calculated_fee * 2
-                self.commission = self.amount * self.shop.commission_rate
-                if (self.fee + self.commission) >= self.amount:
-                    raise DustTransaction
+        if is_adding and self.type == TransactionRequest.Type.MANUAL_CONVERT:
+            self.status = TransactionRequest.Status.ACCEPTING
+            balance = self.shop.balance(self.currency)
+            self.fee = self.calculated_fee * 2
+            self.commission = self.amount * self.shop.commission_rate
+            if (self.fee + self.commission) >= self.amount:
+                raise DustTransaction
 
-                if self.amount > balance:
-                    raise InsufficientBalance
+            if self.amount > balance:
+                raise InsufficientBalance
 
         super().save(*args, **kwargs)
         if is_adding:
@@ -2419,7 +2418,7 @@ class InternalTransaction(BaseAbstractModel):
             type=InternalTransaction.Type.Withdraw,
             shop=shop,
             currency=transaction_request.currency,
-            transaction_request=transaction_request
+            transaction_request=transaction_request,
         )
         input_tx.save()
 
@@ -2443,7 +2442,7 @@ class InternalTransaction(BaseAbstractModel):
             type=InternalTransaction.Type.Deposit,
             shop=shop,
             currency=transaction_request.currency,
-            transaction_request=transaction_request
+            transaction_request=transaction_request,
         )
         input_tx.save()
 

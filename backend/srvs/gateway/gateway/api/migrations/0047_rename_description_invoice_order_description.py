@@ -6,13 +6,13 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('api', '0046_internaltransaction_transaction_request'),
+        ("api", "0046_internaltransaction_transaction_request"),
     ]
 
     operations = [
         migrations.RenameField(
-            model_name='invoice',
-            old_name='description',
-            new_name='order_description',
+            model_name="invoice",
+            old_name="description",
+            new_name="order_description",
         ),
     ]
