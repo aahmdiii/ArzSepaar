@@ -1,6 +1,29 @@
 from django.contrib.auth.signals import user_logged_in
+from django.db.models.signals import post_save
+from django.dispatch import receiver
 
-from backend.srvs.gateway.gateway.api.models import Session
+from backend.clients.hooker import HookerClient
+from backend.srvs.gateway.gateway.api.models import Session, Payment, Invoice, Shop
+from backend.srvs.gateway.gateway.api.serializers import SelfPaymentSerializer
+from backend.srvs.gateway.gateway.api.settings import RABBIT_URL, HOOKER_QUEUE
+
+hooker = HookerClient(rabbit_url=RABBIT_URL, queue=HOOKER_QUEUE)
+
+
+@receiver(post_save, sender=Payment)
+def publish_payment_hook(sender: Payment, **kwargs):
+    invoice: Invoice = sender.invoice
+    if invoice.method == Invoice.Method.MOCK:
+        return
+
+    serializer = SelfPaymentSerializer(instance=sender)
+    shop: Shop = sender.invoice.shop
+    hook = {
+        "url": shop.webhook_url,
+        "payment": serializer.data,
+    }
+
+    hooker.publish_hook(hook)
 
 
 def get_client_ip(request):

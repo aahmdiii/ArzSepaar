@@ -55,7 +55,6 @@ from django.utils import timezone
 from backend.clients.binance import AsyncBinanceClient, BinanceClient
 from backend.clients.blockchain import AsyncBlockchainClient, BlockchainClient
 from backend.clients.extractor import AsyncExtractorClient
-from backend.clients.hooker import HookerClient
 from backend.srvs.gateway.gateway.api.exceptions import (
     ConversionAlreadyAccepted,
     DuplicateInternalTransaction,
@@ -79,7 +78,6 @@ from backend.srvs.gateway.gateway.api.settings import (
     CRYPTO_DECIMAL_PLACES,
     CRYPTO_MAX_DIGITS,
     FAKE_WALLET,
-    HOOKER_QUEUE,
     INVOICE_EXPIRATION,
     MIN_BANK_DEPOSIT_AMOUNT,
     MIN_CONVERTABLE_AMOUNT,
@@ -94,7 +92,6 @@ from backend.srvs.gateway.gateway.api.settings import (
 from backend.srvs.gateway.gateway.api.utils import random_reference
 from backend.types import HeightTransaction, WithdrawTransaction
 
-hooker = HookerClient(rabbit_url=RABBIT_URL, queue=HOOKER_QUEUE)
 async_binance = AsyncBinanceClient(rabbit_url=RABBIT_URL, queue=BINANCE_QUEUE)
 binance = BinanceClient(BINANCE_API_URL)
 AFFILIATION_REWARD_RATE = {
@@ -1558,7 +1555,6 @@ class Payment(TransactionRequest):
 
         super().save(*args, **kwargs)
         self.update_status()
-        self.publish()
 
     def extract_transactions(self):
         if self.method == TransactionRequest.Method.MOCK:
@@ -1680,41 +1676,6 @@ class Payment(TransactionRequest):
                 self.status = TransactionRequest.Status.COMPLETED
         elif self.due_date < timezone.now():
             self.status = TransactionRequest.Status.EXPIRED
-
-    def publish(self):
-        invoice: Invoice = self.invoice
-        if invoice.method == Invoice.Method.MOCK:
-            return
-        deposit_block_date = None
-        if invoice.deposit_block_date:
-            deposit_block_date = str(invoice.deposit_block_date)
-
-        shop: Shop = self.invoice.shop
-        hook = {
-            "url": shop.webhook_url,
-            "invoice": {
-                "shop_name": shop.name,
-                "order_id": self.invoice.order_id,
-                "order_description": invoice.description,
-                "order_token": "",
-                "invoice_id": str(invoice.id),
-                "invoice_currency": invoice.currency.name,
-                "invoice_amount": invoice.standard_amount,
-                "invoice_reference": invoice.reference,
-                "invoice_status": self.standard_status,
-                "payment_address": self.address,
-                "payment_currency": self.currency.name,
-                "payment_amount": self.standard_amount,
-                "payment_received_amount": self.standard_received_amount,
-                "payment_outcome_amount": self.standard_outcome_amount,
-                "payment_rate": float(self.rate),
-                "created_at": str(self.created_at),
-                "modified_at": str(self.modified_at),
-                "deposit_block_date": deposit_block_date,
-            },
-        }
-
-        hooker.publish_hook(hook)
 
 
 class Withdrawal(TransactionRequest):
