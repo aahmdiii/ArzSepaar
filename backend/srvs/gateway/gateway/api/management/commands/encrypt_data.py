@@ -1,8 +1,6 @@
-import base64
-
-from cryptography.hazmat.primitives import hashes, serialization
-from cryptography.hazmat.primitives.asymmetric import padding
 from django.core.management.base import BaseCommand
+
+from backend.libs.cipher import Cipher
 
 
 class Command(BaseCommand):
@@ -33,17 +31,7 @@ class Command(BaseCommand):
         public = kwargs["public"]
         data = kwargs["data"]
 
-        public_key = base64.b64decode(public)
-        public_key = serialization.load_pem_public_key(public_key)
+        cipher = Cipher(public_key=public)
+        ciphered_data_encoded = cipher.encrypt(data)
 
-        encoded_data = data.encode()
-        ciphered_data = public_key.encrypt(
-            encoded_data,
-            padding.OAEP(
-                mgf=padding.MGF1(algorithm=hashes.SHA256()),
-                algorithm=hashes.SHA256(),
-                label=None,
-            ),
-        )
-        ciphered_data_encoded = base64.b64encode(ciphered_data).decode()
         self.stdout.write(f"Ciphered Data:\n{ciphered_data_encoded}")

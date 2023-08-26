@@ -18,6 +18,7 @@ python_sources(
         "//:poetry#kombu",
         "backend/srvs/gateway/gateway",
         "backend/clients/binance",
+        "backend/libs/cipher",
     ],
 )
 

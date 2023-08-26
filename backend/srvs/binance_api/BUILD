@@ -5,6 +5,7 @@ python_sources(
         "//:poetry#uvicorn",
         "//:poetry#binance-connector",
         "backend/libs/rest",
+        "backend/libs/cipher",
     ],
 )
 

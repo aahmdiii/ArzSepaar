@@ -7,6 +7,7 @@ from django.core.management.base import BaseCommand
 from backend.srvs.gateway.gateway.api.models import Payment
 
 
+# TODO: remove this file after release of production
 class Command(BaseCommand):
     help = "Add random invoices"
 
