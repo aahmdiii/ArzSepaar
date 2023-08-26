@@ -173,7 +173,7 @@ class SessionSerializer(ModelSerializer):
 class SelfReferralLinkSerializer(ModelSerializer):
     earnings: DecimalField = DecimalField(max_digits=20, decimal_places=2, read_only=True)
     standard_page: CharField = CharField(read_only=True)
-    link: CharField = CharField(read_only=True)
+    slug: CharField = CharField(read_only=True)
     registrations_count: IntegerField = IntegerField(read_only=True)
 
     class Meta:
@@ -183,7 +183,7 @@ class SelfReferralLinkSerializer(ModelSerializer):
             "created_at",
             "name",
             "standard_page",
-            "link",
+            "slug",
             "visited_count",
             "registrations_count",
             "earnings",

@@ -196,12 +196,8 @@ class ReferralLink(BaseAbstractModel):
     def registrations_count(self) -> int:
         return self.registered_users.count()
 
-    @property
-    def link(self) -> str:
-        return f"/ref/{self.slug}/"
-
     def __str__(self):
-        return f"/ref/{self.slug}/"
+        return self.slug
 
 
 class Session(BaseAbstractModel):
