@@ -12,7 +12,7 @@
       "method": 1,
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "description": null,
+      "order_description": null,
       "order_id": null,
       "currency": [
         "USDTTRC20"
@@ -36,7 +36,7 @@
       "method": 1,
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "description": null,
+      "order_description": null,
       "order_id": "e90b1b",
       "currency": [
         "USDTTRC20"
@@ -60,7 +60,7 @@
       "method": 1,
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "description": null,
+      "order_description": null,
       "order_id": null,
       "currency": [
         "USDTERC20"
@@ -84,7 +84,7 @@
       "method": 1,
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "description": null,
+      "order_description": null,
       "order_id": null,
       "currency": [
         "USDTERC20"
@@ -108,7 +108,7 @@
       "method": 1,
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "description": null,
+      "order_description": null,
       "order_id": null,
       "currency": [
         "USDTTRC20"
@@ -132,7 +132,7 @@
       "method": 1,
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "description": null,
+      "order_description": null,
       "order_id": null,
       "currency": [
         "USDTERC20"
@@ -156,7 +156,7 @@
       "method": 1,
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "description": null,
+      "order_description": null,
       "order_id": null,
       "currency": [
         "USDTERC20"
@@ -180,7 +180,7 @@
       "method": 1,
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "description": null,
+      "order_description": null,
       "order_id": null,
       "currency": [
         "USDTTRC20"
@@ -204,7 +204,7 @@
       "method": 1,
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "description": null,
+      "order_description": null,
       "order_id": null,
       "currency": [
         "USDTTRC20"
@@ -228,7 +228,7 @@
       "method": 1,
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "description": null,
+      "order_description": null,
       "order_id": null,
       "currency": [
         "USDTERC20"
@@ -252,7 +252,7 @@
       "method": 1,
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "description": "10",
+      "order_description": "10",
       "order_id": "10",
       "currency": [
         "USDTERC20"
@@ -276,7 +276,7 @@
       "method": 1,
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "description": null,
+      "order_description": null,
       "order_id": null,
       "currency": [
         "USDTERC20"
@@ -300,7 +300,7 @@
       "method": 1,
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "description": null,
+      "order_description": null,
       "order_id": null,
       "currency": [
         "USDTERC20"
@@ -324,7 +324,7 @@
       "method": 1,
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "description": null,
+      "order_description": null,
       "order_id": null,
       "currency": [
         "USDTERC20"
