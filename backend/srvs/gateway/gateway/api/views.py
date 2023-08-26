@@ -1082,7 +1082,7 @@ class SelfShopViewSet(
             amount=amount,
             currency=currency,
             method=Invoice.Method.ONLINE,
-            description=validated_data["description"],
+            order_description=validated_data["order_description"],
             order_id=validated_data["order_id"],
             fixed_rate=validated_data["fixed_rate"],
             fee_paid_by_user=validated_data.get("fee_paid_by_user"),

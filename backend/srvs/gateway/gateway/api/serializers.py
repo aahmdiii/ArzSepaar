@@ -338,7 +338,7 @@ class InvoiceSerializer(BaseSerializer):
             "shop",
             "amount",
             "method",
-            "description",
+            "order_description",
             "currency",
         ]
 
@@ -480,7 +480,7 @@ class CreateConversionTransferSerializer(Serializer):
 class ProviderInvoiceSerializer(BaseInvoiceSerializer):
     created_at: DateTimeField = DateTimeField(read_only=True)
     modified_at: DateTimeField = DateTimeField(read_only=True)
-    description: CharField = CharField(read_only=True)
+    order_description: CharField = CharField(read_only=True)
     order_id: CharField = CharField(read_only=True)
     payment_id: CharField = CharField(source="payment.id", read_only=True)
     payment_address: CharField = CharField(read_only=True)
@@ -614,7 +614,7 @@ class PublicInvoiceGeneratePaymentSerializer(Serializer):
 
 class PublicPaymentSerializer(BaseSerializer):
     invoice_reference: CharField = CharField(source="invoice.reference")
-    invoice_description: CharField = CharField(source="invoice.description")
+    invoice_order_description: CharField = CharField(source="invoice.order_description")
     status: CharField = CharField(
         source="get_status_display",
         read_only=True,
@@ -638,7 +638,7 @@ class PublicPaymentSerializer(BaseSerializer):
             "id",
             "address",
             "invoice_reference",
-            "invoice_description",
+            "invoice_order_description",
             "status",
             "coin_code",
             "network_name",
@@ -797,7 +797,7 @@ class SelfShopGenerateInvoiceSerializer(Serializer):
         min_value=1,
         max_value=1000,
     )
-    description: CharField = CharField(
+    order_description: CharField = CharField(
         max_length=100,
         required=False,
         default=None,
@@ -882,7 +882,7 @@ class SelfPaymentSerializer(BaseSerializer):
     deposit_hash: CharField = CharField(read_only=True)
 
     invoice_order_id: CharField = CharField(source="invoice.order_id")
-    invoice_description: CharField = CharField(source="invoice.description")
+    invoice_order_description: CharField = CharField(source="invoice.order_description")
     invoice_reference: CharField = CharField(source="invoice.reference")
     invoice_currency: CharField = CharField(source="invoice.currency.name")
     invoice_amount: DecimalField = DecimalField(
@@ -909,7 +909,7 @@ class SelfPaymentSerializer(BaseSerializer):
             "commission_paid_by_user",
             "deposit_hash",
             "invoice_order_id",
-            "invoice_description",
+            "invoice_order_description",
             "invoice_reference",
             "invoice_currency",
             "invoice_amount",
@@ -983,7 +983,7 @@ class GenerateConversionSerializer(Serializer):
 class ProviderInvoiceSerializer(BaseInvoiceSerializer):
     created_at: DateTimeField = DateTimeField(read_only=True)
     modified_at: DateTimeField = DateTimeField(read_only=True)
-    description: CharField = CharField(read_only=True)
+    order_description: CharField = CharField(read_only=True)
     payment_address: CharField = CharField(read_only=True)
     payment_currency: CharField = CharField(
         read_only=True,
