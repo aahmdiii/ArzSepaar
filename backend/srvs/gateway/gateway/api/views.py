@@ -969,7 +969,7 @@ class SelfShopViewSet(
     @action(
         methods=["post"],
         detail=True,
-        serializer_class=SelfShopSerializer,
+        serializer_class=EmptySerializer,
         url_path="default",
     )
     def default(self, request: Request, pk=None) -> Response:
