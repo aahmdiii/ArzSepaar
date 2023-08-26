@@ -967,7 +967,7 @@ class SelfShopViewSet(
         return Response(serializer.data)
 
     @action(
-        methods=["get"],
+        methods=["post"],
         detail=True,
         serializer_class=SelfShopSerializer,
         url_path="default",
@@ -980,7 +980,6 @@ class SelfShopViewSet(
 
         # set selected shop to default
         shop.default = True
-        shop.active = True
         shop.save()
 
         serializer = SelfShopSerializer(shop, many=False)
