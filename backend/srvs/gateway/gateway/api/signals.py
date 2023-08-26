@@ -15,15 +15,15 @@ hooker = HookerClient(rabbit_url=RABBIT_URL, queue=HOOKER_QUEUE)
 
 
 @receiver(post_save, sender=Payment)
-def publish_payment_hook(sender: Payment, **kwargs):
+def publish_payment_hook(sender: Payment, instance, **kwargs):
     _ = kwargs
     del kwargs
 
     if sender.method == Payment.Method.MOCK:
         return
 
-    serializer = SelfPaymentSerializer(instance=sender)
-    shop: Shop = sender.invoice.shop
+    serializer = SelfPaymentSerializer(instance=instance)
+    shop: Shop = instance.invoice.shop
     hook = {
         "url": shop.webhook_url,
         "payment": serializer.data,
