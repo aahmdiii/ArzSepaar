@@ -976,6 +976,49 @@ class GenerateConversionSerializer(Serializer):
     destination_currency: CharField = CharField()
 
 
+class SelfGeneratePaymentSerializer(Serializer):
+    amount: FloatField = FloatField(
+        min_value=1,
+        max_value=1000,
+    )
+    currency: CharField = CharField(default="USDTERC20")
+    fixed_rate: BooleanField = BooleanField(default=True)
+    fee_paid_by_user: BooleanField = BooleanField(default=None)
+    commission_paid_by_user: BooleanField = BooleanField(default=None)
+
+
+class SelfGeneratePaymentResponseSerializer(BaseSerializer):
+    status: CharField = CharField(
+        source="get_status_display",
+        read_only=True,
+    )
+    coin_code: CharField = CharField(source="currency.coin.code")
+    network_name: CharField = CharField(source="currency.network.name")
+    amount: DecimalField = DecimalField(
+        source="standard_amount",
+        decimal_places=ROUND_DECIMAL,
+        max_digits=CRYPTO_MAX_DIGITS,
+    )
+    fee: DecimalField = DecimalField(
+        source="standard_fee",
+        decimal_places=ROUND_DECIMAL,
+        max_digits=CRYPTO_MAX_DIGITS,
+    )
+
+    class Meta:
+        model = Payment
+        fields = [
+            "id",
+            "address",
+            "status",
+            "coin_code",
+            "network_name",
+            "amount",
+            "fee",
+            "due_date",
+        ]
+
+
 # endregion
 
 

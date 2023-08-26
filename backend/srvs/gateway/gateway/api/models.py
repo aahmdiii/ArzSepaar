@@ -70,7 +70,7 @@ from backend.srvs.gateway.gateway.api.exceptions import (
     ServiceUnavailable,
     TransferToBinanceNotFound,
     UnderMinimumAcceptedAmount,
-    WithdrawalAlreadyAccepted,
+    AlreadyAccepted,
 )
 from backend.srvs.gateway.gateway.api.settings import (
     BINANCE_API_URL,
@@ -837,16 +837,6 @@ class Invoice(BaseAbstractModel):
     method: SmallIntegerField[int] = SmallIntegerField(
         choices=Method.choices,
     )
-    underpaid_threshold: DecimalField[Decimal] = DecimalField(
-        max_digits=PERCENTAGE_MAX_DIGITS,
-        decimal_places=PERCENTAGE_DECIMAL_PLACES,
-        default=0,
-    )
-    overpaid_threshold: DecimalField[Decimal] = DecimalField(
-        max_digits=PERCENTAGE_MAX_DIGITS,
-        decimal_places=PERCENTAGE_DECIMAL_PLACES,
-        default=0,
-    )
     fixed_rate: BooleanField[bool] = BooleanField(default=True)
     fee_paid_by_user: BooleanField[bool] = BooleanField(null=True)
     commission_paid_by_user: BooleanField[bool] = BooleanField(null=True)
@@ -861,10 +851,6 @@ class Invoice(BaseAbstractModel):
             raise InvalidInvoice(
                 "'fixed_rate' can not be false when 'fee_paid_by_user' is true",
             )
-
-        if self._state.adding:
-            self.underpaid_threshold = self.shop.underpaid_threshold
-            self.overpaid_threshold = self.shop.overpaid_threshold
 
         super().save(*args, **kwargs)
 
@@ -1018,6 +1004,7 @@ class TransactionRequest(BaseAbstractModel):
         CONVERT: int = 7
         MANUAL_CONVERT: int = 8
         BANK_DEPOSIT = 9
+        PAYMENT = 10
 
     currency: ForeignKey[Currency] = ForeignKey(
         to=Currency,
@@ -1051,6 +1038,12 @@ class TransactionRequest(BaseAbstractModel):
     )
     type: SmallIntegerField[int] = SmallIntegerField(
         choices=Type.choices,
+        db_index=True,
+    )
+    shop: ForeignKey[Shop] = ForeignKey(
+        to=Shop,
+        on_delete=RESTRICT,
+        related_name="transaction_requests",
         db_index=True,
     )
 
@@ -1167,6 +1160,17 @@ class Payment(TransactionRequest):
     rate: DecimalField[Decimal] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
+        null=True,
+    )
+    underpaid_threshold: DecimalField[Decimal] = DecimalField(
+        max_digits=PERCENTAGE_MAX_DIGITS,
+        decimal_places=PERCENTAGE_DECIMAL_PLACES,
+        default=0,
+    )
+    overpaid_threshold: DecimalField[Decimal] = DecimalField(
+        max_digits=PERCENTAGE_MAX_DIGITS,
+        decimal_places=PERCENTAGE_DECIMAL_PLACES,
+        default=0,
     )
 
     objects = PaymentManager()
@@ -1358,9 +1362,11 @@ class Payment(TransactionRequest):
 
                 transaction.save()
 
-                self.invoice.method = Invoice.Method.MANUAL
+                if self.invoice:
+                    self.invoice.method = Invoice.Method.MANUAL
+                    self.invoice.save()
+
                 self.status = TransactionRequest.Status.RESOLVED
-                self.invoice.save()
 
                 self.method = TransactionRequest.Method.MANUAL
                 self.expired_at = None
@@ -1376,23 +1382,23 @@ class Payment(TransactionRequest):
 
         if self.balance > 0:
             shop_currency: ShopCurrency = ShopCurrency.objects.get(
-                shop=self.invoice.shop,
+                shop=self.shop,
                 currency=self.currency,
             )
-            if self.invoice.shop.auto_convert and shop_currency.auto_convert:
+            if self.shop.auto_convert and shop_currency.auto_convert:
                 receiver: str = binance.get_deposit_address(
                     coin_code=self.currency.coin.code,
                     network_name=self.currency.network.native_coin.code,
                 )
                 conversion: Conversion = Conversion()
                 conversion.currency = self.currency
-                conversion.destination_currency = self.invoice.shop.auto_convert_destination_currency
+                conversion.destination_currency = self.shop.auto_convert_destination_currency
                 conversion.amount = self.balance
                 conversion.status = TransactionRequest.Status.PENDING
                 conversion.type = TransactionRequest.Type.CONVERT
                 conversion.commission = 0
                 conversion.fee = 0
-                conversion.shop = self.invoice.shop
+                conversion.shop = self.shop
                 conversion.save()
 
                 transaction = {
@@ -1458,10 +1464,10 @@ class Payment(TransactionRequest):
 
     def under_amount(self) -> bool:
         shop_currency: ShopCurrency = ShopCurrency.objects.get(
-            shop=self.invoice.shop,
+            shop=self.shop,
             currency=self.currency,
         )
-        if not self.invoice.shop.auto_convert or not shop_currency.auto_convert:
+        if not self.shop.auto_convert or not shop_currency.auto_convert:
             return False
 
         min_amount = (
@@ -1475,39 +1481,42 @@ class Payment(TransactionRequest):
         return min_amount > self.amount
 
     def save(self, *args, **kwargs):
-        invoice: Invoice = self.invoice
         if self._state.adding:
-            shop_currency = self.invoice.shop.shopcurrency_set.get(currency__name=self.currency.name)
-
-            self.fixed_rate = invoice.fixed_rate
-            if not self.fixed_rate:
-                self.fee_paid_by_user = False
-            elif invoice.fee_paid_by_user:
+            currency: Currency = self.currency
+            if self.invoice:
+                invoice: Invoice = self.invoice
+                self.shop = invoice.shop
+                self.fixed_rate = invoice.fixed_rate
                 self.fee_paid_by_user = invoice.fee_paid_by_user
+                self.commission_paid_by_user = invoice.commission_paid_by_user
+                rate = invoice.currency.coin.price / currency.coin.price
+
+                self.rate = rate
+                base_amount = (
+                    (invoice.amount / (10 ** invoice.currency.coin.decimals))
+                    * 10 ** self.currency.coin.decimals
+                    * rate
+                )
             else:
+                base_amount = self.amount
+
+            self.underpaid_threshold = self.shop.underpaid_threshold
+            self.overpaid_threshold = self.shop.overpaid_threshold
+
+            if not self.fixed_rate and (self.fee_paid_by_user or self.commission_paid_by_user):
+                raise Exception
+
+            shop_currency = self.shop.shopcurrency_set.get(currency__name=self.currency.name)
+
+            if not self.fee_paid_by_user:
                 self.fee_paid_by_user = shop_currency.fee_paid_by_user
 
-            if invoice.commission_paid_by_user:
-                self.commission_paid_by_user = invoice.commission_paid_by_user
-            else:
+            if not self.commission_paid_by_user:
                 self.commission_paid_by_user = shop_currency.commission_paid_by_user
 
             # As the price of the coins changes a lot, we need this
             due_date = timezone.now() + timedelta(seconds=INVOICE_EXPIRATION)
             self.due_date = due_date
-
-            currency: Currency = self.currency
-            # We calculate exchange rate between invoice currency and payment
-            # currency and store it, because it is going to change over time.
-            rate = invoice.currency.coin.price / currency.coin.price
-            self.rate = rate
-
-            # This the base amount of the payment, without fee and commission
-            base_amount = (
-                (invoice.amount / (10 ** invoice.currency.coin.decimals))
-                * 10 ** self.currency.coin.decimals
-                * rate
-            )
 
             # Total payment amount is depend on who going to pay the fee
             decimal_diff = currency.coin.decimals - ROUND_DECIMAL
@@ -1517,12 +1526,12 @@ class Payment(TransactionRequest):
 
             # We have to consider exchange rate between native coin and coin
             # because "fee" currency is same as native coin
-            if self.invoice.fixed_rate:
+            if self.fixed_rate:
                 self.fee = (self.calculated_fee // denominator) * denominator
             else:
                 self.fee = 0
 
-            self.commission = base_amount * invoice.shop.commission_rate
+            self.commission = base_amount * self.shop.commission_rate
             # We include network fluctuate in commission
             self.commission += base_amount * currency.coin.fluctuate
 
@@ -1623,14 +1632,14 @@ class Payment(TransactionRequest):
             transaction_ = transaction_.first()
             InternalTransaction.add_deposit(
                 amount=(transaction_.amount - (self.fee + self.commission)),
-                shop=self.invoice.shop,
+                shop=self.shop,
                 currency=self.currency,
                 transaction=transaction_,
             )
 
             InternalTransaction.add_affiliate(
                 amount=self.commission,
-                shop=self.invoice.shop,
+                shop=self.shop,
                 transaction=transaction_,
             )
 
@@ -1652,10 +1661,10 @@ class Payment(TransactionRequest):
             deposit_count = deposits.aggregate(Count("block_date"))["block_date__count"]
 
             overpaid = self.received_amount > (
-                self.amount + (self.amount * self.invoice.overpaid_threshold)
+                self.amount + (self.amount * self.overpaid_threshold)
             )
             underpaid = self.received_amount < (
-                self.amount - (self.amount * self.invoice.underpaid_threshold)
+                self.amount - (self.amount * self.underpaid_threshold)
             )
             delayed = first_deposit_date > self.due_date
             multiple = deposit_count > 1
@@ -1675,12 +1684,6 @@ class Payment(TransactionRequest):
 
 
 class Withdrawal(TransactionRequest):
-    shop: ForeignKey[Shop] = ForeignKey(
-        to=Shop,
-        on_delete=RESTRICT,
-        related_name="withdrawals",
-        db_index=True,
-    )
     address: TextField[str] = TextField(unique=False, db_index=True)
     external_reference: TextField[str] = TextField(null=True)
     note: TextField[str] = TextField(null=True)
@@ -1799,7 +1802,7 @@ class Withdrawal(TransactionRequest):
 
     def accept(self, hot_wallet_address: str, hot_wallet_pk: str):
         if self.accepted_at:
-            raise WithdrawalAlreadyAccepted
+            raise AlreadyAccepted
 
         network_client: AsyncBlockchainClient = self.currency.network.async_blockchain_client
 
@@ -1840,12 +1843,6 @@ class Conversion(TransactionRequest):
         on_delete=RESTRICT,
         related_name="conversion",
         null=True,
-    )
-    shop: ForeignKey[Shop] = ForeignKey(
-        to=Shop,
-        on_delete=RESTRICT,
-        related_name="conversions",
-        db_index=True,
     )
     accepted_at: DateTimeField[datetime] = DateTimeField(null=True)
 

@@ -107,7 +107,7 @@ class WithdrawalNotFound(APIException):
 class TransferToBinanceNotFound(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "transfer to binance not found"
-    default_code = "ransfer_to_binance_not_found"
+    default_code = "transfer_to_binance_not_found"
 
 
 class PaymentNotConverted(APIException):
@@ -116,10 +116,10 @@ class PaymentNotConverted(APIException):
     default_code = "payment_mot_converted"
 
 
-class WithdrawalAlreadyAccepted(APIException):
+class AlreadyAccepted(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
-    default_detail = "Withdraw request is currently being processed"
-    default_code = "withdrawal_already_accepted"
+    default_detail = "request already accepted"
+    default_code = "already_accepted"
 
 
 class UnderMinimumAcceptedAmount(APIException):

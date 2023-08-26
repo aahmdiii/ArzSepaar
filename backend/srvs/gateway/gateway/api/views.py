@@ -106,6 +106,8 @@ from backend.srvs.gateway.gateway.api.serializers import (
     SelfAffiliateReferralFilterSerializer,
     SelfAffiliateReferralSerializer,
     SelfAffiliateStatsSerializer,
+    SelfGeneratePaymentResponseSerializer,
+    SelfGeneratePaymentSerializer,
     SelfGenerateReferralLinkSerializer,
     SelfInvoiceSerializer,
     SelfPaymentSerializer,
@@ -1343,6 +1345,41 @@ class SelfShopViewSet(
         result_serializer = ConversionSerializer(instance=conversion)
 
         return Response(status=HTTP_200_OK, data=result_serializer.data)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        url_path="generate-payment",
+        serializer_class=SelfGeneratePaymentSerializer,
+    )
+    def generate_payment(self, request: Request, pk):
+        shop = get_object_or_404(self.get_queryset(), pk=pk)
+        serializer = SelfGeneratePaymentSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+        currency: Currency = get_object_or_404(Currency, name=validated_data["currency"])
+
+        if currency.disable:
+            raise DisabledCoin(
+                "selected currency is disable please select another coin",
+            )
+        wallet = Payment.get_wallet(currency=currency)
+
+        payment = Payment(
+            shop=shop,
+            currency=currency,
+            private_key=wallet["private_key"],
+            address=wallet["address"],
+            type=TransactionRequest.Type.PAYMENT,
+            fixed_rate=validated_data["fixed_rate"],
+            fee_paid_by_user=validated_data["fee_paid_by_user"],
+            commission_paid_by_user=validated_data["commission_paid_by_user"],
+            amount=int(validated_data["amount"] * 10 ** currency.coin.decimals),
+        )
+        payment.save()
+
+        serializer = SelfGeneratePaymentResponseSerializer(instance=payment)
+        return Response(serializer.data)
 
 
 # endregion

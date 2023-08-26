@@ -15,7 +15,7 @@ from backend.srvs.gateway.gateway.api.exceptions import (
     InvalidCurrency,
     InvalidTransactionHash,
     MultipleDeposit,
-    WithdrawalAlreadyAccepted,
+    AlreadyAccepted,
 )
 from backend.srvs.gateway.gateway.api.models import (
     BankDeposit,
@@ -238,11 +238,13 @@ class PaymentAdmin(admin.ModelAdmin):
     repay_link.short_description = "Repay"
 
     def invoice_link(self, obj):
-        return format_html(
-            f'<a href="/admin/api/invoice/{obj.invoice.pk}/">'
-            f'{obj.invoice}'
-            f'</a>',
-        )
+        if obj.invoice:
+            return format_html(
+                f'<a href="/admin/api/invoice/{obj.invoice.pk}/">'
+                f'{obj.invoice}'
+                f'</a>',
+            )
+        return None
 
     invoice_link.short_description = "Invoice"
 
@@ -391,7 +393,7 @@ class ConversionAdmin(admin.ModelAdmin):
                     "Withdraw Request Submitted",
                 )
                 return HttpResponseRedirect(request.get_full_path())
-            except ConversionAlreadyAccepted as e:
+            except AlreadyAccepted as e:
                 messages.warning(request, str(e))
             except Exception as e:
                 messages.error(request, str(e))
@@ -522,7 +524,7 @@ class WithdrawalAdmin(admin.ModelAdmin):
                     "Withdraw Request Submitted",
                 )
                 return HttpResponseRedirect(request.get_full_path())
-            except WithdrawalAlreadyAccepted as e:
+            except AlreadyAccepted as e:
                 messages.warning(request, str(e))
             except Exception as e:
                 messages.error(request, str(e))
@@ -583,7 +585,7 @@ class NetworkAdmin(admin.ModelAdmin):
                 network.buy(amount=float(request.POST["amount"]))
                 self.message_user(request, f"Bank Deposit Request for [{network.name}] Submitted")
                 return HttpResponseRedirect(request.get_full_path())
-            except WithdrawalAlreadyAccepted as e:
+            except AlreadyAccepted as e:
                 messages.warning(request, str(e))
             except Exception as e:
                 messages.error(request, str(e))
