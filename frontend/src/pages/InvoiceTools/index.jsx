@@ -13,7 +13,7 @@ import {
   Typography,
   Button,
   IconButton,
-  useMediaQuery,
+  useMediaQuery, CircularProgress,
 } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { styled, useTheme } from '@mui/material/styles';
@@ -380,8 +380,18 @@ export default function InvoiceTools() {
                             getEndDate(),
                           )
                         }
+                        disabled={loading}
                       >
-                        {t('global.apply')}
+                        {
+                          loading
+                            ? (
+                              <CircularProgress color="inherit" size={25} />
+                            ) : (
+                              <Typography>
+                                {t('global.apply')}
+                              </Typography>
+                            )
+                        }
                       </Button>
                       <Button variant="text" onClick={handleMenuClick}>
                         {t('global.export')}
@@ -413,7 +423,12 @@ export default function InvoiceTools() {
                     <StyledResult sx={{ display: isMobile ? 'none' : 'flex' }}>
                       {t('global.resultFound')}
                       &nbsp;
-                      {listTable?.data.count}
+                      {
+                        loading && (
+                          <CircularProgress color="inherit" size={15} />
+                        )
+                      }
+                      <Typography>{listTable?.data.count}</Typography>
                       <IconButton
                         disableRipple
                         sx={{ padding: 0 }}

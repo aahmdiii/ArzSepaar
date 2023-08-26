@@ -24,6 +24,9 @@
     @include small-down {
       width: 100%;
     }
+    @include small-only {
+      width: 100%;
+    }
     @include smallMedium;
 
     text-align: left;
@@ -50,7 +53,7 @@
   }
 
   .cardWrapper {
-    @include small-only {
+    @include extra-small {
       flex-direction: column;
       .button {
         width: 50%;
@@ -58,6 +61,13 @@
       }
     }
     @include small-down {
+      flex-wrap: wrap;
+      .button {
+        width: 100%;
+        text-align: left;
+      }
+    }
+    @include small-only {
       flex-wrap: wrap;
       .button {
         width: 100%;
@@ -137,5 +147,14 @@
 }
 
 .toastContainer {
-  width: 30%;
+  @include small-down {
+    width: 100%;
+  }
+  @include extra-small {
+    width: 100%;
+  }
+  @include small-only {
+    width: 70%;
+  }
+  width: 35%;
 }

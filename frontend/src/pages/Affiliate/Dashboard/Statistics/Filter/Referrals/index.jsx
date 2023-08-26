@@ -8,7 +8,12 @@ import { LEVEL } from '../../../../../../configs/consts';
 import { shopsApi } from '../../../../../../services/_shops';
 
 export default function Referrals({
-  setInputValues, inputValues, url, closeFilter, totalCount,
+  setInputValues,
+  inputValues,
+  url,
+  closeFilter,
+  totalCount,
+  loading,
 }) {
   const { t } = useTranslation();
   const handleInputChange = (inputName, value) => {
@@ -69,6 +74,7 @@ export default function Referrals({
       fileNme="Referrals"
       closeFilter={closeFilter}
       totalCount={totalCount}
+      applyLoading={loading}
     >
       <Box display="flex" width="100%">
         <Box width="30%">

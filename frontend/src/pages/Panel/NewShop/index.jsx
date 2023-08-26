@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@mui/material';
+import { Button, CircularProgress, Typography } from '@mui/material';
 import PropTypes from 'prop-types';
 import { toast } from 'react-toastify';
 import { useDispatch } from 'react-redux';
@@ -25,7 +25,10 @@ export default function NewShop({ setIsOpen, open }) {
 
   const { t } = useTranslation();
   const { mutate: getShops } = shopsApi.useGetShops();
-  const { mutate: createWithPassword } = shopsApi.useCreateWithPassword();
+  const {
+    mutate: createWithPassword,
+    isLoading: createWithPasswordLoading,
+  } = shopsApi.useCreateWithPassword();
 
   const AddShopHandler = () => {
     if (isLocked) return;
@@ -69,8 +72,12 @@ export default function NewShop({ setIsOpen, open }) {
           <div className={styles.caption}>{t('global.NewShopWillBeAdded')}</div>
           <InputField value={shopNameValue} setValue={setShopNameValue} placeholder={t('global.shopName')} style={{ marginBottom: 10 }} />
           <InputField value={shopPassword} setValue={setShopPassword} placeholder={t('global.currentPassword')} isPassword />
-          <Button variant="contained" color="greenBtn" onClick={AddShopHandler}>
-            {t('account.createShop')}
+          <Button variant="contained" color="greenBtn" onClick={AddShopHandler} disabled={createWithPasswordLoading}>
+            {
+              createWithPasswordLoading
+                ? <CircularProgress color="inherit" size={25} />
+                : <Typography>{t('account.createShop')}</Typography>
+            }
           </Button>
         </div>
       </Modal>

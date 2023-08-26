@@ -11,6 +11,7 @@ export default function Income({
   url,
   closeFilter,
   totalCount,
+  loading,
 }) {
   const { t } = useTranslation();
   const handleInputChange = (inputName, value) => {
@@ -71,6 +72,7 @@ export default function Income({
       fileNme="Incomes"
       closeFilter={closeFilter}
       totalCount={totalCount}
+      applyLoading={loading}
     >
       <Box display="flex" width="100%">
         <Box width="30%">

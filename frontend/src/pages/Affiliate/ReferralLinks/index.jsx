@@ -9,7 +9,7 @@ import {
   FilledInput,
   InputLabel,
   FormControl,
-  Stack,
+  Stack, CircularProgress,
 } from '@mui/material';
 import Pagination from '@mui/material/Pagination';
 import { toast } from 'react-toastify';
@@ -124,7 +124,10 @@ export default function ReferralLinks() {
     icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
   });
 
-  const { mutate: generateReferrals } = shopsApi.usePostGenerateReferrals();
+  const {
+    mutate: generateReferrals,
+    isLoading: generateLoading,
+  } = shopsApi.usePostGenerateReferrals();
 
   function setData() {
     generateReferrals({
@@ -295,8 +298,13 @@ export default function ReferralLinks() {
                   variant="contained"
                   size="large"
                   onClick={() => setData()}
+                  disabled={generateLoading}
                 >
-                  {t('affiliate.createLink')}
+                  {
+                    generateLoading
+                      ? <CircularProgress color="inherit" size={25} />
+                      : <Typography>{t('affiliate.createLink')}</Typography>
+                  }
                 </Button>
                 <Button
                   variant="text"

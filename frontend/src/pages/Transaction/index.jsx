@@ -108,7 +108,7 @@ export default function TransactionTable() {
     return moment(date[0].endDate).format('YYYY-MM-DDTHH:MM:SS.mmmmmmZ');
   };
 
-  const getEndDate = () => moment(date[0].endDate).format('YYYY-MM-DDTHH:MM:SS.mmmmmmZ');
+  const getEndDate = () => moment(date[0].endDate).format('YYYY-MM-DDT23:59:59.59');
 
   const dateOnAcceptHandleDatePicker = () => {
     setDatePickerModalShow(false);
@@ -331,6 +331,7 @@ export default function TransactionTable() {
               'paidByUser',
             )}
             totalCount={transactionLists?.data.count}
+            applyLoading={loading}
           >
             <Grid container spacing={2}>
               <CustomInput

@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
+import {
+  Button, CircularProgress, Typography,
+} from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import PropTypes from 'prop-types';
 import { useDispatch } from 'react-redux';
 import { setDefault, setShops } from '../../../../redux/app.slice';
-import Button from '../../../../components/Button';
 import InputField from '../../../../components/InputField';
 import Modal from '../../../Panel/Modal';
 import styles from './index.module.scss';
@@ -35,8 +37,10 @@ export default function WithInputPopup({
   };
 
   const { t } = useTranslation();
-  const { mutate: updateWithPasswordShops } = shopsApi.useUpdatePasswordShop();
-
+  const {
+    mutate: updateWithPasswordShops,
+    isLoading: updateWithPasswordShopsLoading,
+  } = shopsApi.useUpdatePasswordShop();
   const onStatusChange = () => {
     if (isLocked) return;
     setLock(true);
@@ -85,7 +89,15 @@ export default function WithInputPopup({
             placeholder={placeholder}
           />
           <InputField value={shopPassword} setValue={setShopPassword} placeholder={t('global.currentPassword')} isPassword />
-          <Button fill title="Submit" style={{ marginTop: 20 }} onClick={onStatusChange} />
+          <Button variant="contained" color="greenBtn" onClick={onStatusChange} disabled={updateWithPasswordShopsLoading}>
+            {
+              updateWithPasswordShopsLoading
+                ? <CircularProgress color="inherit" size={25} />
+                : (
+                  <Typography>{t('account.submit')}</Typography>
+                )
+            }
+          </Button>
         </div>
       </Modal>
     </div>

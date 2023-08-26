@@ -1,6 +1,11 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button, TextField } from '@mui/material';
+import {
+  Button,
+  CircularProgress,
+  TextField,
+  Typography,
+} from '@mui/material';
 import { useSelector } from 'react-redux';
 import { toast } from 'react-toastify';
 import { debounce } from 'lodash';
@@ -24,7 +29,7 @@ export default function GeneralSettings() {
   const [fiat, setFiat] = useState();
   const [APIKeyPopup, showApiKeyPopup] = useState(false);
   const { mutate: getProfileInfo, data: profile } = shopsApi.useGetProfile();
-  const { mutate: generateReferrals } = shopsApi.useGenerateToken();
+  const { mutate: generateReferrals, isLoading: loading } = shopsApi.useGenerateToken();
   const { t } = useTranslation();
   useEffect(() => {
     getProfileInfo();
@@ -165,8 +170,13 @@ export default function GeneralSettings() {
             color="greenBtn"
             onClick={() => showApiKeyPopup(true)}
             sx={{ display: { xs: 'none', lg: 'block' }, marginLeft: '10px' }}
+            disabled={loading}
           >
-            {t('setting.createNewKey')}
+            {
+              loading
+                ? <CircularProgress color="inherit" size={25} />
+                : <Typography>{t('setting.createNewKey')}</Typography>
+            }
           </Button>
         </div>
         <button
@@ -185,8 +195,13 @@ export default function GeneralSettings() {
           color="greenBtn"
           onClick={() => showApiKeyPopup(true)}
           sx={{ display: { xs: 'block', lg: 'none' } }}
+          disabled={loading}
         >
-          {t('setting.createNewKey')}
+          {
+            loading
+              ? <CircularProgress color="inherit" size={25} />
+              : <Typography>{t('setting.createNewKey')}</Typography>
+          }
         </Button>
       </ContainerBox>
       {urlPopup && (

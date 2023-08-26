@@ -26,5 +26,11 @@
 }
 
 .toastContainer {
-  width: 30%;
+  @include small-down {
+    width: 100%;
+  }
+  @include small-only {
+    width: 70%;
+  }
+  width: 40%;
 }

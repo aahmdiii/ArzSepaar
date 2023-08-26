@@ -79,6 +79,7 @@
   @include small-down {
     @include xxSmallBold;
   }
+  word-break: break-all;
 }
 
 .shopIDAction{

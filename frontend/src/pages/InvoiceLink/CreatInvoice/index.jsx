@@ -1,6 +1,10 @@
 import React, { useEffect, useReducer, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@mui/material';
+import {
+  Button,
+  Typography,
+  CircularProgress, Box,
+} from '@mui/material';
 import PropTypes from 'prop-types';
 import { toast } from 'react-toastify';
 import style from './index.module.scss';
@@ -59,7 +63,10 @@ export default function CreateInvoice({ setOpen }) {
       setCheckedFix(!checkedFix);
     }
   }, [checkedFee]);
-  const { mutate: generateCreatInvoice } = shopsApi.usePostGenerateInvoice();
+  const {
+    mutate: generateCreatInvoice,
+    isLoading: generateLoading,
+  } = shopsApi.usePostGenerateInvoice();
   function invoice() {
     if (locked) return;
     generateCreatInvoice(
@@ -189,14 +196,22 @@ export default function CreateInvoice({ setOpen }) {
             checked={checkedCommission}
           />
         </div>
-        <div className={style.buttons}>
-          <Button variant="contained" color="greenBtn" onClick={() => { invoice(); }}>
-            {t('invoiceTools.createInvoiceLink')}
+        <Box display="flex" gap={1}>
+          <Button variant="contained" color="greenBtn" onClick={() => { invoice(); }} disabled={generateLoading}>
+            {
+              generateLoading
+                ? (
+                  <CircularProgress color="inherit" size={25} />
+                )
+                : (
+                  <Typography>{t('invoiceTools.createInvoiceLink')}</Typography>
+                )
+            }
           </Button>
           <Button variant="text" type="button" onClick={() => setOpen(false)}>
             {t('global.cancel')}
           </Button>
-        </div>
+        </Box>
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@mui/material';
+import { Button, CircularProgress, Typography } from '@mui/material';
 import { ToastContainer, toast } from 'react-toastify';
 import InputField from '../../../components/InputField';
 import Modal from '../../Panel/Modal';
@@ -37,7 +37,10 @@ export default function General() {
     password = p;
   };
 
-  const { mutate: updateWithPassword } = shopsApi.useUpdatePassword();
+  const {
+    mutate: updateWithPassword,
+    isLoading: updateWithPasswordLoading,
+  } = shopsApi.useUpdatePassword();
 
   const onEditHandler = () => {
     if (locked) return;
@@ -150,8 +153,12 @@ export default function General() {
             />
             )}
             <InputField value="" setValue={setPassword} placeholder={t('global.currentPassword')} isPassword />
-            <Button variant="contained" color="greenBtn" onClick={onEditHandler}>
-              {t('account.save')}
+            <Button variant="contained" color="greenBtn" onClick={onEditHandler} disabled={updateWithPasswordLoading}>
+              {
+                updateWithPasswordLoading
+                  ? <CircularProgress color="inherit" size={25} />
+                  : <Typography>{t('account.save')}</Typography>
+              }
             </Button>
           </div>
         </Modal>

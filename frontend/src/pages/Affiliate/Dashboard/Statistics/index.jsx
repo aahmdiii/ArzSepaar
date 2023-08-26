@@ -150,6 +150,7 @@ export default function Statistics() {
             closeFilter={() => { closeFilterIncome('reference', 'email'); }}
             totalCount={totalCount}
             listIncomes={listIncome?.data.results}
+            loading={incomeLoading}
           />
           <div>
             <TableDataIncome listIncomes={listIncome?.data.results} />
@@ -181,6 +182,7 @@ export default function Statistics() {
             )}
             closeFilter={() => { closeFilterReferral('level', 'referralsEmail'); }}
             totalCount={totalCountReferral}
+            loading={referralLoading}
           />
           <TableReferrals listReferrals={listReferral?.data.results} />
           {listReferral?.data.count === 0 && !referralLoading && (

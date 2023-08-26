@@ -10,7 +10,7 @@ import {
   MenuItem,
   Button,
   IconButton,
-  useMediaQuery,
+  useMediaQuery, CircularProgress,
 } from '@mui/material';
 import { styled, useTheme } from '@mui/material/styles';
 import PropTypes from 'prop-types';
@@ -42,6 +42,7 @@ export default function FilterContainer({
   dataForDownload,
   dataForDownloadPdf,
   isLoadingPdf,
+  applyLoading,
 }) {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -76,9 +77,16 @@ export default function FilterContainer({
             }}
           >
             <div>
-              <div style={{ display: 'flex' }}>
-                <Button variant="outlined" onClick={url}>
-                  <Typography variant="smallMedium">{t('global.apply')}</Typography>
+              <Box style={{ display: 'flex' }} gap={1}>
+                <Button variant="outlined" onClick={url} id="apply" disabled={applyLoading}>
+                  {
+                    applyLoading
+                      ? (
+                        <CircularProgress color="inherit" size={25} />
+                      ) : (
+                        <Typography variant="smallMedium">{t('global.apply')}</Typography>
+                      )
+                  }
                 </Button>
                 <Button variant="text" onClick={openExport} style={{ border: 'none' }}>
                   {t('global.export')}
@@ -106,12 +114,16 @@ export default function FilterContainer({
                     />
                   </MenuItem>
                 </Menu>
-              </div>
+              </Box>
             </div>
             <StyledResult sx={{ display: isMobile ? 'none' : 'flex' }}>
               {t('global.resultFound')}
               &nbsp;
-              {totalCount}
+              {
+                applyLoading
+                  ? <CircularProgress color="inherit" size={15} />
+                  : <Typography>{totalCount}</Typography>
+              }
               <IconButton disableRipple onClick={closeFilter} sx={{ padding: 0 }}>
                 <IconClose width="15px" fill={colors.green800} />
               </IconButton>

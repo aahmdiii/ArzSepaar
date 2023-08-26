@@ -113,6 +113,17 @@ export default function AutoConvert() {
       onSuccess: () => {
         setStatus(!status);
         getShopDefault();
+        toast.success('Auto convert is enabled');
+      },
+      onError: (error) => {
+        if (error.response.data.detail) {
+          toast.error(error.response.data.detail);
+        } else {
+          Object.keys(error.response.data).forEach((key) => {
+            const errors = `${key.charAt(0).toUpperCase() + key.slice(1)}: ${error.response.data[key][0]}`;
+            toast.error(errors);
+          });
+        }
       },
     });
   };

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   Box,
-  Button,
+  Button, CircularProgress,
   Divider,
   Skeleton,
   Typography,
@@ -23,7 +23,10 @@ export default function Convert({ setOpen }) {
   const [availableCoin, setAvailableCoin] = useState(0);
   const [priceAvailable, setPriceAvailable] = useState();
   const [price, setPrice] = useState();
-  const { mutate: postGenerateConversion } = shopsApi.useGenerateConversion();
+  const {
+    mutate: postGenerateConversion,
+    isLoading: generateLoading,
+  } = shopsApi.useGenerateConversion();
   const { mutate: getCurrencies } = shopsApi.useGetCurrencies();
   const { mutate: getBalance, data: balance } = shopsApi.useGetBalance();
 
@@ -283,10 +286,16 @@ export default function Convert({ setOpen }) {
               )
           }
           <Box>
-            <Button variant="contained" color="greenBtn" onClick={() => generateConversion()}>
-              <Typography variant="smallMedium">
-                {t('wallet.createRequest')}
-              </Typography>
+            <Button variant="contained" color="greenBtn" onClick={() => generateConversion()} disabled={generateLoading}>
+              {
+                generateLoading
+                  ? <CircularProgress color="inherit" size={25} />
+                  : (
+                    <Typography variant="smallMedium">
+                      {t('wallet.createRequest')}
+                    </Typography>
+                  )
+              }
             </Button>
           </Box>
         </Box>

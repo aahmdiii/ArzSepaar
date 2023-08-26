@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button, Typography } from '@mui/material';
+import { Button, CircularProgress, Typography } from '@mui/material';
 import ContainerBox from '../../../components/ContainerBox';
 import Table from './Table';
 import styles from './index.module.scss';
@@ -28,7 +28,11 @@ export default function Security() {
         id="password"
       >
         <Button variant="outlined" color="greenBtn" onClick={changePassPage}>
-          {t('account.changePassword')}
+          {
+            loading
+              ? <CircularProgress color="inherit" size={25} />
+              : <Typography>{t('account.changePassword')}</Typography>
+          }
         </Button>
       </ContainerBox>
       <div className={styles.sessions}>

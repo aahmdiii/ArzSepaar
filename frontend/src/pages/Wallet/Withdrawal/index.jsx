@@ -6,7 +6,7 @@ import {
   Divider,
   Typography,
   TextField,
-  Skeleton,
+  Skeleton, CircularProgress,
 } from '@mui/material';
 import { toast, ToastContainer } from 'react-toastify';
 import { ReactComponent as ArrowLeft } from '../../../media/svg/arrow-left.svg';
@@ -29,7 +29,10 @@ export default function Withdrawal({ setOpenWithdrawal }) {
   });
   const [price, setPrice] = useState();
   const [priceAvailable, setPriceAvailable] = useState();
-  const { mutate: postGenerateWithdraw } = shopsApi.useGenerateWithdraw();
+  const {
+    mutate: postGenerateWithdraw,
+    isLoading: generateLoading,
+  } = shopsApi.useGenerateWithdraw();
   const { mutate: getCurrencies } = shopsApi.useGetCurrencies();
   const { mutate: getBalance, data: balance } = shopsApi.useGetBalance();
   const notifyToast = (title, status = true) => {
@@ -278,10 +281,16 @@ export default function Withdrawal({ setOpenWithdrawal }) {
               )
           }
           <Box>
-            <Button variant="contained" color="greenBtn" onClick={() => generateWithdraw()}>
-              <Typography variant="smallMedium">
-                {t('global.withdrawal')}
-              </Typography>
+            <Button variant="contained" color="greenBtn" onClick={() => generateWithdraw()} disabled={generateLoading}>
+              {
+                generateLoading
+                  ? <CircularProgress color="inherit" size={25} />
+                  : (
+                    <Typography variant="smallMedium">
+                      {t('global.withdrawal')}
+                    </Typography>
+                  )
+              }
             </Button>
           </Box>
         </Box>
