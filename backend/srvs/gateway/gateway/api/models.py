@@ -1641,7 +1641,7 @@ class Payment(TransactionRequest):
         deposits = self.transactions.filter(
             type__in=(Transaction.Type.DEPOSIT, Transaction.Type.MANUAL_TRANSFER),
         )
-        if self.received_amount:
+        if self.rejected_at:
             self.status = TransactionRequest.Status.REJECTED
         elif not self.confirmed_at and deposits.exists():
             self.status = TransactionRequest.Status.CONFIRMING
