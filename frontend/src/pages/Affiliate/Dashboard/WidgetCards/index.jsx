@@ -39,11 +39,11 @@ export default function WidgetCards({ data, loading }) {
     <button
       className={styles.linkSection}
       type="button"
-      onClick={() => copyToClipboard(`${process.env.REACT_APP_AUTH}${data?.referral_link}`, t('affiliate.link'))}
+      onClick={() => copyToClipboard(`${process.env.REACT_APP_AUTH}ref/${data?.referral_link}/`, t('affiliate.link'))}
       id="referralLink"
     >
       {process.env.REACT_APP_AUTH}
-      {data?.referral_link}
+      {`ref/${data?.referral_link}/`}
     </button>
   );
   useEffect(() => {

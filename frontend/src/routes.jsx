@@ -43,7 +43,16 @@ export default function Router() {
 
   if (errorStatus === 403) {
     return <PageNotFound statusError={errorStatus} messageError="Please Login." />;
-  } if (!shops) {
+  }
+  if (errorStatus
+    && errorStatus !== 400
+    && errorStatus !== 403
+    && errorStatus !== 404
+    && errorStatus !== 409
+  ) {
+    return <PageNotFound statusError={errorStatus} messageError="Please Login." />;
+  }
+  if (!shops) {
     return <ActivityIndicator />;
   }
 
@@ -57,7 +66,7 @@ export default function Router() {
         { path: '404/', element: <PageNotFound messageError="Pagee not found." /> },
         { path: 'account/', element: <PanelContentAccount /> },
         { path: 'analytics/', element: <Analytics /> },
-        { path: 'invoices_tools/', element: <InvoicesTools /> },
+        { path: 'invoices-tools/', element: <InvoicesTools /> },
         { path: 'transactions/', element: <TransactionTable /> },
         { path: 'setting/', element: <PanelContentSettings /> },
         { path: 'start/', element: <Start /> },

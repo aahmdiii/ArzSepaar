@@ -29,8 +29,7 @@ function newShop(name, password, text, type) {
 }
 
 newShop('shopSuccessful', 'max', 'New shop added');
-newShop('shopError', '123', 'Can\'t add new shop. Try again!', 'error');
-newShop('shopErrorWithoutPass', '', 'Enter password', 'error');
+newShop('shopError', '123', 'This action needs your valid password to be performed. Invalid password.', 'error');
 
 function editShop(name, password, text, type) {
   test(name, async ({ page }) => {

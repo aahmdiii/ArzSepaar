@@ -38,7 +38,7 @@ const fieldOrder = [
   'reference',
   'id',
   'order_id',
-  'description',
+  'order_description',
   'amount',
   'created_at',
   'modified_at',
@@ -82,7 +82,7 @@ export default function InvoiceTools() {
     fee_paid_by_user: t('invoiceTools.feePaidUser'),
     commission_paid_by_user: t('invoiceTools.CommissionPaidUser'),
     order_id: t('global.orderId'),
-    description: t('invoiceTools.orderDescriptions'),
+    order_description: t('invoiceTools.orderDescriptions'),
     reference: t('invoiceTools.invoiceReference'),
   };
   const [date, setDate] = useState([{

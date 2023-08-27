@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@mui/material';
+import { Button, CircularProgress } from '@mui/material';
 import { useSelector, useDispatch } from 'react-redux';
-import { ToastContainer } from 'react-toastify';
+import { toast, ToastContainer } from 'react-toastify';
 import { setDefault } from '../../../redux/app.slice';
 import { ReactComponent as CheckCircle } from '../../../media/svg/circle-check-solid.svg';
 import ToggleSwitch from '../../Panel/PanelContent/ToggleSwitch';
@@ -20,12 +20,14 @@ export default function AccountShop() {
   const [changeName, setChangeName] = useState(false);
   const { defaultShop } = useSelector((state) => state.app);
   const { t } = useTranslation();
-
   const addNewShop = () => {
     setNewShopModalIsOpen(true);
   };
 
-  const { mutate: getDefault } = shopsApi.useGetDefault();
+  const {
+    mutate: defaultShopUpdate,
+    isLoading: defaultLoading,
+  } = shopsApi.useDefaultShop();
   const changeStatus = (i, editName = false) => {
     if (editName) setChangeName(true);
     setSelectedShop(i);
@@ -33,8 +35,15 @@ export default function AccountShop() {
   };
 
   const setDefaultShop = (shop) => {
-    getDefault();
-    dispatch(setDefault(shop));
+    defaultShopUpdate({}, {
+      onSuccess: () => {
+        toast.success(`${t('message.Default shop is changed')}`);
+        dispatch(setDefault(shop));
+      },
+      onError: () => {
+        toast.error(`${t('message.Default shop isn\'t changed, please try again!')}`);
+      },
+    });
   };
 
   useEffect(() => {
@@ -67,12 +76,16 @@ export default function AccountShop() {
             {
               (i?.id !== defaultShop.id)
               && (
-                <input
-                  id={i.id}
-                  className={styles.checkCircleEmpty}
-                  onClick={() => setDefaultShop(i)}
-                  type="button"
-                />
+                defaultLoading
+                  ? <CircularProgress color="success" size={20} sx={{ marginLeft: '5px' }} />
+                  : (
+                    <input
+                      id={i.id}
+                      className={styles.checkCircleEmpty}
+                      onClick={() => setDefaultShop(i)}
+                      type="button"
+                    />
+                  )
               )
             }
           </div>

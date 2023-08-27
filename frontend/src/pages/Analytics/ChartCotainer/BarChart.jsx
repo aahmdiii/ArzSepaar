@@ -1,12 +1,17 @@
 import React from 'react';
 import ReactEcharts from 'echarts-for-react';
 import PropTypes from 'prop-types';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { useTheme } from '@mui/material/styles';
 
 export default function BarChart({ xAxis, yAxis }) {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+
   const options = {
     grid: {
       show: true,
-      width: '85%',
+      width: isMobile ? '77%' : '85%',
       height: '80%',
       top: '10%',
       left: '5%',
@@ -19,22 +24,23 @@ export default function BarChart({ xAxis, yAxis }) {
       },
     },
     xAxis: {
+      show: !isMobile,
       data: xAxis,
     },
-    yAxis: {
-      splitNumber: 10,
-      axisLabel: {
-        formatter: '{value} $',
+    yAxis:
+      {
+        splitNumber: 10,
+        axisLabel: {
+          formatter: isMobile ? null : '{value} $',
+        },
+        position: 'right',
       },
-      position: 'right',
-    },
     series: [{
       name: yAxis,
       type: 'bar',
       data: yAxis,
       barWidth: '15px',
       itemStyle: {
-        barWidth: '8%',
         color: '#A5E6A7',
         borderType: 'dashed',
         barBorderRadius: [5, 5, 0, 0],

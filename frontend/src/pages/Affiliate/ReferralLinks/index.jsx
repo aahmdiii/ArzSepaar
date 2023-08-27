@@ -174,10 +174,10 @@ export default function ReferralLinks() {
                 <button
                   type="button"
                   className={styles.detailValue}
-                  onClick={() => (titles[field].toLowerCase() === 'link') && copyToClipBoard(indexed.link)}
+                  onClick={() => (titles[field].toLowerCase() === 'link') && copyToClipBoard(indexed.slug)}
                 >
                   {process.env.REACT_APP_AUTH}
-                  {indexed[field]}
+                  {`ref/${indexed[field]}/`}
                 </button>
                 {(titles[field] === 'link' || titles[field] === 'Link') && <CopyIcon height="20px" width="50px" opacity="0.5" />}
               </>

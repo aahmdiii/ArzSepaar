@@ -7,15 +7,11 @@ import { useDispatch } from 'react-redux';
 import { setShops } from '../../../redux/app.slice';
 import 'react-toastify/dist/ReactToastify.min.css';
 import CompletedImg from '../../../media/png/check-mark.png';
-import InCompletedImg from '../../../media/png/uncheck-mark.png';
 import styles from './index.module.scss';
 import InputField from '../../../components/InputField';
 import Modal from '../Modal';
 import { shopsApi } from '../../../services/_shops';
-
-const notify = (title = 'New shop added', status = true) => toast(title, {
-  icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
-});
+import UnCompletedImg from '../../../media/png/uncheck-mark.png';
 
 export default function NewShop({ setIsOpen, open }) {
   const dispatch = useDispatch();
@@ -30,36 +26,44 @@ export default function NewShop({ setIsOpen, open }) {
     isLoading: createWithPasswordLoading,
   } = shopsApi.useCreateWithPassword();
 
+  const notify = (title = 'New invoice added', status = true) => {
+    if (status) {
+      toast.success(title, {
+        icon: <img src={status ? CompletedImg : UnCompletedImg} alt="checkMark" />,
+      });
+    } else {
+      toast.error(title, {
+        icon: <img src={status ? CompletedImg : UnCompletedImg} alt="checkMark" />,
+      });
+    }
+  };
+
   const AddShopHandler = () => {
     if (isLocked) return;
-    if (shopNameValue === '') {
-      notify(`${t('message.Shop name is empty')}`, false);
-      return;
-    }
-    if (shopPassword === '') {
-      notify(`${t('message.Enter password')}`, false);
-      return;
-    }
-
-    setLock(true);
     const sendData = {
       name: shopNameValue,
       password: shopPassword,
     };
     createWithPassword(sendData, {
       onSuccess: () => {
-        notify(t('message.New shop added'));
         getShops({}, {
           onSuccess: (response) => {
+            notify(t('message.New shop added'));
             dispatch(setShops(response.data.results));
             setLock(false);
             setIsOpen(false);
           },
         });
       },
-      onError: () => {
-        notify('Can\'t add new shop. Try again!', false);
-        setLock(false);
+      onError: (error) => {
+        console.log(error.response.data);
+        if (error.response.data.detail) {
+          notify(error.response.data.detail, false);
+        } else {
+          Object.keys(error.response.data).forEach((key) => {
+            notify(`${key} ${error.response.data[key][0]}`, false);
+          });
+        }
       },
     });
   };

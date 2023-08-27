@@ -169,6 +169,7 @@ export default function Convert({ setOpen }) {
                       {validatePrice(availableCoin?.balance)}
                       &nbsp;
                       {conversionData.currency.currency_name}
+                      &nbsp;
                       ≈
                       &nbsp;
                       {validatePrice(priceAvailable)}

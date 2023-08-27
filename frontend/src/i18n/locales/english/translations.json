@@ -286,7 +286,7 @@
   },
   "setting": {
     "shopSettings": "Shop settings",
-    "changeYourShopName": "Here you can change your shop name and its profile picture",
+    "changeYourShopName": "Here you can change your shop name",
     "nameShownInYourAccount": "This name will be only shown in your account",
     "callbackURL": "Callback URL",
     "URLWillBeCalled": "This is a URL that will be called every time an invoice is updated",
@@ -364,7 +364,9 @@
     "New Referral link was successfully created": "New referral link was successfully created",
     "Your convert has been sent": "Your convert has been sent",
     "amount__A valid number is required.": "Quantity: A valid number is required.",
-    "New shop added": "New shop added"
+    "New shop added": "New shop added",
+    "Default shop is changed": "Default shop is changed",
+    "Default shop isn't changed, please try again!": "Default shop isn't changed, please try again!"
   },
   "sidebar": {
     "start": "Start",

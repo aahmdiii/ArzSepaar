@@ -170,9 +170,13 @@ export default function Withdrawal({ setOpenWithdrawal }) {
                     <Typography variant="xxSmallMedium" color="grayText.secondary">
                       {t('wallet.available')}
                       :
+                      &nbsp;
                       {validatePrice(availableCoin?.balance)}
+                      &nbsp;
                       {withdrawData.currency.currency_name}
+                      &nbsp;
                       ≈
+                      &nbsp;
                       {validatePrice(priceAvailable)}
                       $
                     </Typography>
@@ -209,9 +213,12 @@ export default function Withdrawal({ setOpenWithdrawal }) {
                   <Typography variant="xxSmallMedium" color="grayText.secondary">
                     {t('wallet.networkFee')}
                     :
+                    &nbsp;
                     {withdrawData.currency.currency_fee}
+                    &nbsp;
                     {withdrawData.currency.currency_name}
                     (
+                    &nbsp;
                     {price}
                     $
                     )
@@ -247,9 +254,12 @@ export default function Withdrawal({ setOpenWithdrawal }) {
                 <Typography variant="xxSmallSemiBold" color="grayText.secondary" marginTop="5px">
                   {t('wallet.networkFee')}
                   :
+                  &nbsp;
                   {withdrawData.currency.currency_fee}
+                  &nbsp;
                   {withdrawData.currency.currency_name}
                   (
+                  &nbsp;
                   {price}
                   $
                   )

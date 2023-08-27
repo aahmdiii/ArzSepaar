@@ -50,7 +50,14 @@ export const shopsApi = {
     onError: (error) => error,
   }),
   useGetReferralLinks: () => useMutation('getReferralsLink', ({ params } = {}) => API_SERVICE.get(urlServiceShops('referral-links'), { params })),
-  useGetDefault: () => useMutation('getDefault', () => API_SERVICE.get(urlServiceShops('default'))),
+  useDefaultShop: () => useMutation(
+    'defaultShopUpdate',
+    () => API_SERVICE.post(urlServiceShops('default')),
+    {
+      onSuccess: (data) => data,
+      onError: (error) => error,
+    },
+  ),
   useGetSessions: () => useMutation('getSessions', () => API_SERVICE.get(`${baseUrl}sessions/?shop=${getShopId()}`), {
     onSuccess: (data) => data,
     onError: (error) => error,

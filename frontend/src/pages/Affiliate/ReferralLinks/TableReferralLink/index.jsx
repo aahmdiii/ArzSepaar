@@ -64,7 +64,7 @@ export default function TableReferralLink({ listReferralLink, onActionField }) {
     onActionField(item);
   };
 
-  const linkReferralLink = (referralLink) => `${process.env.REACT_APP_AUTH}${referralLink}`;
+  const linkReferralLink = (referralLink) => `${process.env.REACT_APP_AUTH}ref/${referralLink}/`;
 
   return (
     <TableList headerListLabel={dataTableLabel()}>
@@ -79,9 +79,9 @@ export default function TableReferralLink({ listReferralLink, onActionField }) {
               {item.standard_page}
             </TableCell>
             <TableCell align="center" sx={{ display: isMobile ? 'none' : 'table-cell' }}>
-              <Box onClick={() => copyToClipBoard(linkReferralLink(item.link), 'Referral link')} display="flex" justifyContent="center" alignItems="center">
+              <Box onClick={() => copyToClipBoard(linkReferralLink(item.slug), 'Referral link')} display="flex" justifyContent="center" alignItems="center">
                 <Typography sx={{ cursor: 'pointer' }} variant="xxSmallMedium">
-                  {linkReferralLink(`${item.link.substr(0, 10)}...`)}
+                  {linkReferralLink(`${item.slug.substr(0, 10)}...`)}
                 </Typography>
                 <CopyIcon width="20px" opacity="0.5" />
               </Box>

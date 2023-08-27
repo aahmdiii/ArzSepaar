@@ -109,7 +109,7 @@ export default function CreateInvoice({ setOpen }) {
             itemsList={currencies}
             selectedItem={items.payment__currency}
             dispatch={dispatch}
-            field="payment__currency"
+            field="currency"
           />
         </div>
         <span className={style.choose}>
@@ -145,7 +145,7 @@ export default function CreateInvoice({ setOpen }) {
               defaultValue={items.description}
               onChange={(e) => dispatch(
                 {
-                  field: 'description',
+                  field: 'order_description',
                   value: e.target.value,
                 },
               )}
