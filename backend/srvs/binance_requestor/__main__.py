@@ -57,8 +57,8 @@ def callback(request: Request):
                     },
 
                 )
-            except Exception:
-                log.error(f"Problem in transfer asset. Binance withdrawal id:{binance_withdraw_id}")
+            except Exception as e:
+                log.error(f"Error in post withdrawal: {e}")
                 return
 
             log.info(f"Bank Deposit Id:{withdrawal['withdraw_order_id']}, Binance withdrawal id:{binance_withdraw_id}")
@@ -85,8 +85,8 @@ def callback(request: Request):
                     },
 
                 )
-            except Exception:
-                log.error(f"Problem in transfer asset. TR: {order['transaction_request_id']}")
+            except Exception as e:
+                log.error(f"Error in buy: {e}")
                 return
 
             log.info(f"Bought [{order['amount']}$ {order['origin_coin_code']}]")
@@ -101,7 +101,9 @@ def callback(request: Request):
                     amount=payload["amount"],
                 )
             except Exception as e:
-                log.error(f"Error binance.convert {e}")
+                log.error(f"Error in convert: {e}")
+                return
+
             log.info(f"Coin successfully convert  {result['symbol']}")
 
             gateway.update_convert_and_withdraw_from_binance(
