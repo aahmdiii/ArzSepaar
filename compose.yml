@@ -91,6 +91,17 @@ services:
       - TEST_API_KEY=${BINANCE_TEST_API_KEY}
       - TEST_SECRET_KEY=${BINANCE_TEST_SECRET_KEY}
       - AVAILABLE_CURRENCIES="BTCUSDT"
+  binance-requestor:
+    <<: *common
+    image: ${REGISTRY_URL}/binance-requestor:${DEV_IMAGE_TAG}
+    environment:
+      - BINANCE_API_URL=http://binance-api
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - BINANCE_REQUESTS_QUEUE=binance-requests
+      - GATEWAY_REQUESTS_QUEUE=gateway-requests
+    depends_on:
+      - rabbit
+      - gateway-private
   gateway-requestor:
     <<: *common
     image: ${REGISTRY_URL}/gateway-requestor:${DEV_IMAGE_TAG}
