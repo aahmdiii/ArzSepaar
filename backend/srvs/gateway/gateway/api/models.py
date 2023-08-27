@@ -1561,8 +1561,8 @@ class Payment(TransactionRequest):
                     f"({MIN_CONVERTABLE_AMOUNT:.2f} USD)",
                 )
 
-        super().save(*args, **kwargs)
         self.update_status()
+        super().save(*args, **kwargs)
 
     def extract_transactions(self):
         if self.method == TransactionRequest.Method.MOCK:
@@ -1650,16 +1650,22 @@ class Payment(TransactionRequest):
             self.save()
 
     def update_status(self):
-        deposits = self.transactions.filter(
-            type__in=(Transaction.Type.DEPOSIT, Transaction.Type.MANUAL_TRANSFER),
-        )
+        deposits = None
+        if hasattr(self, "transactions"):
+            deposits = self.transactions.filter(
+                type__in=(
+                    Transaction.Type.DEPOSIT,
+                    Transaction.Type.MANUAL_TRANSFER,
+                ),
+            )
+
         if self.rejected_at:
             self.status = TransactionRequest.Status.REJECTED
-        if self.expired_at:
+        elif self.expired_at:
             self.status = TransactionRequest.Status.EXPIRED
-        elif not self.confirmed_at and deposits.exists():
+        elif not self.confirmed_at and deposits and deposits.exists():
             self.status = TransactionRequest.Status.CONFIRMING
-        elif self.confirmed_at:
+        elif deposits and self.confirmed_at:
             first_deposit_date = deposits.aggregate(Min("block_date"))[
                 "block_date__min"
             ]
