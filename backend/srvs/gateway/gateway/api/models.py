@@ -1140,7 +1140,6 @@ class PaymentManager(Manager):
 
         for payment in payments:
             payment.expired_at = now
-            payments.status = TransactionRequest.Status.EXPIRED
             payment.save()
 
 
@@ -1652,6 +1651,8 @@ class Payment(TransactionRequest):
         )
         if self.rejected_at:
             self.status = TransactionRequest.Status.REJECTED
+        if self.expired_at:
+            self.status = TransactionRequest.Status.EXPIRED
         elif not self.confirmed_at and deposits.exists():
             self.status = TransactionRequest.Status.CONFIRMING
         elif self.confirmed_at:
