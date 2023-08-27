@@ -99,7 +99,9 @@ async def get_block(request: Request) -> Response:
 async def post_transaction(request: Request) -> Response:
     body = await request.json()
     validated = TransactionValidator(**body)
-    decrypted_wallet_private_key = cipher.decrypt(validated.private_key)
+    decrypted_wallet_private_key = cipher.decrypt_with_prefix(
+        validated.private_key,
+    )
 
     tx_hash = await blockchain.send_tx(
         priv_key=decrypted_wallet_private_key,
