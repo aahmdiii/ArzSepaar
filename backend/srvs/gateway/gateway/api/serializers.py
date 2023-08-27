@@ -230,8 +230,8 @@ class BaseInvoiceSerializer(Serializer):
 
 # region Core
 class ShopSerializer(BaseSerializer):
-    auto_convert_destination_currency = CharField(
-        source="auto_convert_destination_currency.standard_name",
+    auto_convert_currency = CharField(
+        source="auto_convert_currency.standard_name",
         read_only=True,
     )
 
@@ -246,7 +246,7 @@ class ShopSerializer(BaseSerializer):
             "webhook_url",
             "underpaid_threshold",
             "overpaid_threshold",
-            "auto_convert_destination_currency",
+            "auto_convert_currency",
             "auto_convert",
         ]
 
@@ -735,7 +735,7 @@ class SelfShopUpdateThresholdSerializer(Serializer):
     )
 
 
-class SelfShopUpdateDestinationCurrencySerializer(Serializer):
+class SelfShopUpdateAutoConvertCurrencySerializer(Serializer):
     currency_name: CharField = CharField()
 
 

@@ -446,7 +446,7 @@ class Shop(BaseAbstractModel):
         decimal_places=2,
         default=0.01,
     )
-    auto_convert_destination_currency: ForeignKey[Currency] = ForeignKey(
+    auto_convert_currency: ForeignKey[Currency] = ForeignKey(
         to=Currency,
         on_delete=RESTRICT,
         db_index=True,
@@ -1392,7 +1392,7 @@ class Payment(TransactionRequest):
                 )
                 conversion: Conversion = Conversion()
                 conversion.currency = self.currency
-                conversion.destination_currency = self.shop.auto_convert_destination_currency
+                conversion.destination_currency = self.shop.auto_convert_currency
                 conversion.amount = self.balance
                 conversion.status = TransactionRequest.Status.PENDING
                 conversion.type = TransactionRequest.Type.CONVERT
