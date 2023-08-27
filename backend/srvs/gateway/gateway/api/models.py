@@ -1561,6 +1561,7 @@ class Payment(TransactionRequest):
                     f"({MIN_CONVERTABLE_AMOUNT:.2f} USD)",
                 )
 
+        super().save(*args, **kwargs)
         self.update_status()
         super().save(*args, **kwargs)
 
