@@ -101,7 +101,7 @@ services:
       - GATEWAY_REQUESTS_QUEUE=gateway-requests
     depends_on:
       - rabbit
-      - gateway-private
+      - binance-api
   gateway-requestor:
     <<: *common
     image: ${REGISTRY_URL}/gateway-requestor:${DEV_IMAGE_TAG}
