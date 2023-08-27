@@ -1084,6 +1084,10 @@ class TransactionRequest(BaseAbstractModel):
         raise NotImplementedError
 
     @property
+    def internal_transactions(self) -> ManyToManyField[list[InternalTransaction]]:
+        raise NotImplementedError
+
+    @property
     def async_blockchain_client(self) -> AsyncBlockchainClient:
         return self.currency.async_blockchain_client
 
@@ -2421,7 +2425,7 @@ class InternalTransaction(BaseAbstractModel):
         transaction: Transaction,
         transaction_request: TransactionRequest,
     ):
-        internal_tx: QuerySet = transaction_request.internal_transaction.filter(type=InternalTransaction.Type.Withdraw)
+        internal_tx: QuerySet = transaction_request.internal_transactions.filter(type=InternalTransaction.Type.Withdraw)
         internal_tx: InternalTransaction = internal_tx.first()
         internal_tx.transaction = transaction
         internal_tx.save()
