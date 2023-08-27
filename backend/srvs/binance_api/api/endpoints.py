@@ -21,8 +21,10 @@ client = Spot(
     base_url=BASE_URL,
     api_key=API_KEY,
     api_secret=SECRET_KEY,
-    proxies={"https": PROXY},
 )
+
+if PROXY:
+    client.proxies = {"https": PROXY}
 
 
 async def get_ping(request: Request) -> Response:
