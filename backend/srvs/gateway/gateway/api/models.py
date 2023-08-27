@@ -56,6 +56,7 @@ from backend.clients.binance import AsyncBinanceClient, BinanceClient
 from backend.clients.blockchain import AsyncBlockchainClient, BlockchainClient
 from backend.clients.extractor import AsyncExtractorClient
 from backend.srvs.gateway.gateway.api.exceptions import (
+    AlreadyAccepted,
     ConversionAlreadyAccepted,
     DuplicateInternalTransaction,
     DuplicateTransaction,
@@ -70,7 +71,6 @@ from backend.srvs.gateway.gateway.api.exceptions import (
     ServiceUnavailable,
     TransferToBinanceNotFound,
     UnderMinimumAcceptedAmount,
-    AlreadyAccepted,
 )
 from backend.srvs.gateway.gateway.api.settings import (
     BINANCE_API_URL,

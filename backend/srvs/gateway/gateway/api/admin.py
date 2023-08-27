@@ -8,6 +8,7 @@ from django.shortcuts import render
 from django.utils.html import format_html
 
 from backend.srvs.gateway.gateway.api.exceptions import (
+    AlreadyAccepted,
     DuplicateInternalTransaction,
     DuplicateTransaction,
     DustTransaction,
@@ -15,7 +16,6 @@ from backend.srvs.gateway.gateway.api.exceptions import (
     InvalidCurrency,
     InvalidTransactionHash,
     MultipleDeposit,
-    AlreadyAccepted,
 )
 from backend.srvs.gateway.gateway.api.models import (
     BankDeposit,

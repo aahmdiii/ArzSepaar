@@ -5,7 +5,7 @@ from backend.libs.cipher import Cipher
 from backend.libs.log import log
 from backend.libs.networks.http import HttpClient
 from backend.libs.rabbit import RabbitAdapter
-from backend.srvs.hooker.settings import QUEUE, RABBIT_URL, PRIVATE_KEY
+from backend.srvs.hooker.settings import PRIVATE_KEY, QUEUE, RABBIT_URL
 
 client = HttpClient(
     headers={

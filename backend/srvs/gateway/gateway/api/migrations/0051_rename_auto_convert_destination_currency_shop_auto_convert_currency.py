@@ -6,13 +6,13 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('api', '0050_remove_invoice_overpaid_threshold_and_more'),
+        ("api", "0050_remove_invoice_overpaid_threshold_and_more"),
     ]
 
     operations = [
         migrations.RenameField(
-            model_name='shop',
-            old_name='auto_convert_destination_currency',
-            new_name='auto_convert_currency',
+            model_name="shop",
+            old_name="auto_convert_destination_currency",
+            new_name="auto_convert_currency",
         ),
     ]

@@ -113,7 +113,7 @@ class Cipher:
             data=data_bytes,
             padding=padding.PSS(
                 mgf=padding.MGF1(hashes.SHA256()),
-                salt_length=padding.PSS.MAX_LENGTH
+                salt_length=padding.PSS.MAX_LENGTH,
 
             ),
             algorithm=hashes.SHA256(),
