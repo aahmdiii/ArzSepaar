@@ -32,5 +32,8 @@
   @include small-only {
     width: 70%;
   }
-  width: 40%;
+  @include medium-only {
+    width: 50%;
+  }
+  width: 30%;
 }

@@ -130,6 +130,10 @@ export const shopsApi = {
     onSuccess: (data) => data,
     onError: (error) => error,
   }),
+  useUpdateAutoConvertCurrency: () => useMutation('updateAutoConvertCurrency', (payload) => API_SERVICE.post(`${urlServiceShops('update-auto-convert-currency')}`, payload), {
+    onSuccess: (data) => data,
+    onError: (error) => error,
+  }),
   useUpdateAutoConvert: () => useMutation('updateAutoConvert', (payload) => API_SERVICE.post(urlServiceShops('update-auto-convert'), payload), {
     onSuccess: (data) => data,
     onError: (error) => error,

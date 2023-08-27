@@ -54,7 +54,7 @@ export default function AutoConvert() {
     mutate: updateCurrencies,
     isLoading: updateCurrenciesLoading,
   } = shopsApi.useUpdateCurrencies();
-  const { mutate: updateThreshold } = shopsApi.useUpdateThreshold();
+  const { mutate: updateAutoConvertCurrency } = shopsApi.useUpdateAutoConvertCurrency();
   const { mutate: updateAutoConvert } = shopsApi.useUpdateAutoConvert();
   const {
     mutate: getShopDefault,
@@ -129,8 +129,8 @@ export default function AutoConvert() {
   };
   const onChangeAutoConvertCurrency = (name) => {
     const selectedCoin = coinList.filter((item) => item.label === name && item.id);
-    updateThreshold({
-      auto_convert_destination_currency: selectedCoin[0].id,
+    updateAutoConvertCurrency({
+      currency_name: selectedCoin[0].value,
     }, {
       onSuccess: () => {
         toast.success('Update Success');
