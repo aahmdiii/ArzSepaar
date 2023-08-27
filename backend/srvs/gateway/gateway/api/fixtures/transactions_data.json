@@ -10,8 +10,6 @@
       ],
       "amount": "302000000",
       "method": 1,
-      "underpaid_threshold": "0.00",
-      "overpaid_threshold": "0.00",
       "order_description": null,
       "order_id": null,
       "currency": [
@@ -34,8 +32,6 @@
       ],
       "amount": "250000000",
       "method": 1,
-      "underpaid_threshold": "0.00",
-      "overpaid_threshold": "0.00",
       "order_description": null,
       "order_id": "e90b1b",
       "currency": [
@@ -58,8 +54,6 @@
       ],
       "amount": "293000000",
       "method": 1,
-      "underpaid_threshold": "0.00",
-      "overpaid_threshold": "0.00",
       "order_description": null,
       "order_id": null,
       "currency": [
@@ -82,8 +76,6 @@
       ],
       "amount": "450000000",
       "method": 1,
-      "underpaid_threshold": "0.00",
-      "overpaid_threshold": "0.00",
       "order_description": null,
       "order_id": null,
       "currency": [
@@ -106,8 +98,6 @@
       ],
       "amount": "145000000",
       "method": 1,
-      "underpaid_threshold": "0.00",
-      "overpaid_threshold": "0.00",
       "order_description": null,
       "order_id": null,
       "currency": [
@@ -130,8 +120,6 @@
       ],
       "amount": "50000000",
       "method": 1,
-      "underpaid_threshold": "0.00",
-      "overpaid_threshold": "0.00",
       "order_description": null,
       "order_id": null,
       "currency": [
@@ -154,8 +142,6 @@
       ],
       "amount": "5000000",
       "method": 1,
-      "underpaid_threshold": "0.00",
-      "overpaid_threshold": "0.00",
       "order_description": null,
       "order_id": null,
       "currency": [
@@ -178,8 +164,6 @@
       ],
       "amount": "26000000",
       "method": 1,
-      "underpaid_threshold": "0.00",
-      "overpaid_threshold": "0.00",
       "order_description": null,
       "order_id": null,
       "currency": [
@@ -202,8 +186,6 @@
       ],
       "amount": "667000000",
       "method": 1,
-      "underpaid_threshold": "0.00",
-      "overpaid_threshold": "0.00",
       "order_description": null,
       "order_id": null,
       "currency": [
@@ -226,8 +208,6 @@
       ],
       "amount": "1000000",
       "method": 1,
-      "underpaid_threshold": "0.00",
-      "overpaid_threshold": "0.00",
       "order_description": null,
       "order_id": null,
       "currency": [
@@ -250,8 +230,6 @@
       ],
       "amount": "10000000",
       "method": 1,
-      "underpaid_threshold": "0.00",
-      "overpaid_threshold": "0.00",
       "order_description": "10",
       "order_id": "10",
       "currency": [
@@ -274,8 +252,6 @@
       ],
       "amount": "10000000",
       "method": 1,
-      "underpaid_threshold": "0.00",
-      "overpaid_threshold": "0.00",
       "order_description": null,
       "order_id": null,
       "currency": [
@@ -298,8 +274,6 @@
       ],
       "amount": "250000000",
       "method": 1,
-      "underpaid_threshold": "0.00",
-      "overpaid_threshold": "0.00",
       "order_description": null,
       "order_id": null,
       "currency": [
@@ -322,8 +296,6 @@
       ],
       "amount": "500000000",
       "method": 1,
-      "underpaid_threshold": "0.00",
-      "overpaid_threshold": "0.00",
       "order_description": null,
       "order_id": null,
       "currency": [
@@ -777,6 +749,9 @@
     "fields": {
       "created_at": "2023-07-10T13:37:49.287Z",
       "modified_at": "2023-07-12T13:50:30.566Z",
+      "shop": [
+        "eBay"
+      ],
       "currency": [
         "USDTTRC20"
       ],
@@ -797,6 +772,9 @@
     "fields": {
       "created_at": "2023-07-12T17:21:49.503Z",
       "modified_at": "2023-07-13T07:37:31.900Z",
+      "shop": [
+        "eBay"
+      ],
       "currency": [
         "USDTTRC20"
       ],
@@ -817,6 +795,9 @@
     "fields": {
       "created_at": "2023-03-14T17:01:48.542Z",
       "modified_at": "2023-07-13T10:08:39.193Z",
+      "shop": [
+        "eBay"
+      ],
       "currency": [
         "BTC"
       ],
@@ -837,6 +818,9 @@
     "fields": {
       "created_at": "2023-04-04T07:20:33.714Z",
       "modified_at": "2023-07-13T13:45:37.062Z",
+      "shop": [
+        "eBay"
+      ],
       "currency": [
         "BUSDBEP20"
       ],
@@ -857,6 +841,9 @@
     "fields": {
       "created_at": "2023-04-22T20:37:43.539Z",
       "modified_at": "2023-07-13T08:53:47.369Z",
+      "shop": [
+        "eBay"
+      ],
       "currency": [
         "BUSDBEP20"
       ],
@@ -877,6 +864,9 @@
     "fields": {
       "created_at": "2023-07-12T13:40:59.461Z",
       "modified_at": "2023-07-13T08:58:44.661Z",
+      "shop": [
+        "eBay"
+      ],
       "currency": [
         "USDTTRC20"
       ],
@@ -897,6 +887,9 @@
     "fields": {
       "created_at": "2023-07-08T22:21:05.441Z",
       "modified_at": "2023-07-12T13:25:24.270Z",
+      "shop": [
+        "eBay"
+      ],
       "currency": [
         "USDTTRC20"
       ],
@@ -917,6 +910,9 @@
     "fields": {
       "created_at": "2023-06-22T23:03:01.210Z",
       "modified_at": "2023-07-13T08:19:50.657Z",
+      "shop": [
+        "eBay"
+      ],
       "currency": [
         "USDTTRC20"
       ],
@@ -937,6 +933,9 @@
     "fields": {
       "created_at": "2023-03-18T21:06:27.910Z",
       "modified_at": "2023-06-27T12:16:57.487Z",
+      "shop": [
+        "eBay"
+      ],
       "currency": [
         "ETH"
       ],
@@ -957,6 +956,9 @@
     "fields": {
       "created_at": "2023-06-30T20:26:40.323Z",
       "modified_at": "2023-07-12T13:35:40.636Z",
+      "shop": [
+        "eBay"
+      ],
       "currency": [
         "USDTTRC20"
       ],
@@ -977,6 +979,9 @@
     "fields": {
       "created_at": "2023-06-22T13:41:44.281Z",
       "modified_at": "2023-07-13T15:23:55.394Z",
+      "shop": [
+        "eBay"
+      ],
       "currency": [
         "USDTTRC20"
       ],
@@ -997,6 +1002,9 @@
     "fields": {
       "created_at": "2023-07-28T14:06:38.722Z",
       "modified_at": "2023-07-28T14:06:38.730Z",
+      "shop": [
+        "eBay"
+      ],
       "currency": [
         "USDTTRC20"
       ],
@@ -1017,6 +1025,9 @@
     "fields": {
       "created_at": "2023-03-22T11:01:03.577Z",
       "modified_at": "2023-07-13T15:02:55.138Z",
+      "shop": [
+        "eBay"
+      ],
       "currency": [
         "BNB"
       ],
@@ -1037,6 +1048,9 @@
     "fields": {
       "created_at": "2023-07-13T17:59:53.170Z",
       "modified_at": "2023-07-15T08:53:20.985Z",
+      "shop": [
+        "eBay"
+      ],
       "currency": [
         "USDTTRC20"
       ],
