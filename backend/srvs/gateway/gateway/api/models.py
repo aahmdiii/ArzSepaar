@@ -1553,7 +1553,7 @@ class Payment(TransactionRequest):
             if self.dust:
                 raise DustTransaction(
                     f"your invoice amount should be more than network fee "
-                    f"({self.standard_fee:.8f} {invoice.currency.coin.code})",
+                    f"({self.standard_fee:.8f} {self.currency.coin.code})",
                 )
             if self.under_amount():
                 raise UnderMinimumAcceptedAmount(
