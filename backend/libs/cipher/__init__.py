@@ -106,3 +106,18 @@ class Cipher:
         encrypted_text_without_prefix = encrypted_text_parts[1]
 
         return self.decrypt(encrypted_text_without_prefix)
+
+    def sign(self, data: str) -> str:
+        data_bytes = data.encode()
+        sign_bytes = self.private_key.sign(
+            data=data_bytes,
+            padding=padding.PSS(
+                mgf=padding.MGF1(hashes.SHA256()),
+                salt_length=padding.PSS.MAX_LENGTH
+
+            ),
+            algorithm=hashes.SHA256(),
+        )
+        sign = base64.b64encode(sign_bytes).decode()
+
+        return sign
