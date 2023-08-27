@@ -55,6 +55,8 @@ from backend.srvs.gateway.gateway.api.settings import (
 )
 
 
+# region Base
+
 class EmptySerializer(Serializer):
     pass
 
@@ -71,149 +73,6 @@ class BaseSerializer(ModelSerializer):
         ]
 
 
-class UserSerializer(ModelSerializer):
-    class Meta:
-        model = User
-        fields = [
-            "id",
-            "first_name",
-            "last_name",
-            "username",
-            "email",
-            "phone",
-            "is_active",
-            "company",
-        ]
-
-
-class SelfUserSerializer(Serializer):
-    first_name: RegexField = RegexField("^[a-zA-Z ]{0,32}$")
-    last_name: RegexField = RegexField("^[a-zA-Z ]{0,32}$")
-    email: EmailField = EmailField(min_length=4, max_length=100)
-    phone: IntegerField = IntegerField()
-    company: RegexField = RegexField("^[a-zA-Z ]{0,32}$")
-    token: SerializerMethodField = SerializerMethodField()
-
-    @staticmethod
-    def get_token(obj):
-        token = Token.objects.filter(user_id=obj.pk).first()
-        if token:
-            return token.key
-        return None
-
-
-class SelfUpdateUserSerializer(Serializer):
-    first_name: RegexField = RegexField("^[a-zA-Z ]{0,32}$", required=False, allow_blank=True)
-    last_name: RegexField = RegexField("^[a-zA-Z ]{0,32}$", required=False, allow_blank=True)
-    email: EmailField = EmailField(min_length=4, max_length=100, required=False)
-    phone: IntegerField = IntegerField(required=False)
-    company: RegexField = RegexField("^[a-zA-Z ]{0,32}$", required=False, allow_blank=True)
-
-    def save(self, **kwargs):
-        user = User.objects.get(id=kwargs["user_id"])
-        for attr, value in self.validated_data.items():
-            setattr(user, attr, value)
-        user.save()
-
-        return user
-
-
-class SelfAffiliateStatsSerializer(Serializer):
-    balance: FloatField = FloatField()
-    total: FloatField = FloatField()
-    expected: FloatField = FloatField()
-    referral_count: IntegerField = IntegerField()
-    referral_link: CharField = CharField()
-
-
-class SelfAffiliateIncomeFilterSerializer(Serializer):
-    since = DateField(default=None)
-    until = DateField(default=None)
-    reference__icontains: CharField = CharField(default=None)
-    email__icontains = CharField(default=None)
-
-
-class SelfAffiliateIncomeSerializer(Serializer):
-    id: UUIDField = UUIDField(read_only=True)
-    reference: CharField = CharField(read_only=True)
-    created_at: DateTimeField = DateTimeField(read_only=True)
-    estimated_amount: DecimalField = DecimalField(
-        max_digits=PRICE_MAX_DIGITS,
-        decimal_places=ROUND_DECIMAL,
-    )
-    email: CharField = CharField(source="transaction.transaction_request.payment.invoice.shop.owner.email")
-
-
-class SelfAffiliateReferralFilterSerializer(Serializer):
-    level: IntegerField = IntegerField(default=None)
-    email__icontains: CharField = CharField(default=None)
-
-
-class SelfAffiliateReferralSerializer(Serializer):
-    level: IntegerField = IntegerField()
-    email: CharField = CharField()
-    transaction_count: IntegerField = IntegerField()
-    total_amount: DecimalField = DecimalField(
-        max_digits=PRICE_MAX_DIGITS,
-        decimal_places=2,
-    )
-
-
-class SessionSerializer(ModelSerializer):
-    class Meta:
-        model = Session
-        fields = [
-            "id",
-            "created_at",
-            "ip_address",
-            "user",
-        ]
-
-
-class SelfReferralLinkSerializer(ModelSerializer):
-    earnings: DecimalField = DecimalField(max_digits=20, decimal_places=2, read_only=True)
-    standard_page: CharField = CharField(read_only=True)
-    slug: CharField = CharField(read_only=True)
-    registrations_count: IntegerField = IntegerField(read_only=True)
-
-    class Meta:
-        model = ReferralLink
-        fields = [
-            "id",
-            "created_at",
-            "name",
-            "standard_page",
-            "slug",
-            "visited_count",
-            "registrations_count",
-            "earnings",
-        ]
-
-
-class SelfGenerateReferralLinkSerializer(ModelSerializer):
-    slug: SlugField = SlugField(
-        required=True,
-        validators=[
-            UniqueValidator(
-                queryset=ReferralLink.objects.all(),
-                message="This value have been chosen by someone else, please pick another.",
-            ),
-        ],
-    )
-
-    class Meta:
-        model = ReferralLink
-        fields = [
-            "name",
-            "page",
-            "slug",
-        ]
-
-    def create(self, validated_data):
-        validated_data["shop"] = self.context["shop"]
-        return ReferralLink.objects.create(**validated_data)
-
-
 class BaseInvoiceSerializer(Serializer):
     id: UUIDField = UUIDField(read_only=True)
     reference: CharField = CharField(read_only=True)
@@ -228,7 +87,8 @@ class BaseInvoiceSerializer(Serializer):
     currency: CharField = CharField(source="currency.name")
 
 
-# region Core
+# endregion
+# region Private
 class ShopSerializer(BaseSerializer):
     auto_convert_currency = CharField(
         source="auto_convert_currency.standard_name",
@@ -481,8 +341,6 @@ class ProviderInvoiceSerializer(BaseInvoiceSerializer):
     created_at: DateTimeField = DateTimeField(read_only=True)
     modified_at: DateTimeField = DateTimeField(read_only=True)
     order_description: CharField = CharField(read_only=True)
-    order_id: CharField = CharField(read_only=True)
-    payment_id: CharField = CharField(source="payment.id", read_only=True)
     payment_address: CharField = CharField(read_only=True)
     payment_currency: CharField = CharField(
         read_only=True,
@@ -506,9 +364,8 @@ class ProviderInvoiceSerializer(BaseInvoiceSerializer):
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
     )
-    fixed_rate: BooleanField = BooleanField(read_only=True)
-    fee_paid_by_user: BooleanField = BooleanField(read_only=True)
-    commission_paid_by_user: BooleanField = BooleanField(read_only=True)
+    payment_fixed_rate: BooleanField = BooleanField(read_only=True)
+    payment_fee_paid_by_user: BooleanField = BooleanField(read_only=True)
     payment_rate: DecimalField = DecimalField(
         read_only=True,
         max_digits=CRYPTO_MAX_DIGITS,
@@ -520,6 +377,31 @@ class ProviderInvoiceSerializer(BaseInvoiceSerializer):
 
 class ProviderManualTransferPayment(Serializer):
     tx_hash: CharField = CharField(max_length=256, write_only=True)
+
+
+class ProviderResolvePayment(Serializer):
+    tx_hash: CharField = CharField(max_length=256, write_only=True)
+
+
+class ProviderNetworkSerializer(BaseSerializer):
+    network_code: CharField = CharField(source="native_coin.code")
+    balance: FloatField = FloatField(source="standard_balance")
+
+    class Meta:
+        model = Network
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "name",
+            "balance",
+            "network_code",
+        ]
+
+
+class ProviderBuyNetworkSerializer(Serializer):
+    amount: FloatField = FloatField(
+        min_value=0,
+        max_value=1000,
+    )
 
 
 # endregion
@@ -666,6 +548,53 @@ class PublicCurrencySerializer(BaseSerializer):
 
 # endregion
 # region Self
+
+
+class UserSerializer(ModelSerializer):
+    class Meta:
+        model = User
+        fields = [
+            "id",
+            "first_name",
+            "last_name",
+            "username",
+            "email",
+            "phone",
+            "is_active",
+            "company",
+        ]
+
+
+class SelfUserSerializer(Serializer):
+    first_name: RegexField = RegexField("^[a-zA-Z ]{0,32}$")
+    last_name: RegexField = RegexField("^[a-zA-Z ]{0,32}$")
+    email: EmailField = EmailField(min_length=4, max_length=100)
+    phone: IntegerField = IntegerField()
+    company: RegexField = RegexField("^[a-zA-Z ]{0,32}$")
+    token: SerializerMethodField = SerializerMethodField()
+
+    @staticmethod
+    def get_token(obj):
+        token = Token.objects.filter(user_id=obj.pk).first()
+        if token:
+            return token.key
+        return None
+
+
+class SelfUpdateUserSerializer(Serializer):
+    first_name: RegexField = RegexField("^[a-zA-Z ]{0,32}$", required=False, allow_blank=True)
+    last_name: RegexField = RegexField("^[a-zA-Z ]{0,32}$", required=False, allow_blank=True)
+    email: EmailField = EmailField(min_length=4, max_length=100, required=False)
+    phone: IntegerField = IntegerField(required=False)
+    company: RegexField = RegexField("^[a-zA-Z ]{0,32}$", required=False, allow_blank=True)
+
+    def save(self, **kwargs):
+        user = User.objects.get(id=kwargs["user_id"])
+        for attr, value in self.validated_data.items():
+            setattr(user, attr, value)
+        user.save()
+
+        return user
 
 
 class SelfShopSerializer(ShopSerializer):
@@ -1019,70 +948,99 @@ class SelfGeneratePaymentResponseSerializer(BaseSerializer):
         ]
 
 
-# endregion
+class SelfAffiliateStatsSerializer(Serializer):
+    balance: FloatField = FloatField()
+    total: FloatField = FloatField()
+    expected: FloatField = FloatField()
+    referral_count: IntegerField = IntegerField()
+    referral_link: CharField = CharField()
 
 
-# region provider
-class ProviderInvoiceSerializer(BaseInvoiceSerializer):
+class SelfAffiliateIncomeFilterSerializer(Serializer):
+    since = DateField(default=None)
+    until = DateField(default=None)
+    reference__icontains: CharField = CharField(default=None)
+    email__icontains = CharField(default=None)
+
+
+class SelfAffiliateIncomeSerializer(Serializer):
+    id: UUIDField = UUIDField(read_only=True)
+    reference: CharField = CharField(read_only=True)
     created_at: DateTimeField = DateTimeField(read_only=True)
-    modified_at: DateTimeField = DateTimeField(read_only=True)
-    order_description: CharField = CharField(read_only=True)
-    payment_address: CharField = CharField(read_only=True)
-    payment_currency: CharField = CharField(
-        read_only=True,
-        source="payment_currency_name",
-    )
-    payment_amount: DecimalField = DecimalField(
-        read_only=True,
-        source="payment_standard_amount",
-        max_digits=CRYPTO_MAX_DIGITS,
+    estimated_amount: DecimalField = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
     )
-    payment_received_amount: DecimalField = DecimalField(
-        read_only=True,
-        source="payment_standard_received_amount",
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=ROUND_DECIMAL,
+    email: CharField = CharField(source="transaction.transaction_request.payment.invoice.shop.owner.email")
+
+
+class SelfAffiliateReferralFilterSerializer(Serializer):
+    level: IntegerField = IntegerField(default=None)
+    email__icontains: CharField = CharField(default=None)
+
+
+class SelfAffiliateReferralSerializer(Serializer):
+    level: IntegerField = IntegerField()
+    email: CharField = CharField()
+    transaction_count: IntegerField = IntegerField()
+    total_amount: DecimalField = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=2,
     )
-    payment_outcome_amount: DecimalField = DecimalField(
-        read_only=True,
-        source="payment_standard_outcome_amount",
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=ROUND_DECIMAL,
-    )
-    payment_fixed_rate: BooleanField = BooleanField(read_only=True)
-    payment_fee_paid_by_user: BooleanField = BooleanField(read_only=True)
-    payment_rate: DecimalField = DecimalField(
-        read_only=True,
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=ROUND_DECIMAL,
-    )
-    deposit_hash: CharField = CharField(read_only=True)
-    deposit_block_date: DateTimeField = DateTimeField(read_only=True)
 
 
-class ProviderResolvePayment(Serializer):
-    tx_hash: CharField = CharField(max_length=256, write_only=True)
-
-
-class ProviderNetworkSerializer(BaseSerializer):
-    network_code: CharField = CharField(source="native_coin.code")
-    balance: FloatField = FloatField(source="standard_balance")
-
+class SessionSerializer(ModelSerializer):
     class Meta:
-        model = Network
+        model = Session
         fields = [
-            *BaseSerializer.Meta.fields,
-            "name",
-            "balance",
-            "network_code",
+            "id",
+            "created_at",
+            "ip_address",
+            "user",
         ]
 
 
-class ProviderBuyNetworkSerializer(Serializer):
-    amount: FloatField = FloatField(
-        min_value=0,
-        max_value=1000,
+class SelfReferralLinkSerializer(ModelSerializer):
+    earnings: DecimalField = DecimalField(max_digits=20, decimal_places=2, read_only=True)
+    standard_page: CharField = CharField(read_only=True)
+    slug: CharField = CharField(read_only=True)
+    registrations_count: IntegerField = IntegerField(read_only=True)
+
+    class Meta:
+        model = ReferralLink
+        fields = [
+            "id",
+            "created_at",
+            "name",
+            "standard_page",
+            "slug",
+            "visited_count",
+            "registrations_count",
+            "earnings",
+        ]
+
+
+class SelfGenerateReferralLinkSerializer(ModelSerializer):
+    slug: SlugField = SlugField(
+        required=True,
+        validators=[
+            UniqueValidator(
+                queryset=ReferralLink.objects.all(),
+                message="This value have been chosen by someone else, please pick another.",
+            ),
+        ],
     )
+
+    class Meta:
+        model = ReferralLink
+        fields = [
+            "name",
+            "page",
+            "slug",
+        ]
+
+    def create(self, validated_data):
+        validated_data["shop"] = self.context["shop"]
+        return ReferralLink.objects.create(**validated_data)
 
 # endregion
