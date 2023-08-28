@@ -138,6 +138,10 @@ class EthereumAdapter(BlockchainAdapterInterface):
         currency: str = "",
         memo: int = None,
     ) -> str:
+        receiver = self.w3.to_checksum_address(
+            receiver,
+        )
+
         account: LocalAccount = self.w3.eth.account.from_key(priv_key)
         gas_price = self.w3.eth.gas_price
         tx_dict: dict = {
