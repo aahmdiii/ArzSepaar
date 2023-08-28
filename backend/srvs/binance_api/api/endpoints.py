@@ -1,3 +1,5 @@
+import decimal
+
 from binance.spot import Spot
 from starlette.requests import Request
 from starlette.responses import JSONResponse, PlainTextResponse, Response
@@ -77,20 +79,27 @@ async def post_order(request: Request) -> Response:
 
 
 async def post_withdraw(request: Request) -> Response:
-    body = await request.json()
-    validated = WithdrawValidator(**body)
-    network = validated.network
-    if validated.network == "BNB":
-        network = "BSC"
-    params = {
-        "coin": validated.coin,
-        "network": network,
-        "amount": validated.amount,
-        "address": validated.address,
-        "withdrawOrderId": validated.withdraw_order_id,
-    }
-    data = client.withdraw(**params)
-    return JSONResponse(data)
+    try:
+        body = await request.json()
+        validated = WithdrawValidator(**body)
+        network = validated.network
+        if validated.network == "BNB":
+            network = "BSC"
+        amount = decimal.Decimal(validated.amount)
+        amount = amount.quantize(decimal.Decimal("0.00000001"), rounding=decimal.ROUND_DOWN)
+        params = {
+            "coin": validated.coin,
+            "network": network,
+            "amount": float(amount),
+            "address": validated.address,
+            "withdrawOrderId": validated.withdraw_order_id,
+        }
+        data = client.withdraw(**params)
+        return JSONResponse(data)
+    except Exception as e:
+        return JSONResponse({
+            "detail": str(e),
+        }, status_code=400)
 
 
 async def get_withdraw(request: Request) -> Response:
@@ -130,39 +139,45 @@ async def get_all_currencies(request: Request) -> Response:
 
 
 async def post_convert(request: Request) -> Response:
-    body = await request.json()
-    validated = OrderValidator(**body)
-    params = {
-        "type": "MARKET",
-    }
-    if validated.origin_coin_code == "USDT":
-        params["symbol"] = f"{validated.destination_coin_code}USDT"
-        params["side"] = "BUY"
-        params["quoteOrderQty"] = validated.quantity
-        order = client.new_order(**params)
-        amount = float(order["executedQty"])
-    elif validated.destination_coin_code != "USDT":
-        params["symbol"] = f"{validated.origin_coin_code}USDT"
-        params["side"] = "SELL"
-        params["quantity"] = validated.quantity
-        mid_order = client.new_order(**params)
+    try:
+        body = await request.json()
+        validated = OrderValidator(**body)
+        params = {
+            "type": "MARKET",
+        }
+        if validated.origin_coin_code == "USDT":
+            params["symbol"] = f"{validated.destination_coin_code}USDT"
+            params["side"] = "BUY"
+            params["quoteOrderQty"] = validated.quantity
+            order = client.new_order(**params)
+            amount = float(order["executedQty"])
+        elif validated.destination_coin_code != "USDT":
+            params["symbol"] = f"{validated.origin_coin_code}USDT"
+            params["side"] = "SELL"
+            params["quantity"] = validated.quantity
+            mid_order = client.new_order(**params)
 
-        params["symbol"] = f"{validated.destination_coin_code}USDT"
-        params["side"] = "BUY"
-        params["quoteOrderQty"] = (float(mid_order["cummulativeQuoteQty"]) - float(mid_order["fills"][0]["commission"]))
-        order = client.new_order(**params)
-        amount = float(order["executedQty"])
-    else:
-        params["symbol"] = f"{validated.origin_coin_code}USDT"
-        params["side"] = "SELL"
-        params["quantity"] = validated.quantity
-        order = client.new_order(**params)
-        amount = float(order["cummulativeQuoteQty"])
+            params["symbol"] = f"{validated.destination_coin_code}USDT"
+            params["side"] = "BUY"
+            params["quoteOrderQty"] = (
+                    float(mid_order["cummulativeQuoteQty"]) - float(mid_order["fills"][0]["commission"]))
+            order = client.new_order(**params)
+            amount = float(order["executedQty"])
+        else:
+            params["symbol"] = f"{validated.origin_coin_code}USDT"
+            params["side"] = "SELL"
+            params["quantity"] = validated.quantity
+            order = client.new_order(**params)
+            amount = float(order["cummulativeQuoteQty"])
 
-    commission = float(order["fills"][0]["commission"])
+        commission = float(order["fills"][0]["commission"])
 
-    result = {
-        "symbol": params["symbol"],
-        "amount": amount - commission,
-    }
-    return JSONResponse(result)
+        result = {
+            "symbol": params["symbol"],
+            "amount": amount - commission,
+        }
+        return JSONResponse(result)
+    except Exception as e:
+        return JSONResponse({
+            "detail": str(e),
+        }, status_code=400)
