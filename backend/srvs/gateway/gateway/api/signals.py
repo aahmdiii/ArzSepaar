@@ -19,7 +19,7 @@ def publish_payment_hook(sender: Payment, instance, **kwargs):
     _ = kwargs
     del kwargs
 
-    if sender.method == Payment.Method.MOCK:
+    if instance.method == Payment.Method.MOCK:
         return
 
     serializer = SelfPaymentSerializer(instance=instance)
