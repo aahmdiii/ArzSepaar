@@ -1918,7 +1918,7 @@ class Conversion(TransactionRequest):
             transaction = {
                 "sender": hot_wallet_address,
                 "receiver": receiver,
-                "amount": self.amount,
+                "amount": int(self.amount),
                 "currency": self.currency.name,
                 "private_key": hot_wallet_pk,
                 "conversion_id": str(self.pk),
