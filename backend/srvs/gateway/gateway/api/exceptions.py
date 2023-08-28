@@ -94,8 +94,8 @@ class DeactivateDefaultShopException(APIException):
 
 class InsufficientBalance(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
-    default_detail = "not enough currency"
-    default_code = "insufficient_currency"
+    default_detail = "insufficient balance"
+    default_code = "insufficient_balance"
 
 
 class WithdrawalNotFound(APIException):

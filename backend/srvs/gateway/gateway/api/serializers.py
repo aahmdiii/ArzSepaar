@@ -895,6 +895,7 @@ class SelfWithdrawalSerializer(ModelSerializer):
         model = Withdrawal
         fields = [
             *BaseSerializer.Meta.fields,
+            "reference",
             "shop",
             "currency",
             "currency_name",
@@ -932,6 +933,7 @@ class SelfConversionSerializer(ModelSerializer):
         model = Withdrawal
         fields = [
             *BaseSerializer.Meta.fields,
+            "reference",
             "shop",
             "amount_from",
             "currency_name_from",
