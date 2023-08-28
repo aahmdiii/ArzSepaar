@@ -9,11 +9,13 @@ from backend.libs.rabbit import (
     RabbitAdapter,
 )
 from backend.srvs.binance_requestor.settings import (
-    AWAIT_DURATION,
     BINANCE_API_URL,
     BINANCE_REQUESTS_QUEUE,
     GATEWAY_REQUESTS_QUEUE,
+    ORDER_DELAY,
     RABBIT_URL,
+    VERIFY_DELAY,
+    WITHDRAW_DELAY,
 )
 from backend.types import (
     BinanceBuyOrder,
@@ -94,6 +96,9 @@ def callback(request: Request):
         case "convert":
             payload = request["payload"]
 
+            log.info(f"sleep {ORDER_DELAY} for convert")
+            sleep(ORDER_DELAY)
+
             try:
                 result = binance.convert(
                     origin_coin_code=payload["origin_coin_code"],
@@ -115,6 +120,10 @@ def callback(request: Request):
                 f"converted [{payload['amount']} {payload['origin_coin_code']} {payload['destination_coin_code']}]")
         case "withdraw_and_update_conversion":
             payload = request["payload"]
+
+            log.info(f"sleep {WITHDRAW_DELAY} for withdraw and update conversion")
+            sleep(WITHDRAW_DELAY)
+
             log.info(f"withdraw_and_update_conversion {payload}")
             result = binance.post_withdrawal(
                 withdraw_order_id=payload["conversion_id"],
@@ -133,8 +142,8 @@ def callback(request: Request):
 
             log.info(f"verify_withdraw {payload}")
 
-            sleep(AWAIT_DURATION)
-            log.info(f"sleep {AWAIT_DURATION} for verify withdraw")
+            log.info(f"sleep {VERIFY_DELAY} for verify withdraw")
+            sleep(VERIFY_DELAY)
 
             result = binance.get_withdraw_details(
                 withdraw_order_id=payload["withdraw_order_id"],
@@ -159,8 +168,8 @@ def callback(request: Request):
 
             log.info(f"verify_withdraw for bank deposit {payload}")
 
-            sleep(AWAIT_DURATION)
-            log.info(f"sleep {AWAIT_DURATION} for verify withdraw")
+            log.info(f"sleep {VERIFY_DELAY} for verify withdraw")
+            sleep(VERIFY_DELAY)
 
             result = binance.get_withdraw_details(
                 withdraw_order_id=payload["bank_deposit_id"],

@@ -1399,8 +1399,8 @@ class Payment(TransactionRequest):
                 conversion.amount = self.balance
                 conversion.status = TransactionRequest.Status.PENDING
                 conversion.type = TransactionRequest.Type.CONVERT
-                conversion.commission = 0
-                conversion.fee = 0
+                conversion.commission = self.commission
+                conversion.fee = self.fee
                 conversion.shop = self.shop
                 conversion.save()
 
@@ -1913,16 +1913,32 @@ class Conversion(TransactionRequest):
         transaction.transaction_request = self
         transaction.save()
 
-        InternalTransaction.fill_withdrawal_transaction(
-            transaction=self.transfer_transaction,
-            transaction_request=self,
-        )
+        withdraw_internal_transaction: InternalTransaction = InternalTransaction()
+        withdraw_internal_transaction.transaction = self.transfer_transaction
+        withdraw_internal_transaction.type = InternalTransaction.Type.Withdraw
+        withdraw_internal_transaction.currency = self.currency
+        withdraw_internal_transaction.amount = self.transfer_transaction.amount - self.fee - self.commission
+        withdraw_internal_transaction.shop = self.shop
+        withdraw_internal_transaction.save()
 
         deposit_internal_transaction: InternalTransaction = InternalTransaction()
         deposit_internal_transaction.transaction = transaction
         deposit_internal_transaction.type = InternalTransaction.Type.Deposit
         deposit_internal_transaction.currency = self.destination_currency
-        deposit_internal_transaction.amount = transaction.amount
+
+        rate = (self.currency.coin.price / self.destination_currency.coin.price)
+        destination_fee = (
+            (self.fee / (10 ** self.currency.coin.decimals))
+            * 10 ** self.destination_currency.coin.decimals
+            * rate
+        )
+        destination_commission = (
+            (self.commission / (10 ** self.currency.coin.decimals))
+            * 10 ** self.destination_currency.coin.decimals
+            * rate
+        )
+        deposit_internal_transaction.amount = transaction.amount - destination_fee - destination_commission
+
         deposit_internal_transaction.shop = self.shop
         deposit_internal_transaction.save()
 
@@ -1949,7 +1965,7 @@ class Conversion(TransactionRequest):
             transaction = {
                 "sender": hot_wallet_address,
                 "receiver": receiver,
-                "amount": int(self.amount - self.fee - self.commission),
+                "amount": self.amount,
                 "currency": self.currency.name,
                 "private_key": hot_wallet_pk,
                 "conversion_id": str(self.pk),
