@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@mui/material';
+import { Box, Button } from '@mui/material';
 import moment from 'moment';
 import styles from './index.module.scss';
 import DateRangePicker from '../../../components/DateRangePicker';
@@ -63,11 +63,13 @@ export default function Search({
   return (
     <div className={styles.filter}>
       <div className={styles.filterSection}>
-        <DateField
-          state={calc}
-          setShow={setShowCalc}
-          isAllTime={timeUnit === 'years'}
-        />
+        <Box marginTop="16px">
+          <DateField
+            state={calc}
+            setShow={setShowCalc}
+            isAllTime={timeUnit === 'years'}
+          />
+        </Box>
         <Button variant="outlined" color={timeUnit === 'week' ? 'success' : 'grey'} onClick={week}>{t('analytics.thisWeek')}</Button>
         <Button variant="outlined" color={timeUnit === 'month' ? 'success' : 'grey'} onClick={month}>{t('analytics.thisMonth')}</Button>
         <Button variant="outlined" color={timeUnit === 'year' ? 'success' : 'grey'} onClick={years}>{t('analytics.thisYear')}</Button>

@@ -354,11 +354,13 @@ export default function InvoiceTools() {
                         value,
                       )}
                     />
-                    <DateField
-                      state={date}
-                      setShow={setShowDatePicker}
-                      hasLeftMargin
-                    />
+                    <Box marginTop="16px">
+                      <DateField
+                        state={date}
+                        setShow={setShowDatePicker}
+                        hasLeftMargin
+                      />
+                    </Box>
                   </Grid>
                   <Box
                     sx={{

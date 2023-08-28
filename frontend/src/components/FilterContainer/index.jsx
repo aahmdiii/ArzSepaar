@@ -23,7 +23,7 @@ import colors from '../../helpers/colors';
 const StyledResult = styled('div')({
   backgroundColor: '#D9F99D',
   color: '#65A30D',
-  padding: '5px 10px',
+  padding: '2px 10px',
   borderRadius: '4px',
   fontWeight: '500',
   fontSize: 12,

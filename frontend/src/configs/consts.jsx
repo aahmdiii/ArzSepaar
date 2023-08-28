@@ -25,6 +25,9 @@ export const PROVIDER_ANALYTICS_OPTIONS = [
 
 export const PROVIDER_TRANSACTIONS_OPTIONS = [
   { type: 'Provider', value: 'Payments' },
+  { type: 'Provider', value: 'Conversions' },
+  { type: 'Provider', value: 'Withdrawals' },
+
 ];
 
 export const PROVIDER_SETTINGS_OPTIONS = [
@@ -84,22 +87,13 @@ export const PAYMENTS_STATUS_OPTIONS = [
   { value: 13, label: 'Multiple' },
 ];
 
-export const COIN_STATUS = {
-  'All statuses': '',
-  New: 1,
-  Pending: 2,
-  Confirming: 3,
-  Expired: 4,
-  Completed: 5,
-  Rejected: 6,
-  Refunding: 7,
-  Refunded: 8,
-  Canceled: 9,
-  Delayed: 10,
-  Underpaid: 11,
-  Overpaid: 12,
-  Multiple: 13,
-};
+export const PAYMENTS_STATUS_OPTIONS_WITHDRAW = [
+  { value: 0, label: 'All Status' },
+  { value: 1, label: 'Accepting' },
+  { value: 2, label: 'Pending' },
+  { value: 3, label: 'Confirming' },
+  { value: 5, label: 'Completed' },
+];
 
 export const AMOUNT_THRESHOLD = [
   { id: 0, value: '0.00' },
@@ -136,6 +130,28 @@ export const FEE_PAID_BY_USER = [
 
 export const PAYMENTS_CURRENCY_OPTIONS = [
   { label: 'All currencies', value: '' },
+  { label: 'BTC', value: 'BTC' },
+  { label: 'ETH', value: 'ETH' },
+  { label: 'USDT', value: 'USDT' },
+  { label: 'USDC', value: 'USDC' },
+  { label: 'BNB', value: 'BNB' },
+  { label: 'BUSD', value: 'BUSD' },
+  { label: 'XRP', value: 'XRP' },
+];
+
+export const PAYMENTS_CURRENCY_FROM_OPTIONS = [
+  { label: 'Currency From', value: '' },
+  { label: 'BTC', value: 'BTC' },
+  { label: 'ETH', value: 'ETH' },
+  { label: 'USDT', value: 'USDT' },
+  { label: 'USDC', value: 'USDC' },
+  { label: 'BNB', value: 'BNB' },
+  { label: 'BUSD', value: 'BUSD' },
+  { label: 'XRP', value: 'XRP' },
+];
+
+export const PAYMENTS_CURRENCY_TO_OPTIONS = [
+  { label: 'Currency To', value: '' },
   { label: 'BTC', value: 'BTC' },
   { label: 'ETH', value: 'ETH' },
   { label: 'USDT', value: 'USDT' },

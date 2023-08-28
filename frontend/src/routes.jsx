@@ -9,12 +9,12 @@ import PanelContentAccount from './pages/Account';
 import Start from './pages/Start';
 import Affiliate from './pages/Affiliate';
 import InvoicesTools from './pages/InvoiceTools';
-import TransactionTable from './pages/Transaction';
 import SelectedShop from './pages/SelectShop';
 import Invoice from './pages/PaymentDetails';
 import Payments from './pages/Invoice';
 import HedgeFund from './pages/Settings/AutoConvert';
 import Error403 from './components/Error/Error403';
+import Transaction from './pages/Transaction';
 
 export default function Router() {
   const routes = useRoutes([
@@ -28,7 +28,7 @@ export default function Router() {
         { path: 'account/', element: <PanelContentAccount /> },
         { path: 'analytics/', element: <Analytics /> },
         { path: 'invoices-tools/', element: <InvoicesTools /> },
-        { path: 'transactions/', element: <TransactionTable /> },
+        { path: 'transactions/', element: <Transaction /> },
         { path: 'setting/', element: <PanelContentSettings /> },
         { path: 'start/', element: <Start /> },
         { path: 'affiliate/', element: <Affiliate /> },

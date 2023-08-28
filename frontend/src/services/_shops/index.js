@@ -94,6 +94,18 @@ export const shopsApi = {
       onSuccess: (data) => data,
     }),
   ),
+  useGetWithdraw: () => useMutation(
+    'getWithdraw',
+    ({ params } = {}) => API_SERVICE.get(urlServiceShops('withdrawals'), { params }, {
+      onSuccess: (data) => data,
+    }),
+  ),
+  useGetConversions: () => useMutation(
+    'getConversions',
+    ({ params } = {}) => API_SERVICE.get(urlServiceShops('conversions'), { params }, {
+      onSuccess: (data) => data,
+    }),
+  ),
   usePostGenerateInvoice: () => useMutation(
     'generateCreatInvoice',
     (payload) => API_SERVICE.post(urlServiceShops('generate-invoice'), payload),

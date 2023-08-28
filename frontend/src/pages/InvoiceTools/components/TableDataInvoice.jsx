@@ -154,7 +154,6 @@ export default function TableDataInvoice({ invoiceList, onActionField }) {
                   {moment.utc(new Date(item.created_at).toISOString()).format('D MMM YYYY, hh:mma')}
                 </span>
               )}
-
             </TableCell>
             <TableCell align="center">
               {' '}

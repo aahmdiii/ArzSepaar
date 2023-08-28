@@ -15,7 +15,6 @@ export default function DateField({
     borderRadius: '8px',
     padding: '4px 5px 5px 5px',
     textAlign: 'left',
-    margin: '16px 0 0 0',
     cursor: 'pointer',
     display: 'flex',
     flexFlow: 'column',

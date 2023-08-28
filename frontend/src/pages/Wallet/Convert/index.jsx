@@ -267,17 +267,20 @@ export default function Convert({ setOpen }) {
               ? (
                 <Typography variant="xLarge" color="grayText.alpha" marginTop="5px">
                   {validatePrice(
-                    (conversionData.currency.currency_price
+                    ((conversionData.currency.currency_price
                       / conversionData.destination_currency.currency_price)
-                    * conversionData.amount,
+                    * conversionData.amount)
+                    - price
+                    ,
                   )}
                   &nbsp;
-                  {conversionData.currency.currency_name}
+                  {conversionData.destination_currency.currency_name}
                   (
                   {validatePrice(
-                    (conversionData.currency.currency_price
+                    ((conversionData.currency.currency_price
                       / conversionData.destination_currency.currency_price)
-                    * conversionData.amount * conversionData.destination_currency.currency_price,
+                    * conversionData.amount * conversionData.destination_currency.currency_price)
+                    - price,
                   )}
                   $
                   )
