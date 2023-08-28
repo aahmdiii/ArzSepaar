@@ -796,7 +796,8 @@ class SelfInvoiceSerializer(ProviderInvoiceSerializer):
 
 
 class SelfPaymentSerializer(BaseSerializer):
-    deposit_block_date: DateTimeField = DateTimeField()
+    status: CharField = CharField(source="standard_status")
+    address: CharField = CharField(read_only=True)
     currency: CharField = CharField(source="currency.name")
     amount: DecimalField = DecimalField(
         source="standard_amount",
@@ -813,16 +814,13 @@ class SelfPaymentSerializer(BaseSerializer):
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
     )
+    fixed_rate: BooleanField = BooleanField(read_only=True)
+    fee_paid_by_user: BooleanField = BooleanField(read_only=True)
+    commission_paid_by_user: BooleanField = BooleanField(read_only=True)
     rate: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
     )
-    address: CharField = CharField(read_only=True)
-    fixed_rate: BooleanField = BooleanField(read_only=True)
-    fee_paid_by_user: BooleanField = BooleanField(read_only=True)
-    commission_paid_by_user: BooleanField = BooleanField(read_only=True)
-    deposit_hash: CharField = CharField(read_only=True)
-
     invoice_order_id: CharField = CharField(source="invoice.order_id")
     invoice_order_description: CharField = CharField(source="invoice.order_description")
     invoice_reference: CharField = CharField(source="invoice.reference")
@@ -832,30 +830,30 @@ class SelfPaymentSerializer(BaseSerializer):
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
     )
-    status: CharField = CharField(source="standard_status")
+    deposit_hash: CharField = CharField(read_only=True)
+    deposit_block_date: DateTimeField = DateTimeField()
 
     class Meta:
-        model = TransactionRequest
+        model = Payment
         fields = [
-            "created_at",
-            "modified_at",
-            "deposit_block_date",
+            *BaseSerializer.Meta.fields,
+            "status",
+            "address",
             "currency",
             "amount",
             "received_amount",
             "outcome_amount",
-            "rate",
-            "address",
             "fixed_rate",
             "fee_paid_by_user",
             "commission_paid_by_user",
-            "deposit_hash",
+            "rate",
             "invoice_order_id",
             "invoice_order_description",
             "invoice_reference",
             "invoice_currency",
             "invoice_amount",
-            "status",
+            "deposit_hash",
+            "deposit_block_date",
         ]
 
 
