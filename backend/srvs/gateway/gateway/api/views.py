@@ -483,7 +483,7 @@ class ConversionViewSet(ModelViewSet):
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
 
-        conversion: Conversion = Conversion.objects.get(pk=pk)
+        conversion: Conversion = get_object_or_404(Conversion, pk=pk)
         transaction = conversion.create_transfer(
             receiver=validated_data["receiver"],
             amount=validated_data["amount"],
