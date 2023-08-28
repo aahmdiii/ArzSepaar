@@ -118,7 +118,7 @@ class SelfConversionFilter(FilterSet):
         label="From coin",
     )
     destination_currency__coin__code = CharFilter(
-        field_name="currency__coin__code",
+        field_name="destination_currency__coin__code",
         lookup_expr="exact",
         label="To coin",
     )
