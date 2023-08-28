@@ -48,7 +48,7 @@ export default function PaymentDetails() {
     setData(updatedList);
   };
 
-  const { mutate: getCurrencyShops, data: currencyShops } = publicApi.useGetCurrencyShops();
+  const { mutate: getCurrencyShops, data: currencyShops } = publicApi.useGetCurrencies();
   const {
     mutate: getInvoicesOrder,
     data: orderInfo,
