@@ -1746,6 +1746,7 @@ class Withdrawal(TransactionRequest):
             InternalTransaction.add_initial_withdraw(
                 shop=self.shop,
                 transaction_request=self,
+                amount=self.amount,
             )
 
     def cancel(self):
@@ -1933,13 +1934,10 @@ class Conversion(TransactionRequest):
         transaction.transaction_request = self
         transaction.save()
 
-        withdraw_internal_transaction: InternalTransaction = InternalTransaction()
-        withdraw_internal_transaction.transaction = self.transfer_transaction
-        withdraw_internal_transaction.type = InternalTransaction.Type.Withdraw
-        withdraw_internal_transaction.currency = self.currency
-        withdraw_internal_transaction.amount = self.transfer_transaction.amount - self.fee - self.commission
-        withdraw_internal_transaction.shop = self.shop
-        withdraw_internal_transaction.save()
+        InternalTransaction.fill_withdrawal_transaction(
+            transaction=self.transfer_transaction,
+            transaction_request=self,
+        )
 
         deposit_internal_transaction: InternalTransaction = InternalTransaction()
         deposit_internal_transaction.transaction = transaction
@@ -2049,6 +2047,7 @@ class Conversion(TransactionRequest):
             InternalTransaction.add_initial_withdraw(
                 shop=self.shop,
                 transaction_request=self,
+                amount=self.amount - self.fee - self.commission,
             )
 
 
@@ -2453,9 +2452,10 @@ class InternalTransaction(BaseAbstractModel):
     def add_initial_withdraw(
         shop: Shop,
         transaction_request: TransactionRequest,
+        amount: int,
     ):
         input_tx: InternalTransaction = InternalTransaction(
-            amount=transaction_request.amount,
+            amount=amount,
             type=InternalTransaction.Type.Withdraw,
             shop=shop,
             currency=transaction_request.currency,
