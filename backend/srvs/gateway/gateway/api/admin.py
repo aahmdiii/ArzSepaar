@@ -693,29 +693,32 @@ class InternalTransactionAdmin(admin.ModelAdmin):
     ordering = ("-created_at",)
 
     def transaction_request_link(self, obj):
-        if hasattr(obj.transaction.transaction_request, "payment"):
-            return format_html(
-                f'<a href="/api/payment/{obj.transaction.transaction_request.payment.pk}/">'
-                f'{obj.transaction.transaction_request.payment.pk}'
-                f'</a>',
-            )
-        if hasattr(obj.transaction.transaction_request, "conversion"):
-            return format_html(
-                f'<a href="/api/conversion/{obj.transaction.transaction_request.conversion.pk}/">'
-                f'{obj.transaction.transaction_request.conversion.pk}'
-                f'</a>',
-            )
+        if obj.transaction:
+            if hasattr(obj.transaction.transaction_request, "payment"):
+                return format_html(
+                    f'<a href="/api/payment/{obj.transaction.transaction_request.payment.pk}/">'
+                    f'{obj.transaction.transaction_request.payment.pk}'
+                    f'</a>',
+                )
+            if hasattr(obj.transaction.transaction_request, "conversion"):
+                return format_html(
+                    f'<a href="/api/conversion/{obj.transaction.transaction_request.conversion.pk}/">'
+                    f'{obj.transaction.transaction_request.conversion.pk}'
+                    f'</a>',
+                )
         return None
 
     transaction_request_link.allow_tags = True
     transaction_request_link.short_description = "Transaction Request"
 
     def transaction_link(self, obj):
-        return format_html(
-            f'<a href="/admin/api/transaction/{obj.transaction.pk}/">'
-            f'{obj.transaction.pk}'
-            f'</a>',
-        )
+        if obj.transaction:
+            return format_html(
+                f'<a href="/admin/api/transaction/{obj.transaction.pk}/">'
+                f'{obj.transaction.pk}'
+                f'</a>',
+            )
+        return None
 
     transaction_link.allow_tags = True
     transaction_link.short_description = "transaction"
