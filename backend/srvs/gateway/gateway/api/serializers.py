@@ -869,7 +869,7 @@ class SelfRequestWithdraw(Serializer):
 class SelfWithdrawalSerializer(ModelSerializer):
     amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=16,
+        decimal_places=6,
         source="standard_amount",
     )
     status: CharField = CharField(
@@ -880,12 +880,12 @@ class SelfWithdrawalSerializer(ModelSerializer):
     )
     fee: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=16,
+        decimal_places=6,
         source="standard_fee",
     )
     commission: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=16,
+        decimal_places=6,
         source="standard_commission",
     )
 
@@ -908,7 +908,7 @@ class SelfWithdrawalSerializer(ModelSerializer):
 class SelfConversionSerializer(ModelSerializer):
     amount_from: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=16,
+        decimal_places=6,
         source="standard_amount",
     )
     currency_name_from: CharField = CharField(
@@ -916,7 +916,7 @@ class SelfConversionSerializer(ModelSerializer):
     )
     amount_to: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=16,
+        decimal_places=6,
         source="standard_converted_amount",
     )
     currency_name_to: CharField = CharField(
