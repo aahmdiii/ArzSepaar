@@ -794,6 +794,9 @@ class SelfInvoiceSerializer(ProviderInvoiceSerializer):
 
 
 class SelfPaymentSerializer(BaseSerializer):
+    reference: CharField = CharField(read_only=True)
+    order_id: CharField = CharField(source="order_id")
+    order_description: CharField = CharField(source="order_description")
     status: CharField = CharField(source="standard_status")
     address: CharField = CharField(read_only=True)
     currency: CharField = CharField(source="currency.name")
@@ -819,8 +822,6 @@ class SelfPaymentSerializer(BaseSerializer):
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
     )
-    invoice_order_id: CharField = CharField(source="invoice.order_id")
-    invoice_order_description: CharField = CharField(source="invoice.order_description")
     invoice_reference: CharField = CharField(source="invoice.reference")
     invoice_currency: CharField = CharField(source="invoice.currency.name")
     invoice_amount: DecimalField = DecimalField(
@@ -835,6 +836,9 @@ class SelfPaymentSerializer(BaseSerializer):
         model = Payment
         fields = [
             *BaseSerializer.Meta.fields,
+            "reference",
+            "order_id",
+            "order_description",
             "status",
             "address",
             "currency",
@@ -845,8 +849,6 @@ class SelfPaymentSerializer(BaseSerializer):
             "fee_paid_by_user",
             "commission_paid_by_user",
             "rate",
-            "invoice_order_id",
-            "invoice_order_description",
             "invoice_reference",
             "invoice_currency",
             "invoice_amount",

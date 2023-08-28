@@ -956,6 +956,20 @@ class TransactionRequest(BaseAbstractModel):
         BANK_DEPOSIT = 9
         PAYMENT = 10
 
+    reference: TextField[str] = TextField(
+        null=True,
+        default=random_reference,
+    )
+    order_id: TextField[str] = TextField(
+        max_length=100,
+        null=True,
+        blank=True,
+    )
+    order_description: TextField[str] = TextField(
+        max_length=100,
+        null=True,
+        blank=True,
+    )
     currency: ForeignKey[Currency] = ForeignKey(
         to=Currency,
         on_delete=RESTRICT,
@@ -1421,13 +1435,16 @@ class Payment(TransactionRequest):
             currency: Currency = self.currency
             if self.invoice:
                 invoice: Invoice = self.invoice
+                rate = invoice.currency.coin.price / currency.coin.price
+
                 self.shop = invoice.shop
                 self.fixed_rate = invoice.fixed_rate
                 self.fee_paid_by_user = invoice.fee_paid_by_user
                 self.commission_paid_by_user = invoice.commission_paid_by_user
-                rate = invoice.currency.coin.price / currency.coin.price
-
+                self.order_id = invoice.order_id
+                self.order_description = invoice.order_description
                 self.rate = rate
+
                 base_amount = (
                     (invoice.amount / (10 ** invoice.currency.coin.decimals))
                     * 10 ** self.currency.coin.decimals
