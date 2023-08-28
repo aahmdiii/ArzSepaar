@@ -96,13 +96,23 @@ export const shopsApi = {
   ),
   useGetWithdraw: () => useMutation(
     'getWithdraw',
-    ({ params } = {}) => API_SERVICE.get(urlServiceShops('withdrawals'), { params }, {
+    ({ params } = {}) => API_SERVICE.get(urlServiceShops('withdrawals'), {
+      params: {
+        ...params,
+        ordering: '-created_at',
+      },
+    }, {
       onSuccess: (data) => data,
     }),
   ),
   useGetConversions: () => useMutation(
     'getConversions',
-    ({ params } = {}) => API_SERVICE.get(urlServiceShops('conversions'), { params }, {
+    ({ params } = {}) => API_SERVICE.get(urlServiceShops('conversions'), {
+      params: {
+        ...params,
+        ordering: '-created_at',
+      },
+    }, {
       onSuccess: (data) => data,
     }),
   ),
