@@ -112,6 +112,8 @@ async def get_withdraw(request: Request) -> Response:
 
 async def get_deposit_address(request: Request) -> Response:
     validated = DepositAddressValidator(**dict(request.query_params))
+    if validated.network == "BNB":
+        validated.network = "BSC"
 
     params = {
         "coin": validated.currency,
