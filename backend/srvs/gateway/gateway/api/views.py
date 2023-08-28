@@ -48,6 +48,7 @@ from backend.srvs.gateway.gateway.api.exceptions import (
 from backend.srvs.gateway.gateway.api.filters import (
     SelfInvoiceFilter,
     SelfPaymentFilter,
+    SelfWithdrawalFilter,
 )
 from backend.srvs.gateway.gateway.api.models import (
     BankDeposit,
@@ -1294,6 +1295,26 @@ class SelfShopViewSet(
         invoices = self.paginate_queryset(filtered_data.qs)
 
         result_serializer = SelfInvoiceSerializer(invoices, many=True)
+        return self.get_paginated_response(result_serializer.data)
+
+    @action(
+        methods=["get"],
+        detail=True,
+        serializer_class=SelfWithdrawalSerializer,
+        url_path="withdrawals",
+        queryset=TransactionRequest.objects.all(),
+        ordering_fields=["created_at"],
+    )
+    def withdrawals(self, request: Request, pk=None) -> Response:
+        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
+        withdrawals = Withdrawal.objects.filter(shop__id=shop.id)
+
+        withdrawals = self.filter_queryset(withdrawals)
+        filtered_data = SelfWithdrawalFilter(data=request.query_params, queryset=withdrawals, request=request)
+
+        withdrawals = self.paginate_queryset(filtered_data.qs)
+
+        result_serializer = SelfWithdrawalSerializer(withdrawals, many=True)
         return self.get_paginated_response(result_serializer.data)
 
     @action(

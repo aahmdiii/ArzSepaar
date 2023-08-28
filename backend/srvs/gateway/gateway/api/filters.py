@@ -84,3 +84,22 @@ class SelfPaymentFilter(FilterSet):
         lookup_expr="gt",
         label="Created at greater than",
     )
+
+
+class SelfWithdrawalFilter(FilterSet):
+    status = ChoiceFilter(
+        field_name="status",
+        choices=TransactionRequest.Status.choices,
+        lookup_expr="exact",
+        label="Status",
+    )
+    created_at__lt = DateTimeFilter(
+        field_name="created_at",
+        lookup_expr="lt",
+        label="Created at lower than",
+    )
+    created_at__gt = DateTimeFilter(
+        field_name="created_at",
+        lookup_expr="gt",
+        label="Created at greater than",
+    )
