@@ -1,5 +1,4 @@
 import decimal
-from time import sleep
 
 from binance.spot import Spot
 from starlette.requests import Request
@@ -158,12 +157,17 @@ async def post_convert(request: Request) -> Response:
             params["quantity"] = validated.quantity
             mid_order = client.new_order(**params)
 
-            sleep(30)
+            del params["quantity"]
 
             params["symbol"] = f"{validated.destination_coin_code}USDT"
             params["side"] = "BUY"
-            params["quoteOrderQty"] = (
-                    float(mid_order["cummulativeQuoteQty"]) - float(mid_order["fills"][0]["commission"]))
+
+            quote_order_qty = decimal.Decimal(
+                float(mid_order["cummulativeQuoteQty"]) - float(mid_order["fills"][0]["commission"]),
+            )
+            quote_order_qty = quote_order_qty.quantize(decimal.Decimal("0.00000001"), rounding=decimal.ROUND_DOWN)
+            params["quoteOrderQty"] = quote_order_qty
+
             order = client.new_order(**params)
             amount = float(order["executedQty"])
         else:
@@ -176,7 +180,7 @@ async def post_convert(request: Request) -> Response:
         commission = float(order["fills"][0]["commission"])
 
         result = {
-            "symbol": params["symbol"],
+            "symbol": f"{validated.origin_coin_code}{validated.destination_coin_code}",
             "amount": amount - commission,
         }
         return JSONResponse(result)
