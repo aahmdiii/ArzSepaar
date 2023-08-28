@@ -134,8 +134,6 @@ class InvoiceAdmin(admin.ModelAdmin):
         "reference",
         "shop",
         "standard_amount",
-        "payment_currency_name",
-        "payment_standard_received_amount",
         "created_at",
         "payment_link",
     )
