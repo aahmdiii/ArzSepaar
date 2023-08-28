@@ -1873,6 +1873,11 @@ class Conversion(TransactionRequest):
     )
     accepted_at: DateTimeField[datetime] = DateTimeField(null=True)
 
+    @property
+    def standard_converted_amount(self) -> float:
+        decimals: int = self.destination_currency.coin.decimals
+        return float(self.converted_amount / (10 ** decimals))
+
     def convert(self):
         if not hasattr(self, "transfer_transaction"):
             raise TransferToBinanceNotFound(detail="transfer to binance not found")

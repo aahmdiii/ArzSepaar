@@ -103,3 +103,32 @@ class SelfWithdrawalFilter(FilterSet):
         lookup_expr="gt",
         label="Created at greater than",
     )
+
+
+class SelfConversionFilter(FilterSet):
+    status = ChoiceFilter(
+        field_name="status",
+        choices=TransactionRequest.Status.choices,
+        lookup_expr="exact",
+        label="Status",
+    )
+    currency__coin__code = CharFilter(
+        field_name="currency__coin__code",
+        lookup_expr="exact",
+        label="From coin",
+    )
+    destination_currency__coin__code = CharFilter(
+        field_name="currency__coin__code",
+        lookup_expr="exact",
+        label="To coin",
+    )
+    created_at__lt = DateTimeFilter(
+        field_name="created_at",
+        lookup_expr="lt",
+        label="Created at lower than",
+    )
+    created_at__gt = DateTimeFilter(
+        field_name="created_at",
+        lookup_expr="gt",
+        label="Created at greater than",
+    )

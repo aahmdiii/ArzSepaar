@@ -907,6 +907,40 @@ class SelfWithdrawalSerializer(ModelSerializer):
         ]
 
 
+class SelfConversionSerializer(ModelSerializer):
+    amount_from: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=16,
+        source="standard_amount",
+    )
+    currency_name_from: CharField = CharField(
+        source="currency.name",
+    )
+    amount_to: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=16,
+        source="standard_converted_amount",
+    )
+    currency_name_to: CharField = CharField(
+        source="destination_currency.name",
+    )
+    status: CharField = CharField(
+        source="get_status_display",
+    )
+
+    class Meta:
+        model = Withdrawal
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "shop",
+            "amount_from",
+            "currency_name_from",
+            "amount_to",
+            "currency_name_to",
+            "status",
+        ]
+
+
 class GenerateConversionSerializer(Serializer):
     amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,

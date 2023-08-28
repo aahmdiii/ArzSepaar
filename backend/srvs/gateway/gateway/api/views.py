@@ -49,6 +49,7 @@ from backend.srvs.gateway.gateway.api.filters import (
     SelfInvoiceFilter,
     SelfPaymentFilter,
     SelfWithdrawalFilter,
+    SelfConversionFilter,
 )
 from backend.srvs.gateway.gateway.api.models import (
     BankDeposit,
@@ -137,6 +138,7 @@ from backend.srvs.gateway.gateway.api.serializers import (
     VerifyWithdrawBankDepositSerializer,
     WithdrawalSerializer,
     WithdrawalUpdateTransactionHashSerializer,
+    SelfConversionSerializer,
 )
 from backend.srvs.gateway.gateway.api.settings import (
     COIN_MARKET_CAP_API_URL,
@@ -1315,6 +1317,26 @@ class SelfShopViewSet(
         withdrawals = self.paginate_queryset(filtered_data.qs)
 
         result_serializer = SelfWithdrawalSerializer(withdrawals, many=True)
+        return self.get_paginated_response(result_serializer.data)
+
+    @action(
+        methods=["get"],
+        detail=True,
+        serializer_class=SelfConversionSerializer,
+        url_path="conversions",
+        queryset=TransactionRequest.objects.all(),
+        ordering_fields=["created_at"],
+    )
+    def conversions(self, request: Request, pk=None) -> Response:
+        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
+        conversions = Conversion.objects.filter(shop__id=shop.id)
+
+        conversions = self.filter_queryset(conversions)
+        filtered_data = SelfConversionFilter(data=request.query_params, queryset=conversions, request=request)
+
+        conversions = self.paginate_queryset(filtered_data.qs)
+
+        result_serializer = SelfConversionSerializer(conversions, many=True)
         return self.get_paginated_response(result_serializer.data)
 
     @action(
