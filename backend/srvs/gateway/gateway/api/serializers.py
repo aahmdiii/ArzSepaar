@@ -1,3 +1,4 @@
+import decimal
 from datetime import timedelta
 
 from django.utils import timezone
@@ -650,7 +651,11 @@ class SelfShopWithPasswordSerializer(ModelSerializer):
 
 
 class SelfShopBalanceSerializer(Serializer):
-    balance: DecimalField = DecimalField(max_digits=20, decimal_places=2)
+    balance: DecimalField = DecimalField(
+        max_digits=20,
+        decimal_places=5,
+        rounding=decimal.ROUND_DOWN,
+    )
     currency_name: CharField = CharField()
 
 
