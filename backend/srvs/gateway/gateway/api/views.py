@@ -487,7 +487,7 @@ class ConversionViewSet(ModelViewSet):
         transaction = conversion.create_transfer(
             receiver=validated_data["receiver"],
             amount=validated_data["amount"],
-            currency=validated_data["coin"],
+            currency=validated_data["currency"],
             sender=validated_data["sender"],
             hash_=validated_data["hash"],
             time=validated_data["time"],
