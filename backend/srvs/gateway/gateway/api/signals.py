@@ -23,7 +23,7 @@ def publish_payment_hook(sender: Payment, instance, **kwargs):
         return
 
     serializer = SelfPaymentSerializer(instance=instance)
-    shop: Shop = instance.invoice.shop
+    shop: Shop = instance.shop
     hook = {
         "url": shop.webhook_url,
         "payment": serializer.data,
