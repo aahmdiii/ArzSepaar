@@ -795,8 +795,8 @@ class SelfInvoiceSerializer(ProviderInvoiceSerializer):
 
 class SelfPaymentSerializer(BaseSerializer):
     reference: CharField = CharField(read_only=True)
-    order_id: CharField = CharField(source="order_id")
-    order_description: CharField = CharField(source="order_description")
+    order_id: CharField = CharField(read_only=True)
+    order_description: CharField = CharField(read_only=True)
     status: CharField = CharField(source="standard_status")
     address: CharField = CharField(read_only=True)
     currency: CharField = CharField(source="currency.name")
