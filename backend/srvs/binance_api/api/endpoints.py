@@ -1,4 +1,5 @@
 import decimal
+from time import sleep
 
 from binance.spot import Spot
 from starlette.requests import Request
@@ -156,6 +157,8 @@ async def post_convert(request: Request) -> Response:
             params["side"] = "SELL"
             params["quantity"] = validated.quantity
             mid_order = client.new_order(**params)
+
+            sleep(30)
 
             params["symbol"] = f"{validated.destination_coin_code}USDT"
             params["side"] = "BUY"
