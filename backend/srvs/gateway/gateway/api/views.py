@@ -145,7 +145,8 @@ from backend.srvs.gateway.gateway.api.settings import (
 )
 from backend.srvs.gateway.gateway.settings import DEBUG
 
-# region helpers
+# region declarations
+
 # TODO: replace these with microservices clients
 withdraw_queue = RabbitAdapter(
     url=RABBIT_URL,
@@ -160,7 +161,7 @@ coin_market_cap = CoinMarketCapAdapter(
 # endregion
 
 
-# region Core
+# region private views
 
 class NetworkViewSet(ModelViewSet):
     queryset = Network.objects.all()
@@ -542,7 +543,7 @@ class BlockViewSet(ModelViewSet):
 # endregion
 
 
-# region public
+# region public views
 
 
 class PublicCoinViewSet(ReadOnlyModelViewSet):
@@ -714,7 +715,7 @@ class PublicDataViewSet(GenericViewSet):
 # endregion
 
 
-# region Selves
+# region self views
 
 class SelfUserViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated]
@@ -1385,7 +1386,7 @@ class SelfShopViewSet(
 # endregion
 
 
-# region Provider
+# region provider views
 
 
 class ProviderInvoiceViewSet(ReadOnlyModelViewSet):
