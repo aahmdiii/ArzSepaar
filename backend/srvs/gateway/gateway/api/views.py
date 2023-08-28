@@ -46,10 +46,10 @@ from backend.srvs.gateway.gateway.api.exceptions import (
     GenerateInvoiceForDeactivatedShop,
 )
 from backend.srvs.gateway.gateway.api.filters import (
+    SelfConversionFilter,
     SelfInvoiceFilter,
     SelfPaymentFilter,
     SelfWithdrawalFilter,
-    SelfConversionFilter,
 )
 from backend.srvs.gateway.gateway.api.models import (
     BankDeposit,
@@ -108,6 +108,7 @@ from backend.srvs.gateway.gateway.api.serializers import (
     SelfAffiliateReferralFilterSerializer,
     SelfAffiliateReferralSerializer,
     SelfAffiliateStatsSerializer,
+    SelfConversionSerializer,
     SelfGeneratePaymentResponseSerializer,
     SelfGeneratePaymentSerializer,
     SelfGenerateReferralLinkSerializer,
@@ -138,7 +139,6 @@ from backend.srvs.gateway.gateway.api.serializers import (
     VerifyWithdrawBankDepositSerializer,
     WithdrawalSerializer,
     WithdrawalUpdateTransactionHashSerializer,
-    SelfConversionSerializer,
 )
 from backend.srvs.gateway.gateway.api.settings import (
     COIN_MARKET_CAP_API_URL,

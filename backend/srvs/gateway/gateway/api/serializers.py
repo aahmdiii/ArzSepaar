@@ -42,7 +42,6 @@ from backend.srvs.gateway.gateway.api.models import (
     Shop,
     ShopCurrency,
     Transaction,
-    TransactionRequest,
     User,
     Withdrawal,
 )
@@ -53,7 +52,6 @@ from backend.srvs.gateway.gateway.api.settings import (
     PRICE_MAX_DIGITS,
     ROUND_DECIMAL,
 )
-
 
 # region basic serializers
 
