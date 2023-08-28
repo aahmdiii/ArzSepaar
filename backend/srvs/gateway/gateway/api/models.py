@@ -92,6 +92,9 @@ from backend.srvs.gateway.gateway.api.settings import (
 from backend.srvs.gateway.gateway.api.utils import random_reference
 from backend.types import HeightTransaction, WithdrawTransaction
 
+# region declarations
+
+
 async_binance = AsyncBinanceClient(rabbit_url=RABBIT_URL, queue=BINANCE_QUEUE)
 binance = BinanceClient(BINANCE_API_URL)
 AFFILIATION_REWARD_RATE = {
@@ -99,6 +102,66 @@ AFFILIATION_REWARD_RATE = {
     2: Decimal(0.09) * Decimal(10 ** PRICE_DECIMALS),
     3: Decimal(0.01) * Decimal(10 ** PRICE_DECIMALS),
 }
+
+
+# endregion
+
+
+# region managers
+
+
+class NetworkManager(Manager):
+    def get_by_natural_key(self, name: str) -> Model:
+        return self.get(name=name)
+
+
+class CurrencyManager(Manager):
+    def get_by_natural_key(self, name: str) -> Model:
+        return self.get(name=name)
+
+
+class ShopManager(Manager):
+    def get_by_natural_key(self, name: str) -> Shop:
+        return self.get(name=name)
+
+
+class CoinManager(Manager):
+    def get_by_natural_key(self, code: str) -> Model:
+        return self.get(code=code)
+
+
+class ShopCurrencyManager(Manager):
+
+    def get_queryset(self):
+        return super().get_queryset().filter(currency__disable=False)
+
+
+class InvoiceManager(Manager):
+    def get_by_natural_key(self, address: str) -> Model:
+        return self.get(address=address)
+
+
+class PaymentManager(Manager):
+    def update_expired_date(self):
+        now = timezone.now()
+        payments = self.get_queryset().filter(
+            due_date__lt=now,
+            expired_at__isnull=True,
+            confirmed_at__isnull=True,
+            rejected_at__isnull=True,
+            transactions__isnull=True,
+            method=TransactionRequest.Method.ONLINE,
+        )
+
+        for payment in payments:
+            payment.expired_at = now
+            payment.save()
+
+
+# endregion
+
+
+# region models
 
 
 class BaseAbstractModel(Model):
@@ -208,11 +271,6 @@ class Session(BaseAbstractModel):
     ordering_fields = ["-created_at"]
 
 
-class NetworkManager(Manager):
-    def get_by_natural_key(self, name: str) -> Model:
-        return self.get(name=name)
-
-
 class Network(BaseAbstractModel):
     name: TextField[str] = TextField(unique=True)
     native_coin: OneToOneField[Coin] = OneToOneField(
@@ -306,11 +364,6 @@ class Network(BaseAbstractModel):
             )
 
 
-class CoinManager(Manager):
-    def get_by_natural_key(self, code: str) -> Model:
-        return self.get(code=code)
-
-
 class Coin(BaseAbstractModel):
     name: TextField[str] = TextField(unique=True)
     code: TextField[str] = TextField(unique=True)
@@ -342,11 +395,6 @@ class Coin(BaseAbstractModel):
     @property
     def standard_price(self) -> float:
         return self.price / 10 ** PRICE_DECIMALS
-
-
-class CurrencyManager(Manager):
-    def get_by_natural_key(self, name: str) -> Model:
-        return self.get(name=name)
 
 
 class Currency(BaseAbstractModel):
@@ -408,11 +456,6 @@ class Currency(BaseAbstractModel):
         standard_fee = self.fee / (10 ** self.network.native_coin.decimals)
 
         return standard_fee * native_price
-
-
-class ShopManager(Manager):
-    def get_by_natural_key(self, name: str) -> Shop:
-        return self.get(name=name)
 
 
 class Shop(BaseAbstractModel):
@@ -766,12 +809,6 @@ class Shop(BaseAbstractModel):
         return referrals
 
 
-class ShopCurrencyManager(Manager):
-
-    def get_queryset(self):
-        return super().get_queryset().filter(currency__disable=False)
-
-
 class ShopCurrency(BaseAbstractModel):
     class Meta:
         verbose_name_plural = "ShopCurrencies"
@@ -790,11 +827,6 @@ class ShopCurrency(BaseAbstractModel):
     auto_convert: BooleanField[bool] = BooleanField(default=False, null=False)
     fee_paid_by_user: BooleanField[bool] = BooleanField(default=True, null=False)
     commission_paid_by_user: BooleanField[bool] = BooleanField(default=True, null=False)
-
-
-class InvoiceManager(Manager):
-    def get_by_natural_key(self, address: str) -> Model:
-        return self.get(address=address)
 
 
 class Invoice(BaseAbstractModel):
@@ -1128,23 +1160,6 @@ class TransactionRequest(BaseAbstractModel):
     @property
     def dust(self) -> bool:
         return self.fee > self.amount
-
-
-class PaymentManager(Manager):
-    def update_expired_date(self):
-        now = timezone.now()
-        payments = self.get_queryset().filter(
-            due_date__lt=now,
-            expired_at__isnull=True,
-            confirmed_at__isnull=True,
-            rejected_at__isnull=True,
-            transactions__isnull=True,
-            method=TransactionRequest.Method.ONLINE,
-        )
-
-        for payment in payments:
-            payment.expired_at = now
-            payment.save()
 
 
 class Payment(TransactionRequest):
@@ -2487,3 +2502,5 @@ class InternalTransaction(BaseAbstractModel):
             total = internal_txs_grouped_by["total"]
 
         return total
+
+# endregion
