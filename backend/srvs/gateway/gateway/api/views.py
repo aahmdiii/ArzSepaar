@@ -147,6 +147,7 @@ from backend.srvs.gateway.gateway.settings import DEBUG
 
 # region declarations
 
+
 # TODO: replace these with microservices clients
 withdraw_queue = RabbitAdapter(
     url=RABBIT_URL,
@@ -162,6 +163,7 @@ coin_market_cap = CoinMarketCapAdapter(
 
 
 # region private views
+
 
 class NetworkViewSet(ModelViewSet):
     queryset = Network.objects.all()
@@ -716,6 +718,7 @@ class PublicDataViewSet(GenericViewSet):
 
 
 # region self views
+
 
 class SelfUserViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated]

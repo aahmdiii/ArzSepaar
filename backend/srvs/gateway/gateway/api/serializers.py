@@ -57,6 +57,7 @@ from backend.srvs.gateway.gateway.api.settings import (
 
 # region basic serializers
 
+
 class EmptySerializer(Serializer):
     pass
 
@@ -91,6 +92,8 @@ class BaseInvoiceSerializer(Serializer):
 
 
 # region private serializers
+
+
 class ShopSerializer(BaseSerializer):
     auto_convert_currency = CharField(
         source="auto_convert_currency.standard_name",
@@ -341,6 +344,8 @@ class CreateConversionTransferSerializer(Serializer):
 
 
 # region provider serializers
+
+
 class ProviderInvoiceSerializer(BaseInvoiceSerializer):
     created_at: DateTimeField = DateTimeField(read_only=True)
     modified_at: DateTimeField = DateTimeField(read_only=True)
