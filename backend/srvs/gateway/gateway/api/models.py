@@ -384,7 +384,7 @@ class Coin(BaseAbstractModel):
         decimal_places=0,
         default=0,
     )
-    conversion_step_size: SmallIntegerField = SmallIntegerField()
+    conversion_allowed_decimals: SmallIntegerField = SmallIntegerField()
 
     objects = CoinManager()
 
@@ -1984,9 +1984,9 @@ class Conversion(TransactionRequest):
             self.amount / 10 ** self.currency.coin.decimals
         ).normalize()
         decimals_places = normalized_amount.as_tuple().exponent * -1
-        if coin.conversion_step_size < decimals_places:
+        if coin.conversion_allowed_decimals < decimals_places:
             raise ValidationError(
-                f"Only {coin.conversion_step_size} decimals places are allowed",
+                f"Only {coin.conversion_allowed_decimals} decimals places are allowed",
             )
 
         is_adding = self._state.adding
