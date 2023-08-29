@@ -326,7 +326,7 @@ class CreateBinanceWithdrawSerializer(Serializer):
     hash: CharField = CharField(required=True)
     time: CharField = CharField(required=True)
     network: CharField = CharField(required=True)
-    fee: FloatField = FloatField(required=True)
+    fee: FloatField = FloatField(required=True, allow_null=True)
 
 
 class CreateConversionTransferSerializer(Serializer):
