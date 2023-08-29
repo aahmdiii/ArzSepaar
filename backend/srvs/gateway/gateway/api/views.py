@@ -470,7 +470,7 @@ class ConversionViewSet(ModelViewSet):
 
         )
         result_serializer = TransactionSerializer(instance=transaction)
-        return Response(status=status.HTTP_204_NO_CONTENT, data=result_serializer.data)
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
     @action(
         methods=["post"],
@@ -495,7 +495,7 @@ class ConversionViewSet(ModelViewSet):
 
         )
         result_serializer = TransactionSerializer(instance=transaction)
-        return Response(status=status.HTTP_204_NO_CONTENT, data=result_serializer.data)
+        return Response(status=status.HTTP_201_CREATED, data=result_serializer.data)
 
     @action(
         methods=["post"],

@@ -153,7 +153,7 @@ def callback(request: Request):
             try:
                 data = request["payload"]
                 transfer = gateway.create_conversion_transfer(data)
-                log.info(f"create conversion transfer f{transfer}")
+                log.info(f"create conversion transfer {transfer}")
 
                 gateway.convert(
                     conversion_id=data["conversion_id"],
