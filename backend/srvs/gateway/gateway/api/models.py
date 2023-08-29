@@ -383,6 +383,7 @@ class Coin(BaseAbstractModel):
         decimal_places=0,
         default=0,
     )
+    conversion_step_size: SmallIntegerField = SmallIntegerField()
 
     objects = CoinManager()
 

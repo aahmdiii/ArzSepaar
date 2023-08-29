@@ -9,7 +9,8 @@
       "code": "BUSD",
       "fluctuate": "0.00",
       "decimals": 18,
-      "price": "9998249185"
+      "price": "9998249185",
+      "conversion_step_size": 0
     }
   },
   {
@@ -22,7 +23,8 @@
       "code": "TRX",
       "fluctuate": "0.02",
       "decimals": 6,
-      "price": "814003230"
+      "price": "814003230",
+      "conversion_step_size": 1
     }
   },
   {
@@ -35,7 +37,8 @@
       "code": "ZEC",
       "fluctuate": "0.00",
       "decimals": 8,
-      "price": "319563241337"
+      "price": "319563241337",
+      "conversion_step_size": 3
     }
   },
   {
@@ -48,7 +51,8 @@
       "code": "DOGE",
       "fluctuate": "0.00",
       "decimals": 8,
-      "price": "1179156"
+      "price": "1179156",
+      "conversion_step_size": 0
     }
   },
   {
@@ -61,7 +65,8 @@
       "code": "LTC",
       "fluctuate": "0.00",
       "decimals": 8,
-      "price": "953678074716"
+      "price": "953678074716",
+      "conversion_step_size": 3
     }
   },
   {
@@ -74,7 +79,8 @@
       "code": "DASH",
       "fluctuate": "0.00",
       "decimals": 8,
-      "price": "344795788367"
+      "price": "344795788367",
+      "conversion_step_size": 3
     }
   },
   {
@@ -87,7 +93,8 @@
       "code": "BNB",
       "fluctuate": "0.02",
       "decimals": 18,
-      "price": "2517075031155"
+      "price": "2517075031155",
+      "conversion_step_size": 3
     }
   },
   {
@@ -100,7 +107,8 @@
       "code": "XMR",
       "fluctuate": "0.00",
       "decimals": 12,
-      "price": "161755322718"
+      "price": "161755322718",
+      "conversion_step_size": 3
     }
   },
   {
@@ -113,7 +121,8 @@
       "code": "USDC",
       "fluctuate": "0.00",
       "decimals": 6,
-      "price": "9996079245"
+      "price": "9996079245",
+      "conversion_step_size": 0
     }
   },
   {
@@ -126,7 +135,8 @@
       "code": "XRP",
       "fluctuate": "0.00",
       "decimals": 6,
-      "price": "518266809"
+      "price": "518266809",
+      "conversion_step_size": 0
     }
   },
   {
@@ -139,7 +149,8 @@
       "code": "ETH",
       "fluctuate": "0.02",
       "decimals": 18,
-      "price": "19421013034794"
+      "price": "19421013034794",
+      "conversion_step_size": 4
     }
   },
   {
@@ -152,7 +163,8 @@
       "code": "BCH",
       "fluctuate": "0.00",
       "decimals": 8,
-      "price": "2537942112623"
+      "price": "2537942112623",
+      "conversion_step_size": 3
     }
   },
   {
@@ -165,7 +177,8 @@
       "code": "BTC",
       "fluctuate": "0.02",
       "decimals": 8,
-      "price": "303302436109305"
+      "price": "303302436109305",
+      "conversion_step_size": 5
     }
   },
   {
@@ -178,7 +191,8 @@
       "code": "USDT",
       "fluctuate": "0.00",
       "decimals": 6,
-      "price": "10000000000"
+      "price": "10000000000",
+      "conversion_step_size": 0
     }
   },
   {
