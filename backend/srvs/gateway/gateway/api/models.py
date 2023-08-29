@@ -1967,6 +1967,17 @@ class Conversion(TransactionRequest):
     def save(self, *args, **kwargs):
         is_adding = self._state.adding
         if is_adding and self.type == TransactionRequest.Type.MANUAL_CONVERT:
+            min_amount = (
+                (
+                    (
+                        MIN_CONVERTABLE_AMOUNT * 10 ** PRICE_DECIMALS
+                    ) / self.currency.coin.price
+                ) * 10 ** self.currency.coin.decimals
+            )
+
+            if min_amount > self.amount:
+                raise UnderMinimumAcceptedAmount()
+
             self.status = TransactionRequest.Status.ACCEPTING
             balance = self.shop.balance(self.currency)
             self.fee = self.calculated_fee * 2
