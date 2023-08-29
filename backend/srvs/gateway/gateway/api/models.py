@@ -509,7 +509,18 @@ class Shop(BaseAbstractModel):
         raise NotImplementedError
 
     @property
-    def balances(self) -> list[Invoice]:
+    def estimated_balance(self) -> dict:
+        total = 0
+        for balance in self.balances:
+            total += balance["balance"]
+
+        result = {
+            "balance": total,
+        }
+        return result
+
+    @property
+    def balances(self):
         internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
             shop=self.id,
         )

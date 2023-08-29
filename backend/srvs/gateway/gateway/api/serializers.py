@@ -659,6 +659,14 @@ class SelfShopBalanceSerializer(Serializer):
     currency_name: CharField = CharField()
 
 
+class SelfShopEstimatedBalanceSerializer(Serializer):
+    balance: DecimalField = DecimalField(
+        max_digits=20,
+        decimal_places=5,
+        rounding=decimal.ROUND_DOWN,
+    )
+
+
 class SelfShopChangeStateSerializer(Serializer):
     active: BooleanField = BooleanField()
 

@@ -119,6 +119,7 @@ from backend.srvs.gateway.gateway.api.serializers import (
     SelfShopBalanceSerializer,
     SelfShopChangeStateSerializer,
     SelfShopCurrencySerializer,
+    SelfShopEstimatedBalanceSerializer,
     SelfShopGenerateInvoiceSerializer,
     SelfShopPerDayDateFilterSerializer,
     SelfShopPerMonthDateFilterSerializer,
@@ -973,6 +974,19 @@ class SelfShopViewSet(
 
         shop: Shop = get_object_or_404(self.get_queryset(), id=pk)
         serializer = SelfShopBalanceSerializer(shop.balances, many=True)
+        return Response(serializer.data)
+
+    @action(
+        detail=True,
+        serializer_class=SelfShopBalanceSerializer,
+        url_path="estimated-balance",
+    )
+    def estimated_balance(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        shop: Shop = get_object_or_404(self.get_queryset(), id=pk)
+        serializer = SelfShopEstimatedBalanceSerializer(shop.estimated_balance)
         return Response(serializer.data)
 
     @action(
