@@ -1353,10 +1353,16 @@ class Payment(TransactionRequest):
                     coin_code=self.currency.coin.code,
                     network_name=self.currency.network.native_coin.code,
                 )
+                denominator = 10 ** (
+                    self.currency.coins.decimals -
+                    self.currency.coin.conversion_allowed_decimals
+                )
+                conversion_amount = (self.balance // denominator) * denominator
+
                 conversion: Conversion = Conversion()
                 conversion.currency = self.currency
                 conversion.destination_currency = self.shop.auto_convert_currency
-                conversion.amount = self.balance
+                conversion.amount = conversion_amount
                 conversion.status = TransactionRequest.Status.PENDING
                 conversion.type = TransactionRequest.Type.CONVERT
                 conversion.commission = self.commission
