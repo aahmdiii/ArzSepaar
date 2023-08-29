@@ -469,7 +469,7 @@ class ConversionViewSet(ModelViewSet):
             fee=validated_data["fee"],
 
         )
-        result_serializer = TransactionSerializer(instance=transaction)
+        TransactionSerializer(instance=transaction)
         return Response(status=status.HTTP_204_NO_CONTENT)
 
     @action(

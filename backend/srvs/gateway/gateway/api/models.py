@@ -1976,7 +1976,7 @@ class Conversion(TransactionRequest):
             )
 
             if min_amount > self.amount:
-                raise UnderMinimumAcceptedAmount()
+                raise UnderMinimumAcceptedAmount
 
             self.status = TransactionRequest.Status.ACCEPTING
             balance = self.shop.balance(self.currency)
