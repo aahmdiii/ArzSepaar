@@ -51,6 +51,7 @@ from django.db.models.expressions import CombinedExpression
 from django.db.models.functions import Coalesce, Lower, Trunc
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
+from rest_framework.exceptions import ValidationError
 
 from backend.clients.binance import AsyncBinanceClient, BinanceClient
 from backend.clients.blockchain import AsyncBlockchainClient, BlockchainClient
@@ -1977,6 +1978,17 @@ class Conversion(TransactionRequest):
         )
 
     def save(self, *args, **kwargs):
+        coin: Coin = self.currency.coin
+
+        normalized_amount = (
+            self.amount / 10 ** self.currency.coin.decimals
+        ).normalize()
+        decimals_places = normalized_amount.as_tuple().exponent * -1
+        if coin.conversion_step_size < decimals_places:
+            raise ValidationError(
+                f"Only {coin.conversion_step_size} decimals places are allowed",
+            )
+
         is_adding = self._state.adding
         if is_adding and self.type == TransactionRequest.Type.MANUAL_CONVERT:
             min_amount = (
@@ -1991,16 +2003,18 @@ class Conversion(TransactionRequest):
                 raise UnderMinimumAcceptedAmount
 
             self.status = TransactionRequest.Status.ACCEPTING
-            balance = self.shop.balance(self.currency)
+
             self.fee = self.calculated_fee * 2
             self.commission = self.amount * self.shop.commission_rate
             if (self.fee + self.commission) >= self.amount:
                 raise DustTransaction
 
+            balance = self.shop.balance(self.currency)
             if self.amount > balance:
                 raise InsufficientBalance
 
         super().save(*args, **kwargs)
+
         if is_adding:
             InternalTransaction.add_initial_withdraw(
                 shop=self.shop,

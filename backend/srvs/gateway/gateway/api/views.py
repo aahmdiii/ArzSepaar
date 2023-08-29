@@ -12,7 +12,6 @@ from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import status
 from rest_framework.authtoken.models import Token
 from rest_framework.decorators import action
-from rest_framework.exceptions import ValidationError
 from rest_framework.filters import OrderingFilter
 from rest_framework.mixins import (
     ListModelMixin,
@@ -1392,15 +1391,16 @@ class SelfShopViewSet(
         shop = get_object_or_404(self.get_queryset(), pk=pk)
         serializer = GenerateConversionSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
+
         validated_data = serializer.validated_data
-        currency: Currency = get_object_or_404(Currency, name=validated_data["currency"])
-
-        coin: Coin = currency.coin
-        decimals_places = len(str(validated_data["amount"].normalize()).split(".")[1])
-        if coin.conversion_step_size < decimals_places:
-            raise ValidationError(f"Too many decimal points,you {decimals_places},allowed {coin.conversion_step_size}")
-
-        destination_currency: Currency = get_object_or_404(Currency, name=validated_data["destination_currency"])
+        currency: Currency = get_object_or_404(
+            Currency,
+            name=validated_data["currency"],
+        )
+        destination_currency: Currency = get_object_or_404(
+            Currency,
+            name=validated_data["destination_currency"],
+        )
 
         conversion: Conversion = Conversion()
         conversion.shop = shop
