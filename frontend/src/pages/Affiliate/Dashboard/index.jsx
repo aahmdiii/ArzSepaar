@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { useSelector } from 'react-redux';
 import { Button } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import styles from './index.module.scss';
@@ -10,6 +11,7 @@ import { shopsApi } from '../../../services/_shops';
 
 export default function Dashboard() {
   const { t } = useTranslation();
+  const { defaultShop } = useSelector((state) => state.app);
   const dataForTipTextBox = {
     title: <div className={styles.title}>{t('affiliate.affiliateProgram')}</div>,
     text: (
@@ -38,6 +40,11 @@ export default function Dashboard() {
   useEffect(() => {
     getCards();
   }, []);
+  useEffect(() => {
+    if (defaultShop) {
+      getCards();
+    }
+  }, [defaultShop]);
   return (
     <div className={styles.container}>
       <div className={styles.dashboardWrapper}>

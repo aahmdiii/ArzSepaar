@@ -40,6 +40,11 @@ export default function CoinSettings() {
   const {
     mutate: updateCurrencies,
   } = shopsApi.useUpdateCurrencies();
+  useEffect(() => {
+    if (defaultShop) {
+      getCurrencies();
+    }
+  }, [defaultShop]);
 
   const changeCoinStatus = (status, currencyId) => {
     // eslint-disable-next-line array-callback-return

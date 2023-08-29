@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import Pagination from '@mui/material/Pagination';
+import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import {
   Box,
@@ -85,6 +86,7 @@ export default function Payments() {
   const [pageCount, setPageCount] = useState();
   const [openModal, setOpenModal] = useState(false);
   const [targetTransactions, setTargetTransactions] = useState();
+  const { defaultShop } = useSelector((state) => state.app);
   const [inputValues, setInputValues] = useState({
     invoiceStatus: 0,
     fixedRate: '',
@@ -122,6 +124,11 @@ export default function Payments() {
     isLoading: isLoadingPdf,
   } = shopsApi.useGetTransactions();
 
+  useEffect(() => {
+    if (defaultShop) {
+      getTransactions();
+    }
+  }, [defaultShop]);
   useEffect(() => {
     getTransactions({
       params: {

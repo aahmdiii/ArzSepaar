@@ -25,7 +25,14 @@ export default function UserSidebarWidget({ mobile, classnames }) {
   };
   const { mutate: defaultShopUpdate } = shopsApi.useDefaultShop();
   const onSelect = (shop) => {
-    defaultShopUpdate();
+    defaultShopUpdate(
+      {},
+      {
+        onSuccess: () => {
+          setModalVis(false);
+        },
+      },
+    );
     dispatch(setDefault(shop));
   };
 

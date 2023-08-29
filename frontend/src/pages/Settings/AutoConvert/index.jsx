@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import {
   Box,
@@ -42,6 +43,7 @@ const CoinsContainerStyle = styled('div')(() => ({
 
 export default function AutoConvert() {
   const [status, setStatus] = useState(false);
+  const { defaultShop } = useSelector((state) => state.app);
   const [openModal, setOpenModal] = useState(false);
   const [data, setData] = useState([]);
   const [list, setList] = useState([]);
@@ -69,6 +71,15 @@ export default function AutoConvert() {
       },
     });
   }, []);
+  useEffect(() => {
+    if (defaultShop) {
+      getShopDefault({}, {
+        onSuccess: (item) => {
+          setStatus(item.data.auto_convert);
+        },
+      });
+    }
+  }, [defaultShop]);
 
   useEffect(() => {
     setData(currencies?.data);

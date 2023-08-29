@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
 import Pagination from '@mui/material/Pagination';
 import moment from 'moment';
 import {
@@ -100,6 +101,7 @@ export default function InvoiceTools() {
   const [pageCount, setPageCount] = useState();
   const [openModal, setOpenModal] = useState(false);
   const [targetInvoiceTools, setTargetInvoiceTools] = useState();
+  const { defaultShop } = useSelector((state) => state.app);
   const [inputValues, setInputValues] = useState({
     invoiceReference: '',
     orderID: '',
@@ -124,6 +126,11 @@ export default function InvoiceTools() {
     }
     return moment(date[0].endDate).toISOString();
   };
+  useEffect(() => {
+    if (defaultShop) {
+      getInvoices();
+    }
+  }, [defaultShop]);
 
   const getEndDate = () => moment(date[0].endDate).toISOString();
 

@@ -76,7 +76,7 @@ export default function Analytics() {
         },
       });
     }
-  }, [since, until, selectedTab]);
+  }, [since, until, selectedTab, defaultShop]);
   useEffect(() => {
     getInvoice();
     getMonthData({}, {
@@ -94,6 +94,13 @@ export default function Analytics() {
       },
     });
   }, [defaultShop, since, until, typeUnit]);
+
+  useEffect(() => {
+    if (defaultShop) {
+      getThePercentage();
+      getInvoice();
+    }
+  }, [defaultShop]);
   function statistic() {
     if (selectedTab === 'Currency statistics') {
       return (

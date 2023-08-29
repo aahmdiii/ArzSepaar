@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { Stack, Typography } from '@mui/material';
 import Pagination from '@mui/material/Pagination';
@@ -15,6 +16,7 @@ import { ReactComponent as NotFoundData } from '../../../../media/svg/not-found-
 export default function Statistics() {
   const { t } = useTranslation();
   const [selectedTab, setSelectedTab] = useState(PROVIDER_AFFILIATE_DASHBOARD[0].value);
+  const { defaultShop } = useSelector((state) => state.app);
   const [type] = useState('Provider');
   const [items] = useState(PROVIDER_AFFILIATE_DASHBOARD.filter(
     (option) => option.type === type,
@@ -68,6 +70,13 @@ export default function Statistics() {
       },
     );
   };
+
+  useEffect(() => {
+    if (defaultShop) {
+      getIncome();
+      getReferral();
+    }
+  }, [defaultShop]);
 
   const filterApplyIncome = (reference, email) => {
     getIncomes(

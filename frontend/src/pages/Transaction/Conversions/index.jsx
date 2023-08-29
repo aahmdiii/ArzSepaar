@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
 import { Box, Stack, Typography } from '@mui/material';
 import Pagination from '@mui/material/Pagination';
 import moment from 'moment/moment';
@@ -14,6 +15,7 @@ export default function Conversions() {
   const [totalCount, setTotalCount] = useState(0);
   const [pageCount, setPageCount] = useState();
   const [page, setPage] = useState(1);
+  const { defaultShop } = useSelector((state) => state.app);
   const [date, setDate] = useState([{
     startDate: new Date(
       GeneralSettings.Analytics.ChartStartDate,
@@ -40,6 +42,11 @@ export default function Conversions() {
     }
     return moment(date[0].endDate).toISOString();
   };
+  useEffect(() => {
+    if (defaultShop) {
+      getConversion();
+    }
+  }, [defaultShop]);
 
   const getEndDate = () => moment(date[0].endDate).format('YYYY-MM-DDT23:59:59.59');
   const conversion = (

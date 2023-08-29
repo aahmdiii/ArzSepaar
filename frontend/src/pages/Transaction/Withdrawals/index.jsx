@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { Box, Stack, Typography } from '@mui/material';
 import Pagination from '@mui/material/Pagination';
@@ -12,6 +13,7 @@ import { ReactComponent as NotFoundData } from '../../../media/svg/not-found-dat
 export default function Withdrawals() {
   const { t } = useTranslation();
   const [totalCount, setTotalCount] = useState(0);
+  const { defaultShop } = useSelector((state) => state.app);
   const [pageCount, setPageCount] = useState();
   const [page, setPage] = useState(1);
   const [date, setDate] = useState([{
@@ -42,6 +44,11 @@ export default function Withdrawals() {
     data: getWithdrawals,
     isLoading: WithdrawLoading,
   } = shopsApi.useGetWithdraw();
+  useEffect(() => {
+    if (defaultShop) {
+      getWithdraw();
+    }
+  }, [defaultShop]);
 
   const withdrawals = (
     limit,

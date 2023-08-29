@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { Button, CircularProgress, Typography } from '@mui/material';
 import { ToastContainer, toast } from 'react-toastify';
@@ -18,6 +19,7 @@ let selected = {};
 let password = '';
 export default function General() {
   const [isModalOpen, setModalOpen] = useState(false);
+  const { defaultShop } = useSelector((state) => state.app);
   const [locked, setLock] = useState(false);
   const [value, setValue] = useState('');
   const [secValue, setSecValue] = useState('');
@@ -72,6 +74,11 @@ export default function General() {
   useEffect(() => {
     getProfile();
   }, []);
+  useEffect(() => {
+    if (defaultShop) {
+      getProfile();
+    }
+  }, [defaultShop]);
 
   return (
     <div className={styles.container}>

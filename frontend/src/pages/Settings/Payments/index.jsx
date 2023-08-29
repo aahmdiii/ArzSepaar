@@ -40,6 +40,7 @@ export default function PaymentsSettings() {
   useEffect(() => {
     setCurrencyComList(currencies?.data);
   }, [defaultShop, change, currencies]);
+
   const { mutate: updateThreshold } = shopsApi.useUpdateThreshold();
   function setOverPaid(data) {
     updateThreshold(data);
@@ -61,6 +62,12 @@ export default function PaymentsSettings() {
       },
     });
   };
+
+  useEffect(() => {
+    if (defaultShop) {
+      getCurrencies();
+    }
+  }, [defaultShop]);
 
   return (
     <div className={styles.container}>

@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import {
   Button,
@@ -35,6 +36,7 @@ const fieldOrder = [
 
 export default function ReferralLinks() {
   const { t } = useTranslation();
+  const { defaultShop } = useSelector((state) => state.app);
   const [isOpen, setIsOpen] = useState(false);
   const [pageType, setPageType] = useState('1');
   const [linkName, setLinkName] = useState('');
@@ -81,6 +83,11 @@ export default function ReferralLinks() {
       },
     );
   }
+  useEffect(() => {
+    if (defaultShop) {
+      getReferralLink();
+    }
+  }, [defaultShop]);
 
   const handleChangePage = (event, newPage) => {
     const limit = 10;
