@@ -418,7 +418,7 @@ export default function Payments() {
         </div>
       </Box>
       {transactionLists?.data.count > 0 && !loading && (
-        <Stack>
+        <Stack padding="10px">
           <Pagination
             count={pageCount}
             page={page}

@@ -25,6 +25,7 @@ export const shopsApi = {
     onError: (error) => error,
   }),
   useGetBalance: () => useMutation('getBalance', () => API_SERVICE.get(urlServiceShops('balance'))),
+  useGetEstimatedBalance: () => useMutation('getEstimatedBalance', () => API_SERVICE.get(urlServiceShops('estimated-balance'))),
   useGetTotalInvoiceSummary: () => useMutation('getTotalInvoiceSummary', () => API_SERVICE.get(urlServiceShops('total-invoices-summary'))),
   useGetProfile: () => useMutation('getProfile', () => API_SERVICE.get(`${baseUrl}profile/`)),
   useGetAffiliateIncomes: () => useMutation('getAffiliateStats', ({ params } = {}) => API_SERVICE.get(urlServiceShops('affiliate-incomes'), { params })),
@@ -58,7 +59,7 @@ export const shopsApi = {
       onError: (error) => error,
     },
   ),
-  useGetSessions: () => useMutation('getSessions', () => API_SERVICE.get(`${baseUrl}sessions/?shop=${getShopId()}`), {
+  useGetSessions: () => useMutation('getSessions', ({ params } = {}) => API_SERVICE.get((`${baseUrl}sessions/?shop=${getShopId()}`), { params }), {
     onSuccess: (data) => data,
     onError: (error) => error,
   }),

@@ -474,7 +474,7 @@ export default function InvoiceTools() {
               )}
             </div>
           </StyledRoot>
-          {!loading && (
+          {listTable?.data.count > 0 && !loading && (
             <Stack>
               <Pagination
                 count={pageCount}

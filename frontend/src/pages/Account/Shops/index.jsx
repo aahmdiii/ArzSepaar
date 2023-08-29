@@ -28,6 +28,7 @@ export default function AccountShop() {
     mutate: defaultShopUpdate,
     isLoading: defaultLoading,
   } = shopsApi.useDefaultShop();
+  const [targetShopId, setTargetShopId] = useState();
   const changeStatus = (i, editName = false) => {
     if (editName) setChangeName(true);
     setSelectedShop(i);
@@ -35,6 +36,8 @@ export default function AccountShop() {
   };
 
   const setDefaultShop = (shop) => {
+    setTargetShopId(shop.id);
+    console.log(shop.id);
     defaultShopUpdate({}, {
       onSuccess: () => {
         toast.success(`${t('message.Default shop is changed')}`);
@@ -76,7 +79,7 @@ export default function AccountShop() {
             {
               (i?.id !== defaultShop.id)
               && (
-                defaultLoading
+                defaultLoading && i?.id === targetShopId
                   ? <CircularProgress color="success" size={20} sx={{ marginLeft: '5px' }} />
                   : (
                     <input

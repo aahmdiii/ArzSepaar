@@ -205,7 +205,7 @@ export default function Statistics() {
   function pagination() {
     if (selectedTab === `${t('affiliate.income')}` && listIncome?.data.results.length > 0 && !incomeLoading) {
       return (
-        <Stack>
+        <Stack padding="10px">
           <Pagination
             count={pageCount}
             page={page}
@@ -218,7 +218,7 @@ export default function Statistics() {
     }
     if (selectedTab === `${t('affiliate.referrals')}` && listReferral?.data.results.length > 0 && !incomeLoading) {
       return (
-        <Stack>
+        <Stack padding="10px">
           <Pagination
             count={pageCountReferral}
             page={page}

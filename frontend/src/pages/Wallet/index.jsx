@@ -22,15 +22,15 @@ export default function Wallet() {
   const navigate = useNavigate();
 
   const {
-    mutate: getTotalInvoiceSummary,
-    data: totalInvoiceSummary,
+    mutate: getEstimatedBalance,
+    data: estimatedBalanceData,
     isLoading: totalInvoiceSummaryLoading,
-  } = shopsApi.useGetTotalInvoiceSummary();
+  } = shopsApi.useGetEstimatedBalance();
 
   useEffect(() => {
     if (defaultShop) {
       getBalance();
-      getTotalInvoiceSummary();
+      getEstimatedBalance();
     }
   }, [defaultShop]);
 
@@ -52,9 +52,10 @@ export default function Wallet() {
         <div className={style.widgetWrapper}>
           <PanelContentWidget
             title={t('wallet.estimatedBalance')}
-            value={totalInvoiceSummary?.data.all_time}
+            value={estimatedBalanceData?.data.balance}
             id="estimatedBalanceWallet"
             loading={totalInvoiceSummaryLoading}
+            max={8}
           >
             <div>
               <Button variant="outlined" size="small" onClick={() => setOpenWithdrawal(true)}>

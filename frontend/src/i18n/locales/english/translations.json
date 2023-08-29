@@ -366,7 +366,8 @@
     "amount__A valid number is required.": "Quantity: A valid number is required.",
     "New shop added": "New shop added",
     "Default shop is changed": "Default shop is changed",
-    "Default shop isn't changed, please try again!": "Default shop isn't changed, please try again!"
+    "Default shop isn't changed, please try again!": "Default shop isn't changed, please try again!",
+    "under minimum accepted amount": "under minimum accepted amount"
   },
   "sidebar": {
     "start": "Start",

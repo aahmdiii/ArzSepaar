@@ -1,13 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import { Box, Stack } from '@mui/material';
+import { useTranslation } from 'react-i18next';
+import { Box, Stack, Typography } from '@mui/material';
 import Pagination from '@mui/material/Pagination';
 import moment from 'moment/moment';
 import ConversionsFilter from './ConversionFilter';
 import { shopsApi } from '../../../services/_shops';
 import TableDataConversions from './ConversionsTable';
 import { GeneralSettings } from '../../../configs/consts';
+import { ReactComponent as NotFoundData } from '../../../media/svg/not-found-data.svg';
 
 export default function Conversions() {
+  const { t } = useTranslation();
   const [totalCount, setTotalCount] = useState(0);
   const [pageCount, setPageCount] = useState();
   const [page, setPage] = useState(1);
@@ -150,15 +153,29 @@ export default function Conversions() {
         getEndDate={getEndDate()}
       />
       <TableDataConversions list={conversionList?.data.results} />
-      <Stack>
-        <Pagination
-          count={pageCount}
-          page={page}
-          shape="rounded"
-          onChange={handleChangePage}
-          size="small"
-        />
-      </Stack>
+      {conversionList?.data.count === 0 && !conversionLoading && (
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            flexDirection: 'column',
+          }}
+        >
+          <NotFoundData style={{ width: '25%' }} />
+          <Typography>{t('global.NotFoundData')}</Typography>
+        </div>
+      )}
+      {conversionList?.data.count > 0 && !conversionLoading && (
+        <Stack padding="10px">
+          <Pagination
+            count={pageCount}
+            page={page}
+            shape="rounded"
+            onChange={handleChangePage}
+            size="small"
+          />
+        </Stack>
+      )}
     </Box>
   );
 }

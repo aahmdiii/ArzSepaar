@@ -174,7 +174,7 @@ export default function ReferralLinks() {
                 <button
                   type="button"
                   className={styles.detailValue}
-                  onClick={() => (titles[field].toLowerCase() === 'link') && copyToClipBoard(indexed.slug)}
+                  onClick={() => (titles[field].toLowerCase() === 'link') && copyToClipBoard(`ref/${indexed.slug}/`)}
                 >
                   {process.env.REACT_APP_AUTH}
                   {`ref/${indexed[field]}/`}
@@ -238,7 +238,7 @@ export default function ReferralLinks() {
             <Typography>{t('global.NotFoundData')}</Typography>
           </div>
         )}
-        <Stack>
+        <Stack padding="10px">
           <Pagination
             count={pageCount}
             page={page}

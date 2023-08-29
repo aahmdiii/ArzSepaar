@@ -1,6 +1,12 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button, CircularProgress, Typography } from '@mui/material';
+import {
+  Button,
+  CircularProgress,
+  Stack,
+  Typography,
+} from '@mui/material';
+import Pagination from '@mui/material/Pagination';
 import ContainerBox from '../../../components/ContainerBox';
 import Table from './Table';
 import styles from './index.module.scss';
@@ -9,6 +15,8 @@ import { ReactComponent as NotFoundData } from '../../../media/svg/not-found-dat
 
 export default function Security() {
   const { t } = useTranslation();
+  const [page, setPage] = useState(1);
+  const [pageCount, setPageCount] = useState();
   const changePassPage = () => {
     window.location.href = `${process.env.REACT_APP_AUTH}password_reset/`;
   };
@@ -17,9 +25,30 @@ export default function Security() {
     data: getSessionsData,
     isLoading: loading,
   } = shopsApi.useGetSessions();
+
+  const session = (limit, offset) => {
+    getSessions({
+      params: {
+        limit,
+        offset,
+      },
+      onSuccess: (data) => {
+        setPageCount(Math.ceil(data.data.count / 10));
+      },
+    });
+  };
   useEffect(() => {
-    getSessions();
+    session();
   }, []);
+  const handleChangePage = (event, newPage) => {
+    const limit = 10;
+    const offset = (newPage - 1) * limit;
+    getSessions({
+      limit,
+      offset,
+    });
+    setPage(newPage);
+  };
   return (
     <>
       <ContainerBox
@@ -52,6 +81,17 @@ export default function Security() {
           </div>
         )}
       </div>
+      {getSessionsData?.data.count > 0 && !loading && (
+        <Stack padding="10px">
+          <Pagination
+            count={pageCount}
+            page={page}
+            shape="rounded"
+            onChange={handleChangePage}
+            size="small"
+          />
+        </Stack>
+      )}
     </>
   );
 }

@@ -137,6 +137,7 @@ export const PAYMENTS_CURRENCY_OPTIONS = [
   { label: 'BNB', value: 'BNB' },
   { label: 'BUSD', value: 'BUSD' },
   { label: 'XRP', value: 'XRP' },
+  { label: 'BCH', value: 'BCH' },
 ];
 
 export const PAYMENTS_CURRENCY_FROM_OPTIONS = [
@@ -148,6 +149,7 @@ export const PAYMENTS_CURRENCY_FROM_OPTIONS = [
   { label: 'BNB', value: 'BNB' },
   { label: 'BUSD', value: 'BUSD' },
   { label: 'XRP', value: 'XRP' },
+  { label: 'BCH', value: 'BCH' },
 ];
 
 export const PAYMENTS_CURRENCY_TO_OPTIONS = [
@@ -159,6 +161,7 @@ export const PAYMENTS_CURRENCY_TO_OPTIONS = [
   { label: 'BNB', value: 'BNB' },
   { label: 'BUSD', value: 'BUSD' },
   { label: 'XRP', value: 'XRP' },
+  { label: 'BCH', value: 'BCH' },
 ];
 
 export const TransactionTableHead = [
