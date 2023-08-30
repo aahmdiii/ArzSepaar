@@ -1187,6 +1187,27 @@ class Payment(TransactionRequest):
         return outcome_amount
 
     @property
+    def invoice_reference(self) -> str | None:
+        if self.invoice:
+            return self.invoice.reference
+
+        return None
+
+    @property
+    def invoice_currency(self) -> str | None:
+        if self.invoice:
+            return self.invoice.currency.standard_name
+
+        return None
+
+    @property
+    def invoice_amount(self) -> str | None:
+        if self.invoice:
+            return self.invoice.standard_amount
+
+        return None
+
+    @property
     def deposit_hash(self) -> str | None:
         if not self.transactions.filter(type=Transaction.Type.DEPOSIT).exists():
             return None

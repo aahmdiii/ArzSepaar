@@ -812,7 +812,7 @@ class SelfPaymentSerializer(BaseSerializer):
     order_description: CharField = CharField(read_only=True)
     status: CharField = CharField(source="standard_status")
     address: CharField = CharField(read_only=True)
-    currency: CharField = CharField(source="currency.name")
+    currency: CharField = CharField(source="currency.standard_name")
     amount: DecimalField = DecimalField(
         source="standard_amount",
         max_digits=CRYPTO_MAX_DIGITS,
@@ -835,10 +835,7 @@ class SelfPaymentSerializer(BaseSerializer):
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
     )
-    invoice_reference: CharField = CharField(source="invoice.reference")
-    invoice_currency: CharField = CharField(source="invoice.currency.name")
     invoice_amount: DecimalField = DecimalField(
-        source="invoice.standard_amount",
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
     )
