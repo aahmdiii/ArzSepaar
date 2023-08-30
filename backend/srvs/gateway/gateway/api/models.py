@@ -1188,17 +1188,19 @@ class Payment(TransactionRequest):
 
     @property
     def deposit_hash(self) -> str | None:
-        if not self.transactions.filter(type=1).exists():
+        if not self.transactions.filter(type=Transaction.Type.DEPOSIT).exists():
             return None
 
-        return self.transactions.get(type=1).transaction_hash
+        return self.transactions.get(
+            type=Transaction.Type.DEPOSIT
+        ).transaction_hash
 
     @property
     def deposit_block_date(self) -> DateTimeField | None:
-        if not self.transactions.filter(type=1).exists():
+        if not self.transactions.filter(type=Transaction.Type.DEPOSIT).exists():
             return None
 
-        return self.transactions.get(type=1).block_date
+        return self.transactions.get(type=Transaction.Type.DEPOSIT).block_date
 
     @property
     def transaction_deposit(self) -> Transaction:
