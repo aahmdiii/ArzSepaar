@@ -875,7 +875,7 @@ class SelfRequestWithdraw(Serializer):
     )
     currency: CharField = CharField()
     address: CharField = CharField(max_length=100)
-    note: CharField = CharField(max_length=64)
+    note: CharField = CharField(required=False, max_length=64)
 
 
 class SelfWithdrawalSerializer(ModelSerializer):

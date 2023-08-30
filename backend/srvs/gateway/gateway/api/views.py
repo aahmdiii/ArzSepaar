@@ -1371,7 +1371,7 @@ class SelfShopViewSet(
             shop=shop,
             currency=currency,
             amount=(validated_data["amount"] * 10 ** currency.coin.decimals),
-            note=validated_data["note"],
+            note=validated_data.get("note", None),
             address=validated_data["address"],
             type=TransactionRequest.Type.WITHDRAW,
         )
