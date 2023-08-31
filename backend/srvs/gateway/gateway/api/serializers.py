@@ -95,7 +95,7 @@ class BaseInvoiceSerializer(Serializer):
 
 class ShopSerializer(BaseSerializer):
     auto_convert_currency = CharField(
-        source="auto_convert_currency.standard_name",
+        source="auto_convert_currency.name",
         read_only=True,
     )
 
@@ -442,7 +442,7 @@ class PublicShopCurrencySerializer(BaseSerializer):
     currency_id = ReadOnlyField(source="currency.id")
     coin_name = ReadOnlyField(source="currency.coin.name")
     currency_name = ReadOnlyField(source="currency.name")
-    name = CharField(source="currency.standard_name")
+    name = CharField(source="currency.name")
     currency_popular = CharField(source="currency.popular", read_only=True)
     currency_stable = CharField(source="currency.stable", read_only=True)
 
@@ -542,7 +542,7 @@ class PublicPaymentSerializer(BaseSerializer):
 
 class PublicCurrencySerializer(BaseSerializer):
     coin_name: CharField = CharField(source="coin.name")
-    name: CharField = CharField(source="standard_name")
+    name: CharField = CharField(source="name")
 
     class Meta:
         model = Currency
@@ -769,7 +769,7 @@ class SelfShopGenerateInvoiceSerializer(Serializer):
 class SelfShopCurrencySerializer(BaseSerializer):
     id = CharField()
     currency_id = CharField(source="currency.id", read_only=True)
-    currency_name = CharField(source="currency.standard_name", read_only=True)
+    currency_name = CharField(source="currency.name", read_only=True)
     currency_popular = CharField(source="currency.popular", read_only=True)
     currency_stable = CharField(source="currency.stable", read_only=True)
     currency_fee = DecimalField(
@@ -812,7 +812,7 @@ class SelfPaymentSerializer(BaseSerializer):
     order_description: CharField = CharField(read_only=True)
     status: CharField = CharField(source="standard_status")
     address: CharField = CharField(read_only=True)
-    currency: CharField = CharField(source="currency.standard_name")
+    currency: CharField = CharField(source="currency.name")
     amount: DecimalField = DecimalField(
         source="standard_amount",
         max_digits=CRYPTO_MAX_DIGITS,
