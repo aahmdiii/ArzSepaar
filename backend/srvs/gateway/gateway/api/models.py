@@ -688,7 +688,7 @@ class Shop(BaseAbstractModel):
 
         invoices_annotated = internal_txs.annotate(
             percentage=(
-                (F("sum") * Value(100, output_field=DecimalField())) /
+                (F("sum") * Value(99.99, output_field=DecimalField())) /
                 Value(total, output_field=DecimalField())
             ),
         )
