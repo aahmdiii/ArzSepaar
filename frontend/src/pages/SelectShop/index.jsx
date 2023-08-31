@@ -15,7 +15,8 @@ export default function SelectShop() {
   const [, setCurrency] = useState();
   const [shop, setShop] = useState({});
   const [value, setValue] = useState();
-  const { mutate: getCurrencyShops, data: currencies } = publicApi.useGetCurrencyShops();
+  const { mutate: getCurrencyShops, data: currencies } = publicApi.useGetCurrencies();
+  console.log(currencies);
   const { mutate: generateCreatInvoice } = shopsApi.usePostGenerateInvoice();
   const { mutate: getShops, data: dataShops } = shopsApi.useGetShops();
   const notify = (title = '') => toast(title, {
@@ -55,7 +56,7 @@ export default function SelectShop() {
       />
       <DropDownList
         title="Select currency"
-        list={currencies?.data}
+        list={currencies?.data.results}
         setTitle={setCurrency}
         id="currency-select"
       />

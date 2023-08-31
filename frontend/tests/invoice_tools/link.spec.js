@@ -5,11 +5,12 @@ test('link', async ({ page }) => {
   await API_SERVICE_RESET.post('');
   test.setTimeout(1200000);
 
-  await page.goto('/invoices_tools', { waitUntil: 'networkidle' });
+  await page.goto('/invoices-tools', { waitUntil: 'networkidle' });
   await page.getByRole('link', { name: 'Invoice Tools' }).click();
 
   await page.waitForSelector('tr:nth-child(1)')
   const firstRow = page.locator('tr:nth-child(1)');
+  await new Promise((r) => setTimeout(r, 10000));
   await firstRow.locator(
     `td:nth-child(4)`).click();
 

@@ -54,10 +54,11 @@ export default function Convert({ setOpen }) {
     }, {
       onError: (error) => {
         if (error.response.data.detail) {
-          notifyToast(`${t(`message.${error.response.data.detail}`)}`, false);
+          notifyToast(error.response.data.detail, false);
         } else {
           Object.keys(error.response.data).forEach((key) => {
-            notifyToast(`${t(`message.${key}__${error.response.data[key][0]}`)}`, false);
+            const errors = `${key.charAt(0).toUpperCase() + key.slice(1)}: ${error.response.data[key][0]}`;
+            notifyToast(errors, false);
           });
         }
       },

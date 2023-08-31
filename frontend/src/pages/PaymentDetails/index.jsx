@@ -106,7 +106,7 @@ export default function PaymentDetails() {
         }));
       }
       if (selectedTab === 'All') {
-        setData(currencyShops?.data);
+        setData(dataOrigin);
       }
     }
   }, [selectedTab, dataOrigin]);

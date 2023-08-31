@@ -130,7 +130,8 @@ export default function TableDataInvoice({ invoiceList, onActionField }) {
             </TableCell>
             <TableCell align="center" size="small">
               {item.amount}
-              $
+              &nbsp;
+              {item.currency}
             </TableCell>
             <TableCell
               align="center"

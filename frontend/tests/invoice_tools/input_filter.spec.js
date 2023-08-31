@@ -7,7 +7,7 @@ function filterInvoiceTools(textSearch, text, value) {
 
     test.setTimeout(1200000);
 
-    await page.goto('/invoices_tools', { waitUntil: 'networkidle' });
+    await page.goto('/invoices-tools', { waitUntil: 'networkidle' });
 
     await page.getByRole('link', { name: 'Invoice Tools' }).click();
     await page.getByRole('button', { name: 'Open filter' }).click();

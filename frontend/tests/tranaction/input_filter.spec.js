@@ -9,6 +9,7 @@ function allTransaction() {
     await page.goto('/transactions', { waitUntil: 'networkidle' });
 
     await page.getByRole('link', { name: 'Transactions' }).click();
+    await page.getByRole('button', { name: 'Payments' }).click();
     await page.getByRole('row');
     await expect(page.getByRole('row')).toHaveCount(11, { timeout: 50000 });
   });

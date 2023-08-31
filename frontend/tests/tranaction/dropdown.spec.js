@@ -10,6 +10,7 @@ function dropDown(head, item, reference, expectedRows, testCell) {
       await page.goto('/transactions', { waitUntil: 'networkidle' });
 
       await page.getByRole('link', { name: 'Transactions' }).click();
+      await page.getByRole('button', { name: 'Payments' }).click();
       await page.getByRole('button', { name: 'Open filter' }).click();
       await page.getByRole('button', { name: head }).click();
       await page.getByRole('option', { name: item }).click();

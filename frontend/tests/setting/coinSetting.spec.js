@@ -13,13 +13,7 @@ function coinSetting(name, coin) {
     await page.waitForSelector(`#${coin}`);
     await page.locator(`#${coin}`).click();
 
-    await page.goto('/pay');
-    await page.locator('#shop-select').click();
-    await page.locator('#eBay').click();
-    await page.locator('#currency-select').click();
-    await page.getByRole('button', { name: 'USDT (TRC20)', exact: true }).click();
-    await page.getByPlaceholder('amount').fill('1');
-    await page.getByRole('button', { name: 'Confirm' }).click();
+    await page.goto('https://dev-zion-merchant.devastation.ru/invoice/dcc4bc3d-f7b5-48de-a4a9-ce7731a244be');
 
     await page.getByPlaceholder('BTC, ETC, USDT...').fill(coin);
 
@@ -32,5 +26,5 @@ function coinSetting(name, coin) {
   });
 }
 
-coinSetting('coinSettingDeActive', 'ZEC');
-coinSetting('coinSettingActive', 'LTC');
+coinSetting('coinSettingDeActive', 'LTC');
+coinSetting('coinSettingActive', 'ZEC');

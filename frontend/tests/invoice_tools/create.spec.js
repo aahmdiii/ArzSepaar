@@ -6,7 +6,7 @@ function create(name, amount, alert) {
     await API_SERVICE_RESET.post('');
     test.setTimeout(1200000);
 
-    await page.goto('/invoices_tools', { waitUntil: 'networkidle' });
+    await page.goto('/invoices-tools', { waitUntil: 'networkidle' });
     await page.getByRole('link', { name: 'Invoice Tools' }).click();
 
     if (name === 'callBack') {

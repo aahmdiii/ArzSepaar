@@ -313,7 +313,7 @@
     "setUpPaymentSettings": "How to set up payment settings?",
     "paymentMarkup": "Payment markup",
     "paymentCovering": "Payment covering",
-    "payingServiceAndNetworkCommission.": "Choose who will be paying service and network commission.",
+    "payingServiceAndNetworkCommission": "Choose who will be paying service and network commission.",
     "setUpThisFeature": "See how to set up this feature.",
     "shop": "Shop",
     "client": "Client",
@@ -367,7 +367,10 @@
     "New shop added": "New shop added",
     "Default shop is changed": "Default shop is changed",
     "Default shop isn't changed, please try again!": "Default shop isn't changed, please try again!",
-    "under minimum accepted amount": "under minimum accepted amount"
+    "under minimum accepted amount": "under minimum accepted amount",
+    "insufficient balance": "insufficient balance",
+    "0__O": "0: Only 0 decimals places are allowed",
+    "Not found.": "Not found."
   },
   "sidebar": {
     "start": "Start",

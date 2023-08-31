@@ -106,7 +106,7 @@
 }
 
 .select {
-  @include large;
+  @include largeBold;
 
   color: var(--text-color);
   margin-bottom: 16px;

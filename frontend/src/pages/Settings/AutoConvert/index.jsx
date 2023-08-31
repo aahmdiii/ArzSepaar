@@ -75,6 +75,7 @@ export default function AutoConvert() {
     if (defaultShop) {
       getShopDefault({}, {
         onSuccess: (item) => {
+          setCurrencyName(item.data.auto_convert_currency);
           setStatus(item.data.auto_convert);
         },
       });
@@ -85,7 +86,7 @@ export default function AutoConvert() {
     setData(currencies?.data);
     setList(currencies?.data);
     const coins = [];
-    setCurrencyName(currencies?.data[0].currency_name);
+    // setCurrencyName(currencies?.data[0].currency_name);
     currencies?.data.map((item) => (
       coins.push({
         id: item.currency_id,

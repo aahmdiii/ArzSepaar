@@ -27,7 +27,7 @@ import TableReferralLink from './TableReferralLink';
 import { ReactComponent as NotFoundData } from '../../../media/svg/not-found-data.svg';
 
 const fieldOrder = [
-  'link',
+  'slug',
   'name',
   'visited_count',
   'registrations_count',
@@ -45,7 +45,7 @@ export default function ReferralLinks() {
   const [detail, setDetail] = useState([]);
   const [indexed, setIndexed] = useState();
   const titles = {
-    link: t('affiliate.link'),
+    slug: t('affiliate.link'),
     name: t('affiliate.name'),
     visited_count: t('affiliate.visitedCount'),
     registrations_count: t('affiliate.registrations'),
@@ -294,7 +294,14 @@ export default function ReferralLinks() {
                   <FilledInput
                     id="filled-adornment-amount"
                     sx={{ backgroundColor: 'baGray.main' }}
-                    startAdornment={<InputAdornment position="start">{`${window.location.origin}/ref/`}</InputAdornment>}
+                    startAdornment={
+                      (
+                        <InputAdornment position="start">
+                          {`${process.env.REACT_APP_AUTH}`.substr(0, 20)}
+                          .../ref/
+                        </InputAdornment>
+                      )
+                  }
                     value={referralLink}
                     onChange={(event) => setReferralLink(event.target.value)}
                   />

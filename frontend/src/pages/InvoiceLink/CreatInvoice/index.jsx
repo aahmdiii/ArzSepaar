@@ -107,7 +107,7 @@ export default function CreateInvoice({ setOpen }) {
         <div className={style.dropdown}>
           <DropDownMenu
             itemsList={currencies}
-            selectedItem={items.payment__currency}
+            selectedItem={items.currency}
             dispatch={dispatch}
             field="currency"
           />
