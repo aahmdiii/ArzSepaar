@@ -769,7 +769,7 @@ class SelfShopGenerateInvoiceSerializer(Serializer):
 class SelfShopCurrencySerializer(BaseSerializer):
     id = CharField()
     currency_id = CharField(source="currency.id", read_only=True)
-    currency_name = CharField(source="currency.name", read_only=True)
+    currency_name = CharField(source="currency.standard_name", read_only=True)
     currency_popular = CharField(source="currency.popular", read_only=True)
     currency_stable = CharField(source="currency.stable", read_only=True)
     currency_fee = DecimalField(
