@@ -10,7 +10,7 @@ docker_image(
     extra_build_args=[
         "REACT_APP_API_PUBLIC_URL=https://dev-zion-public-api.devastation.ru/",
         "REACT_APP_API_URL=https://dev-zion-api.devastation.ru/",
-        "REACT_APP_CHECKOUT=https://dev-checkout.devastation.ru/",
+        "REACT_APP_CHECKOUT=https://dev-zion-checkout.devastation.ru/",
         "REACT_APP_AUTH=https://dev-zion-auth.devastation.ru/",
     ],
     dependencies=[
@@ -26,7 +26,7 @@ docker_image(
     extra_build_args=[
         "REACT_APP_API_PUBLIC_URL=https://stage-zion-public-api.devastation.ru/",
         "REACT_APP_API_URL=https://stage-zion-api.devastation.ru/",
-        "REACT_APP_CHECKOUT=https://stage-checkout.devastation.ru/",
+        "REACT_APP_CHECKOUT=https://stage-zion-checkout.devastation.ru/",
         "REACT_APP_AUTH=https://stage-zion-auth.devastation.ru/",
     ],
     dependencies=[
