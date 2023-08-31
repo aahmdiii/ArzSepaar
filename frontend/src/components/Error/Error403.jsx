@@ -1,8 +1,11 @@
 import React from 'react';
+import { useParams } from 'react-router-dom';
 import NotFound from '../../pages/NotFound';
 
 export default function Error403() {
+  const { id } = useParams();
+  console.log(id, 'params');
   return (
-    <NotFound statusError={403} messageError="Please Login" />
+    <NotFound statusError={id} messageError="Please Login" />
   );
 }

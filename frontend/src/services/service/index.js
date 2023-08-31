@@ -35,6 +35,10 @@ API_SERVICE.interceptors.response.use(
       toast.error('Please login!');
       window.location.replace(`${process.env.REACT_APP_AUTH}login/`);
     }
+    if (error.response.status === 500) {
+      window.location.replace(`${window.location.origin}/error/500`);
+      toast.error('error');
+    }
     // eslint-disable-next-line implicit-arrow-linebreak
     return Promise.reject(error);
   },

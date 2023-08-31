@@ -49,7 +49,7 @@ export default function Router() {
       element: <Payments />,
     },
     {
-      path: '403',
+      path: 'error/:id',
       element: <Error403 />,
     },
   ]);

@@ -14,7 +14,7 @@ export default function NotFound({ messageError, statusError }) {
         Error
         {statusError}
       </div>
-      {statusError === 403 && (
+      {(statusError === 403 || statusError === '500') && (
         <Button
           variant="contained"
           color="greenBtn"
