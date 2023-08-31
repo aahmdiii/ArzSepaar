@@ -51,7 +51,6 @@ from django.db.models.expressions import CombinedExpression
 from django.db.models.functions import Coalesce, Lower, Trunc
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
-from rest_framework.exceptions import ValidationError
 
 from backend.clients.binance import AsyncBinanceClient, BinanceClient
 from backend.clients.blockchain import AsyncBlockchainClient, BlockchainClient
@@ -65,6 +64,7 @@ from backend.srvs.gateway.gateway.api.exceptions import (
     InsufficientBalance,
     InsufficientNativeCurrency,
     InvalidCurrency,
+    InvalidDecimals,
     InvalidInvoice,
     InvalidTransactionHash,
     MultipleDeposit,
@@ -1213,7 +1213,7 @@ class Payment(TransactionRequest):
             return None
 
         return self.transactions.get(
-            type=Transaction.Type.DEPOSIT
+            type=Transaction.Type.DEPOSIT,
         ).transaction_hash
 
     @property
@@ -2014,7 +2014,7 @@ class Conversion(TransactionRequest):
         ).normalize()
         decimals_places = normalized_amount.as_tuple().exponent * -1
         if coin.conversion_allowed_decimals < decimals_places:
-            raise ValidationError(
+            raise InvalidDecimals(
                 f"Only {coin.conversion_allowed_decimals} decimals places are allowed",
             )
 
