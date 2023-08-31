@@ -8,8 +8,7 @@ docker_image(
     repository="registry.digitalocean.com/zion-registry/merchant-frontend",
     image_tags=[
         "dev-latest",
-        "{build_args.CI_IMAGE_TAG}",
-        "{build_args.CI_IMAGE_TAG_LATEST}",
+        "dev-{build_args.CI_IMAGE_TAG}",
     ],
     extra_build_args=[
         "REACT_APP_API_PUBLIC_URL=https://dev-zion-public-api.devastation.ru/",
@@ -28,8 +27,7 @@ docker_image(
     repository="registry.digitalocean.com/zion-registry/merchant-frontend",
     image_tags=[
         "stage-latest",
-        "{build_args.CI_IMAGE_TAG}",
-        "{build_args.CI_IMAGE_TAG_LATEST}",
+        "stage-{build_args.CI_IMAGE_TAG}",
     ],
     extra_build_args=[
         "REACT_APP_API_PUBLIC_URL=https://stage-zion-public-api.devastation.ru/",
@@ -48,8 +46,7 @@ docker_image(
     repository="registry.digitalocean.com/zion-registry/merchant-frontend",
     image_tags=[
         "latest",
-        "{build_args.CI_IMAGE_TAG}",
-        "{build_args.CI_IMAGE_TAG_LATEST}",
+        "prod-{build_args.CI_IMAGE_TAG}",
     ],
     extra_build_args=[
         "REACT_APP_API_PUBLIC_URL=https://public-api.zion.ae/",
