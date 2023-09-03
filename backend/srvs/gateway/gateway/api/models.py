@@ -1377,7 +1377,7 @@ class Payment(TransactionRequest):
                     network_name=self.currency.network.native_coin.code,
                 )
                 denominator = 10 ** (
-                    self.currency.coins.decimals -
+                    self.currency.coin.decimals -
                     self.currency.coin.conversion_allowed_decimals
                 )
                 conversion_amount = (self.balance // denominator) * denominator
