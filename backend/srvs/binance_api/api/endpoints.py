@@ -86,7 +86,7 @@ async def post_withdraw(request: Request) -> Response:
         if validated.network == "BNB":
             network = "BSC"
         amount = decimal.Decimal(validated.amount)
-        amount = amount.quantize(decimal.Decimal("0.00000001"), rounding=decimal.ROUND_DOWN)
+        amount = amount.quantize(decimal.Decimal("0.000001"), rounding=decimal.ROUND_DOWN)
         params = {
             "coin": validated.coin,
             "network": network,
