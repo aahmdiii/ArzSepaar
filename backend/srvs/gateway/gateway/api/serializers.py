@@ -505,7 +505,7 @@ class PublicInvoiceGeneratePaymentSerializer(Serializer):
 
 
 class PublicPaymentSerializer(BaseSerializer):
-    invoice_reference: CharField = CharField(source="invoice_reference")
+    invoice_reference: CharField = CharField()
     status: CharField = CharField(
         source="get_status_display",
         read_only=True,
