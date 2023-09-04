@@ -99,9 +99,9 @@ from backend.types import HeightTransaction, WithdrawTransaction
 async_binance = AsyncBinanceClient(rabbit_url=RABBIT_URL, queue=BINANCE_QUEUE)
 binance = BinanceClient(BINANCE_API_URL)
 AFFILIATION_REWARD_RATE = {
-    1: Decimal(0.4) * Decimal(10 ** PRICE_DECIMALS),
-    2: Decimal(0.09) * Decimal(10 ** PRICE_DECIMALS),
-    3: Decimal(0.01) * Decimal(10 ** PRICE_DECIMALS),
+    1: Decimal(0.4),
+    2: Decimal(0.09),
+    3: Decimal(0.01),
 }
 
 
@@ -666,6 +666,7 @@ class Shop(BaseAbstractModel):
     ) -> QuerySet[Invoice]:
         internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
             shop=self.id,
+            type=InternalTransaction.Type.Deposit,
         )
 
         internal_txs = internal_txs.annotate(
