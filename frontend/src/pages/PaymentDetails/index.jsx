@@ -74,7 +74,7 @@ export default function PaymentDetails() {
     };
     generateInvoicePayment(currency, {
       onSuccess: (response) => {
-        history(`/payments/${response.data.id}`);
+        history(`/payment/${response.data.id}`);
       },
       onError: (error) => {
         if (error.response.data.detail) {
