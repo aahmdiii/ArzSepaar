@@ -2334,7 +2334,7 @@ class Block(BaseAbstractModel):
                         if completed:
                             if tx["height"] == transaction_.height:
 
-                                if not payment.invoice.fixed_rate:
+                                if not payment.fixed_rate:
                                     payment.fee = payment.real_fee
 
                                 if transaction_.type == Transaction.Type.MANUAL_TRANSFER:
