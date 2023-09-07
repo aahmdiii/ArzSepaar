@@ -24,16 +24,3 @@
   flex-direction: column;
   width: 100%;
 }
-
-.toastContainer {
-  @include small-down {
-    width: 100%;
-  }
-  @include small-only {
-    width: 70%;
-  }
-  @include medium-only {
-    width: 50%;
-  }
-  width: 30%;
-}

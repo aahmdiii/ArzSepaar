@@ -1,12 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { ToastContainer, toast } from 'react-toastify';
+import { toast } from 'react-toastify';
 import { useParams, useNavigate } from 'react-router-dom';
 import { IoMdSearch } from 'react-icons/io';
 import Footer from '../../components/MainFooter';
 import PanelContentTableTab
   from '../../components/PanelContentTableTab';
 import CompletedImg from '../../media/png/check-mark.png';
-import InCompletedImg from '../../media/png/uncheck-mark.png';
 import ErrorScreen from '../../components/ErrorScreen';
 import ActivityIndicator from '../../components/LoadingPage';
 import { IMG } from '../../helpers/images';
@@ -14,6 +13,7 @@ import 'react-toastify/dist/ReactToastify.min.css';
 import { PROVIDER_PAYMENT_METHODS } from '../../configs/consts';
 import styles from './index.module.scss';
 import { publicApi } from '../../services/_public';
+import UnCompletedImg from '../../media/png/uncheck-mark.png';
 
 export default function PaymentDetails() {
   const { id } = useParams();
@@ -35,9 +35,17 @@ export default function PaymentDetails() {
   const [locked, setLock] = useState(false);
   const [dataOrigin, setDataOrigin] = useState([]);
   const history = useNavigate();
-  const notify = (title = '', status = true) => toast(title, {
-    icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
-  });
+  const notify = (title, status = true) => {
+    if (status) {
+      toast.success(title, {
+        icon: <img src={status ? CompletedImg : UnCompletedImg} alt="checkMark" />,
+      });
+    } else {
+      toast.error(title, {
+        icon: <img src={status ? CompletedImg : UnCompletedImg} alt="checkMark" />,
+      });
+    }
+  };
   const filterBySearch = (event) => {
     const query = event.target.value;
     let updatedList = [...dataOrigin];
@@ -188,7 +196,6 @@ export default function PaymentDetails() {
             ))}
           </div>
         </div>
-        <ToastContainer hideProgressBar closeButton={false} />
         <Footer />
       </div>
     );

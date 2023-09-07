@@ -21,10 +21,10 @@ import Loading from '../../../components/MuiLoading';
 import CompletedImg from '../../../media/png/check-mark.png';
 import CustomSelect from '../../../components/CustomSelect';
 import { ReactComponent as CopyIcon } from '../../../media/svg/copyMini.svg';
-import InCompletedImg from '../../../media/png/uncheck-mark.png';
 import { shopsApi } from '../../../services/_shops';
 import TableReferralLink from './TableReferralLink';
 import { ReactComponent as NotFoundData } from '../../../media/svg/not-found-data.svg';
+import UnCompletedImg from '../../../media/png/uncheck-mark.png';
 
 const fieldOrder = [
   'slug',
@@ -51,9 +51,17 @@ export default function ReferralLinks() {
     registrations_count: t('affiliate.registrations'),
     earnings: t('affiliate.earning'),
   };
-  const notify = (title = '', status = true) => toast.success(title, {
-    icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
-  });
+  const notifyToast = (title, status = true) => {
+    if (status) {
+      toast.success(title, {
+        icon: <img src={status ? CompletedImg : UnCompletedImg} alt="checkMark" />,
+      });
+    } else {
+      toast.error(title, {
+        icon: <img src={status ? CompletedImg : UnCompletedImg} alt="checkMark" />,
+      });
+    }
+  };
   const [pageCount, setPageCount] = useState();
   const [page, setPage] = useState(1);
 
@@ -61,7 +69,7 @@ export default function ReferralLinks() {
     debounce(
       (text) => {
         navigator.clipboard.writeText(process.env.REACT_APP_AUTH + text);
-        notify(`${t('message.link copied to clipboard')}`);
+        notifyToast(`${t('message.link copied to clipboard')}`);
       },
       10000,
       { leading: true, trailing: false, maxWait: 10000 },
@@ -127,10 +135,6 @@ export default function ReferralLinks() {
     setPageCount(Math.ceil(count / 10));
   }, [listReferralLink]);
 
-  const InvoiceNotify = (title = 'New invoice added', status = true) => toast(title, {
-    icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
-  });
-
   const {
     mutate: generateReferrals,
     isLoading: generateLoading,
@@ -145,7 +149,7 @@ export default function ReferralLinks() {
       onSuccess: () => {
         setIsOpen(false);
         tableData();
-        InvoiceNotify(`${t('message.New Referral link was successfully created')}`, true);
+        notifyToast(`${t('message.New Referral link was successfully created')}`, true);
       },
       onError: (error) => {
         Object.keys(error.response.data).forEach((key) => {
@@ -153,7 +157,7 @@ export default function ReferralLinks() {
           if (error.response.data.detail) {
             errors = error.response.data.detail;
           }
-          InvoiceNotify(`${t(`message.${errors}`)}`, false);
+          notifyToast(`${t(`message.${errors}`)}`, false);
         });
       },
     });

@@ -9,15 +9,23 @@ import { useDispatch } from 'react-redux';
 import { setDefault, setShops } from '../../../../redux/app.slice';
 import 'react-toastify/dist/ReactToastify.min.css';
 import CompletedImg from '../../../../media/png/check-mark.png';
-import InCompletedImg from '../../../../media/png/uncheck-mark.png';
 import InputField from '../../../../components/InputField';
 import Modal from '../../../Panel/Modal';
 import styles from './index.module.scss';
 import { shopsApi } from '../../../../services/_shops';
+import UnCompletedImg from '../../../../media/png/uncheck-mark.png';
 
-const notify = (title = '', status = true) => toast(title, {
-  icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
-});
+const notify = (title, status = true) => {
+  if (status) {
+    toast.success(title, {
+      icon: <img src={status ? CompletedImg : UnCompletedImg} alt="checkMark" />,
+    });
+  } else {
+    toast.error(title, {
+      icon: <img src={status ? CompletedImg : UnCompletedImg} alt="checkMark" />,
+    });
+  }
+};
 
 export default function ChangePassword({
   setIsOpen, shop, changeName, defaultShop, open,
@@ -52,7 +60,7 @@ export default function ChangePassword({
             setLock(false);
           },
         });
-        notify('Status changed successfully');
+        notify('Status changed successfully', true);
       },
       onError: (error) => {
         notify(error.response.data.detail, false);

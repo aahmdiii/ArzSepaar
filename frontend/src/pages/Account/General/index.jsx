@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { Button, CircularProgress, Typography } from '@mui/material';
-import { ToastContainer, toast } from 'react-toastify';
+import { toast } from 'react-toastify';
 import InputField from '../../../components/InputField';
 import Modal from '../../Panel/Modal';
 import CompletedImg from '../../../media/png/check-mark.png';
@@ -11,9 +11,17 @@ import styles from './index.module.scss';
 import { shopsApi } from '../../../services/_shops';
 import Profile from './Profile';
 
-const notify = (title = 'Successfull', status = true) => toast(title, {
-  icon: <img src={status ? CompletedImg : UnCompletedImg} alt="checkMark" />,
-});
+const notify = (title, status = true) => {
+  if (status) {
+    toast.success(title, {
+      icon: <img src={status ? CompletedImg : UnCompletedImg} alt="checkMark" />,
+    });
+  } else {
+    toast.error(title, {
+      icon: <img src={status ? CompletedImg : UnCompletedImg} alt="checkMark" />,
+    });
+  }
+};
 
 let selected = {};
 let password = '';
@@ -59,7 +67,7 @@ export default function General() {
     updateWithPassword(p, {
       onSuccess: () => {
         getProfile();
-        notify(`${selected.name} changed successfully`);
+        notify(`${selected.name} changed successfully`, true);
         setLock(false);
         setModalOpen(false);
         selected = '';
@@ -170,7 +178,6 @@ export default function General() {
           </div>
         </Modal>
       )}
-      <ToastContainer className={styles.toastContainer} hideProgressBar closeButton={false} id="toast" />
     </div>
   );
 }

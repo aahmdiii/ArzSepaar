@@ -1,7 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import PropTypes from 'prop-types';
-import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.min.css';
 import Button from '../../../../components/Button';
 import Modal from '../../../Panel/Modal';
@@ -24,7 +23,6 @@ export default function AlertPopup({
           </div>
         </div>
       </Modal>
-      <ToastContainer hideProgressBar closeButton={false} />
     </div>
   );
 }

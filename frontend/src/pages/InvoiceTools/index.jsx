@@ -18,7 +18,6 @@ import {
 } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { styled, useTheme } from '@mui/material/styles';
-import { ToastContainer } from 'react-toastify';
 import TableDataInvoice from './components/TableDataInvoice';
 import BasicModal from '../../components/BasicModal';
 import CustomInput from '../../components/CustomInput/index';
@@ -504,7 +503,6 @@ export default function InvoiceTools() {
         hasDatePicker
         hasDateRange
       />
-      <ToastContainer closeButton={false} />
     </div>
   );
 }

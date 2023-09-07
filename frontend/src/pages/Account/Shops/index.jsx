@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button, CircularProgress } from '@mui/material';
 import { useSelector, useDispatch } from 'react-redux';
-import { toast, ToastContainer } from 'react-toastify';
+import { toast } from 'react-toastify';
 import { setDefault } from '../../../redux/app.slice';
 import { ReactComponent as CheckCircle } from '../../../media/svg/circle-check-solid.svg';
 import ToggleSwitch from '../../Panel/PanelContent/ToggleSwitch';
@@ -119,7 +119,6 @@ export default function AccountShop() {
         </div>
       </div>
       <CardRenderer />
-      <ToastContainer className={styles.toastContainer} hideProgressBar closeButton={false} />
       {newShopModalIsOpen
         && (
         <NewShop setIsOpen={setNewShopModalIsOpen} open={newShopModalIsOpen} />

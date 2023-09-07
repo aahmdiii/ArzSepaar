@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { ToastContainer } from 'react-toastify';
 import moment from 'moment';
 import ActivityIndicator from '../../components/LoadingPage';
 import Timer from './Timer';
@@ -135,7 +134,6 @@ export default function Invoice() {
             {statusBox}
           </div>
         </div>
-        <ToastContainer hideProgressBar closeButton={false} />
       </div>
     </div>
   );

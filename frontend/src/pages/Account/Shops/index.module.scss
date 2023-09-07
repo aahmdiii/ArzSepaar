@@ -145,16 +145,3 @@
   width: 25%;
   text-align: right;
 }
-
-.toastContainer {
-  @include small-down {
-    width: 100%;
-  }
-  @include extra-small {
-    width: 100%;
-  }
-  @include small-only {
-    width: 70%;
-  }
-  width: 35%;
-}

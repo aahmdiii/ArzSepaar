@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { Button, Typography } from '@mui/material';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import { ToastContainer } from 'react-toastify';
 import style from './index.module.scss';
 import PanelContentWidget from '../../components/PanelContentWidget';
 import ArrowRight from '../../media/svg/green-arrow-right.svg';
@@ -114,7 +113,6 @@ export default function Wallet() {
             </div>
           )}
         </div>
-        <ToastContainer closeButton={false} />
       </div>
     );
   }

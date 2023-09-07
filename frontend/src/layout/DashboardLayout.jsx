@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { styled } from '@mui/material/styles';
 import { useDispatch } from 'react-redux';
-import { ToastContainer } from 'react-toastify';
 import { setDefault, setShops } from '../redux/app.slice';
 import Header from './header';
 import Nav from './nav';
@@ -76,7 +75,6 @@ export default function DashboardLayout() {
 
   return (
     <StyledRoot>
-      <ToastContainer />
       <Header onOpenNav={() => setOpen(true)} />
 
       <Nav openNav={open} onCloseNav={() => setOpen(false)} />

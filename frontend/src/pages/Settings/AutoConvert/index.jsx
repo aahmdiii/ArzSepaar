@@ -125,7 +125,11 @@ export default function AutoConvert() {
       onSuccess: () => {
         setStatus(!status);
         getShopDefault();
-        toast.success('Auto convert is enabled');
+        if (!status) {
+          toast.success('Auto convert is enabled');
+        } else {
+          toast.success('Auto convert is disabled');
+        }
       },
       onError: (error) => {
         if (error.response.data.detail) {

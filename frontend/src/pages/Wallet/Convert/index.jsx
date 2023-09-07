@@ -8,7 +8,7 @@ import {
   Typography,
 }
   from '@mui/material';
-import { toast, ToastContainer } from 'react-toastify';
+import { toast } from 'react-toastify';
 import { ReactComponent as ArrowLeft } from '../../../media/svg/arrow-left.svg';
 import { ContentPage } from '../../../components/Content/index';
 import CustomSelect from '../../../components/CustomSelect';
@@ -126,7 +126,6 @@ export default function Convert({ setOpen }) {
 
   return (
     <Box>
-      <ToastContainer />
       <Box display="flex" alignItems="center" marginBottom="15px">
         <Button variant="text" colorText="black" onClick={() => setOpen(false)}>
           <ArrowLeft />

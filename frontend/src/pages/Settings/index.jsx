@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { ToastContainer } from 'react-toastify';
 import { PROVIDER_SETTINGS_OPTIONS } from '../../configs/consts';
 import GeneralSettings from './General';
 import PanelContentTableTab from '../../components/PanelContentTableTab';
@@ -31,7 +30,6 @@ export default function PanelContentSettings() {
         {selectedTab === 'Auto Convert' && <AutoConvert />}
         {selectedTab === 'Coin Settings' && <CoinSettings />}
       </div>
-      <ToastContainer className={styles.toastContainer} hideProgressBar closeButton={false} />
     </div>
   );
 }

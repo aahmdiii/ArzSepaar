@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ToastContainer, toast } from 'react-toastify';
+import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.min.css';
 import InCompletedImg from '../../media/png/uncheck-mark.png';
 import Button from '../../components/Button';
@@ -76,10 +76,6 @@ export default function SelectShop() {
           onClick={ConfirmHandler}
         />
       </div>
-      <ToastContainer
-        hideProgressBar
-        closeButton={false}
-      />
     </div>
   );
 }
