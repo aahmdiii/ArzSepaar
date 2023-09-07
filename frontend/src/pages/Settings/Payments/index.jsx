@@ -49,20 +49,6 @@ export default function PaymentsSettings() {
     updateThreshold(data);
   }
 
-  const { mutate: updateCurrencies } = shopsApi.useUpdateCurrencies();
-
-  const updatePaidUser = (currencyId, status, statusField) => {
-    updateCurrencies({
-      id: currencyId,
-      [statusField]: !status,
-    }, {
-      onSuccess: () => {
-        getCurrencies();
-        setCurrencyComList(currencies?.data);
-      },
-    });
-  };
-
   useEffect(() => {
     if (defaultShop) {
       getCurrencies();
@@ -173,7 +159,10 @@ export default function PaymentsSettings() {
                           setChanger={setChanger}
                           currencyId={row.id}
                           field={`${head.field}_paid_by_user`}
-                          updatelist={() => updatePaidUser(row.id, row[`${head.field}_paid_by_user`], 'commission_paid_by_user')}
+                          currencies={currencies}
+                          setCurrencyComList={setCurrencyComList}
+                          statusCurrency="commission_paid_by_user"
+                          getCurrencies={getCurrencies}
                         />
                         )}
                         { head.field === 'fee' && (
@@ -187,7 +176,10 @@ export default function PaymentsSettings() {
                           setChanger={setChanger}
                           currencyId={row.id}
                           field={`${head.field}_paid_by_user`}
-                          updatelist={() => updatePaidUser(row.id, row[`${head.field}_paid_by_user`], 'fee_paid_by_user')}
+                          currencies={currencies}
+                          setCurrencyComList={setCurrencyComList}
+                          statusCurrency="fee_paid_by_user"
+                          getCurrencies={getCurrencies}
                         />
                         )}
                       </div>
