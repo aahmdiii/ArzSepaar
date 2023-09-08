@@ -198,16 +198,17 @@ class EthereumAdapter(BlockchainAdapterInterface):
                 "currency": self.network,
             }
 
-        data = transaction["input"]
+        data: HexBytes = transaction["input"]
         contract_address = transaction["to"]
         if contract_address not in CONTRACT_ADDRESSES[self.network].values():
             return None
 
-        if data[0:10] != "0xa9059cbb":
+        data_str: str = data.hex()
+        if data_str[0:10] != "0xa9059cbb":
             return None
 
         # first 10 characters are the method ID, but we only need arguments
-        args = data[10:]
+        args = data_str[10:]
 
         # if address start with 41, we have to remove it to prevent padding error
         if args[22:24] == "41":
