@@ -29,32 +29,26 @@ export default function RadioGroupSingleChoice({
 
   const updatePaidUser = (id, status, statusField, item) => {
     setState(item);
-    updateCurrencies(
-      {
-        id,
-        [statusField]: !status,
-      },
-      {
-        onSuccess: () => {
-          const updatedCurrencies = currencies.data.map((currency) => {
-            if (currency.id === id) {
-              if (field === 'commission_paid_by_user') {
-                return {
-                  ...currency,
-                  commission_paid_by_user: !currency.commission_paid_by_user,
-                };
-              }
-              return {
-                ...currency,
-                fee_paid_by_user: !currency.fee_paid_by_user,
-              };
+    updateCurrencies({
+      id,
+      [statusField]: !status,
+    }, {
+      onSuccess: () => {
+        /* eslint no-param-reassign: "error" */
+        const updateCurrency = currencies.data.filter((i) => {
+          if (i.id === id) {
+            if (field === 'commission_paid_by_user') {
+              i.commission_paid_by_user = !i.commission_paid_by_user;
+              return true;
             }
-            return currency;
-          });
-          setCurrencyComList(updatedCurrencies);
-        },
+            i.fee_paid_by_user = !i.fee_paid_by_user;
+            return true;
+          }
+          return true;
+        });
+        setCurrencyComList(updateCurrency);
       },
-    );
+    });
   };
 
   return (
