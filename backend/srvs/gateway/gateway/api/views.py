@@ -1281,7 +1281,7 @@ class SelfShopViewSet(
     def payments(self, request: Request, pk=None) -> Response:
         shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
         payments = Payment.objects.filter(
-            invoice__shop__id=shop.id,
+            shop__id=shop.id,
         )
 
         payments = self.filter_queryset(payments)
