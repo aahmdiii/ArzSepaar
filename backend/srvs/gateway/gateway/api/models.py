@@ -2010,7 +2010,7 @@ class Conversion(TransactionRequest):
         sender: str,
         hash_: str,
         time: int,
-        fee: float,
+        fee: int,
     ):
         currency: Currency = Currency.objects.get(
             name=currency,
@@ -2021,7 +2021,7 @@ class Conversion(TransactionRequest):
         transaction.receiver = receiver
         transaction.currency = currency
         transaction.amount = int(amount)
-        transaction.fee = int(fee)
+        transaction.fee = fee
         transaction.transaction_hash = hash_
         transaction.block_date = datetime.fromtimestamp(time)
         transaction.type = Transaction.Type.TRANSFER

@@ -336,7 +336,7 @@ class CreateConversionTransferSerializer(Serializer):
     sender: CharField = CharField(required=True)
     hash: CharField = CharField(required=True)
     time: IntegerField = IntegerField(required=True)
-    fee: FloatField = FloatField(required=False, allow_null=True)
+    fee: FloatField = IntegerField(default=0,allow_null=True)
 
 
 # endregion
