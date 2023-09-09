@@ -512,9 +512,35 @@ class Shop(BaseAbstractModel):
 
     @property
     def estimated_balance(self) -> dict:
+        internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
+            shop=self.id,
+        )
+        internal_txs_annotated = InternalTransaction.annotate_estimated_value(internal_txs)
+
+        ins = Sum(
+            F("estimated_price"),
+            filter=Q(type=InternalTransaction.Type.Deposit),
+        )
+        outs = Sum(
+            F("estimated_price"),
+            filter=Q(type=InternalTransaction.Type.Withdraw),
+        )
+
+        balances = internal_txs_annotated.values(
+            "currency",
+        ).annotate(
+            balance=(
+                Coalesce(ins, decimal.Decimal(0)) -
+                Coalesce(outs, decimal.Decimal(0))
+            ),
+            currency_name=F("currency__name"),
+        )
+
+        balances_aggregated = balances.aggregate(total=Sum("balance"))
+
         total = 0
-        for balance in self.balances:
-            total += balance["balance"]
+        if balances_aggregated["total"]:
+            total = balances_aggregated["total"]
 
         result = {
             "balance": total,
