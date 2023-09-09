@@ -1838,7 +1838,11 @@ class Withdrawal(TransactionRequest):
 class Conversion(TransactionRequest):
     converted: BooleanField[bool] = BooleanField(default=False)
     converted_amount: FloatField[float] = FloatField(default=0)
-    binance_withdraw_id: CharField[float] = CharField(null=True, max_length=120)
+    binance_withdraw_id: CharField[float] = CharField(
+        null=True,
+        max_length=120,
+        blank=True,
+    )
     destination_currency: ForeignKey[Currency] = ForeignKey(
         to=Currency,
         on_delete=RESTRICT,
@@ -1849,8 +1853,12 @@ class Conversion(TransactionRequest):
         on_delete=RESTRICT,
         related_name="conversion",
         null=True,
+        blank=True,
     )
-    accepted_at: DateTimeField[datetime] = DateTimeField(null=True)
+    accepted_at: DateTimeField[datetime] = DateTimeField(
+        null=True,
+        blank=True,
+    )
 
     @property
     def standard_converted_amount(self) -> float:
