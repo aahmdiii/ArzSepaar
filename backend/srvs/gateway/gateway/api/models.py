@@ -159,6 +159,12 @@ class PaymentManager(Manager):
             payment.save()
 
 
+class ReferralLinkManager(Manager):
+
+    def get_queryset(self):
+        return super().get_queryset().filter(is_deleted=False)
+
+
 # endregion
 
 
@@ -231,9 +237,12 @@ class ReferralLink(BaseAbstractModel):
     )
     slug: SlugField = SlugField(max_length=200, unique=True, null=True)
     visited_count: IntegerField = IntegerField(default=0)
+    is_deleted: BooleanField[bool] = BooleanField(default=False, null=False)
 
     class Meta:
         ordering = ["-created_at"]
+
+    objects = ReferralLinkManager()
 
     @property
     def standard_page(self) -> str:
@@ -259,6 +268,11 @@ class ReferralLink(BaseAbstractModel):
     @property
     def registrations_count(self) -> int:
         return self.registered_users.count()
+
+    def soft_delete(self):
+        self.is_deleted = True
+        self.slug = str(self.id)
+        self.save()
 
     def __str__(self):
         return self.slug
@@ -2469,7 +2483,7 @@ class InternalTransaction(BaseAbstractModel):
         current_user = shop.owner
         while level <= max_levels:
             referral_link: ReferralLink = current_user.referral_link
-            if not referral_link:
+            if not referral_link or referral_link.is_deleted:
                 break
 
             input_tx: InternalTransaction = InternalTransaction(

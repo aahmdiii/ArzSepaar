@@ -60,6 +60,7 @@ from backend.srvs.gateway.gateway.api.models import (
     Invoice,
     Network,
     Payment,
+    ReferralLink,
     Session,
     Shop,
     ShopCurrency,
@@ -1269,6 +1270,16 @@ class SelfShopViewSet(
         referral_link = get_object_or_404(shop.referral_links.all(), pk=link_id)
         serializer = SelfReferralLinkSerializer(referral_link)
         return Response(serializer.data, status=status.HTTP_200_OK)
+
+    @referral_link.mapping.delete
+    def delete_referral_link(self, request, pk=None, link_id=None):
+        _ = request
+        del request
+
+        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
+        referral_link: ReferralLink = get_object_or_404(shop.referral_links.all(), pk=link_id)
+        referral_link.soft_delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
     @action(
         methods=["get"],
