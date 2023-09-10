@@ -500,6 +500,7 @@ class PublicInvoiceGeneratePaymentSerializer(Serializer):
 
 class PublicPaymentSerializer(BaseSerializer):
     reference: CharField = CharField()
+    order_id: CharField = CharField()
     order_description: CharField = CharField()
     status: CharField = CharField(
         source="get_status_display",
@@ -524,6 +525,7 @@ class PublicPaymentSerializer(BaseSerializer):
             "id",
             "address",
             "reference",
+            "order_id",
             "order_description",
             "status",
             "coin_code",
