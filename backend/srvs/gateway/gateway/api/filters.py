@@ -33,8 +33,8 @@ class SelfInvoiceFilter(FilterSet):
 
 
 class SelfPaymentFilter(FilterSet):
-    invoice__reference__icontains = CharFilter(
-        field_name="invoice__reference",
+    reference__icontains = CharFilter(
+        field_name="reference",
         lookup_expr="icontains",
         label="Reference",
     )
@@ -87,6 +87,16 @@ class SelfPaymentFilter(FilterSet):
 
 
 class SelfWithdrawalFilter(FilterSet):
+    reference__icontains = CharFilter(
+        field_name="reference",
+        lookup_expr="icontains",
+        label="Reference",
+    )
+    address__icontains = CharFilter(
+        field_name="address",
+        lookup_expr="icontains",
+        label="Payment address",
+    )
     status = ChoiceFilter(
         field_name="status",
         choices=TransactionRequest.Status.choices,
