@@ -596,6 +596,32 @@ class Shop(BaseAbstractModel):
         internal_txs_grouped_by = internal_txs_grouped_by.order_by("-balance")
         return internal_txs_grouped_by
 
+    @property
+    def affiliate_balances(self):
+        internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
+            shop=self.id,
+        )
+        ins = Sum(
+            (F("amount") / 10 ** F("currency__coin__decimals")),
+            filter=Q(type=InternalTransaction.Type.Affiliate),
+        )
+        outs = Sum(
+            (F("amount") / 10 ** F("currency__coin__decimals")),
+            filter=Q(type=InternalTransaction.Type.Withdraw_Affiliate),
+        )
+
+        internal_txs_grouped_by = internal_txs.values(
+            "currency",
+        ).annotate(
+            balance=(
+                Coalesce(ins, decimal.Decimal(0)) -
+                Coalesce(outs, decimal.Decimal(0))
+            ),
+            currency_name=F("currency__name"),
+        )
+        internal_txs_grouped_by = internal_txs_grouped_by.order_by("-balance")
+        return internal_txs_grouped_by
+
     def balance(self, currency: Currency) -> int:
         internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
             shop=self.id,
@@ -626,7 +652,6 @@ class Shop(BaseAbstractModel):
         return internal_txs_grouped_by.first().get("balance")
 
     def affiliate_balance(self) -> int:
-
         internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
             shop=self.id,
             type__in=(

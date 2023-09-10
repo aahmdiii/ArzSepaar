@@ -908,6 +908,19 @@ class SelfShopViewSet(
     @action(
         detail=True,
         serializer_class=SelfShopBalanceSerializer,
+        url_path="affiliate-balance",
+    )
+    def affiliate_balance(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        shop: Shop = get_object_or_404(self.get_queryset(), id=pk)
+        serializer = SelfShopBalanceSerializer(shop.affiliate_balances, many=True)
+        return Response(serializer.data)
+
+    @action(
+        detail=True,
+        serializer_class=SelfShopBalanceSerializer,
         url_path="estimated-balance",
     )
     def estimated_balance(self, request: Request, pk=None) -> Response:
