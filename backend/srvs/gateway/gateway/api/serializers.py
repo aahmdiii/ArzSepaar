@@ -865,15 +865,18 @@ class SelfPaymentSerializer(BaseSerializer):
         ]
 
 
-class SelfRequestWithdraw(Serializer):
+class SelfAffiliationRequestWithdraw(Serializer):
     amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=16,
 
     )
-    currency: CharField = CharField()
     address: CharField = CharField(max_length=100)
-    note: CharField = CharField(required=False, max_length=64)
+    note: CharField = CharField(required=False, max_length=64, allow_null=True)
+
+
+class SelfRequestWithdraw(SelfAffiliationRequestWithdraw):
+    currency: CharField = CharField()
 
 
 class SelfWithdrawalSerializer(ModelSerializer):

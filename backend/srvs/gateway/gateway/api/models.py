@@ -616,6 +616,38 @@ class Shop(BaseAbstractModel):
 
         return internal_txs_grouped_by.first().get("balance")
 
+    def affiliate_balance(self) -> int:
+
+        internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
+            shop=self.id,
+            type__in=(
+                InternalTransaction.Type.Affiliate,
+                InternalTransaction.Type.Withdraw_Affiliate,
+            ),
+        )
+        ins = Sum(
+            F("amount"),
+            filter=Q(type=InternalTransaction.Type.Affiliate),
+        )
+        outs = Sum(
+            F("amount"),
+            filter=Q(type=InternalTransaction.Type.Withdraw_Affiliate),
+        )
+
+        internal_txs_grouped_by = internal_txs.values(
+            "currency",
+        ).annotate(
+            balance=(
+                Coalesce(ins, decimal.Decimal(0)) -
+                Coalesce(outs, decimal.Decimal(0))
+            ),
+        ).order_by("balance")
+
+        if not internal_txs_grouped_by.exists():
+            return 0
+
+        return internal_txs_grouped_by.first().get("balance")
+
     def get_total_invoices_per_interval(
         self,
         since: date,
@@ -1730,7 +1762,7 @@ class Payment(TransactionRequest):
 
 class Withdrawal(TransactionRequest):
     address: TextField[str] = TextField(unique=False, db_index=True)
-    external_reference: TextField[str] = TextField(null=True)
+    external_reference: TextField[str] = TextField(null=True, blank=True)
     note: TextField[str] = TextField(null=True)
     transaction_hash: TextField[str] = TextField(unique=True, null=True)
     accepted_at: DateTimeField[datetime] = DateTimeField(null=True)
@@ -1738,9 +1770,16 @@ class Withdrawal(TransactionRequest):
     def save(self, *args, **kwargs):
         is_adding = self._state.adding
         if is_adding:
-            balance = self.shop.balance(self.currency)
+            balance: Decimal
+            if self.type == TransactionRequest.Type.WITHDRAW:
+                balance = self.shop.balance(self.currency)
+            elif self.type == TransactionRequest.Type.AFFILIATE_WITHDRAW:
+                balance = self.shop.affiliate_balance()
+            else:
+                raise ValueError("invalid type")
             self.fee = self.calculated_fee * 2
             self.commission = self.amount * self.shop.commission_rate
+
             if (self.fee + self.commission) >= self.amount:
                 raise DustTransaction
 
@@ -2504,9 +2543,17 @@ class InternalTransaction(BaseAbstractModel):
         transaction_request: TransactionRequest,
         amount: int,
     ):
+        type_: InternalTransaction.Type
+        if transaction_request.Type == TransactionRequest.Type.WITHDRAW:
+            type_ = InternalTransaction.Type.Withdraw
+        elif transaction_request.type == TransactionRequest.Type.AFFILIATE_WITHDRAW:
+            type_ = InternalTransaction.Type.Withdraw_Affiliate
+        else:
+            raise ValueError("invalid type")
+
         input_tx: InternalTransaction = InternalTransaction(
             amount=amount,
-            type=InternalTransaction.Type.Withdraw,
+            type=type_,
             shop=shop,
             currency=transaction_request.currency,
             transaction_request=transaction_request,

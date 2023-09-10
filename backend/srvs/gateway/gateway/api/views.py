@@ -109,6 +109,7 @@ from backend.srvs.gateway.gateway.api.serializers import (
     SelfAffiliateReferralFilterSerializer,
     SelfAffiliateReferralSerializer,
     SelfAffiliateStatsSerializer,
+    SelfAffiliationRequestWithdraw,
     SelfConversionSerializer,
     SelfGeneratePaymentResponseSerializer,
     SelfGeneratePaymentSerializer,
@@ -1333,10 +1334,40 @@ class SelfShopViewSet(
     )
     def withdrawals(self, request: Request, pk=None) -> Response:
         shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
-        withdrawals = Withdrawal.objects.filter(shop__id=shop.id)
+        withdrawals = Withdrawal.objects.filter(
+            shop__id=shop.id,
+            type=TransactionRequest.Type.WITHDRAW,
+        )
 
         withdrawals = self.filter_queryset(withdrawals)
         filtered_data = SelfWithdrawalFilter(data=request.query_params, queryset=withdrawals, request=request)
+
+        withdrawals = self.paginate_queryset(filtered_data.qs)
+
+        result_serializer = SelfWithdrawalSerializer(withdrawals, many=True)
+        return self.get_paginated_response(result_serializer.data)
+
+    @action(
+        methods=["get"],
+        detail=True,
+        serializer_class=SelfWithdrawalSerializer,
+        url_path="affiliate-withdrawals",
+        queryset=TransactionRequest.objects.all(),
+        ordering_fields=["created_at"],
+    )
+    def affiliate_withdrawals(self, request: Request, pk=None) -> Response:
+        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
+        withdrawals = Withdrawal.objects.filter(
+            shop__id=shop.id,
+            type=TransactionRequest.Type.AFFILIATE_WITHDRAW,
+        )
+
+        withdrawals = self.filter_queryset(withdrawals)
+        filtered_data = SelfWithdrawalFilter(
+            data=request.query_params,
+            queryset=withdrawals,
+            request=request,
+        )
 
         withdrawals = self.paginate_queryset(filtered_data.qs)
 
@@ -1384,6 +1415,35 @@ class SelfShopViewSet(
             note=validated_data.get("note", None),
             address=validated_data["address"],
             type=TransactionRequest.Type.WITHDRAW,
+        )
+        withdrawal.save()
+
+        request_serializer = SelfWithdrawalSerializer(instance=withdrawal)
+
+        return Response(request_serializer.data)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=SelfAffiliationRequestWithdraw,
+        url_path="generate-affiliate-withdraw",
+        queryset=TransactionRequest.objects.all(),
+        ordering_fields=["created_at"],
+    )
+    def generate_affiliate_withdraw(self, request: Request, pk=None) -> Response:
+        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
+        serializer = SelfAffiliationRequestWithdraw(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+        currency: Currency = Currency.objects.get(name="USDTTRC20")
+
+        withdrawal = Withdrawal(
+            shop=shop,
+            currency=currency,
+            amount=(validated_data["amount"] * 10 ** currency.coin.decimals),
+            note=validated_data.get("note", None),
+            address=validated_data["address"],
+            type=TransactionRequest.Type.AFFILIATE_WITHDRAW,
         )
         withdrawal.save()
 
