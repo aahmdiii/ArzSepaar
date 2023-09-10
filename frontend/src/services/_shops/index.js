@@ -30,6 +30,12 @@ export const shopsApi = {
   useGetProfile: () => useMutation('getProfile', () => API_SERVICE.get(`${baseUrl}profile/`)),
   useGetAffiliateIncomes: () => useMutation('getAffiliateStats', ({ params } = {}) => API_SERVICE.get(urlServiceShops('affiliate-incomes'), { params })),
   useGetAffiliateReferrals: () => useMutation('getAffiliateStats', ({ params } = {}) => API_SERVICE.get(urlServiceShops('affiliate-referrals'), { params })),
+  useGetAffiliateWithdrawal: () => useMutation('getAffiliateWithdrawal', ({ params } = {}) => API_SERVICE.get(urlServiceShops('affiliate-withdrawals'), {
+    params: {
+      ...params,
+      ordering: '-created_at',
+    },
+  })),
   useGetCurrencies: () => useMutation('getCurrencies', () => API_SERVICE.get(urlServiceShops('currencies/?ordering=-created_at'))),
   useGetAffiliateStats: () => useMutation('getAffiliateStats', () => API_SERVICE.get(urlServiceShops('affiliate-stats'))),
   useGetInvoices: () => useMutation('getInvoices', ({ params } = {}) => API_SERVICE.get(urlServiceShops('invoices'), {
@@ -51,6 +57,10 @@ export const shopsApi = {
     onError: (error) => error,
   }),
   useGetReferralLinks: () => useMutation('getReferralsLink', ({ params } = {}) => API_SERVICE.get(urlServiceShops('referral-links'), { params })),
+  useDeleteReferralLinks: () => useMutation('getDeleteReferralsLink', (linkId) => API_SERVICE.delete(urlServiceShops(`referral-links/${linkId}`), {}), {
+    onSuccess: (data) => data,
+    onError: (error) => error,
+  }),
   useDefaultShop: () => useMutation(
     'defaultShopUpdate',
     () => API_SERVICE.post(urlServiceShops('default')),
@@ -66,6 +76,14 @@ export const shopsApi = {
   useGenerateWithdraw: () => useMutation(
     'postGenerateWithdraw',
     (payload) => API_SERVICE.post(urlServiceShops('generate-withdraw'), payload),
+    {
+      onSuccess: (data) => data,
+      onError: (error) => error,
+    },
+  ),
+  useGenerateWithdrawAffiliate: () => useMutation(
+    'postGenerateWithdrawAffiliate',
+    (payload) => API_SERVICE.post(urlServiceShops('generate-affiliate-withdraw'), payload),
     {
       onSuccess: (data) => data,
       onError: (error) => error,

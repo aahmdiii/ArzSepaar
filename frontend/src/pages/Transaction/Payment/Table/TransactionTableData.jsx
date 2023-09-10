@@ -97,7 +97,7 @@ export default function TransactionTableData({ transactionList, onActionField })
         transactionList.map((item) => (
           <TableRow key={item.id}>
             <TableCell align="center">
-              {validateString(item.invoice_reference)}
+              {validateString(item.reference)}
             </TableCell>
             <TableCell align="center">
               {validateString(`${item.amount} ${item.currency}`)}

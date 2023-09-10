@@ -378,8 +378,7 @@ export default function InvoiceTools() {
                   >
                     <div style={{ display: 'flex' }}>
                       <Button
-                        variant="contained"
-                        color="greenBtn"
+                        variant="outlined"
                         onClick={
                           () => filterApply(
                             inputValues.invoiceReference,
@@ -395,7 +394,7 @@ export default function InvoiceTools() {
                             ? (
                               <CircularProgress color="inherit" size={25} />
                             ) : (
-                              <Typography>
+                              <Typography variant="smallMedium">
                                 {t('global.apply')}
                               </Typography>
                             )
@@ -428,15 +427,17 @@ export default function InvoiceTools() {
                         </MenuItem>
                       </Menu>
                     </div>
-                    <StyledResult sx={{ display: isMobile ? 'none' : 'flex' }}>
-                      {t('global.resultFound')}
+                    <StyledResult sx={{ display: isMobile ? 'none' : 'flex', marginTop: '20px' }}>
+                      <Typography variant="xxSmallSemiBold">
+                        {t('global.resultFound')}
+                      </Typography>
                       &nbsp;
                       {
                         loading && (
                           <CircularProgress color="inherit" size={15} />
                         )
                       }
-                      <Typography>{listTable?.data.count}</Typography>
+                      <Typography variant="xxSmallSemiBold">{listTable?.data.count}</Typography>
                       <IconButton
                         disableRipple
                         sx={{ padding: 0 }}
@@ -449,10 +450,7 @@ export default function InvoiceTools() {
                           }
                         }
                       >
-                        <IconClose
-                          width="15px"
-                          fill={colors.green800}
-                        />
+                        <IconClose width="15px" fill={colors.green800} style={{ marginLeft: '2px' }} />
                       </IconButton>
                     </StyledResult>
                   </Box>

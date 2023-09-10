@@ -294,7 +294,7 @@
     "imageWillBeDisplayed": "This image will be displayed in your account",
     "defaultCurrency": "Default currency",
     "usedToShowPrices": "This will be used to show prices in your shop",
-    "findYourShopID": "Here you can find your shop ID and API key among with the instructions how to use it. How to set up payments?",
+    "findYourShopID": "Here you can find your shop ID and API key among with the instructions how to use it.",
     "shopID": "Shop ID",
     "setUpPayments": "How to set up payments?",
     "API": "API Key",
@@ -370,7 +370,8 @@
     "under minimum accepted amount": "under minimum accepted amount",
     "insufficient balance": "insufficient balance",
     "0__O": "0: Only 0 decimals places are allowed",
-    "Not found.": "Not found."
+    "Not found.": "Not found.",
+    "transaction is dust": "transaction is dust"
   },
   "sidebar": {
     "start": "Start",

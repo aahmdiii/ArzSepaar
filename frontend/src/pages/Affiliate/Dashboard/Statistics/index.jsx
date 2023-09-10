@@ -3,8 +3,12 @@ import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { Stack, Typography } from '@mui/material';
 import Pagination from '@mui/material/Pagination';
+import moment from 'moment/moment';
 import styles from './index.module.scss';
-import { PROVIDER_AFFILIATE_DASHBOARD } from '../../../../configs/consts';
+import {
+  GeneralSettings,
+  PROVIDER_AFFILIATE_DASHBOARD,
+} from '../../../../configs/consts';
 import PanelContentTableTab from '../../../../components/PanelContentTableTab';
 import Income from './Filter/Income';
 import Referrals from './Filter/Referrals';
@@ -12,9 +16,29 @@ import { shopsApi } from '../../../../services/_shops';
 import TableReferrals from './TableReferrals';
 import TableDataIncome from './TableIncomes';
 import { ReactComponent as NotFoundData } from '../../../../media/svg/not-found-data.svg';
+import WithdrawalHistory from './Filter/WithdrawalHistory';
+import TableWithdrawalHistory from './TableWithdrawalHistory';
 
 export default function Statistics() {
   const { t } = useTranslation();
+  const [date, setDate] = useState([{
+    startDate: new Date(
+      GeneralSettings.Analytics.ChartStartDate,
+    ),
+    endDate: new Date(
+      GeneralSettings.Analytics.ChartEndDate,
+    ),
+    key: 'selection',
+    color: 'var(--accent-color)',
+  }]);
+
+  const getStartDate = () => {
+    if (date[0].startDate !== 'NaN') {
+      return moment(date[0].startDate).format('YYYY-MM-DD');
+    }
+    return moment(date[0].endDate).format('YYYY-MM-DD');
+  };
+  const getEndDate = () => moment(date[0].endDate).format('YYYY-MM-DD');
   const [selectedTab, setSelectedTab] = useState(PROVIDER_AFFILIATE_DASHBOARD[0].value);
   const { defaultShop } = useSelector((state) => state.app);
   const [type] = useState('Provider');
@@ -46,7 +70,20 @@ export default function Statistics() {
     isLoading: referralLoading,
   } = shopsApi.useGetAffiliateReferrals();
 
-  const getIncomes = (limit, offset, reference, email) => {
+  const {
+    mutate: getWithdrawal,
+    data: listWithdrawals,
+    isLoading: withdrawalLoading,
+  } = shopsApi.useGetAffiliateWithdrawal();
+
+  const getIncomes = (
+    limit,
+    offset,
+    reference,
+    email,
+    startDate,
+    endDate,
+  ) => {
     getIncome(
       {
         params: {
@@ -54,9 +91,14 @@ export default function Statistics() {
           email__icontains: email,
           limit,
           offset,
+          since: startDate,
+          until: endDate,
         },
       },
     );
+  };
+  const getWithdrawals = () => {
+    getWithdrawal();
   };
   const getReferrals = (limit, offset, level, email) => {
     getReferral(
@@ -75,15 +117,23 @@ export default function Statistics() {
     if (defaultShop) {
       getIncome();
       getReferral();
+      getWithdrawal();
     }
   }, [defaultShop]);
 
-  const filterApplyIncome = (reference, email) => {
+  const filterApplyIncome = (
+    reference,
+    email,
+    startDate,
+    endDate,
+  ) => {
     getIncomes(
       10,
       0,
       reference,
       email,
+      startDate,
+      endDate,
     );
   };
 
@@ -98,6 +148,7 @@ export default function Statistics() {
   useEffect(() => {
     getReferrals();
     getIncomes();
+    getWithdrawals();
     setInputValues((prevInputValues) => ({
       ...prevInputValues,
       reference: '',
@@ -124,6 +175,8 @@ export default function Statistics() {
     getIncomes(
       limit,
       offset,
+      getStartDate(),
+      getEndDate(),
     );
     getReferrals(
       limit,
@@ -133,7 +186,22 @@ export default function Statistics() {
   };
 
   const closeFilterIncome = (reference, email) => {
-    if (inputValues[reference] !== '' || inputValues[email] !== '') {
+    if (
+      inputValues[reference] !== ''
+      || inputValues[email] !== ''
+      || date.startDate !== GeneralSettings.InvoiceTools.TableResultsStartDate
+      || date.endDate !== GeneralSettings.InvoiceTools.TableResultsEndDate
+    ) {
+      setDate([{
+        startDate: new Date(
+          GeneralSettings.Analytics.ChartStartDate,
+        ),
+        endDate: new Date(
+          GeneralSettings.Analytics.ChartEndDate,
+        ),
+        key: 'selection',
+        color: 'var(--accent-color)',
+      }]);
       setInputValues({ [reference]: '', [email]: '' });
       filterApplyIncome('', '');
     }
@@ -155,11 +223,17 @@ export default function Statistics() {
             url={() => filterApplyIncome(
               inputValues.reference,
               inputValues.email,
+              getStartDate(),
+              getEndDate(),
             )}
             closeFilter={() => { closeFilterIncome('reference', 'email'); }}
             totalCount={totalCount}
             listIncomes={listIncome?.data.results}
             loading={incomeLoading}
+            state={date}
+            setState={setDate}
+            getStartDate={getStartDate()}
+            getEndDate={getEndDate()}
           />
           <div>
             <TableDataIncome listIncomes={listIncome?.data.results} />
@@ -195,6 +269,26 @@ export default function Statistics() {
           />
           <TableReferrals listReferrals={listReferral?.data.results} />
           {listReferral?.data.count === 0 && !referralLoading && (
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                flexDirection: 'column',
+              }}
+            >
+              <NotFoundData style={{ width: '25%' }} />
+              <Typography>{t('global.NotFoundData')}</Typography>
+            </div>
+          )}
+        </>
+      );
+    }
+    if (selectedTab === 'Withdrawal history') {
+      return (
+        <>
+          <WithdrawalHistory />
+          <TableWithdrawalHistory list={listWithdrawals?.data.results} />
+          {listWithdrawals?.data.count === 0 && !withdrawalLoading && (
             <div
               style={{
                 display: 'flex',

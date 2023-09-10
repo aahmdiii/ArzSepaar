@@ -60,7 +60,11 @@ export default function FilterContainer({
   return (
     <div>
       <Accordion sx={{
-        boxShadow: '0 0 0', borderWidth: '0 0 1px 0', borderColor: '#e5e7eb', borderStyle: 'solid', color: '#65b567',
+        boxShadow: '0 0 0',
+        borderWidth: '0 0 1px 0',
+        borderColor: '#e5e7eb',
+        borderStyle: 'solid',
+        color: '#65b567',
       }}
       >
         <AccordionSummary
@@ -116,16 +120,18 @@ export default function FilterContainer({
                 </Menu>
               </Box>
             </div>
-            <StyledResult sx={{ display: isMobile ? 'none' : 'flex' }}>
-              {t('global.resultFound')}
+            <StyledResult sx={{ display: isMobile ? 'none' : 'flex', marginTop: '20px' }}>
+              <Typography variant="xxSmallSemiBold">
+                {t('global.resultFound')}
+              </Typography>
               &nbsp;
               {
                 applyLoading
                   ? <CircularProgress color="inherit" size={15} />
-                  : <Typography>{totalCount}</Typography>
+                  : <Typography variant="xxSmallSemiBold">{totalCount}</Typography>
               }
-              <IconButton disableRipple onClick={closeFilter} sx={{ padding: 0 }}>
-                <IconClose width="15px" fill={colors.green800} />
+              <IconButton disableRipple onClick={closeFilter} sx={{ padding: '2px 0' }}>
+                <IconClose width="15px" fill={colors.green800} style={{ marginLeft: '2px' }} />
               </IconButton>
             </StyledResult>
           </Box>

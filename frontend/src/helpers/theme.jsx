@@ -27,6 +27,7 @@ const customTheme = createTheme({
     },
     grey: {
       main: colors.grey,
+      secondary: colors.graysSecondaryText,
     },
     baGray: {
       main: colors.bgGray,
@@ -373,7 +374,7 @@ const customTheme = createTheme({
           '& td': {
             border: 0,
             color: colors.secondaryText,
-            padding: '16px 20px 16px 20px',
+            padding: '16px 16px 16px 16px',
             fontSize: 12,
             fontWeight: '500',
             [theme.breakpoints.down('sm')]: {

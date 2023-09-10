@@ -31,9 +31,9 @@ export default function Accordion({ data }) {
             {item.title}
             {' '}
             {expandedItems.includes(item.id) ? (
-              <ArrowTop style={{ width: '30px' }} />
+              <ArrowTop style={{ width: '20px', marginLeft: '5px' }} />
             ) : (
-              <ArrowBottom style={{ width: '30px' }} />
+              <ArrowBottom style={{ width: '20px', marginLeft: '5px' }} />
             )}
           </button>
           <div>

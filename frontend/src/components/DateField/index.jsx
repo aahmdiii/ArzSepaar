@@ -39,8 +39,8 @@ export default function DateField({
     if (Differencer() === 0 && FromToday() > 0) return 'Yesterday';
     if (Differencer() === 6 && FromToday() <= 6) return 'This Week';
     if (Differencer() === 6 && FromToday() > 6) return 'Last Week';
-    if (Differencer() === 30 && FromToday() <= 30) return 'This Month';
-    if (Differencer() === 30 && FromToday() > 30) return 'Last Month';
+    if (Differencer() > 28 && Differencer() < 31 && FromToday() <= 30) return 'This Month';
+    if (Differencer() > 28 && Differencer() < 31 && FromToday() > 30) return 'Last Month';
     return 'Period';
   };
 

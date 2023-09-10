@@ -6,6 +6,7 @@ const colors = {
   gray300: '#E7E5E4',
   gray400: '#f8fafc',
   grey: 'rgba(174,174,174,0.56)',
+  graysSecondaryText: '#666E7A',
   primary: '#1976d2',
   bgGreen: '#65B567',
   success: '#4caf50',
@@ -24,5 +25,6 @@ const colors = {
   green900: '#39873B',
   green500: '#C9EECA',
   green400: '#84CC16',
+
 };
 export default colors;

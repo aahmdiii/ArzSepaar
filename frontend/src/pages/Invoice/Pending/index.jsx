@@ -12,8 +12,27 @@ export default function Pending({ data, timer }) {
   });
 
   const dataForTipTextBox = {
-    title: 'Important!',
-    text: `This wallet address is for one transaction only. For the next payment, you will need to request a new invoice Send exactly ${data.amount} ${data.coin_code} (${data.network_name}) to the address. Check that the wallet address is correct before sending the transaction.`,
+    title:
+  <span className={styles.important}>
+    Important!
+  </span>,
+    text:
+  <div className={styles.textImportant}>
+    This wallet address is for
+    <span>&nbsp;one transaction only. </span>
+    For the next payment,
+    you will need to request a new invoice Send exactly
+    <span>
+      &nbsp;
+      {data.amount}
+      {data.coin_code}
+      (
+      {data.network_name}
+      )
+      &nbsp;
+    </span>
+    to the address. Check that the wallet address is correct before sending the transaction.,
+  </div>,
   };
 
   return (

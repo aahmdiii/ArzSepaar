@@ -283,7 +283,7 @@ export default function AutoConvert() {
             </Typography>
             <Typography
               variant="smallMedium"
-              color="grayText.secondary"
+              color="grey.secondary"
               marginTop="5px"
             >
               {t('setting.ChooseWhatCurrency')}
@@ -303,7 +303,7 @@ export default function AutoConvert() {
             <Typography variant="largeBold" color="grayText.primary">
               {t('setting.yourCoinsToExchange')}
             </Typography>
-            <Typography variant="smallMedium" color="grayText.secondary" marginTop="5px">
+            <Typography variant="smallMedium" color="grey.secondary" marginTop="5px">
               {t('setting.chooseCoins')}
             </Typography>
             {
@@ -349,7 +349,7 @@ export default function AutoConvert() {
                 <Typography variant="xLarge" color="grayText.primary">
                   {t('setting.autoConvertSettings')}
                 </Typography>
-                <Typography variant="smallMedium" color="grayText.secondary">
+                <Typography variant="smallMedium" color="grey.secondary" marginTop="10px">
                   {t('setting.usedForAutoConvert')}
                 </Typography>
               </Box>

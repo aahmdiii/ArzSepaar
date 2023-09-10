@@ -32,7 +32,7 @@ export default function Router() {
         { path: 'setting/', element: <PanelContentSettings /> },
         { path: 'start/', element: <Start /> },
         { path: 'affiliate/', element: <Affiliate /> },
-        { path: 'hedge_fund/', element: <HedgeFund /> },
+        { path: 'hedge-fund/', element: <HedgeFund /> },
         { path: '*', element: <Navigate to="/404" replace /> },
       ],
     },

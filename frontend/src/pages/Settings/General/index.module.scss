@@ -68,10 +68,18 @@
   margin-bottom: 11px;
   color: var(--accent-color);
   cursor: pointer;
+  display: flex;
+  align-items: center;
 
   &:hover(::after) {
     width: 22px;
     //background: url("./../../../../../media/svg/copy.svg");
+  }
+
+  .icon {
+    width: 25px;
+    display: flex;
+    align-items: center;
   }
 }
 
@@ -113,15 +121,9 @@
 }
 
 .links {
-  @include mediumSemiBold;
+  @include smallSemiBold;
 
-  font-size: medium;
   color: var(--accent-color);
-  text-decoration: none;
-
-  &:hover {
-    text-decoration: underline;
-  }
 }
 
 .createAPIsection {

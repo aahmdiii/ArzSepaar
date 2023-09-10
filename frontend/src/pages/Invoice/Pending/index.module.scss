@@ -42,30 +42,30 @@
 }
 
 .addressDescription {
-  @include smallMedium;
+  @include xxSmallMedium;
 
   color: var(--panel-sidebar-header-color);
   margin-top: 10px;
   opacity: 0.68;
 
   span {
-    @include smallBold;
+    @include mediumSemiBold;
   }
 }
 
 .addressSection {
-  background-color: var(--success);
-  padding: 10px 20px;
   display: flex;
   align-items: center;
   margin-top: 10px;
-  border-radius: 8px;
 }
 
 .address {
-  @include large;
+  @include mediumSemiBold;
 
   color: var(--panel-sidebar-header-color);
+  background-color: #E3F2E4;
+  padding: 3px 4px;
+  border-radius: 8px;
 }
 
 .button {
@@ -75,7 +75,7 @@
   display: inline-flex;
   align-items: center;
   padding: 8px;
-  margin: 10px 0 0 10px;
+  margin: 10px 0 0 0;
   border-radius: 8px;
   cursor: pointer;
 
@@ -101,5 +101,17 @@
 .timerBox {
   @media (min-width: 769px) {
     display: none;
+  }
+}
+
+.important {
+  @include regularBold;
+}
+
+.textImportant {
+  @include xxSmallMedium;
+
+  span {
+    @include xxSmallSemiBold;
   }
 }

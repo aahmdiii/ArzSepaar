@@ -19,23 +19,16 @@
 }
 
 .links {
-  @include mediumSemiBold;
+  @include smallSemiBold;
 
-  font-size: medium;
   color: var(--accent-color);
-  text-decoration: none;
-
-  &:hover {
-    text-decoration: underline;
-  }
 }
 
 .description {
-  @include medium;
+  @include smallMedium;
 
   text-align: left;
   letter-spacing: 0;
   color: var(--panel-sidebar-header-color);
-  opacity: 0.68;
   margin: 0 0 20px 0;
 }

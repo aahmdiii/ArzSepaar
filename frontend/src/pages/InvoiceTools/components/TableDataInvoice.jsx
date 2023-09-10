@@ -139,7 +139,7 @@ export default function TableDataInvoice({ invoiceList, onActionField }) {
             >
               <Box onClick={() => copyToClipBoard(linkInvoiceLink(item.id), 'Invoice Link')} display="flex" justifyContent="center" alignItems="center">
                 <Typography sx={{ cursor: 'pointer' }} variant="xxSmallMedium">
-                  {linkInvoiceLink(item.id.substr(0, 5))}
+                  {`${process.env.REACT_APP_AUTH.substr(0, 16)}... ${item.id.substr(0, 5)}`}
                   ...
                 </Typography>
                 <CopyIcon width="20px" opacity="0.5" />

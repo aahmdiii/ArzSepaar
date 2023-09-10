@@ -9,7 +9,7 @@ import Statistics from './Statistics';
 import Offers from './Offers';
 import { shopsApi } from '../../../services/_shops';
 
-export default function Dashboard() {
+export default function Dashboard({ setSelectedTab, setOpenWithdrawal }) {
   const { t } = useTranslation();
   const { defaultShop } = useSelector((state) => state.app);
   const dataForTipTextBox = {
@@ -45,12 +45,18 @@ export default function Dashboard() {
       getCards();
     }
   }, [defaultShop]);
+
   return (
     <div className={styles.container}>
       <div className={styles.dashboardWrapper}>
         <div className={styles.wrapper}>
           <TipTextBox data={dataForTipTextBox} />
-          <WidgetCards data={cardsData?.data} loading={cardDataLoading} />
+          <WidgetCards
+            data={cardsData?.data}
+            loading={cardDataLoading}
+            setSelectedTab={setSelectedTab}
+            setOpenWithdrawal={setOpenWithdrawal}
+          />
           <Statistics />
           <Offers />
         </div>

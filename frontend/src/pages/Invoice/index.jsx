@@ -24,7 +24,17 @@ export default function Invoice() {
     {
       id: 1,
       title: 'How long will payment take?',
-      content: `After sending ${data.coin_code}(${data.network_name}) , you should wait for 3 confirmations of the blockchain. On average, one confirmation takes 10-60 minutes. As soon as the confirmation is received, amount will be sent to you account within 30 minutes - 3 hours.`,
+      content:
+  <div className={styles.according} color="#666E7A">
+    After sending
+    &nbsp;
+    {data.coin_code}
+    (
+    {data.network_name}
+    ), you should wait for 3 confirmations of the blockchain.
+    On average, one confirmation takes 10-60 minutes. As soon as the confirmation is received,
+    amount will be sent to you account within 30 minutes - 3 hours.
+  </div>,
     },
   ];
   const { mutate: getPaymentsId } = publicApi.useGetPaymentsWidthId(id);
@@ -63,7 +73,7 @@ export default function Invoice() {
   }
   return (
     <div style={{
-      height: '100vh', display: 'flex', position: 'relative', flexDirection: 'column', justifyContent: 'space-between', backgroundColor: '#FAFAF9',
+      display: 'flex', position: 'relative', flexDirection: 'column', justifyContent: 'space-between', backgroundColor: '#FAFAF9',
     }}
     >
       <div className={styles.header}>
@@ -92,11 +102,15 @@ export default function Invoice() {
             <div>
               <p>
                 <span style={{ fontWeight: 'bold' }}>Order Reference: </span>
-                { data.invoice_reference }
+                <span className={styles.reference}>
+                  { data.invoice_reference }
+                </span>
               </p>
               <p>
                 <span style={{ fontWeight: 'bold' }}>Order description: </span>
-                Premium subscription payment for my blog
+                <span className={styles.reference}>
+                  Premium subscription payment for my blog
+                </span>
               </p>
             </div>
             <div className={styles.divider} style={{ marginTop: 20, marginBottom: 20 }} />
@@ -107,16 +121,16 @@ export default function Invoice() {
             </div>
             <div className={styles.divider} style={{ marginTop: 20, marginBottom: 20 }} />
             <div>
-              <h5>Zion</h5>
-              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+              <span className={styles.zionFooter}>Zion</span>
+              <div className={styles.footer} style={{ display: 'flex' }}>
                 <p>Commission</p>
-                <p>Referral program</p>
-                <p>Privacy policy</p>
+                <p className={styles.footerItem}>Referral program</p>
+                <p className={styles.footerItem}>Privacy policy</p>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+              <div className={styles.footer} style={{ display: 'flex' }}>
                 <p>Terms of use</p>
-                <p>About us</p>
-                <p>Help</p>
+                <p className={styles.footerItem}>About us</p>
+                <p className={styles.footerItem}>Help</p>
               </div>
             </div>
             <div className={styles.iconSocialWrapper}>

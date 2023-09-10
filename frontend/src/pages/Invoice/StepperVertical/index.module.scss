@@ -1,4 +1,8 @@
+@import "../../../styles/variables/mixins";
+
 .list {
+  @include smallSemiBold;
+  color: #858991;
   li {
     &::before {
       content: '';

@@ -39,7 +39,8 @@
         margin-top: .7rem;
         max-width: 100%;
 
-        a {
+        span {
+          @include smallSemiBold;
           margin-left: .2rem;
           color: var(--accent-color);
         }

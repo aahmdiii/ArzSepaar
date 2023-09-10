@@ -66,7 +66,7 @@ export default function Wallet() {
           <div className={`${style.widgetDivider} display-small-up`} />
           <PanelContentWidget title={t('global.autoConvert')} text={hedgeFund}>
             <div>
-              <Button variant="outlined" size="small" onClick={() => navigate('/hedge_fund')}>
+              <Button variant="outlined" size="small" onClick={() => navigate('/hedge-fund')}>
                 {t('wallet.settings')}
                 <img className={style.image} src={ArrowRight} alt="ArrowRight" />
               </Button>

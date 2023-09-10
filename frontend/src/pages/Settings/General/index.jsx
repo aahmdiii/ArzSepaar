@@ -16,6 +16,7 @@ import ContainerBox from '../../../components/ContainerBox';
 import WithInputPopup from './WithInputPopup';
 import styles from './index.module.scss';
 import ChangePassword from './ChangePassword';
+import { ReactComponent as CopyIcon } from '../../../media/svg/copyMini.svg';
 import DropDownMenu from '../../Panel/PanelContent/DropDownMenu';
 import { shopsApi } from '../../../services/_shops';
 import AlertPopup from '../../Account/General/AlertPopup';
@@ -136,7 +137,6 @@ export default function GeneralSettings() {
       <ContainerBox
         title={t('setting.shopSettings')}
         subTitle={t('setting.findYourShopID')}
-        subTitleLink="#"
         subTitleLinkText={t('setting.setUpPayments')}
         id="shopId"
       >
@@ -150,6 +150,7 @@ export default function GeneralSettings() {
           onClick={() => copyToClipboard(defaultShop.id, 'Shop ID')}
         >
           {defaultShop.id}
+          <CopyIcon className={styles.icon} height="20px" width="50px" opacity="0.5" />
         </button>
         <div className={styles.divider} />
         <div className={styles.createAPIsection}>
@@ -159,9 +160,9 @@ export default function GeneralSettings() {
               {t('setting.requiredToReceiveUpdates')}
               {' '}
               {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
-              <a className={styles.links} href="frontend/src/pages/Settings/General/index#">
+              <span className={styles.links}>
                 {t('setting.checkAPIDocumentation')}
-              </a>
+              </span>
             </div>
           </div>
           <Button

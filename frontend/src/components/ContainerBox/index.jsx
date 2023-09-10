@@ -15,9 +15,9 @@ export default function ContainerBox(props) {
         {subTitle}
         {' '}
         {subTitleLink && (
-          <a className={styles.links} id={subTitleLink} href={subTitleLink}>
+          <span className={styles.links} id={subTitleLink}>
             {subTitleLinkText}
-          </a>
+          </span>
         )}
       </div>
       {children}

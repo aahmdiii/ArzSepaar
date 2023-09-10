@@ -11,14 +11,14 @@ import TableRowsLoader from '../../../../../components/TableSkeleton';
 export default function TableDataIncome({ listIncomes }) {
   const { t } = useTranslation();
   const TABLE_HEAD = [
-    { id: 'reference', label: `${t('global.reference')}`, textAlign: 'center' },
+    { id: 'reference', label: `${t('global.reference')}`, textAlign: 'left' },
     { id: 'amount', label: `${t('global.amount')}`, textAlign: 'center' },
     { id: 'date', label: `${t('global.date')}`, textAlign: 'center' },
     { id: 'email', label: `${t('global.email')}`, textAlign: 'center' },
   ];
 
   const TABLE_HEAD_MOBILE = [
-    { id: 'reference', label: `${t('global.reference')}`, textAlign: 'center' },
+    { id: 'reference', label: `${t('global.reference')}`, textAlign: 'left' },
     { id: 'amount', label: `${t('global.amount')}`, textAlign: 'center' },
     { id: 'date', label: `${t('global.date')}`, textAlign: 'center' },
   ];
@@ -43,7 +43,7 @@ export default function TableDataIncome({ listIncomes }) {
       {listIncomes ? (
         listIncomes.map((item) => (
           <TableRow key={item.id}>
-            <TableCell align="center" size="small">
+            <TableCell align="left" size="small">
               {validateString(item.reference)}
             </TableCell>
             <TableCell align="center" size="small">

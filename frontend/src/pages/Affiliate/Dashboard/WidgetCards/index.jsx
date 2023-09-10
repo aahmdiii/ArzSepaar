@@ -1,25 +1,44 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button, Skeleton } from '@mui/material';
+import {
+  Box,
+  Button,
+  Skeleton,
+  Typography,
+} from '@mui/material';
 import { debounce } from 'lodash';
 import { toast } from 'react-toastify';
 import styles from './index.module.scss';
+import { ReactComponent as CopyIcon } from '../../../../media/svg/copyMini.svg';
 import PanelContentWidget from '../../../../components/PanelContentWidget';
 import style from '../../../Wallet/index.module.scss';
 import ArrowRight from '../../../../media/svg/green-arrow-right.svg';
 import CompletedImg from '../../../../media/png/check-mark.png';
-import InCompletedImg from '../../../../media/png/uncheck-mark.png';
+import UnCompletedImg from '../../../../media/png/uncheck-mark.png';
 
-export default function WidgetCards({ data, loading }) {
+export default function WidgetCards({
+  data,
+  loading,
+  setSelectedTab,
+  setOpenWithdrawal,
+}) {
   const { t } = useTranslation();
   const txt = (
     <div className={styles.txt}>
       {t('message.Link is not available yet')}
     </div>
   );
-  const notify = (title = '', status = true) => toast(title, {
-    icon: <img src={status ? CompletedImg : InCompletedImg} alt="checkMark" />,
-  });
+  const notify = (title, status = true) => {
+    if (status) {
+      toast.success(title, {
+        icon: <img src={status ? CompletedImg : UnCompletedImg} alt="checkMark" />,
+      });
+    } else {
+      toast.error(title, {
+        icon: <img src={status ? CompletedImg : UnCompletedImg} alt="checkMark" />,
+      });
+    }
+  };
 
   const [link, setLink] = useState(txt);
 
@@ -27,7 +46,7 @@ export default function WidgetCards({ data, loading }) {
     debounce(
       (text, message) => {
         navigator.clipboard.writeText(text);
-        notify(`${t(`${message} copied to clipboard`)}`);
+        notify(`${t(`${message} copied to clipboard`)}`, true);
       },
       10000,
       { leading: true, trailing: false, maxWait: 10000 },
@@ -42,8 +61,9 @@ export default function WidgetCards({ data, loading }) {
       onClick={() => copyToClipboard(`${process.env.REACT_APP_AUTH}ref/${data?.referral_link}/`, t('affiliate.link'))}
       id="referralLink"
     >
-      {process.env.REACT_APP_AUTH}
-      {`ref/${data?.referral_link}/`}
+      {`${process.env.REACT_APP_AUTH}`.substr(0, 16)}
+      {`.../ref/${data?.referral_link}/`}
+      <CopyIcon width="20px" opacity="0.5" />
     </button>
   );
   useEffect(() => {
@@ -63,8 +83,10 @@ export default function WidgetCards({ data, loading }) {
             id="AvailableForWithdrawal"
           >
             <div>
-              <Button variant="outlined" size="small" disabled>
-                {t('global.withdrawal')}
+              <Button variant="outlined" size="small" onClick={() => setOpenWithdrawal(true)}>
+                <Typography variant="xxSmallSemiBold">
+                  {t('global.withdrawal')}
+                </Typography>
                 <img className={style.image} src={ArrowRight} alt="ArrowRight" />
               </Button>
             </div>
@@ -72,12 +94,14 @@ export default function WidgetCards({ data, loading }) {
         </div>
         <div className={`${styles.widget} ${styles.widgetMargin}`}>
           <PanelContentWidget title={t('affiliate.referralLink')} text={loading ? <Skeleton variant="text" animation="wave" /> : link}>
-            <div>
-              <Button variant="outlined" size="small" disabled>
-                {t('affiliate.tools')}
+            <Box sx={{ marginTop: '5px' }}>
+              <Button variant="outlined" size="small" onClick={() => setSelectedTab('Referral links')}>
+                <Typography variant="xxSmallSemiBold">
+                  {t('affiliate.tools')}
+                </Typography>
                 <img className={style.image} src={ArrowRight} alt="ArrowRight" />
               </Button>
-            </div>
+            </Box>
           </PanelContentWidget>
         </div>
       </div>

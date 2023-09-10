@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Box } from '@mui/material';
+import { Box, Grid } from '@mui/material';
 import FilterContainer from '../../../../../../components/FilterContainer';
 import CustomInput from '../../../../../../components/CustomInput';
 import { shopsApi } from '../../../../../../services/_shops';
+import DateRangePicker from '../../../../../../components/DateRangePicker';
+import DateField from '../../../../../../components/DateField';
 
 export default function Income({
   setInputValues,
@@ -12,6 +14,10 @@ export default function Income({
   closeFilter,
   totalCount,
   loading,
+  state,
+  setState,
+  getStartDate,
+  getEndDate,
 }) {
   const { t } = useTranslation();
   const handleInputChange = (inputName, value) => {
@@ -39,6 +45,8 @@ export default function Income({
         email__icontains: inputValues.email,
         limit: null,
         offset: null,
+        since: getStartDate,
+        until: getEndDate,
       },
     }, {
       onSuccess: (data) => {
@@ -53,12 +61,21 @@ export default function Income({
         email__icontains: inputValues.email,
         limit: null,
         offset: null,
+        since: getStartDate,
+        until: getEndDate,
       },
     }, {
       onSuccess: (data) => {
         setDataDownloadPdf(data.data.results);
       },
     });
+  };
+  const [
+    datePickerModalShow,
+    setDatePickerModalShow,
+  ] = useState(false);
+  const datePickerOnAcceptHandler = () => {
+    setDatePickerModalShow(false);
   };
   return (
     <FilterContainer
@@ -74,14 +91,26 @@ export default function Income({
       totalCount={totalCount}
       applyLoading={loading}
     >
-      <Box display="flex" width="100%">
-        <Box width="30%">
-          <CustomInput placeHolder={t('global.reference')} label="input test" value={inputValues.reference} onChange={(value) => handleInputChange('reference', value)} />
+      <Grid container spacing={2}>
+        <CustomInput placeHolder={t('global.reference')} label="input test" value={inputValues.reference} onChange={(value) => handleInputChange('reference', value)} />
+        <CustomInput placeHolder={t('global.email')} label="input test" value={inputValues.email} onChange={(value) => handleInputChange('email', value)} />
+        <Box marginLeft="20px" marginTop="16px">
+          <DateField
+            setShow={setDatePickerModalShow}
+            state={state}
+          />
         </Box>
-        <Box width="30%" marginLeft="20px">
-          <CustomInput placeHolder={t('global.email')} label="input test" value={inputValues.email} onChange={(value) => handleInputChange('email', value)} />
-        </Box>
-      </Box>
+      </Grid>
+      <DateRangePicker
+        open={datePickerModalShow}
+        setModalOpen={setDatePickerModalShow}
+        state={state}
+        setState={setState}
+        onAccept={datePickerOnAcceptHandler}
+        hasDatePicker
+        hasDateRange
+        handleCloseModal={() => setDatePickerModalShow(false)}
+      />
     </FilterContainer>
   );
 }

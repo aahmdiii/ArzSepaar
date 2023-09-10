@@ -83,6 +83,10 @@
   }
 }
 
+.reference {
+  @include smallMedium;
+}
+
 .caption {
   @include smallMedium;
 
@@ -102,6 +106,8 @@
 }
 
 .headerTitle {
+  font-size: 24px;
+  font-weight: 900;
   @include medium-only-down {
     display: none;
   }
@@ -119,6 +125,23 @@
   margin-bottom: 10px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: left;
   width: 100%;
+}
+
+.according {
+  @include smallMedium;
+}
+
+.footer {
+  @include xxxSmall;
+  color: #94A3B8;
+   .footerItem {
+     margin-left: 10px;
+   }
+}
+
+.zionFooter {
+  font-size: 10px;
+  font-weight: 700;
 }

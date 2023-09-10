@@ -332,6 +332,7 @@ export default function Payments() {
             )}
             totalCount={transactionLists?.data.count}
             applyLoading={loading}
+            type="transaction"
           >
             <Grid container spacing={2}>
               <CustomInput

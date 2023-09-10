@@ -20,13 +20,14 @@ import Modal from '../../Panel/Modal';
 import Loading from '../../../components/MuiLoading';
 import CompletedImg from '../../../media/png/check-mark.png';
 import CustomSelect from '../../../components/CustomSelect';
-import { ReactComponent as CopyIcon } from '../../../media/svg/copyMini.svg';
 import { shopsApi } from '../../../services/_shops';
 import TableReferralLink from './TableReferralLink';
 import { ReactComponent as NotFoundData } from '../../../media/svg/not-found-data.svg';
+import { ReactComponent as CopyIcon } from '../../../media/svg/copyMini.svg';
 import UnCompletedImg from '../../../media/png/uncheck-mark.png';
 
 const fieldOrder = [
+  'standard_page',
   'slug',
   'name',
   'visited_count',
@@ -41,10 +42,12 @@ export default function ReferralLinks() {
   const [pageType, setPageType] = useState('1');
   const [linkName, setLinkName] = useState('');
   const [referralLink, setReferralLink] = useState('');
+  const [selectedId, setSelectedId] = useState();
   const [showDetail, setShowDetail] = useState(false);
   const [detail, setDetail] = useState([]);
   const [indexed, setIndexed] = useState();
   const titles = {
+    standard_page: 'Page',
     slug: t('affiliate.link'),
     name: t('affiliate.name'),
     visited_count: t('affiliate.visitedCount'),
@@ -81,6 +84,12 @@ export default function ReferralLinks() {
     data: listReferralLink,
     isLoading: referralLinkLoading,
   } = shopsApi.useGetReferralLinks();
+
+  const {
+    mutate: deleteReferralLink,
+    isLoading: deleteLoading,
+  } = shopsApi.useDeleteReferralLinks();
+
   function tableData(limit, offset) {
     getReferralLink(
       {
@@ -91,6 +100,26 @@ export default function ReferralLinks() {
       },
     );
   }
+
+  function deleteReferral() {
+    deleteReferralLink(selectedId, {
+      onSuccess: () => {
+        setShowDetail(false);
+        getReferralLink();
+        notifyToast('Your referral link has been successfully deleted', true);
+      },
+      onError: (error) => {
+        Object.keys(error.response.data).forEach((key) => {
+          let errors = `${key}: ${error.response.data[key][0]}`;
+          if (error.response.data.detail) {
+            errors = error.response.data.detail;
+          }
+          notifyToast(errors, false);
+        });
+      },
+    });
+  }
+
   useEffect(() => {
     if (defaultShop) {
       getReferralLink();
@@ -126,6 +155,7 @@ export default function ReferralLinks() {
 
   const ReferralDetail = (row) => {
     setShowDetail(true);
+    setSelectedId(row.id);
     const filteredItems = search(row.id, detail);
     setIndexed(filteredItems);
   };
@@ -195,6 +225,13 @@ export default function ReferralLinks() {
             ) : (titles[field] === 'earnings' || titles[field] === 'Earnings') ? (<span className={styles.detailValue}>{`${indexed[field]} $`}</span>) : (<span className={styles.detailValue}>{indexed[field]}</span>)}
           </div>
         )) : (<Loading />)}
+        <Button variant="outlined" color="error" onClick={() => deleteReferral()}>
+          {
+            deleteLoading
+              ? <CircularProgress color="inherit" size={25} />
+              : <Typography>Delete this link</Typography>
+          }
+        </Button>
       </Modal>
     );
   }
@@ -218,9 +255,9 @@ export default function ReferralLinks() {
               {/* eslint-disable-next-line react/no-unescaped-entities */}
               {t('affiliate.createOwnLink')}
               {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
-              <a href="#">
+              <span>
                 {t('affiliate.howReferralLink')}
-              </a>
+              </span>
             </div>
           </div>
           <Button

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Box } from '@mui/material';
+import { Grid } from '@mui/material';
 import FilterContainer from '../../../../../../components/FilterContainer';
 import CustomInput from '../../../../../../components/CustomInput';
 import CustomSelect from '../../../../../../components/CustomSelect';
@@ -76,18 +76,14 @@ export default function Referrals({
       totalCount={totalCount}
       applyLoading={loading}
     >
-      <Box display="flex" width="100%">
-        <Box width="30%">
-          <CustomSelect
-            options={LEVEL}
-            value={inputValues.level}
-            onChange={(value) => handleInputChange('level', value)}
-          />
-        </Box>
-        <Box width="30%" marginLeft="20px">
-          <CustomInput placeHolder={t('global.email')} label="input test" value={inputValues.referralsEmail} onChange={(value) => handleInputChange('referralsEmail', value)} />
-        </Box>
-      </Box>
+      <Grid container spacing={2}>
+        <CustomSelect
+          options={LEVEL}
+          value={inputValues.level}
+          onChange={(value) => handleInputChange('level', value)}
+        />
+        <CustomInput placeHolder={t('global.email')} label="input test" value={inputValues.referralsEmail} onChange={(value) => handleInputChange('referralsEmail', value)} />
+      </Grid>
     </FilterContainer>
   );
 }
