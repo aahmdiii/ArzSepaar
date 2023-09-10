@@ -25,6 +25,7 @@ export const shopsApi = {
     onError: (error) => error,
   }),
   useGetBalance: () => useMutation('getBalance', () => API_SERVICE.get(urlServiceShops('balance'))),
+  useGetAffiliateBalance: () => useMutation('getAffiliateBalance', () => API_SERVICE.get(urlServiceShops('affiliate-balance'))),
   useGetEstimatedBalance: () => useMutation('getEstimatedBalance', () => API_SERVICE.get(urlServiceShops('estimated-balance'))),
   useGetTotalInvoiceSummary: () => useMutation('getTotalInvoiceSummary', () => API_SERVICE.get(urlServiceShops('total-invoices-summary'))),
   useGetProfile: () => useMutation('getProfile', () => API_SERVICE.get(`${baseUrl}profile/`)),

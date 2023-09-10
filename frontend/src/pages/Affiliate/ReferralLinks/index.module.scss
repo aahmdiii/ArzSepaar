@@ -21,11 +21,30 @@
     .detail {
       display: flex;
       flex-flow: column;
-      max-width: 90%;
 
       .heading {
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .button {
+        @include small-down {
+          display: none;
+        }
+        height: fit-content;
+      }
+
+      .title {
         @include largeBold;
         font-size: 1.5rem;
+      }
+
+      .buttonMobile {
+        @include small-down {
+          display: block;
+        }
+
+        display: none;
       }
 
       .caption {
@@ -36,8 +55,8 @@
         color: var(--panel-sidebar-header-color);
         line-height: 1.3rem;
 
-        margin-top: .7rem;
         max-width: 100%;
+        width: 85%;
 
         span {
           @include smallSemiBold;

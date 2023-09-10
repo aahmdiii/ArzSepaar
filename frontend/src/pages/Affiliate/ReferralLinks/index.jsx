@@ -10,7 +10,7 @@ import {
   FilledInput,
   InputLabel,
   FormControl,
-  Stack, CircularProgress,
+  Stack, CircularProgress, Divider,
 } from '@mui/material';
 import Pagination from '@mui/material/Pagination';
 import { toast } from 'react-toastify';
@@ -249,7 +249,22 @@ export default function ReferralLinks() {
       <div className={styles.container}>
         <div className={styles.wrapper}>
           <div className={styles.detail}>
-            <div className={styles.heading}>{t('affiliate.referralLinks')}</div>
+            <div className={styles.heading}>
+              <div className={styles.title}>
+                {t('affiliate.referralLinks')}
+              </div>
+              <Box className={styles.button}>
+                <Button
+                  variant="contained"
+                  color="greenBtn"
+                  size="small"
+                  onClick={() => setIsOpen(!isOpen)}
+                  sx={{ marginTop: '0' }}
+                >
+                  {t('global.create')}
+                </Button>
+              </Box>
+            </div>
             <div className={styles.caption}>
               {t('affiliate.defaultReferralLinkTxt')}
               {/* eslint-disable-next-line react/no-unescaped-entities */}
@@ -258,17 +273,15 @@ export default function ReferralLinks() {
               <span>
                 {t('affiliate.howReferralLink')}
               </span>
+              <div className={styles.buttonMobile}>
+                <Button variant="contained" size="small" onClick={() => setIsOpen(!isOpen)}>
+                  {t('global.create')}
+                </Button>
+              </div>
             </div>
           </div>
-          <Button
-            variant="contained"
-            color="greenBtn"
-            size="large"
-            onClick={() => setIsOpen(!isOpen)}
-          >
-            {t('global.create')}
-          </Button>
         </div>
+        <Divider />
         <div className={styles.divider} />
         <TableReferralLink
           listReferralLink={listReferralLink?.data.results}

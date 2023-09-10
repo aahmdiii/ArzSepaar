@@ -35,7 +35,7 @@ export default function Withdrawal({ setOpenWithdrawal }) {
     isLoading: generateLoading,
   } = shopsApi.useGenerateWithdrawAffiliate();
   const { mutate: getCurrencies } = shopsApi.useGetCurrencies();
-  const { mutate: getBalance, data: balance } = shopsApi.useGetBalance();
+  const { mutate: getBalance, data: balance } = shopsApi.useGetAffiliateBalance();
   const notifyToast = (title, status = true) => {
     if (status) {
       toast.success(title, {
@@ -78,13 +78,15 @@ export default function Withdrawal({ setOpenWithdrawal }) {
     getCurrencies({}, {
       onSuccess: (data) => {
         const listCoins = [];
+        const currencies = data.data.filter((i) => i.currency_name === 'USDTTRC20');
+
         setWithDrawData((prevDate) => ({
           ...prevDate,
-          currency: data?.data[0],
-          data: data?.data[0],
+          currency: currencies[0],
+          data: currencies[0],
         }));
         // eslint-disable-next-line array-callback-return
-        data?.data.map((coinName) => {
+        currencies.map((coinName) => {
           listCoins.push({
             value: coinName,
             label: coinName.currency_name,
