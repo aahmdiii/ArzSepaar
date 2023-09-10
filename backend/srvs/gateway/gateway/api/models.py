@@ -2506,7 +2506,11 @@ class InternalTransaction(BaseAbstractModel):
         amount: int,
     ):
         type_: InternalTransaction.Type
-        if transaction_request.type == TransactionRequest.Type.WITHDRAW:
+        if transaction_request.type in (
+            TransactionRequest.Type.WITHDRAW,
+            TransactionRequest.Type.CONVERT,
+            TransactionRequest.Type.MANUAL_CONVERT,
+        ):
             type_ = InternalTransaction.Type.Withdraw
         elif transaction_request.type == TransactionRequest.Type.AFFILIATE_WITHDRAW:
             type_ = InternalTransaction.Type.Withdraw_Affiliate
