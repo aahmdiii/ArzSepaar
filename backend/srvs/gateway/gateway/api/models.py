@@ -873,7 +873,7 @@ class Shop(BaseAbstractModel):
 
         internal_txs_annotated = internal_txs_filtered.annotate(
             estimated_amount=InternalTransaction.estimated_value_calculator(),
-        )
+        ).order_by("-created_at")
 
         return internal_txs_annotated
 
@@ -899,7 +899,7 @@ class Shop(BaseAbstractModel):
             total_amount=Sum(F("amount") / 10 ** PRICE_DECIMALS),
             email=F("transaction__transaction_request__payment__invoice__shop__owner__email"),
             level=F("level"),
-        )
+        ).order_by("-total_amount")
 
         return referrals
 
