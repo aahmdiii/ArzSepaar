@@ -19,7 +19,7 @@ export default function CreateInvoice({ setOpen }) {
   const { t } = useTranslation();
   const [currencies, setCurrencies] = useState();
   const reducer = (state, action) => ({ ...state, [action.field]: action.value });
-  const [items, dispatch] = useReducer(reducer, {});
+  const [items, dispatch] = useReducer(reducer, { 'fixed_rate': false, 'fee_paid_by_user': false, 'commission_paid_by_user': false });
   const [checkedFix, setCheckedFix] = useState(false);
   const [checkedFee, setCheckedFee] = useState(false);
   const [checkedCommission, setCheckedCommission] = useState(false);
