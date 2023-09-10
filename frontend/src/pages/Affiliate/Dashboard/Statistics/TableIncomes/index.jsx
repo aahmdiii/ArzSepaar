@@ -48,6 +48,8 @@ export default function TableDataIncome({ listIncomes }) {
             </TableCell>
             <TableCell align="center" size="small">
               {item.estimated_amount}
+              {' '}
+              USDT
             </TableCell>
             <TableCell align="center">
               { isMobile ? (

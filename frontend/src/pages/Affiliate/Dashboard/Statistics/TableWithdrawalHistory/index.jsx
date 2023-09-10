@@ -58,6 +58,8 @@ export default function TableWithdrawalHistory({ list }) {
             </TableCell>
             <TableCell align="center" size="small">
               {item.amount}
+              {' '}
+              USDTTRC20
             </TableCell>
             <TableCell align="center" size="small" sx={{ display: isMobile ? 'none' : 'table-cell' }}>
               {validateString(item.address)}

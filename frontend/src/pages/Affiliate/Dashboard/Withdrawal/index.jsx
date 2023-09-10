@@ -11,6 +11,7 @@ import {
 } from '@mui/material';
 import { toast } from 'react-toastify';
 import { ReactComponent as ArrowLeft } from '../../../../media/svg/arrow-left.svg';
+import CustomSelect from '../../../../components/CustomSelect';
 import { ContentPage } from '../../../../components/Content/index';
 import CustomInput from '../../../../components/CustomInput';
 import { shopsApi } from '../../../../services/_shops';
@@ -19,6 +20,8 @@ import UnCompletedImg from '../../../../media/png/uncheck-mark.png';
 
 export default function Withdrawal({ setOpenWithdrawal }) {
   const { t } = useTranslation();
+  const [currencyList, setCurrencyList] = useState();
+  const [availableCoin, setAvailableCoin] = useState(0);
   const [withdrawData, setWithDrawData] = useState({
     address: '',
     amount: '',
@@ -26,12 +29,13 @@ export default function Withdrawal({ setOpenWithdrawal }) {
     note: '',
   });
   const [price, setPrice] = useState();
+  const [priceAvailable, setPriceAvailable] = useState();
   const {
     mutate: postGenerateWithdraw,
     isLoading: generateLoading,
   } = shopsApi.useGenerateWithdrawAffiliate();
   const { mutate: getCurrencies } = shopsApi.useGetCurrencies();
-  const { mutate: getBalance } = shopsApi.useGetBalance();
+  const { mutate: getBalance, data: balance } = shopsApi.useGetBalance();
   const notifyToast = (title, status = true) => {
     if (status) {
       toast.success(title, {
@@ -76,8 +80,8 @@ export default function Withdrawal({ setOpenWithdrawal }) {
         const listCoins = [];
         setWithDrawData((prevDate) => ({
           ...prevDate,
-          currency: data?.data[11],
-          data: data?.data[11],
+          currency: data?.data[0],
+          data: data?.data[0],
         }));
         // eslint-disable-next-line array-callback-return
         data?.data.map((coinName) => {
@@ -85,6 +89,7 @@ export default function Withdrawal({ setOpenWithdrawal }) {
             value: coinName,
             label: coinName.currency_name,
           });
+          setCurrencyList(listCoins);
         });
       },
     });
@@ -99,6 +104,20 @@ export default function Withdrawal({ setOpenWithdrawal }) {
 
   useEffect(() => {
     setPrice(withdrawData.currency.currency_fee * withdrawData.currency.currency_price);
+    const dataBalance = balance?.data.filter(
+      (item) => {
+        if (item.currency_name === withdrawData.currency.currency_name) {
+          return item;
+        }
+        return false;
+      },
+    );
+    if (dataBalance) {
+      setPriceAvailable(
+        validatePrice(dataBalance[0]?.balance) * withdrawData.currency.currency_price,
+      );
+      setAvailableCoin(dataBalance[0]);
+    }
   }, [withdrawData.currency]);
 
   const withdrawDataChange = (name, value) => {
@@ -107,6 +126,7 @@ export default function Withdrawal({ setOpenWithdrawal }) {
       [name]: value,
     }));
   };
+
   return (
     <Box>
       <Box display="flex" alignItems="center" marginBottom="15px">
@@ -129,6 +149,42 @@ export default function Withdrawal({ setOpenWithdrawal }) {
             </Typography>
           </Box>
           <Box sx={{ mt: 3 }}>
+            <Box>
+              <Typography variant="largeBold" color="grayText.primary">
+                {t('wallet.ChooseCryptocurrency')}
+              </Typography>
+              <Box marginTop="10px" marginBottom="5px" sx={{ width: { xs: '70%', lg: '55%', md: '55%' } }}>
+                {currencyList ? (
+                  <CustomSelect
+                    options={currencyList}
+                    value={withdrawData.currency}
+                    onChange={(selectedCurrency) => withdrawDataChange('currency', selectedCurrency)}
+                  />
+                ) : (
+                  <Skeleton variant="rounded" animation="wave" height={35} sx={{ width: { xs: '70%', lg: '55%', md: '55%' } }} />
+                )}
+              </Box>
+              {
+                withdrawData.currency.currency_name
+                  ? (
+                    <Typography variant="xxSmallMedium" color="grayText.secondary">
+                      {t('wallet.available')}
+                      :
+                      &nbsp;
+                      {validatePrice(availableCoin?.balance)}
+                      &nbsp;
+                      {withdrawData.currency.currency_name}
+                      &nbsp;
+                      ≈
+                      &nbsp;
+                      {validatePrice(priceAvailable)}
+                      $
+                    </Typography>
+                  ) : (
+                    <Skeleton variant="text" animation="wave" />
+                  )
+              }
+            </Box>
             <Box marginTop="20px">
               <Typography variant="largeBold" color="grayText.primary">
                 {t('wallet.walletAddress')}
