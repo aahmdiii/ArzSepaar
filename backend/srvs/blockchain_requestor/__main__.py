@@ -128,6 +128,7 @@ def callback(request: Request):
                 log.error(
                     f"Error in save tx hash - withdraw id: [{withdrawal_id}] - tx hash: [{tx_hash}]",
                 )
+
         case "send_conversion_transaction":
             payload = request["payload"]
             _transaction = {

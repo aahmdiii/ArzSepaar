@@ -30,7 +30,6 @@ from rest_framework.serializers import (
 from rest_framework.validators import UniqueValidator
 
 from backend.srvs.gateway.gateway.api.models import (
-    BankDeposit,
     Block,
     Coin,
     Conversion,
@@ -53,6 +52,7 @@ from backend.srvs.gateway.gateway.api.settings import (
     PRICE_MAX_DIGITS,
     ROUND_DECIMAL,
 )
+
 
 # region basic serializers
 
@@ -133,12 +133,6 @@ class TransferAssetNetworkSerializer(Serializer):
         min_value=0,
         max_value=1000,
     )
-
-
-class BankDepositSerializer(BaseSerializer):
-    class Meta:
-        model = BankDeposit
-        fields = "__all__"  # TODO
 
 
 class BinanceWithdrawBankDepositSerializer(Serializer):
@@ -336,7 +330,7 @@ class CreateConversionTransferSerializer(Serializer):
     sender: CharField = CharField(required=True)
     hash: CharField = CharField(required=True)
     time: IntegerField = IntegerField(required=True)
-    fee: FloatField = IntegerField(default=0,allow_null=True)
+    fee: FloatField = IntegerField(default=0, allow_null=True)
 
 
 # endregion

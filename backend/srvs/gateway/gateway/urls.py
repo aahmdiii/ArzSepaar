@@ -11,7 +11,6 @@ from rest_framework.request import Request
 from rest_framework.routers import BaseRouter
 
 from backend.srvs.gateway.gateway.api.views import (
-    BankDepositViewSet,
     BlockViewSet,
     CoinViewSet,
     ConversionViewSet,
@@ -61,7 +60,6 @@ private_router.register(r"conversions", ConversionViewSet, basename="_conversion
 private_router.register(r"withdrawals", WithdrawalViewSet, basename="_withdrawals")
 private_router.register(r"blocks", BlockViewSet, basename="_blocks")
 private_router.register(r"transactions", TransactionViewSet, basename="_transactions")
-private_router.register(r"bank-deposits", BankDepositViewSet, basename="_bank_deposits")
 
 public_router.register(r"coins", PublicCoinViewSet, basename="coins")
 public_router.register(r"currencies", PublicCurrencyViewSet, basename="currencies")

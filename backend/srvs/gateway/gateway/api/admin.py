@@ -18,7 +18,6 @@ from backend.srvs.gateway.gateway.api.exceptions import (
     MultipleDeposit,
 )
 from backend.srvs.gateway.gateway.api.models import (
-    BankDeposit,
     Block,
     Coin,
     Conversion,
@@ -567,11 +566,11 @@ class NetworkAdmin(admin.ModelAdmin):
     search_fields = ("name",)
     ordering = ("name",)
     actions = [
-        "bank_deposit",
+        "withdraw_to_bank",
     ]
 
-    @admin.action(description="bank deposit")
-    def bank_deposit(self, request, queryset):
+    @admin.action(description="withdraw to bank")
+    def withdraw_to_bank(self, request, queryset):
         if queryset.count() > 1:
             messages.error(request, "Please just select one item")
             return None
@@ -580,17 +579,20 @@ class NetworkAdmin(admin.ModelAdmin):
 
         if "apply" in request.POST:
             try:
-                network.buy(amount=float(request.POST["amount"]))
-                self.message_user(request, f"Bank Deposit Request for [{network.name}] Submitted")
+                network.buy(
+                    amount=float(request.POST["amount"]),
+                    hot_wallet_address=request.POST["address"],
+                    hot_wallet_pk=request.POST["private_key"],
+                    user_id=request.user.id,
+                )
+                self.message_user(request, f"Withdraw to Bank Request for [{network.name}] Submitted")
                 return HttpResponseRedirect(request.get_full_path())
-            except AlreadyAccepted as e:
-                messages.warning(request, str(e))
             except Exception as e:
                 messages.error(request, str(e))
 
         return render(
             request,
-            "admin/bank_deposit.html",
+            "admin/withdraw_to_bank.html",
             context={"network": network},
         )
 
@@ -655,21 +657,6 @@ class BlockAdmin(admin.ModelAdmin):
     list_filter = ("network",)
     search_fields = ("height",)
     ordering = ("-date",)
-
-
-@admin.register(BankDeposit)
-class BankDepositAdmin(admin.ModelAdmin):
-    list_display = (
-        "created_at",
-        "status",
-        "bought_at",
-        "standard_bought_amount",
-        "standard_currency",
-        "binance_withdraw_id",
-    )
-    list_filter = ("currency", "status")
-    search_fields = ("binance_withdraw_id",)
-    ordering = ("-created_at",)
 
 
 @admin.register(InternalTransaction)

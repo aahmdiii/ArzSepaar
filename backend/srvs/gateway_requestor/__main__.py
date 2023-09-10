@@ -142,6 +142,7 @@ def callback(request: Request):
                 transaction_hash=details["transaction_hash"],
             )
             log.info(f"{request['function']}: withdraw:{details['withdrawal_id']} - {details['transaction_hash']}")
+
         case "update_conversion_binance_withdraw_id_and_verify_withdraw":
             payload = request["payload"]
             gateway.update_binance_withdraw_id_and_verify(payload)

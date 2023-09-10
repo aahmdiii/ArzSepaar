@@ -24,6 +24,7 @@ from django.db.models import (
     BigIntegerField,
     BooleanField,
     CharField,
+    CheckConstraint,
     Count,
     DateTimeField,
     DecimalField,
@@ -91,7 +92,10 @@ from backend.srvs.gateway.gateway.api.settings import (
     ROUND_DECIMAL,
 )
 from backend.srvs.gateway.gateway.api.utils import random_reference
-from backend.types import HeightTransaction, WithdrawTransaction
+from backend.types import (
+    HeightTransaction,
+    WithdrawTransaction,
+)
 
 # region declarations
 
@@ -352,7 +356,7 @@ class Network(BaseAbstractModel):
     def get_balance(self) -> int:
         return self.blockchain_client.get_balance(self.bank_wallet)
 
-    def buy(self, amount: float):
+    def buy(self, amount: float, hot_wallet_address: str, hot_wallet_pk: str, user_id: str):
         if amount < MIN_BANK_DEPOSIT_AMOUNT:
             raise UnderMinimumAcceptedAmount(
                 f"Minimum accepted amount for this currency is "
@@ -360,23 +364,28 @@ class Network(BaseAbstractModel):
             )
 
         with db_transaction.atomic():
-            bank_deposit = BankDeposit.objects.create(
+            user = User.objects.get(id=user_id)
+
+            withdrawal: Withdrawal = Withdrawal.objects.create(
                 currency=self.native_coin.currencies.first(),
-                amount=decimal.Decimal(amount * 10 ** PRICE_DECIMALS),
-                method=TransactionRequest.Method.MANUAL,
-                status=TransactionRequest.Status.PENDING,
-                type=TransactionRequest.Type.BANK_DEPOSIT,
-                commission=0,
+                amount=decimal.Decimal(amount * 10 ** self.native_coin.decimals),
+                address=self.bank_wallet,
+                user=user,
+                accepted_at=timezone.now(),
+                type=TransactionRequest.Type.BANK_WITHDRAWAL,
                 fee=0,
+                commission=0,
             )
 
-            # this is because binance api does not need extra decimals
-            async_binance.buy(
-                transaction_request_id=str(bank_deposit.id),
-                origin_coin_code=self.native_coin.code,
-                amount=float(round(amount, 2)),
-                is_quote=True,
-            )
+            transaction: WithdrawTransaction = {
+                "withdrawal_id": str(withdrawal.id),
+                "sender": hot_wallet_address,
+                "receiver": self.bank_wallet,
+                "amount": int(withdrawal.amount),
+                "currency": withdrawal.currency.name,
+                "private_key": hot_wallet_pk,
+            }
+            self.async_blockchain_client.send_withdraw_transaction(transaction)
 
 
 class Coin(BaseAbstractModel):
@@ -1039,7 +1048,7 @@ class TransactionRequest(BaseAbstractModel):
         SUBSCRIBE_PAYMENT: int = 6
         CONVERT: int = 7
         MANUAL_CONVERT: int = 8
-        BANK_DEPOSIT = 9
+        BANK_WITHDRAWAL = 9
         PAYMENT = 10
 
     reference: TextField[str] = TextField(
@@ -1095,7 +1104,26 @@ class TransactionRequest(BaseAbstractModel):
         on_delete=RESTRICT,
         related_name="transaction_requests",
         db_index=True,
+        null=True,
     )
+    user: ForeignKey[User] = ForeignKey(
+        to=User,
+        on_delete=RESTRICT,
+        related_name="transaction_requests",
+        db_index=True,
+        null=True,
+    )
+
+    class Meta:
+        constraints = [
+            CheckConstraint(
+                check=(
+                    Q(shop__isnull=True) & Q(user__isnull=False) |
+                    Q(shop__isnull=False) & Q(user__isnull=True)
+                ),
+                name="either_user_or_shop_can_have_value",
+            ),
+        ]
 
     @property
     def standard_currency(self) -> str:
@@ -1761,15 +1789,19 @@ class Payment(TransactionRequest):
 
 
 class Withdrawal(TransactionRequest):
-    address: TextField[str] = TextField(unique=False, db_index=True)
+    address: TextField[str] = TextField(unique=False, db_index=True, null=False, blank=False)
     external_reference: TextField[str] = TextField(null=True, blank=True)
-    note: TextField[str] = TextField(null=True)
+    note: TextField[str] = TextField(null=True, blank=True)
     transaction_hash: TextField[str] = TextField(unique=True, null=True)
     accepted_at: DateTimeField[datetime] = DateTimeField(null=True)
 
     def save(self, *args, **kwargs):
-        is_adding = self._state.adding
-        if is_adding:
+        is_adding_shop_withdrawal = self._state.adding and self.type in (
+            TransactionRequest.Type.WITHDRAW,
+            TransactionRequest.Type.AFFILIATE_WITHDRAW,
+        )
+
+        if is_adding_shop_withdrawal:
             balance: Decimal
             if self.type == TransactionRequest.Type.WITHDRAW:
                 balance = self.shop.balance(self.currency)
@@ -1799,7 +1831,7 @@ class Withdrawal(TransactionRequest):
 
         super().save(*args, **kwargs)
 
-        if is_adding:
+        if is_adding_shop_withdrawal:
             InternalTransaction.add_initial_withdraw(
                 shop=self.shop,
                 transaction_request=self,
@@ -1860,6 +1892,13 @@ class Withdrawal(TransactionRequest):
 
             self.expired_at = None
             self.save()
+
+            if self.type in (TransactionRequest.Type.WITHDRAW, TransactionRequest.Type.AFFILIATE_WITHDRAW):
+                self.extract_internal_transaction()
+            else:
+                self.confirmed_at = timezone.now()
+                self.save()
+
             return
 
         raise InvalidTransactionHash
@@ -2138,83 +2177,6 @@ class Conversion(TransactionRequest):
                 transaction_request=self,
                 amount=self.amount - self.fee - self.commission,
             )
-
-
-class BankDeposit(TransactionRequest):
-    user: ForeignKey[Shop] = ForeignKey(
-        to=User,
-        on_delete=RESTRICT,
-        related_name="bank_deposits",
-        db_index=True,
-        null=True,
-    )
-    bought_at: DateTimeField[datetime] = DateTimeField(null=True)
-    bought_amount: FloatField[float] = FloatField(null=True)
-    binance_withdraw_id: CharField[str] = CharField(null=True, max_length=120)
-
-    def save(self, *args, **kwargs):
-        if self.bought_amount:
-            self.bought_at = timezone.now()
-
-        super().save(*args, **kwargs)
-
-    @property
-    def standard_bought_amount(self):
-        if self.bought_amount:
-            return self.bought_amount / 10 ** self.currency.coin.decimals
-        return 0
-
-    def set_bought_amount(self, amount: float):
-        self.bought_amount = amount * 10 ** self.currency.coin.decimals
-        self.save()
-
-    def binance_withdraw(self):
-        network: Network = self.currency.network
-
-        async_binance.post_withdrawal(
-            withdraw_order_id=str(self.id),
-            coin=network.native_coin.code,
-            network=network.native_coin.code,
-            amount=self.standard_bought_amount,
-            address=network.bank_wallet,
-        )
-
-    def varify_withdraw(self):
-        async_binance.bank_deposit_verify_withdraw(
-            bank_deposit_id=str(self.id),
-            withdraw_order_id=self.binance_withdraw_id,
-        )
-
-    def create_transaction(
-        self,
-        receiver: str,
-        sender: str,
-        coin: str,
-        hash_: str,
-        network: str,
-        fee: float,
-        amount: float,
-        time: str,
-    ):
-        currency: Currency = Currency.objects.get(
-            coin__code=coin,
-            network__native_coin__code=network,
-        )
-
-        transaction: Transaction = Transaction()
-        transaction.sender = sender
-        transaction.receiver = receiver
-        transaction.currency = currency
-        transaction.amount = int(amount * 10 ** currency.coin.decimals)
-        transaction.fee = int(fee * 10 ** currency.coin.decimals)
-        transaction.transaction_hash = hash_
-        transaction.block_date = datetime.fromisoformat(time)
-        transaction.type = Transaction.Type.BINANCE_WITHDRAW
-        transaction.transaction_request = self
-        transaction.save()
-
-        self.status = TransactionRequest.Status.COMPLETED
-        self.save()
 
 
 class Transaction(BaseAbstractModel):
