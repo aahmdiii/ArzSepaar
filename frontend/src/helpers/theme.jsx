@@ -264,6 +264,14 @@ const customTheme = createTheme({
           },
         },
         {
+          props: { variant: 'contained', size: 'small' },
+          style: {
+            backgroundColor: colors.bgGreen,
+            padding: '10px 25px',
+            color: colors.white,
+          },
+        },
+        {
           props: { variant: 'outlined', size: 'small' },
           style: {
             padding: '0 10px',

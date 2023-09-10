@@ -13,7 +13,7 @@ export default function InvoiceLink({ setOpen }) {
           {t('invoiceTools.createInvoiceLink')}
         </span>
         <div className={style.createButton}>
-          <Button variant="contained" color="greenBtn" size="large" onClick={() => setOpen(true)}>
+          <Button variant="contained" color="greenBtn" size="small" onClick={() => setOpen(true)}>
             {t('global.create')}
           </Button>
         </div>
@@ -25,7 +25,7 @@ export default function InvoiceLink({ setOpen }) {
           {t('invoiceTools.HowCreateInvoiceLink')}
         </span>
         <div className={style.buttonMobile}>
-          <Button variant="contained" size="large" onClick={() => setOpen(true)}>
+          <Button variant="contained" size="small" onClick={() => setOpen(true)}>
             {t('global.create')}
           </Button>
         </div>

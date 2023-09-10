@@ -25,7 +25,9 @@ export default function Pending({ data, timer }) {
     <span>
       &nbsp;
       {data.amount}
+      &nbsp;
       {data.coin_code}
+      &nbsp;
       (
       {data.network_name}
       )

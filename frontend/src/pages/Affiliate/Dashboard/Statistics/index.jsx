@@ -39,6 +39,26 @@ export default function Statistics() {
     return moment(date[0].endDate).format('YYYY-MM-DD');
   };
   const getEndDate = () => moment(date[0].endDate).format('YYYY-MM-DD');
+
+  const [dateWithdrawal, setDateWithdrawal] = useState([{
+    startDate: new Date(
+      GeneralSettings.Analytics.ChartStartDate,
+    ),
+    endDate: new Date(
+      GeneralSettings.Analytics.ChartEndDate,
+    ),
+    key: 'selection',
+    color: 'var(--accent-color)',
+  }]);
+
+  const getStartDateWithdrawal = () => {
+    if (dateWithdrawal[0].startDate !== 'NaN') {
+      return moment(dateWithdrawal[0].startDate).toISOString();
+    }
+    return moment(dateWithdrawal[0].endDate).toISOString();
+  };
+  const getEndDateWithdrawal = () => moment(dateWithdrawal[0].endDate).format('YYYY-MM-DDT23:59:59.59');
+
   const [selectedTab, setSelectedTab] = useState(PROVIDER_AFFILIATE_DASHBOARD[0].value);
   const { defaultShop } = useSelector((state) => state.app);
   const [type] = useState('Provider');
@@ -50,13 +70,21 @@ export default function Statistics() {
   const [pageCount, setPageCount] = useState();
   const [page, setPage] = useState(1);
   const [pageCountReferral, setPageCountReferral] = useState();
+  const [pageCountWithdrawal, setPageCountWithdrawal] = useState();
   const [inputValues, setInputValues] = useState({
     reference: '',
     email: '',
     level: 0,
     referralsEmail: '',
   });
+
+  const [inputValuesWithdrawal, setInputValuesWithdrawal] = useState({
+    reference: '',
+    status: 0,
+    address: '',
+  });
   const [totalCount, setTotalCount] = useState(0);
+  const [totalCountWithdrawal, setTotalCountWithdrawal] = useState(0);
   const [totalCountReferral, setTotalCountReferral] = useState(0);
   const {
     mutate: getIncome,
@@ -97,8 +125,28 @@ export default function Statistics() {
       },
     );
   };
-  const getWithdrawals = () => {
-    getWithdrawal();
+  const getWithdrawals = (
+    limit,
+    offset,
+    reference,
+    address,
+    status,
+    startDate,
+    endDate,
+  ) => {
+    getWithdrawal(
+      {
+        params: {
+          limit,
+          offset,
+          reference__icontains: reference,
+          address__icontains: address,
+          status,
+          created_at__gt: startDate,
+          created_at__lt: endDate,
+        },
+      },
+    );
   };
   const getReferrals = (limit, offset, level, email) => {
     getReferral(
@@ -137,6 +185,24 @@ export default function Statistics() {
     );
   };
 
+  const filterApplyWithdrawal = (
+    reference,
+    address,
+    status,
+    startDate,
+    endDate,
+  ) => {
+    getWithdrawals(
+      10,
+      0,
+      reference,
+      address,
+      status,
+      startDate,
+      endDate,
+    );
+  };
+
   const filterApplyReferral = (level, email) => {
     getReferrals(
       10,
@@ -169,6 +235,12 @@ export default function Statistics() {
       setTotalCountReferral(listReferral.data.count);
     }
   }, [listReferral]);
+  useEffect(() => {
+    if (listWithdrawals) {
+      setPageCountWithdrawal(Math.ceil(listWithdrawals.data.count / 10));
+      setTotalCountWithdrawal(listWithdrawals.data.count);
+    }
+  }, [listWithdrawals]);
   const handleChangePage = (event, newPage) => {
     const limit = 10;
     const offset = (newPage - 1) * limit;
@@ -181,6 +253,12 @@ export default function Statistics() {
     getReferrals(
       limit,
       offset,
+    );
+    getWithdrawals(
+      limit,
+      offset,
+      getStartDateWithdrawal(),
+      getEndDateWithdrawal(),
     );
     setPage(newPage);
   };
@@ -210,6 +288,27 @@ export default function Statistics() {
     if (inputValues[level] !== '' || inputValues[email] !== '') {
       setInputValues({ [level]: 0, [email]: '' });
       filterApplyReferral('', '');
+    }
+  };
+  const closeFilterWithdrawal = (reference, address, status) => {
+    if (inputValuesWithdrawal[reference] !== ''
+      || inputValuesWithdrawal[address] !== ''
+      || inputValuesWithdrawal[status] !== ''
+      || dateWithdrawal.startDate !== GeneralSettings.InvoiceTools.TableResultsStartDate
+      || dateWithdrawal.endDate !== GeneralSettings.InvoiceTools.TableResultsEndDate
+    ) {
+      setDateWithdrawal([{
+        startDate: new Date(
+          GeneralSettings.Analytics.ChartStartDate,
+        ),
+        endDate: new Date(
+          GeneralSettings.Analytics.ChartEndDate,
+        ),
+        key: 'selection',
+        color: 'var(--accent-color)',
+      }]);
+      setInputValuesWithdrawal({ [reference]: '', [address]: '', [status]: 0 });
+      filterApplyWithdrawal('', '', '');
     }
   };
   // eslint-disable-next-line consistent-return
@@ -266,6 +365,8 @@ export default function Statistics() {
             closeFilter={() => { closeFilterReferral('level', 'referralsEmail'); }}
             totalCount={totalCountReferral}
             loading={referralLoading}
+            getStartDate={getStartDate()}
+            getEndDate={getEndDate()}
           />
           <TableReferrals listReferrals={listReferral?.data.results} />
           {listReferral?.data.count === 0 && !referralLoading && (
@@ -286,7 +387,24 @@ export default function Statistics() {
     if (selectedTab === 'Withdrawal history') {
       return (
         <>
-          <WithdrawalHistory />
+          <WithdrawalHistory
+            totalCount={totalCountWithdrawal}
+            inputValuesWithdrawal={inputValuesWithdrawal}
+            setInputValuesWithdrawal={setInputValuesWithdrawal}
+            url={() => filterApplyWithdrawal(
+              inputValuesWithdrawal.reference,
+              inputValuesWithdrawal.address,
+              inputValuesWithdrawal.status,
+              getStartDateWithdrawal(),
+              getEndDateWithdrawal(),
+            )}
+            closeFilter={() => { closeFilterWithdrawal('reference', 'address', 'status'); }}
+            loading={withdrawalLoading}
+            state={dateWithdrawal}
+            setState={setDateWithdrawal}
+            getStartDate={getStartDateWithdrawal()}
+            getEndDate={getEndDateWithdrawal()}
+          />
           <TableWithdrawalHistory list={listWithdrawals?.data.results} />
           {listWithdrawals?.data.count === 0 && !withdrawalLoading && (
             <div
@@ -324,6 +442,19 @@ export default function Statistics() {
         <Stack padding="10px">
           <Pagination
             count={pageCountReferral}
+            page={page}
+            shape="rounded"
+            onChange={handleChangePage}
+            size="small"
+          />
+        </Stack>
+      );
+    }
+    if (selectedTab === 'Withdrawal history' && listWithdrawals?.data.results.length > 0 && !withdrawalLoading) {
+      return (
+        <Stack padding="10px">
+          <Pagination
+            count={pageCountWithdrawal}
             page={page}
             shape="rounded"
             onChange={handleChangePage}

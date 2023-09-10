@@ -159,6 +159,9 @@ export default function Payments() {
         );
       }
       if (field === 'invoice_amount') {
+        if (filteredItems[0][field] == null) {
+          return '-';
+        }
         return (
           {
             title: titles[field],
@@ -221,7 +224,7 @@ export default function Payments() {
       params: {
         limit,
         offset,
-        invoice__reference__icontains: inputValues.invoiceReference,
+        reference__icontains: inputValues.invoiceReference,
         address__icontains: inputValues.payinAddress,
         transactions__transaction_hash__icontains: inputValues.payinHash,
         status: inputValues.invoiceStatus,
@@ -242,7 +245,7 @@ export default function Payments() {
   const filterApply = () => {
     getTransactions({
       params: {
-        invoice__reference__icontains: inputValues.invoiceReference,
+        reference__icontains: inputValues.invoiceReference,
         address__icontains: inputValues.payinAddress,
         transactions__transaction_hash__icontains: inputValues.payinHash,
         status: inputValues.invoiceStatus,

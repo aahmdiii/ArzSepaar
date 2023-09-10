@@ -101,15 +101,21 @@ export default function Invoice() {
             )}
             <div>
               <p>
-                <span style={{ fontWeight: 'bold' }}>Order Reference: </span>
+                <span style={{ fontWeight: 'bold' }}>Reference: </span>
                 <span className={styles.reference}>
-                  { data.invoice_reference }
+                  { data.reference }
+                </span>
+              </p>
+              <p>
+                <span style={{ fontWeight: 'bold' }}>Order ID: </span>
+                <span className={styles.reference}>
+                  { data.order_id || '-' }
                 </span>
               </p>
               <p>
                 <span style={{ fontWeight: 'bold' }}>Order description: </span>
                 <span className={styles.reference}>
-                  Premium subscription payment for my blog
+                  { data.order_description || '-' }
                 </span>
               </p>
             </div>

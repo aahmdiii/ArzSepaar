@@ -68,7 +68,7 @@ export default function Nav({openNav, onCloseNav}) {
           justifyContent: 'space-between',
         }}
       >
-        <Box component={Typography} sx={ close ? {fontSize:'17px', fontWeight: 800} : {fontSize: '24px', fontWeight: '800'}}>
+        <Box component={Typography} sx={ close ? {fontSize:'17px', fontWeight: 900} : {fontSize: '24px', fontWeight: '800'}}>
           {t('global.zion')}
         </Box>
         {!isDesktop && (

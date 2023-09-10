@@ -14,7 +14,7 @@ export default function Footer() {
             ©
             &nbsp;
             {t('footer.DBZion')}
-            , 2022
+            , 2023
           </div>
           <div className={styles.wordsWrapper}>
             <div className={styles.footersWords}>{t('global.commission')}</div>
@@ -60,7 +60,7 @@ export default function Footer() {
             ©
             &nbsp;
             {t('footer.DBZion')}
-            , 2022
+            , 2023
           </div>
         </div>
       </div>

@@ -33,7 +33,7 @@ const navConfig = [
 
 const navConfigSetting = [
   {
-    title: 'Setting',
+    title: 'Settings',
     path: '/setting/',
     icon: 'setting',
   },
