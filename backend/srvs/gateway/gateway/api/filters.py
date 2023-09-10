@@ -51,7 +51,7 @@ class SelfPaymentFilter(FilterSet):
     )
     invoice__order_id__icontains = CharFilter(
         field_name="invoice__order_id",
-        lookup_expr="iexact",
+        lookup_expr="icontains",
         label="Order id",
     )
     currency__coin__code = CharFilter(
