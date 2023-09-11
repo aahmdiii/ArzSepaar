@@ -1130,6 +1130,7 @@ class TransactionRequest(BaseAbstractModel):
         related_name="transaction_requests",
         db_index=True,
         null=True,
+        blank=True,
     )
     user: ForeignKey[User] = ForeignKey(
         to=User,
@@ -1137,6 +1138,7 @@ class TransactionRequest(BaseAbstractModel):
         related_name="transaction_requests",
         db_index=True,
         null=True,
+        blank=True,
     )
 
     class Meta:
