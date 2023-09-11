@@ -131,7 +131,7 @@ export default function InvoiceTools() {
     }
   }, [defaultShop]);
 
-  const getEndDate = () => moment(date[0].endDate).toISOString();
+  const getEndDate = () => moment(date[0].endDate).format('YYYY-MM-DDT23:59:59.59');
 
   const getInvoiceToolsList = (
     limit,
@@ -277,7 +277,7 @@ export default function InvoiceTools() {
   const downloadExcel = () => {
     getInvoice({
       params: {
-        limit: null,
+        limit: 9999,
         offset: null,
         order_id: inputValues.orderID,
         reference__icontains: inputValues.invoiceReference,
@@ -293,7 +293,7 @@ export default function InvoiceTools() {
   const downloadPdf = () => {
     getInvoicePdf({
       params: {
-        limit: null,
+        limit: 9999,
         offset: null,
         order_id: inputValues.orderID,
         reference__icontains: inputValues.invoiceReference,

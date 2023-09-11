@@ -86,7 +86,7 @@ export default function CreateInvoice({ setOpen }) {
             InvoiceNotify(error.response.data.detail, false);
           } else {
             Object.keys(error.response.data).forEach((key) => {
-              InvoiceNotify(`${key} ${error.response.data[key][0]}`, false);
+              InvoiceNotify(`${key}: ${error.response.data[key][0]}`, false);
             });
           }
           setLock(false);

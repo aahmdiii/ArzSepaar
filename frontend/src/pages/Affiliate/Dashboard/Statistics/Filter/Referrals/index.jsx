@@ -39,7 +39,7 @@ export default function Referrals({
       params: {
         level: inputValues.level,
         email__icontains: inputValues.email,
-        limit: null,
+        limit: 9999,
         offset: null,
       },
     }, {
@@ -53,7 +53,7 @@ export default function Referrals({
       params: {
         level: inputValues.level,
         email__icontains: inputValues.email,
-        limit: null,
+        limit: 9999,
         offset: null,
       },
     }, {

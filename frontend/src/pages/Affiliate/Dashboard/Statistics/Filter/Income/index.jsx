@@ -43,7 +43,7 @@ export default function Income({
       params: {
         reference__icontains: inputValues.reference,
         email__icontains: inputValues.email,
-        limit: null,
+        limit: 9999,
         offset: null,
         since: getStartDate,
         until: getEndDate,
@@ -59,7 +59,7 @@ export default function Income({
       params: {
         reference__icontains: inputValues.reference,
         email__icontains: inputValues.email,
-        limit: null,
+        limit: 9999,
         offset: null,
         since: getStartDate,
         until: getEndDate,

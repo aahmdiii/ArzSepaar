@@ -6,15 +6,14 @@ export default function Expired({ data }) {
   return (
     <div className={styles.container}>
       <ExclamationCircle className={styles.expiredIcon} />
-      {data.invoice_status === 'Expired'
+      {data.status === 'Expired'
         ? (
           <span className={styles.limit}>
             Time limit for this address has expired. Please, create a new one
           </span>
         ) : (
           <span className={styles.limit}>
-            {data.invoice_status}
-            <span> Please, create a new one</span>
+            <span> Transaction failed. Please, contact the support</span>
           </span>
         )}
       <span className={styles.shopsContact}>

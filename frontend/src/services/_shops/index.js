@@ -168,7 +168,7 @@ export const shopsApi = {
     onSuccess: (data) => data,
     onError: (error) => error,
   }),
-  useUpdateThreshold: () => useMutation('updateThreshold', (payload) => API_SERVICE.patch(`${GET_SHOPS}${getShopId()}/`, payload), {
+  useUpdateThreshold: () => useMutation('updateThreshold', (payload) => API_SERVICE.post(urlServiceShops('update-threshold'), payload), {
     onSuccess: (data) => data,
     onError: (error) => error,
   }),

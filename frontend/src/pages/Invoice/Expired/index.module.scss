@@ -11,7 +11,7 @@
 }
 
 .limit {
-  @include large;
+  @include xLarge;
 
   font-size: 24px;
   text-align: left;
@@ -21,7 +21,7 @@
 .shopsContact {
   @include smallMedium;
   color: var(--expired-shops-contact);
-  margin: 10px 0 5px 0;
+  margin: 19px 0 0 0;
 }
 
 .separator {
@@ -50,7 +50,7 @@
 }
 
 .expiredIcon {
-  width: 10%;
+  width: 12%;
   stroke: var(--red-color) !important;
   stroke-width: 1px;
 }

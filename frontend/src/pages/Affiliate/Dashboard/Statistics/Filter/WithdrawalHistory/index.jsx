@@ -39,7 +39,7 @@ export default function WithdrawalHistory({
   const downloadDataExcel = () => {
     getWithdrawalExcel({
       params: {
-        limit: null,
+        limit: 9999,
         offset: null,
         reference: inputValuesWithdrawal.reference,
         address: inputValuesWithdrawal.address,
@@ -56,7 +56,7 @@ export default function WithdrawalHistory({
   const downloadDataPdf = () => {
     getWithdrawalPdf({
       params: {
-        limit: null,
+        limit: 9999,
         offset: null,
         reference: inputValuesWithdrawal.reference,
         address: inputValuesWithdrawal.address,

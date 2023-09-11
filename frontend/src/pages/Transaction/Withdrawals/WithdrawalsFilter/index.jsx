@@ -45,7 +45,7 @@ export default function WithdrawalsFilter({
   const downloadDataExcel = () => {
     getReferralExcel({
       params: {
-        limit: null,
+        limit: 9999,
         offset: null,
         status: inputValues.status,
         reference: inputValues.reference,
@@ -64,7 +64,7 @@ export default function WithdrawalsFilter({
   const downloadDataPdf = () => {
     getReferralPdf({
       params: {
-        limit: null,
+        limit: 9999,
         offset: null,
         status: inputValues.status,
         reference: inputValues.reference,

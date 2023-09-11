@@ -1,16 +1,14 @@
 @import "../../../styles/variables/mixins";
 
 .list {
-  @include smallSemiBold;
+  @include smallMedium;
   color: #858991;
   li {
     &::before {
       content: '';
       position: absolute;
-      width: 25px;
-      height: 25px;
-      border: 1px solid black;
-      border-radius: 100%;
+      width: 23px;
+      height: 23px;
       left: -33px;
     }
   }
@@ -40,9 +38,22 @@
     position: absolute;
     width: 23px;
     height: 23px;
-    background-image: url("../../../media/svg/check-mark.svg");
-    border: 1px solid green !important;
-    border-radius: 100%;
+    background-image: url("../../../media/svg/check-round.svg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    left: -33px;
+  }
+}
+
+.nothing {
+  position: relative;
+  &::before {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-image: url("../../../media/svg/circle.svg");
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;

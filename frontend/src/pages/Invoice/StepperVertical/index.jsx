@@ -16,7 +16,7 @@ export default function StepperVertical({ data }) {
     } if (status === 'Expired' || status === 'Rejected') {
       return styles.error;
     } if (status === 'Pending') {
-      return 0;
+      return styles.nothing;
     }
     return styles.success;
   }
@@ -26,7 +26,7 @@ export default function StepperVertical({ data }) {
     } if (status === 'Expired' || status === 'Rejected') {
       return styles.error;
     }
-    return false;
+    return styles.nothing;
   }
   return (
     <div>

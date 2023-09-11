@@ -4,7 +4,11 @@ import moment from 'moment';
 import Countdown, { zeroPad } from 'react-countdown';
 import styles from './index.module.scss';
 
-export default function Timer({ timer, setExp, completedAt }) {
+export default function Timer({
+  timer,
+  setExp,
+  completedAt,
+}) {
   const [expired, setExpired] = useState(false);
   const timeCounter = () => {
     const now = moment();
@@ -55,9 +59,15 @@ export default function Timer({ timer, setExp, completedAt }) {
       </>
     );
   }
+  let color;
+  if (expired) {
+    color = styles.backgroundExpired;
+  } else {
+    color = styles.back;
+  }
 
   return (
-    <div className={styles.wrapper}>
+    <div className={`${styles.wrapper} ${color}`}>
       <HiOutlineClock className={styles.icon} />
       {time}
       <div>{message}</div>

@@ -53,7 +53,7 @@ export default function ConversionsFilter({
         currency__coin__code: inputValues.currency__coin__code,
         destination_currency__coin__code:
           inputValues.destination_currency__coin__code,
-        limit: null,
+        limit: 9999,
         offset: null,
         created_at__gt: getStartDate,
         created_at__lt: getEndDate,
@@ -73,7 +73,7 @@ export default function ConversionsFilter({
         status: inputValues.status,
         currency__coin__code: inputValues.currency__coin__code,
         destination_currency__coin__code: inputValues.destination_currency__coin__code,
-        limit: null,
+        limit: 9999,
         offset: null,
         created_at__gt: getStartDate,
         created_at__lt: getEndDate,

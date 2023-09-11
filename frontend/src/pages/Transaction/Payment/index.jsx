@@ -137,12 +137,13 @@ export default function Payments() {
         created_at__gt: getStartDate(),
         created_at__lt: getEndDate(),
       },
-    }, {
-      onSuccess: (data) => {
-        setPageCount(Math.ceil(data.data.count / 10));
-      },
     });
   }, []);
+  useEffect(() => {
+    if (transactionLists?.data) {
+      setPageCount(Math.ceil(transactionLists.data.count / 10));
+    }
+  }, [loading]);
   const handleAction = (row) => {
     setOpenModal(true);
     const filteredItems = transactionLists.data.results.filter(
@@ -231,6 +232,8 @@ export default function Payments() {
         fixed_rate: inputValues.fixedRate,
         currency__coin__code: inputValues.currencies,
         fee_paid_by_user: inputValues.paidByUser,
+        created_at__gt: getStartDate(),
+        created_at__lt: getEndDate(),
       },
     });
     setPage(newPage);
@@ -263,7 +266,7 @@ export default function Payments() {
   const downloadData = () => {
     getTransaction({
       params: {
-        limit: null,
+        limit: 9999,
         offset: null,
         invoice__reference__icontains: inputValues.invoiceReference,
         address__icontains: inputValues.payinAddress,
@@ -284,7 +287,7 @@ export default function Payments() {
   const downloadDataPdf = () => {
     getTransactionPdf({
       params: {
-        limit: null,
+        limit: 9999,
         offset: null,
         invoice__reference__icontains: inputValues.invoiceReference,
         address__icontains: inputValues.payinAddress,
