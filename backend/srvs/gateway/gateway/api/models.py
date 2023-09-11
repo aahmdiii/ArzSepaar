@@ -1629,10 +1629,10 @@ class Payment(TransactionRequest):
 
             shop_currency = self.shop.shopcurrency_set.get(currency__name=self.currency.name)
 
-            if not self.fee_paid_by_user:
+            if self.fee_paid_by_user is None:
                 self.fee_paid_by_user = shop_currency.fee_paid_by_user
 
-            if not self.commission_paid_by_user:
+            if self.commission_paid_by_user is None:
                 self.commission_paid_by_user = shop_currency.commission_paid_by_user
 
             # As the price of the coins changes a lot, we need this
