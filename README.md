@@ -33,6 +33,8 @@ docker compose up
 - [Admin v1 (Russian)](https://solargroup.notion.site/v1-b7de206a101849febb2635a2c75c7461)
 - [Admin v1 (English)](https://solargroup.notion.site/v1-ENGLISH-57d7b5190dcf42d78d7dd91d09f9595e)
 - [Money Movement](https://miro.com/app/board/uXjVMH_fxmU=/)
+- [Presentation 1](https://docs.google.com/presentation/d/1DtffsFszfExi9IsTgPLMWLxYIfI23TqV4PBhTDmjWtY)
+- [Presentation 2](https://docs.google.com/presentation/d/168uvAqazICjW8OnEi5qIK6xFch_IJtWwZ-Vpj1Y0sgw)
 
 ## Links
 
