@@ -7,7 +7,6 @@ from django.core.management.base import BaseCommand
 from backend.srvs.gateway.gateway.api.models import Payment
 
 
-# TODO: remove this file after release of production
 class Command(BaseCommand):
     help = "Add random invoices"
 
@@ -31,9 +30,13 @@ class Command(BaseCommand):
         public_key = serialization.load_pem_public_key(public_key)
 
         payment: Payment
-        for payment in Payment.objects.order_by("-created_at").all():
+        successful_encryption_count = 0
+        all_payments = Payment.objects.order_by("-created_at").all()
+        for idx, payment in enumerate(all_payments):
             if "ENCRYPTED" in payment.private_key:
-                self.stdout.write(f"Skipped private key encryption for Payment:[{payment.id}]")
+                self.stdout.write(
+                    f"{idx + 1}/{len(all_payments)} - Skipped private key encryption for Payment:[{payment.id}]",
+                )
                 continue
 
             private_key_encoded = payment.private_key.encode()
@@ -47,4 +50,7 @@ class Command(BaseCommand):
             )
             payment.private_key = f"ENCRYPTED {base64.b64encode(private_key_encrypted).decode()}"
             payment.save()
-            self.stdout.write(f"Encrypted private key for Payment:[{payment.id}]")
+            self.stdout.write(f"{idx + 1}/{len(all_payments)} - Encrypted private key for Payment:[{payment.id}]")
+            successful_encryption_count += 1
+
+        self.stdout.write(f"{successful_encryption_count} Payment private keys have been encrypted.")
