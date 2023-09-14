@@ -2485,7 +2485,7 @@ class Block(BaseAbstractModel):
                 not payment.transactions.filter(type=Transaction.Type.REPAY).exists()
             )
             if condition:
-                return
+                continue
 
             for transaction_ in payment.transactions.filter(
                 type__in=(Transaction.Type.DEPOSIT, Transaction.Type.MANUAL_TRANSFER),
