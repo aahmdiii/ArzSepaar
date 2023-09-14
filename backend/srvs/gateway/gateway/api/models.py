@@ -44,6 +44,7 @@ from django.db.models import (
     SmallIntegerField,
     Sum,
     TextField,
+    UniqueConstraint,
     URLField,
     UUIDField,
     Value,
@@ -1173,8 +1174,18 @@ class TransactionRequest(BaseAbstractModel):
         standard_fee = self.standardize_crypto(
             self.fee,
         )
+        deposit_count = 1
+        deposits = self.transactions.filter(
+            type__in=(
+                Transaction.Type.DEPOSIT,
+                Transaction.Type.MANUAL_TRANSFER,
+                Transaction.Type.MULTIPLE_DEPOSIT,
+            ),
+        )
+        if deposits.exists():
+            deposit_count = len(deposits)
 
-        return standard_fee
+        return standard_fee * deposit_count
 
     @property
     def standard_commission(self) -> float:
@@ -1182,7 +1193,18 @@ class TransactionRequest(BaseAbstractModel):
             self.commission,
         )
 
-        return standard_commission
+        deposit_count = 1
+        deposits = self.transactions.filter(
+            type__in=(
+                Transaction.Type.DEPOSIT,
+                Transaction.Type.MANUAL_TRANSFER,
+                Transaction.Type.MULTIPLE_DEPOSIT,
+            ),
+        )
+        if deposits.exists():
+            deposit_count = len(deposits)
+
+        return standard_commission * deposit_count
 
     @property
     def transactions(self) -> ManyToManyField[list[Transaction]]:
@@ -1271,32 +1293,34 @@ class Payment(TransactionRequest):
         if not self.confirmed_at:
             return Decimal(0)
 
-        transaction: Transaction = self.transactions.get(
+        transaction = self.transactions.filter(
             type__in=(
                 Transaction.Type.DEPOSIT,
+                Transaction.Type.MULTIPLE_DEPOSIT,
                 Transaction.Type.MANUAL_TRANSFER,
             ),
-        )
+        ).aggregate(total=Sum("amount"))
 
-        return transaction.amount
+        return transaction["total"]
 
     @property
     def outcome_amount(self) -> Decimal:
         if not self.confirmed_at:
             return Decimal(0)
 
-        transaction: Transaction = self.transactions.get(
+        transaction: Transaction = self.transactions.filter(
             type__in=(
                 Transaction.Type.DEPOSIT,
                 Transaction.Type.MANUAL_TRANSFER,
+                Transaction.Type.MULTIPLE_DEPOSIT,
             ),
         )
-        shop_transaction = InternalTransaction.objects.get(
-            transaction=transaction,
+        shop_transaction = InternalTransaction.objects.filter(
+            transaction__in=transaction,
             type=InternalTransaction.Type.Deposit,
-        )
+        ).aggregate(total=Sum("amount"))
 
-        return shop_transaction.amount
+        return shop_transaction["total"] or 0
 
     @property
     def standard_received_amount(self) -> float:
@@ -1777,6 +1801,7 @@ class Payment(TransactionRequest):
                 type__in=(
                     Transaction.Type.DEPOSIT,
                     Transaction.Type.MANUAL_TRANSFER,
+                    Transaction.Type.MULTIPLE_DEPOSIT,
                 ),
             )
 
@@ -1813,6 +1838,66 @@ class Payment(TransactionRequest):
                 self.status = TransactionRequest.Status.COMPLETED
         elif self.due_date < timezone.now():
             self.status = TransactionRequest.Status.EXPIRED
+
+    def extract_multiple_deposit_transactions(self):
+        if self.method == TransactionRequest.Method.MOCK:
+            return
+
+        transactions = self.blockchain_client.get_transactions(
+            self.address,
+        )
+        transactions = sorted(transactions, key=itemgetter("time"))
+        deposit_txs = []
+        for tx in transactions:
+            deposit_condition = (
+                self.address == tx["receiver"]
+                and self.currency.name == tx["currency"]
+            )
+            if deposit_condition:
+                deposit_txs.append(tx)
+
+        if len(deposit_txs) > 1:
+            current_deposits = self.transactions.filter(
+                type__in=(Transaction.Type.DEPOSIT, Transaction.Type.MULTIPLE_DEPOSIT),
+            )
+            for dtx in deposit_txs:
+                exist = False
+                for current_dtx in current_deposits:
+                    if dtx["hash"] == current_dtx.transaction_hash:
+                        exist = True
+                if not exist:
+                    block_date = datetime.fromtimestamp(dtx["time"])
+                    currency = Currency.objects.get(name=dtx["currency"])
+                    transaction = Transaction(
+                        transaction_hash=dtx["hash"],
+                        sender=dtx["sender"],
+                        receiver=dtx["receiver"],
+                        amount=int(dtx["amount"]),
+                        fee=int(dtx["fee"]),
+                        height=int(dtx["height"]),
+                        currency=currency,
+                        block_date=block_date,
+                        transaction_request=self,
+                        type=Transaction.Type.MULTIPLE_DEPOSIT,
+                    )
+                    transaction.save()
+
+    def extract_multiple_deposit_internal_transactions(self):
+        transactions = self.transactions.filter(
+            type__in=(
+                Transaction.Type.MULTIPLE_DEPOSIT,
+            ),
+        )
+        for transaction_ in transactions:
+            InternalTransaction.add_deposit(
+                amount=(transaction_.amount - (self.fee + self.commission)),
+                shop=self.shop,
+                currency=self.currency,
+                transaction=transaction_,
+            )
+
+            self.confirmed_at = timezone.now()
+            self.save()
 
 
 class Withdrawal(TransactionRequest):
@@ -2216,6 +2301,7 @@ class Transaction(BaseAbstractModel):
         WITHDRAW: int = 6
         MANUAL_WITHDRAW: int = 7
         BINANCE_WITHDRAW: int = 8
+        MULTIPLE_DEPOSIT: int = 9
 
     transaction_request: ForeignKey[TransactionRequest] = ForeignKey(
         TransactionRequest,
@@ -2243,7 +2329,11 @@ class Transaction(BaseAbstractModel):
     fee: BigIntegerField[int] = BigIntegerField(null=True)
 
     class Meta:
-        unique_together = ("type", "transaction_request")
+        constraints = [UniqueConstraint(
+            fields=["type", "transaction_request"],
+            condition=~Q(type=9),
+            name="unique_transaction_type",
+        )]
 
     @property
     def dust(self) -> bool:
