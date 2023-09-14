@@ -149,7 +149,7 @@ export default function Payments() {
     const filteredItems = transactionLists.data.results.filter(
       (item) => item.invoice_reference === row.invoice_reference,
     );
-    headerTitleForModal = `Invoice ${filteredItems[0].invoice_reference}`;
+    headerTitleForModal = `Payment ${filteredItems[0].invoice_reference}`;
     const objectForModal = fieldOrder.map((field) => {
       if (field === 'created_at' || field === 'modified_at') {
         return (

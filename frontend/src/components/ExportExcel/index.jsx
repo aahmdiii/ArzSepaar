@@ -2,9 +2,10 @@ import React, { useEffect, useState } from 'react';
 import XLSX from 'xlsx';
 import { Box, Button, CircularProgress } from '@mui/material';
 import { useTranslation } from 'react-i18next';
+import { toast } from 'react-toastify';
 
 export default function ExportExcel({
-  fileName, clickForDownload, dataForDownload, loadingDownload,
+  fileName, clickForDownload, dataForDownload, loadingDownload, apply,
 }) {
   const { t } = useTranslation();
   const [downloadTriggered, setDownloadTriggered] = useState(false);
@@ -33,11 +34,13 @@ export default function ExportExcel({
   useEffect(() => {
     if (dataForDownload && downloadTriggered) {
       if (dataForDownload.length > 0) exportToExcel(dataForDownload, fileName);
+      else toast.error('No record found');
     }
     setDownloadTriggered(false);
   }, [dataForDownload]);
 
   const downloadExcel = (excel) => {
+    apply();
     setDownloadTriggered(true);
     excel({}, {
       onSuccess: (data) => data,

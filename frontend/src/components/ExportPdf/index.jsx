@@ -3,9 +3,10 @@ import JSPDF from 'jspdf';
 import 'jspdf-autotable';
 import { Box, Button, CircularProgress } from '@mui/material';
 import { useTranslation } from 'react-i18next';
+import { toast } from 'react-toastify';
 
 export default function ExportPdf({
-  fileName, clickForDownload, dataForDownload, loadingDownload,
+  fileName, clickForDownload, dataForDownload, loadingDownload, apply,
 }) {
   const { t } = useTranslation();
   const [downloadTriggered, setDownloadTriggered] = useState(false);
@@ -41,10 +42,12 @@ export default function ExportPdf({
   useEffect(() => {
     if (dataForDownload && downloadTriggered) {
       if (dataForDownload.length > 0) exportPdf(dataForDownload);
+      else toast.error('No record found');
     }
     setDownloadTriggered(false);
   }, [dataForDownload]);
   const downloadPdf = (pdf) => {
+    apply();
     setDownloadTriggered(true);
     pdf({}, {
       onSuccess: (data) => data,

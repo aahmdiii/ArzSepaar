@@ -107,6 +107,7 @@ export default function FilterContainer({
                       clickForDownload={() => dataExportExcel()}
                       dataForDownload={dataForDownload}
                       loadingDownload={isLoadingExcel}
+                      apply={url}
                     />
                   </MenuItem>
                   <MenuItem>
@@ -115,6 +116,7 @@ export default function FilterContainer({
                       clickForDownload={() => dataExportPdf()}
                       dataForDownload={dataForDownloadPdf}
                       loadingDownload={isLoadingPdf}
+                      apply={url}
                     />
                   </MenuItem>
                 </Menu>

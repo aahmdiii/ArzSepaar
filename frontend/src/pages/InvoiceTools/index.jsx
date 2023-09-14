@@ -376,7 +376,7 @@ export default function InvoiceTools() {
                       alignItems: 'center',
                     }}
                   >
-                    <div style={{ display: 'flex' }}>
+                    <Box style={{ display: 'flex' }} gap={1}>
                       <Button
                         variant="outlined"
                         onClick={
@@ -415,6 +415,12 @@ export default function InvoiceTools() {
                             dataForDownload={excelData}
                             loadingDownload={loadingDownload}
                             fileName="InvoiceReport"
+                            apply={() => filterApply(
+                              inputValues.invoiceReference,
+                              inputValues.orderID,
+                              getStartDate(),
+                              getEndDate(),
+                            )}
                           />
                         </MenuItem>
                         <MenuItem>
@@ -423,10 +429,16 @@ export default function InvoiceTools() {
                             dataForDownload={pdfData}
                             loadingDownload={loadingDownloadPdf}
                             fileName="InvoiceReport"
+                            apply={() => filterApply(
+                              inputValues.invoiceReference,
+                              inputValues.orderID,
+                              getStartDate(),
+                              getEndDate(),
+                            )}
                           />
                         </MenuItem>
                       </Menu>
-                    </div>
+                    </Box>
                     <StyledResult sx={{ display: isMobile ? 'none' : 'flex', marginTop: '20px' }}>
                       <Typography variant="xxSmallSemiBold">
                         {t('global.resultFound')}
