@@ -2378,11 +2378,18 @@ class Block(BaseAbstractModel):
             expired_at__isnull=True,
             rejected_at__isnull=True,
             confirmed_at__isnull=True,
-            transactions__type__in=(Transaction.Type.DEPOSIT, Transaction.Type.MANUAL_TRANSFER),
+            transactions__type__in=(Transaction.Type.TRANSFER, Transaction.Type.MANUAL_TRANSFER),
             transactions__height__lt=self.height - network.min_confirmation,
         )
         for payment in payments:
             payment: Payment = payment
+            condition = (
+                not payment.currency.native and
+                not payment.transactions.filter(type=Transaction.Type.REPAY).exists()
+            )
+            if condition:
+                return
+
             for transaction_ in payment.transactions.filter(
                 type__in=(Transaction.Type.DEPOSIT, Transaction.Type.MANUAL_TRANSFER),
             ):
