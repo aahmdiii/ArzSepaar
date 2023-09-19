@@ -28,16 +28,17 @@ import DateField from '../../../components/DateField';
 
 const fieldOrder = [
   'invoice_reference',
+  'invoice_amount',
+  'rate',
+  'reference',
   'invoice_order_id',
   'invoice_description',
-  'invoice_amount',
   'amount',
   'received_amount',
   'outcome_amount',
   'created_at',
   'modified_at',
   'address',
-  'rate',
   'deposit_hash',
   'fixed_rate',
   'fee_paid_by_user',
@@ -63,6 +64,7 @@ export default function Payments() {
     invoice_order_id: t('global.orderId'),
     invoice_description: t('invoiceTools.orderDescriptions'),
     invoice_reference: t('invoiceTools.invoiceReference'),
+    reference: 'Payment reference',
     invoice_currency: t('invoiceTools.orderDescriptions'),
     invoice_amount: t('invoiceTools.originalPrice'),
     invoice_status: t('global.status'),
@@ -146,10 +148,11 @@ export default function Payments() {
   }, [loading]);
   const handleAction = (row) => {
     setOpenModal(true);
+    console.log(row, 'row');
     const filteredItems = transactionLists.data.results.filter(
       (item) => item.invoice_reference === row.invoice_reference,
     );
-    headerTitleForModal = `Payment ${filteredItems[0].invoice_reference}`;
+    headerTitleForModal = `Payment ${filteredItems[0].reference}`;
     const objectForModal = fieldOrder.map((field) => {
       if (field === 'created_at' || field === 'modified_at') {
         return (
@@ -161,7 +164,10 @@ export default function Payments() {
       }
       if (field === 'invoice_amount') {
         if (filteredItems[0][field] == null) {
-          return '-';
+          return ({
+            title: titles[field],
+            value: '-',
+          });
         }
         return (
           {
@@ -305,7 +311,7 @@ export default function Payments() {
       },
     });
   };
-
+  console.log(targetTransactions, 'sffsfsf');
   return (
     <div>
       {targetTransactions && (
