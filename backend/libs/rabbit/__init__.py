@@ -122,10 +122,10 @@ class RabbitAdapter:
                     or properties.headers.get("x-death")[0].get("count") < 5
                 )
                 ):
-                    log.info('Message sent to delay queue')
+                    log.info("Message sent to delay queue")
                     channel.basic_reject(method.delivery_tag, requeue=False)
                 else:
-                    log.info('Message sent to dead queue')
+                    log.info("Message sent to dead queue")
                     channel.basic_publish(
                         exchange="dlx",
                         routing_key=self._dl_queue,

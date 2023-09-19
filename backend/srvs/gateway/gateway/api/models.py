@@ -740,6 +740,7 @@ class Shop(BaseAbstractModel):
     ) -> QuerySet[Invoice]:
         internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
             shop=self.id,
+            transaction_request__payment__isnull=False,
         )
         ins = Sum(
             InternalTransaction.estimated_value_calculator(),
@@ -798,6 +799,7 @@ class Shop(BaseAbstractModel):
     def _get_total_invoices_all_time(self) -> float:
         internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
             shop=self.id,
+            transaction_request__payment__isnull=False,
         )
 
         ins = Sum(
@@ -1832,12 +1834,14 @@ class Payment(TransactionRequest):
                 shop=self.shop,
                 currency=self.currency,
                 transaction=transaction_,
+                transaction_request=self,
             )
 
             InternalTransaction.add_affiliate(
                 amount=self.commission,
                 shop=self.shop,
                 transaction=transaction_,
+                transaction_request=self,
             )
 
             self.confirmed_at = timezone.now()
@@ -1943,6 +1947,7 @@ class Payment(TransactionRequest):
                 shop=self.shop,
                 currency=self.currency,
                 transaction=transaction_,
+                transaction_request=self,
             )
 
             self.confirmed_at = timezone.now()
@@ -2639,6 +2644,7 @@ class InternalTransaction(BaseAbstractModel):
         shop: Shop,
         currency: Currency,
         transaction: Transaction = None,
+        transaction_request: TransactionRequest = None,
     ):
         input_tx: InternalTransaction = InternalTransaction(
             amount=amount,
@@ -2646,11 +2652,17 @@ class InternalTransaction(BaseAbstractModel):
             shop=shop,
             currency=currency,
             transaction=transaction,
+            transaction_request=transaction_request,
         )
         input_tx.save()
 
     @staticmethod
-    def add_affiliate(amount: int, shop: Shop, transaction: Transaction = None):
+    def add_affiliate(
+        amount: int,
+        shop: Shop,
+        transaction: Transaction = None,
+        transaction_request: TransactionRequest = None,
+    ):
         affiliation_currency: Currency = Currency.objects.get(name="USDTTRC20")
         rate = transaction.currency.coin.price / affiliation_currency.coin.price
 
@@ -2676,6 +2688,7 @@ class InternalTransaction(BaseAbstractModel):
                 transaction=transaction,
                 level=level,
                 currency=affiliation_currency,
+                transaction_request=transaction_request,
             )
             input_tx.save()
             level += 1
