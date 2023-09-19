@@ -2141,15 +2141,17 @@ class Conversion(TransactionRequest):
 
     @property
     def standard_converted_amount(self) -> Decimal:
-        if not self.confirmed_at:
-            return Decimal(0)
-
         deposits = InternalTransaction.objects.filter(
             transaction__transaction_request=self.id,
             type=InternalTransaction.Type.Deposit,
-        ).aggregate(total=Sum("amount"))
+        )
 
-        return deposits["total"] or 0
+        if not deposits.exists():
+            return Decimal(0)
+
+        aggregate_deposits = deposits.aggregate(total=Sum("amount"))
+
+        return aggregate_deposits["total"] or 0
 
     def convert(self):
         if not hasattr(self, "transfer_transaction"):
