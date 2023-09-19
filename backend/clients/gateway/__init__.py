@@ -240,6 +240,9 @@ class GatewayClient:
     def binance_withdraw(self, conversion_id):
         return self.rest.post(url=f"conversions/{conversion_id}/binance-withdraw/")
 
+    def update_kyc_state(self, details):
+        self.rest.post(url="users/update-kyc-state/", data=details)
+
 
 class AsyncGatewayClient:
     def __init__(self, rabbit_url: str, queue: str) -> None:
@@ -369,5 +372,13 @@ class AsyncGatewayClient:
             {
                 "function": "create_bank_deposit_withdraw_transaction",
                 "payload": transaction,
+            },
+        )
+
+    def update_kyc_state(self, details):
+        self.rabbit.publish(
+            {
+                "function": "update_kyc_state",
+                "payload": details,
             },
         )

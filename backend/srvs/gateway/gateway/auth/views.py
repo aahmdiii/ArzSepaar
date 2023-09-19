@@ -15,7 +15,9 @@ from django.shortcuts import (
     redirect,
     render,
 )
-from django.views.decorators.http import require_GET
+from django.views.decorators.http import (
+    require_GET,
+)
 from django.views.generic.edit import CreateView
 from rest_framework.authtoken.models import Token
 
@@ -25,7 +27,7 @@ from backend.srvs.gateway.gateway.auth.forms import (
     UserLoginForm,
     UserRegisterForm,
 )
-from backend.srvs.gateway.gateway.settings import (
+from backend.srvs.gateway.gateway.auth.settings import (
     LOGIN_URL,
     SIGNUP_URL,
     WEBSITE_FIRST_PAGE,

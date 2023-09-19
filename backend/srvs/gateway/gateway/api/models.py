@@ -197,6 +197,13 @@ class BaseAbstractModel(Model):
 
 
 class User(AbstractUser):
+    class Status(IntegerChoices):
+        NEW: int = 1
+        CREATED: int = 2
+        PENDING: int = 3
+        ACCEPTED: int = 4
+        REJECTED: int = 5
+
     id: UUIDField = UUIDField(
         primary_key=True,
         default=uuid4,
@@ -216,10 +223,52 @@ class User(AbstractUser):
         db_index=True,
         null=True,
     )
+    kyc_created_at: DateTimeField[datetime] = DateTimeField(null=True)
+    kyc_pending_at: DateTimeField[datetime] = DateTimeField(null=True)
+    kyc_accepted_at: DateTimeField[datetime] = DateTimeField(null=True)
+    kyc_rejected_at: DateTimeField[datetime] = DateTimeField(null=True)
+    status: SmallIntegerField[int] = SmallIntegerField(
+        choices=Status.choices,
+        default=Status.NEW,
+        db_index=True,
+    )
+
+    @property
+    def standard_status(self) -> str:
+        for choose in self.Status.choices:
+            value, name = choose
+            if value == self.status:
+                return name.upper()
+        return None
 
     def save(self, *args, **kwargs) -> None:
         self.username = self.email
         super().save(*args, **kwargs)
+
+    def update_kyc_status(self, details: dict) -> None:
+        match details["type"]:
+            case "applicantCreated":
+                self.kyc_created_at = timezone.now()
+            case "applicantPending":
+                self.kyc_pending_at = timezone.now()
+            case "applicantReviewed" | "applicantWorkflowCompleted":
+                if details["reviewResult"] == "GREEN":
+                    self.kyc_accepted_at = timezone.now()
+                else:
+                    self.kyc_rejected_at = timezone.now()
+        self.save()
+        self.update_status()
+        self.save()
+
+    def update_status(self):
+        if self.kyc_created_at:
+            self.status = self.Status.CREATED
+        if self.kyc_pending_at:
+            self.status = self.Status.PENDING
+        if self.kyc_accepted_at:
+            self.status = self.Status.ACCEPTED
+        if self.kyc_rejected_at:
+            self.status = self.Status.REJECTED
 
 
 class ReferralLink(BaseAbstractModel):

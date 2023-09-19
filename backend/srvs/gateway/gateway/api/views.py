@@ -23,6 +23,7 @@ from rest_framework.response import Response
 from rest_framework.status import (
     HTTP_200_OK,
     HTTP_201_CREATED,
+    HTTP_204_NO_CONTENT,
     HTTP_403_FORBIDDEN,
 )
 from rest_framework.viewsets import (
@@ -135,6 +136,7 @@ from backend.srvs.gateway.gateway.api.serializers import (
     SessionSerializer,
     TransactionSerializer,
     UserSerializer,
+    UserUpdateKYCStateSerializer,
     WithdrawalSerializer,
     WithdrawalUpdateTransactionHashSerializer,
 )
@@ -475,6 +477,25 @@ class BlockViewSet(ModelViewSet):
     serializer_class = BlockSerializer
 
 
+class UsersViewSet(GenericViewSet):
+    queryset = User.objects.all()
+
+    @action(
+        methods=["post"],
+        detail=False,
+        url_path="update-kyc-state",
+    )
+    def update_kyc_state(self, request: Request) -> Response:
+        serializer = UserUpdateKYCStateSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        user: User = get_object_or_404(User, email=validated_data["externalUserId"])
+        user.update_kyc_status(validated_data)
+
+        return Response(status=HTTP_204_NO_CONTENT)
+
+
 # endregion
 
 
@@ -687,7 +708,7 @@ class SelfUserViewSet(ReadOnlyModelViewSet):
     )
     def generate_token(self, request) -> JsonResponse:
         Token.objects.filter(user_id=request.user.pk).delete()
-        token = Token.objects.create(user_id=request.user.pk)
+        token = Token.objects.create(user_id=str(request.user.pk))
 
         return JsonResponse({"token": token.key})
 

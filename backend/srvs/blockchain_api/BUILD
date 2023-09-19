@@ -5,6 +5,7 @@ python_sources(
         "//:poetry#setuptools",
         "//:poetry#uvicorn",
         "backend/libs/rest",
+        "backend/libs/cipher",
         "backend/libs/blockchains/ethereum",
         "backend/libs/blockchains/bitcoin",
         "backend/libs/blockchains/bitcoin_cash",

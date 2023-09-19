@@ -1,4 +1,6 @@
 import base64
+import hashlib
+import hmac
 
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import padding, rsa
@@ -121,3 +123,15 @@ class Cipher:
         sign = base64.b64encode(sign_bytes).decode()
 
         return sign
+
+    @staticmethod
+    def verify(hmac_key: str, data: bytes, provided_hmac: str) -> bool:
+        hmac_key_bytes = hmac_key.encode()
+        provided_hmac_bytes = provided_hmac.encode()
+
+        hmac_obj = hmac.new(hmac_key_bytes, data, hashlib.sha1)
+        calculated_hmac = hmac_obj.hexdigest().encode("utf-8")
+
+        equal = hmac.compare_digest(provided_hmac_bytes, calculated_hmac)
+
+        return equal

@@ -9,6 +9,7 @@ from rest_framework.fields import (
     DateField,
     DateTimeField,
     DecimalField,
+    DictField,
     EmailField,
     FloatField,
     HiddenField,
@@ -293,6 +294,18 @@ class BlockSerializer(BaseSerializer):
             "height",
             "network",
         ]
+
+
+class UserUpdateKYCStateSerializer(Serializer):
+    applicantId: CharField = CharField(required=True)
+    type: CharField = CharField(required=True)
+    externalUserId: CharField = CharField()
+    reviewStatus: CharField = CharField(required=True)
+    levelName: CharField = CharField(required=True)
+    reviewResult: DictField = DictField(required=False)
+
+    def validate_externalUserId(self, value: str) -> str:
+        return "".join(value.split("_")[:-1])
 
 
 class WithdrawalUpdateTransactionHashSerializer(Serializer):

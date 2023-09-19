@@ -228,3 +228,9 @@ API = {
     "MIN_CONVERTABLE_AMOUNT": env.int("MIN_CONVERTABLE_AMOUNT", 30),
     "MIN_BANK_DEPOSIT_AMOUNT": env.int("MIN_BANK_DEPOSIT_AMOUNT", 10),
 }
+
+AUTH = {
+    "LOGIN_URL": env.str("LOGIN_URL", "/login/"),
+    "SIGNUP_URL": env.str("SIGNUP_URL", "/signup/"),
+    "WEBSITE_FIRST_PAGE": env.str("WEBSITE_FIRST_PAGE", "/"),
+}

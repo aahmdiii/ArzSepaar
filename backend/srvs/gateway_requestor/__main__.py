@@ -167,6 +167,10 @@ def callback(request: Request):
                     log.warning(f"transaction already exists {transaction}")
                     return
                 raise e
+        case "update_kyc_state":
+            details = request["payload"]
+            gateway.update_kyc_state(details)
+            log.info(f"update kyc state {details}")
 
 
 def main():
