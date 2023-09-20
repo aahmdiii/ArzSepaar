@@ -2168,8 +2168,10 @@ class Conversion(TransactionRequest):
             return Decimal(0)
 
         aggregate_deposits = deposits.aggregate(total=Sum("amount"))
-
-        return aggregate_deposits["total"] or 0
+        standard_amount = Decimal(
+            self.standardize_crypto(aggregate_deposits["total"])
+        )
+        return standard_amount or 0
 
     def convert(self):
         if not hasattr(self, "transfer_transaction"):
