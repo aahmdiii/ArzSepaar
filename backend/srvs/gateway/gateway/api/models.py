@@ -2560,16 +2560,18 @@ class Block(BaseAbstractModel):
         )
         for payment in payments:
             payment: Payment = payment
-            condition = (
-                not payment.currency.native and
-                not payment.transactions.filter(type=Transaction.Type.REPAY).exists()
-            )
-            if condition:
-                continue
 
             for transaction_ in payment.transactions.filter(
                 type__in=(Transaction.Type.DEPOSIT, Transaction.Type.MANUAL_TRANSFER),
             ):
+                condition = (
+                    transaction_.type == Transaction.Type.DEPOSIT and
+                    not payment.currency.native and
+                    not payment.transactions.filter(type=Transaction.Type.REPAY).exists()
+                )
+                if condition:
+                    continue
+
                 txs: list[HeightTransaction] = payment.blockchain_client.get_transaction(
                     transaction_.transaction_hash,
                 )
@@ -2736,7 +2738,8 @@ class InternalTransaction(BaseAbstractModel):
             transaction_request.withdrawal.type == Withdrawal.Type.WITHDRAW
         ):
             type_ = InternalTransaction.Type.Withdraw
-        elif hasattr(transaction_request, "withdrawal") and transaction_request.withdrawal.type == Withdrawal.Type.AFFILIATE_WITHDRAW:
+        elif hasattr(transaction_request,
+                     "withdrawal") and transaction_request.withdrawal.type == Withdrawal.Type.AFFILIATE_WITHDRAW:
             type_ = InternalTransaction.Type.Withdraw_Affiliate
         else:
             raise ValueError("invalid type")
