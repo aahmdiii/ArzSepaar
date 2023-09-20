@@ -30,7 +30,6 @@ from backend.srvs.gateway.gateway.api.models import (
     Shop,
     ShopCurrency,
     Transaction,
-    TransactionRequest,
     User,
     Withdrawal,
 )
@@ -312,7 +311,10 @@ class PaymentAdmin(admin.ModelAdmin):
             return
 
         payment: Payment = queryset.first()
-        if payment.type != TransactionRequest.Type.INVOICE_PAYMENT:
+        if payment.type not in (
+            Payment.Type.INVOICE_PAYMENT,
+            Payment.Type.PAYMENT,
+        ):
             messages.error(request, "Invalid type")
             return
 
@@ -393,7 +395,7 @@ class ConversionAdmin(admin.ModelAdmin):
             return None
 
         conversion: Conversion = queryset.first()
-        if conversion.type != TransactionRequest.Type.MANUAL_CONVERT:
+        if conversion.type != Conversion.Type.MANUAL_CONVERT:
             messages.error(request, "Invalid type")
             return None
 
@@ -492,7 +494,7 @@ class WithdrawalAdmin(admin.ModelAdmin):
             return
 
         withdraw: Withdrawal = queryset.first()
-        if withdraw.type != TransactionRequest.Type.WITHDRAW:
+        if withdraw.type != Withdrawal.Type.WITHDRAW:
             messages.error(request, "Invalid type")
             return
 
@@ -524,7 +526,7 @@ class WithdrawalAdmin(admin.ModelAdmin):
             return None
 
         withdraw: Withdrawal = queryset.first()
-        if withdraw.type != TransactionRequest.Type.WITHDRAW:
+        if withdraw.type != Withdrawal.Type.WITHDRAW:
             messages.error(request, "Invalid type")
             return None
 

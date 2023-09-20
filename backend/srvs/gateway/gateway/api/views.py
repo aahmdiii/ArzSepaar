@@ -545,7 +545,7 @@ class PublicInvoiceViewSet(RetrieveModelMixin, GenericViewSet):
             currency=currency,
             private_key=wallet["private_key"],
             address=wallet["address"],
-            type=TransactionRequest.Type.INVOICE_PAYMENT,
+            type=Payment.Type.INVOICE_PAYMENT,
         )
         payment.save()
 
@@ -1297,7 +1297,7 @@ class SelfShopViewSet(
         shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
         withdrawals = Withdrawal.objects.filter(
             shop__id=shop.id,
-            type=TransactionRequest.Type.WITHDRAW,
+            type=Withdrawal.Type.WITHDRAW,
         )
 
         withdrawals = self.filter_queryset(withdrawals)
@@ -1320,7 +1320,7 @@ class SelfShopViewSet(
         shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
         withdrawals = Withdrawal.objects.filter(
             shop__id=shop.id,
-            type=TransactionRequest.Type.AFFILIATE_WITHDRAW,
+            type=Withdrawal.Type.AFFILIATE_WITHDRAW,
         )
 
         withdrawals = self.filter_queryset(withdrawals)
@@ -1375,7 +1375,7 @@ class SelfShopViewSet(
             amount=(validated_data["amount"] * 10 ** currency.coin.decimals),
             note=validated_data.get("note", None),
             address=validated_data["address"],
-            type=TransactionRequest.Type.WITHDRAW,
+            type=Withdrawal.Type.WITHDRAW,
         )
         withdrawal.save()
 
@@ -1404,7 +1404,7 @@ class SelfShopViewSet(
             amount=(validated_data["amount"] * 10 ** currency.coin.decimals),
             note=validated_data.get("note", None),
             address=validated_data["address"],
-            type=TransactionRequest.Type.AFFILIATE_WITHDRAW,
+            type=Withdrawal.Type.AFFILIATE_WITHDRAW,
         )
         withdrawal.save()
 
@@ -1438,7 +1438,7 @@ class SelfShopViewSet(
         conversion.currency = currency
         conversion.destination_currency = destination_currency
         conversion.amount = (validated_data["amount"] * 10 ** currency.coin.decimals)
-        conversion.type = TransactionRequest.Type.MANUAL_CONVERT
+        conversion.type = Conversion.Type.MANUAL_CONVERT
         conversion.save()
 
         result_serializer = ConversionSerializer(instance=conversion)
@@ -1469,7 +1469,7 @@ class SelfShopViewSet(
             currency=currency,
             private_key=wallet["private_key"],
             address=wallet["address"],
-            type=TransactionRequest.Type.PAYMENT,
+            type=Payment.Type.PAYMENT,
             fixed_rate=validated_data["fixed_rate"],
             fee_paid_by_user=validated_data["fee_paid_by_user"],
             commission_paid_by_user=validated_data["commission_paid_by_user"],

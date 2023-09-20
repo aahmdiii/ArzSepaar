@@ -422,7 +422,7 @@ class Network(BaseAbstractModel):
                 address=self.bank_wallet,
                 user=user,
                 accepted_at=timezone.now(),
-                type=TransactionRequest.Type.BANK_WITHDRAWAL,
+                type=Withdrawal.Type.BANK_WITHDRAWAL,
                 fee=0,
                 commission=0,
             )
@@ -1116,18 +1116,6 @@ class TransactionRequest(BaseAbstractModel):
         MULTIPLE: int = 13
         RESOLVED: int = 14
 
-    class Type(IntegerChoices):
-        INVOICE_PAYMENT: int = 1
-        WITHDRAW: int = 2
-        AFFILIATE_WITHDRAW: int = 3
-        POS_PAYMENT: int = 4
-        DONATION_PAYMENT: int = 5
-        SUBSCRIBE_PAYMENT: int = 6
-        CONVERT: int = 7
-        MANUAL_CONVERT: int = 8
-        BANK_WITHDRAWAL = 9
-        PAYMENT = 10
-
     reference: TextField[str] = TextField(
         null=True,
         default=random_reference,
@@ -1170,10 +1158,6 @@ class TransactionRequest(BaseAbstractModel):
     status: SmallIntegerField[int] = SmallIntegerField(
         choices=Status.choices,
         default=Status.PENDING,
-        db_index=True,
-    )
-    type: SmallIntegerField[int] = SmallIntegerField(
-        choices=Type.choices,
         db_index=True,
     )
     shop: ForeignKey[Shop] = ForeignKey(
@@ -1309,6 +1293,13 @@ class TransactionRequest(BaseAbstractModel):
 
 
 class Payment(TransactionRequest):
+    class Type(IntegerChoices):
+        INVOICE_PAYMENT: int = 1
+        POS_PAYMENT: int = 2
+        DONATION_PAYMENT: int = 3
+        SUBSCRIBE_PAYMENT: int = 4
+        PAYMENT = 5
+
     invoice: OneToOneField[Invoice] = OneToOneField(
         to=Invoice,
         on_delete=RESTRICT,
@@ -1335,6 +1326,10 @@ class Payment(TransactionRequest):
         max_digits=PERCENTAGE_MAX_DIGITS,
         decimal_places=PERCENTAGE_DECIMAL_PLACES,
         default=0,
+    )
+    type: SmallIntegerField[int] = SmallIntegerField(
+        choices=Type.choices,
+        db_index=True,
     )
 
     objects = PaymentManager()
@@ -1509,7 +1504,7 @@ class Payment(TransactionRequest):
         wallet = payment.get_wallet(currency, fake=True)
         payment.private_key = wallet["private_key"]
         payment.address = wallet["address"]
-        payment.type = TransactionRequest.Type.INVOICE_PAYMENT
+        payment.type = Payment.Type.INVOICE_PAYMENT
 
         return payment
 
@@ -1590,7 +1585,7 @@ class Payment(TransactionRequest):
                 conversion.destination_currency = self.shop.auto_convert_currency
                 conversion.amount = conversion_amount
                 conversion.status = TransactionRequest.Status.PENDING
-                conversion.type = TransactionRequest.Type.CONVERT
+                conversion.type = Conversion.Type.CONVERT
                 conversion.commission = self.commission
                 conversion.fee = self.fee
                 conversion.shop = self.shop
@@ -1955,23 +1950,32 @@ class Payment(TransactionRequest):
 
 
 class Withdrawal(TransactionRequest):
+    class Type(IntegerChoices):
+        WITHDRAW: int = 1
+        AFFILIATE_WITHDRAW: int = 2
+        BANK_WITHDRAWAL = 3
+
     address: TextField[str] = TextField(unique=False, db_index=True, null=False, blank=False)
     external_reference: TextField[str] = TextField(null=True, blank=True)
     note: TextField[str] = TextField(null=True, blank=True)
     transaction_hash: TextField[str] = TextField(unique=True, null=True)
     accepted_at: DateTimeField[datetime] = DateTimeField(null=True)
+    type: SmallIntegerField[int] = SmallIntegerField(
+        choices=Type.choices,
+        db_index=True,
+    )
 
     def save(self, *args, **kwargs):
         is_adding_shop_withdrawal = self._state.adding and self.type in (
-            TransactionRequest.Type.WITHDRAW,
-            TransactionRequest.Type.AFFILIATE_WITHDRAW,
+            self.Type.WITHDRAW,
+            self.Type.AFFILIATE_WITHDRAW,
         )
 
         if is_adding_shop_withdrawal:
             balance: Decimal
-            if self.type == TransactionRequest.Type.WITHDRAW:
+            if self.type == self.Type.WITHDRAW:
                 balance = self.shop.balance(self.currency)
-            elif self.type == TransactionRequest.Type.AFFILIATE_WITHDRAW:
+            elif self.type == self.Type.AFFILIATE_WITHDRAW:
                 balance = self.shop.affiliate_balance()
             else:
                 raise ValueError("invalid type")
@@ -2059,7 +2063,7 @@ class Withdrawal(TransactionRequest):
             self.expired_at = None
             self.save()
 
-            if self.type in (TransactionRequest.Type.WITHDRAW, TransactionRequest.Type.AFFILIATE_WITHDRAW):
+            if self.type in (self.Type.WITHDRAW, self.Type.AFFILIATE_WITHDRAW):
                 self.extract_internal_transaction()
             else:
                 self.confirmed_at = timezone.now()
@@ -2120,6 +2124,10 @@ class Withdrawal(TransactionRequest):
 
 
 class Conversion(TransactionRequest):
+    class Type(IntegerChoices):
+        CONVERT: int = 1
+        MANUAL_CONVERT: int = 2
+
     converted: BooleanField[bool] = BooleanField(default=False)
     converted_amount: FloatField[float] = FloatField(default=0)
     binance_withdraw_id: CharField[float] = CharField(
@@ -2142,6 +2150,10 @@ class Conversion(TransactionRequest):
     accepted_at: DateTimeField[datetime] = DateTimeField(
         null=True,
         blank=True,
+    )
+    type: SmallIntegerField[int] = SmallIntegerField(
+        choices=Type.choices,
+        db_index=True,
     )
 
     @property
@@ -2321,7 +2333,7 @@ class Conversion(TransactionRequest):
             )
 
         is_adding = self._state.adding
-        if is_adding and self.type == TransactionRequest.Type.MANUAL_CONVERT:
+        if is_adding and self.type == self.Type.MANUAL_CONVERT:
             min_amount = (
                 (
                     (
@@ -2701,13 +2713,18 @@ class InternalTransaction(BaseAbstractModel):
         amount: int,
     ):
         type_: InternalTransaction.Type
-        if transaction_request.type in (
-            TransactionRequest.Type.WITHDRAW,
-            TransactionRequest.Type.CONVERT,
-            TransactionRequest.Type.MANUAL_CONVERT,
+        if (hasattr(transaction_request, "conversion") and
+            transaction_request.conversion.type in
+            (
+                Conversion.Type.CONVERT,
+                Conversion.Type.MANUAL_CONVERT,
+            )
+        ) or (
+            hasattr(transaction_request, "withdrawal") and
+            transaction_request.withdrawal.type == Withdrawal.Type.WITHDRAW
         ):
             type_ = InternalTransaction.Type.Withdraw
-        elif transaction_request.type == TransactionRequest.Type.AFFILIATE_WITHDRAW:
+        elif hasattr(transaction_request, "withdrawal") and transaction_request.withdrawal.type == Withdrawal.Type.AFFILIATE_WITHDRAW:
             type_ = InternalTransaction.Type.Withdraw_Affiliate
         else:
             raise ValueError("invalid type")
