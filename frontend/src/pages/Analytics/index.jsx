@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
+import { Box, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import moment from 'moment';
-import styles from './index.module.scss';
 import PanelContentWidget from '../../components/PanelContentWidget';
 import PanelContentTableTab from '../../components/PanelContentTableTab';
 import {
@@ -14,6 +14,8 @@ import TotalAmount from './TotalAmount';
 import ChartComponent from './ChartCotainer';
 import { shopsApi } from '../../services/_shops';
 import TableStatistic from './TableStatistic';
+import Description from '../../components/Description';
+import { ContentPage } from '../../components/Content';
 
 export default function Analytics() {
   const [selectedTab, setSelectedTab] = useState(PROVIDER_ANALYTICS_OPTIONS[0].value);
@@ -113,7 +115,7 @@ export default function Analytics() {
       );
     }
     return (
-      <div>
+      <Box>
         {totalInvoice
             && (
             <ChartComponent
@@ -124,68 +126,68 @@ export default function Analytics() {
               loading={loading}
             />
             )}
-      </div>
+      </Box>
     );
   }
 
   return (
-    <div className={styles.container}>
-      <div className={styles.widgetWrapper}>
-        <div className={styles.widgetWrapperSize}>
+    <Box width="100%">
+      <Box width="100%" display="flex" justifyContent="space-between" sx={{ flexWrap: { xs: 'wrap', sm: 'nowrap' } }}>
+        <Box sx={{ width: { xs: '100%', sm: '23%' }, marginTop: { xs: '10px', sm: '0' } }}>
           <PanelContentWidget
             title={t('analytics.today')}
             value={invoice?.data.today}
             loading={getInvoiceLoading}
           />
-        </div>
-        <div className={styles.widgetWrapperSize}>
+        </Box>
+        <Box sx={{ width: { xs: '100%', sm: '23%' }, marginTop: { xs: '10px', sm: '0' } }}>
           <PanelContentWidget
             title={t('analytics.thisWeek')}
             value={invoice?.data.last_week}
             loading={getInvoiceLoading}
           />
-        </div>
-        <div className={styles.widgetWrapperSize}>
+        </Box>
+        <Box sx={{ width: { xs: '100%', sm: '23%' }, marginTop: { xs: '10px', sm: '0' } }}>
           <PanelContentWidget
             title={t('analytics.thisMonth')}
             value={invoice?.data.last_month}
             loading={getInvoiceLoading}
           />
-        </div>
-        <div className={styles.widgetWrapperSize}>
+        </Box>
+        <Box sx={{ width: { xs: '100%', sm: '23%' }, marginTop: { xs: '10px', sm: '0' } }}>
           <PanelContentWidget
             title={t('analytics.allTime')}
             value={invoice?.data.all_time}
             loading={getInvoiceLoading}
           />
-        </div>
-      </div>
-      <div className={styles.bottomSection}>
-        <div className={styles.textSection}>
-          <span className={styles.title}>
+        </Box>
+      </Box>
+      <ContentPage style={{ width: '100%', marginTop: '20px' }}>
+        <Box padding="20px">
+          <Typography variant="xLarge" color="grayText.primary">
             {t('analytics.incomeAnalysis')}
-          </span>
-          <div className={styles.information}>
-            {t('analytics.seeDetailedInformation')}
-            <span>
-              &nbsp;
-              {t('analytics.readAboutAnalytics')}
-            </span>
-          </div>
-        </div>
-        <div className={styles.tabContainer}>
-          <div className={styles.tabWrapper}>
+          </Typography>
+          <Description
+            explain={t('analytics.seeDetailedInformation')}
+            help={t('analytics.readAboutAnalytics')}
+          />
+        </Box>
+        <Box sx={{ width: { xs: '93%', sm: '100%' }, marginTop: { xs: 'auto', sm: '0' } }}>
+          <Box
+            display="flex"
+            sx={{ padding: { xs: '0 0.5rem', sm: '0 1.3rem' }, borderBottom: '1px solid #E5E7EB' }}
+          >
             <PanelContentTableTab
               selectedTab={selectedTab}
               setSelectedTab={setSelectedTab}
               items={items}
             />
-          </div>
-        </div>
-        <div className={styles.statistic}>
+          </Box>
+        </Box>
+        <Box width="calc(100% - 3rem)" padding="0 1.5rem" marginBottom="10px">
           {statistic()}
-        </div>
-      </div>
-    </div>
+        </Box>
+      </ContentPage>
+    </Box>
   );
 }

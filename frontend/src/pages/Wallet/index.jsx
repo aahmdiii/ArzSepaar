@@ -1,14 +1,19 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button, Typography } from '@mui/material';
+import {
+  Box,
+  Button,
+  Divider,
+  Typography,
+} from '@mui/material';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import style from './index.module.scss';
 import PanelContentWidget from '../../components/PanelContentWidget';
 import ArrowRight from '../../media/svg/green-arrow-right.svg';
 import Withdrawal from './Withdrawal';
 import { shopsApi } from '../../services/_shops';
 import TableStatistics from './TableStatistics';
+import { ContentPage } from '../../components/Content';
 import Convert from './Convert';
 import { ReactComponent as NotFoundData } from '../../media/svg/not-found-data.svg';
 
@@ -34,9 +39,9 @@ export default function Wallet() {
   }, [defaultShop]);
 
   const hedgeFund = (
-    <div className={style.hedgeFund}>
+    <Typography variant="xxSmallMedium" color="grayText.secondary" sx={{ opacity: '0.6' }}>
       {t('wallet.youHaveNotSetUp')}
-    </div>
+    </Typography>
   );
 
   function page() {
@@ -47,8 +52,8 @@ export default function Wallet() {
       return <Withdrawal setOpenWithdrawal={setOpenWithdrawal} />;
     }
     return (
-      <div className={style.container}>
-        <div className={style.widgetWrapper}>
+      <Box width="100%" display="flex" flexDirection="column">
+        <Box display="inline-flex" justifyContent="space-between" mb="20px" sx={{ flexWrap: { xs: 'wrap', sm: 'nowrap' } }}>
           <PanelContentWidget
             title={t('wallet.estimatedBalance')}
             value={estimatedBalanceData?.data.balance}
@@ -56,64 +61,70 @@ export default function Wallet() {
             loading={totalInvoiceSummaryLoading}
             max={8}
           >
-            <div>
-              <Button variant="outlined" size="small" onClick={() => setOpenWithdrawal(true)}>
+            <Box>
+              <Button sx={{ marginTop: '10px' }} variant="outlined" size="small" onClick={() => setOpenWithdrawal(true)}>
                 {t('global.withdrawal')}
-                <img className={style.image} src={ArrowRight} alt="ArrowRight" />
+                <img width="20px" src={ArrowRight} alt="ArrowRight" />
               </Button>
-            </div>
+            </Box>
           </PanelContentWidget>
-          <div className={`${style.widgetDivider} display-small-up`} />
+          <Box width="2rem" />
           <PanelContentWidget title={t('global.autoConvert')} text={hedgeFund}>
-            <div>
-              <Button variant="outlined" size="small" onClick={() => navigate('/hedge-fund')}>
+            <Box>
+              <Button sx={{ marginTop: '12px' }} variant="outlined" size="small" onClick={() => navigate('/hedge-fund')}>
                 {t('wallet.settings')}
-                <img className={style.image} src={ArrowRight} alt="ArrowRight" />
+                <img width="20px" src={ArrowRight} alt="ArrowRight" />
               </Button>
-            </div>
+            </Box>
           </PanelContentWidget>
-        </div>
-        <div className={style.wrapper}>
-          <div className={style.topSection}>
-            <div className={style.textSection}>
-              <span>
+        </Box>
+        <ContentPage style={{ width: '100%', display: 'flex' }}>
+          <Box display="flex" justifyContent="space-between" width="100%" padding="20px">
+            <Box display="flex" flexDirection="column">
+              <Typography variant="smallMedium" color="grayText.disable">
                 {t('wallet.balanceConversions')}
-              </span>
-              <span className={style.exchange}>
+              </Typography>
+              <Typography marginTop="8px" variant="xxSmallMedium" color="grayText.secondary" sx={{ opacity: '0.6' }}>
                 {t('wallet.hereYouCanExchange')}
-              </span>
-            </div>
-            <div>
-              <Button variant="outlined" onClick={() => setOpen(true)}>
+              </Typography>
+            </Box>
+            <Box>
+              <Button sx={{ marginTop: '0' }} variant="outlined" onClick={() => setOpen(true)}>
                 {t('wallet.convert')}
               </Button>
-            </div>
-          </div>
-        </div>
-        <div className={style.bottom}>
-          <div className={style.texts}>
-            <span className={style.balance}>
+            </Box>
+          </Box>
+        </ContentPage>
+        <ContentPage
+          style={{
+            width: '100%',
+            display: 'flex',
+            flexDirection: 'column',
+            marginTop: '20px',
+          }}
+        >
+          <Box display="flex" flexDirection="column" padding="20px">
+            <Typography variant="xLarge" color="grayText.primary">
               {t('wallet.availableBalance')}
-            </span>
-            <span className={style.availableBalance}>
+            </Typography>
+            <Typography variant="smallMedium" color="grayText.secondary" mt="7px" sx={{ opacity: '0.6' }}>
               {t('wallet.yourAvailableBalance')}
-            </span>
-          </div>
+            </Typography>
+          </Box>
+          <Divider />
           <TableStatistics list={balances?.data} />
           {balances?.data.count === 0 && !loading && (
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                flexDirection: 'column',
-              }}
+            <Box
+              display="flex"
+              alignItems="center"
+              flexDirection="column"
             >
               <NotFoundData style={{ width: '25%' }} />
               <Typography>{t('global.NotFoundData')}</Typography>
-            </div>
+            </Box>
           )}
-        </div>
-      </div>
+        </ContentPage>
+      </Box>
     );
   }
   return (

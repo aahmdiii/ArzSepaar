@@ -8,10 +8,8 @@ import {
 } from '@mui/material';
 import { debounce } from 'lodash';
 import { toast } from 'react-toastify';
-import styles from './index.module.scss';
 import { ReactComponent as CopyIcon } from '../../../../media/svg/copyMini.svg';
 import PanelContentWidget from '../../../../components/PanelContentWidget';
-import style from '../../../Wallet/index.module.scss';
 import ArrowRight from '../../../../media/svg/green-arrow-right.svg';
 import CompletedImg from '../../../../media/png/check-mark.png';
 import UnCompletedImg from '../../../../media/png/uncheck-mark.png';
@@ -24,9 +22,9 @@ export default function WidgetCards({
 }) {
   const { t } = useTranslation();
   const txt = (
-    <div className={styles.txt}>
+    <Typography variant="medium" color="grayText.alpha">
       {t('message.Link is not available yet')}
-    </div>
+    </Typography>
   );
   const notify = (title, status = true) => {
     if (status) {
@@ -56,7 +54,7 @@ export default function WidgetCards({
 
   const linkButton = (
     <button
-      className={styles.linkSection}
+      style={{ display: 'flex', alignItems: 'center' }}
       type="button"
       onClick={() => copyToClipboard(`${process.env.REACT_APP_AUTH}ref/${data?.referral_link}/`, t('affiliate.link'))}
       id="referralLink"
@@ -73,8 +71,14 @@ export default function WidgetCards({
   }, [data?.referral_link]);
   return (
     <>
-      <div className={styles.widgetWrapper}>
-        <div className={styles.widget}>
+      <Box
+        display="flex"
+        justifyContent="space-between"
+        width="100%"
+        marginTop="20px"
+        sx={{ flexWrap: { xs: 'wrap', sm: 'nowrap' } }}
+      >
+        <Box sx={{ width: { xs: '100%', sm: '49%' } }}>
           <PanelContentWidget
             max={8}
             title={t('affiliate.availableWithdrawal')}
@@ -82,31 +86,37 @@ export default function WidgetCards({
             loading={loading}
             id="AvailableForWithdrawal"
           >
-            <div>
+            <Box>
               <Button variant="outlined" size="small" onClick={() => setOpenWithdrawal(true)}>
                 <Typography variant="xxSmallSemiBold">
                   {t('global.withdrawal')}
                 </Typography>
-                <img className={style.image} src={ArrowRight} alt="ArrowRight" />
+                <img width="20px" src={ArrowRight} alt="ArrowRight" />
               </Button>
-            </div>
+            </Box>
           </PanelContentWidget>
-        </div>
-        <div className={`${styles.widget} ${styles.widgetMargin}`}>
+        </Box>
+        <Box sx={{ width: { xs: '100%', sm: '49%' }, margin: { xs: '10px 0 0 0', sm: '0 0 0 30px' } }}>
           <PanelContentWidget title={t('affiliate.referralLink')} text={loading ? <Skeleton variant="text" animation="wave" /> : link}>
             <Box sx={{ marginTop: '5px' }}>
               <Button variant="outlined" size="small" onClick={() => setSelectedTab('Referral links')}>
                 <Typography variant="xxSmallSemiBold">
                   {t('affiliate.tools')}
                 </Typography>
-                <img className={style.image} src={ArrowRight} alt="ArrowRight" />
+                <img width="20px" src={ArrowRight} alt="ArrowRight" />
               </Button>
             </Box>
           </PanelContentWidget>
-        </div>
-      </div>
-      <div className={styles.widgetWrapper}>
-        <div className={styles.widgetCard}>
+        </Box>
+      </Box>
+      <Box
+        display="flex"
+        justifyContent="space-between"
+        width="100%"
+        marginTop="10px"
+        sx={{ flexWrap: { xs: 'wrap', sm: 'nowrap' } }}
+      >
+        <Box sx={{ width: { xs: '100%', sm: '32%' } }}>
           <PanelContentWidget
             max={8}
             title={t('affiliate.totalNumberReferrals')}
@@ -114,8 +124,8 @@ export default function WidgetCards({
             loading={loading}
             id="total"
           />
-        </div>
-        <div className={`${styles.widgetCard} ${styles.widgetCardMargin}`}>
+        </Box>
+        <Box sx={{ width: { xs: '100%', sm: '32%' }, margin: { xs: '10px 0 0 0', sm: '0 0 0 20px' } }}>
           <PanelContentWidget
             max={8}
             title={t('affiliate.receivedIncome')}
@@ -123,8 +133,8 @@ export default function WidgetCards({
             loading={loading}
             id="received"
           />
-        </div>
-        <div className={`${styles.widgetCard} ${styles.widgetCardMargin}`}>
+        </Box>
+        <Box sx={{ width: { xs: '100%', sm: '32%' }, margin: { xs: '10px 0 0 0', sm: '0 0 0 20px' } }}>
           <PanelContentWidget
             max={8}
             title={t('affiliate.expectedIncome')}
@@ -132,8 +142,8 @@ export default function WidgetCards({
             loading={loading}
             id="expected"
           />
-        </div>
-      </div>
+        </Box>
+      </Box>
     </>
   );
 }

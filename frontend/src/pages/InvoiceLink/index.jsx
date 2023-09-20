@@ -1,36 +1,43 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Button } from '@mui/material';
+import { Box, Button, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import style from './index.module.scss';
+import Description from '../../components/Description';
 
 export default function InvoiceLink({ setOpen }) {
   const { t } = useTranslation();
   return (
-    <div className={style.container}>
-      <div className={style.paymentLink}>
-        <span className={style.topText}>
+    <Box width="100%">
+      <Box display="flex" justifyContent="space-between" flexWrap="wrap" padding="20px 20px 0 20px">
+        <Typography variant="xLarge" color="grayText.primary">
           {t('invoiceTools.createInvoiceLink')}
-        </span>
-        <div className={style.createButton}>
-          <Button variant="contained" color="greenBtn" size="small" onClick={() => setOpen(true)}>
+        </Typography>
+        <Button sx={{ display: { xs: 'none', lg: 'flex', md: 'flex' } }} variant="contained" color="greenBtn" size="small" onClick={() => setOpen(true)}>
+          {t('global.create')}
+        </Button>
+      </Box>
+      <Box padding="0 20px 20px 20px" width="85%">
+        <Description
+          explain={t('invoiceTools.createInvoiceLinkExolain')}
+          help={t('invoiceTools.HowCreateInvoiceLink')}
+        >
+          <Button
+            sx={{
+              display: {
+                xs: 'flex',
+                lg: 'none',
+                md: 'none',
+              },
+            }}
+            variant="contained"
+            size="small"
+            onClick={() => setOpen(true)}
+          >
             {t('global.create')}
           </Button>
-        </div>
-      </div>
-      <div className={style.createText}>
-        {t('invoiceTools.createInvoiceLinkExolain')}
-        <span>
-          &nbsp;
-          {t('invoiceTools.HowCreateInvoiceLink')}
-        </span>
-        <div className={style.buttonMobile}>
-          <Button variant="contained" size="small" onClick={() => setOpen(true)}>
-            {t('global.create')}
-          </Button>
-        </div>
-      </div>
-    </div>
+        </Description>
+      </Box>
+    </Box>
   );
 }
 

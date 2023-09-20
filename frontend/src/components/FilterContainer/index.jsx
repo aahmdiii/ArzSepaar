@@ -65,6 +65,7 @@ export default function FilterContainer({
         borderColor: '#e5e7eb',
         borderStyle: 'solid',
         color: '#65b567',
+        padding: '0 5px',
       }}
       >
         <AccordionSummary

@@ -1,24 +1,34 @@
 import React from 'react';
+import { Box } from '@mui/material';
 import ReactTooltip from 'react-tooltip';
 import { CoinColorsName } from '../../../configs/consts';
 import TooltipNetwork from './TooltipNetwork';
-import styles from './index.module.scss';
 
 export default function BoxMultiPercentage({ data }) {
   const bar = (idx) => <TooltipNetwork index={idx} data={data} />;
   return (
-    <div className={styles.container}>
+    <Box
+      sx={{
+        display: 'flex',
+        width: '100%',
+        overflow: 'hidden',
+        marginBottom: '20px',
+        height: '40px',
+        backgroundColor: 'baGray.secondary',
+        borderRadius: '8px',
+      }}
+    >
       {data?.map((item, index) => (
         <>
-          <div
+          <Box
+            sx={{ cursor: 'pointer' }}
             data-for="soclose"
             data-tip={index}
-            className={styles.coinStatics}
             key={item.currency + item.currency}
             style={{ width: `${item.percentage}%`, height: '100%', backgroundColor: CoinColorsName[item.currency] }}
           />
           <ReactTooltip
-            className={styles.reactTooltipContainer}
+            style={{ borderRadius: '8px' }}
             id="soclose"
             getContent={(i) => bar(i)}
             place="bottom"
@@ -26,6 +36,6 @@ export default function BoxMultiPercentage({ data }) {
           />
         </>
       ))}
-    </div>
+    </Box>
   );
 }

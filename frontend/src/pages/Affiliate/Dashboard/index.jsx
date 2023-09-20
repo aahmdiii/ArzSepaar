@@ -1,34 +1,32 @@
 import React, { useEffect } from 'react';
 import { useSelector } from 'react-redux';
-import { Button } from '@mui/material';
+import { Box, Button, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import styles from './index.module.scss';
 import TipTextBox from '../../Invoice/Tip';
 import WidgetCards from './WidgetCards';
 import Statistics from './Statistics';
 import Offers from './Offers';
 import { shopsApi } from '../../../services/_shops';
+import Description from '../../../components/Description';
 
 export default function Dashboard({ setSelectedTab, setOpenWithdrawal }) {
   const { t } = useTranslation();
   const { defaultShop } = useSelector((state) => state.app);
   const dataForTipTextBox = {
-    title: <div className={styles.title}>{t('affiliate.affiliateProgram')}</div>,
+    title: <Typography variant="xLarge" color="grayText.primary">{t('affiliate.affiliateProgram')}</Typography>,
     text: (
-      <div>
-        <div className={styles.top}>
-          {t('affiliate.zionAffiliateProgram')}
-          <span>
-            &nbsp;
-            {t('affiliate.readMore')}
-          </span>
-          <br />
-          {t('affiliate.joinAffiliate')}
-        </div>
+      <Box>
+        <Box width="100%">
+          <Description
+            explain={t('affiliate.zionAffiliateProgram')}
+            help={t('affiliate.readMore')}
+          />
+          <Typography variant="smallMedium" color="grayText.secondary">{t('affiliate.joinAffiliate')}</Typography>
+        </Box>
         <Button variant="contained" disabled>
           {t('affiliate.becomePartner')}
         </Button>
-      </div>
+      </Box>
     ),
   };
   const {
@@ -47,9 +45,9 @@ export default function Dashboard({ setSelectedTab, setOpenWithdrawal }) {
   }, [defaultShop]);
 
   return (
-    <div className={styles.container}>
-      <div className={styles.dashboardWrapper}>
-        <div className={styles.wrapper}>
+    <Box width="100%">
+      <Box display="flex" justifyContent="space-between" sx={{ flexWrap: { xs: 'wrap' } }}>
+        <Box display="flex" flexDirection="column" width="100%">
           <TipTextBox data={dataForTipTextBox} />
           <WidgetCards
             data={cardsData?.data}
@@ -59,8 +57,8 @@ export default function Dashboard({ setSelectedTab, setOpenWithdrawal }) {
           />
           <Statistics />
           <Offers />
-        </div>
-      </div>
-    </div>
+        </Box>
+      </Box>
+    </Box>
   );
 }

@@ -17,6 +17,8 @@ const colors = {
   primaryText: '#0F172A',
   secondaryText: '#1E293B',
   alphaText: '#94A3B8',
+  gamaText: '#CBD5E1',
+  gamaTextLight: '#E2E8F0',
   disableText: '#D2D3D7',
   red: '#F43F5E',
   green600: '#D9F99D',
@@ -25,6 +27,7 @@ const colors = {
   green900: '#39873B',
   green500: '#C9EECA',
   green400: '#84CC16',
+  bgGrayBox: '#E2E8F0',
 
 };
 export default colors;

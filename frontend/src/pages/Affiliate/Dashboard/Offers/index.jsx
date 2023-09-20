@@ -1,39 +1,63 @@
 import React from 'react';
+import { Box, Divider, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import styles from './index.module.scss';
 import mobile from './assets/mobile.png';
 import laptop from './assets/laptop.png';
+import { ContentPage } from '../../../../components/Content';
 
 export default function Offers() {
   const { t } = useTranslation();
   return (
-    <div className={styles.container}>
-      <div className={styles.wrapper}>
-        <div className={styles.mainTitle}>{t('affiliate.offersPartners')}</div>
-        <div className={styles.text}>
+    <ContentPage style={{ marginTop: '10px' }}>
+      <Box padding="15px" display="flex" flexDirection="column">
+        <Typography variant="xLarge" color="grayText.primary">{t('affiliate.offersPartners')}</Typography>
+        <Typography variant="smallMedium" color="grayText.secondary" marginTop="10px">
           {t('affiliate.dontMissDeals')}
-        </div>
-      </div>
-      <div className={styles.bottom}>
-        <div className={styles.bottomSection}>
-          <img className={styles.img} src={mobile} alt="mobile" />
-          <span className={styles.title}>
+        </Typography>
+      </Box>
+      <Divider />
+      <Box display="flex" padding="15px" justifyContent="space-between" sx={{ flexWrap: { xs: 'wrap' } }}>
+        <Box
+          sx={{
+            width: {
+              xs: '100%',
+              sm: '48%',
+            },
+          }}
+          display="flex"
+          flexDirection="column"
+        >
+          <img style={{ width: '100%', borderRadius: '8px', marginBottom: '10px' }} src={mobile} alt="mobile" />
+          <Typography variant="largeBold" color="grayText.secondary">
             {t('affiliate.commissionPercentage')}
-          </span>
-          <div className={styles.text}>
+          </Typography>
+          <Typography variant="smallMedium" color="grayText.secondary" sx={{ opacity: '0.7' }} mt="10px">
             {t('affiliate.whenInvite')}
-          </div>
-        </div>
-        <div className={`${styles.right} ${styles.bottomSection}`}>
-          <img className={styles.img} src={laptop} alt="laptop" />
-          <span className={styles.title}>
+          </Typography>
+        </Box>
+        <Box
+          sx={{
+            width: {
+              xs: '100%',
+              sm: '48%',
+            },
+            marginTop: {
+              xs: '20px',
+              sm: '0',
+            },
+          }}
+          display="flex"
+          flexDirection="column"
+        >
+          <img style={{ width: '100%', borderRadius: '8px', marginBottom: '10px' }} src={laptop} alt="laptop" />
+          <Typography variant="largeBold" color="grayText.secondary">
             {t('affiliate.lowerCommission')}
-          </span>
-          <div className={styles.text}>
+          </Typography>
+          <Typography variant="smallMedium" color="grayText.secondary" sx={{ opacity: '0.7' }} mt="10px">
             {t('affiliate.potentialReferral')}
-          </div>
-        </div>
-      </div>
-    </div>
+          </Typography>
+        </Box>
+      </Box>
+    </ContentPage>
   );
 }

@@ -201,6 +201,7 @@ export const CoinColorsName = {
   TRX: '#EB0029',
   USDTERC20: '#26A17B',
   USDTTRC20: '#26A17B',
+  USDCERC20: '#2675CA',
   USDC: '#2675CA',
   ZEC: '#E5AB24',
 };

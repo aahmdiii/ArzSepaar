@@ -20,6 +20,7 @@ import { ReactComponent as CopyIcon } from '../../../media/svg/copyMini.svg';
 import DropDownMenu from '../../Panel/PanelContent/DropDownMenu';
 import { shopsApi } from '../../../services/_shops';
 import AlertPopup from '../../Account/General/AlertPopup';
+import Description from '../../../components/Description';
 
 export default function GeneralSettings() {
   const { defaultShop } = useSelector((state) => state.app);
@@ -156,14 +157,10 @@ export default function GeneralSettings() {
         <div className={styles.createAPIsection}>
           <div className={styles.createAPIText}>
             <div className={styles.shopTitle}>{t('setting.API')}</div>
-            <div className={styles.shopCaption}>
-              {t('setting.requiredToReceiveUpdates')}
-              {' '}
-              {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
-              <span className={styles.links}>
-                {t('setting.checkAPIDocumentation')}
-              </span>
-            </div>
+            <Description
+              explain={t('setting.requiredToReceiveUpdates')}
+              help={t('setting.checkAPIDocumentation')}
+            />
           </div>
           <Button
             variant="contained"

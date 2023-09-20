@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import { Stack, Typography } from '@mui/material';
+import { Box, Stack, Typography } from '@mui/material';
 import Pagination from '@mui/material/Pagination';
 import moment from 'moment/moment';
-import styles from './index.module.scss';
 import {
   GeneralSettings,
   PROVIDER_AFFILIATE_DASHBOARD,
@@ -18,6 +17,8 @@ import TableDataIncome from './TableIncomes';
 import { ReactComponent as NotFoundData } from '../../../../media/svg/not-found-data.svg';
 import WithdrawalHistory from './Filter/WithdrawalHistory';
 import TableWithdrawalHistory from './TableWithdrawalHistory';
+import Description from '../../../../components/Description';
+import { ContentPage } from '../../../../components/Content';
 
 export default function Statistics() {
   const { t } = useTranslation();
@@ -334,21 +335,19 @@ export default function Statistics() {
             getStartDate={getStartDate()}
             getEndDate={getEndDate()}
           />
-          <div>
+          <Box>
             <TableDataIncome listIncomes={listIncome?.data.results} />
             {listIncome?.data.count === 0 && !incomeLoading && (
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  flexDirection: 'column',
-                }}
+              <Box
+                display="flex"
+                alignItems="center"
+                flexDirection="column"
               >
                 <NotFoundData style={{ width: '25%' }} />
                 <Typography>{t('global.NotFoundData')}</Typography>
-              </div>
+              </Box>
             )}
-          </div>
+          </Box>
         </>
       );
     }
@@ -370,16 +369,14 @@ export default function Statistics() {
           />
           <TableReferrals listReferrals={listReferral?.data.results} />
           {listReferral?.data.count === 0 && !referralLoading && (
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                flexDirection: 'column',
-              }}
+            <Box
+              display="flex"
+              alignItems="center"
+              flexDirection="column"
             >
               <NotFoundData style={{ width: '25%' }} />
               <Typography>{t('global.NotFoundData')}</Typography>
-            </div>
+            </Box>
           )}
         </>
       );
@@ -407,16 +404,14 @@ export default function Statistics() {
           />
           <TableWithdrawalHistory list={listWithdrawals?.data.results} />
           {listWithdrawals?.data.count === 0 && !withdrawalLoading && (
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                flexDirection: 'column',
-              }}
+            <Box
+              display="flex"
+              alignItems="center"
+              flexDirection="column"
             >
               <NotFoundData style={{ width: '25%' }} />
               <Typography>{t('global.NotFoundData')}</Typography>
-            </div>
+            </Box>
           )}
         </>
       );
@@ -467,30 +462,30 @@ export default function Statistics() {
   }
   return (
     <>
-      <div className={styles.container}>
-        <div className={styles.wrapper}>
-          <div className={styles.title}>{t('affiliate.statistics')}</div>
-          <div className={styles.text}>
-            {t('affiliate.incomeInfortaion')}
-            <span>
-              &nbsp;
-              {t('affiliate.readMoreStatistics')}
-            </span>
-          </div>
-        </div>
-        <div className={styles.tabContainer}>
-          <div className={styles.tabWrapper}>
-            <div className={styles.tab}>
-              <PanelContentTableTab
-                items={items}
-                selectedTab={selectedTab}
-                setSelectedTab={setSelectedTab}
-              />
-            </div>
-          </div>
-        </div>
+      <ContentPage style={{ marginTop: '20px' }}>
+        <Box padding="20px 0 0 20px">
+          <Box mb="10px">
+            <Typography variant="xLarge" color="grayText.primary">{t('affiliate.statistics')}</Typography>
+          </Box>
+          <Description
+            explain={t('affiliate.incomeInfortaion')}
+            help={t('affiliate.readMoreStatistics')}
+          />
+        </Box>
+        <Box width="100%" mt="10px">
+          <Box
+            display="flex"
+            sx={{ padding: { xs: '0 0.5rem', sm: '0 1.3rem' }, borderBottom: '1px solid #E5E7EB' }}
+          >
+            <PanelContentTableTab
+              items={items}
+              selectedTab={selectedTab}
+              setSelectedTab={setSelectedTab}
+            />
+          </Box>
+        </Box>
         {filter()}
-      </div>
+      </ContentPage>
       {pagination()}
     </>
   );

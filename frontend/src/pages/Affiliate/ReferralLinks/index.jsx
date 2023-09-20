@@ -25,6 +25,7 @@ import TableReferralLink from './TableReferralLink';
 import { ReactComponent as NotFoundData } from '../../../media/svg/not-found-data.svg';
 import { ReactComponent as CopyIcon } from '../../../media/svg/copyMini.svg';
 import UnCompletedImg from '../../../media/png/uncheck-mark.png';
+import Description from '../../../components/Description';
 
 const fieldOrder = [
   'standard_page',
@@ -264,20 +265,18 @@ export default function ReferralLinks() {
                 </Button>
               </Box>
             </div>
-            <div className={styles.caption}>
-              {t('affiliate.defaultReferralLinkTxt')}
-              {/* eslint-disable-next-line react/no-unescaped-entities */}
-              {t('affiliate.createOwnLink')}
-              {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
-              <span>
-                {t('affiliate.howReferralLink')}
-              </span>
-              <div className={styles.buttonMobile}>
-                <Button variant="contained" size="small" onClick={() => setIsOpen(!isOpen)}>
-                  {t('global.create')}
-                </Button>
-              </div>
-            </div>
+            <Box width="85%">
+              <Description
+                help={t('affiliate.howReferralLink')}
+                explain={t('affiliate.defaultReferralLinkTxt')}
+              >
+                <div className={styles.buttonMobile}>
+                  <Button variant="contained" size="small" onClick={() => setIsOpen(!isOpen)}>
+                    {t('global.create')}
+                  </Button>
+                </div>
+              </Description>
+            </Box>
           </div>
         </div>
         <Divider />

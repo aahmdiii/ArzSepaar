@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, Button } from '@mui/material';
 import moment from 'moment';
-import styles from './index.module.scss';
 import DateRangePicker from '../../../components/DateRangePicker';
 import DateField from '../../../components/DateField';
 import { GeneralSettings } from '../../../configs/consts';
@@ -61,8 +60,8 @@ export default function Search({
   const { t } = useTranslation();
 
   return (
-    <div className={styles.filter}>
-      <div className={styles.filterSection}>
+    <Box display="flex" justifyContent="space-between" alignItems="center" flexWrap="wrap">
+      <Box display="flex" flexWrap="wrap" gap="5px">
         <Box marginTop="16px">
           <DateField
             state={calc}
@@ -73,7 +72,7 @@ export default function Search({
         <Button variant="outlined" color={timeUnit === 'week' ? 'success' : 'grey'} onClick={week}>{t('analytics.thisWeek')}</Button>
         <Button variant="outlined" color={timeUnit === 'month' ? 'success' : 'grey'} onClick={month}>{t('analytics.thisMonth')}</Button>
         <Button variant="outlined" color={timeUnit === 'year' ? 'success' : 'grey'} onClick={years}>{t('analytics.thisYear')}</Button>
-        <div className={styles.buttonSection}>
+        <Box display="flex" flexWrap="wrap">
           <Button
             variant="outlined"
             color={timeUnit === 'years' ? 'success' : 'grey'}
@@ -81,14 +80,14 @@ export default function Search({
           >
             {t('analytics.allTime')}
           </Button>
-        </div>
-        <div className={styles.mobileChildren}>
+        </Box>
+        <Box sx={{ display: { xs: 'flex', sm: 'none' }, marginTop: { xs: '12px', sm: '0' } }}>
           {children}
-        </div>
-      </div>
-      <div className={styles.children}>
+        </Box>
+      </Box>
+      <Box height="42px" marginTop="10px" sx={{ display: { xs: 'none', sm: 'flex' } }}>
         {children}
-      </div>
+      </Box>
       <DateRangePicker
         state={calc}
         setState={setCalc}
@@ -99,6 +98,6 @@ export default function Search({
         hasDatePicker
         hasDateRange={false}
       />
-    </div>
+    </Box>
   );
 }

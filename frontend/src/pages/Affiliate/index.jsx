@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import styles from './index.module.scss';
+import { Box } from '@mui/material';
 import PanelContentTableTab from '../../components/PanelContentTableTab';
 import { PROVIDER_AFFILIATE_PROGRAM } from '../../configs/consts';
 import Dashboard from './Dashboard';
@@ -21,19 +21,21 @@ export default function Affiliate() {
       return <Withdrawal setOpenWithdrawal={setOpenWithdrawal} />;
     }
     return (
-      <div className={styles.container}>
-        <div className={styles.tabContainer}>
-          <div className={styles.tabWrapper}>
-            <PanelContentTableTab
-              items={items}
-              selectedTab={selectedTab}
-              setSelectedTab={setSelectedTab}
-            />
-          </div>
-        </div>
+      <Box width="100%">
+        <Box
+          display="flex"
+          mb="5px"
+          sx={{ padding: { xs: '0', sm: '0 1.5rem' }, borderBottom: '1px solid #E5E7EB' }}
+        >
+          <PanelContentTableTab
+            items={items}
+            selectedTab={selectedTab}
+            setSelectedTab={setSelectedTab}
+          />
+        </Box>
         {selectedTab === 'Dashboard' && <Dashboard setOpenWithdrawal={setOpenWithdrawal} setSelectedTab={setSelectedTab} />}
         {selectedTab === 'Referral links' && <ReferralLinks />}
-      </div>
+      </Box>
     );
   };
 

@@ -1,32 +1,34 @@
 import React from 'react';
+import { Box, Typography } from '@mui/material';
 import { IMG } from '../../../../helpers/images';
-import { CoinColors } from '../../../../configs/consts';
-import styles from './index.module.scss';
+import { CoinColorsName } from '../../../../configs/consts';
 
 export default function TooltipNetwork({ data, index }) {
   return (
-    <div className={styles.container}>
-      <div className={styles.networkWrapper}>
+    <Box minWidth="50px">
+      <Box display="flex" flexDirection="row">
         <img
           src={IMG[data[index]?.currency]}
           alt={data[index]?.currency}
-          className={styles.coinIcon}
+          style={{ width: '24px', height: '24px', margin: 'auto 0' }}
         />
-        <h3 className={styles.coinName}>{`${data[index]?.currency} (${data[index]?.currency})`}</h3>
-      </div>
-      <div
-        className={styles.divider}
-        style={{ backgroundColor: CoinColors[data[index]?.currency] }}
+        <Typography variant="xxSmallMedium" color="grayText.gama" ml="10px" mt="5px">{`${data[index]?.currency} (${data[index]?.currency})`}</Typography>
+      </Box>
+      <Box
+        width="100%"
+        height="1px"
+        mt="5px"
+        style={{ backgroundColor: CoinColorsName[data[index]?.currency] }}
       />
-      <div>
-        <h3 className={styles.coinInfo}>
+      <Box>
+        <Box variant="smallSemiBold" color="grayText.gamaTextLight" sx={{ marginTop: '-5px', marginLeft: '7px' }}>
           <pre>
             {`${data[index]?.sum}$${'  '}${data[index]?.percentage.toLocaleString('US-en', {
               maximumFractionDigits: 0,
             })}%`}
           </pre>
-        </h3>
-      </div>
-    </div>
+        </Box>
+      </Box>
+    </Box>
   );
 }

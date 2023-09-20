@@ -31,6 +31,7 @@ const customTheme = createTheme({
     },
     baGray: {
       main: colors.bgGray,
+      secondary: colors.bgGrayBox,
     },
     greenBtn: {
       main: colors.bgGreen,
@@ -41,6 +42,9 @@ const customTheme = createTheme({
       secondary: colors.secondaryText,
       alpha: colors.alphaText,
       beta: colors.disableText,
+      gama: colors.gamaText,
+      gamaTextLight: colors.gamaTextLight,
+      disable: colors.disableInputText,
     },
     white: {
       main: colors.white,

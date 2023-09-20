@@ -3,17 +3,19 @@ import { useTranslation } from 'react-i18next';
 import {
   Button,
   Typography,
-  CircularProgress, Box,
+  CircularProgress,
+  Box,
+  TextField,
 } from '@mui/material';
 import PropTypes from 'prop-types';
 import { toast } from 'react-toastify';
-import style from './index.module.scss';
 import DropDownMenu from '../../Panel/PanelContent/DropDownMenu';
 import SearchBox from '../../../components/SearchBox';
 import CheckBox from '../../../components/CheckBox';
 import CompletedImg from '../../../media/png/check-mark.png';
 import UnCompletedImg from '../../../media/png/uncheck-mark.png';
 import { shopsApi } from '../../../services/_shops';
+import { ContentPage } from '../../../components/Content';
 
 export default function CreateInvoice({ setOpen }) {
   const { t } = useTranslation();
@@ -95,58 +97,59 @@ export default function CreateInvoice({ setOpen }) {
     );
   }
   return (
-    <div className={style.container}>
-      <div className={style.wrapper}>
-        <span className={style.new}>{t('invoiceTools.newInvoiceLink')}</span>
-        <span className={style.text}>
+    <ContentPage>
+      <Box padding="20px" display="flex" flexDirection="column">
+        <Typography variant="xLarge" color="grayText.primary" mb="10px">{t('invoiceTools.newInvoiceLink')}</Typography>
+        <Typography variant="smallMedium" width="80%" sx={{ lineHeight: '25px' }}>
           {t('invoiceTools.createPaymentLink')}
-          <span>
+          <Typography variant="smallMediumSemiBold" color="primary.main">
             &nbsp;
             {t('invoiceTools.howCreatePayment')}
-          </span>
-        </span>
-        <span className={style.choose}>
+          </Typography>
+        </Typography>
+        <Typography variant="largeBold" color="grayText.primary" mt="30px">
           {t('invoiceTools.ChooseCryptocurrency')}
-        </span>
-        <div className={style.dropdown}>
+        </Typography>
+        <Box mt="10px" sx={{ width: { xs: '70%', lg: '55%', md: '55%' } }}>
           <DropDownMenu
             itemsList={currencies}
             selectedItem={items.currency}
             dispatch={dispatch}
             field="currency"
           />
-        </div>
-        <span className={style.choose}>
+        </Box>
+        <Typography variant="largeBold" color="grayText.primary" mt="20px">
           {t('global.amount')}
-        </span>
-        <div className={style.dropdown}>
+        </Typography>
+        <Box mt="10px" sx={{ width: { xs: '70%', lg: '55%', md: '55%' } }}>
           <SearchBox
             placeholder="123"
             dispatch={dispatch}
             field="amount"
             value={items.amount}
           />
-        </div>
-        <span className={style.choose}>
+        </Box>
+        <Typography variant="largeBold" color="grayText.primary" mt="20px">
           {t('global.orderId')}
-        </span>
-        <div className={style.dropdown}>
+        </Typography>
+        <Box mt="10px" sx={{ width: { xs: '70%', lg: '55%', md: '55%' } }}>
           <SearchBox
             placeholder="123"
             dispatch={dispatch}
             field="order_id"
             value={items.order_id}
           />
-        </div>
-        <span className={style.choose}>
+        </Box>
+        <Typography variant="largeBold" color="grayText.primary" mt="20px">
           {t('invoiceTools.orderDescription')}
-        </span>
-        <div className={style.dropdown}>
-          <div className={style.describeSection}>
-            <textarea
+        </Typography>
+        <Box mt="10px" sx={{ width: { xs: '70%', lg: '55%', md: '55%' } }}>
+          <Box sx={{ display: 'flex', minWidth: '100px', alignItems: 'center' }}>
+            <TextField
+              variant="outlined"
               placeholder={t('invoiceTools.describeOrder')}
-              className={style.describe}
-              defaultValue={items.description}
+              multiline
+              maxRows={4}
               onChange={(e) => dispatch(
                 {
                   field: 'order_description',
@@ -154,12 +157,18 @@ export default function CreateInvoice({ setOpen }) {
                 },
               )}
             />
-          </div>
-        </div>
-        <span className={style.choose}>
+          </Box>
+        </Box>
+        <Typography variant="largeBold" color="grayText.primary" mt="20px">
           {t('invoiceTools.rateFeeSetting')}
-        </span>
-        <div className={style.checkBox}>
+        </Typography>
+        <Box
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            marginTop: '10px',
+          }}
+        >
           <CheckBox
             onChange={(e) => {
               setCheckedFix(e.target.checked);
@@ -199,7 +208,7 @@ export default function CreateInvoice({ setOpen }) {
             label={t('invoiceTools.CommissionPaidUser')}
             checked={checkedCommission}
           />
-        </div>
+        </Box>
         <Box display="flex" gap={1}>
           <Button variant="contained" color="greenBtn" onClick={() => { invoice(); }} disabled={generateLoading}>
             {
@@ -208,16 +217,16 @@ export default function CreateInvoice({ setOpen }) {
                   <CircularProgress color="inherit" size={25} />
                 )
                 : (
-                  <Typography>{t('invoiceTools.createInvoiceLink')}</Typography>
+                  <Typography variant="smallMedium">{t('invoiceTools.createInvoiceLink')}</Typography>
                 )
             }
           </Button>
           <Button variant="text" type="button" onClick={() => setOpen(false)}>
-            {t('global.cancel')}
+            <Typography variant="smallMedium">{t('global.cancel')}</Typography>
           </Button>
         </Box>
-      </div>
-    </div>
+      </Box>
+    </ContentPage>
   );
 }
 

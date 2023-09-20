@@ -6,7 +6,6 @@ import {
 } from '../../configs/consts';
 import Transactions from './components/Transactions';
 import PanelContentTableTab from '../../components/PanelContentTableTab';
-import styles from '../Analytics/index.module.scss';
 import Payments from './Payment';
 import Conversions from './Conversions';
 import Withdrawals from './Withdrawals';
@@ -28,8 +27,12 @@ export default function Transaction() {
     <StyledRoot>
       <Box>
         <Transactions />
-        <Box className={styles.tabContainer}>
-          <Box className={styles.tabWrapper}>
+        <Box sx={{ width: { xs: '93%', sm: '100%' }, marginTop: { xs: 'auto', sm: '1.5rem' } }}>
+          <Box
+            display="flex"
+            mb="5px"
+            sx={{ padding: { xs: '0 0.5rem', sm: '0 1.3rem' }, borderBottom: '1px solid #E5E7EB' }}
+          >
             <PanelContentTableTab
               selectedTab={selectedTab}
               setSelectedTab={setSelectedTab}

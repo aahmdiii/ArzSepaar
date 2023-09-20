@@ -1,8 +1,7 @@
 import React from 'react';
-import { Skeleton } from '@mui/material';
+import { Box, Skeleton, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import CurrencyFormatter from '../../../helpers/currency-formatter';
-import styles from './index.module.scss';
 
 export default function TotalAmount({ data, loading }) {
   let total = 0;
@@ -12,18 +11,18 @@ export default function TotalAmount({ data, loading }) {
   data?.map((i) => totalAmount(i));
   const { t } = useTranslation();
   return (
-    <div className={styles.container}>
-      <div className={styles.title}>{t('analytics.totalAmount')}</div>
+    <Box display="flex" flexDirection="column" width="calc(100% - 3rem)">
+      <Typography variant="xxSmallMedium" color="grayText.primary" sx={{ opacity: '0.6' }} margin="20px 0 2px 0">{t('analytics.totalAmount')}</Typography>
       {
         loading
           ? <Skeleton variant="text" animation="wave" />
           : (
-            <div className={styles.totalAmountWrapper}>
-              <div className={styles.amount}>{CurrencyFormatter(total, 'en-US')}</div>
-              <p className={styles.currencySymbol}>$</p>
-            </div>
+            <Box display="flex" alignItems="center">
+              <Typography variant="xLarge" color="grayText.primary" margin="2px 0 10px 0">{CurrencyFormatter(total, 'en-US')}</Typography>
+              <Typography variant="xLargeMedium" color="grayText.primary" margin="2px 0 10px 0">$</Typography>
+            </Box>
           )
       }
-    </div>
+    </Box>
   );
 }

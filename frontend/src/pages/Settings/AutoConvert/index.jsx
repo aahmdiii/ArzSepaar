@@ -22,6 +22,7 @@ import { IMG } from '../../../helpers/images';
 import { ReactComponent as CheckIcon } from '../../../media/svg/check-icon.svg';
 import { ReactComponent as SquareIcon } from '../../../media/svg/square-icon.svg';
 import { shopsApi } from '../../../services/_shops';
+import Description from '../../../components/Description';
 
 const CoinsStyle = styled('div')(() => ({
   width: '95%',
@@ -242,18 +243,10 @@ export default function AutoConvert() {
             <Typography variant="xLarge" color="grayText.primary">
               {t('global.autoConvert')}
             </Typography>
-            <Typography
-              variant="smallMedium"
-              color="grayText.secondary"
-              marginTop="10px"
-              lineHeight="25px"
-            >
-              {t('setting.autoConvertAutomaticallyConverted')}
-              <Typography variant="smallSemiBold" color="greenBtn.main">
-                  &nbsp;
-                {t('setting.LearnMoreAboutHedgeFund')}
-              </Typography>
-            </Typography>
+            <Description
+              explain={t('setting.autoConvertAutomaticallyConverted')}
+              help={t('setting.LearnMoreAboutHedgeFund')}
+            />
             {
               getShopLoading
                 ? (
