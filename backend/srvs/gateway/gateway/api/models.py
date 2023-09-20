@@ -289,7 +289,7 @@ class ReferralLink(BaseAbstractModel):
         db_index=True,
         null=True,
     )
-    slug: SlugField = SlugField(max_length=200, unique=True, null=True)
+    slug: SlugField[str] = SlugField(max_length=200, unique=True, null=True)
     visited_count: IntegerField = IntegerField(default=0)
     is_deleted: BooleanField[bool] = BooleanField(default=False, null=False)
 
@@ -1177,6 +1177,15 @@ class TransactionRequest(BaseAbstractModel):
         null=True,
         blank=True,
     )
+    moderator: ForeignKey[User] = ForeignKey(
+        to=User,
+        on_delete=RESTRICT,
+        related_name="moderated_transaction_requestes",
+        db_index=True,
+        null=True,
+        blank=True,
+    )
+    moderated_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
 
     class Meta:
         constraints = [
@@ -2169,7 +2178,7 @@ class Conversion(TransactionRequest):
 
         aggregate_deposits = deposits.aggregate(total=Sum("amount"))
         standard_amount = Decimal(
-            self.standardize_crypto(aggregate_deposits["total"])
+            self.standardize_crypto(aggregate_deposits["total"]),
         )
         return standard_amount or 0
 
