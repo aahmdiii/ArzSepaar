@@ -825,6 +825,7 @@ class Shop(BaseAbstractModel):
         internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
             shop=self.id,
             type=InternalTransaction.Type.Deposit,
+            transaction_request__payment__isnull=False,
         )
 
         internal_txs = internal_txs.annotate(
