@@ -53,10 +53,10 @@ export default function Security() {
     <>
       <ContainerBox
         title={t('account.password')}
-        subTitle={t('account.recommendToChangePassword')}
+        subTitle={<div style={{ opacity: '0.6' }}>{t('account.recommendToChangePassword')}</div>}
         id="password"
       >
-        <Button variant="outlined" color="greenBtn" onClick={changePassPage}>
+        <Button sx={{ margin: '0' }} variant="outlined" color="greenBtn" onClick={changePassPage}>
           {
             loading
               ? <CircularProgress color="inherit" size={25} />
@@ -65,7 +65,11 @@ export default function Security() {
         </Button>
       </ContainerBox>
       <div className={styles.sessions}>
-        <ContainerBox className={styles.container} title={t('account.latestSessions')} subTitle={t('account.seeAllTheLatestLogins')} />
+        <ContainerBox
+          className={styles.container}
+          title={t('account.latestSessions')}
+          subTitle={<div style={{ opacity: '0.6' }}>{t('account.seeAllTheLatestLogins')}</div>}
+        />
         <div className={styles.divider} />
         <Table list={getSessionsData?.data.results} />
         {getSessionsData?.data.count === 0 && !loading && (

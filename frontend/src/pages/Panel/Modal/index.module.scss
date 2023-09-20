@@ -58,12 +58,12 @@
     max-width: 270px;
   }
   @include small-only {
-    min-width: 320px;
-    max-width: 270px;
+    min-width: 300px;
+    max-width: 420px;
   }
   @include medium-only {
-    min-width: 320px;
-    max-width: 270px;
+    min-width: 420px;
+    max-width: 570px;
   }
   min-width: 800px;
   max-width: 1000px;

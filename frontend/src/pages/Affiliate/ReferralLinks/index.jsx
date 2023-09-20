@@ -198,11 +198,10 @@ export default function ReferralLinks() {
     return (
       <Modal
         className={styles.detailWrapper}
-        minWidth="650"
-        maxWidth="850"
         handleClose={() => setShowDetail(false)}
         open={() => showDetail}
         setModalOpen={setShowDetail}
+        type="referral"
       >
         <h1 className={styles.detailHeader}>{t('affiliate.registrationPage')}</h1>
         {indexed ? fieldOrder.map((field) => (

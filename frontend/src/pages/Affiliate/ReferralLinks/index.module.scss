@@ -154,11 +154,6 @@
 .detailWrapper {
   @include mediumSemiBold;
 
-  &>div>div {
-    min-width: 350px;
-    max-width: 850px;
-  }
-
   .detailHeader {
 
   }
@@ -171,19 +166,27 @@
     .detailTitle {
       min-width: 140px;
       text-align: right;
-      opacity: .5;
+      color: #94A3B8;
     }
 
     .detailValue {
+      @include small-down {
+        min-width: 10px;
+        max-width: 100px;
+      }
+      @include small-only {
+        min-width: 15px;
+        max-width: 150px;
+      }
       padding-left: .5rem;
       text-align: left;
       vertical-align: middle;
+      text-overflow: ellipsis;
       cursor: pointer;
-      max-width: 280px;
-      min-width: 180px;
+      max-width: 410px;
+      min-width: 300px;
       color: var(--text-dark);
       overflow: hidden !important;
-      text-overflow: ellipsis;
       white-space: nowrap;
       height: 20px;
     }

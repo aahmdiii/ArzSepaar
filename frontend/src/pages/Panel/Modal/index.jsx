@@ -37,7 +37,7 @@ export default function Modals({
       <Box sx={style} className={className}>
         <div>
           <div
-            className={type === 'hedgeFund' ? styles.hedgeFund : styles.modal}
+            className={(type === 'hedgeFund' || type === 'referral') ? styles.hedgeFund : styles.modal}
             style={{ maxWidth: maxWidth || null, minWidth }}
           >
             <FontAwesomeIcon

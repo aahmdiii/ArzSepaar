@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button, CircularProgress } from '@mui/material';
+import { Button, CircularProgress, Typography } from '@mui/material';
 import { useSelector, useDispatch } from 'react-redux';
 import { toast } from 'react-toastify';
 import { setDefault } from '../../../redux/app.slice';
@@ -113,8 +113,10 @@ export default function AccountShop() {
           {t('account.controlYourExistingShops')}
         </div>
         <div className={styles.button}>
-          <Button variant="contained" color="greenBtn" onClick={addNewShop} sx={{ whiteSpace: 'nowrap', padding: '15px' }}>
-            {t('global.addNewShop')}
+          <Button variant="contained" color="greenBtn" onClick={addNewShop} sx={{ whiteSpace: 'nowrap', padding: '7px 15px', marginTop: '0' }}>
+            <Typography variant="smallMedium" color="#F1F5F9">
+              {t('global.addNewShop')}
+            </Typography>
           </Button>
         </div>
       </div>
