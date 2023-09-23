@@ -146,3 +146,37 @@ async def get_simple_block(request: Request) -> Response:
 
     block = await blockchain.get_simple_block()
     return JSONResponse(block)
+
+
+async def post_delegate(request: Request) -> Response:
+    body = await request.json()
+    validated = TransactionValidator(**body)
+    decrypted_wallet_private_key = cipher.decrypt_with_prefix(
+        validated.private_key,
+    )
+
+    tx_hash = await blockchain.delegate(
+        priv_key=decrypted_wallet_private_key,
+        sender=validated.sender,
+        receiver=validated.receiver,
+        amount=validated.amount,
+    )
+
+    return JSONResponse({"tx_hash": tx_hash})
+
+
+async def post_undelegate(request: Request) -> Response:
+    body = await request.json()
+    validated = TransactionValidator(**body)
+    decrypted_wallet_private_key = cipher.decrypt_with_prefix(
+        validated.private_key,
+    )
+
+    tx_hash = await blockchain.undelegate(
+        priv_key=decrypted_wallet_private_key,
+        sender=validated.sender,
+        receiver=validated.receiver,
+        amount=validated.amount,
+    )
+
+    return JSONResponse({"tx_hash": tx_hash})

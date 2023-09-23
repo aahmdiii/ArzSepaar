@@ -10,7 +10,9 @@ from backend.srvs.blockchain_api.api.endpoints import (
     get_transaction,
     get_transactions,
     get_wallet,
+    post_delegate,
     post_transaction,
+    post_undelegate,
 )
 
 routes = [
@@ -24,4 +26,6 @@ routes = [
     Route(path="/transaction/", endpoint=get_transactions, methods=["GET"]),
     Route(path="/transaction/{tx_hash}/", endpoint=get_transaction, methods=["GET"]),
     Route(path="/simple-block/", endpoint=get_simple_block, methods=["GET"]),
+    Route(path="/delegate/", endpoint=post_delegate, methods=["POST"]),
+    Route(path="/undelegate/", endpoint=post_undelegate, methods=["POST"]),
 ]

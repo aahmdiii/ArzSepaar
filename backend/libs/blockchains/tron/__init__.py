@@ -333,3 +333,41 @@ class TronAdapter(BlockchainAdapterInterface):
         )
 
         return block
+
+    async def delegate(self, sender: str, receiver: str, amount: int, priv_key: str):
+        private_key_obj = PrivateKey.fromhex(hex_str=priv_key)
+        tx = self.client.trx.delegate_resource(
+            owner=sender,
+            receiver=receiver,
+            balance=amount,
+            resource="ENERGY",
+        )
+        txn = (
+            tx.build()
+            .sign(private_key_obj)
+            .broadcast()
+            .wait()
+        )
+
+        tx_hash = txn["id"]
+
+        return tx_hash
+
+    async def undelegate(self, sender: str, receiver: str, amount: int, priv_key: str):
+        private_key_obj = PrivateKey.fromhex(hex_str=priv_key)
+        tx = self.client.trx.undelegate_resource(
+            owner=sender,
+            receiver=receiver,
+            balance=amount,
+            resource="ENERGY",
+        )
+        txn = (
+            tx.build()
+            .sign(private_key_obj)
+            .broadcast()
+            .wait()
+        )
+
+        tx_hash = txn["id"]
+
+        return tx_hash
