@@ -109,20 +109,10 @@ class Cipher:
 
         return self.decrypt(encrypted_text_without_prefix)
 
-    def sign(self, data: str) -> str:
-        data_bytes = data.encode()
-        sign_bytes = self.private_key.sign(
-            data=data_bytes,
-            padding=padding.PSS(
-                mgf=padding.MGF1(hashes.SHA256()),
-                salt_length=padding.PSS.MAX_LENGTH,
-
-            ),
-            algorithm=hashes.SHA256(),
-        )
-        sign = base64.b64encode(sign_bytes).decode()
-
-        return sign
+    @staticmethod
+    def sign(data: str, hmac_key: str) -> str:
+        m = hmac.new(hmac_key.encode("utf-8"), data.encode("utf-8"), hashlib.sha1)
+        return m.hexdigest()
 
     @staticmethod
     def verify(hmac_key: str, data: bytes, provided_hmac: str) -> bool:

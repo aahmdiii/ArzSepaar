@@ -32,3 +32,7 @@ class ModelWithPasswordSerializer(ModelSerializer):
 
 def random_reference():
     return secrets.token_hex(5)
+
+
+def random_hmac_secret():
+    return secrets.token_hex(16)

@@ -5,7 +5,7 @@ from backend.libs.cipher import Cipher
 from backend.libs.log import log
 from backend.libs.networks.http import HttpClient
 from backend.libs.rabbit import RabbitAdapter
-from backend.srvs.hooker.settings import PRIVATE_KEY, QUEUE, RABBIT_URL
+from backend.srvs.hooker.settings import QUEUE, RABBIT_URL
 
 client = HttpClient(
     headers={
@@ -16,15 +16,15 @@ queue = RabbitAdapter(
     url=RABBIT_URL,
     queue=QUEUE,
 )
-cipher = Cipher(private_key=PRIVATE_KEY)
 
 
 def hooker(hook: dict):
     for _ in range(3):
         try:
             data = json.dumps(hook["payment"])
-            sign = cipher.sign(data)
-            client.post(url=hook["url"], data=data, headers={"X-Sign": sign})
+            hmac_secret = json.dumps(hook["hmac_secret"])
+            signature = Cipher.sign(data, hmac_secret)
+            client.post(url=hook["url"], data=data, headers={"X-Signature": signature})
 
             log.info("done!")
             break

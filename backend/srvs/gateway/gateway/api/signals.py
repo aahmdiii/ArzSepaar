@@ -27,6 +27,7 @@ def publish_payment_hook(sender: Payment, instance, **kwargs):
     hook = {
         "url": shop.webhook_url,
         "payment": serializer.data,
+        "hmac_secret": shop.owner.hmac_secret,
     }
 
     hooker.publish_hook(hook)

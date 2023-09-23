@@ -92,7 +92,10 @@ from backend.srvs.gateway.gateway.api.settings import (
     RABBIT_URL,
     ROUND_DECIMAL,
 )
-from backend.srvs.gateway.gateway.api.utils import random_reference
+from backend.srvs.gateway.gateway.api.utils import (
+    random_hmac_secret,
+    random_reference,
+)
 from backend.types import (
     HeightTransaction,
     WithdrawTransaction,
@@ -232,6 +235,7 @@ class User(AbstractUser):
         default=Status.NEW,
         db_index=True,
     )
+    hmac_secret: CharField[str] = CharField(default=random_hmac_secret, max_length=32)
 
     @property
     def standard_status(self) -> str:
