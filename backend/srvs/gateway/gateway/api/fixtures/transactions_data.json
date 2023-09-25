@@ -18,8 +18,7 @@
       "method": 1,
       "confirmed_at": "2023-07-12T13:50:30.549Z",
       "rejected_at": null,
-      "status": 12,
-      "type": 1
+      "status": 12
     }
   },
   {
@@ -41,8 +40,7 @@
       "method": 1,
       "confirmed_at": "2023-07-13T07:37:31.869Z",
       "rejected_at": null,
-      "status": 12,
-      "type": 1
+      "status": 12
     }
   },
   {
@@ -64,8 +62,7 @@
       "method": 1,
       "confirmed_at": "2023-07-13T10:08:39.173Z",
       "rejected_at": "2023-06-28T18:17:04.522Z",
-      "status": 6,
-      "type": 1
+      "status": 6
     }
   },
   {
@@ -87,8 +84,7 @@
       "method": 1,
       "confirmed_at": "2023-07-13T13:45:37.037Z",
       "rejected_at": null,
-      "status": 5,
-      "type": 1
+      "status": 5
     }
   },
   {
@@ -110,8 +106,7 @@
       "method": 1,
       "confirmed_at": "2023-07-13T08:53:47.335Z",
       "rejected_at": null,
-      "status": 12,
-      "type": 1
+      "status": 12
     }
   },
   {
@@ -133,8 +128,7 @@
       "method": 1,
       "confirmed_at": "2023-07-13T08:58:44.634Z",
       "rejected_at": null,
-      "status": 5,
-      "type": 1
+      "status": 5
     }
   },
   {
@@ -156,8 +150,7 @@
       "method": 1,
       "confirmed_at": "2023-07-12T13:25:24.238Z",
       "rejected_at": null,
-      "status": 12,
-      "type": 1
+      "status": 12
     }
   },
   {
@@ -179,8 +172,7 @@
       "method": 1,
       "confirmed_at": "2023-07-13T08:19:50.631Z",
       "rejected_at": null,
-      "status": 12,
-      "type": 1
+      "status": 12
     }
   },
   {
@@ -202,8 +194,7 @@
       "method": 1,
       "confirmed_at": null,
       "rejected_at": null,
-      "status": 4,
-      "type": 1
+      "status": 4
     }
   },
   {
@@ -225,8 +216,7 @@
       "method": 1,
       "confirmed_at": "2023-07-12T13:35:40.604Z",
       "rejected_at": null,
-      "status": 12,
-      "type": 1
+      "status": 12
     }
   },
   {
@@ -248,8 +238,7 @@
       "method": 1,
       "confirmed_at": "2023-07-13T15:23:55.365Z",
       "rejected_at": null,
-      "status": 5,
-      "type": 1
+      "status": 5
     }
   },
   {
@@ -271,8 +260,7 @@
       "method": 1,
       "confirmed_at": null,
       "rejected_at": null,
-      "status": 2,
-      "type": 1
+      "status": 2
     }
   },
   {
@@ -294,8 +282,7 @@
       "method": 1,
       "confirmed_at": "2023-07-13T14:46:44.122Z",
       "rejected_at": null,
-      "status": 12,
-      "type": 1
+      "status": 12
     }
   },
   {
@@ -317,8 +304,7 @@
       "method": 1,
       "confirmed_at": "2023-07-15T08:53:20.942Z",
       "rejected_at": null,
-      "status": 12,
-      "type": 1
+      "status": 12
     }
   },
   {
@@ -340,8 +326,7 @@
       "method": 1,
       "confirmed_at": "2023-09-15T23:10:38.423Z",
       "rejected_at": null,
-      "status": 5,
-      "type": 10
+      "status": 5
     }
   },
   {
@@ -664,7 +649,8 @@
       "commission_paid_by_user": true,
       "due_date": "2023-07-10T13:57:49.294Z",
       "address": "TA3yEWUpe34QdDXtc5A9u1DozU7UtwpfDa",
-      "rate": "1.000000"
+      "rate": "1.000000",
+      "type": 1
     }
   },
   {
@@ -679,7 +665,8 @@
       "commission_paid_by_user": true,
       "due_date": "2023-07-12T17:41:49.505Z",
       "address": "TVJ4JYXkW8xLubz4NLFX96rYE5sTTfbpN1",
-      "rate": "1.000000"
+      "rate": "1.000000",
+      "type": 1
     }
   },
   {
@@ -694,7 +681,8 @@
       "commission_paid_by_user": false,
       "due_date": "2023-03-14T17:11:48Z",
       "address": "bc1qqn6lw7krx6n2rt3fh4ygav36jx52j3erfmagl8",
-      "rate": "0.000039"
+      "rate": "0.000039",
+      "type": 1
     }
   },
   {
@@ -709,7 +697,8 @@
       "commission_paid_by_user": false,
       "due_date": "2023-04-04T07:40:33Z",
       "address": "0x9d18Db557577eBc4864e99cD2dA6F97848C4Bb15",
-      "rate": "1.000587"
+      "rate": "1.000587",
+      "type": 1
     }
   },
   {
@@ -724,7 +713,8 @@
       "commission_paid_by_user": false,
       "due_date": "2023-04-22T20:57:43.497Z",
       "address": "0x2149C5c6501Ac9B32B5130918Ab1A7297BA17B2D",
-      "rate": "0.999846"
+      "rate": "0.999846",
+      "type": 1
     }
   },
   {
@@ -739,7 +729,8 @@
       "commission_paid_by_user": true,
       "due_date": "2023-07-12T14:00:59.463Z",
       "address": "TDbDK72yxJ9LW29NdCuR2DFSYErnJDGw6D",
-      "rate": "1.000000"
+      "rate": "1.000000",
+      "type": 1
     }
   },
   {
@@ -754,7 +745,8 @@
       "commission_paid_by_user": true,
       "due_date": "2023-07-08T22:41:05.443Z",
       "address": "TPquarDkDPfbfwXmQ95AfjxCtvGkGrstRQ",
-      "rate": "1.000000"
+      "rate": "1.000000",
+      "type": 1
     }
   },
   {
@@ -769,7 +761,8 @@
       "commission_paid_by_user": false,
       "due_date": "2023-06-22T23:23:01.192Z",
       "address": "TMA238oCjzDbRCQoZf2amhhao77z199qXP",
-      "rate": "1.000000"
+      "rate": "1.000000",
+      "type": 1
     }
   },
   {
@@ -784,7 +777,8 @@
       "commission_paid_by_user": false,
       "due_date": "2023-03-18T21:16:27.892Z",
       "address": "0xCDB9e4F7Ee7BF85D8348039F84319d8B4E0d096B",
-      "rate": "0.000558"
+      "rate": "0.000558",
+      "type": 1
     }
   },
   {
@@ -799,7 +793,8 @@
       "commission_paid_by_user": false,
       "due_date": "2023-06-30T20:46:40.303Z",
       "address": "TYN7arWQ4KjNJJCUwbhjDbxojDQnFbKyvX",
-      "rate": "1.000000"
+      "rate": "1.000000",
+      "type": 1
     }
   },
   {
@@ -814,7 +809,8 @@
       "commission_paid_by_user": false,
       "due_date": "2023-06-22T14:01:44.261Z",
       "address": "TWZUxykgFcXuh3SGuTwzDbbiffFQeA5wGQ",
-      "rate": "1.000000"
+      "rate": "1.000000",
+      "type": 1
     }
   },
   {
@@ -829,7 +825,8 @@
       "commission_paid_by_user": true,
       "due_date": "2023-07-28T14:26:38.724Z",
       "address": "TV5hKD2mkgMDMKQnbnGccWWAB1hGuQbj2g",
-      "rate": "1.000000"
+      "rate": "1.000000",
+      "type": 1
     }
   },
   {
@@ -844,7 +841,8 @@
       "commission_paid_by_user": false,
       "due_date": "2023-03-22T11:11:03.551Z",
       "address": "0xd61401716b93f882A2A9B5278C34A814526f673A",
-      "rate": "0.002994"
+      "rate": "0.002994",
+      "type": 1
     }
   },
   {
@@ -859,7 +857,8 @@
       "commission_paid_by_user": true,
       "due_date": "2023-09-15T23:21:47.734Z",
       "address": "0x10747956085aAEA5f40328C890A54d8F220C593c",
-      "rate": null
+      "rate": null,
+      "type": 5
     }
   },
   {
@@ -874,7 +873,8 @@
       "commission_paid_by_user": true,
       "due_date": "2023-07-13T18:19:53.173Z",
       "address": "THsGW5xHSBSp9oJwJ7P3Wo5CzPkbgLFw34",
-      "rate": "1.000000"
+      "rate": "1.000000",
+      "type": 1
     }
   },
   {
