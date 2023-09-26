@@ -26,6 +26,9 @@ from backend.srvs.gateway.gateway.api.views import (
     PublicInvoiceViewSet,
     PublicPaymentViewSet,
     PublicShopViewSet,
+    SelfDailyCurrenciesDepositViewSet,
+    SelfDailyDepositViewSet,
+    SelfMonthlyDepositViewSet,
     SelfSessionViewSet,
     SelfShopViewSet,
     SelfUserViewSet,
@@ -74,6 +77,13 @@ if DEBUG:
 self_router.register(r"profile", SelfUserViewSet, basename="self_profile")
 self_router.register(r"sessions", SelfSessionViewSet, basename="self_sessions")
 self_router.register(r"shops", SelfShopViewSet, basename="self_shops")
+self_router.register(
+    r"daily-currencies-deposits",
+    SelfDailyCurrenciesDepositViewSet,
+    basename="self_daily_currencies_deposits",
+)
+self_router.register(r"daily-deposits", SelfDailyDepositViewSet, basename="self_daily_deposits")
+self_router.register(r"monthly-deposits", SelfMonthlyDepositViewSet, basename="self_monthly_deposits")
 
 provider_router.register("invoices", ProviderInvoiceViewSet, basename="provider_invoices")
 provider_router.register("networks", ProviderNetworkViewSet, basename="provider_networks")

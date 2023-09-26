@@ -17,6 +17,7 @@ from django.contrib.auth.models import AbstractUser
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import (
     IntegrityError,
+    connection,
     transaction as db_transaction,
 )
 from django.db.models import (
@@ -26,6 +27,7 @@ from django.db.models import (
     CharField,
     CheckConstraint,
     Count,
+    DateField,
     DateTimeField,
     DecimalField,
     F,
@@ -53,6 +55,7 @@ from django.db.models.expressions import CombinedExpression
 from django.db.models.functions import Coalesce, Lower, Trunc
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
+from django_db_views.db_view import DBView
 
 from backend.clients.binance import AsyncBinanceClient, BinanceClient
 from backend.clients.blockchain import AsyncBlockchainClient, BlockchainClient
@@ -682,6 +685,26 @@ class Shop(BaseAbstractModel):
         internal_txs_grouped_by = internal_txs_grouped_by.order_by("-balance")
         return internal_txs_grouped_by
 
+    def save(self, *args, **kwargs) -> None:
+        adding = self._state.adding
+
+        if adding:
+            shops_count = self.owner.shops.count()
+            if shops_count + 1 > MAX_NUM_SHOPS:
+                raise TooManyShops(detail=f"You have created {shops_count} shops. Can not create more.")
+
+        if adding:
+            with db_transaction.atomic():
+                super().save(*args, **kwargs)
+                for currency in Currency.objects.all():
+                    ShopCurrency.objects.create(
+                        shop=self,
+                        currency=currency,
+                    )
+            return
+
+        super().save(*args, **kwargs)
+
     def balance(self, currency: Currency) -> int:
         internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
             shop=self.id,
@@ -742,7 +765,7 @@ class Shop(BaseAbstractModel):
 
         return internal_txs_grouped_by.first().get("balance")
 
-    def get_total_invoices_per_interval(
+    def get_total_deposits_per_interval(
         self,
         since: date,
         until: date,
@@ -772,15 +795,15 @@ class Shop(BaseAbstractModel):
 
         return internal_txs
 
-    def get_total_invoices_summary(self) -> dict:
+    def get_total_deposits_summary(self) -> dict:
         result = {
-            "all_time": self._get_total_invoices_all_time(),
+            "all_time": self._get_total_deposits_all_time(),
         }
 
         today = timezone.now().date()
         last_month_beginning = today - timedelta(days=30)
 
-        invoices = self.get_total_invoices_per_interval(last_month_beginning, today)
+        invoices = self.get_total_deposits_per_interval(last_month_beginning, today)
 
         # last month
         last_month_aggregated = invoices.aggregate(total_sum=Sum("sum"))
@@ -806,7 +829,7 @@ class Shop(BaseAbstractModel):
 
         return result
 
-    def _get_total_invoices_all_time(self) -> float:
+    def _get_total_deposits_all_time(self) -> float:
         internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
             shop=self.id,
             transaction_request__payment__isnull=False,
@@ -826,65 +849,6 @@ class Shop(BaseAbstractModel):
             total_sum = internal_txs_grouped_by["sum"]
 
         return total_sum
-
-    def get_total_invoices_currency(
-        self,
-        since: date,
-        until: date,
-    ) -> QuerySet[Invoice]:
-        internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
-            shop=self.id,
-            type=InternalTransaction.Type.Deposit,
-            transaction_request__payment__isnull=False,
-        )
-
-        internal_txs = internal_txs.annotate(
-            date=Trunc("created_at", "day"),
-        ).filter(
-            date__gte=since,
-            date__lte=until,
-        ).annotate(
-            estimated_value=InternalTransaction.estimated_value_calculator(),
-        ).values(
-            "currency__name",
-        ).annotate(
-            sum=Sum("estimated_value"),
-        )
-
-        total = 0
-        invoices_total = internal_txs.aggregate(total_value=Sum("sum"))
-        if invoices_total["total_value"]:
-            total = invoices_total["total_value"]
-
-        invoices_annotated = internal_txs.annotate(
-            percentage=(
-                (F("sum") * Value(99.99, output_field=DecimalField())) /
-                Value(total, output_field=DecimalField())
-            ),
-        )
-        invoices_annotated = invoices_annotated.order_by("-percentage")
-
-        return invoices_annotated
-
-    def save(self, *args, **kwargs) -> None:
-        adding = self._state.adding
-
-        if adding:
-            shops_count = self.owner.shops.count()
-            if shops_count + 1 > MAX_NUM_SHOPS:
-                raise TooManyShops(detail=f"You have created {shops_count} shops. Can not create more.")
-
-        if adding:
-            with db_transaction.atomic():
-                super().save(*args, **kwargs)
-                for currency in Currency.objects.all():
-                    ShopCurrency.objects.create(
-                        shop=self,
-                        currency=currency,
-                    )
-            return
-
-        super().save(*args, **kwargs)
 
     def affiliate_total(self) -> [float, int]:
         internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
@@ -2812,5 +2776,153 @@ class InternalTransaction(BaseAbstractModel):
             total = internal_txs_grouped_by["total"]
 
         return total
+
+
+class DailyCurrencyDepositDBView(DBView):
+    created_at = DateField(primary_key=True)
+    currency_name = CharField()
+    shop = ForeignKey(
+        Shop,
+        on_delete=RESTRICT,
+    )
+    owner = ForeignKey(
+        User,
+        on_delete=RESTRICT,
+    )
+    value = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+    )
+
+    @staticmethod
+    def view_definition():
+        internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
+            type=InternalTransaction.Type.Deposit,
+            transaction_request__payment__isnull=False,
+        )
+
+        internal_txs = internal_txs.annotate(
+            date=Trunc("created_at", "day"),
+            estimated_value=InternalTransaction.estimated_value_calculator(),
+            owner_id=F("shop__owner"),
+        ).values(
+            "currency__name",
+            "date",
+            "shop",
+            "owner_id",
+        ).annotate(
+            value=Sum("estimated_value"),
+            created_at=F("date"),
+            currency_name=F("currency__name"),
+        ).order_by("-created_at")
+
+        return connection.cursor().mogrify(*internal_txs.query.sql_with_params()).decode()
+
+    class Meta:
+        managed = False
+
+    @staticmethod
+    def currencies_shares(queryset: QuerySet) -> QuerySet:
+        result = queryset.values(
+            "currency_name",
+        ).annotate(
+            amount=Sum("value", output_field=DecimalField()),
+        )
+
+        total = 0
+        invoices_total = result.aggregate(total_value=Sum("amount"))
+        if invoices_total["total_value"]:
+            total = invoices_total["total_value"]
+
+        result = result.annotate(
+            percentage=(
+                (F("amount") * Value(99.99, output_field=DecimalField())) /
+                Value(total, output_field=DecimalField())
+            ),
+        )
+
+        return result
+
+
+class DailyDepositDBView(DBView):
+    created_at = DateField(primary_key=True)
+    shop = ForeignKey(
+        Shop,
+        on_delete=RESTRICT,
+    )
+    owner = ForeignKey(
+        User,
+        on_delete=RESTRICT,
+    )
+    amount = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=PRICE_DECIMALS,
+    )
+
+    @staticmethod
+    def view_definition():
+        internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
+            type=InternalTransaction.Type.Deposit,
+            transaction_request__payment__isnull=False,
+        )
+
+        internal_txs = internal_txs.annotate(
+            date=Trunc("created_at", "day"),
+            estimated_value=InternalTransaction.estimated_value_calculator(),
+            owner_id=F("shop__owner"),
+        ).values(
+            "date",
+            "shop",
+        ).annotate(
+            amount=Sum("estimated_value"),
+            created_at=F("date"),
+            owner_id=F("owner_id"),
+        ).order_by("-created_at")
+
+        return connection.cursor().mogrify(*internal_txs.query.sql_with_params()).decode()
+
+    class Meta:
+        managed = False
+
+
+class MonthlyDepositDBView(DBView):
+    created_at = DateField(primary_key=True)
+    shop = ForeignKey(
+        Shop,
+        on_delete=RESTRICT,
+    )
+    owner = ForeignKey(
+        User,
+        on_delete=RESTRICT,
+    )
+    amount = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=PRICE_DECIMALS,
+    )
+
+    @staticmethod
+    def view_definition():
+        internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
+            type=InternalTransaction.Type.Deposit,
+            transaction_request__payment__isnull=False,
+        )
+
+        internal_txs = internal_txs.annotate(
+            date=Trunc("created_at", "month"),
+            estimated_value=InternalTransaction.estimated_value_calculator(),
+            owner_id=F("shop__owner"),
+        ).values(
+            "date",
+            "shop",
+        ).annotate(
+            amount=Sum("estimated_value"),
+            created_at=F("date"),
+            owner_id=F("owner_id"),
+        ).order_by("-created_at")
+
+        return connection.cursor().mogrify(*internal_txs.query.sql_with_params()).decode()
+
+    class Meta:
+        managed = False
 
 # endregion

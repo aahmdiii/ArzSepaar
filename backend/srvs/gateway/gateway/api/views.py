@@ -1,6 +1,3 @@
-import datetime
-from collections import OrderedDict
-from datetime import timedelta
 
 from django.core.management import call_command
 from django.db.models import (
@@ -57,7 +54,10 @@ from backend.srvs.gateway.gateway.api.models import (
     Coin,
     Conversion,
     Currency,
+    DailyCurrencyDepositDBView,
+    DailyDepositDBView,
     Invoice,
+    MonthlyDepositDBView,
     Network,
     Payment,
     ReferralLink,
@@ -108,11 +108,13 @@ from backend.srvs.gateway.gateway.api.serializers import (
     SelfAffiliateStatsSerializer,
     SelfAffiliationRequestWithdraw,
     SelfConversionSerializer,
+    SelfDailyDepositCurrencySerializer,
     SelfGeneratePaymentResponseSerializer,
     SelfGeneratePaymentSerializer,
     SelfGenerateReferralLinkSerializer,
     SelfInvoiceSerializer,
     SelfPaymentSerializer,
+    SelfPeriodicallyDepositSerializer,
     SelfReferralLinkSerializer,
     SelfRequestWithdraw,
     SelfShopBalanceSerializer,
@@ -120,12 +122,8 @@ from backend.srvs.gateway.gateway.api.serializers import (
     SelfShopCurrencySerializer,
     SelfShopEstimatedBalanceSerializer,
     SelfShopGenerateInvoiceSerializer,
-    SelfShopPerDayDateFilterSerializer,
-    SelfShopPerMonthDateFilterSerializer,
     SelfShopSerializer,
-    SelfShopTotalInvoicesCurrencyOutputSerializer,
     SelfShopTotalInvoicesDigestSerializer,
-    SelfShopTotalInvoicesPerDayOutputSerializer,
     SelfShopUpdateAutoConvertCurrencySerializer,
     SelfShopUpdateAutoConvertSerializer,
     SelfShopUpdateThresholdSerializer,
@@ -744,120 +742,15 @@ class SelfShopViewSet(
     @action(
         methods=["get"],
         detail=True,
-        url_path="total-invoices-per-day",
+        url_path="total-deposits-summary",
     )
-    def total_invoices_per_day(self, request: Request, pk=None) -> Response:
-        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
-
-        # Deserialize the input data
-        serializer = SelfShopPerDayDateFilterSerializer(data=request.query_params)
-        serializer.is_valid(raise_exception=True)
-
-        received_amounts = shop.get_total_invoices_per_interval(
-            since=serializer.validated_data["since"],
-            until=serializer.validated_data["until"],
-        )
-        result_serializer = SelfShopTotalInvoicesPerDayOutputSerializer(received_amounts, many=True)
-        result = result_serializer.data
-
-        for item in result:
-            item["date"] = datetime.datetime.strptime(item["date"], "%Y-%m-%dT%H:%M:%SZ").date()
-
-        date_range = []
-        current_date = serializer.validated_data["since"]
-
-        while current_date <= serializer.validated_data["until"]:
-            items = list(filter(lambda x: x["date"] == current_date, result))
-
-            if len(items) > 0:
-                date_range.append(items[0])
-            else:
-                ordered_dict = OrderedDict()
-                ordered_dict["date"] = current_date
-                ordered_dict["sum"] = 0
-                date_range.append(ordered_dict)
-
-            current_date += timedelta(days=1)
-
-        return Response(date_range)
-
-    @action(
-        methods=["get"],
-        detail=True,
-        url_path="total-invoices-per-month",
-    )
-    def total_invoices_per_month(self, request: Request, pk=None) -> Response:
-        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
-
-        # Deserialize the input data
-        serializer = SelfShopPerMonthDateFilterSerializer(data=request.query_params)
-        serializer.is_valid(raise_exception=True)
-
-        received_amounts = shop.get_total_invoices_per_interval(
-            since=serializer.validated_data["since"],
-            until=serializer.validated_data["until"],
-            interval="month",
-        )
-        result_serializer = SelfShopTotalInvoicesPerDayOutputSerializer(received_amounts, many=True)
-        result = result_serializer.data
-
-        for item in result:
-            item["date"] = datetime.datetime.strptime(item["date"], "%Y-%m-%dT%H:%M:%SZ").date()
-
-        date_range = []
-
-        if len(result):
-            current_date = min(serializer.validated_data["since"], result[0]["date"])
-        else:
-            current_date = serializer.validated_data["since"]
-        current_date = current_date.replace(day=1)
-
-        while current_date <= serializer.validated_data["until"]:
-            items = list(filter(lambda x: x["date"] == current_date, result))
-
-            if len(items) > 0:
-                date_range.append(items[0])
-            else:
-                ordered_dict = OrderedDict()
-                ordered_dict["date"] = current_date
-                ordered_dict["sum"] = 0
-                date_range.append(ordered_dict)
-
-            current_date = (current_date + timedelta(days=31)).replace(day=1)
-
-        return Response(date_range)
-
-    @action(
-        methods=["get"],
-        detail=True,
-        url_path="total-invoices-summary",
-    )
-    def total_invoices_summary(self, request: Request, pk=None) -> Response:
+    def total_deposits_summary(self, request: Request, pk=None) -> Response:
         _ = request
         del request
 
         shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
-        summary = shop.get_total_invoices_summary()
+        summary = shop.get_total_deposits_summary()
         result_serializer = SelfShopTotalInvoicesDigestSerializer(summary)
-        return Response(result_serializer.data)
-
-    @action(
-        methods=["get"],
-        detail=True,
-        url_path="total-invoices-currency",
-    )
-    def total_invoices_currency(self, request: Request, pk=None) -> Response:
-        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
-
-        # Deserialize the input data
-        serializer = SelfShopPerDayDateFilterSerializer(data=request.query_params)
-        serializer.is_valid(raise_exception=True)
-
-        received_amounts = shop.get_total_invoices_currency(
-            since=serializer.validated_data["since"],
-            until=serializer.validated_data["until"],
-        )
-        result_serializer = SelfShopTotalInvoicesCurrencyOutputSerializer(received_amounts, many=True)
         return Response(result_serializer.data)
 
     @action(
@@ -1479,6 +1372,77 @@ class SelfShopViewSet(
 
         serializer = SelfGeneratePaymentResponseSerializer(instance=payment)
         return Response(serializer.data)
+
+
+class SelfDailyCurrenciesDepositViewSet(
+    ListModelMixin,
+    GenericViewSet,
+):
+    permission_classes = [IsAuthenticated]
+    throttle_scope = "self"
+    serializer_class = SelfDailyDepositCurrencySerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "shop": ["exact"],
+        "created_at": ["gt", "lt"],
+    }
+    ordering_fields = ["created_at"]
+
+    def get_queryset(self) -> QuerySet:
+        user = self.request.user
+        queryset = DailyCurrencyDepositDBView.objects.filter(owner_id=user.id).all()
+        return queryset
+
+    def list(self, request: Request, **kwargs) -> Response:
+        filtered_qs: QuerySet = self.filter_queryset(self.get_queryset())
+
+        currencies_shares = DailyCurrencyDepositDBView.currencies_shares(filtered_qs)
+        currencies_shares = self.paginate_queryset(currencies_shares)
+        result_serializer = SelfDailyDepositCurrencySerializer(
+            currencies_shares,
+            many=True,
+        )
+        return self.get_paginated_response(result_serializer.data)
+
+
+class SelfDailyDepositViewSet(
+    ListModelMixin,
+    GenericViewSet,
+):
+    permission_classes = [IsAuthenticated]
+    throttle_scope = "self"
+    serializer_class = SelfPeriodicallyDepositSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "shop": ["exact"],
+        "created_at": ["gt", "lt"],
+    }
+    ordering_fields = ["created_at"]
+
+    def get_queryset(self) -> QuerySet:
+        user = self.request.user
+        queryset = DailyDepositDBView.objects.filter(owner_id=user.id).all()
+        return queryset
+
+
+class SelfMonthlyDepositViewSet(
+    ListModelMixin,
+    GenericViewSet,
+):
+    permission_classes = [IsAuthenticated]
+    throttle_scope = "self"
+    serializer_class = SelfPeriodicallyDepositSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "shop": ["exact"],
+        "created_at": ["gt", "lt"],
+    }
+    ordering_fields = ["created_at"]
+
+    def get_queryset(self) -> QuerySet:
+        user = self.request.user
+        queryset = MonthlyDepositDBView.objects.filter(owner_id=user.id).all()
+        return queryset
 
 
 # endregion

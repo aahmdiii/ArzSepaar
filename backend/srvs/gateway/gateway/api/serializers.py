@@ -1111,4 +1111,24 @@ class SelfGenerateReferralLinkSerializer(ModelSerializer):
         validated_data["shop"] = self.context["shop"]
         return ReferralLink.objects.create(**validated_data)
 
+
+class SelfDailyDepositCurrencySerializer(Serializer):
+    currency_name = CharField()
+    amount = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=2,
+    )
+    percentage = DecimalField(
+        max_digits=5,
+        decimal_places=2,
+    )
+
+
+class SelfPeriodicallyDepositSerializer(Serializer):
+    created_at = DateTimeField()
+    amount = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=2,
+    )
+
 # endregion
