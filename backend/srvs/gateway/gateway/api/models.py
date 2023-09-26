@@ -72,6 +72,7 @@ from backend.srvs.gateway.gateway.api.exceptions import (
     MultipleDeposit,
     PaymentNotConverted,
     ServiceUnavailable,
+    TooManyShops,
     TransferToBinanceNotFound,
     UnderMinimumAcceptedAmount,
 )
@@ -82,6 +83,7 @@ from backend.srvs.gateway.gateway.api.settings import (
     CRYPTO_MAX_DIGITS,
     FAKE_WALLET,
     INVOICE_EXPIRATION,
+    MAX_NUM_SHOPS,
     MIN_BANK_DEPOSIT_AMOUNT,
     MIN_CONVERTABLE_AMOUNT,
     MOCK_TRANSACTION_DELAYED_RATE,
@@ -244,6 +246,10 @@ class User(AbstractUser):
             if value == self.status:
                 return name.upper()
         return None
+
+    @property
+    def shops(self) -> ManyToManyField[list[Shop]]:
+        raise NotImplementedError
 
     def save(self, *args, **kwargs) -> None:
         self.username = self.email
@@ -862,6 +868,11 @@ class Shop(BaseAbstractModel):
 
     def save(self, *args, **kwargs) -> None:
         adding = self._state.adding
+
+        if adding:
+            shops_count = self.owner.shops.count()
+            if shops_count + 1 > MAX_NUM_SHOPS:
+                raise TooManyShops(detail=f"You have created {shops_count} shops. Can not create more.")
 
         if adding:
             with db_transaction.atomic():

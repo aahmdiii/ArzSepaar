@@ -138,3 +138,9 @@ class InvalidDecimals(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "invalid decimals"
     default_code = "invalid_decimals"
+
+
+class TooManyShops(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "too many shops created"
+    default_code = "too_many_shops"
