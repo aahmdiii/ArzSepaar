@@ -189,7 +189,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
         if not transaction["to"]:
             return None
 
-        if transaction["input"] == "0x":
+        if transaction["input"].hex() == "0x":
             return {
                 "hash": hash_,
                 "sender": Web3.to_checksum_address(transaction["from"]),
