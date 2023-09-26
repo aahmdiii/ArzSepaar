@@ -48,6 +48,15 @@ export default function AreaChart({ xAxis, yAxis }) {
         opacity: 0.15,
         border: [1, 'solid', '#65B567'],
       },
+      tooltip: {
+        formatter(params) {
+          return (
+            `<div style="padding: 0 40px 0 5px" >
+                <div style="font-size: 12px; font-weight: 500">${params.name}</div> <div style="font-size: 14px; font-weight: 600">${params.value} $</div>
+            </div>`
+          );
+        },
+      },
     }],
   };
   return (

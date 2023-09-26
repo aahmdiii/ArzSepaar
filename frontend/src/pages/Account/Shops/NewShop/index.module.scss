@@ -1,6 +1,6 @@
 @import "../../../../styles/variables/mixins";
 
-.title{
+.title {
   @include xLarge;
 
   text-align: left;
@@ -9,9 +9,9 @@
   color: var(--text-color);
 }
 
-.caption{
+.caption {
   @include smallMedium;
-
+  
   text-align: left;
   letter-spacing: 0;
   color: var(--panel-sidebar-header-color);

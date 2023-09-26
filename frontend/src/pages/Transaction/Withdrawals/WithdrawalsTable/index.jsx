@@ -20,7 +20,7 @@ const statusMode = {
 export default function TableDataWithdraw({ list }) {
   const { t } = useTranslation();
   const TABLE_HEAD = [
-    { id: 'reference', label: 'Reference', textAlign: 'center' },
+    { id: 'reference', label: 'Reference', textAlign: 'left' },
     { id: 'amount', label: `${t('global.amount')}`, textAlign: 'center' },
     { id: 'address', label: 'Address', textAlign: 'center' },
     { id: 'created-at', label: 'Created at', textAlign: 'center' },
@@ -29,7 +29,7 @@ export default function TableDataWithdraw({ list }) {
   ];
 
   const TABLE_HEAD_MOBILE = [
-    { id: 'amount', label: `${t('global.amount')}`, textAlign: 'center' },
+    { id: 'amount', label: `${t('global.amount')}`, textAlign: 'left' },
     { id: 'created-at', label: 'Created at', textAlign: 'center' },
     { id: 'status', label: 'Status', textAlign: 'center' },
   ];
@@ -55,7 +55,7 @@ export default function TableDataWithdraw({ list }) {
       {list ? (
         list.map((item) => (
           <TableRow key={item.id}>
-            <TableCell align="center" size="small" sx={{ display: isMobile ? 'none' : 'table-cell' }}>
+            <TableCell align="left" size="small" sx={{ display: isMobile ? 'none' : 'table-cell' }}>
               {validateString(item.reference)}
             </TableCell>
             <TableCell align="center" size="small">

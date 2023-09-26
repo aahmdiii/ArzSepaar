@@ -23,7 +23,6 @@ import BasicModal from '../../components/BasicModal';
 import CustomInput from '../../components/CustomInput/index';
 import InvoiceLink from '../InvoiceLink';
 import CreateInvoice from '../InvoiceLink/CreatInvoice/index';
-import { ReactComponent as NotFoundData } from '../../media/svg/not-found-data.svg';
 import { ReactComponent as ExportIcon } from '../../media/svg/green-download.svg';
 import ExportExcel from '../../components/ExportExcel';
 import ExportPdf from '../../components/ExportPdf';
@@ -475,18 +474,12 @@ export default function InvoiceTools() {
             />
             <div>
               {!loading && listTable?.data.count === 0 && (
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    flexDirection: 'column',
-                  }}
+                <Box
+                  textAlign="left"
+                  padding="0 0 20px 20px"
                 >
-                  <NotFoundData style={{ width: '25%' }} />
-                  <Typography>
-                    {t('global.NotFoundData')}
-                  </Typography>
-                </div>
+                  <Typography variant="xMedium" color="grayText.alpha">{t('global.noData')}</Typography>
+                </Box>
               )}
             </div>
           </StyledRoot>

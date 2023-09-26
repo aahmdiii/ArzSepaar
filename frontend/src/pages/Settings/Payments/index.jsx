@@ -2,10 +2,10 @@ import React, {
   useEffect,
   useState,
 } from 'react';
+import { Box, Divider, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { toast } from 'react-toastify';
-import styles from './index.module.scss';
 import ContainerBox from '../../../components/ContainerBox';
 import { IMG } from '../../../helpers/images';
 import RadioGroupSingleChoice from '../../../components/RadioGroupSingleChoice';
@@ -21,7 +21,6 @@ export default function PaymentsSettings() {
   const [change, setChanger] = useState(null);
   const [op, setOPaid] = useState(defaultShop.overpaid_threshold);
   const [up, setUPaid] = useState(defaultShop.underpaid_threshold);
-  let counter = 0;
   const { t } = useTranslation();
 
   const notify = (title = 'New invoice added', status = true) => {
@@ -103,7 +102,7 @@ export default function PaymentsSettings() {
   }, [defaultShop]);
 
   return (
-    <div className={styles.container}>
+    <Box fontSize="12px" fontWeight="600">
       <ContainerBox
         title={t('setting.paymentSettings')}
         subTitle={t('setting.chooseTypesOfNotifications')}
@@ -111,129 +110,141 @@ export default function PaymentsSettings() {
         subTitleLinkText={t('setting.setUpPaymentSettings')}
         id="paymentsSettings"
       >
-        <div className={styles.divider} />
-        <div className={styles.shopTitle}>
+        <Divider sx={{ width: 'calc(100% + 40px)', marginLeft: '-20px', marginBottom: '20px' }} />
+        <Typography variant="largeBold" color="grayText.primary">
           {t('setting.paymentMarkup')}
-        </div>
-        <div className={styles.dropDown}>
+        </Typography>
+        <Box sx={{ width: { xs: '70%', sm: '30%' }, marginTop: '10px', marginBottom: '10px' }}>
           <CustomSelect
             options={AMOUNT_THRESHOLD}
             value={op}
             onChange={(item) => { setOverPaid(item); }}
           />
-        </div>
-        <div className={styles.subTitle}>
+        </Box>
+        <Typography variant="xxSmallMedium" color="grayText.alpha">
           The amount can be from 0% to 10%. Put in the percentage including up to 2 decimal places.
-        </div>
-
-        <div className={styles.shopTitle}>
-          {t('setting.paymentCovering')}
-        </div>
-        <div className={styles.dropDown}>
-          <CustomSelect
-            options={AMOUNT_THRESHOLD}
-            value={up}
-            onChange={(item) => { setUnderPaid(item); }}
-          />
-        </div>
-        <div className={styles.subTitle}>
-          The amount can be from 0% to 10%. Put in the percentage including up to 2 decimal places.
-        </div>
+        </Typography>
+        <Box display="flex" flexDirection="column" mt="10px">
+          <Typography variant="largeBold" color="grayText.primary">
+            {t('setting.paymentCovering')}
+          </Typography>
+          <Box sx={{ width: { xs: '70%', sm: '30%' }, marginTop: '10px', marginBottom: '10px' }}>
+            <CustomSelect
+              options={AMOUNT_THRESHOLD}
+              value={up}
+              onChange={(item) => { setUnderPaid(item); }}
+            />
+          </Box>
+          <Typography variant="xxSmallMedium" color="grayText.alpha">
+            The amount can be from 0% to 10%. Put in the percentage
+            including up to 2 decimal places.
+          </Typography>
+        </Box>
       </ContainerBox>
 
       <ContainerBox
-        className={styles.commissionSection}
-        title={t('global.commission')}
-        subTitle={t('setting.payingServiceAndNetworkCommission')}
+        style={{ padding: '20px 0 0 0', breakAll: 'break-all' }}
+        title={<Typography variant="xLarge" color="grayText.primary" sx={{ padding: '20px' }}>{t('global.commission')}</Typography>}
+        subTitle={<Typography variant="smallMedium" color="grayText.swcondary" sx={{ padding: '20px 0 20px 20px' }}>{t('setting.payingServiceAndNetworkCommission')}</Typography>}
         subTitleLink="#"
         subTitleLinkText={t('setting.setUpThisFeature')}
         id="commission"
       >
-        <div className={styles.divider} />
-        <div className={styles.commissionTable}>
-          <div className={styles.tabsWrapper}>
+        <Divider sx={{ width: 'calc(100%)' }} />
+        <Box width="100%" display="flex" sx={{ flexFlow: 'column nowrap' }}>
+          <Box display="flex" sx={{ flexFlow: 'row nowrap' }} padding="1.8rem 1.2rem 1rem 1rem" alignItems="center" color="grayText.alpha">
             {
               tableHeads.map((item) => (
-                <div
-                  className={styles.tab}
+                <Box
+                  display="flex"
+                  flex="0.7"
+                  justifyContent="center"
+                  sx={{ ':first-child': { flex: '1' } }}
                   style={{ justifyContent: `${textJustifier(item.title)}` }}
                   key={Math.random()}
                 >
                   {item.title}
-                </div>
+                </Box>
               ))
             }
-          </div>
-          <div className={styles.contentWrapper}>
-            { currencyComList && currencyComList.map((row) => {
-              counter += 1;
-              return (
-                <div
-                  className={`${styles.row} ${counter % 2 !== 0 && styles.darkRow}`}
-                  key={Math.random()}
-                >
-                  {
-                    tableHeads.map((head) => (
-                      <div
-                        key={Math.random()}
-                        className={styles.data}
-                        style={{ justifyContent: `${textJustifier(head.title)}` }}
-                      >
-                        {
-                          head.field === 'currency_name' && (
-                            <>
-                              <img
-                                src={IMG[row.currency_name]}
-                                alt={row.currency_name}
-                                className={styles.coinIcon}
-                              />
-                              {row[head.field]}
-                            </>
-                          )
-                        }
-                        { head.field === 'commission' && (
-                        <RadioGroupSingleChoice
-                          list={[
-                            `${t('setting.shop')}`,
-                            `${t('setting.client')}`,
-                          ]}
-                          currencyName={row.currency_name}
-                          defaultChecked={row[`${head.field}_paid_by_user`]}
-                          setChanger={setChanger}
-                          currencyId={row.id}
-                          field={`${head.field}_paid_by_user`}
-                          currencies={currencies}
-                          setCurrencyComList={setCurrencyComList}
-                          statusCurrency="commission_paid_by_user"
-                          getCurrencies={getCurrencies}
-                        />
-                        )}
-                        { head.field === 'fee' && (
-                        <RadioGroupSingleChoice
-                          list={[
-                            `${t('setting.shop')}`,
-                            `${t('setting.client')}`,
-                          ]}
-                          currencyName={row.currency_name}
-                          defaultChecked={row[`${head.field}_paid_by_user`]}
-                          setChanger={setChanger}
-                          currencyId={row.id}
-                          field={`${head.field}_paid_by_user`}
-                          currencies={currencies}
-                          setCurrencyComList={setCurrencyComList}
-                          statusCurrency="fee_paid_by_user"
-                          getCurrencies={getCurrencies}
-                        />
-                        )}
-                      </div>
-                    ))
-                  }
-                </div>
-              );
-            })}
-          </div>
-        </div>
+          </Box>
+          { currencyComList && currencyComList.map((row, index) => (
+            <Box width="inherit" display="flex" sx={{ flexFlow: 'column nowrap', backgroundColor: index % 2 === 0 ? 'gray400.main' : 'white' }}>
+              <Box
+                display="flex"
+                sx={{ flexFlow: 'row nowrap' }}
+                flex="1"
+                justifyContent="center"
+                padding="0 10px"
+                height="42px"
+                key={Math.random()}
+              >
+                {
+                  tableHeads.map((head) => (
+                    <Box
+                      key={Math.random()}
+                      display="flex"
+                      flex="0.7"
+                      justifyContent="center"
+                      sx={{ ':first-child': { flex: '1' } }}
+                      padding="10px 5px"
+                      maxHeight="42px"
+                      style={{ justifyContent: `${textJustifier(head.title)}` }}
+                    >
+                      {
+                        head.field === 'currency_name' && (
+                          <>
+                            <img
+                              src={IMG[row.currency_name]}
+                              alt={row.currency_name}
+                              style={{ marginRight: '10px' }}
+                            />
+                            {row[head.field]}
+                          </>
+                        )
+                      }
+                      { head.field === 'commission' && (
+                      <RadioGroupSingleChoice
+                        list={[
+                          `${t('setting.shop')}`,
+                          `${t('setting.client')}`,
+                        ]}
+                        currencyName={row.currency_name}
+                        defaultChecked={row[`${head.field}_paid_by_user`]}
+                        setChanger={setChanger}
+                        currencyId={row.id}
+                        field={`${head.field}_paid_by_user`}
+                        currencies={currencies}
+                        setCurrencyComList={setCurrencyComList}
+                        statusCurrency="commission_paid_by_user"
+                        getCurrencies={getCurrencies}
+                      />
+                      )}
+                      { head.field === 'fee' && (
+                      <RadioGroupSingleChoice
+                        list={[
+                          `${t('setting.shop')}`,
+                          `${t('setting.client')}`,
+                        ]}
+                        currencyName={row.currency_name}
+                        defaultChecked={row[`${head.field}_paid_by_user`]}
+                        setChanger={setChanger}
+                        currencyId={row.id}
+                        field={`${head.field}_paid_by_user`}
+                        currencies={currencies}
+                        setCurrencyComList={setCurrencyComList}
+                        statusCurrency="fee_paid_by_user"
+                        getCurrencies={getCurrencies}
+                      />
+                      )}
+                    </Box>
+                  ))
+                }
+              </Box>
+            </Box>
+          ))}
+        </Box>
       </ContainerBox>
-    </div>
+    </Box>
   );
 }

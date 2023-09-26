@@ -143,7 +143,7 @@ export default function Withdrawal({ setOpenWithdrawal }) {
             <Typography variant="xLarge" color="grayText.primary">
               {t('global.withdrawal')}
             </Typography>
-            <Typography sx={{ mt: 1 }} variant="smallMedium" color="grayText.secondary">
+            <Typography sx={{ mt: 1, opacity: '0.6' }} variant="smallMedium" color="grayText.secondary">
               {t('wallet.withdrawYourMoney')}
             </Typography>
           </Box>

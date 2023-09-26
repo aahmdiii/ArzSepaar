@@ -7,9 +7,8 @@ import {
   Box,
   TextField,
 } from '@mui/material';
-import PropTypes from 'prop-types';
 import { toast } from 'react-toastify';
-import DropDownMenu from '../../Panel/PanelContent/DropDownMenu';
+import DropDownMenu from '../../../components/DropDownMenu';
 import SearchBox from '../../../components/SearchBox';
 import CheckBox from '../../../components/CheckBox';
 import CompletedImg from '../../../media/png/check-mark.png';
@@ -229,11 +228,3 @@ export default function CreateInvoice({ setOpen }) {
     </ContentPage>
   );
 }
-
-CreateInvoice.propTypes = {
-  setOpen: PropTypes.func,
-};
-
-CreateInvoice.defaultProps = {
-  setOpen: () => { },
-};

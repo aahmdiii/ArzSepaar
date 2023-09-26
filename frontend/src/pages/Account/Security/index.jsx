@@ -1,17 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
+  Box,
   Button,
-  CircularProgress,
+  CircularProgress, Divider,
   Stack,
   Typography,
 } from '@mui/material';
 import Pagination from '@mui/material/Pagination';
 import ContainerBox from '../../../components/ContainerBox';
 import Table from './Table';
-import styles from './index.module.scss';
+import { ContentPage } from '../../../components/Content';
 import { shopsApi } from '../../../services/_shops';
-import { ReactComponent as NotFoundData } from '../../../media/svg/not-found-data.svg';
 
 export default function Security() {
   const { t } = useTranslation();
@@ -64,27 +64,23 @@ export default function Security() {
           }
         </Button>
       </ContainerBox>
-      <div className={styles.sessions}>
+      <ContentPage>
         <ContainerBox
-          className={styles.container}
+          style={{ margin: '0', border: 'none' }}
           title={t('account.latestSessions')}
           subTitle={<div style={{ opacity: '0.6' }}>{t('account.seeAllTheLatestLogins')}</div>}
         />
-        <div className={styles.divider} />
+        <Divider />
         <Table list={getSessionsData?.data.results} />
         {getSessionsData?.data.count === 0 && !loading && (
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              flexDirection: 'column',
-            }}
+          <Box
+            textAlign="left"
+            padding="0 0 20px 20px"
           >
-            <NotFoundData style={{ width: '25%' }} />
-            <Typography>{t('global.NotFoundData')}</Typography>
-          </div>
+            <Typography variant="xMedium" color="grayText.alpha">{t('global.noData')}</Typography>
+          </Box>
         )}
-      </div>
+      </ContentPage>
       {getSessionsData?.data.count > 0 && !loading && (
         <Stack padding="10px">
           <Pagination

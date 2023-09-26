@@ -8,7 +8,7 @@ import {
   Button,
   Box,
 } from '@mui/material';
-import Modals from "../../pages/Panel/Modal";
+import Modals from "../Modal";
 import styles from './index.module.scss';
 
 export default function DateRangePicker({

@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import {
-  Button, CircularProgress, Typography,
+  Box,
+  Button,
+  CircularProgress,
+  Typography,
 } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import PropTypes from 'prop-types';
@@ -10,8 +13,7 @@ import { setDefault, setShops } from '../../../../redux/app.slice';
 import 'react-toastify/dist/ReactToastify.min.css';
 import CompletedImg from '../../../../media/png/check-mark.png';
 import InputField from '../../../../components/InputField';
-import Modal from '../../../Panel/Modal';
-import styles from './index.module.scss';
+import Modal from '../../../../components/Modal';
 import { shopsApi } from '../../../../services/_shops';
 import UnCompletedImg from '../../../../media/png/uncheck-mark.png';
 
@@ -63,24 +65,29 @@ export default function ChangePassword({
         notify('Status changed successfully', true);
       },
       onError: (error) => {
-        notify(error.response.data.detail, false);
-        setLock(false);
+        if (error.response.data.detail) {
+          notify(error.response.data.detail, false);
+        } else {
+          Object.keys(error.response.data).forEach((key) => {
+            notify(`${key}: ${error.response.data[key][0]}`, false);
+          });
+        }
       },
     });
   };
 
   return (
-    <div>
-      <Modal
-        setModalOpen={setIsOpen}
-        open={open}
-        handleClose={() => setIsOpen(false)}
-      >
-        <div>
-          <div className={styles.title}>{changeName ? `${t('account.editShop')}` : `${t('account.enterPassword')}`}</div>
-          <div className={styles.caption}>{t('global.NewShopWillBeAdded')}</div>
-          {changeName && <InputField value={shopName} setValue={setShopName} style={{ marginBottom: 7 }} placeholder={t('account.yourShopName')} />}
-          <InputField value={shopPassword} setValue={setShopPassword} placeholder={t('global.currentPassword')} isPassword />
+    <Modal
+      setModalOpen={setIsOpen}
+      open={open}
+      handleClose={() => setIsOpen(false)}
+    >
+      <Box display="flex" flexDirection="column">
+        <Typography variant="xLarge" textAlign="left" color="grayText.primary" mb="10px" letterSpacing="0">{changeName ? `${t('account.editShop')}` : `${t('account.enterPassword')}`}</Typography>
+        <Typography variant="smallMedium" color="grayText.secondary" mb="20px" textAlign="left" sx={{ opacity: '0.6' }}>{t('global.NewShopWillBeAdded')}</Typography>
+        {changeName && <InputField value={shopName} setValue={setShopName} style={{ marginBottom: 7 }} placeholder={t('account.yourShopName')} />}
+        <InputField value={shopPassword} setValue={setShopPassword} placeholder={t('global.currentPassword')} isPassword />
+        <Box>
           <Button variant="contained" color="greenBtn" onClick={onStatusChange} disabled={updateLoading}>
             {
               updateLoading
@@ -92,9 +99,9 @@ export default function ChangePassword({
                 )
             }
           </Button>
-        </div>
-      </Modal>
-    </div>
+        </Box>
+      </Box>
+    </Modal>
   );
 }
 

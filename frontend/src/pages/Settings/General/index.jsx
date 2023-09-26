@@ -1,8 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
+  Box,
   Button,
   CircularProgress,
+  Divider,
   TextField,
   Typography,
 } from '@mui/material';
@@ -14,12 +16,11 @@ import InCompletedImg from '../../../media/png/uncheck-mark.png';
 import 'react-toastify/dist/ReactToastify.min.css';
 import ContainerBox from '../../../components/ContainerBox';
 import WithInputPopup from './WithInputPopup';
-import styles from './index.module.scss';
 import ChangePassword from './ChangePassword';
 import { ReactComponent as CopyIcon } from '../../../media/svg/copyMini.svg';
-import DropDownMenu from '../../Panel/PanelContent/DropDownMenu';
+import DropDownMenu from '../../../components/DropDownMenu';
 import { shopsApi } from '../../../services/_shops';
-import AlertPopup from '../../Account/General/AlertPopup';
+import AlertPopup from './AlertPopup';
 import Description from '../../../components/Description';
 
 export default function GeneralSettings() {
@@ -85,83 +86,100 @@ export default function GeneralSettings() {
     });
   };
   return (
-    <div>
+    <Box>
       <ContainerBox
         title={t('setting.shopSettings')}
-        subTitle={t('setting.changeYourShopName')}
+        subTitle={<Typography variant="smallMedium" color="grayText.secondary" sx={{ opacity: '0.6' }}>{t('setting.changeYourShopName')}</Typography>}
         id="general"
       >
-        <div className={styles.divider} />
-        <div className={styles.shopTitle}>{t('global.shopName')}</div>
-        <div className={styles.shopCaption}>
-          {t('setting.nameShownInYourAccount')}
-        </div>
-        <div
-          className={`${styles.title} 
-           ${!defaultShop.active && styles.disabledTitle}`}
-        >
-          {defaultShop.name}
-        </div>
-        <Button
-          variant="text"
-          size="small"
-          onClick={() => changeStatus(defaultShop, true)}
-          id="shopNameEdit"
-        >
-          {t('global.edit')}
-        </Button>
-        <div className={styles.shopTitle}>{t('setting.callbackURL')}</div>
-        <div className={styles.shopCaption}>
-          {t('setting.URLWillBeCalled')}
-        </div>
-        <div className={styles.callBack}>
-          <TextField variant="filled" disableUnderline disabled label={t('setting.callbackURL')} value={defaultShop?.webhook_url} />
-        </div>
-        <Button
-          variant="text"
-          size="small"
-          onClick={() => setUrlPopup(true)}
-          id="callbackEdit"
-        >
-          {t('global.edit')}
-        </Button>
+        <Divider sx={{ width: 'calc(100% + 40px)', marginLeft: '-20px', marginBottom: '20px' }} />
+        <Box display="flex" flexDirection="column">
+          <Typography variant="largeBold" color="grayText.primary" sx={{ marginBottom: '7px' }}>{t('global.shopName')}</Typography>
+          <Typography variant="smallMedium" color="grayText.secondary" mb="20px" textAlign="left" sx={{ opacity: '0.6' }}>
+            {t('setting.nameShownInYourAccount')}
+          </Typography>
+        </Box>
+        <Box display="flex" flexDirection="column" mb="20px">
+          <Typography
+            variant="xLarge"
+            color="greenBtn.main"
+            alignItems="left"
+            sx={{ marginBottom: '11px' }}
+            style={!defaultShop.active ? { color: '#94a3b8' } : {}}
+          >
+            {defaultShop.name}
+          </Typography>
+          <Box>
+            <Button
+              variant="text"
+              size="small"
+              onClick={() => changeStatus(defaultShop, true)}
+              id="shopNameEdit"
+            >
+              {t('global.edit')}
+            </Button>
+          </Box>
+        </Box>
+        <Box display="flex" flexDirection="column">
+          <Typography variant="largeBold" color="grayText.primary" sx={{ marginBottom: '7px' }}>{t('setting.callbackURL')}</Typography>
+          <Typography variant="smallMedium" color="grayText.secondary" mb="20px" textAlign="left" sx={{ opacity: '0.6' }}>
+            {t('setting.URLWillBeCalled')}
+          </Typography>
+          <Box mb="12px" sx={{ width: { xs: '90%', sm: '60%' } }}>
+            <TextField variant="filled" disableUnderline disabled label={t('setting.callbackURL')} value={defaultShop?.webhook_url} />
+          </Box>
+          <Button
+            variant="text"
+            size="small"
+            onClick={() => setUrlPopup(true)}
+            id="callbackEdit"
+          >
+            {t('global.edit')}
+          </Button>
+        </Box>
       </ContainerBox>
       <ContainerBox
         title={t('setting.defaultCurrency')}
-        subTitle={t('setting.usedToShowPrices')}
+        subTitle={<Typography variant="smallMedium" color="grayText.secondary" sx={{ opacity: '0.6' }}>{t('setting.usedToShowPrices')}</Typography>}
         id="shopCurrency"
       >
-        <div className={styles.defaultCurrencyDropDownContainer}>
+        <Box sx={{ width: { xs: '90%', sm: '20%' } }}>
           <DropDownMenu itemsList={fiat} dispatch={() => ('moz')} />
-        </div>
+        </Box>
       </ContainerBox>
       <ContainerBox
         title={t('setting.shopSettings')}
-        subTitle={t('setting.findYourShopID')}
+        subTitle={<Typography variant="smallMedium" color="grayText.secondary">{t('setting.findYourShopID')}</Typography>}
         subTitleLinkText={t('setting.setUpPayments')}
         id="shopId"
       >
-        <div className={styles.divider} />
-        <div className={styles.shopTitle}>
+        <Divider sx={{ width: 'calc(100% + 40px)', marginLeft: '-20px', marginBottom: '20px' }} />
+        <Typography variant="largeBold" color="grayText.primary" sx={{ marginBottom: '7px' }}>
           {t('setting.shopID')}
-        </div>
-        <button
-          type="button"
-          className={styles.shopID}
+        </Typography>
+        <Button
+          sx={{
+            margin: '5px 0 11px 0',
+            textAlign: 'left',
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            padding: '0',
+          }}
           onClick={() => copyToClipboard(defaultShop.id, 'Shop ID')}
         >
-          {defaultShop.id}
-          <CopyIcon className={styles.icon} height="20px" width="50px" opacity="0.5" />
-        </button>
-        <div className={styles.divider} />
-        <div className={styles.createAPIsection}>
-          <div className={styles.createAPIText}>
-            <div className={styles.shopTitle}>{t('setting.API')}</div>
+          <Typography color="greenBtn.main" sx={{ fontSize: { xs: '16px', sm: '24px' }, fontWeight: { xs: '600', sm: '700' }, wordBreak: 'break-all' }}>{defaultShop.id}</Typography>
+          <CopyIcon style={{ alignItems: 'center' }} height="20px" width="50px" opacity="0.5" />
+        </Button>
+        <Divider sx={{ width: 'calc(100% + 40px)', marginLeft: '-20px', marginBottom: '20px' }} />
+        <Box display="flex" alignItems="center" justifyContent="space-between">
+          <Box display="flex" width="75%" sx={{ flexFlow: 'column nowrap ' }}>
+            <Typography variant="largeBold" color="grayText.primary" sx={{ marginBottom: '7px' }}>{t('setting.API')}</Typography>
             <Description
               explain={t('setting.requiredToReceiveUpdates')}
               help={t('setting.checkAPIDocumentation')}
             />
-          </div>
+          </Box>
           <Button
             variant="contained"
             size="medium"
@@ -176,17 +194,23 @@ export default function GeneralSettings() {
                 : <Typography>{t('setting.createNewKey')}</Typography>
             }
           </Button>
-        </div>
-        <button
-          type="button"
-          className={styles.shopID}
+        </Box>
+        <Button
+          sx={{
+            margin: '5px 0 11px 0',
+            textAlign: 'left',
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            padding: '0',
+          }}
           onClick={() => copyToClipboard(profile?.data[0].token, 'API Key')}
           id="apiKey"
         >
-          <span className={styles.api}>
+          <Typography color="greenBtn.main" sx={{ fontSize: { xs: '16px', sm: '24px' }, fontWeight: { xs: '600', sm: '700' }, wordBreak: 'break-all' }}>
             {profile?.data[0].token}
-          </span>
-        </button>
+          </Typography>
+        </Button>
         <Button
           variant="contained"
           size="medium"
@@ -235,6 +259,6 @@ export default function GeneralSettings() {
               defaultShop={defaultShop}
             />
             )}
-    </div>
+    </Box>
   );
 }

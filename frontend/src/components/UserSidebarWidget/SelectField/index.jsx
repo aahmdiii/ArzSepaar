@@ -1,7 +1,7 @@
 import React from 'react';
 import { BsChevronRight } from 'react-icons/bs';
 import { useTranslation } from 'react-i18next';
-import { PngImags } from '../../../../helpers/images';
+import { PngImags } from '../../../helpers/images';
 import styles from './index.module.scss';
 
 export default function SelectField(props) {

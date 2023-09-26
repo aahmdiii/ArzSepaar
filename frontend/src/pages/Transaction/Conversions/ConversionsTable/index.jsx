@@ -18,7 +18,7 @@ const statusMode = {
 };
 export default function TableDataConversions({ list }) {
   const TABLE_HEAD = [
-    { id: 'reference', label: 'Reference', textAlign: 'center' },
+    { id: 'reference', label: 'Reference', textAlign: 'left' },
     { id: 'amount', label: 'Amount from', textAlign: 'center' },
     { id: 'address', label: 'Amount to', textAlign: 'center' },
     { id: 'created-at', label: 'Created at', textAlign: 'center' },
@@ -27,7 +27,7 @@ export default function TableDataConversions({ list }) {
   ];
 
   const TABLE_HEAD_MOBILE = [
-    { id: 'address', label: 'Amount to', textAlign: 'center' },
+    { id: 'address', label: 'Amount to', textAlign: 'left' },
     { id: 'created-at', label: 'Created at', textAlign: 'center' },
     { id: 'status', label: 'Status', textAlign: 'center' },
   ];

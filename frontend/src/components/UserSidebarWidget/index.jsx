@@ -2,14 +2,14 @@ import React, { useState } from 'react';
 import PropType from 'prop-types';
 import { useSelector, useDispatch } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import { PngImags } from '../../../helpers/images';
-import { setDefault } from '../../../redux/app.slice';
-import Button from '../../../components/Button';
+import { PngImags } from '../../helpers/images';
+import { setDefault } from '../../redux/app.slice';
+import Button from '../Button';
 import Modal from '../Modal';
 import SelectField from './SelectField';
-import NewShop from '../NewShop';
+import NewShop from '../../pages/Account/Shops/NewShop';
 import styles from './index.module.scss';
-import { shopsApi } from '../../../services/_shops';
+import { shopsApi } from '../../services/_shops';
 
 export default function UserSidebarWidget({ mobile, classnames }) {
   const { t } = useTranslation();

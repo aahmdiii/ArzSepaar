@@ -8,7 +8,6 @@ import WithdrawalsFilter from './WithdrawalsFilter';
 import { shopsApi } from '../../../services/_shops';
 import TableDataWithdraw from './WithdrawalsTable';
 import { GeneralSettings } from '../../../configs/consts';
-import { ReactComponent as NotFoundData } from '../../../media/svg/not-found-data.svg';
 
 export default function Withdrawals() {
   const { t } = useTranslation();
@@ -152,16 +151,12 @@ export default function Withdrawals() {
       />
       <TableDataWithdraw list={getWithdrawals?.data.results} />
       {getWithdrawals?.data.count === 0 && !WithdrawLoading && (
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            flexDirection: 'column',
-          }}
+        <Box
+          textAlign="left"
+          padding="0 0 20px 20px"
         >
-          <NotFoundData style={{ width: '25%' }} />
-          <Typography>{t('global.NotFoundData')}</Typography>
-        </div>
+          <Typography variant="xMedium" color="grayText.alpha">{t('global.noData')}</Typography>
+        </Box>
       )}
       {getWithdrawals?.data.count > 0 && !WithdrawLoading && (
         <Stack padding="10px">

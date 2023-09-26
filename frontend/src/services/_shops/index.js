@@ -16,7 +16,7 @@ function urlServiceShops(endpoint) {
 }
 
 export const shopsApi = {
-  useGetShops: () => useMutation('getShops', () => API_SERVICE.get(GET_SHOPS), {
+  useGetShops: () => useMutation('getShops', ({ params } = {}) => API_SERVICE.get(GET_SHOPS, { params }), {
     onSuccess: (data) => data,
     onError: (error) => error,
   }),

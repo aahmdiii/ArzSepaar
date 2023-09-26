@@ -1,20 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Box } from '@mui/material';
 import { useSelector } from 'react-redux';
 import { toast } from 'react-toastify';
-import styles from './index.module.scss';
 import ContainerBox from '../../../components/ContainerBox';
-import Modal from '../../Panel/Modal';
-import InputField from '../../../components/InputField';
-import { IMG } from '../../../helpers/images';
-import { ReactComponent as MagSvg } from '../../../media/svg/magnifier.svg';
-import ClassicCheckBox from '../../../components/ClassicCheckBox';
 import ConfigContainer from './ConfigContainer';
 import { shopsApi } from '../../../services/_shops';
 
 export default function CoinSettings() {
   const { defaultShop } = useSelector((state) => state.app);
-  const [searchedData, setSearchedData] = useState();
   const [editIsOpen, setEditIsOpen] = useState(false);
   const [enables, setEnabled] = useState();
   const [pop] = useState(undefined);
@@ -80,9 +74,9 @@ export default function CoinSettings() {
   if (!pop && !stable && !other) return;
   // eslint-disable-next-line consistent-return
   return (
-    <div className={styles.container}>
+    <Box>
       <ContainerBox
-        className={styles.containerBoxOverwrite}
+        style={{ '& .div:nth-child(1)': { marginBottom: '0 !important' } }}
         subTitle={t('setting.youCanChooseTheCryptocurrencies')}
         subTitleLink="#"
         subTitleLinkText={t('setting.readHowToUseTheseSettings')}
@@ -113,63 +107,6 @@ export default function CoinSettings() {
           readOnly
         />
       )}
-      { (editIsOpen === true && pop) && (
-        <Modal
-          className={editIsOpen !== true ? styles.disabler : ''}
-          setIsOpen={setEditIsOpen}
-          minWidth={550}
-        >
-          <div>
-            <div className={styles.modalTitle}>Edit popular coins list</div>
-            <div className={styles.modalSubTitle}>
-              Choose what currencies will be shown as popular coins.
-            </div>
-            <div className={styles.textField}>
-              <MagSvg />
-              <InputField
-                className={styles.input}
-                placeholder="BTC, ETC. USDT..."
-                value={searchedData}
-                setValue={setSearchedData}
-              />
-            </div>
-            <div className={styles.modalOptionsWrapper}>
-              {pop && Object.keys(pop)?.map((key) => (
-                <div className={styles.modalOption}>
-                  <img
-                    className={styles.modalImages}
-                    alt={pop[key].currency_name}
-                    src={IMG[pop[key].currency_name]}
-                  />
-                  <span
-                    className={styles.modalCoinName}
-                  >
-                    {pop[key].currency_name}
-                  </span>
-                  <ClassicCheckBox
-                    id={`${pop[key].currency_name} checkBox`}
-                    type="checkbox"
-                    value={pop[key].currency_name}
-                    defaultChecked={pop[key].enabled}
-                    onClick={() => {
-                      setEnabled((prev) => ([
-                        ...prev,
-                        { enabled: [!pop[key].enabled] },
-                      ]));
-                    }}
-                  />
-                </div>
-              ))}
-            </div>
-            <button
-              type="button"
-              className={styles.modalSubmit}
-            >
-              Save Changes
-            </button>
-          </div>
-        </Modal>
-      )}
-    </div>
+    </Box>
   );
 }

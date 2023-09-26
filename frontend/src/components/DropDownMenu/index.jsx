@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ReactComponent as ArrowDown } from '../../../../media/svg/Arrow-down.svg';
+import { ReactComponent as ArrowDown } from '../../media/svg/Arrow-down.svg';
 import styles from './index.module.scss';
-import CheckMark from '../../../../media/svg/check-mark.svg';
+import CheckMark from '../../media/svg/check-mark.svg';
 
 export default function DropDownMenu({
   itemsList,

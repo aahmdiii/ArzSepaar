@@ -31,7 +31,8 @@
     "action": "Action",
     "level": "Level",
     "commission": "Commission",
-    "general": "General"
+    "general": "General",
+    "noData": "No data here yet"
   },
   "start": {
     "WelcomeToZion": "Welcome to Zion",

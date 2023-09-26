@@ -15,7 +15,6 @@ import { shopsApi } from '../../services/_shops';
 import TableStatistics from './TableStatistics';
 import { ContentPage } from '../../components/Content';
 import Convert from './Convert';
-import { ReactComponent as NotFoundData } from '../../media/svg/not-found-data.svg';
 
 export default function Wallet() {
   const { defaultShop } = useSelector((state) => state.app);
@@ -53,30 +52,34 @@ export default function Wallet() {
     }
     return (
       <Box width="100%" display="flex" flexDirection="column">
-        <Box display="inline-flex" justifyContent="space-between" mb="20px" sx={{ flexWrap: { xs: 'wrap', sm: 'nowrap' } }}>
-          <PanelContentWidget
-            title={t('wallet.estimatedBalance')}
-            value={estimatedBalanceData?.data.balance}
-            id="estimatedBalanceWallet"
-            loading={totalInvoiceSummaryLoading}
-            max={8}
-          >
-            <Box>
-              <Button sx={{ marginTop: '10px' }} variant="outlined" size="small" onClick={() => setOpenWithdrawal(true)}>
-                {t('global.withdrawal')}
-                <img width="20px" src={ArrowRight} alt="ArrowRight" />
-              </Button>
-            </Box>
-          </PanelContentWidget>
-          <Box width="2rem" />
-          <PanelContentWidget title={t('global.autoConvert')} text={hedgeFund}>
-            <Box>
-              <Button sx={{ marginTop: '12px' }} variant="outlined" size="small" onClick={() => navigate('/hedge-fund')}>
-                {t('wallet.settings')}
-                <img width="20px" src={ArrowRight} alt="ArrowRight" />
-              </Button>
-            </Box>
-          </PanelContentWidget>
+        <Box display="inline-flex" justifyContent="space-between" mb="20px" sx={{ flexDirection: { xs: 'column', md: 'row' } }}>
+          <Box sx={{ width: { xs: '100%', md: '48%' } }}>
+            <PanelContentWidget
+              title={t('wallet.estimatedBalance')}
+              value={estimatedBalanceData?.data.balance}
+              id="estimatedBalanceWallet"
+              loading={totalInvoiceSummaryLoading}
+              max={8}
+            >
+              <Box>
+                <Button sx={{ marginTop: '20px' }} variant="outlined" size="small" onClick={() => setOpenWithdrawal(true)}>
+                  {t('global.withdrawal')}
+                  <img width="20px" src={ArrowRight} alt="ArrowRight" />
+                </Button>
+              </Box>
+            </PanelContentWidget>
+          </Box>
+          <Box sx={{ width: { xs: '0', md: '1rem' } }} />
+          <Box sx={{ width: { xs: '100%', md: '48%' } }}>
+            <PanelContentWidget title={t('global.autoConvert')} text={hedgeFund}>
+              <Box>
+                <Button sx={{ marginTop: '12px' }} variant="outlined" size="small" onClick={() => navigate('/hedge-fund')}>
+                  {t('wallet.settings')}
+                  <img width="20px" src={ArrowRight} alt="ArrowRight" />
+                </Button>
+              </Box>
+            </PanelContentWidget>
+          </Box>
         </Box>
         <ContentPage style={{ width: '100%', display: 'flex' }}>
           <Box display="flex" justifyContent="space-between" width="100%" padding="20px">
@@ -114,14 +117,7 @@ export default function Wallet() {
           <Divider />
           <TableStatistics list={balances?.data} />
           {balances?.data.count === 0 && !loading && (
-            <Box
-              display="flex"
-              alignItems="center"
-              flexDirection="column"
-            >
-              <NotFoundData style={{ width: '25%' }} />
-              <Typography>{t('global.NotFoundData')}</Typography>
-            </Box>
+            <Typography>{t('global.noData')}</Typography>
           )}
         </ContentPage>
       </Box>

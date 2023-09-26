@@ -8,7 +8,7 @@ import { useTheme } from '@mui/material/styles';
 import TableList from '../../../components/TableData/dataTable';
 import { IMG } from '../../../helpers/images';
 import { CoinColorsName } from '../../../configs/consts';
-import BoxPercentage from '../../../components/BoxPercentage';
+import BoxPercentage from '../BoxPercentage';
 import TableRowsLoader from '../../../components/TableSkeleton';
 
 export default function TableStatistic({ list }) {

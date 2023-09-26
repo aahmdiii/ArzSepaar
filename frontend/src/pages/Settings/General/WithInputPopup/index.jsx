@@ -1,14 +1,15 @@
 import React, { useState } from 'react';
 import {
-  Button, CircularProgress, Typography,
+  Box,
+  Button,
+  CircularProgress,
+  Typography,
 } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import PropTypes from 'prop-types';
 import { useDispatch } from 'react-redux';
 import { setDefault, setShops } from '../../../../redux/app.slice';
 import InputField from '../../../../components/InputField';
-import Modal from '../../../Panel/Modal';
-import styles from './index.module.scss';
+import Modal from '../../../../components/Modal';
 import { shopsApi } from '../../../../services/_shops';
 
 export default function WithInputPopup({
@@ -73,22 +74,22 @@ export default function WithInputPopup({
   };
 
   return (
-    <div>
-      <Modal
-        setModalOpen={setIsOpen}
-        open={open}
-        handleClose={() => setIsOpen(false)}
-      >
-        <div>
-          <div className={styles.title}>{title}</div>
-          <div className={styles.description}>{description}</div>
-          <InputField
-            value={webhook}
-            setValue={setWebhook}
-            style={{ marginBottom: 7 }}
-            placeholder={placeholder}
-          />
-          <InputField value={shopPassword} setValue={setShopPassword} placeholder={t('global.currentPassword')} isPassword />
+    <Modal
+      setModalOpen={setIsOpen}
+      open={open}
+      handleClose={() => setIsOpen(false)}
+    >
+      <Box display="flex" flexDirection="column">
+        <Typography variant="xLarge" color="grayText.primary" mb="10px" textAlign="left">{title}</Typography>
+        <Typography variant="smallMedium" color="grayText.secondary" mb="20px" textAlign="left" sx={{ opacity: '0.6' }}>{description}</Typography>
+        <InputField
+          value={webhook}
+          setValue={setWebhook}
+          style={{ marginBottom: 7 }}
+          placeholder={placeholder}
+        />
+        <InputField value={shopPassword} setValue={setShopPassword} placeholder={t('global.currentPassword')} isPassword />
+        <Box>
           <Button variant="contained" color="greenBtn" onClick={onStatusChange} disabled={updateWithPasswordShopsLoading}>
             {
               updateWithPasswordShopsLoading
@@ -98,19 +99,8 @@ export default function WithInputPopup({
                 )
             }
           </Button>
-        </div>
-      </Modal>
-    </div>
+        </Box>
+      </Box>
+    </Modal>
   );
 }
-
-WithInputPopup.propTypes = {
-  setIsOpen: PropTypes.func.isRequired,
-  shop: PropTypes.oneOfType([PropTypes.any]).isRequired,
-  title: PropTypes.string.isRequired,
-  description: PropTypes.string.isRequired,
-  placeholder: PropTypes.string.isRequired,
-  notify: PropTypes.oneOfType([PropTypes.any]).isRequired,
-  defaultInput: PropTypes.oneOfType([PropTypes.any]).isRequired,
-  open: PropTypes.func.isRequired,
-};

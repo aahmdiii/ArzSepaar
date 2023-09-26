@@ -1,10 +1,46 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@mui/material';
-import PropTypes from 'prop-types';
-import styles from './index.module.scss';
-import ToggleSwitch from '../../../Panel/PanelContent/ToggleSwitch';
+import {
+  Box,
+  Button,
+  Divider,
+  Typography,
+} from '@mui/material';
+import { ContentPage } from '../../../../components/Content';
+import ToggleSwitch from '../../../../components/ToggleSwitch';
 import { IMG } from '../../../../helpers/images';
+
+const styleForOption = {
+  display: 'flex',
+  flexFlow: 'row nowrap',
+  justifyContent: 'start',
+  alignItems: 'center',
+  minWidth: '60px',
+  padding: '10px',
+  border: '1px solid #e7e5e4',
+  margin: '5px',
+  borderRadius: '8px',
+  whiteSpace: 'nowrap',
+  userSelect: 'none',
+  cursor: 'pointer',
+  height: '50px',
+};
+
+const styleForOptionWrapper = {
+  display: 'flex',
+  flexFlow: 'row wrap',
+  justifyContent: 'start',
+  marginTop: '15px',
+  minHeight: '60px',
+  transitionDuration: '200ms',
+};
+
+const disabler = {
+  overflow: 'hidden',
+  height: '0',
+  minHeight: '0',
+  transitionDuration: '200ms',
+};
 
 function ItemCoin({
   list, coin, changeStatusCoin,
@@ -14,7 +50,11 @@ function ItemCoin({
     <Button
       variant="outlined"
       colorText="black"
-      className={`${styles.options} ${cList[coin].active === true ? styles.selected : styles.unselected}`}
+      sx={{
+        ...styleForOption,
+        border: cList[coin].active === true ? '2px solid #65b567' : '1px solid #e7e5e4',
+        filter: cList[coin].active === true ? '' : 'grayscale(100%)',
+      }}
       key={cList[coin].currency_id}
       id={cList[coin].currency_name}
       onClick={() => {
@@ -28,10 +68,11 @@ function ItemCoin({
       }}
     >
       <img
+        style={{ marginRight: '5px', width: '24px' }}
         src={IMG[cList[coin].currency_name]}
         alt={IMG[cList[coin].currency_name]}
       />
-      <span>{cList[coin].currency_name}</span>
+      <Typography width="fit-content">{cList[coin].currency_name}</Typography>
     </Button>
   );
 }
@@ -46,30 +87,29 @@ export default function ConfigContainer({
   if (!cList) return;
   // eslint-disable-next-line consistent-return
   return (
-    <div className={styles.container}>
-      <div className={styles.titleSection}>
-        <div className={styles.title}>
+    <ContentPage style={{ padding: '20px', margin: '20px 0', opacity: '1' }}>
+      <Box display="flex" alignItems="center" justifyContent="space-between" mb="15px" sx={{ flexFlow: 'row nowrap' }}>
+        <Typography variant="xLarge" color="grayText.primary" letterSpacing="0" sx={{ marginBottom: '10px' }}>
           {title}
-        </div>
-        <div className={styles.containerStatusSection}>
-          <div className={styles.sectionStatusIdentifier}>
+        </Typography>
+        <Box display="flex" alignItems="center">
+          <Box margin="0 15px">
             {sectionStatus === true
-              ? <span style={{ color: 'gray' }}>{t('setting.on')}</span>
-              : <span style={{ color: 'gray' }}>{t('setting.off')}</span>}
-          </div>
+              ? <Typography style={{ color: 'gray' }}>{t('setting.on')}</Typography>
+              : <Typography style={{ color: 'gray' }}>{t('setting.off')}</Typography>}
+          </Box>
           <ToggleSwitch
             id={`${title}-status-switch`}
             checked={sectionStatus}
             item={sectionStatus}
             onClick={() => setStatus(!sectionStatus)}
           />
-        </div>
-      </div>
-      <div className={styles.divider} />
-      <div className={`
-        ${styles.OptionsWrapper} 
-        ${(sectionStatus === false ? styles.disabler : '')}
-        `}
+        </Box>
+      </Box>
+      <Divider sx={{ width: 'calc(100% + 40px)', marginLeft: '-20px' }} />
+      <Box
+        // className={`${(sectionStatus === false ? styles.disabler : '')}`}
+        sx={{ ...styleForOptionWrapper, ...(sectionStatus === false ? disabler : '') }}
       >
         {
           cList.length > 1 && Object.keys(cList).map((coin) => (
@@ -81,17 +121,7 @@ export default function ConfigContainer({
             />
           ))
         }
-      </div>
-    </div>
+      </Box>
+    </ContentPage>
   );
 }
-
-ConfigContainer.propTypes = {
-  title: PropTypes.string.isRequired,
-  list: PropTypes.oneOfType([PropTypes.array]).isRequired,
-};
-
-ConfigContainer.dafulatProp = {
-  list: [],
-  title: '',
-};

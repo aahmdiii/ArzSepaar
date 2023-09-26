@@ -5,7 +5,7 @@ import Modal from '@mui/material/Modal';
 import { Button, Drawer, useMediaQuery } from '@mui/material';
 import { ReactComponent as IconClose } from '../../media/svg/close-menu.svg';
 import styles
-  from '../../pages/Panel/PanelContent/PanelContentTable/TablePaymentsTab/TransactionInfo/index.module.scss';
+  from './index.module.scss';
 
 const style = {
   position: 'absolute',

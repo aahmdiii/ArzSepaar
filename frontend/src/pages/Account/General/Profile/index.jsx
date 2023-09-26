@@ -1,7 +1,11 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button, Skeleton } from '@mui/material';
-import styles from './index.module.scss';
+import {
+  Box,
+  Button,
+  Skeleton,
+  Typography,
+} from '@mui/material';
 
 export default function Profile({
   title,
@@ -15,30 +19,32 @@ export default function Profile({
   let profileData = data;
   let edit = `${t('global.edit')}`;
   if (data === undefined || data === '' || data === ' ' || data === 'undefined undefined') {
-    profileData = <div className={styles.noData}>{t('account.noData')}</div>;
+    profileData = <Typography variant="xLarge" color="grayText.primary" sx={{ opacity: '0.2' }}>{t('account.noData')}</Typography>;
   }
   if (profileData !== data) {
     edit = `${t('account.add')}`;
   }
   return (
-    <>
-      <div className={styles.title}>
+    <Box display="flex" flexDirection="column">
+      <Typography variant="largeBold" color="grayText.primary">
         {title}
-      </div>
-      <div className={styles.text}>{text}</div>
-      <div style={{ flexWrap: 'wrap', wordWrap: 'break-word' }}>
-        <div className={styles.settingTitle}>
+      </Typography>
+      <Typography variant="smallMedium" color="grayText.secondary" sx={{ marginTop: '7px', opacity: '0.6' }}>{text}</Typography>
+      <Box flexWrap="wrap" sx={{ wordWrap: 'break-word' }}>
+        <Typography variant="xLarge" sx={{ textAlign: 'left', letterSpacing: '0', marginBottom: '11px' }} color="primary.main">
           {loading ? <Skeleton variant="text" animation="wave" /> : profileData}
-        </div>
-      </div>
-      <Button
-        variant="text"
-        size="small"
-        onClick={ModalOpenHandler}
-        id={id}
-      >
-        {edit}
-      </Button>
-    </>
+        </Typography>
+      </Box>
+      <Box>
+        <Button
+          variant="text"
+          size="small"
+          onClick={ModalOpenHandler}
+          id={id}
+        >
+          {edit}
+        </Button>
+      </Box>
+    </Box>
   );
 }

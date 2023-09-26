@@ -1,8 +1,6 @@
-/* eslint-disable */
 import React, { useEffect, useState } from 'react';
-import PropTypes from 'prop-types';
+import { Box, Button } from '@mui/material';
 import moment from 'moment/moment';
-import styles from './index.module.scss';
 import { ReactComponent as ChartBar } from '../../../media/svg/chartBar.svg';
 import { ReactComponent as ChartArea } from '../../../media/svg/areaChart.svg';
 import Search from '../Search';
@@ -21,8 +19,7 @@ export default function ChartComponent({
   loading,
 }) {
   const [charts, setCharts] = useState();
-  const [barButton, setBarButton] = useState();
-  const [areaButton, setAreaButton] = useState();
+  const [barButton, setBarButton] = useState(true);
 
   function chart() {
     const newXAxis = [];
@@ -37,56 +34,57 @@ export default function ChartComponent({
   useEffect(() => {
     chart();
     setCharts(bar);
-    setBarButton(`${styles.clicked} ${styles.buttonBar} `);
-    setAreaButton(styles.areaButton);
   }, [totalInvoice]);
 
   return (
     <>
-        <Search setSince={setSince} setUntil={setUntil} setTypeUnit={setTypeUnit} >
-        <div className={styles.search}>
-          <button
-            type="button"
+      <Search setSince={setSince} setUntil={setUntil} setTypeUnit={setTypeUnit}>
+        <Box display="flex" alignItems="center">
+          <Button
+            variant="text"
             onClick={() => {
               setCharts(bar);
-              setBarButton(`${styles.clicked} ${styles.buttonBar} `);
-              setAreaButton(styles.areaButton);
+              setBarButton(true);
             }}
-            className={barButton}
+            disabled={barButton}
+            color={barButton ? 'primary' : 'disable'}
+            sx={{
+              display: 'flex',
+              minWidth: '37px',
+              padding: '7px',
+              opacity: '1 !important',
+              border: barButton ? 'none' : '1px solid #E7E8F1',
+              backgroundColor: barButton ? 'lightBgColor.main' : 'white.main',
+            }}
           >
-            <ChartBar
-              className={`${styles.bar}
-                 ${(barButton !== styles.buttonBar)
-                            && styles.chartBarSvg}`}
-            />
-          </button>
-          <button
-            type="button"
+            <ChartBar />
+          </Button>
+          <Button
+            variant="text"
+            color={!barButton ? 'primary' : 'disable'}
             onClick={() => {
               setCharts(area);
-              setBarButton(styles.buttonBar);
-              setAreaButton(`${styles.clicked} ${styles.areaButton}`);
+              setBarButton(false);
             }}
-            className={areaButton}
+            disabled={!barButton}
+            sx={{
+              display: 'flex',
+              minWidth: '37px',
+              padding: '7px',
+              marginLeft: '10px',
+              opacity: '1 !important',
+              border: !barButton ? 'none' : '1px solid #E7E8F1',
+              backgroundColor: !barButton ? 'lightBgColor.main' : 'white.main',
+            }}
           >
-            <ChartArea
-              className={`${styles.bar}
-                 ${(areaButton !== styles.areaButton)
-                            && styles.chartBarSvg}`}
-            />
-          </button>
-        </div>
+            <ChartArea />
+          </Button>
+        </Box>
       </Search>
       <TotalAmount data={totalInvoice} loading={loading} />
-      <div className={styles.colorChart}>
+      <Box borderRadius="8px" sx={{ backgroundColor: 'gray400.main' }}>
         {charts}
-      </div>
+      </Box>
     </>
   );
 }
-
-ChartComponent.propTypes = {
-  totalInvoice: PropTypes.number.isRequired,
-  setSince: PropTypes.number.isRequired,
-  setUntil: PropTypes.number.isRequired,
-};

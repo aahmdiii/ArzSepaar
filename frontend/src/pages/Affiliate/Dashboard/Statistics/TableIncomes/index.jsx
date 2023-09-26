@@ -18,7 +18,7 @@ export default function TableDataIncome({ listIncomes }) {
   ];
 
   const TABLE_HEAD_MOBILE = [
-    { id: 'reference', label: `${t('global.reference')}`, textAlign: 'left' },
+    { id: 'reference', label: `${t('global.reference')}`, textAlign: 'center' },
     { id: 'amount', label: `${t('global.amount')}`, textAlign: 'center' },
     { id: 'date', label: `${t('global.date')}`, textAlign: 'center' },
   ];
@@ -43,7 +43,7 @@ export default function TableDataIncome({ listIncomes }) {
       {listIncomes ? (
         listIncomes.map((item) => (
           <TableRow key={item.id}>
-            <TableCell align="left" size="small">
+            <TableCell sx={{ textAlign: isMobile ? 'center' : 'left' }} size="small">
               {validateString(item.reference)}
             </TableCell>
             <TableCell align="center" size="small">

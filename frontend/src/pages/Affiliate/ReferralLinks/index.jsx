@@ -16,13 +16,12 @@ import Pagination from '@mui/material/Pagination';
 import { toast } from 'react-toastify';
 import { debounce } from 'lodash';
 import styles from './index.module.scss';
-import Modal from '../../Panel/Modal';
+import Modal from '../../../components/Modal';
 import Loading from '../../../components/MuiLoading';
 import CompletedImg from '../../../media/png/check-mark.png';
 import CustomSelect from '../../../components/CustomSelect';
 import { shopsApi } from '../../../services/_shops';
 import TableReferralLink from './TableReferralLink';
-import { ReactComponent as NotFoundData } from '../../../media/svg/not-found-data.svg';
 import { ReactComponent as CopyIcon } from '../../../media/svg/copyMini.svg';
 import UnCompletedImg from '../../../media/png/uncheck-mark.png';
 import Description from '../../../components/Description';
@@ -286,26 +285,13 @@ export default function ReferralLinks() {
           onActionField={ReferralDetail}
         />
         {listReferralLink?.data.count === 0 && !referralLinkLoading && (
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              flexDirection: 'column',
-            }}
+          <Box
+            textAlign="left"
+            padding="0 0 20px 20px"
           >
-            <NotFoundData style={{ width: '25%' }} />
-            <Typography>{t('global.NotFoundData')}</Typography>
-          </div>
+            <Typography variant="xMedium" color="grayText.alpha">{t('global.noData')}</Typography>
+          </Box>
         )}
-        <Stack padding="10px">
-          <Pagination
-            count={pageCount}
-            page={page}
-            shape="rounded"
-            onChange={handleChangePage}
-            size="small"
-          />
-        </Stack>
         {isOpen
           && (
             <Modal
@@ -384,6 +370,19 @@ export default function ReferralLinks() {
           )}
       </div>
       {showDetail && (<DetailRenderer />)}
+      {
+        listReferralLink?.data.count > 0 && !referralLinkLoading && (
+          <Stack>
+            <Pagination
+              count={pageCount}
+              page={page}
+              shape="rounded"
+              onChange={handleChangePage}
+              size="small"
+            />
+          </Stack>
+        )
+      }
     </>
   );
 }

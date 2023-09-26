@@ -9,7 +9,7 @@ import Scrollbar from './scrollbar';
 import NavSection from './nav-section';
 import {navConfig, navConfigSetting} from './config';
 import {ReactComponent as CloseMenu} from '../../media/svg/close-menu.svg';
-import UserSidebarWidget from '../../pages/Panel/UserSidebarWidget';
+import UserSidebarWidget from '../../components/UserSidebarWidget';
 import {ReactComponent as ArrowLeft} from '../../media/svg/chevron-double-left.svg';
 import {ReactComponent as ArrowRight} from '../../media/svg/chevron-double-right.svg';
 import {ReactComponent as LogOut} from '../../media/svg/log-out-left.svg';

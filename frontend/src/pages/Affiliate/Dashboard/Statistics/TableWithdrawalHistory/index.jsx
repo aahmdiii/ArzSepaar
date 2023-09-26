@@ -18,7 +18,7 @@ const statusMode = {
 };
 export default function TableWithdrawalHistory({ list }) {
   const TABLE_HEAD = [
-    { id: 'reference', label: 'Reference', textAlign: 'center' },
+    { id: 'reference', label: 'Reference', textAlign: 'left' },
     { id: 'amount', label: 'Amount', textAlign: 'center' },
     { id: 'address', label: 'Address', textAlign: 'center' },
     { id: 'createdAt', label: 'Created at', textAlign: 'center' },
@@ -27,7 +27,7 @@ export default function TableWithdrawalHistory({ list }) {
   ];
 
   const TABLE_HEAD_MOBILE = [
-    { id: 'reference', label: 'Reference', textAlign: 'center' },
+    { id: 'reference', label: 'Reference', textAlign: 'left' },
     { id: 'amount', label: 'Amount', textAlign: 'center' },
     { id: 'createdAt', label: 'Created at', textAlign: 'center' },
     { id: 'status', label: 'Status', textAlign: 'center' },
@@ -53,7 +53,7 @@ export default function TableWithdrawalHistory({ list }) {
       {list ? (
         list.map((item) => (
           <TableRow>
-            <TableCell align="center" size="small">
+            <TableCell align="left" size="small">
               {validateString(item.reference)}
             </TableCell>
             <TableCell align="center" size="small">

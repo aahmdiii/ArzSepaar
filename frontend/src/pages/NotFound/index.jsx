@@ -1,11 +1,11 @@
 import React from 'react';
-import { Button } from '@mui/material';
+import { Box, Button } from '@mui/material';
 import styles from './index.module.scss';
 import ErrorSVG from '../../media/svg/error_img.svg';
 
 export default function NotFound({ messageError, statusError }) {
   return (
-    <div className={styles.container}>
+    <Box className={styles.container}>
       <img src={ErrorSVG} width={200} height={300} alt="error" />
       <div className={styles.font24b}>
         {messageError}
@@ -23,6 +23,6 @@ export default function NotFound({ messageError, statusError }) {
           Go to login page
         </Button>
       )}
-    </div>
+    </Box>
   );
 }

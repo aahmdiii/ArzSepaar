@@ -4,14 +4,14 @@ import { Button, CircularProgress, Typography } from '@mui/material';
 import PropTypes from 'prop-types';
 import { toast } from 'react-toastify';
 import { useDispatch } from 'react-redux';
-import { setShops } from '../../../redux/app.slice';
+import { setShops } from '../../../../redux/app.slice';
 import 'react-toastify/dist/ReactToastify.min.css';
-import CompletedImg from '../../../media/png/check-mark.png';
+import CompletedImg from '../../../../media/png/check-mark.png';
 import styles from './index.module.scss';
-import InputField from '../../../components/InputField';
-import Modal from '../Modal';
-import { shopsApi } from '../../../services/_shops';
-import UnCompletedImg from '../../../media/png/uncheck-mark.png';
+import InputField from '../../../../components/InputField';
+import Modal from '../../../../components/Modal';
+import { shopsApi } from '../../../../services/_shops';
+import UnCompletedImg from '../../../../media/png/uncheck-mark.png';
 
 export default function NewShop({ setIsOpen, open }) {
   const dispatch = useDispatch();
@@ -46,7 +46,11 @@ export default function NewShop({ setIsOpen, open }) {
     };
     createWithPassword(sendData, {
       onSuccess: () => {
-        getShops({}, {
+        getShops({
+          params: {
+            limit: 1000,
+          },
+        }, {
           onSuccess: (response) => {
             notify(t('message.New shop added'));
             dispatch(setShops(response.data.results));

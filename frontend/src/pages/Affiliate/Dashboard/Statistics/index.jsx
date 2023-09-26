@@ -14,7 +14,6 @@ import Referrals from './Filter/Referrals';
 import { shopsApi } from '../../../../services/_shops';
 import TableReferrals from './TableReferrals';
 import TableDataIncome from './TableIncomes';
-import { ReactComponent as NotFoundData } from '../../../../media/svg/not-found-data.svg';
 import WithdrawalHistory from './Filter/WithdrawalHistory';
 import TableWithdrawalHistory from './TableWithdrawalHistory';
 import Description from '../../../../components/Description';
@@ -339,12 +338,10 @@ export default function Statistics() {
             <TableDataIncome listIncomes={listIncome?.data.results} />
             {listIncome?.data.count === 0 && !incomeLoading && (
               <Box
-                display="flex"
-                alignItems="center"
-                flexDirection="column"
+                textAlign="left"
+                padding="0 0 20px 20px"
               >
-                <NotFoundData style={{ width: '25%' }} />
-                <Typography>{t('global.NotFoundData')}</Typography>
+                <Typography variant="xMedium" color="grayText.alpha">{t('global.noData')}</Typography>
               </Box>
             )}
           </Box>
@@ -370,12 +367,11 @@ export default function Statistics() {
           <TableReferrals listReferrals={listReferral?.data.results} />
           {listReferral?.data.count === 0 && !referralLoading && (
             <Box
+              padding="0 0 20px 20px"
               display="flex"
-              alignItems="center"
-              flexDirection="column"
+              alignItems="left"
             >
-              <NotFoundData style={{ width: '25%' }} />
-              <Typography>{t('global.NotFoundData')}</Typography>
+              <Typography variant="xMedium" color="grayText.alpha">{t('global.noData')}</Typography>
             </Box>
           )}
         </>
@@ -405,12 +401,10 @@ export default function Statistics() {
           <TableWithdrawalHistory list={listWithdrawals?.data.results} />
           {listWithdrawals?.data.count === 0 && !withdrawalLoading && (
             <Box
-              display="flex"
-              alignItems="center"
-              flexDirection="column"
+              textAlign="left"
+              padding="0 0 20px 20px"
             >
-              <NotFoundData style={{ width: '25%' }} />
-              <Typography>{t('global.NotFoundData')}</Typography>
+              <Typography variant="xMedium" color="grayText.alpha">{t('global.noData')}</Typography>
             </Box>
           )}
         </>

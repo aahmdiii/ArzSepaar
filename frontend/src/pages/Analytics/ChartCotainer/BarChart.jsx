@@ -1,6 +1,5 @@
 import React from 'react';
 import ReactEcharts from 'echarts-for-react';
-import PropTypes from 'prop-types';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/material/styles';
 
@@ -44,6 +43,18 @@ export default function BarChart({ xAxis, yAxis }) {
         color: '#A5E6A7',
         borderType: 'dashed',
         barBorderRadius: [5, 5, 0, 0],
+        emphasis: {
+          color: '#65B567',
+        },
+      },
+      tooltip: {
+        formatter(params) {
+          return (
+            `<div style="padding: 0 40px 0 5px" >
+                <div style="font-size: 12px; font-weight: 500">${params.name}</div> <div style="font-size: 14px; font-weight: 600">${params.value} $</div>
+            </div>`
+          );
+        },
       },
     }],
   };
@@ -55,8 +66,3 @@ export default function BarChart({ xAxis, yAxis }) {
     />
   );
 }
-
-BarChart.propTypes = {
-  xAxis: PropTypes.oneOfType([PropTypes.any]).isRequired,
-  yAxis: PropTypes.oneOfType([PropTypes.any]).isRequired,
-};

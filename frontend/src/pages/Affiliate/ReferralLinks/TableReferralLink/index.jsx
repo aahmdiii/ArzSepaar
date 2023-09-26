@@ -18,7 +18,7 @@ import TableRowsLoader from '../../../../components/TableSkeleton';
 export default function TableReferralLink({ listReferralLink, onActionField }) {
   const { t } = useTranslation();
   const TABLE_HEAD = [
-    { id: 'name', label: `${t('affiliate.name')}`, textAlign: 'center' },
+    { id: 'name', label: `${t('affiliate.name')}`, textAlign: 'left' },
     { id: 'page', label: `${t('affiliate.page')}`, textAlign: 'center' },
     { id: 'link', label: `${t('affiliate.link')}`, textAlign: 'center' },
     { id: 'earning', label: `${t('affiliate.earning')}`, textAlign: 'center' },
@@ -26,7 +26,7 @@ export default function TableReferralLink({ listReferralLink, onActionField }) {
   ];
 
   const TABLE_HEAD_MOBILE = [
-    { id: 'name', label: `${t('affiliate.name')}`, textAlign: 'center' },
+    { id: 'name', label: `${t('affiliate.name')}`, textAlign: 'left' },
     { id: 'page', label: `${t('affiliate.page')}`, textAlign: 'center' },
     { id: 'action', label: `${t('global.action')}`, textAlign: 'center' },
   ];
@@ -72,7 +72,7 @@ export default function TableReferralLink({ listReferralLink, onActionField }) {
       {listReferralLink ? (
         listReferralLink.map((item) => (
           <TableRow key={item.id}>
-            <TableCell align="center" size="small">
+            <TableCell align="left" size="small">
               {validateString(item.name)}
             </TableCell>
             <TableCell align="center" size="small">

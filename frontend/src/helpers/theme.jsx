@@ -64,6 +64,27 @@ const customTheme = createTheme({
     green400: {
       main: colors.green400,
     },
+    disable: {
+      main: colors.disableInputLabel,
+    },
+    lightBgColor: {
+      main: colors.lightBgColor,
+    },
+    lightBorder: {
+      main: colors.lightBorder,
+    },
+    gray400: {
+      main: colors.gray400,
+    },
+    gray500: {
+      main: colors.gray500,
+    },
+    gray300: {
+      main: colors.gray300,
+    },
+    gray600: {
+      main: colors.gray600,
+    },
   },
   typography: {
     fontFamily: 'Montserrat, -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;',
@@ -121,6 +142,10 @@ const customTheme = createTheme({
       fontSize: '12px',
       fontWeight: '500',
     },
+    xMedium: {
+      fontSize: '16px',
+      fontWeight: '400',
+    },
     medium: {
       fontSize: '16px',
       fontWeight: '500',
@@ -152,6 +177,10 @@ const customTheme = createTheme({
     xLargeMedium: {
       fontSize: '24px',
       fontWeight: '500',
+    },
+    xxLargeMedium: {
+      fontSize: '24px',
+      fontWeight: '900',
     },
     xxLarge: {
       fontSize: '30px',

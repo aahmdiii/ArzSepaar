@@ -17,9 +17,6 @@ import {
   FIXED_RATE, PAYMENTS_CURRENCY_OPTIONS,
   FEE_PAID_BY_USER, GeneralSettings,
 } from '../../../configs/consts';
-import {
-  ReactComponent as NotFoundData,
-} from '../../../media/svg/not-found-data.svg';
 import DateRangePicker from '../../../components/DateRangePicker';
 import { shopsApi } from '../../../services/_shops';
 import TransactionTableData from './Table/TransactionTableData';
@@ -424,16 +421,12 @@ export default function Payments() {
             onActionField={handleAction}
           />
           {transactionLists?.data.count === 0 && !loading && (
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                flexDirection: 'column',
-              }}
+            <Box
+              textAlign="left"
+              padding="0 0 20px 20px"
             >
-              <NotFoundData style={{ width: '25%' }} />
-              <Typography>{t('global.NotFoundData')}</Typography>
-            </div>
+              <Typography variant="xMedium" color="grayText.alpha">{t('global.noData')}</Typography>
+            </Box>
           )}
         </div>
       </Box>

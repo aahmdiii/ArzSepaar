@@ -1,4 +1,9 @@
 import React, { useEffect, useState } from 'react';
+import {
+  Box,
+  Divider, InputAdornment, TextField,
+  Typography,
+} from '@mui/material';
 import { toast } from 'react-toastify';
 import { useParams, useNavigate } from 'react-router-dom';
 import { IoMdSearch } from 'react-icons/io';
@@ -14,6 +19,7 @@ import { PROVIDER_PAYMENT_METHODS } from '../../configs/consts';
 import styles from './index.module.scss';
 import { publicApi } from '../../services/_public';
 import UnCompletedImg from '../../media/png/uncheck-mark.png';
+import { ContentPage } from '../../components/Content';
 
 export default function PaymentDetails() {
   const { id } = useParams();
@@ -122,58 +128,75 @@ export default function PaymentDetails() {
   if (!currencyShops) return <ActivityIndicator />;
   if (currencyShops) {
     return (
-      <div className={styles.paymentContainer}>
-        <div className={styles.mainHeader}>
-          <h2>
-            <span>DB Zion</span>
-          </h2>
-        </div>
-        <div className={styles.paymentWrapper}>
-          <div className={styles.paymentDetailsText}>
+      <Box sx={{ backgroundColor: 'gray600.main' }} display="flex" flexDirection="column" justifyContent="space-between" position="relative">
+        <Box textAlign="center" padding="14px 0" sx={{ backgroundColor: 'gray400.main', borderBottom: '1px solid', borderColor: 'gray500.main' }}>
+          <Typography variant="xxLargeMedium" height="60px" color="grayText.secondary">DB Zion</Typography>
+        </Box>
+        <ContentPage sx={{ width: '70%', padding: '20px 20px 0 20px', margin: '30px auto' }}>
+          <Typography variant="xLarge" color="grayText.primary">
             Payment Details
-          </div>
-          <div className={styles.top}>
-            <div className={styles.subTitle}>
+          </Typography>
+          <Box display="flex" marginTop="10px" className={styles.top}>
+            <Typography display="flex" alignItems="center" variant="xxSmallMedium" color="grayText.secondary" sx={{ opacity: '0.7' }}>
               Shop:
-              <span
-                className={styles.subTitleBold}
+              <Typography
+                variant="smallMedium"
+                sx={{ marginLeft: '2px' }}
               >
                 {orderInfo?.data.shop_name}
-              </span>
-            </div>
-          </div>
-          <div className={styles.orderAmount}>
-            <p>Order amount</p>
-            <div id="amountOfPayment" className={styles.paymentAmountPrice}>
+              </Typography>
+            </Typography>
+          </Box>
+          <Box display="flex" justifyContent="space-between" padding="16px" margin="16px 0" width="fit-content" alignItems="center" sx={{ backgroundColor: 'grayText.secondary' }} borderRadius="8px">
+            <Typography variant="xxSmallMedium" color="gray400.main" sx={{ opacity: '0.7', marginRight: '40px' }}>Order amount</Typography>
+            <Typography variant="xLarge" id="amountOfPayment" color="gray500.main" sx={{ margin: '0' }}>
               {Number(orderInfo?.data.amount).toLocaleString(
                 'US-en',
                 { maximumFractionDigits: 7, minimumFractionDigits: 2 },
               )}
-              <span className={styles.paymentAmountSymbol}>$</span>
-            </div>
-          </div>
-          <div className={styles.divider} />
-          <div className={styles.select}>
+              <Typography variant="xLargeMedium" color="gray500.main" sx={{ marginLeft: '6px' }}>$</Typography>
+            </Typography>
+          </Box>
+          <Divider sx={{ width: 'calc(100% + 40px)', marginLeft: '-20px', marginBottom: '16px' }} />
+          <Typography variant="largeBold" color="grayText.primary">
             Please select one of these payment methods
-          </div>
-          <div className={styles.tableContainer}>
+          </Typography>
+          <Box marginTop="16px" display="flex" width="calc(100% - 3rem)">
             <PanelContentTableTab
               items={items || []}
               selectedTab={selectedTab}
               setSelectedTab={setSelectedTab}
             />
-          </div>
-          <div className={styles.inputFieldWrapper}>
-            <IoMdSearch className={styles.iconSearch} />
-            <input
-              className={`${styles.search} ${styles.input}`}
-              value={searchValue}
-              onChange={filterBySearch}
+          </Box>
+          <Divider sx={{ width: 'calc(100% + 40px)', marginLeft: '-20px' }} />
+          <Box
+            marginTop="10px"
+            borderRadius="8px"
+            sx={{
+              backgroundColor: 'baGray.main',
+              width: { xs: '100%', sm: '48%' },
+            }}
+          >
+            <TextField
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <IoMdSearch
+                      style={{
+                        fontSize: '22px',
+                        fontWeight: '600',
+                        color: 'grayText.alpha',
+                      }}
+                    />
+                  </InputAdornment>
+                ),
+              }}
               placeholder="BTC, ETC, USDT..."
-              type="text"
+              onChange={filterBySearch}
+              value={searchValue}
             />
-          </div>
-          <div className={styles.coins} id="coins">
+          </Box>
+          <Box display="flex" justifyContent="space-between" flexWrap="wrap" padding="10px 0" sx={{ flexDirection: { xs: 'column', sm: 'row' } }} id="coins">
             {data.map((i) => (
               <button
                 key={i.id}
@@ -186,18 +209,18 @@ export default function PaymentDetails() {
                 <img
                   src={IMG[i.coin_name]}
                   alt="coin"
-                  className={styles.coinImg}
+                  style={{ width: '56px', height: '56px', margin: '14px' }}
                 />
-                <div>
-                  <div className={styles.coinsName}>{i.coin_name}</div>
-                  <div className={styles.search}>{i.name}</div>
-                </div>
+                <Box textAlign="left">
+                  <Typography variant="largeBold" color="grayText.primary">{i.coin_name}</Typography>
+                  <Typography variant="smallSemiBold" className={styles.search} sx={{ marginTop: '3px' }}>{i.name}</Typography>
+                </Box>
               </button>
             ))}
-          </div>
-        </div>
+          </Box>
+        </ContentPage>
         <Footer />
-      </div>
+      </Box>
     );
   }
   return <ErrorScreen status={statusErr?.msg.status} />;

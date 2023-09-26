@@ -1,15 +1,20 @@
 import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import { Button, CircularProgress, Typography } from '@mui/material';
+import {
+  Box,
+  Button,
+  CircularProgress, Divider,
+  Typography,
+} from '@mui/material';
 import { toast } from 'react-toastify';
 import InputField from '../../../components/InputField';
-import Modal from '../../Panel/Modal';
+import Modal from '../../../components/Modal';
 import CompletedImg from '../../../media/png/check-mark.png';
 import UnCompletedImg from '../../../media/png/uncheck-mark.png';
-import styles from './index.module.scss';
 import { shopsApi } from '../../../services/_shops';
 import Profile from './Profile';
+import { ContentPage } from '../../../components/Content';
 
 const notify = (title, status = true) => {
   if (status) {
@@ -89,16 +94,16 @@ export default function General() {
   }, [defaultShop]);
 
   return (
-    <div className={styles.container}>
-      <div className={styles.top}>
-        <span className={styles.mainTitle}>{t('account.profile')}</span>
-        <span className={styles.text}>
+    <ContentPage style={{ marginTop: '20px' }}>
+      <Box display="flex" flexDirection="column" padding="20px">
+        <Typography variant="xLarge" color="grayText.primary">{t('account.profile')}</Typography>
+        <Typography variant="smallMedium" color="grayText.secondary" sx={{ marginTop: '7px', opacity: '0.6' }}>
           {t('account.changeYourPersonalInformation')}
-        </span>
-      </div>
-      <div className={styles.separator} />
-      <div className={styles.box}>
-        <div style={{ flexWrap: 'wrap', wordWrap: 'break-word' }}>
+        </Typography>
+      </Box>
+      <Divider />
+      <Box padding="20px">
+        <Box sx={{ flexWrap: 'wrap', wordWrap: 'break-word' }}>
           <Profile
             title={t('account.yourName')}
             text={t('account.visibleForYou')}
@@ -107,23 +112,21 @@ export default function General() {
             id="nameButton"
             loading={profileLoading}
           />
-        </div>
-      </div>
-      <div className={styles.box}>
-        <div style={{ flexWrap: 'wrap', wordWrap: 'break-word' }}>
-          <div className={styles.settingTitle}>
-            <Profile
-              title={t('account.company')}
-              text={t('account.visibleForYou')}
-              ModalOpenHandler={() => ModalOpenHandler({ name: 'Company', item1: 'company', item2: '' })}
-              data={profile?.data[0].company}
-              id="companyButton"
-              loading={profileLoading}
-            />
-          </div>
-        </div>
-      </div>
-      <div className={styles.box}>
+        </Box>
+      </Box>
+      <Box padding="20px">
+        <Box sx={{ flexWrap: 'wrap', wordWrap: 'break-word' }}>
+          <Profile
+            title={t('account.company')}
+            text={t('account.visibleForYou')}
+            ModalOpenHandler={() => ModalOpenHandler({ name: 'Company', item1: 'company', item2: '' })}
+            data={profile?.data[0].company}
+            id="companyButton"
+            loading={profileLoading}
+          />
+        </Box>
+      </Box>
+      <Box padding="20px">
         <Profile
           title={t('account.email')}
           text={t('account.visibleForYou')}
@@ -132,8 +135,8 @@ export default function General() {
           id="emailButton"
           loading={profileLoading}
         />
-      </div>
-      <div className={styles.box}>
+      </Box>
+      <Box padding="20px">
         <Profile
           title={t('account.phoneNumber')}
           text={t('account.visibleForYou')}
@@ -142,18 +145,18 @@ export default function General() {
           id="phoneButton"
           loading={profileLoading}
         />
-      </div>
+      </Box>
       {isModalOpen && (
         <Modal
           open={isModalOpen}
           setModalOpen={setModalOpen}
           handleClose={() => setModalOpen(false)}
         >
-          <div>
-            <div className={styles.modalTitle}>{selected.name}</div>
-            <div className={styles.modalDescription}>
+          <Box>
+            <Typography variant="xLarge" color="primary.main" sx={{ marginBottom: '10px' }}>{selected.name}</Typography>
+            <Typography variant="smallMedium" color="grayText.secondary" sx={{ opacity: '0.6', marginBottom: '20px' }}>
               {selected.name === 'Email' ? `${t('account.verifyYourEmail')}` : ''}
-            </div>
+            </Typography>
             <InputField
               setValue={setValue}
               placeholder={selected?.item2 === 'last_name' ? `${t('account.firstName')}` : selected.name}
@@ -175,9 +178,9 @@ export default function General() {
                   : <Typography>{t('account.save')}</Typography>
               }
             </Button>
-          </div>
+          </Box>
         </Modal>
       )}
-    </div>
+    </ContentPage>
   );
 }
