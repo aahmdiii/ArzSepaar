@@ -56,6 +56,7 @@ from django.db.models.functions import Coalesce, Lower, Trunc
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django_db_views.db_view import DBView
+from rest_framework.exceptions import ValidationError
 
 from backend.clients.binance import AsyncBinanceClient, BinanceClient
 from backend.clients.blockchain import AsyncBlockchainClient, BlockchainClient
@@ -343,6 +344,40 @@ class ReferralLink(BaseAbstractModel):
 
     def __str__(self):
         return self.slug
+
+
+class DonationLink(BaseAbstractModel):
+    shop: ForeignKey[Shop] = ForeignKey(
+        to="Shop",
+        on_delete=RESTRICT,
+        related_name="donation_links",
+        db_index=True,
+    )
+    slug: SlugField[str] = SlugField(max_length=64, unique=True)
+
+    require_email: BooleanField[bool] = BooleanField()
+    show_email: BooleanField[bool] = BooleanField()
+
+    require_phone: BooleanField[bool] = BooleanField()
+    show_phone: BooleanField[bool] = BooleanField()
+
+    require_name: BooleanField[bool] = BooleanField()
+    show_name: BooleanField[bool] = BooleanField()
+
+    require_social_link: BooleanField[bool] = BooleanField()
+    show_social_link: BooleanField[bool] = BooleanField()
+
+    def save(self, *args, **kwargs):
+        if self.require_email:
+            self.show_email = True
+        if self.require_name:
+            self.show_name = True
+        if self.require_phone:
+            self.show_phone = True
+        if self.require_social_link:
+            self.show_social_link = True
+
+        super().save(*args, **kwargs)
 
 
 class Session(BaseAbstractModel):
@@ -1199,15 +1234,16 @@ class TransactionRequest(BaseAbstractModel):
             self.fee,
         )
         deposit_count = 1
-        deposits = self.transactions.filter(
-            type__in=(
-                Transaction.Type.DEPOSIT,
-                Transaction.Type.MANUAL_TRANSFER,
-                Transaction.Type.MULTIPLE_DEPOSIT,
-            ),
-        )
-        if deposits.exists():
-            deposit_count = len(deposits)
+        if self.pk:
+            deposits = self.transactions.filter(
+                type__in=(
+                    Transaction.Type.DEPOSIT,
+                    Transaction.Type.MANUAL_TRANSFER,
+                    Transaction.Type.MULTIPLE_DEPOSIT,
+                ),
+            )
+            if deposits.exists():
+                deposit_count = len(deposits)
 
         return standard_fee * deposit_count
 
@@ -1218,15 +1254,16 @@ class TransactionRequest(BaseAbstractModel):
         )
 
         deposit_count = 1
-        deposits = self.transactions.filter(
-            type__in=(
-                Transaction.Type.DEPOSIT,
-                Transaction.Type.MANUAL_TRANSFER,
-                Transaction.Type.MULTIPLE_DEPOSIT,
-            ),
-        )
-        if deposits.exists():
-            deposit_count = len(deposits)
+        if self.pk:
+            deposits = self.transactions.filter(
+                type__in=(
+                    Transaction.Type.DEPOSIT,
+                    Transaction.Type.MANUAL_TRANSFER,
+                    Transaction.Type.MULTIPLE_DEPOSIT,
+                ),
+            )
+            if deposits.exists():
+                deposit_count = len(deposits)
 
         return standard_commission * deposit_count
 
@@ -1320,6 +1357,10 @@ class Payment(TransactionRequest):
         choices=Type.choices,
         db_index=True,
     )
+    donation_name: CharField = CharField(max_length=64, null=True)
+    donation_email: CharField = CharField(max_length=128, null=True)
+    donation_phone: CharField = CharField(max_length=64, null=True)
+    donation_social_link: CharField = CharField(max_length=256, null=True)
 
     objects = PaymentManager()
 
@@ -1689,6 +1730,8 @@ class Payment(TransactionRequest):
                 raise Exception
 
             shop_currency = self.shop.shopcurrency_set.get(currency__name=self.currency.name)
+            if not shop_currency.active:
+                raise ValidationError("Currently, the benefiter is not accepting this currency.")
 
             if self.fee_paid_by_user is None:
                 self.fee_paid_by_user = shop_currency.fee_paid_by_user
@@ -1731,7 +1774,7 @@ class Payment(TransactionRequest):
 
             if self.dust:
                 raise DustTransaction(
-                    f"your invoice amount should be more than network fee "
+                    f"your payment amount should be more than network fee "
                     f"({self.standard_fee:.8f} {self.currency.coin.code})",
                 )
             if self.under_amount():

@@ -56,6 +56,7 @@ from backend.srvs.gateway.gateway.api.models import (
     Currency,
     DailyCurrencyDepositDBView,
     DailyDepositDBView,
+    DonationLink,
     Invoice,
     MonthlyDepositDBView,
     Network,
@@ -96,6 +97,8 @@ from backend.srvs.gateway.gateway.api.serializers import (
     ProviderNetworkSerializer,
     PublicCoinSerializer,
     PublicCurrencySerializer,
+    PublicDonationLinkSerializer,
+    PublicGenerateDonationPayment,
     PublicInvoiceGeneratePaymentSerializer,
     PublicInvoiceSerializer,
     PublicPaymentSerializer,
@@ -109,6 +112,8 @@ from backend.srvs.gateway.gateway.api.serializers import (
     SelfAffiliationRequestWithdraw,
     SelfConversionSerializer,
     SelfDailyDepositCurrencySerializer,
+    SelfDonationLinkSerializer,
+    SelfGenerateDonationLinkSerializer,
     SelfGeneratePaymentResponseSerializer,
     SelfGeneratePaymentSerializer,
     SelfGenerateReferralLinkSerializer,
@@ -664,6 +669,48 @@ class PublicDataViewSet(GenericViewSet):
             data={"message": "Database have been reset."},
             status=200,
         )
+
+
+class PublicDonationLinkViewSet(RetrieveModelMixin, GenericViewSet):
+    throttle_scope = "public"
+    queryset = DonationLink.objects.all()
+    serializer_class = PublicDonationLinkSerializer
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=PublicGenerateDonationPayment,
+        url_path="generate-donation-payment",
+    )
+    def generate_invoice_payment(self, request: Request, pk=None) -> Response:
+        serializer = PublicGenerateDonationPayment(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+        currency: Currency = get_object_or_404(Currency, name=validated_data["currency"])
+        donation_link: DonationLink = get_object_or_404(DonationLink, pk=pk)
+
+        if currency.disable:
+            raise DisabledCoin(
+                "selected currency is disable please select another coin",
+            )
+        wallet = Payment.get_wallet(currency=currency)
+
+        payment = Payment(
+            currency=currency,
+            private_key=wallet["private_key"],
+            address=wallet["address"],
+            type=Payment.Type.DONATION_PAYMENT,
+            donation_name=validated_data["name"],
+            donation_email=validated_data["email"],
+            donation_phone=validated_data["phone"],
+            donation_social_link=validated_data["social_link"],
+            amount=int(validated_data["amount"] * 10 ** currency.coin.decimals),
+            shop=donation_link.shop,
+        )
+        payment.save()
+
+        serializer = PublicPaymentSerializer(instance=payment)
+        return Response(serializer.data)
 
 
 # endregion
@@ -1372,6 +1419,53 @@ class SelfShopViewSet(
 
         serializer = SelfGeneratePaymentResponseSerializer(instance=payment)
         return Response(serializer.data)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        url_path="generate-donation-link",
+        serializer_class=SelfGenerateDonationLinkSerializer,
+    )
+    def generate_donation_link(self, request: Request, pk) -> HttpResponse:
+        serializer = SelfGenerateDonationLinkSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        shop = get_object_or_404(self.get_queryset(), pk=pk)
+        donation_link = DonationLink(
+            shop=shop,
+            slug=validated_data["slug"],
+            require_email=validated_data["require_email"],
+            show_email=validated_data["show_email"],
+            require_phone=validated_data["require_phone"],
+            show_phone=validated_data["show_phone"],
+            require_name=validated_data["require_name"],
+            show_name=validated_data["show_name"],
+            require_social_link=validated_data["require_social_link"],
+            show_social_link=validated_data["show_social_link"],
+        )
+        donation_link.save()
+        result_serializer = SelfDonationLinkSerializer(instance=donation_link)
+        return Response(status=HTTP_201_CREATED, data=result_serializer.data)
+
+
+class SelfDonationLinkViewSet(
+    RetrieveModelMixin,
+    ListModelMixin,
+    GenericViewSet,
+):
+    permission_classes = [IsAuthenticated]
+    serializer_class = SelfDonationLinkSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    ordering_fields = ["created_at"]
+    filterset_fields = {
+        "created_at": ["gt", "lt"],
+        "shop": ["exact"],
+    }
+
+    def get_queryset(self) -> QuerySet:
+        user = self.request.user
+        return DonationLink.objects.filter(shop__owner=user.id).all()
 
 
 class SelfDailyCurrenciesDepositViewSet(

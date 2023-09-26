@@ -23,11 +23,13 @@ from backend.srvs.gateway.gateway.api.views import (
     PublicCoinViewSet,
     PublicCurrencyViewSet,
     PublicDataViewSet,
+    PublicDonationLinkViewSet,
     PublicInvoiceViewSet,
     PublicPaymentViewSet,
     PublicShopViewSet,
     SelfDailyCurrenciesDepositViewSet,
     SelfDailyDepositViewSet,
+    SelfDonationLinkViewSet,
     SelfMonthlyDepositViewSet,
     SelfSessionViewSet,
     SelfShopViewSet,
@@ -71,12 +73,14 @@ public_router.register(r"currencies", PublicCurrencyViewSet, basename="currencie
 public_router.register(r"shops", PublicShopViewSet, basename="shops")
 public_router.register(r"invoices", PublicInvoiceViewSet, basename="invoices")
 public_router.register(r"payments", PublicPaymentViewSet, basename="payments")
+public_router.register(r"donation-links", PublicDonationLinkViewSet, basename="donation_links")
 if DEBUG:
     public_router.register(r"data", PublicDataViewSet, basename="data")
 
 self_router.register(r"profile", SelfUserViewSet, basename="self_profile")
 self_router.register(r"sessions", SelfSessionViewSet, basename="self_sessions")
 self_router.register(r"shops", SelfShopViewSet, basename="self_shops")
+self_router.register(r"donation-links", SelfDonationLinkViewSet, basename="self_donation_links")
 self_router.register(
     r"daily-currencies-deposits",
     SelfDailyCurrenciesDepositViewSet,

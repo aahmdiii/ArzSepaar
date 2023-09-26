@@ -26,7 +26,6 @@ from rest_framework.serializers import (
     CurrentUserDefault,
     ModelSerializer,
     Serializer,
-    ValidationError,
 )
 from rest_framework.validators import UniqueValidator
 
@@ -35,6 +34,7 @@ from backend.srvs.gateway.gateway.api.models import (
     Coin,
     Conversion,
     Currency,
+    DonationLink,
     Invoice,
     Network,
     Payment,
@@ -503,11 +503,17 @@ class PublicInvoiceGeneratePaymentSerializer(Serializer):
         write_only=True,
     )
 
-    def validate_currency(self, value):
-        shop_currency = self.context["invoice"].shop.shopcurrency_set.get(currency__name=value)
-        if not shop_currency.active:
-            raise ValidationError("Currently, the benefiter is not accepting this currency.")
-        return value
+
+class PublicGenerateDonationPayment(Serializer):
+    amount: FloatField = FloatField(
+        min_value=1,
+        max_value=1000,
+    )
+    currency: CharField = CharField(default="USDTERC20")
+    name: CharField = CharField(required=False)
+    email: CharField = CharField(required=False)
+    phone: CharField = CharField(required=False)
+    social_link: CharField = CharField(required=False)
 
 
 class PublicPaymentSerializer(BaseSerializer):
@@ -561,6 +567,24 @@ class PublicCurrencySerializer(BaseSerializer):
             "fee",
             "popular",
             "stable",
+        ]
+
+
+class PublicDonationLinkSerializer(BaseSerializer):
+    class Meta:
+        model = DonationLink
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "shop",
+            "slug",
+            "require_email",
+            "show_email",
+            "require_phone",
+            "show_phone",
+            "require_name",
+            "show_name",
+            "require_social_link",
+            "show_social_link",
         ]
 
 
@@ -1110,6 +1134,36 @@ class SelfGenerateReferralLinkSerializer(ModelSerializer):
     def create(self, validated_data):
         validated_data["shop"] = self.context["shop"]
         return ReferralLink.objects.create(**validated_data)
+
+
+class SelfDonationLinkSerializer(BaseSerializer):
+    class Meta:
+        model = DonationLink
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "shop",
+            "slug",
+            "require_email",
+            "show_email",
+            "require_phone",
+            "show_phone",
+            "require_name",
+            "show_name",
+            "require_social_link",
+            "show_social_link",
+        ]
+
+
+class SelfGenerateDonationLinkSerializer(Serializer):
+    slug: CharField = CharField(max_length=64, required=True)
+    require_email: BooleanField = BooleanField(required=True)
+    show_email: BooleanField = BooleanField(required=True)
+    require_phone: BooleanField = BooleanField(required=True)
+    show_phone: BooleanField = BooleanField(required=True)
+    require_name: BooleanField = BooleanField(required=True)
+    show_name: BooleanField = BooleanField(required=True)
+    require_social_link: BooleanField = BooleanField(required=True)
+    show_social_link: BooleanField = BooleanField(required=True)
 
 
 class SelfDailyDepositCurrencySerializer(Serializer):
