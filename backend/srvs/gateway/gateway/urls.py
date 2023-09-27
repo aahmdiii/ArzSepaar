@@ -27,13 +27,20 @@ from backend.srvs.gateway.gateway.api.views import (
     PublicInvoiceViewSet,
     PublicPaymentViewSet,
     PublicShopViewSet,
+    SelfAffiliateWithdrawalsViewSet,
+    SelfConversionsViewSet,
     SelfDailyCurrenciesDepositViewSet,
     SelfDailyDepositViewSet,
     SelfDonationLinkViewSet,
+    SelfInvoicesViewSet,
     SelfMonthlyDepositViewSet,
+    SelfPaymentsViewSet,
+    SelfReferralLinkViewSet,
     SelfSessionViewSet,
+    SelfShopCurrencyViewSet,
     SelfShopViewSet,
     SelfUserViewSet,
+    SelfWithdrawalsViewSet,
     TransactionViewSet,
     UsersViewSet,
     WithdrawalViewSet,
@@ -88,6 +95,13 @@ self_router.register(
 )
 self_router.register(r"daily-deposits", SelfDailyDepositViewSet, basename="self_daily_deposits")
 self_router.register(r"monthly-deposits", SelfMonthlyDepositViewSet, basename="self_monthly_deposits")
+self_router.register(r"payments", SelfPaymentsViewSet, basename="self_payments")
+self_router.register(r"invoices", SelfInvoicesViewSet, basename="self_invoices")
+self_router.register(r"conversions", SelfConversionsViewSet, basename="self_conversions")
+self_router.register(r"withdrawals", SelfWithdrawalsViewSet, basename="self_withdrawals")
+self_router.register(r"affiliate-withdrawals", SelfAffiliateWithdrawalsViewSet, basename="self_affiliate_withdrawals")
+self_router.register(r"referral-links", SelfReferralLinkViewSet, basename="self_referral_links")
+self_router.register(r"shops-currencies", SelfShopCurrencyViewSet, basename="self_shops_currencies")
 
 provider_router.register("invoices", ProviderInvoiceViewSet, basename="provider_invoices")
 provider_router.register("networks", ProviderNetworkViewSet, basename="provider_networks")
