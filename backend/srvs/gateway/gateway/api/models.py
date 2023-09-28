@@ -2821,6 +2821,12 @@ class InternalTransaction(BaseAbstractModel):
         return total
 
 
+# endregion
+
+
+# region views
+
+
 class DailyCurrencyDepositDBView(DBView):
     created_at = DateField(primary_key=True)
     currency_name = CharField()
