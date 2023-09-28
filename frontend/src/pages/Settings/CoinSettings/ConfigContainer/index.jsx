@@ -54,6 +54,9 @@ function ItemCoin({
         ...styleForOption,
         border: cList[coin].active === true ? '2px solid #65b567' : '1px solid #e7e5e4',
         filter: cList[coin].active === true ? '' : 'grayscale(100%)',
+        '&:hover': {
+          border: cList[coin].active ? '2px solid #65b567' : '1px solid #e7e5e4',
+        },
       }}
       key={cList[coin].currency_id}
       id={cList[coin].currency_name}

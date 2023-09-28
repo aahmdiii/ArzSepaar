@@ -152,11 +152,15 @@ export default function General() {
           setModalOpen={setModalOpen}
           handleClose={() => setModalOpen(false)}
         >
-          <Box>
-            <Typography variant="xLarge" color="primary.main" sx={{ marginBottom: '10px' }}>{selected.name}</Typography>
-            <Typography variant="smallMedium" color="grayText.secondary" sx={{ opacity: '0.6', marginBottom: '20px' }}>
-              {selected.name === 'Email' ? `${t('account.verifyYourEmail')}` : ''}
-            </Typography>
+          <Box display="flex" flexDirection="column">
+            <Box mb={selected.name === 'Email' ? '10px' : '0'}>
+              <Typography variant="xLarge" color="grayText.primary">{selected.name}</Typography>
+            </Box>
+            <Box mb="20px">
+              <Typography variant="smallMedium" color="grayText.secondary" sx={{ opacity: '0.6' }}>
+                {selected.name === 'Email' ? `${t('account.verifyYourEmail')}` : ''}
+              </Typography>
+            </Box>
             <InputField
               setValue={setValue}
               placeholder={selected?.item2 === 'last_name' ? `${t('account.firstName')}` : selected.name}
@@ -171,13 +175,15 @@ export default function General() {
             />
             )}
             <InputField value="" setValue={setPassword} placeholder={t('global.currentPassword')} isPassword />
-            <Button variant="contained" color="greenBtn" onClick={onEditHandler} disabled={updateWithPasswordLoading}>
-              {
-                updateWithPasswordLoading
-                  ? <CircularProgress color="inherit" size={25} />
-                  : <Typography>{t('account.save')}</Typography>
-              }
-            </Button>
+            <Box>
+              <Button variant="contained" color="greenBtn" onClick={onEditHandler} disabled={updateWithPasswordLoading}>
+                {
+                  updateWithPasswordLoading
+                    ? <CircularProgress color="inherit" size={25} />
+                    : <Typography>{t('account.save')}</Typography>
+                }
+              </Button>
+            </Box>
           </Box>
         </Modal>
       )}
