@@ -7,6 +7,7 @@ const colors = {
   gray400: '#f8fafc',
   gray500: '#e5e7eb',
   gray600: '#FAFAF9',
+  gray700: '#F1F5F9',
   grey: 'rgba(174,174,174,0.56)',
   graysSecondaryText: '#666E7A',
   primary: '#1976d2',

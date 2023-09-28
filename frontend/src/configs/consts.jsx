@@ -23,6 +23,12 @@ export const PROVIDER_ANALYTICS_OPTIONS = [
   { type: 'Provider', value: 'Currency statistics' },
 ];
 
+export const PROVIDER_USER = [
+  { type: 'Provider', value: 'Ip-address' },
+  { type: 'Provider', value: 'Wallet' },
+  { type: 'Provider', value: 'Information' },
+];
+
 export const PROVIDER_TRANSACTIONS_OPTIONS = [
   { type: 'Provider', value: 'Payments' },
   { type: 'Provider', value: 'Conversions' },

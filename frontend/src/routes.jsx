@@ -15,6 +15,8 @@ import Payments from './pages/Invoice';
 import HedgeFund from './pages/Settings/AutoConvert';
 import Error403 from './components/Error/Error403';
 import Transaction from './pages/Transaction';
+import DashboardLayoutProvider from './layoutProvider/DashboardLayoutProvider';
+import Users from './providerPage/Users';
 
 export default function Router() {
   const routes = useRoutes([
@@ -24,7 +26,7 @@ export default function Router() {
       children: [
         { path: '/', element: <Navigate to="/start/" replace /> },
         { path: 'wallet/', element: <WalletPage /> },
-        { path: '404/', element: <PageNotFound messageError="Pagee not found." /> },
+        { path: '404/', element: <PageNotFound messageError="Page not found." /> },
         { path: 'account/', element: <PanelContentAccount /> },
         { path: 'analytics/', element: <Analytics /> },
         { path: 'invoices-tools/', element: <InvoicesTools /> },
@@ -51,6 +53,14 @@ export default function Router() {
     {
       path: 'error/:id',
       element: <Error403 />,
+    },
+    {
+      path: '/provider',
+      element: <DashboardLayoutProvider />,
+      children: [
+        { path: '/provider', element: <Navigate to="/provider/shops/" replace /> },
+        { path: '/provider/shops/', element: <Users /> },
+      ],
     },
   ]);
   return routes;

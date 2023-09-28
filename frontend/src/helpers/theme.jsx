@@ -85,6 +85,9 @@ const customTheme = createTheme({
     gray600: {
       main: colors.gray600,
     },
+    gray700: {
+      main: colors.gray700,
+    },
   },
   typography: {
     fontFamily: 'Montserrat, -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;',
