@@ -45,6 +45,8 @@ from backend.srvs.gateway.gateway.api.exceptions import (
     GenerateInvoiceForDeactivatedShop,
 )
 from backend.srvs.gateway.gateway.api.models import (
+    AffiliateDepositsDBView,
+    AffiliateReferralDBView,
     Block,
     Coin,
     Conversion,
@@ -99,13 +101,11 @@ from backend.srvs.gateway.gateway.api.serializers import (
     PublicPaymentSerializer,
     PublicShopCurrencySerializer,
     PublicShopSerializer,
-    SelfAffiliateIncomeFilterSerializer,
-    SelfAffiliateIncomeSerializer,
-    SelfAffiliateReferralFilterSerializer,
     SelfAffiliateReferralSerializer,
     SelfAffiliateStatsSerializer,
     SelfAffiliationRequestWithdraw,
     SelfConversionSerializer,
+    SelfDailyAffiliateDepositSerializer,
     SelfDailyDepositCurrencySerializer,
     SelfDonationLinkSerializer,
     SelfGenerateDonationLinkSerializer,
@@ -1042,54 +1042,6 @@ class SelfShopViewSet(
         return Response(result_serializer.data)
 
     @action(
-        methods=["get"],
-        detail=True,
-        serializer_class=SelfAffiliateIncomeSerializer,
-        url_path="affiliate-incomes",
-    )
-    def affiliate_incomes(self, request: Request, pk=None) -> Response:
-        shop = get_object_or_404(self.get_queryset(), pk=pk)
-
-        query_params_serializer: SelfAffiliateIncomeFilterSerializer = SelfAffiliateIncomeFilterSerializer(
-            data=request.query_params,
-        )
-        query_params_serializer.is_valid(raise_exception=True)
-
-        txs = shop.affiliate_incomes(
-            reference=query_params_serializer.validated_data["reference__icontains"],
-            email=query_params_serializer.validated_data["email__icontains"],
-            since=query_params_serializer.validated_data["since"],
-            until=query_params_serializer.validated_data["until"],
-        )
-
-        txs = self.paginate_queryset(txs)
-
-        return self.get_paginated_response(SelfAffiliateIncomeSerializer(txs, many=True).data)
-
-    @action(
-        methods=["get"],
-        detail=True,
-        serializer_class=SelfAffiliateReferralSerializer,
-        url_path="affiliate-referrals",
-    )
-    def affiliate_referrals(self, request: Request, pk=None) -> Response:
-        shop = get_object_or_404(self.get_queryset(), pk=pk)
-
-        query_params_serializer: SelfAffiliateReferralFilterSerializer = SelfAffiliateReferralFilterSerializer(
-            data=request.query_params,
-        )
-        query_params_serializer.is_valid(raise_exception=True)
-
-        referrals = shop.affiliate_referrals(
-            level=query_params_serializer.validated_data["level"],
-            email=query_params_serializer.validated_data["email__icontains"],
-        )
-
-        referrals = self.paginate_queryset(referrals)
-
-        return self.get_paginated_response(SelfAffiliateReferralSerializer(referrals, many=True).data)
-
-    @action(
         methods=["post"],
         detail=True,
         serializer_class=SelfGenerateReferralLinkSerializer,
@@ -1337,6 +1289,44 @@ class SelfMonthlyDepositViewSet(ListModelMixin, GenericViewSet):
     def get_queryset(self) -> QuerySet:
         user = self.request.user
         queryset = MonthlyDepositDBView.objects.filter(owner_id=user.id).all()
+        return queryset
+
+
+class SelfDailyAffiliateDepositViewSet(ListModelMixin, GenericViewSet):
+    permission_classes = [IsAuthenticated]
+    throttle_scope = "self"
+    serializer_class = SelfDailyAffiliateDepositSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "shop": ["exact"],
+        "reference": ["icontains"],
+        "email": ["icontains"],
+        "level": ["exact"],
+        "created_at": ["gt", "lt"],
+    }
+    ordering_fields = ["created_at"]
+
+    def get_queryset(self) -> QuerySet:
+        user = self.request.user
+        queryset = AffiliateDepositsDBView.objects.filter(owner_id=user.id).all()
+        return queryset
+
+
+class SelfAffiliateReferralViewSet(ListModelMixin, GenericViewSet):
+    permission_classes = [IsAuthenticated]
+    throttle_scope = "self"
+    serializer_class = SelfAffiliateReferralSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "shop": ["exact"],
+        "email": ["icontains"],
+        "level": ["exact"],
+    }
+    ordering_fields = ["total_amount", "transaction_count"]
+
+    def get_queryset(self) -> QuerySet:
+        user = self.request.user
+        queryset = AffiliateReferralDBView.objects.filter(owner_id=user.id).all()
         return queryset
 
 

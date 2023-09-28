@@ -27,8 +27,10 @@ from backend.srvs.gateway.gateway.api.views import (
     PublicInvoiceViewSet,
     PublicPaymentViewSet,
     PublicShopViewSet,
+    SelfAffiliateReferralViewSet,
     SelfAffiliateWithdrawalsViewSet,
     SelfConversionsViewSet,
+    SelfDailyAffiliateDepositViewSet,
     SelfDailyCurrenciesDepositViewSet,
     SelfDailyDepositViewSet,
     SelfDonationLinkViewSet,
@@ -95,6 +97,12 @@ self_router.register(
 )
 self_router.register(r"daily-deposits", SelfDailyDepositViewSet, basename="self_daily_deposits")
 self_router.register(r"monthly-deposits", SelfMonthlyDepositViewSet, basename="self_monthly_deposits")
+self_router.register(
+    r"daily-affiliate-deposits",
+    SelfDailyAffiliateDepositViewSet,
+    basename="self_daily_affiliate_deposits",
+)
+self_router.register(r"affiliate-referrals", SelfAffiliateReferralViewSet, basename="self_affiliate-referrals")
 self_router.register(r"payments", SelfPaymentsViewSet, basename="self_payments")
 self_router.register(r"invoices", SelfInvoicesViewSet, basename="self_invoices")
 self_router.register(r"conversions", SelfConversionsViewSet, basename="self_conversions")

@@ -1077,7 +1077,7 @@ class SelfAffiliateReferralSerializer(Serializer):
     transaction_count: IntegerField = IntegerField()
     total_amount: DecimalField = DecimalField(
         max_digits=PRICE_MAX_DIGITS,
-        decimal_places=2,
+        decimal_places=ROUND_DECIMAL,
     )
 
 
@@ -1184,5 +1184,16 @@ class SelfPeriodicallyDepositSerializer(Serializer):
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=2,
     )
+
+
+class SelfDailyAffiliateDepositSerializer(Serializer):
+    reference: CharField = CharField()
+    created_at: DateTimeField = DateTimeField()
+    estimated_amount: DecimalField = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
+    email: CharField = CharField()
+    level: IntegerField = IntegerField()
 
 # endregion

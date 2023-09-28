@@ -2968,4 +2968,92 @@ class MonthlyDepositDBView(DBView):
     class Meta:
         managed = False
 
+
+class AffiliateDepositsDBView(DBView):
+    created_at = DateField(primary_key=True)
+    shop = ForeignKey(
+        Shop,
+        on_delete=RESTRICT,
+    )
+    owner = ForeignKey(
+        User,
+        on_delete=RESTRICT,
+    )
+    estimated_amount = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=PRICE_DECIMALS,
+    )
+    reference = CharField()
+    email = CharField()
+    level = SmallIntegerField()
+
+    @staticmethod
+    def view_definition():
+        internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
+            type=InternalTransaction.Type.Affiliate,
+        ).annotate(
+            reference=Lower("transaction__transaction_request__payment__invoice__reference"),
+            estimated_amount=InternalTransaction.estimated_value_calculator(),
+            email=Lower("transaction__transaction_request__payment__invoice__shop__owner__email"),
+            owner_id=F("shop__owner"),
+        ).values(
+            "created_at",
+            "reference",
+            "estimated_amount",
+            "email",
+            "owner_id",
+            "shop",
+            "level",
+        ).order_by("-created_at")
+
+        return connection.cursor().mogrify(*internal_txs.query.sql_with_params()).decode()
+
+    class Meta:
+        managed = False
+
+
+class AffiliateReferralDBView(DBView):
+    shop = ForeignKey(
+        Shop,
+        on_delete=RESTRICT,
+        primary_key=True,
+    )
+    owner = ForeignKey(
+        User,
+        on_delete=RESTRICT,
+    )
+    total_amount = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=PRICE_DECIMALS,
+    )
+    transaction_count = IntegerField()
+    email = CharField()
+    level = SmallIntegerField()
+
+    @staticmethod
+    def view_definition():
+        internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
+            type=InternalTransaction.Type.Affiliate,
+        ).annotate(
+            reference=Lower("transaction__transaction_request__payment__invoice__reference"),
+            estimated_amount=InternalTransaction.estimated_value_calculator(),
+            email=Lower("transaction__transaction_request__payment__invoice__shop__owner__email"),
+            owner_id=F("shop__owner"),
+        )
+
+        result = internal_txs.values(
+            "shop",
+            "owner_id",
+            "email",
+            "level",
+        ).annotate(
+            transaction_count=Count("reference"),
+            total_amount=Sum("estimated_amount"),
+        ).order_by("-total_amount")
+
+        return connection.cursor().mogrify(*result.query.sql_with_params()).decode()
+
+    class Meta:
+        managed = False
+
 # endregion
