@@ -45,6 +45,7 @@ from backend.srvs.gateway.gateway.api.exceptions import (
     GenerateInvoiceForDeactivatedShop,
 )
 from backend.srvs.gateway.gateway.api.models import (
+    IP,
     AffiliateDepositsDBView,
     AffiliateReferralDBView,
     Block,
@@ -65,6 +66,7 @@ from backend.srvs.gateway.gateway.api.models import (
     Transaction,
     TransactionRequest,
     User,
+    Wallet,
     Withdrawal,
 )
 from backend.srvs.gateway.gateway.api.permissions import (
@@ -90,8 +92,14 @@ from backend.srvs.gateway.gateway.api.serializers import (
     PaymentSerializer,
     ProviderBuyNetworkSerializer,
     ProviderInvoiceSerializer,
+    ProviderIPSerializer,
     ProviderManualTransferPayment,
     ProviderNetworkSerializer,
+    ProviderPaymentSerializer,
+    ProviderShopCurrencySerializer,
+    ProviderShopSerializer,
+    ProviderUserSerializer,
+    ProviderWalletSerializer,
     PublicCoinSerializer,
     PublicCurrencySerializer,
     PublicDonationLinkSerializer,
@@ -1489,6 +1497,85 @@ class SelfShopCurrencyViewSet(ListModelMixin, UpdateModelMixin, GenericViewSet):
 # region provider views
 
 
+class ProviderUserViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+    throttle_scope = "provider"
+    queryset = User.objects.all()
+    serializer_class = ProviderUserSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "date_joined": ["gt", "lt"],
+        "email": ["icontains"],
+        "first_name": ["icontains"],
+        "last_name": ["icontains"],
+        "status": ["exact"],
+        "referral_link__shop__owner__email": ["icontains"],
+    }
+    ordering_fields = ["date_joined"]
+
+
+class ProviderIPViewSet(ModelViewSet):
+    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+    throttle_scope = "provider"
+    queryset = IP.objects.all()
+    serializer_class = ProviderIPSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "shop": ["exact"],
+        "status": ["exact"],
+    }
+    ordering_fields = ["created_at"]
+
+
+class ProviderWalletViewSet(ModelViewSet):
+    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+    throttle_scope = "provider"
+    queryset = Wallet.objects.all()
+    serializer_class = ProviderWalletSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "shop": ["exact"],
+        "status": ["exact"],
+    }
+    ordering_fields = ["created_at"]
+
+
+class ProviderShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+    throttle_scope = "provider"
+    queryset = Shop.objects.all()
+    serializer_class = ProviderShopSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "name": ["icontains"],
+        "owner": ["exact"],
+        "owner__email": ["icontains"],
+        "active": ["exact"],
+        "default": ["exact"],
+        "auto_convert": ["exact"],
+    }
+    ordering_fields = ["created_at"]
+
+
+class ProviderShopCurrencyViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+    throttle_scope = "provider"
+    queryset = ShopCurrency.objects.all()
+    serializer_class = ProviderShopCurrencySerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "shop": ["exact"],
+        "currency__name": ["icontains"],
+        "currency__popular": ["exact"],
+        "currency__stable": ["exact"],
+        "active": ["exact"],
+        "auto_convert": ["exact"],
+        "fee_paid_by_user": ["exact"],
+        "commission_paid_by_user": ["exact"],
+    }
+    ordering_fields = ["created_at"]
+
+
 class ProviderInvoiceViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
     throttle_scope = "provider"
@@ -1497,6 +1584,9 @@ class ProviderInvoiceViewSet(ReadOnlyModelViewSet):
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     filterset_fields = {
         "created_at": ["gt", "lt"],
+        "shop": ["exact"],
+        "reference": ["icontains"],
+        "order_id": ["icontains"],
     }
     ordering_fields = ["created_at"]
 
@@ -1543,6 +1633,22 @@ class ProviderInvoiceViewSet(ReadOnlyModelViewSet):
             response_serializer = TransactionSerializer(instance=transaction)
             return Response(data=response_serializer.data)
         return Response(status=status.HTTP_404_NOT_FOUND)
+
+
+class ProviderPaymentViewSet(ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+    throttle_scope = "provider"
+    queryset = Payment.objects.all()
+    serializer_class = ProviderPaymentSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "created_at": ["gt", "lt"],
+        "shop": ["exact"],
+        "reference": ["icontains"],
+        "order_id": ["icontains"],
+        "status": ["exact"],
+    }
+    ordering_fields = ["created_at"]
 
 
 class ProviderNetworkViewSet(ReadOnlyModelViewSet):

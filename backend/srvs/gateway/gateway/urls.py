@@ -19,7 +19,13 @@ from backend.srvs.gateway.gateway.api.views import (
     NetworkViewSet,
     PaymentViewSet,
     ProviderInvoiceViewSet,
+    ProviderIPViewSet,
     ProviderNetworkViewSet,
+    ProviderPaymentViewSet,
+    ProviderShopCurrencyViewSet,
+    ProviderShopViewSet,
+    ProviderUserViewSet,
+    ProviderWalletViewSet,
     PublicCoinViewSet,
     PublicCurrencyViewSet,
     PublicDataViewSet,
@@ -111,7 +117,13 @@ self_router.register(r"affiliate-withdrawals", SelfAffiliateWithdrawalsViewSet, 
 self_router.register(r"referral-links", SelfReferralLinkViewSet, basename="self_referral_links")
 self_router.register(r"shops-currencies", SelfShopCurrencyViewSet, basename="self_shops_currencies")
 
+provider_router.register("users", ProviderUserViewSet, basename="provider_users")
+provider_router.register("ips", ProviderIPViewSet, basename="provider_ips")
+provider_router.register("wallets", ProviderWalletViewSet, basename="provider_wallets")
+provider_router.register("shops", ProviderShopViewSet, basename="provider_shops")
+provider_router.register("shop-currencies", ProviderShopCurrencyViewSet, basename="provider_shops_currencies")
 provider_router.register("invoices", ProviderInvoiceViewSet, basename="provider_invoices")
+provider_router.register("payments", ProviderPaymentViewSet, basename="provider_payments")
 provider_router.register("networks", ProviderNetworkViewSet, basename="provider_networks")
 
 urlpatterns: list[URLPattern | URLResolver]

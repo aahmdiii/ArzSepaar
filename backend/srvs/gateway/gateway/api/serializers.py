@@ -30,6 +30,7 @@ from rest_framework.serializers import (
 from rest_framework.validators import UniqueValidator
 
 from backend.srvs.gateway.gateway.api.models import (
+    IP,
     Block,
     Coin,
     Conversion,
@@ -44,6 +45,7 @@ from backend.srvs.gateway.gateway.api.models import (
     ShopCurrency,
     Transaction,
     User,
+    Wallet,
     Withdrawal,
 )
 from backend.srvs.gateway.gateway.api.settings import (
@@ -351,6 +353,120 @@ class CreateConversionTransferSerializer(Serializer):
 # region provider serializers
 
 
+class ProviderUserTokenSerializer(ModelSerializer):
+    class Meta:
+        model = Token
+        fields = [
+            "key",
+            "created",
+        ]
+
+
+class ProviderUserSerializer(ModelSerializer):
+    status: CharField = CharField(
+        source="get_status_display",
+        read_only=True,
+    )
+    invitee: CharField = CharField(
+        source="referral_link.shop.owner",
+        read_only=True,
+        default=None,
+    )
+    id: UUIDField = UUIDField(read_only=True)
+    last_login_ip: CharField = CharField(read_only=True, default=None)
+    date_joined: DateTimeField = DateTimeField(read_only=True)
+    last_login: DateTimeField = DateTimeField(read_only=True)
+    token: ProviderUserTokenSerializer = ProviderUserTokenSerializer(allow_null=True)
+
+    class Meta:
+        model = User
+        fields = [
+            "id",
+            "first_name",
+            "last_name",
+            "username",
+            "email",
+            "phone",
+            "is_active",
+            "company",
+            "status",
+            "invitee",
+            "number_of_shops",
+            "last_login_ip",
+            "date_joined",
+            "last_login",
+            "token",
+        ]
+
+
+class ProviderIPSerializer(BaseSerializer):
+    class Meta:
+        model = IP
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "shop",
+            "address",
+            "status",
+        ]
+
+
+class ProviderWalletSerializer(BaseSerializer):
+    class Meta:
+        model = Wallet
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "shop",
+            "address",
+            "status",
+        ]
+
+
+class ProviderShopSerializer(BaseSerializer):
+    auto_convert_currency = CharField(
+        source="auto_convert_currency.name",
+        read_only=True,
+    )
+
+    class Meta:
+        model = Shop
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "name",
+            "owner",
+            "active",
+            "default",
+            "webhook_url",
+            "underpaid_threshold",
+            "overpaid_threshold",
+            "auto_convert_currency",
+            "auto_convert",
+        ]
+
+
+class ProviderShopCurrencySerializer(BaseSerializer):
+    currency_id = ReadOnlyField(source="currency.id")
+    coin_name = ReadOnlyField(source="currency.coin.name")
+    currency_name = ReadOnlyField(source="currency.name")
+    currency_popular = CharField(source="currency.popular", read_only=True)
+    currency_stable = CharField(source="currency.stable", read_only=True)
+
+    class Meta:
+        model = ShopCurrency
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "currency_id",
+            "coin_name",
+            "currency_name",
+            "currency_popular",
+            "currency_stable",
+            "shop",
+            "active",
+            "auto_convert",
+            "fee_paid_by_user",
+            "commission_paid_by_user",
+        ]
+
+
 class ProviderInvoiceSerializer(BaseInvoiceSerializer):
     created_at: DateTimeField = DateTimeField(read_only=True)
     modified_at: DateTimeField = DateTimeField(read_only=True)
@@ -395,6 +511,67 @@ class ProviderManualTransferPayment(Serializer):
 
 class ProviderResolvePayment(Serializer):
     tx_hash: CharField = CharField(max_length=256, write_only=True)
+
+
+class ProviderPaymentSerializer(BaseSerializer):
+    reference: CharField = CharField(read_only=True)
+    order_id: CharField = CharField(read_only=True)
+    order_description: CharField = CharField(read_only=True)
+    status: CharField = CharField(source="standard_status", read_only=True)
+    address: CharField = CharField(read_only=True)
+    currency: CharField = CharField(source="currency.name", read_only=True)
+    amount: DecimalField = DecimalField(
+        source="standard_amount",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
+    received_amount: DecimalField = DecimalField(
+        source="standard_received_amount",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
+    outcome_amount: DecimalField = DecimalField(
+        source="standard_outcome_amount",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
+    fixed_rate: BooleanField = BooleanField(read_only=True)
+    fee_paid_by_user: BooleanField = BooleanField(read_only=True)
+    commission_paid_by_user: BooleanField = BooleanField(read_only=True)
+    rate: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
+    invoice_amount: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
+    deposit_hash: CharField = CharField(read_only=True)
+    deposit_block_date: DateTimeField = DateTimeField()
+
+    class Meta:
+        model = Payment
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "reference",
+            "order_id",
+            "order_description",
+            "status",
+            "address",
+            "currency",
+            "amount",
+            "received_amount",
+            "outcome_amount",
+            "fixed_rate",
+            "fee_paid_by_user",
+            "commission_paid_by_user",
+            "rate",
+            "invoice_reference",
+            "invoice_currency",
+            "invoice_amount",
+            "deposit_hash",
+            "deposit_block_date",
+        ]
 
 
 class ProviderNetworkSerializer(BaseSerializer):

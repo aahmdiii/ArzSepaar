@@ -56,6 +56,7 @@ from django.db.models.functions import Coalesce, Lower, Trunc
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django_db_views.db_view import DBView
+from rest_framework.authtoken.models import Token
 from rest_framework.exceptions import ValidationError
 
 from backend.clients.binance import AsyncBinanceClient, BinanceClient
@@ -252,8 +253,25 @@ class User(AbstractUser):
         return None
 
     @property
+    def token(self):
+        token = Token.objects.filter(user_id=self.pk).first()
+        if token:
+            return token
+        return None
+
+    @property
     def shops(self) -> ManyToManyField[list[Shop]]:
         raise NotImplementedError
+
+    @property
+    def number_of_shops(self) -> str:
+        number_of_shops = Shop.objects.filter(owner=self).count()
+        return number_of_shops
+
+    @property
+    def last_login_ip(self) -> str:
+        last_session = Session.objects.filter(user=self).order_by("created_at").last()
+        return last_session.ip_address
 
     def save(self, *args, **kwargs) -> None:
         self.username = self.email
@@ -994,6 +1012,42 @@ class Shop(BaseAbstractModel):
         ).order_by("-total_amount")
 
         return referrals
+
+
+class IP(BaseAbstractModel):
+    class Status(IntegerChoices):
+        PENDING: int = 1
+        ACTIVE: int = 2
+        INACTIVE: int = 3
+
+    shop: ForeignKey = ForeignKey(
+        to=Shop, on_delete=RESTRICT, related_name="ips", db_index=True,
+    )
+    address: CharField = CharField(max_length=15)
+    status: SmallIntegerField[int] = SmallIntegerField(
+        choices=Status.choices,
+        default=Status.PENDING,
+        db_index=True,
+    )
+    ordering_fields = ["-created_at"]
+
+
+class Wallet(BaseAbstractModel):
+    class Status(IntegerChoices):
+        PENDING: int = 1
+        ACTIVE: int = 2
+        INACTIVE: int = 3
+
+    shop: ForeignKey = ForeignKey(
+        to=Shop, on_delete=RESTRICT, related_name="wallets", db_index=True,
+    )
+    address: TextField[str] = TextField()
+    status: SmallIntegerField[int] = SmallIntegerField(
+        choices=Status.choices,
+        default=Status.PENDING,
+        db_index=True,
+    )
+    ordering_fields = ["-created_at"]
 
 
 class ShopCurrency(BaseAbstractModel):
