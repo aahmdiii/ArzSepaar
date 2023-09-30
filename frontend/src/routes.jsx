@@ -17,6 +17,7 @@ import Error403 from './components/Error/Error403';
 import Transaction from './pages/Transaction';
 import DashboardLayoutProvider from './layoutProvider/DashboardLayoutProvider';
 import Users from './providerPage/Users';
+import Dashboard from './providerPage/Dashboard';
 
 export default function Router() {
   const routes = useRoutes([
@@ -58,8 +59,9 @@ export default function Router() {
       path: '/provider',
       element: <DashboardLayoutProvider />,
       children: [
-        { path: '/provider', element: <Navigate to="/provider/shops/" replace /> },
+        { path: '/provider', element: <Navigate to="/provider/dashboard/" replace /> },
         { path: '/provider/shops/', element: <Users /> },
+        { path: '/provider/dashboard/', element: <Dashboard /> },
       ],
     },
   ]);
