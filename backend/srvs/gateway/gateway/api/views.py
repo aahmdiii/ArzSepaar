@@ -59,6 +59,7 @@ from backend.srvs.gateway.gateway.api.models import (
     MonthlyDepositDBView,
     Network,
     Payment,
+    PreliminaryTransaction,
     ReferralLink,
     Session,
     Shop,
@@ -544,13 +545,13 @@ class PublicInvoiceViewSet(RetrieveModelMixin, GenericViewSet):
             )
 
         currency = validated_data["currency"]
-        wallet = Payment.get_wallet(currency=currency)
+        wallet = Wallet.get_wallet(network=currency.network)
+        wallet.save()
 
         payment = Payment(
-            invoice=invoice,
+            preliminary_transaction=invoice,
             currency=currency,
-            private_key=wallet["private_key"],
-            address=wallet["address"],
+            wallet=wallet,
             type=Payment.Type.INVOICE_PAYMENT,
         )
         payment.save()
@@ -1172,13 +1173,17 @@ class SelfShopViewSet(
             raise DisabledCoin(
                 "selected currency is disable please select another coin",
             )
-        wallet = Payment.get_wallet(currency=currency)
+        wallet = Wallet.get_wallet(network=currency.network)
+        wallet.save()
 
-        payment = Payment(
+        preliminary = PreliminaryTransaction(
             shop=shop,
+        )
+        preliminary.save()
+        payment = Payment(
+            wallet=wallet,
+            preliminary_transaction=preliminary,
             currency=currency,
-            private_key=wallet["private_key"],
-            address=wallet["address"],
             type=Payment.Type.PAYMENT,
             fixed_rate=validated_data["fixed_rate"],
             fee_paid_by_user=validated_data["fee_paid_by_user"],

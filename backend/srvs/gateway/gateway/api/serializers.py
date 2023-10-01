@@ -713,6 +713,7 @@ class PublicPaymentSerializer(BaseSerializer):
         decimal_places=ROUND_DECIMAL,
         max_digits=CRYPTO_MAX_DIGITS,
     )
+    address: CharField = CharField(source="wallet.address")
 
     class Meta:
         model = Payment
@@ -1202,6 +1203,7 @@ class SelfGeneratePaymentResponseSerializer(BaseSerializer):
         decimal_places=ROUND_DECIMAL,
         max_digits=CRYPTO_MAX_DIGITS,
     )
+    address: CharField = CharField(source="wallet.address")
 
     class Meta:
         model = Payment

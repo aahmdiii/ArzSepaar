@@ -133,21 +133,10 @@ class InvoiceAdmin(admin.ModelAdmin):
         "shop",
         "standard_amount",
         "created_at",
-        "payment_link",
     )
     list_filter = ("currency",)
     search_fields = ("reference",)
     ordering = ("-created_at",)
-
-    def payment_link(self, obj):
-        return format_html(
-            f'<a href="/admin/api/payment/{obj.payment.pk}/">'
-            f'{obj.payment.pk}'
-            f'</a>',
-        )
-
-    payment_link.allow_tags = True
-    payment_link.short_description = "Payment"
 
 
 @admin.register(Payment)
@@ -236,10 +225,10 @@ class PaymentAdmin(admin.ModelAdmin):
     repay_link.short_description = "Repay"
 
     def invoice_link(self, obj):
-        if obj.invoice:
+        if obj.preliminary_transaction.invoice:
             return format_html(
-                f'<a href="/admin/api/invoice/{obj.invoice.pk}/">'
-                f'{obj.invoice}'
+                f'<a href="/api/invoice/{obj.preliminary_transaction.invoice.pk}/">'
+                f'{obj.preliminary_transaction.invoice}'
                 f'</a>',
             )
         return None
@@ -248,8 +237,8 @@ class PaymentAdmin(admin.ModelAdmin):
 
     def explorer_link(self, obj):
         return format_html(
-            f'<a href="{obj.currency.network.explorer_url}/{obj.address}/">'
-            f'{obj.address}'
+            f'<a href="{obj.currency.network.explorer_url}/{obj.wallet.address}/">'
+            f'{obj.wallet.address}'
             f'</a>',
         )
 
@@ -367,7 +356,7 @@ class PaymentAdmin(admin.ModelAdmin):
 @admin.register(Conversion)
 class ConversionAdmin(admin.ModelAdmin):
     list_display = (
-        "shop",
+        "preliminary_transaction",
         "standard_amount",
         "currency",
         "converted",

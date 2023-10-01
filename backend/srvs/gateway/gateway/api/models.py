@@ -25,7 +25,6 @@ from django.db.models import (
     BigIntegerField,
     BooleanField,
     CharField,
-    CheckConstraint,
     Count,
     DateField,
     DateTimeField,
@@ -86,7 +85,6 @@ from backend.srvs.gateway.gateway.api.settings import (
     BINANCE_QUEUE,
     CRYPTO_DECIMAL_PLACES,
     CRYPTO_MAX_DIGITS,
-    FAKE_WALLET,
     INVOICE_EXPIRATION,
     MAX_NUM_SHOPS,
     MIN_BANK_DEPOSIT_AMOUNT,
@@ -343,7 +341,7 @@ class ReferralLink(BaseAbstractModel):
     def earnings(self) -> float:
         txs = InternalTransaction.objects.filter(
             shop=self.shop,
-            transaction__transaction_request__payment__invoice__shop__owner__referral_link__id=self.id,
+            transaction_request__payment__preliminary_transaction__shop__owner__referral_link__id=self.id,
         )
         return InternalTransaction.transactions_accumulated(txs)
 
@@ -362,40 +360,6 @@ class ReferralLink(BaseAbstractModel):
 
     def __str__(self):
         return self.slug
-
-
-class DonationLink(BaseAbstractModel):
-    shop: ForeignKey[Shop] = ForeignKey(
-        to="Shop",
-        on_delete=RESTRICT,
-        related_name="donation_links",
-        db_index=True,
-    )
-    slug: SlugField[str] = SlugField(max_length=64, unique=True)
-
-    require_email: BooleanField[bool] = BooleanField()
-    show_email: BooleanField[bool] = BooleanField()
-
-    require_phone: BooleanField[bool] = BooleanField()
-    show_phone: BooleanField[bool] = BooleanField()
-
-    require_name: BooleanField[bool] = BooleanField()
-    show_name: BooleanField[bool] = BooleanField()
-
-    require_social_link: BooleanField[bool] = BooleanField()
-    show_social_link: BooleanField[bool] = BooleanField()
-
-    def save(self, *args, **kwargs):
-        if self.require_email:
-            self.show_email = True
-        if self.require_name:
-            self.show_name = True
-        if self.require_phone:
-            self.show_phone = True
-        if self.require_social_link:
-            self.show_social_link = True
-
-        super().save(*args, **kwargs)
 
 
 class Session(BaseAbstractModel):
@@ -950,19 +914,19 @@ class Shop(BaseAbstractModel):
             type=InternalTransaction.Type.Affiliate,
         ).order_by("-created_at")
         internal_txs = internal_txs.annotate(
-            reference=F("transaction__transaction_request__payment__invoice__reference"),
+            reference=F("transaction_request__payment__preliminary_transaction__reference"),
         )
 
         internal_txs_filtered = internal_txs
         if reference:
             internal_txs_filtered = internal_txs_filtered.annotate(
-                reference_lower=Lower("transaction__transaction_request__payment__invoice__reference"),
+                reference_lower=Lower("transaction_request__payment__preliminary_transaction__reference"),
             ).filter(
                 reference_lower__icontains=reference.lower(),
             )
         if email:
             internal_txs_filtered = internal_txs_filtered.annotate(
-                email_lower=Lower("transaction__transaction_request__payment__invoice__shop__owner__email"),
+                email_lower=Lower("transaction_request__payment__preliminary_transaction__shop__owner__email"),
             ).filter(
                 email_lower__icontains=email.lower(),
             )
@@ -994,7 +958,7 @@ class Shop(BaseAbstractModel):
         )
         if email:
             referrals = referrals.annotate(
-                email_lower=Lower("transaction__transaction_request__payment__invoice__shop__owner__email"),
+                email_lower=Lower("transaction_request__payment__preliminary_transaction__shop__owner__email"),
             ).filter(
                 email_lower__icontains=email.lower(),
             )
@@ -1003,11 +967,11 @@ class Shop(BaseAbstractModel):
                 level=level,
             )
         referrals = referrals.values(
-            "transaction__transaction_request__payment__invoice__shop__owner__email",
+            "transaction_request__payment__preliminary_transaction__shop__owner__email",
         ).annotate(
             transaction_count=Count("transaction"),
             total_amount=Sum(F("amount") / 10 ** PRICE_DECIMALS),
-            email=F("transaction__transaction_request__payment__invoice__shop__owner__email"),
+            email=F("transaction_request__payment__preliminary_transaction__shop__owner__email"),
             level=F("level"),
         ).order_by("-total_amount")
 
@@ -1070,16 +1034,30 @@ class ShopCurrency(BaseAbstractModel):
     commission_paid_by_user: BooleanField[bool] = BooleanField(default=True, null=False)
 
 
-class Invoice(BaseAbstractModel):
+class PreliminaryTransaction(BaseAbstractModel):
+    reference: TextField[str] = TextField(
+        null=True,
+        default=random_reference,
+    )
+
+    shop: ForeignKey[Shop] = ForeignKey(
+        to=Shop,
+        on_delete=RESTRICT,
+        related_name="invoices",
+        db_index=True,
+    )
+
+    @property
+    def invoice(self):
+        raise NotImplementedError
+
+
+class Invoice(PreliminaryTransaction):
     class Method(IntegerChoices):
         ONLINE: int = 1
         MANUAL: int = 2
         MOCK: int = 3
 
-    reference: TextField[str] = TextField(
-        null=True,
-        default=random_reference,
-    )
     order_id: TextField[str] = TextField(
         max_length=100,
         null=True,
@@ -1089,12 +1067,6 @@ class Invoice(BaseAbstractModel):
         max_length=100,
         null=True,
         blank=True,
-    )
-    shop: ForeignKey[Shop] = ForeignKey(
-        to=Shop,
-        on_delete=RESTRICT,
-        related_name="invoices",
-        db_index=True,
     )
     amount: DecimalField[Decimal] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
@@ -1163,6 +1135,50 @@ class Invoice(BaseAbstractModel):
         return invoice
 
 
+class DonationLink(PreliminaryTransaction):
+    slug: SlugField[str] = SlugField(max_length=64, unique=True)
+
+    require_email: BooleanField[bool] = BooleanField()
+    show_email: BooleanField[bool] = BooleanField()
+
+    require_phone: BooleanField[bool] = BooleanField()
+    show_phone: BooleanField[bool] = BooleanField()
+
+    require_name: BooleanField[bool] = BooleanField()
+    show_name: BooleanField[bool] = BooleanField()
+
+    require_social_link: BooleanField[bool] = BooleanField()
+    show_social_link: BooleanField[bool] = BooleanField()
+
+    def save(self, *args, **kwargs):
+        if self.require_email:
+            self.show_email = True
+        if self.require_name:
+            self.show_name = True
+        if self.require_phone:
+            self.show_phone = True
+        if self.require_social_link:
+            self.show_social_link = True
+
+        super().save(*args, **kwargs)
+
+
+class Subscription(PreliminaryTransaction):
+    interval_day: IntegerField = IntegerField()
+    currency: ForeignKey[Currency] = ForeignKey(
+        to=Currency,
+        on_delete=RESTRICT,
+        related_name="subscriptions",
+        db_index=True,
+    )
+    amount: DecimalField[Decimal] = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+        default=0,
+    )
+    title: CharField = CharField(max_length=64)
+
+
 class TransactionRequest(BaseAbstractModel):
     class Method(IntegerChoices):
         ONLINE: int = 1
@@ -1202,7 +1218,7 @@ class TransactionRequest(BaseAbstractModel):
     currency: ForeignKey[Currency] = ForeignKey(
         to=Currency,
         on_delete=RESTRICT,
-        related_name="payments",
+        related_name="transaction_requests",
         db_index=True,
     )
     amount: DecimalField[Decimal] = DecimalField(
@@ -1229,16 +1245,8 @@ class TransactionRequest(BaseAbstractModel):
         default=Status.PENDING,
         db_index=True,
     )
-    shop: ForeignKey[Shop] = ForeignKey(
-        to=Shop,
-        on_delete=RESTRICT,
-        related_name="transaction_requests",
-        db_index=True,
-        null=True,
-        blank=True,
-    )
-    user: ForeignKey[User] = ForeignKey(
-        to=User,
+    preliminary_transaction: ForeignKey[PreliminaryTransaction] = ForeignKey(
+        to=PreliminaryTransaction,
         on_delete=RESTRICT,
         related_name="transaction_requests",
         db_index=True,
@@ -1254,17 +1262,6 @@ class TransactionRequest(BaseAbstractModel):
         blank=True,
     )
     moderated_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
-
-    class Meta:
-        constraints = [
-            CheckConstraint(
-                check=(
-                    Q(shop__isnull=True) & Q(user__isnull=False) |
-                    Q(shop__isnull=False) & Q(user__isnull=True)
-                ),
-                name="either_user_or_shop_can_have_value",
-            ),
-        ]
 
     @property
     def standard_currency(self) -> str:
@@ -1371,6 +1368,39 @@ class TransactionRequest(BaseAbstractModel):
     def dust(self) -> bool:
         return self.fee > self.amount
 
+    @property
+    def withdrawal(self):
+        raise NotImplementedError
+
+    @property
+    def conversion(self):
+        raise NotImplementedError
+
+
+class Wallet(BaseAbstractModel):
+    private_key: TextField = TextField(max_length=512)
+    address: TextField = TextField(db_index=True, max_length=128)
+    memp: TextField = TextField(db_index=True, max_length=64, null=True)
+    network: ForeignKey[Network] = ForeignKey(
+        to=Network,
+        on_delete=RESTRICT,
+    )
+
+    @staticmethod
+    def get_wallet(network: Network) -> Wallet:
+        try:
+            raw_wallet = network.blockchain_client.get_wallet()
+        except requests.exceptions.ConnectionError:
+            raise ServiceUnavailable(
+                detail=f"{network.name} API is unavailable",
+            )
+
+        return Wallet(
+            private_key=raw_wallet["private_key"],
+            address=raw_wallet["address"],
+            network=network,
+        )
+
 
 class Payment(TransactionRequest):
     class Type(IntegerChoices):
@@ -1380,18 +1410,10 @@ class Payment(TransactionRequest):
         SUBSCRIBE_PAYMENT: int = 4
         PAYMENT = 5
 
-    invoice: OneToOneField[Invoice] = OneToOneField(
-        to=Invoice,
-        on_delete=RESTRICT,
-        null=True,
-        related_name="payment",
-    )
-    private_key: TextField[str] = TextField()
     fixed_rate: BooleanField[bool] = BooleanField(default=True)
     fee_paid_by_user: BooleanField[bool] = BooleanField(default=False)
     commission_paid_by_user: BooleanField[bool] = BooleanField(default=False)
     due_date: DateTimeField[datetime] = DateTimeField(null=True)
-    address: TextField[str] = TextField(unique=True, db_index=True)
     rate: DecimalField[Decimal] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
@@ -1415,6 +1437,13 @@ class Payment(TransactionRequest):
     donation_email: CharField = CharField(max_length=128, null=True)
     donation_phone: CharField = CharField(max_length=64, null=True)
     donation_social_link: CharField = CharField(max_length=256, null=True)
+
+    wallet: ForeignKey[Wallet] = ForeignKey(
+        to=Wallet,
+        on_delete=RESTRICT,
+        related_name="payments",
+        db_index=True,
+    )
 
     objects = PaymentManager()
 
@@ -1470,22 +1499,22 @@ class Payment(TransactionRequest):
 
     @property
     def invoice_reference(self) -> str | None:
-        if self.invoice:
-            return self.invoice.reference
+        if self.preliminary_transaction:
+            return self.preliminary_transaction.reference
 
         return None
 
     @property
     def invoice_currency(self) -> str | None:
-        if self.invoice:
-            return self.invoice.currency.standard_name
+        if self.preliminary_transaction.invoice:
+            return self.preliminary_transaction.invoice.currency.standard_name
 
         return None
 
     @property
     def invoice_amount(self) -> str | None:
-        if self.invoice:
-            return self.invoice.standard_amount
+        if self.preliminary_transaction.invoice:
+            return self.preliminary_transaction.invoice.standard_amount
 
         return None
 
@@ -1585,28 +1614,12 @@ class Payment(TransactionRequest):
         currency = choice(Currency.objects.filter(disable=False).all())
         payment.currency = currency
 
-        wallet = payment.get_wallet(currency, fake=True)
-        payment.private_key = wallet["private_key"]
-        payment.address = wallet["address"]
+        wallet = Wallet.get_wallet(currency.networl)
+        wallet.save()
+        payment.wallet = wallet
         payment.type = Payment.Type.INVOICE_PAYMENT
 
         return payment
-
-    @staticmethod
-    def get_wallet(currency: Currency, fake: bool = FAKE_WALLET) -> dict:
-        if not fake:
-            try:
-                wallet = currency.blockchain_client.get_wallet()
-            except requests.exceptions.ConnectionError:
-                raise ServiceUnavailable(
-                    detail=f"{currency.network.name} API is unavailable",
-                )
-        else:
-            wallet = {
-                "address": str(uuid4()),
-                "private_key": str(uuid4()),
-            }
-        return wallet
 
     def manual_transfer(self, tx_hash: str):
         txs_info = self.blockchain_client.get_transaction(tx_hash)
@@ -1630,9 +1643,9 @@ class Payment(TransactionRequest):
 
                 transaction.save()
 
-                if self.invoice:
-                    self.invoice.method = Invoice.Method.MANUAL
-                    self.invoice.save()
+                if self.preliminary_transaction.invoice:
+                    self.preliminary_transaction.invoice.method = Invoice.Method.MANUAL
+                    self.preliminary_transaction.invoice.save()
 
                 self.status = TransactionRequest.Status.RESOLVED
 
@@ -1650,10 +1663,10 @@ class Payment(TransactionRequest):
 
         if self.balance > 0:
             shop_currency: ShopCurrency = ShopCurrency.objects.get(
-                shop=self.shop,
+                shop=self.preliminary_transaction.shop,
                 currency=self.currency,
             )
-            if self.shop.auto_convert and shop_currency.auto_convert:
+            if self.preliminary_transaction.shop.auto_convert and shop_currency.auto_convert:
                 receiver: str = binance.get_deposit_address(
                     coin_code=self.currency.coin.code,
                     network_name=self.currency.network.native_coin.code,
@@ -1666,32 +1679,32 @@ class Payment(TransactionRequest):
 
                 conversion: Conversion = Conversion()
                 conversion.currency = self.currency
-                conversion.destination_currency = self.shop.auto_convert_currency
+                conversion.destination_currency = self.preliminary_transaction.shop.auto_convert_currency
                 conversion.amount = conversion_amount
                 conversion.status = TransactionRequest.Status.PENDING
                 conversion.type = Conversion.Type.CONVERT
                 conversion.commission = self.commission
                 conversion.fee = self.fee
-                conversion.shop = self.shop
+                conversion.preliminary_transaction = self.preliminary_transaction
                 conversion.save()
 
                 transaction = {
-                    "sender": self.address,
+                    "sender": self.wallet.address,
                     "receiver": receiver,
                     "amount": float(self.balance),
                     "currency": self.currency.name,
-                    "private_key": self.private_key,
+                    "private_key": self.wallet.private_key,
                     "conversion_id": str(conversion.pk),
                 }
                 self.async_blockchain_client.send_binance_transaction(transaction)
 
             else:
                 transaction = {
-                    "sender": self.address,
+                    "sender": self.wallet.address,
                     "receiver": self.currency.network.hot_wallet,
                     "amount": int(self.balance),
                     "currency": self.currency.name,
-                    "private_key": self.private_key,
+                    "private_key": self.wallet.private_key,
                 }
                 self.async_blockchain_client.send_transaction(transaction)
 
@@ -1704,7 +1717,7 @@ class Payment(TransactionRequest):
         )
         if self.balance > 0:
             transaction = {
-                "receiver": self.address,
+                "receiver": self.wallet.address,
                 "amount": int(self.currency.network.loan_amount),
                 "currency": native_currency.name,
             }
@@ -1725,23 +1738,23 @@ class Payment(TransactionRequest):
         native_currency = Currency.objects.get(
             coin=self.currency.network.native_coin,
         )
-        balance = self.blockchain_client.get_balance(self.address)
+        balance = self.blockchain_client.get_balance(self.wallet.address)
         if balance > 0:
             transaction = {
-                "sender": self.address,
+                "sender": self.wallet.address,
                 "receiver": self.currency.network.bank_wallet,
                 "amount": int(balance),
                 "currency": native_currency.name,
-                "private_key": self.private_key,
+                "private_key": self.wallet.private_key,
             }
             self.async_blockchain_client.send_transaction(transaction)
 
     def under_amount(self) -> bool:
         shop_currency: ShopCurrency = ShopCurrency.objects.get(
-            shop=self.shop,
+            shop=self.preliminary_transaction.shop,
             currency=self.currency,
         )
-        if not self.shop.auto_convert or not shop_currency.auto_convert:
+        if not self.preliminary_transaction.shop.auto_convert or not shop_currency.auto_convert:
             return False
 
         min_amount = (
@@ -1757,11 +1770,11 @@ class Payment(TransactionRequest):
     def save(self, *args, **kwargs):
         if self._state.adding:
             currency: Currency = self.currency
-            if self.invoice:
-                invoice: Invoice = self.invoice
+            if hasattr(self.preliminary_transaction, "invoice"):
+                invoice: Invoice = self.preliminary_transaction.invoice
                 rate = invoice.currency.coin.price / currency.coin.price
 
-                self.shop = invoice.shop
+                self.preliminary_transaction = invoice
                 self.fixed_rate = invoice.fixed_rate
                 self.fee_paid_by_user = invoice.fee_paid_by_user
                 self.commission_paid_by_user = invoice.commission_paid_by_user
@@ -1777,13 +1790,13 @@ class Payment(TransactionRequest):
             else:
                 base_amount = self.amount
 
-            self.underpaid_threshold = self.shop.underpaid_threshold
-            self.overpaid_threshold = self.shop.overpaid_threshold
+            self.underpaid_threshold = self.preliminary_transaction.shop.underpaid_threshold
+            self.overpaid_threshold = self.preliminary_transaction.shop.overpaid_threshold
 
             if not self.fixed_rate and (self.fee_paid_by_user or self.commission_paid_by_user):
                 raise Exception
 
-            shop_currency = self.shop.shopcurrency_set.get(currency__name=self.currency.name)
+            shop_currency = self.preliminary_transaction.shop.shopcurrency_set.get(currency__name=self.currency.name)
             if not shop_currency.active:
                 raise ValidationError("Currently, the benefiter is not accepting this currency.")
 
@@ -1810,7 +1823,7 @@ class Payment(TransactionRequest):
             else:
                 self.fee = 0
 
-            self.commission = base_amount * self.shop.commission_rate
+            self.commission = base_amount * self.preliminary_transaction.shop.commission_rate
             # We include network fluctuate in commission
             self.commission += base_amount * currency.coin.fluctuate
 
@@ -1846,7 +1859,7 @@ class Payment(TransactionRequest):
             return
 
         transactions = self.blockchain_client.get_transactions(
-            self.address,
+            self.wallet.address,
         )
         transactions = sorted(transactions, key=itemgetter("time"))
 
@@ -1855,11 +1868,11 @@ class Payment(TransactionRequest):
                 coin=self.currency.network.native_coin,
             )
             deposit_condition = (
-                self.address == tx["receiver"]
+                self.wallet.address == tx["receiver"]
                 and self.currency.name == tx["currency"]
             )
             transfer_condition = (
-                self.address == tx["sender"] and self.currency.name == tx["currency"]
+                self.wallet.address == tx["sender"] and self.currency.name == tx["currency"]
             )
             loan_condition = (
                 self.currency.network.bank_wallet == tx["sender"]
@@ -1912,16 +1925,14 @@ class Payment(TransactionRequest):
             transaction_ = transaction_.first()
             InternalTransaction.add_deposit(
                 amount=(transaction_.amount - (self.fee + self.commission)),
-                shop=self.shop,
+                shop=self.preliminary_transaction.shop,
                 currency=self.currency,
-                transaction=transaction_,
                 transaction_request=self,
             )
 
             InternalTransaction.add_affiliate(
                 amount=self.commission,
-                shop=self.shop,
-                transaction=transaction_,
+                shop=self.preliminary_transaction.shop,
                 transaction_request=self,
             )
 
@@ -1978,13 +1989,13 @@ class Payment(TransactionRequest):
             return
 
         transactions = self.blockchain_client.get_transactions(
-            self.address,
+            self.wallet.address,
         )
         transactions = sorted(transactions, key=itemgetter("time"))
         deposit_txs = []
         for tx in transactions:
             deposit_condition = (
-                self.address == tx["receiver"]
+                self.wallet.address == tx["receiver"]
                 and self.currency.name == tx["currency"]
             )
             if deposit_condition:
@@ -2025,9 +2036,8 @@ class Payment(TransactionRequest):
         for transaction_ in transactions:
             InternalTransaction.add_deposit(
                 amount=(transaction_.amount - (self.fee + self.commission)),
-                shop=self.shop,
+                shop=self.preliminary_transaction.shop,
                 currency=self.currency,
-                transaction=transaction_,
                 transaction_request=self,
             )
 
@@ -2060,13 +2070,13 @@ class Withdrawal(TransactionRequest):
         if is_adding_shop_withdrawal:
             balance: Decimal
             if self.type == self.Type.WITHDRAW:
-                balance = self.shop.balance(self.currency)
+                balance = self.preliminary_transaction.shop.balance(self.currency)
             elif self.type == self.Type.AFFILIATE_WITHDRAW:
-                balance = self.shop.affiliate_balance()
+                balance = self.preliminary_transaction.shop.affiliate_balance()
             else:
                 raise ValueError("invalid type")
             self.fee = self.calculated_fee * 2
-            self.commission = self.amount * self.shop.commission_rate
+            self.commission = self.amount * self.preliminary_transaction.shop.commission_rate
 
             if (self.fee + self.commission) >= self.amount:
                 raise DustTransaction
@@ -2089,7 +2099,7 @@ class Withdrawal(TransactionRequest):
 
         if is_adding_shop_withdrawal:
             InternalTransaction.add_initial_withdraw(
-                shop=self.shop,
+                shop=self.preliminary_transaction.shop,
                 transaction_request=self,
                 amount=self.amount,
             )
@@ -2101,7 +2111,7 @@ class Withdrawal(TransactionRequest):
         self.rejected_at = timezone.now()
         self.save()
         InternalTransaction.add_fake_deposit(
-            shop=self.shop,
+            shop=self.preliminary_transaction.shop,
             transaction_request=self,
         )
 
@@ -2245,7 +2255,7 @@ class Conversion(TransactionRequest):
     @property
     def standard_converted_amount(self) -> Decimal:
         deposits = InternalTransaction.objects.filter(
-            transaction__transaction_request=self.id,
+            transaction_request=self.id,
             type=InternalTransaction.Type.Deposit,
         )
 
@@ -2336,7 +2346,7 @@ class Conversion(TransactionRequest):
         )
         deposit_internal_transaction.amount = transaction.amount - destination_fee - destination_commission
 
-        deposit_internal_transaction.shop = self.shop
+        deposit_internal_transaction.shop = self.preliminary_transaction.shop
         deposit_internal_transaction.save()
 
         self.status = TransactionRequest.Status.COMPLETED
@@ -2404,7 +2414,7 @@ class Conversion(TransactionRequest):
         self.rejected_at = timezone.now()
         self.save()
         InternalTransaction.add_fake_deposit(
-            shop=self.shop,
+            shop=self.preliminary_transaction.shop,
             transaction_request=self,
         )
 
@@ -2436,11 +2446,11 @@ class Conversion(TransactionRequest):
             self.status = TransactionRequest.Status.ACCEPTING
 
             self.fee = self.calculated_fee * 2
-            self.commission = self.amount * self.shop.commission_rate
+            self.commission = self.amount * self.preliminary_transaction.shop.commission_rate
             if (self.fee + self.commission) >= self.amount:
                 raise DustTransaction
 
-            balance = self.shop.balance(self.currency)
+            balance = self.preliminary_transaction.shop.balance(self.currency)
             if self.amount > balance:
                 raise InsufficientBalance
 
@@ -2448,7 +2458,7 @@ class Conversion(TransactionRequest):
 
         if is_adding:
             InternalTransaction.add_initial_withdraw(
-                shop=self.shop,
+                shop=self.preliminary_transaction.shop,
                 transaction_request=self,
                 amount=self.amount - self.fee - self.commission,
             )
@@ -2654,7 +2664,7 @@ class Block(BaseAbstractModel):
                 for tx in txs:
                     if (
                         transaction_.type == Transaction.Type.DEPOSIT and
-                        tx["receiver"].lower() == payment.address.lower()
+                        tx["receiver"].lower() == payment.wallet.address.lower()
                     ) or (
                         transaction_.type == Transaction.Type.MANUAL_TRANSFER and
                         tx["receiver"].lower() == payment.currency.network.hot_wallet.lower()
@@ -2700,13 +2710,6 @@ class InternalTransaction(BaseAbstractModel):
         choices=Type.choices,
         db_index=True,
     )
-    transaction: ForeignKey[Transaction] = ForeignKey(
-        to=Transaction,
-        on_delete=RESTRICT,
-        db_index=True,
-        null=True,
-        related_name="internal_transactions",
-    )
     transaction_request: ForeignKey[TransactionRequest] = ForeignKey(
         TransactionRequest,
         on_delete=RESTRICT,
@@ -2729,9 +2732,6 @@ class InternalTransaction(BaseAbstractModel):
     )
     level: SmallIntegerField = SmallIntegerField(null=True, blank=True)
 
-    class Meta:
-        unique_together = ("type", "shop", "transaction")
-
     @classmethod
     def estimated_value_calculator(cls) -> CombinedExpression:
         estimated_value = (
@@ -2745,7 +2745,6 @@ class InternalTransaction(BaseAbstractModel):
         amount: int,
         shop: Shop,
         currency: Currency,
-        transaction: Transaction = None,
         transaction_request: TransactionRequest = None,
     ):
         input_tx: InternalTransaction = InternalTransaction(
@@ -2753,7 +2752,6 @@ class InternalTransaction(BaseAbstractModel):
             type=InternalTransaction.Type.Deposit,
             shop=shop,
             currency=currency,
-            transaction=transaction,
             transaction_request=transaction_request,
         )
         input_tx.save()
@@ -2762,14 +2760,13 @@ class InternalTransaction(BaseAbstractModel):
     def add_affiliate(
         amount: int,
         shop: Shop,
-        transaction: Transaction = None,
         transaction_request: TransactionRequest = None,
     ):
         affiliation_currency: Currency = Currency.objects.get(name="USDTTRC20")
-        rate = transaction.currency.coin.price / affiliation_currency.coin.price
+        rate = transaction_request.currency.coin.price / affiliation_currency.coin.price
 
         amount_in_affiliate_currency = (
-            (amount / (10 ** transaction.currency.coin.decimals))
+            (amount / (10 ** transaction_request.currency.coin.decimals))
             * 10 ** affiliation_currency.coin.decimals
             * rate
         )
@@ -2787,7 +2784,6 @@ class InternalTransaction(BaseAbstractModel):
                 amount=amount_in_affiliate_currency * AFFILIATION_REWARD_RATE[level],
                 type=InternalTransaction.Type.Affiliate,
                 shop=referral_link.shop,
-                transaction=transaction,
                 level=level,
                 currency=affiliation_currency,
                 transaction_request=transaction_request,
@@ -2803,7 +2799,8 @@ class InternalTransaction(BaseAbstractModel):
         amount: int,
     ):
         type_: InternalTransaction.Type
-        if (hasattr(transaction_request, "conversion") and
+        if (
+            hasattr(transaction_request, "conversion") and
             transaction_request.conversion.type in
             (
                 Conversion.Type.CONVERT,
@@ -3052,9 +3049,9 @@ class AffiliateDepositsDBView(DBView):
         internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
             type=InternalTransaction.Type.Affiliate,
         ).annotate(
-            reference=Lower("transaction__transaction_request__payment__invoice__reference"),
+            reference=Lower("transaction_request__payment__preliminary_transaction__reference"),
             estimated_amount=InternalTransaction.estimated_value_calculator(),
-            email=Lower("transaction__transaction_request__payment__invoice__shop__owner__email"),
+            email=Lower("transaction_request__payment__preliminary_transaction__shop__owner__email"),
             owner_id=F("shop__owner"),
         ).values(
             "created_at",
@@ -3095,9 +3092,9 @@ class AffiliateReferralDBView(DBView):
         internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
             type=InternalTransaction.Type.Affiliate,
         ).annotate(
-            reference=Lower("transaction__transaction_request__payment__invoice__reference"),
+            reference=Lower("transaction_request__payment__preliminary_transaction__reference"),
             estimated_amount=InternalTransaction.estimated_value_calculator(),
-            email=Lower("transaction__transaction_request__payment__invoice__shop__owner__email"),
+            email=Lower("transaction_request__payment__preliminary_transaction__shop__owner__email"),
             owner_id=F("shop__owner"),
         )
 
