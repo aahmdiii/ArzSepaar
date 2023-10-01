@@ -248,7 +248,8 @@ class User(AbstractUser):
             value, name = choose
             if value == self.status:
                 return name.upper()
-        return None
+
+        raise ValueError("invalid status")
 
     @property
     def token(self):
@@ -978,7 +979,7 @@ class Shop(BaseAbstractModel):
         return referrals
 
 
-class IP(BaseAbstractModel):
+class ShopIP(BaseAbstractModel):
     class Status(IntegerChoices):
         PENDING: int = 1
         ACTIVE: int = 2
@@ -996,7 +997,7 @@ class IP(BaseAbstractModel):
     ordering_fields = ["-created_at"]
 
 
-class Wallet(BaseAbstractModel):
+class ShopWallet(BaseAbstractModel):
     class Status(IntegerChoices):
         PENDING: int = 1
         ACTIVE: int = 2
@@ -1387,7 +1388,7 @@ class Wallet(BaseAbstractModel):
     )
 
     @staticmethod
-    def get_wallet(network: Network) -> Wallet:
+    def get_wallet(network: Network) -> ShopWallet:
         try:
             raw_wallet = network.blockchain_client.get_wallet()
         except requests.exceptions.ConnectionError:
@@ -1395,7 +1396,7 @@ class Wallet(BaseAbstractModel):
                 detail=f"{network.name} API is unavailable",
             )
 
-        return Wallet(
+        return ShopWallet(
             private_key=raw_wallet["private_key"],
             address=raw_wallet["address"],
             network=network,
@@ -1438,7 +1439,7 @@ class Payment(TransactionRequest):
     donation_phone: CharField = CharField(max_length=64, null=True)
     donation_social_link: CharField = CharField(max_length=256, null=True)
 
-    wallet: ForeignKey[Wallet] = ForeignKey(
+    wallet: ForeignKey[ShopWallet] = ForeignKey(
         to=Wallet,
         on_delete=RESTRICT,
         related_name="payments",
@@ -1614,7 +1615,7 @@ class Payment(TransactionRequest):
         currency = choice(Currency.objects.filter(disable=False).all())
         payment.currency = currency
 
-        wallet = Wallet.get_wallet(currency.networl)
+        wallet = ShopWallet.get_wallet(currency.networl)
         wallet.save()
         payment.wallet = wallet
         payment.type = Payment.Type.INVOICE_PAYMENT

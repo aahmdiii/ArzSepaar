@@ -30,7 +30,6 @@ from rest_framework.serializers import (
 from rest_framework.validators import UniqueValidator
 
 from backend.srvs.gateway.gateway.api.models import (
-    IP,
     Block,
     Coin,
     Conversion,
@@ -43,9 +42,10 @@ from backend.srvs.gateway.gateway.api.models import (
     Session,
     Shop,
     ShopCurrency,
+    ShopIP,
+    ShopWallet,
     Transaction,
     User,
-    Wallet,
     Withdrawal,
 )
 from backend.srvs.gateway.gateway.api.settings import (
@@ -401,7 +401,7 @@ class ProviderUserSerializer(ModelSerializer):
 
 class ProviderIPSerializer(BaseSerializer):
     class Meta:
-        model = IP
+        model = ShopIP
         fields = [
             *BaseSerializer.Meta.fields,
             "shop",
@@ -412,7 +412,7 @@ class ProviderIPSerializer(BaseSerializer):
 
 class ProviderWalletSerializer(BaseSerializer):
     class Meta:
-        model = Wallet
+        model = ShopWallet
         fields = [
             *BaseSerializer.Meta.fields,
             "shop",

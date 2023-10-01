@@ -45,7 +45,6 @@ from backend.srvs.gateway.gateway.api.exceptions import (
     GenerateInvoiceForDeactivatedShop,
 )
 from backend.srvs.gateway.gateway.api.models import (
-    IP,
     AffiliateDepositsDBView,
     AffiliateReferralDBView,
     Block,
@@ -64,10 +63,11 @@ from backend.srvs.gateway.gateway.api.models import (
     Session,
     Shop,
     ShopCurrency,
+    ShopIP,
+    ShopWallet,
     Transaction,
     TransactionRequest,
     User,
-    Wallet,
     Withdrawal,
 )
 from backend.srvs.gateway.gateway.api.permissions import (
@@ -545,7 +545,7 @@ class PublicInvoiceViewSet(RetrieveModelMixin, GenericViewSet):
             )
 
         currency = validated_data["currency"]
-        wallet = Wallet.get_wallet(network=currency.network)
+        wallet = ShopWallet.get_wallet(network=currency.network)
         wallet.save()
 
         payment = Payment(
@@ -1173,7 +1173,7 @@ class SelfShopViewSet(
             raise DisabledCoin(
                 "selected currency is disable please select another coin",
             )
-        wallet = Wallet.get_wallet(network=currency.network)
+        wallet = ShopWallet.get_wallet(network=currency.network)
         wallet.save()
 
         preliminary = PreliminaryTransaction(
@@ -1522,7 +1522,7 @@ class ProviderUserViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
 class ProviderIPViewSet(ModelViewSet):
     permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
     throttle_scope = "provider"
-    queryset = IP.objects.all()
+    queryset = ShopIP.objects.all()
     serializer_class = ProviderIPSerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     filterset_fields = {
@@ -1535,7 +1535,7 @@ class ProviderIPViewSet(ModelViewSet):
 class ProviderWalletViewSet(ModelViewSet):
     permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
     throttle_scope = "provider"
-    queryset = Wallet.objects.all()
+    queryset = ShopWallet.objects.all()
     serializer_class = ProviderWalletSerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     filterset_fields = {
