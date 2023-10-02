@@ -674,7 +674,6 @@ class InternalTransactionAdmin(admin.ModelAdmin):
         "type",
         "amount",
         "currency",
-        "transaction_link",
         "shop",
         "created_at",
         "transaction_request_link",
@@ -689,7 +688,7 @@ class InternalTransactionAdmin(admin.ModelAdmin):
     ordering = ("-created_at",)
 
     def transaction_request_link(self, obj):
-        if obj.transaction:
+        if obj.transaction_request:
             if hasattr(obj.transaction.transaction_request, "payment"):
                 return format_html(
                     f'<a href="/api/payment/{obj.transaction.transaction_request.payment.pk}/">'
@@ -706,15 +705,3 @@ class InternalTransactionAdmin(admin.ModelAdmin):
 
     transaction_request_link.allow_tags = True
     transaction_request_link.short_description = "Transaction Request"
-
-    def transaction_link(self, obj):
-        if obj.transaction:
-            return format_html(
-                f'<a href="/admin/api/transaction/{obj.transaction.pk}/">'
-                f'{obj.transaction.pk}'
-                f'</a>',
-            )
-        return None
-
-    transaction_link.allow_tags = True
-    transaction_link.short_description = "transaction"

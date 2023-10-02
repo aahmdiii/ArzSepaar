@@ -101,7 +101,7 @@ def callback(request: Request):
                 log.info("successfully updated convert flag")
 
                 gateway.binance_withdraw(convert_data["conversion_id"])
-                log.info(f"{request['function']}: hash={transaction['hash']}")
+                log.info(f"{request['function']}")
             except HTTPError as e:
                 if "transaction hash already exists" in e.strerror:
                     log.warning(f"transaction already exists {transaction}")
