@@ -55,7 +55,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "django_filters",
     "corsheaders",
-    "drf_yasg",
+    "drf_spectacular",
     "backend.srvs.gateway.gateway.api",
     "backend.srvs.gateway.gateway.frontend",
     "backend.srvs.gateway.gateway.health",
@@ -156,6 +156,7 @@ REST_FRAMEWORK = {
         "self": f"{env.int('SELF_RATE_LIMIT', 3)}/min",
         "provider": f"{env.int('PROVIDER_RATE_LIMIT', 5)}/min",
     },
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
 }
 if DEBUG:
     REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
@@ -168,6 +169,15 @@ if DISABLE_CSRF and DEBUG:
             "CsrfExemptSessionAuthentication"
         ),
     ]
+
+SPECTACULAR_SETTINGS = {
+    "TITLE": "Zion API",
+    "DESCRIPTION": "Crypto payment gateway",
+    "VERSION": "0.3.4",
+    "SERVE_INCLUDE_SCHEMA": True,
+    "SERVE_PUBLIC": True,
+    "SERVERS": [{"url": "{protocol}:/", "variables": {"protocol": {"enum": ["http", "https"], "default": "https"}}}],
+}
 
 # Authentication
 AUTH_USER_MODEL = "api.User"

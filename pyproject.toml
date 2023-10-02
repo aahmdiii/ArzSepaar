@@ -40,6 +40,7 @@ coreapi = "^2.3.3"
 pyyaml = "^6.0"
 cryptography = "^41.0.2"
 django-db-views = "^0.1.5"
+drf-spectacular = "^0.26.5"
 
 [tool.poetry.group.dev.dependencies]
 django-stubs = "^1.16.0"

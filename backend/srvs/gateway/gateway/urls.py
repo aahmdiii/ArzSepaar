@@ -7,7 +7,6 @@ from django.urls import (
     path,
 )
 from rest_framework import routers
-from rest_framework.request import Request
 from rest_framework.routers import BaseRouter
 
 from backend.srvs.gateway.gateway.api.views import (
@@ -178,31 +177,10 @@ if GATEWAY_TYPE == "TEST":
     ]
 
 if settings.DEBUG:
-    from drf_yasg import openapi
-    from drf_yasg.generators import OpenAPISchemaGenerator
-    from drf_yasg.openapi import Swagger
-    from drf_yasg.views import get_schema_view
-
-
-    class HttpAndHttpsSchemaGenerator(OpenAPISchemaGenerator):
-        def get_schema(
-            self,
-            request: Request | None = None,
-            public: bool = False,
-        ) -> Swagger:
-            schema = super().get_schema(request, public)
-            schema.schemes = ["http", "https"]
-            return schema
-
-
-    schema_view = get_schema_view(
-        openapi.Info(
-            title="Zion API",
-            default_version="0.3.4",
-            description="Crypto payment gateway",
-        ),
-        public=True,
-        generator_class=HttpAndHttpsSchemaGenerator,
+    from drf_spectacular.views import (
+        SpectacularAPIView,
+        SpectacularRedocView,
+        SpectacularSwaggerView,
     )
 
     urlpatterns += [
@@ -210,19 +188,15 @@ if settings.DEBUG:
             "api-auth/",
             include("rest_framework.urls", namespace="rest_framework"),
         ),
+        path("schema/", SpectacularAPIView.as_view(), name="schema"),
         path(
             "swagger/",
-            schema_view.with_ui("swagger", cache_timeout=0),
+            SpectacularSwaggerView.as_view(url_name="schema"),
             name="schema-swagger-ui",
         ),
         path(
             "redoc/",
-            schema_view.with_ui("redoc", cache_timeout=0),
+            SpectacularRedocView.as_view(url_name="schema"),
             name="schema-redoc",
-        ),
-        path(
-            "swagger<format>",
-            schema_view.without_ui(cache_timeout=0),
-            name="schema-json",
         ),
     ]
