@@ -1,0 +1,16 @@
+{
+  "name": "font-family",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/font-family/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "lint": {
+      "executor": "@nx/linter:eslint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": ["libs/font-family/**/*.{ts,tsx,js,jsx}"]
+      }
+    }
+  }
+}
