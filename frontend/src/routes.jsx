@@ -18,6 +18,7 @@ import Transaction from './pages/Transaction';
 import DashboardLayoutProvider from './layoutProvider/DashboardLayoutProvider';
 import Users from './providerPage/Users';
 import Dashboard from './providerPage/Dashboard';
+import Withdrawal from './providerPage/Withdrawal';
 
 export default function Router() {
   const routes = useRoutes([
@@ -62,6 +63,7 @@ export default function Router() {
         { path: '/provider', element: <Navigate to="/provider/dashboard/" replace /> },
         { path: '/provider/shops/', element: <Users /> },
         { path: '/provider/dashboard/', element: <Dashboard /> },
+        { path: '/provider/withdrawal/', element: <Withdrawal /> },
       ],
     },
   ]);

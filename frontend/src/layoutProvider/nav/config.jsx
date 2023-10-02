@@ -11,6 +11,11 @@ const navConfig = [
     path: '/provider/shops/',
     icon: 'user',
   },
+  {
+    title: 'Withdrawal',
+    path: '/provider/withdrawal/',
+    icon: 'withdrawal',
+  },
 ];
 
 export { navConfig };
