@@ -399,7 +399,7 @@ class ProviderUserSerializer(ModelSerializer):
         ]
 
 
-class ProviderIPSerializer(BaseSerializer):
+class ProviderShopIPSerializer(BaseSerializer):
     class Meta:
         model = ShopIP
         fields = [
@@ -410,7 +410,7 @@ class ProviderIPSerializer(BaseSerializer):
         ]
 
 
-class ProviderWalletSerializer(BaseSerializer):
+class ProviderShopWalletSerializer(BaseSerializer):
     class Meta:
         model = ShopWallet
         fields = [

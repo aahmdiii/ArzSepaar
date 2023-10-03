@@ -1388,7 +1388,7 @@ class Wallet(BaseAbstractModel):
     )
 
     @staticmethod
-    def get_wallet(network: Network) -> ShopWallet:
+    def get_wallet(network: Network) -> Wallet:
         try:
             raw_wallet = network.blockchain_client.get_wallet()
         except requests.exceptions.ConnectionError:
@@ -1396,7 +1396,7 @@ class Wallet(BaseAbstractModel):
                 detail=f"{network.name} API is unavailable",
             )
 
-        return ShopWallet(
+        return Wallet(
             private_key=raw_wallet["private_key"],
             address=raw_wallet["address"],
             network=network,
@@ -1439,7 +1439,7 @@ class Payment(TransactionRequest):
     donation_phone: CharField = CharField(max_length=64, null=True)
     donation_social_link: CharField = CharField(max_length=256, null=True)
 
-    wallet: ForeignKey[ShopWallet] = ForeignKey(
+    wallet: ForeignKey[Wallet] = ForeignKey(
         to=Wallet,
         on_delete=RESTRICT,
         related_name="payments",

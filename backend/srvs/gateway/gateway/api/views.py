@@ -68,6 +68,7 @@ from backend.srvs.gateway.gateway.api.models import (
     Transaction,
     TransactionRequest,
     User,
+    Wallet,
     Withdrawal,
 )
 from backend.srvs.gateway.gateway.api.permissions import (
@@ -93,14 +94,14 @@ from backend.srvs.gateway.gateway.api.serializers import (
     PaymentSerializer,
     ProviderBuyNetworkSerializer,
     ProviderInvoiceSerializer,
-    ProviderIPSerializer,
     ProviderManualTransferPayment,
     ProviderNetworkSerializer,
     ProviderPaymentSerializer,
     ProviderShopCurrencySerializer,
+    ProviderShopIPSerializer,
     ProviderShopSerializer,
+    ProviderShopWalletSerializer,
     ProviderUserSerializer,
-    ProviderWalletSerializer,
     PublicCoinSerializer,
     PublicCurrencySerializer,
     PublicDonationLinkSerializer,
@@ -545,7 +546,7 @@ class PublicInvoiceViewSet(RetrieveModelMixin, GenericViewSet):
             )
 
         currency = validated_data["currency"]
-        wallet = ShopWallet.get_wallet(network=currency.network)
+        wallet = Wallet.get_wallet(network=currency.network)
         wallet.save()
 
         payment = Payment(
@@ -1173,7 +1174,7 @@ class SelfShopViewSet(
             raise DisabledCoin(
                 "selected currency is disable please select another coin",
             )
-        wallet = ShopWallet.get_wallet(network=currency.network)
+        wallet = Wallet.get_wallet(network=currency.network)
         wallet.save()
 
         preliminary = PreliminaryTransaction(
@@ -1519,11 +1520,11 @@ class ProviderUserViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
     ordering_fields = ["date_joined"]
 
 
-class ProviderIPViewSet(ModelViewSet):
+class ProviderShopIPViewSet(ModelViewSet):
     permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
     throttle_scope = "provider"
     queryset = ShopIP.objects.all()
-    serializer_class = ProviderIPSerializer
+    serializer_class = ProviderShopIPSerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     filterset_fields = {
         "shop": ["exact"],
@@ -1532,11 +1533,11 @@ class ProviderIPViewSet(ModelViewSet):
     ordering_fields = ["created_at"]
 
 
-class ProviderWalletViewSet(ModelViewSet):
+class ProviderShopWalletViewSet(ModelViewSet):
     permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
     throttle_scope = "provider"
     queryset = ShopWallet.objects.all()
-    serializer_class = ProviderWalletSerializer
+    serializer_class = ProviderShopWalletSerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     filterset_fields = {
         "shop": ["exact"],
