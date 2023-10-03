@@ -173,7 +173,7 @@ if DISABLE_CSRF and DEBUG:
 SPECTACULAR_SETTINGS = {
     "TITLE": "Zion API",
     "DESCRIPTION": "Crypto payment gateway",
-    "VERSION": "0.3.4",
+    "VERSION": "0.3.4a1",
     "SERVE_INCLUDE_SCHEMA": True,
     "SERVE_PUBLIC": True,
     "SERVERS": [{"url": "{protocol}:/", "variables": {"protocol": {"enum": ["http", "https"], "default": "https"}}}],
