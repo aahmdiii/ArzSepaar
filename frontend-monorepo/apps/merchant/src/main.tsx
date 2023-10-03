@@ -8,6 +8,7 @@ import {store} from "./core/store";
 import MuiTheme from "../../../libs/mui-theme/src/lib/mui-theme";
 // eslint-disable-next-line @nx/enforce-module-boundaries
 import FontFamily from "../../../libs/font-family/src/lib/font-family";
+import './i18n/config'
 
 const queryClient = new QueryClient();
 const root = ReactDOM.createRoot(
