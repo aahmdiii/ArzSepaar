@@ -1,5 +1,5 @@
 import {configureStore} from '@reduxjs/toolkit'
-import counterReducer from '@/core/store/features/counter/counterSlice'
+import counterReducer from '@merchant/src/core/store/features/counter/counterSlice'
 
 export const store = configureStore({
     reducer: {

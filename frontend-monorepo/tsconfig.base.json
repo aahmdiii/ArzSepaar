@@ -16,6 +16,7 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
+      "@merchant/*": ["apps/merchant/*"],
       "@new-zion/font-family": ["libs/font-family/src/index.ts"],
       "@new-zion/mui-theme": ["libs/mui-theme/src/index.ts"]
     }

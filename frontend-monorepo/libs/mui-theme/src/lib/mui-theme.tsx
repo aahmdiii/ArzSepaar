@@ -1,13 +1,16 @@
-import {ThemeProvider} from "@mui/material";
-import {FC} from "react";
-import theme from "../theme";
+import { ThemeProvider } from '@mui/material';
+import { FC, ReactNode } from 'react';
+import theme from '../theme';
+import CssBaseline from '@mui/material/CssBaseline';
 
-const MuiTheme:FC<any> = ({children}) => {
+type Props = {
+  children: ReactNode;
+};
+export const MuiTheme: FC<Props> = ({ children }) => {
   return (
-    <ThemeProvider theme={theme} >
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
       {children}
     </ThemeProvider>
-  )
-}
-
-export default MuiTheme
+  );
+};

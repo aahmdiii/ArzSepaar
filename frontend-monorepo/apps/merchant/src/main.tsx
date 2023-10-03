@@ -1,14 +1,10 @@
 import * as ReactDOM from 'react-dom/client';
-import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
-import CssBaseline from '@mui/material/CssBaseline';
-import {AppRoutes} from "./app/routing/AppRoutes";
-import {Provider} from "react-redux";
-import {store} from "./core/store";
-// eslint-disable-next-line @nx/enforce-module-boundaries
-import MuiTheme from "../../../libs/mui-theme/src/lib/mui-theme";
-// eslint-disable-next-line @nx/enforce-module-boundaries
-import FontFamily from "../../../libs/font-family/src/lib/font-family";
-import './i18n/config'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { AppRoutes } from './app/routing/AppRoutes';
+import { Provider } from 'react-redux';
+import { store } from './core/store';
+import { MuiTheme } from '@new-zion/mui-theme';
+import { FontFamily } from '@new-zion/font-family';
 
 const queryClient = new QueryClient();
 const root = ReactDOM.createRoot(
@@ -17,12 +13,11 @@ const root = ReactDOM.createRoot(
 root.render(
   <QueryClientProvider client={queryClient}>
     <FontFamily>
-      <MuiTheme>
-        <CssBaseline/>
+     <MuiTheme>
         <Provider store={store}>
           <AppRoutes/>
         </Provider>
-      </MuiTheme>
+     </MuiTheme>
     </FontFamily>
   </QueryClientProvider>
 );

@@ -3,7 +3,7 @@ const colors = {
         main: '#1976d2',
         light: '#475569',
         dark: '#0F172A',
-        text: '#1E293B',
+      contrastText: '#1E293B',
     },
     secondary: {
         main: '#fff',

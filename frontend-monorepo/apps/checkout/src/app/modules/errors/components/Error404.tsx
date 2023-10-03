@@ -1,6 +1,6 @@
 import {FC} from 'react'
 import {Link} from 'react-router-dom'
-import {toAbsoluteUrl} from '@/core/helper/AssetHelpers.ts'
+import {toAbsoluteUrl} from '@merchant/src/core/helper/AssetHelpers.ts'
 
 const Error404: FC = () => {
   return (
