@@ -3,6 +3,7 @@ from tronpy.abi import trx_abi
 from tronpy.exceptions import BadAddress, BlockNotFound, TransactionError
 from tronpy.keys import (  # type: ignore
     PrivateKey,
+    is_base58check_address,
     to_base58check_address,
     to_hex_address,
 )
@@ -42,7 +43,7 @@ class TronAdapter(BlockchainAdapterInterface):
         print("Private Key is ", private_key)
 
         account = private_key.public_key.to_base58check_address()
-        print("Accuont Address is ", account)
+        print("Account Address is ", account)
 
         wallet = Wallet()
         wallet.private_key = str(private_key)
@@ -78,6 +79,9 @@ class TronAdapter(BlockchainAdapterInterface):
         self, *, priv_key, sender, receiver, amount, currency=None, memo: int = None,
     ):
         private_key_obj = PrivateKey.fromhex(hex_str=priv_key)
+
+        if not is_base58check_address(receiver):
+            raise TransactionError("Invalid Receiver address")
 
         if not currency or currency == "TRX":
             partial_transaction = self._create_trx_transfer(
@@ -164,7 +168,7 @@ class TronAdapter(BlockchainAdapterInterface):
         hash_ = transaction["txID"]
         fee = transaction["ret"][0].get("fee")
         height = transaction.get("blockNumber")
-        time = transaction.get("block_timestamp")
+        time: int = transaction.get("block_timestamp")
         if time:
             time = int(time / 1000)
 
@@ -293,7 +297,7 @@ class TronAdapter(BlockchainAdapterInterface):
         amount = int(transaction["value"])
         sender = transaction["from"]
         receiver = transaction["to"]
-        currency = CONTRACT_ADDRESSES_REVERSED.get(transaction["token_info"]["address"])
+        currency = str(CONTRACT_ADDRESSES_REVERSED.get(transaction["token_info"]["address"]))
         if not currency:
             return None
         hash_ = transaction["transaction_id"]
@@ -330,6 +334,7 @@ class TronAdapter(BlockchainAdapterInterface):
         block: Block = Block(
             height=raw_block["block_header"]["raw_data"]["number"],
             time=block_timestamp,
+            network="TRX",
         )
 
         return block
