@@ -40,10 +40,10 @@ class TronAdapter(BlockchainAdapterInterface):
 
     async def gen_wallet(self):
         private_key = PrivateKey.random()
-        print("Private Key is ", private_key)
+        print("Private key is ", private_key)
 
         account = private_key.public_key.to_base58check_address()
-        print("Account Address is ", account)
+        print("Account address is ", account)
 
         wallet = Wallet()
         wallet.private_key = str(private_key)
@@ -81,7 +81,7 @@ class TronAdapter(BlockchainAdapterInterface):
         private_key_obj = PrivateKey.fromhex(hex_str=priv_key)
 
         if not is_base58check_address(receiver):
-            raise TransactionError("Invalid Receiver address")
+            raise TransactionError("invalid receiver address")
 
         if not currency or currency == "TRX":
             partial_transaction = self._create_trx_transfer(
