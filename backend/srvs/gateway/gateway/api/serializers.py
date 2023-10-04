@@ -443,6 +443,50 @@ class ProviderShopSerializer(BaseSerializer):
         ]
 
 
+class ProviderReferralLinkSerializer(BaseSerializer):
+    earnings: DecimalField = DecimalField(max_digits=20, decimal_places=2, read_only=True)
+    standard_page: CharField = CharField(read_only=True)
+    slug: CharField = CharField(read_only=True)
+    registrations_count: IntegerField = IntegerField(read_only=True)
+
+    class Meta:
+        model = ReferralLink
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "name",
+            "standard_page",
+            "slug",
+            "visited_count",
+            "registrations_count",
+            "earnings",
+        ]
+
+
+class ProviderAffiliateUserSerializer(ProviderUserSerializer):
+    class Meta:
+        model = User
+        fields = [
+            "id",
+            "first_name",
+            "last_name",
+            "username",
+            "email",
+            "is_active",
+            "status",
+            "last_login_ip",
+            "date_joined",
+            "last_login",
+        ]
+
+
+class ProviderAffiliateStatsSerializer(Serializer):
+    balance: FloatField = FloatField()
+    total: FloatField = FloatField()
+    expected: FloatField = FloatField()
+    referral_count: IntegerField = IntegerField()
+    referral_link: CharField = CharField()
+
+
 class ProviderShopCurrencySerializer(BaseSerializer):
     currency_id = ReadOnlyField(source="currency.id")
     coin_name = ReadOnlyField(source="currency.coin.name")
@@ -509,11 +553,29 @@ class ProviderManualTransferPayment(Serializer):
     tx_hash: CharField = CharField(max_length=256, write_only=True)
 
 
+class ProviderAcceptConversionSerializer(Serializer):
+    address: CharField = CharField(max_length=256, write_only=True)
+    private_key: CharField = CharField(max_length=256, write_only=True)
+
+
+class ProviderManualWithdrawalSerializer(Serializer):
+    tx_hash: CharField = CharField(max_length=256, write_only=True)
+
+
+class ProviderAcceptWithdrawalSerializer(Serializer):
+    address: CharField = CharField(max_length=256, write_only=True)
+    private_key: CharField = CharField(max_length=256, write_only=True)
+
+
 class ProviderResolvePayment(Serializer):
     tx_hash: CharField = CharField(max_length=256, write_only=True)
 
 
 class ProviderPaymentSerializer(BaseSerializer):
+    shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(
+        source="preliminary_transaction.shop",
+        read_only=True,
+    )
     reference: CharField = CharField(read_only=True)
     order_id: CharField = CharField(read_only=True)
     order_description: CharField = CharField(read_only=True)
@@ -548,14 +610,20 @@ class ProviderPaymentSerializer(BaseSerializer):
     )
     deposit_hash: CharField = CharField(read_only=True)
     deposit_block_date: DateTimeField = DateTimeField()
+    type: CharField = CharField(
+        source="get_type_display",
+    )
 
     class Meta:
         model = Payment
         fields = [
             *BaseSerializer.Meta.fields,
+            "preliminary_transaction",
+            "shop",
             "reference",
             "order_id",
             "order_description",
+            "type",
             "status",
             "address",
             "currency",
@@ -571,6 +639,99 @@ class ProviderPaymentSerializer(BaseSerializer):
             "invoice_amount",
             "deposit_hash",
             "deposit_block_date",
+        ]
+
+
+class ProviderWithdrawalSerializer(BaseSerializer):
+    shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(
+        source="preliminary_transaction.shop",
+        read_only=True,
+    )
+    amount: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=6,
+        source="standard_amount",
+    )
+    status: CharField = CharField(
+        source="get_status_display",
+    )
+    currency_name: CharField = CharField(
+        source="currency.name",
+    )
+    fee: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=6,
+        source="standard_fee",
+    )
+    commission: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=6,
+        source="standard_commission",
+    )
+    type: CharField = CharField(
+        source="get_type_display",
+    )
+
+    class Meta:
+        model = Withdrawal
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "reference",
+            "preliminary_transaction",
+            "shop",
+            "currency",
+            "currency_name",
+            "amount",
+            "address",
+            "type",
+            "status",
+            "note",
+            "fee",
+            "commission",
+        ]
+
+
+class ProviderConversionSerializer(BaseSerializer):
+    shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(
+        source="preliminary_transaction.shop",
+        read_only=True,
+    )
+    amount_from: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=6,
+        source="standard_amount",
+    )
+    currency_name_from: CharField = CharField(
+        source="currency.name",
+    )
+    amount_to: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=6,
+        source="standard_converted_amount",
+    )
+    currency_name_to: CharField = CharField(
+        source="destination_currency.name",
+    )
+    status: CharField = CharField(
+        source="get_status_display",
+    )
+    type: CharField = CharField(
+        source="get_type_display",
+    )
+
+    class Meta:
+        model = Conversion
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "reference",
+            "preliminary_transaction",
+            "shop",
+            "amount_from",
+            "currency_name_from",
+            "amount_to",
+            "currency_name_to",
+            "type",
+            "status",
         ]
 
 
