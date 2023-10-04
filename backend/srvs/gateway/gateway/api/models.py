@@ -2880,17 +2880,17 @@ class InternalTransaction(BaseAbstractModel):
 
 
 class DailyCurrencyDepositDBView(DBView):
-    created_at = DateField(primary_key=True)
-    currency_name = CharField()
-    shop = ForeignKey(
+    created_at: DateField[datetime] = DateField(primary_key=True)
+    currency_name: CharField[str] = CharField()
+    shop: ForeignKey[Shop] = ForeignKey(
         Shop,
         on_delete=RESTRICT,
     )
-    owner = ForeignKey(
+    owner: ForeignKey[User] = ForeignKey(
         User,
         on_delete=RESTRICT,
     )
-    value = DecimalField(
+    value: DecimalField[int] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
     )
@@ -2946,16 +2946,16 @@ class DailyCurrencyDepositDBView(DBView):
 
 
 class DailyDepositDBView(DBView):
-    created_at = DateField(primary_key=True)
-    shop = ForeignKey(
+    created_at: DateField[datetime] = DateField(primary_key=True)
+    shop: ForeignKey[Shop] = ForeignKey(
         Shop,
         on_delete=RESTRICT,
     )
-    owner = ForeignKey(
+    owner: ForeignKey[User] = ForeignKey(
         User,
         on_delete=RESTRICT,
     )
-    amount = DecimalField(
+    amount: DecimalField[int] = DecimalField(
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=PRICE_DECIMALS,
     )
@@ -2987,16 +2987,16 @@ class DailyDepositDBView(DBView):
 
 
 class MonthlyDepositDBView(DBView):
-    created_at = DateField(primary_key=True)
-    shop = ForeignKey(
+    created_at: DateField[datetime] = DateField(primary_key=True)
+    shop: ForeignKey[Shop] = ForeignKey(
         Shop,
         on_delete=RESTRICT,
     )
-    owner = ForeignKey(
+    owner: ForeignKey[User] = ForeignKey(
         User,
         on_delete=RESTRICT,
     )
-    amount = DecimalField(
+    amount: DecimalField[int] = DecimalField(
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=PRICE_DECIMALS,
     )
@@ -3028,22 +3028,22 @@ class MonthlyDepositDBView(DBView):
 
 
 class AffiliateDepositsDBView(DBView):
-    created_at = DateField(primary_key=True)
-    shop = ForeignKey(
+    created_at: DateField[datetime] = DateField(primary_key=True)
+    shop: ForeignKey[shop] = ForeignKey(
         Shop,
         on_delete=RESTRICT,
     )
-    owner = ForeignKey(
+    owner: ForeignKey[User] = ForeignKey(
         User,
         on_delete=RESTRICT,
     )
-    estimated_amount = DecimalField(
+    estimated_amount: DecimalField[int] = DecimalField(
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=PRICE_DECIMALS,
     )
-    reference = CharField()
-    email = CharField()
-    level = SmallIntegerField()
+    reference: CharField[str] = CharField()
+    email: CharField[str] = CharField()
+    level: SmallIntegerField[int] = SmallIntegerField()
 
     @staticmethod
     def view_definition():
@@ -3071,22 +3071,22 @@ class AffiliateDepositsDBView(DBView):
 
 
 class AffiliateReferralDBView(DBView):
-    shop = ForeignKey(
+    shop: OneToOneField[Shop] = OneToOneField(
         Shop,
         on_delete=RESTRICT,
         primary_key=True,
     )
-    owner = ForeignKey(
+    owner: ForeignKey[User] = ForeignKey(
         User,
         on_delete=RESTRICT,
     )
-    total_amount = DecimalField(
+    total_amount: DecimalField[int] = DecimalField(
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=PRICE_DECIMALS,
     )
-    transaction_count = IntegerField()
-    email = CharField()
-    level = SmallIntegerField()
+    transaction_count: IntegerField[int] = IntegerField()
+    email: CharField[str] = CharField()
+    level: SmallIntegerField[int] = SmallIntegerField()
 
     @staticmethod
     def view_definition():
