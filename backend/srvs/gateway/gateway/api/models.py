@@ -1837,7 +1837,7 @@ class Payment(TransactionRequest):
 
             shop_currency = self.preliminary_transaction.shop.shopcurrency_set.get(currency__name=self.currency.name)
             if not shop_currency.active:
-                raise ValidationError("Currently, the benefiter is not accepting this currency.")
+                raise ValidationError("Currently, the shop is not accepting this currency.")
 
             if self.fee_paid_by_user is None:
                 self.fee_paid_by_user = shop_currency.fee_paid_by_user
