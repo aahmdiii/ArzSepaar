@@ -1,6 +1,6 @@
 import { ThemeProvider } from '@mui/material';
 import { FC, ReactNode } from 'react';
-import theme from '../theme';
+import theme from '../config';
 import CssBaseline from '@mui/material/CssBaseline';
 
 type Props = {

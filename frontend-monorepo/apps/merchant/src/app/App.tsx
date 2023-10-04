@@ -2,13 +2,11 @@ import { Outlet } from 'react-router-dom';
 
 import { Container } from '@mui/material';
 
-function App() {
+const App=()=> {
   return (
-    <>
       <Container>
         <Outlet />
       </Container>
-    </>
   );
 }
 

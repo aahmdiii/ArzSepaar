@@ -1,7 +1,7 @@
-import {Box, Button, Stack, Typography} from "@mui/material"
-import type {RootState} from '../../../../core/store'
+import {Box, Button, Stack, Typography} from "@mui/material";
+import type {RootState} from '@merchant/src/core/store'
 import {useSelector, useDispatch} from 'react-redux'
-import {decrement, increment} from '../../../../core/store/features/counter/counterSlice'
+import {decrement, increment} from '@merchant/src/core/store/features/counter/counterSlice'
 
 const Wallet = () => {
     const count = useSelector((state: RootState) => state.counter.value)

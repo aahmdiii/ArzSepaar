@@ -18,7 +18,7 @@
     "paths": {
       "@merchant/*": ["apps/merchant/*"],
       "@new-zion/font-family": ["libs/font-family/src/index.ts"],
-      "@new-zion/mui-theme": ["libs/mui-theme/src/index.ts"]
+      "@new-zion/theme-ui": ["libs/theme/ui/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]

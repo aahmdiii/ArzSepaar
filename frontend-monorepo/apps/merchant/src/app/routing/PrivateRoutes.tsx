@@ -1,6 +1,6 @@
 import {FC, lazy, Suspense} from 'react'
 import {Route, Routes, Navigate} from 'react-router-dom'
-import { WithChildren } from '../../core/models/index';
+import {WithChildren} from "../../core/models";
 import {Box} from "@mui/material";
 
 const PrivateRoutes = () => {

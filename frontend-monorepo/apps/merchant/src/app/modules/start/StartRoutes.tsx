@@ -1,5 +1,5 @@
 import { Route, Routes } from 'react-router-dom';
-import Start from '@merchant/src/app/modules/start/pages';
+import Start from './pages';
 
 const StartRoutes = () => {
   return (
