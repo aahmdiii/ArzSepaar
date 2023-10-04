@@ -569,7 +569,7 @@ class Shop(BaseAbstractModel):
     owner: ForeignKey[User] = ForeignKey(
         to=User,
         on_delete=RESTRICT,
-        related_name="shops",
+        related_name="owned_shops",
         db_index=True,
     )
     active: BooleanField[bool] = BooleanField(default=True)
@@ -602,6 +602,13 @@ class Shop(BaseAbstractModel):
         null=True,
     )
     auto_convert: BooleanField[bool] = BooleanField(default=False, null=False)
+    users: ManyToManyField[User] = ManyToManyField(
+        to=User,
+        related_name="shops",
+        through="Member",
+        db_index=True,
+        null=True,
+    )
     objects = ShopManager()
 
     def __str__(self) -> str:
@@ -977,6 +984,37 @@ class Shop(BaseAbstractModel):
         ).order_by("-total_amount")
 
         return referrals
+
+
+class Member(BaseAbstractModel):
+    class PermissionType(IntegerChoices):
+        DISABLED = 1
+        VIEW = 2
+        CHANGE = 3
+
+    user: ForeignKey[User] = ForeignKey(
+        to=User,
+        on_delete=RESTRICT,
+    )
+    shop: ForeignKey[Shop] = ForeignKey(
+        to=Shop,
+        on_delete=RESTRICT,
+    )
+    invoices: SmallIntegerField[int] = SmallIntegerField(
+        choices=PermissionType.choices,
+    )
+    payments: SmallIntegerField[int] = SmallIntegerField(
+        choices=PermissionType.choices,
+    )
+    api_keys: SmallIntegerField[int] = SmallIntegerField(
+        choices=PermissionType.choices,
+    )
+    balances: SmallIntegerField[int] = SmallIntegerField(
+        choices=PermissionType.choices,
+    )
+    shop_settings: SmallIntegerField[int] = SmallIntegerField(
+        choices=PermissionType.choices,
+    )
 
 
 class ShopIP(BaseAbstractModel):
