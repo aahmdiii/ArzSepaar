@@ -28,7 +28,7 @@ docker compose up
 
 - [UI Designs v2](https://xd.adobe.com/view/a67df9e1-1e46-4127-a2bc-160da3efda51-f32e)
 - [UI Designs v1](https://xd.adobe.com/view/18f4cbb3-07d7-4e8a-822f-235b3a10e47f-4da7)
-- [Provider Panel Wireframe](https://www.figma.com/file/NEK3E9GqUI4G0s0LR77AbM)
+- [Support Panel Wireframe](https://www.figma.com/file/NEK3E9GqUI4G0s0LR77AbM)
 - [Icons](https://heroicons.com)
 - [Miro](https://miro.com/app/board/uXjVMbLxY9k=)
 - [Admin v1 (Russian)](https://solargroup.notion.site/v1-b7de206a101849febb2635a2c75c7461)
@@ -36,6 +36,7 @@ docker compose up
 - [Money Movement](https://miro.com/app/board/uXjVMH_fxmU=/)
 - [Presentation 1](https://docs.google.com/presentation/d/1DtffsFszfExi9IsTgPLMWLxYIfI23TqV4PBhTDmjWtY)
 - [Presentation 2](https://docs.google.com/presentation/d/168uvAqazICjW8OnEi5qIK6xFch_IJtWwZ-Vpj1Y0sgw)
+- [New Domain](https://zionpayment.com)
 
 ## Links
 
