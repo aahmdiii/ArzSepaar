@@ -16,7 +16,7 @@ from backend.srvs.gateway.api.settings import PRICE_DECIMALS
 
 
 class Command(GenerateCommand):
-    help = "Add random withdraw"
+    help = "Generate random withdrawals"
 
     def __init__(self) -> None:
         super().__init__()
