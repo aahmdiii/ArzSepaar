@@ -1,6 +1,6 @@
 from django.core.management.base import BaseCommand
 
-from backend.libs.cipher import Cipher
+from backend.libs import cipher
 
 
 class Command(BaseCommand):
@@ -12,10 +12,10 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         # Optional argument
         parser.add_argument(
-            "-p",
-            "--public",
+            "-s",
+            "--secret",
             type=str,
-            help="Public key as base64",
+            help="Private key as base64",
             required=True,
         )
 
@@ -28,10 +28,9 @@ class Command(BaseCommand):
         )
 
     def handle(self, *args, **kwargs):
-        public = kwargs["public"]
+        secret = kwargs["secret"]
         data = kwargs["data"]
 
-        cipher = Cipher(public_key=public)
-        ciphered_data_encoded = cipher._encrypt(data)
+        ciphered_data_encoded = cipher.encrypt(secret, data)
 
         self.stdout.write(f"Ciphered Data:\n{ciphered_data_encoded}")

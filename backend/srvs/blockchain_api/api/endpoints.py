@@ -4,13 +4,13 @@ from starlette.responses import (
     Response,
 )
 
+from backend.libs import cipher
 from backend.libs.blockchains.bitcoin import BitcoinAdapter
 from backend.libs.blockchains.bitcoin_cash import BitcoinCashRepo
 from backend.libs.blockchains.ethereum import EthereumAdapter
 from backend.libs.blockchains.tron import TronAdapter
 from backend.libs.blockchains.xrp import XRPAdapter
 from backend.libs.blockchains.zcash import ZcashAdapter
-from backend.libs.cipher import Cipher
 from backend.srvs.blockchain_api.api.models import (
     AddressValidator,
     BalanceValidator,
@@ -71,8 +71,6 @@ match NETWORK:
             network=BLOCKCHAIN_NETWORK,
         )
 
-cipher = Cipher(private_key=ENCRYPTION_SECRET)
-
 
 async def get_ping(request: Request) -> Response:
     return JSONResponse({"result": "Pong"})
@@ -81,7 +79,7 @@ async def get_ping(request: Request) -> Response:
 async def get_wallet(request: Request) -> Response:
     wallet = await blockchain.gen_wallet()
     wallet.private_key = cipher.encrypt(
-        private_key=ENCRYPTION_SECRET,
+        private_key_pem=ENCRYPTION_SECRET,
         plain_text=wallet.private_key,
     )
 
@@ -103,7 +101,8 @@ async def post_transaction(request: Request) -> Response:
     body = await request.json()
     validated = TransactionValidator(**body)
     decrypted_wallet_private_key = cipher.decrypt(
-        validated.private_key,
+        private_key_pem=ENCRYPTION_SECRET,
+        encrypted_text=validated.private_key,
     )
 
     tx_hash = await blockchain.send_tx(
@@ -155,7 +154,8 @@ async def post_delegate(request: Request) -> Response:
     body = await request.json()
     validated = TransactionValidator(**body)
     decrypted_wallet_private_key = cipher.decrypt(
-        validated.private_key,
+        private_key_pem=ENCRYPTION_SECRET,
+        encrypted_text=validated.private_key,
     )
 
     tx_hash = await blockchain.delegate(
@@ -172,7 +172,8 @@ async def post_undelegate(request: Request) -> Response:
     body = await request.json()
     validated = TransactionValidator(**body)
     decrypted_wallet_private_key = cipher.decrypt(
-        validated.private_key,
+        private_key_pem=ENCRYPTION_SECRET,
+        encrypted_text=validated.private_key,
     )
 
     tx_hash = await blockchain.undelegate(

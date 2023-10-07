@@ -1,6 +1,6 @@
 from django.core.management.base import BaseCommand
 
-from backend.libs.cipher import Cipher
+from backend.libs import cipher
 
 
 class Command(BaseCommand):
@@ -31,7 +31,6 @@ class Command(BaseCommand):
         secret = kwargs["secret"]
         data = kwargs["data"]
 
-        cipher = Cipher(private_key=secret)
-        deciphered_data = cipher._decrypt(data)
+        deciphered_data = cipher.decrypt(secret, data)
 
         self.stdout.write(f"Deciphered Data:\n{deciphered_data}")
