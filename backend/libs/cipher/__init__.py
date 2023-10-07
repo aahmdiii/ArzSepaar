@@ -111,8 +111,12 @@ class Cipher:
 
     @staticmethod
     def sign(data: str, hmac_key: str) -> str:
-        m = hmac.new(hmac_key.encode("utf-8"), data.encode("utf-8"), hashlib.sha1)
-        return m.hexdigest()
+        hmac_key_bytes = hmac_key.encode("utf-8")
+        data_bytes = data.encode("utf-8")
+
+        hmac_obj = hmac.new(hmac_key_bytes, data_bytes, hashlib.sha1)
+
+        return hmac_obj.hexdigest()
 
     @staticmethod
     def verify(hmac_key: str, data: str, provided_hmac: str) -> bool:
