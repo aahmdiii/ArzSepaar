@@ -2,9 +2,6 @@ from django.core.management import BaseCommand
 
 
 class DecryptEncryptCommand(BaseCommand):
-    def __init__(self) -> None:
-        super().__init__()
-
     def add_arguments(self, parser):
         parser.add_argument(
             "-p",
