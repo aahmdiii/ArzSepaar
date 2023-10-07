@@ -4,7 +4,7 @@ from backend.libs import cipher
 
 
 class Command(BaseCommand):
-    help = "Add random invoices"
+    help = "Encrypt text"
 
     def __init__(self) -> None:
         super().__init__()
@@ -31,6 +31,6 @@ class Command(BaseCommand):
         secret = kwargs["secret"]
         data = kwargs["data"]
 
-        ciphered_data_encoded = cipher.encrypt(secret, data)
+        encrypted_text = cipher.encrypt(secret, data)
 
-        self.stdout.write(f"Ciphered Data:\n{ciphered_data_encoded}")
+        self.stdout.write(f"Encrypted text:\n{encrypted_text}")
