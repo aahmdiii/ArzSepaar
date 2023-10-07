@@ -223,7 +223,6 @@ class User(AbstractUser):
     )
     allowed_ip: CharField = CharField(max_length=39, null=True)
     company: CharField = CharField(max_length=50, null=False, default="")
-
     referral_link: ForeignKey[ReferralLink] = ForeignKey(
         to="ReferralLink",
         on_delete=RESTRICT,
@@ -607,8 +606,8 @@ class Shop(BaseAbstractModel):
         related_name="shops",
         through="Member",
         db_index=True,
-        null=True,
     )
+
     objects = ShopManager()
 
     def __str__(self) -> str:
