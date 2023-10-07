@@ -9,7 +9,8 @@ from cryptography.hazmat.primitives.asymmetric.types import (
     PublicKeyTypes,
 )
 
-PREFIX = "ENCRYPTED"
+_PREFIX = "ENCRYPTED"
+_SEPARATOR = ":"
 
 
 def _get_private_key(private_key_pem: str) -> PrivateKeyTypes:
@@ -55,7 +56,7 @@ def _encrypt(private_key_pem: str, plain_text: str) -> str:
 def encrypt(private_key_pem: str, plain_text: str) -> str:
     encrypted_text = _encrypt(private_key_pem, plain_text)
 
-    return f"{PREFIX} {encrypted_text}"
+    return f"{_PREFIX}{_SEPARATOR}{encrypted_text}"
 
 
 def _decrypt(private_key_pem: str, encrypted_text: str) -> str:
@@ -80,7 +81,7 @@ def _decrypt(private_key_pem: str, encrypted_text: str) -> str:
 
 
 def decrypt(private_key_pem: str, encrypted_text: str) -> str:
-    encrypted_text_parts = encrypted_text.split(" ")
+    encrypted_text_parts = encrypted_text.split(_SEPARATOR)
     if len(encrypted_text_parts) != 2:
         # TODO: We should use a custom exception
         raise Exception("Invalid encrypted private key entered")
