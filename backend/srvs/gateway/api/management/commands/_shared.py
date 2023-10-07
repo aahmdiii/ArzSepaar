@@ -18,3 +18,20 @@ class DecryptEncryptCommand(BaseCommand):
             help="Text to be encrypted",
             required=True,
         )
+
+
+class GenerateCommand(BaseCommand):
+    def add_arguments(self, parser):
+        parser.add_argument(
+            "-s",
+            "--shop",
+            type=str,
+            help="Shop name",
+        )
+        parser.add_argument(
+            "-n",
+            "--number",
+            type=int,
+            help="Number of record to be generated",
+            default=10,
+        )

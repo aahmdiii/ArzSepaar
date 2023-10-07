@@ -2,11 +2,10 @@ from random import (
     random,
 )
 
-from django.contrib.auth import get_user_model
 from django.core.exceptions import ObjectDoesNotExist
-from django.core.management.base import BaseCommand
 
 from backend.srvs.gateway.api.exceptions import DustTransaction
+from backend.srvs.gateway.api.management.commands._shared import GenerateCommand
 from backend.srvs.gateway.api.models import (
     Invoice,
     Shop,
@@ -17,34 +16,13 @@ from backend.srvs.gateway.api.settings import (
     MOCK_TRANSACTION_EXPIRED_RATE,
 )
 
-User = get_user_model()
 
-
-class Command(BaseCommand):
-    help = "Add random invoices"
-
-    def __init__(self) -> None:
-        super().__init__()
-
-    def add_arguments(self, parser):
-        # Optional argument
-        parser.add_argument(
-            "-s",
-            "--shop",
-            type=str,
-            help="Shop name",
-        )
-        parser.add_argument(
-            "-n",
-            "--number",
-            type=int,
-            help="Number of invoices to be generated",
-            default=10,
-        )
+class Command(GenerateCommand):
+    help = "Generate random invoices"
 
     def handle(self, *args, **kwargs):
         shop_name = kwargs["shop"]
-        count = kwargs["number"]
+        number = kwargs["number"]
 
         if shop_name:
             shop = Shop.objects.filter(name=shop_name).first()
@@ -53,7 +31,7 @@ class Command(BaseCommand):
         else:
             shop = Shop.objects.order_by("?").first()
 
-        for _ in range(count):
+        for _ in range(number):
             invoice = Invoice.mock(shop)
             invoice.save()
 
@@ -81,5 +59,5 @@ class Command(BaseCommand):
             )
 
         self.stdout.write(
-            f"Added {count} invoices for shop: [{shop.name}] with id [{shop.id}]",
+            f"Added {number} invoices for shop: [{shop.name}] with id [{shop.id}]",
         )
