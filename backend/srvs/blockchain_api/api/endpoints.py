@@ -80,7 +80,10 @@ async def get_ping(request: Request) -> Response:
 
 async def get_wallet(request: Request) -> Response:
     wallet = await blockchain.gen_wallet()
-    wallet.private_key = cipher.encrypt_with_prefix(wallet.private_key)
+    wallet.private_key = cipher.encrypt(
+        private_key=ENCRYPTION_SECRET,
+        plain_text=wallet.private_key,
+    )
 
     return JSONResponse(wallet.__dict__)
 
@@ -99,7 +102,7 @@ async def get_block(request: Request) -> Response:
 async def post_transaction(request: Request) -> Response:
     body = await request.json()
     validated = TransactionValidator(**body)
-    decrypted_wallet_private_key = cipher.decrypt_with_prefix(
+    decrypted_wallet_private_key = cipher.decrypt(
         validated.private_key,
     )
 
@@ -151,7 +154,7 @@ async def get_simple_block(request: Request) -> Response:
 async def post_delegate(request: Request) -> Response:
     body = await request.json()
     validated = TransactionValidator(**body)
-    decrypted_wallet_private_key = cipher.decrypt_with_prefix(
+    decrypted_wallet_private_key = cipher.decrypt(
         validated.private_key,
     )
 
@@ -168,7 +171,7 @@ async def post_delegate(request: Request) -> Response:
 async def post_undelegate(request: Request) -> Response:
     body = await request.json()
     validated = TransactionValidator(**body)
-    decrypted_wallet_private_key = cipher.decrypt_with_prefix(
+    decrypted_wallet_private_key = cipher.decrypt(
         validated.private_key,
     )
 

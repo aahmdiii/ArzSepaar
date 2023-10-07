@@ -32,6 +32,6 @@ class Command(BaseCommand):
         data = kwargs["data"]
 
         cipher = Cipher(private_key=secret)
-        deciphered_data = cipher.decrypt(data)
+        deciphered_data = cipher._decrypt(data)
 
         self.stdout.write(f"Deciphered Data:\n{deciphered_data}")

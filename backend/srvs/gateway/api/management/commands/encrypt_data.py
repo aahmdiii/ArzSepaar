@@ -32,6 +32,6 @@ class Command(BaseCommand):
         data = kwargs["data"]
 
         cipher = Cipher(public_key=public)
-        ciphered_data_encoded = cipher.encrypt(data)
+        ciphered_data_encoded = cipher._encrypt(data)
 
         self.stdout.write(f"Ciphered Data:\n{ciphered_data_encoded}")

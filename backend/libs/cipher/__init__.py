@@ -3,7 +3,7 @@ import hashlib
 import hmac
 
 from cryptography.hazmat.primitives import hashes, serialization
-from cryptography.hazmat.primitives.asymmetric import padding, rsa
+from cryptography.hazmat.primitives.asymmetric import padding
 from cryptography.hazmat.primitives.asymmetric.types import (
     PrivateKeyTypes,
     PublicKeyTypes,
@@ -31,42 +31,7 @@ class Cipher:
             # TODO: We need a custom exception here
             raise Exception("both private key and public key are empty")
 
-    @staticmethod
-    def keygen() -> dict:
-        # TODO: we can always use "keygen" command, so maybe we don't need this
-        key = {}
-
-        # Generate RSA keys
-        private_key = rsa.generate_private_key(
-            public_exponent=65537,
-            key_size=2048,
-        )
-
-        pem = private_key.private_bytes(
-            encoding=serialization.Encoding.PEM,
-            format=serialization.PrivateFormat.TraditionalOpenSSL,
-            encryption_algorithm=serialization.NoEncryption(),
-        )
-
-        key["private_key"] = pem.decode()
-
-        base64_encoded = base64.b64encode(pem)
-        base64_encoded_private_key = base64_encoded.decode()
-        key["private_key_base64"] = base64_encoded_private_key
-
-        pem = private_key.public_key().public_bytes(
-            encoding=serialization.Encoding.PEM,
-            format=serialization.PublicFormat.SubjectPublicKeyInfo,
-        )
-        key["public_key"] = pem.decode()
-
-        base64_encoded = base64.b64encode(pem)
-        base64_encoded_private_key = base64_encoded.decode()
-        key["public_key_base64"] = base64_encoded_private_key
-
-        return key
-
-    def encrypt(self, plain_text: str) -> str:
+    def _encrypt(self, plain_text: str) -> str:
         plain_text_bytes = plain_text.encode()
         encrypted_text_bytes = self.public_key.encrypt(
             plain_text_bytes,
@@ -78,11 +43,11 @@ class Cipher:
         )
         return base64.b64encode(encrypted_text_bytes).decode()
 
-    def encrypt_with_prefix(self, plain_text: str) -> str:
-        encrypted_text = self.encrypt(plain_text)
+    def encrypt(self, plain_text: str) -> str:
+        encrypted_text = self._encrypt(plain_text)
         return f"{PREFIX} {encrypted_text}"
 
-    def decrypt(self, encrypted_text: str) -> str:
+    def _decrypt(self, encrypted_text: str) -> str:
         if not hasattr(self, "private_key"):
             # TODO: We need a custom exception here
             raise Exception("private key not found")
@@ -104,7 +69,7 @@ class Cipher:
 
         return plain_text_bytes.decode()
 
-    def decrypt_with_prefix(self, encrypted_text: str) -> str:
+    def decrypt(self, encrypted_text: str) -> str:
         encrypted_text_parts = encrypted_text.split(" ")
         if len(encrypted_text_parts) != 2:
             # TODO: We should use a custom exception
@@ -112,7 +77,7 @@ class Cipher:
 
         encrypted_text_without_prefix = encrypted_text_parts[1]
 
-        return self.decrypt(encrypted_text_without_prefix)
+        return self._decrypt(encrypted_text_without_prefix)
 
     @staticmethod
     def sign(data: str, hmac_key: str) -> str:
