@@ -13,6 +13,10 @@ _PREFIX = "ENCRYPTED"
 _SEPARATOR = ":"
 
 
+class NoPrefixFound(Exception):
+    pass
+
+
 def _get_private_key(private_key_pem: str) -> PrivateKeyTypes:
     private_key_bytes = base64.b64decode(private_key_pem)
 
@@ -63,19 +67,14 @@ def _decrypt(private_key_pem: str, encrypted_text: str) -> str:
     private_key = _get_private_key(private_key_pem)
     encrypted_text_bytes = base64.b64decode(encrypted_text)
 
-    try:
-        plain_text_bytes = private_key.decrypt(
-            encrypted_text_bytes,
-            padding.OAEP(
-                mgf=padding.MGF1(algorithm=hashes.SHA256()),
-                algorithm=hashes.SHA256(),
-                label=None,
-            ),
-        )
-    # TODO: Too Broad Catching
-    except Exception:
-        # TODO: We need a custom exception here
-        raise Exception("Invalid encrypted private key entered")
+    plain_text_bytes = private_key.decrypt(
+        encrypted_text_bytes,
+        padding.OAEP(
+            mgf=padding.MGF1(algorithm=hashes.SHA256()),
+            algorithm=hashes.SHA256(),
+            label=None,
+        ),
+    )
 
     return plain_text_bytes.decode()
 
@@ -83,8 +82,7 @@ def _decrypt(private_key_pem: str, encrypted_text: str) -> str:
 def decrypt(private_key_pem: str, encrypted_text: str) -> str:
     encrypted_text_parts = encrypted_text.split(_SEPARATOR)
     if len(encrypted_text_parts) != 2:
-        # TODO: We should use a custom exception
-        raise Exception("Invalid encrypted private key entered")
+        raise NoPrefixFound("No prefix detected")
 
     encrypted_text_without_prefix = encrypted_text_parts[1]
 
