@@ -25,10 +25,11 @@ async def get_ping(request: Request) -> Response:
 async def update_kyc_view(request: Request) -> Response:
     headers = request.headers
     body = await request.body()
+    body_str = body.decode("utf-8")
 
     digest = headers.get("X-Payload-Digest")
 
-    if not Cipher.verify(WEBHOOK_SECRET, body, digest):
+    if not Cipher.verify(WEBHOOK_SECRET, body_str, digest):
         raise Exception("Invalid signature!")
 
     body = await request.json()

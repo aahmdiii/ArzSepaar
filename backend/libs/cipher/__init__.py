@@ -115,11 +115,12 @@ class Cipher:
         return m.hexdigest()
 
     @staticmethod
-    def verify(hmac_key: str, data: bytes, provided_hmac: str) -> bool:
+    def verify(hmac_key: str, data: str, provided_hmac: str) -> bool:
         hmac_key_bytes = hmac_key.encode()
         provided_hmac_bytes = provided_hmac.encode()
+        data_bytes = data.encode()
 
-        hmac_obj = hmac.new(hmac_key_bytes, data, hashlib.sha1)
+        hmac_obj = hmac.new(hmac_key_bytes, data_bytes, hashlib.sha1)
         calculated_hmac = hmac_obj.hexdigest().encode("utf-8")
 
         equal = hmac.compare_digest(provided_hmac_bytes, calculated_hmac)
