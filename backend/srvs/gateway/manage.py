@@ -8,7 +8,7 @@ def main():
     """Run administrative tasks."""
     os.environ.setdefault(
         "DJANGO_SETTINGS_MODULE",
-        "backend.srvs.gateway.gateway.settings",
+        "backend.srvs.gateway.settings",
     )
 
     try:

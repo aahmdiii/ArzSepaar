@@ -16,9 +16,14 @@ python_sources(
         "//:poetry#psutil",
         "//:poetry#amqp",
         "//:poetry#kombu",
-        "backend/srvs/gateway/gateway",
+
         "backend/clients/binance",
         "backend/libs/cipher",
+
+        "backend/srvs/gateway/api",
+        "backend/srvs/gateway/auth",
+        "backend/srvs/gateway/frontend",
+        "backend/srvs/gateway/health",
     ],
 )
 

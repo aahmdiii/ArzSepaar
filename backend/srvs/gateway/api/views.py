@@ -1,0 +1,2103 @@
+from django.core.management import call_command
+from django.db import IntegrityError
+from django.db.models import (
+    QuerySet,
+)
+from django.http import HttpResponse, JsonResponse
+from django.shortcuts import get_object_or_404
+from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework import status
+from rest_framework.serializers import ValidationError
+from rest_framework.authtoken.models import Token
+from rest_framework.decorators import action
+from rest_framework.filters import OrderingFilter
+from rest_framework.mixins import (
+    DestroyModelMixin,
+    ListModelMixin,
+    RetrieveModelMixin,
+    UpdateModelMixin,
+)
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.request import Request
+from rest_framework.response import Response
+from rest_framework.status import (
+    HTTP_200_OK,
+    HTTP_201_CREATED,
+    HTTP_204_NO_CONTENT,
+    HTTP_403_FORBIDDEN,
+)
+from rest_framework.viewsets import (
+    GenericViewSet,
+    ModelViewSet,
+    ReadOnlyModelViewSet,
+)
+
+from backend.libs.coinmarketcap import CoinMarketCapAdapter
+from backend.libs.rabbit import (
+    RabbitAdapter,
+)
+from backend.srvs.gateway.api.authentication import (
+    TestEnvironmentAuthentication,
+)
+from backend.srvs.gateway.api.exceptions import (
+    DeactivateDefaultShopException,
+    DisabledCoin,
+    Duplicate,
+    EmptyWebhook,
+    GenerateInvoiceForDeactivatedShop,
+    InsufficientNativeCurrency,
+    InvalidCurrency,
+)
+from backend.srvs.gateway.api.models import (
+    AffiliateDepositsDBView,
+    AffiliateReferralDBView,
+    Block,
+    Coin,
+    Conversion,
+    Currency,
+    DailyCurrencyDepositDBView,
+    DailyDepositDBView,
+    DonationLink,
+    Invoice,
+    MonthlyDepositDBView,
+    Network,
+    Payment,
+    PreliminaryTransaction,
+    ReferralLink,
+    Session,
+    Shop,
+    ShopCurrency,
+    ShopIP,
+    ShopWallet,
+    Transaction,
+    TransactionRequest,
+    User,
+    Wallet,
+    Withdrawal,
+)
+from backend.srvs.gateway.api.permissions import (
+    AllowedIpList,
+    CustomDjangoModelPermission,
+    WithPasswordPermission,
+)
+from backend.srvs.gateway.api.serializers import (
+    BaseInvoiceSerializer,
+    BlockSerializer,
+    CoinSerializer,
+    ConversionSerializer,
+    ConversionUpdateBinanceWithdrawIdSerializer,
+    ConversionUpdateConvertedSerializer,
+    ConversionUpdateTransferTransactionSerializer,
+    CreateBinanceWithdrawSerializer,
+    CreateConversionTransferSerializer,
+    CurrencySerializer,
+    EmptySerializer,
+    GenerateConversionSerializer,
+    InvoiceSerializer,
+    NetworkSerializer,
+    PaymentSerializer,
+    ProviderAcceptConversionSerializer,
+    ProviderAcceptWithdrawalSerializer,
+    ProviderAffiliateStatsSerializer,
+    ProviderAffiliateUserSerializer,
+    ProviderBuyNetworkSerializer,
+    ProviderInvoiceSerializer,
+    ProviderManualTransferPayment,
+    ProviderManualWithdrawalSerializer,
+    ProviderNetworkSerializer,
+    ProviderPaymentSerializer,
+    ProviderReferralLinkSerializer,
+    ProviderShopCurrencySerializer,
+    ProviderShopIPSerializer,
+    ProviderShopSerializer,
+    ProviderShopWalletSerializer,
+    ProviderUserSerializer,
+    ProviderWithdrawalSerializer,
+    ProviderConversionSerializer,
+    PublicCoinSerializer,
+    PublicCurrencySerializer,
+    PublicDonationLinkSerializer,
+    PublicGenerateDonationPayment,
+    PublicInvoiceGeneratePaymentSerializer,
+    PublicInvoiceSerializer,
+    PublicPaymentSerializer,
+    PublicShopCurrencySerializer,
+    PublicShopSerializer,
+    SelfAffiliateReferralSerializer,
+    SelfAffiliateStatsSerializer,
+    SelfAffiliationRequestWithdraw,
+    SelfConversionSerializer,
+    SelfDailyAffiliateDepositSerializer,
+    SelfDailyDepositCurrencySerializer,
+    SelfDonationLinkSerializer,
+    SelfGenerateDonationLinkSerializer,
+    SelfGeneratePaymentResponseSerializer,
+    SelfGeneratePaymentSerializer,
+    SelfGenerateReferralLinkSerializer,
+    SelfInvoiceSerializer,
+    SelfPaymentSerializer,
+    SelfPeriodicallyDepositSerializer,
+    SelfReferralLinkSerializer,
+    SelfRequestWithdraw,
+    SelfShopBalanceSerializer,
+    SelfShopChangeStateSerializer,
+    SelfShopCurrencySerializer,
+    SelfShopEstimatedBalanceSerializer,
+    SelfShopGenerateInvoiceSerializer,
+    SelfShopSerializer,
+    SelfShopTotalInvoicesDigestSerializer,
+    SelfShopUpdateAutoConvertCurrencySerializer,
+    SelfShopUpdateAutoConvertSerializer,
+    SelfShopUpdateThresholdSerializer,
+    SelfShopWithPasswordSerializer,
+    SelfUpdateUserSerializer,
+    SelfUserSerializer,
+    SelfWithdrawalSerializer,
+    SessionSerializer,
+    TransactionSerializer,
+    UserSerializer,
+    UserUpdateKYCStateSerializer,
+    WithdrawalSerializer,
+    WithdrawalUpdateTransactionHashSerializer,
+)
+from backend.srvs.gateway.api.settings import (
+    COIN_MARKET_CAP_API_URL,
+    COIN_MARKET_CAP_SECRET_KEY,
+    RABBIT_URL,
+    WITHDRAW_RABBIT_QUEUE,
+)
+from backend.srvs.gateway.settings import DEBUG
+
+# region declarations
+
+
+# TODO: replace these with microservices clients
+withdraw_queue = RabbitAdapter(
+    url=RABBIT_URL,
+    queue=WITHDRAW_RABBIT_QUEUE,
+)
+coin_market_cap = CoinMarketCapAdapter(
+    coin_market_cap_api_url=COIN_MARKET_CAP_API_URL,
+    coin_market_cap_secret_key=COIN_MARKET_CAP_SECRET_KEY,
+)
+
+
+# endregion
+
+
+# region private views
+
+
+class NetworkViewSet(ModelViewSet):
+    queryset = Network.objects.all()
+    serializer_class = NetworkSerializer
+    filter_backends = [DjangoFilterBackend]
+    filterset_fields = ["name"]
+
+    @action(
+        methods=["post"],
+        detail=False,
+        serializer_class=EmptySerializer,
+        url_path="update-balances",
+    )
+    def update_balances(self, request: Request) -> Response:
+        _ = request
+        del request
+
+        networks: list[Network] = Network.objects.all()
+        for network in networks:
+            if not Currency.objects.filter(network=network, disable=False).exists():
+                continue
+            balance: int = network.get_balance()
+            network.bank_balance = balance
+            network.save()
+
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class CoinViewSet(ModelViewSet):
+    queryset = Coin.objects.all()
+    serializer_class = CoinSerializer
+
+    @action(
+        methods=["post"],
+        detail=False,
+        serializer_class=EmptySerializer,
+        url_path="update-prices",
+    )
+    def update_prices(self, request: Request) -> Response:
+        _ = request
+        del request
+
+        coins = Coin.objects.all()
+        for coin in coins:
+            if not Currency.objects.filter(coin=coin, disable=False).exists():
+                continue
+            price: int = coin_market_cap.get_currency_price(coin.code)
+            coin.price = price
+            coin.save()
+
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class InvoiceViewSet(ModelViewSet):
+    queryset = Invoice.objects.all()
+    serializer_class = InvoiceSerializer
+
+
+class CurrencyViewSet(ModelViewSet):
+    queryset = Currency.objects.all()
+    serializer_class = CurrencySerializer
+
+    @action(
+        methods=["post"],
+        detail=False,
+        serializer_class=EmptySerializer,
+        url_path="update-fees",
+    )
+    def update_fees(self, request: Request) -> Response:
+        _ = request
+        del request
+
+        currencies = Currency.objects.filter(
+            disable=False,
+        )
+        for currency in currencies:
+            blockchain = currency.blockchain_client
+            fee_amount = blockchain.get_fee(currency.name.upper())
+            currency.fee = fee_amount
+            currency.save()
+
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class PaymentViewSet(ModelViewSet):
+    queryset = Payment.objects.all()
+    serializer_class = PaymentSerializer
+    filter_backends = [DjangoFilterBackend]
+    filterset_fields = {
+        "address": ["exact"],
+        "currency__network__native_coin__code": ["exact"],
+        "created_at": ["gt"],
+        "expired_at": ["isnull"],
+        "due_date": ["lt", "gt"],
+    }
+
+    @action(
+        methods=["post"],
+        detail=False,
+        serializer_class=EmptySerializer,
+        url_path="update-expired-date",
+    )
+    def update_expired_date(self, request: Request) -> Response:
+        _ = request
+        del request
+
+        Payment.objects.update_expired_date()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=EmptySerializer,
+        url_path="transfer-or-loan",
+    )
+    def transfer_or_loan(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        payment: Payment = Payment.objects.get(pk=pk)
+        payment.transfer_or_loan()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=EmptySerializer,
+        url_path="transfer",
+    )
+    def transfer(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        payment: Payment = Payment.objects.get(pk=pk)
+        payment.transfer()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=EmptySerializer,
+        url_path="repay",
+    )
+    def repay(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        payment: Payment = Payment.objects.get(pk=pk)
+        payment.repay()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class ConversionViewSet(ModelViewSet):
+    queryset = Conversion.objects.all()
+    serializer_class = ConversionSerializer
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=ConversionUpdateTransferTransactionSerializer,
+        url_path="convert",
+    )
+    def convert(self, request: Request, pk=None) -> Response:
+        serializer = ConversionUpdateTransferTransactionSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        conversion: Conversion = Conversion.objects.get(pk=pk)
+
+        transfer_transaction = get_object_or_404(Transaction, pk=validated_data["transfer_id"])
+        conversion.transfer_transaction = transfer_transaction
+        conversion.save()
+
+        conversion.convert()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=ConversionUpdateConvertedSerializer,
+        url_path="update-converted",
+    )
+    def update_converted(self, request: Request, pk=None) -> Response:
+        serializer = ConversionUpdateConvertedSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        conversion: Conversion = Conversion.objects.get(pk=pk)
+        conversion.converted = True
+        conversion.converted_amount = validated_data["converted_amount"]
+        conversion.save()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=ConversionUpdateBinanceWithdrawIdSerializer,
+        url_path="update-binance-withdraw-id-and-verify",
+    )
+    def update_binance_withdraw_id_and_verify(self, request: Request, pk=None) -> Response:
+        serializer = ConversionUpdateBinanceWithdrawIdSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        conversion: Conversion = Conversion.objects.get(pk=pk)
+        conversion.binance_withdraw_id = validated_data["binance_withdraw_id"]
+        conversion.save()
+
+        conversion.verify_binance_withdraw()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=CreateBinanceWithdrawSerializer,
+        url_path="create-binance-withdraw",
+    )
+    def create_binance_withdraw(self, request: Request, pk=None) -> Response:
+        serializer = CreateBinanceWithdrawSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        conversion: Conversion = Conversion.objects.get(pk=pk)
+        transaction = conversion.create_binance_withdraw(
+            receiver=validated_data["receiver"],
+            amount=validated_data["amount"],
+            coin=validated_data["coin"],
+            sender=validated_data["sender"],
+            hash_=validated_data["hash"],
+            time=validated_data["time"],
+            network=validated_data["network"],
+            fee=validated_data["fee"],
+
+        )
+        TransactionSerializer(instance=transaction)
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=CreateConversionTransferSerializer,
+        url_path="create-conversion-transfer",
+    )
+    def create_conversion_transfer(self, request: Request, pk=None) -> Response:
+        serializer = CreateConversionTransferSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        conversion: Conversion = get_object_or_404(Conversion, pk=pk)
+        transaction = conversion.create_transfer(
+            receiver=validated_data["receiver"],
+            amount=validated_data["amount"],
+            currency=validated_data["currency"],
+            sender=validated_data["sender"],
+            hash_=validated_data["hash"],
+            time=validated_data["time"],
+            fee=validated_data["fee"],
+
+        )
+        result_serializer = TransactionSerializer(instance=transaction)
+        return Response(status=status.HTTP_201_CREATED, data=result_serializer.data)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=EmptySerializer,
+        url_path="binance-withdraw",
+    )
+    def binance_withdraw(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        conversion: Conversion = Conversion.objects.get(pk=pk)
+        conversion.binance_withdraw()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class TransactionViewSet(ModelViewSet):
+    queryset = Transaction.objects.all()
+    serializer_class = TransactionSerializer
+
+
+class WithdrawalViewSet(ModelViewSet):
+    queryset = Withdrawal.objects.all()
+    serializer_class = WithdrawalSerializer
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=WithdrawalUpdateTransactionHashSerializer,
+        url_path="update-withdrawal-tx-hash",
+    )
+    def update_withdrawal_tx_hash(self, request: Request, pk=None) -> Response:
+        withdrawal: Withdrawal = get_object_or_404(Withdrawal, pk=pk)
+
+        serializer = WithdrawalUpdateTransactionHashSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        withdrawal.transaction_hash = validated_data["transaction_hash"]
+        withdrawal.save()
+
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class BlockViewSet(ModelViewSet):
+    queryset = Block.objects.all()
+    serializer_class = BlockSerializer
+
+
+class UsersViewSet(GenericViewSet):
+    queryset = User.objects.all()
+
+    @action(
+        methods=["post"],
+        detail=False,
+        url_path="update-kyc-state",
+    )
+    def update_kyc_state(self, request: Request) -> Response:
+        serializer = UserUpdateKYCStateSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        user: User = get_object_or_404(User, email=validated_data["externalUserId"])
+        user.update_kyc_status(validated_data)
+
+        return Response(status=HTTP_204_NO_CONTENT)
+
+
+# endregion
+
+
+# region public views
+
+
+class PublicCoinViewSet(ReadOnlyModelViewSet):
+    throttle_scope = "public"
+    queryset = Coin.objects.all()
+    serializer_class = PublicCoinSerializer
+    filter_backends = [OrderingFilter]
+    ordering_fields = ["created_at"]
+
+
+class PublicInvoiceViewSet(RetrieveModelMixin, GenericViewSet):
+    throttle_scope = "public"
+    queryset = Invoice.objects.all()
+    serializer_class = PublicInvoiceSerializer
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=PublicInvoiceGeneratePaymentSerializer,
+        url_path="generate-invoice-payment",
+    )
+    def generate_invoice_payment(self, request: Request, pk=None) -> Response:
+        invoice = get_object_or_404(Invoice, pk=pk)
+
+        serializer = PublicInvoiceGeneratePaymentSerializer(data=request.data)
+        serializer.context["invoice"] = invoice
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        if hasattr(invoice, "payment"):
+            raise Duplicate("duplicate payment, please create another invoice")
+
+        if validated_data["currency"].disable:
+            raise DisabledCoin(
+                "selected currency is disable please select another coin",
+            )
+
+        currency = validated_data["currency"]
+        wallet = Wallet.get_wallet(network=currency.network)
+        wallet.save()
+
+        payment = Payment(
+            preliminary_transaction=invoice,
+            currency=currency,
+            wallet=wallet,
+            type=Payment.Type.INVOICE_PAYMENT,
+        )
+        payment.save()
+
+        serializer = PublicPaymentSerializer(instance=payment)
+        return Response(serializer.data)
+
+
+class PublicShopViewSet(GenericViewSet):
+    throttle_scope = "public"
+    queryset = Shop.objects.all()
+    serializer_class = PublicShopSerializer
+
+    @action(
+        methods=["get"],
+        detail=True,
+        url_path="currencies",
+    )
+    def get_currencies(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        shop = get_object_or_404(Shop, pk=pk)
+        result_serializer = PublicShopCurrencySerializer(
+            shop.shopcurrency_set.filter(active=True),
+            many=True,
+        )
+        return Response(result_serializer.data)
+
+
+class PublicPaymentViewSet(ReadOnlyModelViewSet):
+    throttle_scope = "public"
+    queryset = Payment.objects.all()
+    serializer_class = PublicPaymentSerializer
+
+
+class PublicCurrencyViewSet(ReadOnlyModelViewSet):
+    queryset = Currency.objects.all()
+    serializer_class = PublicCurrencySerializer
+    filter_backends = [DjangoFilterBackend]
+    filterset_fields = {
+        "disable": ["exact"],
+    }
+
+
+class PublicDataViewSet(GenericViewSet):
+    permission_classes = [IsAuthenticated]
+    authentication_classes = [TestEnvironmentAuthentication]
+
+    @action(methods=["post"], detail=False, url_path="flush")
+    def flush(self, request: Request) -> HttpResponse:
+        _ = request
+        del request
+
+        if not DEBUG:
+            return Response(data="Forbidden.", status=HTTP_403_FORBIDDEN)
+
+        call_command("flush", interactive=False)
+        return JsonResponse(
+            data={"message": "All database's tables have been flushed."},
+            status=200,
+        )
+
+    @action(methods=["post"], detail=False, url_path="load-currencies")
+    def load_currencies(self, request: Request) -> HttpResponse:
+        _ = request
+        del request
+
+        if not DEBUG:
+            return Response(data="Forbidden.", status=HTTP_403_FORBIDDEN)
+
+        call_command("loaddata", "currency_data")
+        return JsonResponse(
+            data={"message": "Currencies data have been loaded."},
+            status=200,
+        )
+
+    @action(methods=["post"], detail=False, url_path="load-users")
+    def load_users(self, request: Request) -> HttpResponse:
+        _ = request
+        del request
+
+        if not DEBUG:
+            return Response(data="Forbidden.", status=HTTP_403_FORBIDDEN)
+
+        call_command("loaddata", "users_data")
+        return JsonResponse(
+            data={"message": "User data have been loaded."},
+            status=200,
+        )
+
+    @action(methods=["post"], detail=False, url_path="load-transactions")
+    def load_transactions(self, request: Request) -> HttpResponse:
+        _ = request
+        del request
+
+        if not DEBUG:
+            return Response(data="Forbidden.", status=HTTP_403_FORBIDDEN)
+
+        call_command("loaddata", "transactions_data")
+        return JsonResponse(
+            data={"message": "Transactions data have been loaded."},
+            status=200,
+        )
+
+    @action(methods=["post"], detail=False, url_path="reset")
+    def reset(self, request: Request) -> HttpResponse:
+        _ = request
+        del request
+
+        if not DEBUG:
+            return Response(data="Forbidden.", status=HTTP_403_FORBIDDEN)
+
+        call_command("flush", interactive=False)
+        call_command("loaddata", "currency_data")
+        call_command("loaddata", "users_data")
+        call_command("loaddata", "transactions_data")
+        return JsonResponse(
+            data={"message": "Database have been reset."},
+            status=200,
+        )
+
+
+class PublicDonationLinkViewSet(RetrieveModelMixin, GenericViewSet):
+    throttle_scope = "public"
+    queryset = DonationLink.objects.all()
+    serializer_class = PublicDonationLinkSerializer
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=PublicGenerateDonationPayment,
+        url_path="generate-donation-payment",
+    )
+    def generate_invoice_payment(self, request: Request, pk=None) -> Response:
+        serializer = PublicGenerateDonationPayment(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+        currency: Currency = get_object_or_404(Currency, name=validated_data["currency"])
+        donation_link: DonationLink = get_object_or_404(DonationLink, pk=pk)
+
+        if currency.disable:
+            raise DisabledCoin(
+                "selected currency is disable please select another coin",
+            )
+        wallet = Payment.get_wallet(currency=currency)
+
+        payment = Payment(
+            currency=currency,
+            private_key=wallet["private_key"],
+            address=wallet["address"],
+            type=Payment.Type.DONATION_PAYMENT,
+            donation_name=validated_data["name"],
+            donation_email=validated_data["email"],
+            donation_phone=validated_data["phone"],
+            donation_social_link=validated_data["social_link"],
+            amount=int(validated_data["amount"] * 10 ** currency.coin.decimals),
+            shop=donation_link.shop,
+        )
+        payment.save()
+
+        serializer = PublicPaymentSerializer(instance=payment)
+        return Response(serializer.data)
+
+
+# endregion
+
+
+# region self views
+
+
+class SelfUserViewSet(ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated]
+    throttle_scope = "self"
+    serializer_class = UserSerializer
+
+    def get_queryset(self) -> QuerySet:
+        user = self.request.user
+        return User.objects.filter(id=user.id).all()
+
+    def list(self, request: Request, *args, **kwargs) -> Response:
+        serializer = SelfUserSerializer(self.get_queryset(), many=True)
+        return Response(serializer.data)
+
+    @action(
+        methods=["post"],
+        detail=False,
+        serializer_class=SelfUpdateUserSerializer,
+        url_path="update-with-password",
+        permission_classes=[IsAuthenticated, WithPasswordPermission],
+    )
+    def update_with_password(self, request: Request) -> Response:
+        serializer = SelfUpdateUserSerializer(data=request.data, context={"request": request})
+        serializer.is_valid(raise_exception=True)
+        instance = serializer.save(user_id=request.user.id)
+        result_serializer = UserSerializer(instance)
+        return Response(result_serializer.data, status=status.HTTP_200_OK)
+
+    @action(
+        methods=["post"],
+        detail=False,
+        url_path="generate-token",
+    )
+    def generate_token(self, request) -> JsonResponse:
+        Token.objects.filter(user_id=request.user.pk).delete()
+        token = Token.objects.create(user_id=str(request.user.pk))
+
+        return JsonResponse({"token": token.key})
+
+
+class SelfSessionViewSet(ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated]
+    throttle_scope = "self"
+    serializer_class = SessionSerializer
+
+    def get_queryset(self) -> QuerySet:
+        user = self.request.user
+        return Session.objects.filter(user=user.id).all()
+
+
+class SelfShopViewSet(
+    RetrieveModelMixin,
+    ListModelMixin,
+    GenericViewSet,
+):
+    permission_classes = [IsAuthenticated]
+    throttle_scope = "self"
+    serializer_class = SelfShopSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    ordering_fields = ["created_at"]
+    filterset_fields = {
+        "created_at": ["gt", "lt"],
+    }
+
+    def get_queryset(self) -> QuerySet:
+        user = self.request.user
+        return Shop.objects.filter(owner=user.id).all()
+
+    @action(
+        methods=["get"],
+        detail=True,
+        url_path="total-deposits-summary",
+    )
+    def total_deposits_summary(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
+        summary = shop.get_total_deposits_summary()
+        result_serializer = SelfShopTotalInvoicesDigestSerializer(summary)
+        return Response(result_serializer.data)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=SelfShopChangeStateSerializer,
+        url_path="change-state",
+    )
+    def change_state(self, request: Request, pk=None) -> Response:
+        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
+        if shop.default:
+            raise DeactivateDefaultShopException
+        serializer = SelfShopChangeStateSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+        shop.active = validated_data["active"]
+        shop.save()
+        return Response(data=validated_data)
+
+    @action(
+        methods=["post"],
+        detail=False,
+        serializer_class=SelfShopWithPasswordSerializer,
+        url_path="create-with-password",
+        permission_classes=[IsAuthenticated, WithPasswordPermission],
+    )
+    def create_with_password(self, request: Request) -> Response:
+        serializer = SelfShopWithPasswordSerializer(
+            data=request.data,
+            context={"request": request},
+        )
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+
+        return Response(serializer.data, status=HTTP_201_CREATED)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=SelfShopWithPasswordSerializer,
+        url_path="update-with-password",
+        permission_classes=[IsAuthenticated, WithPasswordPermission],
+    )
+    def update_with_password(self, request: Request, pk=None) -> Response:
+        instance: Shop = get_object_or_404(self.get_queryset(), pk=pk)
+        serializer = SelfShopWithPasswordSerializer(
+            instance=instance,
+            data=request.data,
+            context={"request": request},
+        )
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+
+        return Response(serializer.data, status=HTTP_200_OK)
+
+    @action(
+        detail=True,
+        serializer_class=SelfShopBalanceSerializer,
+        url_path="balance",
+    )
+    def balance(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        shop: Shop = get_object_or_404(self.get_queryset(), id=pk)
+        serializer = SelfShopBalanceSerializer(shop.balances, many=True)
+        return Response(serializer.data)
+
+    @action(
+        detail=True,
+        serializer_class=SelfShopBalanceSerializer,
+        url_path="affiliate-balance",
+    )
+    def affiliate_balance(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        shop: Shop = get_object_or_404(self.get_queryset(), id=pk)
+        serializer = SelfShopBalanceSerializer(shop.affiliate_balances, many=True)
+        return Response(serializer.data)
+
+    @action(
+        detail=True,
+        serializer_class=SelfShopBalanceSerializer,
+        url_path="estimated-balance",
+    )
+    def estimated_balance(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        shop: Shop = get_object_or_404(self.get_queryset(), id=pk)
+        serializer = SelfShopEstimatedBalanceSerializer(shop.estimated_balance)
+        return Response(serializer.data)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=EmptySerializer,
+        url_path="default",
+    )
+    def default(self, request: Request, pk=None) -> Response:
+        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
+
+        # set all shops to not default
+        Shop.objects.filter(owner=request.user).update(default=False)
+
+        # set selected shop to default
+        shop.default = True
+        shop.save()
+
+        serializer = SelfShopSerializer(shop, many=False)
+        return Response(serializer.data)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=SelfShopUpdateThresholdSerializer,
+        url_path="update-threshold",
+    )
+    def update_threshold(self, request: Request, pk=None) -> Response:
+        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
+
+        serializer = SelfShopUpdateThresholdSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        underpaid_threshold = validated_data.get("underpaid_threshold")
+        overpaid_threshold = validated_data.get("overpaid_threshold")
+
+        if underpaid_threshold:
+            shop.underpaid_threshold = underpaid_threshold
+        if overpaid_threshold:
+            shop.overpaid_threshold = overpaid_threshold
+
+        shop.save()
+
+        serializer = SelfShopSerializer(shop, many=False)
+        return Response(serializer.data)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=SelfShopUpdateAutoConvertCurrencySerializer,
+        url_path="update-auto-convert-currency",
+    )
+    def update_auto_convert_currency(self, request: Request, pk=None) -> Response:
+        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
+
+        serializer = SelfShopUpdateAutoConvertCurrencySerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        shop.auto_convert_currency = get_object_or_404(
+            Currency.objects.all(),
+            name=validated_data["currency_name"],
+        )
+        shop.save()
+
+        serializer = SelfShopSerializer(shop, many=False)
+        return Response(serializer.data)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=SelfShopUpdateAutoConvertSerializer,
+        url_path="update-auto-convert",
+    )
+    def update_auto_convert(self, request: Request, pk=None) -> Response:
+        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
+
+        serializer = SelfShopUpdateAutoConvertSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        shop.auto_convert = validated_data["auto_convert"]
+        shop.save()
+
+        serializer = SelfShopSerializer(shop, many=False)
+        return Response(serializer.data)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=SelfShopGenerateInvoiceSerializer,
+        url_path="generate-invoice",
+    )
+    def generate_invoice(self, request: Request, pk=None) -> Response:
+        serializer = SelfShopGenerateInvoiceSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        shop = get_object_or_404(self.get_queryset(), pk=pk)
+        if not shop.webhook_url:
+            raise EmptyWebhook
+
+        if not shop.active:
+            raise GenerateInvoiceForDeactivatedShop
+
+        currency: Currency = get_object_or_404(
+            Currency,
+            name=validated_data["currency"],
+        )
+
+        amount = int(validated_data["amount"] * 10 ** currency.coin.decimals)
+
+        invoice = Invoice.objects.create(
+            shop=shop,
+            amount=amount,
+            currency=currency,
+            method=Invoice.Method.ONLINE,
+            order_description=validated_data["order_description"],
+            order_id=validated_data["order_id"],
+            fixed_rate=validated_data["fixed_rate"],
+            fee_paid_by_user=validated_data.get("fee_paid_by_user"),
+            commission_paid_by_user=validated_data.get("commission_paid_by_user"),
+        )
+
+        serializer = BaseInvoiceSerializer(invoice)
+        return Response(serializer.data)
+
+    @action(
+        methods=["get"],
+        detail=True,
+        serializer_class=SelfAffiliateStatsSerializer,
+        url_path="affiliate-stats",
+    )
+    def affiliate_stats(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        shop = get_object_or_404(self.get_queryset(), pk=pk)
+        total, referral_count = shop.affiliate_total()
+        withdrawals = shop.affiliate_withdrew()
+        expected = shop.affiliate_expected()
+
+        referral_link = shop.referral_links.first()
+
+        result_serializer = SelfAffiliateStatsSerializer(
+            {
+                "total": total,
+                "balance": total - withdrawals,
+                "expected": expected,
+                "referral_count": referral_count,
+                "referral_link": referral_link,
+            },
+        )
+        return Response(result_serializer.data)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=SelfGenerateReferralLinkSerializer,
+        url_path="generate-referral-link",
+    )
+    def generate_referral_link(self, request: Request, pk=None) -> Response:
+        shop = get_object_or_404(self.get_queryset(), pk=pk)
+        serializer = self.serializer_class(
+            data=request.data,
+            context={"shop": shop},
+        )
+        serializer.is_valid(raise_exception=True)
+        instance = serializer.save()
+        return Response(SelfReferralLinkSerializer(instance).data)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=SelfRequestWithdraw,
+        url_path="generate-withdraw",
+        queryset=TransactionRequest.objects.all(),
+        ordering_fields=["created_at"],
+    )
+    def generate_withdraw(self, request: Request, pk=None) -> Response:
+        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
+        serializer = SelfRequestWithdraw(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+        currency: Currency = get_object_or_404(Currency, name=validated_data["currency"])
+        withdrawal = Withdrawal(
+            shop=shop,
+            currency=currency,
+            amount=(validated_data["amount"] * 10 ** currency.coin.decimals),
+            note=validated_data.get("note", None),
+            address=validated_data["address"],
+            type=Withdrawal.Type.WITHDRAW,
+        )
+        withdrawal.save()
+
+        request_serializer = SelfWithdrawalSerializer(instance=withdrawal)
+
+        return Response(request_serializer.data)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=SelfAffiliationRequestWithdraw,
+        url_path="generate-affiliate-withdraw",
+        queryset=TransactionRequest.objects.all(),
+        ordering_fields=["created_at"],
+    )
+    def generate_affiliate_withdraw(self, request: Request, pk=None) -> Response:
+        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
+        serializer = SelfAffiliationRequestWithdraw(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+        currency: Currency = Currency.objects.get(name="USDTTRC20")
+
+        withdrawal = Withdrawal(
+            shop=shop,
+            currency=currency,
+            amount=(validated_data["amount"] * 10 ** currency.coin.decimals),
+            note=validated_data.get("note", None),
+            address=validated_data["address"],
+            type=Withdrawal.Type.AFFILIATE_WITHDRAW,
+        )
+        withdrawal.save()
+
+        request_serializer = SelfWithdrawalSerializer(instance=withdrawal)
+
+        return Response(request_serializer.data)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        url_path="generate-conversion",
+        serializer_class=GenerateConversionSerializer,
+    )
+    def generate_conversion(self, request: Request, pk) -> Response:
+        shop = get_object_or_404(self.get_queryset(), pk=pk)
+        serializer = GenerateConversionSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        validated_data = serializer.validated_data
+        currency: Currency = get_object_or_404(
+            Currency,
+            name=validated_data["currency"],
+        )
+        destination_currency: Currency = get_object_or_404(
+            Currency,
+            name=validated_data["destination_currency"],
+        )
+
+        conversion: Conversion = Conversion()
+        conversion.shop = shop
+        conversion.currency = currency
+        conversion.destination_currency = destination_currency
+        conversion.amount = (validated_data["amount"] * 10 ** currency.coin.decimals)
+        conversion.type = Conversion.Type.MANUAL_CONVERT
+        conversion.save()
+
+        result_serializer = ConversionSerializer(instance=conversion)
+
+        return Response(status=HTTP_200_OK, data=result_serializer.data)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        url_path="generate-payment",
+        serializer_class=SelfGeneratePaymentSerializer,
+    )
+    def generate_payment(self, request: Request, pk):
+        shop = get_object_or_404(self.get_queryset(), pk=pk)
+        serializer = SelfGeneratePaymentSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+        currency: Currency = get_object_or_404(Currency, name=validated_data["currency"])
+
+        if currency.disable:
+            raise DisabledCoin(
+                "selected currency is disable please select another coin",
+            )
+        wallet = Wallet.get_wallet(network=currency.network)
+        wallet.save()
+
+        preliminary = PreliminaryTransaction(
+            shop=shop,
+        )
+        preliminary.save()
+        payment = Payment(
+            wallet=wallet,
+            preliminary_transaction=preliminary,
+            currency=currency,
+            type=Payment.Type.PAYMENT,
+            fixed_rate=validated_data["fixed_rate"],
+            fee_paid_by_user=validated_data["fee_paid_by_user"],
+            commission_paid_by_user=validated_data["commission_paid_by_user"],
+            amount=int(validated_data["amount"] * 10 ** currency.coin.decimals),
+        )
+        payment.save()
+
+        serializer = SelfGeneratePaymentResponseSerializer(instance=payment)
+        return Response(serializer.data)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        url_path="generate-donation-link",
+        serializer_class=SelfGenerateDonationLinkSerializer,
+    )
+    def generate_donation_link(self, request: Request, pk) -> HttpResponse:
+        serializer = SelfGenerateDonationLinkSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        shop = get_object_or_404(self.get_queryset(), pk=pk)
+        donation_link = DonationLink(
+            shop=shop,
+            slug=validated_data["slug"],
+            require_email=validated_data["require_email"],
+            show_email=validated_data["show_email"],
+            require_phone=validated_data["require_phone"],
+            show_phone=validated_data["show_phone"],
+            require_name=validated_data["require_name"],
+            show_name=validated_data["show_name"],
+            require_social_link=validated_data["require_social_link"],
+            show_social_link=validated_data["show_social_link"],
+        )
+        donation_link.save()
+        result_serializer = SelfDonationLinkSerializer(instance=donation_link)
+        return Response(status=HTTP_201_CREATED, data=result_serializer.data)
+
+
+class SelfDonationLinkViewSet(
+    RetrieveModelMixin,
+    ListModelMixin,
+    GenericViewSet,
+):
+    permission_classes = [IsAuthenticated]
+    serializer_class = SelfDonationLinkSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    ordering_fields = ["created_at"]
+    filterset_fields = {
+        "created_at": ["gt", "lt"],
+        "shop": ["exact"],
+    }
+
+    def get_queryset(self) -> QuerySet:
+        user = self.request.user
+        return DonationLink.objects.filter(shop__owner=user.id).all()
+
+
+class SelfDailyCurrenciesDepositViewSet(ListModelMixin, GenericViewSet):
+    permission_classes = [IsAuthenticated]
+    throttle_scope = "self"
+    serializer_class = SelfDailyDepositCurrencySerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "shop": ["exact"],
+        "created_at": ["gt", "lt"],
+    }
+    ordering_fields = ["created_at"]
+
+    def get_queryset(self) -> QuerySet:
+        user = self.request.user
+        queryset = DailyCurrencyDepositDBView.objects.filter(owner_id=user.id).all()
+        return queryset
+
+    def list(self, request: Request, **kwargs) -> Response:
+        filtered_qs: QuerySet = self.filter_queryset(self.get_queryset())
+
+        currencies_shares = DailyCurrencyDepositDBView.currencies_shares(filtered_qs)
+        currencies_shares = self.paginate_queryset(currencies_shares)
+        result_serializer = SelfDailyDepositCurrencySerializer(
+            currencies_shares,
+            many=True,
+        )
+        return self.get_paginated_response(result_serializer.data)
+
+
+class SelfDailyDepositViewSet(ListModelMixin, GenericViewSet):
+    permission_classes = [IsAuthenticated]
+    throttle_scope = "self"
+    serializer_class = SelfPeriodicallyDepositSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "shop": ["exact"],
+        "created_at": ["gt", "lt"],
+    }
+    ordering_fields = ["created_at"]
+
+    def get_queryset(self) -> QuerySet:
+        user = self.request.user
+        queryset = DailyDepositDBView.objects.filter(owner_id=user.id).all()
+        return queryset
+
+
+class SelfMonthlyDepositViewSet(ListModelMixin, GenericViewSet):
+    permission_classes = [IsAuthenticated]
+    throttle_scope = "self"
+    serializer_class = SelfPeriodicallyDepositSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "shop": ["exact"],
+        "created_at": ["gt", "lt"],
+    }
+    ordering_fields = ["created_at"]
+
+    def get_queryset(self) -> QuerySet:
+        user = self.request.user
+        queryset = MonthlyDepositDBView.objects.filter(owner_id=user.id).all()
+        return queryset
+
+
+class SelfDailyAffiliateDepositViewSet(ListModelMixin, GenericViewSet):
+    permission_classes = [IsAuthenticated]
+    throttle_scope = "self"
+    serializer_class = SelfDailyAffiliateDepositSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "shop": ["exact"],
+        "reference": ["icontains"],
+        "email": ["icontains"],
+        "level": ["exact"],
+        "created_at": ["gt", "lt"],
+    }
+    ordering_fields = ["created_at"]
+
+    def get_queryset(self) -> QuerySet:
+        user = self.request.user
+        queryset = AffiliateDepositsDBView.objects.filter(owner_id=user.id).all()
+        return queryset
+
+
+class SelfAffiliateReferralViewSet(ListModelMixin, GenericViewSet):
+    permission_classes = [IsAuthenticated]
+    throttle_scope = "self"
+    serializer_class = SelfAffiliateReferralSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "shop": ["exact"],
+        "email": ["icontains"],
+        "level": ["exact"],
+    }
+    ordering_fields = ["total_amount", "transaction_count"]
+
+    def get_queryset(self) -> QuerySet:
+        user = self.request.user
+        queryset = AffiliateReferralDBView.objects.filter(owner_id=user.id).all()
+        return queryset
+
+
+class SelfPaymentsViewSet(ListModelMixin, GenericViewSet):
+    permission_classes = [IsAuthenticated]
+    throttle_scope = "self"
+    serializer_class = SelfPaymentSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "shop": ["exact"],
+        "reference": ["icontains"],
+        "address": ["icontains"],
+        "invoice__order_id": ["icontains"],
+        "transactions__transaction_hash": ["icontains"],
+        "status": ["exact"],
+        "currency__coin__code": ["exact"],
+        "fixed_rate": ["exact"],
+        "fee_paid_by_user": ["exact"],
+        "created_at": ["gt", "lt"],
+    }
+    ordering_fields = ["created_at"]
+
+    def get_queryset(self) -> QuerySet:
+        user = self.request.user
+        queryset = Payment.objects.filter(shop__owner=user).all()
+        return queryset
+
+
+class SelfInvoicesViewSet(ListModelMixin, GenericViewSet):
+    permission_classes = [IsAuthenticated]
+    throttle_scope = "self"
+    serializer_class = SelfInvoiceSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "shop": ["exact"],
+        "reference": ["icontains"],
+        "order_id": ["icontains"],
+        "created_at": ["gt", "lt"],
+    }
+    ordering_fields = ["created_at"]
+
+    def get_queryset(self) -> QuerySet:
+        user = self.request.user
+        queryset = Invoice.objects.filter(shop__owner=user).all()
+        return queryset
+
+
+class SelfConversionsViewSet(ListModelMixin, GenericViewSet):
+    permission_classes = [IsAuthenticated]
+    throttle_scope = "self"
+    serializer_class = SelfConversionSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "shop": ["exact"],
+        "status": ["exact"],
+        "currency__coin__code": ["exact"],
+        "destination_currency__coin__code": ["exact"],
+        "created_at": ["gt", "lt"],
+    }
+    ordering_fields = ["created_at"]
+
+    def get_queryset(self) -> QuerySet:
+        user = self.request.user
+        queryset = Conversion.objects.filter(shop__owner=user).all()
+        return queryset
+
+
+class SelfWithdrawalsViewSet(ListModelMixin, GenericViewSet):
+    permission_classes = [IsAuthenticated]
+    throttle_scope = "self"
+    serializer_class = SelfWithdrawalSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "shop": ["exact"],
+        "reference": ["icontains"],
+        "address": ["icontains"],
+        "status": ["exact"],
+        "created_at": ["gt", "lt"],
+    }
+    ordering_fields = ["created_at"]
+
+    def get_queryset(self) -> QuerySet:
+        user = self.request.user
+        queryset = Withdrawal.objects.filter(
+            shop__owner=user,
+            type=Withdrawal.Type.WITHDRAW,
+        ).all()
+        return queryset
+
+
+class SelfAffiliateWithdrawalsViewSet(ListModelMixin, GenericViewSet):
+    permission_classes = [IsAuthenticated]
+    throttle_scope = "self"
+    serializer_class = SelfWithdrawalSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "shop": ["exact"],
+        "reference": ["icontains"],
+        "address": ["icontains"],
+        "status": ["exact"],
+        "created_at": ["gt", "lt"],
+    }
+    ordering_fields = ["created_at"]
+
+    def get_queryset(self) -> QuerySet:
+        user = self.request.user
+        queryset = Withdrawal.objects.filter(
+            shop__owner=user,
+            type=Withdrawal.Type.AFFILIATE_WITHDRAW,
+        ).all()
+        return queryset
+
+
+class SelfReferralLinkViewSet(
+    ListModelMixin,
+    RetrieveModelMixin,
+    DestroyModelMixin,
+    GenericViewSet,
+):
+    permission_classes = [IsAuthenticated]
+    throttle_scope = "self"
+    serializer_class = SelfReferralLinkSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "shop": ["exact"],
+        "created_at": ["gt", "lt"],
+    }
+    ordering_fields = ["created_at"]
+
+    def get_queryset(self) -> QuerySet:
+        user = self.request.user
+        queryset = ReferralLink.objects.filter(shop__owner=user).all()
+        return queryset
+
+    def destroy(self, request: Request, *args, **kwargs) -> Response:
+        referral_link: ReferralLink = self.get_object()
+        referral_link.soft_delete()
+        return Response(status=HTTP_204_NO_CONTENT)
+
+
+class SelfShopCurrencyViewSet(ListModelMixin, UpdateModelMixin, GenericViewSet):
+    permission_classes = [IsAuthenticated]
+    throttle_scope = "self"
+    serializer_class = SelfShopCurrencySerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "shop": ["exact"],
+    }
+    ordering_fields = ["created_at"]
+
+    def get_queryset(self) -> QuerySet:
+        user = self.request.user
+        queryset = ShopCurrency.objects.filter(shop__owner=user).all()
+        return queryset
+
+
+# endregion
+
+
+# region provider views
+
+
+class ProviderUserViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+    throttle_scope = "provider"
+    queryset = User.objects.all()
+    serializer_class = ProviderUserSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "date_joined": ["gt", "lt"],
+        "email": ["icontains"],
+        "first_name": ["icontains"],
+        "last_name": ["icontains"],
+        "status": ["exact"],
+        "referral_link__shop__owner__email": ["icontains"],
+    }
+    ordering_fields = ["date_joined"]
+
+
+class ProviderShopIPViewSet(ModelViewSet):
+    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+    throttle_scope = "provider"
+    queryset = ShopIP.objects.all()
+    serializer_class = ProviderShopIPSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "shop": ["exact"],
+        "status": ["exact"],
+    }
+    ordering_fields = ["created_at"]
+
+
+class ProviderShopWalletViewSet(ModelViewSet):
+    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+    throttle_scope = "provider"
+    queryset = ShopWallet.objects.all()
+    serializer_class = ProviderShopWalletSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "shop": ["exact"],
+        "status": ["exact"],
+    }
+    ordering_fields = ["created_at"]
+
+
+class ProviderShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+    throttle_scope = "provider"
+    queryset = Shop.objects.all()
+    serializer_class = ProviderShopSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "name": ["icontains"],
+        "owner": ["exact"],
+        "owner__email": ["icontains"],
+        "active": ["exact"],
+        "default": ["exact"],
+        "auto_convert": ["exact"],
+    }
+    ordering_fields = ["created_at"]
+
+    @action(
+        methods=["get"],
+        detail=True,
+        serializer_class=ProviderAffiliateStatsSerializer,
+        url_path="affiliate-stats",
+    )
+    def affiliate_stats(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        shop = get_object_or_404(self.get_queryset(), pk=pk)
+        total, referral_count = shop.affiliate_total()
+        withdrawals = shop.affiliate_withdrew()
+        expected = shop.affiliate_expected()
+
+        referral_link = shop.referral_links.first()
+
+        result_serializer = ProviderAffiliateStatsSerializer(
+            {
+                "total": total,
+                "balance": total - withdrawals,
+                "expected": expected,
+                "referral_count": referral_count,
+                "referral_link": referral_link,
+            },
+        )
+        return Response(result_serializer.data)
+
+
+class ProviderReferralLinkViewSet(ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+    throttle_scope = "provider"
+    queryset = ReferralLink.objects.all()
+    serializer_class = ProviderReferralLinkSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "created_at": ["gt", "lt"],
+        "shop": ["exact"],
+        "name": ["icontains"],
+        "page": ["exact"],
+        "visited_count": ["gt", "lt"],
+    }
+    ordering_fields = ["created_at"]
+
+    @action(
+        methods=["get"],
+        detail=True,
+        serializer_class=ProviderAffiliateUserSerializer,
+        url_path="affiliate-users",
+    )
+    def affiliate_users(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        referral_link: ReferralLink = get_object_or_404(ReferralLink, pk=pk)
+        affiliate_users: QuerySet[User] = referral_link.registered_users
+        serializer = ProviderAffiliateUserSerializer(affiliate_users, many=True)
+        return Response(serializer.data)
+
+
+class ProviderShopCurrencyViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+    throttle_scope = "provider"
+    queryset = ShopCurrency.objects.all()
+    serializer_class = ProviderShopCurrencySerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "shop": ["exact"],
+        "currency__name": ["icontains"],
+        "currency__popular": ["exact"],
+        "currency__stable": ["exact"],
+        "active": ["exact"],
+        "auto_convert": ["exact"],
+        "fee_paid_by_user": ["exact"],
+        "commission_paid_by_user": ["exact"],
+    }
+    ordering_fields = ["created_at"]
+
+
+class ProviderInvoiceViewSet(ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+    throttle_scope = "provider"
+    queryset = Invoice.objects.all()
+    serializer_class = ProviderInvoiceSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "created_at": ["gt", "lt"],
+        "shop": ["exact"],
+        "reference": ["icontains"],
+        "order_id": ["icontains"],
+    }
+    ordering_fields = ["created_at"]
+
+    @action(
+        methods=["get"],
+        detail=True,
+        url_path="private-key",
+        permission_classes=[
+            IsAuthenticated,
+            CustomDjangoModelPermission,
+            AllowedIpList,
+        ],
+    )
+    def private_key(self, request: Request, pk) -> Response:
+        _ = request
+        del request
+
+        invoice: Invoice = self.get_queryset().get(pk=pk)
+        return Response(
+            data={
+                "private_key": invoice.payment.private_key,
+            },
+        )
+
+    @action(
+        methods=["post"],
+        detail=True,
+        url_path="manual-transfer",
+        permission_classes=[
+            IsAuthenticated,
+            CustomDjangoModelPermission,
+            AllowedIpList,
+        ],
+        serializer_class=ProviderManualTransferPayment,
+    )
+    def manual_transfer(self, request: Request, pk) -> Response:
+        serializer = ProviderManualTransferPayment(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        invoice: Invoice = self.get_queryset().get(pk=pk)
+        transaction = invoice.payment.manual_transfer(validated_data["tx_hash"])
+        if transaction:
+            response_serializer = TransactionSerializer(instance=transaction)
+            return Response(data=response_serializer.data)
+        return Response(status=status.HTTP_404_NOT_FOUND)
+
+
+class ProviderPaymentViewSet(ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+    throttle_scope = "provider"
+    queryset = Payment.objects.all()
+    serializer_class = ProviderPaymentSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "preliminary_transaction": ["exact"],
+        "preliminary_transaction__shop": ["exact"],
+        "reference": ["icontains"],
+        "order_id": ["icontains"],
+        "transactions__transaction_hash": ["icontains"],
+        "status": ["exact"],
+        "currency__coin__code": ["exact"],
+        "fixed_rate": ["exact"],
+        "fee_paid_by_user": ["exact"],
+        "type": ["exact"],
+        "created_at": ["gt", "lt"],
+    }
+    ordering_fields = ["created_at"]
+
+    @action(
+        methods=["post"],
+        detail=True,
+        url_path="extract",
+    )
+    def extract(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        payment = self.get_object()
+        try:
+            payment.extract_transactions()
+            serializer = self.get_serializer(payment)
+            return Response(serializer.data)
+        except Exception as e:
+            return Response(str(e))
+
+    @action(
+        methods=["post"],
+        detail=True,
+        url_path="extract-internal-transaction",
+    )
+    def extract_internal_transaction(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        payment = self.get_object()
+        try:
+            payment.extract_internal_transactions()
+            serializer = self.get_serializer(payment)
+            return Response(serializer.data)
+        except IntegrityError as e:
+            return Response(str(e))
+
+    @action(
+        methods=["post"],
+        detail=True,
+        permission_classes=[
+            IsAuthenticated,
+            CustomDjangoModelPermission,
+            AllowedIpList,
+        ],
+        url_path="transfer",
+    )
+    def transfer(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        payment = self.get_object()
+        try:
+            payment.transfer()
+            serializer = self.get_serializer(payment)
+            return Response(serializer.data)
+        except InsufficientNativeCurrency:
+            return Response(status=status.HTTP_400_BAD_REQUEST)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        permission_classes=[
+            IsAuthenticated,
+            CustomDjangoModelPermission,
+            AllowedIpList,
+        ],
+        url_path="loan",
+    )
+    def loan(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        payment = self.get_object()
+        try:
+            payment.loan()
+            serializer = self.get_serializer(payment)
+            return Response(serializer.data)
+        except InvalidCurrency:
+            return Response(status=status.HTTP_400_BAD_REQUEST)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        url_path="update-status",
+    )
+    def update_status(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        payment = get_object_or_404(Payment, pk=pk)
+        payment.save()
+        serializer = self.get_serializer(payment)
+        return Response(serializer.data)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        url_path="extract-multiple-deposit",
+    )
+    def extract_multiple_deposit(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        payment = get_object_or_404(Payment, pk=pk)
+        payment.extract_multiple_deposit_transactions()
+        serializer = self.get_serializer(payment)
+        return Response(serializer.data)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        url_path="extract-multiple-deposit-internal",
+    )
+    def extract_multiple_deposit_internal(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        payment = get_object_or_404(Payment, pk=pk)
+        payment.extract_multiple_deposit_internal_transactions()
+        serializer = self.get_serializer(payment)
+        return Response(serializer.data)
+
+
+class ProviderWithdrawalViewSet(ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+    throttle_scope = "provider"
+    queryset = Withdrawal.objects.all()
+    serializer_class = ProviderWithdrawalSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "preliminary_transaction": ["exact"],
+        "preliminary_transaction__shop": ["exact"],
+        "reference": ["icontains"],
+        "address": ["icontains"],
+        "status": ["exact"],
+        "type": ["exact"],
+        "created_at": ["gt", "lt"],
+    }
+    ordering_fields = ["created_at"]
+
+    @action(
+        methods=["post"],
+        detail=True,
+        url_path="manual-withdraw",
+        permission_classes=[
+            IsAuthenticated,
+            CustomDjangoModelPermission,
+            AllowedIpList,
+        ],
+        serializer_class=ProviderManualWithdrawalSerializer,
+    )
+    def manual_withdraw(self, request: Request, pk) -> Response:
+        serializer = ProviderManualWithdrawalSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        withdraw: Withdrawal = self.get_object()
+        transaction = withdraw.manual_withdraw(validated_data["tx_hash"])
+        if transaction:
+            response_serializer = TransactionSerializer(instance=transaction)
+            return Response(data=response_serializer.data)
+        return Response(status=status.HTTP_404_NOT_FOUND)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=ProviderAcceptWithdrawalSerializer,
+        permission_classes=[
+            IsAuthenticated,
+            CustomDjangoModelPermission,
+            AllowedIpList,
+        ],
+        url_path="accept-withdraw",
+    )
+    def accept_withdraw(self, request: Request, pk=None) -> Response:
+        withdraw: Withdrawal = self.get_object()
+        if withdraw.type != Withdrawal.Type.WITHDRAW:
+            raise ValidationError("Withdrawal type is invalid!")
+
+        serializer = ProviderAcceptWithdrawalSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        try:
+            withdraw.accept(
+                hot_wallet_address=validated_data["address"],
+                hot_wallet_pk=validated_data["private_key"],
+            )
+            return Response(status=status.HTTP_202_ACCEPTED)
+        except Exception as e:
+            raise ValidationError(str(e))
+
+    @action(
+        methods=["post"],
+        detail=True,
+        url_path="extract",
+    )
+    def extract(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        withdraw: Withdrawal = self.get_object()
+        try:
+            withdraw.extract_transaction(is_manual=False)
+            serializer = self.get_serializer(withdraw)
+            return Response(serializer.data)
+        except Exception as e:
+            return Response(str(e))
+
+    @action(
+        methods=["post"],
+        detail=True,
+        url_path="extract-internal-transaction",
+    )
+    def extract_internal_transaction(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        withdraw: Withdrawal = self.get_object()
+        try:
+            withdraw.extract_internal_transaction()
+            serializer = self.get_serializer(withdraw)
+            return Response(serializer.data)
+        except Exception as e:
+            return Response(str(e))
+
+
+class ProviderConversionViewSet(ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+    throttle_scope = "provider"
+    queryset = Conversion.objects.all()
+    serializer_class = ProviderConversionSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "preliminary_transaction": ["exact"],
+        "preliminary_transaction__shop": ["exact"],
+        "status": ["exact"],
+        "type": ["exact"],
+        "currency__coin__code": ["exact"],
+        "destination_currency__coin__code": ["exact"],
+        "created_at": ["gt", "lt"],
+    }
+    ordering_fields = ["created_at"]
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=ProviderAcceptConversionSerializer,
+        permission_classes=[
+            IsAuthenticated,
+            CustomDjangoModelPermission,
+            AllowedIpList,
+        ],
+        url_path="accept",
+    )
+    def accept(self, request: Request, pk=None) -> Response:
+        conversion = self.get_object()
+        if conversion.type != Conversion.Type.MANUAL_CONVERT:
+            raise ValidationError("Conversion type is invalid!")
+
+        serializer = ProviderAcceptConversionSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        try:
+            conversion.accept(
+                hot_wallet_address=validated_data["address"],
+                hot_wallet_pk=validated_data["private_key"],
+            )
+            return Response(status=status.HTTP_202_ACCEPTED)
+        except Exception as e:
+            raise ValidationError(str(e))
+
+    @action(
+        methods=["post"],
+        detail=True,
+        permission_classes=[
+            IsAuthenticated,
+            CustomDjangoModelPermission,
+            AllowedIpList,
+        ],
+        url_path="convert",
+    )
+    def convert(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        conversion = self.get_object()
+        try:
+            conversion.convert()
+            return Response(status=status.HTTP_202_ACCEPTED)
+        except InsufficientNativeCurrency as e:
+            raise ValidationError(str(e))
+
+    @action(
+        methods=["post"],
+        detail=True,
+        permission_classes=[
+            IsAuthenticated,
+            CustomDjangoModelPermission,
+            AllowedIpList,
+        ],
+        url_path="binance-withdraw",
+    )
+    def binance_withdraw(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        conversion = self.get_object()
+        try:
+            conversion.binance_withdraw()
+            return Response(status=status.HTTP_202_ACCEPTED)
+        except InsufficientNativeCurrency as e:
+            raise ValidationError(str(e))
+
+    @action(
+        methods=["post"],
+        detail=True,
+        permission_classes=[
+            IsAuthenticated,
+            CustomDjangoModelPermission,
+            AllowedIpList,
+        ],
+        url_path="verify-binance-withdraw",
+    )
+    def verify_binance_withdraw(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        conversion = self.get_object()
+        try:
+            conversion.verify_binance_withdraw()
+            return Response(status=status.HTTP_202_ACCEPTED)
+        except InsufficientNativeCurrency as e:
+            raise ValidationError(str(e))
+
+
+class ProviderNetworkViewSet(ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+    throttle_scope = "provider"
+    queryset = Network.objects.all()
+    serializer_class = ProviderNetworkSerializer
+    filter_backends = [OrderingFilter]
+    ordering_fields = ["name"]
+
+    @action(
+        methods=["post"],
+        detail=True,
+        permission_classes=[
+            IsAuthenticated,
+            CustomDjangoModelPermission,
+            AllowedIpList,
+        ],
+        url_name="buy",
+        serializer_class=ProviderBuyNetworkSerializer,
+    )
+    def buy(self, request: Request, pk=None) -> Response:
+        network: Network = get_object_or_404(Network, pk=pk)
+
+        serializer = ProviderBuyNetworkSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        network.buy(validated_data["amount"])
+        return Response(
+            data={"message": "This request has been enqueued in process queue."},
+            status=HTTP_200_OK,
+        )
+
+# endregion

@@ -1,0 +1,57 @@
+from django.contrib.auth.signals import user_logged_in
+from django.db.models.signals import post_save
+from django.dispatch import receiver
+
+from backend.clients.hooker import HookerClient
+from backend.srvs.gateway.api.models import (
+    Payment,
+    Session,
+    Shop,
+)
+from backend.srvs.gateway.api.serializers import SelfPaymentSerializer
+from backend.srvs.gateway.api.settings import HOOKER_QUEUE, RABBIT_URL
+
+hooker = HookerClient(rabbit_url=RABBIT_URL, queue=HOOKER_QUEUE)
+
+
+@receiver(post_save, sender=Payment)
+def publish_payment_hook(sender: Payment, instance, **kwargs):
+    _ = kwargs
+    del kwargs
+
+    if instance.method == Payment.Method.MOCK:
+        return
+
+    serializer = SelfPaymentSerializer(instance=instance)
+    shop: Shop = instance.preliminary_transaction.shop
+    hook = {
+        "url": shop.webhook_url,
+        "payment": serializer.data,
+        "hmac_secret": shop.owner.hmac_secret,
+    }
+
+    hooker.publish_hook(hook)
+
+
+def get_client_ip(request):
+    x_forwarded_for = request.META.get("HTTP_X_FORWARDED_FOR")
+    if x_forwarded_for:
+        ip = x_forwarded_for.split(",")[0]
+    else:
+        ip = request.META.get("REMOTE_ADDR")
+    return ip
+
+
+def add_login_session(sender, user, request, **kwargs):
+    _ = sender
+    _ = kwargs
+    del sender, kwargs
+
+    client_ip = get_client_ip(request)
+
+    # save client ip to session
+    new_session = Session.objects.create(ip_address=client_ip, user=user)
+    new_session.save()
+
+
+user_logged_in.connect(add_login_session)
