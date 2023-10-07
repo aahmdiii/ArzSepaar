@@ -1,7 +1,7 @@
 import json
 from time import sleep
 
-from backend.libs.cipher import Cipher
+from backend.libs import cipher
 from backend.libs.log import log
 from backend.libs.networks.http import HttpClient
 from backend.libs.rabbit import RabbitAdapter
@@ -23,7 +23,7 @@ def hooker(hook: dict):
         try:
             data = json.dumps(hook["payment"])
             hmac_secret = json.dumps(hook["hmac_secret"])
-            signature = Cipher.sign(data, hmac_secret)
+            signature = cipher.sign(data, hmac_secret)
             client.post(url=hook["url"], data=data, headers={"X-Signature": signature})
 
             log.info("done!")
