@@ -14,10 +14,17 @@ PREFIX = "ENCRYPTED"
 
 def _get_private_key(private_key_pem: str) -> PrivateKeyTypes:
     private_key_bytes = base64.b64decode(private_key_pem)
-    private_key = serialization.load_pem_private_key(
-        private_key_bytes,
-        password=None,
-    )
+
+    if b"OPENSSH" in private_key_bytes:
+        private_key = serialization.load_ssh_private_key(
+            private_key_bytes,
+            password=None,
+        )
+    else:
+        private_key = serialization.load_pem_private_key(
+            private_key_bytes,
+            password=None,
+        )
 
     return private_key
 
