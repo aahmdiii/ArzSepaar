@@ -28,6 +28,7 @@ class Cipher:
             public_key_bytes = base64.b64decode(public_key)
             self.public_key = serialization.load_pem_public_key(public_key_bytes)
         else:
+            # TODO: We need a custom exception here
             raise Exception("both private key and public key are empty")
 
     @staticmethod
@@ -83,6 +84,7 @@ class Cipher:
 
     def decrypt(self, encrypted_text: str) -> str:
         if not hasattr(self, "private_key"):
+            # TODO: We need a custom exception here
             raise Exception("private key not found")
 
         encrypted_text_bytes = base64.b64decode(encrypted_text)
@@ -95,7 +97,9 @@ class Cipher:
                     label=None,
                 ),
             )
+        # TODO: Too Broad Catching
         except Exception:
+            # TODO: We need a custom exception here
             raise Exception("Invalid encrypted private key entered")
 
         return plain_text_bytes.decode()
@@ -103,6 +107,7 @@ class Cipher:
     def decrypt_with_prefix(self, encrypted_text: str) -> str:
         encrypted_text_parts = encrypted_text.split(" ")
         if len(encrypted_text_parts) != 2:
+            # TODO: We should use a custom exception
             raise Exception("Invalid encrypted private key entered")
 
         encrypted_text_without_prefix = encrypted_text_parts[1]
