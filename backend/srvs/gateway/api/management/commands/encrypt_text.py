@@ -1,5 +1,7 @@
 from backend.libs import cipher
-from backend.srvs.gateway.api.management.commands._shared import DecryptEncryptCommand
+from backend.srvs.gateway.api.management.commands._shared import (
+    DecryptEncryptCommand,
+)
 
 
 class Command(DecryptEncryptCommand):

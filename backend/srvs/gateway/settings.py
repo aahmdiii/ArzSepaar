@@ -217,12 +217,12 @@ else:
 SESSION_COOKIE_DOMAIN = env.str("SESSION_COOKIE_DOMAIN", "localhost")
 
 #  refer to https://docs.djangoproject.com/en/4.1/topics/email/#smtp-backend
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
 EMAIL_USE_SSL = True
-EMAIL_HOST = env.str('EMAIL_HOST')
-EMAIL_HOST_USER = DEFAULT_FROM_EMAIL = env.str('EMAIL_HOST_USER')
-EMAIL_HOST_PASSWORD = env.str('EMAIL_HOST_PASSWORD')
-EMAIL_PORT = env.int('EMAIL_PORT')
+EMAIL_HOST = env.str("EMAIL_HOST")
+EMAIL_HOST_USER = DEFAULT_FROM_EMAIL = env.str("EMAIL_HOST_USER")
+EMAIL_HOST_PASSWORD = env.str("EMAIL_HOST_PASSWORD")
+EMAIL_PORT = env.int("EMAIL_PORT")
 
 ALLOWED_IP_LIST = env.list("ALLOWED_IP_LIST", default=[])
 # Crypto

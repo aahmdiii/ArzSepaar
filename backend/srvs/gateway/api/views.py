@@ -7,7 +7,6 @@ from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import status
-from rest_framework.serializers import ValidationError
 from rest_framework.authtoken.models import Token
 from rest_framework.decorators import action
 from rest_framework.filters import OrderingFilter
@@ -20,6 +19,7 @@ from rest_framework.mixins import (
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
+from rest_framework.serializers import ValidationError
 from rest_framework.status import (
     HTTP_200_OK,
     HTTP_201_CREATED,
@@ -101,6 +101,7 @@ from backend.srvs.gateway.api.serializers import (
     ProviderAffiliateStatsSerializer,
     ProviderAffiliateUserSerializer,
     ProviderBuyNetworkSerializer,
+    ProviderConversionSerializer,
     ProviderInvoiceSerializer,
     ProviderManualTransferPayment,
     ProviderManualWithdrawalSerializer,
@@ -113,7 +114,6 @@ from backend.srvs.gateway.api.serializers import (
     ProviderShopWalletSerializer,
     ProviderUserSerializer,
     ProviderWithdrawalSerializer,
-    ProviderConversionSerializer,
     PublicCoinSerializer,
     PublicCurrencySerializer,
     PublicDonationLinkSerializer,
