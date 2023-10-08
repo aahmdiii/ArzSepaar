@@ -636,7 +636,7 @@ class PublicDataViewSet(GenericViewSet):
         if not DEBUG:
             return Response(data="Forbidden.", status=HTTP_403_FORBIDDEN)
 
-        call_command("loaddata", "currency_data")
+        call_command("loaddata", "currencies")
         return JsonResponse(
             data={"message": "Currencies data have been loaded."},
             status=200,
@@ -650,7 +650,7 @@ class PublicDataViewSet(GenericViewSet):
         if not DEBUG:
             return Response(data="Forbidden.", status=HTTP_403_FORBIDDEN)
 
-        call_command("loaddata", "users_data")
+        call_command("loaddata", "users")
         return JsonResponse(
             data={"message": "User data have been loaded."},
             status=200,
@@ -664,7 +664,7 @@ class PublicDataViewSet(GenericViewSet):
         if not DEBUG:
             return Response(data="Forbidden.", status=HTTP_403_FORBIDDEN)
 
-        call_command("loaddata", "transactions_data")
+        call_command("loaddata", "transactions")
         return JsonResponse(
             data={"message": "Transactions data have been loaded."},
             status=200,
@@ -679,9 +679,9 @@ class PublicDataViewSet(GenericViewSet):
             return Response(data="Forbidden.", status=HTTP_403_FORBIDDEN)
 
         call_command("flush", interactive=False)
-        call_command("loaddata", "currency_data")
-        call_command("loaddata", "users_data")
-        call_command("loaddata", "transactions_data")
+        call_command("loaddata", "currencies")
+        call_command("loaddata", "users")
+        call_command("loaddata", "transactions")
         return JsonResponse(
             data={"message": "Database have been reset."},
             status=200,
