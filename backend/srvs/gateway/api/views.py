@@ -276,7 +276,7 @@ class PaymentViewSet(ModelViewSet):
     serializer_class = PaymentSerializer
     filter_backends = [DjangoFilterBackend]
     filterset_fields = {
-        "address": ["exact"],
+        "wallet__address": ["icontains"],
         "currency__network__native_coin__code": ["exact"],
         "created_at": ["gt"],
         "expired_at": ["isnull"],
@@ -410,7 +410,7 @@ class ConversionViewSet(ModelViewSet):
         validated_data = serializer.validated_data
 
         conversion: Conversion = Conversion.objects.get(pk=pk)
-        transaction = conversion.create_binance_withdraw(
+        conversion.create_binance_withdraw(
             receiver=validated_data["receiver"],
             amount=validated_data["amount"],
             coin=validated_data["coin"],
@@ -421,7 +421,6 @@ class ConversionViewSet(ModelViewSet):
             fee=validated_data["fee"],
 
         )
-        TransactionSerializer(instance=transaction)
         return Response(status=status.HTTP_204_NO_CONTENT)
 
     @action(
@@ -446,7 +445,7 @@ class ConversionViewSet(ModelViewSet):
             fee=validated_data["fee"],
 
         )
-        result_serializer = TransactionSerializer(instance=transaction)
+        result_serializer = CreateConversionTransferSerializer(instance=transaction)
         return Response(status=status.HTTP_201_CREATED, data=result_serializer.data)
 
     @action(
@@ -504,6 +503,7 @@ class UsersViewSet(GenericViewSet):
         methods=["post"],
         detail=False,
         url_path="update-kyc-state",
+        serializer_class=UserUpdateKYCStateSerializer,
     )
     def update_kyc_state(self, request: Request) -> Response:
         serializer = UserUpdateKYCStateSerializer(data=request.data)
@@ -548,16 +548,16 @@ class PublicInvoiceViewSet(RetrieveModelMixin, GenericViewSet):
         serializer.context["invoice"] = invoice
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
+        currency: Currency = get_object_or_404(Currency, name=validated_data["currency"])
 
         if hasattr(invoice, "payment"):
             raise Duplicate("duplicate payment, please create another invoice")
 
-        if validated_data["currency"].disable:
+        if currency.disable:
             raise DisabledCoin(
                 "selected currency is disable please select another coin",
             )
 
-        currency = validated_data["currency"]
         wallet = Wallet.get_wallet(network=currency.network)
         wallet.save()
 
@@ -569,7 +569,7 @@ class PublicInvoiceViewSet(RetrieveModelMixin, GenericViewSet):
         )
         payment.save()
 
-        serializer = PublicPaymentSerializer(instance=payment)
+        serializer = PublicInvoiceGeneratePaymentSerializer(instance=payment)
         return Response(serializer.data)
 
 
@@ -699,7 +699,7 @@ class PublicDonationLinkViewSet(RetrieveModelMixin, GenericViewSet):
         serializer_class=PublicGenerateDonationPayment,
         url_path="generate-donation-payment",
     )
-    def generate_invoice_payment(self, request: Request, pk=None) -> Response:
+    def generate_donation_payment(self, request: Request, pk=None) -> Response:
         serializer = PublicGenerateDonationPayment(data=request.data)
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
@@ -710,23 +710,23 @@ class PublicDonationLinkViewSet(RetrieveModelMixin, GenericViewSet):
             raise DisabledCoin(
                 "selected currency is disable please select another coin",
             )
-        wallet = Payment.get_wallet(currency=currency)
+        wallet = Wallet.get_wallet(network=currency.network)
+        wallet.save()
 
         payment = Payment(
+            preliminary_transaction=donation_link,
             currency=currency,
-            private_key=wallet["private_key"],
-            address=wallet["address"],
+            wallet=wallet,
             type=Payment.Type.DONATION_PAYMENT,
-            donation_name=validated_data["name"],
-            donation_email=validated_data["email"],
-            donation_phone=validated_data["phone"],
-            donation_social_link=validated_data["social_link"],
             amount=int(validated_data["amount"] * 10 ** currency.coin.decimals),
-            shop=donation_link.shop,
+            donation_name=validated_data.get("name"),
+            donation_email=validated_data.get("email"),
+            donation_phone=validated_data.get("phone"),
+            donation_social_link=validated_data.get("social_link"),
         )
         payment.save()
 
-        serializer = PublicPaymentSerializer(instance=payment)
+        serializer = PublicGenerateDonationPayment(instance=payment)
         return Response(serializer.data)
 
 
@@ -757,10 +757,19 @@ class SelfUserViewSet(ReadOnlyModelViewSet):
         permission_classes=[IsAuthenticated, WithPasswordPermission],
     )
     def update_with_password(self, request: Request) -> Response:
+        user: User = self.get_queryset().first()
+
         serializer = SelfUpdateUserSerializer(data=request.data, context={"request": request})
         serializer.is_valid(raise_exception=True)
-        instance = serializer.save(user_id=request.user.id)
-        result_serializer = UserSerializer(instance)
+        validated_data = serializer.validated_data
+        user.update(
+            first_name=validated_data.get("first_name"),
+            last_name=validated_data.get("last_name"),
+            email=validated_data.get("email"),
+            phone=validated_data.get("phone"),
+            company=validated_data.get("company"),
+        )
+        result_serializer = SelfUpdateUserSerializer(instance=user)
         return Response(result_serializer.data, status=status.HTTP_200_OK)
 
     @action(
@@ -1364,7 +1373,7 @@ class SelfPaymentsViewSet(ListModelMixin, GenericViewSet):
     filterset_fields = {
         "shop": ["exact"],
         "reference": ["icontains"],
-        "address": ["icontains"],
+        "wallet__address": ["icontains"],
         "invoice__order_id": ["icontains"],
         "transactions__transaction_hash": ["icontains"],
         "status": ["exact"],

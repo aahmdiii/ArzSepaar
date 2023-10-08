@@ -67,6 +67,7 @@ from backend.srvs.gateway.api.exceptions import (
     DuplicateInternalTransaction,
     DuplicateTransaction,
     DustTransaction,
+    EmailExistsException,
     InsufficientBalance,
     InsufficientNativeCurrency,
     InvalidCurrency,
@@ -274,6 +275,33 @@ class User(AbstractUser):
     def save(self, *args, **kwargs) -> None:
         self.username = self.email
         super().save(*args, **kwargs)
+
+    def update(
+        self,
+        first_name: str | None,
+        last_name: str | None,
+        email: str | None,
+        phone: str | None,
+        company: str | None,
+    ):
+        if first_name is not None:
+            self.first_name = first_name
+
+        if last_name is not None:
+            self.last_name = last_name
+
+        if email is not None:
+            if User.objects.exists(email=email):
+                raise EmailExistsException
+            self.email = email
+
+        if phone is not None:
+            self.phone = phone
+
+        if company is not None:
+            self.company = company
+
+        self.save()
 
     def update_kyc_status(self, details: dict) -> None:
         match details["type"]:

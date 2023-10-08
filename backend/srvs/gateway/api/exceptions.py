@@ -2,6 +2,12 @@ from rest_framework import status
 from rest_framework.exceptions import APIException
 
 
+class EmailExistsException(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "email already exists"
+    default_code = "email_exists"
+
+
 class ServiceUnavailable(APIException):
     status_code = status.HTTP_503_SERVICE_UNAVAILABLE
     default_detail = "service temporarily unavailable, try again later."
