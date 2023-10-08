@@ -328,6 +328,11 @@ services:
       - STATIC_URL=${STATIC_URL}
       - LOGIN_URL=${LOGIN_URL}
       - GATEWAY_TYPE=AUTH
+      - EMAIL_USE_SSL=${EMAIL_USE_SSL:-True}
+      - EMAIL_HOST=${EMAIL_HOST}
+      - EMAIL_HOST_USER=${EMAIL_HOST_USER}
+      - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD}
+      - EMAIL_PORT=${EMAIL_PORT}
   gateway-frontend:
     <<: *gateway
     ports:
