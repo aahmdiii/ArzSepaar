@@ -18,6 +18,7 @@ from backend.srvs.gateway.api.views import (
     NetworkViewSet,
     PaymentViewSet,
     ProviderConversionViewSet,
+    ProviderCurrencyViewSet,
     ProviderInvoiceViewSet,
     ProviderNetworkViewSet,
     ProviderPaymentViewSet,
@@ -124,6 +125,7 @@ provider_router.register("ips", ProviderShopIPViewSet, basename="provider_ips")
 provider_router.register("wallets", ProviderShopWalletViewSet, basename="provider_wallets")
 provider_router.register("shops", ProviderShopViewSet, basename="provider_shops")
 provider_router.register("referral-links", ProviderReferralLinkViewSet, basename="provider_referral_links")
+provider_router.register("currencies", ProviderCurrencyViewSet, basename="provider_currencies")
 provider_router.register("shop-currencies", ProviderShopCurrencyViewSet, basename="provider_shops_currencies")
 provider_router.register("invoices", ProviderInvoiceViewSet, basename="provider_invoices")
 provider_router.register("payments", ProviderPaymentViewSet, basename="provider_payments")

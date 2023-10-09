@@ -1,3 +1,4 @@
+from django.contrib.auth.models import Group
 from django.core.management import call_command
 from django.db import IntegrityError
 from django.db.models import (
@@ -102,6 +103,8 @@ from backend.srvs.gateway.api.serializers import (
     ProviderAffiliateUserSerializer,
     ProviderBuyNetworkSerializer,
     ProviderConversionSerializer,
+    ProviderCurrencySerializer,
+    ProviderGroupSerializer,
     ProviderInvoiceSerializer,
     ProviderManualTransferPayment,
     ProviderManualWithdrawalSerializer,
@@ -1540,6 +1543,23 @@ class ProviderUserViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
     }
     ordering_fields = ["date_joined"]
 
+    @action(
+        methods=["patch"],
+        detail=True,
+        serializer_class=ProviderGroupSerializer,
+        url_path="change-group",
+    )
+    def change_group(self, request: Request, pk=None) -> Response:
+        user: User = self.get_object()
+        serializer = ProviderGroupSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        group: Group = get_object_or_404(Group, name=validated_data["name"])
+        user.groups.set([group])
+
+        return Response(status=HTTP_200_OK)
+
 
 class ProviderShopIPViewSet(ModelViewSet):
     permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
@@ -2108,5 +2128,25 @@ class ProviderNetworkViewSet(ReadOnlyModelViewSet):
             data={"message": "This request has been enqueued in process queue."},
             status=HTTP_200_OK,
         )
+
+
+class ProviderCurrencyViewSet(ModelViewSet):
+    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+    throttle_scope = "provider"
+    queryset = Currency.objects.all()
+    serializer_class = ProviderCurrencySerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "name": ["icontains"],
+        "coin": ["exact"],
+        "coin__code": ["icontains"],
+        "network": ["exact"],
+        "fee": ["gt", "lt"],
+        "disable": ["exact"],
+        "popular": ["exact"],
+        "stable": ["exact"],
+    }
+    ordering_fields = ["created_at"]
+
 
 # endregion

@@ -1,5 +1,6 @@
 import decimal
 
+from django.contrib.auth.models import Group
 from rest_framework.authtoken.models import Token
 from rest_framework.fields import (
     BooleanField,
@@ -344,6 +345,18 @@ class ProviderUserTokenSerializer(ModelSerializer):
         ]
 
 
+class ProviderGroupSerializer(Serializer):
+    name: CharField = CharField()
+
+
+class ProviderUserGroupSerializer(ModelSerializer):
+    class Meta:
+        model = Group
+        fields = [
+            "name",
+        ]
+
+
 class ProviderUserSerializer(ModelSerializer):
     status: CharField = CharField(
         source="get_status_display",
@@ -359,6 +372,7 @@ class ProviderUserSerializer(ModelSerializer):
     date_joined: DateTimeField = DateTimeField(read_only=True)
     last_login: DateTimeField = DateTimeField(read_only=True)
     token: ProviderUserTokenSerializer = ProviderUserTokenSerializer(allow_null=True)
+    groups: ProviderUserGroupSerializer = ProviderUserGroupSerializer(allow_null=True, many=True)
 
     class Meta:
         model = User
@@ -378,6 +392,7 @@ class ProviderUserSerializer(ModelSerializer):
             "date_joined",
             "last_login",
             "token",
+            "groups",
         ]
 
 
@@ -736,6 +751,24 @@ class ProviderBuyNetworkSerializer(Serializer):
         min_value=0,
         max_value=1000,
     )
+
+
+class ProviderCurrencySerializer(ModelSerializer):
+    coin_code: CharField = CharField(source="coin.code", read_only=True)
+
+    class Meta:
+        model = Currency
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "name",
+            "coin",
+            "coin_code",
+            "network",
+            "fee",
+            "disable",
+            "popular",
+            "stable",
+        ]
 
 
 # endregion
