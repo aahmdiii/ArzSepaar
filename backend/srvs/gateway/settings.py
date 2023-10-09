@@ -175,7 +175,17 @@ SPECTACULAR_SETTINGS = {
     "VERSION": "0.3.4a2",
     "SERVE_INCLUDE_SCHEMA": True,
     "SERVE_PUBLIC": True,
-    "SERVERS": [{"url": "{protocol}:/", "variables": {"protocol": {"enum": ["http", "https"], "default": "https"}}}],
+    "SERVERS": [
+        {
+            "url": "{protocol}:/",
+            "variables": {
+                "protocol": {
+                    "enum": ["http", "https"],
+                    "default": "https",
+                },
+            },
+        },
+    ],
 }
 
 # Authentication
