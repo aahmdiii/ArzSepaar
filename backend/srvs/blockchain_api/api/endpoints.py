@@ -80,7 +80,7 @@ async def get_wallet(request: Request) -> Response:
     wallet = await blockchain.gen_wallet()
     wallet.private_key = cipher.encrypt(
         private_key_pem=ENCRYPTION_SECRET,
-        plain_text=wallet.private_key,
+        text=wallet.private_key,
     )
 
     return JSONResponse(wallet.__dict__)

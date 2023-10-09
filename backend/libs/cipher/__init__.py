@@ -41,12 +41,12 @@ def _get_public_key(private_key_pem: str) -> PublicKeyTypes:
     return public_key
 
 
-def _encrypt(private_key_pem: str, plain_text: str) -> str:
+def _encrypt(private_key_pem: str, text: str) -> str:
     public_key = _get_public_key(private_key_pem)
-    plain_text_bytes = plain_text.encode()
+    text_bytes = text.encode()
 
     encrypted_text_bytes = public_key.encrypt(
-        plain_text_bytes,
+        text_bytes,
         padding.OAEP(
             mgf=padding.MGF1(algorithm=hashes.SHA256()),
             algorithm=hashes.SHA256(),
@@ -57,8 +57,8 @@ def _encrypt(private_key_pem: str, plain_text: str) -> str:
     return base64.b64encode(encrypted_text_bytes).decode()
 
 
-def encrypt(private_key_pem: str, plain_text: str) -> str:
-    encrypted_text = _encrypt(private_key_pem, plain_text)
+def encrypt(private_key_pem: str, text: str) -> str:
+    encrypted_text = _encrypt(private_key_pem, text)
 
     return f"{_PREFIX}{_SEPARATOR}{encrypted_text}"
 
@@ -67,7 +67,7 @@ def _decrypt(private_key_pem: str, encrypted_text: str) -> str:
     private_key = _get_private_key(private_key_pem)
     encrypted_text_bytes = base64.b64decode(encrypted_text)
 
-    plain_text_bytes = private_key.decrypt(
+    text_bytes = private_key.decrypt(
         encrypted_text_bytes,
         padding.OAEP(
             mgf=padding.MGF1(algorithm=hashes.SHA256()),
@@ -76,7 +76,7 @@ def _decrypt(private_key_pem: str, encrypted_text: str) -> str:
         ),
     )
 
-    return plain_text_bytes.decode()
+    return text_bytes.decode()
 
 
 def decrypt(private_key_pem: str, encrypted_text: str) -> str:
@@ -89,21 +89,21 @@ def decrypt(private_key_pem: str, encrypted_text: str) -> str:
     return _decrypt(private_key_pem, encrypted_text_without_prefix)
 
 
-def sign(data: str, hmac_key: str) -> str:
+def sign(text: str, hmac_key: str) -> str:
     hmac_key_bytes = hmac_key.encode("utf-8")
-    data_bytes = data.encode("utf-8")
+    text_bytes = text.encode("utf-8")
 
-    hmac_obj = hmac.new(hmac_key_bytes, data_bytes, hashlib.sha1)
+    hmac_obj = hmac.new(hmac_key_bytes, text_bytes, hashlib.sha1)
 
     return hmac_obj.hexdigest()
 
 
-def verify(hmac_key: str, data: str, provided_hmac: str) -> bool:
+def verify(hmac_key: str, text: str, provided_hmac: str) -> bool:
     hmac_key_bytes = hmac_key.encode()
     provided_hmac_bytes = provided_hmac.encode()
-    data_bytes = data.encode()
+    text_bytes = text.encode()
 
-    hmac_obj = hmac.new(hmac_key_bytes, data_bytes, hashlib.sha1)
+    hmac_obj = hmac.new(hmac_key_bytes, text_bytes, hashlib.sha1)
     calculated_hmac = hmac_obj.hexdigest().encode("utf-8")
 
     equal = hmac.compare_digest(provided_hmac_bytes, calculated_hmac)
