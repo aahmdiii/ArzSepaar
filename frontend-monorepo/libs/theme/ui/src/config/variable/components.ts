@@ -18,6 +18,9 @@ const components = (theme: Theme) => {
           '& .MuiOutlinedInput-notchedOutline': {
             border: 'none',
           },
+          '& .MuiInputBase-formControl' : {
+            paddingLeft: 0,
+          }
         },
       },
       variants: [
@@ -84,9 +87,12 @@ const components = (theme: Theme) => {
         {
           props: { variant: 'contained', size: 'small' },
           style: {
-            backgroundColor: colors.success['50'],
+            backgroundColor: colors.success['400'],
             padding: '10px 25px',
             color: colors.secondary.main,
+            '&:hover': {
+              backgroundColor: colors.success['400'],
+            },
           },
         },
         {
@@ -228,6 +234,7 @@ const components = (theme: Theme) => {
       styleOverrides: {
         root: {
           cursor: 'pointer',
+          transition: '0.3s all ease-in-out',
           '&:hover': {
             color: colors.tertiary['200'],
             transitionProperty: 'color',
@@ -250,6 +257,16 @@ const components = (theme: Theme) => {
           style: {
             width: '100px',
             height: '70px',
+          },
+        },
+      ],
+    },
+    MuiCard: {
+      variants: [
+        {
+          props: { variant: 'outlined'},
+          style: {
+            borderRadius: '12px',
           },
         },
       ],

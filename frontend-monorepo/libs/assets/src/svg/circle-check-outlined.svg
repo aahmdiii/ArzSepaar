@@ -1,0 +1,10 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="25"
+  height="25"
+  viewBox="0 0 550 500"
+  stroke="#E5E7EB"
+  fill="#F8FAFC"
+>
+  <path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512z"/>
+</svg>

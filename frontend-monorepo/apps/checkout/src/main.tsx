@@ -4,7 +4,7 @@ import { AppRoutes } from './app/routing/AppRoutes';
 import { Provider } from 'react-redux';
 import { store } from './core/store';
 import { MuiTheme } from '@new-zion/theme-ui';
-import { FontFamily } from '@new-zion/font-family';
+import '@new-zion/assets/font';
 
 const queryClient = new QueryClient();
 const root = ReactDOM.createRoot(
@@ -12,12 +12,10 @@ const root = ReactDOM.createRoot(
 );
 root.render(
   <QueryClientProvider client={queryClient}>
-    <FontFamily>
-     <MuiTheme>
-        <Provider store={store}>
-          <AppRoutes />
-        </Provider>
-     </MuiTheme>
-    </FontFamily>
+    <MuiTheme>
+      <Provider store={store}>
+        <AppRoutes />
+      </Provider>
+    </MuiTheme>
   </QueryClientProvider>
 );

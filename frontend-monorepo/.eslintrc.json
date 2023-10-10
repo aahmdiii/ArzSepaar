@@ -77,14 +77,27 @@
           },
           {
             "selector": "typeAlias",
-            "format": ["PascalCase"]
+            "format": [
+              "PascalCase"
+            ]
           }
         ],
+        "@typescript-eslint/no-empty-interface": "off",
+        "@typescript-eslint/ban-ts-comment": "off",
         "filename-rules/match": [
-          2,
+          "error",
           {
-            ".ts": "camelcase",
-            ".tsx": "pascalcase"
+            "name": "\\.tsx$",
+            "rules": [
+              {
+                "regexp": "^([A-Z][a-z0-9]+)+\\.tsx$",
+                "message": "Filename should be in PascalCase"
+              },
+              {
+                "regexp": "^(main|index)\\.tsx$",
+                "message": "Filename can be 'main.tsx' or 'index.tsx'"
+              }
+            ]
           }
         ],
         "check-file/folder-naming-convention": [
@@ -92,6 +105,49 @@
           {
             "src/**/": "KEBAB_CASE"
           }
+        ],
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "@mui/material",
+                "message": "Please use `import [component] from '@mui/material/[component]'` instead."
+              }
+            ],
+            "patterns": [
+              "!@mui/material/*"
+            ]
+          }
+        ],
+        "quotes": [
+          "error",
+          "single"
+        ],
+        "indent": [
+          "error",
+          2
+        ],
+        "space-before-blocks": "error",
+        "space-before-function-paren": [
+          "error",
+          "always"
+        ],
+        "space-in-parens": [
+          "error",
+          "never"
+        ],
+        "space-infix-ops": "error",
+        "space-unary-ops": [
+          "error",
+          {
+            "words": true,
+            "nonwords": false
+          }
+        ],
+        "spaced-comment": [
+          "error",
+          "always"
         ]
       }
     },

@@ -1,4 +1,4 @@
-import { ThemeProvider } from '@mui/material';
+import ThemeProvider from '@mui/material/styles/ThemeProvider';
 import { FC, ReactNode } from 'react';
 import theme from '../config';
 import CssBaseline from '@mui/material/CssBaseline';

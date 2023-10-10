@@ -3,7 +3,7 @@ import { Routes, Route, BrowserRouter } from 'react-router-dom';
 import { PrivateRoutes } from './PrivateRoutes';
 import { ErrorsPage } from '../modules/errors/ErrorsPage';
 import App from '../App';
-import Start from "../modules/start/pages";
+import Start from '../modules/start/pages';
 
 const AppRoutes: FC = () => {
   return (

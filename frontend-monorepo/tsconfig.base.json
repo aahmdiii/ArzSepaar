@@ -17,9 +17,13 @@
     "baseUrl": ".",
     "paths": {
       "@merchant/*": ["apps/merchant/*"],
-      "@new-zion/font-family": ["libs/font-family/src/index.ts"],
+      "@new-zion/assets/font": ["libs/assets/src/css/index.css"],
+      "@new-zion/assets/png/*": ["libs/assets/src/png/*"],
+      "@new-zion/assets/svg/*": ["libs/assets/src/svg/*"],
+      "@new-zion/react-query": ["libs/react-query/src/index.ts"],
       "@new-zion/theme-ui": ["libs/theme/ui/src/index.ts"]
-    }
+    },
+    "types": ["@svgx/vite-plugin-react", "node", "vite/client"]
   },
   "exclude": ["node_modules", "tmp"]
 }

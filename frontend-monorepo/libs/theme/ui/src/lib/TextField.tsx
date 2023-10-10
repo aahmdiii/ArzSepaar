@@ -1,6 +1,9 @@
 // checkbox.component.tsx
 
-import {TextField as MuiTextField, TextFieldProps as MuiTextFieldProps} from '@mui/material';
+import {
+  TextField as MuiTextField,
+  TextFieldProps as MuiTextFieldProps,
+} from '@mui/material';
 
 // Only include variant, size, and color
 type TextFieldBaseProps = Pick<MuiTextFieldProps, 'variant' | 'disabled'>;
@@ -9,7 +12,8 @@ type TextFieldBaseProps = Pick<MuiTextFieldProps, 'variant' | 'disabled'>;
 // type TextFieldBaseProps = Omit<MuiTextFieldProps, "disableRipple">;
 
 export interface TextFieldProps extends TextFieldBaseProps {
-    label: string;
+  label: string;
 }
 
-export const TextField = ({...rest}: TextFieldProps) => <MuiTextField {...rest}/>;
+const TextField = ({ ...rest }: TextFieldProps) => <MuiTextField {...rest} />;
+export default TextField;
