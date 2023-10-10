@@ -5,7 +5,7 @@ python_sources(
         "//:poetry#django-cors-headers",
         "//:poetry#djangorestframework",
         "//:poetry#django-filter",
-        "//:poetry#drf-yasg",
+        "//:poetry#drf-spectacular",
         "//:poetry#environs",
         "//:poetry#setuptools",
         "//:poetry#psycopg2-binary",
@@ -16,6 +16,8 @@ python_sources(
         "//:poetry#psutil",
         "//:poetry#amqp",
         "//:poetry#kombu",
+        "//:poetry#cryptography",
+        "//:poetry#django-db-views",
 
         "backend/clients/binance",
         "backend/libs/cipher",
