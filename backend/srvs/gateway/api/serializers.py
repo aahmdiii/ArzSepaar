@@ -856,15 +856,15 @@ class PublicInvoiceGeneratePaymentSerializer(Serializer):
         write_only=True,
     )
 
-    reference: CharField = CharField(read_only=True )
-    order_id: CharField = CharField(read_only=True )
-    order_description: CharField = CharField(read_only=True )
+    reference: CharField = CharField(read_only=True)
+    order_id: CharField = CharField(read_only=True)
+    order_description: CharField = CharField(read_only=True)
     status: CharField = CharField(
         source="get_status_display",
         read_only=True,
     )
-    coin_code: CharField = CharField(source="currency.coin.code", read_only=True )
-    network_name: CharField = CharField(source="currency.network.name", read_only=True )
+    coin_code: CharField = CharField(source="currency.coin.code", read_only=True)
+    network_name: CharField = CharField(source="currency.network.name", read_only=True)
     amount: DecimalField = DecimalField(
         source="standard_amount",
         decimal_places=ROUND_DECIMAL,
@@ -877,7 +877,7 @@ class PublicInvoiceGeneratePaymentSerializer(Serializer):
         max_digits=CRYPTO_MAX_DIGITS,
         read_only=True,
     )
-    address: CharField = CharField(source="wallet.address", read_only=True )
+    address: CharField = CharField(source="wallet.address", read_only=True)
 
     class Meta:
         model = Payment
@@ -908,15 +908,15 @@ class PublicGenerateDonationPayment(Serializer):
     phone: CharField = CharField(required=False, write_only=True)
     social_link: CharField = CharField(required=False, write_only=True)
 
-    reference: CharField = CharField(read_only=True )
-    order_id: CharField = CharField(read_only=True )
-    order_description: CharField = CharField(read_only=True )
+    reference: CharField = CharField(read_only=True)
+    order_id: CharField = CharField(read_only=True)
+    order_description: CharField = CharField(read_only=True)
     status: CharField = CharField(
         source="get_status_display",
         read_only=True,
     )
-    coin_code: CharField = CharField(source="currency.coin.code", read_only=True )
-    network_name: CharField = CharField(source="currency.network.name", read_only=True )
+    coin_code: CharField = CharField(source="currency.coin.code", read_only=True)
+    network_name: CharField = CharField(source="currency.network.name", read_only=True)
     standard_amount: DecimalField = DecimalField(
         decimal_places=ROUND_DECIMAL,
         max_digits=CRYPTO_MAX_DIGITS,
@@ -928,7 +928,7 @@ class PublicGenerateDonationPayment(Serializer):
         max_digits=CRYPTO_MAX_DIGITS,
         read_only=True,
     )
-    address: CharField = CharField(source="wallet.address", read_only=True )
+    address: CharField = CharField(source="wallet.address", read_only=True)
 
     class Meta:
         model = Payment
@@ -1080,45 +1080,120 @@ class SelfUpdateUserSerializer(Serializer):
         ]
 
 
-class SelfShopSerializer(ShopSerializer):
+class SelfUserGenerateTokenSerializer(Serializer):
+    token: CharField = CharField(source="key", read_only=True)
+
+
+class SelfShopSerializer(ModelSerializer):
     owner = HiddenField(default=CurrentUserDefault())
+    name: CharField = CharField(read_only=True )
+    active: BooleanField = BooleanField(read_only=True )
+    webhook_url: URLField = URLField(read_only=True )
+
+    auto_convert_currency_name = CharField(
+        source="auto_convert_currency.name",
+        read_only=True,
+    )
+
+    class Meta:
+        model = Shop
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "name",
+            "owner",
+            "active",
+            "default",
+            "webhook_url",
+            "underpaid_threshold",
+            "overpaid_threshold",
+            "auto_convert_currency",
+            "auto_convert_currency_name",
+            "auto_convert",
+        ]
 
 
-class SelfShopWithPasswordSerializer(ModelSerializer):
-    name: RegexField = RegexField("^[a-zA-Z1-9 ]{2,32}$", required=False)
-    active: BooleanField = BooleanField(required=False)
-    webhook_url: URLField = URLField(max_length=500, required=False)
+class SelfShopCreateSerializer(ModelSerializer):
+    name: RegexField = RegexField("^[a-zA-Z1-9 ]{2,32}$", required=True)
+
+    password: CharField = CharField(required=True, write_only=True)
+
+    active: BooleanField = BooleanField(read_only=True)
+    webhook_url: URLField = URLField(read_only=True)
     underpaid_threshold: DecimalField = DecimalField(
         decimal_places=PERCENTAGE_DECIMAL_PLACES,
         max_digits=PERCENTAGE_MAX_DIGITS,
         min_value=0,
         max_value=0.1,
-        required=False,
+        read_only=True,
     )
     overpaid_threshold: DecimalField = DecimalField(
         decimal_places=PERCENTAGE_DECIMAL_PLACES,
         max_digits=PERCENTAGE_MAX_DIGITS,
         min_value=0,
         max_value=0.1,
-        required=False,
+        read_only=True,
     )
+    auto_convert_currency = CharField(
+        source="auto_convert_currency.name",
+        read_only=True,
+    )
+    auto_convert: BooleanField = BooleanField(read_only=True)
 
     class Meta:
         model = Shop
         fields = [
             "name",
+            "password",
+            "default",
             "active",
             "webhook_url",
             "underpaid_threshold",
             "overpaid_threshold",
+            "auto_convert_currency",
+            "auto_convert",
         ]
 
-    def create(self, validated_data):
-        validated_data["owner"] = self.context["request"].user
-        return super().create(validated_data)
 
-    def update(self, instance, validated_data):
-        return super().update(instance, validated_data)
+class SelfShopUpdateWithPasswordSerializer(ModelSerializer):
+    name: RegexField = RegexField("^[a-zA-Z1-9 ]{2,32}$", required=False)
+    active: BooleanField = BooleanField(required=False)
+    webhook_url: URLField = URLField(max_length=500, required=False)
+
+    password: CharField = CharField(required=True, write_only=True)
+
+    underpaid_threshold: DecimalField = DecimalField(
+        decimal_places=PERCENTAGE_DECIMAL_PLACES,
+        max_digits=PERCENTAGE_MAX_DIGITS,
+        min_value=0,
+        max_value=0.1,
+        read_only=True,
+    )
+    overpaid_threshold: DecimalField = DecimalField(
+        decimal_places=PERCENTAGE_DECIMAL_PLACES,
+        max_digits=PERCENTAGE_MAX_DIGITS,
+        min_value=0,
+        max_value=0.1,
+        read_only=True,
+    )
+    auto_convert_currency: CharField = CharField(
+        source="auto_convert_currency.name",
+        read_only=True,
+    )
+    auto_convert: BooleanField = BooleanField(read_only=True)
+
+    class Meta:
+        model = Shop
+        fields = [
+            "name",
+            "password",
+            "active",
+            "default",
+            "webhook_url",
+            "underpaid_threshold",
+            "overpaid_threshold",
+            "auto_convert_currency",
+            "auto_convert",
+        ]
 
 
 class SelfShopBalanceSerializer(Serializer):

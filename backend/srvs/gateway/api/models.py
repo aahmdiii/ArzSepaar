@@ -278,11 +278,11 @@ class User(AbstractUser):
 
     def update(
         self,
-        first_name: str | None,
-        last_name: str | None,
-        email: str | None,
-        phone: str | None,
-        company: str | None,
+        first_name: str | None = None,
+        last_name: str | None = None,
+        email: str | None = None,
+        phone: str | None = None,
+        company: str | None = None,
     ):
         if first_name is not None:
             self.first_name = first_name
@@ -756,6 +756,23 @@ class Shop(BaseAbstractModel):
             return
 
         super().save(*args, **kwargs)
+
+    def update(
+        self,
+        name: str | None = None,
+        active: bool | None = None,
+        webhook_url: str | None = None,
+    ):
+        if name is not None:
+            self.name = name
+
+        if active is not None:
+            self.active = active
+
+        if webhook_url is not None:
+            self.webhook_url = webhook_url
+
+        self.save()
 
     def balance(self, currency: Currency) -> int:
         internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(

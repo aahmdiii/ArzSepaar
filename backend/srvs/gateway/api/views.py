@@ -41,7 +41,6 @@ from backend.srvs.gateway.api.authentication import (
     TestEnvironmentAuthentication,
 )
 from backend.srvs.gateway.api.exceptions import (
-    DeactivateDefaultShopException,
     DisabledCoin,
     Duplicate,
     EmptyWebhook,
@@ -143,17 +142,15 @@ from backend.srvs.gateway.api.serializers import (
     SelfReferralLinkSerializer,
     SelfRequestWithdraw,
     SelfShopBalanceSerializer,
-    SelfShopChangeStateSerializer,
+    SelfShopCreateSerializer,
     SelfShopCurrencySerializer,
     SelfShopEstimatedBalanceSerializer,
     SelfShopGenerateInvoiceSerializer,
     SelfShopSerializer,
     SelfShopTotalInvoicesDigestSerializer,
-    SelfShopUpdateAutoConvertCurrencySerializer,
-    SelfShopUpdateAutoConvertSerializer,
-    SelfShopUpdateThresholdSerializer,
-    SelfShopWithPasswordSerializer,
+    SelfShopUpdateWithPasswordSerializer,
     SelfUpdateUserSerializer,
+    SelfUserGenerateTokenSerializer,
     SelfUserSerializer,
     SelfWithdrawalSerializer,
     SessionSerializer,
@@ -779,12 +776,13 @@ class SelfUserViewSet(ReadOnlyModelViewSet):
         methods=["post"],
         detail=False,
         url_path="generate-token",
+        serializer_class=SelfUserGenerateTokenSerializer,
     )
     def generate_token(self, request) -> JsonResponse:
         Token.objects.filter(user_id=request.user.pk).delete()
-        token = Token.objects.create(user_id=str(request.user.pk))
-
-        return JsonResponse({"token": token.key})
+        token: Token = Token.objects.create(user_id=str(request.user.pk))
+        result_serializer = SelfUserGenerateTokenSerializer(instance=token)
+        return Response(result_serializer.data, status=status.HTTP_200_OK)
 
 
 class SelfSessionViewSet(ReadOnlyModelViewSet):
@@ -800,6 +798,7 @@ class SelfSessionViewSet(ReadOnlyModelViewSet):
 class SelfShopViewSet(
     RetrieveModelMixin,
     ListModelMixin,
+    UpdateModelMixin,
     GenericViewSet,
 ):
     permission_classes = [IsAuthenticated]
@@ -816,6 +815,68 @@ class SelfShopViewSet(
         return Shop.objects.filter(owner=user.id).all()
 
     @action(
+        methods=["post"],
+        detail=False,
+        serializer_class=SelfShopCreateSerializer,
+        url_path="create-with-password",
+        permission_classes=[IsAuthenticated, WithPasswordPermission],
+    )
+    def create_with_password(self, request: Request) -> Response:
+        serializer = SelfShopCreateSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        user: User = User.objects.get(id=request.user.id)
+        shop = Shop.objects.create(
+            owner=user,
+            name=validated_data.get("name"),
+        )
+
+        result_serializer = SelfShopCreateSerializer(instance=shop)
+        return Response(result_serializer.data, status=HTTP_201_CREATED)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=SelfShopUpdateWithPasswordSerializer,
+        url_path="update-with-password",
+        permission_classes=[IsAuthenticated, WithPasswordPermission],
+    )
+    def update_with_password(self, request: Request, pk=None) -> Response:
+        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
+        serializer = SelfShopUpdateWithPasswordSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        shop.update(
+            name=validated_data.get("name"),
+            active=validated_data.get("active"),
+            webhook_url=validated_data.get("webhook_url"),
+        )
+
+        result_serializer = SelfShopUpdateWithPasswordSerializer(instance=shop)
+        return Response(result_serializer.data, status=HTTP_200_OK)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=EmptySerializer,
+        url_path="default",
+    )
+    def default(self, request: Request, pk=None) -> Response:
+        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
+
+        # set all shops to not default
+        Shop.objects.filter(owner=request.user).update(default=False)
+
+        # set selected shop to default
+        shop.default = True
+        shop.save()
+
+        serializer = SelfShopSerializer(shop, many=False)
+        return Response(serializer.data)
+
+    @action(
         methods=["get"],
         detail=True,
         url_path="total-deposits-summary",
@@ -828,59 +889,6 @@ class SelfShopViewSet(
         summary = shop.get_total_deposits_summary()
         result_serializer = SelfShopTotalInvoicesDigestSerializer(summary)
         return Response(result_serializer.data)
-
-    @action(
-        methods=["post"],
-        detail=True,
-        serializer_class=SelfShopChangeStateSerializer,
-        url_path="change-state",
-    )
-    def change_state(self, request: Request, pk=None) -> Response:
-        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
-        if shop.default:
-            raise DeactivateDefaultShopException
-        serializer = SelfShopChangeStateSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        validated_data = serializer.validated_data
-        shop.active = validated_data["active"]
-        shop.save()
-        return Response(data=validated_data)
-
-    @action(
-        methods=["post"],
-        detail=False,
-        serializer_class=SelfShopWithPasswordSerializer,
-        url_path="create-with-password",
-        permission_classes=[IsAuthenticated, WithPasswordPermission],
-    )
-    def create_with_password(self, request: Request) -> Response:
-        serializer = SelfShopWithPasswordSerializer(
-            data=request.data,
-            context={"request": request},
-        )
-        serializer.is_valid(raise_exception=True)
-        serializer.save()
-
-        return Response(serializer.data, status=HTTP_201_CREATED)
-
-    @action(
-        methods=["post"],
-        detail=True,
-        serializer_class=SelfShopWithPasswordSerializer,
-        url_path="update-with-password",
-        permission_classes=[IsAuthenticated, WithPasswordPermission],
-    )
-    def update_with_password(self, request: Request, pk=None) -> Response:
-        instance: Shop = get_object_or_404(self.get_queryset(), pk=pk)
-        serializer = SelfShopWithPasswordSerializer(
-            instance=instance,
-            data=request.data,
-            context={"request": request},
-        )
-        serializer.is_valid(raise_exception=True)
-        serializer.save()
-
-        return Response(serializer.data, status=HTTP_200_OK)
 
     @action(
         detail=True,
@@ -919,92 +927,6 @@ class SelfShopViewSet(
 
         shop: Shop = get_object_or_404(self.get_queryset(), id=pk)
         serializer = SelfShopEstimatedBalanceSerializer(shop.estimated_balance)
-        return Response(serializer.data)
-
-    @action(
-        methods=["post"],
-        detail=True,
-        serializer_class=EmptySerializer,
-        url_path="default",
-    )
-    def default(self, request: Request, pk=None) -> Response:
-        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
-
-        # set all shops to not default
-        Shop.objects.filter(owner=request.user).update(default=False)
-
-        # set selected shop to default
-        shop.default = True
-        shop.save()
-
-        serializer = SelfShopSerializer(shop, many=False)
-        return Response(serializer.data)
-
-    @action(
-        methods=["post"],
-        detail=True,
-        serializer_class=SelfShopUpdateThresholdSerializer,
-        url_path="update-threshold",
-    )
-    def update_threshold(self, request: Request, pk=None) -> Response:
-        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
-
-        serializer = SelfShopUpdateThresholdSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        validated_data = serializer.validated_data
-
-        underpaid_threshold = validated_data.get("underpaid_threshold")
-        overpaid_threshold = validated_data.get("overpaid_threshold")
-
-        if underpaid_threshold:
-            shop.underpaid_threshold = underpaid_threshold
-        if overpaid_threshold:
-            shop.overpaid_threshold = overpaid_threshold
-
-        shop.save()
-
-        serializer = SelfShopSerializer(shop, many=False)
-        return Response(serializer.data)
-
-    @action(
-        methods=["post"],
-        detail=True,
-        serializer_class=SelfShopUpdateAutoConvertCurrencySerializer,
-        url_path="update-auto-convert-currency",
-    )
-    def update_auto_convert_currency(self, request: Request, pk=None) -> Response:
-        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
-
-        serializer = SelfShopUpdateAutoConvertCurrencySerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        validated_data = serializer.validated_data
-
-        shop.auto_convert_currency = get_object_or_404(
-            Currency.objects.all(),
-            name=validated_data["currency_name"],
-        )
-        shop.save()
-
-        serializer = SelfShopSerializer(shop, many=False)
-        return Response(serializer.data)
-
-    @action(
-        methods=["post"],
-        detail=True,
-        serializer_class=SelfShopUpdateAutoConvertSerializer,
-        url_path="update-auto-convert",
-    )
-    def update_auto_convert(self, request: Request, pk=None) -> Response:
-        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
-
-        serializer = SelfShopUpdateAutoConvertSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        validated_data = serializer.validated_data
-
-        shop.auto_convert = validated_data["auto_convert"]
-        shop.save()
-
-        serializer = SelfShopSerializer(shop, many=False)
         return Response(serializer.data)
 
     @action(
