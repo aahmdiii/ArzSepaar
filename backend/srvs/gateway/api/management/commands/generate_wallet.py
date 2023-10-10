@@ -1,0 +1,28 @@
+from django.core.management import BaseCommand
+
+from backend.srvs.gateway.api.models import (
+    Network,
+)
+
+
+class Command(BaseCommand):
+    help = "Generate wallets for specified network"
+
+    def add_arguments(self, parser):
+        parser.add_argument(
+            "-net",
+            "--network",
+            type=str,
+            help="Network name",
+        )
+
+    def handle(self, *args, **kwargs):
+        network_name = kwargs["network"]
+        number = kwargs["number"]
+
+        network: Network = Network.objects.get(name=network_name)
+
+        network.generate_wallet(number)
+        self.stdout.write(
+            f"Added {number} wallet for network: [{network.name}] with id [{network.id}]",
+        )

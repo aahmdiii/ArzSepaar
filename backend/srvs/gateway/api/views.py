@@ -72,7 +72,6 @@ from backend.srvs.gateway.api.models import (
     Transaction,
     TransactionRequest,
     User,
-    Wallet,
     Withdrawal,
 )
 from backend.srvs.gateway.api.permissions import (
@@ -558,8 +557,7 @@ class PublicInvoiceViewSet(RetrieveModelMixin, GenericViewSet):
                 "selected currency is disable please select another coin",
             )
 
-        wallet = Wallet.get_wallet(network=currency.network)
-        wallet.save()
+        wallet = currency.network.get_wallet()
 
         payment = Payment(
             preliminary_transaction=invoice,
@@ -710,8 +708,7 @@ class PublicDonationLinkViewSet(RetrieveModelMixin, GenericViewSet):
             raise DisabledCoin(
                 "selected currency is disable please select another coin",
             )
-        wallet = Wallet.get_wallet(network=currency.network)
-        wallet.save()
+        wallet = currency.network.get_wallet()
 
         payment = Payment(
             preliminary_transaction=donation_link,
@@ -1120,7 +1117,7 @@ class SelfShopViewSet(
             raise DisabledCoin(
                 "selected currency is disable please select another coin",
             )
-        wallet = Wallet.get_wallet(network=currency.network)
+        wallet = currency.network.get_wallet()
         wallet.save()
 
         preliminary = PreliminaryTransaction(
@@ -2069,6 +2066,5 @@ class ProviderCurrencyViewSet(ModelViewSet):
         "stable": ["exact"],
     }
     ordering_fields = ["created_at"]
-
 
 # endregion

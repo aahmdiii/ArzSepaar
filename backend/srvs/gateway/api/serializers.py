@@ -1086,9 +1086,9 @@ class SelfUserGenerateTokenSerializer(Serializer):
 
 class SelfShopSerializer(ModelSerializer):
     owner = HiddenField(default=CurrentUserDefault())
-    name: CharField = CharField(read_only=True )
-    active: BooleanField = BooleanField(read_only=True )
-    webhook_url: URLField = URLField(read_only=True )
+    name: CharField = CharField(read_only=True)
+    active: BooleanField = BooleanField(read_only=True)
+    webhook_url: URLField = URLField(read_only=True)
 
     auto_convert_currency_name = CharField(
         source="auto_convert_currency.name",

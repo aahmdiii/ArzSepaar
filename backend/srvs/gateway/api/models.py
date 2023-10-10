@@ -45,7 +45,6 @@ from django.db.models import (
     SmallIntegerField,
     Sum,
     TextField,
-    UniqueConstraint,
     URLField,
     UUIDField,
     Value,
@@ -495,6 +494,37 @@ class Network(BaseAbstractModel):
             }
             self.async_blockchain_client.send_withdraw_transaction(transaction)
 
+    def generate_wallet(self, number: int):
+        for _ in range(number):
+            try:
+                raw_wallet = self.blockchain_client.get_wallet()
+            except requests.exceptions.ConnectionError:
+                raise ServiceUnavailable(
+                    detail=f"{self.name} API is unavailable",
+                )
+
+            wallet = Wallet(
+                private_key=raw_wallet["private_key"],
+                address=raw_wallet["address"],
+                network=self,
+            )
+            wallet.save()
+
+    def get_wallet(self) -> Wallet:
+        with db_transaction.atomic():
+            wallet:Wallet = Wallet.objects.filter(
+                network=self,
+                read_at__isnull=True,
+            ).first()
+            if not wallet:
+                wallet = Wallet.objects.filter(
+                    network=self,
+                    read_at__isnull=False,
+                ).order_by("read_at").first()
+            wallet.read_at = datetime.now()
+            wallet.save()
+            return wallet
+
 
 class Coin(BaseAbstractModel):
     name: TextField[str] = TextField(unique=True)
@@ -599,6 +629,12 @@ class Shop(BaseAbstractModel):
         related_name="owned_shops",
         db_index=True,
     )
+    members: ManyToManyField[User] = ManyToManyField(
+        to=User,
+        related_name="shops",
+        through="Member",
+        db_index=True,
+    )
     active: BooleanField[bool] = BooleanField(default=True)
     default: BooleanField[bool] = BooleanField(default=False)
     webhook_url: URLField[str] = URLField(null=True)
@@ -629,12 +665,6 @@ class Shop(BaseAbstractModel):
         null=True,
     )
     auto_convert: BooleanField[bool] = BooleanField(default=False, null=False)
-    users: ManyToManyField[User] = ManyToManyField(
-        to=User,
-        related_name="shops",
-        through="Member",
-        db_index=True,
-    )
 
     objects = ShopManager()
 
@@ -1463,26 +1493,12 @@ class TransactionRequest(BaseAbstractModel):
 class Wallet(BaseAbstractModel):
     private_key: TextField = TextField(max_length=512)
     address: TextField = TextField(db_index=True, max_length=128)
-    memp: TextField = TextField(db_index=True, max_length=64, null=True)
+    memo: TextField = TextField(db_index=True, max_length=64, null=True)
     network: ForeignKey[Network] = ForeignKey(
         to=Network,
         on_delete=RESTRICT,
     )
-
-    @staticmethod
-    def get_wallet(network: Network) -> Wallet:
-        try:
-            raw_wallet = network.blockchain_client.get_wallet()
-        except requests.exceptions.ConnectionError:
-            raise ServiceUnavailable(
-                detail=f"{network.name} API is unavailable",
-            )
-
-        return Wallet(
-            private_key=raw_wallet["private_key"],
-            address=raw_wallet["address"],
-            network=network,
-        )
+    read_at: DateField[datetime] = DateTimeField(null=True)
 
 
 class Payment(TransactionRequest):
@@ -1655,11 +1671,11 @@ class Payment(TransactionRequest):
     @property
     def balance(self) -> int:
         total_transfer = (
-            self.transactions.filter(type=3).aggregate(Sum("amount"))["amount__sum"]
+            self.transactions.filter(type=Transaction.Type.TRANSFER).aggregate(Sum("amount"))["amount__sum"]
             or 0
         )
         total_deposit = (
-            self.transactions.filter(type=1).aggregate(Sum("amount"))["amount__sum"]
+            self.transactions.filter(type=Transaction.Type.DEPOSIT).aggregate(Sum("amount"))["amount__sum"]
             or 0
         )
 
@@ -1947,6 +1963,10 @@ class Payment(TransactionRequest):
         transactions = sorted(transactions, key=itemgetter("time"))
 
         for tx in transactions:
+            block_date = datetime.fromtimestamp(tx["time"])
+            if block_date < self.created_at:
+                continue
+
             native_currency = Currency.objects.get(
                 coin=self.currency.network.native_coin,
             )
@@ -1977,7 +1997,6 @@ class Payment(TransactionRequest):
                 continue
 
             try:
-                block_date = datetime.fromtimestamp(tx["time"])
                 currency = Currency.objects.get(name=tx["currency"])
                 transaction = Transaction(
                     transaction_hash=tx["hash"],
@@ -2583,13 +2602,6 @@ class Transaction(BaseAbstractModel):
     )
     height: BigIntegerField[int] = BigIntegerField(null=True)
     fee: BigIntegerField[int] = BigIntegerField(null=True)
-
-    class Meta:
-        constraints = [UniqueConstraint(
-            fields=["type", "transaction_request"],
-            condition=~Q(type=9),
-            name="unique_transaction_type",
-        )]
 
     @property
     def dust(self) -> bool:
