@@ -1,9 +1,9 @@
 python_sources(
     dependencies=[
-        "backend/srvs/gateway/gateway/api/migrations",
-        "backend/srvs/gateway/gateway/api/templates",
-        "backend/srvs/gateway/gateway/api/fixtures",
-        "backend/srvs/gateway/gateway/api/management/commands",
+        "backend/srvs/gateway/api/migrations",
+        "backend/srvs/gateway/api/templates",
+        "backend/srvs/gateway/api/fixtures",
+        "backend/srvs/gateway/api/management/commands",
         "backend/libs/rabbit",
         "backend/clients/binance",
         "backend/clients/extractor",
