@@ -1164,6 +1164,10 @@ class PreliminaryTransaction(BaseAbstractModel):
     def invoice(self):
         raise NotImplementedError
 
+    @property
+    def transaction_requests(self) -> ManyToManyField[list[TransactionRequest]]:
+        raise NotImplementedError
+
 
 class Invoice(PreliminaryTransaction):
     class Method(IntegerChoices):

@@ -54,6 +54,7 @@ from backend.srvs.gateway.api.settings import (
     ROUND_DECIMAL,
 )
 
+
 # region basic serializers
 
 
@@ -558,6 +559,38 @@ class ProviderAcceptConversionSerializer(Serializer):
 class ProviderManualWithdrawalSerializer(Serializer):
     tx_hash: CharField = CharField(max_length=256, write_only=True)
 
+    payment: UUIDField = UUIDField(source="transaction_request.payment.pk", read_only=True)
+    transaction_hash: CharField = CharField(read_only=True)
+    sender: CharField = CharField(read_only=True)
+    receiver: CharField = CharField(read_only=True)
+    amount: DecimalField = DecimalField(
+        source="standard_amount",
+        decimal_places=ROUND_DECIMAL,
+        max_digits=CRYPTO_MAX_DIGITS,
+        read_only=True,
+    )
+    currency: CharField = CharField(source="currency.name", read_only=True)
+    block_date: DateTimeField = DateTimeField(read_only=True)
+    height: IntegerField = IntegerField(read_only=True)
+    type: IntegerField = IntegerField(read_only=True)
+    fee: IntegerField = IntegerField(read_only=True)
+
+    class Meta:
+        model = Transaction
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "payment",
+            "transaction_hash",
+            "sender",
+            "receiver",
+            "amount",
+            "currency",
+            "block_date",
+            "type",
+            "height",
+            "fee",
+        ]
+
 
 class ProviderAcceptWithdrawalSerializer(Serializer):
     address: CharField = CharField(max_length=256, write_only=True)
@@ -751,6 +784,8 @@ class ProviderBuyNetworkSerializer(Serializer):
         min_value=0,
         max_value=1000,
     )
+    hot_wallet_address: CharField = CharField()
+    hot_wallet_pk: CharField = CharField()
 
 
 class ProviderCurrencySerializer(ModelSerializer):
@@ -768,6 +803,16 @@ class ProviderCurrencySerializer(ModelSerializer):
             "disable",
             "popular",
             "stable",
+        ]
+
+
+class ProviderPaymentPrivateKeySerializer(ModelSerializer):
+    private_key = CharField(source="payment.wallet.private_key")
+
+    class Meta:
+        model = Payment
+        fields = [
+            "private_key",
         ]
 
 
@@ -1114,9 +1159,7 @@ class SelfShopSerializer(ModelSerializer):
 
 class SelfShopCreateSerializer(ModelSerializer):
     name: RegexField = RegexField("^[a-zA-Z1-9 ]{2,32}$", required=True)
-
     password: CharField = CharField(required=True, write_only=True)
-
     active: BooleanField = BooleanField(read_only=True)
     webhook_url: URLField = URLField(read_only=True)
     underpaid_threshold: DecimalField = DecimalField(

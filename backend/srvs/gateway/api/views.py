@@ -43,6 +43,7 @@ from backend.srvs.gateway.api.authentication import (
 from backend.srvs.gateway.api.exceptions import (
     DisabledCoin,
     Duplicate,
+    EmptyPayment,
     EmptyWebhook,
     GenerateInvoiceForDeactivatedShop,
     InsufficientNativeCurrency,
@@ -107,6 +108,7 @@ from backend.srvs.gateway.api.serializers import (
     ProviderManualTransferPayment,
     ProviderManualWithdrawalSerializer,
     ProviderNetworkSerializer,
+    ProviderPaymentPrivateKeySerializer,
     ProviderPaymentSerializer,
     ProviderReferralLinkSerializer,
     ProviderShopCurrencySerializer,
@@ -814,9 +816,9 @@ class SelfShopViewSet(
     @action(
         methods=["post"],
         detail=False,
-        serializer_class=SelfShopCreateSerializer,
         url_path="create-with-password",
         permission_classes=[IsAuthenticated, WithPasswordPermission],
+        serializer_class=SelfShopCreateSerializer,
     )
     def create_with_password(self, request: Request) -> Response:
         serializer = SelfShopCreateSerializer(data=request.data)
@@ -824,7 +826,7 @@ class SelfShopViewSet(
         validated_data = serializer.validated_data
 
         user: User = User.objects.get(id=request.user.id)
-        shop = Shop.objects.create(
+        shop: Shop = Shop.objects.create(
             owner=user,
             name=validated_data.get("name"),
         )
@@ -1618,23 +1620,24 @@ class ProviderInvoiceViewSet(ReadOnlyModelViewSet):
     @action(
         methods=["get"],
         detail=True,
-        url_path="private-key",
+        serializer_class=ProviderPaymentPrivateKeySerializer,
         permission_classes=[
             IsAuthenticated,
             CustomDjangoModelPermission,
             AllowedIpList,
         ],
+        url_path="private-key",
     )
     def private_key(self, request: Request, pk) -> Response:
         _ = request
         del request
 
-        invoice: Invoice = self.get_queryset().get(pk=pk)
-        return Response(
-            data={
-                "private_key": invoice.payment.private_key,
-            },
-        )
+        invoice: Invoice = get_object_or_404(self.get_queryset(), pk=pk)
+        if not hasattr(invoice, "transaction_requests"):
+            raise EmptyPayment
+        payment: Payment = invoice.transaction_requests.first()
+        result_serializer = ProviderPaymentPrivateKeySerializer(instance=payment)
+        return Response(result_serializer.data, status=status.HTTP_200_OK)
 
     @action(
         methods=["post"],
@@ -1648,16 +1651,19 @@ class ProviderInvoiceViewSet(ReadOnlyModelViewSet):
         serializer_class=ProviderManualTransferPayment,
     )
     def manual_transfer(self, request: Request, pk) -> Response:
+        invoice: Invoice = get_object_or_404(self.get_queryset(), pk=pk)
+
         serializer = ProviderManualTransferPayment(data=request.data)
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
 
-        invoice: Invoice = self.get_queryset().get(pk=pk)
-        transaction = invoice.payment.manual_transfer(validated_data["tx_hash"])
-        if transaction:
-            response_serializer = TransactionSerializer(instance=transaction)
-            return Response(data=response_serializer.data)
-        return Response(status=status.HTTP_404_NOT_FOUND)
+        payment: Payment = invoice.transaction_requests.first()
+        transaction = payment.manual_transfer(validated_data["tx_hash"])
+        if not transaction:
+            return Response(status=status.HTTP_404_NOT_FOUND)
+
+        response_serializer = TransactionSerializer(instance=transaction)
+        return Response(data=response_serializer.data)
 
 
 class ProviderPaymentViewSet(ReadOnlyModelViewSet):
@@ -1831,16 +1837,18 @@ class ProviderWithdrawalViewSet(ReadOnlyModelViewSet):
         serializer_class=ProviderManualWithdrawalSerializer,
     )
     def manual_withdraw(self, request: Request, pk) -> Response:
+        withdraw: Withdrawal = get_object_or_404(self.get_queryset(), pk=pk)
+
         serializer = ProviderManualWithdrawalSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
 
-        withdraw: Withdrawal = self.get_object()
         transaction = withdraw.manual_withdraw(validated_data["tx_hash"])
-        if transaction:
-            response_serializer = TransactionSerializer(instance=transaction)
-            return Response(data=response_serializer.data)
-        return Response(status=status.HTTP_404_NOT_FOUND)
+        if not transaction:
+            return Response(status=status.HTTP_404_NOT_FOUND)
+
+        result_serializer = ProviderManualWithdrawalSerializer(instance=transaction)
+        return Response(data=result_serializer.data, status=HTTP_200_OK)
 
     @action(
         methods=["post"],
@@ -1854,7 +1862,8 @@ class ProviderWithdrawalViewSet(ReadOnlyModelViewSet):
         url_path="accept-withdraw",
     )
     def accept_withdraw(self, request: Request, pk=None) -> Response:
-        withdraw: Withdrawal = self.get_object()
+        withdraw: Withdrawal = get_object_or_404(self.get_queryset(), pk=pk)
+
         if withdraw.type != Withdrawal.Type.WITHDRAW:
             raise ValidationError("Withdrawal type is invalid!")
 
@@ -1880,11 +1889,11 @@ class ProviderWithdrawalViewSet(ReadOnlyModelViewSet):
         _ = request
         del request
 
-        withdraw: Withdrawal = self.get_object()
+        withdraw: Withdrawal = get_object_or_404(self.get_queryset(), pk=pk)
         try:
             withdraw.extract_transaction(is_manual=False)
             serializer = self.get_serializer(withdraw)
-            return Response(serializer.data)
+            return Response(serializer.data, status=HTTP_200_OK)
         except Exception as e:
             return Response(str(e))
 
@@ -1897,11 +1906,11 @@ class ProviderWithdrawalViewSet(ReadOnlyModelViewSet):
         _ = request
         del request
 
-        withdraw: Withdrawal = self.get_object()
+        withdraw: Withdrawal = get_object_or_404(self.get_queryset(), pk=pk)
         try:
             withdraw.extract_internal_transaction()
             serializer = self.get_serializer(withdraw)
-            return Response(serializer.data)
+            return Response(serializer.data, status=HTTP_200_OK)
         except Exception as e:
             return Response(str(e))
 
@@ -2042,7 +2051,12 @@ class ProviderNetworkViewSet(ReadOnlyModelViewSet):
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
 
-        network.buy(validated_data["amount"])
+        network.buy(
+            amount=validated_data["amount"],
+            hot_wallet_address=validated_data["hot_wallet_address"],
+            hot_wallet_pk=validated_data["hot_wallet_pk"],
+            user_id=request.user.id,
+        )
         return Response(
             data={"message": "This request has been enqueued in process queue."},
             status=HTTP_200_OK,
