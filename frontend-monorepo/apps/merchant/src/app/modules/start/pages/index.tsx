@@ -14,12 +14,18 @@ import {
   Search,
   SquareCheckbox,
 } from '@new-zion/theme-ui';
-import { useState } from 'react';
+import {useState} from 'react';
 import TextField from '@mui/material/TextField';
+// import Backward from '@new-zion/assets/png/backward.png';
+import {SidebarMenuList} from '@new-zion/theme-ui';
 import { useTranslation } from 'react-i18next';
+// import CheckIcon from '../../../../../../../libs/assets/src/svg/check-icon.svg';
+// import SquareIcon from '../../../../../../../libs/assets/src/svg/square-icon.svg';
+// import apiService from '@merchant/src/core/services';
+// import { useMutation } from '@tanstack/react-query';
 
 const Start = () => {
-  const { t } = useTranslation();
+  const {t} = useTranslation();
   const [checkDropDown, setCheckedDropDown] = useState<string>('value');
   const [checkbox, setCheckbox] = useState<boolean>(false);
   const changeSelect = (e: string) => {
@@ -44,7 +50,7 @@ const Start = () => {
         <Button variant="contained" color="tertiary">
           start
           {/* <SvgIcon sx={{ width: 40, height: 40, fill: 'black' }}>*/}
-          <ArrowLeft />
+          <ArrowLeft/>
           {/* </SvgIcon>*/}
         </Button>
       </Box>
@@ -55,8 +61,8 @@ const Start = () => {
       <Box my="2rem">
         <CustomSelect
           options={[
-            { label: 'label', value: 'value' },
-            { label: 'label2', value: 'value1' },
+            {label: 'label', value: 'value'},
+            {label: 'label2', value: 'value1'},
           ]}
           value={checkDropDown}
           callback={(event: string) => changeSelect(event)}
@@ -68,16 +74,16 @@ const Start = () => {
           label="Test"
           checked={checkbox}
         />
-        <Checkbox />
-        <TextField placeholder="Please enter word" />
+        <Checkbox/>
+        <TextField placeholder="Please enter word"/>
       </Box>
-      <Box my="2rem">
-        <ResultFound applyLoading={false} totalCount={50} />
+      <Box my={'2rem'}>
+        <ResultFound applyLoading={false} totalCount={50}/>
       </Box>
-      <Box display="flex" gap={1} my="2rem">
-        <CustomSwitch label="label" callback={(e) => console.log(e)} />
-        <CustomSwitch label="label" callback={(e) => console.log(e)} />
-        <CustomSwitch label="label" callback={(e) => console.log(e)} />
+      <Box display="flex" gap={1} my={'2rem'}>
+        <CustomSwitch label="label" callback={(e) => console.log(e)}/>
+        <CustomSwitch label="label" callback={(e) => console.log(e)}/>
+        <CustomSwitch label="label" callback={(e) => console.log(e)}/>
         <CustomSwitch
           label="label"
           callback={(e) => console.log(e)}
@@ -104,6 +110,7 @@ const Start = () => {
           isImage
         />
       </Box>
+      <SidebarMenuList/>
     </Box>
   );
 };

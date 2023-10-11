@@ -1,5 +1,5 @@
 import colors from './colors';
-import { Theme } from '@mui/material';
+import {Theme} from '@mui/material';
 
 const components = (theme: Theme) => {
   return {
@@ -18,14 +18,14 @@ const components = (theme: Theme) => {
           '& .MuiOutlinedInput-notchedOutline': {
             border: 'none',
           },
-          '& .MuiInputBase-formControl' : {
+          '& .MuiInputBase-formControl': {
             paddingLeft: 0,
           }
         },
       },
       variants: [
         {
-          props: { variant: 'filled' },
+          props: {variant: 'filled'},
           style: {
             '& .MuiInputBase-input': {
               paddingTop: 25,
@@ -33,7 +33,7 @@ const components = (theme: Theme) => {
           },
         },
         {
-          props: { variant: 'filled', disabled: true },
+          props: {variant: 'filled', disabled: true},
           style: {
             '& .Mui-disabled:before': {
               borderBottom: 'none!important',
@@ -54,7 +54,7 @@ const components = (theme: Theme) => {
           },
         },
         {
-          props: { variant: 'outlined', multiline: true },
+          props: {variant: 'outlined', multiline: true},
           style: {
             '& .MuiInputBase-multiline': {
               padding: 0,
@@ -77,7 +77,7 @@ const components = (theme: Theme) => {
       },
       variants: [
         {
-          props: { variant: 'contained', size: 'large' },
+          props: {variant: 'contained', size: 'large'},
           style: {
             backgroundColor: colors.success['50'],
             padding: '10px 40px',
@@ -85,7 +85,7 @@ const components = (theme: Theme) => {
           },
         },
         {
-          props: { variant: 'contained', size: 'small' },
+          props: {variant: 'contained', size: 'small'},
           style: {
             backgroundColor: colors.success['400'],
             padding: '10px 25px',
@@ -96,13 +96,13 @@ const components = (theme: Theme) => {
           },
         },
         {
-          props: { variant: 'outlined', size: 'small' },
+          props: {variant: 'outlined', size: 'small'},
           style: {
             padding: '0 10px',
           },
         },
         {
-          props: { variant: 'text', size: 'small' },
+          props: {variant: 'text', size: 'small'},
           style: {
             padding: 3,
             fontWeight: 500,
@@ -115,40 +115,40 @@ const components = (theme: Theme) => {
           },
         },
         {
-          props: { variant: 'text', disabled: true },
+          props: {variant: 'text', disabled: true},
           style: {
             color: `${colors.success['50']}!important`,
           },
         },
         {
-          props: { variant: 'contained', disabled: true },
+          props: {variant: 'contained', disabled: true},
           style: {
             color: `${colors.secondary.main}!important`,
             backgroundColor: `${colors.success['50']}!important`,
           },
         },
         {
-          props: { variant: 'outlined', disabled: true },
+          props: {variant: 'outlined', disabled: true},
           style: {
             color: `${colors.success['50']}!important`,
             borderColor: `${colors.success['50']}!important`,
           },
         },
         {
-          props: { variant: 'outlined', colorText: 'black' },
+          props: {variant: 'outlined', colorText: 'black'},
           style: {
             color: colors.tertiary['100'],
           },
         },
         {
-          props: { variant: 'text', colorText: 'black' },
+          props: {variant: 'text', colorText: 'black'},
           style: {
             color: colors.primary.contrastText,
             padding: 0,
           },
         },
         {
-          props: { variant: 'text', colorText: 'green' },
+          props: {variant: 'text', colorText: 'green'},
           style: {
             color: colors.success['50'],
             padding: 0,
@@ -172,25 +172,6 @@ const components = (theme: Theme) => {
           color: colors.secondary['100'],
         },
       },
-      variants: [
-        {
-          props: { variant: 'transparent' },
-          style: {
-            color: colors.secondary['800'],
-            backgroundColor: colors.secondary['200'],
-            width: 24,
-            height: 26,
-            padding: 1,
-            border: '1px solid',
-            borderRadius: 7,
-            borderColor: colors.secondary['800'],
-            '&.Mui-checked': {
-              color: colors.secondary.main,
-              backgroundColor: colors.secondary.main,
-            },
-          },
-        },
-      ],
     },
     MuiTableCell: {
       styleOverrides: {
@@ -246,14 +227,14 @@ const components = (theme: Theme) => {
     MuiSkeleton: {
       variants: [
         {
-          props: { variant: 'text', animation: 'wave' },
+          props: {variant: 'text', animation: 'wave'},
           style: {
             width: '100px',
             height: '30px',
           },
         },
         {
-          props: { variant: 'text', animation: 'wave', width: 'large' },
+          props: {variant: 'text', animation: 'wave', width: 'large'},
           style: {
             width: '100px',
             height: '70px',
@@ -264,12 +245,44 @@ const components = (theme: Theme) => {
     MuiCard: {
       variants: [
         {
-          props: { variant: 'outlined'},
+          props: {variant: 'outlined'},
           style: {
             borderRadius: '12px',
           },
         },
       ],
+    },
+    MuiListItemButton: {
+      styleOverrides: {
+        root: {
+          textAlign: 'left',
+          verticalAlign: 'middle',
+          color: colors.primary.light,
+          padding: 14,
+          '&.active': {
+            color: colors.success[400],
+            fontWeight: '600',
+            '&.active::after': {
+              content: '\'\'',
+              position: 'absolute',
+              backgroundColor: colors.success[400],
+              right: 0,
+              top: '10px',
+              bottom: '10px',
+              width: '8px',
+              borderRadius: '8px 0 0 8px',
+            },
+          },
+        }
+      }
+    },
+    MuiMenuItem: {
+      styleOverrides: {
+        root: {
+          backgroundColor: 'transparent !important',
+          cursor: 'unset'
+        }
+      }
     },
   };
 };
