@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import API_SERVICE_RESET from "../config";
+import API_SERVICE_RESET from '../config';
 
 function create(name, amount, alert) {
   test(name, async ({ page }) => {

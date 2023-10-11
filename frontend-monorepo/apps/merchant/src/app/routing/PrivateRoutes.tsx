@@ -1,9 +1,9 @@
 import { FC, lazy, Suspense } from 'react';
 import { Route, Routes, Navigate } from 'react-router-dom';
-import { WithChildren } from '../../core/models';
 import Box from '@mui/material/Box';
+import { WithChildren } from '../../core/models';
 
-const PrivateRoutes = () => {
+function PrivateRoutes () {
   const WalletRoutes = lazy(() => import('../modules/wallet/WalletRoutes'));
 
   return (
@@ -25,14 +25,14 @@ const PrivateRoutes = () => {
       </Route>
     </Routes>
   );
-};
+}
 
-const Loading = () => {
+function Loading () {
   return <Box>loading....</Box>;
-};
+}
 
-const SuspensedView: FC<WithChildren> = ({ children }) => {
-  return <Suspense fallback={<Loading />}>{children}</Suspense>;
-};
+const SuspensedView: FC<WithChildren> = ({ children }) => (
+  <Suspense fallback={<Loading />}>{children}</Suspense>
+);
 
 export { PrivateRoutes };

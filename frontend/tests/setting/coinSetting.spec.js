@@ -1,5 +1,6 @@
+import API_SERVICE_RESET from '../config';
+
 const { test, expect } = require('@playwright/test');
-import API_SERVICE_RESET from "../config";
 
 function coinSetting(name, coin) {
   test(name, async ({ page }) => {
@@ -18,9 +19,8 @@ function coinSetting(name, coin) {
     await page.getByPlaceholder('BTC, ETC, USDT...').fill(coin);
 
     if (name === 'coinSettingActive') {
-      await expect(page.locator('#coins')).toContainText(coin, {timeout:50000});
-    }
-    else{
+      await expect(page.locator('#coins')).toContainText(coin, { timeout: 50000 });
+    } else {
       await expect(page.locator('#coins')).toBeEmpty();
     }
   });

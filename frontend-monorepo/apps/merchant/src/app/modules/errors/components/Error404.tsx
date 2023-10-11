@@ -1,8 +1,7 @@
-import {FC} from 'react'
-import {Link} from 'react-router-dom'
-import {toAbsoluteUrl} from '@merchant/src/core/helper/assetHelpers'
+import { Link } from 'react-router-dom';
+import toAbsoluteUrl from '@merchant/src/core/helper/assetHelpers';
 
-const Error404: FC = () => {
+const Error404 = ()=> {
   return (
     <>
       {/* begin::Title */}
@@ -11,7 +10,7 @@ const Error404: FC = () => {
 
       {/* begin::Text */}
       <div className="fw-semibold fs-6 text-gray-500 mb-7">
-        We can't find that page.
+        We cant find that page.
       </div>
       {/* end::Text */}
 
@@ -39,6 +38,6 @@ const Error404: FC = () => {
       {/* end::Link */}
     </>
   );
-};
+}
 
-export { Error404 };
+export default Error404;

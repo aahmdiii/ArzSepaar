@@ -6,14 +6,10 @@ const apiService = axios.create({
 });
 
 apiService.interceptors.request.use(
-  (req) => {
-    // req.headers['Authorization'] ='Bearer ' + store.state.user.user_token;
-    return req;
-  },
-  (error) => {
-    // Do something with request error
-    return Promise.reject(error);
-  }
+  (req) => req,
+  // req.headers['Authorization'] ='Bearer ' + store.state.user.user_token;
+  (error) => Promise.reject(error),
+  // Do something with request error
 );
 
 export default apiService;

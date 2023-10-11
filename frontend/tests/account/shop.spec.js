@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import API_SERVICE_RESET from "../config";
+import API_SERVICE_RESET from '../config';
 
 function newShop(name, password, text, type) {
   test(name, async ({ page }) => {
@@ -18,11 +18,10 @@ function newShop(name, password, text, type) {
     await page.getByPlaceholder('Your current password').click();
     await page.getByPlaceholder('Your current password').fill(password);
     await page.getByRole('button', { name: 'Create shop' }).click();
-    if(type === 'error') {
+    if (type === 'error') {
       await expect(page.getByText(text))
         .toContainText(text, { timeout: 50000 });
-    }
-    else {
+    } else {
       await expect(page.getByRole('alert')).toContainText(text, { timeout: 50000 });
     }
   });
@@ -47,11 +46,10 @@ function editShop(name, password, text, type) {
     await page.getByPlaceholder('Your current password').click();
     await page.getByPlaceholder('Your current password').fill(password);
     await page.getByRole('button', { name: 'Submit' }).click();
-    if(type === 'error') {
+    if (type === 'error') {
       await expect(page.getByText(text))
         .toContainText(text, { timeout: 50000 });
-    }
-    else {
+    } else {
       await expect(page.getByRole('alert')).toContainText(text, { timeout: 50000 });
     }
   });
@@ -75,11 +73,10 @@ function activeShop(name, password, text, type) {
     await page.getByPlaceholder('Your current password').click();
     await page.getByPlaceholder('Your current password').fill(password);
     await page.getByRole('button', { name: 'Submit' }).click();
-    if(type === 'error') {
+    if (type === 'error') {
       await expect(page.getByText(text))
         .toContainText(text, { timeout: 50000 });
-    }
-    else {
+    } else {
       await expect(page.getByRole('alert')).toContainText(text, { timeout: 50000 });
     }
   });
@@ -103,4 +100,4 @@ function defaultShop() {
   });
 }
 
-defaultShop()
+defaultShop();

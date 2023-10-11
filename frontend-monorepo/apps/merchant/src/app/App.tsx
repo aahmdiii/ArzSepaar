@@ -2,12 +2,12 @@ import { Outlet } from 'react-router-dom';
 
 import Container from '@mui/material/Container';
 
-const App = () => {
+function App () {
   return (
     <Container>
       <Outlet />
     </Container>
   );
-};
+}
 
 export default App;

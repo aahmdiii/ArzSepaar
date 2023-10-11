@@ -5,7 +5,7 @@ const WalletRoutes = () => {
   return (
     <Routes>
       <Route>
-        <Route path="/" element={<Wallet />}></Route>
+        <Route path="/" element={<Wallet />} />
       </Route>
     </Routes>
   );

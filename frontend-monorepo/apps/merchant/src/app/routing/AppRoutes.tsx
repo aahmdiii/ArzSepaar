@@ -1,11 +1,10 @@
-import { FC } from 'react';
 import { Routes, Route, BrowserRouter } from 'react-router-dom';
 import { PrivateRoutes } from './PrivateRoutes';
-import { ErrorsPage } from '../modules/errors/ErrorsPage';
+import ErrorsPage from '../modules/errors/ErrorsPage';
 import App from '../App';
 import Start from '../modules/start/pages';
 
-const AppRoutes: FC = () => {
+function AppRoutes () {
   return (
     <BrowserRouter>
       <Routes>
@@ -18,6 +17,6 @@ const AppRoutes: FC = () => {
       </Routes>
     </BrowserRouter>
   );
-};
+}
 
-export { AppRoutes };
+export default AppRoutes;

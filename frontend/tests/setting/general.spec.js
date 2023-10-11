@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import API_SERVICE_RESET from "../config";
+import API_SERVICE_RESET from '../config';
 
 function editShopName(name, pass, massage, fill, Placeholder, id, type) {
   test(name, async ({ page }) => {
@@ -19,11 +19,10 @@ function editShopName(name, pass, massage, fill, Placeholder, id, type) {
     await page.getByPlaceholder('Your current password').fill(pass);
     await page.getByRole('button', { name: 'Submit' }).click();
 
-    if(type === 'error') {
+    if (type === 'error') {
       await expect(page.getByText(massage))
         .toContainText(massage, { timeout: 50000 });
-    }
-    else {
+    } else {
       await expect(page.getByRole('alert')).toContainText(massage, { timeout: 50000 });
     }
   });
@@ -35,7 +34,7 @@ editShopName(
   'Status changed successfully',
   'shop',
   'Your shop name',
-  '#shopNameEdit'
+  '#shopNameEdit',
 );
 
 editShopName(
@@ -45,7 +44,7 @@ editShopName(
   'shop',
   'Your shop name',
   '#shopNameEdit',
-  'error'
+  'error',
 );
 
 editShopName(
@@ -64,7 +63,7 @@ editShopName(
   'https://www.google.com/',
   'http://www.example.com',
   '#callbackEdit',
-  'error'
+  'error',
 );
 
 editShopName(
@@ -74,7 +73,7 @@ editShopName(
   '',
   'http://www.example.com',
   '#callbackEdit',
-  'error'
+  'error',
 );
 
 function apiKey() {
@@ -88,15 +87,14 @@ function apiKey() {
     await page.getByRole('button', { name: 'General' }).click();
 
     await page.getByRole('button', { name: 'Create new key' }).click();
-    await page.getByRole('button', { name: 'Yes' }).click({timeout:50000});
+    await page.getByRole('button', { name: 'Yes' }).click({ timeout: 50000 });
     await page.waitForSelector('#apiKey');
 
-    await expect(page.getByRole('alert')).toContainText('New API Key Created!',{ timeout: 50000 });
+    await expect(page.getByRole('alert')).toContainText('New API Key Created!', { timeout: 50000 });
     await new Promise((r) => setTimeout(r, 5000));
     await page.locator('#apiKey').click();
 
-    await expect(page.getByRole('alert')).toContainText('API Key copied to clipboard',{ timeout: 50000 });
-
+    await expect(page.getByRole('alert')).toContainText('API Key copied to clipboard', { timeout: 50000 });
   });
 }
 

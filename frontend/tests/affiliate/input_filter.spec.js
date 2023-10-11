@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import API_SERVICE_RESET from "../config";
+import API_SERVICE_RESET from '../config';
 
 function filterAffiliate(textSearch, text, value) {
   test(textSearch, async ({ page }) => {
@@ -15,9 +15,8 @@ function filterAffiliate(textSearch, text, value) {
       await page.getByRole('button', { name: 'Open filter' }).click();
       await page.getByRole('button', { name: 'Level' }).click();
       await page.getByRole('option', { name: 'Level 2' }).click();
-    }
-    else {
-      if(textSearch === 'EmailAffiliate') {
+    } else {
+      if (textSearch === 'EmailAffiliate') {
         await page.getByRole('button', { name: 'Referrals' }).click();
       }
       await page.getByRole('button', { name: 'Open filter' }).click();

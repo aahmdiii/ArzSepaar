@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import API_SERVICE_RESET from "../config";
+import API_SERVICE_RESET from '../config';
 
 function name(accountName, password, text, id, type) {
   test(accountName, async ({ page }) => {
@@ -20,11 +20,10 @@ function name(accountName, password, text, id, type) {
     await page.getByPlaceholder('Your current password').fill(password);
 
     await page.getByRole('button', { name: 'Save' }).click();
-    if(type === 'error') {
+    if (type === 'error') {
       await expect(page.getByText(text))
         .toContainText(text, { timeout: 50000 });
-    }
-    else {
+    } else {
       await expect(page.getByRole('alert')).toContainText(text, { timeout: 50000 });
     }
   });
@@ -47,11 +46,10 @@ function emailPhoneCompany(name, edit, textInput, fill, pass, text, id, type) {
 
     await page.getByRole('button', { name: 'Save' }).click();
     await new Promise((r) => setTimeout(r, 5000));
-    if(type === 'error') {
+    if (type === 'error') {
       await expect(page.getByText(text))
         .toContainText(text, { timeout: 50000 });
-    }
-    else {
+    } else {
       await expect(page.getByRole('alert')).toContainText(text, { timeout: 50000 });
     }
   });
@@ -69,7 +67,7 @@ name(
   'This action needs your valid password to be performed. Invalid password.',
   '#nameButton',
   'error',
-  );
+);
 
 emailPhoneCompany(
   'emailSuccessfully',
@@ -78,7 +76,7 @@ emailPhoneCompany(
   'max@zion.ae',
   'max',
   'Email changed successfully',
-  '#emailButton'
+  '#emailButton',
 );
 
 emailPhoneCompany(
@@ -99,9 +97,8 @@ emailPhoneCompany(
   '0915',
   'max',
   'Phone Number changed successfully',
-  '#phoneButton'
+  '#phoneButton',
 );
-
 
 emailPhoneCompany(
   'phoneError',
@@ -121,7 +118,7 @@ emailPhoneCompany(
   'max',
   'max',
   'Company changed successfully',
-  '#companyButton'
+  '#companyButton',
 );
 
 emailPhoneCompany(

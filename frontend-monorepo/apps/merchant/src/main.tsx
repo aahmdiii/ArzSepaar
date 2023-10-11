@@ -1,5 +1,5 @@
 import * as ReactDOM from 'react-dom/client';
-import { AppRoutes } from './app/routing/AppRoutes';
+import AppRoutes from './app/routing/AppRoutes';
 import { Provider } from 'react-redux';
 import { store } from './core/store';
 import { MuiTheme } from '@new-zion/theme-ui';

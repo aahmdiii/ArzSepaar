@@ -1,5 +1,5 @@
 const { test, expect } = require('@playwright/test');
-const API_SERVICE_RESET = require("../config");
+const API_SERVICE_RESET = require('../config');
 
 function widgetCards(name, amount) {
   test(name, async ({ page }) => {
@@ -13,30 +13,30 @@ function widgetCards(name, amount) {
 
     await page.locator(`#${name}`);
 
-    await expect(page.locator(`#${name}`)).toContainText(amount,{ timeout: 50000 });
+    await expect(page.locator(`#${name}`)).toContainText(amount, { timeout: 50000 });
   });
 }
 
 widgetCards(
   'AvailableForWithdrawal',
   '4.016415',
-)
+);
 
 widgetCards(
   'total',
   '4',
-)
+);
 
 widgetCards(
   'received',
   '4.016415',
 
-)
+);
 
 widgetCards(
   'expected',
   '0',
-)
+);
 
 function widgetCardLink() {
   test('widgetCardLink', async ({ page }) => {
@@ -51,7 +51,7 @@ function widgetCardLink() {
     await page.locator('#referralLink');
 
     await page.locator('#referralLink').click();
-    await expect(page.getByRole('alert')).toContainText('Link copied to clipboard',{ timeout: 50000 });
+    await expect(page.getByRole('alert')).toContainText('Link copied to clipboard', { timeout: 50000 });
   });
 }
 
