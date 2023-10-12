@@ -42,6 +42,8 @@ from backend.srvs.gateway.api.models import (
     ShopCurrency,
     ShopIP,
     ShopWallet,
+    Subscription,
+    SubscriptionCustomer,
     Transaction,
     User,
     Withdrawal,
@@ -966,6 +968,45 @@ class PublicGenerateDonationPayment(Serializer):
         ]
 
 
+class PublicGenerateSubscriptionCustomerPayment(Serializer):
+    amount: FloatField = FloatField(
+        source="standard_amount",
+        read_only=True,
+    )
+    currency: CharField = CharField(default="USDTERC20", source="currency.name")
+    reference: CharField = CharField(read_only=True)
+    status: CharField = CharField(
+        source="get_status_display",
+        read_only=True,
+    )
+    coin: CharField = CharField(source="currency.coin.code", read_only=True)
+    network: CharField = CharField(source="currency.network.name", read_only=True)
+    fee: DecimalField = DecimalField(
+        source="standard_fee",
+        decimal_places=ROUND_DECIMAL,
+        max_digits=CRYPTO_MAX_DIGITS,
+        read_only=True,
+    )
+    address: CharField = CharField(source="wallet.address", read_only=True)
+    email: CharField = CharField(source="subscription_customer.email", read_only=True)
+    subscription: CharField = CharField(source="subscription_customer.subscription", read_only=True)
+
+    class Meta:
+        model = Payment
+        fields = [
+            "id",
+            "address",
+            "reference",
+            "status",
+            "coin",
+            "network",
+            "amount",
+            "fee",
+            "email",
+            "subscription",
+        ]
+
+
 class PublicPaymentSerializer(BaseSerializer):
     reference: CharField = CharField()
     order_id: CharField = CharField()
@@ -1036,6 +1077,16 @@ class PublicDonationLinkSerializer(BaseSerializer):
             "show_name",
             "require_social_link",
             "show_social_link",
+        ]
+
+
+class PublicSubscriptionCustomerSerializer(BaseSerializer):
+    class Meta:
+        model = SubscriptionCustomer
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "subscription",
+            "email",
         ]
 
 
@@ -1847,6 +1898,28 @@ class SelfDonationLinkSerializer(BaseSerializer):
         ]
 
 
+class SelfSubscriptionSerializer(BaseSerializer):
+    currency: CharField = CharField(source="currency.name")
+    amount: FloatField = FloatField(source="standard_amount")
+
+    class Meta:
+        model = Subscription
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "shop",
+            "interval_day",
+            "currency",
+            "amount",
+            "title",
+        ]
+
+
+class SelfInviteSubscriptionCustomerSerializer(Serializer):
+    email: EmailField = EmailField(max_length=256)
+    subscription: UUIDField = UUIDField(read_only=True)
+    id: UUIDField = UUIDField(read_only=True)
+
+
 class SelfGenerateDonationLinkSerializer(ModelSerializer):
     slug: CharField = CharField(max_length=64, required=True)
     require_email: BooleanField = BooleanField(required=True)
@@ -1878,6 +1951,14 @@ class SelfGenerateDonationLinkSerializer(ModelSerializer):
             "require_social_link",
             "show_social_link",
         ]
+
+
+class SelfGenerateSubscriptionSerializer(Serializer):
+    interval_day: IntegerField = IntegerField(required=True)
+    currency: CharField = CharField(max_length=16, required=True)
+    amount: FloatField = FloatField(required=True, source="standard_amount")
+    title: CharField = CharField(required=True)
+    id: UUIDField = UUIDField(read_only=True)
 
 
 class SelfDailyDepositCurrencySerializer(Serializer):

@@ -1,4 +1,5 @@
 from django.contrib.auth.models import Group
+from django.core.mail import send_mail
 from django.core.management import call_command
 from django.db import IntegrityError
 from django.db.models import (
@@ -6,6 +7,7 @@ from django.db.models import (
 )
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404
+from django.template.loader import render_to_string
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import status
 from rest_framework.authtoken.models import Token
@@ -70,6 +72,8 @@ from backend.srvs.gateway.api.models import (
     ShopCurrency,
     ShopIP,
     ShopWallet,
+    Subscription,
+    SubscriptionCustomer,
     Transaction,
     User,
     Withdrawal,
@@ -119,11 +123,13 @@ from backend.srvs.gateway.api.serializers import (
     PublicCurrencySerializer,
     PublicDonationLinkSerializer,
     PublicGenerateDonationPayment,
+    PublicGenerateSubscriptionCustomerPayment,
     PublicInvoiceGeneratePaymentSerializer,
     PublicInvoiceSerializer,
     PublicPaymentSerializer,
     PublicShopCurrencySerializer,
     PublicShopSerializer,
+    PublicSubscriptionCustomerSerializer,
     SelfAffiliateReferralSerializer,
     SelfAffiliateStatsSerializer,
     SelfConversionSerializer,
@@ -133,6 +139,8 @@ from backend.srvs.gateway.api.serializers import (
     SelfGenerateDonationLinkSerializer,
     SelfGeneratePaymentSerializer,
     SelfGenerateReferralLinkSerializer,
+    SelfGenerateSubscriptionSerializer,
+    SelfInviteSubscriptionCustomerSerializer,
     SelfInvoiceSerializer,
     SelfPaymentSerializer,
     SelfPeriodicallyDepositSerializer,
@@ -147,6 +155,7 @@ from backend.srvs.gateway.api.serializers import (
     SelfShopSerializer,
     SelfShopTotalInvoicesDigestSerializer,
     SelfShopUpdateWithPasswordSerializer,
+    SelfSubscriptionSerializer,
     SelfUpdateUserSerializer,
     SelfUserGenerateTokenSerializer,
     SelfUserSerializer,
@@ -164,7 +173,7 @@ from backend.srvs.gateway.api.settings import (
     RABBIT_URL,
     WITHDRAW_RABBIT_QUEUE,
 )
-from backend.srvs.gateway.settings import DEBUG
+from backend.srvs.gateway.settings import DEBUG, EMAIL_HOST_USER
 
 # region declarations
 
@@ -726,6 +735,46 @@ class PublicDonationLinkViewSet(RetrieveModelMixin, GenericViewSet):
         return Response(serializer.data)
 
 
+class PublicSubscriptionCustomerViewSet(RetrieveModelMixin, GenericViewSet):
+    throttle_scope = "public"
+    queryset = SubscriptionCustomer.objects.all()
+    serializer_class = PublicSubscriptionCustomerSerializer
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=PublicGenerateSubscriptionCustomerPayment,
+        url_path="generate-subscription-customer-payment",
+    )
+    def generate_subscription_customer_payment(self, request: Request, pk=None) -> Response:
+        serializer = PublicGenerateSubscriptionCustomerPayment(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+        currency: Currency = get_object_or_404(Currency, name=validated_data["currency"]["name"])
+        subscription_customer: SubscriptionCustomer = get_object_or_404(SubscriptionCustomer, pk=pk)
+
+        if currency.disable:
+            raise DisabledCoin(
+                "selected currency is disable please select another coin",
+            )
+        wallet = currency.network.get_wallet()
+        payment = Payment(
+            preliminary_transaction=subscription_customer.subscription,
+            currency=currency,
+            wallet=wallet,
+            type=Payment.Type.DONATION_PAYMENT,
+            donation_name=validated_data.get("name"),
+            donation_email=validated_data.get("email"),
+            donation_phone=validated_data.get("phone"),
+            donation_social_link=validated_data.get("social_link"),
+            subscription_customer=subscription_customer,
+        )
+        payment.save()
+
+        serializer = PublicGenerateSubscriptionCustomerPayment(instance=payment)
+        return Response(serializer.data)
+
+
 # endregion
 
 
@@ -1164,6 +1213,31 @@ class SelfShopViewSet(
         result_serializer = SelfDonationLinkSerializer(instance=donation_link)
         return Response(result_serializer.data, status=HTTP_201_CREATED)
 
+    @action(
+        methods=["post"],
+        detail=True,
+        url_path="generate-subscription",
+        serializer_class=SelfGenerateSubscriptionSerializer,
+    )
+    def generate_subscription(self, request: Request, pk) -> HttpResponse:
+        serializer = SelfGenerateSubscriptionSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        shop = get_object_or_404(self.get_queryset(), pk=pk)
+        currency: Currency = get_object_or_404(Currency, name=validated_data["currency"])
+        amount = validated_data["standard_amount"] * 10 ** currency.coin.decimals
+        subscription = Subscription(
+            shop=shop,
+            interval_day=validated_data["interval_day"],
+            title=validated_data["title"],
+            currency=currency,
+            amount=amount,
+        )
+        subscription.save()
+        result_serializer = SelfGenerateSubscriptionSerializer(instance=subscription)
+        return Response(status=HTTP_201_CREATED, data=result_serializer.data)
+
 
 class SelfDonationLinkViewSet(
     RetrieveModelMixin,
@@ -1182,6 +1256,61 @@ class SelfDonationLinkViewSet(
     def get_queryset(self) -> QuerySet:
         user = self.request.user
         return DonationLink.objects.filter(shop__owner=user.id).all()
+
+
+class SelfSubscriptionViewSet(
+    RetrieveModelMixin,
+    ListModelMixin,
+    GenericViewSet,
+):
+    permission_classes = [IsAuthenticated]
+    serializer_class = SelfSubscriptionSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    ordering_fields = ["created_at"]
+    filterset_fields = {
+        "created_at": ["gt", "lt"],
+        "shop": ["exact"],
+    }
+
+    def get_queryset(self) -> QuerySet:
+        user = self.request.user
+        return Subscription.objects.filter(shop__owner=user.id).all()
+
+    @action(
+        methods=["post"],
+        url_path="invite_subscription_customer",
+        detail=True,
+        serializer_class=SelfInviteSubscriptionCustomerSerializer,
+    )
+    def invite_subscription_customer(self, request: Request, pk=None) -> Response:
+        serializer = SelfInviteSubscriptionCustomerSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+        subscription:Subscription = get_object_or_404(self.get_queryset(), pk=pk)
+
+        subscription_customer = SubscriptionCustomer(
+            email=validated_data["email"],
+            subscription=subscription,
+        )
+        subscription_customer.save()
+        msg_html = render_to_string(
+            "merchant/invite_subscription_customer_email.html",
+            {
+                "shop": subscription.shop.name,
+                "link": f"https://zion.ae/subs/{subscription_customer.pk}/",
+            },
+        )
+        send_mail(
+            subject=subscription.shop.name,
+            from_email=EMAIL_HOST_USER,
+            message="",
+            html_message=msg_html,
+            recipient_list=[validated_data["email"]],
+            fail_silently=False,
+        )
+
+        result_serializer = SelfInviteSubscriptionCustomerSerializer(instance=subscription_customer)
+        return Response(status=HTTP_201_CREATED, data=result_serializer.data)
 
 
 class SelfDailyCurrenciesDepositViewSet(ListModelMixin, GenericViewSet):

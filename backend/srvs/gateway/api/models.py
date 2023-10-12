@@ -548,7 +548,7 @@ class Network(BaseAbstractModel):
 
     def get_wallet(self) -> Wallet:
         with db_transaction.atomic():
-            wallet:Wallet = Wallet.objects.filter(
+            wallet: Wallet = Wallet.objects.filter(
                 network=self,
                 read_at__isnull=True,
             ).first()
@@ -1331,6 +1331,21 @@ class Subscription(PreliminaryTransaction):
     )
     title: CharField = CharField(max_length=64)
 
+    @property
+    def standard_amount(self) -> float:
+        return float(self.amount / (10 ** self.currency.coin.decimals))
+
+
+class SubscriptionCustomer(BaseAbstractModel):
+    email: CharField = CharField(max_length=256)
+    subscription: ForeignKey[Subscription] = ForeignKey(
+        to=Subscription,
+        on_delete=RESTRICT,
+    )
+
+    class Meta:
+        unique_together = [["email", "subscription"]]
+
 
 class TransactionRequest(BaseAbstractModel):
     class Method(IntegerChoices):
@@ -1582,6 +1597,11 @@ class Payment(TransactionRequest):
         on_delete=RESTRICT,
         related_name="payments",
         db_index=True,
+    )
+    subscription_customer: ForeignKey[SubscriptionCustomer] = ForeignKey(
+        to=SubscriptionCustomer,
+        on_delete=RESTRICT,
+        null=True,
     )
 
     objects = PaymentManager()
@@ -1923,6 +1943,16 @@ class Payment(TransactionRequest):
 
                 base_amount = (
                     (invoice.amount / (10 ** invoice.currency.coin.decimals))
+                    * 10 ** self.currency.coin.decimals
+                    * rate
+                )
+            elif hasattr(self.preliminary_transaction, "subscription"):
+                subscription: Subscription = self.preliminary_transaction.subscription
+                rate = subscription.currency.coin.price / currency.coin.price
+                self.rate = rate
+
+                base_amount = (
+                    (subscription.amount / (10 ** subscription.currency.coin.decimals))
                     * 10 ** self.currency.coin.decimals
                     * rate
                 )
