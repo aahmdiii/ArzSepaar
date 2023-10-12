@@ -1,11 +1,11 @@
 import CssBaseline from '@mui/material/CssBaseline';
 import { ThemeProvider } from '@mui/material/styles';
-import type { Preview } from "@storybook/react";
+import type { Preview } from '@storybook/react';
 import theme from '../src/config';
 
 const preview: Preview = {
   parameters: {
-    actions: { argTypesRegex: "^on[A-Z].*" },
+    actions: { argTypesRegex: '^on[A-Z].*' },
     controls: {
       matchers: {
         color: /(background|color)$/i,
@@ -16,8 +16,10 @@ const preview: Preview = {
 
   },
   decorators: [
+    // eslint-disable-next-line @typescript-eslint/naming-convention
     (Story) => (
       <ThemeProvider theme={theme}>
+        <CssBaseline />
         <Story />
       </ThemeProvider>
     ),

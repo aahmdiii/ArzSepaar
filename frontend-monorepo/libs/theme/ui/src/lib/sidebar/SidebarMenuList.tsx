@@ -1,8 +1,8 @@
 import Box from '@mui/material/Box';
-import SidebarMenuItem from './SidebarMenuItem';
+import SidebarMenuItem, { INavItem } from './SidebarMenuItem';
 import ContentCut from '@new-zion/assets/svg/cog-outline.svg';
 
-const configItem: Array<object> = [
+const configItem: INavItem[] = [
   {
     icon: <ContentCut/>,
     title: 'Demo',

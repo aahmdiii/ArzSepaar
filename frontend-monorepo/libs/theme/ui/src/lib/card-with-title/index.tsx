@@ -3,7 +3,7 @@ import { MainContainer } from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { ICardWithTitleProp } from './model';
-import { CustomColor } from '@mui/material/styles/createPalette';
+import { ZionColor } from '@mui/material/styles/createPalette';
 import Button from '@mui/material/Button';
 
 const CardWithTitle: FC<ICardWithTitleProp> = ({
@@ -31,7 +31,7 @@ const CardWithTitle: FC<ICardWithTitleProp> = ({
               <Typography
                 variant="xLarge"
                 color={(theme) =>
-                  (theme.palette.primary as CustomColor)['dark']
+                  (theme.palette.primary as ZionColor)['dark']
                 }
               >
                 {title}
@@ -47,13 +47,13 @@ const CardWithTitle: FC<ICardWithTitleProp> = ({
             <Typography
               variant="smallMedium"
               color={(theme) =>
-                (theme.palette.primary as CustomColor)['contrastText']
+                (theme.palette.primary as ZionColor)['contrastText']
               }
             >
               {explain}
               <Typography
                 variant="smallSemiBold"
-                color={(theme) => (theme.palette.success as CustomColor)['400']}
+                color={(theme) => (theme.palette.success as ZionColor)['400']}
               >
                 &nbsp;
                 {helper}

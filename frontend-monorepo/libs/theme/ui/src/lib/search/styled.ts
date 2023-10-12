@@ -1,9 +1,9 @@
 import styled from '@mui/material/styles/styled';
-import { CustomColor } from '@mui/material/styles/createPalette';
+import { ZionColor } from '@mui/material/styles/createPalette';
 import TextField from '@mui/material/TextField';
 
 const StyledContainer = styled('div')(({ theme }) => ({
-  backgroundColor: (theme.palette.secondary as CustomColor)['100'],
+  backgroundColor: (theme.palette.secondary as ZionColor)['100'],
   borderRadius: '8px',
 }));
 

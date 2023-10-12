@@ -1,6 +1,6 @@
 import styled from '@mui/material/styles/styled';
 import Switch from '@mui/material/Switch';
-import { CustomColor } from '@mui/material/styles/createPalette';
+import { ZionColor } from '@mui/material/styles/createPalette';
 
 export const CustomSelectedSwitch = styled(Switch)(({ theme }) => ({
   width: 60,
@@ -14,19 +14,19 @@ export const CustomSelectedSwitch = styled(Switch)(({ theme }) => ({
     transitionDuration: '300ms',
     '&.Mui-checked': {
       transform: 'translateX(23px)',
-      color: (theme.palette.success as CustomColor)['400'],
+      color: (theme.palette.success as ZionColor)['400'],
       '& + .MuiSwitch-track': {
         backgroundColor: 'transparent',
         opacity: 1,
         border: '1px solid',
-        borderColor: (theme.palette.secondary as CustomColor)['600'],
+        borderColor: (theme.palette.secondary as ZionColor)['600'],
       },
       '&.Mui-disabled + .MuiSwitch-track': {
         opacity: 0.5,
       },
     },
     '&.Mui-focusVisible .MuiSwitch-thumb': {
-      color: (theme.palette.success as CustomColor)['300'],
+      color: (theme.palette.success as ZionColor)['300'],
       border: '6px solid #fff',
     },
     '&.Mui-disabled + .MuiSwitch-track': {
@@ -41,7 +41,7 @@ export const CustomSelectedSwitch = styled(Switch)(({ theme }) => ({
   },
   '& .MuiSwitch-track': {
     borderRadius: 8,
-    backgroundColor: (theme.palette.secondary as CustomColor)['600'],
+    backgroundColor: (theme.palette.secondary as ZionColor)['600'],
     opacity: 1,
     transition: theme.transitions.create(['background-color'], {
       duration: 500,

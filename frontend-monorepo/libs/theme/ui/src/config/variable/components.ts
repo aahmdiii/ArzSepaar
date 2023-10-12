@@ -1,5 +1,5 @@
 import colors from './colors';
-import {Theme} from '@mui/material';
+import {Theme} from '@mui/material/styles/createTheme';
 
 const components = (theme: Theme) => {
   return {

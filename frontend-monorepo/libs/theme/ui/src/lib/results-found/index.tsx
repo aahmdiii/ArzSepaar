@@ -5,7 +5,7 @@ import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 import SvgIcon from '@mui/material/SvgIcon';
 import {FC} from 'react';
-import {CustomColor} from '@mui/material/styles/createPalette';
+import {ZionColor} from '@mui/material/styles/createPalette';
 import {IResultFoundProp} from './model';
 import useTheme from '@mui/material/styles/useTheme';
 import CloseIcon from '@new-zion/assets/svg/close-menu.svg';
@@ -32,7 +32,7 @@ const ResultFound: FC<IResultFoundProp> = ({
       >
         <SvgIcon
           sx={{width: 12, height: 12}}
-          style={{color: (theme.palette.success as CustomColor)['300']}}
+          style={{color: (theme.palette.success as ZionColor)['300']}}
         >
           <CloseIcon />
         </SvgIcon>

@@ -1,32 +1,28 @@
-import React, {useState} from 'react';
-import Checkbox from '@mui/material/Checkbox';
+import React, { useState } from 'react';
+// import Checkbox from '@mui/material/Checkbox';
 import Button from '@mui/material/Button';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import { CustomColor } from '@mui/material/styles/createPalette';
+import { ZionColor } from '@mui/material/styles/createPalette';
 import ArrowLeft from '@new-zion/assets/svg/arrow-left.svg';
 import {
   CardWithTitle,
-  CustomCheckBox,
-  CustomSelect,
-  CustomSwitch,
+  ZionSelect,
+  ZionSwitch,
   MainContainer,
   ResultFound,
   Search,
-  SquareCheckbox,
-  CustomModal,
+  ZionCheckbox,
+  ZionModal,
 } from '@new-zion/theme-ui';
-import TextField from '@mui/material/TextField';
+// import TextField from '@mui/material/TextField';
 // import Backward from '@new-zion/assets/png/backward.png';
-import {SidebarMenuList} from '@new-zion/theme-ui';
+import { SidebarMenuList } from '@new-zion/theme-ui';
 import { useTranslation } from 'react-i18next';
-// import CheckIcon from '../../../../../../../libs/assets/src/svg/check-icon.svg';
-// import SquareIcon from '../../../../../../../libs/assets/src/svg/square-icon.svg';
-// import apiService from '@merchant/src/core/services';
-// import { useMutation } from '@tanstack/react-query';
+import {  } from '@new-zion/theme-ui';
 
 const Start = () => {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const [checkDropDown, setCheckedDropDown] = useState<string>('value');
   const [checkbox, setCheckbox] = useState<boolean>(false);
   const [open, setOpen] = useState(false);
@@ -43,7 +39,7 @@ const Start = () => {
       <Box my="2rem">
         <Typography
           variant="medium"
-          color={(theme) => (theme.palette.success as CustomColor)['100']}
+          color={(theme) => (theme.palette.success as ZionColor)['100']}
         >
           Welcome To Start Page
         </Typography>
@@ -52,7 +48,7 @@ const Start = () => {
         <Button variant="contained" color="tertiary">
           start
           {/* <SvgIcon sx={{ width: 40, height: 40, fill: 'black' }}>*/}
-          <ArrowLeft/>
+          <ArrowLeft />
           {/* </SvgIcon>*/}
         </Button>
       </Box>
@@ -61,32 +57,37 @@ const Start = () => {
       {/*  <Typography variant="xLarge">234 $</Typography>*/}
       {/* </WidgetCard>*/}
       <Box my="2rem">
-        <CustomSelect
+        <ZionSelect
           options={[
-            {label: 'label', value: 'value'},
-            {label: 'label2', value: 'value1'},
+            { label: 'label', value: 'value' },
+            { label: 'label2', value: 'value1' },
           ]}
           value={checkDropDown}
           callback={(event: string) => changeSelect(event)}
         />
       </Box>
       <Box display="flex" my="2rem">
-        <CustomCheckBox
+        <ZionCheckbox
+          variant={'filled'}
           callback={(event: boolean) => changeCheckbox(event)}
           label="Test"
           checked={checkbox}
         />
-        <Checkbox/>
-        <TextField placeholder="Please enter word"/>
+        <ZionCheckbox
+          variant={'outlined'}
+          callback={(event: boolean) => changeCheckbox(event)}
+          label="Test"
+          checked={checkbox}
+        />
       </Box>
       <Box my={'2rem'}>
-        <ResultFound applyLoading={false} totalCount={50}/>
+        <ResultFound applyLoading={false} totalCount={50} />
       </Box>
       <Box display="flex" gap={1} my={'2rem'}>
-        <CustomSwitch label="label" callback={(e) => console.log(e)}/>
-        <CustomSwitch label="label" callback={(e) => console.log(e)}/>
-        <CustomSwitch label="label" callback={(e) => console.log(e)}/>
-        <CustomSwitch
+        <ZionSwitch label="label" callback={(e) => console.log(e)} />
+        <ZionSwitch label="label" callback={(e) => console.log(e)} />
+        <ZionSwitch label="label" callback={(e) => console.log(e)} />
+        <ZionSwitch
           label="label"
           callback={(e) => console.log(e)}
           checked
@@ -101,9 +102,6 @@ const Start = () => {
       </Box>
       <Box my="2rem">{t('global.welcome')}</Box>
       <Box my="2rem">
-        <SquareCheckbox callback={(e) => console.log(e)} />
-      </Box>
-      <Box my="2rem">
         <CardWithTitle
           title="Create payment link"
           label="button"
@@ -112,11 +110,9 @@ const Start = () => {
           isImage
         />
       </Box>
-      <SidebarMenuList/>
-      <Button onClick={()=>setOpen(true)}>
-        open modal
-      </Button>
-      <CustomModal
+      <SidebarMenuList />
+      <Button onClick={() => setOpen(true)}>open modal</Button>
+      <ZionModal
         setOpen={setOpen}
         open={open}
         title="Attention!"
@@ -124,9 +120,9 @@ const Start = () => {
         maxWidth="390px"
       >
         <Box>
-          <CustomSwitch label="label" callback={(e) => console.log(e)}/>
+          <ZionSwitch label="label" callback={(e) => console.log(e)} />
         </Box>
-      </CustomModal>
+      </ZionModal>
     </Box>
   );
 };

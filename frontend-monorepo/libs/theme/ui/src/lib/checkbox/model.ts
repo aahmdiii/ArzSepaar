@@ -1,5 +1,6 @@
 export interface ICheckBox {
-  label?: string,
-  checked?: boolean,
-  callback: (e: boolean) => void
+  variant: 'filled' | 'outlined';
+  label?: string;
+  checked?: boolean;
+  callback: (e: boolean) => void;
 }

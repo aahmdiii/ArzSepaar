@@ -13,7 +13,7 @@ export interface INavItem {
     title: string
 }
 
-export const NavItem: FC<INavItem> = ({path, icon, title}) => {
+const NavItem: FC<INavItem> = ({path, icon, title}) => {
   return (
     <ListItemButton
       component={RouterLink}

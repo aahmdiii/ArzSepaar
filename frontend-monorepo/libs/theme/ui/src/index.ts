@@ -1,26 +1,25 @@
 import {MuiTheme} from './lib/theme-ui';
 import WidgetCard from './lib/widget-card';
-import CustomSelect from './lib/select-component';
-import CustomSwitch from './lib/switch-component/index';
+import ZionSelect from './lib/select';
+import ZionSwitch from './lib/switch';
 import Search from './lib/search';
 import ResultFound from './lib/results-found';
 import MainContainer from './lib/main-container';
 import CardWithTitle from './lib/card-with-title';
-import {CustomCheckBox, SquareCheckbox} from './lib/checkbox';
+import ZionCheckbox from './lib/checkbox';
 import SidebarMenuList from './lib/sidebar';
-import CustomModal from './lib/modal';
+import ZionModal from './lib/modal';
 
 export {
   MuiTheme,
   WidgetCard,
-  CustomSelect,
-  CustomCheckBox,
-  CustomSwitch,
+  ZionSelect,
+  ZionCheckbox,
+  ZionSwitch,
   Search,
   ResultFound,
   MainContainer,
   CardWithTitle,
-  SquareCheckbox,
   SidebarMenuList,
-  CustomModal,
+  ZionModal,
 };

@@ -1,16 +1,16 @@
 import styled from '@mui/material/styles/styled';
 import Checkbox from '@mui/material/Checkbox';
-import {CustomColor} from '@mui/material/styles/createPalette';
+import {ZionColor} from '@mui/material/styles/createPalette';
 
 export const CheckBoxSquare = styled(Checkbox)(({theme}) => ({
-  color: (theme.palette.secondary as CustomColor)['800'],
-  backgroundColor: (theme.palette.secondary as CustomColor)['200'],
+  color: (theme.palette.secondary as ZionColor)['800'],
+  backgroundColor: (theme.palette.secondary as ZionColor)['200'],
   width: 24,
   height: 26,
   padding: 1,
   border: '1px solid',
   borderRadius: '7px !important',
-  borderColor: (theme.palette.secondary as CustomColor)['800'],
+  borderColor: (theme.palette.secondary as ZionColor)['800'],
   '&.Mui-checked': {
     color: theme.palette.secondary.main,
     backgroundColor: theme.palette.secondary.main,

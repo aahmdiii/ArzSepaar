@@ -1,9 +1,9 @@
 import { styled } from '@mui/material/styles';
-import { CustomColor } from '@mui/material/styles/createPalette';
+import { ZionColor } from '@mui/material/styles/createPalette';
 
 export const StyledResult = styled('div')(({ theme }) => ({
-  backgroundColor: (theme.palette.success as CustomColor)['100'],
-  color: (theme.palette.success as CustomColor)['300'],
+  backgroundColor: (theme.palette.success as ZionColor)['100'],
+  color: (theme.palette.success as ZionColor)['300'],
   padding: '0 10px',
   borderRadius: '4px',
   fontWeight: '500',

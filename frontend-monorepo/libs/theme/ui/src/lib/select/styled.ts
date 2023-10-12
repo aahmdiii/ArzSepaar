@@ -3,7 +3,7 @@ import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 // @ts-ignore
 import CheckedIcon from '../../../../../assets/src/svg/check-icon.svg?url';
-import { CustomColor } from '@mui/material/styles/createPalette';
+import { ZionColor } from '@mui/material/styles/createPalette';
 
 export const CustomSelected = styled(Select)(({ theme }) => ({
   '& .MuiInputBase-input': {
@@ -11,15 +11,15 @@ export const CustomSelected = styled(Select)(({ theme }) => ({
   },
 
   '& .MuiOutlinedInput-notchedOutline': {
-    borderColor: (theme.palette.secondary as CustomColor)['600'],
+    borderColor: (theme.palette.secondary as ZionColor)['600'],
     borderRadius: '8px',
   },
 
   '&:hover .MuiOutlinedInput-notchedOutline': {
-    borderColor: (theme.palette.secondary as CustomColor)['600'],
+    borderColor: (theme.palette.secondary as ZionColor)['600'],
   },
   '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-    borderColor: (theme.palette.secondary as CustomColor)['600'],
+    borderColor: (theme.palette.secondary as ZionColor)['600'],
   },
   '& svg': {
     width: '15px',
@@ -31,7 +31,7 @@ export const CustomSelected = styled(Select)(({ theme }) => ({
 export const MenuItems = styled(MenuItem)(({ theme }) => ({
   '&.Mui-selected': {
     background: 'transparent',
-    color: (theme.palette.success as CustomColor)['400'],
+    color: (theme.palette.success as ZionColor)['400'],
   },
   '&.Mui-selected::before': {
     content: '""',

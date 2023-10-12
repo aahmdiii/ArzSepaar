@@ -10,6 +10,21 @@ const config: StorybookConfig = {
     name: '@storybook/react-vite',
     options: {},
   },
+  docs: {
+    autodocs: 'tag',
+  },
+  typescript: {
+    check: false,
+    reactDocgen: 'react-docgen-typescript',
+    reactDocgenTypescriptOptions: {
+      shouldExtractLiteralValuesFromEnum: true, // makes union prop types like variant and size appear as select controls
+      shouldRemoveUndefinedFromOptional: true, // makes string and boolean types that can be undefined appear as inputs and switches
+      // propFilter: (prop) =>
+      //     prop.parent
+      //         ? !/node_modules\/(?!@mui)/.test(prop.parent.fileName)
+      //         : true,
+    },
+  },
 
   viteFinal: async (config) =>
     mergeConfig(config, {

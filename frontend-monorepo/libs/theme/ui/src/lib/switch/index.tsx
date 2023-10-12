@@ -4,7 +4,7 @@ import { CustomSelectedSwitch } from './styled';
 import { FC } from 'react';
 import { ISwitch } from './model';
 
-const CustomSwitch: FC<ISwitch> = ({ label, callback, checked, disabled }) => {
+const ZionSwitch: FC<ISwitch> = ({ label, callback, checked, disabled }) => {
   return (
     <FormGroup>
       <FormControlLabel
@@ -21,4 +21,4 @@ const CustomSwitch: FC<ISwitch> = ({ label, callback, checked, disabled }) => {
   );
 };
 
-export default CustomSwitch;
+export default ZionSwitch;

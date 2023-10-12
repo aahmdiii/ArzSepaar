@@ -1,6 +1,6 @@
 import React from 'react';
 import { FC } from 'react';
-import { CustomColor } from '@mui/material/styles/createPalette';
+import { ZionColor } from '@mui/material/styles/createPalette';
 import Box from '@mui/material/Box';
 import Divider from '@mui/material/Divider';
 import Card from '@mui/material/Card';
@@ -24,7 +24,7 @@ const WidgetCard: FC<IWidgetCardProp> = ({ children, title, image }) => {
         alignItems="center"
       >
         <Typography
-          color={(theme) => (theme.palette.tertiary as CustomColor)['200']}
+          color={(theme) => (theme.palette.tertiary as ZionColor)['200']}
           variant="small"
         >
           {title}

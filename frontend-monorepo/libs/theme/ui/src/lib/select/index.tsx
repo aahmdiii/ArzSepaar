@@ -12,7 +12,7 @@ const ArrowIcon = (props: object) => (
   </SvgIcon>
 );
 
-const CustomSelect: FC<ISelectBox> = ({ options, value, callback }) => {
+const ZionSelect: FC<ISelectBox> = ({ options, value, callback }) => {
   return (
     <div>
       <Grid item xs={12} sm={4}>
@@ -37,4 +37,4 @@ const CustomSelect: FC<ISelectBox> = ({ options, value, callback }) => {
   );
 };
 
-export default CustomSelect;
+export default ZionSelect;

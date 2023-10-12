@@ -3,13 +3,13 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Modal from '@mui/material/Modal';
 import {IModal} from './model';
-import {CustomColor} from '@mui/material/styles/createPalette';
+import {ZionColor} from '@mui/material/styles/createPalette';
 import {StyledModal} from './styled';
 import CloseIcon from '@new-zion/assets/svg/close-menu.svg';
 import SvgIcon from '@mui/material/SvgIcon';
 import IconButton from '@mui/material/IconButton';
 
-const CustomModal: FC<IModal> = (
+const ZionModal: FC<IModal> = (
   {
     setOpen,
     open,
@@ -28,7 +28,7 @@ const CustomModal: FC<IModal> = (
         onClose={handleClose}
         disableRestoreFocus
       >
-        <StyledModal sx={{maxWidth: maxWidth || null, minWidth}}>
+        <StyledModal sx={{maxWidth, minWidth}}>
           <Box textAlign="right">
             <IconButton
               disableRipple
@@ -43,14 +43,14 @@ const CustomModal: FC<IModal> = (
             </IconButton>
           </Box>
           <Typography
-            color={(theme) => (theme.palette.primary as CustomColor)['dark']}
+            color={(theme) => (theme.palette.primary as ZionColor)['dark']}
             variant="xLarge"
           >
             {title}
           </Typography>
           <Typography
             variant="smallMedium"
-            color={(theme) => (theme.palette.primary as CustomColor)['contrastText']}
+            color={(theme) => (theme.palette.primary as ZionColor)['contrastText']}
             sx={{opacity: '0.6'}}
           >
             {explanation}
@@ -64,4 +64,4 @@ const CustomModal: FC<IModal> = (
   );
 }
 
-export default CustomModal;
+export default ZionModal;
