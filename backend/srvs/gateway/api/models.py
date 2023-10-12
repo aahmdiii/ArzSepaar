@@ -13,7 +13,10 @@ from time import sleep
 from uuid import uuid4
 
 import requests
-from django.contrib.auth.models import AbstractUser
+from django.contrib.auth.models import (
+    AbstractUser,
+    UserManager as BaseUserManager,
+)
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import (
     IntegrityError,
@@ -29,6 +32,7 @@ from django.db.models import (
     DateField,
     DateTimeField,
     DecimalField,
+    EmailField,
     F,
     FloatField,
     ForeignKey,
@@ -122,6 +126,24 @@ AFFILIATION_REWARD_RATE = {
 
 
 # region managers
+
+
+class UserManager(BaseUserManager):
+    def create_user(self, email, password, **extra_fields):
+        if not email:
+            raise ValueError("User must have email!")
+
+        user = self.model(email=email)
+        user.set_password(password)
+        user.save(using=self._db)
+        return user
+
+    def create_superuser(self, email, password, **extra_fields):
+        user = self.create_user(email, password)
+        user.is_staff = True
+        user.is_superuser = True
+        user.save(using=self._db)
+        return user
 
 
 class NetworkManager(Manager):
@@ -218,6 +240,15 @@ class User(AbstractUser):
         editable=False,
         db_index=True,
     )
+    username: CharField = CharField(
+        max_length=50,
+        null=True,
+        blank=True,
+    )
+    email: EmailField = EmailField(
+        max_length=255,
+        unique=True,
+    )
     phone: BigIntegerField = BigIntegerField(
         null=True, validators=[MaxValueValidator(1e16), MinValueValidator(1)],
     )
@@ -240,6 +271,11 @@ class User(AbstractUser):
         db_index=True,
     )
     hmac_secret: CharField[str] = CharField(default=random_hmac_secret, max_length=32)
+
+    objects = UserManager()
+
+    USERNAME_FIELD = "email"
+    REQUIRED_FIELDS = []
 
     @property
     def standard_status(self) -> str:

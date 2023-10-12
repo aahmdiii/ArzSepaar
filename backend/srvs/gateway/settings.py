@@ -52,6 +52,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "django.contrib.sites",
     "rest_framework",
     "django_filters",
     "corsheaders",
@@ -69,6 +70,8 @@ INSTALLED_APPS = [
     "health_check.contrib.psutil",
     "health_check.contrib.rabbitmq",
     "django_db_views",
+    "allauth",
+    "allauth.account",
 ]
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
@@ -139,7 +142,6 @@ USE_TZ = True
 # Django Rest Framework
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
-        "rest_framework.authentication.SessionAuthentication",
         "rest_framework.authentication.TokenAuthentication",
     ],
     "DEFAULT_FILTER_BACKENDS": [
@@ -168,6 +170,10 @@ if DISABLE_CSRF and DEBUG:
             "CsrfExemptSessionAuthentication"
         ),
     ]
+else:
+    REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
+        "rest_framework.authentication.SessionAuthentication",
+    ]
 
 SPECTACULAR_SETTINGS = {
     "TITLE": "Zion API",
@@ -190,6 +196,17 @@ SPECTACULAR_SETTINGS = {
 
 # Authentication
 AUTH_USER_MODEL = "api.User"
+
+SITE_ID = env.int("SITE_ID", 1)
+ACCOUNT_AUTHENTICATION_METHOD = "email"
+ACCOUNT_EMAIL_REQUIRED = True
+ACCOUNT_UNIQUE_EMAIL = True
+ACCOUNT_USERNAME_REQUIRED = False
+ACCOUNT_LOGOUT_ON_GET = True
+ACCOUNT_EMAIL_VERIFICATION = "mandatory"
+ACCOUNT_PREVENT_ENUMERATION = False
+ACCOUNT_EMAIL_CONFIRMATION_EXPIRE_DAYS = 1 / 12  # 2 hour
+
 LOGIN_URL = env.str("LOGIN_URL", "/login/")
 SIGNUP_URL = env.str("SIGNUP_URL", "/signup/")
 WEBSITE_FIRST_PAGE = env.str("WEBSITE_FIRST_PAGE", "/")

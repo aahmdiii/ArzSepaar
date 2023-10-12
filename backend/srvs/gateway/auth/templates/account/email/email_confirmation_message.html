@@ -1,4 +1,5 @@
-{% load static %}
+{% load account %}
+{% user_display user as user_display %}
 
 <!doctype html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml"
@@ -156,9 +157,6 @@
                                         <tbody>
                                         <tr>
                                             <td style="width:64px;">
-<!--                                                <img height="auto" src="{{site}}{% static 'layer-icon.svg' %}"-->
-<!--                                                     style="border:0;display:block;outline:none;text-decoration:none;width:100%;"-->
-<!--                                                     width="64">-->
                                             </td>
                                         </tr>
                                         </tbody>
@@ -169,7 +167,7 @@
                                 <td align="center"
                                     style="font-size:0px;padding:10px 25px;padding-bottom:40px;word-break:break-word;">
                                     <div style="font-family:'Helvetica Neue',Arial,sans-serif;font-size:28px;font-weight:bold;line-height:1;text-align:center;color:#555;">
-                                        Reset Password
+                                        E-mail Verification
                                     </div>
                                 </td>
                             </tr>
@@ -184,9 +182,8 @@
                             <tr>
                                 <td align="center" style="font-size:0px;padding:10px 25px;word-break:break-word;">
                                     <div style="font-family:'Helvetica Neue',Arial,sans-serif;font-size:16px;line-height:22px;text-align:center;color:#555;">
-                                        You're receiving this e-mail because you or someone else has requested a
-                                        password for your user account ({{ email }}).
-                                        It can be safely ignored if you did not request a password reset.
+                                        You're receiving this e-mail because someone has given your
+                                        e-mail address to register an account on {{ current_site.domain }}.
                                     </div>
                                 </td>
                             </tr>
@@ -194,7 +191,7 @@
                                 <td align="center"
                                     style="font-size:0px;padding:10px 25px;padding-bottom:20px;word-break:break-word;">
                                     <div style="font-family:'Helvetica Neue',Arial,sans-serif;font-size:16px;line-height:22px;text-align:center;color:#555;">
-                                        Click the button below to reset your password.
+                                        Click the button below to correct it.
                                     </div>
                                 </td>
                             </tr>
@@ -209,10 +206,9 @@
                                                 valign="middle">
                                                 <a
                                                         target="_blank"
-                                                        href={{ protocol}}://{{ domain }}{% url 'password_reset_confirm' uidb64=uid token=token %}
-
+                                                        href={{ activate_url }}
                                                         style="background:#2F67F6;color:#ffffff;font-family:'Helvetica Neue',Arial,sans-serif;font-size:15px;font-weight:normal;line-height:120%;Margin:0;text-decoration:none;text-transform:none;">
-                                                    Reset Password
+                                                    Verify E-mail
                                                 </a>
                                             </td>
                                         </tr>
@@ -249,7 +245,7 @@
                             <tr>
                                 <td align="center" style="font-size:0px;padding:10px 25px;word-break:break-word;">
                                     <div style="font-family:'Helvetica Neue',Arial,sans-serif;font-size:14px;line-height:22px;text-align:center;color:#555;">
-                                        Please send and feedback or bug info<br> to <a href="mailto:noreply@zion.ae"
+                                        Please send and feedback or bug info<br> to <a href="mailto:noreply@layer.cafe"
                                                                                        style="color:#2F67F6">noreply@zion.ae</a>
                                     </div>
                                 </td>

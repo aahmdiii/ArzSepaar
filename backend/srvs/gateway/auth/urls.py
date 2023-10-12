@@ -1,22 +1,23 @@
-from django.contrib.auth.views import PasswordResetView
-from django.urls import path
+from allauth.account.views import PasswordChangeView
+from django.urls import path, reverse_lazy
+from django.views.generic import TemplateView
 
 from backend.srvs.gateway.auth.views import (
-    LoginView,
     SignUpView,
     referral_view,
 )
 
 urlpatterns = [
     path("signup/", SignUpView.as_view(), name="signup"),
-    path("login/", LoginView.as_view(), name="login"),
-    path("ref/<str:referral_slug>/", referral_view, name="referral"),
     path(
-        "password_reset/",
-        PasswordResetView.as_view(
-            html_email_template_name="registration/password_reset_email.html",
-        ),
-        name="password_reset",
+        "password/change/",
+        PasswordChangeView.as_view(success_url=reverse_lazy("account_change_password_done")),
+        name="account_change_password",
     ),
-
+    path(
+        "password/change/done/",
+        TemplateView.as_view(template_name="account/password_change_done.html"),
+        name="account_change_password_done",
+    ),
+    path("ref/<str:referral_slug>/", referral_view, name="referral"),
 ]

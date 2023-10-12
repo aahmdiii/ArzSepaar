@@ -1,9 +1,4 @@
-from typing import Any
-
-from django.contrib.auth.views import (
-    LoginView as DjangoLoginView,
-    RedirectURLMixin,
-)
+from allauth.account.views import SignupView
 from django.http import (
     HttpRequest,
     HttpResponse,
@@ -12,34 +7,25 @@ from django.http import (
 )
 from django.shortcuts import (
     get_object_or_404,
-    redirect,
     render,
 )
 from django.views.decorators.http import (
     require_GET,
 )
-from django.views.generic.edit import CreateView
 from rest_framework.authtoken.models import Token
 
-from backend.srvs.gateway import settings
 from backend.srvs.gateway.api.models import ReferralLink, Shop, User
 from backend.srvs.gateway.auth.forms import (
-    UserLoginForm,
     UserRegisterForm,
 )
 from backend.srvs.gateway.auth.settings import (
-    LOGIN_URL,
     SIGNUP_URL,
     WEBSITE_FIRST_PAGE,
 )
 
 
-class SignUpView(RedirectURLMixin, CreateView):
+class SignUpView(SignupView):
     form_class = UserRegisterForm
-    template_name = "registration/signup.html"
-
-    def get_success_url(self):
-        return LOGIN_URL
 
     def get_initial(self):
         initial = super().get_initial()
@@ -68,17 +54,6 @@ class SignUpView(RedirectURLMixin, CreateView):
         Token.objects.create(user=user)
 
         return response
-
-
-class LoginView(DjangoLoginView):
-    form_class = UserLoginForm
-
-    def render_to_response(
-        self, context: dict[str, Any], **response_kwargs: Any,
-    ) -> HttpResponse:
-        if self.request.user.is_authenticated:
-            return redirect(settings.LOGIN_REDIRECT_URL)
-        return super().render_to_response(context, **response_kwargs)
 
 
 @require_GET

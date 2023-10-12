@@ -1,4 +1,4 @@
-{% extends "registration/base.html" %}
+{% extends "account/base.html" %}
 {% load static %}
 
 {% block title %} Login {% endblock %}
@@ -12,8 +12,8 @@
         <form class="login-form-wrapper" method="post">
             {% csrf_token %}
             <input
-                    id="id_username"
-                    name="username"
+                    id="id_login"
+                    name="login"
                     class="arrival"
                     type="text"
                     placeholder="Email"
@@ -64,7 +64,7 @@
             <a class="redirect-link" href="{% url 'signup' %}">
                 sign up
             </a>
-            <a class="forget-password" href="{% url 'password_reset' %}">
+            <a class="forget-password" href="{% url 'account_reset_password' %}">
                 Forgot your password?
             </a>
         </div>
