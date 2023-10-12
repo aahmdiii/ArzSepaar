@@ -71,7 +71,6 @@ from backend.srvs.gateway.api.models import (
     ShopIP,
     ShopWallet,
     Transaction,
-    TransactionRequest,
     User,
     Withdrawal,
 )
@@ -81,7 +80,6 @@ from backend.srvs.gateway.api.permissions import (
     WithPasswordPermission,
 )
 from backend.srvs.gateway.api.serializers import (
-    BaseInvoiceSerializer,
     BlockSerializer,
     CoinSerializer,
     ConversionSerializer,
@@ -128,25 +126,24 @@ from backend.srvs.gateway.api.serializers import (
     PublicShopSerializer,
     SelfAffiliateReferralSerializer,
     SelfAffiliateStatsSerializer,
-    SelfAffiliationRequestWithdraw,
     SelfConversionSerializer,
     SelfDailyAffiliateDepositSerializer,
     SelfDailyDepositCurrencySerializer,
     SelfDonationLinkSerializer,
     SelfGenerateDonationLinkSerializer,
-    SelfGeneratePaymentResponseSerializer,
     SelfGeneratePaymentSerializer,
     SelfGenerateReferralLinkSerializer,
     SelfInvoiceSerializer,
     SelfPaymentSerializer,
     SelfPeriodicallyDepositSerializer,
     SelfReferralLinkSerializer,
-    SelfRequestWithdraw,
     SelfShopBalanceSerializer,
     SelfShopCreateSerializer,
     SelfShopCurrencySerializer,
     SelfShopEstimatedBalanceSerializer,
+    SelfShopGenerateAffiliateWithdrawalSerializer,
     SelfShopGenerateInvoiceSerializer,
+    SelfShopGenerateWithdrawalSerializer,
     SelfShopSerializer,
     SelfShopTotalInvoicesDigestSerializer,
     SelfShopUpdateWithPasswordSerializer,
@@ -931,14 +928,10 @@ class SelfShopViewSet(
     @action(
         methods=["post"],
         detail=True,
-        serializer_class=SelfShopGenerateInvoiceSerializer,
         url_path="generate-invoice",
+        serializer_class=SelfShopGenerateInvoiceSerializer,
     )
     def generate_invoice(self, request: Request, pk=None) -> Response:
-        serializer = SelfShopGenerateInvoiceSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        validated_data = serializer.validated_data
-
         shop = get_object_or_404(self.get_queryset(), pk=pk)
         if not shop.webhook_url:
             raise EmptyWebhook
@@ -946,10 +939,11 @@ class SelfShopViewSet(
         if not shop.active:
             raise GenerateInvoiceForDeactivatedShop
 
-        currency: Currency = get_object_or_404(
-            Currency,
-            name=validated_data["currency"],
-        )
+        serializer = self.serializer_class(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        currency: Currency = get_object_or_404(Currency, name=validated_data["currency"])
 
         amount = int(validated_data["amount"] * 10 ** currency.coin.decimals)
 
@@ -965,8 +959,8 @@ class SelfShopViewSet(
             commission_paid_by_user=validated_data.get("commission_paid_by_user"),
         )
 
-        serializer = BaseInvoiceSerializer(invoice)
-        return Response(serializer.data)
+        result_serializer = self.serializer_class(instance=invoice)
+        return Response(result_serializer.data, status=HTTP_200_OK)
 
     @action(
         methods=["get"],
@@ -1010,64 +1004,65 @@ class SelfShopViewSet(
         )
         serializer.is_valid(raise_exception=True)
         instance = serializer.save()
-        return Response(SelfReferralLinkSerializer(instance).data)
+
+        result_serializer = self.serializer_class(instance=instance)
+        return Response(result_serializer.data, status=HTTP_201_CREATED)
 
     @action(
         methods=["post"],
         detail=True,
-        serializer_class=SelfRequestWithdraw,
         url_path="generate-withdraw",
-        queryset=TransactionRequest.objects.all(),
         ordering_fields=["created_at"],
+        serializer_class=SelfShopGenerateWithdrawalSerializer,
     )
     def generate_withdraw(self, request: Request, pk=None) -> Response:
         shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
-        serializer = SelfRequestWithdraw(data=request.data)
+        serializer = self.serializer_class(data=request.data)
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
         currency: Currency = get_object_or_404(Currency, name=validated_data["currency"])
+
+        preliminary_transaction = PreliminaryTransaction.objects.create(shop=shop)
         withdrawal = Withdrawal(
-            shop=shop,
+            preliminary_transaction=preliminary_transaction,
             currency=currency,
-            amount=(validated_data["amount"] * 10 ** currency.coin.decimals),
-            note=validated_data.get("note", None),
-            address=validated_data["address"],
+            amount=(validated_data.get("amount") * 10 ** currency.coin.decimals),
+            note=validated_data.get("note"),
+            address=validated_data.get("address"),
             type=Withdrawal.Type.WITHDRAW,
         )
         withdrawal.save()
 
-        request_serializer = SelfWithdrawalSerializer(instance=withdrawal)
-
-        return Response(request_serializer.data)
+        result_serializer = self.serializer_class(instance=withdrawal)
+        return Response(result_serializer.data, status=HTTP_201_CREATED)
 
     @action(
         methods=["post"],
         detail=True,
-        serializer_class=SelfAffiliationRequestWithdraw,
+        serializer_class=SelfShopGenerateAffiliateWithdrawalSerializer,
         url_path="generate-affiliate-withdraw",
-        queryset=TransactionRequest.objects.all(),
         ordering_fields=["created_at"],
     )
     def generate_affiliate_withdraw(self, request: Request, pk=None) -> Response:
         shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
-        serializer = SelfAffiliationRequestWithdraw(data=request.data)
+        serializer = self.serializer_class(data=request.data)
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
         currency: Currency = Currency.objects.get(name="USDTTRC20")
 
+        preliminary_transaction = PreliminaryTransaction.objects.create(shop=shop)
         withdrawal = Withdrawal(
-            shop=shop,
+            preliminary_transaction=preliminary_transaction,
             currency=currency,
-            amount=(validated_data["amount"] * 10 ** currency.coin.decimals),
-            note=validated_data.get("note", None),
-            address=validated_data["address"],
+            amount=(validated_data.get("amount") * 10 ** currency.coin.decimals),
+            note=validated_data.get("note"),
+            address=validated_data.get("address"),
             type=Withdrawal.Type.AFFILIATE_WITHDRAW,
         )
         withdrawal.save()
 
-        request_serializer = SelfWithdrawalSerializer(instance=withdrawal)
-
-        return Response(request_serializer.data)
+        result_serializer = self.serializer_class(instance=withdrawal)
+        return Response(result_serializer.data, status=HTTP_201_CREATED)
 
     @action(
         methods=["post"],
@@ -1076,8 +1071,8 @@ class SelfShopViewSet(
         serializer_class=GenerateConversionSerializer,
     )
     def generate_conversion(self, request: Request, pk) -> Response:
-        shop = get_object_or_404(self.get_queryset(), pk=pk)
-        serializer = GenerateConversionSerializer(data=request.data)
+        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
+        serializer = self.serializer_class(data=request.data)
         serializer.is_valid(raise_exception=True)
 
         validated_data = serializer.validated_data
@@ -1090,17 +1085,17 @@ class SelfShopViewSet(
             name=validated_data["destination_currency"],
         )
 
+        preliminary_transaction = PreliminaryTransaction.objects.create(shop=shop)
         conversion: Conversion = Conversion()
-        conversion.shop = shop
+        conversion.preliminary_transaction = preliminary_transaction
         conversion.currency = currency
         conversion.destination_currency = destination_currency
         conversion.amount = (validated_data["amount"] * 10 ** currency.coin.decimals)
         conversion.type = Conversion.Type.MANUAL_CONVERT
         conversion.save()
 
-        result_serializer = ConversionSerializer(instance=conversion)
-
-        return Response(status=HTTP_200_OK, data=result_serializer.data)
+        result_serializer = self.serializer_class(instance=conversion)
+        return Response(result_serializer.data, status=HTTP_201_CREATED)
 
     @action(
         methods=["post"],
@@ -1109,8 +1104,8 @@ class SelfShopViewSet(
         serializer_class=SelfGeneratePaymentSerializer,
     )
     def generate_payment(self, request: Request, pk):
-        shop = get_object_or_404(self.get_queryset(), pk=pk)
-        serializer = SelfGeneratePaymentSerializer(data=request.data)
+        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
+        serializer = self.serializer_class(data=request.data)
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
         currency: Currency = get_object_or_404(Currency, name=validated_data["currency"])
@@ -1138,8 +1133,8 @@ class SelfShopViewSet(
         )
         payment.save()
 
-        serializer = SelfGeneratePaymentResponseSerializer(instance=payment)
-        return Response(serializer.data)
+        result_serializer = self.serializer_class(instance=payment)
+        return Response(result_serializer.data, status=HTTP_201_CREATED)
 
     @action(
         methods=["post"],
@@ -1148,11 +1143,11 @@ class SelfShopViewSet(
         serializer_class=SelfGenerateDonationLinkSerializer,
     )
     def generate_donation_link(self, request: Request, pk) -> HttpResponse:
+        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
         serializer = SelfGenerateDonationLinkSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
 
-        shop = get_object_or_404(self.get_queryset(), pk=pk)
         donation_link = DonationLink(
             shop=shop,
             slug=validated_data["slug"],
@@ -1167,7 +1162,7 @@ class SelfShopViewSet(
         )
         donation_link.save()
         result_serializer = SelfDonationLinkSerializer(instance=donation_link)
-        return Response(status=HTTP_201_CREATED, data=result_serializer.data)
+        return Response(result_serializer.data, status=HTTP_201_CREATED)
 
 
 class SelfDonationLinkViewSet(
