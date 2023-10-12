@@ -8,6 +8,7 @@ import MainContainer from './lib/main-container';
 import CardWithTitle from './lib/card-with-title';
 import {CustomCheckBox, SquareCheckbox} from './lib/checkbox';
 import SidebarMenuList from './lib/sidebar';
+import CustomModal from './lib/modal';
 
 export {
   MuiTheme,
@@ -20,5 +21,6 @@ export {
   MainContainer,
   CardWithTitle,
   SquareCheckbox,
-  SidebarMenuList
+  SidebarMenuList,
+  CustomModal,
 };

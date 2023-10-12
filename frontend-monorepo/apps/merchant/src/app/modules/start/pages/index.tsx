@@ -1,3 +1,4 @@
+import React, {useState} from 'react';
 import Checkbox from '@mui/material/Checkbox';
 import Button from '@mui/material/Button';
 import Box from '@mui/material/Box';
@@ -13,8 +14,8 @@ import {
   ResultFound,
   Search,
   SquareCheckbox,
+  CustomModal,
 } from '@new-zion/theme-ui';
-import {useState} from 'react';
 import TextField from '@mui/material/TextField';
 // import Backward from '@new-zion/assets/png/backward.png';
 import {SidebarMenuList} from '@new-zion/theme-ui';
@@ -28,6 +29,7 @@ const Start = () => {
   const {t} = useTranslation();
   const [checkDropDown, setCheckedDropDown] = useState<string>('value');
   const [checkbox, setCheckbox] = useState<boolean>(false);
+  const [open, setOpen] = useState(false);
   const changeSelect = (e: string) => {
     console.log(e, 'event ');
     setCheckedDropDown(e);
@@ -111,6 +113,20 @@ const Start = () => {
         />
       </Box>
       <SidebarMenuList/>
+      <Button onClick={()=>setOpen(true)}>
+        open modal
+      </Button>
+      <CustomModal
+        setOpen={setOpen}
+        open={open}
+        title="Attention!"
+        explanation="You are going to remove your link. This actin can not be undone."
+        maxWidth="390px"
+      >
+        <Box>
+          <CustomSwitch label="label" callback={(e) => console.log(e)}/>
+        </Box>
+      </CustomModal>
     </Box>
   );
 };
