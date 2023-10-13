@@ -3,7 +3,6 @@ import Stack from '@mui/material/Stack';
 import Skeleton from '@mui/material/Skeleton';
 
 export default {
-  title: 'Skeleton',
   component: Skeleton,
   parameters: {
     layout: 'centered',
@@ -42,9 +41,9 @@ Playground.args = {
 
 export const Variants = () => (
   <Stack spacing={2} maxWidth={300}>
-    <Skeleton variant="text" width='100px' height='100px'>text</Skeleton>
-    <Skeleton variant="rectangular" width='100px' height='100px'>rectangular</Skeleton>
-    <Skeleton variant="rounded" width='100px' height='100px'>rounded</Skeleton>
-    <Skeleton variant="circular" width='100px' height='100px'>circular</Skeleton>
+    <Skeleton variant="text" width='100px' height='100px'></Skeleton>
+    <Skeleton variant="rectangular" width='100px' height='100px'></Skeleton>
+    <Skeleton variant="rounded" width='100px' height='100px'></Skeleton>
+    <Skeleton variant="circular" width='100px' height='100px'></Skeleton>
   </Stack>
 );

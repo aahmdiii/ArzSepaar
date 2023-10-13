@@ -3,7 +3,6 @@ import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 
 export default {
-  title: 'TextField',
   component: TextField,
   parameters: {
     layout: 'centered',

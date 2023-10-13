@@ -1,12 +1,12 @@
 import React, { FC } from 'react';
-import { MainContainer } from '@new-zion/theme-ui';
+import MainContainer from '../main-container';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import { ICardWithTitleProp } from './model';
+import { IZionBaseCardProp } from './model';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import Button from '@mui/material/Button';
 
-const ZionBaseCard: FC<ICardWithTitleProp> = ({
+const ZionBaseCard: FC<IZionBaseCardProp> = ({
   title,
   labelButton,
   description,
@@ -30,9 +30,7 @@ const ZionBaseCard: FC<ICardWithTitleProp> = ({
             <Box>
               <Typography
                 variant="xLarge"
-                color={(theme) =>
-                  (theme.palette.primary as ZionColor)['dark']
-                }
+                color={(theme) => (theme.palette.primary as ZionColor)['dark']}
               >
                 {title}
               </Typography>
@@ -68,4 +66,5 @@ const ZionBaseCard: FC<ICardWithTitleProp> = ({
   );
 };
 
+ZionBaseCard.displayName = 'ZionBaseCard';
 export default ZionBaseCard;

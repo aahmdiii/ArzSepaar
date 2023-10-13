@@ -5,9 +5,6 @@ const colors = {
     dark: '#0F172A',
     contrastText: '#1E293B',
   },
-  info: {
-    main: '#1976d2',
-  },
   secondary: {
     main: '#fff',
     50: '#FAFAF9',
@@ -29,7 +26,7 @@ const colors = {
     300: '#8f95b7',
     400: '#aeaeae8e',
     500: '#666E7A',
-    600: '#000'
+    600: '#000',
   },
   success: {
     main: '#39873B',
@@ -41,9 +38,11 @@ const colors = {
     500: '#4caf50',
     600: '#65b5677f',
   },
-
+  info: {
+    main: '#1976d2',
+  },
   error: {
-    main: '#F43F5E'
+    main: '#F43F5E',
   },
 };
 export default colors;

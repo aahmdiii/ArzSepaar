@@ -10,7 +10,7 @@ import {ISearchResult} from './model';
 import useTheme from '@mui/material/styles/useTheme';
 import CloseIcon from '@new-zion/assets/svg/close-menu.svg';
 
-const ResultFound: FC<ISearchResult> = ({
+const ResultSearch: FC<ISearchResult> = ({
   isLoading,
   totalCount,
   closeFilter,
@@ -41,4 +41,4 @@ const ResultFound: FC<ISearchResult> = ({
   );
 };
 
-export default ResultFound;
+export default ResultSearch;

@@ -3,7 +3,6 @@ import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 
 export default {
-  title: 'Button',
   component: Button,
   parameters: {
     layout: 'centered',
@@ -23,7 +22,7 @@ export default {
     },
     color: {
       control: 'inline-radio',
-      options: ['primary', 'secondary', 'error', 'success'],
+      options: ['info', 'secondary', 'error', 'success'],
     },
   },
 } as Meta;
@@ -36,7 +35,7 @@ export const Playground = Template.bind({});
 
 Playground.args = {
   children: 'Click Me',
-  color: 'error',
+  color: 'info',
   size: 'small',
   variant: 'contained',
 };
@@ -50,8 +49,8 @@ export const Variants = () => (
 );
 export const Colors = () => (
   <Stack spacing={2} maxWidth={300}>
-    <Button color="primary" variant="contained">
-      primary
+    <Button color="info" variant="contained">
+      info
     </Button>
     <Button color="secondary" variant="contained">
       secondary

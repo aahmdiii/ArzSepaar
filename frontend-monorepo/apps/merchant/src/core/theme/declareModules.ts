@@ -1,4 +1,5 @@
 import { CSSProperties } from 'react';
+import { PaletteColor } from '@mui/material/styles/createPalette';
 
 declare module '@mui/material/styles/createPalette' {
   export interface ZionColor {
@@ -16,6 +17,8 @@ declare module '@mui/material/styles/createPalette' {
   }
 
   interface CustomPalette {
+    primary: PaletteColor;
+    info: Partial<ZionColor>;
     secondary: Partial<ZionColor>;
     tertiary: Partial<ZionColor>;
     success: Partial<ZionColor>;
@@ -29,11 +32,13 @@ declare module '@mui/material/styles/createPalette' {
 
 declare module '@mui/material/styles' {
   interface CheckboxVariants {
-    transparent: CSSProperties
+    transparent: CSSProperties;
   }
+
   interface CheckboxVariantsOptions {
-    transparent?: CSSProperties
+    transparent?: CSSProperties;
   }
+
   interface TypographyVariants {
     darkText: CSSProperties;
     xxxSmall: CSSProperties;
@@ -169,6 +174,8 @@ declare module '@mui/material/Typography' {
 
 declare module '@mui/material/Button' {
   interface ButtonPropsColorOverrides {
+    primary: true;
+    info: true;
     secondary: true;
     tertiary: true;
     success: true;
@@ -178,6 +185,6 @@ declare module '@mui/material/Button' {
 
 declare module '@mui/material/Checkbox' {
   interface CheckboxPropsVariantOverrides {
-    transparent: true
+    transparent: true;
   }
 }

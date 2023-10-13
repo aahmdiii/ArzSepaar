@@ -9,8 +9,9 @@ import Menu from '@mui/material/Menu';
 // import MenuItem from '@mui/material/MenuItem';
 import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
-import {ResultFound} from '@new-zion/theme-ui';
-import {IFilterContainer} from './model';
+import { ResultSearch } from '@new-zion/theme-ui';
+import { IFilterContainer } from './model';
+import ZionModal from '../modal';
 
 const FilterContainer: FC<IFilterContainer> = ({
   children,
@@ -39,41 +40,52 @@ const FilterContainer: FC<IFilterContainer> = ({
 
   return (
     <div>
-      <Accordion sx={{
-        boxShadow: '0 0 0',
-        borderWidth: '0 0 1px 0',
-        borderColor: '#e5e7eb',
-        borderStyle: 'solid',
-        color: '#65b567',
-        padding: '0 5px',
-      }}
+      <Accordion
+        sx={{
+          boxShadow: '0 0 0',
+          borderWidth: '0 0 1px 0',
+          borderColor: '#e5e7eb',
+          borderStyle: 'solid',
+          color: '#65b567',
+          padding: '0 5px',
+        }}
       >
-        <AccordionSummary
-          aria-controls="panel1a-content"
-          id="panel1a-header"
-        >
-          <Typography variant="smallMediumSemiBold">{t('global.openFilter')}</Typography>
+        <AccordionSummary aria-controls="panel1a-content" id="panel1a-header">
+          <Typography variant="smallMediumSemiBold">
+            {t('global.openFilter')}
+          </Typography>
         </AccordionSummary>
         <AccordionDetails>
           {children}
           <Box
             sx={{
-              display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center',
+              display: 'flex',
+              justifyContent: 'space-between',
+              width: '100%',
+              alignItems: 'center',
             }}
           >
             <div>
               <Box style={{ display: 'flex' }} gap={1}>
-                <Button variant="outlined" onClick={apply} id="apply" disabled={applyLoading}>
-                  {
-                    applyLoading
-                      ? (
-                        <CircularProgress color="inherit" size={25} />
-                      ) : (
-                        <Typography variant="smallMedium">{t('global.apply')}</Typography>
-                      )
-                  }
+                <Button
+                  variant="outlined"
+                  onClick={apply}
+                  id="apply"
+                  disabled={applyLoading}
+                >
+                  {applyLoading ? (
+                    <CircularProgress color="inherit" size={25} />
+                  ) : (
+                    <Typography variant="smallMedium">
+                      {t('global.apply')}
+                    </Typography>
+                  )}
                 </Button>
-                <Button variant="text" onClick={openExport} style={{ border: 'none' }}>
+                <Button
+                  variant="text"
+                  onClick={openExport}
+                  style={{ border: 'none' }}
+                >
                   {t('global.export')}
                 </Button>
                 <Menu
@@ -81,7 +93,7 @@ const FilterContainer: FC<IFilterContainer> = ({
                   open={Boolean(openMenu)}
                   onClose={closeExport}
                 >
-                  {/*<MenuItem>*/}
+                  {/* <MenuItem>*/}
                   {/*  <ExportExcel*/}
                   {/*    fileName={fileName}*/}
                   {/*    clickForDownload={() => dataExportExcel}*/}
@@ -89,8 +101,8 @@ const FilterContainer: FC<IFilterContainer> = ({
                   {/*    loadingDownload={isLoadingExcel}*/}
                   {/*    apply={apply}*/}
                   {/*  />*/}
-                  {/*</MenuItem>*/}
-                  {/*<MenuItem>*/}
+                  {/* </MenuItem>*/}
+                  {/* <MenuItem>*/}
                   {/*  <ExportPdf*/}
                   {/*    fileName={fileName}*/}
                   {/*    clickForDownload={() => dataExportPdf}*/}
@@ -98,18 +110,18 @@ const FilterContainer: FC<IFilterContainer> = ({
                   {/*    loadingDownload={isLoadingPdf}*/}
                   {/*    apply={apply}*/}
                   {/*  />*/}
-                  {/*</MenuItem>*/}
+                  {/* </MenuItem>*/}
                 </Menu>
               </Box>
             </div>
             <Box>
-              <ResultFound totalCount={totalCount} closeFilter={closeFilter} />
+              <ResultSearch totalCount={totalCount} closeFilter={closeFilter} />
             </Box>
           </Box>
         </AccordionDetails>
       </Accordion>
     </div>
   );
-}
-
+};
+FilterContainer.displayName = 'FilterContainer';
 export default FilterContainer;

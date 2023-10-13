@@ -42,12 +42,12 @@ export const SidebarContent = styled(Box)<StyledPropsSidebarContent>(({theme, is
   backgroundColor: (theme.palette.secondary as ZionColor)['300'],
   transition: '0.5s all ease-in-out',
   zIndex: 99,
-  [theme.breakpoints.up('lg')]: {
+  [theme.breakpoints.up('md')]: {
     width: isMiniSidebar ? 61 : 320,
     left: '0 !important',
   },
   [theme.breakpoints.up('xs')]: {
-    left: isOpenSidebar ? '0' : '100%',
+    left: isOpenSidebar ? '0' : '-100%',
   },
 
 }))

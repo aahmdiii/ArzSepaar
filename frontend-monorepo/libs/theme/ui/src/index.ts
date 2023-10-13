@@ -1,16 +1,17 @@
-import {MuiTheme} from './lib/theme-ui';
+import { MuiTheme } from './lib/theme-ui';
 import WidgetCard from './lib/widget-card';
 import ZionSelect from './lib/select';
 import ZionSwitch from './lib/switch';
 import Search from './lib/search';
-import ResultFound from './lib/results-found';
+import ResultSearch from './lib/result-search';
 import MainContainer from './lib/main-container';
-import CardWithTitle from './lib/zion-base-card';
+import ZionBaseCard from './lib/zion-base-card';
 import ZionCheckbox from './lib/checkbox';
 import ZionModal from './lib/modal';
 import ZionTab from './lib/zion-tab';
-import Footer from './lib/footer'
+import Footer from './lib/footer';
 import Sidebar from './lib/sidebar';
+
 export {
   MuiTheme,
   WidgetCard,
@@ -18,11 +19,11 @@ export {
   ZionCheckbox,
   ZionSwitch,
   Search,
-  ResultFound,
+  ResultSearch,
   MainContainer,
-  CardWithTitle,
+  ZionBaseCard,
   Sidebar,
   ZionModal,
   ZionTab,
-  Footer
+  Footer,
 };

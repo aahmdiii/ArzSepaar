@@ -20,11 +20,11 @@ const FilledCheckbox = ({ isChecked, callback, label }: Pick<ICheckBox, 'isCheck
             name={ `checkbox-${ label }` }
             onChange={ (e) => callback((e.target as HTMLInputElement).checked) }
             disableRipple
-            icon={ <IconCircle /> }
-            checkedIcon={ <CheckIcon /> }
+            icon={<IconCircle />}
+            checkedIcon={<CheckIcon />}
           />
         }
-        label={ label }
+        label={label}
       />
     </Box>
   );
@@ -32,14 +32,14 @@ const FilledCheckbox = ({ isChecked, callback, label }: Pick<ICheckBox, 'isCheck
 
 const OutlinedCheckbox = ({ isChecked, callback, label }: Pick<ICheckBox, 'isChecked' | 'callback' | 'label'>) => {
   return (
-    <Box display={ 'flex' } alignItems={ 'center' }>
+    <Box display={'flex'} alignItems={'center'}>
       <CheckBoxSquare
         checked={ isChecked }
         name={ `checkbox-${ label }` }
         onChange={ (e) => callback((e.target as HTMLInputElement).checked) }
         disableRipple
-        icon={ <SquareIcon /> }
-        checkedIcon={ <CheckIconSquare /> }
+        icon={<SquareIcon />}
+        checkedIcon={<CheckIconSquare />}
       />
     </Box>
   );
@@ -49,5 +49,7 @@ const ZionCheckbox: FC<ICheckBox> = (props) => {
     ? FilledCheckbox(props)
     : OutlinedCheckbox(props);
 };
+
+ZionCheckbox.displayName = 'ZionCheckbox';
 
 export default ZionCheckbox;

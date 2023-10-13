@@ -1,17 +1,20 @@
-import {Outlet} from 'react-router-dom';
+import { Outlet } from 'react-router-dom';
 
 import Container from '@mui/material/Container';
-import {Footer} from '@new-zion/theme-ui';
-import {Sidebar} from '@new-zion/theme-ui';
+import { Footer } from '@new-zion/theme-ui';
+import { Sidebar } from '@new-zion/theme-ui';
+import { ZionMain } from './styled';
 
 function App () {
   return (
     <>
-      <Sidebar/>
-      <Container>
-        <Outlet/>
-        <Footer/>
-      </Container>
+      <Sidebar />
+      <ZionMain marginX={'auto'}>
+        <Container>
+          <Outlet />
+          <Footer />
+        </Container>
+      </ZionMain>
     </>
   );
 }

@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 
-export interface ICardWithTitleProp {
+export interface IZionBaseCardProp {
   title?: string;
   labelButton?: string;
   description: string;

@@ -1,6 +1,7 @@
 import React, { FC } from 'react';
 import FormControl from '@mui/material/FormControl';
 import Grid from '@mui/material/Grid';
+import Box from '@mui/material/Box';
 import SvgIcon from '@mui/material/SvgIcon';
 import { CustomSelected, MenuItems, MenuProps } from './styled';
 import { IOptionItem, ISelectBox } from './model';
@@ -14,8 +15,8 @@ const ArrowIcon = (props: object) => (
 
 const ZionSelect: FC<ISelectBox> = ({ options, value, callback }) => {
   return (
-    <div>
-      <Grid item xs={12} sm={4}>
+    <Box minWidth={'200px'}>
+      <Grid item sm={12} md={4}>
         <FormControl fullWidth>
           <CustomSelected
             fullWidth
@@ -33,7 +34,7 @@ const ZionSelect: FC<ISelectBox> = ({ options, value, callback }) => {
           </CustomSelected>
         </FormControl>
       </Grid>
-    </div>
+    </Box>
   );
 };
 
