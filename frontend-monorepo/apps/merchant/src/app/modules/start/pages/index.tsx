@@ -11,6 +11,7 @@ import {
   ResultFound,
   Search,
   ZionCheckbox,
+  ZionTab,
   ZionModal,
   ZionSelect,
   ZionSwitch,
@@ -36,6 +37,11 @@ const Start = () => {
   const changeCheckbox = (e: boolean) => {
     console.log(e, 'event ');
     setCheckbox(e);
+  };
+  const [tabValue, setTabValue] = useState<string>('one');
+
+  const handleTabChange = (event: React.SyntheticEvent, newValue: string) => {
+    setTabValue(newValue);
   };
 
   return (
@@ -120,6 +126,11 @@ const Start = () => {
           <ZionSwitch label="label" callback={(e) => setToggleSwitch(e)} isDisabled={false} isChecked={toggleSwitch} />
         </Box>
       </ZionModal>
+      <ZionTab
+        listTabsItem={['one', 'two', 'three']}
+        value={tabValue}
+        callback={handleTabChange}
+      />
     </Box>
   );
 };

@@ -8,6 +8,7 @@ import MainContainer from './lib/main-container';
 import CardWithTitle from './lib/card-with-title';
 import ZionCheckbox from './lib/checkbox';
 import ZionModal from './lib/modal';
+import ZionTab from './lib/zion-tab';
 import Footer from './lib/footer'
 import Sidebar from './lib/sidebar';
 export {
@@ -22,5 +23,6 @@ export {
   CardWithTitle,
   Sidebar,
   ZionModal,
+  ZionTab,
   Footer
 };

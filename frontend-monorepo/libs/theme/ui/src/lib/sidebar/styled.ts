@@ -20,7 +20,7 @@ export const UserShopContainer = styled(Box)<StylePropsUserShop>(({theme, isMini
   alignItems: 'center',
   border: '1px solid',
   borderColor: (theme.palette.secondary as ZionColor)['600'],
-  width: '250px',
+  width:isMiniSidebar ? '0' : '250px',
   transition: '0.1s all ease-out',
   opacity: isMiniSidebar ? '0' : 1
 }))
@@ -40,7 +40,7 @@ export const SidebarContent = styled(Box)<StyledPropsSidebarContent>(({theme, is
   overflowY: 'auto',
   overflowX: 'hidden',
   backgroundColor: (theme.palette.secondary as ZionColor)['300'],
-  transition: '0.3s all ease-in-out',
+  transition: '0.5s all ease-in-out',
   zIndex: 99,
   [theme.breakpoints.up('lg')]: {
     width: isMiniSidebar ? 61 : 320,
