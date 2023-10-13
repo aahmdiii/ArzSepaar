@@ -4,7 +4,7 @@ import { CustomSelectedSwitch } from './styled';
 import { FC } from 'react';
 import { ISwitch } from './model';
 
-const ZionSwitch: FC<ISwitch> = ({ label, callback, checked, disabled }) => {
+const ZionSwitch: FC<ISwitch> = ({ label, callback, isChecked, isDisabled }) => {
   return (
     <FormGroup>
       <FormControlLabel
@@ -14,8 +14,8 @@ const ZionSwitch: FC<ISwitch> = ({ label, callback, checked, disabled }) => {
           />
         }
         label={label}
-        checked={checked}
-        disabled={disabled}
+        checked={isChecked}
+        disabled={isDisabled}
       />
     </FormGroup>
   );

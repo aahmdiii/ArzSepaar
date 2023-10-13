@@ -1,31 +1,34 @@
-import React, { useState } from 'react';
+import React, {useState} from 'react';
 // import Checkbox from '@mui/material/Checkbox';
 import Button from '@mui/material/Button';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import {ZionColor} from '@mui/material/styles/createPalette';
 import ArrowLeft from '@new-zion/assets/svg/arrow-left.svg';
 import {
   CardWithTitle,
-  ZionSelect,
-  ZionSwitch,
   MainContainer,
   ResultFound,
   Search,
   ZionCheckbox,
   ZionModal,
+  ZionSelect,
+  ZionSwitch,
 } from '@new-zion/theme-ui';
 // import TextField from '@mui/material/TextField';
 // import Backward from '@new-zion/assets/png/backward.png';
-import { SidebarMenuList } from '@new-zion/theme-ui';
-import { useTranslation } from 'react-i18next';
-import {  } from '@new-zion/theme-ui';
+// import CheckIcon from '../../../../../../../libs/assets/src/svg/check-icon.svg';
+// import SquareIcon from '../../../../../../../libs/assets/src/svg/square-icon.svg';
+// import apiService from '@merchant/src/core/services';
+// import { useMutation } from '@tanstack/react-query';
+import {useTranslation} from 'react-i18next';
 
 const Start = () => {
   const { t } = useTranslation();
   const [checkDropDown, setCheckedDropDown] = useState<string>('value');
   const [checkbox, setCheckbox] = useState<boolean>(false);
   const [open, setOpen] = useState(false);
+  const [toggleSwitch, setToggleSwitch] = useState<boolean>(false);
   const changeSelect = (e: string) => {
     console.log(e, 'event ');
     setCheckedDropDown(e);
@@ -34,6 +37,7 @@ const Start = () => {
     console.log(e, 'event ');
     setCheckbox(e);
   };
+
   return (
     <Box>
       <Box my="2rem">
@@ -71,28 +75,22 @@ const Start = () => {
           variant={'filled'}
           callback={(event: boolean) => changeCheckbox(event)}
           label="Test"
-          checked={checkbox}
+          isChecked={checkbox}
         />
         <ZionCheckbox
           variant={'outlined'}
           callback={(event: boolean) => changeCheckbox(event)}
           label="Test"
-          checked={checkbox}
+          isChecked={checkbox}
         />
       </Box>
       <Box my={'2rem'}>
         <ResultFound applyLoading={false} totalCount={50} />
       </Box>
       <Box display="flex" gap={1} my={'2rem'}>
-        <ZionSwitch label="label" callback={(e) => console.log(e)} />
-        <ZionSwitch label="label" callback={(e) => console.log(e)} />
-        <ZionSwitch label="label" callback={(e) => console.log(e)} />
-        <ZionSwitch
-          label="label"
-          callback={(e) => console.log(e)}
-          checked
-          disabled
-        />
+        <ZionSwitch isChecked={toggleSwitch} isDisabled={false} label="label" callback={(e) => setToggleSwitch(e)} />
+        <ZionSwitch isChecked={false} isDisabled={true} label="label" callback={(e) => console.log(e)} />
+        <ZionSwitch isChecked isDisabled={true} label="label" callback={(e) => console.log(e)} />
       </Box>
       <Box my="2rem">
         <Search placeholder="search" />
@@ -110,7 +108,6 @@ const Start = () => {
           isImage
         />
       </Box>
-      <SidebarMenuList />
       <Button onClick={() => setOpen(true)}>open modal</Button>
       <ZionModal
         setOpen={setOpen}
@@ -120,7 +117,7 @@ const Start = () => {
         maxWidth="390px"
       >
         <Box>
-          <ZionSwitch label="label" callback={(e) => console.log(e)} />
+          <ZionSwitch label="label" callback={(e) => setToggleSwitch(e)} isDisabled={false} isChecked={toggleSwitch} />
         </Box>
       </ZionModal>
     </Box>

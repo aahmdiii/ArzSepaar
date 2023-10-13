@@ -7,8 +7,8 @@ import ResultFound from './lib/results-found';
 import MainContainer from './lib/main-container';
 import CardWithTitle from './lib/card-with-title';
 import ZionCheckbox from './lib/checkbox';
-import SidebarMenuList from './lib/sidebar';
 import ZionModal from './lib/modal';
+import Sidebar from './lib/sidebar';
 
 export {
   MuiTheme,
@@ -20,6 +20,6 @@ export {
   ResultFound,
   MainContainer,
   CardWithTitle,
-  SidebarMenuList,
+  Sidebar,
   ZionModal,
 };

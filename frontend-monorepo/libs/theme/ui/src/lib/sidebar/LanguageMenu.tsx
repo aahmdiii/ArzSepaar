@@ -1,0 +1,54 @@
+import Divider from '@mui/material/Divider';
+import {ButtonLanguage, LanguageItem} from './styled';
+import SvgIcon from '@mui/material/SvgIcon';
+import LanguageIcon from '@new-zion/assets/svg/language.svg';
+import Menu from '@mui/material/Menu';
+import {language} from '@merchant/src/core/constant/sidebar';
+import Typography from '@mui/material/Typography';
+import React, {FC, useState} from 'react';
+import {ILanguageMenu} from './model';
+
+
+export const LanguageMenu: FC<ILanguageMenu> = ({
+  miniSidebar
+}) => {
+  const [openMenuLang, setOpenMenuLang] = useState<null | HTMLElement>(null);
+  const openLanguageMenu = Boolean(openMenuLang);
+  const openListLanguage = (event: React.MouseEvent<HTMLButtonElement> | React.MouseEvent<HTMLOrSVGElement>) => {
+    setOpenMenuLang(event.currentTarget as HTMLElement);
+  };
+  const closeListLanguage = (e: string) => {
+    setOpenMenuLang(null);
+    console.log(e, 'target lang');
+  };
+  return (
+    <div>
+      <Divider/>
+      {miniSidebar ? (
+        <SvgIcon onClick={openListLanguage} sx={{ width: 24, height: 24, ml:3, mt: 2 }} >
+          <LanguageIcon />
+        </SvgIcon>
+      ) : (
+        <ButtonLanguage onClick={openListLanguage}>
+          English
+        </ButtonLanguage>
+      )}
+      <Menu
+        anchorEl={openMenuLang}
+        open={openLanguageMenu}
+        onClose={closeListLanguage}
+      >
+        {language.map((item) => (
+          <LanguageItem onClick={() => closeListLanguage(item.value)}>
+            <SvgIcon width={20} height={20}>
+              {item.icon}
+            </SvgIcon>
+            <Typography variant="smallBold" sx={{textTransform: 'capitalize'}}>
+              {item.value}
+            </Typography>
+          </LanguageItem>
+        ))}
+      </Menu>
+    </div>
+  )
+}

@@ -1,5 +1,10 @@
 import {styled} from '@mui/material/styles';
 import ListItemIcon from '@mui/material/ListItemIcon';
+import Box from '@mui/material/Box';
+import {ZionColor} from '@mui/material/styles/createPalette';
+import Button from '@mui/material/Button';
+import MenuItem from '@mui/material/MenuItem/MenuItem';
+import {StyledPropsSidebarContent, StylePropsUserShop} from './model';
 
 export const StyledNavItemIcon = styled(ListItemIcon)({
   minWidth: 40,
@@ -8,3 +13,57 @@ export const StyledNavItemIcon = styled(ListItemIcon)({
   color: 'inherit',
   display: 'flex',
 });
+
+export const UserShopContainer = styled(Box)<StylePropsUserShop>(({theme, isMiniSidebar, isMoreOne}) => ({
+  backgroundColor: theme.palette.secondary.main,
+  display: isMoreOne ? 'flex' : 'none',
+  alignItems: 'center',
+  border: '1px solid',
+  borderColor: (theme.palette.secondary as ZionColor)['600'],
+  width: '250px',
+  transition: '0.1s all ease-out',
+  opacity: isMiniSidebar ? '0' : 1
+}))
+
+
+export const SidebarContent = styled(Box)<StyledPropsSidebarContent>(({theme, isMiniSidebar, isOpenSidebar}) => ({
+  display: 'flex',
+  justifyContent: 'space-between',
+  flexDirection: 'column',
+  borderRight: '1px solid',
+  left: 0,
+  top: 0,
+  borderColor: (theme.palette.secondary as ZionColor)[600],
+  position: 'fixed',
+  height: '100vh',
+  width: '100%',
+  overflowY: 'auto',
+  overflowX: 'hidden',
+  backgroundColor: (theme.palette.secondary as ZionColor)['300'],
+  transition: '0.3s all ease-in-out',
+  zIndex: 99,
+  [theme.breakpoints.up('lg')]: {
+    width: isMiniSidebar ? 61 : 320,
+    left: '0 !important',
+  },
+  [theme.breakpoints.up('xs')]: {
+    left: isOpenSidebar ? '0' : '100%',
+  },
+
+}))
+
+export const ButtonLanguage = styled(Button)(({theme}) => ({
+  padding: 0,
+  marginLeft: 18,
+  border: '1px solid',
+  borderColor: (theme.palette.success as ZionColor)[600]
+}))
+
+
+export const LanguageItem = styled(MenuItem)(({theme}) => ({
+  display: 'flex',
+  alignItems: 'center',
+  gap: 2,
+  padding: 10,
+  cursor: 'pointer'
+}))

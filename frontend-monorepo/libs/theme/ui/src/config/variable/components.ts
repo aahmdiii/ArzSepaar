@@ -258,7 +258,7 @@ const components = (theme: Theme) => {
           textAlign: 'left',
           verticalAlign: 'middle',
           color: colors.primary.light,
-          padding: 14,
+          padding: '14px 0',
           '&.active': {
             color: colors.success[400],
             fontWeight: '600',

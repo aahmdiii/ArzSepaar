@@ -9,13 +9,13 @@ import SquareIcon from '@new-zion/assets/svg/square-icon.svg';
 import { ICheckBox } from './model';
 import Box from '@mui/material/Box';
 
-const FilledCheckbox = ({ checked, callback, label }: Pick<ICheckBox, 'checked' | 'callback' | 'label'>) => {
+const FilledCheckbox = ({ isChecked, callback, label }: Pick<ICheckBox, 'isChecked' | 'callback' | 'label'>) => {
   return (
     <Box>
       <FormControlLabel
         control={
           <Checkbox
-            checked={ checked }
+            checked={ isChecked }
             id={ `checkbox-${ label }` }
             name={ `checkbox-${ label }` }
             onChange={ (e) => callback((e.target as HTMLInputElement).checked) }
@@ -30,11 +30,11 @@ const FilledCheckbox = ({ checked, callback, label }: Pick<ICheckBox, 'checked' 
   );
 };
 
-const OutlinedCheckbox = ({ checked, callback, label }: Pick<ICheckBox, 'checked' | 'callback' | 'label'>) => {
+const OutlinedCheckbox = ({ isChecked, callback, label }: Pick<ICheckBox, 'isChecked' | 'callback' | 'label'>) => {
   return (
     <Box display={ 'flex' } alignItems={ 'center' }>
       <CheckBoxSquare
-        checked={ checked }
+        checked={ isChecked }
         name={ `checkbox-${ label }` }
         onChange={ (e) => callback((e.target as HTMLInputElement).checked) }
         disableRipple

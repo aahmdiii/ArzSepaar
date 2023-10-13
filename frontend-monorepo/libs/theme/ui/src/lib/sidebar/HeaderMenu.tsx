@@ -1,0 +1,24 @@
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+import HumberIcon from '@new-zion/assets/svg/menu-button-black.svg';
+import SvgIcon from '@mui/material/SvgIcon';
+import {FC} from 'react';
+
+export const HeaderMenu: FC<any> = ({callback}) => {
+  return (
+    <Box width='100%' padding={1} alignItems='center' justifyContent='space-between' position='absolute' top={0}
+      left={0} sx={{backgroundColor: '#F8FAFC', display: {lg: 'none', xs: 'flex'}}}>
+      <Box></Box>
+      <Box>
+        <Typography variant='xLargeMedium'>
+          DB Zion
+        </Typography>
+      </Box>
+      <Box marginTop={2} onClick={callback}>
+        <SvgIcon sx={{width: 40, height: 40}}>
+          <HumberIcon/>
+        </SvgIcon>
+      </Box>
+    </Box>
+  )
+}

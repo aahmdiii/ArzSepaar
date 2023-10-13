@@ -2,24 +2,23 @@ import MenuItem from '@mui/material/MenuItem';
 import ListItemText from '@mui/material/ListItemText';
 import {NavLink as RouterLink} from 'react-router-dom';
 import SvgIcon from '@mui/material/SvgIcon';
-import {FC, ReactNode} from 'react';
+import {FC} from 'react';
 import Box from '@mui/material/Box';
 import {StyledNavItemIcon} from './styled';
 import ListItemButton from '@mui/material/ListItemButton';
+import {INavItem, ISidebarMenuItem} from './model';
+import Typography from '@mui/material/Typography';
+import {useTranslation} from 'react-i18next';
 
-export interface INavItem {
-    path: string,
-    icon: ReactNode,
-    title: string
-}
-
-const NavItem: FC<INavItem> = ({path, icon, title}) => {
+export const NavItem: FC<INavItem> = ({path, icon, title}) => {
+  const {t} = useTranslation();
   return (
     <ListItemButton
       component={RouterLink}
       to={path}
       disableRipple
       alignItems="center"
+      sx={{ padding: '17px 0', '&:hover': {backgroundColor: 'transparent'}  }}
     >
       <StyledNavItemIcon>
         <SvgIcon>
@@ -28,21 +27,22 @@ const NavItem: FC<INavItem> = ({path, icon, title}) => {
       </StyledNavItemIcon>
       <ListItemText
         disableTypography
-        primary={title}
-      />
+      >
+        <Typography variant="largeMedium">
+
+          {t(`${title}`)}
+        </Typography>
+      </ListItemText>
     </ListItemButton>
   );
 }
 
-export interface ISidebarMenuItem {
-  listItem: INavItem[]
-}
 
-const SidebarMenuItem: FC<ISidebarMenuItem> = ({listItem}) => {
+const SidebarMenuItem: FC<ISidebarMenuItem> = ({menuItem}) => {
   return (
-    <MenuItem disableRipple>
+    <MenuItem disableRipple sx={{padding: '0'}}>
       <Box display="flex" flexDirection="column" width='100%'>
-        {listItem.map((items) => {
+        {menuItem.map((items) => {
           return <NavItem path={items.path} icon={items.icon} title={items.title}/>
         })}
       </Box>

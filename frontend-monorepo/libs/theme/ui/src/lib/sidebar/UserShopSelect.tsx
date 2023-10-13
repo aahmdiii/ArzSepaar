@@ -1,0 +1,27 @@
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+import {FC} from 'react';
+import {IUserShopSelect} from './model';
+import {UserShopContainer} from './styled';
+import {useTranslation} from 'react-i18next';
+
+export const UserShopSelect: FC<IUserShopSelect> = ({shopSelectData, isShow, isMoreOne}) => {
+  const {t} = useTranslation();
+  return (
+    <>
+      <UserShopContainer isMiniSidebar={isShow} isMoreOne={isMoreOne} padding={1} borderRadius={2} marginTop={8} gap={2} >
+        <Box border='1px solid' borderColor='secondary.600' borderRadius={1}>
+          <img src={shopSelectData['img']} alt="" width={40} height={40}/>
+        </Box>
+        <Box display="flex" flexDirection="column">
+          <Typography variant='smallMediumBold'>
+            {shopSelectData['title']}
+          </Typography>
+          <Typography color="success.400" variant="xxSmallMedium">
+            {t('sidebar.switchShop')}
+          </Typography>
+        </Box>
+      </UserShopContainer>
+    </>
+  )
+}
