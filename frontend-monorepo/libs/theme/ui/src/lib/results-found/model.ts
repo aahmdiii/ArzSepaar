@@ -1,5 +1,5 @@
-export interface IResultFoundProp {
-  applyLoading: boolean,
-  totalCount: number,
+export interface ISearchResult {
+  isLoading?: boolean,
+  totalCount?: number,
   closeFilter?: () => void,
 }

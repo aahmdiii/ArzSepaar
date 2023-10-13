@@ -5,7 +5,7 @@ import ZionSwitch from './lib/switch';
 import Search from './lib/search';
 import ResultFound from './lib/results-found';
 import MainContainer from './lib/main-container';
-import CardWithTitle from './lib/card-with-title';
+import CardWithTitle from './lib/zion-base-card';
 import ZionCheckbox from './lib/checkbox';
 import ZionModal from './lib/modal';
 import ZionTab from './lib/zion-tab';

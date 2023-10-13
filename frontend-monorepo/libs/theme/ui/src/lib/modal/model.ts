@@ -1,10 +1,10 @@
 import { ReactNode } from 'react';
 
 export interface IModal {
-  setOpen: (value: boolean) => void,
-  open: boolean,
+  setIsOpen: (value: boolean) => void,
+  isOpen: boolean,
   title?: string,
-  explanation?: string,
+  description?: string,
   children?: ReactNode,
   maxWidth?: string,
   minWidth?: string,

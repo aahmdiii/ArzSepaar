@@ -5,11 +5,11 @@ import TableBody from '@mui/material/TableBody';
 import HeaderListTable from './HeaderList';
 import { ITable } from './model';
 
-const TableList: FC<ITable> = ({ headerListLabel, children }) => {
+const TableList: FC<ITable> = ({ headerCells, children }) => {
   return (
     <TableContainer>
       <Table>
-        <HeaderListTable headLabel={headerListLabel} />
+        <HeaderListTable headerCells={headerCells} />
         <TableBody>{children}</TableBody>
       </Table>
     </TableContainer>

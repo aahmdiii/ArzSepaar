@@ -5,26 +5,26 @@ import Modal from '@mui/material/Modal';
 import {IModal} from './model';
 import {ZionColor} from '@mui/material/styles/createPalette';
 import {StyledModal} from './styled';
-import CloseIcon from '@new-zion/assets/svg/close-menu.svg';
+import CloseIcon from "@new-zion/assets/svg/close-menu.svg";
 import SvgIcon from '@mui/material/SvgIcon';
 import IconButton from '@mui/material/IconButton';
 
 const ZionModal: FC<IModal> = (
   {
-    setOpen,
-    open,
+    setIsOpen,
+    isOpen,
     title,
-    explanation,
+    description,
     children,
     maxWidth,
     minWidth,
   }
 ) => {
-  const handleClose = () => setOpen(false);
+  const handleClose = () => setIsOpen(false);
   return (
     <Box>
       <Modal
-        open={open}
+        open={isOpen}
         onClose={handleClose}
         disableRestoreFocus
       >
@@ -53,7 +53,7 @@ const ZionModal: FC<IModal> = (
             color={(theme) => (theme.palette.primary as ZionColor)['contrastText']}
             sx={{opacity: '0.6'}}
           >
-            {explanation}
+            {description}
           </Typography>
           <Box marginTop="10px">
             {children}

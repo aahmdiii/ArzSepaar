@@ -28,8 +28,8 @@ const Start = () => {
   const { t } = useTranslation();
   const [checkDropDown, setCheckedDropDown] = useState<string>('value');
   const [checkbox, setCheckbox] = useState<boolean>(false);
-  const [open, setOpen] = useState(false);
   const [toggleSwitch, setToggleSwitch] = useState<boolean>(false);
+  const [isOpen, setIsOpen] = useState(false);
   const changeSelect = (e: string) => {
     console.log(e, 'event ');
     setCheckedDropDown(e);
@@ -91,7 +91,7 @@ const Start = () => {
         />
       </Box>
       <Box my={'2rem'}>
-        <ResultFound applyLoading={false} totalCount={50} />
+        <ResultFound isLoading={false} totalCount={50} />
       </Box>
       <Box display="flex" gap={1} my={'2rem'}>
         <ZionSwitch isChecked={toggleSwitch} isDisabled={false} label="label" callback={(e) => setToggleSwitch(e)} />
@@ -108,18 +108,18 @@ const Start = () => {
       <Box my="2rem">
         <CardWithTitle
           title="Create payment link"
-          label="button"
-          explain="Here you can create a payment link and share it with your customer. This can be used in case they didn't pay enough by using regular payment tools."
-          helper="How to create payment link?"
-          isImage
+          labelButton="button"
+          description="Here you can create a payment link and share it with your customer. This can be used in case they didn't pay enough by using regular payment tools."
+          moreDescription="How to create payment link?"
+          isImage={false}
         />
       </Box>
-      <Button onClick={() => setOpen(true)}>open modal</Button>
+      <Button onClick={() => setIsOpen(true)}>open modal</Button>
       <ZionModal
-        setOpen={setOpen}
-        open={open}
+        setIsOpen={setIsOpen}
+        isOpen={isOpen}
         title="Attention!"
-        explanation="You are going to remove your link. This actin can not be undone."
+        description="You are going to remove your link. This actin can not be undone."
         maxWidth="390px"
       >
         <Box>

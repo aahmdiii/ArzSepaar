@@ -6,12 +6,12 @@ import IconButton from '@mui/material/IconButton';
 import SvgIcon from '@mui/material/SvgIcon';
 import {FC} from 'react';
 import {ZionColor} from '@mui/material/styles/createPalette';
-import {IResultFoundProp} from './model';
+import {ISearchResult} from './model';
 import useTheme from '@mui/material/styles/useTheme';
 import CloseIcon from '@new-zion/assets/svg/close-menu.svg';
 
-const ResultFound: FC<IResultFoundProp> = ({
-  applyLoading,
+const ResultFound: FC<ISearchResult> = ({
+  isLoading,
   totalCount,
   closeFilter,
 }) => {
@@ -20,7 +20,7 @@ const ResultFound: FC<IResultFoundProp> = ({
     <StyledResult>
       <Typography variant="xxSmallSemiBold">Results found:</Typography>
       &nbsp;
-      {applyLoading ? (
+      {isLoading ? (
         <CircularProgress color="inherit" size={15}/>
       ) : (
         <Typography variant="xxSmallSemiBold">{totalCount}</Typography>

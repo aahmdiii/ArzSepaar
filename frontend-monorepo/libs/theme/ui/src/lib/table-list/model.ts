@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 
-export interface IHeadCell {
+export interface IHeaderCell {
   id: string;
   label: string;
   textAlign: 'center' | 'left' | 'right' | 'justify' | 'inherit' | undefined,
@@ -8,10 +8,9 @@ export interface IHeadCell {
 
 export interface ITable {
   children?: ReactNode,
-  headerListLabel: IHeadCell[],
+  headerCells: IHeaderCell[],
 }
 
 export interface IHeader {
-  headLabel: IHeadCell[],
+  headerCells: IHeaderCell[],
 }
-

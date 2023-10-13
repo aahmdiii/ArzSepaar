@@ -6,18 +6,18 @@ import { ICardWithTitleProp } from './model';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import Button from '@mui/material/Button';
 
-const CardWithTitle: FC<ICardWithTitleProp> = ({
+const ZionBaseCard: FC<ICardWithTitleProp> = ({
   title,
-  label,
-  explain,
-  helper,
+  labelButton,
+  description,
+  moreDescription,
   children,
   isImage,
 }) => {
   const WithImage = () => {
     return (
       <Button sx={{ marginTop: 0 }} variant="contained" size="small">
-        <Typography variant="smallMedium">{label}</Typography>
+        <Typography variant="smallMedium">{labelButton}</Typography>
       </Button>
     );
   };
@@ -50,13 +50,13 @@ const CardWithTitle: FC<ICardWithTitleProp> = ({
                 (theme.palette.primary as ZionColor)['contrastText']
               }
             >
-              {explain}
+              {description}
               <Typography
                 variant="smallSemiBold"
                 color={(theme) => (theme.palette.success as ZionColor)['400']}
               >
                 &nbsp;
-                {helper}
+                {moreDescription}
               </Typography>
             </Typography>
           </Box>
@@ -68,4 +68,4 @@ const CardWithTitle: FC<ICardWithTitleProp> = ({
   );
 };
 
-export default CardWithTitle;
+export default ZionBaseCard;
