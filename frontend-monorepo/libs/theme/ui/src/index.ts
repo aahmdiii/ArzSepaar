@@ -11,6 +11,7 @@ import ZionModal from './lib/modal';
 import ZionTab from './lib/zion-tab';
 import Footer from './lib/footer';
 import Sidebar from './lib/sidebar';
+import SuccessAlert from './lib/alert';
 import FilterContainer from './lib/filter-container';
 
 export {
@@ -27,5 +28,6 @@ export {
   ZionModal,
   ZionTab,
   Footer,
+  SuccessAlert,
   FilterContainer,
 };

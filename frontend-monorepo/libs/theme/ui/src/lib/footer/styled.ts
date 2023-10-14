@@ -23,6 +23,7 @@ export const ContainerBox = styled(Box)(({theme}) => ({
   borderColor: (theme.palette.secondary as ZionColor)[600],
   [theme.breakpoints.up('md')]: {
     flexDirection: 'row',
+    padding: '20px 75px',
     justifyContent: 'space-between',
     alignItems: 'center'
   },

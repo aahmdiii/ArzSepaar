@@ -1,6 +1,5 @@
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import Divider from '@mui/material/Divider';
 import {useTranslation} from 'react-i18next';
 import {ContainerBox, IconFooterBox} from './styled';
 import {footerICon, footerText} from '@merchant/src/core/constant/footer';
@@ -21,7 +20,7 @@ export const Footer = () => {
             return <Typography variant="xxSmallMedium" color='tertiary.100'>{t(item.title)}</Typography>
           })}
         </Box>
-        <Box display="flex">
+        <Box display="flex" gap={1}>
           {footerICon.map((item) => (
             <IconFooterBox display="flex" alignItems="center">
               {item.icon}

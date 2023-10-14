@@ -16,11 +16,12 @@ import {
   ZionModal,
   WidgetCard,
   ZionSelect,
-  ZionSwitch,
+  ZionSwitch, SuccessAlert,
 } from '@new-zion/theme-ui';
 // import TextField from '@mui/material/TextField';
 // import Backward from '@new-zion/assets/png/backward.png';
 import { useTranslation } from 'react-i18next';
+import {toastShowMessage} from '@merchant/src/core/helper/toast';
 
 const Start = () => {
   const { t } = useTranslation();
@@ -41,6 +42,10 @@ const Start = () => {
   const handleTabChange = (event: React.SyntheticEvent, newValue: string) => {
     setTabValue(newValue);
   };
+
+  const errorHandler = (isStatus: boolean) => {
+    toastShowMessage('message', isStatus);
+  }
 
   return (
     <Box>
@@ -148,6 +153,11 @@ const Start = () => {
         value={tabValue}
         callback={handleTabChange}
       />
+      <Button onClick={() => errorHandler(false)}>Error</Button>
+      <Button onClick={() => errorHandler(true)}>Success</Button>
+      <SuccessAlert>
+        Success Alert
+      </SuccessAlert>
     </Box>
   );
 };
