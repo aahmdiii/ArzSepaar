@@ -69,7 +69,7 @@ INSTALLED_APPS = [
     "health_check.contrib.migrations",
     "health_check.contrib.psutil",
     "health_check.contrib.rabbitmq",
-    "django_db_views",
+    "view_table",
     "allauth",
     "allauth.account",
 ]

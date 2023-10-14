@@ -57,9 +57,9 @@ from django.db.models.expressions import CombinedExpression
 from django.db.models.functions import Coalesce, Lower, Trunc
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
-from django_db_views.db_view import DBView
 from rest_framework.authtoken.models import Token
 from rest_framework.exceptions import ValidationError
+from view_table.models import ViewTable
 
 from backend.clients.binance import AsyncBinanceClient, BinanceClient
 from backend.clients.blockchain import AsyncBlockchainClient, BlockchainClient
@@ -3043,7 +3043,7 @@ class InternalTransaction(BaseAbstractModel):
 # region views
 
 
-class DailyCurrencyDepositDBView(DBView):
+class DailyCurrencyDepositDBView(ViewTable):
     created_at: DateField[datetime] = DateField(primary_key=True)
     currency_name: CharField[str] = CharField()
     shop: ForeignKey[Shop] = ForeignKey(
@@ -3059,8 +3059,8 @@ class DailyCurrencyDepositDBView(DBView):
         decimal_places=CRYPTO_DECIMAL_PLACES,
     )
 
-    @staticmethod
-    def view_definition():
+    @classmethod
+    def get_query(cls):
         internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
             type=InternalTransaction.Type.Deposit,
             transaction_request__payment__isnull=False,
@@ -3082,9 +3082,6 @@ class DailyCurrencyDepositDBView(DBView):
         ).order_by("-created_at")
 
         return connection.cursor().mogrify(*internal_txs.query.sql_with_params()).decode()
-
-    class Meta:
-        managed = False
 
     @staticmethod
     def currencies_shares(queryset: QuerySet) -> QuerySet:
@@ -3109,7 +3106,7 @@ class DailyCurrencyDepositDBView(DBView):
         return result
 
 
-class DailyDepositDBView(DBView):
+class DailyDepositDBView(ViewTable):
     created_at: DateField[datetime] = DateField(primary_key=True)
     shop: ForeignKey[Shop] = ForeignKey(
         Shop,
@@ -3124,8 +3121,8 @@ class DailyDepositDBView(DBView):
         decimal_places=PRICE_DECIMALS,
     )
 
-    @staticmethod
-    def view_definition():
+    @classmethod
+    def get_query(cls):
         internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
             type=InternalTransaction.Type.Deposit,
             transaction_request__payment__isnull=False,
@@ -3146,11 +3143,8 @@ class DailyDepositDBView(DBView):
 
         return connection.cursor().mogrify(*internal_txs.query.sql_with_params()).decode()
 
-    class Meta:
-        managed = False
 
-
-class MonthlyDepositDBView(DBView):
+class MonthlyDepositDBView(ViewTable):
     created_at: DateField[datetime] = DateField(primary_key=True)
     shop: ForeignKey[Shop] = ForeignKey(
         Shop,
@@ -3165,8 +3159,8 @@ class MonthlyDepositDBView(DBView):
         decimal_places=PRICE_DECIMALS,
     )
 
-    @staticmethod
-    def view_definition():
+    @classmethod
+    def get_query(cls):
         internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
             type=InternalTransaction.Type.Deposit,
             transaction_request__payment__isnull=False,
@@ -3187,11 +3181,8 @@ class MonthlyDepositDBView(DBView):
 
         return connection.cursor().mogrify(*internal_txs.query.sql_with_params()).decode()
 
-    class Meta:
-        managed = False
 
-
-class AffiliateDepositsDBView(DBView):
+class AffiliateDepositsDBView(ViewTable):
     created_at: DateField[datetime] = DateField(primary_key=True)
     shop: ForeignKey[shop] = ForeignKey(
         Shop,
@@ -3209,8 +3200,8 @@ class AffiliateDepositsDBView(DBView):
     email: CharField[str] = CharField()
     level: SmallIntegerField[int] = SmallIntegerField()
 
-    @staticmethod
-    def view_definition():
+    @classmethod
+    def get_query(cls):
         internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
             type=InternalTransaction.Type.Affiliate,
         ).annotate(
@@ -3230,11 +3221,8 @@ class AffiliateDepositsDBView(DBView):
 
         return connection.cursor().mogrify(*internal_txs.query.sql_with_params()).decode()
 
-    class Meta:
-        managed = False
 
-
-class AffiliateReferralDBView(DBView):
+class AffiliateReferralDBView(ViewTable):
     shop: OneToOneField[Shop] = OneToOneField(
         Shop,
         on_delete=RESTRICT,
@@ -3252,8 +3240,8 @@ class AffiliateReferralDBView(DBView):
     email: CharField[str] = CharField()
     level: SmallIntegerField[int] = SmallIntegerField()
 
-    @staticmethod
-    def view_definition():
+    @classmethod
+    def get_query(cls):
         internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
             type=InternalTransaction.Type.Affiliate,
         ).annotate(
@@ -3275,7 +3263,5 @@ class AffiliateReferralDBView(DBView):
 
         return connection.cursor().mogrify(*result.query.sql_with_params()).decode()
 
-    class Meta:
-        managed = False
 
 # endregion
