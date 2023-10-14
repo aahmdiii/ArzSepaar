@@ -11,6 +11,7 @@ import ZionModal from './lib/modal';
 import ZionTab from './lib/zion-tab';
 import Footer from './lib/footer';
 import Sidebar from './lib/sidebar';
+import FilterContainer from './lib/filter-container';
 
 export {
   MuiTheme,
@@ -26,4 +27,5 @@ export {
   ZionModal,
   ZionTab,
   Footer,
+  FilterContainer,
 };

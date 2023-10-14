@@ -10,8 +10,7 @@ export interface IFilterContainer {
   totalCount?: number,
   isLoadingExcel?: boolean,
   dataForDownload?: () => void,
-  dataForDownloadPdf?: () => void,
+  dataForDownloadPdf?: any,
   isLoadingPdf?: boolean,
   isLoading?: boolean,
-  applyLoading?: boolean,
 }

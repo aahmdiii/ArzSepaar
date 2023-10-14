@@ -1,7 +1,12 @@
 {
   "global": {
     "title": "en",
-    "welcome": "welcome"
+    "welcome": "welcome",
+    "downloadExcel": "Download Excel",
+    "downloadPDF": "Download PDF",
+    "export": "Export",
+    "openFilter": "Open Filter",
+    "apply": "Apply"
   },
   "sidebar": {
     "start": "Start",

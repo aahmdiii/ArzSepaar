@@ -1,35 +1,35 @@
-import React, { useState, FC } from 'react';
-import { useTranslation } from 'react-i18next';
-import Accordion from '@mui/material/Accordion';
+import {useState, FC} from 'react';
+import {useTranslation} from 'react-i18next';
 import AccordionDetails from '@mui/material/AccordionDetails';
 import AccordionSummary from '@mui/material/AccordionSummary';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Menu from '@mui/material/Menu';
-// import MenuItem from '@mui/material/MenuItem';
+import MenuItem from '@mui/material/MenuItem';
 import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
-import { ResultSearch } from '@new-zion/theme-ui';
-import { IFilterContainer } from './model';
-import ZionModal from '../modal';
+import {ResultSearch} from '@new-zion/theme-ui';
+import {IFilterContainer} from './model';
+import ExportPdf from '../export-pdf';
+import ExportExcel from '../export-excel';
+import {ZionAccordion} from './styled';
 
 const FilterContainer: FC<IFilterContainer> = ({
   children,
   apply,
-  // fileName,
-  // dataExportExcel,
-  // dataExportPdf,
+  fileName,
+  dataExportExcel,
+  dataExportPdf,
   closeFilter,
   totalCount,
-  // isLoadingExcel,
-  // dataForDownload,
-  // dataForDownloadPdf,
-  // isLoadingPdf,
-  applyLoading,
+  isLoadingExcel,
+  dataForDownload,
+  dataForDownloadPdf,
+  isLoadingPdf,
+  isLoading,
 }) => {
-  const { t } = useTranslation();
+  const {t} = useTranslation();
   const [openMenu, setOpenMenu] = useState(null);
-
   const openExport = (event: any) => {
     setOpenMenu(event.currentTarget);
   };
@@ -39,17 +39,8 @@ const FilterContainer: FC<IFilterContainer> = ({
   };
 
   return (
-    <div>
-      <Accordion
-        sx={{
-          boxShadow: '0 0 0',
-          borderWidth: '0 0 1px 0',
-          borderColor: '#e5e7eb',
-          borderStyle: 'solid',
-          color: '#65b567',
-          padding: '0 5px',
-        }}
-      >
+    <Box>
+      <ZionAccordion>
         <AccordionSummary aria-controls="panel1a-content" id="panel1a-header">
           <Typography variant="smallMediumSemiBold">
             {t('global.openFilter')}
@@ -58,25 +49,22 @@ const FilterContainer: FC<IFilterContainer> = ({
         <AccordionDetails>
           {children}
           <Box
-            sx={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              width: '100%',
-              alignItems: 'center',
-            }}
+            display="flex"
+            justifyContent="space-between"
+            width="100%"
           >
-            <div>
-              <Box style={{ display: 'flex' }} gap={1}>
+            <Box display='flex' alignItems="center">
+              <Box display="flex" gap={1}>
                 <Button
                   variant="outlined"
                   onClick={apply}
                   id="apply"
-                  disabled={applyLoading}
+                  disabled={isLoading}
                 >
-                  {applyLoading ? (
-                    <CircularProgress color="inherit" size={25} />
+                  {isLoading ? (
+                    <CircularProgress color="inherit" size={25}/>
                   ) : (
-                    <Typography variant="smallMedium">
+                    <Typography variant="small">
                       {t('global.apply')}
                     </Typography>
                   )}
@@ -84,44 +72,45 @@ const FilterContainer: FC<IFilterContainer> = ({
                 <Button
                   variant="text"
                   onClick={openExport}
-                  style={{ border: 'none' }}
+                  style={{border: 'none'}}
                 >
-                  {t('global.export')}
+                  <Typography variant="small">
+                    {t('global.export')}
+                  </Typography>
                 </Button>
                 <Menu
                   anchorEl={openMenu}
                   open={Boolean(openMenu)}
                   onClose={closeExport}
                 >
-                  {/* <MenuItem>*/}
-                  {/*  <ExportExcel*/}
-                  {/*    fileName={fileName}*/}
-                  {/*    clickForDownload={() => dataExportExcel}*/}
-                  {/*    dataForDownload={dataForDownload}*/}
-                  {/*    loadingDownload={isLoadingExcel}*/}
-                  {/*    apply={apply}*/}
-                  {/*  />*/}
-                  {/* </MenuItem>*/}
-                  {/* <MenuItem>*/}
-                  {/*  <ExportPdf*/}
-                  {/*    fileName={fileName}*/}
-                  {/*    clickForDownload={() => dataExportPdf}*/}
-                  {/*    dataForDownload={dataForDownloadPdf}*/}
-                  {/*    loadingDownload={isLoadingPdf}*/}
-                  {/*    apply={apply}*/}
-                  {/*  />*/}
-                  {/* </MenuItem>*/}
+                  <MenuItem>
+                    <ExportExcel
+                      fileName={fileName}
+                      clickForDownload={() => dataExportExcel}
+                      dataForDownload={dataForDownload}
+                      isLoading={isLoadingExcel}
+                      apply={apply}
+                    />
+                  </MenuItem>
+                  <MenuItem>
+                    <ExportPdf
+                      fileName={fileName}
+                      clickForDownload={() => dataExportPdf}
+                      dataForDownload={dataForDownloadPdf}
+                      isLoading={isLoadingPdf}
+                      apply={apply}
+                    />
+                  </MenuItem>
                 </Menu>
               </Box>
-            </div>
-            <Box>
-              <ResultSearch totalCount={totalCount} closeFilter={closeFilter} />
+            </Box>
+            <Box display='flex' alignItems="end">
+              <ResultSearch totalCount={totalCount} closeFilter={closeFilter}/>
             </Box>
           </Box>
         </AccordionDetails>
-      </Accordion>
-    </div>
+      </ZionAccordion>
+    </Box>
   );
 };
-FilterContainer.displayName = 'FilterContainer';
 export default FilterContainer;

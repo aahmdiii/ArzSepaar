@@ -8,6 +8,8 @@ import {
   decrement,
   increment,
 } from '@merchant/src/core/store/features/counter/counterSlice';
+import {FilterContainer, Search} from "@new-zion/theme-ui";
+import React from "react";
 
 const Wallet = () => {
   const count = useSelector((state: RootState) => state.counter.value);
@@ -20,6 +22,9 @@ const Wallet = () => {
         <Typography variant="xLarge">{count}</Typography>
         <Button onClick={() => dispatch(decrement())}>Decrement</Button>
       </Stack>
+      <FilterContainer>
+        <Search placeholder='hi' />
+      </FilterContainer>
     </Box>
   );
 };
