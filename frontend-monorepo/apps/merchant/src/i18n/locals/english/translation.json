@@ -14,5 +14,13 @@
     "account": "Account",
     "logout": "Logout",
     "switchShop": "Switch Shop"
+  },
+  "footer": {
+    "commission": "commission",
+    "referral": "Referral program",
+    "privacy": "Privacy policy",
+    "terms": "Terms of use",
+    "about": "About us",
+    "help": "Help"
   }
 }
