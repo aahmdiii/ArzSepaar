@@ -19,12 +19,6 @@ class UserRegisterForm(UserCreationForm):
         },
     )
 
-    def clean_email(self):
-        email = self.cleaned_data.get("email")
-        if get_user_model().objects.filter(email=email).exists():
-            raise ValidationError("email already exists.")
-        return email
-
     def clean_phone(self):
         phone = self.cleaned_data.get("phone")
         if get_user_model().objects.filter(phone=phone).exists():
