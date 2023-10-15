@@ -1,5 +1,6 @@
 import React, { useState, FC } from 'react';
 import InputAdornment from '@mui/material/InputAdornment';
+// @ts-ignore
 import SearchIcon from '@new-zion/assets/svg/search.svg';
 import SvgIcon from '@mui/material/SvgIcon';
 import { StyledContainer, StyledTextField } from './styled';

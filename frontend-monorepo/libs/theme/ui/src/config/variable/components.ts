@@ -284,6 +284,19 @@ const components = (theme: Theme) => {
         }
       }
     },
+    MuiTooltip: {
+      styleOverrides: {
+        tooltip: {
+          backgroundColor: colors.primary['dark'],
+          padding: '10px 20px 1px 20px',
+          borderRadius: '4px',
+          width: '220px',
+        },
+        arrow: {
+          color: colors.primary['dark'],
+        }
+      }
+    }
   };
 };
 

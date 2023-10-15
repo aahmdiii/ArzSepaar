@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" style="margin: auto 0;" height="24px" viewBox="0 0 60 60">
-  <g transform="translate(-116 -326)">
-    <path d="M57,139.54a30,30,0,1,0-30-30A30,30,0,0,0,57,139.54Z" transform="translate(89 246.46)" fill="#fff"/>
-    <g transform="translate(436.869 -452.789) rotate(45)">
-      <rect width="9.14" height="35.153" transform="translate(361.655 760)" fill="#f0b90b"/>
-      <rect width="9.14" height="35.153" transform="translate(374.31 760)" fill="#f0b90b"/>
-      <rect width="9.14" height="22.498" transform="translate(349 760)" fill="#f0b90b"/>
-      <rect width="9.14" height="9.14" transform="translate(349 786.013)" fill="#f0b90b"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 70 82">
+  <g id="busd" transform="translate(-116 -326)">
+    <path id="Path_4233" d="M57,139.54a30,30,0,1,0-30-30A30,30,0,0,0,57,139.54Z" transform="translate(89 246.46)" fill="#fff"/>
+    <g id="Group_8512" transform="translate(436.869 -452.789) rotate(45)">
+      <rect id="Rectangle_2647" width="9.14" height="35.153" transform="translate(361.655 760)" fill="#f0b90b"/>
+      <rect id="Rectangle_2648" width="9.14" height="35.153" transform="translate(374.31 760)" fill="#f0b90b"/>
+      <rect id="Rectangle_2649" width="9.14" height="22.498" transform="translate(349 760)" fill="#f0b90b"/>
+      <rect id="Rectangle_2650" width="9.14" height="9.14" transform="translate(349 786.013)" fill="#f0b90b"/>
     </g>
   </g>
 </svg>

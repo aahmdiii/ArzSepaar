@@ -12,7 +12,6 @@ export default defineConfig({
     port: 4200,
     host: 'localhost',
     fs: {
-      // اضافه کردن مسیرهای مجاز برای استفاده در Vite
       allow: ['../../libs/assets/src'],
     },
   },

@@ -13,6 +13,7 @@ import Footer from './lib/footer';
 import Sidebar from './lib/sidebar';
 import SuccessAlert from './lib/alert';
 import FilterContainer from './lib/filter-container';
+import BoxMultiPercentage from './lib/box-multi-percentage';
 import AlertBox from './lib/alert-box';
 
 export {
@@ -31,5 +32,6 @@ export {
   Footer,
   SuccessAlert,
   FilterContainer,
+  BoxMultiPercentage,
   AlertBox
 };

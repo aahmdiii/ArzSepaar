@@ -8,6 +8,7 @@ import {FC} from 'react';
 import {ZionColor} from '@mui/material/styles/createPalette';
 import {ISearchResult} from './model';
 import useTheme from '@mui/material/styles/useTheme';
+// @ts-ignore
 import CloseIcon from '@new-zion/assets/svg/close-menu.svg';
 
 const ResultSearch: FC<ISearchResult> = ({
