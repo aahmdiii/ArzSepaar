@@ -20,8 +20,7 @@ RUN yarn run build
 FROM nginx:1.24.0-alpine3.17-slim
 
 # remove default nginx index page
-RUN rm /etc/nginx/conf.d/default.conf
-RUN rm -rf /usr/share/nginx/html/*
+RUN rm -rf /etc/nginx/conf.d/default.conf /usr/share/nginx/html/*
 
 COPY nginx/default.conf /etc/nginx/conf.d/default.conf
 
