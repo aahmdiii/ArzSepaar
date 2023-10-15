@@ -38,7 +38,7 @@ kombu = "^5.3.1"
 pytz = "^2023.3"
 coreapi = "^2.3.3"
 pyyaml = "^6.0"
-cryptography = {extras = ["ssh"], version = "^41.0.4"}
+cryptography = { extras = ["ssh"], version = "^41.0.4" }
 django-view-table = "^1.0.1"
 drf-spectacular = "^0.26.5"
 
@@ -55,6 +55,59 @@ pytest = "^7.4.0"
 
 [tool.ruff]
 line-length = 80
+select = [
+    "F",
+    "E",
+    "W",
+    "C90",
+    "I",
+    "N",
+    "D",
+    "UP",
+    "YTT",
+    "ANN",
+    "S",
+    "BLE",
+    "FBT",
+    "B",
+    "A",
+    "COM",
+    "C4",
+    "DTZ",
+    "T10",
+    "DJ",
+    "EM",
+    "EXE",
+    "ISC",
+    "ICN",
+    "G",
+    "INP",
+    "PIE",
+    "T20",
+    "PYI",
+    "PT",
+    "Q",
+    "RSE",
+    "RET",
+    "SLF",
+    "SIM",
+    "TID",
+    "TCH",
+    "ARG",
+    "PTH",
+    "ERA",
+    "PD",
+    "PGH",
+    "PL",
+    "PLC",
+    "PLE",
+    "PLR",
+    "PLW",
+    "TRY",
+    "NPY",
+    "RUF",
+]
+ignore = ["D212", "D203"]
 
 [tool.ruff.isort]
 force-wrap-aliases = true
