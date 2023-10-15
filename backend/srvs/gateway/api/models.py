@@ -60,6 +60,7 @@ from django.utils import timezone
 from rest_framework.authtoken.models import Token
 from rest_framework.exceptions import ValidationError
 from view_table.models import ViewTable
+from phonenumber_field.modelfields import PhoneNumberField
 
 from backend.clients.binance import AsyncBinanceClient, BinanceClient
 from backend.clients.blockchain import AsyncBlockchainClient, BlockchainClient
@@ -249,9 +250,7 @@ class User(AbstractUser):
         max_length=255,
         unique=True,
     )
-    phone: BigIntegerField = BigIntegerField(
-        null=True, validators=[MaxValueValidator(1e16), MinValueValidator(1)],
-    )
+    phone: PhoneNumberField = PhoneNumberField(null=True)
     allowed_ip: CharField = CharField(max_length=39, null=True)
     company: CharField = CharField(max_length=50, null=False, default="")
     referral_link: ForeignKey[ReferralLink] = ForeignKey(

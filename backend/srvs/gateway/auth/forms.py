@@ -4,12 +4,13 @@ from django import forms
 from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.core.exceptions import ValidationError
+from phonenumber_field.formfields import PhoneNumberField
 
 from backend.srvs.gateway.api.models import ReferralLink
 
 
 class UserRegisterForm(UserCreationForm):
-    phone = forms.CharField(max_length=15)
+    phone = PhoneNumberField()
     shop = forms.CharField(max_length=20)
     captcha = ReCaptchaField(widget=ReCaptchaV2Checkbox)
     referral = forms.UUIDField(

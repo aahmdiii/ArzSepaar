@@ -41,6 +41,7 @@ pyyaml = "^6.0"
 cryptography = { extras = ["ssh"], version = "^41.0.4" }
 django-view-table = "^1.0.1"
 drf-spectacular = "^0.26.5"
+django-phonenumber-field = { extras = ["phonenumbers"], version = "^7.2.0" }
 
 [tool.poetry.group.dev.dependencies]
 django-stubs = "^1.16.0"

@@ -72,6 +72,7 @@ INSTALLED_APPS = [
     "view_table",
     "allauth",
     "allauth.account",
+    "phonenumber_field",
 ]
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
