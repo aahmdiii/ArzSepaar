@@ -6,7 +6,11 @@
     "downloadPDF": "Download PDF",
     "export": "Export",
     "openFilter": "Open Filter",
-    "apply": "Apply"
+    "apply": "Apply",
+    "yourName": "Your name",
+    "phoneNumber": "Phone number",
+    "send": "send",
+    "download": "Download"
   },
   "sidebar": {
     "start": "Start",
@@ -19,6 +23,42 @@
     "account": "Account",
     "logout": "Logout",
     "switchShop": "Switch Shop"
+  },
+  "start": {
+    "welcome": "Welcome to Zion",
+    "textWelcome": "Thank you for choosing Zion as your digital bank. Receiving payments with Zion will become much easier. Watch our video to learn about all the features you'll be able to use for your business.",
+    "startReceivingTitle": "Start receiving payments in cryptocurrencies today",
+    "cryptocurrenciesAvailable": "cryptocurrencies available",
+    "commission": "commission for each transaction",
+    "all": "All",
+    "useFull": "useful features",
+    "youNeed": "you need",
+    "personalManager": "Personal manager and",
+    "support": "support",
+    "featureQuestion": "Enjoy this great deal — 0% commission for the first 3 months",
+    "featureQuestion1": "Already using another service to receive payments?",
+    "featureTitle": "Just learn about Zion, test all our features, try to use it for your shop and pay nothing",
+    "featureTitle1": "Okay, we will make commission at Zion 50% less than you current crypto acquiring",
+    "contactUs": "Contact us",
+    "contactUsDescription": "Still have some questions? Contact us by a mail, messenger or send us a request and we will call you back",
+    "sendRequest": "Send request",
+    "learnMore": "Learn more about ZION",
+    "learnQuestion": "When can I start receiving payments?",
+    "learnQuestion1": "I already use another crypto acquiring. Why should I switch to Zion?",
+    "learnQuestion2": "Is Zion secure?",
+    "learnQuestion3": "When can I withdraw my money?",
+    "moreQuestion": "More question",
+    "startReceiving": "How to start receiving payments",
+    "startReceivingDescription": "Use our documentation to integrate Zion into your website",
+    "apiDocumentation": "API documentation",
+    "seeDoc": "See Documentation",
+    "otherOptions": "Other options",
+    "learn": {
+      "question": "When can I start receiving payments?",
+      "question1": "I already use another crypto acquiring. Why should I switch to Zion?",
+      "question2": "Is Zion secure?",
+      "question3": "When can I withdraw my money?"
+    }
   },
   "footer": {
     "commission": "commission",

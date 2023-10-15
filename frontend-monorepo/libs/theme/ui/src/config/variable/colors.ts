@@ -39,7 +39,7 @@ const colors = {
     600: '#65b5677f',
   },
   info: {
-    main: '#1976d2',
+    main: '#F5F2FF',
   },
   error: {
     main: '#F43F5E',

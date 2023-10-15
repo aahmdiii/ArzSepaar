@@ -13,6 +13,7 @@ import Footer from './lib/footer';
 import Sidebar from './lib/sidebar';
 import SuccessAlert from './lib/alert';
 import FilterContainer from './lib/filter-container';
+import AlertBox from './lib/alert-box';
 
 export {
   MuiTheme,
@@ -30,4 +31,5 @@ export {
   Footer,
   SuccessAlert,
   FilterContainer,
+  AlertBox
 };

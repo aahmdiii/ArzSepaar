@@ -46,7 +46,7 @@ const Sidebar = () => {
             <Typography variant={isMiniSidebar ? 'medium' : 'xxLargeMedium'} fontWeight={800}>
               Zion
             </Typography>
-            <SvgIcon sx={{display: {xs: 'block', lg: 'none'}, marginRight: 4}}
+            <SvgIcon sx={{display: {xs: 'block', md: 'none'}, marginRight: 4}}
               onClick={() => setIsOpenSidebar(!isOpenSidebar)}>
               <IconClose/>
             </SvgIcon>

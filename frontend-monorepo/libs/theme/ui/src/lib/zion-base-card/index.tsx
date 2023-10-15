@@ -1,10 +1,12 @@
-import React, { FC } from 'react';
+import React, {FC} from 'react';
 import MainContainer from '../main-container';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import { IZionBaseCardProp } from './model';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import {IZionBaseCardProp} from './model';
+import {ZionColor} from '@mui/material/styles/createPalette';
 import Button from '@mui/material/Button';
+import {useTranslation} from 'react-i18next';
+import Divider from '@mui/material/Divider';
 
 const ZionBaseCard: FC<IZionBaseCardProp> = ({
   title,
@@ -16,15 +18,15 @@ const ZionBaseCard: FC<IZionBaseCardProp> = ({
 }) => {
   const WithImage = () => {
     return (
-      <Button sx={{ marginTop: 0 }} variant="contained" size="small">
+      <Button sx={{marginTop: 0}} variant="contained" size="small">
         <Typography variant="smallMedium">{labelButton}</Typography>
       </Button>
     );
   };
-
+  const {t} = useTranslation();
   return (
     <MainContainer>
-      <Box display="flex">
+      <Box display="flex" paddingX="20px" paddingY="15px">
         <Box>
           <Box display="flex" justifyContent="space-between">
             <Box>
@@ -32,36 +34,42 @@ const ZionBaseCard: FC<IZionBaseCardProp> = ({
                 variant="xLarge"
                 color={(theme) => (theme.palette.primary as ZionColor)['dark']}
               >
-                {title}
+                {title && t(title)}
               </Typography>
             </Box>
           </Box>
           <Box
             lineHeight="22px"
             flexWrap="wrap"
-            width="95%"
-            marginBottom="15px"
+            // width="95%"
+            marginBottom="5px"
           >
-            <Typography
-              variant="smallMedium"
-              color={(theme) =>
-                (theme.palette.primary as ZionColor)['contrastText']
-              }
-            >
-              {description}
+            {description && (
               <Typography
-                variant="smallSemiBold"
-                color={(theme) => (theme.palette.success as ZionColor)['400']}
+                variant="smallMedium"
+                color={(theme) =>
+                  (theme.palette.primary as ZionColor)['contrastText']
+                }
               >
-                &nbsp;
-                {moreDescription}
+                {description && t(description)}
+                <Typography
+                  variant="smallSemiBold"
+                  color={(theme) => (theme.palette.success as ZionColor)['400']}
+                >
+                  &nbsp;
+                  {moreDescription}
+                </Typography>
               </Typography>
-            </Typography>
+
+            )}
           </Box>
         </Box>
         <Box>{isImage && WithImage()}</Box>
       </Box>
-      {children}
+      <Divider variant="fullWidth" />
+      <Box  paddingX="20px" paddingY="15px">
+        {children}
+      </Box>
     </MainContainer>
   );
 };

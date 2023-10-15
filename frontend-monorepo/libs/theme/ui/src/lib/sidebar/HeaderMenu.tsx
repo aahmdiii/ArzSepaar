@@ -7,7 +7,7 @@ import {FC} from 'react';
 export const HeaderMenu: FC<any> = ({callback}) => {
   return (
     <Box width='100%' padding={1} alignItems='center' justifyContent='space-between' position='absolute' top={0}
-      left={0} sx={{backgroundColor: '#F8FAFC', display: {lg: 'none', xs: 'flex'}}}>
+      left={0} sx={{backgroundColor: '#F8FAFC', display: {md: 'none', xs: 'flex'}}}>
       <Box></Box>
       <Box>
         <Typography variant='xLargeMedium'>
