@@ -17,7 +17,7 @@ python_sources(
         "//:poetry#amqp",
         "//:poetry#kombu",
         "//:poetry#cryptography",
-        "//:poetry#django-db-views",
+        "//:poetry#django-view-table",
 
         "backend/clients/binance",
         "backend/libs/cipher",
