@@ -17,7 +17,6 @@ from django.contrib.auth.models import (
     AbstractUser,
     UserManager as BaseUserManager,
 )
-from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import (
     IntegrityError,
     connection,
@@ -57,10 +56,10 @@ from django.db.models.expressions import CombinedExpression
 from django.db.models.functions import Coalesce, Lower, Trunc
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
+from phonenumber_field.modelfields import PhoneNumberField
 from rest_framework.authtoken.models import Token
 from rest_framework.exceptions import ValidationError
 from view_table.models import ViewTable
-from phonenumber_field.modelfields import PhoneNumberField
 
 from backend.clients.binance import AsyncBinanceClient, BinanceClient
 from backend.clients.blockchain import AsyncBlockchainClient, BlockchainClient
