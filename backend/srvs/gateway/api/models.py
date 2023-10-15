@@ -17,6 +17,7 @@ from django.contrib.auth.models import (
     AbstractUser,
     UserManager as BaseUserManager,
 )
+from django.core.mail import send_mail
 from django.db import (
     IntegrityError,
     connection,
@@ -55,6 +56,7 @@ from django.db.models import (
 from django.db.models.expressions import CombinedExpression
 from django.db.models.functions import Coalesce, Lower, Trunc
 from django.shortcuts import get_object_or_404
+from django.template.loader import render_to_string
 from django.utils import timezone
 from phonenumber_field.modelfields import PhoneNumberField
 from rest_framework.authtoken.models import Token
@@ -105,6 +107,7 @@ from backend.srvs.gateway.api.utils import (
     random_hmac_secret,
     random_reference,
 )
+from backend.srvs.gateway.settings import EMAIL_HOST_USER
 from backend.types import (
     HeightTransaction,
     WithdrawTransaction,
@@ -198,6 +201,55 @@ class ReferralLinkManager(Manager):
 
     def get_queryset(self):
         return super().get_queryset().filter(is_deleted=False)
+
+
+class SubscriptionCustomerManager(Manager):
+    def send_emails(self):
+        subscription_customers: list[SubscriptionCustomer] = (
+            self.get_queryset()
+            .filter(
+                (
+                    Q(payments__isnull=True) & Q(sent_at__isnull=True)
+                ) |
+                (
+                    Q(
+                        payments__confirmed_at__isnull=False,
+                        payments__confirmed_at__gt=(
+                            F("payments__confirmed_at") +
+                            timedelta(days=1) *
+                            F("subscription__interval_day")
+                        ),
+
+                    ) &
+                    Q(
+                        sent_at__gt=(
+                            F("sent_at") +
+                            timedelta(days=1) *
+                            F("subscription__interval_day")
+                        ),
+                    )
+                ),
+            )
+        )
+
+        for subscription_customer in subscription_customers:
+            msg_html = render_to_string(
+                "merchant/invite_subscription_customer_email.html",
+                {
+                    "shop": subscription_customer.subscription.shop.name,
+                    "link": f"https://zion.ae/subs/{subscription_customer.pk}/",
+                },
+            )
+            send_mail(
+                subject=subscription_customer.subscription.shop.name,
+                from_email=EMAIL_HOST_USER,
+                message="",
+                html_message=msg_html,
+                recipient_list=[subscription_customer.email],
+                fail_silently=False,
+            )
+            subscription_customer.sent_at = timezone.now()
+            subscription_customer.save()
 
 
 # endregion
@@ -1319,7 +1371,7 @@ class DonationLink(PreliminaryTransaction):
 
 
 class Subscription(PreliminaryTransaction):
-    interval_day: IntegerField = IntegerField()
+    interval_day: IntegerField[int] = IntegerField()
     currency: ForeignKey[Currency] = ForeignKey(
         to=Currency,
         on_delete=RESTRICT,
@@ -1331,7 +1383,7 @@ class Subscription(PreliminaryTransaction):
         decimal_places=CRYPTO_DECIMAL_PLACES,
         default=0,
     )
-    title: CharField = CharField(max_length=64)
+    title: CharField[str] = CharField(max_length=64)
 
     @property
     def standard_amount(self) -> float:
@@ -1339,11 +1391,14 @@ class Subscription(PreliminaryTransaction):
 
 
 class SubscriptionCustomer(BaseAbstractModel):
-    email: CharField = CharField(max_length=256)
+    email: CharField[str] = CharField(max_length=256)
     subscription: ForeignKey[Subscription] = ForeignKey(
         to=Subscription,
         on_delete=RESTRICT,
     )
+    sent_at: DateTimeField[datetime] = DateTimeField(null=True)
+
+    objects = SubscriptionCustomerManager()
 
     class Meta:
         unique_together = [["email", "subscription"]]
@@ -1604,6 +1659,7 @@ class Payment(TransactionRequest):
         to=SubscriptionCustomer,
         on_delete=RESTRICT,
         null=True,
+        related_name="payments",
     )
 
     objects = PaymentManager()
@@ -3264,6 +3320,5 @@ class AffiliateReferralDBView(ViewTable):
         ).order_by("-total_amount")
 
         return connection.cursor().mogrify(*result.query.sql_with_params()).decode()
-
 
 # endregion

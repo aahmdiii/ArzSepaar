@@ -1,5 +1,4 @@
 from django.contrib.auth.models import Group
-from django.core.mail import send_mail
 from django.core.management import call_command
 from django.db import IntegrityError
 from django.db.models import (
@@ -7,7 +6,6 @@ from django.db.models import (
 )
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404
-from django.template.loader import render_to_string
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import status
 from rest_framework.authtoken.models import Token
@@ -173,7 +171,7 @@ from backend.srvs.gateway.api.settings import (
     RABBIT_URL,
     WITHDRAW_RABBIT_QUEUE,
 )
-from backend.srvs.gateway.settings import DEBUG, EMAIL_HOST_USER
+from backend.srvs.gateway.settings import DEBUG
 
 # region declarations
 
@@ -243,6 +241,25 @@ class CoinViewSet(ModelViewSet):
             price: int = coin_market_cap.get_currency_price(coin.code)
             coin.price = price
             coin.save()
+
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class SubscriptionCustomerViewSet(ModelViewSet):
+    queryset = SubscriptionCustomer.objects.all()
+    serializer_class = PublicSubscriptionCustomerSerializer
+
+    @action(
+        methods=["post"],
+        detail=False,
+        serializer_class=EmptySerializer,
+        url_path="send-email",
+    )
+    def send_enmail(self, request: Request) -> Response:
+        _ = request
+        del request
+
+        SubscriptionCustomer.objects.send_emails()
 
         return Response(status=status.HTTP_204_NO_CONTENT)
 
@@ -1286,29 +1303,13 @@ class SelfSubscriptionViewSet(
         serializer = SelfInviteSubscriptionCustomerSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
-        subscription:Subscription = get_object_or_404(self.get_queryset(), pk=pk)
+        subscription: Subscription = get_object_or_404(self.get_queryset(), pk=pk)
 
         subscription_customer = SubscriptionCustomer(
             email=validated_data["email"],
             subscription=subscription,
         )
         subscription_customer.save()
-        msg_html = render_to_string(
-            "merchant/invite_subscription_customer_email.html",
-            {
-                "shop": subscription.shop.name,
-                "link": f"https://zion.ae/subs/{subscription_customer.pk}/",
-            },
-        )
-        send_mail(
-            subject=subscription.shop.name,
-            from_email=EMAIL_HOST_USER,
-            message="",
-            html_message=msg_html,
-            recipient_list=[validated_data["email"]],
-            fail_silently=False,
-        )
-
         result_serializer = SelfInviteSubscriptionCustomerSerializer(instance=subscription_customer)
         return Response(status=HTTP_201_CREATED, data=result_serializer.data)
 

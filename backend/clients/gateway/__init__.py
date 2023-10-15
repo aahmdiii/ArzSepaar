@@ -215,6 +215,9 @@ class GatewayClient:
     def update_balances(self) -> None:
         self.rest.post(url="networks/update-balances/")
 
+    def send_subscription_customer_emails(self) -> None:
+        self.rest.post(url="subscription-customers/send-email/")
+
     def bank_deposit_binance_withdraw(self, *, bank_deposit_id: str, amount: float) -> None:
         url = f"bank-deposits/{bank_deposit_id}/binance-withdraw/"
         data = {"amount": amount}

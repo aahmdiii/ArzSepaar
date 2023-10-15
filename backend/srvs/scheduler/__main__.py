@@ -33,6 +33,12 @@ def main():
         except Exception as e:
             log.error(e)
 
+        try:
+            gateway.send_subscription_customer_emails()
+            log.info("emails have been sent")
+        except Exception as e:
+            log.error(e)
+
         sleep(60)
 
 
