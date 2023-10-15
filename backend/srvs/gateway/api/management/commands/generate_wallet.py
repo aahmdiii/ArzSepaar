@@ -15,6 +15,13 @@ class Command(BaseCommand):
             type=str,
             help="Network name",
         )
+        parser.add_argument(
+            "-n",
+            "--number",
+            type=int,
+            help="Number of record to be generated",
+            default=10,
+        )
 
     def handle(self, *args, **kwargs):
         network_name = kwargs["network"]
