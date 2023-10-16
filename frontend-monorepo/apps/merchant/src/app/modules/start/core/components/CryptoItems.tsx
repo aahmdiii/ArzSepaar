@@ -12,7 +12,7 @@ export interface IContainerCryptoItems {
   children: ReactNode
 }
 
-export const ContainerCryptoItems: FC<any> = ({children}) => {
+export const ContainerCryptoItems: FC<IContainerCryptoItems> = ({children}) => {
   return (
     <Box display="flex" alignItems="center" gap="4px">
       {children}

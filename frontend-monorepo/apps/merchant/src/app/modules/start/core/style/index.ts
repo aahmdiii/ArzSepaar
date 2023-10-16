@@ -48,4 +48,12 @@ export const BoxLearQuestion = styled(Box)(({theme}) => ({
   }
 }))
 
+export const SocialSvgIcon = styled(Box)(({theme}) => ({
+  width: '20px',
+  height: '20px',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center'
+}))
+
 

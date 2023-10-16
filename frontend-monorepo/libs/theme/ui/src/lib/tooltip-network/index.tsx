@@ -1,13 +1,19 @@
-import {FC} from 'react';
+import { FC } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import {CurrencyInfo} from '@merchant/src/core/constant/currency-info';
-import {IToolTip} from './model';
-import {ZionColor} from '@mui/material/styles/createPalette';
+import { CurrencyInfo } from '@merchant/src/core/constant/currency-info';
+import { IToolTip } from './model';
+import { ZionColor } from '@mui/material/styles/createPalette';
 import SvgIcon from '@mui/material/SvgIcon';
 import Divider from '@mui/material/Divider';
+import { styled } from '@mui/material/styles';
 
-const TooltipNetwork: FC<IToolTip> = ({data, index}) => {
+const TooltipDivider = styled(Divider)<IToolTip>(({ theme, data, index }) => ({
+  backgroundColor: CurrencyInfo[data[index]?.currency]['color'],
+  width: '100%',
+  marginTop: '5px',
+}));
+const TooltipNetwork: FC<IToolTip> = ({ data, index }) => {
   return (
     <Box minWidth="50px">
       <Box display="flex" flexDirection="row" alignItems="center">
@@ -27,20 +33,18 @@ const TooltipNetwork: FC<IToolTip> = ({data, index}) => {
           </Typography>
         </Box>
       </Box>
-      <Divider
-        sx={{backgroundColor: CurrencyInfo[data[index]?.currency]['color'], width: '100%', mt:'5px'}}
-      />
+      <TooltipDivider data={data} index={index} />
       <Box>
         <Box
           color={(theme) => (theme.palette.secondary as ZionColor)['500']}
           marginLeft="7px"
           mt="-5px"
         >
-          <Typography
-            variant="smallSemiBold"
-          >
+          <Typography variant="smallSemiBold">
             <pre>
-              {`${data[index]?.sum}$${'  '}${data[index]?.percentage.toLocaleString('US-en', {
+              {`${data[index]?.sum}$${'  '}${data[
+                index
+              ]?.percentage.toLocaleString('US-en', {
                 maximumFractionDigits: 0,
               })}%`}
             </pre>
@@ -49,5 +53,5 @@ const TooltipNetwork: FC<IToolTip> = ({data, index}) => {
       </Box>
     </Box>
   );
-}
+};
 export default TooltipNetwork;

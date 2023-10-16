@@ -1,35 +1,39 @@
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import {useTranslation} from 'react-i18next';
-import {ContainerBox, IconFooterBox} from './styled';
-import {footerICon, footerText} from '@merchant/src/core/constant/footer';
+import { useTranslation } from 'react-i18next';
+import { ContainerBox, IconFooterBox } from './styled';
+import { footerICon, footerText } from '@merchant/src/core/constant/footer';
 
 export const Footer = () => {
-
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   return (
-    <>
-      <ContainerBox>
-        <Box>
-          <Typography variant="xxxSmallSemiBold">
-            © DB Zion, 2022
-          </Typography>
-        </Box>
-        <Box display="flex" flexWrap="wrap" gap={2} sx={{ order: {xs: 1, md: 0, lg: 0} }}>
-          {footerText.map((item) => {
-            return <Typography variant="xxSmallMedium" color='tertiary.100'>{t(item.title)}</Typography>
-          })}
-        </Box>
-        <Box display="flex" gap={1}>
-          {footerICon.map((item) => (
-            <IconFooterBox display="flex" alignItems="center">
-              {item.icon}
-            </IconFooterBox>
-          ))}
-        </Box>
-      </ContainerBox>
-    </>
-  )
-}
+    <ContainerBox>
+      <Box>
+        <Typography variant="xxxSmallSemiBold">© DB Zion, 2022</Typography>
+      </Box>
+      <Box
+        display="flex"
+        flexWrap="wrap"
+        gap={2}
+        sx={{ order: { xs: 1, md: 0, lg: 0 } }}
+      >
+        {footerText.map((item) => {
+          return (
+            <Typography variant="xxSmallMedium" color="tertiary.100">
+              {t(item.title)}
+            </Typography>
+          );
+        })}
+      </Box>
+      <Box display="flex" gap={1}>
+        {footerICon.map((item) => (
+          <IconFooterBox display="flex" alignItems="center">
+            {item.icon}
+          </IconFooterBox>
+        ))}
+      </Box>
+    </ContainerBox>
+  );
+};
 Footer.displayName = 'Footer';
 export default Footer;

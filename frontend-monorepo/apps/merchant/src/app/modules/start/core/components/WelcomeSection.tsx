@@ -1,18 +1,21 @@
-import {AlertBox} from '@new-zion/theme-ui';
+import { AlertBox } from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import CryptoItems from '@merchant/src/app/modules/start/core/components/CryptoItems';
-import React, {FC} from 'react';
-import {useTranslation} from 'react-i18next';
+import React, { FC } from 'react';
+import { useTranslation } from 'react-i18next';
 
-
-export const WelcomeSection:FC = () => {
+export const WelcomeSection: FC = () => {
   const { t } = useTranslation();
   return (
     <AlertBox>
-      <Box display="flex" justifyContent="space-between" flexWrap="wrap"
-        sx={{flexDirection: {xs: 'column', lg: 'row'}}}>
-        <Box sx={{width: {lg: '30%', md: '100%'}}}>
+      <Box
+        display="flex"
+        justifyContent="space-between"
+        flexWrap="wrap"
+        sx={{ flexDirection: { xs: 'column', lg: 'row' } }}
+      >
+        <Box sx={{ width: { lg: '30%', md: '100%' } }}>
           <Box mb={1}>
             <Typography variant="h2" fontWeight={700}>
               {t('start.welcome')}
@@ -32,8 +35,7 @@ export const WelcomeSection:FC = () => {
             title="YouTube video player"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
-            style={{borderRadius: '8px'}}
-            frameBorder={0}
+            style={{ borderRadius: '8px', borderWidth: 0 }}
           />
         </Box>
       </Box>
@@ -44,9 +46,9 @@ export const WelcomeSection:FC = () => {
           </Typography>
         </Box>
         <Box>
-          <CryptoItems/>
+          <CryptoItems />
         </Box>
       </Box>
     </AlertBox>
-  )
-}
+  );
+};

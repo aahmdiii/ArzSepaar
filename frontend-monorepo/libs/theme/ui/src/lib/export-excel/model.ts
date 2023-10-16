@@ -1,5 +1,5 @@
 export interface IExportExcel {
-  fileName?: string,
+  fileName: string,
   clickForDownload?: () => void,
   dataForDownload?: any,
   isLoading?: boolean,
