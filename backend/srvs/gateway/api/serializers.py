@@ -1,6 +1,7 @@
 import decimal
 
 from django.contrib.auth.models import Group
+from phonenumber_field.serializerfields import PhoneNumberField
 from rest_framework.authtoken.models import Token
 from rest_framework.fields import (
     BooleanField,
@@ -1096,28 +1097,31 @@ class PublicSubscriptionCustomerSerializer(BaseSerializer):
 # region self serializers
 
 
-class UserSerializer(ModelSerializer):
+class SelfUserSerializer(ModelSerializer):
+    phone: PhoneNumberField = PhoneNumberField(required=False)
+    company: RegexField = RegexField("^[a-zA-Z ]{0,32}$", required=False)
+    token: SerializerMethodField = SerializerMethodField()
+
     class Meta:
         model = User
         fields = [
             "id",
             "first_name",
             "last_name",
-            "username",
             "email",
             "phone",
             "is_active",
             "company",
+            "token",
         ]
-
-
-class SelfUserSerializer(Serializer):
-    first_name: RegexField = RegexField("^[a-zA-Z ]{0,32}$")
-    last_name: RegexField = RegexField("^[a-zA-Z ]{0,32}$")
-    email: EmailField = EmailField(min_length=4, max_length=100)
-    phone: IntegerField = IntegerField()
-    company: RegexField = RegexField("^[a-zA-Z ]{0,32}$")
-    token: SerializerMethodField = SerializerMethodField()
+        read_only_fields = [
+            "id",
+            "first_name",
+            "last_name",
+            "email",
+            "is_active",
+            "token",
+        ]
 
     @staticmethod
     def get_token(obj):
@@ -1125,28 +1129,6 @@ class SelfUserSerializer(Serializer):
         if token:
             return token.key
         return None
-
-
-class SelfUpdateUserSerializer(Serializer):
-    first_name: RegexField = RegexField("^[a-zA-Z ]{0,32}$", required=False, allow_blank=True)
-    last_name: RegexField = RegexField("^[a-zA-Z ]{0,32}$", required=False, allow_blank=True)
-    email: EmailField = EmailField(min_length=4, max_length=100, required=False)
-    phone: IntegerField = IntegerField(required=False)
-    company: RegexField = RegexField("^[a-zA-Z ]{0,32}$", required=False, allow_blank=True)
-
-    id: UUIDField = UUIDField(read_only=True)
-
-    class Meta:
-        model = User
-        fields = [
-            "id",
-            "first_name",
-            "last_name",
-            "email",
-            "phone",
-            "is_active",
-            "company",
-        ]
 
 
 class SelfUserGenerateTokenSerializer(Serializer):

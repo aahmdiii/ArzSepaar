@@ -154,13 +154,11 @@ from backend.srvs.gateway.api.serializers import (
     SelfShopTotalInvoicesDigestSerializer,
     SelfShopUpdateWithPasswordSerializer,
     SelfSubscriptionSerializer,
-    SelfUpdateUserSerializer,
     SelfUserGenerateTokenSerializer,
     SelfUserSerializer,
     SelfWithdrawalSerializer,
     SessionSerializer,
     TransactionSerializer,
-    UserSerializer,
     UserUpdateKYCStateSerializer,
     WithdrawalSerializer,
     WithdrawalUpdateTransactionHashSerializer,
@@ -798,41 +796,31 @@ class PublicSubscriptionCustomerViewSet(RetrieveModelMixin, GenericViewSet):
 # region self views
 
 
-class SelfUserViewSet(ReadOnlyModelViewSet):
+class SelfUserViewSet(
+    ListModelMixin,
+    GenericViewSet,
+):
     permission_classes = [IsAuthenticated]
     throttle_scope = "self"
-    serializer_class = UserSerializer
+    serializer_class = SelfUserSerializer
 
     def get_queryset(self) -> QuerySet:
         user = self.request.user
-        return User.objects.filter(id=user.id).all()
-
-    def list(self, request: Request, *args, **kwargs) -> Response:
-        serializer = SelfUserSerializer(self.get_queryset(), many=True)
-        return Response(serializer.data)
+        return User.objects.filter(id=user.id)
 
     @action(
         methods=["post"],
         detail=False,
-        serializer_class=SelfUpdateUserSerializer,
+        serializer_class=SelfUserSerializer,
         url_path="update-with-password",
         permission_classes=[IsAuthenticated, WithPasswordPermission],
     )
     def update_with_password(self, request: Request) -> Response:
         user: User = self.get_queryset().first()
-
-        serializer = SelfUpdateUserSerializer(data=request.data, context={"request": request})
+        serializer = SelfUserSerializer(instance=user, data=request.data, partial=True)
         serializer.is_valid(raise_exception=True)
-        validated_data = serializer.validated_data
-        user.update(
-            first_name=validated_data.get("first_name"),
-            last_name=validated_data.get("last_name"),
-            email=validated_data.get("email"),
-            phone=validated_data.get("phone"),
-            company=validated_data.get("company"),
-        )
-        result_serializer = SelfUpdateUserSerializer(instance=user)
-        return Response(result_serializer.data, status=status.HTTP_200_OK)
+        serializer.save()
+        return Response(serializer.data, status=status.HTTP_200_OK)
 
     @action(
         methods=["post"],
