@@ -15,6 +15,8 @@ import SuccessAlert from './lib/alert';
 import FilterContainer from './lib/filter-container';
 import BoxMultiPercentage from './lib/box-multi-percentage';
 import AlertBox from './lib/alert-box';
+import BarChart from './lib/bar-chart';
+import AreaChart from './lib/area-chart';
 
 export {
   MuiTheme,
@@ -33,5 +35,7 @@ export {
   SuccessAlert,
   FilterContainer,
   BoxMultiPercentage,
-  AlertBox
+  AlertBox,
+  BarChart,
+  AreaChart,
 };

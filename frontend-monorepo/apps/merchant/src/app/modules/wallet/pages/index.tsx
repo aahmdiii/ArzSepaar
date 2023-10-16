@@ -8,7 +8,9 @@ import {
   decrement,
   increment,
 } from '@merchant/src/core/store/features/counter/counterSlice';
-import {FilterContainer, Search, BoxMultiPercentage} from '@new-zion/theme-ui';
+import {FilterContainer, Search, BoxMultiPercentage, BarChart, AreaChart} from '@new-zion/theme-ui';
+const xAxisData = ['Category 1', 'Category 2', 'Category 3', 'Category 1', 'Category 2', 'Category 3','Category 4', 'Category 3', 'Category 4', 'Category 3', 'Category 4', 'Category 3', 'Category 4'];
+const yAxisData = [100,230, 890, 70,490, 200, 150, 300, 100, 400, 200, 300,400,500];
 
 const Wallet = () => {
   const count = useSelector((state: RootState) => state.counter.value);
@@ -38,6 +40,8 @@ const Wallet = () => {
         <Search placeholder='hi'/>
       </FilterContainer>
       <BoxMultiPercentage data={data}/>
+      <BarChart xAxis={xAxisData} yAxis={yAxisData}  />
+      <AreaChart xAxis={xAxisData} yAxis={yAxisData} />
     </Box>
   );
 };
