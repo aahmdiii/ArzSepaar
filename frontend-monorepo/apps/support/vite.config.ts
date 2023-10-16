@@ -1,14 +1,19 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { nxViteTsPaths } from '@nx/vite/plugins/nx-tsconfig-paths.plugin';
-import {resolve} from "path";
+import { resolve } from 'path';
+import ViteTsConfigPathsPlugin from 'vite-tsconfig-paths';
+import svgx from '@svgx/vite-plugin-react';
 
 export default defineConfig({
-  cacheDir: '../../node_modules/.vite/support',
+  cacheDir: '../../node_modules/.vite/merchant',
 
   server: {
     port: 4200,
     host: 'localhost',
+    fs: {
+      allow: ['../../libs/assets/src'],
+    },
   },
 
   preview: {
@@ -16,10 +21,22 @@ export default defineConfig({
     host: 'localhost',
   },
 
-  plugins: [react(), nxViteTsPaths()],
+  plugins: [
+    react(),
+    svgx({
+      optimize: true,
+      svgoConfig: {
+        multipass: true,
+      },
+    }),
+    nxViteTsPaths(),
+    ViteTsConfigPathsPlugin({
+      root: '../../',
+    }),
+  ],
   resolve: {
     alias: {
-      "@": resolve(__dirname, "src"),
+      '@': resolve(__dirname, 'src'),
     },
   },
   // Uncomment this if you are using workers.

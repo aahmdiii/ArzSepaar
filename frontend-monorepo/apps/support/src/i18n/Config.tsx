@@ -1,8 +1,8 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
-import * as english from './locals/english/transations.json';
-import * as russia from './locals/russia/transations.json';
+import * as english from './locals/english/translation.json';
+import * as russia from './locals/russia/translation.json';
 
 const resources = {
   en: {
@@ -21,4 +21,5 @@ i18n
     interpolation: {
       escapeValue: false,
     },
-  }).then();
+  })
+  .then();

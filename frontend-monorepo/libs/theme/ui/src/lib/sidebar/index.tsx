@@ -1,7 +1,6 @@
-import React, {useEffect, useState} from 'react';
+import React, {FC, useEffect, useState} from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import {sidebarBottom, sidebarTop} from '@merchant/src/core/constant/sidebar';
 import SvgIcon from '@mui/material/SvgIcon';
 import ArrowLeft from '@new-zion/assets/svg/chevron-double-left.svg';
 import ArrowRight from '@new-zion/assets/svg/chevron-double-right.svg';
@@ -16,7 +15,7 @@ import SidebarMenuItem from './SidebarMenuItem';
 import {useTranslation} from 'react-i18next';
 import {useNavigate} from 'react-router-dom';
 
-const Sidebar = () => {
+const Sidebar:FC<any> = ({ sidebarBottom, sidebarTop }) => {
   const history = useNavigate();
   const {t} = useTranslation();
   const shop = {
@@ -56,18 +55,22 @@ const Sidebar = () => {
           </Box>
         </Box>
         <Box>
-          <Box paddingLeft={3} paddingRight={0}>
-            <Box paddingTop={2} paddingLeft={0} paddingRight={3}>
-              <UserShopSelect shopSelectData={shop} isShow={isMiniSidebar} isMoreOne={true}/>
+          {sidebarBottom &&
+            <Box paddingLeft={3} paddingRight={0}>
+              <Box paddingTop={2} paddingLeft={0} paddingRight={3}>
+                <UserShopSelect shopSelectData={shop} isShow={isMiniSidebar} isMoreOne={true}/>
+              </Box>
+              <Box paddingTop={3}>
+                <SidebarMenuItem menuItem={sidebarBottom}/>
+              </Box>
             </Box>
-            <Box paddingTop={3}>
-              <SidebarMenuItem menuItem={sidebarBottom}/>
-            </Box>
-          </Box>
+          }
           <Box>
-            <LanguageMenu
-              miniSidebar={isMiniSidebar}
-            />
+            {sidebarBottom &&
+              <LanguageMenu
+                miniSidebar={isMiniSidebar}
+              />
+            }
             <Box display="flex" justifyContent="space-between" paddingRight={2} paddingLeft={3}
               paddingY={2} flexDirection={isMiniSidebar ? 'column' : 'row'}>
               <Box>

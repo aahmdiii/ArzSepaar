@@ -2,13 +2,15 @@
   "compilerOptions": {
     "jsx": "react-jsx",
     "allowJs": false,
-    "esModuleInterop": false,
+    "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
     "strict": true,
-    "types": ["vite/client", "vitest"]
+    "types": [
+      "vitest"
+    ]
   },
   "files": [],
-  "include": [],
+  "include": ["src/**/*.json"],
   "references": [
     {
       "path": "./tsconfig.app.json"

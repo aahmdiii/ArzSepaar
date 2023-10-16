@@ -17,6 +17,7 @@
     "baseUrl": ".",
     "paths": {
       "@merchant/*": ["apps/merchant/*"],
+      "@support/*": ["apps/support/*"],
       "@new-zion/assets/font": ["libs/assets/src/css/index.css"],
       "@new-zion/assets/png/*": ["libs/assets/src/png/*"],
       "@new-zion/assets/svg/*": ["libs/assets/src/svg/*"],
