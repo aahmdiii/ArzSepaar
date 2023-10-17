@@ -1,49 +1,124 @@
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
+import {WidgetCard, ZionBaseCard} from '@new-zion/theme-ui';
 import Typography from '@mui/material/Typography';
-import Stack from '@mui/material/Stack';
-import type {RootState} from '@merchant/src/core/store';
-import {useSelector, useDispatch} from 'react-redux';
-import {
-  decrement,
-  increment,
-} from '@merchant/src/core/store/features/counter/counterSlice';
-import {FilterContainer, Search, BoxMultiPercentage, BarChart, AreaChart} from '@new-zion/theme-ui';
-const xAxisData = ['Category 1', 'Category 2', 'Category 3', 'Category 1', 'Category 2', 'Category 3','Category 4', 'Category 3', 'Category 4', 'Category 3', 'Category 4', 'Category 3', 'Category 4'];
-const yAxisData = [100,230, 890, 70,490, 200, 150, 300, 100, 400, 200, 300,400,500];
-
+import Button from '@mui/material/Button';
+import RightArrowIcon from '@new-zion/assets/svg/arrow-right.svg'
+import SvgIcon from '@mui/material/SvgIcon';
+import {BalanceContainer, WalletWidgetContainer} from '@merchant/src/app/modules/wallet/core/style';
+import {TableList} from '@new-zion/theme-ui';
+import {IHeaderCell} from '../../../../../../../libs/theme/ui/src/lib/table-list/model';
+import TableRow from '@mui/material/TableRow';
+import TableCell from '@mui/material/TableCell';
+import BtcIcon from '@new-zion/assets/svg/btc.svg';
+import EthIcon from '@new-zion/assets/svg/eth.svg';
+import {useTranslation} from 'react-i18next';
 const Wallet = () => {
-  const count = useSelector((state: RootState) => state.counter.value);
-  const dispatch = useDispatch();
-
-  const data = [
+  const { t } = useTranslation();
+  const headerTable:IHeaderCell[] = [
     {
-      currency: 'BCH',
-      percentage: 80,
-      sum: 220000,
+      id: '1',
+      label: t('global.headerCurrency'),
+      textAlign: 'left',
     },
     {
-      currency: 'USDCERC20',
-      percentage: 20,
-      sum: 100000,
+      id: '2',
+      label: t('global.sum'),
+      textAlign: 'right',
     }
-  ]
+  ];
 
+  const rows = [
+    {
+      currency: 'BTC',
+      icon: <BtcIcon />,
+      sum: '10'
+    },
+    {
+      currency: 'Eth',
+      icon: <EthIcon />,
+      sum: '10'
+    }
+  ];
   return (
-    <Box m={10}>
-      <Stack direction="row" alignItems="center" spacing={4}>
-        <Button onClick={() => dispatch(increment())}>Increment</Button>
-        <Typography variant="xLarge">{count}</Typography>
-        <Button onClick={() => dispatch(decrement())}>Decrement</Button>
-      </Stack>
-      <FilterContainer>
-        <Search placeholder='hi'/>
-      </FilterContainer>
-      <BoxMultiPercentage data={data}/>
-      <BarChart xAxis={xAxisData} yAxis={yAxisData}  />
-      <AreaChart xAxis={xAxisData} yAxis={yAxisData} />
+    <Box  display="flex" flexDirection="column" gap={4} mb={8} mt={2}>
+      <WalletWidgetContainer>
+        <Box sx={{ width: { lg: '50%', md: '100%' }}}>
+          <WidgetCard title={t('wallet.estimated')} >
+            <Box display="flex" flexDirection="column" justifyContent="space-between" height="88px">
+              <Typography variant="xLarge">
+                    0 $
+              </Typography>
+              <Box>
+                <Button variant="outlined" size="small">
+                  {t('global.withdrawal')}
+                  <SvgIcon sx={{ width: '15px', ml:0.5 }}>
+                    <RightArrowIcon />
+                  </SvgIcon>
+                </Button>
+              </Box>
+            </Box>
+          </WidgetCard>
+        </Box>
+        <Box sx={{ width: { lg: '50%', md: '100%' }}}>
+          <WidgetCard title={t('global.autoConvert')} >
+            <Box display="flex" flexDirection="column" justifyContent="space-between" height="88px">
+              <Typography variant="xxSmallMedium">
+                {t('wallet.autoConvertText')}
+              </Typography>
+              <Box>
+                <Button variant="outlined" size="small">
+                  {t('global.setting')}
+                  <SvgIcon sx={{ width: '15px', ml:0.5 }}>
+                    <RightArrowIcon />
+                  </SvgIcon>
+                </Button>
+              </Box>
+            </Box>
+          </WidgetCard>
+        </Box>
+      </WalletWidgetContainer>
+      <Box>
+        <BalanceContainer variant="outlined">
+          <Box display="flex" justifyContent="space-between">
+            <Box>
+              <Typography>
+                {t('wallet.balanceConversions')}
+              </Typography>
+              <Typography>
+                {t('wallet.balanceConversionsText')}
+              </Typography>
+            </Box>
+            <Box>
+              <Button variant="outlined">
+                {t('global.convert')}
+              </Button>
+            </Box>
+          </Box>
+        </BalanceContainer>
+      </Box>
+      <Box>
+        <ZionBaseCard isImage={false} title={t('global.availableBalance')} description={t('wallet.availableBalanceText')} >
+          <TableList headerCells={headerTable} >
+            {rows.map((row) => (
+              <TableRow key={row.currency}>
+                <TableCell>
+                  <Box display="flex" gap={1}>
+                    <SvgIcon>
+                      {row.icon}
+                    </SvgIcon>
+                    <Typography>
+                      {row.currency}
+                    </Typography>
+                  </Box>
+                </TableCell>
+                <TableCell align="right">{row.sum} $</TableCell>
+              </TableRow>
+            ))}
+          </TableList>
+        </ZionBaseCard>
+      </Box>
     </Box>
-  );
+  )
 };
 
 export default Wallet;

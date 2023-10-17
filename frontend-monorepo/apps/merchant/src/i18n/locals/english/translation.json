@@ -10,7 +10,14 @@
     "yourName": "Your name",
     "phoneNumber": "Phone number",
     "send": "send",
-    "download": "Download"
+    "download": "Download",
+    "autoConvert": "Auto convert",
+    "setting": "settings",
+    "withdrawal": "withdrawal",
+    "availableBalance": "Available balance",
+    "headerCurrency": "Currency",
+    "sum": "sum",
+    "convert": "convert"
   },
   "sidebar": {
     "start": "Start",
@@ -59,6 +66,13 @@
       "question2": "Is Zion secure?",
       "question3": "When can I withdraw my money?"
     }
+  },
+  "wallet": {
+    "estimated": "Estimated Balance",
+    "autoConvertText": "You haven't set up your auto convert yet. Please, go to settings and choose parameters you'd like to have for converting.",
+    "balanceConversions": "Balance conversions",
+    "balanceConversionsText": "Here you can manually exchange you cryptocurrencies from hedge fund",
+    "availableBalanceText": "Here you can see your current available balance divided by currency"
   },
   "footer": {
     "commission": "commission",

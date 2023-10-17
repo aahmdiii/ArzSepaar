@@ -12,7 +12,7 @@ export const ApiDocSections = () => {
       description="start.startReceivingDescription"
       isImage={false}
     >
-      <Box display="flex" justifyContent="space-between" flexWrap="wrap">
+      <Box paddingX="20px" paddingY="15px" display="flex" justifyContent="space-between" flexWrap="wrap">
         <Typography variant="mediumSemiBold">
           {t('start.apiDocumentation')}
         </Typography>

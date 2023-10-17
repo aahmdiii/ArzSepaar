@@ -17,6 +17,7 @@ import BoxMultiPercentage from './lib/box-multi-percentage';
 import AlertBox from './lib/alert-box';
 import BarChart from './lib/bar-chart';
 import AreaChart from './lib/area-chart';
+import TableList from './lib/table-list';
 
 export {
   MuiTheme,
@@ -38,4 +39,5 @@ export {
   AlertBox,
   BarChart,
   AreaChart,
+  TableList
 };

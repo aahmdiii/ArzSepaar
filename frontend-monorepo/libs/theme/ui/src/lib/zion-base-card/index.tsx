@@ -67,7 +67,7 @@ const ZionBaseCard: FC<IZionBaseCardProp> = ({
         <Box>{isImage && WithImage()}</Box>
       </Box>
       <Divider variant="fullWidth" />
-      <Box  paddingX="20px" paddingY="15px">
+      <Box>
         {children}
       </Box>
     </MainContainer>

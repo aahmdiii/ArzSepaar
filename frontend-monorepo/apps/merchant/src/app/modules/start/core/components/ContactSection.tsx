@@ -14,7 +14,7 @@ export const ContactSection: FC = () => {
   const { t } = useTranslation();
   return (
     <ZionBaseCard title="start.contactUs" description="start.contactUsDescription" isImage={false}>
-      <Box display="flex" gap={3} sx={{ flexDirection: { lg: 'row', xs: 'column' } }}>
+      <Box paddingX="20px" paddingY="15px" display="flex" gap={3} sx={{ flexDirection: { lg: 'row', xs: 'column' } }}>
         <Box sx={{ width: { lg: '60%', xs: '100%' } }}>
           <Box mb={2}>
             <Typography variant="xMedium">

@@ -10,7 +10,7 @@ export const LearnSection = () => {
   const { t } = useTranslation();
   return (
     <ZionBaseCard title="start.learnMore" isImage={false}>
-      <Box display="flex" gap={4} flexWrap="wrap">
+      <Box paddingX="20px" paddingY="15px" display="flex" gap={4} flexWrap="wrap">
         <Box sx={{ width: { xl: '40%', xs: '100%'  } }}>
           <iframe
             width="100%"
