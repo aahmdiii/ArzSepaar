@@ -3,9 +3,15 @@ import Tabs from '@mui/material/Tabs';
 import Box from '@mui/material/Box';
 import { TabItem } from './styled';
 
+export interface IListTansItem {
+  label: string,
+  value: string,
+  isDisable: boolean,
+}
+
 export interface IZionTabProps {
-  listTabsItem: string[];
-  value: string;
+  listTabsItem: Array<IListTansItem>;
+  value?: string;
   callback: (event: SyntheticEvent, newValue: string) => void;
 }
 
@@ -13,8 +19,8 @@ const ZionTab: FC<IZionTabProps> = ({ listTabsItem, value, callback }) => {
   return (
     <Box sx={{ width: '100%' }}>
       <Tabs value={value} onChange={callback}>
-        {listTabsItem.map((tabValue, index) => (
-          <TabItem key={index} value={tabValue} label={`Item ${index + 1}`} />
+        {listTabsItem.map((tabValue:IListTansItem, index) => (
+          <TabItem key={index} value={tabValue.value} label={tabValue.label} disabled={tabValue.isDisable} />
         ))}
       </Tabs>
     </Box>

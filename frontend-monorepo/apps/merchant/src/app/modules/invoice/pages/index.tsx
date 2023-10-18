@@ -12,7 +12,8 @@ import Typography from '@mui/material/Typography';
 import BtcIcon from '@new-zion/assets/svg/btc.svg';
 import EthIcon from '@new-zion/assets/svg/eth.svg';
 import EyeIcon from '@new-zion/assets/svg/eye.svg';
-import {an} from 'vitest/dist/types-198fd1d9';
+import {useNavigate} from 'react-router-dom';
+
 export interface IGridContainer {
   children: ReactNode,
 }
@@ -25,8 +26,10 @@ export const GridContainer:FC<IGridContainer> = ({ children }) => {
   )
 }
 const Wallet:FC = () => {
+  const navigate = useNavigate();
   const { t } = useTranslation();
   const [isOpen , setIsOpen] = useState<boolean>(false);
+  // this below state I use for example. I will remove this below code next pr
   const [informationModal, setInformationModal] = useState<any>();
   const headerTable:IHeaderCell[] = [
     {
@@ -74,7 +77,13 @@ const Wallet:FC = () => {
   ];
   return (
     <Box display="flex" flexDirection="column" gap={4} mb={8} mt={2}>
-      <ZionBaseCard isImage={true} title={t('invoiceTools.createInvoiceLink')} labelButton={t('global.create')} description={t('invoiceTools.createInvoiceLinkDescription')}>
+      <ZionBaseCard
+        isImage={true}
+        title={t('invoiceTools.createInvoiceLink')}
+        labelButton={t('global.create')}
+        description={t('invoiceTools.createInvoiceLinkDescription')}
+        callBack={() => navigate('/invoice-tools/payment-link')}
+      >
         <Box>
           <FilterContainer fileName="Report-invoice">
             <Box display="flex" gap={2} flexWrap='wrap'>
