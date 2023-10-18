@@ -34,6 +34,9 @@ python_sources(
 
 pex_binary(
     name="manage",
+    dependencies=[
+        ":lib",
+    ],
     entry_point="manage.py",
 )
 
