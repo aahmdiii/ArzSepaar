@@ -18,6 +18,9 @@ python_sources(
         "//:poetry#kombu",
         "//:poetry#cryptography",
         "//:poetry#django-view-table",
+        "//:poetry#django-allauth",
+        "//:poetry#django-allauth-2fa",
+        "//:poetry#django-phonenumber-field",
 
         "backend/clients/binance",
         "backend/libs/cipher",
