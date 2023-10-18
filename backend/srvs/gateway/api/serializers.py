@@ -37,6 +37,7 @@ from backend.srvs.gateway.api.models import (
     Invoice,
     Network,
     Payment,
+    PosLink,
     ReferralLink,
     Session,
     Shop,
@@ -969,6 +970,41 @@ class PublicGenerateDonationPayment(Serializer):
         ]
 
 
+class PublicGeneratePosPayment(Serializer):
+    amount: DecimalField = DecimalField(
+        decimal_places=ROUND_DECIMAL,
+        max_digits=CRYPTO_MAX_DIGITS,
+        source="standard_amount",
+    )
+
+    currency: CharField = CharField(required=True, source="currency.name")
+
+    reference: CharField = CharField(read_only=True)
+    status: CharField = CharField(
+        source="get_status_display",
+        read_only=True,
+    )
+    fee: DecimalField = DecimalField(
+        source="standard_fee",
+        decimal_places=ROUND_DECIMAL,
+        max_digits=CRYPTO_MAX_DIGITS,
+        read_only=True,
+    )
+    address: CharField = CharField(source="wallet.address", read_only=True)
+
+    class Meta:
+        model = Payment
+        fields = [
+            "id",
+            "address",
+            "reference",
+            "status",
+            "amount",
+            "fee",
+            "due_date",
+        ]
+
+
 class PublicGenerateSubscriptionCustomerPayment(Serializer):
     amount: FloatField = FloatField(
         source="standard_amount",
@@ -1078,6 +1114,16 @@ class PublicDonationLinkSerializer(BaseSerializer):
             "show_name",
             "require_social_link",
             "show_social_link",
+        ]
+
+
+class PublicPosLinkSerializer(BaseSerializer):
+    class Meta:
+        model = PosLink
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "shop",
+            "slug",
         ]
 
 
@@ -1880,6 +1926,16 @@ class SelfDonationLinkSerializer(BaseSerializer):
         ]
 
 
+class SelfPosLinkSerializer(BaseSerializer):
+    class Meta:
+        model = PosLink
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "shop",
+            "slug",
+        ]
+
+
 class SelfSubscriptionSerializer(BaseSerializer):
     currency: CharField = CharField(source="currency.name")
     amount: FloatField = FloatField(source="standard_amount")
@@ -1932,6 +1988,23 @@ class SelfGenerateDonationLinkSerializer(ModelSerializer):
             "show_name",
             "require_social_link",
             "show_social_link",
+        ]
+
+
+class SelfGeneratePosLinkSerializer(ModelSerializer):
+    slug: CharField = CharField(max_length=64, required=True)
+
+    id: UUIDField = UUIDField(read_only=True)
+    created_at: DateTimeField = DateTimeField(read_only=True)
+    shop: UUIDField = UUIDField(read_only=True)
+
+    class Meta:
+        model = PosLink
+        fields = [
+            "id",
+            "created_at",
+            "shop",
+            "slug",
         ]
 
 

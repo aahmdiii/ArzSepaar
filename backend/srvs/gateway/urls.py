@@ -35,6 +35,7 @@ from backend.srvs.gateway.api.views import (
     PublicDonationLinkViewSet,
     PublicInvoiceViewSet,
     PublicPaymentViewSet,
+    PublicPosLinkViewSet,
     PublicShopViewSet,
     PublicSubscriptionCustomerViewSet,
     SelfAffiliateReferralViewSet,
@@ -47,6 +48,7 @@ from backend.srvs.gateway.api.views import (
     SelfInvoicesViewSet,
     SelfMonthlyDepositViewSet,
     SelfPaymentsViewSet,
+    SelfPosLinkViewSet,
     SelfReferralLinkViewSet,
     SelfSessionViewSet,
     SelfShopCurrencyViewSet,
@@ -96,7 +98,8 @@ public_router.register(r"shops", PublicShopViewSet, basename="shops")
 public_router.register(r"invoices", PublicInvoiceViewSet, basename="invoices")
 public_router.register(r"payments", PublicPaymentViewSet, basename="payments")
 public_router.register(r"donation-links", PublicDonationLinkViewSet, basename="donation_links")
-public_router.register(r"subscription-customer", PublicSubscriptionCustomerViewSet, basename="subscription_customer")
+public_router.register(r"subscription-customers", PublicSubscriptionCustomerViewSet, basename="subscription_customers")
+public_router.register(r"pos-links", PublicPosLinkViewSet, basename="pos_links")
 if DEBUG:
     public_router.register(r"data", PublicDataViewSet, basename="data")
 
@@ -105,6 +108,7 @@ self_router.register(r"sessions", SelfSessionViewSet, basename="self_sessions")
 self_router.register(r"shops", SelfShopViewSet, basename="self_shops")
 self_router.register(r"donation-links", SelfDonationLinkViewSet, basename="self_donation_links")
 self_router.register(r"subscriptions", SelfSubscriptionViewSet, basename="self_subscriptions")
+self_router.register(r"pos-links", SelfPosLinkViewSet, basename="self_pos_links")
 self_router.register(
     r"daily-currencies-deposits",
     SelfDailyCurrenciesDepositViewSet,

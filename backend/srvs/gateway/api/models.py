@@ -1370,6 +1370,10 @@ class DonationLink(PreliminaryTransaction):
         super().save(*args, **kwargs)
 
 
+class PosLink(PreliminaryTransaction):
+    slug: SlugField[str] = SlugField(max_length=64, unique=True)
+
+
 class Subscription(PreliminaryTransaction):
     interval_day: IntegerField[int] = IntegerField()
     currency: ForeignKey[Currency] = ForeignKey(

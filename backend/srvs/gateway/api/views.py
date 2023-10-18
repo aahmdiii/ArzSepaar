@@ -63,6 +63,7 @@ from backend.srvs.gateway.api.models import (
     MonthlyDepositDBView,
     Network,
     Payment,
+    PosLink,
     PreliminaryTransaction,
     ReferralLink,
     Session,
@@ -121,10 +122,12 @@ from backend.srvs.gateway.api.serializers import (
     PublicCurrencySerializer,
     PublicDonationLinkSerializer,
     PublicGenerateDonationPayment,
+    PublicGeneratePosPayment,
     PublicGenerateSubscriptionCustomerPayment,
     PublicInvoiceGeneratePaymentSerializer,
     PublicInvoiceSerializer,
     PublicPaymentSerializer,
+    PublicPosLinkSerializer,
     PublicShopCurrencySerializer,
     PublicShopSerializer,
     PublicSubscriptionCustomerSerializer,
@@ -136,12 +139,14 @@ from backend.srvs.gateway.api.serializers import (
     SelfDonationLinkSerializer,
     SelfGenerateDonationLinkSerializer,
     SelfGeneratePaymentSerializer,
+    SelfGeneratePosLinkSerializer,
     SelfGenerateReferralLinkSerializer,
     SelfGenerateSubscriptionSerializer,
     SelfInviteSubscriptionCustomerSerializer,
     SelfInvoiceSerializer,
     SelfPaymentSerializer,
     SelfPeriodicallyDepositSerializer,
+    SelfPosLinkSerializer,
     SelfReferralLinkSerializer,
     SelfShopBalanceSerializer,
     SelfShopCreateSerializer,
@@ -750,6 +755,43 @@ class PublicDonationLinkViewSet(RetrieveModelMixin, GenericViewSet):
         return Response(serializer.data)
 
 
+class PublicPosLinkViewSet(RetrieveModelMixin, GenericViewSet):
+    throttle_scope = "public"
+    queryset = PosLink.objects.all()
+    serializer_class = PublicPosLinkSerializer
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=PublicGeneratePosPayment,
+        url_path="generate-payment",
+    )
+    def generate_payment(self, request: Request, pk=None) -> Response:
+        serializer = PublicGeneratePosPayment(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+        currency: Currency = get_object_or_404(Currency, name=validated_data["currency"]["name"])
+        pos_link: PosLink = get_object_or_404(self.get_queryset(), pk=pk)
+
+        if currency.disable:
+            raise DisabledCoin(
+                "selected currency is disable please select another coin",
+            )
+        wallet = currency.network.get_wallet()
+
+        payment = Payment(
+            preliminary_transaction=pos_link,
+            currency=currency,
+            wallet=wallet,
+            type=Payment.Type.DONATION_PAYMENT,
+            amount=int(validated_data["standard_amount"] * 10 ** currency.coin.decimals),
+        )
+        payment.save()
+
+        serializer = PublicGeneratePosPayment(instance=payment)
+        return Response(serializer.data)
+
+
 class PublicSubscriptionCustomerViewSet(RetrieveModelMixin, GenericViewSet):
     throttle_scope = "public"
     queryset = SubscriptionCustomer.objects.all()
@@ -1221,6 +1263,26 @@ class SelfShopViewSet(
     @action(
         methods=["post"],
         detail=True,
+        url_path="generate-pos-link",
+        serializer_class=SelfGeneratePosLinkSerializer,
+    )
+    def generate_pos_link(self, request: Request, pk) -> HttpResponse:
+        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
+        serializer = SelfGeneratePosLinkSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        pos_link = PosLink(
+            shop=shop,
+            slug=validated_data["slug"],
+        )
+        pos_link.save()
+        result_serializer = SelfGeneratePosLinkSerializer(instance=pos_link)
+        return Response(result_serializer.data, status=HTTP_201_CREATED)
+
+    @action(
+        methods=["post"],
+        detail=True,
         url_path="generate-subscription",
         serializer_class=SelfGenerateSubscriptionSerializer,
     )
@@ -1261,6 +1323,25 @@ class SelfDonationLinkViewSet(
     def get_queryset(self) -> QuerySet:
         user = self.request.user
         return DonationLink.objects.filter(shop__owner=user.id).all()
+
+
+class SelfPosLinkViewSet(
+    RetrieveModelMixin,
+    ListModelMixin,
+    GenericViewSet,
+):
+    permission_classes = [IsAuthenticated]
+    serializer_class = SelfPosLinkSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    ordering_fields = ["created_at"]
+    filterset_fields = {
+        "created_at": ["gt", "lt"],
+        "shop": ["exact"],
+    }
+
+    def get_queryset(self) -> QuerySet:
+        user = self.request.user
+        return PosLink.objects.filter(shop__owner=user.id).all()
 
 
 class SelfSubscriptionViewSet(
