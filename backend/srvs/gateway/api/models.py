@@ -11,7 +11,7 @@ from operator import itemgetter
 from random import choice, randint, random
 from time import sleep
 from uuid import uuid4
-
+from django_otp import devices_for_user
 import requests
 from django.contrib.auth.models import (
     AbstractUser,
@@ -85,6 +85,7 @@ from backend.srvs.gateway.api.exceptions import (
     TooManyShops,
     TransferToBinanceNotFound,
     UnderMinimumAcceptedAmount,
+    OTPNotEnabledException,
 )
 from backend.srvs.gateway.api.settings import (
     BINANCE_API_URL,
@@ -361,6 +362,12 @@ class User(AbstractUser):
         last_session = Session.objects.filter(user=self).order_by("created_at").last()
         return last_session.ip_address
 
+    @property
+    def has_otp(self) -> bool:
+        devices = devices_for_user(self, confirmed=True)
+        devices = list(devices)
+        return len(devices) > 0
+
     def save(self, *args, **kwargs) -> None:
         self.username = self.email
         super().save(*args, **kwargs)
@@ -416,6 +423,14 @@ class User(AbstractUser):
             self.status = self.Status.ACCEPTED
         if self.kyc_rejected_at:
             self.status = self.Status.REJECTED
+
+    def verify_otp(self, token):
+        devices = devices_for_user(self, confirmed=True)
+        devices = list(devices)
+        if not len(devices):
+            raise OTPNotEnabledException
+        device = devices[0]
+        return device.verify_token(token)
 
 
 class ReferralLink(BaseAbstractModel):

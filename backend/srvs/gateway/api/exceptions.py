@@ -8,6 +8,12 @@ class EmailExistsException(APIException):
     default_code = "email_exists"
 
 
+class OTPNotEnabledException(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "otp service is not enabled"
+    default_code = "otp_not_enabled"
+
+
 class ServiceUnavailable(APIException):
     status_code = status.HTTP_503_SERVICE_UNAVAILABLE
     default_detail = "service temporarily unavailable, try again later."

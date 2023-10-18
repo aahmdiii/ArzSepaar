@@ -27,6 +27,21 @@ class WithPasswordPermission(BasePermission):
         return True
 
 
+class WithOTPPermission(BasePermission):
+    message = "This action needs one-time password to be performed. Invalid token."
+
+    def has_permission(self, request: Request, view: APIView) -> bool:
+        if request.method == "GET":
+            return True
+
+        token = request.data.get("token")
+        if not token:
+            return False
+
+        user: User = User.objects.get(id=request.user.id)
+        return user.verify_otp(token)
+
+
 class CustomDjangoModelPermission(DjangoModelPermissions):
     def __init__(self) -> None:
         self.perms_map = copy.deepcopy(self.perms_map)
