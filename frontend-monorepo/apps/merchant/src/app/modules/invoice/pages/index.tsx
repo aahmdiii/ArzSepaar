@@ -3,15 +3,13 @@ import React, {FC, ReactNode, useState} from 'react';
 import {FilterContainer, TableList, ZionBaseCard, ZionModal} from '@new-zion/theme-ui';
 import TextField from '@mui/material/TextField';
 import Grid from '@mui/material/Grid';
-import {IHeaderCell} from '../../../../../../../libs/theme/ui/src/lib/table-list/model';
 import {useTranslation} from 'react-i18next';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import SvgIcon from '@mui/material/SvgIcon';
 import Typography from '@mui/material/Typography';
-import BtcIcon from '@new-zion/assets/svg/btc.svg';
-import EthIcon from '@new-zion/assets/svg/eth.svg';
 import EyeIcon from '@new-zion/assets/svg/eye.svg';
+import {headerTable, rows} from '../core/constant';
 import {useNavigate} from 'react-router-dom';
 
 export interface IGridContainer {
@@ -31,50 +29,6 @@ const Wallet:FC = () => {
   const [isOpen , setIsOpen] = useState<boolean>(false);
   // this below state I use for example. I will remove this below code next pr
   const [informationModal, setInformationModal] = useState<any>();
-  const headerTable:IHeaderCell[] = [
-    {
-      id: '1',
-      label: t('global.reference'),
-      textAlign: 'center',
-    },
-    {
-      id: '2',
-      label: t('global.orderId'),
-      textAlign: 'center',
-    },
-    {
-      id: '3',
-      label: t('global.amount'),
-      textAlign: 'center',
-    },
-    {
-      id: '4',
-      label: t('global.invoiceLink'),
-      textAlign: 'center',
-    },
-    {
-      id: '5',
-      label: t('global.createdAt'),
-      textAlign: 'center',
-    },
-    {
-      id: '6',
-      label: t('global.action'),
-      textAlign: 'center',
-    },
-  ];
-  const rows = [
-    {
-      currency: 'BTC',
-      icon: <BtcIcon />,
-      sum: '10'
-    },
-    {
-      currency: 'Eth',
-      icon: <EthIcon />,
-      sum: '10'
-    },
-  ];
   return (
     <Box display="flex" flexDirection="column" gap={4} mb={8} mt={2}>
       <ZionBaseCard

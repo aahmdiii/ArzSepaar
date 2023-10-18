@@ -25,6 +25,7 @@
     "invoiceLink": "Invoice Link",
     "createdAt": "Created at",
     "action": "Action",
+    "back": "Back",
     "chooseCryptocurrency": "Choose a cryptocurrency",
     "fixRate": "Fix rate",
     "feePaidUser": "Fee paid by user",
@@ -84,7 +85,16 @@
     "autoConvertText": "You haven't set up your auto convert yet. Please, go to settings and choose parameters you'd like to have for converting.",
     "balanceConversions": "Balance conversions",
     "balanceConversionsText": "Here you can manually exchange you cryptocurrencies from hedge fund",
-    "availableBalanceText": "Here you can see your current available balance divided by currency"
+    "availableBalanceText": "Here you can see your current available balance divided by currency",
+    "withdrawYourMoney": "Here you can withdraw your money. Please fill in all the field below and press Withdraw button",
+    "chooseCryptocurrency": "Choose cryptocurrency",
+    "available": "Available",
+    "walletAddress": "Wallet address",
+    "networkFee": "Network fee",
+    "note": "Note",
+    "noteOptional": "Note (optional)",
+    "afterThisAction": "After this action your balance will be replenished.",
+    "youReceive": "You receive"
   },
   "invoiceTools": {
     "createInvoiceLink": "Create invoice link",

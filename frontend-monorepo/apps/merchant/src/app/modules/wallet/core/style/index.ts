@@ -15,3 +15,9 @@ export const WalletWidgetContainer = styled(Box)(({theme}) => ({
 export const BalanceContainer = styled(Card)(({ theme }) => ({
   padding: '20px'
 }))
+
+export const ContentPage = styled(Box)(() => ({
+  backgroundColor: 'white',
+  border: '1px solid #e5e7eb',
+  borderRadius: '12px',
+}));
