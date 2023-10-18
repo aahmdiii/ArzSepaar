@@ -87,6 +87,7 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     'django_otp.middleware.OTPMiddleware',
+    'allauth.account.middleware.AccountMiddleware',
     'allauth_2fa.middleware.AllauthTwoFactorMiddleware',
 ]
 TEMPLATES = [
