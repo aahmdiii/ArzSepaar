@@ -5,7 +5,7 @@ import { WithChildren } from '../../core/models';
 
 function PrivateRoutes () {
   const WalletRoutes = lazy(() => import('../modules/wallet/WalletRoutes'));
-
+  const InvoiceRoutes = lazy(() => import('../modules/invoice/InvoiceRoutes'))
   return (
     <Routes>
       <Route>
@@ -16,6 +16,14 @@ function PrivateRoutes () {
           element={
             <SuspensedView>
               <WalletRoutes />
+            </SuspensedView>
+          }
+        />
+        <Route
+          path="invoice-tools/*"
+          element={
+            <SuspensedView>
+              <InvoiceRoutes />
             </SuspensedView>
           }
         />

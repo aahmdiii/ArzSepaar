@@ -79,7 +79,7 @@ const components = (theme: Theme) => {
         {
           props: {variant: 'contained', size: 'large'},
           style: {
-            backgroundColor: colors.success['50'],
+            backgroundColor: colors.primary,
             padding: '10px 40px',
             color: colors.secondary.main,
           },
@@ -117,14 +117,14 @@ const components = (theme: Theme) => {
         {
           props: {variant: 'text', disabled: true},
           style: {
-            color: `${colors.success['50']}!important`,
+            color: `${colors.primary.main}!important`,
           },
         },
         {
           props: {variant: 'contained', disabled: true},
           style: {
             color: `${colors.secondary.main}!important`,
-            backgroundColor: `${colors.success['50']}!important`,
+            backgroundColor: `${colors.primary.main}!important`,
           },
         },
         {
@@ -287,13 +287,13 @@ const components = (theme: Theme) => {
     MuiTooltip: {
       styleOverrides: {
         tooltip: {
-          backgroundColor: colors.primary['dark'],
+          backgroundColor: colors.tertiary['600'],
           padding: '10px 20px 1px 20px',
           borderRadius: '4px',
           width: '220px',
         },
         arrow: {
-          color: colors.primary['dark'],
+          color: colors.tertiary['600'],
         }
       },
     },

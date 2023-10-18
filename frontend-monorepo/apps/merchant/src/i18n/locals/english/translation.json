@@ -17,12 +17,19 @@
     "availableBalance": "Available balance",
     "headerCurrency": "Currency",
     "sum": "sum",
-    "convert": "convert"
+    "convert": "convert",
+    "create": "Create",
+    "reference": "Reference",
+    "orderId": "Order ID",
+    "amount": "Amount",
+    "invoiceLink": "Invoice Link",
+    "createdAt": "Created at",
+    "action": "Action"
   },
   "sidebar": {
     "start": "Start",
     "wallet": "Wallet",
-    "payments": "Payments",
+    "invoiceTools": "Invoice Tools",
     "transactions": "Transactions",
     "analytics": "Analytics",
     "affiliate": "Affiliate program",
@@ -73,6 +80,11 @@
     "balanceConversions": "Balance conversions",
     "balanceConversionsText": "Here you can manually exchange you cryptocurrencies from hedge fund",
     "availableBalanceText": "Here you can see your current available balance divided by currency"
+  },
+  "invoiceTools": {
+    "createInvoiceLink": "Create invoice link",
+    "createInvoiceLinkDescription": "Here you can create an invoice link and share it with your customer. This can be used in case they didn't pay enough by using regular invoice tools. How to create an invoice link?"
+
   },
   "footer": {
     "commission": "commission",

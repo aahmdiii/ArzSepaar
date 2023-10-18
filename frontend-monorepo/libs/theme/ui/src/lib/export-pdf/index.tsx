@@ -7,6 +7,7 @@ import CircularProgress from '@mui/material/CircularProgress';
 import { useTranslation } from 'react-i18next';
 import { IExportPDF } from './model';
 import colors from '../../config/variable/colors';
+import { ZionColor } from '@mui/material/styles/createPalette';
 
 const ExportPdf: FC<IExportPDF> = ({
   fileName,
@@ -68,7 +69,7 @@ const ExportPdf: FC<IExportPDF> = ({
         disableRipple
         onClick={() => downloadPdf(clickForDownload)}
         disabled={isLoading}
-        sx={{ marginRight: 2 }}
+        sx={{ marginRight: 2, color: theme => (theme.palette.tertiary as ZionColor)['600'] }}
       >
         {t('global.downloadPDF')}
       </Button>

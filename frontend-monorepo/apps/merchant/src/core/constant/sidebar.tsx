@@ -21,9 +21,9 @@ export const sidebarTop: Array<INavItem> = [
     path: '/wallet'
   },
   {
-    title: 'sidebar.payments',
+    title: 'sidebar.invoiceTools',
     icon: <BriefcaseSvg/>,
-    path: '/payments'
+    path: '/invoice-tools'
   },
   {
     title: 'sidebar.transactions',

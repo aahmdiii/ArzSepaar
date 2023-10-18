@@ -8,6 +8,19 @@ import Button from '@mui/material/Button';
 import {useTranslation} from 'react-i18next';
 import Divider from '@mui/material/Divider';
 
+export interface IWithImage {
+  callBack: () => void,
+  label?: string
+}
+
+export const WithImage:FC<IWithImage> = ({ callBack, label }) => {
+  return (
+    <Button sx={{marginTop: 0}} variant="contained" size="large" onClick={() => callBack()}>
+      <Typography variant="smallMedium">{label}</Typography>
+    </Button>
+  );
+};
+
 const ZionBaseCard: FC<IZionBaseCardProp> = ({
   title,
   labelButton,
@@ -15,24 +28,18 @@ const ZionBaseCard: FC<IZionBaseCardProp> = ({
   moreDescription,
   children,
   isImage,
+  callBack,
 }) => {
-  const WithImage = () => {
-    return (
-      <Button sx={{marginTop: 0}} variant="contained" size="small">
-        <Typography variant="smallMedium">{labelButton}</Typography>
-      </Button>
-    );
-  };
   const {t} = useTranslation();
   return (
     <MainContainer>
-      <Box display="flex" paddingX="20px" paddingY="15px">
+      <Box display="flex" paddingX="20px" paddingY="15px" justifyContent="space-between" flexWrap="wrap">
         <Box>
           <Box display="flex" justifyContent="space-between">
             <Box>
               <Typography
                 variant="xLarge"
-                color={(theme) => (theme.palette.primary as ZionColor)['dark']}
+                color={(theme) => (theme.palette.primary as ZionColor)['contrastText']}
               >
                 {title && t(title)}
               </Typography>
@@ -41,7 +48,6 @@ const ZionBaseCard: FC<IZionBaseCardProp> = ({
           <Box
             lineHeight="22px"
             flexWrap="wrap"
-            // width="95%"
             marginBottom="5px"
           >
             {description && (
@@ -64,7 +70,7 @@ const ZionBaseCard: FC<IZionBaseCardProp> = ({
             )}
           </Box>
         </Box>
-        <Box>{isImage && WithImage()}</Box>
+        <Box>{isImage && <WithImage label={labelButton} callBack={() => callBack} />}</Box>
       </Box>
       <Divider variant="fullWidth" />
       <Box>

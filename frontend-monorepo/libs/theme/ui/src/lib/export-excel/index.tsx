@@ -5,6 +5,7 @@ import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
 import { useTranslation } from 'react-i18next';
 import { IExportExcel } from './model';
+import {ZionColor} from '@mui/material/styles/createPalette';
 
 const ExportExcel: FC<IExportExcel> = ({
   fileName,
@@ -65,7 +66,7 @@ const ExportExcel: FC<IExportExcel> = ({
         disableRipple
         onClick={() => downloadExcel(clickForDownload)}
         disabled={isLoading}
-        sx={{ marginRight: 2 }}
+        sx={{ marginRight: 2, color: theme => (theme.palette.tertiary as ZionColor)['600'] }}
       >
         {t('global.downloadExcel')}
       </Button>
