@@ -295,6 +295,20 @@ const components = (theme: Theme) => {
         arrow: {
           color: colors.primary['dark'],
         }
+      },
+    },
+    MuiAccordionSummary: {
+      styleOverrides: {
+        root: {
+          padding: 0,
+        },
+      },
+    },
+    MuiAccordionDetails: {
+      styleOverrides: {
+        root: {
+          padding: '0 0 10px 0',
+        },
       }
     }
   };

@@ -8,4 +8,3 @@ export interface ISelectBox {
   value: string,
   callback: (e: string) => void
 }
-

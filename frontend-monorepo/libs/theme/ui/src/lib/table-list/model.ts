@@ -3,7 +3,7 @@ import { ReactNode } from 'react';
 export interface IHeaderCell {
   id: string;
   label: string;
-  textAlign: 'center' | 'left' | 'right' | 'justify' | 'inherit' | undefined,
+  textAlign: string,
 }
 
 export interface ITable {

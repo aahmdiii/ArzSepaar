@@ -9,7 +9,7 @@ const HeaderListTable: FC<IHeader> = ({ headerCells }) => {
     <TableHead>
       <TableRow>
         {headerCells.map((headerCell: IHeaderCell) => (
-          <TableCell key={headerCell.id} align={headerCell.textAlign}>
+          <TableCell key={headerCell.id} align={headerCell.textAlign as 'center' | 'left' | 'right' | 'justify' | 'inherit' | undefined}>
             {headerCell.label}
           </TableCell>
         ))}

@@ -13,6 +13,7 @@ import {IFilterContainer} from './model';
 import ExportPdf from '../export-pdf';
 import ExportExcel from '../export-excel';
 import {ZionAccordion} from './styled';
+import Divider from '@mui/material/Divider';
 
 const FilterContainer: FC<IFilterContainer> = ({
   children,
@@ -41,13 +42,15 @@ const FilterContainer: FC<IFilterContainer> = ({
   return (
     <Box>
       <ZionAccordion>
-        <AccordionSummary aria-controls="panel1a-content" id="panel1a-header">
+        <AccordionSummary id="panel1a-header">
           <Typography variant="smallMediumSemiBold">
             {t('global.openFilter')}
           </Typography>
         </AccordionSummary>
         <AccordionDetails>
-          {children}
+          <Box>
+            {children}
+          </Box>
           <Box
             display="flex"
             justifyContent="space-between"
@@ -110,6 +113,7 @@ const FilterContainer: FC<IFilterContainer> = ({
           </Box>
         </AccordionDetails>
       </ZionAccordion>
+      <Divider />
     </Box>
   );
 };

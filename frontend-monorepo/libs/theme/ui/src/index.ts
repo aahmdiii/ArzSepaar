@@ -18,6 +18,7 @@ import AlertBox from './lib/alert-box';
 import BarChart from './lib/bar-chart';
 import AreaChart from './lib/area-chart';
 import TableList from './lib/table-list';
+import TableRowsLoader from './lib/table-skeleton';
 
 export {
   MuiTheme,
@@ -39,5 +40,6 @@ export {
   AlertBox,
   BarChart,
   AreaChart,
-  TableList
+  TableList,
+  TableRowsLoader,
 };

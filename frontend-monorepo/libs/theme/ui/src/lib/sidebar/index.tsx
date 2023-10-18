@@ -2,14 +2,19 @@ import React, {FC, useEffect, useState} from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import SvgIcon from '@mui/material/SvgIcon';
+// @ts-ignore
 import ArrowLeft from '@new-zion/assets/svg/chevron-double-left.svg';
+// @ts-ignore
 import ArrowRight from '@new-zion/assets/svg/chevron-double-right.svg';
 import {HeaderMenu} from './HeaderMenu';
+// @ts-ignore
 import IconClose from '@new-zion/assets/svg/close-menu.svg';
 import {UserShopSelect} from './UserShopSelect';
+// @ts-ignore
 import ShopIcon from '@new-zion/assets/png/shop-icon.png';
 import {SidebarContent} from './styled';
 import {LanguageMenu} from './LanguageMenu';
+// @ts-ignore
 import LogoutIcon from '@new-zion/assets/svg/logout-outline.svg';
 import SidebarMenuItem from './SidebarMenuItem';
 import {useTranslation} from 'react-i18next';

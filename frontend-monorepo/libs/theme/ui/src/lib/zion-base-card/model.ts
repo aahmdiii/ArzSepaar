@@ -6,5 +6,5 @@ export interface IZionBaseCardProp {
   description?: string;
   moreDescription?: string;
   children?: ReactNode;
-  isImage: boolean;
+  isImage?: boolean;
 }

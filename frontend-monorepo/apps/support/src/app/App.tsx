@@ -12,7 +12,7 @@ const App = () => {
       <Sidebar sidebarTop={sidebarTop}/>
       <ZionMain marginX={'auto'}>
         <Container sx={{maxWidth: 'unset !important'}}>
-          <Box display="flex" flexDirection="column" gap={4} sx={{margin: {md: '0', xs: '90px 0 0 0'}}}>
+          <Box display="flex" flexDirection="column" gap={4} sx={{margin: {md: '30px 0 0 0', xs: '90px 0 0 0'}}}>
             <Outlet/>
           </Box>
         </Container>
