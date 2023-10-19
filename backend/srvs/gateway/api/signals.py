@@ -19,6 +19,7 @@ def publish_payment_hook(sender: Payment, instance, **kwargs):
     _ = kwargs
     del kwargs
 
+    instance = Payment.objects.get(pk=instance.pk)
     if instance.method == Payment.Method.MOCK:
         return
 
