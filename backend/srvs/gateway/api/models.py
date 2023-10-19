@@ -11,7 +11,7 @@ from operator import itemgetter
 from random import choice, randint, random
 from time import sleep
 from uuid import uuid4
-from django_otp import devices_for_user
+
 import requests
 from django.contrib.auth.models import (
     AbstractUser,
@@ -58,6 +58,7 @@ from django.db.models.functions import Coalesce, Lower, Trunc
 from django.shortcuts import get_object_or_404
 from django.template.loader import render_to_string
 from django.utils import timezone
+from django_otp import devices_for_user
 from phonenumber_field.modelfields import PhoneNumberField
 from rest_framework.authtoken.models import Token
 from rest_framework.exceptions import ValidationError
@@ -80,12 +81,12 @@ from backend.srvs.gateway.api.exceptions import (
     InvalidInvoice,
     InvalidTransactionHash,
     MultipleDeposit,
+    OTPNotEnabledException,
     PaymentNotConverted,
     ServiceUnavailable,
     TooManyShops,
     TransferToBinanceNotFound,
     UnderMinimumAcceptedAmount,
-    OTPNotEnabledException,
 )
 from backend.srvs.gateway.api.settings import (
     BINANCE_API_URL,

@@ -72,10 +72,10 @@ INSTALLED_APPS = [
     "view_table",
     "allauth",
     "allauth.account",
-    'django_otp',
-    'django_otp.plugins.otp_totp',
-    'django_otp.plugins.otp_static',
-    'allauth_2fa',
+    "django_otp",
+    "django_otp.plugins.otp_totp",
+    "django_otp.plugins.otp_static",
+    "allauth_2fa",
     "phonenumber_field",
 ]
 MIDDLEWARE = [
@@ -86,9 +86,9 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
-    'django_otp.middleware.OTPMiddleware',
-    'allauth.account.middleware.AccountMiddleware',
-    'allauth_2fa.middleware.AllauthTwoFactorMiddleware',
+    "django_otp.middleware.OTPMiddleware",
+    "allauth.account.middleware.AccountMiddleware",
+    "allauth_2fa.middleware.AllauthTwoFactorMiddleware",
 ]
 TEMPLATES = [
     {
@@ -170,7 +170,7 @@ REST_FRAMEWORK = {
 if DEBUG:
     REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
         "rest_framework.authentication.BasicAuthentication",
-        'allauth.account.auth_backends.AuthenticationBackend',
+        "allauth.account.auth_backends.AuthenticationBackend",
     ]
 if DISABLE_CSRF and DEBUG:
     REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
@@ -216,7 +216,7 @@ ACCOUNT_EMAIL_VERIFICATION = "mandatory"
 ACCOUNT_PREVENT_ENUMERATION = False
 ACCOUNT_EMAIL_CONFIRMATION_EXPIRE_DAYS = 1 / 12  # 2 hour
 
-ACCOUNT_ADAPTER = 'allauth_2fa.adapter.OTPAdapter'
+ACCOUNT_ADAPTER = "allauth_2fa.adapter.OTPAdapter"
 
 LOGIN_URL = env.str("LOGIN_URL", "/login/")
 SIGNUP_URL = env.str("SIGNUP_URL", "/signup/")
@@ -255,7 +255,6 @@ else:
 SESSION_COOKIE_DOMAIN = env.str("SESSION_COOKIE_DOMAIN", "localhost")
 
 #  refer to https://docs.djangoproject.com/en/4.1/topics/email/#smtp-backend
-# EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 EMAIL_USE_SSL = True
 EMAIL_HOST = env.str("EMAIL_HOST")
