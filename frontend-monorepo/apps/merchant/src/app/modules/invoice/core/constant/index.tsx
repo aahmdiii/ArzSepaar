@@ -1,6 +1,6 @@
 import BtcIcon from '@new-zion/assets/svg/btc.svg';
 import EthIcon from '@new-zion/assets/svg/eth.svg';
-import React from 'react';
+import React, {ReactNode} from 'react';
 
 export interface IHeaderCell {
   id: string;
@@ -41,7 +41,12 @@ export const headerTable:IHeaderCell[] = [
   },
 ];
 
-export const rows = [
+export interface IRows {
+  currency: string,
+  icon: ReactNode,
+  sum: string | number
+}
+export const rows:IRows[] = [
   {
     currency: 'BTC',
     icon: <BtcIcon />,
@@ -52,4 +57,39 @@ export const rows = [
     icon: <EthIcon />,
     sum: '10'
   },
+];
+
+export const selectOptions = [
+  {
+    label: 'currency',
+    value: 'currency1'
+  },
+  {
+    label: 'currency',
+    value: 'name'
+  },
+]
+
+export interface IListTabsItem {
+  label: string,
+  value: string,
+  isDisable: boolean,
+}
+
+export const listTabsItem:IListTabsItem[] = [
+  {
+    label: 'Invoice Links',
+    value: 'invoice',
+    isDisable: false,
+  },
+  {
+    label: 'Donations',
+    value: 'invoice/donations',
+    isDisable: true,
+  },
+  {
+    label: 'Subscriptions',
+    value: 'subscriptions',
+    isDisable: true,
+  }
 ];

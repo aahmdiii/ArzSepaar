@@ -23,7 +23,7 @@ export const sidebarTop: Array<INavItem> = [
   {
     title: 'sidebar.invoiceTools',
     icon: <BriefcaseSvg/>,
-    path: '/invoice-tools'
+    path: '/invoice-tools/invoice'
   },
   {
     title: 'sidebar.transactions',

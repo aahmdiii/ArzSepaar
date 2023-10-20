@@ -1,30 +1,14 @@
 import React, {FC, useState} from 'react';
-// import Payments from '@merchant/src/app/modules/invoice/pages/Payments';
 import {ZionTab} from '@new-zion/theme-ui';
 import {Outlet, useLocation, useNavigate} from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Divider from '@mui/material/Divider';
+import { listTabsItem } from '../../core/constant';
+import TabHeader from '@merchant/src/app/modules/invoice/pages/create-invoice/components/TabHeader';
 
-const CreateInvoice:FC<any> = () => {
+const CreateInvoice:FC = () => {
   const location = useLocation();
   const [url, setUrl] = useState<string>(location.pathname.split('/')[2]);
-  const listTabsItem = [
-    {
-      label: 'Payment Links',
-      value: 'payment-link',
-      isDisable: false,
-    },
-    {
-      label: 'Donations',
-      value: 'donations',
-      isDisable: true,
-    },
-    {
-      label: 'Subscriptions',
-      value: 'subscriptions',
-      isDisable: true,
-    }
-  ];
   const navigate = useNavigate();
   const changeTab = (event: React.SyntheticEvent, newValue: string) => {
     setUrl(newValue);
@@ -34,9 +18,7 @@ const CreateInvoice:FC<any> = () => {
   return (
     <>
       <Box mb={4} mt={2}>
-        <Box paddingX={2}>
-          <ZionTab listTabsItem={listTabsItem} value={url} callback={changeTab} />
-        </Box>
+        <TabHeader listItemTab={listTabsItem} val={url} callback={() => changeTab} />
         <Divider />
         <Outlet />
       </Box>
