@@ -1232,6 +1232,15 @@ class ShopWallet(BaseAbstractModel):
     )
     ordering_fields = ["-created_at"]
 
+    @property
+    def standard_status(self) -> str:
+        status = None
+        for choose in self.Status.choices:
+            value, name = choose
+            if value == self.status:
+                status = name.upper()
+        return status
+
 
 class ShopCurrency(BaseAbstractModel):
     class Meta:

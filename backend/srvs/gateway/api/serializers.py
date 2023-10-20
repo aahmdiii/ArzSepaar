@@ -91,6 +91,17 @@ class BaseInvoiceSerializer(Serializer):
     currency: CharField = CharField(source="currency.name")
 
 
+class WithOTPSerializer(ModelSerializer):
+    token: CharField = CharField(write_only=True, required=False)
+
+    class Meta:
+        fields = ["token"]
+
+    def save(self, **kwargs):
+        self.validated_data.pop("token")
+        super().save(**kwargs)
+
+
 # endregion
 
 
@@ -2045,5 +2056,18 @@ class SelfDailyAffiliateDepositSerializer(Serializer):
     )
     email: CharField = CharField()
     level: IntegerField = IntegerField()
+
+
+class SelfShopWalletSerializer(WithOTPSerializer):
+    status: CharField = CharField(source="standard_status", read_only=True)
+
+    class Meta:
+        model = ShopWallet
+        fields = [
+            *WithOTPSerializer.Meta.fields,
+            "shop",
+            "address",
+            "status",
+        ]
 
 # endregion

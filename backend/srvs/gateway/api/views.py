@@ -17,7 +17,7 @@ from rest_framework.mixins import (
     RetrieveModelMixin,
     UpdateModelMixin,
 )
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import BasePermission, IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.serializers import ValidationError
@@ -80,6 +80,7 @@ from backend.srvs.gateway.api.models import (
 from backend.srvs.gateway.api.permissions import (
     AllowedIpList,
     CustomDjangoModelPermission,
+    WithOTPPermission,
     WithPasswordPermission,
 )
 from backend.srvs.gateway.api.serializers import (
@@ -158,6 +159,7 @@ from backend.srvs.gateway.api.serializers import (
     SelfShopSerializer,
     SelfShopTotalInvoicesDigestSerializer,
     SelfShopUpdateWithPasswordSerializer,
+    SelfShopWalletSerializer,
     SelfSubscriptionSerializer,
     SelfUserGenerateTokenSerializer,
     SelfUserSerializer,
@@ -1634,6 +1636,28 @@ class SelfShopCurrencyViewSet(ListModelMixin, UpdateModelMixin, GenericViewSet):
         user = self.request.user
         queryset = ShopCurrency.objects.filter(shop__owner=user).all()
         return queryset
+
+
+class SelfShopWalletViewSet(ModelViewSet):
+    serializer_class = SelfShopWalletSerializer
+    filter_backends = [DjangoFilterBackend]
+    filterset_fields = {
+        "shop": ["exact"],
+        "address": ["icontains"],
+        "status": ["exact"],
+        "created_at": ["gt", "lt"],
+    }
+    permission_classes = [IsAuthenticated]
+
+    def get_permissions(self) -> list[BasePermission]:
+        permission_classes = [IsAuthenticated]
+        if (self.action == "create") or (self.action == "update"):
+            permission_classes.append(WithOTPPermission)
+
+        return [permission() for permission in permission_classes]
+
+    def get_queryset(self):
+        return ShopWallet.objects.filter(shop__owner=self.request.user)
 
 
 # endregion

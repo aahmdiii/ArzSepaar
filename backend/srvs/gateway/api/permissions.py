@@ -21,10 +21,8 @@ class WithPasswordPermission(BasePermission):
             return False
 
         user = User.objects.get(id=request.user.id)
-        if not user.check_password(password):
-            return False
-
-        return True
+        is_verified = user.check_password(password)
+        return is_verified
 
 
 class WithOTPPermission(BasePermission):
@@ -39,7 +37,8 @@ class WithOTPPermission(BasePermission):
             return False
 
         user: User = User.objects.get(id=request.user.id)
-        return user.verify_otp(token)
+        is_verified = user.verify_otp(token)
+        return is_verified
 
 
 class CustomDjangoModelPermission(DjangoModelPermissions):
