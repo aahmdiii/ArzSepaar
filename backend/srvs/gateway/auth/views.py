@@ -1,4 +1,4 @@
-from allauth.account.views import SignupView
+from allauth.account.views import SignupView as AllAuthSignUpView
 from django.http import (
     HttpRequest,
     HttpResponse,
@@ -9,22 +9,17 @@ from django.shortcuts import (
     get_object_or_404,
     render,
 )
-from django.views.decorators.http import (
-    require_GET,
-)
-from rest_framework.authtoken.models import Token
+from django.views.decorators.http import require_GET
 
-from backend.srvs.gateway.api.models import ReferralLink, Shop, User
-from backend.srvs.gateway.auth.forms import (
-    UserRegisterForm,
-)
+from backend.srvs.gateway.api.models import ReferralLink
+from backend.srvs.gateway.auth.forms import UserRegisterForm
 from backend.srvs.gateway.auth.settings import (
     SIGNUP_URL,
     WEBSITE_FIRST_PAGE,
 )
 
 
-class SignUpView(SignupView):
+class SignUpView(AllAuthSignUpView):
     form_class = UserRegisterForm
 
     def get_initial(self):
@@ -40,20 +35,6 @@ class SignUpView(SignupView):
         initial["referral_email"] = referral.shop.owner.email
 
         return initial
-
-    def form_valid(self, form: UserRegisterForm) -> HttpResponse:
-        user: User = form.instance
-        user.referral_link = form.cleaned_data["referral"]
-
-        form.instance.username = user.email
-        response = super().form_valid(form)
-
-        shop_title = form.cleaned_data["shop"]
-        shop = Shop.objects.create(name=shop_title, owner_id=user.id, default=True)
-        shop.save()
-        Token.objects.create(user=user)
-
-        return response
 
 
 @require_GET

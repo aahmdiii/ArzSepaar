@@ -2,14 +2,14 @@ from captcha.fields import ReCaptchaField
 from captcha.widgets import ReCaptchaV2Checkbox
 from django import forms
 from django.contrib.auth import get_user_model
-from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
+from allauth.account.forms import SignupForm, LoginForm
 from django.core.exceptions import ValidationError
 from phonenumber_field.formfields import PhoneNumberField
 
 from backend.srvs.gateway.api.models import ReferralLink
 
 
-class UserRegisterForm(UserCreationForm):
+class UserRegisterForm(SignupForm):
     phone = PhoneNumberField()
     shop = forms.CharField(max_length=20)
     captcha = ReCaptchaField(widget=ReCaptchaV2Checkbox)
@@ -19,6 +19,19 @@ class UserRegisterForm(UserCreationForm):
             "invalid": "Referral Link is invalid",
         },
     )
+
+    class Meta:
+        model = get_user_model()
+        fields = [
+            "first_name",
+            "last_name",
+            "email",
+            "shop",
+            "phone",
+            "password1",
+            "password2",
+            "referral",
+        ]
 
     def clean_phone(self):
         phone = self.cleaned_data.get("phone")
@@ -36,19 +49,12 @@ class UserRegisterForm(UserCreationForm):
             referral = referral.first()
         return referral
 
-    class Meta:
-        model = get_user_model()
-        fields = [
-            "first_name",
-            "last_name",
-            "email",
-            "shop",
-            "phone",
-            "password1",
-            "password2",
-            "referral",
-        ]
+    def save(self, request):
+        user = super().save(request)
+        user.referral_link = self.cleaned_data["referral"]
+        user.save()
+        return user
 
 
-class UserLoginForm(AuthenticationForm):
+class UserLoginForm(LoginForm):
     captcha = ReCaptchaField(widget=ReCaptchaV2Checkbox)

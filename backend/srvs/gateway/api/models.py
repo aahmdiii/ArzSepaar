@@ -333,6 +333,10 @@ class User(AbstractUser):
         self.email = self.email.lower()
         super().save(*args, **kwargs)
 
+        if self._state.adding:
+            Shop.objects.create(name="default", owner=self, default=True)
+            Token.objects.create(user=self)
+
     @property
     def standard_status(self) -> str:
         for choose in self.Status.choices:
