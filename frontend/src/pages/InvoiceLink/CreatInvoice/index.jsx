@@ -196,7 +196,7 @@ export default function CreateInvoice({ setOpen }) {
           />
           <CheckBox
             onChange={(e) => {
-                setCheckedCommission(e.target.checked);
+              setCheckedCommission(e.target.checked);
               dispatch(
                 {
                   field: 'commission_paid_by_user',
