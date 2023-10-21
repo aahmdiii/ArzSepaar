@@ -19,6 +19,9 @@ import BarChart from './lib/bar-chart';
 import AreaChart from './lib/area-chart';
 import TableList from './lib/table-list';
 import TableRowsLoader from './lib/table-skeleton';
+import ThreePoints from './lib/more-menu';
+import MoreMenu from './lib/more-menu';
+import Back from './lib/back';
 
 export {
   MuiTheme,
@@ -42,4 +45,7 @@ export {
   AreaChart,
   TableList,
   TableRowsLoader,
+  ThreePoints,
+  MoreMenu,
+  Back
 };

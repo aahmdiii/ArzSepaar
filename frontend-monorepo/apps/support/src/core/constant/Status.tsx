@@ -1,0 +1,15 @@
+export const STATUS_OPTIONS = [
+  { value: '', label: 'All Status' },
+  { value: 'Pending', label: 'Pending' },
+  { value: 'Confirming', label: 'Confirming' },
+  { value: 'Expired', label: 'Expired' },
+  { value: 'Completed', label: 'Completed' },
+  { value: 'Rejected', label: 'Rejected' },
+  { value: 'Refunding', label: 'Refunding' },
+  { value: 'Refunded', label: 'Refunded' },
+  { value: 'Canceled', label: 'Canceled' },
+  { value: 'Delayed', label: 'Delayed' },
+  { value: 'Underpaid', label: 'Underpaid' },
+  { value: 'Overpaid', label: 'Overpaid' },
+  { value: 'Multiple', label: 'Multiple' },
+];

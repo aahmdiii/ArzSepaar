@@ -5,19 +5,20 @@ import Box from '@mui/material/Box';
 
 const PrivateRoutes = () => {
   const WalletRoutes = lazy(() => import('../modules/wallet/WalletRoutes'))
-
+  const ShopsRoutes = lazy(() => import('../modules/shops/ShopsRoutes'))
   return (
     <Routes>
       <Route>
-        {/* Redirect to Dashboard after success chat/registartion */}
-        {/* Pages */}
         <Route path='wallet/*' element={
           <SuspensedView>
             <WalletRoutes/>
           </SuspensedView>
         }/>
-        {/* <Route path='dashboard' element={<DashboardWrapper />} /> */}
-        {/* Page Not Found */}
+        <Route path='shops/*' element={
+          <SuspensedView>
+            <ShopsRoutes/>
+          </SuspensedView>
+        }/>
         <Route path='*' element={<Navigate to='/error/404'/>}/>
       </Route>
     </Routes>

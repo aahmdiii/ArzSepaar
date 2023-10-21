@@ -21,6 +21,7 @@ export const WithImage:FC<IWithImage> = ({ callBack, label }) => {
   );
 };
 
+
 const ZionBaseCard: FC<IZionBaseCardProp> = ({
   title,
   labelButton,
@@ -29,6 +30,7 @@ const ZionBaseCard: FC<IZionBaseCardProp> = ({
   children,
   isImage,
   callBack,
+  titleSize,
 }) => {
   const {t} = useTranslation();
   return (
@@ -38,7 +40,7 @@ const ZionBaseCard: FC<IZionBaseCardProp> = ({
           <Box display="flex" justifyContent="space-between">
             <Box>
               <Typography
-                variant="xLarge"
+                variant={titleSize ? titleSize : 'xLarge'}
                 color={(theme) => (theme.palette.primary as ZionColor)['contrastText']}
               >
                 {title && t(title)}

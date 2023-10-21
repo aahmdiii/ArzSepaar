@@ -141,7 +141,7 @@ const components = (theme: Theme) => {
           },
         },
         {
-          props: {variant: 'text', colorText: 'black'},
+          props: {variant: 'text', size: 'medium'},
           style: {
             color: colors.primary.contrastText,
             padding: 0,

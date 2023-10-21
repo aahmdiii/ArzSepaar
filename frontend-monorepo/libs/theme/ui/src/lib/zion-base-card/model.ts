@@ -1,5 +1,6 @@
 import { ReactNode } from 'react';
 
+type TypographyVariant = | 'xLarge' | 'largeBold';
 export interface IZionBaseCardProp {
   title?: string;
   labelButton?: string;
@@ -7,5 +8,6 @@ export interface IZionBaseCardProp {
   moreDescription?: string;
   children?: ReactNode;
   isImage: boolean;
-  callBack?: () => void
+  callBack?: () => void,
+  titleSize?: TypographyVariant,
 }

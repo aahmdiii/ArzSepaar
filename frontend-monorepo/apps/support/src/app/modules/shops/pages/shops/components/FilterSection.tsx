@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {FilterContainer, ZionSelect} from '@new-zion/theme-ui';
 import Grid from '@mui/material/Grid'
 import TextField from '@mui/material/TextField';
-import {IGridSection} from '@support/src/app/modules/user/core/model';
+import {IGridSection} from '@support/src/app/modules/shops/core/model';
 
 export const GridSection:FC<IGridSection> = ({children}) => {
   return (
@@ -18,7 +18,7 @@ export const LEVEL = [
 ];
 const FilterSection = () => {
   return (
-    <FilterContainer>
+    <FilterContainer fileName='user'>
       <Grid container gap={1}>
         <GridSection>
           <TextField placeholder="Email" />

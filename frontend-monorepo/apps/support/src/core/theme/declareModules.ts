@@ -14,6 +14,8 @@ declare module '@mui/material/styles/createPalette' {
     700?: string;
     800?: string;
     900?: string;
+    contrastText?: string;
+    dark?: string;
   }
 
   interface CustomPalette {

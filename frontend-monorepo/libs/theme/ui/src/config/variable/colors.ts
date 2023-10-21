@@ -2,7 +2,7 @@ const colors = {
   primary: {
     main: '#65B567',
     light: '#475569',
-    // dark: '#0F172A',
+    dark: '#0F172A',
     contrastText: '#1E293B',
   },
   secondary: {
@@ -38,6 +38,7 @@ const colors = {
     400: '#65B567',
     500: '#4caf50',
     600: '#65b5677f',
+    800: '#04BA69',
   },
   info: {
     main: '#F5F2FF',

@@ -13,8 +13,10 @@ import {IFilterContainer} from './model';
 import ExportPdf from '../export-pdf';
 import ExportExcel from '../export-excel';
 import {ZionAccordion} from './styled';
+// @ts-ignore
 import DownloadSvgIcon from '@new-zion/assets/svg/green-icon-download.svg'
 import SvgIcon from '@mui/material/SvgIcon';
+import {ZionColor} from '@mui/material/styles/createPalette';
 import Divider from '@mui/material/Divider';
 
 const FilterContainer: FC<IFilterContainer> = ({
@@ -61,7 +63,7 @@ const FilterContainer: FC<IFilterContainer> = ({
             gap={3}
           >
             <Box display='flex' alignItems="center">
-              <Box display="flex" gap={1}>
+              <Box display="flex" gap={2}>
                 <Button
                   variant="outlined"
                   onClick={apply}
@@ -81,7 +83,10 @@ const FilterContainer: FC<IFilterContainer> = ({
                   onClick={openExport}
                   style={{border: 'none'}}
                 >
-                  <Typography variant="small">
+                  <Typography
+                    variant="small"
+                    color={(theme) => theme.palette.primary.main}
+                  >
                     {t('global.export')}
                   </Typography>
                   <SvgIcon sx={{ ml:1 }}>

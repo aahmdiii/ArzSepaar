@@ -1,5 +1,4 @@
 import {Outlet} from 'react-router-dom';
-
 import Container from '@mui/material/Container';
 import {ZionMain} from '@merchant/src/app/styled';
 import Box from '@mui/material/Box';

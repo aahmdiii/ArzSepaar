@@ -1,8 +1,8 @@
 import {ZionBaseCard} from '@new-zion/theme-ui';
-import FilterSection from '@support/src/app/modules/user/core/FilterSection';
-import TableSection from '@support/src/app/modules/user/core/TableSection';
+import FilterSection from '@support/src/app/modules/users/core/FilterSection';
+import TableSection from '@support/src/app/modules/users/core/TableSection';
 
-const User = () => {
+const Users = () => {
   const list = [
     {
       a: 'parisa',
@@ -13,11 +13,11 @@ const User = () => {
     },
   ];
   return (
-    <ZionBaseCard title="Verification">
+    <ZionBaseCard title="Users" isImage={false}>
       <FilterSection/>
       <TableSection list={list}/>
     </ZionBaseCard>
   );
 }
 
-export default User;
+export default Users;
