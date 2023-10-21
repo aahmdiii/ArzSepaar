@@ -17,6 +17,7 @@ const colors = {
     700: '#E6F5E6',
     800: '#E7E5E4',
     900: '#E7E8F1',
+    A100: '#DBECDE',
   },
   tertiary: {
     main: '#CBD5E1',
@@ -28,6 +29,7 @@ const colors = {
     500: '#666E7A',
     600: '#0F172A',
     700: '#000',
+    800: '#5A606D',
   },
   success: {
     main: '#39873B',
@@ -39,6 +41,7 @@ const colors = {
     500: '#4caf50',
     600: '#65b5677f',
     800: '#04BA69',
+    900: '#A5E6A7',
   },
   info: {
     main: '#F5F2FF',

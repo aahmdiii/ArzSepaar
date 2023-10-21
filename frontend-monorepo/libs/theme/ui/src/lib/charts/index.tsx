@@ -3,8 +3,9 @@ import ReactEcharts from 'echarts-for-react';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {useTheme} from '@mui/material/styles';
 import {IData, IParams} from './model';
+import Colors from '../../config/variable/colors';
 
-const AreaChart: FC<IData> = ({xAxis, yAxis}) => {
+const Charts: FC<IData> = ({xAxis, yAxis, variant, option}) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
@@ -16,63 +17,56 @@ const AreaChart: FC<IData> = ({xAxis, yAxis}) => {
       top: '10%',
       left: '5%',
       position: 'center',
-      borderColor: '#DBECDE',
+      borderColor: Colors.secondary['A100']
     },
     tooltip: {
-      backgroundColor: '#0F172A',
+      backgroundColor: Colors.tertiary['600'],
       textStyle: {
-        color: '#E2E8F0',
+        color: Colors.secondary['500'],
       },
     },
     xAxis: {
       show: !isMobile,
       data: xAxis,
-      boundaryGap: false,
+      boundaryGap: variant === 'bar' ,
       axisLine: {
         lineStyle: {
           show: true,
-          color: '#DBECDE'
+          color: Colors.secondary['A100']
         },
       },
       axisLabel: {
-        color: '#5A606D',
+        color: Colors.tertiary['800'],
       },
       splitLine: {
         show: true,
         lineStyle: {
-          color: '#DBECDE',
+          color: Colors.secondary['A100'],
           type: 'solid',
         },
       },
     },
-    yAxis: {
-      splitNumber: 10,
-      axisLabel: {
-        formatter: isMobile ? null : '{value} $',
-      },
-      position: 'right',
-      splitLine: {
-        show: true,
-        lineStyle: {
-          color: '#DBECDE',
-          type: 'solid',
+    yAxis:
+      {
+        splitNumber: 10,
+        axisLabel: {
+          formatter: isMobile ? null : '{value} $',
+        },
+        position: 'right',
+        splitLine: {
+          show: true,
+          lineStyle: {
+            color: '#DBECDE',
+            type: 'solid',
+          },
         },
       },
-    },
     series: [{
       position: 'center',
-      data: yAxis,
       name: yAxis,
-      type: 'line',
-      smooth: true,
-      itemStyle: {
-        color: '#65B567',
-      },
-      areaStyle: {
-        color: '#65B567',
-        opacity: 0.15,
-        border: [1, 'solid', '#65B567'],
-      },
+      type: variant,
+      data: yAxis,
+      ...option,
       tooltip: {
         formatter (params: IParams) {
           return (
@@ -82,15 +76,15 @@ const AreaChart: FC<IData> = ({xAxis, yAxis}) => {
           );
         },
       },
-    }],
+    },
+    ],
   };
   return (
     <ReactEcharts
-      option={options}
+      option={{ ...options }}
       style={{height: '400px', width: '100%'}}
-      className="chart"
     />
   );
 }
 
-export default AreaChart;
+export default Charts;

@@ -2,9 +2,13 @@ import React, { FC } from 'react';
 import Checkbox from '@mui/material/Checkbox';
 import { CheckBoxSquare } from './styled';
 import FormControlLabel from '@mui/material/FormControlLabel';
+// @ts-ignore
 import CheckIcon from '@new-zion/assets/svg/circle-check-solid1.svg';
+// @ts-ignore
 import CheckIconSquare from '@new-zion/assets/svg/check-icon.svg';
+// @ts-ignore
 import IconCircle from '@new-zion/assets/svg/circle-check-outlined.svg';
+// @ts-ignore
 import SquareIcon from '@new-zion/assets/svg/square-icon.svg';
 import { ICheckBox } from './model';
 import Box from '@mui/material/Box';

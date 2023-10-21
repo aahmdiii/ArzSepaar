@@ -15,8 +15,6 @@ import SuccessAlert from './lib/alert';
 import FilterContainer from './lib/filter-container';
 import BoxMultiPercentage from './lib/box-multi-percentage';
 import AlertBox from './lib/alert-box';
-import BarChart from './lib/bar-chart';
-import AreaChart from './lib/area-chart';
 import TableList from './lib/table-list';
 import TableRowsLoader from './lib/table-skeleton';
 import ThreePoints from './lib/more-menu';
@@ -41,8 +39,6 @@ export {
   FilterContainer,
   BoxMultiPercentage,
   AlertBox,
-  BarChart,
-  AreaChart,
   TableList,
   TableRowsLoader,
   ThreePoints,
