@@ -20,6 +20,7 @@ const ZionSwitch: FC<ISwitch> = ({
         }
         label={label}
         checked={isChecked}
+        labelPlacement="start"
         disabled={isDisabled}
       />
     </FormGroup>

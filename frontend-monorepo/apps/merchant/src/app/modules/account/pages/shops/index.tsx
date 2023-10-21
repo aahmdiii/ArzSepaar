@@ -1,0 +1,35 @@
+import Box from '@mui/material/Box';
+import {FC, useState} from 'react';
+import HeaderSection from '@merchant/src/app/modules/account/pages/shops/components/HeaderSection';
+import AddNewShopModal from '@merchant/src/app/modules/account/pages/shops/components/AddNewShopModal';
+import CardShops from '@merchant/src/app/modules/account/pages/shops/components/CardShops';
+
+const Shops:FC = () => {
+  const [openNewShopModal , setOpenNewShopModal] = useState<boolean>(false);
+  const defaultCallback = () => {
+    console.log('defaultCallback')
+  }
+  const activeCallback = () => {
+    console.log('activeCallback')
+  }
+  return (
+    <Box mt={3}>
+      <HeaderSection openModal={() => setOpenNewShopModal(true)} />
+      <Box mt={2}>
+        <CardShops
+          openModal={() => setOpenNewShopModal(true)}
+          defaultCallback={defaultCallback}
+          activeCallback={activeCallback}
+          shopName="Develop"
+        />
+        <AddNewShopModal
+          createShop={() => console.log('Create new Shop success')}
+          isOpen={openNewShopModal}
+          setIsOpen={() => setOpenNewShopModal(!openNewShopModal)}
+        />
+      </Box>
+    </Box>
+  )
+}
+
+export default Shops;

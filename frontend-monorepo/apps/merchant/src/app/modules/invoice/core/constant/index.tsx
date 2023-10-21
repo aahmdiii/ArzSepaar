@@ -84,7 +84,7 @@ export const listTabsItem:IListTabsItem[] = [
   },
   {
     label: 'Donations',
-    value: 'invoice/donations',
+    value: 'donations',
     isDisable: true,
   },
   {

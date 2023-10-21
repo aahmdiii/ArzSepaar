@@ -8,6 +8,8 @@
     "openFilter": "Open Filter",
     "apply": "Apply",
     "yourName": "Your name",
+    "company": "Company",
+    "email": "Email",
     "phoneNumber": "Phone number",
     "send": "send",
     "download": "Download",
@@ -30,7 +32,15 @@
     "fixRate": "Fix rate",
     "feePaidUser": "Fee paid by user",
     "commissionPaidUser": "Commission paid by user",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "edit": "edit",
+    "yourCurrentPassword": "Your current password",
+    "shopName": "Shop name",
+    "noData": "No Data",
+    "password": "Password",
+    "changePass": "Change Password",
+    "date": "Date",
+    "status": "Status"
   },
   "sidebar": {
     "start": "Start",
@@ -107,6 +117,27 @@
       "orderDescription": "Order description (optional)",
       "placeholderDescription": "Describe your order here",
       "rateTitle": "Rate and fee settings"
+    }
+  },
+  "account": {
+    "general": {
+      "onlyVisible": "This only visible for you",
+      "description": "Here you can change your personal information, it won't be shown to anyone"
+    },
+    "security": {
+      "description": "We recommend to change your password at least once in a few months for security reasons",
+      "titleTable": "Latest sessions",
+      "tableDescription": "Here you can see all the latest logins into your account",
+      "ip": "IP",
+      "location": "Location"
+    },
+    "shops": {
+      "description": "Here you can control your existing shops. Choose the one which gonna be opened by default when you login into your account, make them inactive if you're no more using some of your shops or create new ones.",
+      "addNewShop": "Add new Shop",
+      "active": "Active",
+      "default": "Default",
+      "descriptionModal" : "New shop will be added to your account",
+      "createShop": "Create Shop"
     }
   },
   "footer": {

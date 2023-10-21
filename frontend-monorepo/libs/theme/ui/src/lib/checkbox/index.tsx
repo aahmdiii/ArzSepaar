@@ -24,6 +24,7 @@ const FilledCheckbox = ({ isChecked, callback, label }: Pick<ICheckBox, 'isCheck
             checkedIcon={<CheckIcon />}
           />
         }
+        labelPlacement="start"
         label={label}
       />
     </Box>

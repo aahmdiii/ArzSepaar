@@ -56,7 +56,7 @@ const ZionModal: FC<IModal> = (
           >
             {description}
           </Typography>
-          <Box marginTop="10px">{children}</Box>
+          <Box>{children}</Box>
         </StyledModal>
       </Modal>
     </Box>

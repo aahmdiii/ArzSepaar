@@ -7,7 +7,7 @@ import React, {FC} from 'react';
 export interface  ITab{
   listItemTab: IListTabsItem[],
   val: string,
-  callback: () => void
+  callback: (event: React.SyntheticEvent, newValue: string) => void
 }
 
 

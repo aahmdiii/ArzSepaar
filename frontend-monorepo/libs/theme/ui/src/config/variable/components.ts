@@ -77,6 +77,12 @@ const components = (theme: Theme) => {
       },
       variants: [
         {
+          props: {variant: 'contained'},
+          style: {
+            color: colors.secondary.main,
+          }
+        },
+        {
           props: {variant: 'contained', size: 'large'},
           style: {
             backgroundColor: colors.primary,
@@ -309,6 +315,15 @@ const components = (theme: Theme) => {
         root: {
           padding: '0 0 10px 0',
         },
+      }
+    },
+    MuiInputBase: {
+      styleOverrides: {
+        root: {
+          backgroundColor: colors.secondary['100'],
+          fontSize: '14px',
+          fontWeight: 600
+        }
       }
     }
   };
