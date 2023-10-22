@@ -27,7 +27,7 @@ class RabbitAdapter:
         self._queue = queue
 
     def declare(self) -> None:
-        self._channel.exchange_declare(exchange="dlx", exchange_type="direct")
+        self._channel.exchange_declare(exchange="dlx", exchange_type="direct", durable=True)
 
         delay_queue = self._queue + "-delay"
         delay_queue_args = {

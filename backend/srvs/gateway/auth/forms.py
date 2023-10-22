@@ -1,8 +1,8 @@
+from allauth.account.forms import LoginForm, SignupForm
 from captcha.fields import ReCaptchaField
 from captcha.widgets import ReCaptchaV2Checkbox
 from django import forms
 from django.contrib.auth import get_user_model
-from allauth.account.forms import SignupForm, LoginForm
 from django.core.exceptions import ValidationError
 from phonenumber_field.formfields import PhoneNumberField
 

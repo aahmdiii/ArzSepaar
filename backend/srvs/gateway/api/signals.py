@@ -19,13 +19,14 @@ def publish_payment_hook(sender: Payment, instance, **kwargs):
     _ = kwargs
     del kwargs
 
-    instance = Payment.objects.get(pk=instance.pk)
+    instance: Payment = Payment.objects.get(pk=instance.pk)
     if instance.method == Payment.Method.MOCK:
         return
 
     serializer = SelfPaymentSerializer(instance=instance)
     shop: Shop = instance.preliminary_transaction.shop
     hook = {
+        "shop": str(shop.id),
         "url": shop.webhook_url,
         "payment": serializer.data,
         "hmac_secret": shop.owner.hmac_secret,

@@ -246,6 +246,9 @@ class GatewayClient:
     def update_kyc_state(self, details):
         self.rest.post(url="users/update-kyc-state/", data=details)
 
+    def create_hook(self, details):
+        self.rest.post(url="hooks/", data=details)
+
 
 class AsyncGatewayClient:
     def __init__(self, rabbit_url: str, queue: str) -> None:
@@ -382,6 +385,14 @@ class AsyncGatewayClient:
         self.rabbit.publish(
             {
                 "function": "update_kyc_state",
+                "payload": details,
+            },
+        )
+
+    def create_hook(self, details: dict):
+        self.rabbit.publish(
+            {
+                "function": "create_hook",
                 "payload": details,
             },
         )

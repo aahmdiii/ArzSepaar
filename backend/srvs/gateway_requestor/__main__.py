@@ -171,6 +171,10 @@ def callback(request: Request):
             details = request["payload"]
             gateway.update_kyc_state(details)
             log.info(f"update kyc state {details}")
+        case "create_hook":
+            details = request["payload"]
+            gateway.create_hook(details)
+            log.info(f"webhook history added. {details}")
 
 
 def main():

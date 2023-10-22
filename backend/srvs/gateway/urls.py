@@ -14,6 +14,7 @@ from backend.srvs.gateway.api.views import (
     CoinViewSet,
     ConversionViewSet,
     CurrencyViewSet,
+    HookViewSet,
     InvoiceViewSet,
     NetworkViewSet,
     PaymentViewSet,
@@ -92,6 +93,7 @@ private_router.register(r"blocks", BlockViewSet, basename="_blocks")
 private_router.register(r"transactions", TransactionViewSet, basename="_transactions")
 private_router.register(r"users", UsersViewSet, basename="_users")
 private_router.register(r"subscription-customers", SubscriptionCustomerViewSet, basename="_subscription_customers")
+private_router.register(r"hooks", HookViewSet, basename="_hooks")
 
 public_router.register(r"coins", PublicCoinViewSet, basename="coins")
 public_router.register(r"currencies", PublicCurrencyViewSet, basename="currencies")

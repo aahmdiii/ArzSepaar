@@ -38,6 +38,7 @@ from django.db.models import (
     ForeignKey,
     IntegerChoices,
     IntegerField,
+    JSONField,
     Manager,
     ManyToManyField,
     Min,
@@ -3126,6 +3127,19 @@ class InternalTransaction(BaseAbstractModel):
             total = internal_txs_grouped_by["total"]
 
         return total
+
+
+class Hook(BaseAbstractModel):
+    shop: ForeignKey[Shop] = ForeignKey(
+        to=Shop,
+        on_delete=RESTRICT,
+        related_name="hooks",
+        db_index=True,
+        null=True,
+    )
+    webhook_url: URLField[str] = URLField()
+    status: IntegerField = IntegerField()
+    payload: JSONField = JSONField()
 
 
 # endregion

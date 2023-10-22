@@ -59,6 +59,7 @@ from backend.srvs.gateway.api.models import (
     DailyCurrencyDepositDBView,
     DailyDepositDBView,
     DonationLink,
+    Hook,
     Invoice,
     MonthlyDepositDBView,
     Network,
@@ -95,6 +96,7 @@ from backend.srvs.gateway.api.serializers import (
     CurrencySerializer,
     EmptySerializer,
     GenerateConversionSerializer,
+    HookSerializer,
     InvoiceSerializer,
     NetworkSerializer,
     PaymentSerializer,
@@ -543,6 +545,11 @@ class UsersViewSet(GenericViewSet):
         user.update_kyc_status(validated_data)
 
         return Response(status=HTTP_204_NO_CONTENT)
+
+
+class HookViewSet(ModelViewSet):
+    queryset = Hook.objects.all()
+    serializer_class = HookSerializer
 
 
 # endregion

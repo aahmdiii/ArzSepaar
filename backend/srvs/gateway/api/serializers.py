@@ -34,6 +34,7 @@ from backend.srvs.gateway.api.models import (
     Conversion,
     Currency,
     DonationLink,
+    Hook,
     Invoice,
     Network,
     Payment,
@@ -321,6 +322,20 @@ class CreateConversionTransferSerializer(Serializer):
     height: IntegerField = IntegerField(read_only=True)
     type: IntegerField = IntegerField(read_only=True)
     block_date: DateTimeField = DateTimeField(read_only=True)
+
+
+class HookSerializer(ModelSerializer):
+    class Meta:
+        model = Hook
+        fields = [
+            "shop",
+            "webhook_url",
+            "status",
+            "payload",
+        ]
+        read_only_fields = [
+            *BaseSerializer.Meta.fields,
+        ]
 
 
 # endregion
