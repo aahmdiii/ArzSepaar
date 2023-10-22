@@ -1,16 +1,12 @@
 import Box from '@mui/material/Box';
-import FilterSection from '@support/src/app/modules/shops/pages/IPs/component/FilterSection';
+import FilterSection from './component/FilterSection';
 import {Back, ZionBaseCard} from '@new-zion/theme-ui';
 import Divider from '@mui/material/Divider';
-import TableSection from '@support/src/app/modules/shops/pages/IPs/component/TableSection';
+import TableSection from './component/TableSection';
+import {listIPs} from '../../core/constant';
 
 const Ips = () => {
-  const listIPs = [
-    {
-      a: 'a',
-      b: 'b',
-    }
-  ]
+
   return (
     <Box>
       <Back link="/shops" />

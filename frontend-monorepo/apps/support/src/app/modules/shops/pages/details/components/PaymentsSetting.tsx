@@ -1,6 +1,6 @@
 import {ZionBaseCard} from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
-import LabeledValue from '@support/src/app/modules/shops/pages/details/components/LabelValue';
+import LabeledValue from '../../../../../../core/components/label-value';
 
 const PaymentsSetting = () => {
   return (

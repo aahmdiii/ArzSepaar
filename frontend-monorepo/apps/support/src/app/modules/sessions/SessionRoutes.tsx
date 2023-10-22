@@ -1,12 +1,12 @@
 import {Route, Routes} from 'react-router-dom'
-import Wallet from '@merchant/src/app/modules/wallet/pages';
+import Sessions from '@support/src/app/modules/sessions/page';
 
 const WalletRoutes = () => {
   return (
     <Routes>
       <Route>
         <Route path='/' element={
-          <Wallet/>
+          <Sessions/>
         }>
         </Route>
       </Route>

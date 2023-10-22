@@ -4,10 +4,10 @@ import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {useTheme} from '@mui/material/styles';
 import {TableRowsLoader, TableList, MoreMenu} from '@new-zion/theme-ui';
-import {IList} from '@support/src/app/modules/shops/core/model';
 import {headerTable, headerTableMobile, moreList} from '@support/src/app/modules/shops/core/constant';
+import {IListShops} from '@support/src/app/modules/shops/core/model';
 
-const TableSection: FC<IList> = ({list}) => {
+const TableSection: FC<IListShops> = ({listShops}) => {
 
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
@@ -26,8 +26,8 @@ const TableSection: FC<IList> = ({list}) => {
 
   return (
     <TableList headerCells={dataTableLabel()}>
-      {list ? (
-        list.map((item: any) => (
+      {listShops ? (
+        listShops.map((item: any) => (
           <TableRow key={item.id}>
             <TableCell align="center" size="small">
               {validateString(item.a)}

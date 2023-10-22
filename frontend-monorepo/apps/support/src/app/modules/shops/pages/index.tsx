@@ -1,15 +1,12 @@
-import {FC} from 'react';
 import {Outlet} from 'react-router-dom';
 import Box from '@mui/material/Box';
 
-const ShopContainer:FC<any> = () => {
+const ShopContainer = () => {
 
   return (
-    <>
-      <Box>
-        <Outlet />
-      </Box>
-    </>
+    <Box>
+      <Outlet />
+    </Box>
   )
 }
 

@@ -2,7 +2,7 @@ import {FC} from 'react';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import {ZionColor} from '@mui/material/styles/createPalette';
-import {ILabelValue} from '@support/src/app/modules/shops/core/model';
+import {ILabelValue} from '@support/src/core/components/label-value/model';
 
 const LabelValue: FC<ILabelValue> = ({label, value}) => {
   return (

@@ -4,15 +4,8 @@ export interface IGridSection {
   children: ReactNode,
 }
 
-export interface IList {
-  list: any,
-}
-
-export interface ILabelValue {
-  label: string,
-  value: string | number,
-  color?: () => void,
-  fontSize?: string,
+export interface IListShops {
+  listShops: any,
 }
 
 export interface IListAPIKey {
@@ -25,4 +18,8 @@ export interface IListWallet {
 
 export interface IListIPs {
   listIPs: any,
+}
+
+export interface IListCommission {
+  list: any,
 }

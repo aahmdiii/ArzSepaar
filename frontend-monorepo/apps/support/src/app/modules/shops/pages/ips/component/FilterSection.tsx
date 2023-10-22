@@ -1,7 +1,7 @@
 import {FilterContainer, ZionSelect} from '@new-zion/theme-ui';
 import Grid from '@mui/material/Grid'
 import TextField from '@mui/material/TextField';
-import {STATUS_OPTIONS} from '@support/src/core/constant/Status';
+import {statusOption} from '@support/src/core/constant/Status';
 
 const FilterSection = () => {
   return (
@@ -11,7 +11,7 @@ const FilterSection = () => {
           <TextField placeholder="address" />
         </Grid>
         <Grid xs={7} lg={7} xl={3}>
-          <ZionSelect options={STATUS_OPTIONS} value="Currency From" callback={(e) => console.log(e)} />
+          <ZionSelect options={statusOption} value="Currency From" callback={(e) => console.log(e)} />
         </Grid>
       </Grid>
     </FilterContainer>

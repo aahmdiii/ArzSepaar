@@ -317,15 +317,6 @@ const components = (theme: Theme) => {
         },
       }
     },
-    MuiInputBase: {
-      styleOverrides: {
-        root: {
-          backgroundColor: colors.secondary['100'],
-          fontSize: '14px',
-          fontWeight: 600
-        }
-      }
-    }
   };
 };
 

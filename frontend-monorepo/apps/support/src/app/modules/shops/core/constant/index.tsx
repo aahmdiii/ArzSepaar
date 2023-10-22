@@ -37,7 +37,7 @@ export const moreList = [
   },
   {
     label: 'Transactions',
-    link: '/wallet',
+    link: '/transactions',
   },
 ];
 
@@ -73,3 +73,42 @@ export const headerTableIPs:IHeaderCell[] = [
   {id: '3', label: 'action', textAlign: 'center'},
 ];
 
+export const listCommission = [
+  {
+    a: 'parisa',
+    b: 'parisa',
+    c: 'parisa'
+  }
+];
+
+export const level = [
+  { value: '0', label: 'Level' },
+  { value: '1', label: 'Level 1' },
+];
+
+export const listShops = [
+  {
+    a: 'parisa',
+    b: 'parisa',
+    c: 'parisa',
+    d: 'parisa',
+    e: 'parisa',
+  },
+];
+
+export const listAPIKey = [
+  {
+    a: 'a',
+    b: 'b',
+    c: 'c',
+    d: 'd',
+    e: 'e',
+  },
+];
+
+export const listIPs = [
+  {
+    a: 'a',
+    b: 'b',
+  }
+]

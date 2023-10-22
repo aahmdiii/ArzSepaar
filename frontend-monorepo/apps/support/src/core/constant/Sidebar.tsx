@@ -1,7 +1,9 @@
 import {INavItem} from '../../../../../libs/theme/ui/src/lib/sidebar/model';
-import Account from '@new-zion/assets/svg/user-circle-outline.svg';
+import Transaction from '@new-zion/assets/svg/QueueList.svg';
 import ShopSvg from '@new-zion/assets/svg/shop.svg';
+import Currencies from '@new-zion/assets/svg/BankNotes.svg';
 import User from '@new-zion/assets/svg/group.svg';
+import Session from '@new-zion/assets/svg/black-clock.svg';
 
 export const sidebarTop: Array<INavItem> = [
   {
@@ -15,8 +17,18 @@ export const sidebarTop: Array<INavItem> = [
     path: '/shops'
   },
   {
-    title: 'Transaction',
-    icon: <Account/>,
-    path: '/transaction'
+    title: 'Transactions',
+    icon: <Transaction/>,
+    path: '/transactions'
+  },
+  {
+    title: 'Currencies',
+    icon: <Currencies/>,
+    path: '/currencies'
+  },
+  {
+    title: 'Sessions',
+    icon: <Session/>,
+    path: '/sessions'
   },
 ]

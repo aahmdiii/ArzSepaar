@@ -1,5 +1,5 @@
 import {ZionBaseCard} from '@new-zion/theme-ui';
-import LabeledValue from '@support/src/app/modules/shops/pages/details/components/LabelValue';
+import LabeledValue from '../../../../../../core/components/label-value';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import {ZionColor} from '@mui/material/styles/createPalette';

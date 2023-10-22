@@ -1,4 +1,4 @@
-export const STATUS_OPTIONS = [
+export const statusOption = [
   { value: '', label: 'All Status' },
   { value: 'Pending', label: 'Pending' },
   { value: 'Confirming', label: 'Confirming' },

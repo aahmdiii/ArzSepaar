@@ -4,10 +4,10 @@ import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {useTheme} from '@mui/material/styles';
 import {TableRowsLoader, TableList} from '@new-zion/theme-ui';
-import {IList} from '@support/src/app/modules/shops/core/model';
-import {headerTableCommission} from '@support/src/app/modules/shops/core/constant';
+import {IListCommission} from '../../../core/model';
+import {headerTableCommission} from '../../../core/constant';
 
-const TableCommission: FC<IList> = ({list}) => {
+const TableCommission: FC<IListCommission> = ({list}) => {
 
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));

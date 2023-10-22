@@ -25,6 +25,21 @@ export const moreList = [
   },
   {
     label: 'Sessions',
-    link: '/wallet',
+    link: '/sessions',
   }
+];
+
+export const level = [
+  { value: '0', label: 'Level' },
+  { value: '1', label: 'Level 1' },
+];
+
+export const listUser = [
+  {
+    a: 'parisa',
+    b: 'parisa',
+    c: 'parisa',
+    d: 'parisa',
+    e: 'parisa',
+  },
 ];

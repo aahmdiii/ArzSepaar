@@ -4,8 +4,8 @@ import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {useTheme} from '@mui/material/styles';
 import {TableRowsLoader, TableList} from '@new-zion/theme-ui';
-import {headerTableMobileAPIKey, headerTableAPIKey} from '@support/src/app/modules/shops/core/constant';
-import {IListAPIKey} from '@support/src/app/modules/shops/core/model';
+import {headerTableMobileAPIKey, headerTableAPIKey} from '../../../core/constant';
+import {IListAPIKey} from '../../../core/model';
 
 const TableSection: FC<IListAPIKey> = ({listAPIKey}) => {
   const theme = useTheme();
