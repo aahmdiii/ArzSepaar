@@ -23,7 +23,6 @@ from backend.srvs.gateway.api.models import (
     Conversion,
     Currency,
     InternalTransaction,
-    PreliminaryTransaction,
     Invoice,
     Network,
     Payment,
@@ -136,17 +135,6 @@ class InvoiceAdmin(admin.ModelAdmin):
         "created_at",
     )
     list_filter = ("currency",)
-    search_fields = ("reference",)
-    ordering = ("-created_at",)
-
-
-@admin.register(PreliminaryTransaction)
-class PreliminaryTransactionAdmin(admin.ModelAdmin):
-    list_display = (
-        "reference",
-        "shop",
-        "created_at",
-    )
     search_fields = ("reference",)
     ordering = ("-created_at",)
 
