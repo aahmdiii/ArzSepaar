@@ -1,0 +1,43 @@
+import React, {FC, useState} from 'react';
+import {MainContainer, ZionTab} from '@new-zion/theme-ui';
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+import {Outlet, useLocation, useNavigate} from 'react-router-dom';
+import {listTabsItemTransactions} from '@merchant/src/app/modules/transactions/core/constant';
+import Divider from '@mui/material/Divider';
+import {useTranslation} from 'react-i18next';
+
+
+const Transactions:FC = () => {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [url, setUrl] = useState<string>(location.pathname.split('/')[2]);
+  const changeTab = (event: React.SyntheticEvent, newValue: string) => {
+    setUrl(newValue);
+    navigate(`/transactions/${newValue}`);
+  };  return (
+    <Box mt={2}>
+      <MainContainer>
+        <Box padding={3} display="flex" flexDirection="column" gap={1}>
+          <Typography variant="xLarge">
+            {t('transactions.title')}
+          </Typography>
+          <Typography paddingRight={30}>
+            {t('transactions.description')}
+            <span style={{ color: '#65B567' }}>
+              {t('transactions.moreDescription')}
+            </span>
+          </Typography>
+        </Box>
+        <Box paddingLeft={2}>
+          <ZionTab listTabsItem={listTabsItemTransactions} callback={changeTab} value={url} />
+        </Box>
+        <Divider />
+        <Outlet />
+      </MainContainer>
+    </Box>
+  )
+}
+
+export default Transactions;

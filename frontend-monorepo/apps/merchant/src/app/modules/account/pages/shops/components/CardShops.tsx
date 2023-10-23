@@ -10,10 +10,10 @@ export interface ICardShops {
   activeCallback: () => void,
   defaultCallback: () => void,
   openModal: () => void,
-  shopName: string
+  shopName: string,
 }
 
-const CardShops:FC<ICardShops> = ({ defaultCallback, activeCallback, shopName }) => {
+const CardShops:FC<ICardShops> = ({ defaultCallback, activeCallback, shopName, openModal }) => {
   const { t } = useTranslation();
   return (
     <>
@@ -23,7 +23,7 @@ const CardShops:FC<ICardShops> = ({ defaultCallback, activeCallback, shopName })
             <Typography color="primary" variant="xLarge">
               {shopName}
             </Typography>
-            <Button disableRipple variant='text' size="small" sx={{ display: 'block', textAlign: 'start' }}>
+            <Button disableRipple variant='text' size="small" onClick={openModal} sx={{ display: 'block', textAlign: 'start' }}>
               {t('global.edit')}
             </Button>
           </Box>

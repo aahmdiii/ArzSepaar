@@ -1,4 +1,4 @@
-import { AlertBox } from '@new-zion/theme-ui';
+import { WarningBox } from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import CryptoItems from '@merchant/src/app/modules/start/core/components/CryptoItems';
@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 export const WelcomeSection: FC = () => {
   const { t } = useTranslation();
   return (
-    <AlertBox>
+    <WarningBox>
       <Box
         display="flex"
         justifyContent="space-between"
@@ -49,6 +49,6 @@ export const WelcomeSection: FC = () => {
           <CryptoItems />
         </Box>
       </Box>
-    </AlertBox>
+    </WarningBox>
   );
 };

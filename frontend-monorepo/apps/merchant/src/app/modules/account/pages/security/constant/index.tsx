@@ -1,10 +1,5 @@
 import {IRows} from '@merchant/src/app/modules/account/pages/security/model';
-
-export interface IHeaderCell {
-  id: string;
-  label: string;
-  textAlign: string,
-}
+import {IHeaderCell} from '@merchant/src/core/models/TableModel';
 
 export const headerTableSecurity:IHeaderCell[] = [
   {

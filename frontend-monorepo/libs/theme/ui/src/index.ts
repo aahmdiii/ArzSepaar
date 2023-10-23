@@ -14,7 +14,7 @@ import Sidebar from './lib/sidebar';
 import SuccessAlert from './lib/alert';
 import FilterContainer from './lib/filter-container';
 import BoxMultiPercentage from './lib/box-multi-percentage';
-import AlertBox from './lib/alert-box';
+import WarningBox from './lib/warning-container';
 import TableList from './lib/table-list';
 import TableRowsLoader from './lib/table-skeleton';
 import ThreePoints from './lib/more-menu';
@@ -38,7 +38,7 @@ export {
   SuccessAlert,
   FilterContainer,
   BoxMultiPercentage,
-  AlertBox,
+  WarningBox,
   TableList,
   TableRowsLoader,
   ThreePoints,

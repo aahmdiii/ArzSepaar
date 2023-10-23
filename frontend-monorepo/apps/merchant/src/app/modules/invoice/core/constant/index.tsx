@@ -1,12 +1,7 @@
+import { IHeaderCell } from '@merchant/src/core/models/TableModel';
 import BtcIcon from '@new-zion/assets/svg/btc.svg';
 import EthIcon from '@new-zion/assets/svg/eth.svg';
 import React, {ReactNode} from 'react';
-
-export interface IHeaderCell {
-  id: string;
-  label: string;
-  textAlign: string,
-}
 
 export const headerTable:IHeaderCell[] = [
   {

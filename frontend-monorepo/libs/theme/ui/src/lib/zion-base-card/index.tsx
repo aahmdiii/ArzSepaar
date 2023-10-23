@@ -35,7 +35,7 @@ const ZionBaseCard: FC<IZionBaseCardProp> = ({
   const {t} = useTranslation();
   return (
     <MainContainer>
-      <Box display="flex" paddingX="20px" paddingY="15px" justifyContent="space-between" flexWrap="wrap">
+      <Box display="flex" paddingX="20px" paddingY="15px" justifyContent="space-between" flexWrap={{ xs: 'wrap', lg: 'nowrap' }}>
         <Box>
           <Box display="flex" justifyContent="space-between">
             <Box>

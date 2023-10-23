@@ -43,7 +43,7 @@ const AddNewShopModal:FC<IAddNewShopModal> = ({ setIsOpen, isOpen, createShop })
             <TextField placeholder={t('global.shopName')} />
             <FormControl sx={{ mt: 1, width: '100%' }}>
               <InputBase
-                sx={{ padding: 1, borderRadius: 1 }}
+                sx={{ padding: 1, borderRadius: 1, backgroundColor: '#f3f4f6' }}
                 type={showPassword ? 'text' : 'password'}
                 placeholder={t('global.yourCurrentPassword')}
                 endAdornment={

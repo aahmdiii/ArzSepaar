@@ -1,0 +1,48 @@
+import React, {FC, useState} from 'react';
+import {Outlet, useLocation, useNavigate} from 'react-router-dom';
+import HeaderSection from './components/HeaderSection';
+import SummaryWidget from './components/SummaryWidget';
+import FooterDashboard from './components/FooterDashboard';
+import Box from '@mui/material/Box';
+import {MainContainer, ZionTab} from '@new-zion/theme-ui';
+import Typography from '@mui/material/Typography';
+import Divider from '@mui/material/Divider';
+import {useTranslation} from 'react-i18next';
+import {tabTableReferral} from './core/constant';
+
+
+const Dashboard:FC = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [ url, setUrl] = useState<string>(location.pathname.split('/')[3]);
+  const {t} = useTranslation();
+  const changeTab = (event: React.SyntheticEvent, newValue: string) => {
+    setUrl(newValue);
+    navigate(`/affiliate/dashboard/${newValue}`);
+  };
+
+  return (
+    <>
+      <HeaderSection/>
+      <SummaryWidget />
+      <MainContainer>
+        <Box>
+          <Box padding={3}>
+            <Typography variant="xLarge">{t('affiliate.dashboard.statistics')}</Typography>
+            <Typography>
+              {t('affiliate.dashboard.descriptionTable')}
+            </Typography>
+          </Box>
+          <Box paddingLeft={1}>
+            <ZionTab listTabsItem={tabTableReferral} callback={changeTab} value={url} />
+          </Box>
+          <Divider/>
+        </Box>
+        <Outlet />
+      </MainContainer>
+      <FooterDashboard />
+    </>
+  )
+}
+
+export default Dashboard;

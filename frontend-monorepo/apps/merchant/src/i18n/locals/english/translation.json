@@ -119,6 +119,48 @@
       "rateTitle": "Rate and fee settings"
     }
   },
+  "transactions": {
+    "title": "Transactions",
+    "description": "This section allows you to see all the transactions made by your customers and your own transactions when using conversions and withdraw your income.",
+    "moreDescription": "Learn more about transactions."
+  },
+  "affiliate": {
+    "dashboard": {
+      "header": {
+        "title": "Affiliate program",
+        "description": "Zion affiliate program allows you to earn money by inviting users.You are going to receive passive income from every transaction shop makes.",
+        "moreDescription": "Read more about affiliate program.",
+        "descriptionSecond": "To join affiliate program and start inviting users you will need to sign additional agreement.",
+        "buttonTitle": "Become A Partner"
+      },
+      "statistics": "Statistics",
+      "tools": "Tools",
+      "linkNotFound": "Link is not available yet",
+      "descriptionTable": "Here you can see detailed information about your income from referrals, a list of those users who registered through your link, and the history of your withdrawals. Read more about this feature.",
+      "availableWithdrawal": "Available for withdrawal",
+      "totalReferral": "Total number of referrals",
+      "receiveIncome": "Received income",
+      "expectedIncome": "Expected income",
+      "footerTitle": "Offers for partners",
+      "footerDescription": "Don't miss our best deals for partners. These offers will help you to increaseyour monthlyincome and get better results from participating in our affiliate program. Stay tuned!",
+      "footerTitleFirst": "0% commission during the first 3 months",
+      "footerDescriptionFirst": "Every time when you invite a new referral you can offer them a gift that will definitely convince them to try our...",
+      "footerTitleSecond": "Lower commission for new clients",
+      "footerDescriptionSecond": "If your potential referral is already using another service then there is a perfect offer for them! 50% lower commission..."
+    },
+    "referralLink": {
+      "title": "Referral links",
+      "description": "In this section you will find your default referral link or you can create your own link in case you won't to drive users to a certain page from our list. How to use referral links.\n",
+      "moreDescription": "How to use referral links.",
+      "modal": {
+        "title": "New referral link",
+        "descriptionFirst": "Custom links will help you to drive users to a certain pages(ex., Prices, Contacts etc).",
+        "labelInput": "Filled",
+        "descriptionSecond": "Add a slag at the end of this address. That will be you referral link for this page.",
+        "createLink": "Create Link"
+      }
+    }
+  },
   "account": {
     "general": {
       "onlyVisible": "This only visible for you",

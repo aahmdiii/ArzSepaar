@@ -56,7 +56,8 @@ export const ButtonLanguage = styled(Button)(({theme}) => ({
   padding: 0,
   marginLeft: 18,
   border: '1px solid',
-  borderColor: (theme.palette.success as ZionColor)[600]
+  borderColor: (theme.palette.success as ZionColor)[600],
+  color: (theme.palette.success as ZionColor)[400]
 }))
 
 
