@@ -15,7 +15,7 @@ const Wallets = () => {
     <Box>
       <Back link="/shops" />
       <Divider sx={{ marginBottom: '20px' }} />
-      <ZionBaseCard isImage={false} title="Wallets">
+      <ZionBaseCard title="Wallets">
         <FilterSection />
         <TableSection listWallet={listWallet} />
       </ZionBaseCard>

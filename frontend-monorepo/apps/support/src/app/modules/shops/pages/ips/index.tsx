@@ -11,7 +11,7 @@ const Ips = () => {
     <Box>
       <Back link="/shops" />
       <Divider sx={{ marginBottom: '20px' }} />
-      <ZionBaseCard isImage={false} title="IPs">
+      <ZionBaseCard title="IPs">
         <FilterSection />
         <TableSection listIPs={listIPs} />
       </ZionBaseCard>

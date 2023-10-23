@@ -6,7 +6,7 @@ import {ZionColor} from '@mui/material/styles/createPalette';
 
 const AutoConvert = () => {
   return (
-    <ZionBaseCard isImage={false} title="Auto Convert" titleSize="largeBold">
+    <ZionBaseCard title="Auto Convert" titleSize="largeBold">
       <Box padding="20px 20px 5px 20px">
         <Box display="flex" flexDirection="column" mb="15px">
           <Typography

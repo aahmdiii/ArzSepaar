@@ -1,5 +1,10 @@
 import {ReactNode} from 'react';
 
+export interface IListTabsItem {
+  label: string,
+  value: string,
+  isDisable: boolean,
+}
 export interface IGridSection {
   children: ReactNode,
 }

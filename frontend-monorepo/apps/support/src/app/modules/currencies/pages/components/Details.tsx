@@ -8,7 +8,7 @@ const Details = () => {
     <Box>
       <Back link='/currencies' />
       <Divider sx={{ marginBottom: '20px' }} />
-      <ZionBaseCard isImage={false} title="Details" titleSize="largeBold">
+      <ZionBaseCard title="Details" titleSize="largeBold">
         <Box padding="20px">
           <LabelValue label="name" value="test" />
           <LabelValue label="id" value="test" />

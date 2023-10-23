@@ -11,7 +11,7 @@ const APIKeys = () => {
     <Box>
       <Back link="/shops" />
       <Divider sx={{marginBottom: '20px'}}/>
-      <ZionBaseCard isImage={false} title="API Key">
+      <ZionBaseCard title="API Key">
         <FilterSection/>
         <TableSection listAPIKey={listAPIKey}/>
       </ZionBaseCard>

@@ -5,7 +5,7 @@ import {statusOption} from '@support/src/core/constant/Status';
 
 const FilterSection = () => {
   return (
-    <FilterContainer fileName='shops'>
+    <FilterContainer isExport={false} fileName='shops'>
       <Grid container gap={1}>
         <Grid xs={7} lg={7} xl={3}>
           <TextField placeholder="address" />

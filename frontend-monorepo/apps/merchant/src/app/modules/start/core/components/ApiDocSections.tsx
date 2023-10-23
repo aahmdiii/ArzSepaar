@@ -10,13 +10,12 @@ export const ApiDocSections = () => {
     <ZionBaseCard
       title="start.startReceiving"
       description="start.startReceivingDescription"
-      isImage={false}
     >
       <Box paddingX="20px" paddingY="15px" display="flex" justifyContent="space-between" flexWrap="wrap">
         <Typography variant="mediumSemiBold">
           {t('start.apiDocumentation')}
         </Typography>
-        <Box display="flex">
+        <Box display="flex" gap={3}>
           <Button disabled>{t('global.download')}</Button>
           <Button variant="contained" disabled sx={{ color: 'white' }}>
             {t('start.seeDoc')}

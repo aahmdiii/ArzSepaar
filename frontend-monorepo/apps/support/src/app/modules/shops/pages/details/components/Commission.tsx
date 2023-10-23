@@ -4,7 +4,7 @@ import {listCommission} from '../../../core/constant';
 
 const Commission = () => {
   return (
-    <ZionBaseCard isImage={false} title="Commission" titleSize="largeBold">
+    <ZionBaseCard title="Commission" titleSize="largeBold">
       <TableCommission list={listCommission} />
     </ZionBaseCard>
   );

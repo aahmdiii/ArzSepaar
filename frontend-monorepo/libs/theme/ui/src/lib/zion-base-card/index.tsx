@@ -8,12 +8,12 @@ import Button from '@mui/material/Button';
 import {useTranslation} from 'react-i18next';
 import Divider from '@mui/material/Divider';
 
-export interface IWithImage {
+export interface IWithButton {
   callBack: (() => void) | undefined,
   label?: string
 }
 
-export const WithImage:FC<IWithImage> = ({ callBack, label }) => {
+export const WithButton:FC<IWithButton> = ({ callBack, label }) => {
   return (
     <Button sx={{marginTop: 0}} variant="contained" size="large" onClick={callBack}>
       <Typography variant="smallMedium">{label}</Typography>
@@ -28,9 +28,9 @@ const ZionBaseCard: FC<IZionBaseCardProp> = ({
   description,
   moreDescription,
   children,
-  isImage,
   callBack,
   titleSize,
+  isLine = true,
 }) => {
   const {t} = useTranslation();
   return (
@@ -68,13 +68,12 @@ const ZionBaseCard: FC<IZionBaseCardProp> = ({
                   {moreDescription}
                 </Typography>
               </Typography>
-
             )}
           </Box>
         </Box>
-        <Box>{isImage && <WithImage label={labelButton} callBack={callBack} />}</Box>
+        <Box>{labelButton && <WithButton label={labelButton} callBack={callBack} />}</Box>
       </Box>
-      <Divider variant="fullWidth" />
+      {isLine ? <Divider variant="fullWidth" /> : '' }
       <Box>
         {children}
       </Box>

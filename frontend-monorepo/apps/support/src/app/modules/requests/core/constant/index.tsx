@@ -1,12 +1,9 @@
+import {IListTabsItem} from '../model';
+
 export interface IHeaderCell {
   id: string;
   label: string;
   textAlign: string,
-}
-export interface IListTabsItem {
-  label: string,
-  value: string,
-  isDisable: boolean,
 }
 
 export const listTabsItem:IListTabsItem[] = [

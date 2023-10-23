@@ -7,7 +7,7 @@ import {listShops} from '../../core/constant';
 const Shops = () => {
 
   return (
-    <ZionBaseCard title="Shops" isImage={false}>
+    <ZionBaseCard title="Shops">
       <FilterSection/>
       <TableSection listShops={listShops}/>
       <Outlet />

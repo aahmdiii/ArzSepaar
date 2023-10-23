@@ -16,7 +16,6 @@ import {ZionAccordion} from './styled';
 // @ts-ignore
 import DownloadSvgIcon from '@new-zion/assets/svg/green-icon-download.svg'
 import SvgIcon from '@mui/material/SvgIcon';
-import {ZionColor} from '@mui/material/styles/createPalette';
 import Divider from '@mui/material/Divider';
 
 const FilterContainer: FC<IFilterContainer> = ({
@@ -32,6 +31,7 @@ const FilterContainer: FC<IFilterContainer> = ({
   dataForDownloadPdf,
   isLoadingPdf,
   isLoading,
+  isExport = true,
 }) => {
   const {t} = useTranslation();
   const [openMenu, setOpenMenu] = useState(null);
@@ -78,45 +78,51 @@ const FilterContainer: FC<IFilterContainer> = ({
                     </Typography>
                   )}
                 </Button>
-                <Button
-                  variant="text"
-                  onClick={openExport}
-                  style={{border: 'none'}}
-                >
-                  <Typography
-                    variant="small"
-                    color={(theme) => theme.palette.primary.main}
-                  >
-                    {t('global.export')}
-                  </Typography>
-                  <SvgIcon sx={{ ml:1 }}>
-                    <DownloadSvgIcon />
-                  </SvgIcon>
-                </Button>
-                <Menu
-                  anchorEl={openMenu}
-                  open={Boolean(openMenu)}
-                  onClose={closeExport}
-                >
-                  <MenuItem>
-                    <ExportExcel
-                      fileName={fileName}
-                      clickForDownload={() => dataExportExcel}
-                      dataForDownload={dataForDownload}
-                      isLoading={isLoadingExcel}
-                      apply={apply}
-                    />
-                  </MenuItem>
-                  <MenuItem>
-                    <ExportPdf
-                      fileName={fileName}
-                      clickForDownload={() => dataExportPdf}
-                      dataForDownload={dataForDownloadPdf}
-                      isLoading={isLoadingPdf}
-                      apply={apply}
-                    />
-                  </MenuItem>
-                </Menu>
+                {
+                  isExport && (
+                    <Box display="flex">
+                      <Button
+                        variant="text"
+                        onClick={openExport}
+                        style={{border: 'none'}}
+                      >
+                        <Typography
+                          variant="small"
+                          color={(theme) => theme.palette.primary.main}
+                        >
+                          {t('global.export')}
+                        </Typography>
+                        <SvgIcon sx={{ml: 1}}>
+                          <DownloadSvgIcon/>
+                        </SvgIcon>
+                      </Button>
+                      <Menu
+                        anchorEl={openMenu}
+                        open={Boolean(openMenu)}
+                        onClose={closeExport}
+                      >
+                        <MenuItem>
+                          <ExportExcel
+                            fileName={fileName}
+                            clickForDownload={() => dataExportExcel}
+                            dataForDownload={dataForDownload}
+                            isLoading={isLoadingExcel}
+                            apply={apply}
+                          />
+                        </MenuItem>
+                        <MenuItem>
+                          <ExportPdf
+                            fileName={fileName}
+                            clickForDownload={() => dataExportPdf}
+                            dataForDownload={dataForDownloadPdf}
+                            isLoading={isLoadingPdf}
+                            apply={apply}
+                          />
+                        </MenuItem>
+                      </Menu>
+                    </Box>
+                  )
+                }
               </Box>
             </Box>
             <Box display='flex' alignItems="end">
@@ -125,7 +131,7 @@ const FilterContainer: FC<IFilterContainer> = ({
           </Box>
         </AccordionDetails>
       </ZionAccordion>
-      <Divider />
+      <Divider/>
     </Box>
   );
 };

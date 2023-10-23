@@ -13,4 +13,5 @@ export interface IFilterContainer {
   dataForDownloadPdf?: any,
   isLoadingPdf?: boolean,
   isLoading?: boolean,
+  isExport?: boolean,
 }

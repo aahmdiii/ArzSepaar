@@ -4,7 +4,7 @@ import TextField from '@mui/material/TextField';
 
 const FilterSection = () => {
   return (
-    <FilterContainer fileName='user'>
+    <FilterContainer isExport={false} fileName='user'>
       <Grid container gap={1}>
         <Grid xs={7} lg={7} xl={3}>
           <TextField placeholder="date picker" />

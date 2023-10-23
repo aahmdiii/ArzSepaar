@@ -15,7 +15,7 @@ export const GridSection: FC<IGridSection> = ({children}) => {
 
 const FilterSection = () => {
   return (
-    <FilterContainer fileName='transaction'>
+    <FilterContainer isExport={false} fileName='transaction'>
       <Grid container gap={1.5}>
         <GridSection>
           <TextField placeholder="Store id"/>

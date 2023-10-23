@@ -23,6 +23,11 @@ export const sidebarTop: Array<INavItem> = [
     path: '/transactions'
   },
   {
+    title: 'Requests',
+    icon: <Request/>,
+    path: '/requests'
+  },
+  {
     title: 'Currencies',
     icon: <Currencies/>,
     path: '/currencies'
@@ -31,10 +36,5 @@ export const sidebarTop: Array<INavItem> = [
     title: 'Sessions',
     icon: <Session/>,
     path: '/sessions'
-  },
-  {
-    title: 'Requests',
-    icon: <Request/>,
-    path: '/requests'
   },
 ]

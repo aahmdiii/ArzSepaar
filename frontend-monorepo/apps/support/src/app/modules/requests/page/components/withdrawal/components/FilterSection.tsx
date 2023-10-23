@@ -16,7 +16,7 @@ export const GridSection:FC<IGridSection> = ({children}) => {
 
 const FilterSection = () => {
   return (
-    <FilterContainer fileName='conversion'>
+    <FilterContainer isExport={false} fileName='conversion'>
       <Grid container gap={1}>
         <GridSection>
           <ZionSelect options={statusOption} value="level" callback={(e) => console.log(e)} />

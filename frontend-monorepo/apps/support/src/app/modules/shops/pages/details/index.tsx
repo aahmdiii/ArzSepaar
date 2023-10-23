@@ -1,5 +1,5 @@
 import Box from '@mui/material/Box';
-import Shop from '../shops';
+import Shop from './components/Shop';
 import PaymentsSetting from './components/PaymentsSetting';
 import Commission from './components/Commission';
 import AutoConvert from './components/AutoConvert';

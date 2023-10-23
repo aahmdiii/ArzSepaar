@@ -14,7 +14,7 @@ const RequestContainer = () => {
     navigate(`/requests/${newValue}`);
   };
   return (
-    <ZionBaseCard isImage={false} title="Requests">
+    <ZionBaseCard isLine={false} title="Requests">
       <TabHeader listItemTab={listTabsItem} val={url} callback={changeTab}/>
       <Divider/>
       <Outlet/>

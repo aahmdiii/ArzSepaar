@@ -4,7 +4,7 @@ import LabeledValue from '../../../../../../core/components/label-value';
 
 const Shop = () => {
   return (
-    <ZionBaseCard isImage={false} title="Shop" titleSize="largeBold">
+    <ZionBaseCard title="Shop" titleSize="largeBold">
       <Box padding="20px 20px 5px 20px">
         <LabeledValue label="ID" value="5643713002"/>
         <LabeledValue label="Name" value="Zebra"/>

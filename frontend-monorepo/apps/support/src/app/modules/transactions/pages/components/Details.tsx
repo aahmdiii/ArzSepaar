@@ -11,7 +11,7 @@ const Details = () => {
     <Box>
       <Back link="/transactions" />
       <Divider sx={{ marginBottom: '20px' }} />
-      <ZionBaseCard isImage={false} title="Details">
+      <ZionBaseCard title="Details">
         <Box padding="20px">
           {
             listDetails.map((item) => {

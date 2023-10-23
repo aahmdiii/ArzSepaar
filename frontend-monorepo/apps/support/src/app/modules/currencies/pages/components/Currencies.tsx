@@ -5,7 +5,7 @@ import {list} from '../../core/constant';
 
 const Currencies = () => {
   return (
-    <ZionBaseCard isImage={false} title="Currencies">
+    <ZionBaseCard title="Currencies">
       <FilterSection/>
       <TableSection listCurrencies={list}/>
     </ZionBaseCard>

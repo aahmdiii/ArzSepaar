@@ -5,7 +5,7 @@ import LabeledValue from '../../../../../../core/components/label-value';
 const PaymentsSetting = () => {
   return (
     <Box>
-      <ZionBaseCard isImage={false} title="Payments settings" titleSize="largeBold">
+      <ZionBaseCard title="Payments settings" titleSize="largeBold">
         <Box padding="20px 20px 5px 20px">
           <LabeledValue label="Network fee optimization" value="Yes"/>
           <LabeledValue label="Payment markup" value="00%"/>
