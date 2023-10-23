@@ -53,6 +53,7 @@ from backend.srvs.gateway.api.views import (
     SelfReferralLinkViewSet,
     SelfSessionViewSet,
     SelfShopCurrencyViewSet,
+    SelfShopIPViewSet,
     SelfShopViewSet,
     SelfShopWalletViewSet,
     SelfSubscriptionViewSet,
@@ -133,6 +134,7 @@ self_router.register(r"affiliate-withdrawals", SelfAffiliateWithdrawalsViewSet, 
 self_router.register(r"referral-links", SelfReferralLinkViewSet, basename="self_referral_links")
 self_router.register(r"shops-currencies", SelfShopCurrencyViewSet, basename="self_shops_currencies")
 self_router.register(r"shops-wallets", SelfShopWalletViewSet, basename="self_shops_wallets")
+self_router.register(r"shops-ips", SelfShopIPViewSet, basename="self_shops_ips")
 
 provider_router.register("users", ProviderUserViewSet, basename="provider_users")
 provider_router.register("ips", ProviderShopIPViewSet, basename="provider_ips")

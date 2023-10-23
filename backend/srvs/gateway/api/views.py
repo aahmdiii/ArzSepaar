@@ -158,6 +158,7 @@ from backend.srvs.gateway.api.serializers import (
     SelfShopGenerateAffiliateWithdrawalSerializer,
     SelfShopGenerateInvoiceSerializer,
     SelfShopGenerateWithdrawalSerializer,
+    SelfShopIPSerializer,
     SelfShopSerializer,
     SelfShopTotalInvoicesDigestSerializer,
     SelfShopUpdateWithPasswordSerializer,
@@ -1665,6 +1666,29 @@ class SelfShopWalletViewSet(ModelViewSet):
 
     def get_queryset(self):
         return ShopWallet.objects.filter(shop__owner=self.request.user)
+
+
+class SelfShopIPViewSet(ModelViewSet):
+    serializer_class = SelfShopIPSerializer
+    filter_backends = [DjangoFilterBackend]
+    filterset_fields = {
+        "shop": ["exact"],
+        "address": ["icontains"],
+        "status": ["exact"],
+        "created_at": ["gt", "lt"],
+    }
+    permission_classes = [IsAuthenticated]
+
+    def get_permissions(self) -> list[BasePermission]:
+        permission_classes = [IsAuthenticated]
+        if (self.action == "create") or (self.action == "update"):
+            permission_classes.append(WithOTPPermission)
+
+        return [permission() for permission in permission_classes]
+
+    def get_queryset(self):
+        user = self.request.user
+        return ShopIP.objects.filter(shop__owner=user )
 
 
 # endregion

@@ -2085,4 +2085,17 @@ class SelfShopWalletSerializer(WithOTPSerializer):
             "status",
         ]
 
+
+class SelfShopIPSerializer(WithOTPSerializer):
+    status: CharField = CharField(source="standard_status", read_only=True)
+
+    class Meta:
+        model = ShopIP
+        fields = [
+            *WithOTPSerializer.Meta.fields,
+            "shop",
+            "address",
+            "status",
+        ]
+
 # endregion
