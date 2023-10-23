@@ -1,10 +1,1995 @@
 [
 {
+  "model": "auth.group",
+  "pk": 1,
+  "fields": {
+    "name": "support",
+    "permissions": [
+      [
+        "add_block",
+        "api",
+        "block"
+      ],
+      [
+        "change_block",
+        "api",
+        "block"
+      ],
+      [
+        "delete_block",
+        "api",
+        "block"
+      ],
+      [
+        "view_block",
+        "api",
+        "block"
+      ],
+      [
+        "add_coin",
+        "api",
+        "coin"
+      ],
+      [
+        "change_coin",
+        "api",
+        "coin"
+      ],
+      [
+        "delete_coin",
+        "api",
+        "coin"
+      ],
+      [
+        "view_coin",
+        "api",
+        "coin"
+      ],
+      [
+        "add_conversion",
+        "api",
+        "conversion"
+      ],
+      [
+        "change_conversion",
+        "api",
+        "conversion"
+      ],
+      [
+        "delete_conversion",
+        "api",
+        "conversion"
+      ],
+      [
+        "view_conversion",
+        "api",
+        "conversion"
+      ],
+      [
+        "add_currency",
+        "api",
+        "currency"
+      ],
+      [
+        "change_currency",
+        "api",
+        "currency"
+      ],
+      [
+        "delete_currency",
+        "api",
+        "currency"
+      ],
+      [
+        "view_currency",
+        "api",
+        "currency"
+      ],
+      [
+        "add_donationlink",
+        "api",
+        "donationlink"
+      ],
+      [
+        "change_donationlink",
+        "api",
+        "donationlink"
+      ],
+      [
+        "delete_donationlink",
+        "api",
+        "donationlink"
+      ],
+      [
+        "view_donationlink",
+        "api",
+        "donationlink"
+      ],
+      [
+        "add_hook",
+        "api",
+        "hook"
+      ],
+      [
+        "change_hook",
+        "api",
+        "hook"
+      ],
+      [
+        "delete_hook",
+        "api",
+        "hook"
+      ],
+      [
+        "view_hook",
+        "api",
+        "hook"
+      ],
+      [
+        "add_internaltransaction",
+        "api",
+        "internaltransaction"
+      ],
+      [
+        "change_internaltransaction",
+        "api",
+        "internaltransaction"
+      ],
+      [
+        "delete_internaltransaction",
+        "api",
+        "internaltransaction"
+      ],
+      [
+        "view_internaltransaction",
+        "api",
+        "internaltransaction"
+      ],
+      [
+        "add_invoice",
+        "api",
+        "invoice"
+      ],
+      [
+        "change_invoice",
+        "api",
+        "invoice"
+      ],
+      [
+        "delete_invoice",
+        "api",
+        "invoice"
+      ],
+      [
+        "view_invoice",
+        "api",
+        "invoice"
+      ],
+      [
+        "add_member",
+        "api",
+        "member"
+      ],
+      [
+        "change_member",
+        "api",
+        "member"
+      ],
+      [
+        "delete_member",
+        "api",
+        "member"
+      ],
+      [
+        "view_member",
+        "api",
+        "member"
+      ],
+      [
+        "add_network",
+        "api",
+        "network"
+      ],
+      [
+        "change_network",
+        "api",
+        "network"
+      ],
+      [
+        "delete_network",
+        "api",
+        "network"
+      ],
+      [
+        "view_network",
+        "api",
+        "network"
+      ],
+      [
+        "add_payment",
+        "api",
+        "payment"
+      ],
+      [
+        "change_payment",
+        "api",
+        "payment"
+      ],
+      [
+        "delete_payment",
+        "api",
+        "payment"
+      ],
+      [
+        "view_payment",
+        "api",
+        "payment"
+      ],
+      [
+        "add_poslink",
+        "api",
+        "poslink"
+      ],
+      [
+        "change_poslink",
+        "api",
+        "poslink"
+      ],
+      [
+        "delete_poslink",
+        "api",
+        "poslink"
+      ],
+      [
+        "view_poslink",
+        "api",
+        "poslink"
+      ],
+      [
+        "add_preliminarytransaction",
+        "api",
+        "preliminarytransaction"
+      ],
+      [
+        "change_preliminarytransaction",
+        "api",
+        "preliminarytransaction"
+      ],
+      [
+        "delete_preliminarytransaction",
+        "api",
+        "preliminarytransaction"
+      ],
+      [
+        "view_preliminarytransaction",
+        "api",
+        "preliminarytransaction"
+      ],
+      [
+        "add_referrallink",
+        "api",
+        "referrallink"
+      ],
+      [
+        "change_referrallink",
+        "api",
+        "referrallink"
+      ],
+      [
+        "delete_referrallink",
+        "api",
+        "referrallink"
+      ],
+      [
+        "view_referrallink",
+        "api",
+        "referrallink"
+      ],
+      [
+        "add_session",
+        "api",
+        "session"
+      ],
+      [
+        "change_session",
+        "api",
+        "session"
+      ],
+      [
+        "delete_session",
+        "api",
+        "session"
+      ],
+      [
+        "view_session",
+        "api",
+        "session"
+      ],
+      [
+        "add_shop",
+        "api",
+        "shop"
+      ],
+      [
+        "change_shop",
+        "api",
+        "shop"
+      ],
+      [
+        "delete_shop",
+        "api",
+        "shop"
+      ],
+      [
+        "view_shop",
+        "api",
+        "shop"
+      ],
+      [
+        "add_shopcurrency",
+        "api",
+        "shopcurrency"
+      ],
+      [
+        "change_shopcurrency",
+        "api",
+        "shopcurrency"
+      ],
+      [
+        "delete_shopcurrency",
+        "api",
+        "shopcurrency"
+      ],
+      [
+        "view_shopcurrency",
+        "api",
+        "shopcurrency"
+      ],
+      [
+        "add_shopip",
+        "api",
+        "shopip"
+      ],
+      [
+        "change_shopip",
+        "api",
+        "shopip"
+      ],
+      [
+        "delete_shopip",
+        "api",
+        "shopip"
+      ],
+      [
+        "view_shopip",
+        "api",
+        "shopip"
+      ],
+      [
+        "add_shopwallet",
+        "api",
+        "shopwallet"
+      ],
+      [
+        "change_shopwallet",
+        "api",
+        "shopwallet"
+      ],
+      [
+        "delete_shopwallet",
+        "api",
+        "shopwallet"
+      ],
+      [
+        "view_shopwallet",
+        "api",
+        "shopwallet"
+      ],
+      [
+        "add_subscription",
+        "api",
+        "subscription"
+      ],
+      [
+        "change_subscription",
+        "api",
+        "subscription"
+      ],
+      [
+        "delete_subscription",
+        "api",
+        "subscription"
+      ],
+      [
+        "view_subscription",
+        "api",
+        "subscription"
+      ],
+      [
+        "add_subscriptioncustomer",
+        "api",
+        "subscriptioncustomer"
+      ],
+      [
+        "change_subscriptioncustomer",
+        "api",
+        "subscriptioncustomer"
+      ],
+      [
+        "delete_subscriptioncustomer",
+        "api",
+        "subscriptioncustomer"
+      ],
+      [
+        "view_subscriptioncustomer",
+        "api",
+        "subscriptioncustomer"
+      ],
+      [
+        "add_transaction",
+        "api",
+        "transaction"
+      ],
+      [
+        "change_transaction",
+        "api",
+        "transaction"
+      ],
+      [
+        "delete_transaction",
+        "api",
+        "transaction"
+      ],
+      [
+        "view_transaction",
+        "api",
+        "transaction"
+      ],
+      [
+        "add_transactionrequest",
+        "api",
+        "transactionrequest"
+      ],
+      [
+        "change_transactionrequest",
+        "api",
+        "transactionrequest"
+      ],
+      [
+        "delete_transactionrequest",
+        "api",
+        "transactionrequest"
+      ],
+      [
+        "view_transactionrequest",
+        "api",
+        "transactionrequest"
+      ],
+      [
+        "add_user",
+        "api",
+        "user"
+      ],
+      [
+        "change_user",
+        "api",
+        "user"
+      ],
+      [
+        "delete_user",
+        "api",
+        "user"
+      ],
+      [
+        "view_user",
+        "api",
+        "user"
+      ],
+      [
+        "add_wallet",
+        "api",
+        "wallet"
+      ],
+      [
+        "change_wallet",
+        "api",
+        "wallet"
+      ],
+      [
+        "delete_wallet",
+        "api",
+        "wallet"
+      ],
+      [
+        "view_wallet",
+        "api",
+        "wallet"
+      ],
+      [
+        "add_withdrawal",
+        "api",
+        "withdrawal"
+      ],
+      [
+        "change_withdrawal",
+        "api",
+        "withdrawal"
+      ],
+      [
+        "delete_withdrawal",
+        "api",
+        "withdrawal"
+      ],
+      [
+        "view_withdrawal",
+        "api",
+        "withdrawal"
+      ]
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 1,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "add_user",
+      "api",
+      "user"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 2,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "change_user",
+      "api",
+      "user"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 3,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "delete_user",
+      "api",
+      "user"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 4,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "view_user",
+      "api",
+      "user"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 5,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "add_referrallink",
+      "api",
+      "referrallink"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 6,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "change_referrallink",
+      "api",
+      "referrallink"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 7,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "delete_referrallink",
+      "api",
+      "referrallink"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 8,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "view_referrallink",
+      "api",
+      "referrallink"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 9,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "add_session",
+      "api",
+      "session"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 10,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "change_session",
+      "api",
+      "session"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 11,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "delete_session",
+      "api",
+      "session"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 12,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "view_session",
+      "api",
+      "session"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 13,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "add_network",
+      "api",
+      "network"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 14,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "change_network",
+      "api",
+      "network"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 15,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "delete_network",
+      "api",
+      "network"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 16,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "view_network",
+      "api",
+      "network"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 17,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "add_coin",
+      "api",
+      "coin"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 18,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "change_coin",
+      "api",
+      "coin"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 19,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "delete_coin",
+      "api",
+      "coin"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 20,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "view_coin",
+      "api",
+      "coin"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 21,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "add_currency",
+      "api",
+      "currency"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 22,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "change_currency",
+      "api",
+      "currency"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 23,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "delete_currency",
+      "api",
+      "currency"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 24,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "view_currency",
+      "api",
+      "currency"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 25,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "add_shop",
+      "api",
+      "shop"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 26,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "change_shop",
+      "api",
+      "shop"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 27,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "delete_shop",
+      "api",
+      "shop"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 28,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "view_shop",
+      "api",
+      "shop"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 29,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "add_member",
+      "api",
+      "member"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 30,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "change_member",
+      "api",
+      "member"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 31,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "delete_member",
+      "api",
+      "member"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 32,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "view_member",
+      "api",
+      "member"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 33,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "add_shopip",
+      "api",
+      "shopip"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 34,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "change_shopip",
+      "api",
+      "shopip"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 35,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "delete_shopip",
+      "api",
+      "shopip"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 36,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "view_shopip",
+      "api",
+      "shopip"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 37,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "add_shopwallet",
+      "api",
+      "shopwallet"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 38,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "change_shopwallet",
+      "api",
+      "shopwallet"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 39,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "delete_shopwallet",
+      "api",
+      "shopwallet"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 40,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "view_shopwallet",
+      "api",
+      "shopwallet"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 41,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "add_shopcurrency",
+      "api",
+      "shopcurrency"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 42,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "change_shopcurrency",
+      "api",
+      "shopcurrency"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 43,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "delete_shopcurrency",
+      "api",
+      "shopcurrency"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 44,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "view_shopcurrency",
+      "api",
+      "shopcurrency"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 45,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "add_preliminarytransaction",
+      "api",
+      "preliminarytransaction"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 46,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "change_preliminarytransaction",
+      "api",
+      "preliminarytransaction"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 47,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "delete_preliminarytransaction",
+      "api",
+      "preliminarytransaction"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 48,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "view_preliminarytransaction",
+      "api",
+      "preliminarytransaction"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 49,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "add_invoice",
+      "api",
+      "invoice"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 50,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "change_invoice",
+      "api",
+      "invoice"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 51,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "delete_invoice",
+      "api",
+      "invoice"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 52,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "view_invoice",
+      "api",
+      "invoice"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 53,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "add_donationlink",
+      "api",
+      "donationlink"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 54,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "change_donationlink",
+      "api",
+      "donationlink"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 55,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "delete_donationlink",
+      "api",
+      "donationlink"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 56,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "view_donationlink",
+      "api",
+      "donationlink"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 57,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "add_poslink",
+      "api",
+      "poslink"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 58,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "change_poslink",
+      "api",
+      "poslink"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 59,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "delete_poslink",
+      "api",
+      "poslink"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 60,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "view_poslink",
+      "api",
+      "poslink"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 61,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "add_subscription",
+      "api",
+      "subscription"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 62,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "change_subscription",
+      "api",
+      "subscription"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 63,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "delete_subscription",
+      "api",
+      "subscription"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 64,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "view_subscription",
+      "api",
+      "subscription"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 65,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "add_subscriptioncustomer",
+      "api",
+      "subscriptioncustomer"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 66,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "change_subscriptioncustomer",
+      "api",
+      "subscriptioncustomer"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 67,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "delete_subscriptioncustomer",
+      "api",
+      "subscriptioncustomer"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 68,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "view_subscriptioncustomer",
+      "api",
+      "subscriptioncustomer"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 69,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "add_transactionrequest",
+      "api",
+      "transactionrequest"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 70,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "change_transactionrequest",
+      "api",
+      "transactionrequest"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 71,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "delete_transactionrequest",
+      "api",
+      "transactionrequest"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 72,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "view_transactionrequest",
+      "api",
+      "transactionrequest"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 73,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "add_wallet",
+      "api",
+      "wallet"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 74,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "change_wallet",
+      "api",
+      "wallet"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 75,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "delete_wallet",
+      "api",
+      "wallet"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 76,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "view_wallet",
+      "api",
+      "wallet"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 77,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "add_payment",
+      "api",
+      "payment"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 78,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "change_payment",
+      "api",
+      "payment"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 79,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "delete_payment",
+      "api",
+      "payment"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 80,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "view_payment",
+      "api",
+      "payment"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 81,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "add_withdrawal",
+      "api",
+      "withdrawal"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 82,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "change_withdrawal",
+      "api",
+      "withdrawal"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 83,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "delete_withdrawal",
+      "api",
+      "withdrawal"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 84,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "view_withdrawal",
+      "api",
+      "withdrawal"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 85,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "add_conversion",
+      "api",
+      "conversion"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 86,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "change_conversion",
+      "api",
+      "conversion"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 87,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "delete_conversion",
+      "api",
+      "conversion"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 88,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "view_conversion",
+      "api",
+      "conversion"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 89,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "add_transaction",
+      "api",
+      "transaction"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 90,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "change_transaction",
+      "api",
+      "transaction"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 91,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "delete_transaction",
+      "api",
+      "transaction"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 92,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "view_transaction",
+      "api",
+      "transaction"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 93,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "add_block",
+      "api",
+      "block"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 94,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "change_block",
+      "api",
+      "block"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 95,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "delete_block",
+      "api",
+      "block"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 96,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "view_block",
+      "api",
+      "block"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 97,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "add_internaltransaction",
+      "api",
+      "internaltransaction"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 98,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "change_internaltransaction",
+      "api",
+      "internaltransaction"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 99,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "delete_internaltransaction",
+      "api",
+      "internaltransaction"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 100,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "view_internaltransaction",
+      "api",
+      "internaltransaction"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 101,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "add_hook",
+      "api",
+      "hook"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 102,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "change_hook",
+      "api",
+      "hook"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 103,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "delete_hook",
+      "api",
+      "hook"
+    ]
+  }
+},
+{
+  "model": "auth.group_permissions",
+  "pk": 104,
+  "fields": {
+    "group": [
+      "support"
+    ],
+    "permission": [
+      "view_hook",
+      "api",
+      "hook"
+    ]
+  }
+},
+{
   "model": "api.user",
   "pk": "0e0e3f5a-e8bf-4bda-9477-6c28b08de8fb",
   "fields": {
     "password": "pbkdf2_sha256$390000$2oKsT5BDbMYn4ioFWt2V7M$mN75wniCRCFnlw8gdW1a0xd5OJUOBv2kdJeaEd6hcio=",
-    "last_login": "2022-08-29T15:00:13.302Z",
+    "last_login": "2023-10-23T12:28:16.573Z",
     "is_superuser": true,
     "first_name": "",
     "last_name": "",
@@ -135,7 +2120,11 @@
     "kyc_rejected_at": null,
     "status": 1,
     "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c",
-    "groups": [],
+    "groups": [
+      [
+        "support"
+      ]
+    ],
     "user_permissions": []
   }
 },
@@ -449,54 +2438,6 @@
     "commission_rate": "0.01",
     "auto_convert_currency": null,
     "auto_convert": false
-  }
-},
-{
-  "model": "api.referrallink",
-  "pk": "12299177-c098-4ba7-bfd1-d9acb05b925c",
-  "fields": {
-    "created_at": "2023-07-10T06:27:28.259Z",
-    "modified_at": "2023-07-10T06:28:12.368Z",
-    "name": "telegram",
-    "page": 2,
-    "shop": [
-      "eBay"
-    ],
-    "slug": "my-link",
-    "visited_count": 1,
-    "is_deleted": false
-  }
-},
-{
-  "model": "api.referrallink",
-  "pk": "1a8ea23e-50e2-4f3c-b934-5024dfde45f7",
-  "fields": {
-    "created_at": "2023-07-10T07:44:16.601Z",
-    "modified_at": "2023-07-10T07:44:16.602Z",
-    "name": "telegram",
-    "page": 2,
-    "shop": [
-      "Walmart"
-    ],
-    "slug": "my-link3",
-    "visited_count": 0,
-    "is_deleted": false
-  }
-},
-{
-  "model": "api.referrallink",
-  "pk": "382180ee-7e64-41c7-a52a-14e2e8df1c01",
-  "fields": {
-    "created_at": "2023-07-10T07:44:16.601Z",
-    "modified_at": "2023-07-10T07:44:16.602Z",
-    "name": "Advertisement",
-    "page": 2,
-    "shop": [
-      "Adidas"
-    ],
-    "slug": "my-link2",
-    "visited_count": 0,
-    "is_deleted": false
   }
 },
 {
@@ -2765,6 +4706,162 @@
     "auto_convert": false,
     "fee_paid_by_user": true,
     "commission_paid_by_user": true
+  }
+},
+{
+  "model": "account.emailaddress",
+  "pk": 1,
+  "fields": {
+    "user": [
+      "vitaly@zion.ae"
+    ],
+    "email": "vitaly@zion.ae",
+    "verified": true,
+    "primary": false
+  }
+},
+{
+  "model": "account.emailaddress",
+  "pk": 2,
+  "fields": {
+    "user": [
+      "admin@zion.ae"
+    ],
+    "email": "admin@zion.ae",
+    "verified": true,
+    "primary": false
+  }
+},
+{
+  "model": "account.emailaddress",
+  "pk": 3,
+  "fields": {
+    "user": [
+      "ali@zion.ae"
+    ],
+    "email": "ali@zion.ae",
+    "verified": true,
+    "primary": false
+  }
+},
+{
+  "model": "account.emailaddress",
+  "pk": 4,
+  "fields": {
+    "user": [
+      "georg@zion.ae"
+    ],
+    "email": "georg@zion.ae",
+    "verified": true,
+    "primary": false
+  }
+},
+{
+  "model": "account.emailaddress",
+  "pk": 5,
+  "fields": {
+    "user": [
+      "john.smith@gmail.com"
+    ],
+    "email": "john.smith@gmail.com",
+    "verified": true,
+    "primary": false
+  }
+},
+{
+  "model": "account.emailaddress",
+  "pk": 6,
+  "fields": {
+    "user": [
+      "julia@zion.ae"
+    ],
+    "email": "julia@zion.ae",
+    "verified": true,
+    "primary": false
+  }
+},
+{
+  "model": "account.emailaddress",
+  "pk": 7,
+  "fields": {
+    "user": [
+      "max@zion.ae"
+    ],
+    "email": "max@zion.ae",
+    "verified": true,
+    "primary": false
+  }
+},
+{
+  "model": "account.emailaddress",
+  "pk": 8,
+  "fields": {
+    "user": [
+      "milad@zion.ae"
+    ],
+    "email": "milad@zion.ae",
+    "verified": true,
+    "primary": false
+  }
+},
+{
+  "model": "account.emailaddress",
+  "pk": 9,
+  "fields": {
+    "user": [
+      "pavel@zion.ae"
+    ],
+    "email": "pavel@zion.ae",
+    "verified": true,
+    "primary": false
+  }
+},
+{
+  "model": "api.referrallink",
+  "pk": "12299177-c098-4ba7-bfd1-d9acb05b925c",
+  "fields": {
+    "created_at": "2023-07-10T06:27:28.259Z",
+    "modified_at": "2023-07-10T06:28:12.368Z",
+    "name": "telegram",
+    "page": 2,
+    "shop": [
+      "eBay"
+    ],
+    "slug": "my-link",
+    "visited_count": 1,
+    "is_deleted": false
+  }
+},
+{
+  "model": "api.referrallink",
+  "pk": "1a8ea23e-50e2-4f3c-b934-5024dfde45f7",
+  "fields": {
+    "created_at": "2023-07-10T07:44:16.601Z",
+    "modified_at": "2023-07-10T07:44:16.602Z",
+    "name": "telegram",
+    "page": 2,
+    "shop": [
+      "Walmart"
+    ],
+    "slug": "my-link3",
+    "visited_count": 0,
+    "is_deleted": false
+  }
+},
+{
+  "model": "api.referrallink",
+  "pk": "382180ee-7e64-41c7-a52a-14e2e8df1c01",
+  "fields": {
+    "created_at": "2023-07-10T07:44:16.601Z",
+    "modified_at": "2023-07-10T07:44:16.602Z",
+    "name": "Advertisement",
+    "page": 2,
+    "shop": [
+      "Adidas"
+    ],
+    "slug": "my-link2",
+    "visited_count": 0,
+    "is_deleted": false
   }
 }
 ]
