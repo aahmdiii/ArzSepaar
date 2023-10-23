@@ -232,7 +232,7 @@ services:
       - STATIC_URL=${STATIC_URL}
       - LOGIN_URL=${LOGIN_URL}
       - GATEWAY_TYPE=SELF
-  gateway-provider:
+  gateway-support:
     <<: *gateway
     ports:
       - "127.0.0.1:8004:80"
@@ -271,7 +271,7 @@ services:
       - LOGOUT_REDIRECT_URL=${LOGOUT_REDIRECT_URL}
       - STATIC_URL=${STATIC_URL}
       - LOGIN_URL=${LOGIN_URL}
-      - GATEWAY_TYPE=PROVIDER
+      - GATEWAY_TYPE=SUPPORT
   gateway-admin:
     <<: *gateway
     ports:
