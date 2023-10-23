@@ -1,10 +1,10 @@
 import {Route, Routes} from 'react-router-dom'
-import Details from '@support/src/app/modules/shops/pages/details';
-import ShopContainer from '@support/src/app/modules/shops/pages';
-import Shops from '@support/src/app/modules/shops/pages/shops';
-import APIKeys from 'apps/support/src/app/modules/shops/pages/api-keys';
-import Wallets from 'apps/support/src/app/modules/shops/pages/wallets';
-import Ips from '@support/src/app/modules/shops/pages/ips';
+import Details from '../shops/pages/details';
+import ShopContainer from './pages';
+import Shops from '../shops/pages/shops';
+import APIKeys from '../shops/pages/api-keys';
+import Wallets from '../shops/pages/wallets';
+import Ips from '../shops/pages/ips';
 
 const ShopsRoutes = () => {
   return (

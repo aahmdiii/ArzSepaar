@@ -2,8 +2,8 @@ import {FC} from 'react';
 import {FilterContainer, ZionSelect} from '@new-zion/theme-ui';
 import Grid from '@mui/material/Grid'
 import TextField from '@mui/material/TextField';
-import {IGridSection} from '@support/src/app/modules/shops/core/model';
-import {level} from '@support/src/app/modules/shops/core/constant';
+import {IGridSection} from '../../../core/model';
+import {level} from '../../../core/constant';
 
 export const GridSection:FC<IGridSection> = ({children}) => {
   return (

@@ -4,6 +4,7 @@ import ShopSvg from '@new-zion/assets/svg/shop.svg';
 import Currencies from '@new-zion/assets/svg/BankNotes.svg';
 import User from '@new-zion/assets/svg/group.svg';
 import Session from '@new-zion/assets/svg/black-clock.svg';
+import Request from '@new-zion/assets/svg/inbox-arrow-down.svg';
 
 export const sidebarTop: Array<INavItem> = [
   {
@@ -30,5 +31,10 @@ export const sidebarTop: Array<INavItem> = [
     title: 'Sessions',
     icon: <Session/>,
     path: '/sessions'
+  },
+  {
+    title: 'Requests',
+    icon: <Request/>,
+    path: '/requests'
   },
 ]

@@ -1,8 +1,8 @@
 import Box from '@mui/material/Box';
-import FilterSection from '@support/src/app/modules/shops/pages/wallets/component/FilterSection';
+import FilterSection from './component/FilterSection';
 import {Back, ZionBaseCard} from '@new-zion/theme-ui';
 import Divider from '@mui/material/Divider';
-import TableSection from '@support/src/app/modules/shops/pages/wallets/component/TableSection';
+import TableSection from './component/TableSection';
 
 const Wallets = () => {
   const listWallet = [

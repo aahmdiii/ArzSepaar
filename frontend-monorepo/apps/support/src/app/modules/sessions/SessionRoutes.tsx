@@ -1,7 +1,7 @@
 import {Route, Routes} from 'react-router-dom'
-import Sessions from '@support/src/app/modules/sessions/page';
+import Sessions from './page';
 
-const WalletRoutes = () => {
+const SessionRoutes = () => {
   return (
     <Routes>
       <Route>
@@ -13,4 +13,4 @@ const WalletRoutes = () => {
     </Routes>
   )
 }
-export default WalletRoutes
+export default SessionRoutes

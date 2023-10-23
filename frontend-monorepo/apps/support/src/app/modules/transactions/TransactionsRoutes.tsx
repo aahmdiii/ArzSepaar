@@ -1,7 +1,7 @@
 import {Route, Routes} from 'react-router-dom'
-import Transactions from '@support/src/app/modules/transactions/pages/components/Transactions';
-import TransactionContainer from '@support/src/app/modules/transactions/pages';
-import Details from '@support/src/app/modules/transactions/pages/components/Details';
+import Transactions from '../transactions/pages/components/Transactions';
+import TransactionContainer from './pages';
+import Details from '../transactions/pages/components/Details';
 
 const TransactionsRoutes = () => {
   return (

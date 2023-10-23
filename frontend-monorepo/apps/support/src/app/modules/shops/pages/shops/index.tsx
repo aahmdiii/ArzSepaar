@@ -1,8 +1,8 @@
 import {ZionBaseCard} from '@new-zion/theme-ui';
-import FilterSection from '@support/src/app/modules/shops/pages/shops/components/FilterSection';
-import TableSection from '@support/src/app/modules/shops/pages/shops/components/TableSection';
+import FilterSection from '../../pages/shops/components/FilterSection';
+import TableSection from '../../pages/shops/components/TableSection';
 import {Outlet} from 'react-router-dom';
-import {listShops} from '@support/src/app/modules/shops/core/constant';
+import {listShops} from '../../core/constant';
 
 const Shops = () => {
 

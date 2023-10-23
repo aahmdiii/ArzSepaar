@@ -4,8 +4,8 @@ import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {useTheme} from '@mui/material/styles';
 import {TableRowsLoader, TableList} from '@new-zion/theme-ui';
-import {headerTableWallet} from '@support/src/app/modules/shops/core/constant';
-import {IListWallet} from '@support/src/app/modules/shops/core/model';
+import {headerTableWallet} from '../../../core/constant';
+import {IListWallet} from '../../../core/model';
 
 const TableSection: FC<IListWallet> = ({listWallet}) => {
   const theme = useTheme();

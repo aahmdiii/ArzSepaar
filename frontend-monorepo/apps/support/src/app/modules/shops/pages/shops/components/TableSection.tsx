@@ -4,8 +4,8 @@ import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {useTheme} from '@mui/material/styles';
 import {TableRowsLoader, TableList, MoreMenu} from '@new-zion/theme-ui';
-import {headerTable, headerTableMobile, moreList} from '@support/src/app/modules/shops/core/constant';
-import {IListShops} from '@support/src/app/modules/shops/core/model';
+import {headerTable, headerTableMobile, moreList} from '../../../core/constant';
+import {IListShops} from '../../../core/model';
 
 const TableSection: FC<IListShops> = ({listShops}) => {
 
