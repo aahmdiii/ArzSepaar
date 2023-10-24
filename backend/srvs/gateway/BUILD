@@ -21,6 +21,7 @@ python_sources(
         "//:poetry#django-allauth",
         "//:poetry#django-allauth-2fa",
         "//:poetry#django-phonenumber-field",
+        "//:poetry#drf-nested-routers",
 
         "backend/clients/binance",
         "backend/libs/cipher",
