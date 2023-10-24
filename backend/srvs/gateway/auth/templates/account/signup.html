@@ -37,39 +37,6 @@
                         disabled
                 >
                 {% endif %}
-
-                <input
-                        id="id_first_name"
-                        name="first_name"
-                        class="arrival"
-                        type="text"
-                        placeholder="Name"
-                        {% if form.errors.first_name %}
-                        style="border: 2px solid lightcoral"
-                        {% else %}
-                        style="border: none"
-                        {% if form.first_name.value %}
-                        value="{{ form.first_name.value }}"
-                        {% endif %}
-                        {% endif %}
-                >
-
-                <input
-                        id="id_last_name"
-                        name="last_name"
-                        class="arrival"
-                        type="text"
-                        placeholder="Surname"
-                        {% if form.errors.last_name %}
-                        style="border: 2px solid lightcoral"
-                        {% else %}
-                        style="border: none"
-                        {% if form.last_name.value %}
-                        value="{{ form.last_name.value }}"
-                        {% endif %}
-                        {% endif %}
-                />
-
                 <input
                         id="id_email"
                         name="email"
@@ -82,38 +49,6 @@
                         style="border: none"
                         {% if form.email.value %}
                         value="{{ form.email.value }}"
-                        {% endif %}
-                        {% endif %}
-                />
-
-                <input
-                        id="id_phone"
-                        name="phone"
-                        class="arrival"
-                        type="text"
-                        placeholder="Phone Number"
-                        {% if form.errors.phone %}
-                        style="border: 2px solid lightcoral"
-                        {% else %}
-                        style="border: none"
-                        {% if form.phone.value %}
-                        value="{{ form.phone.value }}"
-                        {% endif %}
-                        {% endif %}
-                />
-
-                <input
-                        id="id_shop"
-                        name="shop"
-                        class="arrival"
-                        type="text"
-                        placeholder="Shop Name"
-                        {% if form.errors.shop %}
-                        style="border: 2px solid lightcoral"
-                        {% else %}
-                        style="border: none"
-                        {% if form.shop.value %}
-                        value="{{ form.shop.value }}"
                         {% endif %}
                         {% endif %}
                 />
@@ -161,11 +96,7 @@
                 <div class="validation-container">
                     <div class="validation"
                          style="margin-left: auto; margin-right: auto ">
-                        {{ form.errors.first_name }}
-                        {{ form.errors.last_name }}
                         {{ form.errors.email }}
-                        {{ form.errors.phone }}
-                        {{ form.errors.shop }}
                         {{ form.errors.password1 }}
                         {{ form.errors.password2 }}
                         {{ form.errors.captcha }}

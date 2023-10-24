@@ -4,14 +4,11 @@ from captcha.widgets import ReCaptchaV2Checkbox
 from django import forms
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
-from phonenumber_field.formfields import PhoneNumberField
 
 from backend.srvs.gateway.api.models import ReferralLink
 
 
 class UserRegisterForm(SignupForm):
-    phone = PhoneNumberField()
-    shop = forms.CharField(max_length=20)
     captcha = ReCaptchaField(widget=ReCaptchaV2Checkbox)
     referral = forms.UUIDField(
         required=False,
@@ -23,21 +20,11 @@ class UserRegisterForm(SignupForm):
     class Meta:
         model = get_user_model()
         fields = [
-            "first_name",
-            "last_name",
             "email",
-            "shop",
-            "phone",
             "password1",
             "password2",
             "referral",
         ]
-
-    def clean_phone(self):
-        phone = self.cleaned_data.get("phone")
-        if get_user_model().objects.filter(phone=phone).exists():
-            raise ValidationError("phone already exists.")
-        return phone
 
     def clean_referral(self):
         referral_id = self.cleaned_data.get("referral")
