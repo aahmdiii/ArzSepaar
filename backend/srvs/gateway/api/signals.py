@@ -1,6 +1,8 @@
 from django.contrib.auth.signals import user_logged_in
+from django.core.mail import send_mail
 from django.db.models.signals import post_save
 from django.dispatch import receiver
+from django.template.loader import render_to_string
 
 from backend.clients.hooker import HookerClient
 from backend.srvs.gateway.api.models import (
@@ -10,6 +12,7 @@ from backend.srvs.gateway.api.models import (
 )
 from backend.srvs.gateway.api.serializers import SelfPaymentSerializer
 from backend.srvs.gateway.api.settings import HOOKER_QUEUE, RABBIT_URL
+from backend.srvs.gateway.settings import EMAIL_HOST_USER
 
 hooker = HookerClient(rabbit_url=RABBIT_URL, queue=HOOKER_QUEUE)
 
@@ -33,6 +36,25 @@ def publish_payment_hook(sender: Payment, instance, **kwargs):
     }
 
     hooker.publish_hook(hook)
+
+    if instance.status == Payment.Status.COMPLETED:
+        msg_html = render_to_string(
+            "merchant/payment_completed_email.html",
+            {
+                "order_id": instance.order_id,
+                "reference": instance.reference,
+                "order_description": instance.order_description,
+                "amount": instance.standard_amount,
+            },
+        )
+        send_mail(
+            subject=f"Payment {instance.reference} Completed!",
+            from_email=EMAIL_HOST_USER,
+            message="",
+            html_message=msg_html,
+            recipient_list=[shop.owner.email],
+            fail_silently=False,
+        )
 
 
 def get_client_ip(request):

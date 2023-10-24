@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment {{ reference }} Completed!</title>
+</head>
+<body>
+
+<p>Hey there, Valued Customer!</p>
+<p>Payment with</p>
+<p>reference: {{ reference }}</p>
+{% if order_id %}<p>order id: {{ order_id }}</p> {% endif %}
+{% if order_description %}<p>order description: {{ order_description }}</p> {% endif %}
+<p>value: {{ amount }}</p>
+<p>has been completed!</p>
+
+<p>Best wishes,</p>
+<p>Solar Group LTD</p>
+
+</body>
+</html>
