@@ -89,7 +89,6 @@ MIDDLEWARE = [
     "django_otp.middleware.OTPMiddleware",
     "allauth.account.middleware.AccountMiddleware",
     "allauth_2fa.middleware.AllauthTwoFactorMiddleware",
-    "backend.srvs.gateway.middlewares.ShopIdAnnotatorMiddleware",
 ]
 TEMPLATES = [
     {
