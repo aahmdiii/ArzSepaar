@@ -6,8 +6,8 @@ from django.urls import (
     include,
     path,
 )
-from rest_framework import routers
 from rest_framework.routers import BaseRouter
+from rest_framework_nested import routers
 
 from backend.srvs.gateway.api.views import (
     BlockViewSet,
@@ -18,6 +18,16 @@ from backend.srvs.gateway.api.views import (
     InvoiceViewSet,
     NetworkViewSet,
     PaymentViewSet,
+    PublicDataViewSet,
+    PublicDonationLinkViewSet,
+    PublicInvoiceViewSet,
+    PublicPaymentViewSet,
+    PublicPosLinkViewSet,
+    PublicSubscriptionCustomerViewSet,
+    SelfSessionViewSet,
+    SelfShopViewSet,
+    SelfUserViewSet,
+    SubscriptionCustomerViewSet,
     SupportConversionViewSet,
     SupportCurrencyViewSet,
     SupportInvoiceViewSet,
@@ -30,33 +40,6 @@ from backend.srvs.gateway.api.views import (
     SupportShopWalletViewSet,
     SupportUserViewSet,
     SupportWithdrawalViewSet,
-    PublicDataViewSet,
-    PublicDonationLinkViewSet,
-    PublicInvoiceViewSet,
-    PublicPaymentViewSet,
-    PublicPosLinkViewSet,
-    PublicSubscriptionCustomerViewSet,
-    SelfAffiliateReferralViewSet,
-    SelfAffiliateWithdrawalsViewSet,
-    SelfConversionsViewSet,
-    SelfDailyAffiliateDepositViewSet,
-    SelfDailyCurrenciesDepositViewSet,
-    SelfDailyDepositViewSet,
-    SelfDonationLinkViewSet,
-    SelfInvoicesViewSet,
-    SelfMonthlyDepositViewSet,
-    SelfPaymentsViewSet,
-    SelfPosLinkViewSet,
-    SelfReferralLinkViewSet,
-    SelfSessionViewSet,
-    SelfShopCurrencyViewSet,
-    SelfShopIPViewSet,
-    SelfShopViewSet,
-    SelfShopWalletViewSet,
-    SelfSubscriptionViewSet,
-    SelfUserViewSet,
-    SelfWithdrawalsViewSet,
-    SubscriptionCustomerViewSet,
     TransactionViewSet,
     UsersViewSet,
     WithdrawalViewSet,
@@ -103,32 +86,50 @@ if DEBUG:
 
 self_router.register(r"profile", SelfUserViewSet, basename="self_profile")
 self_router.register(r"sessions", SelfSessionViewSet, basename="self_sessions")
+
 self_router.register(r"shops", SelfShopViewSet, basename="self_shops")
-self_router.register(r"donation-links", SelfDonationLinkViewSet, basename="self_donation_links")
-self_router.register(r"subscriptions", SelfSubscriptionViewSet, basename="self_subscriptions")
-self_router.register(r"pos-links", SelfPosLinkViewSet, basename="self_pos_links")
-self_router.register(
+shop_router = routers.NestedSimpleRouter(self_router, r"shops", lookup="shop")
+shop_router.register(r"donation-links", SelfShopViewSet.SelfDonationLinkViewSet, basename="self_donation_links")
+shop_router.register(r"subscriptions", SelfShopViewSet.SelfSubscriptionViewSet, basename="self_subscriptions")
+shop_router.register(r"pos-links", SelfShopViewSet.SelfPosLinkViewSet, basename="self_pos_links")
+shop_router.register(
     r"daily-currencies-deposits",
-    SelfDailyCurrenciesDepositViewSet,
+    SelfShopViewSet.SelfDailyCurrenciesDepositViewSet,
     basename="self_daily_currencies_deposits",
 )
-self_router.register(r"daily-deposits", SelfDailyDepositViewSet, basename="self_daily_deposits")
-self_router.register(r"monthly-deposits", SelfMonthlyDepositViewSet, basename="self_monthly_deposits")
-self_router.register(
+shop_router.register(r"daily-deposits", SelfShopViewSet.SelfDailyDepositViewSet, basename="self_daily_deposits")
+shop_router.register(
+    r"monthly-deposits",
+    SelfShopViewSet.SelfMonthlyDepositViewSet,
+    basename="self_monthly_deposits",
+)
+shop_router.register(
     r"daily-affiliate-deposits",
-    SelfDailyAffiliateDepositViewSet,
+    SelfShopViewSet.SelfDailyAffiliateDepositViewSet,
     basename="self_daily_affiliate_deposits",
 )
-self_router.register(r"affiliate-referrals", SelfAffiliateReferralViewSet, basename="self_affiliate-referrals")
-self_router.register(r"payments", SelfPaymentsViewSet, basename="self_payments")
-self_router.register(r"invoices", SelfInvoicesViewSet, basename="self_invoices")
-self_router.register(r"conversions", SelfConversionsViewSet, basename="self_conversions")
-self_router.register(r"withdrawals", SelfWithdrawalsViewSet, basename="self_withdrawals")
-self_router.register(r"affiliate-withdrawals", SelfAffiliateWithdrawalsViewSet, basename="self_affiliate_withdrawals")
-self_router.register(r"referral-links", SelfReferralLinkViewSet, basename="self_referral_links")
-self_router.register(r"shops-currencies", SelfShopCurrencyViewSet, basename="self_shops_currencies")
-self_router.register(r"shops-wallets", SelfShopWalletViewSet, basename="self_shops_wallets")
-self_router.register(r"shops-ips", SelfShopIPViewSet, basename="self_shops_ips")
+shop_router.register(
+    r"affiliate-referrals",
+    SelfShopViewSet.SelfAffiliateReferralViewSet,
+    basename="self_affiliate-referrals",
+)
+shop_router.register(r"payments", SelfShopViewSet.SelfPaymentsViewSet, basename="self_payments")
+shop_router.register(r"invoices", SelfShopViewSet.SelfInvoicesViewSet, basename="self_invoices")
+shop_router.register(r"conversions", SelfShopViewSet.SelfConversionsViewSet, basename="self_conversions")
+shop_router.register(r"withdrawals", SelfShopViewSet.SelfWithdrawalsViewSet, basename="self_withdrawals")
+shop_router.register(
+    r"affiliate-withdrawals",
+    SelfShopViewSet.SelfAffiliateWithdrawalsViewSet,
+    basename="self_affiliate_withdrawals",
+)
+shop_router.register(r"referral-links", SelfShopViewSet.SelfReferralLinkViewSet, basename="self_referral_links")
+shop_router.register(
+    r"shops-currencies",
+    SelfShopViewSet.SelfShopCurrencyViewSet,
+    basename="self_shops_currencies",
+)
+shop_router.register(r"shops-wallets", SelfShopViewSet.SelfShopWalletViewSet, basename="self_shops_wallets")
+shop_router.register(r"shops-ips", SelfShopViewSet.SelfShopIPViewSet, basename="self_shops_ips")
 
 support_router.register("users", SupportUserViewSet, basename="support_users")
 support_router.register("ips", SupportShopIPViewSet, basename="support_ips")
@@ -157,6 +158,7 @@ if GATEWAY_TYPE == "PUBLIC":
 if GATEWAY_TYPE == "SELF":
     urlpatterns += [
         path("", include(self_router.urls)),
+        path("", include(shop_router.urls)),
     ]
 if GATEWAY_TYPE == "SUPPORT":
     urlpatterns += [
@@ -189,6 +191,7 @@ if GATEWAY_TYPE == "TEST":
         path("support/", include(support_router.urls)),
         path("api/", include(public_router.urls)),
         path("self/", include(self_router.urls)),
+        path("self/", include(shop_router.urls)),
         path("admin/", admin.site.urls),
         path("", include("backend.srvs.gateway.frontend.urls")),
         path("", include("backend.srvs.gateway.auth.urls")),

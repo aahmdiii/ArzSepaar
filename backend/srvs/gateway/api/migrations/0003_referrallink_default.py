@@ -6,13 +6,13 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('api', '0002_hook'),
+        ("api", "0002_hook"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='referrallink',
-            name='default',
+            model_name="referrallink",
+            name="default",
             field=models.BooleanField(default=False),
         ),
     ]

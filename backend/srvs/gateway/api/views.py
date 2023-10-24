@@ -100,27 +100,6 @@ from backend.srvs.gateway.api.serializers import (
     InvoiceSerializer,
     NetworkSerializer,
     PaymentSerializer,
-    SupportAcceptConversionSerializer,
-    SupportAcceptWithdrawalSerializer,
-    SupportAffiliateStatsSerializer,
-    SupportAffiliateUserSerializer,
-    SupportBuyNetworkSerializer,
-    SupportConversionSerializer,
-    SupportCurrencySerializer,
-    SupportGroupSerializer,
-    SupportInvoiceSerializer,
-    SupportManualTransferPayment,
-    SupportManualWithdrawalSerializer,
-    SupportNetworkSerializer,
-    SupportPaymentPrivateKeySerializer,
-    SupportPaymentSerializer,
-    SupportReferralLinkSerializer,
-    SupportShopCurrencySerializer,
-    SupportShopIPSerializer,
-    SupportShopSerializer,
-    SupportShopWalletSerializer,
-    SupportUserSerializer,
-    SupportWithdrawalSerializer,
     PublicDonationLinkSerializer,
     PublicGenerateDonationPayment,
     PublicGeneratePosPayment,
@@ -164,6 +143,27 @@ from backend.srvs.gateway.api.serializers import (
     SelfUserSerializer,
     SelfWithdrawalSerializer,
     SessionSerializer,
+    SupportAcceptConversionSerializer,
+    SupportAcceptWithdrawalSerializer,
+    SupportAffiliateStatsSerializer,
+    SupportAffiliateUserSerializer,
+    SupportBuyNetworkSerializer,
+    SupportConversionSerializer,
+    SupportCurrencySerializer,
+    SupportGroupSerializer,
+    SupportInvoiceSerializer,
+    SupportManualTransferPayment,
+    SupportManualWithdrawalSerializer,
+    SupportNetworkSerializer,
+    SupportPaymentPrivateKeySerializer,
+    SupportPaymentSerializer,
+    SupportReferralLinkSerializer,
+    SupportShopCurrencySerializer,
+    SupportShopIPSerializer,
+    SupportShopSerializer,
+    SupportShopWalletSerializer,
+    SupportUserSerializer,
+    SupportWithdrawalSerializer,
     TransactionSerializer,
     UserUpdateKYCStateSerializer,
     WithdrawalSerializer,
@@ -1272,380 +1272,399 @@ class SelfShopViewSet(
         result_serializer = SelfGenerateSubscriptionSerializer(instance=subscription)
         return Response(status=HTTP_201_CREATED, data=result_serializer.data)
 
-
-class SelfDonationLinkViewSet(
-    RetrieveModelMixin,
-    ListModelMixin,
-    GenericViewSet,
-):
-    permission_classes = [IsAuthenticated]
-    serializer_class = SelfDonationLinkSerializer
-    filter_backends = [OrderingFilter, DjangoFilterBackend]
-    ordering_fields = ["created_at"]
-    filterset_fields = {
-        "created_at": ["gt", "lt"],
-        "shop": ["exact"],
-    }
-
-    def get_queryset(self) -> QuerySet:
-        user = self.request.user
-        return DonationLink.objects.filter(shop__owner=user.id).all()
-
-
-class SelfPosLinkViewSet(
-    RetrieveModelMixin,
-    ListModelMixin,
-    GenericViewSet,
-):
-    permission_classes = [IsAuthenticated]
-    serializer_class = SelfPosLinkSerializer
-    filter_backends = [OrderingFilter, DjangoFilterBackend]
-    ordering_fields = ["created_at"]
-    filterset_fields = {
-        "created_at": ["gt", "lt"],
-        "shop": ["exact"],
-    }
-
-    def get_queryset(self) -> QuerySet:
-        user = self.request.user
-        return PosLink.objects.filter(shop__owner=user.id).all()
-
-
-class SelfSubscriptionViewSet(
-    RetrieveModelMixin,
-    ListModelMixin,
-    GenericViewSet,
-):
-    permission_classes = [IsAuthenticated]
-    serializer_class = SelfSubscriptionSerializer
-    filter_backends = [OrderingFilter, DjangoFilterBackend]
-    ordering_fields = ["created_at"]
-    filterset_fields = {
-        "created_at": ["gt", "lt"],
-        "shop": ["exact"],
-    }
-
-    def get_queryset(self) -> QuerySet:
-        user = self.request.user
-        return Subscription.objects.filter(shop__owner=user.id).all()
-
-    @action(
-        methods=["post"],
-        url_path="invite_subscription_customer",
-        detail=True,
-        serializer_class=SelfInviteSubscriptionCustomerSerializer,
-    )
-    def invite_subscription_customer(self, request: Request, pk=None) -> Response:
-        serializer = SelfInviteSubscriptionCustomerSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        validated_data = serializer.validated_data
-        subscription: Subscription = get_object_or_404(self.get_queryset(), pk=pk)
-
-        subscription_customer = SubscriptionCustomer(
-            email=validated_data["email"],
-            subscription=subscription,
-        )
-        subscription_customer.save()
-        result_serializer = SelfInviteSubscriptionCustomerSerializer(instance=subscription_customer)
-        return Response(status=HTTP_201_CREATED, data=result_serializer.data)
-
-
-class SelfDailyCurrenciesDepositViewSet(ListModelMixin, GenericViewSet):
-    permission_classes = [IsAuthenticated]
-    throttle_scope = "self"
-    serializer_class = SelfDailyDepositCurrencySerializer
-    filter_backends = [OrderingFilter, DjangoFilterBackend]
-    filterset_fields = {
-        "shop": ["exact"],
-        "created_at": ["gt", "lt"],
-    }
-    ordering_fields = ["created_at"]
-
-    def get_queryset(self) -> QuerySet:
-        user = self.request.user
-        queryset = DailyCurrencyDepositDBView.objects.filter(owner_id=user.id).all()
-        return queryset
-
-    def list(self, request: Request, **kwargs) -> Response:
-        filtered_qs: QuerySet = self.filter_queryset(self.get_queryset())
-
-        currencies_shares = DailyCurrencyDepositDBView.currencies_shares(filtered_qs)
-        currencies_shares = self.paginate_queryset(currencies_shares)
-        result_serializer = SelfDailyDepositCurrencySerializer(
-            currencies_shares,
-            many=True,
-        )
-        return self.get_paginated_response(result_serializer.data)
-
-
-class SelfDailyDepositViewSet(ListModelMixin, GenericViewSet):
-    permission_classes = [IsAuthenticated]
-    throttle_scope = "self"
-    serializer_class = SelfPeriodicallyDepositSerializer
-    filter_backends = [OrderingFilter, DjangoFilterBackend]
-    filterset_fields = {
-        "shop": ["exact"],
-        "created_at": ["gt", "lt"],
-    }
-    ordering_fields = ["created_at"]
-
-    def get_queryset(self) -> QuerySet:
-        user = self.request.user
-        queryset = DailyDepositDBView.objects.filter(owner_id=user.id).all()
-        return queryset
-
-
-class SelfMonthlyDepositViewSet(ListModelMixin, GenericViewSet):
-    permission_classes = [IsAuthenticated]
-    throttle_scope = "self"
-    serializer_class = SelfPeriodicallyDepositSerializer
-    filter_backends = [OrderingFilter, DjangoFilterBackend]
-    filterset_fields = {
-        "shop": ["exact"],
-        "created_at": ["gt", "lt"],
-    }
-    ordering_fields = ["created_at"]
-
-    def get_queryset(self) -> QuerySet:
-        user = self.request.user
-        queryset = MonthlyDepositDBView.objects.filter(owner_id=user.id).all()
-        return queryset
-
-
-class SelfDailyAffiliateDepositViewSet(ListModelMixin, GenericViewSet):
-    permission_classes = [IsAuthenticated]
-    throttle_scope = "self"
-    serializer_class = SelfDailyAffiliateDepositSerializer
-    filter_backends = [OrderingFilter, DjangoFilterBackend]
-    filterset_fields = {
-        "shop": ["exact"],
-        "reference": ["icontains"],
-        "email": ["icontains"],
-        "level": ["exact"],
-        "created_at": ["gt", "lt"],
-    }
-    ordering_fields = ["created_at"]
-
-    def get_queryset(self) -> QuerySet:
-        user = self.request.user
-        queryset = AffiliateDepositsDBView.objects.filter(owner_id=user.id).all()
-        return queryset
-
-
-class SelfAffiliateReferralViewSet(ListModelMixin, GenericViewSet):
-    permission_classes = [IsAuthenticated]
-    throttle_scope = "self"
-    serializer_class = SelfAffiliateReferralSerializer
-    filter_backends = [OrderingFilter, DjangoFilterBackend]
-    filterset_fields = {
-        "shop": ["exact"],
-        "email": ["icontains"],
-        "level": ["exact"],
-    }
-    ordering_fields = ["total_amount", "transaction_count"]
-
-    def get_queryset(self) -> QuerySet:
-        user = self.request.user
-        queryset = AffiliateReferralDBView.objects.filter(owner_id=user.id).all()
-        return queryset
-
-
-class SelfPaymentsViewSet(ListModelMixin, GenericViewSet):
-    permission_classes = [IsAuthenticated]
-    throttle_scope = "self"
-    serializer_class = SelfPaymentSerializer
-    filter_backends = [OrderingFilter, DjangoFilterBackend]
-    filterset_fields = {
-        "shop": ["exact"],
-        "reference": ["icontains"],
-        "wallet__address": ["icontains"],
-        "invoice__order_id": ["icontains"],
-        "transactions__transaction_hash": ["icontains"],
-        "status": ["exact"],
-        "currency__coin__code": ["exact"],
-        "fixed_rate": ["exact"],
-        "fee_paid_by_user": ["exact"],
-        "created_at": ["gt", "lt"],
-    }
-    ordering_fields = ["created_at"]
-
-    def get_queryset(self) -> QuerySet:
-        user = self.request.user
-        queryset = Payment.objects.filter(shop__owner=user).all()
-        return queryset
-
-
-class SelfInvoicesViewSet(ListModelMixin, GenericViewSet):
-    permission_classes = [IsAuthenticated]
-    throttle_scope = "self"
-    serializer_class = SelfInvoiceSerializer
-    filter_backends = [OrderingFilter, DjangoFilterBackend]
-    filterset_fields = {
-        "shop": ["exact"],
-        "reference": ["icontains"],
-        "order_id": ["icontains"],
-        "created_at": ["gt", "lt"],
-    }
-    ordering_fields = ["created_at"]
-
-    def get_queryset(self) -> QuerySet:
-        user = self.request.user
-        queryset = Invoice.objects.filter(shop__owner=user).all()
-        return queryset
-
-
-class SelfConversionsViewSet(ListModelMixin, GenericViewSet):
-    permission_classes = [IsAuthenticated]
-    throttle_scope = "self"
-    serializer_class = SelfConversionSerializer
-    filter_backends = [OrderingFilter, DjangoFilterBackend]
-    filterset_fields = {
-        "shop": ["exact"],
-        "status": ["exact"],
-        "currency__coin__code": ["exact"],
-        "destination_currency__coin__code": ["exact"],
-        "created_at": ["gt", "lt"],
-    }
-    ordering_fields = ["created_at"]
-
-    def get_queryset(self) -> QuerySet:
-        user = self.request.user
-        queryset = Conversion.objects.filter(shop__owner=user).all()
-        return queryset
-
-
-class SelfWithdrawalsViewSet(ListModelMixin, GenericViewSet):
-    permission_classes = [IsAuthenticated]
-    throttle_scope = "self"
-    serializer_class = SelfWithdrawalSerializer
-    filter_backends = [OrderingFilter, DjangoFilterBackend]
-    filterset_fields = {
-        "shop": ["exact"],
-        "reference": ["icontains"],
-        "address": ["icontains"],
-        "status": ["exact"],
-        "created_at": ["gt", "lt"],
-    }
-    ordering_fields = ["created_at"]
-
-    def get_queryset(self) -> QuerySet:
-        user = self.request.user
-        queryset = Withdrawal.objects.filter(
-            shop__owner=user,
-            type=Withdrawal.Type.WITHDRAW,
-        ).all()
-        return queryset
-
-
-class SelfAffiliateWithdrawalsViewSet(ListModelMixin, GenericViewSet):
-    permission_classes = [IsAuthenticated]
-    throttle_scope = "self"
-    serializer_class = SelfWithdrawalSerializer
-    filter_backends = [OrderingFilter, DjangoFilterBackend]
-    filterset_fields = {
-        "shop": ["exact"],
-        "reference": ["icontains"],
-        "address": ["icontains"],
-        "status": ["exact"],
-        "created_at": ["gt", "lt"],
-    }
-    ordering_fields = ["created_at"]
-
-    def get_queryset(self) -> QuerySet:
-        user = self.request.user
-        queryset = Withdrawal.objects.filter(
-            shop__owner=user,
-            type=Withdrawal.Type.AFFILIATE_WITHDRAW,
-        ).all()
-        return queryset
-
-
-class SelfReferralLinkViewSet(
-    ListModelMixin,
-    RetrieveModelMixin,
-    DestroyModelMixin,
-    GenericViewSet,
-):
-    permission_classes = [IsAuthenticated]
-    throttle_scope = "self"
-    serializer_class = SelfReferralLinkSerializer
-    filter_backends = [OrderingFilter, DjangoFilterBackend]
-    filterset_fields = {
-        "shop": ["exact"],
-        "created_at": ["gt", "lt"],
-    }
-    ordering_fields = ["created_at"]
-
-    def get_queryset(self) -> QuerySet:
-        user = self.request.user
-        queryset = ReferralLink.objects.filter(shop__owner=user).all()
-        return queryset
-
-    def destroy(self, request: Request, *args, **kwargs) -> Response:
-        referral_link: ReferralLink = self.get_object()
-        referral_link.soft_delete()
-        return Response(status=HTTP_204_NO_CONTENT)
-
-
-class SelfShopCurrencyViewSet(ListModelMixin, UpdateModelMixin, GenericViewSet):
-    permission_classes = [IsAuthenticated]
-    throttle_scope = "self"
-    serializer_class = SelfShopCurrencySerializer
-    filter_backends = [OrderingFilter, DjangoFilterBackend]
-    filterset_fields = {
-        "shop": ["exact"],
-    }
-    ordering_fields = ["created_at"]
-
-    def get_queryset(self) -> QuerySet:
-        user = self.request.user
-        queryset = ShopCurrency.objects.filter(shop__owner=user).all()
-        return queryset
-
-
-class SelfShopWalletViewSet(ModelViewSet):
-    serializer_class = SelfShopWalletSerializer
-    filter_backends = [DjangoFilterBackend]
-    filterset_fields = {
-        "shop": ["exact"],
-        "address": ["icontains"],
-        "status": ["exact"],
-        "created_at": ["gt", "lt"],
-    }
-    permission_classes = [IsAuthenticated]
-
-    def get_permissions(self) -> list[BasePermission]:
+    class SelfDonationLinkViewSet(
+        RetrieveModelMixin,
+        ListModelMixin,
+        GenericViewSet,
+    ):
         permission_classes = [IsAuthenticated]
-        if (self.action == "create") or (self.action == "update"):
-            permission_classes.append(WithOTPPermission)
+        serializer_class = SelfDonationLinkSerializer
+        filter_backends = [OrderingFilter, DjangoFilterBackend]
+        ordering_fields = ["created_at"]
+        filterset_fields = {
+            "created_at": ["gt", "lt"],
+            "shop": ["exact"],
+        }
 
-        return [permission() for permission in permission_classes]
+        def get_queryset(self) -> QuerySet:
+            user = self.request.user
+            shop_id = self.kwargs["shop_pk"]
+            shop: Shop = get_object_or_404(Shop, id=shop_id, owner=user.id)
+            return DonationLink.objects.filter(shop=shop).all()
 
-    def get_queryset(self):
-        return ShopWallet.objects.filter(shop__owner=self.request.user)
-
-
-class SelfShopIPViewSet(ModelViewSet):
-    serializer_class = SelfShopIPSerializer
-    filter_backends = [DjangoFilterBackend]
-    filterset_fields = {
-        "shop": ["exact"],
-        "address": ["icontains"],
-        "status": ["exact"],
-        "created_at": ["gt", "lt"],
-    }
-    permission_classes = [IsAuthenticated]
-
-    def get_permissions(self) -> list[BasePermission]:
+    class SelfPosLinkViewSet(
+        RetrieveModelMixin,
+        ListModelMixin,
+        GenericViewSet,
+    ):
         permission_classes = [IsAuthenticated]
-        if (self.action == "create") or (self.action == "update"):
-            permission_classes.append(WithOTPPermission)
+        serializer_class = SelfPosLinkSerializer
+        filter_backends = [OrderingFilter, DjangoFilterBackend]
+        ordering_fields = ["created_at"]
+        filterset_fields = {
+            "created_at": ["gt", "lt"],
+            "shop": ["exact"],
+        }
 
-        return [permission() for permission in permission_classes]
+        def get_queryset(self) -> QuerySet:
+            user = self.request.user
+            shop_id = self.kwargs["shop_pk"]
+            shop: Shop = get_object_or_404(Shop, id=shop_id, owner=user.id)
+            return PosLink.objects.filter(shop=shop).all()
 
-    def get_queryset(self):
-        user = self.request.user
-        return ShopIP.objects.filter(shop__owner=user)
+    class SelfSubscriptionViewSet(
+        RetrieveModelMixin,
+        ListModelMixin,
+        GenericViewSet,
+    ):
+        permission_classes = [IsAuthenticated]
+        serializer_class = SelfSubscriptionSerializer
+        filter_backends = [OrderingFilter, DjangoFilterBackend]
+        ordering_fields = ["created_at"]
+        filterset_fields = {
+            "created_at": ["gt", "lt"],
+            "shop": ["exact"],
+        }
+
+        def get_queryset(self) -> QuerySet:
+            user = self.request.user
+            shop_id = self.kwargs["shop_pk"]
+            shop: Shop = get_object_or_404(Shop, id=shop_id, owner=user.id)
+            return Subscription.objects.filter(shop=shop).all()
+
+        @action(
+            methods=["post"],
+            url_path="invite_subscription_customer",
+            detail=True,
+            serializer_class=SelfInviteSubscriptionCustomerSerializer,
+        )
+        def invite_subscription_customer(self, request: Request, pk=None) -> Response:
+            serializer = SelfInviteSubscriptionCustomerSerializer(data=request.data)
+            serializer.is_valid(raise_exception=True)
+            validated_data = serializer.validated_data
+            subscription: Subscription = get_object_or_404(self.get_queryset(), pk=pk)
+
+            subscription_customer = SubscriptionCustomer(
+                email=validated_data["email"],
+                subscription=subscription,
+            )
+            subscription_customer.save()
+            result_serializer = SelfInviteSubscriptionCustomerSerializer(instance=subscription_customer)
+            return Response(status=HTTP_201_CREATED, data=result_serializer.data)
+
+    class SelfDailyCurrenciesDepositViewSet(ListModelMixin, GenericViewSet):
+        permission_classes = [IsAuthenticated]
+        throttle_scope = "self"
+        serializer_class = SelfDailyDepositCurrencySerializer
+        filter_backends = [OrderingFilter, DjangoFilterBackend]
+        filterset_fields = {
+            "shop": ["exact"],
+            "created_at": ["gt", "lt"],
+        }
+        ordering_fields = ["created_at"]
+
+        def get_queryset(self) -> QuerySet:
+            user = self.request.user
+            shop_id = self.kwargs["shop_pk"]
+            shop: Shop = get_object_or_404(Shop, id=shop_id, owner=user.id)
+            queryset = DailyCurrencyDepositDBView.objects.filter(shop=shop).all()
+            return queryset
+
+        def list(self, request: Request, **kwargs) -> Response:
+            filtered_qs: QuerySet = self.filter_queryset(self.get_queryset())
+
+            currencies_shares = DailyCurrencyDepositDBView.currencies_shares(filtered_qs)
+            currencies_shares = self.paginate_queryset(currencies_shares)
+            result_serializer = SelfDailyDepositCurrencySerializer(
+                currencies_shares,
+                many=True,
+            )
+            return self.get_paginated_response(result_serializer.data)
+
+    class SelfDailyDepositViewSet(ListModelMixin, GenericViewSet):
+        permission_classes = [IsAuthenticated]
+        throttle_scope = "self"
+        serializer_class = SelfPeriodicallyDepositSerializer
+        filter_backends = [OrderingFilter, DjangoFilterBackend]
+        filterset_fields = {
+            "shop": ["exact"],
+            "created_at": ["gt", "lt"],
+        }
+        ordering_fields = ["created_at"]
+
+        def get_queryset(self) -> QuerySet:
+            user = self.request.user
+            shop_id = self.kwargs["shop_pk"]
+            shop: Shop = get_object_or_404(Shop, id=shop_id, owner=user.id)
+            queryset = DailyDepositDBView.objects.filter(shop=shop).all()
+            return queryset
+
+    class SelfMonthlyDepositViewSet(ListModelMixin, GenericViewSet):
+        permission_classes = [IsAuthenticated]
+        throttle_scope = "self"
+        serializer_class = SelfPeriodicallyDepositSerializer
+        filter_backends = [OrderingFilter, DjangoFilterBackend]
+        filterset_fields = {
+            "shop": ["exact"],
+            "created_at": ["gt", "lt"],
+        }
+        ordering_fields = ["created_at"]
+
+        def get_queryset(self) -> QuerySet:
+            user = self.request.user
+            shop_id = self.kwargs["shop_pk"]
+            shop: Shop = get_object_or_404(Shop, id=shop_id, owner=user.id)
+            queryset = MonthlyDepositDBView.objects.filter(shop=shop).all()
+            return queryset
+
+    class SelfDailyAffiliateDepositViewSet(ListModelMixin, GenericViewSet):
+        permission_classes = [IsAuthenticated]
+        throttle_scope = "self"
+        serializer_class = SelfDailyAffiliateDepositSerializer
+        filter_backends = [OrderingFilter, DjangoFilterBackend]
+        filterset_fields = {
+            "shop": ["exact"],
+            "reference": ["icontains"],
+            "email": ["icontains"],
+            "level": ["exact"],
+            "created_at": ["gt", "lt"],
+        }
+        ordering_fields = ["created_at"]
+
+        def get_queryset(self) -> QuerySet:
+            user = self.request.user
+            shop_id = self.kwargs["shop_pk"]
+            shop: Shop = get_object_or_404(Shop, id=shop_id, owner=user.id)
+            queryset = AffiliateDepositsDBView.objects.filter(shop=shop).all()
+            return queryset
+
+    class SelfAffiliateReferralViewSet(ListModelMixin, GenericViewSet):
+        permission_classes = [IsAuthenticated]
+        throttle_scope = "self"
+        serializer_class = SelfAffiliateReferralSerializer
+        filter_backends = [OrderingFilter, DjangoFilterBackend]
+        filterset_fields = {
+            "shop": ["exact"],
+            "email": ["icontains"],
+            "level": ["exact"],
+        }
+        ordering_fields = ["total_amount", "transaction_count"]
+
+        def get_queryset(self) -> QuerySet:
+            user = self.request.user
+            shop_id = self.kwargs["shop_pk"]
+            shop: Shop = get_object_or_404(Shop, id=shop_id, owner=user.id)
+            queryset = AffiliateReferralDBView.objects.filter(shop=shop).all()
+            return queryset
+
+    class SelfPaymentsViewSet(ListModelMixin, GenericViewSet):
+        permission_classes = [IsAuthenticated]
+        throttle_scope = "self"
+        serializer_class = SelfPaymentSerializer
+        filter_backends = [OrderingFilter, DjangoFilterBackend]
+        filterset_fields = {
+            "reference": ["icontains"],
+            "wallet__address": ["icontains"],
+            "order_id": ["icontains"],
+            "transactions__transaction_hash": ["icontains"],
+            "status": ["exact"],
+            "currency__coin__code": ["exact"],
+            "fixed_rate": ["exact"],
+            "fee_paid_by_user": ["exact"],
+            "created_at": ["gt", "lt"],
+        }
+        ordering_fields = ["created_at"]
+
+        def get_queryset(self) -> QuerySet:
+            user = self.request.user
+            shop_id = self.kwargs["shop_pk"]
+            shop: Shop = get_object_or_404(Shop, id=shop_id, owner=user.id)
+            queryset = Payment.objects.filter(preliminary_transaction__shop=shop).all()
+            return queryset
+
+    class SelfInvoicesViewSet(ListModelMixin, GenericViewSet):
+        permission_classes = [IsAuthenticated]
+        throttle_scope = "self"
+        serializer_class = SelfInvoiceSerializer
+        filter_backends = [OrderingFilter, DjangoFilterBackend]
+        filterset_fields = {
+            "shop": ["exact"],
+            "reference": ["icontains"],
+            "order_id": ["icontains"],
+            "created_at": ["gt", "lt"],
+        }
+        ordering_fields = ["created_at"]
+
+        def get_queryset(self) -> QuerySet:
+            user = self.request.user
+            shop_id = self.kwargs["shop_pk"]
+            shop: Shop = get_object_or_404(Shop, id=shop_id, owner=user.id)
+            queryset = Invoice.objects.filter(shop=shop).all()
+            return queryset
+
+    class SelfConversionsViewSet(ListModelMixin, GenericViewSet):
+        permission_classes = [IsAuthenticated]
+        throttle_scope = "self"
+        serializer_class = SelfConversionSerializer
+        filter_backends = [OrderingFilter, DjangoFilterBackend]
+        filterset_fields = {
+            "shop": ["exact"],
+            "status": ["exact"],
+            "currency__coin__code": ["exact"],
+            "destination_currency__coin__code": ["exact"],
+            "created_at": ["gt", "lt"],
+        }
+        ordering_fields = ["created_at"]
+
+        def get_queryset(self) -> QuerySet:
+            user = self.request.user
+            shop_id = self.kwargs["shop_pk"]
+            shop: Shop = get_object_or_404(Shop, id=shop_id, owner=user.id)
+            queryset = Conversion.objects.filter(preliminary_transaction__shop=shop).all()
+            return queryset
+
+    class SelfWithdrawalsViewSet(ListModelMixin, GenericViewSet):
+        permission_classes = [IsAuthenticated]
+        throttle_scope = "self"
+        serializer_class = SelfWithdrawalSerializer
+        filter_backends = [OrderingFilter, DjangoFilterBackend]
+        filterset_fields = {
+            "shop": ["exact"],
+            "reference": ["icontains"],
+            "address": ["icontains"],
+            "status": ["exact"],
+            "created_at": ["gt", "lt"],
+        }
+        ordering_fields = ["created_at"]
+
+        def get_queryset(self) -> QuerySet:
+            user = self.request.user
+            shop_id = self.kwargs["shop_pk"]
+            shop: Shop = get_object_or_404(Shop, id=shop_id, owner=user.id)
+            queryset = Withdrawal.objects.filter(
+                shop=shop,
+                type=Withdrawal.Type.WITHDRAW,
+            ).all()
+            return queryset
+
+    class SelfAffiliateWithdrawalsViewSet(ListModelMixin, GenericViewSet):
+        permission_classes = [IsAuthenticated]
+        throttle_scope = "self"
+        serializer_class = SelfWithdrawalSerializer
+        filter_backends = [OrderingFilter, DjangoFilterBackend]
+        filterset_fields = {
+            "shop": ["exact"],
+            "reference": ["icontains"],
+            "address": ["icontains"],
+            "status": ["exact"],
+            "created_at": ["gt", "lt"],
+        }
+        ordering_fields = ["created_at"]
+
+        def get_queryset(self) -> QuerySet:
+            user = self.request.user
+            shop_id = self.kwargs["shop_pk"]
+            shop: Shop = get_object_or_404(Shop, id=shop_id, owner=user.id)
+            queryset = Withdrawal.objects.filter(
+                shop=shop,
+                type=Withdrawal.Type.AFFILIATE_WITHDRAW,
+            ).all()
+            return queryset
+
+    class SelfReferralLinkViewSet(
+        ListModelMixin,
+        RetrieveModelMixin,
+        DestroyModelMixin,
+        GenericViewSet,
+    ):
+        permission_classes = [IsAuthenticated]
+        throttle_scope = "self"
+        serializer_class = SelfReferralLinkSerializer
+        filter_backends = [OrderingFilter, DjangoFilterBackend]
+        filterset_fields = {
+            "shop": ["exact"],
+            "created_at": ["gt", "lt"],
+        }
+        ordering_fields = ["created_at"]
+
+        def get_queryset(self) -> QuerySet:
+            user = self.request.user
+            shop_id = self.kwargs["shop_pk"]
+            shop: Shop = get_object_or_404(Shop, id=shop_id, owner=user.id)
+            queryset = ReferralLink.objects.filter(shop=shop).all()
+            return queryset
+
+        def destroy(self, request: Request, *args, **kwargs) -> Response:
+            referral_link: ReferralLink = self.get_object()
+            referral_link.soft_delete()
+            return Response(status=HTTP_204_NO_CONTENT)
+
+    class SelfShopCurrencyViewSet(ListModelMixin, UpdateModelMixin, GenericViewSet):
+        permission_classes = [IsAuthenticated]
+        throttle_scope = "self"
+        serializer_class = SelfShopCurrencySerializer
+        filter_backends = [OrderingFilter, DjangoFilterBackend]
+        filterset_fields = {
+            "shop": ["exact"],
+        }
+        ordering_fields = ["created_at"]
+
+        def get_queryset(self) -> QuerySet:
+            user = self.request.user
+            shop_id = self.kwargs["shop_pk"]
+            shop: Shop = get_object_or_404(Shop, id=shop_id, owner=user.id)
+            queryset = ShopCurrency.objects.filter(shop=shop).all()
+            return queryset
+
+    class SelfShopWalletViewSet(ModelViewSet):
+        serializer_class = SelfShopWalletSerializer
+        filter_backends = [DjangoFilterBackend]
+        filterset_fields = {
+            "shop": ["exact"],
+            "address": ["icontains"],
+            "status": ["exact"],
+            "created_at": ["gt", "lt"],
+        }
+        permission_classes = [IsAuthenticated]
+
+        def get_permissions(self) -> list[BasePermission]:
+            permission_classes = [IsAuthenticated]
+            if (self.action == "create") or (self.action == "update"):
+                permission_classes.append(WithOTPPermission)
+
+            return [permission() for permission in permission_classes]
+
+        def get_queryset(self):
+            user = self.request.user
+            shop_id = self.kwargs["shop_pk"]
+            shop: Shop = get_object_or_404(Shop, id=shop_id, owner=user.id)
+            query_set = ShopWallet.objects.filter(shop=shop)
+            return query_set
+
+    class SelfShopIPViewSet(ModelViewSet):
+        serializer_class = SelfShopIPSerializer
+        filter_backends = [DjangoFilterBackend]
+        filterset_fields = {
+            "shop": ["exact"],
+            "address": ["icontains"],
+            "status": ["exact"],
+            "created_at": ["gt", "lt"],
+        }
+        permission_classes = [IsAuthenticated]
+
+        def get_permissions(self) -> list[BasePermission]:
+            permission_classes = [IsAuthenticated]
+            if (self.action == "create") or (self.action == "update"):
+                permission_classes.append(WithOTPPermission)
+
+            return [permission() for permission in permission_classes]
+
+        def get_queryset(self):
+            user = self.request.user
+            shop_id = self.kwargs["shop_pk"]
+            shop: Shop = get_object_or_404(Shop, id=shop_id, owner=user.id)
+            query_set = ShopIP.objects.filter(shop=shop)
+            return query_set
 
 
 # endregion
