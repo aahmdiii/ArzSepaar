@@ -8,7 +8,6 @@ from rest_framework.test import (
 from backend.srvs.gateway.api.models import Currency
 from backend.srvs.gateway.api.serializers import (
     CurrencySerializer,
-    PublicCurrencySerializer,
 )
 
 
@@ -24,30 +23,6 @@ class CurrencyViewSetTestCase(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data["results"], serializer.data)
         self.assertEqual(len(response.data["results"]), 15)
-
-    def test_public_list_currencies(self):
-        url = reverse('currencies-list') + "?limit=100"
-        response = self.client.get(url)
-        currencies = Currency.objects.all()
-        serializer = PublicCurrencySerializer(currencies, many=True)
-        self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(response.data["results"], serializer.data)
-        self.assertEqual(len(response.data["results"]), 15)
-
-    def test_public_list_currencies_filter_disable(self):
-        url = reverse('currencies-list') + "?limit=100&disable=true"
-        response = self.client.get(url)
-        currencies = Currency.objects.filter(disable=True).all()
-        serializer = PublicCurrencySerializer(currencies, many=True)
-        self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(response.data["results"], serializer.data)
-
-        url = reverse('currencies-list') + "?limit=100&disable=false"
-        response = self.client.get(url)
-        currencies = Currency.objects.filter(disable=False).all()
-        serializer = PublicCurrencySerializer(currencies, many=True)
-        self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(response.data["results"], serializer.data)
 
     def test_count_currencies(self):
         currencies = Currency.objects.all()

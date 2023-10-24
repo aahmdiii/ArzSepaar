@@ -8,7 +8,6 @@ from rest_framework.test import (
 from backend.srvs.gateway.api.models import Coin
 from backend.srvs.gateway.api.serializers import (
     CoinSerializer,
-    PublicCoinSerializer,
 )
 
 
@@ -21,15 +20,6 @@ class CoinViewSetTestCase(APITestCase):
         response = self.client.get(url)
         coins = Coin.objects.all()
         serializer = CoinSerializer(coins, many=True)
-        self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(response.data["results"], serializer.data)
-        self.assertEqual(len(response.data["results"]), 14)
-
-    def test_public_list_coins(self):
-        url = reverse('coins-list') + "?limit=100"
-        response = self.client.get(url)
-        coins = Coin.objects.all()
-        serializer = PublicCoinSerializer(coins, many=True)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data["results"], serializer.data)
         self.assertEqual(len(response.data["results"]), 14)

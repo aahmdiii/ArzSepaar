@@ -30,14 +30,11 @@ from backend.srvs.gateway.api.views import (
     ProviderShopWalletViewSet,
     ProviderUserViewSet,
     ProviderWithdrawalViewSet,
-    PublicCoinViewSet,
-    PublicCurrencyViewSet,
     PublicDataViewSet,
     PublicDonationLinkViewSet,
     PublicInvoiceViewSet,
     PublicPaymentViewSet,
     PublicPosLinkViewSet,
-    PublicShopViewSet,
     PublicSubscriptionCustomerViewSet,
     SelfAffiliateReferralViewSet,
     SelfAffiliateWithdrawalsViewSet,
@@ -96,9 +93,6 @@ private_router.register(r"users", UsersViewSet, basename="_users")
 private_router.register(r"subscription-customers", SubscriptionCustomerViewSet, basename="_subscription_customers")
 private_router.register(r"hooks", HookViewSet, basename="_hooks")
 
-public_router.register(r"coins", PublicCoinViewSet, basename="coins")
-public_router.register(r"currencies", PublicCurrencyViewSet, basename="currencies")
-public_router.register(r"shops", PublicShopViewSet, basename="shops")
 public_router.register(r"invoices", PublicInvoiceViewSet, basename="invoices")
 public_router.register(r"payments", PublicPaymentViewSet, basename="payments")
 public_router.register(r"donation-links", PublicDonationLinkViewSet, basename="donation_links")

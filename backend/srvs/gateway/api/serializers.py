@@ -825,26 +825,6 @@ class ProviderPaymentPrivateKeySerializer(ModelSerializer):
 # region public serializers
 
 
-class PublicNetworkSerializer(BaseSerializer):
-    class Meta:
-        model = Network
-        fields = [
-            "id",
-            "name",
-        ]
-
-
-class PublicShopSerializer(BaseSerializer):
-    class Meta:
-        model = Shop
-        fields = [
-            "id",
-            "name",
-            "active",
-            "default",
-        ]
-
-
 class PublicShopCurrencySerializer(BaseSerializer):
     currency_id = ReadOnlyField(source="currency.id")
     coin_name = ReadOnlyField(source="currency.coin.name")
@@ -862,23 +842,6 @@ class PublicShopCurrencySerializer(BaseSerializer):
             "name",
             "currency_popular",
             "currency_stable",
-        ]
-
-
-class PublicCoinSerializer(BaseSerializer):
-    networks = PublicNetworkSerializer(many=True)
-    price: FloatField = FloatField(
-        source="standard_price",
-    )
-
-    class Meta:
-        model = Coin
-        fields = [
-            "id",
-            "name",
-            "code",
-            "price",
-            "networks",
         ]
 
 
@@ -1106,22 +1069,6 @@ class PublicPaymentSerializer(BaseSerializer):
             "amount",
             "fee",
             "due_date",
-        ]
-
-
-class PublicCurrencySerializer(BaseSerializer):
-    coin_name: CharField = CharField(source="coin.name")
-    name: CharField = CharField()
-
-    class Meta:
-        model = Currency
-        fields = [
-            "id",
-            "name",
-            "coin_name",
-            "fee",
-            "popular",
-            "stable",
         ]
 
 

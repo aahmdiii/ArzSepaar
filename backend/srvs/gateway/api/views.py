@@ -121,8 +121,6 @@ from backend.srvs.gateway.api.serializers import (
     ProviderShopWalletSerializer,
     ProviderUserSerializer,
     ProviderWithdrawalSerializer,
-    PublicCoinSerializer,
-    PublicCurrencySerializer,
     PublicDonationLinkSerializer,
     PublicGenerateDonationPayment,
     PublicGeneratePosPayment,
@@ -131,8 +129,6 @@ from backend.srvs.gateway.api.serializers import (
     PublicInvoiceSerializer,
     PublicPaymentSerializer,
     PublicPosLinkSerializer,
-    PublicShopCurrencySerializer,
-    PublicShopSerializer,
     PublicSubscriptionCustomerSerializer,
     SelfAffiliateReferralSerializer,
     SelfAffiliateStatsSerializer,
@@ -559,14 +555,6 @@ class HookViewSet(ModelViewSet):
 # region public views
 
 
-class PublicCoinViewSet(ReadOnlyModelViewSet):
-    throttle_scope = "public"
-    queryset = Coin.objects.all()
-    serializer_class = PublicCoinSerializer
-    filter_backends = [OrderingFilter]
-    ordering_fields = ["created_at"]
-
-
 class PublicInvoiceViewSet(RetrieveModelMixin, GenericViewSet):
     throttle_scope = "public"
     queryset = Invoice.objects.all()
@@ -609,41 +597,10 @@ class PublicInvoiceViewSet(RetrieveModelMixin, GenericViewSet):
         return Response(serializer.data)
 
 
-class PublicShopViewSet(GenericViewSet):
-    throttle_scope = "public"
-    queryset = Shop.objects.all()
-    serializer_class = PublicShopSerializer
-
-    @action(
-        methods=["get"],
-        detail=True,
-        url_path="currencies",
-    )
-    def get_currencies(self, request: Request, pk=None) -> Response:
-        _ = request
-        del request
-
-        shop = get_object_or_404(Shop, pk=pk)
-        result_serializer = PublicShopCurrencySerializer(
-            shop.shopcurrency_set.filter(active=True),
-            many=True,
-        )
-        return Response(result_serializer.data)
-
-
-class PublicPaymentViewSet(ReadOnlyModelViewSet):
+class PublicPaymentViewSet(RetrieveModelMixin, GenericViewSet):
     throttle_scope = "public"
     queryset = Payment.objects.all()
     serializer_class = PublicPaymentSerializer
-
-
-class PublicCurrencyViewSet(ReadOnlyModelViewSet):
-    queryset = Currency.objects.all()
-    serializer_class = PublicCurrencySerializer
-    filter_backends = [DjangoFilterBackend]
-    filterset_fields = {
-        "disable": ["exact"],
-    }
 
 
 class PublicDataViewSet(GenericViewSet):
@@ -1688,7 +1645,7 @@ class SelfShopIPViewSet(ModelViewSet):
 
     def get_queryset(self):
         user = self.request.user
-        return ShopIP.objects.filter(shop__owner=user )
+        return ShopIP.objects.filter(shop__owner=user)
 
 
 # endregion
