@@ -3157,7 +3157,7 @@ class Hook(BaseAbstractModel):
 # region views
 
 
-class DailyCurrencyDepositDBView(ViewTable):
+class DailyCurrencyDepositViewTable(ViewTable):
     created_at: DateField[datetime] = DateField(primary_key=True)
     currency_name: CharField[str] = CharField()
     shop: ForeignKey[Shop] = ForeignKey(
@@ -3220,7 +3220,7 @@ class DailyCurrencyDepositDBView(ViewTable):
         return result
 
 
-class DailyDepositDBView(ViewTable):
+class DailyDepositViewTable(ViewTable):
     created_at: DateField[datetime] = DateField(primary_key=True)
     shop: ForeignKey[Shop] = ForeignKey(
         Shop,
@@ -3258,7 +3258,7 @@ class DailyDepositDBView(ViewTable):
         return connection.cursor().mogrify(*internal_txs.query.sql_with_params()).decode()
 
 
-class MonthlyDepositDBView(ViewTable):
+class MonthlyDepositViewTable(ViewTable):
     created_at: DateField[datetime] = DateField(primary_key=True)
     shop: ForeignKey[Shop] = ForeignKey(
         Shop,
@@ -3296,7 +3296,7 @@ class MonthlyDepositDBView(ViewTable):
         return connection.cursor().mogrify(*internal_txs.query.sql_with_params()).decode()
 
 
-class AffiliateDepositsDBView(ViewTable):
+class AffiliateDepositsViewTable(ViewTable):
     created_at: DateField[datetime] = DateField(primary_key=True)
     shop: ForeignKey[shop] = ForeignKey(
         Shop,
@@ -3336,7 +3336,7 @@ class AffiliateDepositsDBView(ViewTable):
         return connection.cursor().mogrify(*internal_txs.query.sql_with_params()).decode()
 
 
-class AffiliateReferralDBView(ViewTable):
+class AffiliateReferralViewTable(ViewTable):
     shop: OneToOneField[Shop] = OneToOneField(
         Shop,
         on_delete=RESTRICT,

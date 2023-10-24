@@ -50,18 +50,18 @@ from backend.srvs.gateway.api.exceptions import (
     InvalidCurrency,
 )
 from backend.srvs.gateway.api.models import (
-    AffiliateDepositsDBView,
-    AffiliateReferralDBView,
+    AffiliateDepositsViewTable,
+    AffiliateReferralViewTable,
     Block,
     Coin,
     Conversion,
     Currency,
-    DailyCurrencyDepositDBView,
-    DailyDepositDBView,
+    DailyCurrencyDepositViewTable,
+    DailyDepositViewTable,
     DonationLink,
     Hook,
     Invoice,
-    MonthlyDepositDBView,
+    MonthlyDepositViewTable,
     Network,
     Payment,
     PosLink,
@@ -1367,13 +1367,13 @@ class SelfShopViewSet(
             user = self.request.user
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(Shop, id=shop_id, owner=user.id)
-            queryset = DailyCurrencyDepositDBView.objects.filter(shop=shop).all()
+            queryset = DailyCurrencyDepositViewTable.objects.filter(shop=shop).all()
             return queryset
 
         def list(self, request: Request, **kwargs) -> Response:
             filtered_qs: QuerySet = self.filter_queryset(self.get_queryset())
 
-            currencies_shares = DailyCurrencyDepositDBView.currencies_shares(filtered_qs)
+            currencies_shares = DailyCurrencyDepositViewTable.currencies_shares(filtered_qs)
             currencies_shares = self.paginate_queryset(currencies_shares)
             result_serializer = SelfDailyDepositCurrencySerializer(
                 currencies_shares,
@@ -1396,7 +1396,7 @@ class SelfShopViewSet(
             user = self.request.user
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(Shop, id=shop_id, owner=user.id)
-            queryset = DailyDepositDBView.objects.filter(shop=shop).all()
+            queryset = DailyDepositViewTable.objects.filter(shop=shop).all()
             return queryset
 
     class SelfMonthlyDepositViewSet(ListModelMixin, GenericViewSet):
@@ -1414,7 +1414,7 @@ class SelfShopViewSet(
             user = self.request.user
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(Shop, id=shop_id, owner=user.id)
-            queryset = MonthlyDepositDBView.objects.filter(shop=shop).all()
+            queryset = MonthlyDepositViewTable.objects.filter(shop=shop).all()
             return queryset
 
     class SelfDailyAffiliateDepositViewSet(ListModelMixin, GenericViewSet):
@@ -1435,7 +1435,7 @@ class SelfShopViewSet(
             user = self.request.user
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(Shop, id=shop_id, owner=user.id)
-            queryset = AffiliateDepositsDBView.objects.filter(shop=shop).all()
+            queryset = AffiliateDepositsViewTable.objects.filter(shop=shop).all()
             return queryset
 
     class SelfAffiliateReferralViewSet(ListModelMixin, GenericViewSet):
@@ -1454,7 +1454,7 @@ class SelfShopViewSet(
             user = self.request.user
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(Shop, id=shop_id, owner=user.id)
-            queryset = AffiliateReferralDBView.objects.filter(shop=shop).all()
+            queryset = AffiliateReferralViewTable.objects.filter(shop=shop).all()
             return queryset
 
     class SelfPaymentsViewSet(ListModelMixin, GenericViewSet):
