@@ -341,10 +341,10 @@ class HookSerializer(ModelSerializer):
 # endregion
 
 
-# region provider serializers
+# region support serializers
 
 
-class ProviderUserTokenSerializer(ModelSerializer):
+class SupportUserTokenSerializer(ModelSerializer):
     class Meta:
         model = Token
         fields = [
@@ -353,11 +353,11 @@ class ProviderUserTokenSerializer(ModelSerializer):
         ]
 
 
-class ProviderGroupSerializer(Serializer):
+class SupportGroupSerializer(Serializer):
     name: CharField = CharField()
 
 
-class ProviderUserGroupSerializer(ModelSerializer):
+class SupportUserGroupSerializer(ModelSerializer):
     class Meta:
         model = Group
         fields = [
@@ -365,7 +365,7 @@ class ProviderUserGroupSerializer(ModelSerializer):
         ]
 
 
-class ProviderUserSerializer(ModelSerializer):
+class SupportUserSerializer(ModelSerializer):
     status: CharField = CharField(
         source="get_status_display",
         read_only=True,
@@ -379,8 +379,8 @@ class ProviderUserSerializer(ModelSerializer):
     last_login_ip: CharField = CharField(read_only=True, default=None)
     date_joined: DateTimeField = DateTimeField(read_only=True)
     last_login: DateTimeField = DateTimeField(read_only=True)
-    token: ProviderUserTokenSerializer = ProviderUserTokenSerializer(allow_null=True)
-    groups: ProviderUserGroupSerializer = ProviderUserGroupSerializer(allow_null=True, many=True)
+    token: SupportUserTokenSerializer = SupportUserTokenSerializer(allow_null=True)
+    groups: SupportUserGroupSerializer = SupportUserGroupSerializer(allow_null=True, many=True)
 
     class Meta:
         model = User
@@ -404,7 +404,7 @@ class ProviderUserSerializer(ModelSerializer):
         ]
 
 
-class ProviderShopIPSerializer(BaseSerializer):
+class SupportShopIPSerializer(BaseSerializer):
     class Meta:
         model = ShopIP
         fields = [
@@ -415,7 +415,7 @@ class ProviderShopIPSerializer(BaseSerializer):
         ]
 
 
-class ProviderShopWalletSerializer(BaseSerializer):
+class SupportShopWalletSerializer(BaseSerializer):
     class Meta:
         model = ShopWallet
         fields = [
@@ -426,7 +426,7 @@ class ProviderShopWalletSerializer(BaseSerializer):
         ]
 
 
-class ProviderShopSerializer(BaseSerializer):
+class SupportShopSerializer(BaseSerializer):
     auto_convert_currency = CharField(
         source="auto_convert_currency.name",
         read_only=True,
@@ -448,7 +448,7 @@ class ProviderShopSerializer(BaseSerializer):
         ]
 
 
-class ProviderReferralLinkSerializer(BaseSerializer):
+class SupportReferralLinkSerializer(BaseSerializer):
     earnings: DecimalField = DecimalField(max_digits=20, decimal_places=2, read_only=True)
     standard_page: CharField = CharField(read_only=True)
     slug: CharField = CharField(read_only=True)
@@ -467,7 +467,7 @@ class ProviderReferralLinkSerializer(BaseSerializer):
         ]
 
 
-class ProviderAffiliateUserSerializer(ProviderUserSerializer):
+class SupportAffiliateUserSerializer(SupportUserSerializer):
     class Meta:
         model = User
         fields = [
@@ -484,7 +484,7 @@ class ProviderAffiliateUserSerializer(ProviderUserSerializer):
         ]
 
 
-class ProviderAffiliateStatsSerializer(Serializer):
+class SupportAffiliateStatsSerializer(Serializer):
     balance: FloatField = FloatField()
     total: FloatField = FloatField()
     expected: FloatField = FloatField()
@@ -492,7 +492,7 @@ class ProviderAffiliateStatsSerializer(Serializer):
     referral_link: CharField = CharField()
 
 
-class ProviderShopCurrencySerializer(BaseSerializer):
+class SupportShopCurrencySerializer(BaseSerializer):
     currency_id = ReadOnlyField(source="currency.id")
     coin_name = ReadOnlyField(source="currency.coin.name")
     currency_name = ReadOnlyField(source="currency.name")
@@ -516,7 +516,7 @@ class ProviderShopCurrencySerializer(BaseSerializer):
         ]
 
 
-class ProviderInvoiceSerializer(BaseInvoiceSerializer):
+class SupportInvoiceSerializer(BaseInvoiceSerializer):
     created_at: DateTimeField = DateTimeField(read_only=True)
     modified_at: DateTimeField = DateTimeField(read_only=True)
     order_description: CharField = CharField(read_only=True)
@@ -554,16 +554,16 @@ class ProviderInvoiceSerializer(BaseInvoiceSerializer):
     deposit_block_date: DateTimeField = DateTimeField(read_only=True)
 
 
-class ProviderManualTransferPayment(Serializer):
+class SupportManualTransferPayment(Serializer):
     tx_hash: CharField = CharField(max_length=256, write_only=True)
 
 
-class ProviderAcceptConversionSerializer(Serializer):
+class SupportAcceptConversionSerializer(Serializer):
     address: CharField = CharField(max_length=256, write_only=True)
     private_key: CharField = CharField(max_length=256, write_only=True)
 
 
-class ProviderManualWithdrawalSerializer(Serializer):
+class SupportManualWithdrawalSerializer(Serializer):
     tx_hash: CharField = CharField(max_length=256, write_only=True)
 
     payment: UUIDField = UUIDField(source="transaction_request.payment.pk", read_only=True)
@@ -599,12 +599,12 @@ class ProviderManualWithdrawalSerializer(Serializer):
         ]
 
 
-class ProviderAcceptWithdrawalSerializer(Serializer):
+class SupportAcceptWithdrawalSerializer(Serializer):
     address: CharField = CharField(max_length=256, write_only=True)
     private_key: CharField = CharField(max_length=256, write_only=True)
 
 
-class ProviderPaymentSerializer(BaseSerializer):
+class SupportPaymentSerializer(BaseSerializer):
     shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(
         source="preliminary_transaction.shop",
         read_only=True,
@@ -675,7 +675,7 @@ class ProviderPaymentSerializer(BaseSerializer):
         ]
 
 
-class ProviderWithdrawalSerializer(BaseSerializer):
+class SupportWithdrawalSerializer(BaseSerializer):
     shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(
         source="preliminary_transaction.shop",
         read_only=True,
@@ -724,7 +724,7 @@ class ProviderWithdrawalSerializer(BaseSerializer):
         ]
 
 
-class ProviderConversionSerializer(BaseSerializer):
+class SupportConversionSerializer(BaseSerializer):
     shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(
         source="preliminary_transaction.shop",
         read_only=True,
@@ -768,7 +768,7 @@ class ProviderConversionSerializer(BaseSerializer):
         ]
 
 
-class ProviderNetworkSerializer(BaseSerializer):
+class SupportNetworkSerializer(BaseSerializer):
     network_code: CharField = CharField(source="native_coin.code")
     balance: FloatField = FloatField(source="standard_balance")
 
@@ -782,7 +782,7 @@ class ProviderNetworkSerializer(BaseSerializer):
         ]
 
 
-class ProviderBuyNetworkSerializer(Serializer):
+class SupportBuyNetworkSerializer(Serializer):
     amount: FloatField = FloatField(
         min_value=0,
         max_value=1000,
@@ -791,7 +791,7 @@ class ProviderBuyNetworkSerializer(Serializer):
     hot_wallet_pk: CharField = CharField()
 
 
-class ProviderCurrencySerializer(ModelSerializer):
+class SupportCurrencySerializer(ModelSerializer):
     coin_code: CharField = CharField(source="coin.code", read_only=True)
 
     class Meta:
@@ -809,7 +809,7 @@ class ProviderCurrencySerializer(ModelSerializer):
         ]
 
 
-class ProviderPaymentPrivateKeySerializer(ModelSerializer):
+class SupportPaymentPrivateKeySerializer(ModelSerializer):
     private_key = CharField(source="payment.wallet.private_key")
 
     class Meta:
@@ -1381,7 +1381,7 @@ class SelfShopCurrencySerializer(BaseSerializer):
         ]
 
 
-class SelfInvoiceSerializer(ProviderInvoiceSerializer):
+class SelfInvoiceSerializer(SupportInvoiceSerializer):
     pass
 
 

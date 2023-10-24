@@ -100,27 +100,27 @@ from backend.srvs.gateway.api.serializers import (
     InvoiceSerializer,
     NetworkSerializer,
     PaymentSerializer,
-    ProviderAcceptConversionSerializer,
-    ProviderAcceptWithdrawalSerializer,
-    ProviderAffiliateStatsSerializer,
-    ProviderAffiliateUserSerializer,
-    ProviderBuyNetworkSerializer,
-    ProviderConversionSerializer,
-    ProviderCurrencySerializer,
-    ProviderGroupSerializer,
-    ProviderInvoiceSerializer,
-    ProviderManualTransferPayment,
-    ProviderManualWithdrawalSerializer,
-    ProviderNetworkSerializer,
-    ProviderPaymentPrivateKeySerializer,
-    ProviderPaymentSerializer,
-    ProviderReferralLinkSerializer,
-    ProviderShopCurrencySerializer,
-    ProviderShopIPSerializer,
-    ProviderShopSerializer,
-    ProviderShopWalletSerializer,
-    ProviderUserSerializer,
-    ProviderWithdrawalSerializer,
+    SupportAcceptConversionSerializer,
+    SupportAcceptWithdrawalSerializer,
+    SupportAffiliateStatsSerializer,
+    SupportAffiliateUserSerializer,
+    SupportBuyNetworkSerializer,
+    SupportConversionSerializer,
+    SupportCurrencySerializer,
+    SupportGroupSerializer,
+    SupportInvoiceSerializer,
+    SupportManualTransferPayment,
+    SupportManualWithdrawalSerializer,
+    SupportNetworkSerializer,
+    SupportPaymentPrivateKeySerializer,
+    SupportPaymentSerializer,
+    SupportReferralLinkSerializer,
+    SupportShopCurrencySerializer,
+    SupportShopIPSerializer,
+    SupportShopSerializer,
+    SupportShopWalletSerializer,
+    SupportUserSerializer,
+    SupportWithdrawalSerializer,
     PublicDonationLinkSerializer,
     PublicGenerateDonationPayment,
     PublicGeneratePosPayment,
@@ -1651,14 +1651,14 @@ class SelfShopIPViewSet(ModelViewSet):
 # endregion
 
 
-# region provider views
+# region support views
 
 
-class ProviderUserViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
+class SupportUserViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
-    throttle_scope = "provider"
+    throttle_scope = "support"
     queryset = User.objects.all()
-    serializer_class = ProviderUserSerializer
+    serializer_class = SupportUserSerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     filterset_fields = {
         "date_joined": ["gt", "lt"],
@@ -1673,12 +1673,12 @@ class ProviderUserViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
     @action(
         methods=["patch"],
         detail=True,
-        serializer_class=ProviderGroupSerializer,
+        serializer_class=SupportGroupSerializer,
         url_path="change-group",
     )
     def change_group(self, request: Request, pk=None) -> Response:
         user: User = self.get_object()
-        serializer = ProviderGroupSerializer(data=request.data)
+        serializer = SupportGroupSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
 
@@ -1688,11 +1688,11 @@ class ProviderUserViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
         return Response(status=HTTP_200_OK)
 
 
-class ProviderShopIPViewSet(ModelViewSet):
+class SupportShopIPViewSet(ModelViewSet):
     permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
-    throttle_scope = "provider"
+    throttle_scope = "support"
     queryset = ShopIP.objects.all()
-    serializer_class = ProviderShopIPSerializer
+    serializer_class = SupportShopIPSerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     filterset_fields = {
         "shop": ["exact"],
@@ -1701,11 +1701,11 @@ class ProviderShopIPViewSet(ModelViewSet):
     ordering_fields = ["created_at"]
 
 
-class ProviderShopWalletViewSet(ModelViewSet):
+class SupportShopWalletViewSet(ModelViewSet):
     permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
-    throttle_scope = "provider"
+    throttle_scope = "support"
     queryset = ShopWallet.objects.all()
-    serializer_class = ProviderShopWalletSerializer
+    serializer_class = SupportShopWalletSerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     filterset_fields = {
         "shop": ["exact"],
@@ -1714,11 +1714,11 @@ class ProviderShopWalletViewSet(ModelViewSet):
     ordering_fields = ["created_at"]
 
 
-class ProviderShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
+class SupportShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
-    throttle_scope = "provider"
+    throttle_scope = "support"
     queryset = Shop.objects.all()
-    serializer_class = ProviderShopSerializer
+    serializer_class = SupportShopSerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     filterset_fields = {
         "name": ["icontains"],
@@ -1733,7 +1733,7 @@ class ProviderShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
     @action(
         methods=["get"],
         detail=True,
-        serializer_class=ProviderAffiliateStatsSerializer,
+        serializer_class=SupportAffiliateStatsSerializer,
         url_path="affiliate-stats",
     )
     def affiliate_stats(self, request: Request, pk=None) -> Response:
@@ -1747,7 +1747,7 @@ class ProviderShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
 
         referral_link = shop.referral_links.first()
 
-        result_serializer = ProviderAffiliateStatsSerializer(
+        result_serializer = SupportAffiliateStatsSerializer(
             {
                 "total": total,
                 "balance": total - withdrawals,
@@ -1759,11 +1759,11 @@ class ProviderShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
         return Response(result_serializer.data)
 
 
-class ProviderReferralLinkViewSet(ReadOnlyModelViewSet):
+class SupportReferralLinkViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
-    throttle_scope = "provider"
+    throttle_scope = "support"
     queryset = ReferralLink.objects.all()
-    serializer_class = ProviderReferralLinkSerializer
+    serializer_class = SupportReferralLinkSerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     filterset_fields = {
         "created_at": ["gt", "lt"],
@@ -1777,7 +1777,7 @@ class ProviderReferralLinkViewSet(ReadOnlyModelViewSet):
     @action(
         methods=["get"],
         detail=True,
-        serializer_class=ProviderAffiliateUserSerializer,
+        serializer_class=SupportAffiliateUserSerializer,
         url_path="affiliate-users",
     )
     def affiliate_users(self, request: Request, pk=None) -> Response:
@@ -1786,15 +1786,15 @@ class ProviderReferralLinkViewSet(ReadOnlyModelViewSet):
 
         referral_link: ReferralLink = get_object_or_404(ReferralLink, pk=pk)
         affiliate_users: QuerySet[User] = referral_link.registered_users
-        serializer = ProviderAffiliateUserSerializer(affiliate_users, many=True)
+        serializer = SupportAffiliateUserSerializer(affiliate_users, many=True)
         return Response(serializer.data)
 
 
-class ProviderShopCurrencyViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
+class SupportShopCurrencyViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
-    throttle_scope = "provider"
+    throttle_scope = "support"
     queryset = ShopCurrency.objects.all()
-    serializer_class = ProviderShopCurrencySerializer
+    serializer_class = SupportShopCurrencySerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     filterset_fields = {
         "shop": ["exact"],
@@ -1809,11 +1809,11 @@ class ProviderShopCurrencyViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
     ordering_fields = ["created_at"]
 
 
-class ProviderInvoiceViewSet(ReadOnlyModelViewSet):
+class SupportInvoiceViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
-    throttle_scope = "provider"
+    throttle_scope = "support"
     queryset = Invoice.objects.all()
-    serializer_class = ProviderInvoiceSerializer
+    serializer_class = SupportInvoiceSerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     filterset_fields = {
         "created_at": ["gt", "lt"],
@@ -1826,7 +1826,7 @@ class ProviderInvoiceViewSet(ReadOnlyModelViewSet):
     @action(
         methods=["get"],
         detail=True,
-        serializer_class=ProviderPaymentPrivateKeySerializer,
+        serializer_class=SupportPaymentPrivateKeySerializer,
         permission_classes=[
             IsAuthenticated,
             CustomDjangoModelPermission,
@@ -1842,7 +1842,7 @@ class ProviderInvoiceViewSet(ReadOnlyModelViewSet):
         if not hasattr(invoice, "transaction_requests"):
             raise EmptyPayment
         payment: Payment = invoice.transaction_requests.first()
-        result_serializer = ProviderPaymentPrivateKeySerializer(instance=payment)
+        result_serializer = SupportPaymentPrivateKeySerializer(instance=payment)
         return Response(result_serializer.data, status=status.HTTP_200_OK)
 
     @action(
@@ -1854,12 +1854,12 @@ class ProviderInvoiceViewSet(ReadOnlyModelViewSet):
             CustomDjangoModelPermission,
             AllowedIpList,
         ],
-        serializer_class=ProviderManualTransferPayment,
+        serializer_class=SupportManualTransferPayment,
     )
     def manual_transfer(self, request: Request, pk) -> Response:
         invoice: Invoice = get_object_or_404(self.get_queryset(), pk=pk)
 
-        serializer = ProviderManualTransferPayment(data=request.data)
+        serializer = SupportManualTransferPayment(data=request.data)
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
 
@@ -1872,11 +1872,11 @@ class ProviderInvoiceViewSet(ReadOnlyModelViewSet):
         return Response(data=response_serializer.data)
 
 
-class ProviderPaymentViewSet(ReadOnlyModelViewSet):
+class SupportPaymentViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
-    throttle_scope = "provider"
+    throttle_scope = "support"
     queryset = Payment.objects.all()
-    serializer_class = ProviderPaymentSerializer
+    serializer_class = SupportPaymentSerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     filterset_fields = {
         "preliminary_transaction": ["exact"],
@@ -2014,11 +2014,11 @@ class ProviderPaymentViewSet(ReadOnlyModelViewSet):
         return Response(serializer.data)
 
 
-class ProviderWithdrawalViewSet(ReadOnlyModelViewSet):
+class SupportWithdrawalViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
-    throttle_scope = "provider"
+    throttle_scope = "support"
     queryset = Withdrawal.objects.all()
-    serializer_class = ProviderWithdrawalSerializer
+    serializer_class = SupportWithdrawalSerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     filterset_fields = {
         "preliminary_transaction": ["exact"],
@@ -2040,12 +2040,12 @@ class ProviderWithdrawalViewSet(ReadOnlyModelViewSet):
             CustomDjangoModelPermission,
             AllowedIpList,
         ],
-        serializer_class=ProviderManualWithdrawalSerializer,
+        serializer_class=SupportManualWithdrawalSerializer,
     )
     def manual_withdraw(self, request: Request, pk) -> Response:
         withdraw: Withdrawal = get_object_or_404(self.get_queryset(), pk=pk)
 
-        serializer = ProviderManualWithdrawalSerializer(data=request.data)
+        serializer = SupportManualWithdrawalSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
 
@@ -2053,13 +2053,13 @@ class ProviderWithdrawalViewSet(ReadOnlyModelViewSet):
         if not transaction:
             return Response(status=status.HTTP_404_NOT_FOUND)
 
-        result_serializer = ProviderManualWithdrawalSerializer(instance=transaction)
+        result_serializer = SupportManualWithdrawalSerializer(instance=transaction)
         return Response(data=result_serializer.data, status=HTTP_200_OK)
 
     @action(
         methods=["post"],
         detail=True,
-        serializer_class=ProviderAcceptWithdrawalSerializer,
+        serializer_class=SupportAcceptWithdrawalSerializer,
         permission_classes=[
             IsAuthenticated,
             CustomDjangoModelPermission,
@@ -2073,7 +2073,7 @@ class ProviderWithdrawalViewSet(ReadOnlyModelViewSet):
         if withdraw.type != Withdrawal.Type.WITHDRAW:
             raise ValidationError("Withdrawal type is invalid!")
 
-        serializer = ProviderAcceptWithdrawalSerializer(data=request.data)
+        serializer = SupportAcceptWithdrawalSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
 
@@ -2121,11 +2121,11 @@ class ProviderWithdrawalViewSet(ReadOnlyModelViewSet):
             return Response(str(e))
 
 
-class ProviderConversionViewSet(ReadOnlyModelViewSet):
+class SupportConversionViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
-    throttle_scope = "provider"
+    throttle_scope = "support"
     queryset = Conversion.objects.all()
-    serializer_class = ProviderConversionSerializer
+    serializer_class = SupportConversionSerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     filterset_fields = {
         "preliminary_transaction": ["exact"],
@@ -2141,7 +2141,7 @@ class ProviderConversionViewSet(ReadOnlyModelViewSet):
     @action(
         methods=["post"],
         detail=True,
-        serializer_class=ProviderAcceptConversionSerializer,
+        serializer_class=SupportAcceptConversionSerializer,
         permission_classes=[
             IsAuthenticated,
             CustomDjangoModelPermission,
@@ -2154,7 +2154,7 @@ class ProviderConversionViewSet(ReadOnlyModelViewSet):
         if conversion.type != Conversion.Type.MANUAL_CONVERT:
             raise ValidationError("Conversion type is invalid!")
 
-        serializer = ProviderAcceptConversionSerializer(data=request.data)
+        serializer = SupportAcceptConversionSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
 
@@ -2231,11 +2231,11 @@ class ProviderConversionViewSet(ReadOnlyModelViewSet):
             raise ValidationError(str(e))
 
 
-class ProviderNetworkViewSet(ReadOnlyModelViewSet):
+class SupportNetworkViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
-    throttle_scope = "provider"
+    throttle_scope = "support"
     queryset = Network.objects.all()
-    serializer_class = ProviderNetworkSerializer
+    serializer_class = SupportNetworkSerializer
     filter_backends = [OrderingFilter]
     ordering_fields = ["name"]
 
@@ -2248,12 +2248,12 @@ class ProviderNetworkViewSet(ReadOnlyModelViewSet):
             AllowedIpList,
         ],
         url_name="buy",
-        serializer_class=ProviderBuyNetworkSerializer,
+        serializer_class=SupportBuyNetworkSerializer,
     )
     def buy(self, request: Request, pk=None) -> Response:
         network: Network = get_object_or_404(Network, pk=pk)
 
-        serializer = ProviderBuyNetworkSerializer(data=request.data)
+        serializer = SupportBuyNetworkSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
 
@@ -2269,11 +2269,11 @@ class ProviderNetworkViewSet(ReadOnlyModelViewSet):
         )
 
 
-class ProviderCurrencyViewSet(ModelViewSet):
+class SupportCurrencyViewSet(ModelViewSet):
     permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
-    throttle_scope = "provider"
+    throttle_scope = "support"
     queryset = Currency.objects.all()
-    serializer_class = ProviderCurrencySerializer
+    serializer_class = SupportCurrencySerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     filterset_fields = {
         "name": ["icontains"],

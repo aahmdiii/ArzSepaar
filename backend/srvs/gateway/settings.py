@@ -163,7 +163,7 @@ REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_RATES": {
         "public": f"{env.int('PUBLIC_RATE_LIMIT', 1)}/min",
         "self": f"{env.int('SELF_RATE_LIMIT', 3)}/min",
-        "provider": f"{env.int('PROVIDER_RATE_LIMIT', 5)}/min",
+        "support": f"{env.int('SUPPORT_RATE_LIMIT', 5)}/min",
     },
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
 }

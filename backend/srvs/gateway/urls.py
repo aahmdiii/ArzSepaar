@@ -18,18 +18,18 @@ from backend.srvs.gateway.api.views import (
     InvoiceViewSet,
     NetworkViewSet,
     PaymentViewSet,
-    ProviderConversionViewSet,
-    ProviderCurrencyViewSet,
-    ProviderInvoiceViewSet,
-    ProviderNetworkViewSet,
-    ProviderPaymentViewSet,
-    ProviderReferralLinkViewSet,
-    ProviderShopCurrencyViewSet,
-    ProviderShopIPViewSet,
-    ProviderShopViewSet,
-    ProviderShopWalletViewSet,
-    ProviderUserViewSet,
-    ProviderWithdrawalViewSet,
+    SupportConversionViewSet,
+    SupportCurrencyViewSet,
+    SupportInvoiceViewSet,
+    SupportNetworkViewSet,
+    SupportPaymentViewSet,
+    SupportReferralLinkViewSet,
+    SupportShopCurrencyViewSet,
+    SupportShopIPViewSet,
+    SupportShopViewSet,
+    SupportShopWalletViewSet,
+    SupportUserViewSet,
+    SupportWithdrawalViewSet,
     PublicDataViewSet,
     PublicDonationLinkViewSet,
     PublicInvoiceViewSet,
@@ -67,18 +67,18 @@ from backend.srvs.gateway.settings import DEBUG, GATEWAY_TYPE
 private_router: BaseRouter
 public_router: BaseRouter
 self_router: BaseRouter
-provider_router: BaseRouter
+support_router: BaseRouter
 
 if settings.DEBUG:
     private_router = routers.DefaultRouter()
     public_router = routers.DefaultRouter()
     self_router = routers.DefaultRouter()
-    provider_router = routers.DefaultRouter()
+    support_router = routers.DefaultRouter()
 else:
     private_router = routers.SimpleRouter()
     public_router = routers.SimpleRouter()
     self_router = routers.SimpleRouter()
-    provider_router = routers.SimpleRouter()
+    support_router = routers.SimpleRouter()
 
 private_router.register(r"networks", NetworkViewSet, basename="_networks")
 private_router.register(r"coins", CoinViewSet, basename="_coins")
@@ -130,18 +130,18 @@ self_router.register(r"shops-currencies", SelfShopCurrencyViewSet, basename="sel
 self_router.register(r"shops-wallets", SelfShopWalletViewSet, basename="self_shops_wallets")
 self_router.register(r"shops-ips", SelfShopIPViewSet, basename="self_shops_ips")
 
-provider_router.register("users", ProviderUserViewSet, basename="provider_users")
-provider_router.register("ips", ProviderShopIPViewSet, basename="provider_ips")
-provider_router.register("wallets", ProviderShopWalletViewSet, basename="provider_wallets")
-provider_router.register("shops", ProviderShopViewSet, basename="provider_shops")
-provider_router.register("referral-links", ProviderReferralLinkViewSet, basename="provider_referral_links")
-provider_router.register("currencies", ProviderCurrencyViewSet, basename="provider_currencies")
-provider_router.register("shop-currencies", ProviderShopCurrencyViewSet, basename="provider_shops_currencies")
-provider_router.register("invoices", ProviderInvoiceViewSet, basename="provider_invoices")
-provider_router.register("payments", ProviderPaymentViewSet, basename="provider_payments")
-provider_router.register("withdrawals", ProviderWithdrawalViewSet, basename="provider_withdrawal")
-provider_router.register("conversions", ProviderConversionViewSet, basename="provider_conversion")
-provider_router.register("networks", ProviderNetworkViewSet, basename="provider_networks")
+support_router.register("users", SupportUserViewSet, basename="support_users")
+support_router.register("ips", SupportShopIPViewSet, basename="support_ips")
+support_router.register("wallets", SupportShopWalletViewSet, basename="support_wallets")
+support_router.register("shops", SupportShopViewSet, basename="support_shops")
+support_router.register("referral-links", SupportReferralLinkViewSet, basename="support_referral_links")
+support_router.register("currencies", SupportCurrencyViewSet, basename="support_currencies")
+support_router.register("shop-currencies", SupportShopCurrencyViewSet, basename="support_shops_currencies")
+support_router.register("invoices", SupportInvoiceViewSet, basename="support_invoices")
+support_router.register("payments", SupportPaymentViewSet, basename="support_payments")
+support_router.register("withdrawals", SupportWithdrawalViewSet, basename="support_withdrawal")
+support_router.register("conversions", SupportConversionViewSet, basename="support_conversion")
+support_router.register("networks", SupportNetworkViewSet, basename="support_networks")
 
 urlpatterns: list[URLPattern | URLResolver]
 urlpatterns = []
@@ -158,9 +158,9 @@ if GATEWAY_TYPE == "SELF":
     urlpatterns += [
         path("", include(self_router.urls)),
     ]
-if GATEWAY_TYPE == "PROVIDER":
+if GATEWAY_TYPE == "SUPPORT":
     urlpatterns += [
-        path("", include(provider_router.urls)),
+        path("", include(support_router.urls)),
     ]
 if GATEWAY_TYPE == "ADMIN":
     urlpatterns += [
@@ -186,7 +186,7 @@ if GATEWAY_TYPE == "TEST":
         path("liveness/", liveness),
         path("ht/", include("health_check.urls", namespace="health_check")),
         path("_api/", include(private_router.urls)),
-        path("provider/", include(provider_router.urls)),
+        path("support/", include(support_router.urls)),
         path("api/", include(public_router.urls)),
         path("self/", include(self_router.urls)),
         path("admin/", admin.site.urls),
