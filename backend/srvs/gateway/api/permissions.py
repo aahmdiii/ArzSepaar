@@ -5,7 +5,7 @@ from rest_framework.permissions import BasePermission, DjangoModelPermissions
 from rest_framework.request import Request
 from rest_framework.views import APIView
 
-from backend.srvs.gateway.api.models import User
+from backend.srvs.gateway.api.models import Shop, User
 from backend.srvs.gateway.api.settings import ALLOWED_IP_LIST
 
 
@@ -38,6 +38,29 @@ class WithOTPPermission(BasePermission):
 
         user: User = User.objects.get(id=request.user.id)
         is_verified = user.verify_otp(token)
+        return is_verified
+
+
+class WithShopIdPermission(BasePermission):
+    message = "This action needs to be performed on a shop. Invalid shop id."
+
+    def has_permission(self, request: Request, view: APIView) -> bool:
+        if request.shop_id is None:
+            return False
+        is_shop_valid = Shop.objects.filter(id=request.shop_id, owner=request.user.id).exists()
+        return is_shop_valid
+
+
+class WithIPPermission(BasePermission):
+    message = "This action needs to be sent from a specific IP address. Invalid IP address."
+
+    def has_permission(self, request: Request, view: APIView) -> bool:
+        client_ip, _ = get_client_ip(request)
+        if not client_ip:
+            return False
+
+        shop: Shop = Shop.objects.get(id=request.shop_id)
+        is_verified = shop.verify_ip(client_ip)
         return is_verified
 
 

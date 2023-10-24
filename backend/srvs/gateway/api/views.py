@@ -81,8 +81,10 @@ from backend.srvs.gateway.api.models import (
 from backend.srvs.gateway.api.permissions import (
     AllowedIpList,
     CustomDjangoModelPermission,
+    WithIPPermission,
     WithOTPPermission,
     WithPasswordPermission,
+    WithShopIdPermission,
 )
 from backend.srvs.gateway.api.serializers import (
     BlockSerializer,
@@ -1120,6 +1122,7 @@ class SelfShopViewSet(
         url_path="generate-withdraw",
         ordering_fields=["created_at"],
         serializer_class=SelfShopGenerateWithdrawalSerializer,
+        permission_classes=[IsAuthenticated, WithShopIdPermission, WithIPPermission],
     )
     def generate_withdraw(self, request: Request, pk=None) -> Response:
         shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
@@ -1609,7 +1612,7 @@ class SelfReferralLinkViewSet(
     DestroyModelMixin,
     GenericViewSet,
 ):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, WithShopIdPermission]
     throttle_scope = "self"
     serializer_class = SelfReferralLinkSerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]

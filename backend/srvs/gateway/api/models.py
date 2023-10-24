@@ -878,6 +878,10 @@ class Shop(BaseAbstractModel):
         internal_txs_grouped_by = internal_txs_grouped_by.order_by("-balance")
         return internal_txs_grouped_by
 
+    @property
+    def ips(self) -> QuerySet:
+        raise NotImplementedError
+
     def save(self, *args, **kwargs) -> None:
         adding = self._state.adding
 
@@ -1169,6 +1173,10 @@ class Shop(BaseAbstractModel):
         ).order_by("-total_amount")
 
         return referrals
+
+    def verify_ip(self, address) -> bool:
+        ip_exists = self.ips.filter(address=address).exists()
+        return ip_exists
 
 
 class Member(BaseAbstractModel):
