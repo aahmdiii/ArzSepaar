@@ -1,0 +1,17 @@
+import {styled} from '@mui/material/styles';
+import FilledInput from '@mui/material/FilledInput';
+import {ZionColor} from '@mui/material/styles/createPalette';
+import InputLabel from '@mui/material/InputLabel';
+
+
+export const FilledInputCallBack = styled(FilledInput)(({ theme }) => ({
+  borderRadius: '8px',
+  color: 'none',
+  backgroundColor: `${(theme.palette.secondary as ZionColor)['100']} !important`
+}))
+
+
+export const InputLabelCallBack = styled(InputLabel)(({ theme }) => ({
+  fontSize: '17px',
+  fontWeight: '500'
+}))

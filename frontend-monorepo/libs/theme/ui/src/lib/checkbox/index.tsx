@@ -13,7 +13,7 @@ import SquareIcon from '@new-zion/assets/svg/square-icon.svg';
 import { ICheckBox } from './model';
 import Box from '@mui/material/Box';
 
-const FilledCheckbox = ({ isChecked, callback, label }: Pick<ICheckBox, 'isChecked' | 'callback' | 'label'>) => {
+const FilledCheckbox = ({ isChecked, callback, label, labelPlacement }: Pick<ICheckBox, 'isChecked' | 'callback' | 'label' | 'labelPlacement'>) => {
   return (
     <Box>
       <FormControlLabel
@@ -28,7 +28,7 @@ const FilledCheckbox = ({ isChecked, callback, label }: Pick<ICheckBox, 'isCheck
             checkedIcon={<CheckIcon />}
           />
         }
-        labelPlacement="start"
+        labelPlacement={labelPlacement}
         label={label}
       />
     </Box>
@@ -49,7 +49,7 @@ const OutlinedCheckbox = ({ isChecked, callback, label }: Pick<ICheckBox, 'isChe
     </Box>
   );
 };
-const ZionCheckbox: FC<ICheckBox> = (props) => {
+const   ZionCheckbox: FC<ICheckBox> = (props) => {
   return props.variant === 'filled'
     ? FilledCheckbox(props)
     : OutlinedCheckbox(props);

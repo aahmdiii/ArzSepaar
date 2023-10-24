@@ -2,6 +2,7 @@ import React, { FC, SyntheticEvent } from 'react';
 import Tabs from '@mui/material/Tabs';
 import Box from '@mui/material/Box';
 import { TabItem } from './styled';
+import Divider from '@mui/material/Divider';
 
 export interface IListTansItem {
   label: string,

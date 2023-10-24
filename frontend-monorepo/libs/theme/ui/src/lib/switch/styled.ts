@@ -6,7 +6,7 @@ export const CustomSelectedSwitch = styled(Switch)(({ theme }) => ({
   width: 60,
   height: 28,
   padding: 0,
-  marginLeft: 15,
+  margin: 4,
   '& .MuiSwitch-switchBase': {
     padding: 0,
     margin: 4,

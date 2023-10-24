@@ -3,4 +3,5 @@ export interface ICheckBox {
   label?: string;
   isChecked?: boolean;
   callback: (e: boolean) => void;
+  labelPlacement?: 'start' | 'end' | 'top' | 'bottom' | undefined
 }

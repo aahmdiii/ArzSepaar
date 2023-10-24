@@ -1,0 +1,51 @@
+import React, {FC} from 'react';
+import {ZionBaseCard} from '@new-zion/theme-ui';
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+import Button from '@mui/material/Button';
+import FormControl from '@mui/material/FormControl';
+import {useTranslation} from 'react-i18next';
+import {FilledInputCallBack, InputLabelCallBack} from '@merchant/src/app/modules/settings/pages/general/core/style';
+
+
+const HeaderSection:FC = () => {
+  const { t } = useTranslation();
+  return (
+    <ZionBaseCard title={t('settings.general.shopSetting')} description={t('settings.general.shopSettingDescription')} isLine>
+      <Box padding={3} display="flex" flexDirection="column">
+        <Box display="flex" flexDirection="column">
+          <Typography variant="largeBold">{t('global.shopName')}</Typography>
+          <Typography variant="smallMedium">{t('settings.general.shopNameDescription')}</Typography>
+        </Box>
+        <Box mt={2}>
+          <Typography variant="xLarge" color="success.400">Develop</Typography>
+        </Box>
+        <Box>
+          <Button variant='text' disableRipple size="small" sx={{ display: 'block', textAlign: 'start' }}>
+            {t('global.edit')}
+          </Button>
+        </Box>
+        <Box mt={2} display="flex" flexDirection="column">
+          <Typography variant="largeBold">{t('settings.general.callBackUrl')}</Typography>
+          <Typography variant="smallMedium">{t('settings.general.callBackUrl.callBackUrlDescription')}</Typography>
+          <Box width='60%' mt={2}>
+            <FormControl fullWidth variant="filled">
+              <InputLabelCallBack variant="filled" shrink={true}>{t('settings.general.callBackUrl')}</InputLabelCallBack>
+              <FilledInputCallBack
+                disabled
+                disableUnderline={true}
+                placeholder=""
+              />
+            </FormControl>
+          </Box>
+          <Box mt={1}>
+            <Button variant='text' disableRipple size="small" sx={{ display: 'block', textAlign: 'start' }}>
+              {t('global.edit')}
+            </Button>
+          </Box>
+        </Box>
+      </Box>
+    </ZionBaseCard>
+  )
+}
+export default HeaderSection;

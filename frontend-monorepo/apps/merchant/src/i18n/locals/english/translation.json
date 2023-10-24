@@ -161,6 +161,57 @@
       }
     }
   },
+  "settings": {
+    "general": {
+      "shopSetting": "Shop settings",
+      "shopSettingDescription": "Here you can change your shop name",
+      "shopNameDescription": "This name will be only shown in your account",
+      "callBackUrl": "Callback URL",
+      "callBackUrlDescription": "This is a URL that will be called every time an invoice is updated",
+      "defaultCurrency": "Default currency",
+      "defaultCurrencyDescription": "This will be used to show prices in your shop",
+      "footerDescription": "Here you can find your shop ID and API key among with the instructions how to use it.",
+      "shopId": "Shop ID",
+      "apiKey": "API Key",
+      "apiKeyDescription": "Required to receive updates on the payment status via API plugins.",
+      "apiCheck": " Check API documentation.",
+      "createApiKey": "Create New Key"
+    },
+    "payments": {
+      "title": "Payment settings",
+      "description": "Here you can choose what types of notifications you'd like to receive. ",
+      "moreDescription": "How to set up payment settings?",
+      "paymentMarkup": "Payment markup",
+      "paymentMarkupDescription": "The amount can be from 0% to 10%. Put in the percentage including up to 2 decimal places.",
+      "paymentCovering": "Payment covering",
+      "paymentCoveringDescription": "The amount can be from 0% to 10%. Put in the percentage including up to 2 decimal places.",
+      "commission": "Commission",
+      "commissionDescription": "Choose who will be paying service and network commission.",
+      "moreCommissionDescription": "See how to set up this feature."
+    },
+    "autoConvert": {
+      "title": "Auto convert",
+      "description": "When auto convert is on your incoming coins will be automatically converted to the one you've chosen. If auto convert is off all your earning will stay in those currencies they've been received.",
+      "moreDescribe": "Learn more about auto convert.",
+      "autoConvertCurrency": "Auto convert currency",
+      "autoConvertCurrencyDescribe": "Choose what currency will be used for auto convert and what coins will be converted",
+      "coinsConvert": "Your coins to convert",
+      "coinConvertDescribe": "Choose coins to be converted",
+      "modal" : {
+        "title": "Choose coins to be converted",
+        "describe": "Choose what currency will be used for auto convert and what coins will be converted",
+        "labelSelectBox": "Choose auto convert cryptocurrency",
+        "labelInput": "Choose coins to convert"
+      }
+    },
+    "coinSetting": {
+      "describe": "Here, you can choose the cryptocurrencies you want to accept. You can switch off and on certain group of currencies, choose to use a single currency by clicking on it or changes its positions and the list by dragging a currency and moving it to your preferable position.",
+      "moreDescribe": "Read how to use these settings.",
+      "popular": "Popular Coins",
+      "stable": "Stable Coins",
+      "other": "Other Coins"
+    }
+  },
   "account": {
     "general": {
       "onlyVisible": "This only visible for you",
