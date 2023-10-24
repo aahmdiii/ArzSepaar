@@ -53,6 +53,7 @@ class ReferralLinkAdmin(admin.ModelAdmin):
         "id",
         "name",
         "page",
+        "default",
         "visited_count",
         "creator",
         "link",

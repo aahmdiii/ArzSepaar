@@ -458,6 +458,7 @@ class ReferralLink(BaseAbstractModel):
         null=True,
     )
     slug: SlugField[str] = SlugField(max_length=200, unique=True, null=True)
+    default: BooleanField[bool] = BooleanField(default=False)
     visited_count: IntegerField = IntegerField(default=0)
     is_deleted: BooleanField[bool] = BooleanField(default=False, null=False)
 
@@ -492,6 +493,9 @@ class ReferralLink(BaseAbstractModel):
         return self.registered_users.count()
 
     def soft_delete(self):
+        if self.default:
+            raise ValidationError("Default referral link could not be deleted.")
+
         self.is_deleted = True
         self.slug = str(self.id)
         self.save()
@@ -886,7 +890,6 @@ class Shop(BaseAbstractModel):
             if shops_count + 1 > MAX_NUM_SHOPS:
                 raise TooManyShops(detail=f"You have created {shops_count} shops. Can not create more.")
 
-        if adding:
             with db_transaction.atomic():
                 super().save(*args, **kwargs)
                 for currency in Currency.objects.all():
@@ -894,6 +897,12 @@ class Shop(BaseAbstractModel):
                         shop=self,
                         currency=currency,
                     )
+
+                ReferralLink.objects.create(
+                    name="default",
+                    shop=self,
+                    default=True,
+                )
             return
 
         super().save(*args, **kwargs)
