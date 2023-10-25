@@ -156,3 +156,9 @@ class TooManyShops(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "too many shops created"
     default_code = "too_many_shops"
+
+
+class InvalidIPException(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "invalid ip to perform this operation"
+    default_code = "invalid_ip"

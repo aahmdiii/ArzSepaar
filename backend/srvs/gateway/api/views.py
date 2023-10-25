@@ -7,6 +7,7 @@ from django.db.models import (
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404
 from django_filters.rest_framework import DjangoFilterBackend
+from ipware import get_client_ip
 from rest_framework import status
 from rest_framework.authtoken.models import Token
 from rest_framework.decorators import action
@@ -48,6 +49,7 @@ from backend.srvs.gateway.api.exceptions import (
     GenerateInvoiceForDeactivatedShop,
     InsufficientNativeCurrency,
     InvalidCurrency,
+    InvalidIPException,
 )
 from backend.srvs.gateway.api.models import (
     AffiliateDepositsViewTable,
@@ -1080,6 +1082,11 @@ class SelfShopViewSet(
     )
     def generate_withdraw(self, request: Request, pk=None) -> Response:
         shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
+
+        client_ip, _ = get_client_ip(request)
+        if (not client_ip) or (not shop.verify_ip(client_ip)):
+            raise InvalidIPException
+
         serializer = self.serializer_class(data=request.data)
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
