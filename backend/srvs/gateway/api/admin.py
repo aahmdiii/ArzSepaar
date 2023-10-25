@@ -24,6 +24,7 @@ from backend.srvs.gateway.api.models import (
     Currency,
     InternalTransaction,
     Invoice,
+    Member,
     Network,
     Payment,
     ReferralLink,
@@ -35,6 +36,7 @@ from backend.srvs.gateway.api.models import (
 )
 
 
+@admin.register(User)
 class UserAdmin(BaseUserAdmin):
     _fieldsets = BaseUserAdmin.fieldsets
     _fieldsets[1][1]["fields"] += ("phone",)
@@ -42,9 +44,6 @@ class UserAdmin(BaseUserAdmin):
     _fieldsets[1][1]["fields"] += ("company",)
 
     fieldsets = _fieldsets
-
-
-admin.site.register(User, UserAdmin)
 
 
 @admin.register(ReferralLink)
@@ -96,6 +95,29 @@ class ShopAdmin(admin.ModelAdmin):
     list_filter = ("active",)
     search_fields = ("name",)
     ordering = ("name",)
+
+
+@admin.register(Member)
+class MemberAdmin(admin.ModelAdmin):
+    list_display = (
+        "user",
+        "shop",
+        "invoices",
+        "payments",
+        "api_keys",
+        "balances",
+        "shop_settings",
+        "created_at",
+    )
+    list_filter = (
+        "invoices",
+        "payments",
+        "api_keys",
+        "balances",
+        "shop_settings",
+    )
+    search_fields = ("user", "shop" )
+    ordering = ("created_at",)
 
 
 @admin.register(ShopCurrency)

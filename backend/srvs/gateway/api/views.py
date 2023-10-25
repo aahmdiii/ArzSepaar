@@ -3,6 +3,7 @@ from django.core.management import call_command
 from django.db import IntegrityError
 from django.db.models import (
     QuerySet,
+    Q,
 )
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404
@@ -63,6 +64,7 @@ from backend.srvs.gateway.api.models import (
     DonationLink,
     Hook,
     Invoice,
+    Member,
     MonthlyDepositViewTable,
     Network,
     Payment,
@@ -124,6 +126,8 @@ from backend.srvs.gateway.api.serializers import (
     SelfGenerateSubscriptionSerializer,
     SelfInviteSubscriptionCustomerSerializer,
     SelfInvoiceSerializer,
+    SelfMemberSerializer,
+    SelfMemberUpsertSerializer,
     SelfPaymentSerializer,
     SelfPeriodicallyDepositSerializer,
     SelfPosLinkSerializer,
@@ -873,7 +877,7 @@ class SelfShopViewSet(
 
     def get_queryset(self) -> QuerySet:
         user = self.request.user
-        return Shop.objects.filter(owner=user.id).all()
+        return user.available_shops
 
     @action(
         methods=["post"],
@@ -1072,6 +1076,23 @@ class SelfShopViewSet(
 
         result_serializer = self.serializer_class(instance=instance)
         return Response(result_serializer.data, status=HTTP_201_CREATED)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        url_path="upsert-membership-with-password",
+        permission_classes=[IsAuthenticated, WithPasswordPermission],
+        serializer_class=SelfMemberUpsertSerializer,
+    )
+    def upsert_membership(self, request: Request, pk=None) -> Response:
+        shop: Shop = get_object_or_404(Shop, pk=pk, owner=request.user)
+        serializer = self.serializer_class(
+            data=request.data,
+            context={"shop": shop},
+        )
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(serializer.data, status=HTTP_200_OK)
 
     @action(
         methods=["post"],
@@ -1278,6 +1299,32 @@ class SelfShopViewSet(
         subscription.save()
         result_serializer = SelfGenerateSubscriptionSerializer(instance=subscription)
         return Response(status=HTTP_201_CREATED, data=result_serializer.data)
+
+    class SelfMemberViewSet(
+        RetrieveModelMixin,
+        ListModelMixin,
+        GenericViewSet,
+    ):
+        permission_classes = [IsAuthenticated]
+        serializer_class = SelfMemberSerializer
+        filter_backends = [OrderingFilter, DjangoFilterBackend]
+        ordering_fields = ["created_at"]
+        filterset_fields = {
+            "created_at": ["gt", "lt"],
+            "user": ["exact"],
+            "user__email": ["icontains"],
+            "invoices": ["exact"],
+            "payments": ["exact"],
+            "api_keys": ["exact"],
+            "balances": ["exact"],
+            "shop_settings": ["exact"],
+        }
+
+        def get_queryset(self) -> QuerySet:
+            user = self.request.user
+            shop_id = self.kwargs["shop_pk"]
+            shop: Shop = Shop.objects.filter(Q(id=shop_id) & (Q(members=user) | Q(owner=user))).first()
+            return Member.objects.filter(shop=shop)
 
     class SelfDonationLinkViewSet(
         RetrieveModelMixin,

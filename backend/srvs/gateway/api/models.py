@@ -361,6 +361,10 @@ class User(AbstractUser):
         raise NotImplementedError
 
     @property
+    def available_shops(self) -> QuerySet[Shop]:
+        return Shop.objects.filter(Q(owner=self) | Q(members=self)).distinct("id")
+
+    @property
     def number_of_shops(self) -> str:
         number_of_shops = Shop.objects.filter(owner=self).count()
         return number_of_shops
@@ -1202,19 +1206,37 @@ class Member(BaseAbstractModel):
     )
     invoices: SmallIntegerField[int] = SmallIntegerField(
         choices=PermissionType.choices,
+        default=PermissionType.DISABLED,
     )
     payments: SmallIntegerField[int] = SmallIntegerField(
         choices=PermissionType.choices,
+        default=PermissionType.DISABLED,
     )
     api_keys: SmallIntegerField[int] = SmallIntegerField(
         choices=PermissionType.choices,
+        default=PermissionType.DISABLED,
     )
     balances: SmallIntegerField[int] = SmallIntegerField(
         choices=PermissionType.choices,
+        default=PermissionType.DISABLED,
     )
     shop_settings: SmallIntegerField[int] = SmallIntegerField(
         choices=PermissionType.choices,
+        default=PermissionType.DISABLED,
     )
+
+    def save(self, *args, **kwargs):
+        membership: QuerySet[Member] = Member.objects.filter(user=self.user, shop=self.shop)
+        if membership.exists():
+            return membership.update(
+                invoices=self.invoices,
+                payments=self.payments,
+                api_keys=self.api_keys,
+                balances=self.balances,
+                shop_settings=self.shop_settings,
+            )
+
+        return super().save(*args, **kwargs)
 
 
 class ShopIP(BaseAbstractModel):

@@ -128,6 +128,7 @@ shop_router.register(
     SelfShopViewSet.SelfShopCurrencyViewSet,
     basename="self_shops_currencies",
 )
+shop_router.register(r"members", SelfShopViewSet.SelfMemberViewSet, basename="self_members")
 shop_router.register(r"shops-wallets", SelfShopViewSet.SelfShopWalletViewSet, basename="self_shops_wallets")
 shop_router.register(r"shops-ips", SelfShopViewSet.SelfShopIPViewSet, basename="self_shops_ips")
 

@@ -36,6 +36,7 @@ from backend.srvs.gateway.api.models import (
     DonationLink,
     Hook,
     Invoice,
+    Member,
     Network,
     Payment,
     PosLink,
@@ -1879,6 +1880,46 @@ class SelfGenerateReferralLinkSerializer(ModelSerializer):
     def create(self, validated_data):
         validated_data["shop"] = self.context["shop"]
         return ReferralLink.objects.create(**validated_data)
+
+
+class SelfMemberSerializer(BaseSerializer):
+
+    class Meta:
+        model = Member
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "user",
+            "shop",
+            "invoices",
+            "payments",
+            "api_keys",
+            "balances",
+            "shop_settings",
+        ]
+
+
+class SelfMemberUpsertSerializer(BaseSerializer):
+    password: CharField = CharField(required=True, write_only=True)
+    shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(read_only=True)
+
+    class Meta:
+        model = Member
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "password",
+            "user",
+            "shop",
+            "invoices",
+            "payments",
+            "api_keys",
+            "balances",
+            "shop_settings",
+        ]
+
+    def validate(self, data):
+        data["shop"] = self.context["shop"]
+        del data["password"]
+        return data
 
 
 class SelfDonationLinkSerializer(BaseSerializer):
