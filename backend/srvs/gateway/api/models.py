@@ -332,11 +332,13 @@ class User(AbstractUser):
 
     def save(self, *args, **kwargs):
         self.email = self.email.lower()
-        super().save(*args, **kwargs)
+        adding = self._state.adding
 
-        if self._state.adding:
-            Shop.objects.create(name="default", owner=self, default=True)
-            Token.objects.create(user=self)
+        with db_transaction.atomic():
+            super().save(*args, **kwargs)
+            if adding:
+                Shop.objects.create(name="default", owner=self, default=True)
+                Token.objects.create(user=self)
 
     @property
     def standard_status(self) -> str:
@@ -373,10 +375,6 @@ class User(AbstractUser):
         devices = devices_for_user(self, confirmed=True)
         devices = list(devices)
         return len(devices) > 0
-
-    def save(self, *args, **kwargs) -> None:
-        self.username = self.email
-        super().save(*args, **kwargs)
 
     def update(
         self,
