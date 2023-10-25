@@ -690,16 +690,16 @@ class InternalTransactionAdmin(admin.ModelAdmin):
 
     def transaction_request_link(self, obj):
         if obj.transaction_request:
-            if hasattr(obj.transaction.transaction_request, "payment"):
+            if hasattr(obj.transaction_request, "payment"):
                 return format_html(
-                    f'<a href="/api/payment/{obj.transaction.transaction_request.payment.pk}/">'
-                    f'{obj.transaction.transaction_request.payment.pk}'
+                    f'<a href="/api/payment/{obj.transaction_request.payment.pk}/">'
+                    f'{obj.transaction_request.payment.pk}'
                     f'</a>',
                 )
-            if hasattr(obj.transaction.transaction_request, "conversion"):
+            if hasattr(obj.transaction_request, "conversion"):
                 return format_html(
-                    f'<a href="/api/conversion/{obj.transaction.transaction_request.conversion.pk}/">'
-                    f'{obj.transaction.transaction_request.conversion.pk}'
+                    f'<a href="/api/conversion/{obj.transaction_request.conversion.pk}/">'
+                    f'{obj.transaction_request.conversion.pk}'
                     f'</a>',
                 )
         return None

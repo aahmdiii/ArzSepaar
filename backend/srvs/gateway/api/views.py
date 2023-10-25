@@ -1283,7 +1283,6 @@ class SelfShopViewSet(
         ordering_fields = ["created_at"]
         filterset_fields = {
             "created_at": ["gt", "lt"],
-            "shop": ["exact"],
         }
 
         def get_queryset(self) -> QuerySet:
@@ -1303,7 +1302,6 @@ class SelfShopViewSet(
         ordering_fields = ["created_at"]
         filterset_fields = {
             "created_at": ["gt", "lt"],
-            "shop": ["exact"],
         }
 
         def get_queryset(self) -> QuerySet:
@@ -1323,7 +1321,6 @@ class SelfShopViewSet(
         ordering_fields = ["created_at"]
         filterset_fields = {
             "created_at": ["gt", "lt"],
-            "shop": ["exact"],
         }
 
         def get_queryset(self) -> QuerySet:
@@ -1358,7 +1355,6 @@ class SelfShopViewSet(
         serializer_class = SelfDailyDepositCurrencySerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
         filterset_fields = {
-            "shop": ["exact"],
             "created_at": ["gt", "lt"],
         }
         ordering_fields = ["created_at"]
@@ -1387,7 +1383,6 @@ class SelfShopViewSet(
         serializer_class = SelfPeriodicallyDepositSerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
         filterset_fields = {
-            "shop": ["exact"],
             "created_at": ["gt", "lt"],
         }
         ordering_fields = ["created_at"]
@@ -1405,7 +1400,6 @@ class SelfShopViewSet(
         serializer_class = SelfPeriodicallyDepositSerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
         filterset_fields = {
-            "shop": ["exact"],
             "created_at": ["gt", "lt"],
         }
         ordering_fields = ["created_at"]
@@ -1423,7 +1417,6 @@ class SelfShopViewSet(
         serializer_class = SelfDailyAffiliateDepositSerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
         filterset_fields = {
-            "shop": ["exact"],
             "reference": ["icontains"],
             "email": ["icontains"],
             "level": ["exact"],
@@ -1444,7 +1437,6 @@ class SelfShopViewSet(
         serializer_class = SelfAffiliateReferralSerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
         filterset_fields = {
-            "shop": ["exact"],
             "email": ["icontains"],
             "level": ["exact"],
         }
@@ -1488,7 +1480,6 @@ class SelfShopViewSet(
         serializer_class = SelfInvoiceSerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
         filterset_fields = {
-            "shop": ["exact"],
             "reference": ["icontains"],
             "order_id": ["icontains"],
             "created_at": ["gt", "lt"],
@@ -1508,7 +1499,6 @@ class SelfShopViewSet(
         serializer_class = SelfConversionSerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
         filterset_fields = {
-            "shop": ["exact"],
             "status": ["exact"],
             "currency__coin__code": ["exact"],
             "destination_currency__coin__code": ["exact"],
@@ -1529,7 +1519,6 @@ class SelfShopViewSet(
         serializer_class = SelfWithdrawalSerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
         filterset_fields = {
-            "shop": ["exact"],
             "reference": ["icontains"],
             "address": ["icontains"],
             "status": ["exact"],
@@ -1542,7 +1531,7 @@ class SelfShopViewSet(
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(Shop, id=shop_id, owner=user.id)
             queryset = Withdrawal.objects.filter(
-                shop=shop,
+                preliminary_transaction__shop=shop,
                 type=Withdrawal.Type.WITHDRAW,
             ).all()
             return queryset
@@ -1553,7 +1542,6 @@ class SelfShopViewSet(
         serializer_class = SelfWithdrawalSerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
         filterset_fields = {
-            "shop": ["exact"],
             "reference": ["icontains"],
             "address": ["icontains"],
             "status": ["exact"],
@@ -1566,7 +1554,7 @@ class SelfShopViewSet(
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(Shop, id=shop_id, owner=user.id)
             queryset = Withdrawal.objects.filter(
-                shop=shop,
+                preliminary_transaction__shop=shop,
                 type=Withdrawal.Type.AFFILIATE_WITHDRAW,
             ).all()
             return queryset
@@ -1582,7 +1570,6 @@ class SelfShopViewSet(
         serializer_class = SelfReferralLinkSerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
         filterset_fields = {
-            "shop": ["exact"],
             "created_at": ["gt", "lt"],
         }
         ordering_fields = ["created_at"]
@@ -1604,9 +1591,7 @@ class SelfShopViewSet(
         throttle_scope = "self"
         serializer_class = SelfShopCurrencySerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
-        filterset_fields = {
-            "shop": ["exact"],
-        }
+        filterset_fields = {}
         ordering_fields = ["created_at"]
 
         def get_queryset(self) -> QuerySet:
@@ -1620,7 +1605,6 @@ class SelfShopViewSet(
         serializer_class = SelfShopWalletSerializer
         filter_backends = [DjangoFilterBackend]
         filterset_fields = {
-            "shop": ["exact"],
             "address": ["icontains"],
             "status": ["exact"],
             "created_at": ["gt", "lt"],
@@ -1645,7 +1629,6 @@ class SelfShopViewSet(
         serializer_class = SelfShopIPSerializer
         filter_backends = [DjangoFilterBackend]
         filterset_fields = {
-            "shop": ["exact"],
             "address": ["icontains"],
             "status": ["exact"],
             "created_at": ["gt", "lt"],

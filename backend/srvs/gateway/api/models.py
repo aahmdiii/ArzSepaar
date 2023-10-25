@@ -1725,19 +1725,16 @@ class Payment(TransactionRequest):
         if not self.confirmed_at:
             return Decimal(0)
 
-        transaction: Transaction = self.transactions.filter(
-            type__in=(
-                Transaction.Type.DEPOSIT,
-                Transaction.Type.MANUAL_TRANSFER,
-                Transaction.Type.MULTIPLE_DEPOSIT,
-            ),
-        )
         shop_transaction = InternalTransaction.objects.filter(
-            transaction__in=transaction,
+            transaction_request=self,
             type=InternalTransaction.Type.Deposit,
         ).aggregate(total=Sum("amount"))
 
-        return shop_transaction["total"] or 0
+        outcome = Decimal(0)
+        if shop_transaction["total"]:
+            outcome = Decimal(shop_transaction["total"])
+
+        return outcome
 
     @property
     def standard_received_amount(self) -> float:
