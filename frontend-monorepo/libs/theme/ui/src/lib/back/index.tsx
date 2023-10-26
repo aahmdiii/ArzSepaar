@@ -9,11 +9,12 @@ import ArrowLeft from '@new-zion/assets/svg/arrow-left.svg';
 interface ILink {
   link: string;
 }
-const Back:FC<ILink> = ({link}) => {
+
+const Back: FC<ILink> = ({link}) => {
   const navigate = useNavigate();
   return (
     <Box display="flex" alignItems="center" marginBottom="15px">
-      <Button variant="text" size="medium" onClick={() => navigate(link)}>
+      <Button sx={{margin: 0}} variant="text" size="medium" onClick={() => navigate(link)}>
         <ArrowLeft/>
         <Typography variant="mediumSemiBold">back</Typography>
       </Button>

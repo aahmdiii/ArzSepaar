@@ -5,4 +5,5 @@ export interface IOption {
 
 export interface IList {
   list: IOption[];
+  id: number,
 }

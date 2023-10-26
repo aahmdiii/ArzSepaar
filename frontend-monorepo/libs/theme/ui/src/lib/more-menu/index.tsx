@@ -6,12 +6,12 @@ import Button from '@mui/material/Button';
 import {IList, IOption} from './model';
 import {useNavigate} from 'react-router-dom';
 import {ZionColor} from '@mui/material/styles/createPalette';
-import Box from "@mui/material/Box";
+import Box from '@mui/material/Box';
 
 
 const ITEM_HEIGHT = 48;
 
-const MoreMenu: FC<IList> = ({list}) => {
+const MoreMenu: FC<IList> = ({list, id}) => {
   const options = list?.map((item: IOption) => ({
     label: item.label,
     link: item.link,
@@ -52,8 +52,8 @@ const MoreMenu: FC<IList> = ({list}) => {
         }}
       >
         {options.map((option: IOption) => (
-          <MenuItem key={option.label} onClick={() => navigate(option.link)}>
-            <Box sx={{ cursor: 'pointer' }}>
+          <MenuItem key={option.label} onClick={() => navigate(option.link + id)}>
+            <Box sx={{cursor: 'pointer'}}>
               <Typography
                 variant="smallSemiBold"
                 color={(theme) => (theme.palette.primary as ZionColor)['dark']}

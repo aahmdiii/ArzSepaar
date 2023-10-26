@@ -3,22 +3,28 @@ export interface IHeaderCell {
   label: string;
   textAlign: string,
 }
-export const headerTable:IHeaderCell[] = [
-  {id: 'ID', label: 'ID', textAlign: 'center'},
-  {id: 'email', label: 'Email', textAlign: 'center'},
-  {id: 'fullName', label: 'Full name', textAlign: 'center'},
-  {id: 'partnerStatus', label: 'Partner status', textAlign: 'center'},
+
+export const headerTable: IHeaderCell[] = [
+  {id: 'ID', label: 'First name', textAlign: 'center'},
+  {id: 'email', label: 'Last name', textAlign: 'center'},
+  {id: 'fullName', label: 'Email', textAlign: 'center'},
+  {id: 'partnerStatus', label: 'Status', textAlign: 'center'},
+  {id: 'partnerStatus', label: 'Date joined', textAlign: 'center'},
   {id: 'partnerStatus', label: 'View', textAlign: 'center'},
 ];
 
-export const headerTableMobile:IHeaderCell[] = [
-  {id: 'ID', label: 'ID', textAlign: 'center'},
-  {id: 'email', label: 'Email', textAlign: 'center'},
-  {id: 'fullName', label: 'Full name', textAlign: 'center'},
+export const headerTableMobile: IHeaderCell[] = [
+  {id: 'ID', label: 'First name', textAlign: 'center'},
+  {id: 'email', label: 'Last name', textAlign: 'center'},
+  {id: 'fullName', label: 'Email', textAlign: 'center'},
   {id: 'partnerStatus', label: 'View', textAlign: 'center'},
 ];
 
 export const moreList = [
+  {
+    label: 'Details',
+    link: '/users/details/',
+  },
   {
     label: 'Shops',
     link: '/shops',
@@ -30,16 +36,6 @@ export const moreList = [
 ];
 
 export const level = [
-  { value: '0', label: 'Level' },
-  { value: '1', label: 'Level 1' },
-];
-
-export const listUser = [
-  {
-    a: 'parisa',
-    b: 'parisa',
-    c: 'parisa',
-    d: 'parisa',
-    e: 'parisa',
-  },
+  {value: '0', label: 'Level'},
+  {value: '1', label: 'Level 1'},
 ];

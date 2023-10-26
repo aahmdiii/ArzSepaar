@@ -1,6 +1,6 @@
 import {FC} from 'react'
 import {Link} from 'react-router-dom'
-import toAbsoluteUrl from '@support/src/core/helper/AssetHelpers'
+import toAbsoluteUrl from '../../../../core/helper/AssetHelpers'
 
 const Error500: FC = () => {
   return (

@@ -150,7 +150,7 @@ const components = (theme: Theme) => {
           props: {variant: 'text', size: 'medium'},
           style: {
             color: colors.primary.contrastText,
-            padding: 0,
+            padding: '5px',
           },
         },
         {

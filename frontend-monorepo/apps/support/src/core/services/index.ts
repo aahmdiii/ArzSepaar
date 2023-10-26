@@ -1,8 +1,6 @@
 import axios, {AxiosError} from 'axios'
 import {toast} from 'react-toastify'
 
-console.log(import.meta.env.VITE_Authorization, 'import.meta.env.VITE_AUTH_KEY');
-
 const apiService = axios.create({
   baseURL: import.meta.env.VITE_BASE_URL,
   timeout: 120_000,

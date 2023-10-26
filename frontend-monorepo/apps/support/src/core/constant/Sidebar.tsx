@@ -8,7 +8,7 @@ import Request from '@new-zion/assets/svg/inbox-arrow-down.svg';
 
 export const sidebarTop: Array<INavItem> = [
   {
-    title: 'User',
+    title: 'Users',
     icon: <User/>,
     path: '/'
   },

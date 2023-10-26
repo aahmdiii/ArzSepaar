@@ -1,7 +1,6 @@
 import {ZionBaseCard} from '@new-zion/theme-ui';
 import FilterSection from '../../pages/shops/components/FilterSection';
 import TableSection from '../../pages/shops/components/TableSection';
-import {Outlet} from 'react-router-dom';
 import {listShops} from '../../core/constant';
 
 const Shops = () => {
@@ -10,7 +9,6 @@ const Shops = () => {
     <ZionBaseCard title="Shops">
       <FilterSection/>
       <TableSection listShops={listShops}/>
-      <Outlet />
     </ZionBaseCard>
   );
 }

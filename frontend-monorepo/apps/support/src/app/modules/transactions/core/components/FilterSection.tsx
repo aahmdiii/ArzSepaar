@@ -7,7 +7,7 @@ import {level} from '../../core/constant';
 
 export const GridSection: FC<IGridSection> = ({children}) => {
   return (
-    <Grid xs={12} lg={12} xl={3.5}>
+    <Grid xs={12} xl={3.5}>
       {children}
     </Grid>
   );

@@ -4,9 +4,9 @@ import Grid from '@mui/material/Grid'
 import TextField from '@mui/material/TextField';
 import {IGridSection} from '../model';
 
-export const GridSection:FC<IGridSection> = ({children}) => {
+export const GridSection: FC<IGridSection> = ({children}) => {
   return (
-    <Grid xs={12} lg={12} xl={4}>
+    <Grid xs={12} xl={4}>
       {children}
     </Grid>
   );
@@ -16,10 +16,10 @@ const FilterSection = () => {
     <FilterContainer isExport={false} fileName='user'>
       <Grid container gap={1}>
         <GridSection>
-          <TextField placeholder="IP" />
+          <TextField placeholder="IP"/>
         </GridSection>
-        <Grid xs={7} lg={7} xl={3}>
-          <TextField placeholder="date picker" />
+        <Grid xs={7} xl={3}>
+          <TextField placeholder="date picker"/>
         </Grid>
       </Grid>
     </FilterContainer>

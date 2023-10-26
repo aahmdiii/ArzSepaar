@@ -9,10 +9,16 @@ const PrivateRoutes = () => {
   const SessionsRoutes = lazy(() => import('../modules/sessions/SessionRoutes'));
   const CurrenciesRoutes = lazy(() => import('../modules/currencies/CurrenciesRoutes'));
   const RequestRoutes = lazy(() => import('../modules/requests/RequestsRoutes'));
+  const UserRoutes = lazy(() => import('../modules/users/UserRoutes'));
 
   return (
     <Routes>
       <Route>
+        <Route path='users/*' element={
+          <SuspensedView>
+            <UserRoutes/>
+          </SuspensedView>
+        }/>
         <Route path='shops/*' element={
           <SuspensedView>
             <ShopsRoutes/>

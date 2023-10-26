@@ -1,6 +1,6 @@
 export interface ILabelValue {
   label: string,
-  value: string | number,
+  value: string | number | boolean,
   color?: () => void,
   fontSize?: string,
 }

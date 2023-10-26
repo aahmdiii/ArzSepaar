@@ -1,11 +1,13 @@
-import { Route, Routes } from 'react-router-dom';
+import {Route, Routes} from 'react-router-dom';
 import Users from './pages';
+import Details from '../users/pages/details';
 
 const UserRoutes = () => {
   return (
     <Routes>
-      <Route>
-        <Route path="/" element={<Users />}></Route>
+      <Route path="/">
+        <Route path="/users" element={<Users/>}/>
+        <Route path="/details/:userId" element={<Details/>}/>
       </Route>
     </Routes>
   );

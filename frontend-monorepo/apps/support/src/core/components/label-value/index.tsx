@@ -1,8 +1,9 @@
 import {FC} from 'react';
 import Typography from '@mui/material/Typography';
+import Skeleton from '@mui/material/Skeleton';
 import Box from '@mui/material/Box';
 import {ZionColor} from '@mui/material/styles/createPalette';
-import {ILabelValue} from '@support/src/core/components/label-value/model';
+import {ILabelValue} from '../label-value/model';
 
 const LabelValue: FC<ILabelValue> = ({label, value}) => {
   return (
@@ -18,7 +19,7 @@ const LabelValue: FC<ILabelValue> = ({label, value}) => {
         variant="mediumSemiBold"
         color={(theme) => (theme.palette.primary as ZionColor)['dark']}
       >
-        {value}
+        {value ? value : <Skeleton width='100px'/>}
       </Typography>
     </Box>
   )

@@ -3,7 +3,7 @@ import Container from '@mui/material/Container';
 import {ZionMain} from '@merchant/src/app/styled';
 import Box from '@mui/material/Box';
 import {Sidebar} from '@new-zion/theme-ui';
-import {sidebarTop} from '@support/src/core/constant/Sidebar';
+import {sidebarTop} from '../core/constant/Sidebar';
 
 const App = () => {
   return (
@@ -11,7 +11,7 @@ const App = () => {
       <Sidebar sidebarTop={sidebarTop}/>
       <ZionMain marginX={'auto'}>
         <Container sx={{maxWidth: 'unset !important'}}>
-          <Box display="flex" flexDirection="column" gap={4} sx={{margin: {md: '30px 0 0 0', xs: '90px 0 0 0'}}}>
+          <Box display="flex" flexDirection="column" gap={4} sx={{margin: {md: '30px 0', xs: '90px 0 0 0'}}}>
             <Outlet/>
           </Box>
         </Container>

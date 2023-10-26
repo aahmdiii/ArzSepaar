@@ -18,7 +18,7 @@ export const NavItem: FC<INavItem> = ({path, icon, title}) => {
       to={path}
       disableRipple
       alignItems="center"
-      sx={{ padding: '17px 0', '&:hover': {backgroundColor: 'transparent'}  }}
+      sx={{padding: '17px 0', '&:hover': {backgroundColor: 'transparent'}}}
     >
       <StyledNavItemIcon>
         <SvgIcon>
@@ -43,7 +43,7 @@ const SidebarMenuItem: FC<ISidebarMenuItem> = ({menuItem}) => {
     <MenuItem disableRipple sx={{padding: '0'}}>
       <Box display="flex" flexDirection="column" width='100%'>
         {menuItem.map((items) => {
-          return <NavItem path={items.path} icon={items.icon} title={items.title}/>
+          return <NavItem key={Math.random()} path={items.path} icon={items.icon} title={items.title}/>
         })}
       </Box>
     </MenuItem>
