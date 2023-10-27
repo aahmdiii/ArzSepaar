@@ -389,14 +389,12 @@ class SupportUserSerializer(ModelSerializer):
             "id",
             "first_name",
             "last_name",
-            "username",
             "email",
             "phone",
             "is_active",
             "company",
             "status",
             "invitee",
-            "number_of_shops",
             "last_login_ip",
             "date_joined",
             "last_login",
@@ -432,6 +430,7 @@ class SupportShopSerializer(BaseSerializer):
         source="auto_convert_currency.name",
         read_only=True,
     )
+    owner_email: CharField = CharField(source="owner.email", read_only=True)
 
     class Meta:
         model = Shop
@@ -439,6 +438,7 @@ class SupportShopSerializer(BaseSerializer):
             *BaseSerializer.Meta.fields,
             "name",
             "owner",
+            "owner_email",
             "active",
             "default",
             "webhook_url",

@@ -365,11 +365,6 @@ class User(AbstractUser):
         return Shop.objects.filter(Q(owner=self) | Q(members=self)).distinct("id")
 
     @property
-    def number_of_shops(self) -> str:
-        number_of_shops = Shop.objects.filter(owner=self).count()
-        return number_of_shops
-
-    @property
     def last_login_ip(self) -> str:
         last_session = Session.objects.filter(user=self).order_by("created_at").last()
         return last_session.ip_address
