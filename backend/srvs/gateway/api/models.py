@@ -61,7 +61,7 @@ from django.template.loader import render_to_string
 from django.utils import timezone
 from django_otp import devices_for_user
 from phonenumber_field.modelfields import PhoneNumberField
-from rest_framework.authtoken.models import Token
+from rest_framework.authtoken.models import Token as BaseToken
 from rest_framework.exceptions import ValidationError
 from view_table.models import ViewTable
 
@@ -337,8 +337,8 @@ class User(AbstractUser):
         with db_transaction.atomic():
             super().save(*args, **kwargs)
             if adding:
-                Shop.objects.create(name="default", owner=self, default=True)
-                Token.objects.create(user=self)
+                shop: Shop = Shop.objects.create(name="default", owner=self, default=True)
+                ShopToken.objects.create(user=self, shop=shop)
 
     @property
     def standard_status(self) -> str:
@@ -348,13 +348,6 @@ class User(AbstractUser):
                 return name.upper()
 
         raise ValueError("invalid status")
-
-    @property
-    def token(self):
-        token = Token.objects.filter(user_id=self.pk).first()
-        if token:
-            return token
-        return None
 
     @property
     def shops(self) -> ManyToManyField[list[Shop]]:
@@ -1183,6 +1176,19 @@ class Shop(BaseAbstractModel):
     def verify_ip(self, address) -> bool:
         ip_exists = self.ips.filter(address=address).exists()
         return ip_exists
+
+
+class ShopToken(BaseToken):
+    user = ForeignKey(
+        User,
+        related_name="tokens",
+        on_delete=RESTRICT,
+    )
+    shop = ForeignKey(
+        Shop,
+        related_name="tokens",
+        on_delete=RESTRICT,
+    )
 
 
 class Member(BaseAbstractModel):

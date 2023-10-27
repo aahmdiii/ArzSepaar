@@ -43,6 +43,7 @@ from backend.srvs.gateway.api.views import (
     TransactionViewSet,
     UsersViewSet,
     WithdrawalViewSet,
+    SupportShopTokenViewSet,
 )
 from backend.srvs.gateway.health.views import liveness
 from backend.srvs.gateway.settings import DEBUG, GATEWAY_TYPE
@@ -129,13 +130,15 @@ shop_router.register(
     basename="self_shops_currencies",
 )
 shop_router.register(r"members", SelfShopViewSet.SelfMemberViewSet, basename="self_members")
+shop_router.register(r"tokens", SelfShopViewSet.SelfShopTokenViewSet, basename="self_tokens")
 shop_router.register(r"shops-wallets", SelfShopViewSet.SelfShopWalletViewSet, basename="self_shops_wallets")
 shop_router.register(r"shops-ips", SelfShopViewSet.SelfShopIPViewSet, basename="self_shops_ips")
 
 support_router.register("users", SupportUserViewSet, basename="support_users")
+support_router.register("shops", SupportShopViewSet, basename="support_shops")
 support_router.register("ips", SupportShopIPViewSet, basename="support_ips")
 support_router.register("wallets", SupportShopWalletViewSet, basename="support_wallets")
-support_router.register("shops", SupportShopViewSet, basename="support_shops")
+support_router.register("tokens", SupportShopTokenViewSet, basename="support_tokens")
 support_router.register("referral-links", SupportReferralLinkViewSet, basename="support_referral_links")
 support_router.register("currencies", SupportCurrencyViewSet, basename="support_currencies")
 support_router.register("shop-currencies", SupportShopCurrencyViewSet, basename="support_shops_currencies")

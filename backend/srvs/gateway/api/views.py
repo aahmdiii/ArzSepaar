@@ -9,10 +9,10 @@ from django.shortcuts import get_object_or_404
 from django_filters.rest_framework import DjangoFilterBackend
 from ipware import get_client_ip
 from rest_framework import status
-from rest_framework.authtoken.models import Token
 from rest_framework.decorators import action
 from rest_framework.filters import OrderingFilter
 from rest_framework.mixins import (
+    CreateModelMixin,
     DestroyModelMixin,
     ListModelMixin,
     RetrieveModelMixin,
@@ -74,6 +74,7 @@ from backend.srvs.gateway.api.models import (
     Shop,
     ShopCurrency,
     ShopIP,
+    ShopToken,
     ShopWallet,
     Subscription,
     SubscriptionCustomer,
@@ -142,11 +143,11 @@ from backend.srvs.gateway.api.serializers import (
     SelfShopGenerateWithdrawalSerializer,
     SelfShopIPSerializer,
     SelfShopSerializer,
+    SelfShopTokenSerializer,
     SelfShopTotalInvoicesDigestSerializer,
     SelfShopUpdateWithPasswordSerializer,
     SelfShopWalletSerializer,
     SelfSubscriptionSerializer,
-    SelfUserGenerateTokenSerializer,
     SelfUserSerializer,
     SelfWithdrawalSerializer,
     SessionSerializer,
@@ -175,6 +176,7 @@ from backend.srvs.gateway.api.serializers import (
     UserUpdateKYCStateSerializer,
     WithdrawalSerializer,
     WithdrawalUpdateTransactionHashSerializer,
+    SupportShopTokenSerializer,
 )
 from backend.srvs.gateway.api.settings import (
     COIN_MARKET_CAP_API_URL,
@@ -838,18 +840,6 @@ class SelfUserViewSet(
         serializer.save()
         return Response(serializer.data, status=status.HTTP_200_OK)
 
-    @action(
-        methods=["post"],
-        detail=False,
-        url_path="generate-token",
-        serializer_class=SelfUserGenerateTokenSerializer,
-    )
-    def generate_token(self, request) -> JsonResponse:
-        Token.objects.filter(user_id=request.user.pk).delete()
-        token: Token = Token.objects.create(user_id=str(request.user.pk))
-        result_serializer = SelfUserGenerateTokenSerializer(instance=token)
-        return Response(result_serializer.data, status=status.HTTP_200_OK)
-
 
 class SelfSessionViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated]
@@ -1307,6 +1297,37 @@ class SelfShopViewSet(
         subscription.save()
         result_serializer = SelfGenerateSubscriptionSerializer(instance=subscription)
         return Response(status=HTTP_201_CREATED, data=result_serializer.data)
+
+    class SelfShopTokenViewSet(
+        CreateModelMixin,
+        RetrieveModelMixin,
+        ListModelMixin,
+        GenericViewSet,
+    ):
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
+        serializer_class = SelfShopTokenSerializer
+        filter_backends = [OrderingFilter, DjangoFilterBackend]
+        ordering_fields = ["created_at"]
+        filterset_fields = {
+            "created": ["gt", "lt"],
+            "user": ["exact"],
+            "user__email": ["icontains"],
+            "shop": ["exact"],
+        }
+
+        def get_queryset(self) -> QuerySet:
+            user: User = User.objects.get(id=self.request.user.id)
+            shop_id = self.kwargs["shop_pk"]
+            shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
+            return ShopToken.objects.filter(shop=shop)
+
+        def create(self, request, *args, **kwargs):
+            user: User = User.objects.get(id=self.request.user.id)
+            shop_id = self.kwargs["shop_pk"]
+            shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
+            token: ShopToken = ShopToken.objects.create(user_id=shop.owner_id, shop=shop)
+            serializer = SelfShopTokenSerializer(instance=token)
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
 
     class SelfMemberViewSet(
         RetrieveModelMixin,
@@ -1810,6 +1831,21 @@ class SupportShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
             },
         )
         return Response(result_serializer.data)
+
+
+class SupportShopTokenViewSet(ModelViewSet):
+    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+    throttle_scope = "support"
+    queryset = ShopToken.objects.all()
+    serializer_class = SupportShopTokenSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "user": ["exact"],
+        "user__email": ["icontains"],
+        "shop": ["exact"],
+        "created": ["gt", "lt"],
+    }
+    ordering_fields = ["created"]
 
 
 class SupportReferralLinkViewSet(ReadOnlyModelViewSet):

@@ -60,7 +60,6 @@ INSTALLED_APPS = [
     "backend.srvs.gateway.api",
     "backend.srvs.gateway.frontend",
     "backend.srvs.gateway.health",
-    "rest_framework.authtoken",
     "captcha",
     "health_check",
     "health_check.db",
@@ -150,7 +149,7 @@ USE_TZ = True
 # Django Rest Framework
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
-        "rest_framework.authentication.TokenAuthentication",
+        "backend.srvs.gateway.api.authentication.ShopTokenAuthentication",
     ],
     "DEFAULT_FILTER_BACKENDS": [
         "django_filters.rest_framework.DjangoFilterBackend",

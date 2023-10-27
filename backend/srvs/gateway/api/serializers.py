@@ -2,7 +2,6 @@ import decimal
 
 from django.contrib.auth.models import Group
 from phonenumber_field.serializerfields import PhoneNumberField
-from rest_framework.authtoken.models import Token
 from rest_framework.fields import (
     BooleanField,
     CharField,
@@ -45,6 +44,7 @@ from backend.srvs.gateway.api.models import (
     Shop,
     ShopCurrency,
     ShopIP,
+    ShopToken,
     ShopWallet,
     Subscription,
     SubscriptionCustomer,
@@ -345,15 +345,6 @@ class HookSerializer(ModelSerializer):
 # region support serializers
 
 
-class SupportUserTokenSerializer(ModelSerializer):
-    class Meta:
-        model = Token
-        fields = [
-            "key",
-            "created",
-        ]
-
-
 class SupportGroupSerializer(Serializer):
     name: CharField = CharField()
 
@@ -380,7 +371,6 @@ class SupportUserSerializer(ModelSerializer):
     last_login_ip: CharField = CharField(read_only=True, default=None)
     date_joined: DateTimeField = DateTimeField(read_only=True)
     last_login: DateTimeField = DateTimeField(read_only=True)
-    token: SupportUserTokenSerializer = SupportUserTokenSerializer(allow_null=True)
     groups: SupportUserGroupSerializer = SupportUserGroupSerializer(allow_null=True, many=True)
 
     class Meta:
@@ -398,8 +388,21 @@ class SupportUserSerializer(ModelSerializer):
             "last_login_ip",
             "date_joined",
             "last_login",
-            "token",
             "groups",
+        ]
+
+
+class SupportShopTokenSerializer(ModelSerializer):
+    user_email: CharField = CharField(source="user.email", read_only=True)
+
+    class Meta:
+        model = ShopToken
+        fields = [
+            "key",
+            "shop",
+            "user",
+            "user_email",
+            "created",
         ]
 
 
@@ -1151,8 +1154,17 @@ class SelfUserSerializer(ModelSerializer):
         return None
 
 
-class SelfUserGenerateTokenSerializer(Serializer):
+class SelfShopTokenSerializer(ModelSerializer):
     token: CharField = CharField(source="key", read_only=True)
+    shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(read_only=True)
+
+    class Meta:
+        model = ShopToken
+        fields = [
+            "token",
+            "user",
+            "shop",
+        ]
 
 
 class SelfShopSerializer(ModelSerializer):

@@ -30,6 +30,7 @@ from backend.srvs.gateway.api.models import (
     ReferralLink,
     Shop,
     ShopCurrency,
+    ShopToken,
     Transaction,
     User,
     Withdrawal,
@@ -95,6 +96,18 @@ class ShopAdmin(admin.ModelAdmin):
     list_filter = ("active",)
     search_fields = ("name",)
     ordering = ("name",)
+
+
+@admin.register(ShopToken)
+class ShopTokenAdmin(admin.ModelAdmin):
+    list_display = (
+        "shop",
+        "user",
+        "key",
+        "created",
+    )
+    search_fields = ("shop",)
+    ordering = ("created",)
 
 
 @admin.register(Member)

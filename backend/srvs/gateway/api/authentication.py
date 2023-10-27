@@ -1,9 +1,13 @@
 from rest_framework.authentication import (
     BaseAuthentication,
     SessionAuthentication,
+    TokenAuthentication,
 )
 
-from backend.srvs.gateway.api.models import User
+from backend.srvs.gateway.api.models import (
+    ShopToken,
+    User,
+)
 from backend.srvs.gateway.api.settings import (
     TEST_ENVIRONMENT_TOKEN_AUTHENTICATION,
 )
@@ -13,6 +17,10 @@ from backend.srvs.gateway.settings import DEBUG
 class CsrfExemptSessionAuthentication(SessionAuthentication):
     def enforce_csrf(self, request):
         return
+
+
+class ShopTokenAuthentication(TokenAuthentication):
+    model = ShopToken
 
 
 class TestEnvironmentAuthentication(BaseAuthentication):

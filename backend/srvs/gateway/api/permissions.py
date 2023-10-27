@@ -6,7 +6,12 @@ from rest_framework.permissions import BasePermission, DjangoModelPermissions
 from rest_framework.request import Request
 from rest_framework.views import APIView
 
-from backend.srvs.gateway.api.models import Member, Shop, User
+from backend.srvs.gateway.api.models import (
+    Member,
+    Shop,
+    ShopToken,
+    User,
+)
 from backend.srvs.gateway.api.settings import ALLOWED_IP_LIST
 
 
@@ -47,8 +52,7 @@ class IsOwnerOrMemberPermission(BasePermission):
     views_map = {
         "invoices": ["invoice", "donation", "pos link", "subscription"],
         "payments": ["payment", "conversion", "withdrawal"],
-        # TODO: add SelfTokenViewSet to views
-        "api_keys": [],
+        "api_keys": ["shop token"],
         "balances": ["deposit", "affiliate referral"],
         "shop_settings": ["referral link", "shop ip", "shop wallet", "shop currency"],
     }
@@ -59,7 +63,16 @@ class IsOwnerOrMemberPermission(BasePermission):
 
         shop: Shop = get_object_or_404(Shop, pk=shop_id)
         if shop.owner == user:
-            return True
+            authorization_header = request.META.get("HTTP_AUTHORIZATION")
+            if not authorization_header:
+                return True
+
+            _, key = str.split(authorization_header, " ")
+            token: ShopToken = get_object_or_404(ShopToken, key=key)
+            if token.shop_id == shop.id:
+                return True
+
+            return False
 
         membership = Member.objects.filter(shop=shop, user=user).first()
         if not membership:
@@ -88,7 +101,7 @@ class IsOwnerOrMemberPermission(BasePermission):
                 return category
         return None
 
-      
+
 class WithKYCPermission(BasePermission):
     message = "This action needs to have a validated KYC. Invalid KYC."
 
