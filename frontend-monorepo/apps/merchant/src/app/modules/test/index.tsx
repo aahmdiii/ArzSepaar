@@ -1,10 +1,14 @@
 import Charts from '../../../../../../libs/theme/ui/src/lib/charts';
 import Colors from '../../../../../../libs/theme/ui/src/config/variable/colors';
-import {BoxMultiPercentage} from '@new-zion/theme-ui';
+import {BoxMultiPercentage, FilterContainer} from '@new-zion/theme-ui';
 
 const Test = () => {
   const xAxisData = ['Category 1', 'Category 2', 'Category 3', 'Category 4'];
   const yAxisData = [10, 25, 15, 30];
+  const dataTest = [
+    {name: 'John', age: 30, city: 'New York'},
+    {name: 'Alice', age: 25, city: 'Los Angeles'},
+  ];
   const optionsLine: IOptionsLine = {
     smooth: true,
     itemStyle: {
@@ -38,13 +42,19 @@ const Test = () => {
       percentage: 80,
     }
   ]
+
   return (
     <div>
       <Charts variant="bar" option={optionBar} yAxis={yAxisData} xAxis={xAxisData}/>
       <Charts variant="line" option={optionsLine} yAxis={yAxisData} xAxis={xAxisData}/>
       <BoxMultiPercentage data={data}/>
+      <FilterContainer fileName={'test'} dataForDownload={dataTest} dataForDownloadPdf={dataTest}>
+        test
+      </FilterContainer>
     </div>
   );
 }
 
 export default Test;
+
+
