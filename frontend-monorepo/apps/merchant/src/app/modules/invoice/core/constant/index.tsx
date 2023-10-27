@@ -85,6 +85,16 @@ export const listTabsItem:IListTabsItem[] = [
   {
     label: 'Subscriptions',
     value: 'subscriptions',
-    isDisable: true,
-  }
+    isDisable: false,
+  },
+  {
+    label: 'POS Terminal link',
+    value: 'pos-terminal',
+    isDisable: false,
+  },
+  {
+    label: 'Mass Payouts',
+    value: 'mass-payouts',
+    isDisable: false,
+  },
 ];

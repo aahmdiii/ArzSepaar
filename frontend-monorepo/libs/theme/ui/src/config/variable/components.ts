@@ -154,9 +154,9 @@ const components = (theme: Theme) => {
           },
         },
         {
-          props: {variant: 'text', colorText: 'green'},
+          props: {variant: 'text'},
           style: {
-            color: colors.success['50'],
+            color: colors.success['500'],
             padding: 0,
           },
         },

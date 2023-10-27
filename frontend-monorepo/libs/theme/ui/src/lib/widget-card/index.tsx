@@ -16,7 +16,7 @@ const WithImage = (image: string) => {
 };
 const WidgetCard: FC<IWidgetCardProp> = ({ children, title, image }) => {
   return (
-    <Card variant="outlined" sx={{ height: '100%' }}>
+    <Card variant="outlined" sx={{ height: '100%', width: '100%' }}>
       <Box
         padding="20px"
         display="flex"

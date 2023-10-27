@@ -11,6 +11,7 @@ function PrivateRoutes () {
   const AffiliateRoute = lazy(() => import('../modules/affiliate/AffiliateRoute'))
   const TransactionRoute = lazy(() => import('../modules/transactions/TransactionRoutes'))
   const SettingsRoutes = lazy(() => import('../modules/settings/SettingsRoutes'))
+  const AnalyticsRoutes = lazy(() => import('../modules/analytics/AnalyticsRoutes'))
   return (
     <Routes>
       <Route>
@@ -29,6 +30,14 @@ function PrivateRoutes () {
           element={
             <SuspensedView>
               <InvoiceRoutes />
+            </SuspensedView>
+          }
+        />
+        <Route
+          path="analytics/*"
+          element={
+            <SuspensedView>
+              <AnalyticsRoutes />
             </SuspensedView>
           }
         />

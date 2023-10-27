@@ -45,6 +45,7 @@ const OutlinedCheckbox = ({ isChecked, callback, label }: Pick<ICheckBox, 'isChe
         disableRipple
         icon={<SquareIcon />}
         checkedIcon={<CheckIconSquare />}
+
       />
     </Box>
   );

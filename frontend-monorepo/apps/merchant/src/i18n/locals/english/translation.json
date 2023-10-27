@@ -40,7 +40,11 @@
     "password": "Password",
     "changePass": "Change Password",
     "date": "Date",
-    "status": "Status"
+    "status": "Status",
+    "orderDescription": "Order description",
+    "price": "Price",
+    "light": "Light",
+    "important": "Important"
   },
   "sidebar": {
     "start": "Start",
@@ -123,6 +127,66 @@
     "title": "Transactions",
     "description": "This section allows you to see all the transactions made by your customers and your own transactions when using conversions and withdraw your income.",
     "moreDescription": "Learn more about transactions."
+  },
+  "analytics": {
+    "today": "Today",
+    "week": "This Week",
+    "year": "This Year",
+    "month": "This month",
+    "allTimes": "All Times",
+    "title": "Income analysis",
+    "descriptionCard": "Here you can see detailed information about payments you received, you can filter it by certain period of time and switch between payment and currency statistics. Read more about analytics.",
+    "moreDescribe": "Read more about analytics.",
+    "totalAmount": "Total amount for chosen period",
+    "subscription": {
+      "title": "Subscriptions",
+      "describe": "Here you can create a list of your subscribers. After you add users and set frequency of a subscription they will be receiving a mail with a payment link.",
+      "moreDescribe": "How to create subscriptions?",
+      "editSubscription": "Edit Subscription",
+      "invoiceId": "Invoice ID",
+      "orderId": "Order ID",
+      "descriptionTitle": "Description",
+      "payCurrency": "Pay currency",
+      "priceUsd": "Price (USD)",
+      "frequency": "Frequency",
+      "users": "Users",
+      "startAt": "started at",
+      "create": {
+        "title": "New subscription",
+        "describe": "Here you can create a list of your subscribers. After you add users and set frequency of a subscription they will be receiving a mail with a payment link.",
+        "emailSubject": "Email subject",
+        "addEmail": "Add Email",
+        "startDate": "Start Date",
+        "startDateDescribe": "Emails will be sent on chosen date",
+        "inviteNow" : "Send invites now",
+        "createSubscription": "Create subscription"
+      }
+    },
+    "posPage": {
+      "title": "POS terminal link",
+      "describe": "This link allows you to receive your payments in cryptocurrencies offline. Your customer will have to scan a QR code and will be charged according to a price you set.",
+      "moreDescribe": "How to use POS terminal link?",
+      "apiKey": "API Key",
+      "apiKeyDescription": "API Key",
+      "pageStyle": "Page Style",
+      "pageStyleDescribe": "You can choose between light and dark theme",
+      "pageLink": "Page Link",
+      "pageLinkDescribe": "You're gonna access your page through this link"
+    },
+    "massPayouts": {
+      "title": "Mass Payouts",
+      "describe": "Here you can create a list for a mass payout by uploading CSV table with added addresses and amount of payment for each address.",
+      "moreDescribe": "How to mass payouts?",
+      "newMass": "New Mass Payouts",
+      "newMassDescribe": "Here you can create a list for a mass payout by uploading CSV table with added addresses and amount of payment for each address.",
+      "newMassMoreDescription": "How do mass payouts?",
+      "importantDescribe": "Payouts can be created whitelisted address only. To whitelist address please send us a request from your registered email to",
+      "noticeDescription": "Create your payout by uploading CSV file containing currency, address, memo and amount you want to send for each recipient. Make sure that there's only one payout in each line.",
+      "downloadTemplate": "Download template",
+      "uploadCv": "Upload CSV file",
+      "upload": "Upload",
+      "process": "Process"
+    }
   },
   "affiliate": {
     "dashboard": {
@@ -240,5 +304,50 @@
     "terms": "Terms of use",
     "about": "About us",
     "help": "Help"
+  },
+  "tables": {
+    "currency": "Currency",
+    "sum": "Sum",
+    "reference": "Reference",
+    "orderId": "Order ID",
+    "amount": "Amount",
+    "invoiceLink": "Invoice Link",
+    "createdAt": "Created at",
+    "action": "Action",
+    "paymentAmount": "Payment Amount",
+    "receiveAmount": "Receive Amount",
+    "outcomeAmount": "outcome Amount",
+    "status": "Status",
+    "amountFrom": "Amount from",
+    "amountTo": "Amount to",
+    "lastUpdate": "Last updated at",
+    "email": "Email",
+    "date": "Date",
+    "finishTransaction": "Finished transactions",
+    "address": "Address",
+    "serviceCommission": "Service commission",
+    "networkCommission": "Network commission",
+    "ip": "IP",
+    "location": "Location"
+  },
+  "tabs": {
+    "invoiceLink": "Invoice Link",
+    "donationL": "Donation",
+    "subscriptions": "Subscriptions",
+    "posTerminal": "POS Terminal Link",
+    "massPayout": "Mass Payouts",
+    "payments": "Payments",
+    "conversions": "Conversions",
+    "withdrawals": "Withdrawals",
+    "paymentStatistics": "Payment Statistics",
+    "currencyStatistics": "Currency Statistics",
+    "dashboard": "Dashboard",
+    "referralLink": "Referral Links",
+    "withdrawalHistory": "Withdrawal History",
+    "general": "General",
+    "autoConvert": "Auto Convert",
+    "coinSettings": "Coin Settings",
+    "security": "Security",
+    "shops": "Shops"
   }
 }

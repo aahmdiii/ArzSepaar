@@ -13,7 +13,7 @@ const ArrowIcon = (props: object) => (
   </SvgIcon>
 );
 
-const ZionSelect: FC<ISelectBox> = ({ options, value, callback }) => {
+const ZionSelect: FC<ISelectBox> = ({ options, value, callback, isDisable = false }) => {
   return (
     <Box minWidth={'200px'}>
       <FormControl fullWidth>
@@ -24,6 +24,7 @@ const ZionSelect: FC<ISelectBox> = ({ options, value, callback }) => {
           onChange={(e) => callback((e.target as HTMLInputElement).value)}
           displayEmpty
           MenuProps={MenuProps}
+          disabled={isDisable}
         >
           {options.map((option: IOptionItem) => (
             <MenuItems key={option.value} value={option.value}>

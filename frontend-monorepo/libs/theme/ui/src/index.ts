@@ -20,7 +20,7 @@ import TableRowsLoader from './lib/table-skeleton';
 import ThreePoints from './lib/more-menu';
 import MoreMenu from './lib/more-menu';
 import Back from './lib/back';
-
+import Charts from './lib/charts';
 export {
   MuiTheme,
   WidgetCard,
@@ -43,5 +43,6 @@ export {
   TableRowsLoader,
   ThreePoints,
   MoreMenu,
-  Back
+  Back,
+  Charts
 };

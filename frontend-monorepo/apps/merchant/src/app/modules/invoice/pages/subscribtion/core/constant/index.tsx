@@ -1,0 +1,169 @@
+import {IHeaderCell} from '@merchant/src/core/models/TableModel';
+
+export const tableSubscriptionsHeader = [
+  {
+    id: '1',
+    label: 'Invoice ID',
+    textAlign: 'center',
+  },
+  {
+    id: '2',
+    label: 'Order ID',
+    textAlign: 'center',
+  },
+  {
+    id: '3',
+    label: 'Description',
+    textAlign: 'center',
+  },
+  {
+    id: '4',
+    label: 'Price',
+    textAlign: 'center',
+  },
+  {
+    id: '4',
+    label: 'Users',
+    textAlign: 'center',
+  },
+  {
+    id: '4',
+    label: 'Freq',
+    textAlign: 'center',
+  },
+  {
+    id: '4',
+    label: 'Status',
+    textAlign: 'center',
+  },
+  {
+    id: '4',
+    label: 'Action',
+    textAlign: 'center',
+  }
+]
+
+
+export const tableSubscriptionsItem = [
+  {
+    invoiceId: 'string',
+    orderId: 'string',
+    users: 'str',
+    description: 'string',
+    price: 'string',
+    freq: 'string',
+    status: 'string',
+  }
+]
+
+
+export const payCurrency = [
+  {
+    value: '1',
+    label: 'All currencies'
+  }
+]
+
+export const itemListLabel = [
+  {
+    label: 'analytics.subscription.invoiceId',
+    value: 'invoice'
+  },
+  {
+    label: 'analytics.subscription.orderId',
+    value: 'order'
+  },
+  {
+    label: 'analytics.subscription.descriptionTitle',
+    value: 'description'
+  },
+  {
+    label: 'analytics.subscription.payCurrency',
+    value: 'pay'
+  },
+  {
+    label: 'analytics.subscription.priceUsd',
+    value: 'price'
+  },
+  {
+    label: 'analytics.subscription.frequency',
+    value: 'frequency'
+  },
+  {
+    label: 'analytics.subscription.users',
+    value: 'users'
+  },
+  {
+    label: 'global.status',
+    value: 'status'
+  },
+  {
+    label: 'analytics.subscription.startAt',
+    value: 'started'
+  },
+]
+
+
+export const headerList:IHeaderCell[] = []
+export const itemListTable = [
+  {
+    email: 'email@dmeo.com',
+    status: 'Accepted',
+    statusSub: 'Unsubscription'
+  },
+  {
+    email: 'email@dmeo.com',
+    status: 'Accepted',
+    statusSub: 'Unsubscription'
+  },
+  {
+    email: 'email@dmeo.com',
+    status: 'Accepted',
+    statusSub: 'Unsubscription'
+  },
+  {
+    email: 'email@dmeo.com',
+    status: 'Accepted',
+    statusSub: 'Unsubscription'
+  },
+  {
+    email: 'email@dmeo.com',
+    status: 'Accepted',
+    statusSub: 'Unsubscription'
+  },
+  {
+    email: 'email@dmeo.com',
+    status: 'Accepted',
+    statusSub: 'Unsubscription'
+  },
+  {
+    email: 'email@dmeo.com',
+    status: 'Accepted',
+    statusSub: 'Unsubscription'
+  },
+  {
+    email: 'email@dmeo.com',
+    status: 'Accepted',
+    statusSub: 'Unsubscription'
+  },
+  {
+    email: 'email@dmeo.com',
+    status: 'Accepted',
+    statusSub: 'Unsubscription'
+  },
+  {
+    email: 'email@dmeo.com',
+    status: 'Accepted',
+    statusSub: 'Unsubscription'
+  },
+  {
+    email: 'email@dmeo.com',
+    status: 'Accepted',
+    statusSub: 'Unsubscription'
+  },
+  {
+    email: 'email@dmeo.com',
+    status: 'Accepted',
+    statusSub: 'Unsubscription'
+  },
+]
