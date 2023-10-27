@@ -1,11 +1,12 @@
 import copy
 
+from django.shortcuts import get_object_or_404
 from ipware import get_client_ip
 from rest_framework.permissions import BasePermission, DjangoModelPermissions
 from rest_framework.request import Request
 from rest_framework.views import APIView
 
-from backend.srvs.gateway.api.models import User
+from backend.srvs.gateway.api.models import Member, Shop, User
 from backend.srvs.gateway.api.settings import ALLOWED_IP_LIST
 
 
@@ -41,6 +42,53 @@ class WithOTPPermission(BasePermission):
         return is_verified
 
 
+class IsOwnerOrMemberPermission(BasePermission):
+    message = "This action needs owner or a valid member permission. Permission denied."
+    views_map = {
+        "invoices": ["invoice", "donation", "pos link", "subscription"],
+        "payments": ["payment", "conversion", "withdrawal"],
+        # TODO: add SelfTokenViewSet to views
+        "api_keys": [],
+        "balances": ["deposit", "affiliate referral"],
+        "shop_settings": ["referral link", "shop ip", "shop wallet", "shop currency"],
+    }
+
+    def has_permission(self, request: Request, view: APIView) -> bool:
+        user = request.user
+        shop_id = view.kwargs.get("shop_pk")
+
+        shop: Shop = get_object_or_404(Shop, pk=shop_id)
+        if shop.owner == user:
+            return True
+
+        membership = Member.objects.filter(shop=shop, user=user).first()
+        if not membership:
+            return False
+
+        category = self.get_view_category(view)
+        if not category:
+            return False
+
+        category_permission = getattr(membership, category)
+        if category_permission == Member.PermissionType.CHANGE:
+            return True
+        elif category_permission == Member.PermissionType.VIEW and request.method == "GET":
+            return True
+
+        return False
+
+    def has_object_permission(self, request, view, obj):
+        return self.has_permission(request, view)
+
+    def get_view_category(self, view, *args, **kwargs):
+        view_name = view.get_view_name().lower()
+
+        for category, views in self.views_map.items():
+            if any(view_key in view_name for view_key in views):
+                return category
+        return None
+
+      
 class WithKYCPermission(BasePermission):
     message = "This action needs to have a validated KYC. Invalid KYC."
 

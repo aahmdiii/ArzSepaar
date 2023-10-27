@@ -84,6 +84,7 @@ from backend.srvs.gateway.api.models import (
 from backend.srvs.gateway.api.permissions import (
     AllowedIpList,
     CustomDjangoModelPermission,
+    IsOwnerOrMemberPermission,
     WithKYCPermission,
     WithOTPPermission,
     WithPasswordPermission,
@@ -1312,7 +1313,7 @@ class SelfShopViewSet(
         ListModelMixin,
         GenericViewSet,
     ):
-        permission_classes = [IsAuthenticated]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
         serializer_class = SelfMemberSerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
         ordering_fields = ["created_at"]
@@ -1338,7 +1339,7 @@ class SelfShopViewSet(
         ListModelMixin,
         GenericViewSet,
     ):
-        permission_classes = [IsAuthenticated]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
         serializer_class = SelfDonationLinkSerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
         ordering_fields = ["created_at"]
@@ -1357,7 +1358,7 @@ class SelfShopViewSet(
         ListModelMixin,
         GenericViewSet,
     ):
-        permission_classes = [IsAuthenticated]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
         serializer_class = SelfPosLinkSerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
         ordering_fields = ["created_at"]
@@ -1376,7 +1377,7 @@ class SelfShopViewSet(
         ListModelMixin,
         GenericViewSet,
     ):
-        permission_classes = [IsAuthenticated]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
         serializer_class = SelfSubscriptionSerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
         ordering_fields = ["created_at"]
@@ -1411,7 +1412,7 @@ class SelfShopViewSet(
             return Response(status=HTTP_201_CREATED, data=result_serializer.data)
 
     class SelfDailyCurrenciesDepositViewSet(ListModelMixin, GenericViewSet):
-        permission_classes = [IsAuthenticated]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
         throttle_scope = "self"
         serializer_class = SelfDailyDepositCurrencySerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
@@ -1438,7 +1439,7 @@ class SelfShopViewSet(
             return self.get_paginated_response(result_serializer.data)
 
     class SelfDailyDepositViewSet(ListModelMixin, GenericViewSet):
-        permission_classes = [IsAuthenticated]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
         throttle_scope = "self"
         serializer_class = SelfPeriodicallyDepositSerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
@@ -1454,7 +1455,7 @@ class SelfShopViewSet(
             return DailyDepositViewTable.objects.filter(shop=shop)
 
     class SelfMonthlyDepositViewSet(ListModelMixin, GenericViewSet):
-        permission_classes = [IsAuthenticated]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
         throttle_scope = "self"
         serializer_class = SelfPeriodicallyDepositSerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
@@ -1470,7 +1471,7 @@ class SelfShopViewSet(
             return MonthlyDepositViewTable.objects.filter(shop=shop)
 
     class SelfDailyAffiliateDepositViewSet(ListModelMixin, GenericViewSet):
-        permission_classes = [IsAuthenticated]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
         throttle_scope = "self"
         serializer_class = SelfDailyAffiliateDepositSerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
@@ -1489,7 +1490,7 @@ class SelfShopViewSet(
             return AffiliateDepositsViewTable.objects.filter(shop=shop)
 
     class SelfAffiliateReferralViewSet(ListModelMixin, GenericViewSet):
-        permission_classes = [IsAuthenticated]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
         throttle_scope = "self"
         serializer_class = SelfAffiliateReferralSerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
@@ -1506,7 +1507,7 @@ class SelfShopViewSet(
             return AffiliateReferralViewTable.objects.filter(shop=shop)
 
     class SelfPaymentsViewSet(ListModelMixin, GenericViewSet):
-        permission_classes = [IsAuthenticated]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
         throttle_scope = "self"
         serializer_class = SelfPaymentSerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
@@ -1530,7 +1531,7 @@ class SelfShopViewSet(
             return Payment.objects.filter(preliminary_transaction__shop=shop)
 
     class SelfInvoicesViewSet(ListModelMixin, GenericViewSet):
-        permission_classes = [IsAuthenticated]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
         throttle_scope = "self"
         serializer_class = SelfInvoiceSerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
@@ -1548,7 +1549,7 @@ class SelfShopViewSet(
             return Invoice.objects.filter(shop=shop)
 
     class SelfConversionsViewSet(ListModelMixin, GenericViewSet):
-        permission_classes = [IsAuthenticated]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
         throttle_scope = "self"
         serializer_class = SelfConversionSerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
@@ -1567,7 +1568,7 @@ class SelfShopViewSet(
             return Conversion.objects.filter(preliminary_transaction__shop=shop)
 
     class SelfWithdrawalsViewSet(ListModelMixin, GenericViewSet):
-        permission_classes = [IsAuthenticated]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
         throttle_scope = "self"
         serializer_class = SelfWithdrawalSerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
@@ -1589,7 +1590,7 @@ class SelfShopViewSet(
             )
 
     class SelfAffiliateWithdrawalsViewSet(ListModelMixin, GenericViewSet):
-        permission_classes = [IsAuthenticated]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
         throttle_scope = "self"
         serializer_class = SelfWithdrawalSerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
@@ -1616,7 +1617,7 @@ class SelfShopViewSet(
         DestroyModelMixin,
         GenericViewSet,
     ):
-        permission_classes = [IsAuthenticated]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
         throttle_scope = "self"
         serializer_class = SelfReferralLinkSerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
@@ -1637,7 +1638,7 @@ class SelfShopViewSet(
             return Response(status=HTTP_204_NO_CONTENT)
 
     class SelfShopCurrencyViewSet(ListModelMixin, UpdateModelMixin, GenericViewSet):
-        permission_classes = [IsAuthenticated]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
         throttle_scope = "self"
         serializer_class = SelfShopCurrencySerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
@@ -1651,6 +1652,8 @@ class SelfShopViewSet(
             return ShopCurrency.objects.filter(shop=shop)
 
     class SelfShopWalletViewSet(ModelViewSet):
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
+        throttle_scope = "self"
         serializer_class = SelfShopWalletSerializer
         filter_backends = [DjangoFilterBackend]
         filterset_fields = {
@@ -1658,10 +1661,10 @@ class SelfShopViewSet(
             "status": ["exact"],
             "created_at": ["gt", "lt"],
         }
-        permission_classes = [IsAuthenticated]
+        ordering_fields = ["created_at"]
 
         def get_permissions(self) -> list[BasePermission]:
-            permission_classes = [IsAuthenticated]
+            permission_classes: list = self.permission_classes
             if (self.action == "create") or (self.action == "update"):
                 permission_classes.append(WithOTPPermission)
 
@@ -1674,6 +1677,8 @@ class SelfShopViewSet(
             return ShopWallet.objects.filter(shop=shop)
 
     class SelfShopIPViewSet(ModelViewSet):
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
+        throttle_scope = "self"
         serializer_class = SelfShopIPSerializer
         filter_backends = [DjangoFilterBackend]
         filterset_fields = {
@@ -1681,10 +1686,9 @@ class SelfShopViewSet(
             "status": ["exact"],
             "created_at": ["gt", "lt"],
         }
-        permission_classes = [IsAuthenticated]
 
         def get_permissions(self) -> list[BasePermission]:
-            permission_classes = [IsAuthenticated]
+            permission_classes: list = self.permission_classes
             if (self.action == "create") or (self.action == "update"):
                 permission_classes.append(WithOTPPermission)
 
