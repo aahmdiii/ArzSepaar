@@ -41,6 +41,15 @@ class WithOTPPermission(BasePermission):
         return is_verified
 
 
+class WithKYCPermission(BasePermission):
+    message = "This action needs to have a validated KYC. Invalid KYC."
+
+    def has_permission(self, request: Request, view: APIView) -> bool:
+        user: User = User.objects.get(id=request.user.id)
+        is_verified = user.kyc_accepted_at is not None
+        return is_verified
+
+
 class CustomDjangoModelPermission(DjangoModelPermissions):
     def __init__(self) -> None:
         self.perms_map = copy.deepcopy(self.perms_map)

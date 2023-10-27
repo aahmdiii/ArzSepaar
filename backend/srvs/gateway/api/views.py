@@ -3,7 +3,6 @@ from django.core.management import call_command
 from django.db import IntegrityError
 from django.db.models import (
     QuerySet,
-    Q,
 )
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404
@@ -85,6 +84,7 @@ from backend.srvs.gateway.api.models import (
 from backend.srvs.gateway.api.permissions import (
     AllowedIpList,
     CustomDjangoModelPermission,
+    WithKYCPermission,
     WithOTPPermission,
     WithPasswordPermission,
 )
@@ -1097,9 +1097,10 @@ class SelfShopViewSet(
     @action(
         methods=["post"],
         detail=True,
+        serializer_class=SelfShopGenerateWithdrawalSerializer,
         url_path="generate-withdraw",
         ordering_fields=["created_at"],
-        serializer_class=SelfShopGenerateWithdrawalSerializer,
+        permission_classes=[IsAuthenticated, WithKYCPermission, WithOTPPermission],
     )
     def generate_withdraw(self, request: Request, pk=None) -> Response:
         shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
@@ -1133,9 +1134,15 @@ class SelfShopViewSet(
         serializer_class=SelfShopGenerateAffiliateWithdrawalSerializer,
         url_path="generate-affiliate-withdraw",
         ordering_fields=["created_at"],
+        permission_classes=[IsAuthenticated, WithKYCPermission, WithOTPPermission],
     )
     def generate_affiliate_withdraw(self, request: Request, pk=None) -> Response:
         shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
+
+        client_ip, _ = get_client_ip(request)
+        if (not client_ip) or (not shop.verify_ip(client_ip)):
+            raise InvalidIPException
+
         serializer = self.serializer_class(data=request.data)
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
