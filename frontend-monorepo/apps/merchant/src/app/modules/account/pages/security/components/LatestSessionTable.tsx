@@ -5,7 +5,7 @@ import TableCell from '@mui/material/TableCell';
 import {headerTableSecurity, latestSessions} from '@merchant/src/app/modules/account/pages/security/constant';
 import Typography from '@mui/material/Typography';
 
-const LatestSessionTable:FC<any> = () => {
+const LatestSessionTable:FC = () => {
   return (
     <>
       <TableList headerCells={headerTableSecurity}>

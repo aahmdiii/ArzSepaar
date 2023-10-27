@@ -19,8 +19,14 @@ import LogoutIcon from '@new-zion/assets/svg/logout-outline.svg';
 import SidebarMenuItem from './SidebarMenuItem';
 import {useTranslation} from 'react-i18next';
 import {useNavigate} from 'react-router-dom';
+import {INavItem} from './model';
 
-const Sidebar:FC<any> = ({ sidebarBottom, sidebarTop }) => {
+
+export interface ISidebar {
+  sidebarBottom?: INavItem[],
+  sidebarTop: INavItem[],
+}
+const Sidebar:FC<ISidebar> = ({ sidebarBottom, sidebarTop }) => {
   const history = useNavigate();
   const {t} = useTranslation();
   const shop = {
