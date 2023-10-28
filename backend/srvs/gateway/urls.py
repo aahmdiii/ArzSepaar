@@ -34,6 +34,7 @@ from backend.srvs.gateway.api.views import (
     SupportNetworkViewSet,
     SupportPaymentViewSet,
     SupportReferralLinkViewSet,
+    SupportSessionViewSet,
     SupportShopCurrencyViewSet,
     SupportShopIPViewSet,
     SupportShopTokenViewSet,
@@ -135,6 +136,7 @@ shop_router.register(r"shops-wallets", SelfShopViewSet.SelfShopWalletViewSet, ba
 shop_router.register(r"shops-ips", SelfShopViewSet.SelfShopIPViewSet, basename="self_shops_ips")
 
 support_router.register("users", SupportUserViewSet, basename="support_users")
+support_router.register("sessions", SupportSessionViewSet, basename="support_sessions")
 support_router.register("shops", SupportShopViewSet, basename="support_shops")
 support_router.register("ips", SupportShopIPViewSet, basename="support_ips")
 support_router.register("wallets", SupportShopWalletViewSet, basename="support_wallets")

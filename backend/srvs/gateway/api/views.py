@@ -1762,6 +1762,20 @@ class SupportUserViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
         return Response(status=HTTP_200_OK)
 
 
+class SupportSessionViewSet(ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+    throttle_scope = "support"
+    queryset = Session.objects.all()
+    serializer_class = SessionSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "created_at": ["gt", "lt"],
+        "user": ["exact"],
+        "user__email": ["icontains"],
+    }
+    ordering_fields = ["created_at"]
+
+
 class SupportShopIPViewSet(ModelViewSet):
     permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
     throttle_scope = "support"
