@@ -7,6 +7,7 @@ import {TableRowsLoader, TableList, MoreMenu} from '@new-zion/theme-ui';
 import {IUserList} from '../model';
 import moment from 'moment/moment';
 import {headerTable, headerTableMobile, moreList} from '../constant';
+import Box from '@mui/material/Box';
 
 export type Props = {
   list?: IUserList[]
@@ -14,7 +15,6 @@ export type Props = {
 const TableSection: FC<Props> = ({list}) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
-  console.log(list);
   const validateString = (text: string) => {
     if (text && text !== ''
     ) {
@@ -48,13 +48,13 @@ const TableSection: FC<Props> = ({list}) => {
             </TableCell>
             <TableCell align="center" size="small" sx={{display: isMobile ? 'none' : 'table-cell'}}>
               {isMobile ? (
-                <span>
+                <Box>
                   {moment.utc(new Date(item.date_joined).toISOString()).format('D MMM YYYY')}
-                </span>
+                </Box>
               ) : (
-                <span>
+                <Box>
                   {moment.utc(new Date(item.date_joined).toISOString()).format('D MMM YYYY, hh:mma')}
-                </span>
+                </Box>
               )}
             </TableCell>
             <TableCell align="center" size="small">

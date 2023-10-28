@@ -11,11 +11,11 @@ const ShopsRoutes = () => {
     <Routes>
       <Route>
         <Route element={<ShopContainer/>}>
-          <Route path="/" element={<Shops />} />
-          <Route path="/details" element={<Details />} />
-          <Route path="/api-keys" element={<APIKeys />} />
-          <Route path="/wallets" element={<Wallets />} />
-          <Route path="/ips" element={<Ips />} />
+          <Route path="/" element={<Shops/>}/>
+          <Route path="/details/:shopId" element={<Details/>}/>
+          <Route path="/api-keys" element={<APIKeys/>}/>
+          <Route path="/wallets" element={<Wallets/>}/>
+          <Route path="/ips" element={<Ips/>}/>
         </Route>
       </Route>
     </Routes>

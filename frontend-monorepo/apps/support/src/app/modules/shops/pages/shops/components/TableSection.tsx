@@ -4,10 +4,15 @@ import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {useTheme} from '@mui/material/styles';
 import {TableRowsLoader, TableList, MoreMenu} from '@new-zion/theme-ui';
-import {headerTable, headerTableMobile, moreList} from '../../../core/constant';
-import {IListShops} from '../../../core/model';
+import {headerTable, moreList} from '../../../core/constant';
+import {IShopsList} from '../../../core/model';
+import moment from 'moment';
+import Box from '@mui/material/Box';
 
-const TableSection: FC<IListShops> = ({listShops}) => {
+export type List = {
+  listShops?: IShopsList[],
+}
+const TableSection: FC<List> = ({listShops}) => {
 
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
@@ -18,38 +23,34 @@ const TableSection: FC<IListShops> = ({listShops}) => {
     return '-';
   };
   const dataTableLabel = () => {
-    if (isMobile) {
-      return headerTableMobile;
-    }
     return headerTable;
   };
 
   return (
     <TableList headerCells={dataTableLabel()}>
       {listShops ? (
-        listShops.map((item: any) => (
+        listShops.map((item) => (
           <TableRow key={item.id}>
             <TableCell align="center" size="small">
-              {validateString(item.a)}
+              {validateString(item.name)}
             </TableCell>
             <TableCell align="center" size="small">
-              {validateString(item.b)}
+              {item.active ? 'active' : 'Inactive'}
             </TableCell>
             <TableCell align="center" size="small">
-              {validateString(item.c)}
-            </TableCell>
-            <TableCell align="center" size="small" sx={{display: isMobile ? 'none' : 'table-cell'}}>
-              {validateString(item.d)}
+              <Box>
+                {moment.utc(new Date(item.created_at).toISOString()).format('D MMM YYYY, hh:mma')}
+              </Box>
             </TableCell>
             <TableCell align="center" size="small">
-              <MoreMenu list={moreList}/>
+              <MoreMenu list={moreList} id={item.id}/>
             </TableCell>
           </TableRow>
         ))
       ) : isMobile ? (
         <TableRowsLoader rowsNum={10} column={4}/>
       ) : (
-        <TableRowsLoader rowsNum={10} column={5}/>
+        <TableRowsLoader rowsNum={10} column={4}/>
       )}
     </TableList>
   );

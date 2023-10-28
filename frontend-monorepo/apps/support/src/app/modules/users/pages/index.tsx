@@ -2,7 +2,7 @@ import {ZionBaseCard} from '@new-zion/theme-ui';
 import FilterSection from '../core/components/FilterSection';
 import TableSection from '../core/components/TableSection';
 import {usersApi} from '../core/service';
-import {useEffect, useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {IUserList} from '../core/model';
 import Pagination from '@mui/material/Pagination'
 import Stack from '@mui/material/Stack'
@@ -27,7 +27,7 @@ const Users = () => {
       setPageCount(Math.ceil(data.data.count / 10));
     }
   }, [data]);
-  const handleChangePage = (newPage: any) => {
+  const handleChangePage = (event: React.ChangeEvent<unknown>, newPage: number) => {
     const limit = 10;
     const offset = (newPage - 1) * limit;
     getUsers({limit, offset});

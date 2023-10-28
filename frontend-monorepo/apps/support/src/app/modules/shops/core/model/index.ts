@@ -4,10 +4,6 @@ export interface IGridSection {
   children: ReactNode,
 }
 
-export interface IListShops {
-  listShops: any,
-}
-
 export interface IListAPIKey {
   listAPIKey: any,
 }
@@ -22,4 +18,11 @@ export interface IListIPs {
 
 export interface IListCommission {
   list: any,
+}
+
+export interface IShopsList {
+  name: string,
+  created_at: string,
+  active: string,
+  id: number,
 }
