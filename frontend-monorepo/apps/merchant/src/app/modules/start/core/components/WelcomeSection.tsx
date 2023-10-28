@@ -1,7 +1,7 @@
 import { WarningBox } from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import CryptoItems from '@merchant/src/app/modules/start/core/components/CryptoItems';
+import CryptoItems from '@merchant/app/modules/start/core/components/CryptoItems';
 import React, { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 

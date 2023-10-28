@@ -1,7 +1,7 @@
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import React, { FC } from 'react';
-import { FeatureContainerMain } from '@merchant/src/app/modules/start/core/style';
+import { FeatureContainerMain } from '@merchant/app/modules/start/core/style';
 import { useTranslation } from 'react-i18next';
 
 export interface IFeatureContainer {

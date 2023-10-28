@@ -1,5 +1,5 @@
 import React, {FC, useState} from 'react';
-import HeaderSection from '@merchant/src/app/modules/analytics/core/component/HeaderSection';
+import HeaderSection from '@merchant/app/modules/analytics/core/component/HeaderSection';
 import {Outlet, useLocation, useNavigate} from 'react-router-dom';
 import {ZionBaseCard, ZionTab} from '@new-zion/theme-ui';
 import Divider from '@mui/material/Divider';

@@ -1,6 +1,7 @@
 import CssBaseline from '@mui/material/CssBaseline';
 import { ThemeProvider } from '@mui/material/styles';
 import type { Preview } from '@storybook/react';
+import Box from '@mui/material/Box';
 import theme from '../src/config';
 
 const preview: Preview = {
@@ -12,15 +13,20 @@ const preview: Preview = {
         date: /Date$/,
       },
     },
-
-
   },
   decorators: [
     // eslint-disable-next-line @typescript-eslint/naming-convention
     (Story) => (
       <ThemeProvider theme={theme}>
         <CssBaseline />
-        <Story />
+        <Box
+          minWidth={'500px'}
+          display={'flex'}
+          justifyContent={'center'}
+          alignItems={'center'}
+        >
+          <Story />
+        </Box>
       </ThemeProvider>
     ),
   ],

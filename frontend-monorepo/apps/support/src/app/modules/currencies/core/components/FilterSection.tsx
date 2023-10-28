@@ -1,30 +1,29 @@
-import {FC} from 'react';
-import {FilterContainer} from '@new-zion/theme-ui';
-import Grid from '@mui/material/Grid'
+import { FC } from 'react';
+import { FilterContainer } from '@new-zion/theme-ui';
+import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
-import {IGridSection} from '../model';
+import { IGridSection } from '../model';
 
-
-export const GridSection: FC<IGridSection> = ({children}) => {
+export const GridSection: FC<IGridSection> = ({ children }) => {
   return (
-    <Grid xs={12} xl={4}>
+    <Grid item xs={12} xl={4}>
       {children}
     </Grid>
   );
-}
+};
 const FilterSection = () => {
   return (
-    <FilterContainer fileName='currency' isExport={false}>
+    <FilterContainer fileName="currency" isExport={false}>
       <Grid container gap={1}>
         <GridSection>
-          <TextField placeholder="name"/>
+          <TextField placeholder="name" />
         </GridSection>
-        <Grid xs={7} xl={3}>
-          <TextField placeholder="date picker"/>
+        <Grid item xs={7} xl={3}>
+          <TextField placeholder="date picker" />
         </Grid>
       </Grid>
     </FilterContainer>
   );
-}
+};
 
 export default FilterSection;

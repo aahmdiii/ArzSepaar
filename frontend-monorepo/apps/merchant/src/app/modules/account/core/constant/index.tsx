@@ -1,4 +1,4 @@
-import {IListTabsItem} from '@merchant/src/app/modules/account/core/model';
+import {IListTabsItem} from '@merchant/app/modules/account/core/model';
 
 export const listTabsItem:IListTabsItem[] = [
   {

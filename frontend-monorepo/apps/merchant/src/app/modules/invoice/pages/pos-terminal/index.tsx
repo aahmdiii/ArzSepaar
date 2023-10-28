@@ -7,7 +7,7 @@ import CopyIcon from '@new-zion/assets/svg/copyMini.svg';
 import {toast} from 'react-toastify';
 import Button from '@mui/material/Button';
 import RadioGroup from '@mui/material/RadioGroup';
-import {FormControlLabelPaymentTab} from '@merchant/src/app/modules/settings/pages/payments/core/style';
+import {FormControlLabelPaymentTab} from '@merchant/app/modules/settings/pages/payments/core/style';
 import Radio from '@mui/material/Radio';
 import FormControl from '@mui/material/FormControl';
 import InputLabel from '@mui/material/InputLabel';

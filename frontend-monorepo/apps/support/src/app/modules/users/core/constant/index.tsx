@@ -9,8 +9,8 @@ export const headerTable: IHeaderCell[] = [
   {id: 'email', label: 'Last name', textAlign: 'center'},
   {id: 'fullName', label: 'Email', textAlign: 'center'},
   {id: 'partnerStatus', label: 'Status', textAlign: 'center'},
-  {id: 'partnerStatus', label: 'Date joined', textAlign: 'center'},
-  {id: 'partnerStatus', label: 'View', textAlign: 'center'},
+  {id: 'partnerStatus1', label: 'Date joined', textAlign: 'center'},
+  {id: 'partnerStatus2', label: 'View', textAlign: 'center'},
 ];
 
 export const headerTableMobile: IHeaderCell[] = [

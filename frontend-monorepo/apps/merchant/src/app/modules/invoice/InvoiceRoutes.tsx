@@ -1,13 +1,13 @@
 import {Navigate, Route, Routes} from 'react-router-dom';
 import InvoiceTools from './pages';
-import Donation from '@merchant/src/app/modules/invoice/pages/donation';
-import Payments from '@merchant/src/app/modules/invoice/pages/payments';
-import Subscriptions from '@merchant/src/app/modules/invoice/pages/subscribtion';
-import InvoiceLink from '@merchant/src/app/modules/invoice/pages/invoice-link';
-import PosTerminal from '@merchant/src/app/modules/invoice/pages/pos-terminal';
-import MassPayouts from '@merchant/src/app/modules/invoice/pages/mass-payouts';
-import NewSubscription from '@merchant/src/app/modules/invoice/pages/subscribtion/components/NewSubscription';
-import NewMassPayouts from '@merchant/src/app/modules/invoice/pages/mass-payouts/core/components/NewMassPayouts';
+import Donation from '@merchant/app/modules/invoice/pages/donation';
+import Payments from '@merchant/app/modules/invoice/pages/payments';
+import Subscriptions from '@merchant/app/modules/invoice/pages/subscribtion';
+import InvoiceLink from '@merchant/app/modules/invoice/pages/invoice-link';
+import PosTerminal from '@merchant/app/modules/invoice/pages/pos-terminal';
+import MassPayouts from '@merchant/app/modules/invoice/pages/mass-payouts';
+import NewSubscription from '@merchant/app/modules/invoice/pages/subscribtion/components/NewSubscription';
+import NewMassPayouts from '@merchant/app/modules/invoice/pages/mass-payouts/core/components/NewMassPayouts';
 
 const InvoiceRoutes = ()=> {
   return (

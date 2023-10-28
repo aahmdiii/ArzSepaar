@@ -1,6 +1,6 @@
 import {ZionBaseCard} from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
-import {BoxLearQuestion} from '@merchant/src/app/modules/start/core/style';
+import {BoxLearQuestion} from '@merchant/app/modules/start/core/style';
 import Button from '@mui/material/Button';
 import React from 'react';
 import {useTranslation} from 'react-i18next';

@@ -1,4 +1,4 @@
-import {IHeaderCell} from '@merchant/src/core/models/TableModel';
+import {IHeaderCell} from '@merchant/core/models/TableModel';
 import {IReferralTableRow} from '../model/index';
 
 export const headerTableSecurity:IHeaderCell[] = [
@@ -23,7 +23,7 @@ export const headerTableSecurity:IHeaderCell[] = [
     textAlign: 'center',
   },
   {
-    id: '4',
+    id: '5',
     label: 'Action',
     textAlign: 'center',
   },

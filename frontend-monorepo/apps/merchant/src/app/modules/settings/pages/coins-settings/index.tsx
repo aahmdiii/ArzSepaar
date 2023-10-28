@@ -1,9 +1,9 @@
 import {FC} from 'react';
 import {ZionBaseCard} from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
-import {currencyList} from '@merchant/src/app/modules/settings/pages/coins-settings/core/constant';
+import {currencyList} from '@merchant/app/modules/settings/pages/coins-settings/core/constant';
 import WidgetCoinSetting
-  from '@merchant/src/app/modules/settings/pages/coins-settings/core/components/WidgetCoinSetting';
+  from '@merchant/app/modules/settings/pages/coins-settings/core/components/WidgetCoinSetting';
 import {useTranslation} from 'react-i18next';
 
 const CoinsSettings:FC = ()  => {

@@ -1,7 +1,7 @@
 import Box from '@mui/material/Box';
-import {HeaderPage} from '@merchant/src/app/modules/wallet/core/components/HeaderPage';
-import BalanceDescription from '@merchant/src/app/modules/wallet/core/components/BalanceDescription';
-import BalanceDetailTable from '@merchant/src/app/modules/wallet/core/components/BalanceDetailTable';
+import {HeaderPage} from '@merchant/app/modules/wallet/core/components/HeaderPage';
+import BalanceDescription from '@merchant/app/modules/wallet/core/components/BalanceDescription';
+import BalanceDetailTable from '@merchant/app/modules/wallet/core/components/BalanceDetailTable';
 import {rows} from '../core/constant';
 
 const Wallet = () => {

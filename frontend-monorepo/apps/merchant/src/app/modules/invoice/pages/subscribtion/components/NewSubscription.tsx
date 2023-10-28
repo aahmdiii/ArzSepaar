@@ -6,10 +6,10 @@ import Typography from '@mui/material/Typography';
 import Divider from '@mui/material/Divider';
 import {ZionBaseCard, ZionCheckbox, ZionSelect} from '@new-zion/theme-ui';
 import TextField from '@mui/material/TextField';
-import {payCurrency} from '@merchant/src/app/modules/invoice/pages/subscribtion/core/constant';
+import {payCurrency} from '@merchant/app/modules/invoice/pages/subscribtion/core/constant';
 import Button from '@mui/material/Button';
 import {useNavigate} from 'react-router-dom';
-import SubscriptionTitle from '@merchant/src/app/modules/invoice/pages/subscribtion/components/SubscriptionTitle';
+import SubscriptionTitle from '@merchant/app/modules/invoice/pages/subscribtion/components/SubscriptionTitle';
 import {useTranslation} from 'react-i18next';
 
 export interface IFieldSubscription {

@@ -1,6 +1,6 @@
 import { Route, Routes } from 'react-router-dom';
-import Wallet from '@merchant/src/app/modules/wallet/pages';
-import Withdrawal from '@merchant/src/app/modules/wallet/pages/Withdrawal';
+import Wallet from '@merchant/app/modules/wallet/pages';
+import Withdrawal from '@merchant/app/modules/wallet/pages/Withdrawal';
 
 const WalletRoutes = () => {
   return (

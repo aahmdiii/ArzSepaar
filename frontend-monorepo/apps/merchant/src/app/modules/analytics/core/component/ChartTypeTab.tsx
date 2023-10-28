@@ -12,12 +12,12 @@ const ChartTypeTab:FC = () => {
   return (
     <Box>
       <Box display="flex" gap={1}>
-        <ChartTypeTabBox display="flex" alignItems="center" chartType={location === 'bar'} onClick={() => navigate('/analytics/payment/bar')}>
+        <ChartTypeTabBox display="flex" alignItems="center" charttype={(location === 'bar').toString()} onClick={() => navigate('/analytics/payment/bar')}>
           <SvgContainer>
             <LineChart />
           </SvgContainer>
         </ChartTypeTabBox>
-        <ChartTypeTabBox  display="flex" alignItems="center" chartType={location === 'line'} onClick={() => navigate('/analytics/payment/line')}>
+        <ChartTypeTabBox  display="flex" alignItems="center" charttype={(location === 'line').toString()} onClick={() => navigate('/analytics/payment/line')}>
           <SvgContainer>
             <BarChart />
           </SvgContainer>

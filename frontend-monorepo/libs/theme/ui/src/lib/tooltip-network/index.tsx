@@ -1,12 +1,12 @@
 import { FC } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import { CurrencyInfo } from '@merchant/src/core/constant/currency-info';
 import { IToolTip } from './model';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import SvgIcon from '@mui/material/SvgIcon';
 import Divider from '@mui/material/Divider';
 import { styled } from '@mui/material/styles';
+import CurrencyInfo from '../../constant/currency-info';
 
 const TooltipDivider = styled(Divider)<IToolTip>(({ theme, data, index }) => ({
   backgroundColor: CurrencyInfo[data[index]?.currency]['color'],
@@ -54,4 +54,6 @@ const TooltipNetwork: FC<IToolTip> = ({ data, index }) => {
     </Box>
   );
 };
+
+TooltipNetwork.displayName = 'TooltipNetwork';
 export default TooltipNetwork;

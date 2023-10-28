@@ -1,8 +1,9 @@
-import {IHeaderCell} from '@merchant/src/core/models/TableModel';
+import {IHeaderCell} from '@merchant/core/models/TableModel';
 
 export const percentList = [
   {
     currency: 'BNB',
+    sum: 10000,
     percentage: 10,
   }
 ]

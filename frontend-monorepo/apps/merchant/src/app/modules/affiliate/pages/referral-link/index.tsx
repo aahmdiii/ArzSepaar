@@ -3,8 +3,8 @@ import {ZionBaseCard} from '@new-zion/theme-ui';
 import {useTranslation} from 'react-i18next';
 import ActionModal from './components/ActionModal';
 import CreateModal from './components/CreateModal';
-import TableReferral from '@merchant/src/app/modules/affiliate/pages/referral-link/components/TableReferral';
-import {referralTable} from '@merchant/src/app/modules/affiliate/pages/referral-link/core/constant';
+import TableReferral from '@merchant/app/modules/affiliate/pages/referral-link/components/TableReferral';
+import {referralTable} from '@merchant/app/modules/affiliate/pages/referral-link/core/constant';
 
 const ReferralLink:FC = () => {
   const { t } = useTranslation();

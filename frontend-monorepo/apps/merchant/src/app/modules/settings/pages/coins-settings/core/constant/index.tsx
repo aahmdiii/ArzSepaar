@@ -1,5 +1,5 @@
 import BNBIcon from '@new-zion/assets/svg/bnb.svg';
-import {ICurrencyCard} from '@merchant/src/app/modules/settings/pages/coins-settings/core/model';
+import {ICurrencyCard} from '@merchant/app/modules/settings/pages/coins-settings/core/model';
 
 export const currencyList: ICurrencyCard[] = [
   {

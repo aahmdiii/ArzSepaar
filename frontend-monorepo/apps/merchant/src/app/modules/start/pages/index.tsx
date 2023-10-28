@@ -1,18 +1,18 @@
 import React from 'react';
 import Box from '@mui/material/Box';
-import { featureCardItemsText } from '@merchant/src/core/constant/Start';
-import { FeatureContainer } from '@merchant/src/app/modules/start/core/components/FeatureContainer';
-import { FeatureBoxContainer } from '@merchant/src/app/modules/start/core/style';
-import { WelcomeSection } from '@merchant/src/app/modules/start/core/components/WelcomeSection';
-import { ContactSection } from '@merchant/src/app/modules/start/core/components/ContactSection';
-import { LearnSection } from '@merchant/src/app/modules/start/core/components/LearnSection';
-import { ApiDocSections } from '@merchant/src/app/modules/start/core/components/ApiDocSections';
+import { featureCardItemsText } from '@merchant/core/constant/Start';
+import { FeatureContainer } from '@merchant/app/modules/start/core/components/FeatureContainer';
+import { FeatureBoxContainer } from '@merchant/app/modules/start/core/style';
+import { WelcomeSection } from '@merchant/app/modules/start/core/components/WelcomeSection';
+import { ContactSection } from '@merchant/app/modules/start/core/components/ContactSection';
+import { LearnSection } from '@merchant/app/modules/start/core/components/LearnSection';
+import { ApiDocSections } from '@merchant/app/modules/start/core/components/ApiDocSections';
 
 export const FeatureCard = () => {
   return (
     <>
-      {featureCardItemsText.map((item) => (
-        <Box sx={{ width: { lg: '50%', md: '100%' } }}>
+      {featureCardItemsText.map((item,index) => (
+        <Box sx={{ width: { lg: '50%', md: '100%' } }} key={index}>
           <FeatureContainer
             imgAddress={item.img}
             answer={item.answer}

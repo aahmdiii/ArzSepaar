@@ -6,7 +6,7 @@ import SvgIcon from '@mui/material/SvgIcon';
 import EyeIcon from '@new-zion/assets/svg/eye.svg';
 import {tableSubscriptionsHeader, tableSubscriptionsItem} from '../core/constant';
 import ModalReadOnlySubscription
-  from '@merchant/src/app/modules/invoice/pages/subscribtion/components/ModalReadOnlySubscription';
+  from '@merchant/app/modules/invoice/pages/subscribtion/components/ModalReadOnlySubscription';
 
 const TableSubscriptions:FC = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);

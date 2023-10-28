@@ -11,7 +11,7 @@ import Pagination from '@mui/material/Pagination';
 import {
   incomeListHeaderTable,
   incomeListItems
-} from '@merchant/src/app/modules/affiliate/pages/dashboard/core/constant';
+} from '@merchant/app/modules/affiliate/pages/dashboard/core/constant';
 
 export interface IGridContainer {
   children: ReactNode,

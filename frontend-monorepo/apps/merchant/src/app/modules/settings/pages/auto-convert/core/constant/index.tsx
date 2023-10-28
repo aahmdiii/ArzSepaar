@@ -1,5 +1,5 @@
-import {IHeaderCell} from '@merchant/src/core/models/TableModel';
-import {ITableCommissionTableCell} from '@merchant/src/app/modules/settings/pages/payments/core/model';
+import {IHeaderCell} from '@merchant/core/models/TableModel';
+import {ITableCommissionTableCell} from '@merchant/app/modules/settings/pages/payments/core/model';
 import BNBLogo from '@new-zion/assets/svg/bnb.svg';
 import BNBIcon from '@new-zion/assets/svg/bnb.svg';
 import {ICurrencyItemBox} from '../model';

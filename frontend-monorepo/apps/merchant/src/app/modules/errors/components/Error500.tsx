@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import toAbsoluteUrl from '@merchant/src/core/helper/assetHelpers';
+import toAbsoluteUrl from '@merchant/core/helper/assetHelpers';
 
 const Error500 = ()=> {
   return (

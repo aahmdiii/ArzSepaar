@@ -5,7 +5,7 @@ import Divider from '@mui/material/Divider';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import {useTranslation} from 'react-i18next';
-import {ContentPage} from '@merchant/src/app/modules/wallet/core/style';
+import {ContentPage} from '@merchant/app/modules/wallet/core/style';
 import {useNavigate} from 'react-router-dom';
 import ArrowLeftIcon from '@new-zion/assets/svg/arrow-left.svg';
 import {ZionSelect} from '@new-zion/theme-ui';

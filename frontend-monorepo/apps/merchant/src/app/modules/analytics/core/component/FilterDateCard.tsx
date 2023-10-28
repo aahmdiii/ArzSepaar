@@ -1,5 +1,5 @@
 import React, { FC } from 'react';
-import { BoxFilterDate } from '@merchant/src/app/modules/analytics/core/style';
+import { BoxFilterDate } from '@merchant/app/modules/analytics/core/style';
 
 export interface IFilterDateCard {
   activeButton: boolean,
@@ -14,7 +14,7 @@ const FilterDateCard: FC<IFilterDateCard> = ({ activeButton, callback, label, va
   };
 
   return (
-    <BoxFilterDate paddingY={1} paddingX={4} active={activeButton} onClick={handleClick}>
+    <BoxFilterDate paddingY={1} paddingX={4} active={activeButton.toString()} onClick={handleClick}>
       {label}
     </BoxFilterDate>
   );

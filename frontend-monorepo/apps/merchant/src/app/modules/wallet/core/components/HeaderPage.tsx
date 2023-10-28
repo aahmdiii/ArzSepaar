@@ -7,7 +7,7 @@ import SvgIcon from '@mui/material/SvgIcon';
 import RightArrowIcon from '@new-zion/assets/svg/arrow-right.svg';
 import {useNavigate} from 'react-router-dom';
 import {useTranslation} from 'react-i18next';
-import {WalletWidgetContainer} from '@merchant/src/app/modules/wallet/core/style';
+import {WalletWidgetContainer} from '@merchant/app/modules/wallet/core/style';
 
 
 export interface IHeaderPage {

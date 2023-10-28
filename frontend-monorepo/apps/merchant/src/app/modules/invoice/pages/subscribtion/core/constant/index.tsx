@@ -1,4 +1,4 @@
-import {IHeaderCell} from '@merchant/src/core/models/TableModel';
+import {IHeaderCell} from '@merchant/core/models/TableModel';
 
 export const tableSubscriptionsHeader = [
   {
@@ -22,22 +22,22 @@ export const tableSubscriptionsHeader = [
     textAlign: 'center',
   },
   {
-    id: '4',
+    id: '5',
     label: 'Users',
     textAlign: 'center',
   },
   {
-    id: '4',
+    id: '6',
     label: 'Freq',
     textAlign: 'center',
   },
   {
-    id: '4',
+    id: '7',
     label: 'Status',
     textAlign: 'center',
   },
   {
-    id: '4',
+    id: '8',
     label: 'Action',
     textAlign: 'center',
   }

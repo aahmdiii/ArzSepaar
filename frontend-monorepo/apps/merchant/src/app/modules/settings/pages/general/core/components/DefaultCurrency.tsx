@@ -2,7 +2,7 @@ import {FC} from 'react';
 import Box from '@mui/material/Box';
 import {ZionBaseCard, ZionSelect} from '@new-zion/theme-ui';
 import {useTranslation} from 'react-i18next';
-import {optionData} from '@merchant/src/app/modules/settings/pages/general/core/constant';
+import {optionData} from '@merchant/app/modules/settings/pages/general/core/constant';
 
 
 const DefaultCurrency:FC = () => {

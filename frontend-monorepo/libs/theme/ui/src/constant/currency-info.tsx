@@ -13,61 +13,68 @@ import XRP from '@new-zion/assets/svg/xrp.svg';
 import USDCoin from '@new-zion/assets/svg/usdc.svg';
 import Zcash from '@new-zion/assets/svg/zec.svg';
 
-export const CurrencyInfo: any = {
-  'BTC': {
+interface CoinInfo {
+  color: string;
+  img: JSX.Element;
+}
+
+const CurrencyInfo: Record<string, CoinInfo> = {
+  BTC: {
     color: '#F7931A',
     img: <Bitcoin />,
   },
-  'BCH': {
+  BCH: {
     color: '#0AC18E',
     img: <BitcoinCash />,
   },
-  'BNB': {
+  BNB: {
     color: '#FBC132',
     img: <BNB />,
   },
-  'BUSDBEP20': {
+  BUSDBEP20: {
     color: '#F0B90B',
     img: <BinanceUSD />,
   },
-  'DASH': {
+  DASH: {
     color: '#008DE4',
     img: <Dash />,
   },
-  'DOGE': {
+  DOGE: {
     color: '#BA9F33',
     img: <Dogecoin />,
   },
-  'ETH': {
+  ETH: {
     color: '#C7C7C6',
     img: <Ethereum />,
   },
-  'LTC': {
+  LTC: {
     color: '#345D9D',
     img: <Litecoin />,
   },
-  'XMR': {
+  XMR: {
     color: '#FF6600',
     img: <Monero />,
   },
-  'XRP': {
+  XRP: {
     color: '#23292F',
     img: <XRP />,
   },
-  'TRX': {
+  TRX: {
     color: '#EB0029',
     img: <Tron />,
   },
-  'USDTERC20': {
+  USDTERC20: {
     color: '#26A17B',
     img: <Tether />,
   },
-  'USDCERC20': {
+  USDCERC20: {
     color: '#2675CA',
     img: <USDCoin />,
   },
-  'ZEC': {
+  ZEC: {
     color: '#E5AB24',
     img: <Zcash />,
   },
 };
+
+export default CurrencyInfo;

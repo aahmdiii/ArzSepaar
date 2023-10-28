@@ -9,7 +9,7 @@ import FilledInput from '@mui/material/FilledInput';
 import InputAdornment from '@mui/material/InputAdornment';
 import Button from '@mui/material/Button';
 import {optionData} from '../core/constant';
-import {IReferralModal} from '@merchant/src/app/modules/affiliate/pages/referral-link/core/model';
+import {IReferralModal} from '@merchant/app/modules/affiliate/pages/referral-link/core/model';
 import {useTranslation} from 'react-i18next';
 
 export interface ICreateModal extends IReferralModal {

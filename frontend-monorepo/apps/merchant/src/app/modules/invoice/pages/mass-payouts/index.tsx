@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {FilterContainer, ZionBaseCard} from '@new-zion/theme-ui';
-import TableSubscriptions from '@merchant/src/app/modules/invoice/pages/subscribtion/components/TableSubscriptions';
+import TableSubscriptions from '@merchant/app/modules/invoice/pages/subscribtion/components/TableSubscriptions';
 import {useNavigate} from 'react-router-dom';
 import {useTranslation} from 'react-i18next';
 

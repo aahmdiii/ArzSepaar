@@ -6,7 +6,7 @@ import ViteTsConfigPathsPlugin from 'vite-tsconfig-paths';
 import svgx from '@svgx/vite-plugin-react';
 
 export default defineConfig({
-  cacheDir: '../../node_modules/.vite/merchant',
+  cacheDir: '../../node_modules/.vite/support',
 
   server: {
     port: 4200,

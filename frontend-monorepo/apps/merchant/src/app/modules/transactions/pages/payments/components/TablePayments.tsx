@@ -3,7 +3,7 @@ import {TableList, ZionModal} from '@new-zion/theme-ui';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import Typography from '@mui/material/Typography';
-import {paymentsListHeaderTable, transactionsPaymentsListItems} from '@merchant/src/app/modules/transactions/core/constant';
+import {paymentsListHeaderTable, transactionsPaymentsListItems} from '@merchant/app/modules/transactions/core/constant';
 import SvgIcon from '@mui/material/SvgIcon';
 import EyeIcon from '@new-zion/assets/svg/eye.svg';
 
@@ -14,8 +14,8 @@ const TablePayments:FC = () => {
   return (
     <>
       <TableList headerCells={paymentsListHeaderTable}>
-        {transactionsPaymentsListItems.map((row) => (
-          <TableRow key={row.reference}>
+        {transactionsPaymentsListItems.map((row,index) => (
+          <TableRow key={index}>
             <TableCell align="center">
               {row.reference}
             </TableCell>

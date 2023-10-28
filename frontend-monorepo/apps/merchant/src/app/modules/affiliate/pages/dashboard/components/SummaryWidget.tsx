@@ -1,6 +1,6 @@
 import {FC} from 'react';
-import TopSummary from '@merchant/src/app/modules/affiliate/pages/dashboard/components/TopSummary';
-import BottomSummary from '@merchant/src/app/modules/affiliate/pages/dashboard/components/BottomSummary';
+import TopSummary from '@merchant/app/modules/affiliate/pages/dashboard/components/TopSummary';
+import BottomSummary from '@merchant/app/modules/affiliate/pages/dashboard/components/BottomSummary';
 
 
 const SummaryWidget:FC = () => {

@@ -1,10 +1,10 @@
 import {configureStore} from '@reduxjs/toolkit'
-import counterReducer from '@merchant/src/core/store/features/counter/counterSlice'
+import counterReducer from '@merchant/core/store/features/counter/counterSlice'
 
 export const store = configureStore({
-    reducer: {
-        counter: counterReducer
-    },
+  reducer: {
+    counter: counterReducer
+  },
 })
 
 // Infer the `RootState` and `AppDispatch` types from the store itself

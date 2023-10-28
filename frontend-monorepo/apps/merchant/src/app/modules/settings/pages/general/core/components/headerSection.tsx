@@ -5,7 +5,7 @@ import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import FormControl from '@mui/material/FormControl';
 import {useTranslation} from 'react-i18next';
-import {FilledInputCallBack, InputLabelCallBack} from '@merchant/src/app/modules/settings/pages/general/core/style';
+import {FilledInputCallBack, InputLabelCallBack} from '@merchant/app/modules/settings/pages/general/core/style';
 
 
 const HeaderSection:FC = () => {

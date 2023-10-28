@@ -2,7 +2,7 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { useTranslation } from 'react-i18next';
 import { ContainerBox, IconFooterBox } from './styled';
-import { footerICon, footerText } from '@merchant/src/core/constant/footer';
+import { footerText, footerICon } from './constant';
 
 export const Footer = () => {
   const { t } = useTranslation();
@@ -17,17 +17,17 @@ export const Footer = () => {
         gap={2}
         sx={{ order: { xs: 1, md: 0, lg: 0 } }}
       >
-        {footerText.map((item) => {
+        {footerText.map((item,index) => {
           return (
-            <Typography variant="xxSmallMedium" color="tertiary.100">
+            <Typography variant="xxSmallMedium" color="tertiary.100" key={index}>
               {t(item.title)}
             </Typography>
           );
         })}
       </Box>
       <Box display="flex" gap={1}>
-        {footerICon.map((item) => (
-          <IconFooterBox display="flex" alignItems="center">
+        {footerICon.map((item,index) => (
+          <IconFooterBox display="flex" alignItems="center" key={index}>
             {item.icon}
           </IconFooterBox>
         ))}

@@ -2,9 +2,9 @@ import {
   IReferralTable,
   IRows,
   IWithdrawalHistory
-} from '@merchant/src/app/modules/affiliate/pages/dashboard/core/model';
-import {IListTabsItem} from '@merchant/src/core/models';
-import {IHeaderCell} from '@merchant/src/core/models/TableModel';
+} from '@merchant/app/modules/affiliate/pages/dashboard/core/model';
+import {IListTabsItem} from '@merchant/core/models';
+import {IHeaderCell} from '@merchant/core/models/TableModel';
 
 
 export const listTabsItemAffiliateTab:IListTabsItem[] = [
@@ -102,12 +102,12 @@ export const headerTableWithdrawalHistory:IHeaderCell[] = [
     textAlign: 'center',
   },
   {
-    id: '4',
+    id: '5',
     label: 'Last updated at',
     textAlign: 'center',
   },
   {
-    id: '4',
+    id: '6',
     label: 'Status',
     textAlign: 'center',
   },

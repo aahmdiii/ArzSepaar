@@ -10,7 +10,9 @@
     ]
   },
   "files": [],
-  "include": ["src/**/*.json"],
+  "include": [
+    "src/**/*.json"
+  ],
   "references": [
     {
       "path": "./tsconfig.app.json"

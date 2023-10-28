@@ -1,5 +1,5 @@
-import {useState, FC} from 'react';
-import {useTranslation} from 'react-i18next';
+import { useState, FC } from 'react';
+import { useTranslation } from 'react-i18next';
 import AccordionDetails from '@mui/material/AccordionDetails';
 import AccordionSummary from '@mui/material/AccordionSummary';
 import Box from '@mui/material/Box';
@@ -8,13 +8,12 @@ import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
-import {ResultSearch} from '@new-zion/theme-ui';
-import {IFilterContainer} from './model';
+import { ResultSearch } from '@new-zion/theme-ui';
+import { IFilterContainer } from './model';
 import ExportPdf from '../export-pdf';
 import ExportExcel from '../export-excel';
-import {ZionAccordion} from './styled';
-// @ts-ignore
-import DownloadSvgIcon from '@new-zion/assets/svg/green-icon-download.svg'
+import { ZionAccordion } from './styled';
+import DownloadSvgIcon from '@new-zion/assets/svg/green-icon-download.svg';
 import SvgIcon from '@mui/material/SvgIcon';
 import Divider from '@mui/material/Divider';
 
@@ -33,7 +32,7 @@ const FilterContainer: FC<IFilterContainer> = ({
   isLoading,
   isExport = true,
 }) => {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const [openMenu, setOpenMenu] = useState(null);
   const openExport = (event: any) => {
     setOpenMenu(event.currentTarget);
@@ -52,9 +51,7 @@ const FilterContainer: FC<IFilterContainer> = ({
           </Typography>
         </AccordionSummary>
         <AccordionDetails>
-          <Box>
-            {children}
-          </Box>
+          <Box>{children}</Box>
           <Box
             display="flex"
             justifyContent="space-between"
@@ -62,7 +59,7 @@ const FilterContainer: FC<IFilterContainer> = ({
             flexWrap="wrap"
             gap={3}
           >
-            <Box display='flex' alignItems="center">
+            <Box display="flex" alignItems="center">
               <Box display="flex" gap={2}>
                 <Button
                   variant="outlined"
@@ -71,67 +68,63 @@ const FilterContainer: FC<IFilterContainer> = ({
                   disabled={isLoading}
                 >
                   {isLoading ? (
-                    <CircularProgress color="inherit" size={25}/>
+                    <CircularProgress color="inherit" size={25} />
                   ) : (
-                    <Typography variant="small">
-                      {t('global.apply')}
-                    </Typography>
+                    <Typography variant="small">{t('global.apply')}</Typography>
                   )}
                 </Button>
-                {
-                  isExport && (
-                    <Box display="flex">
-                      <Button
-                        variant="text"
-                        onClick={openExport}
-                        style={{border: 'none'}}
+                {isExport && (
+                  <Box display="flex">
+                    <Button
+                      variant="text"
+                      onClick={openExport}
+                      style={{ border: 'none' }}
+                    >
+                      <Typography
+                        variant="small"
+                        color={(theme) => theme.palette.primary.main}
                       >
-                        <Typography
-                          variant="small"
-                          color={(theme) => theme.palette.primary.main}
-                        >
-                          {t('global.export')}
-                        </Typography>
-                        <SvgIcon sx={{ml: 1}}>
-                          <DownloadSvgIcon/>
-                        </SvgIcon>
-                      </Button>
-                      <Menu
-                        anchorEl={openMenu}
-                        open={Boolean(openMenu)}
-                        onClose={closeExport}
-                      >
-                        <MenuItem>
-                          <ExportExcel
-                            fileName={fileName}
-                            clickForDownload={() => dataExportExcel}
-                            dataForDownload={dataForDownload}
-                            isLoading={isLoadingExcel}
-                            apply={apply}
-                          />
-                        </MenuItem>
-                        <MenuItem>
-                          <ExportPdf
-                            fileName={fileName}
-                            clickForDownload={() => dataExportPdf}
-                            dataForDownload={dataForDownloadPdf}
-                            isLoading={isLoadingPdf}
-                            apply={apply}
-                          />
-                        </MenuItem>
-                      </Menu>
-                    </Box>
-                  )
-                }
+                        {t('global.export')}
+                      </Typography>
+                      <SvgIcon sx={{ ml: 1 }}>
+                        <DownloadSvgIcon />
+                      </SvgIcon>
+                    </Button>
+                    <Menu
+                      anchorEl={openMenu}
+                      open={Boolean(openMenu)}
+                      onClose={closeExport}
+                    >
+                      <MenuItem>
+                        <ExportExcel
+                          fileName={fileName}
+                          clickForDownload={() => dataExportExcel}
+                          dataForDownload={dataForDownload}
+                          isLoading={isLoadingExcel}
+                          apply={apply}
+                        />
+                      </MenuItem>
+                      <MenuItem>
+                        <ExportPdf
+                          fileName={fileName}
+                          clickForDownload={() => dataExportPdf}
+                          dataForDownload={dataForDownloadPdf}
+                          isLoading={isLoadingPdf}
+                          apply={apply}
+                        />
+                      </MenuItem>
+                    </Menu>
+                  </Box>
+                )}
               </Box>
             </Box>
-            <Box display='flex' alignItems="end">
-              <ResultSearch totalCount={totalCount} closeFilter={closeFilter}/>
+            <Box display="flex" alignItems="end">
+              <ResultSearch totalCount={totalCount} closeFilter={closeFilter} />
             </Box>
           </Box>
         </AccordionDetails>
       </ZionAccordion>
-      <Divider/>
+      <Divider />
     </Box>
   );
 };

@@ -1,5 +1,5 @@
-import {IRows} from '@merchant/src/app/modules/account/pages/security/model';
-import {IHeaderCell} from '@merchant/src/core/models/TableModel';
+import {IRows} from '@merchant/app/modules/account/pages/security/model';
+import {IHeaderCell} from '@merchant/core/models/TableModel';
 
 export const headerTableSecurity:IHeaderCell[] = [
   {

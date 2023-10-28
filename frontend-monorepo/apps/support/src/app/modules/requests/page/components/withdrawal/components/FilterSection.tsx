@@ -7,7 +7,7 @@ import {statusOption} from '../../../../../../../core/constant/Status';
 
 export const GridSection: FC<IGridSection> = ({children}) => {
   return (
-    <Grid xs={12} xl={3.5}>
+    <Grid item xs={12} xl={3.5}>
       {children}
     </Grid>
   );
@@ -24,7 +24,7 @@ const FilterSection = () => {
         <GridSection>
           <TextField placeholder="ID"/>
         </GridSection>
-        <Grid xs={7} xl={3}>
+        <Grid item xs={7} xl={3}>
           <TextField placeholder="date picker"/>
         </Grid>
       </Grid>

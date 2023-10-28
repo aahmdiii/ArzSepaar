@@ -6,7 +6,7 @@ import Typography from '@mui/material/Typography';
 import Divider from '@mui/material/Divider';
 import {ZionBaseCard, ZionCheckbox, ZionSelect} from '@new-zion/theme-ui';
 import TextField from '@mui/material/TextField';
-import {payCurrency} from '@merchant/src/app/modules/invoice/pages/subscribtion/core/constant';
+import {payCurrency} from '@merchant/app/modules/invoice/pages/subscribtion/core/constant';
 import Button from '@mui/material/Button';
 import {useNavigate} from 'react-router-dom';
 import WarningContainer from '../../../../../../../../../../libs/theme/ui/src/lib/warning-container';

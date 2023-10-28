@@ -1,9 +1,9 @@
 import {Navigate, Route, Routes} from 'react-router-dom';
-import SettingPage from '@merchant/src/app/modules/settings/pages';
-import General from '@merchant/src/app/modules/settings/pages/general';
-import Payments from '@merchant/src/app/modules/settings/pages/payments';
-import AutoConvert from '@merchant/src/app/modules/settings/pages/auto-convert';
-import CoinsSettings from '@merchant/src/app/modules/settings/pages/coins-settings';
+import SettingPage from '@merchant/app/modules/settings/pages';
+import General from '@merchant/app/modules/settings/pages/general';
+import Payments from '@merchant/app/modules/settings/pages/payments';
+import AutoConvert from '@merchant/app/modules/settings/pages/auto-convert';
+import CoinsSettings from '@merchant/app/modules/settings/pages/coins-settings';
 
 
 const SettingsRoutes = () => {

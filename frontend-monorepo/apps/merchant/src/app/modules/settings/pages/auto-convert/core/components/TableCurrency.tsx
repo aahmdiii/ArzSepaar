@@ -4,7 +4,7 @@ import SvgIcon from '@mui/material/SvgIcon';
 import Box from '@mui/material/Box';
 import {TableCommissionTableCell} from '../constant';
 import {ZionCheckbox} from '@new-zion/theme-ui';
-import {TableRowSettingsPage} from '@merchant/src/app/modules/settings/core/style';
+import {TableRowSettingsPage} from '@merchant/app/modules/settings/core/style';
 
 
 const TableCurrency:FC = () => {

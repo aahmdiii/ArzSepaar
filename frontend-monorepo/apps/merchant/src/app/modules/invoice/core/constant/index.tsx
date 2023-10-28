@@ -1,4 +1,4 @@
-import { IHeaderCell } from '@merchant/src/core/models/TableModel';
+import { IHeaderCell } from '@merchant/core/models/TableModel';
 import BtcIcon from '@new-zion/assets/svg/btc.svg';
 import EthIcon from '@new-zion/assets/svg/eth.svg';
 import React, {ReactNode} from 'react';

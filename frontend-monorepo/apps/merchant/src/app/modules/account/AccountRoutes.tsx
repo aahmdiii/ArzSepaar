@@ -1,8 +1,8 @@
 import { Route, Routes, Navigate } from 'react-router-dom';
-import Account from '@merchant/src/app/modules/account/pages';
-import General from '@merchant/src/app/modules/account/pages/general';
-import Security from '@merchant/src/app/modules/account/pages/security';
-import Shops from '@merchant/src/app/modules/account/pages/shops';
+import Account from '@merchant/app/modules/account/pages';
+import General from '@merchant/app/modules/account/pages/general';
+import Security from '@merchant/app/modules/account/pages/security';
+import Shops from '@merchant/app/modules/account/pages/shops';
 
 const AccountRoues = () => {
   return (

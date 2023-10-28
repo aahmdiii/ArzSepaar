@@ -1,8 +1,8 @@
 import Box from '@mui/material/Box';
 import React, {FC, useState} from 'react';
 import {Outlet, useLocation, useNavigate} from 'react-router-dom';
-import TabHeader from '@merchant/src/app/modules/invoice/core/components/TabHeader';
-import {listTabsItem} from '@merchant/src/app/modules/invoice/core/constant';
+import TabHeader from '@merchant/app/modules/invoice/core/components/TabHeader';
+import {listTabsItem} from '@merchant/app/modules/invoice/core/constant';
 import Divider from '@mui/material/Divider';
 
 const InvoiceTools:FC = () => {
@@ -15,15 +15,13 @@ const InvoiceTools:FC = () => {
   };
 
   return (
-    <>
-      <Box mb={4} mt={2}>
-        <TabHeader listItemTab={listTabsItem} val={url} callback={changeTab} />
-        <Divider />
-        <Box mt={2} mb={4}>
-          <Outlet />
-        </Box>
+    <Box mb={4} mt={2}>
+      <TabHeader listItemTab={listTabsItem} val={url} callback={changeTab} />
+      <Divider />
+      <Box mt={2} mb={4}>
+        <Outlet />
       </Box>
-    </>
+    </Box>
   )
 }
 

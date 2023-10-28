@@ -20,7 +20,6 @@ export default {
 } as Meta;
 
 const Template: StoryFn<typeof ZionSwitch> = (args) => {
-  console.log(args, 'switch');
   return <ZionSwitch {...args} />;
 };
 

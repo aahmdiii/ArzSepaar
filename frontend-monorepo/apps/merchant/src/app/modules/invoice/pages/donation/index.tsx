@@ -1,14 +1,10 @@
-import {FC} from 'react';
+import { FC } from 'react';
+import Box from '@mui/material/Box';
 
-const Donation:FC = () => {
+const Donation: FC = () => {
   return (
-    <>
-      <div>
-        Donation
-      </div>
-    </>
-  )
-}
-
+    <Box>Donation</Box>
+  );
+};
 
 export default Donation;

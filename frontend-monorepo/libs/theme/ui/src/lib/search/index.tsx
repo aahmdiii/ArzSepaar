@@ -1,10 +1,9 @@
 import React, { useState, FC } from 'react';
 import InputAdornment from '@mui/material/InputAdornment';
-// @ts-ignore
 import SearchIcon from '@new-zion/assets/svg/search.svg';
 import SvgIcon from '@mui/material/SvgIcon';
 import { StyledContainer, StyledTextField } from './styled';
-import {ISearchProp} from './model';
+import { ISearchProp } from './model';
 
 const Search: FC<ISearchProp> = ({ placeholder, filterBySearch }) => {
   const [searchValue] = useState();
@@ -28,4 +27,5 @@ const Search: FC<ISearchProp> = ({ placeholder, filterBySearch }) => {
   );
 };
 
+Search.displayName = 'Search';
 export default Search;

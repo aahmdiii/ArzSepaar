@@ -18,26 +18,24 @@ const FilterTab:FC<IFilterTab> = ({ totalAmount, callBack }) => {
   const pathName = location.pathname.split('/')[2];
   const { t } = useTranslation();
   return (
-    <>
-      <Box p={2} display="flex" flexDirection="column">
-        <Box mb={3} pr={3} display="flex" flexWrap="wrap" justifyContent="space-between" alignItems="center">
-          <Box display="flex" gap='5px' flexWrap="wrap">
-            <Box>
-              <TextField />
-            </Box>
-            {filterTab.map((item) => <FilterDateCard label={t(item.label)} value={item.value} activeButton={item.active} callback={callBack} />)}
+    <Box p={2} display="flex" flexDirection="column">
+      <Box mb={3} pr={3} display="flex" flexWrap="wrap" justifyContent="space-between" alignItems="center">
+        <Box display="flex" gap='5px' flexWrap="wrap">
+          <Box>
+            <TextField />
           </Box>
-          {pathName === 'payment' && <ChartTypeTab />}
+          {filterTab.map((item,index) => <FilterDateCard label={t(item.label)} value={item.value} activeButton={item.active} callback={callBack} key={index} />)}
         </Box>
-        <Typography variant="xxSmallMedium" color="GrayText">
-          {t('analytics.totalAmount')}
-        </Typography>
-        <Typography variant="xLarge">
-          {totalAmount}
-          $
-        </Typography>
+        {pathName === 'payment' && <ChartTypeTab />}
       </Box>
-    </>
+      <Typography variant="xxSmallMedium" color="GrayText">
+        {t('analytics.totalAmount')}
+      </Typography>
+      <Typography variant="xLarge">
+        {totalAmount}
+          $
+      </Typography>
+    </Box>
   )
 }
 

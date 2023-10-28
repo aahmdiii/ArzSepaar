@@ -1,6 +1,6 @@
 import React, {FC, useState} from 'react';
-import TabHeader from '@merchant/src/app/modules/account/core/components/TabHeadet';
-import {listTabsItem} from '@merchant/src/app/modules/account/core/constant';
+import TabHeader from '@merchant/app/modules/account/core/components/TabHeadet';
+import {listTabsItem} from '@merchant/app/modules/account/core/constant';
 import {Outlet, useLocation, useNavigate} from 'react-router-dom';
 import Divider from '@mui/material/Divider';
 import Box from '@mui/material/Box';

@@ -1,7 +1,7 @@
 import BtcIcon from '@new-zion/assets/svg/btc.svg';
 import EthIcon from '@new-zion/assets/svg/eth.svg';
 import {ReactNode} from 'react';
-import {IHeaderCell} from '@merchant/src/core/models/TableModel';
+import {IHeaderCell} from '@merchant/core/models/TableModel';
 export const headerTable:IHeaderCell[] = [
   {
     id: '1',

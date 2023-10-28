@@ -8,7 +8,7 @@ import TableCell from '@mui/material/TableCell';
 import Pagination from '@mui/material/Pagination';
 import TableRow from '@mui/material/TableRow';
 import {useTranslation} from 'react-i18next';
-import {referralTable, referralTableHeader} from '@merchant/src/app/modules/affiliate/pages/dashboard/core/constant';
+import {referralTable, referralTableHeader} from '@merchant/app/modules/affiliate/pages/dashboard/core/constant';
 
 export interface IGridContainer {
   children: ReactNode,

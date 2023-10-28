@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {TableList} from '@new-zion/theme-ui';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
-import {PercentBox, ZionWrapper} from '@merchant/src/app/modules/analytics/pages/currency-statistics/core/style';
+import {PercentBox, ZionWrapper} from '@merchant/app/modules/analytics/pages/currency-statistics/core/style';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import {headerList, itemListTable} from '../constant';

@@ -1,7 +1,7 @@
 import { Route, Routes, Navigate } from 'react-router-dom';
-import Analytics from '@merchant/src/app/modules/analytics/pages';
-import CurrencyStatistics from '@merchant/src/app/modules/analytics/pages/currency-statistics';
-import PaymentStatistics from '@merchant/src/app/modules/analytics/pages/payment-statistics';
+import Analytics from '@merchant/app/modules/analytics/pages';
+import CurrencyStatistics from '@merchant/app/modules/analytics/pages/currency-statistics';
+import PaymentStatistics from '@merchant/app/modules/analytics/pages/payment-statistics';
 
 const AccountRoues = () => {
 

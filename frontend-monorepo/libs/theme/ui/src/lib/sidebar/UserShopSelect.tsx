@@ -13,8 +13,8 @@ export const UserShopSelect: FC<IUserShopSelect> = ({
   const { t } = useTranslation();
   return (
     <UserShopContainer
-      isMiniSidebar={isShow}
-      isMoreOne={isMoreOne}
+      isminisidebar={isShow.toString()}
+      ismoreone={isMoreOne.toString()}
       padding={1}
       borderRadius={2}
       marginTop={8}

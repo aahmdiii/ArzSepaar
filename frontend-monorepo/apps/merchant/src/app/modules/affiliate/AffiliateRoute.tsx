@@ -1,11 +1,11 @@
 import {Navigate, Route, Routes} from 'react-router-dom';
-import Dashboard from '@merchant/src/app/modules/affiliate/pages/dashboard';
-import Income from '@merchant/src/app/modules/affiliate/pages/dashboard/income';
-import ReferralTable from '@merchant/src/app/modules/affiliate/pages/dashboard/components/ReferallTable';
-import Affiliate from '@merchant/src/app/modules/affiliate/pages';
-import ReferralLink from '@merchant/src/app/modules/affiliate/pages/referral-link';
-import WithdrawalHistory from '@merchant/src/app/modules/affiliate/pages/dashboard/withdrawal-history';
-import WithdrawalReferral from '@merchant/src/app/modules/affiliate/pages/dashboard/withdrawal';
+import Dashboard from '@merchant/app/modules/affiliate/pages/dashboard';
+import Income from '@merchant/app/modules/affiliate/pages/dashboard/income';
+import ReferralTable from '@merchant/app/modules/affiliate/pages/dashboard/components/ReferallTable';
+import Affiliate from '@merchant/app/modules/affiliate/pages';
+import ReferralLink from '@merchant/app/modules/affiliate/pages/referral-link';
+import WithdrawalHistory from '@merchant/app/modules/affiliate/pages/dashboard/withdrawal-history';
+import WithdrawalReferral from '@merchant/app/modules/affiliate/pages/dashboard/withdrawal';
 
 
 const AffiliateRoute = () => {

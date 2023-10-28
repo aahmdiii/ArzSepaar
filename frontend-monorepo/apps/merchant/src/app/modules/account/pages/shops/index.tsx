@@ -1,8 +1,8 @@
 import Box from '@mui/material/Box';
 import {FC, useState} from 'react';
-import HeaderSection from '@merchant/src/app/modules/account/pages/shops/components/HeaderSection';
-import AddNewShopModal from '@merchant/src/app/modules/account/pages/shops/components/AddNewShopModal';
-import CardShops from '@merchant/src/app/modules/account/pages/shops/components/CardShops';
+import HeaderSection from '@merchant/app/modules/account/pages/shops/components/HeaderSection';
+import AddNewShopModal from '@merchant/app/modules/account/pages/shops/components/AddNewShopModal';
+import CardShops from '@merchant/app/modules/account/pages/shops/components/CardShops';
 
 const Shops:FC = () => {
   const [openNewShopModal , setOpenNewShopModal] = useState<boolean>(false);

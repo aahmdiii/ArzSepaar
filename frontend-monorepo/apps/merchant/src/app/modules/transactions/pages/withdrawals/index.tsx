@@ -1,14 +1,14 @@
 import React, {FC, useState} from 'react';
-import TableWithdrawals from '@merchant/src/app/modules/transactions/pages/withdrawals/components/TableWithdrawals';
+import TableWithdrawals from '@merchant/app/modules/transactions/pages/withdrawals/components/TableWithdrawals';
 import {FilterContainer, ZionSelect} from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
-import {GridContainer} from '@merchant/src/app/modules/transactions/pages/payments';
+import {GridContainer} from '@merchant/app/modules/transactions/pages/payments';
 import {
   paymentsTransactionsCurrency,
   paymentsTransactionsFixedRate,
   paymentsTransactionsStatus
-} from '@merchant/src/app/modules/transactions/core/constant';
+} from '@merchant/app/modules/transactions/core/constant';
 import TextField from '@mui/material/TextField';
 
 

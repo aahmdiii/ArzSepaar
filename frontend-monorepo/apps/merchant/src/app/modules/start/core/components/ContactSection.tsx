@@ -3,8 +3,8 @@ import Typography from '@mui/material/Typography';
 import Divider from '@mui/material/Divider';
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
-import { otherOptions } from '@merchant/src/core/constant/Start';
-import { IconSocialBox } from '@merchant/src/app/modules/start/core/style';
+import { otherOptions } from '@merchant/core/constant/Start';
+import { IconSocialBox } from '@merchant/app/modules/start/core/style';
 import { ZionBaseCard } from '@new-zion/theme-ui';
 import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -38,8 +38,8 @@ export const ContactSection: FC = () => {
             </Typography>
           </Box>
           <Box display="flex" flexDirection="column" gap={1}>
-            {otherOptions.map((item) => (
-              <Box display="flex" alignItems="center" gap={1}>
+            {otherOptions.map((item,index) => (
+              <Box display="flex" alignItems="center" gap={1} key={index}>
                 <IconSocialBox>
                   <SocialSvgIcon>
                     {item.icon}

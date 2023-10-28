@@ -9,16 +9,14 @@ import SvgIcon from '@mui/material/SvgIcon';
 
 const CurrencyCard:FC<ICurrencyCard> = ({ currencyIcon, currencyName, activeCoin }) => {
   return (
-    <>
-      <CurrencyBox activeCurrency={activeCoin} p={1} borderRadius={2}>
-        <SvgIcon>
-          {currencyIcon}
-        </SvgIcon>
-        <Typography>
-          {currencyName}
-        </Typography>
-      </CurrencyBox>
-    </>
+    <CurrencyBox activeCurrency={activeCoin} p={1} borderRadius={2}>
+      <SvgIcon>
+        {currencyIcon}
+      </SvgIcon>
+      <Typography>
+        {currencyName}
+      </Typography>
+    </CurrencyBox>
   )
 }
 
@@ -36,7 +34,7 @@ const WidgetCoinSetting:FC<IWidgetCoinSetting> = ({ title, activeSwitch, currenc
         </Box>
         <Divider />
         <WidgetCardCurrency activeCoinCategory={activeCoinCategory} display="flex" gap={2} py={2} px={3}  alignItems="center">
-          {currencyList.map((item) => <CurrencyCard currencyIcon={item.currencyIcon} currencyName={item.currencyName} activeCoin={item.activeCoin} />)}
+          {currencyList.map((item,index) => <CurrencyCard currencyIcon={item.currencyIcon} currencyName={item.currencyName} activeCoin={item.activeCoin} key={index} />)}
         </WidgetCardCurrency>
       </MainContainer>
     </Box>

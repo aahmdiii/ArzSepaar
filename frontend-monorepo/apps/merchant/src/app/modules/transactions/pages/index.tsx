@@ -3,7 +3,7 @@ import {MainContainer, ZionTab} from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import {Outlet, useLocation, useNavigate} from 'react-router-dom';
-import {listTabsItemTransactions} from '@merchant/src/app/modules/transactions/core/constant';
+import {listTabsItemTransactions} from '@merchant/app/modules/transactions/core/constant';
 import Divider from '@mui/material/Divider';
 import {useTranslation} from 'react-i18next';
 

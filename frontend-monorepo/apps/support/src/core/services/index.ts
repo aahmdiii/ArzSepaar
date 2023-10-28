@@ -1,5 +1,5 @@
-import axios, {AxiosError} from 'axios'
-import {toast} from 'react-toastify'
+import axios, { AxiosError } from 'axios';
+import { toast } from 'react-toastify';
 
 const apiService = axios.create({
   baseURL: import.meta.env.VITE_BASE_URL,
@@ -8,7 +8,7 @@ const apiService = axios.create({
   headers: {
     Authorization: import.meta.env.VITE_AUTH_KEY,
   },
-})
+});
 
 apiService.interceptors.request.use(
   (request) => {
@@ -17,11 +17,10 @@ apiService.interceptors.request.use(
       return Promise.reject(new Error('Internet connection is lost! Please check internet'));
     }
     request.params = {...request.params};
-    const cookiesValue = document.cookie
+    request.headers['X-CSRFToken'] = document.cookie
       .split('; ')
       .find((row) => row.startsWith('csrftoken='))
       ?.split('=')[1];
-    request.headers['X-CSRFToken'] = cookiesValue;
     return request
   },
   (error) => {

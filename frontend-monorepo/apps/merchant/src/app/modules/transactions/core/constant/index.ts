@@ -1,6 +1,6 @@
-import {IListTabsItem} from '@merchant/src/core/models';
-import {IHeaderCell} from '@merchant/src/core/models/TableModel';
-import {IConversionsTable, IPaymentTable, IWithdrawals} from '@merchant/src/app/modules/transactions/core/model';
+import {IListTabsItem} from '@merchant/core/models';
+import {IHeaderCell} from '@merchant/core/models/TableModel';
+import {IConversionsTable, IPaymentTable, IWithdrawals} from '@merchant/app/modules/transactions/core/model';
 
 export const listTabsItemTransactions:IListTabsItem[] = [
   {
@@ -77,17 +77,17 @@ export const paymentsListHeaderTable:IHeaderCell[] = [
     textAlign: 'center',
   },
   {
-    id: '4',
+    id: '5',
     label: 'Status',
     textAlign: 'center',
   },
   {
-    id: '4',
+    id: '6',
     label: 'Created at',
     textAlign: 'center',
   },
   {
-    id: '4',
+    id: '7',
     label: 'Action',
     textAlign: 'center',
   },
@@ -114,12 +114,12 @@ export const conversionsListHeaderTable:IHeaderCell[] = [
     textAlign: 'center',
   },
   {
-    id: '4',
+    id: '5',
     label: 'Last updated at',
     textAlign: 'center',
   },
   {
-    id: '4',
+    id: '6',
     label: 'Status',
     textAlign: 'center',
   },
@@ -128,12 +128,12 @@ export const conversionsListHeaderTable:IHeaderCell[] = [
 
 export const transactionsPaymentsListItems:IPaymentTable[] = [
   {
-    reference: 'string',
-    paymentAmount: 'string',
-    receiveAmount: 'string',
-    outcomeAmount: 'string',
-    status: 'string',
-    createdAt: 'string',
+    reference: 'string1',
+    paymentAmount: 'string2',
+    receiveAmount: 'string3',
+    outcomeAmount: 'string4',
+    status: 'string5',
+    createdAt: 'string6',
   },
 ];
 
@@ -171,12 +171,12 @@ export const withdrawalsListHeaderTable:IHeaderCell[] = [
     textAlign: 'center',
   },
   {
-    id: '4',
+    id: '5',
     label: 'Last updated at',
     textAlign: 'center',
   },
   {
-    id: '4',
+    id: '6',
     label: 'Status',
     textAlign: 'center',
   },
@@ -185,11 +185,11 @@ export const withdrawalsListHeaderTable:IHeaderCell[] = [
 
 export const transactionsWithdrawalsListItem:IWithdrawals[] = [
   {
-    reference: 'reference',
-    amount: 'amount',
-    address: 'address',
-    createdAt: 'Created at',
-    lastUpdate: 'Last updated at',
-    status: 'status'
+    reference: 'reference1',
+    amount: 'amount2',
+    address: 'address3',
+    createdAt: 'Created at4',
+    lastUpdate: 'Last updated at5',
+    status: 'status6'
   }
 ]

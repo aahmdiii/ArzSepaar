@@ -26,7 +26,7 @@ const MoreMenu: FC<IList> = ({list, id}) => {
   };
   const navigate = useNavigate();
   return (
-    <div>
+    <Box>
       <Button
         variant="text"
         size="small"
@@ -64,7 +64,7 @@ const MoreMenu: FC<IList> = ({list, id}) => {
           </MenuItem>
         ))}
       </Menu>
-    </div>
+    </Box>
   );
 }
 

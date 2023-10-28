@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {ZionBaseCard, ZionSelect} from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import TableCommission from '@merchant/src/app/modules/settings/pages/payments/core/components/TableCommission';
+import TableCommission from '@merchant/app/modules/settings/pages/payments/core/components/TableCommission';
 import {ISelectBoxCard} from './core/model';
 import {optionsSelect} from './core/constant';
 import {useTranslation} from 'react-i18next';

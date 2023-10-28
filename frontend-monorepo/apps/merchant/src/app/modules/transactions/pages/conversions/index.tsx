@@ -7,9 +7,9 @@ import {
   paymentsTransactionsCurrency,
   paymentsTransactionsFixedRate,
   paymentsTransactionsStatus
-} from '@merchant/src/app/modules/transactions/core/constant';
-import {GridContainer} from '@merchant/src/app/modules/transactions/pages/payments';
-import TableConversions from '@merchant/src/app/modules/transactions/pages/conversions/components/TableConversions';
+} from '@merchant/app/modules/transactions/core/constant';
+import {GridContainer} from '@merchant/app/modules/transactions/pages/payments';
+import TableConversions from '@merchant/app/modules/transactions/pages/conversions/components/TableConversions';
 
 
 const Conversions:FC = () => {

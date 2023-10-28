@@ -14,9 +14,9 @@ const Details = () => {
       <ZionBaseCard title="Details">
         <Box padding="20px">
           {
-            listDetails.map((item) => {
+            listDetails.map((item,index) => {
               return(
-                <Box display="flex" width="25%" justifyContent="space-between">
+                <Box display="flex" width="25%" justifyContent="space-between" key={index}>
                   <Box>
                     <Typography
                       variant="xxSmallBold"

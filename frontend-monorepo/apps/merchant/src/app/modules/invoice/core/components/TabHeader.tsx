@@ -1,5 +1,5 @@
 import {ZionTab} from '@new-zion/theme-ui';
-import {IListTabsItem, listTabsItem} from '@merchant/src/app/modules/invoice/core/constant';
+import {IListTabsItem, listTabsItem} from '@merchant/app/modules/invoice/core/constant';
 import Box from '@mui/material/Box';
 import React, {FC} from 'react';
 
@@ -13,11 +13,9 @@ export interface  ITab{
 
 const TabHeader:FC<ITab> = ({ listItemTab, val, callback }) => {
   return (
-    <>
-      <Box paddingX={2}>
-        <ZionTab listTabsItem={listTabsItem} value={val} callback={callback} />
-      </Box>
-    </>
+    <Box paddingX={2}>
+      <ZionTab listTabsItem={listTabsItem} value={val} callback={callback} />
+    </Box>
   )
 }
 

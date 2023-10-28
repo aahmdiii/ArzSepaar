@@ -13,7 +13,7 @@ import Footer from './lib/footer';
 import Sidebar from './lib/sidebar';
 import SuccessAlert from './lib/alert';
 import FilterContainer from './lib/filter-container';
-import BoxMultiPercentage from './lib/box-multi-percentage';
+import MultiPercentage from './lib/multi-percentage';
 import WarningBox from './lib/warning-container';
 import TableList from './lib/table-list';
 import TableRowsLoader from './lib/table-skeleton';
@@ -21,6 +21,7 @@ import ThreePoints from './lib/more-menu';
 import MoreMenu from './lib/more-menu';
 import Back from './lib/back';
 import Charts from './lib/charts';
+import CurrencyInfo from './constant/currency-info';
 export {
   MuiTheme,
   WidgetCard,
@@ -37,12 +38,13 @@ export {
   Footer,
   SuccessAlert,
   FilterContainer,
-  BoxMultiPercentage,
+  MultiPercentage,
   WarningBox,
   TableList,
   TableRowsLoader,
   ThreePoints,
   MoreMenu,
   Back,
-  Charts
+  Charts,
+  CurrencyInfo
 };

@@ -1,8 +1,8 @@
 import {Navigate, Route, Routes} from 'react-router-dom';
-import Transactions from '@merchant/src/app/modules/transactions/pages';
-import Payments from '@merchant/src/app/modules/transactions/pages/payments';
-import Conversions from '@merchant/src/app/modules/transactions/pages/conversions';
-import Withdrawals from '@merchant/src/app/modules/transactions/pages/withdrawals';
+import Transactions from '@merchant/app/modules/transactions/pages';
+import Payments from '@merchant/app/modules/transactions/pages/payments';
+import Conversions from '@merchant/app/modules/transactions/pages/conversions';
+import Withdrawals from '@merchant/app/modules/transactions/pages/withdrawals';
 
 const TransactionRoutes = () => {
   return (

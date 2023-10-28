@@ -23,10 +23,10 @@ const ModalReadOnlySubscription:FC<IModalReadOnlySubscription> = ({ setIsOpen, i
       <Box>
         <Box display="flex" gap={5} alignItems="center" lineHeight={2.5} paddingLeft={10}>
           <Box display="flex" flexDirection="column">
-            {itemListLabel.map((item) => <Typography variant="small" color="gray">{(t(item.label))}</Typography>)}
+            {itemListLabel.map((item,index) => <Typography variant="small" color="gray" key={index}>{(t(item.label))}</Typography>)}
           </Box>
           <Box display="flex" flexDirection="column">
-            {itemListLabel.map((item) => <Typography variant="smallSemiBold">{item.value}</Typography>)}
+            {itemListLabel.map((item,index) => <Typography variant="smallSemiBold" key={index}>{item.value}</Typography>)}
           </Box>
         </Box>
         <Box mt={2} sx={{ maxHeight: '200px', overflow: 'auto', height: '500px' }}>

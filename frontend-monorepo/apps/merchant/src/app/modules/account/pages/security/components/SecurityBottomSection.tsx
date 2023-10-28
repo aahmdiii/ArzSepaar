@@ -3,7 +3,7 @@ import {MainContainer} from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Divider from '@mui/material/Divider';
-import LatestSessionTable from '@merchant/src/app/modules/account/pages/security/components/LatestSessionTable';
+import LatestSessionTable from '@merchant/app/modules/account/pages/security/components/LatestSessionTable';
 import Pagination from '@mui/material/Pagination';
 import {useTranslation} from 'react-i18next';
 
