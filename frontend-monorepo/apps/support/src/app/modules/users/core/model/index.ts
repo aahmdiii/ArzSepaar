@@ -14,3 +14,11 @@ export interface IUserList {
 }
 
 
+export type UsersParams = {
+  id: string;
+};
+
+export type UsersApiRequestOptions = {
+  limit?: number;
+  offset?: number;
+};

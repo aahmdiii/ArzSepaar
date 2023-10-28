@@ -1,5 +1,4 @@
 import apiService from '../../../../../core/services';
-import {useMutation} from '@tanstack/react-query';
 
 export const GET_USERS = 'shops/';
 
@@ -10,10 +9,12 @@ type UsersApiRequestOptions = {
 
 type Params = {
   id: string;
-}
+};
 export const shopsApi = {
-  useShopsApi: () => useMutation((params: UsersApiRequestOptions) => apiService.get(GET_USERS, {params})),
-  useShopsApiWithId: () => useMutation(({id}: Params) => apiService.get(GET_USERS + id + '/'), {
-    onSuccess: ({data}) => data
-  }),
-}
+  useShopsApi: (params: UsersApiRequestOptions) => {
+    return apiService.get(GET_USERS, { params });
+  },
+  useShopsApiWithId: ({ id }: Params) => {
+    return apiService.get(GET_USERS + id + '/');
+  },
+};

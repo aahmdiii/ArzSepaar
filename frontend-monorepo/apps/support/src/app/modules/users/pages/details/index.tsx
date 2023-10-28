@@ -1,35 +1,41 @@
-import {useEffect} from 'react';
-import {Back, ZionBaseCard} from '@new-zion/theme-ui';
+import { useEffect, useState } from 'react';
+import { Back, ZionBaseCard } from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import LabelValue from '../../../../../core/components/label-value';
-import {usersApi} from '../../core/service';
-import {useLocation} from 'react-router-dom';
+import { usersApi } from '../../core/service';
+import { useLocation } from 'react-router-dom';
 import moment from 'moment';
+import { useMutation } from '@tanstack/react-query';
 
 const Details = () => {
   const location = useLocation();
-  const {
-    mutate: getUser,
-    data: dataUser,
-  } = usersApi.useUsersApiWithId();
+  const [dataUser, setDataUser] = useState<any>();
+  const { mutate: getUser } = useMutation(usersApi.useUsersApiWithId);
   const id = location.pathname.split('/')[3];
   useEffect(() => {
-    getUser({id});
+    getUser(
+      { id },
+      {
+        onSuccess: (response) => {
+          setDataUser(response);
+        },
+      }
+    );
   }, []);
 
   const title: Record<string, string> = {
-    'id': 'id',
-    'first_name': 'first name',
-    'last_name': 'last name',
-    'email': 'email',
-    'is_active': 'active',
-    'status': 'status',
-    'date_joined': 'date joined',
-  }
+    id: 'id',
+    first_name: 'first name',
+    last_name: 'last name',
+    email: 'email',
+    is_active: 'active',
+    status: 'status',
+    date_joined: 'date joined',
+  };
 
   return (
     <Box>
-      <Back link="/"/>
+      <Back link="/" />
       <ZionBaseCard title="Details">
         <Box padding="20px">
           {Object.keys(title).map((key) => {
@@ -43,15 +49,12 @@ const Details = () => {
             if (title[key] === 'active') {
               val = val ? 'Active' : 'Inactive';
             }
-            return (
-              <LabelValue key={key} label={title[key]} value={val}/>
-            )
-          }
-          )}
+            return <LabelValue key={key} label={title[key]} value={val} />;
+          })}
         </Box>
       </ZionBaseCard>
     </Box>
   );
-}
+};
 
 export default Details;

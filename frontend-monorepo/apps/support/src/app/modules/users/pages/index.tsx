@@ -1,59 +1,64 @@
-import {ZionBaseCard} from '@new-zion/theme-ui';
+import { ZionBaseCard } from '@new-zion/theme-ui';
 import FilterSection from '../core/components/FilterSection';
 import TableSection from '../core/components/TableSection';
-import {usersApi} from '../core/service';
-import React, {useEffect, useState} from 'react';
-import {IUserList} from '../core/model';
-import Pagination from '@mui/material/Pagination'
-import Stack from '@mui/material/Stack'
+import { usersApi } from '../core/service';
+import React, { useEffect, useState } from 'react';
+import { IUserList } from '../core/model';
+import Pagination from '@mui/material/Pagination';
+import Stack from '@mui/material/Stack';
 import Box from '@mui/material/Box';
+import { useMutation } from '@tanstack/react-query';
 
 const Users = () => {
   const [pageCount, setPageCount] = useState<number>();
   const [page, setPage] = useState(1);
+
   const {
     mutate: getUsers,
     data,
     isLoading: loading,
-  } = usersApi.useUsersApi();
+  } = useMutation(usersApi.useUsersApi, {
+    onSuccess: ({ data }) => {
+      setUserData(data?.results);
+      if (data) {
+        setPageCount(Math.ceil(data.count / 10));
+      }
+    },
+  });
   const [dataUsers, setUserData] = useState<IUserList[] | undefined>();
 
   useEffect(() => {
     getUsers({});
-  }, [])
-  useEffect(() => {
-    setUserData(data?.data?.results);
-    if (data?.data) {
-      setPageCount(Math.ceil(data.data.count / 10));
-    }
-  }, [data]);
-  const handleChangePage = (event: React.ChangeEvent<unknown>, newPage: number) => {
+  }, []);
+
+  const handleChangePage = (
+    event: React.ChangeEvent<unknown>,
+    newPage: number
+  ) => {
     const limit = 10;
     const offset = (newPage - 1) * limit;
-    getUsers({limit, offset});
+    getUsers({ limit, offset });
     setPage(newPage);
   };
   return (
     <Box>
       <ZionBaseCard title="Users">
-        <FilterSection/>
-        <TableSection list={dataUsers}/>
+        <FilterSection />
+        <TableSection list={dataUsers} />
       </ZionBaseCard>
-      {
-        data?.data.count > 0 && !loading && (
-          <Stack padding="10px">
-            <Pagination
-              count={pageCount}
-              page={page}
-              shape="rounded"
-              onChange={handleChangePage}
-              size="small"
-            />
-          </Stack>
-        )
-      }
+      {data?.data.count > 0 && !loading && (
+        <Stack padding="10px">
+          <Pagination
+            count={pageCount}
+            page={page}
+            shape="rounded"
+            onChange={handleChangePage}
+            size="small"
+          />
+        </Stack>
+      )}
     </Box>
   );
-}
+};
 
 export default Users;
