@@ -36,6 +36,7 @@ from backend.srvs.gateway.api.views import (
     SupportReferralLinkViewSet,
     SupportShopCurrencyViewSet,
     SupportShopIPViewSet,
+    SupportShopTokenViewSet,
     SupportShopViewSet,
     SupportShopWalletViewSet,
     SupportUserViewSet,
@@ -43,7 +44,6 @@ from backend.srvs.gateway.api.views import (
     TransactionViewSet,
     UsersViewSet,
     WithdrawalViewSet,
-    SupportShopTokenViewSet,
 )
 from backend.srvs.gateway.health.views import liveness
 from backend.srvs.gateway.settings import DEBUG, GATEWAY_TYPE

@@ -169,6 +169,7 @@ from backend.srvs.gateway.api.serializers import (
     SupportShopCurrencySerializer,
     SupportShopIPSerializer,
     SupportShopSerializer,
+    SupportShopTokenSerializer,
     SupportShopWalletSerializer,
     SupportUserSerializer,
     SupportWithdrawalSerializer,
@@ -176,7 +177,6 @@ from backend.srvs.gateway.api.serializers import (
     UserUpdateKYCStateSerializer,
     WithdrawalSerializer,
     WithdrawalUpdateTransactionHashSerializer,
-    SupportShopTokenSerializer,
 )
 from backend.srvs.gateway.api.settings import (
     COIN_MARKET_CAP_API_URL,
