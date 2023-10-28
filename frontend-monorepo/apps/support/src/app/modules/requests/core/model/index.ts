@@ -5,14 +5,25 @@ export interface IListTabsItem {
   value: string,
   isDisable: boolean,
 }
+
 export interface IGridSection {
   children: ReactNode,
 }
 
-export interface IListConversion {
-  listConversion: any,
+export interface IConversion {
+  reference: string,
+  amount_from: number,
+  amount_to: number,
+  created_at: string
+  status: string,
+  id: number,
 }
 
 export interface IListWithdrawal {
-  listWithdrawal: any,
+  reference: string,
+  amount: number,
+  address: string,
+  created_at: string,
+  status: string,
+  id: number,
 }

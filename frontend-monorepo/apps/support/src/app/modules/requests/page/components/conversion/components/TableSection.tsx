@@ -8,9 +8,12 @@ import {
   headerTableConversion,
   headerTableMobileConversion,
 } from '../../../../core/constant';
-import { IListConversion } from '../../../../core/model';
+import { IConversion } from '../../../../core/model';
 
-const TableSection: FC<IListConversion> = ({ listConversion }) => {
+export type ListConversion = {
+  listConversion?: IConversion[],
+}
+const TableSection: FC<ListConversion> = ({ listConversion }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const validateString = (text: string | undefined) => {
@@ -29,42 +32,35 @@ const TableSection: FC<IListConversion> = ({ listConversion }) => {
   return (
     <TableList headerCells={dataTableLabel()}>
       {listConversion ? (
-        listConversion.map((item: any, index: number) => (
-          <TableRow key={index}>
+        listConversion.map((item) => (
+          <TableRow key={item.id}>
             <TableCell align="center" size="small">
-              {validateString(item.a)}
+              {validateString(item.reference)}
             </TableCell>
             <TableCell align="center" size="small">
-              {validateString(item.b)}
+              {item.amount_from}
             </TableCell>
             <TableCell align="center" size="small">
-              {validateString(item.c)}
+              {item.amount_to}
             </TableCell>
             <TableCell
               align="center"
               size="small"
               sx={{ display: isMobile ? 'none' : 'table-cell' }}
             >
-              {validateString(item.d)}
+              {validateString(item.created_at)}
             </TableCell>
             <TableCell
               align="center"
               size="small"
               sx={{ display: isMobile ? 'none' : 'table-cell' }}
             >
-              {validateString(item.e)}
-            </TableCell>
-            <TableCell
-              align="center"
-              size="small"
-              sx={{ display: isMobile ? 'none' : 'table-cell' }}
-            >
-              {validateString(item.f)}
+              {validateString(item.status)}
             </TableCell>
           </TableRow>
         ))
       ) : isMobile ? (
-        <TableRowsLoader rowsNum={10} column={4} />
+        <TableRowsLoader rowsNum={10} column={3} />
       ) : (
         <TableRowsLoader rowsNum={10} column={5} />
       )}

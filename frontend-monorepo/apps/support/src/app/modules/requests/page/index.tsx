@@ -2,10 +2,52 @@ import {Outlet, useLocation, useNavigate} from 'react-router-dom';
 import {ZionBaseCard} from '@new-zion/theme-ui';
 import {listTabsItem} from '../core/constant';
 import Divider from '@mui/material/Divider';
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import TabHeader from '../core/component/TabHeader';
+import Box from '@mui/material/Box';
+import Pagination from '@mui/material/Pagination';
+import Stack from '@mui/material/Stack';
+import {requestApi} from '../core/service';
 
 const RequestContainer = () => {
+  const [pageCountConversion, setPageCountConversion] = useState<number>();
+  const [pageConversion, setPageConversion] = useState(1);
+  const {
+    mutate: getConversion,
+    data: conversion,
+    isLoading: conversionLoading,
+  } = requestApi.useConversionApi();
+  useEffect(() => {
+    if (conversion?.data) {
+      setPageCountConversion(Math.ceil(conversion?.data.count / 10));
+    }
+  }, [conversion]);
+  const handleChangePageConversion = (event: React.ChangeEvent<unknown>, newPage: number) => {
+    const limit = 10;
+    const offset = (newPage - 1) * limit;
+    getConversion({limit, offset});
+    setPageConversion(newPage);
+  };
+
+  const [pageCountWithdrawals, setPageCountWithdrawals] = useState<number>();
+  const [pageWithdrawals, setPageWithdrawals] = useState(1);
+  const {
+    mutate: getWithdrawals,
+    data: withdrawals,
+    isLoading: withdrawalLoading,
+  } = requestApi.useWithdrawalApi();
+  useEffect(() => {
+    if (withdrawals?.data) {
+      setPageCountWithdrawals(Math.ceil(withdrawals?.data.count / 10));
+    }
+  }, [withdrawals]);
+  const handleChangePageWithdrawal = (event: React.ChangeEvent<unknown>, newPage: number) => {
+    const limit = 10;
+    const offset = (newPage - 1) * limit;
+    getWithdrawals({limit, offset});
+    setPageWithdrawals(newPage);
+  };
+
   const location = useLocation();
   const [url, setUrl] = useState<string>(location.pathname.split('/')[2]);
   const navigate = useNavigate();
@@ -13,12 +55,43 @@ const RequestContainer = () => {
     setUrl(newValue);
     navigate(`/requests/${newValue}`);
   };
+
+  const pagination = () => {
+    if (url === 'conversions' && conversion?.data.count > 0 && !conversionLoading) {
+      return (
+        <Stack padding="10px">
+          <Pagination
+            count={pageCountConversion}
+            page={pageConversion}
+            shape="rounded"
+            onChange={handleChangePageConversion}
+            size="small"
+          />
+        </Stack>
+      )
+    } else if (url === 'withdrawals' && withdrawals?.data.count > 0 && !withdrawalLoading) {
+      return (
+        <Stack padding="10px">
+          <Pagination
+            count={pageCountWithdrawals}
+            page={pageWithdrawals}
+            shape="rounded"
+            onChange={handleChangePageWithdrawal}
+            size="small"
+          />
+        </Stack>
+      )
+    } else return null;
+  }
   return (
-    <ZionBaseCard isLine={false} title="Requests">
-      <TabHeader listItemTab={listTabsItem} val={url} callback={changeTab}/>
-      <Divider/>
-      <Outlet/>
-    </ZionBaseCard>
+    <Box>
+      <ZionBaseCard isLine={false} title="Requests">
+        <TabHeader listItemTab={listTabsItem} val={url} callback={changeTab}/>
+        <Divider/>
+        <Outlet/>
+      </ZionBaseCard>
+      {pagination()}
+    </Box>
   );
 }
 

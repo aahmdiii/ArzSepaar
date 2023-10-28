@@ -7,7 +7,10 @@ import {TableRowsLoader, TableList} from '@new-zion/theme-ui';
 import {headerTableWithdrawal, headerTableMobileWithdrawal} from '../../../../core/constant';
 import {IListWithdrawal} from '../../../../core/model';
 
-const TableSection: FC<IListWithdrawal> = ({listWithdrawal}) => {
+export type ListWithdrawal = {
+  listWithdrawal?: IListWithdrawal[],
+}
+const TableSection: FC<ListWithdrawal> = ({listWithdrawal}) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const validateString = (text: string | undefined) => {
@@ -26,30 +29,27 @@ const TableSection: FC<IListWithdrawal> = ({listWithdrawal}) => {
   return (
     <TableList headerCells={dataTableLabel()}>
       {listWithdrawal ? (
-        listWithdrawal.map((item: any) => (
+        listWithdrawal.map((item) => (
           <TableRow key={item.id}>
             <TableCell align="center" size="small">
-              {validateString(item.a)}
-            </TableCell>
-            <TableCell align="center" size="small" >
-              {validateString(item.b)}
+              {validateString(item.reference)}
             </TableCell>
             <TableCell align="center" size="small">
-              {validateString(item.c)}
+              {item.amount}
+            </TableCell>
+            <TableCell align="center" size="small">
+              {validateString(item.address)}
             </TableCell>
             <TableCell align="center" size="small" sx={{display: isMobile ? 'none' : 'table-cell'}}>
-              {validateString(item.d)}
+              {validateString(item.created_at)}
             </TableCell>
             <TableCell align="center" size="small" sx={{display: isMobile ? 'none' : 'table-cell'}}>
-              {validateString(item.e)}
-            </TableCell>
-            <TableCell align="center" size="small" sx={{display: isMobile ? 'none' : 'table-cell'}}>
-              {validateString(item.f)}
+              {validateString(item.status)}
             </TableCell>
           </TableRow>
         ))
       ) : isMobile ? (
-        <TableRowsLoader rowsNum={10} column={4}/>
+        <TableRowsLoader rowsNum={10} column={3}/>
       ) : (
         <TableRowsLoader rowsNum={10} column={5}/>
       )}

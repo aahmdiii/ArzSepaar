@@ -1,8 +1,8 @@
 import apiService from '../../../../../core/services';
 
-export const GET_USERS = 'shops/';
+export const GET_SHOPS = 'shops/';
 
-type UsersApiRequestOptions = {
+type ShopsApiRequestOptions = {
   limit?: number;
   offset?: number;
 };
@@ -11,10 +11,10 @@ type Params = {
   id: string;
 };
 export const shopsApi = {
-  useShopsApi: (params: UsersApiRequestOptions) => {
-    return apiService.get(GET_USERS, { params });
+  useShopsApi: (params: ShopsApiRequestOptions) => {
+    return apiService.get(GET_SHOPS, { params });
   },
   useShopsApiWithId: ({ id }: Params) => {
-    return apiService.get(GET_USERS + id + '/');
+    return apiService.get(GET_SHOPS + id + '/');
   },
 };
