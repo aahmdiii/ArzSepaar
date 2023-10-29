@@ -796,7 +796,20 @@ class SupportBuyNetworkSerializer(Serializer):
 
 
 class SupportCurrencySerializer(ModelSerializer):
-    coin_code: CharField = CharField(source="coin.code", read_only=True)
+    coin: CharField = CharField(source="coin.code", read_only=True)
+    network: CharField = CharField(source="network.name", read_only=True)
+    fee = DecimalField(
+        source="original_fee",
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=4,
+        read_only=True,
+    )
+    price = DecimalField(
+        source="coin.standard_price",
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=4,
+        read_only=True,
+    )
 
     class Meta:
         model = Currency
@@ -804,9 +817,9 @@ class SupportCurrencySerializer(ModelSerializer):
             *BaseSerializer.Meta.fields,
             "name",
             "coin",
-            "coin_code",
             "network",
             "fee",
+            "price",
             "disable",
             "popular",
             "stable",

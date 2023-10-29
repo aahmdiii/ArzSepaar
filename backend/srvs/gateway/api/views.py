@@ -1798,32 +1798,6 @@ class SupportSessionViewSet(ReadOnlyModelViewSet):
     ordering_fields = ["created_at"]
 
 
-class SupportShopIPViewSet(ModelViewSet):
-    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
-    throttle_scope = "support"
-    queryset = ShopIP.objects.all()
-    serializer_class = SupportShopIPSerializer
-    filter_backends = [OrderingFilter, DjangoFilterBackend]
-    filterset_fields = {
-        "shop": ["exact"],
-        "status": ["exact"],
-    }
-    ordering_fields = ["created_at"]
-
-
-class SupportShopWalletViewSet(ModelViewSet):
-    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
-    throttle_scope = "support"
-    queryset = ShopWallet.objects.all()
-    serializer_class = SupportShopWalletSerializer
-    filter_backends = [OrderingFilter, DjangoFilterBackend]
-    filterset_fields = {
-        "shop": ["exact"],
-        "status": ["exact"],
-    }
-    ordering_fields = ["created_at"]
-
-
 class SupportShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
     throttle_scope = "support"
@@ -1868,70 +1842,111 @@ class SupportShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
         )
         return Response(result_serializer.data)
 
+    class SupportShopIPViewSet(ModelViewSet):
+        permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+        throttle_scope = "support"
+        queryset = ShopIP.objects.all()
+        serializer_class = SupportShopIPSerializer
+        filter_backends = [OrderingFilter, DjangoFilterBackend]
+        filterset_fields = {
+            "status": ["exact"],
+        }
+        ordering_fields = ["created_at"]
 
-class SupportShopTokenViewSet(ModelViewSet):
-    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
-    throttle_scope = "support"
-    queryset = ShopToken.objects.all()
-    serializer_class = SupportShopTokenSerializer
-    filter_backends = [OrderingFilter, DjangoFilterBackend]
-    filterset_fields = {
-        "user": ["exact"],
-        "user__email": ["icontains"],
-        "shop": ["exact"],
-        "created": ["gt", "lt"],
-    }
-    ordering_fields = ["created"]
+        def get_queryset(self) -> QuerySet:
+            shop_id = self.kwargs["shop_pk"]
+            shop: Shop = get_object_or_404(Shop, pk=shop_id)
+            return ShopIP.objects.filter(shop=shop)
 
+    class SupportShopWalletViewSet(ModelViewSet):
+        permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+        throttle_scope = "support"
+        queryset = ShopWallet.objects.all()
+        serializer_class = SupportShopWalletSerializer
+        filter_backends = [OrderingFilter, DjangoFilterBackend]
+        filterset_fields = {
+            "status": ["exact"],
+        }
+        ordering_fields = ["created_at"]
 
-class SupportReferralLinkViewSet(ReadOnlyModelViewSet):
-    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
-    throttle_scope = "support"
-    queryset = ReferralLink.objects.all()
-    serializer_class = SupportReferralLinkSerializer
-    filter_backends = [OrderingFilter, DjangoFilterBackend]
-    filterset_fields = {
-        "created_at": ["gt", "lt"],
-        "shop": ["exact"],
-        "name": ["icontains"],
-        "page": ["exact"],
-        "visited_count": ["gt", "lt"],
-    }
-    ordering_fields = ["created_at"]
+        def get_queryset(self) -> QuerySet:
+            shop_id = self.kwargs["shop_pk"]
+            shop: Shop = get_object_or_404(Shop, pk=shop_id)
+            return ShopWallet.objects.filter(shop=shop)
 
-    @action(
-        methods=["get"],
-        detail=True,
-        serializer_class=SupportAffiliateUserSerializer,
-        url_path="affiliate-users",
-    )
-    def affiliate_users(self, request: Request, pk=None) -> Response:
-        _ = request
-        del request
+    class SupportShopTokenViewSet(ModelViewSet):
+        permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+        throttle_scope = "support"
+        queryset = ShopToken.objects.all()
+        serializer_class = SupportShopTokenSerializer
+        filter_backends = [OrderingFilter, DjangoFilterBackend]
+        filterset_fields = {
+            "user": ["exact"],
+            "user__email": ["icontains"],
+            "created": ["gt", "lt"],
+        }
+        ordering_fields = ["created"]
 
-        referral_link: ReferralLink = get_object_or_404(ReferralLink, pk=pk)
-        affiliate_users: QuerySet[User] = referral_link.registered_users
-        serializer = SupportAffiliateUserSerializer(affiliate_users, many=True)
-        return Response(serializer.data)
+        def get_queryset(self) -> QuerySet:
+            shop_id = self.kwargs["shop_pk"]
+            shop: Shop = get_object_or_404(Shop, pk=shop_id)
+            return ShopToken.objects.filter(shop=shop)
 
+    class SupportShopCurrencyViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
+        permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+        throttle_scope = "support"
+        queryset = ShopCurrency.objects.all()
+        serializer_class = SupportShopCurrencySerializer
+        filter_backends = [OrderingFilter, DjangoFilterBackend]
+        filterset_fields = {
+            "currency__name": ["icontains"],
+            "currency__popular": ["exact"],
+            "currency__stable": ["exact"],
+            "active": ["exact"],
+            "auto_convert": ["exact"],
+            "fee_paid_by_user": ["exact"],
+            "commission_paid_by_user": ["exact"],
+        }
+        ordering_fields = ["created_at"]
 
-class SupportShopCurrencyViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
-    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
-    throttle_scope = "support"
-    queryset = ShopCurrency.objects.all()
-    serializer_class = SupportShopCurrencySerializer
-    filter_backends = [OrderingFilter, DjangoFilterBackend]
-    filterset_fields = {
-        "shop": ["exact"],
-        "currency__name": ["icontains"],
-        "currency__popular": ["exact"],
-        "currency__stable": ["exact"],
-        "active": ["exact"],
-        "auto_convert": ["exact"],
-        "fee_paid_by_user": ["exact"],
-        "commission_paid_by_user": ["exact"],
-    }
-    ordering_fields = ["created_at"]
+        def get_queryset(self) -> QuerySet:
+            shop_id = self.kwargs["shop_pk"]
+            shop: Shop = get_object_or_404(Shop, pk=shop_id)
+            return ShopCurrency.objects.filter(shop=shop)
+
+    class SupportReferralLinkViewSet(ReadOnlyModelViewSet):
+        permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+        throttle_scope = "support"
+        queryset = ReferralLink.objects.all()
+        serializer_class = SupportReferralLinkSerializer
+        filter_backends = [OrderingFilter, DjangoFilterBackend]
+        filterset_fields = {
+            "created_at": ["gt", "lt"],
+            "name": ["icontains"],
+            "page": ["exact"],
+            "visited_count": ["gt", "lt"],
+        }
+        ordering_fields = ["created_at"]
+
+        def get_queryset(self) -> QuerySet:
+            shop_id = self.kwargs["shop_pk"]
+            shop: Shop = get_object_or_404(Shop, pk=shop_id)
+            return ReferralLink.objects.filter(shop=shop)
+
+        @action(
+            methods=["get"],
+            detail=True,
+            serializer_class=SupportAffiliateUserSerializer,
+            url_path="affiliate-users",
+        )
+        def affiliate_users(self, request: Request, pk=None) -> Response:
+            _ = request
+            del request
+
+            referral_link: ReferralLink = get_object_or_404(ReferralLink, pk=pk)
+            affiliate_users: QuerySet[User] = referral_link.registered_users
+            serializer = SupportAffiliateUserSerializer(affiliate_users, many=True)
+            return Response(serializer.data)
 
 
 class SupportInvoiceViewSet(ReadOnlyModelViewSet):

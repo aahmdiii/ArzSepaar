@@ -35,11 +35,7 @@ from backend.srvs.gateway.api.views import (
     SupportPaymentViewSet,
     SupportReferralLinkViewSet,
     SupportSessionViewSet,
-    SupportShopCurrencyViewSet,
-    SupportShopIPViewSet,
-    SupportShopTokenViewSet,
     SupportShopViewSet,
-    SupportShopWalletViewSet,
     SupportUserViewSet,
     SupportWithdrawalViewSet,
     TransactionViewSet,
@@ -135,20 +131,30 @@ shop_router.register(r"tokens", SelfShopViewSet.SelfShopTokenViewSet, basename="
 shop_router.register(r"shops-wallets", SelfShopViewSet.SelfShopWalletViewSet, basename="self_shops_wallets")
 shop_router.register(r"shops-ips", SelfShopViewSet.SelfShopIPViewSet, basename="self_shops_ips")
 
-support_router.register("users", SupportUserViewSet, basename="support_users")
-support_router.register("sessions", SupportSessionViewSet, basename="support_sessions")
-support_router.register("shops", SupportShopViewSet, basename="support_shops")
-support_router.register("ips", SupportShopIPViewSet, basename="support_ips")
-support_router.register("wallets", SupportShopWalletViewSet, basename="support_wallets")
-support_router.register("tokens", SupportShopTokenViewSet, basename="support_tokens")
-support_router.register("referral-links", SupportReferralLinkViewSet, basename="support_referral_links")
-support_router.register("currencies", SupportCurrencyViewSet, basename="support_currencies")
-support_router.register("shop-currencies", SupportShopCurrencyViewSet, basename="support_shops_currencies")
-support_router.register("invoices", SupportInvoiceViewSet, basename="support_invoices")
-support_router.register("payments", SupportPaymentViewSet, basename="support_payments")
-support_router.register("withdrawals", SupportWithdrawalViewSet, basename="support_withdrawal")
-support_router.register("conversions", SupportConversionViewSet, basename="support_conversion")
-support_router.register("networks", SupportNetworkViewSet, basename="support_networks")
+support_router.register(r"users", SupportUserViewSet, basename="support_users")
+support_router.register(r"sessions", SupportSessionViewSet, basename="support_sessions")
+support_router.register(r"shops", SupportShopViewSet, basename="support_shops")
+support_router.register(r"referral-links", SupportReferralLinkViewSet, basename="support_referral_links")
+support_router.register(r"currencies", SupportCurrencyViewSet, basename="support_currencies")
+support_router.register(r"invoices", SupportInvoiceViewSet, basename="support_invoices")
+support_router.register(r"payments", SupportPaymentViewSet, basename="support_payments")
+support_router.register(r"withdrawals", SupportWithdrawalViewSet, basename="support_withdrawal")
+support_router.register(r"conversions", SupportConversionViewSet, basename="support_conversion")
+support_router.register(r"networks", SupportNetworkViewSet, basename="support_networks")
+
+support_shop_router = routers.NestedSimpleRouter(support_router, r"shops", lookup="shop")
+support_shop_router.register(r"ips", SupportShopViewSet.SupportShopIPViewSet, basename="support_ips")
+support_shop_router.register(r"wallets", SupportShopViewSet.SupportShopWalletViewSet, basename="support_wallets")
+support_shop_router.register(r"tokens", SupportShopViewSet.SupportShopTokenViewSet, basename="support_tokens")
+support_shop_router.register(
+    r"referral-links",
+    SupportShopViewSet.SupportReferralLinkViewSet,
+    basename="support_referral_links")
+support_shop_router.register(
+    r"currencies",
+    SupportShopViewSet.SupportShopCurrencyViewSet,
+    basename="support_shops_currencies",
+)
 
 urlpatterns: list[URLPattern | URLResolver]
 urlpatterns = []
@@ -169,6 +175,7 @@ if GATEWAY_TYPE == "SELF":
 if GATEWAY_TYPE == "SUPPORT":
     urlpatterns += [
         path("", include(support_router.urls)),
+        path("", include(support_shop_router.urls)),
     ]
 if GATEWAY_TYPE == "ADMIN":
     urlpatterns += [
@@ -195,6 +202,7 @@ if GATEWAY_TYPE == "TEST":
         path("ht/", include("health_check.urls", namespace="health_check")),
         path("_api/", include(private_router.urls)),
         path("support/", include(support_router.urls)),
+        path("support/", include(support_shop_router.urls)),
         path("api/", include(public_router.urls)),
         path("self/", include(self_router.urls)),
         path("self/", include(shop_router.urls)),
