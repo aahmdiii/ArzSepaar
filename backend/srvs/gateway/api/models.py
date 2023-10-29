@@ -1465,6 +1465,12 @@ class Subscription(PreliminaryTransaction):
         return float(self.amount / (10 ** self.currency.coin.decimals))
 
 
+class MassWithdrawal(PreliminaryTransaction):
+    validated_at: DateTimeField[datetime] = DateTimeField(
+        null=True,
+    )
+
+
 class SubscriptionCustomer(BaseAbstractModel):
     email: CharField[str] = CharField(max_length=256)
     subscription: ForeignKey[Subscription] = ForeignKey(
@@ -2352,6 +2358,7 @@ class Withdrawal(TransactionRequest):
         WITHDRAW: int = 1
         AFFILIATE_WITHDRAW: int = 2
         BANK_WITHDRAWAL = 3
+        MASS_WITHDRAWAL = 4
 
     address: TextField[str] = TextField(unique=False, db_index=True, null=False, blank=False)
     external_reference: TextField[str] = TextField(null=True, blank=True)

@@ -60,6 +60,7 @@ from backend.srvs.gateway.api.settings import (
     ROUND_DECIMAL,
 )
 
+
 # region basic serializers
 
 
@@ -1986,6 +1987,19 @@ class SelfInviteSubscriptionCustomerSerializer(Serializer):
     email: EmailField = EmailField(max_length=256)
     subscription: UUIDField = UUIDField(read_only=True)
     id: UUIDField = UUIDField(read_only=True)
+
+
+class SelfGenerateMassWithdrawalItemSerializer(Serializer):
+    currency: CharField = CharField(max_length=16, required=True, source="currency.name")
+    amount: FloatField = FloatField(required=True, source="standard_amount")
+    address: CharField = CharField(max_length=128, source="withdrawal.address")
+
+
+class SelfGenerateMassWithdrawalSerializer(Serializer):
+    items: SelfGenerateMassWithdrawalItemSerializer = SelfGenerateMassWithdrawalItemSerializer(
+        many=True,
+        source="transaction_requests",
+    )
 
 
 class SelfGenerateDonationLinkSerializer(ModelSerializer):

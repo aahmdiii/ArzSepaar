@@ -80,7 +80,7 @@ from backend.srvs.gateway.api.models import (
     SubscriptionCustomer,
     Transaction,
     User,
-    Withdrawal,
+    Withdrawal, MassWithdrawal,
 )
 from backend.srvs.gateway.api.permissions import (
     AllowedIpList,
@@ -176,7 +176,7 @@ from backend.srvs.gateway.api.serializers import (
     TransactionSerializer,
     UserUpdateKYCStateSerializer,
     WithdrawalSerializer,
-    WithdrawalUpdateTransactionHashSerializer,
+    WithdrawalUpdateTransactionHashSerializer, SelfGenerateMassWithdrawalSerializer,
 )
 from backend.srvs.gateway.api.settings import (
     COIN_MARKET_CAP_API_URL,
@@ -872,6 +872,39 @@ class SelfShopViewSet(
     def get_queryset(self) -> QuerySet:
         user: User = User.objects.get(id=self.request.user.id)
         return user.available_shops
+
+    @action(
+        methods=["post"],
+        detail=True,
+        url_path="generate-mass-withdrawal",
+        serializer_class=SelfGenerateMassWithdrawalSerializer,
+    )
+    def generate_mass_withdrawal(self, request: Request, pk) -> HttpResponse:
+        serializer = SelfGenerateMassWithdrawalSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        shop = get_object_or_404(self.get_queryset(), pk=pk)
+        mass_withdrawal: MassWithdrawal = MassWithdrawal(
+            shop=shop,
+        )
+        mass_withdrawal.save()
+        for item in validated_data["transaction_requests"]:
+            currency: Currency = get_object_or_404(Currency, name=item["currency"]["name"])
+            amount = item["standard_amount"] * 10 ** currency.coin.decimals
+            withdrawal: Withdrawal = Withdrawal(
+                currency=currency,
+                amount=amount,
+                address=item["withdrawal"]["address"],
+                preliminary_transaction=mass_withdrawal,
+                fee=0,
+                commission=0,
+                type=Withdrawal.Type.MASS_WITHDRAWAL,
+            )
+            withdrawal.save()
+
+        result_serializer = SelfGenerateMassWithdrawalSerializer(instance=mass_withdrawal)
+        return Response(status=HTTP_201_CREATED, data=result_serializer.data)
 
     @action(
         methods=["post"],
