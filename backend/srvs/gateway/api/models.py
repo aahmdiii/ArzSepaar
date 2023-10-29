@@ -368,6 +368,10 @@ class User(AbstractUser):
         devices = list(devices)
         return len(devices) > 0
 
+    @property
+    def tokens(self) -> QuerySet:
+        raise NotImplementedError
+
     def update(
         self,
         first_name: str | None = None,

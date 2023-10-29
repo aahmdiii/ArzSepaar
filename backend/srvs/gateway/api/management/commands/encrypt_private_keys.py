@@ -1,11 +1,8 @@
-import base64
 
-from cryptography.hazmat.primitives import hashes, serialization
-from cryptography.hazmat.primitives.asymmetric import padding
 from django.core.management.base import BaseCommand
 
-from backend.srvs.gateway.api.models import Payment, Wallet
 from backend.libs.cipher import encrypt
+from backend.srvs.gateway.api.models import Wallet
 
 
 class Command(BaseCommand):

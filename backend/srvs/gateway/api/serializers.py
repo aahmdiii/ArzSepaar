@@ -1119,11 +1119,23 @@ class PublicSubscriptionCustomerSerializer(BaseSerializer):
 
 # region self serializers
 
+class SelfShopTokenSerializer(ModelSerializer):
+    token: CharField = CharField(source="key", read_only=True)
+    shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(read_only=True)
+
+    class Meta:
+        model = ShopToken
+        fields = [
+            "token",
+            "user",
+            "shop",
+        ]
+
 
 class SelfUserSerializer(ModelSerializer):
     phone: PhoneNumberField = PhoneNumberField(required=False)
     company: RegexField = RegexField("^[a-zA-Z ]{0,32}$", required=False)
-    token: SerializerMethodField = SerializerMethodField()
+    tokens: SelfShopTokenSerializer = SelfShopTokenSerializer(many=True)
 
     class Meta:
         model = User
@@ -1135,7 +1147,7 @@ class SelfUserSerializer(ModelSerializer):
             "phone",
             "is_active",
             "company",
-            "token",
+            "tokens",
         ]
         read_only_fields = [
             "id",
@@ -1143,27 +1155,7 @@ class SelfUserSerializer(ModelSerializer):
             "last_name",
             "email",
             "is_active",
-            "token",
-        ]
-
-    @staticmethod
-    def get_token(obj):
-        token = Token.objects.filter(user_id=obj.pk).first()
-        if token:
-            return token.key
-        return None
-
-
-class SelfShopTokenSerializer(ModelSerializer):
-    token: CharField = CharField(source="key", read_only=True)
-    shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(read_only=True)
-
-    class Meta:
-        model = ShopToken
-        fields = [
-            "token",
-            "user",
-            "shop",
+            "tokens",
         ]
 
 
@@ -1895,7 +1887,6 @@ class SelfGenerateReferralLinkSerializer(ModelSerializer):
 
 
 class SelfMemberSerializer(BaseSerializer):
-
     class Meta:
         model = Member
         fields = [
