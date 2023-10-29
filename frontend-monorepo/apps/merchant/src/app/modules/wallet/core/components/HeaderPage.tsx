@@ -8,6 +8,7 @@ import RightArrowIcon from '@new-zion/assets/svg/arrow-right.svg';
 import {useNavigate} from 'react-router-dom';
 import {useTranslation} from 'react-i18next';
 import {WalletWidgetContainer} from '@merchant/app/modules/wallet/core/style';
+import Skeleton from '@mui/material/Skeleton';
 
 
 export interface IHeaderPage {
@@ -23,8 +24,14 @@ export const HeaderPage:FC<IHeaderPage> = ({balance}) => {
         <WidgetCard title={t('wallet.estimated')} >
           <Box display="flex" flexDirection="column" justifyContent="space-between" height="88px">
             <Typography variant="xLarge">
-              {balance}
-               $
+              {balance ? (
+                <>
+                  {balance}
+                  $
+                </>
+              ) : (
+                <Skeleton variant="rectangular" width={150} animation="wave" />
+              )}
             </Typography>
             <Box>
               <Button variant="outlined" size="small" onClick={() => navigate('/wallet/withdrawal')}>

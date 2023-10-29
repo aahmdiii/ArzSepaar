@@ -1,10 +1,11 @@
-import { Routes, Route, BrowserRouter } from 'react-router-dom';
-import { PrivateRoutes } from './PrivateRoutes';
+import {BrowserRouter, Route, Routes} from 'react-router-dom';
+import {PrivateRoutes} from './PrivateRoutes';
 import ErrorsPage from '../modules/errors/ErrorsPage';
 import App from '../App';
 import Start from '../modules/start/pages';
 
 function AppRoutes () {
+
   return (
     <BrowserRouter>
       <Routes>

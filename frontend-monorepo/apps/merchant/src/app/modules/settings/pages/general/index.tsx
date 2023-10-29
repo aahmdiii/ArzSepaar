@@ -1,15 +1,24 @@
-import React, {FC} from 'react';
+import React, {FC, useContext, useEffect} from 'react';
 import HeaderSection from '@merchant/app/modules/settings/pages/general/core/components/headerSection';
 import DefaultCurrency from '@merchant/app/modules/settings/pages/general/core/components/DefaultCurrency';
 import LastSection from '@merchant/app/modules/settings/pages/general/core/components/LastSection';
+import {generalSetting} from '@merchant/app/modules/settings/pages/general/core/service';
+import {Shop} from '@merchant/app/routing/PrivateRoutes';
 
 
 const General:FC = () => {
+  const shopInfo = useContext(Shop);
+  const { mutate: getProfile, data: profile } = generalSetting.useGetProfile();
+
+  useEffect(() => {
+    getProfile()
+  }, []);
+
   return (
     <>
-      <HeaderSection/>
+      <HeaderSection userName={profile?.data.results[0].first_name}/>
       <DefaultCurrency />
-      <LastSection />
+      <LastSection apiKey={profile?.data.results[0].token} shopId={shopInfo?.id} />
     </>
   )
 }

@@ -6,9 +6,14 @@ import Button from '@mui/material/Button';
 import FormControl from '@mui/material/FormControl';
 import {useTranslation} from 'react-i18next';
 import {FilledInputCallBack, InputLabelCallBack} from '@merchant/app/modules/settings/pages/general/core/style';
+import Skeleton from '@mui/material/Skeleton';
+
+export interface IHeaderSection {
+  userName: string
+}
 
 
-const HeaderSection:FC = () => {
+const HeaderSection:FC<IHeaderSection> = ({ userName }) => {
   const { t } = useTranslation();
   return (
     <ZionBaseCard title={t('settings.general.shopSetting')} description={t('settings.general.shopSettingDescription')} isLine>
@@ -18,7 +23,9 @@ const HeaderSection:FC = () => {
           <Typography variant="smallMedium">{t('settings.general.shopNameDescription')}</Typography>
         </Box>
         <Box mt={2}>
-          <Typography variant="xLarge" color="success.400">Develop</Typography>
+          <Typography variant="xLarge" color="success.400">
+            {userName != undefined ? userName : <Skeleton />}
+          </Typography>
         </Box>
         <Box>
           <Button variant='text' disableRipple size="small" sx={{ display: 'block', textAlign: 'start' }}>

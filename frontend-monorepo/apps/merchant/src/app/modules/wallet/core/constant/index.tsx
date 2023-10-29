@@ -16,21 +16,21 @@ export const headerTable:IHeaderCell[] = [
 ];
 
 export interface IIDetailTable {
-  currency: string,
+  currency_name: string,
   icon:  ReactNode,
-  sum: string
+  balance: string
 }
 
 
 export const rows:IIDetailTable[] = [
   {
-    currency: 'BTC',
+    currency_name: 'BTC',
     icon: <BtcIcon />,
-    sum: '10'
+    balance: '0'
   },
   {
-    currency: 'Eth',
+    currency_name: 'Eth',
     icon: <EthIcon />,
-    sum: '10'
+    balance: '0'
   }
 ];

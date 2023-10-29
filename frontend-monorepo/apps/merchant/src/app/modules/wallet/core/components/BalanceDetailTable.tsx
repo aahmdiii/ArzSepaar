@@ -1,5 +1,5 @@
 import Box from '@mui/material/Box';
-import { TableList, ZionBaseCard } from '@new-zion/theme-ui';
+import {CurrencyInfo, TableList, ZionBaseCard} from '@new-zion/theme-ui';
 import {
   headerTable,
   IIDetailTable,
@@ -8,6 +8,7 @@ import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import SvgIcon from '@mui/material/SvgIcon';
 import Typography from '@mui/material/Typography';
+import SkeletonTable from '@merchant/app/modules/wallet/core/components/SkeletonTable';
 import { useTranslation } from 'react-i18next';
 import { FC } from 'react';
 
@@ -18,28 +19,38 @@ export interface IBalanceDetailTable {
 const BalanceDetailTable: FC<IBalanceDetailTable> = ({ dataTable }) => {
   const { t } = useTranslation();
   return (
-    <Box>
-      <ZionBaseCard
-        isImage={false}
-        title={t('global.availableBalance')}
-        description={t('wallet.availableBalanceText')}
-      >
-        <TableList headerCells={headerTable}>
-          {dataTable.map((row) => (
-            <TableRow key={row.currency}>
-              <TableCell>
-                <Box display="flex" gap={1}>
-                  <SvgIcon>{row.icon}</SvgIcon>
-                  <Typography>{row.currency}</Typography>
-                </Box>
-              </TableCell>
-              <TableCell align="right">{row.sum} $</TableCell>
-            </TableRow>
-          ))}
-        </TableList>
-      </ZionBaseCard>
-    </Box>
-  );
-};
+    <>
+      <Box width={{ lg: '100%' }}>
+        <ZionBaseCard title={t('global.availableBalance')} description={t('wallet.availableBalanceText')} >
+          <TableList headerCells={headerTable} >
+            {dataTable.length > 0 ? (
+              <>
+                {dataTable.map((row) => (
+                  <TableRow>
+                    <TableCell>
+                      <Box display="flex" gap={1}>
+                        <SvgIcon>
+                          {CurrencyInfo[row.currency_name] && CurrencyInfo[row.currency_name].img}
+                          {row.icon}
+                        </SvgIcon>
+                        <Typography>
+                          {row.currency_name}
+                        </Typography>
+                      </Box>
+                    </TableCell>
+                    <TableCell align="right">{row.balance} $</TableCell>
+                  </TableRow>
+                ))}
+              </>
+            ) : (
+              <SkeletonTable/>
+            ) }
+
+          </TableList>
+        </ZionBaseCard>
+      </Box>
+    </>
+  )
+}
 
 export default BalanceDetailTable;

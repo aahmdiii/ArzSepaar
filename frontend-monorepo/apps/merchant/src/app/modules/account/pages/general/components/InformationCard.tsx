@@ -2,6 +2,7 @@ import Box from '@mui/material/Box';
 import {FC} from 'react';
 import Typography from '@mui/material/Typography';
 import {useTranslation} from 'react-i18next';
+import Skeleton from '@mui/material/Skeleton';
 
 export interface IInformationCard {
   title: string,
@@ -22,7 +23,7 @@ const InformationCard:FC<IInformationCard> = ({ title, informationText }) => {
         </Typography>
         {informationText ? (
           <Typography variant="xLarge" color="primary">
-            {informationText}
+            {informationText ? informationText : <Skeleton />}
           </Typography>
         ) : (
           <Typography variant="xLarge" sx={{ opacity: .2 }}>

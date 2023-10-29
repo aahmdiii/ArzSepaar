@@ -5,6 +5,7 @@ import {ZionMain} from './styled';
 import Box from '@mui/material/Box';
 import {sidebarBottom, sidebarTop} from '@merchant/core/constant/sidebar';
 function App () {
+
   return (
     <>
       <Sidebar sidebarBottom={sidebarBottom} sidebarTop={sidebarTop}/>

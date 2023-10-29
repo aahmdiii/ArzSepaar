@@ -7,12 +7,21 @@ import SvgIcon from '@mui/material/SvgIcon';
 import Divider from '@mui/material/Divider';
 import Button from '@mui/material/Button';
 import {useTranslation} from 'react-i18next';
+import Skeleton from '@mui/material/Skeleton';
+import shop from '@support/app/modules/shops/pages/details/components/Shop';
 
-const LastSection:FC = () => {
+export interface ILastSection {
+  apiKey: string,
+  shopId: string | undefined
+}
+
+const LastSection:FC<ILastSection> = ({ apiKey, shopId }) => {
   const { t } = useTranslation();
   const copyToClipboard = useCallback(
-    (text:string) => {
-      navigator.clipboard.writeText(text);
+    (text:string | undefined) => {
+      if (typeof text === 'string') {
+        navigator.clipboard.writeText(text);
+      }
     },
     [],
   );
@@ -29,10 +38,10 @@ const LastSection:FC = () => {
             alignItems="center"
             width={{ lg: '37%', xs: '100%' }}
             sx={{ cursor: 'pointer' }}
-            onClick={() => copyToClipboard('81900ec9-0dae-461c-99b0-834396634a6f')}
+            onClick={() => copyToClipboard(shopId)}
           >
             <Typography variant="xLarge" color='success.400'>
-              81900ec9-0dae-461c-99b0-834396634a6f
+              {shopId != undefined ? shopId : <Skeleton/>}
             </Typography>
             <SvgIcon sx={{ width: '20px', height: '20ppx' }}>
               <CopyIcon />
@@ -53,7 +62,7 @@ const LastSection:FC = () => {
                 </Typography>
               </Typography>
               <Typography variant="xLarge" color='success.400'>
-                81900ec9-0dae-461c-99b0-834396634a6f
+                {apiKey !== undefined ? apiKey : <Skeleton/>}
               </Typography>
             </Box>
             <Box>

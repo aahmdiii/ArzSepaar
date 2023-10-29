@@ -3,11 +3,12 @@ import {MainContainer} from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Divider from '@mui/material/Divider';
-import LatestSessionTable from '@merchant/app/modules/account/pages/security/components/LatestSessionTable';
+import LatestSessionTable from '@merchant/app/modules/account/pages/security/core/components/LatestSessionTable';
 import Pagination from '@mui/material/Pagination';
 import {useTranslation} from 'react-i18next';
+import {ILatestSessionTable} from '@merchant/src/app/modules/account/pages/security/model';
 
-const SecurityBottomSection:FC = () => {
+const SecurityBottomSection:FC<ILatestSessionTable> = ({ latestSessions }) => {
   const { t } = useTranslation();
   return (
     <Box mt={3}>
@@ -23,7 +24,7 @@ const SecurityBottomSection:FC = () => {
           </Box>
         </Box>
         <Divider />
-        <LatestSessionTable />
+        <LatestSessionTable latestSessions={latestSessions} />
       </MainContainer>
       <Box mt={2}>
         <Pagination/>

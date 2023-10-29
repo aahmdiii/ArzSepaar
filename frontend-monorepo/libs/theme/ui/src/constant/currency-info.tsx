@@ -67,6 +67,10 @@ const CurrencyInfo: Record<string, CoinInfo> = {
     color: '#26A17B',
     img: <Tether />,
   },
+  'USDTTRC20': {
+    color: '#26A17B',
+    img: <Tether />,
+  },
   USDCERC20: {
     color: '#2675CA',
     img: <USDCoin />,
