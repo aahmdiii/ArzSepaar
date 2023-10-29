@@ -337,8 +337,7 @@ class User(AbstractUser):
         with db_transaction.atomic():
             super().save(*args, **kwargs)
             if adding:
-                shop: Shop = Shop.objects.create(name="default", owner=self, default=True)
-                ShopToken.objects.create(user=self, shop=shop)
+                Shop.objects.create(name="default", owner=self, default=True)
 
     @property
     def standard_status(self) -> str:
