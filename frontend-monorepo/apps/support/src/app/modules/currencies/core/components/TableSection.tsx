@@ -1,14 +1,18 @@
-import { FC } from 'react';
+import {FC} from 'react';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/material/styles';
-import { TableRowsLoader, TableList } from '@new-zion/theme-ui';
-import { headerTable, headerTableMobile, moreList } from '../constant';
-import { IListCurrencies } from '../model';
-import { MoreMenu } from '@new-zion/theme-ui';
+import {useTheme} from '@mui/material/styles';
+import {TableRowsLoader, TableList} from '@new-zion/theme-ui';
+import {headerTable, headerTableMobile, moreList} from '../constant';
+import {ICurrencies} from '../model';
+import {ActionsTable} from '@new-zion/theme-ui';
 
-const TableSection: FC<IListCurrencies> = ({ listCurrencies }) => {
+type ListCurrencies = {
+  listCurrencies?: ICurrencies[],
+}
+
+const TableSection: FC<ListCurrencies> = ({listCurrencies}) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const validateString = (text: string | undefined) => {
@@ -27,23 +31,26 @@ const TableSection: FC<IListCurrencies> = ({ listCurrencies }) => {
   return (
     <TableList headerCells={dataTableLabel()}>
       {listCurrencies ? (
-        listCurrencies.map((item: any, index: number) => (
-          <TableRow key={index}>
+        listCurrencies.map((item) => (
+          <TableRow key={item.id}>
             <TableCell align="center" size="small">
-              {validateString(item.a)}
+              {validateString(item.name)}
             </TableCell>
             <TableCell align="center" size="small">
-              {validateString(item.b)}
+              {item.fee}
             </TableCell>
             <TableCell align="center" size="small">
-              <MoreMenu list={moreList} id={index} />
+              {item.disable ? 'enabled' : 'disable'}
+            </TableCell>
+            <TableCell align="center" size="small">
+              <ActionsTable list={moreList} id={item.id}/>
             </TableCell>
           </TableRow>
         ))
       ) : isMobile ? (
-        <TableRowsLoader rowsNum={10} column={4} />
+        <TableRowsLoader rowsNum={10} column={4}/>
       ) : (
-        <TableRowsLoader rowsNum={10} column={5} />
+        <TableRowsLoader rowsNum={10} column={4}/>
       )}
     </TableList>
   );

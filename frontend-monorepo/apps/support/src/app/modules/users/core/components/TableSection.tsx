@@ -3,7 +3,7 @@ import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {useTheme} from '@mui/material/styles';
-import {TableRowsLoader, TableList, MoreMenu} from '@new-zion/theme-ui';
+import {TableRowsLoader, TableList, ActionsTable} from '@new-zion/theme-ui';
 import {IUserList} from '../model';
 import moment from 'moment/moment';
 import {headerTable, headerTableMobile, moreList} from '../constant';
@@ -58,7 +58,7 @@ const TableSection: FC<Props> = ({list}) => {
               )}
             </TableCell>
             <TableCell align="center" size="small">
-              <MoreMenu list={moreList} id={item.id}/>
+              <ActionsTable list={moreList} id={item.id}/>
             </TableCell>
           </TableRow>
         ))

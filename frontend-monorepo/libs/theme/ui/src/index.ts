@@ -1,4 +1,4 @@
-import { MuiTheme } from './lib/theme-ui';
+import {MuiTheme} from './lib/theme-ui';
 import WidgetCard from './lib/widget-card';
 import ZionSelect from './lib/select';
 import ZionSwitch from './lib/switch';
@@ -17,11 +17,12 @@ import MultiPercentage from './lib/multi-percentage';
 import WarningBox from './lib/warning-container';
 import TableList from './lib/table-list';
 import TableRowsLoader from './lib/table-skeleton';
-import ThreePoints from './lib/more-menu';
-import MoreMenu from './lib/more-menu';
+import ThreePoints from './lib/actions-table';
+import ActionsTable from './lib/actions-table';
 import Back from './lib/back';
 import Charts from './lib/charts';
 import CurrencyInfo from './constant/currency-info';
+
 export {
   MuiTheme,
   WidgetCard,
@@ -43,7 +44,7 @@ export {
   TableList,
   TableRowsLoader,
   ThreePoints,
-  MoreMenu,
+  ActionsTable,
   Back,
   Charts,
   CurrencyInfo

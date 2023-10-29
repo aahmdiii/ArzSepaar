@@ -3,28 +3,24 @@ export interface IHeaderCell {
   label: string;
   textAlign: string,
 }
-export const headerTable:IHeaderCell[] = [
-  {id: '1', label: 'name', textAlign: 'center'},
-  {id: '2', label: 'date', textAlign: 'center'},
-  {id: '3', label: 'view', textAlign: 'center'},
+
+export const headerTable: IHeaderCell[] = [
+  {id: '1', label: 'Name', textAlign: 'center'},
+  {id: '2', label: 'Fee', textAlign: 'center'},
+  {id: '3', label: 'Disable', textAlign: 'center'},
+  {id: '3', label: 'View', textAlign: 'center'},
 ];
 
-export const headerTableMobile:IHeaderCell[] = [
-  {id: '1', label: 'name', textAlign: 'center'},
-  {id: '2', label: 'date', textAlign: 'center'},
-  {id: '3', label: 'view', textAlign: 'center'},
+export const headerTableMobile: IHeaderCell[] = [
+  {id: '1', label: 'Name', textAlign: 'center'},
+  {id: '2', label: 'Fee', textAlign: 'center'},
+  {id: '3', label: 'Disable', textAlign: 'center'},
+  {id: '3', label: 'View', textAlign: 'center'},
 ];
-
-export const list = [
-  {
-    a: 'a',
-    b: 'b',
-  }
-]
 
 export const moreList = [
   {
     label: 'Details',
-    link: '/currencies/details',
+    link: '/currencies/details/',
   },
 ];

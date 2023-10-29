@@ -4,6 +4,11 @@ export interface IGridSection {
   children: ReactNode,
 }
 
-export interface IListCurrencies {
-  listCurrencies: any
+export interface ICurrencies {
+  name: string,
+  fee: number,
+  disable: string,
+  id: number,
 }
+
+

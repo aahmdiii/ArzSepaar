@@ -1,9 +1,9 @@
-import { FC } from 'react';
+import {FC} from 'react';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {useTheme} from '@mui/material/styles';
-import {TableRowsLoader, TableList, MoreMenu} from '@new-zion/theme-ui';
+import {TableRowsLoader, TableList, ActionsTable} from '@new-zion/theme-ui';
 import {headerTable, moreList} from '../../../core/constant';
 import {IShopsList} from '../../../core/model';
 import moment from 'moment';
@@ -13,7 +13,7 @@ export type List = {
   listShops?: IShopsList[],
 }
 
-const TableSection: FC<List> = ({ listShops }) => {
+const TableSection: FC<List> = ({listShops}) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const validateString = (text: string | undefined) => {
@@ -43,14 +43,14 @@ const TableSection: FC<List> = ({ listShops }) => {
               </Box>
             </TableCell>
             <TableCell align="center" size="small">
-              <MoreMenu list={moreList} id={item.id}/>
+              <ActionsTable list={moreList} id={item.id}/>
             </TableCell>
           </TableRow>
         ))
       ) : isMobile ? (
-        <TableRowsLoader rowsNum={10} column={4} />
+        <TableRowsLoader rowsNum={10} column={4}/>
       ) : (
-        <TableRowsLoader rowsNum={10} column={5} />
+        <TableRowsLoader rowsNum={10} column={4}/>
       )}
     </TableList>
   );

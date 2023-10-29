@@ -11,7 +11,7 @@ import Box from '@mui/material/Box';
 
 const ITEM_HEIGHT = 48;
 
-const MoreMenu: FC<IList> = ({list, id}) => {
+const ActionsTable: FC<IList> = ({list, id}) => {
   const options = list?.map((item: IOption) => ({
     label: item.label,
     link: item.link,
@@ -68,4 +68,4 @@ const MoreMenu: FC<IList> = ({list, id}) => {
   );
 }
 
-export default MoreMenu;
+export default ActionsTable;
