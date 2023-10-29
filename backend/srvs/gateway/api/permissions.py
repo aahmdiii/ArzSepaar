@@ -62,14 +62,17 @@ class IsOwnerOrMemberPermission(BasePermission):
         shop_id = view.kwargs.get("shop_pk")
 
         shop: Shop = get_object_or_404(Shop, pk=shop_id)
-        if shop.owner == user:
+        if shop.owner_id == user.id:
             authorization_header = request.META.get("HTTP_AUTHORIZATION")
             if not authorization_header:
                 return True
 
-            _, key = str.split(authorization_header, " ")
-            token: ShopToken = get_object_or_404(ShopToken, key=key)
-            if token.shop_id == shop.id:
+            method, key = str.split(authorization_header, " ")
+            if method.lower() != "token":
+                return True
+
+            token: ShopToken = ShopToken.objects.filter(key=key).first()
+            if token and token.shop_id == shop.id:
                 return True
 
             return False
