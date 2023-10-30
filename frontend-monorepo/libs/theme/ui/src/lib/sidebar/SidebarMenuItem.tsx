@@ -4,9 +4,9 @@ import {NavLink as RouterLink} from 'react-router-dom';
 import SvgIcon from '@mui/material/SvgIcon';
 import {FC} from 'react';
 import Box from '@mui/material/Box';
-import {StyledNavItemIcon} from './styled';
+import {StyledNavItemIcon} from './core/style/styled';
 import ListItemButton from '@mui/material/ListItemButton';
-import {INavItem, ISidebarMenuItem} from './model';
+import {INavItem, ISidebarMenuItem} from './core/model/model';
 import Typography from '@mui/material/Typography';
 import {useTranslation} from 'react-i18next';
 

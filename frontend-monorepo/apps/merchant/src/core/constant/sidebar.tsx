@@ -1,4 +1,3 @@
-import {ILanguageSelect, INavItem} from '../../../../../libs/theme/ui/src/lib/sidebar/model';
 import CashOutlineSvg from '@new-zion/assets/svg/BankNotes.svg';
 import CogOutlineSvg from '@new-zion/assets/svg/cog-outline.svg';
 import QueueListSvg from '@new-zion/assets/svg/QueueList.svg';
@@ -9,6 +8,7 @@ import Start from '@new-zion/assets/svg/StartLinear.svg';
 import Affiliate from '@new-zion/assets/svg/group.svg';
 import Russia from '@new-zion/assets/svg/ru.svg';
 import UnitedKingdom from '@new-zion/assets/svg/gb.svg';
+import {ILanguageSelect, INavItem} from '@merchant/core/models';
 export const sidebarTop: Array<INavItem> = [
   {
     title: 'sidebar.start',

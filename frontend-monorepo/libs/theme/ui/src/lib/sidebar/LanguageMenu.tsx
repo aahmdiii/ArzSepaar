@@ -1,13 +1,13 @@
 import Divider from '@mui/material/Divider';
-import { ButtonLanguage, LanguageItem } from './styled';
+import { ButtonLanguage, LanguageItem } from './core/style/styled';
 import SvgIcon from '@mui/material/SvgIcon';
 import LanguageIcon from '@new-zion/assets/svg/language.svg';
 import Menu from '@mui/material/Menu';
-import { language } from '@merchant/core/constant/sidebar';
 import Typography from '@mui/material/Typography';
 import React, { FC, useState } from 'react';
-import { ILanguageMenu } from './model';
+import { ILanguageMenu } from './core/model/model';
 import Box from '@mui/material/Box';
+import {language} from './core/constant';
 
 export const LanguageMenu: FC<ILanguageMenu> = ({ miniSidebar }) => {
   const [openMenuLang, setOpenMenuLang] = useState<null | HTMLElement>(null);

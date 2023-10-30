@@ -4,7 +4,7 @@ import Box from '@mui/material/Box';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import Button from '@mui/material/Button';
 import MenuItem from '@mui/material/MenuItem/MenuItem';
-import { StyledPropsSidebarContent, StylePropsUserShop } from './model';
+import { StyledPropsSidebarContent, StylePropsUserShop } from '../model/model';
 
 export const StyledNavItemIcon = styled(ListItemIcon)({
   minWidth: 40,

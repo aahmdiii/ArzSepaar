@@ -1,4 +1,4 @@
-import {INavItem} from '../../../../../libs/theme/ui/src/lib/sidebar/model';
+import {INavItem} from '../../../../../libs/theme/ui/src/lib/sidebar/core/model/model';
 import Transaction from '@new-zion/assets/svg/QueueList.svg';
 import ShopSvg from '@new-zion/assets/svg/shop.svg';
 import Currencies from '@new-zion/assets/svg/BankNotes.svg';

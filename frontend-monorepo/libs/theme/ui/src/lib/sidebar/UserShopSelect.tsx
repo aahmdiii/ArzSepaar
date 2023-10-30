@@ -1,8 +1,8 @@
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { FC } from 'react';
-import { IUserShopSelect } from './model';
-import { UserShopContainer } from './styled';
+import { IUserShopSelect } from './core/model/model';
+import { UserShopContainer } from './core/style/styled';
 import { useTranslation } from 'react-i18next';
 
 export const UserShopSelect: FC<IUserShopSelect> = ({

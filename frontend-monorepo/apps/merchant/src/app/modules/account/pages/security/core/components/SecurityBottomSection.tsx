@@ -6,7 +6,7 @@ import Divider from '@mui/material/Divider';
 import LatestSessionTable from '@merchant/app/modules/account/pages/security/core/components/LatestSessionTable';
 import Pagination from '@mui/material/Pagination';
 import {useTranslation} from 'react-i18next';
-import {ILatestSessionTable} from '@merchant/src/app/modules/account/pages/security/model';
+import {ILatestSessionTable} from '@merchant/app/modules/account/pages/security/core/model';
 
 const SecurityBottomSection:FC<ILatestSessionTable> = ({ latestSessions }) => {
   const { t } = useTranslation();

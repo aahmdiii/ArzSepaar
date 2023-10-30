@@ -1,5 +1,5 @@
 import {useMutation} from '@tanstack/react-query';
-import apiService from '@support/core/services';
+import apiService from '@merchant/core/services/index';
 
 export const getShops = {
   useGetShops: () => useMutation(() => apiService.get('shops/'), {

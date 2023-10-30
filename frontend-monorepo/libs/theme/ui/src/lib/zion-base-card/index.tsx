@@ -41,6 +41,7 @@ const ZionBaseCard: FC<IZionBaseCardProp> = ({
             <Box>
               <Typography
                 variant={titleSize ? titleSize : 'xLarge'}
+                // @ts-ignore
                 color={(theme) => (theme.palette.primary as ZionColor)['contrastText']}
               >
                 {title && t(title)}
@@ -56,6 +57,7 @@ const ZionBaseCard: FC<IZionBaseCardProp> = ({
               <Typography
                 variant="smallMedium"
                 color={(theme) =>
+                  // @ts-ignore
                   (theme.palette.primary as ZionColor)['contrastText']
                 }
               >

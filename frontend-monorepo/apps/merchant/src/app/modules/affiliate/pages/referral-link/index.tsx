@@ -14,7 +14,6 @@ const ReferralLink:FC = () => {
   return (
     <>
       <ZionBaseCard
-        isImage={true}
         title='affiliate.referralLink.title'
         description='affiliate.referralLink.description'
         moreDescription={t('affiliate.referralLink.moreDescription')}

@@ -42,6 +42,7 @@ const ZionModal: FC<IModal> = (
             </IconButton>
           </Box>
           <Typography
+            // @ts-ignore
             color={(theme) => (theme.palette.primary as ZionColor)['dark']}
             variant="xLarge"
           >
@@ -50,6 +51,7 @@ const ZionModal: FC<IModal> = (
           <Typography
             variant="smallMedium"
             color={(theme) =>
+              // @ts-ignore
               (theme.palette.primary as ZionColor)['contrastText']
             }
             sx={{ opacity: '0.6' }}

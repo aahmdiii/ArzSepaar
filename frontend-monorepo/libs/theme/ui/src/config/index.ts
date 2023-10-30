@@ -9,6 +9,7 @@ const customTheme = createTheme();
 const theme = createTheme({
   palette: colors,
   breakpoints,
+  // @ts-ignore
   typography,
   components: { ...components(customTheme) } as Components,
 });

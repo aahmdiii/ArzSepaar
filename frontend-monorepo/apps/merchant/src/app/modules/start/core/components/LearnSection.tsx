@@ -9,7 +9,7 @@ import {useTranslation} from 'react-i18next';
 export const LearnSection = () => {
   const { t } = useTranslation();
   return (
-    <ZionBaseCard title="start.learnMore" isImage={false}>
+    <ZionBaseCard title="start.learnMore">
       <Box paddingX="20px" paddingY="15px" display="flex" gap={4} flexWrap="wrap">
         <Box sx={{ width: { xl: '40%', xs: '100%'  } }}>
           <iframe

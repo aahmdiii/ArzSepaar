@@ -9,3 +9,16 @@ export interface IListTabsItem {
   value: string,
   isDisable: boolean,
 }
+
+
+export interface INavItem {
+  path: string,
+  icon: ReactNode,
+  title: string
+}
+
+export interface ILanguageSelect {
+  title: string,
+  value: string
+  icon: ReactNode,
+}

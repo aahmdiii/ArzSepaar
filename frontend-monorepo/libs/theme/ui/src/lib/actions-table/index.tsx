@@ -56,6 +56,7 @@ const ActionsTable: FC<IList> = ({list, id}) => {
             <Box sx={{cursor: 'pointer'}}>
               <Typography
                 variant="smallSemiBold"
+                // @ts-ignore
                 color={(theme) => (theme.palette.primary as ZionColor)['dark']}
               >
                 {option.label}

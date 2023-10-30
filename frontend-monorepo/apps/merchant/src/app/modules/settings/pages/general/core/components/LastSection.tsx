@@ -8,7 +8,6 @@ import Divider from '@mui/material/Divider';
 import Button from '@mui/material/Button';
 import {useTranslation} from 'react-i18next';
 import Skeleton from '@mui/material/Skeleton';
-import shop from '@support/app/modules/shops/pages/details/components/Shop';
 
 export interface ILastSection {
   apiKey: string,

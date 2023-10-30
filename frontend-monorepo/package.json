@@ -6,6 +6,7 @@
     "start-checkout": "nx run checkout:serve",
     "start-merchant": "nx run merchant:serve",
     "start-support": "nx run support:serve",
+    "start-graph": "nx graph",
     "build-checkout": "nx run checkout:build",
     "build-merchant": "nx run merchant:build",
     "build-support": "nx run support:build"

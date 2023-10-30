@@ -8,13 +8,13 @@ import { HeaderMenu } from './HeaderMenu';
 import IconClose from '@new-zion/assets/svg/close-menu.svg';
 import { UserShopSelect } from './UserShopSelect';
 import ShopIcon from '@new-zion/assets/png/shop-icon.png';
-import { SidebarContent } from './styled';
+import { SidebarContent } from './core/style/styled';
 import { LanguageMenu } from './LanguageMenu';
 import LogoutIcon from '@new-zion/assets/svg/logout-outline.svg';
 import SidebarMenuItem from './SidebarMenuItem';
 import {useTranslation} from 'react-i18next';
 import {useNavigate} from 'react-router-dom';
-import {INavItem} from './model';
+import {INavItem} from './core/model/model';
 
 
 export interface ISidebar {

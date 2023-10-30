@@ -29,7 +29,6 @@ const FooterDashboard:FC = () => {
   return (
     <Box mt={3}>
       <ZionBaseCard
-        isImage={false}
         title={t('affiliate.dashboard.footerTitle')}
         description={t('affiliate.dashboard.footerDescription')}
       >

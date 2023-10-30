@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router-dom';
 import Container from '@mui/material/Container';
-import { ZionMain } from '@merchant/app/styled';
+import { ZionMain } from '@support/core/style';
 import Box from '@mui/material/Box';
 import { Sidebar } from '@new-zion/theme-ui';
 import { sidebarTop } from '@support/core/constant/Sidebar';
