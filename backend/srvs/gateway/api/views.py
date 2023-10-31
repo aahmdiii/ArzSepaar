@@ -173,6 +173,7 @@ from backend.srvs.gateway.api.serializers import (
     SupportShopSerializer,
     SupportShopTokenSerializer,
     SupportShopWalletSerializer,
+    SupportTransactionSerializer,
     SupportUserSerializer,
     SupportWithdrawalSerializer,
     TransactionSerializer,
@@ -1949,7 +1950,7 @@ class SupportShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
             shop: Shop = get_object_or_404(Shop, pk=shop_id)
             return ShopCurrency.objects.filter(shop=shop)
 
-    class SupportReferralLinkViewSet(ReadOnlyModelViewSet):
+    class SupportReferralLinkViewSet(ModelViewSet):
         permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
         throttle_scope = "support"
         queryset = ReferralLink.objects.all()
@@ -2404,6 +2405,22 @@ class SupportConversionViewSet(ReadOnlyModelViewSet):
             return Response(status=status.HTTP_202_ACCEPTED)
         except InsufficientNativeCurrency as e:
             raise ValidationError(str(e))
+
+
+class SupportTransactionViewSet(ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+    throttle_scope = "support"
+    queryset = Transaction.objects.all()
+    serializer_class = SupportTransactionSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "created_at": ["gt", "lt"],
+        "block_date": ["gt", "lt"],
+        "transaction_request__preliminary_transaction__shop": ["exact"],
+        "transaction_hash": ["exact"],
+        "type": ["exact"],
+    }
+    ordering_fields = ["created_at"]
 
 
 class SupportNetworkViewSet(ReadOnlyModelViewSet):

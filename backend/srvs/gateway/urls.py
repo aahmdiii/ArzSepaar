@@ -33,9 +33,9 @@ from backend.srvs.gateway.api.views import (
     SupportInvoiceViewSet,
     SupportNetworkViewSet,
     SupportPaymentViewSet,
-    SupportReferralLinkViewSet,
     SupportSessionViewSet,
     SupportShopViewSet,
+    SupportTransactionViewSet,
     SupportUserViewSet,
     SupportWithdrawalViewSet,
     TransactionViewSet,
@@ -134,12 +134,12 @@ shop_router.register(r"shops-ips", SelfShopViewSet.SelfShopIPViewSet, basename="
 support_router.register(r"users", SupportUserViewSet, basename="support_users")
 support_router.register(r"sessions", SupportSessionViewSet, basename="support_sessions")
 support_router.register(r"shops", SupportShopViewSet, basename="support_shops")
-support_router.register(r"referral-links", SupportReferralLinkViewSet, basename="support_referral_links")
 support_router.register(r"currencies", SupportCurrencyViewSet, basename="support_currencies")
 support_router.register(r"invoices", SupportInvoiceViewSet, basename="support_invoices")
 support_router.register(r"payments", SupportPaymentViewSet, basename="support_payments")
 support_router.register(r"withdrawals", SupportWithdrawalViewSet, basename="support_withdrawal")
 support_router.register(r"conversions", SupportConversionViewSet, basename="support_conversion")
+support_router.register(r"transactions", SupportTransactionViewSet, basename="support_conversion")
 support_router.register(r"networks", SupportNetworkViewSet, basename="support_networks")
 
 support_shop_router = routers.NestedSimpleRouter(support_router, r"shops", lookup="shop")

@@ -392,42 +392,6 @@ class SupportUserSerializer(ModelSerializer):
         ]
 
 
-class SupportShopTokenSerializer(ModelSerializer):
-    user_email: CharField = CharField(source="user.email", read_only=True)
-
-    class Meta:
-        model = ShopToken
-        fields = [
-            "key",
-            "shop",
-            "user",
-            "user_email",
-            "created",
-        ]
-
-
-class SupportShopIPSerializer(BaseSerializer):
-    class Meta:
-        model = ShopIP
-        fields = [
-            *BaseSerializer.Meta.fields,
-            "shop",
-            "address",
-            "status",
-        ]
-
-
-class SupportShopWalletSerializer(BaseSerializer):
-    class Meta:
-        model = ShopWallet
-        fields = [
-            *BaseSerializer.Meta.fields,
-            "shop",
-            "address",
-            "status",
-        ]
-
-
 class SupportShopSerializer(BaseSerializer):
     auto_convert_currency = CharField(
         source="auto_convert_currency.name",
@@ -452,7 +416,55 @@ class SupportShopSerializer(BaseSerializer):
         ]
 
 
-class SupportReferralLinkSerializer(BaseSerializer):
+class SupportShopSubResourceSerializer(ModelSerializer):
+    shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(read_only=True)
+
+    def create(self, validated_data):
+        shop_pk = self.context["view"].kwargs.get("shop_pk")
+        validated_data["shop_id"] = shop_pk
+        return super().create(validated_data)
+
+
+class SupportShopTokenSerializer(SupportShopSubResourceSerializer):
+    user_email: CharField = CharField(source="user.email", read_only=True)
+    key: CharField = CharField(read_only=True)
+
+    class Meta:
+        model = ShopToken
+        fields = [
+            "key",
+            "shop",
+            "user",
+            "user_email",
+            "created",
+        ]
+
+
+class SupportShopIPSerializer(SupportShopSubResourceSerializer):
+
+    class Meta:
+        model = ShopIP
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "shop",
+            "address",
+            "status",
+        ]
+
+
+class SupportShopWalletSerializer(SupportShopSubResourceSerializer):
+
+    class Meta:
+        model = ShopWallet
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "shop",
+            "address",
+            "status",
+        ]
+
+
+class SupportReferralLinkSerializer(SupportShopSubResourceSerializer):
     earnings: DecimalField = DecimalField(max_digits=20, decimal_places=2, read_only=True)
     standard_page: CharField = CharField(read_only=True)
     slug: CharField = CharField(read_only=True)
@@ -463,6 +475,7 @@ class SupportReferralLinkSerializer(BaseSerializer):
         fields = [
             *BaseSerializer.Meta.fields,
             "name",
+            "shop",
             "standard_page",
             "slug",
             "visited_count",
@@ -769,6 +782,27 @@ class SupportConversionSerializer(BaseSerializer):
             "currency_name_to",
             "type",
             "status",
+        ]
+
+
+class SupportTransactionSerializer(BaseSerializer):
+    payment: UUIDField = UUIDField(source="transaction_request.payment.pk", read_only=True)
+    currency: CharField = CharField(source="currency.coin.code", read_only=True)
+
+    class Meta:
+        model = Transaction
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "payment",
+            "transaction_hash",
+            "sender",
+            "receiver",
+            "amount",
+            "currency",
+            "block_date",
+            "type",
+            "height",
+            "fee",
         ]
 
 
