@@ -1,38 +1,31 @@
 import Box from '@mui/material/Box';
-import {FC} from 'react';
+import { FC } from 'react';
 import Typography from '@mui/material/Typography';
-import {useTranslation} from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import Skeleton from '@mui/material/Skeleton';
 
 export interface IInformationCard {
-  title: string,
-  informationText?: string
+  title: string;
+  informationText?: string;
 }
 
-
-const InformationCard:FC<IInformationCard> = ({ title, informationText }) => {
+const InformationCard: FC<IInformationCard> = ({ title, informationText }) => {
   const { t } = useTranslation();
   return (
-    <>
-      <Box display="flex" flexDirection="column" mt={5}>
-        <Typography variant="largeBold">
-          {title}
+    <Box display="flex" flexDirection="column" mt={5}>
+      <Typography variant="largeBold">{title}</Typography>
+      <Typography>{t('account.general.onlyVisible')}</Typography>
+      {informationText ? (
+        <Typography variant="xLarge" color="primary">
+          {informationText ? informationText : <Skeleton />}
         </Typography>
-        <Typography>
-          {t('account.general.onlyVisible')}
+      ) : (
+        <Typography variant="xLarge" sx={{ opacity: 0.2 }}>
+          {t('global.noData')}
         </Typography>
-        {informationText ? (
-          <Typography variant="xLarge" color="primary">
-            {informationText ? informationText : <Skeleton />}
-          </Typography>
-        ) : (
-          <Typography variant="xLarge" sx={{ opacity: .2 }}>
-            {t('global.noData')}
-          </Typography>
-        )}
-      </Box>
-    </>
-  )
-}
+      )}
+    </Box>
+  );
+};
 
 export default InformationCard;

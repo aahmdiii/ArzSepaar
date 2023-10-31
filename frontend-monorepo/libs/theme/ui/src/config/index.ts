@@ -1,4 +1,7 @@
-import { Components, createTheme } from '@mui/material';
+import {
+  Components,
+  createTheme,
+} from '@mui/material/styles';
 import breakpoints from './variable/breakpoints';
 import colors from './variable/colors';
 import components from './variable/components';
@@ -9,7 +12,6 @@ const customTheme = createTheme();
 const theme = createTheme({
   palette: colors,
   breakpoints,
-  // @ts-ignore
   typography,
   components: { ...components(customTheme) } as Components,
 });

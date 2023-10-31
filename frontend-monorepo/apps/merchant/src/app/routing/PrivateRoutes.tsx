@@ -1,36 +1,51 @@
-import {createContext, FC, lazy, Suspense, useEffect, useState} from 'react';
-import {Navigate, Route, Routes} from 'react-router-dom';
+import { createContext, FC, lazy, Suspense, useEffect, useState } from 'react';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import Box from '@mui/material/Box';
-import {WithChildren} from '../../core/models';
-import {IShopInformation} from '@merchant/core/models/dto';
-import {getShops} from '@merchant/core/services/shopApi';
+import { WithChildren } from '../../core/models';
+import { IShopInformation } from '@merchant/core/models/dto';
+import { getShops } from '@merchant/core/services/shopApi';
+import { useMutation } from '@tanstack/react-query';
 
 export const Shop = createContext<IShopInformation | undefined>(undefined);
-export const AllShops = createContext<IShopInformation[] | undefined>(undefined);
+export const AllShops = createContext<IShopInformation[] | undefined>(
+  undefined
+);
 
 function PrivateRoutes () {
   const WalletRoutes = lazy(() => import('../modules/wallet/WalletRoutes'));
-  const InvoiceRoutes = lazy(() => import('../modules/invoice/InvoiceRoutes'))
-  const AccountRoutes = lazy(() => import('../modules/account/AccountRoutes'))
-  const TestRoutes = lazy(() => import('../modules/test/TestRoutes'))
-  const AffiliateRoute = lazy(() => import('../modules/affiliate/AffiliateRoute'))
-  const TransactionRoute = lazy(() => import('../modules/transactions/TransactionRoutes'))
-  const SettingsRoutes = lazy(() => import('../modules/settings/SettingsRoutes'))
-  const AnalyticsRoutes = lazy(() => import('../modules/analytics/AnalyticsRoutes'));
-  const {mutate: getShop} = getShops.useGetShops();
-  const [shopInfo, setShopInfo] = useState<IShopInformation | undefined>(undefined);
-  const [allShopsInfo, setAllShopInfo] = useState<IShopInformation[] | undefined>(undefined);
+  const InvoiceRoutes = lazy(() => import('../modules/invoice/InvoiceRoutes'));
+  const AccountRoutes = lazy(() => import('../modules/account/AccountRoutes'));
+  const TestRoutes = lazy(() => import('../modules/test/TestRoutes'));
+  const AffiliateRoute = lazy(
+    () => import('../modules/affiliate/AffiliateRoute')
+  );
+  const TransactionRoute = lazy(
+    () => import('../modules/transactions/TransactionRoutes')
+  );
+  const SettingsRoutes = lazy(
+    () => import('../modules/settings/SettingsRoutes')
+  );
+  const AnalyticsRoutes = lazy(
+    () => import('../modules/analytics/AnalyticsRoutes')
+  );
+  const { mutate: getShop } = useMutation(getShops.useGetShops);
+  const [shopInfo, setShopInfo] = useState<IShopInformation | undefined>(
+    undefined
+  );
+  const [allShopsInfo, setAllShopInfo] = useState<
+    IShopInformation[] | undefined
+  >(undefined);
   useEffect(() => {
     getShop(undefined, {
       onSuccess: (data) => {
         setAllShopInfo(data.data.results);
-        data.data.results.map((item:any) => {
+        data.data.results.map((item: any) => {
           if (item.default === true) {
             setShopInfo(item);
           }
-        })
-      }
-    })
+        });
+      },
+    });
   }, []);
   if (shopInfo === undefined) {
     return <Loading />;

@@ -13,7 +13,6 @@ import {IFilterContainer} from './model';
 import ExportPdf from '../export-pdf';
 import ExportExcel from '../export-excel';
 import {ZionAccordion} from './styled';
-// @ts-ignore
 import DownloadSvgIcon from '@new-zion/assets/svg/green-icon-download.svg';
 import SvgIcon from '@mui/material/SvgIcon';
 import Divider from '@mui/material/Divider';

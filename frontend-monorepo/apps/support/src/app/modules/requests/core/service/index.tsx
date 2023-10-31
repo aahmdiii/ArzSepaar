@@ -1,5 +1,5 @@
 import apiService from '../../../../../core/services';
-import {useMutation} from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 
 export const GET_CONVERSION = 'conversions/';
 export const GET_WITHDRAWAL = 'withdrawals/';
@@ -10,6 +10,9 @@ type ApiRequestOptions = {
 };
 
 export const requestApi = {
-  useConversionApi: () => useMutation((params: ApiRequestOptions) => apiService.get(GET_CONVERSION, {params})),
-  useWithdrawalApi: () => useMutation((params: ApiRequestOptions) => apiService.get(GET_WITHDRAWAL, {params})),
-}
+  useConversionApi: (params: ApiRequestOptions) =>
+    apiService.get(GET_CONVERSION, { params }),
+
+  useWithdrawalApi: (params: ApiRequestOptions) =>
+    apiService.get(GET_WITHDRAWAL, { params }),
+};

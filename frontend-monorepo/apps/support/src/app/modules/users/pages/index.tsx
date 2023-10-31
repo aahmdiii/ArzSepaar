@@ -10,6 +10,9 @@ import Box from '@mui/material/Box';
 import { useMutation } from '@tanstack/react-query';
 
 const Users = () => {
+
+  // ------------------------ variables ------------------------------
+
   const [pageCount, setPageCount] = useState<number>();
   const [page, setPage] = useState(1);
 
@@ -27,10 +30,7 @@ const Users = () => {
   });
   const [dataUsers, setUserData] = useState<IUserList[] | undefined>();
 
-  useEffect(() => {
-    getUsers({});
-  }, []);
-
+  // ------------------------ methods ------------------------------
   const handleChangePage = (
     event: React.ChangeEvent<unknown>,
     newPage: number
@@ -40,6 +40,14 @@ const Users = () => {
     getUsers({ limit, offset });
     setPage(newPage);
   };
+
+  // ------------------------ useEffect ------------------------------
+  useEffect(() => {
+    getUsers({});
+  }, []);
+
+
+  // ------------------------ template ------------------------------
   return (
     <Box>
       <ZionBaseCard title="Users">

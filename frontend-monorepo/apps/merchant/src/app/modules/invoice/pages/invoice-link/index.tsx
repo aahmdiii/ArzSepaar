@@ -1,17 +1,18 @@
-import React, {FC, ReactNode, useContext, useEffect, useState} from 'react';
+import React, { FC, ReactNode, useContext, useEffect, useState } from 'react';
 import Box from '@mui/material/Box';
-import {FilterContainer, ZionBaseCard,} from '@new-zion/theme-ui';
+import { FilterContainer, ZionBaseCard } from '@new-zion/theme-ui';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
-import {useNavigate} from 'react-router-dom';
-import {useTranslation} from 'react-i18next';
-import {invoiceLink} from './core/service';
-import {Shop} from '@merchant/app/routing/PrivateRoutes';
+import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { invoiceLink } from './core/service';
+import { Shop } from '@merchant/app/routing/PrivateRoutes';
 import Pagination from '@mui/material/Pagination';
 import moment from 'moment';
-import {ITableInvoice} from '@merchant/app/modules/invoice/core/model';
+import { ITableInvoice } from '@merchant/app/modules/invoice/core/model';
 import ModalWatchTableItem from './core/component/ModalWatchTableItem';
 import TableInvoiceLink from './core/component/TableInvoiceLink';
+import { useMutation } from '@tanstack/react-query';
 
 export interface IGridContainer {
   children: ReactNode;
@@ -30,19 +31,20 @@ const InvoiceLink: FC = () => {
   const { t } = useTranslation();
   const shopInfo = useContext(Shop);
   const [isOpen, setIsOpen] = useState<boolean>(false);
-  const [ filterField, setFilterField ] = useState({
+  const [filterField, setFilterField] = useState({
     reference__icontains: '',
     order_id__icontains: '',
     limit: 10,
-    offset: 0
+    offset: 0,
   });
-  const [ countInvoice, setCountInvoice ] = useState<number>(0)
+  const [countInvoice, setCountInvoice] = useState<number>(0);
   const [informationModal, setInformationModal] = useState<any>({});
   const [invoiceList, setInvoiceList] = useState<ITableInvoice[]>([]);
-  const { mutate: getInvoiceLink, isLoading: isLoadingGetInformation } = invoiceLink.useGetInvoiceLinkList();
-  const [ pagePaginationCurrent, setPagePaginationCurrent ] = useState(1);
-  const fillDataForInvoiceTable = (data:any, count: number) => {
-    const invoiceList:any = [];
+  const { mutate: getInvoiceLink, isLoading: isLoadingGetInformation } =
+    useMutation(invoiceLink.useGetInvoiceLinkList);
+  const [pagePaginationCurrent, setPagePaginationCurrent] = useState(1);
+  const fillDataForInvoiceTable = (data: any, count: number) => {
+    const invoiceList: any = [];
     data.results.map((item: any) => {
       invoiceList.push({
         ...item,
@@ -51,19 +53,21 @@ const InvoiceLink: FC = () => {
         standardAmount: item.standard_amount,
         currencyName: item.currency_name,
         invoiceLink: item.id,
-        createdAt: moment(item.created_at).format('DD MMM YYYY hh:mm a')
-      })
-    })
+        createdAt: moment(item.created_at).format('DD MMM YYYY hh:mm a'),
+      });
+    });
     setInvoiceList(invoiceList);
     setCountInvoice(count);
-  }
+  };
 
   const getInvoiceLinkInformation = (filterParams: object | undefined) => {
-    // @ts-ignore
-    getInvoiceLink({ id: shopInfo?.id, params: filterParams }, {
-      onSuccess: ({data}) => fillDataForInvoiceTable(data, data.count)
-    });
-  }
+    getInvoiceLink(
+      { id: shopInfo?.id, params: filterParams },
+      {
+        onSuccess: ({ data }) => fillDataForInvoiceTable(data, data.count),
+      }
+    );
+  };
 
   useEffect(() => {
     getInvoiceLinkInformation(undefined);
@@ -74,11 +78,11 @@ const InvoiceLink: FC = () => {
       reference__icontains: '',
       order_id__icontains: '',
       offset: 0,
-      limit: 10
+      limit: 10,
     });
     setPagePaginationCurrent(1);
     getInvoiceLinkInformation(undefined);
-  }
+  };
 
   return (
     <>
@@ -99,10 +103,28 @@ const InvoiceLink: FC = () => {
             <Box display="flex" gap={2} flexWrap="wrap">
               <Grid container spacing={2}>
                 <GridContainer>
-                  <TextField value={filterField.reference__icontains} placeholder={t('global.reference')} onChange={(event) => setFilterField({...filterField, reference__icontains: event.target.value})}  />
+                  <TextField
+                    value={filterField.reference__icontains}
+                    placeholder={t('global.reference')}
+                    onChange={(event) =>
+                      setFilterField({
+                        ...filterField,
+                        reference__icontains: event.target.value,
+                      })
+                    }
+                  />
                 </GridContainer>
                 <GridContainer>
-                  <TextField value={filterField.order_id__icontains} placeholder={t('global.orderId')} onChange={(event) => setFilterField({...filterField, order_id__icontains: event.target.value})}  />
+                  <TextField
+                    value={filterField.order_id__icontains}
+                    placeholder={t('global.orderId')}
+                    onChange={(event) =>
+                      setFilterField({
+                        ...filterField,
+                        order_id__icontains: event.target.value,
+                      })
+                    }
+                  />
                 </GridContainer>
                 <Grid item xs={12} sm={12} md={12} lg={12} xl={3}>
                   {/* Date Picker Position*/}
@@ -112,9 +134,17 @@ const InvoiceLink: FC = () => {
             </Box>
           </FilterContainer>
         </Box>
-        <TableInvoiceLink invoiceList={invoiceList} setInformationModal={(item) => setInformationModal(item)} setIsOpen={() => setIsOpen(true)} />
+        <TableInvoiceLink
+          invoiceList={invoiceList}
+          setInformationModal={(item) => setInformationModal(item)}
+          setIsOpen={() => setIsOpen(true)}
+        />
       </ZionBaseCard>
-      <ModalWatchTableItem itemsModal={informationModal} setIsOpen={setIsOpen} isOpen={isOpen} />
+      <ModalWatchTableItem
+        itemsModal={informationModal}
+        setIsOpen={setIsOpen}
+        isOpen={isOpen}
+      />
       <Box mt={2}>
         <Pagination
           onChange={(event, page) => {
@@ -122,7 +152,7 @@ const InvoiceLink: FC = () => {
             setFilterField((prevFilterField) => {
               const newFilterField = {
                 ...prevFilterField,
-                offset: (page - 1) * 10
+                offset: (page - 1) * 10,
               };
               getInvoiceLinkInformation(newFilterField);
               return newFilterField;
