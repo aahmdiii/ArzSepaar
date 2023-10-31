@@ -63,6 +63,7 @@ from backend.srvs.gateway.api.models import (
     DonationLink,
     Hook,
     Invoice,
+    MassWithdrawal,
     Member,
     MonthlyDepositViewTable,
     Network,
@@ -80,7 +81,7 @@ from backend.srvs.gateway.api.models import (
     SubscriptionCustomer,
     Transaction,
     User,
-    Withdrawal, MassWithdrawal,
+    Withdrawal,
 )
 from backend.srvs.gateway.api.permissions import (
     AllowedIpList,
@@ -122,6 +123,7 @@ from backend.srvs.gateway.api.serializers import (
     SelfDailyDepositCurrencySerializer,
     SelfDonationLinkSerializer,
     SelfGenerateDonationLinkSerializer,
+    SelfGenerateMassWithdrawalSerializer,
     SelfGeneratePaymentSerializer,
     SelfGeneratePosLinkSerializer,
     SelfGenerateReferralLinkSerializer,
@@ -176,7 +178,7 @@ from backend.srvs.gateway.api.serializers import (
     TransactionSerializer,
     UserUpdateKYCStateSerializer,
     WithdrawalSerializer,
-    WithdrawalUpdateTransactionHashSerializer, SelfGenerateMassWithdrawalSerializer,
+    WithdrawalUpdateTransactionHashSerializer,
 )
 from backend.srvs.gateway.api.settings import (
     COIN_MARKET_CAP_API_URL,

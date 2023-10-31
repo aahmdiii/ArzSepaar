@@ -60,7 +60,6 @@ from backend.srvs.gateway.api.settings import (
     ROUND_DECIMAL,
 )
 
-
 # region basic serializers
 
 
