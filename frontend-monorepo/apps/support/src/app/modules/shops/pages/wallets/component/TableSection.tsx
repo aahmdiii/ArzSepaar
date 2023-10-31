@@ -6,8 +6,14 @@ import {useTheme} from '@mui/material/styles';
 import {TableRowsLoader, TableList} from '@new-zion/theme-ui';
 import {headerTableWallet} from '../../../core/constant';
 import {IListWallet} from '../../../core/model';
+import moment from 'moment/moment';
+import Box from '@mui/material/Box';
 
-const TableSection: FC<IListWallet> = ({listWallet}) => {
+type WalletProps = {
+  listWallet?: IListWallet[],
+};
+
+const TableSection: FC<WalletProps> = ({listWallet}) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const validateString = (text: string | undefined) => {
@@ -23,20 +29,25 @@ const TableSection: FC<IListWallet> = ({listWallet}) => {
   return (
     <TableList headerCells={dataTableLabel()}>
       {listWallet ? (
-        listWallet.map((item: any) => (
+        listWallet.map((item) => (
           <TableRow key={item.id}>
             <TableCell align="center" size="small">
-              {validateString(item.a)}
+              {validateString(item.address)}
             </TableCell>
-            <TableCell align="center" size="small" >
-              {validateString(item.b)}
+            <TableCell align="center" size="small">
+              {item.status}
+            </TableCell>
+            <TableCell align="center" size="small">
+              <Box>
+                {moment.utc(new Date(item.created_at).toISOString()).format('D MMM YYYY, hh:mma')}
+              </Box>
             </TableCell>
           </TableRow>
         ))
       ) : isMobile ? (
-        <TableRowsLoader rowsNum={10} column={2}/>
+        <TableRowsLoader rowsNum={10} column={3}/>
       ) : (
-        <TableRowsLoader rowsNum={10} column={2}/>
+        <TableRowsLoader rowsNum={10} column={3}/>
       )}
     </TableList>
   );

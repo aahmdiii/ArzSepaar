@@ -5,6 +5,8 @@ import Shops from '../shops/pages/shops';
 import APIKeys from '../shops/pages/api-keys';
 import Wallets from '../shops/pages/wallets';
 import Ips from '../shops/pages/ips';
+import CreateWallet from '../shops/pages/wallets/component/CreateWallet';
+import CreateIp from '../shops/pages/ips/component/CreateIp';
 
 const ShopsRoutes = () => {
   return (
@@ -14,8 +16,10 @@ const ShopsRoutes = () => {
           <Route path="/" element={<Shops/>}/>
           <Route path="/details/:shopId" element={<Details/>}/>
           <Route path="/api-keys" element={<APIKeys/>}/>
-          <Route path="/wallets" element={<Wallets/>}/>
-          <Route path="/ips" element={<Ips/>}/>
+          <Route path="/wallets/:walletId" element={<Wallets/>}/>
+          <Route path="/wallets/:walletId/create-wallet" element={<CreateWallet/>}/>
+          <Route path="/ips/:ipId" element={<Ips/>}/>
+          <Route path="/ips/:ipId/create-ip" element={<CreateIp/>}/>
         </Route>
       </Route>
     </Routes>

@@ -1,5 +1,5 @@
-import axios, { AxiosError } from 'axios';
-import { toast } from 'react-toastify';
+import axios, {AxiosError} from 'axios';
+import {toast} from 'react-toastify';
 
 const apiService = axios.create({
   baseURL: import.meta.env.VITE_BASE_URL,
@@ -43,17 +43,18 @@ export const catcherServerApi = (error: unknown) => {
   if (error instanceof AxiosError) {
     switch (error.response?.status) {
     case 400: {
-      return toast.error('400 bad request')
-    }
-    case 401:
-    case 404: {
       if (error.response.data.detail) {
-        toast.error('Please login!');
+        return (error.response.data.detail);
       } else {
         Object.keys(error.response.data).forEach((key) => {
           toast.error(`${key}: ${error.response?.data[key][0]}`);
         });
       }
+      break
+    }
+    case 401:
+    case 404: {
+      toast.error('Not found');
       setTimeout(() => {
         // window.location.replace(`${import.meta.env.VITE_APP_AUTH}login/`);
       }, 2000)

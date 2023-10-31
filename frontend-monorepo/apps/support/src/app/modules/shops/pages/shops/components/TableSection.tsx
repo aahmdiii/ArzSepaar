@@ -29,8 +29,8 @@ const TableSection: FC<List> = ({listShops}) => {
   return (
     <TableList headerCells={dataTableLabel()}>
       {listShops ? (
-        listShops.map((item: any, index: number) => (
-          <TableRow key={index}>
+        listShops.map((item) => (
+          <TableRow key={item.id}>
             <TableCell align="center" size="small">
               {validateString(item.name)}
             </TableCell>

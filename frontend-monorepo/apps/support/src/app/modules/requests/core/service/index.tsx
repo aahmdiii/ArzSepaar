@@ -12,5 +12,4 @@ type ApiRequestOptions = {
 export const requestApi = {
   useConversionApi: () => useMutation((params: ApiRequestOptions) => apiService.get(GET_CONVERSION, {params})),
   useWithdrawalApi: () => useMutation((params: ApiRequestOptions) => apiService.get(GET_WITHDRAWAL, {params})),
-
 }

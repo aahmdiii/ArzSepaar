@@ -1,19 +1,29 @@
+import {FC} from 'react';
 import {ZionBaseCard} from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
-import LabeledValue from '../../../../../../core/components/label-value';
+import LabelValue from '../../../../../../core/components/label-value';
+import {IPaymentList} from '../../../core/model';
 
-const PaymentsSetting = () => {
+type PaymentProps = {
+  dataPayment: IPaymentList;
+}
+const PaymentsSetting: FC<PaymentProps> = ({dataPayment}) => {
+  const title: Record<string, string> = {
+    'underpaid_threshold': 'Payment covering',
+    'overpaid_threshold': 'Payment markup',
+  }
   return (
-    <Box>
-      <ZionBaseCard title="Payments settings" titleSize="largeBold">
-        <Box padding="20px 20px 5px 20px">
-          <LabeledValue label="Network fee optimization" value="Yes"/>
-          <LabeledValue label="Payment markup" value="00%"/>
-          <LabeledValue label="Payment covering" value="00%"/>
-        </Box>
-      </ZionBaseCard>
-    </Box>
-  );
+    <ZionBaseCard title="Payments settings" titleSize="largeBold">
+      <Box padding="20px">
+        {Object.keys(title).map((key) => {
+          return (
+            <LabelValue key={key} label={title[key]} value={dataPayment[key as keyof typeof dataPayment]}/>
+          )
+        }
+        )}
+      </Box>
+    </ZionBaseCard>
+  )
 }
 
 export default PaymentsSetting;

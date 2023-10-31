@@ -18,19 +18,19 @@ export const moreList = [
   },
   {
     label: 'API Keys',
-    link: '/shops/api-keys',
+    link: '/shops/api-keys/',
   },
   {
     label: 'IPs',
-    link: '/shops/ips',
+    link: '/shops/ips/',
   },
   {
     label: 'Wallets',
-    link: '/shops/wallets',
+    link: '/shops/wallets/',
   },
   {
     label: 'Transactions',
-    link: '/transactions',
+    link: '/transactions/',
   },
 ];
 
@@ -56,13 +56,15 @@ export const headerTableMobileAPIKey: IHeaderCell[] = [
 
 export const headerTableWallet: IHeaderCell[] = [
   {id: '1', label: 'address', textAlign: 'center'},
-  {id: '2', label: 'currency', textAlign: 'center'},
+  {id: '2', label: 'status', textAlign: 'center'},
+  {id: '2', label: 'created_at', textAlign: 'center'},
 ];
 
 
 export const headerTableIPs: IHeaderCell[] = [
   {id: '1', label: 'address', textAlign: 'center'},
   {id: '2', label: 'status', textAlign: 'center'},
+  {id: '2', label: 'created_at', textAlign: 'center'},
   {id: '3', label: 'action', textAlign: 'center'},
 ];
 
@@ -88,10 +90,3 @@ export const listAPIKey = [
     e: 'e',
   },
 ];
-
-export const listIPs = [
-  {
-    a: 'a',
-    b: 'b',
-  }
-]

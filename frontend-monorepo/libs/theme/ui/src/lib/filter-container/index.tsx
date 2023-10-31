@@ -1,5 +1,5 @@
-import { useState, FC } from 'react';
-import { useTranslation } from 'react-i18next';
+import {useState, FC} from 'react';
+import {useTranslation} from 'react-i18next';
 import AccordionDetails from '@mui/material/AccordionDetails';
 import AccordionSummary from '@mui/material/AccordionSummary';
 import Box from '@mui/material/Box';
@@ -8,11 +8,12 @@ import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
-import { ResultSearch } from '@new-zion/theme-ui';
-import { IFilterContainer } from './model';
+import {ResultSearch} from '@new-zion/theme-ui';
+import {IFilterContainer} from './model';
 import ExportPdf from '../export-pdf';
 import ExportExcel from '../export-excel';
-import { ZionAccordion } from './styled';
+import {ZionAccordion} from './styled';
+// @ts-ignore
 import DownloadSvgIcon from '@new-zion/assets/svg/green-icon-download.svg';
 import SvgIcon from '@mui/material/SvgIcon';
 import Divider from '@mui/material/Divider';
@@ -32,7 +33,7 @@ const FilterContainer: FC<IFilterContainer> = ({
   isLoading,
   isExport = true,
 }) => {
-  const { t } = useTranslation();
+  const {t} = useTranslation();
   const [openMenu, setOpenMenu] = useState(null);
   const openExport = (event: any) => {
     setOpenMenu(event.currentTarget);
@@ -68,7 +69,7 @@ const FilterContainer: FC<IFilterContainer> = ({
                   disabled={isLoading}
                 >
                   {isLoading ? (
-                    <CircularProgress color="inherit" size={25} />
+                    <CircularProgress color="inherit" size={25}/>
                   ) : (
                     <Typography variant="small">{t('global.apply')}</Typography>
                   )}
@@ -78,7 +79,7 @@ const FilterContainer: FC<IFilterContainer> = ({
                     <Button
                       variant="text"
                       onClick={openExport}
-                      style={{ border: 'none' }}
+                      style={{border: 'none'}}
                     >
                       <Typography
                         variant="small"
@@ -86,8 +87,8 @@ const FilterContainer: FC<IFilterContainer> = ({
                       >
                         {t('global.export')}
                       </Typography>
-                      <SvgIcon sx={{ ml: 1 }}>
-                        <DownloadSvgIcon />
+                      <SvgIcon sx={{ml: 1}}>
+                        <DownloadSvgIcon/>
                       </SvgIcon>
                     </Button>
                     <Menu
@@ -119,12 +120,12 @@ const FilterContainer: FC<IFilterContainer> = ({
               </Box>
             </Box>
             <Box display="flex" alignItems="end">
-              <ResultSearch totalCount={totalCount} closeFilter={closeFilter} />
+              <ResultSearch totalCount={totalCount} closeFilter={closeFilter}/>
             </Box>
           </Box>
         </AccordionDetails>
       </ZionAccordion>
-      <Divider />
+      <Divider/>
     </Box>
   );
 };

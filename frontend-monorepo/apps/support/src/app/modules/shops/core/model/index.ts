@@ -9,11 +9,17 @@ export interface IListAPIKey {
 }
 
 export interface IListWallet {
-  listWallet: any,
+  address: string,
+  status: number,
+  created_at: string,
+  id: number,
 }
 
 export interface IListIPs {
-  listIPs: any,
+  address: string,
+  created_at: string,
+  status: number,
+  id: number | string,
 }
 
 export interface IListCommission {
@@ -24,5 +30,26 @@ export interface IShopsList {
   name: string,
   created_at: string,
   active: string,
-  id: number,
+  id: string,
+}
+
+export interface IPaymentList {
+  underpaid_threshold: string,
+  overpaid_threshold: string,
+}
+
+export type ShopsApiRequestOptions = {
+  limit?: number;
+  offset?: number;
+};
+
+export type Params = {
+  id: string;
+};
+
+export type Payload = {
+  id: string,
+  body: {
+    address: string
+  }
 }
