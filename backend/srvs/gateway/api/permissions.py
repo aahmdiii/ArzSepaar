@@ -7,10 +7,26 @@ from rest_framework.request import Request
 from rest_framework.views import APIView
 
 from backend.srvs.gateway.api.models import (
+    AffiliateDepositsViewTable,
+    AffiliateReferralViewTable,
+    Conversion,
+    DailyCurrencyDepositViewTable,
+    DailyDepositViewTable,
+    DonationLink,
+    Invoice,
     Member,
+    MonthlyDepositViewTable,
+    Payment,
+    PosLink,
+    ReferralLink,
     Shop,
+    ShopCurrency,
+    ShopIP,
     ShopToken,
+    ShopWallet,
+    Subscription,
     User,
+    Withdrawal,
 )
 from backend.srvs.gateway.api.settings import ALLOWED_IP_LIST, OTP_REQUIRED
 
@@ -53,11 +69,34 @@ class WithOTPPermission(BasePermission):
 class IsOwnerOrMemberPermission(BasePermission):
     message = "This action needs owner or a valid member permission. Permission denied."
     views_map = {
-        "invoices": ["invoice", "donation", "pos link", "subscription"],
-        "payments": ["payment", "conversion", "withdrawal"],
-        "api_keys": ["shop token"],
-        "balances": ["deposit", "affiliate referral"],
-        "shop_settings": ["referral link", "shop ip", "shop wallet", "shop currency"],
+        "invoices": [
+            Invoice,
+            DonationLink,
+            PosLink,
+            Subscription,
+        ],
+        "payments": [
+            Payment,
+            Conversion,
+            Withdrawal,
+        ],
+        "api_keys": [
+            ShopToken,
+        ],
+        "balances": [
+            AffiliateDepositsViewTable,
+            AffiliateReferralViewTable,
+            DailyCurrencyDepositViewTable,
+            DailyDepositViewTable,
+            MonthlyDepositViewTable,
+        ],
+        "shop_settings": [
+            ReferralLink,
+            ShopIP,
+            ShopWallet,
+            ShopCurrency,
+            Member,
+        ],
     }
 
     def has_permission(self, request: Request, view: APIView) -> bool:
@@ -100,10 +139,10 @@ class IsOwnerOrMemberPermission(BasePermission):
         return self.has_permission(request, view)
 
     def get_view_category(self, view, *args, **kwargs):
-        view_name = view.get_view_name().lower()
+        view_model = view.queryset.model
 
-        for category, views in self.views_map.items():
-            if any(view_key in view_name for view_key in views):
+        for category, models in self.views_map.items():
+            if any(view_model == model for model in models):
                 return category
         return None
 
