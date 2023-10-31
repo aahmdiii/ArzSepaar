@@ -1495,73 +1495,7 @@ class SelfPaymentSerializer(BaseSerializer):
         return super().create(validated_data)
 
 
-class SelfShopGenerateAffiliateWithdrawalSerializer(ModelSerializer):
-    amount: DecimalField = DecimalField(
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=16,
-    )
-    address: CharField = CharField(
-        max_length=100,
-        required=True,
-    )
-    note: CharField = CharField(
-        max_length=64,
-        required=False,
-        allow_null=True,
-        allow_blank=True,
-    )
-
-    id: UUIDField = UUIDField(read_only=True)
-    created_at: DateTimeField = DateTimeField(read_only=True)
-    currency: CharField = CharField(read_only=True)
-    shop: UUIDField = UUIDField(source="preliminary_transaction.shop", read_only=True)
-    reference: CharField = CharField(read_only=True)
-    standard_amount: DecimalField = DecimalField(
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=ROUND_DECIMAL,
-        read_only=True,
-    )
-    status: CharField = CharField(
-        source="get_status_display",
-        read_only=True,
-    )
-    currency_name: CharField = CharField(
-        source="currency.name",
-        read_only=True,
-    )
-    fee: DecimalField = DecimalField(
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=ROUND_DECIMAL,
-        source="standard_fee",
-        read_only=True,
-    )
-    commission: DecimalField = DecimalField(
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=ROUND_DECIMAL,
-        source="standard_commission",
-        read_only=True,
-    )
-
-    class Meta:
-        model = Withdrawal
-        fields = [
-            "id",
-            "created_at",
-            "shop",
-            "reference",
-            "currency",
-            "currency_name",
-            "amount",
-            "standard_amount",
-            "address",
-            "status",
-            "note",
-            "fee",
-            "commission",
-        ]
-
-
-class SelfShopGenerateWithdrawalSerializer(ModelSerializer):
+class SelfBaseWithdrawalSerializer(BaseSerializer):
     amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=16,
@@ -1574,12 +1508,9 @@ class SelfShopGenerateWithdrawalSerializer(ModelSerializer):
     note: CharField = CharField(
         max_length=64,
         required=False,
-        allow_null=True,
-        allow_blank=True,
     )
 
     id: UUIDField = UUIDField(read_only=True)
-    created_at: DateTimeField = DateTimeField(read_only=True)
     shop: UUIDField = UUIDField(source="preliminary_transaction.shop", read_only=True)
     reference: CharField = CharField(read_only=True)
     standard_amount: DecimalField = DecimalField(
@@ -1611,8 +1542,7 @@ class SelfShopGenerateWithdrawalSerializer(ModelSerializer):
     class Meta:
         model = Withdrawal
         fields = [
-            "id",
-            "created_at",
+            *BaseSerializer.Meta.fields,
             "shop",
             "reference",
             "currency",
@@ -1627,82 +1557,41 @@ class SelfShopGenerateWithdrawalSerializer(ModelSerializer):
         ]
 
 
-class SelfWithdrawalSerializer(ModelSerializer):
-    shop: UUIDField = UUIDField(source="preliminary_transaction.shop")
-    amount: DecimalField = DecimalField(
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=6,
-        source="standard_amount",
-    )
-    status: CharField = CharField(
-        source="get_status_display",
-    )
-    currency_name: CharField = CharField(
-        source="currency.name",
-    )
-    fee: DecimalField = DecimalField(
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=6,
-        source="standard_fee",
-    )
-    commission: DecimalField = DecimalField(
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=6,
-        source="standard_commission",
-    )
+class SelfWithdrawalSerializer(SelfBaseWithdrawalSerializer):
+    class Meta(SelfBaseWithdrawalSerializer.Meta):
+        pass
 
-    class Meta:
-        model = Withdrawal
-        fields = [
-            *BaseSerializer.Meta.fields,
-            "shop",
-            "reference",
-            "currency",
-            "currency_name",
-            "amount",
-            "address",
-            "status",
-            "note",
-            "fee",
-            "commission",
-        ]
+    def create(self, validated_data):
+        shop_pk = self.context["view"].kwargs.get("shop_pk")
+
+        currency: Currency = get_object_or_404(Currency, name=self.validated_data["currency"])
+        preliminary_transaction = PreliminaryTransaction.objects.create(shop_id=shop_pk)
+
+        validated_data["currency"] = currency
+        validated_data["preliminary_transaction"] = preliminary_transaction
+        validated_data["type"] = Withdrawal.Type.WITHDRAW
+        validated_data["amount"] = validated_data.get("amount") * 10 ** currency.coin.decimals
+        return super().create(validated_data)
 
 
-class SelfConversionSerializer(ModelSerializer):
-    amount_from: DecimalField = DecimalField(
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=6,
-        source="standard_amount",
-    )
-    currency_name_from: CharField = CharField(
-        source="currency.name",
-    )
-    amount_to: DecimalField = DecimalField(
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=6,
-        source="standard_converted_amount",
-    )
-    currency_name_to: CharField = CharField(
-        source="destination_currency.name",
-    )
-    status: CharField = CharField(
-        source="get_status_display",
-    )
+class SelfAffiliateWithdrawalSerializer(SelfBaseWithdrawalSerializer):
+    class Meta(SelfBaseWithdrawalSerializer.Meta):
+        pass
 
-    class Meta:
-        model = Conversion
-        fields = [
-            *BaseSerializer.Meta.fields,
-            "reference",
-            "amount_from",
-            "currency_name_from",
-            "amount_to",
-            "currency_name_to",
-            "status",
-        ]
+    def create(self, validated_data):
+        shop_pk = self.context["view"].kwargs.get("shop_pk")
+
+        currency: Currency = Currency.objects.get(name="USDTTRC20")
+        preliminary_transaction = PreliminaryTransaction.objects.create(shop_id=shop_pk)
+
+        validated_data["currency"] = currency
+        validated_data["preliminary_transaction"] = preliminary_transaction
+        validated_data["type"] = Withdrawal.Type.AFFILIATE_WITHDRAW
+        validated_data["amount"] = validated_data.get("amount") * 10 ** currency.coin.decimals
+        return super().create(validated_data)
 
 
-class GenerateConversionSerializer(ModelSerializer):
+class SelfConversionSerializer(BaseSerializer):
     amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
@@ -1711,8 +1600,8 @@ class GenerateConversionSerializer(ModelSerializer):
     )
     currency: CharField = CharField(required=True)
     destination_currency: CharField = CharField(required=True)
+
     id: UUIDField = UUIDField(read_only=True)
-    created_at: DateTimeField = DateTimeField(read_only=True)
     shop: UUIDField = UUIDField(
         source="preliminary_transaction.shop",
         read_only=True,
@@ -1762,11 +1651,10 @@ class GenerateConversionSerializer(ModelSerializer):
     class Meta:
         model = Conversion
         fields = [
+            *BaseSerializer.Meta.fields,
             "amount",
             "currency",
             "destination_currency",
-            "id",
-            "created_at",
             "shop",
             "reference",
             "amount_from",
@@ -1778,6 +1666,20 @@ class GenerateConversionSerializer(ModelSerializer):
             "commission",
             "type",
         ]
+
+    def create(self, validated_data):
+        shop_pk = self.context["view"].kwargs.get("shop_pk")
+
+        currency: Currency = get_object_or_404(Currency, name=validated_data["currency"])
+        destination_currency: Currency = get_object_or_404(Currency, name=validated_data["destination_currency"])
+        preliminary_transaction = PreliminaryTransaction.objects.create(shop_id=shop_pk)
+
+        validated_data["currency"] = currency
+        validated_data["destination_currency"] = destination_currency
+        validated_data["preliminary_transaction"] = preliminary_transaction
+        validated_data["type"] = Conversion.Type.MANUAL_CONVERT
+        validated_data["amount"] = validated_data.get("amount") * 10 ** currency.coin.decimals
+        return super().create(validated_data)
 
 
 class SelfAffiliateStatsSerializer(Serializer):
@@ -1848,29 +1750,12 @@ class SelfReferralLinkSerializer(ModelSerializer):
 
 
 class SelfMemberSerializer(BaseSerializer):
-    class Meta:
-        model = Member
-        fields = [
-            *BaseSerializer.Meta.fields,
-            "user",
-            "shop",
-            "invoices",
-            "payments",
-            "api_keys",
-            "balances",
-            "shop_settings",
-        ]
-
-
-class SelfMemberUpsertSerializer(BaseSerializer):
-    password: CharField = CharField(required=True, write_only=True)
     shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(read_only=True)
 
     class Meta:
         model = Member
         fields = [
             *BaseSerializer.Meta.fields,
-            "password",
             "user",
             "shop",
             "invoices",
@@ -1880,10 +1765,10 @@ class SelfMemberUpsertSerializer(BaseSerializer):
             "shop_settings",
         ]
 
-    def validate(self, data):
-        data["shop"] = self.context["shop"]
-        del data["password"]
-        return data
+    def create(self, validated_data):
+        shop_pk = self.context["view"].kwargs.get("shop_pk")
+        validated_data["shop_id"] = shop_pk
+        return super().create(validated_data)
 
 
 class SelfDonationLinkSerializer(BaseSerializer):

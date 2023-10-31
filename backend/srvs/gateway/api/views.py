@@ -7,7 +7,6 @@ from django.db.models import (
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404
 from django_filters.rest_framework import DjangoFilterBackend
-from ipware import get_client_ip
 from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.filters import OrderingFilter
@@ -47,7 +46,6 @@ from backend.srvs.gateway.api.exceptions import (
     EmptyPayment,
     InsufficientNativeCurrency,
     InvalidCurrency,
-    InvalidIPException,
 )
 from backend.srvs.gateway.api.models import (
     AffiliateDepositsViewTable,
@@ -84,6 +82,7 @@ from backend.srvs.gateway.api.models import (
 from backend.srvs.gateway.api.permissions import (
     AllowedIpList,
     CustomDjangoModelPermission,
+    IsIPValidPermission,
     IsOwnerOrMemberPermission,
     WithKYCPermission,
     WithOTPPermission,
@@ -100,7 +99,6 @@ from backend.srvs.gateway.api.serializers import (
     CreateConversionTransferSerializer,
     CurrencySerializer,
     EmptySerializer,
-    GenerateConversionSerializer,
     HookSerializer,
     InvoiceSerializer,
     NetworkSerializer,
@@ -116,6 +114,7 @@ from backend.srvs.gateway.api.serializers import (
     PublicSubscriptionCustomerSerializer,
     SelfAffiliateReferralSerializer,
     SelfAffiliateStatsSerializer,
+    SelfAffiliateWithdrawalSerializer,
     SelfConversionSerializer,
     SelfDailyAffiliateDepositSerializer,
     SelfDailyDepositCurrencySerializer,
@@ -124,7 +123,6 @@ from backend.srvs.gateway.api.serializers import (
     SelfInviteSubscriptionCustomerSerializer,
     SelfInvoiceSerializer,
     SelfMemberSerializer,
-    SelfMemberUpsertSerializer,
     SelfPaymentSerializer,
     SelfPeriodicallyDepositSerializer,
     SelfPosLinkSerializer,
@@ -133,8 +131,6 @@ from backend.srvs.gateway.api.serializers import (
     SelfShopCreateSerializer,
     SelfShopCurrencySerializer,
     SelfShopEstimatedBalanceSerializer,
-    SelfShopGenerateAffiliateWithdrawalSerializer,
-    SelfShopGenerateWithdrawalSerializer,
     SelfShopIPSerializer,
     SelfShopSerializer,
     SelfShopTokenSerializer,
@@ -1044,124 +1040,6 @@ class SelfShopViewSet(
         )
         return Response(result_serializer.data)
 
-    @action(
-        methods=["post"],
-        detail=True,
-        url_path="upsert-membership-with-password",
-        permission_classes=[IsAuthenticated, WithPasswordPermission],
-        serializer_class=SelfMemberUpsertSerializer,
-    )
-    def upsert_membership(self, request: Request, pk=None) -> Response:
-        shop: Shop = get_object_or_404(Shop, pk=pk, owner=request.user)
-        serializer = self.serializer_class(
-            data=request.data,
-            context={"shop": shop},
-        )
-        serializer.is_valid(raise_exception=True)
-        serializer.save()
-        return Response(serializer.data, status=HTTP_200_OK)
-
-    @action(
-        methods=["post"],
-        detail=True,
-        serializer_class=SelfShopGenerateWithdrawalSerializer,
-        url_path="generate-withdraw",
-        ordering_fields=["created_at"],
-        permission_classes=[IsAuthenticated, WithKYCPermission, WithOTPPermission],
-    )
-    def generate_withdraw(self, request: Request, pk=None) -> Response:
-        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
-
-        client_ip, _ = get_client_ip(request)
-        if (not client_ip) or (not shop.verify_ip(client_ip)):
-            raise InvalidIPException
-
-        serializer = self.serializer_class(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        validated_data = serializer.validated_data
-        currency: Currency = get_object_or_404(Currency, name=validated_data["currency"])
-
-        preliminary_transaction = PreliminaryTransaction.objects.create(shop=shop)
-        withdrawal = Withdrawal(
-            preliminary_transaction=preliminary_transaction,
-            currency=currency,
-            amount=(validated_data.get("amount") * 10 ** currency.coin.decimals),
-            note=validated_data.get("note"),
-            address=validated_data.get("address"),
-            type=Withdrawal.Type.WITHDRAW,
-        )
-        withdrawal.save()
-
-        result_serializer = self.serializer_class(instance=withdrawal)
-        return Response(result_serializer.data, status=HTTP_201_CREATED)
-
-    @action(
-        methods=["post"],
-        detail=True,
-        serializer_class=SelfShopGenerateAffiliateWithdrawalSerializer,
-        url_path="generate-affiliate-withdraw",
-        ordering_fields=["created_at"],
-        permission_classes=[IsAuthenticated, WithKYCPermission, WithOTPPermission],
-    )
-    def generate_affiliate_withdraw(self, request: Request, pk=None) -> Response:
-        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
-
-        client_ip, _ = get_client_ip(request)
-        if (not client_ip) or (not shop.verify_ip(client_ip)):
-            raise InvalidIPException
-
-        serializer = self.serializer_class(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        validated_data = serializer.validated_data
-        currency: Currency = Currency.objects.get(name="USDTTRC20")
-
-        preliminary_transaction = PreliminaryTransaction.objects.create(shop=shop)
-        withdrawal = Withdrawal(
-            preliminary_transaction=preliminary_transaction,
-            currency=currency,
-            amount=(validated_data.get("amount") * 10 ** currency.coin.decimals),
-            note=validated_data.get("note"),
-            address=validated_data.get("address"),
-            type=Withdrawal.Type.AFFILIATE_WITHDRAW,
-        )
-        withdrawal.save()
-
-        result_serializer = self.serializer_class(instance=withdrawal)
-        return Response(result_serializer.data, status=HTTP_201_CREATED)
-
-    @action(
-        methods=["post"],
-        detail=True,
-        url_path="generate-conversion",
-        serializer_class=GenerateConversionSerializer,
-    )
-    def generate_conversion(self, request: Request, pk) -> Response:
-        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
-        serializer = self.serializer_class(data=request.data)
-        serializer.is_valid(raise_exception=True)
-
-        validated_data = serializer.validated_data
-        currency: Currency = get_object_or_404(
-            Currency,
-            name=validated_data["currency"],
-        )
-        destination_currency: Currency = get_object_or_404(
-            Currency,
-            name=validated_data["destination_currency"],
-        )
-
-        preliminary_transaction = PreliminaryTransaction.objects.create(shop=shop)
-        conversion: Conversion = Conversion()
-        conversion.preliminary_transaction = preliminary_transaction
-        conversion.currency = currency
-        conversion.destination_currency = destination_currency
-        conversion.amount = (validated_data["amount"] * 10 ** currency.coin.decimals)
-        conversion.type = Conversion.Type.MANUAL_CONVERT
-        conversion.save()
-
-        result_serializer = self.serializer_class(instance=conversion)
-        return Response(result_serializer.data, status=HTTP_201_CREATED)
-
     class SelfShopTokenViewSet(
         CreateModelMixin,
         RetrieveModelMixin,
@@ -1195,6 +1073,7 @@ class SelfShopViewSet(
             return Response(serializer.data, status=status.HTTP_201_CREATED)
 
     class SelfMemberViewSet(
+        CreateModelMixin,
         RetrieveModelMixin,
         ListModelMixin,
         GenericViewSet,
@@ -1448,7 +1327,7 @@ class SelfShopViewSet(
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
             return Invoice.objects.filter(shop=shop)
 
-    class SelfConversionsViewSet(ListModelMixin, GenericViewSet):
+    class SelfConversionsViewSet(CreateModelMixin, ListModelMixin, GenericViewSet):
         permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
         queryset = Conversion.objects.all()
         throttle_scope = "self"
@@ -1468,7 +1347,7 @@ class SelfShopViewSet(
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
             return Conversion.objects.filter(preliminary_transaction__shop=shop)
 
-    class SelfWithdrawalsViewSet(ListModelMixin, GenericViewSet):
+    class SelfWithdrawalsViewSet(CreateModelMixin, ListModelMixin, GenericViewSet):
         permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
         queryset = Withdrawal.objects.all()
         throttle_scope = "self"
@@ -1481,6 +1360,13 @@ class SelfShopViewSet(
             "created_at": ["gt", "lt"],
         }
         ordering_fields = ["created_at"]
+
+        def get_permissions(self) -> list[BasePermission]:
+            permission_classes: list = self.permission_classes
+            if self.action == "create":
+                permission_classes += [WithKYCPermission, WithOTPPermission, IsIPValidPermission]
+
+            return [permission() for permission in permission_classes]
 
         def get_queryset(self) -> QuerySet:
             user: User = User.objects.get(id=self.request.user.id)
@@ -1491,11 +1377,11 @@ class SelfShopViewSet(
                 type=Withdrawal.Type.WITHDRAW,
             )
 
-    class SelfAffiliateWithdrawalsViewSet(ListModelMixin, GenericViewSet):
+    class SelfAffiliateWithdrawalsViewSet(CreateModelMixin, ListModelMixin, GenericViewSet):
         permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
         queryset = Withdrawal.objects.all()
         throttle_scope = "self"
-        serializer_class = SelfWithdrawalSerializer
+        serializer_class = SelfAffiliateWithdrawalSerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
         filterset_fields = {
             "reference": ["icontains"],
@@ -1504,6 +1390,13 @@ class SelfShopViewSet(
             "created_at": ["gt", "lt"],
         }
         ordering_fields = ["created_at"]
+
+        def get_permissions(self) -> list[BasePermission]:
+            permission_classes: list = self.permission_classes
+            if self.action == "create":
+                permission_classes += [WithKYCPermission, WithOTPPermission, IsIPValidPermission]
+
+            return [permission() for permission in permission_classes]
 
         def get_queryset(self) -> QuerySet:
             user: User = User.objects.get(id=self.request.user.id)

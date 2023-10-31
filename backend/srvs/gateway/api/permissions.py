@@ -6,6 +6,7 @@ from rest_framework.permissions import BasePermission, DjangoModelPermissions
 from rest_framework.request import Request
 from rest_framework.views import APIView
 
+from backend.srvs.gateway.api.exceptions import InvalidIPException
 from backend.srvs.gateway.api.models import (
     AffiliateDepositsViewTable,
     AffiliateReferralViewTable,
@@ -154,6 +155,20 @@ class WithKYCPermission(BasePermission):
         user: User = User.objects.get(id=request.user.id)
         is_verified = user.kyc_accepted_at is not None
         return is_verified
+
+
+class IsIPValidPermission(BasePermission):
+    message = "This action needs a valid ip address. Invalid IP."
+
+    def has_permission(self, request: Request, view: APIView) -> bool:
+        shop_id = view.kwargs.get("shop_pk")
+        shop: Shop = get_object_or_404(Shop, pk=shop_id)
+
+        client_ip, _ = get_client_ip(request)
+        if (not client_ip) or (not shop.verify_ip(client_ip)):
+            raise InvalidIPException
+
+        return True
 
 
 class CustomDjangoModelPermission(DjangoModelPermissions):
