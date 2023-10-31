@@ -39,6 +39,7 @@ from backend.libs.rabbit import (
 )
 from backend.srvs.gateway.api.authentication import (
     TestEnvironmentAuthentication,
+    ShopTokenAuthentication,
 )
 from backend.srvs.gateway.api.exceptions import (
     DisabledCoin,
@@ -65,7 +66,6 @@ from backend.srvs.gateway.api.models import (
     Network,
     Payment,
     PosLink,
-    PreliminaryTransaction,
     ReferralLink,
     Session,
     Shop,
@@ -1115,6 +1115,11 @@ class SelfShopViewSet(
             "created_at": ["gt", "lt"],
         }
 
+        def get_authenticators(self):
+            authentication_classes = self.authentication_classes
+            authentication_classes.append(ShopTokenAuthentication)
+            return [auth() for auth in authentication_classes]
+
         def get_queryset(self) -> QuerySet:
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
@@ -1136,6 +1141,11 @@ class SelfShopViewSet(
             "created_at": ["gt", "lt"],
         }
 
+        def get_authenticators(self):
+            authentication_classes = self.authentication_classes
+            authentication_classes.append(ShopTokenAuthentication)
+            return [auth() for auth in authentication_classes]
+
         def get_queryset(self) -> QuerySet:
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
@@ -1156,6 +1166,11 @@ class SelfShopViewSet(
         filterset_fields = {
             "created_at": ["gt", "lt"],
         }
+
+        def get_authenticators(self):
+            authentication_classes = self.authentication_classes
+            authentication_classes.append(ShopTokenAuthentication)
+            return [auth() for auth in authentication_classes]
 
         def get_queryset(self) -> QuerySet:
             user: User = User.objects.get(id=self.request.user.id)
@@ -1320,6 +1335,11 @@ class SelfShopViewSet(
             "created_at": ["gt", "lt"],
         }
         ordering_fields = ["created_at"]
+
+        def get_authenticators(self):
+            authentication_classes = self.authentication_classes
+            authentication_classes.append(ShopTokenAuthentication)
+            return [auth() for auth in authentication_classes]
 
         def get_queryset(self) -> QuerySet:
             user: User = User.objects.get(id=self.request.user.id)

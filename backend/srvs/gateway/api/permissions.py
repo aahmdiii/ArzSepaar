@@ -10,7 +10,6 @@ from backend.srvs.gateway.api.exceptions import InvalidIPException
 from backend.srvs.gateway.api.models import (
     AffiliateDepositsViewTable,
     AffiliateReferralViewTable,
-    Conversion,
     DailyCurrencyDepositViewTable,
     DailyDepositViewTable,
     DonationLink,
@@ -27,7 +26,6 @@ from backend.srvs.gateway.api.models import (
     ShopWallet,
     Subscription,
     User,
-    Withdrawal,
 )
 from backend.srvs.gateway.api.settings import ALLOWED_IP_LIST, OTP_REQUIRED
 
@@ -78,8 +76,6 @@ class IsOwnerOrMemberPermission(BasePermission):
         ],
         "payments": [
             Payment,
-            Conversion,
-            Withdrawal,
         ],
         "api_keys": [
             ShopToken,
@@ -96,7 +92,6 @@ class IsOwnerOrMemberPermission(BasePermission):
             ShopIP,
             ShopWallet,
             ShopCurrency,
-            Member,
         ],
     }
 
@@ -143,7 +138,7 @@ class IsOwnerOrMemberPermission(BasePermission):
         view_model = view.queryset.model
 
         for category, models in self.views_map.items():
-            if any(view_model == model for model in models):
+            if view_model in models:
                 return category
         return None
 
