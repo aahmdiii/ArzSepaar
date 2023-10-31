@@ -40,6 +40,7 @@ from backend.srvs.gateway.api.models import (
     Network,
     Payment,
     PosLink,
+    PreliminaryTransaction,
     ReferralLink,
     Session,
     Shop,
@@ -443,7 +444,6 @@ class SupportShopTokenSerializer(SupportShopSubResourceSerializer):
 
 
 class SupportShopIPSerializer(SupportShopSubResourceSerializer):
-
     class Meta:
         model = ShopIP
         fields = [
@@ -455,7 +455,6 @@ class SupportShopIPSerializer(SupportShopSubResourceSerializer):
 
 
 class SupportShopWalletSerializer(SupportShopSubResourceSerializer):
-
     class Meta:
         model = ShopWallet
         fields = [
@@ -1354,51 +1353,6 @@ class SelfShopTotalInvoicesDigestSerializer(Serializer):
     )
 
 
-class SelfShopGenerateInvoiceSerializer(ModelSerializer):
-    amount: FloatField = FloatField(
-        min_value=1,
-        max_value=1000,
-    )
-    order_description: CharField = CharField(
-        max_length=100,
-        required=False,
-        default=None,
-    )
-    order_id: CharField = CharField(
-        max_length=100,
-        required=False,
-        default=None,
-    )
-    currency: CharField = CharField(default="USDTERC20", write_only=True)
-    fixed_rate: BooleanField = BooleanField(default=True, write_only=True)
-    fee_paid_by_user: BooleanField = BooleanField(default=None, write_only=True)
-    commission_paid_by_user: BooleanField = BooleanField(default=None, write_only=True)
-    id: UUIDField = UUIDField(read_only=True)
-    reference: CharField = CharField(read_only=True)
-    standard_amount: DecimalField = DecimalField(
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=ROUND_DECIMAL,
-        read_only=True,
-    )
-    currency_name: CharField = CharField(source="currency.name", read_only=True)
-
-    class Meta:
-        model = Invoice
-        fields = [
-            "id",
-            "amount",
-            "order_description",
-            "order_id",
-            "currency",
-            "fixed_rate",
-            "fee_paid_by_user",
-            "commission_paid_by_user",
-            "reference",
-            "standard_amount",
-            "currency_name",
-        ]
-
-
 class SelfShopCurrencySerializer(BaseSerializer):
     id = CharField()
     currency_id = CharField(source="currency.id", read_only=True)
@@ -1468,45 +1422,46 @@ class SelfInvoiceSerializer(BaseSerializer):
         return super().create(validated_data)
 
 
-# class SelfInvoiceSerializer(SupportInvoiceSerializer):
-#     pass
-
-
 class SelfPaymentSerializer(BaseSerializer):
-    reference: CharField = CharField(read_only=True)
-    order_id: CharField = CharField(read_only=True)
-    order_description: CharField = CharField(read_only=True)
-    status: CharField = CharField(source="standard_status")
-    address: CharField = CharField(read_only=True)
-    currency: CharField = CharField(source="currency.name")
-    amount: DecimalField = DecimalField(
-        source="standard_amount",
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=ROUND_DECIMAL,
+    amount: FloatField = FloatField(
+        min_value=1,
+        max_value=1000,
+        required=True,
     )
+    currency: CharField = CharField(default="USDTERC20")
+    fixed_rate: BooleanField = BooleanField(default=True)
+    fee_paid_by_user: BooleanField = BooleanField(default=None)
+    commission_paid_by_user: BooleanField = BooleanField(default=None)
+    order_id: CharField = CharField(default=None)
+    order_description: CharField = CharField(default=None)
+
+    reference: CharField = CharField(read_only=True)
+    status: CharField = CharField(source="standard_status", read_only=True)
+    address: CharField = CharField(source="wallet.address", read_only=True)
     received_amount: DecimalField = DecimalField(
         source="standard_received_amount",
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
+        read_only=True,
     )
     outcome_amount: DecimalField = DecimalField(
         source="standard_outcome_amount",
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
+        read_only=True,
     )
-    fixed_rate: BooleanField = BooleanField(read_only=True)
-    fee_paid_by_user: BooleanField = BooleanField(read_only=True)
-    commission_paid_by_user: BooleanField = BooleanField(read_only=True)
     rate: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
+        read_only=True,
     )
     invoice_amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
+        read_only=True,
     )
     deposit_hash: CharField = CharField(read_only=True)
-    deposit_block_date: DateTimeField = DateTimeField()
+    deposit_block_date: DateTimeField = DateTimeField(read_only=True)
 
     class Meta:
         model = Payment
@@ -1531,6 +1486,13 @@ class SelfPaymentSerializer(BaseSerializer):
             "deposit_hash",
             "deposit_block_date",
         ]
+
+    def create(self, validated_data):
+        validated_data["preliminary_transaction"] = PreliminaryTransaction.objects.create(
+            shop=Shop.objects.get(id=self.context["view"].kwargs["shop_pk"]),
+        )
+        validated_data["currency"] = get_object_or_404(Currency, name=validated_data["currency"])
+        return super().create(validated_data)
 
 
 class SelfShopGenerateAffiliateWithdrawalSerializer(ModelSerializer):
@@ -1818,64 +1780,6 @@ class GenerateConversionSerializer(ModelSerializer):
         ]
 
 
-class SelfGeneratePaymentSerializer(ModelSerializer):
-    amount: FloatField = FloatField(
-        min_value=1,
-        max_value=1000,
-        required=True,
-    )
-    currency: CharField = CharField(default="USDTERC20")
-    fixed_rate: BooleanField = BooleanField(default=True)
-    fee_paid_by_user: BooleanField = BooleanField(default=None, write_only=True)
-    commission_paid_by_user: BooleanField = BooleanField(default=None, write_only=True)
-    id: UUIDField = UUIDField(read_only=True)
-    created_at: DateTimeField = DateTimeField(read_only=True)
-    address: CharField = CharField(source="wallet.address", read_only=True)
-    status: CharField = CharField(
-        source="get_status_display",
-        read_only=True,
-    )
-    coin_code: CharField = CharField(
-        source="currency.coin.code",
-        read_only=True,
-    )
-    network_name: CharField = CharField(
-        source="currency.network.name",
-        read_only=True,
-    )
-    standard_amount: DecimalField = DecimalField(
-        decimal_places=ROUND_DECIMAL,
-        max_digits=CRYPTO_MAX_DIGITS,
-        read_only=True,
-    )
-    fee: DecimalField = DecimalField(
-        source="standard_fee",
-        decimal_places=ROUND_DECIMAL,
-        max_digits=CRYPTO_MAX_DIGITS,
-        read_only=True,
-    )
-    due_date: DateTimeField = DateTimeField(read_only=True)
-
-    class Meta:
-        model = Payment
-        fields = [
-            "amount",
-            "currency",
-            "fixed_rate",
-            "fee_paid_by_user",
-            "commission_paid_by_user",
-            "id",
-            "created_at",
-            "address",
-            "status",
-            "coin_code",
-            "network_name",
-            "standard_amount",
-            "fee",
-            "due_date",
-        ]
-
-
 class SelfAffiliateStatsSerializer(Serializer):
     balance: FloatField = FloatField()
     total: FloatField = FloatField()
@@ -1943,49 +1847,6 @@ class SelfReferralLinkSerializer(ModelSerializer):
         return ReferralLink.objects.create(**validated_data)
 
 
-class SelfGenerateReferralLinkSerializer(ModelSerializer):
-    slug: SlugField = SlugField(
-        required=True,
-        validators=[
-            UniqueValidator(
-                queryset=ReferralLink.objects.all(),
-                message="This value have been chosen by someone else, please pick another.",
-            ),
-        ],
-    )
-    name: CharField = CharField(required=True)
-    page: IntegerField = IntegerField(required=True)
-
-    id: UUIDField = UUIDField(read_only=True)
-    created_at: DateTimeField = DateTimeField(read_only=True)
-    earnings: DecimalField = DecimalField(
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=ROUND_DECIMAL,
-        read_only=True,
-    )
-    standard_page: CharField = CharField(read_only=True)
-    registrations_count: IntegerField = IntegerField(read_only=True)
-    visited_count: IntegerField = IntegerField(read_only=True)
-
-    class Meta:
-        model = ReferralLink
-        fields = [
-            "id",
-            "created_at",
-            "name",
-            "page",
-            "standard_page",
-            "slug",
-            "visited_count",
-            "registrations_count",
-            "earnings",
-        ]
-
-    def create(self, validated_data):
-        validated_data["shop"] = self.context["shop"]
-        return ReferralLink.objects.create(**validated_data)
-
-
 class SelfMemberSerializer(BaseSerializer):
     class Meta:
         model = Member
@@ -2026,6 +1887,8 @@ class SelfMemberUpsertSerializer(BaseSerializer):
 
 
 class SelfDonationLinkSerializer(BaseSerializer):
+    shop: UUIDField = UUIDField(read_only=True)
+
     class Meta:
         model = DonationLink
         fields = [
@@ -2042,8 +1905,14 @@ class SelfDonationLinkSerializer(BaseSerializer):
             "show_social_link",
         ]
 
+    def create(self, validated_data):
+        validated_data["shop"] = Shop.objects.get(id=self.context["view"].kwargs["shop_pk"])
+        return super().create(validated_data)
+
 
 class SelfPosLinkSerializer(BaseSerializer):
+    shop: UUIDField = UUIDField(read_only=True)
+
     class Meta:
         model = PosLink
         fields = [
@@ -2052,10 +1921,16 @@ class SelfPosLinkSerializer(BaseSerializer):
             "slug",
         ]
 
+    def create(self, validated_data):
+        validated_data["shop"] = Shop.objects.get(id=self.context["view"].kwargs["shop_pk"])
+        return super().create(validated_data)
+
 
 class SelfSubscriptionSerializer(BaseSerializer):
-    currency: CharField = CharField(source="currency.name")
-    amount: FloatField = FloatField(source="standard_amount")
+    currency: CharField = CharField(default="USDTERC20")
+    currency_name: CharField = CharField(source="currency.name", read_only=True)
+    standard_amount: FloatField = FloatField(read_only=True)
+    shop: UUIDField = UUIDField(read_only=True)
 
     class Meta:
         model = Subscription
@@ -2064,9 +1939,16 @@ class SelfSubscriptionSerializer(BaseSerializer):
             "shop",
             "interval_day",
             "currency",
+            "currency_name",
             "amount",
+            "standard_amount",
             "title",
         ]
+
+    def create(self, validated_data):
+        validated_data["shop"] = Shop.objects.get(id=self.context["view"].kwargs["shop_pk"])
+        validated_data["currency"] = get_object_or_404(Currency, name=validated_data["currency"])
+        return super().create(validated_data)
 
 
 class SelfInviteSubscriptionCustomerSerializer(Serializer):
@@ -2086,64 +1968,6 @@ class SelfGenerateMassWithdrawalSerializer(Serializer):
         many=True,
         source="transaction_requests",
     )
-
-
-class SelfGenerateDonationLinkSerializer(ModelSerializer):
-    slug: CharField = CharField(max_length=64, required=True)
-    require_email: BooleanField = BooleanField(required=True)
-    show_email: BooleanField = BooleanField(required=True)
-    require_phone: BooleanField = BooleanField(required=True)
-    show_phone: BooleanField = BooleanField(required=True)
-    require_name: BooleanField = BooleanField(required=True)
-    show_name: BooleanField = BooleanField(required=True)
-    require_social_link: BooleanField = BooleanField(required=True)
-    show_social_link: BooleanField = BooleanField(required=True)
-
-    id: UUIDField = UUIDField(read_only=True)
-    created_at: DateTimeField = DateTimeField(read_only=True)
-    shop: UUIDField = UUIDField(read_only=True)
-
-    class Meta:
-        model = DonationLink
-        fields = [
-            "id",
-            "created_at",
-            "shop",
-            "slug",
-            "require_email",
-            "show_email",
-            "require_phone",
-            "show_phone",
-            "require_name",
-            "show_name",
-            "require_social_link",
-            "show_social_link",
-        ]
-
-
-class SelfGeneratePosLinkSerializer(ModelSerializer):
-    slug: CharField = CharField(max_length=64, required=True)
-
-    id: UUIDField = UUIDField(read_only=True)
-    created_at: DateTimeField = DateTimeField(read_only=True)
-    shop: UUIDField = UUIDField(read_only=True)
-
-    class Meta:
-        model = PosLink
-        fields = [
-            "id",
-            "created_at",
-            "shop",
-            "slug",
-        ]
-
-
-class SelfGenerateSubscriptionSerializer(Serializer):
-    interval_day: IntegerField = IntegerField(required=True)
-    currency: CharField = CharField(max_length=16, required=True)
-    amount: FloatField = FloatField(required=True, source="standard_amount")
-    title: CharField = CharField(required=True)
-    id: UUIDField = UUIDField(read_only=True)
 
 
 class SelfDailyDepositCurrencySerializer(Serializer):

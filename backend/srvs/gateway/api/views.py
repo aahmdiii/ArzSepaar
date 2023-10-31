@@ -45,8 +45,6 @@ from backend.srvs.gateway.api.exceptions import (
     DisabledCoin,
     Duplicate,
     EmptyPayment,
-    EmptyWebhook,
-    GenerateInvoiceForDeactivatedShop,
     InsufficientNativeCurrency,
     InvalidCurrency,
     InvalidIPException,
@@ -122,12 +120,7 @@ from backend.srvs.gateway.api.serializers import (
     SelfDailyAffiliateDepositSerializer,
     SelfDailyDepositCurrencySerializer,
     SelfDonationLinkSerializer,
-    SelfGenerateDonationLinkSerializer,
     SelfGenerateMassWithdrawalSerializer,
-    SelfGeneratePaymentSerializer,
-    SelfGeneratePosLinkSerializer,
-    SelfGenerateReferralLinkSerializer,
-    SelfGenerateSubscriptionSerializer,
     SelfInviteSubscriptionCustomerSerializer,
     SelfInvoiceSerializer,
     SelfMemberSerializer,
@@ -141,7 +134,6 @@ from backend.srvs.gateway.api.serializers import (
     SelfShopCurrencySerializer,
     SelfShopEstimatedBalanceSerializer,
     SelfShopGenerateAffiliateWithdrawalSerializer,
-    SelfShopGenerateInvoiceSerializer,
     SelfShopGenerateWithdrawalSerializer,
     SelfShopIPSerializer,
     SelfShopSerializer,
@@ -1025,43 +1017,6 @@ class SelfShopViewSet(
         return Response(serializer.data)
 
     @action(
-        methods=["post"],
-        detail=True,
-        url_path="generate-invoice",
-        serializer_class=SelfShopGenerateInvoiceSerializer,
-    )
-    def generate_invoice(self, request: Request, pk=None) -> Response:
-        shop = get_object_or_404(self.get_queryset(), pk=pk)
-        if not shop.webhook_url:
-            raise EmptyWebhook
-
-        if not shop.active:
-            raise GenerateInvoiceForDeactivatedShop
-
-        serializer = self.serializer_class(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        validated_data = serializer.validated_data
-
-        currency: Currency = get_object_or_404(Currency, name=validated_data["currency"])
-
-        amount = int(validated_data["amount"] * 10 ** currency.coin.decimals)
-
-        invoice = Invoice.objects.create(
-            shop=shop,
-            amount=amount,
-            currency=currency,
-            method=Invoice.Method.ONLINE,
-            order_description=validated_data["order_description"],
-            order_id=validated_data["order_id"],
-            fixed_rate=validated_data["fixed_rate"],
-            fee_paid_by_user=validated_data.get("fee_paid_by_user"),
-            commission_paid_by_user=validated_data.get("commission_paid_by_user"),
-        )
-
-        result_serializer = self.serializer_class(instance=invoice)
-        return Response(result_serializer.data, status=HTTP_200_OK)
-
-    @action(
         methods=["get"],
         detail=True,
         serializer_class=SelfAffiliateStatsSerializer,
@@ -1088,24 +1043,6 @@ class SelfShopViewSet(
             },
         )
         return Response(result_serializer.data)
-
-    @action(
-        methods=["post"],
-        detail=True,
-        serializer_class=SelfGenerateReferralLinkSerializer,
-        url_path="generate-referral-link",
-    )
-    def generate_referral_link(self, request: Request, pk=None) -> Response:
-        shop = get_object_or_404(self.get_queryset(), pk=pk)
-        serializer = self.serializer_class(
-            data=request.data,
-            context={"shop": shop},
-        )
-        serializer.is_valid(raise_exception=True)
-        instance = serializer.save()
-
-        result_serializer = self.serializer_class(instance=instance)
-        return Response(result_serializer.data, status=HTTP_201_CREATED)
 
     @action(
         methods=["post"],
@@ -1225,118 +1162,6 @@ class SelfShopViewSet(
         result_serializer = self.serializer_class(instance=conversion)
         return Response(result_serializer.data, status=HTTP_201_CREATED)
 
-    @action(
-        methods=["post"],
-        detail=True,
-        url_path="generate-payment",
-        serializer_class=SelfGeneratePaymentSerializer,
-    )
-    def generate_payment(self, request: Request, pk):
-        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
-        serializer = self.serializer_class(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        validated_data = serializer.validated_data
-        currency: Currency = get_object_or_404(Currency, name=validated_data["currency"])
-
-        if currency.disable:
-            raise DisabledCoin(
-                "selected currency is disable please select another coin",
-            )
-        wallet = currency.network.get_wallet()
-        wallet.save()
-
-        preliminary = PreliminaryTransaction(
-            shop=shop,
-        )
-        preliminary.save()
-        payment = Payment(
-            wallet=wallet,
-            preliminary_transaction=preliminary,
-            currency=currency,
-            type=Payment.Type.PAYMENT,
-            fixed_rate=validated_data["fixed_rate"],
-            fee_paid_by_user=validated_data["fee_paid_by_user"],
-            commission_paid_by_user=validated_data["commission_paid_by_user"],
-            amount=int(validated_data["amount"] * 10 ** currency.coin.decimals),
-        )
-        payment.save()
-
-        result_serializer = self.serializer_class(instance=payment)
-        return Response(result_serializer.data, status=HTTP_201_CREATED)
-
-    @action(
-        methods=["post"],
-        detail=True,
-        url_path="generate-donation-link",
-        serializer_class=SelfGenerateDonationLinkSerializer,
-    )
-    def generate_donation_link(self, request: Request, pk) -> HttpResponse:
-        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
-        serializer = SelfGenerateDonationLinkSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        validated_data = serializer.validated_data
-
-        donation_link = DonationLink(
-            shop=shop,
-            slug=validated_data["slug"],
-            require_email=validated_data["require_email"],
-            show_email=validated_data["show_email"],
-            require_phone=validated_data["require_phone"],
-            show_phone=validated_data["show_phone"],
-            require_name=validated_data["require_name"],
-            show_name=validated_data["show_name"],
-            require_social_link=validated_data["require_social_link"],
-            show_social_link=validated_data["show_social_link"],
-        )
-        donation_link.save()
-        result_serializer = SelfDonationLinkSerializer(instance=donation_link)
-        return Response(result_serializer.data, status=HTTP_201_CREATED)
-
-    @action(
-        methods=["post"],
-        detail=True,
-        url_path="generate-pos-link",
-        serializer_class=SelfGeneratePosLinkSerializer,
-    )
-    def generate_pos_link(self, request: Request, pk) -> HttpResponse:
-        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
-        serializer = SelfGeneratePosLinkSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        validated_data = serializer.validated_data
-
-        pos_link = PosLink(
-            shop=shop,
-            slug=validated_data["slug"],
-        )
-        pos_link.save()
-        result_serializer = SelfGeneratePosLinkSerializer(instance=pos_link)
-        return Response(result_serializer.data, status=HTTP_201_CREATED)
-
-    @action(
-        methods=["post"],
-        detail=True,
-        url_path="generate-subscription",
-        serializer_class=SelfGenerateSubscriptionSerializer,
-    )
-    def generate_subscription(self, request: Request, pk) -> HttpResponse:
-        serializer = SelfGenerateSubscriptionSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        validated_data = serializer.validated_data
-
-        shop = get_object_or_404(self.get_queryset(), pk=pk)
-        currency: Currency = get_object_or_404(Currency, name=validated_data["currency"])
-        amount = validated_data["standard_amount"] * 10 ** currency.coin.decimals
-        subscription = Subscription(
-            shop=shop,
-            interval_day=validated_data["interval_day"],
-            title=validated_data["title"],
-            currency=currency,
-            amount=amount,
-        )
-        subscription.save()
-        result_serializer = SelfGenerateSubscriptionSerializer(instance=subscription)
-        return Response(status=HTTP_201_CREATED, data=result_serializer.data)
-
     class SelfShopTokenViewSet(
         CreateModelMixin,
         RetrieveModelMixin,
@@ -1397,6 +1222,7 @@ class SelfShopViewSet(
             return Member.objects.filter(shop=shop)
 
     class SelfDonationLinkViewSet(
+        CreateModelMixin,
         RetrieveModelMixin,
         ListModelMixin,
         GenericViewSet,
@@ -1417,6 +1243,7 @@ class SelfShopViewSet(
             return DonationLink.objects.filter(shop=shop)
 
     class SelfPosLinkViewSet(
+        CreateModelMixin,
         RetrieveModelMixin,
         ListModelMixin,
         GenericViewSet,
@@ -1437,6 +1264,7 @@ class SelfShopViewSet(
             return PosLink.objects.filter(shop=shop)
 
     class SelfSubscriptionViewSet(
+        CreateModelMixin,
         RetrieveModelMixin,
         ListModelMixin,
         GenericViewSet,
@@ -1576,7 +1404,7 @@ class SelfShopViewSet(
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
             return AffiliateReferralViewTable.objects.filter(shop=shop)
 
-    class SelfPaymentsViewSet(ListModelMixin, GenericViewSet):
+    class SelfPaymentsViewSet(CreateModelMixin, ListModelMixin, RetrieveModelMixin, GenericViewSet):
         permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
         queryset = Payment.objects.all()
         throttle_scope = "self"
@@ -1729,7 +1557,12 @@ class SelfShopViewSet(
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
             return ShopCurrency.objects.filter(shop=shop)
 
-    class SelfShopWalletViewSet(ModelViewSet):
+    class SelfShopWalletViewSet(
+        CreateModelMixin,
+        ListModelMixin,
+        RetrieveModelMixin,
+        GenericViewSet,
+    ):
         permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
         queryset = ShopWallet.objects.all()
         throttle_scope = "self"
@@ -1755,7 +1588,12 @@ class SelfShopViewSet(
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
             return ShopWallet.objects.filter(shop=shop)
 
-    class SelfShopIPViewSet(ModelViewSet):
+    class SelfShopIPViewSet(
+        CreateModelMixin,
+        ListModelMixin,
+        RetrieveModelMixin,
+        GenericViewSet,
+    ):
         permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
         queryset = ShopIP.objects.all()
         throttle_scope = "self"
