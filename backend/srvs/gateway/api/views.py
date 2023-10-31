@@ -1601,7 +1601,7 @@ class SelfShopViewSet(
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
             return Payment.objects.filter(preliminary_transaction__shop=shop)
 
-    class SelfInvoicesViewSet(ListModelMixin, GenericViewSet):
+    class SelfInvoicesViewSet(CreateModelMixin, ListModelMixin, RetrieveModelMixin, GenericViewSet):
         permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
         queryset = Invoice.objects.all()
         throttle_scope = "self"
@@ -1687,6 +1687,7 @@ class SelfShopViewSet(
             )
 
     class SelfReferralLinkViewSet(
+        CreateModelMixin,
         ListModelMixin,
         RetrieveModelMixin,
         DestroyModelMixin,

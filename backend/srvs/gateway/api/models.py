@@ -75,6 +75,8 @@ from backend.srvs.gateway.api.exceptions import (
     DuplicateTransaction,
     DustTransaction,
     EmailExistsException,
+    EmptyWebhook,
+    GenerateInvoiceForDeactivatedShop,
     InsufficientBalance,
     InsufficientNativeCurrency,
     InvalidCurrency,
@@ -1370,6 +1372,13 @@ class Invoice(PreliminaryTransaction):
         return f"${self.amount} {self.shop.name}"
 
     def save(self, *args, **kwargs):
+        if self._state.adding:
+            if not self.shop.webhook_url:
+                raise EmptyWebhook
+
+            if not self.shop.active:
+                raise GenerateInvoiceForDeactivatedShop
+
         if self.fee_paid_by_user and not self.fixed_rate:
             raise InvalidInvoice(
                 "'fixed_rate' can not be false when 'fee_paid_by_user' is true",

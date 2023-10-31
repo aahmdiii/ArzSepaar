@@ -12,7 +12,7 @@ from backend.srvs.gateway.api.models import (
     ShopToken,
     User,
 )
-from backend.srvs.gateway.api.settings import ALLOWED_IP_LIST
+from backend.srvs.gateway.api.settings import ALLOWED_IP_LIST, OTP_REQUIRED
 
 
 class WithPasswordPermission(BasePermission):
@@ -35,6 +35,9 @@ class WithOTPPermission(BasePermission):
     message = "This action needs one-time password to be performed. Invalid token."
 
     def has_permission(self, request: Request, view: APIView) -> bool:
+        if not OTP_REQUIRED:
+            return True
+
         if request.method == "GET":
             return True
 

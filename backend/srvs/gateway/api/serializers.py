@@ -1,6 +1,7 @@
 import decimal
 
 from django.contrib.auth.models import Group
+from django.shortcuts import get_object_or_404
 from phonenumber_field.serializerfields import PhoneNumberField
 from rest_framework.fields import (
     BooleanField,
@@ -100,7 +101,8 @@ class WithOTPSerializer(ModelSerializer):
         fields = ["token"]
 
     def save(self, **kwargs):
-        self.validated_data.pop("token")
+        if "token" in self.validated_data:
+            self.validated_data.pop("token")
         super().save(**kwargs)
 
 
@@ -1433,8 +1435,41 @@ class SelfShopCurrencySerializer(BaseSerializer):
         ]
 
 
-class SelfInvoiceSerializer(SupportInvoiceSerializer):
-    pass
+class SelfInvoiceSerializer(BaseSerializer):
+    currency: CharField = CharField(default="USDTERC20", write_only=True)
+    reference: CharField = CharField(read_only=True)
+    standard_amount: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        read_only=True,
+    )
+    currency_name: CharField = CharField(source="currency.name", read_only=True)
+
+    class Meta:
+        model = Invoice
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "amount",
+            "currency",
+            "order_description",
+            "order_id",
+            "fixed_rate",
+            "fee_paid_by_user",
+            "commission_paid_by_user",
+            "reference",
+            "standard_amount",
+            "currency_name",
+        ]
+
+    def create(self, validated_data):
+        validated_data["shop"] = Shop.objects.get(id=self.context["view"].kwargs["shop_pk"])
+        validated_data["currency"] = get_object_or_404(Currency, name=validated_data["currency"])
+        validated_data["method"] = int(Invoice.Method.ONLINE.value)
+        return super().create(validated_data)
+
+
+# class SelfInvoiceSerializer(SupportInvoiceSerializer):
+#     pass
 
 
 class SelfPaymentSerializer(BaseSerializer):
@@ -1871,23 +1906,41 @@ class SessionSerializer(ModelSerializer):
 
 
 class SelfReferralLinkSerializer(ModelSerializer):
-    earnings: DecimalField = DecimalField(max_digits=20, decimal_places=2, read_only=True)
+    slug: SlugField = SlugField(
+        required=True,
+        validators=[
+            UniqueValidator(
+                queryset=ReferralLink.objects.all(),
+                message="This value have been chosen by someone else, please pick another.",
+            ),
+        ],
+    )
+    created_at: DateTimeField = DateTimeField(read_only=True)
+    earnings: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        read_only=True,
+    )
     standard_page: CharField = CharField(read_only=True)
-    slug: CharField = CharField(read_only=True)
     registrations_count: IntegerField = IntegerField(read_only=True)
+    visited_count: IntegerField = IntegerField(read_only=True)
 
     class Meta:
         model = ReferralLink
         fields = [
-            "id",
-            "created_at",
+            *BaseSerializer.Meta.fields,
             "name",
-            "standard_page",
+            "page",
             "slug",
-            "visited_count",
-            "registrations_count",
             "earnings",
+            "standard_page",
+            "registrations_count",
+            "visited_count",
         ]
+
+    def create(self, validated_data):
+        validated_data["shop"] = Shop.objects.get(id=self.context["view"].kwargs["shop_pk"])
+        return ReferralLink.objects.create(**validated_data)
 
 
 class SelfGenerateReferralLinkSerializer(ModelSerializer):
@@ -2135,6 +2188,13 @@ class SelfShopWalletSerializer(WithOTPSerializer):
             "address",
             "status",
         ]
+        read_only_fields = [
+            "shop",
+        ]
+
+    def create(self, validated_data):
+        validated_data["shop"] = Shop.objects.get(id=self.context["view"].kwargs["shop_pk"])
+        return super().create(validated_data)
 
 
 class SelfShopIPSerializer(WithOTPSerializer):
@@ -2148,5 +2208,12 @@ class SelfShopIPSerializer(WithOTPSerializer):
             "address",
             "status",
         ]
+        read_only_fields = [
+            "shop",
+        ]
+
+    def create(self, validated_data):
+        validated_data["shop"] = Shop.objects.get(id=self.context["view"].kwargs["shop_pk"])
+        return super().create(validated_data)
 
 # endregion
