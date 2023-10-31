@@ -22,7 +22,7 @@ const Wallet = () => {
 
 
   useEffect(() => {
-    if (shopId) { // Check if shopId is defined
+    if (shopId) {
       getEstimatedBalance({ id: shopId.id });
       // eslint-disable-next-line react-hooks/rules-of-hooks
       useGetUserBalance({ id: shopId.id });

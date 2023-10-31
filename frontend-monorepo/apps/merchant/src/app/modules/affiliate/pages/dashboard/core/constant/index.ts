@@ -39,7 +39,7 @@ export const tabTableReferral:IListTabsItem[] = [
 
 export const withdrawalTable:IWithdrawalHistory[] = [
   {
-    reference: '2023-10-12',
+    reference__icontains: '2023-10-12',
     amount: '222222',
     address: '10',
     createAt: 'email',
@@ -73,7 +73,7 @@ export const incomeListHeaderTable:IHeaderCell[] = [
 
 export const incomeListItems:IRows[] = [
   {
-    reference: '2023-10-12',
+    reference__icontains: '2023-10-12',
     amount: '222222',
     date: '10',
     email: 'email',

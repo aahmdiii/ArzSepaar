@@ -128,7 +128,7 @@ export const conversionsListHeaderTable:IHeaderCell[] = [
 
 export const transactionsPaymentsListItems:IPaymentTable[] = [
   {
-    reference: 'string1',
+    reference__icontains: 'string1',
     paymentAmount: 'string2',
     receiveAmount: 'string3',
     outcomeAmount: 'string4',
@@ -140,7 +140,7 @@ export const transactionsPaymentsListItems:IPaymentTable[] = [
 
 export const transactionsConversionsListItem:IConversionsTable[] = [
   {
-    reference: 'reference',
+    reference__icontains: 'reference',
     amountFrom: 'amount from',
     amountTo: 'amount to',
     createdAt: 'Created at',
@@ -185,7 +185,7 @@ export const withdrawalsListHeaderTable:IHeaderCell[] = [
 
 export const transactionsWithdrawalsListItem:IWithdrawals[] = [
   {
-    reference: 'reference1',
+    reference__icontains: 'reference1',
     amount: 'amount2',
     address: 'address3',
     createdAt: 'Created at4',

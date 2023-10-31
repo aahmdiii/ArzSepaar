@@ -7,7 +7,7 @@ export const headerTable:IHeaderCell[] = [
   {
     id: '1',
     label: 'global.reference',
-    textAlign: 'center',
+    textAlign: 'left',
   },
   {
     id: '2',

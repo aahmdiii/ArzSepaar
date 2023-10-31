@@ -1,21 +1,17 @@
-import React, { FC, ReactNode, useState } from 'react';
+import React, {FC, ReactNode, useContext, useEffect, useState} from 'react';
 import Box from '@mui/material/Box';
-import {
-  FilterContainer,
-  TableList,
-  ZionBaseCard,
-  ZionModal,
-} from '@new-zion/theme-ui';
+import {FilterContainer, ZionBaseCard,} from '@new-zion/theme-ui';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
-import { headerTable, rows } from '@merchant/app/modules/invoice/core/constant';
-import TableRow from '@mui/material/TableRow';
-import TableCell from '@mui/material/TableCell';
-import SvgIcon from '@mui/material/SvgIcon';
-import Typography from '@mui/material/Typography';
-import EyeIcon from '@new-zion/assets/svg/eye.svg';
-import { useNavigate } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
+import {useNavigate} from 'react-router-dom';
+import {useTranslation} from 'react-i18next';
+import {invoiceLink} from './core/service';
+import {Shop} from '@merchant/app/routing/PrivateRoutes';
+import Pagination from '@mui/material/Pagination';
+import moment from 'moment';
+import {ITableInvoice} from '@merchant/app/modules/invoice/core/model';
+import ModalWatchTableItem from './core/component/ModalWatchTableItem';
+import TableInvoiceLink from './core/component/TableInvoiceLink';
 
 export interface IGridContainer {
   children: ReactNode;
@@ -32,67 +28,112 @@ export const GridContainer: FC<IGridContainer> = ({ children }) => {
 const InvoiceLink: FC = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const shopInfo = useContext(Shop);
   const [isOpen, setIsOpen] = useState<boolean>(false);
-  // this below state I use for example. I will remove this below code next pr
-  const [informationModal, setInformationModal] = useState<any>();
+  const [ filterField, setFilterField ] = useState({
+    reference__icontains: '',
+    order_id__icontains: '',
+    limit: 10,
+    offset: 0
+  });
+  const [ countInvoice, setCountInvoice ] = useState<number>(0)
+  const [informationModal, setInformationModal] = useState<any>({});
+  const [invoiceList, setInvoiceList] = useState<ITableInvoice[]>([]);
+  const { mutate: getInvoiceLink, isLoading: isLoadingGetInformation } = invoiceLink.useGetInvoiceLinkList();
+  const [ pagePaginationCurrent, setPagePaginationCurrent ] = useState(1);
+  const fillDataForInvoiceTable = (data:any, count: number) => {
+    const invoiceList:any = [];
+    data.results.map((item: any) => {
+      invoiceList.push({
+        ...item,
+        reference: item.reference,
+        orderId: item.order_id,
+        standardAmount: item.standard_amount,
+        currencyName: item.currency_name,
+        invoiceLink: item.id,
+        createdAt: moment(item.created_at).format('DD MMM YYYY hh:mm a')
+      })
+    })
+    setInvoiceList(invoiceList);
+    setCountInvoice(count);
+  }
+
+  const getInvoiceLinkInformation = (filterParams: object | undefined) => {
+    // @ts-ignore
+    getInvoiceLink({ id: shopInfo?.id, params: filterParams }, {
+      onSuccess: ({data}) => fillDataForInvoiceTable(data, data.count)
+    });
+  }
+
+  useEffect(() => {
+    getInvoiceLinkInformation(undefined);
+  }, []);
+
+  const clearFilter = () => {
+    setFilterField({
+      reference__icontains: '',
+      order_id__icontains: '',
+      offset: 0,
+      limit: 10
+    });
+    setPagePaginationCurrent(1);
+    getInvoiceLinkInformation(undefined);
+  }
+
   return (
-    <ZionBaseCard
-      title={t('invoiceTools.createInvoiceLink')}
-      labelButton={t('global.create')}
-      description={t('invoiceTools.createInvoiceLinkDescription')}
-      callBack={() => navigate('/invoice-tools/invoice/create-invoice')}
-    >
-      <Box>
-        <FilterContainer fileName="Report-invoice">
-          <Box display="flex" gap={2} flexWrap="wrap">
-            <Grid container spacing={2}>
-              <GridContainer>
-                <TextField placeholder={t('global.reference')} />
-              </GridContainer>
-              <GridContainer>
-                <TextField placeholder={t('global.orderId')} />
-              </GridContainer>
-              <Grid item xs={12} sm={12} md={12} lg={12} xl={3}>
-                <TextField placeholder="Reference" />
+    <>
+      <ZionBaseCard
+        title={t('invoiceTools.createInvoiceLink')}
+        labelButton={t('global.create')}
+        description={t('invoiceTools.createInvoiceLinkDescription')}
+        callBack={() => navigate('/invoice-tools/invoice/create-invoice')}
+      >
+        <Box>
+          <FilterContainer
+            fileName="Report-invoice"
+            isLoading={isLoadingGetInformation}
+            apply={() => getInvoiceLinkInformation(filterField)}
+            totalCount={countInvoice}
+            closeFilter={() => clearFilter()}
+          >
+            <Box display="flex" gap={2} flexWrap="wrap">
+              <Grid container spacing={2}>
+                <GridContainer>
+                  <TextField value={filterField.reference__icontains} placeholder={t('global.reference')} onChange={(event) => setFilterField({...filterField, reference__icontains: event.target.value})}  />
+                </GridContainer>
+                <GridContainer>
+                  <TextField value={filterField.order_id__icontains} placeholder={t('global.orderId')} onChange={(event) => setFilterField({...filterField, order_id__icontains: event.target.value})}  />
+                </GridContainer>
+                <Grid item xs={12} sm={12} md={12} lg={12} xl={3}>
+                  {/* Date Picker Position*/}
+                  {/* <TextField placeholder="Reference" />*/}
+                </Grid>
               </Grid>
-            </Grid>
-          </Box>
-        </FilterContainer>
+            </Box>
+          </FilterContainer>
+        </Box>
+        <TableInvoiceLink invoiceList={invoiceList} setInformationModal={(item) => setInformationModal(item)} setIsOpen={() => setIsOpen(true)} />
+      </ZionBaseCard>
+      <ModalWatchTableItem itemsModal={informationModal} setIsOpen={setIsOpen} isOpen={isOpen} />
+      <Box mt={2}>
+        <Pagination
+          onChange={(event, page) => {
+            setPagePaginationCurrent(page);
+            setFilterField((prevFilterField) => {
+              const newFilterField = {
+                ...prevFilterField,
+                offset: (page - 1) * 10
+              };
+              getInvoiceLinkInformation(newFilterField);
+              return newFilterField;
+            });
+          }}
+          count={Math.ceil(countInvoice / 10)}
+          page={pagePaginationCurrent}
+          disabled={isLoadingGetInformation}
+        />
       </Box>
-      <TableList headerCells={headerTable}>
-        {rows.map((row) => (
-          <TableRow key={row.currency}>
-            <TableCell>
-              <Box display="flex" gap={1}>
-                <SvgIcon>{row.icon}</SvgIcon>
-                <Typography>{row.currency}</Typography>
-              </Box>
-            </TableCell>
-            <TableCell align="center">{row.sum} $</TableCell>
-            <TableCell align="center">{row.sum} $</TableCell>
-            <TableCell align="center">{row.sum} $</TableCell>
-            <TableCell align="center">{row.sum} $</TableCell>
-            <TableCell
-              align="center"
-              onClick={() => {
-                setIsOpen(true);
-                setInformationModal(row);
-              }}
-            >
-              <SvgIcon sx={{ width: '20 px', height: '20px' }}>
-                <EyeIcon />
-              </SvgIcon>
-            </TableCell>
-          </TableRow>
-        ))}
-        <ZionModal setIsOpen={setIsOpen} isOpen={isOpen}>
-          <span>{informationModal?.sum}</span>
-          <Box>
-            <Typography>qwerty</Typography>
-          </Box>
-        </ZionModal>
-      </TableList>
-    </ZionBaseCard>
+    </>
   );
 };
 

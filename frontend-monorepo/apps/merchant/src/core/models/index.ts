@@ -22,3 +22,8 @@ export interface ILanguageSelect {
   value: string
   icon: ReactNode,
 }
+
+export type Params = {
+  id: string;
+  params?: object
+}

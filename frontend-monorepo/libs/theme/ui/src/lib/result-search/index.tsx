@@ -28,7 +28,7 @@ const ResultSearch: FC<ISearchResult> = ({
       )}
       <IconButton
         disableRipple
-        onClick={() => closeFilter}
+        onClick={closeFilter}
         sx={{padding: '4px'}}
       >
         <SvgIcon
