@@ -7,16 +7,23 @@ import {ZionColor} from '@mui/material/styles/createPalette';
 import Button from '@mui/material/Button';
 import {useTranslation} from 'react-i18next';
 import Divider from '@mui/material/Divider';
+import CircularProgress from '@mui/material/CircularProgress';
 
 export interface IWithButton {
   callBack: (() => void) | undefined,
   label?: string
+  isLoading?: boolean,
 }
 
-export const WithButton:FC<IWithButton> = ({ callBack, label }) => {
+export const WithButton: FC<IWithButton> = ({callBack, label, isLoading}) => {
   return (
     <Button sx={{marginTop: 0}} variant="contained" size="large" onClick={callBack}>
-      <Typography variant="smallMedium">{label}</Typography>
+      {
+        isLoading ?
+          <CircularProgress color="inherit" size={25}/>
+          :
+          <Typography variant="smallMedium">{label}</Typography>
+      }
     </Button>
   );
 };
@@ -31,11 +38,13 @@ const ZionBaseCard: FC<IZionBaseCardProp> = ({
   callBack,
   titleSize,
   isLine = true,
+  isLoading,
 }) => {
   const {t} = useTranslation();
   return (
     <MainContainer>
-      <Box display="flex" paddingX="20px" paddingY="15px" justifyContent="space-between" flexWrap={{ xs: 'wrap', lg: 'nowrap' }}>
+      <Box display="flex" paddingX="20px" paddingY="15px" justifyContent="space-between"
+        flexWrap={{xs: 'wrap', lg: 'nowrap'}}>
         <Box>
           <Box display="flex" justifyContent="space-between">
             <Box>
@@ -73,9 +82,9 @@ const ZionBaseCard: FC<IZionBaseCardProp> = ({
             )}
           </Box>
         </Box>
-        <Box>{labelButton && <WithButton label={labelButton} callBack={callBack} />}</Box>
+        <Box>{labelButton && <WithButton label={labelButton} callBack={callBack} isLoading={isLoading}/>}</Box>
       </Box>
-      {isLine ? <Divider variant="fullWidth" /> : '' }
+      {isLine ? <Divider variant="fullWidth"/> : ''}
       <Box>
         {children}
       </Box>

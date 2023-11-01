@@ -8,7 +8,9 @@ export interface ICurrencies {
   name: string,
   fee: number,
   disable: string,
-  id: number,
+  id: string,
+  network: string,
+  price: string,
 }
 
 

@@ -1,7 +1,9 @@
 import {ReactNode} from 'react';
 
 export interface IListSession {
-  listSession: any,
+  ip_address: string,
+  created_at: string,
+  id: string,
 }
 
 export interface IGridSection {

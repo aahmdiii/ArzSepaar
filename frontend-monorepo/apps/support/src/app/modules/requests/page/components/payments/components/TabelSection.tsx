@@ -1,0 +1,73 @@
+import {FC} from 'react';
+import TableRow from '@mui/material/TableRow';
+import TableCell from '@mui/material/TableCell';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import {useTheme} from '@mui/material/styles';
+import {TableRowsLoader, TableList} from '@new-zion/theme-ui';
+import {
+  headerTablePayment,
+  headerTableMobilePayment,
+} from '../../../../core/constant';
+import {IListPayment} from '../../../../core/model';
+
+export type PaymentProps = {
+  listPayment?: IListPayment[],
+}
+const TableSection: FC<PaymentProps> = ({listPayment}) => {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  const validateString = (text: string | undefined) => {
+    if (typeof text === 'string') {
+      return text;
+    }
+    return '-';
+  };
+  const dataTableLabel = () => {
+    if (isMobile) {
+      return headerTableMobilePayment;
+    }
+    return headerTablePayment;
+  };
+
+  return (
+    <TableList headerCells={dataTableLabel()}>
+      {listPayment ? (
+        listPayment.map((item) => (
+          <TableRow key={item.id}>
+            <TableCell align="center" size="small">
+              {validateString(item.reference)}
+            </TableCell>
+            <TableCell align="center" size="small">
+              {validateString(item.amount)}
+            </TableCell>
+            <TableCell align="center" size="small" sx={{display: isMobile ? 'none' : 'table-cell'}}>
+              {validateString(item.currency)}
+            </TableCell>
+            <TableCell align="center" size="small" sx={{display: isMobile ? 'none' : 'table-cell'}}>
+              {validateString(item.address)}
+            </TableCell>
+            <TableCell
+              align="center"
+              size="small"
+              sx={{display: isMobile ? 'none' : 'table-cell'}}
+            >
+              {validateString(item.created_at)}
+            </TableCell>
+            <TableCell
+              align="center"
+              size="small"
+            >
+              {validateString(item.status)}
+            </TableCell>
+          </TableRow>
+        ))
+      ) : isMobile ? (
+        <TableRowsLoader rowsNum={10} column={3}/>
+      ) : (
+        <TableRowsLoader rowsNum={10} column={6}/>
+      )}
+    </TableList>
+  );
+};
+
+export default TableSection;

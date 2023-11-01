@@ -15,7 +15,7 @@ const ShopsRoutes = () => {
         <Route element={<ShopContainer/>}>
           <Route path="/" element={<Shops/>}/>
           <Route path="/details/:shopId" element={<Details/>}/>
-          <Route path="/api-keys" element={<APIKeys/>}/>
+          <Route path="/api-keys/:apiKeyId" element={<APIKeys/>}/>
           <Route path="/wallets/:walletId" element={<Wallets/>}/>
           <Route path="/wallets/:walletId/create-wallet" element={<CreateWallet/>}/>
           <Route path="/ips/:ipId" element={<Ips/>}/>

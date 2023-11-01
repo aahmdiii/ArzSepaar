@@ -6,6 +6,7 @@ export interface IHeaderCell {
 
 export const headerTable: IHeaderCell[] = [
   {id: '1', label: 'Name', textAlign: 'center'},
+  {id: '1', label: 'Owner Email', textAlign: 'center'},
   {id: '2', label: 'Active', textAlign: 'center'},
   {id: '3', label: 'Created At', textAlign: 'center'},
   {id: '5', label: 'View', textAlign: 'center'},
@@ -41,17 +42,9 @@ export const headerTableCommission: IHeaderCell[] = [
 ];
 
 export const headerTableAPIKey: IHeaderCell[] = [
-  {id: '1', label: 'Created at', textAlign: 'center'},
-  {id: '2', label: 'Key', textAlign: 'center'},
-  {id: '3', label: 'Status', textAlign: 'center'},
-  {id: '4', label: 'Status date', textAlign: 'center'},
-  {id: '5', label: 'Change status', textAlign: 'center'},
-];
-
-export const headerTableMobileAPIKey: IHeaderCell[] = [
-  {id: '1', label: 'Created at', textAlign: 'center'},
-  {id: '2', label: 'Key', textAlign: 'center'},
-  {id: '3', label: 'Status', textAlign: 'center'},
+  {id: '2', label: 'key', textAlign: 'center'},
+  {id: '3', label: 'email', textAlign: 'center'},
+  {id: '1', label: 'created at', textAlign: 'center'},
 ];
 
 export const headerTableWallet: IHeaderCell[] = [

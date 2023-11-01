@@ -44,7 +44,7 @@ export const catcherServerApi = (error: unknown) => {
     switch (error.response?.status) {
     case 400: {
       if (error.response.data.detail) {
-        return (error.response.data.detail);
+        toast.error(error.response.data.detail);
       } else {
         Object.keys(error.response.data).forEach((key) => {
           toast.error(`${key}: ${error.response?.data[key][0]}`);
@@ -61,7 +61,11 @@ export const catcherServerApi = (error: unknown) => {
       break
     }
     case 403: {
-      toast.error('403 forbidden');
+      if (error.response.data.detail) {
+        toast.error(error.response.data.detail);
+      } else {
+        toast.error('403 forbidden');
+      }
       break
     }
     case 500: {

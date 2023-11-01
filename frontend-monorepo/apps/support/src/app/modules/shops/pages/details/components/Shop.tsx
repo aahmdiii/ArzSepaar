@@ -14,6 +14,7 @@ const Shop: FC<ShopProps> = ({dataShop}) => {
   const title: Record<string, string> = {
     'id': 'id',
     'name': 'name',
+    'owner_email': 'owner email',
     'created_at': 'created at',
     'active': 'active',
   }

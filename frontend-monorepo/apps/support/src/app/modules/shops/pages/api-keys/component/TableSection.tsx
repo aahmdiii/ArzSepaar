@@ -4,10 +4,15 @@ import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {useTheme} from '@mui/material/styles';
 import {TableRowsLoader, TableList} from '@new-zion/theme-ui';
-import {headerTableMobileAPIKey, headerTableAPIKey} from '../../../core/constant';
+import {headerTableAPIKey} from '../../../core/constant';
 import {IListAPIKey} from '../../../core/model';
+import Box from '@mui/material/Box';
+import moment from 'moment';
 
-const TableSection: FC<IListAPIKey> = ({listAPIKey}) => {
+type ApiKeysProps = {
+  listAPIKey?: IListAPIKey[],
+}
+const TableSection: FC<ApiKeysProps> = ({listAPIKey}) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const validateString = (text: string | undefined) => {
@@ -17,38 +22,31 @@ const TableSection: FC<IListAPIKey> = ({listAPIKey}) => {
     return '-';
   };
   const dataTableLabel = () => {
-    if (isMobile) {
-      return headerTableMobileAPIKey;
-    }
     return headerTableAPIKey;
   };
 
   return (
     <TableList headerCells={dataTableLabel()}>
       {listAPIKey ? (
-        listAPIKey.map((item: any) => (
+        listAPIKey.map((item) => (
           <TableRow key={item.id}>
             <TableCell align="center" size="small">
-              {validateString(item.a)}
-            </TableCell>
-            <TableCell align="center" size="small" >
-              {validateString(item.b)}
+              {validateString(item.key)}
             </TableCell>
             <TableCell align="center" size="small">
-              {validateString(item.c)}
+              {validateString(item.user_email)}
             </TableCell>
-            <TableCell align="center" size="small" sx={{display: isMobile ? 'none' : 'table-cell'}}>
-              {validateString(item.d)}
-            </TableCell>
-            <TableCell align="center" size="small" sx={{display: isMobile ? 'none' : 'table-cell'}}>
-              {validateString(item.e)}
+            <TableCell align="center" size="small">
+              <Box>
+                {moment.utc(new Date(item.created_at).toISOString()).format('D MMM YYYY, hh:mma')}
+              </Box>
             </TableCell>
           </TableRow>
         ))
       ) : isMobile ? (
-        <TableRowsLoader rowsNum={10} column={4}/>
+        <TableRowsLoader rowsNum={10} column={3}/>
       ) : (
-        <TableRowsLoader rowsNum={10} column={5}/>
+        <TableRowsLoader rowsNum={10} column={3}/>
       )}
     </TableList>
   );

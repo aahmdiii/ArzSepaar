@@ -4,13 +4,14 @@ import FilterSection from './components/FilterSection';
 import TableSection from './components/TableSection';
 import {IListWithdrawal} from '../../../core/model';
 import {requestApi} from '../../../core/service';
+import {useMutation} from '@tanstack/react-query';
 
 const Withdrawal = () => {
   const [withdrawalData, setWithdrawalData] = useState<IListWithdrawal[] | undefined>();
   const {
     mutate: getWithdrawal,
     data,
-  } = requestApi.useWithdrawalApi();
+  } = useMutation(requestApi.useWithdrawalApi);
   useEffect(() => {
     getWithdrawal({});
   }, [])

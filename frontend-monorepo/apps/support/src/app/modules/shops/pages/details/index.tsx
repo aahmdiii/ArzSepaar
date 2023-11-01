@@ -15,6 +15,7 @@ const Details = () => {
   const [dataShops, setDataShops] = useState({
     id: '',
     name: '',
+    owner_email: '',
     created_at: '',
     active: '',
   });
@@ -36,6 +37,7 @@ const Details = () => {
             name: '',
             created_at: '',
             active: '',
+            owner_email: '',
           };
           const listPayment = {
             underpaid_threshold: '',
@@ -46,6 +48,7 @@ const Details = () => {
             .format('D MMM YYYY, hh:mma');
           listShop.id = data.id;
           listShop.name = data.name;
+          listShop.owner_email = data.owner_email;
           listShop.created_at = data.created_at;
           listShop.active = data.active ? 'Active' : 'Inactive';
           setDataShops(listShop);

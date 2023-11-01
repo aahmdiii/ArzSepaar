@@ -5,7 +5,10 @@ export interface IGridSection {
 }
 
 export interface IListAPIKey {
-  listAPIKey: any,
+  key: string,
+  user_email: string,
+  created_at: string,
+  id: string,
 }
 
 export interface IListWallet {
@@ -31,6 +34,7 @@ export interface IShopsList {
   created_at: string,
   active: string,
   id: string,
+  owner_email: string,
 }
 
 export interface IPaymentList {
@@ -45,6 +49,14 @@ export type ShopsApiRequestOptions = {
 
 export type Params = {
   id: string;
+};
+
+export type ParamsWalletAndIP = {
+  id: string;
+  params: {
+    limit: number,
+    offset: number,
+  }
 };
 
 export type Payload = {

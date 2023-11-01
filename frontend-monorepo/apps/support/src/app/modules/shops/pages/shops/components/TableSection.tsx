@@ -35,6 +35,9 @@ const TableSection: FC<List> = ({listShops}) => {
               {validateString(item.name)}
             </TableCell>
             <TableCell align="center" size="small">
+              {validateString(item.owner_email)}
+            </TableCell>
+            <TableCell align="center" size="small">
               {item.active ? 'active' : 'Inactive'}
             </TableCell>
             <TableCell align="center" size="small">
@@ -50,7 +53,7 @@ const TableSection: FC<List> = ({listShops}) => {
       ) : isMobile ? (
         <TableRowsLoader rowsNum={10} column={4}/>
       ) : (
-        <TableRowsLoader rowsNum={10} column={4}/>
+        <TableRowsLoader rowsNum={10} column={5}/>
       )}
     </TableList>
   );

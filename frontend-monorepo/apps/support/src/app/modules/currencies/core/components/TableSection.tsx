@@ -37,6 +37,12 @@ const TableSection: FC<ListCurrencies> = ({listCurrencies}) => {
               {validateString(item.name)}
             </TableCell>
             <TableCell align="center" size="small">
+              {validateString(item.network)}
+            </TableCell>
+            <TableCell align="center" size="small">
+              {validateString(item.price)}
+            </TableCell>
+            <TableCell align="center" size="small">
               {item.fee}
             </TableCell>
             <TableCell align="center" size="small">
@@ -50,7 +56,7 @@ const TableSection: FC<ListCurrencies> = ({listCurrencies}) => {
       ) : isMobile ? (
         <TableRowsLoader rowsNum={10} column={4}/>
       ) : (
-        <TableRowsLoader rowsNum={10} column={4}/>
+        <TableRowsLoader rowsNum={10} column={6}/>
       )}
     </TableList>
   );

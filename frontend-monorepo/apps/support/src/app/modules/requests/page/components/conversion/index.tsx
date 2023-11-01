@@ -4,13 +4,14 @@ import FilterSection from './components/FilterSection';
 import TableSection from './components/TableSection';
 import {IConversion} from '../../../core/model';
 import {requestApi} from '../../../core/service';
+import {useMutation} from '@tanstack/react-query';
 
 const Conversion = () => {
   const [conversionsData, setConversionsData] = useState<IConversion[] | undefined>();
   const {
     mutate: getConversions,
     data,
-  } = requestApi.useConversionApi();
+  } = useMutation(requestApi.useConversionApi);
   useEffect(() => {
     getConversions({});
   }, [])

@@ -27,3 +27,17 @@ export interface IListWithdrawal {
   status: string,
   id: number,
 }
+
+export interface IGridSection {
+  children: ReactNode,
+}
+
+export interface IListPayment {
+  reference: string,
+  amount: string,
+  address: string,
+  currency: string,
+  created_at: string,
+  status: string,
+  id: string,
+}

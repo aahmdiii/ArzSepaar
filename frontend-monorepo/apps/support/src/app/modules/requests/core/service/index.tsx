@@ -1,8 +1,9 @@
 import apiService from '../../../../../core/services';
-import { useMutation } from '@tanstack/react-query';
 
 export const GET_CONVERSION = 'conversions/';
 export const GET_WITHDRAWAL = 'withdrawals/';
+export const GET_PAYMENT = 'payments/';
+
 
 type ApiRequestOptions = {
   limit?: number;
@@ -15,4 +16,8 @@ export const requestApi = {
 
   useWithdrawalApi: (params: ApiRequestOptions) =>
     apiService.get(GET_WITHDRAWAL, { params }),
+
+  usePayment: (params: ApiRequestOptions) => {
+    return apiService.get(`${GET_PAYMENT}`, {params})
+  },
 };

@@ -8,20 +8,17 @@ import Box from '@mui/material/Box';
 import Pagination from '@mui/material/Pagination';
 import Stack from '@mui/material/Stack';
 import {requestApi} from '../core/service';
+import {useMutation} from '@tanstack/react-query';
 
 const RequestContainer = () => {
+  // -------------- pagination conversion ------------
   const [pageCountConversion, setPageCountConversion] = useState<number>();
   const [pageConversion, setPageConversion] = useState(1);
   const {
     mutate: getConversion,
     data: conversion,
     isLoading: conversionLoading,
-  } = requestApi.useConversionApi();
-  useEffect(() => {
-    if (conversion?.data) {
-      setPageCountConversion(Math.ceil(conversion?.data.count / 10));
-    }
-  }, [conversion]);
+  } = useMutation(requestApi.useConversionApi);
   const handleChangePageConversion = (event: React.ChangeEvent<unknown>, newPage: number) => {
     const limit = 10;
     const offset = (newPage - 1) * limit;
@@ -29,24 +26,66 @@ const RequestContainer = () => {
     setPageConversion(newPage);
   };
 
+  // -------------- pagination withdrawal ------------
   const [pageCountWithdrawals, setPageCountWithdrawals] = useState<number>();
   const [pageWithdrawals, setPageWithdrawals] = useState(1);
   const {
     mutate: getWithdrawals,
     data: withdrawals,
     isLoading: withdrawalLoading,
-  } = requestApi.useWithdrawalApi();
-  useEffect(() => {
-    if (withdrawals?.data) {
-      setPageCountWithdrawals(Math.ceil(withdrawals?.data.count / 10));
-    }
-  }, [withdrawals]);
+  } = useMutation(requestApi.useWithdrawalApi);
   const handleChangePageWithdrawal = (event: React.ChangeEvent<unknown>, newPage: number) => {
     const limit = 10;
     const offset = (newPage - 1) * limit;
     getWithdrawals({limit, offset});
     setPageWithdrawals(newPage);
   };
+
+  // ------------ pagination payments ----------
+
+  const [pagePayment, setPagePayment] = useState(1);
+  const [pageCountPayment, setPageCountPayment] = useState<number>();
+  const {
+    mutate: getPayments,
+    data: payments,
+    isLoading: paymentsLoading,
+  } = useMutation(requestApi.usePayment);
+
+  const handleChangePagePayment = (event: React.ChangeEvent<unknown>, newPage: number) => {
+    const limit = 10;
+    const offset = (newPage - 1) * limit;
+    getPayments({limit, offset}, {
+      onSuccess: () => {
+        getPayments({limit, offset});
+      }
+    });
+    setPagePayment(newPage);
+  };
+
+  // -------- request --------
+  useEffect(() => {
+    getWithdrawals({limit: 10, offset: 0}, {
+      onSuccess: (data) => {
+        if (data?.data) {
+          setPageCountWithdrawals(Math.ceil(data?.data.count / 10));
+        }
+      }
+    })
+    getConversion({limit: 10, offset: 0}, {
+      onSuccess: (data) => {
+        if (data?.data) {
+          setPageCountConversion(Math.ceil(data?.data.count / 10));
+        }
+      }
+    })
+    getPayments({limit: 10, offset: 0}, {
+      onSuccess: (data) => {
+        if (data?.data) {
+          setPageCountPayment(Math.ceil(data?.data.count / 10));
+        }
+      }
+    })
+  }, []);
 
   const location = useLocation();
   const [url, setUrl] = useState<string>(location.pathname.split('/')[2]);
@@ -77,6 +116,18 @@ const RequestContainer = () => {
             page={pageWithdrawals}
             shape="rounded"
             onChange={handleChangePageWithdrawal}
+            size="small"
+          />
+        </Stack>
+      )
+    } else if (url === 'payments' && payments?.data.count > 0 && !paymentsLoading) {
+      return (
+        <Stack padding="10px">
+          <Pagination
+            count={pageCountPayment}
+            page={pagePayment}
+            shape="rounded"
+            onChange={handleChangePagePayment}
             size="small"
           />
         </Stack>

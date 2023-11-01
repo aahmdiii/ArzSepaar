@@ -16,6 +16,11 @@ export const listTabsItem: IListTabsItem[] = [
     label: 'Withdrawals',
     value: 'withdrawals',
     isDisable: false,
+  },
+  {
+    label: 'Payments',
+    value: 'payments',
+    isDisable: false,
   }
 ];
 
@@ -47,13 +52,22 @@ export const headerTableMobileWithdrawal: IHeaderCell[] = [
   {id: '3', label: 'Address', textAlign: 'center'},
 ];
 
-export const listWithdrawal = [
-  {
-    a: 'a',
-    b: 'b',
-    c: 'c',
-    d: 'd',
-    e: 'e',
-    f: 'f'
-  }
-]
+export const headerTablePayment: IHeaderCell[] = [
+  {id: '1', label: 'Reference', textAlign: 'center'},
+  {id: '2', label: 'Amount', textAlign: 'center'},
+  {id: '4', label: 'Currency', textAlign: 'center'},
+  {id: '3', label: 'Address', textAlign: 'center'},
+  {id: '5', label: 'Created at', textAlign: 'center'},
+  {id: '6', label: 'Status', textAlign: 'center'},
+];
+
+export const headerTableMobilePayment: IHeaderCell[] = [
+  {id: '1', label: 'Reference', textAlign: 'center'},
+  {id: '2', label: 'Amount', textAlign: 'center'},
+  {id: '3', label: 'Status', textAlign: 'center'},
+];
+
+export const level = [
+  {value: '0', label: 'Level'},
+  {value: '1', label: 'Level 1'},
+];

@@ -1,13 +1,18 @@
-import { FC } from 'react';
+import {FC} from 'react';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/material/styles';
-import { TableRowsLoader, TableList } from '@new-zion/theme-ui';
-import { headerTable, headerTableMobile } from '../constant';
-import { IListSession } from '../model';
+import {useTheme} from '@mui/material/styles';
+import {TableRowsLoader, TableList} from '@new-zion/theme-ui';
+import {headerTable} from '../constant';
+import {IListSession} from '../model';
+import moment from 'moment/moment';
+import Box from '@mui/material/Box';
 
-const TableSection: FC<IListSession> = ({ listSession }) => {
+type SessionProps = {
+  listSession?: IListSession[],
+}
+const TableSection: FC<SessionProps> = ({listSession}) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const validateString = (text: string | undefined) => {
@@ -17,39 +22,28 @@ const TableSection: FC<IListSession> = ({ listSession }) => {
     return '-';
   };
   const dataTableLabel = () => {
-    if (isMobile) {
-      return headerTableMobile;
-    }
     return headerTable;
   };
 
   return (
     <TableList headerCells={dataTableLabel()}>
       {listSession ? (
-        listSession.map((item: any, index: number) => (
-          <TableRow key={index}>
+        listSession.map((item) => (
+          <TableRow key={item.id}>
             <TableCell align="center" size="small">
-              {validateString(item.a)}
+              {validateString(item.ip_address)}
             </TableCell>
             <TableCell align="center" size="small">
-              {validateString(item.b)}
-            </TableCell>
-            <TableCell align="center" size="small">
-              {validateString(item.c)}
-            </TableCell>
-            <TableCell
-              align="center"
-              size="small"
-              sx={{ display: isMobile ? 'none' : 'table-cell' }}
-            >
-              {validateString(item.d)}
+              <Box>
+                {moment.utc(new Date(item.created_at).toISOString()).format('D MMM YYYY, hh:mma')}
+              </Box>
             </TableCell>
           </TableRow>
         ))
       ) : isMobile ? (
-        <TableRowsLoader rowsNum={10} column={4} />
+        <TableRowsLoader rowsNum={10} column={2}/>
       ) : (
-        <TableRowsLoader rowsNum={10} column={5} />
+        <TableRowsLoader rowsNum={10} column={2}/>
       )}
     </TableList>
   );

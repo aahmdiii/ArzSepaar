@@ -1,13 +1,13 @@
-import { ZionBaseCard } from '@new-zion/theme-ui';
+import {ZionBaseCard} from '@new-zion/theme-ui';
 import FilterSection from '../core/components/FilterSection';
 import TableSection from '../core/components/TableSection';
-import { usersApi } from '../core/service';
-import React, { useEffect, useState } from 'react';
-import { IUserList } from '../core/model';
+import {usersApi} from '../core/service';
+import React, {useEffect, useState} from 'react';
+import {IUserList} from '../core/model';
 import Pagination from '@mui/material/Pagination';
 import Stack from '@mui/material/Stack';
 import Box from '@mui/material/Box';
-import { useMutation } from '@tanstack/react-query';
+import {useMutation} from '@tanstack/react-query';
 
 const Users = () => {
 
@@ -21,7 +21,7 @@ const Users = () => {
     data,
     isLoading: loading,
   } = useMutation(usersApi.useUsersApi, {
-    onSuccess: ({ data }) => {
+    onSuccess: ({data}) => {
       setUserData(data?.results);
       if (data) {
         setPageCount(Math.ceil(data.count / 10));
@@ -37,7 +37,11 @@ const Users = () => {
   ) => {
     const limit = 10;
     const offset = (newPage - 1) * limit;
-    getUsers({ limit, offset });
+    getUsers({limit, offset}, {
+      onSuccess: ({data}) => {
+        setUserData(data?.results);
+      },
+    });
     setPage(newPage);
   };
 
@@ -51,8 +55,8 @@ const Users = () => {
   return (
     <Box>
       <ZionBaseCard title="Users">
-        <FilterSection />
-        <TableSection list={dataUsers} />
+        <FilterSection/>
+        <TableSection list={dataUsers}/>
       </ZionBaseCard>
       {data?.data.count > 0 && !loading && (
         <Stack padding="10px">
