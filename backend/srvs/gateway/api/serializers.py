@@ -661,6 +661,12 @@ class SupportPaymentSerializer(BaseSerializer):
     )
     deposit_hash: CharField = CharField(read_only=True)
     deposit_block_date: DateTimeField = DateTimeField()
+    commission: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        source="standard_commission",
+        read_only=True,
+    )
     type: CharField = CharField(
         source="get_type_display",
     )
@@ -683,6 +689,7 @@ class SupportPaymentSerializer(BaseSerializer):
             "outcome_amount",
             "fixed_rate",
             "fee_paid_by_user",
+            "commission",
             "commission_paid_by_user",
             "rate",
             "invoice_reference",
@@ -716,7 +723,7 @@ class SupportWithdrawalSerializer(BaseSerializer):
     )
     commission: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=6,
+        decimal_places=ROUND_DECIMAL,
         source="standard_commission",
     )
     type: CharField = CharField(
@@ -763,6 +770,12 @@ class SupportConversionSerializer(BaseSerializer):
     currency_name_to: CharField = CharField(
         source="destination_currency.name",
     )
+    commission: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        source="standard_commission",
+        read_only=True,
+    )
     status: CharField = CharField(
         source="get_status_display",
     )
@@ -781,6 +794,7 @@ class SupportConversionSerializer(BaseSerializer):
             "currency_name_from",
             "amount_to",
             "currency_name_to",
+            "commission",
             "type",
             "status",
         ]
