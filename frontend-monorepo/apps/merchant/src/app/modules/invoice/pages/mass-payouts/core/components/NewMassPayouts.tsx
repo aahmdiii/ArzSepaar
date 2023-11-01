@@ -4,12 +4,9 @@ import SvgIcon from '@mui/material/SvgIcon';
 import ArrowLeft from '@new-zion/assets/svg/arrow-left.svg';
 import Typography from '@mui/material/Typography';
 import Divider from '@mui/material/Divider';
-import {ZionBaseCard, ZionCheckbox, ZionSelect} from '@new-zion/theme-ui';
-import TextField from '@mui/material/TextField';
-import {payCurrency} from '@merchant/app/modules/invoice/pages/subscribtion/core/constant';
+import {WarningContainer, ZionBaseCard} from '@new-zion/theme-ui';
 import Button from '@mui/material/Button';
 import {useNavigate} from 'react-router-dom';
-import WarningContainer from '../../../../../../../../../../libs/theme/ui/src/lib/warning-container';
 import {ZionColor} from '@mui/material/styles/createPalette';
 import {useTranslation} from 'react-i18next';
 

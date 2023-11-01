@@ -24,6 +24,6 @@ export interface ILanguageSelect {
 }
 
 export type Params = {
-  id: string;
+  id: string | undefined;
   params?: object
 }

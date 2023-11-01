@@ -3,6 +3,7 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
+import CircularProgress from '@mui/material/CircularProgress';
 import { useTranslation } from 'react-i18next';
 import { ContentPage } from '../../core/style';
 import { ZionCheckbox, ZionSelect } from '@new-zion/theme-ui';
@@ -18,22 +19,21 @@ const Payments: FC = () => {
   const [currencyList, setCurrencyList] = useState([]);
   const [invoiceField, setInvoiceField] = useState({
     amount: '',
-    orderId: '',
-    orderDescription: '',
-    selectCurrency: '',
-    fixRate: false,
-    paidByUser: false,
-    commissionPay: false,
+    order_id: '',
+    order_description: '',
+    currency_name: '',
+    fixed_rate: false,
+    fee_paid_by_user: false,
+    commission_paid_by_user: false,
   });
   const { t } = useTranslation();
   const { mutate: getCurrenciesList } = useMutation(
     payment.useGetCurrenciesShop
   );
-  const { mutate: generateInvoice } = useMutation(payment.useGenerateInvoice);
+  const { mutate: generateInvoice, isLoading: isLoadingGenerate } = useMutation(payment.useGenerateInvoice);
   useEffect(() => {
-    // @ts-ignore
     getCurrenciesList(
-      { id: shopInfo.id },
+      { id: shopInfo?.id },
       {
         onSuccess: ({ data }) => {
           const selectList: any = [];
@@ -46,7 +46,7 @@ const Payments: FC = () => {
           setCurrencyList(selectList);
           setInvoiceField({
             ...invoiceField,
-            selectCurrency: selectList[0].value,
+            currency_name: selectList[0].value,
           });
         },
       }
@@ -54,18 +54,17 @@ const Payments: FC = () => {
   }, []);
 
   const updateCreateInvoiceField = (field: string, value: string | boolean) => {
-    if (field === 'paidByUser' && typeof value === 'boolean') {
-      setInvoiceField({ ...invoiceField, [field]: value, fixRate: value });
+    if (field === 'fee_paid_by_user' && typeof value === 'boolean') {
+      setInvoiceField({ ...invoiceField, [field]: value, fixed_rate: value });
     } else {
       setInvoiceField({ ...invoiceField, [field]: value });
     }
   };
   const createInvoice = () => {
-    // @ts-ignore
     generateInvoice(
-      { id: shopInfo.id, payload: invoiceField },
+      { id: shopInfo?.id, payload: invoiceField },
       {
-        onSuccess: () => {
+        onSuccess: ({data}) => {
           toast.success('Success create invoice link');
           navigate('/invoice-tools/invoice');
         },
@@ -95,7 +94,7 @@ const Payments: FC = () => {
         </Typography>
         <Box mt="10px" sx={{ width: { xs: '100%', lg: '55%', md: '85%' } }}>
           <ZionSelect
-            value={invoiceField.selectCurrency}
+            value={invoiceField.currency_name}
             options={currencyList}
             callback={(event) =>
               updateCreateInvoiceField('selectCurrency', event)
@@ -118,9 +117,9 @@ const Payments: FC = () => {
         <Box mt="10px" sx={{ width: { xs: '100%', lg: '55%', md: '85%' } }}>
           <TextField
             placeholder="123"
-            value={invoiceField.orderId}
+            value={invoiceField.order_id}
             onChange={(e) =>
-              updateCreateInvoiceField('orderId', e.target.value)
+              updateCreateInvoiceField('order_id', e.target.value)
             }
           />
         </Box>
@@ -135,9 +134,9 @@ const Payments: FC = () => {
                 'invoiceTools.createInvoice.placeholderDescription'
               )}
               multiline
-              value={invoiceField.orderDescription}
+              value={invoiceField.order_description}
               onChange={(e) =>
-                updateCreateInvoiceField('orderDescription', e.target.value)
+                updateCreateInvoiceField('order_description', e.target.value)
               }
               rows={5}
             />
@@ -149,24 +148,24 @@ const Payments: FC = () => {
         <Box display="flex" flexDirection="column" mt="10px">
           <ZionCheckbox
             variant="filled"
-            callback={(isCheck) => updateCreateInvoiceField('fixRate', isCheck)}
-            isChecked={invoiceField.fixRate}
+            callback={(isCheck) => updateCreateInvoiceField('fixed_rate', isCheck)}
+            isChecked={invoiceField.fixed_rate}
             label={t('global.fixRate')}
           />
           <ZionCheckbox
             variant="filled"
             callback={(isCheck) =>
-              updateCreateInvoiceField('paidByUser', isCheck)
+              updateCreateInvoiceField('fee_paid_by_user', isCheck)
             }
-            isChecked={invoiceField.paidByUser}
+            isChecked={invoiceField.fee_paid_by_user}
             label={t('global.feePaidUser')}
           />
           <ZionCheckbox
             variant="filled"
             callback={(isCheck) =>
-              updateCreateInvoiceField('commissionPay', isCheck)
+              updateCreateInvoiceField('commission_paid_by_user', isCheck)
             }
-            isChecked={invoiceField.commissionPay}
+            isChecked={invoiceField.commission_paid_by_user}
             label={t('global.commissionPaidUser')}
           />
         </Box>
@@ -175,8 +174,11 @@ const Payments: FC = () => {
             variant="contained"
             sx={{ color: 'white' }}
             onClick={createInvoice}
+            disabled={isLoadingGenerate}
           >
             {t('invoiceTools.createInvoiceLink')}
+            &nbsp;
+            {isLoadingGenerate && <CircularProgress size={20} color="inherit" />}
           </Button>
           <Button
             variant="text"

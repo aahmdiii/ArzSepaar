@@ -1,13 +1,14 @@
 import React, {FC} from 'react';
 import Box from '@mui/material/Box';
-import {fieldOrder, titles} from '@merchant/app/modules/invoice/pages/invoice-link/core/constant';
 import Typography from '@mui/material/Typography';
 import {ZionModal} from '@new-zion/theme-ui';
 import {useTranslation} from 'react-i18next';
 import moment from 'moment';
+import {IInvoiceListDto} from '@merchant/app/modules/invoice/core/model';
+import {fieldOrder, titles} from '@merchant/app/modules/invoice/core/constant';
 
 export interface IModalWatchTableItem {
-  itemsModal: object,
+  itemsModal: IInvoiceListDto,
   setIsOpen: (event: boolean) => void,
   isOpen: boolean
 }
@@ -15,18 +16,15 @@ export interface IModalWatchTableItem {
 const ModalWatchTableItem:FC<IModalWatchTableItem> = ({ itemsModal, isOpen, setIsOpen }) => {
   const { t } = useTranslation();
 
-  const showItemsModal = (item: boolean | string, typeTitle: string) =>  {
+  const showItemsModal = (item: IInvoiceListDto, typeTitle: string) => {
     if (typeTitle === 'created_at' || typeTitle === 'modified_at') {
-      // @ts-ignore
-      return moment(item).format('DD MMM YYYY hh:mm a')
+      return moment(item[typeTitle] as string).format('DD MMM YYYY hh:mm a');
     } else if (typeTitle === 'standard_amount') {
-      // @ts-ignore
-      return item[typeTitle] + ` (${item['currency_name']})`
+      return item[typeTitle] + ` (${item.currency_name})`;
     } else {
-      // @ts-ignore
-      return item[typeTitle].toString();
+      return item[typeTitle]?.toString();
     }
-  }
+  };
 
   return (
     <ZionModal setIsOpen={setIsOpen} isOpen={isOpen} minWidth='40%'>
@@ -42,9 +40,8 @@ const ModalWatchTableItem:FC<IModalWatchTableItem> = ({ itemsModal, isOpen, setI
           ))}
         </Box>
         <Box display="flex" flexDirection="column" gap={2}>
-          {fieldOrder.map((item) => (
+          {fieldOrder.map((item: string) => (
             <Typography>
-              {/* @ts-ignore*/}
               {itemsModal[item] ? showItemsModal(itemsModal, item) : '-'}
             </Typography>
           ))}

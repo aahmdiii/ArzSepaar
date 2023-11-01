@@ -21,8 +21,8 @@ import ThreePoints from './lib/actions-table';
 import ActionsTable from './lib/actions-table';
 import Back from './lib/back';
 import Charts from './lib/charts';
+import WarningContainer from './lib/warning-container'
 import CurrencyInfo from './constant/currency-info';
-
 export {
   MuiTheme,
   WidgetCard,
@@ -47,5 +47,6 @@ export {
   ActionsTable,
   Back,
   Charts,
+  WarningContainer,
   CurrencyInfo
 };

@@ -1,18 +1,17 @@
-import React, { FC, ReactNode, useContext, useEffect, useState } from 'react';
+import React, {FC, ReactNode, useContext, useEffect, useState} from 'react';
 import Box from '@mui/material/Box';
-import { FilterContainer, ZionBaseCard } from '@new-zion/theme-ui';
+import {FilterContainer, ZionBaseCard} from '@new-zion/theme-ui';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
-import { useNavigate } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
-import { invoiceLink } from './core/service';
-import { Shop } from '@merchant/app/routing/PrivateRoutes';
+import {useNavigate} from 'react-router-dom';
+import {useTranslation} from 'react-i18next';
+import {invoiceLink} from './core/service';
+import {Shop} from '@merchant/app/routing/PrivateRoutes';
 import Pagination from '@mui/material/Pagination';
-import moment from 'moment';
-import { ITableInvoice } from '@merchant/app/modules/invoice/core/model';
+import {IInvoiceListDto, IResponse} from '@merchant/app/modules/invoice/core/model';
 import ModalWatchTableItem from './core/component/ModalWatchTableItem';
 import TableInvoiceLink from './core/component/TableInvoiceLink';
-import { useMutation } from '@tanstack/react-query';
+import {useMutation} from '@tanstack/react-query';
 
 export interface IGridContainer {
   children: ReactNode;
@@ -38,23 +37,30 @@ const InvoiceLink: FC = () => {
     offset: 0,
   });
   const [countInvoice, setCountInvoice] = useState<number>(0);
-  const [informationModal, setInformationModal] = useState<any>({});
-  const [invoiceList, setInvoiceList] = useState<ITableInvoice[]>([]);
+  const [informationModal, setInformationModal] = useState<IInvoiceListDto>({
+    amount: '',
+    commission_paid_by_user: null,
+    created_at: '',
+    currency_name: '',
+    fee_paid_by_user: null,
+    fixed_rate: false,
+    id: '',
+    modified_at: '',
+    order_description: null,
+    order_id: null,
+    reference: '',
+    standard_amount: '',
+  });
+  const [invoiceList, setInvoiceList] = useState<IInvoiceListDto[]>([]);
+  const [pagePaginationCurrent, setPagePaginationCurrent] = useState(1);
   const { mutate: getInvoiceLink, isLoading: isLoadingGetInformation } =
     useMutation(invoiceLink.useGetInvoiceLinkList);
-  const [pagePaginationCurrent, setPagePaginationCurrent] = useState(1);
-  const fillDataForInvoiceTable = (data: any, count: number) => {
-    const invoiceList: any = [];
-    data.results.map((item: any) => {
-      invoiceList.push({
-        ...item,
-        reference: item.reference,
-        orderId: item.order_id,
-        standardAmount: item.standard_amount,
-        currencyName: item.currency_name,
-        invoiceLink: item.id,
-        createdAt: moment(item.created_at).format('DD MMM YYYY hh:mm a'),
-      });
+
+  // -----------------------------methods------------------------------------
+  const fillDataForInvoiceTable = (data: IResponse, count: number) => {
+    const invoiceList: IInvoiceListDto[] = [];
+    data.results.map((item: IInvoiceListDto) => {
+      invoiceList.push(item);
     });
     setInvoiceList(invoiceList);
     setCountInvoice(count);
@@ -69,10 +75,6 @@ const InvoiceLink: FC = () => {
     );
   };
 
-  useEffect(() => {
-    getInvoiceLinkInformation(undefined);
-  }, []);
-
   const clearFilter = () => {
     setFilterField({
       reference__icontains: '',
@@ -83,6 +85,12 @@ const InvoiceLink: FC = () => {
     setPagePaginationCurrent(1);
     getInvoiceLinkInformation(undefined);
   };
+
+
+  // ------------------------------------------------useEffect ----------
+  useEffect(() => {
+    getInvoiceLinkInformation(undefined);
+  }, []);
 
   return (
     <>

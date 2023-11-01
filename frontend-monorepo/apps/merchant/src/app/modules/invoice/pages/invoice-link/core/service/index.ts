@@ -5,5 +5,5 @@ export const SHOP_URL = 'shops/';
 
 export const invoiceLink = {
   useGetInvoiceLinkList: ({ id, params }: Params) =>
-    apiService.get(SHOP_URL + id + '/invoices/', { params }),
+    apiService.get(SHOP_URL + id + '/invoices/?ordering=-created_at', { params }),
 };

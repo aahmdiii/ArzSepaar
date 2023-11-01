@@ -1,6 +1,6 @@
 import apiService from '@merchant/core/services';
 import { Params } from '@merchant/core/models';
-import { Generate } from '../model';
+import {Generate} from '@merchant/app/modules/invoice/core/model';
 
 export const SHOP_URL = 'shops/';
 
