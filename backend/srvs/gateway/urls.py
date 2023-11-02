@@ -120,6 +120,11 @@ shop_router.register(
     SelfShopViewSet.SelfAffiliateWithdrawalsViewSet,
     basename="self_affiliate_withdrawals",
 )
+shop_router.register(
+    r"mass-withdrawals",
+    SelfShopViewSet.SelfMassWithdrawalViewSet,
+    basename="self_mass_withdrawals",
+)
 shop_router.register(r"referral-links", SelfShopViewSet.SelfReferralLinkViewSet, basename="self_referral_links")
 shop_router.register(
     r"shops-currencies",

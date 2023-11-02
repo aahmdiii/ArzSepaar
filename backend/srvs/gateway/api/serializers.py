@@ -1,6 +1,9 @@
 import decimal
 
 from django.contrib.auth.models import Group
+from django.db import (
+    transaction as db_transaction,
+)
 from django.shortcuts import get_object_or_404
 from phonenumber_field.serializerfields import PhoneNumberField
 from rest_framework.fields import (
@@ -36,6 +39,7 @@ from backend.srvs.gateway.api.models import (
     DonationLink,
     Hook,
     Invoice,
+    MassWithdrawal,
     Member,
     Network,
     Payment,
@@ -1605,6 +1609,43 @@ class SelfAffiliateWithdrawalSerializer(SelfBaseWithdrawalSerializer):
         return super().create(validated_data)
 
 
+class SelfMassWithdrawalSerializer(BaseSerializer):
+    withdrawals: SelfWithdrawalSerializer = SelfWithdrawalSerializer(many=True)
+    shop: UUIDField = UUIDField(read_only=True)
+    reference: CharField = CharField(read_only=True)
+
+    class Meta:
+        model = MassWithdrawal
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "shop",
+            "reference",
+            "withdrawals",
+        ]
+
+    def create(self, validated_data):
+        validated_data["shop"] = Shop.objects.get(id=self.context["view"].kwargs["shop_pk"])
+        with db_transaction.atomic():
+            withdrawals = validated_data.pop("withdrawals")
+            mass_withdrawal: MassWithdrawal = super().create(validated_data)
+
+            for withdrawal in withdrawals:
+                currency: Currency = get_object_or_404(Currency, name=withdrawal["currency"])
+                amount = withdrawal["amount"] * 10 ** currency.coin.decimals
+                withdrawal: Withdrawal = Withdrawal(
+                    currency=currency,
+                    amount=amount,
+                    address=withdrawal["address"],
+                    preliminary_transaction=mass_withdrawal,
+                    fee=0,
+                    commission=0,
+                    type=Withdrawal.Type.MASS_WITHDRAWAL,
+                )
+                withdrawal.save()
+
+        return mass_withdrawal
+
+
 class SelfConversionSerializer(BaseSerializer):
     amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
@@ -1854,19 +1895,6 @@ class SelfInviteSubscriptionCustomerSerializer(Serializer):
     email: EmailField = EmailField(max_length=256)
     subscription: UUIDField = UUIDField(read_only=True)
     id: UUIDField = UUIDField(read_only=True)
-
-
-class SelfGenerateMassWithdrawalItemSerializer(Serializer):
-    currency: CharField = CharField(max_length=16, required=True, source="currency.name")
-    amount: FloatField = FloatField(required=True, source="standard_amount")
-    address: CharField = CharField(max_length=128, source="withdrawal.address")
-
-
-class SelfGenerateMassWithdrawalSerializer(Serializer):
-    items: SelfGenerateMassWithdrawalItemSerializer = SelfGenerateMassWithdrawalItemSerializer(
-        many=True,
-        source="transaction_requests",
-    )
 
 
 class SelfDailyDepositCurrencySerializer(Serializer):

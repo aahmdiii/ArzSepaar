@@ -38,8 +38,8 @@ from backend.libs.rabbit import (
     RabbitAdapter,
 )
 from backend.srvs.gateway.api.authentication import (
-    TestEnvironmentAuthentication,
     ShopTokenAuthentication,
+    TestEnvironmentAuthentication,
 )
 from backend.srvs.gateway.api.exceptions import (
     DisabledCoin,
@@ -119,9 +119,9 @@ from backend.srvs.gateway.api.serializers import (
     SelfDailyAffiliateDepositSerializer,
     SelfDailyDepositCurrencySerializer,
     SelfDonationLinkSerializer,
-    SelfGenerateMassWithdrawalSerializer,
     SelfInviteSubscriptionCustomerSerializer,
     SelfInvoiceSerializer,
+    SelfMassWithdrawalSerializer,
     SelfMemberSerializer,
     SelfPaymentSerializer,
     SelfPeriodicallyDepositSerializer,
@@ -866,39 +866,6 @@ class SelfShopViewSet(
 
     @action(
         methods=["post"],
-        detail=True,
-        url_path="generate-mass-withdrawal",
-        serializer_class=SelfGenerateMassWithdrawalSerializer,
-    )
-    def generate_mass_withdrawal(self, request: Request, pk) -> HttpResponse:
-        serializer = SelfGenerateMassWithdrawalSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        validated_data = serializer.validated_data
-
-        shop = get_object_or_404(self.get_queryset(), pk=pk)
-        mass_withdrawal: MassWithdrawal = MassWithdrawal(
-            shop=shop,
-        )
-        mass_withdrawal.save()
-        for item in validated_data["transaction_requests"]:
-            currency: Currency = get_object_or_404(Currency, name=item["currency"]["name"])
-            amount = item["standard_amount"] * 10 ** currency.coin.decimals
-            withdrawal: Withdrawal = Withdrawal(
-                currency=currency,
-                amount=amount,
-                address=item["withdrawal"]["address"],
-                preliminary_transaction=mass_withdrawal,
-                fee=0,
-                commission=0,
-                type=Withdrawal.Type.MASS_WITHDRAWAL,
-            )
-            withdrawal.save()
-
-        result_serializer = SelfGenerateMassWithdrawalSerializer(instance=mass_withdrawal)
-        return Response(status=HTTP_201_CREATED, data=result_serializer.data)
-
-    @action(
-        methods=["post"],
         detail=False,
         url_path="create-with-password",
         permission_classes=[IsAuthenticated, WithPasswordPermission],
@@ -1426,6 +1393,36 @@ class SelfShopViewSet(
                 preliminary_transaction__shop=shop,
                 type=Withdrawal.Type.AFFILIATE_WITHDRAW,
             )
+
+    class SelfMassWithdrawalViewSet(
+        CreateModelMixin,
+        RetrieveModelMixin,
+        ListModelMixin,
+        GenericViewSet,
+    ):
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
+        queryset = MassWithdrawal.objects.all()
+        throttle_scope = "self"
+        serializer_class = SelfMassWithdrawalSerializer
+        filter_backends = [OrderingFilter, DjangoFilterBackend]
+        filterset_fields = {
+            "reference": ["icontains"],
+            "created_at": ["gt", "lt"],
+        }
+        ordering_fields = ["created_at"]
+
+        def get_permissions(self) -> list[BasePermission]:
+            permission_classes: list = self.permission_classes
+            if self.action == "create":
+                permission_classes += [WithKYCPermission, WithOTPPermission, IsIPValidPermission]
+
+            return [permission() for permission in permission_classes]
+
+        def get_queryset(self) -> QuerySet:
+            user: User = User.objects.get(id=self.request.user.id)
+            shop_id = self.kwargs["shop_pk"]
+            shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
+            return MassWithdrawal.objects.filter(shop=shop)
 
     class SelfReferralLinkViewSet(
         CreateModelMixin,

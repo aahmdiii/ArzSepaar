@@ -1479,6 +1479,10 @@ class MassWithdrawal(PreliminaryTransaction):
         null=True,
     )
 
+    @property
+    def withdrawals(self):
+        return self.transaction_requests
+
 
 class SubscriptionCustomer(BaseAbstractModel):
     email: CharField[str] = CharField(max_length=256)
@@ -1690,6 +1694,12 @@ class TransactionRequest(BaseAbstractModel):
     @property
     def conversion(self):
         raise NotImplementedError
+
+    @property
+    def address(self):
+        if hasattr(self, "withdrawal"):
+            return self.withdrawal.address
+        return None
 
 
 class Wallet(BaseAbstractModel):
@@ -2383,11 +2393,12 @@ class Withdrawal(TransactionRequest):
         is_adding_shop_withdrawal = self._state.adding and self.type in (
             self.Type.WITHDRAW,
             self.Type.AFFILIATE_WITHDRAW,
+            self.Type.MASS_WITHDRAWAL,
         )
 
         if is_adding_shop_withdrawal:
             balance: Decimal
-            if self.type == self.Type.WITHDRAW:
+            if self.type in (self.Type.WITHDRAW, self.Type.MASS_WITHDRAWAL):
                 balance = self.preliminary_transaction.shop.balance(self.currency)
             elif self.type == self.Type.AFFILIATE_WITHDRAW:
                 balance = self.preliminary_transaction.shop.affiliate_balance()
@@ -2400,7 +2411,7 @@ class Withdrawal(TransactionRequest):
                 raise DustTransaction
 
             if self.amount > balance:
-                raise InsufficientBalance
+                raise InsufficientBalance(f"insufficient balance for {self.currency.coin.name}")
 
             self.status = TransactionRequest.Status.ACCEPTING
 
@@ -3110,20 +3121,29 @@ class InternalTransaction(BaseAbstractModel):
         amount: int,
     ):
         type_: InternalTransaction.Type
-        if (
+
+        is_conversion = (
             hasattr(transaction_request, "conversion") and
             transaction_request.conversion.type in
             (
                 Conversion.Type.CONVERT,
                 Conversion.Type.MANUAL_CONVERT,
             )
-        ) or (
+        )
+
+        is_withdrawal = (
             hasattr(transaction_request, "withdrawal") and
-            transaction_request.withdrawal.type == Withdrawal.Type.WITHDRAW
-        ):
+            transaction_request.withdrawal.type in (Withdrawal.Type.WITHDRAW, Withdrawal.Type.MASS_WITHDRAWAL)
+        )
+
+        is_affiliate_withdrawal = (
+            hasattr(transaction_request,
+                    "withdrawal") and transaction_request.withdrawal.type == Withdrawal.Type.AFFILIATE_WITHDRAW
+        )
+
+        if is_conversion or is_withdrawal:
             type_ = InternalTransaction.Type.Withdraw
-        elif hasattr(transaction_request,
-                     "withdrawal") and transaction_request.withdrawal.type == Withdrawal.Type.AFFILIATE_WITHDRAW:
+        elif is_affiliate_withdrawal:
             type_ = InternalTransaction.Type.Withdraw_Affiliate
         else:
             raise ValueError("invalid type")
