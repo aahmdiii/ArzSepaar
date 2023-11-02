@@ -411,9 +411,10 @@ class ConversionAdmin(admin.ModelAdmin):
         "binance_withdraw",
         "verify_binance_withdraw",
         "accept_conversion",
+        "cancel_conversion",
     ]
 
-    @admin.action(description="Accept Conversion")
+    @admin.action(description="accept conversion")
     def accept_conversion(self, request, queryset: QuerySet):
         if queryset.count() > 1:
             messages.error(request, "Please just select one item")
@@ -447,6 +448,19 @@ class ConversionAdmin(admin.ModelAdmin):
             "admin/accept_conversion.html",
             context={"conversion": conversion},
         )
+
+    @admin.action(description="cancel conversion")
+    def cancel_conversion(self, request, queryset: QuerySet):
+        if queryset.count() > 1:
+            messages.error(request, "Please just select one item")
+            return
+
+        conversion: Conversion = queryset.first()
+        if conversion.type != Conversion.Type.MANUAL_CONVERT:
+            messages.error(request, "Invalid type")
+            return
+
+        conversion.cancel()
 
     @admin.action(description="convert transactions")
     def convert_transactions(self, request, queryset: QuerySet):
@@ -496,6 +510,7 @@ class WithdrawalAdmin(admin.ModelAdmin):
     actions = [
         "manual_withdraw",
         "accept_withdraw",
+        "cancel_withdraw",
         "extract_transaction",
         "extract_internal_transaction",
     ]
@@ -576,6 +591,19 @@ class WithdrawalAdmin(admin.ModelAdmin):
             "admin/accept_withdraw.html",
             context={"withdraw": withdraw},
         )
+
+    @admin.action(description="cancel withdraw")
+    def cancel_withdraw(self, request, queryset: QuerySet):
+        if queryset.count() > 1:
+            messages.error(request, "Please just select one item")
+            return
+
+        withdraw: Withdrawal = queryset.first()
+        if withdraw.type != Withdrawal.Type.WITHDRAW:
+            messages.error(request, "Invalid type")
+            return
+
+        withdraw.cancel()
 
     @admin.action(description="extract transaction")
     def extract_transaction(self, request, queryset: QuerySet):
