@@ -31,6 +31,7 @@ from rest_framework.serializers import (
 )
 from rest_framework.validators import UniqueValidator
 
+from backend.srvs.gateway.api.exceptions import UserDoesNotExist
 from backend.srvs.gateway.api.models import (
     Block,
     Coin,
@@ -1806,6 +1807,7 @@ class SelfReferralLinkSerializer(ModelSerializer):
 
 class SelfMemberSerializer(BaseSerializer):
     shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(read_only=True)
+    user: EmailField = EmailField()
 
     class Meta:
         model = Member
@@ -1819,6 +1821,15 @@ class SelfMemberSerializer(BaseSerializer):
             "balances",
             "shop_settings",
         ]
+
+    @staticmethod
+    def validate_user(value: str) -> User:
+        try:
+            user: User = User.objects.get(email=value)
+        except User.DoesNotExist:
+            raise UserDoesNotExist
+
+        return user
 
     def create(self, validated_data):
         shop_pk = self.context["view"].kwargs.get("shop_pk")

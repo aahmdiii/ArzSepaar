@@ -162,3 +162,9 @@ class InvalidIPException(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "invalid ip to perform this operation"
     default_code = "invalid_ip"
+
+
+class UserDoesNotExist(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "user does not found with this email address"
+    default_code = "not_found_user"
