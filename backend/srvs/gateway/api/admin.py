@@ -562,21 +562,26 @@ class WithdrawalAdmin(admin.ModelAdmin):
 
     @admin.action(description="accept withdraw")
     def accept_withdraw(self, request, queryset):
-        if queryset.count() > 1:
-            messages.error(request, "Please just select one item")
-            return None
+        networks = []
+        for withdraw in queryset:
+            network_name = withdraw.currency.network.name
+            if network_name not in networks:
+                networks.append(network_name)
+            if withdraw.type not in  (Withdrawal.Type.WITHDRAW,Withdrawal.Type.MASS_WITHDRAWAL):
+                messages.error(request, "Invalid type")
+                return None
 
-        withdraw: Withdrawal = queryset.first()
-        if withdraw.type != Withdrawal.Type.WITHDRAW:
-            messages.error(request, "Invalid type")
+        if len(networks) > 1:
+            messages.error(request, "You can select just one network per action")
             return None
 
         if "apply" in request.POST:
             try:
-                withdraw.accept(
-                    hot_wallet_address=request.POST["address"],
-                    hot_wallet_pk=request.POST["private_key"],
-                )
+                for withdraw in queryset:
+                    withdraw.accept(
+                        hot_wallet_address=request.POST["address"],
+                        hot_wallet_pk=request.POST["private_key"],
+                    )
                 self.message_user(
                     request,
                     "Withdraw Request Submitted",
@@ -590,7 +595,7 @@ class WithdrawalAdmin(admin.ModelAdmin):
         return render(
             request,
             "admin/accept_withdraw.html",
-            context={"withdraw": withdraw},
+            context={"withdraws": queryset},
         )
 
     @admin.action(description="cancel withdraw")

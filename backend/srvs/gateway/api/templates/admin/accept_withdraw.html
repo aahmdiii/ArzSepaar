@@ -1,31 +1,49 @@
 {% extends "admin/base_site.html" %}
 
 {% block content %}
-<form action="" method="post">
-    {% csrf_token %}
-    <h1>
-        Accept Withdraw
-    </h1>
-    <h2>
-        Attention: After accepting the withdrawal request, the operation can not be undone.
-    </h2>
-    <p>
-        Amount:{{ withdraw.standard_amount }}
-    </p>
-    <p>
-        Address:{{withdraw.address}}
-    </p>
-    <p>
-        Currency:{{ withdraw.currency.name }}
-    </p>
-    <p>
-        {{ withdraw.currency.network.name }} Wallet Address:<input name="address" type="text"/>
-    </p>
-    <p>
-        {{ withdraw.currency.network.name }} Wallet Encrypted Private Key:<input name="private_key" type="text"/>
-    </p>
-    <input name="_selected_action" type="hidden" value="{{ withdraw.pk }}"/>
-    <input name="action" type="hidden" value="accept_withdraw"/>
-    <input name="apply" type="submit" value="Submit"/>
-</form>
+    <form action="" method="post">
+        {% csrf_token %}
+        <h1>
+            Accept Withdraw
+        </h1>
+        <h2>
+            Attention: After accepting the withdrawal request, the operation can not be undone.
+        </h2>
+        <table style="width: 80%">
+            <th>
+                Amount
+            </th>
+            <th>
+                Address
+            </th>
+            <th>
+                Currency
+            </th>
+            {% for withdraw in withdraws %}
+                <tr>
+                    <td>
+                        {{ withdraw.standard_amount }}
+                    </td>
+                    <td>
+                        {{ withdraw.address }}
+                    </td>
+                    <td>
+                        {{ withdraw.currency.name }}
+
+                    </td>
+                </tr>
+                <input name="_selected_action" type="hidden" value="{{ withdraw.pk }}"/>
+
+            {% endfor %}
+        </table>
+
+        <p>
+            {{ withdraws.0.currency.network.name }} Wallet Address:<input name="address" type="text"/>
+        </p>
+        <p>
+            {{ withdraws.0.currency.network.name }} Wallet Encrypted Private Key:<input name="private_key" type="text"/>
+        </p>
+        <input name="action" type="hidden" value="accept_withdraw"/>
+        <input name="apply" type="submit" value="Submit"/>
+    </form>
 {% endblock %}
