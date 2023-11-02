@@ -22,6 +22,7 @@ from backend.srvs.gateway.api.models import (
     Coin,
     Conversion,
     Currency,
+    Hook,
     InternalTransaction,
     Invoice,
     Member,
@@ -769,3 +770,16 @@ class InternalTransactionAdmin(admin.ModelAdmin):
 
     transaction_request_link.allow_tags = True
     transaction_request_link.short_description = "Transaction Request"
+
+
+@admin.register(Hook)
+class HookAdmin(admin.ModelAdmin):
+    list_display = (
+        "shop",
+        "webhook_url",
+        "status",
+        "payload",
+    )
+    list_filter = ("status",)
+    search_fields = ("webhook_url",)
+    ordering = ("created_at",)

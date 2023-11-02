@@ -57,6 +57,7 @@ from backend.srvs.gateway.api.models import (
     SubscriptionCustomer,
     Transaction,
     User,
+    Wallet,
     Withdrawal,
 )
 from backend.srvs.gateway.api.settings import (
@@ -333,17 +334,15 @@ class CreateConversionTransferSerializer(Serializer):
     block_date: DateTimeField = DateTimeField(read_only=True)
 
 
-class HookSerializer(ModelSerializer):
+class HookSerializer(BaseSerializer):
     class Meta:
         model = Hook
         fields = [
+            *BaseSerializer.Meta.fields,
             "shop",
             "webhook_url",
             "status",
             "payload",
-        ]
-        read_only_fields = [
-            *BaseSerializer.Meta.fields,
         ]
 
 
@@ -367,7 +366,7 @@ class SupportUserGroupSerializer(ModelSerializer):
 
 class SupportUserSerializer(ModelSerializer):
     status: CharField = CharField(
-        source="get_status_display",
+        source="standard_status",
         read_only=True,
     )
     invitee: CharField = CharField(
@@ -434,6 +433,7 @@ class SupportShopSubResourceSerializer(ModelSerializer):
 
 
 class SupportShopTokenSerializer(SupportShopSubResourceSerializer):
+    user: PrimaryKeyRelatedField = PrimaryKeyRelatedField(read_only=True)
     user_email: CharField = CharField(source="user.email", read_only=True)
     key: CharField = CharField(read_only=True)
 
@@ -447,8 +447,37 @@ class SupportShopTokenSerializer(SupportShopSubResourceSerializer):
             "created",
         ]
 
+    def create(self, validated_data):
+        shop_pk = self.context["view"].kwargs.get("shop_pk")
+        shop: Shop = get_object_or_404(Shop, id=shop_pk)
 
-class SupportShopIPSerializer(SupportShopSubResourceSerializer):
+        validated_data["user_id"] = shop.owner_id
+        return super().create(validated_data)
+
+
+class SupportReferralLinkSerializer(SupportShopSubResourceSerializer):
+    earnings: DecimalField = DecimalField(max_digits=20, decimal_places=2, read_only=True)
+    page: CharField = CharField(source="standard_page", read_only=True)
+    slug: CharField = CharField(read_only=True)
+    registrations_count: IntegerField = IntegerField(read_only=True)
+
+    class Meta:
+        model = ReferralLink
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "name",
+            "shop",
+            "page",
+            "slug",
+            "visited_count",
+            "registrations_count",
+            "earnings",
+        ]
+
+
+class SupportShopIPSerializer(BaseSerializer):
+    status: CharField = CharField(source="standard_status", read_only=True)
+
     class Meta:
         model = ShopIP
         fields = [
@@ -459,7 +488,9 @@ class SupportShopIPSerializer(SupportShopSubResourceSerializer):
         ]
 
 
-class SupportShopWalletSerializer(SupportShopSubResourceSerializer):
+class SupportShopWalletSerializer(BaseSerializer):
+    status: CharField = CharField(source="standard_status", read_only=True)
+
     class Meta:
         model = ShopWallet
         fields = [
@@ -470,23 +501,25 @@ class SupportShopWalletSerializer(SupportShopSubResourceSerializer):
         ]
 
 
-class SupportReferralLinkSerializer(SupportShopSubResourceSerializer):
-    earnings: DecimalField = DecimalField(max_digits=20, decimal_places=2, read_only=True)
-    standard_page: CharField = CharField(read_only=True)
-    slug: CharField = CharField(read_only=True)
-    registrations_count: IntegerField = IntegerField(read_only=True)
+class SupportMemberSerializer(BaseSerializer):
+    shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(read_only=True)
+    invoices: CharField = CharField(source="standard_invoices", read_only=True)
+    payments: CharField = CharField(source="standard_payments", read_only=True)
+    api_keys: CharField = CharField(source="standard_api_keys", read_only=True)
+    balances: CharField = CharField(source="standard_balances", read_only=True)
+    shop_settings: CharField = CharField(source="standard_shop_settings", read_only=True)
 
     class Meta:
-        model = ReferralLink
+        model = Member
         fields = [
             *BaseSerializer.Meta.fields,
-            "name",
+            "user",
             "shop",
-            "standard_page",
-            "slug",
-            "visited_count",
-            "registrations_count",
-            "earnings",
+            "invoices",
+            "payments",
+            "api_keys",
+            "balances",
+            "shop_settings",
         ]
 
 
@@ -673,7 +706,8 @@ class SupportPaymentSerializer(BaseSerializer):
         read_only=True,
     )
     type: CharField = CharField(
-        source="get_type_display",
+        source="standard_type",
+        read_only=True,
     )
 
     class Meta:
@@ -732,7 +766,8 @@ class SupportWithdrawalSerializer(BaseSerializer):
         source="standard_commission",
     )
     type: CharField = CharField(
-        source="get_type_display",
+        source="standard_type",
+        read_only=True,
     )
 
     class Meta:
@@ -785,7 +820,8 @@ class SupportConversionSerializer(BaseSerializer):
         source="get_status_display",
     )
     type: CharField = CharField(
-        source="get_type_display",
+        source="standard_type",
+        read_only=True,
     )
 
     class Meta:
@@ -806,8 +842,18 @@ class SupportConversionSerializer(BaseSerializer):
 
 
 class SupportTransactionSerializer(BaseSerializer):
-    payment: UUIDField = UUIDField(source="transaction_request.payment.pk", read_only=True)
-    currency: CharField = CharField(source="currency.coin.code", read_only=True)
+    payment: UUIDField = UUIDField(
+        source="transaction_request.payment.pk",
+        read_only=True,
+    )
+    currency: CharField = CharField(
+        source="currency.coin.code",
+        read_only=True,
+    )
+    type: CharField = CharField(
+        source="standard_type",
+        read_only=True,
+    )
 
     class Meta:
         model = Transaction
@@ -887,6 +933,32 @@ class SupportPaymentPrivateKeySerializer(ModelSerializer):
         model = Payment
         fields = [
             "private_key",
+        ]
+
+
+class SupportHookSerializer(BaseSerializer):
+    class Meta:
+        model = Hook
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "shop",
+            "webhook_url",
+            "status",
+            "payload",
+        ]
+
+
+class SupportWalletSerializer(BaseSerializer):
+    network = CharField(source="network.name")
+
+    class Meta:
+        model = Wallet
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "address",
+            "memo",
+            "network",
+            "read_at",
         ]
 
 

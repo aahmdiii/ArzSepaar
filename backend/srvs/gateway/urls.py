@@ -30,13 +30,17 @@ from backend.srvs.gateway.api.views import (
     SubscriptionCustomerViewSet,
     SupportConversionViewSet,
     SupportCurrencyViewSet,
+    SupportHookViewSet,
     SupportInvoiceViewSet,
     SupportNetworkViewSet,
     SupportPaymentViewSet,
     SupportSessionViewSet,
+    SupportShopIPViewSet,
     SupportShopViewSet,
+    SupportShopWalletViewSet,
     SupportTransactionViewSet,
     SupportUserViewSet,
+    SupportWalletViewSet,
     SupportWithdrawalViewSet,
     TransactionViewSet,
     UsersViewSet,
@@ -139,6 +143,8 @@ shop_router.register(r"shops-ips", SelfShopViewSet.SelfShopIPViewSet, basename="
 support_router.register(r"users", SupportUserViewSet, basename="support_users")
 support_router.register(r"sessions", SupportSessionViewSet, basename="support_sessions")
 support_router.register(r"shops", SupportShopViewSet, basename="support_shops")
+support_router.register(r"shop-ips", SupportShopIPViewSet, basename="support_ips")
+support_router.register(r"shop-wallets", SupportShopWalletViewSet, basename="support_shop_wallets")
 support_router.register(r"currencies", SupportCurrencyViewSet, basename="support_currencies")
 support_router.register(r"invoices", SupportInvoiceViewSet, basename="support_invoices")
 support_router.register(r"payments", SupportPaymentViewSet, basename="support_payments")
@@ -146,10 +152,11 @@ support_router.register(r"withdrawals", SupportWithdrawalViewSet, basename="supp
 support_router.register(r"conversions", SupportConversionViewSet, basename="support_conversion")
 support_router.register(r"transactions", SupportTransactionViewSet, basename="support_conversion")
 support_router.register(r"networks", SupportNetworkViewSet, basename="support_networks")
+support_router.register(r"hooks", SupportHookViewSet, basename="support_hooks")
+support_router.register(r"wallets", SupportWalletViewSet, basename="support_wallets")
 
 support_shop_router = routers.NestedSimpleRouter(support_router, r"shops", lookup="shop")
-support_shop_router.register(r"ips", SupportShopViewSet.SupportShopIPViewSet, basename="support_ips")
-support_shop_router.register(r"wallets", SupportShopViewSet.SupportShopWalletViewSet, basename="support_wallets")
+support_shop_router.register(r"members", SupportShopViewSet.SupportMemberViewSet, basename="support_members")
 support_shop_router.register(r"tokens", SupportShopViewSet.SupportShopTokenViewSet, basename="support_tokens")
 support_shop_router.register(
     r"referral-links",

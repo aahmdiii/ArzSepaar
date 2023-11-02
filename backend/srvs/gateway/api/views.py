@@ -77,6 +77,7 @@ from backend.srvs.gateway.api.models import (
     SubscriptionCustomer,
     Transaction,
     User,
+    Wallet,
     Withdrawal,
 )
 from backend.srvs.gateway.api.permissions import (
@@ -149,9 +150,11 @@ from backend.srvs.gateway.api.serializers import (
     SupportConversionSerializer,
     SupportCurrencySerializer,
     SupportGroupSerializer,
+    SupportHookSerializer,
     SupportInvoiceSerializer,
     SupportManualTransferPayment,
     SupportManualWithdrawalSerializer,
+    SupportMemberSerializer,
     SupportNetworkSerializer,
     SupportPaymentPrivateKeySerializer,
     SupportPaymentSerializer,
@@ -163,6 +166,7 @@ from backend.srvs.gateway.api.serializers import (
     SupportShopWalletSerializer,
     SupportTransactionSerializer,
     SupportUserSerializer,
+    SupportWalletSerializer,
     SupportWithdrawalSerializer,
     TransactionSerializer,
     UserUpdateKYCStateSerializer,
@@ -1547,6 +1551,7 @@ class SupportUserViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
         "first_name": ["icontains"],
         "last_name": ["icontains"],
         "status": ["exact"],
+        "shops": ["exact"],
         "referral_link__shop__owner__email": ["icontains"],
     }
     ordering_fields = ["date_joined"]
@@ -1579,6 +1584,7 @@ class SupportSessionViewSet(ReadOnlyModelViewSet):
         "created_at": ["gt", "lt"],
         "user": ["exact"],
         "user__email": ["icontains"],
+        "ip_address": ["icontains"],
     }
     ordering_fields = ["created_at"]
 
@@ -1627,37 +1633,27 @@ class SupportShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
         )
         return Response(result_serializer.data)
 
-    class SupportShopIPViewSet(ModelViewSet):
+    class SupportMemberViewSet(ReadOnlyModelViewSet):
         permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
-        throttle_scope = "support"
-        queryset = ShopIP.objects.all()
-        serializer_class = SupportShopIPSerializer
+        queryset = Member.objects.all()
+        serializer_class = SupportMemberSerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
-        filterset_fields = {
-            "status": ["exact"],
-        }
         ordering_fields = ["created_at"]
+        filterset_fields = {
+            "created_at": ["gt", "lt"],
+            "user": ["exact"],
+            "user__email": ["icontains"],
+            "invoices": ["exact"],
+            "payments": ["exact"],
+            "api_keys": ["exact"],
+            "balances": ["exact"],
+            "shop_settings": ["exact"],
+        }
 
         def get_queryset(self) -> QuerySet:
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(Shop, pk=shop_id)
-            return ShopIP.objects.filter(shop=shop)
-
-    class SupportShopWalletViewSet(ModelViewSet):
-        permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
-        throttle_scope = "support"
-        queryset = ShopWallet.objects.all()
-        serializer_class = SupportShopWalletSerializer
-        filter_backends = [OrderingFilter, DjangoFilterBackend]
-        filterset_fields = {
-            "status": ["exact"],
-        }
-        ordering_fields = ["created_at"]
-
-        def get_queryset(self) -> QuerySet:
-            shop_id = self.kwargs["shop_pk"]
-            shop: Shop = get_object_or_404(Shop, pk=shop_id)
-            return ShopWallet.objects.filter(shop=shop)
+            return Member.objects.filter(shop=shop)
 
     class SupportShopTokenViewSet(ModelViewSet):
         permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
@@ -1732,6 +1728,95 @@ class SupportShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
             affiliate_users: QuerySet[User] = referral_link.registered_users
             serializer = SupportAffiliateUserSerializer(affiliate_users, many=True)
             return Response(serializer.data)
+
+
+class SupportShopIPViewSet(ModelViewSet):
+    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+    throttle_scope = "support"
+    queryset = ShopIP.objects.all()
+    serializer_class = SupportShopIPSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "shop": ["exact"],
+        "status": ["exact"],
+        "address": ["icontains"],
+    }
+    ordering_fields = ["created_at"]
+
+    @action(
+        methods=["post"],
+        detail=True,
+        url_path="accept",
+    )
+    def accept(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        shop_ip: ShopIP = self.get_object()
+        shop_ip.accept()
+
+        serializer = self.serializer_class(instance=shop_ip)
+        return Response(serializer.data)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        url_path="reject",
+    )
+    def reject(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        shop_ip: ShopIP = self.get_object()
+        shop_ip.reject()
+
+        serializer = self.serializer_class(instance=shop_ip)
+        return Response(serializer.data)
+
+
+class SupportShopWalletViewSet(ModelViewSet):
+    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+    throttle_scope = "support"
+    queryset = ShopWallet.objects.all()
+    serializer_class = SupportShopWalletSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "shop": ["exact"],
+        "status": ["exact"],
+        "address": ["icontains"],
+    }
+    ordering_fields = ["created_at"]
+
+
+    @action(
+        methods=["post"],
+        detail=True,
+        url_path="accept",
+    )
+    def accept(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        shop_wallet: ShopWallet = self.get_object()
+        shop_wallet.accept()
+
+        serializer = self.serializer_class(instance=shop_wallet)
+        return Response(serializer.data)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        url_path="reject",
+    )
+    def reject(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+
+        shop_wallet: ShopWallet = self.get_object()
+        shop_wallet.reject()
+
+        serializer = self.serializer_class(instance=shop_wallet)
+        return Response(serializer.data)
 
 
 class SupportInvoiceViewSet(ReadOnlyModelViewSet):
@@ -2177,7 +2262,11 @@ class SupportNetworkViewSet(ReadOnlyModelViewSet):
     throttle_scope = "support"
     queryset = Network.objects.all()
     serializer_class = SupportNetworkSerializer
-    filter_backends = [OrderingFilter]
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "name": ["icontains"],
+        "native_coin__code": ["exact"],
+    }
     ordering_fields = ["name"]
 
     @action(
@@ -2210,7 +2299,7 @@ class SupportNetworkViewSet(ReadOnlyModelViewSet):
         )
 
 
-class SupportCurrencyViewSet(ModelViewSet):
+class SupportCurrencyViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
     throttle_scope = "support"
     queryset = Currency.objects.all()
@@ -2220,12 +2309,41 @@ class SupportCurrencyViewSet(ModelViewSet):
         "name": ["icontains"],
         "coin": ["exact"],
         "coin__code": ["icontains"],
-        "network": ["exact"],
+        "network__name": ["exact", "icontains"],
         "fee": ["gt", "lt"],
         "disable": ["exact"],
         "popular": ["exact"],
         "stable": ["exact"],
     }
     ordering_fields = ["created_at"]
+
+
+class SupportHookViewSet(ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+    throttle_scope = "support"
+    queryset = Hook.objects.all()
+    serializer_class = SupportHookSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "shop": ["exact"],
+        "status": ["exact"],
+    }
+    ordering_fields = ["created_at"]
+
+
+class SupportWalletViewSet(ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+    throttle_scope = "support"
+    queryset = Wallet.objects.all()
+    serializer_class = SupportWalletSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "address": ["icontains"],
+        "memo": ["icontains"],
+        "network__name": ["icontains"],
+        "read_at": ["gt", "lt"],
+    }
+    ordering_fields = ["created_at"]
+
 
 # endregion

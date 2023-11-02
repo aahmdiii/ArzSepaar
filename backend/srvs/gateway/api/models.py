@@ -1244,6 +1244,26 @@ class Member(BaseAbstractModel):
 
         return super().save(*args, **kwargs)
 
+    @property
+    def standard_invoices(self) -> str:
+        return self.get_invoices_display().upper()
+
+    @property
+    def standard_payments(self) -> str:
+        return self.get_payments_display().upper()
+
+    @property
+    def standard_api_keys(self) -> str:
+        return self.get_api_keys_display().upper()
+
+    @property
+    def standard_balances(self) -> str:
+        return self.get_balances_display().upper()
+
+    @property
+    def standard_shop_settings(self) -> str:
+        return self.get_shop_settings_display().upper()
+
 
 class ShopIP(BaseAbstractModel):
     class Status(IntegerChoices):
@@ -1261,6 +1281,23 @@ class ShopIP(BaseAbstractModel):
         db_index=True,
     )
     ordering_fields = ["-created_at"]
+
+    @property
+    def standard_status(self) -> str:
+        for choose in self.Status.choices:
+            value, name = choose
+            if value == self.status:
+                return name.upper()
+
+        raise ValueError("invalid status")
+
+    def accept(self):
+        self.status = self.Status.ACTIVE
+        self.save()
+
+    def reject(self):
+        self.status = self.Status.INACTIVE
+        self.save()
 
 
 class ShopWallet(BaseAbstractModel):
@@ -1282,12 +1319,20 @@ class ShopWallet(BaseAbstractModel):
 
     @property
     def standard_status(self) -> str:
-        status = None
         for choose in self.Status.choices:
             value, name = choose
             if value == self.status:
-                status = name.upper()
-        return status
+                return name.upper()
+
+        raise ValueError("invalid status")
+
+    def accept(self):
+        self.status = self.Status.ACTIVE
+        self.save()
+
+    def reject(self):
+        self.status = self.Status.INACTIVE
+        self.save()
 
 
 class ShopCurrency(BaseAbstractModel):
@@ -1794,6 +1839,10 @@ class Payment(TransactionRequest):
             outcome = Decimal(shop_transaction["total"])
 
         return outcome
+
+    @property
+    def standard_type(self) -> str:
+        return self.get_type_display().upper()
 
     @property
     def standard_received_amount(self) -> float:
@@ -2433,6 +2482,10 @@ class Withdrawal(TransactionRequest):
                 amount=self.amount,
             )
 
+    @property
+    def standard_type(self) -> str:
+        return self.get_type_display().upper()
+
     def cancel(self):
         if self.confirmed_at:
             return
@@ -2580,6 +2633,10 @@ class Conversion(TransactionRequest):
         choices=Type.choices,
         db_index=True,
     )
+
+    @property
+    def standard_type(self) -> str:
+        return self.get_type_display().upper()
 
     @property
     def standard_converted_amount(self) -> Decimal:
@@ -2837,6 +2894,10 @@ class Transaction(BaseAbstractModel):
     @property
     def internal_transactions(self):
         raise NotImplementedError
+
+    @property
+    def standard_type(self) -> str:
+        return self.get_type_display().upper()
 
     def confirmations(self):
         current_block: Block = Block.objects.filter(
