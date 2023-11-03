@@ -71,10 +71,10 @@ class GatewayClient:
         return resp["results"]
 
     class TransactionType(Enum):
-        Deposit = 1
-        Loan = 2
-        Transfer = 3
-        Repay = 4
+        DEPOSIT = 1
+        DELEGATE = 2
+        COLLECT = 3
+        RECLAIM = 4
 
     def _create_transaction(
         self,
@@ -124,13 +124,13 @@ class GatewayClient:
         return new_block
 
     def create_deposit(self, transaction: HeightTransaction) -> dict:
-        return self._create_transaction(self.TransactionType.Deposit, transaction)
+        return self._create_transaction(self.TransactionType.DEPOSIT, transaction)
 
-    def transfer_or_loan(self, payment_id: str) -> dict:
-        return self.rest.post(url=f"payments/{payment_id}/transfer-or-loan/")
+    def collect_or_delegate(self, payment_id: str) -> dict:
+        return self.rest.post(url=f"payments/{payment_id}/collect-or-delegate/")
 
-    def transfer(self, payment_id: str) -> dict:
-        return self.rest.post(url=f"payments/{payment_id}/transfer/")
+    def collect(self, payment_id: str) -> dict:
+        return self.rest.post(url=f"payments/{payment_id}/collect/")
 
     def convert(self, conversion_id: str, transfer_id: str) -> dict:
         result = self.rest.post(
@@ -141,11 +141,11 @@ class GatewayClient:
         )
         return result
 
-    def repay(self, payment_id: str) -> dict:
-        return self.rest.post(url=f"payments/{payment_id}/repay/")
+    def reclaim(self, payment_id: str) -> dict:
+        return self.rest.post(url=f"payments/{payment_id}/reclaim/")
 
-    def create_transfer(self, transaction: TimedTransaction) -> dict:
-        return self._create_transaction(self.TransactionType.Transfer, transaction)
+    def create_collect(self, transaction: TimedTransaction) -> dict:
+        return self._create_transaction(self.TransactionType.COLLECT, transaction)
 
     def create_conversion_transfer(self, transaction: dict) -> dict:
         new_transaction = self.rest.post(
@@ -154,11 +154,11 @@ class GatewayClient:
         )
         return new_transaction
 
-    def create_loan(self, transaction: TimedTransaction) -> dict:
-        return self._create_transaction(self.TransactionType.Loan, transaction)
+    def create_delegate(self, transaction: TimedTransaction) -> dict:
+        return self._create_transaction(self.TransactionType.DELEGATE, transaction)
 
-    def create_repay(self, transaction: TimedTransaction) -> dict:
-        return self._create_transaction(self.TransactionType.Repay, transaction)
+    def create_reclaim(self, transaction: TimedTransaction) -> dict:
+        return self._create_transaction(self.TransactionType.RECLAIM, transaction)
 
     def create_binance_withdraw(self, transaction: dict) -> dict:
         new_transaction = self.rest.post(
@@ -257,44 +257,44 @@ class AsyncGatewayClient:
             queue=queue,
         )
 
-    def create_deposit_and_transfer_or_loan(
+    def create_deposit_and_collect_or_delegate(
         self, transaction: HeightTransaction,
     ) -> None:
         self.rabbit.publish(
             {
-                "function": "create_deposit_and_transfer_or_loan",
+                "function": "create_deposit_and_collect_or_delegate",
                 "payload": transaction,
             },
         )
 
-    def create_transfer_and_repay(self, transaction: TimedTransaction) -> None:
+    def create_collect_and_reclaim(self, transaction: TimedTransaction) -> None:
         self.rabbit.publish(
             {
-                "function": "create_transfer_and_repay",
+                "function": "create_collect_and_reclaim",
                 "payload": transaction,
             },
         )
 
-    def create_loan_and_transfer(self, transaction: TimedTransaction) -> None:
+    def create_delegate_and_collect(self, transaction: TimedTransaction) -> None:
         self.rabbit.publish(
             {
-                "function": "create_loan_and_transfer",
+                "function": "create_delegate_and_collect",
                 "payload": transaction,
             },
         )
 
-    def create_repay(self, transaction: TimedTransaction) -> None:
+    def create_reclaim(self, transaction: TimedTransaction) -> None:
         self.rabbit.publish(
             {
-                "function": "create_repay",
+                "function": "create_reclaim",
                 "payload": transaction,
             },
         )
 
-    def create_transfer_and_convert_and_repay(self, transaction: dict) -> None:
+    def create_collect_and_convert_and_reclaim(self, transaction: dict) -> None:
         self.rabbit.publish(
             {
-                "function": "create_transfer_and_convert_and_repay",
+                "function": "create_collect_and_convert_and_reclaim",
                 "payload": transaction,
             },
         )

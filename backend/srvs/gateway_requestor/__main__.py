@@ -26,13 +26,13 @@ def callback(request: Request):
     # TODO: deposit with this transaction hash already exists
     transaction: HeightTransaction = request["payload"]
     match request["function"]:
-        case "create_deposit_and_transfer_or_loan":
+        case "create_deposit_and_collect_or_delegate":
             try:
                 deposit = gateway.create_deposit(transaction)
                 log.info(f"create deposit f{deposit}")
 
-                gateway.transfer_or_loan(deposit["payment"])
-                log.info(f"transfer or loan payment {deposit['payment']}")
+                gateway.collect_or_delegate(deposit["payment"])
+                log.info(f"collect or delegate payment {deposit['payment']}")
                 log.info(f"{request['function']}: hash={transaction['hash']}")
             except HTTPError as e:
                 if "transaction hash already exists" in e.strerror:
@@ -45,49 +45,49 @@ def callback(request: Request):
                     log.warning(f"this payment already have deposit {transaction}")
                     return
                 raise e
-        case "create_transfer_and_repay":
+        case "create_collect_and_reclaim":
             try:
-                transfer = gateway.create_transfer(transaction)
-                log.info(f"create transfer f{transfer}")
+                collect = gateway.create_collect(transaction)
+                log.info(f"create collect f{collect}")
 
-                gateway.repay(transfer["payment"])
-                log.info(f"repay payment {transfer['payment']}")
+                gateway.reclaim(collect["payment"])
+                log.info(f"reclaim payment {collect['payment']}")
                 log.info(f"{request['function']}: hash={transaction['hash']}")
             except HTTPError as e:
                 if "transaction hash already exists" in e.strerror:
                     log.warning(f"transaction already exists {transaction}")
                     return
                 raise e
-        case "create_loan_and_transfer":
+        case "create_delegate_and_collect":
             try:
-                loan = gateway.create_loan(transaction)
-                log.info(f"create loan f{loan}")
+                delegate = gateway.create_delegate(transaction)
+                log.info(f"create delegate f{delegate}")
 
-                gateway.transfer(loan["payment"])
-                log.info(f"transfer payment {loan['payment']}")
+                gateway.collect(delegate["payment"])
+                log.info(f"collect payment {delegate['payment']}")
                 log.info(f"{request['function']}: hash={transaction['hash']}")
             except HTTPError as e:
                 if "transaction hash already exists" in e.strerror:
                     log.warning(f"transaction already exists {transaction}")
                     return
                 raise e
-        case "create_repay":
-            gateway.create_repay(transaction)
+        case "create_reclaim":
+            gateway.create_reclaim(transaction)
             log.info(f"{request['function']}: hash={transaction['hash']}")
-        case "create_transfer_and_convert_and_repay":
+        case "create_collect_and_convert_and_reclaim":
             try:
                 data = request["payload"]
-                transfer = gateway.create_transfer(data)
-                log.info(f"create transfer f{transfer}")
+                collect = gateway.create_collect(data)
+                log.info(f"create collect f{collect}")
 
-                gateway.repay(transfer["payment"])
-                log.info(f"repay payment {transfer['payment']}")
+                gateway.reclaim(collect["payment"])
+                log.info(f"reclaim payment {collect['payment']}")
 
                 gateway.convert(
                     conversion_id=data["conversion_id"],
-                    transfer_id=transfer["id"],
+                    transfer_id=collect["id"],
                 )
-                log.info(f"convert payment {transfer['payment']}")
+                log.info(f"convert payment {collect['payment']}")
                 log.info(f"{request['function']}: hash={transaction['hash']}")
             except HTTPError as e:
                 if "transaction hash already exists" in e.strerror:
@@ -160,7 +160,7 @@ def callback(request: Request):
                     conversion_id=data["conversion_id"],
                     transfer_id=transfer["id"],
                 )
-                log.info(f"transfer conversion {data['conversion_id']}")
+                log.info(f"collect conversion {data['conversion_id']}")
                 log.info(f"{request['function']}: hash={transaction['hash']}")
             except HTTPError as e:
                 if "transaction hash already exists" in e.strerror:

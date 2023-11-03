@@ -522,7 +522,7 @@ class Network(BaseAbstractModel):
         decimal_places=CRYPTO_DECIMAL_PLACES,
         null=True,
     )
-    loan_amount: DecimalField[Decimal] = DecimalField(
+    delegate_amount: DecimalField[Decimal] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
         null=True,
@@ -1653,7 +1653,7 @@ class TransactionRequest(BaseAbstractModel):
             deposits = self.transactions.filter(
                 type__in=(
                     Transaction.Type.DEPOSIT,
-                    Transaction.Type.MANUAL_TRANSFER,
+                    Transaction.Type.MANUAL_COLLECT,
                     Transaction.Type.MULTIPLE_DEPOSIT,
                 ),
             )
@@ -1673,7 +1673,7 @@ class TransactionRequest(BaseAbstractModel):
             deposits = self.transactions.filter(
                 type__in=(
                     Transaction.Type.DEPOSIT,
-                    Transaction.Type.MANUAL_TRANSFER,
+                    Transaction.Type.MANUAL_COLLECT,
                     Transaction.Type.MULTIPLE_DEPOSIT,
                 ),
             )
@@ -1818,7 +1818,7 @@ class Payment(TransactionRequest):
             type__in=(
                 Transaction.Type.DEPOSIT,
                 Transaction.Type.MULTIPLE_DEPOSIT,
-                Transaction.Type.MANUAL_TRANSFER,
+                Transaction.Type.MANUAL_COLLECT,
             ),
         ).aggregate(total=Sum("amount"))
 
@@ -1902,40 +1902,40 @@ class Payment(TransactionRequest):
         transaction = self.transactions.filter(
             type__in=(
                 Transaction.Type.DEPOSIT,
-                Transaction.Type.MANUAL_TRANSFER,
+                Transaction.Type.MANUAL_COLLECT,
             ),
         ).first()
 
         return transaction
 
     @property
-    def transaction_transfer(self) -> Transaction:
+    def transaction_collect(self) -> Transaction:
         transaction = self.transactions.filter(
-            type=Transaction.Type.TRANSFER,
+            type=Transaction.Type.COLLECT,
         ).first()
 
         return transaction
 
     @property
-    def transaction_loan(self) -> Transaction:
+    def transaction_delegate(self) -> Transaction:
         transaction = self.transactions.filter(
-            type=Transaction.Type.LOAN,
+            type=Transaction.Type.DELEGATE,
         ).first()
 
         return transaction
 
     @property
-    def transaction_repay(self) -> Transaction:
+    def transaction_reclaim(self) -> Transaction:
         transaction = self.transactions.filter(
-            type=Transaction.Type.REPAY,
+            type=Transaction.Type.RECLAIM,
         ).first()
 
         return transaction
 
     @property
     def balance(self) -> int:
-        total_transfer = (
-            self.transactions.filter(type=Transaction.Type.TRANSFER).aggregate(Sum("amount"))["amount__sum"]
+        total_collect = (
+            self.transactions.filter(type=Transaction.Type.COLLECT).aggregate(Sum("amount"))["amount__sum"]
             or 0
         )
         total_deposit = (
@@ -1943,19 +1943,19 @@ class Payment(TransactionRequest):
             or 0
         )
 
-        return total_deposit - total_transfer
+        return total_deposit - total_collect
 
     @property
     def real_fee(self) -> int:
         currency: Currency = self.currency
         if currency.native:
-            fee = self.transactions.get(type=Transaction.Type.TRANSFER).fee or 0
+            fee = self.transactions.get(type=Transaction.Type.COLLECT).fee or 0
             return fee
         else:
-            loan_fee = self.transactions.get(type=Transaction.Type.LOAN).fee or 0
-            repay_fee = self.transactions.get(type=Transaction.Type.REPAY).fee or 0
-            transfer_fee = self.transactions.get(type=Transaction.Type.TRANSFER).fee or 0
-            fee = (loan_fee + repay_fee + transfer_fee)
+            delegate_fee = self.transactions.get(type=Transaction.Type.DELEGATE).fee or 0
+            reclaim_fee = self.transactions.get(type=Transaction.Type.RECLAIM).fee or 0
+            collect_fee = self.transactions.get(type=Transaction.Type.COLLECT).fee or 0
+            fee = (delegate_fee + reclaim_fee + collect_fee)
 
             fee = fee / 10 ** currency.network.native_coin.decimals
             fee = fee * 10 ** currency.coin.decimals
@@ -1984,7 +1984,7 @@ class Payment(TransactionRequest):
 
         return payment
 
-    def manual_transfer(self, tx_hash: str):
+    def manual_collect(self, tx_hash: str):
         txs_info = self.blockchain_client.get_transaction(tx_hash)
 
         currency = Currency.objects.get(name=txs_info[0]["currency"])
@@ -1998,7 +1998,7 @@ class Payment(TransactionRequest):
                 transaction.amount = tx["amount"]
                 transaction.receiver = tx["receiver"]
                 transaction.sender = tx["sender"]
-                transaction.type = Transaction.Type.MANUAL_TRANSFER
+                transaction.type = Transaction.Type.MANUAL_COLLECT
                 transaction.currency = currency
                 transaction.transaction_request = self
                 transaction.block_date = block_date
@@ -2020,7 +2020,7 @@ class Payment(TransactionRequest):
             else:
                 return None
 
-    def transfer(self):
+    def collect(self):
         if not self.currency.native and not self.transactions.filter(type=2).exists():
             raise InsufficientNativeCurrency(detail="not enough native currency")
 
@@ -2071,9 +2071,9 @@ class Payment(TransactionRequest):
                 }
                 self.async_blockchain_client.send_transaction(transaction)
 
-    def loan(self):
+    def delegate(self):
         if self.currency.native:
-            raise InvalidCurrency(detail="native currencies cannot have loan")
+            raise InvalidCurrency(detail="native currencies cannot have delegate")
 
         native_currency = Currency.objects.get(
             coin=self.currency.network.native_coin,
@@ -2081,20 +2081,20 @@ class Payment(TransactionRequest):
         if self.balance > 0:
             transaction = {
                 "receiver": self.wallet.address,
-                "amount": int(self.currency.network.loan_amount),
+                "amount": int(self.currency.network.delegate_amount),
                 "currency": native_currency.name,
             }
             self.async_blockchain_client.send_bank_transaction(transaction)
 
-    def transfer_or_loan(self):
+    def collect_or_delegate(self):
         if self.currency.native:
-            self.transfer()
-        else:  # We loan some money to the wallet
-            self.loan()
+            self.collect()
+        else:  # We delegate some money to the wallet
+            self.delegate()
 
-    def repay(self):
+    def reclaim(self):
         if self.currency.native:
-            raise InvalidCurrency(detail="native currency cant have repay")
+            raise InvalidCurrency(detail="native currency cant have reclaim")
 
         sleep(9)  # TODO: remove this after implementation of block confirmation
 
@@ -2248,24 +2248,24 @@ class Payment(TransactionRequest):
                 self.wallet.address == tx["receiver"]
                 and self.currency.name == tx["currency"]
             )
-            transfer_condition = (
+            collect_condition = (
                 self.wallet.address == tx["sender"] and self.currency.name == tx["currency"]
             )
-            loan_condition = (
+            delegate_condition = (
                 self.currency.network.bank_wallet == tx["sender"]
                 and tx["currency"] == native_currency.name
             )
-            repay_condition = (
+            reclaim_condition = (
                 self.currency.network.bank_wallet == tx["receiver"]
                 and native_currency.name == tx["currency"]
             )
             if deposit_condition:
                 transaction_type = 1
-            elif transfer_condition:
+            elif collect_condition:
                 transaction_type = 3
-            elif loan_condition:
+            elif delegate_condition:
                 transaction_type = 2
-            elif repay_condition:
+            elif reclaim_condition:
                 transaction_type = 4
             else:
                 continue
@@ -2294,7 +2294,7 @@ class Payment(TransactionRequest):
         transaction_ = self.transactions.filter(
             type__in=(
                 Transaction.Type.DEPOSIT,
-                Transaction.Type.MANUAL_TRANSFER,
+                Transaction.Type.MANUAL_COLLECT,
             ),
         )
         if transaction_.exists():
@@ -2321,7 +2321,7 @@ class Payment(TransactionRequest):
             deposits = self.transactions.filter(
                 type__in=(
                     Transaction.Type.DEPOSIT,
-                    Transaction.Type.MANUAL_TRANSFER,
+                    Transaction.Type.MANUAL_COLLECT,
                     Transaction.Type.MULTIPLE_DEPOSIT,
                 ),
             )
@@ -2787,7 +2787,7 @@ class Conversion(TransactionRequest):
         transaction.fee = fee
         transaction.transaction_hash = hash_
         transaction.block_date = datetime.fromtimestamp(time)
-        transaction.type = Transaction.Type.TRANSFER
+        transaction.type = Transaction.Type.COLLECT
         transaction.transaction_request = self
         transaction.save()
 
@@ -2853,10 +2853,10 @@ class Conversion(TransactionRequest):
 class Transaction(BaseAbstractModel):
     class Type(IntegerChoices):
         DEPOSIT: int = 1
-        LOAN: int = 2
-        TRANSFER: int = 3
-        REPAY: int = 4
-        MANUAL_TRANSFER: int = 5
+        DELEGATE: int = 2
+        COLLECT: int = 3
+        RECLAIM: int = 4
+        MANUAL_COLLECT: int = 5
         WITHDRAW: int = 6
         MANUAL_WITHDRAW: int = 7
         BINANCE_WITHDRAW: int = 8
@@ -2910,9 +2910,9 @@ class Transaction(BaseAbstractModel):
     def save(self, *args, **kwargs):
         if not hasattr(self, "transaction_request"):
             address = None
-            if self.type in (self.Type.DEPOSIT, self.Type.LOAN):
+            if self.type in (self.Type.DEPOSIT, self.Type.DELEGATE):
                 address = self.receiver
-            elif self.type in (self.Type.TRANSFER, self.Type.REPAY):
+            elif self.type in (self.Type.COLLECT, self.Type.RECLAIM):
                 address = self.sender
 
             payment = get_object_or_404(
@@ -2921,7 +2921,7 @@ class Transaction(BaseAbstractModel):
             )
             self.transaction_request = payment
 
-        if self.type == self.Type.MANUAL_TRANSFER:
+        if self.type == self.Type.MANUAL_COLLECT:
             payment: Payment = self.transaction_request
 
             if payment.currency != self.currency:
@@ -3024,19 +3024,19 @@ class Block(BaseAbstractModel):
             expired_at__isnull=True,
             rejected_at__isnull=True,
             confirmed_at__isnull=True,
-            transactions__type__in=(Transaction.Type.TRANSFER, Transaction.Type.MANUAL_TRANSFER),
+            transactions__type__in=(Transaction.Type.COLLECT, Transaction.Type.MANUAL_COLLECT),
             transactions__height__lt=self.height - network.min_confirmation,
         )
         for payment in payments:
             payment: Payment = payment
 
             for transaction_ in payment.transactions.filter(
-                type__in=(Transaction.Type.DEPOSIT, Transaction.Type.MANUAL_TRANSFER),
+                type__in=(Transaction.Type.DEPOSIT, Transaction.Type.MANUAL_COLLECT),
             ):
                 condition = (
                     transaction_.type == Transaction.Type.DEPOSIT and
                     not payment.currency.native and
-                    not payment.transactions.filter(type=Transaction.Type.REPAY).exists()
+                    not payment.transactions.filter(type=Transaction.Type.RECLAIM).exists()
                 )
                 if condition:
                     continue
@@ -3049,18 +3049,18 @@ class Block(BaseAbstractModel):
                         transaction_.type == Transaction.Type.DEPOSIT and
                         tx["receiver"].lower() == payment.wallet.address.lower()
                     ) or (
-                        transaction_.type == Transaction.Type.MANUAL_TRANSFER and
+                        transaction_.type == Transaction.Type.MANUAL_COLLECT and
                         tx["receiver"].lower() == payment.currency.network.hot_wallet.lower()
                     ):
                         completed = False
                         if payment.currency.native:
-                            if payment.transaction_transfer:
+                            if payment.transaction_collect:
                                 completed = True
                         else:
                             if (
-                                payment.transaction_transfer and
-                                payment.transaction_repay
-                            ) or transaction_.type == Transaction.Type.MANUAL_TRANSFER:
+                                payment.transaction_collect and
+                                payment.transaction_reclaim
+                            ) or transaction_.type == Transaction.Type.MANUAL_COLLECT:
                                 completed = True
                         if completed:
                             if tx["height"] == transaction_.height:
@@ -3068,7 +3068,7 @@ class Block(BaseAbstractModel):
                                 if not payment.fixed_rate:
                                     payment.fee = payment.real_fee
 
-                                if transaction_.type == Transaction.Type.MANUAL_TRANSFER:
+                                if transaction_.type == Transaction.Type.MANUAL_COLLECT:
                                     payment.fee = (payment.calculated_fee * 2)
 
                                 payment.extract_internal_transactions()

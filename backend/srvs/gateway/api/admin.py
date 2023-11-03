@@ -130,7 +130,7 @@ class MemberAdmin(admin.ModelAdmin):
         "balances",
         "shop_settings",
     )
-    search_fields = ("user", "shop" )
+    search_fields = ("user", "shop")
     ordering = ("created_at",)
 
 
@@ -192,9 +192,9 @@ class PaymentAdmin(admin.ModelAdmin):
         "created_at",
         "invoice_link",
         "deposit_link",
-        "loan_link",
-        "transfer_link",
-        "repay_link",
+        "delegate_link",
+        "collect_link",
+        "reclaim_link",
         "fee",
         "real_fee",
     )
@@ -204,10 +204,10 @@ class PaymentAdmin(admin.ModelAdmin):
     actions = [
         "extract_transactions",
         "extract_internal_transactions",
-        "transfer_transactions",
-        "loan_transactions",
-        "repay_transactions",
-        "manual_transfer",
+        "collect_transactions",
+        "delegate_transactions",
+        "reclaim_transactions",
+        "manual_collect",
         "update_status",
         "extract_multiple_deposit_transactions",
         "extract_multiple_deposit_internal_transactions",
@@ -225,41 +225,41 @@ class PaymentAdmin(admin.ModelAdmin):
 
     deposit_link.short_description = "Deposit"
 
-    def transfer_link(self, obj: Payment):
-        if not obj.transaction_transfer:
+    def collect_link(self, obj: Payment):
+        if not obj.transaction_collect:
             return "-"
 
         return format_html(
-            f'<a href="/admin/api/transaction/{obj.transaction_transfer.pk}/">'
-            f'{obj.transaction_transfer}'
+            f'<a href="/admin/api/transaction/{obj.transaction_collect.pk}/">'
+            f'{obj.transaction_collect}'
             f'</a>',
         )
 
-    transfer_link.short_description = "Transfer"
+    collect_link.short_description = "Collect"
 
-    def loan_link(self, obj: Payment):
-        if not obj.transaction_loan:
+    def delegate_link(self, obj: Payment):
+        if not obj.transaction_delegate:
             return "-"
 
         return format_html(
-            f'<a href="/admin/api/transaction/{obj.transaction_loan.pk}/">'
-            f'{obj.transaction_loan}'
+            f'<a href="/admin/api/transaction/{obj.transaction_delegate.pk}/">'
+            f'{obj.transaction_delegate}'
             f'</a>',
         )
 
-    loan_link.short_description = "Loan"
+    delegate_link.short_description = "Delegate"
 
-    def repay_link(self, obj: Payment):
-        if not obj.transaction_repay:
+    def reclaim_link(self, obj: Payment):
+        if not obj.transaction_reclaim:
             return "-"
 
         return format_html(
-            f'<a href="/admin/api/transaction/{obj.transaction_repay.pk}/">'
-            f'{obj.transaction_repay}'
+            f'<a href="/admin/api/transaction/{obj.transaction_reclaim.pk}/">'
+            f'{obj.transaction_reclaim}'
             f'</a>',
         )
 
-    repay_link.short_description = "Repay"
+    reclaim_link.short_description = "Reclaim"
 
     def invoice_link(self, obj):
         if obj.preliminary_transaction.invoice:
@@ -299,39 +299,41 @@ class PaymentAdmin(admin.ModelAdmin):
             except IntegrityError as e:
                 messages.warning(request, str(e))
 
-    @admin.action(description="transfer transactions")
-    def transfer_transactions(self, request, queryset: QuerySet):
+    @admin.action(description="collect transactions")
+    def collect_transactions(self, request, queryset: QuerySet):
         _ = request
         del request
+        payment: Payment
         for payment in queryset:
             try:
-                payment.transfer()
+                payment.collect()
             except InsufficientNativeCurrency:
                 pass
 
-    @admin.action(description="loan transactions")
-    def loan_transactions(self, request, queryset: QuerySet):
+    @admin.action(description="delegate transactions")
+    def delegate_transactions(self, request, queryset: QuerySet):
         _ = request
         del request
+        payment: Payment
         for payment in queryset:
             try:
-                payment.loan()
-            except InvalidCurrency:
-                pass
-                pass
-
-    @admin.action(description="repay transactions")
-    def repay_transactions(self, request, queryset: QuerySet):
-        _ = request
-        del request
-        for payment in queryset:
-            try:
-                payment.repay()
+                payment.delegate()
             except InvalidCurrency:
                 pass
 
-    @admin.action(description="manual transfer")
-    def manual_transfer(self, request, queryset):
+    @admin.action(description="reclaim transactions")
+    def reclaim_transactions(self, request, queryset: QuerySet):
+        _ = request
+        del request
+        payment: Payment
+        for payment in queryset:
+            try:
+                payment.reclaim()
+            except InvalidCurrency:
+                pass
+
+    @admin.action(description="manual collect")
+    def manual_collect(self, request, queryset):
         if queryset.count() > 1:
             messages.error(request, "Please just select one item")
             return
@@ -345,11 +347,11 @@ class PaymentAdmin(admin.ModelAdmin):
             return
 
         if "apply" in request.POST:
-            transaction = payment.manual_transfer(request.POST["tx_id"])
+            transaction = payment.manual_collect(request.POST["tx_id"])
             if transaction:
                 self.message_user(
                     request,
-                    "Manual transfer Submitted",
+                    "Manual collect Submitted",
                 )
                 return HttpResponseRedirect(request.get_full_path())
             else:
@@ -361,7 +363,7 @@ class PaymentAdmin(admin.ModelAdmin):
 
         return render(
             request,
-            "admin/manual_transfer.html",
+            "admin/manual_collect.html",
             context={"payment": payment},
         )
 
@@ -528,7 +530,7 @@ class WithdrawalAdmin(admin.ModelAdmin):
 
     transaction_link.short_description = "Transaction"
 
-    @admin.action(description="manual transfer")
+    @admin.action(description="manual withdraw")
     def manual_withdraw(self, request, queryset):
         if queryset.count() > 1:
             messages.error(request, "Please just select one item")
@@ -567,7 +569,7 @@ class WithdrawalAdmin(admin.ModelAdmin):
             network_name = withdraw.currency.network.name
             if network_name not in networks:
                 networks.append(network_name)
-            if withdraw.type not in  (Withdrawal.Type.WITHDRAW,Withdrawal.Type.MASS_WITHDRAWAL):
+            if withdraw.type not in (Withdrawal.Type.WITHDRAW, Withdrawal.Type.MASS_WITHDRAWAL):
                 messages.error(request, "Invalid type")
                 return None
 
@@ -637,7 +639,7 @@ class NetworkAdmin(admin.ModelAdmin):
     list_display = (
         "name",
         "native_coin",
-        "loan_amount",
+        "delegate_amount",
         "token_standard",
         "standard_balance",
     )

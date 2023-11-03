@@ -610,7 +610,7 @@ class SupportInvoiceSerializer(BaseInvoiceSerializer):
     deposit_block_date: DateTimeField = DateTimeField(read_only=True)
 
 
-class SupportManualTransferPayment(Serializer):
+class SupportManualCollectPayment(Serializer):
     tx_hash: CharField = CharField(max_length=256, write_only=True)
 
 

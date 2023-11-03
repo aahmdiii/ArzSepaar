@@ -58,11 +58,11 @@ def callback(request: Request):
             result = send_transaction(blockchain, transaction)
             new_transaction = blockchain.get_transaction(result["tx_hash"])[0]
             if transaction["receiver"] == BANK_ADDRESS:
-                gateway.create_repay(
+                gateway.create_reclaim(
                     transaction=new_transaction,
                 )
             else:
-                gateway.create_transfer_and_repay(
+                gateway.create_collect_and_reclaim(
                     transaction=new_transaction,
                 )
 
@@ -82,7 +82,7 @@ def callback(request: Request):
             new_transaction = blockchain.get_transaction(result["tx_hash"])[0]
             new_transaction = dict(new_transaction) | {"conversion_id": data["conversion_id"]}
 
-            gateway.create_transfer_and_convert_and_repay(
+            gateway.create_collect_and_convert_and_reclaim(
                 transaction=new_transaction,
             )
             log.info(f"Binance transaction has been send {result['tx_hash']}")
@@ -103,7 +103,7 @@ def callback(request: Request):
             )
 
             new_transaction = blockchain.get_transaction(result["tx_hash"])[0]
-            gateway.create_loan_and_transfer(
+            gateway.create_delegate_and_collect(
                 transaction=new_transaction,
             )
 

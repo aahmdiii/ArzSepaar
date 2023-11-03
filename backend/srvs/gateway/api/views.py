@@ -152,7 +152,7 @@ from backend.srvs.gateway.api.serializers import (
     SupportGroupSerializer,
     SupportHookSerializer,
     SupportInvoiceSerializer,
-    SupportManualTransferPayment,
+    SupportManualCollectPayment,
     SupportManualWithdrawalSerializer,
     SupportMemberSerializer,
     SupportNetworkSerializer,
@@ -332,42 +332,42 @@ class PaymentViewSet(ModelViewSet):
         methods=["post"],
         detail=True,
         serializer_class=EmptySerializer,
-        url_path="transfer-or-loan",
+        url_path="collect-or-delegate",
     )
-    def transfer_or_loan(self, request: Request, pk=None) -> Response:
+    def collect_or_delegate(self, request: Request, pk=None) -> Response:
         _ = request
         del request
 
         payment: Payment = Payment.objects.get(pk=pk)
-        payment.transfer_or_loan()
+        payment.collect_or_delegate()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
     @action(
         methods=["post"],
         detail=True,
         serializer_class=EmptySerializer,
-        url_path="transfer",
+        url_path="collect",
     )
-    def transfer(self, request: Request, pk=None) -> Response:
+    def collect(self, request: Request, pk=None) -> Response:
         _ = request
         del request
 
         payment: Payment = Payment.objects.get(pk=pk)
-        payment.transfer()
+        payment.collect()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
     @action(
         methods=["post"],
         detail=True,
         serializer_class=EmptySerializer,
-        url_path="repay",
+        url_path="reclaim",
     )
-    def repay(self, request: Request, pk=None) -> Response:
+    def reclaim(self, request: Request, pk=None) -> Response:
         _ = request
         del request
 
         payment: Payment = Payment.objects.get(pk=pk)
-        payment.repay()
+        payment.reclaim()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
@@ -1787,7 +1787,6 @@ class SupportShopWalletViewSet(ModelViewSet):
     }
     ordering_fields = ["created_at"]
 
-
     @action(
         methods=["post"],
         detail=True,
@@ -1858,23 +1857,23 @@ class SupportInvoiceViewSet(ReadOnlyModelViewSet):
     @action(
         methods=["post"],
         detail=True,
-        url_path="manual-transfer",
+        url_path="manual-collect",
         permission_classes=[
             IsAuthenticated,
             CustomDjangoModelPermission,
             AllowedIpList,
         ],
-        serializer_class=SupportManualTransferPayment,
+        serializer_class=SupportManualCollectPayment,
     )
-    def manual_transfer(self, request: Request, pk) -> Response:
+    def manual_collect(self, request: Request, pk) -> Response:
         invoice: Invoice = get_object_or_404(self.get_queryset(), pk=pk)
 
-        serializer = SupportManualTransferPayment(data=request.data)
+        serializer = SupportManualCollectPayment(data=request.data)
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
 
         payment: Payment = invoice.transaction_requests.first()
-        transaction = payment.manual_transfer(validated_data["tx_hash"])
+        transaction = payment.manual_collect(validated_data["tx_hash"])
         if not transaction:
             return Response(status=status.HTTP_404_NOT_FOUND)
 
@@ -1945,15 +1944,15 @@ class SupportPaymentViewSet(ReadOnlyModelViewSet):
             CustomDjangoModelPermission,
             AllowedIpList,
         ],
-        url_path="transfer",
+        url_path="collect",
     )
-    def transfer(self, request: Request, pk=None) -> Response:
+    def collect(self, request: Request, pk=None) -> Response:
         _ = request
         del request
 
-        payment = self.get_object()
+        payment: Payment = self.get_object()
         try:
-            payment.transfer()
+            payment.collect()
             serializer = self.get_serializer(payment)
             return Response(serializer.data)
         except InsufficientNativeCurrency:
@@ -1967,15 +1966,15 @@ class SupportPaymentViewSet(ReadOnlyModelViewSet):
             CustomDjangoModelPermission,
             AllowedIpList,
         ],
-        url_path="loan",
+        url_path="delegate",
     )
-    def loan(self, request: Request, pk=None) -> Response:
+    def delegate(self, request: Request, pk=None) -> Response:
         _ = request
         del request
 
-        payment = self.get_object()
+        payment: Payment = self.get_object()
         try:
-            payment.loan()
+            payment.delegate()
             serializer = self.get_serializer(payment)
             return Response(serializer.data)
         except InvalidCurrency:
@@ -2344,6 +2343,5 @@ class SupportWalletViewSet(ReadOnlyModelViewSet):
         "read_at": ["gt", "lt"],
     }
     ordering_fields = ["created_at"]
-
 
 # endregion
