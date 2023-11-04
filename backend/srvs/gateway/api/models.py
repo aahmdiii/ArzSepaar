@@ -1280,7 +1280,7 @@ class ShopIP(BaseAbstractModel):
     shop: ForeignKey = ForeignKey(
         to=Shop, on_delete=RESTRICT, related_name="ips", db_index=True,
     )
-    address: CharField = CharField(max_length=15)
+    address: CharField = CharField(max_length=39)
     status: SmallIntegerField[int] = SmallIntegerField(
         choices=Status.choices,
         default=Status.PENDING,
