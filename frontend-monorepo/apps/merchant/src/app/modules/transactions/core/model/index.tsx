@@ -1,5 +1,5 @@
 export interface IPaymentTable {
-    reference: string,
+  reference__icontains: string,
     paymentAmount: string,
     receiveAmount: string,
     outcomeAmount: string,
@@ -9,7 +9,7 @@ export interface IPaymentTable {
 
 
 export interface IConversionsTable {
-  reference: string,
+  reference__icontains: string,
   amountFrom: string,
   amountTo: string,
   createdAt: string,
@@ -18,7 +18,7 @@ export interface IConversionsTable {
 }
 
 export interface IWithdrawals {
-  reference: string,
+  reference__icontains: string,
   amount: string,
   address: string,
   createdAt: string,

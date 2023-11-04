@@ -17,7 +17,7 @@ const TablePayments:FC = () => {
         {transactionsPaymentsListItems.map((row,index) => (
           <TableRow key={index}>
             <TableCell align="center">
-              {row.reference}
+              {row.reference__icontains}
             </TableCell>
             <TableCell align="center">{row.paymentAmount}</TableCell>
             <TableCell align="center">{row.receiveAmount}</TableCell>

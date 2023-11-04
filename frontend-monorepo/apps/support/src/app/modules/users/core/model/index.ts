@@ -10,7 +10,7 @@ export interface IUserList {
   email: string,
   status: string,
   date_joined: string,
-  id: number,
+  id: number | string,
 }
 
 

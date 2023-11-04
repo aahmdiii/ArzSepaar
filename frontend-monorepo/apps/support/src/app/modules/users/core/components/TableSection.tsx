@@ -58,7 +58,7 @@ const TableSection: FC<Props> = ({list}) => {
               )}
             </TableCell>
             <TableCell align="center" size="small">
-              <ActionsTable list={moreList} id={item.id}/>
+              <ActionsTable list={moreList} id={(item.id as string)}/>
             </TableCell>
           </TableRow>
         ))

@@ -1,5 +1,5 @@
 export interface IWithdrawalHistory {
-  reference: string,
+  reference__icontains: string,
   amount: string,
   address: string,
   createAt: string,
@@ -8,7 +8,7 @@ export interface IWithdrawalHistory {
 }
 
 export interface IRows {
-  reference: string,
+  reference__icontains: string,
   amount: string,
   date: string,
   email: string,

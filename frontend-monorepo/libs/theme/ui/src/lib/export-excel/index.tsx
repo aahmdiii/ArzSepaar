@@ -41,7 +41,7 @@ const ExportExcel: FC<IExportExcel> = ({
   useEffect(() => {
     if (dataForDownload && downloadTriggered) {
       if (dataForDownload.length > 0)
-        exportToExcel(dataForDownload, fileName);
+        exportToExcel(dataForDownload, fileName as string);
     }
     setDownloadTriggered(false);
   }, [dataForDownload]);

@@ -12,7 +12,7 @@ const TableWithdrawals: FC = () => {
     <TableList headerCells={withdrawalsListHeaderTable}>
       {transactionsWithdrawalsListItem.map((row, index) => (
         <TableRow key={index}>
-          <TableCell align="center">{row.reference}</TableCell>
+          <TableCell align="center">{row.reference__icontains}</TableCell>
           <TableCell align="center">{row.amount}</TableCell>
           <TableCell align="center">{row.address}</TableCell>
           <TableCell align="center">{row.createdAt}</TableCell>

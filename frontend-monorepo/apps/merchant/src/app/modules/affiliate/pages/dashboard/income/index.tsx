@@ -48,7 +48,7 @@ const Income:FC = () => {
         {incomeListItems.map((row) => (
           <TableRow key={row.date}>
             <TableCell align="left">
-              {row.reference}
+              {row.reference__icontains}
             </TableCell>
             <TableCell align="center">{row.amount}</TableCell>
             <TableCell align="center">{row.date}</TableCell>

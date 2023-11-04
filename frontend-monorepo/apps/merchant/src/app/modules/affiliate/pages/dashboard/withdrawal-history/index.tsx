@@ -42,9 +42,9 @@ const WithdrawalHistory:FC = () => {
       </FilterContainer>
       <TableList headerCells={headerTableWithdrawalHistory}>
         {withdrawalTable.map((row) => (
-          <TableRow key={row.reference}>
+          <TableRow key={row.reference__icontains}>
             <TableCell align="center">
-              {row.reference}
+              {row.reference__icontains}
             </TableCell>
             <TableCell align="center">{row.amount}</TableCell>
             <TableCell align="center">{row.address}</TableCell>

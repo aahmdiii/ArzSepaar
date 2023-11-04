@@ -14,7 +14,7 @@ const TableConversions:FC = () => {
       {transactionsConversionsListItem.map((row,index) => (
         <TableRow key={index}>
           <TableCell align="center">
-            {row.reference}
+            {row.reference__icontains}
           </TableCell>
           <TableCell align="center">{row.amountFrom}</TableCell>
           <TableCell align="center">{row.amountTo}</TableCell>
