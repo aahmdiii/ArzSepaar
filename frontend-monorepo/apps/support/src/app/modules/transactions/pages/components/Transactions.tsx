@@ -8,11 +8,17 @@ import React, {useEffect, useState} from 'react';
 import {IListTransaction} from '../../core/model';
 import Stack from '@mui/material/Stack';
 import Pagination from '@mui/material/Pagination';
+import {IFilterSession} from '../../core/model';
 
 const Transactions = () => {
   const [transactionData, setTransactionData] = useState<IListTransaction[] | undefined>();
   const [pageCount, setPageCount] = useState<number>();
   const [page, setPage] = useState(1);
+  const [inputValues, setInputValues] = useState({
+    transaction_hash: '',
+    type: '',
+  });
+  const [totalCount, setTotalCount] = useState(0);
   const {
     mutate: getTransactions,
     data,
@@ -26,6 +32,7 @@ const Transactions = () => {
           setTransactionData(data?.results);
           if (data) {
             setPageCount(Math.ceil(data.count / 10));
+            setTotalCount(data.count);
           }
         },
       }
@@ -44,14 +51,82 @@ const Transactions = () => {
     {
       onSuccess: ({data}) => {
         setTransactionData(data?.results);
+        setTotalCount(data.count);
       },
     });
     setPage(newPage);
   };
+
+  const transactionsFilter = (
+    {
+      limit,
+      offset,
+      transactionHash,
+      type,
+    }: IFilterSession
+  ) => {
+    getTransactions(
+      {
+        limit,
+        offset,
+        transaction_hash: transactionHash,
+        type: type,
+      }, {
+        onSuccess: ({data}) => {
+          setTransactionData(data?.results);
+          setPageCount(Math.ceil(data.count / 10));
+          setTotalCount(data.count);
+        }
+      }
+    );
+  }
+
+  const filterApply = (
+    transactionHash: string,
+    type: string,
+  ) => {
+    transactionsFilter(
+      {
+        limit: 10,
+        offset: 0,
+        transactionHash,
+        type,
+      }
+    );
+  };
+  const updateFilter = (value: {
+    transaction_hash: string,
+    type: string
+  }) => {
+    setInputValues({
+      transaction_hash: value.transaction_hash,
+      type: value.type,
+    });
+  };
+
+  const closeFilter = () => {
+    setInputValues({
+      transaction_hash: '',
+      type: '',
+    })
+    filterApply('', '');
+  };
   return (
     <Box>
       <ZionBaseCard title="Transactions">
-        <FilterSection/>
+        <FilterSection
+          setInputValues={updateFilter}
+          inputValues={inputValues}
+          apply={() => filterApply(
+            inputValues.transaction_hash,
+            inputValues.type,
+          )}
+          isLoading={loading}
+          closeFilter={() => {
+            closeFilter();
+          }}
+          totalCount={totalCount}
+        />
         <TableSection list={transactionData}/>
       </ZionBaseCard>
       {data?.data.count > 0 && !loading && (

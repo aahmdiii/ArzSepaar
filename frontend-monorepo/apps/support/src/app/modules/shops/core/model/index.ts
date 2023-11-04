@@ -45,6 +45,10 @@ export interface IPaymentList {
 export type ShopsApiRequestOptions = {
   limit?: number;
   offset?: number;
+  name__icontains?: string,
+  owner__email__icontains?: string,
+  active?: string,
+
 };
 
 export type Params = {
@@ -64,4 +68,29 @@ export type Payload = {
   body: {
     address: string
   }
+}
+
+export interface IFilterSession {
+  limit?: number,
+  offset?: number,
+  name?: string,
+  email?: string,
+  active?: string,
+}
+
+export interface IFilter {
+  setInputValues: (values: {
+    name__icontains: string,
+    owner__email__icontains: string,
+    active: string,
+  }) => void,
+  inputValues: {
+    name__icontains: string,
+    owner__email__icontains: string,
+    active: string,
+  }
+  apply: () => void,
+  isLoading: boolean,
+  totalCount: number,
+  closeFilter: () => void,
 }

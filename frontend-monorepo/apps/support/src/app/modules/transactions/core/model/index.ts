@@ -10,6 +10,7 @@ export interface IListTransaction {
   amount: string,
   fee: number,
   id: string,
+  type: number,
 }
 
 export type Params = {
@@ -24,4 +25,26 @@ export interface IDataTransaction {
   amount: string;
   currency: string;
   fee: string;
+}
+
+export interface IFilterSession {
+  limit?: number,
+  offset?: number,
+  transactionHash?: string,
+  type?: string,
+}
+
+export interface IFilter {
+  setInputValues: (values: {
+    transaction_hash: string,
+    type: string,
+  }) => void,
+  inputValues: {
+    transaction_hash: string,
+    type: string,
+  }
+  apply: () => void,
+  isLoading: boolean,
+  totalCount: number,
+  closeFilter: () => void,
 }

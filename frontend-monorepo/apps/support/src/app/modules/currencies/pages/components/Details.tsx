@@ -11,7 +11,7 @@ const Details = () => {
   const [dataCurrencies, setDataCurrencies] = useState({
     name: '',
     disable: '',
-    coin_code: '',
+    coin: '',
     network: '',
     fee: '',
     id: '',
@@ -28,14 +28,14 @@ const Details = () => {
           const listCurrencies = {
             name: '',
             disable: '',
-            coin_code: '',
+            coin: '',
             network: '',
             fee: '',
             id: '',
           };
           listCurrencies.id = data.id;
           listCurrencies.name = data.name;
-          listCurrencies.coin_code = data.coin_code;
+          listCurrencies.coin = data.coin;
           listCurrencies.network = data.network;
           listCurrencies.fee = data.fee;
           listCurrencies.disable = data.active ? 'Enabled' : 'Disabled';
@@ -48,7 +48,7 @@ const Details = () => {
   const title: Record<string, string> = {
     'name': 'name',
     'id': 'id',
-    'coin_code': 'coin code',
+    'coin': 'coin',
     'network': 'network',
     'fee': 'fee',
     'disable': 'disable',

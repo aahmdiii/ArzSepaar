@@ -7,29 +7,52 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Pagination from '@mui/material/Pagination';
 import {sessionApi} from '../core/service';
-import {IListSession} from '../core/model';
+import {IListSession, IFilterSession} from '../core/model';
 
 const Sessions = () => {
+  const [inputValues, setInputValues] = useState({
+    ip_address: '',
+  });
   const [sessionData, setSessionData] = useState<IListSession[] | undefined>();
   const [pageCount, setPageCount] = useState<number>();
   const [page, setPage] = useState(1);
+  const [totalCount, setTotalCount] = useState(0);
   const {
     mutate: getSessions,
     data,
     isLoading: loading,
   } = useMutation(sessionApi.useSessionApi);
-  useEffect(() => {
+
+  const sessionFilter = (
+    {
+      limit,
+      offset,
+      ipAddress,
+    }: IFilterSession
+  ) => {
     getSessions(
-      {},
-      {
+      {limit, offset, ip_address: ipAddress}, {
         onSuccess: ({data}) => {
           setSessionData(data?.results);
           if (data) {
             setPageCount(Math.ceil(data.count / 10));
+            setTotalCount(data.count);
           }
-        },
+        }
       }
     );
+  }
+
+  useEffect(() => {
+    getSessions({limit: 10, offset: 0}, {
+      onSuccess: ({data}) => {
+        setSessionData(data?.results);
+        if (data) {
+          setPageCount(Math.ceil(data.count / 10));
+          setTotalCount(data.count);
+        }
+      }
+    });
   }, []);
   const handleChangePage = (
     event: React.ChangeEvent<unknown>,
@@ -48,10 +71,43 @@ const Sessions = () => {
     });
     setPage(newPage);
   };
+  const updateIpAddress = (value: { ip_address: string }) => {
+    setInputValues({ip_address: value.ip_address});
+  };
+
+  const filterApply = (
+    ipAddress: string,
+  ) => {
+    sessionFilter(
+      {
+        limit: 10,
+        offset: 0,
+        ipAddress,
+      }
+    );
+  };
+
+  const closeFilter = () => {
+    setInputValues({
+      ip_address: '',
+    })
+    filterApply('');
+  };
   return (
     <Box>
       <ZionBaseCard title="Sessions">
-        <FilterSection/>
+        <FilterSection
+          setInputValues={updateIpAddress}
+          inputValues={inputValues}
+          apply={() => filterApply(
+            inputValues.ip_address,
+          )}
+          isLoading={loading}
+          closeFilter={() => {
+            closeFilter();
+          }}
+          totalCount={totalCount}
+        />
         <TableSection listSession={sessionData}/>
       </ZionBaseCard>
       {data?.data.count > 0 && !loading && (

@@ -35,10 +35,11 @@ export const moreList = [
   }
 ];
 
-export const level = [
-  {value: '0', label: 'New'},
-  {value: '1', label: 'Created'},
-  {value: '2', label: 'Pending'},
-  {value: '3', label: 'Accepting'},
-  {value: '4', label: 'Rejected'},
+export const status = [
+  {value: '0', label: 'All status'},
+  {value: '1', label: 'New'},
+  {value: '2', label: 'Created'},
+  {value: '3', label: 'Pending'},
+  {value: '4', label: 'Accepting'},
+  {value: '5', label: 'Rejected'},
 ];

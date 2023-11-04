@@ -4,8 +4,10 @@ import {Params} from '../model';
 export const GET_TRANSACTIONS = 'transactions/';
 
 type ApiRequestOptions = {
-  limit?: number;
-  offset?: number;
+  limit?: number,
+  offset?: number,
+  transaction_hash?: string,
+  type?: string,
 };
 
 export const transactionApi = {

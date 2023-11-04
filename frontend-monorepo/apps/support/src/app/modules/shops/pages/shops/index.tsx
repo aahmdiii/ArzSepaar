@@ -8,11 +8,18 @@ import Stack from '@mui/material/Stack';
 import Pagination from '@mui/material/Pagination';
 import Box from '@mui/material/Box';
 import {useMutation} from '@tanstack/react-query';
+import {IFilterSession} from '../../core/model';
 
 const Shops = () => {
   const [shopsData, setShopsData] = useState<IShopsList[] | undefined>();
   const [pageCount, setPageCount] = useState<number>();
   const [page, setPage] = useState(1);
+  const [inputValues, setInputValues] = useState({
+    name__icontains: '',
+    owner__email__icontains: '',
+    active: '',
+  });
+  const [totalCount, setTotalCount] = useState(0);
   const {
     mutate: getShops,
     data,
@@ -27,6 +34,7 @@ const Shops = () => {
           setShopsData(data?.results);
           if (data) {
             setPageCount(Math.ceil(data.count / 10));
+            setTotalCount(data.count);
           }
         },
       }
@@ -41,14 +49,89 @@ const Shops = () => {
     getShops({limit, offset}, {
       onSuccess: ({data}) => {
         setShopsData(data?.results);
+        setTotalCount(data.count);
       },
     });
     setPage(newPage);
   };
+
+  const shopsFilter = (
+    {
+      limit,
+      offset,
+      name,
+      email,
+      active,
+    }: IFilterSession
+  ) => {
+    getShops(
+      {
+        limit,
+        offset,
+        name__icontains: name,
+        owner__email__icontains: email,
+        active: active,
+      }, {
+        onSuccess: ({data}) => {
+          setShopsData(data?.results);
+          setTotalCount(data.count);
+        }
+      }
+    );
+  }
+
+  const filterApply = (
+    name: string,
+    email: string,
+    active: string,
+  ) => {
+    shopsFilter(
+      {
+        limit: 10,
+        offset: 0,
+        name,
+        email,
+        active,
+      }
+    );
+  };
+  const updateFilter = (value: {
+    name__icontains: string,
+    owner__email__icontains: string,
+    active: string,
+  }) => {
+    setInputValues({
+      name__icontains: value.name__icontains,
+      owner__email__icontains: value.owner__email__icontains,
+      active: value.active,
+    });
+  };
+
+  const closeFilter = () => {
+    setInputValues({
+      name__icontains: '',
+      owner__email__icontains: '',
+      active: '',
+    })
+    filterApply('', '', '');
+  };
   return (
     <Box>
       <ZionBaseCard title="Shops">
-        <FilterSection/>
+        <FilterSection
+          setInputValues={updateFilter}
+          inputValues={inputValues}
+          apply={() => filterApply(
+            inputValues.name__icontains,
+            inputValues.owner__email__icontains,
+            inputValues.active,
+          )}
+          isLoading={loading}
+          closeFilter={() => {
+            closeFilter();
+          }}
+          totalCount={totalCount}
+        />
         <TableSection listShops={shopsData}/>
       </ZionBaseCard>
       {data?.data.count > 0 && !loading && (

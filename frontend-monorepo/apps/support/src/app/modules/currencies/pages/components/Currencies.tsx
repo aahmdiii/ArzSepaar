@@ -8,8 +8,14 @@ import {ICurrencies} from '../../core/model';
 import Stack from '@mui/material/Stack';
 import Pagination from '@mui/material/Pagination';
 import Box from '@mui/material/Box';
+import {IFilterSession} from '../../core/model';
 
 const Currencies = () => {
+  const [inputValues, setInputValues] = useState({
+    name__icontains: '',
+    network: '',
+  });
+  const [totalCount, setTotalCount] = useState(0);
   const [currenciesData, setCurrenciesData] = useState<ICurrencies[] | undefined>();
   const [pageCount, setPageCount] = useState<number>();
   const [page, setPage] = useState(1);
@@ -26,12 +32,47 @@ const Currencies = () => {
           setCurrenciesData(data?.results);
           if (data) {
             setPageCount(Math.ceil(data.count / 10));
+            setTotalCount(data.count);
           }
         },
       }
     );
   }, []);
 
+  const currenciesFilter = (
+    {
+      limit,
+      offset,
+      name,
+      network,
+    }: IFilterSession
+  ) => {
+    getCurrencies(
+      {limit, offset, name__icontains: name, network: network}, {
+        onSuccess: ({data}) => {
+          setCurrenciesData(data?.results);
+          if (data) {
+            setPageCount(Math.ceil(data.count / 10));
+            setTotalCount(data.count);
+          }
+        }
+      }
+    );
+  }
+
+  const filterApply = (
+    name: string,
+    network: string,
+  ) => {
+    currenciesFilter(
+      {
+        limit: 10,
+        offset: 0,
+        name,
+        network,
+      }
+    );
+  };
   const handleChangePage = (
     event: React.ChangeEvent<unknown>,
     newPage: number
@@ -46,10 +87,32 @@ const Currencies = () => {
       });
     setPage(newPage);
   };
+  const updateFilter = (value: { name__icontains: string, network: string }) => {
+    setInputValues({name__icontains: value.name__icontains, network: value.network});
+  };
+  const closeFilter = () => {
+    setInputValues({
+      name__icontains: '',
+      network: '',
+    })
+    filterApply('', '');
+  };
   return (
     <Box>
       <ZionBaseCard title="Currencies">
-        <FilterSection/>
+        <FilterSection
+          setInputValues={updateFilter}
+          inputValues={inputValues}
+          apply={() => filterApply(
+            inputValues.name__icontains,
+            inputValues.network,
+          )}
+          isLoading={loading}
+          closeFilter={() => {
+            closeFilter();
+          }}
+          totalCount={totalCount}
+        />
         <TableSection listCurrencies={currenciesData}/>
       </ZionBaseCard>
       {data?.data.count > 0 && !loading && (

@@ -42,6 +42,9 @@ const TableSection: FC<TransactionProps> = ({list}) => {
             <TableCell align="center" size="small">
               {validateText(item.fee)}
             </TableCell>
+            <TableCell align="center" size="small">
+              {validateText(item.type)}
+            </TableCell>
             <TableCell
               align="center"
               size="small"

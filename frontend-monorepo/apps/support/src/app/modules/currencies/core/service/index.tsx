@@ -3,8 +3,10 @@ import apiService from '../../../../../core/services';
 export const GET_CURRENCIES = 'currencies/';
 
 type ApiRequestOptions = {
-  limit?: number;
-  offset?: number;
+  limit?: number,
+  offset?: number,
+  network?: string,
+  name__icontains?: string,
 };
 
 type Params = {
@@ -12,8 +14,8 @@ type Params = {
 };
 export const currencyApi = {
   useCurrenciesApi: (params: ApiRequestOptions) =>
-    apiService.get(GET_CURRENCIES, { params }),
+    apiService.get(GET_CURRENCIES, {params}),
 
-  useCurrenciesWithIDApi: ({ id }: Params) =>
+  useCurrenciesWithIDApi: ({id}: Params) =>
     apiService.get(GET_CURRENCIES + id + '/'),
 };

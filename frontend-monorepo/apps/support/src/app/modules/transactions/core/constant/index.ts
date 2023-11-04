@@ -8,8 +8,9 @@ export const headerTable: IHeaderCell[] = [
   {id: '1', label: 'currency', textAlign: 'center'},
   {id: '2', label: 'amount', textAlign: 'center'},
   {id: '3', label: 'fee', textAlign: 'center'},
-  {id: '4', label: 'created at', textAlign: 'center'},
-  {id: '5', label: 'view', textAlign: 'center'},
+  {id: '4', label: 'type', textAlign: 'center'},
+  {id: '5', label: 'created at', textAlign: 'center'},
+  {id: '6', label: 'view', textAlign: 'center'},
 ];
 
 export const headerTableMobile: IHeaderCell[] = [
@@ -27,9 +28,17 @@ export const moreList = [
   },
 ];
 
-export const level = [
-  {value: '0', label: 'Level'},
-  {value: '1', label: 'Level 1'},
+export const type = [
+  {value: '', label: 'All type'},
+  {value: '1', label: 'Deposit'},
+  {value: '2', label: 'Loan'},
+  {value: '3', label: 'Transfer'},
+  {value: '4', label: 'Repay'},
+  {value: '5', label: 'Manual Transfer'},
+  {value: '6', label: 'Withdraw'},
+  {value: '7', label: 'Manual Withdraw'},
+  {value: '8', label: 'Binance Withdraw'},
+  {value: '9', label: 'Multiple Deposit'},
 ];
 
 export const listDetails = [

@@ -69,17 +69,9 @@ export const listCommission = [
   }
 ];
 
-export const level = [
-  {value: '0', label: 'Level'},
-  {value: '1', label: 'Level 1'},
+export const status = [
+  {value: '', label: 'Status'},
+  {value: 'true', label: 'Active'},
+  {value: 'false', label: 'Inactive'},
 ];
 
-export const listAPIKey = [
-  {
-    a: 'a',
-    b: 'b',
-    c: 'c',
-    d: 'd',
-    e: 'e',
-  },
-];

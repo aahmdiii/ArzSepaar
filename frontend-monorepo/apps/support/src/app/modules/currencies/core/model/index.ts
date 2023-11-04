@@ -13,4 +13,25 @@ export interface ICurrencies {
   price: string,
 }
 
+export interface IFilter {
+  setInputValues: (values: {
+    name__icontains: string,
+    network: string,
+  }) => void,
+  inputValues: {
+    name__icontains: string,
+    network: string,
+  }
+  apply: () => void,
+  isLoading: boolean,
+  totalCount: number,
+  closeFilter: () => void,
+}
+
+export interface IFilterSession {
+  limit?: number,
+  offset?: number,
+  name?: string,
+  network?: string,
+}
 
