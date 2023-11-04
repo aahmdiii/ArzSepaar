@@ -6,18 +6,18 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('api', '0007_masswithdrawal_alter_withdrawal_type'),
+        ("api", "0007_masswithdrawal_alter_withdrawal_type"),
     ]
 
     operations = [
         migrations.RenameField(
-            model_name='network',
-            old_name='loan_amount',
-            new_name='delegate_amount',
+            model_name="network",
+            old_name="loan_amount",
+            new_name="delegate_amount",
         ),
         migrations.AlterField(
-            model_name='transaction',
-            name='type',
-            field=models.SmallIntegerField(choices=[(1, 'Deposit'), (2, 'Delegate'), (3, 'Collect'), (4, 'Reclaim'), (5, 'Manual Collect'), (6, 'Withdraw'), (7, 'Manual Withdraw'), (8, 'Binance Withdraw'), (9, 'Multiple Deposit')]),
+            model_name="transaction",
+            name="type",
+            field=models.SmallIntegerField(choices=[(1, "Deposit"), (2, "Delegate"), (3, "Collect"), (4, "Reclaim"), (5, "Manual Collect"), (6, "Withdraw"), (7, "Manual Withdraw"), (8, "Binance Withdraw"), (9, "Multiple Deposit")]),
         ),
     ]
