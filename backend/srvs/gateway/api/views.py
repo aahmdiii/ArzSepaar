@@ -1358,7 +1358,7 @@ class SelfShopViewSet(
         ordering_fields = ["created_at"]
 
         def get_permissions(self) -> list[BasePermission]:
-            permission_classes: list = self.permission_classes
+            permission_classes: list = self.permission_classes.copy()
             if self.action == "create":
                 permission_classes += [WithKYCPermission, WithOTPPermission, IsIPValidPermission]
 
@@ -1388,7 +1388,7 @@ class SelfShopViewSet(
         ordering_fields = ["created_at"]
 
         def get_permissions(self) -> list[BasePermission]:
-            permission_classes: list = self.permission_classes
+            permission_classes: list = self.permission_classes.copy()
             if self.action == "create":
                 permission_classes += [WithKYCPermission, WithOTPPermission, IsIPValidPermission]
 
@@ -1421,7 +1421,7 @@ class SelfShopViewSet(
         ordering_fields = ["created_at"]
 
         def get_permissions(self) -> list[BasePermission]:
-            permission_classes: list = self.permission_classes
+            permission_classes: list = self.permission_classes.copy()
             if self.action == "create":
                 permission_classes += [WithKYCPermission, WithOTPPermission, IsIPValidPermission]
 
@@ -1495,7 +1495,7 @@ class SelfShopViewSet(
         ordering_fields = ["created_at"]
 
         def get_permissions(self) -> list[BasePermission]:
-            permission_classes: list = self.permission_classes
+            permission_classes: list = self.permission_classes.copy()
             if (self.action == "create") or (self.action == "update"):
                 permission_classes.append(WithOTPPermission)
 
@@ -1525,7 +1525,7 @@ class SelfShopViewSet(
         }
 
         def get_permissions(self) -> list[BasePermission]:
-            permission_classes: list = self.permission_classes
+            permission_classes: list = self.permission_classes.copy()
             if (self.action == "create") or (self.action == "update"):
                 permission_classes.append(WithOTPPermission)
 
