@@ -2932,7 +2932,7 @@ class Transaction(BaseAbstractModel):
 
             payment = get_object_or_404(
                 Payment,
-                address=address,
+                wallet__address=address,
             )
             self.transaction_request = payment
 
@@ -3010,7 +3010,7 @@ class Block(BaseAbstractModel):
         active_wallets = []
         for payment in payments:
             active_wallets.append({
-                "address": payment.address,
+                "address": payment.wallet.address,
                 "currency_name": payment.currency.name,
             })
 
