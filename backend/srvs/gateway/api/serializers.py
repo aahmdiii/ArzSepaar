@@ -748,12 +748,14 @@ class SupportWithdrawalSerializer(BaseSerializer):
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=6,
         source="standard_amount",
+        read_only=True,
     )
     status: CharField = CharField(
         source="get_status_display",
     )
-    currency_name: CharField = CharField(
+    currency: CharField = CharField(
         source="currency.name",
+        read_only=True,
     )
     fee: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
@@ -778,7 +780,6 @@ class SupportWithdrawalSerializer(BaseSerializer):
             "preliminary_transaction",
             "shop",
             "currency",
-            "currency_name",
             "amount",
             "address",
             "type",
@@ -794,21 +795,25 @@ class SupportConversionSerializer(BaseSerializer):
         source="preliminary_transaction.shop",
         read_only=True,
     )
-    amount_from: DecimalField = DecimalField(
+    amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=6,
         source="standard_amount",
+        read_only=True,
     )
-    currency_name_from: CharField = CharField(
+    currency: CharField = CharField(
         source="currency.name",
+        read_only=True,
     )
-    amount_to: DecimalField = DecimalField(
+    converted_amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=6,
         source="standard_converted_amount",
+        read_only=True,
     )
-    currency_name_to: CharField = CharField(
+    destination_currency: CharField = CharField(
         source="destination_currency.name",
+        read_only=True,
     )
     commission: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
@@ -847,7 +852,7 @@ class SupportTransactionSerializer(BaseSerializer):
         read_only=True,
     )
     currency: CharField = CharField(
-        source="currency.coin.code",
+        source="currency.name",
         read_only=True,
     )
     type: CharField = CharField(
