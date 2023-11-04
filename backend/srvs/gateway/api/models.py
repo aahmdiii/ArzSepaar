@@ -631,7 +631,7 @@ class Network(BaseAbstractModel):
                     network=self,
                     read_at__isnull=False,
                 ).order_by("read_at").first()
-            wallet.read_at = datetime.now()
+            wallet.read_at = timezone.now()
             wallet.save()
             return wallet
 
@@ -2163,6 +2163,8 @@ class Payment(TransactionRequest):
             else:
                 base_amount = self.amount
 
+            base_amount = Decimal(base_amount)
+
             self.underpaid_threshold = self.preliminary_transaction.shop.underpaid_threshold
             self.overpaid_threshold = self.preliminary_transaction.shop.overpaid_threshold
 
@@ -2223,9 +2225,11 @@ class Payment(TransactionRequest):
                     f"({MIN_CONVERTABLE_AMOUNT:.2f} USD)",
                 )
 
+            self.wallet = currency.network.get_wallet()
+
         super().save(*args, **kwargs)
         self.update_status()
-        super().save(*args, **kwargs)
+        super().save()
 
     def extract_transactions(self):
         if self.method == TransactionRequest.Method.MOCK:

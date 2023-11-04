@@ -1481,14 +1481,14 @@ class SelfShopCurrencySerializer(BaseSerializer):
 
 
 class SelfInvoiceSerializer(BaseSerializer):
-    currency: CharField = CharField(default="USDTERC20", write_only=True)
-    reference: CharField = CharField(read_only=True)
-    standard_amount: DecimalField = DecimalField(
+    amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
-        read_only=True,
+        source="standard_amount",
+        required=True,
     )
-    currency_name: CharField = CharField(source="currency.name", read_only=True)
+    currency: CharField = CharField(source="currency.name", required=True)
+    reference: CharField = CharField(read_only=True)
 
     class Meta:
         model = Invoice
@@ -1502,24 +1502,29 @@ class SelfInvoiceSerializer(BaseSerializer):
             "fee_paid_by_user",
             "commission_paid_by_user",
             "reference",
-            "standard_amount",
-            "currency_name",
         ]
 
     def create(self, validated_data):
         validated_data["shop"] = Shop.objects.get(id=self.context["view"].kwargs["shop_pk"])
-        validated_data["currency"] = get_object_or_404(Currency, name=validated_data["currency"])
+
+        currency_name = validated_data.pop("currency").pop("name")
+        currency: Currency = get_object_or_404(Currency, name=currency_name)
+        validated_data["currency"] = currency
+
         validated_data["method"] = int(Invoice.Method.ONLINE.value)
+        amount = validated_data.pop("standard_amount")
+        validated_data["amount"] = amount * 10 ** currency.coin.decimals
         return super().create(validated_data)
 
 
 class SelfPaymentSerializer(BaseSerializer):
-    amount: FloatField = FloatField(
-        min_value=1,
-        max_value=1000,
+    amount: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        source="standard_amount",
         required=True,
     )
-    currency: CharField = CharField(default="USDTERC20")
+    currency: CharField = CharField(source="currency.name", required=True)
     fixed_rate: BooleanField = BooleanField(default=True)
     fee_paid_by_user: BooleanField = BooleanField(default=None)
     commission_paid_by_user: BooleanField = BooleanField(default=None)
@@ -1579,19 +1584,29 @@ class SelfPaymentSerializer(BaseSerializer):
         ]
 
     def create(self, validated_data):
+        currency_name = validated_data.pop("currency").pop("name")
+        currency: Currency = get_object_or_404(Currency, name=currency_name)
+        validated_data["currency"] = currency
+
         validated_data["preliminary_transaction"] = PreliminaryTransaction.objects.create(
             shop=Shop.objects.get(id=self.context["view"].kwargs["shop_pk"]),
         )
-        validated_data["currency"] = get_object_or_404(Currency, name=validated_data["currency"])
+
+        amount = validated_data.pop("standard_amount")
+        validated_data["amount"] = amount * 10 ** currency.coin.decimals
+
+        validated_data["type"] = int(Payment.Type.PAYMENT.value)
         return super().create(validated_data)
 
 
 class SelfBaseWithdrawalSerializer(BaseSerializer):
     amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=16,
+        decimal_places=ROUND_DECIMAL,
+        source="standard_amount",
+        required=True,
     )
-    currency: CharField = CharField(required=True)
+    currency: CharField = CharField(source="currency.name", default="USDTTRC20")
     address: CharField = CharField(
         max_length=100,
         required=True,
@@ -1600,21 +1615,10 @@ class SelfBaseWithdrawalSerializer(BaseSerializer):
         max_length=64,
         required=False,
     )
-
-    id: UUIDField = UUIDField(read_only=True)
     shop: UUIDField = UUIDField(source="preliminary_transaction.shop", read_only=True)
     reference: CharField = CharField(read_only=True)
-    standard_amount: DecimalField = DecimalField(
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=ROUND_DECIMAL,
-        read_only=True,
-    )
     status: CharField = CharField(
         source="get_status_display",
-        read_only=True,
-    )
-    currency_name: CharField = CharField(
-        source="currency.name",
         read_only=True,
     )
     fee: DecimalField = DecimalField(
@@ -1637,7 +1641,6 @@ class SelfBaseWithdrawalSerializer(BaseSerializer):
             "shop",
             "reference",
             "currency",
-            "currency_name",
             "amount",
             "standard_amount",
             "address",
@@ -1655,13 +1658,17 @@ class SelfWithdrawalSerializer(SelfBaseWithdrawalSerializer):
     def create(self, validated_data):
         shop_pk = self.context["view"].kwargs.get("shop_pk")
 
-        currency: Currency = get_object_or_404(Currency, name=self.validated_data["currency"])
-        preliminary_transaction = PreliminaryTransaction.objects.create(shop_id=shop_pk)
-
+        currency_name = validated_data.pop("currency").pop("name")
+        currency: Currency = get_object_or_404(Currency, name=currency_name)
         validated_data["currency"] = currency
+
+        preliminary_transaction = PreliminaryTransaction.objects.create(shop_id=shop_pk)
         validated_data["preliminary_transaction"] = preliminary_transaction
+
         validated_data["type"] = Withdrawal.Type.WITHDRAW
-        validated_data["amount"] = validated_data.get("amount") * 10 ** currency.coin.decimals
+
+        amount = validated_data.pop("standard_amount")
+        validated_data["amount"] = amount * 10 ** currency.coin.decimals
         return super().create(validated_data)
 
 
@@ -1678,7 +1685,8 @@ class SelfAffiliateWithdrawalSerializer(SelfBaseWithdrawalSerializer):
         validated_data["currency"] = currency
         validated_data["preliminary_transaction"] = preliminary_transaction
         validated_data["type"] = Withdrawal.Type.AFFILIATE_WITHDRAW
-        validated_data["amount"] = validated_data.get("amount") * 10 ** currency.coin.decimals
+        amount = validated_data.pop("standard_amount")
+        validated_data["amount"] = amount * 10 ** currency.coin.decimals
         return super().create(validated_data)
 
 
@@ -1723,38 +1731,25 @@ class SelfConversionSerializer(BaseSerializer):
     amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
+        source="standard_amount",
         required=True,
-        write_only=True,
     )
-    currency: CharField = CharField(required=True)
-    destination_currency: CharField = CharField(required=True)
+    currency: CharField = CharField(source="currency.name", required=True)
+    destination_currency: CharField = CharField(source="destination_currency.name", required=True)
 
-    id: UUIDField = UUIDField(read_only=True)
     shop: UUIDField = UUIDField(
         source="preliminary_transaction.shop",
         read_only=True,
     )
     reference: CharField = CharField(read_only=True)
-    amount_from: DecimalField = DecimalField(
+
+    converted_amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=6,
-        source="standard_amount",
-        read_only=True,
-    )
-    currency_name_from: CharField = CharField(
-        source="currency.name",
-        read_only=True,
-    )
-    amount_to: DecimalField = DecimalField(
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=6,
+        decimal_places=ROUND_DECIMAL,
         source="standard_converted_amount",
         read_only=True,
     )
-    currency_name_to: CharField = CharField(
-        source="destination_currency.name",
-        read_only=True,
-    )
+
     status: CharField = CharField(
         source="get_status_display",
         read_only=True,
@@ -1783,12 +1778,9 @@ class SelfConversionSerializer(BaseSerializer):
             "amount",
             "currency",
             "destination_currency",
+            "converted_amount",
             "shop",
             "reference",
-            "amount_from",
-            "currency_name_from",
-            "amount_to",
-            "currency_name_to",
             "status",
             "fee",
             "commission",
@@ -1798,15 +1790,20 @@ class SelfConversionSerializer(BaseSerializer):
     def create(self, validated_data):
         shop_pk = self.context["view"].kwargs.get("shop_pk")
 
-        currency: Currency = get_object_or_404(Currency, name=validated_data["currency"])
-        destination_currency: Currency = get_object_or_404(Currency, name=validated_data["destination_currency"])
-        preliminary_transaction = PreliminaryTransaction.objects.create(shop_id=shop_pk)
-
+        currency_name = validated_data.pop("currency").pop("name")
+        currency: Currency = get_object_or_404(Currency, name=currency_name)
         validated_data["currency"] = currency
+
+        destination_currency_name = validated_data.pop("destination_currency").pop("name")
+        destination_currency: Currency = get_object_or_404(Currency, name=destination_currency_name)
         validated_data["destination_currency"] = destination_currency
+
+        preliminary_transaction = PreliminaryTransaction.objects.create(shop_id=shop_pk)
         validated_data["preliminary_transaction"] = preliminary_transaction
+
         validated_data["type"] = Conversion.Type.MANUAL_CONVERT
-        validated_data["amount"] = validated_data.get("amount") * 10 ** currency.coin.decimals
+        amount = validated_data.pop("standard_amount")
+        validated_data["amount"] = amount * 10 ** currency.coin.decimals
         return super().create(validated_data)
 
 
@@ -1950,9 +1947,13 @@ class SelfPosLinkSerializer(BaseSerializer):
 
 
 class SelfSubscriptionSerializer(BaseSerializer):
-    currency: CharField = CharField(default="USDTERC20")
-    currency_name: CharField = CharField(source="currency.name", read_only=True)
-    standard_amount: FloatField = FloatField(read_only=True)
+    amount: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        source="standard_amount",
+        required=True,
+    )
+    currency: CharField = CharField(source="currency.name", required=True)
     shop: UUIDField = UUIDField(read_only=True)
 
     class Meta:
@@ -1962,15 +1963,20 @@ class SelfSubscriptionSerializer(BaseSerializer):
             "shop",
             "interval_day",
             "currency",
-            "currency_name",
             "amount",
-            "standard_amount",
             "title",
         ]
 
     def create(self, validated_data):
         validated_data["shop"] = Shop.objects.get(id=self.context["view"].kwargs["shop_pk"])
-        validated_data["currency"] = get_object_or_404(Currency, name=validated_data["currency"])
+
+        currency_name = validated_data.pop("currency").pop("name")
+        currency: Currency = get_object_or_404(Currency, name=currency_name)
+        validated_data["currency"] = currency
+
+        amount = validated_data.pop("standard_amount")
+        validated_data["amount"] = amount * 10 ** currency.coin.decimals
+
         return super().create(validated_data)
 
 
