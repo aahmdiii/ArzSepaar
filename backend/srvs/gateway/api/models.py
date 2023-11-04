@@ -306,8 +306,8 @@ class User(AbstractUser):
         max_length=255,
         unique=True,
     )
-    phone: PhoneNumberField = PhoneNumberField(null=True)
-    allowed_ip: CharField = CharField(max_length=39, null=True)
+    phone: PhoneNumberField = PhoneNumberField(null=True, blank=True)
+    allowed_ip: CharField = CharField(max_length=39, null=True, blank=True)
     company: CharField = CharField(max_length=50, null=False, default="")
     referral_link: ForeignKey[ReferralLink] = ForeignKey(
         to="ReferralLink",
@@ -315,11 +315,12 @@ class User(AbstractUser):
         related_name="registered_users",
         db_index=True,
         null=True,
+        blank=True,
     )
-    kyc_created_at: DateTimeField[datetime] = DateTimeField(null=True)
-    kyc_pending_at: DateTimeField[datetime] = DateTimeField(null=True)
-    kyc_accepted_at: DateTimeField[datetime] = DateTimeField(null=True)
-    kyc_rejected_at: DateTimeField[datetime] = DateTimeField(null=True)
+    kyc_created_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
+    kyc_pending_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
+    kyc_accepted_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
+    kyc_rejected_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
     status: SmallIntegerField[int] = SmallIntegerField(
         choices=Status.choices,
         default=Status.NEW,
@@ -451,8 +452,9 @@ class ReferralLink(BaseAbstractModel):
         related_name="referral_links",
         db_index=True,
         null=True,
+        blank=True,
     )
-    slug: SlugField[str] = SlugField(max_length=200, unique=True, null=True)
+    slug: SlugField[str] = SlugField(max_length=200, unique=True, null=True, blank=True)
     default: BooleanField[bool] = BooleanField(default=False)
     visited_count: IntegerField = IntegerField(default=0)
     is_deleted: BooleanField[bool] = BooleanField(default=False, null=False)
@@ -514,26 +516,30 @@ class Network(BaseAbstractModel):
         on_delete=RESTRICT,
         related_name="native_network",
         null=True,
+        blank=True,
     )
     hot_wallet: TextField[str] = TextField()
-    bank_wallet: TextField[str] = TextField(null=True)
+    bank_wallet: TextField[str] = TextField(null=True, blank=True)
     bank_balance: DecimalField[Decimal] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
         null=True,
+        blank=True,
     )
     delegate_amount: DecimalField[Decimal] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
         null=True,
+        blank=True,
     )
     token_standard: TextField[str] = TextField(
         unique=True,
         max_length=10,
         null=True,
+        blank=True,
     )
     api: TextField[str] = TextField()
-    explorer_url: TextField[str] = TextField(null=True)
+    explorer_url: TextField[str] = TextField(null=True, blank=True)
     min_confirmation: SmallIntegerField[str] = SmallIntegerField(default=10)
 
     objects = NetworkManager()
@@ -747,7 +753,7 @@ class Shop(BaseAbstractModel):
     )
     active: BooleanField[bool] = BooleanField(default=True)
     default: BooleanField[bool] = BooleanField(default=False)
-    webhook_url: URLField[str] = URLField(null=True)
+    webhook_url: URLField[str] = URLField(null=True, blank=True)
     underpaid_threshold: DecimalField[Decimal] = DecimalField(
         max_digits=PERCENTAGE_MAX_DIGITS,
         decimal_places=PERCENTAGE_DECIMAL_PLACES,
@@ -1358,6 +1364,7 @@ class ShopCurrency(BaseAbstractModel):
 class PreliminaryTransaction(BaseAbstractModel):
     reference: TextField[str] = TextField(
         null=True,
+        blank=True,
         default=random_reference,
     )
 
@@ -1408,8 +1415,8 @@ class Invoice(PreliminaryTransaction):
         choices=Method.choices,
     )
     fixed_rate: BooleanField[bool] = BooleanField(default=True)
-    fee_paid_by_user: BooleanField[bool] = BooleanField(null=True)
-    commission_paid_by_user: BooleanField[bool] = BooleanField(null=True)
+    fee_paid_by_user: BooleanField[bool] = BooleanField(null=True, blank=True)
+    commission_paid_by_user: BooleanField[bool] = BooleanField(null=True, blank=True)
 
     objects = InvoiceManager()
 
@@ -1522,6 +1529,7 @@ class Subscription(PreliminaryTransaction):
 class MassWithdrawal(PreliminaryTransaction):
     validated_at: DateTimeField[datetime] = DateTimeField(
         null=True,
+        blank=True,
     )
 
     @property
@@ -1535,7 +1543,7 @@ class SubscriptionCustomer(BaseAbstractModel):
         to=Subscription,
         on_delete=RESTRICT,
     )
-    sent_at: DateTimeField[datetime] = DateTimeField(null=True)
+    sent_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
 
     objects = SubscriptionCustomerManager()
 
@@ -1567,6 +1575,7 @@ class TransactionRequest(BaseAbstractModel):
 
     reference: TextField[str] = TextField(
         null=True,
+        blank=True,
         default=random_reference,
     )
     order_id: TextField[str] = TextField(
@@ -1750,12 +1759,12 @@ class TransactionRequest(BaseAbstractModel):
 class Wallet(BaseAbstractModel):
     private_key: TextField = TextField(max_length=512)
     address: TextField = TextField(db_index=True, max_length=128)
-    memo: TextField = TextField(db_index=True, max_length=64, null=True)
+    memo: TextField = TextField(db_index=True, max_length=64, null=True, blank=True)
     network: ForeignKey[Network] = ForeignKey(
         to=Network,
         on_delete=RESTRICT,
     )
-    read_at: DateField[datetime] = DateTimeField(null=True)
+    read_at: DateField[datetime] = DateTimeField(null=True, blank=True)
 
 
 class Payment(TransactionRequest):
@@ -1769,11 +1778,12 @@ class Payment(TransactionRequest):
     fixed_rate: BooleanField[bool] = BooleanField(default=True)
     fee_paid_by_user: BooleanField[bool] = BooleanField(default=False)
     commission_paid_by_user: BooleanField[bool] = BooleanField(default=False)
-    due_date: DateTimeField[datetime] = DateTimeField(null=True)
+    due_date: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
     rate: DecimalField[Decimal] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
         null=True,
+        blank=True,
     )
     underpaid_threshold: DecimalField[Decimal] = DecimalField(
         max_digits=PERCENTAGE_MAX_DIGITS,
@@ -1789,10 +1799,10 @@ class Payment(TransactionRequest):
         choices=Type.choices,
         db_index=True,
     )
-    donation_name: CharField = CharField(max_length=64, null=True)
-    donation_email: CharField = CharField(max_length=128, null=True)
-    donation_phone: CharField = CharField(max_length=64, null=True)
-    donation_social_link: CharField = CharField(max_length=256, null=True)
+    donation_name: CharField = CharField(max_length=64, null=True, blank=True)
+    donation_email: CharField = CharField(max_length=128, null=True, blank=True)
+    donation_phone: CharField = CharField(max_length=64, null=True, blank=True)
+    donation_social_link: CharField = CharField(max_length=256, null=True, blank=True)
 
     wallet: ForeignKey[Wallet] = ForeignKey(
         to=Wallet,
@@ -1804,6 +1814,7 @@ class Payment(TransactionRequest):
         to=SubscriptionCustomer,
         on_delete=RESTRICT,
         null=True,
+        blank=True,
         related_name="payments",
     )
 
@@ -2435,8 +2446,8 @@ class Withdrawal(TransactionRequest):
     address: TextField[str] = TextField(unique=False, db_index=True, null=False, blank=False)
     external_reference: TextField[str] = TextField(null=True, blank=True)
     note: TextField[str] = TextField(null=True, blank=True)
-    transaction_hash: TextField[str] = TextField(unique=True, null=True)
-    accepted_at: DateTimeField[datetime] = DateTimeField(null=True)
+    transaction_hash: TextField[str] = TextField(unique=True, null=True, blank=True)
+    accepted_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
     type: SmallIntegerField[int] = SmallIntegerField(
         choices=Type.choices,
         db_index=True,
@@ -2888,8 +2899,8 @@ class Transaction(BaseAbstractModel):
     type: SmallIntegerField[int] = SmallIntegerField(
         choices=Type.choices,
     )
-    height: BigIntegerField[int] = BigIntegerField(null=True)
-    fee: BigIntegerField[int] = BigIntegerField(null=True)
+    height: BigIntegerField[int] = BigIntegerField(null=True, blank=True)
+    fee: BigIntegerField[int] = BigIntegerField(null=True, blank=True)
 
     @property
     def dust(self) -> bool:
@@ -3102,6 +3113,7 @@ class InternalTransaction(BaseAbstractModel):
         on_delete=RESTRICT,
         db_index=True,
         null=True,
+        blank=True,
         related_name="internal_transactions",
     )
     shop: ForeignKey[Shop] = ForeignKey(
@@ -3110,6 +3122,7 @@ class InternalTransaction(BaseAbstractModel):
         related_name="shops",
         db_index=True,
         null=True,
+        blank=True,
     )
     currency: ForeignKey[Currency] = ForeignKey(
         to=Currency,
@@ -3275,6 +3288,7 @@ class Hook(BaseAbstractModel):
         related_name="hooks",
         db_index=True,
         null=True,
+        blank=True,
     )
     webhook_url: URLField[str] = URLField()
     status: IntegerField = IntegerField()
