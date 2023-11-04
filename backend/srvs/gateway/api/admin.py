@@ -31,7 +31,9 @@ from backend.srvs.gateway.api.models import (
     ReferralLink,
     Shop,
     ShopCurrency,
+    ShopIP,
     ShopToken,
+    ShopWallet,
     Transaction,
     User,
     Withdrawal,
@@ -789,4 +791,28 @@ class HookAdmin(admin.ModelAdmin):
     )
     list_filter = ("status",)
     search_fields = ("webhook_url",)
+    ordering = ("created_at",)
+
+
+@admin.register(ShopIP)
+class ShopIPAdmin(admin.ModelAdmin):
+    list_display = (
+        "shop",
+        "address",
+        "status",
+    )
+    list_filter = ("shop",)
+    search_fields = ("address", "shop")
+    ordering = ("created_at",)
+
+
+@admin.register(ShopWallet)
+class ShopWalletAdmin(admin.ModelAdmin):
+    list_display = (
+        "shop",
+        "address",
+        "status",
+    )
+    list_filter = ("shop",)
+    search_fields = ("address", "shop")
     ordering = ("created_at",)
