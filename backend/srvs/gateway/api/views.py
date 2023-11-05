@@ -985,6 +985,35 @@ class SelfShopViewSet(
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
             return Member.objects.filter(shop=shop)
 
+    class SelfInvoicesViewSet(
+        CreateModelMixin,
+        RetrieveModelMixin,
+        ListModelMixin,
+        GenericViewSet,
+    ):
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
+        queryset = Invoice.objects.all()
+        throttle_scope = "self"
+        serializer_class = SelfInvoiceSerializer
+        filter_backends = [OrderingFilter, DjangoFilterBackend]
+        filterset_fields = {
+            "reference": ["icontains"],
+            "order_id": ["icontains"],
+            "created_at": ["gt", "lt"],
+        }
+        ordering_fields = ["created_at"]
+
+        def get_authenticators(self):
+            authentication_classes = self.authentication_classes.copy()
+            authentication_classes.append(ShopTokenAuthentication)
+            return [auth() for auth in authentication_classes]
+
+        def get_queryset(self) -> QuerySet:
+            user: User = User.objects.get(id=self.request.user.id)
+            shop_id = self.kwargs["shop_pk"]
+            shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
+            return Invoice.objects.filter(shop=shop)
+
     class SelfDonationLinkViewSet(
         CreateModelMixin,
         RetrieveModelMixin,
@@ -999,11 +1028,6 @@ class SelfShopViewSet(
         filterset_fields = {
             "created_at": ["gt", "lt"],
         }
-
-        def get_authenticators(self):
-            authentication_classes = self.authentication_classes
-            authentication_classes.append(ShopTokenAuthentication)
-            return [auth() for auth in authentication_classes]
 
         def get_queryset(self) -> QuerySet:
             user: User = User.objects.get(id=self.request.user.id)
@@ -1025,11 +1049,6 @@ class SelfShopViewSet(
         filterset_fields = {
             "created_at": ["gt", "lt"],
         }
-
-        def get_authenticators(self):
-            authentication_classes = self.authentication_classes
-            authentication_classes.append(ShopTokenAuthentication)
-            return [auth() for auth in authentication_classes]
 
         def get_queryset(self) -> QuerySet:
             user: User = User.objects.get(id=self.request.user.id)
@@ -1053,7 +1072,7 @@ class SelfShopViewSet(
         }
 
         def get_authenticators(self):
-            authentication_classes = self.authentication_classes
+            authentication_classes = self.authentication_classes.copy()
             authentication_classes.append(ShopTokenAuthentication)
             return [auth() for auth in authentication_classes]
 
@@ -1081,6 +1100,36 @@ class SelfShopViewSet(
             subscription_customer.save()
             result_serializer = SelfInviteSubscriptionCustomerSerializer(instance=subscription_customer)
             return Response(status=HTTP_201_CREATED, data=result_serializer.data)
+
+    class SelfMassWithdrawalViewSet(
+        CreateModelMixin,
+        RetrieveModelMixin,
+        ListModelMixin,
+        GenericViewSet,
+    ):
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
+        queryset = MassWithdrawal.objects.all()
+        throttle_scope = "self"
+        serializer_class = SelfMassWithdrawalSerializer
+        filter_backends = [OrderingFilter, DjangoFilterBackend]
+        filterset_fields = {
+            "reference": ["icontains"],
+            "created_at": ["gt", "lt"],
+        }
+        ordering_fields = ["created_at"]
+
+        def get_permissions(self) -> list[BasePermission]:
+            permission_classes: list = self.permission_classes.copy()
+            if self.action == "create":
+                permission_classes += [WithKYCPermission, WithOTPPermission, IsIPValidPermission]
+
+            return [permission() for permission in permission_classes]
+
+        def get_queryset(self) -> QuerySet:
+            user: User = User.objects.get(id=self.request.user.id)
+            shop_id = self.kwargs["shop_pk"]
+            shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
+            return MassWithdrawal.objects.filter(shop=shop)
 
     class SelfDailyCurrenciesDepositViewSet(ListModelMixin, GenericViewSet):
         permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
@@ -1202,7 +1251,7 @@ class SelfShopViewSet(
         ordering_fields = ["created_at"]
 
         def get_authenticators(self):
-            authentication_classes = self.authentication_classes
+            authentication_classes = self.authentication_classes.copy()
             authentication_classes.append(ShopTokenAuthentication)
             return [auth() for auth in authentication_classes]
 
@@ -1211,30 +1260,6 @@ class SelfShopViewSet(
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
             return Payment.objects.filter(preliminary_transaction__shop=shop)
-
-    class SelfInvoicesViewSet(CreateModelMixin, ListModelMixin, RetrieveModelMixin, GenericViewSet):
-        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
-        queryset = Invoice.objects.all()
-        throttle_scope = "self"
-        serializer_class = SelfInvoiceSerializer
-        filter_backends = [OrderingFilter, DjangoFilterBackend]
-        filterset_fields = {
-            "reference": ["icontains"],
-            "order_id": ["icontains"],
-            "created_at": ["gt", "lt"],
-        }
-        ordering_fields = ["created_at"]
-
-        def get_authenticators(self):
-            authentication_classes = self.authentication_classes
-            authentication_classes.append(ShopTokenAuthentication)
-            return [auth() for auth in authentication_classes]
-
-        def get_queryset(self) -> QuerySet:
-            user: User = User.objects.get(id=self.request.user.id)
-            shop_id = self.kwargs["shop_pk"]
-            shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
-            return Invoice.objects.filter(shop=shop)
 
     class SelfConversionsViewSet(CreateModelMixin, ListModelMixin, GenericViewSet):
         permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
@@ -1315,36 +1340,6 @@ class SelfShopViewSet(
                 preliminary_transaction__shop=shop,
                 type=Withdrawal.Type.AFFILIATE_WITHDRAW,
             )
-
-    class SelfMassWithdrawalViewSet(
-        CreateModelMixin,
-        RetrieveModelMixin,
-        ListModelMixin,
-        GenericViewSet,
-    ):
-        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
-        queryset = MassWithdrawal.objects.all()
-        throttle_scope = "self"
-        serializer_class = SelfMassWithdrawalSerializer
-        filter_backends = [OrderingFilter, DjangoFilterBackend]
-        filterset_fields = {
-            "reference": ["icontains"],
-            "created_at": ["gt", "lt"],
-        }
-        ordering_fields = ["created_at"]
-
-        def get_permissions(self) -> list[BasePermission]:
-            permission_classes: list = self.permission_classes.copy()
-            if self.action == "create":
-                permission_classes += [WithKYCPermission, WithOTPPermission, IsIPValidPermission]
-
-            return [permission() for permission in permission_classes]
-
-        def get_queryset(self) -> QuerySet:
-            user: User = User.objects.get(id=self.request.user.id)
-            shop_id = self.kwargs["shop_pk"]
-            shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
-            return MassWithdrawal.objects.filter(shop=shop)
 
     class SelfReferralLinkViewSet(
         CreateModelMixin,
