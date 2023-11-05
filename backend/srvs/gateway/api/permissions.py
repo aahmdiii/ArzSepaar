@@ -27,7 +27,11 @@ from backend.srvs.gateway.api.models import (
     Subscription,
     User,
 )
-from backend.srvs.gateway.api.settings import ALLOWED_IP_LIST, OTP_REQUIRED
+from backend.srvs.gateway.api.settings import (
+    ALLOWED_IP_LIST,
+    IP_REQUIRED,
+    OTP_REQUIRED,
+)
 
 
 class WithPasswordPermission(BasePermission):
@@ -156,6 +160,9 @@ class IsIPValidPermission(BasePermission):
     message = "This action needs a valid ip address. Invalid IP."
 
     def has_permission(self, request: Request, view: APIView) -> bool:
+        if not IP_REQUIRED:
+            return True
+
         shop_id = view.kwargs.get("shop_pk")
         shop: Shop = get_object_or_404(Shop, pk=shop_id)
 

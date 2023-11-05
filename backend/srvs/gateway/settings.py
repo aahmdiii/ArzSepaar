@@ -278,7 +278,8 @@ API = {
     "MIN_CONVERTABLE_AMOUNT": env.int("MIN_CONVERTABLE_AMOUNT", 30),
     "MIN_BANK_DEPOSIT_AMOUNT": env.int("MIN_BANK_DEPOSIT_AMOUNT", 10),
     "MAX_NUM_SHOPS": env.int("MAX_NUM_SHOPS", 10),
-    "OTP_REQUIRED": env.bool("OTP_REQUIRED", False),
+    "OTP_REQUIRED": env.bool("OTP_REQUIRED", True),
+    "IP_REQUIRED": env.bool("IP_REQUIRED", True),
 }
 
 AUTH = {
