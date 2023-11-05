@@ -42,8 +42,6 @@ from backend.srvs.gateway.api.authentication import (
     TestEnvironmentAuthentication,
 )
 from backend.srvs.gateway.api.exceptions import (
-    DisabledCoin,
-    Duplicate,
     EmptyPayment,
     InsufficientNativeCurrency,
     InvalidCurrency,
@@ -568,36 +566,13 @@ class PublicInvoiceViewSet(RetrieveModelMixin, GenericViewSet):
         methods=["post"],
         detail=True,
         serializer_class=PublicInvoiceGeneratePaymentSerializer,
-        url_path="generate-invoice-payment",
+        url_path="generate-payment",
     )
-    def generate_invoice_payment(self, request: Request, pk=None) -> Response:
-        invoice = get_object_or_404(Invoice, pk=pk)
-
-        serializer = PublicInvoiceGeneratePaymentSerializer(data=request.data)
-        serializer.context["invoice"] = invoice
+    def generate_payment(self, request: Request, pk=None) -> Response:
+        invoice = self.get_object()
+        serializer = self.serializer_class(data=request.data, context={"invoice": invoice})
         serializer.is_valid(raise_exception=True)
-        validated_data = serializer.validated_data
-        currency: Currency = get_object_or_404(Currency, name=validated_data["currency"])
-
-        if hasattr(invoice, "payment"):
-            raise Duplicate("duplicate payment, please create another invoice")
-
-        if currency.disable:
-            raise DisabledCoin(
-                "selected currency is disable please select another coin",
-            )
-
-        wallet = currency.network.get_wallet()
-
-        payment = Payment(
-            preliminary_transaction=invoice,
-            currency=currency,
-            wallet=wallet,
-            type=Payment.Type.INVOICE_PAYMENT,
-        )
-        payment.save()
-
-        serializer = PublicInvoiceGeneratePaymentSerializer(instance=payment)
+        serializer.save()
         return Response(serializer.data)
 
 
@@ -694,35 +669,13 @@ class PublicDonationLinkViewSet(RetrieveModelMixin, GenericViewSet):
         methods=["post"],
         detail=True,
         serializer_class=PublicGenerateDonationPayment,
-        url_path="generate-donation-payment",
+        url_path="generate-payment",
     )
-    def generate_donation_payment(self, request: Request, pk=None) -> Response:
-        serializer = PublicGenerateDonationPayment(data=request.data)
+    def generate_payment(self, request: Request, pk=None) -> Response:
+        donation = self.get_object()
+        serializer = self.serializer_class(data=request.data, context={"donation": donation})
         serializer.is_valid(raise_exception=True)
-        validated_data = serializer.validated_data
-        currency: Currency = get_object_or_404(Currency, name=validated_data["currency"])
-        donation_link: DonationLink = get_object_or_404(DonationLink, pk=pk)
-
-        if currency.disable:
-            raise DisabledCoin(
-                "selected currency is disable please select another coin",
-            )
-        wallet = currency.network.get_wallet()
-
-        payment = Payment(
-            preliminary_transaction=donation_link,
-            currency=currency,
-            wallet=wallet,
-            type=Payment.Type.DONATION_PAYMENT,
-            amount=int(validated_data["amount"] * 10 ** currency.coin.decimals),
-            donation_name=validated_data.get("name"),
-            donation_email=validated_data.get("email"),
-            donation_phone=validated_data.get("phone"),
-            donation_social_link=validated_data.get("social_link"),
-        )
-        payment.save()
-
-        serializer = PublicGenerateDonationPayment(instance=payment)
+        serializer.save()
         return Response(serializer.data)
 
 
@@ -738,28 +691,10 @@ class PublicPosLinkViewSet(RetrieveModelMixin, GenericViewSet):
         url_path="generate-payment",
     )
     def generate_payment(self, request: Request, pk=None) -> Response:
-        serializer = PublicGeneratePosPayment(data=request.data)
+        pos_link = self.get_object()
+        serializer = self.serializer_class(data=request.data, context={"pos_link": pos_link})
         serializer.is_valid(raise_exception=True)
-        validated_data = serializer.validated_data
-        currency: Currency = get_object_or_404(Currency, name=validated_data["currency"]["name"])
-        pos_link: PosLink = get_object_or_404(self.get_queryset(), pk=pk)
-
-        if currency.disable:
-            raise DisabledCoin(
-                "selected currency is disable please select another coin",
-            )
-        wallet = currency.network.get_wallet()
-
-        payment = Payment(
-            preliminary_transaction=pos_link,
-            currency=currency,
-            wallet=wallet,
-            type=Payment.Type.DONATION_PAYMENT,
-            amount=int(validated_data["standard_amount"] * 10 ** currency.coin.decimals),
-        )
-        payment.save()
-
-        serializer = PublicGeneratePosPayment(instance=payment)
+        serializer.save()
         return Response(serializer.data)
 
 
@@ -772,34 +707,13 @@ class PublicSubscriptionCustomerViewSet(RetrieveModelMixin, GenericViewSet):
         methods=["post"],
         detail=True,
         serializer_class=PublicGenerateSubscriptionCustomerPayment,
-        url_path="generate-subscription-customer-payment",
+        url_path="generate-payment",
     )
-    def generate_subscription_customer_payment(self, request: Request, pk=None) -> Response:
-        serializer = PublicGenerateSubscriptionCustomerPayment(data=request.data)
+    def generate_payment(self, request: Request, pk=None) -> Response:
+        subscription_customer = self.get_object()
+        serializer = self.serializer_class(data=request.data, context={"subscription_customer": subscription_customer})
         serializer.is_valid(raise_exception=True)
-        validated_data = serializer.validated_data
-        currency: Currency = get_object_or_404(Currency, name=validated_data["currency"]["name"])
-        subscription_customer: SubscriptionCustomer = get_object_or_404(SubscriptionCustomer, pk=pk)
-
-        if currency.disable:
-            raise DisabledCoin(
-                "selected currency is disable please select another coin",
-            )
-        wallet = currency.network.get_wallet()
-        payment = Payment(
-            preliminary_transaction=subscription_customer.subscription,
-            currency=currency,
-            wallet=wallet,
-            type=Payment.Type.DONATION_PAYMENT,
-            donation_name=validated_data.get("name"),
-            donation_email=validated_data.get("email"),
-            donation_phone=validated_data.get("phone"),
-            donation_social_link=validated_data.get("social_link"),
-            subscription_customer=subscription_customer,
-        )
-        payment.save()
-
-        serializer = PublicGenerateSubscriptionCustomerPayment(instance=payment)
+        serializer.save()
         return Response(serializer.data)
 
 
@@ -1151,16 +1065,15 @@ class SelfShopViewSet(
 
         @action(
             methods=["post"],
-            url_path="invite_subscription_customer",
+            url_path="invite-customer",
             detail=True,
             serializer_class=SelfInviteSubscriptionCustomerSerializer,
         )
-        def invite_subscription_customer(self, request: Request, pk=None) -> Response:
+        def invite_customer(self, request: Request, pk=None, *args, **kwargs) -> Response:
             serializer = SelfInviteSubscriptionCustomerSerializer(data=request.data)
             serializer.is_valid(raise_exception=True)
             validated_data = serializer.validated_data
             subscription: Subscription = get_object_or_404(self.get_queryset(), pk=pk)
-
             subscription_customer = SubscriptionCustomer(
                 email=validated_data["email"],
                 subscription=subscription,

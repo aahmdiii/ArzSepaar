@@ -31,7 +31,11 @@ from rest_framework.serializers import (
 )
 from rest_framework.validators import UniqueValidator
 
-from backend.srvs.gateway.api.exceptions import UserDoesNotExist
+from backend.srvs.gateway.api.exceptions import (
+    DisabledCoin,
+    Duplicate,
+    UserDoesNotExist,
+)
 from backend.srvs.gateway.api.models import (
     Block,
     Coin,
@@ -87,7 +91,7 @@ class BaseSerializer(ModelSerializer):
         ]
 
 
-class BaseInvoiceSerializer(Serializer):
+class BaseInvoiceSerializer(BaseSerializer):
     id: UUIDField = UUIDField(read_only=True)
     reference: CharField = CharField(read_only=True)
     order_id: CharField = CharField(read_only=True)
@@ -99,6 +103,9 @@ class BaseInvoiceSerializer(Serializer):
         decimal_places=ROUND_DECIMAL,
     )
     currency: CharField = CharField(source="currency.name")
+
+    class Meta:
+        model = Invoice
 
 
 class WithOTPSerializer(ModelSerializer):
@@ -1004,16 +1011,27 @@ class PublicInvoiceSerializer(BaseInvoiceSerializer):
     )
     shop_currencies = SerializerMethodField()
 
+    class Meta(BaseInvoiceSerializer.Meta):
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "id",
+            "reference",
+            "order_id",
+            "order_description",
+            "amount",
+            "currency",
+            "shop_name",
+            "shop_active",
+            "shop_currencies",
+        ]
+
     @staticmethod
     def get_shop_currencies(obj: Invoice):
         return PublicShopCurrencySerializer(obj.shop.shopcurrency_set.filter(active=True).all(), many=True).data
 
 
-class PublicInvoiceGeneratePaymentSerializer(Serializer):
-    currency: PrimaryKeyRelatedField = PrimaryKeyRelatedField(
-        queryset=Currency.objects.all(),
-        write_only=True,
-    )
+class PublicInvoiceGeneratePaymentSerializer(BaseSerializer):
+    currency: CharField = CharField()
 
     reference: CharField = CharField(read_only=True)
     order_id: CharField = CharField(read_only=True)
@@ -1041,9 +1059,11 @@ class PublicInvoiceGeneratePaymentSerializer(Serializer):
     class Meta:
         model = Payment
         fields = [
+            *BaseSerializer.Meta.fields,
             "id",
             "address",
             "reference",
+            "currency",
             "order_id",
             "order_description",
             "status",
@@ -1054,14 +1074,33 @@ class PublicInvoiceGeneratePaymentSerializer(Serializer):
             "due_date",
         ]
 
+    def validate(self, data):
+        invoice = self.context["invoice"]
 
-class PublicGenerateDonationPayment(Serializer):
+        currency: Currency = get_object_or_404(Currency, name=data["currency"])
+        if currency.disable:
+            raise DisabledCoin(
+                "selected currency is disable please select another coin",
+            )
+
+        payments = Payment.objects.filter(preliminary_transaction=invoice)
+        if payments.exists():
+            raise Duplicate("duplicate payment, please create another invoice")
+
+        data["preliminary_transaction"] = invoice
+        data["currency"] = currency
+        data["type"] = Payment.Type.INVOICE_PAYMENT
+
+        return data
+
+
+class PublicGenerateDonationPayment(BaseSerializer):
     amount: DecimalField = DecimalField(
         decimal_places=ROUND_DECIMAL,
         max_digits=CRYPTO_MAX_DIGITS,
     )
 
-    currency: CharField = CharField(default="USDTERC20", write_only=True)
+    currency: CharField = CharField(required=False)
     name: CharField = CharField(required=False, write_only=True)
     email: CharField = CharField(required=False, write_only=True)
     phone: CharField = CharField(required=False, write_only=True)
@@ -1092,11 +1131,17 @@ class PublicGenerateDonationPayment(Serializer):
     class Meta:
         model = Payment
         fields = [
+            *BaseSerializer.Meta.fields,
             "id",
             "address",
             "reference",
             "order_id",
             "order_description",
+            "currency",
+            "name",
+            "email",
+            "phone",
+            "social_link",
             "status",
             "coin_code",
             "network_name",
@@ -1106,15 +1151,32 @@ class PublicGenerateDonationPayment(Serializer):
             "due_date",
         ]
 
+    def validate(self, data):
+        donation = self.context["donation"]
+        currency_name = data.get("currency")
+        if currency_name is None:
+            currency_name = "USDTERC20"
 
-class PublicGeneratePosPayment(Serializer):
+        currency: Currency = get_object_or_404(Currency, name=currency_name)
+        if currency.disable:
+            raise DisabledCoin(
+                "selected currency is disable please select another coin",
+            )
+
+        data["preliminary_transaction"] = donation
+        data["currency"] = currency
+        data["type"] = Payment.Type.DONATION_PAYMENT
+        data["amount"] = data["amount"] * 10 ** currency.coin.decimals
+
+        return data
+
+
+class PublicGeneratePosPayment(BaseSerializer):
     amount: DecimalField = DecimalField(
         decimal_places=ROUND_DECIMAL,
         max_digits=CRYPTO_MAX_DIGITS,
-        source="standard_amount",
     )
-
-    currency: CharField = CharField(required=True, source="currency.name")
+    currency: CharField = CharField()
 
     reference: CharField = CharField(read_only=True)
     status: CharField = CharField(
@@ -1127,27 +1189,51 @@ class PublicGeneratePosPayment(Serializer):
         max_digits=CRYPTO_MAX_DIGITS,
         read_only=True,
     )
+    standard_amount: DecimalField = DecimalField(
+        decimal_places=ROUND_DECIMAL,
+        max_digits=CRYPTO_MAX_DIGITS,
+        read_only=True,
+    )
     address: CharField = CharField(source="wallet.address", read_only=True)
 
     class Meta:
         model = Payment
         fields = [
+            *BaseSerializer.Meta.fields,
             "id",
             "address",
+            "currency",
             "reference",
             "status",
             "amount",
+            "standard_amount",
             "fee",
             "due_date",
         ]
 
+    def validate(self, data):
+        pos_link = self.context["pos_link"]
 
-class PublicGenerateSubscriptionCustomerPayment(Serializer):
+        currency: Currency = get_object_or_404(Currency, name=data["currency"])
+        if currency.disable:
+            raise DisabledCoin(
+                "selected currency is disable please select another coin",
+            )
+
+        data["preliminary_transaction"] = pos_link
+        data["currency"] = currency
+        data["type"] = Payment.Type.POS_PAYMENT
+        data["amount"] = data["amount"] * 10 ** currency.coin.decimals
+
+        return data
+
+
+class PublicGenerateSubscriptionCustomerPayment(BaseSerializer):
     amount: FloatField = FloatField(
         source="standard_amount",
         read_only=True,
     )
-    currency: CharField = CharField(default="USDTERC20", source="currency.name")
+    currency: CharField = CharField(required=False)
     reference: CharField = CharField(read_only=True)
     status: CharField = CharField(
         source="get_status_display",
@@ -1163,22 +1249,43 @@ class PublicGenerateSubscriptionCustomerPayment(Serializer):
     )
     address: CharField = CharField(source="wallet.address", read_only=True)
     email: CharField = CharField(source="subscription_customer.email", read_only=True)
-    subscription: CharField = CharField(source="subscription_customer.subscription", read_only=True)
+    subscription: UUIDField = UUIDField(source="subscription_customer.subscription.id", read_only=True)
 
     class Meta:
         model = Payment
         fields = [
+            *BaseSerializer.Meta.fields,
             "id",
             "address",
             "reference",
             "status",
             "coin",
             "network",
+            "currency",
             "amount",
             "fee",
             "email",
             "subscription",
         ]
+
+    def validate(self, data):
+        subscription_customer = self.context["subscription_customer"]
+        currency_name = data.get("currency")
+        if currency_name is None:
+            currency_name = "USDTERC20"
+
+        currency: Currency = get_object_or_404(Currency, name=currency_name)
+        if currency.disable:
+            raise DisabledCoin(
+                "selected currency is disable please select another coin",
+            )
+
+        data["preliminary_transaction"] = subscription_customer.subscription
+        data["subscription_customer"] = subscription_customer
+        data["currency"] = currency
+        data["type"] = Payment.Type.SUBSCRIBE_PAYMENT
+
+        return data
 
 
 class PublicPaymentSerializer(BaseSerializer):
