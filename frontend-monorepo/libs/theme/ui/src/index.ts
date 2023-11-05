@@ -22,6 +22,7 @@ import ActionsTable from './lib/actions-table';
 import Back from './lib/back';
 import Charts from './lib/charts';
 import WarningContainer from './lib/warning-container'
+import ZionDrawer from './lib/zion-drawer';
 import CurrencyInfo from './constant/currency-info';
 export {
   MuiTheme,
@@ -48,5 +49,6 @@ export {
   Back,
   Charts,
   WarningContainer,
+  ZionDrawer,
   CurrencyInfo
 };

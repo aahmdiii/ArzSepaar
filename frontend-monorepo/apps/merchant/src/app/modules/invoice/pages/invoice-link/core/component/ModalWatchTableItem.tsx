@@ -4,14 +4,8 @@ import Typography from '@mui/material/Typography';
 import {ZionModal} from '@new-zion/theme-ui';
 import {useTranslation} from 'react-i18next';
 import moment from 'moment';
-import {IInvoiceListDto} from '@merchant/app/modules/invoice/core/model';
+import {IInvoiceListDto, IModalWatchTableItem} from '@merchant/app/modules/invoice/core/model';
 import {fieldOrder, titles} from '@merchant/app/modules/invoice/core/constant';
-
-export interface IModalWatchTableItem {
-  itemsModal: IInvoiceListDto,
-  setIsOpen: (event: boolean) => void,
-  isOpen: boolean
-}
 
 const ModalWatchTableItem:FC<IModalWatchTableItem> = ({ itemsModal, isOpen, setIsOpen }) => {
   const { t } = useTranslation();
@@ -32,8 +26,7 @@ const ModalWatchTableItem:FC<IModalWatchTableItem> = ({ itemsModal, isOpen, setI
         <Box display="flex" flexDirection="column" gap={2}>
           {fieldOrder.map((item) => (
             <Typography>
-              {/* @ts-ignore*/}
-              {t(titles[item])}
+              {t(titles[item] as string)}
               :
               &nbsp;
             </Typography>

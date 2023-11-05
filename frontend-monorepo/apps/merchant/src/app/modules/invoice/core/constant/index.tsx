@@ -3,7 +3,7 @@ import BtcIcon from '@new-zion/assets/svg/btc.svg';
 import EthIcon from '@new-zion/assets/svg/eth.svg';
 import React, {ReactNode} from 'react';
 
-export const headerTable:IHeaderCell[] = [
+export const headerInvoiceTableTable:IHeaderCell[] = [
   {
     id: '1',
     label: 'global.reference',
@@ -31,6 +31,28 @@ export const headerTable:IHeaderCell[] = [
   },
   {
     id: '6',
+    label: 'global.action',
+    textAlign: 'center',
+  },
+];
+export const headerInvoiceTableTableMobile:IHeaderCell[] = [
+  {
+    id: 'reference',
+    label: 'global.reference',
+    textAlign: 'left',
+  },
+  {
+    id: 'amount',
+    label: 'global.amount',
+    textAlign: 'center',
+  },
+  {
+    id: 'createdAt',
+    label: 'global.createdAt',
+    textAlign: 'center',
+  },
+  {
+    id: 'action',
     label: 'global.action',
     textAlign: 'center',
   },
@@ -113,7 +135,11 @@ export const fieldOrder = [
 ];
 
 
-export const titles = {
+export interface ITitles {
+  [key:string] : string
+}
+
+export const titles: ITitles = {
   id: 'Payment Id',
   standard_amount: 'Original Price',
   created_at: 'Created At',

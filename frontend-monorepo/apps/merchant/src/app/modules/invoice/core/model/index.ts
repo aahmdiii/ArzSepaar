@@ -2,7 +2,7 @@ export interface IInvoiceListDto {
   amount: string,
   commission_paid_by_user: null | string,
   created_at: string,
-  currency_name: string,
+  currency: string,
   fee_paid_by_user: null | string,
   fixed_rate: boolean,
   id: string,
@@ -21,4 +21,18 @@ export interface IResponse {
 export type Generate = {
   id: string | undefined,
   payload: any
+}
+
+
+export interface ITableInvoiceLink {
+  invoiceList: IInvoiceListDto[],
+  setIsOpen: (event: boolean) => void,
+  setInformationModal: (row: IInvoiceListDto) => void,
+  isLoading: boolean
+}
+
+export interface IModalWatchTableItem {
+  itemsModal: IInvoiceListDto,
+  setIsOpen: (event: boolean) => void,
+  isOpen: boolean
 }

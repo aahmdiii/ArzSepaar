@@ -1,28 +1,55 @@
-import React, {FC, useState} from 'react';
-import {TableList} from '@new-zion/theme-ui';
+import React, {FC} from 'react';
+import {TableList, TableRowsLoader} from '@new-zion/theme-ui';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import {
+  colorStatus,
   conversionsListHeaderTable,
-  transactionsConversionsListItem
+  conversionsListHeaderTableMobile, iconStatus
 } from '@merchant/app/modules/transactions/core/constant';
+import moment from 'moment';
+import Typography from '@mui/material/Typography';
+import {ITableConversionsProps} from '@merchant/app/modules/transactions/core/model';
+import useTheme from '@mui/material/styles/useTheme';
+import useMediaQuery from '@mui/material/useMediaQuery';
 
+const TableConversions:FC<ITableConversionsProps> = ({ conversionsList, isLoading }) => {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('lg'));
+  const isDesktopMini = useMediaQuery(theme.breakpoints.down('xl'));
+  const dataHeaderConversionTable = () => {
+    if (isMobile && isDesktopMini) {
+      return conversionsListHeaderTableMobile;
+    }
+    return conversionsListHeaderTable;
+  };
 
-const TableConversions:FC = () => {
   return (
-    <TableList headerCells={conversionsListHeaderTable}>
-      {transactionsConversionsListItem.map((row,index) => (
-        <TableRow key={index}>
-          <TableCell align="center">
-            {row.reference__icontains}
-          </TableCell>
-          <TableCell align="center">{row.amountFrom}</TableCell>
-          <TableCell align="center">{row.amountTo}</TableCell>
-          <TableCell align="center">{row.createdAt}</TableCell>
-          <TableCell align="center">{row.lastUpdate}</TableCell>
-          <TableCell align="center">{row.status}</TableCell>
-        </TableRow>
-      ))}
+    <TableList headerCells={dataHeaderConversionTable()}>
+      {conversionsList.length > 0 && !isLoading ? (
+        <>
+          {conversionsList.map((row,index) => (
+            <TableRow key={index}>
+              <TableCell align="center" sx={{ display: isMobile ? 'none' : 'table-cell' }}>
+                {row.reference}
+              </TableCell>
+              <TableCell align="center" sx={{ display: isMobile ? 'none' : 'table-cell' }}>{row.amount}</TableCell>
+              <TableCell align="center">{row.converted_amount}</TableCell>
+              <TableCell align="center">{moment(row.created_at).format('DD MMM YYYY hh:mm a')}</TableCell>
+              <TableCell align="center" sx={{ display: isMobile ? 'none' : 'table-cell' }}>{moment(row.modified_at).format('DD MMM YYYY hh:mm a')}</TableCell>
+              <TableCell align="center">
+                <Typography color={colorStatus[row.status.toLowerCase()]}>
+                  {isMobile ? <img src={iconStatus[row.status.toLowerCase()]} alt="" width='25px' height='25px'/> : row.status}
+                </Typography>
+              </TableCell>
+            </TableRow>
+          ))}
+        </>
+      ) : isMobile ? (
+        <TableRowsLoader rowsNum={10} column={3}/>
+      ) : (
+        <TableRowsLoader rowsNum={10} column={6}/>
+      )}
     </TableList>
   )
 }

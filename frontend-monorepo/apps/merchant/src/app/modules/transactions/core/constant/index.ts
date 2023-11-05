@@ -1,7 +1,9 @@
 import {IListTabsItem} from '@merchant/core/models';
 import {IHeaderCell} from '@merchant/core/models/TableModel';
-import {IConversionsTable, IPaymentTable, IWithdrawals} from '@merchant/app/modules/transactions/core/model';
-
+import {IColorStatus, ITitlesOrderTransactionModal} from '@merchant/app/modules/transactions/core/model';
+import successIcon from '@new-zion/assets/png/check-mark.png';
+import pendingIcon from '@new-zion/assets/png/pending-mark.png';
+import expiredIcon from '@new-zion/assets/png/uncheck-mark.png';
 export const listTabsItemTransactions:IListTabsItem[] = [
   {
     label: 'Payments',
@@ -20,28 +22,108 @@ export const listTabsItemTransactions:IListTabsItem[] = [
   }
 ];
 
-
 export const paymentsTransactionsStatus = [
   {
     label: 'All status',
+    value: ''
+  },
+  {
+    label: 'Accepting',
     value: '1'
   },
   {
     label: 'Pending',
     value: '2'
-  }
-]
-export const paymentsTransactionsFixedRate = [
+  },
   {
-    label: 'Fixed Rate',
+    label: 'Confirming',
+    value: '3'
+  },
+  {
+    label: 'Expired',
+    value: '4'
+  },
+  {
+    label: 'Completed',
+    value: '5'
+  },
+  {
+    label: 'Rejected',
+    value: '6'
+  },
+  {
+    label: 'Refunding',
+    value: '7'
+  },
+  {
+    label: 'Refunded',
+    value: '8'
+  },
+  {
+    label: 'Canceled',
+    value: '9'
+  },
+  {
+    label: 'Delayed',
+    value: '10'
+  },
+  {
+    label: 'Underpaid',
+    value: '11'
+  },
+  {
+    label: 'Overpaid',
+    value: '12'
+  },
+  {
+    label: 'Multiple',
+    value: '13'
+  },
+  {
+    label: 'Resolved',
+    value: '14'
+  },
+];
+
+export const conversionsTransactionStatus = [
+  {
+    label: 'All status',
+    value: ''
+  },
+  {
+    label: 'Accepting',
     value: '1'
   },
   {
-    label: 'True',
+    label: 'Pending',
     value: '2'
+  },
+  {
+    label: 'Confirming',
+    value: '3'
+  },
+  {
+    label: 'Completed',
+    value: '5'
+  }
+];
+
+export const paymentsTransactionsFixedRate = [
+  {
+    label: 'Fixed Rate',
+    value: ''
+  },
+  {
+    label: 'True',
+    value: 'true'
+  },
+  {
+    label: 'False',
+    value: 'false'
   }
 
-]
+];
+
 export const paymentsTransactionsCurrency = [
   {
     label: 'BTC',
@@ -52,8 +134,7 @@ export const paymentsTransactionsCurrency = [
     value: '2'
   }
 
-]
-
+];
 
 export const paymentsListHeaderTable:IHeaderCell[] = [
   {
@@ -92,6 +173,21 @@ export const paymentsListHeaderTable:IHeaderCell[] = [
     textAlign: 'center',
   },
 ];
+
+export const paymentsListHeaderTableMobile:IHeaderCell[] = [
+  { id: 'reference', label: 'reference', textAlign: 'center' },
+  { id: 'amount', label: 'Payment Amount', textAlign: 'center' },
+  { id: 'status', label: 'Status', textAlign: 'center' },
+  { id: 'Created_at', label: 'Created At', textAlign: 'center' },
+  { id: 'action', label: 'Action', textAlign: 'center' },
+];
+export const paymentsListHeaderTableMiniMobile:IHeaderCell[] = [
+  { id: 'reference', label: 'Reference', textAlign: 'center' },
+  { id: 'amount', label: 'Payment Amount', textAlign: 'center' },
+  { id: 'status', label: 'Status', textAlign: 'center' },
+  { id: 'action', label: 'Action', textAlign: 'center' },
+];
+
 export const conversionsListHeaderTable:IHeaderCell[] = [
   {
     id: '1',
@@ -124,30 +220,23 @@ export const conversionsListHeaderTable:IHeaderCell[] = [
     textAlign: 'center',
   },
 ];
-
-
-export const transactionsPaymentsListItems:IPaymentTable[] = [
+export const conversionsListHeaderTableMobile:IHeaderCell[] = [
   {
-    reference__icontains: 'string1',
-    paymentAmount: 'string2',
-    receiveAmount: 'string3',
-    outcomeAmount: 'string4',
-    status: 'string5',
-    createdAt: 'string6',
+    id: 'amountTO',
+    label: 'Amount to',
+    textAlign: 'center',
+  },
+  {
+    id: 'CreatedAt',
+    label: 'Created at',
+    textAlign: 'center',
+  },
+  {
+    id: 'status',
+    label: 'Status',
+    textAlign: 'center',
   },
 ];
-
-
-export const transactionsConversionsListItem:IConversionsTable[] = [
-  {
-    reference__icontains: 'reference',
-    amountFrom: 'amount from',
-    amountTo: 'amount to',
-    createdAt: 'Created at',
-    lastUpdate: 'Last updated at',
-    status: 'status'
-  }
-]
 
 export const withdrawalsListHeaderTable:IHeaderCell[] = [
   {
@@ -180,16 +269,117 @@ export const withdrawalsListHeaderTable:IHeaderCell[] = [
     label: 'Status',
     textAlign: 'center',
   },
-]
-
-
-export const transactionsWithdrawalsListItem:IWithdrawals[] = [
+];
+export const withdrawalsListHeaderTableMobile:IHeaderCell[] = [
   {
-    reference__icontains: 'reference1',
-    amount: 'amount2',
-    address: 'address3',
-    createdAt: 'Created at4',
-    lastUpdate: 'Last updated at5',
-    status: 'status6'
+    id: 'amount',
+    label: 'Amount',
+    textAlign: 'center',
+  },
+  {
+    id: 'created_at',
+    label: 'Created at',
+    textAlign: 'center',
+  },
+  {
+    id: 'status',
+    label: 'Status',
+    textAlign: 'center',
+  },
+];
+
+export const fieldOrderTransactionModal = [
+  'invoice_reference',
+  'invoice_amount',
+  'rate',
+  'reference',
+  'invoice_order_id',
+  'invoice_description',
+  'amount',
+  'received_amount',
+  'outcome_amount',
+  'created_at',
+  'modified_at',
+  'address',
+  'deposit_hash',
+  'fixed_rate',
+  'fee_paid_by_user',
+  'commission_paid_by_user',
+];
+
+export const titlesOrderTransactionModal:ITitlesOrderTransactionModal = {
+  amount: 'Pay price',
+  created_at: 'Created at',
+  modified_at: 'updated at',
+  received_amount: 'Actually paid',
+  outcome_amount: 'Outcome Amount',
+  rate: 'Currency Rate',
+  address: 'pay in address',
+  fixed_rate: 'Fixed rate',
+  fee_paid_by_user: 'Fee paid user',
+  commission_paid_by_user: 'commission paid user',
+  deposit_hash: 'Pay in hash',
+  invoice_order_id: 'order id',
+  invoice_description: 'Order Descriptions',
+  invoice_reference: 'Invoice reference',
+  reference: 'Payment reference',
+  invoice_currency: 'Order Descriptions',
+  invoice_amount: 'Oiginal price',
+  invoice_status: 'status',
+};
+
+export const feePaidByUser = [
+  {
+    label: 'Fee paid by user',
+    value: ''
+  },
+  {
+    label: 'True',
+    value: 'true',
+  },
+  {
+    label: 'False',
+    value: 'false'
   }
-]
+];
+
+export const statusConversions = [
+  {
+    label: 'All status',
+    value: ''
+  },
+  {
+    label: 'Accepting',
+    value: ''
+  }
+];
+
+export const colorStatus: IColorStatus = {
+  accepting: '#84cc16',
+  success: '#84cc16',
+  completed: '#84cc16',
+  finished: '#84cc16',
+  expired: '#ff2121',
+  rejected: '#ff2121',
+  pending: '#FBC132',
+  overpaid: '#FBC132',
+  delayed: '#FBC132',
+  underpaid: '#FBC132',
+  processing: '#FBC132',
+  confirming: '#FBC132',
+}
+
+export const iconStatus: IColorStatus = {
+  accepting: successIcon,
+  success: successIcon,
+  completed: successIcon,
+  finished: successIcon,
+  expired: expiredIcon,
+  rejected: expiredIcon,
+  pending: pendingIcon,
+  overpaid: pendingIcon,
+  delayed: pendingIcon,
+  underpaid: pendingIcon,
+  processing: pendingIcon,
+  confirming: pendingIcon,
+}

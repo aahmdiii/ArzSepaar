@@ -1,51 +1,114 @@
-import React, {FC, useState} from 'react';
+import React, {FC, useContext, useEffect, useState} from 'react';
 import TableWithdrawals from '@merchant/app/modules/transactions/pages/withdrawals/components/TableWithdrawals';
 import {FilterContainer, ZionSelect} from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import {GridContainer} from '@merchant/app/modules/transactions/pages/payments';
-import {
-  paymentsTransactionsCurrency,
-  paymentsTransactionsFixedRate,
-  paymentsTransactionsStatus
-} from '@merchant/app/modules/transactions/core/constant';
+import {conversionsTransactionStatus} from '@merchant/app/modules/transactions/core/constant';
 import TextField from '@mui/material/TextField';
+import {useMutation} from '@tanstack/react-query';
+import {transactions} from '@merchant/app/modules/transactions/core/services';
+import {Shop} from '@merchant/app/routing/PrivateRoutes';
+import {IWithdrawals} from '@merchant/app/modules/transactions/core/model';
+import Pagination from '@mui/material/Pagination';
 
 
 const Withdrawals:FC = () => {
-  const [selectBox, setSelectBox] = useState('1');
-  const [selectBoxSecond, setSelectBoxSecond] = useState('1');
-  const [selectBoxTriple, setSelectBoxTriple] = useState('1');
+  const shopInfo = useContext(Shop);
+  const [ fieldInput, setFieldInput ] = useState({
+    status: '',
+    reference: '',
+    limit: 10,
+    offset: 0
+  });
+  const [countPage, setCountPage] = useState(0);
+  const [ withdrawalsList , setWithdrawalsList ] = useState<IWithdrawals[]>([]);
+  const [ currentPage, setCurrentPage ] = useState(1);
+  const { mutate: getTransactions, isLoading: isLoadingGetData } = useMutation(transactions.useGetWithdrawals);
+
+  const getWithdrawalTransactions = (filterParams: object | undefined) => {
+    getTransactions({ id: shopInfo?.id, params: filterParams }, {
+      onSuccess:({data}) => {
+        setWithdrawalsList(data.results);
+        setCountPage(data.count);
+      },
+    });
+  }
+
+  const applyFilter = () => {
+    setFieldInput((prevFilterField) => {
+      const newFilterField = {
+        ...prevFilterField,
+        offset: 0,
+        limit: 10
+      };
+      getWithdrawalTransactions(newFilterField);
+      return newFilterField;
+    });
+    setCurrentPage(1);
+  }
+
+  const clearFilter = () => {
+    setFieldInput({
+      status: '',
+      reference: '',
+      limit: 10,
+      offset: 0,
+    });
+    setCurrentPage(1);
+    getWithdrawalTransactions(undefined)
+  };
+
+  useEffect(() => {
+    getWithdrawalTransactions(undefined)
+  }, [shopInfo]);
   return (
     <>
-      <FilterContainer fileName='PaymentsRepost' >
-        <Box display="flex" flexDirection="column" gap={2}>
-          <Box display="flex" gap={2} flexWrap="wrap">
-            <Grid container spacing={2}>
-              <GridContainer>
-                <ZionSelect options={paymentsTransactionsStatus} value={selectBox} callback={(e) => setSelectBox(e)} />
-              </GridContainer>
-              <GridContainer>
-                <ZionSelect options={paymentsTransactionsFixedRate} value={selectBoxSecond} callback={(e)=> setSelectBoxSecond(e)} />
-              </GridContainer>
-              <GridContainer>
-                <ZionSelect options={paymentsTransactionsCurrency} value={selectBoxTriple} callback={(e) => setSelectBoxTriple(e)} />
-              </GridContainer>
-            </Grid>
-          </Box>
-          <Box display="flex" gap={2} flexWrap="wrap">
-            <Grid container spacing={2}>
-              <GridContainer>
-                <ZionSelect options={paymentsTransactionsFixedRate} value={selectBoxSecond} callback={(e)=> setSelectBoxSecond(e)} />
-              </GridContainer>
-              <Grid item xs={12} lg={12} xl={3}>
-                <TextField placeholder="Reference" />
-              </Grid>
-            </Grid>
-          </Box>
+      <FilterContainer fileName='PaymentsRepost' apply={applyFilter} closeFilter={clearFilter} totalCount={countPage} isLoading={isLoadingGetData} >
+        <Box display="flex" gap={2} flexWrap="wrap">
+          <Grid container spacing={2}>
+            <GridContainer>
+              <ZionSelect options={conversionsTransactionStatus} value={fieldInput.status} callback={(e) => {
+                setFieldInput({
+                  ...fieldInput,
+                  status: e
+                })
+              }} />
+            </GridContainer>
+            <GridContainer>
+              <TextField placeholder="Reference" value={fieldInput.reference} onChange={(event)=> setFieldInput({
+                ...fieldInput,
+                reference: event.target.value
+              })} />
+            </GridContainer>
+            {/* date picker position */}
+            {/* <GridContainer>*/}
+            {/*  <ZionSelect options={paymentsTransactionsCurrency} value={selectBoxTriple} callback={(e) => setSelectBoxTriple(e)} />*/}
+            {/* </GridContainer>*/}
+          </Grid>
         </Box>
       </FilterContainer>
-      <TableWithdrawals/>
+      <TableWithdrawals withdrawals={withdrawalsList} isLoading={isLoadingGetData}/>
+      {countPage > 0 &&
+        <Pagination
+          shape="rounded"
+          count={Math.ceil(countPage / 10)}
+          disabled={isLoadingGetData}
+          sx={{ my:2 }}
+          page={currentPage}
+          onChange={(event, page) => {
+            setFieldInput((prevFilterField) => {
+              const newFilterField = {
+                ...prevFilterField,
+                offset: (page - 1) * 10,
+              };
+              getWithdrawalTransactions(newFilterField);
+              return newFilterField;
+            });
+            setCurrentPage(page)
+          }}
+        />
+      }
     </>
   )
 }

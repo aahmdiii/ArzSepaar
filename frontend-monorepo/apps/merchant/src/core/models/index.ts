@@ -27,3 +27,7 @@ export type Params = {
   id: string | undefined;
   params?: object
 }
+
+export type ParamsId = {
+  id: string | undefined;
+}

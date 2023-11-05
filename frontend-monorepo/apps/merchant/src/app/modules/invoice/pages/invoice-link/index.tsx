@@ -12,6 +12,7 @@ import {IInvoiceListDto, IResponse} from '@merchant/app/modules/invoice/core/mod
 import ModalWatchTableItem from './core/component/ModalWatchTableItem';
 import TableInvoiceLink from './core/component/TableInvoiceLink';
 import {useMutation} from '@tanstack/react-query';
+import DrawerInvoiceLink from '@merchant/app/modules/invoice/pages/invoice-link/core/component/DrawerInvoiceLink';
 
 export interface IGridContainer {
   children: ReactNode;
@@ -41,7 +42,7 @@ const InvoiceLink: FC = () => {
     amount: '',
     commission_paid_by_user: null,
     created_at: '',
-    currency_name: '',
+    currency: '',
     fee_paid_by_user: null,
     fixed_rate: false,
     id: '',
@@ -90,7 +91,7 @@ const InvoiceLink: FC = () => {
   // ------------------------------------------------useEffect ----------
   useEffect(() => {
     getInvoiceLinkInformation(undefined);
-  }, []);
+  }, [shopInfo, shopInfo?.id]);
 
   return (
     <>
@@ -146,6 +147,7 @@ const InvoiceLink: FC = () => {
           invoiceList={invoiceList}
           setInformationModal={(item) => setInformationModal(item)}
           setIsOpen={() => setIsOpen(true)}
+          isLoading={isLoadingGetInformation}
         />
       </ZionBaseCard>
       <ModalWatchTableItem
@@ -153,8 +155,10 @@ const InvoiceLink: FC = () => {
         setIsOpen={setIsOpen}
         isOpen={isOpen}
       />
+      <DrawerInvoiceLink invoiceList={informationModal} drawerPosition="bottom" open={isOpen} setOpen={setIsOpen} />
       <Box mt={2}>
         <Pagination
+          shape="rounded"
           onChange={(event, page) => {
             setPagePaginationCurrent(page);
             setFilterField((prevFilterField) => {

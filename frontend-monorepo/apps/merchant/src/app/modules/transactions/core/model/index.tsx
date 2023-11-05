@@ -1,4 +1,35 @@
+
 export interface IPaymentTable {
+  amount: string,
+  commission_paid_by_user: boolean
+  created_at: string,
+  currency: string,
+  deposit_block_date: null | string,
+  deposit_hash: null | string,
+  fee_paid_by_user: boolean,
+  fixed_rate: boolean,
+  id: string,
+  invoice_amount: null | string,
+  invoice_currency: null | string,
+  invoice_reference: string
+  modified_at: string,
+  order_description: null | string,
+  order_id: null | string,
+  outcome_amount: string,
+  rate: null | string,
+  received_amount: string,
+  reference: string,
+  status: string,
+  [key: string]: string | null | boolean;
+}
+
+export interface IPaymentTableProp {
+  paymentsList: IPaymentTable[],
+  isLoading: boolean,
+  count: number,
+}
+
+export interface IWithdrawals {
   reference__icontains: string,
     paymentAmount: string,
     receiveAmount: string,
@@ -19,9 +50,84 @@ export interface IConversionsTable {
 
 export interface IWithdrawals {
   reference__icontains: string,
-  amount: string,
   address: string,
-  createdAt: string,
-  lastUpdate: string,
-  status: string
+  amount: string,
+  commission: string,
+  created_at:string,
+  currency: string,
+  currency_name: string,
+  fee: string,
+  id: string,
+  modified_at: string,
+  note: string,
+  reference: string,
+  shop: string,
+  status: string,
+}
+
+export interface IWithdrawalsProps {
+  withdrawals: IWithdrawals[],
+  isLoading: boolean
+}
+
+export interface ITableConversions {
+  amount: string,
+  converted_amount: string,
+  created_at: string,
+  currency_name_from: string,
+  currency_name_to: string,
+  id: string,
+  modified_at: string,
+  reference: string,
+  status: string,
+}
+
+export interface ITableConversionsProps {
+  conversionsList: ITableConversions[],
+  isLoading: boolean
+}
+
+export interface IPaymentModal {
+  isOpen: boolean,
+  setIsOpen: (event:boolean) => void,
+  listTable: IPaymentTable
+}
+
+
+export interface IFieldInput {
+  reference__icontains: string,
+  transactions__transaction_hash__icontains: string,
+  wallet__address__icontains: string,
+  status: string,
+  fixed_rate: string | null,
+  currency__coin__code: string,
+  fee_paid_by_user: string,
+  limit: number,
+  offset: number
+}
+
+export interface IOptionItemSelectBox {
+  value?: string,
+  label?: string
+}
+
+export interface ICurrenciesItem {
+  active: boolean
+  auto_convert: boolean
+  commission_paid_by_user: boolean,
+  currency_fee: string,
+  currency_id: string,
+  currency_name: string,
+  currency_popular: 'False' | 'True',
+  currency_price: string
+  currency_stable: string,
+  fee_paid_by_user: boolean,
+  id: string
+}
+
+export interface IColorStatus {
+  [key: string] : string
+}
+export interface ITitlesOrderTransactionModal {
+  [key: string]: string
 }

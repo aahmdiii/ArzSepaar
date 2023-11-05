@@ -17,7 +17,7 @@ const Transactions:FC = () => {
     setUrl(newValue);
     navigate(`/transactions/${newValue}`);
   };  return (
-    <Box mt={2}>
+    <Box mt={2} mb={4}>
       <MainContainer>
         <Box padding={3} display="flex" flexDirection="column" gap={1}>
           <Typography variant="xLarge">

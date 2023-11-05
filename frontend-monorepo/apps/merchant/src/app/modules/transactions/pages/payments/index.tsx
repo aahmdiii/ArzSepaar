@@ -1,15 +1,25 @@
-import React, { FC, ReactNode, useState } from 'react';
-import { FilterContainer, ZionSelect } from '@new-zion/theme-ui';
+import React, {FC, ReactNode, useContext, useEffect, useState} from 'react';
+import {FilterContainer, TableRowsLoader, ZionSelect} from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
-import { useTranslation } from 'react-i18next';
+import {useTranslation} from 'react-i18next';
 import {
-  paymentsTransactionsCurrency,
+  feePaidByUser,
   paymentsTransactionsFixedRate,
   paymentsTransactionsStatus,
 } from '@merchant/app/modules/transactions/core/constant';
 import TablePayments from '@merchant/app/modules/transactions/pages/payments/components/TablePayments';
+import {Shop} from '@merchant/app/routing/PrivateRoutes';
+import {
+  ICurrenciesItem,
+  IFieldInput,
+  IOptionItemSelectBox,
+  IPaymentTable
+} from '@merchant/app/modules/transactions/core/model';
+import {useMutation} from '@tanstack/react-query';
+import {transactions} from '@merchant/app/modules/transactions/core/services';
+import Pagination from '@mui/material/Pagination';
 
 export interface IGridContainer {
   children: ReactNode;
@@ -22,26 +32,121 @@ export const GridContainer: FC<IGridContainer> = ({ children }) => {
     </Grid>
   );
 };
-
 const Payments: FC = () => {
   const { t } = useTranslation();
-  const [selectBox, setSelectBox] = useState('1');
-  const [selectBoxSecond, setSelectBoxSecond] = useState('1');
-  const [selectBoxTriple, setSelectBoxTriple] = useState('1');
+  const shopInfo = useContext(Shop);
+  const [paymentList, setPaymentList] = useState<IPaymentTable[]>([])
+  const [ fieldInput, setFieldInput ] = useState<IFieldInput>({
+    reference__icontains: '',
+    transactions__transaction_hash__icontains: '',
+    wallet__address__icontains: '',
+    status: '',
+    fixed_rate: '',
+    currency__coin__code: '',
+    fee_paid_by_user: '',
+    limit: 10,
+    offset: 0
+  })
+  const [ countPage, setCountPage ] = useState(0);
+  const [ currentPage, setCurrentPage ] = useState(1);
+  const { mutate:getTransactions, isLoading: loadingData,  } = useMutation(transactions.useGetPayments);
+  const { mutate:getCurrencies  } = useMutation(transactions.useGetCurrenciesShop);
+  const [ currencyList, setCurrencyList ] = useState<IOptionItemSelectBox[]>([]);
+  const getPaymentsTransactions = (filterParams: object | undefined) => {
+    getTransactions({ id: shopInfo?.id, params: filterParams }, {
+      onSuccess: ({data}) => {
+        setPaymentList(data.results);
+        setCountPage(data.count);
+      }
+    })
+  }
+
+  const applyFilter = () => {
+    setFieldInput((prevFilterField) => {
+      const newFilterField = {
+        ...prevFilterField,
+        offset: 0,
+      };
+      getPaymentsTransactions(newFilterField);
+      return newFilterField;
+    });
+    setCurrentPage(1);
+  }
+
+  const clearFilter = () => {
+    setFieldInput({
+      reference__icontains: '',
+      transactions__transaction_hash__icontains: '',
+      wallet__address__icontains: '',
+      status: '',
+      fixed_rate: '',
+      currency__coin__code: '',
+      fee_paid_by_user: '',
+      offset: 0,
+      limit: 10,
+    });
+    setCurrentPage(1);
+    getPaymentsTransactions(undefined)
+  };
+
+  useEffect(() => {
+    getPaymentsTransactions(undefined);
+    getCurrencies({ id: shopInfo?.id }, {
+      onSuccess: ({ data }) => {
+        const listItem:IOptionItemSelectBox[] = [];
+        listItem.push({
+          label: 'All currencies',
+          value: ''
+        });
+        data.results.map((item: ICurrenciesItem) => (
+          listItem.push({
+            label: item.currency_name,
+            value: item.currency_name
+          })
+        ))
+        setCurrencyList(listItem);
+      }
+    })
+  }, [shopInfo, shopInfo?.id]);
+
   return (
     <>
-      <FilterContainer fileName="PaymentsRepost">
+      <FilterContainer totalCount={countPage} fileName="PaymentsRepost" apply={() => applyFilter()} closeFilter={() => clearFilter()} isLoading={loadingData}>
         <Box display="flex" flexDirection="column" gap={2}>
           <Box display="flex" gap={2} flexWrap="wrap">
             <Grid container spacing={2}>
               <GridContainer>
-                <TextField placeholder={t('global.reference')} />
+                <TextField placeholder={t('global.reference')}
+                  value={fieldInput.reference__icontains}
+                  onChange={(event) =>
+                    setFieldInput({
+                      ...fieldInput,
+                      reference__icontains: event.target.value
+                    })
+                  }
+                />
               </GridContainer>
               <GridContainer>
-                <TextField placeholder={t('global.orderId')} />
+                <TextField placeholder={t('transactions.payinHash')}
+                  value={fieldInput.transactions__transaction_hash__icontains}
+                  onChange={(event) =>
+                    setFieldInput({
+                      ...fieldInput,
+                      transactions__transaction_hash__icontains: event.target.value
+                    })
+                  }
+                />
               </GridContainer>
               <GridContainer>
-                <TextField placeholder="Reference" />
+                <TextField placeholder="Payin address"
+                  value={fieldInput.wallet__address__icontains}
+                  onChange={(event) =>
+                    setFieldInput({
+                      ...fieldInput,
+                      wallet__address__icontains: event.target.value
+                    })
+                  }
+                />
               </GridContainer>
             </Grid>
           </Box>
@@ -50,22 +155,31 @@ const Payments: FC = () => {
               <GridContainer>
                 <ZionSelect
                   options={paymentsTransactionsStatus}
-                  value={selectBox}
-                  callback={(e) => setSelectBox(e)}
+                  value={fieldInput.status}
+                  callback={(e) =>  setFieldInput({
+                    ...fieldInput,
+                    status: e
+                  })}
                 />
               </GridContainer>
               <GridContainer>
                 <ZionSelect
                   options={paymentsTransactionsFixedRate}
-                  value={selectBoxSecond}
-                  callback={(e) => setSelectBoxSecond(e)}
+                  value={fieldInput.fixed_rate}
+                  callback={(e) => setFieldInput({
+                    ...fieldInput,
+                    fixed_rate: e
+                  })}
                 />
               </GridContainer>
               <GridContainer>
                 <ZionSelect
-                  options={paymentsTransactionsCurrency}
-                  value={selectBoxTriple}
-                  callback={(e) => setSelectBoxTriple(e)}
+                  options={currencyList}
+                  value={fieldInput.currency__coin__code}
+                  callback={(e) => setFieldInput({
+                    ...fieldInput,
+                    currency__coin__code: e
+                  })}
                 />
               </GridContainer>
             </Grid>
@@ -74,19 +188,41 @@ const Payments: FC = () => {
             <Grid container spacing={2}>
               <GridContainer>
                 <ZionSelect
-                  options={paymentsTransactionsFixedRate}
-                  value={selectBoxSecond}
-                  callback={(e) => setSelectBoxSecond(e)}
+                  options={feePaidByUser}
+                  value={fieldInput.fee_paid_by_user}
+                  callback={(e) => setFieldInput({
+                    ...fieldInput,
+                    fee_paid_by_user: e
+                  })}
                 />
               </GridContainer>
-              <Grid item xs={12} lg={12} xl={3}>
-                <TextField placeholder="Reference" />
-              </Grid>
+              {/* Date picker */}
+              {/* <Grid item xs={12} lg={12} xl={3}>*/}
+              {/*  <TextField placeholder="Reference" />*/}
+              {/* </Grid>*/}
             </Grid>
           </Box>
         </Box>
       </FilterContainer>
-      <TablePayments />
+      <TablePayments paymentsList={paymentList} isLoading={loadingData} count={countPage} />
+      {countPage > 0 &&
+        <Pagination
+          shape="rounded"
+          count={Math.ceil(countPage / 10)}
+          page={currentPage}
+          disabled={loadingData}
+          onChange={(event, page) => {
+            setFieldInput((prevFilterField) => {
+              const newFilterField = {
+                ...prevFilterField,
+                offset: (page - 1) * 10,
+              };
+              getPaymentsTransactions(newFilterField);
+              return newFilterField;
+            });
+            setCurrentPage(page)
+          }}
+        />}
     </>
   );
 };

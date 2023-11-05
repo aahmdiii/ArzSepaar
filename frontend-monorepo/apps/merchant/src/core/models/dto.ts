@@ -1,14 +1,14 @@
 
 export interface IShopInformation {
-  'id': string,
-  'created_at': string,
-  'modified_at': string,
-  'name': string,
-  'active': boolean,
-  'default': boolean,
-  'webhook_url': string,
-  'underpaid_threshold': string,
-  'overpaid_threshold': string,
-  'auto_convert_currency': null,
-  'auto_convert': boolean
+  id: string,
+  created_at: string,
+  modified_at: string,
+  name: string,
+  active: boolean,
+  default: boolean,
+  webhook_url: string,
+  underpaid_threshold: string,
+  overpaid_threshold: string,
+  auto_convert_currency: null,
+  auto_convert: boolean
 }
