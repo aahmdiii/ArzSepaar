@@ -1,9 +1,8 @@
 import {FC} from 'react';
 import {FilterContainer, ZionSelect} from '@new-zion/theme-ui';
 import Grid from '@mui/material/Grid'
-import TextField from '@mui/material/TextField';
-import {IGridSection} from '../../../../core/model';
-import {statusOption} from '../../../../../../../core/constant/Status';
+import {IGridSection, IFilterConversion} from '../../../../core/model';
+import {status, typeConversion} from '../../../../core/constant';
 
 export const GridSection: FC<IGridSection> = ({children}) => {
   return (
@@ -13,23 +12,40 @@ export const GridSection: FC<IGridSection> = ({children}) => {
   );
 }
 
-
-const FilterSection = () => {
+const FilterSection: FC<IFilterConversion> = ({
+  closeFilter,
+  totalCount,
+  isLoading,
+  inputValues,
+  setInputValues,
+  apply,
+}) => {
+  const handleInputChange = (field: string, value: string | number) => {
+    setInputValues({...inputValues, [field]: value});
+  };
   return (
-    <FilterContainer isExport={false} fileName='conversion'>
+    <FilterContainer
+      isExport={false}
+      apply={apply}
+      isLoading={isLoading}
+      closeFilter={closeFilter}
+      totalCount={totalCount}
+    >
       <Grid container gap={1}>
         <GridSection>
-          <ZionSelect options={statusOption} value="level" callback={(e) => console.log(e)}/>
+          <ZionSelect
+            options={status}
+            value={inputValues.status}
+            callback={(e) => handleInputChange('status', e)}
+          />
         </GridSection>
         <GridSection>
-          <TextField placeholder="Currency From"/>
+          <ZionSelect
+            options={typeConversion}
+            value={inputValues.type}
+            callback={(e) => handleInputChange('type', e)}
+          />
         </GridSection>
-        <GridSection>
-          <TextField placeholder="Currency To"/>
-        </GridSection>
-        <Grid item xs={7} xl={3}>
-          <TextField placeholder="date picker"/>
-        </Grid>
       </Grid>
     </FilterContainer>
   );

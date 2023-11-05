@@ -5,7 +5,7 @@ export const GET_SESSIONS = 'sessions/';
 type ApiRequestOptions = {
   limit?: number;
   offset?: number;
-  ip_address?: string,
+  ip_address__icontains?: string,
 };
 
 export const sessionApi = {

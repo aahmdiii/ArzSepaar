@@ -3,9 +3,12 @@ import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {useTheme} from '@mui/material/styles';
-import {TableRowsLoader, TableList} from '@new-zion/theme-ui';
+import {TableRowsLoader, TableList, ActionsTable} from '@new-zion/theme-ui';
 import {headerTableWithdrawal, headerTableMobileWithdrawal} from '../../../../core/constant';
 import {IListWithdrawal} from '../../../../core/model';
+import {moreListWithdrawal} from '.././../../../core/constant';
+import moment from 'moment/moment';
+import Box from '@mui/material/Box';
 
 export type ListWithdrawal = {
   listWithdrawal?: IListWithdrawal[],
@@ -41,17 +44,22 @@ const TableSection: FC<ListWithdrawal> = ({listWithdrawal}) => {
               {validateString(item.address)}
             </TableCell>
             <TableCell align="center" size="small" sx={{display: isMobile ? 'none' : 'table-cell'}}>
-              {validateString(item.created_at)}
+              <Box>
+                {moment.utc(new Date(item.created_at).toISOString()).format('D MMM YYYY, hh:mma')}
+              </Box>
             </TableCell>
             <TableCell align="center" size="small" sx={{display: isMobile ? 'none' : 'table-cell'}}>
               {validateString(item.status)}
             </TableCell>
+            <TableCell align="center" size="small">
+              <ActionsTable list={moreListWithdrawal} id={item.id}/>
+            </TableCell>
           </TableRow>
         ))
       ) : isMobile ? (
-        <TableRowsLoader rowsNum={10} column={3}/>
+        <TableRowsLoader rowsNum={10} column={4}/>
       ) : (
-        <TableRowsLoader rowsNum={10} column={5}/>
+        <TableRowsLoader rowsNum={10} column={6}/>
       )}
     </TableList>
   );

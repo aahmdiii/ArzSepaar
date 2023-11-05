@@ -2,8 +2,8 @@ import {FC} from 'react';
 import {FilterContainer, ZionSelect} from '@new-zion/theme-ui';
 import Grid from '@mui/material/Grid'
 import TextField from '@mui/material/TextField';
-import {IGridSection} from '../../../../core/model';
-import {statusOption} from '../../../../../../../core/constant/Status';
+import {IFilterWithdrawal, IGridSection} from '../../../../core/model';
+import {typeWithdrawal, status} from '../../../../core/constant';
 
 export const GridSection: FC<IGridSection> = ({children}) => {
   return (
@@ -14,19 +14,54 @@ export const GridSection: FC<IGridSection> = ({children}) => {
 }
 
 
-const FilterSection = () => {
+const FilterSection: FC<IFilterWithdrawal> = ({
+  inputValues,
+  setInputValues,
+  closeFilter,
+  isLoading,
+  totalCount,
+  apply,
+}) => {
+  const handleInputChange = (field: string, value: string | number) => {
+    setInputValues({...inputValues, [field]: value});
+  };
   return (
-    <FilterContainer isExport={false} fileName='conversion'>
+    <FilterContainer
+      isExport={false}
+      apply={apply}
+      isLoading={isLoading}
+      closeFilter={closeFilter}
+      totalCount={totalCount}
+    >
       <Grid container gap={1}>
         <GridSection>
-          <ZionSelect options={statusOption} value="level" callback={(e) => console.log(e)}/>
+          <TextField
+            placeholder="Reference"
+            value={inputValues.reference__icontains}
+            onChange={(e) => handleInputChange('reference__icontains', e.target.value)}
+          />
         </GridSection>
         <GridSection>
-          <TextField placeholder="ID"/>
+          <TextField
+            placeholder="Address"
+            value={inputValues.address__icontains}
+            onChange={(e) => handleInputChange('address__icontains', e.target.value)}
+          />
         </GridSection>
-        <Grid item xs={7} xl={3}>
-          <TextField placeholder="date picker"/>
-        </Grid>
+        <GridSection>
+          <ZionSelect
+            options={status}
+            value={inputValues.status}
+            callback={(e) => handleInputChange('status', e)}
+          />
+        </GridSection>
+        <GridSection>
+          <ZionSelect
+            options={typeWithdrawal}
+            value={inputValues.type}
+            callback={(e) => handleInputChange('type', e)}
+          />
+        </GridSection>
       </Grid>
     </FilterContainer>
   );

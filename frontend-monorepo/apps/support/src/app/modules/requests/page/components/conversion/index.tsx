@@ -1,27 +1,134 @@
-import {useEffect, useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import Box from '@mui/material/Box';
 import FilterSection from './components/FilterSection';
 import TableSection from './components/TableSection';
-import {IConversion} from '../../../core/model';
+import {IConversion, IFilterSectionConversion} from '../../../core/model';
 import {requestApi} from '../../../core/service';
 import {useMutation} from '@tanstack/react-query';
+import StyledContainer from '../../../core/styled/bottom-components';
+import Pagination from '@mui/material/Pagination';
+import Stack from '@mui/material/Stack';
 
 const Conversion = () => {
   const [conversionsData, setConversionsData] = useState<IConversion[] | undefined>();
+  const [pageCountConversion, setPageCountConversion] = useState<number>();
+  const [pageConversion, setPageConversion] = useState(1);
+  const [inputValues, setInputValues] = useState({
+    type: '',
+    status: '',
+  });
+  const [totalCount, setTotalCount] = useState(0);
   const {
     mutate: getConversions,
     data,
+    isLoading: loading,
   } = useMutation(requestApi.useConversionApi);
   useEffect(() => {
-    getConversions({});
-  }, [])
-  useEffect(() => {
-    setConversionsData(data?.data?.results);
-  }, [data]);
+    getConversions({}, {
+      onSuccess: ({data}) => {
+        setConversionsData(data?.results);
+        if (data) {
+          setPageCountConversion(Math.ceil(data.count / 10));
+          setTotalCount(data.count);
+        }
+      }
+    });
+  }, []);
+
+  const conversionFilter = (
+    {
+      limit,
+      offset,
+      type,
+      status,
+    }: IFilterSectionConversion
+  ) => {
+    getConversions(
+      {
+        limit,
+        offset,
+        type,
+        status,
+      }, {
+        onSuccess: ({data}) => {
+          setConversionsData(data?.results);
+          setPageCountConversion(Math.ceil(data.count / 10));
+          setTotalCount(data.count);
+        }
+      }
+    );
+  }
+
+  const filterApply = (
+    type: string,
+    status: string,
+  ) => {
+    conversionFilter(
+      {
+        limit: 10,
+        offset: 0,
+        type,
+        status,
+      }
+    );
+  };
+  const updateFilter = (value: {
+    type: string,
+    status: string,
+  }) => {
+    setInputValues({
+      type: value.type,
+      status: value.status,
+    });
+  };
+
+  const closeFilter = () => {
+    setInputValues({
+      type: '',
+      status: '',
+    })
+    filterApply('', '');
+  };
+  const handleChangePageConversion = (event: React.ChangeEvent<unknown>, newPage: number) => {
+    const limit = 10;
+    const offset = (newPage - 1) * limit;
+    getConversions({limit, offset}, {
+      onSuccess: ({data}) => {
+        setConversionsData(data?.results);
+      }
+    });
+    setPageConversion(newPage);
+  };
+
   return (
     <Box>
-      <FilterSection/>
-      <TableSection listConversion={conversionsData}/>
+      <StyledContainer>
+        <FilterSection
+          setInputValues={updateFilter}
+          inputValues={inputValues}
+          apply={() => filterApply(
+            inputValues.type,
+            inputValues.status,
+          )}
+          isLoading={loading}
+          closeFilter={() => {
+            closeFilter();
+          }}
+          totalCount={totalCount}
+        />
+        <TableSection listConversion={conversionsData}/>
+      </StyledContainer>
+      {data?.data.count > 0 && !loading && (
+        <Stack padding="10px">
+          <Pagination
+            count={pageCountConversion}
+            page={pageConversion}
+            shape="rounded"
+            onChange={handleChangePageConversion}
+            size="small"
+          />
+        </Stack>
+      )}
     </Box>
   );
 }

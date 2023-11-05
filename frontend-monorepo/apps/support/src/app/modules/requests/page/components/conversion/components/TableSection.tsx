@@ -1,19 +1,22 @@
-import { FC } from 'react';
+import {FC} from 'react';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/material/styles';
-import { TableRowsLoader, TableList } from '@new-zion/theme-ui';
+import {useTheme} from '@mui/material/styles';
+import {TableRowsLoader, TableList, ActionsTable} from '@new-zion/theme-ui';
 import {
   headerTableConversion,
   headerTableMobileConversion,
 } from '../../../../core/constant';
-import { IConversion } from '../../../../core/model';
+import {IConversion} from '../../../../core/model';
+import moment from 'moment';
+import Box from '@mui/material/Box';
+import {moreListConversion} from '../../../../core/constant';
 
 export type ListConversion = {
   listConversion?: IConversion[],
 }
-const TableSection: FC<ListConversion> = ({ listConversion }) => {
+const TableSection: FC<ListConversion> = ({listConversion}) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const validateString = (text: string | undefined) => {
@@ -38,31 +41,32 @@ const TableSection: FC<ListConversion> = ({ listConversion }) => {
               {validateString(item.reference)}
             </TableCell>
             <TableCell align="center" size="small">
-              {item.amount_from}
+              {validateString(item.currency)}
             </TableCell>
             <TableCell align="center" size="small">
-              {item.amount_to}
+              {item.amount}
+            </TableCell>
+            <TableCell align="center" size="small">
+              {item.converted_amount}
             </TableCell>
             <TableCell
               align="center"
               size="small"
-              sx={{ display: isMobile ? 'none' : 'table-cell' }}
+              sx={{display: isMobile ? 'none' : 'table-cell'}}
             >
-              {validateString(item.created_at)}
+              <Box>
+                {moment.utc(new Date(item.created_at).toISOString()).format('D MMM YYYY, hh:mma')}
+              </Box>
             </TableCell>
-            <TableCell
-              align="center"
-              size="small"
-              sx={{ display: isMobile ? 'none' : 'table-cell' }}
-            >
-              {validateString(item.status)}
+            <TableCell align="center" size="small">
+              <ActionsTable list={moreListConversion} id={item.id}/>
             </TableCell>
           </TableRow>
         ))
       ) : isMobile ? (
-        <TableRowsLoader rowsNum={10} column={3} />
+        <TableRowsLoader rowsNum={10} column={4}/>
       ) : (
-        <TableRowsLoader rowsNum={10} column={5} />
+        <TableRowsLoader rowsNum={10} column={6}/>
       )}
     </TableList>
   );

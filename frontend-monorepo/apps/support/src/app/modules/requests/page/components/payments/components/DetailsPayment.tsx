@@ -1,0 +1,128 @@
+import {useEffect, useState} from 'react';
+import {useLocation} from 'react-router-dom';
+import {useMutation} from '@tanstack/react-query';
+import {requestApi} from '../../../../core/service';
+import moment from 'moment';
+import Box from '@mui/material/Box';
+import {Back, ZionBaseCard} from '@new-zion/theme-ui';
+import LabelValue from '../../../../../../../core/components/label-value';
+
+const DetailsPayment = () => {
+  const [dataPayment, setDataPayment] = useState({
+    reference: '',
+    amount: '',
+    order_id: '',
+    order_description: '',
+    type: '',
+    status: '',
+    address: '',
+    currency: '',
+    received_amount: '',
+    outcome_amount: '',
+    fixed_rate: '',
+    fee_paid_by_user: '',
+    commission: '',
+    commission_paid_by_user: '',
+    rate: '',
+    invoice_reference: '',
+    invoice_currency: '',
+    invoice_amount: '',
+    deposit_hash: '',
+  });
+  const location = useLocation();
+  const {mutate: getPayment} = useMutation(requestApi.usePaymentWithId);
+
+  const id = location.pathname.split('/')[4];
+  useEffect(() => {
+    getPayment(
+      {id},
+      {
+        onSuccess: ({data}) => {
+          const listPayment = {
+            reference: '',
+            amount: '',
+            order_id: '',
+            order_description: '',
+            type: '',
+            status: '',
+            address: '',
+            currency: '',
+            received_amount: '',
+            outcome_amount: '',
+            fixed_rate: '',
+            fee_paid_by_user: '',
+            commission: '',
+            commission_paid_by_user: '',
+            rate: '',
+            invoice_reference: '',
+            invoice_currency: '',
+            invoice_amount: '',
+            deposit_hash: '',
+          };
+          data.created_at = moment
+            .utc(new Date(data.created_at).toISOString())
+            .format('D MMM YYYY, hh:mma');
+          listPayment.reference = data.reference;
+          listPayment.amount = data.amount;
+          listPayment.currency = data.currency;
+          listPayment.order_id = data.order_id ? data.order_id : '-';
+          listPayment.order_description = data.order_description ? data.order_description : '-';
+          listPayment.type = data.type;
+          listPayment.status = data.status;
+          listPayment.address = data.address ? data.address : '-';
+          listPayment.received_amount = data.received_amount ? data.received_amount : '-';
+          listPayment.outcome_amount = data.outcome_amount;
+          listPayment.fixed_rate = data.fixed_rate ? 'Enable' : 'disable';
+          listPayment.fee_paid_by_user = data.fee_paid_by_user ? 'Enable' : 'disable';
+          listPayment.commission = data.commission ? 'Enable' : 'disable';
+          listPayment.commission_paid_by_user = data.commission_paid_by_user ? 'Enable' : 'disable';
+          listPayment.rate = data.rate ? data.rate : '-';
+          listPayment.invoice_reference = data.invoice_reference ? data.invoice_reference : '-';
+          listPayment.invoice_currency = data.invoice_currency ? data.invoice_currency : '-';
+          listPayment.invoice_amount = data.invoice_amount ? data.invoice_amount : '-';
+          listPayment.deposit_hash = data.deposit_hash ? data.deposit_hash : '-';
+          setDataPayment(listPayment);
+        },
+      }
+    );
+  }, []);
+
+  const title: Record<string, string> = {
+    'reference': 'reference',
+    'currency': 'currency',
+    'amount': 'amount',
+    'order_id': 'order id',
+    'order_description': 'order description',
+    'type': 'type',
+    'status': 'status',
+    'address': 'address',
+    'received_amount': 'received amount',
+    'outcome_amount': 'outcome amount',
+    'fixed_rate': 'fixed rate',
+    'fee_paid_by_user': 'fee paid by user',
+    'commission': 'commission',
+    'commission_paid_by_user': 'commission paid by user',
+    'rate': 'rate',
+    'invoice_reference': 'invoice reference',
+    'invoice_currency': 'invoice currency',
+    'invoice_amount': 'invoice amount',
+    'deposit_hash': 'deposit hash',
+  }
+  return (
+    <Box>
+      <Back link='/requests/payments'/>
+      <ZionBaseCard title="Payments" titleSize="largeBold">
+        <Box padding="20px">
+          {Object.keys(title).map((key) => {
+            return (
+              <LabelValue key={key} label={title[key]} value={dataPayment[key as keyof typeof dataPayment]}/>
+            )
+          }
+          )}
+        </Box>
+      </ZionBaseCard>
+    </Box>
+  );
+};
+
+export default DetailsPayment;

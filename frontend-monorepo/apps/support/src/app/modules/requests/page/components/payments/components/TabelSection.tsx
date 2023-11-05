@@ -3,12 +3,13 @@ import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {useTheme} from '@mui/material/styles';
-import {TableRowsLoader, TableList} from '@new-zion/theme-ui';
+import {TableRowsLoader, TableList, ActionsTable} from '@new-zion/theme-ui';
 import {
   headerTablePayment,
   headerTableMobilePayment,
 } from '../../../../core/constant';
 import {IListPayment} from '../../../../core/model';
+import {moreListPayment} from '../../../../core/constant';
 
 export type PaymentProps = {
   listPayment?: IListPayment[],
@@ -59,12 +60,15 @@ const TableSection: FC<PaymentProps> = ({listPayment}) => {
             >
               {validateString(item.status)}
             </TableCell>
+            <TableCell align="center" size="small">
+              <ActionsTable list={moreListPayment} id={item.id}/>
+            </TableCell>
           </TableRow>
         ))
       ) : isMobile ? (
-        <TableRowsLoader rowsNum={10} column={3}/>
+        <TableRowsLoader rowsNum={10} column={4}/>
       ) : (
-        <TableRowsLoader rowsNum={10} column={6}/>
+        <TableRowsLoader rowsNum={10} column={7}/>
       )}
     </TableList>
   );

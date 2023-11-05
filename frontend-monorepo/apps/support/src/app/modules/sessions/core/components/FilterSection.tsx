@@ -34,13 +34,10 @@ const FilterSection: FC<IFilter> = ({
         <GridSection>
           <TextField
             placeholder="IP"
-            value={inputValues.ip_address}
-            onChange={(e) => handleInputChange('ip_address', e.target.value)}
+            value={inputValues.ip_address__icontains}
+            onChange={(e) => handleInputChange('ip_address__icontains', e.target.value)}
           />
         </GridSection>
-        <Grid item xs={7} xl={3}>
-          <TextField placeholder="date picker"/>
-        </Grid>
       </Grid>
     </FilterContainer>
   );

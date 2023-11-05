@@ -12,10 +12,10 @@ export interface IGridSection {
 
 export interface IFilter {
   setInputValues: (values: {
-    ip_address: string
+    ip_address__icontains: string
   }) => void,
   inputValues: {
-    ip_address: string,
+    ip_address__icontains: string,
   }
   apply: () => void,
   isLoading: boolean,

@@ -1,23 +1,33 @@
 import apiService from '../../../../../core/services';
+import {APIPayment, APIWithdrawal, IFilterSectionConversion} from '../model';
 
 export const GET_CONVERSION = 'conversions/';
 export const GET_WITHDRAWAL = 'withdrawals/';
 export const GET_PAYMENT = 'payments/';
 
-
-type ApiRequestOptions = {
-  limit?: number;
-  offset?: number;
-};
-
+type Params = {
+  id: string
+}
 export const requestApi = {
-  useConversionApi: (params: ApiRequestOptions) =>
-    apiService.get(GET_CONVERSION, { params }),
+  useConversionApi: (params: IFilterSectionConversion) =>
+    apiService.get(GET_CONVERSION, {params}),
 
-  useWithdrawalApi: (params: ApiRequestOptions) =>
-    apiService.get(GET_WITHDRAWAL, { params }),
+  useConversionWithId: ({id}: Params) => {
+    return apiService.get(`${GET_CONVERSION}${id}/`)
+  },
 
-  usePayment: (params: ApiRequestOptions) => {
+  useWithdrawalApi: (params: APIWithdrawal) =>
+    apiService.get(GET_WITHDRAWAL, {params}),
+
+  useWithdrawalWithId: ({id}: Params) => {
+    return apiService.get(`${GET_WITHDRAWAL}${id}/`)
+  },
+
+  usePayment: (params: APIPayment) => {
     return apiService.get(`${GET_PAYMENT}`, {params})
+  },
+
+  usePaymentWithId: ({id}: Params) => {
+    return apiService.get(`${GET_PAYMENT}${id}/`)
   },
 };

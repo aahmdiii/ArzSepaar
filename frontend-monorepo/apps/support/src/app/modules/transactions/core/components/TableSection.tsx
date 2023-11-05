@@ -62,7 +62,7 @@ const TableSection: FC<TransactionProps> = ({list}) => {
       ) : isMobile ? (
         <TableRowsLoader rowsNum={10} column={4}/>
       ) : (
-        <TableRowsLoader rowsNum={10} column={5}/>
+        <TableRowsLoader rowsNum={10} column={6}/>
       )}
     </TableList>
   );

@@ -12,11 +12,14 @@ export interface IGridSection {
 
 export interface IConversion {
   reference: string,
-  amount_from: number,
-  amount_to: number,
+  amount: number,
+  currency: string,
+  converted_amount: number,
+  commission: number,
+  type: number,
   created_at: string
   status: string,
-  id: number,
+  id: string,
 }
 
 export interface IListWithdrawal {
@@ -25,7 +28,7 @@ export interface IListWithdrawal {
   address: string,
   created_at: string,
   status: string,
-  id: number,
+  id: string,
 }
 
 export interface IGridSection {
@@ -40,4 +43,122 @@ export interface IListPayment {
   created_at: string,
   status: string,
   id: string,
+}
+
+export interface IApiConversion {
+  id: string
+  params?: {
+    limit?: number,
+    offset?: number,
+    type?: string,
+    status?: string,
+  }
+}
+
+export interface IFilterSectionConversion {
+  limit?: number,
+  offset?: number,
+  type?: string,
+  status?: string,
+}
+
+export interface IFilterSectionPayment {
+  limit?: number,
+  offset?: number,
+  type?: string,
+  status?: string,
+  feePaidByUser?: string,
+  fixesRate?: string,
+  orderId?: string,
+  reference?: string,
+  transactionHash?: string,
+}
+
+export interface IFilterSectionWithdrawal {
+  limit?: number,
+  offset?: number,
+  address?: string,
+  reference?: string,
+  type?: string,
+  status?: string,
+}
+
+export interface APIWithdrawal {
+  limit?: number,
+  offset?: number,
+  address__icontains?: string,
+  reference__icontains?: string,
+  type?: string,
+  status?: string,
+}
+
+export interface APIPayment {
+  limit?: number,
+  offset?: number,
+  fee_paid_by_user?: string,
+  reference__icontains?: string,
+  type?: string,
+  status?: string,
+  fixed_rate?: string,
+  order_id__icontains?: string,
+  transactions__transaction_hash__icontains?: string,
+}
+
+export interface IFilterConversion {
+  setInputValues: (values: {
+    type: string,
+    status: string,
+  }) => void,
+  inputValues: {
+    type: string,
+    status: string,
+  }
+  apply: () => void,
+  isLoading: boolean,
+  totalCount: number,
+  closeFilter: () => void,
+}
+
+export interface IFilterPayment {
+  setInputValues: (values: {
+    fee_paid_by_user: string,
+    fixed_rate: string,
+    status: string,
+    order_id__icontains: string,
+    reference__icontains: string,
+    type: string,
+    transactions__transaction_hash__icontains: string,
+  }) => void,
+  inputValues: {
+    fee_paid_by_user: string,
+    fixed_rate: string,
+    status: string,
+    order_id__icontains: string,
+    reference__icontains: string,
+    type: string,
+    transactions__transaction_hash__icontains: string,
+  }
+  apply: () => void,
+  isLoading: boolean,
+  totalCount: number,
+  closeFilter: () => void,
+}
+
+export interface IFilterWithdrawal {
+  setInputValues: (values: {
+    address__icontains: string,
+    reference__icontains: string,
+    type: string,
+    status: string,
+  }) => void,
+  inputValues: {
+    address__icontains: string,
+    reference__icontains: string,
+    type: string,
+    status: string,
+  }
+  apply: () => void,
+  isLoading: boolean,
+  totalCount: number,
+  closeFilter: () => void,
 }

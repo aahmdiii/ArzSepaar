@@ -59,6 +59,13 @@ const APIKeys = () => {
             limit: 10,
             offset: 0,
           }
+        }, {
+          onSuccess: ({data}) => {
+            setApiKeysData(data?.results);
+            if (data) {
+              setPageCount(Math.ceil(data.count / 10));
+            }
+          }
         });
       }
     })

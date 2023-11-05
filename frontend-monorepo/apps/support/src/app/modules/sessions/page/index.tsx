@@ -11,7 +11,7 @@ import {IListSession, IFilterSession} from '../core/model';
 
 const Sessions = () => {
   const [inputValues, setInputValues] = useState({
-    ip_address: '',
+    ip_address__icontains: '',
   });
   const [sessionData, setSessionData] = useState<IListSession[] | undefined>();
   const [pageCount, setPageCount] = useState<number>();
@@ -31,7 +31,7 @@ const Sessions = () => {
     }: IFilterSession
   ) => {
     getSessions(
-      {limit, offset, ip_address: ipAddress}, {
+      {limit, offset, ip_address__icontains: ipAddress}, {
         onSuccess: ({data}) => {
           setSessionData(data?.results);
           if (data) {
@@ -71,8 +71,8 @@ const Sessions = () => {
     });
     setPage(newPage);
   };
-  const updateIpAddress = (value: { ip_address: string }) => {
-    setInputValues({ip_address: value.ip_address});
+  const updateIpAddress = (value: { ip_address__icontains: string }) => {
+    setInputValues({ip_address__icontains: value.ip_address__icontains});
   };
 
   const filterApply = (
@@ -89,7 +89,7 @@ const Sessions = () => {
 
   const closeFilter = () => {
     setInputValues({
-      ip_address: '',
+      ip_address__icontains: '',
     })
     filterApply('');
   };
@@ -100,7 +100,7 @@ const Sessions = () => {
           setInputValues={updateIpAddress}
           inputValues={inputValues}
           apply={() => filterApply(
-            inputValues.ip_address,
+            inputValues.ip_address__icontains,
           )}
           isLoading={loading}
           closeFilter={() => {
