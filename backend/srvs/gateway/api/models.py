@@ -59,6 +59,7 @@ from django.db.models.functions import Coalesce, Lower, Trunc
 from django.shortcuts import get_object_or_404
 from django.template.loader import render_to_string
 from django.utils import timezone
+from django.utils.timezone import make_aware
 from django_otp import devices_for_user
 from phonenumber_field.modelfields import PhoneNumberField
 from rest_framework.authtoken.models import Token as BaseToken
@@ -1663,7 +1664,6 @@ class TransactionRequest(BaseAbstractModel):
                 type__in=(
                     Transaction.Type.DEPOSIT,
                     Transaction.Type.MANUAL_COLLECT,
-                    Transaction.Type.MULTIPLE_DEPOSIT,
                 ),
             )
             if deposits.exists():
@@ -1683,7 +1683,6 @@ class TransactionRequest(BaseAbstractModel):
                 type__in=(
                     Transaction.Type.DEPOSIT,
                     Transaction.Type.MANUAL_COLLECT,
-                    Transaction.Type.MULTIPLE_DEPOSIT,
                 ),
             )
             if deposits.exists():
@@ -1828,7 +1827,6 @@ class Payment(TransactionRequest):
         transaction = self.transactions.filter(
             type__in=(
                 Transaction.Type.DEPOSIT,
-                Transaction.Type.MULTIPLE_DEPOSIT,
                 Transaction.Type.MANUAL_COLLECT,
             ),
         ).aggregate(total=Sum("amount"))
@@ -1897,16 +1895,16 @@ class Payment(TransactionRequest):
         if not self.transactions.filter(type=Transaction.Type.DEPOSIT).exists():
             return None
 
-        return self.transactions.get(
+        return self.transactions.filter(
             type=Transaction.Type.DEPOSIT,
-        ).transaction_hash
+        ).first().transaction_hash
 
     @property
     def deposit_block_date(self) -> DateTimeField | None:
         if not self.transactions.filter(type=Transaction.Type.DEPOSIT).exists():
             return None
 
-        return self.transactions.get(type=Transaction.Type.DEPOSIT).block_date
+        return self.transactions.filter(type=Transaction.Type.DEPOSIT).first().block_date
 
     @property
     def transaction_deposit(self) -> Transaction:
@@ -1963,9 +1961,22 @@ class Payment(TransactionRequest):
             fee = self.transactions.get(type=Transaction.Type.COLLECT).fee or 0
             return fee
         else:
-            delegate_fee = self.transactions.get(type=Transaction.Type.DELEGATE).fee or 0
-            reclaim_fee = self.transactions.get(type=Transaction.Type.RECLAIM).fee or 0
-            collect_fee = self.transactions.get(type=Transaction.Type.COLLECT).fee or 0
+            last_deposit: Transaction = self.transactions.order_by("block_date").filter(
+                type=Transaction.Type.DEPOSIT).last()
+            if not last_deposit:
+                return 0
+            delegate_fee = self.transactions.get(
+                type=Transaction.Type.DELEGATE,
+                block_date__gt=last_deposit.block_date,
+            ).fee or 0
+            reclaim_fee = self.transactions.get(
+                type=Transaction.Type.RECLAIM,
+                block_date__gt=last_deposit.block_date,
+            ).fee or 0
+            collect_fee = self.transactions.get(
+                type=Transaction.Type.COLLECT,
+                block_date__gt=last_deposit.block_date,
+            ).fee or 0
             fee = (delegate_fee + reclaim_fee + collect_fee)
 
             fee = fee / 10 ** currency.network.native_coin.decimals
@@ -2032,24 +2043,38 @@ class Payment(TransactionRequest):
                 return None
 
     def collect(self):
-        if not self.currency.native and not self.transactions.filter(type=2).exists():
-            raise InsufficientNativeCurrency(detail="not enough native currency")
+        if not self.currency.native:
+            native_coin_balance = self.blockchain_client.get_balance(self.wallet.address)
+            if self.currency.fee > native_coin_balance:
+                raise InsufficientNativeCurrency(detail="not enough native currency")
 
         if self.balance > 0:
             shop_currency: ShopCurrency = ShopCurrency.objects.get(
                 shop=self.preliminary_transaction.shop,
                 currency=self.currency,
             )
-            if self.preliminary_transaction.shop.auto_convert and shop_currency.auto_convert:
+            denominator = 10 ** (
+                self.currency.coin.decimals -
+                self.currency.coin.conversion_allowed_decimals
+            )
+            conversion_amount = (self.balance // denominator) * denominator
+
+            min_amount = (
+                (
+                    (
+                        MIN_CONVERTABLE_AMOUNT * 10 ** PRICE_DECIMALS
+                    ) / self.currency.coin.price
+                ) * 10 ** self.currency.coin.decimals
+            )
+            if (
+                self.preliminary_transaction.shop.auto_convert and
+                shop_currency.auto_convert and
+                min_amount > conversion_amount
+            ):
                 receiver: str = binance.get_deposit_address(
                     coin_code=self.currency.coin.code,
                     network_name=self.currency.network.native_coin.code,
                 )
-                denominator = 10 ** (
-                    self.currency.coin.decimals -
-                    self.currency.coin.conversion_allowed_decimals
-                )
-                conversion_amount = (self.balance // denominator) * denominator
 
                 conversion: Conversion = Conversion()
                 conversion.currency = self.currency
@@ -2252,7 +2277,7 @@ class Payment(TransactionRequest):
         transactions = sorted(transactions, key=itemgetter("time"))
 
         for tx in transactions:
-            block_date = datetime.fromtimestamp(tx["time"])
+            block_date = make_aware(datetime.fromtimestamp(tx["time"]))
             if block_date < self.created_at:
                 continue
 
@@ -2275,13 +2300,13 @@ class Payment(TransactionRequest):
                 and native_currency.name == tx["currency"]
             )
             if deposit_condition:
-                transaction_type = 1
+                transaction_type = Transaction.Type.DEPOSIT
             elif collect_condition:
-                transaction_type = 3
+                transaction_type = Transaction.Type.COLLECT
             elif delegate_condition:
-                transaction_type = 2
+                transaction_type = Transaction.Type.DELEGATE
             elif reclaim_condition:
-                transaction_type = 4
+                transaction_type = Transaction.Type.RECLAIM
             else:
                 continue
 
@@ -2306,29 +2331,43 @@ class Payment(TransactionRequest):
         self.save()
 
     def extract_internal_transactions(self):
-        transaction_ = self.transactions.filter(
+        transactions = self.transactions.filter(
             type__in=(
                 Transaction.Type.DEPOSIT,
                 Transaction.Type.MANUAL_COLLECT,
             ),
         )
-        if transaction_.exists():
-            transaction_ = transaction_.first()
-            InternalTransaction.add_deposit(
-                amount=(transaction_.amount - (self.fee + self.commission)),
-                shop=self.preliminary_transaction.shop,
-                currency=self.currency,
+        if transactions.exists():
+            deposits_total_amount = transactions.aggregate(total_amount=Sum("amount"))["total_amount"]
+            internal_transaction_total_amount = InternalTransaction.objects.filter(
                 transaction_request=self,
-            )
+                type=InternalTransaction.Type.Deposit,
+            ).aggregate(total_amount=Sum("amount"))["total_amount"] or 0
+            if (
+                internal_transaction_total_amount == 0 or
+                (deposits_total_amount - (self.fee + self.commission)) > internal_transaction_total_amount
+            ):
+                fee = self.fee
+                commission = self.commission
+                if transactions.count() > 1:
+                    fee += self.real_fee
+                    commission += self.commission
+                amount = (deposits_total_amount - (fee + commission)) - internal_transaction_total_amount
+                InternalTransaction.add_deposit(
+                    amount=amount,
+                    shop=self.preliminary_transaction.shop,
+                    currency=self.currency,
+                    transaction_request=self,
+                )
 
-            InternalTransaction.add_affiliate(
-                amount=self.commission,
-                shop=self.preliminary_transaction.shop,
-                transaction_request=self,
-            )
+                InternalTransaction.add_affiliate(
+                    amount=self.commission,
+                    shop=self.preliminary_transaction.shop,
+                    transaction_request=self,
+                )
 
-            self.confirmed_at = timezone.now()
-            self.save()
+                self.confirmed_at = timezone.now()
+                self.save()
 
     def update_status(self):
         deposits = None
@@ -2337,7 +2376,6 @@ class Payment(TransactionRequest):
                 type__in=(
                     Transaction.Type.DEPOSIT,
                     Transaction.Type.MANUAL_COLLECT,
-                    Transaction.Type.MULTIPLE_DEPOSIT,
                 ),
             )
 
@@ -2374,66 +2412,6 @@ class Payment(TransactionRequest):
                 self.status = TransactionRequest.Status.COMPLETED
         elif self.due_date < timezone.now():
             self.status = TransactionRequest.Status.EXPIRED
-
-    def extract_multiple_deposit_transactions(self):
-        if self.method == TransactionRequest.Method.MOCK:
-            return
-
-        transactions = self.blockchain_client.get_transactions(
-            self.wallet.address,
-        )
-        transactions = sorted(transactions, key=itemgetter("time"))
-        deposit_txs = []
-        for tx in transactions:
-            deposit_condition = (
-                self.wallet.address == tx["receiver"]
-                and self.currency.name == tx["currency"]
-            )
-            if deposit_condition:
-                deposit_txs.append(tx)
-
-        if len(deposit_txs) > 1:
-            current_deposits = self.transactions.filter(
-                type__in=(Transaction.Type.DEPOSIT, Transaction.Type.MULTIPLE_DEPOSIT),
-            )
-            for dtx in deposit_txs:
-                exist = False
-                for current_dtx in current_deposits:
-                    if dtx["hash"] == current_dtx.transaction_hash:
-                        exist = True
-                if not exist:
-                    block_date = datetime.fromtimestamp(dtx["time"])
-                    currency = Currency.objects.get(name=dtx["currency"])
-                    transaction = Transaction(
-                        transaction_hash=dtx["hash"],
-                        sender=dtx["sender"],
-                        receiver=dtx["receiver"],
-                        amount=int(dtx["amount"]),
-                        fee=int(dtx["fee"]),
-                        height=int(dtx["height"]),
-                        currency=currency,
-                        block_date=block_date,
-                        transaction_request=self,
-                        type=Transaction.Type.MULTIPLE_DEPOSIT,
-                    )
-                    transaction.save()
-
-    def extract_multiple_deposit_internal_transactions(self):
-        transactions = self.transactions.filter(
-            type__in=(
-                Transaction.Type.MULTIPLE_DEPOSIT,
-            ),
-        )
-        for transaction_ in transactions:
-            InternalTransaction.add_deposit(
-                amount=(transaction_.amount - (self.fee + self.commission)),
-                shop=self.preliminary_transaction.shop,
-                currency=self.currency,
-                transaction_request=self,
-            )
-
-            self.confirmed_at = timezone.now()
-            self.save()
 
 
 class Withdrawal(TransactionRequest):
@@ -2875,7 +2853,6 @@ class Transaction(BaseAbstractModel):
         WITHDRAW: int = 6
         MANUAL_WITHDRAW: int = 7
         BINANCE_WITHDRAW: int = 8
-        MULTIPLE_DEPOSIT: int = 9
 
     transaction_request: ForeignKey[TransactionRequest] = ForeignKey(
         TransactionRequest,

@@ -211,8 +211,6 @@ class PaymentAdmin(admin.ModelAdmin):
         "reclaim_transactions",
         "manual_collect",
         "update_status",
-        "extract_multiple_deposit_transactions",
-        "extract_multiple_deposit_internal_transactions",
     ]
 
     def deposit_link(self, obj: Payment):
@@ -377,21 +375,7 @@ class PaymentAdmin(admin.ModelAdmin):
         for payment in queryset:
             payment.save()
 
-    @admin.action(description="extract multiple deposit transactions")
-    def extract_multiple_deposit_transactions(self, request, queryset: QuerySet):
-        _ = request
-        del request
 
-        for payment in queryset:
-            payment.extract_multiple_deposit_transactions()
-
-    @admin.action(description="extract multiple deposit internal transactions")
-    def extract_multiple_deposit_internal_transactions(self, request, queryset: QuerySet):
-        _ = request
-        del request
-
-        for payment in queryset:
-            payment.extract_multiple_deposit_internal_transactions()
 
 
 @admin.register(Conversion)
