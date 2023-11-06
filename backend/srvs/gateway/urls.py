@@ -225,7 +225,21 @@ if GATEWAY_TYPE == "TEST":
         path("", include("allauth_2fa.urls")),
     ]
 
-if settings.DEBUG:
+if GATEWAY_TYPE == "DOC":
+    from drf_spectacular.views import (
+        SpectacularAPIView,
+        SpectacularRedocView,
+    )
+
+    swagger_urls = [
+        path("", include(self_router.urls)),
+        path("", include(shop_router.urls)),
+    ]
+    urlpatterns += [
+        path("schema/", SpectacularAPIView.as_view(patterns=swagger_urls), name="schema"),
+        path("", SpectacularRedocView.as_view(url_name="schema"), name="schema-redoc"),
+    ]
+elif settings.DEBUG:
     from drf_spectacular.views import (
         SpectacularAPIView,
         SpectacularRedocView,
