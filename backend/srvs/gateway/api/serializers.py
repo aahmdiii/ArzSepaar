@@ -580,41 +580,19 @@ class SupportShopCurrencySerializer(BaseSerializer):
 
 
 class SupportInvoiceSerializer(BaseInvoiceSerializer):
-    created_at: DateTimeField = DateTimeField(read_only=True)
-    modified_at: DateTimeField = DateTimeField(read_only=True)
-    order_description: CharField = CharField(read_only=True)
-    payment_address: CharField = CharField(read_only=True)
-    payment_currency: CharField = CharField(
-        read_only=True,
-        source="payment_currency_name",
-    )
-    payment_amount: DecimalField = DecimalField(
-        read_only=True,
-        source="payment_standard_amount",
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=ROUND_DECIMAL,
-    )
-    payment_received_amount: DecimalField = DecimalField(
-        read_only=True,
-        source="payment_standard_received_amount",
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=ROUND_DECIMAL,
-    )
-    payment_outcome_amount: DecimalField = DecimalField(
-        read_only=True,
-        source="payment_standard_outcome_amount",
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=ROUND_DECIMAL,
-    )
-    payment_fixed_rate: BooleanField = BooleanField(read_only=True)
-    payment_fee_paid_by_user: BooleanField = BooleanField(read_only=True)
-    payment_rate: DecimalField = DecimalField(
-        read_only=True,
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=ROUND_DECIMAL,
-    )
-    deposit_hash: CharField = CharField(read_only=True)
-    deposit_block_date: DateTimeField = DateTimeField(read_only=True)
+    class Meta:
+        model = Invoice
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "amount",
+            "currency",
+            "order_description",
+            "order_id",
+            "fixed_rate",
+            "fee_paid_by_user",
+            "commission_paid_by_user",
+            "reference",
+        ]
 
 
 class SupportManualCollectPayment(Serializer):
