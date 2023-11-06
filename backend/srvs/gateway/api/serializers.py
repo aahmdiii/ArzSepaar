@@ -1205,7 +1205,7 @@ class PublicGenerateSubscriptionCustomerPayment(BaseSerializer):
         source="standard_amount",
         read_only=True,
     )
-    currency: CharField = CharField(required=False)
+    currency: CharField = CharField(source="currency.name", required=True)
     reference: CharField = CharField(read_only=True)
     status: CharField = CharField(
         source="get_status_display",
@@ -1240,24 +1240,24 @@ class PublicGenerateSubscriptionCustomerPayment(BaseSerializer):
             "subscription",
         ]
 
-    def validate(self, data):
+    def create(self, validated_data):
         subscription_customer = self.context["subscription_customer"]
-        currency_name = data.get("currency")
-        if currency_name is None:
-            currency_name = "USDTERC20"
+        validated_data["preliminary_transaction"] = subscription_customer
 
+        currency_name = validated_data.pop("currency").pop("name")
         currency: Currency = get_object_or_404(Currency, name=currency_name)
+        validated_data["currency"] = currency
+
         if currency.disable:
             raise DisabledCoin(
                 "selected currency is disable please select another coin",
             )
 
-        data["preliminary_transaction"] = subscription_customer.subscription
-        data["subscription_customer"] = subscription_customer
-        data["currency"] = currency
-        data["type"] = Payment.Type.SUBSCRIBE_PAYMENT
+        validated_data["preliminary_transaction"] = subscription_customer.subscription
+        validated_data["subscription_customer"] = subscription_customer
 
-        return data
+        validated_data["type"] = Payment.Type.SUBSCRIBE_PAYMENT
+        return super().create(validated_data)
 
 
 class PublicPaymentSerializer(BaseSerializer):
@@ -2044,7 +2044,20 @@ class SelfPosLinkSerializer(BaseSerializer):
         return super().create(validated_data)
 
 
+class SelfSubscriptionCustomerSerializer(BaseSerializer):
+    class Meta:
+        model = SubscriptionCustomer
+        fields = [
+            "email",
+            "accepted",
+        ]
+        read_only_fields = [
+            "accepted",
+        ]
+
+
 class SelfSubscriptionSerializer(BaseSerializer):
+    subscribers: SelfSubscriptionCustomerSerializer = SelfSubscriptionCustomerSerializer(many=True)
     amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
@@ -2063,9 +2076,12 @@ class SelfSubscriptionSerializer(BaseSerializer):
             "currency",
             "amount",
             "title",
+            "subscribers",
         ]
 
     def create(self, validated_data):
+        subscribers = validated_data.pop("subscribers")
+
         validated_data["shop"] = Shop.objects.get(id=self.context["view"].kwargs["shop_pk"])
 
         currency_name = validated_data.pop("currency").pop("name")
@@ -2075,7 +2091,16 @@ class SelfSubscriptionSerializer(BaseSerializer):
         amount = validated_data.pop("standard_amount")
         validated_data["amount"] = amount * 10 ** currency.coin.decimals
 
-        return super().create(validated_data)
+        with db_transaction.atomic():
+            subscription = super().create(validated_data)
+
+            for subscriber in subscribers:
+                SubscriptionCustomer.objects.create(
+                    email=subscriber["email"],
+                    subscription=subscription,
+                )
+
+        return subscription
 
 
 class SelfInviteSubscriptionCustomerSerializer(Serializer):

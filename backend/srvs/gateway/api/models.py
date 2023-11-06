@@ -1543,6 +1543,7 @@ class SubscriptionCustomer(BaseAbstractModel):
     subscription: ForeignKey[Subscription] = ForeignKey(
         to=Subscription,
         on_delete=RESTRICT,
+        related_name="subscribers",
     )
     sent_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
 
@@ -1550,6 +1551,17 @@ class SubscriptionCustomer(BaseAbstractModel):
 
     class Meta:
         unique_together = [["email", "subscription"]]
+
+    @property
+    def payments(self) -> QuerySet:
+        raise NotImplementedError
+
+    @property
+    def accepted(self):
+        end = timezone.now()
+        start = end - timedelta(self.subscription.interval_day)
+        payments = self.payments.filter(confirmed_at__gte=start, confirmed_at__lte=end)
+        return payments.exists()
 
 
 class TransactionRequest(BaseAbstractModel):
