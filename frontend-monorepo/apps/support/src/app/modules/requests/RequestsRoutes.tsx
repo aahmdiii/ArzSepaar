@@ -17,9 +17,9 @@ const RequestRoutes = () => {
       />
       <Route>
         <Route element={<MainContainer/>}>
-          <Route path='/conversions/details/:conversionsId' element={<DetailsConversion/>}/>
-          <Route path='/withdrawals/details/:withdrawalsId' element={<DetailsWithdrawal/>}/>
-          <Route path='/payments/details/:paymentsId' element={<DetailsPayment/>}/>
+          <Route path='/conversions/:conversionsId' element={<DetailsConversion/>}/>
+          <Route path='/withdrawals/:withdrawalsId' element={<DetailsWithdrawal/>}/>
+          <Route path='/payments/:paymentsId' element={<DetailsPayment/>}/>
           <Route element={<RequestContainer/>}>
             <Route path='/conversions' element={<Conversion/>}/>
             <Route path='/withdrawals' element={<Withdrawal/>}/>

@@ -22,7 +22,7 @@ const DetailsWithdrawal = () => {
   const location = useLocation();
   const {mutate: getWithdrawal} = useMutation(requestApi.useWithdrawalWithId);
 
-  const id = location.pathname.split('/')[4];
+  const id = location.pathname.split('/')[3];
   useEffect(() => {
     getWithdrawal(
       {id},

@@ -1,20 +1,20 @@
-import { useEffect, useState } from 'react';
-import { Back, ZionBaseCard } from '@new-zion/theme-ui';
+import {useEffect, useState} from 'react';
+import {Back, ZionBaseCard} from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import LabelValue from '../../../../../core/components/label-value';
-import { usersApi } from '../../core/service';
-import { useLocation } from 'react-router-dom';
+import {usersApi} from '../../core/service';
+import {useLocation} from 'react-router-dom';
 import moment from 'moment';
-import { useMutation } from '@tanstack/react-query';
+import {useMutation} from '@tanstack/react-query';
 
 const Details = () => {
   const location = useLocation();
   const [dataUser, setDataUser] = useState<any>();
-  const { mutate: getUser } = useMutation(usersApi.useUsersApiWithId);
-  const id = location.pathname.split('/')[3];
+  const {mutate: getUser} = useMutation(usersApi.useUsersApiWithId);
+  const id = location.pathname.split('/')[2];
   useEffect(() => {
     getUser(
-      { id },
+      {id},
       {
         onSuccess: (response) => {
           setDataUser(response);
@@ -35,7 +35,7 @@ const Details = () => {
 
   return (
     <Box>
-      <Back link="/" />
+      <Back link="/"/>
       <ZionBaseCard title="Details">
         <Box padding="20px">
           {Object.keys(title).map((key) => {
@@ -49,7 +49,7 @@ const Details = () => {
             if (title[key] === 'active') {
               val = val ? 'Active' : 'Inactive';
             }
-            return <LabelValue key={key} label={title[key]} value={val} />;
+            return <LabelValue key={key} label={title[key]} value={val}/>;
           })}
         </Box>
       </ZionBaseCard>

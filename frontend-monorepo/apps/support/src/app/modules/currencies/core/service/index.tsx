@@ -14,7 +14,12 @@ type Params = {
 };
 export const currencyApi = {
   useCurrenciesApi: (params: ApiRequestOptions) =>
-    apiService.get(GET_CURRENCIES, {params}),
+    apiService.get(GET_CURRENCIES, {
+      params: {
+        ...params,
+        ordering: '-created_at',
+      },
+    }),
 
   useCurrenciesWithIDApi: ({id}: Params) =>
     apiService.get(GET_CURRENCIES + id + '/'),

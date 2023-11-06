@@ -10,6 +10,11 @@ type ApiRequestOptions = {
 
 export const sessionApi = {
   useSessionApi: (params: ApiRequestOptions) => {
-    return apiService.get(GET_SESSIONS, {params});
+    return apiService.get(GET_SESSIONS, {
+      params: {
+        ...params,
+        ordering: '-created_at',
+      },
+    });
   },
 }

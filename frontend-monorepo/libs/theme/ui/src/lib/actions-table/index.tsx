@@ -11,7 +11,7 @@ import Box from '@mui/material/Box';
 
 const ITEM_HEIGHT = 48;
 
-const ActionsTable: FC<IList> = ({list, id}) => {
+const ActionsTable: FC<IList> = ({list}) => {
   const options = list?.map((item: IOption) => ({
     label: item.label,
     link: item.link,
@@ -52,7 +52,7 @@ const ActionsTable: FC<IList> = ({list, id}) => {
         }}
       >
         {options.map((option: IOption) => (
-          <MenuItem key={option.label} onClick={() => navigate(option.link + id)}>
+          <MenuItem key={option.label} onClick={() => navigate(option.link)}>
             <Box sx={{cursor: 'pointer'}}>
               <Typography
                 variant="smallSemiBold"

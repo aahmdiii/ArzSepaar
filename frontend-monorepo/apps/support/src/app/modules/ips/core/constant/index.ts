@@ -7,7 +7,7 @@ export interface IHeaderCell {
 export const headerTableIPs: IHeaderCell[] = [
   {id: '1', label: 'Address', textAlign: 'center'},
   {id: '2', label: 'Status', textAlign: 'center'},
-  {id: '2', label: 'Created_at', textAlign: 'center'},
+  {id: '2', label: 'Created At', textAlign: 'center'},
   {id: '3', label: 'Action', textAlign: 'center'},
 ];
 

@@ -12,7 +12,12 @@ type ApiRequestOptions = {
 
 export const transactionApi = {
   useTransactionApi: (params: ApiRequestOptions) => {
-    return apiService.get(GET_TRANSACTIONS, {params});
+    return apiService.get(GET_TRANSACTIONS, {
+      params: {
+        ...params,
+        ordering: '-created_at',
+      },
+    });
   },
   useTransactionsApiWithId: ({id}: Params) => {
     return apiService.get(`${GET_TRANSACTIONS}${id}/`);

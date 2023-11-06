@@ -7,7 +7,7 @@ const UserRoutes = () => {
     <Routes>
       <Route path="/">
         <Route path="/users" element={<Users/>}/>
-        <Route path="/details/:userId" element={<Details/>}/>
+        <Route path="/:userId" element={<Details/>}/>
       </Route>
     </Routes>
   );

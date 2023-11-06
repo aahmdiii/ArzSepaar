@@ -38,7 +38,7 @@ const TableSection: FC<ApiKeysProps> = ({listAPIKey}) => {
             </TableCell>
             <TableCell align="center" size="small">
               <Box>
-                {moment.utc(new Date(item.created_at)).format('D MMM YYYY, hh:mma')}
+                {moment.utc(new Date(item.created)).format('D MMM YYYY, hh:mma')}
               </Box>
             </TableCell>
           </TableRow>

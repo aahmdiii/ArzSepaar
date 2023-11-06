@@ -37,7 +37,7 @@ const Details: FC = () => {
     isLoading: loading,
   } = useMutation(transactionApi.useTransactionsApiWithId);
   const location = useLocation();
-  const id = location.pathname.split('/')[3];
+  const id = location.pathname.split('/')[2];
   useEffect(() => {
     getTransaction(
       {id},

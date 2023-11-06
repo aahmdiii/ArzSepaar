@@ -6,7 +6,7 @@ import {useTheme} from '@mui/material/styles';
 import {TableRowsLoader, TableList, ActionsTable} from '@new-zion/theme-ui';
 import {IUserList} from '../model';
 import moment from 'moment/moment';
-import {headerTable, headerTableMobile, moreList} from '../constant';
+import {headerTable, headerTableMobile} from '../constant';
 import Box from '@mui/material/Box';
 
 export type Props = {
@@ -28,6 +28,23 @@ const TableSection: FC<Props> = ({list}) => {
     }
     return headerTable;
   };
+
+  const generateActions = (id: string) => {
+    return [
+      {
+        label: 'Details',
+        link: '/users/' + id,
+      },
+      {
+        label: 'Shops',
+        link: '/shops/',
+      },
+      {
+        label: 'Sessions',
+        link: '/sessions/',
+      }
+    ];
+  }
 
   return (
     <TableList headerCells={dataTableLabel()}>
@@ -58,7 +75,7 @@ const TableSection: FC<Props> = ({list}) => {
               )}
             </TableCell>
             <TableCell align="center" size="small">
-              <ActionsTable list={moreList} id={(item.id as string)}/>
+              <ActionsTable list={generateActions(item.id)}/>
             </TableCell>
           </TableRow>
         ))

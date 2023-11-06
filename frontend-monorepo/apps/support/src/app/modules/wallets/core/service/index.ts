@@ -9,6 +9,11 @@ type Params = {
 export const GET_WALLETS = 'shop-wallets/';
 export const walletApi = {
   useWalletsApi: (params: Params) => {
-    return apiService.get(`${GET_WALLETS}`, {params})
+    return apiService.get(`${GET_WALLETS}`, {
+      params: {
+        ...params,
+        ordering: '-created_at',
+      },
+    })
   },
 };

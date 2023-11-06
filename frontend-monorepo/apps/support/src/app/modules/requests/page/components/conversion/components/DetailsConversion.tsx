@@ -22,7 +22,7 @@ const DetailsConversion = () => {
   const location = useLocation();
   const {mutate: getConversion} = useMutation(requestApi.useConversionWithId);
 
-  const id = location.pathname.split('/')[4];
+  const id = location.pathname.split('/')[3];
   useEffect(() => {
     getConversion(
       {id},

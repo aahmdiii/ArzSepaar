@@ -9,7 +9,6 @@ import {
   headerTableMobilePayment,
 } from '../../../../core/constant';
 import {IListPayment} from '../../../../core/model';
-import {moreListPayment} from '../../../../core/constant';
 import moment from 'moment/moment';
 import Box from '@mui/material/Box';
 
@@ -31,6 +30,15 @@ const TableSection: FC<PaymentProps> = ({listPayment}) => {
     }
     return headerTablePayment;
   };
+
+  const generateActions = (id: string) => {
+    return [
+      {
+        label: 'Details',
+        link: '/requests/payments/' + id,
+      },
+    ];
+  }
 
   return (
     <TableList headerCells={dataTableLabel()}>
@@ -65,7 +73,7 @@ const TableSection: FC<PaymentProps> = ({listPayment}) => {
               {validateString(item.status)}
             </TableCell>
             <TableCell align="center" size="small">
-              <ActionsTable list={moreListPayment} id={item.id}/>
+              <ActionsTable list={generateActions(item.id)}/>
             </TableCell>
           </TableRow>
         ))

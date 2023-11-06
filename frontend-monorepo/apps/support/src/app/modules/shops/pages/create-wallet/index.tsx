@@ -14,7 +14,7 @@ import {useMutation} from '@tanstack/react-query';
 const CreateWallet = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const shop = location.pathname.split('/')[3];
+  const shop = location.pathname.split('/')[2];
   const {mutate: postWallets} = useMutation(shopsApi.usePostWallets);
   const [address, setAddress] = useState('');
 

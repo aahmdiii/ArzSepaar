@@ -5,7 +5,7 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 import {useTheme} from '@mui/material/styles';
 import {TableRowsLoader, TableList, ActionsTable} from '@new-zion/theme-ui';
 import {IListTransaction} from '../../core/model';
-import {headerTable, headerTableMobile, moreList} from '../../core/constant';
+import {headerTable, headerTableMobile} from '../../core/constant';
 import moment from 'moment/moment';
 import Box from '@mui/material/Box';
 
@@ -28,6 +28,15 @@ const TableSection: FC<TransactionProps> = ({list}) => {
     return headerTable;
   };
 
+  const generateActions = (id: string) => {
+    return [
+      {
+        label: 'Details',
+        link: '/transactions/' + id,
+      },
+    ];
+  }
+
   return (
     <TableList headerCells={dataTableLabel()}>
       {list ? (
@@ -39,23 +48,22 @@ const TableSection: FC<TransactionProps> = ({list}) => {
             <TableCell align="center" size="small">
               {validateText(item.amount)}
             </TableCell>
-            <TableCell align="center" size="small">
+            <TableCell align="center" size="small" sx={{display: isMobile ? 'none' : 'table-cell'}}>
               {validateText(item.fee)}
             </TableCell>
-            <TableCell align="center" size="small">
+            <TableCell align="center" size="small" sx={{display: isMobile ? 'none' : 'table-cell'}}>
               {validateText(item.type)}
             </TableCell>
             <TableCell
               align="center"
               size="small"
-              sx={{display: isMobile ? 'none' : 'table-cell'}}
             >
               <Box>
                 {moment.utc(new Date(item.created_at).toISOString()).format('D MMM YYYY, hh:mma')}
               </Box>
             </TableCell>
             <TableCell align="center" size="small">
-              <ActionsTable list={moreList} id={item.id}/>
+              <ActionsTable list={generateActions(item.id)}/>
             </TableCell>
           </TableRow>
         ))

@@ -5,27 +5,19 @@ export interface IHeaderCell {
 }
 
 export const headerTable: IHeaderCell[] = [
-  {id: '1', label: 'currency', textAlign: 'center'},
-  {id: '2', label: 'amount', textAlign: 'center'},
-  {id: '3', label: 'fee', textAlign: 'center'},
-  {id: '4', label: 'type', textAlign: 'center'},
-  {id: '5', label: 'created at', textAlign: 'center'},
-  {id: '6', label: 'view', textAlign: 'center'},
+  {id: '1', label: 'Currency', textAlign: 'center'},
+  {id: '2', label: 'Amount', textAlign: 'center'},
+  {id: '3', label: 'Fee', textAlign: 'center'},
+  {id: '4', label: 'Type', textAlign: 'center'},
+  {id: '5', label: 'Created at', textAlign: 'center'},
+  {id: '6', label: 'View', textAlign: 'center'},
 ];
 
 export const headerTableMobile: IHeaderCell[] = [
-  {id: '1', label: 'currency', textAlign: 'center'},
-  {id: '3', label: 'amount', textAlign: 'center'},
+  {id: '1', label: 'Currency', textAlign: 'center'},
+  {id: '3', label: 'Amount', textAlign: 'center'},
   {id: '2', label: 'Created at', textAlign: 'center'},
-  {id: '4', label: 'view', textAlign: 'center'},
-];
-
-
-export const moreList = [
-  {
-    label: 'Details',
-    link: '/transactions/details/',
-  },
+  {id: '4', label: 'View', textAlign: 'center'},
 ];
 
 export const type = [
@@ -40,15 +32,3 @@ export const type = [
   {value: '8', label: 'Binance Withdraw'},
   {value: '9', label: 'Multiple Deposit'},
 ];
-
-export const listDetails = [
-  {
-    key: 'Order id',
-    value: '35473032'
-  },
-
-  {
-    key: 'Order description',
-    value: 'Deposit'
-  }
-]

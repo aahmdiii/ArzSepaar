@@ -8,7 +8,12 @@ export const CREATE_SHOP_IPS = 'shop-ips/';
 export const GET_CURRENCIES = 'currencies/';
 export const shopsApi = {
   useShopsApi: (params: ShopsApiRequestOptions) =>
-    apiService.get(GET_SHOPS, {params}),
+    apiService.get(GET_SHOPS, {
+      params: {
+        ...params,
+        ordering: '-created_at',
+      },
+    }),
 
   useShopsApiWithId: ({id}: Params) => apiService.get(GET_SHOPS + id + '/'),
 

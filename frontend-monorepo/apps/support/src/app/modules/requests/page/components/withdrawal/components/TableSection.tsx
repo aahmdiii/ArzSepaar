@@ -6,7 +6,6 @@ import {useTheme} from '@mui/material/styles';
 import {TableRowsLoader, TableList, ActionsTable} from '@new-zion/theme-ui';
 import {headerTableWithdrawal, headerTableMobileWithdrawal} from '../../../../core/constant';
 import {IListWithdrawal} from '../../../../core/model';
-import {moreListWithdrawal} from '.././../../../core/constant';
 import moment from 'moment/moment';
 import Box from '@mui/material/Box';
 
@@ -28,6 +27,15 @@ const TableSection: FC<ListWithdrawal> = ({listWithdrawal}) => {
     }
     return headerTableWithdrawal;
   };
+
+  const generateActions = (id: string) => {
+    return [
+      {
+        label: 'Details',
+        link: '/requests/withdrawals/' + id,
+      },
+    ];
+  }
 
   return (
     <TableList headerCells={dataTableLabel()}>
@@ -52,7 +60,7 @@ const TableSection: FC<ListWithdrawal> = ({listWithdrawal}) => {
               {validateString(item.status)}
             </TableCell>
             <TableCell align="center" size="small">
-              <ActionsTable list={moreListWithdrawal} id={item.id}/>
+              <ActionsTable list={generateActions(item.id)}/>
             </TableCell>
           </TableRow>
         ))

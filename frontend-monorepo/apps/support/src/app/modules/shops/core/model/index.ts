@@ -7,7 +7,7 @@ export interface IGridSection {
 export interface IListAPIKey {
   key: string,
   user_email: string,
-  created_at: string,
+  created: string,
   id: string,
 }
 

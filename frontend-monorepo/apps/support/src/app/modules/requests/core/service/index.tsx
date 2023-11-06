@@ -10,21 +10,36 @@ type Params = {
 }
 export const requestApi = {
   useConversionApi: (params: IFilterSectionConversion) =>
-    apiService.get(GET_CONVERSION, {params}),
+    apiService.get(GET_CONVERSION, {
+      params: {
+        ...params,
+        ordering: '-created_at',
+      },
+    }),
 
   useConversionWithId: ({id}: Params) => {
     return apiService.get(`${GET_CONVERSION}${id}/`)
   },
 
   useWithdrawalApi: (params: APIWithdrawal) =>
-    apiService.get(GET_WITHDRAWAL, {params}),
+    apiService.get(GET_WITHDRAWAL, {
+      params: {
+        ...params,
+        ordering: '-created_at',
+      },
+    }),
 
   useWithdrawalWithId: ({id}: Params) => {
     return apiService.get(`${GET_WITHDRAWAL}${id}/`)
   },
 
   usePayment: (params: APIPayment) => {
-    return apiService.get(`${GET_PAYMENT}`, {params})
+    return apiService.get(`${GET_PAYMENT}`, {
+      params: {
+        ...params,
+        ordering: '-created_at',
+      },
+    })
   },
 
   usePaymentWithId: ({id}: Params) => {

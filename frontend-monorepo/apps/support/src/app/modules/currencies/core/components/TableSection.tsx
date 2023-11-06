@@ -4,17 +4,29 @@ import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {useTheme} from '@mui/material/styles';
 import {TableRowsLoader, TableList} from '@new-zion/theme-ui';
-import {headerTable, headerTableMobile, moreList} from '../constant';
+import {headerTable, headerTableMobile} from '../constant';
 import {ICurrencies} from '../model';
 import {ActionsTable} from '@new-zion/theme-ui';
+import moment from 'moment';
+import Box from '@mui/material/Box';
 
 type ListCurrencies = {
   listCurrencies?: ICurrencies[],
 }
 
+const generateActions = (id: string) => {
+  return [
+    {
+      label: 'Details',
+      link: '/currencies/' + id,
+    },
+  ];
+}
+
 const TableSection: FC<ListCurrencies> = ({listCurrencies}) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+
   const validateString = (text: string | undefined) => {
     if (typeof text === 'string') {
       return text;
@@ -36,20 +48,22 @@ const TableSection: FC<ListCurrencies> = ({listCurrencies}) => {
             <TableCell align="center" size="small">
               {validateString(item.name)}
             </TableCell>
-            <TableCell align="center" size="small">
+            <TableCell align="center" size="small" sx={{display: isMobile ? 'none' : 'table-cell'}}>
               {validateString(item.network)}
             </TableCell>
-            <TableCell align="center" size="small">
+            <TableCell align="center" size="small" sx={{display: isMobile ? 'none' : 'table-cell'}}>
               {validateString(item.price)}
             </TableCell>
             <TableCell align="center" size="small">
               {item.fee}
             </TableCell>
             <TableCell align="center" size="small">
-              {item.disable ? 'enabled' : 'disable'}
+              <Box>
+                {moment.utc(new Date(item.created_at).toISOString()).format('D MMM YYYY, hh:mma')}
+              </Box>
             </TableCell>
             <TableCell align="center" size="small">
-              <ActionsTable list={moreList} id={item.id}/>
+              <ActionsTable list={generateActions(item.id)}/>
             </TableCell>
           </TableRow>
         ))

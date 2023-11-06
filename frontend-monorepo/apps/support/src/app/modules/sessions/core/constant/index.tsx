@@ -5,6 +5,6 @@ export interface IHeaderCell {
 }
 
 export const headerTable: IHeaderCell[] = [
-  {id: '1', label: 'ip address', textAlign: 'center'},
-  {id: '2', label: 'created at', textAlign: 'center'},
+  {id: '1', label: 'IP address', textAlign: 'center'},
+  {id: '2', label: 'Created At', textAlign: 'center'},
 ];

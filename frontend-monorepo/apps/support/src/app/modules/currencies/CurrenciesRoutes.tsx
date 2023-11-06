@@ -9,7 +9,7 @@ const CurrenciesRoutes = () => {
       <Route>
         <Route element={<CurrenciesContainer/>}>
           <Route path='/' element={<Currencies/>}/>
-          <Route path='/details/:currencyId' element={<Details/>}/>
+          <Route path='/:currencyId' element={<Details/>}/>
         </Route>
       </Route>
     </Routes>

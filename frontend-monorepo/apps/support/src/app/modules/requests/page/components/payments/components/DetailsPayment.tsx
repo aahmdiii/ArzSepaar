@@ -32,7 +32,7 @@ const DetailsPayment = () => {
   const location = useLocation();
   const {mutate: getPayment} = useMutation(requestApi.usePaymentWithId);
 
-  const id = location.pathname.split('/')[4];
+  const id = location.pathname.split('/')[3];
   useEffect(() => {
     getPayment(
       {id},

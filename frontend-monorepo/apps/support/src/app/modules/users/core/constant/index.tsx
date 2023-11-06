@@ -20,21 +20,6 @@ export const headerTableMobile: IHeaderCell[] = [
   {id: 'partnerStatus', label: 'View', textAlign: 'center'},
 ];
 
-export const moreList = [
-  {
-    label: 'Details',
-    link: '/users/details/',
-  },
-  {
-    label: 'Shops',
-    link: '/shops/',
-  },
-  {
-    label: 'Sessions',
-    link: '/sessions/',
-  }
-];
-
 export const status = [
   {value: '0', label: 'All status'},
   {value: '1', label: 'New'},

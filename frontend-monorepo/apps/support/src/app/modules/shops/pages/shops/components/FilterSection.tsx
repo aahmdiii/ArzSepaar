@@ -55,9 +55,6 @@ const FilterSection: FC<IFilter> = ({
             callback={(e) => handleInputChange('active', e)}
           />
         </GridSection>
-        <Grid item xs={7} xl={3}>
-          <TextField placeholder="date picker"/>
-        </Grid>
       </Grid>
     </FilterContainer>
   );

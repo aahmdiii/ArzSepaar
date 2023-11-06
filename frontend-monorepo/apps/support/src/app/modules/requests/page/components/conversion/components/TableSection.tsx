@@ -11,7 +11,6 @@ import {
 import {IConversion} from '../../../../core/model';
 import moment from 'moment';
 import Box from '@mui/material/Box';
-import {moreListConversion} from '../../../../core/constant';
 
 export type ListConversion = {
   listConversion?: IConversion[],
@@ -32,6 +31,15 @@ const TableSection: FC<ListConversion> = ({listConversion}) => {
     return headerTableConversion;
   };
 
+  const generateActions = (id: string) => {
+    return [
+      {
+        label: 'Details',
+        link: '/requests/conversions/' + id,
+      },
+    ];
+  }
+
   return (
     <TableList headerCells={dataTableLabel()}>
       {listConversion ? (
@@ -46,7 +54,7 @@ const TableSection: FC<ListConversion> = ({listConversion}) => {
             <TableCell align="center" size="small">
               {item.amount}
             </TableCell>
-            <TableCell align="center" size="small">
+            <TableCell align="center" size="small" sx={{display: isMobile ? 'none' : 'table-cell'}}>
               {item.converted_amount}
             </TableCell>
             <TableCell
@@ -59,7 +67,7 @@ const TableSection: FC<ListConversion> = ({listConversion}) => {
               </Box>
             </TableCell>
             <TableCell align="center" size="small">
-              <ActionsTable list={moreListConversion} id={item.id}/>
+              <ActionsTable list={generateActions(item.id)}/>
             </TableCell>
           </TableRow>
         ))

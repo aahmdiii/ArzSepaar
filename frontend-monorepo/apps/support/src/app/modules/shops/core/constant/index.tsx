@@ -6,41 +6,17 @@ export interface IHeaderCell {
 
 export const headerTable: IHeaderCell[] = [
   {id: '1', label: 'Name', textAlign: 'center'},
-  {id: '1', label: 'Owner Email', textAlign: 'center'},
-  {id: '2', label: 'Active', textAlign: 'center'},
-  {id: '3', label: 'Created At', textAlign: 'center'},
+  {id: '2', label: 'Owner Email', textAlign: 'center'},
+  {id: '3', label: 'Active', textAlign: 'center'},
+  {id: '4', label: 'Created At', textAlign: 'center'},
   {id: '5', label: 'View', textAlign: 'center'},
 ];
 
-export const moreList = [
-  {
-    label: 'Details',
-    link: '/shops/details/',
-  },
-  {
-    label: 'API Keys',
-    link: '/shops/api-keys/',
-  },
-  {
-    label: 'Create IP',
-    link: '/shops/create-ips/',
-  },
-  {
-    label: 'IPs',
-    link: '/ips/',
-  },
-  {
-    label: 'Create Wallet',
-    link: '/shops/create-wallet/',
-  },
-  {
-    label: 'Wallets',
-    link: '/wallets/',
-  },
-  {
-    label: 'Transactions',
-    link: '/transactions/',
-  },
+export const headerTableMobile: IHeaderCell[] = [
+  {id: '1', label: 'Name', textAlign: 'center'},
+  {id: '2', label: 'Owner Email', textAlign: 'center'},
+  {id: '3', label: 'Created At', textAlign: 'center'},
+  {id: '4', label: 'View', textAlign: 'center'},
 ];
 
 export const headerTableCommission: IHeaderCell[] = [
@@ -53,7 +29,7 @@ export const headerTableCommission: IHeaderCell[] = [
 export const headerTableAPIKey: IHeaderCell[] = [
   {id: '2', label: 'Key', textAlign: 'center'},
   {id: '3', label: 'Email', textAlign: 'center'},
-  {id: '1', label: 'Created at', textAlign: 'center'},
+  {id: '1', label: 'Created', textAlign: 'center'},
 ];
 
 export const status = [

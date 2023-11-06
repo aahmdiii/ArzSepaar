@@ -45,9 +45,6 @@ const FilterSection: FC<IFilter> = ({
             onChange={(e) => handleInputChange('network', e.target.value)}
           />
         </GridSection>
-        <Grid item xs={7} xl={3}>
-          <TextField placeholder="date picker"/>
-        </Grid>
       </Grid>
     </FilterContainer>
   );

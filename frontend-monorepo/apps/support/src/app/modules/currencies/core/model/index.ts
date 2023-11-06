@@ -7,10 +7,10 @@ export interface IGridSection {
 export interface ICurrencies {
   name: string,
   fee: number,
-  disable: string,
   id: string,
   network: string,
   price: string,
+  created_at: string,
 }
 
 export interface IFilter {

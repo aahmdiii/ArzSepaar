@@ -29,7 +29,7 @@ export const headerTableConversion: IHeaderCell[] = [
   {id: '1', label: 'Currency', textAlign: 'center'},
   {id: '2', label: 'Amount', textAlign: 'center'},
   {id: '3', label: 'Converted Amount', textAlign: 'center'},
-  {id: '4', label: 'Created at', textAlign: 'center'},
+  {id: '4', label: 'Created At', textAlign: 'center'},
   {id: '5', label: 'View', textAlign: 'center'},
 ];
 
@@ -71,11 +71,6 @@ export const headerTableMobilePayment: IHeaderCell[] = [
   {id: '2', label: 'Amount', textAlign: 'center'},
   {id: '3', label: 'Status', textAlign: 'center'},
   {id: '4', label: 'View', textAlign: 'center'},
-];
-
-export const level = [
-  {value: '0', label: 'Level'},
-  {value: '1', label: 'Level 1'},
 ];
 
 export const typeConversion = [
@@ -129,25 +124,4 @@ export const FeePaidByUser = [
   {value: '', label: 'Fee paid by user'},
   {value: 'true', label: 'True'},
   {value: 'false', label: 'False'},
-];
-
-export const moreListConversion = [
-  {
-    label: 'Details',
-    link: '/requests/conversions/details/',
-  },
-];
-
-export const moreListWithdrawal = [
-  {
-    label: 'Details',
-    link: '/requests/withdrawals/details/',
-  },
-
-];
-export const moreListPayment = [
-  {
-    label: 'Details',
-    link: '/requests/payments/details/',
-  },
 ];

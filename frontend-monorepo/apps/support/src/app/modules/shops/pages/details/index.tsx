@@ -9,7 +9,7 @@ import {shopsApi} from '../../core/service';
 import {useEffect, useState} from 'react';
 import moment from 'moment/moment';
 import {useMutation} from '@tanstack/react-query';
-import {ICommissionData} from '@support/app/modules/shops/core/model';
+import {ICurrenciesData} from '../../core/model';
 
 const Details = () => {
   const [dataShops, setDataShops] = useState({
@@ -26,7 +26,7 @@ const Details = () => {
   const location = useLocation();
   const {mutate: getShop} = useMutation(shopsApi.useShopsApiWithId);
 
-  const id = location.pathname.split('/')[3];
+  const id = location.pathname.split('/')[2];
   useEffect(() => {
     getShop(
       {id},
@@ -60,7 +60,7 @@ const Details = () => {
     );
   }, []);
 
-  const [dataCurrencies, setDataCurrencies] = useState<ICommissionData[] | undefined>();
+  const [dataCurrencies, setDataCurrencies] = useState<ICurrenciesData[] | undefined>();
   const {mutate: getCurrencies} = useMutation(shopsApi.useCurrencies);
 
   useEffect(() => {
@@ -68,7 +68,7 @@ const Details = () => {
       {id},
       {
         onSuccess: ({data}) => {
-          const listCommission: ICommissionData[] = data?.results.map((item: any) => ({
+          const listCommission: ICurrenciesData[] = data?.results.map((item: any) => ({
             currency_name: item.currency_name,
             fee_paid_by_user: item.fee_paid_by_user,
             commission_paid_by_user: item.commission_paid_by_user,
