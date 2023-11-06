@@ -7,6 +7,7 @@ from django.http import HttpResponseRedirect
 from django.shortcuts import render
 from django.utils.html import format_html
 
+from backend.clients.binance import BinanceConnectionError
 from backend.srvs.gateway.api.exceptions import (
     AlreadyAccepted,
     DuplicateInternalTransaction,
@@ -404,38 +405,44 @@ class ConversionAdmin(admin.ModelAdmin):
     ]
 
     @admin.action(description="accept conversion")
-    def accept_conversion(self, request, queryset: QuerySet):
-        if queryset.count() > 1:
-            messages.error(request, "Please just select one item")
-            return None
+    def accept_conversion(self, request, queryset):
+        networks = []
+        for conversion in queryset:
+            network_name = conversion.currency.network.name
+            if network_name not in networks:
+                networks.append(network_name)
+            if conversion.type not in (Conversion.Type.MANUAL_CONVERT,):
+                messages.error(request, "Invalid type")
+                return None
 
-        conversion: Conversion = queryset.first()
-        if conversion.type != Conversion.Type.MANUAL_CONVERT:
-            messages.error(request, "Invalid type")
+        if len(networks) > 1:
+            messages.error(request, "You can select just one network per action")
             return None
 
         if "apply" in request.POST:
             try:
-                conversion.accept(
-                    hot_wallet_address=request.POST["address"],
-                    hot_wallet_pk=request.POST["private_key"],
-                )
+                for conversion in queryset:
+                    conversion:Conversion = conversion
+                    conversion.accept(
+                        hot_wallet_address=request.POST["address"],
+                        hot_wallet_pk=request.POST["private_key"],
+                    )
                 self.message_user(
                     request,
-                    "Withdraw Request Submitted",
+                    "Conversion Request Submitted",
                 )
                 return HttpResponseRedirect(request.get_full_path())
             except AlreadyAccepted as e:
                 messages.warning(request, str(e))
+            except BinanceConnectionError:
+                messages.error(request, "Binance connection error")
             except Exception as e:
                 messages.error(request, str(e))
-        elif "cancel" in request.POST:
-            return HttpResponseRedirect(request.get_full_path())
 
         return render(
             request,
             "admin/accept_conversion.html",
-            context={"conversion": conversion},
+            context={"conversions": queryset},
         )
 
     @admin.action(description="cancel conversion")
