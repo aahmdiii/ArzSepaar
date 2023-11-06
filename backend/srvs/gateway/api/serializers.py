@@ -1096,30 +1096,19 @@ class PublicInvoiceGeneratePaymentSerializer(BaseSerializer):
 
 class PublicGenerateDonationPayment(BaseSerializer):
     amount: DecimalField = DecimalField(
-        decimal_places=ROUND_DECIMAL,
         max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        source="standard_amount",
+        required=True,
     )
-
-    currency: CharField = CharField(required=False)
-    name: CharField = CharField(required=False, write_only=True)
-    email: CharField = CharField(required=False, write_only=True)
-    phone: CharField = CharField(required=False, write_only=True)
-    social_link: CharField = CharField(required=False, write_only=True)
-
+    currency: CharField = CharField(source="currency.name", required=True)
     reference: CharField = CharField(read_only=True)
-    order_id: CharField = CharField(read_only=True)
-    order_description: CharField = CharField(read_only=True)
     status: CharField = CharField(
         source="get_status_display",
         read_only=True,
     )
     coin_code: CharField = CharField(source="currency.coin.code", read_only=True)
     network_name: CharField = CharField(source="currency.network.name", read_only=True)
-    standard_amount: DecimalField = DecimalField(
-        decimal_places=ROUND_DECIMAL,
-        max_digits=CRYPTO_MAX_DIGITS,
-        read_only=True,
-    )
     fee: DecimalField = DecimalField(
         source="standard_fee",
         decimal_places=ROUND_DECIMAL,
@@ -1127,6 +1116,7 @@ class PublicGenerateDonationPayment(BaseSerializer):
         read_only=True,
     )
     address: CharField = CharField(source="wallet.address", read_only=True)
+    due_date: DateTimeField = DateTimeField(read_only=True)
 
     class Meta:
         model = Payment
@@ -1135,40 +1125,38 @@ class PublicGenerateDonationPayment(BaseSerializer):
             "id",
             "address",
             "reference",
-            "order_id",
-            "order_description",
             "currency",
-            "name",
-            "email",
-            "phone",
-            "social_link",
+            "donation_name",
+            "donation_email",
+            "donation_phone",
+            "donation_social_link",
             "status",
             "coin_code",
             "network_name",
             "amount",
-            "standard_amount",
             "fee",
             "due_date",
         ]
 
-    def validate(self, data):
+    def create(self, validated_data):
         donation = self.context["donation"]
-        currency_name = data.get("currency")
-        if currency_name is None:
-            currency_name = "USDTERC20"
+        validated_data["preliminary_transaction"] = donation
 
+        currency_name = validated_data.pop("currency").pop("name")
         currency: Currency = get_object_or_404(Currency, name=currency_name)
+        validated_data["currency"] = currency
+
         if currency.disable:
             raise DisabledCoin(
                 "selected currency is disable please select another coin",
             )
 
-        data["preliminary_transaction"] = donation
-        data["currency"] = currency
-        data["type"] = Payment.Type.DONATION_PAYMENT
-        data["amount"] = data["amount"] * 10 ** currency.coin.decimals
+        validated_data["type"] = Payment.Type.DONATION_PAYMENT
 
-        return data
+        amount = validated_data.pop("standard_amount")
+        validated_data["amount"] = amount * 10 ** currency.coin.decimals
+
+        return super().create(validated_data)
 
 
 class PublicGeneratePosPayment(BaseSerializer):

@@ -664,6 +664,7 @@ class PublicDonationLinkViewSet(RetrieveModelMixin, GenericViewSet):
     throttle_scope = "public"
     queryset = DonationLink.objects.all()
     serializer_class = PublicDonationLinkSerializer
+    lookup_field = "slug"
 
     @action(
         methods=["post"],
@@ -671,7 +672,7 @@ class PublicDonationLinkViewSet(RetrieveModelMixin, GenericViewSet):
         serializer_class=PublicGenerateDonationPayment,
         url_path="generate-payment",
     )
-    def generate_payment(self, request: Request, pk=None) -> Response:
+    def generate_payment(self, request: Request, slug=None) -> Response:
         donation = self.get_object()
         serializer = self.serializer_class(data=request.data, context={"donation": donation})
         serializer.is_valid(raise_exception=True)
