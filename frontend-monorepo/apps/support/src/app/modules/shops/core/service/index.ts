@@ -2,41 +2,22 @@ import apiService from '../../../../../core/services';
 import {Params, ShopsApiRequestOptions, Payload, ParamsWalletAndIP} from '../model';
 
 export const GET_SHOPS = 'shops/';
-export const GET_WALLETS = 'wallets/';
-export const GET_IPS = 'ips/';
 export const GET_API_KEY = 'tokens/';
-
+export const CREATE_SHOP_WALLETS = 'shop-wallets/';
+export const CREATE_SHOP_IPS = 'shop-ips/';
+export const GET_CURRENCIES = 'currencies/';
 export const shopsApi = {
   useShopsApi: (params: ShopsApiRequestOptions) =>
     apiService.get(GET_SHOPS, {params}),
 
   useShopsApiWithId: ({id}: Params) => apiService.get(GET_SHOPS + id + '/'),
 
-  useWalletsApi: (params: ParamsWalletAndIP) => {
-    const queryParameters = {
-      params: {
-        limit: params.params.limit,
-        offset: params.params.offset,
-      },
-    };
-    return apiService.get(`shops/${params.id}/${GET_WALLETS}`, queryParameters)
-  },
-
-  useIpsApi: (params: ParamsWalletAndIP) => {
-    const queryParameters = {
-      params: {
-        limit: params.params.limit,
-        offset: params.params.offset,
-      },
-    };
-    return apiService.get(`shops/${params.id}/${GET_IPS}`, queryParameters)
-  },
 
   usePostWallets: (payload: Payload) =>
-    apiService.post(`shops/${payload.id}/${GET_WALLETS}`, payload.body),
+    apiService.post(`${CREATE_SHOP_WALLETS}`, payload),
 
   usePostIPs: (payload: Payload) =>
-    apiService.post(`shops/${payload.id}/${GET_IPS}`, payload.body),
+    apiService.post(`${CREATE_SHOP_IPS}`, payload),
 
   usePostApiKey: ({id}: Params) => {
     return apiService.post(`shops/${id}/${GET_API_KEY}`);
@@ -50,5 +31,9 @@ export const shopsApi = {
       },
     };
     return apiService.get(`shops/${params.id}/${GET_API_KEY}`, queryParameters);
+  },
+
+  useCurrencies: ({id}: Params) => {
+    return apiService.get(`shops/${id}/${GET_CURRENCIES}`);
   },
 };

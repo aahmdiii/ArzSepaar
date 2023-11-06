@@ -10,6 +10,8 @@ import {
 } from '../../../../core/constant';
 import {IListPayment} from '../../../../core/model';
 import {moreListPayment} from '../../../../core/constant';
+import moment from 'moment/moment';
+import Box from '@mui/material/Box';
 
 export type PaymentProps = {
   listPayment?: IListPayment[],
@@ -52,7 +54,9 @@ const TableSection: FC<PaymentProps> = ({listPayment}) => {
               size="small"
               sx={{display: isMobile ? 'none' : 'table-cell'}}
             >
-              {validateString(item.created_at)}
+              <Box>
+                {moment.utc(new Date(item.created_at).toISOString()).format('D MMM YYYY, hh:mma')}
+              </Box>
             </TableCell>
             <TableCell
               align="center"

@@ -1,35 +1,33 @@
-import { ZionBaseCard } from '@new-zion/theme-ui';
+import {ZionBaseCard} from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
-import { useLocation, useNavigate } from 'react-router-dom';
+import {useLocation, useNavigate} from 'react-router-dom';
 import Divider from '@mui/material/Divider';
 import Button from '@mui/material/Button';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
-import { Back } from '@new-zion/theme-ui';
-import { shopsApi } from '../../../core/service';
-import { useState } from 'react';
-import { toast } from 'react-toastify';
-import { useMutation } from '@tanstack/react-query';
+import {Back} from '@new-zion/theme-ui';
+import {shopsApi} from '../../core/service';
+import {useState} from 'react';
+import {toast} from 'react-toastify';
+import {useMutation} from '@tanstack/react-query';
 
 const CreateIp = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const id = location.pathname.split('/')[3];
-  const { mutate: postIps } = useMutation(shopsApi.usePostIPs);
+  const shop = location.pathname.split('/')[3];
+  const {mutate: postIps} = useMutation(shopsApi.usePostIPs);
   const [address, setAddress] = useState('');
 
   function SetData () {
     postIps(
       {
-        id: id,
-        body: {
-          address: address,
-        },
+        shop,
+        address,
       },
       {
-        onSuccess: ({ data }) => {
+        onSuccess: ({data}) => {
           toast.success('IP created');
-          navigate(`/shops/ips/${id}`);
+          navigate('/ips/');
         },
       }
     );
@@ -37,8 +35,8 @@ const CreateIp = () => {
 
   return (
     <Box>
-      <Back link={`/shops/ips/${id}`} />
-      <Divider sx={{ marginBottom: '20px' }} />
+      <Back link={'/shops'}/>
+      <Divider sx={{marginBottom: '20px'}}/>
       <ZionBaseCard title="Create ip">
         <Grid container>
           <Grid item xs={8} lg={6} padding="20px">
@@ -54,7 +52,7 @@ const CreateIp = () => {
             <Button
               variant="contained"
               size="small"
-              sx={{ margin: '0' }}
+              sx={{margin: '0'}}
               onClick={() => {
                 SetData();
               }}

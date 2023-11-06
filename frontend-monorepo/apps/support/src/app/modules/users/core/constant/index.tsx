@@ -27,11 +27,11 @@ export const moreList = [
   },
   {
     label: 'Shops',
-    link: '/shops',
+    link: '/shops/',
   },
   {
     label: 'Sessions',
-    link: '/sessions',
+    link: '/sessions/',
   }
 ];
 

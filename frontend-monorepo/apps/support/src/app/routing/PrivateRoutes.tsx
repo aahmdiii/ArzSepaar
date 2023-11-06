@@ -10,6 +10,8 @@ const PrivateRoutes = () => {
   const CurrenciesRoutes = lazy(() => import('../modules/currencies/CurrenciesRoutes'));
   const RequestRoutes = lazy(() => import('../modules/requests/RequestsRoutes'));
   const UserRoutes = lazy(() => import('../modules/users/UserRoutes'));
+  const WalletRoutes = lazy(() => import('../modules/wallets/WalletRoutes'));
+  const IpRoutes = lazy(() => import('../modules/ips/IpRoutes'));
 
   return (
     <Routes>
@@ -42,6 +44,16 @@ const PrivateRoutes = () => {
         <Route path='requests/*' element={
           <SuspensedView>
             <RequestRoutes/>
+          </SuspensedView>
+        }/>
+        <Route path='wallets/*' element={
+          <SuspensedView>
+            <WalletRoutes/>
+          </SuspensedView>
+        }/>
+        <Route path='ips/*' element={
+          <SuspensedView>
+            <IpRoutes/>
           </SuspensedView>
         }/>
         <Route path='*' element={<Navigate to='/error/404'/>}/>

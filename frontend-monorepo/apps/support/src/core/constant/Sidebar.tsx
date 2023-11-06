@@ -5,6 +5,8 @@ import Currencies from '@new-zion/assets/svg/BankNotes.svg';
 import User from '@new-zion/assets/svg/group.svg';
 import Session from '@new-zion/assets/svg/black-clock.svg';
 import Request from '@new-zion/assets/svg/inbox-arrow-down.svg';
+import Wallet from '@new-zion/assets/svg/wallet.svg';
+import Ip from '@new-zion/assets/svg/ips.svg';
 
 export const sidebarTop: Array<INavItem> = [
   {
@@ -36,5 +38,15 @@ export const sidebarTop: Array<INavItem> = [
     title: 'Sessions',
     icon: <Session/>,
     path: '/sessions'
+  },
+  {
+    title: 'Wallets',
+    icon: <Wallet/>,
+    path: '/wallets'
+  },
+  {
+    title: 'Ips',
+    icon: <Ip/>,
+    path: '/ips'
   },
 ]

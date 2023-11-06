@@ -1,0 +1,152 @@
+import React, {useEffect, useState} from 'react';
+import Box from '@mui/material/Box';
+import FilterSection from '../core/component/FilterSection';
+import {ZionBaseCard} from '@new-zion/theme-ui';
+import TableSection from '../core/component/TableSection';
+import {IListIPs} from '../core/model';
+import {useMutation} from '@tanstack/react-query';
+import Stack from '@mui/material/Stack';
+import Pagination from '@mui/material/Pagination';
+import {ipsApi} from '../core/service';
+import {IFilterSession} from '../core/model';
+
+const Ips = () => {
+  const [ipsData, setIpsData] = useState<IListIPs[] | undefined>();
+  const [pageCount, setPageCount] = useState<number>();
+  const [page, setPage] = useState(1);
+  const [inputValues, setInputValues] = useState({
+    address__icontains: '',
+    status: '',
+  });
+  const [totalCount, setTotalCount] = useState(0);
+  const {
+    mutate: getIps,
+    data,
+    isLoading: loading,
+  } = useMutation(ipsApi.useIpApi);
+
+  useEffect(() => {
+    getIps(
+      {
+        limit: 10,
+        offset: 0,
+      },
+      {
+        onSuccess: ({data}) => {
+          setIpsData(data?.results);
+          if (data) {
+            setPageCount(Math.ceil(data.count / 10));
+            setTotalCount(data.count);
+          }
+        },
+      }
+    );
+  }, []);
+
+  const ipFilter = (
+    {
+      limit,
+      offset,
+      address,
+      status,
+    }: IFilterSession
+  ) => {
+    getIps(
+      {
+        limit,
+        offset,
+        address__icontains: address,
+        status,
+      }, {
+        onSuccess: ({data}) => {
+          setIpsData(data?.results);
+          setPageCount(Math.ceil(data.count / 10));
+          setTotalCount(data.count);
+        }
+      }
+    );
+  }
+
+  const filterApply = (
+    address: string,
+    status: string,
+  ) => {
+    ipFilter(
+      {
+        limit: 10,
+        offset: 0,
+        address,
+        status,
+      }
+    );
+  };
+  const updateFilter = (value: {
+    address__icontains: string,
+    status: string,
+  }) => {
+    setInputValues({
+      address__icontains: value.address__icontains,
+      status: value.status,
+    });
+  };
+
+  const closeFilter = () => {
+    setInputValues({
+      address__icontains: '',
+      status: '',
+    })
+    filterApply('', '');
+  };
+  const handleChangePage = (
+    event: React.ChangeEvent<unknown>,
+    newPage: number
+  ) => {
+    const limit = 10;
+    const offset = (newPage - 1) * limit;
+    getIps({
+      limit: limit,
+      offset: offset,
+    },
+    {
+      onSuccess: ({data}) => {
+        setIpsData(data?.results);
+      },
+    });
+    setPage(newPage);
+  };
+  return (
+    <Box>
+      <ZionBaseCard
+        title="IPs"
+      >
+        <FilterSection
+          setInputValues={updateFilter}
+          inputValues={inputValues}
+          apply={() => filterApply(
+            inputValues.address__icontains,
+            inputValues.status,
+          )}
+          isLoading={loading}
+          closeFilter={() => {
+            closeFilter();
+          }}
+          totalCount={totalCount}
+        />
+        <TableSection listIPs={ipsData}/>
+      </ZionBaseCard>
+      {data?.data.count > 0 && !loading && (
+        <Stack padding="10px">
+          <Pagination
+            count={pageCount}
+            page={page}
+            shape="rounded"
+            onChange={handleChangePage}
+            size="small"
+          />
+        </Stack>
+      )}
+    </Box>
+  );
+}
+
+export default Ips;

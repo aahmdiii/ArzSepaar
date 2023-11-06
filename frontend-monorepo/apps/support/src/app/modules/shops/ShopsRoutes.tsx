@@ -3,10 +3,10 @@ import Details from '../shops/pages/details';
 import ShopContainer from './pages';
 import Shops from '../shops/pages/shops';
 import APIKeys from '../shops/pages/api-keys';
-import Wallets from '../shops/pages/wallets';
-import Ips from '../shops/pages/ips';
-import CreateWallet from '../shops/pages/wallets/component/CreateWallet';
-import CreateIp from '../shops/pages/ips/component/CreateIp';
+import Wallets from '../wallets/pages';
+import Ips from '../ips/pages';
+import CreateWallet from '../shops/pages/create-wallet';
+import CreateIp from '../shops/pages/create-ip';
 
 const ShopsRoutes = () => {
   return (
@@ -17,9 +17,9 @@ const ShopsRoutes = () => {
           <Route path="/details/:shopId" element={<Details/>}/>
           <Route path="/api-keys/:apiKeyId" element={<APIKeys/>}/>
           <Route path="/wallets/:walletId" element={<Wallets/>}/>
-          <Route path="/wallets/:walletId/create-wallet" element={<CreateWallet/>}/>
+          <Route path="/create-wallet/:createWalletId/" element={<CreateWallet/>}/>
           <Route path="/ips/:ipId" element={<Ips/>}/>
-          <Route path="/ips/:ipId/create-ip" element={<CreateIp/>}/>
+          <Route path="/create-ips/:ipCreateId/" element={<CreateIp/>}/>
         </Route>
       </Route>
     </Routes>

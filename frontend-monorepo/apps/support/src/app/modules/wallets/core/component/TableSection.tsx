@@ -4,8 +4,8 @@ import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {useTheme} from '@mui/material/styles';
 import {TableRowsLoader, TableList} from '@new-zion/theme-ui';
-import {headerTableWallet} from '../../../core/constant';
-import {IListWallet} from '../../../core/model';
+import {headerTableWallet} from '../constant';
+import {IListWallet} from '../model';
 import moment from 'moment/moment';
 import Box from '@mui/material/Box';
 

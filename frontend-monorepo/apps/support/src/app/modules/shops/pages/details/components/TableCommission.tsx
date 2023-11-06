@@ -4,11 +4,13 @@ import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {useTheme} from '@mui/material/styles';
 import {TableRowsLoader, TableList} from '@new-zion/theme-ui';
-import {IListCommission} from '../../../core/model';
 import {headerTableCommission} from '../../../core/constant';
+import {ICurrenciesData} from '../../../core/model';
 
-const TableCommission: FC<IListCommission> = ({list}) => {
-
+type CurrenciesList = {
+  list?: ICurrenciesData[]
+};
+const TableCommission: FC<CurrenciesList> = ({list}) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const validateString = (text: string | undefined) => {
@@ -24,16 +26,19 @@ const TableCommission: FC<IListCommission> = ({list}) => {
   return (
     <TableList headerCells={dataTableLabel()}>
       {list ? (
-        list.map((item: any) => (
+        list.map((item) => (
           <TableRow key={item.id}>
             <TableCell align="center" size="small">
-              {validateString(item.a)}
+              {validateString(item.currency_name)}
             </TableCell>
             <TableCell align="center" size="small">
-              {validateString(item.b)}
+              {item.commission_paid_by_user ? 'Active' : 'DeActive'}
             </TableCell>
             <TableCell align="center" size="small">
-              {validateString(item.c)}
+              {item.fee_paid_by_user ? 'Active' : 'DeActive'}
+            </TableCell>
+            <TableCell align="center" size="small">
+              {item.auto_convert ? 'Active' : 'DeActive'}
             </TableCell>
           </TableRow>
         ))

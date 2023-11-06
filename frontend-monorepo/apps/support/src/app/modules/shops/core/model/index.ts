@@ -11,24 +11,6 @@ export interface IListAPIKey {
   id: string,
 }
 
-export interface IListWallet {
-  address: string,
-  status: number,
-  created_at: string,
-  id: number,
-}
-
-export interface IListIPs {
-  address: string,
-  created_at: string,
-  status: number,
-  id: number | string,
-}
-
-export interface IListCommission {
-  list: any,
-}
-
 export interface IShopsList {
   name: string,
   created_at: string,
@@ -64,10 +46,8 @@ export type ParamsWalletAndIP = {
 };
 
 export type Payload = {
-  id: string,
-  body: {
-    address: string
-  }
+  shop: string,
+  address: string,
 }
 
 export interface IFilterSession {
@@ -93,4 +73,12 @@ export interface IFilter {
   isLoading: boolean,
   totalCount: number,
   closeFilter: () => void,
+}
+
+export interface ICurrenciesData {
+  currency_name: string,
+  fee_paid_by_user: string,
+  commission_paid_by_user: string,
+  auto_convert: string,
+  id?: string,
 }

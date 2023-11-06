@@ -22,12 +22,20 @@ export const moreList = [
     link: '/shops/api-keys/',
   },
   {
+    label: 'Create IP',
+    link: '/shops/create-ips/',
+  },
+  {
     label: 'IPs',
-    link: '/shops/ips/',
+    link: '/ips/',
+  },
+  {
+    label: 'Create Wallet',
+    link: '/shops/create-wallet/',
   },
   {
     label: 'Wallets',
-    link: '/shops/wallets/',
+    link: '/wallets/',
   },
   {
     label: 'Transactions',
@@ -37,36 +45,15 @@ export const moreList = [
 
 export const headerTableCommission: IHeaderCell[] = [
   {id: '1', label: 'Currency', textAlign: 'center'},
-  {id: '2', label: 'Commission payer', textAlign: 'center'},
-  {id: '3', label: 'Type', textAlign: 'center'},
+  {id: '2', label: 'Commission paid by user', textAlign: 'center'},
+  {id: '3', label: 'Fee paid by user', textAlign: 'center'},
+  {id: '4', label: 'Auto convert', textAlign: 'center'},
 ];
 
 export const headerTableAPIKey: IHeaderCell[] = [
-  {id: '2', label: 'key', textAlign: 'center'},
-  {id: '3', label: 'email', textAlign: 'center'},
-  {id: '1', label: 'created at', textAlign: 'center'},
-];
-
-export const headerTableWallet: IHeaderCell[] = [
-  {id: '1', label: 'address', textAlign: 'center'},
-  {id: '2', label: 'status', textAlign: 'center'},
-  {id: '2', label: 'created_at', textAlign: 'center'},
-];
-
-
-export const headerTableIPs: IHeaderCell[] = [
-  {id: '1', label: 'address', textAlign: 'center'},
-  {id: '2', label: 'status', textAlign: 'center'},
-  {id: '2', label: 'created_at', textAlign: 'center'},
-  {id: '3', label: 'action', textAlign: 'center'},
-];
-
-export const listCommission = [
-  {
-    a: 'parisa',
-    b: 'parisa',
-    c: 'parisa'
-  }
+  {id: '2', label: 'Key', textAlign: 'center'},
+  {id: '3', label: 'Email', textAlign: 'center'},
+  {id: '1', label: 'Created at', textAlign: 'center'},
 ];
 
 export const status = [

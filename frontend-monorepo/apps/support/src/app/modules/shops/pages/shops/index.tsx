@@ -75,6 +75,7 @@ const Shops = () => {
         onSuccess: ({data}) => {
           setShopsData(data?.results);
           setTotalCount(data.count);
+          setPageCount(Math.ceil(data.count / 10));
         }
       }
     );

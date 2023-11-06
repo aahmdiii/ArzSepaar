@@ -1,8 +1,7 @@
 import Box from '@mui/material/Box';
 import Shop from './components/Shop';
 import PaymentsSetting from './components/PaymentsSetting';
-import Commission from './components/Commission';
-import AutoConvert from './components/AutoConvert';
+import Currencies from './components/Currencies';
 import Divider from '@mui/material/Divider';
 import {Back} from '@new-zion/theme-ui';
 import {useLocation} from 'react-router-dom';
@@ -10,6 +9,7 @@ import {shopsApi} from '../../core/service';
 import {useEffect, useState} from 'react';
 import moment from 'moment/moment';
 import {useMutation} from '@tanstack/react-query';
+import {ICommissionData} from '@support/app/modules/shops/core/model';
 
 const Details = () => {
   const [dataShops, setDataShops] = useState({
@@ -59,6 +59,27 @@ const Details = () => {
       }
     );
   }, []);
+
+  const [dataCurrencies, setDataCurrencies] = useState<ICommissionData[] | undefined>();
+  const {mutate: getCurrencies} = useMutation(shopsApi.useCurrencies);
+
+  useEffect(() => {
+    getCurrencies(
+      {id},
+      {
+        onSuccess: ({data}) => {
+          const listCommission: ICommissionData[] = data?.results.map((item: any) => ({
+            currency_name: item.currency_name,
+            fee_paid_by_user: item.fee_paid_by_user,
+            commission_paid_by_user: item.commission_paid_by_user,
+            auto_convert: item.auto_convert,
+            id: item.id,
+          }));
+          setDataCurrencies(listCommission);
+        },
+      }
+    );
+  }, []);
   return (
     <Box>
       <Back link="/shops"/>
@@ -68,10 +89,7 @@ const Details = () => {
         <PaymentsSetting dataPayment={dataPayment}/>
       </Box>
       <Box marginTop="20px">
-        <Commission/>
-      </Box>
-      <Box marginTop="20px" marginBottom="40px">
-        <AutoConvert/>
+        <Currencies dataCurrencies={dataCurrencies}/>
       </Box>
     </Box>
   );

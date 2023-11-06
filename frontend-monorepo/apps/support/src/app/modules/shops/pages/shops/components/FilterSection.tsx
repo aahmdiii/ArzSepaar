@@ -14,7 +14,6 @@ export const GridSection: FC<IGridSection> = ({children}) => {
   );
 }
 
-
 const FilterSection: FC<IFilter> = ({
   setInputValues,
   inputValues,
@@ -29,7 +28,6 @@ const FilterSection: FC<IFilter> = ({
   return (
     <FilterContainer
       isExport={false}
-      fileName='user'
       apply={apply}
       isLoading={isLoading}
       closeFilter={closeFilter}
