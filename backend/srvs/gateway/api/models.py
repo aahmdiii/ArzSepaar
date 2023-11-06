@@ -1832,6 +1832,18 @@ class Payment(TransactionRequest):
     objects = PaymentManager()
 
     @property
+    def preliminary_model(self):
+        if hasattr(self.preliminary_transaction, "invoice"):
+            return "INVOICE"
+        if hasattr(self.preliminary_transaction, "donationlink"):
+            return "DONATION_LINK"
+        if hasattr(self.preliminary_transaction, "poslink"):
+            return "POS_LINK"
+        if hasattr(self.preliminary_transaction, "subscription"):
+            return "SUBSCRIPTION"
+        return "DIRECT"
+
+    @property
     def received_amount(self) -> Decimal:
         if not self.confirmed_at:
             return Decimal(0)

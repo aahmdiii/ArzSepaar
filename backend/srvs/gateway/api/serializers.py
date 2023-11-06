@@ -1635,11 +1635,6 @@ class SelfPaymentSerializer(BaseSerializer):
         decimal_places=ROUND_DECIMAL,
         read_only=True,
     )
-    invoice_amount: DecimalField = DecimalField(
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=ROUND_DECIMAL,
-        read_only=True,
-    )
     deposit_hash: CharField = CharField(read_only=True)
     deposit_block_date: DateTimeField = DateTimeField(read_only=True)
     fee: DecimalField = DecimalField(
@@ -1654,6 +1649,8 @@ class SelfPaymentSerializer(BaseSerializer):
         decimal_places=ROUND_DECIMAL,
         read_only=True,
     )
+    preliminary_model: CharField = CharField(read_only=True)
+    preliminary_reference: CharField = CharField(source="preliminary_transaction.reference", read_only=True)
 
     class Meta:
         model = Payment
@@ -1672,13 +1669,12 @@ class SelfPaymentSerializer(BaseSerializer):
             "fee_paid_by_user",
             "commission_paid_by_user",
             "rate",
-            "invoice_reference",
-            "invoice_currency",
-            "invoice_amount",
             "deposit_hash",
             "deposit_block_date",
             "fee",
             "commission",
+            "preliminary_model",
+            "preliminary_reference",
         ]
 
     def create(self, validated_data):
