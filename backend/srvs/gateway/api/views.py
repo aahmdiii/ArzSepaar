@@ -1245,7 +1245,7 @@ class SelfShopViewSet(
             "order_id": ["icontains"],
             "transactions__transaction_hash": ["icontains"],
             "status": ["exact"],
-            "currency__coin__code": ["exact"],
+            "currency__name": ["exact"],
             "fixed_rate": ["exact"],
             "fee_paid_by_user": ["exact"],
             "created_at": ["gt", "lt"],
@@ -1271,8 +1271,8 @@ class SelfShopViewSet(
         filter_backends = [OrderingFilter, DjangoFilterBackend]
         filterset_fields = {
             "status": ["exact"],
-            "currency__coin__code": ["exact"],
-            "destination_currency__coin__code": ["exact"],
+            "currency__name": ["exact"],
+            "destination_currency__name": ["exact"],
             "created_at": ["gt", "lt"],
         }
         ordering_fields = ["created_at"]
@@ -1290,6 +1290,7 @@ class SelfShopViewSet(
         serializer_class = SelfWithdrawalSerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
         filterset_fields = {
+            "currency__name": ["exact"],
             "reference": ["icontains"],
             "address": ["icontains"],
             "status": ["exact"],
@@ -1320,6 +1321,7 @@ class SelfShopViewSet(
         serializer_class = SelfAffiliateWithdrawalSerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
         filterset_fields = {
+            "currency__name": ["exact"],
             "reference": ["icontains"],
             "address": ["icontains"],
             "status": ["exact"],
@@ -1809,7 +1811,7 @@ class SupportPaymentViewSet(ReadOnlyModelViewSet):
         "order_id": ["icontains"],
         "transactions__transaction_hash": ["icontains"],
         "status": ["exact"],
-        "currency__coin__code": ["exact"],
+        "currency__name": ["exact"],
         "fixed_rate": ["exact"],
         "fee_paid_by_user": ["exact"],
         "type": ["exact"],
@@ -1945,6 +1947,7 @@ class SupportWithdrawalViewSet(ReadOnlyModelViewSet):
     serializer_class = SupportWithdrawalSerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     filterset_fields = {
+        "currency__name": ["exact"],
         "preliminary_transaction": ["exact"],
         "preliminary_transaction__shop": ["exact"],
         "reference": ["icontains"],
@@ -2056,8 +2059,8 @@ class SupportConversionViewSet(ReadOnlyModelViewSet):
         "preliminary_transaction__shop": ["exact"],
         "status": ["exact"],
         "type": ["exact"],
-        "currency__coin__code": ["exact"],
-        "destination_currency__coin__code": ["exact"],
+        "currency__name": ["exact"],
+        "destination_currency__name": ["exact"],
         "created_at": ["gt", "lt"],
     }
     ordering_fields = ["created_at"]
@@ -2162,6 +2165,7 @@ class SupportTransactionViewSet(ReadOnlyModelViewSet):
     serializer_class = SupportTransactionSerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     filterset_fields = {
+        "currency__name": ["exact"],
         "created_at": ["gt", "lt"],
         "block_date": ["gt", "lt"],
         "transaction_request__preliminary_transaction__shop": ["exact"],
