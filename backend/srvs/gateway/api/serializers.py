@@ -1139,10 +1139,12 @@ class PublicGenerateDonationPayment(BaseSerializer):
 
 class PublicGeneratePosPayment(BaseSerializer):
     amount: DecimalField = DecimalField(
-        decimal_places=ROUND_DECIMAL,
         max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        source="standard_amount",
+        required=True,
     )
-    currency: CharField = CharField()
+    currency: CharField = CharField(source="currency.name", required=True)
 
     reference: CharField = CharField(read_only=True)
     status: CharField = CharField(
@@ -1161,6 +1163,7 @@ class PublicGeneratePosPayment(BaseSerializer):
         read_only=True,
     )
     address: CharField = CharField(source="wallet.address", read_only=True)
+    due_date: DateTimeField = DateTimeField(read_only=True)
 
     class Meta:
         model = Payment
@@ -1177,21 +1180,24 @@ class PublicGeneratePosPayment(BaseSerializer):
             "due_date",
         ]
 
-    def validate(self, data):
+    def create(self, validated_data):
         pos_link = self.context["pos_link"]
+        validated_data["preliminary_transaction"] = pos_link
 
-        currency: Currency = get_object_or_404(Currency, name=data["currency"])
+        currency_name = validated_data.pop("currency").pop("name")
+        currency: Currency = get_object_or_404(Currency, name=currency_name)
+        validated_data["currency"] = currency
+
         if currency.disable:
             raise DisabledCoin(
                 "selected currency is disable please select another coin",
             )
 
-        data["preliminary_transaction"] = pos_link
-        data["currency"] = currency
-        data["type"] = Payment.Type.POS_PAYMENT
-        data["amount"] = data["amount"] * 10 ** currency.coin.decimals
+        validated_data["type"] = Payment.Type.POS_PAYMENT
+        amount = validated_data.pop("standard_amount")
+        validated_data["amount"] = amount * 10 ** currency.coin.decimals
 
-        return data
+        return super().create(validated_data)
 
 
 class PublicGenerateSubscriptionCustomerPayment(BaseSerializer):

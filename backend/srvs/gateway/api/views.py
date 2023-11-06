@@ -684,6 +684,7 @@ class PublicPosLinkViewSet(RetrieveModelMixin, GenericViewSet):
     throttle_scope = "public"
     queryset = PosLink.objects.all()
     serializer_class = PublicPosLinkSerializer
+    lookup_field = "slug"
 
     @action(
         methods=["post"],
@@ -691,7 +692,7 @@ class PublicPosLinkViewSet(RetrieveModelMixin, GenericViewSet):
         serializer_class=PublicGeneratePosPayment,
         url_path="generate-payment",
     )
-    def generate_payment(self, request: Request, pk=None) -> Response:
+    def generate_payment(self, request: Request, slug=None) -> Response:
         pos_link = self.get_object()
         serializer = self.serializer_class(data=request.data, context={"pos_link": pos_link})
         serializer.is_valid(raise_exception=True)
