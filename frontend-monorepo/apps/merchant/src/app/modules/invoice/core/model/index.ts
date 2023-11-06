@@ -36,3 +36,29 @@ export interface IModalWatchTableItem {
   setIsOpen: (event: boolean) => void,
   isOpen: boolean
 }
+
+export interface IPosCreate {
+  addPos: (slug: string) => void,
+  open: boolean,
+  setOpen: (event: boolean) => void,
+  isLoading: boolean,
+  slug: string,
+  setSlug: (event: string) => void
+}
+
+export interface IPosDto {
+  created_at: string,
+  id: string,
+  modified_at: string,
+  shop: string,
+  slug: string,
+}
+
+
+export type ParamsPos = {
+  id: string | undefined;
+  params: {
+    limit: number,
+    offset: number
+  }
+}

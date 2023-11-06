@@ -17,7 +17,7 @@ export interface IWithButton {
 
 export const WithButton: FC<IWithButton> = ({callBack, label, isLoading}) => {
   return (
-    <Button sx={{marginTop: 0}} variant="contained" size="large" onClick={callBack}>
+    <Button sx={{marginTop: 0, whiteSpace: 'nowrap'}} variant="contained" size="large" onClick={callBack}>
       {
         isLoading ?
           <CircularProgress color="inherit" size={25}/>

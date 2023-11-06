@@ -45,3 +45,11 @@ export type DeleteReferral = {
   id: string,
   referralId: string
 }
+
+
+export interface IBodyPostLink {
+  id: string,
+  body: {
+    slug: string
+  }
+}

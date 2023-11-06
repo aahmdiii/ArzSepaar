@@ -71,7 +71,7 @@ const Withdrawals:FC = () => {
               <ZionSelect options={conversionsTransactionStatus} value={fieldInput.status} callback={(e) => {
                 setFieldInput({
                   ...fieldInput,
-                  status: e
+                  status: e as string
                 })
               }} />
             </GridContainer>

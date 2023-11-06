@@ -167,3 +167,23 @@ export const itemListTable = [
     statusSub: 'Unsubscription'
   },
 ]
+
+
+export const posTerminal:IHeaderCell[] = [
+  {
+    id: 'page_link',
+    label: 'Page Link',
+    textAlign: 'left',
+  },
+  {
+    id: 'action',
+    label: 'Action',
+    textAlign: 'right',
+  }
+]
+
+export const listTablePosTerminal = [
+  {
+    address: 'email@dmeo.com',
+  },
+]

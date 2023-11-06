@@ -99,7 +99,7 @@ const ReferralLink:FC = () => {
         labelButton={t('global.create')}
         callBack={() => setCreateModal(true)}
       >
-        <TableReferral setOpenAction={setIsOpen} tableList={referralList} onActionTable={getInformationModal} />
+        <TableReferral setOpenAction={setIsOpen} tableList={referralList} onActionTable={getInformationModal} isLoading={isLoadingGetData} />
       </ZionBaseCard>
 
       {countPage > 0 &&

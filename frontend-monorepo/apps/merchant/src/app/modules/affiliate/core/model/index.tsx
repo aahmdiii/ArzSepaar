@@ -44,4 +44,5 @@ export interface ITableReferral {
   setOpenAction: (e: boolean) => void,
   tableList: IReferralTableRowDto[],
   onActionTable: (data: IReferralTableRowDto) => void,
+  isLoading: boolean
 }

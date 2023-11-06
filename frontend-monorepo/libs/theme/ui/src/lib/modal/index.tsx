@@ -31,6 +31,7 @@ const ZionModal: FC<IModal> = ({
         open={isOpen}
         onClose={handleClose}
         disableRestoreFocus
+        disableAutoFocus
         sx={{ display: { md: 'block', xs: 'none' } }}
       >
         <StyledModal sx={{ maxWidth, minWidth }}>
