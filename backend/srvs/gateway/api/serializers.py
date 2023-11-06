@@ -1642,6 +1642,18 @@ class SelfPaymentSerializer(BaseSerializer):
     )
     deposit_hash: CharField = CharField(read_only=True)
     deposit_block_date: DateTimeField = DateTimeField(read_only=True)
+    fee: DecimalField = DecimalField(
+        source="standard_fee",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        read_only=True,
+    )
+    commission: DecimalField = DecimalField(
+        source="standard_commission",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        read_only=True,
+    )
 
     class Meta:
         model = Payment
@@ -1665,6 +1677,8 @@ class SelfPaymentSerializer(BaseSerializer):
             "invoice_amount",
             "deposit_hash",
             "deposit_block_date",
+            "fee",
+            "commission",
         ]
 
     def create(self, validated_data):
