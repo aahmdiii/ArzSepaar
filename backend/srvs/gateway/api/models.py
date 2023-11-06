@@ -318,6 +318,10 @@ class User(AbstractUser):
         null=True,
         blank=True,
     )
+    default_shop_id: UUIDField = UUIDField(
+        null=True,
+        blank=True,
+    )
     kyc_created_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
     kyc_pending_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
     kyc_accepted_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
@@ -341,7 +345,8 @@ class User(AbstractUser):
         with db_transaction.atomic():
             super().save(*args, **kwargs)
             if adding:
-                Shop.objects.create(name="default", owner=self, default=True)
+                shop: Shop = Shop.objects.create(name="default", owner=self)
+                self.set_default_shop(shop)
 
     @property
     def standard_status(self) -> str:
@@ -434,6 +439,10 @@ class User(AbstractUser):
             raise OTPNotEnabledException
         device = devices[0]
         return device.verify_token(token)
+
+    def set_default_shop(self, shop: Shop):
+        self.default_shop_id = shop.id
+        self.save()
 
 
 class ReferralLink(BaseAbstractModel):
@@ -753,7 +762,6 @@ class Shop(BaseAbstractModel):
         db_index=True,
     )
     active: BooleanField[bool] = BooleanField(default=True)
-    default: BooleanField[bool] = BooleanField(default=False)
     webhook_url: URLField[str] = URLField(null=True, blank=True)
     underpaid_threshold: DecimalField[Decimal] = DecimalField(
         max_digits=PERCENTAGE_MAX_DIGITS,

@@ -834,16 +834,12 @@ class SelfShopViewSet(
         url_path="default",
     )
     def default(self, request: Request, pk=None) -> Response:
+        user: User = User.objects.get(id=self.request.user.id)
         shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
 
-        # set all shops to not default
-        Shop.objects.filter(owner=request.user).update(default=False)
+        user.set_default_shop(shop)
 
-        # set selected shop to default
-        shop.default = True
-        shop.save()
-
-        serializer = SelfShopSerializer(shop, many=False)
+        serializer = SelfShopSerializer(shop, many=False, context={"request": self.request})
         return Response(serializer.data)
 
     @action(
@@ -1517,7 +1513,6 @@ class SupportShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
         "owner": ["exact"],
         "owner__email": ["icontains"],
         "active": ["exact"],
-        "default": ["exact"],
         "auto_convert": ["exact"],
     }
     ordering_fields = ["created_at"]

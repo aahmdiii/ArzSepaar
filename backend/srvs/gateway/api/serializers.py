@@ -421,7 +421,6 @@ class SupportShopSerializer(BaseSerializer):
             "owner",
             "owner_email",
             "active",
-            "default",
             "webhook_url",
             "underpaid_threshold",
             "overpaid_threshold",
@@ -1382,7 +1381,27 @@ class SelfUserSerializer(ModelSerializer):
         ]
 
 
-class SelfShopSerializer(ModelSerializer):
+class BaseSelfShopSerializer(BaseSerializer):
+    default = SerializerMethodField(read_only=True)
+
+    class Meta:
+        model = Shop
+
+    def get_default(self, obj: Shop = None) -> bool:
+        request = self.context.get("request")
+        if not request:
+            return False
+
+        user: User = request.user
+        if not user.is_authenticated:
+            return False
+
+        if user.default_shop_id == obj.id:
+            return True
+        return False
+
+
+class SelfShopSerializer(BaseSelfShopSerializer):
     owner = HiddenField(default=CurrentUserDefault())
     name: CharField = CharField(read_only=True)
     active: BooleanField = BooleanField(read_only=True)
@@ -1410,7 +1429,7 @@ class SelfShopSerializer(ModelSerializer):
         ]
 
 
-class SelfShopCreateSerializer(ModelSerializer):
+class SelfShopCreateSerializer(BaseSelfShopSerializer):
     name: RegexField = RegexField("^[a-zA-Z1-9 ]{2,32}$", required=True)
     password: CharField = CharField(required=True, write_only=True)
     active: BooleanField = BooleanField(read_only=True)
@@ -1450,7 +1469,7 @@ class SelfShopCreateSerializer(ModelSerializer):
         ]
 
 
-class SelfShopUpdateWithPasswordSerializer(ModelSerializer):
+class SelfShopUpdateWithPasswordSerializer(BaseSelfShopSerializer):
     name: RegexField = RegexField("^[a-zA-Z1-9 ]{2,32}$", required=False)
     active: BooleanField = BooleanField(required=False)
     webhook_url: URLField = URLField(max_length=500, required=False)

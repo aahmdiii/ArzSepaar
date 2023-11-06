@@ -47,6 +47,7 @@ class UserAdmin(BaseUserAdmin):
     _fieldsets[1][1]["fields"] += ("phone",)
     _fieldsets[1][1]["fields"] += ("allowed_ip",)
     _fieldsets[1][1]["fields"] += ("company",)
+    _fieldsets[1][1]["fields"] += ("default_shop_id",)
 
     fieldsets = _fieldsets
 
@@ -93,7 +94,6 @@ class ShopAdmin(admin.ModelAdmin):
         "name",
         "owner",
         "active",
-        "default",
         "webhook_url",
         "created_at",
     )
@@ -375,8 +375,6 @@ class PaymentAdmin(admin.ModelAdmin):
 
         for payment in queryset:
             payment.save()
-
-
 
 
 @admin.register(Conversion)
