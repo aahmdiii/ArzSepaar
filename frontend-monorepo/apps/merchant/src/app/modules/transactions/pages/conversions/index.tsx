@@ -96,19 +96,19 @@ const Conversions:FC = () => {
               <GridContainer>
                 <ZionSelect options={conversionsTransactionStatus} value={fieldInput.status} callback={(e) => setFieldInput({
                   ...fieldInput,
-                  status: e
+                  status: e as string
                 })} />
               </GridContainer>
               <GridContainer>
                 <ZionSelect options={currencyList} value={fieldInput.currency__coin__code} callback={(e)=> setFieldInput({
                   ...fieldInput,
-                  currency__coin__code: e
+                  currency__coin__code: e as string
                 })} />
               </GridContainer>
               <GridContainer>
                 <ZionSelect options={currencyTo} value={fieldInput.destination_currency__coin__code} callback={(e) => setFieldInput({
                   ...fieldInput,
-                  destination_currency__coin__code: e
+                  destination_currency__coin__code: e as string
                 })} />
               </GridContainer>
             </Grid>

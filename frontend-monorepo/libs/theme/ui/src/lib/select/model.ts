@@ -5,7 +5,7 @@ export interface IOptionItem {
 
 export interface ISelectBox {
   options: Array<IOptionItem>,
-  value: string | null,
-  callback: (e: string) => void,
+  value: string | number,
+  callback: (e: string | number) => void,
   isDisable?: boolean
 }

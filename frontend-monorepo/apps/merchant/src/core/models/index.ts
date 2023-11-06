@@ -31,3 +31,17 @@ export type Params = {
 export type ParamsId = {
   id: string | undefined;
 }
+
+export type PayloadReferral = {
+  id: string,
+  body: {
+    name: string,
+    page: number,
+    slug: string
+  }
+}
+
+export type DeleteReferral = {
+  id: string,
+  referralId: string
+}

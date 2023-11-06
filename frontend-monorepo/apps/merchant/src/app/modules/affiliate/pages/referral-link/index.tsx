@@ -1,16 +1,95 @@
-import React, {FC, useState} from 'react';
+import React, {FC, useContext, useEffect, useState} from 'react';
 import {ZionBaseCard} from '@new-zion/theme-ui';
 import {useTranslation} from 'react-i18next';
 import ActionModal from './components/ActionModal';
 import CreateModal from './components/CreateModal';
 import TableReferral from '@merchant/app/modules/affiliate/pages/referral-link/components/TableReferral';
-import {referralTable} from '@merchant/app/modules/affiliate/pages/referral-link/core/constant';
+import {affiliateService} from '@merchant/app/modules/affiliate/core/services';
+import Pagination from '@mui/material/Pagination';
+import {useMutation} from '@tanstack/react-query';
+import {Shop} from '@merchant/app/routing/PrivateRoutes';
+import {IReferralTableRowDto} from '@merchant/app/modules/affiliate/core/model';
+import {toast} from 'react-toastify';
+import DrawerReferral from '@merchant/app/modules/affiliate/pages/referral-link/components/DrawerReferral';
+import DrawerCreate from '@merchant/app/modules/affiliate/pages/referral-link/components/DrawerCreate';
 
 const ReferralLink:FC = () => {
   const { t } = useTranslation();
   const [isOpen , setIsOpen] = useState<boolean>(false);
+  const shopInfo = useContext(Shop);
+  const [referralList, setReferralList] = useState<IReferralTableRowDto[]>([]);
   const [createModal, setCreateModal] = useState<boolean>(false);
-  const [pageType, setPageType] = useState<string>('1');
+  const [ currentPage, setCurrentPage ] = useState(1);
+  const [countPage, setCountPage] = useState(0);
+  const [informationModal, setInformationModal] = useState<IReferralTableRowDto>({
+    name: '',
+    standard_page: '',
+    slug: '',
+    created_at: '',
+    earnings: '',
+    id: '',
+    modified_at: '',
+    page: 0,
+    registrations_count: 0,
+    visited_count: 0,
+  });
+  const { mutate: getReferral, isLoading: isLoadingGetData } = useMutation(affiliateService.useGetReferral);
+  const { mutate: removeReferral, isLoading: isLoadingRemoveData } = useMutation(affiliateService.useDeleteReferral);
+  const getReferralLink = (limit: number, offset: number) => {
+    getReferral({id: shopInfo?.id, params: {
+      limit: limit,
+      offset: offset
+    }}, {
+      onSuccess: ({ data }) => {
+        setCountPage(data.count);
+        setReferralList([])
+        data.results.map((item:IReferralTableRowDto) =>  {
+          setReferralList(prevState => [...prevState, {
+            name: item.name,
+            standard_page: item.standard_page,
+            slug: `https://auth.zion.ae/ref/${item.slug}`,
+            created_at: item.created_at,
+            earnings: item.earnings + '$',
+            id: item.id,
+            modified_at: item.modified_at,
+            page: item.page,
+            registrations_count: item.registrations_count,
+            visited_count: item.visited_count,
+            link: item.slug,
+          }]);
+        })
+      }
+    })
+  }
+  const getInformationModal = (data:IReferralTableRowDto) => {
+    setInformationModal(data);
+  };
+
+  const deleteReferral = (referralId: string) => {
+    removeReferral({ id: shopInfo?.id as string, referralId: referralId }, {
+      onSuccess: ({data}) => {
+        toast.success('Removed Referral link');
+        getReferralLink(10, 0);
+        setIsOpen(false);
+      }
+    });
+  }
+
+  useEffect(() => {
+    getReferralLink(10, 0);
+  }, []);
+
+  const { mutate: createReferral, isLoading: isLoadingCreate } = useMutation(affiliateService.useCreateReferral);
+  const addCreateReferralLink = (payload: any) => {
+    createReferral({id: shopInfo?.id as string, body: payload}, {
+      onSuccess: ({data}) => {
+        setCreateModal(false);
+        getReferralLink(10, 0)
+        toast.success('Create New Referral link');
+      }
+    })
+  }
+
   return (
     <>
       <ZionBaseCard
@@ -20,10 +99,26 @@ const ReferralLink:FC = () => {
         labelButton={t('global.create')}
         callBack={() => setCreateModal(true)}
       >
-        <TableReferral setOpenAction={setIsOpen} tableList={referralTable} />
+        <TableReferral setOpenAction={setIsOpen} tableList={referralList} onActionTable={getInformationModal} />
       </ZionBaseCard>
-      <ActionModal setIsOpen={setIsOpen} isOpen={isOpen} />
-      <CreateModal selectBoxVal={pageType} setSelectBox={setPageType} setIsOpen={setCreateModal} isOpen={createModal} />
+
+      {countPage > 0 &&
+        <Pagination
+          shape="rounded"
+          count={Math.ceil(countPage / 10)}
+          disabled={isLoadingGetData}
+          sx={{ my:2 }}
+          page={currentPage}
+          onChange={(event, page) => {
+            getReferralLink(10 , (page - 1) * 10);
+            setCurrentPage(page)
+          }}
+        />
+      }
+      <ActionModal setIsOpen={setIsOpen} isOpen={isOpen} referralItem={informationModal} onDeleteAction={deleteReferral} isLoading={isLoadingRemoveData} />
+      <DrawerReferral setIsOpen={setIsOpen} isOpen={isOpen} referralItem={informationModal} onDeleteAction={deleteReferral} isLoading={isLoadingRemoveData} />
+      <CreateModal setIsOpen={setCreateModal} isOpen={createModal} addCreateReferralLink={addCreateReferralLink} isLoading={isLoadingCreate} />
+      <DrawerCreate setIsOpen={setCreateModal} isOpen={createModal} addCreateReferralLink={addCreateReferralLink} isLoading={isLoadingCreate} />
     </>
   )
 }

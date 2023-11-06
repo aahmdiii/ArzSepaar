@@ -1,4 +1,4 @@
-import React, {FC} from 'react';
+import React, {FC, useState} from 'react';
 import {ZionModal, ZionSelect} from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
@@ -8,17 +8,19 @@ import InputLabel from '@mui/material/InputLabel';
 import FilledInput from '@mui/material/FilledInput';
 import InputAdornment from '@mui/material/InputAdornment';
 import Button from '@mui/material/Button';
-import {optionData} from '../core/constant';
-import {IReferralModal} from '@merchant/app/modules/affiliate/pages/referral-link/core/model';
 import {useTranslation} from 'react-i18next';
+import {optionDataReferral} from '@merchant/app/modules/affiliate/core/constant';
+import CircularProgress from '@mui/material/CircularProgress';
+import {ICreateModal} from '@merchant/app/modules/affiliate/core/model';
 
-export interface ICreateModal extends IReferralModal {
-  selectBoxVal: string,
-  setSelectBox: (value: string) => void
-}
-
-const CreateModal:FC<ICreateModal> = ({ setIsOpen, isOpen, selectBoxVal, setSelectBox }) => {
+const CreateModal:FC<ICreateModal> = ({ setIsOpen, isOpen, addCreateReferralLink, isLoading }) => {
   const { t } = useTranslation();
+  const [fieldCreateReferral, setFieldCreateReferral] = useState({
+    page: 1,
+    name: '',
+    slug: ''
+  });
+
   return (
     <ZionModal setIsOpen={setIsOpen} isOpen={isOpen} maxWidth='500px'>
       <Box display='flex' flexDirection='column' gap={2}>
@@ -28,8 +30,14 @@ const CreateModal:FC<ICreateModal> = ({ setIsOpen, isOpen, selectBoxVal, setSele
         <Typography color="GrayText">
           {t('affiliate.referralLink.modal.descriptionFirst')}
         </Typography>
-        <ZionSelect options={optionData} value={selectBoxVal} callback={(e) => setSelectBox(e)} />
-        <TextField label={t('affiliate.referralLink.modal.labelInput')} variant="filled" />
+        <ZionSelect options={optionDataReferral} value={fieldCreateReferral.page} callback={(e) => setFieldCreateReferral({
+          ...fieldCreateReferral,
+          page: e as number
+        })} />
+        <TextField label={t('affiliate.referralLink.modal.labelInput')} variant="filled" onChange={(e) => setFieldCreateReferral({
+          ...fieldCreateReferral,
+          name: e.target.value
+        })} />
         <Typography color="GrayText">
           {t('affiliate.referralLink.modal.descriptionSecond')}
         </Typography>
@@ -39,15 +47,25 @@ const CreateModal:FC<ICreateModal> = ({ setIsOpen, isOpen, selectBoxVal, setSele
             startAdornment={
               (
                 <InputAdornment position="start">
-                  https://auth.zion.ae.../ref/
+                  https://auth.zion.ae/ref/
                 </InputAdornment>
               )
             }
+            onChange={(event) => setFieldCreateReferral({
+              ...fieldCreateReferral,
+              slug: event.target.value
+            })}
           />
         </FormControl>
         <Box display="flex" gap={3}>
-          <Button variant="contained">
-            {t('affiliate.referralLink.modal.createLink')}
+          <Button variant="contained" disabled={isLoading} onClick={() => addCreateReferralLink(fieldCreateReferral)}>
+            {isLoading ? (
+              <CircularProgress size={25} color="secondary"/>
+            ) : (
+              <>
+                {t('affiliate.referralLink.modal.createLink')}
+              </>
+            )}
           </Button>
           <Button variant="outlined" color='error' onClick={() => setIsOpen(false)}>
             {t('global.cancel')}
