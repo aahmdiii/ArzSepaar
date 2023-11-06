@@ -1,0 +1,12 @@
+{
+  "global": {
+    "downloadExcel": "Download Excel",
+    "downloadPDF": "Download PDF",
+    "export": "Export",
+    "openFilter": "Open Filter",
+    "apply": "Apply"
+  },
+  "sidebar": {
+    "logout": "Logout"
+  }
+}

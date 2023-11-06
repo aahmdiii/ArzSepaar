@@ -24,6 +24,8 @@ import Charts from './lib/charts';
 import WarningContainer from './lib/warning-container'
 import ZionDrawer from './lib/zion-drawer';
 import CurrencyInfo from './constant/currency-info';
+import DateInput from './lib/date-input';
+import DatePicker from './lib/date-picker';
 export {
   MuiTheme,
   WidgetCard,
@@ -50,5 +52,7 @@ export {
   Charts,
   WarningContainer,
   ZionDrawer,
-  CurrencyInfo
+  CurrencyInfo,
+  DateInput,
+  DatePicker
 };

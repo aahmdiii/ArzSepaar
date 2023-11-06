@@ -1,6 +1,6 @@
 import {FC} from 'react'
 import {Link} from 'react-router-dom'
-import {toAbsoluteUrl} from '@checkout/core/helper/AssetHelpers';
+import toAbsoluteUrl from '@checkout/core/helper/assetHelpers';
 
 const Error404: FC = () => {
   return (
@@ -41,4 +41,4 @@ const Error404: FC = () => {
   );
 };
 
-export { Error404 };
+export {Error404};

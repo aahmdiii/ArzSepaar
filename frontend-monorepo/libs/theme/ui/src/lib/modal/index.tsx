@@ -1,27 +1,30 @@
-import  { FC } from 'react';
+import { FC, useEffect } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Modal from '@mui/material/Modal';
 import { IModal } from './model';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import { StyledModal } from './styled';
-// @ts-ignore
 import CloseIcon from '@new-zion/assets/svg/close-menu.svg';
 import SvgIcon from '@mui/material/SvgIcon';
 import IconButton from '@mui/material/IconButton';
 
-const ZionModal: FC<IModal> = (
-  {
-    setIsOpen,
-    isOpen,
-    title,
-    description,
-    children,
-    maxWidth,
-    minWidth,
-  }
-) => {
-  const handleClose = () => setIsOpen(false);
+const ZionModal: FC<IModal> = ({
+  setIsOpen,
+  isOpen,
+  title,
+  description,
+  children,
+  maxWidth,
+  minWidth,
+  onClose,
+}) => {
+  const handleClose = () => {
+    setIsOpen(false);
+    if (onClose) {
+      onClose();
+    }
+  };
   return (
     <Box>
       <Modal
@@ -30,7 +33,7 @@ const ZionModal: FC<IModal> = (
         disableRestoreFocus
         sx={{ display: { md: 'block', xs: 'none' } }}
       >
-        <StyledModal sx={{maxWidth, minWidth}}>
+        <StyledModal sx={{ maxWidth, minWidth }}>
           <Box textAlign="right">
             <IconButton
               disableRipple
