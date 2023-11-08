@@ -441,7 +441,7 @@ services:
       - GATEWAY_TYPE=FRONTEND
   gateway-migrate:
     <<: *gateway
-    command: [ "/bin/bash", "-c", "bin/manage.pex migrate" ]
+    command: /bin/bash -c "bin/manage.pex migrate && bin/manage.pex createviewtable"
     restart: "no"
     environment:
       - DEBUG=${DEBUG:-false}

@@ -643,6 +643,20 @@ class PublicDataViewSet(GenericViewSet):
             status=200,
         )
 
+    @action(methods=["post"], detail=False, url_path="create-views")
+    def create_views(self, request: Request) -> HttpResponse:
+        _ = request
+        del request
+
+        if not DEBUG:
+            return Response(data="Forbidden.", status=HTTP_403_FORBIDDEN)
+
+        call_command("createviewtable")
+        return JsonResponse(
+            data={"message": "Views have been created."},
+            status=200,
+        )
+
     @action(methods=["post"], detail=False, url_path="reset")
     def reset(self, request: Request) -> HttpResponse:
         _ = request
@@ -655,6 +669,8 @@ class PublicDataViewSet(GenericViewSet):
         call_command("loaddata", "currencies")
         call_command("loaddata", "users")
         call_command("loaddata", "transactions")
+        call_command("createviewtable")
+
         return JsonResponse(
             data={"message": "Database have been reset."},
             status=200,
