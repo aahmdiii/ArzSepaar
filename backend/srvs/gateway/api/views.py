@@ -1676,6 +1676,7 @@ class SupportShopIPViewSet(ModelViewSet):
     @action(
         methods=["post"],
         detail=True,
+        serializer_class=EmptySerializer,
         url_path="accept",
     )
     def accept(self, request: Request, pk=None) -> Response:
@@ -1691,6 +1692,7 @@ class SupportShopIPViewSet(ModelViewSet):
     @action(
         methods=["post"],
         detail=True,
+        serializer_class=EmptySerializer,
         url_path="reject",
     )
     def reject(self, request: Request, pk=None) -> Response:
@@ -1720,6 +1722,7 @@ class SupportShopWalletViewSet(ModelViewSet):
     @action(
         methods=["post"],
         detail=True,
+        serializer_class=EmptySerializer,
         url_path="accept",
     )
     def accept(self, request: Request, pk=None) -> Response:
@@ -1735,6 +1738,7 @@ class SupportShopWalletViewSet(ModelViewSet):
     @action(
         methods=["post"],
         detail=True,
+        serializer_class=EmptySerializer,
         url_path="reject",
     )
     def reject(self, request: Request, pk=None) -> Response:
@@ -1835,6 +1839,7 @@ class SupportPaymentViewSet(ReadOnlyModelViewSet):
     @action(
         methods=["post"],
         detail=True,
+        serializer_class=EmptySerializer,
         url_path="extract",
     )
     def extract(self, request: Request, pk=None) -> Response:
@@ -1852,6 +1857,7 @@ class SupportPaymentViewSet(ReadOnlyModelViewSet):
     @action(
         methods=["post"],
         detail=True,
+        serializer_class=EmptySerializer,
         url_path="extract-internal-transaction",
     )
     def extract_internal_transaction(self, request: Request, pk=None) -> Response:
@@ -1869,6 +1875,7 @@ class SupportPaymentViewSet(ReadOnlyModelViewSet):
     @action(
         methods=["post"],
         detail=True,
+        serializer_class=EmptySerializer,
         permission_classes=[
             IsAuthenticated,
             CustomDjangoModelPermission,
@@ -1891,6 +1898,7 @@ class SupportPaymentViewSet(ReadOnlyModelViewSet):
     @action(
         methods=["post"],
         detail=True,
+        serializer_class=EmptySerializer,
         permission_classes=[
             IsAuthenticated,
             CustomDjangoModelPermission,
@@ -1913,6 +1921,7 @@ class SupportPaymentViewSet(ReadOnlyModelViewSet):
     @action(
         methods=["post"],
         detail=True,
+        serializer_class=EmptySerializer,
         url_path="update-status",
     )
     def update_status(self, request: Request, pk=None) -> Response:
@@ -1921,34 +1930,6 @@ class SupportPaymentViewSet(ReadOnlyModelViewSet):
 
         payment = get_object_or_404(Payment, pk=pk)
         payment.save()
-        serializer = self.get_serializer(payment)
-        return Response(serializer.data)
-
-    @action(
-        methods=["post"],
-        detail=True,
-        url_path="extract-multiple-deposit",
-    )
-    def extract_multiple_deposit(self, request: Request, pk=None) -> Response:
-        _ = request
-        del request
-
-        payment = get_object_or_404(Payment, pk=pk)
-        payment.extract_multiple_deposit_transactions()
-        serializer = self.get_serializer(payment)
-        return Response(serializer.data)
-
-    @action(
-        methods=["post"],
-        detail=True,
-        url_path="extract-multiple-deposit-internal",
-    )
-    def extract_multiple_deposit_internal(self, request: Request, pk=None) -> Response:
-        _ = request
-        del request
-
-        payment = get_object_or_404(Payment, pk=pk)
-        payment.extract_multiple_deposit_internal_transactions()
         serializer = self.get_serializer(payment)
         return Response(serializer.data)
 
@@ -2029,6 +2010,7 @@ class SupportWithdrawalViewSet(ReadOnlyModelViewSet):
     @action(
         methods=["post"],
         detail=True,
+        serializer_class=EmptySerializer,
         url_path="extract",
     )
     def extract(self, request: Request, pk=None) -> Response:
@@ -2046,6 +2028,7 @@ class SupportWithdrawalViewSet(ReadOnlyModelViewSet):
     @action(
         methods=["post"],
         detail=True,
+        serializer_class=EmptySerializer,
         url_path="extract-internal-transaction",
     )
     def extract_internal_transaction(self, request: Request, pk=None) -> Response:
@@ -2110,6 +2093,7 @@ class SupportConversionViewSet(ReadOnlyModelViewSet):
     @action(
         methods=["post"],
         detail=True,
+        serializer_class=EmptySerializer,
         permission_classes=[
             IsAuthenticated,
             CustomDjangoModelPermission,
@@ -2131,6 +2115,7 @@ class SupportConversionViewSet(ReadOnlyModelViewSet):
     @action(
         methods=["post"],
         detail=True,
+        serializer_class=EmptySerializer,
         permission_classes=[
             IsAuthenticated,
             CustomDjangoModelPermission,
@@ -2152,6 +2137,7 @@ class SupportConversionViewSet(ReadOnlyModelViewSet):
     @action(
         methods=["post"],
         detail=True,
+        serializer_class=EmptySerializer,
         permission_classes=[
             IsAuthenticated,
             CustomDjangoModelPermission,
