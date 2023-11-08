@@ -6,6 +6,8 @@ import moment from 'moment/moment';
 import Box from '@mui/material/Box';
 import {Back, ZionBaseCard} from '@new-zion/theme-ui';
 import LabelValue from '../../../../../../../core/components/label-value';
+import Button from '@mui/material/Button';
+import {toast} from 'react-toastify';
 
 const DetailsWithdrawal = () => {
   const [dataWithdrawal, setDataWithdrawal] = useState({
@@ -68,6 +70,21 @@ const DetailsWithdrawal = () => {
     'status': 'status',
     'created_at': 'created at',
   }
+
+  const {mutate: postAccept} = useMutation(requestApi.useAcceptWithdrawal);
+
+  const accept = () => {
+    postAccept({id}, {
+      onSuccess: ({data}) => {
+        toast.success('Accept withdrawal successfully');
+        getWithdrawal({id}, {
+          onSuccess: ({data}) => {
+            setDataWithdrawal(data?.results)
+          }
+        })
+      }
+    })
+  }
   return (
     <Box>
       <Back link='/requests/withdrawals'/>
@@ -79,6 +96,9 @@ const DetailsWithdrawal = () => {
             )
           }
           )}
+          <Button variant="contained" size="small" onClick={() => accept()}>
+            Accept
+          </Button>
         </Box>
       </ZionBaseCard>
     </Box>

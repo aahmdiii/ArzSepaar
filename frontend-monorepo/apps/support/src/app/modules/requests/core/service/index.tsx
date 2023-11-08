@@ -45,4 +45,7 @@ export const requestApi = {
   usePaymentWithId: ({id}: Params) => {
     return apiService.get(`${GET_PAYMENT}${id}/`)
   },
+
+  useAcceptConversion: ({id}: Params) => apiService.post(`${GET_CONVERSION}${id}/accept/`),
+  useAcceptWithdrawal: ({id}: Params) => apiService.post(`${GET_WITHDRAWAL}${id}/accept-withdraw/`),
 };

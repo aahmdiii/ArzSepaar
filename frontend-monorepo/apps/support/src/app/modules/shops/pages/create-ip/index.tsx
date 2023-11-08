@@ -14,7 +14,7 @@ import {useMutation} from '@tanstack/react-query';
 const CreateIp = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const shop = location.pathname.split('/')[2];
+  const shop = location.pathname.split('/')[3];
   const {mutate: postIps} = useMutation(shopsApi.usePostIPs);
   const [address, setAddress] = useState('');
 

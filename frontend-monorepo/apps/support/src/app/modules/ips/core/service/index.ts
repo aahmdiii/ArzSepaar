@@ -7,6 +7,10 @@ type Params = {
   status?: string,
   shop?: string | null,
 }
+
+type Id = {
+  id?: string | number,
+}
 export const GET_IPS = 'shop-ips/';
 export const ipsApi = {
   useIpApi: (params: Params) => {
@@ -17,4 +21,6 @@ export const ipsApi = {
       },
     })
   },
+  useAccept: ({id}: Id) => apiService.post(`${GET_IPS}${id}/accept/`),
+  useReject: ({id}: Id) => apiService.post(`${GET_IPS}${id}/reject/`),
 };

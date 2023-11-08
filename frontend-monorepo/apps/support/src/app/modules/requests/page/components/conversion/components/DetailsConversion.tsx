@@ -6,6 +6,8 @@ import Box from '@mui/material/Box';
 import {Back, ZionBaseCard} from '@new-zion/theme-ui';
 import {requestApi} from '../../../../core/service';
 import LabelValue from '../../../../../../../core/components/label-value';
+import Button from '@mui/material/Button';
+import {toast} from 'react-toastify';
 
 const DetailsConversion = () => {
   const [dataConversion, setDataConversion] = useState({
@@ -69,6 +71,21 @@ const DetailsConversion = () => {
     'status': 'status',
     'created_at': 'created at',
   }
+
+  const {mutate: postAccept} = useMutation(requestApi.useAcceptConversion);
+
+  const accept = () => {
+    postAccept({id}, {
+      onSuccess: ({data}) => {
+        toast.success('Accept conversion successfully');
+        getConversion({id}, {
+          onSuccess: ({data}) => {
+            setDataConversion(data?.results)
+          }
+        })
+      }
+    })
+  }
   return (
     <Box>
       <Back link='/requests/conversions'/>
@@ -80,6 +97,9 @@ const DetailsConversion = () => {
             )
           }
           )}
+          <Button variant="contained" size="small" onClick={() => accept()}>
+            Accept
+          </Button>
         </Box>
       </ZionBaseCard>
     </Box>

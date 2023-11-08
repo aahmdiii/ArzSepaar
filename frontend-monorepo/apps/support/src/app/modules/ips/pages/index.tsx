@@ -9,6 +9,7 @@ import Stack from '@mui/material/Stack';
 import Pagination from '@mui/material/Pagination';
 import {ipsApi} from '../core/service';
 import {IFilterSession} from '../core/model';
+import {toast} from 'react-toastify';
 
 const Ips = () => {
   const [ipsData, setIpsData] = useState<IListIPs[] | undefined>();
@@ -128,6 +129,7 @@ const Ips = () => {
     });
     setPage(newPage);
   };
+
   return (
     <Box>
       <ZionBaseCard
@@ -147,7 +149,7 @@ const Ips = () => {
           }}
           totalCount={totalCount}
         />
-        <TableSection listIPs={ipsData}/>
+        <TableSection listIPs={ipsData} setIpsData={setIpsData}/>
       </ZionBaseCard>
       {data?.data.count > 0 && !loading && (
         <Stack padding="10px">

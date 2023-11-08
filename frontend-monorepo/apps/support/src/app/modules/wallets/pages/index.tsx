@@ -148,7 +148,7 @@ const Wallets = () => {
           }}
           totalCount={totalCount}
         />
-        <TableSection listWallet={walletsData}/>
+        <TableSection listWallet={walletsData} setWalletsData={setWalletsData}/>
       </ZionBaseCard>
       {data?.data.count > 0 && !loading && (
         <Stack padding="10px">

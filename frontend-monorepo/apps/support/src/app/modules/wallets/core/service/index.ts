@@ -7,6 +7,10 @@ type Params = {
   status?: string,
   shop?: string | null,
 }
+
+type Id = {
+  id?: string | number,
+}
 export const GET_WALLETS = 'shop-wallets/';
 export const walletApi = {
   useWalletsApi: (params: Params) => {
@@ -17,4 +21,6 @@ export const walletApi = {
       },
     })
   },
+  useAccept: ({id}: Id) => apiService.post(`${GET_WALLETS}${id}/accept/`),
+  useReject: ({id}: Id) => apiService.post(`${GET_WALLETS}${id}/reject/`),
 };

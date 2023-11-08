@@ -8,12 +8,19 @@ import {headerTableWallet} from '../constant';
 import {IListWallet} from '../model';
 import moment from 'moment/moment';
 import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
+import {useMutation} from '@tanstack/react-query';
+import {toast} from 'react-toastify';
+import {walletApi} from '@support/app/modules/wallets/core/service';
+import {IListIPs} from '@support/app/modules/ips/core/model';
 
 type WalletProps = {
   listWallet?: IListWallet[],
+  setWalletsData: (data: IListIPs[] | undefined) => void,
 };
 
-const TableSection: FC<WalletProps> = ({listWallet}) => {
+const TableSection: FC<WalletProps> = ({listWallet, setWalletsData}) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const validateString = (text: string | undefined) => {
@@ -25,6 +32,37 @@ const TableSection: FC<WalletProps> = ({listWallet}) => {
   const dataTableLabel = () => {
     return headerTableWallet;
   };
+
+  const {mutate: postAccept} = useMutation(walletApi.useAccept);
+  const {mutate: postReject} = useMutation(walletApi.useReject);
+  const {mutate: getIps} = useMutation(walletApi.useWalletsApi);
+
+
+  const accept = (id: string | number) => {
+    postAccept({id}, {
+      onSuccess: ({data}) => {
+        toast.success('Accept wallet successfully');
+        getIps({limit: 10, offset: 0}, {
+          onSuccess: ({data}) => {
+            setWalletsData(data?.results)
+          }
+        })
+      }
+    })
+  }
+
+  const reject = (id: string | number) => {
+    postReject({id}, {
+      onSuccess: ({data}) => {
+        toast.success('Reject wallet successfully');
+        getIps({limit: 10, offset: 0}, {
+          onSuccess: ({data}) => {
+            setWalletsData(data?.results)
+          }
+        })
+      }
+    })
+  }
 
   return (
     <TableList headerCells={dataTableLabel()}>
@@ -40,6 +78,23 @@ const TableSection: FC<WalletProps> = ({listWallet}) => {
             <TableCell align="center" size="small">
               <Box>
                 {moment.utc(new Date(item.created_at).toISOString()).format('D MMM YYYY, hh:mma')}
+              </Box>
+            </TableCell>
+            <TableCell align="center" size="small">
+              <Box>
+                <Button variant="text" size="small" onClick={() => accept(item.id)}>
+                  <Typography variant="xxSmallSemiBold">
+                    Accept
+                  </Typography>
+                </Button>
+                <Button variant="text" size="small" onClick={() => reject(item.id)}>
+                  <Typography
+                    variant="xxSmallSemiBold"
+                    color={(theme) => theme.palette.error.main}
+                  >
+                    Reject
+                  </Typography>
+                </Button>
               </Box>
             </TableCell>
           </TableRow>
