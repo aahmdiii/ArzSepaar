@@ -853,8 +853,8 @@ class SelfShopViewSet(
     def default(self, request: Request, pk=None) -> Response:
         user: User = User.objects.get(id=self.request.user.id)
         shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
-
-        user.set_default_shop(shop)
+        user.default_shop = shop
+        user.save()
 
         serializer = SelfShopSerializer(shop, many=False, context={"request": self.request})
         return Response(serializer.data)

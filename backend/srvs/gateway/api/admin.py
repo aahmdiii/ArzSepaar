@@ -47,7 +47,7 @@ class UserAdmin(BaseUserAdmin):
     _fieldsets[1][1]["fields"] += ("phone",)
     _fieldsets[1][1]["fields"] += ("allowed_ip",)
     _fieldsets[1][1]["fields"] += ("company",)
-    _fieldsets[1][1]["fields"] += ("default_shop_id",)
+    _fieldsets[1][1]["fields"] += ("default_shop",)
 
     fieldsets = _fieldsets
 

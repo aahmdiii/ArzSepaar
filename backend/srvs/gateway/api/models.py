@@ -318,7 +318,10 @@ class User(AbstractUser):
         null=True,
         blank=True,
     )
-    default_shop_id: UUIDField = UUIDField(
+    default_shop: ForeignKey[Shop] = ForeignKey(
+        to="Shop",
+        on_delete=RESTRICT,
+        related_name="default_shop_users",
         null=True,
         blank=True,
     )
@@ -343,10 +346,10 @@ class User(AbstractUser):
         adding = self._state.adding
 
         with db_transaction.atomic():
-            super().save(*args, **kwargs)
             if adding:
                 shop: Shop = Shop.objects.create(name="default", owner=self)
-                self.set_default_shop(shop)
+                self.default_shop = shop
+            super().save(*args, **kwargs)
 
     @property
     def standard_status(self) -> str:
@@ -439,10 +442,6 @@ class User(AbstractUser):
             raise OTPNotEnabledException
         device = devices[0]
         return device.verify_token(token)
-
-    def set_default_shop(self, shop: Shop):
-        self.default_shop_id = shop.id
-        self.save()
 
 
 class ReferralLink(BaseAbstractModel):
