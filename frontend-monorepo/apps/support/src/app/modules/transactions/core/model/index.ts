@@ -32,16 +32,19 @@ export interface IFilterSession {
   offset?: number,
   transactionHash?: string,
   type?: string,
+  shop?: string | null,
 }
 
 export interface IFilter {
   setInputValues: (values: {
     transaction_hash: string,
     type: string,
+    transaction_request__preliminary_transaction__shop: string | null,
   }) => void,
   inputValues: {
     transaction_hash: string,
     type: string,
+    transaction_request__preliminary_transaction__shop: string | null,
   }
   apply: () => void,
   isLoading: boolean,

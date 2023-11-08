@@ -28,7 +28,6 @@ const FilterSection: FC<IFilter> = ({
   return (
     <FilterContainer
       isExport={false}
-      fileName='transaction'
       apply={apply}
       isLoading={isLoading}
       closeFilter={closeFilter}
@@ -37,7 +36,7 @@ const FilterSection: FC<IFilter> = ({
       <Grid container gap={1.5}>
         <GridSection>
           <TextField
-            placeholder="transaction hash"
+            placeholder="Transaction hash"
             value={inputValues.transaction_hash}
             onChange={(e) => handleInputChange('transaction_hash', e.target.value)}
           />
@@ -47,6 +46,13 @@ const FilterSection: FC<IFilter> = ({
             options={type}
             value={inputValues.type}
             callback={(e) => handleInputChange('type', e)}
+          />
+        </GridSection>
+        <GridSection>
+          <TextField
+            placeholder="Shop"
+            value={inputValues.transaction_request__preliminary_transaction__shop}
+            onChange={(e) => handleInputChange('transaction_request__preliminary_transaction__shop', e.target.value)}
           />
         </GridSection>
       </Grid>

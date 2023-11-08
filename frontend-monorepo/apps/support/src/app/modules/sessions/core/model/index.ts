@@ -12,10 +12,13 @@ export interface IGridSection {
 
 export interface IFilter {
   setInputValues: (values: {
-    ip_address__icontains: string
+    ip_address__icontains: string,
+    user: string | null,
+
   }) => void,
   inputValues: {
     ip_address__icontains: string,
+    user: string | null,
   }
   apply: () => void,
   isLoading: boolean,
@@ -27,5 +30,6 @@ export interface IFilterSession {
   limit?: number,
   offset?: number,
   ipAddress?: string,
+  user?: string | null,
 }
 

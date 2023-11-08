@@ -8,6 +8,7 @@ type ApiRequestOptions = {
   offset?: number,
   transaction_hash?: string,
   type?: string,
+  transaction_request__preliminary_transaction__shop?: string | null,
 };
 
 export const transactionApi = {

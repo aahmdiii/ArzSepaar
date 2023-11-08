@@ -26,7 +26,6 @@ const generateActions = (id: string) => {
 const TableSection: FC<ListCurrencies> = ({listCurrencies}) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
-
   const validateString = (text: string | undefined) => {
     if (typeof text === 'string') {
       return text;

@@ -39,6 +39,13 @@ const FilterSection: FC<IFilter> = ({
             onChange={(e) => handleInputChange('address__icontains', e.target.value)}
           />
         </Grid>
+        <Grid item xs={12} xl={3}>
+          <TextField
+            placeholder="Shop"
+            value={inputValues.shop}
+            onChange={(e) => handleInputChange('shop', e.target.value)}
+          />
+        </Grid>
       </Grid>
     </FilterContainer>
   );

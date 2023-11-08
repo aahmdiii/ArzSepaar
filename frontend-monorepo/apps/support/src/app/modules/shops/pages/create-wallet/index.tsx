@@ -35,7 +35,7 @@ const CreateWallet = () => {
 
   return (
     <Box>
-      <Back link={'/shops'}/>
+      <Back link={-1}/>
       <Divider sx={{marginBottom: '20px'}}/>
       <ZionBaseCard title="Create wallet">
         <Grid container>

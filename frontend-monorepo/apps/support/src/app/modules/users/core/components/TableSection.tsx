@@ -37,11 +37,11 @@ const TableSection: FC<Props> = ({list}) => {
       },
       {
         label: 'Shops',
-        link: '/shops/',
+        link: '/shops?owner=' + id,
       },
       {
         label: 'Sessions',
-        link: '/sessions/',
+        link: '/sessions?user=' + id,
       }
     ];
   }

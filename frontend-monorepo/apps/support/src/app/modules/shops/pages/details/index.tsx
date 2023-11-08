@@ -82,7 +82,7 @@ const Details = () => {
   }, []);
   return (
     <Box>
-      <Back link="/shops"/>
+      <Back link={-1}/>
       <Divider sx={{marginBottom: '20px'}}/>
       <Shop dataShop={dataShops}/>
       <Box marginTop="20px">

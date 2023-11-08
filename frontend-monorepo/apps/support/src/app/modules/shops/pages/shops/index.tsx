@@ -11,6 +11,8 @@ import {useMutation} from '@tanstack/react-query';
 import {IFilterSession} from '../../core/model';
 
 const Shops = () => {
+  const urlParams = new URLSearchParams(window.location.search);
+  const owner = urlParams.get('owner');
   const [shopsData, setShopsData] = useState<IShopsList[] | undefined>();
   const [pageCount, setPageCount] = useState<number>();
   const [page, setPage] = useState(1);
@@ -18,6 +20,7 @@ const Shops = () => {
     name__icontains: '',
     owner__email__icontains: '',
     active: '',
+    owner: owner,
   });
   const [totalCount, setTotalCount] = useState(0);
   const {
@@ -39,7 +42,7 @@ const Shops = () => {
         },
       }
     );
-  }, []);
+  }, [owner]);
   const handleChangePage = (
     event: React.ChangeEvent<unknown>,
     newPage: number
@@ -62,6 +65,7 @@ const Shops = () => {
       name,
       email,
       active,
+      owner,
     }: IFilterSession
   ) => {
     getShops(
@@ -71,6 +75,7 @@ const Shops = () => {
         name__icontains: name,
         owner__email__icontains: email,
         active: active,
+        owner: owner,
       }, {
         onSuccess: ({data}) => {
           setShopsData(data?.results);
@@ -85,6 +90,7 @@ const Shops = () => {
     name: string,
     email: string,
     active: string,
+    owner: string | null,
   ) => {
     shopsFilter(
       {
@@ -93,18 +99,25 @@ const Shops = () => {
         name,
         email,
         active,
+        owner,
       }
     );
   };
+
+  useEffect(() => {
+    filterApply('', '', '', owner)
+  }, [owner]);
   const updateFilter = (value: {
     name__icontains: string,
     owner__email__icontains: string,
     active: string,
+    owner: string | null,
   }) => {
     setInputValues({
       name__icontains: value.name__icontains,
       owner__email__icontains: value.owner__email__icontains,
       active: value.active,
+      owner: value.owner,
     });
   };
 
@@ -113,8 +126,9 @@ const Shops = () => {
       name__icontains: '',
       owner__email__icontains: '',
       active: '',
+      owner: '',
     })
-    filterApply('', '', '');
+    filterApply('', '', '', '');
   };
   return (
     <Box>
@@ -126,12 +140,14 @@ const Shops = () => {
             inputValues.name__icontains,
             inputValues.owner__email__icontains,
             inputValues.active,
+            inputValues.owner,
           )}
           isLoading={loading}
           closeFilter={() => {
             closeFilter();
           }}
           totalCount={totalCount}
+          owner={owner}
         />
         <TableSection listShops={shopsData}/>
       </ZionBaseCard>

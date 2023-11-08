@@ -80,7 +80,7 @@ const Details: FC = () => {
 
   return (
     <Box>
-      <Back link="/transactions"/>
+      <Back link={-1}/>
       <Divider sx={{marginBottom: '20px'}}/>
       <ZionBaseCard title="Details">
         <Box padding="20px">

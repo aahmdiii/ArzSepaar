@@ -38,6 +38,13 @@ const FilterSection: FC<IFilter> = ({
             onChange={(e) => handleInputChange('ip_address__icontains', e.target.value)}
           />
         </GridSection>
+        <GridSection>
+          <TextField
+            placeholder="User"
+            value={inputValues.user}
+            onChange={(e) => handleInputChange('user', e.target.value)}
+          />
+        </GridSection>
       </Grid>
     </FilterContainer>
   );

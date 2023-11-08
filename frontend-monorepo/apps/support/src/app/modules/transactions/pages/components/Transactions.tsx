@@ -14,9 +14,12 @@ const Transactions = () => {
   const [transactionData, setTransactionData] = useState<IListTransaction[] | undefined>();
   const [pageCount, setPageCount] = useState<number>();
   const [page, setPage] = useState(1);
+  const urlParams = new URLSearchParams(window.location.search);
+  const shop = urlParams.get('shop');
   const [inputValues, setInputValues] = useState({
     transaction_hash: '',
     type: '',
+    transaction_request__preliminary_transaction__shop: shop,
   });
   const [totalCount, setTotalCount] = useState(0);
   const {
@@ -63,6 +66,7 @@ const Transactions = () => {
       offset,
       transactionHash,
       type,
+      shop,
     }: IFilterSession
   ) => {
     getTransactions(
@@ -70,7 +74,8 @@ const Transactions = () => {
         limit,
         offset,
         transaction_hash: transactionHash,
-        type: type,
+        type,
+        transaction_request__preliminary_transaction__shop: shop,
       }, {
         onSuccess: ({data}) => {
           setTransactionData(data?.results);
@@ -84,6 +89,7 @@ const Transactions = () => {
   const filterApply = (
     transactionHash: string,
     type: string,
+    shop: string | null,
   ) => {
     transactionsFilter(
       {
@@ -91,16 +97,23 @@ const Transactions = () => {
         offset: 0,
         transactionHash,
         type,
+        shop,
       }
     );
   };
+
+  useEffect(() => {
+    filterApply('', '', shop)
+  }, [shop]);
   const updateFilter = (value: {
     transaction_hash: string,
-    type: string
+    type: string,
+    transaction_request__preliminary_transaction__shop: string | null,
   }) => {
     setInputValues({
       transaction_hash: value.transaction_hash,
       type: value.type,
+      transaction_request__preliminary_transaction__shop: value.transaction_request__preliminary_transaction__shop,
     });
   };
 
@@ -108,8 +121,9 @@ const Transactions = () => {
     setInputValues({
       transaction_hash: '',
       type: '',
+      transaction_request__preliminary_transaction__shop: '',
     })
-    filterApply('', '');
+    filterApply('', '', '');
   };
   return (
     <Box>
@@ -120,6 +134,7 @@ const Transactions = () => {
           apply={() => filterApply(
             inputValues.transaction_hash,
             inputValues.type,
+            inputValues.transaction_request__preliminary_transaction__shop,
           )}
           isLoading={loading}
           closeFilter={() => {

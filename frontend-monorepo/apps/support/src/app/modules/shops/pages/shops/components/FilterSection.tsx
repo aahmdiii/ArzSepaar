@@ -21,6 +21,7 @@ const FilterSection: FC<IFilter> = ({
   isLoading,
   closeFilter,
   totalCount,
+  owner,
 }) => {
   const handleInputChange = (field: string, value: string | number) => {
     setInputValues({...inputValues, [field]: value});
@@ -53,6 +54,13 @@ const FilterSection: FC<IFilter> = ({
             options={status}
             value={inputValues.active}
             callback={(e) => handleInputChange('active', e)}
+          />
+        </GridSection>
+        <GridSection>
+          <TextField
+            placeholder="Owner"
+            value={inputValues.owner}
+            onChange={(e) => handleInputChange('owner', e.target.value)}
           />
         </GridSection>
       </Grid>

@@ -7,7 +7,7 @@ import {useNavigate} from 'react-router-dom';
 import ArrowLeft from '@new-zion/assets/svg/arrow-left.svg';
 
 interface ILink {
-  link: string;
+  link: string | number;
 }
 
 const Back: FC<ILink> = ({link}) => {

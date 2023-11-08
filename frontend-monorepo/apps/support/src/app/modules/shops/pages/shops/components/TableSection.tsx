@@ -45,7 +45,7 @@ const TableSection: FC<List> = ({listShops}) => {
       },
       {
         label: 'IPs',
-        link: '/ips/',
+        link: '/ips?shop=' + id,
       },
       {
         label: 'Create Wallet',
@@ -53,11 +53,11 @@ const TableSection: FC<List> = ({listShops}) => {
       },
       {
         label: 'Wallets',
-        link: '/wallets/',
+        link: '/wallets?shop=' + id,
       },
       {
         label: 'Transactions',
-        link: '/transactions/',
+        link: '/transactions?shop=' + id,
       },
     ];
   }

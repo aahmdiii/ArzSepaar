@@ -14,9 +14,12 @@ const Ips = () => {
   const [ipsData, setIpsData] = useState<IListIPs[] | undefined>();
   const [pageCount, setPageCount] = useState<number>();
   const [page, setPage] = useState(1);
+  const urlParams = new URLSearchParams(window.location.search);
+  const shop = urlParams.get('shop');
   const [inputValues, setInputValues] = useState({
     address__icontains: '',
     status: '',
+    shop: shop,
   });
   const [totalCount, setTotalCount] = useState(0);
   const {
@@ -49,6 +52,7 @@ const Ips = () => {
       offset,
       address,
       status,
+      shop,
     }: IFilterSession
   ) => {
     getIps(
@@ -57,6 +61,7 @@ const Ips = () => {
         offset,
         address__icontains: address,
         status,
+        shop,
       }, {
         onSuccess: ({data}) => {
           setIpsData(data?.results);
@@ -70,6 +75,7 @@ const Ips = () => {
   const filterApply = (
     address: string,
     status: string,
+    shop: string | null,
   ) => {
     ipFilter(
       {
@@ -77,16 +83,23 @@ const Ips = () => {
         offset: 0,
         address,
         status,
+        shop,
       }
     );
   };
+
+  useEffect(() => {
+    filterApply('', '', shop);
+  }, [shop]);
   const updateFilter = (value: {
     address__icontains: string,
     status: string,
+    shop: string | null,
   }) => {
     setInputValues({
       address__icontains: value.address__icontains,
       status: value.status,
+      shop: value.shop,
     });
   };
 
@@ -94,8 +107,9 @@ const Ips = () => {
     setInputValues({
       address__icontains: '',
       status: '',
+      shop: '',
     })
-    filterApply('', '');
+    filterApply('', '', '');
   };
   const handleChangePage = (
     event: React.ChangeEvent<unknown>,
@@ -125,6 +139,7 @@ const Ips = () => {
           apply={() => filterApply(
             inputValues.address__icontains,
             inputValues.status,
+            inputValues.shop,
           )}
           isLoading={loading}
           closeFilter={() => {

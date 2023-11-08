@@ -6,6 +6,7 @@ type ApiRequestOptions = {
   limit?: number;
   offset?: number;
   ip_address__icontains?: string,
+  user?: string | null,
 };
 
 export const sessionApi = {

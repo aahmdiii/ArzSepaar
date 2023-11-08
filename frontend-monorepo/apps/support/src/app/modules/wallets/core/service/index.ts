@@ -5,6 +5,7 @@ type Params = {
   offset?: number,
   address__icontains?: string,
   status?: string,
+  shop?: string | null,
 }
 export const GET_WALLETS = 'shop-wallets/';
 export const walletApi = {

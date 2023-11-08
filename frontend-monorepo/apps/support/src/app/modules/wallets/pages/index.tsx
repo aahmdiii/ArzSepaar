@@ -13,10 +13,13 @@ import {IFilterSession} from '../core/model';
 const Wallets = () => {
   const [walletsData, setWalletsData] = useState<IListWallet[] | undefined>();
   const [pageCount, setPageCount] = useState<number>();
+  const urlParams = new URLSearchParams(window.location.search);
+  const shop = urlParams.get('shop');
   const [page, setPage] = useState(1);
   const [inputValues, setInputValues] = useState({
     address__icontains: '',
     status: '',
+    shop: shop,
   });
   const [totalCount, setTotalCount] = useState(0);
   const {
@@ -66,7 +69,8 @@ const Wallets = () => {
       offset,
       address,
       status,
-    }: IFilterSession
+      shop,
+    }: IFilterSession,
   ) => {
     getWallets(
       {
@@ -74,6 +78,7 @@ const Wallets = () => {
         offset,
         address__icontains: address,
         status,
+        shop,
       }, {
         onSuccess: ({data}) => {
           setWalletsData(data?.results);
@@ -87,6 +92,7 @@ const Wallets = () => {
   const filterApply = (
     address: string,
     status: string,
+    shop: string | null,
   ) => {
     walletFilter(
       {
@@ -94,16 +100,20 @@ const Wallets = () => {
         offset: 0,
         address,
         status,
+        shop,
       }
     );
   };
+
   const updateFilter = (value: {
     address__icontains: string,
     status: string,
+    shop: string | null,
   }) => {
     setInputValues({
       address__icontains: value.address__icontains,
       status: value.status,
+      shop: value.shop,
     });
   };
 
@@ -111,9 +121,14 @@ const Wallets = () => {
     setInputValues({
       address__icontains: '',
       status: '',
+      shop: '',
     })
-    filterApply('', '');
+    filterApply('', '', '');
   };
+
+  useEffect(() => {
+    filterApply('', '', shop)
+  }, [shop]);
   return (
     <Box>
       <ZionBaseCard
@@ -125,6 +140,7 @@ const Wallets = () => {
           apply={() => filterApply(
             inputValues.address__icontains,
             inputValues.status,
+            inputValues.shop,
           )}
           isLoading={loading}
           closeFilter={() => {

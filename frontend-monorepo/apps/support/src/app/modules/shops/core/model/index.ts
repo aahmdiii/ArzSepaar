@@ -30,7 +30,7 @@ export type ShopsApiRequestOptions = {
   name__icontains?: string,
   owner__email__icontains?: string,
   active?: string,
-
+  owner?: string | null,
 };
 
 export type Params = {
@@ -56,6 +56,7 @@ export interface IFilterSession {
   name?: string,
   email?: string,
   active?: string,
+  owner: string | null,
 }
 
 export interface IFilter {
@@ -63,16 +64,19 @@ export interface IFilter {
     name__icontains: string,
     owner__email__icontains: string,
     active: string,
+    owner: string | null,
   }) => void,
   inputValues: {
     name__icontains: string,
     owner__email__icontains: string,
     active: string,
+    owner: string | null,
   }
   apply: () => void,
   isLoading: boolean,
   totalCount: number,
   closeFilter: () => void,
+  owner: string | null,
 }
 
 export interface ICurrenciesData {

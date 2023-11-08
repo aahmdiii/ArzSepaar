@@ -61,7 +61,6 @@ const FilterSection: FC<IFilter> = ({
             callback={(e) => handleInputChange('status', e)}
           />
         </GridSection>
-
       </Grid>
     </FilterContainer>
   );

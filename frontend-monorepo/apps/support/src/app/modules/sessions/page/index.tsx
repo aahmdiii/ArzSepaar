@@ -10,8 +10,11 @@ import {sessionApi} from '../core/service';
 import {IListSession, IFilterSession} from '../core/model';
 
 const Sessions = () => {
+  const urlParams = new URLSearchParams(window.location.search);
+  const user = urlParams.get('user');
   const [inputValues, setInputValues] = useState({
     ip_address__icontains: '',
+    user: user,
   });
   const [sessionData, setSessionData] = useState<IListSession[] | undefined>();
   const [pageCount, setPageCount] = useState<number>();
@@ -28,10 +31,11 @@ const Sessions = () => {
       limit,
       offset,
       ipAddress,
+      user,
     }: IFilterSession
   ) => {
     getSessions(
-      {limit, offset, ip_address__icontains: ipAddress}, {
+      {limit, offset, ip_address__icontains: ipAddress, user: user}, {
         onSuccess: ({data}) => {
           setSessionData(data?.results);
           if (data) {
@@ -71,27 +75,37 @@ const Sessions = () => {
     });
     setPage(newPage);
   };
-  const updateIpAddress = (value: { ip_address__icontains: string }) => {
-    setInputValues({ip_address__icontains: value.ip_address__icontains});
+  const updateIpAddress = (value: { ip_address__icontains: string, user: string | null }) => {
+    setInputValues({
+      ip_address__icontains: value.ip_address__icontains,
+      user: value.user,
+    });
   };
 
   const filterApply = (
     ipAddress: string,
+    user: string | null,
   ) => {
     sessionFilter(
       {
         limit: 10,
         offset: 0,
         ipAddress,
+        user,
       }
     );
   };
 
+  useEffect(() => {
+    filterApply('', user);
+  }, [user]);
+
   const closeFilter = () => {
     setInputValues({
       ip_address__icontains: '',
+      user: '',
     })
-    filterApply('');
+    filterApply('', '');
   };
   return (
     <Box>
@@ -101,6 +115,7 @@ const Sessions = () => {
           inputValues={inputValues}
           apply={() => filterApply(
             inputValues.ip_address__icontains,
+            inputValues.user,
           )}
           isLoading={loading}
           closeFilter={() => {
