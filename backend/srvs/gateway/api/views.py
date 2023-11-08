@@ -83,6 +83,7 @@ from backend.srvs.gateway.api.permissions import (
     CustomDjangoModelPermission,
     IsIPValidPermission,
     IsOwnerOrMemberPermission,
+    ShopPermission,
     WithKYCPermission,
     WithOTPPermission,
     WithPasswordPermission,
@@ -770,7 +771,7 @@ class SelfShopViewSet(
     UpdateModelMixin,
     GenericViewSet,
 ):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, ShopPermission]
     queryset = Shop.objects.all()
     throttle_scope = "self"
     serializer_class = SelfShopSerializer
@@ -788,7 +789,7 @@ class SelfShopViewSet(
         methods=["post"],
         detail=False,
         url_path="create-with-password",
-        permission_classes=[IsAuthenticated, WithPasswordPermission],
+        permission_classes=[IsAuthenticated, ShopPermission, WithPasswordPermission],
         serializer_class=SelfShopCreateSerializer,
     )
     def create_with_password(self, request: Request) -> Response:
@@ -810,7 +811,7 @@ class SelfShopViewSet(
         detail=True,
         serializer_class=SelfShopUpdateWithPasswordSerializer,
         url_path="update-with-password",
-        permission_classes=[IsAuthenticated, WithPasswordPermission],
+        permission_classes=[IsAuthenticated, ShopPermission, WithPasswordPermission],
     )
     def update_with_password(self, request: Request, pk=None) -> Response:
         shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)

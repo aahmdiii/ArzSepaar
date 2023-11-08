@@ -69,6 +69,50 @@ class WithOTPPermission(BasePermission):
         return is_verified
 
 
+class ShopPermission(BasePermission):
+    message = "This action needs owner or a valid member permission. Permission denied."
+
+    def has_permission(self, request: Request, view: APIView) -> bool:
+        user = request.user
+
+        if view.action == "list":
+            return True
+
+        shop_id = view.kwargs.get("pk")
+        shop: Shop = get_object_or_404(Shop, pk=shop_id)
+        if shop.owner_id == user.id:
+            return True
+
+        membership = Member.objects.filter(shop=shop, user=user).first()
+        if not membership:
+            return False
+
+        if view.action in [
+            "retrieve",
+            "default",
+        ]:
+            return True
+
+        if membership.balances in [Member.PermissionType.VIEW, Member.PermissionType.CHANGE] and view.action in [
+            "total_deposits_summary",
+            "balance",
+            "affiliate_balance",
+            "estimated_balance",
+            "affiliate_stats",
+        ]:
+            return True
+
+        if membership.shop_settings == Member.PermissionType.CHANGE and view.action in [
+            "update_with_password",
+        ]:
+            return True
+
+        return False
+
+    def has_object_permission(self, request, view, obj):
+        return self.has_permission(request, view)
+
+
 class IsOwnerOrMemberPermission(BasePermission):
     message = "This action needs owner or a valid member permission. Permission denied."
     views_map = {
