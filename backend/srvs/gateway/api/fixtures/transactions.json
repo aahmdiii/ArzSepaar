@@ -1571,7 +1571,7 @@
       "modified_at": "2023-07-13T08:58:44.620Z",
       "amount": "445490445",
       "type": 1,
-      "transaction_request": null,
+      "transaction_request": "80819f7a-2a24-4042-9a22-20c14e83ab65",
       "shop": [
         "eBay"
       ],
@@ -1589,7 +1589,7 @@
       "modified_at": "2023-07-13T15:23:55.358Z",
       "amount": "292103807",
       "type": 1,
-      "transaction_request": null,
+      "transaction_request": "bb92719e-a3fb-4af7-964f-b49be21c6ac7",
       "shop": [
         "eBay"
       ],
@@ -1607,7 +1607,7 @@
       "modified_at": "2023-07-12T13:25:24.230Z",
       "amount": "26103807",
       "type": 1,
-      "transaction_request": null,
+      "transaction_request": "8b76181e-86ac-4ca7-b1e6-0bcfb14502c0",
       "shop": [
         "eBay"
       ],
@@ -1625,7 +1625,7 @@
       "modified_at": "2023-07-13T08:19:50.629Z",
       "amount": "130500",
       "type": 3,
-      "transaction_request": null,
+      "transaction_request": "a2df37c8-1d20-4219-b165-cb77e0a3fc15",
       "shop": [
         "eBay"
       ],
@@ -1643,7 +1643,7 @@
       "modified_at": "2023-07-13T07:37:31.848Z",
       "amount": "299014928",
       "type": 1,
-      "transaction_request": null,
+      "transaction_request": "03cff439-6713-49bf-9f5a-af6aee398392",
       "shop": [
         "Kroger"
       ],
@@ -1661,7 +1661,7 @@
       "modified_at": "2023-07-13T08:19:50.624Z",
       "amount": "580000",
       "type": 3,
-      "transaction_request": null,
+      "transaction_request": "a2df37c8-1d20-4219-b165-cb77e0a3fc15",
       "shop": [
         "Adidas"
       ],
@@ -1679,7 +1679,7 @@
       "modified_at": "2023-07-13T07:37:31.865Z",
       "amount": "1211822",
       "type": 3,
-      "transaction_request": null,
+      "transaction_request": "03cff439-6713-49bf-9f5a-af6aee398392",
       "shop": [
         "eBay"
       ],
@@ -1697,7 +1697,7 @@
       "modified_at": "2023-07-12T13:50:30.547Z",
       "amount": "2671584",
       "type": 3,
-      "transaction_request": null,
+      "transaction_request": "0334ae51-510f-4b40-af73-0c9f3d11c249",
       "shop": [
         "eBay"
       ],
@@ -1715,7 +1715,7 @@
       "modified_at": "2023-07-13T08:53:47.325Z",
       "amount": "49721471870000000040",
       "type": 1,
-      "transaction_request": null,
+      "transaction_request": "5f3f4e39-edcb-43e6-8be1-4af03d31e5df",
       "shop": [
         "eBay"
       ],
@@ -1733,7 +1733,7 @@
       "modified_at": "2023-07-12T13:35:40.591Z",
       "amount": "250618959",
       "type": 1,
-      "transaction_request": null,
+      "transaction_request": "b3192a3c-d7a6-47d4-9dc3-168f9f3c98ac",
       "shop": [
         "eBay"
       ],
@@ -1751,7 +1751,7 @@
       "modified_at": "2023-07-15T08:53:20.939Z",
       "amount": "2509",
       "type": 3,
-      "transaction_request": null,
+      "transaction_request": "f32d8668-7da9-4d80-b7e6-2f62e24f25df",
       "shop": [
         "eBay"
       ],
@@ -1769,7 +1769,7 @@
       "modified_at": "2023-07-15T08:53:20.933Z",
       "amount": "22585",
       "type": 3,
-      "transaction_request": null,
+      "transaction_request": "f32d8668-7da9-4d80-b7e6-2f62e24f25df",
       "shop": [
         "Adidas"
       ],
@@ -1787,7 +1787,7 @@
       "modified_at": "2023-07-13T14:46:05.937Z",
       "amount": "14969608981150588",
       "type": 1,
-      "transaction_request": null,
+      "transaction_request": "cbcfa69c-0975-4654-8b8f-26c65264cafa",
       "shop": [
         "eBay"
       ],
@@ -1805,7 +1805,7 @@
       "modified_at": "2023-07-13T13:45:37.025Z",
       "amount": "495287368450000000000",
       "type": 1,
-      "transaction_request": null,
+      "transaction_request": "54ffd17f-46e4-4d68-8de3-691442572ace",
       "shop": [
         "eBay"
       ],
@@ -1823,7 +1823,7 @@
       "modified_at": "2023-07-15T08:53:20.928Z",
       "amount": "100382",
       "type": 3,
-      "transaction_request": null,
+      "transaction_request": "f32d8668-7da9-4d80-b7e6-2f62e24f25df",
       "shop": [
         "Walmart"
       ],
@@ -1841,7 +1841,7 @@
       "modified_at": "2023-07-15T08:53:20.912Z",
       "amount": "247534928",
       "type": 1,
-      "transaction_request": null,
+      "transaction_request": "f32d8668-7da9-4d80-b7e6-2f62e24f25df",
       "shop": [
         "Google"
       ],
@@ -1859,7 +1859,7 @@
       "modified_at": "2023-07-12T13:50:30.532Z",
       "amount": "662424846",
       "type": 1,
-      "transaction_request": null,
+      "transaction_request": "0334ae51-510f-4b40-af73-0c9f3d11c249",
       "shop": [
         "Adidas"
       ],
@@ -1877,7 +1877,7 @@
       "modified_at": "2023-09-15T23:10:38.416Z",
       "amount": "60000000",
       "type": 1,
-      "transaction_request": null,
+      "transaction_request": "0836a228-10cc-4114-aed8-93be428f4f65",
       "shop": [
         "eBay"
       ],
@@ -1895,7 +1895,7 @@
       "modified_at": "2023-07-13T08:19:50.608Z",
       "amount": "148121801",
       "type": 1,
-      "transaction_request": null,
+      "transaction_request": "a2df37c8-1d20-4219-b165-cb77e0a3fc15",
       "shop": [
         "Walmart"
       ],

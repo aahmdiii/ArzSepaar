@@ -586,6 +586,7 @@
     "allowed_ip": null,
     "company": "",
     "referral_link": null,
+    "default_shop_id": null,
     "kyc_created_at": null,
     "kyc_pending_at": null,
     "kyc_accepted_at": null,
@@ -642,6 +643,7 @@
     "allowed_ip": null,
     "company": "",
     "referral_link": null,
+    "default_shop_id": "0cb55502-7261-4d40-befe-db6ec370f9c8",
     "kyc_created_at": null,
     "kyc_pending_at": null,
     "kyc_accepted_at": null,
@@ -670,6 +672,7 @@
     "allowed_ip": null,
     "company": "",
     "referral_link": null,
+    "default_shop_id": "55dc01dd-9f5b-4639-ad35-3b4ba0a625a5",
     "kyc_created_at": null,
     "kyc_pending_at": null,
     "kyc_accepted_at": null,
@@ -698,6 +701,7 @@
     "allowed_ip": null,
     "company": "",
     "referral_link": "12299177-c098-4ba7-bfd1-d9acb05b925c",
+    "default_shop_id": "08a8c018-aa8a-47e2-8393-950abcd6895b",
     "kyc_created_at": null,
     "kyc_pending_at": null,
     "kyc_accepted_at": null,
@@ -730,6 +734,7 @@
     "allowed_ip": null,
     "company": "",
     "referral_link": null,
+    "default_shop_id": "4c0bcc53-53fb-4425-8678-dc24be2ad157",
     "kyc_created_at": null,
     "kyc_pending_at": null,
     "kyc_accepted_at": null,
@@ -758,6 +763,7 @@
     "allowed_ip": null,
     "company": "",
     "referral_link": "1a8ea23e-50e2-4f3c-b934-5024dfde45f7",
+    "default_shop_id": "5d8e4647-a905-4934-a639-9393e3cb71eb",
     "kyc_created_at": null,
     "kyc_pending_at": null,
     "kyc_accepted_at": null,
@@ -786,6 +792,7 @@
     "allowed_ip": null,
     "company": "",
     "referral_link": "12299177-c098-4ba7-bfd1-d9acb05b925c",
+    "default_shop_id": "bebbc786-2c77-416e-ae63-e358ee1451f6",
     "kyc_created_at": null,
     "kyc_pending_at": null,
     "kyc_accepted_at": null,
@@ -814,6 +821,7 @@
     "allowed_ip": null,
     "company": "",
     "referral_link": "382180ee-7e64-41c7-a52a-14e2e8df1c01",
+    "default_shop_id": "ee3f736c-daba-476d-9756-d73a94730f01",
     "kyc_created_at": null,
     "kyc_pending_at": null,
     "kyc_accepted_at": null,
@@ -835,7 +843,6 @@
       "vitaly@zion.ae"
     ],
     "active": true,
-    "default": true,
     "webhook_url": "https://www.Kroger.com/wh/zion/",
     "underpaid_threshold": "0.00",
     "overpaid_threshold": "0.00",
@@ -855,7 +862,6 @@
       "julia@zion.ae"
     ],
     "active": true,
-    "default": true,
     "webhook_url": "https://www.Shopify.com/wh/zion/",
     "underpaid_threshold": "0.00",
     "overpaid_threshold": "0.00",
@@ -875,7 +881,6 @@
       "max@zion.ae"
     ],
     "active": true,
-    "default": true,
     "webhook_url": "https://zion.ae/wh/zion/",
     "underpaid_threshold": "0.00",
     "overpaid_threshold": "0.00",
@@ -895,7 +900,6 @@
       "milad@zion.ae"
     ],
     "active": true,
-    "default": true,
     "webhook_url": "https://www.Mercari.com/wh/zion/",
     "underpaid_threshold": "0.00",
     "overpaid_threshold": "0.00",
@@ -915,7 +919,6 @@
       "ali@zion.ae"
     ],
     "active": true,
-    "default": true,
     "webhook_url": "https://www.Amazon.com/wh/zion/",
     "underpaid_threshold": "0.00",
     "overpaid_threshold": "0.00",
@@ -935,7 +938,6 @@
       "georg@zion.ae"
     ],
     "active": true,
-    "default": true,
     "webhook_url": "https://www.Google.com/wh/zion/",
     "underpaid_threshold": "0.00",
     "overpaid_threshold": "0.00",
@@ -955,7 +957,6 @@
       "john.smith@gmail.com"
     ],
     "active": true,
-    "default": true,
     "webhook_url": null,
     "underpaid_threshold": "0.00",
     "overpaid_threshold": "0.00",
@@ -975,7 +976,6 @@
       "ali@zion.ae"
     ],
     "active": true,
-    "default": false,
     "webhook_url": "https://www.Meijer.com/wh/zion/",
     "underpaid_threshold": "0.00",
     "overpaid_threshold": "0.00",
@@ -995,7 +995,6 @@
       "max@zion.ae"
     ],
     "active": true,
-    "default": false,
     "webhook_url": "https://zion.ae/wh/zion/",
     "underpaid_threshold": "0.00",
     "overpaid_threshold": "0.00",
@@ -1015,7 +1014,6 @@
       "pavel@zion.ae"
     ],
     "active": true,
-    "default": true,
     "webhook_url": "https://www.walmart.com/wh/zion/",
     "underpaid_threshold": "0.00",
     "overpaid_threshold": "0.00",
