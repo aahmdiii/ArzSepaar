@@ -69,7 +69,7 @@ services:
     <<: *common
     image: ${REGISTRY_URL}/hooker:${DEV_IMAGE_TAG}
     environment:
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - QUEUE=hooks
   merchant-frontend:
     <<: *common
@@ -95,7 +95,7 @@ services:
     image: ${REGISTRY_URL}/binance-requestor:${DEV_IMAGE_TAG}
     environment:
       - BINANCE_API_URL=http://binance-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - BINANCE_REQUESTS_QUEUE=binance-requests
       - GATEWAY_REQUESTS_QUEUE=gateway-requests
     depends_on:
@@ -105,8 +105,28 @@ services:
     <<: *common
     image: ${REGISTRY_URL}/gateway-requestor:${DEV_IMAGE_TAG}
     environment:
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - QUEUE=gateway-requests
+      - GATEWAY_URL=http://gateway-private
+    depends_on:
+      - rabbit
+      - gateway-private
+  gateway-requestor-2:
+    <<: *common
+    image: ${REGISTRY_URL}/gateway-requestor:${DEV_IMAGE_TAG}
+    environment:
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+      - QUEUE=gateway-requests
+      - GATEWAY_URL=http://gateway-private
+    depends_on:
+      - rabbit
+      - gateway-private
+  gateway-requestor-block:
+    <<: *common
+    image: ${REGISTRY_URL}/gateway-requestor:${DEV_IMAGE_TAG}
+    environment:
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+      - QUEUE=gateway-requests-block
       - GATEWAY_URL=http://gateway-private
     depends_on:
       - rabbit
@@ -131,7 +151,7 @@ services:
       - EMAIL_HOST_USER=${EMAIL_HOST_USER}
       - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD}
       - EMAIL_PORT=${EMAIL_PORT}
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - WITHDRAW_RABBIT_QUEUE=withdrawals
       - HOOKER_QUEUE=hooks
       - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
@@ -172,7 +192,7 @@ services:
       - EMAIL_HOST_USER=${EMAIL_HOST_USER}
       - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD}
       - EMAIL_PORT=${EMAIL_PORT}
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - WITHDRAW_RABBIT_QUEUE=withdrawals
       - HOOKER_QUEUE=hooks
       - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
@@ -213,7 +233,7 @@ services:
       - EMAIL_HOST_USER=${EMAIL_HOST_USER}
       - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD}
       - EMAIL_PORT=${EMAIL_PORT}
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - WITHDRAW_RABBIT_QUEUE=withdrawals
       - HOOKER_QUEUE=hooks
       - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
@@ -254,7 +274,7 @@ services:
       - EMAIL_HOST_USER=${EMAIL_HOST_USER}
       - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD}
       - EMAIL_PORT=${EMAIL_PORT}
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - WITHDRAW_RABBIT_QUEUE=withdrawals
       - HOOKER_QUEUE=hooks
       - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
@@ -295,7 +315,7 @@ services:
       - EMAIL_HOST_USER=${EMAIL_HOST_USER}
       - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD}
       - EMAIL_PORT=${EMAIL_PORT}
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - WITHDRAW_RABBIT_QUEUE=withdrawals
       - HOOKER_QUEUE=hooks
       - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
@@ -336,7 +356,7 @@ services:
       - EMAIL_HOST_USER=${EMAIL_HOST_USER}
       - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD}
       - EMAIL_PORT=${EMAIL_PORT}
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - WITHDRAW_RABBIT_QUEUE=withdrawals
       - HOOKER_QUEUE=hooks
       - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
@@ -377,7 +397,7 @@ services:
       - EMAIL_HOST_USER=${EMAIL_HOST_USER}
       - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD}
       - EMAIL_PORT=${EMAIL_PORT}
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - WITHDRAW_RABBIT_QUEUE=withdrawals
       - HOOKER_QUEUE=hooks
       - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
@@ -418,7 +438,7 @@ services:
       - EMAIL_HOST_USER=${EMAIL_HOST_USER}
       - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD}
       - EMAIL_PORT=${EMAIL_PORT}
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - WITHDRAW_RABBIT_QUEUE=withdrawals
       - HOOKER_QUEUE=hooks
       - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
@@ -459,7 +479,7 @@ services:
       - EMAIL_HOST_USER=${EMAIL_HOST_USER}
       - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD}
       - EMAIL_PORT=${EMAIL_PORT}
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - WITHDRAW_RABBIT_QUEUE=withdrawals
       - HOOKER_QUEUE=hooks
       - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
@@ -591,7 +611,7 @@ services:
     <<: *blockchain-requestor
     environment:
       - BLOCKCHAIN_API_URL=http://btc-api/
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - BLOCKCHAIN_REQUESTS_QUEUE=btc-requests
       - GATEWAY_REQUESTS_QUEUE=gateway-requests
     depends_on:
@@ -601,7 +621,7 @@ services:
     <<: *blockchain-requestor
     environment:
       - BLOCKCHAIN_API_URL=http://ltc-api/
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - BLOCKCHAIN_REQUESTS_QUEUE=ltc-requests
       - GATEWAY_REQUESTS_QUEUE=gateway-requests
     depends_on:
@@ -611,7 +631,7 @@ services:
     <<: *blockchain-requestor
     environment:
       - BLOCKCHAIN_API_URL=http://doge-api/
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - BLOCKCHAIN_REQUESTS_QUEUE=doge-requests
       - GATEWAY_REQUESTS_QUEUE=gateway-requests
     depends_on:
@@ -621,7 +641,7 @@ services:
     <<: *blockchain-requestor
     environment:
       - BLOCKCHAIN_API_URL=http://dash-api/
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - BLOCKCHAIN_REQUESTS_QUEUE=dash-requests
       - GATEWAY_REQUESTS_QUEUE=gateway-requests
     depends_on:
@@ -631,7 +651,7 @@ services:
     <<: *blockchain-requestor
     environment:
       - BLOCKCHAIN_API_URL=http://bch-api/
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - BLOCKCHAIN_REQUESTS_QUEUE=bch-requests
       - GATEWAY_REQUESTS_QUEUE=gateway-requests
     depends_on:
@@ -641,7 +661,7 @@ services:
     <<: *blockchain-requestor
     environment:
       - BLOCKCHAIN_API_URL=http://eth-api/
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - BLOCKCHAIN_REQUESTS_QUEUE=eth-requests
       - GATEWAY_REQUESTS_QUEUE=gateway-requests
       - BANK_PRIVATE_KEY=${ETHEREUM_BANK_PRIVATE_KEY?}
@@ -653,7 +673,7 @@ services:
     <<: *blockchain-requestor
     environment:
       - BLOCKCHAIN_API_URL=http://zec-api/
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - BLOCKCHAIN_REQUESTS_QUEUE=zec-requests
       - GATEWAY_REQUESTS_QUEUE=gateway-requests
     depends_on:
@@ -663,7 +683,7 @@ services:
     <<: *blockchain-requestor
     environment:
       - BLOCKCHAIN_API_URL=http://trx-api/
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - BLOCKCHAIN_REQUESTS_QUEUE=trx-requests
       - GATEWAY_REQUESTS_QUEUE=gateway-requests
       - BANK_PRIVATE_KEY=${TRON_BANK_PRIVATE_KEY?}
@@ -675,7 +695,7 @@ services:
     <<: *blockchain-requestor
     environment:
       - BLOCKCHAIN_API_URL=http://bnb-api/
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - BLOCKCHAIN_REQUESTS_QUEUE=bnb-requests
       - GATEWAY_REQUESTS_QUEUE=gateway-requests
       - BANK_PRIVATE_KEY=${BSC_BANK_PRIVATE_KEY?}
@@ -687,7 +707,7 @@ services:
     <<: *blockchain-requestor
     environment:
       - BLOCKCHAIN_API_URL=http://xrp-api/
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - BLOCKCHAIN_REQUESTS_QUEUE=xrp-requests
       - GATEWAY_REQUESTS_QUEUE=gateway-requests
     depends_on:
@@ -697,8 +717,8 @@ services:
     <<: *detector
     environment:
       - BLOCKCHAIN_API_URL=http://btc-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - GATEWAY_QUEUE=gateway-requests
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+      - GATEWAY_QUEUE=gateway-requests-block
       - NETWORK=BTC
       - BLOCK_TIME=600
       - REDIS_URL=redis://redis:6379/0
@@ -710,8 +730,8 @@ services:
     <<: *detector
     environment:
       - BLOCKCHAIN_API_URL=http://doge-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - GATEWAY_QUEUE=gateway-requests
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+      - GATEWAY_QUEUE=gateway-requests-block
       - NETWORK=DOGE
       - BLOCK_TIME=60
       - REDIS_URL=redis://redis:6379/0
@@ -723,8 +743,8 @@ services:
     <<: *detector
     environment:
       - BLOCKCHAIN_API_URL=http://ltc-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - GATEWAY_QUEUE=gateway-requests
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+      - GATEWAY_QUEUE=gateway-requests-block
       - NETWORK=LTC
       - BLOCK_TIME=150
       - REDIS_URL=redis://redis:6379/0
@@ -736,8 +756,8 @@ services:
     <<: *detector
     environment:
       - BLOCKCHAIN_API_URL=http://bch-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - GATEWAY_QUEUE=gateway-requests
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+      - GATEWAY_QUEUE=gateway-requests-block
       - NETWORK=BCH
       - BLOCK_TIME=600
       - REDIS_URL=redis://redis:6379/0
@@ -749,8 +769,8 @@ services:
     <<: *detector
     environment:
       - BLOCKCHAIN_API_URL=http://dash-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - GATEWAY_QUEUE=gateway-requests
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+      - GATEWAY_QUEUE=gateway-requests-block
       - NETWORK=DASH
       - BLOCK_TIME=150
       - REDIS_URL=redis://redis:6379/0
@@ -762,8 +782,8 @@ services:
     <<: *detector
     environment:
       - BLOCKCHAIN_API_URL=http://eth-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - GATEWAY_QUEUE=gateway-requests
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+      - GATEWAY_QUEUE=gateway-requests-block
       - NETWORK=ETH
       - BLOCK_TIME=12
       - REDIS_URL=redis://redis:6379/0
@@ -775,8 +795,8 @@ services:
     <<: *detector
     environment:
       - BLOCKCHAIN_API_URL=http://bnb-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - GATEWAY_QUEUE=gateway-requests
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+      - GATEWAY_QUEUE=gateway-requests-block
       - NETWORK=BNB
       - BLOCK_TIME=3
       - REDIS_URL=redis://redis:6379/0
@@ -788,8 +808,8 @@ services:
     <<: *detector
     environment:
       - BLOCKCHAIN_API_URL=http://trx-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - GATEWAY_QUEUE=gateway-requests
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+      - GATEWAY_QUEUE=gateway-requests-block
       - NETWORK=TRX
       - BLOCK_TIME=3
       - REDIS_URL=redis://redis:6379/0
@@ -801,8 +821,8 @@ services:
     <<: *detector
     environment:
       - BLOCKCHAIN_API_URL=http://xrp-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
-      - GATEWAY_QUEUE=gateway-requests
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+      - GATEWAY_QUEUE=gateway-requests-block
       - NETWORK=XRP
       - BLOCK_TIME=10
       - REDIS_URL=redis://redis:6379/0
@@ -814,7 +834,7 @@ services:
     <<: *extractor
     environment:
       - BLOCKCHAIN_API_URL=http://btc-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - GATEWAY_QUEUE=gateway-requests
       - WALLET_QUEUE=btc-wallets
     depends_on:
@@ -825,7 +845,7 @@ services:
     <<: *extractor
     environment:
       - BLOCKCHAIN_API_URL=http://ltc-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - GATEWAY_QUEUE=gateway-requests
       - WALLET_QUEUE=ltc-wallets
     depends_on:
@@ -836,7 +856,7 @@ services:
     <<: *extractor
     environment:
       - BLOCKCHAIN_API_URL=http://doge-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - GATEWAY_QUEUE=gateway-requests
       - WALLET_QUEUE=doge-wallets
     depends_on:
@@ -847,7 +867,7 @@ services:
     <<: *extractor
     environment:
       - BLOCKCHAIN_API_URL=http://dash-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - GATEWAY_QUEUE=gateway-requests
       - WALLET_QUEUE=dash-wallets
     depends_on:
@@ -858,7 +878,7 @@ services:
     <<: *extractor
     environment:
       - BLOCKCHAIN_API_URL=http://bch-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - GATEWAY_QUEUE=gateway-requests
       - WALLET_QUEUE=bch-wallets
     depends_on:
@@ -869,7 +889,7 @@ services:
     <<: *extractor
     environment:
       - BLOCKCHAIN_API_URL=http://eth-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - GATEWAY_QUEUE=gateway-requests
       - WALLET_QUEUE=eth-wallets
     depends_on:
@@ -880,7 +900,7 @@ services:
     <<: *extractor
     environment:
       - BLOCKCHAIN_API_URL=http://zec-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - GATEWAY_QUEUE=gateway-requests
       - WALLET_QUEUE=zec-wallets
     depends_on:
@@ -891,7 +911,7 @@ services:
     <<: *extractor
     environment:
       - BLOCKCHAIN_API_URL=http://trx-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - GATEWAY_QUEUE=gateway-requests
       - WALLET_QUEUE=trx-wallets
     depends_on:
@@ -902,7 +922,7 @@ services:
     <<: *extractor
     environment:
       - BLOCKCHAIN_API_URL=http://bnb-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - GATEWAY_QUEUE=gateway-requests
       - WALLET_QUEUE=bnb-wallets
     depends_on:
@@ -913,7 +933,7 @@ services:
     <<: *extractor
     environment:
       - BLOCKCHAIN_API_URL=http://xrp-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - GATEWAY_QUEUE=gateway-requests
       - WALLET_QUEUE=xrp-wallets
     depends_on:
