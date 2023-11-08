@@ -1036,6 +1036,7 @@ class SelfShopViewSet(
 
     class SelfPosLinkViewSet(
         CreateModelMixin,
+        UpdateModelMixin,
         RetrieveModelMixin,
         ListModelMixin,
         GenericViewSet,
