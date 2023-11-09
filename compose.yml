@@ -380,7 +380,7 @@ services:
   gateway-doc:
     <<: *gateway
     ports:
-      - "127.0.0.1:8007:80"
+      - "127.0.0.1:8008:80"
     environment:
       - DEBUG=${DEBUG:-false}
       - DISABLE_WITHDRAW=${DEBUG:-false}
