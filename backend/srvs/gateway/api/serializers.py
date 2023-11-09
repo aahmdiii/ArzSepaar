@@ -1396,7 +1396,7 @@ class BaseSelfShopSerializer(BaseSerializer):
         if not user.is_authenticated:
             return False
 
-        if user.default_shop_id == obj.id:
+        if user.default_shop.id == obj.id:
             return True
         return False
 
