@@ -1,7 +1,8 @@
-import { IHeaderCell } from '@merchant/core/models/TableModel';
+import {IHeaderCell} from '@merchant/core/models/TableModel';
 import BtcIcon from '@new-zion/assets/svg/btc.svg';
 import EthIcon from '@new-zion/assets/svg/eth.svg';
 import React, {ReactNode} from 'react';
+import {ITitles} from '@merchant/app/modules/invoice/core/model';
 
 export const headerInvoiceTableTable:IHeaderCell[] = [
   {
@@ -134,11 +135,6 @@ export const fieldOrder = [
   'commission_paid_by_user',
 ];
 
-
-export interface ITitles {
-  [key:string] : string
-}
-
 export const titles: ITitles = {
   id: 'Payment Id',
   standard_amount: 'Original Price',
@@ -151,3 +147,31 @@ export const titles: ITitles = {
   order_description: 'Order Descriptions',
   reference: 'invoice Reference',
 };
+
+export const excelTemplate = [
+  ['Currency', 'Address', 'Memo', 'Amount'],
+  ['USDTTRC20', 'TUivsSe6HwsRShfvNscryGkyVDSbr3NVG4' ,'715270187', '2728.02'],
+]
+
+export const dataHeaderTableMassPayout:IHeaderCell[] = [
+  {
+    id: 'currency',
+    label: 'Currency',
+    textAlign: 'left',
+  },
+  {
+    id: 'address',
+    label: 'Address',
+    textAlign: 'left',
+  },
+  {
+    id: 'memo',
+    label: 'Memo',
+    textAlign: 'left',
+  },
+  {
+    id: 'amount',
+    label: 'Amount',
+    textAlign: 'right',
+  },
+];

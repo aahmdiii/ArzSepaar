@@ -62,3 +62,37 @@ export type ParamsPos = {
     offset: number
   }
 }
+
+export interface ITitles {
+  [key:string] : string
+}
+
+export interface IReadExcel {
+  currency: string,
+  amount: string,
+  address: string,
+  note: string
+}
+
+export interface IMasPayout {
+  id: string,
+  body: {
+    withdrawals: IReadExcel[],
+    token: string
+  },
+}
+
+export interface IReadExcel {
+  [key:string]: string
+}
+
+export interface IListCvs {
+  currency: string,
+  address: string,
+  note: string,
+  amount: string
+}
+
+export interface ITableMassPayouts {
+  cvsList: IListCvs[]
+}

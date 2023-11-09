@@ -7,7 +7,7 @@ import InvoiceLink from '@merchant/app/modules/invoice/pages/invoice-link';
 import PosTerminal from '@merchant/app/modules/invoice/pages/pos-terminal';
 import MassPayouts from '@merchant/app/modules/invoice/pages/mass-payouts';
 import NewSubscription from '@merchant/app/modules/invoice/pages/subscribtion/components/NewSubscription';
-import NewMassPayouts from '@merchant/app/modules/invoice/pages/mass-payouts/core/components/NewMassPayouts';
+import NewMassPayouts from '@merchant/app/modules/invoice/pages/create-mass-payout/NewMassPayouts';
 
 const InvoiceRoutes = ()=> {
   return (
