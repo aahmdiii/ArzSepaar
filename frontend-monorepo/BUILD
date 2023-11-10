@@ -21,3 +21,23 @@ docker_image(
         ":files",
     ],
 )
+
+
+docker_image(
+    name="support-digitalocean-dev",
+    repository="registry.digitalocean.com/zion-registry/support-frontend",
+    image_tags=[
+        "dev-latest",
+        "dev-{build_args.CI_IMAGE_TAG}",
+    ],
+    extra_build_args=[
+        "VITE_BASE_URL=https://dev-zion-support-api.devastation.ru/",
+        "VITE_APP_AUTH=https://dev-zion-auth.devastation.ru/",
+        "APP_NAME=support",
+    ],
+    dependencies=[
+        "//nginx",
+        ":files",
+    ],
+)
+
