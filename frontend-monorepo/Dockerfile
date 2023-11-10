@@ -27,4 +27,4 @@ RUN rm -rf /etc/nginx/conf.d/default.conf /usr/share/nginx/html/*
 
 COPY nginx/default.conf /etc/nginx/conf.d/default.conf
 
-COPY --from=BUILD /code/dist /usr/share/nginx/html
+COPY --from=BUILD /code/dist/apps/$APP_NAME /usr/share/nginx/html
