@@ -26,5 +26,5 @@ FROM nginx:1.24.0-alpine3.17-slim
 RUN rm -rf /etc/nginx/conf.d/default.conf /usr/share/nginx/html/*
 
 COPY nginx/default.conf /etc/nginx/conf.d/default.conf
-
+ARG APP_NAME
 COPY --from=BUILD /code/dist/apps/$APP_NAME /usr/share/nginx/html
