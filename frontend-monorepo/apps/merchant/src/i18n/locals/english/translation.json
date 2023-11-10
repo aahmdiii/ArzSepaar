@@ -108,7 +108,8 @@
     "note": "Note",
     "noteOptional": "Note (optional)",
     "afterThisAction": "After this action your balance will be replenished.",
-    "youReceive": "You receive"
+    "youReceive": "You receive",
+    "withdrawalAmount": "Withdrawal amount"
   },
   "invoiceTools": {
     "createInvoiceLink": "Create invoice link",
@@ -159,7 +160,7 @@
         "addEmail": "Add Email",
         "startDate": "Start Date",
         "startDateDescribe": "Emails will be sent on chosen date",
-        "inviteNow" : "Send invites now",
+        "inviteNow": "Send invites now",
         "createSubscription": "Create subscription"
       }
     },
@@ -262,7 +263,7 @@
       "autoConvertCurrencyDescribe": "Choose what currency will be used for auto convert and what coins will be converted",
       "coinsConvert": "Your coins to convert",
       "coinConvertDescribe": "Choose coins to be converted",
-      "modal" : {
+      "modal": {
         "title": "Choose coins to be converted",
         "describe": "Choose what currency will be used for auto convert and what coins will be converted",
         "labelSelectBox": "Choose auto convert cryptocurrency",
@@ -294,7 +295,7 @@
       "addNewShop": "Add new Shop",
       "active": "Active",
       "default": "Default",
-      "descriptionModal" : "New shop will be added to your account",
+      "descriptionModal": "New shop will be added to your account",
       "createShop": "Create Shop"
     }
   },

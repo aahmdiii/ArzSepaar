@@ -1,15 +1,16 @@
 import Divider from '@mui/material/Divider';
-import { ButtonLanguage, LanguageItem } from './core/style/styled';
+import {ButtonLanguage, LanguageItem} from './core/style/styled';
 import SvgIcon from '@mui/material/SvgIcon';
+// @ts-ignore
 import LanguageIcon from '@new-zion/assets/svg/language.svg';
 import Menu from '@mui/material/Menu';
 import Typography from '@mui/material/Typography';
-import React, { FC, useState } from 'react';
-import { ILanguageMenu } from './core/model/model';
+import React, {FC, useState} from 'react';
+import {ILanguageMenu} from './core/model/model';
 import Box from '@mui/material/Box';
 import {language} from './core/constant';
 
-export const LanguageMenu: FC<ILanguageMenu> = ({ miniSidebar }) => {
+export const LanguageMenu: FC<ILanguageMenu> = ({miniSidebar}) => {
   const [openMenuLang, setOpenMenuLang] = useState<null | HTMLElement>(null);
   const openLanguageMenu = Boolean(openMenuLang);
   const openListLanguage = (
@@ -25,13 +26,13 @@ export const LanguageMenu: FC<ILanguageMenu> = ({ miniSidebar }) => {
   };
   return (
     <Box>
-      <Divider />
+      <Divider/>
       {miniSidebar ? (
         <SvgIcon
           onClick={openListLanguage}
-          sx={{ width: 24, height: 24, ml: 3, mt: 2 }}
+          sx={{width: 24, height: 24, ml: 3, mt: 2}}
         >
-          <LanguageIcon />
+          <LanguageIcon/>
         </SvgIcon>
       ) : (
         <ButtonLanguage onClick={openListLanguage}>English</ButtonLanguage>
@@ -51,7 +52,7 @@ export const LanguageMenu: FC<ILanguageMenu> = ({ miniSidebar }) => {
             </SvgIcon>
             <Typography
               variant="smallBold"
-              sx={{ textTransform: 'capitalize' }}
+              sx={{textTransform: 'capitalize'}}
             >
               {item.value}
             </Typography>

@@ -1,10 +1,11 @@
-import { FC, useEffect } from 'react';
+import {FC, useEffect} from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Modal from '@mui/material/Modal';
-import { IModal } from './model';
-import { ZionColor } from '@mui/material/styles/createPalette';
-import { StyledModal } from './styled';
+import {IModal} from './model';
+import {ZionColor} from '@mui/material/styles/createPalette';
+import {StyledModal} from './styled';
+// @ts-ignore
 import CloseIcon from '@new-zion/assets/svg/close-menu.svg';
 import SvgIcon from '@mui/material/SvgIcon';
 import IconButton from '@mui/material/IconButton';
@@ -32,17 +33,17 @@ const ZionModal: FC<IModal> = ({
         onClose={handleClose}
         disableRestoreFocus
         disableAutoFocus
-        sx={{ display: { md: 'block', xs: 'none' } }}
+        sx={{display: {md: 'block', xs: 'none'}}}
       >
-        <StyledModal sx={{ maxWidth, minWidth }}>
+        <StyledModal sx={{maxWidth, minWidth}}>
           <Box textAlign="right">
             <IconButton
               disableRipple
               onClick={handleClose}
-              sx={{ textAlign: 'right', padding: 0 }}
+              sx={{textAlign: 'right', padding: 0}}
             >
-              <SvgIcon sx={{ width: 12, height: 12 }}>
-                <CloseIcon />
+              <SvgIcon sx={{width: 12, height: 12}}>
+                <CloseIcon/>
               </SvgIcon>
             </IconButton>
           </Box>
@@ -59,7 +60,7 @@ const ZionModal: FC<IModal> = ({
               // @ts-ignore
               (theme.palette.primary as ZionColor)['contrastText']
             }
-            sx={{ opacity: '0.6' }}
+            sx={{opacity: '0.6'}}
           >
             {description}
           </Typography>
