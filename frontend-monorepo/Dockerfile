@@ -1,0 +1,30 @@
+# syntax=docker/dockerfile:1
+FROM node:18.16.0-slim as BUILD
+
+# install dependencies
+WORKDIR /code
+COPY frontend-monorepo/package.json /code/
+RUN npm i
+
+# copy codes
+COPY frontend-monorepo /code
+
+ARG PUBLIC_URL
+ARG VITE_BASE_URL
+ARG VITE_AUTH_KEY
+ARG VITE_APP_CHECKOUT
+ARG VITE_APP_AUTH
+ARG APP_NAME
+
+# build the project
+
+RUN npm run build-$APP_NAME
+
+FROM nginx:1.24.0-alpine3.17-slim
+
+# remove default nginx index page
+RUN rm -rf /etc/nginx/conf.d/default.conf /usr/share/nginx/html/*
+
+COPY nginx/default.conf /etc/nginx/conf.d/default.conf
+
+COPY --from=BUILD /code/dist /usr/share/nginx/html
