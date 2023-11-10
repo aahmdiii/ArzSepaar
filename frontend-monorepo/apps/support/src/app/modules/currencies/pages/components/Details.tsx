@@ -67,7 +67,7 @@ const Details = () => {
   }
   return (
     <Box>
-      <Back link='/currencies'/>
+      <Back link={-1}/>
       <Divider sx={{marginBottom: '20px'}}/>
       <ZionBaseCard title="Details" titleSize="largeBold">
         <Box padding="20px">

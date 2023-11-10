@@ -3,23 +3,30 @@ import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import {useNavigate} from 'react-router-dom';
+
 // @ts-ignore
 import ArrowLeft from '@new-zion/assets/svg/arrow-left.svg';
 
 interface ILink {
-  link: string | number;
+  link: number;
 }
 
 const Back: FC<ILink> = ({link}) => {
   const navigate = useNavigate();
+
   return (
     <Box display="flex" alignItems="center" marginBottom="15px">
-      <Button sx={{margin: 0}} variant="text" size="medium" onClick={() => navigate(link as string)}>
+      <Button
+        sx={{margin: 0}}
+        variant="text"
+        size="medium"
+        onClick={() => navigate(link)}
+      >
         <ArrowLeft/>
         <Typography variant="mediumSemiBold">back</Typography>
       </Button>
     </Box>
   );
-}
+};
 
 export default Back;

@@ -87,7 +87,7 @@ const DetailsWithdrawal = () => {
   }
   return (
     <Box>
-      <Back link='/requests/withdrawals'/>
+      <Back link={-1}/>
       <ZionBaseCard title="Withdrawals" titleSize="largeBold">
         <Box padding="20px">
           {Object.keys(title).map((key) => {

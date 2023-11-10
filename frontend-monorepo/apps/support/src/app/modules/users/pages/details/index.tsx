@@ -35,7 +35,7 @@ const Details = () => {
 
   return (
     <Box>
-      <Back link="/"/>
+      <Back link={-1}/>
       <ZionBaseCard title="Details">
         <Box padding="20px">
           {Object.keys(title).map((key) => {

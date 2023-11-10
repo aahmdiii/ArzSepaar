@@ -12,12 +12,11 @@ import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import {useMutation} from '@tanstack/react-query';
 import {toast} from 'react-toastify';
-import {walletApi} from '@support/app/modules/wallets/core/service';
-import {IListIPs} from '@support/app/modules/ips/core/model';
+import {walletApi} from '../service';
 
 type WalletProps = {
   listWallet?: IListWallet[],
-  setWalletsData: (data: IListIPs[] | undefined) => void,
+  setWalletsData: (data: IListWallet[] | undefined) => void,
 };
 
 const TableSection: FC<WalletProps> = ({listWallet, setWalletsData}) => {
@@ -100,9 +99,9 @@ const TableSection: FC<WalletProps> = ({listWallet, setWalletsData}) => {
           </TableRow>
         ))
       ) : isMobile ? (
-        <TableRowsLoader rowsNum={10} column={3}/>
+        <TableRowsLoader rowsNum={10} column={4}/>
       ) : (
-        <TableRowsLoader rowsNum={10} column={3}/>
+        <TableRowsLoader rowsNum={10} column={4}/>
       )}
     </TableList>
   );

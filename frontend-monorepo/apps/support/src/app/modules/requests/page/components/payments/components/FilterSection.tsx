@@ -3,7 +3,7 @@ import {FilterContainer, ZionSelect} from '@new-zion/theme-ui';
 import Grid from '@mui/material/Grid'
 import TextField from '@mui/material/TextField';
 import {IFilterPayment, IGridSection} from '../../../../core/model';
-import {FeePaidByUser, FixRate, level, status, typePayment} from '../../../../core/constant';
+import {FeePaidByUser, FixRate, status, typePayment} from '../../../../core/constant';
 
 export const GridSection: FC<IGridSection> = ({children}) => {
   return (

@@ -88,7 +88,7 @@ const DetailsConversion = () => {
   }
   return (
     <Box>
-      <Back link='/requests/conversions'/>
+      <Back link={-1}/>
       <ZionBaseCard title="Conversions" titleSize="largeBold">
         <Box padding="20px">
           {Object.keys(title).map((key) => {
