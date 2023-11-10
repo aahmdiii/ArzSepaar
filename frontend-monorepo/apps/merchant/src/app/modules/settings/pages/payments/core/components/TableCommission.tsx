@@ -1,16 +1,17 @@
 import {FC} from 'react';
-import {TableList, ZionBaseCard} from '@new-zion/theme-ui';
+import {CurrencyInfo, TableList, TableRowsLoader, ZionBaseCard} from '@new-zion/theme-ui';
 import TableCell from '@mui/material/TableCell';
-import {headerTableCommissionsSettings, TableCommissionTableCell} from '../constant';
+import {headerTableCommissionsSettings} from '../constant';
 import SvgIcon from '@mui/material/SvgIcon';
 import Box from '@mui/material/Box';
 import {FormControlLabelPaymentTab, TableRowCommission} from '../style';
 import Radio from '@mui/material/Radio';
 import RadioGroup from '@mui/material/RadioGroup';
 import {useTranslation} from 'react-i18next';
+import {ITableCommission} from '@merchant/app/modules/settings/core/model';
 
 
-const TableCommission:FC = () => {
+const TableCommission:FC<ITableCommission> = ({ changeNetworkVal, changeServiceVal, currenciesList, isServiceLoading, isNetworkLoading, isLoadingTable }) => {
   const { t } = useTranslation();
   return (
     <ZionBaseCard
@@ -20,37 +21,59 @@ const TableCommission:FC = () => {
       isLine={true}
     >
       <TableList headerCells={headerTableCommissionsSettings}>
-        {TableCommissionTableCell.map((row) => (
-          <TableRowCommission key={row.currencyName}>
-            <TableCell align="left" sx={{ p: 0 }}>
-              <Box display="flex" alignItems="center" gap={2}>
-                <SvgIcon>
-                  {row.currencyLogo}
-                </SvgIcon>
-                {row.currencyName}
-              </Box>
-            </TableCell>
-            <TableCell align="center">
-              <RadioGroup
-                value='male'
-              >
-                <Box display="flex" justifyContent="center">
-                  <FormControlLabelPaymentTab value="female" control={<Radio />} label="Shop" />
-                  <FormControlLabelPaymentTab value="male" control={<Radio />} label="Client" />
-                </Box>
-              </RadioGroup>
-            </TableCell>
-            <TableCell align="right">
-              <RadioGroup
-                value='female'
-              >
-                <Box display="flex" justifyContent="end">
-                  <FormControlLabelPaymentTab value="female" control={<Radio />} label="Shop" />
-                  <FormControlLabelPaymentTab value="male" control={<Radio />} label="Client" />
-                </Box>
-              </RadioGroup>
-            </TableCell>
-          </TableRowCommission>
+        {currenciesList.map((row) => (
+          <>
+            {isLoadingTable ? (
+              <TableRowsLoader rowsNum={10} column={3} />
+            ) : (
+              <TableRowCommission key={row.id}>
+                <TableCell align="left" sx={{ p: 0 }}>
+                  <Box display="flex" alignItems="center" gap={2}>
+                    <SvgIcon>
+                      {CurrencyInfo[row.currency_name].img}
+                    </SvgIcon>
+                    {row.currency_name}
+                  </Box>
+                </TableCell>
+                <TableCell align="center">
+                  <RadioGroup
+                    value='male'
+                  >
+                    <Box display="flex" justifyContent="center">
+                      <RadioGroup
+                        value={row.commission_paid_by_user}
+                        onChange={(event) => changeServiceVal(row, event.target.value)}
+                      >
+                        <Box display="flex" justifyContent="center">
+                          <FormControlLabelPaymentTab
+                            value={false}
+                            control={<Radio disabled={isServiceLoading} />}
+                            label="Shop"
+                          />
+                          <FormControlLabelPaymentTab
+                            value={true}
+                            control={<Radio disabled={isServiceLoading} />}
+                            label="Client"
+                          />
+                        </Box>
+                      </RadioGroup>
+                    </Box>
+                  </RadioGroup>
+                </TableCell>
+                <TableCell align="right">
+                  <RadioGroup
+                    value={row.fee_paid_by_user}
+                    onChange={(event) => changeNetworkVal(row, event.target.value)}
+                  >
+                    <Box display="flex" justifyContent="end">
+                      <FormControlLabelPaymentTab value={false} control={<Radio disabled={isNetworkLoading} />} label="Shop" />
+                      <FormControlLabelPaymentTab value={true} control={<Radio disabled={isNetworkLoading} />} label="Client" />
+                    </Box>
+                  </RadioGroup>
+                </TableCell>
+              </TableRowCommission>
+            )}
+          </>
         ))}
       </TableList>
     </ZionBaseCard>

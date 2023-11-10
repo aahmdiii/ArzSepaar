@@ -19,32 +19,49 @@ export const headerTableCommissionsSettings:IHeaderCell[] = [
     textAlign: 'right'
   },
 ]
-
-
-export const TableCommissionTableCell:ITableCommissionTableCell[] = [
-  {
-    currencyName: 'BNB',
-    currencyLogo: <BNBLogo />,
-    networkCommission: true,
-    serviceCommission: true
-  },
-  {
-    currencyName: 'BNB',
-    currencyLogo: <BNBLogo />,
-    networkCommission: true,
-    serviceCommission: true
-  },
-]
-
-
-
 export const optionsSelect = [
   {
-    label: 'label',
-    value: '1'
+    label: '0%',
+    value: '0.00'
   },
   {
-    label: 'label2',
-    value: '2'
-  }
+    label: '1%',
+    value: '0.01'
+  },
+  {
+    label: '2%',
+    value: '0.02'
+  },
+  {
+    label: '3%',
+    value: '0.03'
+  },
+  {
+    label: '4%',
+    value: '0.04'
+  },
+  {
+    label: '5%',
+    value: '0.05'
+  },
+  {
+    label: '6%',
+    value: '0.06'
+  },
+  {
+    label: '7%',
+    value: '0.07'
+  },
+  {
+    label: '8%',
+    value: '0.08'
+  },
+  {
+    label: '9%',
+    value: '0.09'
+  },
+  {
+    label: '100%',
+    value: '0.10'
+  },
 ]

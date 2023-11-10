@@ -30,7 +30,7 @@ export const headerTableCommissionsSettings:IHeaderCell[] = [
 ]
 
 
-export const TableCommissionTableCell:ITableCommissionTableCell[] = [
+export const TableCommissionTableCell:any = [
   {
     currencyName: 'BNB',
     currencyLogo: <BNBLogo />,

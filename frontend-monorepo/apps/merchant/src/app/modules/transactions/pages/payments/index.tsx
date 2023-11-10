@@ -1,5 +1,5 @@
 import React, {FC, ReactNode, useContext, useEffect, useState} from 'react';
-import {FilterContainer, TableRowsLoader, ZionSelect} from '@new-zion/theme-ui';
+import {FilterContainer, ZionSelect} from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
@@ -165,7 +165,7 @@ const Payments: FC = () => {
               <GridContainer>
                 <ZionSelect
                   options={paymentsTransactionsFixedRate}
-                  value={fieldInput.fixed_rate}
+                  value={fieldInput.fixed_rate as string}
                   callback={(e) => setFieldInput({
                     ...fieldInput,
                     fixed_rate: e
