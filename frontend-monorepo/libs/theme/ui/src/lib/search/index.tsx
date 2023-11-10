@@ -20,7 +20,7 @@ const Search: FC<ISearchProp> = ({ placeholder, filterBySearch }) => {
           ),
         }}
         placeholder={placeholder}
-        onChange={() => filterBySearch}
+        onChange={(event) => filterBySearch(event.target.value)}
         value={searchValue}
       />
     </StyledContainer>

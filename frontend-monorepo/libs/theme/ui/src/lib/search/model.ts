@@ -1,4 +1,4 @@
 export interface ISearchProp {
   placeholder: string,
-  filterBySearch?: () => void
+  filterBySearch: (event: string) => void
 }

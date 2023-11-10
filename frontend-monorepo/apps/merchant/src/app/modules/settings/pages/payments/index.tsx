@@ -117,7 +117,7 @@ const Payments:FC = () => {
             <SelectBoxCard
               title={t('settings.payments.paymentMarkup')}
               description={t('settings.payments.paymentMarkupDescription')}
-              callback={(event) => changeMarkup(event)}
+              callback={(event) => changeMarkup(event as string)}
               optionsSelect={optionsSelect}
               value={markup as string}
               isLoading={overPaidLoading}
@@ -125,7 +125,7 @@ const Payments:FC = () => {
             <SelectBoxCard
               title={t('settings.payments.paymentCovering')}
               description={t('settings.payments.paymentCoveringDescription')}
-              callback={(event) => changeOverpaid(event)}
+              callback={(event) => changeOverpaid(event as string)}
               optionsSelect={optionsSelect}
               value={covering as string}
               isLoading={underPaidLoading}

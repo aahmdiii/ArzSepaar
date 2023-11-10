@@ -3,7 +3,7 @@ import {ZionTab} from '@new-zion/theme-ui';
 import {Outlet, useLocation, useNavigate} from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Divider from '@mui/material/Divider';
-import {listTabsItem} from 'apps/merchant/src/app/modules/settings/core/constant';
+import {listTabsItem} from '@merchant/app/modules/settings/core/constant';
 
 const SettingPage:FC = () => {
   const navigate = useNavigate();

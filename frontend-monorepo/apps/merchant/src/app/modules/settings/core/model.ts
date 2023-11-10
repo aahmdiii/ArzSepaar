@@ -1,4 +1,6 @@
 import {ITableCommissionTableCell} from '@merchant/app/modules/settings/pages/payments/core/model';
+import {ReactNode} from 'react';
+import {ICurrenciesItem} from '@merchant/core/models';
 
 export interface IUpdateShop {
   id: string,
@@ -17,4 +19,27 @@ export interface ITableCommission {
   changeServiceVal: (itemCommission: ITableCommissionTableCell, val: boolean | string) => void,
   changeNetworkVal: (itemCommission: ITableCommissionTableCell, val: boolean | string) => void,
   currenciesList: ITableCommissionTableCell[],
+}
+
+
+export interface ICurrencyItemBox {
+  currencyTitle: string,
+}
+
+export interface IMainPage {
+  callback: () => void,
+  autoConvertSwitchValue: boolean
+  setAutoConvertSwitchValue: (event: boolean) => void,
+  currencyList: ICurrenciesItem[],
+}
+
+export interface ITableCurrency {
+  listCurrency: ICurrenciesItem[],
+  changeAutoConvertStatus: (event: boolean, row:ICurrenciesItem) => void
+}
+
+// duplicate interface
+export interface IOptionSelect {
+  label: string,
+  value: string
 }

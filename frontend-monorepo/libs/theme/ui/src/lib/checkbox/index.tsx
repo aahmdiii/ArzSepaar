@@ -35,7 +35,7 @@ const FilledCheckbox = ({ isChecked, callback, label, labelPlacement }: Pick<ICh
   );
 };
 
-const OutlinedCheckbox = ({ isChecked, callback, label }: Pick<ICheckBox, 'isChecked' | 'callback' | 'label'>) => {
+const OutlinedCheckbox = ({ isChecked, callback, label, value }: Pick<ICheckBox, 'isChecked' | 'callback' | 'label' | 'value'>) => {
   return (
     <Box display={'flex'} alignItems={'center'}>
       <CheckBoxSquare
@@ -45,7 +45,7 @@ const OutlinedCheckbox = ({ isChecked, callback, label }: Pick<ICheckBox, 'isChe
         disableRipple
         icon={<SquareIcon />}
         checkedIcon={<CheckIconSquare />}
-
+        value={value}
       />
     </Box>
   );

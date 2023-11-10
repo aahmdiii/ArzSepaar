@@ -25,6 +25,7 @@ const ZionSelect: FC<ISelectBox> = ({ options, value, callback, isDisable = fals
           displayEmpty
           MenuProps={MenuProps}
           disabled={isDisable}
+          placeholder="Please Select"
         >
           {options.map((option: IOptionItem) => (
             <MenuItems key={option.value} value={option.value}>

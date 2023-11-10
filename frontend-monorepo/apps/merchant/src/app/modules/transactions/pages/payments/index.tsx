@@ -158,7 +158,7 @@ const Payments: FC = () => {
                   value={fieldInput.status}
                   callback={(e) =>  setFieldInput({
                     ...fieldInput,
-                    status: e
+                    status: e as string
                   })}
                 />
               </GridContainer>
@@ -168,7 +168,7 @@ const Payments: FC = () => {
                   value={fieldInput.fixed_rate as string}
                   callback={(e) => setFieldInput({
                     ...fieldInput,
-                    fixed_rate: e
+                    fixed_rate: e as string
                   })}
                 />
               </GridContainer>
@@ -178,7 +178,7 @@ const Payments: FC = () => {
                   value={fieldInput.currency__coin__code}
                   callback={(e) => setFieldInput({
                     ...fieldInput,
-                    currency__coin__code: e
+                    currency__coin__code: e as string
                   })}
                 />
               </GridContainer>
@@ -192,7 +192,7 @@ const Payments: FC = () => {
                   value={fieldInput.fee_paid_by_user}
                   callback={(e) => setFieldInput({
                     ...fieldInput,
-                    fee_paid_by_user: e
+                    fee_paid_by_user: e as string
                   })}
                 />
               </GridContainer>

@@ -9,6 +9,7 @@ const ZionSwitch: FC<ISwitch> = ({
   callback,
   isChecked = false,
   isDisabled = false,
+  value
 }) => {
   return (
     <FormGroup>
@@ -18,6 +19,7 @@ const ZionSwitch: FC<ISwitch> = ({
             onChange={(e) => callback((e.target as HTMLInputElement).checked)}
           />
         }
+        value={value}
         label={label}
         checked={isChecked}
         labelPlacement="start"

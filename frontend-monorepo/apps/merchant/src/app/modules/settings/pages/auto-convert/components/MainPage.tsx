@@ -1,19 +1,19 @@
 import {FC} from 'react';
-import {MainContainer, ZionSwitch} from '@new-zion/theme-ui';
+import {CurrencyInfo, MainContainer, ZionSwitch} from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import SvgIcon from '@mui/material/SvgIcon';
 import Button from '@mui/material/Button';
 import {useTranslation} from 'react-i18next';
-import {CurrencyBox} from '../style';
-import {ICurrencyItemBox, IMainPage} from '../model';
-import {currencyConvertList} from '@merchant/app/modules/settings/pages/auto-convert/core/constant';
+import {ICurrencyItemBox, IMainPage} from '@merchant/app/modules/settings/core/model';
+import {CurrencyBox} from '@merchant/app/modules/settings/core/style';
+import Skeleton from '@mui/material/Skeleton';
 
-const CurrencyItemBox:FC<ICurrencyItemBox> = ({ currencyTitle, currencyIcon }) => {
+const CurrencyItemBox:FC<ICurrencyItemBox> = ({ currencyTitle }) => {
   return (
-    <CurrencyBox padding={1} mt={2} borderRadius={2} gap={1}>
+    <CurrencyBox padding={1} borderRadius={2} gap={1}>
       <SvgIcon>
-        {currencyIcon}
+        {CurrencyInfo[currencyTitle].img}
       </SvgIcon>
       <Typography variant="smallBold">
         {currencyTitle}
@@ -22,7 +22,7 @@ const CurrencyItemBox:FC<ICurrencyItemBox> = ({ currencyTitle, currencyIcon }) =
   )
 }
 
-const MainPage:FC<IMainPage> = ({ callback }) => {
+const MainPage:FC<IMainPage> = ({ callback, autoConvertSwitchValue, setAutoConvertSwitchValue, currencyList  }) => {
   const { t } = useTranslation();
   return (
     <MainContainer>
@@ -40,7 +40,13 @@ const MainPage:FC<IMainPage> = ({ callback }) => {
           </Typography>
         </Box>
         <Box display="flex" justifyContent="flex-start" mt={2}>
-          <ZionSwitch label='on' callback={() => console.log('red')} isChecked={true} isDisabled={false} />
+          <ZionSwitch
+            label={autoConvertSwitchValue ? 'On' : 'Off'}
+            callback={(event) => setAutoConvertSwitchValue(event)}
+            isChecked={autoConvertSwitchValue}
+            value={autoConvertSwitchValue}
+            isDisabled={false}
+          />
         </Box>
         <Box display="flex" flexDirection="column" mt={2}>
           <Typography variant="largeBold">
@@ -58,13 +64,22 @@ const MainPage:FC<IMainPage> = ({ callback }) => {
             {t('settings.autoConvert.coinConvertDescribe')}
           </Typography>
         </Box>
-        <Box display="flex" flexWrap="wrap" gap={2}>
-          {currencyConvertList.map((item,index) => <CurrencyItemBox currencyIcon={item.currencyIcon} currencyTitle={item.currencyTitle} key={index} />)}
+        <Box display="flex" flexWrap="wrap" gap={1} mt={2}>
+          {autoConvertSwitchValue ?
+            <>
+              {currencyList.map((item) => (
+                item.auto_convert ? <CurrencyItemBox currencyTitle={item.currency_name} /> : false
+              ))}
+            </>
+            : <Skeleton width='100px' />}
         </Box>
+
         <Box mt={2}>
-          <Button variant='text' disableRipple size="small" sx={{ display: 'block', textAlign: 'start' }} onClick={callback}>
-            {t('global.edit')}
-          </Button>
+          {autoConvertSwitchValue &&
+            <Button variant='text' disableRipple size="small" sx={{ display: 'block', textAlign: 'start' }} onClick={callback}>
+              {t('global.edit')}
+            </Button>
+          }
         </Box>
       </Box>
     </MainContainer>

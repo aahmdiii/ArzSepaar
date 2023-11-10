@@ -15,7 +15,7 @@ export interface ITableCommissionTableCell {
 export interface ISelectBoxCard {
   title: string,
   optionsSelect: Array<object>,
-  callback: (event: string) => void,
+  callback: (event: string | number) => void,
   description: string,
   value: string,
   isLoading: boolean

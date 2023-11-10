@@ -4,4 +4,5 @@ export interface ISwitch {
   callback: (event: boolean) => void,
   isChecked: boolean,
   isDisabled: boolean,
+  value?: string | boolean
 }

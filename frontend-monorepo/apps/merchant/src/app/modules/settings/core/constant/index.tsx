@@ -22,3 +22,10 @@ export const listTabsItem:IListTabsItem[] = [
     isDisable: false,
   }
 ];
+
+export const currencySelect = [
+  {
+    label: 'BNB',
+    value: 'BNB',
+  }
+]
