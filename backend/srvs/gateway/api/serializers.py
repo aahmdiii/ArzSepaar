@@ -1267,8 +1267,6 @@ class PublicPaymentSerializer(BaseSerializer):
         source="get_status_display",
         read_only=True,
     )
-    coin_code: CharField = CharField(source="currency.coin.code")
-    network_name: CharField = CharField(source="currency.network.name")
     amount: DecimalField = DecimalField(
         source="standard_amount",
         decimal_places=ROUND_DECIMAL,
@@ -1285,8 +1283,6 @@ class PublicPaymentSerializer(BaseSerializer):
             "order_id",
             "order_description",
             "status",
-            "coin_code",
-            "network_name",
             "amount",
             "due_date",
         ]
