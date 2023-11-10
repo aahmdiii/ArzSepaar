@@ -1193,7 +1193,7 @@ class Shop(BaseAbstractModel):
         return referrals
 
     def verify_ip(self, address) -> bool:
-        ip_exists = self.ips.filter(address=address).exists()
+        ip_exists = self.ips.filter(address=address, status=ShopIP.Status.ACTIVE).exists()
         return ip_exists
 
 

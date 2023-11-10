@@ -223,8 +223,13 @@ class CustomDjangoModelPermission(DjangoModelPermissions):
         self.perms_map["GET"] = ["%(app_label)s.view_%(model_name)s"]
 
 
-class AllowedIpList:
+class AllowedIpList(BasePermission):
+    message = "This action needs a valid support ip address. Invalid IP."
+
     def has_permission(self, request, view):
+        if not IP_REQUIRED:
+            return True
+
         client_ip, is_routable = get_client_ip(request)
 
         if client_ip:
