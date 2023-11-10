@@ -1274,11 +1274,6 @@ class PublicPaymentSerializer(BaseSerializer):
         decimal_places=ROUND_DECIMAL,
         max_digits=CRYPTO_MAX_DIGITS,
     )
-    fee: DecimalField = DecimalField(
-        source="standard_fee",
-        decimal_places=ROUND_DECIMAL,
-        max_digits=CRYPTO_MAX_DIGITS,
-    )
     address: CharField = CharField(source="wallet.address")
 
     class Meta:
@@ -1293,7 +1288,6 @@ class PublicPaymentSerializer(BaseSerializer):
             "coin_code",
             "network_name",
             "amount",
-            "fee",
             "due_date",
         ]
 
