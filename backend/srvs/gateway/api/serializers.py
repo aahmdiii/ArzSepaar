@@ -2079,6 +2079,8 @@ class SelfSubscriptionSerializer(BaseSerializer):
             "currency",
             "amount",
             "title",
+            "order_id",
+            "order_description",
             "subscribers",
         ]
 

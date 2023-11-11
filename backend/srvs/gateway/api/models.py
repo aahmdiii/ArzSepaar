@@ -1541,6 +1541,16 @@ class Subscription(PreliminaryTransaction):
         default=0,
     )
     title: CharField[str] = CharField(max_length=64)
+    order_id: TextField[str] = TextField(
+        max_length=100,
+        null=True,
+        blank=True,
+    )
+    order_description: TextField[str] = TextField(
+        max_length=100,
+        null=True,
+        blank=True,
+    )
 
     @property
     def standard_amount(self) -> float:
@@ -2234,6 +2244,8 @@ class Payment(TransactionRequest):
                 subscription: Subscription = self.preliminary_transaction.subscription
                 rate = subscription.currency.coin.price / currency.coin.price
                 self.rate = rate
+                self.order_id = subscription.order_id
+                self.order_description = subscription.order_description
 
                 base_amount = (
                     (subscription.amount / (10 ** subscription.currency.coin.decimals))
