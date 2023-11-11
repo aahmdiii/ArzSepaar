@@ -2,7 +2,7 @@ import { createContext, FC, lazy, Suspense, useEffect, useState } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import { WithChildren } from '../../core/models';
-import { IShopInformation } from '@merchant/core/models/dto';
+import {IProfile, IShopInformation} from '@merchant/core/models/dto';
 import { getShops } from '@merchant/core/services/shopApi';
 import { useMutation } from '@tanstack/react-query';
 import CurrentShopProvider from '@merchant/core/context';
@@ -29,22 +29,17 @@ function PrivateRoutes () {
   const AnalyticsRoutes = lazy(
     () => import('../modules/analytics/AnalyticsRoutes')
   );
-  const { mutate: getShop } = useMutation(getShops.useGetShops);
-  const [shopInfo, setShopInfo] = useState<IShopInformation | undefined>(
+  const { mutate: getProfile } = useMutation(getShops.useGetProfile);
+  const [shopInfo, setShopInfo] = useState<IProfile | undefined>(
     undefined
   );
   const [allShopsInfo, setAllShopInfo] = useState<
     IShopInformation[] | undefined
   >(undefined);
   useEffect(() => {
-    getShop(undefined, {
-      onSuccess: (data) => {
-        setAllShopInfo(data.data.results);
-        data.data.results.map((item: any) => {
-          if (item.default === true) {
-            setShopInfo(item);
-          }
-        });
+    getProfile(undefined, {
+      onSuccess: ({data}) => {
+        setShopInfo(data.results[0].default_shop)
       },
     });
   }, []);
