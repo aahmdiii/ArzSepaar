@@ -2134,7 +2134,7 @@ class SelfPeriodicallyDepositSerializer(Serializer):
     )
 
 
-class SelfDailyAffiliateDepositSerializer(Serializer):
+class SelfAffiliateDepositSerializer(Serializer):
     reference: CharField = CharField()
     created_at: DateTimeField = DateTimeField()
     estimated_amount: DecimalField = DecimalField(

@@ -106,9 +106,9 @@ shop_router.register(
     basename="self_monthly_deposits",
 )
 shop_router.register(
-    r"daily-affiliate-deposits",
-    SelfShopViewSet.SelfDailyAffiliateDepositViewSet,
-    basename="self_daily_affiliate_deposits",
+    r"affiliate-deposits",
+    SelfShopViewSet.SelfAffiliateDepositViewSet,
+    basename="self_affiliate_deposits",
 )
 shop_router.register(
     r"affiliate-referrals",

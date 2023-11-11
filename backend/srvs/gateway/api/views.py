@@ -116,7 +116,7 @@ from backend.srvs.gateway.api.serializers import (
     SelfAffiliateStatsSerializer,
     SelfAffiliateWithdrawalSerializer,
     SelfConversionSerializer,
-    SelfDailyAffiliateDepositSerializer,
+    SelfAffiliateDepositSerializer,
     SelfDailyDepositCurrencySerializer,
     SelfDonationLinkSerializer,
     SelfInviteSubscriptionCustomerSerializer,
@@ -1209,11 +1209,11 @@ class SelfShopViewSet(
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
             return MonthlyDepositViewTable.objects.filter(shop=shop)
 
-    class SelfDailyAffiliateDepositViewSet(ListModelMixin, GenericViewSet):
+    class SelfAffiliateDepositViewSet(ListModelMixin, GenericViewSet):
         permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
         queryset = AffiliateDepositsViewTable.objects.all()
         throttle_scope = "self"
-        serializer_class = SelfDailyAffiliateDepositSerializer
+        serializer_class = SelfAffiliateDepositSerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
         filterset_fields = {
             "reference": ["icontains"],
