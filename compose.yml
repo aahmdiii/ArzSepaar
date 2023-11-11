@@ -76,6 +76,11 @@ services:
     image: ${REGISTRY_URL}/merchant-frontend:${DEV_IMAGE_TAG}
     ports:
       - "127.0.0.1:9001:80"
+  support-frontend:
+    <<: *common
+    image: ${REGISTRY_URL}/support-frontend:${DEV_IMAGE_TAG}
+    ports:
+      - "127.0.0.1:9002:80"
   static-api:
     <<: *common
     image: ${REGISTRY_URL}/static-api:${DEV_IMAGE_TAG}
