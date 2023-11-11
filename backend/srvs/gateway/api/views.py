@@ -755,20 +755,6 @@ class SelfUserViewSet(
         user = self.request.user
         return User.objects.filter(id=user.id)
 
-    @action(
-        methods=["post"],
-        detail=False,
-        serializer_class=SelfUserSerializer,
-        url_path="update-with-password",
-        permission_classes=[IsAuthenticated, WithPasswordPermission],
-    )
-    def update_with_password(self, request: Request) -> Response:
-        user: User = self.get_queryset().first()
-        serializer = SelfUserSerializer(instance=user, data=request.data, partial=True)
-        serializer.is_valid(raise_exception=True)
-        serializer.save()
-        return Response(serializer.data, status=status.HTTP_200_OK)
-
 
 class SelfSessionViewSet(ReadOnlyModelViewSet):
     queryset = Session.objects.all()
