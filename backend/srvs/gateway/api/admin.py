@@ -48,8 +48,25 @@ class UserAdmin(BaseUserAdmin):
     _fieldsets[1][1]["fields"] += ("allowed_ip",)
     _fieldsets[1][1]["fields"] += ("company",)
     _fieldsets[1][1]["fields"] += ("default_shop",)
-
     fieldsets = _fieldsets
+
+    actions = [
+        "get_otp_secret",
+    ]
+
+    @admin.action(description="get otp secret")
+    def get_otp_secret(self, request, queryset: QuerySet):
+        if queryset.count() > 1:
+            messages.error(request, "Please just select one item")
+            return
+
+        user: User
+        for user in queryset:
+            try:
+                secret = user.get_otp_secret()
+                messages.info(request, f"Secret for user:[{user.email}] is [ {secret} ]")
+            except Exception as ex:
+                messages.warning(request, f"Error for user:[{user.email}] [{str(ex)}]")
 
 
 @admin.register(ReferralLink)
@@ -420,7 +437,7 @@ class ConversionAdmin(admin.ModelAdmin):
         if "apply" in request.POST:
             try:
                 for conversion in queryset:
-                    conversion:Conversion = conversion
+                    conversion: Conversion = conversion
                     conversion.accept(
                         hot_wallet_address=request.POST["address"],
                         hot_wallet_pk=request.POST["private_key"],

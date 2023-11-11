@@ -13,6 +13,7 @@ from time import sleep
 from uuid import uuid4
 
 import requests
+from allauth_2fa.utils import get_device_base32_secret
 from django.contrib.auth.models import (
     AbstractUser,
     UserManager as BaseUserManager,
@@ -436,12 +437,24 @@ class User(AbstractUser):
             self.status = self.Status.REJECTED
 
     def verify_otp(self, token):
+        devices = self._get_otp_devices()
+        device = devices[0]
+        return device.verify_token(token)
+
+    def get_otp_secret(self):
+        devices = self._get_otp_devices()
+        otp_device = devices[0]
+
+        secret = get_device_base32_secret(otp_device)
+        return secret
+
+    def _get_otp_devices(self):
         devices = devices_for_user(self, confirmed=True)
         devices = list(devices)
         if not len(devices):
             raise OTPNotEnabledException
-        device = devices[0]
-        return device.verify_token(token)
+
+        return devices
 
 
 class ReferralLink(BaseAbstractModel):
