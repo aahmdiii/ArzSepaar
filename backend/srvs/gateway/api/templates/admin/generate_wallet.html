@@ -1,0 +1,19 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<form action="" method="post">
+    {% csrf_token %}
+    <h1>
+        Generate Wallet
+    </h1>
+    <p>
+        Network: {{ network.name }}
+    </p>
+    <p>
+        Wallet Count: <input name="count" type="text"/>
+    </p>
+    <input name="_selected_action" type="hidden" value="{{ network.pk }}"/>
+    <input name="action" type="hidden" value="generate_wallet"/>
+    <input name="apply" type="submit" value="Submit"/>
+</form>
+{% endblock %}

@@ -656,6 +656,7 @@ class NetworkAdmin(admin.ModelAdmin):
     ordering = ("name",)
     actions = [
         "withdraw_to_bank",
+        "generate_wallet",
     ]
 
     @admin.action(description="withdraw to bank")
@@ -682,6 +683,28 @@ class NetworkAdmin(admin.ModelAdmin):
         return render(
             request,
             "admin/withdraw_to_bank.html",
+            context={"network": network},
+        )
+
+    @admin.action(description="Generate wallet")
+    def generate_wallet(self, request, queryset):
+        if queryset.count() > 1:
+            messages.error(request, "Please just select one item")
+            return None
+
+        network: Network = queryset.first()
+
+        if "apply" in request.POST:
+            try:
+                network.generate_wallet(int(request.POST["count"]))
+                self.message_user(request, f"{request.POST['count']} Wallets generated")
+                return HttpResponseRedirect(request.get_full_path())
+            except Exception as e:
+                messages.error(request, str(e))
+
+        return render(
+            request,
+            "admin/generate_wallet.html",
             context={"network": network},
         )
 
