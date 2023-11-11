@@ -7,6 +7,7 @@ import {settingPaymentService} from '@merchant/app/modules/settings/core/service
 import {toast} from 'react-toastify';
 import {ICurrenciesItem} from '@merchant/core/models';
 import {IOptionSelect} from '@merchant/app/modules/settings/core/model';
+import DrawerConvert from '@merchant/app/modules/settings/pages/auto-convert/components/DrawerConvert';
 
 
 const AutoConvert:FC = () => {
@@ -103,6 +104,16 @@ const AutoConvert:FC = () => {
         currencyList={currenciesList}
       />
       <ModalConvert
+        isOpen={openModal}
+        setIsOpen={setOpenModal}
+        zionSelectOptions={autoConvertCurrency}
+        listCurrency={currenciesList}
+        callbackSelectBox={(event) => updateAutoConvertCurrency(event)}
+        changeAutoConvertStatus={(event, currencyTargetItem) => updateCurrencyAutoConvert(event, currencyTargetItem)}
+        autoConvertValue={currencyAutoConvert}
+        setSearchCoin={(event) => searchCurrency(event)}
+      />
+      <DrawerConvert
         isOpen={openModal}
         setIsOpen={setOpenModal}
         zionSelectOptions={autoConvertCurrency}

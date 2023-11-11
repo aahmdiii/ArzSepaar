@@ -1,13 +1,79 @@
-import {FC} from 'react';
+import {FC, useContext, useEffect, useState} from 'react';
 import {ZionBaseCard} from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
-import {currencyList} from '@merchant/app/modules/settings/pages/coins-settings/core/constant';
-import WidgetCoinSetting
-  from '@merchant/app/modules/settings/pages/coins-settings/core/components/WidgetCoinSetting';
+import WidgetCoinSetting from '@merchant/app/modules/settings/pages/coins-settings/components/WidgetCoinSetting';
 import {useTranslation} from 'react-i18next';
+import {settingPaymentService} from '@merchant/app/modules/settings/core/service';
+import {useMutation} from '@tanstack/react-query';
+import {Shop} from '@merchant/app/routing/PrivateRoutes';
+import {ICurrenciesItem} from '@merchant/core/models';
+import {toast} from 'react-toastify';
 
 const CoinsSettings:FC = ()  => {
   const { t } = useTranslation();
+  const { mutate: getCurrencies, isLoading: isLoadingCurrencies } = useMutation(settingPaymentService.useGetCurrenciesShop);
+  const { mutate: updateCurrencies } = useMutation(settingPaymentService.useUpdateShopCurrencies);
+  const [ currencies, setCurrencies ] = useState<ICurrenciesItem[]>([])
+  const [ popularCoin, setPopularCoin ] = useState<ICurrenciesItem[]>([]);
+  const [ stableCoin, setStableCoin ] = useState<ICurrenciesItem[]>([]);
+  const [ otherCoin, setOtherCoin ] = useState<ICurrenciesItem[]>([]);
+  const shopInfo = useContext(Shop);
+
+  const updateCurrenciesActive = (currencyItem: ICurrenciesItem) => {
+    updateCurrencies({
+      id: shopInfo?.id as string,
+      currenciesId: currencyItem.id,
+      payload: {
+        active: !currencyItem.active
+      }
+    }, {
+      onSuccess: ({data}) => {
+        toast.success('Success Change');
+        currencies.map((item) => {
+          if (item.id === currencyItem.id) {
+            item.active = !currencyItem.active
+          }
+        })
+      }
+    })
+  }
+
+  useEffect(() => {
+    getCurrencies({
+      id: shopInfo?.id
+    }, {
+      onSuccess: ({ data }) => {
+        data.results.map((item: ICurrenciesItem) => {
+          setCurrencies((prevList => [
+            ...prevList,
+            item
+          ]))
+        })
+      }
+    })
+  }, []);
+
+  useEffect(() => {
+    currencies.map((item) => {
+      if (item.currency_stable === 'True') {
+        setStableCoin((prevState) => [
+          ...prevState,
+          item
+        ])
+      }else if (item.currency_popular === 'True') {
+        setPopularCoin((prevState) => [
+          ...prevState,
+          item
+        ])
+      } else {
+        setOtherCoin((prevState) => [
+          ...prevState,
+          item
+        ])
+      }
+    })
+  }, [currencies]);
+
   return (
     <>
       <ZionBaseCard
@@ -16,9 +82,30 @@ const CoinsSettings:FC = ()  => {
         description={t('settings.coinSetting.describe')}
       />
       <Box mt={3}>
-        <WidgetCoinSetting activeCoinCategory={true} currencyList={currencyList} title={t('settings.coinSetting.popular')} activeSwitch={true} />
-        <WidgetCoinSetting activeCoinCategory={false} currencyList={currencyList} title={t('settings.coinSetting.stable')} activeSwitch={false} />
-        <WidgetCoinSetting activeCoinCategory={true} currencyList={currencyList} title={t('settings.coinSetting.other')} activeSwitch={true} />
+        <WidgetCoinSetting
+          isLoading={isLoadingCurrencies}
+          callbackCoin={(event) => updateCurrenciesActive(event)}
+          activeCoinCategory={true}
+          currencyList={popularCoin}
+          title={t('settings.coinSetting.popular')}
+          activeSwitch={true}
+        />
+        <WidgetCoinSetting
+          isLoading={isLoadingCurrencies}
+          callbackCoin={(event) => updateCurrenciesActive(event)}
+          activeCoinCategory={true}
+          currencyList={stableCoin}
+          title={t('settings.coinSetting.stable')}
+          activeSwitch={true}
+        />
+        <WidgetCoinSetting
+          isLoading={isLoadingCurrencies}
+          callbackCoin={(event) => updateCurrenciesActive(event)}
+          activeCoinCategory={true}
+          currencyList={otherCoin}
+          title={t('settings.coinSetting.other')}
+          activeSwitch={true}
+        />
       </Box>
     </>
   )

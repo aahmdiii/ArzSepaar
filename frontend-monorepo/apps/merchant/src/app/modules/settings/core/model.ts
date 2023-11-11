@@ -1,6 +1,7 @@
 import {ITableCommissionTableCell} from '@merchant/app/modules/settings/pages/payments/core/model';
 import {ReactNode} from 'react';
 import {ICurrenciesItem} from '@merchant/core/models';
+import {BoxProps} from '@mui/material/Box';
 
 export interface IUpdateShop {
   id: string,
@@ -42,4 +43,23 @@ export interface ITableCurrency {
 export interface IOptionSelect {
   label: string,
   value: string
+}
+
+export interface ICurrencyCard {
+  currencyItem: ICurrenciesItem,
+  callbackCoin: (event: ICurrenciesItem) => void,
+}
+
+export interface IWidgetCoinSetting {
+  title: string,
+  currencyList: ICurrenciesItem[],
+  activeSwitch: boolean,
+  activeCoinCategory: boolean,
+  callbackCoin: (event: ICurrenciesItem) => void,
+  isLoading: boolean
+}
+
+export interface ICurrencyBox extends BoxProps {
+  activeCurrency?: boolean,
+  activeCoinCategory?: boolean
 }

@@ -10,7 +10,8 @@ export interface IUpdateCurrencies extends ParamsId{
   payload: {
     commission_paid_by_user?: boolean,
     fee_paid_by_user?: boolean,
-    auto_convert?: boolean
+    auto_convert?: boolean,
+    active?: boolean | string
   }
 }
 

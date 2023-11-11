@@ -9,6 +9,7 @@ export interface IPaymentTable {
   fee_paid_by_user: boolean,
   fixed_rate: boolean,
   id: string,
+  fee: string,
   invoice_amount: null | string,
   invoice_currency: null | string,
   invoice_reference: string

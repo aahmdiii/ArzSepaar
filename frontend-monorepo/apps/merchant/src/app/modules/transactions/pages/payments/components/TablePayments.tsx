@@ -26,6 +26,7 @@ const TablePayments:FC<IPaymentTableProp> = ({ paymentsList, isLoading, count })
     commission_paid_by_user: false,
     created_at: '',
     currency: '',
+    fee: '',
     deposit_block_date: '',
     deposit_hash: '',
     fee_paid_by_user: false,

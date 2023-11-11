@@ -14,7 +14,7 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 import {ITableReferral} from '@merchant/app/modules/affiliate/core/model';
 const TableReferral:FC<ITableReferral> = ({ setOpenAction, tableList, onActionTable, isLoading }) => {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('xxl'));
+  const isMobile = useMediaQuery(theme.breakpoints.down('xl'));
   const isMiniMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const copyToClipboard = useCallback(
     (text:string) => {
@@ -71,7 +71,7 @@ const TableReferral:FC<ITableReferral> = ({ setOpenAction, tableList, onActionTa
             </TableRow>
           ))}
         </>
-      ) : isMobile ? (
+      ) : isMiniMobile ? (
         <TableRowsLoader rowsNum={10} column={3}/>
       ) : (
         <TableRowsLoader rowsNum={10} column={5}/>
