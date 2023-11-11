@@ -972,8 +972,10 @@ class PublicShopCurrencySerializer(BaseSerializer):
             "coin_name",
             "currency_name",
             "name",
+            "active",
             "currency_popular",
             "currency_stable",
+
         ]
 
 
@@ -986,7 +988,7 @@ class PublicInvoiceSerializer(BaseInvoiceSerializer):
         source="shop.active",
         read_only=True,
     )
-    shop_currencies = SerializerMethodField()
+    shop_currencies = PublicShopCurrencySerializer(source="shop.shopcurrency_set", many=True, read_only=True)
 
     class Meta(BaseInvoiceSerializer.Meta):
         fields = [
@@ -1001,10 +1003,6 @@ class PublicInvoiceSerializer(BaseInvoiceSerializer):
             "shop_active",
             "shop_currencies",
         ]
-
-    @staticmethod
-    def get_shop_currencies(obj: Invoice):
-        return PublicShopCurrencySerializer(obj.shop.shopcurrency_set.filter(active=True).all(), many=True).data
 
 
 class PublicInvoiceGeneratePaymentSerializer(BaseSerializer):
