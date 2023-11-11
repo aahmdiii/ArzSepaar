@@ -698,6 +698,7 @@ class TransactionAdmin(admin.ModelAdmin):
         "block_date",
         "created_at",
         "transaction_request_link",
+        "price",
     )
     list_filter = ("currency", "type")
     search_fields = ("sender", "receiver", "transaction_hash")

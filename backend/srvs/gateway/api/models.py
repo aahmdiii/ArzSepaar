@@ -1885,7 +1885,7 @@ class Payment(TransactionRequest):
             ),
         ).aggregate(total=Sum("amount"))
 
-        return transaction["total"]
+        return transaction["total"] or 0
 
     @property
     def outcome_amount(self) -> Decimal:
@@ -2019,23 +2019,31 @@ class Payment(TransactionRequest):
                 type=Transaction.Type.DEPOSIT).last()
             if not last_deposit:
                 return 0
-            delegate_fee = self.transactions.get(
+            delegate:Transaction = self.transactions.get(
                 type=Transaction.Type.DELEGATE,
                 block_date__gt=last_deposit.block_date,
-            ).fee or 0
-            reclaim_fee = self.transactions.get(
+            )
+            delegate_fee = delegate.fee or 0
+
+            reclaim:Transaction = self.transactions.get(
                 type=Transaction.Type.RECLAIM,
                 block_date__gt=last_deposit.block_date,
-            ).fee or 0
-            collect_fee = self.transactions.get(
+            )
+            reclaim_fee = reclaim.fee or 0
+            native_coin_price = reclaim.price or currency.network.native_coin.price
+
+            collect:Transaction = self.transactions.get(
                 type=Transaction.Type.COLLECT,
                 block_date__gt=last_deposit.block_date,
-            ).fee or 0
+            )
+            collect_fee = collect.fee or 0
+            coin_price = collect.price or currency.coin.price
+
             fee = (delegate_fee + reclaim_fee + collect_fee)
 
             fee = fee / 10 ** currency.network.native_coin.decimals
             fee = fee * 10 ** currency.coin.decimals
-            native_rate = currency.network.native_coin.price / currency.coin.price
+            native_rate = native_coin_price / coin_price
             fee = int(decimal.Decimal(fee) * native_rate)
 
             return fee
@@ -2934,6 +2942,10 @@ class Transaction(BaseAbstractModel):
     )
     height: BigIntegerField[int] = BigIntegerField(null=True, blank=True)
     fee: BigIntegerField[int] = BigIntegerField(null=True, blank=True)
+    price: DecimalField[Decimal] = DecimalField(
+        max_digits=PRICE_MAX_DIGITS + PRICE_DECIMALS,
+        decimal_places=0,
+    )
 
     @property
     def dust(self) -> bool:
@@ -2956,6 +2968,8 @@ class Transaction(BaseAbstractModel):
         return 0
 
     def save(self, *args, **kwargs):
+        self.price = self.currency.coin.price
+
         if not hasattr(self, "transaction_request"):
             address = None
             if self.type in (self.Type.DEPOSIT, self.Type.DELEGATE):

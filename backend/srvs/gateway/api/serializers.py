@@ -17,7 +17,6 @@ from rest_framework.fields import (
     IntegerField,
     ReadOnlyField,
     RegexField,
-    SerializerMethodField,
     SlugField,
     URLField,
     UUIDField,
