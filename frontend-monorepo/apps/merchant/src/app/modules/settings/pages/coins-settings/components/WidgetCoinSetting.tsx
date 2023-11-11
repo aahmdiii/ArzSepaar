@@ -42,7 +42,7 @@ const WidgetCoinSetting:FC<IWidgetCoinSetting> = ({ title, activeSwitch, currenc
           </Box>
         </Box>
         <Divider />
-        <WidgetCardCurrency activeCoinCategory={activeCoinCategory} display="flex" gap={2} py={2} px={3}  alignItems="center">
+        <WidgetCardCurrency activeCoinCategory={activeCoinCategory} display="flex" gap={2} py={2} px={3}  alignItems="center" flexWrap="wrap">
           {isLoading ? <Skeleton width="80px" height="65px" /> : (
             <>
               {currencyList.map((item,index) => <CurrencyCard callbackCoin={(event) => callbackCoin(event)} currencyItem={item} key={index} />)}

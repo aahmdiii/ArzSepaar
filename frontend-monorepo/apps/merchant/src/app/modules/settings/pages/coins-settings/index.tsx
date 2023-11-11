@@ -60,12 +60,13 @@ const CoinsSettings:FC = ()  => {
           ...prevState,
           item
         ])
-      }else if (item.currency_popular === 'True') {
+      }if (item.currency_popular === 'True') {
         setPopularCoin((prevState) => [
           ...prevState,
           item
         ])
-      } else {
+      }
+      if (item.currency_popular === 'False' && item.currency_stable === 'False'){
         setOtherCoin((prevState) => [
           ...prevState,
           item
