@@ -1,8 +1,8 @@
-import {IListTabsItem} from '@merchant/core/models';
-import {IHeaderCell} from "@merchant/core/models/TableModel";
-import {IReferralTableRow} from "@merchant/app/modules/affiliate/core/model";
+import { IListTabsItem } from '@merchant/core/models';
+import { IHeaderCell } from '@merchant/core/models/TableModel';
+import { IReferralTableRow } from '@merchant/app/modules/affiliate/core/model';
 
-export const listTabsItemAffiliate:IListTabsItem[] = [
+export const listTabsItemAffiliate: IListTabsItem[] = [
   {
     label: 'Dashboard',
     value: 'dashboard',
@@ -15,7 +15,7 @@ export const listTabsItemAffiliate:IListTabsItem[] = [
   },
 ];
 
-export const headerTableReferral:IHeaderCell[] = [
+export const headerTableReferral: IHeaderCell[] = [
   {
     id: '1',
     label: 'Name',
@@ -42,7 +42,7 @@ export const headerTableReferral:IHeaderCell[] = [
     textAlign: 'center',
   },
 ];
-export const headerTableReferralMobile:IHeaderCell[] = [
+export const headerTableReferralMobile: IHeaderCell[] = [
   {
     id: 'name',
     label: 'Name',
@@ -59,7 +59,7 @@ export const headerTableReferralMobile:IHeaderCell[] = [
     textAlign: 'center',
   },
 ];
-export const referralTable:IReferralTableRow[] = [
+export const referralTable: IReferralTableRow[] = [
   {
     name: 'name',
     page: 'page',
@@ -71,37 +71,37 @@ export const referralTable:IReferralTableRow[] = [
 export const optionDataReferral = [
   {
     label: 'Website',
-    value: '1'
+    value: '1',
   },
   {
     label: 'Registration Page',
-    value: '2'
-  }
-]
+    value: '2',
+  },
+];
 
 export const fieldOrderReferral = [
   {
     label: 'Page',
-    value: 'page'
+    value: 'page',
   },
   {
     label: 'Link',
-    value: 'slug'
+    value: 'slug',
   },
   {
     label: 'Name',
-    value: 'name'
+    value: 'name',
   },
   {
     label: 'Number of visits',
-    value: 'visited_count'
+    value: 'visited_count',
   },
   {
     label: 'Registrations',
-    value: 'registrations_count'
+    value: 'registrations_count',
   },
   {
     label: 'Earnings',
-    value: 'earnings'
+    value: 'earnings',
   },
-]
+];

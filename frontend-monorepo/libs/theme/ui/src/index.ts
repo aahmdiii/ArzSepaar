@@ -26,6 +26,7 @@ import ZionDrawer from './lib/zion-drawer';
 import CurrencyInfo from './constant/currency-info';
 import DateInput from './lib/date-input';
 import DatePicker from './lib/date-picker';
+import colors from './config/variable/colors';
 export {
   MuiTheme,
   WidgetCard,
@@ -54,5 +55,6 @@ export {
   ZionDrawer,
   CurrencyInfo,
   DateInput,
-  DatePicker
+  DatePicker,
+  colors
 };

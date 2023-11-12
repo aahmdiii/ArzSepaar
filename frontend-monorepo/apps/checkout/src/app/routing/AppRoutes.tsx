@@ -3,7 +3,8 @@ import { Routes, Route, BrowserRouter } from 'react-router-dom';
 import { PrivateRoutes } from './PrivateRoutes';
 import { ErrorsPage } from '../modules/errors/ErrorsPage';
 import App from '../App';
-import Start from "../modules/start/pages";
+import Invoice from '@checkout/app/modules/invoice/pages';
+import Payment from '@checkout/app/modules/payment/pages';
 
 const AppRoutes: FC = () => {
   return (
@@ -11,13 +12,12 @@ const AppRoutes: FC = () => {
       <Routes>
         <Route element={<App />}>
           <Route path="error/*" element={<ErrorsPage />} />
-          <Route path="/" element={<Start />} />
           <Route path="/*" element={<PrivateRoutes />} />
-          <Route index element={<Start />} />
+          <Route index element={<Payment />} />
         </Route>
       </Routes>
     </BrowserRouter>
   );
 };
 
-export { AppRoutes };
+export default AppRoutes;

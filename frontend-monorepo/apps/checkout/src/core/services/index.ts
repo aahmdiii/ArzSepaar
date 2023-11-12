@@ -4,10 +4,6 @@ import {toast} from 'react-toastify';
 const apiService = axios.create({
   baseURL: import.meta.env.VITE_BASE_URL,
   timeout: 120_000,
-  withCredentials: true,
-  headers: {
-    Authorization: import.meta.env.VITE_AUTH_KEY,
-  },
 });
 
 apiService.interceptors.request.use(
@@ -16,11 +12,6 @@ apiService.interceptors.request.use(
       toast.error('Internet connection is lost! Please check internet');
       return Promise.reject(new Error('Internet connection is lost! Please check internet'));
     }
-    request.params = {...request.params};
-    request.headers['X-CSRFToken'] = document.cookie
-      .split('; ')
-      .find((row) => row.startsWith('csrftoken='))
-      ?.split('=')[1];
     return request
   },
   (error) => {

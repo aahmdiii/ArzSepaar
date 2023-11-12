@@ -1,0 +1,21 @@
+import { styled } from '@mui/material/styles';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import { ZionColor } from '@mui/material/styles/createPalette';
+import { colors } from '@new-zion/theme-ui';
+
+export const InvoiceHeader = styled(Box)(({ theme }) => ({
+  width: '100%',
+  height: '60px',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  borderBottom: `1px solid ${(theme.palette.secondary as ZionColor)['800']}`,
+  backgroundColor: (theme.palette.secondary as ZionColor)['300'],
+}));
+
+export const InvoiceOrderButton = styled(Button)(({ theme }) => ({
+  backgroundColor: (theme.palette.primary as ZionColor).contrastText,
+  paddingX: '0',
+  width:'fit-content'
+}));

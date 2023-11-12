@@ -7,8 +7,8 @@ import { footerText, footerICon } from './constant';
 export const Footer = () => {
   const { t } = useTranslation();
   return (
-    <ContainerBox>
-      <Box>
+    <ContainerBox className={'footer'}>
+      <Box className={'copyWrite'}>
         <Typography variant="xxxSmallSemiBold">© DB Zion, 2022</Typography>
       </Box>
       <Box
@@ -16,6 +16,7 @@ export const Footer = () => {
         flexWrap="wrap"
         gap={2}
         sx={{ order: { xs: 1, md: 0, lg: 0 } }}
+        className={'navigation'}
       >
         {footerText.map((item,index) => {
           return (
@@ -25,7 +26,7 @@ export const Footer = () => {
           );
         })}
       </Box>
-      <Box display="flex" gap={1}>
+      <Box display="flex" gap={1} padding={'5px'} className={'socialNetwork'}>
         {footerICon.map((item,index) => (
           <IconFooterBox display="flex" alignItems="center" key={index}>
             {item.icon}
