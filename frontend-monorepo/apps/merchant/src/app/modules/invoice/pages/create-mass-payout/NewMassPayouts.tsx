@@ -14,16 +14,16 @@ import TextField from '@mui/material/TextField';
 import TableMassPayouts from '@merchant/app/modules/invoice/pages/create-mass-payout/component/TableMassPayouts';
 import {useMutation} from '@tanstack/react-query';
 import {massWithdrawals} from '@merchant/app/modules/invoice/core/service';
-import {Shop} from '@merchant/app/routing/PrivateRoutes';
 import {IReadExcel} from '@merchant/app/modules/invoice/core/model';
 import OTP from '@merchant/app/modules/invoice/core/components/OTP';
 import {excelTemplate} from '@merchant/app/modules/invoice/core/constant';
 import {toast} from 'react-toastify';
+import {useShopContext} from '@merchant/core/context/ShopProvider';
 
 const NewMassPayouts:FC = () => {
+  const { currentShop } = useShopContext();
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const shopInfo = useContext(Shop);
   const [ readerCsv, setReaderCsv ] = useState<IReadExcel[]>([]);
   const [ isOpenModalOtp , setIsOpenModalOtp] = useState<boolean>(false);
   const { mutate: sendCvs } = useMutation(massWithdrawals.usePostMassPayoutCreate);
@@ -57,7 +57,7 @@ const NewMassPayouts:FC = () => {
 
   const createMassPayouts = (event:string) => {
     sendCvs({
-      id: shopInfo?.id as string,
+      id: currentShop?.id as string,
       body: {
         withdrawals: readerCsv,
         token: event

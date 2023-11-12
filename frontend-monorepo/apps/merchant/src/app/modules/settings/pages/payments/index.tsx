@@ -1,4 +1,4 @@
-import {FC, useContext, useEffect, useState} from 'react';
+import {FC, useEffect, useState} from 'react';
 import {ZionBaseCard, ZionSelect} from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
@@ -6,11 +6,11 @@ import TableCommission from '@merchant/app/modules/settings/pages/payments/core/
 import {ISelectBoxCard, ITableCommissionTableCell} from './core/model';
 import {optionsSelect} from './core/constant';
 import {useTranslation} from 'react-i18next';
-import {Shop} from '@merchant/app/routing/PrivateRoutes';
 import {settingPaymentService} from '@merchant/app/modules/settings/core/service';
 import {useMutation} from '@tanstack/react-query';
 import {toast} from 'react-toastify';
 import Skeleton from '@mui/material/Skeleton';
+import {useShopContext} from '@merchant/core/context/ShopProvider';
 
 
 export const SelectBoxCard:FC<ISelectBoxCard> = ({ title, optionsSelect, callback, description, value, isLoading }) => {
@@ -30,7 +30,7 @@ export const SelectBoxCard:FC<ISelectBoxCard> = ({ title, optionsSelect, callbac
 }
 
 const Payments:FC = () => {
-  const shopInfo = useContext(Shop);
+  const { currentShop } = useShopContext();
   const { t } = useTranslation();
   const [ markup, setMarkUp ] = useState<string>('');
   const [covering, setCovering] = useState<string>('');
@@ -42,7 +42,7 @@ const Payments:FC = () => {
   const [ currenciesList, setCurrenciesList ] = useState<ITableCommissionTableCell[]>([]);
   const changeMarkup = (event: string) => {
     updateShopOverPaid({
-      id: shopInfo?.id as string,
+      id: currentShop?.id as string,
       payload: {
         overpaid_threshold: event
       }
@@ -55,7 +55,7 @@ const Payments:FC = () => {
   }
   const changeOverpaid = (event: string) => {
     updateShopUnderPaid({
-      id: shopInfo?.id as string,
+      id: currentShop?.id as string,
       payload: {
         underpaid_threshold: event
       }
@@ -67,23 +67,23 @@ const Payments:FC = () => {
     })
   }
   const changeNetworkCommission = (itemCommission: ITableCommissionTableCell, event: boolean) => {
-    currenciesList.map((item) => {
+    currenciesList.forEach((item) => {
       if (item.id === itemCommission.id) {
-        updateNetwork({ id: shopInfo?.id, currenciesId: itemCommission.id, payload: {
+        updateNetwork({ id: currentShop?.id, currenciesId: itemCommission.id, payload: {
           fee_paid_by_user: event,
         } }, {
           onSuccess: ({data}) => {
-            toast.success('Updated currency')
+            toast.success('Updated currency');
             item.fee_paid_by_user = event;
-          }
-        })
+          },
+        });
       }
-    })
+    });
   }
   const changeServiceVal = (itemCommission: ITableCommissionTableCell, event: boolean) => {
-    currenciesList.map((item) => {
+    currenciesList.forEach((item) => {
       if (item.id === itemCommission.id) {
-        updateService({ id: shopInfo?.id, currenciesId: itemCommission.id, payload: {
+        updateService({ id: currentShop?.id, currenciesId: itemCommission.id, payload: {
           commission_paid_by_user: event,
         } }, {
           onSuccess: ({data}) => {
@@ -97,12 +97,12 @@ const Payments:FC = () => {
 
   // -------------  useEffect ---------------------
   useEffect(() => {
-    setMarkUp(shopInfo?.overpaid_threshold as string);
-    setCovering(shopInfo?.underpaid_threshold as string);
-  }, [shopInfo]);
+    setMarkUp(currentShop?.overpaid_threshold as string);
+    setCovering(currentShop?.underpaid_threshold as string);
+  }, [currentShop]);
 
   useEffect(() => {
-    getCurrencies({ id: shopInfo?.id as string }, {
+    getCurrencies({ id: currentShop?.id as string }, {
       onSuccess: ({data}) => {
         setCurrenciesList(data.results);
       }

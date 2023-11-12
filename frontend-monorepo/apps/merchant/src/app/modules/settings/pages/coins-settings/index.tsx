@@ -1,15 +1,16 @@
-import {FC, useContext, useEffect, useState} from 'react';
+import {FC, useEffect, useState} from 'react';
 import {ZionBaseCard} from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import WidgetCoinSetting from '@merchant/app/modules/settings/pages/coins-settings/components/WidgetCoinSetting';
 import {useTranslation} from 'react-i18next';
 import {settingPaymentService} from '@merchant/app/modules/settings/core/service';
 import {useMutation} from '@tanstack/react-query';
-import {Shop} from '@merchant/app/routing/PrivateRoutes';
 import {ICurrenciesItem} from '@merchant/core/models';
 import {toast} from 'react-toastify';
+import {useShopContext} from '@merchant/core/context/ShopProvider';
 
 const CoinsSettings:FC = ()  => {
+  const { currentShop } = useShopContext();
   const { t } = useTranslation();
   const { mutate: getCurrencies, isLoading: isLoadingCurrencies } = useMutation(settingPaymentService.useGetCurrenciesShop);
   const { mutate: updateCurrencies } = useMutation(settingPaymentService.useUpdateShopCurrencies);
@@ -17,11 +18,10 @@ const CoinsSettings:FC = ()  => {
   const [ popularCoin, setPopularCoin ] = useState<ICurrenciesItem[]>([]);
   const [ stableCoin, setStableCoin ] = useState<ICurrenciesItem[]>([]);
   const [ otherCoin, setOtherCoin ] = useState<ICurrenciesItem[]>([]);
-  const shopInfo = useContext(Shop);
 
   const updateCurrenciesActive = (currencyItem: ICurrenciesItem) => {
     updateCurrencies({
-      id: shopInfo?.id as string,
+      id: currentShop?.id as string,
       currenciesId: currencyItem.id,
       payload: {
         active: !currencyItem.active
@@ -40,10 +40,10 @@ const CoinsSettings:FC = ()  => {
 
   useEffect(() => {
     getCurrencies({
-      id: shopInfo?.id
+      id: currentShop?.id
     }, {
       onSuccess: ({ data }) => {
-        data.results.map((item: ICurrenciesItem) => {
+        data.results.forEach((item: ICurrenciesItem) => {
           setCurrencies((prevList => [
             ...prevList,
             item
@@ -54,7 +54,7 @@ const CoinsSettings:FC = ()  => {
   }, []);
 
   useEffect(() => {
-    currencies.map((item) => {
+    currencies.forEach((item) => {
       if (item.currency_stable === 'True') {
         setStableCoin((prevState) => [
           ...prevState,
@@ -66,7 +66,7 @@ const CoinsSettings:FC = ()  => {
           item
         ])
       }
-      if (item.currency_popular === 'False' && item.currency_stable === 'False'){
+      if (item.currency_popular === 'False' && item.currency_stable === 'False') {
         setOtherCoin((prevState) => [
           ...prevState,
           item

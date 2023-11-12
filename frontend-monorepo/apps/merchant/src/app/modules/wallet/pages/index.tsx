@@ -1,18 +1,20 @@
 import Box from '@mui/material/Box';
-import { HeaderPage } from '@merchant/app/modules/wallet/core/components/HeaderPage';
+import {HeaderPage} from '@merchant/app/modules/wallet/core/components/HeaderPage';
 import BalanceDescription from '@merchant/app/modules/wallet/core/components/BalanceDescription';
 import BalanceDetailTable from '@merchant/app/modules/wallet/core/components/BalanceDetailTable';
-import { walletApi } from '@merchant/app/modules/wallet/core/services';
-import { useContext, useEffect } from 'react';
-import { Shop } from '@merchant/app/routing/PrivateRoutes';
-import { useMutation } from '@tanstack/react-query';
+import {walletApi} from '@merchant/app/modules/wallet/core/services';
+import {useEffect} from 'react';
+import {useMutation} from '@tanstack/react-query';
+import {useShopContext} from '@merchant/core/context/ShopProvider';
 
 export interface IEstimatedBalance {
   balance: string;
 }
 
 const Wallet = () => {
-  const shopId = useContext(Shop);
+
+  const { currentShop } = useShopContext();
+
   const { mutate: getEstimatedBalance, data: estimatedBalance } = useMutation(
     walletApi.useGetEstimatedBalance
   );
@@ -22,10 +24,10 @@ const Wallet = () => {
   } = useMutation(walletApi.useGetBalanceAvailable);
 
   useEffect(() => {
-    if (shopId) {
-      getEstimatedBalance({ id: shopId.id });
+    if (currentShop) {
+      getEstimatedBalance({ id: currentShop.id });
       // eslint-disable-next-line react-hooks/rules-of-hooks
-      useGetUserBalance({ id: shopId.id });
+      useGetUserBalance({ id: currentShop.id });
     }
   }, []);
 

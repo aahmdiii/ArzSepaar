@@ -1,21 +1,21 @@
-import React, { FC, useContext, useEffect, useState } from 'react';
+import React, {FC, useEffect, useState} from 'react';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import CircularProgress from '@mui/material/CircularProgress';
-import { useTranslation } from 'react-i18next';
-import { ContentPage } from '../../core/style';
-import { ZionCheckbox, ZionSelect } from '@new-zion/theme-ui';
-import { useNavigate } from 'react-router-dom';
-import { payment } from '@merchant/app/modules/invoice/pages/payments/core/service';
-import { Shop } from '@merchant/app/routing/PrivateRoutes';
-import { toast } from 'react-toastify';
-import { useMutation } from '@tanstack/react-query';
+import {useTranslation} from 'react-i18next';
+import {ContentPage} from '../../core/style';
+import {ZionCheckbox, ZionSelect} from '@new-zion/theme-ui';
+import {useNavigate} from 'react-router-dom';
+import {payment} from '@merchant/app/modules/invoice/pages/payments/core/service';
+import {toast} from 'react-toastify';
+import {useMutation} from '@tanstack/react-query';
+import {useShopContext} from '@merchant/core/context/ShopProvider';
 
 const Payments: FC = () => {
   const navigate = useNavigate();
-  const shopInfo = useContext(Shop);
+  const { currentShop } = useShopContext();
   const [currencyList, setCurrencyList] = useState([]);
   const [invoiceField, setInvoiceField] = useState({
     amount: '',
@@ -33,11 +33,11 @@ const Payments: FC = () => {
   const { mutate: generateInvoice, isLoading: isLoadingGenerate } = useMutation(payment.useGenerateInvoice);
   useEffect(() => {
     getCurrenciesList(
-      { id: shopInfo?.id },
+      { id: currentShop?.id },
       {
         onSuccess: ({ data }) => {
           const selectList: any = [];
-          data.results.map((item: any) => {
+          data.results.forEach((item: any) => {
             selectList.push({
               label: item.currency_name,
               value: item.currency_name,
@@ -62,7 +62,7 @@ const Payments: FC = () => {
   };
   const createInvoice = () => {
     generateInvoice(
-      { id: shopInfo?.id, payload: invoiceField },
+      { id: currentShop?.id, payload: invoiceField },
       {
         onSuccess: ({data}) => {
           toast.success('Success create invoice link');

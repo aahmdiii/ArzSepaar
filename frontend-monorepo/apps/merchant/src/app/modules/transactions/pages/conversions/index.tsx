@@ -1,4 +1,4 @@
-import React, {FC, useContext, useEffect, useState} from 'react';
+import React, {FC, useEffect, useState} from 'react';
 import {FilterContainer, ZionSelect} from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
@@ -6,14 +6,14 @@ import {conversionsTransactionStatus} from '@merchant/app/modules/transactions/c
 import {GridContainer} from '@merchant/app/modules/transactions/pages/payments';
 import {useMutation} from '@tanstack/react-query';
 import {transactions} from '@merchant/app/modules/transactions/core/services';
-import {Shop} from '@merchant/app/routing/PrivateRoutes';
 import {ICurrenciesItem, IOptionItemSelectBox, ITableConversions} from '@merchant/app/modules/transactions/core/model';
 import TableConversions from '@merchant/app/modules/transactions/pages/conversions/components/TableConversions';
 import Pagination from '@mui/material/Pagination';
+import {useShopContext} from '@merchant/core/context/ShopProvider';
 
 
 const Conversions:FC = () => {
-  const shopInfo = useContext(Shop);
+  const { currentShop } = useShopContext();
   const [ fieldInput, setFieldInput ] = useState({
     status: '',
     currency__coin__code: '',
@@ -27,7 +27,7 @@ const Conversions:FC = () => {
   const [ currencyTo, setCurrencyTo ] = useState<IOptionItemSelectBox[]>([]);
   const [ countPage, setCountPage ] = useState(0);
   const getConversionsTransactions = (filterParams: object | undefined) => {
-    getConversions({ id: shopInfo?.id, params: filterParams }, {
+    getConversions({ id: currentShop?.id, params: filterParams }, {
       onSuccess: ({data}) => {
         setConversionsList(data.results);
         setCountPage(data.count);
@@ -60,7 +60,7 @@ const Conversions:FC = () => {
 
   useEffect(() => {
     getConversionsTransactions(undefined);
-    getCurrencies({ id: shopInfo?.id }, {
+    getCurrencies({ id: currentShop?.id }, {
       onSuccess: ({ data }) => {
         const listItemCurrencyFrom:IOptionItemSelectBox[] = [];
         const listItemCurrencyTo:IOptionItemSelectBox[] = [];
@@ -86,7 +86,7 @@ const Conversions:FC = () => {
         setCurrencyTo(listItemCurrencyTo);
       }
     })
-  }, [shopInfo]);
+  }, [currentShop]);
   return (
     <>
       <FilterContainer fileName='PaymentsReport' closeFilter={() => clearFilter()} totalCount={countPage} apply={() => applyFilter()} isLoading={isLoadingData}>

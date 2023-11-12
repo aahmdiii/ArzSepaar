@@ -8,13 +8,13 @@ import {conversionsTransactionStatus} from '@merchant/app/modules/transactions/c
 import TextField from '@mui/material/TextField';
 import {useMutation} from '@tanstack/react-query';
 import {transactions} from '@merchant/app/modules/transactions/core/services';
-import {Shop} from '@merchant/app/routing/PrivateRoutes';
 import {IWithdrawals} from '@merchant/app/modules/transactions/core/model';
 import Pagination from '@mui/material/Pagination';
+import {useShopContext} from '@merchant/core/context/ShopProvider';
 
 
 const Withdrawals:FC = () => {
-  const shopInfo = useContext(Shop);
+  const { currentShop } = useShopContext();
   const [ fieldInput, setFieldInput ] = useState({
     status: '',
     reference: '',
@@ -27,7 +27,7 @@ const Withdrawals:FC = () => {
   const { mutate: getTransactions, isLoading: isLoadingGetData } = useMutation(transactions.useGetWithdrawals);
 
   const getWithdrawalTransactions = (filterParams: object | undefined) => {
-    getTransactions({ id: shopInfo?.id, params: filterParams }, {
+    getTransactions({ id: currentShop?.id, params: filterParams }, {
       onSuccess:({data}) => {
         setWithdrawalsList(data.results);
         setCountPage(data.count);
@@ -61,7 +61,7 @@ const Withdrawals:FC = () => {
 
   useEffect(() => {
     getWithdrawalTransactions(undefined)
-  }, [shopInfo]);
+  }, [currentShop]);
   return (
     <>
       <FilterContainer fileName='PaymentsRepost' apply={applyFilter} closeFilter={clearFilter} totalCount={countPage} isLoading={isLoadingGetData} >

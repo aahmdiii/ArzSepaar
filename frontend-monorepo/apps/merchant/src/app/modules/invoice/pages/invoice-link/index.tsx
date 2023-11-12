@@ -1,4 +1,4 @@
-import React, {FC, ReactNode, useContext, useEffect, useState} from 'react';
+import React, {FC, ReactNode, useEffect, useState} from 'react';
 import Box from '@mui/material/Box';
 import {FilterContainer, ZionBaseCard} from '@new-zion/theme-ui';
 import Grid from '@mui/material/Grid';
@@ -6,13 +6,13 @@ import TextField from '@mui/material/TextField';
 import {useNavigate} from 'react-router-dom';
 import {useTranslation} from 'react-i18next';
 import {invoiceLink} from './core/service';
-import {Shop} from '@merchant/app/routing/PrivateRoutes';
 import Pagination from '@mui/material/Pagination';
 import {IInvoiceListDto, IResponse} from '@merchant/app/modules/invoice/core/model';
 import ModalWatchTableItem from './core/component/ModalWatchTableItem';
 import TableInvoiceLink from './core/component/TableInvoiceLink';
 import {useMutation} from '@tanstack/react-query';
 import DrawerInvoiceLink from '@merchant/app/modules/invoice/pages/invoice-link/core/component/DrawerInvoiceLink';
+import {useShopContext} from '@merchant/core/context/ShopProvider';
 
 export interface IGridContainer {
   children: ReactNode;
@@ -27,9 +27,9 @@ export const GridContainer: FC<IGridContainer> = ({ children }) => {
 };
 
 const InvoiceLink: FC = () => {
+  const { currentShop } = useShopContext();
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const shopInfo = useContext(Shop);
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [filterField, setFilterField] = useState({
     reference__icontains: '',
@@ -69,7 +69,7 @@ const InvoiceLink: FC = () => {
 
   const getInvoiceLinkInformation = (filterParams: object | undefined) => {
     getInvoiceLink(
-      { id: shopInfo?.id, params: filterParams },
+      { id: currentShop?.id, params: filterParams },
       {
         onSuccess: ({ data }) => fillDataForInvoiceTable(data, data.count),
       }
@@ -91,7 +91,7 @@ const InvoiceLink: FC = () => {
   // ------------------------------------------------useEffect ----------
   useEffect(() => {
     getInvoiceLinkInformation(undefined);
-  }, [shopInfo, shopInfo?.id]);
+  }, [currentShop, currentShop?.id]);
 
   return (
     <>

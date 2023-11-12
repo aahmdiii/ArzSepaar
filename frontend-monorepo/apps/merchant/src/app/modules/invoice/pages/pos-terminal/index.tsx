@@ -1,4 +1,4 @@
-import React, {FC, useContext, useEffect, useState} from 'react';
+import React, {FC, useEffect, useState} from 'react';
 import {ZionBaseCard} from '@new-zion/theme-ui';
 import {toast} from 'react-toastify';
 import {useTranslation} from 'react-i18next';
@@ -6,14 +6,14 @@ import TablePosTerminal from '@merchant/app/modules/invoice/pages/pos-terminal/c
 import EditModalPos from '@merchant/app/modules/invoice/pages/pos-terminal/component/EditModalPos';
 import {posTerminal} from '@merchant/app/modules/invoice/core/service';
 import {useMutation} from '@tanstack/react-query';
-import {Shop} from '@merchant/app/routing/PrivateRoutes';
 import DrawerPos from '@merchant/app/modules/invoice/pages/pos-terminal/component/DrawerPos';
 import Pagination from '@mui/material/Pagination';
 import {IPosDto} from '@merchant/app/modules/invoice/core/model';
+import {useShopContext} from '@merchant/core/context/ShopProvider';
 
 const PosTerminal:FC = () => {
   const { t } = useTranslation();
-  const shopInfo = useContext(Shop);
+  const { currentShop } = useShopContext();
   const [ openModal, setOpenModal ] = useState<boolean>(false);
   const [ currentPage, setCurrentPage ] = useState(1);
   const [ listPos, setListPos ] = useState<IPosDto[]>([])
@@ -23,7 +23,7 @@ const PosTerminal:FC = () => {
   const [ slug, setSlug ] = useState('');
   const addPosLink = (event: string) => {
     createPos({
-      id: shopInfo?.id as string,
+      id: currentShop?.id as string,
       body: {
         slug: event
       }
@@ -35,7 +35,7 @@ const PosTerminal:FC = () => {
     })
   }
   const getPos = (offset: number, limit:number) => {
-    getPosLink({ id: shopInfo?.id as string, params: {
+    getPosLink({ id: currentShop?.id as string, params: {
       limit: limit,
       offset: offset
     } }, {

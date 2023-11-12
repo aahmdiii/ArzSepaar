@@ -1,4 +1,4 @@
-import React, {FC, ReactNode, useContext, useEffect, useState} from 'react';
+import React, {FC, ReactNode, useEffect, useState} from 'react';
 import {FilterContainer, ZionSelect} from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
@@ -10,7 +10,6 @@ import {
   paymentsTransactionsStatus,
 } from '@merchant/app/modules/transactions/core/constant';
 import TablePayments from '@merchant/app/modules/transactions/pages/payments/components/TablePayments';
-import {Shop} from '@merchant/app/routing/PrivateRoutes';
 import {
   ICurrenciesItem,
   IFieldInput,
@@ -20,6 +19,7 @@ import {
 import {useMutation} from '@tanstack/react-query';
 import {transactions} from '@merchant/app/modules/transactions/core/services';
 import Pagination from '@mui/material/Pagination';
+import {useShopContext} from '@merchant/core/context/ShopProvider';
 
 export interface IGridContainer {
   children: ReactNode;
@@ -34,7 +34,7 @@ export const GridContainer: FC<IGridContainer> = ({ children }) => {
 };
 const Payments: FC = () => {
   const { t } = useTranslation();
-  const shopInfo = useContext(Shop);
+  const { currentShop } = useShopContext();
   const [paymentList, setPaymentList] = useState<IPaymentTable[]>([])
   const [ fieldInput, setFieldInput ] = useState<IFieldInput>({
     reference__icontains: '',
@@ -53,7 +53,7 @@ const Payments: FC = () => {
   const { mutate:getCurrencies  } = useMutation(transactions.useGetCurrenciesShop);
   const [ currencyList, setCurrencyList ] = useState<IOptionItemSelectBox[]>([]);
   const getPaymentsTransactions = (filterParams: object | undefined) => {
-    getTransactions({ id: shopInfo?.id, params: filterParams }, {
+    getTransactions({ id: currentShop?.id, params: filterParams }, {
       onSuccess: ({data}) => {
         setPaymentList(data.results);
         setCountPage(data.count);
@@ -91,7 +91,7 @@ const Payments: FC = () => {
 
   useEffect(() => {
     getPaymentsTransactions(undefined);
-    getCurrencies({ id: shopInfo?.id }, {
+    getCurrencies({ id: currentShop?.id }, {
       onSuccess: ({ data }) => {
         const listItem:IOptionItemSelectBox[] = [];
         listItem.push({
@@ -107,7 +107,7 @@ const Payments: FC = () => {
         setCurrencyList(listItem);
       }
     })
-  }, [shopInfo, shopInfo?.id]);
+  }, [currentShop, currentShop?.id]);
 
   return (
     <>

@@ -1,4 +1,4 @@
-import React, {FC, useContext, useEffect, useState} from 'react';
+import React, {FC, useEffect, useState} from 'react';
 import {ZionBaseCard} from '@new-zion/theme-ui';
 import {useTranslation} from 'react-i18next';
 import ActionModal from './components/ActionModal';
@@ -7,16 +7,16 @@ import TableReferral from '@merchant/app/modules/affiliate/pages/referral-link/c
 import {affiliateService} from '@merchant/app/modules/affiliate/core/services';
 import Pagination from '@mui/material/Pagination';
 import {useMutation} from '@tanstack/react-query';
-import {Shop} from '@merchant/app/routing/PrivateRoutes';
 import {IReferralTableRowDto} from '@merchant/app/modules/affiliate/core/model';
 import {toast} from 'react-toastify';
 import DrawerReferral from '@merchant/app/modules/affiliate/pages/referral-link/components/DrawerReferral';
 import DrawerCreate from '@merchant/app/modules/affiliate/pages/referral-link/components/DrawerCreate';
+import {useShopContext} from '@merchant/core/context/ShopProvider';
 
 const ReferralLink:FC = () => {
+  const { currentShop } = useShopContext();
   const { t } = useTranslation();
   const [isOpen , setIsOpen] = useState<boolean>(false);
-  const shopInfo = useContext(Shop);
   const [referralList, setReferralList] = useState<IReferralTableRowDto[]>([]);
   const [createModal, setCreateModal] = useState<boolean>(false);
   const [ currentPage, setCurrentPage ] = useState(1);
@@ -36,14 +36,14 @@ const ReferralLink:FC = () => {
   const { mutate: getReferral, isLoading: isLoadingGetData } = useMutation(affiliateService.useGetReferral);
   const { mutate: removeReferral, isLoading: isLoadingRemoveData } = useMutation(affiliateService.useDeleteReferral);
   const getReferralLink = (limit: number, offset: number) => {
-    getReferral({id: shopInfo?.id, params: {
+    getReferral({id: currentShop?.id, params: {
       limit: limit,
       offset: offset
     }}, {
       onSuccess: ({ data }) => {
         setCountPage(data.count);
         setReferralList([])
-        data.results.map((item:IReferralTableRowDto) =>  {
+        data.results.forEach((item:IReferralTableRowDto) =>  {
           setReferralList(prevState => [...prevState, {
             name: item.name,
             standard_page: item.standard_page,
@@ -66,7 +66,7 @@ const ReferralLink:FC = () => {
   };
 
   const deleteReferral = (referralId: string) => {
-    removeReferral({ id: shopInfo?.id as string, referralId: referralId }, {
+    removeReferral({ id: currentShop?.id as string, referralId: referralId }, {
       onSuccess: ({data}) => {
         toast.success('Removed Referral link');
         getReferralLink(10, 0);
@@ -81,7 +81,7 @@ const ReferralLink:FC = () => {
 
   const { mutate: createReferral, isLoading: isLoadingCreate } = useMutation(affiliateService.useCreateReferral);
   const addCreateReferralLink = (payload: any) => {
-    createReferral({id: shopInfo?.id as string, body: payload}, {
+    createReferral({id: currentShop?.id as string, body: payload}, {
       onSuccess: ({data}) => {
         setCreateModal(false);
         getReferralLink(10, 0)
