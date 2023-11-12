@@ -37,6 +37,7 @@ from backend.srvs.gateway.api.models import (
     ShopWallet,
     Transaction,
     User,
+    Wallet,
     Withdrawal,
 )
 
@@ -650,6 +651,8 @@ class NetworkAdmin(admin.ModelAdmin):
         "delegate_amount",
         "token_standard",
         "standard_balance",
+        "wallet_count",
+        "unused_wallet_count",
     )
     list_filter = ("name",)
     search_fields = ("name",)
@@ -846,3 +849,15 @@ class ShopWalletAdmin(admin.ModelAdmin):
     list_filter = ("shop",)
     search_fields = ("address", "shop")
     ordering = ("created_at",)
+
+
+@admin.register(Wallet)
+class WalletAdmin(admin.ModelAdmin):
+    list_display = (
+        "network",
+        "address",
+        "memo",
+        "read_at",
+    )
+    search_fields = ("address", "memo")
+    list_filter = ("network","read_at")

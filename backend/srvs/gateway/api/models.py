@@ -663,6 +663,21 @@ class Network(BaseAbstractModel):
             wallet.save()
             return wallet
 
+    @property
+    def wallet_count(self):
+        count = Wallet.objects.filter(
+                    network=self,
+                ).order_by("read_at").count()
+        return count
+
+    @property
+    def unused_wallet_count(self):
+        count = Wallet.objects.filter(
+            network=self,
+            read_at__isnull=True,
+        ).order_by("read_at").count()
+        return count
+
 
 class Coin(BaseAbstractModel):
     name: TextField[str] = TextField(unique=True)
