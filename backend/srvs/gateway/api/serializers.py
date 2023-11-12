@@ -1770,7 +1770,7 @@ class SelfAffiliateWithdrawalSerializer(SelfBaseWithdrawalSerializer):
         return super().create(validated_data)
 
 
-class SelfMassWithdrawalSerializer(BaseSerializer):
+class SelfMassWithdrawalSerializer(WithOTPSerializer, BaseSerializer):
     withdrawals: SelfWithdrawalSerializer = SelfWithdrawalSerializer(many=True)
     shop: UUIDField = UUIDField(read_only=True)
     reference: CharField = CharField(read_only=True)
@@ -1778,6 +1778,7 @@ class SelfMassWithdrawalSerializer(BaseSerializer):
     class Meta:
         model = MassWithdrawal
         fields = [
+            *WithOTPSerializer.Meta.fields,
             *BaseSerializer.Meta.fields,
             "shop",
             "reference",
@@ -1791,8 +1792,8 @@ class SelfMassWithdrawalSerializer(BaseSerializer):
             mass_withdrawal: MassWithdrawal = super().create(validated_data)
 
             for withdrawal in withdrawals:
-                currency: Currency = get_object_or_404(Currency, name=withdrawal["currency"])
-                amount = withdrawal["amount"] * 10 ** currency.coin.decimals
+                currency: Currency = get_object_or_404(Currency, name=withdrawal["currency"]["name"])
+                amount = withdrawal["standard_amount"] * 10 ** currency.coin.decimals
                 withdrawal: Withdrawal = Withdrawal(
                     currency=currency,
                     amount=amount,
