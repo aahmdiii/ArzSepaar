@@ -104,6 +104,14 @@ class BaseInvoiceSerializer(BaseSerializer):
 
     class Meta:
         model = Invoice
+        fields = [
+            "id",
+            "reference",
+            "order_id",
+            "order_description",
+            "amount",
+            "currency",
+        ]
 
 
 class WithOTPSerializer(ModelSerializer):
@@ -116,6 +124,47 @@ class WithOTPSerializer(ModelSerializer):
         if "token" in self.validated_data:
             self.validated_data.pop("token")
         super().save(**kwargs)
+
+
+class BasePublicShopCurrencySerializer(BaseSerializer):
+    currency_id = ReadOnlyField(source="currency.id")
+    coin_name = ReadOnlyField(source="currency.coin.name")
+    currency_name = ReadOnlyField(source="currency.name")
+    name = CharField(source="currency.name")
+    currency_popular = CharField(source="currency.popular", read_only=True)
+    currency_stable = CharField(source="currency.stable", read_only=True)
+
+    class Meta:
+        model = ShopCurrency
+        fields = [
+            "currency_id",
+            "coin_name",
+            "currency_name",
+            "name",
+            "active",
+            "currency_popular",
+            "currency_stable",
+
+        ]
+
+
+class BasePublicShopInfoSerializer(ModelSerializer):
+    shop_name: CharField = CharField(
+        source="shop.name",
+        read_only=True,
+    )
+    shop_active: BooleanField = BooleanField(
+        source="shop.active",
+        read_only=True,
+    )
+    shop_currencies = BasePublicShopCurrencySerializer(source="shop.shopcurrency_set", many=True, read_only=True)
+
+    class Meta(BaseInvoiceSerializer.Meta):
+        fields = [
+            "shop_name",
+            "shop_active",
+            "shop_currencies",
+        ]
 
 
 # endregion
@@ -953,53 +1002,11 @@ class SupportWalletSerializer(BaseSerializer):
 
 
 # region public serializers
-
-
-class PublicShopCurrencySerializer(BaseSerializer):
-    currency_id = ReadOnlyField(source="currency.id")
-    coin_name = ReadOnlyField(source="currency.coin.name")
-    currency_name = ReadOnlyField(source="currency.name")
-    name = CharField(source="currency.name")
-    currency_popular = CharField(source="currency.popular", read_only=True)
-    currency_stable = CharField(source="currency.stable", read_only=True)
-
-    class Meta:
-        model = ShopCurrency
-        fields = [
-            "currency_id",
-            "coin_name",
-            "currency_name",
-            "name",
-            "active",
-            "currency_popular",
-            "currency_stable",
-
-        ]
-
-
-class PublicInvoiceSerializer(BaseInvoiceSerializer):
-    shop_name: CharField = CharField(
-        source="shop.name",
-        read_only=True,
-    )
-    shop_active: BooleanField = BooleanField(
-        source="shop.active",
-        read_only=True,
-    )
-    shop_currencies = PublicShopCurrencySerializer(source="shop.shopcurrency_set", many=True, read_only=True)
-
+class PublicInvoiceSerializer(BaseInvoiceSerializer, BasePublicShopInfoSerializer):
     class Meta(BaseInvoiceSerializer.Meta):
         fields = [
-            *BaseSerializer.Meta.fields,
-            "id",
-            "reference",
-            "order_id",
-            "order_description",
-            "amount",
-            "currency",
-            "shop_name",
-            "shop_active",
-            "shop_currencies",
+            *BaseInvoiceSerializer.Meta.fields,
+            *BasePublicShopInfoSerializer.Meta.fields,
         ]
 
 
@@ -1284,23 +1291,12 @@ class PublicPaymentSerializer(BaseSerializer):
         ]
 
 
-class PublicDonationLinkSerializer(BaseSerializer):
-    shop_name: CharField = CharField(
-        source="shop.name",
-        read_only=True,
-    )
-    shop_active: BooleanField = BooleanField(
-        source="shop.active",
-        read_only=True,
-    )
-    shop_currencies = PublicShopCurrencySerializer(source="shop.shopcurrency_set", many=True, read_only=True)
-
+class PublicDonationLinkSerializer(BaseSerializer, BasePublicShopInfoSerializer):
     class Meta:
         model = DonationLink
         fields = [
             *BaseSerializer.Meta.fields,
-            "shop_name",
-            "shop_active",
+            *BasePublicShopInfoSerializer.Meta.fields,
             "slug",
             "require_email",
             "show_email",
@@ -1310,49 +1306,48 @@ class PublicDonationLinkSerializer(BaseSerializer):
             "show_name",
             "require_social_link",
             "show_social_link",
-            "shop_currencies",
         ]
 
 
-class PublicPosLinkSerializer(BaseSerializer):
+class PublicPosLinkSerializer(BaseSerializer, BasePublicShopInfoSerializer):
     class Meta:
         model = PosLink
         fields = [
             *BaseSerializer.Meta.fields,
+            *BasePublicShopInfoSerializer.Meta.fields,
             "shop",
             "slug",
         ]
 
 
-class PublicSubscriptionCustomerSerializer(BaseSerializer):
+class PublicSubscriptionSerializer(BasePublicShopInfoSerializer):
     amount: DecimalField = DecimalField(
-        source="subscription.standard_amount",
+        source="standard_amount",
         read_only=True,
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
     )
-    currency: CharField = CharField(source="subscription.currency.name")
-    shop_name: CharField = CharField(
-        source="subscription.shop.name",
-        read_only=True,
-    )
-    shop_active: BooleanField = BooleanField(
-        source="subscription.shop.active",
-        read_only=True,
-    )
-    shop_currencies = PublicShopCurrencySerializer(source="subscription.shop.shopcurrency_set", many=True, read_only=True)
+    currency: CharField = CharField(source="currency.name", read_only=True)
+
+    class Meta:
+        model = Subscription
+        fields = [
+            *BaseSerializer.Meta.fields,
+            *BasePublicShopInfoSerializer.Meta.fields,
+            "amount",
+            "currency",
+        ]
+
+
+class PublicSubscriptionCustomerSerializer(BaseSerializer):
+    subscription: PublicSubscriptionSerializer = PublicSubscriptionSerializer()
 
     class Meta:
         model = SubscriptionCustomer
         fields = [
             *BaseSerializer.Meta.fields,
-            "amount",
-            "currency",
             "subscription",
             "email",
-            "shop_name",
-            "shop_active",
-            "shop_currencies",
         ]
 
 
