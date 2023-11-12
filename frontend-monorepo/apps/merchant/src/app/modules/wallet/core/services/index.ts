@@ -38,8 +38,7 @@ export const walletApi = {
         address: params.params.address,
         amount: params.params.amount,
         currency: params.params.currency,
-        note: params.params.currency,
-        limit: params.params.note,
+        note: params.params.note,
       },
     };
     return apiService.post(SHOP_URL + params.id + '/withdrawals/', queryParameters)

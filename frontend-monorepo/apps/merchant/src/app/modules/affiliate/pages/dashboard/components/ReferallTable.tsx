@@ -1,20 +1,27 @@
-import React, {FC, ReactNode} from 'react';
+import React, {FC, ReactNode, useEffect, useState} from 'react';
 import Grid from '@mui/material/Grid';
 import Box from '@mui/material/Box';
-import {FilterContainer, TableList} from '@new-zion/theme-ui';
+import {FilterContainer, TableList, TableRowsLoader, ZionSelect} from '@new-zion/theme-ui';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import TableCell from '@mui/material/TableCell';
 import Pagination from '@mui/material/Pagination';
 import TableRow from '@mui/material/TableRow';
 import {useTranslation} from 'react-i18next';
-import {referralTable, referralTableHeader} from '@merchant/app/modules/affiliate/pages/dashboard/core/constant';
+import {referralTableHeader} from '../core/constant';
+import {useMutation} from '@tanstack/react-query';
+import {affiliateService} from '../../../core/services';
+import {IReferralTable} from '../core/model';
+import Stack from '@mui/material/Stack';
+import {level} from '../../../core/constant';
+import {IFilterSession} from '../../../core/model';
+import {useShopContext} from '@merchant/core/context/ShopProvider';
 
 export interface IGridContainer {
   children: ReactNode,
 }
 
-export const GridContainer:FC<IGridContainer> = ({ children }) => {
+export const GridContainer: FC<IGridContainer> = ({children}) => {
   return (
     <Grid item xs={12} sm={12} md={6} lg={6} xl={4}>
       {children}
@@ -22,42 +29,174 @@ export const GridContainer:FC<IGridContainer> = ({ children }) => {
   )
 }
 
-const ReferralTable:FC = () => {
+const ReferralTable: FC = () => {
   const {t} = useTranslation();
+  const {currentShop} = useShopContext();
+  const [referralData, setReferralData] = useState<IReferralTable[]>();
+  const [pageCount, setPageCount] = useState<number>();
+  const [page, setPage] = useState(1);
+  const [inputValues, setInputValues] = useState({
+    email__icontains: '',
+    level: '',
+  });
+  const [totalCount, setTotalCount] = useState(0);
+  const {
+    mutate: getReferral,
+    data,
+    isLoading: loading,
+  } = useMutation(affiliateService.useAffiliateReferral);
+  useEffect(() => {
+    getReferral(
+      {id: currentShop?.id, params: {limit: 10, offset: 0}},
+      {
+        onSuccess: ({data}) => {
+          setReferralData(data?.results);
+          if (data) {
+            setPageCount(Math.ceil(data.count / 10));
+            setTotalCount(data.count);
+          }
+        },
+      }
+    );
+  }, []);
+
+  const handleChangePage = (
+    event: React.ChangeEvent<unknown>,
+    newPage: number
+  ) => {
+    const limit = 10;
+    const offset = (newPage - 1) * limit;
+    getReferral({id: currentShop?.id, params: {limit, offset}}, {
+      onSuccess: ({data}) => {
+        setReferralData(data?.results);
+        setTotalCount(data.count);
+      },
+    });
+    setPage(newPage);
+  };
+
+  const validateString = (text: string | undefined) => {
+    if (typeof text === 'string') {
+      return text;
+    }
+    return '-';
+  };
+
+  const referralsFilter = (
+    {
+      limit,
+      offset,
+      email,
+      level,
+    }: IFilterSession
+  ) => {
+    getReferral(
+      {
+        id: currentShop?.id,
+        params: {
+          limit,
+          offset,
+          email__icontains: email,
+          level,
+        }
+      }, {
+        onSuccess: ({data}) => {
+          setReferralData(data?.results);
+          setPageCount(Math.ceil(data.count / 10));
+          setTotalCount(data.count);
+        }
+      }
+    );
+  }
+
+  const filterApply = (
+    email: string,
+    level: string,
+  ) => {
+    referralsFilter(
+      {
+        limit: 10,
+        offset: 0,
+        email,
+        level,
+      }
+    );
+  };
+
+  const closeFilter = () => {
+    setInputValues({
+      email__icontains: '',
+      level: '',
+    })
+    filterApply('', '');
+  };
+  const handleInputChange = (field: string, value: string | number) => {
+    setInputValues({...inputValues, [field]: value});
+  };
+
   return (
     <>
-      <FilterContainer fileName="income">
+      <FilterContainer
+        fileName="Referrals"
+        apply={() => filterApply(
+          inputValues.email__icontains,
+          inputValues.level,
+        )}
+        closeFilter={() => {
+          closeFilter();
+        }}
+        totalCount={totalCount}
+        isLoading={loading}
+      >
         <Box display="flex" gap={2} flexWrap='wrap'>
           <Grid container spacing={2}>
             <GridContainer>
-              <TextField placeholder={t('global.reference')} />
+              <ZionSelect
+                options={level}
+                value={inputValues.level}
+                callback={(e) => handleInputChange('level', e)}
+              />
             </GridContainer>
             <GridContainer>
-              <TextField placeholder={t('global.email')} />
+              <TextField
+                placeholder={t('global.email')}
+                value={inputValues.email__icontains}
+                onChange={(e) => handleInputChange('email__icontains', e.target.value)}
+              />
             </GridContainer>
-            <Grid item xs={12} lg={12} xl={3}>
-              <TextField placeholder="Reference" />
-            </Grid>
           </Grid>
         </Box>
       </FilterContainer>
       <TableList headerCells={referralTableHeader}>
-        {referralTable.map((row) => (
-          <TableRow key={row.transaction}>
-            <TableCell align="center">
-              {row.level}
-            </TableCell>
-            <TableCell align="center">{row.email}</TableCell>
-            <TableCell align="center">{row.transaction}</TableCell>
-            <TableCell align="center">
-              <Typography>
-                {row.amount}
-              </Typography>
-            </TableCell>
-          </TableRow>
-        ))}
+        {referralData ? (
+          referralData?.map((row) => (
+            <TableRow key={row.id}>
+              <TableCell align="center">
+                {row.level}
+              </TableCell>
+              <TableCell align="center">{validateString(row.email)}</TableCell>
+              <TableCell align="center">{row.transaction_count}</TableCell>
+              <TableCell align="center">
+                <Typography>
+                  {row.total_amount}
+                </Typography>
+              </TableCell>
+            </TableRow>
+          ))) : (
+          <TableRowsLoader rowsNum={10} column={4}/>
+        )}
       </TableList>
-      <Pagination />
+      {data?.data.count > 0 && !loading && (
+        <Stack padding="10px">
+          <Pagination
+            count={pageCount}
+            page={page}
+            shape="rounded"
+            onChange={handleChangePage}
+            size="small"
+          />
+        </Stack>
+      )}
     </>
   )
 }

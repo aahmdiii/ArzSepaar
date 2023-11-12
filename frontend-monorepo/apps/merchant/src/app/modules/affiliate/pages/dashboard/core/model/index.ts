@@ -16,7 +16,8 @@ export interface IRows {
 
 export interface IReferralTable {
   level: string,
-  email : string,
-  transaction: string,
-  amount: string,
+  email: string,
+  total_amount: string,
+  transaction_count: number,
+  id: string,
 }

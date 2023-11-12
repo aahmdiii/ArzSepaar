@@ -1,4 +1,4 @@
-import React, {FC, useContext, useState, useEffect} from 'react';
+import React, {FC, useState, useEffect} from 'react';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
@@ -9,7 +9,6 @@ import {ContentPage} from '@merchant/app/modules/wallet/core/style';
 import {useNavigate} from 'react-router-dom';
 import ArrowLeftIcon from '@new-zion/assets/svg/arrow-left.svg';
 import {ZionSelect} from '@new-zion/theme-ui';
-import {Shop} from '../../../../app/routing/PrivateRoutes';
 import {useMutation} from '@tanstack/react-query';
 import {walletApi} from '../core/services';
 import {toast} from 'react-toastify';
@@ -17,6 +16,7 @@ import Skeleton from '@mui/material/Skeleton';
 import CircularProgress from '@mui/material/CircularProgress';
 import {ZionColor} from '@mui/material/styles/createPalette';
 import {IAvailableCoin, IWithdrawalData, IOptionItem} from '../core/model';
+import {useShopContext} from '@merchant/core/context/ShopProvider';
 
 interface Currency {
   currency_name: string;
@@ -25,7 +25,7 @@ interface Currency {
 }
 
 const Withdrawal: FC = () => {
-  const shopId = useContext(Shop);
+  const {currentShop} = useShopContext();
   const [withdrawData, setWithDrawData] = useState<IWithdrawalData>({
     address: '',
     amount: 0,
@@ -41,7 +41,7 @@ const Withdrawal: FC = () => {
   const [availableCoin, setAvailableCoin] = useState<IAvailableCoin>({balance: 0, currency_name: ''});
   const generateWithdraw = () => {
     postWithdrawal({
-      id: shopId?.id,
+      id: currentShop?.id,
       params: {
         address: withdrawData.address,
         amount: withdrawData.amount,
@@ -58,9 +58,9 @@ const Withdrawal: FC = () => {
   };
 
   useEffect(() => {
-    if (shopId) {
-      getBalance({id: shopId.id});
-      getCurrencies({id: shopId.id}, {
+    if (currentShop) {
+      getBalance({id: currentShop.id});
+      getCurrencies({id: currentShop.id}, {
         onSuccess: ({data}) => {
           const listCoins: IOptionItem[] = [];
           data?.results?.map((coinName: any) => {
@@ -86,7 +86,7 @@ const Withdrawal: FC = () => {
     }
     return 0;
   }
-  
+
   useEffect(() => {
     setPrice(withdrawData.currency.currency_fee * withdrawData.currency.currency_price);
     const dataBalance = balance?.data.filter(

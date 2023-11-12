@@ -1,13 +1,13 @@
-import { useEffect, useState, FC } from 'react';
+import {useEffect, useState, FC} from 'react';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
-import { useTranslation } from 'react-i18next';
-import { IExportPDF } from './model';
+import {useTranslation} from 'react-i18next';
+import {IExportPDF} from './model';
 import colors from '../../config/variable/colors';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import {ZionColor} from '@mui/material/styles/createPalette';
 
 const ExportPdf: FC<IExportPDF> = ({
   fileName,
@@ -16,7 +16,7 @@ const ExportPdf: FC<IExportPDF> = ({
   isLoading,
   apply,
 }) => {
-  const { t } = useTranslation();
+  const {t} = useTranslation();
   const [downloadTriggered, setDownloadTriggered] = useState(false);
 
   const exportPdf = (data: any) => {
@@ -69,12 +69,12 @@ const ExportPdf: FC<IExportPDF> = ({
         disableRipple
         onClick={() => downloadPdf(clickForDownload)}
         disabled={isLoading}
-        sx={{ marginRight: 2, color: theme => (theme.palette.tertiary as ZionColor)['600'] }}
+        sx={{marginRight: 2, color: theme => (theme.palette.tertiary as ZionColor)['600']}}
       >
         {t('global.downloadPDF')}
       </Button>
       {isLoading && (
-        <CircularProgress size={20} />
+        <CircularProgress size={20}/>
       )}
     </Box>
   );

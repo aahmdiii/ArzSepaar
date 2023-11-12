@@ -1,5 +1,4 @@
 import {
-  IReferralTable,
   IRows,
   IWithdrawalHistory
 } from '@merchant/app/modules/affiliate/pages/dashboard/core/model';
@@ -7,7 +6,7 @@ import {IListTabsItem} from '@merchant/core/models';
 import {IHeaderCell} from '@merchant/core/models/TableModel';
 
 
-export const listTabsItemAffiliateTab:IListTabsItem[] = [
+export const listTabsItemAffiliateTab: IListTabsItem[] = [
   {
     label: 'Dashboard',
     value: 'dashboard',
@@ -19,14 +18,14 @@ export const listTabsItemAffiliateTab:IListTabsItem[] = [
     isDisable: false,
   },
 ];
-export const tabTableReferral:IListTabsItem[] = [
+export const tabTableReferral: IListTabsItem[] = [
   {
-    label: 'Dashboard',
+    label: 'Incomes',
     value: 'income',
     isDisable: false,
   },
   {
-    label: 'Referral Links',
+    label: 'Referrals',
     value: 'referral',
     isDisable: false,
   },
@@ -37,22 +36,11 @@ export const tabTableReferral:IListTabsItem[] = [
   },
 ];
 
-export const withdrawalTable:IWithdrawalHistory[] = [
-  {
-    reference__icontains: '2023-10-12',
-    amount: '222222',
-    address: '10',
-    createAt: 'email',
-    lastUpdate: 'stri',
-    status: 'true'
-  },
-];
-
-export const incomeListHeaderTable:IHeaderCell[] = [
+export const incomeListHeaderTable: IHeaderCell[] = [
   {
     id: '1',
     label: 'Reference',
-    textAlign: 'left',
+    textAlign: 'center',
   },
   {
     id: '2',
@@ -71,16 +59,7 @@ export const incomeListHeaderTable:IHeaderCell[] = [
   },
 ];
 
-export const incomeListItems:IRows[] = [
-  {
-    reference__icontains: '2023-10-12',
-    amount: '222222',
-    date: '10',
-    email: 'email',
-  },
-];
-
-export const headerTableWithdrawalHistory:IHeaderCell[] = [
+export const headerTableWithdrawalHistory: IHeaderCell[] = [
   {
     id: '1',
     label: 'Reference',
@@ -113,29 +92,26 @@ export const headerTableWithdrawalHistory:IHeaderCell[] = [
   },
 ];
 
-
-export   const selectOptions = [
+export const headerMobileTableWithdrawalHistory: IHeaderCell[] = [
   {
-    label: 'currency',
-    value: 'currency1'
+    id: '1',
+    label: 'Reference',
+    textAlign: 'center',
   },
   {
-    label: 'currency',
-    value: 'name'
+    id: '2',
+    label: 'Amount  ',
+    textAlign: 'center',
   },
-];
-
-
-export const referralTable:IReferralTable[] = [
   {
-    level: '2023-10-12',
-    email: '222222',
-    transaction: '10',
-    amount: 'email',
+    id: '3',
+    label: 'Created at',
+    textAlign: 'center',
   },
 ];
 
-export const referralTableHeader:IHeaderCell[] = [
+
+export const referralTableHeader: IHeaderCell[] = [
   {
     id: '1',
     label: 'Level',

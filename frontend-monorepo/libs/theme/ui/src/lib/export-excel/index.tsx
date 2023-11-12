@@ -1,10 +1,10 @@
-import { useEffect, useState, FC } from 'react';
+import {useEffect, useState, FC} from 'react';
 import * as XLSX from 'xlsx';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
-import { useTranslation } from 'react-i18next';
-import { IExportExcel } from './model';
+import {useTranslation} from 'react-i18next';
+import {IExportExcel} from './model';
 import {ZionColor} from '@mui/material/styles/createPalette';
 
 const ExportExcel: FC<IExportExcel> = ({
@@ -14,10 +14,10 @@ const ExportExcel: FC<IExportExcel> = ({
   isLoading,
   apply,
 }) => {
-  const { t } = useTranslation();
+  const {t} = useTranslation();
   const [downloadTriggered, setDownloadTriggered] = useState(false);
   const saveAsExcelFile = (buffer: BlobPart, file: string) => {
-    const dataExport = new Blob([buffer], { type: 'application/octet-stream' });
+    const dataExport = new Blob([buffer], {type: 'application/octet-stream'});
     const url = window.URL.createObjectURL(dataExport);
     const link = document.createElement('a');
     link.href = url;
@@ -44,7 +44,7 @@ const ExportExcel: FC<IExportExcel> = ({
         exportToExcel(dataForDownload, fileName as string);
     }
     setDownloadTriggered(false);
-  }, [dataForDownload]);
+  }, [downloadTriggered]);
 
   const downloadExcel = (excel: any) => {
     if (apply) {
@@ -66,11 +66,11 @@ const ExportExcel: FC<IExportExcel> = ({
         disableRipple
         onClick={() => downloadExcel(clickForDownload)}
         disabled={isLoading}
-        sx={{ marginRight: 2, color: theme => (theme.palette.tertiary as ZionColor)['600'] }}
+        sx={{marginRight: 2, color: theme => (theme.palette.tertiary as ZionColor)['600']}}
       >
         {t('global.downloadExcel')}
       </Button>
-      {isLoading && <CircularProgress size={20} />}
+      {isLoading && <CircularProgress size={20}/>}
     </Box>
   );
 };

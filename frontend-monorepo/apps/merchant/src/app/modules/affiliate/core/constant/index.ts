@@ -105,3 +105,18 @@ export const fieldOrderReferral = [
     value: 'earnings',
   },
 ];
+
+export const level = [
+  {value: '', label: 'All Levels'},
+  {value: '1', label: 'Level 1'},
+  {value: '2', label: 'Level 2'},
+  {value: '3', label: 'Level 3'},
+];
+
+export const status = [
+  {value: '', label: 'All Status'},
+  {value: '1', label: 'Accepting'},
+  {value: '2', label: 'Pending'},
+  {value: '3', label: 'Confirming'},
+  {value: '5', label: 'Completed'},
+];

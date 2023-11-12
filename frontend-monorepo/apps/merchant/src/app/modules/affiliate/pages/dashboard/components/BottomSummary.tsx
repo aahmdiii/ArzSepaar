@@ -1,32 +1,34 @@
-import {FC} from 'react';
+import React, {FC} from 'react';
 import Box from '@mui/material/Box';
 import {WidgetCard} from '@new-zion/theme-ui';
 import Typography from '@mui/material/Typography';
 import {useTranslation} from 'react-i18next';
+import {IStatsData} from '../../../core/model';
+import Skeleton from '@mui/material/Skeleton';
 
 
-const BottomSummary:FC = () => {
-  const { t } = useTranslation();
+const BottomSummary: FC<IStatsData> = ({statsData, isLoading}) => {
+  const {t} = useTranslation();
   return (
-    <Box display="flex" flexDirection={{ lg: 'row', xs: 'column' }} gap={4} justifyContent="space-between" my={3}>
-      <Box width={{ lg: '33%', xs: '100%' }}>
+    <Box display="flex" flexDirection={{lg: 'row', xs: 'column'}} gap={4} justifyContent="space-between" my={3}>
+      <Box width={{lg: '33%', xs: '100%'}}>
         <WidgetCard title={t('affiliate.dashboard.totalReferral')}>
           <Typography variant="xLarge">
-            0
+            {isLoading ? <Skeleton variant="text" animation="wave"/> : statsData?.referral_count}
           </Typography>
         </WidgetCard>
       </Box>
-      <Box width={{ lg: '33%', xs: '100%' }}>
+      <Box width={{lg: '33%', xs: '100%'}}>
         <WidgetCard title={t('affiliate.dashboard.receiveIncome')}>
           <Typography variant="xLarge">
-            0$
+            {isLoading ? <Skeleton variant="text" animation="wave"/> : `${statsData?.total} $`}
           </Typography>
         </WidgetCard>
       </Box>
-      <Box width={{ lg: '33%', xs: '100%' }}>
+      <Box width={{lg: '33%', xs: '100%'}}>
         <WidgetCard title={t('affiliate.dashboard.expectedIncome')}>
           <Typography variant="xLarge">
-            0
+            {isLoading ? <Skeleton variant="text" animation="wave"/> : statsData?.expected}
           </Typography>
         </WidgetCard>
       </Box>
