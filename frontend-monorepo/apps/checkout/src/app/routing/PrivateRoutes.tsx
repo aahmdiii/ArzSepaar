@@ -1,19 +1,21 @@
-
-import { FC, lazy, Suspense, useContext } from 'react';
-import { Route, Routes, Navigate } from 'react-router-dom';
+import { FC, lazy, Suspense } from 'react';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import { WithChildren } from '../../core/models';
-import Box from '@mui/material/Box';
 import Loading from '@checkout/core/components/loading';
-import { LoadingContext } from '@checkout/core/context/Loading';
 
 const PrivateRoutes = () => {
   const InvoiceRoutes = lazy(() => import('../modules/invoice/InvoiceRoutes'));
+  const DonationRoutes = lazy(
+    () => import('../modules/donation/DonationRoutes')
+  );
+  const SubscriptionRoutes = lazy(
+    () => import('../modules/subscription/SubscriptionRoutes')
+  );
   const PaymentRoutes = lazy(() => import('../modules/payment/PaymentRoutes'));
 
   return (
     <Routes>
       <Route>
-        {/* Redirect to Dashboard after success chat/registartion */}
         {/* Pages */}
 
         <Route
@@ -25,6 +27,22 @@ const PrivateRoutes = () => {
           }
         />
         <Route
+          path="donation/*"
+          element={
+            <SuspensedView>
+              <DonationRoutes />
+            </SuspensedView>
+          }
+        />
+        <Route
+          path="subscription/*"
+          element={
+            <SuspensedView>
+              <SubscriptionRoutes />
+            </SuspensedView>
+          }
+        />
+        <Route
           path="payment/*"
           element={
             <SuspensedView>
@@ -32,7 +50,6 @@ const PrivateRoutes = () => {
             </SuspensedView>
           }
         />
-        {/* <Route path='dashboard' element={<DashboardWrapper />} />*/}
         {/* Page Not Found */}
         <Route path="*" element={<Navigate to="/error/404" />} />
       </Route>

@@ -1,4 +1,4 @@
-import { SearchBox } from '@checkout/app/modules/invoice/core/styled';
+import { SearchBox } from '@checkout/core/style';
 import TextField from '@mui/material/TextField';
 import SearchIcon from '@new-zion/assets/svg/search.svg';
 import React, { FC, useState } from 'react';

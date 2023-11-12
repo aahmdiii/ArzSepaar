@@ -1,12 +1,11 @@
 import Grid from '@mui/material/Grid';
-import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import React, { FC } from 'react';
-import { CoinCardItem } from '@checkout/app/modules/invoice/core/styled';
+import { CoinCardItem } from '@checkout/core/style';
 import SvgIcon from '@mui/material/SvgIcon';
 import { CurrencyInfo } from '@new-zion/theme-ui';
-import { IShopCurrency } from '@checkout/app/modules/invoice/core/model';
+import { IShopCurrency } from '@checkout/core/models';
 
 type Props = {
   currencies: IShopCurrency[];

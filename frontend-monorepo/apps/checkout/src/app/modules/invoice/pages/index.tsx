@@ -6,16 +6,15 @@ import {
   initialInvoice,
   listTabsInvoice,
   TYPE_CURRENCIES,
-} from '@checkout/app/modules/invoice/core/constant';
-import OrderDetail from '@checkout/app/modules/invoice/core/components/OrderDetail';
+} from '@checkout/core/constant';
+import OrderDetail from '@checkout/core/components/OrderDetail';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import Container from '@mui/material/Container';
-import { InvoiceMain } from '@checkout/app/modules/invoice/core/styled';
-import CoinCardList from '@checkout/app/modules/invoice/core/components/CoinCardList';
-import Search from '@checkout/app/modules/invoice/core/components/Search';
+import { InvoiceMain,InvoiceContainer } from '@checkout/core/style';
+import CoinCardList from '@checkout/core/components/CoinCardList';
+import Search from '@checkout/core/components/Search';
 import { InvoiceHeader } from '@checkout/app/styled';
-import { ZionMain } from '../core/styled';
 import { useMutation } from '@tanstack/react-query';
 import { invoiceApi } from '@checkout/app/modules/invoice/core/service';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -23,7 +22,7 @@ import {
   IInvoiceDto,
   PaymentInfoType,
   IShopCurrency,
-} from '@checkout/app/modules/invoice/core/model';
+} from '@checkout/core/models';
 import { PaymentContext } from '@checkout/core/context/Payment';
 
 import _ from 'lodash';
@@ -33,7 +32,6 @@ import { LoadingContext } from '@checkout/core/context/Loading';
 
 const Invoice = () => {
   // ------------------------- variables --------------------------------
-  const { t } = useTranslation();
   const [url, setUrl] = useState<string>('');
   const { id } = useParams();
   const [invoice, setInvoice] = useState<IInvoiceDto>(initialInvoice);
@@ -129,7 +127,7 @@ const Invoice = () => {
       );
   }, [id]);
   return (
-    <ZionMain>
+    <InvoiceContainer>
       <InvoiceHeader>
         <Typography variant={'xxLargeMedium'} sx={{ fontWeight: 600 }}>
           DB Zion
@@ -163,7 +161,7 @@ const Invoice = () => {
         </InvoiceMain>
       </Container>
       <Footer />
-    </ZionMain>
+    </InvoiceContainer>
   );
 };
 
