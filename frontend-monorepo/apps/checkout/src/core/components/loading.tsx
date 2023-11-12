@@ -1,5 +1,6 @@
 import React from 'react';
-import { Backdrop, CircularProgress } from '@mui/material';
+import {ThreeDots} from 'react-loader-spinner';
+import Backdrop from '@mui/material/Backdrop';
 
 interface LoadingProps {
   open: boolean;
@@ -8,10 +9,18 @@ interface LoadingProps {
 const Loading: React.FC<LoadingProps> = ({ open }) => {
   return (
     <Backdrop
-      sx={{ color: '#fff', zIndex: (theme) => theme.zIndex.drawer + 1 }}
+      sx={{ background: '#fff', zIndex: (theme) => theme.zIndex.drawer + 1 }}
       open={open}
     >
-      <CircularProgress color="inherit" />
+      <ThreeDots
+        height="80"
+        width="80"
+        radius="9"
+        color="#4fa94d"
+        ariaLabel="three-dots-loading"
+        wrapperStyle={{}}
+        visible
+      />
     </Backdrop>
   );
 };

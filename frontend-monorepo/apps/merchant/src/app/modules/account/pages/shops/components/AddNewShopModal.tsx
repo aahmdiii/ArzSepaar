@@ -17,13 +17,14 @@ import {useTranslation} from 'react-i18next';
 export interface IAddNewShopModal {
   isOpen: boolean,
   setIsOpen: () => void,
-  createShop: () => void,
+  createShop: (name: string, password: string) => void,
 }
 
 const AddNewShopModal:FC<IAddNewShopModal> = ({ setIsOpen, isOpen, createShop }) => {
   const { t } = useTranslation();
   const [showPassword, setShowPassword] = useState(false);
-
+  const [ password, setPassword ] = useState('');
+  const [ name, setName ] = useState('');
   const handleClickShowPassword = () => setShowPassword((show) => !show);
   const handleMouseDownPassword = (event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
@@ -40,12 +41,16 @@ const AddNewShopModal:FC<IAddNewShopModal> = ({ setIsOpen, isOpen, createShop })
             <Typography color="GrayText">{t('account.shops.descriptionModal')}</Typography>
           </Box>
           <Box>
-            <TextField placeholder={t('global.shopName')} />
+            <TextField
+              onChange={(event) => setName(event.target.value)}
+              placeholder={t('global.shopName')}
+            />
             <FormControl sx={{ mt: 1, width: '100%' }}>
               <InputBase
                 sx={{ padding: 1, borderRadius: 1, backgroundColor: '#f3f4f6' }}
                 type={showPassword ? 'text' : 'password'}
                 placeholder={t('global.yourCurrentPassword')}
+                onChange={(event) => setPassword(event.target.value)}
                 endAdornment={
                   <InputAdornment position="end">
                     <IconButton
@@ -67,7 +72,7 @@ const AddNewShopModal:FC<IAddNewShopModal> = ({ setIsOpen, isOpen, createShop })
               />
             </FormControl>
           </Box>
-          <Button variant="contained" onClick={createShop}>
+          <Button variant="contained" onClick={() => createShop(name, password)}>
             {t('account.shops.createShop')}
           </Button>
         </Box>

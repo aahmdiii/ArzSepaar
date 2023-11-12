@@ -1,20 +1,21 @@
-import React, { FC, useEffect, useState } from 'react';
+import React, {FC, useEffect, useState} from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import SvgIcon from '@mui/material/SvgIcon';
 import ArrowLeft from '@new-zion/assets/svg/chevron-double-left.svg';
 import ArrowRight from '@new-zion/assets/svg/chevron-double-right.svg';
-import { HeaderMenu } from './HeaderMenu';
+import {HeaderMenu} from './HeaderMenu';
 import IconClose from '@new-zion/assets/svg/close-menu.svg';
-import { UserShopSelect } from './UserShopSelect';
+import {UserShopSelect} from './UserShopSelect';
 import ShopIcon from '@new-zion/assets/png/shop-icon.png';
-import { SidebarContent } from './core/style/styled';
-import { LanguageMenu } from './LanguageMenu';
+import {SidebarContent} from './core/style/styled';
+import {LanguageMenu} from './LanguageMenu';
 import LogoutIcon from '@new-zion/assets/svg/logout-outline.svg';
 import SidebarMenuItem from './SidebarMenuItem';
 import {useTranslation} from 'react-i18next';
 import {useNavigate} from 'react-router-dom';
 import {INavItem} from './core/model/model';
+import {useShopContext} from '@merchant/core/context/ShopProvider';
 
 
 export interface ISidebar {
@@ -22,10 +23,11 @@ export interface ISidebar {
   sidebarTop: INavItem[],
 }
 const Sidebar:FC<ISidebar> = ({ sidebarBottom, sidebarTop }) => {
+  const { currentShop } = useShopContext()
   const history = useNavigate();
   const { t } = useTranslation();
   const shop = {
-    title: 'Shop Example',
+    title: currentShop?.name as string,
     img: ShopIcon,
   };
   const [isOpenSidebar, setIsOpenSidebar] = useState<boolean>(false);

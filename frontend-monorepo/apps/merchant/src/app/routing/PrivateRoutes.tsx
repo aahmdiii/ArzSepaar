@@ -4,6 +4,7 @@ import Box from '@mui/material/Box';
 import {WithChildren} from '../../core/models';
 import {IShopInformation} from '@merchant/core/models/dto';
 import {useShopContext} from '@merchant/core/context/ShopProvider';
+import Loading from '@checkout/core/components/loading';
 
 export const Shop = createContext<IShopInformation | undefined>(undefined);
 export const AllShops = createContext<IShopInformation[] | undefined>(
@@ -28,8 +29,8 @@ function PrivateRoutes () {
     () => import('../modules/analytics/AnalyticsRoutes')
   );
   const { currentShop } = useShopContext();
-  if (!currentShop) {
-    return <Loading />;
+  if (currentShop === undefined) {
+    return <Loading open={true} />;
   }
   return (
     <Routes>
@@ -108,12 +109,8 @@ function PrivateRoutes () {
   );
 }
 
-function Loading () {
-  return <Box>loading....</Box>;
-}
-
 const SuspensedView: FC<WithChildren> = ({ children }) => (
-  <Suspense fallback={<Loading />}>{children}</Suspense>
+  <Suspense fallback={<Loading open={true} />}>{children}</Suspense>
 );
 
 export { PrivateRoutes };

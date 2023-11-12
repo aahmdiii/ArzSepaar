@@ -9,7 +9,7 @@ export interface IUpdateShop {
     underpaid_threshold?: string,
     overpaid_threshold?: string,
     auto_convert_currency?: string,
-    auto_convert?: boolean
+    auto_convert?: boolean,
   }
 }
 

@@ -67,3 +67,18 @@ export interface ICurrenciesItem {
   fee_paid_by_user: boolean,
   id: string
 }
+
+export type CreateWithPassword = {
+  payload: {
+  name: string,
+  password: string
+  }
+}
+
+export interface IUpdateShop {
+  id: string
+  payload: {
+    active?: boolean,
+    password: string
+  }
+}
