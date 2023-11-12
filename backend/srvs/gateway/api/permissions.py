@@ -75,7 +75,11 @@ class ShopPermission(BasePermission):
     def has_permission(self, request: Request, view: APIView) -> bool:
         user = request.user
 
-        if view.action in ("list", None):
+        if view.action in (
+                "list",
+                "create_with_password",
+                None,
+        ):
             return True
 
         shop_id = view.kwargs.get("pk")
