@@ -849,6 +849,7 @@ class SelfShopViewSet(
         methods=["get"],
         detail=True,
         url_path="total-deposits-summary",
+        serializer_class=SelfShopTotalInvoicesDigestSerializer,
     )
     def total_deposits_summary(self, request: Request, pk=None) -> Response:
         _ = request
