@@ -3,7 +3,7 @@ from backend.libs.networks.http import HTTPError
 from backend.libs.networks.rest import Rest
 
 
-class CoinMarketCapError(Exception):
+class PriceNotFoundError(Exception):
     pass
 
 
@@ -24,17 +24,14 @@ class CoinMarketCapAdapter:
         if currency == "USDT":
             return 1 * (10 ** self.price_decimals)
 
-        try:
-            currency_with_price = self.rest.get(
-                url="/v2/tools/price-conversion",
-                query_params={
-                    "symbol": currency,
-                    "amount": 1,
-                    "convert": "USDT",
-                },
-            )
-        except HTTPError as e:
-            raise CoinMarketCapError(str(e)) from e
+        currency_with_price = self.rest.get(
+            url="/v2/tools/price-conversion",
+            query_params={
+                "symbol": currency,
+                "amount": 1,
+                "convert": "USDT",
+            },
+        )
 
         price_ = None
         for data in currency_with_price["data"]:
@@ -43,7 +40,6 @@ class CoinMarketCapAdapter:
                 price_ = currency_["price"]
 
         if not price_:
-            # TODO: raise a custom error
-            raise Exception("Price not found")
+            raise PriceNotFoundError("Price not found")
 
         return int(price_ * (10 ** self.price_decimals))
