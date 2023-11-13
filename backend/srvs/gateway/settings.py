@@ -280,6 +280,8 @@ API = {
     "MAX_NUM_SHOPS": env.int("MAX_NUM_SHOPS", 10),
     "OTP_REQUIRED": env.bool("OTP_REQUIRED", True),
     "IP_REQUIRED": env.bool("IP_REQUIRED", True),
+    "LIVE_COIN_WATCH_API_URL": env.str("LIVE_COIN_WATCH_API_URL", "https://api.livecoinwatch.com/"),
+    "LIVE_COIN_WATCH_API_KEY": env.str("LIVE_COIN_WATCH_API_KEY"),
 }
 
 AUTH = {

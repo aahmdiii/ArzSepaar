@@ -5,6 +5,7 @@ python_sources(
         "backend/srvs/gateway/api/fixtures",
         "backend/srvs/gateway/api/management/commands",
         "backend/libs/rabbit",
+        "backend/libs/livecoinwatch",
         "backend/clients/binance",
         "backend/clients/extractor",
     ],

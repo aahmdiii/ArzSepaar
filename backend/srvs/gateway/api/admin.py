@@ -729,6 +729,9 @@ class TransactionAdmin(admin.ModelAdmin):
     list_filter = ("currency", "type")
     search_fields = ("sender", "receiver", "transaction_hash")
     ordering = ("-created_at",)
+    actions = [
+        "extract_price",
+    ]
 
     def transaction_request_link(self, obj):
         if hasattr(obj.transaction_request, "payment"):
@@ -747,6 +750,14 @@ class TransactionAdmin(admin.ModelAdmin):
 
     transaction_request_link.allow_tags = True
     transaction_request_link.short_description = "Transaction Request"
+
+    @admin.action(description="Extract price")
+    def extract_price(self, request, queryset):
+        for transaction in queryset:
+            try:
+                transaction.extract_price
+            except Exception as e:
+                messages.error(request, str(e))
 
 
 @admin.register(Currency)
@@ -860,4 +871,4 @@ class WalletAdmin(admin.ModelAdmin):
         "read_at",
     )
     search_fields = ("address", "memo")
-    list_filter = ("network","read_at")
+    list_filter = ("network", "read_at")

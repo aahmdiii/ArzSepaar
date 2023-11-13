@@ -70,6 +70,7 @@ from view_table.models import ViewTable
 from backend.clients.binance import AsyncBinanceClient, BinanceClient
 from backend.clients.blockchain import AsyncBlockchainClient, BlockchainClient
 from backend.clients.extractor import AsyncExtractorClient
+from backend.libs.livecoinwatch import LiveCoinWatchAdapter
 from backend.srvs.gateway.api.exceptions import (
     AlreadyAccepted,
     ConversionAlreadyAccepted,
@@ -99,6 +100,8 @@ from backend.srvs.gateway.api.settings import (
     CRYPTO_DECIMAL_PLACES,
     CRYPTO_MAX_DIGITS,
     INVOICE_EXPIRATION,
+    LIVE_COIN_WATCH_API_KEY,
+    LIVE_COIN_WATCH_API_URL,
     MAX_NUM_SHOPS,
     MIN_BANK_DEPOSIT_AMOUNT,
     MIN_CONVERTABLE_AMOUNT,
@@ -130,6 +133,11 @@ AFFILIATION_REWARD_RATE = {
     2: Decimal(0.09),
     3: Decimal(0.01),
 }
+live_coin_watch = LiveCoinWatchAdapter(
+    api_url=LIVE_COIN_WATCH_API_URL,
+    api_key=LIVE_COIN_WATCH_API_KEY,
+    price_decimals=PRICE_DECIMALS,
+)
 
 
 # endregion
@@ -666,8 +674,8 @@ class Network(BaseAbstractModel):
     @property
     def wallet_count(self):
         count = Wallet.objects.filter(
-                    network=self,
-                ).order_by("read_at").count()
+            network=self,
+        ).order_by("read_at").count()
         return count
 
     @property
@@ -711,6 +719,9 @@ class Coin(BaseAbstractModel):
     @property
     def standard_price(self) -> float:
         return self.price / 10 ** PRICE_DECIMALS
+
+    def get_price_history(self, time: int) -> int:
+        return live_coin_watch.get_currency_price_history(self.code, time)
 
 
 class Currency(BaseAbstractModel):
@@ -2034,20 +2045,20 @@ class Payment(TransactionRequest):
                 type=Transaction.Type.DEPOSIT).last()
             if not last_deposit:
                 return 0
-            delegate:Transaction = self.transactions.get(
+            delegate: Transaction = self.transactions.get(
                 type=Transaction.Type.DELEGATE,
                 block_date__gt=last_deposit.block_date,
             )
             delegate_fee = delegate.fee or 0
 
-            reclaim:Transaction = self.transactions.get(
+            reclaim: Transaction = self.transactions.get(
                 type=Transaction.Type.RECLAIM,
                 block_date__gt=last_deposit.block_date,
             )
             reclaim_fee = reclaim.fee or 0
             native_coin_price = reclaim.price or currency.network.native_coin.price
 
-            collect:Transaction = self.transactions.get(
+            collect: Transaction = self.transactions.get(
                 type=Transaction.Type.COLLECT,
                 block_date__gt=last_deposit.block_date,
             )
@@ -2981,42 +2992,45 @@ class Transaction(BaseAbstractModel):
         return 0
 
     def save(self, *args, **kwargs):
-        self.price = self.currency.coin.price
+        if self._state.adding:
+            self.price = self.currency.coin.price
 
-        if not hasattr(self, "transaction_request"):
-            address = None
-            if self.type in (self.Type.DEPOSIT, self.Type.DELEGATE):
-                address = self.receiver
-            elif self.type in (self.Type.COLLECT, self.Type.RECLAIM):
-                address = self.sender
+            if not hasattr(self, "transaction_request"):
+                address = None
+                if self.type in (self.Type.DEPOSIT, self.Type.DELEGATE):
+                    address = self.receiver
+                elif self.type in (self.Type.COLLECT, self.Type.RECLAIM):
+                    address = self.sender
 
-            payment = get_object_or_404(
-                Payment,
-                wallet__address=address,
-            )
-            self.transaction_request = payment
+                payment = get_object_or_404(
+                    Payment,
+                    wallet__address=address,
+                )
+                self.transaction_request = payment
 
-        if self.type == self.Type.MANUAL_COLLECT:
-            payment: Payment = self.transaction_request
+            if self.type == self.Type.MANUAL_COLLECT:
+                payment: Payment = self.transaction_request
 
-            if payment.currency != self.currency:
-                raise InvalidCurrency
+                if payment.currency != self.currency:
+                    raise InvalidCurrency
 
-            if payment.transactions.filter(type=self.Type.DEPOSIT).exists():
-                raise MultipleDeposit
+                if payment.transactions.filter(type=self.Type.DEPOSIT).exists():
+                    raise MultipleDeposit
 
-            if self.dust:
-                raise DustTransaction
+                if self.dust:
+                    raise DustTransaction
 
-            super().save(*args, **kwargs)
-            payment.save()
-        elif self.type == self.Type.DEPOSIT:
-            if self.dust:
-                raise DustTransaction
+                super().save(*args, **kwargs)
+                payment.save()
+            elif self.type == self.Type.DEPOSIT:
+                if self.dust:
+                    raise DustTransaction
 
-            super().save(*args, **kwargs)
+                super().save(*args, **kwargs)
 
-            self.transaction_request.save()
+                self.transaction_request.save()
+            else:
+                super().save(*args, **kwargs)
         else:
             super().save(*args, **kwargs)
 
@@ -3048,6 +3062,12 @@ class Transaction(BaseAbstractModel):
 
     def __str__(self):
         return str(self.id)
+
+    @property
+    def extract_price(self):
+        time = int(self.block_date.timestamp() * 1000)
+        self.price = self.currency.coin.get_price_history(time)
+        self.save()
 
 
 class Block(BaseAbstractModel):
