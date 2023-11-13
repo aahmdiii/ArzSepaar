@@ -1,5 +1,5 @@
 import React, { createContext, ReactNode, useState } from 'react';
-import { PaymentInfoType } from '@checkout/app/modules/invoice/core/model';
+import {PaymentInfoType} from '@checkout/core/models';
 
 const initialPaymentInfo: PaymentInfoType = {
   address: '',

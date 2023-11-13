@@ -1,8 +1,6 @@
-import { styled } from '@mui/material/styles';
+import {styled} from '@mui/material/styles';
 import Box from '@mui/material/Box';
-import { styled } from '@mui/material/styles';
-import Box from '@mui/material/Box';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import {ZionColor} from '@mui/material/styles/createPalette';
 import Stack from '@mui/material/Stack';
 
 export const ZionMain = styled(Box)(({ theme }) => ({

@@ -1,8 +1,5 @@
 import apiService from '../../../../core/services';
-import {
-  GeneratePaymentParam,
-  InvoiceParam,
-} from '@checkout/app/modules/invoice/core/model';
+import {GeneratePaymentParam, InvoiceParam} from '@checkout/core/models';
 
 export const GET_INVOICE = (id: string) => `invoices/${id}/`;
 export const GENERATE_PAYMENT = (id: string) =>
@@ -13,5 +10,5 @@ export const invoiceApi = {
 
   generatePayment: ({ id, data }: GeneratePaymentParam) =>
     apiService.post(GENERATE_PAYMENT(id), data),
-  
+
 };

@@ -1,7 +1,4 @@
-import {
-  IInvoiceDto,
-  InvoiceTabType,
-} from '@checkout/app/modules/invoice/core/model';
+import {IInvoiceDto, InvoiceTabType} from '@checkout/core/models';
 
 export enum TYPE_CURRENCIES {
   POPULAR = 'currency_popular',

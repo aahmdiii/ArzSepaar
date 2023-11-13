@@ -26,6 +26,7 @@ const SectionOne: FC<Props> = ({ qrCode, expiryDate }) => {
         sx={{ display: { lg: 'none' } }}
       >
         <Box>
+          {/* @ts-ignore*/}
           <Timer
             expiryDate={expiryDate}
           />
