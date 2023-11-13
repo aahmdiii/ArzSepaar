@@ -38,3 +38,8 @@ export interface StylePropsUserShop extends BoxProps {
   ismoreone: string;
   isminisidebar: string;
 }
+
+export interface IShopListDefault {
+  name: string,
+  id: string
+}

@@ -1,10 +1,9 @@
 import {createContext, FC, lazy, Suspense} from 'react';
 import {Navigate, Route, Routes} from 'react-router-dom';
-import Box from '@mui/material/Box';
 import {WithChildren} from '../../core/models';
 import {IShopInformation} from '@merchant/core/models/dto';
 import {useShopContext} from '@merchant/core/context/ShopProvider';
-import Loading from '@checkout/core/components/loading';
+import Loading from '@merchant/core/components/Loading';
 
 export const Shop = createContext<IShopInformation | undefined>(undefined);
 export const AllShops = createContext<IShopInformation[] | undefined>(
