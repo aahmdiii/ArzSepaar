@@ -175,6 +175,7 @@ from backend.srvs.gateway.api.serializers import (
 from backend.srvs.gateway.api.settings import (
     COIN_MARKET_CAP_API_URL,
     COIN_MARKET_CAP_SECRET_KEY,
+    PRICE_DECIMALS,
     RABBIT_URL,
     WITHDRAW_RABBIT_QUEUE,
 )
@@ -189,8 +190,9 @@ withdraw_queue = RabbitAdapter(
     queue=WITHDRAW_RABBIT_QUEUE,
 )
 coin_market_cap = CoinMarketCapAdapter(
-    coin_market_cap_api_url=COIN_MARKET_CAP_API_URL,
-    coin_market_cap_secret_key=COIN_MARKET_CAP_SECRET_KEY,
+    api_url=COIN_MARKET_CAP_API_URL,
+    secret_key=COIN_MARKET_CAP_SECRET_KEY,
+    price_decimals=PRICE_DECIMALS,
 )
 
 

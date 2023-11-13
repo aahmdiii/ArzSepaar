@@ -1,5 +1,4 @@
 
-from backend.libs.networks.http import HTTPError
 from backend.libs.networks.rest import Rest
 
 
@@ -10,13 +9,13 @@ class PriceNotFoundError(Exception):
 class CoinMarketCapAdapter:
     def __init__(
         self,
-        coin_market_cap_api_url: str,
-        coin_market_cap_secret_key: str,
-        price_decimals=10,
+        api_url: str,
+        secret_key: str,
+        price_decimals: int,
     ) -> None:
         self.rest = Rest(
-            base_url=coin_market_cap_api_url,
-            headers={"X-CMC_PRO_API_KEY": coin_market_cap_secret_key},
+            base_url=api_url,
+            headers={"X-CMC_PRO_API_KEY": secret_key},
         )
         self.price_decimals = price_decimals
 
