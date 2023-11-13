@@ -2518,11 +2518,12 @@ class Withdrawal(TransactionRequest):
         )
 
         if is_adding_shop_withdrawal:
-            balance: Decimal
             if self.type in (self.Type.WITHDRAW, self.Type.MASS_WITHDRAWAL):
-                balance = self.preliminary_transaction.shop.balance(self.currency)
+                if self.amount > self.preliminary_transaction.shop.balance(self.currency):
+                    raise InsufficientBalance(f"insufficient balance for {self.currency.name}")
             elif self.type == self.Type.AFFILIATE_WITHDRAW:
-                balance = self.preliminary_transaction.shop.affiliate_balance()
+                if self.amount > self.preliminary_transaction.shop.affiliate_balance():
+                    raise InsufficientBalance("insufficient Affiliation balance")
             else:
                 raise ValueError("invalid type")
             self.fee = self.calculated_fee * 2
@@ -2530,9 +2531,6 @@ class Withdrawal(TransactionRequest):
 
             if (self.fee + self.commission) >= self.amount:
                 raise DustTransaction
-
-            if self.amount > balance:
-                raise InsufficientBalance(f"insufficient balance for {self.currency.coin.name}")
 
             self.status = TransactionRequest.Status.ACCEPTING
 

@@ -1715,7 +1715,7 @@ class SelfBaseWithdrawalSerializer(BaseSerializer):
         source="standard_amount",
         required=True,
     )
-    currency: CharField = CharField(source="currency.name", default="USDTTRC20")
+    currency: CharField = CharField(source="currency.name")
     address: CharField = CharField(
         max_length=100,
         required=True,
@@ -1751,7 +1751,6 @@ class SelfBaseWithdrawalSerializer(BaseSerializer):
             "reference",
             "currency",
             "amount",
-            "standard_amount",
             "address",
             "status",
             "note",
@@ -1760,9 +1759,12 @@ class SelfBaseWithdrawalSerializer(BaseSerializer):
         ]
 
 
-class SelfWithdrawalSerializer(SelfBaseWithdrawalSerializer):
+class SelfWithdrawalSerializer(SelfBaseWithdrawalSerializer, WithOTPSerializer):
     class Meta(SelfBaseWithdrawalSerializer.Meta):
-        pass
+        fields = [
+            *SelfBaseWithdrawalSerializer.Meta.fields,
+            *WithOTPSerializer.Meta.fields,
+        ]
 
     def create(self, validated_data):
         shop_pk = self.context["view"].kwargs.get("shop_pk")
@@ -1781,9 +1783,14 @@ class SelfWithdrawalSerializer(SelfBaseWithdrawalSerializer):
         return super().create(validated_data)
 
 
-class SelfAffiliateWithdrawalSerializer(SelfBaseWithdrawalSerializer):
+class SelfAffiliateWithdrawalSerializer(SelfBaseWithdrawalSerializer, WithOTPSerializer):
+    currency: CharField = CharField(source="currency.name", read_only=True)
+
     class Meta(SelfBaseWithdrawalSerializer.Meta):
-        pass
+        fields = [
+            *SelfBaseWithdrawalSerializer.Meta.fields,
+            *WithOTPSerializer.Meta.fields,
+        ]
 
     def create(self, validated_data):
         shop_pk = self.context["view"].kwargs.get("shop_pk")
@@ -1800,7 +1807,7 @@ class SelfAffiliateWithdrawalSerializer(SelfBaseWithdrawalSerializer):
 
 
 class SelfMassWithdrawalSerializer(WithOTPSerializer, BaseSerializer):
-    withdrawals: SelfWithdrawalSerializer = SelfWithdrawalSerializer(many=True)
+    withdrawals: SelfBaseWithdrawalSerializer = SelfBaseWithdrawalSerializer(many=True)
     shop: UUIDField = UUIDField(read_only=True)
     reference: CharField = CharField(read_only=True)
 
