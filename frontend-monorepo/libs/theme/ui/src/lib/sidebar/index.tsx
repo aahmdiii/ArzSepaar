@@ -18,7 +18,7 @@ import {INavItem} from './core/model/model';
 export interface ISidebar {
   sidebarBottom?: INavItem[],
   sidebarTop: INavItem[],
-  isShowWidget: boolean,
+  isShowWidget?: boolean,
   onActionWidget?: (event: boolean) => void,
   shopName?: string,
 }
