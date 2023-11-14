@@ -13,7 +13,7 @@ docker_image(
     extra_build_args=[
         "VITE_BASE_URL=https://dev-zion-api.devastation.ru/",
         "VITE_APP_AUTH=https://dev-zion-auth.devastation.ru/",
-        "VITE_APP_CHECKOUT=https://checkout.zion.ae/invoice/",
+        "VITE_APP_CHECKOUT=https://dev-zion-checkout.devastation.ru/invoice/",
         "APP_NAME=merchant",
     ],
     dependencies=[
@@ -34,6 +34,26 @@ docker_image(
         "VITE_BASE_URL=https://dev-zion-support-api.devastation.ru/",
         "VITE_APP_AUTH=https://dev-zion-auth.devastation.ru/",
         "APP_NAME=support",
+    ],
+    dependencies=[
+        "//nginx",
+        ":files",
+    ],
+)
+
+
+
+
+docker_image(
+    name="checkout-digitalocean-dev",
+    repository="registry.digitalocean.com/zion-registry/checkout-frontend",
+    image_tags=[
+        "dev-latest",
+        "dev-{build_args.CI_IMAGE_TAG}",
+    ],
+    extra_build_args=[
+        "VITE_BASE_URL=https://dev-zion-public-api.devastation.ru/",
+        "APP_NAME=checkout",
     ],
     dependencies=[
         "//nginx",

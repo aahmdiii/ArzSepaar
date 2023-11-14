@@ -81,6 +81,11 @@ services:
     image: ${REGISTRY_URL}/support-frontend:${DEV_IMAGE_TAG}
     ports:
       - "127.0.0.1:9002:80"
+  checkout-frontend:
+    <<: *common
+    image: ${REGISTRY_URL}/checkout-frontend:${DEV_IMAGE_TAG}
+    ports:
+      - "127.0.0.1:9003:80"
   static-api:
     <<: *common
     image: ${REGISTRY_URL}/static-api:${DEV_IMAGE_TAG}
