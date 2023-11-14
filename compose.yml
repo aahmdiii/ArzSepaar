@@ -270,6 +270,8 @@ services:
       - STATIC_URL=${STATIC_URL}
       - LOGIN_URL=${LOGIN_URL}
       - GATEWAY_TYPE=SELF
+      - IP_REQUIRED=${IP_REQUIRED}
+      - OTP_REQUIRED=${OTP_REQUIRED}
   gateway-support:
     <<: *gateway
     ports:
@@ -313,6 +315,8 @@ services:
       - STATIC_URL=${STATIC_URL}
       - LOGIN_URL=${LOGIN_URL}
       - GATEWAY_TYPE=SUPPORT
+      - IP_REQUIRED=${IP_REQUIRED}
+      - OTP_REQUIRED=${OTP_REQUIRED}
   gateway-admin:
     <<: *gateway
     ports:
