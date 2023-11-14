@@ -2444,9 +2444,10 @@ class Payment(TransactionRequest):
             ):
                 fee = self.fee
                 commission = self.commission
-                if transactions.count() > 1:
-                    fee += self.real_fee
-                    commission += self.commission
+                transaction_count = transactions.count()
+                if transaction_count > 1:
+                    fee += self.real_fee * transaction_count - 1
+                    commission += self.commission * transaction_count - 1
                 amount = (deposits_total_amount - (fee + commission)) - internal_transaction_total_amount
                 InternalTransaction.add_deposit(
                     amount=amount,
@@ -3340,7 +3341,7 @@ class InternalTransaction(BaseAbstractModel):
             return
 
         internal_transaction: QuerySet[InternalTransaction] = InternalTransaction.objects.get(
-            transaction_request=transaction_request
+            transaction_request=transaction_request,
         )
         internal_transaction.delete()
 
