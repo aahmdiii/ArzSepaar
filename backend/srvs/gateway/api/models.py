@@ -3228,6 +3228,7 @@ class InternalTransaction(BaseAbstractModel):
         transaction_request: TransactionRequest = None,
     ):
         input_tx: InternalTransaction = InternalTransaction(
+            created_at=transaction_request.created_at,
             amount=amount,
             type=InternalTransaction.Type.Deposit,
             shop=shop,
