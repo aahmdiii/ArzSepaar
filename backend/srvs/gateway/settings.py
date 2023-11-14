@@ -214,6 +214,9 @@ ACCOUNT_PREVENT_ENUMERATION = False
 ACCOUNT_EMAIL_CONFIRMATION_EXPIRE_DAYS = 1 / 12  # 2 hour
 
 ACCOUNT_ADAPTER = "allauth_2fa.adapter.OTPAdapter"
+ACCOUNT_FORMS = {
+    "login": "backend.srvs.gateway.auth.forms.UserLoginForm",
+}
 
 LOGIN_URL = env.str("LOGIN_URL", "/login/")
 SIGNUP_URL = env.str("SIGNUP_URL", "/signup/")
