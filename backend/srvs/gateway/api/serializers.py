@@ -2025,6 +2025,8 @@ class SelfMemberSerializer(BaseSerializer):
 
 class SelfDonationLinkSerializer(BaseSerializer):
     shop: UUIDField = UUIDField(read_only=True)
+    visited_count: IntegerField = IntegerField(read_only=True)
+    transactions_count: IntegerField = IntegerField(read_only=True)
 
     class Meta:
         model = DonationLink
@@ -2040,6 +2042,8 @@ class SelfDonationLinkSerializer(BaseSerializer):
             "show_name",
             "require_social_link",
             "show_social_link",
+            "visited_count",
+            "transactions_count",
         ]
 
     def create(self, validated_data):

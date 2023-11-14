@@ -1535,6 +1535,11 @@ class DonationLink(PreliminaryTransaction):
 
     require_social_link: BooleanField[bool] = BooleanField()
     show_social_link: BooleanField[bool] = BooleanField()
+    visited_count: IntegerField = IntegerField(default=0)
+
+    @property
+    def transactions_count(self):
+        return Transaction.objects.filter(transaction_request__preliminary_transaction=self).count()
 
     def save(self, *args, **kwargs):
         if self.require_email:

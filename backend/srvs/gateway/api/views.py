@@ -685,6 +685,12 @@ class PublicDonationLinkViewSet(RetrieveModelMixin, GenericViewSet):
     serializer_class = PublicDonationLinkSerializer
     lookup_field = "slug"
 
+    def retrieve(self, request, *args, **kwargs):
+        donation_link: DonationLink = self.get_object()
+        donation_link.visited_count += 1
+        donation_link.save()
+        return super().retrieve(request, args, kwargs)
+
     @action(
         methods=["post"],
         detail=True,
