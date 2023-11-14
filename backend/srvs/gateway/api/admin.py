@@ -616,7 +616,11 @@ class WithdrawalAdmin(admin.ModelAdmin):
             return
 
         withdraw: Withdrawal = queryset.first()
-        if withdraw.type != Withdrawal.Type.WITHDRAW:
+        if withdraw.type not in (
+            Withdrawal.Type.WITHDRAW,
+            Withdrawal.Type.AFFILIATE_WITHDRAW,
+            Withdrawal.Type.MASS_WITHDRAWAL,
+        ):
             messages.error(request, "Invalid type")
             return
 

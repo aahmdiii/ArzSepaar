@@ -2573,7 +2573,7 @@ class Withdrawal(TransactionRequest):
 
         self.rejected_at = timezone.now()
         self.save()
-        InternalTransaction.add_fake_deposit(
+        InternalTransaction.remove_initial_withdrawal(
             shop=self.preliminary_transaction.shop,
             transaction_request=self,
         )
@@ -2880,7 +2880,7 @@ class Conversion(TransactionRequest):
     def cancel(self):
         self.rejected_at = timezone.now()
         self.save()
-        InternalTransaction.add_fake_deposit(
+        InternalTransaction.remove_initial_withdrawal(
             shop=self.preliminary_transaction.shop,
             transaction_request=self,
         )
@@ -3327,18 +3327,17 @@ class InternalTransaction(BaseAbstractModel):
         internal_tx.save()
 
     @staticmethod
-    def add_fake_deposit(
+    def remove_initial_withdrawal(
         shop: Shop,
         transaction_request: TransactionRequest,
     ):
-        input_tx: InternalTransaction = InternalTransaction(
-            amount=transaction_request.amount,
-            type=InternalTransaction.Type.Deposit,
-            shop=shop,
-            currency=transaction_request.currency,
-            transaction_request=transaction_request,
+        if transaction_request.confirmed_at is not None:
+            return
+
+        internal_transaction: QuerySet[InternalTransaction] = InternalTransaction.objects.get(
+            transaction_request=transaction_request
         )
-        input_tx.save()
+        internal_transaction.delete()
 
     @staticmethod
     def annotate_estimated_value(
