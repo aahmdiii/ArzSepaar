@@ -22,6 +22,8 @@ ENV EMAIL_HOST=xxx
 ENV EMAIL_HOST_USER=xxx
 ENV EMAIL_HOST_PASSWORD=xxx
 ENV EMAIL_PORT=123
+ENV LIVE_COIN_WATCH_API_KEY=xxx
+ENV LIVE_COIN_WATCH_API_URL=xxx
 
 # extract static files
 RUN /bin/manage.pex collectstatic --noinput
