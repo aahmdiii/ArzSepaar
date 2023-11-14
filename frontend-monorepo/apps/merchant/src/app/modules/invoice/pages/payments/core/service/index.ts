@@ -9,5 +9,5 @@ export const payment = {
     apiService.get(SHOP_URL + id + '/shops-currencies/?ordering=-created_at/'),
 
   useGenerateInvoice: ({ id, payload }: Generate) =>
-    apiService.post(SHOP_URL + id + '/generate-invoice/', payload),
+    apiService.post(SHOP_URL + id + '/invoices/', payload),
 };

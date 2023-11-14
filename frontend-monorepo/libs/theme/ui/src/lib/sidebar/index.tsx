@@ -7,7 +7,6 @@ import ArrowRight from '@new-zion/assets/svg/chevron-double-right.svg';
 import {HeaderMenu} from './HeaderMenu';
 import IconClose from '@new-zion/assets/svg/close-menu.svg';
 import {UserShopSelect} from './UserShopSelect';
-import ShopIcon from '@new-zion/assets/png/shop-icon.png';
 import {SidebarContent} from './core/style/styled';
 import {LanguageMenu} from './LanguageMenu';
 import LogoutIcon from '@new-zion/assets/svg/logout-outline.svg';
@@ -15,22 +14,24 @@ import SidebarMenuItem from './SidebarMenuItem';
 import {useTranslation} from 'react-i18next';
 import {useNavigate} from 'react-router-dom';
 import {INavItem} from './core/model/model';
-import {useShopContext} from '@merchant/core/context/ShopProvider';
-
 
 export interface ISidebar {
   sidebarBottom?: INavItem[],
   sidebarTop: INavItem[],
+  isShowWidget: boolean,
+  onActionWidget?: (event: boolean) => void,
+  shopName?: string,
 }
-const Sidebar:FC<ISidebar> = ({ sidebarBottom, sidebarTop }) => {
-  const { currentShop } = useShopContext()
+
+const Sidebar:FC<ISidebar> = ({
+  sidebarBottom,
+  sidebarTop,
+  isShowWidget = false,
+  onActionWidget,
+  shopName
+}) => {
   const history = useNavigate();
-  const { t } = useTranslation();
-  const shop = {
-    title: currentShop?.name as string,
-    img: ShopIcon,
-  };
-  const [isOpenSidebar, setIsOpenSidebar] = useState<boolean>(false);
+  const { t } = useTranslation();const [isOpenSidebar, setIsOpenSidebar] = useState<boolean>(false);
   const [isMiniSidebar, setIsMiniSidebar] = useState<boolean>(false);
   const openNavbar = () => {
     setIsOpenSidebar(!isOpenSidebar);
@@ -73,13 +74,20 @@ const Sidebar:FC<ISidebar> = ({ sidebarBottom, sidebarTop }) => {
         <Box>
           {sidebarBottom && (
             <Box paddingLeft={3} paddingRight={0}>
-              <Box paddingTop={2} paddingLeft={0} paddingRight={3}>
-                <UserShopSelect
-                  shopSelectData={shop}
-                  isShow={isMiniSidebar}
-                  isMoreOne={true}
-                />
-              </Box>
+              {isShowWidget && onActionWidget !== undefined &&
+                <Box
+                  paddingTop={2}
+                  paddingLeft={0}
+                  paddingRight={3}
+                  onClick={() => onActionWidget(false)}
+                >
+                  <UserShopSelect
+                    shopName={shopName as string}
+                    isShow={isMiniSidebar}
+                    isMoreOne={true}
+                  />
+                </Box>
+              }
               <Box paddingTop={3}>
                 <SidebarMenuItem menuItem={sidebarBottom} />
               </Box>

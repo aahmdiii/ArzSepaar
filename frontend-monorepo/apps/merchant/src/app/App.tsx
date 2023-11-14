@@ -4,11 +4,64 @@ import {Footer, Sidebar} from '@new-zion/theme-ui';
 import {ZionMain} from './styled';
 import Box from '@mui/material/Box';
 import {sidebarBottom, sidebarTop} from '@merchant/core/constant/sidebar';
+import {useEffect, useState} from 'react';
+import ActiveShopModal from '@merchant/core/components/ActiveShopModal';
+import {useShopContext} from '@merchant/core/context/ShopProvider';
+import CreateNewShop from '@merchant/core/components/CreateNewShop';
+import {useMutation} from '@tanstack/react-query';
+import {getShops} from '@merchant/core/services/shopApi';
+import {toast} from 'react-toastify';
+import {IShopInformation} from '@merchant/core/models/dto';
+
 function App () {
+  const { currentShop } = useShopContext();
+  const [ allShops, setAllShops ] = useState<IShopInformation[]>([]);
+  const [openModalCreateShop, setOpenModalCreateShop] = useState(false);
+  const [isOpenModalPassword, setIsOpenModalPassword] = useState<boolean>(false);
+  const { mutate: createShopWithPassword } = useMutation(getShops.useCreateShop)
+  const { mutate: getAllShops } = useMutation(getShops.useGetShops);
+
+  const getAllShop = () => {
+    setAllShops([]);
+    getAllShops(undefined, {
+      onSuccess: ({data}) => {
+        data.results.map((item: IShopInformation) => {
+          setAllShops(prevState => [
+            ...prevState,
+            item
+          ])
+        });
+      }
+    })
+  }
+
+  useEffect(() => {
+    getAllShop();
+  }, []);
+
+  const createNewShop = (name: string, password: string) => {
+    createShopWithPassword({
+      payload: {
+        password: password,
+        name: name
+      }
+    }, {
+      onSuccess: ({data}) => {
+        toast.success('Success create New Shop');
+        getAllShop()
+      }
+    })
+  }
 
   return (
     <>
-      <Sidebar sidebarBottom={sidebarBottom} sidebarTop={sidebarTop}/>
+      <Sidebar
+        sidebarBottom={sidebarBottom}
+        sidebarTop={sidebarTop}
+        isShowWidget={allShops.length > 0}
+        onActionWidget={(event) => setOpenModalCreateShop(true)}
+        shopName={currentShop?.name}
+      />
       <ZionMain marginX={'auto'}>
         <Container sx={{maxWidth: 'unset !important'}}>
           <Box  display="flex" flexDirection="column" gap={4} sx={{ margin: { md: '0', xs: '90px 0 0 0' } }}>
@@ -17,6 +70,17 @@ function App () {
         </Container>
         <Footer/>
       </ZionMain>
+      <ActiveShopModal
+        allShops={allShops}
+        setIsCreateNewShop={() => {setIsOpenModalPassword(true)}}
+        isOpenModalCreate={openModalCreateShop}
+        setIsOpenModalCreate={setOpenModalCreateShop}
+      />
+      <CreateNewShop
+        createShop={(name, password) => createNewShop(name, password)}
+        setIsOpenModal={() => setIsOpenModalPassword(!isOpenModalPassword)}
+        isOpenModal={isOpenModalPassword}
+      />
     </>
   );
 }

@@ -18,9 +18,7 @@ export interface ILanguageSelect {
 }
 
 export interface IUserShopSelect {
-  shopSelectData: {
-    [key: string]: string
-  },
+  shopName: string,
   isShow: boolean,
   isMoreOne: boolean
 }

@@ -97,7 +97,7 @@ const Payments: FC = () => {
             value={invoiceField.currency_name}
             options={currencyList}
             callback={(event) =>
-              updateCreateInvoiceField('selectCurrency', event as string)
+              updateCreateInvoiceField('currency_name', event as string)
             }
           />
         </Box>

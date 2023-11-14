@@ -4,9 +4,10 @@ import { FC } from 'react';
 import { IUserShopSelect } from './core/model/model';
 import { UserShopContainer } from './core/style/styled';
 import { useTranslation } from 'react-i18next';
+import ShopIcon from '@new-zion/assets/png/shop-icon.png';
 
 export const UserShopSelect: FC<IUserShopSelect> = ({
-  shopSelectData,
+  shopName,
   isShow,
   isMoreOne,
 }) => {
@@ -21,11 +22,11 @@ export const UserShopSelect: FC<IUserShopSelect> = ({
       gap={2}
     >
       <Box border="1px solid" borderColor="secondary.600" borderRadius={1}>
-        <img src={shopSelectData['img']} alt="" width={40} height={40} />
+        <img src={ShopIcon} alt="" width={40} height={40} />
       </Box>
       <Box display="flex" flexDirection="column">
         <Typography variant="smallMediumBold">
-          {shopSelectData['title']}
+          {shopName}
         </Typography>
         <Typography color="success.400" variant="xxSmallMedium">
           {t('sidebar.switchShop')}
