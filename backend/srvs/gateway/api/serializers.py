@@ -1272,6 +1272,10 @@ class PublicGenerateSubscriptionCustomerPayment(BaseSerializer):
 
 class PublicPaymentSerializer(BaseSerializer):
     reference: CharField = CharField()
+    shop_name: CharField = CharField(
+        source="preliminary.shop.name",
+        read_only=True,
+    )
     order_id: CharField = CharField()
     order_description: CharField = CharField()
     status: CharField = CharField(
@@ -1283,6 +1287,7 @@ class PublicPaymentSerializer(BaseSerializer):
         decimal_places=ROUND_DECIMAL,
         max_digits=CRYPTO_MAX_DIGITS,
     )
+    currency: CharField = CharField(source="currency.name", read_only=True)
     address: CharField = CharField(source="wallet.address")
 
     class Meta:
@@ -1291,10 +1296,12 @@ class PublicPaymentSerializer(BaseSerializer):
             "id",
             "address",
             "reference",
+            "shop_name",
             "order_id",
             "order_description",
             "status",
             "amount",
+            "currency",
             "due_date",
         ]
 
