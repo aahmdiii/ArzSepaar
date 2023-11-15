@@ -137,8 +137,8 @@ shop_router.register(
 )
 shop_router.register(r"members", SelfShopViewSet.SelfMemberViewSet, basename="self_members")
 shop_router.register(r"tokens", SelfShopViewSet.SelfShopTokenViewSet, basename="self_tokens")
-shop_router.register(r"shops-wallets", SelfShopViewSet.SelfShopWalletViewSet, basename="self_shops_wallets")
-shop_router.register(r"shops-ips", SelfShopViewSet.SelfShopIPViewSet, basename="self_shops_ips")
+shop_router.register(r"shop-wallets", SelfShopViewSet.SelfShopWalletViewSet, basename="self_shop_wallets")
+shop_router.register(r"shop-ips", SelfShopViewSet.SelfShopIPViewSet, basename="self_shop_ips")
 
 support_router.register(r"users", SupportUserViewSet, basename="support_users")
 support_router.register(r"sessions", SupportSessionViewSet, basename="support_sessions")

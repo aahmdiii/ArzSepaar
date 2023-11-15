@@ -1360,6 +1360,7 @@ class PublicSubscriptionCustomerSerializer(BaseSerializer):
 class SelfShopTokenSerializer(ModelSerializer):
     token: CharField = CharField(source="key", read_only=True)
     shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(read_only=True)
+    user: PrimaryKeyRelatedField = PrimaryKeyRelatedField(read_only=True)
 
     class Meta:
         model = ShopToken
@@ -1368,6 +1369,14 @@ class SelfShopTokenSerializer(ModelSerializer):
             "user",
             "shop",
         ]
+
+    def create(self, validated_data):
+        shop_pk = self.context["view"].kwargs.get("shop_pk")
+        shop: Shop = get_object_or_404(Shop, id=shop_pk)
+
+        validated_data["shop"] = shop
+        validated_data["user_id"] = shop.owner_id
+        return super().create(validated_data)
 
 
 class SelfShopSerializer(BaseSerializer):

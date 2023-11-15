@@ -959,14 +959,6 @@ class SelfShopViewSet(
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
             return ShopToken.objects.filter(shop=shop)
 
-        def create(self, request, *args, **kwargs):
-            user: User = User.objects.get(id=self.request.user.id)
-            shop_id = self.kwargs["shop_pk"]
-            shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
-            token: ShopToken = ShopToken.objects.create(user_id=shop.owner_id, shop=shop)
-            serializer = SelfShopTokenSerializer(instance=token)
-            return Response(serializer.data, status=status.HTTP_201_CREATED)
-
     class SelfMemberViewSet(
         CreateModelMixin,
         RetrieveModelMixin,
