@@ -2395,10 +2395,17 @@ class Payment(TransactionRequest):
             self.wallet.address,
         )
         transactions = sorted(transactions, key=itemgetter("time"))
+        next_payment: Payment = Payment.objects.order_by("created_at").filter(
+            wallet=self.wallet,
+            created_at__gt=self.created_at,
+        ).first()
 
         for tx in transactions:
             block_date = make_aware(datetime.fromtimestamp(tx["time"]))
             if block_date < self.created_at:
+                continue
+
+            if next_payment and block_date > next_payment.created_at:
                 continue
 
             native_currency = Currency.objects.get(
@@ -2471,9 +2478,11 @@ class Payment(TransactionRequest):
                 commission = self.commission
                 transaction_count = transactions.count()
                 if transaction_count > 1:
-                    fee += self.real_fee * transaction_count - 1
-                    commission += self.commission * transaction_count - 1
+                    fee += self.real_fee * (transaction_count - 1)
+                    commission += self.commission * (transaction_count - 1)
                 amount = (deposits_total_amount - (fee + commission)) - internal_transaction_total_amount
+                if amount == 0:
+                    return
                 InternalTransaction.add_deposit(
                     amount=amount,
                     shop=self.preliminary_transaction.shop,
