@@ -1,14 +1,14 @@
-import { styled } from '@mui/material/styles';
-import Box, { BoxProps } from '@mui/material/Box';
-import { CurrencyInfo } from '@new-zion/theme-ui';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import {styled} from '@mui/material/styles';
+import Box, {BoxProps} from '@mui/material/Box';
+import {CurrencyInfo} from '@new-zion/theme-ui';
+import {ZionColor} from '@mui/material/styles/createPalette';
 
 export interface IPercentBox extends BoxProps {
-  percent: number;
+  percent?: number;
   currency: string;
 }
 
-export const ZionWrapper = styled(Box)(({ theme }) => ({
+export const ZionWrapper = styled(Box)(({theme}) => ({
   overflow: 'hidden',
   height: '15px',
   borderRadius: '18px',
@@ -16,7 +16,7 @@ export const ZionWrapper = styled(Box)(({ theme }) => ({
 }));
 
 export const PercentBox = styled(Box)<IPercentBox>(
-  ({ theme, percent, currency }) => ({
+  ({theme, percent, currency}) => ({
     width: `${percent}%`,
     height: '100%',
     backgroundColor: CurrencyInfo[currency]['color'],

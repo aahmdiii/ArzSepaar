@@ -24,7 +24,7 @@ const TableCurrency: FC<IData> = ({data, isLoading}) => {
             <TableCell align="left">
               <Box display="flex" alignItems="center">
                 <SvgIcon sx={{width: '24px', height: '24px', marginRight: '5px'}}>
-                  {CurrencyInfo[data[index]?.currency_name]['img']}
+                  {CurrencyInfo[data[index].currency_name]['img']}
                 </SvgIcon>
                 {row.currency_name}
               </Box>
@@ -35,7 +35,7 @@ const TableCurrency: FC<IData> = ({data, isLoading}) => {
                   {row.percentage}%
                 </Typography>
                 <ZionWrapper width="85%">
-                  <PercentBox percent={row.percentage} currency={row.currency_name}/>
+                  <PercentBox percent={row?.percentage} currency={row?.currency_name}/>
                 </ZionWrapper>
               </Box>
             </TableCell>
