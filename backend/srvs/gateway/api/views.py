@@ -83,6 +83,7 @@ from backend.srvs.gateway.api.permissions import (
     CustomDjangoModelPermission,
     IsIPValidPermission,
     IsOwnerOrMemberPermission,
+    IsWalletValidPermission,
     ShopPermission,
     WithKYCPermission,
     WithOTPPermission,
@@ -1302,7 +1303,12 @@ class SelfShopViewSet(
         def get_permissions(self) -> list[BasePermission]:
             permission_classes: list = self.permission_classes.copy()
             if self.action == "create":
-                permission_classes += [WithKYCPermission, WithOTPPermission, IsIPValidPermission]
+                permission_classes += [
+                    WithKYCPermission,
+                    WithOTPPermission,
+                    IsIPValidPermission,
+                    IsWalletValidPermission,
+                ]
 
             return [permission() for permission in permission_classes]
 

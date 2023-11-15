@@ -164,6 +164,12 @@ class InvalidIPException(APIException):
     default_code = "invalid_ip"
 
 
+class InvalidWalletException(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "invalid wallet to perform this operation"
+    default_code = "invalid_wallet"
+
+
 class UserDoesNotExist(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "user does not found with this email address"

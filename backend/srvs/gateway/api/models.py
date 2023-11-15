@@ -935,6 +935,10 @@ class Shop(BaseAbstractModel):
     def ips(self) -> QuerySet:
         raise NotImplementedError
 
+    @property
+    def wallets(self) -> QuerySet:
+        raise NotImplementedError
+
     def save(self, *args, **kwargs) -> None:
         adding = self._state.adding
 
@@ -1235,6 +1239,13 @@ class Shop(BaseAbstractModel):
     def verify_ip(self, address) -> bool:
         ip_exists = self.ips.filter(address=address, status=ShopIP.Status.ACTIVE).exists()
         return ip_exists
+
+    def verify_wallet(self, address: str, currency: str) -> bool:
+        return self.wallets.filter(
+            address=address,
+            currency__name=currency,
+            status=ShopWallet.Status.ACTIVE,
+        ).exists()
 
 
 class ShopToken(BaseToken):

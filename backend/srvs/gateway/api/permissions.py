@@ -6,7 +6,10 @@ from rest_framework.permissions import BasePermission, DjangoModelPermissions
 from rest_framework.request import Request
 from rest_framework.views import APIView
 
-from backend.srvs.gateway.api.exceptions import InvalidIPException
+from backend.srvs.gateway.api.exceptions import (
+    InvalidIPException,
+    InvalidWalletException,
+)
 from backend.srvs.gateway.api.models import (
     AffiliateDepositsViewTable,
     AffiliateReferralViewTable,
@@ -217,6 +220,24 @@ class IsIPValidPermission(BasePermission):
         client_ip, _ = get_client_ip(request)
         if (not client_ip) or (not shop.verify_ip(client_ip)):
             raise InvalidIPException
+
+        return True
+
+
+class IsWalletValidPermission(BasePermission):
+    message = "This action needs a valid wallet address. Invalid Wallet."
+
+    def has_permission(self, request: Request, view: APIView) -> bool:
+        shop_id = view.kwargs.get("shop_pk")
+        shop: Shop = get_object_or_404(Shop, pk=shop_id)
+
+        address = request.data.get("address")
+        currency = request.data.get("currency")
+
+        if not shop.verify_wallet(address=address, currency=currency):
+            raise InvalidWalletException(
+                f"Invalid wallet to make a withdrawal for {currency}."
+            )
 
         return True
 
