@@ -2097,7 +2097,7 @@ class SelfSubscriptionCustomerSerializer(BaseSerializer):
 
 
 class SelfSubscriptionSerializer(BaseSerializer):
-    subscribers: SelfSubscriptionCustomerSerializer = SelfSubscriptionCustomerSerializer(many=True)
+    customers: SelfSubscriptionCustomerSerializer = SelfSubscriptionCustomerSerializer(many=True, required=False)
     amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
@@ -2118,11 +2118,11 @@ class SelfSubscriptionSerializer(BaseSerializer):
             "title",
             "order_id",
             "order_description",
-            "subscribers",
+            "customers",
         ]
 
     def create(self, validated_data):
-        subscribers = validated_data.pop("subscribers")
+        customers = validated_data.pop("customers", None)
 
         validated_data["shop"] = Shop.objects.get(id=self.context["view"].kwargs["shop_pk"])
 
@@ -2136,11 +2136,12 @@ class SelfSubscriptionSerializer(BaseSerializer):
         with db_transaction.atomic():
             subscription = super().create(validated_data)
 
-            for subscriber in subscribers:
-                SubscriptionCustomer.objects.create(
-                    email=subscriber["email"],
-                    subscription=subscription,
-                )
+            if customers:
+                for customer in customers:
+                    SubscriptionCustomer.objects.create(
+                        email=customer["email"],
+                        subscription=subscription,
+                    )
 
         return subscription
 

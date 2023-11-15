@@ -236,7 +236,7 @@ class IsWalletValidPermission(BasePermission):
 
         if not shop.verify_wallet(address=address, currency=currency):
             raise InvalidWalletException(
-                f"Invalid wallet to make a withdrawal for {currency}."
+                f"Invalid wallet to make a withdrawal for {currency}.",
             )
 
         return True

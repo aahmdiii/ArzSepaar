@@ -1629,7 +1629,7 @@ class SubscriptionCustomer(BaseAbstractModel):
     subscription: ForeignKey[Subscription] = ForeignKey(
         to=Subscription,
         on_delete=RESTRICT,
-        related_name="subscribers",
+        related_name="customers",
     )
     sent_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
 
