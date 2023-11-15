@@ -89,7 +89,6 @@ const CoinsSettings:FC = ()  => {
           activeCoinCategory={true}
           currencyList={popularCoin}
           title={t('settings.coinSetting.popular')}
-          activeSwitch={true}
         />
         <WidgetCoinSetting
           isLoading={isLoadingCurrencies}
@@ -97,7 +96,6 @@ const CoinsSettings:FC = ()  => {
           activeCoinCategory={true}
           currencyList={stableCoin}
           title={t('settings.coinSetting.stable')}
-          activeSwitch={true}
         />
         <WidgetCoinSetting
           isLoading={isLoadingCurrencies}
@@ -105,7 +103,6 @@ const CoinsSettings:FC = ()  => {
           activeCoinCategory={true}
           currencyList={otherCoin}
           title={t('settings.coinSetting.other')}
-          activeSwitch={true}
         />
       </Box>
     </>

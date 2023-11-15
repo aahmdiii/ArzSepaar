@@ -47,7 +47,7 @@ const ReferralLink:FC = () => {
           setReferralList(prevState => [...prevState, {
             name: item.name,
             standard_page: item.standard_page,
-            slug: `https://auth.zion.ae/ref/${item.slug}`,
+            slug: `${import.meta.env.VITE_REFERRAL_LINK}${item.slug}`,
             created_at: item.created_at,
             earnings: item.earnings + '$',
             id: item.id,

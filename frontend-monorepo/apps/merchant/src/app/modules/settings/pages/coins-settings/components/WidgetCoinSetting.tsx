@@ -29,7 +29,7 @@ const CurrencyCard:FC<ICurrencyCard> = ({ currencyItem, callbackCoin }) => {
   )
 }
 
-const WidgetCoinSetting:FC<IWidgetCoinSetting> = ({ title, activeSwitch, currencyList, activeCoinCategory, callbackCoin, isLoading }) => {
+const WidgetCoinSetting:FC<IWidgetCoinSetting> = ({ title, currencyList, activeCoinCategory, callbackCoin, isLoading }) => {
   return (
     <Box mt={2}>
       <MainContainer>
@@ -37,9 +37,6 @@ const WidgetCoinSetting:FC<IWidgetCoinSetting> = ({ title, activeSwitch, currenc
           <Typography variant="xLarge">
             { title }
           </Typography>
-          <Box>
-            <ZionSwitch label='On' callback={() => console.log('on')} isChecked={activeSwitch} isDisabled={false} />
-          </Box>
         </Box>
         <Divider />
         <WidgetCardCurrency activeCoinCategory={activeCoinCategory} display="flex" gap={2} py={2} px={3}  alignItems="center" flexWrap="wrap">

@@ -14,7 +14,7 @@ import {useTranslation} from 'react-i18next';
 
 export interface IPassModal {
   isOpen: boolean,
-  setIsOpen: () => void,
+  setIsOpen: (event:boolean) => void,
   activeShop: (password: string) => void,
 }
 
@@ -31,10 +31,10 @@ const PasswordModal:FC<IPassModal> = ({ setIsOpen, isOpen, activeShop }) => {
     <ZionModal setIsOpen={setIsOpen} isOpen={isOpen}>
       <Box width="330px">
         <Box mb={1}>
-          <Typography variant="xLarge">{t('account.shops.addNewShop')}</Typography>
+          <Typography variant="xLarge">{t('Your Password')}</Typography>
         </Box>
         <Box mb={2}>
-          <Typography color="GrayText">{t('account.shops.descriptionModal')}</Typography>
+          <Typography color="GrayText">{t('Please enter your password')}</Typography>
         </Box>
         <Box>
           <FormControl sx={{ mt: 1, width: '100%' }}>

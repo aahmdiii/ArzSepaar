@@ -47,7 +47,7 @@ const CreateModal:FC<ICreateModal> = ({ setIsOpen, isOpen, addCreateReferralLink
             startAdornment={
               (
                 <InputAdornment position="start">
-                  https://auth.zion.ae/ref/
+                  {import.meta.env.VITE_REFERRAL_LINK}
                 </InputAdornment>
               )
             }

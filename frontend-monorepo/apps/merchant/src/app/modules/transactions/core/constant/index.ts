@@ -371,6 +371,7 @@ export const colorStatus: IColorStatus = {
   underpaid: '#FBC132',
   processing: '#FBC132',
   confirming: '#FBC132',
+  multiple: '#FBC132',
 }
 
 export const iconStatus: IColorStatus = {

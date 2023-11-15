@@ -4,7 +4,6 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Divider from '@mui/material/Divider';
 import LatestSessionTable from '@merchant/app/modules/account/pages/security/core/components/LatestSessionTable';
-import Pagination from '@mui/material/Pagination';
 import {useTranslation} from 'react-i18next';
 import {ILatestSessionTable} from '@merchant/app/modules/account/pages/security/core/model';
 
@@ -26,9 +25,6 @@ const SecurityBottomSection:FC<ILatestSessionTable> = ({ latestSessions }) => {
         <Divider />
         <LatestSessionTable latestSessions={latestSessions} />
       </MainContainer>
-      <Box mt={2}>
-        <Pagination/>
-      </Box>
     </Box>
   )
 }

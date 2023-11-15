@@ -115,7 +115,7 @@ const Shops: FC = () => {
         <PasswordModal
           activeShop={(password) => activeShop(password)}
           isOpen={openModalPass}
-          setIsOpen={() => setOpenModalPass(!openNewShopModal)}
+          setIsOpen={setOpenModalPass}
         />
       </Box>
     </Box>

@@ -26,8 +26,13 @@ const TableWithdrawals:FC<IWithdrawalsProps> = ({ withdrawals, isLoading }) => {
   };
   return (
     <TableList headerCells={dataHeaderWithdrawalsTable()}>
-      { withdrawals.length > 0 && !isLoading ? (
+      {!isLoading ? (
         <>
+          {withdrawals.length === 0 &&
+            <Typography px={3} pb={2}>
+              Not Found Data
+            </Typography>
+          }
           {withdrawals.map((row, index) => (
             <TableRow key={index}>
               <TableCell align="center" sx={{ display: isMobile ? 'none' : 'table-cell' }}>{row.reference}</TableCell>

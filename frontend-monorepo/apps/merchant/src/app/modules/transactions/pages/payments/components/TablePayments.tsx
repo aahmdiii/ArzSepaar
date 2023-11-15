@@ -71,11 +71,23 @@ const TablePayments: FC<IPaymentTableProp> = ({paymentsList, isLoading, count}) 
                     <TableCell align="center">
                       {row.reference}
                     </TableCell>
-                    <TableCell align="center">{row.amount}</TableCell>
+                    <TableCell align="center">
+                      {row.amount}
+                      &nbsp;
+                      ({row.currency})
+                    </TableCell>
                     <TableCell align="center"
-                      sx={{display: isMobile ? 'none' : 'table-cell'}}>{row.received_amount}</TableCell>
+                      sx={{display: isMobile ? 'none' : 'table-cell'}}>
+                      {row.received_amount}
+                      &nbsp;
+                      ({row.currency})
+                    </TableCell>
                     <TableCell align="center"
-                      sx={{display: isMobile ? 'none' : 'table-cell'}}>{row.outcome_amount}</TableCell>
+                      sx={{display: isMobile ? 'none' : 'table-cell'}}>
+                      {row.outcome_amount}
+                      &nbsp;
+                      ({row.currency})
+                    </TableCell>
                     <TableCell align="center">
                       <Typography color={colorStatus[row.status.toLowerCase()]}>
                         {isMiniMobile ? <img src={iconStatus[row.status.toLowerCase()]} alt="" width='25px'

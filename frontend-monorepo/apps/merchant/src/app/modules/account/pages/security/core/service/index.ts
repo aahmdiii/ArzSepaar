@@ -1,5 +1,5 @@
 import apiService from '@merchant/core/services';
 
 export const apiSecurity = {
-  useGetLatestSessions: () => apiService.get('sessions/'),
+  useGetLatestSessions: ({ params }: any) => apiService.get('sessions/?ordering=create_at', {params}),
 };

@@ -21,7 +21,7 @@ const Payments: FC = () => {
     amount: '',
     order_id: '',
     order_description: '',
-    currency_name: '',
+    currency: '',
     fixed_rate: false,
     fee_paid_by_user: false,
     commission_paid_by_user: false,
@@ -46,7 +46,7 @@ const Payments: FC = () => {
           setCurrencyList(selectList);
           setInvoiceField({
             ...invoiceField,
-            currency_name: selectList[0].value,
+            currency: selectList[0].value,
           });
         },
       }
@@ -94,10 +94,10 @@ const Payments: FC = () => {
         </Typography>
         <Box mt="10px" sx={{ width: { xs: '100%', lg: '55%', md: '85%' } }}>
           <ZionSelect
-            value={invoiceField.currency_name}
+            value={invoiceField.currency}
             options={currencyList}
             callback={(event) =>
-              updateCreateInvoiceField('currency_name', event as string)
+              updateCreateInvoiceField('currency', event as string)
             }
           />
         </Box>

@@ -47,7 +47,7 @@ const DrawerCreate:FC<ICreateModal> = ({ addCreateReferralLink, isOpen, setIsOpe
               startAdornment={
                 (
                   <InputAdornment position="start">
-                    https://auth.zion.ae/ref/
+                    {import.meta.env.VITE_REFERRAL_LINK}
                   </InputAdornment>
                 )
               }

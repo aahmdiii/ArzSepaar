@@ -53,7 +53,6 @@ export interface ICurrencyCard {
 export interface IWidgetCoinSetting {
   title: string,
   currencyList: ICurrenciesItem[],
-  activeSwitch: boolean,
   activeCoinCategory: boolean,
   callbackCoin: (event: ICurrenciesItem) => void,
   isLoading: boolean

@@ -26,8 +26,13 @@ const TableConversions:FC<ITableConversionsProps> = ({ conversionsList, isLoadin
 
   return (
     <TableList headerCells={dataHeaderConversionTable()}>
-      {conversionsList.length > 0 && !isLoading ? (
+      {!isLoading ? (
         <>
+          {conversionsList.length === 0 &&
+            <Typography px={3} pb={2}>
+              Not Found Data
+            </Typography>
+          }
           {conversionsList.map((row,index) => (
             <TableRow key={index}>
               <TableCell align="center" sx={{ display: isMobile ? 'none' : 'table-cell' }}>
