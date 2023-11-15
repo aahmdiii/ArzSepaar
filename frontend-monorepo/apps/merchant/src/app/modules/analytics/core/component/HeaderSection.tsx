@@ -3,6 +3,7 @@ import Box from '@mui/material/Box';
 import {WidgetCard} from '@new-zion/theme-ui';
 import Typography from '@mui/material/Typography';
 import {useTranslation} from 'react-i18next';
+import Skeleton from '@mui/material/Skeleton';
 
 
 export interface IHeaderSection {
@@ -10,34 +11,31 @@ export interface IHeaderSection {
   weekAmount: string | number,
   monthAmount: string | number,
   allTimesAmount: string | number,
+  isLoading: boolean,
 }
 
-const HeaderSection:FC<IHeaderSection> = ({ todayAmount, allTimesAmount, weekAmount, monthAmount }) => {
-  const { t } = useTranslation();
+const HeaderSection: FC<IHeaderSection> = ({todayAmount, allTimesAmount, weekAmount, monthAmount, isLoading}) => {
+  const {t} = useTranslation();
   return (
-    <Box display="flex" gap={8} mt={3} flexWrap={{ xl: 'nowrap', xs: 'wrap' }}>
-      <WidgetCard title={t('analytics.today')} >
+    <Box display="flex" gap={8} mt={3} flexWrap={{xl: 'nowrap', xs: 'wrap'}}>
+      <WidgetCard title={t('analytics.today')}>
         <Typography variant="xLarge">
-          {todayAmount}
-          $
+          {isLoading ? <Skeleton/> : `${todayAmount} $`}
         </Typography>
       </WidgetCard>
-      <WidgetCard title={t('analytics.week')} >
+      <WidgetCard title={t('analytics.week')}>
         <Typography variant="xLarge">
-          {weekAmount}
-          $
+          {isLoading ? <Skeleton/> : `${weekAmount} $`}
         </Typography>
       </WidgetCard>
-      <WidgetCard title={t('analytics.month')} >
+      <WidgetCard title={t('analytics.month')}>
         <Typography variant="xLarge">
-          {monthAmount}
-          $
+          {isLoading ? <Skeleton/> : `${monthAmount} $`}
         </Typography>
       </WidgetCard>
-      <WidgetCard title={t('analytics.allTimes')} >
+      <WidgetCard title={t('analytics.allTimes')}>
         <Typography variant="xLarge">
-          {allTimesAmount}
-          $
+          {isLoading ? <Skeleton/> : `${allTimesAmount} $`}
         </Typography>
       </WidgetCard>
     </Box>

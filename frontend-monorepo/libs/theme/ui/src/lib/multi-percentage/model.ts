@@ -1,11 +1,11 @@
 export interface IData {
-  currency: string,
-  sum: number,
-  percentage: number,
+  currency_name?: string,
+  amount?: number,
+  percentage?: number,
 }
 
 export interface IPercent {
-  currency: string;
+  currencyName: string;
   percentage: number;
 }
 

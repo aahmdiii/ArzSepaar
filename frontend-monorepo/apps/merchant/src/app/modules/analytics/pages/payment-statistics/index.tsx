@@ -1,15 +1,111 @@
-import {FC} from 'react';
+import React, {FC, useEffect, useState} from 'react';
 import {Charts} from '@new-zion/theme-ui';
 import {useLocation} from 'react-router-dom';
+import {optionBar, optionsLine} from './core/constant';
+import {useShopContext} from '@merchant/core/context/ShopProvider';
+import {useMutation} from '@tanstack/react-query';
+import {analyticsAPI} from '../../core/service';
+import moment from 'moment/moment';
+import FilterTab from '../../core/component/FilterTab';
 import Box from '@mui/material/Box';
-import {optionBar, optionsLine, xAxisData, yAxisData} from './core/constant';
 import {ZionColor} from '@mui/material/styles/createPalette';
+
+interface IChart {
+  created_at?: string,
+  amount: string,
+}
 
 const PaymentStatistics: FC = () => {
   const location = useLocation();
+  const {currentShop} = useShopContext();
   const chartType = location.pathname.split('/')[3];
+  const [chartList, setChartList] = useState<IChart[]>([]);
+  const date = moment.now();
+  const [createdAtGt, setCreatedAtGt] = useState(moment().subtract(1, 'year').format('YYYY-MM-DD'));
+  const [createdAtLt, setCreatedAtLt] = useState(moment(date).format('YYYY-MM-DD'));
+  const [typeUnit, setTypeUnit] = useState('month');
+  const {mutate: getDailyDeposit} =
+    useMutation(analyticsAPI.useDailyDeposit);
+  const {mutate: getMonthlyDeposit} =
+    useMutation(analyticsAPI.useMonthlyDeposits);
+
+  useEffect(() => {
+    getDailyDeposit(
+      {
+        id: currentShop?.id,
+        params: {
+          created_at__gt: createdAtGt,
+          created_at__lt: createdAtLt,
+        }
+      },
+      {
+        onSuccess: ({data}) => {
+          setChartList(data.results)
+        }
+      }
+    );
+
+    getMonthlyDeposit(
+      {
+        id: currentShop?.id,
+        params: {
+          created_at__gt: createdAtGt,
+          created_at__lt: createdAtLt,
+        }
+      },
+      {
+        onSuccess: ({data}) => {
+          setChartList(data.results)
+        }
+      }
+    );
+  }, []);
+  useEffect(() => {
+    if (typeUnit === 'day') {
+      getDailyDeposit({
+        id: currentShop?.id,
+        params: {
+          created_at__gt: createdAtGt,
+          created_at__lt: createdAtLt,
+        },
+      }, {
+        onSuccess: ({data}) => {
+          setChartList(data.results);
+        },
+      });
+    } else {
+      getMonthlyDeposit({
+        id: currentShop?.id,
+        params: {
+          created_at__gt: createdAtGt,
+          created_at__lt: createdAtLt,
+        },
+      }, {
+        onSuccess: ({data}) => {
+          setChartList(data.results);
+        },
+      });
+    }
+  }, [createdAtGt, createdAtLt]);
+  const xAxisData: any = [];
+  const yAxisData: any = [];
+  chartList.forEach((i: IChart) => {
+    xAxisData.push(moment(i.created_at).format('ll'));
+    yAxisData.push(i.amount);
+  });
+
+  let total = 0;
+
+  function TotalAmount (i: IChart) {
+    (total += parseInt(i.amount, 10));
+  }
+
+  chartList?.map((i) => TotalAmount(i));
+
   return (
     <Box padding="20px">
+      <FilterTab totalAmount={total} setCreatedAtGt={setCreatedAtGt} setCreatedAtLt={setCreatedAtLt}
+        setTypeUnit={setTypeUnit}/>
       {chartType === 'bar' ? (
         <Box
           borderRadius="8px"

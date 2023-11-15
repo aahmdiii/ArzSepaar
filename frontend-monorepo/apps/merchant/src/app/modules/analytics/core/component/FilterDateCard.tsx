@@ -1,22 +1,26 @@
-import React, { FC } from 'react';
-import { BoxFilterDate } from '@merchant/app/modules/analytics/core/style';
+import React, {FC} from 'react';
+import Button from '@mui/material/Button';
+import {colors} from '@new-zion/theme-ui';
 
 export interface IFilterDateCard {
-  activeButton: boolean,
-  callback: (value: string) => void,
+  callback: () => void,
   label: string,
-  value: string
+  isActive: boolean
 }
 
-const FilterDateCard: FC<IFilterDateCard> = ({ activeButton, callback, label, value }) => {
-  const handleClick = () => {
-    callback(value);
-  };
-
+const FilterDateCard: FC<IFilterDateCard> = ({callback, label, isActive}) => {
   return (
-    <BoxFilterDate paddingY={1} paddingX={4} active={activeButton.toString()} onClick={handleClick}>
+    <Button
+      variant="outlined"
+      sx={{
+        color: isActive ? `${(colors.primary['main'])} !important` : `${colors.tertiary['400']}`,
+        marginTop: 0,
+        borderColor: isActive ? `${(colors.primary['main'])} !important` : `${colors.tertiary['400']}`
+      }}
+      onClick={callback}
+    >
       {label}
-    </BoxFilterDate>
+    </Button>
   );
 }
 

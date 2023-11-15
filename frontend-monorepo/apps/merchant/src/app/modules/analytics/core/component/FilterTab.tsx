@@ -1,39 +1,77 @@
-import React, {FC} from 'react';
+import React, {FC, useState} from 'react';
 import Box from '@mui/material/Box';
 import TextField from '@mui/material/TextField';
 import FilterDateCard from '../component/FilterDateCard';
 import ChartTypeTab from '../component/ChartTypeTab';
 import Typography from '@mui/material/Typography';
-import {filterTab} from '../constant';
 import {useTranslation} from 'react-i18next';
 import {useLocation} from 'react-router-dom';
+import moment from 'moment/moment';
+import {ZionColor} from '@mui/material/styles/createPalette';
 
 export interface IFilterTab {
   totalAmount: string | number,
-  callBack: (e: string) => void
+  setCreatedAtGt: (e: string) => void
+  setCreatedAtLt: (e: string) => void
+  setTypeUnit: (e: string) => void
 }
 
-const FilterTab:FC<IFilterTab> = ({ totalAmount, callBack }) => {
+const FilterTab: FC<IFilterTab> = ({totalAmount, setTypeUnit, setCreatedAtLt, setCreatedAtGt}) => {
+  const [timeUnit, setTimeUnit] = useState('year');
+  const date = moment.now();
+  const month = () => {
+    setCreatedAtLt(moment(date).format('YYYY-MM-DD'));
+    setCreatedAtGt(moment().subtract(1, 'month').format('YYYY-MM-DD'));
+    setTypeUnit('day');
+    setTimeUnit('month');
+  };
+  const week = () => {
+    setCreatedAtLt(moment(date).format('YYYY-MM-DD'));
+    setCreatedAtGt(moment().subtract(1, 'week').format('YYYY-MM-DD'));
+    setTypeUnit('day');
+    setTimeUnit('week');
+  };
+  const years = () => {
+    setCreatedAtLt(moment(date).format('YYYY-MM-DD'));
+    setCreatedAtGt(moment().subtract(1, 'year').format('YYYY-MM-DD'));
+    setTypeUnit('month');
+    setTimeUnit('year');
+  };
+  const allTimes = () => {
+    setCreatedAtLt(moment(date).format('YYYY-MM-DD'));
+    setCreatedAtGt(moment().subtract(10, 'years').format('YYYY-MM-DD'));
+    setTypeUnit('month');
+    setTimeUnit('years');
+  };
+
   const location = useLocation();
   const pathName = location.pathname.split('/')[2];
-  const { t } = useTranslation();
+  const {t} = useTranslation();
   return (
     <Box p={2} display="flex" flexDirection="column">
       <Box mb={3} pr={3} display="flex" flexWrap="wrap" justifyContent="space-between" alignItems="center">
         <Box display="flex" gap='5px' flexWrap="wrap">
           <Box>
-            <TextField />
+            <TextField/>
           </Box>
-          {filterTab.map((item,index) => <FilterDateCard label={t(item.label)} value={item.value} activeButton={item.active} callback={callBack} key={index} />)}
+          <FilterDateCard isActive={timeUnit === 'week'} label={t('analytics.week')}
+            callback={week}/>
+          <FilterDateCard isActive={timeUnit === 'month'} label={t('analytics.month')}
+            callback={month}/>
+          <FilterDateCard isActive={timeUnit === 'year'} label={t('analytics.year')}
+            callback={years}/>
+          <FilterDateCard isActive={timeUnit === 'years'} label={t('analytics.allTimes')}
+            callback={allTimes}/>
         </Box>
-        {pathName === 'payment' && <ChartTypeTab />}
+        {pathName === 'payment' && <ChartTypeTab/>}
       </Box>
-      <Typography variant="xxSmallMedium" color="GrayText">
+      <Typography variant="xxSmallMedium" sx={{opacity: '0.6'}}
+        color={(theme) => (theme.palette.primary as ZionColor)['dark']}>
         {t('analytics.totalAmount')}
       </Typography>
       <Typography variant="xLarge">
         {totalAmount}
-          $
+        $
       </Typography>
     </Box>
   )

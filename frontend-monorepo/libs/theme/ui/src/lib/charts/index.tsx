@@ -13,7 +13,7 @@ const Charts: FC<IData> = ({xAxis, yAxis, variant, option}) => {
   const options = {
     grid: {
       show: true,
-      width: isMiniMobile ? '79%' : (isMobile ? '87%' : '89%'),
+      width: isMiniMobile ? '79%' : (isMobile ? '84%' : '85%'),
       height: '80%',
       top: '10%',
       left: '5%',

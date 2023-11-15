@@ -1,4 +1,4 @@
-import type { Meta, StoryFn } from '@storybook/react';
+import type {Meta, StoryFn} from '@storybook/react';
 import React from 'react';
 import MultiPercentage from './index';
 import Box from '@mui/material/Box';
@@ -22,13 +22,13 @@ export const Playground = Template.bind({});
 
 const data = [
   {
-    currency: 'BNB',
-    sum: 10000,
+    currency_name: 'BNB',
+    amount: 10000,
     percentage: 20,
   },
   {
-    currency: 'BTC',
-    sum: 20000,
+    currency_name: 'BTC',
+    amount: 20000,
     percentage: 80,
   },
 ];
@@ -38,6 +38,6 @@ Playground.args = {
 
 export const Default = () => (
   <Box p={3}>
-    <MultiPercentage data={data} />
+    <MultiPercentage data={data}/>
   </Box>
 );

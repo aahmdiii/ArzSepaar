@@ -1,8 +1,6 @@
 import Colors from '../../../../../../../../../../libs/theme/ui/src/config/variable/colors';
 
-export const xAxisData = ['Category 1', 'Category 2', 'Category 3', 'Category 4'];
-export const yAxisData = [10, 25, 15, 30];
-export const optionBar:IOptionBar = {
+export const optionBar: IOptionBar = {
   barWidth: '15px',
   itemStyle: {
     color: Colors.success['900'],
@@ -13,7 +11,7 @@ export const optionBar:IOptionBar = {
   },
 }
 
-export const optionsLine:IOptionsLine = {
+export const optionsLine: IOptionsLine = {
   smooth: true,
   itemStyle: {
     color: Colors.success['400'],
