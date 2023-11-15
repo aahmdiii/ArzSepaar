@@ -44,19 +44,16 @@ const ExportExcel: FC<IExportExcel> = ({
         exportToExcel(dataForDownload, fileName as string);
     }
     setDownloadTriggered(false);
-  }, [downloadTriggered]);
+  }, [dataForDownload]);
 
   const downloadExcel = (excel: any) => {
     if (apply) {
       apply();
     }
     setDownloadTriggered(true);
-    excel(
-      {},
-      {
-        onSuccess: (data: any) => data,
-      }
-    );
+    excel({}, {
+      onSuccess: (data:any) => data,
+    });
   };
 
   return (

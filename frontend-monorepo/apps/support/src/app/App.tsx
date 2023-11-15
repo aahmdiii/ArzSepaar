@@ -9,7 +9,7 @@ import { sidebarTop } from '@support/core/constant/Sidebar';
 const App = () => {
   return (
     <>
-      <Sidebar sidebarTop={sidebarTop} />
+      <Sidebar  sidebarTop={sidebarTop} />
       <ZionMain marginX={'auto'}>
         <Container sx={{ maxWidth: 'unset !important' }}>
           <Box

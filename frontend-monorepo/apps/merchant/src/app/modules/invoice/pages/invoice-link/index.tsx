@@ -57,6 +57,8 @@ const InvoiceLink: FC = () => {
   const { mutate: getInvoiceLink, isLoading: isLoadingGetInformation } =
     useMutation(invoiceLink.useGetInvoiceLinkList);
 
+  const { mutate: getInvoiceLinkForExportExcel,data: detaExcel,  isLoading: isLoadingExcel } =
+    useMutation(invoiceLink.useGetInvoiceLinkList)
   // -----------------------------methods------------------------------------
   const fillDataForInvoiceTable = (data: IResponse, count: number) => {
     const invoiceList: IInvoiceListDto[] = [];
@@ -92,6 +94,23 @@ const InvoiceLink: FC = () => {
   useEffect(() => {
     getInvoiceLinkInformation(undefined);
   }, [currentShop, currentShop?.id]);
+  const [excelData, setExcelData] = useState();
+  const downloadExcel = () => {
+    getInvoiceLinkForExportExcel({
+      id: currentShop?.id,
+      params: {
+        limit: 9999,
+        offset: null,
+        reference__icontains: filterField.reference__icontains,
+        order_id__icontains: filterField.order_id__icontains,
+      },
+    }, {
+      onSuccess: (data) => {
+        setExcelData(data.data.results);
+      },
+    });
+  };
+
 
   return (
     <>
@@ -108,6 +127,18 @@ const InvoiceLink: FC = () => {
             apply={() => getInvoiceLinkInformation(filterField)}
             totalCount={countInvoice}
             closeFilter={() => clearFilter()}
+            isLoadingExcel={isLoadingExcel}
+            dataForDownload={excelData}
+            dataExportExcel={() => downloadExcel()}
+            applyExcel={() => {
+              getInvoiceLinkForExportExcel({
+                id: currentShop?.id,
+                params: {
+                  reference__icontains: filterField.reference__icontains,
+                  order_id__icontains: filterField.order_id__icontains,
+                }
+              })
+            }}
           >
             <Box display="flex" gap={2} flexWrap="wrap">
               <Grid container spacing={2}>

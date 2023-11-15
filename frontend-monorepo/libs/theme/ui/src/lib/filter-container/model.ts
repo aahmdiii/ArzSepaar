@@ -3,6 +3,7 @@ import {ReactNode} from 'react';
 export interface IFilterContainer {
   children?: ReactNode,
   apply?: () => void,
+  applyExcel?: () => void,
   fileName?: string,
   dataExportExcel?: () => void,
   dataExportPdf?: () => void,
