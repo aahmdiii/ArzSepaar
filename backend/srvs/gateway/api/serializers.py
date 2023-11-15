@@ -542,6 +542,7 @@ class SupportShopIPSerializer(BaseSerializer):
 
 
 class SupportShopWalletSerializer(BaseSerializer):
+    currency: CharField = CharField(source="currency.name", required=True)
     status: CharField = CharField(source="standard_status", read_only=True)
 
     class Meta:
@@ -549,9 +550,16 @@ class SupportShopWalletSerializer(BaseSerializer):
         fields = [
             *BaseSerializer.Meta.fields,
             "shop",
+            "currency",
             "address",
             "status",
         ]
+
+    def create(self, validated_data):
+        currency: Currency = get_object_or_404(Currency, name=validated_data["currency"]["name"])
+
+        validated_data["currency"] = currency
+        return super().create(validated_data)
 
 
 class SupportMemberSerializer(BaseSerializer):
@@ -2175,6 +2183,8 @@ class SelfAffiliateDepositSerializer(Serializer):
 
 
 class SelfShopWalletSerializer(WithOTPSerializer):
+    shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(read_only=True)
+    currency: CharField = CharField(source="currency.name", required=True)
     status: CharField = CharField(source="standard_status", read_only=True)
 
     class Meta:
@@ -2182,6 +2192,7 @@ class SelfShopWalletSerializer(WithOTPSerializer):
         fields = [
             *WithOTPSerializer.Meta.fields,
             "shop",
+            "currency",
             "address",
             "status",
         ]
@@ -2190,7 +2201,11 @@ class SelfShopWalletSerializer(WithOTPSerializer):
         ]
 
     def create(self, validated_data):
-        validated_data["shop"] = Shop.objects.get(id=self.context["view"].kwargs["shop_pk"])
+        shop_pk = self.context["view"].kwargs["shop_pk"]
+        currency: Currency = get_object_or_404(Currency, name=validated_data["currency"]["name"])
+
+        validated_data["shop"] = get_object_or_404(Shop, pk=shop_pk)
+        validated_data["currency"] = currency
         return super().create(validated_data)
 
 

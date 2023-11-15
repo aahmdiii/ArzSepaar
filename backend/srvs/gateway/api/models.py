@@ -74,6 +74,7 @@ from backend.libs.livecoinwatch import LiveCoinWatchAdapter
 from backend.srvs.gateway.api.exceptions import (
     AlreadyAccepted,
     ConversionAlreadyAccepted,
+    DisabledCoin,
     DuplicateInternalTransaction,
     DuplicateTransaction,
     DustTransaction,
@@ -1362,6 +1363,12 @@ class ShopWallet(BaseAbstractModel):
     shop: ForeignKey = ForeignKey(
         to=Shop, on_delete=RESTRICT, related_name="wallets", db_index=True,
     )
+    currency: ForeignKey[Currency] = ForeignKey(
+        to=Currency,
+        on_delete=RESTRICT,
+        related_name="wallets",
+        db_index=True,
+    )
     address: TextField[str] = TextField()
     status: SmallIntegerField[int] = SmallIntegerField(
         choices=Status.choices,
@@ -1369,6 +1376,13 @@ class ShopWallet(BaseAbstractModel):
         db_index=True,
     )
     ordering_fields = ["-created_at"]
+
+    def save(self, *args, **kwargs):
+        if self.currency.disable:
+            raise DisabledCoin(
+                "selected currency is disable please select another coin",
+            )
+        super().save(*args, **kwargs)
 
     @property
     def standard_status(self) -> str:

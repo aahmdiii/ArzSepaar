@@ -1403,6 +1403,7 @@ class SelfShopViewSet(
         filterset_fields = {
             "address": ["icontains"],
             "status": ["exact"],
+            "currency__name": ["exact"],
             "created_at": ["gt", "lt"],
         }
         ordering_fields = ["created_at"]
@@ -1701,6 +1702,7 @@ class SupportShopWalletViewSet(ModelViewSet):
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     filterset_fields = {
         "shop": ["exact"],
+        "currency__name": ["exact"],
         "status": ["exact"],
         "address": ["icontains"],
     }
