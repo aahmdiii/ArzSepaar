@@ -1355,13 +1355,38 @@ class PublicSubscriptionSerializer(BasePublicShopInfoSerializer):
 
 
 class PublicSubscriptionCustomerSerializer(BaseSerializer):
-    subscription: PublicSubscriptionSerializer = PublicSubscriptionSerializer()
+    shop_name: CharField = CharField(
+        source="subscription.shop.name",
+        read_only=True,
+    )
+    shop_active: BooleanField = BooleanField(
+        source="shop.active",
+        read_only=True,
+    )
+    shop_currencies = BasePublicShopCurrencySerializer(
+        source="shop.shopcurrency_set",
+        many=True,
+        read_only=True,
+    )
+    amount: BooleanField = BooleanField(
+        source="subscription.amount",
+        read_only=True,
+    )
+    currency = BasePublicShopCurrencySerializer(
+        source="subscription.currency",
+        many=True,
+        read_only=True,
+    )
 
     class Meta:
         model = SubscriptionCustomer
         fields = [
             *BaseSerializer.Meta.fields,
-            "subscription",
+            "shop_name",
+            "shop_active",
+            "shop_currencies",
+            "amount",
+            "currency",
             "email",
         ]
 
