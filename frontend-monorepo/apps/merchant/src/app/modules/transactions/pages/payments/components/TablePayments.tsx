@@ -18,7 +18,7 @@ import PaymentDrawer from './PaymentDrawer';
 import useTheme from '@mui/material/styles/useTheme';
 import useMediaQuery from '@mui/material/useMediaQuery';
 
-const TablePayments:FC<IPaymentTableProp> = ({ paymentsList, isLoading, count }) => {
+const TablePayments: FC<IPaymentTableProp> = ({paymentsList, isLoading, count}) => {
   const theme = useTheme();
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [information, setInformationModal] = useState<IPaymentTable>({
@@ -66,26 +66,30 @@ const TablePayments:FC<IPaymentTableProp> = ({ paymentsList, isLoading, count })
               <Typography>Not Found Data</Typography>
             ) : (
               <>
-                {paymentsList.map((row,index) => (
+                {paymentsList.map((row, index) => (
                   <TableRow key={index}>
                     <TableCell align="center">
                       {row.reference}
                     </TableCell>
                     <TableCell align="center">{row.amount}</TableCell>
-                    <TableCell align="center" sx={{ display: isMobile ? 'none' : 'table-cell' }}>{row.received_amount}</TableCell>
-                    <TableCell align="center" sx={{ display: isMobile ? 'none' : 'table-cell' }}>{row.outcome_amount}</TableCell>
+                    <TableCell align="center"
+                      sx={{display: isMobile ? 'none' : 'table-cell'}}>{row.received_amount}</TableCell>
+                    <TableCell align="center"
+                      sx={{display: isMobile ? 'none' : 'table-cell'}}>{row.outcome_amount}</TableCell>
                     <TableCell align="center">
                       <Typography color={colorStatus[row.status.toLowerCase()]}>
-                        {isMiniMobile ? <img src={iconStatus[row.status.toLowerCase()]} alt="" width='25px' height="25px"/> : row.status}
+                        {isMiniMobile ? <img src={iconStatus[row.status.toLowerCase()]} alt="" width='25px'
+                          height="25px"/> : row.status}
                       </Typography>
                     </TableCell>
-                    <TableCell align="center" sx={{ display: isMiniMobile ? 'none' : 'table-cell' }}>{moment(row.created_at).format('DD MMM YYYY hh:mm a')}</TableCell>
+                    <TableCell align="center"
+                      sx={{display: isMiniMobile ? 'none' : 'table-cell'}}>{moment(row.created_at).format('DD MMM YYYY hh:mm a')}</TableCell>
                     <TableCell align="center" onClick={() => {
                       setIsOpen(true);
                       setInformationModal(row)
                     }}>
-                      <SvgIcon sx={{ width: '20 px', height: '20px' }}>
-                        <EyeIcon />
+                      <SvgIcon sx={{width: '20 px', height: '20px', opacity: '0.6'}}>
+                        <EyeIcon/>
                       </SvgIcon>
                     </TableCell>
                   </TableRow>
@@ -103,7 +107,7 @@ const TablePayments:FC<IPaymentTableProp> = ({ paymentsList, isLoading, count })
         }
       </TableList>
       <PaymentModal setIsOpen={setIsOpen} isOpen={isOpen} listTable={information}/>
-      <PaymentDrawer open={isOpen} setOpen={setIsOpen} drawerPosition='bottom' paymentList={information} />
+      <PaymentDrawer open={isOpen} setOpen={setIsOpen} drawerPosition='bottom' paymentList={information}/>
     </>
   )
 }

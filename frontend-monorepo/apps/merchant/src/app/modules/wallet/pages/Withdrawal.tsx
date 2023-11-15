@@ -8,7 +8,7 @@ import {useTranslation} from 'react-i18next';
 import {ContentPage} from '@merchant/app/modules/wallet/core/style';
 import {useNavigate} from 'react-router-dom';
 import ArrowLeftIcon from '@new-zion/assets/svg/arrow-left.svg';
-import {ZionSelect} from '@new-zion/theme-ui';
+import {ZionSelect, OTP} from '@new-zion/theme-ui';
 import {useMutation} from '@tanstack/react-query';
 import {walletApi} from '../core/services';
 import {toast} from 'react-toastify';
@@ -17,12 +17,6 @@ import CircularProgress from '@mui/material/CircularProgress';
 import {ZionColor} from '@mui/material/styles/createPalette';
 import {IAvailableCoin, IWithdrawalData, IOptionItem} from '../core/model';
 import {useShopContext} from '@merchant/core/context/ShopProvider';
-
-interface Currency {
-  currency_name: string;
-  currency_fee: number;
-  currency_price: number;
-}
 
 const Withdrawal: FC = () => {
   const {currentShop} = useShopContext();
@@ -39,19 +33,23 @@ const Withdrawal: FC = () => {
   const [price, setPrice] = useState<number>();
   const [priceAvailable, setPriceAvailable] = useState<number>();
   const [availableCoin, setAvailableCoin] = useState<IAvailableCoin>({balance: 0, currency_name: ''});
-  const generateWithdraw = () => {
+  const [isOpenModalOtp, setIsOpenModalOtp] = useState<boolean>(false);
+
+  const generateWithdraw = (event: string) => {
     postWithdrawal({
       id: currentShop?.id,
-      params: {
+      body: {
         address: withdrawData.address,
         amount: withdrawData.amount,
-        currency: withdrawData.currency as Currency,
+        currency: withdrawData.currency.currency_name,
         note: withdrawData.note,
+        token: event
       }
     }, {
       onSuccess: ({data}) => {
         setTimeout(() => {
           toast.success('Your withdraw has been sent');
+          setIsOpenModalOtp(false);
         }, 100);
       },
     });
@@ -192,7 +190,8 @@ const Withdrawal: FC = () => {
               <Box marginTop="10px" marginBottom="5px" sx={{width: {xs: '70%', lg: '55%', md: '55%'}}}>
                 <TextField
                   placeholder={t('wallet.walletAddress')}
-                  onChange={(e) => withdrawDataChange('note', e.target.value)}
+                  value={withdrawData.address}
+                  onChange={(e) => withdrawDataChange('address', e.target.value)}
                   multiline
                   maxRows={4}
                 />
@@ -294,7 +293,7 @@ const Withdrawal: FC = () => {
                   variant="xLarge"
                   color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
                   marginTop="5px"
-                  sx={{wordBreak: 'break-all'}}
+                  sx={{lineBreak: 'anywhere'}}
                 >
                   {ValidatePrice(withdrawData.amount - withdrawData.currency.currency_fee)}
                   &nbsp;
@@ -312,7 +311,7 @@ const Withdrawal: FC = () => {
               )
           }
           <Box>
-            <Button variant="contained" onClick={() => generateWithdraw()} disabled={generateLoading}>
+            <Button variant="contained" onClick={() => setIsOpenModalOtp(true)} disabled={generateLoading}>
               {
                 generateLoading
                   ? <CircularProgress color="inherit" size={25}/>
@@ -326,6 +325,11 @@ const Withdrawal: FC = () => {
           </Box>
         </Box>
       </ContentPage>
+      <OTP
+        sendOtp={(event) => generateWithdraw(event)}
+        isOpenModalOtp={isOpenModalOtp}
+        setIsOpenModalOtp={setIsOpenModalOtp}
+      />
     </Box>
   );
 }

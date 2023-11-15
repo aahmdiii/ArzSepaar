@@ -4,19 +4,14 @@ import {IncomeApiRequestOptions, IWithdrawalApiRequestOptions, ReferralApiReques
 
 export const SHOP_URL = 'shops/';
 
-interface IOptionItem {
-  currency_name: string;
-  currency_fee: number;
-  currency_price: number;
-}
-
 export type ParamsWithdrawal = {
   id?: string;
-  params: {
+  body: {
     address: string,
     amount: number,
-    currency: IOptionItem,
+    currency: string,
     note: string,
+    token: string,
   }
 };
 export const affiliateService = {
@@ -54,15 +49,7 @@ export const affiliateService = {
     return apiService.get(`${SHOP_URL}${params.id}/affiliate-withdrawals/`, queryParameters)
   },
   postWithdrawal: (params: ParamsWithdrawal) => {
-    const queryParameters = {
-      params: {
-        address: params.params.address,
-        amount: params.params.amount,
-        currency: params.params.currency,
-        note: params.params.note,
-      },
-    };
-    return apiService.post(SHOP_URL + params.id + '/affiliate-withdrawals/', queryParameters)
+    return apiService.post(SHOP_URL + params.id + '/affiliate-withdrawals/', params.body)
   },
   useGetBalanceAvailable: ({id}: Params) =>
     apiService.get(SHOP_URL + id + '/balance/'),

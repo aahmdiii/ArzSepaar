@@ -13,11 +13,11 @@ import CopyIcon from '@new-zion/assets/svg/copyMini.svg'
 import useTheme from '@mui/material/styles/useTheme';
 import useMediaQuery from '@mui/material/useMediaQuery';
 
-export const TableInvoiceLink:FC<ITableInvoiceLink> = ({ invoiceList, setIsOpen, setInformationModal, isLoading }) => {
+export const TableInvoiceLink: FC<ITableInvoiceLink> = ({invoiceList, setIsOpen, setInformationModal, isLoading}) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('lg'));
   const copyToClipboard = useCallback(
-    (text:string) => {
+    (text: string) => {
       toast.success('Copy to clipboard')
       navigator.clipboard.writeText(text);
     },
@@ -37,9 +37,10 @@ export const TableInvoiceLink:FC<ITableInvoiceLink> = ({ invoiceList, setIsOpen,
         invoiceList.map((row) => (
           <TableRow key={row.reference}>
             <TableCell>{row.reference}</TableCell>
-            <TableCell align="center" sx={{ display: isMobile ? 'none' : 'table-cell' }}>{row.order_id}</TableCell>
+            <TableCell align="center" sx={{display: isMobile ? 'none' : 'table-cell'}}>{row.order_id}</TableCell>
             <TableCell align="center">{row.amount} ({row.currency})</TableCell>
-            <TableCell align="center" sx={{ display: isMobile ? 'none' : 'flex', justifyContent: 'center', alignItems: 'center' }}>
+            <TableCell align="center"
+              sx={{display: isMobile ? 'none' : 'flex', justifyContent: 'center', alignItems: 'center'}}>
               <Typography
                 sx={{
                   cursor: 'pointer',
@@ -53,8 +54,8 @@ export const TableInvoiceLink:FC<ITableInvoiceLink> = ({ invoiceList, setIsOpen,
               >
                 {import.meta.env.VITE_APP_CHECKOUT + row.id}
               </Typography>
-              <SvgIcon width='20px' sx={{ height: '20px', opacity: 0.6 }}>
-                <CopyIcon />
+              <SvgIcon width='20px' sx={{height: '20px', opacity: 0.6}}>
+                <CopyIcon/>
               </SvgIcon>
             </TableCell>
             <TableCell align="center">{moment(row.created_at).format('DD MMM YYYY hh:mm a')}</TableCell>
@@ -65,8 +66,8 @@ export const TableInvoiceLink:FC<ITableInvoiceLink> = ({ invoiceList, setIsOpen,
                 setInformationModal(row);
               }}
             >
-              <SvgIcon sx={{ width: '20 px', height: '20px' }}>
-                <EyeIcon />
+              <SvgIcon sx={{width: '20 px', height: '20px', opacity: '0.6'}}>
+                <EyeIcon/>
               </SvgIcon>
             </TableCell>
           </TableRow>

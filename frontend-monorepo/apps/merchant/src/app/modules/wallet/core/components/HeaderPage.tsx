@@ -15,13 +15,13 @@ export interface IHeaderPage {
   balance: string | number
 }
 
-export const HeaderPage:FC<IHeaderPage> = ({balance}) => {
+export const HeaderPage: FC<IHeaderPage> = ({balance}) => {
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const {t} = useTranslation();
   return (
     <WalletWidgetContainer>
-      <Box sx={{ width: { lg: '50%', md: '100%' }}}>
-        <WidgetCard title={t('wallet.estimated')} >
+      <Box sx={{width: {lg: '50%', md: '100%'}}}>
+        <WidgetCard title={t('wallet.estimated')}>
           <Box display="flex" flexDirection="column" justifyContent="space-between" height="88px">
             <Typography variant="xLarge">
               {balance ? (
@@ -30,31 +30,37 @@ export const HeaderPage:FC<IHeaderPage> = ({balance}) => {
                   $
                 </>
               ) : (
-                <Skeleton variant="rectangular" width={150} animation="wave" />
+                <Skeleton variant="rectangular" width={150} animation="wave"/>
               )}
             </Typography>
             <Box>
               <Button variant="outlined" size="small" onClick={() => navigate('/wallet/withdrawal')}>
                 {t('global.withdrawal')}
-                <SvgIcon sx={{ width: '15px', ml:0.5 }}>
-                  <RightArrowIcon />
+                <SvgIcon sx={{width: '15px', ml: 0.5}}>
+                  <RightArrowIcon/>
                 </SvgIcon>
               </Button>
             </Box>
           </Box>
         </WidgetCard>
       </Box>
-      <Box sx={{ width: { lg: '50%', md: '100%' }}}>
-        <WidgetCard title={t('global.autoConvert')} >
-          <Box display="flex" flexDirection="column" justifyContent="space-between" height="88px">
+      <Box sx={{width: {lg: '50%', md: '100%'}}}>
+        <WidgetCard title={t('global.autoConvert')}>
+          <Box
+            display="flex"
+            flexDirection="column"
+            justifyContent="space-between"
+            height="88px"
+            onClick={() => navigate('/settings/auto-convert')}
+          >
             <Typography variant="xxSmallMedium">
               {t('wallet.autoConvertText')}
             </Typography>
             <Box>
               <Button variant="outlined" size="small">
                 {t('global.setting')}
-                <SvgIcon sx={{ width: '15px', ml:0.5 }}>
-                  <RightArrowIcon />
+                <SvgIcon sx={{width: '15px', ml: 0.5}}>
+                  <RightArrowIcon/>
                 </SvgIcon>
               </Button>
             </Box>

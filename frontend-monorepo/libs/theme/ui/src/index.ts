@@ -27,6 +27,8 @@ import CurrencyInfo from './constant/currency-info';
 import DateInput from './lib/date-input';
 import DatePicker from './lib/date-picker';
 import colors from './config/variable/colors';
+import OTP from './lib/otp';
+
 export {
   MuiTheme,
   WidgetCard,
@@ -56,5 +58,6 @@ export {
   CurrencyInfo,
   DateInput,
   DatePicker,
-  colors
+  colors,
+  OTP
 };

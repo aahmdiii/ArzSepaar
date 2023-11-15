@@ -6,19 +6,23 @@ type Params = {
   id: string;
 };
 
-interface IOptionItem {
-  currency_name: string;
-  currency_fee: number;
-  currency_price: number;
-}
-
 export type ParamsWithdrawal = {
   id?: string;
-  params: {
+  body: {
     address: string,
     amount: number,
-    currency: IOptionItem,
+    currency: string,
     note: string,
+    token: string,
+  }
+};
+
+export type ParamsConvert = {
+  id?: string;
+  body: {
+    destination_currency: string,
+    amount: number,
+    currency: string,
   }
 };
 
@@ -33,14 +37,10 @@ export const walletApi = {
     apiService.get(SHOP_URL + id + '/shops-currencies/'),
 
   postWithdrawal: (params: ParamsWithdrawal) => {
-    const queryParameters = {
-      params: {
-        address: params.params.address,
-        amount: params.params.amount,
-        currency: params.params.currency,
-        note: params.params.note,
-      },
-    };
-    return apiService.post(SHOP_URL + params.id + '/withdrawals/', queryParameters)
+    return apiService.post(SHOP_URL + params.id + '/withdrawals/', params.body)
+  },
+
+  postConvert: (params: ParamsConvert) => {
+    return apiService.post(SHOP_URL + params.id + '/conversions/', params.body)
   },
 };

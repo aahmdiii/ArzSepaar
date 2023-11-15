@@ -109,7 +109,17 @@
     "noteOptional": "Note (optional)",
     "afterThisAction": "After this action your balance will be replenished.",
     "youReceive": "You receive",
-    "withdrawalAmount": "Withdrawal amount"
+    "withdrawalAmount": "Withdrawal amount",
+    "convert": {
+      "balanceConvert": "Balance convert",
+      "sellCryptocurrencies": "You can sell cryptocurrencies from your shop's current balance. To do this specify the amount and price of cryptocurrency.",
+      "chooseCryptocurrencyForSale": "Choose a cryptocurrency for sale",
+      "chooseCurrencyOfPurchase": "Choose a currency of purchase",
+      "sellPrice": "Sell price per 1",
+      "quantity": "Quantity",
+      "createRequest": "Create a request",
+      "convert": "Convert"
+    }
   },
   "invoiceTools": {
     "createInvoiceLink": "Create invoice link",

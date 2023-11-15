@@ -8,7 +8,7 @@ import {useTranslation} from 'react-i18next';
 import {ContentPage} from '@merchant/app/modules/wallet/core/style';
 import {useNavigate} from 'react-router-dom';
 import ArrowLeftIcon from '@new-zion/assets/svg/arrow-left.svg';
-import {ZionSelect} from '@new-zion/theme-ui';
+import {OTP, ZionSelect} from '@new-zion/theme-ui';
 import {ZionColor} from '@mui/material/styles/createPalette';
 import {affiliateService} from '../../../core/services';
 import {useMutation} from '@tanstack/react-query';
@@ -17,12 +17,6 @@ import Skeleton from '@mui/material/Skeleton';
 import CircularProgress from '@mui/material/CircularProgress';
 import {IAvailableCoin, IOptionItem, IWithdrawalData} from '../../../core/model';
 import {useShopContext} from '@merchant/core/context/ShopProvider';
-
-interface Currency {
-  currency_name: string;
-  currency_fee: number;
-  currency_price: number;
-}
 
 const WithdrawalReferral: FC = () => {
   const {t} = useTranslation();
@@ -39,14 +33,17 @@ const WithdrawalReferral: FC = () => {
   const [priceAvailable, setPriceAvailable] = useState<number>();
   const [availableCoin, setAvailableCoin] = useState<IAvailableCoin>({balance: 0, currency_name: ''});
   const {mutate: postWithdrawal, isLoading: generateLoading} = useMutation(affiliateService.postWithdrawal);
-  const generateWithdraw = () => {
+  const [isOpenModalOtp, setIsOpenModalOtp] = useState<boolean>(false);
+
+  const generateWithdraw = (event: string) => {
     postWithdrawal({
       id: currentShop?.id,
-      params: {
+      body: {
         address: withdrawData.address,
         amount: withdrawData.amount,
-        currency: withdrawData.currency as Currency,
+        currency: withdrawData.currency.currency_name,
         note: withdrawData.note,
+        token: event
       }
     }, {
       onSuccess: ({data}) => {
@@ -118,6 +115,7 @@ const WithdrawalReferral: FC = () => {
       [name]: value,
     }));
   };
+
   return (
     <Box mt={2} mb={4}>
       <Box display="flex" alignItems="center" marginBottom="15px">
@@ -196,7 +194,8 @@ const WithdrawalReferral: FC = () => {
               <Box marginTop="10px" marginBottom="5px" sx={{width: {xs: '70%', lg: '55%', md: '55%'}}}>
                 <TextField
                   placeholder={t('wallet.walletAddress')}
-                  onChange={(e) => withdrawDataChange('note', e.target.value)}
+                  value={withdrawData.address}
+                  onChange={(e) => withdrawDataChange('address', e.target.value)}
                   multiline
                   maxRows={4}
                 />
@@ -298,7 +297,7 @@ const WithdrawalReferral: FC = () => {
                   variant="xLarge"
                   color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
                   marginTop="5px"
-                  sx={{wordBreak: 'break-all'}}
+                  sx={{lineBreak: 'anywhere'}}
                 >
                   {ValidPrice(withdrawData.amount - withdrawData.currency.currency_fee)}
                   &nbsp;
@@ -316,7 +315,7 @@ const WithdrawalReferral: FC = () => {
               )
           }
           <Box>
-            <Button variant="contained" onClick={() => generateWithdraw()} disabled={generateLoading}>
+            <Button variant="contained" onClick={() => setIsOpenModalOtp(true)} disabled={generateLoading}>
               {
                 generateLoading
                   ? <CircularProgress color="inherit" size={25}/>
@@ -330,6 +329,11 @@ const WithdrawalReferral: FC = () => {
           </Box>
         </Box>
       </ContentPage>
+      <OTP
+        sendOtp={(event) => generateWithdraw(event)}
+        isOpenModalOtp={isOpenModalOtp}
+        setIsOpenModalOtp={setIsOpenModalOtp}
+      />
     </Box>
   );
 }

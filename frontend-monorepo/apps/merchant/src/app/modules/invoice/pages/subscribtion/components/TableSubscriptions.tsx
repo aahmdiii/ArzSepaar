@@ -8,7 +8,7 @@ import {tableSubscriptionsHeader, tableSubscriptionsItem} from '../core/constant
 import ModalReadOnlySubscription
   from '@merchant/app/modules/invoice/pages/subscribtion/components/ModalReadOnlySubscription';
 
-const TableSubscriptions:FC = () => {
+const TableSubscriptions: FC = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [information, setInformationModal] = useState({});
   return (
@@ -29,14 +29,14 @@ const TableSubscriptions:FC = () => {
               setIsOpen(true);
               setInformationModal(row)
             }}>
-              <SvgIcon sx={{ width: '20 px', height: '20px' }}>
-                <EyeIcon />
+              <SvgIcon sx={{width: '20 px', height: '20px', opacity: '0.6'}}>
+                <EyeIcon/>
               </SvgIcon>
             </TableCell>
           </TableRow>
         ))}
       </TableList>
-      <ModalReadOnlySubscription isOpen={isOpen} setIsOpen={setIsOpen} />
+      <ModalReadOnlySubscription isOpen={isOpen} setIsOpen={setIsOpen}/>
     </>
   )
 }

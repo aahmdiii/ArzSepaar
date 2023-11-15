@@ -7,12 +7,13 @@ import Colors from '../../config/variable/colors';
 
 const Charts: FC<IData> = ({xAxis, yAxis, variant, option}) => {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  const isMiniMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
   const options = {
     grid: {
       show: true,
-      width: isMobile ? '77%' : '85%',
+      width: isMiniMobile ? '79%' : (isMobile ? '87%' : '89%'),
       height: '80%',
       top: '10%',
       left: '5%',
@@ -28,7 +29,7 @@ const Charts: FC<IData> = ({xAxis, yAxis, variant, option}) => {
     xAxis: {
       show: !isMobile,
       data: xAxis,
-      boundaryGap: variant === 'bar' ,
+      boundaryGap: variant === 'bar',
       axisLine: {
         lineStyle: {
           show: true,
@@ -81,7 +82,7 @@ const Charts: FC<IData> = ({xAxis, yAxis, variant, option}) => {
   };
   return (
     <ReactEcharts
-      option={{ ...options }}
+      option={{...options}}
       style={{height: '400px', width: '100%'}}
     />
   );
