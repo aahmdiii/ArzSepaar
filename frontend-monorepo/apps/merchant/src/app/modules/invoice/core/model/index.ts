@@ -11,6 +11,7 @@ export interface IInvoiceListDto {
   order_id: string | null
   reference: string,
   standard_amount: string,
+
   [key: string]: string | null | boolean;
 }
 
@@ -64,7 +65,7 @@ export type ParamsPos = {
 }
 
 export interface ITitles {
-  [key:string] : string
+  [key: string]: string
 }
 
 export interface IReadExcel {
@@ -83,7 +84,7 @@ export interface IMasPayout {
 }
 
 export interface IReadExcel {
-  [key:string]: string
+  [key: string]: string
 }
 
 export interface IListCvs {
@@ -95,4 +96,11 @@ export interface IListCvs {
 
 export interface ITableMassPayouts {
   cvsList: IListCvs[]
+}
+
+export interface IListDonationLink {
+  id: string,
+  slug: string,
+  visited_count: number,
+  transactions_count: number,
 }

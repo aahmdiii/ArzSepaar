@@ -4,7 +4,7 @@ import EthIcon from '@new-zion/assets/svg/eth.svg';
 import React, {ReactNode} from 'react';
 import {ITitles} from '@merchant/app/modules/invoice/core/model';
 
-export const headerInvoiceTableTable:IHeaderCell[] = [
+export const headerInvoiceTableTable: IHeaderCell[] = [
   {
     id: '1',
     label: 'global.reference',
@@ -36,7 +36,7 @@ export const headerInvoiceTableTable:IHeaderCell[] = [
     textAlign: 'center',
   },
 ];
-export const headerInvoiceTableTableMobile:IHeaderCell[] = [
+export const headerInvoiceTableTableMobile: IHeaderCell[] = [
   {
     id: 'reference',
     label: 'global.reference',
@@ -64,15 +64,16 @@ export interface IRows {
   icon: ReactNode,
   sum: string | number
 }
-export const rows:IRows[] = [
+
+export const rows: IRows[] = [
   {
     currency: 'BTC',
-    icon: <BtcIcon />,
+    icon: <BtcIcon/>,
     sum: '10'
   },
   {
     currency: 'Eth',
-    icon: <EthIcon />,
+    icon: <EthIcon/>,
     sum: '10'
   },
 ];
@@ -94,7 +95,7 @@ export interface IListTabsItem {
   isDisable: boolean,
 }
 
-export const listTabsItem:IListTabsItem[] = [
+export const listTabsItem: IListTabsItem[] = [
   {
     label: 'Invoice Links',
     value: 'invoice',
@@ -103,7 +104,7 @@ export const listTabsItem:IListTabsItem[] = [
   {
     label: 'Donations',
     value: 'donations',
-    isDisable: true,
+    isDisable: false,
   },
   {
     label: 'Subscriptions',
@@ -150,10 +151,10 @@ export const titles: ITitles = {
 
 export const excelTemplate = [
   ['Currency', 'Address', 'Memo', 'Amount'],
-  ['USDTTRC20', 'TUivsSe6HwsRShfvNscryGkyVDSbr3NVG4' ,'715270187', '2728.02'],
+  ['USDTTRC20', 'TUivsSe6HwsRShfvNscryGkyVDSbr3NVG4', '715270187', '2728.02'],
 ]
 
-export const dataHeaderTableMassPayout:IHeaderCell[] = [
+export const dataHeaderTableMassPayout: IHeaderCell[] = [
   {
     id: 'currency',
     label: 'Currency',
@@ -175,3 +176,11 @@ export const dataHeaderTableMassPayout:IHeaderCell[] = [
     textAlign: 'right',
   },
 ];
+
+export const headerTableDonationLink: IHeaderCell[] = [
+  {id: '1', label: 'Link', textAlign: 'center'},
+  {id: '2', label: 'Views', textAlign: 'center'},
+  {id: '3', label: 'Transactions', textAlign: 'center'},
+  {id: '4', label: 'Action', textAlign: 'center'},
+];
+

@@ -44,7 +44,8 @@
     "orderDescription": "Order description",
     "price": "Price",
     "light": "Light",
-    "important": "Important"
+    "important": "Important",
+    "NoDataYet": "No data here yet"
   },
   "sidebar": {
     "start": "Start",
