@@ -13,7 +13,45 @@ docker_image(
     extra_build_args=[
         "VITE_BASE_URL=https://dev-zion-api.devastation.ru/",
         "VITE_APP_AUTH=https://dev-zion-auth.devastation.ru/",
-        "VITE_APP_CHECKOUT=https://dev-zion-checkout.devastation.ru/invoice/",
+        "VITE_APP_CHECKOUT=https://dev-zion-checkout.devastation.ru/",
+        "APP_NAME=merchant",
+    ],
+    dependencies=[
+        "//nginx",
+        ":files",
+    ],
+)
+
+docker_image(
+    name="merchant-digitalocean-stage",
+    repository="registry.digitalocean.com/zion-registry/merchant-frontend",
+    image_tags=[
+        "stage-latest",
+        "stage-{build_args.CI_IMAGE_TAG}",
+    ],
+    extra_build_args=[
+        "VITE_BASE_URL=https://stage-zion-api.devastation.ru/",
+        "VITE_APP_AUTH=https://stage-zion-auth.devastation.ru/",
+        "VITE_APP_CHECKOUT=https://stage-zion-checkout.devastation.ru/",
+        "APP_NAME=merchant",
+    ],
+    dependencies=[
+        "//nginx",
+        ":files",
+    ],
+)
+
+docker_image(
+    name="merchant-digitalocean-prod",
+    repository="registry.digitalocean.com/zion-registry/merchant-frontend",
+    image_tags=[
+        "latest",
+        "{build_args.CI_IMAGE_TAG}",
+    ],
+    extra_build_args=[
+        "VITE_BASE_URL=https://api.zion.ae/",
+        "VITE_APP_AUTH=https://auth.zion.ae/",
+        "VITE_APP_CHECKOUT=https://checkout.zion.ae/",
         "APP_NAME=merchant",
     ],
     dependencies=[
@@ -41,7 +79,41 @@ docker_image(
     ],
 )
 
+docker_image(
+    name="support-digitalocean-stage",
+    repository="registry.digitalocean.com/zion-registry/support-frontend",
+    image_tags=[
+        "stage-latest",
+        "stage-{build_args.CI_IMAGE_TAG}",
+    ],
+    extra_build_args=[
+        "VITE_BASE_URL=https://stage-zion-support-api.devastation.ru/",
+        "VITE_APP_AUTH=https://stage-zion-auth.devastation.ru/",
+        "APP_NAME=support",
+    ],
+    dependencies=[
+        "//nginx",
+        ":files",
+    ],
+)
 
+docker_image(
+    name="support-digitalocean-prod",
+    repository="registry.digitalocean.com/zion-registry/support-frontend",
+    image_tags=[
+        "latest",
+        "{build_args.CI_IMAGE_TAG}",
+    ],
+    extra_build_args=[
+        "VITE_BASE_URL=https://support-api.zion.ae/",
+        "VITE_APP_AUTH=https://auth.zion.ae/",
+        "APP_NAME=support",
+    ],
+    dependencies=[
+        "//nginx",
+        ":files",
+    ],
+)
 
 
 docker_image(
@@ -53,6 +125,40 @@ docker_image(
     ],
     extra_build_args=[
         "VITE_BASE_URL=https://dev-zion-public-api.devastation.ru/",
+        "APP_NAME=checkout",
+    ],
+    dependencies=[
+        "//nginx",
+        ":files",
+    ],
+)
+
+docker_image(
+    name="checkout-digitalocean-stage",
+    repository="registry.digitalocean.com/zion-registry/checkout-frontend",
+    image_tags=[
+        "stage-latest",
+        "stage-{build_args.CI_IMAGE_TAG}",
+    ],
+    extra_build_args=[
+        "VITE_BASE_URL=https://stage-zion-public-api.devastation.ru/",
+        "APP_NAME=checkout",
+    ],
+    dependencies=[
+        "//nginx",
+        ":files",
+    ],
+)
+
+docker_image(
+    name="checkout-digitalocean-prod",
+    repository="registry.digitalocean.com/zion-registry/checkout-frontend",
+    image_tags=[
+        "latest",
+        "{build_args.CI_IMAGE_TAG}",
+    ],
+    extra_build_args=[
+        "VITE_BASE_URL=https://public-api.zion.ae/",
         "APP_NAME=checkout",
     ],
     dependencies=[
