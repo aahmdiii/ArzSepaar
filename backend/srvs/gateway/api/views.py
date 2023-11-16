@@ -42,6 +42,7 @@ from backend.srvs.gateway.api.authentication import (
     TestEnvironmentAuthentication,
 )
 from backend.srvs.gateway.api.exceptions import (
+    DuplicateSubscriptionCustomerException,
     EmptyPayment,
     InsufficientNativeCurrency,
     InvalidCurrency,
@@ -1100,11 +1101,14 @@ class SelfShopViewSet(
             serializer.is_valid(raise_exception=True)
             validated_data = serializer.validated_data
             subscription: Subscription = get_object_or_404(self.get_queryset(), pk=pk)
-            subscription_customer = SubscriptionCustomer(
-                email=validated_data["email"],
-                subscription=subscription,
-            )
-            subscription_customer.save()
+            try:
+                subscription_customer = SubscriptionCustomer(
+                    email=validated_data["email"],
+                    subscription=subscription,
+                )
+                subscription_customer.save()
+            except IntegrityError:
+                raise DuplicateSubscriptionCustomerException
             result_serializer = SelfInviteSubscriptionCustomerSerializer(instance=subscription_customer)
             return Response(status=HTTP_201_CREATED, data=result_serializer.data)
 
