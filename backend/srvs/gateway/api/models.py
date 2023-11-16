@@ -574,6 +574,11 @@ class Network(BaseAbstractModel):
     explorer_url: TextField[str] = TextField(null=True, blank=True)
     min_confirmation: SmallIntegerField[str] = SmallIntegerField(default=10)
 
+    fee_fluctuate: DecimalField[Decimal] = DecimalField(
+        max_digits=PERCENTAGE_MAX_DIGITS,
+        decimal_places=PERCENTAGE_DECIMAL_PLACES,
+        default=0,
+    )
     objects = NetworkManager()
 
     def __str__(self) -> str:
@@ -2362,7 +2367,11 @@ class Payment(TransactionRequest):
             # We have to consider exchange rate between native coin and coin
             # because "fee" currency is same as native coin
             if self.fixed_rate:
-                self.fee = (self.calculated_fee // denominator) * denominator
+                fee = self.calculated_fee
+                # We include fee fluctuate in fee
+                fee += fee * currency.network.fee_fluctuate
+
+                self.fee = (fee // denominator) * denominator
             else:
                 self.fee = 0
 
