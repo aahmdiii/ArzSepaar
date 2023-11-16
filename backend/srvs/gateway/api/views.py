@@ -1402,6 +1402,7 @@ class SelfShopViewSet(
         CreateModelMixin,
         ListModelMixin,
         RetrieveModelMixin,
+        DestroyModelMixin,
         GenericViewSet,
     ):
         permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
@@ -1434,6 +1435,7 @@ class SelfShopViewSet(
         CreateModelMixin,
         ListModelMixin,
         RetrieveModelMixin,
+        DestroyModelMixin,
         GenericViewSet,
     ):
         permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
