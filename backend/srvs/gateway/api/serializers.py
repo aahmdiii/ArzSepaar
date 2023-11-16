@@ -648,6 +648,77 @@ class SupportInvoiceSerializer(BaseInvoiceSerializer):
         ]
 
 
+class SupportDonationLinkSerializer(BaseSerializer):
+    visited_count: IntegerField = IntegerField(read_only=True)
+    transactions_count: IntegerField = IntegerField(read_only=True)
+
+    class Meta:
+        model = DonationLink
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "shop",
+            "slug",
+            "require_email",
+            "show_email",
+            "require_phone",
+            "show_phone",
+            "require_name",
+            "show_name",
+            "require_social_link",
+            "show_social_link",
+            "visited_count",
+            "transactions_count",
+        ]
+
+
+class SupportPosLinkSerializer(BaseSerializer):
+    class Meta:
+        model = PosLink
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "shop",
+            "slug",
+        ]
+
+
+class SupportSubscriptionCustomerSerializer(BaseSerializer):
+    class Meta:
+        model = SubscriptionCustomer
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "email",
+            "accepted",
+        ]
+
+
+class SupportSubscriptionSerializer(BaseSerializer):
+    subscribers: SupportSubscriptionCustomerSerializer = SupportSubscriptionCustomerSerializer(
+        many=True,
+        read_only=True,
+    )
+    amount: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        source="standard_amount",
+        required=True,
+    )
+    currency: CharField = CharField(source="currency.name", required=True)
+
+    class Meta:
+        model = Subscription
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "shop",
+            "interval_day",
+            "currency",
+            "amount",
+            "title",
+            "order_id",
+            "order_description",
+            "subscribers",
+        ]
+
+
 class SupportManualCollectPayment(Serializer):
     tx_hash: CharField = CharField(max_length=256, write_only=True)
 

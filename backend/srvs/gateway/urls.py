@@ -30,14 +30,17 @@ from backend.srvs.gateway.api.views import (
     SubscriptionCustomerViewSet,
     SupportConversionViewSet,
     SupportCurrencyViewSet,
+    SupportDonationLinkViewSet,
     SupportHookViewSet,
     SupportInvoiceViewSet,
     SupportNetworkViewSet,
     SupportPaymentViewSet,
+    SupportPosLinkViewSet,
     SupportSessionViewSet,
     SupportShopIPViewSet,
     SupportShopViewSet,
     SupportShopWalletViewSet,
+    SupportSubscriptionViewSet,
     SupportTransactionViewSet,
     SupportUserViewSet,
     SupportWalletViewSet,
@@ -147,6 +150,9 @@ support_router.register(r"shop-ips", SupportShopIPViewSet, basename="support_ips
 support_router.register(r"shop-wallets", SupportShopWalletViewSet, basename="support_shop_wallets")
 support_router.register(r"currencies", SupportCurrencyViewSet, basename="support_currencies")
 support_router.register(r"invoices", SupportInvoiceViewSet, basename="support_invoices")
+support_router.register(r"donation-links", SupportDonationLinkViewSet, basename="support_donation_links")
+support_router.register(r"pos-links", SupportPosLinkViewSet, basename="support_pos_links")
+support_router.register(r"subscriptions", SupportSubscriptionViewSet, basename="support_subscriptions")
 support_router.register(r"payments", SupportPaymentViewSet, basename="support_payments")
 support_router.register(r"withdrawals", SupportWithdrawalViewSet, basename="support_withdrawal")
 support_router.register(r"conversions", SupportConversionViewSet, basename="support_conversion")

@@ -149,6 +149,7 @@ from backend.srvs.gateway.api.serializers import (
     SupportBuyNetworkSerializer,
     SupportConversionSerializer,
     SupportCurrencySerializer,
+    SupportDonationLinkSerializer,
     SupportGroupSerializer,
     SupportHookSerializer,
     SupportInvoiceSerializer,
@@ -158,12 +159,14 @@ from backend.srvs.gateway.api.serializers import (
     SupportNetworkSerializer,
     SupportPaymentPrivateKeySerializer,
     SupportPaymentSerializer,
+    SupportPosLinkSerializer,
     SupportReferralLinkSerializer,
     SupportShopCurrencySerializer,
     SupportShopIPSerializer,
     SupportShopSerializer,
     SupportShopTokenSerializer,
     SupportShopWalletSerializer,
+    SupportSubscriptionSerializer,
     SupportTransactionSerializer,
     SupportUserSerializer,
     SupportWalletSerializer,
@@ -1808,6 +1811,52 @@ class SupportInvoiceViewSet(ReadOnlyModelViewSet):
 
         response_serializer = TransactionSerializer(instance=transaction)
         return Response(data=response_serializer.data)
+
+
+class SupportDonationLinkViewSet(ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+    throttle_scope = "support"
+    queryset = DonationLink.objects.all()
+    serializer_class = SupportDonationLinkSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "created_at": ["gt", "lt"],
+        "shop": ["exact"],
+        "reference": ["icontains"],
+        "slug": ["exact"],
+    }
+    ordering_fields = ["created_at"]
+
+
+class SupportPosLinkViewSet(ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+    throttle_scope = "support"
+    queryset = PosLink.objects.all()
+    serializer_class = SupportPosLinkSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "created_at": ["gt", "lt"],
+        "shop": ["exact"],
+        "reference": ["icontains"],
+        "slug": ["exact"],
+    }
+    ordering_fields = ["created_at"]
+
+
+class SupportSubscriptionViewSet(ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+    throttle_scope = "support"
+    queryset = Subscription.objects.all()
+    serializer_class = SupportSubscriptionSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "created_at": ["gt", "lt"],
+        "shop": ["exact"],
+        "currency__name": ["exact"],
+        "reference": ["icontains"],
+        "order_id": ["exact"],
+    }
+    ordering_fields = ["created_at"]
 
 
 class SupportPaymentViewSet(ReadOnlyModelViewSet):
