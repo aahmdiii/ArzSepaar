@@ -14,6 +14,7 @@ import SidebarMenuItem from './SidebarMenuItem';
 import {useTranslation} from 'react-i18next';
 import {useNavigate} from 'react-router-dom';
 import {INavItem} from './core/model/model';
+import {Link} from '@mui/material';
 
 export interface ISidebar {
   sidebarBottom?: INavItem[],
@@ -109,9 +110,9 @@ const Sidebar:FC<ISidebar> = ({
                     <LogoutIcon />
                   </SvgIcon>
                 ) : (
-                  <Typography color="tertiary.100">
+                  <Link underline="none" href='https://dev-zion-auth.devastation.ru/logout/' color="tertiary.100">
                     {t('sidebar.logout')}
-                  </Typography>
+                  </Link>
                 )}
               </Box>
               <Box

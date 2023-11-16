@@ -17,3 +17,24 @@ export interface ILatestSessionTableItem {
 export interface ILatestSessionTable {
   latestSessions: ILatestSessionTableItem[]
 };
+
+export interface IParams {
+  id?: string,
+  params: {
+    limit: number,
+    offset: number,
+  }
+}
+
+export interface IShopWallets {
+  shop?: string,
+  currency: string,
+  address: string,
+  status?: string,
+  token?: string
+}
+
+export interface ICreatePayoutWallets {
+  id?: string,
+  payload: IShopWallets,
+}

@@ -1,5 +1,28 @@
-import {IRows} from '@merchant/app/modules/account/pages/security/core/model';
+import {IRows, IShopWallets} from '../model';
 import {IHeaderCell} from '@merchant/core/models/TableModel';
+
+export const headerPayoutWallet = [
+  {
+    id: '1',
+    label: 'Currency',
+    textAlign: 'left',
+  },
+  {
+    id: '2',
+    label: 'Address',
+    textAlign: 'left',
+  },
+  {
+    id: '3',
+    label: 'Status',
+    textAlign: 'left',
+  },
+  {
+    id: '4',
+    label: 'Actions',
+    textAlign: 'right',
+  },
+]
 
 export const headerTableSecurity:IHeaderCell[] = [
   {
@@ -40,3 +63,8 @@ export const latestSessions:IRows[] = [
     statusMessage: 'Unsuccessful Login',
   },
 ];
+
+export interface ITablePayoutWallets {
+  payoutWalletsList: IShopWallets[],
+  count: number
+}
