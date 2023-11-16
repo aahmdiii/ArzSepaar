@@ -944,7 +944,7 @@ class Shop(BaseAbstractModel):
         adding = self._state.adding
 
         if adding:
-            shops_count = self.owner.shops.count()
+            shops_count = self.owner.owned_shops.count()
             if shops_count + 1 > MAX_NUM_SHOPS:
                 raise TooManyShops(detail=f"You have created {shops_count} shops. Can not create more.")
 
