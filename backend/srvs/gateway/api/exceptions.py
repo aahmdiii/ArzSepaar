@@ -174,3 +174,9 @@ class UserDoesNotExist(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "user does not found with this email address"
     default_code = "not_found_user"
+
+
+class CurrencyDoesNotExist(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "currency does not found with this name"
+    default_code = "not_found_currency"

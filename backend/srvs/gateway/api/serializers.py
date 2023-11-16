@@ -30,8 +30,7 @@ from rest_framework.serializers import (
 from rest_framework.validators import UniqueValidator
 
 from backend.srvs.gateway.api.exceptions import (
-    DisabledCoin,
-    Duplicate,
+    CurrencyDoesNotExist,
     UserDoesNotExist,
 )
 from backend.srvs.gateway.api.models import (
@@ -1019,7 +1018,7 @@ class PublicInvoiceSerializer(BaseInvoiceSerializer, BasePublicShopInfoSerialize
 
 
 class PublicInvoiceGeneratePaymentSerializer(BaseSerializer):
-    currency: CharField = CharField()
+    currency: CharField = CharField(source="currency.name", required=True)
 
     reference: CharField = CharField(read_only=True)
     order_id: CharField = CharField(read_only=True)
@@ -1062,24 +1061,20 @@ class PublicInvoiceGeneratePaymentSerializer(BaseSerializer):
             "due_date",
         ]
 
-    def validate(self, data):
+    def create(self, validated_data):
         invoice = self.context["invoice"]
 
-        currency: Currency = get_object_or_404(Currency, name=data["currency"])
-        if currency.disable:
-            raise DisabledCoin(
-                "selected currency is disable please select another coin",
-            )
+        currency_name = validated_data.pop("currency").pop("name")
+        try:
+            currency: Currency = Currency.objects.get(name=currency_name)
+        except Currency.DoesNotExist:
+            raise CurrencyDoesNotExist
 
-        payments = Payment.objects.filter(preliminary_transaction=invoice)
-        if payments.exists():
-            raise Duplicate("duplicate payment, please create another invoice")
+        validated_data["preliminary_transaction"] = invoice
+        validated_data["currency"] = currency
+        validated_data["type"] = Payment.Type.INVOICE_PAYMENT
 
-        data["preliminary_transaction"] = invoice
-        data["currency"] = currency
-        data["type"] = Payment.Type.INVOICE_PAYMENT
-
-        return data
+        return super().create(validated_data)
 
 
 class PublicGenerateDonationPayment(BaseSerializer):
@@ -1131,18 +1126,17 @@ class PublicGenerateDonationPayment(BaseSerializer):
         validated_data["preliminary_transaction"] = donation
 
         currency_name = validated_data.pop("currency").pop("name")
-        currency: Currency = get_object_or_404(Currency, name=currency_name)
+        try:
+            currency: Currency = Currency.objects.get(name=currency_name)
+        except Currency.DoesNotExist:
+            raise CurrencyDoesNotExist
+
         validated_data["currency"] = currency
-
-        if currency.disable:
-            raise DisabledCoin(
-                "selected currency is disable please select another coin",
-            )
-
-        validated_data["type"] = Payment.Type.DONATION_PAYMENT
 
         amount = validated_data.pop("standard_amount")
         validated_data["amount"] = amount * 10 ** currency.coin.decimals
+
+        validated_data["type"] = Payment.Type.DONATION_PAYMENT
 
         return super().create(validated_data)
 
@@ -1195,17 +1189,17 @@ class PublicGeneratePosPayment(BaseSerializer):
         validated_data["preliminary_transaction"] = pos_link
 
         currency_name = validated_data.pop("currency").pop("name")
-        currency: Currency = get_object_or_404(Currency, name=currency_name)
+        try:
+            currency: Currency = Currency.objects.get(name=currency_name)
+        except Currency.DoesNotExist:
+            raise CurrencyDoesNotExist
+
         validated_data["currency"] = currency
 
-        if currency.disable:
-            raise DisabledCoin(
-                "selected currency is disable please select another coin",
-            )
-
-        validated_data["type"] = Payment.Type.POS_PAYMENT
         amount = validated_data.pop("standard_amount")
         validated_data["amount"] = amount * 10 ** currency.coin.decimals
+
+        validated_data["type"] = Payment.Type.POS_PAYMENT
 
         return super().create(validated_data)
 
@@ -1255,13 +1249,12 @@ class PublicGenerateSubscriptionCustomerPayment(BaseSerializer):
         validated_data["preliminary_transaction"] = subscription_customer
 
         currency_name = validated_data.pop("currency").pop("name")
-        currency: Currency = get_object_or_404(Currency, name=currency_name)
-        validated_data["currency"] = currency
+        try:
+            currency: Currency = Currency.objects.get(name=currency_name)
+        except Currency.DoesNotExist:
+            raise CurrencyDoesNotExist
 
-        if currency.disable:
-            raise DisabledCoin(
-                "selected currency is disable please select another coin",
-            )
+        validated_data["currency"] = currency
 
         validated_data["preliminary_transaction"] = subscription_customer.subscription
         validated_data["subscription_customer"] = subscription_customer
@@ -1656,7 +1649,11 @@ class SelfInvoiceSerializer(BaseSerializer):
         validated_data["shop"] = Shop.objects.get(id=self.context["view"].kwargs["shop_pk"])
 
         currency_name = validated_data.pop("currency").pop("name")
-        currency: Currency = get_object_or_404(Currency, name=currency_name)
+        try:
+            currency: Currency = Currency.objects.get(name=currency_name)
+        except Currency.DoesNotExist:
+            raise CurrencyDoesNotExist
+
         validated_data["currency"] = currency
 
         validated_data["method"] = int(Invoice.Method.ONLINE.value)
@@ -1743,7 +1740,11 @@ class SelfPaymentSerializer(BaseSerializer):
 
     def create(self, validated_data):
         currency_name = validated_data.pop("currency").pop("name")
-        currency: Currency = get_object_or_404(Currency, name=currency_name)
+        try:
+            currency: Currency = Currency.objects.get(name=currency_name)
+        except Currency.DoesNotExist:
+            raise CurrencyDoesNotExist
+
         validated_data["currency"] = currency
 
         validated_data["preliminary_transaction"] = PreliminaryTransaction.objects.create(
@@ -1819,7 +1820,11 @@ class SelfWithdrawalSerializer(SelfBaseWithdrawalSerializer, WithOTPSerializer):
         shop_pk = self.context["view"].kwargs.get("shop_pk")
 
         currency_name = validated_data.pop("currency").pop("name")
-        currency: Currency = get_object_or_404(Currency, name=currency_name)
+        try:
+            currency: Currency = Currency.objects.get(name=currency_name)
+        except Currency.DoesNotExist:
+            raise CurrencyDoesNotExist
+
         validated_data["currency"] = currency
 
         preliminary_transaction = PreliminaryTransaction.objects.create(shop_id=shop_pk)
@@ -1877,7 +1882,11 @@ class SelfMassWithdrawalSerializer(WithOTPSerializer, BaseSerializer):
             mass_withdrawal: MassWithdrawal = super().create(validated_data)
 
             for withdrawal in withdrawals:
-                currency: Currency = get_object_or_404(Currency, name=withdrawal["currency"]["name"])
+                try:
+                    currency: Currency = Currency.objects.get(name=withdrawal["currency"]["name"])
+                except Currency.DoesNotExist:
+                    raise CurrencyDoesNotExist
+
                 amount = withdrawal["standard_amount"] * 10 ** currency.coin.decimals
                 withdrawal: Withdrawal = Withdrawal(
                     currency=currency,
@@ -1957,11 +1966,17 @@ class SelfConversionSerializer(BaseSerializer):
         shop_pk = self.context["view"].kwargs.get("shop_pk")
 
         currency_name = validated_data.pop("currency").pop("name")
-        currency: Currency = get_object_or_404(Currency, name=currency_name)
+        try:
+            currency: Currency = Currency.objects.get(name=currency_name)
+        except Currency.DoesNotExist:
+            raise CurrencyDoesNotExist
         validated_data["currency"] = currency
 
         destination_currency_name = validated_data.pop("destination_currency").pop("name")
-        destination_currency: Currency = get_object_or_404(Currency, name=destination_currency_name)
+        try:
+            destination_currency: Currency = Currency.objects.get(name=destination_currency_name)
+        except Currency.DoesNotExist:
+            raise CurrencyDoesNotExist
         validated_data["destination_currency"] = destination_currency
 
         preliminary_transaction = PreliminaryTransaction.objects.create(shop_id=shop_pk)
@@ -2159,7 +2174,10 @@ class SelfSubscriptionSerializer(BaseSerializer):
         validated_data["shop"] = Shop.objects.get(id=self.context["view"].kwargs["shop_pk"])
 
         currency_name = validated_data.pop("currency").pop("name")
-        currency: Currency = get_object_or_404(Currency, name=currency_name)
+        try:
+            currency: Currency = Currency.objects.get(name=currency_name)
+        except Currency.DoesNotExist:
+            raise CurrencyDoesNotExist
         validated_data["currency"] = currency
 
         amount = validated_data.pop("standard_amount")

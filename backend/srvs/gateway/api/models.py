@@ -75,6 +75,7 @@ from backend.srvs.gateway.api.exceptions import (
     AlreadyAccepted,
     ConversionAlreadyAccepted,
     DisabledCoin,
+    Duplicate,
     DuplicateInternalTransaction,
     DuplicateTransaction,
     DustTransaction,
@@ -2287,8 +2288,19 @@ class Payment(TransactionRequest):
     def save(self, *args, **kwargs):
         if self._state.adding:
             currency: Currency = self.currency
+
+            if currency.disable:
+                raise DisabledCoin(
+                    "selected currency is disable please select another coin",
+                )
+
             if hasattr(self.preliminary_transaction, "invoice"):
                 invoice: Invoice = self.preliminary_transaction.invoice
+
+                payments = Payment.objects.filter(preliminary_transaction=invoice)
+                if payments.exists():
+                    raise Duplicate("duplicate payment, please create another invoice")
+
                 rate = invoice.currency.coin.price / currency.coin.price
 
                 self.preliminary_transaction = invoice
