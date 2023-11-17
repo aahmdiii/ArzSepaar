@@ -8,13 +8,19 @@ import Divider from '@mui/material/Divider';
 import Button from '@mui/material/Button';
 import {useTranslation} from 'react-i18next';
 import Skeleton from '@mui/material/Skeleton';
+import TokenTable from '@merchant/app/modules/settings/pages/general/core/components/TokenTable';
+import {ITokenListItem} from '@merchant/app/modules/settings/pages/general/core/model';
+import CircularProgress from '@mui/material/CircularProgress';
 
 export interface ILastSection {
-  apiKey: string,
-  shopId: string | undefined
+  shopId: string | undefined,
+  tokenList: ITokenListItem[],
+  isLoading: boolean,
+  callbackGenerate: () => void,
+  isLoadingGenerate: boolean,
 }
 
-const LastSection:FC<ILastSection> = ({ apiKey, shopId }) => {
+const LastSection:FC<ILastSection> = ({ shopId, isLoading, tokenList, callbackGenerate, isLoadingGenerate }) => {
   const { t } = useTranslation();
   const copyToClipboard = useCallback(
     (text:string | undefined) => {
@@ -60,16 +66,21 @@ const LastSection:FC<ILastSection> = ({ apiKey, shopId }) => {
                   {t('settings.general.apiCheck')}
                 </Typography>
               </Typography>
-              <Typography variant="xLarge" color='success.400'>
-                {apiKey !== undefined ? apiKey : <Skeleton/>}
-              </Typography>
             </Box>
             <Box>
-              <Button variant="contained">
+              <Button variant="contained" onClick={callbackGenerate} disabled={isLoadingGenerate}>
+                {isLoadingGenerate &&
+                  <CircularProgress size={20} sx={{ color: 'white', mr:1 }} />
+                }
                 {t('settings.general.createApiKey')}
               </Button>
             </Box>
           </Box>
+          <TokenTable
+            tokenList={tokenList}
+            count={1}
+            isLoading={isLoading}
+          />
         </Box>
       </ZionBaseCard>
     </Box>

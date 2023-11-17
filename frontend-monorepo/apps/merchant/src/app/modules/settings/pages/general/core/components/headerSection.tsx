@@ -9,11 +9,14 @@ import {FilledInputCallBack, InputLabelCallBack} from '@merchant/app/modules/set
 import Skeleton from '@mui/material/Skeleton';
 
 export interface IHeaderSection {
-  userName: string
+  userName: string,
+  editName: () => void,
+  openModalCallbackUrl: () => void,
+  callBackUrl: string,
 }
 
 
-const HeaderSection:FC<IHeaderSection> = ({ userName }) => {
+const HeaderSection:FC<IHeaderSection> = ({ userName, editName, openModalCallbackUrl, callBackUrl }) => {
   const { t } = useTranslation();
   return (
     <ZionBaseCard title={t('settings.general.shopSetting')} description={t('settings.general.shopSettingDescription')} isLine>
@@ -28,13 +31,13 @@ const HeaderSection:FC<IHeaderSection> = ({ userName }) => {
           </Typography>
         </Box>
         <Box>
-          <Button variant='text' disableRipple size="small" sx={{ display: 'block', textAlign: 'start' }}>
+          <Button variant='text' disableRipple size="small" sx={{ display: 'block', textAlign: 'start' }} onClick={editName}>
             {t('global.edit')}
           </Button>
         </Box>
         <Box mt={2} display="flex" flexDirection="column">
           <Typography variant="largeBold">{t('settings.general.callBackUrl')}</Typography>
-          <Typography variant="smallMedium">{t('settings.general.callBackUrl.callBackUrlDescription')}</Typography>
+          <Typography variant="smallMedium">{t('settings.general.callBackUrlDescription')}</Typography>
           <Box width='60%' mt={2}>
             <FormControl fullWidth variant="filled">
               <InputLabelCallBack variant="filled" shrink={true}>{t('settings.general.callBackUrl')}</InputLabelCallBack>
@@ -42,11 +45,12 @@ const HeaderSection:FC<IHeaderSection> = ({ userName }) => {
                 disabled
                 disableUnderline={true}
                 placeholder=""
+                value={callBackUrl}
               />
             </FormControl>
           </Box>
           <Box mt={1}>
-            <Button variant='text' disableRipple size="small" sx={{ display: 'block', textAlign: 'start' }}>
+            <Button variant='text' disableRipple size="small" sx={{ display: 'block', textAlign: 'start' }} onClick={openModalCallbackUrl}>
               {t('global.edit')}
             </Button>
           </Box>
