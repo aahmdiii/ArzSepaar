@@ -486,7 +486,7 @@ class ReferralLink(BaseAbstractModel):
         null=True,
         blank=True,
     )
-    slug: SlugField[str] = SlugField(max_length=200, unique=True, null=True, blank=True)
+    slug: SlugField[str] = SlugField(max_length=200, unique=True)
     default: BooleanField[bool] = BooleanField(default=False)
     visited_count: IntegerField = IntegerField(default=0)
     is_deleted: BooleanField[bool] = BooleanField(default=False, null=False)
@@ -965,6 +965,7 @@ class Shop(BaseAbstractModel):
                     name="default",
                     shop=self,
                     default=True,
+                    slug=str(uuid4()),
                 )
             return
 
