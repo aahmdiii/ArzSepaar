@@ -766,7 +766,7 @@ class SelfUserViewSet(
 
     def get_queryset(self) -> QuerySet:
         user = self.request.user
-        return User.objects.filter(id=user.id)
+        return self.queryset.objects.filter(id=user.id)
 
 
 class SelfSessionViewSet(ReadOnlyModelViewSet):
@@ -777,7 +777,7 @@ class SelfSessionViewSet(ReadOnlyModelViewSet):
 
     def get_queryset(self) -> QuerySet:
         user = self.request.user
-        return Session.objects.filter(user=user.id).all()
+        return self.queryset.objects.filter(user=user.id).all()
 
 
 class SelfShopViewSet(
@@ -962,7 +962,7 @@ class SelfShopViewSet(
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
-            return ShopToken.objects.filter(shop=shop)
+            return self.queryset.objects.filter(shop=shop)
 
     class SelfMemberViewSet(
         CreateModelMixin,
@@ -990,7 +990,7 @@ class SelfShopViewSet(
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
-            return Member.objects.filter(shop=shop)
+            return self.queryset.objects.filter(shop=shop)
 
     class SelfInvoicesViewSet(
         CreateModelMixin,
@@ -1019,7 +1019,7 @@ class SelfShopViewSet(
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
-            return Invoice.objects.filter(shop=shop)
+            return self.queryset.objects.filter(shop=shop)
 
     class SelfDonationLinkViewSet(
         CreateModelMixin,
@@ -1040,7 +1040,7 @@ class SelfShopViewSet(
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
-            return DonationLink.objects.filter(shop=shop)
+            return self.queryset.objects.filter(shop=shop)
 
     class SelfPosLinkViewSet(
         CreateModelMixin,
@@ -1062,7 +1062,7 @@ class SelfShopViewSet(
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
-            return PosLink.objects.filter(shop=shop)
+            return self.queryset.objects.filter(shop=shop)
 
     class SelfSubscriptionViewSet(
         CreateModelMixin,
@@ -1088,7 +1088,7 @@ class SelfShopViewSet(
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
-            return Subscription.objects.filter(shop=shop)
+            return self.queryset.objects.filter(shop=shop)
 
         @action(
             methods=["post"],
@@ -1140,7 +1140,7 @@ class SelfShopViewSet(
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
-            return MassWithdrawal.objects.filter(shop=shop)
+            return self.queryset.objects.filter(shop=shop)
 
     class SelfDailyCurrenciesDepositViewSet(ListModelMixin, GenericViewSet):
         permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
@@ -1157,7 +1157,7 @@ class SelfShopViewSet(
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
-            return DailyCurrencyDepositViewTable.objects.filter(shop=shop)
+            return self.queryset.objects.filter(shop=shop)
 
         def list(self, request: Request, **kwargs) -> Response:
             filtered_qs: QuerySet = self.filter_queryset(self.get_queryset())
@@ -1185,7 +1185,7 @@ class SelfShopViewSet(
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
-            return DailyDepositViewTable.objects.filter(shop=shop)
+            return self.queryset.objects.filter(shop=shop)
 
     class SelfMonthlyDepositViewSet(ListModelMixin, GenericViewSet):
         permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
@@ -1202,7 +1202,7 @@ class SelfShopViewSet(
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
-            return MonthlyDepositViewTable.objects.filter(shop=shop)
+            return self.queryset.objects.filter(shop=shop)
 
     class SelfAffiliateDepositViewSet(ListModelMixin, GenericViewSet):
         permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
@@ -1222,7 +1222,7 @@ class SelfShopViewSet(
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
-            return AffiliateDepositsViewTable.objects.filter(shop=shop)
+            return self.queryset.objects.filter(shop=shop)
 
     class SelfAffiliateReferralViewSet(ListModelMixin, GenericViewSet):
         permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
@@ -1240,7 +1240,7 @@ class SelfShopViewSet(
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
-            return AffiliateReferralViewTable.objects.filter(shop=shop)
+            return self.queryset.objects.filter(shop=shop)
 
     class SelfPaymentsViewSet(CreateModelMixin, ListModelMixin, RetrieveModelMixin, GenericViewSet):
         permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
@@ -1270,7 +1270,7 @@ class SelfShopViewSet(
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
-            return Payment.objects.filter(preliminary_transaction__shop=shop)
+            return self.queryset.objects.filter(preliminary_transaction__shop=shop)
 
     class SelfConversionsViewSet(CreateModelMixin, ListModelMixin, GenericViewSet):
         permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
@@ -1290,7 +1290,7 @@ class SelfShopViewSet(
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
-            return Conversion.objects.filter(preliminary_transaction__shop=shop)
+            return self.queryset.objects.filter(preliminary_transaction__shop=shop)
 
     class SelfWithdrawalsViewSet(CreateModelMixin, ListModelMixin, GenericViewSet):
         permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
@@ -1323,7 +1323,7 @@ class SelfShopViewSet(
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
-            return Withdrawal.objects.filter(
+            return self.queryset.objects.filter(
                 preliminary_transaction__shop=shop,
                 type=Withdrawal.Type.WITHDRAW,
             )
@@ -1354,7 +1354,7 @@ class SelfShopViewSet(
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
-            return Withdrawal.objects.filter(
+            return self.queryset.objects.filter(
                 preliminary_transaction__shop=shop,
                 type=Withdrawal.Type.AFFILIATE_WITHDRAW,
             )
@@ -1380,7 +1380,7 @@ class SelfShopViewSet(
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
-            return ReferralLink.objects.filter(shop=shop)
+            return self.queryset.objects.filter(shop=shop)
 
         def destroy(self, request: Request, *args, **kwargs) -> Response:
             referral_link: ReferralLink = self.get_object()
@@ -1400,7 +1400,7 @@ class SelfShopViewSet(
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
-            return ShopCurrency.objects.filter(shop=shop)
+            return self.queryset.objects.filter(shop=shop)
 
     class SelfShopWalletViewSet(
         CreateModelMixin,
@@ -1433,7 +1433,7 @@ class SelfShopViewSet(
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
-            return ShopWallet.objects.filter(shop=shop)
+            return self.queryset.objects.filter(shop=shop)
 
     class SelfShopIPViewSet(
         CreateModelMixin,
@@ -1464,7 +1464,7 @@ class SelfShopViewSet(
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
-            return ShopIP.objects.filter(shop=shop)
+            return self.queryset.objects.filter(shop=shop)
 
 
 # endregion
@@ -1586,7 +1586,7 @@ class SupportShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
         def get_queryset(self) -> QuerySet:
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(Shop, pk=shop_id)
-            return Member.objects.filter(shop=shop)
+            return self.queryset.objects.filter(shop=shop)
 
     class SupportShopTokenViewSet(ModelViewSet):
         permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
@@ -1604,7 +1604,7 @@ class SupportShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
         def get_queryset(self) -> QuerySet:
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(Shop, pk=shop_id)
-            return ShopToken.objects.filter(shop=shop)
+            return self.queryset.objects.filter(shop=shop)
 
     class SupportShopCurrencyViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
         permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
@@ -1626,7 +1626,7 @@ class SupportShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
         def get_queryset(self) -> QuerySet:
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(Shop, pk=shop_id)
-            return ShopCurrency.objects.filter(shop=shop)
+            return self.queryset.objects.filter(shop=shop)
 
     class SupportReferralLinkViewSet(ModelViewSet):
         permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
@@ -1645,7 +1645,7 @@ class SupportShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
         def get_queryset(self) -> QuerySet:
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(Shop, pk=shop_id)
-            return ReferralLink.objects.filter(shop=shop)
+            return self.queryset.objects.filter(shop=shop)
 
         @action(
             methods=["get"],
