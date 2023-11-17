@@ -9,6 +9,7 @@ python_sources(
         "//:poetry#environs",
         "//:poetry#setuptools",
         "//:poetry#psycopg2-binary",
+        "//:poetry#cachetools",
         "//:poetry#django-recaptcha",
         "//:poetry#django-ipware",
         "//:poetry#django-health-check",
