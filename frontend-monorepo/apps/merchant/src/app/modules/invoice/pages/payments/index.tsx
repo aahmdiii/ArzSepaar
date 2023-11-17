@@ -6,6 +6,7 @@ import Typography from '@mui/material/Typography';
 import CircularProgress from '@mui/material/CircularProgress';
 import {useTranslation} from 'react-i18next';
 import {ContentPage} from '../../core/style';
+import {ZionColor} from '@mui/material/styles/createPalette';
 import {ZionCheckbox, ZionSelect} from '@new-zion/theme-ui';
 import {useNavigate} from 'react-router-dom';
 import {payment} from '@merchant/app/modules/invoice/pages/payments/core/service';
@@ -15,7 +16,7 @@ import {useShopContext} from '@merchant/core/context/ShopProvider';
 
 const Payments: FC = () => {
   const navigate = useNavigate();
-  const { currentShop } = useShopContext();
+  const {currentShop} = useShopContext();
   const [currencyList, setCurrencyList] = useState([]);
   const [invoiceField, setInvoiceField] = useState({
     amount: '',
@@ -26,16 +27,16 @@ const Payments: FC = () => {
     fee_paid_by_user: false,
     commission_paid_by_user: false,
   });
-  const { t } = useTranslation();
-  const { mutate: getCurrenciesList } = useMutation(
+  const {t} = useTranslation();
+  const {mutate: getCurrenciesList} = useMutation(
     payment.useGetCurrenciesShop
   );
-  const { mutate: generateInvoice, isLoading: isLoadingGenerate } = useMutation(payment.useGenerateInvoice);
+  const {mutate: generateInvoice, isLoading: isLoadingGenerate} = useMutation(payment.useGenerateInvoice);
   useEffect(() => {
     getCurrenciesList(
-      { id: currentShop?.id },
+      {id: currentShop?.id},
       {
-        onSuccess: ({ data }) => {
+        onSuccess: ({data}) => {
           const selectList: any = [];
           data.results.forEach((item: any) => {
             selectList.push({
@@ -55,14 +56,14 @@ const Payments: FC = () => {
 
   const updateCreateInvoiceField = (field: string, value: string | boolean) => {
     if (field === 'fee_paid_by_user' && typeof value === 'boolean') {
-      setInvoiceField({ ...invoiceField, [field]: value, fixed_rate: value });
+      setInvoiceField({...invoiceField, [field]: value, fixed_rate: value});
     } else {
-      setInvoiceField({ ...invoiceField, [field]: value });
+      setInvoiceField({...invoiceField, [field]: value});
     }
   };
   const createInvoice = () => {
     generateInvoice(
-      { id: currentShop?.id, payload: invoiceField },
+      {id: currentShop?.id, payload: invoiceField},
       {
         onSuccess: ({data}) => {
           toast.success('Success create invoice link');
@@ -81,10 +82,10 @@ const Payments: FC = () => {
         <Typography
           variant="smallMedium"
           width="80%"
-          sx={{ lineHeight: '25px' }}
+          sx={{lineHeight: '25px'}}
         >
           {t('invoiceTools.createInvoice.newInvoiceLinkDescribe')}
-          <Typography variant="smallMediumSemiBold" color="primary.main">
+          <Typography variant="smallMediumSemiBold" color={(theme) => (theme.palette.primary as ZionColor)['main']}>
             &nbsp;
             {t('invoiceTools.createInvoice.newInvoiceLinkDescribeQuestion')}
           </Typography>
@@ -92,7 +93,7 @@ const Payments: FC = () => {
         <Typography variant="largeBold" mt="30px">
           {t('global.chooseCryptocurrency')}
         </Typography>
-        <Box mt="10px" sx={{ width: { xs: '100%', lg: '55%', md: '85%' } }}>
+        <Box mt="10px" sx={{width: {xs: '100%', lg: '55%', md: '85%'}}}>
           <ZionSelect
             value={invoiceField.currency}
             options={currencyList}
@@ -104,7 +105,7 @@ const Payments: FC = () => {
         <Typography variant="largeBold" mt="20px">
           {t('global.amount')}
         </Typography>
-        <Box mt="10px" sx={{ width: { xs: '100%', lg: '55%', md: '85%' } }}>
+        <Box mt="10px" sx={{width: {xs: '100%', lg: '55%', md: '85%'}}}>
           <TextField
             placeholder="123"
             value={invoiceField.amount}
@@ -114,7 +115,7 @@ const Payments: FC = () => {
         <Typography variant="largeBold" mt="20px">
           {t('global.orderId')}
         </Typography>
-        <Box mt="10px" sx={{ width: { xs: '100%', lg: '55%', md: '85%' } }}>
+        <Box mt="10px" sx={{width: {xs: '100%', lg: '55%', md: '85%'}}}>
           <TextField
             placeholder="123"
             value={invoiceField.order_id}
@@ -126,7 +127,7 @@ const Payments: FC = () => {
         <Typography variant="largeBold" mt="20px">
           {t('invoiceTools.createInvoice.orderDescription')}
         </Typography>
-        <Box mt="10px" sx={{ width: { xs: '100%', lg: '55%', md: '85%' } }}>
+        <Box mt="10px" sx={{width: {xs: '100%', lg: '55%', md: '85%'}}}>
           <Box display="flex" alignItems="center" minWidth="100%">
             <TextField
               variant="outlined"
@@ -172,13 +173,13 @@ const Payments: FC = () => {
         <Box display="flex" gap={1}>
           <Button
             variant="contained"
-            sx={{ color: 'white' }}
+            sx={{color: 'white'}}
             onClick={createInvoice}
             disabled={isLoadingGenerate}
           >
             {t('invoiceTools.createInvoiceLink')}
             &nbsp;
-            {isLoadingGenerate && <CircularProgress size={20} color="inherit" />}
+            {isLoadingGenerate && <CircularProgress size={20} color="inherit"/>}
           </Button>
           <Button
             variant="text"
