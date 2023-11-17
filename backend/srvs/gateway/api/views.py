@@ -1023,6 +1023,7 @@ class SelfShopViewSet(
 
     class SelfDonationLinkViewSet(
         CreateModelMixin,
+        UpdateModelMixin,
         RetrieveModelMixin,
         ListModelMixin,
         GenericViewSet,
@@ -1066,6 +1067,7 @@ class SelfShopViewSet(
 
     class SelfSubscriptionViewSet(
         CreateModelMixin,
+        UpdateModelMixin,
         RetrieveModelMixin,
         ListModelMixin,
         GenericViewSet,
