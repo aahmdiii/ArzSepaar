@@ -38,3 +38,11 @@ export interface ICreatePayoutWallets {
   id?: string,
   payload: IShopWallets,
 }
+
+export interface ICreateIps {
+  id?: string,
+  payload: {
+    token: string,
+    address: string
+  }
+}

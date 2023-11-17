@@ -10,34 +10,41 @@ import TrashCan from '@new-zion/assets/svg/trashcan.svg';
 import SvgIcon from '@mui/material/SvgIcon';
 import {colorStatus} from '@merchant/app/modules/transactions/core/constant';
 
-const TablePayoutWallets:FC<ITablePayoutWallets> = ({ payoutWalletsList, count }) => {
+const TablePayoutWallets:FC<ITablePayoutWallets> = ({ payoutWalletsList, count, isLoading }) => {
   return (
     <TableList headerCells={headerPayoutWallet}>
-      {count > 0 ? (
-        <>
-          {payoutWalletsList.map((row) => (
-            <TableRow key={row.currency}>
-              <TableCell align="left">
-                {row.currency}
-              </TableCell>
-              <TableCell align="left">{row.address}</TableCell>
-              <TableCell align="left">
-                <Typography color={colorStatus[row.status?.toLowerCase() as string]}>
-                  {row.status}
-                </Typography>
-              </TableCell>
-              <TableCell align="right">
-                <Typography color='error'>
-                  <SvgIcon sx={{ width: '20px', height: ' 20px' }}>
-                    <TrashCan />
-                  </SvgIcon>
-                </Typography>
-              </TableCell>
-            </TableRow>
-          ))}
-        </>
-      ) : (
+      {isLoading ? (
         <SkeletonLatestSessions />
+      ) : (
+        <>
+          {count === 0 ?
+            (<Typography>Not Found Data</Typography>) :
+            (
+              <>
+                {payoutWalletsList?.map((row) => (
+                  <TableRow key={row.currency}>
+                    <TableCell align="left">
+                      {row.currency}
+                    </TableCell>
+                    <TableCell align="left">{row.address}</TableCell>
+                    <TableCell align="left">
+                      <Typography color={colorStatus[row.status?.toLowerCase() as string]}>
+                        {row.status}
+                      </Typography>
+                    </TableCell>
+                    <TableCell align="right">
+                      <Typography color='error'>
+                        <SvgIcon sx={{ width: '20px', height: ' 20px' }}>
+                          <TrashCan />
+                        </SvgIcon>
+                      </Typography>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </>
+            )
+          }
+        </>
       )}
     </TableList>
   )

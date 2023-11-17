@@ -14,6 +14,8 @@ import {OTP} from '@new-zion/theme-ui';
 import {toast} from 'react-toastify';
 import {IOptionSelect} from '@merchant/app/modules/settings/core/model';
 import {ICurrenciesItem} from '@merchant/core/models';
+import IpsSection from '@merchant/app/modules/account/pages/security/core/components/IpsSection';
+import CreateModalOfIp from '@merchant/app/modules/account/pages/security/core/components/CreateModalOfIp';
 
 const Security: FC = () => {
   const { currentShop } = useShopContext();
@@ -24,6 +26,7 @@ const Security: FC = () => {
   const {
     mutate: getPayoutWallets,
     data: payoutWalletsList,
+    isLoading: isLoadingGEtPayoutWallet
   } = useMutation(apiSecurity.useGetPayoutWallet);
   const {
     mutate: createPayoutWallet
@@ -31,6 +34,12 @@ const Security: FC = () => {
   const {
     mutate: getCurrencyList
   } = useMutation(apiSecurity.useGetShopCurrency);
+  const {
+    mutate: getIpsList,
+    data: ipShopList,
+    isLoading: isLoadingGetIP
+  } = useMutation(apiSecurity.useGetIpsShop);
+
   const [ openModalCreateWallet, setOpenModalCreateWallet ] = useState(false);
   const [showTableOptions, setShowTableOptions] = useState({
     limit: 10,
@@ -47,6 +56,14 @@ const Security: FC = () => {
   const [ fieldCreatePayoutWallet, setFieldCreatePayoutWallet ] = useState({
     address: '',
     currency: 'BNB'
+  });
+  const [openModalIp, setOpenModalIp ] = useState(false);
+  const [ addressShop, setAddressShop ] = useState('');
+  const [ otpIp, setOtpIp ] = useState(false);
+  const { mutate: createIp } = useMutation(apiSecurity.useCreateIps);
+  const [ filterIps, setFilterIps ] = useState({
+    limit: 10,
+    offset: 0
   });
   const getPayoutWallet = () => {
     getPayoutWallets({ id: currentShop?.id, params:{
@@ -84,9 +101,37 @@ const Security: FC = () => {
     });
   }
 
+  const createIpShop = (token: string) => {
+    createIp({
+      id: currentShop?.id,
+      payload: {
+        token: token,
+        address: addressShop
+      }
+    }, {
+      onSuccess: ({data}) => {
+        toast.success('Create New IPs');
+        setOtpIp(false);
+        setOpenModalIp(false)
+      }
+    })
+
+  }
+
+  const getIpList = () => {
+    getIpsList({
+      id: currentShop?.id,
+      params: {
+        limit: filterIps.limit,
+        offset: filterIps.offset
+      }
+    })
+  }
+
   useEffect(() => {
     getSessions();
     getPayoutWallet();
+    getIpList();
     getCurrencyList({id: currentShop?.id}, {
       onSuccess: ({data}) => {
         data.results.map((item:ICurrenciesItem) => {
@@ -106,23 +151,34 @@ const Security: FC = () => {
     getPayoutWallet();
   }, [filterPayoutWallet.limit, filterPayoutWallet.offset]);
 
+  useEffect(() => {
+    getIpList()
+  }, [filterIps.offset]);
+
   return (
     <>
-      <PayoutWallets count={payoutWalletsList?.data.count} payoutWalletsList={payoutWalletsList?.data.results} callBackOpenModalNewWallet={() => setOpenModalCreateWallet(true)} />
-      <Box mb={2}>
-        <Pagination
-          count={Math.ceil(payoutWalletsList?.data.count / 10)}
-          onChange={(event, page) => {
-            setFilterPayoutWallet((prevState) => ({
-              ...prevState,
-              offset: (page - 1) * 10,
-              limit: 10
-            }));
+      <PayoutWallets
+        isLoading={isLoadingGEtPayoutWallet}
+        count={payoutWalletsList?.data.count}
+        payoutWalletsList={payoutWalletsList?.data.results}
+        callBackOpenModalNewWallet={() => setOpenModalCreateWallet(true)}
+      />
+      {payoutWalletsList?.data.count > 10 &&
+        <Box mb={2}>
+          <Pagination
+            count={Math.ceil(payoutWalletsList?.data.count / 10)}
+            onChange={(event, page) => {
+              setFilterPayoutWallet((prevState) => ({
+                ...prevState,
+                offset: (page - 1) * 10,
+                limit: 10
+              }));
 
-          }}
-          shape="rounded"
-        />
-      </Box>
+            }}
+            shape="rounded"
+          />
+        </Box>
+      }
       <ModalNewWallet
         isOpen={openModalCreateWallet}
         setIsOpen={setOpenModalCreateWallet}
@@ -139,6 +195,29 @@ const Security: FC = () => {
         currencyList={currencyList}
       />
       <OTP sendOtp={(event) => sendPayoutWallet(event)} isOpenModalOtp={openOtp} setIsOpenModalOtp={setOpenOtp} />
+
+      <IpsSection isLoading={isLoadingGetIP} count={ipShopList?.data.count} callbackCreateIp={() => setOpenModalIp(true)} ipsList={ipShopList?.data.results} />
+      <Box mb={2}>
+        <Pagination
+          count={Math.ceil(ipShopList?.data.count / 10)}
+          onChange={(event, page) => {
+            setFilterIps((prevState) => ({
+              ...prevState,
+              offset: (page - 1) * 10,
+              limit: 10
+            }));
+
+          }}
+          shape="rounded"
+        />
+      </Box>
+      <CreateModalOfIp
+        isOpen={openModalIp}
+        setIsOpen={setOpenModalIp}
+        submitAction={() => setOtpIp(true)}
+        setAddress={(event) => setAddressShop(event)}
+      />
+      <OTP sendOtp={(event) => createIpShop(event)} isOpenModalOtp={otpIp} setIsOpenModalOtp={setOtpIp} />
       <TwoFactorAuthentication />
       <SecurityTopSection />
       <SecurityBottomSection latestSessions={latestInformation?.data.results} />

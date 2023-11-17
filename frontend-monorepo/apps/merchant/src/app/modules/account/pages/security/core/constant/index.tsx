@@ -24,6 +24,24 @@ export const headerPayoutWallet = [
   },
 ]
 
+export const headerTableIpsOfSecurity = [
+  {
+    id: 'address',
+    label: 'Address',
+    textAlign: 'left'
+  },
+  {
+    id: 'status',
+    label: 'Status',
+    textAlign: 'left'
+  },
+  {
+    id: 'action',
+    label: 'Action',
+    textAlign: 'right'
+  }
+]
+
 export const headerTableSecurity:IHeaderCell[] = [
   {
     id: '1',
@@ -66,5 +84,18 @@ export const latestSessions:IRows[] = [
 
 export interface ITablePayoutWallets {
   payoutWalletsList: IShopWallets[],
-  count: number
+  count: number,
+  isLoading: boolean
+}
+
+export interface IIpsItem {
+  shop: string,
+  address: string,
+  status: 'Pending' | 'Active' | 'Inactive',
+}
+
+export interface IIpsTable {
+  count: number,
+  ipsList: IIpsItem[],
+  isLoading: boolean
 }

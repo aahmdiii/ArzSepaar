@@ -7,10 +7,11 @@ import {IShopWallets} from '@merchant/app/modules/account/pages/security/core/mo
 export interface IPayoutWallets {
   callBackOpenModalNewWallet: () => void,
   payoutWalletsList: IShopWallets[],
-  count: number
+  count: number,
+  isLoading: boolean
 }
 
-const PayoutWallets:FC<IPayoutWallets> = ({ callBackOpenModalNewWallet, payoutWalletsList, count }) => {
+const PayoutWallets:FC<IPayoutWallets> = ({ callBackOpenModalNewWallet, payoutWalletsList, count, isLoading }) => {
   return (
     <Box mb={2}>
       <ZionBaseCard
@@ -20,7 +21,7 @@ const PayoutWallets:FC<IPayoutWallets> = ({ callBackOpenModalNewWallet, payoutWa
         isLine={true}
         callBack={callBackOpenModalNewWallet}
       >
-        <TablePayoutWallets payoutWalletsList={payoutWalletsList} count={count} />
+        <TablePayoutWallets payoutWalletsList={payoutWalletsList} count={count} isLoading={isLoading} />
       </ZionBaseCard>
     </Box>
   )
