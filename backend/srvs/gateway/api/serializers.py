@@ -1432,14 +1432,15 @@ class PublicSubscriptionCustomerSerializer(BaseSerializer):
         many=True,
         read_only=True,
     )
-    amount: BooleanField = BooleanField(
-        source="subscription.amount",
-        read_only=True,
+    amount: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        source="standard_amount",
+        required=True,
     )
-    currency = BasePublicShopCurrencySerializer(
-        source="subscription.currency",
-        many=True,
-        read_only=True,
+    currency: CharField = CharField(
+        source="currency.name",
+        required=True,
     )
 
     class Meta:
