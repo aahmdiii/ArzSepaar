@@ -56,7 +56,7 @@ const TableReferral: FC<ITableReferral> = ({setOpenAction, tableList, onActionTa
                   >
                     {row.slug}
                   </Typography>
-                  <SvgIcon sx={{width: '20 px', height: '20px', opacity: '0.6'}}>
+                  <SvgIcon>
                     <CopyIcon/>
                   </SvgIcon>
                 </Box>
@@ -67,7 +67,7 @@ const TableReferral: FC<ITableReferral> = ({setOpenAction, tableList, onActionTa
                 onActionTable(row);
                 setOpenAction(true)
               }}>
-                <SvgIcon sx={{width: '20 px', height: '20px', opacity: '0.6'}}>
+                <SvgIcon sx={{width: '20 px', height: '20px'}}>
                   <EyeIcon/>
                 </SvgIcon>
               </TableCell>

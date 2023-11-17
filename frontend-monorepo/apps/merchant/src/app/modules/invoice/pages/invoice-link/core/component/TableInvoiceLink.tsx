@@ -32,21 +32,13 @@ export const TableInvoiceLink: FC<ITableInvoiceLink> = ({invoiceList, setIsOpen,
     return headerInvoiceTableTable;
   };
 
-  const validateString = (text: string | undefined | number) => {
-    if (typeof text === 'string' || typeof text === 'number') {
-      return text;
-    }
-    return '-';
-  };
-
   return (
     <TableList headerCells={dataHeaderInvoiceTable()}>
       {!isLoading && invoiceList.length > 0 ? (
         invoiceList.map((row) => (
           <TableRow key={row.reference}>
             <TableCell>{row.reference}</TableCell>
-            <TableCell align="center"
-              sx={{display: isMobile ? 'none' : 'table-cell'}}>{validateString(row.order_id)}</TableCell>
+            <TableCell align="center" sx={{display: isMobile ? 'none' : 'table-cell'}}>{row.order_id}</TableCell>
             <TableCell align="center">{row.amount} ({row.currency})</TableCell>
             <TableCell align="center"
               sx={{display: isMobile ? 'none' : 'flex', justifyContent: 'center', alignItems: 'center'}}>
