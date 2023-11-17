@@ -24,12 +24,15 @@ const Shops: FC = () => {
   const { mutate: updateDefault } = useMutation(accountService.useUpdateDefaultShop);
   const { mutate: createShop } = useMutation(accountService.useCreateShop);
   const { mutate: updateShop } = useMutation(accountService.useUpdateShop);
-  useEffect(() => {
+  const getAllShops = () => {
     getShops(undefined, {
       onSuccess: ({data}) => {
         setListShops(data.results);
       }
-    });
+    })
+  }
+  useEffect(() => {
+    getAllShops();
   }, [])
   const defaultCallback = (id: string, name: string) => {
     updateDefault({ id: id }, {
@@ -51,7 +54,8 @@ const Shops: FC = () => {
       }
     }, {
       onSuccess: ({ data }) => {
-        toast.success('Add new Shop')
+        toast.success('Add new Shop');
+        getAllShops()
       }
     })
   }

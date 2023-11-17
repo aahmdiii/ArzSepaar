@@ -36,7 +36,13 @@ const ZionModal: FC<IModal> = ({
         sx={{display: {md: 'block', xs: 'none'}}}
       >
         <StyledModal sx={{maxWidth, minWidth}}>
-          <Box textAlign="right">
+          <Box display="flex" alignItems="center" justifyContent="space-between" width="100%">
+            <Typography
+              color={(theme) => (theme.palette.primary as ZionColor)['dark']}
+              variant="xLarge"
+            >
+              {title}
+            </Typography>
             <IconButton
               disableRipple
               onClick={handleClose}
@@ -47,13 +53,6 @@ const ZionModal: FC<IModal> = ({
               </SvgIcon>
             </IconButton>
           </Box>
-          <Typography
-            // @ts-ignore
-            color={(theme) => (theme.palette.primary as ZionColor)['dark']}
-            variant="xLarge"
-          >
-            {title}
-          </Typography>
           <Typography
             variant="smallMedium"
             color={(theme) =>

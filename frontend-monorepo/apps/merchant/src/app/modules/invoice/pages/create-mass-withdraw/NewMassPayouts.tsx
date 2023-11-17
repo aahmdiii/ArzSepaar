@@ -11,7 +11,7 @@ import {ZionColor} from '@mui/material/styles/createPalette';
 import {useTranslation} from 'react-i18next';
 import * as XLSX from 'xlsx';
 import TextField from '@mui/material/TextField';
-import TableMassPayouts from '@merchant/app/modules/invoice/pages/create-mass-payout/component/TableMassPayouts';
+import TableMassPayouts from '@merchant/app/modules/invoice/pages/create-mass-withdraw/component/TableMassPayouts';
 import {useMutation} from '@tanstack/react-query';
 import {massWithdrawals} from '@merchant/app/modules/invoice/core/service';
 import {IReadExcel} from '@merchant/app/modules/invoice/core/model';
@@ -31,7 +31,7 @@ const NewMassPayouts:FC = () => {
     const worksheet = XLSX.utils.aoa_to_sheet(excelTemplate);
     const workbook = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(workbook, worksheet, 'Sheet 1');
-    XLSX.writeFile(workbook, 'template-mass-payout.xlsx');
+    XLSX.writeFile(workbook, 'template-mass-withdraw.xlsx');
   };
   const handleFileChange = (event: any) => {
     setReaderCsv([]);
@@ -64,7 +64,7 @@ const NewMassPayouts:FC = () => {
       },
     }, {
       onSuccess: ({data}) => {
-        toast.success('Create mass payout');
+        toast.success('Create mass withdraw');
         setIsOpenModalOtp(false);
       }
     })
@@ -72,7 +72,7 @@ const NewMassPayouts:FC = () => {
 
   return (
     <Box mt={3} mb={5}>
-      <Box display="flex" pb={2} sx={{ cursor: 'pointer' }} onClick={() => navigate('/invoice-tools/mass-payouts')}>
+      <Box display="flex" pb={2} sx={{ cursor: 'pointer' }} onClick={() => navigate('/invoice-tools/mass-withdraw')}>
         <SvgIcon>
           <ArrowLeft />
         </SvgIcon>
@@ -157,7 +157,7 @@ const NewMassPayouts:FC = () => {
                 {t('analytics.massPayouts.process')}
               </Button>
 
-              <Button variant="text" onClick={() => navigate('/invoice-tools/mass-payouts')}>
+              <Button variant="text" onClick={() => navigate('/invoice-tools/mass-withdraw')}>
                 {t('global.cancel')}
               </Button>
             </Box>

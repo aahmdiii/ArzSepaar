@@ -14,7 +14,7 @@ const MassPayouts:FC = () => {
       title="analytics.massPayouts.title"
       description="analytics.massPayouts.describe"
       moreDescription={t('analytics.massPayouts.moreDescribe')}
-      callBack={() => navigate('/invoice-tools/mass-payouts/create')}
+      callBack={() => navigate('/invoice-tools/mass-withdraw/create')}
       labelButton={t('global.create')}
     >
       <FilterContainer fileName="massReport">

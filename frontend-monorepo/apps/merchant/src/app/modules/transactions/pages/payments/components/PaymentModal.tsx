@@ -22,8 +22,8 @@ const PaymentModal:FC<IPaymentModal> = ({ setIsOpen, isOpen, listTable }) => {
   };
 
   return (
-    <ZionModal setIsOpen={setIsOpen} isOpen={isOpen} minWidth='600px' >
-      <Box display="flex" alignItems="center">
+    <ZionModal setIsOpen={setIsOpen} isOpen={isOpen} minWidth='600px' title="Paymnet">
+      <Box display="flex" alignItems="center" mt={1}>
         <Box display="flex" flexDirection="column">
           {fieldOrderTransactionModal.map((item: string) => (
             <Box display="flex">

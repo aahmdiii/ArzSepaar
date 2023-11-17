@@ -117,8 +117,8 @@ export const listTabsItem: IListTabsItem[] = [
     isDisable: false,
   },
   {
-    label: 'Mass Payouts',
-    value: 'mass-payouts',
+    label: 'Mass Withdraw',
+    value: 'mass-withdraw',
     isDisable: false,
   },
 ];

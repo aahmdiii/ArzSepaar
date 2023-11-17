@@ -5,9 +5,9 @@ import Payments from '@merchant/app/modules/invoice/pages/payments';
 import Subscriptions from '@merchant/app/modules/invoice/pages/subscribtion';
 import InvoiceLink from '@merchant/app/modules/invoice/pages/invoice-link';
 import PosTerminal from '@merchant/app/modules/invoice/pages/pos-terminal';
-import MassPayouts from '@merchant/app/modules/invoice/pages/mass-payouts';
+import MassPayouts from 'apps/merchant/src/app/modules/invoice/pages/mass-withdraw';
 import NewSubscription from '@merchant/app/modules/invoice/pages/subscribtion/components/NewSubscription';
-import NewMassPayouts from '@merchant/app/modules/invoice/pages/create-mass-payout/NewMassPayouts';
+import NewMassPayouts from '@merchant/app/modules/invoice/pages/create-mass-withdraw/NewMassPayouts';
 
 const InvoiceRoutes = ()=> {
   return (
@@ -22,11 +22,11 @@ const InvoiceRoutes = ()=> {
         <Route path="/donations" element={<Donation />} />
         <Route path="/subscriptions" element={<Subscriptions />} />
         <Route path="/pos-terminal" element={<PosTerminal />} />
-        <Route path="/mass-payouts" element={<MassPayouts />} />
+        <Route path="/mass-withdraw" element={<MassPayouts />} />
       </Route>
       <Route path="/">
         <Route path="/subscriptions/create" element={<NewSubscription/>} />
-        <Route path="/mass-payouts/create" element={<NewMassPayouts/>} />
+        <Route path="/mass-withdraw/create" element={<NewMassPayouts/>} />
       </Route>
     </Routes>
   );

@@ -3,9 +3,14 @@ import {PrivateRoutes} from './PrivateRoutes';
 import ErrorsPage from '../modules/errors/ErrorsPage';
 import App from '../App';
 import Start from '../modules/start/pages';
+import {useShopContext} from '@merchant/core/context/ShopProvider';
+import Loading from '@merchant/core/components/Loading';
 
 function AppRoutes () {
-
+  const { currentShop } = useShopContext();
+  if (currentShop === undefined) {
+    return <Loading open={true} />;
+  }
   return (
     <BrowserRouter>
       <Routes>

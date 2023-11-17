@@ -101,7 +101,7 @@ export interface IFieldInput {
   wallet__address__icontains: string,
   status: string,
   fixed_rate: string | null,
-  currency__coin__code: string,
+  currency__name: string,
   fee_paid_by_user: string,
   limit: number,
   offset: number

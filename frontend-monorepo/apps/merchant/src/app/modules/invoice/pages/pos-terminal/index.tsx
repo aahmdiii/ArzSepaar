@@ -20,20 +20,11 @@ const PosTerminal:FC = () => {
   const [ countPage, setCountPage ] = useState(0);
   const { mutate: createPos, isLoading: isLoadingCreate } = useMutation(posTerminal.usePostPosTerminal);
   const { mutate: getPosLink, isLoading: isLoadingGetPos } = useMutation(posTerminal.useGetPosTerminal);
+  const [filterPagination, setFiltertPagination] = useState({
+    limit: 10,
+    offset: 0
+  });
   const [ slug, setSlug ] = useState('');
-  const addPosLink = (event: string) => {
-    createPos({
-      id: currentShop?.id as string,
-      body: {
-        slug: event
-      }
-    }, {
-      onSuccess: ({data}) => {
-        toast.success('Created New pos link!')
-        setOpenModal(false);
-      }
-    })
-  }
   const getPos = (offset: number, limit:number) => {
     getPosLink({ id: currentShop?.id as string, params: {
       limit: limit,
@@ -46,9 +37,24 @@ const PosTerminal:FC = () => {
     })
   }
 
+  const addPosLink = (event: string) => {
+    createPos({
+      id: currentShop?.id as string,
+      body: {
+        slug: event
+      }
+    }, {
+      onSuccess: ({data}) => {
+        toast.success('Created New pos link!')
+        setOpenModal(false);
+        getPos(filterPagination.offset, 10)
+      }
+    })
+  }
+
   useEffect(() => {
-    getPos(0, 10);
-  }, []);
+    getPos(filterPagination.offset, 10);
+  }, [filterPagination]);
 
   return (
     <>
@@ -86,7 +92,10 @@ const PosTerminal:FC = () => {
           sx={{ mt: 2}}
           disabled={isLoadingGetPos}
           onChange={(event, page) => {
-            getPos((page - 1) * 10, 10);
+            setFiltertPagination((prevState) => ({
+              ...prevState,
+              offset: (page - 1) * 10
+            }))
             setCurrentPage(page);
           }}
         />

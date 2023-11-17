@@ -21,8 +21,8 @@ const ModalWatchTableItem:FC<IModalWatchTableItem> = ({ itemsModal, isOpen, setI
   };
 
   return (
-    <ZionModal setIsOpen={setIsOpen} isOpen={isOpen} minWidth='40%'>
-      <Box display="flex">
+    <ZionModal setIsOpen={setIsOpen} isOpen={isOpen} minWidth='40%' title="Invoice">
+      <Box display="flex" mt={2}>
         <Box display="flex" flexDirection="column" gap={2}>
           {fieldOrder.map((item) => (
             <Typography>

@@ -42,7 +42,7 @@ const Payments: FC = () => {
     wallet__address__icontains: '',
     status: '',
     fixed_rate: '',
-    currency__coin__code: '',
+    currency__name: '',
     fee_paid_by_user: '',
     limit: 10,
     offset: 0
@@ -80,7 +80,7 @@ const Payments: FC = () => {
       wallet__address__icontains: '',
       status: '',
       fixed_rate: '',
-      currency__coin__code: '',
+      currency__name: '',
       fee_paid_by_user: '',
       offset: 0,
       limit: 10,
@@ -175,10 +175,10 @@ const Payments: FC = () => {
               <GridContainer>
                 <ZionSelect
                   options={currencyList}
-                  value={fieldInput.currency__coin__code}
+                  value={fieldInput.currency__name}
                   callback={(e) => setFieldInput({
                     ...fieldInput,
-                    currency__coin__code: e as string
+                    currency__name: e as string
                   })}
                 />
               </GridContainer>

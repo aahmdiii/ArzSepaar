@@ -24,6 +24,7 @@ const DrawerInvoiceLink:FC<IDrawerInvoiceLink> = ({ invoiceList, drawerPosition,
   };
   return (
     <ZionDrawer drawerPosition={drawerPosition} open={open} setOpen={setOpen}>
+      <Typography variant="xLarge">Invoice</Typography>
       <Box padding={2} overflow="scroll none" maxHeight={550}>
         {fieldOrder.map((item) => (
           <Box display="flex" flexDirection="column" mt={1}>

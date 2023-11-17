@@ -42,7 +42,7 @@ export const TableInvoiceLink: FC<ITableInvoiceLink> = ({invoiceList, setIsOpen,
             <TableCell align="center">{row.amount} ({row.currency})</TableCell>
             <TableCell align="center"
               sx={{display: isMobile ? 'none' : 'flex', justifyContent: 'center', alignItems: 'center'}}>
-              <Box display="flex" onClick={() => copyToClipboard(import.meta.env.VITE_APP_CHECKOUT + row.id + '/')}>
+              <Box display="flex" onClick={() => copyToClipboard(import.meta.env.VITE_APP_CHECKOUT + 'invoice/' + row.id + '/')}>
                 <Typography
                   sx={{
                     cursor: 'pointer',
@@ -53,7 +53,7 @@ export const TableInvoiceLink: FC<ITableInvoiceLink> = ({invoiceList, setIsOpen,
                     whiteSpace: 'nowrap'
                   }}
                 >
-                  {import.meta.env.VITE_APP_CHECKOUT + row.id}
+                  {import.meta.env.VITE_APP_CHECKOUT + 'invoice/' + row.id}
                 </Typography>
                 <SvgIcon width='20px' sx={{height: '20px', opacity: 0.6}}>
                   <CopyIcon/>

@@ -1,14 +1,8 @@
-import {createContext, FC, lazy, Suspense} from 'react';
+import {FC, lazy, Suspense} from 'react';
 import {Navigate, Route, Routes} from 'react-router-dom';
 import {WithChildren} from '../../core/models';
-import {IShopInformation} from '@merchant/core/models/dto';
 import {useShopContext} from '@merchant/core/context/ShopProvider';
 import Loading from '@merchant/core/components/Loading';
-
-export const Shop = createContext<IShopInformation | undefined>(undefined);
-export const AllShops = createContext<IShopInformation[] | undefined>(
-  undefined
-);
 
 function PrivateRoutes () {
   const WalletRoutes = lazy(() => import('../modules/wallet/WalletRoutes'));
@@ -27,10 +21,7 @@ function PrivateRoutes () {
   const AnalyticsRoutes = lazy(
     () => import('../modules/analytics/AnalyticsRoutes')
   );
-  const { currentShop } = useShopContext();
-  if (currentShop === undefined) {
-    return <Loading open={true} />;
-  }
+
   return (
     <Routes>
       <Route>
@@ -109,7 +100,7 @@ function PrivateRoutes () {
 }
 
 const SuspensedView: FC<WithChildren> = ({ children }) => (
-  <Suspense fallback={<Loading open={true} />}>{children}</Suspense>
+  <Suspense>{children}</Suspense>
 );
 
 export { PrivateRoutes };

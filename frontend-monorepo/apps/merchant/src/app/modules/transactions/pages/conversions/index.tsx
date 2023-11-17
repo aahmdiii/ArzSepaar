@@ -16,8 +16,8 @@ const Conversions:FC = () => {
   const { currentShop } = useShopContext();
   const [ fieldInput, setFieldInput ] = useState({
     status: '',
-    currency__coin__code: '',
-    destination_currency__coin__code: ''
+    currency__coin__name: '',
+    destination_currency__coin__name: ''
   });
   const [currentPage, setCurrentPage] = useState(1);
   const { mutate:getCurrencies  } = useMutation(transactions.useGetCurrenciesShop);
@@ -38,8 +38,8 @@ const Conversions:FC = () => {
   const clearFilter = () => {
     setFieldInput({
       status: '',
-      destination_currency__coin__code: '',
-      currency__coin__code: ''
+      destination_currency__coin__name: '',
+      currency__coin__name: ''
     });
     setCurrentPage(1);
     getConversionsTransactions(undefined)
@@ -100,15 +100,15 @@ const Conversions:FC = () => {
                 })} />
               </GridContainer>
               <GridContainer>
-                <ZionSelect options={currencyList} value={fieldInput.currency__coin__code} callback={(e)=> setFieldInput({
+                <ZionSelect options={currencyList} value={fieldInput.currency__coin__name} callback={(e)=> setFieldInput({
                   ...fieldInput,
-                  currency__coin__code: e as string
+                  currency__coin__name: e as string
                 })} />
               </GridContainer>
               <GridContainer>
-                <ZionSelect options={currencyTo} value={fieldInput.destination_currency__coin__code} callback={(e) => setFieldInput({
+                <ZionSelect options={currencyTo} value={fieldInput.destination_currency__coin__name} callback={(e) => setFieldInput({
                   ...fieldInput,
-                  destination_currency__coin__code: e as string
+                  destination_currency__coin__name: e as string
                 })} />
               </GridContainer>
             </Grid>
