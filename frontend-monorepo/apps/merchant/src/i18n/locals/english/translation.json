@@ -133,6 +133,10 @@
       "orderDescription": "Order description (optional)",
       "placeholderDescription": "Describe your order here",
       "rateTitle": "Rate and fee settings"
+    },
+    "massPayOut": {
+      "payoutID": "Payout ID",
+      "totalPayed": "Total payed"
     }
   },
   "transactions": {
@@ -341,7 +345,9 @@
     "serviceCommission": "Service commission",
     "networkCommission": "Network commission",
     "ip": "IP",
-    "location": "Location"
+    "location": "Location",
+    "createdAt": "Created At",
+    "modifiedAt": "Modified At"
   },
   "tabs": {
     "invoiceLink": "Invoice Link",

@@ -1,5 +1,5 @@
 import apiService from '@merchant/core/services';
-import {IBodyPostLink} from '@merchant/core/models';
+import {IBodyPostLink, Params} from '@merchant/core/models';
 import {IMasPayout, ParamsPos} from '@merchant/app/modules/invoice/core/model';
 
 export const SHOP_URL = 'shops/';
@@ -23,4 +23,9 @@ export const massWithdrawals = {
 export const donationLink = {
   useDonationLink: ({id}: Id) =>
     apiService.get(SHOP_URL + id + '/donation-links/')
+}
+
+export const massWithdrawal = {
+  useGetMassWithdrawal: ({id}: Id) =>
+    apiService.get(SHOP_URL + id + '/mass-withdrawals/?ordering=-created_at'),
 }

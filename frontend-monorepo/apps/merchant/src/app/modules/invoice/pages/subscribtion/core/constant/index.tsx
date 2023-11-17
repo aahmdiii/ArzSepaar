@@ -104,7 +104,7 @@ export const itemListLabel = [
 ]
 
 
-export const headerList:IHeaderCell[] = []
+export const headerList: IHeaderCell[] = []
 export const itemListTable = [
   {
     email: 'email@dmeo.com',
@@ -169,7 +169,7 @@ export const itemListTable = [
 ]
 
 
-export const posTerminal:IHeaderCell[] = [
+export const posTerminal: IHeaderCell[] = [
   {
     id: 'page_link',
     label: 'Page Link',
@@ -180,10 +180,4 @@ export const posTerminal:IHeaderCell[] = [
     label: 'Action',
     textAlign: 'right',
   }
-]
-
-export const listTablePosTerminal = [
-  {
-    address: 'email@dmeo.com',
-  },
 ]

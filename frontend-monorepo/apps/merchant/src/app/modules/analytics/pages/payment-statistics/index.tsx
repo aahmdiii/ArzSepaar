@@ -1,92 +1,80 @@
-import React, {FC, useEffect, useState} from 'react';
-import {Charts} from '@new-zion/theme-ui';
-import {useLocation} from 'react-router-dom';
-import {optionBar, optionsLine} from './core/constant';
-import {useShopContext} from '@merchant/core/context/ShopProvider';
-import {useMutation} from '@tanstack/react-query';
-import {analyticsAPI} from '../../core/service';
+import React, { FC, useEffect, useState } from 'react';
+import { Charts } from '@new-zion/theme-ui';
+import { useLocation } from 'react-router-dom';
+import { optionBar, optionsLine } from './core/constant';
+import { useShopContext } from '@merchant/core/context/ShopProvider';
+import { useMutation } from '@tanstack/react-query';
+import { analyticsAPI } from '../../core/service';
 import moment from 'moment/moment';
 import FilterTab from '../../core/component/FilterTab';
 import Box from '@mui/material/Box';
-import {ZionColor} from '@mui/material/styles/createPalette';
+import { ZionColor } from '@mui/material/styles/createPalette';
 
 interface IChart {
-  created_at?: string,
-  amount: string,
+  created_at?: string;
+  amount: string;
 }
 
 const PaymentStatistics: FC = () => {
   const location = useLocation();
-  const {currentShop} = useShopContext();
+  const { currentShop } = useShopContext();
   const chartType = location.pathname.split('/')[3];
   const [chartList, setChartList] = useState<IChart[]>([]);
   const date = moment.now();
-  const [createdAtGt, setCreatedAtGt] = useState(moment().subtract(1, 'year').format('YYYY-MM-DD'));
-  const [createdAtLt, setCreatedAtLt] = useState(moment(date).format('YYYY-MM-DD'));
+  const [createdAtGt, setCreatedAtGt] = useState('');
+  const [createdAtLt, setCreatedAtLt] = useState('');
   const [typeUnit, setTypeUnit] = useState('month');
-  const {mutate: getDailyDeposit} =
-    useMutation(analyticsAPI.useDailyDeposit);
-  const {mutate: getMonthlyDeposit} =
-    useMutation(analyticsAPI.useMonthlyDeposits);
-
-  useEffect(() => {
-    getDailyDeposit(
-      {
-        id: currentShop?.id,
-        params: {
-          created_at__gt: createdAtGt,
-          created_at__lt: createdAtLt,
-        }
-      },
-      {
-        onSuccess: ({data}) => {
-          setChartList(data.results)
-        }
-      }
-    );
-
+  const { mutate: getDailyDeposit } = useMutation(analyticsAPI.useDailyDeposit);
+  const { mutate: getMonthlyDeposit } = useMutation(
+    analyticsAPI.useMonthlyDeposits
+  );
+  const getMonthly = () => {
     getMonthlyDeposit(
       {
         id: currentShop?.id,
         params: {
           created_at__gt: createdAtGt,
           created_at__lt: createdAtLt,
-        }
+        },
       },
       {
-        onSuccess: ({data}) => {
-          setChartList(data.results)
-        }
+        onSuccess: ({ data }) => {
+          setChartList(data.results);
+        },
       }
     );
+  };
+
+  const getDaily = () => {
+    getDailyDeposit(
+      {
+        id: currentShop?.id,
+        params: {
+          created_at__gt: createdAtGt,
+          created_at__lt: createdAtLt,
+        },
+      },
+      {
+        onSuccess: ({ data }) => {
+          setChartList(data.results);
+        },
+      }
+    );
+  };
+
+  useEffect(() => {
+    setCreatedAtGt(moment().subtract(1, 'year').format('YYYY-MM-DD'));
+    setCreatedAtLt(moment(date).format('YYYY-MM-DD'));
   }, []);
+
   useEffect(() => {
     if (typeUnit === 'day') {
-      getDailyDeposit({
-        id: currentShop?.id,
-        params: {
-          created_at__gt: createdAtGt,
-          created_at__lt: createdAtLt,
-        },
-      }, {
-        onSuccess: ({data}) => {
-          setChartList(data.results);
-        },
-      });
+      getDaily();
     } else {
-      getMonthlyDeposit({
-        id: currentShop?.id,
-        params: {
-          created_at__gt: createdAtGt,
-          created_at__lt: createdAtLt,
-        },
-      }, {
-        onSuccess: ({data}) => {
-          setChartList(data.results);
-        },
-      });
+      getMonthly();
     }
   }, [createdAtGt, createdAtLt]);
+
   const xAxisData: any = [];
   const yAxisData: any = [];
   chartList.forEach((i: IChart) => {
@@ -97,19 +85,26 @@ const PaymentStatistics: FC = () => {
   let total = 0;
 
   function TotalAmount (i: IChart) {
-    (total += parseInt(i.amount, 10));
+    total += parseInt(i.amount, 10);
   }
 
   chartList?.map((i) => TotalAmount(i));
 
   return (
     <Box padding="20px">
-      <FilterTab totalAmount={total} setCreatedAtGt={setCreatedAtGt} setCreatedAtLt={setCreatedAtLt}
-        setTypeUnit={setTypeUnit}/>
+      <FilterTab
+        totalAmount={total}
+        setCreatedAtGt={setCreatedAtGt}
+        setCreatedAtLt={setCreatedAtLt}
+        setTypeUnit={setTypeUnit}
+      />
       {chartType === 'bar' ? (
         <Box
           borderRadius="8px"
-          sx={{backgroundColor: (theme) => (theme.palette.secondary as ZionColor)['300']}}
+          sx={{
+            backgroundColor: (theme) =>
+              (theme.palette.secondary as ZionColor)['300'],
+          }}
         >
           <Charts
             variant="line"
@@ -121,7 +116,10 @@ const PaymentStatistics: FC = () => {
       ) : (
         <Box
           borderRadius="8px"
-          sx={{backgroundColor: (theme) => (theme.palette.secondary as ZionColor)['300']}}
+          sx={{
+            backgroundColor: (theme) =>
+              (theme.palette.secondary as ZionColor)['300'],
+          }}
         >
           <Charts
             variant="bar"

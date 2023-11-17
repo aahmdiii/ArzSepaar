@@ -1,14 +1,13 @@
-import {FC, useState} from 'react';
+import {FC} from 'react';
 import {ZionBaseCard} from '@new-zion/theme-ui';
 import TableSubscriptions from '@merchant/app/modules/invoice/pages/subscribtion/components/TableSubscriptions';
 import {useNavigate} from 'react-router-dom';
-import ModalReadOnlySubscription from './components/ModalReadOnlySubscription';
 import {useTranslation} from 'react-i18next';
 
 
-const   Subscriptions:FC = () => {
+const Subscriptions: FC = () => {
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const {t} = useTranslation();
   return (
     <ZionBaseCard
       isLine={true}
@@ -18,7 +17,7 @@ const   Subscriptions:FC = () => {
       callBack={() => navigate('/invoice-tools/subscriptions/create')}
       labelButton={t('global.create')}
     >
-      <TableSubscriptions />
+      <TableSubscriptions/>
     </ZionBaseCard>
   )
 }

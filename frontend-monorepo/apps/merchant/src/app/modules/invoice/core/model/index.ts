@@ -104,3 +104,27 @@ export interface IListDonationLink {
   visited_count: number,
   transactions_count: number,
 }
+
+export interface IMassWithdrawal {
+  reference: string,
+  withdrawals: any,
+  id: string
+  created_at: string;
+  modified_at: string;
+}
+
+export interface IWithdrawalInfoTable {
+  reference: string;
+  status: string;
+  amount: number;
+  currency: string;
+}
+
+export interface IWithdrawalInfo {
+  reference: string;
+  created_at: string;
+  modified_at: string;
+  withdrawals: IWithdrawalInfoTable[],
+
+  [key: string]: any;
+}

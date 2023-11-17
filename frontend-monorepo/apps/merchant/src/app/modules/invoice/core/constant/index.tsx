@@ -78,17 +78,6 @@ export const rows: IRows[] = [
   },
 ];
 
-export const selectOptions = [
-  {
-    label: 'currency',
-    value: 'currency1'
-  },
-  {
-    label: 'currency',
-    value: 'name'
-  },
-]
-
 export interface IListTabsItem {
   label: string,
   value: string,
@@ -183,4 +172,62 @@ export const headerTableDonationLink: IHeaderCell[] = [
   {id: '3', label: 'Transactions', textAlign: 'center'},
   {id: '4', label: 'Action', textAlign: 'center'},
 ];
+
+export const headerMassWithdrawalTableTable: IHeaderCell[] = [
+  {
+    id: '1',
+    label: 'global.reference',
+    textAlign: 'center',
+  },
+  {
+    id: '2',
+    label: 'invoiceTools.massPayOut.totalPayed',
+    textAlign: 'center',
+  },
+  {
+    id: '3',
+    label: 'analytics.subscription.users',
+    textAlign: 'center',
+  },
+  {
+    id: '4',
+    label: 'global.action',
+    textAlign: 'center',
+  },
+];
+
+export const itemListLabelMassWithdrawal = [
+  {
+    label: 'tables.reference',
+  },
+  {
+    label: 'tables.createdAt',
+  },
+  {
+    label: 'tables.modifiedAt',
+  },
+]
+
+export const headerListMassWithdrawal: IHeaderCell[] = [
+  {
+    id: '1',
+    label: 'Reference',
+    textAlign: 'center',
+  },
+  {
+    id: '2',
+    label: 'Currency',
+    textAlign: 'center',
+  },
+  {
+    id: '3',
+    label: 'Amount',
+    textAlign: 'center',
+  },
+  {
+    id: '4',
+    label: 'status',
+    textAlign: 'center',
+  },
+]
 
