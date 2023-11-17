@@ -1011,7 +1011,7 @@ class SelfShopViewSet(
         ordering_fields = ["created_at"]
 
         def get_authenticators(self):
-            authentication_classes = self.authentication_classes.copy()
+            authentication_classes = list(self.authentication_classes)
             authentication_classes.append(ShopTokenAuthentication)
             return [auth() for auth in authentication_classes]
 
@@ -1082,7 +1082,7 @@ class SelfShopViewSet(
         }
 
         def get_authenticators(self):
-            authentication_classes = self.authentication_classes.copy()
+            authentication_classes = list(self.authentication_classes)
             authentication_classes.append(ShopTokenAuthentication)
             return [auth() for auth in authentication_classes]
 
@@ -1264,7 +1264,7 @@ class SelfShopViewSet(
         ordering_fields = ["created_at"]
 
         def get_authenticators(self):
-            authentication_classes = self.authentication_classes.copy()
+            authentication_classes = list(self.authentication_classes)
             authentication_classes.append(ShopTokenAuthentication)
             return [auth() for auth in authentication_classes]
 
