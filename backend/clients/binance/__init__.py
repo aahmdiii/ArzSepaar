@@ -1,7 +1,3 @@
-from cachetools import (
-    TTLCache,
-    cached,
-)
 from requests.exceptions import ConnectionError
 
 from backend.libs.networks.http import HTTPError
@@ -14,11 +10,10 @@ class BinanceConnectionError(Exception):
 
 
 class BinanceClient:
-    def __init__(self, binance_api_url: str, cache_ttl: int = 600, price_decimals=10) -> None:
+    def __init__(self, binance_api_url: str, price_decimals=10) -> None:
         self.rest = Rest(base_url=binance_api_url)
         self.price_decimals = price_decimals
 
-        @cached(cache=TTLCache(maxsize=128, ttl=cache_ttl))
         def _get_currency_price(currency: str) -> dict:
             return self.rest.get(url=f"/price/?symbol={currency}USDT")
 
