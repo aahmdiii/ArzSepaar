@@ -1,9 +1,9 @@
-import {IHeaderCell} from '@merchant/core/models/TableModel';
+import { IHeaderCell } from '@merchant/core/models/TableModel';
 
 export const tableSubscriptionsHeader = [
   {
     id: '1',
-    label: 'Invoice ID',
+    label: 'Reference',
     textAlign: 'center',
   },
   {
@@ -18,7 +18,7 @@ export const tableSubscriptionsHeader = [
   },
   {
     id: '4',
-    label: 'Price',
+    label: 'Amount',
     textAlign: 'center',
   },
   {
@@ -33,29 +33,34 @@ export const tableSubscriptionsHeader = [
   },
   {
     id: '7',
-    label: 'Status',
+    label: 'Action',
+    textAlign: 'center',
+  },
+];
+
+export const tableSubscriptionsHeaderMobile = [
+  {
+    id: '1',
+    label: 'Reference',
+    textAlign: 'center',
+  },
+
+  {
+    id: '2',
+    label: 'Amount',
     textAlign: 'center',
   },
   {
-    id: '8',
+    id: '3',
+    label: 'Freq',
+    textAlign: 'center',
+  },
+  {
+    id: '4',
     label: 'Action',
     textAlign: 'center',
-  }
-]
-
-
-export const tableSubscriptionsItem = [
-  {
-    invoiceId: 'string',
-    orderId: 'string',
-    users: 'str',
-    description: 'string',
-    price: 'string',
-    freq: 'string',
-    status: 'string',
-  }
-]
-
+  },
+];
 
 export const PeriodMonth = [
   {
@@ -70,113 +75,48 @@ export const PeriodMonth = [
     value: 90,
     label: '3 Month'
   }
-
-]
+];
 
 export const itemListLabel = [
   {
-    label: 'analytics.subscription.invoiceId',
-    value: 'invoice'
+    label: 'global.reference',
+    value: 'invoice',
   },
   {
     label: 'analytics.subscription.orderId',
-    value: 'order'
+    value: 'order',
   },
   {
     label: 'analytics.subscription.descriptionTitle',
-    value: 'description'
+    value: 'description',
   },
   {
     label: 'analytics.subscription.payCurrency',
-    value: 'pay'
+    value: 'pay',
   },
   {
     label: 'analytics.subscription.priceUsd',
-    value: 'price'
+    value: 'price',
   },
   {
     label: 'analytics.subscription.frequency',
-    value: 'frequency'
+    value: 'frequency',
   },
   {
     label: 'analytics.subscription.users',
-    value: 'users'
+    value: 'users',
   },
   {
     label: 'global.status',
-    value: 'status'
+    value: 'status',
   },
   {
     label: 'analytics.subscription.startAt',
-    value: 'started'
+    value: 'started',
   },
-]
+];
 
-
-export const headerList: IHeaderCell[] = []
-export const itemListTable = [
-  {
-    email: 'email@dmeo.com',
-    status: 'Accepted',
-    statusSub: 'Unsubscription'
-  },
-  {
-    email: 'email@dmeo.com',
-    status: 'Accepted',
-    statusSub: 'Unsubscription'
-  },
-  {
-    email: 'email@dmeo.com',
-    status: 'Accepted',
-    statusSub: 'Unsubscription'
-  },
-  {
-    email: 'email@dmeo.com',
-    status: 'Accepted',
-    statusSub: 'Unsubscription'
-  },
-  {
-    email: 'email@dmeo.com',
-    status: 'Accepted',
-    statusSub: 'Unsubscription'
-  },
-  {
-    email: 'email@dmeo.com',
-    status: 'Accepted',
-    statusSub: 'Unsubscription'
-  },
-  {
-    email: 'email@dmeo.com',
-    status: 'Accepted',
-    statusSub: 'Unsubscription'
-  },
-  {
-    email: 'email@dmeo.com',
-    status: 'Accepted',
-    statusSub: 'Unsubscription'
-  },
-  {
-    email: 'email@dmeo.com',
-    status: 'Accepted',
-    statusSub: 'Unsubscription'
-  },
-  {
-    email: 'email@dmeo.com',
-    status: 'Accepted',
-    statusSub: 'Unsubscription'
-  },
-  {
-    email: 'email@dmeo.com',
-    status: 'Accepted',
-    statusSub: 'Unsubscription'
-  },
-  {
-    email: 'email@dmeo.com',
-    status: 'Accepted',
-    statusSub: 'Unsubscription'
-  },
-]
-
+export const headerList: IHeaderCell[] = [];
 
 export const posTerminal: IHeaderCell[] = [
   {
@@ -188,5 +128,5 @@ export const posTerminal: IHeaderCell[] = [
     id: 'action',
     label: 'Action',
     textAlign: 'right',
-  }
-]
+  },
+];

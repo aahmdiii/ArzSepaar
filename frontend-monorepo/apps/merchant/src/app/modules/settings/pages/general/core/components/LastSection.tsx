@@ -1,39 +1,46 @@
-import {FC, useCallback} from 'react';
-import {ZionBaseCard} from '@new-zion/theme-ui';
+import { FC, useCallback } from 'react';
+import { ZionBaseCard } from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import CopyIcon from '@new-zion/assets/svg/copyMini.svg';
 import SvgIcon from '@mui/material/SvgIcon';
 import Divider from '@mui/material/Divider';
 import Button from '@mui/material/Button';
-import {useTranslation} from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import Skeleton from '@mui/material/Skeleton';
 import TokenTable from '@merchant/app/modules/settings/pages/general/core/components/TokenTable';
-import {ITokenListItem} from '@merchant/app/modules/settings/pages/general/core/model';
+import { ITokenListItem } from '@merchant/app/modules/settings/pages/general/core/model';
 import CircularProgress from '@mui/material/CircularProgress';
 
 export interface ILastSection {
-  shopId: string | undefined,
-  tokenList: ITokenListItem[],
-  isLoading: boolean,
-  callbackGenerate: () => void,
-  isLoadingGenerate: boolean,
+  shopId: string | undefined;
+  tokenList: ITokenListItem[];
+  isLoading: boolean;
+  callbackGenerate: () => void;
+  isLoadingGenerate: boolean;
 }
 
-const LastSection:FC<ILastSection> = ({ shopId, isLoading, tokenList, callbackGenerate, isLoadingGenerate }) => {
+const LastSection: FC<ILastSection> = ({
+  shopId,
+  isLoading,
+  tokenList,
+  callbackGenerate,
+  isLoadingGenerate,
+}) => {
   const { t } = useTranslation();
-  const copyToClipboard = useCallback(
-    (text:string | undefined) => {
-      if (typeof text === 'string') {
-        navigator.clipboard.writeText(text);
-      }
-    },
-    [],
-  );
+  const copyToClipboard = useCallback((text: string | undefined) => {
+    if (typeof text === 'string') {
+      navigator.clipboard.writeText(text);
+    }
+  }, []);
 
   return (
     <Box my={3} mb={6}>
-      <ZionBaseCard isLine={true} title={t('settings.general.shopSetting')} description={t('settings.general.footerDescription')}>
+      <ZionBaseCard
+        isLine={true}
+        title={t('settings.general.shopSetting')}
+        description={t('settings.general.footerDescription')}
+      >
         <Box paddingX={3} mt={2}>
           <Typography variant="largeBold">
             {t('settings.general.shopId')}
@@ -45,10 +52,10 @@ const LastSection:FC<ILastSection> = ({ shopId, isLoading, tokenList, callbackGe
             sx={{ cursor: 'pointer' }}
             onClick={() => copyToClipboard(shopId)}
           >
-            <Typography variant="xLarge" color='success.400'>
-              {shopId != undefined ? shopId : <Skeleton/>}
+            <Typography variant="xLarge" color="success.400">
+              {shopId != undefined ? shopId : <Skeleton />}
             </Typography>
-            <SvgIcon sx={{ width: '20px', height: '20ppx' }}>
+            <SvgIcon sx={{ width: '20px', opacity: '0.6' }}>
               <CopyIcon />
             </SvgIcon>
           </Box>
@@ -68,23 +75,23 @@ const LastSection:FC<ILastSection> = ({ shopId, isLoading, tokenList, callbackGe
               </Typography>
             </Box>
             <Box>
-              <Button variant="contained" onClick={callbackGenerate} disabled={isLoadingGenerate}>
-                {isLoadingGenerate &&
-                  <CircularProgress size={20} sx={{ color: 'white', mr:1 }} />
-                }
+              <Button
+                variant="contained"
+                onClick={callbackGenerate}
+                disabled={isLoadingGenerate}
+              >
+                {isLoadingGenerate && (
+                  <CircularProgress size={20} sx={{ color: 'white', mr: 1 }} />
+                )}
                 {t('settings.general.createApiKey')}
               </Button>
             </Box>
           </Box>
-          <TokenTable
-            tokenList={tokenList}
-            count={1}
-            isLoading={isLoading}
-          />
+          <TokenTable tokenList={tokenList} count={1} isLoading={isLoading} />
         </Box>
       </ZionBaseCard>
     </Box>
-  )
-}
+  );
+};
 
 export default LastSection;

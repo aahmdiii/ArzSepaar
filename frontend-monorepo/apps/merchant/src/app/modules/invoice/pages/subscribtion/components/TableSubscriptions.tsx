@@ -1,44 +1,109 @@
-import React, {FC, useState} from 'react';
-import {TableList} from '@new-zion/theme-ui';
+import React, { FC } from 'react';
+import { TableList, TableRowsLoader } from '@new-zion/theme-ui';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import SvgIcon from '@mui/material/SvgIcon';
 import EyeIcon from '@new-zion/assets/svg/eye.svg';
-import {tableSubscriptionsHeader, tableSubscriptionsItem} from '../core/constant';
-import ModalReadOnlySubscription
-  from '@merchant/app/modules/invoice/pages/subscribtion/components/ModalReadOnlySubscription';
+import {
+  tableSubscriptionsHeader,
+  tableSubscriptionsHeaderMobile,
+} from '../core/constant';
+import { ISubscriptions } from '@merchant/app/modules/invoice/core/model';
+import Typography from '@mui/material/Typography';
+import { useTheme } from '@mui/material/styles';
+import useMediaQuery from '@mui/material/useMediaQuery';
 
-const TableSubscriptions: FC = () => {
-  const [isOpen, setIsOpen] = useState<boolean>(false);
-  const [information, setInformationModal] = useState({});
+type SubscriptionsProps = {
+  subscriptionsList?: ISubscriptions[];
+  setIsOpen: (event: boolean) => void;
+  setInformationModal: (row: ISubscriptions) => void;
+  isLoading: boolean;
+};
+const TableSubscriptions: FC<SubscriptionsProps> = ({
+  subscriptionsList,
+  setIsOpen,
+  setInformationModal,
+  isLoading,
+}) => {
+  const validateString = (text: string | undefined | number | null) => {
+    if (typeof text === 'string' || typeof text === 'number') {
+      return text;
+    }
+    return '-';
+  };
+
+  function User (row: ISubscriptions) {
+    let users = 0;
+    if (Array.isArray(row.customers)) {
+      row.customers.map(() => {
+        users += 1;
+      });
+    }
+    return <Typography>{users}</Typography>;
+  }
+
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  const dataTableLabel = () => {
+    if (isMobile) {
+      return tableSubscriptionsHeaderMobile;
+    }
+    return tableSubscriptionsHeader;
+  };
+
   return (
-    <>
-      <TableList headerCells={tableSubscriptionsHeader}>
-        {tableSubscriptionsItem.map((row) => (
-          <TableRow key={row.orderId}>
-            <TableCell align="center">{row.invoiceId}</TableCell>
+    <TableList headerCells={dataTableLabel()}>
+      {!isLoading ? (
+        subscriptionsList?.map((row) => (
+          <TableRow key={row.id}>
             <TableCell align="center">
-              {row.orderId}
+              {validateString(row.reference)}
             </TableCell>
-            <TableCell align="center">{row.description}</TableCell>
-            <TableCell align="center">{row.price}</TableCell>
-            <TableCell align="center">{row.users}</TableCell>
-            <TableCell align="center">{row.freq}</TableCell>
-            <TableCell align="center">{row.status}</TableCell>
-            <TableCell align="center" onClick={() => {
-              setIsOpen(true);
-              setInformationModal(row)
-            }}>
-              <SvgIcon sx={{width: '20 px', height: '20px', opacity: '0.6'}}>
-                <EyeIcon/>
+            <TableCell
+              align="center"
+              sx={{ display: isMobile ? 'none' : 'table-cell' }}
+            >
+              {validateString(row.order_id)}
+            </TableCell>
+            <TableCell
+              align="center"
+              sx={{ display: isMobile ? 'none' : 'table-cell' }}
+            >
+              {validateString(row.order_description)}
+            </TableCell>
+            <TableCell align="center">
+              {validateString(`${row.amount} ${row.currency}`)}
+            </TableCell>
+            <TableCell
+              align="center"
+              sx={{ display: isMobile ? 'none' : 'table-cell' }}
+            >
+              {User(row)}
+            </TableCell>
+            <TableCell align="center">
+              {validateString(row.interval_day)}
+              &nbsp;days
+            </TableCell>
+            <TableCell
+              align="center"
+              onClick={() => {
+                setIsOpen(true);
+                setInformationModal(row);
+              }}
+            >
+              <SvgIcon sx={{ width: '20 px', height: '20px', opacity: '0.6' }}>
+                <EyeIcon />
               </SvgIcon>
             </TableCell>
           </TableRow>
-        ))}
-      </TableList>
-      <ModalReadOnlySubscription isOpen={isOpen} setIsOpen={setIsOpen}/>
-    </>
-  )
-}
+        ))
+      ) : isMobile ? (
+        <TableRowsLoader rowsNum={10} column={4} />
+      ) : (
+        <TableRowsLoader rowsNum={10} column={7} />
+      )}
+    </TableList>
+  );
+};
 
 export default TableSubscriptions;

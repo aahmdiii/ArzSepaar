@@ -1,34 +1,44 @@
-import React, {FC} from 'react';
-import {TableList, TableRowsLoader} from '@new-zion/theme-ui';
+import React, { FC } from 'react';
+import { TableList, TableRowsLoader } from '@new-zion/theme-ui';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
-import {headerMassWithdrawalTableTable} from '../../../core/constant';
-import {IMassWithdrawal} from '../../../core/model';
+import { headerMassWithdrawalTableTable } from '../../../core/constant';
+import { IMassWithdrawal } from '../../../core/model';
 import SvgIcon from '@mui/material/SvgIcon';
 import EyeIcon from '@new-zion/assets/svg/eye.svg';
+import Typography from '@mui/material/Typography';
 
 type ListMassWithdrawal = {
-  massWithdrawalList: IMassWithdrawal[],
-  setIsOpen: (event: boolean) => void,
-  setInformationModal: (row: IMassWithdrawal) => void,
-  isLoading: boolean,
-}
-const TableSection: FC<ListMassWithdrawal> = ({massWithdrawalList, setIsOpen, setInformationModal, isLoading}) => {
-  let total = 0;
-  massWithdrawalList.forEach((e: IMassWithdrawal) => {
-    e.withdrawals.forEach((item: {
-      amount: string
-    }) => {
-      total += Number(item.amount);
-    });
-  });
+  massWithdrawalList: IMassWithdrawal[];
+  setIsOpen: (event: boolean) => void;
+  setInformationModal: (row: IMassWithdrawal) => void;
+  isLoading: boolean;
+};
+const TableSection: FC<ListMassWithdrawal> = ({
+  massWithdrawalList,
+  setIsOpen,
+  setInformationModal,
+  isLoading,
+}) => {
+  function Total (row: IMassWithdrawal) {
+    let total = 0;
+    if (Array.isArray(row.withdrawals)) {
+      row.withdrawals.map((item: { amount: string }) => {
+        total += Number(item.amount);
+      });
+    }
+    return <Typography>{total}</Typography>;
+  }
 
-  let users = 0;
-  massWithdrawalList.forEach((e: IMassWithdrawal) => {
-    e.withdrawals.forEach(() => {
-      users += 1;
-    });
-  });
+  function User (row: IMassWithdrawal) {
+    let users = 0;
+    if (Array.isArray(row.withdrawals)) {
+      row.withdrawals.map(() => {
+        users += 1;
+      });
+    }
+    return <Typography>{users}</Typography>;
+  }
 
   return (
     <TableList headerCells={headerMassWithdrawalTableTable}>
@@ -36,12 +46,8 @@ const TableSection: FC<ListMassWithdrawal> = ({massWithdrawalList, setIsOpen, se
         massWithdrawalList.map((row) => (
           <TableRow key={row.id}>
             <TableCell align="center">{row.reference}</TableCell>
-            <TableCell align="center">
-              {total}
-            </TableCell>
-            <TableCell align="center">
-              {users}
-            </TableCell>
+            <TableCell align="center">{Total(row)}</TableCell>
+            <TableCell align="center">{User(row)}</TableCell>
             <TableCell
               align="center"
               onClick={() => {
@@ -49,17 +55,17 @@ const TableSection: FC<ListMassWithdrawal> = ({massWithdrawalList, setIsOpen, se
                 setInformationModal(row);
               }}
             >
-              <SvgIcon sx={{width: '20 px', height: '20px', opacity: '0.6'}}>
-                <EyeIcon/>
+              <SvgIcon sx={{ width: '20 px', height: '20px', opacity: '0.6' }}>
+                <EyeIcon />
               </SvgIcon>
             </TableCell>
           </TableRow>
         ))
       ) : (
-        <TableRowsLoader rowsNum={10} column={4}/>
+        <TableRowsLoader rowsNum={10} column={4} />
       )}
     </TableList>
-  )
-}
+  );
+};
 
 export default TableSection;

@@ -1,29 +1,34 @@
-import React, {FC, useCallback} from 'react';
-import {TableList, TableRowsLoader} from '@new-zion/theme-ui';
+import React, { FC, useCallback } from 'react';
+import { TableList, TableRowsLoader } from '@new-zion/theme-ui';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import SvgIcon from '@mui/material/SvgIcon';
 import EyeIcon from '@new-zion/assets/svg/eye.svg';
-import {headerTableReferral, headerTableReferralMobile} from '@merchant/app/modules/affiliate/core/constant';
-import {toast} from 'react-toastify';
+import {
+  headerTableReferral,
+  headerTableReferralMobile,
+} from '@merchant/app/modules/affiliate/core/constant';
+import { toast } from 'react-toastify';
 import CopyIcon from '@new-zion/assets/svg/copyMini.svg';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import useTheme from '@mui/material/styles/useTheme';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import {ITableReferral} from '@merchant/app/modules/affiliate/core/model';
+import { ITableReferral } from '@merchant/app/modules/affiliate/core/model';
 
-const TableReferral: FC<ITableReferral> = ({setOpenAction, tableList, onActionTable, isLoading}) => {
+const TableReferral: FC<ITableReferral> = ({
+  setOpenAction,
+  tableList,
+  onActionTable,
+  isLoading,
+}) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('xl'));
   const isMiniMobile = useMediaQuery(theme.breakpoints.down('sm'));
-  const copyToClipboard = useCallback(
-    (text: string) => {
-      toast.success('Copy to clipboard')
-      navigator.clipboard.writeText(text);
-    },
-    [],
-  );
+  const copyToClipboard = useCallback((text: string) => {
+    toast.success('Copy to clipboard');
+    navigator.clipboard.writeText(text);
+  }, []);
 
   const dataHeaderReferralTable = () => {
     if (isMobile && isMiniMobile) {
@@ -37,50 +42,68 @@ const TableReferral: FC<ITableReferral> = ({setOpenAction, tableList, onActionTa
         <>
           {tableList.map((row) => (
             <TableRow key={row.name}>
-              <TableCell align="center">
-                {row.name}
-              </TableCell>
+              <TableCell align="center">{row.name}</TableCell>
               <TableCell align="center">{row.page}</TableCell>
-              <TableCell align="center" sx={{display: isMiniMobile && isMiniMobile ? 'none' : 'table-cell'}}
-                onClick={() => copyToClipboard(row.slug)}>
+              <TableCell
+                align="center"
+                sx={{
+                  display: isMiniMobile && isMiniMobile ? 'none' : 'table-cell',
+                }}
+                onClick={() => copyToClipboard(row.slug)}
+              >
                 <Box display="flex" alignItems="center" justifyContent="center">
-                  <Typography sx={{
-                    cursor: 'pointer',
-                    overflow: 'hidden',
-                    'textOverflow': 'ellipsis',
-                    'minWidth': '87px',
-                    'maxWidth': '175px',
-                    whiteSpace: 'nowrap',
-                    display: isMiniMobile && isMiniMobile ? 'none' : 'table-cell'
-                  }}
+                  <Typography
+                    sx={{
+                      cursor: 'pointer',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                      minWidth: '87px',
+                      maxWidth: '175px',
+                      whiteSpace: 'nowrap',
+                      display:
+                        isMiniMobile && isMiniMobile ? 'none' : 'table-cell',
+                    }}
                   >
                     {row.slug}
                   </Typography>
-                  <SvgIcon>
-                    <CopyIcon/>
+                  <SvgIcon
+                    sx={{ width: '20 px', height: '20px', opacity: '0.6' }}
+                  >
+                    <CopyIcon />
                   </SvgIcon>
                 </Box>
               </TableCell>
-              <TableCell align="center"
-                sx={{display: isMiniMobile && isMiniMobile ? 'none' : 'table-cell'}}>{row.earnings}</TableCell>
-              <TableCell align="center" onClick={() => {
-                onActionTable(row);
-                setOpenAction(true)
-              }}>
-                <SvgIcon sx={{width: '20 px', height: '20px'}}>
-                  <EyeIcon/>
+              <TableCell
+                align="center"
+                sx={{
+                  display: isMiniMobile && isMiniMobile ? 'none' : 'table-cell',
+                }}
+              >
+                {row.earnings}
+              </TableCell>
+              <TableCell
+                align="center"
+                onClick={() => {
+                  onActionTable(row);
+                  setOpenAction(true);
+                }}
+              >
+                <SvgIcon
+                  sx={{ width: '20 px', height: '20px', opacity: '0.6' }}
+                >
+                  <EyeIcon />
                 </SvgIcon>
               </TableCell>
             </TableRow>
           ))}
         </>
       ) : isMobile && isMiniMobile ? (
-        <TableRowsLoader rowsNum={10} column={3}/>
+        <TableRowsLoader rowsNum={10} column={3} />
       ) : (
-        <TableRowsLoader rowsNum={10} column={5}/>
+        <TableRowsLoader rowsNum={10} column={5} />
       )}
     </TableList>
-  )
-}
+  );
+};
 
 export default TableReferral;

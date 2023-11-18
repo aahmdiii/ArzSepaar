@@ -5,9 +5,9 @@ import Typography from '@mui/material/Typography';
 import MassWithdrawalsTableModal from './MassWithdrawalsTableModal';
 import { useTranslation } from 'react-i18next';
 import { IWithdrawalInfo } from '@merchant/app/modules/invoice/core/model';
-import { itemListLabelMassWithdrawal } from '../../../core/constant';
 import moment from 'moment/moment';
 import Skeleton from '@mui/material/Skeleton';
+import { ZionColor } from '@mui/material/styles/createPalette';
 
 export interface IModalReadOnlyMathWithdrawal {
   setIsOpen: (value: boolean) => void;
@@ -43,9 +43,13 @@ const ModalReadOnlyMassWithdrawal: FC<IModalReadOnlyMathWithdrawal> = ({
           paddingLeft="4rem"
         >
           <Box display="flex" flexDirection="column">
-            {itemListLabelMassWithdrawal.map((item, index) => (
-              <Typography variant="small" color="gray" key={index}>
-                {t(item.label)}
+            {Object.keys(title).map((key, index: number) => (
+              <Typography
+                variant="xxSmallSemiBold"
+                color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+                key={index}
+              >
+                {t(title[key])}
               </Typography>
             ))}
           </Box>
@@ -64,7 +68,13 @@ const ModalReadOnlyMassWithdrawal: FC<IModalReadOnlyMathWithdrawal> = ({
                 }
               }
               return (
-                <Typography variant="smallSemiBold" key={index}>
+                <Typography
+                  color={(theme) =>
+                    (theme.palette.primary as ZionColor)['contrastText']
+                  }
+                  variant="xxSmallSemiBold"
+                  key={index}
+                >
                   {isLoading ? (
                     <Skeleton variant="text" animation="wave" />
                   ) : (

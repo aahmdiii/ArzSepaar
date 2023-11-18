@@ -1,17 +1,23 @@
-import {FC} from 'react';
+import React, { FC, useCallback } from 'react';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import {useTheme} from '@mui/material/styles';
-import {TableRowsLoader, TableList} from '@new-zion/theme-ui';
-import {headerTableDonationLink} from '../../../../../core/constant';
-import {IListDonationLink} from '../../../../../core/model';
+import { useTheme } from '@mui/material/styles';
+import { TableRowsLoader, TableList } from '@new-zion/theme-ui';
+import { headerTableDonationLink } from '../../../../../core/constant';
+import { IListDonationLink } from '../../../../../core/model';
+import EditIcon from '@new-zion/assets/svg/EditIcon.svg';
+import SvgIcon from '@mui/material/SvgIcon';
+import Typography from '@mui/material/Typography';
+import CopyIcon from '@new-zion/assets/svg/copyMini.svg';
+import Box from '@mui/material/Box';
+import { toast } from 'react-toastify';
 
 type DonationLinkProps = {
-  listDonationLink?: IListDonationLink[],
-}
+  listDonationLink?: IListDonationLink[];
+};
 
-const TableSection: FC<DonationLinkProps> = ({listDonationLink}) => {
+const TableSection: FC<DonationLinkProps> = ({ listDonationLink }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const validateString = (text: string | undefined | number) => {
@@ -24,13 +30,44 @@ const TableSection: FC<DonationLinkProps> = ({listDonationLink}) => {
     return headerTableDonationLink;
   };
 
+  const copyToClipboard = useCallback((text: string) => {
+    toast.success('Copy to clipboard');
+    navigator.clipboard.writeText(text);
+  }, []);
+
   return (
     <TableList headerCells={dataTableLabel()}>
       {listDonationLink ? (
         listDonationLink.map((item) => (
           <TableRow key={item.id}>
             <TableCell align="center" size="small">
-              {validateString(item.slug)}
+              <Box
+                display="flex"
+                onClick={() =>
+                  copyToClipboard(
+                    import.meta.env.VITE_CHECKOUT +
+                      'donation/' +
+                      item.slug +
+                      '/'
+                  )
+                }
+              >
+                <Typography
+                  sx={{
+                    cursor: 'pointer',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    minWidth: '87px',
+                    maxWidth: '200px',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  {import.meta.env.VITE_CHECKOUT + 'donation/' + item.slug}
+                </Typography>
+                <SvgIcon width="20px" sx={{ height: '20px', opacity: 0.6 }}>
+                  <CopyIcon />
+                </SvgIcon>
+              </Box>
             </TableCell>
             <TableCell align="center" size="small">
               {validateString(item.visited_count)}
@@ -39,17 +76,19 @@ const TableSection: FC<DonationLinkProps> = ({listDonationLink}) => {
               {validateString(item.transactions_count)}
             </TableCell>
             <TableCell align="center" size="small">
-              action
+              <SvgIcon sx={{ width: '20px', height: '20px', opacity: '0.6' }}>
+                <EditIcon />
+              </SvgIcon>
             </TableCell>
           </TableRow>
         ))
       ) : isMobile ? (
-        <TableRowsLoader rowsNum={10} column={4}/>
+        <TableRowsLoader rowsNum={10} column={4} />
       ) : (
-        <TableRowsLoader rowsNum={10} column={4}/>
+        <TableRowsLoader rowsNum={10} column={4} />
       )}
     </TableList>
   );
-}
+};
 
 export default TableSection;

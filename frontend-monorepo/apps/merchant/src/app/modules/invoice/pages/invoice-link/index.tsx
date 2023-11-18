@@ -1,18 +1,23 @@
-import React, {FC, ReactNode, useEffect, useState} from 'react';
+import React, { FC, ReactNode, useEffect, useState } from 'react';
 import Box from '@mui/material/Box';
-import {FilterContainer, ZionBaseCard} from '@new-zion/theme-ui';
+import { FilterContainer, ZionBaseCard } from '@new-zion/theme-ui';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
-import {useNavigate} from 'react-router-dom';
-import {useTranslation} from 'react-i18next';
-import {invoiceLink} from './core/service';
+import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { invoiceLink } from './core/service';
 import Pagination from '@mui/material/Pagination';
-import {IInvoiceListDto, IResponse} from '@merchant/app/modules/invoice/core/model';
+import {
+  IInvoiceListDto,
+  IResponse,
+} from '@merchant/app/modules/invoice/core/model';
 import ModalWatchTableItem from './core/component/ModalWatchTableItem';
 import TableInvoiceLink from './core/component/TableInvoiceLink';
-import {useMutation} from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import DrawerInvoiceLink from '@merchant/app/modules/invoice/pages/invoice-link/core/component/DrawerInvoiceLink';
-import {useShopContext} from '@merchant/core/context/ShopProvider';
+import { useShopContext } from '@merchant/core/context/ShopProvider';
+import Typography from '@mui/material/Typography';
+import { ZionColor } from '@mui/material/styles/createPalette';
 
 export interface IGridContainer {
   children: ReactNode;
@@ -54,11 +59,17 @@ const InvoiceLink: FC = () => {
   });
   const [invoiceList, setInvoiceList] = useState<IInvoiceListDto[]>([]);
   const [pagePaginationCurrent, setPagePaginationCurrent] = useState(1);
-  const { mutate: getInvoiceLink, isLoading: isLoadingGetInformation } =
-    useMutation(invoiceLink.useGetInvoiceLinkList);
+  const {
+    mutate: getInvoiceLink,
+    isLoading: isLoadingGetInformation,
+    data,
+  } = useMutation(invoiceLink.useGetInvoiceLinkList);
 
-  const { mutate: getInvoiceLinkForExportExcel,data: detaExcel,  isLoading: isLoadingExcel } =
-    useMutation(invoiceLink.useGetInvoiceLinkList)
+  const {
+    mutate: getInvoiceLinkForExportExcel,
+    data: detaExcel,
+    isLoading: isLoadingExcel,
+  } = useMutation(invoiceLink.useGetInvoiceLinkList);
   // -----------------------------methods------------------------------------
   const fillDataForInvoiceTable = (data: IResponse, count: number) => {
     const invoiceList: IInvoiceListDto[] = [];
@@ -89,28 +100,29 @@ const InvoiceLink: FC = () => {
     getInvoiceLinkInformation(undefined);
   };
 
-
   // ------------------------------------------------useEffect ----------
   useEffect(() => {
     getInvoiceLinkInformation(undefined);
   }, [currentShop, currentShop?.id]);
   const [excelData, setExcelData] = useState();
   const downloadExcel = () => {
-    getInvoiceLinkForExportExcel({
-      id: currentShop?.id,
-      params: {
-        limit: 9999,
-        offset: null,
-        reference__icontains: filterField.reference__icontains,
-        order_id__icontains: filterField.order_id__icontains,
+    getInvoiceLinkForExportExcel(
+      {
+        id: currentShop?.id,
+        params: {
+          limit: 9999,
+          offset: null,
+          reference__icontains: filterField.reference__icontains,
+          order_id__icontains: filterField.order_id__icontains,
+        },
       },
-    }, {
-      onSuccess: (data) => {
-        setExcelData(data.data.results);
-      },
-    });
+      {
+        onSuccess: (data) => {
+          setExcelData(data.data.results);
+        },
+      }
+    );
   };
-
 
   return (
     <>
@@ -136,8 +148,8 @@ const InvoiceLink: FC = () => {
                 params: {
                   reference__icontains: filterField.reference__icontains,
                   order_id__icontains: filterField.order_id__icontains,
-                }
-              })
+                },
+              });
             }}
           >
             <Box display="flex" gap={2} flexWrap="wrap">
@@ -180,13 +192,28 @@ const InvoiceLink: FC = () => {
           setIsOpen={() => setIsOpen(true)}
           isLoading={isLoadingGetInformation}
         />
+        {data?.data.count === 0 && !isLoadingGetInformation && (
+          <Box textAlign="left" padding="0 0 20px 20px">
+            <Typography
+              variant="xMedium"
+              color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+            >
+              {t('global.NoDataYet')}
+            </Typography>
+          </Box>
+        )}
       </ZionBaseCard>
       <ModalWatchTableItem
         itemsModal={informationModal}
         setIsOpen={setIsOpen}
         isOpen={isOpen}
       />
-      <DrawerInvoiceLink invoiceList={informationModal} drawerPosition="bottom" open={isOpen} setOpen={setIsOpen} />
+      <DrawerInvoiceLink
+        invoiceList={informationModal}
+        drawerPosition="bottom"
+        open={isOpen}
+        setOpen={setIsOpen}
+      />
       <Box mt={2}>
         <Pagination
           shape="rounded"

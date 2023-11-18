@@ -1,50 +1,49 @@
 export interface IInvoiceListDto {
-  amount: string,
-  commission_paid_by_user: null | string,
-  created_at: string,
-  currency: string,
-  fee_paid_by_user: null | string,
-  fixed_rate: boolean,
-  id: string,
-  modified_at: string,
-  order_description: null | string,
-  order_id: string | null
-  reference: string,
-  standard_amount: string,
+  amount: string;
+  commission_paid_by_user: null | string;
+  created_at: string;
+  currency: string;
+  fee_paid_by_user: null | string;
+  fixed_rate: boolean;
+  id: string;
+  modified_at: string;
+  order_description: null | string;
+  order_id: string | null;
+  reference: string;
+  standard_amount: string;
 
   [key: string]: string | null | boolean;
 }
 
 export interface IResponse {
-  results: IInvoiceListDto[]
+  results: IInvoiceListDto[];
 }
 
 export type Generate = {
-  id: string | undefined,
-  payload: any
-}
-
+  id: string | undefined;
+  payload: any;
+};
 
 export interface ITableInvoiceLink {
-  invoiceList: IInvoiceListDto[],
-  setIsOpen: (event: boolean) => void,
-  setInformationModal: (row: IInvoiceListDto) => void,
-  isLoading: boolean
+  invoiceList: IInvoiceListDto[];
+  setIsOpen: (event: boolean) => void;
+  setInformationModal: (row: IInvoiceListDto) => void;
+  isLoading: boolean;
 }
 
 export interface IModalWatchTableItem {
-  itemsModal: IInvoiceListDto,
-  setIsOpen: (event: boolean) => void,
-  isOpen: boolean
+  itemsModal: IInvoiceListDto;
+  setIsOpen: (event: boolean) => void;
+  isOpen: boolean;
 }
 
 export interface IPosCreate {
-  addPos: (slug: string) => void,
-  open: boolean,
-  setOpen: (event: boolean) => void,
-  isLoading: boolean,
-  slug: string,
-  setSlug: (event: string) => void
+  addPos: (slug: string) => void;
+  open: boolean;
+  setOpen: (event: boolean) => void;
+  isLoading: boolean;
+  slug: string;
+  setSlug: (event: string) => void;
 }
 
 export interface IPosEdit {
@@ -57,21 +56,20 @@ export interface IPosEdit {
 }
 
 export interface IPosDto {
-  created_at: string,
-  id: string,
-  modified_at: string,
-  shop: string,
-  slug: string,
+  created_at: string;
+  id: string;
+  modified_at: string;
+  shop: string;
+  slug: string;
 }
-
 
 export type ParamsPos = {
   id: string | undefined;
   params: {
     limit: number,
     offset: number
-  }
-}
+  },
+};
 export type UpdateParamsPos = {
   shopId: string | undefined;
   slugId: string,
@@ -81,53 +79,53 @@ export type UpdateParamsPos = {
 }
 
 export interface ITitles {
-  [key: string]: string
+  [key: string]: string;
 }
 
 export interface IReadExcel {
-  currency: string,
-  amount: string,
-  address: string,
-  note: string
+  currency: string;
+  amount: string;
+  address: string;
+  note: string;
 }
 export interface ICustomer {
   email: string
 }
 
 export interface IMasPayout {
-  id: string,
+  id: string;
   body: {
-    withdrawals: IReadExcel[],
-    token: string
-  },
+    withdrawals: IReadExcel[];
+    token: string;
+  };
 }
 
 export interface IReadExcel {
-  [key: string]: string
+  [key: string]: string;
 }
 
 export interface IListCvs {
-  currency: string,
-  address: string,
-  note: string,
-  amount: string
+  currency: string;
+  address: string;
+  note: string;
+  amount: string;
 }
 
 export interface ITableMassPayouts {
-  cvsList: IListCvs[]
+  cvsList: IListCvs[];
 }
 
 export interface IListDonationLink {
-  id: string,
-  slug: string,
-  visited_count: number,
-  transactions_count: number,
+  id: string;
+  slug: string;
+  visited_count: number;
+  transactions_count: number;
 }
 
 export interface IMassWithdrawal {
-  reference: string,
-  withdrawals: any,
-  id: string
+  reference: string;
+  withdrawals: any;
+  id: string;
   created_at: string;
   modified_at: string;
 }
@@ -143,11 +141,43 @@ export interface IWithdrawalInfo {
   reference: string;
   created_at: string;
   modified_at: string;
-  withdrawals: IWithdrawalInfoTable[],
+  withdrawals: IWithdrawalInfoTable[];
 
   [key: string]: any;
 }
 
+export interface ISubscriptionInfoTable {
+  email: string;
+  accepted: string;
+}
+
+export interface ISubscriptionInfo {
+  reference: string;
+  currency: string;
+  id: string;
+  amount: string;
+  order_id: string;
+  order_description: string;
+  interval_day: string;
+  created_at: string;
+  modified_at: string;
+  customers: ISubscriptionInfoTable[];
+
+  [key: string]: any;
+}
+
+export interface ISubscriptions {
+  reference: string;
+  currency: string;
+  id: string;
+  amount: string;
+  order_id: string;
+  order_description: string;
+  interval_day: string;
+  created_at: string;
+  modified_at: string;
+  customers: ISubscriptionInfoTable[];
+}
 export interface ICreateSubscription {
   id?: string,
   payload: {
