@@ -21,3 +21,16 @@ export enum PAYMENT_STATUS {
 export type PaymentParam={
   id:string
 }
+export type PaymentInfoType= {
+  address: string;
+  currency: string;
+  shop_name?: string;
+  order_id: string;
+  status:PAYMENT_STATUS,
+  order_description: string;
+  coin_code: string,
+  network_name: string,
+  amount: number;
+  due_date: string;
+}
+

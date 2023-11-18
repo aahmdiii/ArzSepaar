@@ -7,10 +7,10 @@ import { TimerType } from '@checkout/app/modules/payment/core/model';
 
 type Props = {
   expiryDate: Date;
-  onExpiryDate: (isTime: boolean) => void;
+  onExpiryDate?: (isTime: boolean) => void;
 };
 
-const Timer: FC<Props> = ({ expiryDate,onExpiryDate }) => {
+const Timer: FC<Props> = ({ expiryDate, onExpiryDate }) => {
   // ---------------------------- variables --------------------------
   const [isTime, setIsTime] = useState<boolean>(false);
   const [timeLeft, setTimeLeft] = useState<TimerType>(initTimer);
@@ -28,7 +28,9 @@ const Timer: FC<Props> = ({ expiryDate,onExpiryDate }) => {
       };
     } else {
       setIsTime(false);
-      onExpiryDate(false)
+      if (onExpiryDate) {
+        onExpiryDate(false);
+      }
       return initTimer;
     }
   };
@@ -44,7 +46,7 @@ const Timer: FC<Props> = ({ expiryDate,onExpiryDate }) => {
     }, 1000);
     // Clear timeout if the component is unmounted
     return () => clearTimeout(timer);
-  },[]);
+  }, []);
 
   return (
     <Time>

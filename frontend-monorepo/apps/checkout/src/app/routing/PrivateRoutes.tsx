@@ -1,7 +1,7 @@
 import { FC, lazy, Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { WithChildren } from '../../core/models';
-import Loading from '@checkout/core/components/loading';
+import LoadingPage from '@checkout/core/components/LoadingPage';
 
 const PrivateRoutes = () => {
   const InvoiceRoutes = lazy(() => import('../modules/invoice/InvoiceRoutes'));
@@ -58,7 +58,7 @@ const PrivateRoutes = () => {
 };
 
 const SuspensedView: FC<WithChildren> = ({ children }) => {
-  return <Suspense fallback={<Loading open={true} />}>{children}</Suspense>;
+  return <Suspense fallback={<LoadingPage />}>{children}</Suspense>;
 };
 
 export { PrivateRoutes };

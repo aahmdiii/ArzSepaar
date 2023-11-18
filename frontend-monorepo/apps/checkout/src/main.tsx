@@ -9,7 +9,6 @@ import '@new-zion/assets/font';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { LoadingProvider } from '@checkout/core/context/Loading';
-import { PaymentProvider } from '@checkout/core/context/Payment';
 
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement
@@ -20,9 +19,7 @@ root.render(
       <ToastContainer hideProgressBar closeButton={false} />
       <Provider store={store}>
         <LoadingProvider>
-          <PaymentProvider>
-            <AppRoutes />
-          </PaymentProvider>
+          <AppRoutes />
         </LoadingProvider>
       </Provider>
     </MuiTheme>

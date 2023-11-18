@@ -1,4 +1,4 @@
-import {IInvoiceDto, InvoiceTabType} from '@checkout/core/models';
+import {IInvoice, InvoiceTabType} from '@checkout/core/models';
 
 export enum TYPE_CURRENCIES {
   POPULAR = 'currency_popular',
@@ -24,15 +24,9 @@ export const listTabsInvoice: InvoiceTabType[] = [
   },
 ];
 
-export const initialInvoice: IInvoiceDto = {
+export const initialInvoice: IInvoice = {
   id: '',
-  created_at: '',
-  modified_at: '',
-  reference: '',
-  order_id: null,
-  order_description: null,
   amount: 0,
-  currency: '',
   shop_name: '',
   shop_active: true,
   shop_currencies: [

@@ -1,0 +1,128 @@
+import React, { useContext, useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { IInvoice, IShopCurrency } from '@checkout/core/models';
+import { initialInvoice, TYPE_CURRENCIES } from '@checkout/core/constant';
+import { LoadingContext } from '@checkout/core/context/Loading';
+import { useMutation } from '@tanstack/react-query';
+import { subscriptionApi } from '@checkout/app/modules/subscription/core/service';
+import { toast } from 'react-toastify';
+import SuccessIcon from '@new-zion/assets/svg/check-icon.svg';
+import _ from 'lodash';
+
+type Props = {
+  setUrl: React.Dispatch<React.SetStateAction<string>>;
+  subscription: IInvoice;
+  setSubscription: React.Dispatch<React.SetStateAction<IInvoice>>;
+  setCurrencies: React.Dispatch<React.SetStateAction<IShopCurrency[]>>;
+};
+const useApiHook = ({
+  setUrl,
+  subscription,
+  setSubscription,
+  setCurrencies,
+}: Props) => {
+  // ------------------------- variables --------------------------------
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const [filteredCurrencies, setFilteredCurrencies] = useState<IShopCurrency[]>(
+    initialInvoice.shop_currencies
+  );
+  const { setLoading } = useContext(LoadingContext);
+  // ------------------------- methods --------------------------------
+  const { mutate: getSubscription } = useMutation(
+    subscriptionApi.getSubscriptionById
+  );
+  const { mutate: payment } = useMutation(subscriptionApi.generatePayment);
+  const changeTab = (_event: React.SyntheticEvent, newValue: string) => {
+    let filterCurrencies = [];
+    setUrl(newValue);
+    if (newValue === TYPE_CURRENCIES.POPULAR) {
+      filterCurrencies = subscription.shop_currencies.filter(
+        (item) => item.currency_popular === 'True'
+      );
+    } else if (newValue === TYPE_CURRENCIES.STABLE) {
+      filterCurrencies = subscription.shop_currencies.filter(
+        (item) => item.currency_stable === 'True'
+      );
+    } else filterCurrencies = subscription.shop_currencies;
+    setCurrencies(filterCurrencies);
+    setFilteredCurrencies(filterCurrencies);
+  };
+
+  const onChangeSearch = (value: string) => {
+    setCurrencies(() =>
+      filteredCurrencies.filter((item) =>
+        item.name.includes(value.toUpperCase())
+      )
+    );
+  };
+
+  const generatePayment = (currency: string) => {
+    const data = { currency: currency };
+    setLoading(true);
+    if (id) {
+      payment(
+        { id, data },
+        {
+          onSuccess: ({ data }) => {
+            setLoading(false);
+            toast.success('mission accomplished', {
+              icon: SuccessIcon,
+            });
+            setInterval(() => {
+              navigate(`/payment/${data.id}`);
+            }, 1000);
+          },
+          onError: () => {
+            setLoading(false);
+          },
+        }
+      );
+    }
+  };
+
+  // ------------------------- useEffect --------------------------------
+  useEffect(() => {
+    setLoading(true);
+    if (id)
+      getSubscription(
+        { id },
+        {
+          onSuccess: ({ data }) => {
+            const subscriptionData = _.pick(data, [
+              'id',
+              'amount',
+              'shop_name',
+              'shop_active',
+              'shop_currencies',
+            ]);
+            console.log(subscriptionData, 'subscriptionData');
+            if (subscriptionData.shop_active) {
+              setSubscription(subscriptionData);
+              setLoading(false);
+              setCurrencies(data.shop_currencies);
+              setFilteredCurrencies(data.shop_currencies);
+            } else {
+              navigate(
+                { pathname: '/error/503' },
+                {
+                  state: {
+                    messageError: 'Shop in not Exist',
+                    statusError: 503,
+                  },
+                }
+              );
+            }
+          },
+          onError: () => {
+            setLoading(false);
+            navigate({ pathname: '/error/404' });
+          },
+        }
+      );
+  }, [id]);
+
+  return { changeTab, onChangeSearch, generatePayment };
+};
+
+export default useApiHook;

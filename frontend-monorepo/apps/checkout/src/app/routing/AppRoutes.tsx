@@ -1,10 +1,8 @@
 import { FC } from 'react';
-import { Routes, Route, BrowserRouter } from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { PrivateRoutes } from './PrivateRoutes';
-import { ErrorsPage } from '../modules/errors/ErrorsPage';
+import ErrorsPage from '../modules/errors/ErrorsPage';
 import App from '../App';
-import Invoice from '@checkout/app/modules/invoice/pages';
-import Payment from '@checkout/app/modules/payment/pages';
 
 const AppRoutes: FC = () => {
   return (
@@ -13,7 +11,7 @@ const AppRoutes: FC = () => {
         <Route element={<App />}>
           <Route path="error/*" element={<ErrorsPage />} />
           <Route path="/*" element={<PrivateRoutes />} />
-          <Route index element={<Payment />} />
+          {/* <Route index element={<ErrorsPage />} />*/}
         </Route>
       </Routes>
     </BrowserRouter>

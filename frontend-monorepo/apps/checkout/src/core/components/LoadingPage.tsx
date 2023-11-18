@@ -1,16 +1,12 @@
 import React from 'react';
-import {ThreeDots} from 'react-loader-spinner';
+import { ThreeDots } from 'react-loader-spinner';
 import Backdrop from '@mui/material/Backdrop';
 
-interface LoadingProps {
-  open: boolean;
-}
-
-const Loading: React.FC<LoadingProps> = ({ open }) => {
+const LoadingPages = () => {
   return (
     <Backdrop
       sx={{ background: '#fff', zIndex: (theme) => theme.zIndex.drawer + 1 }}
-      open={open}
+      open={true}
     >
       <ThreeDots
         height="80"
@@ -25,4 +21,4 @@ const Loading: React.FC<LoadingProps> = ({ open }) => {
   );
 };
 
-export default Loading;
+export default LoadingPages;

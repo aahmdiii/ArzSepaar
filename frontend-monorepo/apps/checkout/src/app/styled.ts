@@ -2,7 +2,6 @@ import { styled } from '@mui/material/styles';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import { ZionColor } from '@mui/material/styles/createPalette';
-import { colors } from '@new-zion/theme-ui';
 
 export const InvoiceHeader = styled(Box)(({ theme }) => ({
   width: '100%',
@@ -17,5 +16,11 @@ export const InvoiceHeader = styled(Box)(({ theme }) => ({
 export const InvoiceOrderButton = styled(Button)(({ theme }) => ({
   backgroundColor: (theme.palette.primary as ZionColor).contrastText,
   paddingX: '0',
-  width:'fit-content'
+  width: 'fit-content',
+}));
+
+export const MainContainerApp = styled(Box)(({ theme }) => ({
+  width: '100%',
+  minHeight: '100vh',
+  backgroundColor: (theme.palette.secondary as ZionColor)['50'],
 }));

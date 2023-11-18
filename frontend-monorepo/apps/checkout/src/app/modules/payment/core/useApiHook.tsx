@@ -1,0 +1,95 @@
+import React, { useEffect } from 'react';
+import { PaymentInfoType } from '@checkout/app/modules/payment/core/model';
+import { useParams } from 'react-router-dom';
+import { useMutation } from '@tanstack/react-query';
+import { paymentApi } from '@checkout/app/modules/payment/core/service';
+import SectionOne from '@checkout/app/modules/payment/core/components/SectionOne';
+import SectionTwo from '@checkout/app/modules/payment/core/components/SectionTwo';
+import WarningAlert from '@checkout/app/modules/payment/core/components/WarningAlert';
+import Stack from '@mui/material/Stack';
+import SvgIcon from '@mui/material/SvgIcon';
+import { colors } from '@new-zion/theme-ui';
+import InfoIcon from '@new-zion/assets/svg/exclamation-circle.svg';
+import Typography from '@mui/material/Typography';
+
+type Props = {
+  hasTime: boolean;
+  paymentInfo: PaymentInfoType | null;
+  setPaymentInfo: React.Dispatch<React.SetStateAction<PaymentInfoType | null>>;
+};
+const useApiHook = ({ hasTime, paymentInfo, setPaymentInfo }: Props) => {
+  // ---------------------- variables ----------------------------
+
+  const { id } = useParams();
+
+  // ---------------------- methods ----------------------------
+  const { mutate: getPaymentStatus } = useMutation(paymentApi.getPaymentStatus);
+  const getPayment = () => {
+    if (id) {
+      getPaymentStatus(
+        { id },
+        {
+          onSuccess: ({ data }) => {
+            setPaymentInfo(data);
+          },
+        }
+      );
+    }
+  };
+  const checkTime = () => {
+    if (hasTime && paymentInfo) {
+      return (
+        <>
+          <SectionOne
+            qrCode={paymentInfo.address}
+            expiryDate={new Date(paymentInfo.due_date)}
+          />
+          <SectionTwo
+            amount={paymentInfo.amount}
+            coin={paymentInfo.coin_code}
+            network={paymentInfo.network_name}
+            address={paymentInfo.address}
+          />
+          <WarningAlert />
+        </>
+      );
+    } else {
+      return (
+        <Stack mt={'20px'} gap={'20px'}>
+          <SvgIcon
+            sx={{
+              width: '55px',
+              height: '55px',
+              ml: 0.5,
+              color: colors.error.main,
+            }}
+          >
+            <InfoIcon />
+          </SvgIcon>
+          <Typography variant={'xLarge'} color={'error.main'}>
+            Time limit for this address has expired. Please, create a new one{' '}
+          </Typography>
+          <Typography variant={'medium'} color={'primary.contrastText'}>
+            If you already sent the money please contact the shop
+          </Typography>
+          <Typography variant={'regularBold'} color={'tertiary.600'}>
+            Do not try to send money to the same address again!
+          </Typography>
+        </Stack>
+      );
+    }
+  };
+  // ---------------------- useEffects ----------------------------
+
+  useEffect(() => {
+    getPayment();
+    const time = setInterval(() => {
+      getPayment();
+    }, 5000);
+    return () => clearInterval(time);
+  }, [id]);
+
+  return { checkTime };
+};
+
+export default useApiHook;

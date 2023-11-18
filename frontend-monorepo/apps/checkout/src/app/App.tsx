@@ -2,15 +2,16 @@ import { Outlet } from 'react-router-dom';
 import React, { useContext } from 'react';
 import Box from '@mui/material/Box';
 import { LoadingContext } from '@checkout/core/context/Loading';
-import Loading from '@checkout/core/components/loading';
+import LoadingProcess from '@checkout/core/components/LodingProccess';
+import { MainContainerApp } from '@checkout/app/styled';
 
 const App = () => {
   const { loading } = useContext(LoadingContext);
   return (
-    <Box width={'100%'}>
+    <MainContainerApp>
       <Outlet />
-      <Loading open={loading} />
-    </Box>
+      <LoadingProcess open={loading} />
+    </MainContainerApp>
   );
 };
 
