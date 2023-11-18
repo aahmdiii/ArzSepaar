@@ -2,6 +2,7 @@ import decimal
 
 from django.contrib.auth.models import Group
 from django.db import (
+    IntegrityError,
     transaction as db_transaction,
 )
 from django.shortcuts import get_object_or_404
@@ -2216,7 +2217,11 @@ class SelfSubscriptionCustomerSerializer(BaseSerializer):
 
 
 class SelfSubscriptionSerializer(BaseSerializer):
-    customers: SelfSubscriptionCustomerSerializer = SelfSubscriptionCustomerSerializer(many=True, required=False)
+    customers: SelfSubscriptionCustomerSerializer = SelfSubscriptionCustomerSerializer(
+        source="existing_customers",
+        many=True,
+        required=False,
+    )
     amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
@@ -2225,12 +2230,15 @@ class SelfSubscriptionSerializer(BaseSerializer):
     )
     currency: CharField = CharField(source="currency.name", required=True)
     shop: UUIDField = UUIDField(read_only=True)
+    customers_count: IntegerField = IntegerField(source="existing_customers_count", read_only=True)
+    reference: CharField = CharField(read_only=True)
 
     class Meta:
         model = Subscription
         fields = [
             *BaseSerializer.Meta.fields,
             "shop",
+            "reference",
             "interval_day",
             "currency",
             "amount",
@@ -2238,10 +2246,11 @@ class SelfSubscriptionSerializer(BaseSerializer):
             "order_id",
             "order_description",
             "customers",
+            "customers_count",
         ]
 
     def create(self, validated_data):
-        customers = validated_data.pop("customers", None)
+        customers = validated_data.pop("existing_customers", None)
 
         validated_data["shop"] = Shop.objects.get(id=self.context["view"].kwargs["shop_pk"])
 
@@ -2265,6 +2274,26 @@ class SelfSubscriptionSerializer(BaseSerializer):
                         subscription=subscription,
                     )
 
+        return subscription
+
+    def update(self, instance, validated_data):
+        customers = validated_data.pop("existing_customers", None)
+        subscription = super().update(instance, validated_data)
+        if customers is None:
+            return subscription
+
+        SubscriptionCustomer.objects.filter(subscription=subscription).update(is_deleted=True)
+        for customer in customers:
+            try:
+                SubscriptionCustomer.objects.create(
+                    email=customer["email"],
+                    subscription=subscription,
+                )
+            except IntegrityError:
+                SubscriptionCustomer.objects.filter(
+                    email=customer["email"],
+                    subscription=subscription,
+                ).update(is_deleted=False)
         return subscription
 
 

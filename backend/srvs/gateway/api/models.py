@@ -221,29 +221,33 @@ class ReferralLinkManager(Manager):
 
 
 class SubscriptionCustomerManager(Manager):
+
     def send_emails(self):
         subscription_customers: list[SubscriptionCustomer] = (
             self.get_queryset()
             .filter(
-                (
-                    Q(payments__isnull=True) & Q(sent_at__isnull=True)
-                ) |
-                (
-                    Q(
-                        payments__confirmed_at__isnull=False,
-                        payments__confirmed_at__gt=(
-                            F("payments__confirmed_at") +
-                            timedelta(days=1) *
-                            F("subscription__interval_day")
-                        ),
+                Q(is_deleted=False)
+                & (
+                    (
+                        Q(payments__isnull=True) & Q(sent_at__isnull=True)
+                    ) |
+                    (
+                        Q(
+                            payments__confirmed_at__isnull=False,
+                            payments__confirmed_at__gt=(
+                                F("payments__confirmed_at") +
+                                timedelta(days=1) *
+                                F("subscription__interval_day")
+                            ),
 
-                    ) &
-                    Q(
-                        sent_at__gt=(
-                            F("sent_at") +
-                            timedelta(days=1) *
-                            F("subscription__interval_day")
-                        ),
+                        ) &
+                        Q(
+                            sent_at__gt=(
+                                F("sent_at") +
+                                timedelta(days=1) *
+                                F("subscription__interval_day")
+                            ),
+                        )
                     )
                 ),
             )
@@ -1509,6 +1513,18 @@ class Subscription(PreliminaryTransaction):
     def standard_amount(self) -> float:
         return float(self.amount / (10 ** self.currency.coin.decimals))
 
+    @property
+    def customers(self) -> QuerySet:
+        raise NotImplementedError
+
+    @property
+    def existing_customers(self) -> QuerySet:
+        return self.customers.filter(is_deleted=False)
+
+    @property
+    def existing_customers_count(self) -> int:
+        return self.customers.filter(is_deleted=False).count()
+
 
 class MassWithdrawal(PreliminaryTransaction):
     validated_at: DateTimeField[datetime] = DateTimeField(
@@ -1522,13 +1538,14 @@ class MassWithdrawal(PreliminaryTransaction):
 
 
 class SubscriptionCustomer(BaseAbstractModel):
-    email: CharField[str] = CharField(max_length=256)
+    email: EmailField[str] = EmailField(max_length=256)
     subscription: ForeignKey[Subscription] = ForeignKey(
         to=Subscription,
         on_delete=RESTRICT,
         related_name="customers",
     )
     sent_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
+    is_deleted: BooleanField[bool] = BooleanField(default=False, null=False)
 
     objects = SubscriptionCustomerManager()
 
