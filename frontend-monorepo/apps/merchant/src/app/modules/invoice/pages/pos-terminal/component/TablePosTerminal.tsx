@@ -13,9 +13,11 @@ import {IPosDto} from '@merchant/app/modules/invoice/core/model';
 
 export interface ITablePosTerminal {
   listTablePosTerminal: IPosDto[],
-  setIsOpenModal: () => void
+  setIsOpenModal: () => void,
+  setPosId: (event: string, slugId: string) => any
+
 }
-const TablePosTerminal:FC<ITablePosTerminal> = ({ setIsOpenModal, listTablePosTerminal }) => {
+const TablePosTerminal:FC<ITablePosTerminal> = ({ setIsOpenModal, listTablePosTerminal, setPosId }) => {
   const copyToClipboard = useCallback(
     (text:string) => {
       toast.success('Copy to clipboard')
@@ -39,7 +41,10 @@ const TablePosTerminal:FC<ITablePosTerminal> = ({ setIsOpenModal, listTablePosTe
               </SvgIcon>
             </Box>
           </TableCell>
-          <TableCell onClick={setIsOpenModal} align="right" sx={{ padding: '10px !important' }}>
+          <TableCell onClick={() => {
+            setIsOpenModal();
+            setPosId(row.slug ,row.id)
+          }} align="right" sx={{ padding: '10px !important' }}>
             <SvgIcon>
               <EditIcon />
             </SvgIcon>

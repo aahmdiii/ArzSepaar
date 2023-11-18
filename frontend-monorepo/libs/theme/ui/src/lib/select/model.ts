@@ -1,5 +1,5 @@
 export interface IOptionItem {
-  value?: string,
+  value?: string | number,
   label?: string
 }
 

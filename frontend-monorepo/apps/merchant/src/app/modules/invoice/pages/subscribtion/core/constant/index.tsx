@@ -57,11 +57,20 @@ export const tableSubscriptionsItem = [
 ]
 
 
-export const payCurrency = [
+export const PeriodMonth = [
   {
-    value: '1',
-    label: 'All currencies'
+    value: 30,
+    label: '1 Month'
+  },
+  {
+    value: 60,
+    label: '2 Month'
+  },
+  {
+    value: 90,
+    label: '3 Month'
   }
+
 ]
 
 export const itemListLabel = [

@@ -8,11 +8,11 @@ import InputAdornment from '@mui/material/InputAdornment';
 import Button from '@mui/material/Button';
 import React, {FC} from 'react';
 import CircularProgress from '@mui/material/CircularProgress';
-import {IPosCreate} from '@merchant/app/modules/invoice/core/model';
+import {IPosCreate, IPosEdit} from '@merchant/app/modules/invoice/core/model';
 
-const EditModalPos:FC<IPosCreate> = ({ setOpen, open, addPos, slug, setSlug, isLoading }) => {
+const EditModalPos:FC<IPosEdit> = ({ setOpen, openEditModal, addPos, slug, setSlug, isLoading }) => {
   return(
-    <ZionModal setIsOpen={setOpen} isOpen={open} minWidth="50%" >
+    <ZionModal setIsOpen={setOpen} isOpen={openEditModal} minWidth="50%" >
       <Box display="flex" flexDirection="column">
         <Box lineHeight={1} display="flex" flexDirection="column" gap={1}>
           <Typography variant="xLarge">
@@ -28,6 +28,7 @@ const EditModalPos:FC<IPosCreate> = ({ setOpen, open, addPos, slug, setSlug, isL
               <InputLabel>Referral link</InputLabel>
               <FilledInput
                 onChange={(event) => setSlug(event.target.value)}
+                value={slug}
                 startAdornment={
                   (
                     <InputAdornment position="start">

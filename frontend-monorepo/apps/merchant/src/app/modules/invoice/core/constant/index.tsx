@@ -143,6 +143,11 @@ export const excelTemplate = [
   ['USDTTRC20', 'TUivsSe6HwsRShfvNscryGkyVDSbr3NVG4', '715270187', '2728.02'],
 ]
 
+export const excelTemplateCreateSubscription = [
+  ['Email'],
+  ['template@gamil.com']
+]
+
 export const dataHeaderTableMassPayout: IHeaderCell[] = [
   {
     id: 'currency',
@@ -163,6 +168,13 @@ export const dataHeaderTableMassPayout: IHeaderCell[] = [
     id: 'amount',
     label: 'Amount',
     textAlign: 'right',
+  },
+];
+export const dataHeaderTableCreateSubscription: IHeaderCell[] = [
+  {
+    id: 'email',
+    label: 'Email',
+    textAlign: 'left',
   },
 ];
 

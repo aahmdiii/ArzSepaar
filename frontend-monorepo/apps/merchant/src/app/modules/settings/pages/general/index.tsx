@@ -1,5 +1,5 @@
 import React, {FC, useEffect, useState} from 'react';
-import HeaderSection from '@merchant/app/modules/settings/pages/general/core/components/headerSection';
+import HeaderSection from '@merchant/app/modules/settings/pages/general/core/components/HeaderSection';
 import DefaultCurrency from '@merchant/app/modules/settings/pages/general/core/components/DefaultCurrency';
 import LastSection from '@merchant/app/modules/settings/pages/general/core/components/LastSection';
 import {generalSetting} from '@merchant/app/modules/settings/pages/general/core/service';

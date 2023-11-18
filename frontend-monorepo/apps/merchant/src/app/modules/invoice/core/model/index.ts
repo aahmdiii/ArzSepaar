@@ -47,6 +47,15 @@ export interface IPosCreate {
   setSlug: (event: string) => void
 }
 
+export interface IPosEdit {
+  addPos: (slug: string) => void,
+  openEditModal: boolean,
+  setOpen: (event: boolean) => void,
+  isLoading: boolean,
+  slug: string,
+  setSlug: (event: string) => void
+}
+
 export interface IPosDto {
   created_at: string,
   id: string,
@@ -63,6 +72,13 @@ export type ParamsPos = {
     offset: number
   }
 }
+export type UpdateParamsPos = {
+  shopId: string | undefined;
+  slugId: string,
+  payload: {
+    slug: string
+  }
+}
 
 export interface ITitles {
   [key: string]: string
@@ -73,6 +89,9 @@ export interface IReadExcel {
   amount: string,
   address: string,
   note: string
+}
+export interface ICustomer {
+  email: string
 }
 
 export interface IMasPayout {
@@ -127,4 +146,17 @@ export interface IWithdrawalInfo {
   withdrawals: IWithdrawalInfoTable[],
 
   [key: string]: any;
+}
+
+export interface ICreateSubscription {
+  id?: string,
+  payload: {
+    interval_day: number,
+    currency: string,
+    amount: string,
+    title: string,
+    order_id: string,
+    order_description: string,
+    customers: ICustomer[]
+  }
 }

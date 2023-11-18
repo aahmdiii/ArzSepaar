@@ -4,12 +4,13 @@ import {toast} from 'react-toastify';
 import {useTranslation} from 'react-i18next';
 import TablePosTerminal from '@merchant/app/modules/invoice/pages/pos-terminal/component/TablePosTerminal';
 import EditModalPos from '@merchant/app/modules/invoice/pages/pos-terminal/component/EditModalPos';
-import {posTerminal} from '@merchant/app/modules/invoice/core/service';
+import {posTerminalService} from '@merchant/app/modules/invoice/core/service';
 import {useMutation} from '@tanstack/react-query';
 import DrawerPos from '@merchant/app/modules/invoice/pages/pos-terminal/component/DrawerPos';
 import Pagination from '@mui/material/Pagination';
 import {IPosDto} from '@merchant/app/modules/invoice/core/model';
 import {useShopContext} from '@merchant/core/context/ShopProvider';
+import CreateModalPos from '@merchant/app/modules/invoice/pages/pos-terminal/component/CreateModalPos';
 
 const PosTerminal:FC = () => {
   const { t } = useTranslation();
@@ -17,10 +18,13 @@ const PosTerminal:FC = () => {
   const [ openModal, setOpenModal ] = useState<boolean>(false);
   const [ currentPage, setCurrentPage ] = useState(1);
   const [ listPos, setListPos ] = useState<IPosDto[]>([])
+  const [posId, setPosId] = useState('');
+  const [createModal, setCreateModal] = useState(false);
+  const [ isOpenEditModal, setIsOpenEditModal ] = useState(false)
   const [ countPage, setCountPage ] = useState(0);
-  const { mutate: createPos, isLoading: isLoadingCreate } = useMutation(posTerminal.usePostPosTerminal);
-  const { mutate: getPosLink, isLoading: isLoadingGetPos } = useMutation(posTerminal.useGetPosTerminal);
-  const [filterPagination, setFiltertPagination] = useState({
+  const { mutate: createPos, isLoading: isLoadingCreate } = useMutation(posTerminalService.usePostPosTerminal);
+  const { mutate: getPosLink, isLoading: isLoadingGetPos } = useMutation(posTerminalService.useGetPosTerminal);
+  const [filterPagination, setFilterPagination] = useState({
     limit: 10,
     offset: 0
   });
@@ -55,7 +59,26 @@ const PosTerminal:FC = () => {
   useEffect(() => {
     getPos(filterPagination.offset, 10);
   }, [filterPagination]);
+  useEffect(() => {
+    setSlug('')
+  }, [createModal]);
 
+  const { mutate: updateSlug, isLoading: isUpdateSlugLoading } = useMutation(posTerminalService.useUpdateSlug)
+  const editModal = () => {
+    updateSlug({
+      shopId: currentShop?.id,
+      slugId: posId,
+      payload: {
+        slug: slug
+      }
+    }, {
+      onSuccess: ({data}) => {
+        toast.success('Success Edit Slug');
+        getPos(0, 10);
+        setIsOpenEditModal(false)
+      }
+    })
+  }
   return (
     <>
       <ZionBaseCard
@@ -66,9 +89,24 @@ const PosTerminal:FC = () => {
         callBack={() => setOpenModal(true)}
         labelButton="New POS"
       >
-        <TablePosTerminal setIsOpenModal={() => setOpenModal(true)} listTablePosTerminal={listPos} />
+        <TablePosTerminal
+          setIsOpenModal={() => setIsOpenEditModal(true)}
+          setPosId={(event, id) => {
+            setSlug(event);
+            setPosId(id);
+          }}
+          listTablePosTerminal={listPos}
+        />
       </ZionBaseCard>
       <EditModalPos
+        addPos={() => editModal()}
+        openEditModal={isOpenEditModal}
+        setOpen={setIsOpenEditModal}
+        isLoading={isUpdateSlugLoading}
+        slug={slug}
+        setSlug={(event) => setSlug(event)}
+      />
+      <CreateModalPos
         open={openModal}
         setOpen={setOpenModal}
         addPos={(slug) => addPosLink(slug)}
@@ -92,7 +130,7 @@ const PosTerminal:FC = () => {
           sx={{ mt: 2}}
           disabled={isLoadingGetPos}
           onChange={(event, page) => {
-            setFiltertPagination((prevState) => ({
+            setFilterPagination((prevState) => ({
               ...prevState,
               offset: (page - 1) * 10
             }))
