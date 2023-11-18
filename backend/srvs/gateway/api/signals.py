@@ -10,7 +10,7 @@ from backend.srvs.gateway.api.models import (
     Session,
     Shop,
 )
-from backend.srvs.gateway.api.serializers import SelfPaymentSerializer
+from backend.srvs.gateway.api.serializers import MerchantPaymentSerializer
 from backend.srvs.gateway.api.settings import HOOKER_QUEUE, RABBIT_URL
 from backend.srvs.gateway.settings import EMAIL_HOST_USER
 
@@ -26,7 +26,7 @@ def publish_payment_hook(sender: Payment, instance, **kwargs):
     if instance.method == Payment.Method.MOCK:
         return
 
-    serializer = SelfPaymentSerializer(instance=instance)
+    serializer = MerchantPaymentSerializer(instance=instance)
     shop: Shop = instance.preliminary_transaction.shop
     hook = {
         "shop": str(shop.id),

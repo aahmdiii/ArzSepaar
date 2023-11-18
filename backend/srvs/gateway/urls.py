@@ -16,6 +16,9 @@ from backend.srvs.gateway.api.views import (
     CurrencyViewSet,
     HookViewSet,
     InvoiceViewSet,
+    MerchantSessionViewSet,
+    MerchantShopViewSet,
+    MerchantUserViewSet,
     NetworkViewSet,
     PaymentViewSet,
     PublicDataViewSet,
@@ -24,9 +27,6 @@ from backend.srvs.gateway.api.views import (
     PublicPaymentViewSet,
     PublicPosLinkViewSet,
     PublicSubscriptionCustomerViewSet,
-    SelfSessionViewSet,
-    SelfShopViewSet,
-    SelfUserViewSet,
     SubscriptionCustomerViewSet,
     SupportConversionViewSet,
     SupportCurrencyViewSet,
@@ -54,18 +54,18 @@ from backend.srvs.gateway.settings import DEBUG, GATEWAY_TYPE
 
 private_router: BaseRouter
 public_router: BaseRouter
-self_router: BaseRouter
+merchant_router: BaseRouter
 support_router: BaseRouter
 
 if settings.DEBUG:
     private_router = routers.DefaultRouter()
     public_router = routers.DefaultRouter()
-    self_router = routers.DefaultRouter()
+    merchant_router = routers.DefaultRouter()
     support_router = routers.DefaultRouter()
 else:
     private_router = routers.SimpleRouter()
     public_router = routers.SimpleRouter()
-    self_router = routers.SimpleRouter()
+    merchant_router = routers.SimpleRouter()
     support_router = routers.SimpleRouter()
 
 private_router.register(r"networks", NetworkViewSet, basename="_networks")
@@ -89,59 +89,59 @@ public_router.register(r"pos-links", PublicPosLinkViewSet, basename="pos_links")
 if DEBUG:
     public_router.register(r"data", PublicDataViewSet, basename="data")
 
-self_router.register(r"profile", SelfUserViewSet, basename="self_profile")
-self_router.register(r"sessions", SelfSessionViewSet, basename="self_sessions")
+merchant_router.register(r"profile", MerchantUserViewSet, basename="merchant_profile")
+merchant_router.register(r"sessions", MerchantSessionViewSet, basename="merchant_sessions")
 
-self_router.register(r"shops", SelfShopViewSet, basename="self_shops")
-shop_router = routers.NestedSimpleRouter(self_router, r"shops", lookup="shop")
-shop_router.register(r"donation-links", SelfShopViewSet.SelfDonationLinkViewSet, basename="self_donation_links")
-shop_router.register(r"subscriptions", SelfShopViewSet.SelfSubscriptionViewSet, basename="self_subscriptions")
-shop_router.register(r"pos-links", SelfShopViewSet.SelfPosLinkViewSet, basename="self_pos_links")
+merchant_router.register(r"shops", MerchantShopViewSet, basename="merchant_shops")
+shop_router = routers.NestedSimpleRouter(merchant_router, r"shops", lookup="shop")
+shop_router.register(r"donation-links", MerchantShopViewSet.MerchantDonationLinkViewSet, basename="merchant_donation_links")
+shop_router.register(r"subscriptions", MerchantShopViewSet.MerchantSubscriptionViewSet, basename="merchant_subscriptions")
+shop_router.register(r"pos-links", MerchantShopViewSet.MerchantPosLinkViewSet, basename="merchant_pos_links")
 shop_router.register(
     r"daily-currencies-deposits",
-    SelfShopViewSet.SelfDailyCurrenciesDepositViewSet,
-    basename="self_daily_currencies_deposits",
+    MerchantShopViewSet.MerchantDailyCurrenciesDepositViewSet,
+    basename="merchant_daily_currencies_deposits",
 )
-shop_router.register(r"daily-deposits", SelfShopViewSet.SelfDailyDepositViewSet, basename="self_daily_deposits")
+shop_router.register(r"daily-deposits", MerchantShopViewSet.MerchantDailyDepositViewSet, basename="merchant_daily_deposits")
 shop_router.register(
     r"monthly-deposits",
-    SelfShopViewSet.SelfMonthlyDepositViewSet,
-    basename="self_monthly_deposits",
+    MerchantShopViewSet.MerchantMonthlyDepositViewSet,
+    basename="merchant_monthly_deposits",
 )
 shop_router.register(
     r"affiliate-deposits",
-    SelfShopViewSet.SelfAffiliateDepositViewSet,
-    basename="self_affiliate_deposits",
+    MerchantShopViewSet.MerchantAffiliateDepositViewSet,
+    basename="merchant_affiliate_deposits",
 )
 shop_router.register(
     r"affiliate-referrals",
-    SelfShopViewSet.SelfAffiliateReferralViewSet,
-    basename="self_affiliate-referrals",
+    MerchantShopViewSet.MerchantAffiliateReferralViewSet,
+    basename="merchant_affiliate-referrals",
 )
-shop_router.register(r"payments", SelfShopViewSet.SelfPaymentsViewSet, basename="self_payments")
-shop_router.register(r"invoices", SelfShopViewSet.SelfInvoicesViewSet, basename="self_invoices")
-shop_router.register(r"conversions", SelfShopViewSet.SelfConversionsViewSet, basename="self_conversions")
-shop_router.register(r"withdrawals", SelfShopViewSet.SelfWithdrawalsViewSet, basename="self_withdrawals")
+shop_router.register(r"payments", MerchantShopViewSet.MerchantPaymentsViewSet, basename="merchant_payments")
+shop_router.register(r"invoices", MerchantShopViewSet.MerchantInvoicesViewSet, basename="merchant_invoices")
+shop_router.register(r"conversions", MerchantShopViewSet.MerchantConversionsViewSet, basename="merchant_conversions")
+shop_router.register(r"withdrawals", MerchantShopViewSet.MerchantWithdrawalsViewSet, basename="merchant_withdrawals")
 shop_router.register(
     r"affiliate-withdrawals",
-    SelfShopViewSet.SelfAffiliateWithdrawalsViewSet,
-    basename="self_affiliate_withdrawals",
+    MerchantShopViewSet.MerchantAffiliateWithdrawalsViewSet,
+    basename="merchant_affiliate_withdrawals",
 )
 shop_router.register(
     r"mass-withdrawals",
-    SelfShopViewSet.SelfMassWithdrawalViewSet,
-    basename="self_mass_withdrawals",
+    MerchantShopViewSet.MerchantMassWithdrawalViewSet,
+    basename="merchant_mass_withdrawals",
 )
-shop_router.register(r"referral-links", SelfShopViewSet.SelfReferralLinkViewSet, basename="self_referral_links")
+shop_router.register(r"referral-links", MerchantShopViewSet.MerchantReferralLinkViewSet, basename="merchant_referral_links")
 shop_router.register(
     r"shops-currencies",
-    SelfShopViewSet.SelfShopCurrencyViewSet,
-    basename="self_shops_currencies",
+    MerchantShopViewSet.MerchantShopCurrencyViewSet,
+    basename="merchant_shops_currencies",
 )
-shop_router.register(r"members", SelfShopViewSet.SelfMemberViewSet, basename="self_members")
-shop_router.register(r"tokens", SelfShopViewSet.SelfShopTokenViewSet, basename="self_tokens")
-shop_router.register(r"shop-wallets", SelfShopViewSet.SelfShopWalletViewSet, basename="self_shop_wallets")
-shop_router.register(r"shop-ips", SelfShopViewSet.SelfShopIPViewSet, basename="self_shop_ips")
+shop_router.register(r"members", MerchantShopViewSet.MerchantMemberViewSet, basename="merchant_members")
+shop_router.register(r"tokens", MerchantShopViewSet.MerchantShopTokenViewSet, basename="merchant_tokens")
+shop_router.register(r"shop-wallets", MerchantShopViewSet.MerchantShopWalletViewSet, basename="merchant_shop_wallets")
+shop_router.register(r"shop-ips", MerchantShopViewSet.MerchantShopIPViewSet, basename="merchant_shop_ips")
 
 support_router.register(r"users", SupportUserViewSet, basename="support_users")
 support_router.register(r"sessions", SupportSessionViewSet, basename="support_sessions")
@@ -185,9 +185,9 @@ if GATEWAY_TYPE == "PUBLIC":
     urlpatterns += [
         path("", include(public_router.urls)),
     ]
-if GATEWAY_TYPE == "SELF":
+if GATEWAY_TYPE == "MERCHANT":
     urlpatterns += [
-        path("", include(self_router.urls)),
+        path("", include(merchant_router.urls)),
         path("", include(shop_router.urls)),
     ]
 if GATEWAY_TYPE == "SUPPORT":
@@ -222,8 +222,8 @@ if GATEWAY_TYPE == "TEST":
         path("support/", include(support_router.urls)),
         path("support/", include(support_shop_router.urls)),
         path("api/", include(public_router.urls)),
-        path("self/", include(self_router.urls)),
-        path("self/", include(shop_router.urls)),
+        path("merchant/", include(merchant_router.urls)),
+        path("merchant/", include(shop_router.urls)),
         path("admin/", admin.site.urls),
         path("", include("backend.srvs.gateway.frontend.urls")),
         path("", include("backend.srvs.gateway.auth.urls")),
@@ -238,7 +238,7 @@ if GATEWAY_TYPE == "DOC":
     )
 
     swagger_urls = [
-        path("", include(self_router.urls)),
+        path("", include(merchant_router.urls)),
         path("", include(shop_router.urls)),
     ]
     urlpatterns += [

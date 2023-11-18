@@ -1463,7 +1463,7 @@ class PublicSubscriptionCustomerSerializer(BaseSerializer):
 # region self serializers
 
 
-class SelfShopTokenSerializer(ModelSerializer):
+class MerchantShopTokenSerializer(ModelSerializer):
     token: CharField = CharField(source="key", read_only=True)
     shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(read_only=True)
     user: PrimaryKeyRelatedField = PrimaryKeyRelatedField(read_only=True)
@@ -1485,7 +1485,7 @@ class SelfShopTokenSerializer(ModelSerializer):
         return super().create(validated_data)
 
 
-class SelfShopSerializer(BaseSerializer):
+class MerchantShopSerializer(BaseSerializer):
     owner = HiddenField(default=CurrentUserDefault())
     name: CharField = CharField(read_only=True)
     active: BooleanField = BooleanField(read_only=True)
@@ -1512,9 +1512,9 @@ class SelfShopSerializer(BaseSerializer):
         ]
 
 
-class SelfUserSerializer(ModelSerializer):
-    tokens: SelfShopTokenSerializer = SelfShopTokenSerializer(many=True)
-    default_shop: SelfShopSerializer = SelfShopSerializer()
+class MerchantUserSerializer(ModelSerializer):
+    tokens: MerchantShopTokenSerializer = MerchantShopTokenSerializer(many=True)
+    default_shop: MerchantShopSerializer = MerchantShopSerializer()
 
     class Meta:
         model = User
@@ -1542,7 +1542,7 @@ class SelfUserSerializer(ModelSerializer):
         ]
 
 
-class SelfShopCreateSerializer(BaseSerializer):
+class MerchantShopCreateSerializer(BaseSerializer):
     name: RegexField = RegexField("^[a-zA-Z1-9 ]{2,32}$", required=True)
     password: CharField = CharField(required=True, write_only=True)
     active: BooleanField = BooleanField(read_only=True)
@@ -1581,7 +1581,7 @@ class SelfShopCreateSerializer(BaseSerializer):
         ]
 
 
-class SelfShopUpdateWithPasswordSerializer(BaseSerializer):
+class MerchantShopUpdateWithPasswordSerializer(BaseSerializer):
     name: RegexField = RegexField("^[a-zA-Z1-9 ]{2,32}$", required=False)
     active: BooleanField = BooleanField(required=False)
     webhook_url: URLField = URLField(max_length=500, required=False)
@@ -1622,7 +1622,7 @@ class SelfShopUpdateWithPasswordSerializer(BaseSerializer):
         ]
 
 
-class SelfShopBalanceSerializer(Serializer):
+class MerchantShopBalanceSerializer(Serializer):
     balance: DecimalField = DecimalField(
         max_digits=20,
         decimal_places=5,
@@ -1631,7 +1631,7 @@ class SelfShopBalanceSerializer(Serializer):
     currency_name: CharField = CharField()
 
 
-class SelfShopEstimatedBalanceSerializer(Serializer):
+class MerchantShopEstimatedBalanceSerializer(Serializer):
     balance: DecimalField = DecimalField(
         max_digits=20,
         decimal_places=5,
@@ -1639,7 +1639,7 @@ class SelfShopEstimatedBalanceSerializer(Serializer):
     )
 
 
-class SelfShopTotalInvoicesDigestSerializer(Serializer):
+class MerchantShopTotalInvoicesDigestSerializer(Serializer):
     all_time = DecimalField(
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=2,
@@ -1658,7 +1658,7 @@ class SelfShopTotalInvoicesDigestSerializer(Serializer):
     )
 
 
-class SelfShopCurrencySerializer(BaseSerializer):
+class MerchantShopCurrencySerializer(BaseSerializer):
     id = CharField()
     currency_id = CharField(source="currency.id", read_only=True)
     currency_name = CharField(source="currency.name", read_only=True)
@@ -1694,7 +1694,7 @@ class SelfShopCurrencySerializer(BaseSerializer):
         ]
 
 
-class SelfInvoiceSerializer(BaseSerializer):
+class MerchantInvoiceSerializer(BaseSerializer):
     amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
@@ -1735,7 +1735,7 @@ class SelfInvoiceSerializer(BaseSerializer):
         return super().create(validated_data)
 
 
-class SelfPaymentSerializer(BaseSerializer):
+class MerchantPaymentSerializer(BaseSerializer):
     amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
@@ -1831,7 +1831,7 @@ class SelfPaymentSerializer(BaseSerializer):
         return super().create(validated_data)
 
 
-class SelfBaseWithdrawalSerializer(BaseSerializer):
+class MerchantBaseWithdrawalSerializer(BaseSerializer):
     amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
@@ -1882,10 +1882,10 @@ class SelfBaseWithdrawalSerializer(BaseSerializer):
         ]
 
 
-class SelfWithdrawalSerializer(SelfBaseWithdrawalSerializer, WithOTPSerializer):
-    class Meta(SelfBaseWithdrawalSerializer.Meta):
+class MerchantWithdrawalSerializer(MerchantBaseWithdrawalSerializer, WithOTPSerializer):
+    class Meta(MerchantBaseWithdrawalSerializer.Meta):
         fields = [
-            *SelfBaseWithdrawalSerializer.Meta.fields,
+            *MerchantBaseWithdrawalSerializer.Meta.fields,
             *WithOTPSerializer.Meta.fields,
         ]
 
@@ -1910,12 +1910,12 @@ class SelfWithdrawalSerializer(SelfBaseWithdrawalSerializer, WithOTPSerializer):
         return super().create(validated_data)
 
 
-class SelfAffiliateWithdrawalSerializer(SelfBaseWithdrawalSerializer, WithOTPSerializer):
+class MerchantAffiliateWithdrawalSerializer(MerchantBaseWithdrawalSerializer, WithOTPSerializer):
     currency: CharField = CharField(source="currency.name", read_only=True)
 
-    class Meta(SelfBaseWithdrawalSerializer.Meta):
+    class Meta(MerchantBaseWithdrawalSerializer.Meta):
         fields = [
-            *SelfBaseWithdrawalSerializer.Meta.fields,
+            *MerchantBaseWithdrawalSerializer.Meta.fields,
             *WithOTPSerializer.Meta.fields,
         ]
 
@@ -1933,8 +1933,8 @@ class SelfAffiliateWithdrawalSerializer(SelfBaseWithdrawalSerializer, WithOTPSer
         return super().create(validated_data)
 
 
-class SelfMassWithdrawalSerializer(WithOTPSerializer, BaseSerializer):
-    withdrawals: SelfBaseWithdrawalSerializer = SelfBaseWithdrawalSerializer(many=True)
+class MerchantMassWithdrawalSerializer(WithOTPSerializer, BaseSerializer):
+    withdrawals: MerchantBaseWithdrawalSerializer = MerchantBaseWithdrawalSerializer(many=True)
     shop: UUIDField = UUIDField(read_only=True)
     reference: CharField = CharField(read_only=True)
 
@@ -1975,7 +1975,7 @@ class SelfMassWithdrawalSerializer(WithOTPSerializer, BaseSerializer):
         return mass_withdrawal
 
 
-class SelfConversionSerializer(BaseSerializer):
+class MerchantConversionSerializer(BaseSerializer):
     amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
@@ -2061,7 +2061,7 @@ class SelfConversionSerializer(BaseSerializer):
         return super().create(validated_data)
 
 
-class SelfAffiliateStatsSerializer(Serializer):
+class MerchantAffiliateStatsSerializer(Serializer):
     balance: FloatField = FloatField()
     total: FloatField = FloatField()
     expected: FloatField = FloatField()
@@ -2069,7 +2069,7 @@ class SelfAffiliateStatsSerializer(Serializer):
     referral_link: CharField = CharField()
 
 
-class SelfAffiliateReferralSerializer(Serializer):
+class MerchantAffiliateReferralSerializer(Serializer):
     level: IntegerField = IntegerField()
     email: CharField = CharField()
     transaction_count: IntegerField = IntegerField()
@@ -2090,7 +2090,7 @@ class SessionSerializer(ModelSerializer):
         ]
 
 
-class SelfReferralLinkSerializer(ModelSerializer):
+class MerchantReferralLinkSerializer(ModelSerializer):
     slug: SlugField = SlugField(
         required=True,
         validators=[
@@ -2128,7 +2128,7 @@ class SelfReferralLinkSerializer(ModelSerializer):
         return ReferralLink.objects.create(**validated_data)
 
 
-class SelfMemberSerializer(BaseSerializer):
+class MerchantMemberSerializer(BaseSerializer):
     shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(read_only=True)
     user: EmailField = EmailField()
 
@@ -2160,7 +2160,7 @@ class SelfMemberSerializer(BaseSerializer):
         return super().create(validated_data)
 
 
-class SelfDonationLinkSerializer(BaseSerializer):
+class MerchantDonationLinkSerializer(BaseSerializer):
     shop: UUIDField = UUIDField(read_only=True)
     visited_count: IntegerField = IntegerField(read_only=True)
     transactions_count: IntegerField = IntegerField(read_only=True)
@@ -2188,7 +2188,7 @@ class SelfDonationLinkSerializer(BaseSerializer):
         return super().create(validated_data)
 
 
-class SelfPosLinkSerializer(BaseSerializer):
+class MerchantPosLinkSerializer(BaseSerializer):
     shop: UUIDField = UUIDField(read_only=True)
 
     class Meta:
@@ -2204,7 +2204,7 @@ class SelfPosLinkSerializer(BaseSerializer):
         return super().create(validated_data)
 
 
-class SelfSubscriptionCustomerSerializer(BaseSerializer):
+class MerchantSubscriptionCustomerSerializer(BaseSerializer):
     class Meta:
         model = SubscriptionCustomer
         fields = [
@@ -2216,8 +2216,8 @@ class SelfSubscriptionCustomerSerializer(BaseSerializer):
         ]
 
 
-class SelfSubscriptionSerializer(BaseSerializer):
-    customers: SelfSubscriptionCustomerSerializer = SelfSubscriptionCustomerSerializer(
+class MerchantSubscriptionSerializer(BaseSerializer):
+    customers: MerchantSubscriptionCustomerSerializer = MerchantSubscriptionCustomerSerializer(
         source="existing_customers",
         many=True,
         required=False,
@@ -2297,13 +2297,13 @@ class SelfSubscriptionSerializer(BaseSerializer):
         return subscription
 
 
-class SelfInviteSubscriptionCustomerSerializer(Serializer):
+class MerchantInviteSubscriptionCustomerSerializer(Serializer):
     email: EmailField = EmailField(max_length=256)
     subscription: UUIDField = UUIDField(read_only=True)
     id: UUIDField = UUIDField(read_only=True)
 
 
-class SelfDailyDepositCurrencySerializer(Serializer):
+class MerchantDailyDepositCurrencySerializer(Serializer):
     currency_name = CharField()
     amount = DecimalField(
         max_digits=PRICE_MAX_DIGITS,
@@ -2315,7 +2315,7 @@ class SelfDailyDepositCurrencySerializer(Serializer):
     )
 
 
-class SelfPeriodicallyDepositSerializer(Serializer):
+class MerchantPeriodicallyDepositSerializer(Serializer):
     created_at = DateTimeField()
     amount = DecimalField(
         max_digits=PRICE_MAX_DIGITS,
@@ -2323,7 +2323,7 @@ class SelfPeriodicallyDepositSerializer(Serializer):
     )
 
 
-class SelfAffiliateDepositSerializer(Serializer):
+class MerchantAffiliateDepositSerializer(Serializer):
     reference: CharField = CharField()
     created_at: DateTimeField = DateTimeField()
     estimated_amount: DecimalField = DecimalField(
@@ -2334,7 +2334,7 @@ class SelfAffiliateDepositSerializer(Serializer):
     level: IntegerField = IntegerField()
 
 
-class SelfShopWalletSerializer(WithOTPSerializer):
+class MerchantShopWalletSerializer(WithOTPSerializer):
     shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(read_only=True)
     currency: CharField = CharField(source="currency.name", required=True)
     status: CharField = CharField(source="standard_status", read_only=True)
@@ -2361,7 +2361,7 @@ class SelfShopWalletSerializer(WithOTPSerializer):
         return super().create(validated_data)
 
 
-class SelfShopIPSerializer(WithOTPSerializer):
+class MerchantShopIPSerializer(WithOTPSerializer):
     status: CharField = CharField(source="standard_status", read_only=True)
 
     class Meta:
