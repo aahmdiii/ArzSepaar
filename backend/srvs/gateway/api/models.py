@@ -80,7 +80,6 @@ from backend.srvs.gateway.api.exceptions import (
     DuplicateSubscriptionCustomerException,
     DuplicateTransaction,
     DustTransaction,
-    EmailExistsException,
     EmptyWebhook,
     GenerateInvoiceForDeactivatedShop,
     InsufficientBalance,
@@ -150,7 +149,7 @@ live_coin_watch = LiveCoinWatchAdapter(
 
 
 class UserManager(BaseUserManager):
-    def create_user(self, email, password, **extra_fields):
+    def create_user(self, username, email=None, password=None, **extra_fields):
         if not email:
             raise ValueError("User must have email!")
 
@@ -159,7 +158,7 @@ class UserManager(BaseUserManager):
         user.save(using=self._db)
         return user
 
-    def create_superuser(self, email, password, **extra_fields):
+    def create_superuser(self, username, email=None, password=None, **extra_fields):
         user = self.create_user(email, password)
         user.is_staff = True
         user.is_superuser = True
@@ -308,24 +307,24 @@ class User(AbstractUser):
         ACCEPTED: int = 4
         REJECTED: int = 5
 
-    id: UUIDField = UUIDField(
+    id: UUIDField[str] = UUIDField(
         primary_key=True,
         default=uuid4,
         editable=False,
         db_index=True,
     )
-    username: CharField = CharField(
+    username: CharField[str] = CharField(
         max_length=50,
         null=True,
         blank=True,
     )
-    email: EmailField = EmailField(
+    email: EmailField[str] = EmailField(
         max_length=255,
         unique=True,
     )
-    phone: PhoneNumberField = PhoneNumberField(null=True, blank=True)
-    allowed_ip: CharField = CharField(max_length=39, null=True, blank=True)
-    company: CharField = CharField(max_length=50, null=False, default="")
+    phone: PhoneNumberField[str] = PhoneNumberField(null=True, blank=True)
+    allowed_ip: CharField[str] = CharField(max_length=39, null=True, blank=True)
+    company: CharField[str] = CharField(max_length=50, null=False, default="")
     referral_link: ForeignKey[ReferralLink] = ForeignKey(
         to="ReferralLink",
         on_delete=RESTRICT,
@@ -398,33 +397,6 @@ class User(AbstractUser):
     @property
     def tokens(self) -> QuerySet:
         raise NotImplementedError
-
-    def update(
-        self,
-        first_name: str | None = None,
-        last_name: str | None = None,
-        email: str | None = None,
-        phone: str | None = None,
-        company: str | None = None,
-    ):
-        if first_name is not None:
-            self.first_name = first_name
-
-        if last_name is not None:
-            self.last_name = last_name
-
-        if email is not None:
-            if User.objects.exists(email=email):
-                raise EmailExistsException
-            self.email = email
-
-        if phone is not None:
-            self.phone = phone
-
-        if company is not None:
-            self.company = company
-
-        self.save()
 
     def update_kyc_status(self, details: dict) -> None:
         match details["type"]:
@@ -1198,6 +1170,21 @@ class Member(BaseAbstractModel):
         default=PermissionType.DISABLED,
     )
 
+    def get_invoices_display(self) -> str:
+        raise NotImplementedError
+
+    def get_payments_display(self) -> str:
+        raise NotImplementedError
+
+    def get_api_keys_display(self) -> str:
+        raise NotImplementedError
+
+    def get_balances_display(self) -> str:
+        raise NotImplementedError
+
+    def get_shop_settings_display(self) -> str:
+        raise NotImplementedError
+
     def save(self, *args, **kwargs):
         membership: QuerySet[Member] = Member.objects.filter(user=self.user, shop=self.shop)
         if membership.exists():
@@ -1564,9 +1551,6 @@ class SubscriptionCustomer(BaseAbstractModel):
         payments = self.payments.filter(confirmed_at__gte=start, confirmed_at__lte=end)
         return payments.exists()
 
-    def save(self, force_insert=..., force_update=..., using=..., update_fields=...):
-        super().save(force_insert, force_update, using, update_fields)
-
     def save(self, *args, **kwargs):
         try:
             super().save(*args, **kwargs)
@@ -1652,7 +1636,7 @@ class TransactionRequest(BaseAbstractModel):
     moderator: ForeignKey[User] = ForeignKey(
         to=User,
         on_delete=RESTRICT,
-        related_name="moderated_transaction_requestes",
+        related_name="moderated_transaction_requests",
         db_index=True,
         null=True,
         blank=True,
@@ -1840,6 +1824,9 @@ class Payment(TransactionRequest):
     )
 
     objects = PaymentManager()
+
+    def get_type_display(self) -> str:
+        raise NotImplementedError
 
     @property
     def preliminary_model(self):
@@ -2038,11 +2025,12 @@ class Payment(TransactionRequest):
         created_at = invoice.created_at + timedelta(minutes=randint(1, 15))
         payment.created_at = created_at
 
-        currency = choice(Currency.objects.filter(disable=False).all())
+        currency: Currency = choice(Currency.objects.filter(disable=False).all())
         payment.currency = currency
 
-        wallet = ShopWallet.get_wallet(currency.networl)
+        wallet = currency.network.get_wallet()
         wallet.save()
+
         payment.wallet = wallet
         payment.type = Payment.Type.INVOICE_PAYMENT
 
@@ -2501,6 +2489,9 @@ class Withdrawal(TransactionRequest):
         db_index=True,
     )
 
+    def get_type_display(self) -> str:
+        raise NotImplementedError
+
     def save(self, *args, **kwargs):
         is_adding_shop_withdrawal = self._state.adding and self.type in (
             self.Type.WITHDRAW,
@@ -2694,6 +2685,9 @@ class Conversion(TransactionRequest):
         choices=Type.choices,
         db_index=True,
     )
+
+    def get_type_display(self) -> str:
+        raise NotImplementedError
 
     @property
     def standard_type(self) -> str:
@@ -2951,6 +2945,9 @@ class Transaction(BaseAbstractModel):
         decimal_places=0,
     )
 
+    def get_type_display(self) -> str:
+        raise NotImplementedError
+
     @property
     def dust(self) -> bool:
         return self.transaction_request.fee > self.amount
@@ -3043,7 +3040,6 @@ class Transaction(BaseAbstractModel):
     def __str__(self):
         return str(self.id)
 
-    @property
     def extract_price(self):
         time = int(self.block_date.timestamp() * 1000)
         self.price = self.currency.coin.get_price_history(time)

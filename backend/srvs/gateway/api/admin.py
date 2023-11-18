@@ -759,7 +759,7 @@ class TransactionAdmin(admin.ModelAdmin):
     def extract_price(self, request, queryset):
         for transaction in queryset:
             try:
-                transaction.extract_price
+                transaction.extract_price()
             except Exception as e:
                 messages.error(request, str(e))
 
