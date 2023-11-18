@@ -220,17 +220,18 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         amount: int,
         utxos: dict,
     ) -> BitcoinTransaction:
-        transaction_inputs = []
-        ki = HDKey(private_key, network=self.network)
+        hd_key = HDKey(private_key, network=self.network)
+        key = Key(hd_key.wif_key(), network=self.network)
+
         balance = 0
-        ki2 = Key(ki.wif_key(), network=self.network)
+        transaction_inputs = []
         for utxo in utxos:
             balance += int(utxo["value"])
             transaction_input = Input(
                 value=int(utxo["value"]),
                 prev_txid=utxo["txid"],
                 output_n=utxo["vout"],
-                keys=ki2.public(),
+                keys=key.public(),
                 network=self.network,
                 witness_type=self.witness_type,
             )
@@ -260,7 +261,7 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         else:
             transaction.add_output(amount - fee, receiver)
 
-        transaction.sign(ki2.private_byte)
+        transaction.sign(key.private_byte)
         transaction.verify()
 
         return transaction
