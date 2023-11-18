@@ -1,6 +1,5 @@
 from django.contrib.auth.models import Group
 from django.core.management import call_command
-from django.db import IntegrityError
 from django.db.models import (
     QuerySet,
 )
@@ -42,10 +41,7 @@ from backend.srvs.gateway.api.authentication import (
     TestEnvironmentAuthentication,
 )
 from backend.srvs.gateway.api.exceptions import (
-    DuplicateSubscriptionCustomerException,
     EmptyPayment,
-    InsufficientNativeCurrency,
-    InvalidCurrency,
 )
 from backend.srvs.gateway.api.models import (
     AffiliateDepositsViewTable,
@@ -1103,14 +1099,13 @@ class SelfShopViewSet(
             serializer.is_valid(raise_exception=True)
             validated_data = serializer.validated_data
             subscription: Subscription = get_object_or_404(self.get_queryset(), pk=pk)
-            try:
-                subscription_customer = SubscriptionCustomer(
-                    email=validated_data["email"],
-                    subscription=subscription,
-                )
-                subscription_customer.save()
-            except IntegrityError:
-                raise DuplicateSubscriptionCustomerException
+
+            subscription_customer = SubscriptionCustomer(
+                email=validated_data["email"],
+                subscription=subscription,
+            )
+            subscription_customer.save()
+
             result_serializer = SelfInviteSubscriptionCustomerSerializer(instance=subscription_customer)
             return Response(status=HTTP_201_CREATED, data=result_serializer.data)
 
@@ -1899,12 +1894,10 @@ class SupportPaymentViewSet(ReadOnlyModelViewSet):
         del request
 
         payment = self.get_object()
-        try:
-            payment.extract_transactions()
-            serializer = self.get_serializer(payment)
-            return Response(serializer.data)
-        except Exception as e:
-            return Response(str(e))
+
+        payment.extract_transactions()
+        serializer = self.get_serializer(payment)
+        return Response(serializer.data)
 
     @action(
         methods=["post"],
@@ -1917,12 +1910,10 @@ class SupportPaymentViewSet(ReadOnlyModelViewSet):
         del request
 
         payment = self.get_object()
-        try:
-            payment.extract_internal_transactions()
-            serializer = self.get_serializer(payment)
-            return Response(serializer.data)
-        except IntegrityError as e:
-            return Response(str(e))
+
+        payment.extract_internal_transactions()
+        serializer = self.get_serializer(payment)
+        return Response(serializer.data)
 
     @action(
         methods=["post"],
@@ -1940,12 +1931,10 @@ class SupportPaymentViewSet(ReadOnlyModelViewSet):
         del request
 
         payment: Payment = self.get_object()
-        try:
-            payment.collect()
-            serializer = self.get_serializer(payment)
-            return Response(serializer.data)
-        except InsufficientNativeCurrency:
-            return Response(status=status.HTTP_400_BAD_REQUEST)
+
+        payment.collect()
+        serializer = self.get_serializer(payment)
+        return Response(serializer.data)
 
     @action(
         methods=["post"],
@@ -1963,12 +1952,10 @@ class SupportPaymentViewSet(ReadOnlyModelViewSet):
         del request
 
         payment: Payment = self.get_object()
-        try:
-            payment.delegate()
-            serializer = self.get_serializer(payment)
-            return Response(serializer.data)
-        except InvalidCurrency:
-            return Response(status=status.HTTP_400_BAD_REQUEST)
+
+        payment.delegate()
+        serializer = self.get_serializer(payment)
+        return Response(serializer.data)
 
     @action(
         methods=["post"],
@@ -2050,14 +2037,11 @@ class SupportWithdrawalViewSet(ReadOnlyModelViewSet):
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
 
-        try:
-            withdraw.accept(
-                hot_wallet_address=validated_data["address"],
-                hot_wallet_pk=validated_data["private_key"],
-            )
-            return Response(status=status.HTTP_202_ACCEPTED)
-        except Exception as e:
-            raise ValidationError(str(e))
+        withdraw.accept(
+            hot_wallet_address=validated_data["address"],
+            hot_wallet_pk=validated_data["private_key"],
+        )
+        return Response(status=status.HTTP_202_ACCEPTED)
 
     @action(
         methods=["post"],
@@ -2070,12 +2054,10 @@ class SupportWithdrawalViewSet(ReadOnlyModelViewSet):
         del request
 
         withdraw: Withdrawal = get_object_or_404(self.get_queryset(), pk=pk)
-        try:
-            withdraw.extract_transaction(is_manual=False)
-            serializer = self.get_serializer(withdraw)
-            return Response(serializer.data, status=HTTP_200_OK)
-        except Exception as e:
-            return Response(str(e))
+
+        withdraw.extract_transaction(is_manual=False)
+        serializer = self.get_serializer(withdraw)
+        return Response(serializer.data, status=HTTP_200_OK)
 
     @action(
         methods=["post"],
@@ -2088,12 +2070,10 @@ class SupportWithdrawalViewSet(ReadOnlyModelViewSet):
         del request
 
         withdraw: Withdrawal = get_object_or_404(self.get_queryset(), pk=pk)
-        try:
-            withdraw.extract_internal_transaction()
-            serializer = self.get_serializer(withdraw)
-            return Response(serializer.data, status=HTTP_200_OK)
-        except Exception as e:
-            return Response(str(e))
+
+        withdraw.extract_internal_transaction()
+        serializer = self.get_serializer(withdraw)
+        return Response(serializer.data, status=HTTP_200_OK)
 
 
 class SupportConversionViewSet(ReadOnlyModelViewSet):
@@ -2133,14 +2113,11 @@ class SupportConversionViewSet(ReadOnlyModelViewSet):
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
 
-        try:
-            conversion.accept(
-                hot_wallet_address=validated_data["address"],
-                hot_wallet_pk=validated_data["private_key"],
-            )
-            return Response(status=status.HTTP_202_ACCEPTED)
-        except Exception as e:
-            raise ValidationError(str(e))
+        conversion.accept(
+            hot_wallet_address=validated_data["address"],
+            hot_wallet_pk=validated_data["private_key"],
+        )
+        return Response(status=status.HTTP_202_ACCEPTED)
 
     @action(
         methods=["post"],
@@ -2157,12 +2134,10 @@ class SupportConversionViewSet(ReadOnlyModelViewSet):
         _ = request
         del request
 
-        conversion = self.get_object()
-        try:
-            conversion.convert()
-            return Response(status=status.HTTP_202_ACCEPTED)
-        except InsufficientNativeCurrency as e:
-            raise ValidationError(str(e))
+        conversion: Conversion = self.get_object()
+
+        conversion.convert()
+        return Response(status=status.HTTP_202_ACCEPTED)
 
     @action(
         methods=["post"],
@@ -2179,12 +2154,10 @@ class SupportConversionViewSet(ReadOnlyModelViewSet):
         _ = request
         del request
 
-        conversion = self.get_object()
-        try:
-            conversion.binance_withdraw()
-            return Response(status=status.HTTP_202_ACCEPTED)
-        except InsufficientNativeCurrency as e:
-            raise ValidationError(str(e))
+        conversion: Conversion = self.get_object()
+
+        conversion.binance_withdraw()
+        return Response(status=status.HTTP_202_ACCEPTED)
 
     @action(
         methods=["post"],
@@ -2201,12 +2174,10 @@ class SupportConversionViewSet(ReadOnlyModelViewSet):
         _ = request
         del request
 
-        conversion = self.get_object()
-        try:
-            conversion.verify_binance_withdraw()
-            return Response(status=status.HTTP_202_ACCEPTED)
-        except InsufficientNativeCurrency as e:
-            raise ValidationError(str(e))
+        conversion: Conversion = self.get_object()
+
+        conversion.verify_binance_withdraw()
+        return Response(status=status.HTTP_202_ACCEPTED)
 
 
 class SupportTransactionViewSet(ReadOnlyModelViewSet):

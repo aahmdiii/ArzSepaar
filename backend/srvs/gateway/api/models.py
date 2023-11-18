@@ -77,6 +77,7 @@ from backend.srvs.gateway.api.exceptions import (
     DisabledCoin,
     Duplicate,
     DuplicateInternalTransaction,
+    DuplicateSubscriptionCustomerException,
     DuplicateTransaction,
     DustTransaction,
     EmailExistsException,
@@ -1563,6 +1564,15 @@ class SubscriptionCustomer(BaseAbstractModel):
         payments = self.payments.filter(confirmed_at__gte=start, confirmed_at__lte=end)
         return payments.exists()
 
+    def save(self, force_insert=..., force_update=..., using=..., update_fields=...):
+        super().save(force_insert, force_update, using, update_fields)
+
+    def save(self, *args, **kwargs):
+        try:
+            super().save(*args, **kwargs)
+        except IntegrityError:
+            raise DuplicateSubscriptionCustomerException
+
 
 class TransactionRequest(BaseAbstractModel):
     class Method(IntegerChoices):
@@ -2317,6 +2327,7 @@ class Payment(TransactionRequest):
         super().save()
 
     def extract_transactions(self):
+
         if self.method == TransactionRequest.Method.MOCK:
             return
 
