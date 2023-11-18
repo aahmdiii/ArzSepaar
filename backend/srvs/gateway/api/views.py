@@ -918,7 +918,7 @@ class MerchantShopViewSet(
         _ = request
         del request
 
-        shop = get_object_or_404(self.get_queryset(), pk=pk)
+        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
         total, referral_count = shop.affiliate_total()
         withdrawals = shop.affiliate_withdrew()
         expected = shop.affiliate_expected()
@@ -1545,7 +1545,7 @@ class SupportShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
         _ = request
         del request
 
-        shop = get_object_or_404(self.get_queryset(), pk=pk)
+        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
         total, referral_count = shop.affiliate_total()
         withdrawals = shop.affiliate_withdrew()
         expected = shop.affiliate_expected()
