@@ -3,10 +3,10 @@ import {dataHeaderTableCreateSubscription} from '@merchant/app/modules/invoice/c
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import {TableList} from '@new-zion/theme-ui';
-import {IReadExcelOfSubscription} from '@merchant/app/modules/invoice/core/model';
+import {ICustomer} from '@merchant/app/modules/invoice/core/model';
 
 export interface ITableCreateSubscription {
-  cvsList: IReadExcelOfSubscription[]
+  cvsList: ICustomer[]
 }
 
 const TableCreateSubscription:FC<ITableCreateSubscription> = ({ cvsList }) => {

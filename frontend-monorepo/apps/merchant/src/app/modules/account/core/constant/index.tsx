@@ -17,3 +17,37 @@ export const listTabsItem:IListTabsItem[] = [
     isDisable: false,
   }
 ];
+
+
+export const headerTableMemberShip = [
+  {
+    id: 'email',
+    label: 'Email',
+    textAlign: 'left'
+  },
+  {
+    id: 'create_at',
+    label: 'Created at',
+    textAlign: 'left'
+  },
+  {
+    id: 'actions',
+    label: 'Actions',
+    textAlign: 'right'
+  },
+]
+
+export const optionMemberShipSelect = [
+  {
+    label: 'Disabled',
+    value: 1,
+  },
+  {
+    label: 'View',
+    value: 2,
+  },
+  {
+    label: 'Change',
+    value: 3,
+  }
+]

@@ -84,3 +84,19 @@ export interface IUpdateShop {
     webhook_url?: string
   }
 }
+
+export interface IGetMembers {
+  shopId?: string,
+  payload: any
+}
+export interface ICreateMember {
+  shopId?: string,
+  payload: {
+    user: string,
+    invoices: number,
+    payments: number,
+    api_keys: number,
+    balances: number,
+    shop_settings: number
+  }
+}
