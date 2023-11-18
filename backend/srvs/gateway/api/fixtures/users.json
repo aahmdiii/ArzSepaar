@@ -3465,5 +3465,38 @@
       "verified": true,
       "primary": false
     }
+  },
+  {
+    "model": "otp_static.staticdevice",
+    "pk": 1,
+    "fields": {
+      "user": [
+        "max@zion.ae"
+      ],
+      "name": "backup",
+      "confirmed": true,
+      "throttling_failure_timestamp": null,
+      "throttling_failure_count": 0
+    }
+  },
+  {
+    "model": "otp_totp.totpdevice",
+    "pk": 1,
+    "fields": {
+      "user": [
+        "max@zion.ae"
+      ],
+      "name": "",
+      "confirmed": true,
+      "throttling_failure_timestamp": null,
+      "throttling_failure_count": 0,
+      "key": "a812808428f8d726ed2d5aaf8c92b2f94f34fe63",
+      "step": 30,
+      "t0": 0,
+      "digits": 6,
+      "tolerance": 1,
+      "drift": 0,
+      "last_t": 56677102
+    }
   }
 ]
