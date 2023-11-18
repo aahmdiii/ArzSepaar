@@ -1110,6 +1110,116 @@ class Shop(BaseAbstractModel):
 
         return total_sum
 
+    def affiliate_total(self) -> [float, int]:
+        internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
+            shop=self,
+            type=InternalTransaction.Type.Affiliate,
+        )
+        return InternalTransaction.transactions_accumulated(internal_txs), internal_txs.count()
+
+    def affiliate_withdrew(self) -> float:
+        internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
+            shop=self,
+            type=InternalTransaction.Type.Withdraw_Affiliate,
+        )
+        return InternalTransaction.transactions_accumulated(internal_txs)
+
+    def affiliate_expected(self) -> float:
+        until = timezone.now().date()
+        since = until - timedelta(days=30)
+
+        internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
+            shop=self,
+            type=InternalTransaction.Type.Affiliate,
+        )
+
+        internal_txs = internal_txs.annotate(
+            date=Trunc("created_at", "day"),
+        ).filter(
+            date__gte=since,
+            date__lte=until,
+        )
+
+        total = InternalTransaction.transactions_accumulated(internal_txs)
+        total = 5 * 12 * total
+
+        return total
+
+    def affiliate_incomes(
+        self,
+        since: date,
+        until: date,
+        reference: str,
+        email: str,
+    ) -> QuerySet[InternalTransaction]:
+        internal_txs: QuerySet[InternalTransaction] = InternalTransaction.objects.filter(
+            shop=self,
+            type=InternalTransaction.Type.Affiliate,
+        ).order_by("-created_at")
+        internal_txs = internal_txs.annotate(
+            reference=F("transaction_request__payment__preliminary_transaction__reference"),
+        )
+
+        internal_txs_filtered = internal_txs
+        if reference:
+            internal_txs_filtered = internal_txs_filtered.annotate(
+                reference_lower=Lower("transaction_request__payment__preliminary_transaction__reference"),
+            ).filter(
+                reference_lower__icontains=reference.lower(),
+            )
+        if email:
+            internal_txs_filtered = internal_txs_filtered.annotate(
+                email_lower=Lower("transaction_request__payment__preliminary_transaction__shop__owner__email"),
+            ).filter(
+                email_lower__icontains=email.lower(),
+            )
+
+        if since or until:
+            internal_txs_filtered = internal_txs_filtered.annotate(
+                date=Trunc("created_at", "day"),
+            )
+            if since:
+                internal_txs_filtered = internal_txs_filtered.filter(
+                    date__gte=since,
+                )
+
+            if until:
+                internal_txs_filtered = internal_txs_filtered.filter(
+                    date__lte=until,
+                )
+
+        internal_txs_annotated = internal_txs_filtered.annotate(
+            estimated_amount=InternalTransaction.estimated_value_calculator(),
+        ).order_by("-created_at")
+
+        return internal_txs_annotated
+
+    def affiliate_referrals(self, level: int, email: str):
+        referrals = InternalTransaction.objects.filter(
+            shop=self.id,
+            type=InternalTransaction.Type.Affiliate,
+        )
+        if email:
+            referrals = referrals.annotate(
+                email_lower=Lower("transaction_request__payment__preliminary_transaction__shop__owner__email"),
+            ).filter(
+                email_lower__icontains=email.lower(),
+            )
+        if level:
+            referrals = referrals.filter(
+                level=level,
+            )
+        referrals = referrals.values(
+            "transaction_request__payment__preliminary_transaction__shop__owner__email",
+        ).annotate(
+            transaction_count=Count("transaction"),
+            total_amount=Sum(F("amount") / 10 ** PRICE_DECIMALS),
+            email=F("transaction_request__payment__preliminary_transaction__shop__owner__email"),
+            level=F("level"),
+        ).order_by("-total_amount")
+
+        return referrals
+
     def verify_ip(self, address) -> bool:
         ip_exists = self.ips.filter(address=address, status=ShopIP.Status.ACTIVE).exists()
         return ip_exists
