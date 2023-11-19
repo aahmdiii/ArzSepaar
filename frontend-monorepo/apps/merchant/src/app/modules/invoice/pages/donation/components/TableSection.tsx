@@ -2,10 +2,10 @@ import React, { FC, useCallback } from 'react';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/material/styles';
-import { TableRowsLoader, TableList } from '@new-zion/theme-ui';
-import { headerTableDonationLink } from '../../../../../core/constant';
-import { IListDonationLink } from '../../../../../core/model';
+import {useTheme} from '@mui/material/styles';
+import {TableRowsLoader, TableList} from '@new-zion/theme-ui';
+import {headerTableDonationLink} from '../../../core/constant';
+import {IListDonationLink} from '../../../core/model';
 import EditIcon from '@new-zion/assets/svg/EditIcon.svg';
 import SvgIcon from '@mui/material/SvgIcon';
 import Typography from '@mui/material/Typography';
@@ -15,9 +15,10 @@ import { toast } from 'react-toastify';
 
 type DonationLinkProps = {
   listDonationLink?: IListDonationLink[];
+  callBackEdit: (event: any) => void
 };
 
-const TableSection: FC<DonationLinkProps> = ({ listDonationLink }) => {
+const TableSection: FC<DonationLinkProps> = ({ listDonationLink, callBackEdit }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const validateString = (text: string | undefined | number) => {
@@ -75,7 +76,7 @@ const TableSection: FC<DonationLinkProps> = ({ listDonationLink }) => {
             <TableCell align="center" size="small">
               {validateString(item.transactions_count)}
             </TableCell>
-            <TableCell align="center" size="small">
+            <TableCell align="center" size="small" onClick={() => callBackEdit(item)}>
               <SvgIcon sx={{ width: '20px', height: '20px', opacity: '0.6' }}>
                 <EditIcon />
               </SvgIcon>

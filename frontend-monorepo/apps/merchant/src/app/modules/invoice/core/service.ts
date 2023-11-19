@@ -6,28 +6,12 @@ import {
   ParamsPos,
   UpdateParamsPos,
 } from '@merchant/app/modules/invoice/core/model';
+import {
+  ApiRequestOptionsMassWithdrawal,
+  ApiRequestOptionsSubscriptions, ICreateDonation, IPatchDonation
+} from '@merchant/app/modules/account/core/model';
 
 export const SHOP_URL = 'shops/';
-
-type Id = {
-  id?: string;
-};
-
-type ApiRequestOptionsMassWithdrawal = {
-  params: {
-    limit?: number;
-    offset?: number;
-  };
-  id?: string;
-};
-
-type ApiRequestOptionsSubscriptions = {
-  params: {
-    limit?: number;
-    offset?: number;
-  };
-  id?: string;
-};
 
 export const posTerminalService = {
   usePostPosTerminal: (payload: IBodyPostLink) =>
@@ -46,6 +30,9 @@ export const massWithdrawals = {
 export const donationLink = {
   useDonationLink: (params: ApiRequestOptionsSubscriptions) =>
     apiService.get(SHOP_URL + params.id + '/donation-links/', params),
+  useCreateDonationLink: ({ shopId, payload }: ICreateDonation) =>
+    apiService.post(`/shops/${shopId}/donation-links/`, payload),
+  useUpdateDonationLink: ({ shopId, donationId, payload }: IPatchDonation) => apiService.patch(`/shops/${shopId}/donation-links/${donationId}/`, payload)
 };
 
 export const massWithdrawal = {

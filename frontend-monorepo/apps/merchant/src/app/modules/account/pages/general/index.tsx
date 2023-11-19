@@ -192,7 +192,6 @@ const SecurityGeneral: FC = () => {
           }))}
           titleMemberSelect="Payments"
         />
-        {/* <MemberShipSelect valueMemberSelect={1} callbackMember={(value) => console.log(value)} titleMemberSelect="Purchases" />*/}
         <MemberShipSelect
           valueMemberSelect={memberField.api_keys}
           callbackMember={(value) => setMemberField(prevState => ({
