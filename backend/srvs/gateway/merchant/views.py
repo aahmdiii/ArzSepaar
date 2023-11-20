@@ -3,32 +3,92 @@ from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.decorators import action
 from rest_framework.filters import OrderingFilter
 from rest_framework.generics import get_object_or_404
-from rest_framework.mixins import ListModelMixin, RetrieveModelMixin, UpdateModelMixin, CreateModelMixin, \
-    DestroyModelMixin
-from rest_framework.permissions import IsAuthenticated, BasePermission
+from rest_framework.mixins import (
+    CreateModelMixin,
+    DestroyModelMixin,
+    ListModelMixin,
+    RetrieveModelMixin,
+    UpdateModelMixin,
+)
+from rest_framework.permissions import BasePermission, IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
-from rest_framework.status import HTTP_201_CREATED, HTTP_200_OK, HTTP_204_NO_CONTENT
+from rest_framework.status import (
+    HTTP_200_OK,
+    HTTP_201_CREATED,
+    HTTP_204_NO_CONTENT,
+)
 from rest_framework.viewsets import GenericViewSet, ReadOnlyModelViewSet
 
 from backend.srvs.gateway.core.authentication import ShopTokenAuthentication
-from backend.srvs.gateway.core.models import User, Session, Shop, ShopToken, Member, Invoice, DonationLink, PosLink, \
-    Subscription, SubscriptionCustomer, MassWithdrawal, DailyCurrencyDepositViewTable, DailyDepositViewTable, \
-    MonthlyDepositViewTable, AffiliateDepositsViewTable, AffiliateReferralViewTable, Payment, Conversion, Withdrawal, \
-    ReferralLink, ShopCurrency, ShopWallet, ShopIP
-from backend.srvs.gateway.core.permissions import ShopPermission, WithPasswordPermission, IsOwnerOrMemberPermission, \
-    WithKYCPermission, IsIPValidPermission, WithOTPPermission, IsWalletValidPermission
-from backend.srvs.gateway.core.serializers import EmptySerializer, SessionSerializer
-from backend.srvs.gateway.merchant.serializers import UserSerializer, ShopSerializer, \
-    ShopCreateSerializer, ShopUpdateWithPasswordSerializer, ShopTotalInvoicesDigestSerializer, \
-    ShopBalanceSerializer, ShopEstimatedBalanceSerializer, AffiliateStatsSerializer, \
-    ShopTokenSerializer, MemberSerializer, InvoiceSerializer, DonationLinkSerializer, \
-    PosLinkSerializer, SubscriptionSerializer, InviteSubscriptionCustomerSerializer, \
-    MassWithdrawalSerializer, DailyDepositCurrencySerializer, PeriodicallyDepositSerializer, \
-    AffiliateDepositSerializer, AffiliateReferralSerializer, PaymentSerializer, \
-    ConversionSerializer, WithdrawalSerializer, AffiliateWithdrawalSerializer, \
-    ReferralLinkSerializer, ShopCurrencySerializer, ShopWalletSerializer, \
-    ShopIPSerializer
+from backend.srvs.gateway.core.models import (
+    AffiliateDepositsViewTable,
+    AffiliateReferralViewTable,
+    Conversion,
+    DailyCurrencyDepositViewTable,
+    DailyDepositViewTable,
+    DonationLink,
+    Invoice,
+    MassWithdrawal,
+    Member,
+    MonthlyDepositViewTable,
+    Payment,
+    PosLink,
+    ReferralLink,
+    Session,
+    Shop,
+    ShopCurrency,
+    ShopIP,
+    ShopToken,
+    ShopWallet,
+    Subscription,
+    SubscriptionCustomer,
+    User,
+    Withdrawal,
+)
+from backend.srvs.gateway.core.permissions import (
+    IsIPValidPermission,
+    IsOwnerOrMemberPermission,
+    IsWalletValidPermission,
+    ShopPermission,
+    WithKYCPermission,
+    WithOTPPermission,
+    WithPasswordPermission,
+)
+from backend.srvs.gateway.core.serializers import (
+    EmptySerializer,
+    SessionSerializer,
+)
+from backend.srvs.gateway.merchant.serializers import (
+    AffiliateDepositSerializer,
+    AffiliateReferralSerializer,
+    AffiliateStatsSerializer,
+    AffiliateWithdrawalSerializer,
+    ConversionSerializer,
+    DailyDepositCurrencySerializer,
+    DonationLinkSerializer,
+    InviteSubscriptionCustomerSerializer,
+    InvoiceSerializer,
+    MassWithdrawalSerializer,
+    MemberSerializer,
+    PaymentSerializer,
+    PeriodicallyDepositSerializer,
+    PosLinkSerializer,
+    ReferralLinkSerializer,
+    ShopBalanceSerializer,
+    ShopCreateSerializer,
+    ShopCurrencySerializer,
+    ShopEstimatedBalanceSerializer,
+    ShopIPSerializer,
+    ShopSerializer,
+    ShopTokenSerializer,
+    ShopTotalInvoicesDigestSerializer,
+    ShopUpdateWithPasswordSerializer,
+    ShopWalletSerializer,
+    SubscriptionSerializer,
+    UserSerializer,
+    WithdrawalSerializer,
+)
 
 
 class UserViewSet(

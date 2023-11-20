@@ -2,7 +2,11 @@ from rest_framework.routers import BaseRouter
 from rest_framework_nested import routers
 
 from backend.srvs.gateway import settings
-from backend.srvs.gateway.merchant.views import UserViewSet, SessionViewSet, ShopViewSet
+from backend.srvs.gateway.merchant.views import (
+    SessionViewSet,
+    ShopViewSet,
+    UserViewSet,
+)
 
 merchant_router: BaseRouter
 

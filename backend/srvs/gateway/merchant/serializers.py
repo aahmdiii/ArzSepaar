@@ -28,7 +28,8 @@ from rest_framework.validators import UniqueValidator
 
 from backend.srvs.gateway.core.exceptions import (
     CurrencyDoesNotExist,
-    UserDoesNotExist, DuplicateSubscriptionCustomerException,
+    DuplicateSubscriptionCustomerException,
+    UserDoesNotExist,
 )
 from backend.srvs.gateway.core.models import (
     Conversion,
@@ -51,7 +52,10 @@ from backend.srvs.gateway.core.models import (
     User,
     Withdrawal,
 )
-from backend.srvs.gateway.core.serializers import BaseSerializer, WithOTPSerializer
+from backend.srvs.gateway.core.serializers import (
+    BaseSerializer,
+    WithOTPSerializer,
+)
 from backend.srvs.gateway.core.settings import (
     CRYPTO_MAX_DIGITS,
     PERCENTAGE_DECIMAL_PLACES,
