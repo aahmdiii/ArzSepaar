@@ -12,6 +12,10 @@ import { ISubscriptions } from '@merchant/app/modules/invoice/core/model';
 import Typography from '@mui/material/Typography';
 import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
+import Box from '@mui/material/Box';
+import EditIcon from '@new-zion/assets/svg/EditIcon.svg';
+import Button from '@mui/material/Button';
+import { useNavigate } from 'react-router-dom';
 
 type SubscriptionsProps = {
   subscriptionsList?: ISubscriptions[];
@@ -51,6 +55,8 @@ const TableSubscriptions: FC<SubscriptionsProps> = ({
     return tableSubscriptionsHeader;
   };
 
+  const navigate = useNavigate();
+
   return (
     <TableList headerCells={dataTableLabel()}>
       {!isLoading ? (
@@ -84,16 +90,38 @@ const TableSubscriptions: FC<SubscriptionsProps> = ({
               {validateString(row.interval_day)}
               &nbsp;days
             </TableCell>
-            <TableCell
-              align="center"
-              onClick={() => {
-                setIsOpen(true);
-                setInformationModal(row);
-              }}
-            >
-              <SvgIcon sx={{ width: '20 px', height: '20px', opacity: '0.6' }}>
-                <EyeIcon />
-              </SvgIcon>
+            <TableCell align="center">
+              <Box>
+                <Button
+                  onClick={() => {
+                    setIsOpen(true);
+                    setInformationModal(row);
+                  }}
+                  sx={{ margin: 0 }}
+                >
+                  <SvgIcon
+                    sx={{ width: '20 px', height: '20px', opacity: '0.6' }}
+                  >
+                    <EyeIcon />
+                  </SvgIcon>
+                </Button>
+                <Button
+                  onClick={() =>
+                    navigate(`/invoice-tools/subscriptions/edit/${row.id}`)
+                  }
+                  sx={{ margin: 0 }}
+                >
+                  <SvgIcon
+                    sx={{
+                      width: '20px',
+                      height: '20px',
+                      opacity: '0.6',
+                    }}
+                  >
+                    <EditIcon />
+                  </SvgIcon>
+                </Button>
+              </Box>
             </TableCell>
           </TableRow>
         ))

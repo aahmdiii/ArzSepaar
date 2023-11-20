@@ -1,4 +1,4 @@
-import React, { FC, useContext, useState } from 'react';
+import React, { FC, useState } from 'react';
 import Box from '@mui/material/Box';
 import SvgIcon from '@mui/material/SvgIcon';
 import ArrowLeft from '@new-zion/assets/svg/arrow-left.svg';
@@ -73,6 +73,7 @@ const NewMassPayouts: FC = () => {
         onSuccess: ({ data }) => {
           toast.success('Create mass withdraw');
           setIsOpenModalOtp(false);
+          navigate('/invoice-tools/mass-withdraw');
         },
       }
     );

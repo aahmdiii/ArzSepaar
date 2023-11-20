@@ -17,6 +17,18 @@ import Pagination from '@mui/material/Pagination';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { ZionColor } from '@mui/material/styles/createPalette';
+import TextField from '@mui/material/TextField';
+import Grid from '@mui/material/Grid';
+import { IGridSection } from '@merchant/app/modules/invoice/core/model';
+import { IFilterSession } from '@merchant/app/modules/invoice/core/model';
+
+export const GridSection: FC<IGridSection> = ({ children }) => {
+  return (
+    <Grid item xs={12} xl={4}>
+      {children}
+    </Grid>
+  );
+};
 
 const MassPayouts: FC = () => {
   const { t } = useTranslation();
@@ -29,6 +41,10 @@ const MassPayouts: FC = () => {
   const [massWithdrawalList, setMassWithdrawalList] = useState<
     IMassWithdrawal[]
   >([]);
+  const [inputValues, setInputValues] = useState({
+    reference__icontains: '',
+  });
+  const [totalCount, setTotalCount] = useState(0);
   const {
     mutate: getMassWithdrawal,
     isLoading,
@@ -43,6 +59,7 @@ const MassPayouts: FC = () => {
           setMassWithdrawalList(data.results);
           if (data) {
             setPageCount(Math.ceil(data.count / 10));
+            setTotalCount(data.count);
           }
         },
       }
@@ -66,6 +83,45 @@ const MassPayouts: FC = () => {
     setPage(newPage);
   };
 
+  const massWithdrawalFilter = ({
+    limit,
+    offset,
+    reference,
+  }: IFilterSession) => {
+    getMassWithdrawal(
+      {
+        id: currentShop?.id,
+        params: { limit, offset, reference__icontains: reference },
+      },
+      {
+        onSuccess: ({ data }) => {
+          setMassWithdrawalList(data?.results);
+          if (data) {
+            setPageCount(Math.ceil(data.count / 10));
+            setTotalCount(data.count);
+          }
+        },
+      }
+    );
+  };
+  const handleInputChange = (field: string, value: string) => {
+    setInputValues({ ...inputValues, [field]: value });
+  };
+  const filterApply = (reference: string) => {
+    massWithdrawalFilter({
+      limit: 10,
+      offset: 0,
+      reference,
+    });
+  };
+
+  const closeFilter = () => {
+    setInputValues({
+      reference__icontains: '',
+    });
+    filterApply('');
+  };
+
   return (
     <Box>
       <ZionBaseCard
@@ -76,7 +132,25 @@ const MassPayouts: FC = () => {
         callBack={() => navigate('/invoice-tools/mass-withdraw/create')}
         labelButton={t('global.create')}
       >
-        <FilterContainer fileName="massReport"></FilterContainer>
+        <FilterContainer
+          fileName="massReport"
+          isLoading={isLoading}
+          closeFilter={closeFilter}
+          apply={() => filterApply(inputValues.reference__icontains)}
+          totalCount={totalCount}
+        >
+          <Grid container gap={1}>
+            <GridSection>
+              <TextField
+                placeholder="Reference"
+                value={inputValues.reference__icontains}
+                onChange={(e) =>
+                  handleInputChange('reference__icontains', e.target.value)
+                }
+              />
+            </GridSection>
+          </Grid>
+        </FilterContainer>
         <TableSection
           massWithdrawalList={massWithdrawalList}
           setInformationModal={(item) => setInformationModal(item)}

@@ -9,32 +9,38 @@ import { PeriodMonth } from '@merchant/app/modules/invoice/pages/subscribtion/co
 import Button from '@mui/material/Button';
 import React, { FC, useEffect, useState } from 'react';
 import TextField from '@mui/material/TextField';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import * as XLSX from 'xlsx';
 import { useMutation } from '@tanstack/react-query';
 import { subscriptionService } from '@merchant/app/modules/invoice/core/service';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
-import { ICustomer } from '@merchant/app/modules/invoice/core/model';
+import {
+  ICustomer,
+  IEditSubscription,
+  IOptionSelect,
+} from '@merchant/app/modules/invoice/core/model';
 import TableCreateSubscription from '@merchant/app/modules/invoice/pages/subscribtion/components/TableCreateSubscription';
-import { IOptionSelect } from '@merchant/app/modules/settings/core/model';
+import * as XLSX from 'xlsx';
 import { toast } from 'react-toastify';
 
 export interface IFieldSubscription {
   title: string;
   placeholder: string;
   setValue: (event: string) => void;
+  value?: string | number;
 }
 
 export const FieldSubscription: FC<IFieldSubscription> = ({
   title,
   placeholder,
   setValue,
+  value,
 }) => {
   return (
     <Box>
       <SubscriptionTitle title={title} />
       <TextField
+        value={value}
         placeholder={placeholder}
         onChange={(event) => setValue(event.target.value as string)}
       />
@@ -42,24 +48,109 @@ export const FieldSubscription: FC<IFieldSubscription> = ({
   );
 };
 
-const CreateSubscription = () => {
+const EditSubscription = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const { currentShop } = useShopContext();
   const [listCurrency, setListCurrency] = useState<IOptionSelect[]>([]);
+  const location = useLocation();
   const [addEmail, setAddEmail] = useState('');
-  const [createNewSubscriptionField, setCreateNewSubscriptionField] = useState({
-    interval_day: 30,
-    currency: '',
-    amount: '',
-    title: '',
+  const id = location.pathname.split('/')[4];
+  const [subscription, setSubscription] = useState<IEditSubscription>({
     order_id: '',
     order_description: '',
+    currency: '',
+    amount: '',
+    interval_day: '',
     customers: [] as ICustomer[],
   });
-  const { mutate: createNewSubscriptions } = useMutation(
-    subscriptionService.useCreateSubscription
+  const [emailList, setEmailList] = useState<ICustomer[]>([]);
+
+  const { mutate: getSubscription } = useMutation(
+    subscriptionService.useGetSubscriptionWithId
   );
+
+  const { mutate: currenciesList } = useMutation(
+    subscriptionService.useGetCurrencies
+  );
+
+  const { mutate: UpdateSubscription } = useMutation(
+    subscriptionService.useUpdateSubscription
+  );
+
+  useEffect(() => {
+    getSubscription(
+      { params: { id, idShop: currentShop?.id } },
+      {
+        onSuccess: ({ data }) => {
+          const updatedEmailList: ICustomer[] = data.customers.map(
+            (item: ICustomer) => ({
+              email: item.email,
+            })
+          );
+
+          setEmailList(updatedEmailList);
+          setSubscription({
+            order_id: data.order_id,
+            order_description: data.order_description,
+            currency: data.currency,
+            amount: data.amount,
+            interval_day: data.interval_day,
+            customers: updatedEmailList,
+          });
+        },
+      }
+    );
+  }, []);
+  useEffect(() => {
+    currenciesList(
+      {
+        id: currentShop?.id,
+        params: {
+          limit: 20,
+          offset: 0,
+        },
+      },
+      {
+        onSuccess: ({ data }) => {
+          setSubscription((prevState) => ({
+            ...prevState,
+            currency: data.results[0].currency_name,
+          }));
+          data.results.map((item: any) =>
+            setListCurrency((prevState) => [
+              ...prevState,
+              {
+                label: item.currency_name,
+                value: item.currency_name,
+              },
+            ])
+          );
+        },
+      }
+    );
+  }, []);
+
+  useEffect(() => {
+    setSubscription((prevState) => ({
+      ...prevState,
+      customers: emailList,
+    }));
+  }, [emailList]);
+  const updateSubscription = () => {
+    UpdateSubscription(
+      {
+        params: { id, idShop: currentShop?.id },
+        body: subscription,
+      },
+      {
+        onSuccess: ({ data }) => {
+          navigate('/invoice-tools/subscriptions');
+          toast.success('Edited successfully');
+        },
+      }
+    );
+  };
 
   const handleFileChange = (event: any) => {
     const file = event.target.files[0];
@@ -70,8 +161,8 @@ const CreateSubscription = () => {
       const workbook = XLSX.read(data, { type: 'array' });
       const worksheet = workbook.Sheets[workbook.SheetNames[0]];
       const jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
-      jsonData.slice(1).map((item: any) => {
-        setCreateNewSubscriptionField((prevState) => ({
+      jsonData.slice(1).map((item: any) =>
+        setSubscription((prevState) => ({
           ...prevState,
           customers: [
             ...prevState.customers,
@@ -79,58 +170,11 @@ const CreateSubscription = () => {
               email: item.toString(),
             },
           ],
-        }));
-      });
+        }))
+      );
     };
     reader.readAsArrayBuffer(file);
   };
-
-  const createSubscription = () => {
-    console.log(createNewSubscriptionField, 'createNewSubscriptionField');
-    createNewSubscriptions(
-      {
-        id: currentShop?.id,
-        payload: createNewSubscriptionField,
-      },
-      {
-        onSuccess: ({ data }) => {
-          toast.success('Create New subscription success');
-          navigate('/invoice-tools/subscriptions');
-        },
-      }
-    );
-  };
-  const { mutate: getCurrenciesList } = useMutation(
-    subscriptionService.useGetCurrencies
-  );
-  useEffect(() => {
-    getCurrenciesList(
-      {
-        id: currentShop?.id,
-        params: {
-          limit: 20,
-          offset: 0,
-        },
-      },
-      {
-        onSuccess: ({ data }) => {
-          setCreateNewSubscriptionField((prevState) => ({
-            ...prevState,
-            currency: data.results[0].currency_name,
-          }));
-          data.results.map((item: any) => {
-            setListCurrency((prevState) => [
-              ...prevState,
-              {
-                label: item.currency_name,
-                value: item.currency_name,
-              },
-            ]);
-          });
-        },
-      }
-    );
-  }, []);
 
   return (
     <Box mt={3} mb={5}>
@@ -148,7 +192,7 @@ const CreateSubscription = () => {
       <Divider />
       <Box mt={2}>
         <ZionBaseCard
-          title="analytics.subscription.create.title"
+          title="analytics.subscription.editSubscription"
           description="analytics.subscription.create.describe"
           moreDescription={t('analytics.subscription.moreDescribe')}
           isLine={false}
@@ -163,8 +207,9 @@ const CreateSubscription = () => {
             <FieldSubscription
               title={t('global.orderId')}
               placeholder="Please Enter"
+              value={subscription?.order_id}
               setValue={(event) => {
-                setCreateNewSubscriptionField((prevState) => ({
+                setSubscription((prevState) => ({
                   ...prevState,
                   order_id: event,
                 }));
@@ -173,8 +218,9 @@ const CreateSubscription = () => {
             <FieldSubscription
               title={t('global.orderDescription')}
               placeholder="Please Enter"
+              value={subscription?.order_description}
               setValue={(event) => {
-                setCreateNewSubscriptionField((prevState) => ({
+                setSubscription((prevState) => ({
                   ...prevState,
                   order_description: event,
                 }));
@@ -183,12 +229,12 @@ const CreateSubscription = () => {
             <Box>
               <SubscriptionTitle title="Pay currency" />
               <ZionSelect
-                value={createNewSubscriptionField.currency}
                 options={listCurrency}
+                value={subscription?.currency}
                 callback={(event) =>
-                  setCreateNewSubscriptionField((prevState) => ({
+                  setSubscription((prevState: any) => ({
                     ...prevState,
-                    currency: event as string,
+                    currency: event,
                   }))
                 }
               />
@@ -196,8 +242,9 @@ const CreateSubscription = () => {
             <FieldSubscription
               title={`${t('global.price')} (USD)`}
               placeholder="Please Enter"
+              value={subscription?.amount}
               setValue={(event) => {
-                setCreateNewSubscriptionField((prevState) => ({
+                setSubscription((prevState) => ({
                   ...prevState,
                   amount: event,
                 }));
@@ -207,25 +254,15 @@ const CreateSubscription = () => {
               <SubscriptionTitle title="Frequency" />
               <ZionSelect
                 options={PeriodMonth}
-                value={createNewSubscriptionField.interval_day}
-                callback={(event) => {
-                  setCreateNewSubscriptionField((prevState) => ({
+                value={subscription?.interval_day}
+                callback={(event) =>
+                  setSubscription((prevState: any) => ({
                     ...prevState,
-                    interval_day: event as number,
-                  }));
-                }}
+                    interval_day: event,
+                  }))
+                }
               />
             </Box>
-            <FieldSubscription
-              title={t('analytics.subscription.create.emailSubject')}
-              placeholder="Please Enter"
-              setValue={(event) => {
-                setCreateNewSubscriptionField((prevState) => ({
-                  ...prevState,
-                  title: event,
-                }));
-              }}
-            />
             <Box>
               <SubscriptionTitle
                 title={t('analytics.subscription.create.addEmail')}
@@ -238,8 +275,9 @@ const CreateSubscription = () => {
               </Box>
               <Box>
                 <Button
+                  variant="text"
                   onClick={() => {
-                    setCreateNewSubscriptionField((prevState) => ({
+                    setSubscription((prevState) => ({
                       ...prevState,
                       customers: [
                         ...prevState.customers,
@@ -255,11 +293,7 @@ const CreateSubscription = () => {
                 </Button>
               </Box>
               <Box
-                display={
-                  createNewSubscriptionField.customers.length > 0
-                    ? 'none'
-                    : 'block'
-                }
+                display={subscription.customers.length > 0 ? 'none' : 'block'}
               >
                 <TextField
                   sx={{ display: 'none' }}
@@ -273,15 +307,17 @@ const CreateSubscription = () => {
                   </Button>
                 </label>
               </Box>
-              {createNewSubscriptionField.customers.length > 0 && (
+              {subscription.customers.length > 0 && (
                 <TableCreateSubscription
-                  cvsList={createNewSubscriptionField.customers}
+                  isButton={true}
+                  cvsList={subscription.customers}
+                  setEmailList={setEmailList}
                 />
               )}
             </Box>
             <Box display="flex" gap={2}>
-              <Button variant="contained" onClick={() => createSubscription()}>
-                {t('analytics.subscription.create.createSubscription')}
+              <Button variant="contained" onClick={() => updateSubscription()}>
+                {t('analytics.subscription.SaveSubscription')}
               </Button>
               <Button
                 variant="text"
@@ -297,4 +333,4 @@ const CreateSubscription = () => {
   );
 };
 
-export default CreateSubscription;
+export default EditSubscription;

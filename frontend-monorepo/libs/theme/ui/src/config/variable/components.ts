@@ -1,5 +1,5 @@
 import colors from './colors';
-import {Theme} from '@mui/material/styles/createTheme';
+import { Theme } from '@mui/material/styles/createTheme';
 
 const components = (theme: Theme) => {
   return {
@@ -20,12 +20,12 @@ const components = (theme: Theme) => {
           },
           '& .MuiInputBase-formControl': {
             paddingLeft: 0,
-          }
+          },
         },
       },
       variants: [
         {
-          props: {variant: 'filled'},
+          props: { variant: 'filled' },
           style: {
             '& .MuiInputBase-input': {
               paddingTop: 25,
@@ -33,7 +33,7 @@ const components = (theme: Theme) => {
           },
         },
         {
-          props: {variant: 'filled', disabled: true},
+          props: { variant: 'filled', disabled: true },
           style: {
             '& .Mui-disabled:before': {
               borderBottom: 'none!important',
@@ -54,7 +54,7 @@ const components = (theme: Theme) => {
           },
         },
         {
-          props: {variant: 'outlined', multiline: true},
+          props: { variant: 'outlined', multiline: true },
           style: {
             '& .MuiInputBase-multiline': {
               padding: 0,
@@ -77,13 +77,13 @@ const components = (theme: Theme) => {
       },
       variants: [
         {
-          props: {variant: 'contained'},
+          props: { variant: 'contained' },
           style: {
             color: colors.secondary.main,
-          }
+          },
         },
         {
-          props: {variant: 'contained', size: 'large'},
+          props: { variant: 'contained', size: 'large' },
           style: {
             backgroundColor: colors.primary,
             padding: '10px 40px',
@@ -91,7 +91,7 @@ const components = (theme: Theme) => {
           },
         },
         {
-          props: {variant: 'contained', size: 'small'},
+          props: { variant: 'contained', size: 'small' },
           style: {
             backgroundColor: colors.success['400'],
             padding: '10px 25px',
@@ -102,13 +102,13 @@ const components = (theme: Theme) => {
           },
         },
         {
-          props: {variant: 'outlined', size: 'small'},
+          props: { variant: 'outlined', size: 'small' },
           style: {
             padding: '0 10px',
           },
         },
         {
-          props: {variant: 'text', size: 'small'},
+          props: { variant: 'text', size: 'small' },
           style: {
             padding: 3,
             fontWeight: 500,
@@ -121,40 +121,47 @@ const components = (theme: Theme) => {
           },
         },
         {
-          props: {variant: 'text', disabled: true},
+          props: { variant: 'text', disabled: true },
           style: {
             color: `${colors.primary.main}!important`,
           },
         },
         {
-          props: {variant: 'contained', disabled: true},
+          props: { variant: 'contained', disabled: true },
           style: {
             color: `${colors.secondary.main}!important`,
             backgroundColor: `${colors.primary.main}!important`,
           },
         },
         {
-          props: {variant: 'outlined', disabled: true},
+          props: { variant: 'outlined', disabled: true },
           style: {
             color: `${colors.success['50']}!important`,
             borderColor: `${colors.success['50']}!important`,
           },
         },
         {
-          props: {variant: 'outlined', colorText: 'black'},
+          props: { variant: 'outlined', colorText: 'black' },
           style: {
             color: colors.tertiary['100'],
           },
         },
         {
-          props: {variant: 'text', size: 'medium'},
+          props: { variant: 'text', size: 'medium' },
           style: {
-            color: colors.primary.contrastText,
+            color: `${colors.primary['contrastText']}`,
             padding: '5px',
           },
         },
         {
-          props: {variant: 'text'},
+          props: { variant: 'text', size: 'large' },
+          style: {
+            color: `${colors.primary['contrastText']}!important`,
+            padding: '5px',
+          },
+        },
+        {
+          props: { variant: 'text' },
           style: {
             color: colors.success['500'],
             padding: 0,
@@ -233,14 +240,14 @@ const components = (theme: Theme) => {
     MuiSkeleton: {
       variants: [
         {
-          props: {variant: 'text', animation: 'wave'},
+          props: { variant: 'text', animation: 'wave' },
           style: {
             width: '100px',
             height: '30px',
           },
         },
         {
-          props: {variant: 'text', animation: 'wave', width: 'large'},
+          props: { variant: 'text', animation: 'wave', width: 'large' },
           style: {
             width: '100px',
             height: '70px',
@@ -251,7 +258,7 @@ const components = (theme: Theme) => {
     MuiCard: {
       variants: [
         {
-          props: {variant: 'outlined'},
+          props: { variant: 'outlined' },
           style: {
             borderRadius: '12px',
           },
@@ -279,16 +286,16 @@ const components = (theme: Theme) => {
               borderRadius: '8px 0 0 8px',
             },
           },
-        }
-      }
+        },
+      },
     },
     MuiMenuItem: {
       styleOverrides: {
         root: {
           backgroundColor: 'transparent !important',
-          cursor: 'unset'
-        }
-      }
+          cursor: 'unset',
+        },
+      },
     },
     MuiTooltip: {
       styleOverrides: {
@@ -300,7 +307,7 @@ const components = (theme: Theme) => {
         },
         arrow: {
           color: colors.tertiary['600'],
-        }
+        },
       },
     },
     MuiAccordionSummary: {
@@ -315,7 +322,7 @@ const components = (theme: Theme) => {
         root: {
           padding: '0 0 10px 0',
         },
-      }
+      },
     },
   };
 };

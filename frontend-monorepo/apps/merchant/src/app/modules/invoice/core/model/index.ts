@@ -1,3 +1,5 @@
+import { ReactNode } from 'react';
+
 export interface IInvoiceListDto {
   amount: string;
   commission_paid_by_user: null | string;
@@ -47,12 +49,12 @@ export interface IPosCreate {
 }
 
 export interface IPosEdit {
-  addPos: (slug: string) => void,
-  openEditModal: boolean,
-  setOpen: (event: boolean) => void,
-  isLoading: boolean,
-  slug: string,
-  setSlug: (event: string) => void
+  addPos: (slug: string) => void;
+  openEditModal: boolean;
+  setOpen: (event: boolean) => void;
+  isLoading: boolean;
+  slug: string;
+  setSlug: (event: string) => void;
 }
 
 export interface IPosDto {
@@ -66,17 +68,17 @@ export interface IPosDto {
 export type ParamsPos = {
   id: string | undefined;
   params: {
-    limit: number,
-    offset: number
-  },
+    limit: number;
+    offset: number;
+  };
 };
 export type UpdateParamsPos = {
   shopId: string | undefined;
-  slugId: string,
+  slugId: string;
   payload: {
-    slug: string
-  }
-}
+    slug: string;
+  };
+};
 
 export interface ITitles {
   [key: string]: string;
@@ -88,8 +90,9 @@ export interface IReadExcel {
   address: string;
   note: string;
 }
+
 export interface ICustomer {
-  email: string
+  email: string;
 }
 
 export interface IMasPayout {
@@ -148,7 +151,7 @@ export interface IWithdrawalInfo {
 
 export interface ISubscriptionInfoTable {
   email: string;
-  accepted: string;
+  accepted?: string;
 }
 
 export interface ISubscriptionInfo {
@@ -178,15 +181,40 @@ export interface ISubscriptions {
   modified_at: string;
   customers: ISubscriptionInfoTable[];
 }
+
 export interface ICreateSubscription {
-  id?: string,
+  id?: string;
   payload: {
-    interval_day: number,
-    currency: string,
-    amount: string,
-    title: string,
-    order_id: string,
-    order_description: string,
-    customers: ICustomer[]
-  }
+    interval_day: number;
+    currency: string;
+    amount: string;
+    title: string;
+    order_id: string;
+    order_description: string;
+    customers: ICustomer[];
+  };
+}
+
+export interface IGridSection {
+  children: ReactNode;
+}
+
+export interface IFilterSession {
+  limit?: number;
+  offset?: number;
+  reference?: string;
+}
+
+export interface IOptionSelect {
+  label: string;
+  value: string;
+}
+
+export interface IEditSubscription {
+  order_id: string;
+  order_description: string;
+  currency: string;
+  amount: string;
+  interval_day: string;
+  customers: ICustomer[];
 }

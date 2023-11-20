@@ -7,11 +7,41 @@ import {
   UpdateParamsPos,
 } from '@merchant/app/modules/invoice/core/model';
 import {
-  ApiRequestOptionsMassWithdrawal,
-  ApiRequestOptionsSubscriptions, ICreateDonation, IPatchDonation
+  ICreateDonation, IPatchDonation
 } from '@merchant/app/modules/account/core/model';
 
 export const SHOP_URL = 'shops/';
+
+type ApiRequestOptionsMassWithdrawal = {
+  params: {
+    limit?: number;
+    offset?: number;
+    reference__icontains?: string;
+  };
+  id?: string;
+};
+
+type ApiRequestOptionsSubscriptions = {
+  params: {
+    limit?: number;
+    offset?: number;
+  };
+  id?: string;
+};
+
+type GetSubscriptionWithId = {
+  params: {
+    id?: string;
+    idShop?: string;
+  };
+  body?: {
+    order_id: string;
+    order_description: string;
+    currency: string;
+    amount: string;
+    interval_day: string;
+  };
+};
 
 export const posTerminalService = {
   usePostPosTerminal: (payload: IBodyPostLink) =>
@@ -56,4 +86,13 @@ export const subscriptionService = {
     apiService.post(`/shops/${id}/subscriptions/`, payload),
   useGetCurrencies: ({ id }: Params) =>
     apiService.get(SHOP_URL + id + '/shops-currencies/'),
+  useGetSubscriptionWithId: (params: GetSubscriptionWithId) =>
+    apiService.get(
+      `${SHOP_URL}${params.params.idShop}/subscriptions/${params.params.id}/`
+    ),
+  useUpdateSubscription: (params: GetSubscriptionWithId) =>
+    apiService.patch(
+      `${SHOP_URL}${params.params.idShop}/subscriptions/${params.params.id}/`,
+      params.body
+    ),
 };
