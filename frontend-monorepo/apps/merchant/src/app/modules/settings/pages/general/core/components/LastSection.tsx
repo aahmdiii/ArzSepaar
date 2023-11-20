@@ -1,4 +1,4 @@
-import { FC, useCallback } from 'react';
+import React, { FC, useCallback } from 'react';
 import { ZionBaseCard } from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
@@ -11,6 +11,7 @@ import Skeleton from '@mui/material/Skeleton';
 import TokenTable from '@merchant/app/modules/settings/pages/general/core/components/TokenTable';
 import { ITokenListItem } from '@merchant/app/modules/settings/pages/general/core/model';
 import CircularProgress from '@mui/material/CircularProgress';
+import { ZionColor } from '@mui/material/styles/createPalette';
 
 export interface ILastSection {
   shopId: string | undefined;

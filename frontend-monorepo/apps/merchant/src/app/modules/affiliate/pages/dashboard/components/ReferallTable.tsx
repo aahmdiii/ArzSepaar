@@ -1,37 +1,43 @@
-import React, {FC, ReactNode, useEffect, useState} from 'react';
+import React, { FC, ReactNode, useEffect, useState } from 'react';
 import Grid from '@mui/material/Grid';
 import Box from '@mui/material/Box';
-import {FilterContainer, TableList, TableRowsLoader, ZionSelect} from '@new-zion/theme-ui';
+import {
+  FilterContainer,
+  TableList,
+  TableRowsLoader,
+  ZionSelect,
+} from '@new-zion/theme-ui';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import TableCell from '@mui/material/TableCell';
 import Pagination from '@mui/material/Pagination';
 import TableRow from '@mui/material/TableRow';
-import {useTranslation} from 'react-i18next';
-import {referralTableHeader} from '../core/constant';
-import {useMutation} from '@tanstack/react-query';
-import {affiliateService} from '../../../core/services';
-import {IReferralTable} from '../core/model';
+import { useTranslation } from 'react-i18next';
+import { referralTableHeader } from '../core/constant';
+import { useMutation } from '@tanstack/react-query';
+import { affiliateService } from '../../../core/services';
+import { IReferralTable } from '../core/model';
 import Stack from '@mui/material/Stack';
-import {level} from '../../../core/constant';
-import {IFilterSession} from '../../../core/model';
-import {useShopContext} from '@merchant/core/context/ShopProvider';
+import { level } from '../../../core/constant';
+import { IFilterSession } from '../../../core/model';
+import { useShopContext } from '@merchant/core/context/ShopProvider';
+import { ZionColor } from '@mui/material/styles/createPalette';
 
 export interface IGridContainer {
-  children: ReactNode,
+  children: ReactNode;
 }
 
-export const GridContainer: FC<IGridContainer> = ({children}) => {
+export const GridContainer: FC<IGridContainer> = ({ children }) => {
   return (
     <Grid item xs={12} sm={12} md={6} lg={6} xl={4}>
       {children}
     </Grid>
-  )
-}
+  );
+};
 
 const ReferralTable: FC = () => {
-  const {t} = useTranslation();
-  const {currentShop} = useShopContext();
+  const { t } = useTranslation();
+  const { currentShop } = useShopContext();
   const [referralData, setReferralData] = useState<IReferralTable[]>();
   const [pageCount, setPageCount] = useState<number>();
   const [page, setPage] = useState(1);
@@ -47,9 +53,9 @@ const ReferralTable: FC = () => {
   } = useMutation(affiliateService.useAffiliateReferral);
   useEffect(() => {
     getReferral(
-      {id: currentShop?.id, params: {limit: 10, offset: 0}},
+      { id: currentShop?.id, params: { limit: 10, offset: 0 } },
       {
-        onSuccess: ({data}) => {
+        onSuccess: ({ data }) => {
           setReferralData(data?.results);
           if (data) {
             setPageCount(Math.ceil(data.count / 10));
@@ -66,12 +72,15 @@ const ReferralTable: FC = () => {
   ) => {
     const limit = 10;
     const offset = (newPage - 1) * limit;
-    getReferral({id: currentShop?.id, params: {limit, offset}}, {
-      onSuccess: ({data}) => {
-        setReferralData(data?.results);
-        setTotalCount(data.count);
-      },
-    });
+    getReferral(
+      { id: currentShop?.id, params: { limit, offset } },
+      {
+        onSuccess: ({ data }) => {
+          setReferralData(data?.results);
+          setTotalCount(data.count);
+        },
+      }
+    );
     setPage(newPage);
   };
 
@@ -82,14 +91,7 @@ const ReferralTable: FC = () => {
     return '-';
   };
 
-  const referralsFilter = (
-    {
-      limit,
-      offset,
-      email,
-      level,
-    }: IFilterSession
-  ) => {
+  const referralsFilter = ({ limit, offset, email, level }: IFilterSession) => {
     getReferral(
       {
         id: currentShop?.id,
@@ -98,57 +100,105 @@ const ReferralTable: FC = () => {
           offset,
           email__icontains: email,
           level,
-        }
-      }, {
-        onSuccess: ({data}) => {
+        },
+      },
+      {
+        onSuccess: ({ data }) => {
           setReferralData(data?.results);
           setPageCount(Math.ceil(data.count / 10));
           setTotalCount(data.count);
-        }
+        },
       }
     );
-  }
+  };
 
-  const filterApply = (
-    email: string,
-    level: string,
-  ) => {
-    referralsFilter(
-      {
-        limit: 10,
-        offset: 0,
-        email,
-        level,
-      }
-    );
+  const filterApply = (email: string, level: string) => {
+    referralsFilter({
+      limit: 10,
+      offset: 0,
+      email,
+      level,
+    });
   };
 
   const closeFilter = () => {
     setInputValues({
       email__icontains: '',
       level: '',
-    })
+    });
     filterApply('', '');
   };
   const handleInputChange = (field: string, value: string | number) => {
-    setInputValues({...inputValues, [field]: value});
+    setInputValues({ ...inputValues, [field]: value });
+  };
+
+  const { mutate: getReferralForExportExcel, isLoading: isLoadingExcel } =
+    useMutation(affiliateService.useAffiliateReferral);
+  const { mutate: getReferralForExportPdf, isLoading: isLoadingPdf } =
+    useMutation(affiliateService.useAffiliateReferral);
+
+  const [excelData, setExcelData] = useState();
+  const downloadExcel = () => {
+    getReferralForExportExcel(
+      {
+        id: currentShop?.id,
+        params: {
+          limit: 9999,
+          offset: null,
+          level: inputValues.level,
+          email__icontains: inputValues.email__icontains,
+        },
+      },
+      {
+        onSuccess: (data) => {
+          setExcelData(data.data.results);
+        },
+      }
+    );
+  };
+  const [dataDownloadPdf, setDataDownloadPdf] = useState();
+
+  const downloadDataPdf = () => {
+    getReferralForExportPdf(
+      {
+        id: currentShop?.id,
+        params: {
+          limit: 9999,
+          offset: null,
+          level: inputValues.level,
+          email__icontains: inputValues.email__icontains,
+        },
+      },
+      {
+        onSuccess: (data) => {
+          setDataDownloadPdf(data.data.results);
+        },
+      }
+    );
   };
 
   return (
     <>
       <FilterContainer
         fileName="Referrals"
-        apply={() => filterApply(
-          inputValues.email__icontains,
-          inputValues.level,
-        )}
+        apply={() =>
+          filterApply(inputValues.email__icontains, inputValues.level)
+        }
         closeFilter={() => {
           closeFilter();
         }}
         totalCount={totalCount}
         isLoading={loading}
+        isLoadingPdf={isLoadingPdf}
+        isLoadingExcel={isLoadingExcel}
+        dataForDownload={excelData}
+        dataForDownloadPdf={dataDownloadPdf}
+        dataExportExcel={() => downloadExcel()}
+        dataExportPdf={() => downloadDataPdf()}
+        applyPdf={() => downloadDataPdf()}
+        applyExcel={() => downloadExcel()}
       >
-        <Box display="flex" gap={2} flexWrap='wrap'>
+        <Box display="flex" gap={2} flexWrap="wrap">
           <Grid container spacing={2}>
             <GridContainer>
               <ZionSelect
@@ -161,7 +211,9 @@ const ReferralTable: FC = () => {
               <TextField
                 placeholder={t('global.email')}
                 value={inputValues.email__icontains}
-                onChange={(e) => handleInputChange('email__icontains', e.target.value)}
+                onChange={(e) =>
+                  handleInputChange('email__icontains', e.target.value)
+                }
               />
             </GridContainer>
           </Grid>
@@ -171,21 +223,28 @@ const ReferralTable: FC = () => {
         {referralData ? (
           referralData?.map((row) => (
             <TableRow key={row.id}>
-              <TableCell align="center">
-                {row.level}
-              </TableCell>
+              <TableCell align="center">{row.level}</TableCell>
               <TableCell align="center">{validateString(row.email)}</TableCell>
               <TableCell align="center">{row.transaction_count}</TableCell>
               <TableCell align="center">
-                <Typography>
-                  {row.total_amount}
-                </Typography>
+                <Typography>{row.total_amount}</Typography>
               </TableCell>
             </TableRow>
-          ))) : (
-          <TableRowsLoader rowsNum={10} column={4}/>
+          ))
+        ) : (
+          <TableRowsLoader rowsNum={10} column={4} />
         )}
       </TableList>
+      {data?.data.count === 0 && !loading && (
+        <Box textAlign="left" padding="0 0 20px 20px">
+          <Typography
+            variant="xMedium"
+            color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+          >
+            {t('global.NoDataYet')}
+          </Typography>
+        </Box>
+      )}
       {data?.data.count > 0 && !loading && (
         <Stack padding="10px">
           <Pagination
@@ -198,7 +257,7 @@ const ReferralTable: FC = () => {
         </Stack>
       )}
     </>
-  )
-}
+  );
+};
 
 export default ReferralTable;

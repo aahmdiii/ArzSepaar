@@ -1,17 +1,25 @@
-import {TableList} from '@new-zion/theme-ui';
-import SkeletonLatestSessions
-  from '@merchant/app/modules/account/pages/security/core/components/SkeletonLatestSessions';
+import { TableList } from '@new-zion/theme-ui';
+import SkeletonLatestSessions from '@merchant/app/modules/account/pages/security/core/components/SkeletonLatestSessions';
 import Typography from '@mui/material/Typography';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import SvgIcon from '@mui/material/SvgIcon';
 import EditIcon from '@new-zion/assets/svg/EditIcon.svg';
-import React, {FC} from 'react';
-import {headerTableMemberShip} from '@merchant/app/modules/account/core/constant';
+import React, { FC } from 'react';
+import { headerTableMemberShip } from '@merchant/app/modules/account/core/constant';
 import moment from 'moment';
-import {IMemberTeamTable} from '@merchant/app/modules/account/core/model';
+import { IMemberTeamTable } from '@merchant/app/modules/account/core/model';
+import Box from '@mui/material/Box';
+import { ZionColor } from '@mui/material/styles/createPalette';
+import { useTranslation } from 'react-i18next';
 
-const MemberTeamTable:FC<IMemberTeamTable> = ({ memberShipList, count, isLoading, openEditModal }) => {
+const MemberTeamTable: FC<IMemberTeamTable> = ({
+  memberShipList,
+  count,
+  isLoading,
+  openEditModal,
+}) => {
+  const { t } = useTranslation();
   return (
     <TableList headerCells={headerTableMemberShip}>
       {isLoading ? (
@@ -19,7 +27,14 @@ const MemberTeamTable:FC<IMemberTeamTable> = ({ memberShipList, count, isLoading
       ) : (
         <>
           {count === 0 ? (
-            <Typography>Not Found data</Typography>
+            <Box textAlign="left" padding="0 0 20px 20px">
+              <Typography
+                variant="xMedium"
+                color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+              >
+                {t('global.NoDataYet')}
+              </Typography>
+            </Box>
           ) : (
             <>
               {memberShipList?.map((row) => (
@@ -31,7 +46,7 @@ const MemberTeamTable:FC<IMemberTeamTable> = ({ memberShipList, count, isLoading
                     </Typography>
                   </TableCell>
                   <TableCell align="right" onClick={() => openEditModal(row)}>
-                    <Typography color='error'>
+                    <Typography color="error">
                       <SvgIcon sx={{ width: '20px', height: ' 20px' }}>
                         <EditIcon />
                       </SvgIcon>
@@ -44,7 +59,7 @@ const MemberTeamTable:FC<IMemberTeamTable> = ({ memberShipList, count, isLoading
         </>
       )}
     </TableList>
-  )
-}
+  );
+};
 
 export default MemberTeamTable;

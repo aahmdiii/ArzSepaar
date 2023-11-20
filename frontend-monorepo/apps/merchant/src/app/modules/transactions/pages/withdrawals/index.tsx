@@ -1,4 +1,4 @@
-import React, { FC, useContext, useEffect, useState } from 'react';
+import React, { FC, useEffect, useState } from 'react';
 import TableWithdrawals from '@merchant/app/modules/transactions/pages/withdrawals/components/TableWithdrawals';
 import { FilterContainer, ZionSelect } from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
@@ -19,7 +19,7 @@ const Withdrawals: FC = () => {
   const { currentShop } = useShopContext();
   const [fieldInput, setFieldInput] = useState({
     status: '',
-    reference: '',
+    reference__icontains: '',
     limit: 10,
     offset: 0,
   });
@@ -60,7 +60,7 @@ const Withdrawals: FC = () => {
   const clearFilter = () => {
     setFieldInput({
       status: '',
-      reference: '',
+      reference__icontains: '',
       limit: 10,
       offset: 0,
     });
@@ -73,6 +73,51 @@ const Withdrawals: FC = () => {
   }, [currentShop]);
   const { t } = useTranslation();
 
+  const { mutate: getWithdrawalForExportExcel, isLoading: isLoadingExcel } =
+    useMutation(transactions.useGetWithdrawals);
+  const { mutate: getWithdrawalForExportPdf, isLoading: isLoadingPdf } =
+    useMutation(transactions.useGetWithdrawals);
+
+  const [excelData, setExcelData] = useState();
+  const downloadExcel = () => {
+    getWithdrawalForExportExcel(
+      {
+        id: currentShop?.id,
+        params: {
+          limit: 9999,
+          offset: null,
+          status: fieldInput.status,
+          reference__icontains: fieldInput.reference__icontains,
+        },
+      },
+      {
+        onSuccess: (data) => {
+          setExcelData(data.data.results);
+        },
+      }
+    );
+  };
+  const [dataDownloadPdf, setDataDownloadPdf] = useState();
+
+  const downloadDataPdf = () => {
+    getWithdrawalForExportPdf(
+      {
+        id: currentShop?.id,
+        params: {
+          limit: 9999,
+          offset: null,
+          status: fieldInput.status,
+          reference__icontains: fieldInput.reference__icontains,
+        },
+      },
+      {
+        onSuccess: (data) => {
+          setDataDownloadPdf(data.data.results);
+        },
+      }
+    );
+  };
+
   return (
     <>
       <FilterContainer
@@ -81,6 +126,14 @@ const Withdrawals: FC = () => {
         closeFilter={clearFilter}
         totalCount={countPage}
         isLoading={isLoadingGetData}
+        isLoadingPdf={isLoadingPdf}
+        isLoadingExcel={isLoadingExcel}
+        dataForDownload={excelData}
+        dataForDownloadPdf={dataDownloadPdf}
+        dataExportExcel={() => downloadExcel()}
+        dataExportPdf={() => downloadDataPdf()}
+        applyPdf={() => downloadDataPdf()}
+        applyExcel={() => downloadExcel()}
       >
         <Box display="flex" gap={2} flexWrap="wrap">
           <Grid container spacing={2}>
@@ -99,11 +152,11 @@ const Withdrawals: FC = () => {
             <GridContainer>
               <TextField
                 placeholder="Reference"
-                value={fieldInput.reference}
+                value={fieldInput.reference__icontains}
                 onChange={(event) =>
                   setFieldInput({
                     ...fieldInput,
-                    reference: event.target.value,
+                    reference__icontains: event.target.value,
                   })
                 }
               />

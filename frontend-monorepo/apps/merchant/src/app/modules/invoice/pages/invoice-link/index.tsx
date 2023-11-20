@@ -65,11 +65,10 @@ const InvoiceLink: FC = () => {
     data,
   } = useMutation(invoiceLink.useGetInvoiceLinkList);
 
-  const {
-    mutate: getInvoiceLinkForExportExcel,
-    data: detaExcel,
-    isLoading: isLoadingExcel,
-  } = useMutation(invoiceLink.useGetInvoiceLinkList);
+  const { mutate: getInvoiceLinkForExportExcel, isLoading: isLoadingExcel } =
+    useMutation(invoiceLink.useGetInvoiceLinkList);
+  const { mutate: getInvoiceLinkForExportPdf, isLoading: isLoadingPdf } =
+    useMutation(invoiceLink.useGetInvoiceLinkList);
   // -----------------------------methods------------------------------------
   const fillDataForInvoiceTable = (data: IResponse, count: number) => {
     const invoiceList: IInvoiceListDto[] = [];
@@ -123,6 +122,26 @@ const InvoiceLink: FC = () => {
       }
     );
   };
+  const [dataDownloadPdf, setDataDownloadPdf] = useState();
+
+  const downloadDataPdf = () => {
+    getInvoiceLinkForExportPdf(
+      {
+        id: currentShop?.id,
+        params: {
+          limit: 9999,
+          offset: null,
+          reference__icontains: filterField.reference__icontains,
+          order_id__icontains: filterField.order_id__icontains,
+        },
+      },
+      {
+        onSuccess: (data) => {
+          setDataDownloadPdf(data.data.results);
+        },
+      }
+    );
+  };
 
   return (
     <>
@@ -136,12 +155,24 @@ const InvoiceLink: FC = () => {
           <FilterContainer
             fileName="Report-invoice"
             isLoading={isLoadingGetInformation}
+            isLoadingPdf={isLoadingPdf}
             apply={() => getInvoiceLinkInformation(filterField)}
             totalCount={countInvoice}
             closeFilter={() => clearFilter()}
             isLoadingExcel={isLoadingExcel}
             dataForDownload={excelData}
+            dataForDownloadPdf={dataDownloadPdf}
             dataExportExcel={() => downloadExcel()}
+            dataExportPdf={() => downloadDataPdf()}
+            applyPdf={() => {
+              getInvoiceLinkForExportPdf({
+                id: currentShop?.id,
+                params: {
+                  reference__icontains: filterField.reference__icontains,
+                  order_id__icontains: filterField.order_id__icontains,
+                },
+              });
+            }}
             applyExcel={() => {
               getInvoiceLinkForExportExcel({
                 id: currentShop?.id,

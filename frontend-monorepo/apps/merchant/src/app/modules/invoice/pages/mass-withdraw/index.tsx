@@ -122,6 +122,49 @@ const MassPayouts: FC = () => {
     filterApply('');
   };
 
+  const { mutate: getMassWithdrawalForExportExcel, isLoading: isLoadingExcel } =
+    useMutation(massWithdrawal.useGetMassWithdrawal);
+  const { mutate: getMassWithdrawalForExportPdf, isLoading: isLoadingPdf } =
+    useMutation(massWithdrawal.useGetMassWithdrawal);
+
+  const [excelData, setExcelData] = useState();
+  const downloadExcel = () => {
+    getMassWithdrawalForExportExcel(
+      {
+        id: currentShop?.id,
+        params: {
+          limit: 9999,
+          offset: null,
+          reference__icontains: inputValues.reference__icontains,
+        },
+      },
+      {
+        onSuccess: (data) => {
+          setExcelData(data.data.results);
+        },
+      }
+    );
+  };
+  const [dataDownloadPdf, setDataDownloadPdf] = useState();
+
+  const downloadDataPdf = () => {
+    getMassWithdrawalForExportPdf(
+      {
+        id: currentShop?.id,
+        params: {
+          limit: 9999,
+          offset: null,
+          reference__icontains: inputValues.reference__icontains,
+        },
+      },
+      {
+        onSuccess: (data) => {
+          setDataDownloadPdf(data.data.results);
+        },
+      }
+    );
+  };
+
   return (
     <Box>
       <ZionBaseCard
@@ -133,11 +176,33 @@ const MassPayouts: FC = () => {
         labelButton={t('global.create')}
       >
         <FilterContainer
-          fileName="massReport"
+          fileName="Report mass withdrawal"
           isLoading={isLoading}
           closeFilter={closeFilter}
           apply={() => filterApply(inputValues.reference__icontains)}
           totalCount={totalCount}
+          isLoadingPdf={isLoadingPdf}
+          isLoadingExcel={isLoadingExcel}
+          dataForDownload={excelData}
+          dataForDownloadPdf={dataDownloadPdf}
+          dataExportExcel={() => downloadExcel()}
+          dataExportPdf={() => downloadDataPdf()}
+          applyPdf={() => {
+            getMassWithdrawalForExportPdf({
+              id: currentShop?.id,
+              params: {
+                reference__icontains: inputValues.reference__icontains,
+              },
+            });
+          }}
+          applyExcel={() => {
+            getMassWithdrawalForExportExcel({
+              id: currentShop?.id,
+              params: {
+                reference__icontains: inputValues.reference__icontains,
+              },
+            });
+          }}
         >
           <Grid container gap={1}>
             <GridSection>

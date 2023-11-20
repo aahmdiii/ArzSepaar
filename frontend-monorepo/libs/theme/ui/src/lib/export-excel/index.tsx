@@ -1,11 +1,12 @@
-import {useEffect, useState, FC} from 'react';
+import { useEffect, useState, FC } from 'react';
 import * as XLSX from 'xlsx';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
-import {useTranslation} from 'react-i18next';
-import {IExportExcel} from './model';
-import {ZionColor} from '@mui/material/styles/createPalette';
+import { useTranslation } from 'react-i18next';
+import { IExportExcel } from './model';
+import { ZionColor } from '@mui/material/styles/createPalette';
+import { toast } from 'react-toastify';
 
 const ExportExcel: FC<IExportExcel> = ({
   fileName,
@@ -14,10 +15,10 @@ const ExportExcel: FC<IExportExcel> = ({
   isLoading,
   apply,
 }) => {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const [downloadTriggered, setDownloadTriggered] = useState(false);
   const saveAsExcelFile = (buffer: BlobPart, file: string) => {
-    const dataExport = new Blob([buffer], {type: 'application/octet-stream'});
+    const dataExport = new Blob([buffer], { type: 'application/octet-stream' });
     const url = window.URL.createObjectURL(dataExport);
     const link = document.createElement('a');
     link.href = url;
@@ -42,6 +43,7 @@ const ExportExcel: FC<IExportExcel> = ({
     if (dataForDownload && downloadTriggered) {
       if (dataForDownload.length > 0)
         exportToExcel(dataForDownload, fileName as string);
+      else toast.error('No record found');
     }
     setDownloadTriggered(false);
   }, [dataForDownload]);
@@ -51,9 +53,12 @@ const ExportExcel: FC<IExportExcel> = ({
       apply();
     }
     setDownloadTriggered(true);
-    excel({}, {
-      onSuccess: (data:any) => data,
-    });
+    excel(
+      {},
+      {
+        onSuccess: (data: any) => data,
+      }
+    );
   };
 
   return (
@@ -63,11 +68,14 @@ const ExportExcel: FC<IExportExcel> = ({
         disableRipple
         onClick={() => downloadExcel(clickForDownload)}
         disabled={isLoading}
-        sx={{marginRight: 2, color: theme => (theme.palette.tertiary as ZionColor)['600']}}
+        sx={{
+          marginRight: 2,
+          color: (theme) => (theme.palette.tertiary as ZionColor)['600'],
+        }}
       >
         {t('global.downloadExcel')}
       </Button>
-      {isLoading && <CircularProgress size={20}/>}
+      {isLoading && <CircularProgress size={20} />}
     </Box>
   );
 };

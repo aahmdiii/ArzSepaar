@@ -1,37 +1,44 @@
-import React, {FC, useEffect, useState} from 'react';
+import React, { FC, useEffect, useState } from 'react';
 import HeaderSection from '@merchant/app/modules/settings/pages/general/core/components/HeaderSection';
 import DefaultCurrency from '@merchant/app/modules/settings/pages/general/core/components/DefaultCurrency';
 import LastSection from '@merchant/app/modules/settings/pages/general/core/components/LastSection';
-import {generalSetting} from '@merchant/app/modules/settings/pages/general/core/service';
-import {useMutation} from '@tanstack/react-query';
-import {useShopContext} from '@merchant/core/context/ShopProvider';
-import {toast} from 'react-toastify';
+import { generalSetting } from '@merchant/app/modules/settings/pages/general/core/service';
+import { useMutation } from '@tanstack/react-query';
+import { useShopContext } from '@merchant/core/context/ShopProvider';
+import { toast } from 'react-toastify';
 import ModalEdit from '@merchant/app/modules/settings/pages/general/core/components/ModalEdit';
-import {IProfile} from '@merchant/core/models/dto';
+import { IProfile } from '@merchant/core/models/dto';
 
 const General: FC = () => {
   const { currentShop, setCurrentShop } = useShopContext();
 
-  const { mutate: getProfile, data: profile, isLoading: isLoadingGetProfile } = useMutation(
-    generalSetting.useGetProfile
-  );
+  const {
+    mutate: getProfile,
+    data: profile,
+    isLoading: isLoadingGetProfile,
+  } = useMutation(generalSetting.useGetProfile);
 
-  const { mutate: generateNewToken, isLoading: isLoadingGenerate } = useMutation(generalSetting.useGenerateNewToken);
-  const { mutate: updateWithPassword, isLoading: isLoadingUpdatePassword } = useMutation(generalSetting.useUpdateWithPassword);
+  const { mutate: generateNewToken, isLoading: isLoadingGenerate } =
+    useMutation(generalSetting.useGenerateNewToken);
+  const { mutate: updateWithPassword, isLoading: isLoadingUpdatePassword } =
+    useMutation(generalSetting.useUpdateWithPassword);
   const createNewToken = () => {
-    generateNewToken({ id: currentShop?.id }, {
-      onSuccess: ({data}) => {
-        toast.success('Create New Token')
-        getProfile();
+    generateNewToken(
+      { id: currentShop?.id },
+      {
+        onSuccess: ({ data }) => {
+          toast.success('Create New Token');
+          getProfile();
+        },
       }
-    })
-  }
+    );
+  };
 
   useEffect(() => {
     getProfile();
   }, []);
 
-  const [openModalEditName, setOpenModalEditName ] = useState(false);
+  const [openModalEditName, setOpenModalEditName] = useState(false);
   const [changeWithPasswordField, setChangeWithPasswordField] = useState({
     shopName: '',
     password: '',
@@ -39,38 +46,44 @@ const General: FC = () => {
   const [isOpenModalURL, setIsOpenModalURL] = useState(false);
 
   const changePassword = () => {
-    updateWithPassword({
-      id: currentShop?.id as string,
-      payload: {
-        name: changeWithPasswordField.shopName,
-        password: changeWithPasswordField.password,
+    updateWithPassword(
+      {
+        id: currentShop?.id as string,
+        payload: {
+          name: changeWithPasswordField.shopName,
+          password: changeWithPasswordField.password,
+        },
+      },
+      {
+        onSuccess: ({ data }) => {
+          setOpenModalEditName(false);
+          toast.success('Success change shop name');
+          setCurrentShop((prevState) => ({
+            ...(prevState as IProfile),
+            name: changeWithPasswordField.shopName,
+          }));
+        },
       }
-    }, {
-      onSuccess: ({data}) => {
-        setOpenModalEditName(false);
-        toast.success('Success change shop name')
-        setCurrentShop((prevState) => ({
-          ...(prevState as IProfile),
-          name: changeWithPasswordField.shopName
-        }))
-      }
-    })
-  }
+    );
+  };
   const changeCallback = () => {
-    updateWithPassword({
-      id: currentShop?.id as string,
-      payload: {
-        webhook_url: changeWithPasswordField.shopName,
-        password: changeWithPasswordField.password,
+    updateWithPassword(
+      {
+        id: currentShop?.id as string,
+        payload: {
+          webhook_url: changeWithPasswordField.shopName,
+          password: changeWithPasswordField.password,
+        },
+      },
+      {
+        onSuccess: ({ data }) => {
+          toast.success('Create new URL');
+          getProfile();
+          setIsOpenModalURL(false);
+        },
       }
-    }, {
-      onSuccess: ({data}) => {
-        toast.success('Create new URL');
-        getProfile();
-        setIsOpenModalURL(false)
-      }
-    })
-  }
+    );
+  };
 
   return (
     <>
@@ -88,14 +101,18 @@ const General: FC = () => {
         setIsOpenModalEdit={setOpenModalEditName}
         callbackSubmit={changePassword}
         isProcessActive={isLoadingUpdatePassword}
-        setShopName={(evnet) => setChangeWithPasswordField((prevState) => ({
-          ...prevState,
-          shopName: evnet
-        }))}
-        setPassword={(evnet) => setChangeWithPasswordField((prevState) => ({
-          ...prevState,
-          password: evnet
-        }))}
+        setShopName={(evnet) =>
+          setChangeWithPasswordField((prevState) => ({
+            ...prevState,
+            shopName: evnet,
+          }))
+        }
+        setPassword={(evnet) =>
+          setChangeWithPasswordField((prevState) => ({
+            ...prevState,
+            password: evnet,
+          }))
+        }
       />
       <ModalEdit
         isProcessActive={isLoadingUpdatePassword}
@@ -104,14 +121,18 @@ const General: FC = () => {
         isOpenModalEdit={isOpenModalURL}
         setIsOpenModalEdit={setIsOpenModalURL}
         callbackSubmit={changeCallback}
-        setShopName={(evnet) => setChangeWithPasswordField((prevState) => ({
-          ...prevState,
-          shopName: evnet
-        }))}
-        setPassword={(evnet) => setChangeWithPasswordField((prevState) => ({
-          ...prevState,
-          password: evnet
-        }))}
+        setShopName={(evnet) =>
+          setChangeWithPasswordField((prevState) => ({
+            ...prevState,
+            shopName: evnet,
+          }))
+        }
+        setPassword={(evnet) =>
+          setChangeWithPasswordField((prevState) => ({
+            ...prevState,
+            password: evnet,
+          }))
+        }
       />
       <DefaultCurrency />
       <LastSection

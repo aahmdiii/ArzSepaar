@@ -108,6 +108,55 @@ const Conversions: FC = () => {
       }
     );
   }, [currentShop]);
+
+  const { mutate: getConversionForExportExcel, isLoading: isLoadingExcel } =
+    useMutation(transactions.useGetConversions);
+  const { mutate: getConversionForExportPdf, isLoading: isLoadingPdf } =
+    useMutation(transactions.useGetConversions);
+
+  const [excelData, setExcelData] = useState();
+  const downloadExcel = () => {
+    getConversionForExportExcel(
+      {
+        id: currentShop?.id,
+        params: {
+          limit: 9999,
+          offset: null,
+          status: fieldInput.status,
+          currency__coin__name: fieldInput.currency__coin__name,
+          destination_currency__coin__name:
+            fieldInput.destination_currency__coin__name,
+        },
+      },
+      {
+        onSuccess: (data) => {
+          setExcelData(data.data.results);
+        },
+      }
+    );
+  };
+  const [dataDownloadPdf, setDataDownloadPdf] = useState();
+
+  const downloadDataPdf = () => {
+    getConversionForExportPdf(
+      {
+        id: currentShop?.id,
+        params: {
+          limit: 9999,
+          offset: null,
+          status: fieldInput.status,
+          currency__coin__name: fieldInput.currency__coin__name,
+          destination_currency__coin__name:
+            fieldInput.destination_currency__coin__name,
+        },
+      },
+      {
+        onSuccess: (data) => {
+          setDataDownloadPdf(data.data.results);
+        },
+      }
+    );
+  };
   return (
     <>
       <FilterContainer
@@ -116,6 +165,14 @@ const Conversions: FC = () => {
         totalCount={countPage}
         apply={() => applyFilter()}
         isLoading={isLoadingData}
+        isLoadingPdf={isLoadingPdf}
+        isLoadingExcel={isLoadingExcel}
+        dataForDownload={excelData}
+        dataForDownloadPdf={dataDownloadPdf}
+        dataExportExcel={() => downloadExcel()}
+        dataExportPdf={() => downloadDataPdf()}
+        applyPdf={() => downloadDataPdf()}
+        applyExcel={() => downloadExcel()}
       >
         <Box display="flex" flexDirection="column" gap={2}>
           <Box display="flex" gap={2} flexWrap="wrap">

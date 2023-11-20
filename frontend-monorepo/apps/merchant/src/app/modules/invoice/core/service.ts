@@ -7,7 +7,8 @@ import {
   UpdateParamsPos,
 } from '@merchant/app/modules/invoice/core/model';
 import {
-  ICreateDonation, IPatchDonation
+  ICreateDonation,
+  IPatchDonation,
 } from '@merchant/app/modules/account/core/model';
 
 export const SHOP_URL = 'shops/';
@@ -15,7 +16,7 @@ export const SHOP_URL = 'shops/';
 type ApiRequestOptionsMassWithdrawal = {
   params: {
     limit?: number;
-    offset?: number;
+    offset?: number | null;
     reference__icontains?: string;
   };
   id?: string;
@@ -62,7 +63,8 @@ export const donationLink = {
     apiService.get(SHOP_URL + params.id + '/donation-links/', params),
   useCreateDonationLink: ({ shopId, payload }: ICreateDonation) =>
     apiService.post(`/shops/${shopId}/donation-links/`, payload),
-  useUpdateDonationLink: ({ shopId, donationId, payload }: IPatchDonation) => apiService.patch(`/shops/${shopId}/donation-links/${donationId}/`, payload)
+  useUpdateDonationLink: ({ shopId, donationId, payload }: IPatchDonation) =>
+    apiService.patch(`/shops/${shopId}/donation-links/${donationId}/`, payload),
 };
 
 export const massWithdrawal = {
