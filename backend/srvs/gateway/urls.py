@@ -18,12 +18,6 @@ from backend.srvs.gateway.core.views import (
     InvoiceViewSet,
     NetworkViewSet,
     PaymentViewSet,
-    PublicDataViewSet,
-    PublicDonationLinkViewSet,
-    PublicInvoiceViewSet,
-    PublicPaymentViewSet,
-    PublicPosLinkViewSet,
-    PublicSubscriptionCustomerViewSet,
     SubscriptionCustomerViewSet,
     TransactionViewSet,
     UsersViewSet,
@@ -34,22 +28,19 @@ from backend.srvs.gateway.merchant.urls import (
     merchant_router,
     shop_router,
 )
-from backend.srvs.gateway.settings import DEBUG, GATEWAY_TYPE
+from backend.srvs.gateway.public.urls import public_router
+from backend.srvs.gateway.settings import GATEWAY_TYPE
 from backend.srvs.gateway.support.urls import (
     support_router,
     support_shop_router,
 )
 
 private_router: BaseRouter
-public_router: BaseRouter
-
 
 if settings.DEBUG:
     private_router = routers.DefaultRouter()
-    public_router = routers.DefaultRouter()
 else:
     private_router = routers.SimpleRouter()
-    public_router = routers.SimpleRouter()
 
 private_router.register(r"networks", NetworkViewSet, basename="_networks")
 private_router.register(r"coins", CoinViewSet, basename="_coins")
@@ -63,15 +54,6 @@ private_router.register(r"transactions", TransactionViewSet, basename="_transact
 private_router.register(r"users", UsersViewSet, basename="_users")
 private_router.register(r"subscription-customers", SubscriptionCustomerViewSet, basename="_subscription_customers")
 private_router.register(r"hooks", HookViewSet, basename="_hooks")
-
-public_router.register(r"invoices", PublicInvoiceViewSet, basename="invoices")
-public_router.register(r"payments", PublicPaymentViewSet, basename="payments")
-public_router.register(r"donation-links", PublicDonationLinkViewSet, basename="donation_links")
-public_router.register(r"subscription-customers", PublicSubscriptionCustomerViewSet, basename="subscription_customers")
-public_router.register(r"pos-links", PublicPosLinkViewSet, basename="pos_links")
-if DEBUG:
-    public_router.register(r"data", PublicDataViewSet, basename="data")
-
 
 urlpatterns: list[URLPattern | URLResolver]
 urlpatterns = []
