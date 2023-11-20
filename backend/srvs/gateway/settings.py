@@ -152,7 +152,9 @@ REST_FRAMEWORK = {
     "DEFAULT_FILTER_BACKENDS": [
         "django_filters.rest_framework.DjangoFilterBackend",
     ],
-    "DEFAULT_PAGINATION_CLASS": ("rest_framework.pagination.LimitOffsetPagination"),
+    "DEFAULT_PAGINATION_CLASS": (
+        "rest_framework.pagination.LimitOffsetPagination",
+    ),
     "PAGE_SIZE": 10,
     "DEFAULT_THROTTLE_CLASSES": [
         "rest_framework.throttling.ScopedRateThrottle",
@@ -233,17 +235,20 @@ if not DEBUG:
         },
         {
             "NAME": (
-                "django.contrib.auth.password_validation." "MinimumLengthValidator"
+                "django.contrib.auth.password_validation."
+                "MinimumLengthValidator"
             ),
         },
         {
             "NAME": (
-                "django.contrib.auth.password_validation." "CommonPasswordValidator"
+                "django.contrib.auth.password_validation."
+                "CommonPasswordValidator"
             ),
         },
         {
             "NAME": (
-                "django.contrib.auth.password_validation." "NumericPasswordValidator"
+                "django.contrib.auth.password_validation."
+                "NumericPasswordValidator"
             ),
         },
     ]
@@ -283,7 +288,10 @@ API = {
     "MAX_NUM_SHOPS": env.int("MAX_NUM_SHOPS", 10),
     "OTP_REQUIRED": env.bool("OTP_REQUIRED", True),
     "IP_REQUIRED": env.bool("IP_REQUIRED", True),
-    "LIVE_COIN_WATCH_API_URL": env.str("LIVE_COIN_WATCH_API_URL", "https://api.livecoinwatch.com/"),
+    "LIVE_COIN_WATCH_API_URL": env.str(
+        "LIVE_COIN_WATCH_API_URL",
+        "https://api.livecoinwatch.com/",
+    ),
     "LIVE_COIN_WATCH_API_KEY": env.str("LIVE_COIN_WATCH_API_KEY"),
 }
 
