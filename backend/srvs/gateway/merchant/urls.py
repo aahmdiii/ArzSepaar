@@ -1,7 +1,7 @@
 from rest_framework.routers import BaseRouter
 from rest_framework_nested import routers
 
-from backend.srvs.binance_api import settings
+from backend.srvs.gateway import settings
 from backend.srvs.gateway.merchant.views import UserViewSet, SessionViewSet, ShopViewSet
 
 merchant_router: BaseRouter
@@ -9,7 +9,6 @@ merchant_router: BaseRouter
 if settings.DEBUG:
     merchant_router = routers.DefaultRouter()
 else:
-
     merchant_router = routers.SimpleRouter()
 
 merchant_router.register(r"profile", UserViewSet, basename="merchant_profile")
