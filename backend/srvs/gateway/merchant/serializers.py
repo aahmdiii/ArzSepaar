@@ -1,7 +1,6 @@
 import decimal
 
 from django.db import (
-    IntegrityError,
     transaction as db_transaction,
 )
 from django.shortcuts import get_object_or_404
@@ -29,7 +28,7 @@ from rest_framework.validators import UniqueValidator
 
 from backend.srvs.gateway.core.exceptions import (
     CurrencyDoesNotExist,
-    UserDoesNotExist,
+    UserDoesNotExist, DuplicateSubscriptionCustomerException,
 )
 from backend.srvs.gateway.core.models import (
     Conversion,
@@ -866,6 +865,17 @@ class SubscriptionSerializer(BaseSerializer):
 
     def update(self, instance, validated_data):
         customers = validated_data.pop("existing_customers", None)
+
+        currency_name = validated_data.pop("currency").pop("name")
+        try:
+            currency: Currency = Currency.objects.get(name=currency_name)
+        except Currency.DoesNotExist:
+            raise CurrencyDoesNotExist
+        validated_data["currency"] = currency
+
+        amount = validated_data.pop("standard_amount")
+        validated_data["amount"] = amount * 10 ** currency.coin.decimals
+
         subscription = super().update(instance, validated_data)
         if customers is None:
             return subscription
@@ -877,7 +887,7 @@ class SubscriptionSerializer(BaseSerializer):
                     email=customer["email"],
                     subscription=subscription,
                 )
-            except IntegrityError:
+            except DuplicateSubscriptionCustomerException:
                 SubscriptionCustomer.objects.filter(
                     email=customer["email"],
                     subscription=subscription,
