@@ -5,7 +5,7 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.core.exceptions import ValidationError
 
-from backend.srvs.gateway.api.models import ReferralLink
+from backend.srvs.gateway.core.models import ReferralLink
 
 
 class UserRegisterForm(UserCreationForm):

@@ -1,0 +1,3502 @@
+[
+  {
+    "model": "auth.group",
+    "pk": 1,
+    "fields": {
+      "name": "support",
+      "permissions": [
+        [
+          "add_block",
+          "core",
+          "block"
+        ],
+        [
+          "change_block",
+          "core",
+          "block"
+        ],
+        [
+          "delete_block",
+          "core",
+          "block"
+        ],
+        [
+          "view_block",
+          "core",
+          "block"
+        ],
+        [
+          "add_coin",
+          "core",
+          "coin"
+        ],
+        [
+          "change_coin",
+          "core",
+          "coin"
+        ],
+        [
+          "delete_coin",
+          "core",
+          "coin"
+        ],
+        [
+          "view_coin",
+          "core",
+          "coin"
+        ],
+        [
+          "add_conversion",
+          "core",
+          "conversion"
+        ],
+        [
+          "change_conversion",
+          "core",
+          "conversion"
+        ],
+        [
+          "delete_conversion",
+          "core",
+          "conversion"
+        ],
+        [
+          "view_conversion",
+          "core",
+          "conversion"
+        ],
+        [
+          "add_currency",
+          "core",
+          "currency"
+        ],
+        [
+          "change_currency",
+          "core",
+          "currency"
+        ],
+        [
+          "delete_currency",
+          "core",
+          "currency"
+        ],
+        [
+          "view_currency",
+          "core",
+          "currency"
+        ],
+        [
+          "add_donationlink",
+          "core",
+          "donationlink"
+        ],
+        [
+          "change_donationlink",
+          "core",
+          "donationlink"
+        ],
+        [
+          "delete_donationlink",
+          "core",
+          "donationlink"
+        ],
+        [
+          "view_donationlink",
+          "core",
+          "donationlink"
+        ],
+        [
+          "add_hook",
+          "core",
+          "hook"
+        ],
+        [
+          "change_hook",
+          "core",
+          "hook"
+        ],
+        [
+          "delete_hook",
+          "core",
+          "hook"
+        ],
+        [
+          "view_hook",
+          "core",
+          "hook"
+        ],
+        [
+          "add_internaltransaction",
+          "core",
+          "internaltransaction"
+        ],
+        [
+          "change_internaltransaction",
+          "core",
+          "internaltransaction"
+        ],
+        [
+          "delete_internaltransaction",
+          "core",
+          "internaltransaction"
+        ],
+        [
+          "view_internaltransaction",
+          "core",
+          "internaltransaction"
+        ],
+        [
+          "add_invoice",
+          "core",
+          "invoice"
+        ],
+        [
+          "change_invoice",
+          "core",
+          "invoice"
+        ],
+        [
+          "delete_invoice",
+          "core",
+          "invoice"
+        ],
+        [
+          "view_invoice",
+          "core",
+          "invoice"
+        ],
+        [
+          "add_masswithdrawal",
+          "core",
+          "masswithdrawal"
+        ],
+        [
+          "change_masswithdrawal",
+          "core",
+          "masswithdrawal"
+        ],
+        [
+          "delete_masswithdrawal",
+          "core",
+          "masswithdrawal"
+        ],
+        [
+          "view_masswithdrawal",
+          "core",
+          "masswithdrawal"
+        ],
+        [
+          "add_member",
+          "core",
+          "member"
+        ],
+        [
+          "change_member",
+          "core",
+          "member"
+        ],
+        [
+          "delete_member",
+          "core",
+          "member"
+        ],
+        [
+          "view_member",
+          "core",
+          "member"
+        ],
+        [
+          "add_network",
+          "core",
+          "network"
+        ],
+        [
+          "change_network",
+          "core",
+          "network"
+        ],
+        [
+          "delete_network",
+          "core",
+          "network"
+        ],
+        [
+          "view_network",
+          "core",
+          "network"
+        ],
+        [
+          "add_payment",
+          "core",
+          "payment"
+        ],
+        [
+          "change_payment",
+          "core",
+          "payment"
+        ],
+        [
+          "delete_payment",
+          "core",
+          "payment"
+        ],
+        [
+          "view_payment",
+          "core",
+          "payment"
+        ],
+        [
+          "add_poslink",
+          "core",
+          "poslink"
+        ],
+        [
+          "change_poslink",
+          "core",
+          "poslink"
+        ],
+        [
+          "delete_poslink",
+          "core",
+          "poslink"
+        ],
+        [
+          "view_poslink",
+          "core",
+          "poslink"
+        ],
+        [
+          "add_preliminarytransaction",
+          "core",
+          "preliminarytransaction"
+        ],
+        [
+          "change_preliminarytransaction",
+          "core",
+          "preliminarytransaction"
+        ],
+        [
+          "delete_preliminarytransaction",
+          "core",
+          "preliminarytransaction"
+        ],
+        [
+          "view_preliminarytransaction",
+          "core",
+          "preliminarytransaction"
+        ],
+        [
+          "add_referrallink",
+          "core",
+          "referrallink"
+        ],
+        [
+          "change_referrallink",
+          "core",
+          "referrallink"
+        ],
+        [
+          "delete_referrallink",
+          "core",
+          "referrallink"
+        ],
+        [
+          "view_referrallink",
+          "core",
+          "referrallink"
+        ],
+        [
+          "add_session",
+          "core",
+          "session"
+        ],
+        [
+          "change_session",
+          "core",
+          "session"
+        ],
+        [
+          "delete_session",
+          "core",
+          "session"
+        ],
+        [
+          "view_session",
+          "core",
+          "session"
+        ],
+        [
+          "add_shop",
+          "core",
+          "shop"
+        ],
+        [
+          "change_shop",
+          "core",
+          "shop"
+        ],
+        [
+          "delete_shop",
+          "core",
+          "shop"
+        ],
+        [
+          "view_shop",
+          "core",
+          "shop"
+        ],
+        [
+          "add_shopcurrency",
+          "core",
+          "shopcurrency"
+        ],
+        [
+          "change_shopcurrency",
+          "core",
+          "shopcurrency"
+        ],
+        [
+          "delete_shopcurrency",
+          "core",
+          "shopcurrency"
+        ],
+        [
+          "view_shopcurrency",
+          "core",
+          "shopcurrency"
+        ],
+        [
+          "add_shopip",
+          "core",
+          "shopip"
+        ],
+        [
+          "change_shopip",
+          "core",
+          "shopip"
+        ],
+        [
+          "delete_shopip",
+          "core",
+          "shopip"
+        ],
+        [
+          "view_shopip",
+          "core",
+          "shopip"
+        ],
+        [
+          "add_shoptoken",
+          "core",
+          "shoptoken"
+        ],
+        [
+          "change_shoptoken",
+          "core",
+          "shoptoken"
+        ],
+        [
+          "delete_shoptoken",
+          "core",
+          "shoptoken"
+        ],
+        [
+          "view_shoptoken",
+          "core",
+          "shoptoken"
+        ],
+        [
+          "add_shopwallet",
+          "core",
+          "shopwallet"
+        ],
+        [
+          "change_shopwallet",
+          "core",
+          "shopwallet"
+        ],
+        [
+          "delete_shopwallet",
+          "core",
+          "shopwallet"
+        ],
+        [
+          "view_shopwallet",
+          "core",
+          "shopwallet"
+        ],
+        [
+          "add_subscription",
+          "core",
+          "subscription"
+        ],
+        [
+          "change_subscription",
+          "core",
+          "subscription"
+        ],
+        [
+          "delete_subscription",
+          "core",
+          "subscription"
+        ],
+        [
+          "view_subscription",
+          "core",
+          "subscription"
+        ],
+        [
+          "add_subscriptioncustomer",
+          "core",
+          "subscriptioncustomer"
+        ],
+        [
+          "change_subscriptioncustomer",
+          "core",
+          "subscriptioncustomer"
+        ],
+        [
+          "delete_subscriptioncustomer",
+          "core",
+          "subscriptioncustomer"
+        ],
+        [
+          "view_subscriptioncustomer",
+          "core",
+          "subscriptioncustomer"
+        ],
+        [
+          "add_transaction",
+          "core",
+          "transaction"
+        ],
+        [
+          "change_transaction",
+          "core",
+          "transaction"
+        ],
+        [
+          "delete_transaction",
+          "core",
+          "transaction"
+        ],
+        [
+          "view_transaction",
+          "core",
+          "transaction"
+        ],
+        [
+          "add_transactionrequest",
+          "core",
+          "transactionrequest"
+        ],
+        [
+          "change_transactionrequest",
+          "core",
+          "transactionrequest"
+        ],
+        [
+          "delete_transactionrequest",
+          "core",
+          "transactionrequest"
+        ],
+        [
+          "view_transactionrequest",
+          "core",
+          "transactionrequest"
+        ],
+        [
+          "add_user",
+          "core",
+          "user"
+        ],
+        [
+          "change_user",
+          "core",
+          "user"
+        ],
+        [
+          "delete_user",
+          "core",
+          "user"
+        ],
+        [
+          "view_user",
+          "core",
+          "user"
+        ],
+        [
+          "add_wallet",
+          "core",
+          "wallet"
+        ],
+        [
+          "change_wallet",
+          "core",
+          "wallet"
+        ],
+        [
+          "delete_wallet",
+          "core",
+          "wallet"
+        ],
+        [
+          "view_wallet",
+          "core",
+          "wallet"
+        ],
+        [
+          "add_withdrawal",
+          "core",
+          "withdrawal"
+        ],
+        [
+          "change_withdrawal",
+          "core",
+          "withdrawal"
+        ],
+        [
+          "delete_withdrawal",
+          "core",
+          "withdrawal"
+        ],
+        [
+          "view_withdrawal",
+          "core",
+          "withdrawal"
+        ]
+      ]
+    }
+  },
+  {
+    "model": "core.user",
+    "pk": "0e0e3f5a-e8bf-4bda-9477-6c28b08de8fb",
+    "fields": {
+      "password": "pbkdf2_sha256$390000$2oKsT5BDbMYn4ioFWt2V7M$mN75wniCRCFnlw8gdW1a0xd5OJUOBv2kdJeaEd6hcio=",
+      "last_login": "2023-10-23T12:28:16.573Z",
+      "is_superuser": true,
+      "first_name": "",
+      "last_name": "",
+      "is_staff": true,
+      "is_active": true,
+      "date_joined": "2022-08-29T14:53:39.307Z",
+      "username": "admin@zion.ae",
+      "email": "admin@zion.ae",
+      "phone": "0",
+      "allowed_ip": null,
+      "company": "",
+      "referral_link": null,
+      "default_shop": null,
+      "kyc_created_at": null,
+      "kyc_pending_at": null,
+      "kyc_accepted_at": null,
+      "kyc_rejected_at": null,
+      "status": 1,
+      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "core.user",
+    "pk": "34292b32-3c8c-49fd-80a5-1c634d1259a4",
+    "fields": {
+      "password": "pbkdf2_sha256$600000$TtTu6mf9LdjK5aTMaJsfBa$sca4vu4wQ8/C4+ld8RSS3gljF24y/XshYt5JMDv05Oo=",
+      "last_login": "2023-07-10T06:26:57.453Z",
+      "is_superuser": false,
+      "first_name": "",
+      "last_name": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2022-08-29T15:04:21.845Z",
+      "username": "max@zion.ae",
+      "email": "max@zion.ae",
+      "default_shop": [
+        "eBay"
+      ],
+      "phone": "0",
+      "allowed_ip": null,
+      "company": "",
+      "referral_link": null,
+      "kyc_created_at": "2023-07-10T06:26:57.453Z",
+      "kyc_pending_at": "2023-07-11T06:26:57.453Z",
+      "kyc_accepted_at": "2023-07-12T06:26:57.453Z",
+      "kyc_rejected_at": null,
+      "status": 4,
+      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "core.user",
+    "pk": "36903982-1578-4da7-95cf-50698d852988",
+    "fields": {
+      "password": "pbkdf2_sha256$390000$Qsqlg3pVOCouMuOVXJkbyI$ltwTyFTyyk+14yI5ZpvPZ/CHLuml5194b08X/JeGeLQ=",
+      "last_login": null,
+      "is_superuser": false,
+      "first_name": "",
+      "last_name": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2022-08-29T15:04:54.659Z",
+      "username": "julia@zion.ae",
+      "email": "julia@zion.ae",
+      "phone": "0",
+      "allowed_ip": null,
+      "company": "",
+      "referral_link": null,
+      "default_shop": [
+        "Shopify"
+      ],
+      "kyc_created_at": null,
+      "kyc_pending_at": null,
+      "kyc_accepted_at": null,
+      "kyc_rejected_at": null,
+      "status": 1,
+      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "core.user",
+    "pk": "56b3a84a-7c7a-4686-97e0-f157ceaae66c",
+    "fields": {
+      "password": "pbkdf2_sha256$390000$gUrFz1Qv0dTlfjGCMkwvt1$fc9YTT9pzOaYoxo/BZXvJTy72q427y/jF+aR3R0qlaM=",
+      "last_login": null,
+      "is_superuser": false,
+      "first_name": "",
+      "last_name": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2022-08-29T15:01:34.390Z",
+      "username": "ali@zion.ae",
+      "email": "ali@zion.ae",
+      "phone": "0",
+      "allowed_ip": null,
+      "company": "",
+      "referral_link": null,
+      "default_shop": [
+        "Amazon"
+      ],
+      "kyc_created_at": null,
+      "kyc_pending_at": null,
+      "kyc_accepted_at": null,
+      "kyc_rejected_at": null,
+      "status": 1,
+      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "core.user",
+    "pk": "5b8fd07f-5ad0-4efb-a52b-7df966195bd1",
+    "fields": {
+      "password": "pbkdf2_sha256$390000$WCC5TefWtdE0sYU7fcbxGp$4EljxRnUwUIqRv7fOU4eDCDfVlVz7rjE2fkarcac1RM=",
+      "last_login": null,
+      "is_superuser": false,
+      "first_name": "",
+      "last_name": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2022-08-29T15:03:50.942Z",
+      "username": "vitaly@zion.ae",
+      "email": "vitaly@zion.ae",
+      "phone": "0",
+      "allowed_ip": null,
+      "company": "",
+      "referral_link": "12299177-c098-4ba7-bfd1-d9acb05b925c",
+      "default_shop": [
+        "Kroger"
+      ],
+      "kyc_created_at": null,
+      "kyc_pending_at": null,
+      "kyc_accepted_at": null,
+      "kyc_rejected_at": null,
+      "status": 1,
+      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c",
+      "groups": [
+        [
+          "support"
+        ]
+      ],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "core.user",
+    "pk": "6ed2e5c3-082a-4565-8767-cd12f0618171",
+    "fields": {
+      "password": "pbkdf2_sha256$390000$qBHeEs3u5GyUwLFu0Vw2UB$LFu/IOWdnWsQJNOOhSXqSrwicFMc03ZU7DhYY1OFOrw=",
+      "last_login": null,
+      "is_superuser": false,
+      "first_name": "",
+      "last_name": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2022-08-29T15:04:08.144Z",
+      "username": "milad@zion.ae",
+      "email": "milad@zion.ae",
+      "phone": "0",
+      "allowed_ip": null,
+      "company": "",
+      "referral_link": null,
+      "default_shop": [
+        "Mercari"
+      ],
+      "kyc_created_at": null,
+      "kyc_pending_at": null,
+      "kyc_accepted_at": null,
+      "kyc_rejected_at": null,
+      "status": 1,
+      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "core.user",
+    "pk": "71a77bbf-d8ae-4df5-9680-3ea3d9b328ad",
+    "fields": {
+      "password": "pbkdf2_sha256$390000$vTfZWjPxQ3FLw0kRQWKw2D$NWYQEzHMrQeJRc2xXF6NupbWDnSR/G6tjmfkqCP4bcg=",
+      "last_login": null,
+      "is_superuser": false,
+      "first_name": "",
+      "last_name": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2022-08-29T15:03:09.787Z",
+      "username": "georg@zion.ae",
+      "email": "georg@zion.ae",
+      "phone": "0",
+      "allowed_ip": null,
+      "company": "",
+      "referral_link": "1a8ea23e-50e2-4f3c-b934-5024dfde45f7",
+      "default_shop": [
+        "Google"
+      ],
+      "kyc_created_at": null,
+      "kyc_pending_at": null,
+      "kyc_accepted_at": null,
+      "kyc_rejected_at": null,
+      "status": 1,
+      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "core.user",
+    "pk": "8df2abd3-633f-4a23-bb13-be71562d656e",
+    "fields": {
+      "password": "pbkdf2_sha256$600000$yeRXJvfDYcIAzXYV1WBZIq$0MQMqvlv3lq07KqJpR+OM2zxvztOX1cpj0LcJp0L0go=",
+      "last_login": "2023-07-10T06:28:51.690Z",
+      "is_superuser": false,
+      "first_name": "John",
+      "last_name": "Smith",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2023-07-10T06:28:38.012Z",
+      "username": "john.smith@gmail.com",
+      "email": "john.smith@gmail.com",
+      "phone": "989122002021",
+      "allowed_ip": null,
+      "company": "",
+      "referral_link": "12299177-c098-4ba7-bfd1-d9acb05b925c",
+      "default_shop": [
+        "Adidas"
+      ],
+      "kyc_created_at": null,
+      "kyc_pending_at": null,
+      "kyc_accepted_at": null,
+      "kyc_rejected_at": null,
+      "status": 1,
+      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "core.user",
+    "pk": "bf44651e-6cc3-4b59-9158-7c056f5d317e",
+    "fields": {
+      "password": "pbkdf2_sha256$390000$MXRjsmqXdLIaydme20n7oe$7e/Ot9EFXw3qL6o+t+0xeinYfxVF1b5IBUGvPYPQ7Bk=",
+      "last_login": null,
+      "is_superuser": false,
+      "first_name": "",
+      "last_name": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2022-08-29T15:03:28.119Z",
+      "username": "pavel@zion.ae",
+      "email": "pavel@zion.ae",
+      "phone": "0",
+      "allowed_ip": null,
+      "company": "",
+      "referral_link": "382180ee-7e64-41c7-a52a-14e2e8df1c01",
+      "default_shop": [
+        "Walmart"
+      ],
+      "kyc_created_at": null,
+      "kyc_pending_at": null,
+      "kyc_accepted_at": null,
+      "kyc_rejected_at": null,
+      "status": 1,
+      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "core.shop",
+    "pk": "08a8c018-aa8a-47e2-8393-950abcd6895b",
+    "fields": {
+      "created_at": "2022-08-29T15:35:39.714Z",
+      "modified_at": "2022-08-29T15:35:39.714Z",
+      "name": "Kroger",
+      "owner": [
+        "vitaly@zion.ae"
+      ],
+      "active": true,
+      "webhook_url": "https://www.Kroger.com/wh/zion/",
+      "underpaid_threshold": "0.00",
+      "overpaid_threshold": "0.00",
+      "commission_rate": "0.01",
+      "auto_convert_currency": null,
+      "auto_convert": false
+    }
+  },
+  {
+    "model": "core.shop",
+    "pk": "0cb55502-7261-4d40-befe-db6ec370f9c8",
+    "fields": {
+      "created_at": "2022-08-29T15:34:20.876Z",
+      "modified_at": "2022-08-29T15:34:27.320Z",
+      "name": "Shopify",
+      "owner": [
+        "julia@zion.ae"
+      ],
+      "active": true,
+      "webhook_url": "https://www.Shopify.com/wh/zion/",
+      "underpaid_threshold": "0.00",
+      "overpaid_threshold": "0.00",
+      "commission_rate": "0.01",
+      "auto_convert_currency": null,
+      "auto_convert": false
+    }
+  },
+  {
+    "model": "core.shop",
+    "pk": "1f6aac0b-46aa-4dae-8025-8471400e566a",
+    "fields": {
+      "created_at": "2022-08-29T15:34:56.462Z",
+      "modified_at": "2022-08-29T15:34:56.462Z",
+      "name": "eBay",
+      "owner": [
+        "max@zion.ae"
+      ],
+      "active": true,
+      "webhook_url": "https://zion.ae/wh/zion/",
+      "underpaid_threshold": "0.00",
+      "overpaid_threshold": "0.00",
+      "commission_rate": "0.01",
+      "auto_convert_currency": null,
+      "auto_convert": false
+    }
+  },
+  {
+    "model": "core.shop",
+    "pk": "4c0bcc53-53fb-4425-8678-dc24be2ad157",
+    "fields": {
+      "created_at": "2022-08-29T15:35:11.304Z",
+      "modified_at": "2022-08-29T15:35:11.304Z",
+      "name": "Mercari",
+      "owner": [
+        "milad@zion.ae"
+      ],
+      "active": true,
+      "webhook_url": "https://www.Mercari.com/wh/zion/",
+      "underpaid_threshold": "0.00",
+      "overpaid_threshold": "0.00",
+      "commission_rate": "0.01",
+      "auto_convert_currency": null,
+      "auto_convert": false
+    }
+  },
+  {
+    "model": "core.shop",
+    "pk": "55dc01dd-9f5b-4639-ad35-3b4ba0a625a5",
+    "fields": {
+      "created_at": "2022-08-29T15:33:58.256Z",
+      "modified_at": "2022-08-29T15:33:58.256Z",
+      "name": "Amazon",
+      "owner": [
+        "ali@zion.ae"
+      ],
+      "active": true,
+      "webhook_url": "https://www.Amazon.com/wh/zion/",
+      "underpaid_threshold": "0.00",
+      "overpaid_threshold": "0.00",
+      "commission_rate": "0.01",
+      "auto_convert_currency": null,
+      "auto_convert": false
+    }
+  },
+  {
+    "model": "core.shop",
+    "pk": "5d8e4647-a905-4934-a639-9393e3cb71eb",
+    "fields": {
+      "created_at": "2022-08-29T15:34:09.576Z",
+      "modified_at": "2022-08-29T15:34:09.576Z",
+      "name": "Google",
+      "owner": [
+        "georg@zion.ae"
+      ],
+      "active": true,
+      "webhook_url": "https://www.Google.com/wh/zion/",
+      "underpaid_threshold": "0.00",
+      "overpaid_threshold": "0.00",
+      "commission_rate": "0.01",
+      "auto_convert_currency": null,
+      "auto_convert": false
+    }
+  },
+  {
+    "model": "core.shop",
+    "pk": "bebbc786-2c77-416e-ae63-e358ee1451f6",
+    "fields": {
+      "created_at": "2023-07-10T06:28:39.037Z",
+      "modified_at": "2023-07-10T06:28:39.056Z",
+      "name": "Adidas",
+      "owner": [
+        "john.smith@gmail.com"
+      ],
+      "active": true,
+      "webhook_url": null,
+      "underpaid_threshold": "0.00",
+      "overpaid_threshold": "0.00",
+      "commission_rate": "0.01",
+      "auto_convert_currency": null,
+      "auto_convert": false
+    }
+  },
+  {
+    "model": "core.shop",
+    "pk": "d4a91df3-c834-4061-a9a2-d85bdbc9a3f1",
+    "fields": {
+      "created_at": "2022-08-29T15:36:06.318Z",
+      "modified_at": "2022-08-29T15:36:06.318Z",
+      "name": "Meijer",
+      "owner": [
+        "ali@zion.ae"
+      ],
+      "active": true,
+      "webhook_url": "https://www.Meijer.com/wh/zion/",
+      "underpaid_threshold": "0.00",
+      "overpaid_threshold": "0.00",
+      "commission_rate": "0.01",
+      "auto_convert_currency": null,
+      "auto_convert": false
+    }
+  },
+  {
+    "model": "core.shop",
+    "pk": "da03001e-f863-4fca-8afb-9ddc3717a39c",
+    "fields": {
+      "created_at": "2023-07-23T07:41:16.382Z",
+      "modified_at": "2023-07-23T07:41:16.383Z",
+      "name": "Netflix",
+      "owner": [
+        "max@zion.ae"
+      ],
+      "active": true,
+      "webhook_url": "https://zion.ae/wh/zion/",
+      "underpaid_threshold": "0.00",
+      "overpaid_threshold": "0.00",
+      "commission_rate": "0.01",
+      "auto_convert_currency": null,
+      "auto_convert": false
+    }
+  },
+  {
+    "model": "core.shop",
+    "pk": "ee3f736c-daba-476d-9756-d73a94730f01",
+    "fields": {
+      "created_at": "2022-08-29T15:35:27.634Z",
+      "modified_at": "2022-08-29T15:35:27.634Z",
+      "name": "Walmart",
+      "owner": [
+        "pavel@zion.ae"
+      ],
+      "active": true,
+      "webhook_url": "https://www.walmart.com/wh/zion/",
+      "underpaid_threshold": "0.00",
+      "overpaid_threshold": "0.00",
+      "commission_rate": "0.01",
+      "auto_convert_currency": null,
+      "auto_convert": false
+    }
+  },
+  {
+    "model": "core.referrallink",
+    "pk": "12299177-c098-4ba7-bfd1-d9acb05b925c",
+    "fields": {
+      "created_at": "2023-07-10T06:27:28.259Z",
+      "modified_at": "2023-07-10T06:28:12.368Z",
+      "name": "telegram",
+      "page": 2,
+      "shop": [
+        "eBay"
+      ],
+      "slug": "my-link",
+      "default": false,
+      "visited_count": 1,
+      "is_deleted": false
+    }
+  },
+  {
+    "model": "core.referrallink",
+    "pk": "1a8ea23e-50e2-4f3c-b934-5024dfde45f7",
+    "fields": {
+      "created_at": "2023-07-10T07:44:16.601Z",
+      "modified_at": "2023-07-10T07:44:16.602Z",
+      "name": "telegram",
+      "page": 2,
+      "shop": [
+        "Walmart"
+      ],
+      "slug": "my-link3",
+      "default": false,
+      "visited_count": 0,
+      "is_deleted": false
+    }
+  },
+  {
+    "model": "core.referrallink",
+    "pk": "382180ee-7e64-41c7-a52a-14e2e8df1c01",
+    "fields": {
+      "created_at": "2023-07-10T07:44:16.601Z",
+      "modified_at": "2023-07-10T07:44:16.602Z",
+      "name": "Advertisement",
+      "page": 2,
+      "shop": [
+        "Adidas"
+      ],
+      "slug": "my-link2",
+      "default": false,
+      "visited_count": 0,
+      "is_deleted": false
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "023ce406-f42b-4682-9be2-1ec4aed098fb",
+    "fields": {
+      "created_at": "2023-05-25T08:32:26.509Z",
+      "modified_at": "2023-05-25T08:32:26.509Z",
+      "shop": [
+        "Walmart"
+      ],
+      "currency": [
+        "LTC"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "05108312-1760-4c04-8d98-19df22dfe39e",
+    "fields": {
+      "created_at": "2023-05-25T08:32:45.378Z",
+      "modified_at": "2023-05-25T08:32:45.378Z",
+      "shop": [
+        "Kroger"
+      ],
+      "currency": [
+        "BUSDBEP20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "067c00ac-518a-48f8-848c-6c290ecdc3a7",
+    "fields": {
+      "created_at": "2023-05-25T08:32:31.977Z",
+      "modified_at": "2023-05-25T08:32:31.977Z",
+      "shop": [
+        "Google"
+      ],
+      "currency": [
+        "DASH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "0a0f0dd9-c4ac-434e-a650-f70eacb76c79",
+    "fields": {
+      "created_at": "2023-05-25T08:32:38.322Z",
+      "modified_at": "2023-05-25T08:32:38.322Z",
+      "shop": [
+        "Mercari"
+      ],
+      "currency": [
+        "LTC"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "12565fa5-a068-43a2-9c26-3818b2e4abd0",
+    "fields": {
+      "created_at": "2023-05-25T08:32:51.223Z",
+      "modified_at": "2023-05-25T08:32:51.223Z",
+      "shop": [
+        "Amazon"
+      ],
+      "currency": [
+        "BCH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "13c4c42e-b4bd-4fe0-9c58-e0ec810e5027",
+    "fields": {
+      "created_at": "2023-05-25T08:32:53.851Z",
+      "modified_at": "2023-05-25T08:32:53.851Z",
+      "shop": [
+        "Meijer"
+      ],
+      "currency": [
+        "DOGE"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "161e6376-c6b5-459d-be5b-74cce7bf0c56",
+    "fields": {
+      "created_at": "2023-05-25T08:32:53.030Z",
+      "modified_at": "2023-05-25T08:32:53.030Z",
+      "shop": [
+        "Meijer"
+      ],
+      "currency": [
+        "BNB"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "163b3cc0-4197-40e4-b120-03cf68e2a177",
+    "fields": {
+      "created_at": "2023-05-25T08:32:39.831Z",
+      "modified_at": "2023-05-25T08:32:39.831Z",
+      "shop": [
+        "Mercari"
+      ],
+      "currency": [
+        "DASH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "16620922-4a1a-4f9e-be69-71891123ce54",
+    "fields": {
+      "created_at": "2023-07-10T06:28:39.045Z",
+      "modified_at": "2023-07-10T06:28:39.045Z",
+      "shop": [
+        "Adidas"
+      ],
+      "currency": [
+        "BUSDBEP20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "16b1c1dd-49ae-4b5e-b68d-cab0a5489d45",
+    "fields": {
+      "created_at": "2023-05-25T08:32:33.320Z",
+      "modified_at": "2023-05-25T08:32:33.320Z",
+      "shop": [
+        "eBay"
+      ],
+      "currency": [
+        "BNB"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "16d16724-800f-4d89-8cd0-c9f0148f1146",
+    "fields": {
+      "created_at": "2023-05-25T08:32:37.845Z",
+      "modified_at": "2023-05-25T08:32:37.845Z",
+      "shop": [
+        "Mercari"
+      ],
+      "currency": [
+        "XRP"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "1969ea80-f250-4432-b21a-d98ea231dc50",
+    "fields": {
+      "created_at": "2023-07-10T06:28:39.045Z",
+      "modified_at": "2023-07-10T06:28:39.045Z",
+      "shop": [
+        "Adidas"
+      ],
+      "currency": [
+        "BNB"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "1efcded2-f84f-4f55-9798-f256f3e34624",
+    "fields": {
+      "created_at": "2023-05-25T08:32:31.433Z",
+      "modified_at": "2023-05-25T08:32:31.433Z",
+      "shop": [
+        "Google"
+      ],
+      "currency": [
+        "BCH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "1fa715a3-2276-448f-9f23-5c4bdbb032d1",
+    "fields": {
+      "created_at": "2023-05-25T08:32:35.761Z",
+      "modified_at": "2023-05-25T08:32:35.761Z",
+      "shop": [
+        "eBay"
+      ],
+      "currency": [
+        "ZEC"
+      ],
+      "active": false,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "20610ffb-f5f5-4eee-85d7-3c3f2f69e0f0",
+    "fields": {
+      "created_at": "2023-05-25T08:32:49.871Z",
+      "modified_at": "2023-05-25T08:32:49.871Z",
+      "shop": [
+        "Amazon"
+      ],
+      "currency": [
+        "DOGE"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "2089b9db-ce8e-4c74-a17d-887a41b5a824",
+    "fields": {
+      "created_at": "2023-05-25T08:32:29.015Z",
+      "modified_at": "2023-05-25T08:32:29.015Z",
+      "shop": [
+        "Google"
+      ],
+      "currency": [
+        "USDCERC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "214b5502-45f0-4c75-8883-7d823c3cb7d4",
+    "fields": {
+      "created_at": "2023-05-25T08:32:40.166Z",
+      "modified_at": "2023-05-25T08:32:40.166Z",
+      "shop": [
+        "Shopify"
+      ],
+      "currency": [
+        "BTC"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "21d8562c-bd5c-4804-82fd-919bcfe7461c",
+    "fields": {
+      "created_at": "2023-07-10T06:28:39.048Z",
+      "modified_at": "2023-07-10T06:28:39.049Z",
+      "shop": [
+        "Adidas"
+      ],
+      "currency": [
+        "USDTTRC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "21fdc3a8-5354-4f41-be49-50b6049af487",
+    "fields": {
+      "created_at": "2023-05-25T08:32:30.624Z",
+      "modified_at": "2023-05-25T08:32:30.624Z",
+      "shop": [
+        "Google"
+      ],
+      "currency": [
+        "TRX"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "229eb8d2-afbd-4b01-ae18-04852dffb1f3",
+    "fields": {
+      "created_at": "2023-07-10T06:28:39.044Z",
+      "modified_at": "2023-07-10T06:28:39.044Z",
+      "shop": [
+        "Adidas"
+      ],
+      "currency": [
+        "USDCERC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "2552b912-1bf1-4cf9-8541-5218f9bbf29e",
+    "fields": {
+      "created_at": "2023-07-10T06:28:39.047Z",
+      "modified_at": "2023-07-10T06:28:39.047Z",
+      "shop": [
+        "Adidas"
+      ],
+      "currency": [
+        "DOGE"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "26e2d049-4a9f-4623-9dba-132e05633199",
+    "fields": {
+      "created_at": "2023-05-25T08:32:25.477Z",
+      "modified_at": "2023-05-25T08:32:25.477Z",
+      "shop": [
+        "Walmart"
+      ],
+      "currency": [
+        "BNB"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "275d9294-1ad7-43d2-bcd1-0a14b73b580a",
+    "fields": {
+      "created_at": "2023-05-25T08:32:25.998Z",
+      "modified_at": "2023-05-25T08:32:25.998Z",
+      "shop": [
+        "Walmart"
+      ],
+      "currency": [
+        "XRP"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "2c491979-c6fd-4695-9eb7-0bb4a621a183",
+    "fields": {
+      "created_at": "2023-05-25T08:32:28.527Z",
+      "modified_at": "2023-05-25T08:32:28.527Z",
+      "shop": [
+        "Google"
+      ],
+      "currency": [
+        "ETH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "2e9030eb-b020-4a23-9377-eca4ddcdf107",
+    "fields": {
+      "created_at": "2023-05-25T08:32:51.734Z",
+      "modified_at": "2023-05-25T08:32:51.734Z",
+      "shop": [
+        "Amazon"
+      ],
+      "currency": [
+        "DASH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "32572c8d-d96a-4ec9-b47c-bfe746003412",
+    "fields": {
+      "created_at": "2023-05-25T08:32:38.799Z",
+      "modified_at": "2023-05-25T08:32:38.799Z",
+      "shop": [
+        "Mercari"
+      ],
+      "currency": [
+        "USDTTRC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "32619c9d-3b2d-4965-a995-f20c921ca088",
+    "fields": {
+      "created_at": "2023-05-25T08:32:42.293Z",
+      "modified_at": "2023-05-25T08:32:42.293Z",
+      "shop": [
+        "Shopify"
+      ],
+      "currency": [
+        "LTC"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "364287b7-bacb-4fb5-996d-e460fb5f4cd3",
+    "fields": {
+      "created_at": "2023-05-25T08:32:47.263Z",
+      "modified_at": "2023-05-25T08:32:47.263Z",
+      "shop": [
+        "Kroger"
+      ],
+      "currency": [
+        "BCH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "36e5dbe3-72e4-46ad-a250-0a150581dcdf",
+    "fields": {
+      "created_at": "2023-05-25T08:32:36.582Z",
+      "modified_at": "2023-05-25T08:32:36.582Z",
+      "shop": [
+        "Mercari"
+      ],
+      "currency": [
+        "ETH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "37f11e4f-858f-4009-8ddc-469ef3473807",
+    "fields": {
+      "created_at": "2023-05-25T08:32:25.211Z",
+      "modified_at": "2023-05-25T08:32:25.211Z",
+      "shop": [
+        "Walmart"
+      ],
+      "currency": [
+        "USDCERC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "38a1b337-b94a-476a-a0ab-0fd8dd12985e",
+    "fields": {
+      "created_at": "2023-05-25T08:32:41.794Z",
+      "modified_at": "2023-05-25T08:32:41.794Z",
+      "shop": [
+        "Shopify"
+      ],
+      "currency": [
+        "XRP"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "397da9bc-5495-4916-bc1d-cdf17a3ede5d",
+    "fields": {
+      "created_at": "2023-05-25T08:32:55.715Z",
+      "modified_at": "2023-05-25T08:32:55.715Z",
+      "shop": [
+        "Meijer"
+      ],
+      "currency": [
+        "DASH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "3af48edd-3e5a-465e-a945-fae1d2eea236",
+    "fields": {
+      "created_at": "2023-05-25T08:32:44.357Z",
+      "modified_at": "2023-05-25T08:32:44.357Z",
+      "shop": [
+        "Kroger"
+      ],
+      "currency": [
+        "ETH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "3cdde2fc-4196-4d21-b3b1-b89fd0bfbdaf",
+    "fields": {
+      "created_at": "2023-05-25T08:32:48.816Z",
+      "modified_at": "2023-05-25T08:32:48.817Z",
+      "shop": [
+        "Amazon"
+      ],
+      "currency": [
+        "USDCERC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "41869a52-5645-4943-aa5b-c2b26f524a1a",
+    "fields": {
+      "created_at": "2023-05-25T08:32:49.349Z",
+      "modified_at": "2023-05-25T08:32:49.349Z",
+      "shop": [
+        "Amazon"
+      ],
+      "currency": [
+        "BUSDBEP20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "42d03c9b-1fae-4f78-b4cc-63f705a1e619",
+    "fields": {
+      "created_at": "2023-05-25T08:32:28.263Z",
+      "modified_at": "2023-05-25T08:32:28.263Z",
+      "shop": [
+        "Google"
+      ],
+      "currency": [
+        "BTC"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "447e4184-5c6c-4df8-bb30-cd73df44ed77",
+    "fields": {
+      "created_at": "2023-05-25T08:32:32.777Z",
+      "modified_at": "2023-05-25T08:32:32.777Z",
+      "shop": [
+        "eBay"
+      ],
+      "currency": [
+        "USDTERC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "44fa248b-7f2a-4927-854b-952ff81aa7d9",
+    "fields": {
+      "created_at": "2023-07-10T06:28:39.043Z",
+      "modified_at": "2023-07-10T06:28:39.043Z",
+      "shop": [
+        "Adidas"
+      ],
+      "currency": [
+        "USDTERC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "45845ea4-15d4-4c6a-a65a-620de85fb1e3",
+    "fields": {
+      "created_at": "2023-05-25T08:32:54.099Z",
+      "modified_at": "2023-05-25T08:32:54.099Z",
+      "shop": [
+        "Meijer"
+      ],
+      "currency": [
+        "LTC"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "4fe8f22e-f7cf-48f7-86e6-c3db9a6bc500",
+    "fields": {
+      "created_at": "2023-05-25T08:32:37.080Z",
+      "modified_at": "2023-05-25T08:32:37.080Z",
+      "shop": [
+        "Mercari"
+      ],
+      "currency": [
+        "USDCERC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "505e0ea6-9808-4e5e-bfb0-01e21519cc4a",
+    "fields": {
+      "created_at": "2023-05-25T08:32:55.463Z",
+      "modified_at": "2023-05-25T08:32:55.463Z",
+      "shop": [
+        "Meijer"
+      ],
+      "currency": [
+        "ZEC"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "55bb2f01-272f-4494-9d18-a5f747543212",
+    "fields": {
+      "created_at": "2023-05-25T08:32:34.695Z",
+      "modified_at": "2023-05-25T08:32:34.695Z",
+      "shop": [
+        "eBay"
+      ],
+      "currency": [
+        "TRX"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "574b33ba-638c-4cb7-a4bb-2078ccb25ffa",
+    "fields": {
+      "created_at": "2023-05-25T08:32:51.478Z",
+      "modified_at": "2023-05-25T08:32:51.478Z",
+      "shop": [
+        "Amazon"
+      ],
+      "currency": [
+        "ZEC"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "596a9e2c-17ca-417c-9490-75066334afd1",
+    "fields": {
+      "created_at": "2023-05-25T08:32:43.325Z",
+      "modified_at": "2023-05-25T08:32:43.325Z",
+      "shop": [
+        "Shopify"
+      ],
+      "currency": [
+        "BCH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "59706c42-4a6d-4134-903e-2b4ec44c7a59",
+    "fields": {
+      "created_at": "2023-05-25T08:32:34.130Z",
+      "modified_at": "2023-05-25T08:32:34.130Z",
+      "shop": [
+        "eBay"
+      ],
+      "currency": [
+        "DOGE"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "5b75ace8-5d58-415a-8af2-4de9e6dea746",
+    "fields": {
+      "created_at": "2023-05-25T08:32:30.080Z",
+      "modified_at": "2023-05-25T08:32:30.080Z",
+      "shop": [
+        "Google"
+      ],
+      "currency": [
+        "DOGE"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "60b53942-b5a4-42d5-abff-92b1c7048363",
+    "fields": {
+      "created_at": "2023-05-25T08:32:39.298Z",
+      "modified_at": "2023-05-25T08:32:39.298Z",
+      "shop": [
+        "Mercari"
+      ],
+      "currency": [
+        "BCH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "612eff57-0ed0-40eb-8b42-2d94ac80fc84",
+    "fields": {
+      "created_at": "2023-05-25T08:32:26.254Z",
+      "modified_at": "2023-05-25T08:32:26.254Z",
+      "shop": [
+        "Walmart"
+      ],
+      "currency": [
+        "DOGE"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "6317efd2-6f8f-4180-91cd-d8ac5ad3c215",
+    "fields": {
+      "created_at": "2023-05-25T08:32:28.006Z",
+      "modified_at": "2023-05-25T08:32:28.006Z",
+      "shop": [
+        "Walmart"
+      ],
+      "currency": [
+        "DASH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "694bebaf-fdcd-4a5d-a2e7-0bc9d507afba",
+    "fields": {
+      "created_at": "2023-05-25T08:32:48.285Z",
+      "modified_at": "2023-05-25T08:32:48.285Z",
+      "shop": [
+        "Amazon"
+      ],
+      "currency": [
+        "ETH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "6a232220-d15a-4fe6-908f-f8d4b28680a4",
+    "fields": {
+      "created_at": "2023-05-25T08:32:52.512Z",
+      "modified_at": "2023-05-25T08:32:52.512Z",
+      "shop": [
+        "Meijer"
+      ],
+      "currency": [
+        "USDTERC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "70e17d86-a05c-4ca9-9a5e-18e12d73e0fd",
+    "fields": {
+      "created_at": "2023-05-25T08:32:27.008Z",
+      "modified_at": "2023-05-25T08:32:27.008Z",
+      "shop": [
+        "Walmart"
+      ],
+      "currency": [
+        "USDTTRC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "742c9372-1412-4bdb-86f0-9f85c96fd49e",
+    "fields": {
+      "created_at": "2023-05-25T08:32:31.700Z",
+      "modified_at": "2023-05-25T08:32:31.700Z",
+      "shop": [
+        "Google"
+      ],
+      "currency": [
+        "ZEC"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "746423f9-3cac-4624-99cd-39c78b989f0d",
+    "fields": {
+      "created_at": "2023-05-25T08:32:38.566Z",
+      "modified_at": "2023-05-25T08:32:38.566Z",
+      "shop": [
+        "Mercari"
+      ],
+      "currency": [
+        "TRX"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "7a5ffa13-14b1-47d2-ba2f-3f1bc072407f",
+    "fields": {
+      "created_at": "2023-05-25T08:32:55.175Z",
+      "modified_at": "2023-05-25T08:32:55.175Z",
+      "shop": [
+        "Meijer"
+      ],
+      "currency": [
+        "BCH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "85503757-d50e-49f1-bf76-9974f08862a5",
+    "fields": {
+      "created_at": "2023-07-10T06:28:39.050Z",
+      "modified_at": "2023-07-10T06:28:39.050Z",
+      "shop": [
+        "Adidas"
+      ],
+      "currency": [
+        "ZEC"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "86187714-8fa1-4b2a-bbf7-634cfc061017",
+    "fields": {
+      "created_at": "2023-05-25T08:32:43.835Z",
+      "modified_at": "2023-05-25T08:32:43.835Z",
+      "shop": [
+        "Shopify"
+      ],
+      "currency": [
+        "DASH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "89bd9b44-8d5f-45aa-8251-9805b75696c0",
+    "fields": {
+      "created_at": "2023-05-25T08:32:29.814Z",
+      "modified_at": "2023-05-25T08:32:29.814Z",
+      "shop": [
+        "Google"
+      ],
+      "currency": [
+        "XRP"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "8ac31d3f-3cf9-46cc-9129-63da361b44df",
+    "fields": {
+      "created_at": "2023-05-25T08:32:24.406Z",
+      "modified_at": "2023-05-25T08:32:24.406Z",
+      "shop": [
+        "Walmart"
+      ],
+      "currency": [
+        "BTC"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "8ad7c504-219b-47c7-b47d-b89de322fd28",
+    "fields": {
+      "created_at": "2023-05-25T08:32:29.570Z",
+      "modified_at": "2023-05-25T08:32:29.570Z",
+      "shop": [
+        "Google"
+      ],
+      "currency": [
+        "BUSDBEP20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "8b48d227-3029-4cd4-9d1e-50c89a83f713",
+    "fields": {
+      "created_at": "2023-05-25T08:32:24.679Z",
+      "modified_at": "2023-05-25T08:32:24.679Z",
+      "shop": [
+        "Walmart"
+      ],
+      "currency": [
+        "ETH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "8cf338c1-4ce0-4733-9c99-1932abc47923",
+    "fields": {
+      "created_at": "2023-05-25T08:32:44.103Z",
+      "modified_at": "2023-05-25T08:32:44.103Z",
+      "shop": [
+        "Kroger"
+      ],
+      "currency": [
+        "BTC"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "8fa50cba-365a-4927-8907-00894008e03a",
+    "fields": {
+      "created_at": "2023-05-25T08:32:41.207Z",
+      "modified_at": "2023-05-25T08:32:41.207Z",
+      "shop": [
+        "Shopify"
+      ],
+      "currency": [
+        "BNB"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "92679bc4-a7e6-47be-a956-77e0afc387d0",
+    "fields": {
+      "created_at": "2023-07-10T06:28:39.046Z",
+      "modified_at": "2023-07-10T06:28:39.046Z",
+      "shop": [
+        "Adidas"
+      ],
+      "currency": [
+        "XRP"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "92916cbd-8761-4086-b940-645654dc07b3",
+    "fields": {
+      "created_at": "2023-05-25T08:32:39.566Z",
+      "modified_at": "2023-05-25T08:32:39.566Z",
+      "shop": [
+        "Mercari"
+      ],
+      "currency": [
+        "ZEC"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "947b2690-5322-4f39-90ea-24ac7542d68e",
+    "fields": {
+      "created_at": "2023-05-25T08:32:46.211Z",
+      "modified_at": "2023-05-25T08:32:46.211Z",
+      "shop": [
+        "Kroger"
+      ],
+      "currency": [
+        "LTC"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "96b0f400-1698-4a4b-8c48-f68e1e3f6c27",
+    "fields": {
+      "created_at": "2023-05-25T08:32:42.803Z",
+      "modified_at": "2023-05-25T08:32:42.803Z",
+      "shop": [
+        "Shopify"
+      ],
+      "currency": [
+        "USDTTRC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "975fce65-8a92-48de-821a-8e5657f9fd77",
+    "fields": {
+      "created_at": "2023-05-25T08:32:52.265Z",
+      "modified_at": "2023-05-25T08:32:52.265Z",
+      "shop": [
+        "Meijer"
+      ],
+      "currency": [
+        "ETH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "97d6cfb7-22ab-4e96-bb1a-394375e73649",
+    "fields": {
+      "created_at": "2023-05-25T08:32:29.293Z",
+      "modified_at": "2023-05-25T08:32:29.293Z",
+      "shop": [
+        "Google"
+      ],
+      "currency": [
+        "BNB"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "992045b4-4035-4af7-9c21-d64ce88d901b",
+    "fields": {
+      "created_at": "2023-05-25T08:32:50.658Z",
+      "modified_at": "2023-05-25T08:32:50.658Z",
+      "shop": [
+        "Amazon"
+      ],
+      "currency": [
+        "USDTTRC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "9a2e9800-a710-401c-b022-a9cce66650c6",
+    "fields": {
+      "created_at": "2023-05-25T08:32:47.530Z",
+      "modified_at": "2023-05-25T08:32:47.530Z",
+      "shop": [
+        "Kroger"
+      ],
+      "currency": [
+        "ZEC"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "9c840605-ed78-48bc-984a-88c2c034ab96",
+    "fields": {
+      "created_at": "2023-05-25T08:32:42.039Z",
+      "modified_at": "2023-05-25T08:32:42.039Z",
+      "shop": [
+        "Shopify"
+      ],
+      "currency": [
+        "DOGE"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "9cbad4af-0667-4a7a-8724-cffef49cf5f3",
+    "fields": {
+      "created_at": "2023-05-25T08:32:30.358Z",
+      "modified_at": "2023-05-25T08:32:30.358Z",
+      "shop": [
+        "Google"
+      ],
+      "currency": [
+        "LTC"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "9efe65c9-7081-4b23-b07e-b05c771ad512",
+    "fields": {
+      "created_at": "2023-05-25T08:32:36.826Z",
+      "modified_at": "2023-05-25T08:32:36.826Z",
+      "shop": [
+        "Mercari"
+      ],
+      "currency": [
+        "USDTERC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "a2aeb09c-823a-431c-8a2f-96f4cf44ed5c",
+    "fields": {
+      "created_at": "2023-05-25T08:32:27.751Z",
+      "modified_at": "2023-05-25T08:32:27.751Z",
+      "shop": [
+        "Walmart"
+      ],
+      "currency": [
+        "ZEC"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "a454958c-609a-4921-8bf5-ef081eb68cf5",
+    "fields": {
+      "created_at": "2023-05-25T08:32:46.731Z",
+      "modified_at": "2023-05-25T08:32:46.731Z",
+      "shop": [
+        "Kroger"
+      ],
+      "currency": [
+        "USDTTRC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "a5afae70-2c3a-4e94-aa6f-c989d8d1f1fb",
+    "fields": {
+      "created_at": "2023-07-10T06:28:39.042Z",
+      "modified_at": "2023-07-10T06:28:39.043Z",
+      "shop": [
+        "Adidas"
+      ],
+      "currency": [
+        "ETH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "ad31e10d-9d3b-4ea7-99e0-52b340d15303",
+    "fields": {
+      "created_at": "2023-05-25T08:32:33.032Z",
+      "modified_at": "2023-05-25T08:32:33.032Z",
+      "shop": [
+        "eBay"
+      ],
+      "currency": [
+        "USDCERC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "aeb4fc10-d78c-4e70-b4e7-ede6f0dd4ba8",
+    "fields": {
+      "created_at": "2023-05-25T08:32:48.042Z",
+      "modified_at": "2023-05-25T08:32:48.042Z",
+      "shop": [
+        "Amazon"
+      ],
+      "currency": [
+        "BTC"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "b07f046e-068c-4c91-a76a-9ecad2e465eb",
+    "fields": {
+      "created_at": "2023-05-25T08:32:26.764Z",
+      "modified_at": "2023-05-25T08:32:26.764Z",
+      "shop": [
+        "Walmart"
+      ],
+      "currency": [
+        "TRX"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "b2643130-d060-4e91-9a4a-7a9e99f44d9e",
+    "fields": {
+      "created_at": "2023-05-25T08:32:40.442Z",
+      "modified_at": "2023-05-25T08:32:40.442Z",
+      "shop": [
+        "Shopify"
+      ],
+      "currency": [
+        "ETH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "b3edd357-7c84-4617-998a-5636b2d20461",
+    "fields": {
+      "created_at": "2023-05-25T08:32:35.505Z",
+      "modified_at": "2023-05-25T08:32:35.505Z",
+      "shop": [
+        "eBay"
+      ],
+      "currency": [
+        "BCH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "b7c00a9f-c387-43e7-b38a-c61d6b2769a4",
+    "fields": {
+      "created_at": "2023-05-25T08:32:50.159Z",
+      "modified_at": "2023-05-25T08:32:50.159Z",
+      "shop": [
+        "Amazon"
+      ],
+      "currency": [
+        "LTC"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "b8ae0fdd-637c-4cb7-8848-8d156e412be3",
+    "fields": {
+      "created_at": "2023-05-25T08:32:40.674Z",
+      "modified_at": "2023-05-25T08:32:40.674Z",
+      "shop": [
+        "Shopify"
+      ],
+      "currency": [
+        "USDTERC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "bbd16a75-b10e-4554-90b9-0774b4c00d4d",
+    "fields": {
+      "created_at": "2023-05-25T08:32:34.396Z",
+      "modified_at": "2023-05-25T08:32:34.396Z",
+      "shop": [
+        "eBay"
+      ],
+      "currency": [
+        "LTC"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "bd6e2660-9728-4ce7-ad79-2a2c9594f46d",
+    "fields": {
+      "created_at": "2023-05-25T08:32:46.465Z",
+      "modified_at": "2023-05-25T08:32:46.465Z",
+      "shop": [
+        "Kroger"
+      ],
+      "currency": [
+        "TRX"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "bed23fc5-a816-4090-9888-cfd7123df23b",
+    "fields": {
+      "created_at": "2023-05-25T08:32:33.864Z",
+      "modified_at": "2023-05-25T08:32:33.864Z",
+      "shop": [
+        "eBay"
+      ],
+      "currency": [
+        "XRP"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "c0362f78-0d53-4993-8b54-6ac6cf88beb7",
+    "fields": {
+      "created_at": "2023-05-25T08:32:49.072Z",
+      "modified_at": "2023-05-25T08:32:49.072Z",
+      "shop": [
+        "Amazon"
+      ],
+      "currency": [
+        "BNB"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "c168c12e-becc-447e-a173-65189c01720b",
+    "fields": {
+      "created_at": "2023-05-25T08:32:51.991Z",
+      "modified_at": "2023-05-25T08:32:51.991Z",
+      "shop": [
+        "Meijer"
+      ],
+      "currency": [
+        "BTC"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "c43656d0-078b-4f1d-b1f1-7e4e9f7cb5b9",
+    "fields": {
+      "created_at": "2023-05-25T08:32:38.079Z",
+      "modified_at": "2023-05-25T08:32:38.079Z",
+      "shop": [
+        "Mercari"
+      ],
+      "currency": [
+        "DOGE"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "c989732c-a3c1-4a2d-9e94-71914d30f7d9",
+    "fields": {
+      "created_at": "2023-05-25T08:32:41.462Z",
+      "modified_at": "2023-05-25T08:32:41.463Z",
+      "shop": [
+        "Shopify"
+      ],
+      "currency": [
+        "BUSDBEP20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "ca33512d-ac01-48c2-921f-fd3b2178bea5",
+    "fields": {
+      "created_at": "2023-07-10T06:28:39.051Z",
+      "modified_at": "2023-07-10T06:28:39.051Z",
+      "shop": [
+        "Adidas"
+      ],
+      "currency": [
+        "DASH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "cb1d7172-2090-416b-887a-2007fdceb9e7",
+    "fields": {
+      "created_at": "2023-05-25T08:32:30.890Z",
+      "modified_at": "2023-05-25T08:32:30.890Z",
+      "shop": [
+        "Google"
+      ],
+      "currency": [
+        "USDTTRC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "cc54cfbf-11b6-469e-9b90-bf54a42aa10f",
+    "fields": {
+      "created_at": "2023-05-25T08:32:37.335Z",
+      "modified_at": "2023-05-25T08:32:37.335Z",
+      "shop": [
+        "Mercari"
+      ],
+      "currency": [
+        "BNB"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "cc9b3919-5baf-4c4d-b78c-f72eca02463e",
+    "fields": {
+      "created_at": "2023-05-25T08:32:53.278Z",
+      "modified_at": "2023-05-25T08:32:53.278Z",
+      "shop": [
+        "Meijer"
+      ],
+      "currency": [
+        "BUSDBEP20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "cd32c3cf-2336-4d77-9da3-abc3fce1118e",
+    "fields": {
+      "created_at": "2023-05-25T08:32:53.585Z",
+      "modified_at": "2023-05-25T08:32:53.585Z",
+      "shop": [
+        "Meijer"
+      ],
+      "currency": [
+        "XRP"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "cd7f4753-43d1-4720-8e45-67b6d796f30e",
+    "fields": {
+      "created_at": "2023-05-25T08:32:44.857Z",
+      "modified_at": "2023-05-25T08:32:44.857Z",
+      "shop": [
+        "Kroger"
+      ],
+      "currency": [
+        "USDCERC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "cf27731f-3770-4e1f-8e3f-5c482ab299da",
+    "fields": {
+      "created_at": "2023-05-25T08:32:37.590Z",
+      "modified_at": "2023-05-25T08:32:37.590Z",
+      "shop": [
+        "Mercari"
+      ],
+      "currency": [
+        "BUSDBEP20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "d04374ce-45d6-41ef-8393-b673551d49b1",
+    "fields": {
+      "created_at": "2023-05-25T08:32:32.247Z",
+      "modified_at": "2023-05-25T08:32:32.247Z",
+      "shop": [
+        "eBay"
+      ],
+      "currency": [
+        "BTC"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "d3b2b71f-ee20-4f8d-a44c-be480449ce07",
+    "fields": {
+      "created_at": "2023-05-25T08:32:54.366Z",
+      "modified_at": "2023-05-25T08:32:54.366Z",
+      "shop": [
+        "Meijer"
+      ],
+      "currency": [
+        "TRX"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "d44a73ec-d88f-4746-ae92-baa216e42530",
+    "fields": {
+      "created_at": "2023-05-25T08:32:45.944Z",
+      "modified_at": "2023-05-25T08:32:45.944Z",
+      "shop": [
+        "Kroger"
+      ],
+      "currency": [
+        "DOGE"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "d45787a4-69e9-4bb3-a7b8-458d17e30ebc",
+    "fields": {
+      "created_at": "2023-05-25T08:32:25.743Z",
+      "modified_at": "2023-05-25T08:32:25.743Z",
+      "shop": [
+        "Walmart"
+      ],
+      "currency": [
+        "BUSDBEP20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "d51e7ddc-af39-4f83-aa40-710834c8f2b3",
+    "fields": {
+      "created_at": "2023-05-25T08:32:32.543Z",
+      "modified_at": "2023-05-25T08:32:32.543Z",
+      "shop": [
+        "eBay"
+      ],
+      "currency": [
+        "ETH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "d7a921f7-42e8-4923-bcdc-f6f16c51d3bc",
+    "fields": {
+      "created_at": "2023-07-10T06:28:39.041Z",
+      "modified_at": "2023-07-10T06:28:39.041Z",
+      "shop": [
+        "Adidas"
+      ],
+      "currency": [
+        "BTC"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "db8da2d6-f794-4dc8-9b86-7d495f2edbd1",
+    "fields": {
+      "created_at": "2023-05-25T08:32:54.642Z",
+      "modified_at": "2023-05-25T08:32:54.642Z",
+      "shop": [
+        "Meijer"
+      ],
+      "currency": [
+        "USDTTRC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "dc62f6ba-1a0d-4463-87c5-2059745cd06c",
+    "fields": {
+      "created_at": "2023-05-25T08:32:36.015Z",
+      "modified_at": "2023-05-25T08:32:36.015Z",
+      "shop": [
+        "eBay"
+      ],
+      "currency": [
+        "DASH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "dd83e1b3-59ef-4488-9f58-bbe0921172cd",
+    "fields": {
+      "created_at": "2023-07-10T06:28:39.048Z",
+      "modified_at": "2023-07-10T06:28:39.048Z",
+      "shop": [
+        "Adidas"
+      ],
+      "currency": [
+        "TRX"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "e3d67506-f011-4fdb-9a2b-95589bcd507e",
+    "fields": {
+      "created_at": "2023-05-25T08:32:34.962Z",
+      "modified_at": "2023-05-25T08:32:34.962Z",
+      "shop": [
+        "eBay"
+      ],
+      "currency": [
+        "USDTTRC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "e4227a03-910d-45e8-ab3c-13b025fc99f4",
+    "fields": {
+      "created_at": "2023-05-25T08:32:42.549Z",
+      "modified_at": "2023-05-25T08:32:42.549Z",
+      "shop": [
+        "Shopify"
+      ],
+      "currency": [
+        "TRX"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "e4e75f90-2f96-430b-94ce-9c0eeff48b07",
+    "fields": {
+      "created_at": "2023-05-25T08:32:45.666Z",
+      "modified_at": "2023-05-25T08:32:45.666Z",
+      "shop": [
+        "Kroger"
+      ],
+      "currency": [
+        "XRP"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "e50ba85b-652c-4a97-bde0-5a3f1e1ebba5",
+    "fields": {
+      "created_at": "2023-05-25T08:32:40.940Z",
+      "modified_at": "2023-05-25T08:32:40.940Z",
+      "shop": [
+        "Shopify"
+      ],
+      "currency": [
+        "USDCERC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "e5cb12e7-fbe9-40aa-b0e3-f7c0be447dc9",
+    "fields": {
+      "created_at": "2023-05-25T08:32:49.605Z",
+      "modified_at": "2023-05-25T08:32:49.605Z",
+      "shop": [
+        "Amazon"
+      ],
+      "currency": [
+        "XRP"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "e6e27d73-17bc-40f9-ae0a-5dfce7a7d837",
+    "fields": {
+      "created_at": "2023-07-10T06:28:39.047Z",
+      "modified_at": "2023-07-10T06:28:39.047Z",
+      "shop": [
+        "Adidas"
+      ],
+      "currency": [
+        "LTC"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "e749bda8-73b5-4bdd-9096-7b8df466c666",
+    "fields": {
+      "created_at": "2023-05-25T08:32:27.496Z",
+      "modified_at": "2023-05-25T08:32:27.496Z",
+      "shop": [
+        "Walmart"
+      ],
+      "currency": [
+        "BCH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "ea9112c0-f968-4e02-ae6e-fb8bc9963fed",
+    "fields": {
+      "created_at": "2023-05-25T08:32:52.756Z",
+      "modified_at": "2023-05-25T08:32:52.756Z",
+      "shop": [
+        "Meijer"
+      ],
+      "currency": [
+        "USDCERC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "eb161983-fb41-4480-b098-a65a08d06c25",
+    "fields": {
+      "created_at": "2023-05-25T08:32:45.134Z",
+      "modified_at": "2023-05-25T08:32:45.134Z",
+      "shop": [
+        "Kroger"
+      ],
+      "currency": [
+        "BNB"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "f36167b3-326a-4104-ae7a-19d9d642f04f",
+    "fields": {
+      "created_at": "2023-05-25T08:32:50.403Z",
+      "modified_at": "2023-05-25T08:32:50.403Z",
+      "shop": [
+        "Amazon"
+      ],
+      "currency": [
+        "TRX"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "f4047544-b805-4891-83a8-ad281c59a8a4",
+    "fields": {
+      "created_at": "2023-05-25T08:32:47.785Z",
+      "modified_at": "2023-05-25T08:32:47.785Z",
+      "shop": [
+        "Kroger"
+      ],
+      "currency": [
+        "DASH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "f4720abc-c22e-47f8-9598-c2038e5e147e",
+    "fields": {
+      "created_at": "2023-07-10T06:28:39.050Z",
+      "modified_at": "2023-07-10T06:28:39.050Z",
+      "shop": [
+        "Adidas"
+      ],
+      "currency": [
+        "BCH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "f4f97f28-f8b0-4e70-bd49-fba685e095db",
+    "fields": {
+      "created_at": "2023-05-25T08:32:24.946Z",
+      "modified_at": "2023-05-25T08:32:24.946Z",
+      "shop": [
+        "Walmart"
+      ],
+      "currency": [
+        "USDTERC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "f572d5cf-fe2d-4b30-b767-4f51ca056477",
+    "fields": {
+      "created_at": "2023-05-25T08:32:48.573Z",
+      "modified_at": "2023-05-25T08:32:48.573Z",
+      "shop": [
+        "Amazon"
+      ],
+      "currency": [
+        "USDTERC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "f5be2975-801f-40b6-9aa1-ff65c4f9d337",
+    "fields": {
+      "created_at": "2023-05-25T08:32:43.580Z",
+      "modified_at": "2023-05-25T08:32:43.580Z",
+      "shop": [
+        "Shopify"
+      ],
+      "currency": [
+        "ZEC"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "f623c59c-1353-46dc-b97b-60adb842797e",
+    "fields": {
+      "created_at": "2023-05-25T08:32:28.771Z",
+      "modified_at": "2023-05-25T08:32:28.771Z",
+      "shop": [
+        "Google"
+      ],
+      "currency": [
+        "USDTERC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "f67394c3-6a93-41ba-abb9-6f7d1ca0ecc1",
+    "fields": {
+      "created_at": "2023-05-25T08:32:33.587Z",
+      "modified_at": "2023-05-25T08:32:33.587Z",
+      "shop": [
+        "eBay"
+      ],
+      "currency": [
+        "BUSDBEP20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "f79a4123-0ecc-42d7-9186-7c918ac94555",
+    "fields": {
+      "created_at": "2023-05-25T08:32:36.282Z",
+      "modified_at": "2023-05-25T08:32:36.282Z",
+      "shop": [
+        "Mercari"
+      ],
+      "currency": [
+        "BTC"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "fd4e7617-fa03-4290-a58e-771cbc86fb8b",
+    "fields": {
+      "created_at": "2023-05-25T08:32:44.613Z",
+      "modified_at": "2023-05-25T08:32:44.613Z",
+      "shop": [
+        "Kroger"
+      ],
+      "currency": [
+        "USDTERC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "account.emailaddress",
+    "pk": 1,
+    "fields": {
+      "user": [
+        "vitaly@zion.ae"
+      ],
+      "email": "vitaly@zion.ae",
+      "verified": true,
+      "primary": false
+    }
+  },
+  {
+    "model": "account.emailaddress",
+    "pk": 2,
+    "fields": {
+      "user": [
+        "admin@zion.ae"
+      ],
+      "email": "admin@zion.ae",
+      "verified": true,
+      "primary": false
+    }
+  },
+  {
+    "model": "account.emailaddress",
+    "pk": 3,
+    "fields": {
+      "user": [
+        "ali@zion.ae"
+      ],
+      "email": "ali@zion.ae",
+      "verified": true,
+      "primary": false
+    }
+  },
+  {
+    "model": "account.emailaddress",
+    "pk": 4,
+    "fields": {
+      "user": [
+        "georg@zion.ae"
+      ],
+      "email": "georg@zion.ae",
+      "verified": true,
+      "primary": false
+    }
+  },
+  {
+    "model": "account.emailaddress",
+    "pk": 5,
+    "fields": {
+      "user": [
+        "john.smith@gmail.com"
+      ],
+      "email": "john.smith@gmail.com",
+      "verified": true,
+      "primary": false
+    }
+  },
+  {
+    "model": "account.emailaddress",
+    "pk": 6,
+    "fields": {
+      "user": [
+        "julia@zion.ae"
+      ],
+      "email": "julia@zion.ae",
+      "verified": true,
+      "primary": false
+    }
+  },
+  {
+    "model": "account.emailaddress",
+    "pk": 7,
+    "fields": {
+      "user": [
+        "max@zion.ae"
+      ],
+      "email": "max@zion.ae",
+      "verified": true,
+      "primary": false
+    }
+  },
+  {
+    "model": "account.emailaddress",
+    "pk": 8,
+    "fields": {
+      "user": [
+        "milad@zion.ae"
+      ],
+      "email": "milad@zion.ae",
+      "verified": true,
+      "primary": false
+    }
+  },
+  {
+    "model": "account.emailaddress",
+    "pk": 9,
+    "fields": {
+      "user": [
+        "pavel@zion.ae"
+      ],
+      "email": "pavel@zion.ae",
+      "verified": true,
+      "primary": false
+    }
+  },
+  {
+    "model": "otp_static.staticdevice",
+    "pk": 1,
+    "fields": {
+      "user": [
+        "max@zion.ae"
+      ],
+      "name": "backup",
+      "confirmed": true,
+      "throttling_failure_timestamp": null,
+      "throttling_failure_count": 0
+    }
+  },
+  {
+    "model": "otp_totp.totpdevice",
+    "pk": 1,
+    "fields": {
+      "user": [
+        "max@zion.ae"
+      ],
+      "name": "",
+      "confirmed": true,
+      "throttling_failure_timestamp": null,
+      "throttling_failure_count": 0,
+      "key": "a812808428f8d726ed2d5aaf8c92b2f94f34fe63",
+      "step": 30,
+      "t0": 0,
+      "digits": 6,
+      "tolerance": 1,
+      "drift": 0,
+      "last_t": 56677102
+    }
+  }
+]

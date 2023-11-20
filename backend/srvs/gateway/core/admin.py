@@ -1,0 +1,878 @@
+from django.contrib import admin, messages
+from django.contrib.admin import DateFieldListFilter
+from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
+from django.db import IntegrityError
+from django.db.models import QuerySet
+from django.http import HttpResponseRedirect
+from django.shortcuts import render
+from django.utils.html import format_html
+
+from backend.clients.binance import BinanceConnectionError
+from backend.srvs.gateway.core.exceptions import (
+    AlreadyAccepted,
+    DuplicateInternalTransaction,
+    DuplicateTransaction,
+    DustTransaction,
+    InsufficientNativeCurrency,
+    InvalidCurrency,
+    InvalidTransactionHash,
+    MultipleDeposit,
+)
+from backend.srvs.gateway.core.models import (
+    Block,
+    Coin,
+    Conversion,
+    Currency,
+    Hook,
+    InternalTransaction,
+    Invoice,
+    Member,
+    Network,
+    Payment,
+    ReferralLink,
+    Shop,
+    ShopCurrency,
+    ShopIP,
+    ShopToken,
+    ShopWallet,
+    Transaction,
+    User,
+    Wallet,
+    Withdrawal,
+)
+
+
+@admin.register(User)
+class UserAdmin(BaseUserAdmin):
+    _fieldsets = BaseUserAdmin.fieldsets
+    _fieldsets[1][1]["fields"] += ("phone",)
+    _fieldsets[1][1]["fields"] += ("allowed_ip",)
+    _fieldsets[1][1]["fields"] += ("company",)
+    _fieldsets[1][1]["fields"] += ("default_shop",)
+    fieldsets = _fieldsets
+
+    actions = [
+        "get_otp_secret",
+    ]
+
+    @admin.action(description="get otp secret")
+    def get_otp_secret(self, request, queryset: QuerySet):
+        if queryset.count() > 1:
+            messages.error(request, "Please just select one item")
+            return
+
+        user: User
+        for user in queryset:
+            try:
+                secret = user.get_otp_secret()
+                messages.info(request, f"Secret for user:[{user.email}] is [ {secret} ]")
+            except Exception as ex:
+                messages.warning(request, f"Error for user:[{user.email}] [{str(ex)}]")
+
+
+@admin.register(ReferralLink)
+class ReferralLinkAdmin(admin.ModelAdmin):
+    list_display = (
+        "id",
+        "name",
+        "page",
+        "default",
+        "visited_count",
+        "creator",
+        "link",
+    )
+    list_filter = ("page",)
+    search_fields = ("id", "name")
+    ordering = ("id",)
+
+    def creator(self, obj):
+        if not obj.shop:
+            return None
+        return format_html(
+            f'<a href="/admin/api/shop/{obj.shop.id}/">'
+            f'{obj.shop.name}'
+            f'</a>',
+        )
+
+    creator.allow_tags = True
+    creator.short_description = "Owner"
+
+    def link(self, obj):
+        return format_html(
+            f'<a href="{obj}">link</a>',
+        )
+
+    link.allow_tags = True
+    link.short_description = "Link"
+
+
+@admin.register(Shop)
+class ShopAdmin(admin.ModelAdmin):
+    list_display = (
+        "name",
+        "owner",
+        "active",
+        "webhook_url",
+        "created_at",
+    )
+    list_filter = ("active",)
+    search_fields = ("name",)
+    ordering = ("name",)
+
+
+@admin.register(ShopToken)
+class ShopTokenAdmin(admin.ModelAdmin):
+    list_display = (
+        "shop",
+        "user",
+        "key",
+        "created",
+    )
+    search_fields = ("shop",)
+    ordering = ("created",)
+
+
+@admin.register(Member)
+class MemberAdmin(admin.ModelAdmin):
+    list_display = (
+        "user",
+        "shop",
+        "invoices",
+        "payments",
+        "api_keys",
+        "balances",
+        "shop_settings",
+        "created_at",
+    )
+    list_filter = (
+        "invoices",
+        "payments",
+        "api_keys",
+        "balances",
+        "shop_settings",
+    )
+    search_fields = ("user", "shop")
+    ordering = ("created_at",)
+
+
+@admin.register(ShopCurrency)
+class ShopCurrencyAdmin(admin.ModelAdmin):
+    list_display = (
+        "shop",
+        "currency",
+        "active",
+        "auto_convert",
+        "fee_paid_by_user",
+        "commission_paid_by_user",
+    )
+    list_filter = ("active", "auto_convert", "shop")
+    search_fields = ("shop__name",)
+    ordering = ("shop__name",)
+
+
+@admin.register(Coin)
+class CoinAdmin(admin.ModelAdmin):
+    list_display = (
+        "name",
+        "code",
+        "price",
+        "decimals",
+        "fluctuate",
+    )
+    list_filter = ("networks",)
+    search_fields = ("name", "code")
+    ordering = ("name",)
+
+
+@admin.register(Invoice)
+class InvoiceAdmin(admin.ModelAdmin):
+    list_display = (
+        "reference",
+        "shop",
+        "standard_amount",
+        "created_at",
+    )
+    list_filter = ("currency",)
+    search_fields = ("reference",)
+    ordering = ("-created_at",)
+
+
+@admin.register(Payment)
+class PaymentAdmin(admin.ModelAdmin):
+    list_display = (
+        "standard_currency",
+        "explorer_link",
+        "rate",
+        "standard_amount",
+        "standard_received_amount",
+        "standard_fee",
+        "standard_commission",
+        "standard_outcome_amount",
+        "expired_at",
+        "due_date",
+        "created_at",
+        "invoice_link",
+        "deposit_link",
+        "delegate_link",
+        "collect_link",
+        "reclaim_link",
+        "fee",
+        "real_fee",
+    )
+    list_filter = ("currency", ("created_at", DateFieldListFilter))
+    search_fields = ("id", "address")
+    ordering = ("-created_at",)
+    actions = [
+        "extract_transactions",
+        "extract_internal_transactions",
+        "collect_transactions",
+        "delegate_transactions",
+        "reclaim_transactions",
+        "manual_collect",
+        "update_status",
+    ]
+
+    def deposit_link(self, obj: Payment):
+        if not obj.transaction_deposit:
+            return "-"
+
+        return format_html(
+            f'<a href="/admin/api/transaction/{obj.transaction_deposit.pk}/">'
+            f'{obj.transaction_deposit}'
+            f'</a>',
+        )
+
+    deposit_link.short_description = "Deposit"
+
+    def collect_link(self, obj: Payment):
+        if not obj.transaction_collect:
+            return "-"
+
+        return format_html(
+            f'<a href="/admin/api/transaction/{obj.transaction_collect.pk}/">'
+            f'{obj.transaction_collect}'
+            f'</a>',
+        )
+
+    collect_link.short_description = "Collect"
+
+    def delegate_link(self, obj: Payment):
+        if not obj.transaction_delegate:
+            return "-"
+
+        return format_html(
+            f'<a href="/admin/api/transaction/{obj.transaction_delegate.pk}/">'
+            f'{obj.transaction_delegate}'
+            f'</a>',
+        )
+
+    delegate_link.short_description = "Delegate"
+
+    def reclaim_link(self, obj: Payment):
+        if not obj.transaction_reclaim:
+            return "-"
+
+        return format_html(
+            f'<a href="/admin/api/transaction/{obj.transaction_reclaim.pk}/">'
+            f'{obj.transaction_reclaim}'
+            f'</a>',
+        )
+
+    reclaim_link.short_description = "Reclaim"
+
+    def invoice_link(self, obj):
+        if obj.preliminary_transaction.invoice:
+            return format_html(
+                f'<a href="/api/invoice/{obj.preliminary_transaction.invoice.pk}/">'
+                f'{obj.preliminary_transaction.invoice}'
+                f'</a>',
+            )
+        return None
+
+    invoice_link.short_description = "Invoice"
+
+    def explorer_link(self, obj):
+        return format_html(
+            f'<a href="{obj.currency.network.explorer_url}/{obj.wallet.address}/">'
+            f'{obj.wallet.address}'
+            f'</a>',
+        )
+
+    explorer_link.short_description = "Address"
+
+    @admin.action(description="extract transactions")
+    def extract_transactions(self, request, queryset: QuerySet):
+        for payment in queryset:
+            try:
+                payment.extract_transactions()
+            except (MultipleDeposit, DustTransaction, InvalidCurrency) as e:
+                messages.warning(request, str(e))
+            except Exception as e:
+                messages.error(request, str(e))
+
+    @admin.action(description="extract internal-transactions")
+    def extract_internal_transactions(self, request, queryset: QuerySet):
+        for payment in queryset:
+            try:
+                payment.extract_internal_transactions()
+            except IntegrityError as e:
+                messages.warning(request, str(e))
+
+    @admin.action(description="collect transactions")
+    def collect_transactions(self, request, queryset: QuerySet):
+        _ = request
+        del request
+        payment: Payment
+        for payment in queryset:
+            try:
+                payment.collect()
+            except InsufficientNativeCurrency:
+                pass
+
+    @admin.action(description="delegate transactions")
+    def delegate_transactions(self, request, queryset: QuerySet):
+        _ = request
+        del request
+        payment: Payment
+        for payment in queryset:
+            try:
+                payment.delegate()
+            except InvalidCurrency:
+                pass
+
+    @admin.action(description="reclaim transactions")
+    def reclaim_transactions(self, request, queryset: QuerySet):
+        _ = request
+        del request
+        payment: Payment
+        for payment in queryset:
+            try:
+                payment.reclaim()
+            except InvalidCurrency:
+                pass
+
+    @admin.action(description="manual collect")
+    def manual_collect(self, request, queryset):
+        if queryset.count() > 1:
+            messages.error(request, "Please just select one item")
+            return
+
+        payment: Payment = queryset.first()
+        if payment.type not in (
+            Payment.Type.INVOICE_PAYMENT,
+            Payment.Type.PAYMENT,
+        ):
+            messages.error(request, "Invalid type")
+            return
+
+        if "apply" in request.POST:
+            transaction = payment.manual_collect(request.POST["tx_id"])
+            if transaction:
+                self.message_user(
+                    request,
+                    "Manual collect Submitted",
+                )
+                return HttpResponseRedirect(request.get_full_path())
+            else:
+                self.message_user(
+                    request,
+                    "Invalid Transaction id",
+                )
+                return HttpResponseRedirect(request.get_full_path())
+
+        return render(
+            request,
+            "admin/manual_collect.html",
+            context={"payment": payment},
+        )
+
+    @admin.action(description="update status")
+    def update_status(self, request, queryset: QuerySet):
+        _ = request
+        del request
+
+        for payment in queryset:
+            payment.save()
+
+
+@admin.register(Conversion)
+class ConversionAdmin(admin.ModelAdmin):
+    list_display = (
+        "preliminary_transaction",
+        "standard_amount",
+        "currency",
+        "converted",
+        "converted_amount",
+        "binance_withdraw_id",
+        "destination_currency",
+        "transfer_transaction",
+        "fee",
+        "accepted_at",
+    )
+    list_filter = ("currency", ("created_at", DateFieldListFilter))
+    search_fields = ("id",)
+    ordering = ("-created_at",)
+    actions = [
+        "convert_transactions",
+        "binance_withdraw",
+        "verify_binance_withdraw",
+        "accept_conversion",
+        "cancel_conversion",
+    ]
+
+    @admin.action(description="accept conversion")
+    def accept_conversion(self, request, queryset):
+        networks = []
+        for conversion in queryset:
+            network_name = conversion.currency.network.name
+            if network_name not in networks:
+                networks.append(network_name)
+            if conversion.type not in (Conversion.Type.MANUAL_CONVERT,):
+                messages.error(request, "Invalid type")
+                return None
+
+        if len(networks) > 1:
+            messages.error(request, "You can select just one network per action")
+            return None
+
+        if "apply" in request.POST:
+            try:
+                for conversion in queryset:
+                    conversion: Conversion = conversion
+                    conversion.accept(
+                        hot_wallet_address=request.POST["address"],
+                        hot_wallet_pk=request.POST["private_key"],
+                    )
+                self.message_user(
+                    request,
+                    "Conversion Request Submitted",
+                )
+                return HttpResponseRedirect(request.get_full_path())
+            except AlreadyAccepted as e:
+                messages.warning(request, str(e))
+            except BinanceConnectionError:
+                messages.error(request, "Binance connection error")
+            except Exception as e:
+                messages.error(request, str(e))
+
+        return render(
+            request,
+            "admin/accept_conversion.html",
+            context={"conversions": queryset},
+        )
+
+    @admin.action(description="cancel conversion")
+    def cancel_conversion(self, request, queryset: QuerySet):
+        if queryset.count() > 1:
+            messages.error(request, "Please just select one item")
+            return
+
+        conversion: Conversion = queryset.first()
+        if conversion.type != Conversion.Type.MANUAL_CONVERT:
+            messages.error(request, "Invalid type")
+            return
+
+        conversion.cancel()
+
+    @admin.action(description="convert transactions")
+    def convert_transactions(self, request, queryset: QuerySet):
+        _ = request
+        del request
+        for conversion in queryset:
+            try:
+                conversion.convert()
+            except InsufficientNativeCurrency:
+                pass
+
+    @admin.action(description="binance withdraw")
+    def binance_withdraw(self, request, queryset: QuerySet):
+        _ = request
+        del request
+        for conversion in queryset:
+            try:
+                conversion.binance_withdraw()
+            except InsufficientNativeCurrency:
+                pass
+
+    @admin.action(description="verify binance withdraw")
+    def verify_binance_withdraw(self, request, queryset: QuerySet):
+        _ = request
+        del request
+        for conversion in queryset:
+            try:
+                conversion.verify_binance_withdraw()
+            except InsufficientNativeCurrency:
+                pass
+
+
+@admin.register(Withdrawal)
+class WithdrawalAdmin(admin.ModelAdmin):
+    list_display = (
+        "standard_currency",
+        "standard_amount",
+        "standard_fee",
+        "standard_commission",
+        "created_at",
+        "transaction_link",
+        "standard_status",
+    )
+    list_filter = ("currency", ("created_at", DateFieldListFilter))
+    search_fields = ("id", "address")
+    ordering = ("-created_at",)
+    actions = [
+        "manual_withdraw",
+        "accept_withdraw",
+        "cancel_withdraw",
+        "extract_transaction",
+        "extract_internal_transaction",
+    ]
+
+    def transaction_link(self, obj: Payment):
+        if len(obj.transactions.all()) == 0:
+            return "-"
+        transaction = obj.transactions.first()
+        return format_html(
+            f'<a href="/admin/api/transaction/{transaction.pk}/">'
+            f'{transaction}'
+            f'</a>',
+        )
+
+    transaction_link.short_description = "Transaction"
+
+    @admin.action(description="manual withdraw")
+    def manual_withdraw(self, request, queryset):
+        if queryset.count() > 1:
+            messages.error(request, "Please just select one item")
+            return
+
+        withdraw: Withdrawal = queryset.first()
+        if withdraw.type != Withdrawal.Type.WITHDRAW:
+            messages.error(request, "Invalid type")
+            return
+
+        if "apply" in request.POST:
+            transaction = withdraw.manual_withdraw(request.POST["tx_id"])
+            if transaction:
+                self.message_user(
+                    request,
+                    "Manual withdraw Submitted",
+                )
+                return HttpResponseRedirect(request.get_full_path())
+            else:
+                self.message_user(
+                    request,
+                    "Invalid Transaction id",
+                )
+                return HttpResponseRedirect(request.get_full_path())
+
+        return render(
+            request,
+            "admin/manual_withdraw.html",
+            context={"withdraw": withdraw},
+        )
+
+    @admin.action(description="accept withdraw")
+    def accept_withdraw(self, request, queryset):
+        networks = []
+        for withdraw in queryset:
+            network_name = withdraw.currency.network.name
+            if network_name not in networks:
+                networks.append(network_name)
+            if withdraw.type not in (Withdrawal.Type.WITHDRAW, Withdrawal.Type.MASS_WITHDRAWAL):
+                messages.error(request, "Invalid type")
+                return None
+
+        if len(networks) > 1:
+            messages.error(request, "You can select just one network per action")
+            return None
+
+        if "apply" in request.POST:
+            try:
+                for withdraw in queryset:
+                    withdraw.accept(
+                        hot_wallet_address=request.POST["address"],
+                        hot_wallet_pk=request.POST["private_key"],
+                    )
+                self.message_user(
+                    request,
+                    "Withdraw Request Submitted",
+                )
+                return HttpResponseRedirect(request.get_full_path())
+            except AlreadyAccepted as e:
+                messages.warning(request, str(e))
+            except Exception as e:
+                messages.error(request, str(e))
+
+        return render(
+            request,
+            "admin/accept_withdraw.html",
+            context={"withdraws": queryset},
+        )
+
+    @admin.action(description="cancel withdraw")
+    def cancel_withdraw(self, request, queryset: QuerySet):
+        if queryset.count() > 1:
+            messages.error(request, "Please just select one item")
+            return
+
+        withdraw: Withdrawal = queryset.first()
+        if withdraw.type not in (
+            Withdrawal.Type.WITHDRAW,
+            Withdrawal.Type.AFFILIATE_WITHDRAW,
+            Withdrawal.Type.MASS_WITHDRAWAL,
+        ):
+            messages.error(request, "Invalid type")
+            return
+
+        withdraw.cancel()
+
+    @admin.action(description="extract transaction")
+    def extract_transaction(self, request, queryset: QuerySet):
+        for withdrawal in queryset:
+            try:
+                withdrawal.extract_transaction(is_manual=False)
+            except (DuplicateTransaction, InvalidTransactionHash) as e:
+                messages.warning(request, str(e))
+            except Exception as e:
+                messages.error(request, str(e))
+
+    @admin.action(description="extract internal transaction")
+    def extract_internal_transaction(self, request, queryset: QuerySet):
+        for withdrawal in queryset:
+            try:
+                withdrawal.extract_internal_transaction()
+            except DuplicateInternalTransaction as e:
+                messages.warning(request, str(e))
+            except Exception as e:
+                messages.error(request, str(e))
+
+
+@admin.register(Network)
+class NetworkAdmin(admin.ModelAdmin):
+    list_display = (
+        "name",
+        "native_coin",
+        "delegate_amount",
+        "token_standard",
+        "standard_balance",
+        "wallet_count",
+        "unused_wallet_count",
+    )
+    list_filter = ("name",)
+    search_fields = ("name",)
+    ordering = ("name",)
+    actions = [
+        "withdraw_to_bank",
+        "generate_wallet",
+    ]
+
+    @admin.action(description="withdraw to bank")
+    def withdraw_to_bank(self, request, queryset):
+        if queryset.count() > 1:
+            messages.error(request, "Please just select one item")
+            return None
+
+        network: Network = queryset.first()
+
+        if "apply" in request.POST:
+            try:
+                network.buy(
+                    amount=float(request.POST["amount"]),
+                    hot_wallet_address=request.POST["address"],
+                    hot_wallet_pk=request.POST["private_key"],
+                    user_id=request.user.id,
+                )
+                self.message_user(request, f"Withdraw to Bank Request for [{network.name}] Submitted")
+                return HttpResponseRedirect(request.get_full_path())
+            except Exception as e:
+                messages.error(request, str(e))
+
+        return render(
+            request,
+            "admin/withdraw_to_bank.html",
+            context={"network": network},
+        )
+
+    @admin.action(description="Generate wallet")
+    def generate_wallet(self, request, queryset):
+        if queryset.count() > 1:
+            messages.error(request, "Please just select one item")
+            return None
+
+        network: Network = queryset.first()
+
+        if "apply" in request.POST:
+            try:
+                network.generate_wallet(int(request.POST["count"]))
+                self.message_user(request, f"{request.POST['count']} Wallets generated")
+                return HttpResponseRedirect(request.get_full_path())
+            except Exception as e:
+                messages.error(request, str(e))
+
+        return render(
+            request,
+            "admin/generate_wallet.html",
+            context={"network": network},
+        )
+
+
+@admin.register(Transaction)
+class TransactionAdmin(admin.ModelAdmin):
+    list_display = (
+        "type",
+        "transaction_hash",
+        "sender",
+        "receiver",
+        "amount",
+        "currency",
+        "block_date",
+        "created_at",
+        "transaction_request_link",
+        "price",
+    )
+    list_filter = ("currency", "type")
+    search_fields = ("sender", "receiver", "transaction_hash")
+    ordering = ("-created_at",)
+    actions = [
+        "extract_price",
+    ]
+
+    def transaction_request_link(self, obj):
+        if hasattr(obj.transaction_request, "payment"):
+            return format_html(
+                f'<a href="/admin/api/payment/{obj.transaction_request.payment.pk}/">'
+                f'{obj.transaction_request.payment.pk}'
+                f'</a>',
+            )
+        if hasattr(obj.transaction_request, "withdrawal"):
+            return format_html(
+                f'<a href="/admin/api/withdrawal/{obj.transaction_request.withdrawal.pk}/">'
+                f'{obj.transaction_request.withdrawal.pk}'
+                f'</a>',
+            )
+        return None
+
+    transaction_request_link.allow_tags = True
+    transaction_request_link.short_description = "Transaction Request"
+
+    @admin.action(description="Extract price")
+    def extract_price(self, request, queryset):
+        for transaction in queryset:
+            try:
+                transaction.extract_price()
+            except Exception as e:
+                messages.error(request, str(e))
+
+
+@admin.register(Currency)
+class CurrencyAdmin(admin.ModelAdmin):
+    list_display = (
+        "name",
+        "coin",
+        "network",
+        "fee",
+        "disable",
+    )
+    list_filter = ("coin", "network", "disable")
+    search_fields = ("name",)
+    ordering = ("name",)
+
+
+@admin.register(Block)
+class BlockAdmin(admin.ModelAdmin):
+    list_display = (
+        "height",
+        "date",
+        "network",
+    )
+    list_filter = ("network",)
+    search_fields = ("height",)
+    ordering = ("-date",)
+
+
+@admin.register(InternalTransaction)
+class InternalTransactionAdmin(admin.ModelAdmin):
+    list_display = (
+        "type",
+        "amount",
+        "currency",
+        "shop",
+        "created_at",
+        "transaction_request_link",
+    )
+    list_filter = ("currency", "type")
+    search_fields = (
+        "shop__name",
+        "transaction__sender",
+        "transaction__receiver",
+        "transaction__transaction_hash",
+    )
+    ordering = ("-created_at",)
+
+    def transaction_request_link(self, obj):
+        if obj.transaction_request:
+            if hasattr(obj.transaction_request, "payment"):
+                return format_html(
+                    f'<a href="/api/payment/{obj.transaction_request.payment.pk}/">'
+                    f'{obj.transaction_request.payment.pk}'
+                    f'</a>',
+                )
+            if hasattr(obj.transaction_request, "conversion"):
+                return format_html(
+                    f'<a href="/api/conversion/{obj.transaction_request.conversion.pk}/">'
+                    f'{obj.transaction_request.conversion.pk}'
+                    f'</a>',
+                )
+        return None
+
+    transaction_request_link.allow_tags = True
+    transaction_request_link.short_description = "Transaction Request"
+
+
+@admin.register(Hook)
+class HookAdmin(admin.ModelAdmin):
+    list_display = (
+        "shop",
+        "webhook_url",
+        "status",
+        "payload",
+    )
+    list_filter = ("status",)
+    search_fields = ("webhook_url",)
+    ordering = ("created_at",)
+
+
+@admin.register(ShopIP)
+class ShopIPAdmin(admin.ModelAdmin):
+    list_display = (
+        "shop",
+        "address",
+        "status",
+    )
+    list_filter = ("shop",)
+    search_fields = ("address", "shop")
+    ordering = ("created_at",)
+
+
+@admin.register(ShopWallet)
+class ShopWalletAdmin(admin.ModelAdmin):
+    list_display = (
+        "shop",
+        "address",
+        "status",
+    )
+    list_filter = ("shop",)
+    search_fields = ("address", "shop")
+    ordering = ("created_at",)
+
+
+@admin.register(Wallet)
+class WalletAdmin(admin.ModelAdmin):
+    list_display = (
+        "network",
+        "address",
+        "memo",
+        "read_at",
+    )
+    search_fields = ("address", "memo")
+    list_filter = ("network", "read_at")

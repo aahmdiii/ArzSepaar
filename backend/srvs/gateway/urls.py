@@ -9,16 +9,13 @@ from django.urls import (
 from rest_framework.routers import BaseRouter
 from rest_framework_nested import routers
 
-from backend.srvs.gateway.api.views import (
+from backend.srvs.gateway.core.views import (
     BlockViewSet,
     CoinViewSet,
     ConversionViewSet,
     CurrencyViewSet,
     HookViewSet,
     InvoiceViewSet,
-    MerchantSessionViewSet,
-    MerchantShopViewSet,
-    MerchantUserViewSet,
     NetworkViewSet,
     PaymentViewSet,
     PublicDataViewSet,
@@ -50,22 +47,23 @@ from backend.srvs.gateway.api.views import (
     WithdrawalViewSet,
 )
 from backend.srvs.gateway.health.views import liveness
+from backend.srvs.gateway.merchant.urls import (
+    merchant_router,
+    shop_router,
+)
 from backend.srvs.gateway.settings import DEBUG, GATEWAY_TYPE
 
 private_router: BaseRouter
 public_router: BaseRouter
-merchant_router: BaseRouter
 support_router: BaseRouter
 
 if settings.DEBUG:
     private_router = routers.DefaultRouter()
     public_router = routers.DefaultRouter()
-    merchant_router = routers.DefaultRouter()
     support_router = routers.DefaultRouter()
 else:
     private_router = routers.SimpleRouter()
     public_router = routers.SimpleRouter()
-    merchant_router = routers.SimpleRouter()
     support_router = routers.SimpleRouter()
 
 private_router.register(r"networks", NetworkViewSet, basename="_networks")
@@ -88,60 +86,6 @@ public_router.register(r"subscription-customers", PublicSubscriptionCustomerView
 public_router.register(r"pos-links", PublicPosLinkViewSet, basename="pos_links")
 if DEBUG:
     public_router.register(r"data", PublicDataViewSet, basename="data")
-
-merchant_router.register(r"profile", MerchantUserViewSet, basename="merchant_profile")
-merchant_router.register(r"sessions", MerchantSessionViewSet, basename="merchant_sessions")
-
-merchant_router.register(r"shops", MerchantShopViewSet, basename="merchant_shops")
-shop_router = routers.NestedSimpleRouter(merchant_router, r"shops", lookup="shop")
-shop_router.register(r"donation-links", MerchantShopViewSet.MerchantDonationLinkViewSet, basename="merchant_donation_links")
-shop_router.register(r"subscriptions", MerchantShopViewSet.MerchantSubscriptionViewSet, basename="merchant_subscriptions")
-shop_router.register(r"pos-links", MerchantShopViewSet.MerchantPosLinkViewSet, basename="merchant_pos_links")
-shop_router.register(
-    r"daily-currencies-deposits",
-    MerchantShopViewSet.MerchantDailyCurrenciesDepositViewSet,
-    basename="merchant_daily_currencies_deposits",
-)
-shop_router.register(r"daily-deposits", MerchantShopViewSet.MerchantDailyDepositViewSet, basename="merchant_daily_deposits")
-shop_router.register(
-    r"monthly-deposits",
-    MerchantShopViewSet.MerchantMonthlyDepositViewSet,
-    basename="merchant_monthly_deposits",
-)
-shop_router.register(
-    r"affiliate-deposits",
-    MerchantShopViewSet.MerchantAffiliateDepositViewSet,
-    basename="merchant_affiliate_deposits",
-)
-shop_router.register(
-    r"affiliate-referrals",
-    MerchantShopViewSet.MerchantAffiliateReferralViewSet,
-    basename="merchant_affiliate-referrals",
-)
-shop_router.register(r"payments", MerchantShopViewSet.MerchantPaymentsViewSet, basename="merchant_payments")
-shop_router.register(r"invoices", MerchantShopViewSet.MerchantInvoicesViewSet, basename="merchant_invoices")
-shop_router.register(r"conversions", MerchantShopViewSet.MerchantConversionsViewSet, basename="merchant_conversions")
-shop_router.register(r"withdrawals", MerchantShopViewSet.MerchantWithdrawalsViewSet, basename="merchant_withdrawals")
-shop_router.register(
-    r"affiliate-withdrawals",
-    MerchantShopViewSet.MerchantAffiliateWithdrawalsViewSet,
-    basename="merchant_affiliate_withdrawals",
-)
-shop_router.register(
-    r"mass-withdrawals",
-    MerchantShopViewSet.MerchantMassWithdrawalViewSet,
-    basename="merchant_mass_withdrawals",
-)
-shop_router.register(r"referral-links", MerchantShopViewSet.MerchantReferralLinkViewSet, basename="merchant_referral_links")
-shop_router.register(
-    r"shops-currencies",
-    MerchantShopViewSet.MerchantShopCurrencyViewSet,
-    basename="merchant_shops_currencies",
-)
-shop_router.register(r"members", MerchantShopViewSet.MerchantMemberViewSet, basename="merchant_members")
-shop_router.register(r"tokens", MerchantShopViewSet.MerchantShopTokenViewSet, basename="merchant_tokens")
-shop_router.register(r"shop-wallets", MerchantShopViewSet.MerchantShopWalletViewSet, basename="merchant_shop_wallets")
-shop_router.register(r"shop-ips", MerchantShopViewSet.MerchantShopIPViewSet, basename="merchant_shop_ips")
 
 support_router.register(r"users", SupportUserViewSet, basename="support_users")
 support_router.register(r"sessions", SupportSessionViewSet, basename="support_sessions")
@@ -221,7 +165,7 @@ if GATEWAY_TYPE == "TEST":
         path("_api/", include(private_router.urls)),
         path("support/", include(support_router.urls)),
         path("support/", include(support_shop_router.urls)),
-        path("api/", include(public_router.urls)),
+        path("core/", include(public_router.urls)),
         path("merchant/", include(merchant_router.urls)),
         path("merchant/", include(shop_router.urls)),
         path("admin/", admin.site.urls),
@@ -254,7 +198,7 @@ elif settings.DEBUG:
 
     urlpatterns += [
         path(
-            "api-auth/",
+            "core-auth/",
             include("rest_framework.urls", namespace="rest_framework"),
         ),
         path("schema/", SpectacularAPIView.as_view(), name="schema"),

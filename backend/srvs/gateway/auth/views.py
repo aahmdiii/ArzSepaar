@@ -11,12 +11,12 @@ from django.shortcuts import (
 )
 from django.views.decorators.http import require_GET
 
-from backend.srvs.gateway.api.models import ReferralLink
 from backend.srvs.gateway.auth.forms import UserRegisterForm
 from backend.srvs.gateway.auth.settings import (
     SIGNUP_URL,
     WEBSITE_FIRST_PAGE,
 )
+from backend.srvs.gateway.core.models import ReferralLink
 
 
 class SignUpView(AllAuthSignUpView):

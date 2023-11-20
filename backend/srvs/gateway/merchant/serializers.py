@@ -1,0 +1,969 @@
+import decimal
+
+from django.db import (
+    IntegrityError,
+    transaction as db_transaction,
+)
+from django.shortcuts import get_object_or_404
+from rest_framework.fields import (
+    BooleanField,
+    CharField,
+    DateTimeField,
+    DecimalField,
+    EmailField,
+    FloatField,
+    HiddenField,
+    IntegerField,
+    RegexField,
+    SlugField,
+    URLField,
+    UUIDField,
+)
+from rest_framework.relations import PrimaryKeyRelatedField
+from rest_framework.serializers import (
+    CurrentUserDefault,
+    ModelSerializer,
+    Serializer,
+)
+from rest_framework.validators import UniqueValidator
+
+from backend.srvs.gateway.core.exceptions import (
+    CurrencyDoesNotExist,
+    UserDoesNotExist,
+)
+from backend.srvs.gateway.core.models import (
+    Conversion,
+    Currency,
+    DonationLink,
+    Invoice,
+    MassWithdrawal,
+    Member,
+    Payment,
+    PosLink,
+    PreliminaryTransaction,
+    ReferralLink,
+    Shop,
+    ShopCurrency,
+    ShopIP,
+    ShopToken,
+    ShopWallet,
+    Subscription,
+    SubscriptionCustomer,
+    User,
+    Withdrawal,
+)
+from backend.srvs.gateway.core.serializers import BaseSerializer, WithOTPSerializer
+from backend.srvs.gateway.core.settings import (
+    CRYPTO_MAX_DIGITS,
+    PERCENTAGE_DECIMAL_PLACES,
+    PERCENTAGE_MAX_DIGITS,
+    PRICE_MAX_DIGITS,
+    ROUND_DECIMAL,
+)
+
+
+class ShopTokenSerializer(ModelSerializer):
+    token: CharField = CharField(source="key", read_only=True)
+    shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(read_only=True)
+    user: PrimaryKeyRelatedField = PrimaryKeyRelatedField(read_only=True)
+
+    class Meta:
+        model = ShopToken
+        fields = [
+            "token",
+            "user",
+            "shop",
+        ]
+
+    def create(self, validated_data):
+        shop_pk = self.context["view"].kwargs.get("shop_pk")
+        shop: Shop = get_object_or_404(Shop, id=shop_pk)
+
+        validated_data["shop"] = shop
+        validated_data["user_id"] = shop.owner_id
+        return super().create(validated_data)
+
+
+class ShopSerializer(BaseSerializer):
+    owner = HiddenField(default=CurrentUserDefault())
+    name: CharField = CharField(read_only=True)
+    active: BooleanField = BooleanField(read_only=True)
+    webhook_url: URLField = URLField(read_only=True)
+
+    auto_convert_currency_name = CharField(
+        source="auto_convert_currency.name",
+        read_only=True,
+    )
+
+    class Meta:
+        model = Shop
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "name",
+            "owner",
+            "active",
+            "webhook_url",
+            "underpaid_threshold",
+            "overpaid_threshold",
+            "auto_convert_currency",
+            "auto_convert_currency_name",
+            "auto_convert",
+        ]
+
+
+class UserSerializer(ModelSerializer):
+    tokens: ShopTokenSerializer = ShopTokenSerializer(many=True)
+    default_shop: ShopSerializer = ShopSerializer()
+
+    class Meta:
+        model = User
+        fields = [
+            "id",
+            "first_name",
+            "last_name",
+            "email",
+            "phone",
+            "is_active",
+            "company",
+            "tokens",
+            "default_shop",
+        ]
+        read_only_fields = [
+            "id",
+            "first_name",
+            "last_name",
+            "email",
+            "is_active",
+            "tokens",
+            "company",
+            "phone",
+            "default_shop",
+        ]
+
+
+class ShopCreateSerializer(BaseSerializer):
+    name: RegexField = RegexField("^[a-zA-Z1-9 ]{2,32}$", required=True)
+    password: CharField = CharField(required=True, write_only=True)
+    active: BooleanField = BooleanField(read_only=True)
+    webhook_url: URLField = URLField(read_only=True)
+    underpaid_threshold: DecimalField = DecimalField(
+        decimal_places=PERCENTAGE_DECIMAL_PLACES,
+        max_digits=PERCENTAGE_MAX_DIGITS,
+        min_value=0,
+        max_value=0.1,
+        read_only=True,
+    )
+    overpaid_threshold: DecimalField = DecimalField(
+        decimal_places=PERCENTAGE_DECIMAL_PLACES,
+        max_digits=PERCENTAGE_MAX_DIGITS,
+        min_value=0,
+        max_value=0.1,
+        read_only=True,
+    )
+    auto_convert_currency = CharField(
+        source="auto_convert_currency.name",
+        read_only=True,
+    )
+    auto_convert: BooleanField = BooleanField(read_only=True)
+
+    class Meta:
+        model = Shop
+        fields = [
+            "name",
+            "password",
+            "active",
+            "webhook_url",
+            "underpaid_threshold",
+            "overpaid_threshold",
+            "auto_convert_currency",
+            "auto_convert",
+        ]
+
+
+class ShopUpdateWithPasswordSerializer(BaseSerializer):
+    name: RegexField = RegexField("^[a-zA-Z1-9 ]{2,32}$", required=False)
+    active: BooleanField = BooleanField(required=False)
+    webhook_url: URLField = URLField(max_length=500, required=False)
+
+    password: CharField = CharField(required=True, write_only=True)
+
+    underpaid_threshold: DecimalField = DecimalField(
+        decimal_places=PERCENTAGE_DECIMAL_PLACES,
+        max_digits=PERCENTAGE_MAX_DIGITS,
+        min_value=0,
+        max_value=0.1,
+        read_only=True,
+    )
+    overpaid_threshold: DecimalField = DecimalField(
+        decimal_places=PERCENTAGE_DECIMAL_PLACES,
+        max_digits=PERCENTAGE_MAX_DIGITS,
+        min_value=0,
+        max_value=0.1,
+        read_only=True,
+    )
+    auto_convert_currency: CharField = CharField(
+        source="auto_convert_currency.name",
+        read_only=True,
+    )
+    auto_convert: BooleanField = BooleanField(read_only=True)
+
+    class Meta:
+        model = Shop
+        fields = [
+            "name",
+            "password",
+            "active",
+            "webhook_url",
+            "underpaid_threshold",
+            "overpaid_threshold",
+            "auto_convert_currency",
+            "auto_convert",
+        ]
+
+
+class ShopBalanceSerializer(Serializer):
+    balance: DecimalField = DecimalField(
+        max_digits=20,
+        decimal_places=5,
+        rounding=decimal.ROUND_DOWN,
+    )
+    currency_name: CharField = CharField()
+
+
+class ShopEstimatedBalanceSerializer(Serializer):
+    balance: DecimalField = DecimalField(
+        max_digits=20,
+        decimal_places=5,
+        rounding=decimal.ROUND_DOWN,
+    )
+
+
+class ShopTotalInvoicesDigestSerializer(Serializer):
+    all_time = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=2,
+    )
+    last_month = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=2,
+    )
+    last_week = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=2,
+    )
+    today = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=2,
+    )
+
+
+class ShopCurrencySerializer(BaseSerializer):
+    id = CharField()
+    currency_id = CharField(source="currency.id", read_only=True)
+    currency_name = CharField(source="currency.name", read_only=True)
+    currency_popular = CharField(source="currency.popular", read_only=True)
+    currency_stable = CharField(source="currency.stable", read_only=True)
+    currency_fee = DecimalField(
+        source="currency.original_fee",
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=4,
+        read_only=True,
+    )
+    currency_price = DecimalField(
+        source="currency.coin.standard_price",
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=4,
+        read_only=True,
+    )
+
+    class Meta:
+        model = ShopCurrency
+        fields = [
+            "id",
+            "currency_id",
+            "currency_name",
+            "currency_popular",
+            "currency_stable",
+            "active",
+            "auto_convert",
+            "commission_paid_by_user",
+            "fee_paid_by_user",
+            "currency_fee",
+            "currency_price",
+        ]
+
+
+class InvoiceSerializer(BaseSerializer):
+    amount: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        source="standard_amount",
+        required=True,
+    )
+    currency: CharField = CharField(source="currency.name", required=True)
+    reference: CharField = CharField(read_only=True)
+
+    class Meta:
+        model = Invoice
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "amount",
+            "currency",
+            "order_description",
+            "order_id",
+            "fixed_rate",
+            "fee_paid_by_user",
+            "commission_paid_by_user",
+            "reference",
+        ]
+
+    def create(self, validated_data):
+        validated_data["shop"] = Shop.objects.get(id=self.context["view"].kwargs["shop_pk"])
+
+        currency_name = validated_data.pop("currency").pop("name")
+        try:
+            currency: Currency = Currency.objects.get(name=currency_name)
+        except Currency.DoesNotExist:
+            raise CurrencyDoesNotExist
+
+        validated_data["currency"] = currency
+
+        validated_data["method"] = int(Invoice.Method.ONLINE.value)
+        amount = validated_data.pop("standard_amount")
+        validated_data["amount"] = amount * 10 ** currency.coin.decimals
+        return super().create(validated_data)
+
+
+class PaymentSerializer(BaseSerializer):
+    amount: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        source="standard_amount",
+        required=True,
+    )
+    currency: CharField = CharField(source="currency.name", required=True)
+    fixed_rate: BooleanField = BooleanField(default=True)
+    fee_paid_by_user: BooleanField = BooleanField(default=None)
+    commission_paid_by_user: BooleanField = BooleanField(default=None)
+    order_id: CharField = CharField(default=None)
+    order_description: CharField = CharField(default=None)
+
+    reference: CharField = CharField(read_only=True)
+    status: CharField = CharField(source="standard_status", read_only=True)
+    address: CharField = CharField(source="wallet.address", read_only=True)
+    received_amount: DecimalField = DecimalField(
+        source="standard_received_amount",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        read_only=True,
+    )
+    outcome_amount: DecimalField = DecimalField(
+        source="standard_outcome_amount",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        read_only=True,
+    )
+    rate: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        read_only=True,
+    )
+    deposit_hash: CharField = CharField(read_only=True)
+    deposit_block_date: DateTimeField = DateTimeField(read_only=True)
+    fee: DecimalField = DecimalField(
+        source="standard_fee",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        read_only=True,
+    )
+    commission: DecimalField = DecimalField(
+        source="standard_commission",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        read_only=True,
+    )
+    preliminary_model: CharField = CharField(read_only=True)
+    preliminary_reference: CharField = CharField(source="preliminary_transaction.reference", read_only=True)
+
+    class Meta:
+        model = Payment
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "reference",
+            "order_id",
+            "order_description",
+            "status",
+            "address",
+            "currency",
+            "amount",
+            "received_amount",
+            "outcome_amount",
+            "fixed_rate",
+            "fee_paid_by_user",
+            "commission_paid_by_user",
+            "rate",
+            "deposit_hash",
+            "deposit_block_date",
+            "fee",
+            "commission",
+            "preliminary_model",
+            "preliminary_reference",
+        ]
+
+    def create(self, validated_data):
+        currency_name = validated_data.pop("currency").pop("name")
+        try:
+            currency: Currency = Currency.objects.get(name=currency_name)
+        except Currency.DoesNotExist:
+            raise CurrencyDoesNotExist
+
+        validated_data["currency"] = currency
+
+        validated_data["preliminary_transaction"] = PreliminaryTransaction.objects.create(
+            shop=Shop.objects.get(id=self.context["view"].kwargs["shop_pk"]),
+        )
+
+        amount = validated_data.pop("standard_amount")
+        validated_data["amount"] = amount * 10 ** currency.coin.decimals
+
+        validated_data["type"] = int(Payment.Type.PAYMENT.value)
+        return super().create(validated_data)
+
+
+class BaseWithdrawalSerializer(BaseSerializer):
+    amount: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        source="standard_amount",
+        required=True,
+    )
+    currency: CharField = CharField(source="currency.name")
+    address: CharField = CharField(
+        max_length=100,
+        required=True,
+    )
+    note: CharField = CharField(
+        max_length=64,
+        required=False,
+    )
+    shop: UUIDField = UUIDField(source="preliminary_transaction.shop", read_only=True)
+    reference: CharField = CharField(read_only=True)
+    status: CharField = CharField(
+        source="get_status_display",
+        read_only=True,
+    )
+    fee: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        source="standard_fee",
+        read_only=True,
+    )
+    commission: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        source="standard_commission",
+        read_only=True,
+    )
+
+    class Meta:
+        model = Withdrawal
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "shop",
+            "reference",
+            "currency",
+            "amount",
+            "address",
+            "status",
+            "note",
+            "fee",
+            "commission",
+        ]
+
+
+class WithdrawalSerializer(BaseWithdrawalSerializer, WithOTPSerializer):
+    class Meta(BaseWithdrawalSerializer.Meta):
+        fields = [
+            *BaseWithdrawalSerializer.Meta.fields,
+            *WithOTPSerializer.Meta.fields,
+        ]
+
+    def create(self, validated_data):
+        shop_pk = self.context["view"].kwargs.get("shop_pk")
+
+        currency_name = validated_data.pop("currency").pop("name")
+        try:
+            currency: Currency = Currency.objects.get(name=currency_name)
+        except Currency.DoesNotExist:
+            raise CurrencyDoesNotExist
+
+        validated_data["currency"] = currency
+
+        preliminary_transaction = PreliminaryTransaction.objects.create(shop_id=shop_pk)
+        validated_data["preliminary_transaction"] = preliminary_transaction
+
+        validated_data["type"] = Withdrawal.Type.WITHDRAW
+
+        amount = validated_data.pop("standard_amount")
+        validated_data["amount"] = amount * 10 ** currency.coin.decimals
+        return super().create(validated_data)
+
+
+class AffiliateWithdrawalSerializer(BaseWithdrawalSerializer, WithOTPSerializer):
+    currency: CharField = CharField(source="currency.name", read_only=True)
+
+    class Meta(BaseWithdrawalSerializer.Meta):
+        fields = [
+            *BaseWithdrawalSerializer.Meta.fields,
+            *WithOTPSerializer.Meta.fields,
+        ]
+
+    def create(self, validated_data):
+        shop_pk = self.context["view"].kwargs.get("shop_pk")
+
+        currency: Currency = Currency.objects.get(name="USDTTRC20")
+        preliminary_transaction = PreliminaryTransaction.objects.create(shop_id=shop_pk)
+
+        validated_data["currency"] = currency
+        validated_data["preliminary_transaction"] = preliminary_transaction
+        validated_data["type"] = Withdrawal.Type.AFFILIATE_WITHDRAW
+        amount = validated_data.pop("standard_amount")
+        validated_data["amount"] = amount * 10 ** currency.coin.decimals
+        return super().create(validated_data)
+
+
+class MassWithdrawalSerializer(WithOTPSerializer, BaseSerializer):
+    withdrawals: BaseWithdrawalSerializer = BaseWithdrawalSerializer(many=True)
+    shop: UUIDField = UUIDField(read_only=True)
+    reference: CharField = CharField(read_only=True)
+
+    class Meta:
+        model = MassWithdrawal
+        fields = [
+            *WithOTPSerializer.Meta.fields,
+            *BaseSerializer.Meta.fields,
+            "shop",
+            "reference",
+            "withdrawals",
+        ]
+
+    def create(self, validated_data):
+        validated_data["shop"] = Shop.objects.get(id=self.context["view"].kwargs["shop_pk"])
+        with db_transaction.atomic():
+            withdrawals = validated_data.pop("withdrawals")
+            mass_withdrawal: MassWithdrawal = super().create(validated_data)
+
+            for withdrawal in withdrawals:
+                try:
+                    currency: Currency = Currency.objects.get(name=withdrawal["currency"]["name"])
+                except Currency.DoesNotExist:
+                    raise CurrencyDoesNotExist
+
+                amount = withdrawal["standard_amount"] * 10 ** currency.coin.decimals
+                withdrawal: Withdrawal = Withdrawal(
+                    currency=currency,
+                    amount=amount,
+                    address=withdrawal["address"],
+                    preliminary_transaction=mass_withdrawal,
+                    fee=0,
+                    commission=0,
+                    type=Withdrawal.Type.MASS_WITHDRAWAL,
+                )
+                withdrawal.save()
+
+        return mass_withdrawal
+
+
+class ConversionSerializer(BaseSerializer):
+    amount: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        source="standard_amount",
+        required=True,
+    )
+    currency: CharField = CharField(source="currency.name", required=True)
+    destination_currency: CharField = CharField(source="destination_currency.name", required=True)
+
+    shop: UUIDField = UUIDField(
+        source="preliminary_transaction.shop",
+        read_only=True,
+    )
+    reference: CharField = CharField(read_only=True)
+
+    converted_amount: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        source="standard_converted_amount",
+        read_only=True,
+    )
+
+    status: CharField = CharField(
+        source="get_status_display",
+        read_only=True,
+    )
+    fee: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        source="standard_fee",
+        read_only=True,
+    )
+    commission: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        source="standard_commission",
+        read_only=True,
+    )
+    type: CharField = CharField(
+        source="get_type_display",
+        read_only=True,
+    )
+
+    class Meta:
+        model = Conversion
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "amount",
+            "currency",
+            "destination_currency",
+            "converted_amount",
+            "shop",
+            "reference",
+            "status",
+            "fee",
+            "commission",
+            "type",
+        ]
+
+    def create(self, validated_data):
+        shop_pk = self.context["view"].kwargs.get("shop_pk")
+
+        currency_name = validated_data.pop("currency").pop("name")
+        try:
+            currency: Currency = Currency.objects.get(name=currency_name)
+        except Currency.DoesNotExist:
+            raise CurrencyDoesNotExist
+        validated_data["currency"] = currency
+
+        destination_currency_name = validated_data.pop("destination_currency").pop("name")
+        try:
+            destination_currency: Currency = Currency.objects.get(name=destination_currency_name)
+        except Currency.DoesNotExist:
+            raise CurrencyDoesNotExist
+        validated_data["destination_currency"] = destination_currency
+
+        preliminary_transaction = PreliminaryTransaction.objects.create(shop_id=shop_pk)
+        validated_data["preliminary_transaction"] = preliminary_transaction
+
+        validated_data["type"] = Conversion.Type.MANUAL_CONVERT
+        amount = validated_data.pop("standard_amount")
+        validated_data["amount"] = amount * 10 ** currency.coin.decimals
+        return super().create(validated_data)
+
+
+class AffiliateStatsSerializer(Serializer):
+    balance: FloatField = FloatField()
+    total: FloatField = FloatField()
+    expected: FloatField = FloatField()
+    referral_count: IntegerField = IntegerField()
+    referral_link: CharField = CharField()
+
+
+class AffiliateReferralSerializer(Serializer):
+    level: IntegerField = IntegerField()
+    email: CharField = CharField()
+    transaction_count: IntegerField = IntegerField()
+    total_amount: DecimalField = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
+
+
+class ReferralLinkSerializer(ModelSerializer):
+    slug: SlugField = SlugField(
+        required=True,
+        validators=[
+            UniqueValidator(
+                queryset=ReferralLink.objects.all(),
+                message="This value have been chosen by someone else, please pick another.",
+            ),
+        ],
+    )
+    created_at: DateTimeField = DateTimeField(read_only=True)
+    earnings: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        read_only=True,
+    )
+    standard_page: CharField = CharField(read_only=True)
+    registrations_count: IntegerField = IntegerField(read_only=True)
+    visited_count: IntegerField = IntegerField(read_only=True)
+
+    class Meta:
+        model = ReferralLink
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "name",
+            "page",
+            "slug",
+            "earnings",
+            "standard_page",
+            "registrations_count",
+            "visited_count",
+        ]
+
+    def create(self, validated_data):
+        validated_data["shop"] = Shop.objects.get(id=self.context["view"].kwargs["shop_pk"])
+        return ReferralLink.objects.create(**validated_data)
+
+
+class MemberSerializer(BaseSerializer):
+    shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(read_only=True)
+    user: EmailField = EmailField()
+
+    class Meta:
+        model = Member
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "user",
+            "shop",
+            "invoices",
+            "payments",
+            "api_keys",
+            "balances",
+            "shop_settings",
+        ]
+
+    @staticmethod
+    def validate_user(value: str) -> User:
+        try:
+            user: User = User.objects.get(email=value)
+        except User.DoesNotExist:
+            raise UserDoesNotExist
+
+        return user
+
+    def create(self, validated_data):
+        shop_pk = self.context["view"].kwargs.get("shop_pk")
+        validated_data["shop_id"] = shop_pk
+        return super().create(validated_data)
+
+
+class DonationLinkSerializer(BaseSerializer):
+    shop: UUIDField = UUIDField(read_only=True)
+    visited_count: IntegerField = IntegerField(read_only=True)
+    transactions_count: IntegerField = IntegerField(read_only=True)
+
+    class Meta:
+        model = DonationLink
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "shop",
+            "slug",
+            "require_email",
+            "show_email",
+            "require_phone",
+            "show_phone",
+            "require_name",
+            "show_name",
+            "require_social_link",
+            "show_social_link",
+            "visited_count",
+            "transactions_count",
+        ]
+
+    def create(self, validated_data):
+        validated_data["shop"] = Shop.objects.get(id=self.context["view"].kwargs["shop_pk"])
+        return super().create(validated_data)
+
+
+class PosLinkSerializer(BaseSerializer):
+    shop: UUIDField = UUIDField(read_only=True)
+
+    class Meta:
+        model = PosLink
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "shop",
+            "slug",
+        ]
+
+    def create(self, validated_data):
+        validated_data["shop"] = Shop.objects.get(id=self.context["view"].kwargs["shop_pk"])
+        return super().create(validated_data)
+
+
+class SubscriptionCustomerSerializer(BaseSerializer):
+    class Meta:
+        model = SubscriptionCustomer
+        fields = [
+            "email",
+            "accepted",
+        ]
+        read_only_fields = [
+            "accepted",
+        ]
+
+
+class SubscriptionSerializer(BaseSerializer):
+    customers: SubscriptionCustomerSerializer = SubscriptionCustomerSerializer(
+        source="existing_customers",
+        many=True,
+        required=False,
+    )
+    amount: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        source="standard_amount",
+        required=True,
+    )
+    currency: CharField = CharField(source="currency.name", required=True)
+    shop: UUIDField = UUIDField(read_only=True)
+    customers_count: IntegerField = IntegerField(source="existing_customers_count", read_only=True)
+    reference: CharField = CharField(read_only=True)
+
+    class Meta:
+        model = Subscription
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "shop",
+            "reference",
+            "interval_day",
+            "currency",
+            "amount",
+            "title",
+            "order_id",
+            "order_description",
+            "customers",
+            "customers_count",
+        ]
+
+    def create(self, validated_data):
+        customers = validated_data.pop("existing_customers", None)
+
+        validated_data["shop"] = Shop.objects.get(id=self.context["view"].kwargs["shop_pk"])
+
+        currency_name = validated_data.pop("currency").pop("name")
+        try:
+            currency: Currency = Currency.objects.get(name=currency_name)
+        except Currency.DoesNotExist:
+            raise CurrencyDoesNotExist
+        validated_data["currency"] = currency
+
+        amount = validated_data.pop("standard_amount")
+        validated_data["amount"] = amount * 10 ** currency.coin.decimals
+
+        with db_transaction.atomic():
+            subscription = super().create(validated_data)
+
+            if customers:
+                for customer in customers:
+                    SubscriptionCustomer.objects.create(
+                        email=customer["email"],
+                        subscription=subscription,
+                    )
+
+        return subscription
+
+    def update(self, instance, validated_data):
+        customers = validated_data.pop("existing_customers", None)
+        subscription = super().update(instance, validated_data)
+        if customers is None:
+            return subscription
+
+        SubscriptionCustomer.objects.filter(subscription=subscription).update(is_deleted=True)
+        for customer in customers:
+            try:
+                SubscriptionCustomer.objects.create(
+                    email=customer["email"],
+                    subscription=subscription,
+                )
+            except IntegrityError:
+                SubscriptionCustomer.objects.filter(
+                    email=customer["email"],
+                    subscription=subscription,
+                ).update(is_deleted=False)
+        return subscription
+
+
+class InviteSubscriptionCustomerSerializer(Serializer):
+    email: EmailField = EmailField(max_length=256)
+    subscription: UUIDField = UUIDField(read_only=True)
+    id: UUIDField = UUIDField(read_only=True)
+
+
+class DailyDepositCurrencySerializer(Serializer):
+    currency_name = CharField()
+    amount = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=2,
+    )
+    percentage = DecimalField(
+        max_digits=5,
+        decimal_places=2,
+    )
+
+
+class PeriodicallyDepositSerializer(Serializer):
+    created_at = DateTimeField()
+    amount = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=2,
+    )
+
+
+class AffiliateDepositSerializer(Serializer):
+    reference: CharField = CharField()
+    created_at: DateTimeField = DateTimeField()
+    estimated_amount: DecimalField = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
+    email: CharField = CharField()
+    level: IntegerField = IntegerField()
+
+
+class ShopWalletSerializer(WithOTPSerializer):
+    shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(read_only=True)
+    currency: CharField = CharField(source="currency.name", required=True)
+    status: CharField = CharField(source="standard_status", read_only=True)
+
+    class Meta:
+        model = ShopWallet
+        fields = [
+            *WithOTPSerializer.Meta.fields,
+            "shop",
+            "currency",
+            "address",
+            "status",
+        ]
+        read_only_fields = [
+            "shop",
+        ]
+
+    def create(self, validated_data):
+        shop_pk = self.context["view"].kwargs["shop_pk"]
+        currency: Currency = get_object_or_404(Currency, name=validated_data["currency"]["name"])
+
+        validated_data["shop"] = get_object_or_404(Shop, pk=shop_pk)
+        validated_data["currency"] = currency
+        return super().create(validated_data)
+
+
+class ShopIPSerializer(WithOTPSerializer):
+    status: CharField = CharField(source="standard_status", read_only=True)
+
+    class Meta:
+        model = ShopIP
+        fields = [
+            *WithOTPSerializer.Meta.fields,
+            "shop",
+            "address",
+            "status",
+        ]
+        read_only_fields = [
+            "shop",
+        ]
+
+    def create(self, validated_data):
+        validated_data["shop"] = Shop.objects.get(id=self.context["view"].kwargs["shop_pk"])
+        return super().create(validated_data)

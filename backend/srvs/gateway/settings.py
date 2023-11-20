@@ -57,7 +57,7 @@ INSTALLED_APPS = [
     "django_filters",
     "corsheaders",
     "drf_spectacular",
-    "backend.srvs.gateway.api",
+    "backend.srvs.gateway.core",
     "backend.srvs.gateway.frontend",
     "backend.srvs.gateway.health",
     "captcha",
@@ -172,7 +172,7 @@ if DEBUG:
 if DISABLE_CSRF and DEBUG:
     REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
         (
-            "backend.srvs.gateway.api.authentication."
+            "backend.srvs.gateway.core.authentication."
             "CsrfExemptSessionAuthentication"
         ),
     ]
@@ -201,7 +201,7 @@ SPECTACULAR_SETTINGS = {
 }
 
 # Authentication
-AUTH_USER_MODEL = "api.User"
+AUTH_USER_MODEL = "core.User"
 
 SITE_ID = env.int("SITE_ID", 1)
 ACCOUNT_AUTHENTICATION_METHOD = "email"
