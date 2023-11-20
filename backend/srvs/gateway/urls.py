@@ -25,23 +25,6 @@ from backend.srvs.gateway.core.views import (
     PublicPosLinkViewSet,
     PublicSubscriptionCustomerViewSet,
     SubscriptionCustomerViewSet,
-    SupportConversionViewSet,
-    SupportCurrencyViewSet,
-    SupportDonationLinkViewSet,
-    SupportHookViewSet,
-    SupportInvoiceViewSet,
-    SupportNetworkViewSet,
-    SupportPaymentViewSet,
-    SupportPosLinkViewSet,
-    SupportSessionViewSet,
-    SupportShopIPViewSet,
-    SupportShopViewSet,
-    SupportShopWalletViewSet,
-    SupportSubscriptionViewSet,
-    SupportTransactionViewSet,
-    SupportUserViewSet,
-    SupportWalletViewSet,
-    SupportWithdrawalViewSet,
     TransactionViewSet,
     UsersViewSet,
     WithdrawalViewSet,
@@ -52,19 +35,21 @@ from backend.srvs.gateway.merchant.urls import (
     shop_router,
 )
 from backend.srvs.gateway.settings import DEBUG, GATEWAY_TYPE
+from backend.srvs.gateway.support.urls import (
+    support_router,
+    support_shop_router,
+)
 
 private_router: BaseRouter
 public_router: BaseRouter
-support_router: BaseRouter
+
 
 if settings.DEBUG:
     private_router = routers.DefaultRouter()
     public_router = routers.DefaultRouter()
-    support_router = routers.DefaultRouter()
 else:
     private_router = routers.SimpleRouter()
     public_router = routers.SimpleRouter()
-    support_router = routers.SimpleRouter()
 
 private_router.register(r"networks", NetworkViewSet, basename="_networks")
 private_router.register(r"coins", CoinViewSet, basename="_coins")
@@ -87,36 +72,6 @@ public_router.register(r"pos-links", PublicPosLinkViewSet, basename="pos_links")
 if DEBUG:
     public_router.register(r"data", PublicDataViewSet, basename="data")
 
-support_router.register(r"users", SupportUserViewSet, basename="support_users")
-support_router.register(r"sessions", SupportSessionViewSet, basename="support_sessions")
-support_router.register(r"shops", SupportShopViewSet, basename="support_shops")
-support_router.register(r"shop-ips", SupportShopIPViewSet, basename="support_ips")
-support_router.register(r"shop-wallets", SupportShopWalletViewSet, basename="support_shop_wallets")
-support_router.register(r"currencies", SupportCurrencyViewSet, basename="support_currencies")
-support_router.register(r"invoices", SupportInvoiceViewSet, basename="support_invoices")
-support_router.register(r"donation-links", SupportDonationLinkViewSet, basename="support_donation_links")
-support_router.register(r"pos-links", SupportPosLinkViewSet, basename="support_pos_links")
-support_router.register(r"subscriptions", SupportSubscriptionViewSet, basename="support_subscriptions")
-support_router.register(r"payments", SupportPaymentViewSet, basename="support_payments")
-support_router.register(r"withdrawals", SupportWithdrawalViewSet, basename="support_withdrawal")
-support_router.register(r"conversions", SupportConversionViewSet, basename="support_conversion")
-support_router.register(r"transactions", SupportTransactionViewSet, basename="support_conversion")
-support_router.register(r"networks", SupportNetworkViewSet, basename="support_networks")
-support_router.register(r"hooks", SupportHookViewSet, basename="support_hooks")
-support_router.register(r"wallets", SupportWalletViewSet, basename="support_wallets")
-
-support_shop_router = routers.NestedSimpleRouter(support_router, r"shops", lookup="shop")
-support_shop_router.register(r"members", SupportShopViewSet.SupportMemberViewSet, basename="support_members")
-support_shop_router.register(r"tokens", SupportShopViewSet.SupportShopTokenViewSet, basename="support_tokens")
-support_shop_router.register(
-    r"referral-links",
-    SupportShopViewSet.SupportReferralLinkViewSet,
-    basename="support_referral_links")
-support_shop_router.register(
-    r"currencies",
-    SupportShopViewSet.SupportShopCurrencyViewSet,
-    basename="support_shops_currencies",
-)
 
 urlpatterns: list[URLPattern | URLResolver]
 urlpatterns = []
