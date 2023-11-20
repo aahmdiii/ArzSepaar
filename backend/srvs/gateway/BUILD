@@ -25,7 +25,7 @@ python_sources(
         "backend/clients/binance",
         "backend/libs/cipher",
 
-        "backend/srvs/gateway/api",
+        "backend/srvs/gateway/core",
         "backend/srvs/gateway/auth",
         "backend/srvs/gateway/frontend",
         "backend/srvs/gateway/health",

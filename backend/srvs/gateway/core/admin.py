@@ -89,7 +89,7 @@ class ReferralLinkAdmin(admin.ModelAdmin):
         if not obj.shop:
             return None
         return format_html(
-            f'<a href="/admin/api/shop/{obj.shop.id}/">'
+            f'<a href="/admin/core/shop/{obj.shop.id}/">'
             f'{obj.shop.name}'
             f'</a>',
         )
@@ -237,7 +237,7 @@ class PaymentAdmin(admin.ModelAdmin):
             return "-"
 
         return format_html(
-            f'<a href="/admin/api/transaction/{obj.transaction_deposit.pk}/">'
+            f'<a href="/admin/core/transaction/{obj.transaction_deposit.pk}/">'
             f'{obj.transaction_deposit}'
             f'</a>',
         )
@@ -249,7 +249,7 @@ class PaymentAdmin(admin.ModelAdmin):
             return "-"
 
         return format_html(
-            f'<a href="/admin/api/transaction/{obj.transaction_collect.pk}/">'
+            f'<a href="/admin/core/transaction/{obj.transaction_collect.pk}/">'
             f'{obj.transaction_collect}'
             f'</a>',
         )
@@ -261,7 +261,7 @@ class PaymentAdmin(admin.ModelAdmin):
             return "-"
 
         return format_html(
-            f'<a href="/admin/api/transaction/{obj.transaction_delegate.pk}/">'
+            f'<a href="/admin/core/transaction/{obj.transaction_delegate.pk}/">'
             f'{obj.transaction_delegate}'
             f'</a>',
         )
@@ -273,7 +273,7 @@ class PaymentAdmin(admin.ModelAdmin):
             return "-"
 
         return format_html(
-            f'<a href="/admin/api/transaction/{obj.transaction_reclaim.pk}/">'
+            f'<a href="/admin/core/transaction/{obj.transaction_reclaim.pk}/">'
             f'{obj.transaction_reclaim}'
             f'</a>',
         )
@@ -283,7 +283,7 @@ class PaymentAdmin(admin.ModelAdmin):
     def invoice_link(self, obj):
         if obj.preliminary_transaction.invoice:
             return format_html(
-                f'<a href="/api/invoice/{obj.preliminary_transaction.invoice.pk}/">'
+                f'<a href="/core/invoice/{obj.preliminary_transaction.invoice.pk}/">'
                 f'{obj.preliminary_transaction.invoice}'
                 f'</a>',
             )
@@ -532,7 +532,7 @@ class WithdrawalAdmin(admin.ModelAdmin):
             return "-"
         transaction = obj.transactions.first()
         return format_html(
-            f'<a href="/admin/api/transaction/{transaction.pk}/">'
+            f'<a href="/admin/core/transaction/{transaction.pk}/">'
             f'{transaction}'
             f'</a>',
         )
@@ -740,13 +740,13 @@ class TransactionAdmin(admin.ModelAdmin):
     def transaction_request_link(self, obj):
         if hasattr(obj.transaction_request, "payment"):
             return format_html(
-                f'<a href="/admin/api/payment/{obj.transaction_request.payment.pk}/">'
+                f'<a href="/admin/core/payment/{obj.transaction_request.payment.pk}/">'
                 f'{obj.transaction_request.payment.pk}'
                 f'</a>',
             )
         if hasattr(obj.transaction_request, "withdrawal"):
             return format_html(
-                f'<a href="/admin/api/withdrawal/{obj.transaction_request.withdrawal.pk}/">'
+                f'<a href="/admin/core/withdrawal/{obj.transaction_request.withdrawal.pk}/">'
                 f'{obj.transaction_request.withdrawal.pk}'
                 f'</a>',
             )
@@ -813,13 +813,13 @@ class InternalTransactionAdmin(admin.ModelAdmin):
         if obj.transaction_request:
             if hasattr(obj.transaction_request, "payment"):
                 return format_html(
-                    f'<a href="/api/payment/{obj.transaction_request.payment.pk}/">'
+                    f'<a href="/core/payment/{obj.transaction_request.payment.pk}/">'
                     f'{obj.transaction_request.payment.pk}'
                     f'</a>',
                 )
             if hasattr(obj.transaction_request, "conversion"):
                 return format_html(
-                    f'<a href="/api/conversion/{obj.transaction_request.conversion.pk}/">'
+                    f'<a href="/core/conversion/{obj.transaction_request.conversion.pk}/">'
                     f'{obj.transaction_request.conversion.pk}'
                     f'</a>',
                 )
