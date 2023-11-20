@@ -153,7 +153,7 @@ REST_FRAMEWORK = {
         "django_filters.rest_framework.DjangoFilterBackend",
     ],
     "DEFAULT_PAGINATION_CLASS": (
-        "rest_framework.pagination.LimitOffsetPagination",
+        "rest_framework.pagination.LimitOffsetPagination"
     ),
     "PAGE_SIZE": 10,
     "DEFAULT_THROTTLE_CLASSES": [
