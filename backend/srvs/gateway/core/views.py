@@ -1271,7 +1271,7 @@ class SupportWithdrawalViewSet(ReadOnlyModelViewSet):
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
 
-        withdraw.accept(
+        withdraw.approve(
             hot_wallet_address=validated_data["address"],
             hot_wallet_pk=validated_data["private_key"],
         )

@@ -1,4 +1,3 @@
-
 from django.contrib.auth.models import Group
 from django.shortcuts import get_object_or_404
 from rest_framework.fields import (
@@ -149,6 +148,7 @@ class BasePublicShopInfoSerializer(ModelSerializer):
             "shop_currencies",
         ]
 
+
 class SessionSerializer(ModelSerializer):
     class Meta:
         model = Session
@@ -158,6 +158,7 @@ class SessionSerializer(ModelSerializer):
             "ip_address",
             "user",
         ]
+
 
 # endregion
 
@@ -411,10 +412,7 @@ class SupportUserGroupSerializer(ModelSerializer):
 
 
 class SupportUserSerializer(ModelSerializer):
-    status: CharField = CharField(
-        source="standard_status",
-        read_only=True,
-    )
+    status: CharField = CharField(read_only=True)
     invitee: CharField = CharField(
         source="referral_link.shop.owner",
         read_only=True,
@@ -502,7 +500,7 @@ class SupportShopTokenSerializer(SupportShopSubResourceSerializer):
 
 class SupportReferralLinkSerializer(SupportShopSubResourceSerializer):
     earnings: DecimalField = DecimalField(max_digits=20, decimal_places=2, read_only=True)
-    page: CharField = CharField(source="standard_page", read_only=True)
+    page: CharField = CharField(read_only=True)
     slug: CharField = CharField(read_only=True)
     registrations_count: IntegerField = IntegerField(read_only=True)
 
@@ -521,7 +519,7 @@ class SupportReferralLinkSerializer(SupportShopSubResourceSerializer):
 
 
 class SupportShopIPSerializer(BaseSerializer):
-    status: CharField = CharField(source="standard_status", read_only=True)
+    status: CharField = CharField(read_only=True)
 
     class Meta:
         model = ShopIP
@@ -535,7 +533,7 @@ class SupportShopIPSerializer(BaseSerializer):
 
 class SupportShopWalletSerializer(BaseSerializer):
     currency: CharField = CharField(source="currency.name", required=True)
-    status: CharField = CharField(source="standard_status", read_only=True)
+    status: CharField = CharField(read_only=True)
 
     class Meta:
         model = ShopWallet
@@ -556,11 +554,11 @@ class SupportShopWalletSerializer(BaseSerializer):
 
 class SupportMemberSerializer(BaseSerializer):
     shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(read_only=True)
-    invoices: CharField = CharField(source="standard_invoices", read_only=True)
-    payments: CharField = CharField(source="standard_payments", read_only=True)
-    api_keys: CharField = CharField(source="standard_api_keys", read_only=True)
-    balances: CharField = CharField(source="standard_balances", read_only=True)
-    shop_settings: CharField = CharField(source="standard_shop_settings", read_only=True)
+    invoices: CharField = CharField(read_only=True)
+    payments: CharField = CharField(read_only=True)
+    api_keys: CharField = CharField(read_only=True)
+    balances: CharField = CharField(read_only=True)
+    shop_settings: CharField = CharField(read_only=True)
 
     class Meta:
         model = Member
@@ -770,7 +768,7 @@ class SupportPaymentSerializer(BaseSerializer):
     reference: CharField = CharField(read_only=True)
     order_id: CharField = CharField(read_only=True)
     order_description: CharField = CharField(read_only=True)
-    status: CharField = CharField(source="standard_status", read_only=True)
+    status: CharField = CharField(read_only=True)
     address: CharField = CharField(read_only=True)
     currency: CharField = CharField(source="currency.name", read_only=True)
     amount: DecimalField = DecimalField(
@@ -807,10 +805,7 @@ class SupportPaymentSerializer(BaseSerializer):
         source="standard_commission",
         read_only=True,
     )
-    type: CharField = CharField(
-        source="standard_type",
-        read_only=True,
-    )
+    type: CharField = CharField(read_only=True)
 
     class Meta:
         model = Payment
@@ -869,10 +864,7 @@ class SupportWithdrawalSerializer(BaseSerializer):
         decimal_places=ROUND_DECIMAL,
         source="standard_commission",
     )
-    type: CharField = CharField(
-        source="standard_type",
-        read_only=True,
-    )
+    type: CharField = CharField(read_only=True)
 
     class Meta:
         model = Withdrawal
@@ -926,10 +918,7 @@ class SupportConversionSerializer(BaseSerializer):
     status: CharField = CharField(
         source="get_status_display",
     )
-    type: CharField = CharField(
-        source="standard_type",
-        read_only=True,
-    )
+    type: CharField = CharField(read_only=True)
 
     class Meta:
         model = Conversion
@@ -957,10 +946,7 @@ class SupportTransactionSerializer(BaseSerializer):
         source="currency.name",
         read_only=True,
     )
-    type: CharField = CharField(
-        source="standard_type",
-        read_only=True,
-    )
+    type: CharField = CharField(read_only=True)
 
     class Meta:
         model = Transaction
@@ -1448,6 +1434,4 @@ class PublicSubscriptionCustomerSerializer(BaseSerializer):
             "email",
         ]
 
-
 # endregion
-

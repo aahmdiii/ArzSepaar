@@ -416,12 +416,12 @@ class ConversionAdmin(admin.ModelAdmin):
         "convert_transactions",
         "binance_withdraw",
         "verify_binance_withdraw",
-        "accept_conversion",
-        "cancel_conversion",
+        "approve_conversion",
+        "disapprove_conversion",
     ]
 
-    @admin.action(description="accept conversion")
-    def accept_conversion(self, request, queryset):
+    @admin.action(description="approve conversion")
+    def approve_conversion(self, request, queryset):
         networks = []
         for conversion in queryset:
             network_name = conversion.currency.network.name
@@ -439,7 +439,7 @@ class ConversionAdmin(admin.ModelAdmin):
             try:
                 for conversion in queryset:
                     conversion: Conversion = conversion
-                    conversion.accept(
+                    conversion.approve(
                         hot_wallet_address=request.POST["address"],
                         hot_wallet_pk=request.POST["private_key"],
                     )
@@ -457,12 +457,12 @@ class ConversionAdmin(admin.ModelAdmin):
 
         return render(
             request,
-            "admin/accept_conversion.html",
+            "admin/approve_conversion.html",
             context={"conversions": queryset},
         )
 
-    @admin.action(description="cancel conversion")
-    def cancel_conversion(self, request, queryset: QuerySet):
+    @admin.action(description="disapprove conversion")
+    def disapprove_conversion(self, request, queryset: QuerySet):
         if queryset.count() > 1:
             messages.error(request, "Please just select one item")
             return
@@ -472,7 +472,7 @@ class ConversionAdmin(admin.ModelAdmin):
             messages.error(request, "Invalid type")
             return
 
-        conversion.cancel()
+        conversion.disapprove()
 
     @admin.action(description="convert transactions")
     def convert_transactions(self, request, queryset: QuerySet):
@@ -514,15 +514,15 @@ class WithdrawalAdmin(admin.ModelAdmin):
         "standard_commission",
         "created_at",
         "transaction_link",
-        "standard_status",
+        "status",
     )
     list_filter = ("currency", ("created_at", DateFieldListFilter))
     search_fields = ("id", "address")
     ordering = ("-created_at",)
     actions = [
         "manual_withdraw",
-        "accept_withdraw",
-        "cancel_withdraw",
+        "approve_withdraw",
+        "disapprove_withdraw",
         "extract_transaction",
         "extract_internal_transaction",
     ]
@@ -571,8 +571,8 @@ class WithdrawalAdmin(admin.ModelAdmin):
             context={"withdraw": withdraw},
         )
 
-    @admin.action(description="accept withdraw")
-    def accept_withdraw(self, request, queryset):
+    @admin.action(description="approve withdraw")
+    def approve_withdraw(self, request, queryset):
         networks = []
         for withdraw in queryset:
             network_name = withdraw.currency.network.name
@@ -589,7 +589,7 @@ class WithdrawalAdmin(admin.ModelAdmin):
         if "apply" in request.POST:
             try:
                 for withdraw in queryset:
-                    withdraw.accept(
+                    withdraw.approve(
                         hot_wallet_address=request.POST["address"],
                         hot_wallet_pk=request.POST["private_key"],
                     )
@@ -605,12 +605,12 @@ class WithdrawalAdmin(admin.ModelAdmin):
 
         return render(
             request,
-            "admin/accept_withdraw.html",
+            "admin/approve_withdraw.html",
             context={"withdraws": queryset},
         )
 
-    @admin.action(description="cancel withdraw")
-    def cancel_withdraw(self, request, queryset: QuerySet):
+    @admin.action(description="disapprove withdraw")
+    def disapprove_withdraw(self, request, queryset: QuerySet):
         if queryset.count() > 1:
             messages.error(request, "Please just select one item")
             return
@@ -624,7 +624,7 @@ class WithdrawalAdmin(admin.ModelAdmin):
             messages.error(request, "Invalid type")
             return
 
-        withdraw.cancel()
+        withdraw.disapprove()
 
     @admin.action(description="extract transaction")
     def extract_transaction(self, request, queryset: QuerySet):

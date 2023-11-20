@@ -352,7 +352,7 @@ class PaymentSerializer(BaseSerializer):
     order_description: CharField = CharField(default=None)
 
     reference: CharField = CharField(read_only=True)
-    status: CharField = CharField(source="standard_status", read_only=True)
+    status: CharField = CharField(read_only=True)
     address: CharField = CharField(source="wallet.address", read_only=True)
     received_amount: DecimalField = DecimalField(
         source="standard_received_amount",
@@ -451,10 +451,7 @@ class BaseWithdrawalSerializer(BaseSerializer):
     )
     shop: UUIDField = UUIDField(source="preliminary_transaction.shop", read_only=True)
     reference: CharField = CharField(read_only=True)
-    status: CharField = CharField(
-        source="get_status_display",
-        read_only=True,
-    )
+    status: CharField = CharField(read_only=True)
     fee: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
@@ -586,24 +583,18 @@ class ConversionSerializer(BaseSerializer):
     )
     currency: CharField = CharField(source="currency.name", required=True)
     destination_currency: CharField = CharField(source="destination_currency.name", required=True)
-
     shop: UUIDField = UUIDField(
         source="preliminary_transaction.shop",
         read_only=True,
     )
     reference: CharField = CharField(read_only=True)
-
     converted_amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
         source="standard_converted_amount",
         read_only=True,
     )
-
-    status: CharField = CharField(
-        source="get_status_display",
-        read_only=True,
-    )
+    status: CharField = CharField(read_only=True)
     fee: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
@@ -616,10 +607,7 @@ class ConversionSerializer(BaseSerializer):
         source="standard_commission",
         read_only=True,
     )
-    type: CharField = CharField(
-        source="get_type_display",
-        read_only=True,
-    )
+    type: CharField = CharField(read_only=True)
 
     class Meta:
         model = Conversion
@@ -697,7 +685,7 @@ class ReferralLinkSerializer(ModelSerializer):
         decimal_places=ROUND_DECIMAL,
         read_only=True,
     )
-    standard_page: CharField = CharField(read_only=True)
+    page: CharField = CharField(read_only=True)
     registrations_count: IntegerField = IntegerField(read_only=True)
     visited_count: IntegerField = IntegerField(read_only=True)
 
@@ -709,7 +697,6 @@ class ReferralLinkSerializer(ModelSerializer):
             "page",
             "slug",
             "earnings",
-            "standard_page",
             "registrations_count",
             "visited_count",
         ]
@@ -939,7 +926,7 @@ class AffiliateDepositSerializer(Serializer):
 class ShopWalletSerializer(WithOTPSerializer):
     shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(read_only=True)
     currency: CharField = CharField(source="currency.name", required=True)
-    status: CharField = CharField(source="standard_status", read_only=True)
+    status: CharField = CharField(read_only=True)
 
     class Meta:
         model = ShopWallet
@@ -964,7 +951,7 @@ class ShopWalletSerializer(WithOTPSerializer):
 
 
 class ShopIPSerializer(WithOTPSerializer):
-    status: CharField = CharField(source="standard_status", read_only=True)
+    status: CharField = CharField(read_only=True)
 
     class Meta:
         model = ShopIP

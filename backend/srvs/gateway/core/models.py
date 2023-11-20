@@ -37,7 +37,6 @@ from django.db.models import (
     F,
     FloatField,
     ForeignKey,
-    IntegerChoices,
     IntegerField,
     JSONField,
     Manager,
@@ -50,6 +49,7 @@ from django.db.models import (
     SlugField,
     SmallIntegerField,
     Sum,
+    TextChoices,
     TextField,
     URLField,
     UUIDField,
@@ -300,12 +300,12 @@ class BaseAbstractModel(Model):
 
 
 class User(AbstractUser):
-    class Status(IntegerChoices):
-        NEW: int = 1
-        CREATED: int = 2
-        PENDING: int = 3
-        ACCEPTED: int = 4
-        REJECTED: int = 5
+    class Status(TextChoices):
+        NEW: str = "NEW"
+        CREATED: str = "CREATED"
+        PENDING: str = "PENDING"
+        ACCEPTED: str = "ACCEPTED"
+        REJECTED: str = "REJECTED"
 
     id: UUIDField[str] = UUIDField(
         primary_key=True,
@@ -344,7 +344,8 @@ class User(AbstractUser):
     kyc_pending_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
     kyc_accepted_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
     kyc_rejected_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
-    status: SmallIntegerField[int] = SmallIntegerField(
+    status: CharField[str] = CharField(
+        max_length=25,
         choices=Status.choices,
         default=Status.NEW,
         db_index=True,
@@ -365,15 +366,6 @@ class User(AbstractUser):
                 shop: Shop = Shop.objects.create(name="default", owner=self)
                 self.default_shop = shop
             super().save(*args, **kwargs)
-
-    @property
-    def standard_status(self) -> str:
-        for choose in self.Status.choices:
-            value, name = choose
-            if value == self.status:
-                return name.upper()
-
-        raise ValueError("invalid status")
 
     @property
     def shops(self) -> ManyToManyField[list[Shop]]:
@@ -445,12 +437,13 @@ class User(AbstractUser):
 
 
 class ReferralLink(BaseAbstractModel):
-    class PageType(IntegerChoices):
-        WEBSITE: int = 1
-        REGISTER: int = 2
+    class PageType(TextChoices):
+        WEBSITE: str = "WEBSITE"
+        REGISTER: str = "REGISTER"
 
     name: CharField = CharField(max_length=50)
-    page: SmallIntegerField[int] = SmallIntegerField(
+    page: CharField[str] = CharField(
+        max_length=25,
         choices=PageType.choices,
         default=PageType.REGISTER,
         db_index=True,
@@ -472,15 +465,6 @@ class ReferralLink(BaseAbstractModel):
         ordering = ["-created_at"]
 
     objects = ReferralLinkManager()
-
-    @property
-    def standard_page(self) -> str:
-        page = None
-        for page_type in self.PageType.choices:
-            value, name = page_type
-            if value == self.page:
-                page = name.upper()
-        return page
 
     @property
     def earnings(self) -> float:
@@ -1246,10 +1230,10 @@ class ShopToken(BaseToken):
 
 
 class Member(BaseAbstractModel):
-    class PermissionType(IntegerChoices):
-        DISABLED = 1
-        VIEW = 2
-        CHANGE = 3
+    class PermissionType(TextChoices):
+        DISABLED: str = "DISABLED"
+        VIEW: str = "VIEW"
+        CHANGE: str = "CHANGE"
 
     user: ForeignKey[User] = ForeignKey(
         to=User,
@@ -1259,41 +1243,31 @@ class Member(BaseAbstractModel):
         to=Shop,
         on_delete=RESTRICT,
     )
-    invoices: SmallIntegerField[int] = SmallIntegerField(
+    invoices: CharField[str] = CharField(
+        max_length=25,
         choices=PermissionType.choices,
         default=PermissionType.DISABLED,
     )
-    payments: SmallIntegerField[int] = SmallIntegerField(
+    payments: CharField[str] = CharField(
+        max_length=25,
         choices=PermissionType.choices,
         default=PermissionType.DISABLED,
     )
-    api_keys: SmallIntegerField[int] = SmallIntegerField(
+    api_keys: CharField[str] = CharField(
+        max_length=25,
         choices=PermissionType.choices,
         default=PermissionType.DISABLED,
     )
-    balances: SmallIntegerField[int] = SmallIntegerField(
+    balances: CharField[str] = CharField(
+        max_length=25,
         choices=PermissionType.choices,
         default=PermissionType.DISABLED,
     )
-    shop_settings: SmallIntegerField[int] = SmallIntegerField(
+    shop_settings: CharField[str] = CharField(
+        max_length=25,
         choices=PermissionType.choices,
         default=PermissionType.DISABLED,
     )
-
-    def get_invoices_display(self) -> str:
-        raise NotImplementedError
-
-    def get_payments_display(self) -> str:
-        raise NotImplementedError
-
-    def get_api_keys_display(self) -> str:
-        raise NotImplementedError
-
-    def get_balances_display(self) -> str:
-        raise NotImplementedError
-
-    def get_shop_settings_display(self) -> str:
-        raise NotImplementedError
 
     def save(self, *args, **kwargs):
         membership: QuerySet[Member] = Member.objects.filter(user=self.user, shop=self.shop)
@@ -1308,52 +1282,25 @@ class Member(BaseAbstractModel):
 
         return super().save(*args, **kwargs)
 
-    @property
-    def standard_invoices(self) -> str:
-        return self.get_invoices_display().upper()
-
-    @property
-    def standard_payments(self) -> str:
-        return self.get_payments_display().upper()
-
-    @property
-    def standard_api_keys(self) -> str:
-        return self.get_api_keys_display().upper()
-
-    @property
-    def standard_balances(self) -> str:
-        return self.get_balances_display().upper()
-
-    @property
-    def standard_shop_settings(self) -> str:
-        return self.get_shop_settings_display().upper()
-
 
 class ShopIP(BaseAbstractModel):
-    class Status(IntegerChoices):
-        PENDING: int = 1
-        ACTIVE: int = 2
-        INACTIVE: int = 3
+    class Status(TextChoices):
+        PENDING: str = "PENDING"
+        ACTIVE: str = "ACTIVE"
+        INACTIVE: str = "INACTIVE"
 
     shop: ForeignKey = ForeignKey(
         to=Shop, on_delete=RESTRICT, related_name="ips", db_index=True,
     )
     address: CharField = CharField(max_length=39)
-    status: SmallIntegerField[int] = SmallIntegerField(
+    status: CharField[str] = CharField(
+        max_length=25,
         choices=Status.choices,
         default=Status.PENDING,
         db_index=True,
     )
+
     ordering_fields = ["-created_at"]
-
-    @property
-    def standard_status(self) -> str:
-        for choose in self.Status.choices:
-            value, name = choose
-            if value == self.status:
-                return name.upper()
-
-        raise ValueError("invalid status")
 
     def accept(self):
         self.status = self.Status.ACTIVE
@@ -1365,10 +1312,10 @@ class ShopIP(BaseAbstractModel):
 
 
 class ShopWallet(BaseAbstractModel):
-    class Status(IntegerChoices):
-        PENDING: int = 1
-        ACTIVE: int = 2
-        INACTIVE: int = 3
+    class Status(TextChoices):
+        PENDING: str = "PENDING"
+        ACTIVE: str = "ACTIVE"
+        INACTIVE: str = "INACTIVE"
 
     shop: ForeignKey = ForeignKey(
         to=Shop, on_delete=RESTRICT, related_name="wallets", db_index=True,
@@ -1380,7 +1327,8 @@ class ShopWallet(BaseAbstractModel):
         db_index=True,
     )
     address: TextField[str] = TextField()
-    status: SmallIntegerField[int] = SmallIntegerField(
+    status: CharField[str] = CharField(
+        max_length=25,
         choices=Status.choices,
         default=Status.PENDING,
         db_index=True,
@@ -1393,15 +1341,6 @@ class ShopWallet(BaseAbstractModel):
                 "selected currency is disable please select another coin",
             )
         super().save(*args, **kwargs)
-
-    @property
-    def standard_status(self) -> str:
-        for choose in self.Status.choices:
-            value, name = choose
-            if value == self.status:
-                return name.upper()
-
-        raise ValueError("invalid status")
 
     def accept(self):
         self.status = self.Status.ACTIVE
@@ -1456,10 +1395,10 @@ class PreliminaryTransaction(BaseAbstractModel):
 
 
 class Invoice(PreliminaryTransaction):
-    class Method(IntegerChoices):
-        ONLINE: int = 1
-        MANUAL: int = 2
-        MOCK: int = 3
+    class Method(TextChoices):
+        ONLINE: str = "ONLINE"
+        MANUAL: str = "MANUAL"
+        MOCK: str = "MOCK"
 
     order_id: TextField[str] = TextField(
         max_length=100,
@@ -1482,7 +1421,8 @@ class Invoice(PreliminaryTransaction):
         related_name="invoices",
         db_index=True,
     )
-    method: SmallIntegerField[int] = SmallIntegerField(
+    method: CharField[str] = CharField(
+        max_length=25,
         choices=Method.choices,
     )
     fixed_rate: BooleanField[bool] = BooleanField(default=True)
@@ -1669,26 +1609,10 @@ class SubscriptionCustomer(BaseAbstractModel):
 
 
 class TransactionRequest(BaseAbstractModel):
-    class Method(IntegerChoices):
-        ONLINE: int = 1
-        MANUAL: int = 2
-        MOCK: int = 3
-
-    class Status(IntegerChoices):
-        ACCEPTING: int = 1
-        PENDING: int = 2
-        CONFIRMING: int = 3
-        EXPIRED: int = 4
-        COMPLETED: int = 5
-        REJECTED: int = 6
-        REFUNDING: int = 7
-        REFUNDED: int = 8
-        CANCELED: int = 9
-        DELAYED: int = 10
-        UNDERPAID: int = 11
-        OVERPAID: int = 12
-        MULTIPLE: int = 13
-        RESOLVED: int = 14
+    class Method(TextChoices):
+        ONLINE: str = "ONLINE"
+        MANUAL: str = "MANUAL"
+        MOCK: str = "MOCK"
 
     reference: TextField[str] = TextField(
         null=True,
@@ -1724,17 +1648,14 @@ class TransactionRequest(BaseAbstractModel):
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
     )
-    method: SmallIntegerField[int] = SmallIntegerField(
+    method: CharField[str] = CharField(
+        max_length=25,
         choices=Method.choices,
         default=Method.ONLINE,
+        db_index=True,
     )
     confirmed_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
     rejected_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
-    status: SmallIntegerField[int] = SmallIntegerField(
-        choices=Status.choices,
-        default=Status.PENDING,
-        db_index=True,
-    )
     preliminary_transaction: ForeignKey[PreliminaryTransaction] = ForeignKey(
         to=PreliminaryTransaction,
         on_delete=RESTRICT,
@@ -1844,15 +1765,6 @@ class TransactionRequest(BaseAbstractModel):
         return fee * native_rate
 
     @property
-    def standard_status(self) -> str:
-        status = None
-        for choose in self.Status.choices:
-            value, name = choose
-            if value == self.status:
-                status = name.upper()
-        return status
-
-    @property
     def dust(self) -> bool:
         return self.fee > self.amount
 
@@ -1883,12 +1795,23 @@ class Wallet(BaseAbstractModel):
 
 
 class Payment(TransactionRequest):
-    class Type(IntegerChoices):
-        INVOICE_PAYMENT: int = 1
-        POS_PAYMENT: int = 2
-        DONATION_PAYMENT: int = 3
-        SUBSCRIBE_PAYMENT: int = 4
-        PAYMENT = 5
+    class Status(TextChoices):
+        PENDING: str = "PENDING"
+        CONFIRMING: str = "CONFIRMING"
+        EXPIRED: str = "EXPIRED"
+        COMPLETED: str = "COMPLETED"
+        REJECTED: str = "REJECTED"
+        DELAYED: str = "DELAYED"
+        UNDERPAID: str = "UNDERPAID"
+        OVERPAID: str = "OVERPAID"
+        MULTIPLE: str = "MULTIPLE"
+
+    class Type(TextChoices):
+        INVOICE_PAYMENT: str = "INVOICE_PAYMENT"
+        POS_PAYMENT: str = "POS_PAYMENT"
+        DONATION_PAYMENT: str = "DONATION_PAYMENT"
+        SUBSCRIBE_PAYMENT: str = "SUBSCRIBE_PAYMENT"
+        PAYMENT: str = "PAYMENT"
 
     fixed_rate: BooleanField[bool] = BooleanField(default=True)
     fee_paid_by_user: BooleanField[bool] = BooleanField(default=False)
@@ -1910,7 +1833,8 @@ class Payment(TransactionRequest):
         decimal_places=PERCENTAGE_DECIMAL_PLACES,
         default=0,
     )
-    type: SmallIntegerField[int] = SmallIntegerField(
+    type: CharField[str] = CharField(
+        max_length=25,
         choices=Type.choices,
         db_index=True,
     )
@@ -1918,7 +1842,6 @@ class Payment(TransactionRequest):
     donation_email: CharField = CharField(max_length=128, null=True, blank=True)
     donation_phone: CharField = CharField(max_length=64, null=True, blank=True)
     donation_social_link: CharField = CharField(max_length=256, null=True, blank=True)
-
     wallet: ForeignKey[Wallet] = ForeignKey(
         to=Wallet,
         on_delete=RESTRICT,
@@ -1932,11 +1855,14 @@ class Payment(TransactionRequest):
         blank=True,
         related_name="payments",
     )
+    status: CharField[str] = CharField(
+        max_length=25,
+        choices=Status.choices,
+        default=Status.PENDING,
+        db_index=True,
+    )
 
     objects = PaymentManager()
-
-    def get_type_display(self) -> str:
-        raise NotImplementedError
 
     @property
     def preliminary_model(self):
@@ -1979,10 +1905,6 @@ class Payment(TransactionRequest):
             outcome = Decimal(shop_transaction["total"])
 
         return outcome
-
-    @property
-    def standard_type(self) -> str:
-        return self.get_type_display().upper()
 
     @property
     def standard_received_amount(self) -> float:
@@ -2172,8 +2094,6 @@ class Payment(TransactionRequest):
                     self.preliminary_transaction.invoice.method = Invoice.Method.MANUAL
                     self.preliminary_transaction.invoice.save()
 
-                self.status = TransactionRequest.Status.RESOLVED
-
                 self.method = TransactionRequest.Method.MANUAL
                 self.expired_at = None
                 self.save()
@@ -2220,7 +2140,7 @@ class Payment(TransactionRequest):
                 conversion.currency = self.currency
                 conversion.destination_currency = self.preliminary_transaction.shop.auto_convert_currency
                 conversion.amount = conversion_amount
-                conversion.status = TransactionRequest.Status.PENDING
+                conversion.status = self.Status.PENDING
                 conversion.type = Conversion.Type.CONVERT
                 conversion.commission = self.commission
                 conversion.fee = self.fee
@@ -2548,11 +2468,11 @@ class Payment(TransactionRequest):
             )
 
         if self.rejected_at:
-            self.status = TransactionRequest.Status.REJECTED
+            self.status = self.Status.REJECTED
         elif self.expired_at:
-            self.status = TransactionRequest.Status.EXPIRED
+            self.status = self.Status.EXPIRED
         elif not self.confirmed_at and deposits and deposits.exists():
-            self.status = TransactionRequest.Status.CONFIRMING
+            self.status = self.Status.CONFIRMING
         elif deposits and self.confirmed_at:
             first_deposit_date = deposits.aggregate(Min("block_date"))[
                 "block_date__min"
@@ -2569,38 +2489,49 @@ class Payment(TransactionRequest):
             multiple = deposit_count > 1
 
             if delayed:
-                self.status = TransactionRequest.Status.DELAYED
+                self.status = self.Status.DELAYED
             elif multiple:
-                self.status = TransactionRequest.Status.MULTIPLE
+                self.status = self.Status.MULTIPLE
             elif underpaid:
-                self.status = TransactionRequest.Status.UNDERPAID
+                self.status = self.Status.UNDERPAID
             elif overpaid:
-                self.status = TransactionRequest.Status.OVERPAID
+                self.status = self.Status.OVERPAID
             else:
-                self.status = TransactionRequest.Status.COMPLETED
+                self.status = self.Status.COMPLETED
         elif self.due_date < timezone.now():
-            self.status = TransactionRequest.Status.EXPIRED
+            self.status = self.Status.EXPIRED
 
 
 class Withdrawal(TransactionRequest):
-    class Type(IntegerChoices):
-        WITHDRAW: int = 1
-        AFFILIATE_WITHDRAW: int = 2
-        BANK_WITHDRAWAL = 3
-        MASS_WITHDRAWAL = 4
+    class Status(TextChoices):
+        APPROVING: str = "APPROVING"
+        PENDING: str = "PENDING"
+        CONFIRMING: str = "CONFIRMING"
+        COMPLETED: str = "COMPLETED"
+        DISAPPROVED: str = "DISAPPROVED"
+
+    class Type(TextChoices):
+        WITHDRAW: str = "WITHDRAW"
+        AFFILIATE_WITHDRAW: str = "AFFILIATE_WITHDRAW"
+        BANK_WITHDRAWAL: str = "BANK_WITHDRAWAL"
+        MASS_WITHDRAWAL: str = "MASS_WITHDRAWAL"
 
     address: TextField[str] = TextField(unique=False, db_index=True, null=False, blank=False)
     external_reference: TextField[str] = TextField(null=True, blank=True)
     note: TextField[str] = TextField(null=True, blank=True)
     transaction_hash: TextField[str] = TextField(unique=True, null=True, blank=True)
     accepted_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
-    type: SmallIntegerField[int] = SmallIntegerField(
+    type: CharField[str] = CharField(
+        max_length=25,
         choices=Type.choices,
         db_index=True,
     )
-
-    def get_type_display(self) -> str:
-        raise NotImplementedError
+    status: CharField[str] = CharField(
+        max_length=25,
+        choices=Status.choices,
+        default=Status.PENDING,
+        db_index=True,
+    )
 
     def save(self, *args, **kwargs):
         is_adding_shop_withdrawal = self._state.adding and self.type in (
@@ -2624,16 +2555,19 @@ class Withdrawal(TransactionRequest):
             if (self.fee + self.commission) >= self.amount:
                 raise DustTransaction
 
-            self.status = TransactionRequest.Status.ACCEPTING
+            self.status = self.Status.APPROVING
 
-        if self.accepted_at:
-            self.status = TransactionRequest.Status.PENDING
+        if self.accepted_at is not None:
+            self.status = self.Status.PENDING
 
-        if self.transaction_hash:
-            self.status = TransactionRequest.Status.CONFIRMING
+        if self.transaction_hash is not None:
+            self.status = self.Status.CONFIRMING
 
-        if self.confirmed_at:
-            self.status = TransactionRequest.Status.COMPLETED
+        if self.confirmed_at is not None:
+            self.status = self.Status.COMPLETED
+
+        if self.rejected_at is not None:
+            self.status = self.Status.DISAPPROVED
 
         super().save(*args, **kwargs)
 
@@ -2644,11 +2578,7 @@ class Withdrawal(TransactionRequest):
                 amount=self.amount,
             )
 
-    @property
-    def standard_type(self) -> str:
-        return self.get_type_display().upper()
-
-    def cancel(self):
+    def disapprove(self):
         if self.confirmed_at:
             return
 
@@ -2734,7 +2664,7 @@ class Withdrawal(TransactionRequest):
             self.confirmed_at = timezone.now()
             self.save()
 
-    def accept(self, hot_wallet_address: str, hot_wallet_pk: str):
+    def approve(self, hot_wallet_address: str, hot_wallet_pk: str):
         if self.accepted_at:
             raise AlreadyAccepted
 
@@ -2764,9 +2694,15 @@ class Withdrawal(TransactionRequest):
 
 
 class Conversion(TransactionRequest):
-    class Type(IntegerChoices):
-        CONVERT: int = 1
-        MANUAL_CONVERT: int = 2
+    class Status(TextChoices):
+        APPROVING: str = "APPROVING"
+        PENDING: str = "PENDING"
+        COMPLETED: str = "COMPLETED"
+        DISAPPROVED: str = "DISAPPROVED"
+
+    class Type(TextChoices):
+        CONVERT: str = "CONVERT"
+        MANUAL_CONVERT: str = "MANUAL_CONVERT"
 
     converted: BooleanField[bool] = BooleanField(default=False)
     converted_amount: FloatField[float] = FloatField(default=0)
@@ -2791,17 +2727,17 @@ class Conversion(TransactionRequest):
         null=True,
         blank=True,
     )
-    type: SmallIntegerField[int] = SmallIntegerField(
+    type: CharField[str] = CharField(
+        max_length=25,
         choices=Type.choices,
         db_index=True,
     )
-
-    def get_type_display(self) -> str:
-        raise NotImplementedError
-
-    @property
-    def standard_type(self) -> str:
-        return self.get_type_display().upper()
+    status: CharField[str] = CharField(
+        max_length=25,
+        choices=Status.choices,
+        default=Status.PENDING,
+        db_index=True,
+    )
 
     @property
     def standard_converted_amount(self) -> Decimal:
@@ -2900,12 +2836,12 @@ class Conversion(TransactionRequest):
         deposit_internal_transaction.shop = self.preliminary_transaction.shop
         deposit_internal_transaction.save()
 
-        self.status = TransactionRequest.Status.COMPLETED
+        self.status = self.Status.COMPLETED
         self.save()
 
         return transaction
 
-    def accept(self, hot_wallet_address: str, hot_wallet_pk: str):
+    def approve(self, hot_wallet_address: str, hot_wallet_pk: str):
         if self.accepted_at:
             raise ConversionAlreadyAccepted
 
@@ -2913,7 +2849,7 @@ class Conversion(TransactionRequest):
 
         with db_transaction.atomic():
             self.accepted_at = timezone.now()
-            self.status = TransactionRequest.Status.PENDING
+            self.status = self.Status.PENDING
             self.save()
 
             receiver: str = binance.get_deposit_address(
@@ -2961,7 +2897,7 @@ class Conversion(TransactionRequest):
 
         return transaction
 
-    def cancel(self):
+    def disapprove(self):
         self.rejected_at = timezone.now()
         self.save()
         InternalTransaction.remove_initial_withdrawal(
@@ -2994,7 +2930,7 @@ class Conversion(TransactionRequest):
             if min_amount > self.amount:
                 raise UnderMinimumAcceptedAmount
 
-            self.status = TransactionRequest.Status.ACCEPTING
+            self.status = self.Status.APPROVING
 
             self.fee = self.calculated_fee * 2
             self.commission = self.amount * self.preliminary_transaction.shop.commission_rate
@@ -3004,6 +2940,9 @@ class Conversion(TransactionRequest):
             balance = self.preliminary_transaction.shop.balance(self.currency)
             if self.amount > balance:
                 raise InsufficientBalance
+
+        if self.rejected_at is not None:
+            self.status = self.Status.DISAPPROVED
 
         super().save(*args, **kwargs)
 
@@ -3016,15 +2955,15 @@ class Conversion(TransactionRequest):
 
 
 class Transaction(BaseAbstractModel):
-    class Type(IntegerChoices):
-        DEPOSIT: int = 1
-        DELEGATE: int = 2
-        COLLECT: int = 3
-        RECLAIM: int = 4
-        MANUAL_COLLECT: int = 5
-        WITHDRAW: int = 6
-        MANUAL_WITHDRAW: int = 7
-        BINANCE_WITHDRAW: int = 8
+    class Type(TextChoices):
+        DEPOSIT: str = "DEPOSIT"
+        DELEGATE: str = "DELEGATE"
+        COLLECT: str = "COLLECT"
+        RECLAIM: str = "RECLAIM"
+        MANUAL_COLLECT: str = "MANUAL_COLLECT"
+        WITHDRAW: str = "WITHDRAW"
+        MANUAL_WITHDRAW: str = "MANUAL_WITHDRAW"
+        BINANCE_WITHDRAW: str = "BINANCE_WITHDRAW"
 
     transaction_request: ForeignKey[TransactionRequest] = ForeignKey(
         TransactionRequest,
@@ -3045,7 +2984,8 @@ class Transaction(BaseAbstractModel):
         on_delete=RESTRICT,
         related_name="transactions",
     )
-    type: SmallIntegerField[int] = SmallIntegerField(
+    type: CharField[str] = CharField(
+        max_length=25,
         choices=Type.choices,
     )
     height: BigIntegerField[int] = BigIntegerField(null=True, blank=True)
@@ -3055,9 +2995,6 @@ class Transaction(BaseAbstractModel):
         decimal_places=0,
     )
 
-    def get_type_display(self) -> str:
-        raise NotImplementedError
-
     @property
     def dust(self) -> bool:
         return self.transaction_request.fee > self.amount
@@ -3065,10 +3002,6 @@ class Transaction(BaseAbstractModel):
     @property
     def internal_transactions(self):
         raise NotImplementedError
-
-    @property
-    def standard_type(self) -> str:
-        return self.get_type_display().upper()
 
     def confirmations(self):
         current_block: Block = Block.objects.filter(
@@ -3260,17 +3193,18 @@ class Block(BaseAbstractModel):
 
 
 class InternalTransaction(BaseAbstractModel):
-    class Type(IntegerChoices):
-        Deposit: int = 1
-        Withdraw: int = 2
-        Affiliate: int = 3
-        Withdraw_Affiliate: int = 4
+    class Type(TextChoices):
+        Deposit: str = "Deposit"
+        Withdraw: str = "Withdraw"
+        Affiliate: str = "Affiliate"
+        Withdraw_Affiliate: str = "Withdraw_Affiliate"
 
     amount: DecimalField[decimal] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
     )
-    type: SmallIntegerField[int] = SmallIntegerField(
+    type: CharField[str] = CharField(
+        max_length=25,
         choices=Type.choices,
         db_index=True,
     )
