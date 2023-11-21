@@ -11,6 +11,7 @@ import {
 } from '@merchant/app/modules/settings/core/model';
 import { CurrencyBox } from '@merchant/app/modules/settings/core/style';
 import Skeleton from '@mui/material/Skeleton';
+import { ZionColor } from '@mui/material/styles/createPalette';
 
 const CurrencyItemBox: FC<ICurrencyItemBox> = ({ currencyTitle }) => {
   return (
@@ -36,10 +37,18 @@ const MainPage: FC<IMainPage> = ({
             {t('settings.autoConvert.title')}
           </Typography>
           <br />
-          <Typography variant="smallMedium">
+          <Typography
+            variant="smallMedium"
+            color={(theme) =>
+              (theme.palette.primary as ZionColor)['contrastText']
+            }
+          >
             {t('settings.autoConvert.description')}
-            <Typography variant="smallMedium" color="success.400">
-              {t('settings.autoConvert.moreDescribe')}
+            <Typography
+              variant="smallSemiBold"
+              color={(theme) => (theme.palette.success as ZionColor)['400']}
+            >
+              &nbsp;{t('settings.autoConvert.moreDescribe')}
             </Typography>
           </Typography>
         </Box>

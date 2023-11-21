@@ -164,6 +164,7 @@ export interface ISubscriptionInfo {
   interval_day: string;
   created_at: string;
   modified_at: string;
+  customers_count?: number;
   customers: ISubscriptionInfoTable[];
 
   [key: string]: any;

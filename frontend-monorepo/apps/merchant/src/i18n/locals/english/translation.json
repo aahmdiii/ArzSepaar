@@ -124,7 +124,8 @@
   },
   "invoiceTools": {
     "createInvoiceLink": "Create invoice link",
-    "createInvoiceLinkDescription": "Here you can create an invoice link and share it with your customer. This can be used in case they didn't pay enough by using regular invoice tools. How to create an invoice link?",
+    "createInvoiceLinkDescription": "Here you can create an invoice link and share it with your customer. This can be used in case they didn't pay enough by using regular invoice tools.",
+    "invoiceLinkMorDescription": " How to create an invoice link?",
     "createInvoice": {
       "newInvoice": "New Invoice link",
       "newInvoiceLinkDescribe": "Here you can create a payment link and share it with your customer.This can be used in case they didn't pay enough by using regular payment tools.",
@@ -218,7 +219,8 @@
       "statistics": "Statistics",
       "tools": "Tools",
       "linkNotFound": "Link is not available yet",
-      "descriptionTable": "Here you can see detailed information about your income from referrals, a list of those users who registered through your link, and the history of your withdrawals. Read more about this feature.",
+      "descriptionTable": "Here you can see detailed information about your income from referrals, a list of those users who registered through your link, and the history of your withdrawals.",
+      "moreDescription": " Read more about this feature.",
       "availableWithdrawal": "Available for withdrawal",
       "totalReferral": "Total number of referrals",
       "receiveIncome": "Received income",
@@ -253,6 +255,7 @@
       "defaultCurrency": "Default currency",
       "defaultCurrencyDescription": "This will be used to show prices in your shop",
       "footerDescription": "Here you can find your shop ID and API key among with the instructions how to use it.",
+      "footerMoreDescription": " How to set up payments?",
       "shopId": "Shop ID",
       "apiKey": "API Key",
       "apiKeyDescription": "Required to receive updates on the payment status via API plugins.",

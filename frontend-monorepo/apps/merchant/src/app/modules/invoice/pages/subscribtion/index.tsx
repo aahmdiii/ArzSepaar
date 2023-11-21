@@ -96,6 +96,7 @@ const Subscriptions: FC = () => {
           isLoading={isLoading}
           informationModal={information}
           isOpen={isOpen}
+          id={information?.id}
           setIsOpen={setIsOpen}
         />
         <DrawerSubscription

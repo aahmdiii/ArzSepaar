@@ -80,13 +80,11 @@ const TableSubscriptions: FC<SubscriptionsProps> = ({
             <TableCell align="center">
               {validateString(`${row.amount} ${row.currency}`)}
             </TableCell>
+            <TableCell align="center">{User(row)}</TableCell>
             <TableCell
               align="center"
               sx={{ display: isMobile ? 'none' : 'table-cell' }}
             >
-              {User(row)}
-            </TableCell>
-            <TableCell align="center">
               {validateString(row.interval_day)}
               &nbsp;days
             </TableCell>

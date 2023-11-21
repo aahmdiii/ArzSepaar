@@ -45,10 +45,10 @@ const ActionModal: FC<IActionModal> = ({
                   display="flex"
                   align="center"
                   onClick={() =>
-                    copyToClipboard(referralItem[item.value] as string)
+                    copyToClipboard(`${referralItem[item.value]}/` as string)
                   }
                 >
-                  {referralItem[item.value]}
+                  {`${referralItem[item.value]}/`}
                   <SvgIcon
                     sx={{ width: '20 px', height: '20px', opacity: '0.6' }}
                   >

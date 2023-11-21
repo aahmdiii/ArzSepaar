@@ -85,10 +85,7 @@ const ModalReadOnlyMassWithdrawal: FC<IModalReadOnlyMathWithdrawal> = ({
             })}
           </Box>
         </Box>
-        <Box
-          mt={2}
-          sx={{ maxHeight: '200px', overflow: 'auto', height: '500px' }}
-        >
+        <Box mt={2} sx={{ maxHeight: '200px', overflow: 'auto' }}>
           <MassWithdrawalsTableModal
             listWithdrawal={informationModal?.withdrawals}
           />

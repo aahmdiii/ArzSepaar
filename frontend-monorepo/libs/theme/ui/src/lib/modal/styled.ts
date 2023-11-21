@@ -1,6 +1,6 @@
-import {styled} from '@mui/material/styles';
+import { styled } from '@mui/material/styles';
 
-export const StyledModal = styled('div')(({theme}) => ({
+export const StyledModal = styled('div')(({ theme }) => ({
   position: 'absolute',
   top: '50%',
   left: '50%',
@@ -8,7 +8,7 @@ export const StyledModal = styled('div')(({theme}) => ({
   backgroundColor: theme.palette.background.paper,
   boxShadow: '24px',
   borderRadius: '8px',
-  padding: '12px 25px 25px 25px',
+  padding: '20px 25px 25px 25px',
   display: 'flex',
   flexDirection: 'column',
 }));

@@ -1,18 +1,23 @@
-import {FC} from 'react';
+import { FC } from 'react';
 import moment from 'moment/moment';
-import {ZionDrawer} from '@new-zion/theme-ui';
+import { ZionDrawer } from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import {IDrawerProps} from '@merchant/core/models/drawer';
-import {IInvoiceListDto} from '@merchant/app/modules/invoice/core/model';
-import {fieldOrder} from '@merchant/app/modules/invoice/core/constant';
+import { IDrawerProps } from '@merchant/core/models/drawer';
+import { IInvoiceListDto } from '@merchant/app/modules/invoice/core/model';
+import { fieldOrder } from '@merchant/app/modules/invoice/core/constant';
+import { ZionColor } from '@mui/material/styles/createPalette';
 
-
-export interface IDrawerInvoiceLink extends IDrawerProps{
-  invoiceList: IInvoiceListDto
+export interface IDrawerInvoiceLink extends IDrawerProps {
+  invoiceList: IInvoiceListDto;
 }
 
-const DrawerInvoiceLink:FC<IDrawerInvoiceLink> = ({ invoiceList, drawerPosition, setOpen, open }) => {
+const DrawerInvoiceLink: FC<IDrawerInvoiceLink> = ({
+  invoiceList,
+  drawerPosition,
+  setOpen,
+  open,
+}) => {
   const showItemsModal = (item: any, title: string) => {
     if (title === 'created_at' || title === 'modified_at') {
       return moment(item[title] as string).format('DD MMM YYYY hh:mm a');
@@ -24,20 +29,26 @@ const DrawerInvoiceLink:FC<IDrawerInvoiceLink> = ({ invoiceList, drawerPosition,
   };
   return (
     <ZionDrawer drawerPosition={drawerPosition} open={open} setOpen={setOpen}>
-      <Typography variant="xLarge">Invoice</Typography>
-      <Box padding={2} overflow="scroll none" maxHeight={550}>
-        {fieldOrder.map((item) => (
-          <Box display="flex" flexDirection="column" mt={1}>
-            <Typography>
-              {item}
-            </Typography>
-            <Typography sx={{ wordWrap: 'break-word' }}>
-              {invoiceList[item] ? showItemsModal(invoiceList, item) : '-'}
-            </Typography>
-          </Box>
-        ))}
+      <Box padding={2}>
+        <Typography variant="xLarge">{`Invoice ${invoiceList.reference}`}</Typography>
+        <Box overflow="scroll none" maxHeight={550}>
+          {fieldOrder.map((item) => (
+            <Box display="flex" flexDirection="column" mt={1}>
+              <Typography
+                typography="xxSmallSemiBold"
+                color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+              >
+                {item}
+              </Typography>
+              <Typography sx={{ wordWrap: 'break-word' }}>
+                {invoiceList[item] ? showItemsModal(invoiceList, item) : '-'}
+              </Typography>
+            </Box>
+          ))}
+        </Box>
       </Box>
     </ZionDrawer>
-  )}
+  );
+};
 
 export default DrawerInvoiceLink;

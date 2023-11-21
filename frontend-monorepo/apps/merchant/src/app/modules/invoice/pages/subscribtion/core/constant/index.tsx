@@ -51,8 +51,8 @@ export const tableSubscriptionsHeaderMobile = [
     textAlign: 'center',
   },
   {
-    id: '3',
-    label: 'Freq',
+    id: '5',
+    label: 'Users',
     textAlign: 'center',
   },
   {
@@ -65,16 +65,16 @@ export const tableSubscriptionsHeaderMobile = [
 export const PeriodMonth = [
   {
     value: 30,
-    label: '1 Month'
+    label: '1 Month',
   },
   {
     value: 60,
-    label: '2 Month'
+    label: '2 Month',
   },
   {
     value: 90,
-    label: '3 Month'
-  }
+    label: '3 Month',
+  },
 ];
 
 export const itemListLabel = [

@@ -25,6 +25,7 @@ const title: Record<string, string> = {
   order_description: 'Description',
   amount: 'amount',
   currency: 'Pay currency',
+  customers_count: 'Customers count',
 };
 
 const DrawerMassWithdrawal: FC<IModalReadOnlySubscription> = ({
@@ -72,7 +73,7 @@ const DrawerMassWithdrawal: FC<IModalReadOnlySubscription> = ({
                   val = moment.utc(val).format('D MMM YYYY, hh:mma');
                 }
               }
-              if (val === null || val === undefined) {
+              if (val === null || val === undefined || val === '') {
                 val = '-';
               }
               return (
@@ -93,17 +94,18 @@ const DrawerMassWithdrawal: FC<IModalReadOnlySubscription> = ({
             })}
           </Box>
         </Box>
-        <Box
-          mt={2}
-          sx={{ maxHeight: '200px', overflow: 'auto', height: '500px' }}
-        >
-          <SubscriptionTableModal
-            subscriptionList={informationModal?.customers}
-          />
+        {informationModal?.customers_count && (
+          <Box mt={2} sx={{ maxHeight: '200px', overflow: 'auto' }}>
+            <SubscriptionTableModal
+              subscriptionList={informationModal?.customers}
+            />
+          </Box>
+        )}
+        <Box sx={{ padding: '0 0 2rem 2rem' }}>
+          <Button variant="contained">
+            {t('analytics.subscription.editSubscription')}
+          </Button>
         </Box>
-        <Button variant="contained">
-          {t('analytics.subscription.editSubscription')}
-        </Button>
       </Box>
     </ZionDrawer>
   );

@@ -236,9 +236,4 @@ export const headerListMassWithdrawal: IHeaderCell[] = [
     label: 'Amount',
     textAlign: 'center',
   },
-  {
-    id: '4',
-    label: 'status',
-    textAlign: 'center',
-  },
 ];

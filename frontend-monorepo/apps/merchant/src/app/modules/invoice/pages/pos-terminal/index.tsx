@@ -4,8 +4,8 @@ import { toast } from 'react-toastify';
 import { useTranslation } from 'react-i18next';
 import TablePosTerminal from '@merchant/app/modules/invoice/pages/pos-terminal/component/TablePosTerminal';
 import EditModalPos from '@merchant/app/modules/invoice/pages/pos-terminal/component/EditModalPos';
-import {posTerminalService} from '@merchant/app/modules/invoice/core/service';
-import {useMutation} from '@tanstack/react-query';
+import { posTerminalService } from '@merchant/app/modules/invoice/core/service';
+import { useMutation } from '@tanstack/react-query';
 import DrawerPos from '@merchant/app/modules/invoice/pages/pos-terminal/component/DrawerPos';
 import Pagination from '@mui/material/Pagination';
 import { IPosDto } from '@merchant/app/modules/invoice/core/model';
@@ -18,18 +18,24 @@ import CreateModalPos from '@merchant/app/modules/invoice/pages/pos-terminal/com
 const PosTerminal: FC = () => {
   const { t } = useTranslation();
   const { currentShop } = useShopContext();
-  const [ openModal, setOpenModal ] = useState<boolean>(false);
-  const [ currentPage, setCurrentPage ] = useState(1);
-  const [ listPos, setListPos ] = useState<IPosDto[]>([])
+  const [openModal, setOpenModal] = useState<boolean>(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [listPos, setListPos] = useState<IPosDto[]>([]);
   const [posId, setPosId] = useState('');
   const [createModal, setCreateModal] = useState(false);
-  const [ isOpenEditModal, setIsOpenEditModal ] = useState(false)
-  const [ countPage, setCountPage ] = useState(0);
-  const { mutate: createPos, isLoading: isLoadingCreate } = useMutation(posTerminalService.usePostPosTerminal);
-  const { mutate: getPosLink, isLoading: isLoadingGetPos, data } = useMutation(posTerminalService.useGetPosTerminal);
+  const [isOpenEditModal, setIsOpenEditModal] = useState(false);
+  const [countPage, setCountPage] = useState(0);
+  const { mutate: createPos, isLoading: isLoadingCreate } = useMutation(
+    posTerminalService.usePostPosTerminal
+  );
+  const {
+    mutate: getPosLink,
+    isLoading: isLoadingGetPos,
+    data,
+  } = useMutation(posTerminalService.useGetPosTerminal);
   const [filterPagination, setFilterPagination] = useState({
     limit: 10,
-    offset: 0
+    offset: 0,
   });
   const [slug, setSlug] = useState('');
   const getPos = (offset: number, limit: number) => {
@@ -72,25 +78,30 @@ const PosTerminal: FC = () => {
     getPos(filterPagination.offset, 10);
   }, [filterPagination]);
   useEffect(() => {
-    setSlug('')
+    setSlug('');
   }, [createModal]);
 
-  const { mutate: updateSlug, isLoading: isUpdateSlugLoading } = useMutation(posTerminalService.useUpdateSlug)
+  const { mutate: updateSlug, isLoading: isUpdateSlugLoading } = useMutation(
+    posTerminalService.useUpdateSlug
+  );
   const editModal = () => {
-    updateSlug({
-      shopId: currentShop?.id,
-      slugId: posId,
-      payload: {
-        slug: slug
+    updateSlug(
+      {
+        shopId: currentShop?.id,
+        slugId: posId,
+        payload: {
+          slug: slug,
+        },
+      },
+      {
+        onSuccess: ({ data }) => {
+          toast.success('Success Edit Slug');
+          getPos(0, 10);
+          setIsOpenEditModal(false);
+        },
       }
-    }, {
-      onSuccess: ({data}) => {
-        toast.success('Success Edit Slug');
-        getPos(0, 10);
-        setIsOpenEditModal(false)
-      }
-    })
-  }
+    );
+  };
   return (
     <>
       <ZionBaseCard
@@ -144,7 +155,7 @@ const PosTerminal: FC = () => {
         slug={slug}
         setSlug={(event) => setSlug(event)}
       />
-      {countPage >= 0 && (
+      {countPage !== 0 && !isLoadingGetPos && (
         <Pagination
           count={Math.ceil(countPage / 10)}
           shape="rounded"

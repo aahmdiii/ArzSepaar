@@ -174,6 +174,7 @@ const InvoiceLink: FC = () => {
         labelButton={t('global.create')}
         description={t('invoiceTools.createInvoiceLinkDescription')}
         callBack={() => navigate('/invoice-tools/invoice/create-invoice')}
+        moreDescription={t('invoiceTools.invoiceLinkMorDescription')}
       >
         <Box>
           <FilterContainer
@@ -278,23 +279,25 @@ const InvoiceLink: FC = () => {
         setOpen={setIsOpen}
       />
       <Box mt={2}>
-        <Pagination
-          shape="rounded"
-          onChange={(event, page) => {
-            setPagePaginationCurrent(page);
-            setFilterField((prevFilterField) => {
-              const newFilterField = {
-                ...prevFilterField,
-                offset: (page - 1) * 10,
-              };
-              getInvoiceLinkInformation(newFilterField);
-              return newFilterField;
-            });
-          }}
-          count={Math.ceil(countInvoice / 10)}
-          page={pagePaginationCurrent}
-          disabled={isLoadingGetInformation}
-        />
+        {data?.data.count !== 0 && !isLoadingGetInformation && (
+          <Pagination
+            shape="rounded"
+            onChange={(event, page) => {
+              setPagePaginationCurrent(page);
+              setFilterField((prevFilterField) => {
+                const newFilterField = {
+                  ...prevFilterField,
+                  offset: (page - 1) * 10,
+                };
+                getInvoiceLinkInformation(newFilterField);
+                return newFilterField;
+              });
+            }}
+            count={Math.ceil(countInvoice / 10)}
+            page={pagePaginationCurrent}
+            disabled={isLoadingGetInformation}
+          />
+        )}
       </Box>
     </>
   );

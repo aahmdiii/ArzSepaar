@@ -10,12 +10,14 @@ import { ZionColor } from '@mui/material/styles/createPalette';
 import { ISubscriptionInfo } from '@merchant/app/modules/invoice/core/model';
 import moment from 'moment';
 import Skeleton from '@mui/material/Skeleton';
+import { useNavigate } from 'react-router-dom';
 
 export interface IModalReadOnlySubscription {
   setIsOpen: (value: boolean) => void;
   isOpen: boolean;
   informationModal?: ISubscriptionInfo;
   isLoading: boolean;
+  id?: string;
 }
 
 const title: Record<string, string> = {
@@ -33,8 +35,10 @@ const ModalReadOnlySubscription: FC<IModalReadOnlySubscription> = ({
   isOpen,
   informationModal,
   isLoading,
+  id,
 }) => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   return (
     <ZionModal setIsOpen={setIsOpen} isOpen={isOpen} minWidth="800px">
       <Typography sx={{ paddingLeft: '2rem' }} variant="xLarge">
@@ -73,7 +77,7 @@ const ModalReadOnlySubscription: FC<IModalReadOnlySubscription> = ({
                   val = moment.utc(val).format('D MMM YYYY, hh:mma');
                 }
               }
-              if (val === null || val === undefined) {
+              if (val === null || val === undefined || val === '') {
                 val = '-';
               }
               return (
@@ -94,15 +98,17 @@ const ModalReadOnlySubscription: FC<IModalReadOnlySubscription> = ({
             })}
           </Box>
         </Box>
-        <Box
-          mt={2}
-          sx={{ maxHeight: '200px', overflow: 'auto', height: '500px' }}
+        {informationModal?.customers_count !== 0 && (
+          <Box mt={2} sx={{ maxHeight: '200px', overflow: 'auto' }}>
+            <SubscriptionTableModal
+              subscriptionList={informationModal?.customers}
+            />
+          </Box>
+        )}
+        <Button
+          variant="contained"
+          onClick={() => navigate(`/invoice-tools/subscriptions/edit/${id}`)}
         >
-          <SubscriptionTableModal
-            subscriptionList={informationModal?.customers}
-          />
-        </Box>
-        <Button variant="contained">
           {t('analytics.subscription.editSubscription')}
         </Button>
       </Box>

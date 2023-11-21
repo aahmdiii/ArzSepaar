@@ -16,10 +16,10 @@ const SubscriptionTableModal: FC<ListProps> = ({ subscriptionList }) => {
     <TableList headerCells={headerList}>
       {subscriptionList?.map((row) => (
         <TableRow key={row.email} sx={{ padding: '10px !important' }}>
-          <TableCell align="left" sx={{ padding: '10px !important' }}>
+          <TableCell align="center" sx={{ padding: '10px !important' }}>
             {row.email}
           </TableCell>
-          <TableCell align="right" sx={{ padding: '10px !important' }}>
+          <TableCell align="center" sx={{ padding: '10px !important' }}>
             {row.accepted ? (
               <Typography
                 color={(theme) => (theme.palette.success as ZionColor)['200']}
@@ -32,16 +32,6 @@ const SubscriptionTableModal: FC<ListProps> = ({ subscriptionList }) => {
                 Not Accepted
               </Typography>
             )}
-          </TableCell>
-          <TableCell align="right" sx={{ padding: '10px !important' }}>
-            <Button
-              variant="outlined"
-              color="error"
-              size="small"
-              sx={{ mt: 0 }}
-            >
-              Unsubscription
-            </Button>
           </TableCell>
         </TableRow>
       ))}

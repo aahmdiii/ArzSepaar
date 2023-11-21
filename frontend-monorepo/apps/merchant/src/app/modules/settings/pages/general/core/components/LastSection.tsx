@@ -41,6 +41,7 @@ const LastSection: FC<ILastSection> = ({
         isLine={true}
         title={t('settings.general.shopSetting')}
         description={t('settings.general.footerDescription')}
+        moreDescription={t('settings.general.footerMoreDescription')}
       >
         <Box paddingX={3} mt={2}>
           <Typography variant="largeBold">
@@ -68,10 +69,22 @@ const LastSection: FC<ILastSection> = ({
               <Typography variant="largeBold">
                 {t('settings.general.apiKey')}
               </Typography>
-              <Typography display="flex" flexWrap="wrap" mt={1} mb={2}>
+              <Typography
+                display="flex"
+                flexWrap="wrap"
+                mt={1}
+                mb={2}
+                variant="smallMedium"
+                color={(theme) =>
+                  (theme.palette.primary as ZionColor)['contrastText']
+                }
+              >
                 {t('settings.general.apiKeyDescription')}
-                <Typography color="success.400">
-                  {t('settings.general.apiCheck')}
+                <Typography
+                  variant="smallSemiBold"
+                  color={(theme) => (theme.palette.success as ZionColor)['400']}
+                >
+                  &nbsp;{t('settings.general.apiCheck')}
                 </Typography>
               </Typography>
             </Box>

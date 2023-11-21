@@ -49,7 +49,7 @@ const TableReferral: FC<ITableReferral> = ({
                 sx={{
                   display: isMiniMobile && isMiniMobile ? 'none' : 'table-cell',
                 }}
-                onClick={() => copyToClipboard(row.slug)}
+                onClick={() => copyToClipboard(`${row.slug}/`)}
               >
                 <Box display="flex" alignItems="center" justifyContent="center">
                   <Typography
@@ -64,7 +64,7 @@ const TableReferral: FC<ITableReferral> = ({
                         isMiniMobile && isMiniMobile ? 'none' : 'table-cell',
                     }}
                   >
-                    {row.slug}
+                    {`${row.slug}/`}
                   </Typography>
                   <SvgIcon
                     sx={{ width: '20 px', height: '20px', opacity: '0.6' }}

@@ -9,7 +9,7 @@ const ZionSwitch: FC<ISwitch> = ({
   callback,
   isChecked = false,
   isDisabled = false,
-  value
+  value,
 }) => {
   return (
     <FormGroup>

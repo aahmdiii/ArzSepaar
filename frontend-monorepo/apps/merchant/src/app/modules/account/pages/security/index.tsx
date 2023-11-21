@@ -1,19 +1,18 @@
-import {FC, useEffect, useState} from 'react';
+import { FC, useEffect, useState } from 'react';
 import SecurityTopSection from '@merchant/app/modules/account/pages/security/core/components/SecurityTopSection';
 import SecurityBottomSection from '@merchant/app/modules/account/pages/security/core/components/SecurityBottomSection';
-import {apiSecurity} from 'apps/merchant/src/app/modules/account/pages/security/core/service';
-import {useMutation} from '@tanstack/react-query';
+import { apiSecurity } from 'apps/merchant/src/app/modules/account/pages/security/core/service';
+import { useMutation } from '@tanstack/react-query';
 import Pagination from '@mui/material/Pagination';
 import Box from '@mui/material/Box';
 import PayoutWallets from '@merchant/app/modules/account/pages/security/core/components/PayoutWallets';
 import ModalNewWallet from '@merchant/app/modules/account/pages/security/core/components/ModalNewWallet';
-import TwoFactorAuthentication
-  from '@merchant/app/modules/account/pages/security/core/components/TwoFactorAuthentication';
-import {useShopContext} from '@merchant/core/context/ShopProvider';
-import {OTP} from '@new-zion/theme-ui';
-import {toast} from 'react-toastify';
-import {IOptionSelect} from '@merchant/app/modules/settings/core/model';
-import {ICurrenciesItem} from '@merchant/core/models';
+import TwoFactorAuthentication from '@merchant/app/modules/account/pages/security/core/components/TwoFactorAuthentication';
+import { useShopContext } from '@merchant/core/context/ShopProvider';
+import { OTP } from '@new-zion/theme-ui';
+import { toast } from 'react-toastify';
+import { IOptionSelect } from '@merchant/app/modules/settings/core/model';
+import { ICurrenciesItem } from '@merchant/core/models';
 import IpsSection from '@merchant/app/modules/account/pages/security/core/components/IpsSection';
 import CreateModalOfIp from '@merchant/app/modules/account/pages/security/core/components/CreateModalOfIp';
 
@@ -26,125 +25,139 @@ const Security: FC = () => {
   const {
     mutate: getPayoutWallets,
     data: payoutWalletsList,
-    isLoading: isLoadingGEtPayoutWallet
+    isLoading: isLoadingGEtPayoutWallet,
   } = useMutation(apiSecurity.useGetPayoutWallet);
-  const {
-    mutate: createPayoutWallet
-  } = useMutation(apiSecurity.useCreatePayoutWallet);
-  const {
-    mutate: getCurrencyList
-  } = useMutation(apiSecurity.useGetShopCurrency);
+  const { mutate: createPayoutWallet } = useMutation(
+    apiSecurity.useCreatePayoutWallet
+  );
+  const { mutate: getCurrencyList } = useMutation(
+    apiSecurity.useGetShopCurrency
+  );
   const {
     mutate: getIpsList,
     data: ipShopList,
-    isLoading: isLoadingGetIP
+    isLoading: isLoadingGetIP,
   } = useMutation(apiSecurity.useGetIpsShop);
 
-  const [ openModalCreateWallet, setOpenModalCreateWallet ] = useState(false);
+  const [openModalCreateWallet, setOpenModalCreateWallet] = useState(false);
   const [showTableOptions, setShowTableOptions] = useState({
     limit: 10,
-    offset: 0
+    offset: 0,
   });
-  const [ page, setPage ] = useState(1);
-  const [ countPagination, setCountPagination ] = useState(0);
-  const [ currencyList, setCurrencyList ] = useState<IOptionSelect[]>([])
+  const [page, setPage] = useState(1);
+  const [countPagination, setCountPagination] = useState(0);
+  const [currencyList, setCurrencyList] = useState<IOptionSelect[]>([]);
   const [openOtp, setOpenOtp] = useState(false);
-  const [ filterPayoutWallet, setFilterPayoutWallet ] = useState({
+  const [filterPayoutWallet, setFilterPayoutWallet] = useState({
     limit: 10,
-    offset: 0
-  })
-  const [ fieldCreatePayoutWallet, setFieldCreatePayoutWallet ] = useState({
-    address: '',
-    currency: 'BNB'
+    offset: 0,
   });
-  const [openModalIp, setOpenModalIp ] = useState(false);
-  const [ addressShop, setAddressShop ] = useState('');
-  const [ otpIp, setOtpIp ] = useState(false);
+  const [fieldCreatePayoutWallet, setFieldCreatePayoutWallet] = useState({
+    address: '',
+    currency: 'BNB',
+  });
+  const [openModalIp, setOpenModalIp] = useState(false);
+  const [addressShop, setAddressShop] = useState('');
+  const [otpIp, setOtpIp] = useState(false);
   const { mutate: createIp } = useMutation(apiSecurity.useCreateIps);
-  const [ filterIps, setFilterIps ] = useState({
+  const [filterIps, setFilterIps] = useState({
     limit: 10,
-    offset: 0
+    offset: 0,
   });
   const getPayoutWallet = () => {
-    getPayoutWallets({ id: currentShop?.id, params:{
-      limit: filterPayoutWallet.limit,
-      offset: filterPayoutWallet.offset,
-    }})
+    getPayoutWallets({
+      id: currentShop?.id,
+      params: {
+        limit: filterPayoutWallet.limit,
+        offset: filterPayoutWallet.offset,
+      },
+    });
   };
 
   const sendPayoutWallet = (token: string) => {
-    createPayoutWallet({
-      id: currentShop?.id as string,
-      payload: {
-        address: fieldCreatePayoutWallet.address,
-        currency: fieldCreatePayoutWallet.currency,
-        token: token,
+    createPayoutWallet(
+      {
+        id: currentShop?.id as string,
+        payload: {
+          address: fieldCreatePayoutWallet.address,
+          currency: fieldCreatePayoutWallet.currency,
+          token: token,
+        },
+      },
+      {
+        onSuccess: ({ data }) => {
+          toast.success('Success create new payout wallets');
+          setOpenModalCreateWallet(false);
+          setOpenOtp(false);
+        },
       }
-    }, {
-      onSuccess: ({ data }) => {
-        toast.success('Success create new payout wallets');
-        setOpenModalCreateWallet(false);
-        setOpenOtp(false);
-      }
-    })
-  }
+    );
+  };
   const getSessions = () => {
-    getLatestSessions({
-      params: {
-        limit: showTableOptions.limit,
-        offset: showTableOptions.offset
+    getLatestSessions(
+      {
+        params: {
+          limit: showTableOptions.limit,
+          offset: showTableOptions.offset,
+        },
+      },
+      {
+        onSuccess: ({ data }) => {
+          setCountPagination(data.count);
+        },
       }
-    }, {
-      onSuccess: ({data}) => {
-        setCountPagination(data.count)
-      }
-    });
-  }
+    );
+  };
 
   const createIpShop = (token: string) => {
-    createIp({
-      id: currentShop?.id,
-      payload: {
-        token: token,
-        address: addressShop
+    createIp(
+      {
+        id: currentShop?.id,
+        payload: {
+          token: token,
+          address: addressShop,
+        },
+      },
+      {
+        onSuccess: ({ data }) => {
+          toast.success('Create New IPs');
+          setOtpIp(false);
+          setOpenModalIp(false);
+        },
       }
-    }, {
-      onSuccess: ({data}) => {
-        toast.success('Create New IPs');
-        setOtpIp(false);
-        setOpenModalIp(false)
-      }
-    })
-
-  }
+    );
+  };
 
   const getIpList = () => {
     getIpsList({
       id: currentShop?.id,
       params: {
         limit: filterIps.limit,
-        offset: filterIps.offset
-      }
-    })
-  }
+        offset: filterIps.offset,
+      },
+    });
+  };
 
   useEffect(() => {
     getSessions();
     getPayoutWallet();
     getIpList();
-    getCurrencyList({id: currentShop?.id}, {
-      onSuccess: ({data}) => {
-        data.results.map((item:ICurrenciesItem) => {
-          setCurrencyList((prevState) => [
-            ...prevState,
-            {
-              label: item.currency_name,
-              value: item.currency_name
-            }
-          ])
-        })
+    getCurrencyList(
+      { id: currentShop?.id },
+      {
+        onSuccess: ({ data }) => {
+          data.results.map((item: ICurrenciesItem) => {
+            setCurrencyList((prevState) => [
+              ...prevState,
+              {
+                label: item.currency_name,
+                value: item.currency_name,
+              },
+            ]);
+          });
+        },
       }
-    })
+    );
   }, [showTableOptions]);
 
   useEffect(() => {
@@ -152,7 +165,7 @@ const Security: FC = () => {
   }, [filterPayoutWallet.limit, filterPayoutWallet.offset]);
 
   useEffect(() => {
-    getIpList()
+    getIpList();
   }, [filterIps.offset]);
 
   return (
@@ -163,7 +176,7 @@ const Security: FC = () => {
         payoutWalletsList={payoutWalletsList?.data.results}
         callBackOpenModalNewWallet={() => setOpenModalCreateWallet(true)}
       />
-      {payoutWalletsList?.data.count > 10 &&
+      {payoutWalletsList?.data.count > 10 && (
         <Box mb={2}>
           <Pagination
             count={Math.ceil(payoutWalletsList?.data.count / 10)}
@@ -171,45 +184,58 @@ const Security: FC = () => {
               setFilterPayoutWallet((prevState) => ({
                 ...prevState,
                 offset: (page - 1) * 10,
-                limit: 10
+                limit: 10,
               }));
-
             }}
             shape="rounded"
           />
         </Box>
-      }
+      )}
       <ModalNewWallet
         isOpen={openModalCreateWallet}
         setIsOpen={setOpenModalCreateWallet}
         currencyValue={fieldCreatePayoutWallet.currency}
-        selectCallBack={(event) => setFieldCreatePayoutWallet((prevState) => ({
-          ...prevState,
-          currency: event
-        }))}
+        selectCallBack={(event) =>
+          setFieldCreatePayoutWallet((prevState) => ({
+            ...prevState,
+            currency: event,
+          }))
+        }
         submitAction={() => setOpenOtp(true)}
-        setAddress={(event) => setFieldCreatePayoutWallet((prevState)=> ({
-          ...prevState,
-          address: event
-        }))}
+        setAddress={(event) =>
+          setFieldCreatePayoutWallet((prevState) => ({
+            ...prevState,
+            address: event,
+          }))
+        }
         currencyList={currencyList}
       />
-      <OTP sendOtp={(event) => sendPayoutWallet(event)} isOpenModalOtp={openOtp} setIsOpenModalOtp={setOpenOtp} />
+      <OTP
+        sendOtp={(event) => sendPayoutWallet(event)}
+        isOpenModalOtp={openOtp}
+        setIsOpenModalOtp={setOpenOtp}
+      />
 
-      <IpsSection isLoading={isLoadingGetIP} count={ipShopList?.data.count} callbackCreateIp={() => setOpenModalIp(true)} ipsList={ipShopList?.data.results} />
+      <IpsSection
+        isLoading={isLoadingGetIP}
+        count={ipShopList?.data.count}
+        callbackCreateIp={() => setOpenModalIp(true)}
+        ipsList={ipShopList?.data.results}
+      />
       <Box mb={2}>
-        <Pagination
-          count={Math.ceil(ipShopList?.data.count / 10)}
-          onChange={(event, page) => {
-            setFilterIps((prevState) => ({
-              ...prevState,
-              offset: (page - 1) * 10,
-              limit: 10
-            }));
-
-          }}
-          shape="rounded"
-        />
+        {ipShopList?.data.count !== 0 && !isLoadingGetIP && (
+          <Pagination
+            count={Math.ceil(ipShopList?.data.count / 10)}
+            onChange={(event, page) => {
+              setFilterIps((prevState) => ({
+                ...prevState,
+                offset: (page - 1) * 10,
+                limit: 10,
+              }));
+            }}
+            shape="rounded"
+          />
+        )}
       </Box>
       <CreateModalOfIp
         isOpen={openModalIp}
@@ -217,7 +243,11 @@ const Security: FC = () => {
         submitAction={() => setOtpIp(true)}
         setAddress={(event) => setAddressShop(event)}
       />
-      <OTP sendOtp={(event) => createIpShop(event)} isOpenModalOtp={otpIp} setIsOpenModalOtp={setOtpIp} />
+      <OTP
+        sendOtp={(event) => createIpShop(event)}
+        isOpenModalOtp={otpIp}
+        setIsOpenModalOtp={setOtpIp}
+      />
       <TwoFactorAuthentication />
       <SecurityTopSection />
       <SecurityBottomSection latestSessions={latestInformation?.data.results} />
@@ -228,8 +258,8 @@ const Security: FC = () => {
             setPage(page);
             setShowTableOptions((prevState) => ({
               ...prevState,
-              offset: (page - 1) * 10
-            }))
+              offset: (page - 1) * 10,
+            }));
           }}
           page={page}
           count={Math.ceil(countPagination / 10)}
