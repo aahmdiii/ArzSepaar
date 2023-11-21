@@ -12,6 +12,7 @@ const PrivateRoutes = () => {
     () => import('../modules/subscription/SubscriptionRoutes')
   );
   const PaymentRoutes = lazy(() => import('../modules/payment/PaymentRoutes'));
+  const PosRoutes = lazy(() => import('../modules/pos/PosRoutes'));
 
   return (
     <Routes>
@@ -21,33 +22,41 @@ const PrivateRoutes = () => {
         <Route
           path="invoice/*"
           element={
-            <SuspensedView>
+            <SuspenseView>
               <InvoiceRoutes />
-            </SuspensedView>
+            </SuspenseView>
           }
         />
         <Route
           path="donation/*"
           element={
-            <SuspensedView>
+            <SuspenseView>
               <DonationRoutes />
-            </SuspensedView>
+            </SuspenseView>
           }
         />
         <Route
           path="subscription/*"
           element={
-            <SuspensedView>
+            <SuspenseView>
               <SubscriptionRoutes />
-            </SuspensedView>
+            </SuspenseView>
+          }
+        />
+        <Route
+          path="pos/*"
+          element={
+            <SuspenseView>
+              <PosRoutes />
+            </SuspenseView>
           }
         />
         <Route
           path="payment/*"
           element={
-            <SuspensedView>
+            <SuspenseView>
               <PaymentRoutes />
-            </SuspensedView>
+            </SuspenseView>
           }
         />
         {/* Page Not Found */}
@@ -57,7 +66,7 @@ const PrivateRoutes = () => {
   );
 };
 
-const SuspensedView: FC<WithChildren> = ({ children }) => {
+const SuspenseView: FC<WithChildren> = ({ children }) => {
   return <Suspense fallback={<LoadingPage />}>{children}</Suspense>;
 };
 
