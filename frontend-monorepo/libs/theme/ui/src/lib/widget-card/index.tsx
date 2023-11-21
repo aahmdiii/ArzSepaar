@@ -6,15 +6,11 @@ import Divider from '@mui/material/Divider';
 import Card from '@mui/material/Card';
 import Typography from '@mui/material/Typography';
 import { IWidgetCardProp } from './model';
+import SvgIcon from '@mui/material/SvgIcon';
+import Question from '@new-zion/assets/svg/question.svg';
+import Tooltip from '@mui/material/Tooltip';
 
-const WithImage = (image: string) => {
-  return (
-    <Box width="20px" height="20px">
-      <img src={image} alt="?" />
-    </Box>
-  );
-};
-const WidgetCard: FC<IWidgetCardProp> = ({ children, title, image }) => {
+const WidgetCard: FC<IWidgetCardProp> = ({ children, title, tooltipText }) => {
   return (
     <Card variant="outlined" sx={{ height: '100%', width: '100%' }}>
       <Box
@@ -29,7 +25,24 @@ const WidgetCard: FC<IWidgetCardProp> = ({ children, title, image }) => {
         >
           {title}
         </Typography>
-        {image && WithImage(image)}
+        {tooltipText && (
+          <Tooltip
+            sx={{ padding: '10px' }}
+            title={
+              <Typography
+                variant="xxSmallMedium"
+                color={(theme) => (theme.palette.tertiary as ZionColor)['main']}
+              >
+                {tooltipText}
+              </Typography>
+            }
+            arrow
+          >
+            <SvgIcon sx={{ width: '20px', height: '20px' }}>
+              <Question />
+            </SvgIcon>
+          </Tooltip>
+        )}
       </Box>
       <Divider />
       <Box padding="1.3rem">{children}</Box>

@@ -1,5 +1,6 @@
 export interface IHeaderCell {
   id: string;
   label: string;
-  textAlign: string,
+  textAlign: string;
+  tooltip?: string;
 }

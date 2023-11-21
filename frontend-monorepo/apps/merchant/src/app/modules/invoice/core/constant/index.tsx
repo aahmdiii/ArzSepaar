@@ -1,8 +1,8 @@
-import {IHeaderCell} from '@merchant/core/models/TableModel';
+import { IHeaderCell } from '@merchant/core/models/TableModel';
 import BtcIcon from '@new-zion/assets/svg/btc.svg';
 import EthIcon from '@new-zion/assets/svg/eth.svg';
-import React, {ReactNode} from 'react';
-import {ITitles} from '@merchant/app/modules/invoice/core/model';
+import React, { ReactNode } from 'react';
+import { ITitles } from '@merchant/app/modules/invoice/core/model';
 
 export const headerInvoiceTableTable: IHeaderCell[] = [
   {
@@ -60,28 +60,28 @@ export const headerInvoiceTableTableMobile: IHeaderCell[] = [
 ];
 
 export interface IRows {
-  currency: string,
-  icon: ReactNode,
-  sum: string | number
+  currency: string;
+  icon: ReactNode;
+  sum: string | number;
 }
 
 export const rows: IRows[] = [
   {
     currency: 'BTC',
-    icon: <BtcIcon/>,
-    sum: '10'
+    icon: <BtcIcon />,
+    sum: '10',
   },
   {
     currency: 'Eth',
-    icon: <EthIcon/>,
-    sum: '10'
+    icon: <EthIcon />,
+    sum: '10',
   },
 ];
 
 export interface IListTabsItem {
-  label: string,
-  value: string,
-  isDisable: boolean,
+  label: string;
+  value: string;
+  isDisable: boolean;
 }
 
 export const listTabsItem: IListTabsItem[] = [
@@ -141,12 +141,12 @@ export const titles: ITitles = {
 export const excelTemplate = [
   ['Currency', 'Address', 'Memo', 'Amount'],
   ['USDTTRC20', 'TUivsSe6HwsRShfvNscryGkyVDSbr3NVG4', '715270187', '2728.02'],
-]
+];
 
 export const excelTemplateCreateSubscription = [
   ['Email'],
-  ['template@gamil.com']
-]
+  ['template@gamil.com'],
+];
 
 export const dataHeaderTableMassPayout: IHeaderCell[] = [
   {
@@ -179,10 +179,10 @@ export const dataHeaderTableCreateSubscription: IHeaderCell[] = [
 ];
 
 export const headerTableDonationLink: IHeaderCell[] = [
-  {id: '1', label: 'Link', textAlign: 'center'},
-  {id: '2', label: 'Views', textAlign: 'center'},
-  {id: '3', label: 'Transactions', textAlign: 'center'},
-  {id: '4', label: 'Action', textAlign: 'center'},
+  { id: '1', label: 'Link', textAlign: 'left' },
+  { id: '2', label: 'Views', textAlign: 'center' },
+  { id: '3', label: 'Transactions', textAlign: 'center' },
+  { id: '4', label: 'Action', textAlign: 'center' },
 ];
 
 export const headerMassWithdrawalTableTable: IHeaderCell[] = [
@@ -218,7 +218,7 @@ export const itemListLabelMassWithdrawal = [
   {
     label: 'tables.modifiedAt',
   },
-]
+];
 
 export const headerListMassWithdrawal: IHeaderCell[] = [
   {
@@ -241,6 +241,4 @@ export const headerListMassWithdrawal: IHeaderCell[] = [
     label: 'status',
     textAlign: 'center',
   },
-]
-
-
+];
