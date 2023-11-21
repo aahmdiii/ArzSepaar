@@ -1,703 +1,703 @@
 [
-{
-  "model": "core.coin",
-  "pk": "117b17c4-5e3e-42bb-8a12-6b7da2f6ea46",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.328Z",
-    "modified_at": "2023-07-10T06:25:28.328Z",
-    "name": "Binance USD",
-    "code": "BUSD",
-    "fluctuate": "0.00",
-    "decimals": 18,
-    "price": "9998249185",
-    "conversion_allowed_decimals": 0
+  {
+    "model": "core.coin",
+    "pk": "117b17c4-5e3e-42bb-8a12-6b7da2f6ea46",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.328Z",
+      "modified_at": "2023-07-10T06:25:28.328Z",
+      "name": "Binance USD",
+      "code": "BUSD",
+      "fluctuate": "0.00",
+      "decimals": 18,
+      "price": "9998249185",
+      "conversion_allowed_decimals": 0
+    }
+  },
+  {
+    "model": "core.coin",
+    "pk": "15797d31-a97e-4b06-a21a-a5fce284a522",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.348Z",
+      "modified_at": "2023-07-10T06:25:28.348Z",
+      "name": "Tron",
+      "code": "TRX",
+      "fluctuate": "0.02",
+      "decimals": 6,
+      "price": "814003230",
+      "conversion_allowed_decimals": 1
+    }
+  },
+  {
+    "model": "core.coin",
+    "pk": "277a6430-e9c5-455f-8a23-456e50c98194",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.368Z",
+      "modified_at": "2023-07-10T06:25:28.368Z",
+      "name": "Zcash",
+      "code": "ZEC",
+      "fluctuate": "0.00",
+      "decimals": 8,
+      "price": "319563241337",
+      "conversion_allowed_decimals": 3
+    }
+  },
+  {
+    "model": "core.coin",
+    "pk": "54e4d1cf-fc8e-415a-8b3d-ff40a72220c9",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.337Z",
+      "modified_at": "2023-07-10T06:25:28.337Z",
+      "name": "Dogecoin",
+      "code": "DOGE",
+      "fluctuate": "0.00",
+      "decimals": 8,
+      "price": "1179156",
+      "conversion_allowed_decimals": 0
+    }
+  },
+  {
+    "model": "core.coin",
+    "pk": "659980d7-8b20-41de-b8a8-c927e8d92530",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.342Z",
+      "modified_at": "2023-07-10T06:25:28.342Z",
+      "name": "Litecoin",
+      "code": "LTC",
+      "fluctuate": "0.00",
+      "decimals": 8,
+      "price": "953678074716",
+      "conversion_allowed_decimals": 3
+    }
+  },
+  {
+    "model": "core.coin",
+    "pk": "6dbb328d-4755-4b9a-8171-9bcf0b91468a",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.374Z",
+      "modified_at": "2023-07-10T06:25:28.374Z",
+      "name": "Dash",
+      "code": "DASH",
+      "fluctuate": "0.00",
+      "decimals": 8,
+      "price": "344795788367",
+      "conversion_allowed_decimals": 3
+    }
+  },
+  {
+    "model": "core.coin",
+    "pk": "7e4910ca-90d9-4165-a53b-6e7e6a6b5fb5",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.320Z",
+      "modified_at": "2023-07-10T06:25:28.320Z",
+      "name": "BNB",
+      "code": "BNB",
+      "fluctuate": "0.02",
+      "decimals": 18,
+      "price": "2517075031155",
+      "conversion_allowed_decimals": 3
+    }
+  },
+  {
+    "model": "core.coin",
+    "pk": "91fd4121-bd5b-4220-a663-b8553aec80fe",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.357Z",
+      "modified_at": "2023-07-10T06:25:28.357Z",
+      "name": "Monero",
+      "code": "XMR",
+      "fluctuate": "0.00",
+      "decimals": 12,
+      "price": "161755322718",
+      "conversion_allowed_decimals": 3
+    }
+  },
+  {
+    "model": "core.coin",
+    "pk": "92a21900-743e-4f0b-b007-410ec4b7607c",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.314Z",
+      "modified_at": "2023-07-10T06:25:28.314Z",
+      "name": "USD Coin",
+      "code": "USDC",
+      "fluctuate": "0.00",
+      "decimals": 6,
+      "price": "9996079245",
+      "conversion_allowed_decimals": 0
+    }
+  },
+  {
+    "model": "core.coin",
+    "pk": "990b8b41-6495-448e-abab-7a8afc4c1404",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.332Z",
+      "modified_at": "2023-07-10T06:25:28.332Z",
+      "name": "XRP",
+      "code": "XRP",
+      "fluctuate": "0.00",
+      "decimals": 6,
+      "price": "518266809",
+      "conversion_allowed_decimals": 0
+    }
+  },
+  {
+    "model": "core.coin",
+    "pk": "e7001a24-49fa-43ba-af35-bec658447b16",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.304Z",
+      "modified_at": "2023-07-10T06:25:28.304Z",
+      "name": "Ethereum",
+      "code": "ETH",
+      "fluctuate": "0.02",
+      "decimals": 18,
+      "price": "19421013034794",
+      "conversion_allowed_decimals": 4
+    }
+  },
+  {
+    "model": "core.coin",
+    "pk": "e7cb8a90-87b3-444e-b6ba-734761d3f354",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.362Z",
+      "modified_at": "2023-07-10T06:25:28.362Z",
+      "name": "Bitcoin Cash",
+      "code": "BCH",
+      "fluctuate": "0.00",
+      "decimals": 8,
+      "price": "2537942112623",
+      "conversion_allowed_decimals": 3
+    }
+  },
+  {
+    "model": "core.coin",
+    "pk": "ef0aa743-3c09-4592-9398-ec27d80acdbe",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.294Z",
+      "modified_at": "2023-07-10T06:25:28.294Z",
+      "name": "Bitcoin",
+      "code": "BTC",
+      "fluctuate": "0.02",
+      "decimals": 8,
+      "price": "303302436109305",
+      "conversion_allowed_decimals": 5
+    }
+  },
+  {
+    "model": "core.coin",
+    "pk": "f7fb80f2-bab2-49a5-b025-c7fc5bb9e849",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.310Z",
+      "modified_at": "2023-07-10T06:25:28.310Z",
+      "name": "Tether",
+      "code": "USDT",
+      "fluctuate": "0.00",
+      "decimals": 6,
+      "price": "10000000000",
+      "conversion_allowed_decimals": 0
+    }
+  },
+  {
+    "model": "core.network",
+    "pk": "0dd5a56d-90d6-4f96-8cd6-f131e896f2f9",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.364Z",
+      "modified_at": "2023-07-10T06:25:28.364Z",
+      "name": "Bitcoin Cash",
+      "native_coin": [
+        "BCH"
+      ],
+      "hot_wallet": "qp6j6n283c8wx9vj6qc0a08m7y5m4a4ysvsqzx293u",
+      "bank_wallet": null,
+      "bank_balance": null,
+      "delegate_amount": null,
+      "token_standard": null,
+      "api": "bch-api",
+      "explorer_url": "https://blockchair.com/bitcoin-cash/address",
+      "min_confirmation": 3
+    }
+  },
+  {
+    "model": "core.network",
+    "pk": "1cd2ee8d-eb01-46fc-9f93-3b513f6b10a1",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.298Z",
+      "modified_at": "2023-07-10T06:25:28.298Z",
+      "name": "Bitcoin",
+      "native_coin": [
+        "BTC"
+      ],
+      "hot_wallet": "bc1qtglnh47glpjr3snzaemkrj647gafp4tz77cge7",
+      "bank_wallet": null,
+      "bank_balance": null,
+      "delegate_amount": null,
+      "token_standard": null,
+      "api": "btc-api",
+      "explorer_url": "https://www.blockchain.com/explorer/addresses/btc",
+      "min_confirmation": 3
+    }
+  },
+  {
+    "model": "core.network",
+    "pk": "29636829-53ce-4bbf-b081-5c4712a49546",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.322Z",
+      "modified_at": "2023-07-10T06:25:28.322Z",
+      "name": "Binance Smart Chain",
+      "native_coin": [
+        "BNB"
+      ],
+      "hot_wallet": "0xe61E5a84b8BD05740A635eB069597880E6533868",
+      "bank_wallet": "0xf8f72eaCCEDf1493dc28d498C5050b481AC78f08",
+      "bank_balance": null,
+      "delegate_amount": "1000000000000000",
+      "token_standard": "BEP20",
+      "api": "bnb-api",
+      "explorer_url": "https://bscscan.com/address",
+      "min_confirmation": 19
+    }
+  },
+  {
+    "model": "core.network",
+    "pk": "3400f293-6039-4591-8a78-9749400eb8dd",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.306Z",
+      "modified_at": "2023-07-10T06:25:28.306Z",
+      "name": "Ethereum",
+      "native_coin": [
+        "ETH"
+      ],
+      "hot_wallet": "0xe61E5a84b8BD05740A635eB069597880E6533868",
+      "bank_wallet": "0xf8f72eaCCEDf1493dc28d498C5050b481AC78f08",
+      "bank_balance": null,
+      "delegate_amount": "1000000000000000",
+      "token_standard": "ERC20",
+      "api": "eth-api",
+      "explorer_url": "https://etherscan.io/address",
+      "min_confirmation": 12
+    }
+  },
+  {
+    "model": "core.network",
+    "pk": "43910667-6558-429a-b328-b726872fbaad",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.344Z",
+      "modified_at": "2023-07-10T06:25:28.344Z",
+      "name": "Litecoin",
+      "native_coin": [
+        "LTC"
+      ],
+      "hot_wallet": "LN3uUdAAvmiqUvDBw1Xu6VdR5pXiuMzQiW",
+      "bank_wallet": null,
+      "bank_balance": null,
+      "delegate_amount": null,
+      "token_standard": null,
+      "api": "ltc-api",
+      "explorer_url": "https://blockchair.com/litecoin/address",
+      "min_confirmation": 6
+    }
+  },
+  {
+    "model": "core.network",
+    "pk": "4a0d7676-f68d-4cb3-bfbe-5f76e4cbbf02",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.358Z",
+      "modified_at": "2023-07-10T06:25:28.358Z",
+      "name": "Monero",
+      "native_coin": [
+        "XMR"
+      ],
+      "hot_wallet": "4Aykju638sdjQDB7y2vC5H7ixoLM9143SHUYAn7mXWQgLVGK8dg1p4x9VtMwAC3G87Wm7NbDf5DgeifVtC5B1BcPM3uPWRt",
+      "bank_wallet": null,
+      "bank_balance": null,
+      "delegate_amount": null,
+      "token_standard": null,
+      "api": "xmr-api",
+      "explorer_url": "",
+      "min_confirmation": 10
+    }
+  },
+  {
+    "model": "core.network",
+    "pk": "79711841-5a6b-48d7-bd3e-06a2fc303c18",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.334Z",
+      "modified_at": "2023-07-10T06:25:28.334Z",
+      "name": "Ripple",
+      "native_coin": [
+        "XRP"
+      ],
+      "hot_wallet": "rGnkT8kfwc9ukAiYMg1mPDUZvJ5igRBBg6",
+      "bank_wallet": null,
+      "bank_balance": null,
+      "delegate_amount": null,
+      "token_standard": null,
+      "api": "xrp-api",
+      "explorer_url": "https://xrpscan.com/account",
+      "min_confirmation": 12
+    }
+  },
+  {
+    "model": "core.network",
+    "pk": "9c132667-c427-4b09-8340-464c9a81ef26",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.339Z",
+      "modified_at": "2023-07-10T06:25:28.339Z",
+      "name": "Dogecoin",
+      "native_coin": [
+        "DOGE"
+      ],
+      "hot_wallet": "DEpyC44DXai1sGsdDrBeQgdw25kRhVoBqX",
+      "bank_wallet": null,
+      "bank_balance": null,
+      "delegate_amount": null,
+      "token_standard": null,
+      "api": "doge-api",
+      "explorer_url": "https://blockchair.com/dogecoin/address",
+      "min_confirmation": 6
+    }
+  },
+  {
+    "model": "core.network",
+    "pk": "a8fa5032-c288-435a-87fd-3888dab26d76",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.375Z",
+      "modified_at": "2023-07-10T06:25:28.375Z",
+      "name": "Dash",
+      "native_coin": [
+        "DASH"
+      ],
+      "hot_wallet": "XtMkqxhiJSYWn7hzw1KqBEEYdLRtxdXbCC",
+      "bank_wallet": null,
+      "bank_balance": null,
+      "delegate_amount": null,
+      "token_standard": null,
+      "api": "dash-api",
+      "explorer_url": "https://blockchair.com/dash/address",
+      "min_confirmation": 6
+    }
+  },
+  {
+    "model": "core.network",
+    "pk": "aa0b45cc-c8ad-447a-bfa2-179be8bf3919",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.370Z",
+      "modified_at": "2023-07-10T06:25:28.370Z",
+      "name": "Zcash",
+      "native_coin": [
+        "ZEC"
+      ],
+      "hot_wallet": "t1YTxSY9n7N345YBSgo2faoYRt6fcFf96hX",
+      "bank_wallet": null,
+      "bank_balance": null,
+      "delegate_amount": null,
+      "token_standard": null,
+      "api": "zec-api",
+      "explorer_url": "https://blockchair.com/zcash/address",
+      "min_confirmation": 24
+    }
+  },
+  {
+    "model": "core.network",
+    "pk": "f18e3e80-8b2f-4f8f-81c7-7c83f3d47c0e",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.349Z",
+      "modified_at": "2023-07-10T06:25:28.349Z",
+      "name": "Tron",
+      "native_coin": [
+        "TRX"
+      ],
+      "hot_wallet": "TLBB3Qr3XFZjhfraUe6TKVvmWLRmb7wdTR",
+      "bank_wallet": "TMtx2Km1tmzeP3rKfqSrBkznd6HLfpyP6a",
+      "bank_balance": null,
+      "delegate_amount": "20000000",
+      "token_standard": "TRC20",
+      "api": "trx-api",
+      "explorer_url": "https://tronscan.org/#/address",
+      "min_confirmation": 19
+    }
+  },
+  {
+    "model": "core.currency",
+    "pk": "0eccdc3f-8a66-4680-94ee-de27aaf0c1e4",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.377Z",
+      "modified_at": "2023-07-10T06:25:28.377Z",
+      "name": "DASH",
+      "coin": [
+        "DASH"
+      ],
+      "network": [
+        "Dash"
+      ],
+      "fee": "10000",
+      "disable": false,
+      "popular": false,
+      "stable": false
+    }
+  },
+  {
+    "model": "core.currency",
+    "pk": "10cdf99e-740d-4804-8a73-2d0c24ff3131",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.360Z",
+      "modified_at": "2023-07-10T06:25:28.360Z",
+      "name": "XMR",
+      "coin": [
+        "XMR"
+      ],
+      "network": [
+        "Monero"
+      ],
+      "fee": "0",
+      "disable": true,
+      "popular": false,
+      "stable": false
+    }
+  },
+  {
+    "model": "core.currency",
+    "pk": "12756a24-de37-4d9c-a252-f04cb4062af5",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.335Z",
+      "modified_at": "2023-07-10T06:25:28.335Z",
+      "name": "XRP",
+      "coin": [
+        "XRP"
+      ],
+      "network": [
+        "Ripple"
+      ],
+      "fee": "100000100",
+      "disable": false,
+      "popular": false,
+      "stable": false
+    }
+  },
+  {
+    "model": "core.currency",
+    "pk": "35e4a67d-8c85-4c7a-b7ec-3d395390e9e0",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.352Z",
+      "modified_at": "2023-07-10T06:25:28.352Z",
+      "name": "TRX",
+      "coin": [
+        "TRX"
+      ],
+      "network": [
+        "Tron"
+      ],
+      "fee": "1000000",
+      "disable": false,
+      "popular": true,
+      "stable": false
+    }
+  },
+  {
+    "model": "core.currency",
+    "pk": "3b349069-63aa-40b3-9e53-348836458360",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.366Z",
+      "modified_at": "2023-07-10T06:25:28.366Z",
+      "name": "BCH",
+      "coin": [
+        "BCH"
+      ],
+      "network": [
+        "Bitcoin Cash"
+      ],
+      "fee": "17730",
+      "disable": false,
+      "popular": true,
+      "stable": false
+    }
+  },
+  {
+    "model": "core.currency",
+    "pk": "4c83a74f-af64-4f2b-ab16-8aaa2e6e9965",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.309Z",
+      "modified_at": "2023-07-10T06:25:28.309Z",
+      "name": "ETH",
+      "coin": [
+        "ETH"
+      ],
+      "network": [
+        "Ethereum"
+      ],
+      "fee": "1113979515096000",
+      "disable": false,
+      "popular": true,
+      "stable": false
+    }
+  },
+  {
+    "model": "core.currency",
+    "pk": "60bcdef7-41ab-4ae7-af01-860050a9baef",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.313Z",
+      "modified_at": "2023-07-10T06:25:28.313Z",
+      "name": "USDTERC20",
+      "coin": [
+        "USDT"
+      ],
+      "network": [
+        "Ethereum"
+      ],
+      "fee": "2445291128922872",
+      "disable": false,
+      "popular": true,
+      "stable": true
+    }
+  },
+  {
+    "model": "core.currency",
+    "pk": "669a4596-4c65-4cd7-bb50-eb3373fe2ce1",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.317Z",
+      "modified_at": "2023-07-10T06:25:28.317Z",
+      "name": "USDCERC20",
+      "coin": [
+        "USDC"
+      ],
+      "network": [
+        "Ethereum"
+      ],
+      "fee": "2587615273637280",
+      "disable": false,
+      "popular": true,
+      "stable": true
+    }
+  },
+  {
+    "model": "core.currency",
+    "pk": "6d783b5d-c289-4588-96c9-ba9860e26432",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.330Z",
+      "modified_at": "2023-07-10T06:25:28.330Z",
+      "name": "BUSDBEP20",
+      "coin": [
+        "BUSD"
+      ],
+      "network": [
+        "Binance Smart Chain"
+      ],
+      "fee": "108201000000000",
+      "disable": false,
+      "popular": true,
+      "stable": true
+    }
+  },
+  {
+    "model": "core.currency",
+    "pk": "6fd9f8bf-1cb8-4d64-b9fe-e5bf987d1a64",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.372Z",
+      "modified_at": "2023-07-10T06:25:28.372Z",
+      "name": "ZEC",
+      "coin": [
+        "ZEC"
+      ],
+      "network": [
+        "Zcash"
+      ],
+      "fee": "1000",
+      "disable": false,
+      "popular": false,
+      "stable": false
+    }
+  },
+  {
+    "model": "core.currency",
+    "pk": "a05194ee-18b9-4072-af9d-8582d47e870c",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.325Z",
+      "modified_at": "2023-07-10T06:25:28.325Z",
+      "name": "BNB",
+      "coin": [
+        "BNB"
+      ],
+      "network": [
+        "Binance Smart Chain"
+      ],
+      "fee": "63000000000000",
+      "disable": false,
+      "popular": true,
+      "stable": false
+    }
+  },
+  {
+    "model": "core.currency",
+    "pk": "bace623b-627a-4538-ba22-a575af04ebf8",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.302Z",
+      "modified_at": "2023-07-10T06:25:28.302Z",
+      "name": "BTC",
+      "coin": [
+        "BTC"
+      ],
+      "network": [
+        "Bitcoin"
+      ],
+      "fee": "15817",
+      "disable": false,
+      "popular": true,
+      "stable": false
+    }
+  },
+  {
+    "model": "core.currency",
+    "pk": "ddaf7ea8-ef05-4242-a9dd-b28b2ad770a5",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.346Z",
+      "modified_at": "2023-07-10T06:25:28.346Z",
+      "name": "LTC",
+      "coin": [
+        "LTC"
+      ],
+      "network": [
+        "Litecoin"
+      ],
+      "fee": "10000",
+      "disable": false,
+      "popular": true,
+      "stable": false
+    }
+  },
+  {
+    "model": "core.currency",
+    "pk": "de37a2b1-44ba-4c1f-9e51-faa87f7cf949",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.341Z",
+      "modified_at": "2023-07-10T06:25:28.341Z",
+      "name": "DOGE",
+      "coin": [
+        "DOGE"
+      ],
+      "network": [
+        "Dogecoin"
+      ],
+      "fee": "10033690",
+      "disable": false,
+      "popular": true,
+      "stable": false
+    }
+  },
+  {
+    "model": "core.currency",
+    "pk": "ff6c805c-4711-4584-bed9-0e079e30cd3f",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.355Z",
+      "modified_at": "2023-07-10T06:25:28.355Z",
+      "name": "USDTTRC20",
+      "coin": [
+        "USDT"
+      ],
+      "network": [
+        "Tron"
+      ],
+      "fee": "133959000",
+      "disable": false,
+      "popular": true,
+      "stable": true
+    }
   }
-},
-{
-  "model": "core.coin",
-  "pk": "15797d31-a97e-4b06-a21a-a5fce284a522",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.348Z",
-    "modified_at": "2023-07-10T06:25:28.348Z",
-    "name": "Tron",
-    "code": "TRX",
-    "fluctuate": "0.02",
-    "decimals": 6,
-    "price": "814003230",
-    "conversion_allowed_decimals": 1
-  }
-},
-{
-  "model": "core.coin",
-  "pk": "277a6430-e9c5-455f-8a23-456e50c98194",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.368Z",
-    "modified_at": "2023-07-10T06:25:28.368Z",
-    "name": "Zcash",
-    "code": "ZEC",
-    "fluctuate": "0.00",
-    "decimals": 8,
-    "price": "319563241337",
-    "conversion_allowed_decimals": 3
-  }
-},
-{
-  "model": "core.coin",
-  "pk": "54e4d1cf-fc8e-415a-8b3d-ff40a72220c9",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.337Z",
-    "modified_at": "2023-07-10T06:25:28.337Z",
-    "name": "Dogecoin",
-    "code": "DOGE",
-    "fluctuate": "0.00",
-    "decimals": 8,
-    "price": "1179156",
-    "conversion_allowed_decimals": 0
-  }
-},
-{
-  "model": "core.coin",
-  "pk": "659980d7-8b20-41de-b8a8-c927e8d92530",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.342Z",
-    "modified_at": "2023-07-10T06:25:28.342Z",
-    "name": "Litecoin",
-    "code": "LTC",
-    "fluctuate": "0.00",
-    "decimals": 8,
-    "price": "953678074716",
-    "conversion_allowed_decimals": 3
-  }
-},
-{
-  "model": "core.coin",
-  "pk": "6dbb328d-4755-4b9a-8171-9bcf0b91468a",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.374Z",
-    "modified_at": "2023-07-10T06:25:28.374Z",
-    "name": "Dash",
-    "code": "DASH",
-    "fluctuate": "0.00",
-    "decimals": 8,
-    "price": "344795788367",
-    "conversion_allowed_decimals": 3
-  }
-},
-{
-  "model": "core.coin",
-  "pk": "7e4910ca-90d9-4165-a53b-6e7e6a6b5fb5",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.320Z",
-    "modified_at": "2023-07-10T06:25:28.320Z",
-    "name": "BNB",
-    "code": "BNB",
-    "fluctuate": "0.02",
-    "decimals": 18,
-    "price": "2517075031155",
-    "conversion_allowed_decimals": 3
-  }
-},
-{
-  "model": "core.coin",
-  "pk": "91fd4121-bd5b-4220-a663-b8553aec80fe",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.357Z",
-    "modified_at": "2023-07-10T06:25:28.357Z",
-    "name": "Monero",
-    "code": "XMR",
-    "fluctuate": "0.00",
-    "decimals": 12,
-    "price": "161755322718",
-    "conversion_allowed_decimals": 3
-  }
-},
-{
-  "model": "core.coin",
-  "pk": "92a21900-743e-4f0b-b007-410ec4b7607c",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.314Z",
-    "modified_at": "2023-07-10T06:25:28.314Z",
-    "name": "USD Coin",
-    "code": "USDC",
-    "fluctuate": "0.00",
-    "decimals": 6,
-    "price": "9996079245",
-    "conversion_allowed_decimals": 0
-  }
-},
-{
-  "model": "core.coin",
-  "pk": "990b8b41-6495-448e-abab-7a8afc4c1404",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.332Z",
-    "modified_at": "2023-07-10T06:25:28.332Z",
-    "name": "XRP",
-    "code": "XRP",
-    "fluctuate": "0.00",
-    "decimals": 6,
-    "price": "518266809",
-    "conversion_allowed_decimals": 0
-  }
-},
-{
-  "model": "core.coin",
-  "pk": "e7001a24-49fa-43ba-af35-bec658447b16",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.304Z",
-    "modified_at": "2023-07-10T06:25:28.304Z",
-    "name": "Ethereum",
-    "code": "ETH",
-    "fluctuate": "0.02",
-    "decimals": 18,
-    "price": "19421013034794",
-    "conversion_allowed_decimals": 4
-  }
-},
-{
-  "model": "core.coin",
-  "pk": "e7cb8a90-87b3-444e-b6ba-734761d3f354",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.362Z",
-    "modified_at": "2023-07-10T06:25:28.362Z",
-    "name": "Bitcoin Cash",
-    "code": "BCH",
-    "fluctuate": "0.00",
-    "decimals": 8,
-    "price": "2537942112623",
-    "conversion_allowed_decimals": 3
-  }
-},
-{
-  "model": "core.coin",
-  "pk": "ef0aa743-3c09-4592-9398-ec27d80acdbe",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.294Z",
-    "modified_at": "2023-07-10T06:25:28.294Z",
-    "name": "Bitcoin",
-    "code": "BTC",
-    "fluctuate": "0.02",
-    "decimals": 8,
-    "price": "303302436109305",
-    "conversion_allowed_decimals": 5
-  }
-},
-{
-  "model": "core.coin",
-  "pk": "f7fb80f2-bab2-49a5-b025-c7fc5bb9e849",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.310Z",
-    "modified_at": "2023-07-10T06:25:28.310Z",
-    "name": "Tether",
-    "code": "USDT",
-    "fluctuate": "0.00",
-    "decimals": 6,
-    "price": "10000000000",
-    "conversion_allowed_decimals": 0
-  }
-},
-{
-  "model": "core.network",
-  "pk": "0dd5a56d-90d6-4f96-8cd6-f131e896f2f9",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.364Z",
-    "modified_at": "2023-07-10T06:25:28.364Z",
-    "name": "Bitcoin Cash",
-    "native_coin": [
-      "BCH"
-    ],
-    "hot_wallet": "qp6j6n283c8wx9vj6qc0a08m7y5m4a4ysvsqzx293u",
-    "bank_wallet": null,
-    "bank_balance": null,
-    "delegate_amount": null,
-    "token_standard": null,
-    "api": "bch-api",
-    "explorer_url": "https://blockchair.com/bitcoin-cash/address",
-    "min_confirmation": 3
-  }
-},
-{
-  "model": "core.network",
-  "pk": "1cd2ee8d-eb01-46fc-9f93-3b513f6b10a1",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.298Z",
-    "modified_at": "2023-07-10T06:25:28.298Z",
-    "name": "Bitcoin",
-    "native_coin": [
-      "BTC"
-    ],
-    "hot_wallet": "bc1qtglnh47glpjr3snzaemkrj647gafp4tz77cge7",
-    "bank_wallet": null,
-    "bank_balance": null,
-    "delegate_amount": null,
-    "token_standard": null,
-    "api": "btc-api",
-    "explorer_url": "https://www.blockchain.com/explorer/addresses/btc",
-    "min_confirmation": 3
-  }
-},
-{
-  "model": "core.network",
-  "pk": "29636829-53ce-4bbf-b081-5c4712a49546",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.322Z",
-    "modified_at": "2023-07-10T06:25:28.322Z",
-    "name": "Binance Smart Chain",
-    "native_coin": [
-      "BNB"
-    ],
-    "hot_wallet": "0xe61E5a84b8BD05740A635eB069597880E6533868",
-    "bank_wallet": "0xf8f72eaCCEDf1493dc28d498C5050b481AC78f08",
-    "bank_balance": null,
-    "delegate_amount": "1000000000000000",
-    "token_standard": "BEP20",
-    "api": "bnb-api",
-    "explorer_url": "https://bscscan.com/address",
-    "min_confirmation": 19
-  }
-},
-{
-  "model": "core.network",
-  "pk": "3400f293-6039-4591-8a78-9749400eb8dd",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.306Z",
-    "modified_at": "2023-07-10T06:25:28.306Z",
-    "name": "Ethereum",
-    "native_coin": [
-      "ETH"
-    ],
-    "hot_wallet": "0xe61E5a84b8BD05740A635eB069597880E6533868",
-    "bank_wallet": "0xf8f72eaCCEDf1493dc28d498C5050b481AC78f08",
-    "bank_balance": null,
-    "delegate_amount": "1000000000000000",
-    "token_standard": "ERC20",
-    "api": "eth-api",
-    "explorer_url": "https://etherscan.io/address",
-    "min_confirmation": 12
-  }
-},
-{
-  "model": "core.network",
-  "pk": "43910667-6558-429a-b328-b726872fbaad",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.344Z",
-    "modified_at": "2023-07-10T06:25:28.344Z",
-    "name": "Litecoin",
-    "native_coin": [
-      "LTC"
-    ],
-    "hot_wallet": "LN3uUdAAvmiqUvDBw1Xu6VdR5pXiuMzQiW",
-    "bank_wallet": null,
-    "bank_balance": null,
-    "delegate_amount": null,
-    "token_standard": null,
-    "api": "ltc-api",
-    "explorer_url": "https://blockchair.com/litecoin/address",
-    "min_confirmation": 6
-  }
-},
-{
-  "model": "core.network",
-  "pk": "4a0d7676-f68d-4cb3-bfbe-5f76e4cbbf02",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.358Z",
-    "modified_at": "2023-07-10T06:25:28.358Z",
-    "name": "Monero",
-    "native_coin": [
-      "XMR"
-    ],
-    "hot_wallet": "4Aykju638sdjQDB7y2vC5H7ixoLM9143SHUYAn7mXWQgLVGK8dg1p4x9VtMwAC3G87Wm7NbDf5DgeifVtC5B1BcPM3uPWRt",
-    "bank_wallet": null,
-    "bank_balance": null,
-    "delegate_amount": null,
-    "token_standard": null,
-    "api": "xmr-api",
-    "explorer_url": "",
-    "min_confirmation": 10
-  }
-},
-{
-  "model": "core.network",
-  "pk": "79711841-5a6b-48d7-bd3e-06a2fc303c18",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.334Z",
-    "modified_at": "2023-07-10T06:25:28.334Z",
-    "name": "Ripple",
-    "native_coin": [
-      "XRP"
-    ],
-    "hot_wallet": "rGnkT8kfwc9ukAiYMg1mPDUZvJ5igRBBg6",
-    "bank_wallet": null,
-    "bank_balance": null,
-    "delegate_amount": null,
-    "token_standard": null,
-    "api": "xrp-api",
-    "explorer_url": "https://xrpscan.com/account",
-    "min_confirmation": 12
-  }
-},
-{
-  "model": "core.network",
-  "pk": "9c132667-c427-4b09-8340-464c9a81ef26",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.339Z",
-    "modified_at": "2023-07-10T06:25:28.339Z",
-    "name": "Dogecoin",
-    "native_coin": [
-      "DOGE"
-    ],
-    "hot_wallet": "DEpyC44DXai1sGsdDrBeQgdw25kRhVoBqX",
-    "bank_wallet": null,
-    "bank_balance": null,
-    "delegate_amount": null,
-    "token_standard": null,
-    "api": "doge-api",
-    "explorer_url": "https://blockchair.com/dogecoin/address",
-    "min_confirmation": 6
-  }
-},
-{
-  "model": "core.network",
-  "pk": "a8fa5032-c288-435a-87fd-3888dab26d76",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.375Z",
-    "modified_at": "2023-07-10T06:25:28.375Z",
-    "name": "Dash",
-    "native_coin": [
-      "DASH"
-    ],
-    "hot_wallet": "XtMkqxhiJSYWn7hzw1KqBEEYdLRtxdXbCC",
-    "bank_wallet": null,
-    "bank_balance": null,
-    "delegate_amount": null,
-    "token_standard": null,
-    "api": "dash-api",
-    "explorer_url": "https://blockchair.com/dash/address",
-    "min_confirmation": 6
-  }
-},
-{
-  "model": "core.network",
-  "pk": "aa0b45cc-c8ad-447a-bfa2-179be8bf3919",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.370Z",
-    "modified_at": "2023-07-10T06:25:28.370Z",
-    "name": "Zcash",
-    "native_coin": [
-      "ZEC"
-    ],
-    "hot_wallet": "t1YTxSY9n7N345YBSgo2faoYRt6fcFf96hX",
-    "bank_wallet": null,
-    "bank_balance": null,
-    "delegate_amount": null,
-    "token_standard": null,
-    "api": "zec-api",
-    "explorer_url": "https://blockchair.com/zcash/address",
-    "min_confirmation": 24
-  }
-},
-{
-  "model": "core.network",
-  "pk": "f18e3e80-8b2f-4f8f-81c7-7c83f3d47c0e",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.349Z",
-    "modified_at": "2023-07-10T06:25:28.349Z",
-    "name": "Tron",
-    "native_coin": [
-      "TRX"
-    ],
-    "hot_wallet": "TLBB3Qr3XFZjhfraUe6TKVvmWLRmb7wdTR",
-    "bank_wallet": "TMtx2Km1tmzeP3rKfqSrBkznd6HLfpyP6a",
-    "bank_balance": null,
-    "delegate_amount": "20000000",
-    "token_standard": "TRC20",
-    "api": "trx-api",
-    "explorer_url": "https://tronscan.org/#/address",
-    "min_confirmation": 19
-  }
-},
-{
-  "model": "core.currency",
-  "pk": "0eccdc3f-8a66-4680-94ee-de27aaf0c1e4",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.377Z",
-    "modified_at": "2023-07-10T06:25:28.377Z",
-    "name": "DASH",
-    "coin": [
-      "DASH"
-    ],
-    "network": [
-      "Dash"
-    ],
-    "fee": "10000",
-    "disable": false,
-    "popular": false,
-    "stable": false
-  }
-},
-{
-  "model": "core.currency",
-  "pk": "10cdf99e-740d-4804-8a73-2d0c24ff3131",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.360Z",
-    "modified_at": "2023-07-10T06:25:28.360Z",
-    "name": "XMR",
-    "coin": [
-      "XMR"
-    ],
-    "network": [
-      "Monero"
-    ],
-    "fee": "0",
-    "disable": true,
-    "popular": false,
-    "stable": false
-  }
-},
-{
-  "model": "core.currency",
-  "pk": "12756a24-de37-4d9c-a252-f04cb4062af5",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.335Z",
-    "modified_at": "2023-07-10T06:25:28.335Z",
-    "name": "XRP",
-    "coin": [
-      "XRP"
-    ],
-    "network": [
-      "Ripple"
-    ],
-    "fee": "100000100",
-    "disable": false,
-    "popular": false,
-    "stable": false
-  }
-},
-{
-  "model": "core.currency",
-  "pk": "35e4a67d-8c85-4c7a-b7ec-3d395390e9e0",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.352Z",
-    "modified_at": "2023-07-10T06:25:28.352Z",
-    "name": "TRX",
-    "coin": [
-      "TRX"
-    ],
-    "network": [
-      "Tron"
-    ],
-    "fee": "1000000",
-    "disable": false,
-    "popular": true,
-    "stable": false
-  }
-},
-{
-  "model": "core.currency",
-  "pk": "3b349069-63aa-40b3-9e53-348836458360",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.366Z",
-    "modified_at": "2023-07-10T06:25:28.366Z",
-    "name": "BCH",
-    "coin": [
-      "BCH"
-    ],
-    "network": [
-      "Bitcoin Cash"
-    ],
-    "fee": "17730",
-    "disable": false,
-    "popular": true,
-    "stable": false
-  }
-},
-{
-  "model": "core.currency",
-  "pk": "4c83a74f-af64-4f2b-ab16-8aaa2e6e9965",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.309Z",
-    "modified_at": "2023-07-10T06:25:28.309Z",
-    "name": "ETH",
-    "coin": [
-      "ETH"
-    ],
-    "network": [
-      "Ethereum"
-    ],
-    "fee": "1113979515096000",
-    "disable": false,
-    "popular": true,
-    "stable": false
-  }
-},
-{
-  "model": "core.currency",
-  "pk": "60bcdef7-41ab-4ae7-af01-860050a9baef",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.313Z",
-    "modified_at": "2023-07-10T06:25:28.313Z",
-    "name": "USDTERC20",
-    "coin": [
-      "USDT"
-    ],
-    "network": [
-      "Ethereum"
-    ],
-    "fee": "2445291128922872",
-    "disable": false,
-    "popular": true,
-    "stable": true
-  }
-},
-{
-  "model": "core.currency",
-  "pk": "669a4596-4c65-4cd7-bb50-eb3373fe2ce1",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.317Z",
-    "modified_at": "2023-07-10T06:25:28.317Z",
-    "name": "USDCERC20",
-    "coin": [
-      "USDC"
-    ],
-    "network": [
-      "Ethereum"
-    ],
-    "fee": "2587615273637280",
-    "disable": false,
-    "popular": true,
-    "stable": true
-  }
-},
-{
-  "model": "core.currency",
-  "pk": "6d783b5d-c289-4588-96c9-ba9860e26432",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.330Z",
-    "modified_at": "2023-07-10T06:25:28.330Z",
-    "name": "BUSDBEP20",
-    "coin": [
-      "BUSD"
-    ],
-    "network": [
-      "Binance Smart Chain"
-    ],
-    "fee": "108201000000000",
-    "disable": false,
-    "popular": true,
-    "stable": true
-  }
-},
-{
-  "model": "core.currency",
-  "pk": "6fd9f8bf-1cb8-4d64-b9fe-e5bf987d1a64",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.372Z",
-    "modified_at": "2023-07-10T06:25:28.372Z",
-    "name": "ZEC",
-    "coin": [
-      "ZEC"
-    ],
-    "network": [
-      "Zcash"
-    ],
-    "fee": "1000",
-    "disable": false,
-    "popular": false,
-    "stable": false
-  }
-},
-{
-  "model": "core.currency",
-  "pk": "a05194ee-18b9-4072-af9d-8582d47e870c",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.325Z",
-    "modified_at": "2023-07-10T06:25:28.325Z",
-    "name": "BNB",
-    "coin": [
-      "BNB"
-    ],
-    "network": [
-      "Binance Smart Chain"
-    ],
-    "fee": "63000000000000",
-    "disable": false,
-    "popular": true,
-    "stable": false
-  }
-},
-{
-  "model": "core.currency",
-  "pk": "bace623b-627a-4538-ba22-a575af04ebf8",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.302Z",
-    "modified_at": "2023-07-10T06:25:28.302Z",
-    "name": "BTC",
-    "coin": [
-      "BTC"
-    ],
-    "network": [
-      "Bitcoin"
-    ],
-    "fee": "15817",
-    "disable": false,
-    "popular": true,
-    "stable": false
-  }
-},
-{
-  "model": "core.currency",
-  "pk": "ddaf7ea8-ef05-4242-a9dd-b28b2ad770a5",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.346Z",
-    "modified_at": "2023-07-10T06:25:28.346Z",
-    "name": "LTC",
-    "coin": [
-      "LTC"
-    ],
-    "network": [
-      "Litecoin"
-    ],
-    "fee": "10000",
-    "disable": false,
-    "popular": true,
-    "stable": false
-  }
-},
-{
-  "model": "core.currency",
-  "pk": "de37a2b1-44ba-4c1f-9e51-faa87f7cf949",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.341Z",
-    "modified_at": "2023-07-10T06:25:28.341Z",
-    "name": "DOGE",
-    "coin": [
-      "DOGE"
-    ],
-    "network": [
-      "Dogecoin"
-    ],
-    "fee": "10033690",
-    "disable": false,
-    "popular": true,
-    "stable": false
-  }
-},
-{
-  "model": "core.currency",
-  "pk": "ff6c805c-4711-4584-bed9-0e079e30cd3f",
-  "fields": {
-    "created_at": "2023-07-10T06:25:28.355Z",
-    "modified_at": "2023-07-10T06:25:28.355Z",
-    "name": "USDTTRC20",
-    "coin": [
-      "USDT"
-    ],
-    "network": [
-      "Tron"
-    ],
-    "fee": "133959000",
-    "disable": false,
-    "popular": true,
-    "stable": true
-  }
-}
 ]

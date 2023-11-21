@@ -189,7 +189,7 @@
       "currency": [
         "USDTTRC20"
       ],
-      "method": 1,
+      "method": "ONLINE",
       "fixed_rate": true,
       "fee_paid_by_user": null,
       "commission_paid_by_user": null
@@ -205,7 +205,7 @@
       "currency": [
         "USDTTRC20"
       ],
-      "method": 1,
+      "method": "ONLINE",
       "fixed_rate": true,
       "fee_paid_by_user": null,
       "commission_paid_by_user": null
@@ -221,7 +221,7 @@
       "currency": [
         "USDTERC20"
       ],
-      "method": 1,
+      "method": "ONLINE",
       "fixed_rate": true,
       "fee_paid_by_user": null,
       "commission_paid_by_user": null
@@ -237,7 +237,7 @@
       "currency": [
         "USDTERC20"
       ],
-      "method": 1,
+      "method": "ONLINE",
       "fixed_rate": true,
       "fee_paid_by_user": null,
       "commission_paid_by_user": null
@@ -253,7 +253,7 @@
       "currency": [
         "USDTTRC20"
       ],
-      "method": 1,
+      "method": "ONLINE",
       "fixed_rate": true,
       "fee_paid_by_user": null,
       "commission_paid_by_user": null
@@ -269,7 +269,7 @@
       "currency": [
         "USDTERC20"
       ],
-      "method": 1,
+      "method": "ONLINE",
       "fixed_rate": true,
       "fee_paid_by_user": null,
       "commission_paid_by_user": null
@@ -285,7 +285,7 @@
       "currency": [
         "USDTERC20"
       ],
-      "method": 1,
+      "method": "ONLINE",
       "fixed_rate": true,
       "fee_paid_by_user": null,
       "commission_paid_by_user": null
@@ -301,7 +301,7 @@
       "currency": [
         "USDTTRC20"
       ],
-      "method": 1,
+      "method": "ONLINE",
       "fixed_rate": true,
       "fee_paid_by_user": null,
       "commission_paid_by_user": null
@@ -317,7 +317,7 @@
       "currency": [
         "USDTTRC20"
       ],
-      "method": 1,
+      "method": "ONLINE",
       "fixed_rate": true,
       "fee_paid_by_user": null,
       "commission_paid_by_user": null
@@ -333,7 +333,7 @@
       "currency": [
         "USDTERC20"
       ],
-      "method": 1,
+      "method": "ONLINE",
       "fixed_rate": true,
       "fee_paid_by_user": null,
       "commission_paid_by_user": null
@@ -349,7 +349,7 @@
       "currency": [
         "USDTERC20"
       ],
-      "method": 1,
+      "method": "ONLINE",
       "fixed_rate": true,
       "fee_paid_by_user": true,
       "commission_paid_by_user": true
@@ -365,7 +365,7 @@
       "currency": [
         "USDTERC20"
       ],
-      "method": 1,
+      "method": "ONLINE",
       "fixed_rate": true,
       "fee_paid_by_user": null,
       "commission_paid_by_user": null
@@ -381,7 +381,7 @@
       "currency": [
         "USDTERC20"
       ],
-      "method": 1,
+      "method": "ONLINE",
       "fixed_rate": true,
       "fee_paid_by_user": null,
       "commission_paid_by_user": null
@@ -397,7 +397,7 @@
       "currency": [
         "USDTERC20"
       ],
-      "method": 1,
+      "method": "ONLINE",
       "fixed_rate": true,
       "fee_paid_by_user": null,
       "commission_paid_by_user": null
@@ -419,10 +419,9 @@
       "expired_at": null,
       "fee": "896193",
       "commission": "6678961",
-      "method": 3,
+      "method": "MOCK",
       "confirmed_at": "2023-07-12T13:50:30.549Z",
       "rejected_at": null,
-      "status": 12,
       "preliminary_transaction": "bbb975dc-0772-4971-8a17-ea80b0d98237",
       "moderator": null,
       "moderated_at": null
@@ -444,10 +443,9 @@
       "expired_at": null,
       "fee": "955517",
       "commission": "3029555",
-      "method": 3,
+      "method": "MOCK",
       "confirmed_at": "2023-07-13T07:37:31.869Z",
       "rejected_at": null,
-      "status": 12,
       "preliminary_transaction": "1882cbd6-07b2-455a-810b-5223dc1b3432",
       "moderator": null,
       "moderated_at": null
@@ -469,10 +467,9 @@
       "expired_at": null,
       "fee": "1302201",
       "commission": "0",
-      "method": 3,
+      "method": "MOCK",
       "confirmed_at": "2023-09-15T23:10:38.423Z",
       "rejected_at": null,
-      "status": 5,
       "preliminary_transaction": "0836a228-10cc-4114-aed8-93be428f4f65",
       "moderator": null,
       "moderated_at": null
@@ -494,10 +491,9 @@
       "expired_at": null,
       "fee": "21000",
       "commission": "249",
-      "method": 3,
+      "method": "MOCK",
       "confirmed_at": "2023-07-13T10:08:39.173Z",
       "rejected_at": "2023-06-28T18:17:04.522Z",
-      "status": 6,
       "preliminary_transaction": "c13d05be-bbaa-4933-b32a-2da3da0b2eb7",
       "moderator": null,
       "moderated_at": null
@@ -519,10 +515,9 @@
       "expired_at": null,
       "fee": "319952000000000000",
       "commission": "5006134550000000000",
-      "method": 3,
+      "method": "MOCK",
       "confirmed_at": "2023-07-13T13:45:37.037Z",
       "rejected_at": null,
-      "status": 5,
       "preliminary_transaction": "f97c3514-47cc-4e86-ace3-debbbdad4971",
       "moderator": null,
       "moderated_at": null
@@ -544,10 +539,9 @@
       "expired_at": null,
       "fee": "77827000000000000",
       "commission": "500701129999999960",
-      "method": 3,
+      "method": "MOCK",
       "confirmed_at": "2023-07-13T08:53:47.335Z",
       "rejected_at": null,
-      "status": 12,
       "preliminary_transaction": "5023e127-f3d3-48ce-b39e-96f09f47fc3c",
       "moderator": null,
       "moderated_at": null
@@ -569,10 +563,9 @@
       "expired_at": null,
       "fee": "955517",
       "commission": "4509555",
-      "method": 3,
+      "method": "MOCK",
       "confirmed_at": "2023-07-13T08:58:44.634Z",
       "rejected_at": null,
-      "status": 5,
       "preliminary_transaction": "39e6d863-d9a5-4f64-b206-211fe8f2eb39",
       "moderator": null,
       "moderated_at": null
@@ -594,10 +587,9 @@
       "expired_at": null,
       "fee": "896193",
       "commission": "0",
-      "method": 3,
+      "method": "MOCK",
       "confirmed_at": "2023-07-12T13:25:24.238Z",
       "rejected_at": null,
-      "status": 12,
       "preliminary_transaction": "9fab0b92-0c67-4bca-b5bd-78d430b23c2b",
       "moderator": null,
       "moderated_at": null
@@ -619,10 +611,9 @@
       "expired_at": null,
       "fee": "896193",
       "commission": "1450000",
-      "method": 3,
+      "method": "MOCK",
       "confirmed_at": "2023-07-13T08:19:50.631Z",
       "rejected_at": null,
-      "status": 12,
       "preliminary_transaction": "3e135c79-7a60-43fc-a7b2-00832dea688f",
       "moderator": null,
       "moderated_at": null
@@ -644,10 +635,9 @@
       "expired_at": "2023-03-18T21:16:30.347Z",
       "fee": "279136082463000",
       "commission": "111645889291196",
-      "method": 3,
+      "method": "MOCK",
       "confirmed_at": null,
       "rejected_at": null,
-      "status": 4,
       "preliminary_transaction": "e0e4bb23-b20f-45f2-830e-be5b59e7670e",
       "moderator": null,
       "moderated_at": null
@@ -669,10 +659,9 @@
       "expired_at": null,
       "fee": "896193",
       "commission": "0",
-      "method": 3,
+      "method": "MOCK",
       "confirmed_at": "2023-07-12T13:35:40.604Z",
       "rejected_at": null,
-      "status": 12,
       "preliminary_transaction": "258159ce-6b13-423c-81a9-20636da62bc8",
       "moderator": null,
       "moderated_at": null
@@ -694,10 +683,9 @@
       "expired_at": null,
       "fee": "896193",
       "commission": "0",
-      "method": 3,
+      "method": "MOCK",
       "confirmed_at": "2023-07-13T15:23:55.365Z",
       "rejected_at": null,
-      "status": 5,
       "preliminary_transaction": "287ba267-5298-4e8a-ba69-56d57dafe4a6",
       "moderator": null,
       "moderated_at": null
@@ -719,10 +707,9 @@
       "expired_at": null,
       "fee": "11067106",
       "commission": "100000",
-      "method": 3,
+      "method": "MOCK",
       "confirmed_at": null,
       "rejected_at": null,
-      "status": 2,
       "preliminary_transaction": "dcc4bc3d-f7b5-48de-a4a9-ce7731a244be",
       "moderator": null,
       "moderated_at": null
@@ -744,10 +731,9 @@
       "expired_at": "2023-06-26T13:44:33.240Z",
       "fee": "105000000000000",
       "commission": "299391018849412",
-      "method": 3,
+      "method": "MOCK",
       "confirmed_at": "2023-07-13T14:46:44.122Z",
       "rejected_at": null,
-      "status": 12,
       "preliminary_transaction": "5842c421-f4c1-4937-91e9-9d8029c53d62",
       "moderator": null,
       "moderated_at": null
@@ -769,10 +755,9 @@
       "expired_at": null,
       "fee": "955517",
       "commission": "2509555",
-      "method": 3,
+      "method": "MOCK",
       "confirmed_at": "2023-07-15T08:53:20.942Z",
       "rejected_at": null,
-      "status": 12,
       "preliminary_transaction": "e8462f0c-2463-4f22-8b53-8acf0a613391",
       "moderator": null,
       "moderated_at": null
@@ -1014,12 +999,13 @@
       "rate": "1.000000",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "type": 1,
+      "type": "INVOICE_PAYMENT",
       "donation_name": null,
       "donation_email": null,
       "donation_phone": null,
       "donation_social_link": null,
       "wallet": "0334ae51-510f-4b40-af73-0c9f3d11c249",
+      "status": "OVERPAID",
       "subscription_customer": null
     }
   },
@@ -1034,12 +1020,13 @@
       "rate": "1.000000",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "type": 1,
+      "type": "INVOICE_PAYMENT",
       "donation_name": null,
       "donation_email": null,
       "donation_phone": null,
       "donation_social_link": null,
       "wallet": "03cff439-6713-49bf-9f5a-af6aee398392",
+      "status": "OVERPAID",
       "subscription_customer": null
     }
   },
@@ -1054,12 +1041,13 @@
       "rate": null,
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "type": 5,
+      "type": "PAYMENT",
       "donation_name": null,
       "donation_email": null,
       "donation_phone": null,
       "donation_social_link": null,
       "wallet": "0836a228-10cc-4114-aed8-93be428f4f65",
+      "status": "COMPLETED",
       "subscription_customer": null
     }
   },
@@ -1074,12 +1062,13 @@
       "rate": "0.000039",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "type": 1,
+      "type": "INVOICE_PAYMENT",
       "donation_name": null,
       "donation_email": null,
       "donation_phone": null,
       "donation_social_link": null,
       "wallet": "17d9fcd5-4b2a-40f8-85e7-cb938a381c22",
+      "status": "REJECTED",
       "subscription_customer": null
     }
   },
@@ -1094,12 +1083,13 @@
       "rate": "1.000587",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "type": 1,
+      "type": "INVOICE_PAYMENT",
       "donation_name": null,
       "donation_email": null,
       "donation_phone": null,
       "donation_social_link": null,
       "wallet": "54ffd17f-46e4-4d68-8de3-691442572ace",
+      "status": "COMPLETED",
       "subscription_customer": null
     }
   },
@@ -1114,12 +1104,13 @@
       "rate": "0.999846",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "type": 1,
+      "type": "INVOICE_PAYMENT",
       "donation_name": null,
       "donation_email": null,
       "donation_phone": null,
       "donation_social_link": null,
       "wallet": "5f3f4e39-edcb-43e6-8be1-4af03d31e5df",
+      "status": "OVERPAID",
       "subscription_customer": null
     }
   },
@@ -1134,12 +1125,13 @@
       "rate": "1.000000",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "type": 1,
+      "type": "INVOICE_PAYMENT",
       "donation_name": null,
       "donation_email": null,
       "donation_phone": null,
       "donation_social_link": null,
       "wallet": "80819f7a-2a24-4042-9a22-20c14e83ab65",
+      "status": "COMPLETED",
       "subscription_customer": null
     }
   },
@@ -1154,12 +1146,13 @@
       "rate": "1.000000",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "type": 1,
+      "type": "INVOICE_PAYMENT",
       "donation_name": null,
       "donation_email": null,
       "donation_phone": null,
       "donation_social_link": null,
       "wallet": "8b76181e-86ac-4ca7-b1e6-0bcfb14502c0",
+      "status": "OVERPAID",
       "subscription_customer": null
     }
   },
@@ -1174,12 +1167,13 @@
       "rate": "1.000000",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "type": 1,
+      "type": "INVOICE_PAYMENT",
       "donation_name": null,
       "donation_email": null,
       "donation_phone": null,
       "donation_social_link": null,
       "wallet": "a2df37c8-1d20-4219-b165-cb77e0a3fc15",
+      "status": "OVERPAID",
       "subscription_customer": null
     }
   },
@@ -1194,12 +1188,13 @@
       "rate": "0.000558",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "type": 1,
+      "type": "INVOICE_PAYMENT",
       "donation_name": null,
       "donation_email": null,
       "donation_phone": null,
       "donation_social_link": null,
       "wallet": "aa60badf-3d56-4ed6-8633-5837f1a9d816",
+      "status": "EXPIRED",
       "subscription_customer": null
     }
   },
@@ -1214,12 +1209,13 @@
       "rate": "1.000000",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "type": 1,
+      "type": "INVOICE_PAYMENT",
       "donation_name": null,
       "donation_email": null,
       "donation_phone": null,
       "donation_social_link": null,
       "wallet": "b3192a3c-d7a6-47d4-9dc3-168f9f3c98ac",
+      "status": "OVERPAID",
       "subscription_customer": null
     }
   },
@@ -1234,12 +1230,13 @@
       "rate": "1.000000",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "type": 1,
+      "type": "INVOICE_PAYMENT",
       "donation_name": null,
       "donation_email": null,
       "donation_phone": null,
       "donation_social_link": null,
       "wallet": "bb92719e-a3fb-4af7-964f-b49be21c6ac7",
+      "status": "COMPLETED",
       "subscription_customer": null
     }
   },
@@ -1254,12 +1251,13 @@
       "rate": "1.000000",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "type": 1,
+      "type": "INVOICE_PAYMENT",
       "donation_name": null,
       "donation_email": null,
       "donation_phone": null,
       "donation_social_link": null,
       "wallet": "c9bb208a-5c5d-4293-95c4-1f05503e4db4",
+      "status": "PENDING",
       "subscription_customer": null
     }
   },
@@ -1274,12 +1272,13 @@
       "rate": "0.002994",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "type": 1,
+      "type": "INVOICE_PAYMENT",
       "donation_name": null,
       "donation_email": null,
       "donation_phone": null,
       "donation_social_link": null,
       "wallet": "cbcfa69c-0975-4654-8b8f-26c65264cafa",
+      "status": "OVERPAID",
       "subscription_customer": null
     }
   },
@@ -1294,12 +1293,13 @@
       "rate": "1.000000",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "type": 1,
+      "type": "INVOICE_PAYMENT",
       "donation_name": null,
       "donation_email": null,
       "donation_phone": null,
       "donation_social_link": null,
       "wallet": "f32d8668-7da9-4d80-b7e6-2f62e24f25df",
+      "status": "OVERPAID",
       "subscription_customer": null
     }
   },
@@ -1318,7 +1318,7 @@
       "currency": [
         "BNB"
       ],
-      "type": 1,
+      "type": "DEPOSIT",
       "height": 26683649,
       "fee": 210000000000000,
       "price": "2517075031155"
@@ -1339,7 +1339,7 @@
       "currency": [
         "USDCERC20"
       ],
-      "type": 1,
+      "type": "DEPOSIT",
       "height": 18144762,
       "fee": null,
       "price": "9996079245"
@@ -1360,7 +1360,7 @@
       "currency": [
         "USDTTRC20"
       ],
-      "type": 1,
+      "type": "DEPOSIT",
       "height": 52883189,
       "fee": null,
       "price": "10000000000"
@@ -1381,7 +1381,7 @@
       "currency": [
         "USDTTRC20"
       ],
-      "type": 1,
+      "type": "DEPOSIT",
       "height": 52853632,
       "fee": null,
       "price": "10000000000"
@@ -1402,7 +1402,7 @@
       "currency": [
         "USDTTRC20"
       ],
-      "type": 1,
+      "type": "DEPOSIT",
       "height": 52284660,
       "fee": null,
       "price": "10000000000"
@@ -1423,7 +1423,7 @@
       "currency": [
         "USDTTRC20"
       ],
-      "type": 1,
+      "type": "DEPOSIT",
       "height": 52791571,
       "fee": null,
       "price": "10000000000"
@@ -1444,7 +1444,7 @@
       "currency": [
         "USDTTRC20"
       ],
-      "type": 1,
+      "type": "DEPOSIT",
       "height": 52273424,
       "fee": null,
       "price": "10000000000"
@@ -1465,7 +1465,7 @@
       "currency": [
         "BUSDBEP20"
       ],
-      "type": 1,
+      "type": "DEPOSIT",
       "height": 27580424,
       "fee": 306690000000000,
       "price": "9998249185"
@@ -1486,7 +1486,7 @@
       "currency": [
         "BTC"
       ],
-      "type": 1,
+      "type": "DEPOSIT",
       "height": 6219,
       "fee": 6219,
       "price": "303302436109305"
@@ -1507,7 +1507,7 @@
       "currency": [
         "USDTTRC20"
       ],
-      "type": 1,
+      "type": "DEPOSIT",
       "height": 52512108,
       "fee": null,
       "price": "10000000000"
@@ -1528,7 +1528,7 @@
       "currency": [
         "BUSDBEP20"
       ],
-      "type": 1,
+      "type": "DEPOSIT",
       "height": 27049731,
       "fee": 511270000000000,
       "price": "9998249185"
@@ -1549,7 +1549,7 @@
       "currency": [
         "USDTTRC20"
       ],
-      "type": 1,
+      "type": "DEPOSIT",
       "height": 52744486,
       "fee": null,
       "price": "10000000000"
@@ -1570,7 +1570,7 @@
       "currency": [
         "USDTTRC20"
       ],
-      "type": 1,
+      "type": "DEPOSIT",
       "height": 52849250,
       "fee": null,
       "price": "10000000000"
@@ -1583,7 +1583,7 @@
       "created_at": "2023-07-13T08:58:44.620Z",
       "modified_at": "2023-07-13T08:58:44.620Z",
       "amount": "445490445",
-      "type": 1,
+      "type": "Deposit",
       "transaction_request": "80819f7a-2a24-4042-9a22-20c14e83ab65",
       "shop": [
         "eBay"
@@ -1601,7 +1601,7 @@
       "created_at": "2023-07-13T15:23:55.358Z",
       "modified_at": "2023-07-13T15:23:55.358Z",
       "amount": "292103807",
-      "type": 1,
+      "type": "Deposit",
       "transaction_request": "bb92719e-a3fb-4af7-964f-b49be21c6ac7",
       "shop": [
         "eBay"
@@ -1619,7 +1619,7 @@
       "created_at": "2023-07-12T13:25:24.230Z",
       "modified_at": "2023-07-12T13:25:24.230Z",
       "amount": "26103807",
-      "type": 1,
+      "type": "Deposit",
       "transaction_request": "8b76181e-86ac-4ca7-b1e6-0bcfb14502c0",
       "shop": [
         "eBay"
@@ -1637,7 +1637,7 @@
       "created_at": "2023-07-13T08:19:50.629Z",
       "modified_at": "2023-07-13T08:19:50.629Z",
       "amount": "130500",
-      "type": 3,
+      "type": "Affiliate",
       "transaction_request": "a2df37c8-1d20-4219-b165-cb77e0a3fc15",
       "shop": [
         "eBay"
@@ -1655,7 +1655,7 @@
       "created_at": "2023-07-13T07:37:31.847Z",
       "modified_at": "2023-07-13T07:37:31.848Z",
       "amount": "299014928",
-      "type": 1,
+      "type": "Deposit",
       "transaction_request": "03cff439-6713-49bf-9f5a-af6aee398392",
       "shop": [
         "Kroger"
@@ -1673,7 +1673,7 @@
       "created_at": "2023-07-13T08:19:50.624Z",
       "modified_at": "2023-07-13T08:19:50.624Z",
       "amount": "580000",
-      "type": 3,
+      "type": "Affiliate",
       "transaction_request": "a2df37c8-1d20-4219-b165-cb77e0a3fc15",
       "shop": [
         "Adidas"
@@ -1691,7 +1691,7 @@
       "created_at": "2023-07-13T07:37:31.864Z",
       "modified_at": "2023-07-13T07:37:31.865Z",
       "amount": "1211822",
-      "type": 3,
+      "type": "Affiliate",
       "transaction_request": "03cff439-6713-49bf-9f5a-af6aee398392",
       "shop": [
         "eBay"
@@ -1709,7 +1709,7 @@
       "created_at": "2023-07-12T13:50:30.547Z",
       "modified_at": "2023-07-12T13:50:30.547Z",
       "amount": "2671584",
-      "type": 3,
+      "type": "Affiliate",
       "transaction_request": "0334ae51-510f-4b40-af73-0c9f3d11c249",
       "shop": [
         "eBay"
@@ -1727,7 +1727,7 @@
       "created_at": "2023-07-13T08:53:47.325Z",
       "modified_at": "2023-07-13T08:53:47.325Z",
       "amount": "49721471870000000040",
-      "type": 1,
+      "type": "Deposit",
       "transaction_request": "5f3f4e39-edcb-43e6-8be1-4af03d31e5df",
       "shop": [
         "eBay"
@@ -1745,7 +1745,7 @@
       "created_at": "2023-07-12T13:35:40.590Z",
       "modified_at": "2023-07-12T13:35:40.591Z",
       "amount": "250618959",
-      "type": 1,
+      "type": "Deposit",
       "transaction_request": "b3192a3c-d7a6-47d4-9dc3-168f9f3c98ac",
       "shop": [
         "eBay"
@@ -1763,7 +1763,7 @@
       "created_at": "2023-07-15T08:53:20.939Z",
       "modified_at": "2023-07-15T08:53:20.939Z",
       "amount": "2509",
-      "type": 3,
+      "type": "Affiliate",
       "transaction_request": "f32d8668-7da9-4d80-b7e6-2f62e24f25df",
       "shop": [
         "eBay"
@@ -1781,7 +1781,7 @@
       "created_at": "2023-07-15T08:53:20.933Z",
       "modified_at": "2023-07-15T08:53:20.933Z",
       "amount": "22585",
-      "type": 3,
+      "type": "Affiliate",
       "transaction_request": "f32d8668-7da9-4d80-b7e6-2f62e24f25df",
       "shop": [
         "Adidas"
@@ -1799,7 +1799,7 @@
       "created_at": "2023-07-13T14:46:05.936Z",
       "modified_at": "2023-07-13T14:46:05.937Z",
       "amount": "14969608981150588",
-      "type": 1,
+      "type": "Deposit",
       "transaction_request": "cbcfa69c-0975-4654-8b8f-26c65264cafa",
       "shop": [
         "eBay"
@@ -1817,7 +1817,7 @@
       "created_at": "2023-07-13T13:45:37.025Z",
       "modified_at": "2023-07-13T13:45:37.025Z",
       "amount": "495287368450000000000",
-      "type": 1,
+      "type": "Deposit",
       "transaction_request": "54ffd17f-46e4-4d68-8de3-691442572ace",
       "shop": [
         "eBay"
@@ -1835,7 +1835,7 @@
       "created_at": "2023-07-15T08:53:20.927Z",
       "modified_at": "2023-07-15T08:53:20.928Z",
       "amount": "100382",
-      "type": 3,
+      "type": "Affiliate",
       "transaction_request": "f32d8668-7da9-4d80-b7e6-2f62e24f25df",
       "shop": [
         "Walmart"
@@ -1853,7 +1853,7 @@
       "created_at": "2023-07-15T08:53:20.912Z",
       "modified_at": "2023-07-15T08:53:20.912Z",
       "amount": "247534928",
-      "type": 1,
+      "type": "Deposit",
       "transaction_request": "f32d8668-7da9-4d80-b7e6-2f62e24f25df",
       "shop": [
         "Google"
@@ -1871,7 +1871,7 @@
       "created_at": "2023-07-12T13:50:30.531Z",
       "modified_at": "2023-07-12T13:50:30.532Z",
       "amount": "662424846",
-      "type": 1,
+      "type": "Deposit",
       "transaction_request": "0334ae51-510f-4b40-af73-0c9f3d11c249",
       "shop": [
         "Adidas"
@@ -1889,7 +1889,7 @@
       "created_at": "2023-09-15T23:10:38.415Z",
       "modified_at": "2023-09-15T23:10:38.416Z",
       "amount": "60000000",
-      "type": 1,
+      "type": "Deposit",
       "transaction_request": "0836a228-10cc-4114-aed8-93be428f4f65",
       "shop": [
         "eBay"
@@ -1907,7 +1907,7 @@
       "created_at": "2023-07-13T08:19:50.608Z",
       "modified_at": "2023-07-13T08:19:50.608Z",
       "amount": "148121801",
-      "type": 1,
+      "type": "Deposit",
       "transaction_request": "a2df37c8-1d20-4219-b165-cb77e0a3fc15",
       "shop": [
         "Walmart"
