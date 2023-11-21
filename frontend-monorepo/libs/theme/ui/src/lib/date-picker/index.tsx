@@ -31,9 +31,6 @@ const DatePicker: FC<IDatePicker> = ({
         }
       }
   }, []);
-  useEffect(() => {
-    console.log(isOpen, 'isOpen');
-  }, [isOpen]);
   const styleChanger = () => {
     setDateStyle(!dateStyle);
   };
@@ -69,6 +66,7 @@ const DatePicker: FC<IDatePicker> = ({
           id="outlined-adornment-weight"
           size="small"
           value={startDateRenderer()}
+          disabled
           sx={{
             '& input': {
               cursor: 'not-allowed !important',
@@ -79,6 +77,7 @@ const DatePicker: FC<IDatePicker> = ({
           id="outlined-adornment-weight"
           size="small"
           value={endDateRenderer()}
+          disabled
           sx={{
             '& input': {
               cursor: 'not-allowed !important',
@@ -99,23 +98,27 @@ const DatePicker: FC<IDatePicker> = ({
       <Box>
         <Ranger />
         {dateStyle && hasDateRange ? (
-          <DefinedRange
-            ranges={state}
-            onChange={(item) => setState([item.selection as StateType])}
-            inputRanges={[]}
-          />
+          <Box width="100%">
+            <DefinedRange
+              ranges={state}
+              onChange={(item) => setState([item.selection as StateType])}
+              inputRanges={[]}
+              rangeColors={['#65B567']}
+            />
+          </Box>
         ) : (
           !dateStyle &&
           hasDatePicker && (
-            <Box width={'100%'}>
+            <Box width="100%">
               <DateRange
                 ranges={state}
                 onChange={(item) => setState([item.selection as StateType])}
-                weekStartsOn={6}
+                weekStartsOn={5}
                 showDateDisplay={false}
                 retainEndDateOnFirstSelection={false}
                 maxDate={new Date()}
                 minDate={new Date('2022-1-1')}
+                rangeColors={['#65B567']}
               />
             </Box>
           )

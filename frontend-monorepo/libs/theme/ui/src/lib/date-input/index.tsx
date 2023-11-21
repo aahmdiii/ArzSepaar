@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import React, {FC, useEffect} from 'react';
 import { Container, LastDateTitle, PeriodDate } from './styled';
 import moment from 'moment/moment';
 import { DateInputType } from './model';
@@ -33,6 +33,10 @@ const DateInput: FC<DateInputType> = ({
     return 'Period';
   };
 
+  useEffect(() => {
+    console.log(state, 'state')
+  }, [state]);
+
   return (
     <Container
       sx={{
@@ -40,10 +44,10 @@ const DateInput: FC<DateInputType> = ({
       }}
       onClick={() => setShow(true)}
     >
-      <LastDateTitle color="grayText.primary" variant="xSmallDarkText">
+      <LastDateTitle color="GrayText" variant="xSmallDarkText">
         <RangeTitle />
       </LastDateTitle>
-      <PeriodDate color="grayText.primary" variant="smallDarkText">
+      <PeriodDate color="GrayText" variant="smallDarkText">
         {!isAllTime
           ? `${state[0].startDate.toLocaleString('default', { month: 'long' })}
           ${state[0].startDate.toLocaleString('default', { day: 'numeric' })},

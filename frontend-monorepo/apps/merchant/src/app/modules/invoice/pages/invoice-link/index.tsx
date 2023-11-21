@@ -1,6 +1,6 @@
 import React, { FC, ReactNode, useEffect, useState } from 'react';
 import Box from '@mui/material/Box';
-import { FilterContainer, ZionBaseCard } from '@new-zion/theme-ui';
+import {DateInput, DatePicker, FilterContainer, ZionBaseCard} from '@new-zion/theme-ui';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
 import { useNavigate } from 'react-router-dom';
@@ -18,6 +18,8 @@ import DrawerInvoiceLink from '@merchant/app/modules/invoice/pages/invoice-link/
 import { useShopContext } from '@merchant/core/context/ShopProvider';
 import Typography from '@mui/material/Typography';
 import { ZionColor } from '@mui/material/styles/createPalette';
+import Button from '@mui/material/Button';
+import moment from 'moment';
 
 export interface IGridContainer {
   children: ReactNode;
@@ -41,6 +43,8 @@ const InvoiceLink: FC = () => {
     order_id__icontains: '',
     limit: 10,
     offset: 0,
+    created_at__gt: '',
+    created_at__lt: ''
   });
   const [countInvoice, setCountInvoice] = useState<number>(0);
   const [informationModal, setInformationModal] = useState<IInvoiceListDto>({
@@ -92,6 +96,8 @@ const InvoiceLink: FC = () => {
     setFilterField({
       reference__icontains: '',
       order_id__icontains: '',
+      created_at__lt: '',
+      created_at__gt: '',
       offset: 0,
       limit: 10,
     });
@@ -142,6 +148,24 @@ const InvoiceLink: FC = () => {
       }
     );
   };
+
+  const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
+  const [datePickerState, setDatePickerState] = useState([
+    {
+      startDate: new Date(moment().startOf('month').toLocaleString()),
+      key: 'selection',
+      endDate: new Date(),
+    },
+  ]);
+
+  const acceptedDatePicker = () => {
+    console.log(moment.utc(datePickerState[0].startDate).startOf('day').toISOString())
+    setFilterField(prevState => ({
+      ...prevState,
+      created_at__gt: moment.utc(datePickerState[0].startDate).startOf('day').toISOString(),
+      created_at__lt: moment.utc(datePickerState[0].endDate).endOf('day').toISOString(),
+    }));
+  }
 
   return (
     <>
@@ -210,8 +234,16 @@ const InvoiceLink: FC = () => {
                   />
                 </GridContainer>
                 <Grid item xs={12} sm={12} md={12} lg={12} xl={3}>
-                  {/* Date Picker Position*/}
-                  {/* <TextField placeholder="Reference" />*/}
+                  <DateInput state={datePickerState} isAllTime={false} setShow={() => setIsDatePickerOpen(true)}/>
+                  <DatePicker
+                    isOpen={isDatePickerOpen}
+                    setModalOpen={setIsDatePickerOpen}
+                    state={datePickerState}
+                    setState={setDatePickerState}
+                    hasDateRange={true}
+                    hasDatePicker={true}
+                    onAccept={acceptedDatePicker}
+                  />
                 </Grid>
               </Grid>
             </Box>
