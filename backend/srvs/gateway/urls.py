@@ -28,7 +28,13 @@ from backend.srvs.gateway.merchant.urls import (
     merchant_router,
     shop_router,
 )
-from backend.srvs.gateway.public.urls import public_router
+from backend.srvs.gateway.public.urls import (
+    donation_router,
+    invoice_router,
+    pos_link_router,
+    public_router,
+    subscription_customer_router,
+)
 from backend.srvs.gateway.settings import GATEWAY_TYPE
 from backend.srvs.gateway.support.urls import (
     support_router,
@@ -65,6 +71,10 @@ if GATEWAY_TYPE == "PRIVATE":
 if GATEWAY_TYPE == "PUBLIC":
     urlpatterns += [
         path("", include(public_router.urls)),
+        path("", include(invoice_router.urls)),
+        path("", include(donation_router.urls)),
+        path("", include(pos_link_router.urls)),
+        path("", include(subscription_customer_router.urls)),
     ]
 if GATEWAY_TYPE == "MERCHANT":
     urlpatterns += [
@@ -103,6 +113,10 @@ if GATEWAY_TYPE == "TEST":
         path("support/", include(support_router.urls)),
         path("support/", include(support_shop_router.urls)),
         path("core/", include(public_router.urls)),
+        path("core/", include(invoice_router.urls)),
+        path("core/", include(donation_router.urls)),
+        path("core/", include(pos_link_router.urls)),
+        path("core/", include(subscription_customer_router.urls)),
         path("merchant/", include(merchant_router.urls)),
         path("merchant/", include(shop_router.urls)),
         path("admin/", admin.site.urls),

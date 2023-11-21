@@ -182,6 +182,24 @@ class CurrencyDoesNotExist(APIException):
     default_code = "not_found_currency"
 
 
+class DonationLinkDoesNotExist(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "donation does not found with this slug"
+    default_code = "not_found_donation"
+
+
+class PosLinkDoesNotExist(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "pos link does not found with this slug"
+    default_code = "not_found_pos_link"
+
+
+class SubscriptionCustomerDoesNotExist(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "subscription customer does not found with this id"
+    default_code = "not_found_subscription_customer"
+
+
 class DuplicateSubscriptionCustomerException(APIException):
     status_code = status.HTTP_409_CONFLICT
     default_detail = "Customer already exist on this plan"

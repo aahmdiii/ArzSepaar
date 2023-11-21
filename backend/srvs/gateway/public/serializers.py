@@ -11,6 +11,9 @@ from rest_framework.serializers import ModelSerializer
 
 from backend.srvs.gateway.core.exceptions import (
     CurrencyDoesNotExist,
+    DonationLinkDoesNotExist,
+    PosLinkDoesNotExist,
+    SubscriptionCustomerDoesNotExist,
 )
 from backend.srvs.gateway.core.models import (
     Currency,
@@ -125,7 +128,7 @@ class InvoiceGeneratePaymentSerializer(BaseSerializer):
         ]
 
     def create(self, validated_data):
-        invoice = self.context["invoice"]
+        invoice_id = self.context["view"].kwargs["invoice_pk"]
 
         currency_name = validated_data.pop("currency").pop("name")
         try:
@@ -133,14 +136,14 @@ class InvoiceGeneratePaymentSerializer(BaseSerializer):
         except Currency.DoesNotExist:
             raise CurrencyDoesNotExist
 
-        validated_data["preliminary_transaction"] = invoice
+        validated_data["preliminary_transaction_id"] = invoice_id
         validated_data["currency"] = currency
         validated_data["type"] = Payment.Type.INVOICE_PAYMENT
 
         return super().create(validated_data)
 
 
-class GenerateDonationPayment(BaseSerializer):
+class DonationGeneratePayment(BaseSerializer):
     amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
@@ -185,7 +188,12 @@ class GenerateDonationPayment(BaseSerializer):
         ]
 
     def create(self, validated_data):
-        donation = self.context["donation"]
+        donation_slug = self.context["view"].kwargs["donation_slug"]
+        try:
+            donation: DonationLink = DonationLink.objects.get(slug=donation_slug)
+        except DonationLink.DoesNotExist:
+            raise DonationLinkDoesNotExist
+
         validated_data["preliminary_transaction"] = donation
 
         currency_name = validated_data.pop("currency").pop("name")
@@ -204,7 +212,7 @@ class GenerateDonationPayment(BaseSerializer):
         return super().create(validated_data)
 
 
-class GeneratePosPayment(BaseSerializer):
+class PosGeneratePayment(BaseSerializer):
     amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
@@ -248,7 +256,12 @@ class GeneratePosPayment(BaseSerializer):
         ]
 
     def create(self, validated_data):
-        pos_link = self.context["pos_link"]
+        pos_link_slug = self.context["view"].kwargs["pos_slug"]
+        try:
+            pos_link: PosLink = PosLink.objects.get(slug=pos_link_slug)
+        except PosLink.DoesNotExist:
+            raise PosLinkDoesNotExist
+
         validated_data["preliminary_transaction"] = pos_link
 
         currency_name = validated_data.pop("currency").pop("name")
@@ -267,7 +280,7 @@ class GeneratePosPayment(BaseSerializer):
         return super().create(validated_data)
 
 
-class GenerateSubscriptionCustomerPayment(BaseSerializer):
+class SubscriptionCustomerGeneratePayment(BaseSerializer):
     amount: FloatField = FloatField(
         source="standard_amount",
         read_only=True,
@@ -308,8 +321,11 @@ class GenerateSubscriptionCustomerPayment(BaseSerializer):
         ]
 
     def create(self, validated_data):
-        subscription_customer = self.context["subscription_customer"]
-        validated_data["preliminary_transaction"] = subscription_customer
+        subscription_customer_id = self.context["view"].kwargs["subscription_customer_pk"]
+        try:
+            subscription_customer: SubscriptionCustomer = SubscriptionCustomer.objects.get(pk=subscription_customer_id)
+        except SubscriptionCustomer.DoesNotExist:
+            raise SubscriptionCustomerDoesNotExist
 
         currency_name = validated_data.pop("currency").pop("name")
         try:

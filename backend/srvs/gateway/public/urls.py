@@ -22,3 +22,23 @@ public_router.register(r"subscription-customers", SubscriptionCustomerViewSet, b
 public_router.register(r"pos-links", PosLinkViewSet, basename="pos_links")
 if DEBUG:
     public_router.register(r"data", DataViewSet, basename="data")
+
+invoice_router = routers.NestedSimpleRouter(public_router, r"invoices", lookup="invoice")
+invoice_router.register(r"payments", InvoiceViewSet.PaymentViewSet, basename="checkout_invoice_payments")
+
+donation_router = routers.NestedSimpleRouter(public_router, r"donation-links", lookup="donation")
+donation_router.register(r"payments", DonationLinkViewSet.PaymentViewSet, basename="checkout_donation_payments")
+
+pos_link_router = routers.NestedSimpleRouter(public_router, r"pos-links", lookup="pos")
+pos_link_router.register(r"payments", PosLinkViewSet.PaymentViewSet, basename="checkout_pos_payments")
+
+subscription_customer_router = routers.NestedSimpleRouter(
+    public_router,
+    r"subscription-customers",
+    lookup="subscription_customer",
+)
+subscription_customer_router.register(
+    r"payments",
+    SubscriptionCustomerViewSet.PaymentViewSet,
+    basename="checkout_subscription_customer_payments",
+)

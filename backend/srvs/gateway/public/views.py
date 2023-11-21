@@ -2,6 +2,7 @@ from django.core.management import call_command
 from django.http import HttpResponse, JsonResponse
 from rest_framework.decorators import action
 from rest_framework.mixins import (
+    CreateModelMixin,
     RetrieveModelMixin,
 )
 from rest_framework.permissions import IsAuthenticated
@@ -25,14 +26,14 @@ from backend.srvs.gateway.core.models import (
     SubscriptionCustomer,
 )
 from backend.srvs.gateway.public.serializers import (
+    DonationGeneratePayment,
     DonationLinkSerializer,
-    GenerateDonationPayment,
-    GeneratePosPayment,
-    GenerateSubscriptionCustomerPayment,
     InvoiceGeneratePaymentSerializer,
     InvoiceSerializer,
     PaymentSerializer,
+    PosGeneratePayment,
     PosLinkSerializer,
+    SubscriptionCustomerGeneratePayment,
     SubscriptionCustomerSerializer,
 )
 from backend.srvs.gateway.settings import DEBUG
@@ -43,18 +44,10 @@ class InvoiceViewSet(RetrieveModelMixin, GenericViewSet):
     queryset = Invoice.objects.all()
     serializer_class = InvoiceSerializer
 
-    @action(
-        methods=["post"],
-        detail=True,
-        serializer_class=InvoiceGeneratePaymentSerializer,
-        url_path="generate-payment",
-    )
-    def generate_payment(self, request: Request, pk=None) -> Response:
-        invoice = self.get_object()
-        serializer = self.serializer_class(data=request.data, context={"invoice": invoice})
-        serializer.is_valid(raise_exception=True)
-        serializer.save()
-        return Response(serializer.data)
+    class PaymentViewSet(CreateModelMixin, GenericViewSet):
+        throttle_scope = "public"
+        queryset = Payment.objects.all()
+        serializer_class = InvoiceGeneratePaymentSerializer
 
 
 class PaymentViewSet(RetrieveModelMixin, GenericViewSet):
@@ -169,18 +162,10 @@ class DonationLinkViewSet(RetrieveModelMixin, GenericViewSet):
         donation_link.save()
         return super().retrieve(request, args, kwargs)
 
-    @action(
-        methods=["post"],
-        detail=True,
-        serializer_class=GenerateDonationPayment,
-        url_path="generate-payment",
-    )
-    def generate_payment(self, request: Request, slug=None) -> Response:
-        donation = self.get_object()
-        serializer = self.serializer_class(data=request.data, context={"donation": donation})
-        serializer.is_valid(raise_exception=True)
-        serializer.save()
-        return Response(serializer.data)
+    class PaymentViewSet(CreateModelMixin, GenericViewSet):
+        throttle_scope = "public"
+        queryset = Payment.objects.all()
+        serializer_class = DonationGeneratePayment
 
 
 class PosLinkViewSet(RetrieveModelMixin, GenericViewSet):
@@ -189,18 +174,10 @@ class PosLinkViewSet(RetrieveModelMixin, GenericViewSet):
     serializer_class = PosLinkSerializer
     lookup_field = "slug"
 
-    @action(
-        methods=["post"],
-        detail=True,
-        serializer_class=GeneratePosPayment,
-        url_path="generate-payment",
-    )
-    def generate_payment(self, request: Request, slug=None) -> Response:
-        pos_link = self.get_object()
-        serializer = self.serializer_class(data=request.data, context={"pos_link": pos_link})
-        serializer.is_valid(raise_exception=True)
-        serializer.save()
-        return Response(serializer.data)
+    class PaymentViewSet(CreateModelMixin, GenericViewSet):
+        throttle_scope = "public"
+        queryset = Payment.objects.all()
+        serializer_class = PosGeneratePayment
 
 
 class SubscriptionCustomerViewSet(RetrieveModelMixin, GenericViewSet):
@@ -208,15 +185,7 @@ class SubscriptionCustomerViewSet(RetrieveModelMixin, GenericViewSet):
     queryset = SubscriptionCustomer.objects.all()
     serializer_class = SubscriptionCustomerSerializer
 
-    @action(
-        methods=["post"],
-        detail=True,
-        serializer_class=GenerateSubscriptionCustomerPayment,
-        url_path="generate-payment",
-    )
-    def generate_payment(self, request: Request, pk=None) -> Response:
-        subscription_customer = self.get_object()
-        serializer = self.serializer_class(data=request.data, context={"subscription_customer": subscription_customer})
-        serializer.is_valid(raise_exception=True)
-        serializer.save()
-        return Response(serializer.data)
+    class PaymentViewSet(CreateModelMixin, GenericViewSet):
+        throttle_scope = "public"
+        queryset = Payment.objects.all()
+        serializer_class = SubscriptionCustomerGeneratePayment
