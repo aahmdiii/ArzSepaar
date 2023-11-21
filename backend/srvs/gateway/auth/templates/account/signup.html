@@ -3,6 +3,12 @@
 
 {% block title %}Signup{% endblock %}
 
+{% block redirect %}
+<a class="redirect-link" href="{% url 'account_login' %}">
+    Log in
+</a>
+{% endblock %}
+
 {% block content %}
 <div class="main-content-container">
     <div class="login-main-wrapper">
@@ -91,7 +97,9 @@
                              style="display: none"/>
                     </div>
                 </div>
-                {{ form.captcha }}
+                <div class="recaptcha_wrapper">
+                    {{ form.captcha }}
+                </div>
                 {% if form.errors %}
                 <div class="validation-container">
                     <div class="validation"
@@ -106,14 +114,6 @@
                 {% endif %}
                 <input type="submit" class="login-button" value="Sign Up"/>
             </form>
-            <div class="redirect-section-wrapper">
-                <div class="redirect-tip">
-                    Already have an account yet?
-                </div>
-                <a class="redirect-link" href="{% url 'account_login' %}">
-                    login
-                </a>
-            </div>
         </div>
     </div>
 </div>

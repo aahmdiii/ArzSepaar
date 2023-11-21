@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Solar{% endblock %}</title>
     <link href="{% static 'registration/style/style.css' %}" rel="stylesheet"/>
+    <link rel="shortcut icon" href="{% static 'registration/favicon.png' %}" type="image/x-icon">
     {% block styles %}{% endblock %}
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
     <script src="{% static 'registration/script/query.js' %}"></script>
@@ -21,8 +22,11 @@
 <div class="container">
     <div class="top-menu">
         <div class="solcrypto-top-of-login">
-            <div class="solcrypto">
-                DB Zion
+            <div class="logo">
+                <img src="{% static 'registration/logo.png' %}"/>
+            </div>
+            <div class="options-wrapper">
+                {% block redirect %}{% endblock %}
             </div>
         </div>
     </div>
