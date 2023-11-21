@@ -331,7 +331,7 @@ class InvoiceSerializer(BaseSerializer):
 
         validated_data["currency"] = currency
 
-        validated_data["method"] = Invoice.Method.ONLINE.value
+        validated_data["method"] = Invoice.Method.ONLINE
         amount = validated_data.pop("standard_amount")
         validated_data["amount"] = amount * 10 ** currency.coin.decimals
         return super().create(validated_data)
