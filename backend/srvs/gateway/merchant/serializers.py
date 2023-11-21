@@ -429,7 +429,7 @@ class PaymentSerializer(BaseSerializer):
         amount = validated_data.pop("standard_amount")
         validated_data["amount"] = amount * 10 ** currency.coin.decimals
 
-        validated_data["type"] = int(Payment.Type.PAYMENT.value)
+        validated_data["type"] = Payment.Type.PAYMENT
         return super().create(validated_data)
 
 
