@@ -443,11 +443,11 @@ class SubscriptionCustomerSerializer(BaseSerializer):
     amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
-        source="standard_amount",
+        source="subscription.standard_amount",
         required=True,
     )
     currency: CharField = CharField(
-        source="currency.name",
+        source="subscription.currency.name",
         required=True,
     )
 
