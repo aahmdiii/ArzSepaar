@@ -3403,7 +3403,7 @@ class Hook(BaseAbstractModel):
 
 class DailyCurrencyDepositViewTable(ViewTable):
     created_at: DateField[datetime] = DateField(primary_key=True)
-    currency_name: CharField[str] = CharField()
+    currency_name: TextField[str] = TextField()
     shop: ForeignKey[Shop] = ForeignKey(
         Shop,
         on_delete=RESTRICT,
@@ -3554,8 +3554,8 @@ class AffiliateDepositsViewTable(ViewTable):
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=PRICE_DECIMALS,
     )
-    reference: CharField[str] = CharField()
-    email: CharField[str] = CharField()
+    reference: TextField[str] = TextField()
+    email: TextField[str] = TextField()
     level: SmallIntegerField[int] = SmallIntegerField()
 
     @classmethod
@@ -3595,7 +3595,7 @@ class AffiliateReferralViewTable(ViewTable):
         decimal_places=PRICE_DECIMALS,
     )
     transaction_count: IntegerField[int] = IntegerField()
-    email: CharField[str] = CharField()
+    email: TextField[str] = TextField()
     level: SmallIntegerField[int] = SmallIntegerField()
 
     @classmethod
