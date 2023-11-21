@@ -2,7 +2,7 @@ from rest_framework.routers import BaseRouter
 from rest_framework_nested import routers
 
 from backend.srvs.gateway import settings
-from backend.srvs.gateway.support.viewa import (
+from backend.srvs.gateway.support.views import (
     ConversionViewSet,
     CurrencyViewSet,
     DonationLinkViewSet,
