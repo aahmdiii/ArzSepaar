@@ -7,6 +7,7 @@ import { IMassWithdrawal } from '../../../core/model';
 import SvgIcon from '@mui/material/SvgIcon';
 import EyeIcon from '@new-zion/assets/svg/eye.svg';
 import Typography from '@mui/material/Typography';
+import moment from 'moment/moment';
 
 type ListMassWithdrawal = {
   massWithdrawalList: IMassWithdrawal[];
@@ -48,6 +49,9 @@ const TableSection: FC<ListMassWithdrawal> = ({
             <TableCell align="center">{row.reference}</TableCell>
             <TableCell align="center">{Total(row)}</TableCell>
             <TableCell align="center">{User(row)}</TableCell>
+            <TableCell align="center">
+              {moment(row.created_at).format('DD MMM YYYY hh:mm a')}
+            </TableCell>
             <TableCell
               align="center"
               onClick={() => {
@@ -62,7 +66,7 @@ const TableSection: FC<ListMassWithdrawal> = ({
           </TableRow>
         ))
       ) : (
-        <TableRowsLoader rowsNum={10} column={4} />
+        <TableRowsLoader rowsNum={10} column={5} />
       )}
     </TableList>
   );

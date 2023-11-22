@@ -6,6 +6,8 @@ import {
   FilterContainer,
   TableList,
   TableRowsLoader,
+  DateInput,
+  DatePicker,
 } from '@new-zion/theme-ui';
 import { useTranslation } from 'react-i18next';
 import TableRow from '@mui/material/TableRow';
@@ -27,7 +29,7 @@ export interface IGridContainer {
 
 export const GridContainer: FC<IGridContainer> = ({ children }) => {
   return (
-    <Grid item xs={12} sm={12} md={6} lg={6} xl={4}>
+    <Grid item xs={12} xl={4}>
       {children}
     </Grid>
   );
@@ -37,6 +39,8 @@ const Income: FC = () => {
   const [inputValues, setInputValues] = useState({
     reference__icontains: '',
     email__icontains: '',
+    created_at__gt: '',
+    created_at__lt: '',
   });
   const [totalCount, setTotalCount] = useState(0);
   const { t } = useTranslation();
@@ -86,6 +90,8 @@ const Income: FC = () => {
     offset,
     reference,
     email,
+    createdAtGt,
+    createdAtLt,
   }: IFilterSessionIncome) => {
     getIncomes(
       {
@@ -95,6 +101,8 @@ const Income: FC = () => {
           offset,
           reference__icontains: reference,
           email__icontains: email,
+          created_at__gt: createdAtGt,
+          created_at__lt: createdAtLt,
         },
       },
       {
@@ -107,12 +115,19 @@ const Income: FC = () => {
     );
   };
 
-  const filterApply = (reference: string, email: string) => {
+  const filterApply = (
+    reference: string,
+    email: string,
+    createdAtGt: string,
+    createdAtLt: string
+  ) => {
     incomesFilter({
       limit: 10,
       offset: 0,
       reference,
       email,
+      createdAtGt,
+      createdAtLt,
     });
   };
 
@@ -120,8 +135,10 @@ const Income: FC = () => {
     setInputValues({
       reference__icontains: '',
       email__icontains: '',
+      created_at__gt: '',
+      created_at__lt: '',
     });
-    filterApply('', '');
+    filterApply('', '', '', '');
   };
   const handleInputChange = (field: string, value: string | number) => {
     setInputValues({ ...inputValues, [field]: value });
@@ -149,6 +166,8 @@ const Income: FC = () => {
           offset: null,
           reference__icontains: inputValues.reference__icontains,
           email__icontains: inputValues.email__icontains,
+          created_at__gt: inputValues.created_at__gt,
+          created_at__lt: inputValues.created_at__lt,
         },
       },
       {
@@ -169,6 +188,8 @@ const Income: FC = () => {
           offset: null,
           reference__icontains: inputValues.reference__icontains,
           email__icontains: inputValues.email__icontains,
+          created_at__gt: inputValues.created_at__gt,
+          created_at__lt: inputValues.created_at__lt,
         },
       },
       {
@@ -179,6 +200,30 @@ const Income: FC = () => {
     );
   };
 
+  const [datePickerState, setDatePickerState] = useState([
+    {
+      startDate: new Date(moment().startOf('month').toLocaleString()),
+      key: 'selection',
+      endDate: new Date(),
+    },
+  ]);
+  const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
+
+  const acceptedDatePicker = () => {
+    setInputValues((prevState) => ({
+      ...prevState,
+      created_at__gt: moment
+        .utc(datePickerState[0].startDate)
+        .startOf('day')
+        .toISOString(),
+      created_at__lt: moment
+        .utc(datePickerState[0].endDate)
+        .endOf('day')
+        .toISOString(),
+    }));
+    setIsDatePickerOpen(false);
+  };
+
   return (
     <>
       <FilterContainer
@@ -186,7 +231,9 @@ const Income: FC = () => {
         apply={() =>
           filterApply(
             inputValues.reference__icontains,
-            inputValues.email__icontains
+            inputValues.email__icontains,
+            inputValues.created_at__gt,
+            inputValues.created_at__lt
           )
         }
         isLoading={loading}
@@ -223,8 +270,21 @@ const Income: FC = () => {
                 }
               />
             </GridContainer>
-            <Grid item xs={12} lg={12} xl={3}>
-              <TextField placeholder="Reference" />
+            <Grid item xs={3}>
+              <DateInput
+                state={datePickerState}
+                isAllTime={false}
+                setShow={() => setIsDatePickerOpen(true)}
+              />
+              <DatePicker
+                isOpen={isDatePickerOpen}
+                setModalOpen={setIsDatePickerOpen}
+                state={datePickerState}
+                setState={setDatePickerState}
+                hasDateRange={true}
+                hasDatePicker={true}
+                onAccept={acceptedDatePicker}
+              />
             </Grid>
           </Grid>
         </Box>

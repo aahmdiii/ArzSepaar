@@ -94,7 +94,7 @@ const DrawerMassWithdrawal: FC<IModalReadOnlySubscription> = ({
             })}
           </Box>
         </Box>
-        {informationModal?.customers_count && (
+        {informationModal?.customers_count !== 0 && (
           <Box mt={2} sx={{ maxHeight: '200px', overflow: 'auto' }}>
             <SubscriptionTableModal
               subscriptionList={informationModal?.customers}

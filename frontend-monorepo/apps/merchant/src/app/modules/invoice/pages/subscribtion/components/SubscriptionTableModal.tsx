@@ -2,7 +2,6 @@ import { FC } from 'react';
 import { TableList } from '@new-zion/theme-ui';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
-import Button from '@mui/material/Button';
 import { headerList } from '../core/constant';
 import { ISubscriptionInfoTable } from '@merchant/app/modules/invoice/core/model';
 import Typography from '@mui/material/Typography';

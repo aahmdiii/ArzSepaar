@@ -1,5 +1,10 @@
 import React, { FC, useEffect, useState } from 'react';
-import { FilterContainer, ZionBaseCard } from '@new-zion/theme-ui';
+import {
+  DateInput,
+  DatePicker,
+  FilterContainer,
+  ZionBaseCard,
+} from '@new-zion/theme-ui';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import TableSection from './components/TableSection';
@@ -21,6 +26,7 @@ import TextField from '@mui/material/TextField';
 import Grid from '@mui/material/Grid';
 import { IGridSection } from '@merchant/app/modules/invoice/core/model';
 import { IFilterSession } from '@merchant/app/modules/invoice/core/model';
+import moment from 'moment/moment';
 
 export const GridSection: FC<IGridSection> = ({ children }) => {
   return (
@@ -43,6 +49,8 @@ const MassPayouts: FC = () => {
   >([]);
   const [inputValues, setInputValues] = useState({
     reference__icontains: '',
+    created_at__gt: '',
+    created_at__lt: '',
   });
   const [totalCount, setTotalCount] = useState(0);
   const {
@@ -87,11 +95,19 @@ const MassPayouts: FC = () => {
     limit,
     offset,
     reference,
+    createdAtGt,
+    createdAtLt,
   }: IFilterSession) => {
     getMassWithdrawal(
       {
         id: currentShop?.id,
-        params: { limit, offset, reference__icontains: reference },
+        params: {
+          limit,
+          offset,
+          reference__icontains: reference,
+          created_at__gt: createdAtGt,
+          created_at__lt: createdAtLt,
+        },
       },
       {
         onSuccess: ({ data }) => {
@@ -107,19 +123,27 @@ const MassPayouts: FC = () => {
   const handleInputChange = (field: string, value: string) => {
     setInputValues({ ...inputValues, [field]: value });
   };
-  const filterApply = (reference: string) => {
+  const filterApply = (
+    reference: string,
+    createdAtGt: string,
+    createdAtLt: string
+  ) => {
     massWithdrawalFilter({
       limit: 10,
       offset: 0,
       reference,
+      createdAtGt,
+      createdAtLt,
     });
   };
 
   const closeFilter = () => {
     setInputValues({
       reference__icontains: '',
+      created_at__gt: '',
+      created_at__lt: '',
     });
-    filterApply('');
+    filterApply('', '', '');
   };
 
   const { mutate: getMassWithdrawalForExportExcel, isLoading: isLoadingExcel } =
@@ -136,6 +160,8 @@ const MassPayouts: FC = () => {
           limit: 9999,
           offset: null,
           reference__icontains: inputValues.reference__icontains,
+          created_at__gt: inputValues.created_at__gt,
+          created_at__lt: inputValues.created_at__lt,
         },
       },
       {
@@ -155,6 +181,8 @@ const MassPayouts: FC = () => {
           limit: 9999,
           offset: null,
           reference__icontains: inputValues.reference__icontains,
+          created_at__gt: inputValues.created_at__gt,
+          created_at__lt: inputValues.created_at__lt,
         },
       },
       {
@@ -163,6 +191,30 @@ const MassPayouts: FC = () => {
         },
       }
     );
+  };
+
+  const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
+  const [datePickerState, setDatePickerState] = useState([
+    {
+      startDate: new Date(moment().startOf('month').toLocaleString()),
+      key: 'selection',
+      endDate: new Date(),
+    },
+  ]);
+
+  const acceptedDatePicker = () => {
+    setInputValues((prevState) => ({
+      ...prevState,
+      created_at__gt: moment
+        .utc(datePickerState[0].startDate)
+        .startOf('day')
+        .toISOString(),
+      created_at__lt: moment
+        .utc(datePickerState[0].endDate)
+        .endOf('day')
+        .toISOString(),
+    }));
+    setIsDatePickerOpen(false);
   };
 
   return (
@@ -179,7 +231,13 @@ const MassPayouts: FC = () => {
           fileName="Report mass withdrawal"
           isLoading={isLoading}
           closeFilter={closeFilter}
-          apply={() => filterApply(inputValues.reference__icontains)}
+          apply={() =>
+            filterApply(
+              inputValues.reference__icontains,
+              inputValues.created_at__gt,
+              inputValues.created_at__lt
+            )
+          }
           totalCount={totalCount}
           isLoadingPdf={isLoadingPdf}
           isLoadingExcel={isLoadingExcel}
@@ -192,6 +250,8 @@ const MassPayouts: FC = () => {
               id: currentShop?.id,
               params: {
                 reference__icontains: inputValues.reference__icontains,
+                created_at__gt: inputValues.created_at__gt,
+                created_at__lt: inputValues.created_at__lt,
               },
             });
           }}
@@ -200,6 +260,8 @@ const MassPayouts: FC = () => {
               id: currentShop?.id,
               params: {
                 reference__icontains: inputValues.reference__icontains,
+                created_at__gt: inputValues.created_at__gt,
+                created_at__lt: inputValues.created_at__lt,
               },
             });
           }}
@@ -214,6 +276,22 @@ const MassPayouts: FC = () => {
                 }
               />
             </GridSection>
+            <Grid item xs={3}>
+              <DateInput
+                state={datePickerState}
+                isAllTime={false}
+                setShow={() => setIsDatePickerOpen(true)}
+              />
+              <DatePicker
+                isOpen={isDatePickerOpen}
+                setModalOpen={setIsDatePickerOpen}
+                state={datePickerState}
+                setState={setDatePickerState}
+                hasDateRange={true}
+                hasDatePicker={true}
+                onAccept={acceptedDatePicker}
+              />
+            </Grid>
           </Grid>
         </FilterContainer>
         <TableSection

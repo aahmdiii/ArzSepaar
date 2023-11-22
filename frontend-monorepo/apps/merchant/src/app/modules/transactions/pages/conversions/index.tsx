@@ -1,9 +1,13 @@
 import React, { FC, useEffect, useState } from 'react';
-import { FilterContainer, ZionSelect } from '@new-zion/theme-ui';
+import {
+  DateInput,
+  DatePicker,
+  FilterContainer,
+  ZionSelect,
+} from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import { conversionsTransactionStatus } from '@merchant/app/modules/transactions/core/constant';
-import { GridContainer } from '@merchant/app/modules/transactions/pages/payments';
 import { useMutation } from '@tanstack/react-query';
 import { transactions } from '@merchant/app/modules/transactions/core/services';
 import {
@@ -17,6 +21,16 @@ import { useShopContext } from '@merchant/core/context/ShopProvider';
 import Typography from '@mui/material/Typography';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import { useTranslation } from 'react-i18next';
+import { IGridSection } from '@merchant/app/modules/invoice/core/model';
+import moment from 'moment/moment';
+
+export const GridSection: FC<IGridSection> = ({ children }) => {
+  return (
+    <Grid item xs={12} xl={3.5}>
+      {children}
+    </Grid>
+  );
+};
 
 const Conversions: FC = () => {
   const { currentShop } = useShopContext();
@@ -24,6 +38,8 @@ const Conversions: FC = () => {
     status: '',
     currency__coin__name: '',
     destination_currency__coin__name: '',
+    created_at__gt: '',
+    created_at__lt: '',
   });
   const [currentPage, setCurrentPage] = useState(1);
   const { mutate: getCurrencies } = useMutation(
@@ -58,6 +74,8 @@ const Conversions: FC = () => {
       status: '',
       destination_currency__coin__name: '',
       currency__coin__name: '',
+      created_at__gt: '',
+      created_at__lt: '',
     });
     setCurrentPage(1);
     getConversionsTransactions(undefined);
@@ -126,6 +144,8 @@ const Conversions: FC = () => {
           currency__coin__name: fieldInput.currency__coin__name,
           destination_currency__coin__name:
             fieldInput.destination_currency__coin__name,
+          created_at__gt: fieldInput.created_at__gt,
+          created_at__lt: fieldInput.created_at__lt,
         },
       },
       {
@@ -148,6 +168,8 @@ const Conversions: FC = () => {
           currency__coin__name: fieldInput.currency__coin__name,
           destination_currency__coin__name:
             fieldInput.destination_currency__coin__name,
+          created_at__gt: fieldInput.created_at__gt,
+          created_at__lt: fieldInput.created_at__lt,
         },
       },
       {
@@ -156,6 +178,30 @@ const Conversions: FC = () => {
         },
       }
     );
+  };
+
+  const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
+  const [datePickerState, setDatePickerState] = useState([
+    {
+      startDate: new Date(moment().startOf('month').toLocaleString()),
+      key: 'selection',
+      endDate: new Date(),
+    },
+  ]);
+
+  const acceptedDatePicker = () => {
+    setFieldInput((prevState) => ({
+      ...prevState,
+      created_at__gt: moment
+        .utc(datePickerState[0].startDate)
+        .startOf('day')
+        .toISOString(),
+      created_at__lt: moment
+        .utc(datePickerState[0].endDate)
+        .endOf('day')
+        .toISOString(),
+    }));
+    setIsDatePickerOpen(false);
   };
   return (
     <>
@@ -174,59 +220,60 @@ const Conversions: FC = () => {
         applyPdf={() => downloadDataPdf()}
         applyExcel={() => downloadExcel()}
       >
-        <Box display="flex" flexDirection="column" gap={2}>
-          <Box display="flex" gap={2} flexWrap="wrap">
-            <Grid container spacing={2}>
-              <GridContainer>
-                <ZionSelect
-                  options={conversionsTransactionStatus}
-                  value={fieldInput.status}
-                  callback={(e) =>
-                    setFieldInput({
-                      ...fieldInput,
-                      status: e as string,
-                    })
-                  }
-                />
-              </GridContainer>
-              <GridContainer>
-                <ZionSelect
-                  options={currencyList}
-                  value={fieldInput.currency__coin__name}
-                  callback={(e) =>
-                    setFieldInput({
-                      ...fieldInput,
-                      currency__coin__name: e as string,
-                    })
-                  }
-                />
-              </GridContainer>
-              <GridContainer>
-                <ZionSelect
-                  options={currencyTo}
-                  value={fieldInput.destination_currency__coin__name}
-                  callback={(e) =>
-                    setFieldInput({
-                      ...fieldInput,
-                      destination_currency__coin__name: e as string,
-                    })
-                  }
-                />
-              </GridContainer>
-            </Grid>
-          </Box>
-          {/* date Picker Input */}
-          {/* <Box display="flex" gap={2} flexWrap="wrap">*/}
-          {/*  <Grid container spacing={2}>*/}
-          {/*    <GridContainer>*/}
-          {/*      <ZionSelect options={paymentsTransactionsFixedRate} value={selectBoxSecond} callback={(e)=> setSelectBoxSecond(e)} />*/}
-          {/*    </GridContainer>*/}
-          {/*    <Grid item xs={12} lg={12} xl={3}>*/}
-          {/*      <TextField placeholder="Reference" />*/}
-          {/*    </Grid>*/}
-          {/*  </Grid>*/}
-          {/* </Box>*/}
-        </Box>
+        <Grid container gap={1}>
+          <GridSection>
+            <ZionSelect
+              options={conversionsTransactionStatus}
+              value={fieldInput.status}
+              callback={(e) =>
+                setFieldInput({
+                  ...fieldInput,
+                  status: e as string,
+                })
+              }
+            />
+          </GridSection>
+          <GridSection>
+            <ZionSelect
+              options={currencyList}
+              value={fieldInput.currency__coin__name}
+              callback={(e) =>
+                setFieldInput({
+                  ...fieldInput,
+                  currency__coin__name: e as string,
+                })
+              }
+            />
+          </GridSection>
+          <GridSection>
+            <ZionSelect
+              options={currencyTo}
+              value={fieldInput.destination_currency__coin__name}
+              callback={(e) =>
+                setFieldInput({
+                  ...fieldInput,
+                  destination_currency__coin__name: e as string,
+                })
+              }
+            />
+          </GridSection>
+          <Grid item xs={3}>
+            <DateInput
+              state={datePickerState}
+              isAllTime={false}
+              setShow={() => setIsDatePickerOpen(true)}
+            />
+            <DatePicker
+              isOpen={isDatePickerOpen}
+              setModalOpen={setIsDatePickerOpen}
+              state={datePickerState}
+              setState={setDatePickerState}
+              hasDateRange={true}
+              hasDatePicker={true}
+              onAccept={acceptedDatePicker}
+            />
+          </Grid>
+        </Grid>
       </FilterContainer>
       <TableConversions
         conversionsList={conversionsList}

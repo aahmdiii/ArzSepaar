@@ -1,25 +1,31 @@
 import apiService from '@merchant/core/services';
-import {DeleteReferral, Params, PayloadReferral} from '@merchant/core/models';
-import {IncomeApiRequestOptions, IWithdrawalApiRequestOptions, ReferralApiRequestOptions} from '../model';
+import { DeleteReferral, Params, PayloadReferral } from '@merchant/core/models';
+import {
+  IncomeApiRequestOptions,
+  IWithdrawalApiRequestOptions,
+  ReferralApiRequestOptions,
+} from '../model';
 
 export const SHOP_URL = 'shops/';
 
 export type ParamsWithdrawal = {
   id?: string;
   body: {
-    address: string,
-    amount: number,
-    currency: string,
-    note: string,
-    token: string,
-  }
+    address: string;
+    amount: number;
+    currency: string;
+    note: string;
+    token: string;
+  };
 };
 export const affiliateService = {
   useCreateReferral: (payload: PayloadReferral) =>
     apiService.post(SHOP_URL + payload.id + '/referral-links/', payload.body),
-  useGetReferral: ({id, params}: Params) =>
-    apiService.get(SHOP_URL + id + '/referral-links/?ordering=-created_at', {params}),
-  useDeleteReferral: ({id, referralId}: DeleteReferral) =>
+  useGetReferral: ({ id, params }: Params) =>
+    apiService.get(SHOP_URL + id + '/referral-links/?ordering=-created_at', {
+      params,
+    }),
+  useDeleteReferral: ({ id, referralId }: DeleteReferral) =>
     apiService.delete(SHOP_URL + id + `/referral-links/${referralId}/`),
 
   useAffiliateReferral: (params: ReferralApiRequestOptions) => {
@@ -31,9 +37,12 @@ export const affiliateService = {
         level: params.params.level,
       },
     };
-    return apiService.get(`${SHOP_URL}${params.id}/affiliate-referrals/`, queryParameters);
+    return apiService.get(
+      `${SHOP_URL}${params.id}/affiliate-referrals/`,
+      queryParameters
+    );
   },
-  useGetStats: ({id}: Params) =>
+  useGetStats: ({ id }: Params) =>
     apiService.get(SHOP_URL + id + '/affiliate-stats/'),
 
   useWithdrawalHistory: (params: IWithdrawalApiRequestOptions) => {
@@ -46,15 +55,21 @@ export const affiliateService = {
         status: params.params.status,
       },
     };
-    return apiService.get(`${SHOP_URL}${params.id}/affiliate-withdrawals/`, queryParameters)
+    return apiService.get(
+      `${SHOP_URL}${params.id}/affiliate-withdrawals/`,
+      queryParameters
+    );
   },
   postWithdrawal: (params: ParamsWithdrawal) => {
-    return apiService.post(SHOP_URL + params.id + '/affiliate-withdrawals/', params.body)
+    return apiService.post(
+      SHOP_URL + params.id + '/affiliate-withdrawals/',
+      params.body
+    );
   },
-  useGetBalanceAvailable: ({id}: Params) =>
+  useGetBalanceAvailable: ({ id }: Params) =>
     apiService.get(SHOP_URL + id + '/balance/'),
 
-  useGetCurrencies: ({id}: Params) =>
+  useGetCurrencies: ({ id }: Params) =>
     apiService.get(SHOP_URL + id + '/shops-currencies/'),
 
   useAffiliateIncome: (params: IncomeApiRequestOptions) => {
@@ -64,8 +79,13 @@ export const affiliateService = {
         offset: params.params.offset,
         reference__icontains: params.params.reference__icontains,
         email__icontains: params.params.email__icontains,
+        created_at__gt: params.params.created_at__gt,
+        created_at__lt: params.params.created_at__lt,
       },
     };
-    return apiService.get(`${SHOP_URL}${params.id}/affiliate-deposits/`, queryParameters);
+    return apiService.get(
+      `${SHOP_URL}${params.id}/affiliate-deposits/`,
+      queryParameters
+    );
   },
 };

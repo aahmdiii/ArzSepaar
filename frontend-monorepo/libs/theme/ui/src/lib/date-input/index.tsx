@@ -1,4 +1,4 @@
-import React, {FC, useEffect} from 'react';
+import React, { FC, useEffect } from 'react';
 import { Container, LastDateTitle, PeriodDate } from './styled';
 import moment from 'moment/moment';
 import { DateInputType } from './model';
@@ -34,13 +34,15 @@ const DateInput: FC<DateInputType> = ({
   };
 
   useEffect(() => {
-    console.log(state, 'state')
+    console.log(state, 'state');
   }, [state]);
 
   return (
     <Container
       sx={{
         marginLeft: hasLeftMargin ? '16px' : '0',
+        minWidth: '275px',
+        maxWidth: '270px',
       }}
       onClick={() => setShow(true)}
     >

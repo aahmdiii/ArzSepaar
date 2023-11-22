@@ -1,5 +1,10 @@
 import React, { FC, ReactNode, useEffect, useState } from 'react';
-import { FilterContainer, ZionSelect } from '@new-zion/theme-ui';
+import {
+  DateInput,
+  DatePicker,
+  FilterContainer,
+  ZionSelect,
+} from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
@@ -22,14 +27,16 @@ import Pagination from '@mui/material/Pagination';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
 import Typography from '@mui/material/Typography';
 import { ZionColor } from '@mui/material/styles/createPalette';
+import { IGridSection } from '@merchant/app/modules/invoice/core/model';
+import moment from 'moment';
 
 export interface IGridContainer {
   children: ReactNode;
 }
 
-export const GridContainer: FC<IGridContainer> = ({ children }) => {
+export const GridSection: FC<IGridSection> = ({ children }) => {
   return (
-    <Grid item xs={12} sm={12} md={6} lg={6} xl={4}>
+    <Grid item xs={12} xl={3.5}>
       {children}
     </Grid>
   );
@@ -48,6 +55,8 @@ const Payments: FC = () => {
     fee_paid_by_user: '',
     limit: 10,
     offset: 0,
+    created_at__gt: '',
+    created_at__lt: '',
   });
   const [countPage, setCountPage] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
@@ -95,6 +104,8 @@ const Payments: FC = () => {
       fee_paid_by_user: '',
       offset: 0,
       limit: 10,
+      created_at__gt: '',
+      created_at__lt: '',
     });
     setCurrentPage(1);
     getPaymentsTransactions(undefined);
@@ -144,6 +155,8 @@ const Payments: FC = () => {
           fixed_rate: fieldInput.fixed_rate,
           currency__name: fieldInput.currency__name,
           fee_paid_by_user: fieldInput.fee_paid_by_user,
+          created_at__gt: fieldInput.created_at__gt,
+          created_at__lt: fieldInput.created_at__lt,
         },
       },
       {
@@ -170,6 +183,8 @@ const Payments: FC = () => {
           fixed_rate: fieldInput.fixed_rate,
           currency__name: fieldInput.currency__name,
           fee_paid_by_user: fieldInput.fee_paid_by_user,
+          created_at__gt: fieldInput.created_at__gt,
+          created_at__lt: fieldInput.created_at__lt,
         },
       },
       {
@@ -178,6 +193,30 @@ const Payments: FC = () => {
         },
       }
     );
+  };
+
+  const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
+  const [datePickerState, setDatePickerState] = useState([
+    {
+      startDate: new Date(moment().startOf('month').toLocaleString()),
+      key: 'selection',
+      endDate: new Date(),
+    },
+  ]);
+
+  const acceptedDatePicker = () => {
+    setFieldInput((prevState) => ({
+      ...prevState,
+      created_at__gt: moment
+        .utc(datePickerState[0].startDate)
+        .startOf('day')
+        .toISOString(),
+      created_at__lt: moment
+        .utc(datePickerState[0].endDate)
+        .endOf('day')
+        .toISOString(),
+    }));
+    setIsDatePickerOpen(false);
   };
 
   return (
@@ -197,109 +236,108 @@ const Payments: FC = () => {
         applyPdf={() => downloadDataPdf()}
         applyExcel={() => downloadExcel()}
       >
-        <Box display="flex" flexDirection="column" gap={2}>
-          <Box display="flex" gap={2} flexWrap="wrap">
-            <Grid container spacing={2}>
-              <GridContainer>
-                <TextField
-                  placeholder={t('global.reference')}
-                  value={fieldInput.reference__icontains}
-                  onChange={(event) =>
-                    setFieldInput({
-                      ...fieldInput,
-                      reference__icontains: event.target.value,
-                    })
-                  }
-                />
-              </GridContainer>
-              <GridContainer>
-                <TextField
-                  placeholder={t('transactions.payinHash')}
-                  value={fieldInput.transactions__transaction_hash__icontains}
-                  onChange={(event) =>
-                    setFieldInput({
-                      ...fieldInput,
-                      transactions__transaction_hash__icontains:
-                        event.target.value,
-                    })
-                  }
-                />
-              </GridContainer>
-              <GridContainer>
-                <TextField
-                  placeholder="Payin address"
-                  value={fieldInput.wallet__address__icontains}
-                  onChange={(event) =>
-                    setFieldInput({
-                      ...fieldInput,
-                      wallet__address__icontains: event.target.value,
-                    })
-                  }
-                />
-              </GridContainer>
-            </Grid>
-          </Box>
-          <Box display="flex" gap={2} flexWrap="wrap">
-            <Grid container spacing={2}>
-              <GridContainer>
-                <ZionSelect
-                  options={paymentsTransactionsStatus}
-                  value={fieldInput.status}
-                  callback={(e) =>
-                    setFieldInput({
-                      ...fieldInput,
-                      status: e as string,
-                    })
-                  }
-                />
-              </GridContainer>
-              <GridContainer>
-                <ZionSelect
-                  options={paymentsTransactionsFixedRate}
-                  value={fieldInput.fixed_rate as string}
-                  callback={(e) =>
-                    setFieldInput({
-                      ...fieldInput,
-                      fixed_rate: e as string,
-                    })
-                  }
-                />
-              </GridContainer>
-              <GridContainer>
-                <ZionSelect
-                  options={currencyList}
-                  value={fieldInput.currency__name}
-                  callback={(e) =>
-                    setFieldInput({
-                      ...fieldInput,
-                      currency__name: e as string,
-                    })
-                  }
-                />
-              </GridContainer>
-            </Grid>
-          </Box>
-          <Box display="flex" gap={2} flexWrap="wrap">
-            <Grid container spacing={2}>
-              <GridContainer>
-                <ZionSelect
-                  options={feePaidByUser}
-                  value={fieldInput.fee_paid_by_user}
-                  callback={(e) =>
-                    setFieldInput({
-                      ...fieldInput,
-                      fee_paid_by_user: e as string,
-                    })
-                  }
-                />
-              </GridContainer>
-              {/* Date picker */}
-              {/* <Grid item xs={12} lg={12} xl={3}>*/}
-              {/*  <TextField placeholder="Reference" />*/}
-              {/* </Grid>*/}
-            </Grid>
-          </Box>
-        </Box>
+        <Grid container gap={1}>
+          <GridSection>
+            <TextField
+              placeholder={t('global.reference')}
+              value={fieldInput.reference__icontains}
+              onChange={(event) =>
+                setFieldInput({
+                  ...fieldInput,
+                  reference__icontains: event.target.value,
+                })
+              }
+            />
+          </GridSection>
+          <GridSection>
+            <TextField
+              placeholder={t('transactions.payinHash')}
+              value={fieldInput.transactions__transaction_hash__icontains}
+              onChange={(event) =>
+                setFieldInput({
+                  ...fieldInput,
+                  transactions__transaction_hash__icontains: event.target.value,
+                })
+              }
+            />
+          </GridSection>
+          <GridSection>
+            <TextField
+              placeholder="Payin address"
+              value={fieldInput.wallet__address__icontains}
+              onChange={(event) =>
+                setFieldInput({
+                  ...fieldInput,
+                  wallet__address__icontains: event.target.value,
+                })
+              }
+            />
+          </GridSection>
+          <GridSection>
+            <ZionSelect
+              options={paymentsTransactionsStatus}
+              value={fieldInput.status}
+              callback={(e) =>
+                setFieldInput({
+                  ...fieldInput,
+                  status: e as string,
+                })
+              }
+            />
+          </GridSection>
+          <GridSection>
+            <ZionSelect
+              options={paymentsTransactionsFixedRate}
+              value={fieldInput.fixed_rate as string}
+              callback={(e) =>
+                setFieldInput({
+                  ...fieldInput,
+                  fixed_rate: e as string,
+                })
+              }
+            />
+          </GridSection>
+          <GridSection>
+            <ZionSelect
+              options={currencyList}
+              value={fieldInput.currency__name}
+              callback={(e) =>
+                setFieldInput({
+                  ...fieldInput,
+                  currency__name: e as string,
+                })
+              }
+            />
+          </GridSection>
+          <GridSection>
+            <ZionSelect
+              options={feePaidByUser}
+              value={fieldInput.fee_paid_by_user}
+              callback={(e) =>
+                setFieldInput({
+                  ...fieldInput,
+                  fee_paid_by_user: e as string,
+                })
+              }
+            />
+          </GridSection>
+          <Grid item xs={3}>
+            <DateInput
+              state={datePickerState}
+              isAllTime={false}
+              setShow={() => setIsDatePickerOpen(true)}
+            />
+            <DatePicker
+              isOpen={isDatePickerOpen}
+              setModalOpen={setIsDatePickerOpen}
+              state={datePickerState}
+              setState={setDatePickerState}
+              hasDateRange={true}
+              hasDatePicker={true}
+              onAccept={acceptedDatePicker}
+            />
+          </Grid>
+        </Grid>
       </FilterContainer>
       <TablePayments
         paymentsList={paymentList}

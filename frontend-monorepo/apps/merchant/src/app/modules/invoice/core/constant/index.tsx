@@ -202,6 +202,11 @@ export const headerMassWithdrawalTableTable: IHeaderCell[] = [
     textAlign: 'center',
   },
   {
+    id: '5',
+    label: 'global.createdAt',
+    textAlign: 'center',
+  },
+  {
     id: '4',
     label: 'global.action',
     textAlign: 'center',

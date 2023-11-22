@@ -28,6 +28,7 @@ const title: Record<string, string> = {
   order_description: 'Description',
   amount: 'amount',
   currency: 'Pay currency',
+  customers_count: 'Customers count',
 };
 
 const ModalReadOnlySubscription: FC<IModalReadOnlySubscription> = ({

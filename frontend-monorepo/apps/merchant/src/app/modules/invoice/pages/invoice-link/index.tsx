@@ -1,6 +1,11 @@
 import React, { FC, ReactNode, useEffect, useState } from 'react';
 import Box from '@mui/material/Box';
-import {DateInput, DatePicker, FilterContainer, ZionBaseCard} from '@new-zion/theme-ui';
+import {
+  DateInput,
+  DatePicker,
+  FilterContainer,
+  ZionBaseCard,
+} from '@new-zion/theme-ui';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
 import { useNavigate } from 'react-router-dom';
@@ -44,7 +49,7 @@ const InvoiceLink: FC = () => {
     limit: 10,
     offset: 0,
     created_at__gt: '',
-    created_at__lt: ''
+    created_at__lt: '',
   });
   const [countInvoice, setCountInvoice] = useState<number>(0);
   const [informationModal, setInformationModal] = useState<IInvoiceListDto>({
@@ -119,6 +124,8 @@ const InvoiceLink: FC = () => {
           offset: null,
           reference__icontains: filterField.reference__icontains,
           order_id__icontains: filterField.order_id__icontains,
+          created_at__gt: filterField.created_at__gt,
+          created_at__lt: filterField.created_at__lt,
         },
       },
       {
@@ -139,6 +146,8 @@ const InvoiceLink: FC = () => {
           offset: null,
           reference__icontains: filterField.reference__icontains,
           order_id__icontains: filterField.order_id__icontains,
+          created_at__gt: filterField.created_at__gt,
+          created_at__lt: filterField.created_at__lt,
         },
       },
       {
@@ -159,13 +168,19 @@ const InvoiceLink: FC = () => {
   ]);
 
   const acceptedDatePicker = () => {
-    console.log(moment.utc(datePickerState[0].startDate).startOf('day').toISOString())
-    setFilterField(prevState => ({
+    setFilterField((prevState) => ({
       ...prevState,
-      created_at__gt: moment.utc(datePickerState[0].startDate).startOf('day').toISOString(),
-      created_at__lt: moment.utc(datePickerState[0].endDate).endOf('day').toISOString(),
+      created_at__gt: moment
+        .utc(datePickerState[0].startDate)
+        .startOf('day')
+        .toISOString(),
+      created_at__lt: moment
+        .utc(datePickerState[0].endDate)
+        .endOf('day')
+        .toISOString(),
     }));
-  }
+    setIsDatePickerOpen(false);
+  };
 
   return (
     <>
@@ -195,6 +210,8 @@ const InvoiceLink: FC = () => {
                 params: {
                   reference__icontains: filterField.reference__icontains,
                   order_id__icontains: filterField.order_id__icontains,
+                  created_at__gt: filterField.created_at__gt,
+                  created_at__lt: filterField.created_at__lt,
                 },
               });
             }}
@@ -204,6 +221,8 @@ const InvoiceLink: FC = () => {
                 params: {
                   reference__icontains: filterField.reference__icontains,
                   order_id__icontains: filterField.order_id__icontains,
+                  created_at__gt: filterField.created_at__gt,
+                  created_at__lt: filterField.created_at__lt,
                 },
               });
             }}
@@ -234,8 +253,12 @@ const InvoiceLink: FC = () => {
                     }
                   />
                 </GridContainer>
-                <Grid item xs={12} sm={12} md={12} lg={12} xl={3}>
-                  <DateInput state={datePickerState} isAllTime={false} setShow={() => setIsDatePickerOpen(true)}/>
+                <Grid item xs={3}>
+                  <DateInput
+                    state={datePickerState}
+                    isAllTime={false}
+                    setShow={() => setIsDatePickerOpen(true)}
+                  />
                   <DatePicker
                     isOpen={isDatePickerOpen}
                     setModalOpen={setIsDatePickerOpen}

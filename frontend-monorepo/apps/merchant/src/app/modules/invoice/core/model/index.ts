@@ -204,6 +204,8 @@ export interface IFilterSession {
   limit?: number;
   offset?: number;
   reference?: string;
+  createdAtGt?: string;
+  createdAtLt?: string;
 }
 
 export interface IOptionSelect {

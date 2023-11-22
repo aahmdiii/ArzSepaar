@@ -109,7 +109,7 @@ const DatePicker: FC<IDatePicker> = ({
         ) : (
           !dateStyle &&
           hasDatePicker && (
-            <Box width="100%">
+            <Box width="100%" display="flex" justifyContent="center">
               <DateRange
                 ranges={state}
                 onChange={(item) => setState([item.selection as StateType])}

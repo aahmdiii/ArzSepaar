@@ -1,9 +1,13 @@
 import React, { FC, useEffect, useState } from 'react';
 import TableWithdrawals from '@merchant/app/modules/transactions/pages/withdrawals/components/TableWithdrawals';
-import { FilterContainer, ZionSelect } from '@new-zion/theme-ui';
+import {
+  DateInput,
+  DatePicker,
+  FilterContainer,
+  ZionSelect,
+} from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
-import { GridContainer } from '@merchant/app/modules/transactions/pages/payments';
 import { conversionsTransactionStatus } from '@merchant/app/modules/transactions/core/constant';
 import TextField from '@mui/material/TextField';
 import { useMutation } from '@tanstack/react-query';
@@ -14,6 +18,16 @@ import { useShopContext } from '@merchant/core/context/ShopProvider';
 import Typography from '@mui/material/Typography';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import { useTranslation } from 'react-i18next';
+import moment from 'moment';
+import { IGridSection } from '@merchant/app/modules/invoice/core/model';
+
+export const GridSection: FC<IGridSection> = ({ children }) => {
+  return (
+    <Grid item xs={12} xl={4}>
+      {children}
+    </Grid>
+  );
+};
 
 const Withdrawals: FC = () => {
   const { currentShop } = useShopContext();
@@ -22,6 +36,8 @@ const Withdrawals: FC = () => {
     reference__icontains: '',
     limit: 10,
     offset: 0,
+    created_at__gt: '',
+    created_at__lt: '',
   });
   const [countPage, setCountPage] = useState(0);
   const [withdrawalsList, setWithdrawalsList] = useState<IWithdrawals[]>([]);
@@ -63,6 +79,8 @@ const Withdrawals: FC = () => {
       reference__icontains: '',
       limit: 10,
       offset: 0,
+      created_at__gt: '',
+      created_at__lt: '',
     });
     setCurrentPage(1);
     getWithdrawalTransactions(undefined);
@@ -88,6 +106,8 @@ const Withdrawals: FC = () => {
           offset: null,
           status: fieldInput.status,
           reference__icontains: fieldInput.reference__icontains,
+          created_at__gt: fieldInput.created_at__gt,
+          created_at__lt: fieldInput.created_at__lt,
         },
       },
       {
@@ -108,6 +128,8 @@ const Withdrawals: FC = () => {
           offset: null,
           status: fieldInput.status,
           reference__icontains: fieldInput.reference__icontains,
+          created_at__gt: fieldInput.created_at__gt,
+          created_at__lt: fieldInput.created_at__lt,
         },
       },
       {
@@ -116,6 +138,30 @@ const Withdrawals: FC = () => {
         },
       }
     );
+  };
+
+  const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
+  const [datePickerState, setDatePickerState] = useState([
+    {
+      startDate: new Date(moment().startOf('month').toLocaleString()),
+      key: 'selection',
+      endDate: new Date(),
+    },
+  ]);
+
+  const acceptedDatePicker = () => {
+    setFieldInput((prevState) => ({
+      ...prevState,
+      created_at__gt: moment
+        .utc(datePickerState[0].startDate)
+        .startOf('day')
+        .toISOString(),
+      created_at__lt: moment
+        .utc(datePickerState[0].endDate)
+        .endOf('day')
+        .toISOString(),
+    }));
+    setIsDatePickerOpen(false);
   };
 
   return (
@@ -135,38 +181,48 @@ const Withdrawals: FC = () => {
         applyPdf={() => downloadDataPdf()}
         applyExcel={() => downloadExcel()}
       >
-        <Box display="flex" gap={2} flexWrap="wrap">
-          <Grid container spacing={2}>
-            <GridContainer>
-              <ZionSelect
-                options={conversionsTransactionStatus}
-                value={fieldInput.status}
-                callback={(e) => {
-                  setFieldInput({
-                    ...fieldInput,
-                    status: e as string,
-                  });
-                }}
-              />
-            </GridContainer>
-            <GridContainer>
-              <TextField
-                placeholder="Reference"
-                value={fieldInput.reference__icontains}
-                onChange={(event) =>
-                  setFieldInput({
-                    ...fieldInput,
-                    reference__icontains: event.target.value,
-                  })
-                }
-              />
-            </GridContainer>
-            {/* date picker position */}
-            {/* <GridContainer>*/}
-            {/*  <ZionSelect options={paymentsTransactionsCurrency} value={selectBoxTriple} callback={(e) => setSelectBoxTriple(e)} />*/}
-            {/* </GridContainer>*/}
+        <Grid container gap={1}>
+          <GridSection>
+            <ZionSelect
+              options={conversionsTransactionStatus}
+              value={fieldInput.status}
+              callback={(e) => {
+                setFieldInput({
+                  ...fieldInput,
+                  status: e as string,
+                });
+              }}
+            />
+          </GridSection>
+          <GridSection>
+            <TextField
+              placeholder="Reference"
+              value={fieldInput.reference__icontains}
+              onChange={(event) =>
+                setFieldInput({
+                  ...fieldInput,
+                  reference__icontains: event.target.value,
+                })
+              }
+            />
+          </GridSection>
+          <Grid item xs={3}>
+            <DateInput
+              state={datePickerState}
+              isAllTime={false}
+              setShow={() => setIsDatePickerOpen(true)}
+            />
+            <DatePicker
+              isOpen={isDatePickerOpen}
+              setModalOpen={setIsDatePickerOpen}
+              state={datePickerState}
+              setState={setDatePickerState}
+              hasDateRange={true}
+              hasDatePicker={true}
+              onAccept={acceptedDatePicker}
+            />
           </Grid>
-        </Box>
+        </Grid>
       </FilterContainer>
       <TableWithdrawals
         withdrawals={withdrawalsList}

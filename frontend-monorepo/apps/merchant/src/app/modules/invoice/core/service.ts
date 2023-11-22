@@ -18,6 +18,8 @@ type ApiRequestOptionsMassWithdrawal = {
     limit?: number;
     offset?: number | null;
     reference__icontains?: string;
+    created_at__gt?: string;
+    created_at__lt?: string;
   };
   id?: string;
 };
