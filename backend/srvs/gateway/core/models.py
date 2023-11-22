@@ -3461,6 +3461,8 @@ class DailyCurrencyDepositViewTable(ViewTable):
             ),
         )
 
+        result = result.order_by("-percentage")
+
         return result
 
 
