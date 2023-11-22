@@ -8,15 +8,39 @@ import {useTranslation} from 'react-i18next';
 import {useLocation} from 'react-router-dom';
 import moment from 'moment/moment';
 import {ZionColor} from '@mui/material/styles/createPalette';
+import Grid from '@mui/material/Grid';
+import {DateInput, DatePicker} from '@new-zion/theme-ui';
+
+export type StateType = {
+  color?: string;
+  startDate: Date;
+  key: string;
+  endDate: Date;
+};
 
 export interface IFilterTab {
   totalAmount: string | number,
   setCreatedAtGt: (e: string) => void
   setCreatedAtLt: (e: string) => void
   setTypeUnit: (e: string) => void
+  isDatePickerOpen: boolean
+  setIsDatePickerOpen: React.Dispatch<React.SetStateAction<boolean>>
+  stateDatePicker: StateType[]
+  setStateDatePicker: React.Dispatch<React.SetStateAction<StateType[]>>
+  acceptDatePicker: () => void
 }
 
-const FilterTab: FC<IFilterTab> = ({totalAmount, setTypeUnit, setCreatedAtLt, setCreatedAtGt}) => {
+const FilterTab: FC<IFilterTab> = ({
+  totalAmount,
+  setTypeUnit,
+  setCreatedAtLt,
+  setCreatedAtGt,
+  setIsDatePickerOpen,
+  isDatePickerOpen,
+  stateDatePicker,
+  setStateDatePicker,
+  acceptDatePicker
+}) => {
   const [timeUnit, setTimeUnit] = useState('year');
   const date = moment.now();
   const month = () => {
@@ -52,7 +76,20 @@ const FilterTab: FC<IFilterTab> = ({totalAmount, setTypeUnit, setCreatedAtLt, se
       <Box mb={3} pr={3} display="flex" flexWrap="wrap" justifyContent="space-between" alignItems="center">
         <Box display="flex" gap='5px' flexWrap="wrap">
           <Box>
-            <TextField/>
+            <DateInput
+              state={stateDatePicker}
+              isAllTime={false}
+              setShow={() => setIsDatePickerOpen(true)}
+            />
+            <DatePicker
+              isOpen={isDatePickerOpen}
+              setModalOpen={setIsDatePickerOpen}
+              state={stateDatePicker}
+              setState={setStateDatePicker}
+              hasDateRange={true}
+              hasDatePicker={true}
+              onAccept={acceptDatePicker}
+            />
           </Box>
           <FilterDateCard isActive={timeUnit === 'week'} label={t('analytics.week')}
             callback={week}/>

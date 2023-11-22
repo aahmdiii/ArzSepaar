@@ -89,6 +89,27 @@ const PaymentStatistics: FC = () => {
   }
 
   chartList?.map((i) => TotalAmount(i));
+  const [ openModalDatePickerRange, setOpenModalDAtePrickerRange ] = useState(false);
+  const [datePickerField, setDatePickerField] = useState([
+    {
+      startDate: new Date(moment().startOf('month').toLocaleString()),
+      key: 'selection',
+      endDate: new Date(),
+    },
+  ]);
+  const acceptedDatePicker = () => {
+    const start = moment
+      .utc(datePickerField[0].startDate)
+      .startOf('day')
+      .format('YYYY-MM-DD')
+    setCreatedAtGt(start);
+    const end = moment
+      .utc(datePickerField[0].endDate)
+      .endOf('day')
+      .format('YYYY-MM-DD')
+    setCreatedAtLt(end)
+    setOpenModalDAtePrickerRange(false);
+  };
 
   return (
     <Box padding="20px">
@@ -97,6 +118,11 @@ const PaymentStatistics: FC = () => {
         setCreatedAtGt={setCreatedAtGt}
         setCreatedAtLt={setCreatedAtLt}
         setTypeUnit={setTypeUnit}
+        isDatePickerOpen={openModalDatePickerRange}
+        setIsDatePickerOpen={setOpenModalDAtePrickerRange}
+        setStateDatePicker={setDatePickerField}
+        stateDatePicker={datePickerField}
+        acceptDatePicker={acceptedDatePicker}
       />
       {chartType === 'bar' ? (
         <Box

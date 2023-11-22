@@ -1,6 +1,7 @@
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import {
+  DateInput, DatePicker,
   FilterContainer,
   TableList,
   TableRowsLoader,
@@ -53,6 +54,8 @@ const WithdrawalHistory: FC = () => {
     reference__icontains: '',
     address__icontains: '',
     status: '',
+    created_at__gt: '',
+    created_at__lt: '',
   });
   const [totalCount, setTotalCount] = useState(0);
   const {
@@ -98,6 +101,8 @@ const WithdrawalHistory: FC = () => {
     reference,
     address,
     status,
+    createAtGt,
+    createAtLt
   }: IFilterSessionWithdrawal) => {
     getWithdrawal(
       {
@@ -108,6 +113,8 @@ const WithdrawalHistory: FC = () => {
           reference__icontains: reference,
           address__icontains: address,
           status,
+          created_at__gt: createAtGt,
+          created_at__lt: createAtLt,
         },
       },
       {
@@ -120,13 +127,15 @@ const WithdrawalHistory: FC = () => {
     );
   };
 
-  const filterApply = (reference: string, address: string, status: string) => {
+  const filterApply = (reference: string, address: string, status: string, createAtGt:string, createAtLt:string) => {
     withdrawalsFilter({
       limit: 10,
       offset: 0,
       reference,
       address,
       status,
+      createAtGt,
+      createAtLt,
     });
   };
 
@@ -135,8 +144,10 @@ const WithdrawalHistory: FC = () => {
       reference__icontains: '',
       address__icontains: '',
       status: '',
+      created_at__gt: '',
+      created_at__lt: '',
     });
-    filterApply('', '', '');
+    filterApply('', '', '', '', '');
   };
   const handleInputChange = (field: string, value: string | number) => {
     setInputValues({ ...inputValues, [field]: value });
@@ -198,6 +209,31 @@ const WithdrawalHistory: FC = () => {
       }
     );
   };
+
+  const [datePickerField, setDatePickerField] = useState([
+    {
+      startDate: new Date(moment().startOf('month').toLocaleString()),
+      key: 'selection',
+      endDate: new Date(),
+    },
+  ]);
+  const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
+
+  const acceptedDatePicker = () => {
+    setInputValues((prevState) => ({
+      ...prevState,
+      created_at__gt: moment
+        .utc(datePickerField[0].startDate)
+        .startOf('day')
+        .format('YYYY-MM-DD'),
+      created_at__lt: moment
+        .utc(datePickerField[0].endDate)
+        .endOf('day')
+        .format('YYYY-MM-DD'),
+    }));
+    setIsDatePickerOpen(false);
+  };
+
   return (
     <>
       <FilterContainer
@@ -206,7 +242,9 @@ const WithdrawalHistory: FC = () => {
           filterApply(
             inputValues.reference__icontains,
             inputValues.address__icontains,
-            inputValues.status
+            inputValues.status,
+            inputValues.created_at__gt,
+            inputValues.created_at__lt
           )
         }
         isLoading={loading}
@@ -250,6 +288,22 @@ const WithdrawalHistory: FC = () => {
                 callback={(e) => handleInputChange('status', e)}
               />
             </GridContainer>
+          </Grid>
+          <Grid item xs={3}>
+            <DateInput
+              state={datePickerField}
+              isAllTime={false}
+              setShow={() => setIsDatePickerOpen(true)}
+            />
+            <DatePicker
+              isOpen={isDatePickerOpen}
+              setModalOpen={setIsDatePickerOpen}
+              state={datePickerField}
+              setState={setDatePickerField}
+              hasDateRange={true}
+              hasDatePicker={true}
+              onAccept={acceptedDatePicker}
+            />
           </Grid>
         </Box>
       </FilterContainer>

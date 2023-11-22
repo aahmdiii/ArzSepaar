@@ -11,5 +11,5 @@ export const transactions = {
   useGetWithdrawals: ({ id, params }: Params) =>
     apiService.get(SHOP_URL + id + '/withdrawals/?ordering=-created_at', { params }),
   useGetCurrenciesShop: ({ id }: ParamsId) =>
-    apiService.get(SHOP_URL + id + '/shops-currencies/?ordering=-created_at&limit=15'),
+    apiService.get(SHOP_URL + id + '/shops-currencies/?ordering=-created_at&limit=99'),
 };

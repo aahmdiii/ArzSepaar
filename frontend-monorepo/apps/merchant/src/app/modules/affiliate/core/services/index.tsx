@@ -53,6 +53,8 @@ export const affiliateService = {
         reference__icontains: params.params.reference__icontains,
         address__icontains: params.params.address__icontains,
         status: params.params.status,
+        created_at__gt: params.params.created_at__gt,
+        created_at__lt: params.params.created_at__lt,
       },
     };
     return apiService.get(

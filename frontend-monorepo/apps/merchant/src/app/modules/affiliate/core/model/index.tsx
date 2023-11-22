@@ -49,6 +49,8 @@ export type IWithdrawalApiRequestOptions = {
     reference__icontains?: string;
     address__icontains?: string;
     status?: string;
+    created_at__gt?: string;
+    created_at__lt?: string;
   };
   id?: string;
 };
@@ -109,6 +111,8 @@ export interface IWithdrawalHistory {
   amount: number;
   address: string;
   id: string;
+  created_at__gt: string,
+  created_at__lt: string,
 }
 
 export interface IWithdrawalData {
@@ -147,6 +151,8 @@ export interface IFilterSessionWithdrawal {
   reference?: string;
   address?: string;
   status?: string;
+  createAtGt?: string,
+  createAtLt?: string
 }
 
 export interface IFilterSessionIncome {
