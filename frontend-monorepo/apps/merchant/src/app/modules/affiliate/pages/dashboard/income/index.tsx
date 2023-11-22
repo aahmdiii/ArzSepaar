@@ -215,11 +215,11 @@ const Income: FC = () => {
       created_at__gt: moment
         .utc(datePickerState[0].startDate)
         .startOf('day')
-        .toISOString(),
+        .format('YYYY-MM-DD'),
       created_at__lt: moment
         .utc(datePickerState[0].endDate)
         .endOf('day')
-        .toISOString(),
+        .format('YYYY-MM-DD'),
     }));
     setIsDatePickerOpen(false);
   };

@@ -34,7 +34,7 @@ export const walletApi = {
     apiService.get(SHOP_URL + id + '/balance/'),
 
   useGetCurrencies: ({id}: Params) =>
-    apiService.get(SHOP_URL + id + '/shops-currencies/'),
+    apiService.get(SHOP_URL + id + '/shops-currencies/?limit=99'),
 
   postWithdrawal: (params: ParamsWithdrawal) => {
     return apiService.post(SHOP_URL + params.id + '/withdrawals/', params.body)

@@ -89,7 +89,7 @@ export const subscriptionService = {
   useCreateSubscription: ({ id, payload }: ICreateSubscription) =>
     apiService.post(`/shops/${id}/subscriptions/`, payload),
   useGetCurrencies: ({ id }: Params) =>
-    apiService.get(SHOP_URL + id + '/shops-currencies/'),
+    apiService.get(SHOP_URL + id + '/shops-currencies/?limit=99'),
   useGetSubscriptionWithId: (params: GetSubscriptionWithId) =>
     apiService.get(
       `${SHOP_URL}${params.params.idShop}/subscriptions/${params.params.id}/`

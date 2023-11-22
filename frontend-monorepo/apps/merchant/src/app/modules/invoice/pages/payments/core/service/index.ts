@@ -6,7 +6,7 @@ export const SHOP_URL = 'shops/';
 
 export const payment = {
   useGetCurrenciesShop: ({ id }: Params) =>
-    apiService.get(SHOP_URL + id + '/shops-currencies/?ordering=-created_at/'),
+    apiService.get(SHOP_URL + id + '/shops-currencies/?ordering=-created_at&limit=99'),
 
   useGenerateInvoice: ({ id, payload }: Generate) =>
     apiService.post(SHOP_URL + id + '/invoices/', payload),
