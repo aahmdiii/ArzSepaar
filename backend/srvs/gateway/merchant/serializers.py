@@ -448,6 +448,7 @@ class BaseWithdrawalSerializer(BaseSerializer):
     note: CharField = CharField(
         max_length=64,
         required=False,
+        allow_blank=True,
     )
     shop: UUIDField = UUIDField(source="preliminary_transaction.shop", read_only=True)
     reference: CharField = CharField(read_only=True)
