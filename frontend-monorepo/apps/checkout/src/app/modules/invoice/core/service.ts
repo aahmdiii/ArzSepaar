@@ -3,7 +3,7 @@ import {GeneratePaymentParam, ApiParam} from '@checkout/core/models';
 
 export const GET_INVOICE = (id: string) => `invoices/${id}/`;
 export const GENERATE_PAYMENT = (id: string) =>
-  `invoices/${id}/generate-payment/`;
+  `invoices/${id}/payments/`;
 
 export const invoiceApi = {
   getInvoicesById: ({ id }: ApiParam) => apiService.get(GET_INVOICE(id)),

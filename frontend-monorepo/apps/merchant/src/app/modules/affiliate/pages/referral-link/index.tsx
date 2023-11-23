@@ -47,7 +47,7 @@ const ReferralLink:FC = () => {
           setReferralList(prevState => [...prevState, {
             name: item.name,
             standard_page: item.standard_page,
-            slug: `${import.meta.env.VITE_APP_AUTH}ref/${item.slug}`,
+            slug: `${import.meta.env.VITE_AUTH}ref/${item.slug}`,
             created_at: item.created_at,
             earnings: item.earnings + '$',
             id: item.id,

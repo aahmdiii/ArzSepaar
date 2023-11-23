@@ -61,14 +61,14 @@ export const catcherServerApi = (error: unknown) => {
     case 401: {
       toast.error('Authorization Error');
       setTimeout(() => {
-        // window.location.replace(`${import.meta.env.VITE_APP_AUTH}login/`);
+        // window.location.replace(`${import.meta.env.VITE_AUTH}login/`);
       }, 2000);
       break;
     }
     case 404: {
       toast.error('Not found');
       setTimeout(() => {
-        // window.location.replace(`${import.meta.env.VITE_APP_AUTH}login/`);
+        // window.location.replace(`${import.meta.env.VITE_AUTH}login/`);
       }, 2000);
       break;
     }

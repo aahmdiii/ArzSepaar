@@ -14,7 +14,7 @@ const TwoFactorAuthentication: FC = () => {
         <Box p={2}>
           <Button variant="outlined">
             <Link
-              href={`${import.meta.env.VITE_APP_AUTH}setup/`}
+              href={`${import.meta.env.VITE_AUTH}setup/`}
               underline="none"
             >
               Two Factor Authentication

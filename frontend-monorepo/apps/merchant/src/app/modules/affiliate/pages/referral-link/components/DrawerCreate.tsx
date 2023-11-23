@@ -47,7 +47,7 @@ const DrawerCreate:FC<ICreateModal> = ({ addCreateReferralLink, isOpen, setIsOpe
               startAdornment={
                 (
                   <InputAdornment position="start">
-                    {`${import.meta.env.VITE_APP_AUTH}ref/`}
+                    {`${import.meta.env.VITE_AUTH}ref/`}
                   </InputAdornment>
                 )
               }

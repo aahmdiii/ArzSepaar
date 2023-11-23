@@ -3,7 +3,7 @@ import {GeneratePaymentParam, ApiParam} from '@checkout/core/models';
 
 export const GET_SUBSCRIPTION = (id: string) => `subscription-customers/${id}/`;
 export const GENERATE_PAYMENT = (id: string) =>
-  `subscription-customers/${id}/generate-payment/`;
+  `subscription-customers/${id}/payments/`;
 
 export const subscriptionApi = {
   getSubscriptionById: ({ id }: ApiParam) => apiService.get(GET_SUBSCRIPTION(id)),

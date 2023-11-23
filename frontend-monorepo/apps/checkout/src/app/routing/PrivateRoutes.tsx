@@ -67,7 +67,7 @@ const PrivateRoutes = () => {
 };
 
 const SuspenseView: FC<WithChildren> = ({ children }) => {
-  return <Suspense fallback={<LoadingPage />}>{children}</Suspense>;
+  return <Suspense>{children}</Suspense>;
 };
 
 export { PrivateRoutes };

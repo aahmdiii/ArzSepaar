@@ -55,7 +55,7 @@ const DonationModal:FC<IDonationModal> = ({
             startAdornment={
               (
                 <InputAdornment position="start">
-                  {`${import.meta.env.VITE_DONATION_LINK}ref/`}
+                  {`${import.meta.env.VITE_CHECKOUT}donation/`}
                 </InputAdornment>
               )
             }

@@ -33,7 +33,7 @@ const TopSummary: FC<IStatsData> = ({statsData, isLoading}) => {
   const linkButton = (
     <Button
       sx={{display: 'flex', alignItems: 'center', textTransform: 'lowercase'}}
-      onClick={() => copyToClipboard(`${import.meta.env.VITE_APP_AUTH}ref/${statsData?.referral_link}/`)}
+      onClick={() => copyToClipboard(`${import.meta.env.VITE_AUTH}ref/${statsData?.referral_link}/`)}
       variant="text"
     >
       <Typography color={(theme) => (theme.palette.primary as ZionColor)['contrastText']} variant="smallSemiBold">

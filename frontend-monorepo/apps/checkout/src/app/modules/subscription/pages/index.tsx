@@ -15,7 +15,7 @@ import useApiHook from '@checkout/app/modules/subscription/core/useApiHook';
 
 const Subscription = () => {
   // ------------------------- variables --------------------------------
-  const [url, setUrl] = useState<string>('');
+  const [url, setUrl] = useState<string>('popular');
   const [subscription, setSubscription] = useState<IInvoice>(initialInvoice);
   const [currencies, setCurrencies] = useState<IShopCurrency[]>(
     initialInvoice.shop_currencies

@@ -2,7 +2,8 @@ import axios, {AxiosError} from 'axios';
 import {toast} from 'react-toastify';
 
 const apiService = axios.create({
-  baseURL: import.meta.env.VITE_BASE_URL,
+  baseURL: 'https://dev-zion-public-api.devastation.ru/',
+  // baseURL: import.meta.env.VITE_BASE_URL,
   timeout: 120_000,
 });
 
@@ -47,7 +48,7 @@ export const catcherServerApi = (error: unknown) => {
     case 404: {
       toast.error('Not found');
       setTimeout(() => {
-        // window.location.replace(`${import.meta.env.VITE_APP_AUTH}login/`);
+        // window.location.replace(`${import.meta.env.VITE_AUTH}login/`);
       }, 2000)
       break
     }
