@@ -1,0 +1,83 @@
+
+.tsw-wrapper {
+    width: 80%;
+    min-height: calc( 100vh - 210px );
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+
+.tsw-section {
+    max-width: 450px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 30px;
+    text-align: center;
+    border: 1px solid #eee;
+    border-radius: 15px;
+    margin: 10px 15px;
+}
+
+.tsw-section ul {
+    list-style-type: none;
+    line-height: 35px;
+    padding: 0;
+    margin: 0;
+}
+
+.tsw-secret-label {
+    margin: 2rem 0 0 0;
+}
+
+.tsw-secret-code {
+    width: 250px;
+}
+
+.tsw-desc {
+    line-height: 25px;
+    width: 90%;
+}
+
+.tsw-form {
+    width: 70%;
+    display: flex;
+    row-gap: 10px;
+    flex-direction: column;
+}
+
+.tsw-form input[type="text" i] {
+    width: 100%;
+    padding: 5px 10px;
+    outline: none;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.tsw-input-label {
+    margin: 0;
+}
+
+.tsw-btn {
+    padding: 10px 25px;
+    margin-top: 30px;
+    border: none;
+    border-radius: 8px;
+    background: #09BA69;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.tsw-btn.rmp {
+    margin-top: 20px;
+}
+
+.redirect-link.allauth {
+    padding: 0 10px;
+    font-size: .8rem;
+}
+

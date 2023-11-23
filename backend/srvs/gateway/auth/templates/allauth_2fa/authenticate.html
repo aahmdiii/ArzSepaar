@@ -1,19 +1,27 @@
 {% extends "account/base.html" %}
-{% load i18n %}
+{% load i18n static %}
+
+{% block styles %}
+<link href="{% static 'registration/style/allauth.css' %}" rel="stylesheet">
+{% endblock %}
 
 {% block content %}
-<h1>
-  {% trans "Two-Factor Authentication" %}
-</h1>
+<div class="tsw-wrapper">
+    <div class="tsw-section">
+        <h1>
+            {% trans "Two-Factor Authentication" %}
+        </h1>
 
-<form method="post">
-  {% csrf_token %}
-  {{ form.non_field_errors }}
-  {{ form.otp_token.label }}:
-  {{ form.otp_token }}
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {{ form.otp_token.label }}:
+            {{ form.otp_token }}
 
-  <button type="submit">
-    {% trans 'Authenticate' %}
-  </button>
-</form>
+            <button type="submit">
+                {% trans 'Authenticate' %}
+            </button>
+        </form>
+    </div>
+</div>
 {% endblock %}

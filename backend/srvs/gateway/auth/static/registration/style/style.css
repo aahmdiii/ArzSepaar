@@ -42,9 +42,8 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    max-width: 100px;
     height: 35px;
-    width: 100px;
+    min-width: 100px;
     border: 1px solid #09BA69;
     font-size: 14px;
     color: #09BA69;
@@ -52,6 +51,7 @@ body {
     font-family: 'montserrat', sans-serif;
     text-decoration: none;
     user-select: none;
+    white-space: nowrap;
 }
 
 .logo {

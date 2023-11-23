@@ -1,32 +1,42 @@
 {% extends "account/base.html" %}
-{% load i18n %}
+{% load i18n static %}
+
+{% block styles %}
+<link href="{% static 'registration/style/allauth.css' %}" rel="stylesheet">
+{% endblock %}
 
 {% block content %}
-<h1>
-    {% trans "Two-Factor Authentication Backup Tokens" %}
-</h1>
+<div class="tsw-wrapper">
+    <div class="tsw-section">
+        <h1>
+        {% trans "Two-Factor Authentication Backup Tokens" %}
+        </h1>
 
-{% if backup_tokens %}
-{% if reveal_tokens %}
-<ul>
-    {% for token in backup_tokens %}
-    <li>{{ token.token }}</li>
-    {% endfor %}
-</ul>
-{% else %}
-{% trans 'Backup tokens have been generated, but are not revealed here for security reasons. Press the button below to generate new ones.' %}
-{% endif %}
-{% else %}
-{% trans 'No tokens. Press the button below to generate some.' %}
-{% endif %}
+        {% if backup_tokens %}
+        {% if reveal_tokens %}
+        <ul>
+            {% for token in backup_tokens %}
+            <li>{{ token.token }}</li>
+            {% endfor %}
+        </ul>
 
-<form method="post">
-    {% csrf_token %}
-    <button type="submit">
-        {% trans 'Generate backup tokens' %}
-    </button>
-</form>
+        {% else %}
+        {% trans 'Backup tokens have been generated, but are not revealed here for security reasons. Press the button below to generate new ones.' %}
+        {% endif %}
+        {% else %}
+        {% trans 'No tokens. Press the button below to generate some.' %}
+        {% endif %}
 
-<a href="{% url 'two-factor-remove' %}">Disable Two Factor</a>
+        <form method="post">
+            {% csrf_token %}
+            <button class="tsw-btn" type="submit">
+                {% trans 'Generate backup tokens' %}
+            </button>
+        </form>
 
+        <a class="redirect-link allauth" href="{% url 'two-factor-remove' %}">
+            Disable Two Factor
+        </a>
+    </div>
+</div>
 {% endblock %}
