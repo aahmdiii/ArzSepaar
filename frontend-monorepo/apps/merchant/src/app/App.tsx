@@ -48,7 +48,8 @@ function App () {
     }, {
       onSuccess: ({data}) => {
         toast.success('Success create New Shop');
-        getAllShop()
+        getAllShop();
+        setIsOpenModalPassword(false)
       }
     })
   }

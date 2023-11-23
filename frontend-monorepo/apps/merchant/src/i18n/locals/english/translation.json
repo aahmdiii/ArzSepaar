@@ -172,6 +172,7 @@
       "startAt": "started at",
       "create": {
         "title": "New subscription",
+        "detail": "Subscription detail",
         "describe": "Here you can create a list of your subscribers. After you add users and set frequency of a subscription they will be receiving a mail with a payment link.",
         "emailSubject": "Title",
         "addEmail": "Add Email",

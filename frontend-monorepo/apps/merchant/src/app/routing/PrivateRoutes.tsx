@@ -1,8 +1,6 @@
 import {FC, lazy, Suspense} from 'react';
 import {Navigate, Route, Routes} from 'react-router-dom';
 import {WithChildren} from '../../core/models';
-import {useShopContext} from '@merchant/core/context/ShopProvider';
-import Loading from '@merchant/core/components/Loading';
 
 function PrivateRoutes () {
   const WalletRoutes = lazy(() => import('../modules/wallet/WalletRoutes'));

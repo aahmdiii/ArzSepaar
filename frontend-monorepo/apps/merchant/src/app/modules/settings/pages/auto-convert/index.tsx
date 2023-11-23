@@ -108,6 +108,7 @@ const AutoConvert:FC = () => {
           setAutoConvertIsActive(event)
         }}
         currencyList={currenciesList}
+        autoConvertCurrencyName={currentShop?.auto_convert_currency_name}
       />
       <ModalConvert
         isOpen={openModal}

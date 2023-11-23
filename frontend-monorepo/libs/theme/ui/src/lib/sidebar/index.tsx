@@ -14,7 +14,7 @@ import SidebarMenuItem from './SidebarMenuItem';
 import {useTranslation} from 'react-i18next';
 import {useNavigate} from 'react-router-dom';
 import {INavItem} from './core/model/model';
-import {Link} from '@mui/material';
+import Link from '@mui/material/Link';
 
 export interface ISidebar {
   sidebarBottom?: INavItem[],

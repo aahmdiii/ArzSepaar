@@ -16,7 +16,8 @@ export const CurrencyBox = styled(Box)(({ theme }) => ({
   border: '1px solid',
   alignItems: 'center',
   justifyContent: 'center',
-  borderColor: (theme.palette.secondary as ZionColor)['400']
+  borderColor: (theme.palette.secondary as ZionColor)['400'],
+  cursor: 'default'
 }))
 
 export const CoinBox = styled(Box)<ICurrencyBox>(({theme, activeCurrency}) => ({

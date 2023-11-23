@@ -16,7 +16,7 @@ import { ZionColor } from '@mui/material/styles/createPalette';
 const CurrencyItemBox: FC<ICurrencyItemBox> = ({ currencyTitle }) => {
   return (
     <CurrencyBox padding={1} borderRadius={2} gap={1}>
-      <SvgIcon>{CurrencyInfo[currencyTitle].img}</SvgIcon>
+      <SvgIcon sx={{ cursor: 'default' }}>{CurrencyInfo[currencyTitle].img}</SvgIcon>
       <Typography variant="smallBold">{currencyTitle}</Typography>
     </CurrencyBox>
   );
@@ -27,6 +27,7 @@ const MainPage: FC<IMainPage> = ({
   autoConvertSwitchValue,
   setAutoConvertSwitchValue,
   currencyList,
+  autoConvertCurrencyName
 }) => {
   const { t } = useTranslation();
   return (
@@ -68,6 +69,11 @@ const MainPage: FC<IMainPage> = ({
           <Typography variant="smallMedium">
             {t('settings.autoConvert.autoConvertCurrencyDescribe')}
           </Typography>
+          <Box width='200px'>
+            <CurrencyBox padding={1} borderRadius={2} gap={1}>
+              {autoConvertCurrencyName}
+            </CurrencyBox>
+          </Box>
         </Box>
         <Box display="flex" flexDirection="column" mt={4}>
           <Typography variant="largeBold">

@@ -32,6 +32,7 @@ export interface IMainPage {
   autoConvertSwitchValue: boolean
   setAutoConvertSwitchValue: (event: boolean) => void,
   currencyList: ICurrenciesItem[],
+  autoConvertCurrencyName?: string
 }
 
 export interface ITableCurrency {

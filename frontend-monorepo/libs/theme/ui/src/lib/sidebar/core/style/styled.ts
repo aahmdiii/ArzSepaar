@@ -22,8 +22,12 @@ export const UserShopContainer = styled(Box)<StylePropsUserShop>(
     border: '1px solid',
     borderColor: (theme.palette.secondary as ZionColor)['600'],
     width: isminisidebar === 'true' ? '0' : '250px',
-    transition: '0.1s all ease-out',
+    transition: '0.3s all ease-out',
     opacity: isminisidebar === 'true' ? '0' : 1,
+    cursor: 'pointer',
+    ':hover' : {
+      boxShadow: `0 0 1px 1px ${(theme.palette.secondary as ZionColor)['600']}`,
+    }
   })
 );
 
