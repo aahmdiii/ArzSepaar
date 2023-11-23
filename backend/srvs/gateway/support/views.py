@@ -152,6 +152,7 @@ class ShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
         "owner__email": ["icontains"],
         "active": ["exact"],
         "auto_convert": ["exact"],
+        "created_at": ["gt", "lt"],
     }
     ordering_fields = ["created_at"]
 
