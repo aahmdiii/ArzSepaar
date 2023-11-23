@@ -787,6 +787,7 @@ class SubscriptionCustomerSerializer(BaseSerializer):
     class Meta:
         model = SubscriptionCustomer
         fields = [
+            "id",
             "email",
             "accepted",
         ]
