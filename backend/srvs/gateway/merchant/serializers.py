@@ -934,6 +934,7 @@ class ShopWalletSerializer(WithOTPSerializer):
         model = ShopWallet
         fields = [
             *WithOTPSerializer.Meta.fields,
+            *BaseSerializer.Meta.fields,
             "shop",
             "currency",
             "address",
@@ -959,6 +960,7 @@ class ShopIPSerializer(WithOTPSerializer):
         model = ShopIP
         fields = [
             *WithOTPSerializer.Meta.fields,
+            *BaseSerializer.Meta.fields,
             "shop",
             "address",
             "status",
