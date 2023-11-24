@@ -1,13 +1,15 @@
-import {useEffect, useState} from 'react';
-import {useLocation} from 'react-router-dom';
-import {useMutation} from '@tanstack/react-query';
-import {requestApi} from '../../../../core/service';
+import React, { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { useMutation } from '@tanstack/react-query';
+import { requestApi } from '../../../../core/service';
 import moment from 'moment/moment';
 import Box from '@mui/material/Box';
-import {Back, ZionBaseCard} from '@new-zion/theme-ui';
+import { Back, ZionBaseCard, ZionDrawer, ZionModal } from '@new-zion/theme-ui';
 import LabelValue from '../../../../../../../core/components/label-value';
 import Button from '@mui/material/Button';
-import {toast} from 'react-toastify';
+import { toast } from 'react-toastify';
+import TextField from '@mui/material/TextField';
+import Typography from '@mui/material/Typography';
 
 const DetailsWithdrawal = () => {
   const [dataWithdrawal, setDataWithdrawal] = useState({
@@ -22,14 +24,20 @@ const DetailsWithdrawal = () => {
     created_at: '',
   });
   const location = useLocation();
-  const {mutate: getWithdrawal} = useMutation(requestApi.useWithdrawalWithId);
+  const { mutate: getWithdrawal } = useMutation(requestApi.useWithdrawalWithId);
 
+  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [postData, setPostData] = useState<any>({
+    address: '',
+    private_key: '',
+  });
   const id = location.pathname.split('/')[3];
+  const navigate = useNavigate();
   useEffect(() => {
     getWithdrawal(
-      {id},
+      { id },
       {
-        onSuccess: ({data}) => {
+        onSuccess: ({ data }) => {
           const listWithdrawal = {
             reference: '',
             amount: '',
@@ -60,47 +68,125 @@ const DetailsWithdrawal = () => {
   }, []);
 
   const title: Record<string, string> = {
-    'reference': 'reference',
-    'amount': 'amount',
-    'currency': 'currency',
-    'fee': 'fee',
-    'address': 'address',
-    'commission': 'commission',
-    'type': 'type',
-    'status': 'status',
-    'created_at': 'created at',
-  }
+    reference: 'reference',
+    amount: 'amount',
+    currency: 'currency',
+    fee: 'fee',
+    address: 'address',
+    commission: 'commission',
+    type: 'type',
+    status: 'status',
+    created_at: 'created at',
+  };
 
-  const {mutate: postAccept} = useMutation(requestApi.useAcceptWithdrawal);
+  const { mutate: postAccept } = useMutation(requestApi.useAcceptWithdrawal);
 
   const accept = () => {
-    postAccept({id}, {
-      onSuccess: ({data}) => {
-        toast.success('Accept withdrawal successfully');
-        getWithdrawal({id}, {
-          onSuccess: ({data}) => {
-            setDataWithdrawal(data?.results)
-          }
-        })
+    postAccept(
+      { id: id, body: postData },
+      {
+        onSuccess: ({ data }) => {
+          toast.success('Accept withdrawal successfully');
+          getWithdrawal(
+            { id },
+            {
+              onSuccess: ({ data }) => {
+                setDataWithdrawal(data?.results);
+                navigate('/requests/withdrawals');
+              },
+            }
+          );
+        },
       }
-    })
-  }
+    );
+  };
+  const withdrawDataChange = (name: string, value: string | number) => {
+    setPostData((prevData: any) => ({
+      ...prevData,
+      [name]: value,
+    }));
+  };
   return (
     <Box>
-      <Back link={-1}/>
+      <Back link={-1} />
       <ZionBaseCard title="Withdrawals" titleSize="largeBold">
         <Box padding="20px">
           {Object.keys(title).map((key) => {
             return (
-              <LabelValue key={key} label={title[key]} value={dataWithdrawal[key as keyof typeof dataWithdrawal]}/>
-            )
-          }
-          )}
-          <Button variant="contained" size="small" onClick={() => accept()}>
+              <LabelValue
+                key={key}
+                label={title[key]}
+                value={dataWithdrawal[key as keyof typeof dataWithdrawal]}
+              />
+            );
+          })}
+          <Button
+            variant="contained"
+            size="small"
+            onClick={() => setIsOpen(true)}
+          >
             Accept
           </Button>
         </Box>
       </ZionBaseCard>
+      <ZionModal
+        setIsOpen={setIsOpen}
+        isOpen={isOpen}
+        title="Approve withdrawal"
+        minWidth="400px"
+      >
+        <Box mt="10px">
+          <Box>
+            <TextField
+              placeholder="address"
+              value={postData.address}
+              onChange={(event) =>
+                withdrawDataChange('address', event.target.value)
+              }
+            />
+          </Box>
+          <Box mt="10px">
+            <TextField
+              placeholder="private key"
+              value={postData.private_key}
+              onChange={(event) =>
+                withdrawDataChange('private_key', event.target.value)
+              }
+            />
+          </Box>
+          <Button variant="contained" onClick={() => accept()}>
+            submit
+          </Button>
+        </Box>
+      </ZionModal>
+      <ZionDrawer setOpen={setIsOpen} open={isOpen} drawerPosition="bottom">
+        <Box mt="10px" padding="30px">
+          <Box mb={1}>
+            <Typography variant="xLarge">Approve withdrawal</Typography>
+          </Box>
+          <Box>
+            <TextField
+              placeholder="address"
+              value={postData.address}
+              onChange={(event) =>
+                withdrawDataChange('address', event.target.value)
+              }
+            />
+          </Box>
+          <Box mt="10px">
+            <TextField
+              placeholder="private key"
+              value={postData.private_key}
+              onChange={(event) =>
+                withdrawDataChange('private_key', event.target.value)
+              }
+            />
+          </Box>
+          <Button variant="contained" onClick={() => accept()}>
+            submit
+          </Button>
+        </Box>
+      </ZionDrawer>
     </Box>
   );
 };

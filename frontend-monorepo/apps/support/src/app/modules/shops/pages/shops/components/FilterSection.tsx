@@ -1,18 +1,24 @@
-import {FC} from 'react';
-import {FilterContainer, ZionSelect} from '@new-zion/theme-ui';
-import Grid from '@mui/material/Grid'
+import React, { FC, useState } from 'react';
+import {
+  DateInput,
+  DatePicker,
+  FilterContainer,
+  ZionSelect,
+} from '@new-zion/theme-ui';
+import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
-import {IGridSection} from '../../../core/model';
-import {status} from '../../../core/constant';
-import {IFilter} from '../../../core/model';
+import { IGridSection } from '../../../core/model';
+import { status } from '../../../core/constant';
+import { IFilter } from '../../../core/model';
+import moment from 'moment';
 
-export const GridSection: FC<IGridSection> = ({children}) => {
+export const GridSection: FC<IGridSection> = ({ children }) => {
   return (
     <Grid item xs={12} xl={3.5}>
       {children}
     </Grid>
   );
-}
+};
 
 const FilterSection: FC<IFilter> = ({
   setInputValues,
@@ -24,7 +30,30 @@ const FilterSection: FC<IFilter> = ({
   owner,
 }) => {
   const handleInputChange = (field: string, value: string | number) => {
-    setInputValues({...inputValues, [field]: value});
+    setInputValues({ ...inputValues, [field]: value });
+  };
+  const [datePickerState, setDatePickerState] = useState([
+    {
+      startDate: new Date(moment().startOf('month').toLocaleString()),
+      key: 'selection',
+      endDate: new Date(),
+    },
+  ]);
+  const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
+
+  const acceptedDatePicker = () => {
+    setInputValues({
+      ...inputValues,
+      created_at__gt: moment
+        .utc(datePickerState[0].startDate)
+        .startOf('day')
+        .toISOString(),
+      created_at__lt: moment
+        .utc(datePickerState[0].endDate)
+        .endOf('day')
+        .toISOString(),
+    });
+    setIsDatePickerOpen(false);
   };
   return (
     <FilterContainer
@@ -39,14 +68,18 @@ const FilterSection: FC<IFilter> = ({
           <TextField
             placeholder="Name"
             value={inputValues.name__icontains}
-            onChange={(e) => handleInputChange('name__icontains', e.target.value)}
+            onChange={(e) =>
+              handleInputChange('name__icontains', e.target.value)
+            }
           />
         </GridSection>
         <GridSection>
           <TextField
             placeholder="Email"
             value={inputValues.owner__email__icontains}
-            onChange={(e) => handleInputChange('owner__email__icontains', e.target.value)}
+            onChange={(e) =>
+              handleInputChange('owner__email__icontains', e.target.value)
+            }
           />
         </GridSection>
         <GridSection>
@@ -63,9 +96,25 @@ const FilterSection: FC<IFilter> = ({
             onChange={(e) => handleInputChange('owner', e.target.value)}
           />
         </GridSection>
+        <Grid item xs={3}>
+          <DateInput
+            state={datePickerState}
+            isAllTime={false}
+            setShow={() => setIsDatePickerOpen(true)}
+          />
+          <DatePicker
+            isOpen={isDatePickerOpen}
+            setModalOpen={setIsDatePickerOpen}
+            state={datePickerState}
+            setState={setDatePickerState}
+            hasDateRange={true}
+            hasDatePicker={true}
+            onAccept={acceptedDatePicker}
+          />
+        </Grid>
       </Grid>
     </FilterContainer>
   );
-}
+};
 
 export default FilterSection;

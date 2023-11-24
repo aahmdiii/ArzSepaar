@@ -1,16 +1,22 @@
-import {FC} from 'react';
-import {FilterContainer, ZionSelect} from '@new-zion/theme-ui';
-import Grid from '@mui/material/Grid'
-import {IGridSection, IFilterConversion} from '../../../../core/model';
-import {status, typeConversion} from '../../../../core/constant';
+import React, { FC, useState } from 'react';
+import {
+  DateInput,
+  DatePicker,
+  FilterContainer,
+  ZionSelect,
+} from '@new-zion/theme-ui';
+import Grid from '@mui/material/Grid';
+import { IGridSection, IFilterConversion } from '../../../../core/model';
+import { statusConversion, typeConversion } from '../../../../core/constant';
+import moment from 'moment';
 
-export const GridSection: FC<IGridSection> = ({children}) => {
+export const GridSection: FC<IGridSection> = ({ children }) => {
   return (
     <Grid item xs={12} xl={3.5}>
       {children}
     </Grid>
   );
-}
+};
 
 const FilterSection: FC<IFilterConversion> = ({
   closeFilter,
@@ -21,7 +27,30 @@ const FilterSection: FC<IFilterConversion> = ({
   apply,
 }) => {
   const handleInputChange = (field: string, value: string | number) => {
-    setInputValues({...inputValues, [field]: value});
+    setInputValues({ ...inputValues, [field]: value });
+  };
+  const [datePickerState, setDatePickerState] = useState([
+    {
+      startDate: new Date(moment().startOf('month').toLocaleString()),
+      key: 'selection',
+      endDate: new Date(),
+    },
+  ]);
+  const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
+
+  const acceptedDatePicker = () => {
+    setInputValues({
+      ...inputValues,
+      created_at__gt: moment
+        .utc(datePickerState[0].startDate)
+        .startOf('day')
+        .toISOString(),
+      created_at__lt: moment
+        .utc(datePickerState[0].endDate)
+        .endOf('day')
+        .toISOString(),
+    });
+    setIsDatePickerOpen(false);
   };
   return (
     <FilterContainer
@@ -34,7 +63,7 @@ const FilterSection: FC<IFilterConversion> = ({
       <Grid container gap={1}>
         <GridSection>
           <ZionSelect
-            options={status}
+            options={statusConversion}
             value={inputValues.status}
             callback={(e) => handleInputChange('status', e)}
           />
@@ -46,9 +75,25 @@ const FilterSection: FC<IFilterConversion> = ({
             callback={(e) => handleInputChange('type', e)}
           />
         </GridSection>
+        <Grid item xs={3}>
+          <DateInput
+            state={datePickerState}
+            isAllTime={false}
+            setShow={() => setIsDatePickerOpen(true)}
+          />
+          <DatePicker
+            isOpen={isDatePickerOpen}
+            setModalOpen={setIsDatePickerOpen}
+            state={datePickerState}
+            setState={setDatePickerState}
+            hasDateRange={true}
+            hasDatePicker={true}
+            onAccept={acceptedDatePicker}
+          />
+        </Grid>
       </Grid>
     </FilterContainer>
   );
-}
+};
 
 export default FilterSection;

@@ -1,9 +1,9 @@
-import {IListTabsItem} from '../model';
+import { IListTabsItem } from '../model';
 
 export interface IHeaderCell {
   id: string;
   label: string;
-  textAlign: string,
+  textAlign: string;
 }
 
 export const listTabsItem: IListTabsItem[] = [
@@ -21,107 +21,119 @@ export const listTabsItem: IListTabsItem[] = [
     label: 'Payments',
     value: 'payments',
     isDisable: false,
-  }
+  },
 ];
 
 export const headerTableConversion: IHeaderCell[] = [
-  {id: '1', label: 'Reference', textAlign: 'center'},
-  {id: '1', label: 'Currency', textAlign: 'center'},
-  {id: '2', label: 'Amount', textAlign: 'center'},
-  {id: '3', label: 'Converted Amount', textAlign: 'center'},
-  {id: '4', label: 'Created At', textAlign: 'center'},
-  {id: '5', label: 'View', textAlign: 'center'},
+  { id: '1', label: 'Reference', textAlign: 'center' },
+  { id: '1', label: 'Currency', textAlign: 'center' },
+  { id: '2', label: 'Amount', textAlign: 'center' },
+  { id: '3', label: 'Converted Amount', textAlign: 'center' },
+  { id: '4', label: 'Created At', textAlign: 'center' },
+  { id: '5', label: 'View', textAlign: 'center' },
 ];
 
 export const headerTableMobileConversion: IHeaderCell[] = [
-  {id: '1', label: 'Reference', textAlign: 'center'},
-  {id: '2', label: 'Currency', textAlign: 'center'},
-  {id: '3', label: 'Amount', textAlign: 'center'},
-  {id: '5', label: 'View', textAlign: 'center'},
+  { id: '1', label: 'Reference', textAlign: 'center' },
+  { id: '2', label: 'Currency', textAlign: 'center' },
+  { id: '3', label: 'Amount', textAlign: 'center' },
+  { id: '5', label: 'View', textAlign: 'center' },
 ];
 
 export const headerTableWithdrawal: IHeaderCell[] = [
-  {id: '1', label: 'Reference', textAlign: 'center'},
-  {id: '2', label: 'Amount', textAlign: 'center'},
-  {id: '3', label: 'Address', textAlign: 'center'},
-  {id: '4', label: 'Created at', textAlign: 'center'},
-  {id: '5', label: 'Status', textAlign: 'center'},
-  {id: '6', label: 'View', textAlign: 'center'},
+  { id: '1', label: 'Reference', textAlign: 'center' },
+  { id: '2', label: 'Amount', textAlign: 'center' },
+  { id: '3', label: 'Address', textAlign: 'center' },
+  { id: '4', label: 'Created at', textAlign: 'center' },
+  { id: '5', label: 'Status', textAlign: 'center' },
+  { id: '6', label: 'View', textAlign: 'center' },
 ];
 
 export const headerTableMobileWithdrawal: IHeaderCell[] = [
-  {id: '1', label: 'Reference', textAlign: 'center'},
-  {id: '2', label: 'Amount', textAlign: 'center'},
-  {id: '3', label: 'Address', textAlign: 'center'},
-  {id: '4', label: 'View', textAlign: 'center'},
+  { id: '1', label: 'Reference', textAlign: 'center' },
+  { id: '2', label: 'Amount', textAlign: 'center' },
+  { id: '3', label: 'Address', textAlign: 'center' },
+  { id: '4', label: 'View', textAlign: 'center' },
 ];
 
 export const headerTablePayment: IHeaderCell[] = [
-  {id: '1', label: 'Reference', textAlign: 'center'},
-  {id: '2', label: 'Amount', textAlign: 'center'},
-  {id: '4', label: 'Currency', textAlign: 'center'},
-  {id: '3', label: 'Address', textAlign: 'center'},
-  {id: '5', label: 'Created at', textAlign: 'center'},
-  {id: '6', label: 'Status', textAlign: 'center'},
-  {id: '7', label: 'View', textAlign: 'center'},
+  { id: '1', label: 'Reference', textAlign: 'center' },
+  { id: '2', label: 'Amount', textAlign: 'center' },
+  { id: '4', label: 'Currency', textAlign: 'center' },
+  { id: '3', label: 'Address', textAlign: 'center' },
+  { id: '5', label: 'Created at', textAlign: 'center' },
+  { id: '6', label: 'Status', textAlign: 'center' },
+  { id: '7', label: 'View', textAlign: 'center' },
 ];
 
 export const headerTableMobilePayment: IHeaderCell[] = [
-  {id: '1', label: 'Reference', textAlign: 'center'},
-  {id: '2', label: 'Amount', textAlign: 'center'},
-  {id: '3', label: 'Status', textAlign: 'center'},
-  {id: '4', label: 'View', textAlign: 'center'},
+  { id: '1', label: 'Reference', textAlign: 'center' },
+  { id: '2', label: 'Amount', textAlign: 'center' },
+  { id: '3', label: 'Status', textAlign: 'center' },
+  { id: '4', label: 'View', textAlign: 'center' },
 ];
 
 export const typeConversion = [
-  {value: '', label: 'All Type'},
-  {value: '1', label: 'Convert'},
-  {value: '2', label: 'Manual Convert'},
+  { value: '', label: 'All Type' },
+  { value: 'CONVERT', label: 'Convert' },
+  { value: 'MANUAL_CONVERT', label: 'Manual Convert' },
 ];
 
 export const status = [
-  {value: '', label: 'All Status'},
-  {value: '1', label: 'Accepting'},
-  {value: '2', label: 'Pending'},
-  {value: '3', label: 'Confirming'},
-  {value: '4', label: 'Expired'},
-  {value: '5', label: 'Completed'},
-  {value: '6', label: 'Rejected'},
-  {value: '7', label: 'Refunding'},
-  {value: '8', label: 'Refunded'},
-  {value: '9', label: 'Canceled'},
-  {value: '10', label: 'Delayed'},
-  {value: '11', label: 'Underpaid'},
-  {value: '12', label: 'Overpaid'},
-  {value: '13', label: 'Multiple'},
-  {value: '14', label: 'Resolved'},
+  { value: '', label: 'All Status' },
+  { value: 'PENDING', label: 'Pending' },
+  { value: 'CONFIRMING', label: 'Confirming' },
+  { value: 'EXPIRED', label: 'Expired' },
+  { value: 'COMPLETED', label: 'Completed' },
+  { value: 'REJECTED', label: 'Rejected' },
+  { value: 'DELAYED', label: 'Delayed' },
+  { value: 'UNDERPAID', label: 'Underpaid' },
+  { value: 'OVERPAID', label: 'Overpaid' },
+  { value: 'MULTIPLE', label: 'Multiple' },
+];
+
+export const statusConversion = [
+  { value: '', label: 'All Status' },
+  { value: 'APPROVING', label: 'Approving' },
+  { value: 'PENDING', label: 'Pending' },
+  { value: 'COMPLETED', label: 'Completed' },
+  { value: 'DISAPPROVED', label: 'Disapproved' },
+];
+
+export const statusWithdrawal = [
+  { value: '', label: 'All Status' },
+  { value: 'APPROVING', label: 'Approving' },
+  { value: 'PENDING', label: 'Pending' },
+  { value: 'CONFIRMING', label: 'Confirming' },
+  { value: 'COMPLETED', label: 'Completed' },
+  { value: 'DISAPPROVED', label: 'Disapproved' },
 ];
 
 export const typeWithdrawal = [
-  {value: '', label: 'All Type'},
-  {value: '1', label: 'Withdraw'},
-  {value: '2', label: 'Affiliate Withdraw'},
-  {value: '3', label: 'Bank Withdrawal'},
-  {value: '4', label: 'Mass Withdrawal'},
+  { value: '', label: 'All Type' },
+  { value: 'WITHDRAW', label: 'Withdraw' },
+  { value: 'AFFILIATE_WITHDRAW', label: 'Affiliate Withdraw' },
+  { value: 'BANK_WITHDRAWAL', label: 'Bank Withdrawal' },
+  { value: 'MASS_WITHDRAWAL', label: 'Mass Withdrawal' },
 ];
 
 export const typePayment = [
-  {value: '', label: 'All Type'},
-  {value: '1', label: 'Invoice Payment'},
-  {value: '2', label: 'Pos Payment'},
-  {value: '3', label: 'Donation Payment'},
-  {value: '4', label: 'Subscribe Payment'},
-  {value: '5', label: 'Payment'},
+  { value: '', label: 'All Type' },
+  { value: 'INVOICE_PAYMENT', label: 'Invoice Payment' },
+  { value: 'POS_PAYMENT', label: 'Pos Payment' },
+  { value: 'DONATION_PAYMENT', label: 'Donation Payment' },
+  { value: 'SUBSCRIBE_PAYMENT', label: 'Subscribe Payment' },
+  { value: 'PAYMENT', label: 'Payment' },
 ];
 
 export const FixRate = [
-  {value: '', label: 'Fix rate'},
-  {value: 'true', label: 'True'},
-  {value: 'false', label: 'False'},
+  { value: '', label: 'Fix rate' },
+  { value: 'true', label: 'True' },
+  { value: 'false', label: 'False' },
 ];
 
 export const FeePaidByUser = [
-  {value: '', label: 'Fee paid by user'},
-  {value: 'true', label: 'True'},
-  {value: 'false', label: 'False'},
+  { value: '', label: 'Fee paid by user' },
+  { value: 'true', label: 'True' },
+  { value: 'false', label: 'False' },
 ];

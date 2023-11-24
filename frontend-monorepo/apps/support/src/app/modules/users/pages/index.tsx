@@ -1,17 +1,18 @@
-import {ZionBaseCard} from '@new-zion/theme-ui';
+import { ZionBaseCard } from '@new-zion/theme-ui';
 import FilterSection from '../core/components/FilterSection';
 import TableSection from '../core/components/TableSection';
-import {usersApi} from '../core/service';
-import React, {useEffect, useState} from 'react';
-import {IUserList} from '../core/model';
+import { usersApi } from '../core/service';
+import React, { useEffect, useState } from 'react';
+import { IUserList } from '../core/model';
 import Pagination from '@mui/material/Pagination';
 import Stack from '@mui/material/Stack';
 import Box from '@mui/material/Box';
-import {useMutation} from '@tanstack/react-query';
-import {IFilterSession} from '../core/model';
+import { useMutation } from '@tanstack/react-query';
+import { IFilterSession } from '../core/model';
+import Typography from '@mui/material/Typography';
+import { ZionColor } from '@mui/material/styles/createPalette';
 
 const Users = () => {
-
   // ------------------------ variables ------------------------------
 
   const [pageCount, setPageCount] = useState<number>();
@@ -20,7 +21,9 @@ const Users = () => {
     first_name__icontains: '',
     last_name__icontains: '',
     email__icontains: '',
-    status: 0,
+    status: '',
+    date_joined__gt: '',
+    date_joined__lt: '',
   });
   const [totalCount, setTotalCount] = useState(0);
 
@@ -29,7 +32,7 @@ const Users = () => {
     data,
     isLoading: loading,
   } = useMutation(usersApi.useUsersApi, {
-    onSuccess: ({data}) => {
+    onSuccess: ({ data }) => {
       setUserData(data?.results);
       if (data) {
         setPageCount(Math.ceil(data.count / 10));
@@ -46,12 +49,15 @@ const Users = () => {
   ) => {
     const limit = 10;
     const offset = (newPage - 1) * limit;
-    getUsers({limit, offset}, {
-      onSuccess: ({data}) => {
-        setUserData(data?.results);
-        setTotalCount(data.count);
-      },
-    });
+    getUsers(
+      { limit, offset },
+      {
+        onSuccess: ({ data }) => {
+          setUserData(data?.results);
+          setTotalCount(data.count);
+        },
+      }
+    );
     setPage(newPage);
   };
 
@@ -61,16 +67,16 @@ const Users = () => {
   }, []);
 
   // ------------------------ filter --------------------------------
-  const usersFilter = (
-    {
-      limit,
-      offset,
-      firstName,
-      lastName,
-      email,
-      status,
-    }: IFilterSession
-  ) => {
+  const usersFilter = ({
+    limit,
+    offset,
+    firstName,
+    lastName,
+    email,
+    status,
+    dateJoinedGt,
+    dateJoinedLt,
+  }: IFilterSession) => {
     getUsers(
       {
         limit,
@@ -78,43 +84,52 @@ const Users = () => {
         first_name__icontains: firstName,
         last_name__icontains: lastName,
         email__icontains: email,
-        status: status
-      }, {
-        onSuccess: ({data}) => {
+        status: status,
+        date_joined__gt: dateJoinedGt,
+        date_joined__lt: dateJoinedLt,
+      },
+      {
+        onSuccess: ({ data }) => {
           setUserData(data?.results);
-        }
+        },
       }
     );
-  }
+  };
 
   const filterApply = (
     firstName: string,
     lastName: string,
     email: string,
-    status: number,
+    status: string,
+    dateJoinedGt: string,
+    dateJoinedLt: string
   ) => {
-    usersFilter(
-      {
-        limit: 10,
-        offset: 0,
-        firstName,
-        lastName,
-        email,
-        status,
-      }
-    );
+    usersFilter({
+      limit: 10,
+      offset: 0,
+      firstName,
+      lastName,
+      email,
+      status,
+      dateJoinedGt,
+      dateJoinedLt,
+    });
   };
   const updateFilter = (value: {
-    first_name__icontains: string,
-    last_name__icontains: string,
-    email__icontains: string,
-    status: number,
+    first_name__icontains: string;
+    last_name__icontains: string;
+    email__icontains: string;
+    status: string;
+    date_joined__gt: string;
+    date_joined__lt: string;
   }) => {
     setInputValues({
       first_name__icontains: value.first_name__icontains,
       last_name__icontains: value.last_name__icontains,
       email__icontains: value.email__icontains,
       status: value.status,
+      date_joined__gt: value.date_joined__gt,
+      date_joined__lt: value.date_joined__lt,
     });
   };
 
@@ -123,9 +138,11 @@ const Users = () => {
       first_name__icontains: '',
       last_name__icontains: '',
       email__icontains: '',
-      status: 0,
-    })
-    filterApply('', '', '', 0);
+      status: '',
+      date_joined__gt: '',
+      date_joined__lt: '',
+    });
+    filterApply('', '', '', '', '', '');
   };
   // ------------------------ template ------------------------------
   return (
@@ -134,19 +151,33 @@ const Users = () => {
         <FilterSection
           setInputValues={updateFilter}
           inputValues={inputValues}
-          apply={() => filterApply(
-            inputValues.first_name__icontains,
-            inputValues.last_name__icontains,
-            inputValues.email__icontains,
-            inputValues.status,
-          )}
+          apply={() =>
+            filterApply(
+              inputValues.first_name__icontains,
+              inputValues.last_name__icontains,
+              inputValues.email__icontains,
+              inputValues.status,
+              inputValues.date_joined__gt,
+              inputValues.date_joined__lt
+            )
+          }
           isLoading={loading}
           closeFilter={() => {
             closeFilter();
           }}
           totalCount={totalCount}
         />
-        <TableSection list={dataUsers}/>
+        <TableSection list={dataUsers} />
+        {data?.data.count === 0 && !loading && (
+          <Box textAlign="left" padding="0 0 20px 20px">
+            <Typography
+              variant="xMedium"
+              color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+            >
+              No data here yet
+            </Typography>
+          </Box>
+        )}
       </ZionBaseCard>
       {data?.data.count > 0 && !loading && (
         <Stack padding="10px">

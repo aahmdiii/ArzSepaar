@@ -1,14 +1,16 @@
 import Box from '@mui/material/Box';
 import FilterSection from '../core/component/FilterSection';
-import {ZionBaseCard} from '@new-zion/theme-ui';
+import { ZionBaseCard } from '@new-zion/theme-ui';
 import TableSection from '../core/component/TableSection';
-import {useMutation} from '@tanstack/react-query';
-import React, {useEffect, useState} from 'react';
-import {IListWallet} from '../core/model';
+import { useMutation } from '@tanstack/react-query';
+import React, { useEffect, useState } from 'react';
+import { IListWallet } from '../core/model';
 import Stack from '@mui/material/Stack';
 import Pagination from '@mui/material/Pagination';
-import {walletApi} from '../core/service';
-import {IFilterSession} from '../core/model';
+import { walletApi } from '../core/service';
+import { IFilterSession } from '../core/model';
+import Typography from '@mui/material/Typography';
+import { ZionColor } from '@mui/material/styles/createPalette';
 
 const Wallets = () => {
   const [walletsData, setWalletsData] = useState<IListWallet[] | undefined>();
@@ -25,7 +27,7 @@ const Wallets = () => {
   const {
     mutate: getWallets,
     data,
-    isLoading: loading
+    isLoading: loading,
   } = useMutation(walletApi.useWalletsApi);
 
   useEffect(() => {
@@ -35,7 +37,7 @@ const Wallets = () => {
         offset: 0,
       },
       {
-        onSuccess: ({data}) => {
+        onSuccess: ({ data }) => {
           setWalletsData(data?.results);
           if (data) {
             setPageCount(Math.ceil(data.count / 10));
@@ -51,27 +53,27 @@ const Wallets = () => {
   ) => {
     const limit = 10;
     const offset = (newPage - 1) * limit;
-    getWallets({
-      limit: limit,
-      offset: offset,
-    },
-    {
-      onSuccess: ({data}) => {
-        setWalletsData(data?.results);
+    getWallets(
+      {
+        limit: limit,
+        offset: offset,
       },
-    });
+      {
+        onSuccess: ({ data }) => {
+          setWalletsData(data?.results);
+        },
+      }
+    );
     setPage(newPage);
   };
 
-  const walletFilter = (
-    {
-      limit,
-      offset,
-      address,
-      status,
-      shop,
-    }: IFilterSession,
-  ) => {
+  const walletFilter = ({
+    limit,
+    offset,
+    address,
+    status,
+    shop,
+  }: IFilterSession) => {
     getWallets(
       {
         limit,
@@ -79,36 +81,35 @@ const Wallets = () => {
         address__icontains: address,
         status,
         shop,
-      }, {
-        onSuccess: ({data}) => {
+      },
+      {
+        onSuccess: ({ data }) => {
           setWalletsData(data?.results);
           setPageCount(Math.ceil(data.count / 10));
           setTotalCount(data.count);
-        }
-      }
-    );
-  }
-
-  const filterApply = (
-    address: string,
-    status: string,
-    shop: string | null,
-  ) => {
-    walletFilter(
-      {
-        limit: 10,
-        offset: 0,
-        address,
-        status,
-        shop,
+        },
       }
     );
   };
 
-  const updateFilter = (value: {
-    address__icontains: string,
+  const filterApply = (
+    address: string,
     status: string,
-    shop: string | null,
+    shop: string | null
+  ) => {
+    walletFilter({
+      limit: 10,
+      offset: 0,
+      address,
+      status,
+      shop,
+    });
+  };
+
+  const updateFilter = (value: {
+    address__icontains: string;
+    status: string;
+    shop: string | null;
   }) => {
     setInputValues({
       address__icontains: value.address__icontains,
@@ -122,33 +123,46 @@ const Wallets = () => {
       address__icontains: '',
       status: '',
       shop: '',
-    })
+    });
     filterApply('', '', '');
   };
 
   useEffect(() => {
-    filterApply('', '', shop)
+    filterApply('', '', shop);
   }, [shop]);
   return (
     <Box>
-      <ZionBaseCard
-        title="Wallets"
-      >
+      <ZionBaseCard title="Wallets">
         <FilterSection
           setInputValues={updateFilter}
           inputValues={inputValues}
-          apply={() => filterApply(
-            inputValues.address__icontains,
-            inputValues.status,
-            inputValues.shop,
-          )}
+          apply={() =>
+            filterApply(
+              inputValues.address__icontains,
+              inputValues.status,
+              inputValues.shop
+            )
+          }
           isLoading={loading}
           closeFilter={() => {
             closeFilter();
           }}
           totalCount={totalCount}
         />
-        <TableSection listWallet={walletsData} setWalletsData={setWalletsData}/>
+        <TableSection
+          listWallet={walletsData}
+          setWalletsData={setWalletsData}
+        />
+        {data?.data.count === 0 && !loading && (
+          <Box textAlign="left" padding="0 0 20px 20px">
+            <Typography
+              variant="xMedium"
+              color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+            >
+              No data here yet
+            </Typography>
+          </Box>
+        )}
       </ZionBaseCard>
       {data?.data.count > 0 && !loading && (
         <Stack padding="10px">
@@ -163,6 +177,6 @@ const Wallets = () => {
       )}
     </Box>
   );
-}
+};
 
 export default Wallets;

@@ -1,17 +1,28 @@
-import {FC} from 'react';
-import {FilterContainer, ZionSelect} from '@new-zion/theme-ui';
-import Grid from '@mui/material/Grid'
+import React, { FC, useState } from 'react';
+import {
+  DateInput,
+  DatePicker,
+  FilterContainer,
+  ZionSelect,
+} from '@new-zion/theme-ui';
+import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
-import {IFilterPayment, IGridSection} from '../../../../core/model';
-import {FeePaidByUser, FixRate, status, typePayment} from '../../../../core/constant';
+import { IFilterPayment, IGridSection } from '../../../../core/model';
+import {
+  FeePaidByUser,
+  FixRate,
+  status,
+  typePayment,
+} from '../../../../core/constant';
+import moment from 'moment/moment';
 
-export const GridSection: FC<IGridSection> = ({children}) => {
+export const GridSection: FC<IGridSection> = ({ children }) => {
   return (
     <Grid item xs={12} xl={3.5}>
       {children}
     </Grid>
   );
-}
+};
 
 const FilterSection: FC<IFilterPayment> = ({
   closeFilter,
@@ -22,7 +33,31 @@ const FilterSection: FC<IFilterPayment> = ({
   apply,
 }) => {
   const handleInputChange = (field: string, value: string | number) => {
-    setInputValues({...inputValues, [field]: value});
+    setInputValues({ ...inputValues, [field]: value });
+  };
+
+  const [datePickerState, setDatePickerState] = useState([
+    {
+      startDate: new Date(moment().startOf('month').toLocaleString()),
+      key: 'selection',
+      endDate: new Date(),
+    },
+  ]);
+  const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
+
+  const acceptedDatePicker = () => {
+    setInputValues({
+      ...inputValues,
+      created_at__gt: moment
+        .utc(datePickerState[0].startDate)
+        .startOf('day')
+        .toISOString(),
+      created_at__lt: moment
+        .utc(datePickerState[0].endDate)
+        .endOf('day')
+        .toISOString(),
+    });
+    setIsDatePickerOpen(false);
   };
   return (
     <FilterContainer
@@ -37,21 +72,30 @@ const FilterSection: FC<IFilterPayment> = ({
           <TextField
             placeholder="Reference"
             value={inputValues.reference__icontains}
-            onChange={(e) => handleInputChange('reference__icontains', e.target.value)}
+            onChange={(e) =>
+              handleInputChange('reference__icontains', e.target.value)
+            }
           />
         </GridSection>
         <GridSection>
           <TextField
             placeholder="Order ID"
             value={inputValues.order_id__icontains}
-            onChange={(e) => handleInputChange('order_id__icontains', e.target.value)}
+            onChange={(e) =>
+              handleInputChange('order_id__icontains', e.target.value)
+            }
           />
         </GridSection>
         <GridSection>
           <TextField
             placeholder="Transaction hash"
             value={inputValues.transactions__transaction_hash__icontains}
-            onChange={(e) => handleInputChange('transactions__transaction_hash__icontains', e.target.value)}
+            onChange={(e) =>
+              handleInputChange(
+                'transactions__transaction_hash__icontains',
+                e.target.value
+              )
+            }
           />
         </GridSection>
         <GridSection>
@@ -82,9 +126,25 @@ const FilterSection: FC<IFilterPayment> = ({
             callback={(e) => handleInputChange('fee_paid_by_user', e)}
           />
         </GridSection>
+        <Grid item xs={3}>
+          <DateInput
+            state={datePickerState}
+            isAllTime={false}
+            setShow={() => setIsDatePickerOpen(true)}
+          />
+          <DatePicker
+            isOpen={isDatePickerOpen}
+            setModalOpen={setIsDatePickerOpen}
+            state={datePickerState}
+            setState={setDatePickerState}
+            hasDateRange={true}
+            hasDatePicker={true}
+            onAccept={acceptedDatePicker}
+          />
+        </Grid>
       </Grid>
     </FilterContainer>
   );
-}
+};
 
 export default FilterSection;

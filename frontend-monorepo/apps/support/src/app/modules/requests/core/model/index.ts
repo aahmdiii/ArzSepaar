@@ -1,164 +1,185 @@
-import {ReactNode} from 'react';
+import { ReactNode } from 'react';
 
 export interface IListTabsItem {
-  label: string,
-  value: string,
-  isDisable: boolean,
+  label: string;
+  value: string;
+  isDisable: boolean;
 }
 
 export interface IGridSection {
-  children: ReactNode,
+  children: ReactNode;
 }
 
 export interface IConversion {
-  reference: string,
-  amount: number,
-  currency: string,
-  converted_amount: number,
-  commission: number,
-  type: number,
-  created_at: string
-  status: string,
-  id: string,
+  reference: string;
+  amount: number;
+  currency: string;
+  converted_amount: number;
+  commission: number;
+  type: number;
+  created_at: string;
+  status: string;
+  id: string;
 }
 
 export interface IListWithdrawal {
-  reference: string,
-  amount: number,
-  address: string,
-  created_at: string,
-  status: string,
-  id: string,
+  reference: string;
+  amount: number;
+  address: string;
+  created_at: string;
+  status: string;
+  id: string;
 }
 
 export interface IGridSection {
-  children: ReactNode,
+  children: ReactNode;
 }
 
 export interface IListPayment {
-  reference: string,
-  amount: string,
-  address: string,
-  currency: string,
-  created_at: string,
-  status: string,
-  id: string,
+  reference: string;
+  amount: string;
+  address: string;
+  currency: string;
+  created_at: string;
+  status: string;
+  id: string;
 }
 
 export interface IApiConversion {
-  id: string
-  params?: {
-    limit?: number,
-    offset?: number,
-    type?: string,
-    status?: string,
-  }
+  limit?: number;
+  offset?: number;
+  type?: string;
+  status?: string;
+  created_at__gt?: string;
+  created_at__lt?: string;
 }
 
 export interface IFilterSectionConversion {
-  limit?: number,
-  offset?: number,
-  type?: string,
-  status?: string,
+  limit?: number;
+  offset?: number;
+  type?: string;
+  status?: string;
+  createdAtGt?: string;
+  createdAtLt?: string;
 }
 
 export interface IFilterSectionPayment {
-  limit?: number,
-  offset?: number,
-  type?: string,
-  status?: string,
-  feePaidByUser?: string,
-  fixesRate?: string,
-  orderId?: string,
-  reference?: string,
-  transactionHash?: string,
+  limit?: number;
+  offset?: number;
+  type?: string;
+  status?: string;
+  feePaidByUser?: string;
+  fixesRate?: string;
+  orderId?: string;
+  reference?: string;
+  transactionHash?: string;
+  createdAtGt?: string;
+  createdAtLt?: string;
 }
 
 export interface IFilterSectionWithdrawal {
-  limit?: number,
-  offset?: number,
-  address?: string,
-  reference?: string,
-  type?: string,
-  status?: string,
+  limit?: number;
+  offset?: number;
+  address?: string;
+  reference?: string;
+  type?: string;
+  status?: string;
+  createdAtGt: string;
+  createdAtLt: string;
 }
 
 export interface APIWithdrawal {
-  limit?: number,
-  offset?: number,
-  address__icontains?: string,
-  reference__icontains?: string,
-  type?: string,
-  status?: string,
+  limit?: number;
+  offset?: number;
+  address__icontains?: string;
+  reference__icontains?: string;
+  type?: string;
+  status?: string;
+  created_at__gt?: string;
+  created_at__lt?: string;
 }
 
 export interface APIPayment {
-  limit?: number,
-  offset?: number,
-  fee_paid_by_user?: string,
-  reference__icontains?: string,
-  type?: string,
-  status?: string,
-  fixed_rate?: string,
-  order_id__icontains?: string,
-  transactions__transaction_hash__icontains?: string,
+  limit?: number;
+  offset?: number;
+  fee_paid_by_user?: string;
+  reference__icontains?: string;
+  type?: string;
+  status?: string;
+  fixed_rate?: string;
+  order_id__icontains?: string;
+  transactions__transaction_hash__icontains?: string;
+  created_at__gt?: string;
+  created_at__lt?: string;
 }
 
 export interface IFilterConversion {
   setInputValues: (values: {
-    type: string,
-    status: string,
-  }) => void,
+    type: string;
+    status: string;
+    created_at__gt: string;
+    created_at__lt: string;
+  }) => void;
   inputValues: {
-    type: string,
-    status: string,
-  }
-  apply: () => void,
-  isLoading: boolean,
-  totalCount: number,
-  closeFilter: () => void,
+    type: string;
+    status: string;
+    created_at__gt: string;
+    created_at__lt: string;
+  };
+  apply: () => void;
+  isLoading: boolean;
+  totalCount: number;
+  closeFilter: () => void;
 }
 
 export interface IFilterPayment {
   setInputValues: (values: {
-    fee_paid_by_user: string,
-    fixed_rate: string,
-    status: string,
-    order_id__icontains: string,
-    reference__icontains: string,
-    type: string,
-    transactions__transaction_hash__icontains: string,
-  }) => void,
+    fee_paid_by_user: string;
+    fixed_rate: string;
+    status: string;
+    order_id__icontains: string;
+    reference__icontains: string;
+    type: string;
+    transactions__transaction_hash__icontains: string;
+    created_at__gt: string;
+    created_at__lt: string;
+  }) => void;
   inputValues: {
-    fee_paid_by_user: string,
-    fixed_rate: string,
-    status: string,
-    order_id__icontains: string,
-    reference__icontains: string,
-    type: string,
-    transactions__transaction_hash__icontains: string,
-  }
-  apply: () => void,
-  isLoading: boolean,
-  totalCount: number,
-  closeFilter: () => void,
+    fee_paid_by_user: string;
+    fixed_rate: string;
+    status: string;
+    order_id__icontains: string;
+    reference__icontains: string;
+    type: string;
+    transactions__transaction_hash__icontains: string;
+    created_at__gt: string;
+    created_at__lt: string;
+  };
+  apply: () => void;
+  isLoading: boolean;
+  totalCount: number;
+  closeFilter: () => void;
 }
 
 export interface IFilterWithdrawal {
   setInputValues: (values: {
-    address__icontains: string,
-    reference__icontains: string,
-    type: string,
-    status: string,
-  }) => void,
+    address__icontains: string;
+    reference__icontains: string;
+    type: string;
+    status: string;
+    created_at__gt: string;
+    created_at__lt: string;
+  }) => void;
   inputValues: {
-    address__icontains: string,
-    reference__icontains: string,
-    type: string,
-    status: string,
-  }
-  apply: () => void,
-  isLoading: boolean,
-  totalCount: number,
-  closeFilter: () => void,
+    address__icontains: string;
+    reference__icontains: string;
+    type: string;
+    status: string;
+    created_at__gt: string;
+    created_at__lt: string;
+  };
+  apply: () => void;
+  isLoading: boolean;
+  totalCount: number;
+  closeFilter: () => void;
 }

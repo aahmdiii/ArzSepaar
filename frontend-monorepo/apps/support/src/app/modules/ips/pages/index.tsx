@@ -1,15 +1,16 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import Box from '@mui/material/Box';
 import FilterSection from '../core/component/FilterSection';
-import {ZionBaseCard} from '@new-zion/theme-ui';
+import { ZionBaseCard } from '@new-zion/theme-ui';
 import TableSection from '../core/component/TableSection';
-import {IListIPs} from '../core/model';
-import {useMutation} from '@tanstack/react-query';
+import { IListIPs } from '../core/model';
+import { useMutation } from '@tanstack/react-query';
 import Stack from '@mui/material/Stack';
 import Pagination from '@mui/material/Pagination';
-import {ipsApi} from '../core/service';
-import {IFilterSession} from '../core/model';
-import {toast} from 'react-toastify';
+import { ipsApi } from '../core/service';
+import { IFilterSession } from '../core/model';
+import Typography from '@mui/material/Typography';
+import { ZionColor } from '@mui/material/styles/createPalette';
 
 const Ips = () => {
   const [ipsData, setIpsData] = useState<IListIPs[] | undefined>();
@@ -36,7 +37,7 @@ const Ips = () => {
         offset: 0,
       },
       {
-        onSuccess: ({data}) => {
+        onSuccess: ({ data }) => {
           setIpsData(data?.results);
           if (data) {
             setPageCount(Math.ceil(data.count / 10));
@@ -47,15 +48,13 @@ const Ips = () => {
     );
   }, []);
 
-  const ipFilter = (
-    {
-      limit,
-      offset,
-      address,
-      status,
-      shop,
-    }: IFilterSession
-  ) => {
+  const ipFilter = ({
+    limit,
+    offset,
+    address,
+    status,
+    shop,
+  }: IFilterSession) => {
     getIps(
       {
         limit,
@@ -63,39 +62,38 @@ const Ips = () => {
         address__icontains: address,
         status,
         shop,
-      }, {
-        onSuccess: ({data}) => {
+      },
+      {
+        onSuccess: ({ data }) => {
           setIpsData(data?.results);
           setPageCount(Math.ceil(data.count / 10));
           setTotalCount(data.count);
-        }
+        },
       }
     );
-  }
+  };
 
   const filterApply = (
     address: string,
     status: string,
-    shop: string | null,
+    shop: string | null
   ) => {
-    ipFilter(
-      {
-        limit: 10,
-        offset: 0,
-        address,
-        status,
-        shop,
-      }
-    );
+    ipFilter({
+      limit: 10,
+      offset: 0,
+      address,
+      status,
+      shop,
+    });
   };
 
   useEffect(() => {
     filterApply('', '', shop);
   }, [shop]);
   const updateFilter = (value: {
-    address__icontains: string,
-    status: string,
-    shop: string | null,
+    address__icontains: string;
+    status: string;
+    shop: string | null;
   }) => {
     setInputValues({
       address__icontains: value.address__icontains,
@@ -109,7 +107,7 @@ const Ips = () => {
       address__icontains: '',
       status: '',
       shop: '',
-    })
+    });
     filterApply('', '', '');
   };
   const handleChangePage = (
@@ -118,38 +116,50 @@ const Ips = () => {
   ) => {
     const limit = 10;
     const offset = (newPage - 1) * limit;
-    getIps({
-      limit: limit,
-      offset: offset,
-    },
-    {
-      onSuccess: ({data}) => {
-        setIpsData(data?.results);
+    getIps(
+      {
+        limit: limit,
+        offset: offset,
       },
-    });
+      {
+        onSuccess: ({ data }) => {
+          setIpsData(data?.results);
+        },
+      }
+    );
     setPage(newPage);
   };
 
   return (
     <Box>
-      <ZionBaseCard
-        title="IPs"
-      >
+      <ZionBaseCard title="IPs">
         <FilterSection
           setInputValues={updateFilter}
           inputValues={inputValues}
-          apply={() => filterApply(
-            inputValues.address__icontains,
-            inputValues.status,
-            inputValues.shop,
-          )}
+          apply={() =>
+            filterApply(
+              inputValues.address__icontains,
+              inputValues.status,
+              inputValues.shop
+            )
+          }
           isLoading={loading}
           closeFilter={() => {
             closeFilter();
           }}
           totalCount={totalCount}
         />
-        <TableSection listIPs={ipsData} setIpsData={setIpsData}/>
+        <TableSection listIPs={ipsData} setIpsData={setIpsData} />
+        {data?.data.count === 0 && !loading && (
+          <Box textAlign="left" padding="0 0 20px 20px">
+            <Typography
+              variant="xMedium"
+              color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+            >
+              No data here yet
+            </Typography>
+          </Box>
+        )}
       </ZionBaseCard>
       {data?.data.count > 0 && !loading && (
         <Stack padding="10px">
@@ -164,6 +174,6 @@ const Ips = () => {
       )}
     </Box>
   );
-}
+};
 
 export default Ips;

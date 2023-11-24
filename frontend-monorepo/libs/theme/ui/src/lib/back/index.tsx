@@ -1,8 +1,8 @@
-import {FC} from 'react';
+import { FC } from 'react';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
-import {useNavigate} from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 // @ts-ignore
 import ArrowLeft from '@new-zion/assets/svg/arrow-left.svg';
@@ -11,18 +11,18 @@ interface ILink {
   link: number;
 }
 
-const Back: FC<ILink> = ({link}) => {
+const Back: FC<ILink> = ({ link }) => {
   const navigate = useNavigate();
 
   return (
     <Box display="flex" alignItems="center" marginBottom="15px">
       <Button
-        sx={{margin: 0}}
+        sx={{ margin: 0 }}
         variant="text"
-        size="medium"
+        size="large"
         onClick={() => navigate(link)}
       >
-        <ArrowLeft/>
+        <ArrowLeft />
         <Typography variant="mediumSemiBold">back</Typography>
       </Button>
     </Box>

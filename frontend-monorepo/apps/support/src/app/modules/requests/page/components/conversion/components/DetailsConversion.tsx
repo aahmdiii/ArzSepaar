@@ -1,13 +1,15 @@
-import {useEffect, useState} from 'react';
-import {useLocation} from 'react-router-dom';
-import {useMutation} from '@tanstack/react-query';
+import React, { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { useMutation } from '@tanstack/react-query';
 import moment from 'moment';
 import Box from '@mui/material/Box';
-import {Back, ZionBaseCard} from '@new-zion/theme-ui';
-import {requestApi} from '../../../../core/service';
+import { Back, ZionBaseCard, ZionDrawer, ZionModal } from '@new-zion/theme-ui';
+import { requestApi } from '../../../../core/service';
 import LabelValue from '../../../../../../../core/components/label-value';
 import Button from '@mui/material/Button';
-import {toast} from 'react-toastify';
+import { toast } from 'react-toastify';
+import TextField from '@mui/material/TextField';
+import Typography from '@mui/material/Typography';
 
 const DetailsConversion = () => {
   const [dataConversion, setDataConversion] = useState({
@@ -22,14 +24,15 @@ const DetailsConversion = () => {
     created_at: '',
   });
   const location = useLocation();
-  const {mutate: getConversion} = useMutation(requestApi.useConversionWithId);
+  const { mutate: getConversion } = useMutation(requestApi.useConversionWithId);
 
   const id = location.pathname.split('/')[3];
+  const navigate = useNavigate();
   useEffect(() => {
     getConversion(
-      {id},
+      { id },
       {
-        onSuccess: ({data}) => {
+        onSuccess: ({ data }) => {
           const listConversion = {
             reference: '',
             amount: '',
@@ -61,47 +64,130 @@ const DetailsConversion = () => {
   }, []);
 
   const title: Record<string, string> = {
-    'reference': 'reference',
-    'amount': 'amount',
-    'currency': 'currency',
-    'converted_amount': 'converted amount',
-    'destination_currency': 'destination currency',
-    'commission': 'commission',
-    'type': 'type',
-    'status': 'status',
-    'created_at': 'created at',
-  }
+    reference: 'reference',
+    amount: 'amount',
+    currency: 'currency',
+    converted_amount: 'converted amount',
+    destination_currency: 'destination currency',
+    commission: 'commission',
+    type: 'type',
+    status: 'status',
+    created_at: 'created at',
+  };
 
-  const {mutate: postAccept} = useMutation(requestApi.useAcceptConversion);
-
+  const { mutate: postAccept } = useMutation(requestApi.useAcceptConversion);
+  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [postData, setPostData] = useState<any>({
+    address: '',
+    private_key: '',
+  });
   const accept = () => {
-    postAccept({id}, {
-      onSuccess: ({data}) => {
-        toast.success('Accept conversion successfully');
-        getConversion({id}, {
-          onSuccess: ({data}) => {
-            setDataConversion(data?.results)
-          }
-        })
+    postAccept(
+      { id: id, body: postData },
+      {
+        onSuccess: ({ data }) => {
+          toast.success('Accept conversion successfully');
+          getConversion(
+            { id },
+            {
+              onSuccess: ({ data }) => {
+                setDataConversion(data?.results);
+                navigate('/requests/conversions');
+              },
+            }
+          );
+        },
       }
-    })
-  }
+    );
+  };
+
+  const conversionDataChange = (name: string, value: string | number) => {
+    setPostData((prevData: any) => ({
+      ...prevData,
+      [name]: value,
+    }));
+  };
   return (
     <Box>
-      <Back link={-1}/>
+      <Back link={-1} />
       <ZionBaseCard title="Conversions" titleSize="largeBold">
         <Box padding="20px">
           {Object.keys(title).map((key) => {
             return (
-              <LabelValue key={key} label={title[key]} value={dataConversion[key as keyof typeof dataConversion]}/>
-            )
-          }
-          )}
-          <Button variant="contained" size="small" onClick={() => accept()}>
+              <LabelValue
+                key={key}
+                label={title[key]}
+                value={dataConversion[key as keyof typeof dataConversion]}
+              />
+            );
+          })}
+          <Button
+            variant="contained"
+            size="small"
+            onClick={() => setIsOpen(true)}
+          >
             Accept
           </Button>
         </Box>
       </ZionBaseCard>
+      <ZionModal
+        setIsOpen={setIsOpen}
+        isOpen={isOpen}
+        title="Approve conversion"
+        minWidth="400px"
+      >
+        <Box mt="10px">
+          <Box>
+            <TextField
+              placeholder="address"
+              value={postData.address}
+              onChange={(event) =>
+                conversionDataChange('address', event.target.value)
+              }
+            />
+          </Box>
+          <Box mt="10px">
+            <TextField
+              placeholder="private key"
+              value={postData.private_key}
+              onChange={(event) =>
+                conversionDataChange('private_key', event.target.value)
+              }
+            />
+          </Box>
+          <Button variant="contained" onClick={() => accept()}>
+            submit
+          </Button>
+        </Box>
+      </ZionModal>
+      <ZionDrawer setOpen={setIsOpen} open={isOpen} drawerPosition="bottom">
+        <Box mt="10px" padding="30px">
+          <Box mb={1}>
+            <Typography variant="xLarge">Approve withdrawal</Typography>
+          </Box>
+          <Box>
+            <TextField
+              placeholder="address"
+              value={postData.address}
+              onChange={(event) =>
+                conversionDataChange('address', event.target.value)
+              }
+            />
+          </Box>
+          <Box mt="10px">
+            <TextField
+              placeholder="private key"
+              value={postData.private_key}
+              onChange={(event) =>
+                conversionDataChange('private_key', event.target.value)
+              }
+            />
+          </Box>
+          <Button variant="contained" onClick={() => accept()}>
+            submit
+          </Button>
+        </Box>
+      </ZionDrawer>
     </Box>
   );
 };
