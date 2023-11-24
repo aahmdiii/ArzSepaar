@@ -13,7 +13,6 @@ from rest_framework.mixins import (
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
-from rest_framework.serializers import ValidationError
 from rest_framework.status import (
     HTTP_200_OK,
 )
@@ -23,7 +22,9 @@ from rest_framework.viewsets import (
 )
 
 from backend.srvs.gateway.core.exceptions import (
+    ConversionInvalidType,
     EmptyPayment,
+    WithdrawalInvalidType,
 )
 from backend.srvs.gateway.core.models import (
     Conversion,
@@ -651,8 +652,12 @@ class WithdrawalViewSet(ReadOnlyModelViewSet):
     def accept_withdraw(self, request: Request, pk=None) -> Response:
         withdraw: Withdrawal = get_object_or_404(self.get_queryset(), pk=pk)
 
-        if withdraw.type != Withdrawal.Type.WITHDRAW:
-            raise ValidationError("Withdrawal type is invalid!")
+        if withdraw.type not in (
+            Withdrawal.Type.WITHDRAW,
+            Withdrawal.Type.AFFILIATE_WITHDRAW,
+            Withdrawal.Type.MASS_WITHDRAWAL,
+        ):
+            raise WithdrawalInvalidType
 
         serializer = AcceptWithdrawalSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -728,13 +733,13 @@ class ConversionViewSet(ReadOnlyModelViewSet):
     def accept(self, request: Request, pk=None) -> Response:
         conversion = self.get_object()
         if conversion.type != Conversion.Type.MANUAL_CONVERT:
-            raise ValidationError("Conversion type is invalid!")
+            raise ConversionInvalidType
 
         serializer = AcceptConversionSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
 
-        conversion.accept(
+        conversion.approve(
             hot_wallet_address=validated_data["address"],
             hot_wallet_pk=validated_data["private_key"],
         )

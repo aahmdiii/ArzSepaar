@@ -116,6 +116,18 @@ class WithdrawalNotFound(APIException):
     default_code = "withdrawal_not_found"
 
 
+class WithdrawalInvalidType(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "Invalid type of withdrawal"
+    default_code = "withdrawal_invalid_type"
+
+
+class ConversionInvalidType(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "Invalid type of conversion"
+    default_code = "conversion_invalid_type"
+
+
 class TransferToBinanceNotFound(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "transfer to binance not found"
