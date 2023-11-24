@@ -1,10 +1,14 @@
-import {IListTabsItem} from '@merchant/core/models';
-import {IHeaderCell} from '@merchant/core/models/TableModel';
-import {IColorStatus, ITitlesOrderTransactionModal} from '@merchant/app/modules/transactions/core/model';
+import { IListTabsItem } from '@merchant/core/models';
+import { IHeaderCell } from '@merchant/core/models/TableModel';
+import {
+  IColorStatus,
+  ITitlesOrderTransactionModal,
+} from '@merchant/app/modules/transactions/core/model';
 import successIcon from '@new-zion/assets/png/check-mark.png';
 import pendingIcon from '@new-zion/assets/png/pending-mark.png';
 import expiredIcon from '@new-zion/assets/png/uncheck-mark.png';
-export const listTabsItemTransactions:IListTabsItem[] = [
+
+export const listTabsItemTransactions: IListTabsItem[] = [
   {
     label: 'Payments',
     value: 'payments',
@@ -19,124 +23,122 @@ export const listTabsItemTransactions:IListTabsItem[] = [
     label: 'Withdrawals',
     value: 'withdrawals',
     isDisable: false,
-  }
+  },
 ];
 
 export const paymentsTransactionsStatus = [
   {
     label: 'All status',
-    value: ''
+    value: '',
   },
   {
     label: 'Accepting',
-    value: '1'
+    value: '1',
   },
   {
     label: 'Pending',
-    value: '2'
+    value: '2',
   },
   {
     label: 'Confirming',
-    value: '3'
+    value: '3',
   },
   {
     label: 'Expired',
-    value: '4'
+    value: '4',
   },
   {
     label: 'Completed',
-    value: '5'
+    value: '5',
   },
   {
     label: 'Rejected',
-    value: '6'
+    value: '6',
   },
   {
     label: 'Refunding',
-    value: '7'
+    value: '7',
   },
   {
     label: 'Refunded',
-    value: '8'
+    value: '8',
   },
   {
     label: 'Canceled',
-    value: '9'
+    value: '9',
   },
   {
     label: 'Delayed',
-    value: '10'
+    value: '10',
   },
   {
     label: 'Underpaid',
-    value: '11'
+    value: '11',
   },
   {
     label: 'Overpaid',
-    value: '12'
+    value: '12',
   },
   {
     label: 'Multiple',
-    value: '13'
+    value: '13',
   },
   {
     label: 'Resolved',
-    value: '14'
+    value: '14',
   },
 ];
 
 export const conversionsTransactionStatus = [
   {
     label: 'All status',
-    value: ''
+    value: '',
   },
   {
     label: 'Accepting',
-    value: '1'
+    value: '1',
   },
   {
     label: 'Pending',
-    value: '2'
+    value: '2',
   },
   {
     label: 'Confirming',
-    value: '3'
+    value: '3',
   },
   {
     label: 'Completed',
-    value: '5'
-  }
+    value: '5',
+  },
 ];
 
 export const paymentsTransactionsFixedRate = [
   {
     label: 'Fixed Rate',
-    value: ''
+    value: '',
   },
   {
     label: 'True',
-    value: 'true'
+    value: 'true',
   },
   {
     label: 'False',
-    value: 'false'
-  }
-
+    value: 'false',
+  },
 ];
 
 export const paymentsTransactionsCurrency = [
   {
     label: 'BTC',
-    value: '1'
+    value: '1',
   },
   {
     label: 'TRX',
-    value: '2'
-  }
-
+    value: '2',
+  },
 ];
 
-export const paymentsListHeaderTable:IHeaderCell[] = [
+export const paymentsListHeaderTable: IHeaderCell[] = [
   {
     id: '1',
     label: 'Reference',
@@ -174,21 +176,21 @@ export const paymentsListHeaderTable:IHeaderCell[] = [
   },
 ];
 
-export const paymentsListHeaderTableMobile:IHeaderCell[] = [
+export const paymentsListHeaderTableMobile: IHeaderCell[] = [
   { id: 'reference', label: 'reference', textAlign: 'center' },
   { id: 'amount', label: 'Payment Amount', textAlign: 'center' },
   { id: 'status', label: 'Status', textAlign: 'center' },
   { id: 'Created_at', label: 'Created At', textAlign: 'center' },
   { id: 'action', label: 'Action', textAlign: 'center' },
 ];
-export const paymentsListHeaderTableMiniMobile:IHeaderCell[] = [
+export const paymentsListHeaderTableMiniMobile: IHeaderCell[] = [
   { id: 'reference', label: 'Reference', textAlign: 'center' },
   { id: 'amount', label: 'Payment Amount', textAlign: 'center' },
   { id: 'status', label: 'Status', textAlign: 'center' },
   { id: 'action', label: 'Action', textAlign: 'center' },
 ];
 
-export const conversionsListHeaderTable:IHeaderCell[] = [
+export const conversionsListHeaderTable: IHeaderCell[] = [
   {
     id: '1',
     label: 'Reference',
@@ -220,7 +222,7 @@ export const conversionsListHeaderTable:IHeaderCell[] = [
     textAlign: 'center',
   },
 ];
-export const conversionsListHeaderTableMobile:IHeaderCell[] = [
+export const conversionsListHeaderTableMobile: IHeaderCell[] = [
   {
     id: 'amountTO',
     label: 'Amount to',
@@ -238,7 +240,7 @@ export const conversionsListHeaderTableMobile:IHeaderCell[] = [
   },
 ];
 
-export const withdrawalsListHeaderTable:IHeaderCell[] = [
+export const withdrawalsListHeaderTable: IHeaderCell[] = [
   {
     id: '1',
     label: 'Reference',
@@ -270,7 +272,7 @@ export const withdrawalsListHeaderTable:IHeaderCell[] = [
     textAlign: 'center',
   },
 ];
-export const withdrawalsListHeaderTableMobile:IHeaderCell[] = [
+export const withdrawalsListHeaderTableMobile: IHeaderCell[] = [
   {
     id: 'amount',
     label: 'Amount',
@@ -293,6 +295,7 @@ export const fieldOrderTransactionModal = [
   'invoice_amount',
   'rate',
   'reference',
+  'status',
   'invoice_order_id',
   'invoice_description',
   'fee',
@@ -309,7 +312,7 @@ export const fieldOrderTransactionModal = [
   'commission_paid_by_user',
 ];
 
-export const titlesOrderTransactionModal:ITitlesOrderTransactionModal = {
+export const titlesOrderTransactionModal: ITitlesOrderTransactionModal = {
   amount: 'Pay price',
   created_at: 'Created at',
   modified_at: 'Updated at',
@@ -329,13 +332,13 @@ export const titlesOrderTransactionModal:ITitlesOrderTransactionModal = {
   reference: 'Payment reference',
   invoice_currency: 'Order Descriptions',
   invoice_amount: 'Oiginal price',
-  invoice_status: 'Status',
+  status: 'Status',
 };
 
 export const feePaidByUser = [
   {
     label: 'Fee paid by user',
-    value: ''
+    value: '',
   },
   {
     label: 'True',
@@ -343,19 +346,19 @@ export const feePaidByUser = [
   },
   {
     label: 'False',
-    value: 'false'
-  }
+    value: 'false',
+  },
 ];
 
 export const statusConversions = [
   {
     label: 'All status',
-    value: ''
+    value: '',
   },
   {
     label: 'Accepting',
-    value: ''
-  }
+    value: '',
+  },
 ];
 
 export const colorStatus: IColorStatus = {
@@ -374,7 +377,7 @@ export const colorStatus: IColorStatus = {
   processing: '#FBC132',
   confirming: '#FBC132',
   multiple: '#FBC132',
-}
+};
 
 export const iconStatus: IColorStatus = {
   accepting: successIcon,
@@ -389,4 +392,4 @@ export const iconStatus: IColorStatus = {
   underpaid: pendingIcon,
   processing: pendingIcon,
   confirming: pendingIcon,
-}
+};
