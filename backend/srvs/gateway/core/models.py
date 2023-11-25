@@ -99,6 +99,7 @@ from backend.srvs.gateway.core.exceptions import (
 from backend.srvs.gateway.core.settings import (
     BINANCE_API_URL,
     BINANCE_QUEUE,
+    CHECKOUT_SUBSCRIPTION_URL,
     CRYPTO_DECIMAL_PLACES,
     CRYPTO_MAX_DIGITS,
     INVOICE_EXPIRATION,
@@ -223,7 +224,7 @@ class ReferralLinkManager(Manager):
 class SubscriptionCustomerManager(Manager):
 
     def send_emails(self):
-        subscription_customers: list[SubscriptionCustomer] = (
+        subscription_customers: QuerySet[SubscriptionCustomer] = (
             self.get_queryset()
             .filter(
                 Q(is_deleted=False)
@@ -258,7 +259,7 @@ class SubscriptionCustomerManager(Manager):
                 "merchant/invite_subscription_customer_email.html",
                 {
                     "shop": subscription_customer.subscription.shop.name,
-                    "link": f"https://zion.ae/subs/{subscription_customer.pk}/",
+                    "link": f"{CHECKOUT_SUBSCRIPTION_URL}{subscription_customer.pk}/",
                 },
             )
             send_mail(

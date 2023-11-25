@@ -141,7 +141,7 @@ class SubscriptionCustomerViewSet(ModelViewSet):
         serializer_class=EmptySerializer,
         url_path="send-email",
     )
-    def send_enmail(self, request: Request) -> Response:
+    def send_email(self, request: Request) -> Response:
         _ = request
         del request
 

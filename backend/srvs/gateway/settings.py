@@ -293,6 +293,7 @@ API = {
         "https://api.livecoinwatch.com/",
     ),
     "LIVE_COIN_WATCH_API_KEY": env.str("LIVE_COIN_WATCH_API_KEY"),
+    "CHECKOUT_SUBSCRIPTION_URL": env.str("CHECKOUT_SUBSCRIPTION_URL"),
 }
 
 AUTH = {

@@ -184,6 +184,7 @@ services:
       - STATIC_URL=${STATIC_URL}
       - LOGIN_URL=${LOGIN_URL}
       - GATEWAY_TYPE=PRIVATE
+      - CHECKOUT_SUBSCRIPTION_URL=${CHECKOUT_SUBSCRIPTION_URL}
   gateway-public:
     <<: *gateway
     ports:
@@ -227,6 +228,7 @@ services:
       - STATIC_URL=${STATIC_URL}
       - LOGIN_URL=${LOGIN_URL}
       - GATEWAY_TYPE=PUBLIC
+      - CHECKOUT_SUBSCRIPTION_URL=${CHECKOUT_SUBSCRIPTION_URL}
   gateway-merchant:
     <<: *gateway
     ports:
@@ -272,6 +274,7 @@ services:
       - GATEWAY_TYPE=MERCHANT
       - IP_REQUIRED=${IP_REQUIRED}
       - OTP_REQUIRED=${OTP_REQUIRED}
+      - CHECKOUT_SUBSCRIPTION_URL=${CHECKOUT_SUBSCRIPTION_URL}
   gateway-support:
     <<: *gateway
     ports:
@@ -317,6 +320,7 @@ services:
       - GATEWAY_TYPE=SUPPORT
       - IP_REQUIRED=${IP_REQUIRED}
       - OTP_REQUIRED=${OTP_REQUIRED}
+      - CHECKOUT_SUBSCRIPTION_URL=${CHECKOUT_SUBSCRIPTION_URL}
   gateway-admin:
     <<: *gateway
     ports:
@@ -360,6 +364,7 @@ services:
       - STATIC_URL=${STATIC_URL}
       - LOGIN_URL=${LOGIN_URL}
       - GATEWAY_TYPE=ADMIN
+      - CHECKOUT_SUBSCRIPTION_URL=${CHECKOUT_SUBSCRIPTION_URL}
   gateway-auth:
     <<: *gateway
     ports:
@@ -403,6 +408,7 @@ services:
       - STATIC_URL=${STATIC_URL}
       - LOGIN_URL=${LOGIN_URL}
       - GATEWAY_TYPE=AUTH
+      - CHECKOUT_SUBSCRIPTION_URL=${CHECKOUT_SUBSCRIPTION_URL}
   gateway-doc:
     <<: *gateway
     ports:
@@ -446,6 +452,7 @@ services:
       - STATIC_URL=${STATIC_URL}
       - LOGIN_URL=${LOGIN_URL}
       - GATEWAY_TYPE=DOC
+      - CHECKOUT_SUBSCRIPTION_URL=${CHECKOUT_SUBSCRIPTION_URL}
   gateway-frontend:
     <<: *gateway
     ports:
@@ -489,6 +496,7 @@ services:
       - STATIC_URL=${STATIC_URL}
       - LOGIN_URL=${LOGIN_URL}
       - GATEWAY_TYPE=FRONTEND
+      - CHECKOUT_SUBSCRIPTION_URL=${CHECKOUT_SUBSCRIPTION_URL}
   gateway-migrate:
     <<: *gateway
     command: /bin/bash -c "bin/manage.pex migrate && bin/manage.pex createviewtable"
@@ -531,6 +539,7 @@ services:
       - LOGOUT_REDIRECT_URL=${LOGOUT_REDIRECT_URL}
       - STATIC_URL=${STATIC_URL}
       - LOGIN_URL=${LOGIN_URL}
+      - CHECKOUT_SUBSCRIPTION_URL=${CHECKOUT_SUBSCRIPTION_URL}
   btc-api:
     <<: *blockchain-api
     ports:
