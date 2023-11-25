@@ -112,12 +112,12 @@ const Conversions: FC = () => {
           });
           data.results.map((item: ICurrenciesItem) => {
             listItemCurrencyFrom.push({
-              label: item.currency_name,
-              value: item.currency_name,
+              label: item.name,
+              value: item.name,
             });
             listItemCurrencyTo.push({
-              label: item.currency_name,
-              value: item.currency_name,
+              label: item.name,
+              value: item.name,
             });
           });
           setCurrencyList(listItemCurrencyFrom);

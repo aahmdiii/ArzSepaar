@@ -55,7 +55,7 @@ export interface IWithdrawals {
   commission: string;
   created_at: string;
   currency: string;
-  currency_name: string;
+  name: string;
   fee: string;
   id: string;
   modified_at: string;
@@ -74,8 +74,8 @@ export interface ITableConversions {
   amount: string;
   converted_amount: string;
   created_at: string;
-  currency_name_from: string;
-  currency_name_to: string;
+  name_from: string;
+  name_to: string;
   id: string;
   modified_at: string;
   reference: string;
@@ -116,14 +116,12 @@ export interface ICurrenciesItem {
   active: boolean;
   auto_convert: boolean;
   commission_paid_by_user: boolean;
-  currency_fee: string;
-  currency_id: string;
-  currency_name: string;
-  currency_popular: 'False' | 'True';
-  currency_price: string;
-  currency_stable: string;
+  fee: string;
+  name: string;
+  popular: 'False' | 'True';
+  price: string;
+  stable: string;
   fee_paid_by_user: boolean;
-  id: string;
 }
 
 export interface IColorStatus {

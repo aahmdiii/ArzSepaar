@@ -20,13 +20,13 @@ const TableCurrency: FC<IData> = ({data, isLoading}) => {
     <TableList headerCells={headerList}>
       {!isLoading ? (
         data?.map((row, index: number) => (
-          <TableRow key={row.currency_name}>
+          <TableRow key={row.name}>
             <TableCell align="left">
               <Box display="flex" alignItems="center">
                 <SvgIcon sx={{width: '24px', height: '24px', marginRight: '5px'}}>
-                  {CurrencyInfo[data[index].currency_name]['img']}
+                  {CurrencyInfo[data[index].name]['img']}
                 </SvgIcon>
-                {row.currency_name}
+                {row.name}
               </Box>
             </TableCell>
             <TableCell align="center">
@@ -35,7 +35,7 @@ const TableCurrency: FC<IData> = ({data, isLoading}) => {
                   {row.percentage}%
                 </Typography>
                 <ZionWrapper width="85%">
-                  <PercentBox percent={row?.percentage} currency={row?.currency_name}/>
+                  <PercentBox percent={row?.percentage} currency={row?.name}/>
                 </ZionWrapper>
               </Box>
             </TableCell>

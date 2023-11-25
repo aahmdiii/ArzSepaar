@@ -124,8 +124,8 @@ const Payments: FC = () => {
           });
           data.results.map((item: ICurrenciesItem) =>
             listItem.push({
-              label: item.currency_name,
-              value: item.currency_name,
+              label: item.name,
+              value: item.name,
             })
           );
           setCurrencyList(listItem);

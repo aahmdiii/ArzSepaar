@@ -16,7 +16,7 @@ export const headerTable:IHeaderCell[] = [
 ];
 
 export interface IIDetailTable {
-  currency_name: string,
+  name: string,
   icon:  ReactNode,
   balance: string
 }
@@ -24,12 +24,12 @@ export interface IIDetailTable {
 
 export const rows:IIDetailTable[] = [
   {
-    currency_name: 'BTC',
+    name: 'BTC',
     icon: <BtcIcon />,
     balance: '0'
   },
   {
-    currency_name: 'Eth',
+    name: 'Eth',
     icon: <EthIcon />,
     balance: '0'
   }

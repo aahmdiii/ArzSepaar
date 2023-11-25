@@ -48,8 +48,8 @@ const AutoConvert:FC = () => {
           return prevList.map(item => item).concat(data.results);
         });
         const convertedCurrencies = data.results.map((item:ICurrenciesItem) => ({
-          label: item.currency_name,
-          value: item.currency_id
+          label: item.name,
+          value: item.id
         }));
 
         setAutoConvertCurrency(prevList => [
@@ -88,7 +88,7 @@ const AutoConvert:FC = () => {
   const searchCurrency = (event:string) => {
     const lowerCaseEvent = event.toLowerCase();
     const copyList = currenciesList;
-    const filteredItems = copyList.filter((item) => item.currency_name.toLowerCase().includes(lowerCaseEvent));
+    const filteredItems = copyList.filter((item) => item.name.toLowerCase().includes(lowerCaseEvent));
     setCurrenciesListOriginal(filteredItems);
   }
 
@@ -108,7 +108,7 @@ const AutoConvert:FC = () => {
           setAutoConvertIsActive(event)
         }}
         currencyList={currenciesList}
-        autoConvertCurrencyName={currentShop?.auto_convert_currency_name}
+        autoConvertCurrencyName={currentShop?.auto_convert_name}
       />
       <ModalConvert
         isOpen={openModal}

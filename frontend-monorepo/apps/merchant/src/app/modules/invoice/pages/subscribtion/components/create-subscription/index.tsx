@@ -115,14 +115,14 @@ const CreateSubscription = () => {
         onSuccess: ({ data }) => {
           setCreateNewSubscriptionField((prevState) => ({
             ...prevState,
-            currency: data.results[0].currency_name,
+            currency: data.results[0].name,
           }));
           data.results.map((item: any) => {
             setListCurrency((prevState) => [
               ...prevState,
               {
-                label: item.currency_name,
-                value: item.currency_name,
+                label: item.name,
+                value: item.name,
               },
             ]);
           });

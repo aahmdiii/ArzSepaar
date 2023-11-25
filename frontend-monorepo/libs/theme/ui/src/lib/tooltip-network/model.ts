@@ -1,7 +1,7 @@
 interface IData {
   amount: number,
   percentage: number,
-  currency_name: string,
+  name: string,
 }
 
 export interface IToolTip {

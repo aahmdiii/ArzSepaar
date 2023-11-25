@@ -19,7 +19,7 @@ export const settingPaymentService = {
   useUpdateShop: ({ id, payload }: IUpdateShop) =>
     apiService.patch(SHOP_URL + `${id}/`, payload),
   useGetCurrenciesShop: ({id}: ParamsId) =>
-    apiService.get(SHOP_URL + id + '/shops-currencies/?ordering=-created_at&limit=99'),
+    apiService.get(SHOP_URL + id + '/currencies/?ordering=-created_at&limit=99'),
   useUpdateShopCurrencies: ({id, currenciesId, payload}: IUpdateCurrencies) =>
-    apiService.patch(SHOP_URL + id + '/shops-currencies/' + `${currenciesId}/`, payload)
+    apiService.patch(SHOP_URL + id + '/currencies/' + `${currenciesId}/`, payload)
 }

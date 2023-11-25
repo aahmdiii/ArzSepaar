@@ -55,18 +55,18 @@ const CoinsSettings:FC = ()  => {
 
   useEffect(() => {
     currencies.forEach((item) => {
-      if (item.currency_stable === 'True') {
+      if (item.stable === 'True') {
         setStableCoin((prevState) => [
           ...prevState,
           item
         ])
-      }if (item.currency_popular === 'True') {
+      }if (item.popular === 'True') {
         setPopularCoin((prevState) => [
           ...prevState,
           item
         ])
       }
-      if (item.currency_popular === 'False' && item.currency_stable === 'False') {
+      if (item.popular === 'False' && item.stable === 'False') {
         setOtherCoin((prevState) => [
           ...prevState,
           item

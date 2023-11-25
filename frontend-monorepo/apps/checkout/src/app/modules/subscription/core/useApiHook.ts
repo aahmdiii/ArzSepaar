@@ -38,11 +38,11 @@ const useApiHook = ({
     setUrl(newValue);
     if (newValue === TYPE_CURRENCIES.POPULAR) {
       filterCurrencies = subscription.shop_currencies.filter(
-        (item) => item.currency_popular === 'True'
+        (item) => item.popular === 'True'
       );
     } else if (newValue === TYPE_CURRENCIES.STABLE) {
       filterCurrencies = subscription.shop_currencies.filter(
-        (item) => item.currency_stable === 'True'
+        (item) => item.stable === 'True'
       );
     } else filterCurrencies = subscription.shop_currencies;
     setCurrencies(filterCurrencies);

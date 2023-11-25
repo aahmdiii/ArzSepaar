@@ -22,11 +22,10 @@ export type GeneratePaymentParam = {
 export interface IShopCurrency {
   currency_id: string;
   coin_name: string;
-  currency_name: string;
   active?: boolean;
   name: string;
-  currency_popular: string;
-  currency_stable: string;
+  popular: string;
+  stable: string;
 }
 
 export interface IInvoice {

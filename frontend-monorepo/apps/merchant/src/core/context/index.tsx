@@ -12,7 +12,7 @@ type CurrentShop = {
   underpaid_threshold: string,
   overpaid_threshold: string,
   auto_convert_currency: string,
-  auto_convert_currency_name: string,
+  auto_convert_name: string,
   auto_convert: boolean
 }
 
@@ -32,7 +32,7 @@ const initialValue:CurrentShop = {
   underpaid_threshold: '',
   overpaid_threshold: '',
   auto_convert_currency: '',
-  auto_convert_currency_name: '',
+  auto_convert_name: '',
   auto_convert: false
 }
 

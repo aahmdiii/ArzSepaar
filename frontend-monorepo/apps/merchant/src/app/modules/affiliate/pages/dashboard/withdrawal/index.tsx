@@ -26,12 +26,12 @@ const WithdrawalReferral: FC = () => {
   const [withdrawData, setWithDrawData] = useState<IWithdrawalData>({
     address: '',
     amount: 0,
-    currency: {currency_name: '', currency_fee: 0, currency_price: 0},
+    currency: {name: '', fee: 0, price: 0},
     note: '',
   });
   const [price, setPrice] = useState<number>();
   const [priceAvailable, setPriceAvailable] = useState<number>();
-  const [availableCoin, setAvailableCoin] = useState<IAvailableCoin>({balance: 0, currency_name: ''});
+  const [availableCoin, setAvailableCoin] = useState<IAvailableCoin>({balance: 0, name: ''});
   const {mutate: postWithdrawal, isLoading: generateLoading} = useMutation(affiliateService.postWithdrawal);
   const [isOpenModalOtp, setIsOpenModalOtp] = useState<boolean>(false);
 
@@ -41,7 +41,7 @@ const WithdrawalReferral: FC = () => {
       body: {
         address: withdrawData.address,
         amount: withdrawData.amount,
-        currency: withdrawData.currency.currency_name,
+        currency: withdrawData.currency.name,
         note: withdrawData.note,
         token: event
       }
@@ -63,7 +63,7 @@ const WithdrawalReferral: FC = () => {
       getCurrencies({id: currentShop.id}, {
         onSuccess: ({data}) => {
           const listCoins: IOptionItem[] = [];
-          const currencies = data?.results?.filter((i: any) => i.currency_name === 'USDTERC20');
+          const currencies = data?.results?.filter((i: any) => i.name === 'USDTERC20');
 
           setWithDrawData((prevDate) => ({
             ...prevDate,
@@ -74,7 +74,7 @@ const WithdrawalReferral: FC = () => {
           currencies.map((coinName: any) => {
             listCoins.push({
               value: coinName,
-              label: coinName.currency_name,
+              label: coinName.name,
             });
             console.log(listCoins, 'list')
             setCurrencyList(listCoins);
@@ -92,10 +92,10 @@ const WithdrawalReferral: FC = () => {
   }
 
   useEffect(() => {
-    setPrice(withdrawData.currency.currency_fee * withdrawData.currency.currency_price);
+    setPrice(withdrawData.currency.fee * withdrawData.currency.price);
     const dataBalance = balance?.data.filter(
       (item: IAvailableCoin) => {
-        if (item.currency_name === withdrawData.currency.currency_name) {
+        if (item.name === withdrawData.currency.name) {
           return item;
         }
         return false;
@@ -103,7 +103,7 @@ const WithdrawalReferral: FC = () => {
     );
     if (dataBalance) {
       setPriceAvailable(
-        ValidPrice(dataBalance[0]?.balance) * withdrawData.currency.currency_price,
+        ValidPrice(dataBalance[0]?.balance) * withdrawData.currency.price,
       );
       setAvailableCoin(dataBalance[0]);
     }
@@ -161,7 +161,7 @@ const WithdrawalReferral: FC = () => {
                 />
               </Box>
               {
-                withdrawData?.currency.currency_name
+                withdrawData?.currency.name
                   ? (
                     <Typography
                       variant="xxSmallMedium"
@@ -172,7 +172,7 @@ const WithdrawalReferral: FC = () => {
                       &nbsp;
                       {ValidPrice(availableCoin?.balance)}
                       &nbsp;
-                      {withdrawData.currency.currency_name}
+                      {withdrawData.currency.name}
                       &nbsp;
                       ≈
                       &nbsp;
@@ -217,16 +217,16 @@ const WithdrawalReferral: FC = () => {
               {t('wallet.networkFee')}:
               &nbsp;
               {
-                withdrawData.currency.currency_name
+                withdrawData.currency.name
                   ? (
                     <Typography variant="xxSmallSemiBold"
                       color={(theme) => (theme.palette.primary as ZionColor)['contrastText']} marginTop="5px">
                       {t('wallet.networkFee')}
                       :
                       &nbsp;
-                      {withdrawData.currency.currency_fee}
+                      {withdrawData.currency.fee}
                       &nbsp;
-                      {withdrawData.currency.currency_name}
+                      {withdrawData.currency.name}
                       (
                       &nbsp;
                       {price}
@@ -260,7 +260,7 @@ const WithdrawalReferral: FC = () => {
             {t('wallet.afterThisAction')}
           </Typography>
           {
-            withdrawData.currency.currency_name
+            withdrawData.currency.name
               ? (
                 <Typography
                   variant="xxSmallSemiBold"
@@ -270,9 +270,9 @@ const WithdrawalReferral: FC = () => {
                   {t('wallet.networkFee')}
                   :
                   &nbsp;
-                  {withdrawData.currency.currency_fee}
+                  {withdrawData.currency.fee}
                   &nbsp;
-                  {withdrawData.currency.currency_name}
+                  {withdrawData.currency.name}
                   (
                   &nbsp;
                   {price}
@@ -291,7 +291,7 @@ const WithdrawalReferral: FC = () => {
             {t('wallet.youReceive')}
           </Typography>
           {
-            withdrawData.currency.currency_name
+            withdrawData.currency.name
               ? (
                 <Typography
                   variant="xLarge"
@@ -299,13 +299,13 @@ const WithdrawalReferral: FC = () => {
                   marginTop="5px"
                   sx={{lineBreak: 'anywhere'}}
                 >
-                  {ValidPrice(withdrawData.amount - withdrawData.currency.currency_fee)}
+                  {ValidPrice(withdrawData.amount - withdrawData.currency.fee)}
                   &nbsp;
-                  {withdrawData.currency.currency_name}
+                  {withdrawData.currency.name}
                   (
                   {ValidPrice(
-                    (withdrawData.amount - withdrawData.currency.currency_fee)
-                    * withdrawData.currency.currency_price,
+                    (withdrawData.amount - withdrawData.currency.fee)
+                    * withdrawData.currency.price,
                   )}
                   $
                   )

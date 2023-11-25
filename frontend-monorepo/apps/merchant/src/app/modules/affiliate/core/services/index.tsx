@@ -72,7 +72,7 @@ export const affiliateService = {
     apiService.get(SHOP_URL + id + '/balance/'),
 
   useGetCurrencies: ({ id }: Params) =>
-    apiService.get(SHOP_URL + id + '/shops-currencies/?/?limit=99'),
+    apiService.get(SHOP_URL + id + '/currencies/?/?limit=99'),
 
   useAffiliateIncome: (params: IncomeApiRequestOptions) => {
     const queryParameters = {

@@ -30,11 +30,11 @@ const BalanceDetailTable: FC<IBalanceDetailTable> = ({ dataTable }) => {
                     <TableCell>
                       <Box display="flex" gap={1}>
                         <SvgIcon>
-                          {CurrencyInfo[row.currency_name] && CurrencyInfo[row.currency_name].img}
+                          {CurrencyInfo[row.name] && CurrencyInfo[row.name].img}
                           {row.icon}
                         </SvgIcon>
                         <Typography>
-                          {row.currency_name}
+                          {row.name}
                         </Typography>
                       </Box>
                     </TableCell>

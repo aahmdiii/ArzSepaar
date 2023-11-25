@@ -9,7 +9,7 @@ import {styled} from '@mui/material/styles';
 import CurrencyInfo from '../../constant/currency-info';
 
 const TooltipDivider = styled(Divider)<IToolTip>(({theme, data, index}) => ({
-  backgroundColor: CurrencyInfo[data[index]?.currency_name]['color'],
+  backgroundColor: CurrencyInfo[data[index]?.name]['color'],
   width: '100%',
   marginTop: '5px',
 }));
@@ -19,7 +19,7 @@ const TooltipNetwork: FC<IToolTip> = ({data, index}) => {
       <Box display="flex" flexDirection="row" alignItems="center">
         <Box display="flex">
           <SvgIcon sx={{width: '24px', height: '24px'}}>
-            {CurrencyInfo[data[index]?.currency_name]['img']}
+            {CurrencyInfo[data[index]?.name]['img']}
           </SvgIcon>
         </Box>
         <Box textAlign="center">
@@ -29,7 +29,7 @@ const TooltipNetwork: FC<IToolTip> = ({data, index}) => {
             ml="10px"
             mt="5px"
           >
-            {`${data[index]?.currency_name} (${data[index]?.currency_name})`}
+            {`${data[index]?.name} (${data[index]?.name})`}
           </Typography>
         </Box>
       </Box>

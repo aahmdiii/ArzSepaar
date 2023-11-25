@@ -2,29 +2,29 @@ export interface IWithdrawalData {
   address: string,
   amount: number,
   currency: {
-    currency_name: string,
-    currency_fee: number,
-    currency_price: number,
+    name: string,
+    fee: number,
+    price: number,
   },
   note: string,
 }
 
 export interface IConversionData {
   destination_currency: {
-    currency_name: string,
-    currency_price: string,
+    name: string,
+    price: string,
   },
   amount: number,
   currency: {
-    currency_name: string,
-    currency_fee: number,
-    currency_price: number,
+    name: string,
+    fee: number,
+    price: number,
   },
 }
 
 export interface IAvailableCoin {
   balance: number,
-  currency_name: string
+  name: string
 }
 
 export interface IOptionItem {

@@ -13,7 +13,7 @@ const MultiPercentage: FC<IMultiPercentage> = ({data}) => {
           arrow
           key={index}
         >
-          <Percent percentage={item?.percentage} currencyName={item?.currency_name}/>
+          <Percent percentage={item?.percentage} currencyName={item?.name}/>
         </Tooltip>
       ))}
     </ZionWrapper>

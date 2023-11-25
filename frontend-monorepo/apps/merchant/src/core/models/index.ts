@@ -58,12 +58,11 @@ export interface ICurrenciesItem {
   active: boolean
   auto_convert: boolean
   commission_paid_by_user: boolean,
-  currency_fee: string,
-  currency_id: string,
-  currency_name: string,
-  currency_popular: 'False' | 'True',
-  currency_price: string
-  currency_stable: string,
+  fee: string,
+  name: string,
+  popular: 'False' | 'True',
+  price: string
+  stable: string,
   fee_paid_by_user: boolean,
   id: string
 }

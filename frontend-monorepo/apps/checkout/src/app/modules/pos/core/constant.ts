@@ -8,10 +8,9 @@ export const initialPos: IPos = {
     {
       currency_id: '',
       coin_name: '',
-      currency_name: '',
       name: '',
-      currency_popular: 'True',
-      currency_stable: 'True',
+      popular: 'True',
+      stable: 'True',
     },
   ],
   shop: '',

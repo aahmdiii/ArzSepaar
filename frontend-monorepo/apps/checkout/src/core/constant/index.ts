@@ -1,8 +1,8 @@
 import {IInvoice, InvoiceTabType} from '@checkout/core/models';
 
 export enum TYPE_CURRENCIES {
-  POPULAR = 'currency_popular',
-  STABLE = 'currency_stable',
+  POPULAR = 'popular',
+  STABLE = 'stable',
   ALL = '',
 }
 
@@ -33,10 +33,9 @@ export const initialInvoice: IInvoice = {
     {
       currency_id: '',
       coin_name: '',
-      currency_name: '',
       name: '',
-      currency_popular: 'True',
-      currency_stable: 'True',
+      popular: 'True',
+      stable: 'True',
     },
   ],
 };

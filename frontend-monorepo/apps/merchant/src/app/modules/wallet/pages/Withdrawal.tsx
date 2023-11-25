@@ -23,7 +23,7 @@ const Withdrawal: FC = () => {
   const [withdrawData, setWithDrawData] = useState<IWithdrawalData>({
     address: '',
     amount: 0,
-    currency: {currency_name: '', currency_fee: 0, currency_price: 0},
+    currency: {name: '', fee: 0, price: 0},
     note: '',
   });
   const [currencyList, setCurrencyList] = useState<IOptionItem[]>([]);
@@ -32,7 +32,7 @@ const Withdrawal: FC = () => {
   const {mutate: getCurrencies} = useMutation(walletApi.useGetCurrencies);
   const [price, setPrice] = useState<number>();
   const [priceAvailable, setPriceAvailable] = useState<number>();
-  const [availableCoin, setAvailableCoin] = useState<IAvailableCoin>({balance: 0, currency_name: ''});
+  const [availableCoin, setAvailableCoin] = useState<IAvailableCoin>({balance: 0, name: ''});
   const [isOpenModalOtp, setIsOpenModalOtp] = useState<boolean>(false);
 
   const generateWithdraw = (event: string) => {
@@ -41,7 +41,7 @@ const Withdrawal: FC = () => {
       body: {
         address: withdrawData.address,
         amount: withdrawData.amount,
-        currency: withdrawData.currency.currency_name,
+        currency: withdrawData.currency.name,
         note: withdrawData.note,
         token: event
       }
@@ -64,7 +64,7 @@ const Withdrawal: FC = () => {
           data?.results?.map((coinName: any) => {
             listCoins.push({
               value: coinName,
-              label: coinName.currency_name,
+              label: coinName.name,
             });
           });
           setCurrencyList(listCoins);
@@ -86,10 +86,10 @@ const Withdrawal: FC = () => {
   }
 
   useEffect(() => {
-    setPrice(withdrawData.currency.currency_fee * withdrawData.currency.currency_price);
+    setPrice(withdrawData.currency.fee * withdrawData.currency.price);
     const dataBalance = balance?.data.filter(
       (item: IAvailableCoin) => {
-        if (item.currency_name === withdrawData.currency.currency_name) {
+        if (item.name === withdrawData.currency.name) {
           return item;
         }
         return false;
@@ -97,7 +97,7 @@ const Withdrawal: FC = () => {
     );
     if (dataBalance) {
       setPriceAvailable(
-        ValidatePrice(dataBalance[0]?.balance) * withdrawData.currency.currency_price,
+        ValidatePrice(dataBalance[0]?.balance) * withdrawData.currency.price,
       );
       setAvailableCoin(dataBalance[0]);
     }
@@ -157,7 +157,7 @@ const Withdrawal: FC = () => {
                 />
               </Box>
               {
-                withdrawData.currency.currency_name
+                withdrawData.currency.name
                   ? (
                     <Typography
                       variant="xxSmallMedium"
@@ -168,7 +168,7 @@ const Withdrawal: FC = () => {
                       &nbsp;
                       {ValidatePrice(availableCoin?.balance)}
                       &nbsp;
-                      {withdrawData.currency.currency_name}
+                      {withdrawData.currency.name}
                       &nbsp;
                       ≈
                       &nbsp;
@@ -213,16 +213,16 @@ const Withdrawal: FC = () => {
               {t('wallet.networkFee')}:
               &nbsp;
               {
-                withdrawData.currency.currency_name
+                withdrawData.currency.name
                   ? (
                     <Typography variant="xxSmallSemiBold"
                       color={(theme) => (theme.palette.primary as ZionColor)['contrastText']} marginTop="5px">
                       {t('wallet.networkFee')}
                       :
                       &nbsp;
-                      {withdrawData.currency.currency_fee}
+                      {withdrawData.currency.fee}
                       &nbsp;
-                      {withdrawData.currency.currency_name}
+                      {withdrawData.currency.name}
                       (
                       &nbsp;
                       {price}
@@ -256,7 +256,7 @@ const Withdrawal: FC = () => {
             {t('wallet.afterThisAction')}
           </Typography>
           {
-            withdrawData.currency.currency_name
+            withdrawData.currency.name
               ? (
                 <Typography
                   variant="xxSmallSemiBold"
@@ -266,9 +266,9 @@ const Withdrawal: FC = () => {
                   {t('wallet.networkFee')}
                   :
                   &nbsp;
-                  {withdrawData.currency.currency_fee}
+                  {withdrawData.currency.fee}
                   &nbsp;
-                  {withdrawData.currency.currency_name}
+                  {withdrawData.currency.name}
                   (
                   &nbsp;
                   {price}
@@ -287,7 +287,7 @@ const Withdrawal: FC = () => {
             {t('wallet.youReceive')}
           </Typography>
           {
-            withdrawData.currency.currency_name
+            withdrawData.currency.name
               ? (
                 <Typography
                   variant="xLarge"
@@ -295,13 +295,13 @@ const Withdrawal: FC = () => {
                   marginTop="5px"
                   sx={{lineBreak: 'anywhere'}}
                 >
-                  {ValidatePrice(withdrawData.amount - withdrawData.currency.currency_fee)}
+                  {ValidatePrice(withdrawData.amount - withdrawData.currency.fee)}
                   &nbsp;
-                  {withdrawData.currency.currency_name}
+                  {withdrawData.currency.name}
                   (
                   {ValidatePrice(
-                    (withdrawData.amount - withdrawData.currency.currency_fee)
-                    * withdrawData.currency.currency_price,
+                    (withdrawData.amount - withdrawData.currency.fee)
+                    * withdrawData.currency.price,
                   )}
                   $
                   )

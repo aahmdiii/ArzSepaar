@@ -24,6 +24,6 @@ export interface IProfile {
   underpaid_threshold: string,
   overpaid_threshold: string,
   auto_convert_currency: null,
-  auto_convert_currency_name: string,
+  auto_convert_name: string,
   auto_convert: boolean
 }

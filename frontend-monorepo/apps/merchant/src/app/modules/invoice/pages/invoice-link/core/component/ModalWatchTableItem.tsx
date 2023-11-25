@@ -29,7 +29,7 @@ const ModalWatchTableItem: FC<IModalWatchTableItem> = ({
     if (typeTitle === 'created_at' || typeTitle === 'modified_at') {
       return moment(item[typeTitle] as string).format('DD MMM YYYY hh:mm a');
     } else if (typeTitle === 'standard_amount') {
-      return item[typeTitle] + ` (${item.currency_name})`;
+      return item[typeTitle] + ` (${item.name})`;
     } else {
       return item[typeTitle]?.toString();
     }

@@ -20,10 +20,10 @@ const CurrencyCard:FC<ICurrencyCard> = ({ currencyItem, callbackCoin }) => {
       onClick={() => callbackCoin(currencyItem)}
     >
       <SvgIcon sx={{ width: '26px', height: '26px', mr: 1 }}>
-        {CurrencyInfo[currencyItem.currency_name].img}
+        {CurrencyInfo[currencyItem.name].img}
       </SvgIcon>
       <Typography>
-        {currencyItem.currency_name}
+        {currencyItem.name}
       </Typography>
     </CoinBox>
   )

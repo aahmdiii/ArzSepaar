@@ -23,7 +23,7 @@ const Convert = () => {
   const {currentShop} = useShopContext();
   const {t} = useTranslation();
   const [currencyList, setCurrencyList] = useState<IOptionItem[]>([]);
-  const [availableCoin, setAvailableCoin] = useState<IAvailableCoin>({balance: 0, currency_name: ''});
+  const [availableCoin, setAvailableCoin] = useState<IAvailableCoin>({balance: 0, name: ''});
   const [price, setPrice] = useState<number>();
   const [priceAvailable, setPriceAvailable] = useState<number>();
 
@@ -33,8 +33,8 @@ const Convert = () => {
 
   const [conversionData, setConversionData] = useState<IConversionData>({
     amount: 0,
-    destination_currency: {currency_name: '', currency_price: ''},
-    currency: {currency_name: '', currency_fee: 0, currency_price: 0},
+    destination_currency: {name: '', price: ''},
+    currency: {name: '', fee: 0, price: 0},
   });
 
   console.log(conversionData)
@@ -42,9 +42,9 @@ const Convert = () => {
     postGenerateConversion({
       id: currentShop?.id,
       body: {
-        destination_currency: conversionData.destination_currency.currency_name,
+        destination_currency: conversionData.destination_currency.name,
         amount: conversionData.amount,
-        currency: conversionData.currency.currency_name,
+        currency: conversionData.currency.name,
       }
     }, {
       onSuccess: ({data}) => {
@@ -64,7 +64,7 @@ const Convert = () => {
           data?.results?.map((coinName: any) => {
             listCoins.push({
               value: coinName,
-              label: coinName.currency_name,
+              label: coinName.name,
             });
           });
           setCurrencyList(listCoins);
@@ -94,10 +94,10 @@ const Convert = () => {
   };
 
   useEffect(() => {
-    setPrice(conversionData.currency.currency_fee * conversionData.currency.currency_price);
+    setPrice(conversionData.currency.fee * conversionData.currency.price);
     const dataBalance = balance?.data.filter(
       (item: IAvailableCoin) => {
-        if (item.currency_name === conversionData.currency.currency_name) {
+        if (item.name === conversionData.currency.name) {
           return item;
         }
         return false;
@@ -105,14 +105,14 @@ const Convert = () => {
     );
     if (dataBalance) {
       setPriceAvailable(
-        ValidatePrice(dataBalance[0]?.balance) * conversionData.currency.currency_price,
+        ValidatePrice(dataBalance[0]?.balance) * conversionData.currency.price,
       );
       setAvailableCoin(dataBalance[0]);
     }
   }, [conversionData.currency]);
 
-  console.log(((conversionData.currency.currency_price
-        / Number(conversionData.destination_currency.currency_price))
+  console.log(((conversionData.currency.price
+        / Number(conversionData.destination_currency.price))
       * conversionData.amount)
     - (price ?? 0))
   return (
@@ -164,7 +164,7 @@ const Convert = () => {
                 )}
               </Box>
               {
-                conversionData.currency.currency_name
+                conversionData.currency.name
                   ? (
                     <Typography variant="xxSmallMedium"
                       color={(theme) => (theme.palette.primary as ZionColor)['contrastText']}>
@@ -173,7 +173,7 @@ const Convert = () => {
                       &nbsp;
                       {ValidatePrice(availableCoin?.balance)}
                       &nbsp;
-                      {conversionData.currency.currency_name}
+                      {conversionData.currency.name}
                       &nbsp;
                       ≈
                       &nbsp;
@@ -211,7 +211,7 @@ const Convert = () => {
               >
                 {t('wallet.convert.sellPrice')}
                 &nbsp;
-                {conversionData.destination_currency.currency_name}
+                {conversionData.destination_currency.name}
               </Typography>
               <Box
                 marginTop="10px"
@@ -224,10 +224,10 @@ const Convert = () => {
                 }}
               >
                 {
-                  conversionData.destination_currency.currency_price
+                  conversionData.destination_currency.price
                     ? (
                       <Typography>
-                        {conversionData.destination_currency.currency_price}
+                        {conversionData.destination_currency.price}
                       </Typography>
                     ) : (
                       <Skeleton/>
@@ -257,7 +257,7 @@ const Convert = () => {
             {t('wallet.afterThisAction')}
           </Typography>
           {
-            conversionData.currency.currency_name
+            conversionData.currency.name
               ? (
                 <Typography
                   variant="xxSmallSemiBold"
@@ -266,9 +266,9 @@ const Convert = () => {
                   {t('wallet.networkFee')}
                   :
                   &nbsp;
-                  {conversionData.currency.currency_fee}
+                  {conversionData.currency.fee}
                   &nbsp;
-                  {conversionData.currency.currency_name}
+                  {conversionData.currency.name}
                   (
                   &nbsp;
                   {price}
@@ -284,7 +284,7 @@ const Convert = () => {
             {t('wallet.youReceive')}
           </Typography>
           {
-            conversionData.currency.currency_name
+            conversionData.currency.name
               ? (
                 <Typography
                   variant="xLarge"
@@ -293,18 +293,18 @@ const Convert = () => {
                   sx={{lineBreak: 'anywhere'}}
                 >
                   {ValidatePrice(
-                    ((conversionData.currency.currency_price
-                        / Number(conversionData.destination_currency.currency_price))
+                    ((conversionData.currency.price
+                        / Number(conversionData.destination_currency.price))
                       * conversionData.amount)
                     - (price ?? 0)
                     ,
                   )}
                   &nbsp;
-                  {conversionData.destination_currency.currency_name}
+                  {conversionData.destination_currency.name}
                   (
                   {ValidatePrice(
-                    (Number(conversionData.currency.currency_price) /
-                      Number(conversionData.destination_currency.currency_price)) *
+                    (Number(conversionData.currency.price) /
+                      Number(conversionData.destination_currency.price)) *
                     Number(conversionData.amount) -
                     (price ?? 0)
                   )}

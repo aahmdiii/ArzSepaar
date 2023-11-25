@@ -176,8 +176,8 @@ const Security: FC = () => {
             setCurrencyList((prevState) => [
               ...prevState,
               {
-                label: item.currency_name,
-                value: item.currency_name,
+                label: item.name,
+                value: item.name,
               },
             ]);
           });

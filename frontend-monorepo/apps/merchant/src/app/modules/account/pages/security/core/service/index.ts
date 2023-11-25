@@ -12,7 +12,7 @@ export const apiSecurity = {
   useGetPayoutWallet: ({ id, params }: IParams) => apiService.get(`/shops/${id}/shop-wallets/`, {params}),
   useCreatePayoutWallet: ({ id, payload }: ICreatePayoutWallets) => apiService.post(`/shops/${id}/shop-wallets/`, payload),
   useDeleteWithdrawalWallet: ({shopId, id }: IDeleteWithdrawalWallet) => apiService.delete(`/shops/${shopId}/shop-wallets/${id}/`),
-  useGetShopCurrency: ({ id }: ParamsId) => apiService.get(`/shops/${id}/shops-currencies/?limit=99`),
+  useGetShopCurrency: ({ id }: ParamsId) => apiService.get(`/shops/${id}/currencies/?limit=99`),
   useCreateIps: ({ id, payload }: ICreateIps) => apiService.post(`/shops/${id}/shop-ips/`, payload),
   useGetIpsShop: ({ id, params }: IParams) => apiService.get(`/shops/${id}/shop-ips/`, {params}),
   useDeleteIps: ({shopId, id}: IDeletedItem) => apiService.delete(`/shops/${shopId}/shop-ips/${id}/`),

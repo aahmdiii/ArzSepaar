@@ -10,13 +10,13 @@ const TableCurrency:FC<ITableCurrency> = ({ listCurrency, changeAutoConvertStatu
   return (
     <>
       {listCurrency.map((row) => (
-        <TableRowSettingsPage key={row.currency_id}>
+        <TableRowSettingsPage key={row.id}>
           <TableCell align="left" sx={{ p: 0 }}>
             <Box display="flex" alignItems="center" gap={2}>
               <SvgIcon>
-                {CurrencyInfo[row.currency_name].img}
+                {CurrencyInfo[row.name].img}
               </SvgIcon>
-              {row.currency_name}
+              {row.name}
             </Box>
           </TableCell>
           <TableCell align="right">

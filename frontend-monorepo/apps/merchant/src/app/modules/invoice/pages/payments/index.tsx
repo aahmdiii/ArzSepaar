@@ -39,8 +39,8 @@ const Payments: FC = () => {
           const selectList: any = [];
           data.results.forEach((item: any) => {
             selectList.push({
-              label: item.currency_name,
-              value: item.currency_name,
+              label: item.name,
+              value: item.name,
             });
           });
           setCurrencyList(selectList);

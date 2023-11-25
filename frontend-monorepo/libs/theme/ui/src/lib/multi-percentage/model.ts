@@ -1,5 +1,5 @@
 export interface IData {
-  currency_name: string,
+  name: string,
   amount: number,
   percentage: number,
 }
