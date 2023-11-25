@@ -261,18 +261,17 @@ class ShopTotalInvoicesDigestSerializer(Serializer):
 
 
 class ShopCurrencySerializer(BaseSerializer):
-    id = CharField()
-    currency_id = CharField(source="currency.id", read_only=True)
-    currency_name = CharField(source="currency.name", read_only=True)
-    currency_popular = CharField(source="currency.popular", read_only=True)
-    currency_stable = CharField(source="currency.stable", read_only=True)
-    currency_fee = DecimalField(
+    id = UUIDField(source="currency.id", read_only=True)
+    name = CharField(source="currency.name", read_only=True)
+    popular = CharField(source="currency.popular", read_only=True)
+    stable = CharField(source="currency.stable", read_only=True)
+    fee = DecimalField(
         source="currency.original_fee",
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=4,
         read_only=True,
     )
-    currency_price = DecimalField(
+    price = DecimalField(
         source="currency.coin.standard_price",
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=4,
@@ -283,16 +282,15 @@ class ShopCurrencySerializer(BaseSerializer):
         model = ShopCurrency
         fields = [
             "id",
-            "currency_id",
-            "currency_name",
-            "currency_popular",
-            "currency_stable",
+            "name",
+            "popular",
+            "stable",
             "active",
             "auto_convert",
             "commission_paid_by_user",
             "fee_paid_by_user",
-            "currency_fee",
-            "currency_price",
+            "fee",
+            "price",
         ]
 
 

@@ -739,6 +739,12 @@ class ShopViewSet(
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
             return self.queryset.filter(shop=shop)
 
+        def get_object(self) -> ShopCurrency:
+            shop_id = self.kwargs["shop_pk"]
+            currency_id = self.kwargs["pk"]
+            shop_currency = get_object_or_404(self.get_queryset(), shop_id=shop_id, currency_id=currency_id)
+            return shop_currency
+
     class ShopWalletViewSet(
         CreateModelMixin,
         ListModelMixin,
