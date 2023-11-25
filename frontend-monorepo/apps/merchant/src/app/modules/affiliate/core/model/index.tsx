@@ -56,7 +56,7 @@ export type IWithdrawalApiRequestOptions = {
 };
 
 export interface IFieldCreateReferral {
-  page: number;
+  page: string;
   name: string;
   slug: string;
 }

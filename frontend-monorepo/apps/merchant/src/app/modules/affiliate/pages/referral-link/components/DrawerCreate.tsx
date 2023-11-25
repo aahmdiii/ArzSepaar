@@ -16,7 +16,7 @@ import {ICreateModal} from '@merchant/app/modules/affiliate/core/model';
 const DrawerCreate:FC<ICreateModal> = ({ addCreateReferralLink, isOpen, setIsOpen, isLoading }) => {
   const { t } = useTranslation();
   const [fieldCreateReferral, setFieldCreateReferral] = useState({
-    page: 1,
+    page: 'WEBSITE',
     name: '',
     slug: ''
   });
@@ -32,7 +32,7 @@ const DrawerCreate:FC<ICreateModal> = ({ addCreateReferralLink, isOpen, setIsOpe
           </Typography>
           <ZionSelect options={optionDataReferral} value={fieldCreateReferral.page} callback={(e) => setFieldCreateReferral({
             ...fieldCreateReferral,
-            page: e as number
+            page: e as string
           })} />
           <TextField label={t('affiliate.referralLink.modal.labelInput')} variant="filled" onChange={(e) => setFieldCreateReferral({
             ...fieldCreateReferral,

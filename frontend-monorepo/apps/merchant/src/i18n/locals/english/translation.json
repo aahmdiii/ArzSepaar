@@ -240,7 +240,7 @@
       "modal": {
         "title": "New referral link",
         "descriptionFirst": "Custom links will help you to drive users to a certain pages(ex., Prices, Contacts etc).",
-        "labelInput": "Filled",
+        "labelInput": "Name",
         "descriptionSecond": "Add a slag at the end of this address. That will be you referral link for this page.",
         "createLink": "Create Link"
       }

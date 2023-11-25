@@ -25,8 +25,8 @@ export interface IDataTransaction {
   amount: string;
   currency: string;
   fee: string;
-  created_at__gt: string;
-  created_at__lt: string;
+  created_at__gt?: string;
+  created_at__lt?: string;
 }
 
 export interface IFilterSession {

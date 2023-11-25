@@ -38,15 +38,17 @@ const TablePosTerminal: FC<ITablePosTerminal> = ({
                 overflow="hidden"
                 whiteSpace="nowrap"
                 textOverflow="ellipsis"
-                sx={{ cursor: 'pointer' }}
-                onClick={() =>
-                  copyToClipboard(`https://zion.ae/pos-terminal/${row.slug}`)
-                }
+                sx={{  cursor: 'default' }}
               >
                 https://zion.ae/pos-terminal/
                 {row.slug}
               </Typography>
-              <SvgIcon sx={{ width: '20 px', height: '20px', opacity: '0.6' }}>
+              <SvgIcon
+                sx={{ width: '20 px', height: '20px', opacity: '0.6', cursor: 'pointer' }}
+                onClick={() =>
+                  copyToClipboard(`https://zion.ae/pos-terminal/${row.slug}`)
+                }
+              >
                 <MiniCopy />
               </SvgIcon>
             </Box>

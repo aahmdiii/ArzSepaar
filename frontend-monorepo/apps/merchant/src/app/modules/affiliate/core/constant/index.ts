@@ -71,11 +71,11 @@ export const referralTable: IReferralTableRow[] = [
 export const optionDataReferral = [
   {
     label: 'Website',
-    value: '1',
+    value: 'WEBSITE',
   },
   {
     label: 'Registration Page',
-    value: '2',
+    value: 'REGISTER',
   },
 ];
 
