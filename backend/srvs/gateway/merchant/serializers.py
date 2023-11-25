@@ -266,7 +266,7 @@ class ShopCurrencySerializer(BaseSerializer):
     popular = CharField(source="currency.popular", read_only=True)
     stable = CharField(source="currency.stable", read_only=True)
     fee = DecimalField(
-        source="currency.original_fee",
+        source="currency.standard_fee",
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=4,
         read_only=True,

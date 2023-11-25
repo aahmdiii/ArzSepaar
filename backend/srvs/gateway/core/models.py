@@ -746,6 +746,17 @@ class Currency(BaseAbstractModel):
         return self.network.blockchain_client
 
     @property
+    def standard_fee(self) -> float:
+        native_price = self.network.native_coin.price / 10 ** PRICE_DECIMALS
+        standard_fee_in_native = self.fee / (10 ** self.network.native_coin.decimals)
+        fee_in_dollar = standard_fee_in_native * native_price
+
+        currency_price = self.coin.price / (10 ** PRICE_DECIMALS)
+        currency_fee = fee_in_dollar / currency_price
+
+        return currency_fee
+
+    @property
     def original_fee(self) -> float:
         native_price = self.network.native_coin.price / 10 ** PRICE_DECIMALS
         standard_fee = self.fee / (10 ** self.network.native_coin.decimals)
