@@ -280,6 +280,7 @@ class ShopViewSet(
         CreateModelMixin,
         RetrieveModelMixin,
         ListModelMixin,
+        DestroyModelMixin,
         GenericViewSet,
     ):
         permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
@@ -304,6 +305,7 @@ class ShopViewSet(
         CreateModelMixin,
         RetrieveModelMixin,
         ListModelMixin,
+        DestroyModelMixin,
         GenericViewSet,
     ):
         permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
