@@ -81,7 +81,7 @@ from backend.srvs.gateway.core.exceptions import (
     DuplicateTransaction,
     DustTransaction,
     EmptyWebhook,
-    GenerateInvoiceForDeactivatedShop,
+    GeneratePreliminaryForDeactivatedShop,
     InsufficientBalance,
     InsufficientNativeCurrency,
     InvalidCurrency,
@@ -1396,6 +1396,13 @@ class PreliminaryTransaction(BaseAbstractModel):
         db_index=True,
     )
 
+    def save(self, *args, **kwargs):
+        if self._state.adding:
+            if not self.shop.active:
+                raise GeneratePreliminaryForDeactivatedShop
+
+        super().save(*args, **kwargs)
+
     @property
     def invoice(self):
         raise NotImplementedError
@@ -1449,9 +1456,6 @@ class Invoice(PreliminaryTransaction):
         if self._state.adding:
             if not self.shop.webhook_url:
                 raise EmptyWebhook
-
-            if not self.shop.active:
-                raise GenerateInvoiceForDeactivatedShop
 
         if self.fee_paid_by_user and not self.fixed_rate:
             raise InvalidInvoice(

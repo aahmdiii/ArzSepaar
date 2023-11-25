@@ -50,10 +50,10 @@ class InvalidInvoice(APIException):
     default_code = "invalid_invoice"
 
 
-class GenerateInvoiceForDeactivatedShop(APIException):
+class GeneratePreliminaryForDeactivatedShop(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
-    default_detail = "deactivated shop can not generate invoice"
-    default_code = "new_invoice_deactivated_shop"
+    default_detail = "deactivated shop can not generate invoice tools"
+    default_code = "new_invoice_tool_deactivated_shop"
 
 
 class Duplicate(APIException):
