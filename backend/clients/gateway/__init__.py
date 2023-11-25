@@ -71,10 +71,10 @@ class GatewayClient:
         return resp["results"]
 
     class TransactionType(Enum):
-        DEPOSIT = 1
-        DELEGATE = 2
-        COLLECT = 3
-        RECLAIM = 4
+        DEPOSIT = "DEPOSIT"
+        DELEGATE = "DELEGATE"
+        COLLECT = "COLLECT"
+        RECLAIM = "RECLAIM"
 
     def _create_transaction(
         self,
