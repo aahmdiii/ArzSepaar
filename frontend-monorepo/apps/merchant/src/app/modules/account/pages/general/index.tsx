@@ -29,7 +29,7 @@ export const MemberShipSelect:FC<IMemberShipSelect> = ({valueMemberSelect, callb
         </Typography>
       </Box>
       <Box width="60%">
-        <ZionSelect options={optionMemberShipSelect} value={valueMemberSelect} callback={(event) => callbackMember(event as number)} />
+        <ZionSelect options={optionMemberShipSelect} value={valueMemberSelect} callback={(event) => callbackMember(event as string)} />
       </Box>
     </Box>
   )
@@ -64,11 +64,11 @@ const SecurityGeneral: FC = () => {
 
   const [memberField, setMemberField] = useState({
     user: '',
-    invoices: 1,
-    payments: 1,
-    api_keys: 1,
-    balances: 1,
-    shop_settings: 1
+    invoices: 'DISABLED',
+    payments: 'DISABLED',
+    api_keys: 'DISABLED',
+    balances: 'DISABLED',
+    shop_settings: 'DISABLED'
   })
   const createNewMember = () => {
     createMember({
@@ -84,11 +84,11 @@ const SecurityGeneral: FC = () => {
         setOpenModal(false);
         setMemberField({
           user: '',
-          invoices: 1,
-          payments: 1,
-          api_keys: 1,
-          balances: 1,
-          shop_settings: 1
+          invoices: 'DISABLED',
+          payments: 'DISABLED',
+          api_keys: 'DISABLED',
+          balances: 'DISABLED',
+          shop_settings: 'DISABLED'
         });
       }
     })
@@ -113,11 +113,11 @@ const SecurityGeneral: FC = () => {
     if (!isEditMode)
       setMemberField({
         user: '',
-        invoices: 1,
-        payments: 1,
-        api_keys: 1,
-        balances: 1,
-        shop_settings: 1
+        invoices: 'DISABLED',
+        payments: 'DISABLED',
+        api_keys: 'DISABLED',
+        balances: 'DISABLED',
+        shop_settings: 'DISABLED'
       })
   }, [isEditMode]);
 

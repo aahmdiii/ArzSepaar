@@ -13,8 +13,10 @@ import PasswordModal from '@merchant/app/modules/account/pages/shops/components/
 
 const Shops: FC = () => {
   const [ openModalPass, setOpenModalPass ] = useState<boolean>(false);
+  const [editModeForModal, setEditModalForModal] = useState(false);
   const { currentShop, setCurrentShop } = useShopContext();
   const [openNewShopModal, setOpenNewShopModal] = useState<boolean>(false);
+  const [shopIdForEdit, setShopIdForEdit] = useState('');
   const [ updateActive, setUpdateActive ] = useState({
     isActive: false,
     id: '',
@@ -55,7 +57,8 @@ const Shops: FC = () => {
     }, {
       onSuccess: ({ data }) => {
         toast.success('Add new Shop');
-        getAllShops()
+        getAllShops();
+        setOpenNewShopModal(false)
       }
     })
   }
@@ -88,16 +91,44 @@ const Shops: FC = () => {
       }
     })
   }
+
+  const updateName = (name:string, password:string) => {
+    console.log(name)
+    updateShop({
+      id: shopIdForEdit,
+      payload: {
+        password: password,
+        name: name
+      }
+    }, {
+      onSuccess: ({ data }) => {
+        toast.success('Success change shop name');
+        setOpenModalPass(false);
+        listShops.map((item:any) => {
+          if (item.id === shopIdForEdit) {
+            item.name = name
+          }
+        })
+      }
+    })
+  }
   return (
     <Box mt={3}>
-      <HeaderSection openModal={() => setOpenNewShopModal(true)} />
+      <HeaderSection openModal={() => {
+        setOpenNewShopModal(true);
+        setEditModalForModal(false);
+      }} />
       <Box mt={2}>
         {listShops ? (
           <>
             {listShops.map((item: any) => (
               <Box mt={2}>
                 <CardShops
-                  openModal={() => setOpenNewShopModal(true)}
+                  openEditModal={() => {
+                    setOpenNewShopModal(true);
+                    setEditModalForModal(true);
+                    setShopIdForEdit(item.id)
+                  }}
                   defaultCallback={() => defaultCallback(item.id, item.name)}
                   activeCallback={() => activeCallback(item.id, !item.active)}
                   shopName={item.name}
@@ -112,6 +143,8 @@ const Shops: FC = () => {
         )}
 
         <AddNewShopModal
+          isEditModal={editModeForModal}
+          editModal={(name, password) => updateName(name, password)}
           createShop={(name, password) => createShopWithPassword(name, password)}
           isOpen={openNewShopModal}
           setIsOpen={() => setOpenNewShopModal(!openNewShopModal)}

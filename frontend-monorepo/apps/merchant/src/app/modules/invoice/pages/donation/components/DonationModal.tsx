@@ -78,7 +78,7 @@ const DonationModal:FC<IDonationModal> = ({
             {isEditMode ? 'Save' : 'Create Link'}
           </Button>
           <Button sx={{ ml: 2 }} onClick={cancelCallback}>
-            <Typography color="error">
+            <Typography color="error" onClick={() => setIsOpenModal(false)}>
               Cancel
             </Typography>
           </Button>

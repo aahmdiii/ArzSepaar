@@ -19,6 +19,7 @@ const TablePayoutWallets: FC<ITablePayoutWallets> = ({
   payoutWalletsList,
   count,
   isLoading,
+  deleteAction,
 }) => {
   const { t } = useTranslation();
   return (
@@ -51,7 +52,7 @@ const TablePayoutWallets: FC<ITablePayoutWallets> = ({
                   </TableCell>
                   <TableCell align="right">
                     <Typography color="error">
-                      <SvgIcon sx={{ width: '20px', height: ' 20px' }}>
+                      <SvgIcon sx={{ width: '20px', height: ' 20px' }} onClick={() => deleteAction(row.id)}>
                         <TrashCan />
                       </SvgIcon>
                     </Typography>

@@ -40,14 +40,14 @@ export const headerTableMemberShip = [
 export const optionMemberShipSelect = [
   {
     label: 'Disabled',
-    value: 1,
+    value: 'DISABLED',
   },
   {
     label: 'View',
-    value: 2,
+    value: 'VIEW',
   },
   {
     label: 'Change',
-    value: 3,
+    value: 'CHANGE',
   }
 ]

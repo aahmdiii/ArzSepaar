@@ -93,10 +93,10 @@ export interface ICreateMember {
   shopId?: string,
   payload: {
     user: string,
-    invoices: number,
-    payments: number,
-    api_keys: number,
-    balances: number,
-    shop_settings: number
+    invoices: string,
+    payments: string,
+    api_keys: string,
+    balances: string,
+    shop_settings: string
   }
 }

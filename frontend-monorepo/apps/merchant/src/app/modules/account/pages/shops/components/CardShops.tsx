@@ -8,13 +8,13 @@ import { useTranslation } from 'react-i18next';
 export interface ICardShops {
   activeCallback: () => void,
   defaultCallback: () => void,
-  openModal: () => void,
+  openEditModal: () => void,
   shopName: string,
   isCheckedDefault: boolean,
   isCheckedActive: boolean
 }
 
-const CardShops:FC<ICardShops> = ({ defaultCallback, activeCallback, shopName, openModal, isCheckedDefault, isCheckedActive }) => {
+const CardShops:FC<ICardShops> = ({ defaultCallback, activeCallback, shopName, openEditModal, isCheckedDefault, isCheckedActive }) => {
   const { t } = useTranslation();
   return (
     <MainContainer>
@@ -23,7 +23,7 @@ const CardShops:FC<ICardShops> = ({ defaultCallback, activeCallback, shopName, o
           <Typography color="primary" variant="xLarge">
             {shopName}
           </Typography>
-          <Button disableRipple variant='text' size="small" onClick={openModal} sx={{ display: 'block', textAlign: 'start' }}>
+          <Button disableRipple variant='text' size="small" onClick={openEditModal} sx={{ display: 'block', textAlign: 'start' }}>
             {t('global.edit')}
           </Button>
         </Box>

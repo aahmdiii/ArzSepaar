@@ -18,9 +18,11 @@ export interface IAddNewShopModal {
   isOpen: boolean,
   setIsOpen: () => void,
   createShop: (name: string, password: string) => void,
+  editModal: (name: string, password: string) => void,
+  isEditModal: boolean
 }
 
-const AddNewShopModal:FC<IAddNewShopModal> = ({ setIsOpen, isOpen, createShop }) => {
+const AddNewShopModal:FC<IAddNewShopModal> = ({ setIsOpen, isOpen, createShop, isEditModal, editModal }) => {
   const { t } = useTranslation();
   const [showPassword, setShowPassword] = useState(false);
   const [ password, setPassword ] = useState('');
@@ -72,8 +74,8 @@ const AddNewShopModal:FC<IAddNewShopModal> = ({ setIsOpen, isOpen, createShop })
               />
             </FormControl>
           </Box>
-          <Button variant="contained" onClick={() => createShop(name, password)}>
-            {t('account.shops.createShop')}
+          <Button variant="contained" onClick={() => isEditModal ? editModal(name, password) : createShop(name, password)}>
+            {isEditModal ? 'Submit Edit' : t('account.shops.createShop') }
           </Button>
         </Box>
       </ZionModal>

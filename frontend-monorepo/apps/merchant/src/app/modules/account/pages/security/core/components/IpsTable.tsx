@@ -15,7 +15,7 @@ import Box from '@mui/material/Box';
 import { useTranslation } from 'react-i18next';
 import { ZionColor } from '@mui/material/styles/createPalette';
 
-const IpsTable: FC<IIpsTable> = ({ ipsList, count, isLoading }) => {
+const IpsTable: FC<IIpsTable> = ({ ipsList, count, isLoading, deletedIps }) => {
   const { t } = useTranslation();
   return (
     <TableList headerCells={headerTableIpsOfSecurity}>
@@ -46,7 +46,7 @@ const IpsTable: FC<IIpsTable> = ({ ipsList, count, isLoading }) => {
                   </TableCell>
                   <TableCell align="right">
                     <Typography color="error">
-                      <SvgIcon sx={{ width: '20px', height: ' 20px' }}>
+                      <SvgIcon sx={{ width: '20px', height: ' 20px' }} onClick={()=> deletedIps(row.id)}>
                         <TrashCan />
                       </SvgIcon>
                     </Typography>

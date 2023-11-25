@@ -85,17 +85,30 @@ export const latestSessions:IRows[] = [
 export interface ITablePayoutWallets {
   payoutWalletsList: IShopWallets[],
   count: number,
-  isLoading: boolean
+  isLoading: boolean,
+  deleteAction: (id:string) => void
 }
 
 export interface IIpsItem {
+  id: string,
+  created_at: string,
+  modified_at: string,
   shop: string,
   address: string,
-  status: 'Pending' | 'Active' | 'Inactive',
+  status: 'Pending' | 'Active' | 'Inactive'
 }
-
 export interface IIpsTable {
   count: number,
   ipsList: IIpsItem[],
-  isLoading: boolean
+  isLoading: boolean,
+  deletedIps: (id:string) => void
+}
+
+
+export interface IIpSection {
+  callbackCreateIp: () => void,
+  count: number,
+  ipsList: IIpsItem[],
+  isLoading: boolean,
+  deleteIps: (ipId: string) => void
 }

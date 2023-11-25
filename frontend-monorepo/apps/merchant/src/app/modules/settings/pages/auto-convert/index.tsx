@@ -19,6 +19,7 @@ const AutoConvert:FC = () => {
   const { mutate: updateCurrency } = useMutation(settingPaymentService.useUpdateShopCurrencies);
   const [ autoConvertCurrency, setAutoConvertCurrency ] = useState<IOptionSelect[]>([]);
   const [currenciesList, setCurrenciesList] = useState<ICurrenciesItem[]>([]);
+  const [currenciesListModal, setCurrenciesListModal] = useState<ICurrenciesItem[]>([]);
   const [currenciesListOriginal, setCurrenciesListOriginal] = useState<ICurrenciesItem[]>([]);
   const [autoConvertIsActive, setAutoConvertIsActive] = useState(currentShop?.auto_convert);
   const [currencyAutoConvert, setCurrencyAutoConvert] = useState('');
@@ -69,13 +70,12 @@ const AutoConvert:FC = () => {
       }
     })
   }
-
   const updateCurrencyAutoConvert = (event: boolean, targetCoin: ICurrenciesItem) => {
     updateCurrency({ id: currentShop?.id, currenciesId: targetCoin.id, payload: {
       auto_convert: event as boolean
     }}, {
       onSuccess: ({data}) => {
-        toast.success('Success')
+        toast.success('Success');
         currenciesList.map((item) => {
           if (item.id === targetCoin.id) {
             item.auto_convert = event;
@@ -87,8 +87,9 @@ const AutoConvert:FC = () => {
 
   const searchCurrency = (event:string) => {
     const lowerCaseEvent = event.toLowerCase();
-    const filteredItems = currenciesListOriginal.filter((item) => item.currency_name.toLowerCase().includes(lowerCaseEvent));
-    setCurrenciesList(filteredItems);
+    const copyList = currenciesList;
+    const filteredItems = copyList.filter((item) => item.currency_name.toLowerCase().includes(lowerCaseEvent));
+    setCurrenciesListOriginal(filteredItems);
   }
 
   useEffect(() => {
@@ -97,7 +98,6 @@ const AutoConvert:FC = () => {
       setCurrencyAutoConvert(currentShop.auto_convert_currency as string)
     }
   }, []);
-
   return (
     <>
       <MainPage
@@ -114,7 +114,7 @@ const AutoConvert:FC = () => {
         isOpen={openModal}
         setIsOpen={setOpenModal}
         zionSelectOptions={autoConvertCurrency}
-        listCurrency={currenciesList}
+        listCurrency={currenciesListOriginal}
         callbackSelectBox={(event) => updateAutoConvertCurrency(event)}
         changeAutoConvertStatus={(event, currencyTargetItem) => updateCurrencyAutoConvert(event, currencyTargetItem)}
         autoConvertValue={currencyAutoConvert}
@@ -124,7 +124,7 @@ const AutoConvert:FC = () => {
         isOpen={openModal}
         setIsOpen={setOpenModal}
         zionSelectOptions={autoConvertCurrency}
-        listCurrency={currenciesList}
+        listCurrency={currenciesListOriginal}
         callbackSelectBox={(event) => updateAutoConvertCurrency(event)}
         changeAutoConvertStatus={(event, currencyTargetItem) => updateCurrencyAutoConvert(event, currencyTargetItem)}
         autoConvertValue={currencyAutoConvert}

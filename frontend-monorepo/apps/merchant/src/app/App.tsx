@@ -15,29 +15,22 @@ import {IShopInformation} from '@merchant/core/models/dto';
 
 function App () {
   const { currentShop } = useShopContext();
-  const [ allShops, setAllShops ] = useState<IShopInformation[]>([]);
   const [openModalCreateShop, setOpenModalCreateShop] = useState(false);
   const [isOpenModalPassword, setIsOpenModalPassword] = useState<boolean>(false);
   const { mutate: createShopWithPassword } = useMutation(getShops.useCreateShop)
   const { mutate: getAllShops } = useMutation(getShops.useGetShops);
-
+  const [ shopsList, setShopsList ] = useState<IShopInformation[]>([]);
   const getAllShop = () => {
-    setAllShops([]);
     getAllShops(undefined, {
       onSuccess: ({data}) => {
-        data.results.map((item: IShopInformation) => {
-          setAllShops(prevState => [
-            ...prevState,
-            item
-          ])
-        });
+        setShopsList(data.results)
       }
     })
   }
 
   useEffect(() => {
     getAllShop();
-  }, []);
+  }, [openModalCreateShop]);
 
   const createNewShop = (name: string, password: string) => {
     createShopWithPassword({
@@ -59,7 +52,7 @@ function App () {
       <Sidebar
         sidebarBottom={sidebarBottom}
         sidebarTop={sidebarTop}
-        isShowWidget={allShops.length > 0}
+        isShowWidget={shopsList.length > 0}
         onActionWidget={(event) => setOpenModalCreateShop(true)}
         shopName={currentShop?.name}
       />
@@ -72,7 +65,7 @@ function App () {
         <Footer/>
       </ZionMain>
       <ActiveShopModal
-        allShops={allShops}
+        allShops={shopsList}
         setIsCreateNewShop={() => {setIsOpenModalPassword(true)}}
         isOpenModalCreate={openModalCreateShop}
         setIsOpenModalCreate={setOpenModalCreateShop}

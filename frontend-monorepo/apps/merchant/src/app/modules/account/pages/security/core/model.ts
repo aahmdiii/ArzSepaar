@@ -26,17 +26,27 @@ export interface IParams {
   }
 }
 
+export interface IDeletedItem {
+  shopId?: string,
+  id: string
+}
+
 export interface IShopWallets {
   shop?: string,
   currency: string,
   address: string,
   status?: string,
-  token?: string
+  token?: string,
+  id?: string
 }
 
 export interface ICreatePayoutWallets {
   id?: string,
   payload: IShopWallets,
+}
+export interface IDeleteWithdrawalWallet {
+  shopId?: string,
+  id: string,
 }
 
 export interface ICreateIps {

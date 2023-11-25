@@ -33,10 +33,6 @@ const DateInput: FC<DateInputType> = ({
     return 'Period';
   };
 
-  useEffect(() => {
-    console.log(state, 'state');
-  }, [state]);
-
   return (
     <Container
       sx={{

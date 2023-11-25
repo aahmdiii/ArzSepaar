@@ -38,6 +38,8 @@ const Security: FC = () => {
     data: ipShopList,
     isLoading: isLoadingGetIP,
   } = useMutation(apiSecurity.useGetIpsShop);
+  const { mutate: deleteShopApi } = useMutation(apiSecurity.useDeleteIps);
+
 
   const [openModalCreateWallet, setOpenModalCreateWallet] = useState(false);
   const [showTableOptions, setShowTableOptions] = useState({
@@ -60,6 +62,7 @@ const Security: FC = () => {
   const [addressShop, setAddressShop] = useState('');
   const [otpIp, setOtpIp] = useState(false);
   const { mutate: createIp } = useMutation(apiSecurity.useCreateIps);
+  const { mutate: deleteWithdrawalsWallets } = useMutation(apiSecurity.useDeleteWithdrawalWallet);
   const [filterIps, setFilterIps] = useState({
     limit: 10,
     offset: 0,
@@ -89,6 +92,7 @@ const Security: FC = () => {
           toast.success('Success create new payout wallets');
           setOpenModalCreateWallet(false);
           setOpenOtp(false);
+          getPayoutWallet();
         },
       }
     );
@@ -108,7 +112,15 @@ const Security: FC = () => {
       }
     );
   };
-
+  const getIpList = () => {
+    getIpsList({
+      id: currentShop?.id,
+      params: {
+        limit: filterIps.limit,
+        offset: filterIps.offset,
+      },
+    });
+  };
   const createIpShop = (token: string) => {
     createIp(
       {
@@ -121,22 +133,36 @@ const Security: FC = () => {
       {
         onSuccess: ({ data }) => {
           toast.success('Create New IPs');
+          getIpList();
           setOtpIp(false);
           setOpenModalIp(false);
         },
       }
     );
   };
-
-  const getIpList = () => {
-    getIpsList({
-      id: currentShop?.id,
-      params: {
-        limit: filterIps.limit,
-        offset: filterIps.offset,
-      },
+  const deleteIps = (ipsId: string) => {
+    deleteShopApi({
+      shopId: currentShop?.id as string,
+      id: ipsId
+    }, {
+      onSuccess: ({data}) => {
+        getIpList();
+        toast.success('Deleted IP');
+      }
     });
-  };
+  }
+
+  const deletedWallet = (id: string) => {
+    deleteWithdrawalsWallets({
+      shopId: currentShop?.id,
+      id: id
+    }, {
+      onSuccess: ({data}) => {
+        toast.success('Deleted');
+        getPayoutWallet();
+      }
+    })
+  }
 
   useEffect(() => {
     getSessions();
@@ -175,6 +201,7 @@ const Security: FC = () => {
         count={payoutWalletsList?.data.count}
         payoutWalletsList={payoutWalletsList?.data.results}
         callBackOpenModalNewWallet={() => setOpenModalCreateWallet(true)}
+        deleteAction={(id) => deletedWallet(id)}
       />
       {payoutWalletsList?.data.count > 10 && (
         <Box mb={2}>
@@ -221,6 +248,7 @@ const Security: FC = () => {
         count={ipShopList?.data.count}
         callbackCreateIp={() => setOpenModalIp(true)}
         ipsList={ipShopList?.data.results}
+        deleteIps={(ipsShopId) => deleteIps(ipsShopId)}
       />
       <Box mb={2}>
         {ipShopList?.data.count !== 0 && !isLoadingGetIP && (

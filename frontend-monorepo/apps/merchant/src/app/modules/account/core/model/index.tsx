@@ -8,8 +8,8 @@ export interface IListTabsItem {
 
 export interface IMemberShipSelect {
   titleMemberSelect: string,
-  valueMemberSelect: number,
-  callbackMember: (event:number) => void
+  valueMemberSelect: string,
+  callbackMember: (event:string) => void
 }
 
 export interface IMemberShipItem {
@@ -18,11 +18,11 @@ export interface IMemberShipItem {
   modified_at: string,
   user: string,
   shop: string,
-  invoices: number,
-  payments: number,
-  api_keys: number,
-  balances: number,
-  shop_settings: number
+  invoices: string,
+  payments: string,
+  api_keys: string,
+  balances: string,
+  shop_settings: string
 }
 
 export interface IMemberShipSection {
