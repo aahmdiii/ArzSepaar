@@ -684,7 +684,6 @@ class ReferralLinkSerializer(ModelSerializer):
         decimal_places=ROUND_DECIMAL,
         read_only=True,
     )
-    page: CharField = CharField(read_only=True)
     registrations_count: IntegerField = IntegerField(read_only=True)
     visited_count: IntegerField = IntegerField(read_only=True)
 
