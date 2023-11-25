@@ -67,15 +67,13 @@ from backend.srvs.gateway.core.settings import (
 
 class ShopTokenSerializer(ModelSerializer):
     token: CharField = CharField(source="key", read_only=True)
-    shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(read_only=True)
-    user: PrimaryKeyRelatedField = PrimaryKeyRelatedField(read_only=True)
+    created: DateTimeField = DateTimeField(read_only=True)
 
     class Meta:
         model = ShopToken
         fields = [
             "token",
-            "user",
-            "shop",
+            "created",
         ]
 
     def create(self, validated_data):
