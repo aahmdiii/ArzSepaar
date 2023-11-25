@@ -38,12 +38,6 @@ class InsufficientNativeCurrency(APIException):
     default_code = "insufficient_native_currency"
 
 
-class EmptyWebhook(APIException):
-    status_code = status.HTTP_400_BAD_REQUEST
-    default_detail = "webhook should not be empty"
-    default_code = "empty_webhook"
-
-
 class InvalidInvoice(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "invalid invoice"

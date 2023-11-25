@@ -27,7 +27,11 @@ def publish_payment_hook(sender: Payment, instance, **kwargs):
         return
 
     serializer = PaymentSerializer(instance=instance)
+
     shop: Shop = instance.preliminary_transaction.shop
+    if not shop.webhook_url:
+        return
+
     hook = {
         "shop": str(shop.id),
         "url": shop.webhook_url,
