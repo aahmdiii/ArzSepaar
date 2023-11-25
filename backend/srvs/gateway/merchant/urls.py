@@ -64,7 +64,7 @@ shop_router.register(
 shop_router.register(r"referral-links", ShopViewSet.ReferralLinkViewSet,
                      basename="merchant_referral_links")
 shop_router.register(
-    r"shops-currencies",
+    r"currencies",
     ShopViewSet.ShopCurrencyViewSet,
     basename="merchant_shops_currencies",
 )
