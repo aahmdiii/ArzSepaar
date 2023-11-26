@@ -3106,8 +3106,12 @@ class Block(BaseAbstractModel):
             transactions__isnull=True,
         )
         active_wallets = []
-        for _payment in payments:
-            active_wallets.append(a)
+        for payment in payments:
+            active_wallets.append({
+                "address": payment.wallet.address,
+                "payment": str(payment.id),
+                "currency_name": payment.currency.name,
+            })
 
         if len(active_wallets) == 0:
             return
