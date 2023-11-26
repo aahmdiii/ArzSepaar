@@ -1,29 +1,20 @@
-import React, { FC, ReactNode, useEffect, useState } from 'react';
+import React, {FC, ReactNode, useEffect, useState} from 'react';
 import Box from '@mui/material/Box';
-import {
-  DateInput,
-  DatePicker,
-  FilterContainer,
-  ZionBaseCard,
-} from '@new-zion/theme-ui';
+import {DateInput, DatePicker, FilterContainer, ZionBaseCard,} from '@new-zion/theme-ui';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
-import { useNavigate } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
-import { invoiceLink } from './core/service';
+import {useNavigate} from 'react-router-dom';
+import {useTranslation} from 'react-i18next';
+import {invoiceLink} from './core/service';
 import Pagination from '@mui/material/Pagination';
-import {
-  IInvoiceListDto,
-  IResponse,
-} from '@merchant/app/modules/invoice/core/model';
+import {IInvoiceListDto, IResponse,} from '@merchant/app/modules/invoice/core/model';
 import ModalWatchTableItem from './core/component/ModalWatchTableItem';
 import TableInvoiceLink from './core/component/TableInvoiceLink';
-import { useMutation } from '@tanstack/react-query';
+import {useMutation} from '@tanstack/react-query';
 import DrawerInvoiceLink from '@merchant/app/modules/invoice/pages/invoice-link/core/component/DrawerInvoiceLink';
-import { useShopContext } from '@merchant/core/context/ShopProvider';
+import {useShopContext} from '@merchant/core/context/ShopProvider';
 import Typography from '@mui/material/Typography';
-import { ZionColor } from '@mui/material/styles/createPalette';
-import Button from '@mui/material/Button';
+import {ZionColor} from '@mui/material/styles/createPalette';
 import moment from 'moment';
 
 export interface IGridContainer {
@@ -68,6 +59,8 @@ const InvoiceLink: FC = () => {
   });
   const [invoiceList, setInvoiceList] = useState<IInvoiceListDto[]>([]);
   const [pagePaginationCurrent, setPagePaginationCurrent] = useState(1);
+  const [isShowDatePicker, setShowDatePicker] = useState(true);
+
   const {
     mutate: getInvoiceLink,
     isLoading: isLoadingGetInformation,
@@ -98,6 +91,7 @@ const InvoiceLink: FC = () => {
   };
 
   const clearFilter = () => {
+    setShowDatePicker(true)
     setFilterField({
       reference__icontains: '',
       order_id__icontains: '',
@@ -168,6 +162,7 @@ const InvoiceLink: FC = () => {
   ]);
 
   const acceptedDatePicker = () => {
+    setShowDatePicker(false);
     setFilterField((prevState) => ({
       ...prevState,
       created_at__gt: moment
@@ -256,7 +251,7 @@ const InvoiceLink: FC = () => {
                 <Grid item xs={3}>
                   <DateInput
                     state={datePickerState}
-                    isAllTime={false}
+                    isAllTime={isShowDatePicker}
                     setShow={() => setIsDatePickerOpen(true)}
                   />
                   <DatePicker

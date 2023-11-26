@@ -32,6 +32,7 @@ export const GridSection: FC<IGridSection> = ({ children }) => {
 
 const Withdrawals: FC = () => {
   const { currentShop } = useShopContext();
+  const [isShowDatePickerAllTime, setShowDatePickerAllTime] = useState(true);
   const [fieldInput, setFieldInput] = useState({
     status: '',
     reference__icontains: '',
@@ -75,6 +76,7 @@ const Withdrawals: FC = () => {
   };
 
   const clearFilter = () => {
+    setShowDatePickerAllTime(true);
     setFieldInput({
       status: '',
       reference__icontains: '',
@@ -151,6 +153,7 @@ const Withdrawals: FC = () => {
   ]);
 
   const acceptedDatePicker = () => {
+    setShowDatePickerAllTime(false);
     setFieldInput((prevState) => ({
       ...prevState,
       created_at__gt: moment
@@ -211,7 +214,7 @@ const Withdrawals: FC = () => {
             <Grid item xs={3}>
               <DateInput
                 state={datePickerState}
-                isAllTime={false}
+                isAllTime={isShowDatePickerAllTime}
                 setShow={() => setIsDatePickerOpen(true)}
               />
               <DatePicker

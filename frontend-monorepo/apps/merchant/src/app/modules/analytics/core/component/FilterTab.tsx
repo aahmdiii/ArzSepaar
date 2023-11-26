@@ -27,7 +27,8 @@ export interface IFilterTab {
   setIsDatePickerOpen: React.Dispatch<React.SetStateAction<boolean>>
   stateDatePicker: StateType[]
   setStateDatePicker: React.Dispatch<React.SetStateAction<StateType[]>>
-  acceptDatePicker: () => void
+  acceptDatePicker: () => void,
+  isShowAllTime: boolean
 }
 
 const FilterTab: FC<IFilterTab> = ({
@@ -39,7 +40,8 @@ const FilterTab: FC<IFilterTab> = ({
   isDatePickerOpen,
   stateDatePicker,
   setStateDatePicker,
-  acceptDatePicker
+  acceptDatePicker,
+  isShowAllTime = false
 }) => {
   const [timeUnit, setTimeUnit] = useState('year');
   const date = moment.now();
@@ -78,7 +80,7 @@ const FilterTab: FC<IFilterTab> = ({
           <Box>
             <DateInput
               state={stateDatePicker}
-              isAllTime={false}
+              isAllTime={isShowAllTime}
               setShow={() => setIsDatePickerOpen(true)}
             />
             <DatePicker

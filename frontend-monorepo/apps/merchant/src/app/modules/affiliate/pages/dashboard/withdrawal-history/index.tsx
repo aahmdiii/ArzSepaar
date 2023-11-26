@@ -49,6 +49,7 @@ export const GridContainer: FC<IGridContainer> = ({ children }) => {
 const WithdrawalHistory: FC = () => {
   const { t } = useTranslation();
   const { currentShop } = useShopContext();
+  const [isShowAllTime, setIsShowAllTime] = useState(true)
   const [withdrawalData, setWithdrawalData] = useState<IWithdrawalHistory[]>();
   const [pageCount, setPageCount] = useState<number>();
   const [page, setPage] = useState(1);
@@ -148,6 +149,7 @@ const WithdrawalHistory: FC = () => {
   };
 
   const closeFilter = () => {
+    setIsShowAllTime(true);
     setInputValues({
       reference__icontains: '',
       address__icontains: '',
@@ -228,6 +230,7 @@ const WithdrawalHistory: FC = () => {
   const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
 
   const acceptedDatePicker = () => {
+    setIsShowAllTime(false);
     setInputValues((prevState) => ({
       ...prevState,
       created_at__gt: moment
@@ -301,7 +304,7 @@ const WithdrawalHistory: FC = () => {
             <Grid item xs={3}>
               <DateInput
                 state={datePickerField}
-                isAllTime={false}
+                isAllTime={isShowAllTime}
                 setShow={() => setIsDatePickerOpen(true)}
               />
               <DatePicker

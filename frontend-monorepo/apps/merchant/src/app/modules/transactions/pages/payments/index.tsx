@@ -61,6 +61,15 @@ const Payments: FC = () => {
   });
   const [countPage, setCountPage] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
+  const [isShowAllTime, setIsShowAllTime] = useState(true);
+  const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
+  const [datePickerState, setDatePickerState] = useState([
+    {
+      startDate: new Date(moment().startOf('month').toLocaleString()),
+      key: 'selection',
+      endDate: new Date(),
+    },
+  ]);
   const {
     mutate: getTransactions,
     isLoading: loadingData,
@@ -95,6 +104,8 @@ const Payments: FC = () => {
   };
 
   const clearFilter = () => {
+    setIsShowAllTime(true)
+    setIsShowAllTime(true)
     setFieldInput({
       reference__icontains: '',
       transactions__transaction_hash__icontains: '',
@@ -196,16 +207,9 @@ const Payments: FC = () => {
     );
   };
 
-  const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
-  const [datePickerState, setDatePickerState] = useState([
-    {
-      startDate: new Date(moment().startOf('month').toLocaleString()),
-      key: 'selection',
-      endDate: new Date(),
-    },
-  ]);
 
   const acceptedDatePicker = () => {
+    setIsShowAllTime(false);
     setFieldInput((prevState) => ({
       ...prevState,
       created_at__gt: moment
@@ -327,7 +331,7 @@ const Payments: FC = () => {
             <Grid item xs={3}>
               <DateInput
                 state={datePickerState}
-                isAllTime={false}
+                isAllTime={isShowAllTime}
                 setShow={() => setIsDatePickerOpen(true)}
               />
               <DatePicker

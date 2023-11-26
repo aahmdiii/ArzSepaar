@@ -35,6 +35,7 @@ export const GridSection: FC<IGridSection> = ({ children }) => {
 
 const Conversions: FC = () => {
   const { currentShop } = useShopContext();
+  const [isShowDatePickerAllTime, setShowDatePickerAllTime] = useState(true);
   const [fieldInput, setFieldInput] = useState({
     status: '',
     currency__coin__name: '',
@@ -71,6 +72,7 @@ const Conversions: FC = () => {
   const { t } = useTranslation();
 
   const clearFilter = () => {
+    setShowDatePickerAllTime(true);
     setFieldInput({
       status: '',
       destination_currency__coin__name: '',
@@ -191,6 +193,7 @@ const Conversions: FC = () => {
   ]);
 
   const acceptedDatePicker = () => {
+    setShowDatePickerAllTime(false);
     setFieldInput((prevState) => ({
       ...prevState,
       created_at__gt: moment
@@ -262,7 +265,7 @@ const Conversions: FC = () => {
             <Grid item xs={3}>
               <DateInput
                 state={datePickerState}
-                isAllTime={false}
+                isAllTime={isShowDatePickerAllTime}
                 setShow={() => setIsDatePickerOpen(true)}
               />
               <DatePicker

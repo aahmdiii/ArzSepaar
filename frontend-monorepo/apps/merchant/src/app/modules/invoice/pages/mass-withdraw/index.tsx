@@ -41,6 +41,7 @@ const MassPayouts: FC = () => {
   const navigate = useNavigate();
   const { currentShop } = useShopContext();
   const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [isShowDatePickerAllTime, setShowDatePickerAllTime] = useState(true);
   const [informationModal, setInformationModal] = useState<IWithdrawalInfo>();
   const [pageCount, setPageCount] = useState<number>();
   const [page, setPage] = useState(1);
@@ -138,6 +139,7 @@ const MassPayouts: FC = () => {
   };
 
   const closeFilter = () => {
+    setShowDatePickerAllTime(true);
     setInputValues({
       reference__icontains: '',
       created_at__gt: '',
@@ -203,6 +205,7 @@ const MassPayouts: FC = () => {
   ]);
 
   const acceptedDatePicker = () => {
+    setShowDatePickerAllTime(false);
     setInputValues((prevState) => ({
       ...prevState,
       created_at__gt: moment
@@ -279,7 +282,7 @@ const MassPayouts: FC = () => {
             <Grid item xs={3}>
               <DateInput
                 state={datePickerState}
-                isAllTime={false}
+                isAllTime={isShowDatePickerAllTime}
                 setShow={() => setIsDatePickerOpen(true)}
               />
               <DatePicker

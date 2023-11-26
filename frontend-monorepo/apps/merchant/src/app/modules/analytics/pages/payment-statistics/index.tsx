@@ -24,6 +24,7 @@ const PaymentStatistics: FC = () => {
   const [createdAtGt, setCreatedAtGt] = useState('');
   const [createdAtLt, setCreatedAtLt] = useState('');
   const [typeUnit, setTypeUnit] = useState('month');
+  const [isShowAllTime, setIsShowAllTime] = useState(true);
   const { mutate: getDailyDeposit } = useMutation(analyticsAPI.useDailyDeposit);
   const { mutate: getMonthlyDeposit } = useMutation(
     analyticsAPI.useMonthlyDeposits
@@ -75,6 +76,10 @@ const PaymentStatistics: FC = () => {
     }
   }, [createdAtGt, createdAtLt]);
 
+  useEffect(() => {
+    setIsShowAllTime(true);
+  }, [typeUnit]);
+
   const xAxisData: any = [];
   const yAxisData: any = [];
   chartList.forEach((i: IChart) => {
@@ -98,6 +103,7 @@ const PaymentStatistics: FC = () => {
     },
   ]);
   const acceptedDatePicker = () => {
+    setIsShowAllTime(false);
     const start = moment
       .utc(datePickerField[0].startDate)
       .startOf('day')
@@ -123,6 +129,7 @@ const PaymentStatistics: FC = () => {
         setStateDatePicker={setDatePickerField}
         stateDatePicker={datePickerField}
         acceptDatePicker={acceptedDatePicker}
+        isShowAllTime={isShowAllTime}
       />
       {chartType === 'bar' ? (
         <Box

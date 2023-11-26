@@ -43,6 +43,7 @@ const Income: FC = () => {
     created_at__gt: '',
     created_at__lt: '',
   });
+  const [isShowAllTime, setIsShowAllTime] = useState(true)
   const [totalCount, setTotalCount] = useState(0);
   const { t } = useTranslation();
   const [incomesData, setIncomesData] = useState<IIncomes[] | undefined>();
@@ -133,6 +134,7 @@ const Income: FC = () => {
   };
 
   const closeFilter = () => {
+    setIsShowAllTime(true)
     setInputValues({
       reference__icontains: '',
       email__icontains: '',
@@ -211,6 +213,7 @@ const Income: FC = () => {
   const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
 
   const acceptedDatePicker = () => {
+    setIsShowAllTime(false);
     setInputValues((prevState) => ({
       ...prevState,
       created_at__gt: moment
@@ -275,7 +278,7 @@ const Income: FC = () => {
               <Grid item xs={3}>
                 <DateInput
                   state={datePickerState}
-                  isAllTime={false}
+                  isAllTime={isShowAllTime}
                   setShow={() => setIsDatePickerOpen(true)}
                 />
                 <DatePicker
