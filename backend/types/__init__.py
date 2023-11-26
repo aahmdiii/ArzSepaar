@@ -11,6 +11,7 @@ class BankTransaction(TypedDict):
     receiver: str
     amount: int
     currency: str
+    payment: str | None
 
 
 class Transaction(BankTransaction):
@@ -29,10 +30,12 @@ class TimedTransaction(HashedTransaction):
 class HeightTransaction(TimedTransaction):
     height: int | None
     fee: int | None
+    payment: str | None
 
 
 class PrivateTransaction(Transaction):
     private_key: str
+    payment: str | None
 
 
 class WithdrawTransaction(PrivateTransaction):
@@ -47,7 +50,8 @@ class Block(TypedDict):
 
 class ActiveWallet(TypedDict):
     address: int
-    currency_name: int
+    currency_name: str
+    payment: str
 
 
 class BlockTransaction:

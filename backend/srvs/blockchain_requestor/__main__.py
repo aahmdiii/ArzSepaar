@@ -57,6 +57,8 @@ def callback(request: Request):
             transaction: PrivateTransaction = request["payload"]
             result = send_transaction(blockchain, transaction)
             new_transaction = blockchain.get_transaction(result["tx_hash"])[0]
+            new_transaction = dict(new_transaction) | {"payment": transaction["payment"]}
+
             if transaction["receiver"] == BANK_ADDRESS:
                 gateway.create_reclaim(
                     transaction=new_transaction,
@@ -103,6 +105,7 @@ def callback(request: Request):
             )
 
             new_transaction = blockchain.get_transaction(result["tx_hash"])[0]
+            new_transaction = dict(new_transaction) | {"payment": transaction["payment"]}
             gateway.create_delegate_and_collect(
                 transaction=new_transaction,
             )

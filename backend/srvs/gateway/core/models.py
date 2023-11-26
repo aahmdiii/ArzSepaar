@@ -57,7 +57,6 @@ from django.db.models import (
 )
 from django.db.models.expressions import CombinedExpression
 from django.db.models.functions import Coalesce, Lower, Trunc
-from django.shortcuts import get_object_or_404
 from django.template.loader import render_to_string
 from django.utils import timezone
 from django.utils.timezone import make_aware
@@ -1397,9 +1396,8 @@ class PreliminaryTransaction(BaseAbstractModel):
     )
 
     def save(self, *args, **kwargs):
-        if self._state.adding:
-            if not self.shop.active:
-                raise GeneratePreliminaryForDeactivatedShop
+        if self._state.adding and not self.shop.active:
+            raise GeneratePreliminaryForDeactivatedShop
 
         super().save(*args, **kwargs)
 
@@ -2175,6 +2173,7 @@ class Payment(TransactionRequest):
                     "amount": int(self.balance),
                     "currency": self.currency.name,
                     "private_key": self.wallet.private_key,
+                    "payment": str(self.id),
                 }
                 self.async_blockchain_client.send_transaction(transaction)
 
@@ -2190,6 +2189,7 @@ class Payment(TransactionRequest):
                 "receiver": self.wallet.address,
                 "amount": int(self.currency.network.delegate_amount),
                 "currency": native_currency.name,
+                "payment": str(self.id),
             }
             self.async_blockchain_client.send_bank_transaction(transaction)
 
@@ -2216,6 +2216,7 @@ class Payment(TransactionRequest):
                 "amount": int(balance),
                 "currency": native_currency.name,
                 "private_key": self.wallet.private_key,
+                "payment": str(self.id),
             }
             self.async_blockchain_client.send_transaction(transaction)
 
@@ -3026,19 +3027,6 @@ class Transaction(BaseAbstractModel):
         if self._state.adding:
             self.price = self.currency.coin.price
 
-            if not hasattr(self, "transaction_request"):
-                address = None
-                if self.type in (self.Type.DEPOSIT, self.Type.DELEGATE):
-                    address = self.receiver
-                elif self.type in (self.Type.COLLECT, self.Type.RECLAIM):
-                    address = self.sender
-
-                payment = get_object_or_404(
-                    Payment,
-                    wallet__address=address,
-                )
-                self.transaction_request = payment
-
             if self.type == self.Type.MANUAL_COLLECT:
                 payment: Payment = self.transaction_request
 
@@ -3118,11 +3106,8 @@ class Block(BaseAbstractModel):
             transactions__isnull=True,
         )
         active_wallets = []
-        for payment in payments:
-            active_wallets.append({
-                "address": payment.wallet.address,
-                "currency_name": payment.currency.name,
-            })
+        for _payment in payments:
+            active_wallets.append(a)
 
         if len(active_wallets) == 0:
             return

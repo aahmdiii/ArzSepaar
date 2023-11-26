@@ -210,7 +210,7 @@ class ConversionSerializer(BaseSerializer):
 
 
 class TransactionSerializer(BaseSerializer):
-    payment: UUIDField = UUIDField(source="transaction_request.payment.pk", read_only=True)
+    payment: UUIDField = UUIDField(source="transaction_request.payment.pk")
 
     class Meta:
         model = Transaction
@@ -227,6 +227,10 @@ class TransactionSerializer(BaseSerializer):
             "height",
             "fee",
         ]
+
+    def create(self, validated_data):
+        validated_data["transaction_request"] = Payment.objects.get(pk=validated_data["transaction_request"]["payment"]["pk"])
+        return super().create(validated_data)
 
 
 class WithdrawalSerializer(BaseSerializer):
