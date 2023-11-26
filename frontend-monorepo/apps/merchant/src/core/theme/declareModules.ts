@@ -1,5 +1,5 @@
-import {CSSProperties} from 'react';
-import {PaletteColor} from '@mui/material/styles/createPalette';
+import { CSSProperties } from 'react';
+import { PaletteColor } from '@mui/material/styles/createPalette';
 
 declare module '@mui/material/styles/createPalette' {
   export interface ZionColor {
@@ -14,8 +14,9 @@ declare module '@mui/material/styles/createPalette' {
     700?: string;
     800?: string;
     900?: string;
-    'dark'?: string;
-    'contrastText'?: string;
+    '100A'?: string;
+    dark?: string;
+    contrastText?: string;
   }
 
   interface CustomPalette {
@@ -27,11 +28,9 @@ declare module '@mui/material/styles/createPalette' {
     error: Partial<ZionColor>;
   }
 
-  interface Palette extends CustomPalette {
-  }
+  interface Palette extends CustomPalette {}
 
-  interface PaletteOptions extends CustomPalette {
-  }
+  interface PaletteOptions extends CustomPalette {}
 }
 
 declare module '@mui/material/styles' {

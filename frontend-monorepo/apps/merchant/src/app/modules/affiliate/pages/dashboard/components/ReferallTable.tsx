@@ -22,6 +22,7 @@ import { level } from '../../../core/constant';
 import { IFilterSession } from '../../../core/model';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
 import { ZionColor } from '@mui/material/styles/createPalette';
+import StyledContainer from '@merchant/app/modules/affiliate/core/styled/bottom-components';
 
 export interface IGridContainer {
   children: ReactNode;
@@ -178,73 +179,77 @@ const ReferralTable: FC = () => {
   };
 
   return (
-    <>
-      <FilterContainer
-        fileName="Referrals"
-        apply={() =>
-          filterApply(inputValues.email__icontains, inputValues.level)
-        }
-        closeFilter={() => {
-          closeFilter();
-        }}
-        totalCount={totalCount}
-        isLoading={loading}
-        isLoadingPdf={isLoadingPdf}
-        isLoadingExcel={isLoadingExcel}
-        dataForDownload={excelData}
-        dataForDownloadPdf={dataDownloadPdf}
-        dataExportExcel={() => downloadExcel()}
-        dataExportPdf={() => downloadDataPdf()}
-        applyPdf={() => downloadDataPdf()}
-        applyExcel={() => downloadExcel()}
-      >
-        <Box display="flex" gap={2} flexWrap="wrap">
-          <Grid container spacing={2}>
-            <GridContainer>
-              <ZionSelect
-                options={level}
-                value={inputValues.level}
-                callback={(e) => handleInputChange('level', e)}
-              />
-            </GridContainer>
-            <GridContainer>
-              <TextField
-                placeholder={t('global.email')}
-                value={inputValues.email__icontains}
-                onChange={(e) =>
-                  handleInputChange('email__icontains', e.target.value)
-                }
-              />
-            </GridContainer>
-          </Grid>
-        </Box>
-      </FilterContainer>
-      <TableList headerCells={referralTableHeader}>
-        {referralData ? (
-          referralData?.map((row) => (
-            <TableRow key={row.id}>
-              <TableCell align="center">{row.level}</TableCell>
-              <TableCell align="center">{validateString(row.email)}</TableCell>
-              <TableCell align="center">{row.transaction_count}</TableCell>
-              <TableCell align="center">
-                <Typography>{row.total_amount}</Typography>
-              </TableCell>
-            </TableRow>
-          ))
-        ) : (
-          <TableRowsLoader rowsNum={10} column={4} />
+    <Box>
+      <StyledContainer>
+        <FilterContainer
+          fileName="Referrals"
+          apply={() =>
+            filterApply(inputValues.email__icontains, inputValues.level)
+          }
+          closeFilter={() => {
+            closeFilter();
+          }}
+          totalCount={totalCount}
+          isLoading={loading}
+          isLoadingPdf={isLoadingPdf}
+          isLoadingExcel={isLoadingExcel}
+          dataForDownload={excelData}
+          dataForDownloadPdf={dataDownloadPdf}
+          dataExportExcel={() => downloadExcel()}
+          dataExportPdf={() => downloadDataPdf()}
+          applyPdf={() => downloadDataPdf()}
+          applyExcel={() => downloadExcel()}
+        >
+          <Box display="flex" gap={2} flexWrap="wrap">
+            <Grid container spacing={2}>
+              <GridContainer>
+                <ZionSelect
+                  options={level}
+                  value={inputValues.level}
+                  callback={(e) => handleInputChange('level', e)}
+                />
+              </GridContainer>
+              <GridContainer>
+                <TextField
+                  placeholder={t('global.email')}
+                  value={inputValues.email__icontains}
+                  onChange={(e) =>
+                    handleInputChange('email__icontains', e.target.value)
+                  }
+                />
+              </GridContainer>
+            </Grid>
+          </Box>
+        </FilterContainer>
+        <TableList headerCells={referralTableHeader}>
+          {referralData ? (
+            referralData?.map((row) => (
+              <TableRow key={row.id}>
+                <TableCell align="center">{row.level}</TableCell>
+                <TableCell align="center">
+                  {validateString(row.email)}
+                </TableCell>
+                <TableCell align="center">{row.transaction_count}</TableCell>
+                <TableCell align="center">
+                  <Typography>{row.total_amount}</Typography>
+                </TableCell>
+              </TableRow>
+            ))
+          ) : (
+            <TableRowsLoader rowsNum={10} column={4} />
+          )}
+        </TableList>
+        {data?.data.count === 0 && !loading && (
+          <Box textAlign="left" padding="0 0 20px 20px">
+            <Typography
+              variant="xMedium"
+              color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+            >
+              {t('global.NoDataYet')}
+            </Typography>
+          </Box>
         )}
-      </TableList>
-      {data?.data.count === 0 && !loading && (
-        <Box textAlign="left" padding="0 0 20px 20px">
-          <Typography
-            variant="xMedium"
-            color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
-          >
-            {t('global.NoDataYet')}
-          </Typography>
-        </Box>
-      )}
+      </StyledContainer>
       {data?.data.count > 0 && !loading && (
         <Stack padding="10px">
           <Pagination
@@ -256,7 +261,7 @@ const ReferralTable: FC = () => {
           />
         </Stack>
       )}
-    </>
+    </Box>
   );
 };
 

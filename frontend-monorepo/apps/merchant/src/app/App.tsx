@@ -1,72 +1,85 @@
-import {Outlet} from 'react-router-dom';
+import { Outlet } from 'react-router-dom';
 import Container from '@mui/material/Container';
-import {Footer, Sidebar} from '@new-zion/theme-ui';
-import {ZionMain} from './styled';
+import { Footer, Sidebar } from '@new-zion/theme-ui';
+import { ZionMain } from './styled';
 import Box from '@mui/material/Box';
-import {sidebarBottom, sidebarTop} from '@merchant/core/constant/sidebar';
-import {useEffect, useState} from 'react';
+import { sidebarBottom, sidebarTop } from '@merchant/core/constant/sidebar';
+import { useEffect, useState } from 'react';
 import ActiveShopModal from '@merchant/core/components/ActiveShopModal';
-import {useShopContext} from '@merchant/core/context/ShopProvider';
+import { useShopContext } from '@merchant/core/context/ShopProvider';
 import CreateNewShop from '@merchant/core/components/CreateNewShop';
-import {useMutation} from '@tanstack/react-query';
-import {getShops} from '@merchant/core/services/shopApi';
-import {toast} from 'react-toastify';
-import {IShopInformation} from '@merchant/core/models/dto';
+import { useMutation } from '@tanstack/react-query';
+import { getShops } from '@merchant/core/services/shopApi';
+import { toast } from 'react-toastify';
+import { IShopInformation } from '@merchant/core/models/dto';
 
 function App () {
   const { currentShop } = useShopContext();
   const [openModalCreateShop, setOpenModalCreateShop] = useState(false);
-  const [isOpenModalPassword, setIsOpenModalPassword] = useState<boolean>(false);
-  const { mutate: createShopWithPassword } = useMutation(getShops.useCreateShop)
+  const [isOpenModalPassword, setIsOpenModalPassword] =
+    useState<boolean>(false);
+  const { mutate: createShopWithPassword } = useMutation(
+    getShops.useCreateShop
+  );
   const { mutate: getAllShops } = useMutation(getShops.useGetShops);
-  const [ shopsList, setShopsList ] = useState<IShopInformation[]>([]);
+  const [shopsList, setShopsList] = useState<IShopInformation[]>([]);
   const getAllShop = () => {
     getAllShops(undefined, {
-      onSuccess: ({data}) => {
-        setShopsList(data.results)
-      }
-    })
-  }
+      onSuccess: ({ data }) => {
+        setShopsList(data.results);
+      },
+    });
+  };
 
   useEffect(() => {
     getAllShop();
   }, [openModalCreateShop]);
 
   const createNewShop = (name: string, password: string) => {
-    createShopWithPassword({
-      payload: {
-        password: password,
-        name: name
+    createShopWithPassword(
+      {
+        payload: {
+          password: password,
+          name: name,
+        },
+      },
+      {
+        onSuccess: ({ data }) => {
+          toast.success('Success create New Shop');
+          getAllShop();
+          setIsOpenModalPassword(false);
+        },
       }
-    }, {
-      onSuccess: ({data}) => {
-        toast.success('Success create New Shop');
-        getAllShop();
-        setIsOpenModalPassword(false)
-      }
-    })
-  }
+    );
+  };
 
   return (
     <>
       <Sidebar
         sidebarBottom={sidebarBottom}
         sidebarTop={sidebarTop}
-        isShowWidget={shopsList.length > 0}
+        isShowWidget={shopsList.length > 1}
         onActionWidget={(event) => setOpenModalCreateShop(true)}
         shopName={currentShop?.name}
       />
       <ZionMain marginX={'auto'}>
-        <Container sx={{maxWidth: 'unset !important'}}>
-          <Box  display="flex" flexDirection="column" gap={4} sx={{ margin: { md: '0', xs: '90px 0 0 0' } }}>
-            <Outlet/>
+        <Container sx={{ maxWidth: 'unset !important' }}>
+          <Box
+            display="flex"
+            flexDirection="column"
+            gap={4}
+            sx={{ margin: { md: '0', xs: '90px 0 0 0' } }}
+          >
+            <Outlet />
           </Box>
         </Container>
-        <Footer/>
+        <Footer />
       </ZionMain>
       <ActiveShopModal
         allShops={shopsList}
-        setIsCreateNewShop={() => {setIsOpenModalPassword(true)}}
+        setIsCreateNewShop={() => {
+          setIsOpenModalPassword(true);
+        }}
         isOpenModalCreate={openModalCreateShop}
         setIsOpenModalCreate={setOpenModalCreateShop}
       />

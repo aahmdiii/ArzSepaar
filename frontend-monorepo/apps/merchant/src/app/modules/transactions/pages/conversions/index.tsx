@@ -23,6 +23,7 @@ import { ZionColor } from '@mui/material/styles/createPalette';
 import { useTranslation } from 'react-i18next';
 import { IGridSection } from '@merchant/app/modules/invoice/core/model';
 import moment from 'moment/moment';
+import StyledContainer from '@merchant/app/modules/transactions/core/styled/bottom-components';
 
 export const GridSection: FC<IGridSection> = ({ children }) => {
   return (
@@ -204,91 +205,93 @@ const Conversions: FC = () => {
     setIsDatePickerOpen(false);
   };
   return (
-    <>
-      <FilterContainer
-        fileName="PaymentsReport"
-        closeFilter={() => clearFilter()}
-        totalCount={countPage}
-        apply={() => applyFilter()}
-        isLoading={isLoadingData}
-        isLoadingPdf={isLoadingPdf}
-        isLoadingExcel={isLoadingExcel}
-        dataForDownload={excelData}
-        dataForDownloadPdf={dataDownloadPdf}
-        dataExportExcel={() => downloadExcel()}
-        dataExportPdf={() => downloadDataPdf()}
-        applyPdf={() => downloadDataPdf()}
-        applyExcel={() => downloadExcel()}
-      >
-        <Grid container gap={1}>
-          <GridSection>
-            <ZionSelect
-              options={conversionsTransactionStatus}
-              value={fieldInput.status}
-              callback={(e) =>
-                setFieldInput({
-                  ...fieldInput,
-                  status: e as string,
-                })
-              }
-            />
-          </GridSection>
-          <GridSection>
-            <ZionSelect
-              options={currencyList}
-              value={fieldInput.currency__coin__name}
-              callback={(e) =>
-                setFieldInput({
-                  ...fieldInput,
-                  currency__coin__name: e as string,
-                })
-              }
-            />
-          </GridSection>
-          <GridSection>
-            <ZionSelect
-              options={currencyTo}
-              value={fieldInput.destination_currency__coin__name}
-              callback={(e) =>
-                setFieldInput({
-                  ...fieldInput,
-                  destination_currency__coin__name: e as string,
-                })
-              }
-            />
-          </GridSection>
-          <Grid item xs={3}>
-            <DateInput
-              state={datePickerState}
-              isAllTime={false}
-              setShow={() => setIsDatePickerOpen(true)}
-            />
-            <DatePicker
-              isOpen={isDatePickerOpen}
-              setModalOpen={setIsDatePickerOpen}
-              state={datePickerState}
-              setState={setDatePickerState}
-              hasDateRange={true}
-              hasDatePicker={true}
-              onAccept={acceptedDatePicker}
-            />
+    <Box>
+      <StyledContainer>
+        <FilterContainer
+          fileName="PaymentsReport"
+          closeFilter={() => clearFilter()}
+          totalCount={countPage}
+          apply={() => applyFilter()}
+          isLoading={isLoadingData}
+          isLoadingPdf={isLoadingPdf}
+          isLoadingExcel={isLoadingExcel}
+          dataForDownload={excelData}
+          dataForDownloadPdf={dataDownloadPdf}
+          dataExportExcel={() => downloadExcel()}
+          dataExportPdf={() => downloadDataPdf()}
+          applyPdf={() => downloadDataPdf()}
+          applyExcel={() => downloadExcel()}
+        >
+          <Grid container gap={1}>
+            <GridSection>
+              <ZionSelect
+                options={conversionsTransactionStatus}
+                value={fieldInput.status}
+                callback={(e) =>
+                  setFieldInput({
+                    ...fieldInput,
+                    status: e as string,
+                  })
+                }
+              />
+            </GridSection>
+            <GridSection>
+              <ZionSelect
+                options={currencyList}
+                value={fieldInput.currency__coin__name}
+                callback={(e) =>
+                  setFieldInput({
+                    ...fieldInput,
+                    currency__coin__name: e as string,
+                  })
+                }
+              />
+            </GridSection>
+            <GridSection>
+              <ZionSelect
+                options={currencyTo}
+                value={fieldInput.destination_currency__coin__name}
+                callback={(e) =>
+                  setFieldInput({
+                    ...fieldInput,
+                    destination_currency__coin__name: e as string,
+                  })
+                }
+              />
+            </GridSection>
+            <Grid item xs={3}>
+              <DateInput
+                state={datePickerState}
+                isAllTime={false}
+                setShow={() => setIsDatePickerOpen(true)}
+              />
+              <DatePicker
+                isOpen={isDatePickerOpen}
+                setModalOpen={setIsDatePickerOpen}
+                state={datePickerState}
+                setState={setDatePickerState}
+                hasDateRange={true}
+                hasDatePicker={true}
+                onAccept={acceptedDatePicker}
+              />
+            </Grid>
           </Grid>
-        </Grid>
-      </FilterContainer>
-      <TableConversions
-        conversionsList={conversionsList}
-        isLoading={isLoadingData}
-      />
-      {data?.data.count === 0 && !isLoadingData && (
-        <Box textAlign="left" padding="0 0 20px 20px">
-          <Typography
-            variant="xMedium"
-            color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
-          >
-            {t('global.NoDataYet')}
-          </Typography>
-        </Box>
-      )}
+        </FilterContainer>
+        <TableConversions
+          conversionsList={conversionsList}
+          isLoading={isLoadingData}
+        />
+        {data?.data.count === 0 && !isLoadingData && (
+          <Box textAlign="left" padding="0 0 20px 20px">
+            <Typography
+              variant="xMedium"
+              color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+            >
+              {t('global.NoDataYet')}
+            </Typography>
+          </Box>
+        )}
+      </StyledContainer>
       {countPage > 0 && (
         <Pagination
           shape="rounded"
@@ -309,7 +312,7 @@ const Conversions: FC = () => {
           }}
         />
       )}
-    </>
+    </Box>
   );
 };
 

@@ -1,7 +1,8 @@
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import {
-  DateInput, DatePicker,
+  DateInput,
+  DatePicker,
   FilterContainer,
   TableList,
   TableRowsLoader,
@@ -31,6 +32,7 @@ import { status } from '../../../core/constant';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
 import Typography from '@mui/material/Typography';
 import { ZionColor } from '@mui/material/styles/createPalette';
+import StyledContainer from '@merchant/app/modules/affiliate/core/styled/bottom-components';
 
 export interface IGridContainer {
   children: ReactNode;
@@ -102,7 +104,7 @@ const WithdrawalHistory: FC = () => {
     address,
     status,
     createAtGt,
-    createAtLt
+    createAtLt,
   }: IFilterSessionWithdrawal) => {
     getWithdrawal(
       {
@@ -127,7 +129,13 @@ const WithdrawalHistory: FC = () => {
     );
   };
 
-  const filterApply = (reference: string, address: string, status: string, createAtGt:string, createAtLt:string) => {
+  const filterApply = (
+    reference: string,
+    address: string,
+    status: string,
+    createAtGt: string,
+    createAtLt: string
+  ) => {
     withdrawalsFilter({
       limit: 10,
       offset: 0,
@@ -235,129 +243,131 @@ const WithdrawalHistory: FC = () => {
   };
 
   return (
-    <>
-      <FilterContainer
-        fileName="Withdrawal historys"
-        apply={() =>
-          filterApply(
-            inputValues.reference__icontains,
-            inputValues.address__icontains,
-            inputValues.status,
-            inputValues.created_at__gt,
-            inputValues.created_at__lt
-          )
-        }
-        isLoading={loading}
-        closeFilter={() => {
-          closeFilter();
-        }}
-        totalCount={totalCount}
-        isLoadingPdf={isLoadingPdf}
-        isLoadingExcel={isLoadingExcel}
-        dataForDownload={excelData}
-        dataForDownloadPdf={dataDownloadPdf}
-        dataExportExcel={() => downloadExcel()}
-        dataExportPdf={() => downloadDataPdf()}
-        applyPdf={() => downloadDataPdf()}
-        applyExcel={() => downloadExcel()}
-      >
-        <Box display="flex" gap={2} flexWrap="wrap">
-          <Grid container spacing={2}>
-            <GridContainer>
-              <TextField
-                placeholder={t('global.reference')}
-                value={inputValues.reference__icontains}
-                onChange={(e) =>
-                  handleInputChange('reference__icontains', e.target.value)
-                }
+    <Box>
+      <StyledContainer>
+        <FilterContainer
+          fileName="Withdrawal historys"
+          apply={() =>
+            filterApply(
+              inputValues.reference__icontains,
+              inputValues.address__icontains,
+              inputValues.status,
+              inputValues.created_at__gt,
+              inputValues.created_at__lt
+            )
+          }
+          isLoading={loading}
+          closeFilter={() => {
+            closeFilter();
+          }}
+          totalCount={totalCount}
+          isLoadingPdf={isLoadingPdf}
+          isLoadingExcel={isLoadingExcel}
+          dataForDownload={excelData}
+          dataForDownloadPdf={dataDownloadPdf}
+          dataExportExcel={() => downloadExcel()}
+          dataExportPdf={() => downloadDataPdf()}
+          applyPdf={() => downloadDataPdf()}
+          applyExcel={() => downloadExcel()}
+        >
+          <Box display="flex" gap={2} flexWrap="wrap">
+            <Grid container spacing={2}>
+              <GridContainer>
+                <TextField
+                  placeholder={t('global.reference')}
+                  value={inputValues.reference__icontains}
+                  onChange={(e) =>
+                    handleInputChange('reference__icontains', e.target.value)
+                  }
+                />
+              </GridContainer>
+              <GridContainer>
+                <TextField
+                  placeholder={t('tables.address')}
+                  value={inputValues.address__icontains}
+                  onChange={(e) =>
+                    handleInputChange('address__icontains', e.target.value)
+                  }
+                />
+              </GridContainer>
+              <GridContainer>
+                <ZionSelect
+                  options={status}
+                  value={inputValues.status}
+                  callback={(e) => handleInputChange('status', e)}
+                />
+              </GridContainer>
+            </Grid>
+            <Grid item xs={3}>
+              <DateInput
+                state={datePickerField}
+                isAllTime={false}
+                setShow={() => setIsDatePickerOpen(true)}
               />
-            </GridContainer>
-            <GridContainer>
-              <TextField
-                placeholder={t('tables.address')}
-                value={inputValues.address__icontains}
-                onChange={(e) =>
-                  handleInputChange('address__icontains', e.target.value)
-                }
+              <DatePicker
+                isOpen={isDatePickerOpen}
+                setModalOpen={setIsDatePickerOpen}
+                state={datePickerField}
+                setState={setDatePickerField}
+                hasDateRange={true}
+                hasDatePicker={true}
+                onAccept={acceptedDatePicker}
               />
-            </GridContainer>
-            <GridContainer>
-              <ZionSelect
-                options={status}
-                value={inputValues.status}
-                callback={(e) => handleInputChange('status', e)}
-              />
-            </GridContainer>
-          </Grid>
-          <Grid item xs={3}>
-            <DateInput
-              state={datePickerField}
-              isAllTime={false}
-              setShow={() => setIsDatePickerOpen(true)}
-            />
-            <DatePicker
-              isOpen={isDatePickerOpen}
-              setModalOpen={setIsDatePickerOpen}
-              state={datePickerField}
-              setState={setDatePickerField}
-              hasDateRange={true}
-              hasDatePicker={true}
-              onAccept={acceptedDatePicker}
-            />
-          </Grid>
-        </Box>
-      </FilterContainer>
-      <TableList headerCells={dataTableLabel()}>
-        {withdrawalData ? (
-          withdrawalData?.map((row) => (
-            <TableRow key={row.id}>
-              <TableCell align="center">{row.reference}</TableCell>
-              <TableCell align="center">{row.amount}</TableCell>
-              <TableCell
-                align="center"
-                sx={{ display: isMobile ? 'none' : 'table-cell' }}
-              >
-                {row.address}
-              </TableCell>
-              <TableCell align="center">
-                <Box>
-                  {moment
-                    .utc(new Date(row.created_at).toISOString())
-                    .format('D MMM YYYY, hh:mma')}
-                </Box>
-              </TableCell>
-              <TableCell
-                align="center"
-                sx={{ display: isMobile ? 'none' : 'table-cell' }}
-              >
-                <Box>
-                  {moment
-                    .utc(new Date(row.modified_at).toISOString())
-                    .format('D MMM YYYY, hh:mma')}
-                </Box>
-              </TableCell>
-              <TableCell
-                sx={{ display: isMobile ? 'none' : 'table-cell' }}
-                align="center"
-              >
-                {row.status}
-              </TableCell>
-            </TableRow>
-          ))
-        ) : (
-          <TableRowsLoader rowsNum={10} column={6} />
+            </Grid>
+          </Box>
+        </FilterContainer>
+        <TableList headerCells={dataTableLabel()}>
+          {withdrawalData ? (
+            withdrawalData?.map((row) => (
+              <TableRow key={row.id}>
+                <TableCell align="center">{row.reference}</TableCell>
+                <TableCell align="center">{row.amount}</TableCell>
+                <TableCell
+                  align="center"
+                  sx={{ display: isMobile ? 'none' : 'table-cell' }}
+                >
+                  {row.address}
+                </TableCell>
+                <TableCell align="center">
+                  <Box>
+                    {moment
+                      .utc(new Date(row.created_at).toISOString())
+                      .format('D MMM YYYY, hh:mma')}
+                  </Box>
+                </TableCell>
+                <TableCell
+                  align="center"
+                  sx={{ display: isMobile ? 'none' : 'table-cell' }}
+                >
+                  <Box>
+                    {moment
+                      .utc(new Date(row.modified_at).toISOString())
+                      .format('D MMM YYYY, hh:mma')}
+                  </Box>
+                </TableCell>
+                <TableCell
+                  sx={{ display: isMobile ? 'none' : 'table-cell' }}
+                  align="center"
+                >
+                  {row.status}
+                </TableCell>
+              </TableRow>
+            ))
+          ) : (
+            <TableRowsLoader rowsNum={10} column={6} />
+          )}
+        </TableList>
+        {data?.data.count === 0 && !loading && (
+          <Box textAlign="left" padding="0 0 20px 20px">
+            <Typography
+              variant="xMedium"
+              color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+            >
+              {t('global.NoDataYet')}
+            </Typography>
+          </Box>
         )}
-      </TableList>
-      {data?.data.count === 0 && !loading && (
-        <Box textAlign="left" padding="0 0 20px 20px">
-          <Typography
-            variant="xMedium"
-            color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
-          >
-            {t('global.NoDataYet')}
-          </Typography>
-        </Box>
-      )}
+      </StyledContainer>
       {data?.data.count > 0 && !loading && (
         <Stack padding="10px">
           <Pagination
@@ -369,7 +379,7 @@ const WithdrawalHistory: FC = () => {
           />
         </Stack>
       )}
-    </>
+    </Box>
   );
 };
 

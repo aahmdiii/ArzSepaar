@@ -22,6 +22,7 @@ import { IFilterSessionIncome, IIncomes } from '../../../core/model';
 import moment from 'moment';
 import Stack from '@mui/material/Stack';
 import { ZionColor } from '@mui/material/styles/createPalette';
+import StyledContainer from '@merchant/app/modules/affiliate/core/styled/bottom-components';
 
 export interface IGridContainer {
   children: ReactNode;
@@ -225,104 +226,106 @@ const Income: FC = () => {
   };
 
   return (
-    <>
-      <FilterContainer
-        fileName="Incomes"
-        apply={() =>
-          filterApply(
-            inputValues.reference__icontains,
-            inputValues.email__icontains,
-            inputValues.created_at__gt,
-            inputValues.created_at__lt
-          )
-        }
-        isLoading={loading}
-        closeFilter={() => {
-          closeFilter();
-        }}
-        totalCount={totalCount}
-        isLoadingPdf={isLoadingPdf}
-        isLoadingExcel={isLoadingExcel}
-        dataForDownload={excelData}
-        dataForDownloadPdf={dataDownloadPdf}
-        dataExportExcel={() => downloadExcel()}
-        dataExportPdf={() => downloadDataPdf()}
-        applyPdf={() => downloadDataPdf()}
-        applyExcel={() => downloadExcel()}
-      >
-        <Box display="flex" gap={2} flexWrap="wrap">
-          <Grid container spacing={2}>
-            <GridContainer>
-              <TextField
-                placeholder={t('global.reference')}
-                value={inputValues.reference__icontains}
-                onChange={(e) =>
-                  handleInputChange('reference__icontains', e.target.value)
-                }
-              />
-            </GridContainer>
-            <GridContainer>
-              <TextField
-                placeholder={t('global.email')}
-                value={inputValues.email__icontains}
-                onChange={(e) =>
-                  handleInputChange('email__icontains', e.target.value)
-                }
-              />
-            </GridContainer>
-            <Grid item xs={3}>
-              <DateInput
-                state={datePickerState}
-                isAllTime={false}
-                setShow={() => setIsDatePickerOpen(true)}
-              />
-              <DatePicker
-                isOpen={isDatePickerOpen}
-                setModalOpen={setIsDatePickerOpen}
-                state={datePickerState}
-                setState={setDatePickerState}
-                hasDateRange={true}
-                hasDatePicker={true}
-                onAccept={acceptedDatePicker}
-              />
+    <Box>
+      <StyledContainer>
+        <FilterContainer
+          fileName="Incomes"
+          apply={() =>
+            filterApply(
+              inputValues.reference__icontains,
+              inputValues.email__icontains,
+              inputValues.created_at__gt,
+              inputValues.created_at__lt
+            )
+          }
+          isLoading={loading}
+          closeFilter={() => {
+            closeFilter();
+          }}
+          totalCount={totalCount}
+          isLoadingPdf={isLoadingPdf}
+          isLoadingExcel={isLoadingExcel}
+          dataForDownload={excelData}
+          dataForDownloadPdf={dataDownloadPdf}
+          dataExportExcel={() => downloadExcel()}
+          dataExportPdf={() => downloadDataPdf()}
+          applyPdf={() => downloadDataPdf()}
+          applyExcel={() => downloadExcel()}
+        >
+          <Box display="flex" gap={2} flexWrap="wrap">
+            <Grid container spacing={2}>
+              <GridContainer>
+                <TextField
+                  placeholder={t('global.reference')}
+                  value={inputValues.reference__icontains}
+                  onChange={(e) =>
+                    handleInputChange('reference__icontains', e.target.value)
+                  }
+                />
+              </GridContainer>
+              <GridContainer>
+                <TextField
+                  placeholder={t('global.email')}
+                  value={inputValues.email__icontains}
+                  onChange={(e) =>
+                    handleInputChange('email__icontains', e.target.value)
+                  }
+                />
+              </GridContainer>
+              <Grid item xs={3}>
+                <DateInput
+                  state={datePickerState}
+                  isAllTime={false}
+                  setShow={() => setIsDatePickerOpen(true)}
+                />
+                <DatePicker
+                  isOpen={isDatePickerOpen}
+                  setModalOpen={setIsDatePickerOpen}
+                  state={datePickerState}
+                  setState={setDatePickerState}
+                  hasDateRange={true}
+                  hasDatePicker={true}
+                  onAccept={acceptedDatePicker}
+                />
+              </Grid>
             </Grid>
-          </Grid>
-        </Box>
-      </FilterContainer>
-      <TableList headerCells={incomeListHeaderTable}>
-        {incomesData ? (
-          incomesData?.map((row) => (
-            <TableRow key={row.id}>
-              <TableCell align="center">
-                {validateString(row.reference)}
-              </TableCell>
-              <TableCell align="center">{row.estimated_amount}</TableCell>
-              <TableCell align="center">
-                <Box>
-                  {moment
-                    .utc(new Date(row.created_at).toISOString())
-                    .format('D MMM YYYY, hh:mma')}
-                </Box>
-              </TableCell>
-              <TableCell align="center">
-                <Typography>{validateString(row.email)}</Typography>
-              </TableCell>
-            </TableRow>
-          ))
-        ) : (
-          <TableRowsLoader rowsNum={10} column={4} />
+          </Box>
+        </FilterContainer>
+        <TableList headerCells={incomeListHeaderTable}>
+          {incomesData ? (
+            incomesData?.map((row) => (
+              <TableRow key={row.id}>
+                <TableCell align="center">
+                  {validateString(row.reference)}
+                </TableCell>
+                <TableCell align="center">{row.estimated_amount}</TableCell>
+                <TableCell align="center">
+                  <Box>
+                    {moment
+                      .utc(new Date(row.created_at).toISOString())
+                      .format('D MMM YYYY, hh:mma')}
+                  </Box>
+                </TableCell>
+                <TableCell align="center">
+                  <Typography>{validateString(row.email)}</Typography>
+                </TableCell>
+              </TableRow>
+            ))
+          ) : (
+            <TableRowsLoader rowsNum={10} column={4} />
+          )}
+        </TableList>
+        {data?.data.count === 0 && !loading && (
+          <Box textAlign="left" padding="0 0 20px 20px">
+            <Typography
+              variant="xMedium"
+              color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+            >
+              {t('global.NoDataYet')}
+            </Typography>
+          </Box>
         )}
-      </TableList>
-      {data?.data.count === 0 && !loading && (
-        <Box textAlign="left" padding="0 0 20px 20px">
-          <Typography
-            variant="xMedium"
-            color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
-          >
-            {t('global.NoDataYet')}
-          </Typography>
-        </Box>
-      )}
+      </StyledContainer>
       {data?.data.count > 0 && !loading && (
         <Stack padding="10px">
           <Pagination
@@ -334,7 +337,7 @@ const Income: FC = () => {
           />
         </Stack>
       )}
-    </>
+    </Box>
   );
 };
 

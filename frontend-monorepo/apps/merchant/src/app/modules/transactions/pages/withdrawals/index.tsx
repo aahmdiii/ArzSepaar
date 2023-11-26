@@ -20,6 +20,7 @@ import { ZionColor } from '@mui/material/styles/createPalette';
 import { useTranslation } from 'react-i18next';
 import moment from 'moment';
 import { IGridSection } from '@merchant/app/modules/invoice/core/model';
+import StyledContainer from '@merchant/app/modules/transactions/core/styled/bottom-components';
 
 export const GridSection: FC<IGridSection> = ({ children }) => {
   return (
@@ -165,79 +166,81 @@ const Withdrawals: FC = () => {
   };
 
   return (
-    <>
-      <FilterContainer
-        fileName="PaymentsRepost"
-        apply={applyFilter}
-        closeFilter={clearFilter}
-        totalCount={countPage}
-        isLoading={isLoadingGetData}
-        isLoadingPdf={isLoadingPdf}
-        isLoadingExcel={isLoadingExcel}
-        dataForDownload={excelData}
-        dataForDownloadPdf={dataDownloadPdf}
-        dataExportExcel={() => downloadExcel()}
-        dataExportPdf={() => downloadDataPdf()}
-        applyPdf={() => downloadDataPdf()}
-        applyExcel={() => downloadExcel()}
-      >
-        <Grid container gap={1}>
-          <GridSection>
-            <ZionSelect
-              options={conversionsTransactionStatus}
-              value={fieldInput.status}
-              callback={(e) => {
-                setFieldInput({
-                  ...fieldInput,
-                  status: e as string,
-                });
-              }}
-            />
-          </GridSection>
-          <GridSection>
-            <TextField
-              placeholder="Reference"
-              value={fieldInput.reference__icontains}
-              onChange={(event) =>
-                setFieldInput({
-                  ...fieldInput,
-                  reference__icontains: event.target.value,
-                })
-              }
-            />
-          </GridSection>
-          <Grid item xs={3}>
-            <DateInput
-              state={datePickerState}
-              isAllTime={false}
-              setShow={() => setIsDatePickerOpen(true)}
-            />
-            <DatePicker
-              isOpen={isDatePickerOpen}
-              setModalOpen={setIsDatePickerOpen}
-              state={datePickerState}
-              setState={setDatePickerState}
-              hasDateRange={true}
-              hasDatePicker={true}
-              onAccept={acceptedDatePicker}
-            />
+    <Box>
+      <StyledContainer>
+        <FilterContainer
+          fileName="PaymentsRepost"
+          apply={applyFilter}
+          closeFilter={clearFilter}
+          totalCount={countPage}
+          isLoading={isLoadingGetData}
+          isLoadingPdf={isLoadingPdf}
+          isLoadingExcel={isLoadingExcel}
+          dataForDownload={excelData}
+          dataForDownloadPdf={dataDownloadPdf}
+          dataExportExcel={() => downloadExcel()}
+          dataExportPdf={() => downloadDataPdf()}
+          applyPdf={() => downloadDataPdf()}
+          applyExcel={() => downloadExcel()}
+        >
+          <Grid container gap={1}>
+            <GridSection>
+              <ZionSelect
+                options={conversionsTransactionStatus}
+                value={fieldInput.status}
+                callback={(e) => {
+                  setFieldInput({
+                    ...fieldInput,
+                    status: e as string,
+                  });
+                }}
+              />
+            </GridSection>
+            <GridSection>
+              <TextField
+                placeholder="Reference"
+                value={fieldInput.reference__icontains}
+                onChange={(event) =>
+                  setFieldInput({
+                    ...fieldInput,
+                    reference__icontains: event.target.value,
+                  })
+                }
+              />
+            </GridSection>
+            <Grid item xs={3}>
+              <DateInput
+                state={datePickerState}
+                isAllTime={false}
+                setShow={() => setIsDatePickerOpen(true)}
+              />
+              <DatePicker
+                isOpen={isDatePickerOpen}
+                setModalOpen={setIsDatePickerOpen}
+                state={datePickerState}
+                setState={setDatePickerState}
+                hasDateRange={true}
+                hasDatePicker={true}
+                onAccept={acceptedDatePicker}
+              />
+            </Grid>
           </Grid>
-        </Grid>
-      </FilterContainer>
-      <TableWithdrawals
-        withdrawals={withdrawalsList}
-        isLoading={isLoadingGetData}
-      />
-      {data?.data.count === 0 && !isLoadingGetData && (
-        <Box textAlign="left" padding="0 0 20px 20px">
-          <Typography
-            variant="xMedium"
-            color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
-          >
-            {t('global.NoDataYet')}
-          </Typography>
-        </Box>
-      )}
+        </FilterContainer>
+        <TableWithdrawals
+          withdrawals={withdrawalsList}
+          isLoading={isLoadingGetData}
+        />
+        {data?.data.count === 0 && !isLoadingGetData && (
+          <Box textAlign="left" padding="0 0 20px 20px">
+            <Typography
+              variant="xMedium"
+              color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+            >
+              {t('global.NoDataYet')}
+            </Typography>
+          </Box>
+        )}
+      </StyledContainer>
       {countPage > 0 && (
         <Pagination
           shape="rounded"
@@ -258,7 +261,7 @@ const Withdrawals: FC = () => {
           }}
         />
       )}
-    </>
+    </Box>
   );
 };
 

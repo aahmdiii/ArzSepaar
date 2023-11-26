@@ -1,5 +1,5 @@
 import React, { FC, useState } from 'react';
-import { MainContainer, ZionTab } from '@new-zion/theme-ui';
+import { ZionTab } from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
@@ -7,6 +7,7 @@ import { listTabsItemTransactions } from '@merchant/app/modules/transactions/cor
 import Divider from '@mui/material/Divider';
 import { useTranslation } from 'react-i18next';
 import { ZionColor } from '@mui/material/styles/createPalette';
+import StyledContainer from '@merchant/app/modules/transactions/core/styled/top-main-container';
 
 const Transactions: FC = () => {
   const { t } = useTranslation();
@@ -19,7 +20,7 @@ const Transactions: FC = () => {
   };
   return (
     <Box mt={2} mb={4}>
-      <MainContainer>
+      <StyledContainer>
         <Box padding={3} display="flex" flexDirection="column" gap={1}>
           <Typography variant="xLarge">{t('transactions.title')}</Typography>
           <Typography
@@ -45,8 +46,8 @@ const Transactions: FC = () => {
           />
         </Box>
         <Divider />
-        <Outlet />
-      </MainContainer>
+      </StyledContainer>
+      <Outlet />
     </Box>
   );
 };

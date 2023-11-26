@@ -1,7 +1,7 @@
 export interface IData {
-  name: string,
-  amount: number,
-  percentage: number,
+  currency_name: string;
+  amount: number;
+  percentage: number;
 }
 
 export interface IPercent {
@@ -12,4 +12,3 @@ export interface IPercent {
 export interface IMultiPercentage {
   data?: IData[];
 }
-

@@ -67,7 +67,12 @@ const ZionBaseCard: FC<IZionBaseCardProp> = ({
               </Typography>
             </Box>
           </Box>
-          <Box lineHeight="22px" flexWrap="wrap" marginBottom="5px">
+          <Box
+            lineHeight="22px"
+            flexWrap="wrap"
+            marginBottom="5px"
+            marginRight="50px"
+          >
             {description && (
               <Typography
                 variant="smallMedium"

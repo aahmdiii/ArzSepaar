@@ -8,7 +8,7 @@ import TableCell from '@mui/material/TableCell';
 import SvgIcon from '@mui/material/SvgIcon';
 import EyeIcon from '@new-zion/assets/svg/eye.svg';
 import { ITableInvoiceLink } from '@merchant/app/modules/invoice/core/model';
-import React, { FC, useCallback } from 'react';
+import React, { FC, useCallback, useState, useEffect } from 'react';
 import moment from 'moment';
 import { toast } from 'react-toastify';
 import Typography from '@mui/material/Typography';
@@ -16,6 +16,7 @@ import CopyIcon from '@new-zion/assets/svg/copyMini.svg';
 import useTheme from '@mui/material/styles/useTheme';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import Box from '@mui/material/Box';
+import { ZionColor } from '@mui/material/styles/createPalette';
 
 export const TableInvoiceLink: FC<ITableInvoiceLink> = ({
   invoiceList,
@@ -43,13 +44,60 @@ export const TableInvoiceLink: FC<ITableInvoiceLink> = ({
     }
     return '-';
   };
+  const [showNewInvoice, setShowNewInvoice] = useState<{ [key: number]: any }>(
+    {}
+  );
 
+  useEffect(() => {
+    if (invoiceList) {
+      const updatedShowNewInvoice: { [key: number]: any } = {};
+      invoiceList.map((item, index) => {
+        const newIcon = (
+          <Box
+            sx={{
+              display: 'flex',
+              justifyContent: 'left',
+            }}
+          >
+            <Typography
+              variant="xxxSmallSemiBold"
+              sx={{
+                color: (theme) => (theme.palette.success as ZionColor)['main'],
+                backgroundColor: (theme) =>
+                  (theme.palette.success as ZionColor)['100A'],
+                borderRadius: '4px',
+                padding: '1px 4px',
+              }}
+            >
+              New
+            </Typography>
+          </Box>
+        );
+
+        const date = new Date(item.created_at).toISOString();
+        const firstTime = moment(date);
+        const current = new Date().toISOString();
+        const currentTime = moment(current);
+        const diffInDays = currentTime.diff(firstTime, 'days');
+        if (diffInDays > 0) {
+          updatedShowNewInvoice[index] = null;
+        } else {
+          updatedShowNewInvoice[index] = newIcon;
+        }
+        return null;
+      });
+      setShowNewInvoice(updatedShowNewInvoice);
+    }
+  }, [invoiceList]);
   return (
     <TableList headerCells={dataHeaderInvoiceTable()}>
       {!isLoading ? (
-        invoiceList.map((row) => (
+        invoiceList.map((row, index: number) => (
           <TableRow key={row.reference}>
-            <TableCell>{row.reference}</TableCell>
+            <TableCell>
+              {row.reference}
+              {showNewInvoice[index]}
+            </TableCell>
             <TableCell
               align="center"
               sx={{ display: isMobile ? 'none' : 'table-cell' }}

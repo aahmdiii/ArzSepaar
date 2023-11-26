@@ -1,45 +1,66 @@
-import {FC} from 'react';
+import { FC } from 'react';
 import Box from '@mui/material/Box';
-import {WidgetCard} from '@new-zion/theme-ui';
+import { WidgetCard } from '@new-zion/theme-ui';
 import Typography from '@mui/material/Typography';
-import {useTranslation} from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import Skeleton from '@mui/material/Skeleton';
 
-
 export interface IHeaderSection {
-  todayAmount: string | number,
-  weekAmount: string | number,
-  monthAmount: string | number,
-  allTimesAmount: string | number,
-  isLoading: boolean,
+  todayAmount: string | number;
+  weekAmount: string | number;
+  monthAmount: string | number;
+  allTimesAmount: string | number;
+  isLoading: boolean;
 }
 
-const HeaderSection: FC<IHeaderSection> = ({todayAmount, allTimesAmount, weekAmount, monthAmount, isLoading}) => {
-  const {t} = useTranslation();
+const HeaderSection: FC<IHeaderSection> = ({
+  todayAmount,
+  allTimesAmount,
+  weekAmount,
+  monthAmount,
+  isLoading,
+}) => {
+  const { t } = useTranslation();
   return (
-    <Box display="flex" gap={8} mt={3} flexWrap={{xl: 'nowrap', xs: 'wrap'}}>
+    <Box display="flex" gap={8} mt={3} flexWrap={{ xl: 'nowrap', xs: 'wrap' }}>
       <WidgetCard title={t('analytics.today')}>
         <Typography variant="xLarge">
-          {isLoading ? <Skeleton/> : `${todayAmount} $`}
+          {isLoading || todayAmount === undefined ? (
+            <Skeleton />
+          ) : (
+            `${todayAmount} $`
+          )}
         </Typography>
       </WidgetCard>
       <WidgetCard title={t('analytics.week')}>
         <Typography variant="xLarge">
-          {isLoading ? <Skeleton/> : `${weekAmount} $`}
+          {isLoading || weekAmount === undefined ? (
+            <Skeleton />
+          ) : (
+            `${weekAmount} $`
+          )}
         </Typography>
       </WidgetCard>
       <WidgetCard title={t('analytics.month')}>
         <Typography variant="xLarge">
-          {isLoading ? <Skeleton/> : `${monthAmount} $`}
+          {isLoading || monthAmount === undefined ? (
+            <Skeleton />
+          ) : (
+            `${monthAmount} $`
+          )}
         </Typography>
       </WidgetCard>
       <WidgetCard title={t('analytics.allTimes')}>
         <Typography variant="xLarge">
-          {isLoading ? <Skeleton/> : `${allTimesAmount} $`}
+          {isLoading || allTimesAmount === undefined ? (
+            <Skeleton />
+          ) : (
+            `${allTimesAmount} $`
+          )}
         </Typography>
       </WidgetCard>
     </Box>
-  )
-}
+  );
+};
 
 export default HeaderSection;

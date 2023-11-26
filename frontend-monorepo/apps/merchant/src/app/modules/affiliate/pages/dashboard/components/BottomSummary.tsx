@@ -19,7 +19,7 @@ const BottomSummary: FC<IStatsData> = ({ statsData, isLoading }) => {
       <Box width={{ lg: '33%', xs: '100%' }}>
         <WidgetCard title={t('affiliate.dashboard.totalReferral')}>
           <Typography variant="xLarge">
-            {isLoading ? (
+            {isLoading || statsData?.referral_count === undefined ? (
               <Skeleton variant="text" animation="wave" />
             ) : (
               statsData?.referral_count
@@ -30,7 +30,7 @@ const BottomSummary: FC<IStatsData> = ({ statsData, isLoading }) => {
       <Box width={{ lg: '33%', xs: '100%' }}>
         <WidgetCard title={t('affiliate.dashboard.receiveIncome')}>
           <Typography variant="xLarge">
-            {isLoading ? (
+            {isLoading || statsData?.total === undefined ? (
               <Skeleton variant="text" animation="wave" />
             ) : (
               `${statsData?.total} $`
@@ -48,7 +48,7 @@ const BottomSummary: FC<IStatsData> = ({ statsData, isLoading }) => {
            remaining essentially unchanged."
         >
           <Typography variant="xLarge">
-            {isLoading ? (
+            {isLoading || statsData?.expected === undefined ? (
               <Skeleton variant="text" animation="wave" />
             ) : (
               statsData?.expected

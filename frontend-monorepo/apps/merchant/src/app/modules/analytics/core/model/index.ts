@@ -1,5 +1,5 @@
 export interface IDataPercentage {
-  name: string,
-  amount: number,
-  percentage: number,
+  currency_name: string;
+  amount: number;
+  percentage: number;
 }

@@ -10,6 +10,7 @@ import Divider from '@mui/material/Divider';
 import { useTranslation } from 'react-i18next';
 import { tabTableReferral } from './core/constant';
 import { ZionColor } from '@mui/material/styles/createPalette';
+import StyledContainer from '@merchant/app/modules/affiliate/core/styled/top-main-container';
 
 const Dashboard: FC = () => {
   const navigate = useNavigate();
@@ -25,7 +26,7 @@ const Dashboard: FC = () => {
     <>
       <HeaderSection />
       <SummaryWidget />
-      <MainContainer>
+      <StyledContainer>
         <Box>
           <Box padding={3} display="flex" flexDirection="column">
             <Typography variant="xLarge">
@@ -55,8 +56,8 @@ const Dashboard: FC = () => {
           </Box>
           <Divider />
         </Box>
-        <Outlet />
-      </MainContainer>
+      </StyledContainer>
+      <Outlet />
       <FooterDashboard />
     </>
   );

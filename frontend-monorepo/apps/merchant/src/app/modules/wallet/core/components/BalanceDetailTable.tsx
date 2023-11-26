@@ -1,5 +1,10 @@
 import Box from '@mui/material/Box';
-import {CurrencyInfo, TableList, ZionBaseCard} from '@new-zion/theme-ui';
+import {
+  CurrencyInfo,
+  MainContainer,
+  TableList,
+  ZionBaseCard,
+} from '@new-zion/theme-ui';
 import {
   headerTable,
   IIDetailTable,
@@ -10,7 +15,9 @@ import SvgIcon from '@mui/material/SvgIcon';
 import Typography from '@mui/material/Typography';
 import SkeletonTable from '@merchant/app/modules/wallet/core/components/SkeletonTable';
 import { useTranslation } from 'react-i18next';
-import { FC } from 'react';
+import React, { FC } from 'react';
+import { ZionColor } from '@mui/material/styles/createPalette';
+import Divider from '@mui/material/Divider';
 
 export interface IBalanceDetailTable {
   dataTable: IIDetailTable[];
@@ -19,38 +26,61 @@ export interface IBalanceDetailTable {
 const BalanceDetailTable: FC<IBalanceDetailTable> = ({ dataTable }) => {
   const { t } = useTranslation();
   return (
-    <>
-      <Box width={{ lg: '100%' }}>
-        <ZionBaseCard title={t('global.availableBalance')} description={t('wallet.availableBalanceText')} >
-          <TableList headerCells={headerTable} >
-            {dataTable.length > 0 ? (
-              <>
-                {dataTable.map((row) => (
-                  <TableRow>
-                    <TableCell>
-                      <Box display="flex" gap={1}>
-                        <SvgIcon>
-                          {CurrencyInfo[row.currency_name] && CurrencyInfo[row.currency_name].img}
-                          {row.icon}
-                        </SvgIcon>
-                        <Typography>
-                          {row.currency_name}
-                        </Typography>
-                      </Box>
-                    </TableCell>
-                    <TableCell align="right">{row.balance} $</TableCell>
-                  </TableRow>
-                ))}
-              </>
-            ) : (
-              <SkeletonTable/>
-            ) }
-
-          </TableList>
-        </ZionBaseCard>
-      </Box>
-    </>
-  )
-}
+    <Box width={{ lg: '100%' }}>
+      <MainContainer>
+        <Box padding="20px" display="flex" flexDirection="column">
+          <Typography
+            variant="xLarge"
+            // @ts-ignore
+            color={(theme) =>
+              (theme.palette.primary as ZionColor)['contrastText']
+            }
+          >
+            {t('global.availableBalance')}
+          </Typography>
+          <Typography
+            variant="smallMedium"
+            color={(theme) =>
+              (theme.palette.primary as ZionColor)['contrastText']
+            }
+            sx={{ opacity: '0.6' }}
+          >
+            {t('wallet.availableBalanceText')}
+          </Typography>
+        </Box>
+        <Divider />
+        <TableList headerCells={headerTable}>
+          {dataTable.length > 0 ? (
+            <>
+              {dataTable.map((row) => (
+                <TableRow>
+                  <TableCell>
+                    <Box display="flex" gap={1}>
+                      <SvgIcon>
+                        {CurrencyInfo[row.currency_name] &&
+                          CurrencyInfo[row.currency_name].img}
+                        {row.icon}
+                      </SvgIcon>
+                      <Typography variant="xxSmallMedium">
+                        {row.currency_name}
+                      </Typography>
+                    </Box>
+                  </TableCell>
+                  <TableCell align="right">
+                    <Typography variant="xxSmallSemiBold">
+                      {row.balance} $
+                    </Typography>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </>
+          ) : (
+            <SkeletonTable />
+          )}
+        </TableList>
+      </MainContainer>
+    </Box>
+  );
+};
 
 export default BalanceDetailTable;
