@@ -1,12 +1,15 @@
-import React from 'react';
+import React, { FC } from 'react';
 import { ThreeDots } from 'react-loader-spinner';
 import Backdrop from '@mui/material/Backdrop';
 
-const LoadingPages = () => {
+type Props = {
+  open: boolean;
+};
+const LoadingPages: FC<Props> = ({ open }) => {
   return (
     <Backdrop
       sx={{ background: '#fff', zIndex: (theme) => theme.zIndex.drawer + 1 }}
-      open={true}
+      open={open}
     >
       <ThreeDots
         height="80"

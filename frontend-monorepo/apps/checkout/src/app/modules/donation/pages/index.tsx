@@ -28,7 +28,7 @@ const Donation = () => {
     <DonationContainer>
       <Box mb={'40px'}>
         <Typography variant={'xxLargeMedium'} color={'tertiary.600'}>
-          Company name
+          {donation.shop_name}
         </Typography>
       </Box>
       <MainContainer>

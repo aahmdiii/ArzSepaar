@@ -1,15 +1,15 @@
-import {Outlet} from 'react-router-dom';
-import React, {useContext} from 'react';
-import {LoadingContext} from '@checkout/core/context/Loading';
-import LoadingProcess from '@checkout/core/components/LodingProccess';
-import {MainContainerApp} from '@checkout/app/styled';
+import { Outlet } from 'react-router-dom';
+import React, { useContext } from 'react';
+import { LoadingContext } from '@checkout/core/context/Loading';
+import { MainContainerApp } from '@checkout/app/styled';
+import LoadingPage from '@checkout/core/components/LoadingPage';
 
 const App = () => {
   const { loading } = useContext(LoadingContext);
   return (
     <MainContainerApp>
       <Outlet />
-      <LoadingProcess open={loading} />
+      <LoadingPage open={loading} />
     </MainContainerApp>
   );
 };

@@ -1,7 +1,7 @@
 import { Footer, MainContainer, ZionTab } from '@new-zion/theme-ui';
 import Divider from '@mui/material/Divider';
 import React, { useState } from 'react';
-import { initialInvoice, listTabsInvoice } from '@checkout/core/constant';
+import { initialInvoice, listTabsInvoice, TYPE_CURRENCIES } from '@checkout/core/constant';
 import OrderDetail from '@checkout/core/components/OrderDetail';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
@@ -15,7 +15,7 @@ import useApiHook from '@checkout/app/modules/invoice/core/useApiHook';
 
 const Invoice = () => {
   // ------------------------- variables --------------------------------
-  const [url, setUrl] = useState<string>('');
+  const [url, setUrl] = useState<string>(TYPE_CURRENCIES.POPULAR);
   const [invoice, setInvoice] = useState<IInvoice>(initialInvoice);
   const [currencies, setCurrencies] = useState<IShopCurrency[]>(
     initialInvoice.shop_currencies

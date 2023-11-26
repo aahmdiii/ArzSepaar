@@ -28,15 +28,21 @@ const useApiHook = ({ setUrl, setCurrencies, invoice, setInvoice }: Props) => {
   const changeTab = (_event: React.SyntheticEvent, newValue: string) => {
     let filterCurrencies = [];
     setUrl(newValue);
-    if (newValue === TYPE_CURRENCIES.POPULAR) {
+    switch (newValue) {
+    case TYPE_CURRENCIES.POPULAR:
       filterCurrencies = invoice.shop_currencies.filter(
         (item) => item.popular === 'True'
       );
-    } else if (newValue === TYPE_CURRENCIES.STABLE) {
+      break;
+    case TYPE_CURRENCIES.STABLE:
       filterCurrencies = invoice.shop_currencies.filter(
         (item) => item.stable === 'True'
       );
-    } else filterCurrencies = invoice.shop_currencies;
+      break;
+    default:
+      filterCurrencies = invoice.shop_currencies;
+      break;
+    }
     setCurrencies(filterCurrencies);
     setFilteredCurrencies(filterCurrencies);
   };
