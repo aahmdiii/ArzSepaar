@@ -93,7 +93,6 @@ const Shops: FC = () => {
   }
 
   const updateName = (name:string, password:string) => {
-    console.log(name)
     updateShop({
       id: shopIdForEdit,
       payload: {
@@ -104,7 +103,14 @@ const Shops: FC = () => {
       onSuccess: ({ data }) => {
         toast.success('Success change shop name');
         setOpenModalPass(false);
+        setOpenNewShopModal(false)
         listShops.map((item:any) => {
+          if (shopIdForEdit === currentShop?.id as string) {
+            setCurrentShop((prevState) => ({
+              ...(prevState as IProfile),
+              name: name,
+            }))
+          }
           if (item.id === shopIdForEdit) {
             item.name = name
           }

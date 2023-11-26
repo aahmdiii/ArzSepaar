@@ -87,10 +87,8 @@ const MainPage: FC<IMainPage> = ({
           {autoConvertSwitchValue ? (
             <>
               {currencyList.map((item) =>
-                item.auto_convert ? (
+                item.auto_convert && (
                   <CurrencyItemBox currencyTitle={item.name} />
-                ) : (
-                  false
                 )
               )}
             </>

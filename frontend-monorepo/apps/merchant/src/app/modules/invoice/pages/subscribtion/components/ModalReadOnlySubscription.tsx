@@ -43,7 +43,7 @@ const ModalReadOnlySubscription: FC<IModalReadOnlySubscription> = ({
   return (
     <ZionModal setIsOpen={setIsOpen} isOpen={isOpen} minWidth="800px">
       <Typography sx={{ paddingLeft: '2rem' }} variant="xLarge">
-        {t('analytics.subscription.create.edit')}
+        {t('Subscription details')}
       </Typography>
       <Box>
         <Box

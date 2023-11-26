@@ -152,6 +152,7 @@ export interface IWithdrawalInfo {
 export interface ISubscriptionInfoTable {
   email: string;
   accepted?: string;
+  id: string
 }
 
 export interface ISubscriptionInfo {

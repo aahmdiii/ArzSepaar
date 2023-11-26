@@ -66,6 +66,14 @@ const AutoConvert:FC = () => {
     } }, {
       onSuccess: ({data}) => {
         setCurrencyAutoConvert(event);
+        currenciesList.map((item) => {
+          if (item.id === event) {
+            setCurrentShop(prevState => ({
+              ...(prevState as IProfile),
+              auto_convert_currency_name: item.name
+            }))
+          }
+        });
         toast.success('Success Change');
       }
     })
@@ -108,7 +116,7 @@ const AutoConvert:FC = () => {
           setAutoConvertIsActive(event)
         }}
         currencyList={currenciesList}
-        autoConvertCurrencyName={currentShop?.auto_convert_name}
+        autoConvertCurrencyName={currentShop?.auto_convert_currency_name as string}
       />
       <ModalConvert
         isOpen={openModal}

@@ -6,6 +6,7 @@ import {headerTableToken} from '@merchant/app/modules/settings/pages/general/cor
 import SkeletonTokenTable from '@merchant/app/modules/settings/pages/general/core/components/SkeletonTokenTable';
 import Typography from '@mui/material/Typography';
 import {ITokenTable} from '@merchant/app/modules/settings/pages/general/core/model';
+import moment from 'moment';
 
 const TokenTable:FC<ITokenTable> = ({ tokenList, count, isLoading }) => {
   return (
@@ -22,7 +23,7 @@ const TokenTable:FC<ITokenTable> = ({ tokenList, count, isLoading }) => {
                 <TableRow key={row.token}>
                   <TableCell align="left">{row.token}</TableCell>
                   <TableCell align="left">
-                    {row.user}
+                    {moment(row.created).format('DD MMM YYYY')}
                   </TableCell>
                 </TableRow>
               ))}

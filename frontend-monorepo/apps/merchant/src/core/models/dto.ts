@@ -23,7 +23,7 @@ export interface IProfile {
   webhook_url: string,
   underpaid_threshold: string,
   overpaid_threshold: string,
-  auto_convert_currency: null,
-  auto_convert_name: string,
+  auto_convert_currency_name: null | string,
+  auto_convert_currency: null | string,
   auto_convert: boolean
 }

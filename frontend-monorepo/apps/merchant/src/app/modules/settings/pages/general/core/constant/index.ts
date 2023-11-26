@@ -12,8 +12,8 @@ export const headerTableToken = [
     textAlign: 'left'
   },
   {
-    id: 'user',
-    label: 'User',
+    id: 'created_at',
+    label: 'Created At',
     textAlign: 'left'
   },
 ]

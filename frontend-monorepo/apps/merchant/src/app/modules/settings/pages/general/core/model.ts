@@ -1,7 +1,8 @@
 export interface ITokenListItem {
   token: string,
   user: string,
-  shop: string
+  shop: string,
+  created: string
 }
 
 export interface ITokenTable {

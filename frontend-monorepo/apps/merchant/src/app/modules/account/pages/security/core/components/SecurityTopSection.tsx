@@ -19,7 +19,7 @@ const SecurityTopSection:FC = () => {
             {t('account.security.description')}
           </Typography>
         </Box>
-        <Button variant="outlined" href={`${import.meta.env.VITE_AUTH}password/reset/`}>
+        <Button variant="outlined" href={`${import.meta.env.VITE_AUTH}password/change/`}>
           {t('global.changePass')}
         </Button>
       </Box>
