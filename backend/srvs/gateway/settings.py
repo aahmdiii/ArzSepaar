@@ -214,8 +214,7 @@ ACCOUNT_LOGOUT_ON_GET = True
 ACCOUNT_EMAIL_VERIFICATION = "mandatory"
 ACCOUNT_PREVENT_ENUMERATION = False
 ACCOUNT_EMAIL_CONFIRMATION_EXPIRE_DAYS = 1 / 12  # 2 hour
-
-ACCOUNT_ADAPTER = "allauth_2fa.adapter.OTPAdapter"
+ACCOUNT_ADAPTER = "backend.srvs.gateway.auth.adapter.AccountAdapter"
 ACCOUNT_FORMS = {
     "login": "backend.srvs.gateway.auth.forms.UserLoginForm",
 }
@@ -223,7 +222,6 @@ ACCOUNT_FORMS = {
 LOGIN_URL = env.str("LOGIN_URL", "/login/")
 SIGNUP_URL = env.str("SIGNUP_URL", "/signup/")
 WEBSITE_FIRST_PAGE = env.str("WEBSITE_FIRST_PAGE", "/")
-LOGIN_REDIRECT_URL = env.str("LOGIN_REDIRECT_URL", "/")
 LOGOUT_REDIRECT_URL = env.str("LOGOUT_REDIRECT_URL", WEBSITE_FIRST_PAGE)
 if not DEBUG:
     AUTH_PASSWORD_VALIDATORS = [
@@ -300,4 +298,7 @@ AUTH = {
     "LOGIN_URL": env.str("LOGIN_URL", "/login/"),
     "SIGNUP_URL": env.str("SIGNUP_URL", "/signup/"),
     "WEBSITE_FIRST_PAGE": env.str("WEBSITE_FIRST_PAGE", "/"),
+    "SUPPORT_GROUPS": env.list("SUPPORT_GROUPS", default=[]),
+    "MERCHANT_LOGIN_REDIRECT_URL": env.str("MERCHANT_LOGIN_REDIRECT_URL", "/"),
+    "SUPPORT_LOGIN_REDIRECT_URL": env.str("SUPPORT_LOGIN_REDIRECT_URL", "/"),
 }
