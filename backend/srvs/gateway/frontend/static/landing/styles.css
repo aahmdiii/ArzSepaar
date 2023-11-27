@@ -68,6 +68,12 @@ body {
     }
 }
 
+.layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
 .layout, .layout__header {
     position: relative
 }
@@ -78,6 +84,7 @@ body {
 }
 
 .layout__content {
+    width: 100%;
     position: relative;
     z-index: 1;
     margin-top: -60px
@@ -1700,6 +1707,19 @@ body {
 
 .lang-item__text {
     display: none
+}
+
+.document-wrapper {
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+    padding-top: 5rem;
+    text-align: justify;
+}
+
+.document-wrapper > h1 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
 }
 
 @media (min-width: 375px) {
