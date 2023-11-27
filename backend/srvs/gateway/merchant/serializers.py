@@ -649,9 +649,18 @@ class ConversionSerializer(BaseSerializer):
 
 
 class AffiliateStatsSerializer(Serializer):
-    balance: FloatField = FloatField()
-    total: FloatField = FloatField()
-    expected: FloatField = FloatField()
+    balance: DecimalField = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
+    total: DecimalField = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
+    expected: DecimalField = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
     referral_count: IntegerField = IntegerField()
     referral_link: CharField = CharField()
 
