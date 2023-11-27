@@ -32,6 +32,14 @@
                     {% endif %}
                     {% endif %}
             >
+            {% if form.errors.login %}
+                <div class="validation-container">
+                    <div class="validation"
+                         style="margin-left: auto; margin-right: auto ">
+                        {{ form.errors.login }}
+                    </div>
+                </div>
+            {% endif %}
             <div class="login-form-pass-wrapper" id="pass">
                 <input
                         id="id_password"
@@ -51,14 +59,22 @@
                          style="display: none"/>
                 </div>
             </div>
+            {% if form.errors.password %}
+                <div class="validation-container">
+                    <div class="validation"
+                         style="margin-left: auto; margin-right: auto ">
+                        {{ form.errors.password }}
+                    </div>
+                </div>
+                {% endif %}
             <div class="recaptcha_wrapper">
                 {{ form.captcha }}
             </div>
-
             {% if form.errors %}
             <div class="validation-container">
                 <div class="validation"
                      style="margin-left: auto; margin-right: auto ">
+                    {{ form.errors.captcha }}
                     {{ form.non_field_errors }}
                 </div>
             </div>
