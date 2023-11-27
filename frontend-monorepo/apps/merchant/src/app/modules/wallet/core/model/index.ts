@@ -1,33 +1,33 @@
 export interface IWithdrawalData {
-  address: string,
-  amount: number,
+  address: string;
+  amount: number;
   currency: {
-    name: string,
-    fee: number,
-    price: number,
-  },
-  note: string,
+    name: string;
+    fee: number;
+    price: number;
+  };
+  note: string;
 }
 
 export interface IConversionData {
   destination_currency: {
-    name: string,
-    price: string,
-  },
-  amount: number,
+    name: string;
+    price: string;
+  };
+  amount: number;
   currency: {
-    name: string,
-    fee: number,
-    price: number,
-  },
+    name: string;
+    fee: number;
+    price: number;
+  };
 }
 
 export interface IAvailableCoin {
-  balance: number,
-  name: string
+  balance: number;
+  currency_name: string;
 }
 
 export interface IOptionItem {
-  value?: string,
-  label?: string
+  value?: string;
+  label?: string;
 }

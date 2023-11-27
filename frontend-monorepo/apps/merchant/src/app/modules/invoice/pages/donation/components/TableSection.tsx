@@ -2,10 +2,13 @@ import React, { FC, useCallback } from 'react';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import {useTheme} from '@mui/material/styles';
-import {TableRowsLoader, TableList} from '@new-zion/theme-ui';
-import {headerTableDonationLink} from '../../../core/constant';
-import {IListDonationLink} from '../../../core/model';
+import { useTheme } from '@mui/material/styles';
+import { TableRowsLoader, TableList } from '@new-zion/theme-ui';
+import {
+  headerTableDonationLink,
+  headerTableDonationLinkMiniMobile,
+} from '../../../core/constant';
+import { IListDonationLink } from '../../../core/model';
 import EditIcon from '@new-zion/assets/svg/EditIcon.svg';
 import SvgIcon from '@mui/material/SvgIcon';
 import Typography from '@mui/material/Typography';
@@ -15,12 +18,16 @@ import { toast } from 'react-toastify';
 
 type DonationLinkProps = {
   listDonationLink?: IListDonationLink[];
-  callBackEdit: (event: any) => void
+  callBackEdit: (event: any) => void;
 };
 
-const TableSection: FC<DonationLinkProps> = ({ listDonationLink, callBackEdit }) => {
+const TableSection: FC<DonationLinkProps> = ({
+  listDonationLink,
+  callBackEdit,
+}) => {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  const isMobile = useMediaQuery(theme.breakpoints.down('xl'));
+  const isMini = useMediaQuery(theme.breakpoints.down('sm' && 'md' && 'lg'));
   const validateString = (text: string | undefined | number) => {
     if (typeof text === 'string' || typeof text === 'number') {
       return text;
@@ -28,6 +35,9 @@ const TableSection: FC<DonationLinkProps> = ({ listDonationLink, callBackEdit })
     return '-';
   };
   const dataTableLabel = () => {
+    if (isMini) {
+      return headerTableDonationLinkMiniMobile;
+    }
     return headerTableDonationLink;
   };
 
@@ -56,27 +66,40 @@ const TableSection: FC<DonationLinkProps> = ({ listDonationLink, callBackEdit })
                 <Typography
                   sx={{
                     cursor: 'pointer',
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                    minWidth: '87px',
-                    maxWidth: '200px',
                     whiteSpace: 'nowrap',
                   }}
                 >
-                  {import.meta.env.VITE_CHECKOUT + 'donation/' + item.slug}
+                  {isMini
+                    ? import.meta.env.VITE_CHECKOUT.substr(0, 5) +
+                      '...' +
+                      'donation/' +
+                      item.slug
+                    : import.meta.env.VITE_CHECKOUT + 'donation/' + item.slug}
                 </Typography>
                 <SvgIcon width="20px" sx={{ height: '20px', opacity: 0.6 }}>
                   <CopyIcon />
                 </SvgIcon>
               </Box>
             </TableCell>
-            <TableCell align="center" size="small">
+            <TableCell
+              sx={{ display: isMini ? 'none' : 'table-cell' }}
+              align="center"
+              size="small"
+            >
               {validateString(item.visited_count)}
             </TableCell>
-            <TableCell align="center" size="small">
+            <TableCell
+              align="center"
+              size="small"
+              sx={{ display: isMini ? 'none' : 'table-cell' }}
+            >
               {validateString(item.transactions_count)}
             </TableCell>
-            <TableCell align="center" size="small" onClick={() => callBackEdit(item)}>
+            <TableCell
+              align="center"
+              size="small"
+              onClick={() => callBackEdit(item)}
+            >
               <SvgIcon sx={{ width: '20px', height: '20px', opacity: '0.6' }}>
                 <EditIcon />
               </SvgIcon>

@@ -119,6 +119,7 @@ const PosTerminal: FC = () => {
             setSlug(event);
             setPosId(id);
           }}
+          isLoadingGetPos={isLoadingGetPos}
         />
         {data?.data.count === 0 && !isLoadingGetPos && (
           <Box textAlign="left" padding="0 0 20px 20px">

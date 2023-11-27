@@ -1,81 +1,93 @@
-import React, {useState, useEffect} from 'react';
+import React, { useState, useEffect } from 'react';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import Divider from '@mui/material/Divider';
 import Skeleton from '@mui/material/Skeleton';
 import CircularProgress from '@mui/material/CircularProgress';
-import {MainContainer} from '@new-zion/theme-ui';
+import { MainContainer } from '@new-zion/theme-ui';
 import ArrowLeftIcon from '@new-zion/assets/svg/arrow-left.svg';
-import {ZionColor} from '@mui/material/styles/createPalette';
-import {useNavigate} from 'react-router-dom';
-import {useTranslation} from 'react-i18next';
-import {ZionSelect} from '@new-zion/theme-ui';
+import { ZionColor } from '@mui/material/styles/createPalette';
+import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { ZionSelect } from '@new-zion/theme-ui';
 import TextField from '@mui/material/TextField';
-import {useMutation} from '@tanstack/react-query';
-import {walletApi} from '@merchant/app/modules/wallet/core/services';
-import {toast} from 'react-toastify';
-import {IAvailableCoin, IConversionData, IOptionItem} from '../core/model';
-import {useShopContext} from '@merchant/core/context/ShopProvider';
+import { useMutation } from '@tanstack/react-query';
+import { walletApi } from '@merchant/app/modules/wallet/core/services';
+import { toast } from 'react-toastify';
+import { IAvailableCoin, IConversionData, IOptionItem } from '../core/model';
+import { useShopContext } from '@merchant/core/context/ShopProvider';
 
 const Convert = () => {
   const navigate = useNavigate();
-  const {currentShop} = useShopContext();
-  const {t} = useTranslation();
+  const { currentShop } = useShopContext();
+  const { t } = useTranslation();
   const [currencyList, setCurrencyList] = useState<IOptionItem[]>([]);
-  const [availableCoin, setAvailableCoin] = useState<IAvailableCoin>({balance: 0, name: ''});
+  const [availableCoin, setAvailableCoin] = useState<IAvailableCoin>({
+    balance: 0,
+    currency_name: '',
+  });
   const [price, setPrice] = useState<number>();
   const [priceAvailable, setPriceAvailable] = useState<number>();
 
-  const {mutate: postGenerateConversion, isLoading: generateLoading} = useMutation(walletApi.postConvert);
-  const {mutate: getBalance, data: balance} = useMutation(walletApi.useGetBalanceAvailable);
-  const {mutate: getCurrencies} = useMutation(walletApi.useGetCurrencies);
+  const { mutate: postGenerateConversion, isLoading: generateLoading } =
+    useMutation(walletApi.postConvert);
+  const { mutate: getBalance, data: balance } = useMutation(
+    walletApi.useGetBalanceAvailable
+  );
+  const { mutate: getCurrencies } = useMutation(walletApi.useGetCurrencies);
 
   const [conversionData, setConversionData] = useState<IConversionData>({
     amount: 0,
-    destination_currency: {name: '', price: ''},
-    currency: {name: '', fee: 0, price: 0},
+    destination_currency: { name: '', price: '' },
+    currency: { name: '', fee: 0, price: 0 },
   });
 
-  console.log(conversionData)
+  console.log(conversionData);
   const generateConversion = () => {
-    postGenerateConversion({
-      id: currentShop?.id,
-      body: {
-        destination_currency: conversionData.destination_currency.name,
-        amount: conversionData.amount,
-        currency: conversionData.currency.name,
-      }
-    }, {
-      onSuccess: ({data}) => {
-        setTimeout(() => {
-          toast.success('Your conversion has been sent');
-        }, 100);
+    postGenerateConversion(
+      {
+        id: currentShop?.id,
+        body: {
+          destination_currency: conversionData.destination_currency.name,
+          amount: conversionData.amount,
+          currency: conversionData.currency.name,
+        },
       },
-    });
+      {
+        onSuccess: ({ data }) => {
+          setTimeout(() => {
+            toast.success('Your conversion has been sent');
+          }, 100);
+        },
+      }
+    );
   };
 
   useEffect(() => {
     if (currentShop) {
-      getBalance({id: currentShop.id});
-      getCurrencies({id: currentShop.id}, {
-        onSuccess: ({data}) => {
-          const listCoins: IOptionItem[] = [];
-          data?.results?.map((coinName: any) => {
-            listCoins.push({
-              value: coinName,
-              label: coinName.name,
+      getBalance({ id: currentShop.id });
+      getCurrencies(
+        { id: currentShop.id },
+        {
+          onSuccess: ({ data }) => {
+            const listCoins: IOptionItem[] = [];
+            data?.results?.map((coinName: any) => {
+              listCoins.push({
+                value: coinName,
+                label: coinName.name,
+              });
             });
-          });
-          setCurrencyList(listCoins);
-          setConversionData((prevDate) => ({
-            ...prevDate,
-            currency: data?.results[0],
-            data: data?.results[0],
-            destination_currency: data?.results[0],
-          }));
-        },
-      });
+            setCurrencyList(listCoins);
+            setConversionData((prevDate) => ({
+              ...prevDate,
+              currency: data?.results[0],
+              data: data?.results[0],
+              destination_currency: data?.results[0],
+            }));
+          },
+        }
+      );
     }
   }, []);
 
@@ -95,37 +107,46 @@ const Convert = () => {
 
   useEffect(() => {
     setPrice(conversionData.currency.fee * conversionData.currency.price);
-    const dataBalance = balance?.data.filter(
-      (item: IAvailableCoin) => {
-        if (item.name === conversionData.currency.name) {
-          return item;
-        }
-        return false;
-      },
-    );
+    const dataBalance = balance?.data.filter((item: IAvailableCoin) => {
+      if (item.currency_name === conversionData.currency.name) {
+        return item;
+      }
+      return false;
+    });
     if (dataBalance) {
       setPriceAvailable(
-        ValidatePrice(dataBalance[0]?.balance) * conversionData.currency.price,
+        ValidatePrice(dataBalance[0]?.balance) * conversionData.currency.price
       );
       setAvailableCoin(dataBalance[0]);
     }
   }, [conversionData.currency]);
 
-  console.log(((conversionData.currency.price
-        / Number(conversionData.destination_currency.price))
-      * conversionData.amount)
-    - (price ?? 0))
+  console.log(
+    (conversionData.currency.price /
+      Number(conversionData.destination_currency.price)) *
+      conversionData.amount -
+      (price ?? 0)
+  );
   return (
     <Box>
       <Box display="flex" alignItems="center" marginBottom="15px">
-        <Button variant="text" sx={{p: 0}} onClick={() => navigate('/wallet')}>
-          <Typography variant="mediumSemiBold" color="black" display="flex" alignItems="center">
-            <ArrowLeftIcon/>
+        <Button
+          variant="text"
+          sx={{ p: 0 }}
+          onClick={() => navigate('/wallet')}
+        >
+          <Typography
+            variant="mediumSemiBold"
+            color="black"
+            display="flex"
+            alignItems="center"
+          >
+            <ArrowLeftIcon />
             {t('global.back')}
           </Typography>
         </Button>
       </Box>
-      <Divider sx={{mb: 3}}/>
+      <Divider sx={{ mb: 3 }} />
       <MainContainer>
         <Box padding="15px">
           <Box display="flex" flexDirection="column">
@@ -136,14 +157,16 @@ const Convert = () => {
               {t('wallet.convert.balanceConvert')}
             </Typography>
             <Typography
-              sx={{mt: 1}}
+              sx={{ mt: 1 }}
               variant="smallMedium"
-              color={(theme) => (theme.palette.primary as ZionColor)['contrastText']}
+              color={(theme) =>
+                (theme.palette.primary as ZionColor)['contrastText']
+              }
             >
               {t('wallet.convert.sellCryptocurrencies')}
             </Typography>
           </Box>
-          <Box sx={{mt: 3}}>
+          <Box sx={{ mt: 3 }}>
             <Box>
               <Typography
                 variant="largeBold"
@@ -151,39 +174,45 @@ const Convert = () => {
               >
                 {t('wallet.convert.chooseCryptocurrencyForSale')}
               </Typography>
-              <Box marginTop="10px" marginBottom="5px" sx={{width: {xs: '70%', lg: '55%', md: '55%'}}}>
+              <Box
+                marginTop="10px"
+                marginBottom="5px"
+                sx={{ width: { xs: '70%', lg: '55%', md: '55%' } }}
+              >
                 {currencyList ? (
                   <ZionSelect
                     options={currencyList}
                     value={conversionData.currency}
-                    callback={(selectedCurrency) => conversionDataChange('currency', selectedCurrency)}
+                    callback={(selectedCurrency) =>
+                      conversionDataChange('currency', selectedCurrency)
+                    }
                   />
                 ) : (
-                  <Skeleton variant="rounded" animation="wave" height={35}
-                    sx={{width: {xs: '70%', lg: '55%', md: '55%'}}}/>
+                  <Skeleton
+                    variant="rounded"
+                    animation="wave"
+                    height={35}
+                    sx={{ width: { xs: '70%', lg: '55%', md: '55%' } }}
+                  />
                 )}
               </Box>
-              {
-                conversionData.currency.name
-                  ? (
-                    <Typography variant="xxSmallMedium"
-                      color={(theme) => (theme.palette.primary as ZionColor)['contrastText']}>
-                      {t('wallet.available')}
-                      :
-                      &nbsp;
-                      {ValidatePrice(availableCoin?.balance)}
-                      &nbsp;
-                      {conversionData.currency.name}
-                      &nbsp;
-                      ≈
-                      &nbsp;
-                      {ValidatePrice(priceAvailable ?? 0)}
-                      $
-                    </Typography>
-                  ) : (
-                    <Skeleton variant="text" animation="wave"/>
-                  )
-              }
+              {conversionData.currency.name ? (
+                <Typography
+                  variant="xxSmallMedium"
+                  color={(theme) =>
+                    (theme.palette.primary as ZionColor)['contrastText']
+                  }
+                >
+                  {t('wallet.available')}: &nbsp;
+                  {ValidatePrice(availableCoin?.balance)}
+                  &nbsp;
+                  {conversionData.currency.name}
+                  &nbsp; ≈ &nbsp;
+                  {ValidatePrice(priceAvailable ?? 0)}$
+                </Typography>
+              ) : (
+                <Skeleton variant="text" animation="wave" />
+              )}
             </Box>
             <Box marginTop="30px">
               <Typography
@@ -192,21 +221,32 @@ const Convert = () => {
               >
                 {t('wallet.convert.chooseCurrencyOfPurchase')}
               </Typography>
-              <Box marginTop="10px" marginBottom="5px" sx={{width: {xs: '70%', lg: '55%', md: '55%'}}}>
+              <Box
+                marginTop="10px"
+                marginBottom="5px"
+                sx={{ width: { xs: '70%', lg: '55%', md: '55%' } }}
+              >
                 {currencyList ? (
                   <ZionSelect
                     options={currencyList}
                     value={conversionData.destination_currency}
-                    callback={(e) => conversionDataChange('destination_currency', e)}
+                    callback={(e) =>
+                      conversionDataChange('destination_currency', e)
+                    }
                   />
                 ) : (
-                  <Skeleton variant="rounded" animation="wave" height={35}
-                    sx={{width: {xs: '70%', lg: '55%', md: '55%'}}}/>
+                  <Skeleton
+                    variant="rounded"
+                    animation="wave"
+                    height={35}
+                    sx={{ width: { xs: '70%', lg: '55%', md: '55%' } }}
+                  />
                 )}
               </Box>
             </Box>
             <Box marginTop="30px">
-              <Typography variant="largeBold"
+              <Typography
+                variant="largeBold"
                 color={(theme) => (theme.palette.primary as ZionColor)['dark']}
               >
                 {t('wallet.convert.sellPrice')}
@@ -218,21 +258,19 @@ const Convert = () => {
                 marginBottom="5px"
                 padding="10px"
                 sx={{
-                  width: {xs: '70%', lg: '55%', md: '55%'},
-                  backgroundColor: (theme) => (theme.palette.secondary as ZionColor)['100'],
+                  width: { xs: '70%', lg: '55%', md: '55%' },
+                  backgroundColor: (theme) =>
+                    (theme.palette.secondary as ZionColor)['100'],
                   borderRadius: '8px',
                 }}
               >
-                {
-                  conversionData.destination_currency.price
-                    ? (
-                      <Typography>
-                        {conversionData.destination_currency.price}
-                      </Typography>
-                    ) : (
-                      <Skeleton/>
-                    )
-                }
+                {conversionData.destination_currency.price ? (
+                  <Typography>
+                    {conversionData.destination_currency.price}
+                  </Typography>
+                ) : (
+                  <Skeleton />
+                )}
               </Box>
             </Box>
             <Box marginTop="30px">
@@ -242,97 +280,105 @@ const Convert = () => {
               >
                 {t('wallet.convert.quantity')}
               </Typography>
-              <Box marginTop="10px" marginBottom="5px" sx={{width: {xs: '70%', lg: '55%', md: '55%'}}}>
-                <TextField placeholder="0,00" onChange={(e) => conversionDataChange('amount', e.target.value)}/>
+              <Box
+                marginTop="10px"
+                marginBottom="5px"
+                sx={{ width: { xs: '70%', lg: '55%', md: '55%' } }}
+              >
+                <TextField
+                  placeholder="0,00"
+                  onChange={(e) =>
+                    conversionDataChange('amount', e.target.value)
+                  }
+                />
               </Box>
             </Box>
           </Box>
         </Box>
-        <Divider/>
-        <Box padding="15px" marginTop="5px" display="flex" flexDirection="column">
+        <Divider />
+        <Box
+          padding="15px"
+          marginTop="5px"
+          display="flex"
+          flexDirection="column"
+        >
           <Typography
             variant="xxSmallMedium"
-            color={(theme) => (theme.palette.primary as ZionColor)['contrastText']}
+            color={(theme) =>
+              (theme.palette.primary as ZionColor)['contrastText']
+            }
           >
             {t('wallet.afterThisAction')}
           </Typography>
-          {
-            conversionData.currency.name
-              ? (
-                <Typography
-                  variant="xxSmallSemiBold"
-                  color={(theme) => (theme.palette.primary as ZionColor)['contrastText']}
-                  marginTop="5px">
-                  {t('wallet.networkFee')}
-                  :
-                  &nbsp;
-                  {conversionData.currency.fee}
-                  &nbsp;
-                  {conversionData.currency.name}
-                  (
-                  &nbsp;
-                  {price}
-                  $
-                  )
-                </Typography>
-              ) : (
-                <Skeleton variant="text" animation="wave"/>
-              )
-          }
-          <Typography variant="largeBold" color={(theme) => (theme.palette.primary as ZionColor)['dark']}
-            marginTop="24px">
+          {conversionData.currency.name ? (
+            <Typography
+              variant="xxSmallSemiBold"
+              color={(theme) =>
+                (theme.palette.primary as ZionColor)['contrastText']
+              }
+              marginTop="5px"
+            >
+              {t('wallet.networkFee')}: &nbsp;
+              {conversionData.currency.fee}
+              &nbsp;
+              {conversionData.currency.name}( &nbsp;
+              {price}$ )
+            </Typography>
+          ) : (
+            <Skeleton variant="text" animation="wave" />
+          )}
+          <Typography
+            variant="largeBold"
+            color={(theme) => (theme.palette.primary as ZionColor)['dark']}
+            marginTop="24px"
+          >
             {t('wallet.youReceive')}
           </Typography>
-          {
-            conversionData.currency.name
-              ? (
-                <Typography
-                  variant="xLarge"
-                  color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
-                  marginTop="5px"
-                  sx={{lineBreak: 'anywhere'}}
-                >
-                  {ValidatePrice(
-                    ((conversionData.currency.price
-                        / Number(conversionData.destination_currency.price))
-                      * conversionData.amount)
-                    - (price ?? 0)
-                    ,
-                  )}
-                  &nbsp;
-                  {conversionData.destination_currency.name}
-                  (
-                  {ValidatePrice(
-                    (Number(conversionData.currency.price) /
-                      Number(conversionData.destination_currency.price)) *
-                    Number(conversionData.amount) -
-                    (price ?? 0)
-                  )}
-                  $
-                  )
-                </Typography>
-              ) : (
-                <Skeleton variant="text" animation="wave"/>
-              )
-          }
+          {conversionData.currency.name ? (
+            <Typography
+              variant="xLarge"
+              color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+              marginTop="5px"
+              sx={{ lineBreak: 'anywhere' }}
+            >
+              {ValidatePrice(
+                (conversionData.currency.price /
+                  Number(conversionData.destination_currency.price)) *
+                  conversionData.amount -
+                  (price ?? 0)
+              )}
+              &nbsp;
+              {conversionData.destination_currency.name}(
+              {ValidatePrice(
+                (Number(conversionData.currency.price) /
+                  Number(conversionData.destination_currency.price)) *
+                  Number(conversionData.amount) -
+                  (price ?? 0)
+              )}
+              $ )
+            </Typography>
+          ) : (
+            <Skeleton variant="text" animation="wave" />
+          )}
           <Box>
-            <Button variant="contained" onClick={() => generateConversion()}
-              disabled={generateLoading}>
-              {
-                generateLoading
-                  ? <CircularProgress color="inherit" size={25}/>
-                  : (
-                    <Typography variant="smallMedium">
-                      {t('wallet.convert.createRequest')}
-                    </Typography>
-                  )
-              }
+            <Button
+              variant="contained"
+              onClick={() => generateConversion()}
+              disabled={generateLoading}
+            >
+              {generateLoading ? (
+                <CircularProgress color="inherit" size={25} />
+              ) : (
+                <Typography variant="smallMedium">
+                  {t('wallet.convert.createRequest')}
+                </Typography>
+              )}
             </Button>
           </Box>
         </Box>
       </MainContainer>
     </Box>
   );
-}
+};
 
 export default Convert;

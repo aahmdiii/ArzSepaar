@@ -14,7 +14,6 @@ import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import Box from '@mui/material/Box';
 import EditIcon from '@new-zion/assets/svg/EditIcon.svg';
-import Button from '@mui/material/Button';
 import { useNavigate } from 'react-router-dom';
 
 type SubscriptionsProps = {
@@ -90,35 +89,28 @@ const TableSubscriptions: FC<SubscriptionsProps> = ({
             </TableCell>
             <TableCell align="center">
               <Box>
-                <Button
+                <SvgIcon
+                  sx={{ width: '18 px', height: '18px', opacity: '0.6' }}
                   onClick={() => {
                     setIsOpen(true);
                     setInformationModal(row);
                   }}
-                  sx={{ margin: 0 }}
                 >
-                  <SvgIcon
-                    sx={{ width: '20 px', height: '20px', opacity: '0.6' }}
-                  >
-                    <EyeIcon />
-                  </SvgIcon>
-                </Button>
-                <Button
+                  <EyeIcon />
+                </SvgIcon>
+                <SvgIcon
+                  sx={{
+                    width: '18px',
+                    height: '18px',
+                    opacity: '0.6',
+                    marginLeft: '5px',
+                  }}
                   onClick={() =>
                     navigate(`/invoice-tools/subscriptions/edit/${row.id}`)
                   }
-                  sx={{ margin: 0 }}
                 >
-                  <SvgIcon
-                    sx={{
-                      width: '20px',
-                      height: '20px',
-                      opacity: '0.6',
-                    }}
-                  >
-                    <EditIcon />
-                  </SvgIcon>
-                </Button>
+                  <EditIcon />
+                </SvgIcon>
               </Box>
             </TableCell>
           </TableRow>

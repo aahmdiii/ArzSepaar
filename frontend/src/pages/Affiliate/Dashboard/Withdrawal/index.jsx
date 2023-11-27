@@ -128,7 +128,7 @@ export default function Withdrawal({ setOpenWithdrawal }) {
       [name]: value,
     }));
   };
-
+  z;
   return (
     <Box>
       <Box display="flex" alignItems="center" marginBottom="15px">
@@ -163,7 +163,12 @@ export default function Withdrawal({ setOpenWithdrawal }) {
                     onChange={(selectedCurrency) => withdrawDataChange('currency', selectedCurrency)}
                   />
                 ) : (
-                  <Skeleton variant="rounded" animation="wave" height={35} sx={{ width: { xs: '70%', lg: '55%', md: '55%' } }} />
+                  <Skeleton
+                    variant="rounded"
+                    animation="wave"
+                    height={35}
+                    sx={{ width: { xs: '70%', lg: '55%', md: '55%' } }}
+                  />
                 )}
               </Box>
               {
@@ -207,7 +212,10 @@ export default function Withdrawal({ setOpenWithdrawal }) {
               {t('global.amount')}
             </Typography>
             <Box marginTop="10px" sx={{ width: { xs: '70%', lg: '55%', md: '55%' } }}>
-              <CustomInput placeHolder={t('wallet.withdrawalAmount')} onChange={(value) => withdrawDataChange('amount', value)} />
+              <CustomInput
+                placeHolder={t('wallet.withdrawalAmount')}
+                onChange={(value) => withdrawDataChange('amount', value)}
+              />
             </Box>
             {
               withdrawData.currency.currency_name

@@ -2,12 +2,11 @@ import React, { FC, SyntheticEvent } from 'react';
 import Tabs from '@mui/material/Tabs';
 import Box from '@mui/material/Box';
 import { TabItem } from './styled';
-import Divider from '@mui/material/Divider';
 
 export interface IListTansItem {
-  label: string,
-  value: string,
-  isDisable: boolean,
+  label: string;
+  value: string;
+  isDisable: boolean;
 }
 
 export interface IZionTabProps {
@@ -19,9 +18,19 @@ export interface IZionTabProps {
 const ZionTab: FC<IZionTabProps> = ({ listTabsItem, value, callback }) => {
   return (
     <Box sx={{ width: '100%' }}>
-      <Tabs value={value} onChange={callback}>
-        {listTabsItem.map((tabValue:IListTansItem, index) => (
-          <TabItem key={index} value={tabValue.value} label={tabValue.label} disabled={tabValue.isDisable} />
+      <Tabs
+        value={value}
+        onChange={callback}
+        variant="scrollable"
+        scrollButtons="auto"
+      >
+        {listTabsItem.map((tabValue: IListTansItem, index) => (
+          <TabItem
+            key={index}
+            value={tabValue.value}
+            label={tabValue.label}
+            disabled={tabValue.isDisable}
+          />
         ))}
       </Tabs>
     </Box>

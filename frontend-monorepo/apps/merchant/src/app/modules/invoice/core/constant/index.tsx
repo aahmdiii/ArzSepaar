@@ -133,9 +133,9 @@ export const titles: ITitles = {
   fixed_rate: 'Fixed Rate',
   fee_paid_by_user: 'Fee Paid User',
   commission_paid_by_user: 'Commission Paid User',
-  order_id: 'global.orderId',
+  order_id: 'Order id',
   order_description: 'Order Descriptions',
-  reference: 'invoice Reference',
+  reference: 'Invoice Reference',
 };
 
 export const excelTemplate = [
@@ -182,6 +182,11 @@ export const headerTableDonationLink: IHeaderCell[] = [
   { id: '1', label: 'Link', textAlign: 'left' },
   { id: '2', label: 'Views', textAlign: 'center' },
   { id: '3', label: 'Transactions', textAlign: 'center' },
+  { id: '4', label: 'Action', textAlign: 'center' },
+];
+
+export const headerTableDonationLinkMiniMobile: IHeaderCell[] = [
+  { id: '1', label: 'Link', textAlign: 'left' },
   { id: '4', label: 'Action', textAlign: 'center' },
 ];
 

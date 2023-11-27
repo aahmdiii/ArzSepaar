@@ -19,8 +19,6 @@ const ModalWatchTableItem: FC<IModalWatchTableItem> = ({
   isOpen,
   setIsOpen,
 }) => {
-  const { t } = useTranslation();
-
   const showItemsModal = (item: IInvoiceListDto, typeTitle: string) => {
     if (typeTitle === 'created_at' || typeTitle === 'modified_at') {
       return moment(item[typeTitle] as string).format('DD MMM YYYY hh:mm a');
@@ -36,7 +34,7 @@ const ModalWatchTableItem: FC<IModalWatchTableItem> = ({
       setIsOpen={setIsOpen}
       isOpen={isOpen}
       minWidth="600px"
-      title={`Invoice ${itemsModal.reference}`}
+      title={'Invoice details'}
     >
       <Box display="flex" alignItems="center" mt={1}>
         <Box display="flex" flexDirection="column">
