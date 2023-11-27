@@ -34,4 +34,7 @@ MIN_BANK_DEPOSIT_AMOUNT = settings.API.get("MIN_BANK_DEPOSIT_AMOUNT")
 MAX_NUM_SHOPS = settings.API.get("MAX_NUM_SHOPS")
 LIVE_COIN_WATCH_API_URL = settings.API.get("LIVE_COIN_WATCH_API_URL")
 LIVE_COIN_WATCH_API_KEY = settings.API.get("LIVE_COIN_WATCH_API_KEY")
-CHECKOUT_SUBSCRIPTION_URL = settings.API.get("CHECKOUT_SUBSCRIPTION_URL", "https://checkout.zion.ae/subscriptions/")
+CHECKOUT_SUBSCRIPTION_URL = settings.API.get(
+    "CHECKOUT_SUBSCRIPTION_URL", "https://checkout.zion.ae/subscriptions/",
+)
+REGEX_VALIDATOR_STRING = settings.API.get("REGEX_VALIDATOR_STRING")

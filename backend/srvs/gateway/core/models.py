@@ -19,6 +19,7 @@ from django.contrib.auth.models import (
     UserManager as BaseUserManager,
 )
 from django.core.mail import send_mail
+from django.core.validators import RegexValidator
 from django.db import (
     IntegrityError,
     connection,
@@ -112,6 +113,7 @@ from backend.srvs.gateway.core.settings import (
     PRICE_DECIMALS,
     PRICE_MAX_DIGITS,
     RABBIT_URL,
+    REGEX_VALIDATOR_STRING,
     ROUND_DECIMAL,
 )
 from backend.srvs.gateway.core.utils import (
@@ -139,6 +141,7 @@ live_coin_watch = LiveCoinWatchAdapter(
     api_key=LIVE_COIN_WATCH_API_KEY,
     price_decimals=PRICE_DECIMALS,
 )
+REGEX_VALIDATOR = RegexValidator(REGEX_VALIDATOR_STRING)
 
 
 # endregion
@@ -764,7 +767,9 @@ class Currency(BaseAbstractModel):
 
 
 class Shop(BaseAbstractModel):
-    name: TextField[str] = TextField()
+    name: TextField[str] = TextField(
+        validators=[REGEX_VALIDATOR],
+    )
     owner: ForeignKey[User] = ForeignKey(
         to=User,
         on_delete=RESTRICT,
@@ -1420,6 +1425,7 @@ class Invoice(PreliminaryTransaction):
         max_length=100,
         null=True,
         blank=True,
+        validators=[REGEX_VALIDATOR],
     )
     order_description: TextField[str] = TextField(
         max_length=100,
@@ -1632,6 +1638,7 @@ class TransactionRequest(BaseAbstractModel):
         max_length=100,
         null=True,
         blank=True,
+        validators=[REGEX_VALIDATOR],
     )
     order_description: TextField[str] = TextField(
         max_length=100,

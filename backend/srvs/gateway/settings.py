@@ -292,6 +292,9 @@ API = {
     ),
     "LIVE_COIN_WATCH_API_KEY": env.str("LIVE_COIN_WATCH_API_KEY"),
     "CHECKOUT_SUBSCRIPTION_URL": env.str("CHECKOUT_SUBSCRIPTION_URL"),
+    "REGEX_VALIDATOR_STRING": env.str(
+        "REGEX_VALIDATOR_STRING", r"^[a-zA-Z0-9-]{1,20}$",
+    ),
 }
 
 AUTH = {
