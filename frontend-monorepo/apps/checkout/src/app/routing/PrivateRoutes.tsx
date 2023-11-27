@@ -36,7 +36,7 @@ const PrivateRoutes = () => {
           }
         />
         <Route
-          path="subscription/*"
+          path="subscriptions/*"
           element={
             <SuspenseView>
               <SubscriptionRoutes />

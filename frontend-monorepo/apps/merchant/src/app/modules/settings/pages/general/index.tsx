@@ -139,7 +139,7 @@ const General: FC = () => {
         isLoadingGenerate={isLoadingGenerate}
         callbackGenerate={createNewToken}
         shopId={currentShop?.id}
-        tokenList={profile?.data.results[0].tokens}
+        tokenList={profile?.data.results[0].tokens.reverse()}
         isLoading={isLoadingGetProfile}
       />
     </>

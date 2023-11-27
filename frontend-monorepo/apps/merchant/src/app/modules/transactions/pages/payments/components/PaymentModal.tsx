@@ -55,7 +55,7 @@ const PaymentModal: FC<IPaymentModal> = ({ setIsOpen, isOpen, listTable }) => {
                 marginLeft="15px"
               >
                 <Typography sx={{ lineBreak: 'anywhere' }}>
-                  {listTable[item] ? showItemsModal(listTable, item) : '-'}
+                  {listTable[item] !== null ? showItemsModal(listTable, item) : '-'}
                 </Typography>
               </Box>
             </Box>

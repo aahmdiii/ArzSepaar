@@ -32,60 +32,40 @@ export const paymentsTransactionsStatus = [
     value: '',
   },
   {
-    label: 'Accepting',
-    value: '1',
-  },
-  {
     label: 'Pending',
-    value: '2',
+    value: 'PENDING',
   },
   {
     label: 'Confirming',
-    value: '3',
+    value: 'CONFIRMING',
   },
   {
     label: 'Expired',
-    value: '4',
+    value: 'EXPIRED',
   },
   {
     label: 'Completed',
-    value: '5',
+    value: 'COMPLETED',
   },
   {
     label: 'Rejected',
-    value: '6',
-  },
-  {
-    label: 'Refunding',
-    value: '7',
-  },
-  {
-    label: 'Refunded',
-    value: '8',
-  },
-  {
-    label: 'Canceled',
-    value: '9',
+    value: 'REJECTED',
   },
   {
     label: 'Delayed',
-    value: '10',
+    value: 'DELAYED',
   },
   {
     label: 'Underpaid',
-    value: '11',
+    value: 'UNDERPAID',
   },
   {
     label: 'Overpaid',
-    value: '12',
+    value: 'OVERPAID',
   },
   {
     label: 'Multiple',
-    value: '13',
-  },
-  {
-    label: 'Resolved',
-    value: '14',
+    value: 'MULTIPLE',
   },
 ];
 

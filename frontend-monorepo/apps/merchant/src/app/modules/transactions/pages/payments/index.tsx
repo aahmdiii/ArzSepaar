@@ -215,11 +215,11 @@ const Payments: FC = () => {
       created_at__gt: moment
       (datePickerState[0].startDate)
         .startOf('day')
-        .toISOString(),
+        .format(),
       created_at__lt: moment
       (datePickerState[0].endDate)
         .endOf('day')
-        .toISOString(),
+        .format(),
     }));
     setIsDatePickerOpen(false);
   };

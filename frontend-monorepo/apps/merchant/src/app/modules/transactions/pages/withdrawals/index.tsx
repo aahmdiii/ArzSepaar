@@ -157,13 +157,13 @@ const Withdrawals: FC = () => {
     setFieldInput((prevState) => ({
       ...prevState,
       created_at__gt: moment
-        .utc(datePickerState[0].startDate)
+      (datePickerState[0].startDate)
         .startOf('day')
-        .toISOString(),
+        .format(),
       created_at__lt: moment
-        .utc(datePickerState[0].endDate)
+      (datePickerState[0].endDate)
         .endOf('day')
-        .toISOString(),
+        .format(),
     }));
     setIsDatePickerOpen(false);
   };

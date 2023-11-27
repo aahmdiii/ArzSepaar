@@ -234,11 +234,11 @@ const WithdrawalHistory: FC = () => {
     setInputValues((prevState) => ({
       ...prevState,
       created_at__gt: moment
-        .utc(datePickerField[0].startDate)
+      (datePickerField[0].startDate)
         .startOf('day')
         .format('YYYY-MM-DD'),
       created_at__lt: moment
-        .utc(datePickerField[0].endDate)
+      (datePickerField[0].endDate)
         .endOf('day')
         .format('YYYY-MM-DD'),
     }));

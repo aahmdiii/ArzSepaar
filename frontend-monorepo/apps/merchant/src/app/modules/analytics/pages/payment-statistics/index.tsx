@@ -105,12 +105,12 @@ const PaymentStatistics: FC = () => {
   const acceptedDatePicker = () => {
     setIsShowAllTime(false);
     const start = moment
-      .utc(datePickerField[0].startDate)
+    (datePickerField[0].startDate)
       .startOf('day')
       .format('YYYY-MM-DD')
     setCreatedAtGt(start);
     const end = moment
-      .utc(datePickerField[0].endDate)
+    (datePickerField[0].endDate)
       .endOf('day')
       .format('YYYY-MM-DD')
     setCreatedAtLt(end)

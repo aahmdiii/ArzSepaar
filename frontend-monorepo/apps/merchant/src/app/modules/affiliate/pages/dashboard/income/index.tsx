@@ -217,11 +217,11 @@ const Income: FC = () => {
     setInputValues((prevState) => ({
       ...prevState,
       created_at__gt: moment
-        .utc(datePickerState[0].startDate)
+      (datePickerState[0].startDate)
         .startOf('day')
         .format('YYYY-MM-DD'),
       created_at__lt: moment
-        .utc(datePickerState[0].endDate)
+      (datePickerState[0].endDate)
         .endOf('day')
         .format('YYYY-MM-DD'),
     }));

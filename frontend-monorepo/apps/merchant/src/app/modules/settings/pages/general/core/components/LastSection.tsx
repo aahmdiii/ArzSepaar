@@ -52,7 +52,6 @@ const LastSection: FC<ILastSection> = ({
           <Box
             display="flex"
             alignItems="center"
-            width={{ lg: '37%', xs: '100%' }}
             sx={{ cursor: 'pointer' }}
             onClick={() => copyToClipboard(shopId)}
           >

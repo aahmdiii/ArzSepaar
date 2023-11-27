@@ -278,7 +278,7 @@ const Security: FC = () => {
       />
       <TwoFactorAuthentication />
       <SecurityTopSection />
-      <SecurityBottomSection latestSessions={latestInformation?.data.results} />
+      <SecurityBottomSection latestSessions={latestInformation?.data.results.reverse()} />
       <Box mt={2}>
         <Pagination
           shape="rounded"
