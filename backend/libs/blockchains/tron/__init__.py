@@ -166,7 +166,7 @@ class TronAdapter(BlockchainAdapterInterface):
             return None
 
         hash_ = transaction["txID"]
-        fee = transaction["ret"][0].get("fee")
+        fee = transaction["ret"][0].get("fee", 0)
         height = transaction.get("blockNumber")
         time: int = transaction.get("block_timestamp")
         if time:
@@ -320,7 +320,7 @@ class TronAdapter(BlockchainAdapterInterface):
         result = self.client.get_transaction(tx_hash)
         tx_info = self.client.get_transaction_info(tx_hash)
         tx = self._parse_transaction(result)
-        tx["fee"] = tx_info.get("fee")
+        tx["fee"] = tx_info.get("fee", 0)
         tx["height"] = tx_info["blockNumber"]
         tx["time"] = int(tx_info["blockTimeStamp"] / 1000)
 
