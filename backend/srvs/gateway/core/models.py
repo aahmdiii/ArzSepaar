@@ -2323,14 +2323,17 @@ class Payment(TransactionRequest):
             # because "fee" currency is same as native coin
             if self.fixed_rate:
                 fee = self.calculated_fee
+
                 # We include fee fluctuate in fee
                 fee += fee * currency.network.fee_fluctuate
 
+                # This algorithm is going to round our fee
                 self.fee = (fee // denominator) * denominator
             else:
                 self.fee = 0
 
             self.commission = base_amount * self.preliminary_transaction.shop.commission_rate
+
             # We include network fluctuate in commission
             self.commission += base_amount * currency.coin.fluctuate
 
