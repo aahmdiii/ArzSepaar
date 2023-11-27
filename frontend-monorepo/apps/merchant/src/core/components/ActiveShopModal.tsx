@@ -18,7 +18,7 @@ export interface IActiveShopModal {
 
 const ActiveShopModal:FC<IActiveShopModal> = ({ isOpenModalCreate, setIsOpenModalCreate, setIsCreateNewShop, allShops }) => {
   const { currentShop, setCurrentShop } = useShopContext();
-  const { mutate: updateDefaultShop } = useMutation(getShops.useUpdateShopActive);
+  const { mutate: updateDefaultShop, isLoading: isLoadingUpdateDefaultShop } = useMutation(getShops.useUpdateShopActive);
 
   const changeDefault = (shop: IProfile) => {
     updateDefaultShop({ id: shop.id }, {
@@ -40,7 +40,11 @@ const ActiveShopModal:FC<IActiveShopModal> = ({ isOpenModalCreate, setIsOpenModa
       </Box>
       <Box display="flex" justifyContent="center" flexDirection="column" marginX="auto" marginTop={2} gap={1} px={2}>
         {allShops.map((item) => (
-          <WidgetSelectShop isDefault={item.id === currentShop?.id} shopInfo={item} setDefaultID={(shop) => changeDefault(shop)}  />
+          <WidgetSelectShop
+            isLoading={item.id === currentShop?.id && isLoadingUpdateDefaultShop}
+            isDefault={item.id === currentShop?.id}
+            shopInfo={item} setDefaultID={(shop) => changeDefault(shop)}
+          />
         ))}
         <Box>
           <Button variant="outlined" onClick={setIsCreateNewShop}>

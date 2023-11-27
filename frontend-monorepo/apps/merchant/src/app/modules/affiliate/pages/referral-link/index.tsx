@@ -77,7 +77,7 @@ const ReferralLink:FC = () => {
 
   useEffect(() => {
     getReferralLink(10, 0);
-  }, []);
+  }, [currentShop]);
 
   const { mutate: createReferral, isLoading: isLoadingCreate } = useMutation(affiliateService.useCreateReferral);
   const addCreateReferralLink = (payload: any) => {

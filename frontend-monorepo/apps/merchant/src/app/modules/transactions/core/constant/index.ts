@@ -291,9 +291,6 @@ export const withdrawalsListHeaderTableMobile: IHeaderCell[] = [
 ];
 
 export const fieldOrderTransactionModal = [
-  'invoice_reference',
-  'invoice_amount',
-  'rate',
   'reference',
   'status',
   'invoice_order_id',
@@ -303,6 +300,7 @@ export const fieldOrderTransactionModal = [
   'amount',
   'received_amount',
   'outcome_amount',
+  'rate',
   'created_at',
   'modified_at',
   'address',
@@ -313,25 +311,23 @@ export const fieldOrderTransactionModal = [
 ];
 
 export const titlesOrderTransactionModal: ITitlesOrderTransactionModal = {
-  amount: 'Pay price',
+  amount: 'Amount',
   created_at: 'Created at',
-  modified_at: 'Updated at',
-  received_amount: 'Actually paid',
+  modified_at: 'Modified at',
+  received_amount: 'Received amount',
   fee: 'Fee',
   commission: 'Commission',
-  outcome_amount: 'Outcome Amount',
-  rate: 'Currency Rate',
-  address: 'Payin address',
+  outcome_amount: 'Outcome amount',
+  rate: 'Rate',
+  address: 'Address',
   fixed_rate: 'Fixed rate',
-  fee_paid_by_user: 'Fee paid user',
-  commission_paid_by_user: 'Commission paid user',
-  deposit_hash: 'Payin hash',
-  invoice_order_id: 'Order id',
-  invoice_description: 'Order Descriptions',
-  invoice_reference: 'Invoice reference',
-  reference: 'Payment reference',
+  fee_paid_by_user: 'Fee paid by user',
+  commission_paid_by_user: 'Commission paid by user',
+  deposit_hash: 'Deposit hash',
+  invoice_order_id: 'Invoice Order id',
+  invoice_description: 'Invoice Descriptions',
+  reference: 'Reference',
   invoice_currency: 'Order Descriptions',
-  invoice_amount: 'Oiginal price',
   status: 'Status',
 };
 

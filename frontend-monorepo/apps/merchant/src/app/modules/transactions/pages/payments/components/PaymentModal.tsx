@@ -18,7 +18,7 @@ const PaymentModal: FC<IPaymentModal> = ({ setIsOpen, isOpen, listTable }) => {
   const showItemsModal = (item: IPaymentTable, typeTitle: string) => {
     if (typeTitle === 'created_at' || typeTitle === 'modified_at') {
       return moment(item[typeTitle] as string).format('DD MMM YYYY hh:mm a');
-    } else if (typeTitle === 'standard_amount') {
+    } else if (typeTitle === 'commission' || typeTitle === 'outcome_amount' || typeTitle === 'amount' || typeTitle === 'fee' || typeTitle === 'received_amount') {
       return item[typeTitle] + ` (${item.currency})`;
     } else {
       return item[typeTitle]?.toString();
@@ -30,7 +30,7 @@ const PaymentModal: FC<IPaymentModal> = ({ setIsOpen, isOpen, listTable }) => {
       setIsOpen={setIsOpen}
       isOpen={isOpen}
       minWidth="600px"
-      title={`Payment ${listTable.reference}`}
+      title={`Payment detail ${listTable.reference}`}
     >
       <Box display="flex" alignItems="center" mt={1}>
         <Box display="flex" flexDirection="column">

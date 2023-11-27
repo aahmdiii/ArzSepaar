@@ -8,7 +8,7 @@ import Box from '@mui/material/Box';
 import ZionModal from '../modal';
 import { IDatePicker, StateType } from './model';
 import { InputsContainer } from './styled';
-
+import './style.css';
 const DatePicker: FC<IDatePicker> = ({
   isOpen,
   setModalOpen,
