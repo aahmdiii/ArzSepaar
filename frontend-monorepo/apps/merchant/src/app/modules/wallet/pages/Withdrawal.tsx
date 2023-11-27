@@ -17,8 +17,13 @@ import CircularProgress from '@mui/material/CircularProgress';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import { IAvailableCoin, IWithdrawalData, IOptionItem } from '../core/model';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
+import { apiSecurity } from "@merchant/app/modules/account/pages/security/core/service";
 
 const Withdrawal: FC = () => {
+  const {
+    mutate: getPayoutWallets,
+    data: payoutWalletsList,
+  } = useMutation(apiSecurity.useGetPayoutWallet);
   const { currentShop } = useShopContext();
   const [withdrawData, setWithDrawData] = useState<IWithdrawalData>({
     address: '',
@@ -27,6 +32,7 @@ const Withdrawal: FC = () => {
     note: '',
   });
   const [currencyList, setCurrencyList] = useState<IOptionItem[]>([]);
+  const [walletList, setWalletList] = useState<IOptionItem[]>([]);
   const { mutate: postWithdrawal, isLoading: generateLoading } = useMutation(
     walletApi.postWithdrawal
   );
@@ -67,6 +73,25 @@ const Withdrawal: FC = () => {
 
   useEffect(() => {
     if (currentShop) {
+      getPayoutWallets({
+        id: currentShop?.id,
+        params: {
+          limit: 10,
+          offset: 0,
+        },
+      },
+        {
+          onSuccess: ({ data }) => {
+            const listWallets: IOptionItem[] = [];
+            data?.results?.map((wallet: any) => {
+              listWallets.push({
+                value: wallet.id,
+                label: wallet.address,
+              });
+            });
+            setWalletList(listWallets);
+          }
+        });
       getBalance({ id: currentShop.id });
       getCurrencies(
         { id: currentShop.id },
@@ -212,14 +237,12 @@ const Withdrawal: FC = () => {
                 marginBottom="5px"
                 sx={{ width: { xs: '70%', lg: '55%', md: '55%' } }}
               >
-                <TextField
-                  placeholder={t('wallet.walletAddress')}
-                  value={withdrawData.address}
-                  onChange={(e) =>
-                    withdrawDataChange('address', e.target.value)
+                <ZionSelect
+                  options={walletList}
+                  callback={(selectedCurrency) =>
+                    withdrawDataChange('address', selectedCurrency)
                   }
-                  multiline
-                  maxRows={4}
+                  value={withdrawData.address}
                 />
               </Box>
             </Box>
