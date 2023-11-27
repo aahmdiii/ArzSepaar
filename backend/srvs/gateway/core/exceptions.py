@@ -134,10 +134,16 @@ class PaymentNotConverted(APIException):
     default_code = "payment_mot_converted"
 
 
-class AlreadyAccepted(APIException):
+class AlreadyApproved(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
-    default_detail = "request already accepted"
-    default_code = "already_accepted"
+    default_detail = "request already approved"
+    default_code = "already_approved"
+
+
+class Disapproved(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "request is disapproved, create another"
+    default_code = "disapproved"
 
 
 class UnderMinimumAcceptedAmount(APIException):

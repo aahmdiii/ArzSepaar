@@ -10,7 +10,6 @@ from rest_framework.fields import (
     DateTimeField,
     DecimalField,
     EmailField,
-    FloatField,
     HiddenField,
     IntegerField,
     RegexField,

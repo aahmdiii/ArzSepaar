@@ -175,6 +175,11 @@ def callback(request: Request):
             details = request["payload"]
             gateway.create_hook(details)
             log.info(f"webhook history added. {details}")
+        case "mark_withdrawal_failed":
+            details: dict = request["payload"]
+            withdrawal_id = details["withdrawal_id"]
+            gateway.mark_withdrawal_failed(withdrawal_id=withdrawal_id)
+            log.info(f"marked withdrawal: {details} as failed")
 
 
 def main():

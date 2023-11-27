@@ -114,23 +114,33 @@ def callback(request: Request):
 
         case "send_withdraw_transaction":
             transaction: WithdrawTransaction = request["payload"]
-            result = send_transaction(blockchain, transaction)
-            tx_hash = result["tx_hash"]
-            log.info(f"Withdraw transaction has been send {tx_hash}")
-
             withdrawal_id = transaction["withdrawal_id"]
 
+            result: dict | None = None
             try:
-                # send results to gateway
+                result = send_transaction(blockchain, transaction)
+            except Exception:
+                # send update to gateway
                 details = {
                     "withdrawal_id": withdrawal_id,
-                    "transaction_hash": tx_hash,
                 }
-                gateway.update_withdrawal_tx_hash(details)
-            except Exception:
-                log.error(
-                    f"Error in save tx hash - withdraw id: [{withdrawal_id}] - tx hash: [{tx_hash}]",
-                )
+                gateway.mark_withdrawal_failed(details=details)
+
+            if result is not None:
+                tx_hash = result["tx_hash"]
+                log.info(f"Withdraw transaction has been send {tx_hash}")
+
+                try:
+                    # send results to gateway
+                    details = {
+                        "withdrawal_id": withdrawal_id,
+                        "transaction_hash": tx_hash,
+                    }
+                    gateway.update_withdrawal_tx_hash(details)
+                except Exception:
+                    log.error(
+                        f"Error in save tx hash - withdraw id: [{withdrawal_id}] - tx hash: [{tx_hash}]",
+                    )
 
         case "send_conversion_transaction":
             payload = request["payload"]

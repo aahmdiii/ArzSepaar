@@ -4,10 +4,10 @@
     <form action="" method="post">
         {% csrf_token %}
         <h1>
-            Accept Withdraw
+            Approve Withdraw
         </h1>
         <h2>
-            Attention: After accepting the withdrawal request, the operation can not be undone.
+            Attention: After approving the withdrawal request, the operation can not be undone.
         </h2>
         <table style="width: 80%">
             <th>
@@ -43,7 +43,7 @@
         <p>
             {{ withdraws.0.currency.network.name }} Wallet Encrypted Private Key:<input name="private_key" type="text"/>
         </p>
-        <input name="action" type="hidden" value="accept_withdraw"/>
+        <input name="action" type="hidden" value="approve_withdraw"/>
         <input name="apply" type="submit" value="Submit"/>
     </form>
 {% endblock %}

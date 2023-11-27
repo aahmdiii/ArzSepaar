@@ -9,7 +9,7 @@ from django.utils.html import format_html
 
 from backend.clients.binance import BinanceConnectionError
 from backend.srvs.gateway.core.exceptions import (
-    AlreadyAccepted,
+    AlreadyApproved,
     DuplicateInternalTransaction,
     DuplicateTransaction,
     DustTransaction,
@@ -448,7 +448,7 @@ class ConversionAdmin(admin.ModelAdmin):
                     "Conversion Request Submitted",
                 )
                 return HttpResponseRedirect(request.get_full_path())
-            except AlreadyAccepted as e:
+            except AlreadyApproved as e:
                 messages.warning(request, str(e))
             except BinanceConnectionError:
                 messages.error(request, "Binance connection error")
@@ -598,7 +598,7 @@ class WithdrawalAdmin(admin.ModelAdmin):
                     "Withdraw Request Submitted",
                 )
                 return HttpResponseRedirect(request.get_full_path())
-            except AlreadyAccepted as e:
+            except AlreadyApproved as e:
                 messages.warning(request, str(e))
             except Exception as e:
                 messages.error(request, str(e))

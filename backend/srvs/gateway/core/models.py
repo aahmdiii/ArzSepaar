@@ -72,9 +72,10 @@ from backend.clients.blockchain import AsyncBlockchainClient, BlockchainClient
 from backend.clients.extractor import AsyncExtractorClient
 from backend.libs.livecoinwatch import LiveCoinWatchAdapter
 from backend.srvs.gateway.core.exceptions import (
-    AlreadyAccepted,
+    AlreadyApproved,
     ConversionAlreadyAccepted,
     DisabledCoin,
+    Disapproved,
     Duplicate,
     DuplicateInternalTransaction,
     DuplicateSubscriptionCustomerException,
@@ -2531,6 +2532,7 @@ class Withdrawal(TransactionRequest):
         CONFIRMING: str = "CONFIRMING"
         COMPLETED: str = "COMPLETED"
         DISAPPROVED: str = "DISAPPROVED"
+        FAILED: str = "FAILED"
 
     class Type(TextChoices):
         WITHDRAW: str = "WITHDRAW"
@@ -2542,7 +2544,9 @@ class Withdrawal(TransactionRequest):
     external_reference: TextField[str] = TextField(null=True, blank=True)
     note: TextField[str] = TextField(null=True, blank=True)
     transaction_hash: TextField[str] = TextField(unique=True, null=True, blank=True)
-    accepted_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
+    approved_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
+    failed_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
+    disapproved_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
     type: CharField[str] = CharField(
         max_length=25,
         choices=Type.choices,
@@ -2579,8 +2583,11 @@ class Withdrawal(TransactionRequest):
 
             self.status = self.Status.APPROVING
 
-        if self.accepted_at is not None:
+        if self.approved_at is not None:
             self.status = self.Status.PENDING
+
+        if self.failed_at is not None:
+            self.status = self.Status.FAILED
 
         if self.transaction_hash is not None:
             self.status = self.Status.CONFIRMING
@@ -2588,7 +2595,7 @@ class Withdrawal(TransactionRequest):
         if self.confirmed_at is not None:
             self.status = self.Status.COMPLETED
 
-        if self.rejected_at is not None:
+        if self.disapproved_at is not None:
             self.status = self.Status.DISAPPROVED
 
         super().save(*args, **kwargs)
@@ -2600,16 +2607,44 @@ class Withdrawal(TransactionRequest):
                 amount=self.amount,
             )
 
+    def approve(self, hot_wallet_address: str, hot_wallet_pk: str):
+        if self.disapproved_at is not None:
+            raise Disapproved
+
+        if (self.approved_at is not None) and (self.failed_at is None):
+            raise AlreadyApproved
+
+        network_client: AsyncBlockchainClient = self.currency.network.async_blockchain_client
+
+        with db_transaction.atomic():
+            self.approved_at = timezone.now()
+            self.failed_at = None
+            self.save()
+
+            transaction: WithdrawTransaction = {
+                "withdrawal_id": str(self.id),
+                "sender": hot_wallet_address,
+                "receiver": self.address,
+                "amount": int(self.amount - (self.fee + self.commission)),
+                "currency": self.currency.name,
+                "private_key": hot_wallet_pk,
+            }
+            network_client.send_withdraw_transaction(transaction)
+
     def disapprove(self):
-        if self.confirmed_at:
+        if (self.approved_at is not None) and (self.failed_at is None):
             return
 
-        self.rejected_at = timezone.now()
+        self.disapproved_at = timezone.now()
         self.save()
         InternalTransaction.remove_initial_withdrawal(
             shop=self.preliminary_transaction.shop,
             transaction_request=self,
         )
+
+    def fail(self):
+        self.failed_at = timezone.now()
+        self.save()
 
     def extract_transaction(self, is_manual=True):
         if not self.transaction_hash:
@@ -2685,26 +2720,6 @@ class Withdrawal(TransactionRequest):
 
             self.confirmed_at = timezone.now()
             self.save()
-
-    def approve(self, hot_wallet_address: str, hot_wallet_pk: str):
-        if self.accepted_at:
-            raise AlreadyAccepted
-
-        network_client: AsyncBlockchainClient = self.currency.network.async_blockchain_client
-
-        with db_transaction.atomic():
-            self.accepted_at = timezone.now()
-            self.save()
-
-            transaction: WithdrawTransaction = {
-                "withdrawal_id": str(self.id),
-                "sender": hot_wallet_address,
-                "receiver": self.address,
-                "amount": int(self.amount - (self.fee + self.commission)),
-                "currency": self.currency.name,
-                "private_key": hot_wallet_pk,
-            }
-            network_client.send_withdraw_transaction(transaction)
 
     def manual_withdraw(self, transaction_hash: str):
         with db_transaction.atomic():

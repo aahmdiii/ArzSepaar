@@ -400,6 +400,19 @@ class WithdrawalViewSet(ModelViewSet):
 
         return Response(status=status.HTTP_204_NO_CONTENT)
 
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=EmptySerializer,
+        url_path="mark-withdrawal-failed",
+    )
+    def mark_withdrawal_failed(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+        withdrawal: Withdrawal = get_object_or_404(Withdrawal, pk=pk)
+        withdrawal.fail()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
 
 class BlockViewSet(ModelViewSet):
     queryset = Block.objects.all()
@@ -430,9 +443,4 @@ class HookViewSet(ModelViewSet):
     queryset = Hook.objects.all()
     serializer_class = HookSerializer
 
-
 # endregion
-
-
-
-

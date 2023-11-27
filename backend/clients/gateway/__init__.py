@@ -242,6 +242,10 @@ class GatewayClient:
         data = {"transaction_hash": transaction_hash}
         self.rest.post(url=url, data=data)
 
+    def mark_withdrawal_failed(self, *, withdrawal_id: str):
+        url = f"withdrawals/{withdrawal_id}/mark-withdrawal-failed/"
+        self.rest.post(url=url, data={})
+
     def binance_withdraw(self, conversion_id):
         return self.rest.post(url=f"conversions/{conversion_id}/binance-withdraw/")
 
@@ -337,6 +341,14 @@ class AsyncGatewayClient:
         self.rabbit.publish(
             {
                 "function": "update_withdrawal_tx_hash",
+                "payload": details,
+            },
+        )
+
+    def mark_withdrawal_failed(self, details: dict):
+        self.rabbit.publish(
+            {
+                "function": "mark_withdrawal_failed",
                 "payload": details,
             },
         )

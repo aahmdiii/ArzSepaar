@@ -1,10 +1,10 @@
 from django.urls import path
 
 from backend.srvs.gateway.frontend.views import (
-    en_index,
-    ru_index,
     en_aml,
+    en_index,
     en_pdp,
+    ru_index,
 )
 
 urlpatterns = [
