@@ -13,10 +13,6 @@ import {
   titles,
 } from '@merchant/app/modules/invoice/core/constant';
 import { ZionColor } from '@mui/material/styles/createPalette';
-import {
-  fieldOrderTransactionModal,
-  titlesOrderTransactionModal,
-} from '@merchant/app/modules/transactions/core/constant';
 
 const ModalWatchTableItem: FC<IModalWatchTableItem> = ({
   itemsModal,

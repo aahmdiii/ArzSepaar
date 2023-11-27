@@ -50,6 +50,7 @@ export type ParamsWalletAndIP = {
 export type Payload = {
   shop: string;
   address: string;
+  currency?: string;
 };
 
 export interface IFilterSession {
@@ -93,4 +94,14 @@ export interface ICurrenciesData {
   commission_paid_by_user: string;
   auto_convert: string;
   id?: string;
+}
+
+export interface IOptionSelect {
+  label: string;
+  value: string;
+}
+
+export interface IDataPostWallet {
+  address: string;
+  currency: string;
 }

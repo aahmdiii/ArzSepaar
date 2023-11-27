@@ -1,5 +1,10 @@
 import apiService from '../../../../../core/services';
-import {Params, ShopsApiRequestOptions, Payload, ParamsWalletAndIP} from '../model';
+import {
+  Params,
+  ShopsApiRequestOptions,
+  Payload,
+  ParamsWalletAndIP,
+} from '../model';
 
 export const GET_SHOPS = 'shops/';
 export const GET_API_KEY = 'tokens/';
@@ -15,8 +20,7 @@ export const shopsApi = {
       },
     }),
 
-  useShopsApiWithId: ({id}: Params) => apiService.get(GET_SHOPS + id + '/'),
-
+  useShopsApiWithId: ({ id }: Params) => apiService.get(GET_SHOPS + id + '/'),
 
   usePostWallets: (payload: Payload) =>
     apiService.post(`${CREATE_SHOP_WALLETS}`, payload),
@@ -24,7 +28,7 @@ export const shopsApi = {
   usePostIPs: (payload: Payload) =>
     apiService.post(`${CREATE_SHOP_IPS}`, payload),
 
-  usePostApiKey: ({id}: Params) => {
+  usePostApiKey: ({ id }: Params) => {
     return apiService.post(`shops/${id}/${GET_API_KEY}`);
   },
 
@@ -38,7 +42,7 @@ export const shopsApi = {
     return apiService.get(`shops/${params.id}/${GET_API_KEY}`, queryParameters);
   },
 
-  useCurrencies: ({id}: Params) => {
-    return apiService.get(`shops/${id}/${GET_CURRENCIES}`);
+  useCurrencies: ({ id }: Params) => {
+    return apiService.get(`shops/${id}/${GET_CURRENCIES}?limit=99`);
   },
 };

@@ -1,21 +1,23 @@
-import {ZionBaseCard} from '@new-zion/theme-ui';
+import { ZionBaseCard } from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
-import {useLocation, useNavigate} from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import Divider from '@mui/material/Divider';
 import Button from '@mui/material/Button';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
-import {Back} from '@new-zion/theme-ui';
-import {shopsApi} from '../../core/service';
-import {useState} from 'react';
-import {toast} from 'react-toastify';
-import {useMutation} from '@tanstack/react-query';
+import { Back } from '@new-zion/theme-ui';
+import { shopsApi } from '../../core/service';
+import { useState } from 'react';
+import { toast } from 'react-toastify';
+import { useMutation } from '@tanstack/react-query';
+import CircularProgress from '@mui/material/CircularProgress';
+import Typography from '@mui/material/Typography';
 
 const CreateIp = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const shop = location.pathname.split('/')[3];
-  const {mutate: postIps} = useMutation(shopsApi.usePostIPs);
+  const { mutate: postIps, isLoading } = useMutation(shopsApi.usePostIPs);
   const [address, setAddress] = useState('');
 
   function SetData () {
@@ -25,7 +27,7 @@ const CreateIp = () => {
         address,
       },
       {
-        onSuccess: ({data}) => {
+        onSuccess: ({ data }) => {
           toast.success('IP created');
           navigate('/ips/');
         },
@@ -35,8 +37,8 @@ const CreateIp = () => {
 
   return (
     <Box>
-      <Back link={-1}/>
-      <Divider sx={{marginBottom: '20px'}}/>
+      <Back link={-1} />
+      <Divider sx={{ marginBottom: '20px' }} />
       <ZionBaseCard title="Create ip">
         <Grid container>
           <Grid item xs={8} lg={6} padding="20px">
@@ -52,12 +54,16 @@ const CreateIp = () => {
             <Button
               variant="contained"
               size="small"
-              sx={{margin: '0'}}
+              sx={{ margin: '0' }}
               onClick={() => {
                 SetData();
               }}
             >
-              create
+              {isLoading ? (
+                <CircularProgress color="inherit" size={25} />
+              ) : (
+                <Typography>create</Typography>
+              )}
             </Button>
           </Box>
         </Box>
