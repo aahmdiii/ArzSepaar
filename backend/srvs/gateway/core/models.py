@@ -750,14 +750,27 @@ class Currency(BaseAbstractModel):
 
     @property
     def standard_fee(self) -> float:
-        native_price = self.network.native_coin.price / 10 ** PRICE_DECIMALS
-        standard_fee_in_native = self.fee / (10 ** self.network.native_coin.decimals)
-        fee_in_dollar = standard_fee_in_native * native_price
-
-        currency_price = self.coin.price / (10 ** PRICE_DECIMALS)
-        currency_fee = fee_in_dollar / currency_price
-
+        currency_fee = self.calculated_fee / (10 ** self.coin.decimals)
         return currency_fee
+
+    @property
+    def calculated_fee(self) -> int:
+        fee = self.fee
+        if not self.native:
+            native_currency = Currency.objects.get(
+                coin=self.network.native_coin,
+            )
+            fee += native_currency.fee * 2
+
+            # Convert decimal points from native coin to payment coin
+            fee = fee / 10 ** self.network.native_coin.decimals
+            fee = fee * 10 ** self.coin.decimals
+        native_rate = self.network.native_coin.price / self.coin.price
+
+        fee *= native_rate
+        fee += fee * self.network.fee_fluctuate
+
+        return fee
 
     @property
     def original_fee(self) -> float:
@@ -1765,27 +1778,6 @@ class TransactionRequest(BaseAbstractModel):
         return float(crypto_amount / (10 ** decimals))
 
     @property
-    def calculated_fee(self) -> int:
-        currency: Currency = self.currency
-
-        fee = currency.fee
-        if not currency.native:
-            native_currency = Currency.objects.get(
-                coin=currency.network.native_coin,
-            )
-            fee += native_currency.fee * 2
-
-            # Convert decimal points from native coin to payment coin
-            fee = fee / 10 ** currency.network.native_coin.decimals
-            fee = fee * 10 ** currency.coin.decimals
-        native_rate = currency.network.native_coin.price / currency.coin.price
-
-        fee *= native_rate
-        fee += fee * self.currency.network.fee_fluctuate
-
-        return fee
-
-    @property
     def dust(self) -> bool:
         return self.fee > self.amount
 
@@ -2334,7 +2326,7 @@ class Payment(TransactionRequest):
             # We have to consider exchange rate between native coin and coin
             # because "fee" currency is same as native coin
             if self.fixed_rate:
-                fee = self.calculated_fee
+                fee = self.currency.calculated_fee
 
                 # This algorithm is going to round our fee
                 self.fee = (fee // denominator) * denominator
@@ -2583,7 +2575,7 @@ class Withdrawal(TransactionRequest):
                     raise InsufficientBalance("insufficient Affiliation balance")
             else:
                 raise ValueError("invalid type")
-            self.fee = self.calculated_fee
+            self.fee = self.currency.calculated_fee
             self.commission = self.amount * self.preliminary_transaction.shop.commission_rate
 
             if (self.fee + self.commission) >= self.amount:
@@ -2977,7 +2969,7 @@ class Conversion(TransactionRequest):
 
             self.status = self.Status.APPROVING
 
-            self.fee = self.calculated_fee * 2
+            self.fee = self.currency.calculated_fee * 2
             self.commission = self.amount * self.preliminary_transaction.shop.commission_rate
             if (self.fee + self.commission) >= self.amount:
                 raise DustTransaction
@@ -3216,7 +3208,7 @@ class Block(BaseAbstractModel):
                                     payment.fee = payment.real_fee
 
                                 if transaction_.type == Transaction.Type.MANUAL_COLLECT:
-                                    payment.fee = payment.calculated_fee + payment.extra_fee
+                                    payment.fee = payment.currency.calculated_fee + payment.extra_fee
 
                                 payment.extract_internal_transactions()
 

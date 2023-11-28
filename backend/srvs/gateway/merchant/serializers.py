@@ -223,8 +223,8 @@ class ShopUpdateWithPasswordSerializer(BaseSerializer):
 
 class ShopBalanceSerializer(Serializer):
     balance: DecimalField = DecimalField(
-        max_digits=20,
-        decimal_places=5,
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
         rounding=decimal.ROUND_DOWN,
     )
     currency_name: CharField = CharField()
@@ -232,8 +232,8 @@ class ShopBalanceSerializer(Serializer):
 
 class ShopEstimatedBalanceSerializer(Serializer):
     balance: DecimalField = DecimalField(
-        max_digits=20,
-        decimal_places=5,
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
         rounding=decimal.ROUND_DOWN,
     )
 
@@ -265,13 +265,13 @@ class ShopCurrencySerializer(BaseSerializer):
     fee = DecimalField(
         source="currency.standard_fee",
         max_digits=PRICE_MAX_DIGITS,
-        decimal_places=4,
+        decimal_places=ROUND_DECIMAL,
         read_only=True,
     )
     price = DecimalField(
         source="currency.coin.standard_price",
         max_digits=PRICE_MAX_DIGITS,
-        decimal_places=4,
+        decimal_places=ROUND_DECIMAL,
         read_only=True,
     )
 
