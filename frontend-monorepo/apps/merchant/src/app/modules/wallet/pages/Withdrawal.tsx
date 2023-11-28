@@ -17,12 +17,11 @@ import CircularProgress from '@mui/material/CircularProgress';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import { IAvailableCoin, IWithdrawalData, IOptionItem } from '../core/model';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
-import { apiSecurity } from "@merchant/app/modules/account/pages/security/core/service";
+import { apiSecurity } from '@merchant/app/modules/account/pages/security/core/service';
 
 const Withdrawal: FC = () => {
   const {
     mutate: getPayoutWallets,
-    data: payoutWalletsList,
   } = useMutation(apiSecurity.useGetPayoutWallet);
   const { currentShop } = useShopContext();
   const [withdrawData, setWithDrawData] = useState<IWithdrawalData>({
@@ -72,48 +71,46 @@ const Withdrawal: FC = () => {
   };
 
   useEffect(() => {
-    if (currentShop) {
-      getPayoutWallets({
-        id: currentShop?.id,
-        params: {
-          limit: 10,
-          offset: 0,
-        },
+    getPayoutWallets({
+      id: currentShop?.id,
+      params: {
+        limit: 10,
+        offset: 0,
       },
-        {
-          onSuccess: ({ data }) => {
-            const listWallets: IOptionItem[] = [];
-            data?.results?.map((wallet: any) => {
-              listWallets.push({
-                value: wallet.id,
-                label: wallet.address,
-              });
-            });
-            setWalletList(listWallets);
-          }
+    },
+    {
+      onSuccess: ({ data }) => {
+        const listWallets: IOptionItem[] = [];
+        data?.results?.map((wallet: any) => {
+          listWallets.push({
+            value: wallet.id,
+            label: wallet.address,
+          });
         });
-      getBalance({ id: currentShop.id });
-      getCurrencies(
-        { id: currentShop.id },
-        {
-          onSuccess: ({ data }) => {
-            const listCoins: IOptionItem[] = [];
-            data?.results?.map((coinName: any) => {
-              listCoins.push({
-                value: coinName,
-                label: coinName.name,
-              });
+        setWalletList(listWallets);
+      }
+    });
+    getBalance({ id: currentShop?.id as string });
+    getCurrencies(
+      { id: currentShop?.id as string },
+      {
+        onSuccess: ({ data }) => {
+          const listCoins: IOptionItem[] = [];
+          data?.results?.map((coinName: any) => {
+            listCoins.push({
+              value: coinName,
+              label: coinName.name,
             });
-            setCurrencyList(listCoins);
-            setWithDrawData((prevDate) => ({
-              ...prevDate,
-              currency: data?.results[0],
-              data: data?.results[0],
-            }));
-          },
-        }
-      );
-    }
+          });
+          setCurrencyList(listCoins);
+          setWithDrawData((prevDate) => ({
+            ...prevDate,
+            currency: data?.results[0],
+            data: data?.results[0],
+          }));
+        },
+      }
+    );
   }, []);
 
   function ValidatePrice (value: number) {

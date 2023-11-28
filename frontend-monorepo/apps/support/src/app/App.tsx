@@ -4,13 +4,19 @@ import { ZionMain } from '@support/core/style';
 import Box from '@mui/material/Box';
 import { Sidebar } from '@new-zion/theme-ui';
 import { sidebarTop } from '@support/core/constant/Sidebar';
+import {useState} from 'react';
 
 
 const App = () => {
+  const [isMiniSidebar, setIsMiniSidebar] = useState(false);
+
   return (
     <>
-      <Sidebar  sidebarTop={sidebarTop} />
-      <ZionMain marginX={'auto'}>
+      <Sidebar
+        sidebarTop={sidebarTop}
+        onChangeSize={()=>setIsMiniSidebar(!isMiniSidebar)}
+      />
+      <ZionMain marginX={'auto'} isMiniSidebar={isMiniSidebar}>
         <Container sx={{ maxWidth: 'unset !important' }}>
           <Box
             display="flex"
