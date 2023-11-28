@@ -3427,7 +3427,7 @@ class Hook(BaseAbstractModel):
 
 
 class DailyCurrencyDepositViewTable(ViewTable):
-    created_at: DateField[datetime] = DateField(primary_key=True)
+    created_at: DateTimeField[datetime] = DateTimeField(primary_key=True)
     currency_name: TextField[str] = TextField()
     shop: ForeignKey[Shop] = ForeignKey(
         Shop,
@@ -3492,7 +3492,7 @@ class DailyCurrencyDepositViewTable(ViewTable):
 
 
 class DailyDepositViewTable(ViewTable):
-    created_at: DateField[datetime] = DateField(primary_key=True)
+    created_at: DateTimeField[datetime] = DateTimeField(primary_key=True)
     shop: ForeignKey[Shop] = ForeignKey(
         Shop,
         on_delete=RESTRICT,
@@ -3530,7 +3530,7 @@ class DailyDepositViewTable(ViewTable):
 
 
 class MonthlyDepositViewTable(ViewTable):
-    created_at: DateField[datetime] = DateField(primary_key=True)
+    created_at: DateTimeField[datetime] = DateTimeField(primary_key=True)
     shop: ForeignKey[Shop] = ForeignKey(
         Shop,
         on_delete=RESTRICT,
@@ -3568,7 +3568,7 @@ class MonthlyDepositViewTable(ViewTable):
 
 
 class AffiliateDepositsViewTable(ViewTable):
-    created_at: DateField[datetime] = DateField(primary_key=True)
+    created_at: DateTimeField[datetime] = DateTimeField(primary_key=True)
     shop: ForeignKey[shop] = ForeignKey(
         Shop,
         on_delete=RESTRICT,
