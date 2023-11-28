@@ -1,4 +1,7 @@
-import { IDonation, IDonationDtoOut } from '@checkout/app/modules/donation/core/model';
+import {
+  IDonation,
+  IDonationDtoOut,
+} from '@checkout/app/modules/donation/core/model';
 
 export const initialDonation: IDonation = {
   id: '',
@@ -9,8 +12,8 @@ export const initialDonation: IDonation = {
       currency_id: '',
       coin_name: '',
       name: '',
-      popular: 'True',
-      stable: 'True',
+      currency_popular: 'True',
+      currency_stable: 'True',
     },
   ],
   slug: '',
