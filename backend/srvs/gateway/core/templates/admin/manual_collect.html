@@ -16,9 +16,10 @@
         Currency:{{ payment.currency.name }}
     </p>
     Transaction ID:<input name="tx_id" type="text"/>
+    Extra Fee:<input name="extra_fee" type="text"/>
     <input name="_selected_action" type="hidden" value="{{ payment.pk }}"/>
 
-    <input name="action" type="hidden" value="manual_transfer"/>
+    <input name="action" type="hidden" value="manual_collect"/>
     <input name="apply" type="submit" value="Submit"/>
 </form>
 {% endblock %}

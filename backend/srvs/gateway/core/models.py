@@ -1882,6 +1882,12 @@ class Payment(TransactionRequest):
         default=Status.PENDING,
         db_index=True,
     )
+    extra_fee: DecimalField[Decimal] = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+        null=True,
+        blank=True,
+    )
 
     objects = PaymentManager()
 
@@ -2089,7 +2095,7 @@ class Payment(TransactionRequest):
 
         return payment
 
-    def manual_collect(self, tx_hash: str):
+    def manual_collect(self, tx_hash: str, extra_fee: int):
         txs_info = self.blockchain_client.get_transaction(tx_hash)
 
         currency = Currency.objects.get(name=txs_info[0]["currency"])
@@ -2117,6 +2123,7 @@ class Payment(TransactionRequest):
 
                 self.method = TransactionRequest.Method.MANUAL
                 self.expired_at = None
+                self.extra_fee = extra_fee * (10 ** self.currency.coin.decimals)
                 self.save()
 
                 return transaction
@@ -3209,7 +3216,7 @@ class Block(BaseAbstractModel):
                                     payment.fee = payment.real_fee
 
                                 if transaction_.type == Transaction.Type.MANUAL_COLLECT:
-                                    payment.fee = (payment.calculated_fee * 2)
+                                    payment.fee = payment.calculated_fee + payment.extra_fee
 
                                 payment.extract_internal_transactions()
 

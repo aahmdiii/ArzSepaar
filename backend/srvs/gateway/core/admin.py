@@ -366,7 +366,10 @@ class PaymentAdmin(admin.ModelAdmin):
             return
 
         if "apply" in request.POST:
-            transaction = payment.manual_collect(request.POST["tx_id"])
+            transaction = payment.manual_collect(
+                tx_hash=request.POST["tx_id"],
+                extra_fee=float(request.POST.get("extra_fee", 0)),
+            )
             if transaction:
                 self.message_user(
                     request,
