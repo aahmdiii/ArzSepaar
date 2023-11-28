@@ -27,11 +27,14 @@
         {% trans 'No tokens. Press the button below to generate some.' %}
         {% endif %}
 
-        <form method="post">
+        <form class="tsw-inner-form" method="post">
             {% csrf_token %}
-            <button class="tsw-btn" type="submit">
+            <button class="redirect-link allauth" type="submit">
                 {% trans 'Generate backup tokens' %}
             </button>
+            <a class="tsw-redirect-btn" type="submit" href="/login/">
+                {% trans 'Next' %}
+            </a>
         </form>
 
         <a class="redirect-link allauth" href="{% url 'two-factor-remove' %}">
