@@ -9,7 +9,7 @@ export const headerTable: IHeaderCell[] = [
   { id: '2', label: 'Amount', textAlign: 'center' },
   { id: '3', label: 'Fee', textAlign: 'center' },
   { id: '4', label: 'Type', textAlign: 'center' },
-  { id: '5', label: 'Created at', textAlign: 'center' },
+  { id: '5', label: 'Created At', textAlign: 'center' },
   { id: '6', label: 'View', textAlign: 'center' },
 ];
 

@@ -1,12 +1,12 @@
-import {FC, useCallback} from 'react';
+import React, { FC, useCallback } from 'react';
 import { TableList } from '@new-zion/theme-ui';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import { headerList } from '../core/constant';
 import { ISubscriptionInfoTable } from '@merchant/app/modules/invoice/core/model';
-import Typography from '@mui/material/Typography';
-import { ZionColor } from '@mui/material/styles/createPalette';
-import {toast} from 'react-toastify';
+import { toast } from 'react-toastify';
+import CopyIcon from '@new-zion/assets/svg/copyMini.svg';
+import SvgIcon from '@mui/material/SvgIcon';
 
 type ListProps = {
   subscriptionList?: ISubscriptionInfoTable[];
@@ -20,27 +20,28 @@ const SubscriptionTableModal: FC<ListProps> = ({ subscriptionList }) => {
     <TableList headerCells={headerList}>
       {subscriptionList?.map((row) => (
         <TableRow key={row.email} sx={{ padding: '10px !important' }}>
-          <TableCell align="center" sx={{ padding: '10px !important' }}>
-            {import.meta.env.VITE_CHECKOUT}
-            {row.id}/
-            
+          <TableCell
+            align="center"
+            sx={{
+              padding: '10px !important',
+              display: 'flex',
+              alignItems: 'center',
+            }}
+            onClick={() =>
+              copyToClipboard(`${import.meta.env.VITE_CHECKOUT}subscription/
+            ${row.id}/`)
+            }
+          >
+            {import.meta.env.VITE_CHECKOUT.substr(0, 5) +
+              '...' +
+              'subscription/' +
+              row.id}
+            <SvgIcon sx={{ width: '20 px', height: '20px', opacity: '0.6' }}>
+              <CopyIcon />
+            </SvgIcon>
           </TableCell>
           <TableCell align="center" sx={{ padding: '10px !important' }}>
             {row.email}
-          </TableCell>
-          <TableCell align="center" sx={{ padding: '10px !important' }}>
-            {row.accepted ? (
-              <Typography
-                color={(theme) => (theme.palette.success as ZionColor)['200']}
-                variant="xxSmallMedium"
-              >
-                Accepted
-              </Typography>
-            ) : (
-              <Typography color="#F7931A" variant="xxSmallMedium">
-                Not Accepted
-              </Typography>
-            )}
           </TableCell>
         </TableRow>
       ))}

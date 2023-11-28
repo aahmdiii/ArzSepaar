@@ -68,6 +68,7 @@ const TableSection: FC<DonationLinkProps> = ({
                     cursor: 'pointer',
                     whiteSpace: 'nowrap',
                   }}
+                  variant="xxSmallMedium"
                 >
                   {isMini
                     ? import.meta.env.VITE_CHECKOUT.substr(0, 5) +

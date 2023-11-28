@@ -12,7 +12,7 @@ import TokenTable from '@merchant/app/modules/settings/pages/general/core/compon
 import { ITokenListItem } from '@merchant/app/modules/settings/pages/general/core/model';
 import CircularProgress from '@mui/material/CircularProgress';
 import { ZionColor } from '@mui/material/styles/createPalette';
-import {toast} from 'react-toastify';
+import { toast } from 'react-toastify';
 
 export interface ILastSection {
   shopId: string | undefined;
@@ -33,7 +33,7 @@ const LastSection: FC<ILastSection> = ({
   const copyToClipboard = useCallback((text: string | undefined) => {
     if (typeof text === 'string') {
       navigator.clipboard.writeText(text);
-      toast.success('Copy to clipboard')
+      toast.success('Copy to clipboard');
     }
   }, []);
 
@@ -65,7 +65,7 @@ const LastSection: FC<ILastSection> = ({
         </Box>
         <Divider />
         <Box paddingX={3} mt={2} pb={3}>
-          <Box display="flex" justifyContent="space-between">
+          <Box display="flex" justifyContent="space-between" flexWrap="wrap">
             <Box>
               <Typography variant="largeBold">
                 {t('settings.general.apiKey')}

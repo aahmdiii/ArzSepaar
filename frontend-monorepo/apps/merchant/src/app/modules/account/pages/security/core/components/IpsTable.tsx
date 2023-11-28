@@ -40,13 +40,17 @@ const IpsTable: FC<IIpsTable> = ({ ipsList, count, isLoading, deletedIps }) => {
                   <TableCell align="left">
                     <Typography
                       color={colorStatus[row.status?.toLowerCase() as string]}
+                      variant="xxSmallMedium"
                     >
                       {row.status}
                     </Typography>
                   </TableCell>
                   <TableCell align="right">
                     <Typography color="error">
-                      <SvgIcon sx={{ width: '20px', height: ' 20px' }} onClick={()=> deletedIps(row.id)}>
+                      <SvgIcon
+                        sx={{ width: '20px', height: ' 20px' }}
+                        onClick={() => deletedIps(row.id)}
+                      >
                         <TrashCan />
                       </SvgIcon>
                     </Typography>

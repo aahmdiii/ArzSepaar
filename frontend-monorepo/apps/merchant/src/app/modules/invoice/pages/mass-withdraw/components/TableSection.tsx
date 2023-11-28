@@ -28,7 +28,7 @@ const TableSection: FC<ListMassWithdrawal> = ({
         total += Number(item.amount);
       });
     }
-    return <Typography>{total}</Typography>;
+    return <Typography variant="xxSmallMedium">{total}</Typography>;
   }
 
   function User (row: IMassWithdrawal) {
@@ -38,7 +38,7 @@ const TableSection: FC<ListMassWithdrawal> = ({
         users += 1;
       });
     }
-    return <Typography>{users}</Typography>;
+    return <Typography variant="xxSmallMedium">{users}</Typography>;
   }
 
   return (

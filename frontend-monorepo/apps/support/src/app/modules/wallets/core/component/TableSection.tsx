@@ -1,25 +1,25 @@
-import {FC} from 'react';
+import { FC } from 'react';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import {useTheme} from '@mui/material/styles';
-import {TableRowsLoader, TableList} from '@new-zion/theme-ui';
-import {headerTableWallet} from '../constant';
-import {IListWallet} from '../model';
+import { useTheme } from '@mui/material/styles';
+import { TableRowsLoader, TableList } from '@new-zion/theme-ui';
+import { headerTableWallet } from '../constant';
+import { IListWallet } from '../model';
 import moment from 'moment/moment';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
-import {useMutation} from '@tanstack/react-query';
-import {toast} from 'react-toastify';
-import {walletApi} from '../service';
+import { useMutation } from '@tanstack/react-query';
+import { toast } from 'react-toastify';
+import { walletApi } from '../service';
 
 type WalletProps = {
-  listWallet?: IListWallet[],
-  setWalletsData: (data: IListWallet[] | undefined) => void,
+  listWallet?: IListWallet[];
+  setWalletsData: (data: IListWallet[] | undefined) => void;
 };
 
-const TableSection: FC<WalletProps> = ({listWallet, setWalletsData}) => {
+const TableSection: FC<WalletProps> = ({ listWallet, setWalletsData }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const validateString = (text: string | undefined) => {
@@ -32,36 +32,47 @@ const TableSection: FC<WalletProps> = ({listWallet, setWalletsData}) => {
     return headerTableWallet;
   };
 
-  const {mutate: postAccept} = useMutation(walletApi.useAccept);
-  const {mutate: postReject} = useMutation(walletApi.useReject);
-  const {mutate: getIps} = useMutation(walletApi.useWalletsApi);
-
+  const { mutate: postAccept } = useMutation(walletApi.useAccept);
+  const { mutate: postReject } = useMutation(walletApi.useReject);
+  const { mutate: getIps } = useMutation(walletApi.useWalletsApi);
 
   const accept = (id: string | number) => {
-    postAccept({id}, {
-      onSuccess: ({data}) => {
-        toast.success('Accept wallet successfully');
-        getIps({limit: 10, offset: 0}, {
-          onSuccess: ({data}) => {
-            setWalletsData(data?.results)
-          }
-        })
+    postAccept(
+      { id },
+      {
+        onSuccess: ({ data }) => {
+          toast.success('Accept wallet successfully');
+          getIps(
+            { limit: 10, offset: 0 },
+            {
+              onSuccess: ({ data }) => {
+                setWalletsData(data?.results);
+              },
+            }
+          );
+        },
       }
-    })
-  }
+    );
+  };
 
   const reject = (id: string | number) => {
-    postReject({id}, {
-      onSuccess: ({data}) => {
-        toast.success('Reject wallet successfully');
-        getIps({limit: 10, offset: 0}, {
-          onSuccess: ({data}) => {
-            setWalletsData(data?.results)
-          }
-        })
+    postReject(
+      { id },
+      {
+        onSuccess: ({ data }) => {
+          toast.success('Reject wallet successfully');
+          getIps(
+            { limit: 10, offset: 0 },
+            {
+              onSuccess: ({ data }) => {
+                setWalletsData(data?.results);
+              },
+            }
+          );
+        },
       }
-    })
-  }
+    );
+  };
 
   return (
     <TableList headerCells={dataTableLabel()}>
@@ -76,17 +87,25 @@ const TableSection: FC<WalletProps> = ({listWallet, setWalletsData}) => {
             </TableCell>
             <TableCell align="center" size="small">
               <Box>
-                {moment.utc(new Date(item.created_at).toISOString()).format('D MMM YYYY, hh:mma')}
+                {moment(new Date(item.created_at).toISOString()).format(
+                  'D MMM YYYY, hh:mma'
+                )}
               </Box>
             </TableCell>
             <TableCell align="center" size="small">
               <Box>
-                <Button variant="text" size="small" onClick={() => accept(item.id)}>
-                  <Typography variant="xxSmallSemiBold">
-                    Accept
-                  </Typography>
+                <Button
+                  variant="text"
+                  size="small"
+                  onClick={() => accept(item.id)}
+                >
+                  <Typography variant="xxSmallSemiBold">Accept</Typography>
                 </Button>
-                <Button variant="text" size="small" onClick={() => reject(item.id)}>
+                <Button
+                  variant="text"
+                  size="small"
+                  onClick={() => reject(item.id)}
+                >
                   <Typography
                     variant="xxSmallSemiBold"
                     color={(theme) => theme.palette.error.main}
@@ -99,12 +118,12 @@ const TableSection: FC<WalletProps> = ({listWallet, setWalletsData}) => {
           </TableRow>
         ))
       ) : isMobile ? (
-        <TableRowsLoader rowsNum={10} column={4}/>
+        <TableRowsLoader rowsNum={10} column={4} />
       ) : (
-        <TableRowsLoader rowsNum={10} column={4}/>
+        <TableRowsLoader rowsNum={10} column={4} />
       )}
     </TableList>
   );
-}
+};
 
 export default TableSection;

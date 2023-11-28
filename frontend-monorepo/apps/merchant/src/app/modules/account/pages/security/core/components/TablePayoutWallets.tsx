@@ -46,13 +46,17 @@ const TablePayoutWallets: FC<ITablePayoutWallets> = ({
                   <TableCell align="left">
                     <Typography
                       color={colorStatus[row.status?.toLowerCase() as string]}
+                      variant="xxSmallMedium"
                     >
                       {row.status}
                     </Typography>
                   </TableCell>
                   <TableCell align="right">
                     <Typography color="error">
-                      <SvgIcon sx={{ width: '20px', height: ' 20px' }} onClick={() => deleteAction(row.id as string)}>
+                      <SvgIcon
+                        sx={{ width: '20px', height: ' 20px' }}
+                        onClick={() => deleteAction(row.id as string)}
+                      >
                         <TrashCan />
                       </SvgIcon>
                     </Typography>

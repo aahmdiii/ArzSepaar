@@ -29,7 +29,7 @@ const TableSubscriptions: FC<SubscriptionsProps> = ({
   isLoading,
 }) => {
   const validateString = (text: string | undefined | number | null) => {
-    if (typeof text === 'string' || typeof text === 'number') {
+    if ((typeof text === 'string' && text !== '') || typeof text === 'number') {
       return text;
     }
     return '-';
@@ -42,7 +42,7 @@ const TableSubscriptions: FC<SubscriptionsProps> = ({
         users += 1;
       });
     }
-    return <Typography>{users}</Typography>;
+    return <Typography variant="xxSmallMedium">{users}</Typography>;
   }
 
   const theme = useTheme();

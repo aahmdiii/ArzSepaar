@@ -1,21 +1,21 @@
-import {FC} from 'react';
+import { FC } from 'react';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import {useTheme} from '@mui/material/styles';
-import {TableRowsLoader, TableList, ActionsTable} from '@new-zion/theme-ui';
+import { useTheme } from '@mui/material/styles';
+import { TableRowsLoader, TableList, ActionsTable } from '@new-zion/theme-ui';
 import {
   headerTableConversion,
   headerTableMobileConversion,
 } from '../../../../core/constant';
-import {IConversion} from '../../../../core/model';
+import { IConversion } from '../../../../core/model';
 import moment from 'moment';
 import Box from '@mui/material/Box';
 
 export type ListConversion = {
-  listConversion?: IConversion[],
-}
-const TableSection: FC<ListConversion> = ({listConversion}) => {
+  listConversion?: IConversion[];
+};
+const TableSection: FC<ListConversion> = ({ listConversion }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const validateString = (text: string | undefined) => {
@@ -38,7 +38,7 @@ const TableSection: FC<ListConversion> = ({listConversion}) => {
         link: '/requests/conversions/' + id,
       },
     ];
-  }
+  };
 
   return (
     <TableList headerCells={dataTableLabel()}>
@@ -54,27 +54,33 @@ const TableSection: FC<ListConversion> = ({listConversion}) => {
             <TableCell align="center" size="small">
               {item.amount}
             </TableCell>
-            <TableCell align="center" size="small" sx={{display: isMobile ? 'none' : 'table-cell'}}>
+            <TableCell
+              align="center"
+              size="small"
+              sx={{ display: isMobile ? 'none' : 'table-cell' }}
+            >
               {item.converted_amount}
             </TableCell>
             <TableCell
               align="center"
               size="small"
-              sx={{display: isMobile ? 'none' : 'table-cell'}}
+              sx={{ display: isMobile ? 'none' : 'table-cell' }}
             >
               <Box>
-                {moment.utc(new Date(item.created_at).toISOString()).format('D MMM YYYY, hh:mma')}
+                {moment(new Date(item.created_at).toISOString()).format(
+                  'D MMM YYYY, hh:mma'
+                )}
               </Box>
             </TableCell>
             <TableCell align="center" size="small">
-              <ActionsTable list={generateActions(item.id)}/>
+              <ActionsTable list={generateActions(item.id)} />
             </TableCell>
           </TableRow>
         ))
       ) : isMobile ? (
-        <TableRowsLoader rowsNum={10} column={4}/>
+        <TableRowsLoader rowsNum={10} column={4} />
       ) : (
-        <TableRowsLoader rowsNum={10} column={6}/>
+        <TableRowsLoader rowsNum={10} column={6} />
       )}
     </TableList>
   );

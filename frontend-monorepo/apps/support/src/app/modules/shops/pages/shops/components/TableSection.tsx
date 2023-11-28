@@ -1,19 +1,19 @@
-import {FC} from 'react';
+import { FC } from 'react';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import {useTheme} from '@mui/material/styles';
-import {TableRowsLoader, TableList, ActionsTable} from '@new-zion/theme-ui';
-import {headerTable, headerTableMobile} from '../../../core/constant';
-import {IShopsList} from '../../../core/model';
+import { useTheme } from '@mui/material/styles';
+import { TableRowsLoader, TableList, ActionsTable } from '@new-zion/theme-ui';
+import { headerTable, headerTableMobile } from '../../../core/constant';
+import { IShopsList } from '../../../core/model';
 import moment from 'moment';
 import Box from '@mui/material/Box';
 
 export type List = {
-  listShops?: IShopsList[],
-}
+  listShops?: IShopsList[];
+};
 
-const TableSection: FC<List> = ({listShops}) => {
+const TableSection: FC<List> = ({ listShops }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const validateString = (text: string | undefined) => {
@@ -60,7 +60,7 @@ const TableSection: FC<List> = ({listShops}) => {
         link: '/transactions?shop=' + id,
       },
     ];
-  }
+  };
 
   return (
     <TableList headerCells={dataTableLabel()}>
@@ -73,23 +73,29 @@ const TableSection: FC<List> = ({listShops}) => {
             <TableCell align="center" size="small">
               {validateString(item.owner_email)}
             </TableCell>
-            <TableCell align="center" size="small" sx={{display: isMobile ? 'none' : 'table-cell'}}>
+            <TableCell
+              align="center"
+              size="small"
+              sx={{ display: isMobile ? 'none' : 'table-cell' }}
+            >
               {item.active ? 'active' : 'Inactive'}
             </TableCell>
             <TableCell align="center" size="small">
               <Box>
-                {moment.utc(new Date(item.created_at).toISOString()).format('D MMM YYYY, hh:mma')}
+                {moment(new Date(item.created_at).toISOString()).format(
+                  'D MMM YYYY, hh:mma'
+                )}
               </Box>
             </TableCell>
             <TableCell align="center" size="small">
-              <ActionsTable list={generateActions(item.id)}/>
+              <ActionsTable list={generateActions(item.id)} />
             </TableCell>
           </TableRow>
         ))
       ) : isMobile ? (
-        <TableRowsLoader rowsNum={10} column={4}/>
+        <TableRowsLoader rowsNum={10} column={4} />
       ) : (
-        <TableRowsLoader rowsNum={10} column={5}/>
+        <TableRowsLoader rowsNum={10} column={5} />
       )}
     </TableList>
   );

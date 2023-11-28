@@ -1,23 +1,22 @@
-import {FC} from 'react';
+import { FC } from 'react';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import {useTheme} from '@mui/material/styles';
-import {TableRowsLoader, TableList, ActionsTable} from '@new-zion/theme-ui';
-import {IUserList} from '../model';
+import { useTheme } from '@mui/material/styles';
+import { TableRowsLoader, TableList, ActionsTable } from '@new-zion/theme-ui';
+import { IUserList } from '../model';
 import moment from 'moment/moment';
-import {headerTable, headerTableMobile} from '../constant';
+import { headerTable, headerTableMobile } from '../constant';
 import Box from '@mui/material/Box';
 
 export type Props = {
-  list?: IUserList[]
-}
-const TableSection: FC<Props> = ({list}) => {
+  list?: IUserList[];
+};
+const TableSection: FC<Props> = ({ list }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const validateString = (text: string) => {
-    if (text && text !== ''
-    ) {
+    if (text && text !== '') {
       return text;
     }
     return '-';
@@ -42,9 +41,9 @@ const TableSection: FC<Props> = ({list}) => {
       {
         label: 'Sessions',
         link: '/sessions?user=' + id,
-      }
+      },
     ];
-  }
+  };
 
   return (
     <TableList headerCells={dataTableLabel()}>
@@ -60,32 +59,44 @@ const TableSection: FC<Props> = ({list}) => {
             <TableCell align="center" size="small">
               {validateString(item.email)}
             </TableCell>
-            <TableCell align="center" size="small" sx={{display: isMobile ? 'none' : 'table-cell'}}>
+            <TableCell
+              align="center"
+              size="small"
+              sx={{ display: isMobile ? 'none' : 'table-cell' }}
+            >
               {validateString(item.status)}
             </TableCell>
-            <TableCell align="center" size="small" sx={{display: isMobile ? 'none' : 'table-cell'}}>
+            <TableCell
+              align="center"
+              size="small"
+              sx={{ display: isMobile ? 'none' : 'table-cell' }}
+            >
               {isMobile ? (
                 <Box>
-                  {moment.utc(new Date(item.date_joined).toISOString()).format('D MMM YYYY')}
+                  {moment(new Date(item.date_joined).toISOString()).format(
+                    'D MMM YYYY'
+                  )}
                 </Box>
               ) : (
                 <Box>
-                  {moment.utc(new Date(item.date_joined).toISOString()).format('D MMM YYYY, hh:mma')}
+                  {moment(new Date(item.date_joined).toISOString()).format(
+                    'D MMM YYYY, hh:mma'
+                  )}
                 </Box>
               )}
             </TableCell>
             <TableCell align="center" size="small">
-              <ActionsTable list={generateActions(item.id)}/>
+              <ActionsTable list={generateActions(item.id)} />
             </TableCell>
           </TableRow>
         ))
       ) : isMobile ? (
-        <TableRowsLoader rowsNum={10} column={4}/>
+        <TableRowsLoader rowsNum={10} column={4} />
       ) : (
-        <TableRowsLoader rowsNum={10} column={6}/>
+        <TableRowsLoader rowsNum={10} column={6} />
       )}
     </TableList>
   );
-}
+};
 
 export default TableSection;

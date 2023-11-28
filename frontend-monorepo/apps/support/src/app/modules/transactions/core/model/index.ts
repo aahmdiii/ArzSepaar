@@ -58,4 +58,6 @@ export interface IFilter {
   isLoading: boolean;
   totalCount: number;
   closeFilter: () => void;
+  setShowDatePicker: (value: boolean) => void;
+  isShowDatePicker: boolean;
 }

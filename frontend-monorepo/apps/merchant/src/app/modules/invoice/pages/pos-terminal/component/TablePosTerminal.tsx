@@ -36,7 +36,11 @@ const TablePosTerminal: FC<ITablePosTerminal> = ({
           <TableRow key={row.slug} sx={{ padding: '10px !important' }}>
             <TableCell align="left" sx={{ padding: '10px !important' }}>
               <Box display="flex" alignItems="center">
-                <Typography whiteSpace="nowrap" sx={{ cursor: 'default' }}>
+                <Typography
+                  whiteSpace="nowrap"
+                  sx={{ cursor: 'default' }}
+                  variant="xxSmallMedium"
+                >
                   https://zion.ae/pos-terminal/
                   {row.slug}
                 </Typography>

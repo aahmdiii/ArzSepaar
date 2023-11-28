@@ -1,11 +1,11 @@
-import {Back, ZionBaseCard} from '@new-zion/theme-ui';
+import { Back, ZionBaseCard } from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Divider from '@mui/material/Divider';
 import LabelValue from '../../../../../core/components/label-value';
-import {useEffect, useState} from 'react';
-import {useLocation} from 'react-router-dom';
-import {useMutation} from '@tanstack/react-query';
-import {currencyApi} from '../../core/service';
+import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
+import { useMutation } from '@tanstack/react-query';
+import { currencyApi } from '../../core/service';
 import moment from 'moment';
 
 const Details = () => {
@@ -20,14 +20,16 @@ const Details = () => {
     created_at: '',
   });
   const location = useLocation();
-  const {mutate: getCurrencies} = useMutation(currencyApi.useCurrenciesWithIDApi);
+  const { mutate: getCurrencies } = useMutation(
+    currencyApi.useCurrenciesWithIDApi
+  );
 
   const id = location.pathname.split('/')[2];
   useEffect(() => {
     getCurrencies(
-      {id},
+      { id },
       {
-        onSuccess: ({data}) => {
+        onSuccess: ({ data }) => {
           const listCurrencies = {
             name: '',
             disable: '',
@@ -38,9 +40,9 @@ const Details = () => {
             price: '',
             created_at: '',
           };
-          data.created_at = moment
-            .utc(new Date(data.created_at).toISOString())
-            .format('D MMM YYYY, hh:mma');
+          data.created_at = moment(
+            new Date(data.created_at).toISOString()
+          ).format('D MMM YYYY, hh:mma');
           listCurrencies.id = data.id;
           listCurrencies.name = data.name;
           listCurrencies.coin = data.coin;
@@ -56,31 +58,34 @@ const Details = () => {
   }, []);
 
   const title: Record<string, string> = {
-    'name': 'name',
-    'id': 'id',
-    'coin': 'coin',
-    'network': 'network',
-    'fee': 'fee',
-    'disable': 'disable',
-    'price': 'price',
-    'created_at': 'created at',
-  }
+    name: 'name',
+    id: 'id',
+    coin: 'coin',
+    network: 'network',
+    fee: 'fee',
+    disable: 'disable',
+    price: 'price',
+    created_at: 'created at',
+  };
   return (
     <Box>
-      <Back link={-1}/>
-      <Divider sx={{marginBottom: '20px'}}/>
+      <Back link={-1} />
+      <Divider sx={{ marginBottom: '20px' }} />
       <ZionBaseCard title="Details" titleSize="largeBold">
         <Box padding="20px">
           {Object.keys(title).map((key) => {
             return (
-              <LabelValue key={key} label={title[key]} value={dataCurrencies[key as keyof typeof dataCurrencies]}/>
-            )
-          }
-          )}
+              <LabelValue
+                key={key}
+                label={title[key]}
+                value={dataCurrencies[key as keyof typeof dataCurrencies]}
+              />
+            );
+          })}
         </Box>
       </ZionBaseCard>
     </Box>
   );
-}
+};
 
 export default Details;

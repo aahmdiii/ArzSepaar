@@ -49,9 +49,9 @@ const DetailsWithdrawal = () => {
             status: '',
             created_at: '',
           };
-          data.created_at = moment
-            .utc(new Date(data.created_at).toISOString())
-            .format('D MMM YYYY, hh:mma');
+          data.created_at = moment(
+            new Date(data.created_at).toISOString()
+          ).format('D MMM YYYY, hh:mma');
           listWithdrawal.reference = data.reference;
           listWithdrawal.amount = data.amount;
           listWithdrawal.currency = data.currency;

@@ -26,7 +26,7 @@ const Users = () => {
     date_joined__lt: '',
   });
   const [totalCount, setTotalCount] = useState(0);
-
+  const [isShowDatePicker, setShowDatePicker] = useState(true);
   const {
     mutate: getUsers,
     data,
@@ -134,6 +134,7 @@ const Users = () => {
   };
 
   const closeFilter = () => {
+    setShowDatePicker(true);
     setInputValues({
       first_name__icontains: '',
       last_name__icontains: '',
@@ -166,6 +167,8 @@ const Users = () => {
             closeFilter();
           }}
           totalCount={totalCount}
+          setShowDatePicker={setShowDatePicker}
+          isShowDatePicker={isShowDatePicker}
         />
         <TableSection list={dataUsers} />
         {data?.data.count === 0 && !loading && (

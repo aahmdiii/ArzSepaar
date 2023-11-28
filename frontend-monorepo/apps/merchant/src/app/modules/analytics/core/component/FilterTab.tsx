@@ -1,15 +1,15 @@
-import React, {FC, useState} from 'react';
+import React, { FC, useState } from 'react';
 import Box from '@mui/material/Box';
 import TextField from '@mui/material/TextField';
 import FilterDateCard from '../component/FilterDateCard';
 import ChartTypeTab from '../component/ChartTypeTab';
 import Typography from '@mui/material/Typography';
-import {useTranslation} from 'react-i18next';
-import {useLocation} from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { useLocation } from 'react-router-dom';
 import moment from 'moment/moment';
-import {ZionColor} from '@mui/material/styles/createPalette';
+import { ZionColor } from '@mui/material/styles/createPalette';
 import Grid from '@mui/material/Grid';
-import {DateInput, DatePicker} from '@new-zion/theme-ui';
+import { DateInput, DatePicker } from '@new-zion/theme-ui';
 
 export type StateType = {
   color?: string;
@@ -19,16 +19,16 @@ export type StateType = {
 };
 
 export interface IFilterTab {
-  totalAmount: string | number,
-  setCreatedAtGt: (e: string) => void
-  setCreatedAtLt: (e: string) => void
-  setTypeUnit: (e: string) => void
-  isDatePickerOpen: boolean
-  setIsDatePickerOpen: React.Dispatch<React.SetStateAction<boolean>>
-  stateDatePicker: StateType[]
-  setStateDatePicker: React.Dispatch<React.SetStateAction<StateType[]>>
-  acceptDatePicker: () => void,
-  isShowAllTime: boolean
+  totalAmount: string | number;
+  setCreatedAtGt: (e: string) => void;
+  setCreatedAtLt: (e: string) => void;
+  setTypeUnit: (e: string) => void;
+  isDatePickerOpen: boolean;
+  setIsDatePickerOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  stateDatePicker: StateType[];
+  setStateDatePicker: React.Dispatch<React.SetStateAction<StateType[]>>;
+  acceptDatePicker: () => void;
+  isShowAllTime: boolean;
 }
 
 const FilterTab: FC<IFilterTab> = ({
@@ -41,7 +41,7 @@ const FilterTab: FC<IFilterTab> = ({
   stateDatePicker,
   setStateDatePicker,
   acceptDatePicker,
-  isShowAllTime = false
+  isShowAllTime = false,
 }) => {
   const [timeUnit, setTimeUnit] = useState('year');
   const date = moment.now();
@@ -72,11 +72,18 @@ const FilterTab: FC<IFilterTab> = ({
 
   const location = useLocation();
   const pathName = location.pathname.split('/')[2];
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   return (
     <Box p={2} display="flex" flexDirection="column">
-      <Box mb={3} pr={3} display="flex" flexWrap="wrap" justifyContent="space-between" alignItems="center">
-        <Box display="flex" gap='5px' flexWrap="wrap">
+      <Box
+        mb={3}
+        pr={3}
+        display="flex"
+        flexWrap="wrap"
+        justifyContent="space-between"
+        alignItems="center"
+      >
+        <Box display="flex" gap="5px" flexWrap="wrap" marginBottom="10px">
           <Box>
             <DateInput
               state={stateDatePicker}
@@ -93,27 +100,39 @@ const FilterTab: FC<IFilterTab> = ({
               onAccept={acceptDatePicker}
             />
           </Box>
-          <FilterDateCard isActive={timeUnit === 'week'} label={t('analytics.week')}
-            callback={week}/>
-          <FilterDateCard isActive={timeUnit === 'month'} label={t('analytics.month')}
-            callback={month}/>
-          <FilterDateCard isActive={timeUnit === 'year'} label={t('analytics.year')}
-            callback={years}/>
-          <FilterDateCard isActive={timeUnit === 'years'} label={t('analytics.allTimes')}
-            callback={allTimes}/>
+          <FilterDateCard
+            isActive={timeUnit === 'week'}
+            label={t('analytics.week')}
+            callback={week}
+          />
+          <FilterDateCard
+            isActive={timeUnit === 'month'}
+            label={t('analytics.month')}
+            callback={month}
+          />
+          <FilterDateCard
+            isActive={timeUnit === 'year'}
+            label={t('analytics.year')}
+            callback={years}
+          />
+          <FilterDateCard
+            isActive={timeUnit === 'years'}
+            label={t('analytics.allTimes')}
+            callback={allTimes}
+          />
         </Box>
-        {pathName === 'payment' && <ChartTypeTab/>}
+        {pathName === 'payment' && <ChartTypeTab />}
       </Box>
-      <Typography variant="xxSmallMedium" sx={{opacity: '0.6'}}
-        color={(theme) => (theme.palette.primary as ZionColor)['dark']}>
+      <Typography
+        variant="xxSmallMedium"
+        sx={{ opacity: '0.6' }}
+        color={(theme) => (theme.palette.primary as ZionColor)['dark']}
+      >
         {t('analytics.totalAmount')}
       </Typography>
-      <Typography variant="xLarge">
-        {totalAmount}
-        $
-      </Typography>
+      <Typography variant="xLarge">{totalAmount}$</Typography>
     </Box>
-  )
-}
+  );
+};
 
 export default FilterTab;

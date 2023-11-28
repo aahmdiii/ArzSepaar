@@ -1,18 +1,18 @@
-import {FC} from 'react';
+import { FC } from 'react';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import {useTheme} from '@mui/material/styles';
-import {TableRowsLoader, TableList} from '@new-zion/theme-ui';
-import {headerTable, headerTableMobile} from '../constant';
-import {ICurrencies} from '../model';
-import {ActionsTable} from '@new-zion/theme-ui';
+import { useTheme } from '@mui/material/styles';
+import { TableRowsLoader, TableList } from '@new-zion/theme-ui';
+import { headerTable, headerTableMobile } from '../constant';
+import { ICurrencies } from '../model';
+import { ActionsTable } from '@new-zion/theme-ui';
 import moment from 'moment';
 import Box from '@mui/material/Box';
 
 type ListCurrencies = {
-  listCurrencies?: ICurrencies[],
-}
+  listCurrencies?: ICurrencies[];
+};
 
 const generateActions = (id: string) => {
   return [
@@ -21,9 +21,9 @@ const generateActions = (id: string) => {
       link: '/currencies/' + id,
     },
   ];
-}
+};
 
-const TableSection: FC<ListCurrencies> = ({listCurrencies}) => {
+const TableSection: FC<ListCurrencies> = ({ listCurrencies }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const validateString = (text: string | undefined) => {
@@ -47,10 +47,18 @@ const TableSection: FC<ListCurrencies> = ({listCurrencies}) => {
             <TableCell align="center" size="small">
               {validateString(item.name)}
             </TableCell>
-            <TableCell align="center" size="small" sx={{display: isMobile ? 'none' : 'table-cell'}}>
+            <TableCell
+              align="center"
+              size="small"
+              sx={{ display: isMobile ? 'none' : 'table-cell' }}
+            >
               {validateString(item.network)}
             </TableCell>
-            <TableCell align="center" size="small" sx={{display: isMobile ? 'none' : 'table-cell'}}>
+            <TableCell
+              align="center"
+              size="small"
+              sx={{ display: isMobile ? 'none' : 'table-cell' }}
+            >
               {validateString(item.price)}
             </TableCell>
             <TableCell align="center" size="small">
@@ -58,18 +66,20 @@ const TableSection: FC<ListCurrencies> = ({listCurrencies}) => {
             </TableCell>
             <TableCell align="center" size="small">
               <Box>
-                {moment.utc(new Date(item.created_at).toISOString()).format('D MMM YYYY, hh:mma')}
+                {moment(new Date(item.created_at).toISOString()).format(
+                  'D MMM YYYY, hh:mma'
+                )}
               </Box>
             </TableCell>
             <TableCell align="center" size="small">
-              <ActionsTable list={generateActions(item.id)}/>
+              <ActionsTable list={generateActions(item.id)} />
             </TableCell>
           </TableRow>
         ))
       ) : isMobile ? (
-        <TableRowsLoader rowsNum={10} column={4}/>
+        <TableRowsLoader rowsNum={10} column={4} />
       ) : (
-        <TableRowsLoader rowsNum={10} column={6}/>
+        <TableRowsLoader rowsNum={10} column={6} />
       )}
     </TableList>
   );

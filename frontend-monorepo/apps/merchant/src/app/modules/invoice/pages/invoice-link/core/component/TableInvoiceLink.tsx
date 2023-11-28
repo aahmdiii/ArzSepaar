@@ -132,6 +132,7 @@ export const TableInvoiceLink: FC<ITableInvoiceLink> = ({
                     maxWidth: '200px',
                     whiteSpace: 'nowrap',
                   }}
+                  variant="xxSmallMedium"
                 >
                   {import.meta.env.VITE_CHECKOUT + 'invoice/' + row.id}
                 </Typography>

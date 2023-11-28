@@ -44,9 +44,11 @@ const TableConversions: FC<ITableConversionsProps> = ({
                 align="center"
                 sx={{ display: isMobile ? 'none' : 'table-cell' }}
               >
-                {row.amount}
+                {row.amount}&nbsp;({row.currency})
               </TableCell>
-              <TableCell align="center">{row.converted_amount}</TableCell>
+              <TableCell align="center">
+                {row.converted_amount}&nbsp;({row.destination_currency})
+              </TableCell>
               <TableCell align="center">
                 {moment(row.created_at).format('DD MMM YYYY hh:mm a')}
               </TableCell>
@@ -57,7 +59,10 @@ const TableConversions: FC<ITableConversionsProps> = ({
                 {moment(row.modified_at).format('DD MMM YYYY hh:mm a')}
               </TableCell>
               <TableCell align="center">
-                <Typography color={colorStatus[row.status.toLowerCase()]}>
+                <Typography
+                  variant="xxSmallMedium"
+                  color={colorStatus[row.status.toLowerCase()]}
+                >
                   {isMobile ? (
                     <img
                       src={iconStatus[row.status.toLowerCase()]}

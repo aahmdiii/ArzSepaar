@@ -3,13 +3,13 @@ import Shop from './components/Shop';
 import PaymentsSetting from './components/PaymentsSetting';
 import Currencies from './components/Currencies';
 import Divider from '@mui/material/Divider';
-import {Back} from '@new-zion/theme-ui';
-import {useLocation} from 'react-router-dom';
-import {shopsApi} from '../../core/service';
-import {useEffect, useState} from 'react';
+import { Back } from '@new-zion/theme-ui';
+import { useLocation } from 'react-router-dom';
+import { shopsApi } from '../../core/service';
+import { useEffect, useState } from 'react';
 import moment from 'moment/moment';
-import {useMutation} from '@tanstack/react-query';
-import {ICurrenciesData} from '../../core/model';
+import { useMutation } from '@tanstack/react-query';
+import { ICurrenciesData } from '../../core/model';
 
 const Details = () => {
   const [dataShops, setDataShops] = useState({
@@ -24,14 +24,14 @@ const Details = () => {
     overpaid_threshold: '',
   });
   const location = useLocation();
-  const {mutate: getShop} = useMutation(shopsApi.useShopsApiWithId);
+  const { mutate: getShop } = useMutation(shopsApi.useShopsApiWithId);
 
   const id = location.pathname.split('/')[2];
   useEffect(() => {
     getShop(
-      {id},
+      { id },
       {
-        onSuccess: ({data}) => {
+        onSuccess: ({ data }) => {
           const listShop = {
             id: '',
             name: '',
@@ -43,9 +43,9 @@ const Details = () => {
             underpaid_threshold: '',
             overpaid_threshold: '',
           };
-          data.created_at = moment
-            .utc(new Date(data.created_at).toISOString())
-            .format('D MMM YYYY, hh:mma');
+          data.created_at = moment(
+            new Date(data.created_at).toISOString()
+          ).format('D MMM YYYY, hh:mma');
           listShop.id = data.id;
           listShop.name = data.name;
           listShop.owner_email = data.owner_email;
@@ -60,21 +60,25 @@ const Details = () => {
     );
   }, []);
 
-  const [dataCurrencies, setDataCurrencies] = useState<ICurrenciesData[] | undefined>();
-  const {mutate: getCurrencies} = useMutation(shopsApi.useCurrencies);
+  const [dataCurrencies, setDataCurrencies] = useState<
+    ICurrenciesData[] | undefined
+  >();
+  const { mutate: getCurrencies } = useMutation(shopsApi.useCurrencies);
 
   useEffect(() => {
     getCurrencies(
-      {id},
+      { id },
       {
-        onSuccess: ({data}) => {
-          const listCommission: ICurrenciesData[] = data?.results.map((item: any) => ({
-            currency_name: item.name,
-            fee_paid_by_user: item.fee_paid_by_user,
-            commission_paid_by_user: item.commission_paid_by_user,
-            auto_convert: item.auto_convert,
-            id: item.id,
-          }));
+        onSuccess: ({ data }) => {
+          const listCommission: ICurrenciesData[] = data?.results.map(
+            (item: any) => ({
+              currency_name: item.name,
+              fee_paid_by_user: item.fee_paid_by_user,
+              commission_paid_by_user: item.commission_paid_by_user,
+              auto_convert: item.auto_convert,
+              id: item.id,
+            })
+          );
           setDataCurrencies(listCommission);
         },
       }
@@ -82,14 +86,14 @@ const Details = () => {
   }, []);
   return (
     <Box>
-      <Back link={-1}/>
-      <Divider sx={{marginBottom: '20px'}}/>
-      <Shop dataShop={dataShops}/>
+      <Back link={-1} />
+      <Divider sx={{ marginBottom: '20px' }} />
+      <Shop dataShop={dataShops} />
       <Box marginTop="20px">
-        <PaymentsSetting dataPayment={dataPayment}/>
+        <PaymentsSetting dataPayment={dataPayment} />
       </Box>
       <Box marginTop="20px">
-        <Currencies dataCurrencies={dataCurrencies}/>
+        <Currencies dataCurrencies={dataCurrencies} />
       </Box>
     </Box>
   );

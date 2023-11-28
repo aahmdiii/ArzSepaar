@@ -44,9 +44,9 @@ const DetailsConversion = () => {
             status: '',
             created_at: '',
           };
-          data.created_at = moment
-            .utc(new Date(data.created_at).toISOString())
-            .format('D MMM YYYY, hh:mma');
+          data.created_at = moment(
+            new Date(data.created_at).toISOString()
+          ).format('D MMM YYYY, hh:mma');
           listConversion.reference = data.reference;
           listConversion.amount = data.amount;
           listConversion.currency = data.currency;

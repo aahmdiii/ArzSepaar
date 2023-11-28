@@ -80,6 +80,8 @@ export interface ITableConversions {
   modified_at: string;
   reference: string;
   status: string;
+  destination_currency: string;
+  currency: string;
 }
 
 export interface ITableConversionsProps {

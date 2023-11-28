@@ -1,18 +1,18 @@
-import {FC} from 'react';
+import { FC } from 'react';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import {useTheme} from '@mui/material/styles';
-import {TableRowsLoader, TableList} from '@new-zion/theme-ui';
-import {headerTable} from '../constant';
-import {IListSession} from '../model';
+import { useTheme } from '@mui/material/styles';
+import { TableRowsLoader, TableList } from '@new-zion/theme-ui';
+import { headerTable } from '../constant';
+import { IListSession } from '../model';
 import moment from 'moment/moment';
 import Box from '@mui/material/Box';
 
 type SessionProps = {
-  listSession?: IListSession[],
-}
-const TableSection: FC<SessionProps> = ({listSession}) => {
+  listSession?: IListSession[];
+};
+const TableSection: FC<SessionProps> = ({ listSession }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const validateString = (text: string | undefined) => {
@@ -35,15 +35,17 @@ const TableSection: FC<SessionProps> = ({listSession}) => {
             </TableCell>
             <TableCell align="center" size="small">
               <Box>
-                {moment.utc(new Date(item.created_at).toISOString()).format('D MMM YYYY, hh:mma')}
+                {moment(new Date(item.created_at).toISOString()).format(
+                  'D MMM YYYY, hh:mma'
+                )}
               </Box>
             </TableCell>
           </TableRow>
         ))
       ) : isMobile ? (
-        <TableRowsLoader rowsNum={10} column={2}/>
+        <TableRowsLoader rowsNum={10} column={2} />
       ) : (
-        <TableRowsLoader rowsNum={10} column={2}/>
+        <TableRowsLoader rowsNum={10} column={2} />
       )}
     </TableList>
   );

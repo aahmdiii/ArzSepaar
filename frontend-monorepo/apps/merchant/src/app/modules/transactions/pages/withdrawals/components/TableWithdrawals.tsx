@@ -39,7 +39,9 @@ const TableWithdrawals: FC<IWithdrawalsProps> = ({
               >
                 {row.reference}
               </TableCell>
-              <TableCell align="center">{row.amount}</TableCell>
+              <TableCell align="center">
+                {row.amount} &nbsp;({row.currency})
+              </TableCell>
               <TableCell
                 align="center"
                 sx={{ display: isMobile ? 'none' : 'table-cell' }}
@@ -56,7 +58,10 @@ const TableWithdrawals: FC<IWithdrawalsProps> = ({
                 {moment(row.modified_at).format('DD MMM YYYY hh:mm a')}
               </TableCell>
               <TableCell align="center">
-                <Typography color={colorStatus[row.status.toLowerCase()]}>
+                <Typography
+                  variant="xxSmallMedium"
+                  color={colorStatus[row.status.toLowerCase()]}
+                >
                   {isMobile ? (
                     <img
                       src={iconStatus[row.status.toLowerCase()]}

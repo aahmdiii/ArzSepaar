@@ -1,14 +1,14 @@
-import {Back, ZionBaseCard} from '@new-zion/theme-ui';
+import { Back, ZionBaseCard } from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
-import {ZionColor} from '@mui/material/styles/createPalette';
-import {useMutation} from '@tanstack/react-query';
-import {transactionApi} from '@support/app/modules/transactions/core/service';
-import {useEffect, useState, FC} from 'react';
+import { ZionColor } from '@mui/material/styles/createPalette';
+import { useMutation } from '@tanstack/react-query';
+import { transactionApi } from '@support/app/modules/transactions/core/service';
+import { useEffect, useState, FC } from 'react';
 import moment from 'moment';
-import {useLocation} from 'react-router-dom';
-import {IDataTransaction} from '../../core/model';
+import { useLocation } from 'react-router-dom';
+import { IDataTransaction } from '../../core/model';
 import Skeleton from '@mui/material/Skeleton';
 
 type DataTransactionKeys = keyof IDataTransaction;
@@ -32,17 +32,16 @@ const Details: FC = () => {
     currency: '',
     fee: '',
   });
-  const {
-    mutate: getTransaction,
-    isLoading: loading,
-  } = useMutation(transactionApi.useTransactionsApiWithId);
+  const { mutate: getTransaction, isLoading: loading } = useMutation(
+    transactionApi.useTransactionsApiWithId
+  );
   const location = useLocation();
   const id = location.pathname.split('/')[2];
   useEffect(() => {
     getTransaction(
-      {id},
+      { id },
       {
-        onSuccess: ({data}) => {
+        onSuccess: ({ data }) => {
           const listTransactions: IDataTransaction = {
             id: '',
             payment: '',
@@ -52,9 +51,9 @@ const Details: FC = () => {
             currency: '',
             fee: '',
           };
-          data.created_at = moment
-            .utc(new Date(data.created_at).toISOString())
-            .format('D MMM YYYY, hh:mma');
+          data.created_at = moment(
+            new Date(data.created_at).toISOString()
+          ).format('D MMM YYYY, hh:mma');
           listTransactions.id = data.id;
           listTransactions.payment = data.payment;
           listTransactions.created_at = data.created_at;
@@ -69,59 +68,67 @@ const Details: FC = () => {
   }, []);
 
   const title: Record<string, string> = {
-    'id': 'id',
-    'payment': 'payment',
-    'created_at': 'created at',
-    'transaction_hash': 'transaction hash',
-    'amount': 'amount',
-    'currency': 'currency',
-    'fee': 'fee',
-  }
+    id: 'id',
+    payment: 'payment',
+    created_at: 'created at',
+    transaction_hash: 'transaction hash',
+    amount: 'amount',
+    currency: 'currency',
+    fee: 'fee',
+  };
 
   return (
     <Box>
-      <Back link={-1}/>
-      <Divider sx={{marginBottom: '20px'}}/>
+      <Back link={-1} />
+      <Divider sx={{ marginBottom: '20px' }} />
       <ZionBaseCard title="Details">
         <Box padding="20px">
-          {
-            listDetails.map((key) => {
-              return (
+          {listDetails.map((key) => {
+            return (
+              <Box
+                display="flex"
+                width={{ xs: '100%', lg: '60%' }}
+                flexDirection={{ xs: 'column', md: 'row' }}
+                justifyContent="space-between"
+                marginTop="15px"
+              >
+                <Box>
+                  <Typography
+                    variant="xxSmallBold"
+                    color={(theme) =>
+                      (theme.palette.tertiary as ZionColor)['100']
+                    }
+                  >
+                    {title[key]}
+                  </Typography>
+                </Box>
                 <Box
                   display="flex"
-                  width={{xs: '100%', lg: '60%'}}
-                  flexDirection={{xs: 'column', md: 'row'}}
-                  justifyContent="space-between" marginTop="15px">
-                  <Box>
-                    <Typography
-                      variant="xxSmallBold"
-                      color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
-                    >
-                      {title[key]}
-                    </Typography>
-                  </Box>
-                  <Box
-                    display="flex"
-                    justifyContent="start"
-                    width="70%"
-                    marginLeft={{xs: 0, md: '15px'}}
+                  justifyContent="start"
+                  width="70%"
+                  marginLeft={{ xs: 0, md: '15px' }}
+                >
+                  <Typography
+                    variant="xxSmallMedium"
+                    color={(theme) =>
+                      (theme.palette.primary as ZionColor)['contrastText']
+                    }
+                    sx={{ lineBreak: 'anywhere' }}
                   >
-                    <Typography
-                      variant="xxSmallMedium"
-                      color={(theme) => (theme.palette.primary as ZionColor)['contrastText']}
-                      sx={{lineBreak: 'anywhere'}}
-                    >
-                      {loading ? <Skeleton width="200px"/> : dataTransaction[key as keyof IDataTransaction]}
-                    </Typography>
-                  </Box>
+                    {loading ? (
+                      <Skeleton width="200px" />
+                    ) : (
+                      dataTransaction[key as keyof IDataTransaction]
+                    )}
+                  </Typography>
                 </Box>
-              )
-            })
-          }
+              </Box>
+            );
+          })}
         </Box>
       </ZionBaseCard>
     </Box>
   );
-}
+};
 
 export default Details;

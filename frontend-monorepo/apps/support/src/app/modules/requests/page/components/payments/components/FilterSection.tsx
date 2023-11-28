@@ -31,6 +31,8 @@ const FilterSection: FC<IFilterPayment> = ({
   inputValues,
   setInputValues,
   apply,
+  setShowDatePicker,
+  isShowDatePicker,
 }) => {
   const handleInputChange = (field: string, value: string | number) => {
     setInputValues({ ...inputValues, [field]: value });
@@ -46,16 +48,13 @@ const FilterSection: FC<IFilterPayment> = ({
   const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
 
   const acceptedDatePicker = () => {
+    setShowDatePicker(false);
     setInputValues({
       ...inputValues,
-      created_at__gt: moment
-        .utc(datePickerState[0].startDate)
+      created_at__gt: moment(datePickerState[0].startDate)
         .startOf('day')
-        .toISOString(),
-      created_at__lt: moment
-        .utc(datePickerState[0].endDate)
-        .endOf('day')
-        .toISOString(),
+        .format(),
+      created_at__lt: moment(datePickerState[0].endDate).endOf('day').format(),
     });
     setIsDatePickerOpen(false);
   };
@@ -129,7 +128,7 @@ const FilterSection: FC<IFilterPayment> = ({
         <Grid item xs={3}>
           <DateInput
             state={datePickerState}
-            isAllTime={false}
+            isAllTime={isShowDatePicker}
             setShow={() => setIsDatePickerOpen(true)}
           />
           <DatePicker

@@ -1,25 +1,25 @@
-import {FC} from 'react';
+import { FC } from 'react';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import {useTheme} from '@mui/material/styles';
-import {TableRowsLoader, TableList} from '@new-zion/theme-ui';
-import {headerTableIPs} from '../constant';
-import {IListIPs} from '../model';
+import { useTheme } from '@mui/material/styles';
+import { TableRowsLoader, TableList } from '@new-zion/theme-ui';
+import { headerTableIPs } from '../constant';
+import { IListIPs } from '../model';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import moment from 'moment';
-import {useMutation} from '@tanstack/react-query';
-import {ipsApi} from '../service';
-import {toast} from 'react-toastify';
+import { useMutation } from '@tanstack/react-query';
+import { ipsApi } from '../service';
+import { toast } from 'react-toastify';
 
 type Ips = {
-  listIPs?: IListIPs[],
-  setIpsData: (data: IListIPs[] | undefined) => void,
-}
+  listIPs?: IListIPs[];
+  setIpsData: (data: IListIPs[] | undefined) => void;
+};
 
-const TableSection: FC<Ips> = ({listIPs, setIpsData}) => {
+const TableSection: FC<Ips> = ({ listIPs, setIpsData }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const validateString = (text: string | undefined) => {
@@ -32,36 +32,47 @@ const TableSection: FC<Ips> = ({listIPs, setIpsData}) => {
     return headerTableIPs;
   };
 
-  const {mutate: postAccept} = useMutation(ipsApi.useAccept);
-  const {mutate: postReject} = useMutation(ipsApi.useReject);
-  const {mutate: getIps} = useMutation(ipsApi.useIpApi);
-
+  const { mutate: postAccept } = useMutation(ipsApi.useAccept);
+  const { mutate: postReject } = useMutation(ipsApi.useReject);
+  const { mutate: getIps } = useMutation(ipsApi.useIpApi);
 
   const accept = (id: string | number) => {
-    postAccept({id}, {
-      onSuccess: ({data}) => {
-        toast.success('Accept IP successfully');
-        getIps({limit: 10, offset: 0}, {
-          onSuccess: ({data}) => {
-            setIpsData(data?.results)
-          }
-        })
+    postAccept(
+      { id },
+      {
+        onSuccess: ({ data }) => {
+          toast.success('Accept IP successfully');
+          getIps(
+            { limit: 10, offset: 0 },
+            {
+              onSuccess: ({ data }) => {
+                setIpsData(data?.results);
+              },
+            }
+          );
+        },
       }
-    })
-  }
+    );
+  };
 
   const reject = (id: string | number) => {
-    postReject({id}, {
-      onSuccess: ({data}) => {
-        toast.success('Reject IP successfully');
-        getIps({limit: 10, offset: 0}, {
-          onSuccess: ({data}) => {
-            setIpsData(data?.results)
-          }
-        })
+    postReject(
+      { id },
+      {
+        onSuccess: ({ data }) => {
+          toast.success('Reject IP successfully');
+          getIps(
+            { limit: 10, offset: 0 },
+            {
+              onSuccess: ({ data }) => {
+                setIpsData(data?.results);
+              },
+            }
+          );
+        },
       }
-    })
-  }
+    );
+  };
 
   return (
     <TableList headerCells={dataTableLabel()}>
@@ -76,36 +87,43 @@ const TableSection: FC<Ips> = ({listIPs, setIpsData}) => {
             </TableCell>
             <TableCell align="center" size="small">
               <Box>
-                {moment.utc(new Date(item.created_at).toISOString()).format('D MMM YYYY, hh:mma')}
+                {moment(new Date(item.created_at).toISOString()).format(
+                  'D MMM YYYY, hh:mma'
+                )}
               </Box>
             </TableCell>
             <TableCell align="center" size="small">
               <Box>
-                <Button variant="text" size="small" onClick={() => accept(item.id)}>
-                  <Typography variant="xxSmallSemiBold">
-                      Accept
-                  </Typography>
+                <Button
+                  variant="text"
+                  size="small"
+                  onClick={() => accept(item.id)}
+                >
+                  <Typography variant="xxSmallSemiBold">Accept</Typography>
                 </Button>
-                <Button variant="text" size="small" onClick={() => reject(item.id)}>
+                <Button
+                  variant="text"
+                  size="small"
+                  onClick={() => reject(item.id)}
+                >
                   <Typography
                     variant="xxSmallSemiBold"
                     color={(theme) => theme.palette.error.main}
                   >
-                      Reject
+                    Reject
                   </Typography>
                 </Button>
               </Box>
             </TableCell>
           </TableRow>
-        )
-        )
+        ))
       ) : isMobile ? (
-        <TableRowsLoader rowsNum={10} column={4}/>
+        <TableRowsLoader rowsNum={10} column={4} />
       ) : (
-        <TableRowsLoader rowsNum={10} column={4}/>
+        <TableRowsLoader rowsNum={10} column={4} />
       )}
     </TableList>
   );
-}
+};
 
 export default TableSection;

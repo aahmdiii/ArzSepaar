@@ -29,6 +29,8 @@ const Conversion = () => {
     data,
     isLoading: loading,
   } = useMutation(requestApi.useConversionApi);
+  const [isShowDatePicker, setShowDatePicker] = useState(true);
+
   useEffect(() => {
     getConversions(
       {},
@@ -101,6 +103,7 @@ const Conversion = () => {
   };
 
   const closeFilter = () => {
+    setShowDatePicker(true);
     setInputValues({
       type: '',
       status: '',
@@ -145,6 +148,8 @@ const Conversion = () => {
             closeFilter();
           }}
           totalCount={totalCount}
+          setShowDatePicker={setShowDatePicker}
+          isShowDatePicker={isShowDatePicker}
         />
         <TableSection listConversion={conversionsData} />
         {data?.data.count === 0 && !loading && (

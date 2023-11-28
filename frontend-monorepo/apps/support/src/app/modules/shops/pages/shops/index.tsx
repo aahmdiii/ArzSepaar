@@ -27,6 +27,7 @@ const Shops = () => {
     created_at__lt: '',
   });
   const [totalCount, setTotalCount] = useState(0);
+  const [isShowDatePicker, setShowDatePicker] = useState(true);
   const {
     mutate: getShops,
     data,
@@ -138,6 +139,7 @@ const Shops = () => {
   };
 
   const closeFilter = () => {
+    setShowDatePicker(true);
     setInputValues({
       name__icontains: '',
       owner__email__icontains: '',
@@ -170,6 +172,8 @@ const Shops = () => {
           }}
           totalCount={totalCount}
           owner={owner}
+          setShowDatePicker={setShowDatePicker}
+          isShowDatePicker={isShowDatePicker}
         />
         <TableSection listShops={shopsData} />
         {data?.data.count === 0 && !loading && (

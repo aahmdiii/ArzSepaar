@@ -114,7 +114,10 @@ const Withdrawal = () => {
     });
   };
 
+  const [isShowDatePicker, setShowDatePicker] = useState(true);
+
   const closeFilter = () => {
+    setShowDatePicker(true);
     setInputValues({
       address__icontains: '',
       reference__icontains: '',
@@ -166,6 +169,8 @@ const Withdrawal = () => {
             closeFilter();
           }}
           totalCount={totalCount}
+          setShowDatePicker={setShowDatePicker}
+          isShowDatePicker={isShowDatePicker}
         />
         <TableSection listWithdrawal={withdrawalData} />
         {data?.data.count === 0 && !loading && (

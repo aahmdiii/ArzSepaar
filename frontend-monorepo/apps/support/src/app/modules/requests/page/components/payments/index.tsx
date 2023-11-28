@@ -161,8 +161,10 @@ const Payments = () => {
       created_at__gt: value.created_at__gt,
     });
   };
+  const [isShowDatePicker, setShowDatePicker] = useState(true);
 
   const closeFilter = () => {
+    setShowDatePicker(true);
     setInputValues({
       fee_paid_by_user: '',
       fixed_rate: '',
@@ -200,6 +202,8 @@ const Payments = () => {
             closeFilter();
           }}
           totalCount={totalCount}
+          setShowDatePicker={setShowDatePicker}
+          isShowDatePicker={isShowDatePicker}
         />
         <TableSection listPayment={paymentsData} />
         {data?.data.count === 0 && !loading && (

@@ -57,7 +57,10 @@ export const SelectBoxCard: FC<ISelectBoxCard> = ({
           />
         )}
       </Box>
-      <Typography variant="xxSmallBold" color="GrayText">
+      <Typography
+        variant="xxSmallMedium"
+        color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+      >
         {description}
       </Typography>
     </Box>
