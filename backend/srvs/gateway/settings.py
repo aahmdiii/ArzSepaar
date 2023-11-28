@@ -186,7 +186,7 @@ else:
 SPECTACULAR_SETTINGS = {
     "TITLE": "Zion API",
     "DESCRIPTION": "Crypto payment gateway",
-    "VERSION": "0.3.4a64",
+    "VERSION": "0.3.4a65",
     "SERVE_INCLUDE_SCHEMA": True,
     "SERVE_PUBLIC": True,
     "SERVERS": [
