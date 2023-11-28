@@ -79,9 +79,9 @@ class ShopPermission(BasePermission):
         user = request.user
 
         if view.action in (
-                "list",
-                "create_with_password",
-                None,
+            "list",
+            "create_with_password",
+            None,
         ):
             return True
 
@@ -236,7 +236,8 @@ class IsWalletValidPermission(BasePermission):
 
         if not shop.verify_wallet(address=address, currency=currency):
             raise InvalidWalletException(
-                f"Invalid wallet to make a withdrawal for {currency}.",
+                "This withdrawal address is not authorized for your account. "
+                "Please add it to your approved withdrawal addresses in your security settings.",
             )
 
         return True
