@@ -1779,7 +1779,11 @@ class TransactionRequest(BaseAbstractModel):
             fee = fee / 10 ** currency.network.native_coin.decimals
             fee = fee * 10 ** currency.coin.decimals
         native_rate = currency.network.native_coin.price / currency.coin.price
-        return fee * native_rate
+
+        fee *= native_rate
+        fee += fee * self.currency.network.fee_fluctuate
+
+        return fee
 
     @property
     def dust(self) -> bool:
@@ -2325,9 +2329,6 @@ class Payment(TransactionRequest):
             if self.fixed_rate:
                 fee = self.calculated_fee
 
-                # We include fee fluctuate in fee
-                fee += fee * currency.network.fee_fluctuate
-
                 # This algorithm is going to round our fee
                 self.fee = (fee // denominator) * denominator
             else:
@@ -2575,7 +2576,7 @@ class Withdrawal(TransactionRequest):
                     raise InsufficientBalance("insufficient Affiliation balance")
             else:
                 raise ValueError("invalid type")
-            self.fee = self.calculated_fee * 2
+            self.fee = self.calculated_fee
             self.commission = self.amount * self.preliminary_transaction.shop.commission_rate
 
             if (self.fee + self.commission) >= self.amount:
