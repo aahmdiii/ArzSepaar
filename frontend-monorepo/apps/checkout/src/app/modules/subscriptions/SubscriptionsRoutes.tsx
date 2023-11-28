@@ -1,7 +1,7 @@
 import { Route, Routes } from 'react-router-dom';
 import Subscription from './pages';
 
-const SubscriptionRoutes = () => {
+const SubscriptionsRoutes = () => {
   return (
     <Routes>
       <Route>
@@ -10,4 +10,4 @@ const SubscriptionRoutes = () => {
     </Routes>
   );
 };
-export default SubscriptionRoutes;
+export default SubscriptionsRoutes;

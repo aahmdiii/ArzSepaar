@@ -52,12 +52,12 @@ const useApiHook = ({ setDonation, formData }: Props) => {
         { id },
         {
           onSuccess: ({ data }) => {
+            setLoading(false);
             if (data.shop_active) {
               const currenciesActive = data.shop_currencies.filter(
                 (item: IShopCurrency) => item.active
               );
               setDonation({ ...data, shop_currencies: currenciesActive });
-              setLoading(false);
             } else {
               navigate(
                 { pathname: '/error/503' },

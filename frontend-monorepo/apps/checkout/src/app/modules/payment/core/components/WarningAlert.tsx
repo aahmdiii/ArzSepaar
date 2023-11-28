@@ -1,8 +1,12 @@
 import Typography from '@mui/material/Typography';
 import { Warning } from '@checkout/app/modules/payment/core/styled';
-import React from 'react';
+import React, { FC } from 'react';
 
-const WarningAlert = () => {
+type Props = {
+  amount: number;
+  currency: string;
+};
+const WarningAlert: FC<Props> = ({ amount, currency }) => {
   return (
     <Warning>
       <Typography variant={'largeBold'} color={'tertiary.600'}>
@@ -14,10 +18,10 @@ const WarningAlert = () => {
         lineHeight={'20px'}
         component={'p'}
       >
-        This wallet address is for one transaction only. For the next payment,
-        you will need to request a new invoice. Send exactly 20.68695 USDT
-        (TRC20) to the address. Check that the wallet address is correct before
-        sending the transaction.
+        {`This wallet address is for one transaction only. For the next payment,
+        you will need to request a new invoice. Send exactly ${amount} ${currency}
+         to the address. Check that the wallet address is correct before
+        sending the transaction.`}
       </Typography>
     </Warning>
   );

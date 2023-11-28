@@ -62,12 +62,12 @@ const useApiHook = ({ setStep }: Props) => {
         { id },
         {
           onSuccess: ({ data }) => {
+            setLoading(false);
             if (data.shop_active) {
               const currenciesActive = data.shop_currencies.filter(
                 (item: IShopCurrency) => item.active
               );
               setPos({ ...data, shop_currencies: currenciesActive });
-              setLoading(false);
             } else {
               navigate(
                 { pathname: '/error/503' },

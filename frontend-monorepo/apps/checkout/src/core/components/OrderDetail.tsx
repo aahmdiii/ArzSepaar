@@ -8,8 +8,9 @@ import Divider from '@mui/material/Divider';
 type Props = {
   shopName: string;
   amount: number;
+  currency:string
 };
-const OrderDetail: FC<Props> = ({ shopName, amount }) => {
+const OrderDetail: FC<Props> = ({ shopName, amount,currency }) => {
   return (
     <>
       <Stack gap={1} padding={'20px'}>
@@ -67,7 +68,7 @@ const OrderDetail: FC<Props> = ({ shopName, amount }) => {
                 color={'secondary.300'}
                 sx={{ fontWeight: 400 }}
               >
-                $
+                {currency}
               </Typography>
             </Box>
           </Box>

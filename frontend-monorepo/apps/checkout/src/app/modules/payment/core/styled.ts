@@ -18,12 +18,16 @@ export const ContainerBox = styled(Container)(({ theme }) => ({
   [theme.breakpoints.up('lg')]: {
     display: 'flex',
     flexDirection: 'row-reverse',
-    padding: '80px 130px 60px',
+    padding: '80px 80px 60px',
   },
   [theme.breakpoints.up('xl')]: {
-    padding: '80px 180px 60px',
+    padding: '80px 100px 60px',
+    maxWidth: '90%',
+    justifyContent: 'space-between',
+  },
+  [theme.breakpoints.up('xxl')]: {
+    padding: '80px 160px 60px',
     maxWidth: '85%',
-    justifyContent: 'space-between'
   },
 }));
 
@@ -78,13 +82,17 @@ export const PaymentHeader = styled(Box)(({ theme }) => ({
   },
 }));
 
-export const Clock = styled(Box)<{ istime: string }>(({ theme, istime }) => ({
+export const Clock = styled(Box, {
+  shouldForwardProp: (prop) => prop !== 'isTime',
+})<{
+  isTime: boolean | null;
+}>(({ theme, isTime }) => ({
   width: '20px',
   display: 'flex',
   alignItems: 'center',
   '& svg': {
     color:
-      istime === 'true'
+      isTime !== false
         ? (theme.palette.tertiary as ZionColor)['700']
         : (theme.palette.error as ZionColor).main,
   },
@@ -150,7 +158,7 @@ export const Question = styled(Stack)<{ isopen: string }>(({ isopen }) => ({
 
 export const QuestionIcon = styled(Box)<{ isopen: string }>(({ isopen }) => ({
   transition: 'all .3s ease-in-out',
-  transform: isopen === 'true' ? 'rotate(180deg)' : 'rotate(0deg)',
+  transform: isopen === 'true' ? 'rotate(0deg)' : 'rotate(180deg)',
   width: 25,
   display: 'flex',
   alignItems: 'center',

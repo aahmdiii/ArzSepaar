@@ -16,6 +16,7 @@ import { IShopInformation } from '@merchant/core/models/dto';
 function App () {
   const { currentShop } = useShopContext();
   const [openModalCreateShop, setOpenModalCreateShop] = useState(false);
+  const [isMiniSidebar, setIsMiniSidebar] = useState(false);
   const [isOpenModalPassword, setIsOpenModalPassword] =
     useState<boolean>(false);
   const { mutate: createShopWithPassword } = useMutation(
@@ -61,8 +62,9 @@ function App () {
         isShowWidget={shopsList.length > 1}
         onActionWidget={(event) => setOpenModalCreateShop(true)}
         shopName={currentShop?.name}
+        onChangeSize={()=>setIsMiniSidebar(!isMiniSidebar)}
       />
-      <ZionMain marginX={'auto'}>
+      <ZionMain marginX={'auto'} isMiniSidebar={isMiniSidebar}>
         <Container sx={{ maxWidth: 'unset !important' }}>
           <Box
             display="flex"

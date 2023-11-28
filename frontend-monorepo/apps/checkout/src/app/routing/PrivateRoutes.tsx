@@ -1,15 +1,14 @@
 import { FC, lazy, Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { WithChildren } from '../../core/models';
-import LoadingPage from '@checkout/core/components/LoadingPage';
 
 const PrivateRoutes = () => {
   const InvoiceRoutes = lazy(() => import('../modules/invoice/InvoiceRoutes'));
   const DonationRoutes = lazy(
     () => import('../modules/donation/DonationRoutes')
   );
-  const SubscriptionRoutes = lazy(
-    () => import('../modules/subscription/SubscriptionRoutes')
+  const SubscriptionsRoutes = lazy(
+    () => import('../modules/subscriptions/SubscriptionsRoutes')
   );
   const PaymentRoutes = lazy(() => import('../modules/payment/PaymentRoutes'));
   const PosRoutes = lazy(() => import('../modules/pos/PosRoutes'));
@@ -39,7 +38,7 @@ const PrivateRoutes = () => {
           path="subscriptions/*"
           element={
             <SuspenseView>
-              <SubscriptionRoutes />
+              <SubscriptionsRoutes />
             </SuspenseView>
           }
         />
@@ -71,4 +70,3 @@ const SuspenseView: FC<WithChildren> = ({ children }) => {
 };
 
 export { PrivateRoutes };
-

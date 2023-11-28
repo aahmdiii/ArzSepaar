@@ -36,7 +36,7 @@ const Invoice = () => {
       <Container sx={{ maxWidth: 'unset !important' }}>
         <InvoiceMain>
           <MainContainer>
-            <OrderDetail shopName={invoice.shop_name} amount={invoice.amount} />
+            <OrderDetail shopName={invoice.shop_name} amount={invoice.amount} currency={invoice.currency} />
             <Stack padding={'20px'}>
               <Stack mb={'20px'}>
                 <Typography variant={'largeBold'}>

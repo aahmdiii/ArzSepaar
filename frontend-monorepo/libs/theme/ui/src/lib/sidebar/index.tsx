@@ -1,38 +1,41 @@
-import React, {FC, useEffect, useState} from 'react';
+import React, { FC, useEffect, useState } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import SvgIcon from '@mui/material/SvgIcon';
 import ArrowLeft from '@new-zion/assets/svg/chevron-double-left.svg';
 import ArrowRight from '@new-zion/assets/svg/chevron-double-right.svg';
-import {HeaderMenu} from './HeaderMenu';
+import { HeaderMenu } from './HeaderMenu';
 import IconClose from '@new-zion/assets/svg/close-menu.svg';
-import {UserShopSelect} from './UserShopSelect';
-import {SidebarContent} from './core/style/styled';
-import {LanguageMenu} from './LanguageMenu';
+import { UserShopSelect } from './UserShopSelect';
+import { SidebarContent } from './core/style/styled';
+import { LanguageMenu } from './LanguageMenu';
 import LogoutIcon from '@new-zion/assets/svg/logout-outline.svg';
 import SidebarMenuItem from './SidebarMenuItem';
-import {useTranslation} from 'react-i18next';
-import {useNavigate} from 'react-router-dom';
-import {INavItem} from './core/model/model';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
+import { INavItem } from './core/model/model';
 import Link from '@mui/material/Link';
 
 export interface ISidebar {
-  sidebarBottom?: INavItem[],
-  sidebarTop: INavItem[],
-  isShowWidget?: boolean,
-  onActionWidget?: (event: boolean) => void,
-  shopName?: string,
+  sidebarBottom?: INavItem[];
+  sidebarTop: INavItem[];
+  isShowWidget?: boolean;
+  onActionWidget?: (event: boolean) => void;
+  shopName?: string;
+  onChangeSize: (isMini: boolean) => void;
 }
 
-const Sidebar:FC<ISidebar> = ({
+const Sidebar: FC<ISidebar> = ({
   sidebarBottom,
   sidebarTop,
   isShowWidget = false,
   onActionWidget,
-  shopName
+  shopName,
+  onChangeSize,
 }) => {
   const history = useNavigate();
-  const { t } = useTranslation();const [isOpenSidebar, setIsOpenSidebar] = useState<boolean>(false);
+  const { t } = useTranslation();
+  const [isOpenSidebar, setIsOpenSidebar] = useState<boolean>(false);
   const [isMiniSidebar, setIsMiniSidebar] = useState<boolean>(false);
   const openNavbar = () => {
     setIsOpenSidebar(!isOpenSidebar);
@@ -40,6 +43,7 @@ const Sidebar:FC<ISidebar> = ({
   };
   const minimizeSidebar = (event: boolean) => {
     setIsMiniSidebar(!event);
+    onChangeSize(!event);
   };
 
   useEffect(() => {
@@ -50,8 +54,8 @@ const Sidebar:FC<ISidebar> = ({
     <>
       <HeaderMenu callback={() => openNavbar()} />
       <SidebarContent
-        isminisidebar={isMiniSidebar.toString()}
-        isopensidebar={isOpenSidebar.toString()}
+        isMiniSidebar={isMiniSidebar}
+        isOpenSidebar={isOpenSidebar}
       >
         <Box padding={2} paddingLeft={3} paddingRight={0}>
           <Box display="flex" justifyContent="space-between" paddingBottom={3}>
@@ -75,7 +79,7 @@ const Sidebar:FC<ISidebar> = ({
         <Box>
           {sidebarBottom && (
             <Box paddingLeft={3} paddingRight={0}>
-              {isShowWidget && onActionWidget !== undefined &&
+              {isShowWidget && onActionWidget !== undefined && (
                 <Box
                   paddingTop={2}
                   paddingLeft={0}
@@ -88,7 +92,7 @@ const Sidebar:FC<ISidebar> = ({
                     isMoreOne={true}
                   />
                 </Box>
-              }
+              )}
               <Box paddingTop={3}>
                 <SidebarMenuItem menuItem={sidebarBottom} />
               </Box>
@@ -110,7 +114,11 @@ const Sidebar:FC<ISidebar> = ({
                     <LogoutIcon />
                   </SvgIcon>
                 ) : (
-                  <Link underline="none" href='https://dev-zion-auth.devastation.ru/logout/' color="tertiary.100">
+                  <Link
+                    underline="none"
+                    href="https://dev-zion-auth.devastation.ru/logout/"
+                    color="tertiary.100"
+                  >
                     {t('sidebar.logout')}
                   </Link>
                 )}

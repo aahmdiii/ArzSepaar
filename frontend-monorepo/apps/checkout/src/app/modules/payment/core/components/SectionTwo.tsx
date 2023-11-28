@@ -9,11 +9,12 @@ import { toast } from 'react-toastify';
 
 type Props = {
   amount: number;
-  coin: string;
-  network: string;
+  // coin: string;
+  // network: string;
   address: string;
+  currency: string;
 };
-const SectionTwo: FC<Props> = ({ amount, coin, network, address }) => {
+const SectionTwo: FC<Props> = ({ amount, currency, address }) => {
   const textRef = useRef<HTMLParagraphElement>(null);
   // -------------------- methods -------------------------------
   const handleCopyText = async () => {
@@ -39,7 +40,7 @@ const SectionTwo: FC<Props> = ({ amount, coin, network, address }) => {
         </Typography>
         <Typography variant={'mediumSemiBold'} color={'tertiary.700'}>
           {/* {`${amount} ${coin} (${network})`}*/}
-          {amount}
+          {`${amount} ${currency}`}
         </Typography>
       </Stack>
       <Stack>

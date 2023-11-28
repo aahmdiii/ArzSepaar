@@ -1,5 +1,3 @@
-import { toast } from 'react-toastify';
-import SuccessIcon from '@new-zion/assets/svg/check-icon.svg';
 import { IInvoice, IShopCurrency } from '@checkout/core/models';
 import React, { useContext, useEffect, useState } from 'react';
 import { LoadingContext } from '@checkout/core/context/Loading';
@@ -30,16 +28,19 @@ const useApiHook = ({ setUrl, setCurrencies, invoice, setInvoice }: Props) => {
     setUrl(newValue);
     switch (newValue) {
     case TYPE_CURRENCIES.POPULAR:
+      console.log(invoice.shop_currencies);
       filterCurrencies = invoice.shop_currencies.filter(
-        (item) => item.popular === 'True'
+        (item) => item.currency_popular === 'True'
       );
       break;
     case TYPE_CURRENCIES.STABLE:
+      console.log(invoice.shop_currencies);
       filterCurrencies = invoice.shop_currencies.filter(
-        (item) => item.stable === 'True'
+        (item) => item.currency_stable === 'True'
       );
       break;
     default:
+      console.log(invoice.shop_currencies);
       filterCurrencies = invoice.shop_currencies;
       break;
     }
@@ -64,13 +65,14 @@ const useApiHook = ({ setUrl, setCurrencies, invoice, setInvoice }: Props) => {
             const invoiceData = _.pick(data, [
               'id',
               'amount',
+              'currency',
               'shop_name',
               'shop_active',
               'shop_currencies',
             ]);
+            setLoading(false);
             if (invoiceData.shop_active) {
               setInvoice(invoiceData);
-              setLoading(false);
               const currenciesActive = data.shop_currencies.filter(
                 (item: IShopCurrency) => item.active
               );
@@ -105,9 +107,6 @@ const useApiHook = ({ setUrl, setCurrencies, invoice, setInvoice }: Props) => {
         {
           onSuccess: ({ data }) => {
             setLoading(false);
-            toast.success('mission accomplished', {
-              icon: SuccessIcon,
-            });
             setInterval(() => {
               navigate(`/payment/${data.id}`);
             }, 1000);

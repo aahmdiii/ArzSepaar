@@ -7,12 +7,12 @@ import { TimerType } from '@checkout/app/modules/payment/core/model';
 
 type Props = {
   expiryDate: Date;
-  onExpiryDate?: (isTime: boolean) => void;
+  onExpiryDate?: () => void;
 };
 
 const Timer: FC<Props> = ({ expiryDate, onExpiryDate }) => {
   // ---------------------------- variables --------------------------
-  const [isTime, setIsTime] = useState<boolean>(false);
+  const [isTime, setIsTime] = useState<boolean | null>(null);
   const [timeLeft, setTimeLeft] = useState<TimerType>(initTimer);
 
   // ---------------------------- methods --------------------------
@@ -29,7 +29,7 @@ const Timer: FC<Props> = ({ expiryDate, onExpiryDate }) => {
     } else {
       setIsTime(false);
       if (onExpiryDate) {
-        onExpiryDate(false);
+        onExpiryDate();
       }
       return initTimer;
     }
@@ -55,13 +55,13 @@ const Timer: FC<Props> = ({ expiryDate, onExpiryDate }) => {
         height={'auto'}
         display={'flex'}
         alignItems={'center'}
-        istime={isTime.toString()}
+        isTime={isTime}
       >
         <ClockIcon />
       </Clock>
       <Typography
         variant={'xLarge'}
-        color={isTime ? 'tertiary.600' : 'error.main'}
+        color={isTime !== false ? 'tertiary.600' : 'error.main'}
       >
         {`${formatNumber(timeLeft.hours)}:${formatNumber(
           timeLeft.minutes

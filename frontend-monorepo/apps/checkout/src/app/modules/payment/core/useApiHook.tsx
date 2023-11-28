@@ -13,7 +13,7 @@ import InfoIcon from '@new-zion/assets/svg/exclamation-circle.svg';
 import Typography from '@mui/material/Typography';
 
 type Props = {
-  hasTime: boolean;
+  hasTime: boolean|null;
   paymentInfo: PaymentInfoType | null;
   setPaymentInfo: React.Dispatch<React.SetStateAction<PaymentInfoType | null>>;
 };
@@ -37,7 +37,7 @@ const useApiHook = ({ hasTime, paymentInfo, setPaymentInfo }: Props) => {
     }
   };
   const checkTime = () => {
-    if (hasTime && paymentInfo) {
+    if (hasTime !== false && paymentInfo) {
       return (
         <>
           <SectionOne
@@ -46,11 +46,10 @@ const useApiHook = ({ hasTime, paymentInfo, setPaymentInfo }: Props) => {
           />
           <SectionTwo
             amount={paymentInfo.amount}
-            coin={paymentInfo.coin_code}
-            network={paymentInfo.network_name}
+            currency={paymentInfo.currency}
             address={paymentInfo.address}
           />
-          <WarningAlert />
+          <WarningAlert amount={paymentInfo.amount} currency={paymentInfo.currency}/>
         </>
       );
     } else {

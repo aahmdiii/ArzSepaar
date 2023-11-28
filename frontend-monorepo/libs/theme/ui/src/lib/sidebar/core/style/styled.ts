@@ -14,49 +14,51 @@ export const StyledNavItemIcon = styled(ListItemIcon)({
   display: 'flex',
 });
 
-export const UserShopContainer = styled(Box)<StylePropsUserShop>(
-  ({ theme, isminisidebar, ismoreone }) => ({
-    backgroundColor: theme.palette.secondary.main,
-    display: ismoreone ? 'flex' : 'none',
-    alignItems: 'center',
-    border: '1px solid',
-    borderColor: (theme.palette.secondary as ZionColor)['600'],
-    width: isminisidebar === 'true' ? '0' : '250px',
-    transition: '0.3s all ease-out',
-    opacity: isminisidebar === 'true' ? '0' : 1,
-    cursor: 'pointer',
-    ':hover' : {
-      boxShadow: `0 0 1px 1px ${(theme.palette.secondary as ZionColor)['600']}`,
-    }
-  })
-);
+export const UserShopContainer = styled(Box, {
+  shouldForwardProp: (prop) =>
+    prop !== 'isMiniSidebar' && prop !== 'isMoreOne',
+})<StylePropsUserShop>(({ theme, isMiniSidebar, isMoreOne }) => ({
+  backgroundColor: theme.palette.secondary.main,
+  display: isMoreOne ? 'flex' : 'none',
+  alignItems: 'center',
+  border: '1px solid',
+  borderColor: (theme.palette.secondary as ZionColor)['600'],
+  width: isMiniSidebar ? '0' : '250px',
+  transition: '0.3s all ease-out',
+  opacity: isMiniSidebar ? '0' : 1,
+  cursor: 'pointer',
+  ':hover': {
+    boxShadow: `0 0 1px 1px ${(theme.palette.secondary as ZionColor)['600']}`,
+  },
+}));
 
-export const SidebarContent = styled(Box)<StyledPropsSidebarContent>(
-  ({ theme, isminisidebar, isopensidebar }) => ({
-    display: 'flex',
-    justifyContent: 'space-between',
-    flexDirection: 'column',
-    borderRight: '1px solid',
-    left: 0,
-    top: 0,
-    borderColor: (theme.palette.secondary as ZionColor)[600],
-    position: 'fixed',
-    height: '100vh',
-    width: '100%',
-    overflowY: 'auto',
-    overflowX: 'hidden',
-    backgroundColor: (theme.palette.secondary as ZionColor)['300'],
-    transition: '0.5s all ease-in-out',
-    zIndex: 99,
-    [theme.breakpoints.up('md')]: {
-      width: isminisidebar === 'true' ? 61 : 320,
-      left: '0 !important',
-    },
-    [theme.breakpoints.up('xs')]: {
-      left: isopensidebar === 'true' ? '0' : '-100%',
-    },
-  })
-);
+export const SidebarContent = styled(Box, {
+  shouldForwardProp: (prop) =>
+    prop !== 'isMiniSidebar' && prop !== 'isOpenSidebar',
+})<StyledPropsSidebarContent>(({ theme, isMiniSidebar, isOpenSidebar }) => ({
+  display: 'flex',
+  justifyContent: 'space-between',
+  flexDirection: 'column',
+  borderRight: '1px solid',
+  left: 0,
+  top: 0,
+  borderColor: (theme.palette.secondary as ZionColor)[600],
+  position: 'fixed',
+  height: '100vh',
+  width: '100%',
+  overflowY: 'auto',
+  overflowX: 'hidden',
+  backgroundColor: (theme.palette.secondary as ZionColor)['300'],
+  transition: '0.5s all ease-in-out',
+  zIndex: 99,
+  [theme.breakpoints.up('md')]: {
+    width: isMiniSidebar ? 61 : 320,
+    left: '0 !important',
+  },
+  [theme.breakpoints.up('xs')]: {
+    left: isOpenSidebar ? '0' : '-100%',
+  },
+}));
 
 export const ButtonLanguage = styled(Button)(({ theme }) => ({
   padding: 0,

@@ -4,9 +4,7 @@ import { IInvoice, IShopCurrency } from '@checkout/core/models';
 import { initialInvoice, TYPE_CURRENCIES } from '@checkout/core/constant';
 import { LoadingContext } from '@checkout/core/context/Loading';
 import { useMutation } from '@tanstack/react-query';
-import { subscriptionApi } from '@checkout/app/modules/subscription/core/service';
-import { toast } from 'react-toastify';
-import SuccessIcon from '@new-zion/assets/svg/check-icon.svg';
+import { subscriptionApi } from '@checkout/app/modules/subscriptions/core/service';
 import _ from 'lodash';
 
 type Props = {
@@ -36,15 +34,24 @@ const useApiHook = ({
   const changeTab = (_event: React.SyntheticEvent, newValue: string) => {
     let filterCurrencies = [];
     setUrl(newValue);
-    if (newValue === TYPE_CURRENCIES.POPULAR) {
+    switch (newValue) {
+    case TYPE_CURRENCIES.POPULAR:
+      console.log(subscription.shop_currencies);
       filterCurrencies = subscription.shop_currencies.filter(
-        (item) => item.popular === 'True'
+        (item) => item.currency_popular === 'True'
       );
-    } else if (newValue === TYPE_CURRENCIES.STABLE) {
+      break;
+    case TYPE_CURRENCIES.STABLE:
+      console.log(subscription.shop_currencies);
       filterCurrencies = subscription.shop_currencies.filter(
-        (item) => item.stable === 'True'
+        (item) => item.currency_stable === 'True'
       );
-    } else filterCurrencies = subscription.shop_currencies;
+      break;
+    default:
+      console.log(subscription.shop_currencies);
+      filterCurrencies = subscription.shop_currencies;
+      break;
+    }
     setCurrencies(filterCurrencies);
     setFilteredCurrencies(filterCurrencies);
   };
@@ -66,9 +73,6 @@ const useApiHook = ({
         {
           onSuccess: ({ data }) => {
             setLoading(false);
-            toast.success('mission accomplished', {
-              icon: SuccessIcon,
-            });
             setInterval(() => {
               navigate(`/payment/${data.id}`);
             }, 1000);
@@ -92,14 +96,15 @@ const useApiHook = ({
             const subscriptionData = _.pick(data, [
               'id',
               'amount',
+              'currency',
               'shop_name',
               'shop_active',
               'shop_currencies',
             ]);
             console.log(subscriptionData, 'subscriptionData');
+            setLoading(false);
             if (subscriptionData.shop_active) {
               setSubscription(subscriptionData);
-              setLoading(false);
               setCurrencies(data.shop_currencies);
               setFilteredCurrencies(data.shop_currencies);
             } else {

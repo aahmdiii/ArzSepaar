@@ -28,13 +28,13 @@ export interface ILanguageMenu {
 }
 
 export interface StyledPropsSidebarContent extends BoxProps {
-  isminisidebar: string;
-  isopensidebar: string;
+  isMiniSidebar: boolean;
+  isOpenSidebar: boolean;
 }
 
 export interface StylePropsUserShop extends BoxProps {
-  ismoreone: string;
-  isminisidebar: string;
+  isMoreOne: boolean;
+  isMiniSidebar: boolean;
 }
 
 export interface IShopListDefault {

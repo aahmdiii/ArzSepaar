@@ -19,7 +19,7 @@ import useApiHook from '@checkout/app/modules/payment/core/useApiHook';
 
 const Payment = () => {
   // ---------------------- variables ----------------------------
-  const [hasTime, setHasTime] = useState<boolean>(true);
+  const [hasTime, setHasTime] = useState<boolean|null>(null);
   const [paymentInfo, setPaymentInfo] = useState<PaymentInfoType | null>(null);
 
   const { checkTime } = useApiHook({ hasTime, paymentInfo, setPaymentInfo });
@@ -56,7 +56,7 @@ const Payment = () => {
                 </Stack>
                 <Timer
                   expiryDate={new Date(paymentInfo.due_date)}
-                  onExpiryDate={(hasTime) => setHasTime(false)}
+                  onExpiryDate={() => setHasTime(false)}
                 />
               </Stack>
               <OrderInfo
@@ -66,7 +66,9 @@ const Payment = () => {
               <Divider />
               <Stepper status={paymentInfo.status ?? false} />
               <Divider />
-              <FAQ />
+              <FAQ
+                currency={paymentInfo.currency}
+              />
               <Divider />
               <Footer />
             </ContentTwo>

@@ -1,4 +1,4 @@
-import React, { useState, createContext, useContext, ReactNode } from 'react';
+import React, { createContext, ReactNode, useState } from 'react';
 
 // define interface
 interface ILoadingContext {
@@ -8,7 +8,7 @@ interface ILoadingContext {
 
 const initLoadingContext = {
   loading: false,
-  setLoading: () => {},
+  setLoading: () => Object,
 };
 // create context
 const LoadingContext = createContext<ILoadingContext>(initLoadingContext);

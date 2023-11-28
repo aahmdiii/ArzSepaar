@@ -5,9 +5,11 @@ import {
   Question,
   QuestionIcon,
 } from '@checkout/app/modules/payment/core/styled';
-import { useState } from 'react';
-
-const FAQ = () => {
+import { FC, useState } from 'react';
+type Props = {
+  currency: string;
+};
+const FAQ:FC<Props> = ({currency}) => {
   // ---------------------------- variables --------------------------
   const [isOpen, setIsOpen] = useState<boolean>(false);
   return (
@@ -29,10 +31,12 @@ const FAQ = () => {
         </QuestionIcon>
       </Box>
       <Typography>
-        After sending USDT(Tron) , you should wait for 3 confirmations of the
+        {
+          ` After sending ${currency}, you should wait for 30 confirmations of the
         blockchain. On average, one confirmation takes 10-60 minutes. As soon as
         the confirmation is received, amount will be sent to you account within
-        30 minutes - 3 hours.
+        1 - 3 hours.`
+        }
       </Typography>
     </Question>
   );
