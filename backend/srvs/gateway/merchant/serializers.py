@@ -841,10 +841,10 @@ class SubscriptionCustomerSerializer(BaseSerializer):
         fields = [
             "id",
             "email",
-            "accepted",
+            "active",
         ]
         read_only_fields = [
-            "accepted",
+            "active",
         ]
 
 

@@ -419,7 +419,7 @@ class ConversionAdmin(admin.ModelAdmin):
         "destination_currency",
         "transfer_transaction",
         "fee",
-        "accepted_at",
+        "approved_at",
     )
     list_filter = ("currency", ("created_at", DateFieldListFilter))
     search_fields = ("id",)

@@ -222,7 +222,7 @@ class WithKYCPermission(BasePermission):
 
     def has_permission(self: Self, request: Request, view: APIView) -> bool:
         user: User = User.objects.get(id=request.user.id)
-        is_verified = user.kyc_accepted_at is not None
+        is_verified = user.kyc_approved_at is not None
         return is_verified
 
 

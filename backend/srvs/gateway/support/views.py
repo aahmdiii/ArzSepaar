@@ -60,10 +60,10 @@ from backend.srvs.gateway.core.serializers import (
     TransactionSerializer,
 )
 from backend.srvs.gateway.support.serializers import (
-    AcceptConversionSerializer,
-    AcceptWithdrawalSerializer,
     AffiliateStatsSerializer,
     AffiliateUserSerializer,
+    ApproveConversionSerializer,
+    ApproveWithdrawalSerializer,
     BuyNetworkSerializer,
     ConversionSerializer,
     CurrencySerializer,
@@ -300,14 +300,14 @@ class ShopIPViewSet(ModelViewSet):
         methods=["post"],
         detail=True,
         serializer_class=EmptySerializer,
-        url_path="accept",
+        url_path="approve",
     )
-    def accept(self: Self, request: Request, pk=None) -> Response:
+    def approve(self: Self, request: Request, pk=None) -> Response:
         _ = request
         del request
 
         shop_ip: ShopIP = self.get_object()
-        shop_ip.accept()
+        shop_ip.approve()
 
         serializer = self.serializer_class(instance=shop_ip)
         return Response(serializer.data)
@@ -316,14 +316,14 @@ class ShopIPViewSet(ModelViewSet):
         methods=["post"],
         detail=True,
         serializer_class=EmptySerializer,
-        url_path="reject",
+        url_path="disapprove",
     )
-    def reject(self: Self, request: Request, pk=None) -> Response:
+    def disapprove(self: Self, request: Request, pk=None) -> Response:
         _ = request
         del request
 
         shop_ip: ShopIP = self.get_object()
-        shop_ip.reject()
+        shop_ip.disapprove()
 
         serializer = self.serializer_class(instance=shop_ip)
         return Response(serializer.data)
@@ -347,14 +347,14 @@ class ShopWalletViewSet(ModelViewSet):
         methods=["post"],
         detail=True,
         serializer_class=EmptySerializer,
-        url_path="accept",
+        url_path="approve",
     )
-    def accept(self: Self, request: Request, pk=None) -> Response:
+    def approve(self: Self, request: Request, pk=None) -> Response:
         _ = request
         del request
 
         shop_wallet: ShopWallet = self.get_object()
-        shop_wallet.accept()
+        shop_wallet.approve()
 
         serializer = self.serializer_class(instance=shop_wallet)
         return Response(serializer.data)
@@ -363,14 +363,14 @@ class ShopWalletViewSet(ModelViewSet):
         methods=["post"],
         detail=True,
         serializer_class=EmptySerializer,
-        url_path="reject",
+        url_path="disapprove",
     )
-    def reject(self: Self, request: Request, pk=None) -> Response:
+    def disapprove(self: Self, request: Request, pk=None) -> Response:
         _ = request
         del request
 
         shop_wallet: ShopWallet = self.get_object()
-        shop_wallet.reject()
+        shop_wallet.disapprove()
 
         serializer = self.serializer_class(instance=shop_wallet)
         return Response(serializer.data)
@@ -646,15 +646,15 @@ class WithdrawalViewSet(ReadOnlyModelViewSet):
     @action(
         methods=["post"],
         detail=True,
-        serializer_class=AcceptWithdrawalSerializer,
+        serializer_class=ApproveWithdrawalSerializer,
         permission_classes=[
             IsAuthenticated,
             CustomDjangoModelPermission,
             AllowedIpList,
         ],
-        url_path="accept-withdraw",
+        url_path="approve",
     )
-    def accept_withdraw(self: Self, request: Request, pk=None) -> Response:
+    def approve(self: Self, request: Request, pk=None) -> Response:
         withdraw: Withdrawal = get_object_or_404(self.get_queryset(), pk=pk)
 
         if withdraw.type not in (
@@ -664,7 +664,7 @@ class WithdrawalViewSet(ReadOnlyModelViewSet):
         ):
             raise WithdrawalInvalidType
 
-        serializer = AcceptWithdrawalSerializer(data=request.data)
+        serializer = ApproveWithdrawalSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
 
@@ -754,20 +754,20 @@ class ConversionViewSet(ReadOnlyModelViewSet):
     @action(
         methods=["post"],
         detail=True,
-        serializer_class=AcceptConversionSerializer,
+        serializer_class=ApproveConversionSerializer,
         permission_classes=[
             IsAuthenticated,
             CustomDjangoModelPermission,
             AllowedIpList,
         ],
-        url_path="accept",
+        url_path="approve",
     )
-    def accept(self: Self, request: Request, pk=None) -> Response:
+    def approve(self: Self, request: Request, pk=None) -> Response:
         conversion = self.get_object()
         if conversion.type != Conversion.Type.MANUAL_CONVERT:
             raise ConversionInvalidType
 
-        serializer = AcceptConversionSerializer(data=request.data)
+        serializer = ApproveConversionSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
 

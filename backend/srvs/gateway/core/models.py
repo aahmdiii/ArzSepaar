@@ -74,7 +74,6 @@ from backend.clients.extractor import AsyncExtractorClient
 from backend.libs.livecoinwatch import LiveCoinWatchAdapter
 from backend.srvs.gateway.core.exceptions import (
     AlreadyApproved,
-    ConversionAlreadyAccepted,
     DisabledCoin,
     Disapproved,
     Duplicate,
@@ -321,8 +320,8 @@ class User(AbstractUser):
         NEW: str = "NEW"
         CREATED: str = "CREATED"
         PENDING: str = "PENDING"
-        ACCEPTED: str = "ACCEPTED"
-        REJECTED: str = "REJECTED"
+        APPROVED: str = "APPROVED"
+        DISAPPROVED: str = "DISAPPROVED"
 
     id: UUIDField[str] = UUIDField(
         primary_key=True,
@@ -365,11 +364,11 @@ class User(AbstractUser):
         null=True,
         blank=True,
     )
-    kyc_accepted_at: DateTimeField[datetime] = DateTimeField(
+    kyc_approved_at: DateTimeField[datetime] = DateTimeField(
         null=True,
         blank=True,
     )
-    kyc_rejected_at: DateTimeField[datetime] = DateTimeField(
+    kyc_disapproved_at: DateTimeField[datetime] = DateTimeField(
         null=True,
         blank=True,
     )
@@ -434,9 +433,9 @@ class User(AbstractUser):
                 self.kyc_pending_at = timezone.now()
             case "applicantReviewed" | "applicantWorkflowCompleted":
                 if details["reviewResult"] == "GREEN":
-                    self.kyc_accepted_at = timezone.now()
+                    self.kyc_approved_at = timezone.now()
                 else:
-                    self.kyc_rejected_at = timezone.now()
+                    self.kyc_disapproved_at = timezone.now()
         self.save()
         self.update_status()
         self.save()
@@ -446,10 +445,10 @@ class User(AbstractUser):
             self.status = self.Status.CREATED
         if self.kyc_pending_at:
             self.status = self.Status.PENDING
-        if self.kyc_accepted_at:
-            self.status = self.Status.ACCEPTED
-        if self.kyc_rejected_at:
-            self.status = self.Status.REJECTED
+        if self.kyc_approved_at:
+            self.status = self.Status.APPROVED
+        if self.kyc_disapproved_at:
+            self.status = self.Status.DISAPPROVED
 
     def verify_otp(self: Self, token):
         devices = self._get_otp_devices()
@@ -637,7 +636,7 @@ class Network(BaseAbstractModel):
                 amount=decimal.Decimal(amount * 10 ** self.native_coin.decimals),
                 address=self.bank_wallet,
                 user=user,
-                accepted_at=timezone.now(),
+                approved_at=timezone.now(),
                 type=Withdrawal.Type.BANK_WITHDRAWAL,
                 fee=0,
                 commission=0,
@@ -1423,11 +1422,11 @@ class ShopIP(BaseAbstractModel):
 
     ordering_fields = ["-created_at"]
 
-    def accept(self: Self):
+    def approve(self: Self):
         self.status = self.Status.ACTIVE
         self.save()
 
-    def reject(self: Self):
+    def disapprove(self: Self):
         self.status = self.Status.INACTIVE
         self.save()
 
@@ -1463,11 +1462,11 @@ class ShopWallet(BaseAbstractModel):
             )
         super().save(*args, **kwargs)
 
-    def accept(self: Self):
+    def approve(self: Self):
         self.status = self.Status.ACTIVE
         self.save()
 
-    def reject(self: Self):
+    def disapprove(self: Self):
         self.status = self.Status.INACTIVE
         self.save()
 
@@ -1740,7 +1739,7 @@ class SubscriptionCustomer(BaseAbstractModel):
         raise NotImplementedError
 
     @property
-    def accepted(self: Self):
+    def active(self: Self):
         end = timezone.now()
         start = end - timedelta(self.subscription.interval_day)
         payments = self.payments.filter(
@@ -2986,7 +2985,7 @@ class Conversion(TransactionRequest):
         null=True,
         blank=True,
     )
-    accepted_at: DateTimeField[datetime] = DateTimeField(
+    approved_at: DateTimeField[datetime] = DateTimeField(
         null=True,
         blank=True,
     )
@@ -3109,15 +3108,15 @@ class Conversion(TransactionRequest):
         return transaction
 
     def approve(self: Self, hot_wallet_address: str, hot_wallet_pk: str):
-        if self.accepted_at:
-            raise ConversionAlreadyAccepted
+        if self.approved_at:
+            raise AlreadyApproved
 
         network_client: AsyncBlockchainClient = (
             self.currency.network.async_blockchain_client
         )
 
         with db_transaction.atomic():
-            self.accepted_at = timezone.now()
+            self.approved_at = timezone.now()
             self.status = self.Status.PENDING
             self.save()
 

@@ -152,12 +152,6 @@ class UnderMinimumAcceptedAmount(APIException):
     default_code = "under_minimum"
 
 
-class ConversionAlreadyAccepted(APIException):
-    status_code = status.HTTP_400_BAD_REQUEST
-    default_detail = "convert request is currently being processed"
-    default_code = "conversion_already_accepted"
-
-
 class InvalidDecimals(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "invalid decimals"

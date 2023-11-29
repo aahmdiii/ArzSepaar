@@ -340,7 +340,7 @@ class SubscriptionCustomerSerializer(BaseSerializer):
         fields = [
             *BaseSerializer.Meta.fields,
             "email",
-            "accepted",
+            "active",
         ]
 
 
@@ -378,7 +378,7 @@ class ManualCollectPayment(Serializer):
     tx_hash: CharField = CharField(max_length=256, write_only=True)
 
 
-class AcceptConversionSerializer(Serializer):
+class ApproveConversionSerializer(Serializer):
     address: CharField = CharField(max_length=256, write_only=True)
     private_key: CharField = CharField(max_length=256, write_only=True)
 
@@ -422,7 +422,7 @@ class ManualWithdrawalSerializer(Serializer):
         ]
 
 
-class AcceptWithdrawalSerializer(Serializer):
+class ApproveWithdrawalSerializer(Serializer):
     address: CharField = CharField(max_length=256, write_only=True)
     private_key: CharField = CharField(max_length=256, write_only=True)
 
