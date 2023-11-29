@@ -53,7 +53,6 @@ class BaseShopCurrencySerializer(BaseSerializer):
             "active",
             "currency_popular",
             "currency_stable",
-
         ]
 
 
@@ -379,7 +378,16 @@ class SubscriptionCustomerGeneratePayment(BaseSerializer):
 class PaymentSerializer(BaseSerializer):
     reference: CharField = CharField()
     shop_name: CharField = CharField(
-        source="preliminary.shop.name",
+        source="preliminary_transaction.shop.name",
+        read_only=True,
+    )
+    shop_active: BooleanField = BooleanField(
+        source="preliminary_transaction.shop.active",
+        read_only=True,
+    )
+    shop_currencies = BaseShopCurrencySerializer(
+        source="preliminary_transaction.shop.shopcurrency_set",
+        many=True,
         read_only=True,
     )
     order_id: CharField = CharField()
@@ -403,6 +411,8 @@ class PaymentSerializer(BaseSerializer):
             "address",
             "reference",
             "shop_name",
+            "shop_active",
+            "shop_currencies",
             "order_id",
             "order_description",
             "status",
@@ -466,11 +476,11 @@ class SubscriptionCustomerSerializer(BaseSerializer):
         read_only=True,
     )
     shop_active: BooleanField = BooleanField(
-        source="shop.active",
+        source="subscription.shop.active",
         read_only=True,
     )
     shop_currencies = BaseShopCurrencySerializer(
-        source="shop.shopcurrency_set",
+        source="subscription.shop.shopcurrency_set",
         many=True,
         read_only=True,
     )
