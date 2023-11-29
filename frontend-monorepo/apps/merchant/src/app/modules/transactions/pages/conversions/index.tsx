@@ -38,8 +38,8 @@ const Conversions: FC = () => {
   const [isShowDatePickerAllTime, setShowDatePickerAllTime] = useState(true);
   const [fieldInput, setFieldInput] = useState({
     status: '',
-    currency__coin__name: '',
-    destination_currency__coin__name: '',
+    currency__name: '',
+    destination_currency__name: '',
     created_at__gt: '',
     created_at__lt: '',
   });
@@ -75,8 +75,8 @@ const Conversions: FC = () => {
     setShowDatePickerAllTime(true);
     setFieldInput({
       status: '',
-      destination_currency__coin__name: '',
-      currency__coin__name: '',
+      destination_currency__name: '',
+      currency__name: '',
       created_at__gt: '',
       created_at__lt: '',
     });
@@ -144,9 +144,9 @@ const Conversions: FC = () => {
           limit: 9999,
           offset: null,
           status: fieldInput.status,
-          currency__coin__name: fieldInput.currency__coin__name,
+          currency__coin__name: fieldInput.currency__name,
           destination_currency__coin__name:
-            fieldInput.destination_currency__coin__name,
+            fieldInput.destination_currency__name,
           created_at__gt: fieldInput.created_at__gt,
           created_at__lt: fieldInput.created_at__lt,
         },
@@ -168,9 +168,9 @@ const Conversions: FC = () => {
           limit: 9999,
           offset: null,
           status: fieldInput.status,
-          currency__coin__name: fieldInput.currency__coin__name,
+          currency__coin__name: fieldInput.currency__name,
           destination_currency__coin__name:
-            fieldInput.destination_currency__coin__name,
+            fieldInput.destination_currency__name,
           created_at__gt: fieldInput.created_at__gt,
           created_at__lt: fieldInput.created_at__lt,
         },
@@ -196,14 +196,10 @@ const Conversions: FC = () => {
     setShowDatePickerAllTime(false);
     setFieldInput((prevState) => ({
       ...prevState,
-      created_at__gt: moment
-      (datePickerState[0].startDate)
+      created_at__gt: moment(datePickerState[0].startDate)
         .startOf('day')
         .format(),
-      created_at__lt: moment
-      (datePickerState[0].endDate)
-        .endOf('day')
-        .format(),
+      created_at__lt: moment(datePickerState[0].endDate).endOf('day').format(),
     }));
     setIsDatePickerOpen(false);
   };
@@ -241,11 +237,11 @@ const Conversions: FC = () => {
             <GridSection>
               <ZionSelect
                 options={currencyList}
-                value={fieldInput.currency__coin__name}
+                value={fieldInput.currency__name}
                 callback={(e) =>
                   setFieldInput({
                     ...fieldInput,
-                    currency__coin__name: e as string,
+                    currency__name: e as string,
                   })
                 }
               />
@@ -253,11 +249,11 @@ const Conversions: FC = () => {
             <GridSection>
               <ZionSelect
                 options={currencyTo}
-                value={fieldInput.destination_currency__coin__name}
+                value={fieldInput.destination_currency__name}
                 callback={(e) =>
                   setFieldInput({
                     ...fieldInput,
-                    destination_currency__coin__name: e as string,
+                    destination_currency__name: e as string,
                   })
                 }
               />

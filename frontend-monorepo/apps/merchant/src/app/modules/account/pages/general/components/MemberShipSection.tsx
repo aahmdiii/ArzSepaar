@@ -1,9 +1,16 @@
-import {FC} from 'react';
-import {ZionBaseCard} from '@new-zion/theme-ui';
+import { FC } from 'react';
+import { ZionBaseCard } from '@new-zion/theme-ui';
 import MemberTeamTable from './MemberTeamTable';
-import {IMemberShipSection} from '@merchant/app/modules/account/core/model';
+import { IMemberShipSection } from '@merchant/app/modules/account/core/model';
 
-const MemberShipSection:FC<IMemberShipSection> = ({ memberList, isLoadingGetMemberList, count, onActionCreateMember, openEditModal }) => {
+const MemberShipSection: FC<IMemberShipSection> = ({
+  memberList,
+  isLoadingGetMemberList,
+  count,
+  onActionCreateMember,
+  openEditModal,
+  setId,
+}) => {
   return (
     <ZionBaseCard
       title="My Team"
@@ -12,9 +19,15 @@ const MemberShipSection:FC<IMemberShipSection> = ({ memberList, isLoadingGetMemb
       callBack={onActionCreateMember}
       isLine={true}
     >
-      <MemberTeamTable count={count} memberShipList={memberList} isLoading={isLoadingGetMemberList} openEditModal={openEditModal}/>
+      <MemberTeamTable
+        count={count}
+        memberShipList={memberList}
+        isLoading={isLoadingGetMemberList}
+        openEditModal={openEditModal}
+        setId={setId}
+      />
     </ZionBaseCard>
-  )
-}
+  );
+};
 
 export default MemberShipSection;

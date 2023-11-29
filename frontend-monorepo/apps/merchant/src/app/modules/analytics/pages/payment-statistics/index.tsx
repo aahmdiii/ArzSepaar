@@ -94,7 +94,8 @@ const PaymentStatistics: FC = () => {
   }
 
   chartList?.map((i) => TotalAmount(i));
-  const [ openModalDatePickerRange, setOpenModalDAtePrickerRange ] = useState(false);
+  const [openModalDatePickerRange, setOpenModalDAtePrickerRange] =
+    useState(false);
   const [datePickerField, setDatePickerField] = useState([
     {
       startDate: new Date(moment().startOf('month').toLocaleString()),
@@ -104,16 +105,10 @@ const PaymentStatistics: FC = () => {
   ]);
   const acceptedDatePicker = () => {
     setIsShowAllTime(false);
-    const start = moment
-    (datePickerField[0].startDate)
-      .startOf('day')
-      .format('YYYY-MM-DD')
+    const start = moment(datePickerField[0].startDate).startOf('day').format();
     setCreatedAtGt(start);
-    const end = moment
-    (datePickerField[0].endDate)
-      .endOf('day')
-      .format('YYYY-MM-DD')
-    setCreatedAtLt(end)
+    const end = moment(datePickerField[0].endDate).endOf('day').format();
+    setCreatedAtLt(end);
     setOpenModalDAtePrickerRange(false);
   };
 

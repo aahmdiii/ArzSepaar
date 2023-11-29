@@ -265,7 +265,7 @@
     },
     "payments": {
       "title": "Payment settings",
-      "description": "Here you can choose what types of notifications you'd like to receive. ",
+      "description": "Here you can choose what types of notifications you'd like to receive.",
       "moreDescription": "How to set up payment settings?",
       "paymentMarkup": "Payment markup",
       "paymentMarkupDescription": "The amount can be from 0% to 10%. Put in the percentage including up to 2 decimal places.",
@@ -313,6 +313,7 @@
     "shops": {
       "description": "Here you can control your existing shops. Choose the one which gonna be opened by default when you login into your account, make them inactive if you're no more using some of your shops or create new ones.",
       "addNewShop": "Add new Shop",
+      "editNewShop": "Edit new Shop",
       "active": "Active",
       "default": "Default",
       "descriptionModal": "New shop will be added to your account",

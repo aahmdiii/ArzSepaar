@@ -40,8 +40,13 @@ const DrawerInvoiceLink: FC<IDrawerInvoiceLink> = ({
               >
                 {item}
               </Typography>
-              <Typography sx={{ wordWrap: 'break-word' }}>
-                {invoiceList[item] ? showItemsModal(invoiceList, item) : '-'}
+              <Typography
+                sx={{ wordWrap: 'break-word' }}
+                variant="xxSmallSemiBold"
+              >
+                {invoiceList[item] !== null
+                  ? showItemsModal(invoiceList, item)
+                  : '-'}
               </Typography>
             </Box>
           ))}

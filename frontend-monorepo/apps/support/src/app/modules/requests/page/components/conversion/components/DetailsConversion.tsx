@@ -126,7 +126,7 @@ const DetailsConversion = () => {
             size="small"
             onClick={() => setIsOpen(true)}
           >
-            Accept
+            Approve
           </Button>
         </Box>
       </ZionBaseCard>

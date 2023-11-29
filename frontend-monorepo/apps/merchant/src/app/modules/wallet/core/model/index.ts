@@ -13,6 +13,7 @@ export interface IConversionData {
   destination_currency: {
     name: string;
     price: string;
+    fee: string;
   };
   amount: number;
   currency: {

@@ -67,8 +67,8 @@ const TableConversions: FC<ITableConversionsProps> = ({
                     <img
                       src={iconStatus[row.status.toLowerCase()]}
                       alt=""
-                      width="25px"
-                      height="25px"
+                      width="18px"
+                      height="18px"
                     />
                   ) : (
                     row.status

@@ -1,37 +1,50 @@
-import React, {FC, useEffect, useState} from 'react';
-import {ZionBaseCard} from '@new-zion/theme-ui';
+import React, { FC, useEffect, useState } from 'react';
+import { ZionBaseCard } from '@new-zion/theme-ui';
 import TableSection from '@merchant/app/modules/invoice/pages/donation/components/TableSection';
-import {useShopContext} from '@merchant/core/context/ShopProvider';
-import {useMutation} from '@tanstack/react-query';
-import {donationLink} from '../../core/service';
-import {IListDonationLink} from '../../core/model';
+import { useShopContext } from '@merchant/core/context/ShopProvider';
+import { useMutation } from '@tanstack/react-query';
+import { donationLink } from '../../core/service';
+import { IListDonationLink } from '../../core/model';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
-import {ZionColor} from '@mui/material/styles/createPalette';
-import {useTranslation} from 'react-i18next';
+import { ZionColor } from '@mui/material/styles/createPalette';
+import { useTranslation } from 'react-i18next';
 import DonationModal from '@merchant/app/modules/invoice/pages/donation/components/DonationModal';
-import {FormControlLabelPaymentTab, RadioButton} from '@merchant/app/modules/settings/pages/payments/core/style';
+import {
+  FormControlLabelPaymentTab,
+  RadioButton,
+} from '@merchant/app/modules/settings/pages/payments/core/style';
 import RadioGroup from '@mui/material/RadioGroup';
 import Radio from '@mui/material/Radio';
-import {toast} from 'react-toastify';
-import {IEditDonationResponseItem} from '@merchant/app/modules/account/core/model';
+import { toast } from 'react-toastify';
+import { IEditDonationResponseItem } from '@merchant/app/modules/account/core/model';
 
 export interface IRadioDonation {
-  callbackDonation: (event: number) => void,
-  title: string,
-  value: number
+  callbackDonation: (event: number) => void;
+  title: string;
+  value: number;
 }
 
-export const RadioDonation:FC<IRadioDonation> = ({ callbackDonation, title, value }) => {
+export const RadioDonation: FC<IRadioDonation> = ({
+  callbackDonation,
+  title,
+  value,
+}) => {
   return (
-    <Box display="flex" alignItems="center" justifyContent="space-between" pr={6} mt={2}>
+    <Box
+      display="flex"
+      alignItems="center"
+      justifyContent="space-between"
+      pr={6}
+      mt={2}
+    >
       <Box>
         <Typography
           variant="smallMedium"
           color={(theme) =>
             (theme.palette.primary as ZionColor)['contrastText']
           }
-          sx={{opacity: '0.6'}}
+          sx={{ opacity: '0.6' }}
         >
           {title}
         </Typography>
@@ -41,7 +54,7 @@ export const RadioDonation:FC<IRadioDonation> = ({ callbackDonation, title, valu
           value={value}
           onChange={(event) => callbackDonation(Number(event.target.value))}
         >
-          <Box display="flex" justifyContent="space-between" >
+          <Box display="flex" justifyContent="space-between">
             <FormControlLabelPaymentTab
               value={1}
               control={<Radio checked={value === 1} />}
@@ -61,126 +74,149 @@ export const RadioDonation:FC<IRadioDonation> = ({ callbackDonation, title, valu
         </RadioGroup>
       </Box>
     </Box>
-  )
-}
+  );
+};
 
 const DonationLink = () => {
-  const {currentShop} = useShopContext();
-  const [donationLinkList, setDonationLinkList] = useState<IListDonationLink[]>();
-  const {mutate: getDonationLink, data, isLoading} =
-    useMutation(donationLink.useDonationLink);
-  const { mutate: createDonation } = useMutation(donationLink.useCreateDonationLink);
+  const { currentShop } = useShopContext();
+  const [donationLinkList, setDonationLinkList] =
+    useState<IListDonationLink[]>();
+  const {
+    mutate: getDonationLink,
+    data,
+    isLoading,
+  } = useMutation(donationLink.useDonationLink);
+  const { mutate: createDonation } = useMutation(
+    donationLink.useCreateDonationLink
+  );
   useEffect(() => {
-    getDonationLink({id: currentShop?.id, params: {}}, {
-      onSuccess: ({data}) => {
-        setDonationLinkList(data?.results);
+    getDonationLink(
+      { id: currentShop?.id, params: {} },
+      {
+        onSuccess: ({ data }) => {
+          setDonationLinkList(data?.results);
+        },
       }
-    })
+    );
   }, []);
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const [openModalCreate, setOpenModalCreate] = useState(false);
-  const [ createField, setCreateField ] = useState({
+  const [createField, setCreateField] = useState({
     slug: '',
     email: 1,
     phoneNumber: 1,
     name: 1,
-    socialLink: 1
+    socialLink: 1,
   });
-  const [ editMode, setEditMode ] = useState(false);
+  const [editMode, setEditMode] = useState(false);
 
   const createDonationLink = () => {
-    createDonation({
-      shopId: currentShop?.id,
-      payload: {
-        slug: createField.slug,
-        require_email: createField.email === 3,
-        show_email: createField.email !== 1,
-        require_phone: createField.phoneNumber === 3,
-        show_phone: createField.phoneNumber !== 1,
-        require_name: createField.name === 3,
-        show_name: createField.name !== 1,
-        require_social_link: createField.socialLink === 3,
-        show_social_link: createField.socialLink !== 1
+    createDonation(
+      {
+        shopId: currentShop?.id,
+        payload: {
+          slug: createField.slug,
+          require_email: createField.email === 3,
+          show_email: createField.email !== 1,
+          require_phone: createField.phoneNumber === 3,
+          show_phone: createField.phoneNumber !== 1,
+          require_name: createField.name === 3,
+          show_name: createField.name !== 1,
+          require_social_link: createField.socialLink === 3,
+          show_social_link: createField.socialLink !== 1,
+        },
+      },
+      {
+        onSuccess: ({ data }) => {
+          toast.success('Success new donation');
+          getDonationLink(
+            { id: currentShop?.id, params: {} },
+            {
+              onSuccess: ({ data }) => {
+                setDonationLinkList(data?.results);
+                setCreateField({
+                  slug: '',
+                  email: 1,
+                  phoneNumber: 1,
+                  name: 1,
+                  socialLink: 1,
+                });
+              },
+            }
+          );
+          setOpenModalCreate(false);
+        },
       }
-    }, {
-      onSuccess: ({ data }) => {
-        toast.success('Success new donation');
-        getDonationLink({id: currentShop?.id, params: {}}, {
-          onSuccess: ({data}) => {
-            setDonationLinkList(data?.results);
-            setCreateField({
-              slug: '',
-              email: 1,
-              phoneNumber: 1,
-              name: 1,
-              socialLink: 1
-            })
-          }
-        })
-        setOpenModalCreate(false)
-      }
-    })
-  }
+    );
+  };
 
-  const [ donationItem, setDonationItem ] = useState<IEditDonationResponseItem>();
+  const [donationItem, setDonationItem] = useState<IEditDonationResponseItem>();
 
-  const checkValue = (required:boolean, show: boolean):number => {
-    if (required && show) return 3
-    else if(show) {
-      return 2
+  const checkValue = (required: boolean, show: boolean): number => {
+    if (required && show) return 3;
+    else if (show) {
+      return 2;
     }
     return 1;
-  }
-  const fillDonationLink = (event:any) => {
+  };
+  const fillDonationLink = (event: any) => {
     setDonationItem(event);
     setEditMode(true);
     setOpenModalCreate(true);
-    setCreateField(prevState => ({
+    setCreateField((prevState) => ({
       slug: event.slug,
       email: checkValue(event.require_email, event.show_email),
       socialLink: checkValue(event.require_social_link, event.show_social_link),
       name: checkValue(event.require_name, event.show_name),
       phoneNumber: checkValue(event.require_phone, event.show_phone),
-    }))
-  }
-  const { mutate: updateDonation } = useMutation(donationLink.useUpdateDonationLink);
+    }));
+  };
+  const { mutate: updateDonation } = useMutation(
+    donationLink.useUpdateDonationLink
+  );
   const editDonation = () => {
     setOpenModalCreate(true);
     setEditMode(true);
     setEditMode(true);
-    updateDonation({
-      shopId: currentShop?.id as string,
-      donationId: donationItem?.id as string,
-      payload: {
-        slug: createField.slug,
-        require_email: createField.email === 3,
-        show_email: createField.email !== 1,
-        require_phone: createField.phoneNumber === 3,
-        show_phone: createField.phoneNumber !== 1,
-        require_name: createField.name === 3,
-        show_name: createField.name !== 1,
-        require_social_link: createField.socialLink === 3,
-        show_social_link: createField.socialLink !== 1
+    updateDonation(
+      {
+        shopId: currentShop?.id as string,
+        donationId: donationItem?.id as string,
+        payload: {
+          slug: createField.slug,
+          require_email: createField.email === 3,
+          show_email: createField.email !== 1,
+          require_phone: createField.phoneNumber === 3,
+          show_phone: createField.phoneNumber !== 1,
+          require_name: createField.name === 3,
+          show_name: createField.name !== 1,
+          require_social_link: createField.socialLink === 3,
+          show_social_link: createField.socialLink !== 1,
+        },
       },
-    }, {
-      onSuccess: ({data}) => {
-        toast.success('Edit donation is success');
-        setOpenModalCreate(false);
-        getDonationLink({id: currentShop?.id, params: {}}, {
-          onSuccess: ({data}) => {
-            setDonationLinkList(data?.results);
-            setCreateField({
-              slug: '',
-              email: 1,
-              phoneNumber: 1,
-              name: 1,
-              socialLink: 1
-            })
-          }
-        })
+      {
+        onSuccess: ({ data }) => {
+          toast.success('Edit donation is success');
+          setOpenModalCreate(false);
+          getDonationLink(
+            { id: currentShop?.id, params: {} },
+            {
+              onSuccess: ({ data }) => {
+                setDonationLinkList(data?.results);
+                setCreateField({
+                  slug: '',
+                  email: 1,
+                  phoneNumber: 1,
+                  name: 1,
+                  socialLink: 1,
+                });
+              },
+            }
+          );
+        },
       }
-    })
-  }
+    );
+  };
 
   return (
     <>
@@ -197,8 +233,8 @@ const DonationLink = () => {
             email: 1,
             phoneNumber: 1,
             name: 1,
-            socialLink: 1
-          })
+            socialLink: 1,
+          });
         }}
       >
         <TableSection
@@ -207,29 +243,26 @@ const DonationLink = () => {
             fillDonationLink(event);
           }}
         />
-        {
-          data?.data.count === 0 && !isLoading && (
-            <Box
-              textAlign="left"
-              padding="0 0 20px 20px"
+        {data?.data.count === 0 && !isLoading && (
+          <Box textAlign="left" padding="0 0 20px 20px">
+            <Typography
+              variant="xMedium"
+              color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
             >
-              <Typography
-                variant="xMedium"
-                color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
-              >
-                {t('global.NoDataYet')}
-              </Typography>
-            </Box>
-          )
-        }
+              {t('global.NoDataYet')}
+            </Typography>
+          </Box>
+        )}
       </ZionBaseCard>
       <DonationModal
-        titleModal="New Donation Link"
+        titleModal={editMode ? 'Edit Donation Link' : 'New Donation Link'}
         descriptionModal="Here you can create your donation link so users can send you money"
-        setSlug={(event) => setCreateField(prevState => ({
-          ...prevState,
-          slug: event
-        }))}
+        setSlug={(event) =>
+          setCreateField((prevState) => ({
+            ...prevState,
+            slug: event,
+          }))
+        }
         isOpenModal={openModalCreate}
         setIsOpenModal={setOpenModalCreate}
         cancelCallback={() => console.log('cancel call back')}
@@ -240,38 +273,46 @@ const DonationLink = () => {
         <RadioDonation
           value={createField.email}
           title="Email"
-          callbackDonation={(event) => setCreateField((prevState) => ({
-            ...prevState,
-            email: event
-          }))}
+          callbackDonation={(event) =>
+            setCreateField((prevState) => ({
+              ...prevState,
+              email: event,
+            }))
+          }
         />
         <RadioDonation
           value={createField.phoneNumber}
           title="Phone number"
-          callbackDonation={(event) => setCreateField((prevState) => ({
-            ...prevState,
-            phoneNumber: event,
-          }))}
+          callbackDonation={(event) =>
+            setCreateField((prevState) => ({
+              ...prevState,
+              phoneNumber: event,
+            }))
+          }
         />
         <RadioDonation
           value={createField.name}
           title="Name"
-          callbackDonation={(event) => setCreateField(prevState => ({
-            ...prevState,
-            name: event
-          }))}
+          callbackDonation={(event) =>
+            setCreateField((prevState) => ({
+              ...prevState,
+              name: event,
+            }))
+          }
         />
         <RadioDonation
           value={createField.socialLink}
           title="Social Link"
-          callbackDonation={(event) => setCreateField((prevState) => ({
-            ...prevState,
-            socialLink: event
-          }))}
+          callbackDonation={(event) =>
+            setCreateField((prevState) => ({
+              ...prevState,
+              socialLink: event,
+            }))
+          }
         />
       </DonationModal>
     </>
-  )
-}
+  );
+};
 
 export default DonationLink;

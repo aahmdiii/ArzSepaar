@@ -38,7 +38,7 @@ const TablePosTerminal: FC<ITablePosTerminal> = ({
               <Box display="flex" alignItems="center">
                 <Typography
                   whiteSpace="nowrap"
-                  sx={{ cursor: 'default' }}
+                  sx={{ cursor: 'pointer' }}
                   variant="xxSmallMedium"
                 >
                   https://zion.ae/pos-terminal/
@@ -74,7 +74,7 @@ const TablePosTerminal: FC<ITablePosTerminal> = ({
           </TableRow>
         ))
       ) : (
-        <TableRowsLoader rowsNum={10} column={3} />
+        <TableRowsLoader rowsNum={10} column={2} />
       )}
     </TableList>
   );

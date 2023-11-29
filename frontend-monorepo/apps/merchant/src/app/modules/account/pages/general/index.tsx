@@ -1,39 +1,56 @@
-import React, {FC, useEffect, useState} from 'react';
-import {ZionBaseCard, ZionSelect} from '@new-zion/theme-ui';
+import React, { FC, useEffect, useState } from 'react';
+import { ZionBaseCard, ZionSelect } from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import InformationCard from '@merchant/app/modules/account/pages/general/components/InformationCard';
 import { useTranslation } from 'react-i18next';
 import { accountService } from '@merchant/app/modules/account/core/service';
 import { useMutation } from '@tanstack/react-query';
 import MemberShipSection from '@merchant/app/modules/account/pages/general/components/MemberShipSection';
-import {useShopContext} from '@merchant/core/context/ShopProvider';
+import { useShopContext } from '@merchant/core/context/ShopProvider';
 import ModalMember from '@merchant/app/modules/account/pages/general/components/ModalMember';
 import Typography from '@mui/material/Typography';
-import {optionMemberShipSelect} from '@merchant/app/modules/account/core/constant';
-import {ZionColor} from '@mui/material/styles/createPalette';
-import {toast} from 'react-toastify';
-import {IMemberShipItem, IMemberShipSelect} from '@merchant/app/modules/account/core/model';
+import { optionMemberShipSelect } from '@merchant/app/modules/account/core/constant';
+import { ZionColor } from '@mui/material/styles/createPalette';
+import { toast } from 'react-toastify';
+import {
+  IMemberShipItem,
+  IMemberShipSelect,
+} from '@merchant/app/modules/account/core/model';
 
-export const MemberShipSelect:FC<IMemberShipSelect> = ({valueMemberSelect, callbackMember, titleMemberSelect}) => {
+export const MemberShipSelect: FC<IMemberShipSelect> = ({
+  valueMemberSelect,
+  callbackMember,
+  titleMemberSelect,
+}) => {
   return (
-    <Box display="flex" alignItems="center" justifyContent="space-between" pr={6} mt={2}>
+    <Box
+      display="flex"
+      alignItems="center"
+      justifyContent="space-between"
+      pr={6}
+      mt={2}
+    >
       <Box>
         <Typography
           variant="smallMedium"
           color={(theme) =>
             (theme.palette.primary as ZionColor)['contrastText']
           }
-          sx={{opacity: '0.6'}}
+          sx={{ opacity: '0.6' }}
         >
           {titleMemberSelect}
         </Typography>
       </Box>
       <Box width="60%">
-        <ZionSelect options={optionMemberShipSelect} value={valueMemberSelect} callback={(event) => callbackMember(event as string)} />
+        <ZionSelect
+          options={optionMemberShipSelect}
+          value={valueMemberSelect}
+          callback={(event) => callbackMember(event as string)}
+        />
       </Box>
     </Box>
-  )
-}
+  );
+};
 
 const SecurityGeneral: FC = () => {
   const { t } = useTranslation();
@@ -43,14 +60,10 @@ const SecurityGeneral: FC = () => {
   const {
     mutate: getMemberList,
     data: memberList,
-    isLoading: loadingGetLoading
-  } = useMutation(
-    accountService.useGetMembers
-  );  const {
-    mutate: createMember,
-  } = useMutation(
-    accountService.useCreateMember
-  );
+    isLoading: loadingGetLoading,
+  } = useMutation(accountService.useGetMembers);
+  const { mutate: createMember } = useMutation(accountService.useCreateMember);
+  const { mutate: deleteMember } = useMutation(accountService.useDeleteMember);
   const [openModal, setOpenModal] = useState(false);
   const { currentShop } = useShopContext();
 
@@ -58,7 +71,7 @@ const SecurityGeneral: FC = () => {
     getProfile();
     getMemberList({
       shopId: currentShop?.id,
-      payload: {}
+      payload: {},
     });
   }, []);
 
@@ -68,35 +81,56 @@ const SecurityGeneral: FC = () => {
     payments: 'DISABLED',
     api_keys: 'DISABLED',
     balances: 'DISABLED',
-    shop_settings: 'DISABLED'
-  })
+    shop_settings: 'DISABLED',
+  });
   const createNewMember = () => {
-    createMember({
-      shopId: currentShop?.id,
-      payload: memberField
-    }, {
-      onSuccess: ({data}) => {
-        toast.success('Success create new member');
-        getMemberList({
-          shopId: currentShop?.id,
-          payload: {}
-        });
-        setOpenModal(false);
-        setMemberField({
-          user: '',
-          invoices: 'DISABLED',
-          payments: 'DISABLED',
-          api_keys: 'DISABLED',
-          balances: 'DISABLED',
-          shop_settings: 'DISABLED'
-        });
+    createMember(
+      {
+        shopId: currentShop?.id,
+        payload: memberField,
+      },
+      {
+        onSuccess: ({ data }) => {
+          toast.success('Success create new member');
+          getMemberList({
+            shopId: currentShop?.id,
+            payload: {},
+          });
+          setOpenModal(false);
+          setMemberField({
+            user: '',
+            invoices: 'DISABLED',
+            payments: 'DISABLED',
+            api_keys: 'DISABLED',
+            balances: 'DISABLED',
+            shop_settings: 'DISABLED',
+          });
+        },
       }
-    })
-  }
+    );
+  };
 
-  const [ isEditMode, setIsEditMode ] = useState<boolean>(false);
+  const [idMember, setId] = useState();
 
-  const editUser = (event:IMemberShipItem) => {
+  const DeleteMember = () => {
+    deleteMember(
+      { params: { shopId: currentShop?.id, id: idMember } },
+      {
+        onSuccess: ({ data }) => {
+          toast.success('Success delete member');
+          setOpenModal(false);
+          getMemberList({
+            shopId: currentShop?.id,
+            payload: {},
+          });
+        },
+      }
+    );
+  };
+
+  const [isEditMode, setIsEditMode] = useState<boolean>(false);
+
+  const editUser = (event: IMemberShipItem) => {
     setIsEditMode(true);
     setOpenModal(true);
     setMemberField({
@@ -105,9 +139,9 @@ const SecurityGeneral: FC = () => {
       balances: event.balances,
       api_keys: event.api_keys,
       payments: event.payments,
-      invoices: event.invoices
-    })
-  }
+      invoices: event.invoices,
+    });
+  };
 
   useEffect(() => {
     if (!isEditMode)
@@ -117,8 +151,8 @@ const SecurityGeneral: FC = () => {
         payments: 'DISABLED',
         api_keys: 'DISABLED',
         balances: 'DISABLED',
-        shop_settings: 'DISABLED'
-      })
+        shop_settings: 'DISABLED',
+      });
   }, [isEditMode]);
 
   return (
@@ -154,22 +188,25 @@ const SecurityGeneral: FC = () => {
           openEditModal={(event) => editUser(event)}
           onActionCreateMember={() => {
             setOpenModal(true);
-            setIsEditMode(false)
+            setIsEditMode(false);
           }}
           memberList={memberList?.data.results}
           isLoadingGetMemberList={loadingGetLoading}
           count={memberList?.data.count}
+          setId={setId}
         />
       </Box>
       <ModalMember
-        setEmailUpdate={(event) => setMemberField(prevState => ({
-          ...prevState,
-          user: event
-        }))}
+        setEmailUpdate={(event) =>
+          setMemberField((prevState) => ({
+            ...prevState,
+            user: event,
+          }))
+        }
         emailValue={memberField.user}
         isEditMode={isEditMode}
-        deleteUserCallback={() => console.log('Edit')}
-        title="New team Member"
+        deleteUserCallback={DeleteMember}
+        title={isEditMode ? 'Edit team Member' : 'Add team Member'}
         setIsOpen={setOpenModal}
         isOpen={openModal}
         submitModalTitle={isEditMode ? 'Save Changes' : 'Invite User'}
@@ -178,43 +215,54 @@ const SecurityGeneral: FC = () => {
       >
         <MemberShipSelect
           valueMemberSelect={memberField.invoices}
-          callbackMember={(value) => setMemberField(prevState => ({
-            ...prevState,
-            invoices: value
-          }))}
+          callbackMember={(value) =>
+            setMemberField((prevState) => ({
+              ...prevState,
+              invoices: value,
+            }))
+          }
           titleMemberSelect="Invoice"
         />
         <MemberShipSelect
           valueMemberSelect={memberField.payments}
-          callbackMember={(value) => setMemberField(prevState => ({
-            ...prevState,
-            payments: value
-          }))}
+          callbackMember={(value) =>
+            setMemberField((prevState) => ({
+              ...prevState,
+              payments: value,
+            }))
+          }
           titleMemberSelect="Payments"
         />
         <MemberShipSelect
           valueMemberSelect={memberField.api_keys}
-          callbackMember={(value) => setMemberField(prevState => ({
-            ...prevState,
-            api_keys: value
-          }))}
+          callbackMember={(value) =>
+            setMemberField((prevState) => ({
+              ...prevState,
+              api_keys: value,
+            }))
+          }
           titleMemberSelect="API keys"
         />
         <MemberShipSelect
           valueMemberSelect={memberField.balances}
-          callbackMember={(value) => setMemberField(prevState => ({
-            ...prevState,
-            balances: value
-          }))}
+          callbackMember={(value) =>
+            setMemberField((prevState) => ({
+              ...prevState,
+              balances: value,
+            }))
+          }
           titleMemberSelect="Balances"
         />
         <MemberShipSelect
           valueMemberSelect={memberField.shop_settings}
-          callbackMember={(value) => setMemberField(prevState => ({
-            ...prevState,
-            shop_settings: value
-          }))}
-          titleMemberSelect="Shop settings" />
+          callbackMember={(value) =>
+            setMemberField((prevState) => ({
+              ...prevState,
+              shop_settings: value,
+            }))
+          }
+          titleMemberSelect="Shop settings"
+        />
       </ModalMember>
     </>
   );

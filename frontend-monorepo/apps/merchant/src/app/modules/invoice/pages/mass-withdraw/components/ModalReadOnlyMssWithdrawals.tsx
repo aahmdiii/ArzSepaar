@@ -64,7 +64,7 @@ const ModalReadOnlyMassWithdrawal: FC<IModalReadOnlyMathWithdrawal> = ({
                 title[item] === 'Created at'
               ) {
                 if (val !== false && val !== undefined) {
-                  val = moment.utc(val).format('D MMM YYYY, hh:mma');
+                  val = moment(val).format('D MMM YYYY, hh:mma');
                 }
               }
               return (

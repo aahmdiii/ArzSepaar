@@ -283,8 +283,7 @@ const Withdrawal: FC = () => {
                   {t('wallet.networkFee')}: &nbsp;
                   {withdrawData.currency.fee}
                   &nbsp;
-                  {withdrawData.currency.name}( &nbsp;
-                  {price}$ )
+                  {withdrawData.currency.name} ({price}$)
                 </Typography>
               ) : (
                 <Skeleton variant="text" animation="wave" />
@@ -334,8 +333,7 @@ const Withdrawal: FC = () => {
               {t('wallet.networkFee')}: &nbsp;
               {withdrawData.currency.fee}
               &nbsp;
-              {withdrawData.currency.name}( &nbsp;
-              {price}$ )
+              {withdrawData.currency.name} ({price}$)
             </Typography>
           ) : (
             <Skeleton variant="text" animation="wave" />
@@ -356,12 +354,16 @@ const Withdrawal: FC = () => {
             >
               {ValidatePrice(withdrawData.amount - withdrawData.currency.fee)}
               &nbsp;
-              {withdrawData.currency.name}(
+              {withdrawData.currency.name} (
               {ValidatePrice(
-                (withdrawData.amount - withdrawData.currency.fee) *
-                  withdrawData.currency.price
+                Number(
+                  (
+                    (withdrawData.amount - withdrawData.currency.fee) *
+                    withdrawData.currency.price
+                  ).toFixed(6)
+                )
               )}
-              $ )
+              $)
             </Typography>
           ) : (
             <Skeleton variant="text" animation="wave" />

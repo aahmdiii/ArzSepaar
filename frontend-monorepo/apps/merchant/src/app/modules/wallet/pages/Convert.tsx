@@ -39,11 +39,9 @@ const Convert = () => {
 
   const [conversionData, setConversionData] = useState<IConversionData>({
     amount: 0,
-    destination_currency: { name: '', price: '' },
+    destination_currency: { name: '', price: '', fee: '' },
     currency: { name: '', fee: 0, price: 0 },
   });
-
-  console.log(conversionData);
   const generateConversion = () => {
     postGenerateConversion(
       {
@@ -121,12 +119,12 @@ const Convert = () => {
     }
   }, [conversionData.currency]);
 
-  console.log(
-    (conversionData.currency.price /
-      Number(conversionData.destination_currency.price)) *
-      conversionData.amount -
-      (price ?? 0)
-  );
+  const amountDestination =
+    (conversionData.amount - conversionData.currency.fee) *
+      (conversionData.currency.price /
+        Number(conversionData.destination_currency.price)) -
+    Number(conversionData.destination_currency.fee);
+
   return (
     <Box>
       <Box display="flex" alignItems="center" marginBottom="15px">
@@ -321,8 +319,7 @@ const Convert = () => {
               {t('wallet.networkFee')}: &nbsp;
               {conversionData.currency.fee}
               &nbsp;
-              {conversionData.currency.name}( &nbsp;
-              {price}$ )
+              {conversionData.currency.name} ({price}$)
             </Typography>
           ) : (
             <Skeleton variant="text" animation="wave" />
@@ -341,21 +338,18 @@ const Convert = () => {
               marginTop="5px"
               sx={{ lineBreak: 'anywhere' }}
             >
-              {ValidatePrice(
-                (conversionData.currency.price /
-                  Number(conversionData.destination_currency.price)) *
-                  conversionData.amount -
-                  (price ?? 0)
-              )}
+              {ValidatePrice(Number(amountDestination.toFixed(6)))}
               &nbsp;
-              {conversionData.destination_currency.name}(
+              {conversionData.destination_currency.name} (
               {ValidatePrice(
-                (Number(conversionData.currency.price) /
-                  Number(conversionData.destination_currency.price)) *
-                  Number(conversionData.amount) -
-                  (price ?? 0)
+                Number(
+                  (
+                    amountDestination *
+                    Number(conversionData.destination_currency.price)
+                  ).toFixed(6)
+                )
               )}
-              $ )
+              $)
             </Typography>
           ) : (
             <Skeleton variant="text" animation="wave" />

@@ -231,7 +231,9 @@ const ReferralTable: FC = () => {
                 </TableCell>
                 <TableCell align="center">{row.transaction_count}</TableCell>
                 <TableCell align="center">
-                  <Typography>{row.total_amount}</Typography>
+                  <Typography variant="xxSmallMedium">
+                    {row.total_amount}
+                  </Typography>
                 </TableCell>
               </TableRow>
             ))

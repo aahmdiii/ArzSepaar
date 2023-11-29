@@ -29,7 +29,7 @@ const TooltipNetwork: FC<IToolTip> = ({ data, index }) => {
             ml="10px"
             mt="5px"
           >
-            {`${data[index]?.currency_name} (${data[index]?.currency_name})`}
+            {`${data[index]?.currency_name}`}
           </Typography>
         </Box>
       </Box>

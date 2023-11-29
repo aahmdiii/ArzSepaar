@@ -43,7 +43,7 @@ const Income: FC = () => {
     created_at__gt: '',
     created_at__lt: '',
   });
-  const [isShowAllTime, setIsShowAllTime] = useState(true)
+  const [isShowAllTime, setIsShowAllTime] = useState(true);
   const [totalCount, setTotalCount] = useState(0);
   const { t } = useTranslation();
   const [incomesData, setIncomesData] = useState<IIncomes[] | undefined>();
@@ -134,7 +134,7 @@ const Income: FC = () => {
   };
 
   const closeFilter = () => {
-    setIsShowAllTime(true)
+    setIsShowAllTime(true);
     setInputValues({
       reference__icontains: '',
       email__icontains: '',
@@ -216,12 +216,10 @@ const Income: FC = () => {
     setIsShowAllTime(false);
     setInputValues((prevState) => ({
       ...prevState,
-      created_at__gt: moment
-      (datePickerState[0].startDate)
+      created_at__gt: moment(datePickerState[0].startDate)
         .startOf('day')
         .format('YYYY-MM-DD'),
-      created_at__lt: moment
-      (datePickerState[0].endDate)
+      created_at__lt: moment(datePickerState[0].endDate)
         .endOf('day')
         .format('YYYY-MM-DD'),
     }));
@@ -310,7 +308,9 @@ const Income: FC = () => {
                   </Box>
                 </TableCell>
                 <TableCell align="center">
-                  <Typography>{validateString(row.email)}</Typography>
+                  <Typography variant="xxSmallMedium">
+                    {validateString(row.email)}
+                  </Typography>
                 </TableCell>
               </TableRow>
             ))

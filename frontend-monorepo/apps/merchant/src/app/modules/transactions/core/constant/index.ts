@@ -75,20 +75,20 @@ export const conversionsTransactionStatus = [
     value: '',
   },
   {
-    label: 'Accepting',
-    value: '1',
+    label: 'Approving',
+    value: 'APPROVING',
   },
   {
     label: 'Pending',
-    value: '2',
+    value: 'PENDING',
   },
   {
-    label: 'Confirming',
-    value: '3',
+    label: 'Disapproved',
+    value: 'DISAPPROVED',
   },
   {
     label: 'Completed',
-    value: '5',
+    value: 'COMPLETED',
   },
 ];
 
@@ -104,17 +104,6 @@ export const paymentsTransactionsFixedRate = [
   {
     label: 'False',
     value: 'false',
-  },
-];
-
-export const paymentsTransactionsCurrency = [
-  {
-    label: 'BTC',
-    value: '1',
-  },
-  {
-    label: 'TRX',
-    value: '2',
   },
 ];
 
@@ -273,8 +262,8 @@ export const withdrawalsListHeaderTableMobile: IHeaderCell[] = [
 export const fieldOrderTransactionModal = [
   'reference',
   'status',
-  'invoice_order_id',
-  'invoice_description',
+  'order_id',
+  'order_description',
   'fee',
   'commission',
   'amount',
@@ -304,8 +293,8 @@ export const titlesOrderTransactionModal: ITitlesOrderTransactionModal = {
   fee_paid_by_user: 'Fee paid by user',
   commission_paid_by_user: 'Commission paid by user',
   deposit_hash: 'Deposit hash',
-  invoice_order_id: 'Invoice Order id',
-  invoice_description: 'Invoice Descriptions',
+  order_id: 'Invoice Order id',
+  order_description: 'Order Descriptions',
   reference: 'Reference',
   invoice_currency: 'Order Descriptions',
   status: 'Status',

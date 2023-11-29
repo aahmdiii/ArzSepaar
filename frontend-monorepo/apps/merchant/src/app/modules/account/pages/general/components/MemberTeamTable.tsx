@@ -1,5 +1,4 @@
-import { TableList } from '@new-zion/theme-ui';
-import SkeletonLatestSessions from '@merchant/app/modules/account/pages/security/core/components/SkeletonLatestSessions';
+import { TableList, TableRowsLoader } from '@new-zion/theme-ui';
 import Typography from '@mui/material/Typography';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
@@ -18,12 +17,13 @@ const MemberTeamTable: FC<IMemberTeamTable> = ({
   count,
   isLoading,
   openEditModal,
+  setId,
 }) => {
   const { t } = useTranslation();
   return (
     <TableList headerCells={headerTableMemberShip}>
       {isLoading ? (
-        <SkeletonLatestSessions />
+        <TableRowsLoader rowsNum={10} column={3} />
       ) : (
         <>
           {count === 0 ? (
@@ -45,9 +45,17 @@ const MemberTeamTable: FC<IMemberTeamTable> = ({
                       {moment(row.created_at).format('DD MMM YYYY hh:mm a')}
                     </Typography>
                   </TableCell>
-                  <TableCell align="right" onClick={() => openEditModal(row)}>
+                  <TableCell
+                    align="right"
+                    onClick={() => {
+                      openEditModal(row);
+                      setId(row.id);
+                    }}
+                  >
                     <Typography color="error">
-                      <SvgIcon sx={{ width: '20px', height: ' 20px' }}>
+                      <SvgIcon
+                        sx={{ width: '18px', height: ' 18px', opacity: '0.6' }}
+                      >
                         <EditIcon />
                       </SvgIcon>
                     </Typography>

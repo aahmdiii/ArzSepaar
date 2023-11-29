@@ -80,6 +80,9 @@ const components = (theme: Theme) => {
           props: { variant: 'contained' },
           style: {
             color: colors.secondary.main,
+            '&:hover': {
+              backgroundColor: colors.success['main'],
+            },
           },
         },
         {
@@ -88,6 +91,9 @@ const components = (theme: Theme) => {
             backgroundColor: colors.primary,
             padding: '10px 40px',
             color: colors.secondary.main,
+            '&:hover': {
+              backgroundColor: colors.success['main'],
+            },
           },
         },
         {
@@ -131,6 +137,9 @@ const components = (theme: Theme) => {
           style: {
             color: `${colors.secondary.main}!important`,
             backgroundColor: `${colors.primary.main}!important`,
+            '&:hover': {
+              backgroundColor: colors.success['main'],
+            },
           },
         },
         {

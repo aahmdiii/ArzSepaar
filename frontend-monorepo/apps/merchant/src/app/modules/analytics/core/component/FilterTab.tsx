@@ -46,26 +46,26 @@ const FilterTab: FC<IFilterTab> = ({
   const [timeUnit, setTimeUnit] = useState('year');
   const date = moment.now();
   const month = () => {
-    setCreatedAtLt(moment(date).format('YYYY-MM-DD'));
-    setCreatedAtGt(moment().subtract(1, 'month').format('YYYY-MM-DD'));
+    setCreatedAtLt(moment(date).format());
+    setCreatedAtGt(moment().subtract(1, 'month').format());
     setTypeUnit('day');
     setTimeUnit('month');
   };
   const week = () => {
-    setCreatedAtLt(moment(date).format('YYYY-MM-DD'));
-    setCreatedAtGt(moment().subtract(1, 'week').format('YYYY-MM-DD'));
+    setCreatedAtLt(moment(date).format());
+    setCreatedAtGt(moment().subtract(1, 'week').format());
     setTypeUnit('day');
     setTimeUnit('week');
   };
   const years = () => {
-    setCreatedAtLt(moment(date).format('YYYY-MM-DD'));
-    setCreatedAtGt(moment().subtract(1, 'year').format('YYYY-MM-DD'));
+    setCreatedAtLt(moment(date).format());
+    setCreatedAtGt(moment().subtract(1, 'year').format());
     setTypeUnit('month');
     setTimeUnit('year');
   };
   const allTimes = () => {
-    setCreatedAtLt(moment(date).format('YYYY-MM-DD'));
-    setCreatedAtGt(moment().subtract(10, 'years').format('YYYY-MM-DD'));
+    setCreatedAtLt(moment(date).format());
+    setCreatedAtGt(moment().subtract(10, 'years').format());
     setTypeUnit('month');
     setTimeUnit('years');
   };

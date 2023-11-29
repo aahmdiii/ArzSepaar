@@ -14,11 +14,16 @@ import moment from 'moment/moment';
 import { ZionColor } from '@mui/material/styles/createPalette';
 
 const PaymentModal: FC<IPaymentModal> = ({ setIsOpen, isOpen, listTable }) => {
-  console.log(listTable);
   const showItemsModal = (item: IPaymentTable, typeTitle: string) => {
     if (typeTitle === 'created_at' || typeTitle === 'modified_at') {
       return moment(item[typeTitle] as string).format('DD MMM YYYY hh:mm a');
-    } else if (typeTitle === 'commission' || typeTitle === 'outcome_amount' || typeTitle === 'amount' || typeTitle === 'fee' || typeTitle === 'received_amount') {
+    } else if (
+      typeTitle === 'commission' ||
+      typeTitle === 'outcome_amount' ||
+      typeTitle === 'amount' ||
+      typeTitle === 'fee' ||
+      typeTitle === 'received_amount'
+    ) {
       return item[typeTitle] + ` (${item.currency})`;
     } else {
       return item[typeTitle]?.toString();
@@ -30,14 +35,14 @@ const PaymentModal: FC<IPaymentModal> = ({ setIsOpen, isOpen, listTable }) => {
       setIsOpen={setIsOpen}
       isOpen={isOpen}
       minWidth="600px"
-      title={`Payment detail ${listTable.reference}`}
+      title={'Payment details'}
     >
       <Box display="flex" alignItems="center" mt={1}>
         <Box display="flex" flexDirection="column">
           {fieldOrderTransactionModal.map((item: string) => (
             <Box
               display="flex"
-              width="100%"
+              width="94%"
               flexDirection={{ xs: 'column', md: 'row' }}
               justifyContent="space-between"
               marginTop="7px"
@@ -48,14 +53,14 @@ const PaymentModal: FC<IPaymentModal> = ({ setIsOpen, isOpen, listTable }) => {
               >
                 {titlesOrderTransactionModal[item]}: &nbsp;
               </Typography>
-              <Box
-                display="flex"
-                justifyContent="start"
-                width="68%"
-                marginLeft="15px"
-              >
-                <Typography sx={{ lineBreak: 'anywhere' }}>
-                  {listTable[item] !== null ? showItemsModal(listTable, item) : '-'}
+              <Box display="flex" justifyContent="start" width="54%">
+                <Typography
+                  sx={{ lineBreak: 'anywhere' }}
+                  variant="xxSmallSemiBold"
+                >
+                  {listTable[item] !== null
+                    ? showItemsModal(listTable, item)
+                    : '-'}
                 </Typography>
               </Box>
             </Box>

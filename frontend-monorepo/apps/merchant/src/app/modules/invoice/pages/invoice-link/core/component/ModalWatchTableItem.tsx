@@ -55,11 +55,16 @@ const ModalWatchTableItem: FC<IModalWatchTableItem> = ({
               <Box
                 display="flex"
                 justifyContent="start"
-                width="58%"
+                width="53%"
                 marginLeft="15px"
               >
-                <Typography sx={{ lineBreak: 'anywhere' }}>
-                  {itemsModal[item] ? showItemsModal(itemsModal, item) : '-'}
+                <Typography
+                  sx={{ lineBreak: 'anywhere' }}
+                  variant="xxSmallSemiBold"
+                >
+                  {itemsModal[item] !== null
+                    ? showItemsModal(itemsModal, item)
+                    : '-'}
                 </Typography>
               </Box>
             </Box>

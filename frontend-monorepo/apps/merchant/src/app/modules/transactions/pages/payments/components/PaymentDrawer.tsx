@@ -34,7 +34,7 @@ const PaymentDrawer: FC<IPaymentsDrawerProps> = ({
           color={(theme) => (theme.palette.primary as ZionColor)['dark']}
           variant="xLarge"
         >
-          {`Payment ${paymentList.reference}`}
+          {'Payment details'}
         </Typography>
         <Box overflow="scroll none" maxHeight={550}>
           {fieldOrderTransactionModal.map((item) => (
@@ -45,8 +45,13 @@ const PaymentDrawer: FC<IPaymentsDrawerProps> = ({
               >
                 {item}
               </Typography>
-              <Typography sx={{ wordWrap: 'break-word' }}>
-                {paymentList[item] ? showItemsModal(paymentList, item) : '-'}
+              <Typography
+                sx={{ wordWrap: 'break-word' }}
+                variant="xxSmallSemiBold"
+              >
+                {paymentList[item] !== null
+                  ? showItemsModal(paymentList, item)
+                  : '-'}
               </Typography>
             </Box>
           ))}

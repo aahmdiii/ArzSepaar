@@ -99,18 +99,19 @@ const TableSection: FC<Ips> = ({ listIPs, setIpsData }) => {
                   size="small"
                   onClick={() => accept(item.id)}
                 >
-                  <Typography variant="xxSmallSemiBold">Accept</Typography>
+                  <Typography variant="xxSmallSemiBold">Approve</Typography>
                 </Button>
                 <Button
                   variant="text"
                   size="small"
                   onClick={() => reject(item.id)}
+                  sx={{ marginLeft: '5px' }}
                 >
                   <Typography
                     variant="xxSmallSemiBold"
                     color={(theme) => theme.palette.error.main}
                   >
-                    Reject
+                    Disapprove
                   </Typography>
                 </Button>
               </Box>

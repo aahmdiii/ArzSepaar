@@ -68,7 +68,7 @@ const MainPage: FC<IMainPage> = ({
           <Typography variant="largeBold">
             {t('settings.autoConvert.autoConvertCurrency')}
           </Typography>
-          <Typography variant="smallMedium">
+          <Typography variant="smallMedium" sx={{ opacity: '0.6' }}>
             {t('settings.autoConvert.autoConvertCurrencyDescribe')}
           </Typography>
           <Box width="200px">
@@ -81,7 +81,7 @@ const MainPage: FC<IMainPage> = ({
           <Typography variant="largeBold">
             {t('settings.autoConvert.coinsConvert')}
           </Typography>
-          <Typography variant="smallMedium">
+          <Typography variant="smallMedium" sx={{ opacity: '0.6' }}>
             {t('settings.autoConvert.coinConvertDescribe')}
           </Typography>
         </Box>

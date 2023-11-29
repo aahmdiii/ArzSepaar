@@ -99,7 +99,7 @@ const TableSection: FC<WalletProps> = ({ listWallet, setWalletsData }) => {
                   size="small"
                   onClick={() => accept(item.id)}
                 >
-                  <Typography variant="xxSmallSemiBold">Accept</Typography>
+                  <Typography variant="xxSmallSemiBold">Approve</Typography>
                 </Button>
                 <Button
                   variant="text"
@@ -110,7 +110,7 @@ const TableSection: FC<WalletProps> = ({ listWallet, setWalletsData }) => {
                     variant="xxSmallSemiBold"
                     color={(theme) => theme.palette.error.main}
                   >
-                    Reject
+                    Disapprove
                   </Typography>
                 </Button>
               </Box>

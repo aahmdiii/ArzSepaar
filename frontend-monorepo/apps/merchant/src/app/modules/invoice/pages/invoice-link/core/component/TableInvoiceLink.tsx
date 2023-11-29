@@ -39,7 +39,7 @@ export const TableInvoiceLink: FC<ITableInvoiceLink> = ({
   };
 
   const validateString = (text: string | undefined | number | null) => {
-    if (typeof text === 'string' || typeof text === 'number') {
+    if ((typeof text === 'string' && text !== '') || typeof text === 'number') {
       return text;
     }
     return '-';
@@ -132,7 +132,6 @@ export const TableInvoiceLink: FC<ITableInvoiceLink> = ({
                     maxWidth: '200px',
                     whiteSpace: 'nowrap',
                   }}
-                  variant="xxSmallMedium"
                 >
                   {import.meta.env.VITE_CHECKOUT + 'invoice/' + row.id}
                 </Typography>

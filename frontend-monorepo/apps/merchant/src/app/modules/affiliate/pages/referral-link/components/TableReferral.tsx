@@ -63,6 +63,7 @@ const TableReferral: FC<ITableReferral> = ({
                       display:
                         isMiniMobile && isMiniMobile ? 'none' : 'table-cell',
                     }}
+                    variant="xxSmallMedium"
                   >
                     {`${row.slug}/`}
                   </Typography>

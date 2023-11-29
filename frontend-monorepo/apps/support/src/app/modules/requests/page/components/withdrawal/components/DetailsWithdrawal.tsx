@@ -125,7 +125,7 @@ const DetailsWithdrawal = () => {
             size="small"
             onClick={() => setIsOpen(true)}
           >
-            Accept
+            Approve
           </Button>
         </Box>
       </ZionBaseCard>

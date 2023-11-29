@@ -5,97 +5,103 @@ export type WithChildren = {
 };
 
 export interface IListTabsItem {
-  label: string,
-  value: string,
-  isDisable: boolean,
+  label: string;
+  value: string;
+  isDisable: boolean;
 }
 
-
 export interface INavItem {
-  path: string,
-  icon: ReactNode,
-  title: string
+  path: string;
+  icon: ReactNode;
+  title: string;
 }
 
 export interface ILanguageSelect {
-  title: string,
-  value: string
-  icon: ReactNode,
+  title: string;
+  value: string;
+  icon: ReactNode;
 }
 
 export type Params = {
   id: string | undefined;
-  params?: object
-}
+  params?: object;
+};
 
 export type ParamsId = {
   id: string | undefined;
-}
+};
 
 export type PayloadReferral = {
-  id: string,
+  id: string;
   body: {
-    name: string,
-    page: number,
-    slug: string
-  }
-}
+    name: string;
+    page: number;
+    slug: string;
+  };
+};
 
 export type DeleteReferral = {
-  id: string,
-  referralId: string
-}
-
+  id: string;
+  referralId: string;
+};
 
 export interface IBodyPostLink {
-  id: string,
+  id: string;
   body: {
-    slug: string
-  }
+    slug: string;
+  };
 }
 
 export interface ICurrenciesItem {
-  active: boolean
-  auto_convert: boolean
-  commission_paid_by_user: boolean,
-  fee: string,
-  name: string,
-  popular: 'False' | 'True',
-  price: string
-  stable: string,
-  fee_paid_by_user: boolean,
-  id: string
+  active: boolean;
+  auto_convert: boolean;
+  commission_paid_by_user: boolean;
+  fee: string;
+  name: string;
+  popular: 'False' | 'True';
+  price: string;
+  stable: string;
+  fee_paid_by_user: boolean;
+  id: string;
 }
 
 export type CreateWithPassword = {
   payload: {
-  name: string,
-  password: string
-  }
-}
+    name: string;
+    password: string;
+  };
+};
 
 export interface IUpdateShop {
-  id: string
+  id: string;
   payload: {
-    active?: boolean,
-    password: string,
-    name?: string,
-    webhook_url?: string
-  }
+    active?: boolean;
+    password: string;
+    name?: string;
+    webhook_url?: string;
+  };
 }
 
 export interface IGetMembers {
-  shopId?: string,
-  payload: any
+  shopId?: string;
+  payload: any;
 }
+
 export interface ICreateMember {
-  shopId?: string,
+  shopId?: string;
   payload: {
-    user: string,
-    invoices: string,
-    payments: string,
-    api_keys: string,
-    balances: string,
-    shop_settings: string
-  }
+    user: string;
+    invoices: string;
+    payments: string;
+    api_keys: string;
+    balances: string;
+    shop_settings: string;
+  };
+}
+
+export interface IDeleteMember {
+  params: {
+    shopId?: string;
+    id?: string;
+  };
 }
