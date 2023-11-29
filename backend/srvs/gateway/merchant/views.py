@@ -110,6 +110,8 @@ class SessionViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated]
     throttle_scope = "merchant"
     serializer_class = SessionSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    ordering_fields = ["created_at"]
 
     def get_queryset(self) -> QuerySet:
         user = self.request.user
