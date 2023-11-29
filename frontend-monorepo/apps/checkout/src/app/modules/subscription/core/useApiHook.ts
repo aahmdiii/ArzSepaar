@@ -4,7 +4,7 @@ import { IInvoice, IShopCurrency } from '@checkout/core/models';
 import { initialInvoice, TYPE_CURRENCIES } from '@checkout/core/constant';
 import { LoadingContext } from '@checkout/core/context/Loading';
 import { useMutation } from '@tanstack/react-query';
-import { subscriptionApi } from '@checkout/app/modules/subscriptions/core/service';
+import { subscriptionApi } from './service';
 import _ from 'lodash';
 
 type Props = {
@@ -105,8 +105,11 @@ const useApiHook = ({
             setLoading(false);
             if (subscriptionData.shop_active) {
               setSubscription(subscriptionData);
-              setCurrencies(data.shop_currencies);
-              setFilteredCurrencies(data.shop_currencies);
+              const currenciesActive = data.shop_currencies.filter(
+                (item: IShopCurrency) => item.active
+              );
+              setCurrencies(currenciesActive);
+              setFilteredCurrencies(currenciesActive);
             } else {
               navigate(
                 { pathname: '/error/503' },

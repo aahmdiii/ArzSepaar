@@ -11,7 +11,7 @@ import CoinCardList from '@checkout/core/components/CoinCardList';
 import Search from '@checkout/core/components/Search';
 import { InvoiceHeader } from '@checkout/app/styled';
 import { IInvoice, IShopCurrency } from '@checkout/core/models';
-import useApiHook from '@checkout/app/modules/subscriptions/core/useApiHook';
+import useApiHook from '../core/useApiHook';
 
 const Subscription = () => {
   // ------------------------- variables --------------------------------
