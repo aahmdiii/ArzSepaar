@@ -140,6 +140,12 @@ class AlreadyApproved(APIException):
     default_code = "already_approved"
 
 
+class AlreadyDisapproved(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "request already disapproved"
+    default_code = "already_disapproved"
+
+
 class Disapproved(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "request is disapproved, create another"

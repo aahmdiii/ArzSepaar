@@ -74,6 +74,7 @@ from backend.clients.extractor import AsyncExtractorClient
 from backend.libs.livecoinwatch import LiveCoinWatchAdapter
 from backend.srvs.gateway.core.exceptions import (
     AlreadyApproved,
+    AlreadyDisapproved,
     DisabledCoin,
     Disapproved,
     Duplicate,
@@ -2860,6 +2861,9 @@ class Withdrawal(TransactionRequest):
         if (self.approved_at is not None) and (self.failed_at is None):
             return
 
+        if self.disapproved_at is not None:
+            raise AlreadyDisapproved
+
         self.disapproved_at = timezone.now()
         self.save()
         InternalTransaction.remove_initial_withdrawal(
@@ -3166,6 +3170,12 @@ class Conversion(TransactionRequest):
         return transaction
 
     def disapprove(self: Self):
+        if self.approved_at is not None:
+            raise AlreadyApproved
+
+        if self.rejected_at is not None:
+            raise AlreadyDisapproved
+
         self.rejected_at = timezone.now()
         self.save()
         InternalTransaction.remove_initial_withdrawal(
