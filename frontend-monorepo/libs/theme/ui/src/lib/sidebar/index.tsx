@@ -23,7 +23,7 @@ export interface ISidebar {
   onActionWidget?: (event: boolean) => void;
   shopName?: string;
   onChangeSize: (isMini: boolean) => void;
-  isTopScroll: boolean
+  isTopScroll?: boolean
 }
 
 const Sidebar: FC<ISidebar> = ({
