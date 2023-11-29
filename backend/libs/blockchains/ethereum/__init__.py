@@ -7,6 +7,7 @@ from eth_account.signers.local import LocalAccount
 from eth_typing import ChecksumAddress, HexStr
 from hexbytes import HexBytes
 from requests import HTTPError as RequestsHttpError
+from typing_extensions import Self
 from web3 import Web3
 from web3.contract import Contract
 from web3.contract.contract import ContractFunction
@@ -56,11 +57,23 @@ class EthereumAdapter(BlockchainAdapterInterface):
             {
                 "constant": False,
                 "inputs": [
-                    {"internalType": "address", "name": "recipient", "type": "address"},
-                    {"internalType": "uint256", "name": "amount", "type": "uint256"},
+                    {
+                        "internalType": "address",
+                        "name": "recipient",
+                        "type": "address",
+                    },
+                    {
+                        "internalType": "uint256",
+                        "name": "amount",
+                        "type": "uint256",
+                    },
                 ],
                 "name": "transfer",
-                "outputs": [{"internalType": "bool", "name": "", "type": "bool"}],
+                "outputs": [{
+                    "internalType": "bool",
+                    "name": "",
+                    "type": "bool"},
+                ],
                 "payable": False,
                 "stateMutability": "nonpayable",
                 "type": "function",
@@ -69,7 +82,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
     )
 
     def __init__(
-        self,
+        self: Self,
         rpc_url: str,
         rest_url: str,
         api_key: str,
@@ -93,18 +106,18 @@ class EthereumAdapter(BlockchainAdapterInterface):
         }
         self._rest = Rest(base_url=rest_url, headers=headers)
 
-    async def gen_wallet(self) -> Wallet:
+    async def gen_wallet(self: Self) -> Wallet:
         account: LocalAccount = self.w3.eth.account.create()
         wallet = Wallet()
         wallet.address = account.address
         wallet.private_key = self.w3.to_hex(account.__bytes__())
         return wallet
 
-    async def get_height(self) -> int:
+    async def get_height(self: Self) -> int:
         block_number = self.w3.eth.block_number
         return block_number
 
-    async def get_block(self, *, height: int = None) -> BlockTransaction:
+    async def get_block(self: Self, *, height: int = None) -> BlockTransaction:
         try:
             if not height:
                 height = await self.get_height()
@@ -129,7 +142,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
             raise BlockNotFoundError("block not found") from e
 
     async def send_tx(
-        self,
+        self: Self,
         *,
         priv_key: str,
         sender: str,
@@ -183,7 +196,10 @@ class EthereumAdapter(BlockchainAdapterInterface):
             raise InvalidTransaction("Invalid transaction")
         return str(tx_hash)
 
-    def _parse_transaction(self, transaction: TxData) -> HashedTransaction | None:
+    def _parse_transaction(
+            self: Self,
+            transaction: TxData,
+    ) -> HashedTransaction | None:
         hash_ = self.w3.to_hex(transaction["hash"])
 
         if not transaction["to"]:
@@ -210,7 +226,8 @@ class EthereumAdapter(BlockchainAdapterInterface):
         # first 10 characters are the method ID, but we only need arguments
         args = data_str[10:]
 
-        # if address start with 41, we have to remove it to prevent padding error
+        # if address start with 41, we have to remove it to
+        # prevent padding error
         if args[22:24] == "41":
             args = args.replace("41", "00", 1)
 
@@ -227,7 +244,11 @@ class EthereumAdapter(BlockchainAdapterInterface):
         }
 
     def _generate_contract_tx_dict(
-        self, account: LocalAccount, to: str, value: int, contract_address: str,
+            self: Self,
+            account: LocalAccount,
+            to: str,
+            value: int,
+            contract_address: str,
     ) -> dict:
         contract_address: ChecksumAddress = self.w3.to_checksum_address(
             contract_address,
@@ -287,7 +308,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
 
         return result
 
-    async def get_fee(self, token: str = None) -> int:
+    async def get_fee(self: Self, token: str = None) -> int:
         gas_price = self.w3.eth.gas_price
         if not token or token == self.network:
             return 21000 * gas_price
@@ -296,7 +317,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
         gas = self.get_estimate_gas(contract_addresses)
         return gas * gas_price
 
-    def get_estimate_gas(self, contract_address: str) -> int:
+    def get_estimate_gas(self: Self, contract_address: str) -> int:
         contract_address: ChecksumAddress = self.w3.to_checksum_address(
             contract_address,
         )
@@ -317,12 +338,15 @@ class EthereumAdapter(BlockchainAdapterInterface):
         )
         return gas
 
-    def get_base_fee_per_gas(self) -> int:
-        fee_history = self.w3.eth.fee_history(4, "latest")
+    def get_base_fee_per_gas(self: Self) -> int:
+        fee_history = self.w3.eth.fee_history(
+            4,
+            "latest",
+        )
         base_fee_per_gas = int(fee_history["baseFeePerGas"][0])
         return base_fee_per_gas
 
-    async def get_balance(self, address: str) -> int:
+    async def get_balance(self: Self, address: str) -> int:
         try:
             address = Web3.to_checksum_address(address)
             balance = self.w3.eth.get_balance(address)
@@ -330,7 +354,10 @@ class EthereumAdapter(BlockchainAdapterInterface):
         except ValueError as e:
             raise InvalidAddress("invalid address") from e
 
-    async def get_transactions(self, address: str) -> list[TimedTransaction]:
+    async def get_transactions(
+            self: Self,
+            address: str,
+    ) -> list[TimedTransaction]:
         result = self._rest_get(f"address/{address}?details=txs")
         transactions = []
         if "transactions" not in result:
@@ -343,7 +370,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
             transactions.append(tx)
         return transactions
 
-    def _rest_get(self, url: str):
+    def _rest_get(self: Self, url: str):
         try:
             resp = self._rest.get(url=url)
         except HTTPError as e:
@@ -354,7 +381,10 @@ class EthereumAdapter(BlockchainAdapterInterface):
 
         return resp
 
-    def _parse_transaction_(self, transaction: TxData) -> HeightTransaction | None:
+    def _parse_transaction_(
+            self: Self,
+            transaction: TxData,
+    ) -> HeightTransaction | None:
         hash_ = transaction["txid"]
         height = transaction["blockHeight"]
         vin = transaction["vin"][0]
@@ -403,13 +433,16 @@ class EthereumAdapter(BlockchainAdapterInterface):
             "fee": transaction["fees"],
         }
 
-    async def get_transaction(self, tx_hash: str) -> list[HeightTransaction]:
+    async def get_transaction(
+            self: Self,
+            tx_hash: str,
+    ) -> list[HeightTransaction]:
         result = self._rest_get(f"tx/{tx_hash}")
         tx = self._parse_transaction_(result)
 
         return [tx]
 
-    async def get_simple_block(self) -> Block:
+    async def get_simple_block(self: Self) -> Block:
         height = await self.get_height()
 
         raw_block = self.w3.eth.get_block(height, full_transactions=True)

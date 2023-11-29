@@ -6,6 +6,7 @@ from random import (
 
 from django.core.exceptions import ObjectDoesNotExist
 from django.utils import timezone
+from typing_extensions import Self
 
 from backend.srvs.gateway.core.management.commands._shared import (
     GenerateCommand,
@@ -20,11 +21,11 @@ from backend.srvs.gateway.core.settings import PRICE_DECIMALS
 class Command(GenerateCommand):
     help = "Generate random withdrawals"
 
-    def __init__(self) -> None:
+    def __init__(self: Self) -> None:
         super().__init__()
         self.UNSUCCESSFUL_RATE = 25
 
-    def handle(self, *args, **kwargs):
+    def handle(self: Self, *args, **kwargs):
         shop_name = kwargs["shop"]
         number = kwargs["number"]
 
@@ -38,7 +39,9 @@ class Command(GenerateCommand):
         for _ in range(number):
             now = timezone.now()
             created_at = now - datetime.timedelta(days=randint(1, 15))
-            execution_at = created_at + datetime.timedelta(minutes=randint(1, 59))
+            execution_at = created_at + datetime.timedelta(
+                minutes=randint(1, 59),
+            )
 
             # create payment
             withdraw = {
@@ -71,5 +74,6 @@ class Command(GenerateCommand):
             withdraw_obj.save()
 
         self.stdout.write(
-            f"Added {number} orders for shop: [{shop.name}] with id [{shop.id}]",
+            f"Added {number} orders for shop: "
+            f"[{shop.name}] with id [{shop.id}]",
         )

@@ -5,6 +5,7 @@ from ipware import get_client_ip
 from rest_framework.permissions import BasePermission, DjangoModelPermissions
 from rest_framework.request import Request
 from rest_framework.views import APIView
+from typing_extensions import Self
 
 from backend.srvs.gateway.core.exceptions import (
     InvalidIPException,
@@ -38,9 +39,12 @@ from backend.srvs.gateway.core.settings import (
 
 
 class WithPasswordPermission(BasePermission):
-    message = "This action needs your valid password to be performed. Invalid password."
+    message = (
+        "This action needs your valid password to be performed. "
+        "Invalid password."
+    )
 
-    def has_permission(self, request: Request, view: APIView) -> bool:
+    def has_permission(self: Self, request: Request, view: APIView) -> bool:
         if request.method == "GET":
             return True
 
@@ -54,9 +58,11 @@ class WithPasswordPermission(BasePermission):
 
 
 class WithOTPPermission(BasePermission):
-    message = "This action needs one-time password to be performed. Invalid token."
+    message = (
+        "This action needs one-time password to be performed. Invalid token."
+    )
 
-    def has_permission(self, request: Request, view: APIView) -> bool:
+    def has_permission(self: Self, request: Request, view: APIView) -> bool:
         if not OTP_REQUIRED:
             return True
 
@@ -73,9 +79,12 @@ class WithOTPPermission(BasePermission):
 
 
 class ShopPermission(BasePermission):
-    message = "This action needs owner or a valid member permission. Permission denied."
+    message = (
+        "This action needs owner or a valid member permission. "
+        "Permission denied."
+    )
 
-    def has_permission(self, request: Request, view: APIView) -> bool:
+    def has_permission(self: Self, request: Request, view: APIView) -> bool:
         user = request.user
 
         if view.action in (
@@ -100,7 +109,10 @@ class ShopPermission(BasePermission):
         ]:
             return True
 
-        if membership.balances in [Member.PermissionType.VIEW, Member.PermissionType.CHANGE] and view.action in [
+        if membership.balances in [
+            Member.PermissionType.VIEW,
+            Member.PermissionType.CHANGE,
+        ] and view.action in [
             "total_deposits_summary",
             "balance",
             "affiliate_balance",
@@ -109,19 +121,23 @@ class ShopPermission(BasePermission):
         ]:
             return True
 
-        if membership.shop_settings == Member.PermissionType.CHANGE and view.action in [
-            "update_with_password",
-        ]:
+        if (
+                membership.shop_settings == Member.PermissionType.CHANGE and
+                view.action in ["update_with_password"]
+        ):
             return True
 
         return False
 
-    def has_object_permission(self, request, view, obj):
+    def has_object_permission(self: Self, request, view, obj):
         return self.has_permission(request, view)
 
 
 class IsOwnerOrMemberPermission(BasePermission):
-    message = "This action needs owner or a valid member permission. Permission denied."
+    message = (
+        "This action needs owner or a valid member permission. "
+        "Permission denied."
+    )
     views_map = {
         "invoices": [
             Invoice,
@@ -150,7 +166,7 @@ class IsOwnerOrMemberPermission(BasePermission):
         ],
     }
 
-    def has_permission(self, request: Request, view: APIView) -> bool:
+    def has_permission(self: Self, request: Request, view: APIView) -> bool:
         user = request.user
         shop_id = view.kwargs.get("shop_pk")
 
@@ -181,15 +197,18 @@ class IsOwnerOrMemberPermission(BasePermission):
         category_permission = getattr(membership, category)
         if category_permission == Member.PermissionType.CHANGE:
             return True
-        elif category_permission == Member.PermissionType.VIEW and request.method == "GET":
+        elif (
+                category_permission == Member.PermissionType.VIEW and
+                request.method == "GET"
+        ):
             return True
 
         return False
 
-    def has_object_permission(self, request, view, obj):
+    def has_object_permission(self: Self, request, view, obj):
         return self.has_permission(request, view)
 
-    def get_view_category(self, view, *args, **kwargs):
+    def get_view_category(self: Self, view, *args, **kwargs):
         view_model = view.queryset.model
 
         for category, models in self.views_map.items():
@@ -201,7 +220,7 @@ class IsOwnerOrMemberPermission(BasePermission):
 class WithKYCPermission(BasePermission):
     message = "This action needs to have a validated KYC. Invalid KYC."
 
-    def has_permission(self, request: Request, view: APIView) -> bool:
+    def has_permission(self: Self, request: Request, view: APIView) -> bool:
         user: User = User.objects.get(id=request.user.id)
         is_verified = user.kyc_accepted_at is not None
         return is_verified
@@ -210,7 +229,7 @@ class WithKYCPermission(BasePermission):
 class IsIPValidPermission(BasePermission):
     message = "This action needs a valid ip address. Invalid IP."
 
-    def has_permission(self, request: Request, view: APIView) -> bool:
+    def has_permission(self: Self, request: Request, view: APIView) -> bool:
         if not IP_REQUIRED:
             return True
 
@@ -227,7 +246,7 @@ class IsIPValidPermission(BasePermission):
 class IsWalletValidPermission(BasePermission):
     message = "This action needs a valid wallet address. Invalid Wallet."
 
-    def has_permission(self, request: Request, view: APIView) -> bool:
+    def has_permission(self: Self, request: Request, view: APIView) -> bool:
         shop_id = view.kwargs.get("shop_pk")
         shop: Shop = get_object_or_404(Shop, pk=shop_id)
 
@@ -237,14 +256,15 @@ class IsWalletValidPermission(BasePermission):
         if not shop.verify_wallet(address=address, currency=currency):
             raise InvalidWalletException(
                 "This withdrawal address is not authorized for your account. "
-                "Please add it to your approved withdrawal addresses in your security settings.",
+                "Please add it to your approved withdrawal addresses in your "
+                "security settings.",
             )
 
         return True
 
 
 class CustomDjangoModelPermission(DjangoModelPermissions):
-    def __init__(self) -> None:
+    def __init__(self: Self) -> None:
         self.perms_map = copy.deepcopy(self.perms_map)
         self.perms_map["GET"] = ["%(app_label)s.view_%(model_name)s"]
 
@@ -252,7 +272,7 @@ class CustomDjangoModelPermission(DjangoModelPermissions):
 class AllowedIpList(BasePermission):
     message = "This action needs a valid support ip address. Invalid IP."
 
-    def has_permission(self, request, view):
+    def has_permission(self: Self, request, view):
         if not IP_REQUIRED:
             return True
 
@@ -269,5 +289,5 @@ class AllowedIpList(BasePermission):
 
         return False
 
-    def has_object_permission(self, request, view, obj):
+    def has_object_permission(self: Self, request, view, obj):
         return self.has_permission(request, view)

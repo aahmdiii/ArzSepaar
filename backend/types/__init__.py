@@ -1,5 +1,9 @@
 from abc import ABC, abstractmethod
-from typing import TypedDict
+
+from typing_extensions import (
+    Self,
+    TypedDict,
+)
 
 
 class Request(TypedDict):
@@ -59,13 +63,13 @@ class BlockTransaction:
     height: int
     transactions: list[HashedTransaction]
 
-    def __init__(self, *, dict_: dict = None) -> None:
+    def __init__(self: Self, *, dict_: dict = None) -> None:
         if dict_:
             self.transactions = dict_["transactions"]
             self.time = dict_["time"]
             self.height = dict_["height"]
 
-    def __repr__(self):
+    def __repr__(self: Self):
         return f"<Block {self.height}>"
 
 
@@ -73,27 +77,27 @@ class Wallet:
     private_key: str
     address: str
 
-    def __repr__(self):
+    def __repr__(self: Self):
         return f"<Wallet {self.address}>"
 
 
 class BlockchainAdapterInterface(ABC):
     @abstractmethod
-    async def gen_wallet(self) -> Wallet:
+    async def gen_wallet(self: Self) -> Wallet:
         ...
 
     @abstractmethod
-    async def get_height(self) -> int:
+    async def get_height(self: Self) -> int:
         ...
 
     @abstractmethod
-    async def get_block(self, height: int = None) -> BlockTransaction:
+    async def get_block(self: Self, height: int = None) -> BlockTransaction:
         ...
 
     # TODO: we can use a better type for this method
     @abstractmethod
     async def send_tx(
-        self,
+        self: Self,
         *,
         priv_key: str,
         sender: str,
@@ -105,19 +109,29 @@ class BlockchainAdapterInterface(ABC):
         ...
 
     @abstractmethod
-    async def get_fee(self, token: str = None) -> int:
+    async def get_fee(self: Self, token: str = None) -> int:
         ...
 
-    async def get_transactions(self, address: str) -> list[TimedTransaction]:
+    @abstractmethod
+    async def get_transactions(
+            self: Self,
+            address: str,
+    ) -> list[TimedTransaction]:
         ...
 
-    async def get_transaction(self, tx_hash: str) -> list[TimedTransaction]:
+    @abstractmethod
+    async def get_transaction(
+            self: Self,
+            tx_hash: str,
+    ) -> list[TimedTransaction]:
         ...
 
-    async def get_simple_block(self) -> Block:
+    @abstractmethod
+    async def get_simple_block(self: Self) -> Block:
         ...
 
-    async def get_balance(self, address) -> int:
+    @abstractmethod
+    async def get_balance(self: Self, address) -> int:
         ...
 
 

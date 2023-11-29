@@ -15,22 +15,70 @@ public_router: BaseRouter
 
 public_router = routers.DefaultRouter() if DEBUG else routers.SimpleRouter()
 
-public_router.register(r"invoices", InvoiceViewSet, basename="invoices")
-public_router.register(r"payments", PaymentViewSet, basename="payments")
-public_router.register(r"donation-links", DonationLinkViewSet, basename="donation_links")
-public_router.register(r"subscription-customers", SubscriptionCustomerViewSet, basename="subscription_customers")
-public_router.register(r"pos-links", PosLinkViewSet, basename="pos_links")
+public_router.register(
+    r"invoices",
+    InvoiceViewSet,
+    basename="invoices",
+)
+public_router.register(
+    r"payments",
+    PaymentViewSet,
+    basename="payments",
+)
+public_router.register(
+    r"donation-links",
+    DonationLinkViewSet,
+    basename="donation_links",
+)
+public_router.register(
+    r"subscription-customers",
+    SubscriptionCustomerViewSet,
+    basename="subscription_customers",
+)
+public_router.register(
+    r"pos-links",
+    PosLinkViewSet,
+    basename="pos_links",
+)
 if DEBUG:
-    public_router.register(r"data", DataViewSet, basename="data")
+    public_router.register(
+        r"data",
+        DataViewSet,
+        basename="data",
+    )
 
-invoice_router = routers.NestedSimpleRouter(public_router, r"invoices", lookup="invoice")
-invoice_router.register(r"payments", InvoiceViewSet.PaymentViewSet, basename="checkout_invoice_payments")
+invoice_router = routers.NestedSimpleRouter(
+    public_router,
+    r"invoices",
+    lookup="invoice",
+)
+invoice_router.register(
+    r"payments",
+    InvoiceViewSet.PaymentViewSet,
+    basename="checkout_invoice_payments",
+)
 
-donation_router = routers.NestedSimpleRouter(public_router, r"donation-links", lookup="donation")
-donation_router.register(r"payments", DonationLinkViewSet.PaymentViewSet, basename="checkout_donation_payments")
+donation_router = routers.NestedSimpleRouter(
+    public_router,
+    r"donation-links",
+    lookup="donation",
+)
+donation_router.register(
+    r"payments",
+    DonationLinkViewSet.PaymentViewSet,
+    basename="checkout_donation_payments",
+)
 
-pos_link_router = routers.NestedSimpleRouter(public_router, r"pos-links", lookup="pos")
-pos_link_router.register(r"payments", PosLinkViewSet.PaymentViewSet, basename="checkout_pos_payments")
+pos_link_router = routers.NestedSimpleRouter(
+    public_router,
+    r"pos-links",
+    lookup="pos",
+)
+pos_link_router.register(
+    r"payments",
+    PosLinkViewSet.PaymentViewSet,
+    basename="checkout_pos_payments",
+)
 
 subscription_customer_router = routers.NestedSimpleRouter(
     public_router,

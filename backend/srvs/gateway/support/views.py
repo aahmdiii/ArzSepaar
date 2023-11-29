@@ -20,6 +20,7 @@ from rest_framework.viewsets import (
     ModelViewSet,
     ReadOnlyModelViewSet,
 )
+from typing_extensions import Self
 
 from backend.srvs.gateway.core.exceptions import (
     ConversionInvalidType,
@@ -114,7 +115,7 @@ class UserViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
         serializer_class=GroupSerializer,
         url_path="change-group",
     )
-    def change_group(self, request: Request, pk=None) -> Response:
+    def change_group(self: Self, request: Request, pk=None) -> Response:
         user: User = self.get_object()
         serializer = GroupSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -163,7 +164,7 @@ class ShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
         serializer_class=AffiliateStatsSerializer,
         url_path="affiliate-stats",
     )
-    def affiliate_stats(self, request: Request, pk=None) -> Response:
+    def affiliate_stats(self: Self, request: Request, pk=None) -> Response:
         _ = request
         del request
 
@@ -202,7 +203,7 @@ class ShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
             "shop_settings": ["exact"],
         }
 
-        def get_queryset(self) -> QuerySet:
+        def get_queryset(self: Self) -> QuerySet:
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(Shop, pk=shop_id)
             return self.queryset.filter(shop=shop)
@@ -220,7 +221,7 @@ class ShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
         }
         ordering_fields = ["created"]
 
-        def get_queryset(self) -> QuerySet:
+        def get_queryset(self: Self) -> QuerySet:
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(Shop, pk=shop_id)
             return self.queryset.filter(shop=shop)
@@ -242,7 +243,7 @@ class ShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
         }
         ordering_fields = ["created_at"]
 
-        def get_queryset(self) -> QuerySet:
+        def get_queryset(self: Self) -> QuerySet:
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(Shop, pk=shop_id)
             return self.queryset.filter(shop=shop)
@@ -261,7 +262,7 @@ class ShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
         }
         ordering_fields = ["created_at"]
 
-        def get_queryset(self) -> QuerySet:
+        def get_queryset(self: Self) -> QuerySet:
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(Shop, pk=shop_id)
             return self.queryset.filter(shop=shop)
@@ -272,7 +273,7 @@ class ShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
             serializer_class=AffiliateUserSerializer,
             url_path="affiliate-users",
         )
-        def affiliate_users(self, request: Request, pk=None) -> Response:
+        def affiliate_users(self: Self, request: Request, pk=None) -> Response:
             _ = request
             del request
 
@@ -301,7 +302,7 @@ class ShopIPViewSet(ModelViewSet):
         serializer_class=EmptySerializer,
         url_path="accept",
     )
-    def accept(self, request: Request, pk=None) -> Response:
+    def accept(self: Self, request: Request, pk=None) -> Response:
         _ = request
         del request
 
@@ -317,7 +318,7 @@ class ShopIPViewSet(ModelViewSet):
         serializer_class=EmptySerializer,
         url_path="reject",
     )
-    def reject(self, request: Request, pk=None) -> Response:
+    def reject(self: Self, request: Request, pk=None) -> Response:
         _ = request
         del request
 
@@ -348,7 +349,7 @@ class ShopWalletViewSet(ModelViewSet):
         serializer_class=EmptySerializer,
         url_path="accept",
     )
-    def accept(self, request: Request, pk=None) -> Response:
+    def accept(self: Self, request: Request, pk=None) -> Response:
         _ = request
         del request
 
@@ -364,7 +365,7 @@ class ShopWalletViewSet(ModelViewSet):
         serializer_class=EmptySerializer,
         url_path="reject",
     )
-    def reject(self, request: Request, pk=None) -> Response:
+    def reject(self: Self, request: Request, pk=None) -> Response:
         _ = request
         del request
 
@@ -400,7 +401,7 @@ class InvoiceViewSet(ReadOnlyModelViewSet):
         ],
         url_path="private-key",
     )
-    def private_key(self, request: Request, pk) -> Response:
+    def private_key(self: Self, request: Request, pk) -> Response:
         _ = request
         del request
 
@@ -422,7 +423,7 @@ class InvoiceViewSet(ReadOnlyModelViewSet):
         ],
         serializer_class=ManualCollectPayment,
     )
-    def manual_collect(self, request: Request, pk) -> Response:
+    def manual_collect(self: Self, request: Request, pk) -> Response:
         invoice: Invoice = get_object_or_404(self.get_queryset(), pk=pk)
 
         serializer = ManualCollectPayment(data=request.data)
@@ -511,7 +512,7 @@ class PaymentViewSet(ReadOnlyModelViewSet):
         serializer_class=EmptySerializer,
         url_path="extract",
     )
-    def extract(self, request: Request, pk=None) -> Response:
+    def extract(self: Self, request: Request, pk=None) -> Response:
         _ = request
         del request
 
@@ -527,7 +528,11 @@ class PaymentViewSet(ReadOnlyModelViewSet):
         serializer_class=EmptySerializer,
         url_path="extract-internal-transaction",
     )
-    def extract_internal_transaction(self, request: Request, pk=None) -> Response:
+    def extract_internal_transaction(
+            self: Self,
+            request: Request,
+            pk=None,
+    ) -> Response:
         _ = request
         del request
 
@@ -548,7 +553,7 @@ class PaymentViewSet(ReadOnlyModelViewSet):
         ],
         url_path="collect",
     )
-    def collect(self, request: Request, pk=None) -> Response:
+    def collect(self: Self, request: Request, pk=None) -> Response:
         _ = request
         del request
 
@@ -569,7 +574,7 @@ class PaymentViewSet(ReadOnlyModelViewSet):
         ],
         url_path="delegate",
     )
-    def delegate(self, request: Request, pk=None) -> Response:
+    def delegate(self: Self, request: Request, pk=None) -> Response:
         _ = request
         del request
 
@@ -585,7 +590,7 @@ class PaymentViewSet(ReadOnlyModelViewSet):
         serializer_class=EmptySerializer,
         url_path="update-status",
     )
-    def update_status(self, request: Request, pk=None) -> Response:
+    def update_status(self: Self, request: Request, pk=None) -> Response:
         _ = request
         del request
 
@@ -624,7 +629,7 @@ class WithdrawalViewSet(ReadOnlyModelViewSet):
         ],
         serializer_class=ManualWithdrawalSerializer,
     )
-    def manual_withdraw(self, request: Request, pk) -> Response:
+    def manual_withdraw(self: Self, request: Request, pk) -> Response:
         withdraw: Withdrawal = get_object_or_404(self.get_queryset(), pk=pk)
 
         serializer = ManualWithdrawalSerializer(data=request.data)
@@ -649,7 +654,7 @@ class WithdrawalViewSet(ReadOnlyModelViewSet):
         ],
         url_path="accept-withdraw",
     )
-    def accept_withdraw(self, request: Request, pk=None) -> Response:
+    def accept_withdraw(self: Self, request: Request, pk=None) -> Response:
         withdraw: Withdrawal = get_object_or_404(self.get_queryset(), pk=pk)
 
         if withdraw.type not in (
@@ -698,7 +703,7 @@ class WithdrawalViewSet(ReadOnlyModelViewSet):
         serializer_class=EmptySerializer,
         url_path="extract",
     )
-    def extract(self, request: Request, pk=None) -> Response:
+    def extract(self: Self, request: Request, pk=None) -> Response:
         _ = request
         del request
 
@@ -714,7 +719,11 @@ class WithdrawalViewSet(ReadOnlyModelViewSet):
         serializer_class=EmptySerializer,
         url_path="extract-internal-transaction",
     )
-    def extract_internal_transaction(self, request: Request, pk=None) -> Response:
+    def extract_internal_transaction(
+            self: Self,
+            request: Request,
+            pk=None,
+    ) -> Response:
         _ = request
         del request
 
@@ -753,7 +762,7 @@ class ConversionViewSet(ReadOnlyModelViewSet):
         ],
         url_path="accept",
     )
-    def accept(self, request: Request, pk=None) -> Response:
+    def accept(self: Self, request: Request, pk=None) -> Response:
         conversion = self.get_object()
         if conversion.type != Conversion.Type.MANUAL_CONVERT:
             raise ConversionInvalidType
@@ -798,7 +807,7 @@ class ConversionViewSet(ReadOnlyModelViewSet):
         ],
         url_path="convert",
     )
-    def convert(self, request: Request, pk=None) -> Response:
+    def convert(self: Self, request: Request, pk=None) -> Response:
         _ = request
         del request
 
@@ -818,7 +827,7 @@ class ConversionViewSet(ReadOnlyModelViewSet):
         ],
         url_path="binance-withdraw",
     )
-    def binance_withdraw(self, request: Request, pk=None) -> Response:
+    def binance_withdraw(self: Self, request: Request, pk=None) -> Response:
         _ = request
         del request
 
@@ -838,7 +847,11 @@ class ConversionViewSet(ReadOnlyModelViewSet):
         ],
         url_path="verify-binance-withdraw",
     )
-    def verify_binance_withdraw(self, request: Request, pk=None) -> Response:
+    def verify_binance_withdraw(
+            self: Self,
+            request: Request,
+            pk=None,
+    ) -> Response:
         _ = request
         del request
 
@@ -888,7 +901,7 @@ class NetworkViewSet(ReadOnlyModelViewSet):
         url_name="buy",
         serializer_class=BuyNetworkSerializer,
     )
-    def buy(self, request: Request, pk=None) -> Response:
+    def buy(self: Self, request: Request, pk=None) -> Response:
         network: Network = get_object_or_404(Network, pk=pk)
 
         serializer = BuyNetworkSerializer(data=request.data)
@@ -902,7 +915,9 @@ class NetworkViewSet(ReadOnlyModelViewSet):
             user_id=request.user.id,
         )
         return Response(
-            data={"message": "This request has been enqueued in process queue."},
+            data={
+                "message": "This request has been enqueued in process queue.",
+            },
             status=HTTP_200_OK,
         )
 

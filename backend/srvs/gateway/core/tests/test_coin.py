@@ -4,6 +4,7 @@ from rest_framework.test import (
     APITestCase,
     APIClient,
 )
+from typing_extensions import Self
 
 from backend.srvs.gateway.core.models import Coin
 from backend.srvs.gateway.core.serializers import (
@@ -12,10 +13,10 @@ from backend.srvs.gateway.core.serializers import (
 
 
 class CoinViewSetTestCase(APITestCase):
-    def setUp(self):
+    def setUp(self: Self):
         self.client = APIClient()
 
-    def test_private_list_coins(self):
+    def test_private_list_coins(self: Self):
         url = reverse('_coins-list') + "?limit=100"
         response = self.client.get(url)
         coins = Coin.objects.all()
@@ -24,6 +25,6 @@ class CoinViewSetTestCase(APITestCase):
         self.assertEqual(response.data["results"], serializer.data)
         self.assertEqual(len(response.data["results"]), 14)
 
-    def test_count_coin(self):
+    def test_count_coin(self: Self):
         coins = Coin.objects.all()
         self.assertEqual(len(coins), 14)

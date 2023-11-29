@@ -1,3 +1,4 @@
+from typing_extensions import Self
 
 from backend.libs.networks.rest import Rest
 
@@ -19,7 +20,7 @@ class CoinMarketCapAdapter:
         )
         self.price_decimals = price_decimals
 
-    def get_currency_price(self, currency: str) -> int:
+    def get_currency_price(self: Self, currency: str) -> int:
         if currency == "USDT":
             return 1 * (10 ** self.price_decimals)
 

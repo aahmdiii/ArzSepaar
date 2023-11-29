@@ -63,7 +63,9 @@ def callback(request: Request):
                 log.error(f"Error in post withdrawal: {e}")
                 return
 
-            log.info(f"Bank Deposit Id:{withdrawal['withdraw_order_id']}, Binance withdrawal id:{binance_withdraw_id}")
+            log.info(
+                f"Bank Deposit Id:{withdrawal['withdraw_order_id']},"
+                f" Binance withdrawal id:{binance_withdraw_id}")
 
         case "buy":
             order: BinanceBuyOrder = request["payload"]
@@ -77,8 +79,9 @@ def callback(request: Request):
 
             bought_amount = response["executedQty"]
 
-            # this try/except block guarantees that running into some problem while adding request to gateway queue
-            # won't result in buying the coin for several times in binance
+            # this try/except block guarantees that running into some problem
+            # while adding request to gateway queue won't result in buying
+            # the coin for several times in binance
             try:
                 gateway.bank_deposit_binance_withdraw(
                     details={
@@ -117,11 +120,15 @@ def callback(request: Request):
 
             )
             log.info(
-                f"converted [{payload['amount']} {payload['origin_coin_code']} {payload['destination_coin_code']}]")
+                f"converted [{payload['amount']} {payload['origin_coin_code']}"
+                f" {payload['destination_coin_code']}]",
+            )
         case "withdraw_and_update_conversion":
             payload = request["payload"]
 
-            log.info(f"sleep {WITHDRAW_DELAY} for withdraw and update conversion")
+            log.info(
+                f"sleep {WITHDRAW_DELAY} for withdraw and update conversion",
+            )
             sleep(WITHDRAW_DELAY)
 
             log.info(f"withdraw_and_update_conversion {payload}")

@@ -36,7 +36,11 @@ def hooker(hook: dict):
         try:
             hmac_secret = json.dumps(hook["hmac_secret"])
             signature = cipher.sign(data, hmac_secret)
-            response = client.post(url=hook["url"], data=data, headers={"X-Signature": signature})
+            response = client.post(
+                url=hook["url"],
+                data=data,
+                headers={"X-Signature": signature},
+            )
 
             status = response.status_code
             log.info("done!")

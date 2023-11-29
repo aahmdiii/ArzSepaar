@@ -64,7 +64,8 @@ async def post_order(request: Request) -> Response:
     body = await request.json()
     validated = OrderValidator(**body)
     params = {
-        "symbol": f"{validated.origin_coin_code}{validated.destination_coin_code}",
+        "symbol": f"{validated.origin_coin_code}"
+                  f"{validated.destination_coin_code}",
         "side": validated.side,
         "type": "MARKET",
     }
@@ -86,7 +87,10 @@ async def post_withdraw(request: Request) -> Response:
         if validated.network == "BNB":
             network = "BSC"
         amount = decimal.Decimal(validated.amount)
-        amount = amount.quantize(decimal.Decimal("0.000001"), rounding=decimal.ROUND_DOWN)
+        amount = amount.quantize(
+            decimal.Decimal("0.000001"),
+            rounding=decimal.ROUND_DOWN,
+        )
         params = {
             "coin": validated.coin,
             "network": network,
@@ -163,9 +167,13 @@ async def post_convert(request: Request) -> Response:
             params["side"] = "BUY"
 
             quote_order_qty = decimal.Decimal(
-                float(mid_order["cummulativeQuoteQty"]) - float(mid_order["fills"][0]["commission"]),
+                float(mid_order["cummulativeQuoteQty"])
+                - float(mid_order["fills"][0]["commission"]),
             )
-            quote_order_qty = quote_order_qty.quantize(decimal.Decimal("0.00000001"), rounding=decimal.ROUND_DOWN)
+            quote_order_qty = quote_order_qty.quantize(
+                decimal.Decimal("0.00000001"),
+                rounding=decimal.ROUND_DOWN,
+            )
             params["quoteOrderQty"] = quote_order_qty
 
             order = client.new_order(**params)
@@ -180,7 +188,8 @@ async def post_convert(request: Request) -> Response:
         commission = float(order["fills"][0]["commission"])
 
         result = {
-            "symbol": f"{validated.origin_coin_code}{validated.destination_coin_code}",
+            "symbol": f"{validated.origin_coin_code}"
+                      f"{validated.destination_coin_code}",
             "amount": amount - commission,
         }
         return JSONResponse(result)

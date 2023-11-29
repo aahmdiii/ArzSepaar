@@ -19,6 +19,7 @@ from rest_framework.status import (
     HTTP_204_NO_CONTENT,
 )
 from rest_framework.viewsets import GenericViewSet, ReadOnlyModelViewSet
+from typing_extensions import Self
 
 from backend.srvs.gateway.core.authentication import ShopTokenAuthentication
 from backend.srvs.gateway.core.models import (
@@ -100,7 +101,7 @@ class UserViewSet(
     throttle_scope = "merchant"
     serializer_class = UserSerializer
 
-    def get_queryset(self) -> QuerySet:
+    def get_queryset(self: Self) -> QuerySet:
         user = self.request.user
         return self.queryset.filter(id=user.id)
 
@@ -113,7 +114,7 @@ class SessionViewSet(ReadOnlyModelViewSet):
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     ordering_fields = ["created_at"]
 
-    def get_queryset(self) -> QuerySet:
+    def get_queryset(self: Self) -> QuerySet:
         user = self.request.user
         return self.queryset.filter(user=user.id).all()
 
@@ -134,7 +135,7 @@ class ShopViewSet(
         "created_at": ["gt", "lt"],
     }
 
-    def get_queryset(self) -> QuerySet:
+    def get_queryset(self: Self) -> QuerySet:
         user: User = User.objects.get(id=self.request.user.id)
         return user.available_shops
 
@@ -142,10 +143,14 @@ class ShopViewSet(
         methods=["post"],
         detail=False,
         url_path="create-with-password",
-        permission_classes=[IsAuthenticated, ShopPermission, WithPasswordPermission],
+        permission_classes=[
+            IsAuthenticated,
+            ShopPermission,
+            WithPasswordPermission,
+        ],
         serializer_class=ShopCreateSerializer,
     )
-    def create_with_password(self, request: Request) -> Response:
+    def create_with_password(self: Self, request: Request) -> Response:
         serializer = ShopCreateSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
@@ -164,9 +169,13 @@ class ShopViewSet(
         detail=True,
         serializer_class=ShopUpdateWithPasswordSerializer,
         url_path="update-with-password",
-        permission_classes=[IsAuthenticated, ShopPermission, WithPasswordPermission],
+        permission_classes=[
+            IsAuthenticated,
+            ShopPermission,
+            WithPasswordPermission,
+        ],
     )
-    def update_with_password(self, request: Request, pk=None) -> Response:
+    def update_with_password(self: Self, request: Request, pk=None) -> Response:
         shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
         serializer = ShopUpdateWithPasswordSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -187,13 +196,17 @@ class ShopViewSet(
         serializer_class=EmptySerializer,
         url_path="default",
     )
-    def default(self, request: Request, pk=None) -> Response:
+    def default(self: Self, request: Request, pk=None) -> Response:
         user: User = User.objects.get(id=self.request.user.id)
         shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
         user.default_shop = shop
         user.save()
 
-        serializer = ShopSerializer(shop, many=False, context={"request": self.request})
+        serializer = ShopSerializer(
+            shop,
+            many=False,
+            context={"request": self.request},
+        )
         return Response(serializer.data)
 
     @action(
@@ -202,7 +215,11 @@ class ShopViewSet(
         url_path="total-deposits-summary",
         serializer_class=ShopTotalInvoicesDigestSerializer,
     )
-    def total_deposits_summary(self, request: Request, pk=None) -> Response:
+    def total_deposits_summary(
+            self: Self,
+            request: Request,
+            pk=None,
+    ) -> Response:
         _ = request
         del request
 
@@ -216,7 +233,7 @@ class ShopViewSet(
         serializer_class=ShopBalanceSerializer,
         url_path="balance",
     )
-    def balance(self, request: Request, pk=None) -> Response:
+    def balance(self: Self, request: Request, pk=None) -> Response:
         _ = request
         del request
 
@@ -229,7 +246,7 @@ class ShopViewSet(
         serializer_class=ShopBalanceSerializer,
         url_path="affiliate-balance",
     )
-    def affiliate_balance(self, request: Request, pk=None) -> Response:
+    def affiliate_balance(self: Self, request: Request, pk=None) -> Response:
         _ = request
         del request
 
@@ -242,7 +259,7 @@ class ShopViewSet(
         serializer_class=ShopBalanceSerializer,
         url_path="estimated-balance",
     )
-    def estimated_balance(self, request: Request, pk=None) -> Response:
+    def estimated_balance(self: Self, request: Request, pk=None) -> Response:
         _ = request
         del request
 
@@ -256,7 +273,7 @@ class ShopViewSet(
         serializer_class=AffiliateStatsSerializer,
         url_path="affiliate-stats",
     )
-    def affiliate_stats(self, request: Request, pk=None) -> Response:
+    def affiliate_stats(self: Self, request: Request, pk=None) -> Response:
         _ = request
         del request
 
@@ -297,7 +314,7 @@ class ShopViewSet(
             "shop": ["exact"],
         }
 
-        def get_queryset(self) -> QuerySet:
+        def get_queryset(self: Self) -> QuerySet:
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
@@ -326,7 +343,7 @@ class ShopViewSet(
             "shop_settings": ["exact"],
         }
 
-        def get_queryset(self) -> QuerySet:
+        def get_queryset(self: Self) -> QuerySet:
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
@@ -350,12 +367,12 @@ class ShopViewSet(
         }
         ordering_fields = ["created_at"]
 
-        def get_authenticators(self):
+        def get_authenticators(self: Self):
             authentication_classes = list(self.authentication_classes)
             authentication_classes.append(ShopTokenAuthentication)
             return [auth() for auth in authentication_classes]
 
-        def get_queryset(self) -> QuerySet:
+        def get_queryset(self: Self) -> QuerySet:
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
@@ -377,7 +394,7 @@ class ShopViewSet(
             "created_at": ["gt", "lt"],
         }
 
-        def get_queryset(self) -> QuerySet:
+        def get_queryset(self: Self) -> QuerySet:
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
@@ -399,7 +416,7 @@ class ShopViewSet(
             "created_at": ["gt", "lt"],
         }
 
-        def get_queryset(self) -> QuerySet:
+        def get_queryset(self: Self) -> QuerySet:
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
@@ -421,12 +438,12 @@ class ShopViewSet(
             "created_at": ["gt", "lt"],
         }
 
-        def get_authenticators(self):
+        def get_authenticators(self: Self):
             authentication_classes = list(self.authentication_classes)
             authentication_classes.append(ShopTokenAuthentication)
             return [auth() for auth in authentication_classes]
 
-        def get_queryset(self) -> QuerySet:
+        def get_queryset(self: Self) -> QuerySet:
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
@@ -438,11 +455,20 @@ class ShopViewSet(
             detail=True,
             serializer_class=InviteSubscriptionCustomerSerializer,
         )
-        def invite_customer(self, request: Request, pk=None, *args, **kwargs) -> Response:
+        def invite_customer(
+                self: Self,
+                request: Request,
+                pk=None,
+                *args,
+                **kwargs,
+        ) -> Response:
             serializer = InviteSubscriptionCustomerSerializer(data=request.data)
             serializer.is_valid(raise_exception=True)
             validated_data = serializer.validated_data
-            subscription: Subscription = get_object_or_404(self.get_queryset(), pk=pk)
+            subscription: Subscription = get_object_or_404(
+                self.get_queryset(),
+                pk=pk,
+            )
 
             subscription_customer = SubscriptionCustomer(
                 email=validated_data["email"],
@@ -450,8 +476,13 @@ class ShopViewSet(
             )
             subscription_customer.save()
 
-            result_serializer = InviteSubscriptionCustomerSerializer(instance=subscription_customer)
-            return Response(status=HTTP_201_CREATED, data=result_serializer.data)
+            result_serializer = InviteSubscriptionCustomerSerializer(
+                instance=subscription_customer,
+            )
+            return Response(
+                status=HTTP_201_CREATED,
+                data=result_serializer.data,
+            )
 
     class MassWithdrawalViewSet(
         CreateModelMixin,
@@ -470,14 +501,18 @@ class ShopViewSet(
         }
         ordering_fields = ["created_at"]
 
-        def get_permissions(self) -> list[BasePermission]:
+        def get_permissions(self: Self) -> list[BasePermission]:
             permission_classes: list = self.permission_classes.copy()
             if self.action == "create":
-                permission_classes += [WithKYCPermission, WithOTPPermission, IsIPValidPermission]
+                permission_classes += [
+                    WithKYCPermission,
+                    WithOTPPermission,
+                    IsIPValidPermission,
+                ]
 
             return [permission() for permission in permission_classes]
 
-        def get_queryset(self) -> QuerySet:
+        def get_queryset(self: Self) -> QuerySet:
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
@@ -494,16 +529,18 @@ class ShopViewSet(
         }
         ordering_fields = ["created_at"]
 
-        def get_queryset(self) -> QuerySet:
+        def get_queryset(self: Self) -> QuerySet:
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
             return self.queryset.filter(shop=shop)
 
-        def list(self, request: Request, **kwargs) -> Response:
+        def list(self: Self, request: Request, **kwargs) -> Response:
             filtered_qs: QuerySet = self.filter_queryset(self.get_queryset())
 
-            currencies_shares = DailyCurrencyDepositViewTable.currencies_shares(filtered_qs)
+            currencies_shares = DailyCurrencyDepositViewTable.currencies_shares(
+                filtered_qs,
+            )
             currencies_shares = self.paginate_queryset(currencies_shares)
             result_serializer = DailyDepositCurrencySerializer(
                 currencies_shares,
@@ -512,7 +549,10 @@ class ShopViewSet(
             return self.get_paginated_response(result_serializer.data)
 
     class DailyDepositViewSet(ListModelMixin, GenericViewSet):
-        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
+        permission_classes = [
+            IsAuthenticated,
+            IsOwnerOrMemberPermission,
+        ]
         queryset = DailyDepositViewTable.objects.all()
         throttle_scope = "merchant"
         serializer_class = PeriodicallyDepositSerializer
@@ -522,7 +562,7 @@ class ShopViewSet(
         }
         ordering_fields = ["created_at"]
 
-        def get_queryset(self) -> QuerySet:
+        def get_queryset(self: Self) -> QuerySet:
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
@@ -539,7 +579,7 @@ class ShopViewSet(
         }
         ordering_fields = ["created_at"]
 
-        def get_queryset(self) -> QuerySet:
+        def get_queryset(self: Self) -> QuerySet:
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
@@ -559,7 +599,7 @@ class ShopViewSet(
         }
         ordering_fields = ["created_at"]
 
-        def get_queryset(self) -> QuerySet:
+        def get_queryset(self: Self) -> QuerySet:
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
@@ -577,13 +617,18 @@ class ShopViewSet(
         }
         ordering_fields = ["total_amount", "transaction_count"]
 
-        def get_queryset(self) -> QuerySet:
+        def get_queryset(self: Self) -> QuerySet:
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
             return self.queryset.filter(shop=shop)
 
-    class PaymentsViewSet(CreateModelMixin, ListModelMixin, RetrieveModelMixin, GenericViewSet):
+    class PaymentsViewSet(
+        CreateModelMixin,
+        ListModelMixin,
+        RetrieveModelMixin,
+        GenericViewSet,
+    ):
         permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
         queryset = Payment.objects.all()
         throttle_scope = "merchant"
@@ -602,12 +647,12 @@ class ShopViewSet(
         }
         ordering_fields = ["created_at"]
 
-        def get_authenticators(self):
+        def get_authenticators(self: Self):
             authentication_classes = list(self.authentication_classes)
             authentication_classes.append(ShopTokenAuthentication)
             return [auth() for auth in authentication_classes]
 
-        def get_queryset(self) -> QuerySet:
+        def get_queryset(self: Self) -> QuerySet:
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
@@ -627,7 +672,7 @@ class ShopViewSet(
         }
         ordering_fields = ["created_at"]
 
-        def get_queryset(self) -> QuerySet:
+        def get_queryset(self: Self) -> QuerySet:
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
@@ -648,7 +693,7 @@ class ShopViewSet(
         }
         ordering_fields = ["created_at"]
 
-        def get_permissions(self) -> list[BasePermission]:
+        def get_permissions(self: Self) -> list[BasePermission]:
             permission_classes: list = self.permission_classes.copy()
             if self.action == "create":
                 permission_classes += [
@@ -660,7 +705,7 @@ class ShopViewSet(
 
             return [permission() for permission in permission_classes]
 
-        def get_queryset(self) -> QuerySet:
+        def get_queryset(self: Self) -> QuerySet:
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
@@ -669,7 +714,11 @@ class ShopViewSet(
                 type=Withdrawal.Type.WITHDRAW,
             )
 
-    class AffiliateWithdrawalsViewSet(CreateModelMixin, ListModelMixin, GenericViewSet):
+    class AffiliateWithdrawalsViewSet(
+        CreateModelMixin,
+        ListModelMixin,
+        GenericViewSet,
+    ):
         permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
         queryset = Withdrawal.objects.all()
         throttle_scope = "merchant"
@@ -684,14 +733,18 @@ class ShopViewSet(
         }
         ordering_fields = ["created_at"]
 
-        def get_permissions(self) -> list[BasePermission]:
+        def get_permissions(self: Self) -> list[BasePermission]:
             permission_classes: list = self.permission_classes.copy()
             if self.action == "create":
-                permission_classes += [WithKYCPermission, WithOTPPermission, IsIPValidPermission]
+                permission_classes += [
+                    WithKYCPermission,
+                    WithOTPPermission,
+                    IsIPValidPermission,
+                ]
 
             return [permission() for permission in permission_classes]
 
-        def get_queryset(self) -> QuerySet:
+        def get_queryset(self: Self) -> QuerySet:
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
@@ -717,13 +770,13 @@ class ShopViewSet(
         }
         ordering_fields = ["created_at"]
 
-        def get_queryset(self) -> QuerySet:
+        def get_queryset(self: Self) -> QuerySet:
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
             return self.queryset.filter(shop=shop)
 
-        def destroy(self, request: Request, *args, **kwargs) -> Response:
+        def destroy(self: Self, request: Request, *args, **kwargs) -> Response:
             referral_link: ReferralLink = self.get_object()
             referral_link.soft_delete()
             return Response(status=HTTP_204_NO_CONTENT)
@@ -737,16 +790,20 @@ class ShopViewSet(
         filterset_fields = {}
         ordering_fields = ["created_at"]
 
-        def get_queryset(self) -> QuerySet:
+        def get_queryset(self: Self) -> QuerySet:
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
             return self.queryset.filter(shop=shop)
 
-        def get_object(self) -> ShopCurrency:
+        def get_object(self: Self) -> ShopCurrency:
             shop_id = self.kwargs["shop_pk"]
             currency_id = self.kwargs["pk"]
-            shop_currency = get_object_or_404(self.get_queryset(), shop_id=shop_id, currency_id=currency_id)
+            shop_currency = get_object_or_404(
+                self.get_queryset(),
+                shop_id=shop_id,
+                currency_id=currency_id,
+            )
             return shop_currency
 
     class ShopWalletViewSet(
@@ -769,14 +826,14 @@ class ShopViewSet(
         }
         ordering_fields = ["created_at"]
 
-        def get_permissions(self) -> list[BasePermission]:
+        def get_permissions(self: Self) -> list[BasePermission]:
             permission_classes: list = self.permission_classes.copy()
             if (self.action == "create") or (self.action == "update"):
                 permission_classes.append(WithOTPPermission)
 
             return [permission() for permission in permission_classes]
 
-        def get_queryset(self):
+        def get_queryset(self: Self):
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
@@ -800,14 +857,14 @@ class ShopViewSet(
             "created_at": ["gt", "lt"],
         }
 
-        def get_permissions(self) -> list[BasePermission]:
+        def get_permissions(self: Self) -> list[BasePermission]:
             permission_classes: list = self.permission_classes.copy()
             if (self.action == "create") or (self.action == "update"):
                 permission_classes.append(WithOTPPermission)
 
             return [permission() for permission in permission_classes]
 
-        def get_queryset(self):
+        def get_queryset(self: Self):
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)

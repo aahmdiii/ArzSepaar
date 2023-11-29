@@ -1,6 +1,7 @@
 import os
 from copy import deepcopy
 from unittest import mock
+from typing_extensions import Self
 
 from django.http.response import HttpResponseBase
 from django.test import (
@@ -13,7 +14,7 @@ from backend.srvs.gateway.core.models import User
 
 
 class TestViews(TestCase):
-    def setUp(self) -> None:
+    def setUp(self: Self) -> None:
         self.client = Client()
         self.user_credentials = {
             "first_name": "Asghar",
@@ -27,17 +28,23 @@ class TestViews(TestCase):
             "g-recaptcha-response": "PASSED",
         }
 
-    def test_login_GET(self) -> None:
+    def test_login_GET(self: Self) -> None:
         response = self.client.get(reverse("login"))
         self.assertEquals(response.status_code, 200)
-        self.assertTemplateUsed(response, "registration/login.html")
+        self.assertTemplateUsed(
+            response,
+            "registration/login.html",
+        )
 
-    def test_signup_GET(self) -> None:
+    def test_signup_GET(self: Self) -> None:
         response = self.client.get(reverse("signup"))
         self.assertEquals(response.status_code, 200)
-        self.assertTemplateUsed(response, "registration/signup.html")
+        self.assertTemplateUsed(
+            response,
+            "registration/signup.html",
+        )
 
-    def test_signup_POST_creates_user_successful(self) -> None:
+    def test_signup_POST_creates_user_successful(self: Self) -> None:
         payload = deepcopy(self.user_credentials)
 
         response = self._signup_without_captcha(payload)
@@ -49,7 +56,7 @@ class TestViews(TestCase):
         users = User.objects.all()
         self.assertEqual(users.count(), 1)
 
-    def test_signup_POST_required_field_not_create_user(self) -> None:
+    def test_signup_POST_required_field_not_create_user(self: Self) -> None:
         # TODO test for all required fields
         # required_fields = ["shop", "email", "phone", "password1", "password2"]
 
@@ -64,7 +71,7 @@ class TestViews(TestCase):
         users = User.objects.all()
         self.assertEqual(users.count(), 0)
 
-    def test_signup_POST_duplicate_email_not_create_user(self) -> None:
+    def test_signup_POST_duplicate_email_not_create_user(self: Self) -> None:
         # create user for first time
         User.objects.create_user(
             first_name=self.user_credentials["first_name"],
@@ -84,7 +91,7 @@ class TestViews(TestCase):
         users = User.objects.all()
         self.assertEqual(users.count(), 1)
 
-    def test_signup_POST_duplicate_phone_not_create_user(self) -> None:
+    def test_signup_POST_duplicate_phone_not_create_user(self: Self) -> None:
         # create user for first time
         User.objects.create_user(
             first_name=self.user_credentials["first_name"],
@@ -104,7 +111,7 @@ class TestViews(TestCase):
         users = User.objects.all()
         self.assertEqual(users.count(), 1)
 
-    def test_login_POST_login_successful(self) -> None:
+    def test_login_POST_login_successful(self: Self) -> None:
         User.objects.create_user(
             first_name=self.user_credentials["first_name"],
             last_name=self.user_credentials["last_name"],
@@ -125,7 +132,7 @@ class TestViews(TestCase):
         # check redirects to panel
         self.assertEqual(response.url, reverse('panel'))
 
-    def test_login_POST_wrong_username_login_fails(self) -> None:
+    def test_login_POST_wrong_username_login_fails(self: Self) -> None:
         User.objects.create_user(
             first_name=self.user_credentials["first_name"],
             last_name=self.user_credentials["last_name"],
@@ -145,10 +152,11 @@ class TestViews(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(
             response,
-            "Please enter a correct username and password. Note that both fields may be case-sensitive."
+            "Please enter a correct username and password."
+            " Note that both fields may be case-sensitive."
         )
 
-    def test_login_POST_wrong_password_login_fails(self) -> None:
+    def test_login_POST_wrong_password_login_fails(self: Self) -> None:
         User.objects.create_user(
             first_name=self.user_credentials["first_name"],
             last_name=self.user_credentials["last_name"],
@@ -168,16 +176,21 @@ class TestViews(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(
             response,
-            "Please enter a correct username and password. Note that both fields may be case-sensitive."
+            "Please enter a correct username and password."
+            " Note that both fields may be case-sensitive."
         )
 
-    def _signup_without_captcha(self, payload: dict) -> HttpResponseBase:
+    def _signup_without_captcha(self: Self, payload: dict) -> HttpResponseBase:
         return self._post_without_captcha(reverse('signup'), payload)
 
-    def _signin_without_captcha(self, payload: dict) -> HttpResponseBase:
+    def _signin_without_captcha(self: Self, payload: dict) -> HttpResponseBase:
         return self._post_without_captcha(reverse('login'), payload)
 
-    def _post_without_captcha(self, url: str, payload: dict) -> HttpResponseBase:
+    def _post_without_captcha(
+            self: Self,
+            url: str,
+            payload: dict,
+    ) -> HttpResponseBase:
         with mock.patch.dict(os.environ, {"RECAPTCHA_TESTING": "True"}):
             response = self.client.post(url, payload)
         return response

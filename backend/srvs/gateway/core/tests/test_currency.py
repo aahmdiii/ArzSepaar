@@ -4,6 +4,7 @@ from rest_framework.test import (
     APITestCase,
     APIClient,
 )
+from typing_extensions import Self
 
 from backend.srvs.gateway.core.models import Currency
 from backend.srvs.gateway.core.serializers import (
@@ -12,10 +13,10 @@ from backend.srvs.gateway.core.serializers import (
 
 
 class CurrencyViewSetTestCase(APITestCase):
-    def setUp(self):
+    def setUp(self: Self):
         self.client = APIClient()
 
-    def test_private_list_currencies(self):
+    def test_private_list_currencies(self: Self):
         url = reverse('_currencies-list') + "?limit=100"
         response = self.client.get(url)
         currencies = Currency.objects.all()
@@ -24,6 +25,6 @@ class CurrencyViewSetTestCase(APITestCase):
         self.assertEqual(response.data["results"], serializer.data)
         self.assertEqual(len(response.data["results"]), 15)
 
-    def test_count_currencies(self):
+    def test_count_currencies(self: Self):
         currencies = Currency.objects.all()
         self.assertEqual(len(currencies), 15)

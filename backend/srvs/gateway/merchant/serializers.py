@@ -24,6 +24,7 @@ from rest_framework.serializers import (
     Serializer,
 )
 from rest_framework.validators import UniqueValidator
+from typing_extensions import Self
 
 from backend.srvs.gateway.core.exceptions import (
     CurrencyDoesNotExist,
@@ -75,7 +76,7 @@ class ShopTokenSerializer(ModelSerializer):
             "created",
         ]
 
-    def create(self, validated_data):
+    def create(self: Self, validated_data):
         shop_pk = self.context["view"].kwargs.get("shop_pk")
         shop: Shop = get_object_or_404(Shop, id=shop_pk)
 
@@ -315,8 +316,10 @@ class InvoiceSerializer(BaseSerializer):
             "reference",
         ]
 
-    def create(self, validated_data):
-        validated_data["shop"] = Shop.objects.get(id=self.context["view"].kwargs["shop_pk"])
+    def create(self: Self, validated_data):
+        validated_data["shop"] = Shop.objects.get(
+            id=self.context["view"].kwargs["shop_pk"],
+        )
 
         currency_name = validated_data.pop("currency").pop("name")
         try:
@@ -386,7 +389,10 @@ class PaymentSerializer(BaseSerializer):
         read_only=True,
     )
     preliminary_model: CharField = CharField(read_only=True)
-    preliminary_reference: CharField = CharField(source="preliminary_transaction.reference", read_only=True)
+    preliminary_reference: CharField = CharField(
+        source="preliminary_transaction.reference",
+        read_only=True,
+    )
 
     class Meta:
         model = Payment
@@ -414,7 +420,7 @@ class PaymentSerializer(BaseSerializer):
             "invoice_amount",
         ]
 
-    def create(self, validated_data):
+    def create(self: Self, validated_data):
         currency_name = validated_data.pop("currency").pop("name")
         try:
             currency: Currency = Currency.objects.get(name=currency_name)
@@ -423,8 +429,12 @@ class PaymentSerializer(BaseSerializer):
 
         validated_data["currency"] = currency
 
-        validated_data["preliminary_transaction"] = PreliminaryTransaction.objects.create(
-            shop=Shop.objects.get(id=self.context["view"].kwargs["shop_pk"]),
+        validated_data["preliminary_transaction"] = (
+            PreliminaryTransaction.objects.create(
+                shop=Shop.objects.get(
+                    id=self.context["view"].kwargs["shop_pk"],
+                ),
+            )
         )
 
         amount = validated_data.pop("standard_amount")
@@ -451,7 +461,10 @@ class BaseWithdrawalSerializer(BaseSerializer):
         required=False,
         allow_blank=True,
     )
-    shop: UUIDField = UUIDField(source="preliminary_transaction.shop", read_only=True)
+    shop: UUIDField = UUIDField(
+        source="preliminary_transaction.shop",
+        read_only=True,
+    )
     reference: CharField = CharField(read_only=True)
     status: CharField = CharField(read_only=True)
     fee: DecimalField = DecimalField(
@@ -490,7 +503,7 @@ class WithdrawalSerializer(BaseWithdrawalSerializer, WithOTPSerializer):
             *WithOTPSerializer.Meta.fields,
         ]
 
-    def create(self, validated_data):
+    def create(self: Self, validated_data):
         shop_pk = self.context["view"].kwargs.get("shop_pk")
 
         currency_name = validated_data.pop("currency").pop("name")
@@ -501,7 +514,9 @@ class WithdrawalSerializer(BaseWithdrawalSerializer, WithOTPSerializer):
 
         validated_data["currency"] = currency
 
-        preliminary_transaction = PreliminaryTransaction.objects.create(shop_id=shop_pk)
+        preliminary_transaction = PreliminaryTransaction.objects.create(
+            shop_id=shop_pk,
+        )
         validated_data["preliminary_transaction"] = preliminary_transaction
 
         validated_data["type"] = Withdrawal.Type.WITHDRAW
@@ -511,7 +526,10 @@ class WithdrawalSerializer(BaseWithdrawalSerializer, WithOTPSerializer):
         return super().create(validated_data)
 
 
-class AffiliateWithdrawalSerializer(BaseWithdrawalSerializer, WithOTPSerializer):
+class AffiliateWithdrawalSerializer(
+    BaseWithdrawalSerializer,
+    WithOTPSerializer,
+):
     currency: CharField = CharField(source="currency.name", read_only=True)
 
     class Meta(BaseWithdrawalSerializer.Meta):
@@ -520,11 +538,13 @@ class AffiliateWithdrawalSerializer(BaseWithdrawalSerializer, WithOTPSerializer)
             *WithOTPSerializer.Meta.fields,
         ]
 
-    def create(self, validated_data):
+    def create(self: Self, validated_data):
         shop_pk = self.context["view"].kwargs.get("shop_pk")
 
         currency: Currency = Currency.objects.get(name="USDTTRC20")
-        preliminary_transaction = PreliminaryTransaction.objects.create(shop_id=shop_pk)
+        preliminary_transaction = PreliminaryTransaction.objects.create(
+            shop_id=shop_pk,
+        )
 
         validated_data["currency"] = currency
         validated_data["preliminary_transaction"] = preliminary_transaction
@@ -549,19 +569,26 @@ class MassWithdrawalSerializer(WithOTPSerializer, BaseSerializer):
             "withdrawals",
         ]
 
-    def create(self, validated_data):
-        validated_data["shop"] = Shop.objects.get(id=self.context["view"].kwargs["shop_pk"])
+    def create(self: Self, validated_data):
+        validated_data["shop"] = Shop.objects.get(
+            id=self.context["view"].kwargs["shop_pk"],
+        )
         with db_transaction.atomic():
             withdrawals = validated_data.pop("withdrawals")
             mass_withdrawal: MassWithdrawal = super().create(validated_data)
 
             for withdrawal in withdrawals:
                 try:
-                    currency: Currency = Currency.objects.get(name=withdrawal["currency"]["name"])
+                    currency: Currency = Currency.objects.get(
+                        name=withdrawal["currency"]["name"],
+                    )
                 except Currency.DoesNotExist:
                     raise CurrencyDoesNotExist
 
-                amount = withdrawal["standard_amount"] * 10 ** currency.coin.decimals
+                amount = (
+                        withdrawal["standard_amount"]
+                        * 10 ** currency.coin.decimals
+                )
                 withdrawal: Withdrawal = Withdrawal(
                     currency=currency,
                     amount=amount,
@@ -584,7 +611,10 @@ class ConversionSerializer(BaseSerializer):
         required=True,
     )
     currency: CharField = CharField(source="currency.name", required=True)
-    destination_currency: CharField = CharField(source="destination_currency.name", required=True)
+    destination_currency: CharField = CharField(
+        source="destination_currency.name",
+        required=True,
+    )
     shop: UUIDField = UUIDField(
         source="preliminary_transaction.shop",
         read_only=True,
@@ -627,7 +657,7 @@ class ConversionSerializer(BaseSerializer):
             "type",
         ]
 
-    def create(self, validated_data):
+    def create(self: Self, validated_data):
         shop_pk = self.context["view"].kwargs.get("shop_pk")
 
         currency_name = validated_data.pop("currency").pop("name")
@@ -637,14 +667,20 @@ class ConversionSerializer(BaseSerializer):
             raise CurrencyDoesNotExist
         validated_data["currency"] = currency
 
-        destination_currency_name = validated_data.pop("destination_currency").pop("name")
+        destination_currency_name = validated_data.pop(
+            "destination_currency",
+        ).pop("name")
         try:
-            destination_currency: Currency = Currency.objects.get(name=destination_currency_name)
+            destination_currency: Currency = Currency.objects.get(
+                name=destination_currency_name,
+            )
         except Currency.DoesNotExist:
             raise CurrencyDoesNotExist
         validated_data["destination_currency"] = destination_currency
 
-        preliminary_transaction = PreliminaryTransaction.objects.create(shop_id=shop_pk)
+        preliminary_transaction = PreliminaryTransaction.objects.create(
+            shop_id=shop_pk,
+        )
         validated_data["preliminary_transaction"] = preliminary_transaction
 
         validated_data["type"] = Conversion.Type.MANUAL_CONVERT
@@ -686,7 +722,8 @@ class ReferralLinkSerializer(ModelSerializer):
         validators=[
             UniqueValidator(
                 queryset=ReferralLink.objects.all(),
-                message="This value have been chosen by someone else, please pick another.",
+                message="This value have been chosen by someone else, "
+                        "please pick another.",
             ),
         ],
     )
@@ -711,8 +748,10 @@ class ReferralLinkSerializer(ModelSerializer):
             "visited_count",
         ]
 
-    def create(self, validated_data):
-        validated_data["shop"] = Shop.objects.get(id=self.context["view"].kwargs["shop_pk"])
+    def create(self: Self, validated_data):
+        validated_data["shop"] = Shop.objects.get(
+            id=self.context["view"].kwargs["shop_pk"],
+        )
         return ReferralLink.objects.create(**validated_data)
 
 
@@ -742,7 +781,7 @@ class MemberSerializer(BaseSerializer):
 
         return user
 
-    def create(self, validated_data):
+    def create(self: Self, validated_data):
         shop_pk = self.context["view"].kwargs.get("shop_pk")
         validated_data["shop_id"] = shop_pk
         return super().create(validated_data)
@@ -771,8 +810,10 @@ class DonationLinkSerializer(BaseSerializer):
             "transactions_count",
         ]
 
-    def create(self, validated_data):
-        validated_data["shop"] = Shop.objects.get(id=self.context["view"].kwargs["shop_pk"])
+    def create(self: Self, validated_data):
+        validated_data["shop"] = Shop.objects.get(
+            id=self.context["view"].kwargs["shop_pk"],
+        )
         return super().create(validated_data)
 
 
@@ -787,8 +828,10 @@ class PosLinkSerializer(BaseSerializer):
             "slug",
         ]
 
-    def create(self, validated_data):
-        validated_data["shop"] = Shop.objects.get(id=self.context["view"].kwargs["shop_pk"])
+    def create(self: Self, validated_data):
+        validated_data["shop"] = Shop.objects.get(
+            id=self.context["view"].kwargs["shop_pk"],
+        )
         return super().create(validated_data)
 
 
@@ -819,7 +862,10 @@ class SubscriptionSerializer(BaseSerializer):
     )
     currency: CharField = CharField(source="currency.name", required=True)
     shop: UUIDField = UUIDField(read_only=True)
-    customers_count: IntegerField = IntegerField(source="existing_customers_count", read_only=True)
+    customers_count: IntegerField = IntegerField(
+        source="existing_customers_count",
+        read_only=True,
+    )
     reference: CharField = CharField(read_only=True)
 
     class Meta:
@@ -838,10 +884,12 @@ class SubscriptionSerializer(BaseSerializer):
             "customers_count",
         ]
 
-    def create(self, validated_data):
+    def create(self: Self, validated_data):
         customers = validated_data.pop("existing_customers", None)
 
-        validated_data["shop"] = Shop.objects.get(id=self.context["view"].kwargs["shop_pk"])
+        validated_data["shop"] = Shop.objects.get(
+            id=self.context["view"].kwargs["shop_pk"],
+        )
 
         currency_name = validated_data.pop("currency").pop("name")
         try:
@@ -865,7 +913,7 @@ class SubscriptionSerializer(BaseSerializer):
 
         return subscription
 
-    def update(self, instance, validated_data):
+    def update(self: Self, instance, validated_data):
         customers = validated_data.pop("existing_customers", None)
 
         currency_name = validated_data.pop("currency").pop("name")
@@ -882,7 +930,9 @@ class SubscriptionSerializer(BaseSerializer):
         if customers is None:
             return subscription
 
-        SubscriptionCustomer.objects.filter(subscription=subscription).update(is_deleted=True)
+        SubscriptionCustomer.objects.filter(
+            subscription=subscription,
+        ).update(is_deleted=True)
         for customer in customers:
             try:
                 SubscriptionCustomer.objects.create(
@@ -953,9 +1003,12 @@ class ShopWalletSerializer(WithOTPSerializer):
             "shop",
         ]
 
-    def create(self, validated_data):
+    def create(self: Self, validated_data):
         shop_pk = self.context["view"].kwargs["shop_pk"]
-        currency: Currency = get_object_or_404(Currency, name=validated_data["currency"]["name"])
+        currency: Currency = get_object_or_404(
+            Currency,
+            name=validated_data["currency"]["name"],
+        )
 
         validated_data["shop"] = get_object_or_404(Shop, pk=shop_pk)
         validated_data["currency"] = currency
@@ -978,6 +1031,8 @@ class ShopIPSerializer(WithOTPSerializer):
             "shop",
         ]
 
-    def create(self, validated_data):
-        validated_data["shop"] = Shop.objects.get(id=self.context["view"].kwargs["shop_pk"])
+    def create(self: Self, validated_data):
+        validated_data["shop"] = Shop.objects.get(
+            id=self.context["view"].kwargs["shop_pk"],
+        )
         return super().create(validated_data)

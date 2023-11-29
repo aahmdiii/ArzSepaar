@@ -1,9 +1,13 @@
-from allauth.account.forms import LoginForm, SignupForm
+from allauth.account.forms import (
+    LoginForm,
+    SignupForm,
+)
 from captcha.fields import ReCaptchaField
 from captcha.widgets import ReCaptchaV2Checkbox
 from django import forms
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
+from typing_extensions import Self
 
 from backend.srvs.gateway.core.models import ReferralLink
 
@@ -26,7 +30,7 @@ class UserRegisterForm(SignupForm):
             "referral",
         ]
 
-    def clean_referral(self):
+    def clean_referral(self: Self):
         referral_id = self.cleaned_data.get("referral")
         referral = None
         if referral_id:
@@ -36,7 +40,7 @@ class UserRegisterForm(SignupForm):
             referral = referral.first()
         return referral
 
-    def save(self, request):
+    def save(self: Self, request):
         user = super().save(request)
         user.referral_link = self.cleaned_data["referral"]
         user.save()

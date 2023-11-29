@@ -5,6 +5,7 @@ from requests import (
     Response,
     request,
 )
+from typing_extensions import Self
 
 TIMEOUT = 600
 
@@ -53,7 +54,12 @@ class BaseHttpClient:
         "User-Agent": "Sun 0.1.1",
     }
 
-    def __init__(self, *, base_url: str = None, headers: dict = None) -> None:
+    def __init__(
+            self: Self,
+            *,
+            base_url: str = None,
+            headers: dict = None,
+    ) -> None:
         self.base_url = base_url
         if headers:
             self.headers |= headers
@@ -71,8 +77,14 @@ class BaseHttpClient:
 
 
 class HttpClient(BaseHttpClient):
-    def get(self, *, url: str, headers: dict = None) -> Response:
+    def get(self: Self, *, url: str, headers: dict = None) -> Response:
         return self._request(method="get", url=url, headers=headers)
 
-    def post(self, *, url: str, data: str = None, headers: dict = None) -> Response:
+    def post(
+            self: Self,
+            *,
+            url: str,
+            data: str = None,
+            headers: dict = None,
+    ) -> Response:
         return self._request(method="post", url=url, data=data, headers=headers)

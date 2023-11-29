@@ -1,11 +1,18 @@
 import json
 from urllib.parse import urljoin
 
+from typing_extensions import Self
+
 from backend.libs.networks.http import BaseHttpClient
 
 
 class Rest(BaseHttpClient):
-    def __init__(self, *, base_url: str = None, headers: dict = None) -> None:
+    def __init__(
+            self: Self,
+            *,
+            base_url: str = None,
+            headers: dict = None,
+    ) -> None:
         _headers = {
             "content-type": "application/json",
         }
@@ -35,7 +42,12 @@ class Rest(BaseHttpClient):
         if data:
             _data = json.dumps(data)
 
-        resp = super()._request(method=method, url=url, data=_data, headers=headers)
+        resp = super()._request(
+            method=method,
+            url=url,
+            data=_data,
+            headers=headers,
+        )
 
         resp_dict: dict = {}
         if resp.content:
@@ -43,11 +55,11 @@ class Rest(BaseHttpClient):
 
         return resp_dict
 
-    def get(self, *, url: str, query_params: dict = None) -> dict:
+    def get(self: Self, *, url: str, query_params: dict = None) -> dict:
         query_params_ = self._dict_to_query_params(query_params)
         url_ = urljoin(url, query_params_)
 
         return self._request(method="get", url=url_)
 
-    def post(self, *, url: str, data: dict = None) -> dict:
+    def post(self: Self, *, url: str, data: dict = None) -> dict:
         return self._request(method="post", url=url, data=data)

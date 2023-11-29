@@ -1,15 +1,17 @@
 import json
 
+from typing_extensions import Self
+
 import redis as _redis
 
 
 class RedisAdapter:
-    def __init__(self, url: str) -> None:
+    def __init__(self: Self, url: str) -> None:
         self.client = _redis.Redis.from_url(
             url=url,
         )
 
-    def get(self, name: str) -> dict | None:
+    def get(self: Self, name: str) -> dict | None:
         value_bytes = self.client.get(name)
 
         value = None
@@ -18,13 +20,13 @@ class RedisAdapter:
 
         return value
 
-    def set(self, name: str, value: dict) -> bool:
+    def set(self: Self, name: str, value: dict) -> bool:
         _value = json.dumps(value)
         if self.client.set(name, _value):
             return True
         return False
 
-    def delete(self, name: str) -> bool:
+    def delete(self: Self, name: str) -> bool:
         if self.client.delete(name):
             return True
         return False

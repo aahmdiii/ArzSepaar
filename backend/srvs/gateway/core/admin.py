@@ -6,6 +6,7 @@ from django.db.models import QuerySet
 from django.http import HttpResponseRedirect
 from django.shortcuts import render
 from django.utils.html import format_html
+from typing_extensions import Self
 
 from backend.clients.binance import BinanceConnectionError
 from backend.srvs.gateway.core.exceptions import (
@@ -56,7 +57,7 @@ class UserAdmin(BaseUserAdmin):
     ]
 
     @admin.action(description="get otp secret")
-    def get_otp_secret(self, request, queryset: QuerySet):
+    def get_otp_secret(self: Self, request, queryset: QuerySet):
         if queryset.count() > 1:
             messages.error(request, "Please just select one item")
             return
@@ -65,9 +66,15 @@ class UserAdmin(BaseUserAdmin):
         for user in queryset:
             try:
                 secret = user.get_otp_secret()
-                messages.info(request, f"Secret for user:[{user.email}] is [ {secret} ]")
+                messages.info(
+                    request,
+                    f"Secret for user:[{user.email}] is [ {secret} ]",
+                )
             except Exception as ex:
-                messages.warning(request, f"Error for user:[{user.email}] [{str(ex)}]")
+                messages.warning(
+                    request,
+                    f"Error for user:[{user.email}] [{str(ex)}]",
+                )
 
 
 @admin.register(ReferralLink)
@@ -85,7 +92,7 @@ class ReferralLinkAdmin(admin.ModelAdmin):
     search_fields = ("id", "name")
     ordering = ("id",)
 
-    def creator(self, obj):
+    def creator(self: Self, obj):
         if not obj.shop:
             return None
         return format_html(
@@ -97,7 +104,7 @@ class ReferralLinkAdmin(admin.ModelAdmin):
     creator.allow_tags = True
     creator.short_description = "Owner"
 
-    def link(self, obj):
+    def link(self: Self, obj):
         return format_html(
             f'<a href="{obj}">link</a>',
         )
@@ -232,7 +239,7 @@ class PaymentAdmin(admin.ModelAdmin):
         "update_status",
     ]
 
-    def deposit_link(self, obj: Payment):
+    def deposit_link(self: Self, obj: Payment):
         if not obj.transaction_deposit:
             return "-"
 
@@ -244,7 +251,7 @@ class PaymentAdmin(admin.ModelAdmin):
 
     deposit_link.short_description = "Deposit"
 
-    def collect_link(self, obj: Payment):
+    def collect_link(self: Self, obj: Payment):
         if not obj.transaction_collect:
             return "-"
 
@@ -256,7 +263,7 @@ class PaymentAdmin(admin.ModelAdmin):
 
     collect_link.short_description = "Collect"
 
-    def delegate_link(self, obj: Payment):
+    def delegate_link(self: Self, obj: Payment):
         if not obj.transaction_delegate:
             return "-"
 
@@ -268,7 +275,7 @@ class PaymentAdmin(admin.ModelAdmin):
 
     delegate_link.short_description = "Delegate"
 
-    def reclaim_link(self, obj: Payment):
+    def reclaim_link(self: Self, obj: Payment):
         if not obj.transaction_reclaim:
             return "-"
 
@@ -280,10 +287,11 @@ class PaymentAdmin(admin.ModelAdmin):
 
     reclaim_link.short_description = "Reclaim"
 
-    def invoice_link(self, obj):
+    def invoice_link(self: Self, obj):
         if obj.preliminary_transaction.invoice:
             return format_html(
-                f'<a href="/core/invoice/{obj.preliminary_transaction.invoice.pk}/">'
+                f'<a href="/core/invoice/'
+                f'{obj.preliminary_transaction.invoice.pk}/">'
                 f'{obj.preliminary_transaction.invoice}'
                 f'</a>',
             )
@@ -291,9 +299,10 @@ class PaymentAdmin(admin.ModelAdmin):
 
     invoice_link.short_description = "Invoice"
 
-    def explorer_link(self, obj):
+    def explorer_link(self: Self, obj):
         return format_html(
-            f'<a href="{obj.currency.network.explorer_url}/{obj.wallet.address}/">'
+            f'<a href="{obj.currency.network.explorer_url}'
+            f'/{obj.wallet.address}/">'
             f'{obj.wallet.address}'
             f'</a>',
         )
@@ -301,7 +310,7 @@ class PaymentAdmin(admin.ModelAdmin):
     explorer_link.short_description = "Address"
 
     @admin.action(description="extract transactions")
-    def extract_transactions(self, request, queryset: QuerySet):
+    def extract_transactions(self: Self, request, queryset: QuerySet):
         for payment in queryset:
             try:
                 payment.extract_transactions()
@@ -311,7 +320,7 @@ class PaymentAdmin(admin.ModelAdmin):
                 messages.error(request, str(e))
 
     @admin.action(description="extract internal-transactions")
-    def extract_internal_transactions(self, request, queryset: QuerySet):
+    def extract_internal_transactions(self: Self, request, queryset: QuerySet):
         for payment in queryset:
             try:
                 payment.extract_internal_transactions()
@@ -319,7 +328,7 @@ class PaymentAdmin(admin.ModelAdmin):
                 messages.warning(request, str(e))
 
     @admin.action(description="collect transactions")
-    def collect_transactions(self, request, queryset: QuerySet):
+    def collect_transactions(self: Self, request, queryset: QuerySet):
         _ = request
         del request
         payment: Payment
@@ -330,7 +339,7 @@ class PaymentAdmin(admin.ModelAdmin):
                 pass
 
     @admin.action(description="delegate transactions")
-    def delegate_transactions(self, request, queryset: QuerySet):
+    def delegate_transactions(self: Self, request, queryset: QuerySet):
         _ = request
         del request
         payment: Payment
@@ -341,7 +350,7 @@ class PaymentAdmin(admin.ModelAdmin):
                 pass
 
     @admin.action(description="reclaim transactions")
-    def reclaim_transactions(self, request, queryset: QuerySet):
+    def reclaim_transactions(self: Self, request, queryset: QuerySet):
         _ = request
         del request
         payment: Payment
@@ -352,7 +361,7 @@ class PaymentAdmin(admin.ModelAdmin):
                 pass
 
     @admin.action(description="manual collect")
-    def manual_collect(self, request, queryset):
+    def manual_collect(self: Self, request, queryset):
         if queryset.count() > 1:
             messages.error(request, "Please just select one item")
             return
@@ -390,7 +399,7 @@ class PaymentAdmin(admin.ModelAdmin):
         )
 
     @admin.action(description="update status")
-    def update_status(self, request, queryset: QuerySet):
+    def update_status(self: Self, request, queryset: QuerySet):
         _ = request
         del request
 
@@ -424,7 +433,7 @@ class ConversionAdmin(admin.ModelAdmin):
     ]
 
     @admin.action(description="approve conversion")
-    def approve_conversion(self, request, queryset):
+    def approve_conversion(self: Self, request, queryset):
         networks = []
         for conversion in queryset:
             network_name = conversion.currency.network.name
@@ -435,7 +444,10 @@ class ConversionAdmin(admin.ModelAdmin):
                 return None
 
         if len(networks) > 1:
-            messages.error(request, "You can select just one network per action")
+            messages.error(
+                request,
+                "You can select just one network per action",
+            )
             return None
 
         if "apply" in request.POST:
@@ -465,7 +477,7 @@ class ConversionAdmin(admin.ModelAdmin):
         )
 
     @admin.action(description="disapprove conversion")
-    def disapprove_conversion(self, request, queryset: QuerySet):
+    def disapprove_conversion(self: Self, request, queryset: QuerySet):
         if queryset.count() > 1:
             messages.error(request, "Please just select one item")
             return
@@ -478,7 +490,7 @@ class ConversionAdmin(admin.ModelAdmin):
         conversion.disapprove()
 
     @admin.action(description="convert transactions")
-    def convert_transactions(self, request, queryset: QuerySet):
+    def convert_transactions(self: Self, request, queryset: QuerySet):
         _ = request
         del request
         for conversion in queryset:
@@ -488,7 +500,7 @@ class ConversionAdmin(admin.ModelAdmin):
                 pass
 
     @admin.action(description="binance withdraw")
-    def binance_withdraw(self, request, queryset: QuerySet):
+    def binance_withdraw(self: Self, request, queryset: QuerySet):
         _ = request
         del request
         for conversion in queryset:
@@ -498,7 +510,7 @@ class ConversionAdmin(admin.ModelAdmin):
                 pass
 
     @admin.action(description="verify binance withdraw")
-    def verify_binance_withdraw(self, request, queryset: QuerySet):
+    def verify_binance_withdraw(self: Self, request, queryset: QuerySet):
         _ = request
         del request
         for conversion in queryset:
@@ -530,7 +542,7 @@ class WithdrawalAdmin(admin.ModelAdmin):
         "extract_internal_transaction",
     ]
 
-    def transaction_link(self, obj: Payment):
+    def transaction_link(self: Self, obj: Payment):
         if len(obj.transactions.all()) == 0:
             return "-"
         transaction = obj.transactions.first()
@@ -543,7 +555,7 @@ class WithdrawalAdmin(admin.ModelAdmin):
     transaction_link.short_description = "Transaction"
 
     @admin.action(description="manual withdraw")
-    def manual_withdraw(self, request, queryset):
+    def manual_withdraw(self: Self, request, queryset):
         if queryset.count() > 1:
             messages.error(request, "Please just select one item")
             return
@@ -575,18 +587,24 @@ class WithdrawalAdmin(admin.ModelAdmin):
         )
 
     @admin.action(description="approve withdraw")
-    def approve_withdraw(self, request, queryset):
+    def approve_withdraw(self: Self, request, queryset):
         networks = []
         for withdraw in queryset:
             network_name = withdraw.currency.network.name
             if network_name not in networks:
                 networks.append(network_name)
-            if withdraw.type not in (Withdrawal.Type.WITHDRAW, Withdrawal.Type.MASS_WITHDRAWAL):
+            if withdraw.type not in (
+                    Withdrawal.Type.WITHDRAW,
+                    Withdrawal.Type.MASS_WITHDRAWAL,
+            ):
                 messages.error(request, "Invalid type")
                 return None
 
         if len(networks) > 1:
-            messages.error(request, "You can select just one network per action")
+            messages.error(
+                request,
+                "You can select just one network per action",
+            )
             return None
 
         if "apply" in request.POST:
@@ -613,7 +631,7 @@ class WithdrawalAdmin(admin.ModelAdmin):
         )
 
     @admin.action(description="disapprove withdraw")
-    def disapprove_withdraw(self, request, queryset: QuerySet):
+    def disapprove_withdraw(self: Self, request, queryset: QuerySet):
         if queryset.count() > 1:
             messages.error(request, "Please just select one item")
             return
@@ -630,7 +648,7 @@ class WithdrawalAdmin(admin.ModelAdmin):
         withdraw.disapprove()
 
     @admin.action(description="extract transaction")
-    def extract_transaction(self, request, queryset: QuerySet):
+    def extract_transaction(self: Self, request, queryset: QuerySet):
         for withdrawal in queryset:
             try:
                 withdrawal.extract_transaction(is_manual=False)
@@ -640,7 +658,7 @@ class WithdrawalAdmin(admin.ModelAdmin):
                 messages.error(request, str(e))
 
     @admin.action(description="extract internal transaction")
-    def extract_internal_transaction(self, request, queryset: QuerySet):
+    def extract_internal_transaction(self: Self, request, queryset: QuerySet):
         for withdrawal in queryset:
             try:
                 withdrawal.extract_internal_transaction()
@@ -670,7 +688,7 @@ class NetworkAdmin(admin.ModelAdmin):
     ]
 
     @admin.action(description="withdraw to bank")
-    def withdraw_to_bank(self, request, queryset):
+    def withdraw_to_bank(self: Self, request, queryset):
         if queryset.count() > 1:
             messages.error(request, "Please just select one item")
             return None
@@ -685,7 +703,10 @@ class NetworkAdmin(admin.ModelAdmin):
                     hot_wallet_pk=request.POST["private_key"],
                     user_id=request.user.id,
                 )
-                self.message_user(request, f"Withdraw to Bank Request for [{network.name}] Submitted")
+                self.message_user(
+                    request,
+                    f"Withdraw to Bank Request for "
+                    f"[{network.name}] Submitted")
                 return HttpResponseRedirect(request.get_full_path())
             except Exception as e:
                 messages.error(request, str(e))
@@ -697,7 +718,7 @@ class NetworkAdmin(admin.ModelAdmin):
         )
 
     @admin.action(description="Generate wallet")
-    def generate_wallet(self, request, queryset):
+    def generate_wallet(self: Self, request, queryset):
         if queryset.count() > 1:
             messages.error(request, "Please just select one item")
             return None
@@ -707,7 +728,10 @@ class NetworkAdmin(admin.ModelAdmin):
         if "apply" in request.POST:
             try:
                 network.generate_wallet(int(request.POST["count"]))
-                self.message_user(request, f"{request.POST['count']} Wallets generated")
+                self.message_user(
+                    request,
+                    f"{request.POST['count']}"
+                    f" Wallets generated")
                 return HttpResponseRedirect(request.get_full_path())
             except Exception as e:
                 messages.error(request, str(e))
@@ -740,16 +764,18 @@ class TransactionAdmin(admin.ModelAdmin):
         "extract_price",
     ]
 
-    def transaction_request_link(self, obj):
+    def transaction_request_link(self: Self, obj):
         if hasattr(obj.transaction_request, "payment"):
             return format_html(
-                f'<a href="/admin/core/payment/{obj.transaction_request.payment.pk}/">'
+                f'<a href="/admin/core/payment/'
+                f'{obj.transaction_request.payment.pk}/">'
                 f'{obj.transaction_request.payment.pk}'
                 f'</a>',
             )
         if hasattr(obj.transaction_request, "withdrawal"):
             return format_html(
-                f'<a href="/admin/core/withdrawal/{obj.transaction_request.withdrawal.pk}/">'
+                f'<a href="/admin/core/withdrawal/'
+                f'{obj.transaction_request.withdrawal.pk}/">'
                 f'{obj.transaction_request.withdrawal.pk}'
                 f'</a>',
             )
@@ -759,7 +785,7 @@ class TransactionAdmin(admin.ModelAdmin):
     transaction_request_link.short_description = "Transaction Request"
 
     @admin.action(description="Extract price")
-    def extract_price(self, request, queryset):
+    def extract_price(self: Self, request, queryset):
         for transaction in queryset:
             try:
                 transaction.extract_price()
@@ -812,17 +838,19 @@ class InternalTransactionAdmin(admin.ModelAdmin):
     )
     ordering = ("-created_at",)
 
-    def transaction_request_link(self, obj):
+    def transaction_request_link(self: Self, obj):
         if obj.transaction_request:
             if hasattr(obj.transaction_request, "payment"):
                 return format_html(
-                    f'<a href="/core/payment/{obj.transaction_request.payment.pk}/">'
+                    f'<a href="/core/payment/'
+                    f'{obj.transaction_request.payment.pk}/">'
                     f'{obj.transaction_request.payment.pk}'
                     f'</a>',
                 )
             if hasattr(obj.transaction_request, "conversion"):
                 return format_html(
-                    f'<a href="/core/conversion/{obj.transaction_request.conversion.pk}/">'
+                    f'<a href="/core/conversion/'
+                    f'{obj.transaction_request.conversion.pk}/">'
                     f'{obj.transaction_request.conversion.pk}'
                     f'</a>',
                 )

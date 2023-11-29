@@ -1,4 +1,3 @@
-
 from rest_framework.fields import (
     CharField,
     DateTimeField,
@@ -12,6 +11,7 @@ from rest_framework.serializers import (
     ModelSerializer,
     Serializer,
 )
+from typing_extensions import Self
 
 from backend.srvs.gateway.core.models import (
     Block,
@@ -81,7 +81,7 @@ class WithOTPSerializer(ModelSerializer):
     class Meta:
         fields = ["token"]
 
-    def save(self, **kwargs):
+    def save(self: Self, **kwargs):
         if "token" in self.validated_data:
             self.validated_data.pop("token")
         super().save(**kwargs)
@@ -228,8 +228,10 @@ class TransactionSerializer(BaseSerializer):
             "fee",
         ]
 
-    def create(self, validated_data):
-        validated_data["transaction_request"] = Payment.objects.get(pk=validated_data["transaction_request"]["payment"]["pk"])
+    def create(self: Self, validated_data):
+        validated_data["transaction_request"] = Payment.objects.get(
+            pk=validated_data["transaction_request"]["payment"]["pk"],
+        )
         return super().create(validated_data)
 
 
@@ -268,7 +270,7 @@ class UserUpdateKYCStateSerializer(Serializer):
     levelName: CharField = CharField(required=True)
     reviewResult: DictField = DictField(required=False)
 
-    def validate_externalUserId(self, value: str) -> str:
+    def validate_externalUserId(self: Self, value: str) -> str:
         return "".join(value.split("_")[:-1])
 
 
@@ -315,7 +317,10 @@ class CreateConversionTransferSerializer(Serializer):
     id: UUIDField = UUIDField(read_only=True)
     created_at: DateTimeField = DateTimeField(read_only=True)
     modified_at: DateTimeField = DateTimeField(read_only=True)
-    payment: UUIDField = UUIDField(source="transaction_request.payment.pk", read_only=True)
+    payment: UUIDField = UUIDField(
+        source="transaction_request.payment.pk",
+        read_only=True,
+    )
     transaction_hash: CharField = CharField(read_only=True)
     height: IntegerField = IntegerField(read_only=True)
     type: IntegerField = IntegerField(read_only=True)

@@ -8,6 +8,7 @@ from rest_framework.fields import (
     UUIDField,
 )
 from rest_framework.serializers import ModelSerializer
+from typing_extensions import Self
 
 from backend.srvs.gateway.core.exceptions import (
     CurrencyDoesNotExist,
@@ -65,7 +66,11 @@ class BaseShopInfoSerializer(ModelSerializer):
         source="shop.active",
         read_only=True,
     )
-    shop_currencies = BaseShopCurrencySerializer(source="shop.shopcurrency_set", many=True, read_only=True)
+    shop_currencies = BaseShopCurrencySerializer(
+        source="shop.shopcurrency_set",
+        many=True,
+        read_only=True,
+    )
 
     class Meta(BaseInvoiceSerializer.Meta):
         fields = [
@@ -93,8 +98,14 @@ class InvoiceGeneratePaymentSerializer(BaseSerializer):
         source="get_status_display",
         read_only=True,
     )
-    coin_code: CharField = CharField(source="currency.coin.code", read_only=True)
-    network_name: CharField = CharField(source="currency.network.name", read_only=True)
+    coin_code: CharField = CharField(
+        source="currency.coin.code",
+        read_only=True,
+    )
+    network_name: CharField = CharField(
+        source="currency.network.name",
+        read_only=True,
+    )
     amount: DecimalField = DecimalField(
         source="standard_amount",
         decimal_places=ROUND_DECIMAL,
@@ -127,7 +138,7 @@ class InvoiceGeneratePaymentSerializer(BaseSerializer):
             "due_date",
         ]
 
-    def create(self, validated_data):
+    def create(self: Self, validated_data) -> Payment:
         invoice_id = self.context["view"].kwargs["invoice_pk"]
 
         currency_name = validated_data.pop("currency").pop("name")
@@ -156,8 +167,14 @@ class DonationGeneratePayment(BaseSerializer):
         source="get_status_display",
         read_only=True,
     )
-    coin_code: CharField = CharField(source="currency.coin.code", read_only=True)
-    network_name: CharField = CharField(source="currency.network.name", read_only=True)
+    coin_code: CharField = CharField(
+        source="currency.coin.code",
+        read_only=True,
+    )
+    network_name: CharField = CharField(
+        source="currency.network.name",
+        read_only=True,
+    )
     fee: DecimalField = DecimalField(
         source="standard_fee",
         decimal_places=ROUND_DECIMAL,
@@ -187,10 +204,12 @@ class DonationGeneratePayment(BaseSerializer):
             "due_date",
         ]
 
-    def create(self, validated_data):
+    def create(self: Self, validated_data) -> Payment:
         donation_slug = self.context["view"].kwargs["donation_slug"]
         try:
-            donation: DonationLink = DonationLink.objects.get(slug=donation_slug)
+            donation: DonationLink = DonationLink.objects.get(
+                slug=donation_slug,
+            )
         except DonationLink.DoesNotExist:
             raise DonationLinkDoesNotExist
 
@@ -255,7 +274,7 @@ class PosGeneratePayment(BaseSerializer):
             "due_date",
         ]
 
-    def create(self, validated_data):
+    def create(self: Self, validated_data) -> Payment:
         pos_link_slug = self.context["view"].kwargs["pos_slug"]
         try:
             pos_link: PosLink = PosLink.objects.get(slug=pos_link_slug)
@@ -292,7 +311,10 @@ class SubscriptionCustomerGeneratePayment(BaseSerializer):
         read_only=True,
     )
     coin: CharField = CharField(source="currency.coin.code", read_only=True)
-    network: CharField = CharField(source="currency.network.name", read_only=True)
+    network: CharField = CharField(
+        source="currency.network.name",
+        read_only=True,
+    )
     fee: DecimalField = DecimalField(
         source="standard_fee",
         decimal_places=ROUND_DECIMAL,
@@ -300,8 +322,14 @@ class SubscriptionCustomerGeneratePayment(BaseSerializer):
         read_only=True,
     )
     address: CharField = CharField(source="wallet.address", read_only=True)
-    email: CharField = CharField(source="subscription_customer.email", read_only=True)
-    subscription: UUIDField = UUIDField(source="subscription_customer.subscription.id", read_only=True)
+    email: CharField = CharField(
+        source="subscription_customer.email",
+        read_only=True,
+    )
+    subscription: UUIDField = UUIDField(
+        source="subscription_customer.subscription.id",
+        read_only=True,
+    )
 
     class Meta:
         model = Payment
@@ -320,10 +348,14 @@ class SubscriptionCustomerGeneratePayment(BaseSerializer):
             "subscription",
         ]
 
-    def create(self, validated_data):
-        subscription_customer_id = self.context["view"].kwargs["subscription_customer_pk"]
+    def create(self: Self, validated_data) -> Payment:
+        subscription_customer_id = self.context["view"].kwargs[
+            "subscription_customer_pk"
+        ]
         try:
-            subscription_customer: SubscriptionCustomer = SubscriptionCustomer.objects.get(pk=subscription_customer_id)
+            subscription_customer: SubscriptionCustomer = (
+                SubscriptionCustomer.objects.get(pk=subscription_customer_id)
+            )
         except SubscriptionCustomer.DoesNotExist:
             raise SubscriptionCustomerDoesNotExist
 
@@ -335,7 +367,9 @@ class SubscriptionCustomerGeneratePayment(BaseSerializer):
 
         validated_data["currency"] = currency
 
-        validated_data["preliminary_transaction"] = subscription_customer.subscription
+        validated_data["preliminary_transaction"] = (
+            subscription_customer.subscription
+        )
         validated_data["subscription_customer"] = subscription_customer
 
         validated_data["type"] = Payment.Type.SUBSCRIBE_PAYMENT

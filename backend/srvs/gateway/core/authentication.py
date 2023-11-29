@@ -3,6 +3,7 @@ from rest_framework.authentication import (
     SessionAuthentication,
     TokenAuthentication,
 )
+from typing_extensions import Self
 
 from backend.srvs.gateway.core.models import (
     ShopToken,
@@ -15,7 +16,7 @@ from backend.srvs.gateway.settings import DEBUG
 
 
 class CsrfExemptSessionAuthentication(SessionAuthentication):
-    def enforce_csrf(self, request):
+    def enforce_csrf(self: Self, request):
         return
 
 
@@ -24,7 +25,7 @@ class ShopTokenAuthentication(TokenAuthentication):
 
 
 class TestEnvironmentAuthentication(BaseAuthentication):
-    def authenticate(self, request):
+    def authenticate(self: Self, request):
         if not DEBUG:
             return None
 
@@ -33,7 +34,8 @@ class TestEnvironmentAuthentication(BaseAuthentication):
             return None
 
         authorization_header_parts = authorization_header.split(" ")
-        if len(authorization_header_parts) < 2 or authorization_header_parts[0] != "Test":
+        if (len(authorization_header_parts) < 2 or
+                authorization_header_parts[0] != "Test"):
             return None
 
         token = authorization_header_parts[1]

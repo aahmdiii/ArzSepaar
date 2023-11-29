@@ -1,3 +1,5 @@
+from typing_extensions import Self
+
 from backend.libs import cipher
 from backend.srvs.gateway.core.management.commands._shared import (
     DecryptEncryptCommand,
@@ -7,7 +9,7 @@ from backend.srvs.gateway.core.management.commands._shared import (
 class Command(DecryptEncryptCommand):
     help = "Encrypt text"
 
-    def handle(self, *args, **kwargs):
+    def handle(self: Self, *args, **kwargs):
         private_key = kwargs["private_key"]
         text = kwargs["text"]
 

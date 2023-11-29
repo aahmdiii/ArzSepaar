@@ -2,8 +2,12 @@ from captcha.fields import ReCaptchaField
 from captcha.widgets import ReCaptchaV2Checkbox
 from django import forms
 from django.contrib.auth import get_user_model
-from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
+from django.contrib.auth.forms import (
+    AuthenticationForm,
+    UserCreationForm,
+)
 from django.core.exceptions import ValidationError
+from typing_extensions import Self
 
 from backend.srvs.gateway.core.models import ReferralLink
 
@@ -19,19 +23,19 @@ class UserRegisterForm(UserCreationForm):
         },
     )
 
-    def clean_email(self):
+    def clean_email(self: Self):
         email = self.cleaned_data.get("email")
         if get_user_model().objects.filter(email=email).exists():
             raise ValidationError("email already exists.")
         return email
 
-    def clean_phone(self):
+    def clean_phone(self: Self):
         phone = self.cleaned_data.get("phone")
         if get_user_model().objects.filter(phone=phone).exists():
             raise ValidationError("phone already exists.")
         return phone
 
-    def clean_referral(self):
+    def clean_referral(self: Self):
         referral_id = self.cleaned_data.get("referral")
         referral = None
         if referral_id:

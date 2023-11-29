@@ -48,18 +48,66 @@ if settings.DEBUG:
 else:
     private_router = routers.SimpleRouter()
 
-private_router.register(r"networks", NetworkViewSet, basename="_networks")
-private_router.register(r"coins", CoinViewSet, basename="_coins")
-private_router.register(r"invoices", InvoiceViewSet, basename="_invoices")
-private_router.register(r"currencies", CurrencyViewSet, basename="_currencies")
-private_router.register(r"payments", PaymentViewSet, basename="_payments")
-private_router.register(r"conversions", ConversionViewSet, basename="_conversions")
-private_router.register(r"withdrawals", WithdrawalViewSet, basename="_withdrawals")
-private_router.register(r"blocks", BlockViewSet, basename="_blocks")
-private_router.register(r"transactions", TransactionViewSet, basename="_transactions")
-private_router.register(r"users", UsersViewSet, basename="_users")
-private_router.register(r"subscription-customers", SubscriptionCustomerViewSet, basename="_subscription_customers")
-private_router.register(r"hooks", HookViewSet, basename="_hooks")
+private_router.register(
+    r"networks",
+    NetworkViewSet,
+    basename="_networks",
+)
+private_router.register(
+    r"coins",
+    CoinViewSet,
+    basename="_coins",
+)
+private_router.register(
+    r"invoices",
+    InvoiceViewSet,
+    basename="_invoices",
+)
+private_router.register(
+    r"currencies",
+    CurrencyViewSet,
+    basename="_currencies",
+)
+private_router.register(
+    r"payments",
+    PaymentViewSet,
+    basename="_payments",
+)
+private_router.register(
+    r"conversions",
+    ConversionViewSet,
+    basename="_conversions",
+)
+private_router.register(
+    r"withdrawals",
+    WithdrawalViewSet,
+    basename="_withdrawals",
+)
+private_router.register(
+    r"blocks",
+    BlockViewSet,
+    basename="_blocks",
+)
+private_router.register(
+    r"transactions",
+    TransactionViewSet,
+    basename="_transactions",
+)
+private_router.register(
+    r"users",
+    UsersViewSet,
+    basename="_users",
+)
+private_router.register(
+    r"subscription-customers",
+    SubscriptionCustomerViewSet,
+    basename="_subscription_customers",
+)
+private_router.register(
+    r"hooks",
+    HookViewSet,
+    basename="_hooks",
+)
 
 urlpatterns: list[URLPattern | URLResolver]
 urlpatterns = []
@@ -103,12 +151,18 @@ if GATEWAY_TYPE == "FRONTEND":
 if GATEWAY_TYPE == "HEALTH":
     urlpatterns += [
         path("liveness/", liveness),
-        path("ht/", include("health_check.urls", namespace="health_check")),
+        path("ht/", include(
+            "health_check.urls",
+            namespace="health_check",
+        )),
     ]
 if GATEWAY_TYPE == "TEST":
     urlpatterns += [
         path("liveness/", liveness),
-        path("ht/", include("health_check.urls", namespace="health_check")),
+        path("ht/", include(
+            "health_check.urls",
+            namespace="health_check",
+        )),
         path("_api/", include(private_router.urls)),
         path("support/", include(support_router.urls)),
         path("support/", include(support_shop_router.urls)),
@@ -137,8 +191,12 @@ if GATEWAY_TYPE == "DOC":
         path("", include(shop_router.urls)),
     ]
     urlpatterns += [
-        path("schema/", SpectacularAPIView.as_view(patterns=swagger_urls), name="schema"),
-        path("", SpectacularRedocView.as_view(url_name="schema"), name="schema-redoc"),
+        path("schema/", SpectacularAPIView.as_view(
+            patterns=swagger_urls,
+        ), name="schema"),
+        path("", SpectacularRedocView.as_view(
+            url_name="schema",
+        ), name="schema-redoc"),
     ]
 elif settings.DEBUG:
     from drf_spectacular.views import (

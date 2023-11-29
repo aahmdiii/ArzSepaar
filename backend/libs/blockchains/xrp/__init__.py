@@ -1,3 +1,4 @@
+from typing_extensions import Self
 from xrpl.asyncio.account import get_next_valid_seq_number
 from xrpl.asyncio.clients import AsyncJsonRpcClient
 from xrpl.asyncio.ledger import get_fee, get_latest_validated_ledger_sequence
@@ -24,13 +25,15 @@ from backend.types.exceptions import (
 
 
 class XRPAdapter(BlockchainAdapterInterface):
-    def __init__(self, testnet: bool = False) -> None:
+    def __init__(self: Self, testnet: bool = False) -> None:
         self.testnet = testnet
         self.asyncRPC = AsyncJsonRpcClient("https://xrpl.ws/")
         if testnet:
-            self.asyncRPC = AsyncJsonRpcClient("https://s.altnet.rippletest.net:51234")
+            self.asyncRPC = AsyncJsonRpcClient(
+                "https://s.altnet.rippletest.net:51234",
+            )
 
-    async def gen_wallet(self) -> Wallet:
+    async def gen_wallet(self: Self) -> Wallet:
         k = XRPWallet.create()
         if self.testnet:
             k = await generate_faucet_wallet(self.asyncRPC)
@@ -39,11 +42,11 @@ class XRPAdapter(BlockchainAdapterInterface):
         w.private_key = k.seed
         return w
 
-    async def get_height(self) -> int:
+    async def get_height(self: Self) -> int:
         height = await get_latest_validated_ledger_sequence(self.asyncRPC)
         return height
 
-    async def get_block(self, height: int = None) -> BlockTransaction:
+    async def get_block(self: Self, height: int = None) -> BlockTransaction:
         if not height:
             height = await self.get_height()
         response = await self.asyncRPC.request(
@@ -65,7 +68,7 @@ class XRPAdapter(BlockchainAdapterInterface):
         return b
 
     async def send_tx(
-        self,
+        self: Self,
         *,
         priv_key: str,
         sender: str,
@@ -108,7 +111,7 @@ class XRPAdapter(BlockchainAdapterInterface):
         )
         return tx_response.result["hash"]
 
-    def _parse_transaction(self, transaction):
+    def _parse_transaction(self: Self, transaction):
         if transaction["TransactionType"] != "Payment":
             return None
         hash_ = transaction["hash"]
@@ -125,11 +128,14 @@ class XRPAdapter(BlockchainAdapterInterface):
             "currency": "XRP",
         }
 
-    async def get_fee(self, token: str = None) -> int:
+    async def get_fee(self: Self, token: str = None) -> int:
         fee = await get_fee(self.asyncRPC)
         return int(fee) + 10 ** 7
 
-    async def get_transactions(self, address: str) -> list[TimedTransaction]:
+    async def get_transactions(
+            self: Self,
+            address: str,
+    ) -> list[TimedTransaction]:
         response = await self.asyncRPC.request(
             AccountTx(
                 account=address,
@@ -150,7 +156,7 @@ class XRPAdapter(BlockchainAdapterInterface):
             _transactions.append(height_tx)
         return _transactions
 
-    async def get_balance(self, address: str) -> int:
+    async def get_balance(self: Self, address: str) -> int:
         acct_info = AccountInfo(
             account=address,
             ledger_index="validated",
@@ -160,7 +166,10 @@ class XRPAdapter(BlockchainAdapterInterface):
         balance = response.result["account_data"]["Balance"]
         return int(balance)
 
-    async def get_transaction(self, tx_hash: str) -> list[HeightTransaction]:
+    async def get_transaction(
+            self: Self,
+            tx_hash: str,
+    ) -> list[HeightTransaction]:
         tx_request = Tx(transaction=tx_hash)
         response = await self.asyncRPC.request(tx_request)
         tx = self._parse_transaction(response.result)
@@ -173,7 +182,7 @@ class XRPAdapter(BlockchainAdapterInterface):
         )
         return [height_tx]
 
-    async def get_simple_block(self) -> Block:
+    async def get_simple_block(self: Self) -> Block:
         height: int = await self.get_height()
         response = await self.asyncRPC.request(
             Ledger(ledger_index=height - 4, transactions=True, expand=True),

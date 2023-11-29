@@ -10,6 +10,7 @@ from django.shortcuts import (
     render,
 )
 from django.views.decorators.http import require_GET
+from typing_extensions import Self
 
 from backend.srvs.gateway.auth.forms import UserRegisterForm
 from backend.srvs.gateway.auth.settings import (
@@ -22,14 +23,17 @@ from backend.srvs.gateway.core.models import ReferralLink
 class SignUpView(AllAuthSignUpView):
     form_class = UserRegisterForm
 
-    def get_initial(self):
+    def get_initial(self: Self):
         initial = super().get_initial()
 
         referral_slug = self.request.COOKIES.get("referral")
         if not referral_slug:
             return initial
 
-        referral: ReferralLink = get_object_or_404(ReferralLink, slug=referral_slug)
+        referral: ReferralLink = get_object_or_404(
+            ReferralLink,
+            slug=referral_slug,
+        )
         initial["referral"] = referral.id
         initial["referral_slug"] = referral.slug
         initial["referral_email"] = referral.shop.owner.email

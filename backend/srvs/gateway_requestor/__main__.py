@@ -42,7 +42,9 @@ def callback(request: Request):
                     log.warning(f"transaction is dust {transaction}")
                     return
                 if "this payment already have deposit" in e.strerror:
-                    log.warning(f"this payment already have deposit {transaction}")
+                    log.warning(
+                        f"this payment already have deposit {transaction}",
+                    )
                     return
                 raise e
         case "create_collect_and_reclaim":
@@ -115,8 +117,14 @@ def callback(request: Request):
 
         case "bank_deposit_binance_withdraw":
             details: TransferAssetBankDeposit = request["payload"]
-            gateway.bank_deposit_binance_withdraw(bank_deposit_id=details["bank_deposit_id"], amount=details["amount"])
-            log.info(f"{request['function']}: {details['amount']} -> bank deposit:{details['bank_deposit_id']}")
+            gateway.bank_deposit_binance_withdraw(
+                bank_deposit_id=details["bank_deposit_id"],
+                amount=details["amount"],
+            )
+            log.info(
+                f"{request['function']}: {details['amount']} ->"
+                f" bank deposit:{details['bank_deposit_id']}",
+            )
 
         case "bank_deposit_verify_withdraw":
             details: ConfirmTransferAssetBankDeposit = request["payload"]
@@ -126,13 +134,17 @@ def callback(request: Request):
             )
             log.info(
                 f"{request['function']}: "
-                f"{details['binance_withdraw_id']} -> bank deposit:{details['bank_deposit_id']}",
+                f"{details['binance_withdraw_id']} ->"
+                f" bank deposit:{details['bank_deposit_id']}",
             )
 
         case "create_bank_deposit_withdraw_transaction":
             data = request["payload"]
             bank_deposit_id = data.pop("bank_deposit_id")
-            gateway.create_bank_deposit_withdraw_transaction(bank_deposit_id=bank_deposit_id, transaction=data)
+            gateway.create_bank_deposit_withdraw_transaction(
+                bank_deposit_id=bank_deposit_id,
+                transaction=data,
+            )
             log.info(f"create_binance_withdraw {transaction}")
 
         case "update_withdrawal_tx_hash":
@@ -141,7 +153,11 @@ def callback(request: Request):
                 withdrawal_id=details["withdrawal_id"],
                 transaction_hash=details["transaction_hash"],
             )
-            log.info(f"{request['function']}: withdraw:{details['withdrawal_id']} - {details['transaction_hash']}")
+            log.info(
+                f"{request['function']}: "
+                f"withdraw:{details['withdrawal_id']} - "
+                f"{details['transaction_hash']}",
+            )
 
         case "update_conversion_binance_withdraw_id_and_verify_withdraw":
             payload = request["payload"]

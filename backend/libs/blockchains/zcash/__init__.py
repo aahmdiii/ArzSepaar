@@ -6,6 +6,9 @@ from py_crypto_hd_wallet import (
     HdWalletBipKeys,
     HdWalletBipWordsNum,
 )
+from typing_extensions import (
+    Self,
+)
 
 from backend.libs.networks.http import HTTPError
 from backend.libs.networks.jsonrpc import JsonRpc
@@ -37,7 +40,7 @@ class ZcashAdapter(BlockchainAdapterInterface):
     network: Literal["zcash", "testnet"] | None
 
     def __init__(
-        self,
+        self: Self,
         api_key: str,
         network: Literal["zcash", "testnet"] = "zcash",
     ) -> None:
@@ -55,7 +58,7 @@ class ZcashAdapter(BlockchainAdapterInterface):
         self._rest = Rest(base_url=rest_base, headers=headers)
         self._rpc = JsonRpc(base_url=rpc_base, headers=headers)
 
-    async def gen_wallet(self) -> Wallet:
+    async def gen_wallet(self: Self) -> Wallet:
         hd_wallet_fact = HdWalletBipFactory(HdWalletBip44Coins.ZCASH)
         hd_wallet = hd_wallet_fact.CreateRandom(
             "eth_wallet", HdWalletBipWordsNum.WORDS_NUM_24,
@@ -69,11 +72,11 @@ class ZcashAdapter(BlockchainAdapterInterface):
 
         return wallet
 
-    async def get_height(self) -> int:
+    async def get_height(self: Self) -> int:
         resp = self._rest_get("")
         return resp["blockbook"]["bestHeight"]
 
-    async def get_block(self, height: int = None) -> BlockTransaction:
+    async def get_block(self: Self, height: int = None) -> BlockTransaction:
         if not height:
             height = await self.get_height()
 
@@ -96,7 +99,14 @@ class ZcashAdapter(BlockchainAdapterInterface):
         return block
 
     async def send_tx(
-        self, *, priv_key, sender, receiver, amount, currency=None, memo: int = None,
+            self: Self,
+            *,
+            priv_key,
+            sender,
+            receiver,
+            amount,
+            currency=None,
+            memo: int = None,
     ) -> str:
         utxos = self._rest_get(f"v2/utxo/{sender}")
         if len(utxos) == 0:
@@ -116,7 +126,7 @@ class ZcashAdapter(BlockchainAdapterInterface):
 
         return result["result"]
 
-    def _rest_get(self, url: str):
+    def _rest_get(self: Self, url: str):
         try:
             resp = self._rest.get(url=url)
         except HTTPError as e:
@@ -130,7 +140,7 @@ class ZcashAdapter(BlockchainAdapterInterface):
 
         return resp
 
-    def _rpc_get(self, method: str, params: list):
+    def _rpc_get(self: Self, method: str, params: list):
         try:
             resp = self._rpc.call(
                 method=method,
@@ -148,7 +158,7 @@ class ZcashAdapter(BlockchainAdapterInterface):
         return resp
 
     def _create_tx(
-        self,
+        self: Self,
         private_key: str,
         sender: str,
         receiver: str,
@@ -191,7 +201,9 @@ class ZcashAdapter(BlockchainAdapterInterface):
         return result["result"]["hex"]
 
     @staticmethod
-    def _parse_transaction_rpc(transaction: dict) -> list[HashedTransaction] | None:
+    def _parse_transaction_rpc(
+            transaction: dict,
+    ) -> list[HashedTransaction] | None:
         hash_ = transaction["txid"]
         if len(transaction["vin"]) > 0 and "txid" not in transaction["vin"][0]:
             return None
@@ -212,15 +224,20 @@ class ZcashAdapter(BlockchainAdapterInterface):
             transactions.append(tx)
         return transactions
 
-    async def get_fee(self, token: str = None) -> int:
+    async def get_fee(self: Self, token: str = None) -> int:
         return 1000
 
-    async def get_transactions(self, address: str) -> list[HeightTransaction]:
+    async def get_transactions(
+            self: Self,
+            address: str,
+    ) -> list[HeightTransaction]:
         result = self._rest_get(f"v2/address/{address}")
         _transactions: list[HeightTransaction] = []
         for tx_hash in result["txids"]:
             tx_result = self._rest_get(f"v2/tx/{tx_hash}")
-            txs: list[HashedTransaction] = self._parse_transaction_rest(tx_result)
+            txs: list[HashedTransaction] = self._parse_transaction_rest(
+                tx_result,
+            )
             for tx in txs:
                 if tx["sender"] == address or tx["receiver"] == address:
                     height_tx = HeightTransaction(
@@ -234,7 +251,9 @@ class ZcashAdapter(BlockchainAdapterInterface):
         return _transactions
 
     @staticmethod
-    def _parse_transaction_rest(transaction: dict) -> list[HashedTransaction] | None:
+    def _parse_transaction_rest(
+            transaction: dict,
+    ) -> list[HashedTransaction] | None:
         hash_ = transaction["txid"]
         vin = transaction["vin"][0]
         if not vin["isAddress"]:
@@ -259,19 +278,26 @@ class ZcashAdapter(BlockchainAdapterInterface):
             transactions.append(tx)
         return transactions
 
-    async def get_transaction(self, tx_hash: str) -> list[HeightTransaction]:
+    async def get_transaction(
+            self: Self,
+            tx_hash: str,
+    ) -> list[HeightTransaction]:
         tx_result = self._rest_get(f"v2/tx/{tx_hash}")
 
         height_txs: list[HeightTransaction] = []
         txs: list[HashedTransaction] = self._parse_transaction_rest(tx_result)
         for tx in txs:
-            timed_tx: TimedTransaction = dict(tx) | {"time": tx_result["blockTime"]}
-            height_tx: HeightTransaction = dict(timed_tx) | {"height": tx_result["blockHeight"]}
+            timed_tx: TimedTransaction = dict(tx) | {
+                "time": tx_result["blockTime"],
+            }
+            height_tx: HeightTransaction = dict(timed_tx) | {
+                "height": tx_result["blockHeight"],
+            }
             height_tx = dict(height_tx) | {"fee": int(tx_result["fees"])}
             height_txs.append(height_tx)
         return height_txs
 
-    async def get_simple_block(self) -> Block:
+    async def get_simple_block(self: Self) -> Block:
         height = await self.get_height()
 
         result = self._rpc_get(method="getblock", params=[str(height), 2])

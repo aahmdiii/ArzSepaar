@@ -14,6 +14,7 @@ from rest_framework.status import (
 from rest_framework.viewsets import (
     GenericViewSet,
 )
+from typing_extensions import Self
 
 from backend.srvs.gateway.core.authentication import (
     TestEnvironmentAuthentication,
@@ -61,7 +62,7 @@ class DataViewSet(GenericViewSet):
     authentication_classes = [TestEnvironmentAuthentication]
 
     @action(methods=["post"], detail=False, url_path="flush")
-    def flush(self, request: Request) -> HttpResponse:
+    def flush(self: Self, request: Request) -> HttpResponse:
         _ = request
         del request
 
@@ -75,7 +76,7 @@ class DataViewSet(GenericViewSet):
         )
 
     @action(methods=["post"], detail=False, url_path="load-currencies")
-    def load_currencies(self, request: Request) -> HttpResponse:
+    def load_currencies(self: Self, request: Request) -> HttpResponse:
         _ = request
         del request
 
@@ -89,7 +90,7 @@ class DataViewSet(GenericViewSet):
         )
 
     @action(methods=["post"], detail=False, url_path="load-users")
-    def load_users(self, request: Request) -> HttpResponse:
+    def load_users(self: Self, request: Request) -> HttpResponse:
         _ = request
         del request
 
@@ -103,7 +104,7 @@ class DataViewSet(GenericViewSet):
         )
 
     @action(methods=["post"], detail=False, url_path="load-transactions")
-    def load_transactions(self, request: Request) -> HttpResponse:
+    def load_transactions(self: Self, request: Request) -> HttpResponse:
         _ = request
         del request
 
@@ -117,7 +118,7 @@ class DataViewSet(GenericViewSet):
         )
 
     @action(methods=["post"], detail=False, url_path="create-views")
-    def create_views(self, request: Request) -> HttpResponse:
+    def create_views(self: Self, request: Request) -> HttpResponse:
         _ = request
         del request
 
@@ -131,7 +132,7 @@ class DataViewSet(GenericViewSet):
         )
 
     @action(methods=["post"], detail=False, url_path="reset")
-    def reset(self, request: Request) -> HttpResponse:
+    def reset(self: Self, request: Request) -> HttpResponse:
         _ = request
         del request
 
@@ -156,7 +157,7 @@ class DonationLinkViewSet(RetrieveModelMixin, GenericViewSet):
     serializer_class = DonationLinkSerializer
     lookup_field = "slug"
 
-    def retrieve(self, request, *args, **kwargs):
+    def retrieve(self: Self, request, *args, **kwargs) -> Response:
         donation_link: DonationLink = self.get_object()
         donation_link.visited_count += 1
         donation_link.save()

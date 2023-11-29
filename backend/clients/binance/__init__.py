@@ -1,4 +1,5 @@
 from requests.exceptions import ConnectionError
+from typing_extensions import Self
 
 from backend.libs.networks.http import HTTPError
 from backend.libs.networks.rest import Rest
@@ -10,7 +11,7 @@ class BinanceConnectionError(Exception):
 
 
 class BinanceClient:
-    def __init__(self, binance_api_url: str, price_decimals=10) -> None:
+    def __init__(self: Self, binance_api_url: str, price_decimals=10) -> None:
         self.rest = Rest(base_url=binance_api_url)
         self.price_decimals = price_decimals
 
@@ -19,7 +20,7 @@ class BinanceClient:
 
         self._get_currency_price = _get_currency_price
 
-    def get_currency_price(self, currency: str) -> int:
+    def get_currency_price(self: Self, currency: str) -> int:
         if currency == "USDT":
             return 1 * (10 ** self.price_decimals)
 
@@ -28,9 +29,17 @@ class BinanceClient:
         except (ConnectionError, HTTPError) as e:
             raise BinanceConnectionError from e
 
-        return int(float(currency_with_price["price"]) * (10 ** self.price_decimals))
+        return int(
+            float(currency_with_price["price"])
+            *
+            (10 ** self.price_decimals),
+        )
 
-    def get_deposit_address(self, coin_code: str, network_name: str) -> str:
+    def get_deposit_address(
+            self: Self,
+            coin_code: str,
+            network_name: str,
+    ) -> str:
         url = f"/deposit-address/?currency={coin_code}&network={network_name}"
         try:
             result = self.rest.get(url=url)
@@ -40,7 +49,7 @@ class BinanceClient:
         return result["address"]
 
     def post_withdrawal(
-        self,
+        self: Self,
         withdraw_order_id: str,
         coin: str,
         network: str,
@@ -61,7 +70,7 @@ class BinanceClient:
         return result
 
     def get_withdraw_details(
-        self,
+        self: Self,
         withdraw_order_id: str,
     ):
         url = f"/withdraw/{withdraw_order_id}/"
@@ -74,7 +83,7 @@ class BinanceClient:
         return result
 
     def sell(
-        self,
+        self: Self,
         origin_coin_code: str,
         destination_coin_code: str,
         amount: float,
@@ -92,7 +101,7 @@ class BinanceClient:
         return result
 
     def convert(
-        self,
+        self: Self,
         origin_coin_code: str,
         destination_coin_code: str,
         amount: float,
@@ -110,7 +119,7 @@ class BinanceClient:
         return result
 
     def buy(
-        self,
+        self: Self,
         origin_coin_code: str,
         destination_coin_code: str,
         amount: float,
@@ -131,14 +140,14 @@ class BinanceClient:
 
 
 class AsyncBinanceClient:
-    def __init__(self, rabbit_url: str, queue: str) -> None:
+    def __init__(self: Self, rabbit_url: str, queue: str) -> None:
         self.rabbit = RabbitAdapter(
             url=rabbit_url,
             queue=queue,
         )
 
     def post_withdrawal(
-        self,
+        self: Self,
         withdraw_order_id: str,
         coin: str,
         network: str,
@@ -161,7 +170,7 @@ class AsyncBinanceClient:
         )
 
     def withdraw_and_update_conversion(
-        self,
+        self: Self,
         conversion_id: str,
         coin_code: str,
         native_coin_code: str,
@@ -183,7 +192,13 @@ class AsyncBinanceClient:
             },
         )
 
-    def buy(self, transaction_request_id: str, origin_coin_code: str, amount: float, is_quote: bool = False) -> None:
+    def buy(
+            self: Self,
+            transaction_request_id: str,
+            origin_coin_code: str,
+            amount: float,
+            is_quote: bool = False,
+    ) -> None:
         payload = {
             "transaction_request_id": transaction_request_id,
             "origin_coin_code": origin_coin_code,
@@ -200,7 +215,7 @@ class AsyncBinanceClient:
         )
 
     def convert(
-        self,
+        self: Self,
         conversion_id: str,
         origin_coin_code: str,
         destination_coin_code: str,
@@ -220,7 +235,7 @@ class AsyncBinanceClient:
             },
         )
 
-    def verify_withdraw(self, withdraw_order_id: str):
+    def verify_withdraw(self: Self, withdraw_order_id: str):
         payload = {
             "withdraw_order_id": withdraw_order_id,
         }
@@ -231,7 +246,11 @@ class AsyncBinanceClient:
             },
         )
 
-    def bank_deposit_verify_withdraw(self, bank_deposit_id: str, withdraw_order_id: str):
+    def bank_deposit_verify_withdraw(
+            self: Self,
+            bank_deposit_id: str,
+            withdraw_order_id: str,
+    ):
         payload = {
             "withdraw_order_id": withdraw_order_id,
             "bank_deposit_id": bank_deposit_id,

@@ -21,10 +21,22 @@ routes = [
     Mount(
         path="/withdraw",
         routes=[
-            Route(path="/{withdraw_order_id}/", endpoint=get_withdraw, methods=["GET"]),
+            Route(
+                path="/{withdraw_order_id}/",
+                endpoint=get_withdraw,
+                methods=["GET"],
+            ),
             Route(path="/", endpoint=post_withdraw, methods=["POST"]),
         ],
     ),
-    Route(path="/deposit-address/", endpoint=get_deposit_address, methods=["GET"]),
-    Route(path="/get_all_currencies/", endpoint=get_all_currencies, methods=["GET"]),
+    Route(
+        path="/deposit-address/",
+        endpoint=get_deposit_address,
+        methods=["GET"],
+    ),
+    Route(
+        path="/get_all_currencies/",
+        endpoint=get_all_currencies,
+        methods=["GET"],
+    ),
 ]

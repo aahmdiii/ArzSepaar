@@ -3,6 +3,7 @@ from random import (
 )
 
 from django.core.exceptions import ObjectDoesNotExist
+from typing_extensions import Self
 
 from backend.srvs.gateway.core.exceptions import DustTransaction
 from backend.srvs.gateway.core.management.commands._shared import (
@@ -22,7 +23,7 @@ from backend.srvs.gateway.core.settings import (
 class Command(GenerateCommand):
     help = "Generate random invoices"
 
-    def handle(self, *args, **kwargs):
+    def handle(self: Self, *args, **kwargs):
         shop_name = kwargs["shop"]
         number = kwargs["number"]
 
@@ -37,7 +38,9 @@ class Command(GenerateCommand):
             invoice = Invoice.mock(shop)
             invoice.save()
 
-            transaction_request: TransactionRequest = TransactionRequest.mock(invoice)
+            transaction_request: TransactionRequest = TransactionRequest.mock(
+                invoice,
+            )
             transaction_request.save()
 
             if random() > MOCK_TRANSACTION_EXPIRED_RATE:
@@ -56,8 +59,11 @@ class Command(GenerateCommand):
 
             self.stdout.write(
                 f"Added {invoice.standard_amount} {invoice.currency.name} "
-                f"invoice: [{transaction_request.standard_status} @ {invoice.created_at} - {invoice.amount} {invoice.currency.name}] - "
-                f"Payment: [{transaction_request.received_amount} {transaction_request.currency.name}] ",
+                f"invoice: [{transaction_request.standard_status} @"
+                f" {invoice.created_at} -"
+                f" {invoice.amount} {invoice.currency.name}] - "
+                f"Payment: [{transaction_request.received_amount} "
+                f"{transaction_request.currency.name}] ",
             )
 
         self.stdout.write(

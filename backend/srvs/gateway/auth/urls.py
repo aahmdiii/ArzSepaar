@@ -11,7 +11,9 @@ urlpatterns = [
     path("signup/", SignUpView.as_view(), name="signup"),
     path(
         "password/change/",
-        PasswordChangeView.as_view(success_url=reverse_lazy("account_change_password_done")),
+        PasswordChangeView.as_view(
+            success_url=reverse_lazy("account_change_password_done"),
+        ),
         name="account_change_password",
     ),
     path(

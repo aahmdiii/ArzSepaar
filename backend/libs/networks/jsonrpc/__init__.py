@@ -1,13 +1,20 @@
 import json
 from uuid import uuid4
 
+from typing_extensions import Self
+
 from backend.libs.networks.http import BaseHttpClient
 
 
 class JsonRpc(BaseHttpClient):
     version: str = "2.0"
 
-    def __init__(self, *, base_url: str = None, headers: dict = None) -> None:
+    def __init__(
+            self: Self,
+            *,
+            base_url: str = None,
+            headers: dict = None,
+    ) -> None:
         _headers = {
             "content-type": "application/json",
         }
@@ -18,7 +25,12 @@ class JsonRpc(BaseHttpClient):
         super().__init__(base_url=base_url, headers=_headers)
 
     def call(
-        self, method: str, *, id_: str = None, params: list = None, url: str = None,
+            self,
+            method: str,
+            *,
+            id_: str = None,
+            params: list = None,
+            url: str = None,
     ):
         _id = id_ if id_ else str(uuid4())
 

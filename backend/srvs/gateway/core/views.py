@@ -11,6 +11,7 @@ from rest_framework.viewsets import (
     GenericViewSet,
     ModelViewSet,
 )
+from typing_extensions import Self
 
 from backend.libs.coinmarketcap import CoinMarketCapAdapter
 from backend.libs.rabbit import (
@@ -91,13 +92,16 @@ class NetworkViewSet(ModelViewSet):
         serializer_class=EmptySerializer,
         url_path="update-balances",
     )
-    def update_balances(self, request: Request) -> Response:
+    def update_balances(self: Self, request: Request) -> Response:
         _ = request
         del request
 
         networks: list[Network] = Network.objects.all()
         for network in networks:
-            if not Currency.objects.filter(network=network, disable=False).exists():
+            if not Currency.objects.filter(
+                    network=network,
+                    disable=False,
+            ).exists():
                 continue
             balance: int = network.get_balance()
             network.bank_balance = balance
@@ -116,7 +120,7 @@ class CoinViewSet(ModelViewSet):
         serializer_class=EmptySerializer,
         url_path="update-prices",
     )
-    def update_prices(self, request: Request) -> Response:
+    def update_prices(self: Self, request: Request) -> Response:
         _ = request
         del request
 
@@ -141,7 +145,7 @@ class SubscriptionCustomerViewSet(ModelViewSet):
         serializer_class=EmptySerializer,
         url_path="send-email",
     )
-    def send_email(self, request: Request) -> Response:
+    def send_email(self: Self, request: Request) -> Response:
         _ = request
         del request
 
@@ -165,7 +169,7 @@ class CurrencyViewSet(ModelViewSet):
         serializer_class=EmptySerializer,
         url_path="update-fees",
     )
-    def update_fees(self, request: Request) -> Response:
+    def update_fees(self: Self, request: Request) -> Response:
         _ = request
         del request
 
@@ -199,7 +203,7 @@ class PaymentViewSet(ModelViewSet):
         serializer_class=EmptySerializer,
         url_path="update-expired-date",
     )
-    def update_expired_date(self, request: Request) -> Response:
+    def update_expired_date(self: Self, request: Request) -> Response:
         _ = request
         del request
 
@@ -212,7 +216,7 @@ class PaymentViewSet(ModelViewSet):
         serializer_class=EmptySerializer,
         url_path="collect-or-delegate",
     )
-    def collect_or_delegate(self, request: Request, pk=None) -> Response:
+    def collect_or_delegate(self: Self, request: Request, pk=None) -> Response:
         _ = request
         del request
 
@@ -226,7 +230,7 @@ class PaymentViewSet(ModelViewSet):
         serializer_class=EmptySerializer,
         url_path="collect",
     )
-    def collect(self, request: Request, pk=None) -> Response:
+    def collect(self: Self, request: Request, pk=None) -> Response:
         _ = request
         del request
 
@@ -240,7 +244,7 @@ class PaymentViewSet(ModelViewSet):
         serializer_class=EmptySerializer,
         url_path="reclaim",
     )
-    def reclaim(self, request: Request, pk=None) -> Response:
+    def reclaim(self: Self, request: Request, pk=None) -> Response:
         _ = request
         del request
 
@@ -259,14 +263,19 @@ class ConversionViewSet(ModelViewSet):
         serializer_class=ConversionUpdateTransferTransactionSerializer,
         url_path="convert",
     )
-    def convert(self, request: Request, pk=None) -> Response:
-        serializer = ConversionUpdateTransferTransactionSerializer(data=request.data)
+    def convert(self: Self, request: Request, pk=None) -> Response:
+        serializer = ConversionUpdateTransferTransactionSerializer(
+            data=request.data,
+        )
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
 
         conversion: Conversion = Conversion.objects.get(pk=pk)
 
-        transfer_transaction = get_object_or_404(Transaction, pk=validated_data["transfer_id"])
+        transfer_transaction = get_object_or_404(
+            Transaction,
+            pk=validated_data["transfer_id"],
+        )
         conversion.transfer_transaction = transfer_transaction
         conversion.save()
 
@@ -279,7 +288,7 @@ class ConversionViewSet(ModelViewSet):
         serializer_class=ConversionUpdateConvertedSerializer,
         url_path="update-converted",
     )
-    def update_converted(self, request: Request, pk=None) -> Response:
+    def update_converted(self: Self, request: Request, pk=None) -> Response:
         serializer = ConversionUpdateConvertedSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
@@ -296,8 +305,14 @@ class ConversionViewSet(ModelViewSet):
         serializer_class=ConversionUpdateBinanceWithdrawIdSerializer,
         url_path="update-binance-withdraw-id-and-verify",
     )
-    def update_binance_withdraw_id_and_verify(self, request: Request, pk=None) -> Response:
-        serializer = ConversionUpdateBinanceWithdrawIdSerializer(data=request.data)
+    def update_binance_withdraw_id_and_verify(
+            self: Self,
+            request: Request,
+            pk=None,
+    ) -> Response:
+        serializer = ConversionUpdateBinanceWithdrawIdSerializer(
+            data=request.data,
+        )
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
 
@@ -314,7 +329,11 @@ class ConversionViewSet(ModelViewSet):
         serializer_class=CreateBinanceWithdrawSerializer,
         url_path="create-binance-withdraw",
     )
-    def create_binance_withdraw(self, request: Request, pk=None) -> Response:
+    def create_binance_withdraw(
+            self: Self,
+            request: Request,
+            pk=None,
+    ) -> Response:
         serializer = CreateBinanceWithdrawSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
@@ -339,7 +358,11 @@ class ConversionViewSet(ModelViewSet):
         serializer_class=CreateConversionTransferSerializer,
         url_path="create-conversion-transfer",
     )
-    def create_conversion_transfer(self, request: Request, pk=None) -> Response:
+    def create_conversion_transfer(
+            self: Self,
+            request: Request,
+            pk=None,
+    ) -> Response:
         serializer = CreateConversionTransferSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
@@ -355,8 +378,13 @@ class ConversionViewSet(ModelViewSet):
             fee=validated_data["fee"],
 
         )
-        result_serializer = CreateConversionTransferSerializer(instance=transaction)
-        return Response(status=status.HTTP_201_CREATED, data=result_serializer.data)
+        result_serializer = CreateConversionTransferSerializer(
+            instance=transaction,
+        )
+        return Response(
+            status=status.HTTP_201_CREATED,
+            data=result_serializer.data,
+        )
 
     @action(
         methods=["post"],
@@ -364,7 +392,7 @@ class ConversionViewSet(ModelViewSet):
         serializer_class=EmptySerializer,
         url_path="binance-withdraw",
     )
-    def binance_withdraw(self, request: Request, pk=None) -> Response:
+    def binance_withdraw(self: Self, request: Request, pk=None) -> Response:
         _ = request
         del request
 
@@ -388,10 +416,16 @@ class WithdrawalViewSet(ModelViewSet):
         serializer_class=WithdrawalUpdateTransactionHashSerializer,
         url_path="update-withdrawal-tx-hash",
     )
-    def update_withdrawal_tx_hash(self, request: Request, pk=None) -> Response:
+    def update_withdrawal_tx_hash(
+            self: Self,
+            request: Request,
+            pk=None,
+    ) -> Response:
         withdrawal: Withdrawal = get_object_or_404(Withdrawal, pk=pk)
 
-        serializer = WithdrawalUpdateTransactionHashSerializer(data=request.data)
+        serializer = WithdrawalUpdateTransactionHashSerializer(
+            data=request.data,
+        )
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
 
@@ -428,12 +462,15 @@ class UsersViewSet(GenericViewSet):
         url_path="update-kyc-state",
         serializer_class=UserUpdateKYCStateSerializer,
     )
-    def update_kyc_state(self, request: Request) -> Response:
+    def update_kyc_state(self: Self, request: Request) -> Response:
         serializer = UserUpdateKYCStateSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
 
-        user: User = get_object_or_404(User, email=validated_data["externalUserId"])
+        user: User = get_object_or_404(
+            User,
+            email=validated_data["externalUserId"],
+        )
         user.update_kyc_status(validated_data)
 
         return Response(status=HTTP_204_NO_CONTENT)

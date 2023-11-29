@@ -15,6 +15,7 @@ from rest_framework.serializers import (
     ModelSerializer,
     Serializer,
 )
+from typing_extensions import Self
 
 from backend.srvs.gateway.core.models import (
     Conversion,
@@ -73,7 +74,10 @@ class UserSerializer(ModelSerializer):
     last_login_ip: CharField = CharField(read_only=True, default=None)
     date_joined: DateTimeField = DateTimeField(read_only=True)
     last_login: DateTimeField = DateTimeField(read_only=True)
-    groups: UserGroupSerializer = UserGroupSerializer(allow_null=True, many=True)
+    groups: UserGroupSerializer = UserGroupSerializer(
+        allow_null=True,
+        many=True,
+    )
 
     class Meta:
         model = User
@@ -120,7 +124,7 @@ class ShopSerializer(BaseSerializer):
 class ShopSubResourceSerializer(ModelSerializer):
     shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(read_only=True)
 
-    def create(self, validated_data):
+    def create(self: Self, validated_data):
         shop_pk = self.context["view"].kwargs.get("shop_pk")
         validated_data["shop_id"] = shop_pk
         return super().create(validated_data)
@@ -141,7 +145,7 @@ class ShopTokenSerializer(ShopSubResourceSerializer):
             "created",
         ]
 
-    def create(self, validated_data):
+    def create(self: Self, validated_data):
         shop_pk = self.context["view"].kwargs.get("shop_pk")
         shop: Shop = get_object_or_404(Shop, id=shop_pk)
 
@@ -150,7 +154,11 @@ class ShopTokenSerializer(ShopSubResourceSerializer):
 
 
 class ReferralLinkSerializer(ShopSubResourceSerializer):
-    earnings: DecimalField = DecimalField(max_digits=20, decimal_places=2, read_only=True)
+    earnings: DecimalField = DecimalField(
+        max_digits=20,
+        decimal_places=2,
+        read_only=True,
+    )
     page: CharField = CharField(read_only=True)
     slug: CharField = CharField(read_only=True)
     registrations_count: IntegerField = IntegerField(read_only=True)
@@ -196,8 +204,11 @@ class ShopWalletSerializer(BaseSerializer):
             "status",
         ]
 
-    def create(self, validated_data):
-        currency: Currency = get_object_or_404(Currency, name=validated_data["currency"]["name"])
+    def create(self: Self, validated_data):
+        currency: Currency = get_object_or_404(
+            Currency,
+            name=validated_data["currency"]["name"],
+        )
 
         validated_data["currency"] = currency
         return super().create(validated_data)
@@ -334,9 +345,11 @@ class SubscriptionCustomerSerializer(BaseSerializer):
 
 
 class SubscriptionSerializer(BaseSerializer):
-    subscribers: SubscriptionCustomerSerializer = SubscriptionCustomerSerializer(
-        many=True,
-        read_only=True,
+    subscribers: SubscriptionCustomerSerializer = (
+        SubscriptionCustomerSerializer(
+            many=True,
+            read_only=True,
+        )
     )
     amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
@@ -373,7 +386,10 @@ class AcceptConversionSerializer(Serializer):
 class ManualWithdrawalSerializer(Serializer):
     tx_hash: CharField = CharField(max_length=256, write_only=True)
 
-    payment: UUIDField = UUIDField(source="transaction_request.payment.pk", read_only=True)
+    payment: UUIDField = UUIDField(
+        source="transaction_request.payment.pk",
+        read_only=True,
+    )
     transaction_hash: CharField = CharField(read_only=True)
     sender: CharField = CharField(read_only=True)
     receiver: CharField = CharField(read_only=True)

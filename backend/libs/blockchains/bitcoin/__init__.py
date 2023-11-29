@@ -12,6 +12,9 @@ from bitcoinlib.wallets import (  # type: ignore
     wallet_delete,
     wallet_delete_if_exists,
 )
+from typing_extensions import (
+    Self,
+)
 
 from backend.libs.networks.http import HTTPError
 from backend.libs.networks.jsonrpc import JsonRpc
@@ -71,7 +74,7 @@ class BitcoinAdapter(BlockchainAdapterInterface):
     fee: int = None
 
     def __init__(
-        self,
+        self: Self,
         api_key: str,
         witness_type: Literal["segwit", "p2sh-segwit", "legacy"],
         network: Literal[
@@ -101,7 +104,7 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         self._rest = Rest(base_url=base_url, headers=headers)
         self._rpc = JsonRpc(base_url=rpc_base_url, headers=headers)
 
-    async def gen_wallet(self) -> Wallet:
+    async def gen_wallet(self: Self) -> Wallet:
         wallet_delete_if_exists("wallet_1")
         w = BitcoinWallet.create(
             name="wallet_1",
@@ -117,18 +120,21 @@ class BitcoinAdapter(BlockchainAdapterInterface):
 
         return wallet
 
-    async def get_height(self) -> int:
+    async def get_height(self: Self) -> int:
         blockchain_info = self._rpc_get(method="getblockchaininfo", params=[])
         return blockchain_info["result"]["blocks"]
 
-    async def get_block(self, height: int = None) -> BlockTransaction:
+    async def get_block(self: Self, height: int = None) -> BlockTransaction:
         if not height:
             height = await self.get_height()
         block_hash = self._rpc_get(method="getblockhash", params=[height])
 
         txs = []
         if self.symbol == "DOGE":
-            block_info = self._rpc_get(method="getblock", params=[block_hash["result"]])
+            block_info = self._rpc_get(
+                method="getblock",
+                params=[block_hash["result"]],
+            )
             result = block_info["result"]
             for tx in result["tx"]:
                 tx_info = self._rpc_get(method="getrawtransaction", params=[tx])
@@ -161,7 +167,14 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         return block
 
     async def send_tx(
-        self, *, priv_key, sender, receiver, amount, currency=None, memo: int = None,
+            self: Self,
+            *,
+            priv_key,
+            sender,
+            receiver,
+            amount,
+            currency=None,
+            memo: int = None,
     ) -> str:
         utxos = self._rest_get(f"v2/utxo/{sender}")
         if len(utxos) == 0:
@@ -181,7 +194,7 @@ class BitcoinAdapter(BlockchainAdapterInterface):
 
         return result["result"]
 
-    def _rest_get(self, url: str):
+    def _rest_get(self: Self, url: str):
         try:
             resp = self._rest.get(url=url)
         except HTTPError as e:
@@ -195,7 +208,7 @@ class BitcoinAdapter(BlockchainAdapterInterface):
 
         return resp
 
-    def _rpc_get(self, method: str, params: list):
+    def _rpc_get(self: Self, method: str, params: list):
         try:
             resp = self._rpc.call(
                 method=method,
@@ -213,7 +226,7 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         return resp
 
     def _create_tx(
-        self,
+        self: Self,
         private_key: str,
         sender: str,
         receiver: str,
@@ -267,7 +280,7 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         return transaction
 
     def _parse_transaction_rpc(
-        self, transaction: BitcoinTransaction,
+        self: Self, transaction: BitcoinTransaction,
     ) -> list[HashedTransaction] | None:
         hash_ = transaction.txid
         if len(transaction.inputs) > 0 and transaction.inputs[0].address == "":
@@ -289,7 +302,10 @@ class BitcoinAdapter(BlockchainAdapterInterface):
             transactions.append(tx)
         return transactions
 
-    def _parse_transaction(self, transaction: dict) -> list[HeightTransaction] | None:
+    def _parse_transaction(
+            self: Self,
+            transaction: dict,
+    ) -> list[HeightTransaction] | None:
         hash_ = transaction["txid"]
         fee = int(transaction["fees"])
         height = int(transaction["blockHeight"])
@@ -324,13 +340,16 @@ class BitcoinAdapter(BlockchainAdapterInterface):
             transactions.append(tx)
         return transactions
 
-    async def get_fee(self, token: str = None) -> int:
+    async def get_fee(self: Self, token: str = None) -> int:
         fee = self.fee
         if self.fee is None:
             fee = Service(network=self.network).estimatefee(4, priority="medium")
         return fee
 
-    async def get_transactions(self, address: str) -> list[HeightTransaction]:
+    async def get_transactions(
+            self: Self,
+            address: str,
+    ) -> list[HeightTransaction]:
         result = self._rest_get(f"v2/address/{address}")
         _transactions: list[HeightTransaction] = []
         if "txids" not in result:
@@ -345,16 +364,28 @@ class BitcoinAdapter(BlockchainAdapterInterface):
 
         return _transactions
 
-    async def get_transaction(self, tx_hash: str) -> list[HeightTransaction]:
-        tx_info = self._rpc_get(method="getrawtransaction", params=[tx_hash, True])
+    async def get_transaction(
+            self: Self,
+            tx_hash: str,
+    ) -> list[HeightTransaction]:
+        tx_info = self._rpc_get(
+            method="getrawtransaction",
+            params=[tx_hash, True],
+        )
         tx_info = tx_info["result"]
 
-        block_info = self._rpc_get(method="getblock", params=[tx_info["blockhash"]])
+        block_info = self._rpc_get(
+            method="getblock",
+            params=[tx_info["blockhash"]],
+        )
 
         tx_obj = BitcoinTransaction.parse(tx_info["hex"])
         fee = 0
         for input_ in tx_obj.inputs:
-            input_info = self._rpc_get(method="getrawtransaction", params=[input_.prev_txid.hex(), True])
+            input_info = self._rpc_get(
+                method="getrawtransaction",
+                params=[input_.prev_txid.hex(), True],
+            )
             input_info = input_info["result"]
             input_obj = BitcoinTransaction.parse(input_info["hex"])
 
@@ -376,11 +407,14 @@ class BitcoinAdapter(BlockchainAdapterInterface):
 
         return results
 
-    async def get_simple_block(self) -> Block:
+    async def get_simple_block(self: Self) -> Block:
         height = await self.get_height()
         block_hash = self._rpc_get(method="getblockhash", params=[height])
         if self.symbol == "DOGE":
-            block_info = self._rpc_get(method="getblock", params=[block_hash["result"]])
+            block_info = self._rpc_get(
+                method="getblock",
+                params=[block_hash["result"]],
+            )
             result = block_info["result"]
         else:
             block_info = self._rpc_get(

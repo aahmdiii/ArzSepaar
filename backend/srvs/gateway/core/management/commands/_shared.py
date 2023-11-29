@@ -1,8 +1,9 @@
 from django.core.management import BaseCommand
+from typing_extensions import Self
 
 
 class DecryptEncryptCommand(BaseCommand):
-    def add_arguments(self, parser):
+    def add_arguments(self: Self, parser):
         parser.add_argument(
             "-p",
             "--private-key",
@@ -21,7 +22,7 @@ class DecryptEncryptCommand(BaseCommand):
 
 
 class GenerateCommand(BaseCommand):
-    def add_arguments(self, parser):
+    def add_arguments(self: Self, parser):
         parser.add_argument(
             "-s",
             "--shop",

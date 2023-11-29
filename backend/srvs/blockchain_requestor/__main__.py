@@ -36,7 +36,10 @@ rabbit = RabbitAdapter(
 )
 
 
-def send_transaction(target_blockchain: BlockchainClient, transaction: dict) -> dict:
+def send_transaction(
+        target_blockchain: BlockchainClient,
+        transaction: dict,
+) -> dict:
     _transaction = {
         "sender": transaction["sender"],
         "receiver": transaction["receiver"],
@@ -57,7 +60,9 @@ def callback(request: Request):
             transaction: PrivateTransaction = request["payload"]
             result = send_transaction(blockchain, transaction)
             new_transaction = blockchain.get_transaction(result["tx_hash"])[0]
-            new_transaction = dict(new_transaction) | {"payment": transaction["payment"]}
+            new_transaction = dict(new_transaction) | {
+                "payment": transaction["payment"],
+            }
 
             if transaction["receiver"] == BANK_ADDRESS:
                 gateway.create_reclaim(
@@ -82,14 +87,19 @@ def callback(request: Request):
                 transaction=_transaction,
             )
             new_transaction = blockchain.get_transaction(result["tx_hash"])[0]
-            new_transaction = dict(new_transaction) | {"conversion_id": data["conversion_id"]}
+            new_transaction = (
+                    dict(new_transaction)
+                    |
+                    {"conversion_id": data["conversion_id"]}
+            )
 
             gateway.create_collect_and_convert_and_reclaim(
                 transaction=new_transaction,
             )
             log.info(f"Binance transaction has been send {result['tx_hash']}")
         case "send_bank_transaction":
-            # TODO: IMPORTANT security issue: we should validate each transaction
+            # TODO: IMPORTANT security issue: we should validate each
+            #  transaction
             # TODO: do not print private key in logs
             transaction: BankTransaction = request["payload"]
 
@@ -105,7 +115,9 @@ def callback(request: Request):
             )
 
             new_transaction = blockchain.get_transaction(result["tx_hash"])[0]
-            new_transaction = dict(new_transaction) | {"payment": transaction["payment"]}
+            new_transaction = (
+                    dict(new_transaction) | {"payment": transaction["payment"]}
+            )
             gateway.create_delegate_and_collect(
                 transaction=new_transaction,
             )
@@ -139,7 +151,8 @@ def callback(request: Request):
                     gateway.update_withdrawal_tx_hash(details)
                 except Exception:
                     log.error(
-                        f"Error in save tx hash - withdraw id: [{withdrawal_id}] - tx hash: [{tx_hash}]",
+                        f"Error in save tx hash - withdraw id:"
+                        f" [{withdrawal_id}] - tx hash: [{tx_hash}]",
                     )
 
         case "send_conversion_transaction":
@@ -155,7 +168,11 @@ def callback(request: Request):
                 transaction=_transaction,
             )
             new_transaction = blockchain.get_transaction(result["tx_hash"])[0]
-            new_transaction = dict(new_transaction) | {"conversion_id": payload["conversion_id"]}
+            new_transaction = (
+                    dict(new_transaction)
+                    |
+                    {"conversion_id": payload["conversion_id"]}
+            )
 
             gateway.create_conversion_transfer_and_convert(
                 transaction=new_transaction,

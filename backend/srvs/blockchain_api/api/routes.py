@@ -24,7 +24,11 @@ routes = [
     Route(path="/fee/", endpoint=get_fee, methods=["GET"]),
     Route(path="/balance/", endpoint=get_balance, methods=["GET"]),
     Route(path="/transaction/", endpoint=get_transactions, methods=["GET"]),
-    Route(path="/transaction/{tx_hash}/", endpoint=get_transaction, methods=["GET"]),
+    Route(
+        path="/transaction/{tx_hash}/",
+        endpoint=get_transaction,
+        methods=["GET"],
+    ),
     Route(path="/simple-block/", endpoint=get_simple_block, methods=["GET"]),
     Route(path="/delegate/", endpoint=post_delegate, methods=["POST"]),
     Route(path="/undelegate/", endpoint=post_undelegate, methods=["POST"]),
