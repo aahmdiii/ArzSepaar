@@ -673,6 +673,29 @@ class WithdrawalViewSet(ReadOnlyModelViewSet):
         methods=["post"],
         detail=True,
         serializer_class=EmptySerializer,
+        permission_classes=[
+            IsAuthenticated,
+            CustomDjangoModelPermission,
+            AllowedIpList,
+        ],
+        url_path="disapprove",
+    )
+    def disapprove(self, request: Request, pk=None) -> Response:
+        withdrawal: Withdrawal = get_object_or_404(self.get_queryset(), pk=pk)
+        if withdrawal.type not in (
+            Withdrawal.Type.WITHDRAW,
+            Withdrawal.Type.AFFILIATE_WITHDRAW,
+            Withdrawal.Type.MASS_WITHDRAWAL,
+        ):
+            raise WithdrawalInvalidType
+
+        withdrawal.disapprove()
+        return Response(status=status.HTTP_202_ACCEPTED)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=EmptySerializer,
         url_path="extract",
     )
     def extract(self, request: Request, pk=None) -> Response:
@@ -743,6 +766,25 @@ class ConversionViewSet(ReadOnlyModelViewSet):
             hot_wallet_address=validated_data["address"],
             hot_wallet_pk=validated_data["private_key"],
         )
+        return Response(status=status.HTTP_202_ACCEPTED)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=EmptySerializer,
+        permission_classes=[
+            IsAuthenticated,
+            CustomDjangoModelPermission,
+            AllowedIpList,
+        ],
+        url_path="disapprove",
+    )
+    def disapprove(self, request: Request, pk=None) -> Response:
+        conversion = self.get_object()
+        if conversion.type != Conversion.Type.MANUAL_CONVERT:
+            raise ConversionInvalidType
+
+        conversion.disapprove()
         return Response(status=status.HTTP_202_ACCEPTED)
 
     @action(
