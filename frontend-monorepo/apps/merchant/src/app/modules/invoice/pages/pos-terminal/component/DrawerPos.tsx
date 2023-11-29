@@ -31,7 +31,8 @@ const DrawerPos:FC<IPosCreate> = ({ addPos, setOpen, open, isLoading, slug, setS
                 startAdornment={
                   (
                     <InputAdornment position="start">
-                      https://zion.ae/pos-terminal/
+                      {import.meta.env.VITE_CHECKOUT}
+                      pos/
                     </InputAdornment>
                   )
                 }

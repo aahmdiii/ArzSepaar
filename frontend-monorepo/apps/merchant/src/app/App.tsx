@@ -63,6 +63,7 @@ function App () {
         onActionWidget={(event) => setOpenModalCreateShop(true)}
         shopName={currentShop?.name}
         onChangeSize={()=>setIsMiniSidebar(!isMiniSidebar)}
+        isTopScroll={true}
       />
       <ZionMain marginX={'auto'} isMiniSidebar={isMiniSidebar}>
         <Container sx={{ maxWidth: 'unset !important' }}>

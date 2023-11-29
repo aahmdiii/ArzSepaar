@@ -32,7 +32,8 @@ const CreateModalPos:FC<IPosCreate> = ({ setOpen, open, addPos, slug, setSlug, i
                 startAdornment={
                   (
                     <InputAdornment position="start">
-                      https://zion.ae/pos-terminal/
+                      {import.meta.env.VITE_CHECKOUT}
+                      pos/
                     </InputAdornment>
                   )
                 }

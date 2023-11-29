@@ -41,7 +41,8 @@ const TablePosTerminal: FC<ITablePosTerminal> = ({
                   sx={{ cursor: 'pointer' }}
                   variant="xxSmallMedium"
                 >
-                  https://zion.ae/pos-terminal/
+                  {import.meta.env.VITE_CHECKOUT}
+                  pos/
                   {row.slug}
                 </Typography>
                 <SvgIcon
@@ -52,7 +53,7 @@ const TablePosTerminal: FC<ITablePosTerminal> = ({
                     cursor: 'pointer',
                   }}
                   onClick={() =>
-                    copyToClipboard(`https://zion.ae/pos-terminal/${row.slug}`)
+                    copyToClipboard(`${import.meta.env.VITE_CHECKOUT}pos/${row.slug}`)
                   }
                 >
                   <MiniCopy />

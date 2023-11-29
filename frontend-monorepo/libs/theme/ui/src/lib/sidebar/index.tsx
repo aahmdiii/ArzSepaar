@@ -7,7 +7,7 @@ import ArrowRight from '@new-zion/assets/svg/chevron-double-right.svg';
 import { HeaderMenu } from './HeaderMenu';
 import IconClose from '@new-zion/assets/svg/close-menu.svg';
 import { UserShopSelect } from './UserShopSelect';
-import { SidebarContent } from './core/style/styled';
+import {LogoSidebar, SidebarContent} from './core/style/styled';
 import { LanguageMenu } from './LanguageMenu';
 import LogoutIcon from '@new-zion/assets/svg/logout-outline.svg';
 import SidebarMenuItem from './SidebarMenuItem';
@@ -23,6 +23,7 @@ export interface ISidebar {
   onActionWidget?: (event: boolean) => void;
   shopName?: string;
   onChangeSize: (isMini: boolean) => void;
+  isTopScroll: boolean
 }
 
 const Sidebar: FC<ISidebar> = ({
@@ -32,6 +33,7 @@ const Sidebar: FC<ISidebar> = ({
   onActionWidget,
   shopName,
   onChangeSize,
+  isTopScroll = false
 }) => {
   const history = useNavigate();
   const { t } = useTranslation();
@@ -57,22 +59,30 @@ const Sidebar: FC<ISidebar> = ({
         isMiniSidebar={isMiniSidebar}
         isOpenSidebar={isOpenSidebar}
       >
-        <Box padding={2} paddingLeft={3} paddingRight={0}>
-          <Box display="flex" justifyContent="space-between" paddingBottom={3}>
-            <Typography
-              variant={isMiniSidebar ? 'medium' : 'xxLargeMedium'}
-              fontWeight={800}
-            >
-              Zion
-            </Typography>
-            <SvgIcon
-              sx={{ display: { xs: 'block', md: 'none' }, marginRight: 4 }}
-              onClick={() => setIsOpenSidebar(!isOpenSidebar)}
-            >
-              <IconClose />
-            </SvgIcon>
-          </Box>
-          <Box>
+        <Box
+          paddingTop={0}
+          paddingLeft={3}
+          paddingRight={0}
+          maxHeight={isTopScroll ? '440px' : '100%'}
+          sx={{ overflowX: 'hidden' }}
+        >
+          <LogoSidebar isTopScroll={true}>
+            <Box display="flex" justifyContent="space-between" width='100%'>
+              <Typography
+                variant={isMiniSidebar ? 'medium' : 'xxLargeMedium'}
+                fontWeight={800}
+              >
+                Zion
+              </Typography>
+              <SvgIcon
+                sx={{ display: { xs: 'block', md: 'none' }, marginRight: 4 }}
+                onClick={() => setIsOpenSidebar(!isOpenSidebar)}
+              >
+                <IconClose />
+              </SvgIcon>
+            </Box>
+          </LogoSidebar>
+          <Box paddingTop={isTopScroll ? 7 : 0}>
             <SidebarMenuItem menuItem={sidebarTop} />
           </Box>
         </Box>

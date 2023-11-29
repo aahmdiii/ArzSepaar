@@ -32,6 +32,10 @@ export interface StyledPropsSidebarContent extends BoxProps {
   isOpenSidebar: boolean;
 }
 
+export interface IBoxSidebarLogo extends BoxProps {
+  isTopScroll: boolean
+}
+
 export interface StylePropsUserShop extends BoxProps {
   isMoreOne: boolean;
   isMiniSidebar: boolean;

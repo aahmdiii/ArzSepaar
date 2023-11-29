@@ -4,7 +4,7 @@ import Box from '@mui/material/Box';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import Button from '@mui/material/Button';
 import MenuItem from '@mui/material/MenuItem/MenuItem';
-import { StyledPropsSidebarContent, StylePropsUserShop } from '../model/model';
+import {IBoxSidebarLogo, StyledPropsSidebarContent, StylePropsUserShop} from '../model/model';
 
 export const StyledNavItemIcon = styled(ListItemIcon)({
   minWidth: 40,
@@ -60,6 +60,7 @@ export const SidebarContent = styled(Box, {
   },
 }));
 
+
 export const ButtonLanguage = styled(Button)(({ theme }) => ({
   padding: 0,
   marginLeft: 18,
@@ -74,4 +75,15 @@ export const LanguageItem = styled(MenuItem)(({ theme }) => ({
   gap: 2,
   padding: 10,
   cursor: 'pointer',
+}));
+
+export const LogoSidebar = styled(Box, {
+  shouldForwardProp: (prop) =>
+    prop !== 'isTopScroll'
+})<IBoxSidebarLogo>(({theme, isTopScroll}) => ({
+  position: isTopScroll ? 'absolute' : 'unset',
+  backgroundColor: '#F8FAFC',
+  zIndex: 99,
+  width:'100%',
+  paddingTop: 20,
 }));

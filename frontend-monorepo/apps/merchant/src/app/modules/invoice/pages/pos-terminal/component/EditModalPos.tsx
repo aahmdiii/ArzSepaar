@@ -32,7 +32,8 @@ const EditModalPos:FC<IPosEdit> = ({ setOpen, openEditModal, addPos, slug, setSl
                 startAdornment={
                   (
                     <InputAdornment position="start">
-                      https://zion.ae/pos-terminal/
+                      {import.meta.env.VITE_CHECKOUT}
+                      pos/
                     </InputAdornment>
                   )
                 }
