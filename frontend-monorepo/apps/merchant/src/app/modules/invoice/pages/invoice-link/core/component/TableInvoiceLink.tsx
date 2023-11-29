@@ -133,7 +133,10 @@ export const TableInvoiceLink: FC<ITableInvoiceLink> = ({
                     whiteSpace: 'nowrap',
                   }}
                 >
-                  {import.meta.env.VITE_CHECKOUT + 'invoice/' + row.id}
+                  {import.meta.env.VITE_CHECKOUT.substr(0, 5) +
+                    '...' +
+                    'invoice/' +
+                    row.id}
                 </Typography>
                 <SvgIcon width="20px" sx={{ height: '20px', opacity: 0.6 }}>
                   <CopyIcon />

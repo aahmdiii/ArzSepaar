@@ -21,6 +21,7 @@ import {
   IWithdrawalData,
 } from '../../../core/model';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
+import { apiSecurity } from '@merchant/app/modules/account/pages/security/core/service';
 
 const WithdrawalReferral: FC = () => {
   const { t } = useTranslation();
@@ -60,6 +61,7 @@ const WithdrawalReferral: FC = () => {
         onSuccess: ({ data }) => {
           setTimeout(() => {
             toast.success('Your withdraw has been sent');
+            navigate('/affiliate/dashboard/income');
           }, 100);
         },
       }
@@ -70,6 +72,9 @@ const WithdrawalReferral: FC = () => {
   );
   const { mutate: getCurrencies } = useMutation(
     affiliateService.useGetCurrencies
+  );
+  const { mutate: getPayoutWallets } = useMutation(
+    apiSecurity.useGetPayoutWallet
   );
 
   useEffect(() => {
@@ -101,6 +106,56 @@ const WithdrawalReferral: FC = () => {
         }
       );
     }
+  }, []);
+  const [walletList, setWalletList] = useState<IOptionItem[]>([]);
+
+  useEffect(() => {
+    getPayoutWallets(
+      {
+        id: currentShop?.id,
+        params: {
+          limit: 10,
+          offset: 0,
+        },
+      },
+      {
+        onSuccess: ({ data }) => {
+          const listWallets: IOptionItem[] = [];
+          data?.results?.map((wallet: any) => {
+            listWallets.push({
+              value: wallet.address,
+              label: `${wallet.address} (${wallet.currency})`,
+            });
+          });
+          setWalletList(listWallets);
+          setWithDrawData((prevDate) => ({
+            ...prevDate,
+            address: data?.results[0].address,
+          }));
+        },
+      }
+    );
+    getBalance({ id: currentShop?.id as string });
+    getCurrencies(
+      { id: currentShop?.id as string },
+      {
+        onSuccess: ({ data }) => {
+          const listCoins: IOptionItem[] = [];
+          data?.results?.map((coinName: any) => {
+            listCoins.push({
+              value: coinName,
+              label: coinName.name,
+            });
+          });
+          setCurrencyList(listCoins);
+          setWithDrawData((prevDate) => ({
+            ...prevDate,
+            currency: data?.results[0],
+            data: data?.results[0],
+          }));
+        },
+      }
+    );
   }, []);
 
   function ValidPrice (value: number) {
@@ -222,14 +277,12 @@ const WithdrawalReferral: FC = () => {
                 marginBottom="5px"
                 sx={{ width: { xs: '70%', lg: '55%', md: '55%' } }}
               >
-                <TextField
-                  placeholder={t('wallet.walletAddress')}
-                  value={withdrawData.address}
-                  onChange={(e) =>
-                    withdrawDataChange('address', e.target.value)
+                <ZionSelect
+                  options={walletList}
+                  callback={(selectedCurrency) =>
+                    withdrawDataChange('address', selectedCurrency)
                   }
-                  multiline
-                  maxRows={4}
+                  value={withdrawData.address}
                 />
               </Box>
             </Box>

@@ -26,24 +26,23 @@ export const listTabsItem: IListTabsItem[] = [
 
 export const headerTableConversion: IHeaderCell[] = [
   { id: '1', label: 'Reference', textAlign: 'center' },
-  { id: '1', label: 'Currency', textAlign: 'center' },
   { id: '2', label: 'Amount', textAlign: 'center' },
   { id: '3', label: 'Converted Amount', textAlign: 'center' },
+  { id: '6', label: 'Status', textAlign: 'center' },
   { id: '4', label: 'Created At', textAlign: 'center' },
   { id: '5', label: 'View', textAlign: 'center' },
 ];
 
 export const headerTableMobileConversion: IHeaderCell[] = [
   { id: '1', label: 'Reference', textAlign: 'center' },
-  { id: '2', label: 'Currency', textAlign: 'center' },
   { id: '3', label: 'Amount', textAlign: 'center' },
+  { id: '4', label: 'Converted Amount', textAlign: 'center' },
   { id: '5', label: 'View', textAlign: 'center' },
 ];
 
 export const headerTableWithdrawal: IHeaderCell[] = [
   { id: '1', label: 'Reference', textAlign: 'center' },
   { id: '2', label: 'Amount', textAlign: 'center' },
-  { id: '3', label: 'Address', textAlign: 'center' },
   { id: '4', label: 'Created at', textAlign: 'center' },
   { id: '5', label: 'Status', textAlign: 'center' },
   { id: '6', label: 'View', textAlign: 'center' },
@@ -52,7 +51,6 @@ export const headerTableWithdrawal: IHeaderCell[] = [
 export const headerTableMobileWithdrawal: IHeaderCell[] = [
   { id: '1', label: 'Reference', textAlign: 'center' },
   { id: '2', label: 'Amount', textAlign: 'center' },
-  { id: '3', label: 'Address', textAlign: 'center' },
   { id: '4', label: 'View', textAlign: 'center' },
 ];
 

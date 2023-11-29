@@ -57,10 +57,11 @@ export const requestApi = {
   },
 
   useAcceptConversion: (params: Payload) =>
-    apiService.post(`${GET_CONVERSION}${params.id}/accept/`, params.body),
+    apiService.post(`${GET_CONVERSION}${params.id}/approve/`, params.body),
+  useDisapproveConversion: ({ id }: Params) =>
+    apiService.post(`${GET_CONVERSION}${id}/disapprove/`),
   useAcceptWithdrawal: (params: Payload) =>
-    apiService.post(
-      `${GET_WITHDRAWAL}${params.id}/accept-withdraw/`,
-      params.body
-    ),
+    apiService.post(`${GET_WITHDRAWAL}${params.id}/approve/`, params.body),
+  useDisapproveWithdrawal: ({ id }: Params) =>
+    apiService.post(`${GET_WITHDRAWAL}${id}/disapprove/`),
 };

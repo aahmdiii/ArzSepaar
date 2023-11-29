@@ -49,17 +49,17 @@ const TableSection: FC<ListConversion> = ({ listConversion }) => {
               {validateString(item.reference)}
             </TableCell>
             <TableCell align="center" size="small">
-              {validateString(item.currency)}
+              {item.amount} {item.currency}
             </TableCell>
             <TableCell align="center" size="small">
-              {item.amount}
+              {item.converted_amount} {item.destination_currency}
             </TableCell>
             <TableCell
               align="center"
               size="small"
               sx={{ display: isMobile ? 'none' : 'table-cell' }}
             >
-              {item.converted_amount}
+              {item.status}
             </TableCell>
             <TableCell
               align="center"

@@ -10,6 +10,7 @@ import Button from '@mui/material/Button';
 import { toast } from 'react-toastify';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
+import { ZionColor } from '@mui/material/styles/createPalette';
 
 const DetailsWithdrawal = () => {
   const [dataWithdrawal, setDataWithdrawal] = useState({
@@ -80,22 +81,45 @@ const DetailsWithdrawal = () => {
   };
 
   const { mutate: postAccept } = useMutation(requestApi.useAcceptWithdrawal);
+  const { mutate: postDisapprove } = useMutation(
+    requestApi.useDisapproveWithdrawal
+  );
 
   const accept = () => {
     postAccept(
       { id: id, body: postData },
       {
         onSuccess: ({ data }) => {
-          toast.success('Accept withdrawal successfully');
+          toast.success('Approve withdrawal successfully');
           getWithdrawal(
             { id },
             {
               onSuccess: ({ data }) => {
                 setDataWithdrawal(data?.results);
-                navigate('/requests/withdrawals');
               },
             }
           );
+          navigate('/requests/withdrawals');
+        },
+      }
+    );
+  };
+
+  const disapprove = () => {
+    postDisapprove(
+      { id: id },
+      {
+        onSuccess: ({ data }) => {
+          toast.success('Disapprove withdrawal successfully');
+          getWithdrawal(
+            { id },
+            {
+              onSuccess: ({ data }) => {
+                setDataWithdrawal(data?.results);
+              },
+            }
+          );
+          navigate('/requests/withdrawals');
         },
       }
     );
@@ -120,13 +144,29 @@ const DetailsWithdrawal = () => {
               />
             );
           })}
-          <Button
-            variant="contained"
-            size="small"
-            onClick={() => setIsOpen(true)}
-          >
-            Approve
-          </Button>
+          <Box display="flex" alignItems="center">
+            <Button
+              variant="contained"
+              size="small"
+              onClick={() => setIsOpen(true)}
+              sx={{ margin: 0 }}
+            >
+              Approve
+            </Button>
+            <Button
+              variant="outlined"
+              color="error"
+              onClick={() => disapprove()}
+              sx={{ marginLeft: '10px', marginTop: 0 }}
+            >
+              <Typography
+                variant="smallMedium"
+                color={(theme) => theme.palette.error.main}
+              >
+                Disapprove
+              </Typography>
+            </Button>
+          </Box>
         </Box>
       </ZionBaseCard>
       <ZionModal

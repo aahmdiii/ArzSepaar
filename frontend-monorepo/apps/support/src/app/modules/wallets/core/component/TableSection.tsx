@@ -41,7 +41,7 @@ const TableSection: FC<WalletProps> = ({ listWallet, setWalletsData }) => {
       { id },
       {
         onSuccess: ({ data }) => {
-          toast.success('Accept wallet successfully');
+          toast.success('Approve wallet successfully');
           getIps(
             { limit: 10, offset: 0 },
             {
@@ -60,7 +60,7 @@ const TableSection: FC<WalletProps> = ({ listWallet, setWalletsData }) => {
       { id },
       {
         onSuccess: ({ data }) => {
-          toast.success('Reject wallet successfully');
+          toast.success('Disapprove wallet successfully');
           getIps(
             { limit: 10, offset: 0 },
             {
@@ -105,6 +105,7 @@ const TableSection: FC<WalletProps> = ({ listWallet, setWalletsData }) => {
                   variant="text"
                   size="small"
                   onClick={() => reject(item.id)}
+                  sx={{ marginLeft: '5px' }}
                 >
                   <Typography
                     variant="xxSmallSemiBold"

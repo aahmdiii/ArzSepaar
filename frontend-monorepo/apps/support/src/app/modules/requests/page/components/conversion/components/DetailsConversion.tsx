@@ -81,6 +81,9 @@ const DetailsConversion = () => {
     address: '',
     private_key: '',
   });
+  const { mutate: postDisapprove } = useMutation(
+    requestApi.useDisapproveConversion
+  );
   const accept = () => {
     postAccept(
       { id: id, body: postData },
@@ -92,10 +95,30 @@ const DetailsConversion = () => {
             {
               onSuccess: ({ data }) => {
                 setDataConversion(data?.results);
-                navigate('/requests/conversions');
               },
             }
           );
+          navigate('/requests/conversions');
+        },
+      }
+    );
+  };
+
+  const disapprove = () => {
+    postDisapprove(
+      { id: id },
+      {
+        onSuccess: ({ data }) => {
+          toast.success('Disapprove conversion successfully');
+          getConversion(
+            { id },
+            {
+              onSuccess: ({ data }) => {
+                setDataConversion(data?.results);
+              },
+            }
+          );
+          navigate('/requests/conversions');
         },
       }
     );
@@ -125,8 +148,22 @@ const DetailsConversion = () => {
             variant="contained"
             size="small"
             onClick={() => setIsOpen(true)}
+            sx={{ margin: 0 }}
           >
             Approve
+          </Button>
+          <Button
+            variant="outlined"
+            color="error"
+            onClick={() => disapprove()}
+            sx={{ marginLeft: '10px', marginTop: 0 }}
+          >
+            <Typography
+              variant="smallMedium"
+              color={(theme) => theme.palette.error.main}
+            >
+              Disapprove
+            </Typography>
           </Button>
         </Box>
       </ZionBaseCard>

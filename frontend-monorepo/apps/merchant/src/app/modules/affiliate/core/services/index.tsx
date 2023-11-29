@@ -5,6 +5,7 @@ import {
   IWithdrawalApiRequestOptions,
   ReferralApiRequestOptions,
 } from '../model';
+import { IParams } from '@merchant/app/modules/account/pages/security/core/model';
 
 export const SHOP_URL = 'shops/';
 
@@ -90,4 +91,6 @@ export const affiliateService = {
       queryParameters
     );
   },
+  useGetPayoutWallet: ({ id, params }: IParams) =>
+    apiService.get(`/shops/${id}/shop-wallets/`, { params }),
 };

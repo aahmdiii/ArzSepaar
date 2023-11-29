@@ -56,6 +56,7 @@ const Convert = () => {
         onSuccess: ({ data }) => {
           setTimeout(() => {
             toast.success('Your conversion has been sent');
+            navigate('/wallet');
           }, 100);
         },
       }

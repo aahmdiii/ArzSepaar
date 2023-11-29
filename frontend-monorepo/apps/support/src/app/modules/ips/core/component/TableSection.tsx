@@ -41,7 +41,7 @@ const TableSection: FC<Ips> = ({ listIPs, setIpsData }) => {
       { id },
       {
         onSuccess: ({ data }) => {
-          toast.success('Accept IP successfully');
+          toast.success('Approve IP successfully');
           getIps(
             { limit: 10, offset: 0 },
             {
@@ -60,7 +60,7 @@ const TableSection: FC<Ips> = ({ listIPs, setIpsData }) => {
       { id },
       {
         onSuccess: ({ data }) => {
-          toast.success('Reject IP successfully');
+          toast.success('Disapprove IP successfully');
           getIps(
             { limit: 10, offset: 0 },
             {

@@ -10,7 +10,7 @@ import { ParamsId } from '@merchant/core/models';
 
 export const apiSecurity = {
   useGetLatestSessions: ({ params }: any) =>
-    apiService.get('sessions/?ordering=-create_at', { params }),
+    apiService.get('sessions/?ordering=-created_at', { params }),
   useGetPayoutWallet: ({ id, params }: IParams) =>
     apiService.get(`/shops/${id}/shop-wallets/`, { params }),
   useCreatePayoutWallet: ({ id, payload }: ICreatePayoutWallets) =>

@@ -49,10 +49,7 @@ const TableSection: FC<ListWithdrawal> = ({ listWithdrawal }) => {
               {validateString(item.reference)}
             </TableCell>
             <TableCell align="center" size="small">
-              {item.amount}
-            </TableCell>
-            <TableCell align="center" size="small">
-              {validateString(item.address)}
+              {item.amount} {item.currency}
             </TableCell>
             <TableCell
               align="center"
@@ -80,7 +77,7 @@ const TableSection: FC<ListWithdrawal> = ({ listWithdrawal }) => {
       ) : isMobile ? (
         <TableRowsLoader rowsNum={10} column={4} />
       ) : (
-        <TableRowsLoader rowsNum={10} column={6} />
+        <TableRowsLoader rowsNum={10} column={5} />
       )}
     </TableList>
   );

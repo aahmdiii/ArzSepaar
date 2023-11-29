@@ -20,6 +20,7 @@ export interface IConversion {
   created_at: string;
   status: string;
   id: string;
+  destination_currency: string;
 }
 
 export interface IListWithdrawal {
@@ -29,6 +30,7 @@ export interface IListWithdrawal {
   created_at: string;
   status: string;
   id: string;
+  currency: string;
 }
 
 export interface IGridSection {

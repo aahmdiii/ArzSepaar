@@ -40,7 +40,6 @@ const Security: FC = () => {
   } = useMutation(apiSecurity.useGetIpsShop);
   const { mutate: deleteShopApi } = useMutation(apiSecurity.useDeleteIps);
 
-
   const [openModalCreateWallet, setOpenModalCreateWallet] = useState(false);
   const [showTableOptions, setShowTableOptions] = useState({
     limit: 10,
@@ -62,7 +61,9 @@ const Security: FC = () => {
   const [addressShop, setAddressShop] = useState('');
   const [otpIp, setOtpIp] = useState(false);
   const { mutate: createIp } = useMutation(apiSecurity.useCreateIps);
-  const { mutate: deleteWithdrawalsWallets } = useMutation(apiSecurity.useDeleteWithdrawalWallet);
+  const { mutate: deleteWithdrawalsWallets } = useMutation(
+    apiSecurity.useDeleteWithdrawalWallet
+  );
   const [filterIps, setFilterIps] = useState({
     limit: 10,
     offset: 0,
@@ -141,28 +142,34 @@ const Security: FC = () => {
     );
   };
   const deleteIps = (ipsId: string) => {
-    deleteShopApi({
-      shopId: currentShop?.id as string,
-      id: ipsId
-    }, {
-      onSuccess: ({data}) => {
-        getIpList();
-        toast.success('Deleted IP');
+    deleteShopApi(
+      {
+        shopId: currentShop?.id as string,
+        id: ipsId,
+      },
+      {
+        onSuccess: ({ data }) => {
+          getIpList();
+          toast.success('Deleted IP');
+        },
       }
-    });
-  }
+    );
+  };
 
   const deletedWallet = (id: string) => {
-    deleteWithdrawalsWallets({
-      shopId: currentShop?.id,
-      id: id
-    }, {
-      onSuccess: ({data}) => {
-        toast.success('Deleted');
-        getPayoutWallet();
+    deleteWithdrawalsWallets(
+      {
+        shopId: currentShop?.id,
+        id: id,
+      },
+      {
+        onSuccess: ({ data }) => {
+          toast.success('Deleted');
+          getPayoutWallet();
+        },
       }
-    })
-  }
+    );
+  };
 
   useEffect(() => {
     getSessions();
@@ -278,7 +285,7 @@ const Security: FC = () => {
       />
       <TwoFactorAuthentication />
       <SecurityTopSection />
-      <SecurityBottomSection latestSessions={latestInformation?.data.results.reverse()} />
+      <SecurityBottomSection latestSessions={latestInformation?.data.results} />
       <Box mt={2}>
         <Pagination
           shape="rounded"

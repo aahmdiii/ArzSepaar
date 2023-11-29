@@ -20,9 +20,9 @@ import { useShopContext } from '@merchant/core/context/ShopProvider';
 import { apiSecurity } from '@merchant/app/modules/account/pages/security/core/service';
 
 const Withdrawal: FC = () => {
-  const {
-    mutate: getPayoutWallets,
-  } = useMutation(apiSecurity.useGetPayoutWallet);
+  const { mutate: getPayoutWallets } = useMutation(
+    apiSecurity.useGetPayoutWallet
+  );
   const { currentShop } = useShopContext();
   const [withdrawData, setWithDrawData] = useState<IWithdrawalData>({
     address: '',
@@ -63,6 +63,7 @@ const Withdrawal: FC = () => {
         onSuccess: ({ data }) => {
           setTimeout(() => {
             toast.success('Your withdraw has been sent');
+            navigate('/wallet');
             setIsOpenModalOtp(false);
           }, 100);
         },
@@ -71,25 +72,31 @@ const Withdrawal: FC = () => {
   };
 
   useEffect(() => {
-    getPayoutWallets({
-      id: currentShop?.id,
-      params: {
-        limit: 10,
-        offset: 0,
+    getPayoutWallets(
+      {
+        id: currentShop?.id,
+        params: {
+          limit: 10,
+          offset: 0,
+        },
       },
-    },
-    {
-      onSuccess: ({ data }) => {
-        const listWallets: IOptionItem[] = [];
-        data?.results?.map((wallet: any) => {
-          listWallets.push({
-            value: wallet.id,
-            label: wallet.address,
+      {
+        onSuccess: ({ data }) => {
+          const listWallets: IOptionItem[] = [];
+          data?.results?.map((wallet: any) => {
+            listWallets.push({
+              value: wallet.address,
+              label: `${wallet.address} (${wallet.currency})`,
+            });
           });
-        });
-        setWalletList(listWallets);
+          setWalletList(listWallets);
+          setWithDrawData((prevDate) => ({
+            ...prevDate,
+            address: data?.results[0].address,
+          }));
+        },
       }
-    });
+    );
     getBalance({ id: currentShop?.id as string });
     getCurrencies(
       { id: currentShop?.id as string },
