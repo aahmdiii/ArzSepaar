@@ -198,9 +198,12 @@ class IsOwnerOrMemberPermission(BasePermission):
         if not membership:
             return False
 
-        category = self.get_view_category(view)
+        category, model = self.get_view_category(view)
         if not category:
             return False
+
+        if model == ShopCurrency and request.method == "GET":
+            return True
 
         category_permission = getattr(membership, category)
         if category_permission == Member.PermissionType.CHANGE:
@@ -221,8 +224,8 @@ class IsOwnerOrMemberPermission(BasePermission):
 
         for category, models in self.views_map.items():
             if view_model in models:
-                return category
-        return None
+                return category, view_model
+        return None, None
 
 
 class WithKYCPermission(BasePermission):
