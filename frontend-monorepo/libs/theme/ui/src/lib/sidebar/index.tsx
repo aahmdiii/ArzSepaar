@@ -23,7 +23,8 @@ export interface ISidebar {
   onActionWidget?: (event: boolean) => void;
   shopName?: string;
   onChangeSize: (isMini: boolean) => void;
-  isTopScroll?: boolean
+  isTopScroll?: boolean,
+  logoutUrl: string
 }
 
 const Sidebar: FC<ISidebar> = ({
@@ -33,7 +34,8 @@ const Sidebar: FC<ISidebar> = ({
   onActionWidget,
   shopName,
   onChangeSize,
-  isTopScroll = false
+  isTopScroll = false,
+  logoutUrl
 }) => {
   const history = useNavigate();
   const { t } = useTranslation();
@@ -119,7 +121,7 @@ const Sidebar: FC<ISidebar> = ({
                 {isMiniSidebar ? (
                   <Link
                     underline="none"
-                    href="https://dev-zion-auth.devastation.ru/logout/"
+                    href={logoutUrl}
                     color="tertiary.100"
                   >
                     <SvgIcon sx={{ mb: 1 }}>
@@ -129,7 +131,7 @@ const Sidebar: FC<ISidebar> = ({
                 ) : (
                   <Link
                     underline="none"
-                    href="https://dev-zion-auth.devastation.ru/logout/"
+                    href={logoutUrl}
                     color="tertiary.100"
                   >
                     {t('sidebar.logout')}
@@ -137,7 +139,7 @@ const Sidebar: FC<ISidebar> = ({
                 )}
               </Box>
               <Box
-                display={{ xs: 'none', lg: 'block' }}
+                display={{ xs: 'none', md: 'block' }}
                 onClick={() => minimizeSidebar(isMiniSidebar)}
               >
                 <SvgIcon>

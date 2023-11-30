@@ -64,6 +64,7 @@ function App () {
         shopName={currentShop?.name}
         onChangeSize={()=>setIsMiniSidebar(!isMiniSidebar)}
         isTopScroll={true}
+        logoutUrl={`${import.meta.env.VITE_AUTH}logout/`}
       />
       <ZionMain marginX={'auto'} isMiniSidebar={isMiniSidebar}>
         <Container sx={{ maxWidth: 'unset !important' }}>
