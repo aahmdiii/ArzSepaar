@@ -70,6 +70,7 @@ services:
     image: ${REGISTRY_URL}/hooker:${DEV_IMAGE_TAG}
     environment:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+      - GATEWAY_REQUESTS_QUEUE=gateway-requests
       - QUEUE=hooks
   merchant-frontend:
     <<: *common
