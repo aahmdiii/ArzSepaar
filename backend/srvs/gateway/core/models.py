@@ -2458,14 +2458,18 @@ class Payment(TransactionRequest):
         native_currency = Currency.objects.get(
             coin=self.currency.network.native_coin,
         )
-        if self.balance > 0:
-            transaction = {
-                "receiver": self.wallet.address,
-                "amount": int(self.currency.network.delegate_amount),
-                "currency": native_currency.name,
-                "payment": str(self.id),
-            }
-            self.async_blockchain_client.send_bank_transaction(transaction)
+
+        if self.balance < 0:
+            raise InsufficientBalance
+
+        transaction = {
+            "receiver": self.wallet.address,
+            "amount": int(self.currency.network.delegate_amount),
+            "currency": native_currency.name,
+            "payment": str(self.id),
+        }
+
+        self.async_blockchain_client.send_bank_transaction(transaction)
 
     def collect_or_delegate(self: Self):
         if self.currency.native:
