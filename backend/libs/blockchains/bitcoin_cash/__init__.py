@@ -2,9 +2,7 @@ from typing import Literal
 
 from bitcash import Key
 from bitcash.network.meta import Unspent
-from typing_extensions import (
-    Self,
-)
+from typing_extensions import Self
 
 from backend.libs.networks.http import HTTPError
 from backend.libs.networks.jsonrpc import JsonRpc

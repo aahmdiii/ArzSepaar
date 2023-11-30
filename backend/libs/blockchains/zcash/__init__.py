@@ -6,9 +6,7 @@ from py_crypto_hd_wallet import (
     HdWalletBipKeys,
     HdWalletBipWordsNum,
 )
-from typing_extensions import (
-    Self,
-)
+from typing_extensions import Self
 
 from backend.libs.networks.http import HTTPError
 from backend.libs.networks.jsonrpc import JsonRpc
