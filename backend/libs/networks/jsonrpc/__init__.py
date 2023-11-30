@@ -10,10 +10,10 @@ class JsonRpc(BaseHttpClient):
     version: str = "2.0"
 
     def __init__(
-            self: Self,
-            *,
-            base_url: str = None,
-            headers: dict = None,
+        self: Self,
+        *,
+        base_url: str = None,
+        headers: dict = None,
     ) -> None:
         _headers = {
             "content-type": "application/json",
@@ -25,12 +25,12 @@ class JsonRpc(BaseHttpClient):
         super().__init__(base_url=base_url, headers=_headers)
 
     def call(
-            self,
-            method: str,
-            *,
-            id_: str = None,
-            params: list = None,
-            url: str = None,
+        self,
+        method: str,
+        *,
+        id_: str = None,
+        params: list = None,
+        url: str = None,
     ):
         _id = id_ if id_ else str(uuid4())
 

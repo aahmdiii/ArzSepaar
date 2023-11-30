@@ -8,10 +8,10 @@ from backend.libs.networks.http import BaseHttpClient
 
 class Rest(BaseHttpClient):
     def __init__(
-            self: Self,
-            *,
-            base_url: str = None,
-            headers: dict = None,
+        self: Self,
+        *,
+        base_url: str = None,
+        headers: dict = None,
     ) -> None:
         _headers = {
             "content-type": "application/json",

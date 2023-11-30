@@ -19,8 +19,12 @@ def ru_index(request):
 
 
 def en_aml(request): return render(request, "landing/aml.html")
+
+
 def ru_aml(request): return render(request, "landing/aml.html")
 
 
 def en_pdp(request): return render(request, "landing/pdp.html")
+
+
 def ru_pdp(request): return render(request, "landing/pdp.html")

@@ -186,7 +186,9 @@ class EthereumAdapter(BlockchainAdapterInterface):
             tx_dict, account.__bytes__(),
         )
 
-        tx: HexBytes = self.w3.eth.send_raw_transaction(tx_signed.rawTransaction)
+        tx: HexBytes = self.w3.eth.send_raw_transaction(
+            tx_signed.rawTransaction,
+        )
         tx_hash: HexStr = self.w3.to_hex(tx)
         receipt = self.w3.eth.wait_for_transaction_receipt(
             transaction_hash=tx_hash, timeout=600,
@@ -197,8 +199,8 @@ class EthereumAdapter(BlockchainAdapterInterface):
         return str(tx_hash)
 
     def _parse_transaction(
-            self: Self,
-            transaction: TxData,
+        self: Self,
+        transaction: TxData,
     ) -> HashedTransaction | None:
         hash_ = self.w3.to_hex(transaction["hash"])
 
@@ -244,11 +246,11 @@ class EthereumAdapter(BlockchainAdapterInterface):
         }
 
     def _generate_contract_tx_dict(
-            self: Self,
-            account: LocalAccount,
-            to: str,
-            value: int,
-            contract_address: str,
+        self: Self,
+        account: LocalAccount,
+        to: str,
+        value: int,
+        contract_address: str,
     ) -> dict:
         contract_address: ChecksumAddress = self.w3.to_checksum_address(
             contract_address,
@@ -355,8 +357,8 @@ class EthereumAdapter(BlockchainAdapterInterface):
             raise InvalidAddress("invalid address") from e
 
     async def get_transactions(
-            self: Self,
-            address: str,
+        self: Self,
+        address: str,
     ) -> list[TimedTransaction]:
         result = self._rest_get(f"address/{address}?details=txs")
         transactions = []
@@ -382,8 +384,8 @@ class EthereumAdapter(BlockchainAdapterInterface):
         return resp
 
     def _parse_transaction_(
-            self: Self,
-            transaction: TxData,
+        self: Self,
+        transaction: TxData,
     ) -> HeightTransaction | None:
         hash_ = transaction["txid"]
         height = transaction["blockHeight"]
@@ -434,8 +436,8 @@ class EthereumAdapter(BlockchainAdapterInterface):
         }
 
     async def get_transaction(
-            self: Self,
-            tx_hash: str,
+        self: Self,
+        tx_hash: str,
     ) -> list[HeightTransaction]:
         result = self._rest_get(f"tx/{tx_hash}")
         tx = self._parse_transaction_(result)

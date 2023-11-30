@@ -240,30 +240,30 @@ class GatewayClient:
         self.rest.post(url="subscription-customers/send-email/")
 
     def bank_deposit_binance_withdraw(
-            self: Self,
-            *,
-            bank_deposit_id: str,
-            amount: float,
+        self: Self,
+        *,
+        bank_deposit_id: str,
+        amount: float,
     ) -> None:
         url = f"bank-deposits/{bank_deposit_id}/binance-withdraw/"
         data = {"amount": amount}
         self.rest.post(url=url, data=data)
 
     def bank_deposit_verify_withdraw(
-            self: Self,
-            *,
-            bank_deposit_id: str,
-            binance_withdraw_id: str,
+        self: Self,
+        *,
+        bank_deposit_id: str,
+        binance_withdraw_id: str,
     ) -> None:
         url = f"bank-deposits/{bank_deposit_id}/varify-withdraw/"
         data = {"binance_withdraw_id": binance_withdraw_id}
         self.rest.post(url=url, data=data)
 
     def create_bank_deposit_withdraw_transaction(
-            self: Self,
-            *,
-            bank_deposit_id: str,
-            transaction: dict,
+        self: Self,
+        *,
+        bank_deposit_id: str,
+        transaction: dict,
     ) -> dict:
         new_transaction = self.rest.post(
             url=f"bank-deposits/{bank_deposit_id}/create-transaction/",
@@ -272,10 +272,10 @@ class GatewayClient:
         return new_transaction
 
     def update_withdrawal_tx_hash(
-            self: Self,
-            *,
-            withdrawal_id: str,
-            transaction_hash: str,
+        self: Self,
+        *,
+        withdrawal_id: str,
+        transaction_hash: str,
     ):
         url = f"withdrawals/{withdrawal_id}/update-withdrawal-tx-hash/"
         data = {"transaction_hash": transaction_hash}
@@ -315,8 +315,8 @@ class AsyncGatewayClient:
         )
 
     def create_collect_and_reclaim(
-            self: Self,
-            transaction: TimedTransaction,
+        self: Self,
+        transaction: TimedTransaction,
     ) -> None:
         self.rabbit.publish(
             {
@@ -326,8 +326,8 @@ class AsyncGatewayClient:
         )
 
     def create_delegate_and_collect(
-            self: Self,
-            transaction: TimedTransaction,
+        self: Self,
+        transaction: TimedTransaction,
     ) -> None:
         self.rabbit.publish(
             {
@@ -345,8 +345,8 @@ class AsyncGatewayClient:
         )
 
     def create_collect_and_convert_and_reclaim(
-            self: Self,
-            transaction: dict,
+        self: Self,
+        transaction: dict,
     ) -> None:
         self.rabbit.publish(
             {
@@ -356,8 +356,8 @@ class AsyncGatewayClient:
         )
 
     def create_conversion_transfer_and_convert(
-            self: Self,
-            transaction: dict,
+        self: Self,
+        transaction: dict,
     ) -> None:
         self.rabbit.publish(
             {
@@ -375,8 +375,8 @@ class AsyncGatewayClient:
         )
 
     def bank_deposit_binance_withdraw(
-            self: Self,
-            details: TransferAssetBankDeposit,
+        self: Self,
+        details: TransferAssetBankDeposit,
     ) -> None:
         self.rabbit.publish(
             {
@@ -394,8 +394,8 @@ class AsyncGatewayClient:
         )
 
     def update_withdrawal_tx_hash(
-            self: Self,
-            details: WithdrawalTxHash,
+        self: Self,
+        details: WithdrawalTxHash,
     ) -> None:
         self.rabbit.publish(
             {
@@ -413,9 +413,9 @@ class AsyncGatewayClient:
         )
 
     def update_convert_and_withdraw_from_binance(
-            self: Self,
-            conversion_id: str,
-            amount: float,
+        self: Self,
+        conversion_id: str,
+        amount: float,
     ) -> None:
         self.rabbit.publish(
             {

@@ -594,8 +594,8 @@ class WithdrawalAdmin(admin.ModelAdmin):
             if network_name not in networks:
                 networks.append(network_name)
             if withdraw.type not in (
-                    Withdrawal.Type.WITHDRAW,
-                    Withdrawal.Type.MASS_WITHDRAWAL,
+                Withdrawal.Type.WITHDRAW,
+                Withdrawal.Type.MASS_WITHDRAWAL,
             ):
                 messages.error(request, "Invalid type")
                 return None

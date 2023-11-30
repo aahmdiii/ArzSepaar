@@ -122,8 +122,8 @@ class ShopPermission(BasePermission):
             return True
 
         if (
-                membership.shop_settings == Member.PermissionType.CHANGE and
-                view.action in ["update_with_password"]
+            membership.shop_settings == Member.PermissionType.CHANGE and
+            view.action in ["update_with_password"]
         ):
             return True
 
@@ -198,8 +198,8 @@ class IsOwnerOrMemberPermission(BasePermission):
         if category_permission == Member.PermissionType.CHANGE:
             return True
         elif (
-                category_permission == Member.PermissionType.VIEW and
-                request.method == "GET"
+            category_permission == Member.PermissionType.VIEW and
+            request.method == "GET"
         ):
             return True
 

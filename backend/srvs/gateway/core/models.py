@@ -154,11 +154,11 @@ REGEX_VALIDATOR = RegexValidator(REGEX_VALIDATOR_STRING)
 
 class UserManager(BaseUserManager):
     def create_user(
-            self: Self,
-            username,
-            email=None,
-            password=None,
-            **extra_fields,
+        self: Self,
+        username,
+        email=None,
+        password=None,
+        **extra_fields,
     ):
         if not email:
             raise ValueError("User must have email!")
@@ -169,11 +169,11 @@ class UserManager(BaseUserManager):
         return user
 
     def create_superuser(
-            self: Self,
-            username,
-            email=None,
-            password=None,
-            **extra_fields,
+        self: Self,
+        username,
+        email=None,
+        password=None,
+        **extra_fields,
     ):
         user = self.create_user(email, password)
         user.is_staff = True
@@ -617,11 +617,11 @@ class Network(BaseAbstractModel):
         return self.blockchain_client.get_balance(self.bank_wallet)
 
     def buy(
-            self: Self,
-            amount: float,
-            hot_wallet_address: str,
-            hot_wallet_pk: str,
-            user_id: str,
+        self: Self,
+        amount: float,
+        hot_wallet_address: str,
+        hot_wallet_pk: str,
+        user_id: str,
     ):
         if amount < MIN_BANK_DEPOSIT_AMOUNT:
             raise UnderMinimumAcceptedAmount(
@@ -1530,7 +1530,7 @@ class PreliminaryTransaction(BaseAbstractModel):
 
     @property
     def transaction_requests(
-            self: Self,
+        self: Self,
     ) -> ManyToManyField[list[TransactionRequest]]:
         raise NotImplementedError
 
@@ -1894,7 +1894,7 @@ class TransactionRequest(BaseAbstractModel):
 
     @property
     def internal_transactions(
-            self: Self,
+        self: Self,
     ) -> ManyToManyField[list[InternalTransaction]]:
         raise NotImplementedError
 
@@ -2403,7 +2403,7 @@ class Payment(TransactionRequest):
             currency=self.currency,
         )
         if (not self.preliminary_transaction.shop.auto_convert or
-                not shop_currency.auto_convert):
+            not shop_currency.auto_convert):
             return False
 
         min_amount = (
@@ -2480,7 +2480,7 @@ class Payment(TransactionRequest):
             )
 
             if not self.fixed_rate and (
-                    self.fee_paid_by_user or self.commission_paid_by_user
+                self.fee_paid_by_user or self.commission_paid_by_user
             ):
                 raise Exception
 
@@ -2523,8 +2523,8 @@ class Payment(TransactionRequest):
                 self.fee = 0
 
             self.commission = (
-                    base_amount *
-                    self.preliminary_transaction.shop.commission_rate
+                base_amount *
+                self.preliminary_transaction.shop.commission_rate
             )
 
             # We include network fluctuate in commission
@@ -2643,15 +2643,15 @@ class Payment(TransactionRequest):
                 total_amount=Sum("amount"),
             )["total_amount"]
             internal_transaction_total_amount = (
-                    InternalTransaction.objects.filter(
-                        transaction_request=self,
-                        type=InternalTransaction.Type.Deposit,
-                    ).aggregate(total_amount=Sum("amount"))["total_amount"] or 0
+                InternalTransaction.objects.filter(
+                    transaction_request=self,
+                    type=InternalTransaction.Type.Deposit,
+                ).aggregate(total_amount=Sum("amount"))["total_amount"] or 0
             )
             if (
                 internal_transaction_total_amount == 0 or
                 (deposits_total_amount - (self.fee + self.commission)) >
-                    internal_transaction_total_amount
+                internal_transaction_total_amount
             ):
                 fee = self.fee
                 commission = self.commission
@@ -2782,14 +2782,14 @@ class Withdrawal(TransactionRequest):
         if is_adding_shop_withdrawal:
             if self.type in (self.Type.WITHDRAW, self.Type.MASS_WITHDRAWAL):
                 if self.amount > self.preliminary_transaction.shop.balance(
-                        self.currency,
+                    self.currency,
                 ):
                     raise InsufficientBalance(
                         f"insufficient balance for {self.currency.name}",
                     )
             elif self.type == self.Type.AFFILIATE_WITHDRAW:
                 if (self.amount >
-                        self.preliminary_transaction.shop.affiliate_balance()):
+                    self.preliminary_transaction.shop.affiliate_balance()):
                     raise InsufficientBalance(
                         "insufficient Affiliation balance",
                     )
@@ -2797,9 +2797,9 @@ class Withdrawal(TransactionRequest):
                 raise ValueError("invalid type")
             self.fee = self.currency.calculated_fee
             self.commission = (
-                    self.amount
-                    *
-                    self.preliminary_transaction.shop.commission_rate
+                self.amount
+                *
+                self.preliminary_transaction.shop.commission_rate
             )
 
             if (self.fee + self.commission) >= self.amount:
@@ -3100,7 +3100,7 @@ class Conversion(TransactionRequest):
             * rate
         )
         deposit_internal_transaction.amount = (
-                transaction.amount - destination_fee - destination_commission
+            transaction.amount - destination_fee - destination_commission
         )
 
         deposit_internal_transaction.shop = self.preliminary_transaction.shop
@@ -3213,9 +3213,9 @@ class Conversion(TransactionRequest):
 
             self.fee = self.currency.calculated_fee * 2
             self.commission = (
-                    self.amount
-                    *
-                    self.preliminary_transaction.shop.commission_rate
+                self.amount
+                *
+                self.preliminary_transaction.shop.commission_rate
             )
             if (self.fee + self.commission) >= self.amount:
                 raise DustTransaction
@@ -3420,8 +3420,8 @@ class Block(BaseAbstractModel):
 
             for transaction_ in payment.transactions.filter(
                 type__in=(
-                        Transaction.Type.DEPOSIT,
-                        Transaction.Type.MANUAL_COLLECT,
+                    Transaction.Type.DEPOSIT,
+                    Transaction.Type.MANUAL_COLLECT,
                 ),
             ):
                 condition = (
@@ -3457,7 +3457,7 @@ class Block(BaseAbstractModel):
                                 payment.transaction_collect and
                                 payment.transaction_reclaim
                             ) or transaction_.type ==
-                                    Transaction.Type.MANUAL_COLLECT
+                                Transaction.Type.MANUAL_COLLECT
                             ):
                                 completed = True
                         if completed:
@@ -3467,13 +3467,13 @@ class Block(BaseAbstractModel):
                                     payment.fee = payment.real_fee
 
                                 if (
-                                        transaction_.type ==
-                                        Transaction.Type.MANUAL_COLLECT
+                                    transaction_.type ==
+                                    Transaction.Type.MANUAL_COLLECT
                                 ):
                                     payment.fee = (
-                                            payment.currency.calculated_fee
-                                            +
-                                            payment.extra_fee
+                                        payment.currency.calculated_fee
+                                        +
+                                        payment.extra_fee
                                     )
 
                                 payment.extract_internal_transactions()
@@ -3575,9 +3575,9 @@ class InternalTransaction(BaseAbstractModel):
 
             input_tx: InternalTransaction = InternalTransaction(
                 amount=(
-                        amount_in_affiliate_currency
-                        *
-                        AFFILIATION_REWARD_RATE[level]
+                    amount_in_affiliate_currency
+                    *
+                    AFFILIATION_REWARD_RATE[level]
                 ),
                 type=InternalTransaction.Type.Affiliate,
                 shop=referral_link.shop,
@@ -3660,7 +3660,7 @@ class InternalTransaction(BaseAbstractModel):
             return
 
         internal_transaction: QuerySet[InternalTransaction] = (
-                InternalTransaction.objects.get(
+            InternalTransaction.objects.get(
                 transaction_request=transaction_request,
             )
         )
@@ -3772,9 +3772,9 @@ class DailyCurrencyDepositViewTable(ViewTable):
         result = result.annotate(
             percentage=(
                 (
-                        F("amount")
-                        *
-                        Value(99.99, output_field=DecimalField())
+                    F("amount")
+                    *
+                    Value(99.99, output_field=DecimalField())
                 ) / Value(total, output_field=DecimalField())
             ),
         )

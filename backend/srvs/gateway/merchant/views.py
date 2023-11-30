@@ -216,9 +216,9 @@ class ShopViewSet(
         serializer_class=ShopTotalInvoicesDigestSerializer,
     )
     def total_deposits_summary(
-            self: Self,
-            request: Request,
-            pk=None,
+        self: Self,
+        request: Request,
+        pk=None,
     ) -> Response:
         _ = request
         del request
@@ -456,11 +456,11 @@ class ShopViewSet(
             serializer_class=InviteSubscriptionCustomerSerializer,
         )
         def invite_customer(
-                self: Self,
-                request: Request,
-                pk=None,
-                *args,
-                **kwargs,
+            self: Self,
+            request: Request,
+            pk=None,
+            *args,
+            **kwargs,
         ) -> Response:
             serializer = InviteSubscriptionCustomerSerializer(data=request.data)
             serializer.is_valid(raise_exception=True)

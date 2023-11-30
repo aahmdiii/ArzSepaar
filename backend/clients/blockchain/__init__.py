@@ -116,8 +116,8 @@ class AsyncBlockchainClient:
         )
 
     def send_withdraw_transaction(
-            self: Self,
-            transaction: WithdrawTransaction,
+        self: Self,
+        transaction: WithdrawTransaction,
     ) -> None:
         self.rabbit.publish(
             {

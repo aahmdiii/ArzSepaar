@@ -114,15 +114,15 @@ class BlockchainAdapterInterface(ABC):
 
     @abstractmethod
     async def get_transactions(
-            self: Self,
-            address: str,
+        self: Self,
+        address: str,
     ) -> list[TimedTransaction]:
         ...
 
     @abstractmethod
     async def get_transaction(
-            self: Self,
-            tx_hash: str,
+        self: Self,
+        tx_hash: str,
     ) -> list[TimedTransaction]:
         ...
 

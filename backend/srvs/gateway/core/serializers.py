@@ -31,6 +31,7 @@ from backend.srvs.gateway.core.settings import (
     ROUND_DECIMAL,
 )
 
+
 # region basic serializers
 
 
@@ -96,6 +97,7 @@ class SessionSerializer(ModelSerializer):
             "ip_address",
             "user",
         ]
+
 
 # endregion
 
@@ -338,6 +340,4 @@ class HookSerializer(BaseSerializer):
             "payload",
         ]
 
-
 # endregion
-

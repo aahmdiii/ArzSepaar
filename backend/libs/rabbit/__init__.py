@@ -23,7 +23,7 @@ class RabbitAdapter:
     _queue: str
     _dl_queue: str
 
-    def __init__(self: Self,  url: str, queue: str) -> None:
+    def __init__(self: Self, url: str, queue: str) -> None:
         self._connection_parameters = pika.URLParameters(url)
         self._queue = queue
 
@@ -87,7 +87,7 @@ class RabbitAdapter:
 
         return self._channel
 
-    def publish(self: Self,  message: dict) -> None:
+    def publish(self: Self, message: dict) -> None:
         message_str = json.dumps(message)
         message_bytes = message_str.encode(encoding="utf-8")
 
@@ -105,7 +105,7 @@ class RabbitAdapter:
             except AMQPConnectionError:
                 self.connect()
 
-    def consume(self: Self,  callback: Callable[[dict], None]) -> None:
+    def consume(self: Self, callback: Callable[[dict], None]) -> None:
         def _callback(
             channel: BlockingChannel,
             method: spec.Basic.Deliver,

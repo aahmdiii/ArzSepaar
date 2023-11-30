@@ -88,7 +88,7 @@ class ShopViewSetTestCase(APITestCase):
         self.assertEqual(len(self_shops), 2)
 
     def test_self_create_shop_with_password_not_successful_wrong_password(
-            self: Self,
+        self: Self,
     ):
         url = reverse('self_shops-create-with-password')
         payload = {
@@ -119,7 +119,7 @@ class ShopViewSetTestCase(APITestCase):
         self.assertEqual(default_shop.name, new_name)
 
     def test_self_update_shop_with_password_not_successful_wrong_password(
-            self: Self,
+        self: Self,
     ):
         url = reverse(
             'self_shops-detail',
@@ -160,7 +160,7 @@ class ShopViewSetTestCase(APITestCase):
         self.assertEqual(added_shop.active, False)
 
     def test_self_change_state_shop_error_default_shop_can_not_be_deactivated(
-            self: Self,
+        self: Self,
     ):
         url = reverse(
             'self_shops-detail',
@@ -220,7 +220,7 @@ class ShopViewSetTestCase(APITestCase):
         self.assertEqual(response.data["currency"], payload["currency"])
 
     def test_generate_invoice_shop_error_fixed_rate_false_paid_by_user_true(
-            self: Self,
+        self: Self,
     ):
         invoices_count = Invoice.objects.filter(
             shop=self.default_shop.id,
@@ -244,7 +244,7 @@ class ShopViewSetTestCase(APITestCase):
         self.assertEqual(len(invoices), invoices_count)
 
     def test_self_generate_invoice_shop_error_for_deactivated_shop(
-            self: Self,
+        self: Self,
     ):
         second_shop = Shop.objects.create(
             name=self.shop2["name"],

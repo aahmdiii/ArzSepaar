@@ -529,9 +529,9 @@ class PaymentViewSet(ReadOnlyModelViewSet):
         url_path="extract-internal-transaction",
     )
     def extract_internal_transaction(
-            self: Self,
-            request: Request,
-            pk=None,
+        self: Self,
+        request: Request,
+        pk=None,
     ) -> Response:
         _ = request
         del request
@@ -720,9 +720,9 @@ class WithdrawalViewSet(ReadOnlyModelViewSet):
         url_path="extract-internal-transaction",
     )
     def extract_internal_transaction(
-            self: Self,
-            request: Request,
-            pk=None,
+        self: Self,
+        request: Request,
+        pk=None,
     ) -> Response:
         _ = request
         del request
@@ -848,9 +848,9 @@ class ConversionViewSet(ReadOnlyModelViewSet):
         url_path="verify-binance-withdraw",
     )
     def verify_binance_withdraw(
-            self: Self,
-            request: Request,
-            pk=None,
+        self: Self,
+        request: Request,
+        pk=None,
     ) -> Response:
         _ = request
         del request

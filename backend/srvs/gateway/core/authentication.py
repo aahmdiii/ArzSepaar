@@ -35,7 +35,7 @@ class TestEnvironmentAuthentication(BaseAuthentication):
 
         authorization_header_parts = authorization_header.split(" ")
         if (len(authorization_header_parts) < 2 or
-                authorization_header_parts[0] != "Test"):
+            authorization_header_parts[0] != "Test"):
             return None
 
         token = authorization_header_parts[1]

@@ -187,9 +187,9 @@ class TestViews(TestCase):
         return self._post_without_captcha(reverse('login'), payload)
 
     def _post_without_captcha(
-            self: Self,
-            url: str,
-            payload: dict,
+        self: Self,
+        url: str,
+        payload: dict,
     ) -> HttpResponseBase:
         with mock.patch.dict(os.environ, {"RECAPTCHA_TESTING": "True"}):
             response = self.client.post(url, payload)

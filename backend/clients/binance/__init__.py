@@ -36,9 +36,9 @@ class BinanceClient:
         )
 
     def get_deposit_address(
-            self: Self,
-            coin_code: str,
-            network_name: str,
+        self: Self,
+        coin_code: str,
+        network_name: str,
     ) -> str:
         url = f"/deposit-address/?currency={coin_code}&network={network_name}"
         try:
@@ -193,11 +193,11 @@ class AsyncBinanceClient:
         )
 
     def buy(
-            self: Self,
-            transaction_request_id: str,
-            origin_coin_code: str,
-            amount: float,
-            is_quote: bool = False,
+        self: Self,
+        transaction_request_id: str,
+        origin_coin_code: str,
+        amount: float,
+        is_quote: bool = False,
     ) -> None:
         payload = {
             "transaction_request_id": transaction_request_id,
@@ -247,9 +247,9 @@ class AsyncBinanceClient:
         )
 
     def bank_deposit_verify_withdraw(
-            self: Self,
-            bank_deposit_id: str,
-            withdraw_order_id: str,
+        self: Self,
+        bank_deposit_id: str,
+        withdraw_order_id: str,
     ):
         payload = {
             "withdraw_order_id": withdraw_order_id,

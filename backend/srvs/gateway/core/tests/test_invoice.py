@@ -57,7 +57,7 @@ class InvoiceViewSetTestCase(APITestCase):
         self.assertEqual(float(response.data["fee"]), 0.001000)
 
     def test_generate_payment_invoice_not_successful_invoice_has_payment(
-            self: Self,
+        self: Self,
     ):
         url = reverse(
             'invoices-detail',

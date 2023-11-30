@@ -82,14 +82,14 @@ class TronAdapter(BlockchainAdapterInterface):
             raise BlockNotFoundError("block not found") from e
 
     async def send_tx(
-            self: Self,
-            *,
-            priv_key,
-            sender,
-            receiver,
-            amount,
-            currency=None,
-            memo: int = None,
+        self: Self,
+        *,
+        priv_key,
+        sender,
+        receiver,
+        amount,
+        currency=None,
+        memo: int = None,
     ):
         private_key_obj = PrivateKey.fromhex(hex_str=priv_key)
 
@@ -118,7 +118,7 @@ class TronAdapter(BlockchainAdapterInterface):
         )
 
         if (currency and currency != "TRX" and
-                txn["receipt"]["result"] != "SUCCESS"):
+            txn["receipt"]["result"] != "SUCCESS"):
             raise TransactionError(txn["receipt"]["result"])
 
         tx_hash = txn["id"]
@@ -277,8 +277,8 @@ class TronAdapter(BlockchainAdapterInterface):
         return min(fees) * price
 
     async def get_transactions(
-            self: Self,
-            address: str,
+        self: Self,
+        address: str,
     ) -> list[TimedTransaction]:
         result = self._rest_get(f"accounts/{address}/transactions?limit=100")
         transactions = []
@@ -293,8 +293,8 @@ class TronAdapter(BlockchainAdapterInterface):
         )
         for transaction in token_result["data"]:
             if transaction["from"].lower() == address.replace(
-                    "/",
-                    "",
+                "/",
+                "",
             ).lower():
                 continue
             tx = self._parse_transaction_trc20(transaction)
@@ -312,8 +312,8 @@ class TronAdapter(BlockchainAdapterInterface):
         return resp
 
     def _parse_transaction_trc20(
-            self: Self,
-            transaction,
+        self: Self,
+        transaction,
     ) -> HeightTransaction | None:
         if transaction["type"] != "Transfer":
             return None
@@ -342,8 +342,8 @@ class TronAdapter(BlockchainAdapterInterface):
         }
 
     async def get_transaction(
-            self: Self,
-            tx_hash: str,
+        self: Self,
+        tx_hash: str,
     ) -> list[HeightTransaction]:
         result = self.client.get_transaction(tx_hash)
         tx_info = self.client.get_transaction_info(tx_hash)
@@ -368,11 +368,11 @@ class TronAdapter(BlockchainAdapterInterface):
         return block
 
     async def delegate(
-            self: Self,
-            sender: str,
-            receiver: str,
-            amount: int,
-            priv_key: str,
+        self: Self,
+        sender: str,
+        receiver: str,
+        amount: int,
+        priv_key: str,
     ):
         private_key_obj = PrivateKey.fromhex(hex_str=priv_key)
         tx = self.client.trx.delegate_resource(
@@ -393,11 +393,11 @@ class TronAdapter(BlockchainAdapterInterface):
         return tx_hash
 
     async def undelegate(
-            self: Self,
-            sender: str,
-            receiver: str,
-            amount: int,
-            priv_key: str,
+        self: Self,
+        sender: str,
+        receiver: str,
+        amount: int,
+        priv_key: str,
     ):
         private_key_obj = PrivateKey.fromhex(hex_str=priv_key)
         tx = self.client.trx.undelegate_resource(

@@ -55,10 +55,10 @@ class BaseHttpClient:
     }
 
     def __init__(
-            self: Self,
-            *,
-            base_url: str = None,
-            headers: dict = None,
+        self: Self,
+        *,
+        base_url: str = None,
+        headers: dict = None,
     ) -> None:
         self.base_url = base_url
         if headers:
@@ -81,10 +81,10 @@ class HttpClient(BaseHttpClient):
         return self._request(method="get", url=url, headers=headers)
 
     def post(
-            self: Self,
-            *,
-            url: str,
-            data: str = None,
-            headers: dict = None,
+        self: Self,
+        *,
+        url: str,
+        data: str = None,
+        headers: dict = None,
     ) -> Response:
         return self._request(method="post", url=url, data=data, headers=headers)

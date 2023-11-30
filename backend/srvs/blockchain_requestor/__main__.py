@@ -37,8 +37,8 @@ rabbit = RabbitAdapter(
 
 
 def send_transaction(
-        target_blockchain: BlockchainClient,
-        transaction: dict,
+    target_blockchain: BlockchainClient,
+    transaction: dict,
 ) -> dict:
     _transaction = {
         "sender": transaction["sender"],
@@ -88,9 +88,9 @@ def callback(request: Request):
             )
             new_transaction = blockchain.get_transaction(result["tx_hash"])[0]
             new_transaction = (
-                    dict(new_transaction)
-                    |
-                    {"conversion_id": data["conversion_id"]}
+                dict(new_transaction)
+                |
+                {"conversion_id": data["conversion_id"]}
             )
 
             gateway.create_collect_and_convert_and_reclaim(
@@ -116,7 +116,7 @@ def callback(request: Request):
 
             new_transaction = blockchain.get_transaction(result["tx_hash"])[0]
             new_transaction = (
-                    dict(new_transaction) | {"payment": transaction["payment"]}
+                dict(new_transaction) | {"payment": transaction["payment"]}
             )
             gateway.create_delegate_and_collect(
                 transaction=new_transaction,
@@ -169,9 +169,9 @@ def callback(request: Request):
             )
             new_transaction = blockchain.get_transaction(result["tx_hash"])[0]
             new_transaction = (
-                    dict(new_transaction)
-                    |
-                    {"conversion_id": payload["conversion_id"]}
+                dict(new_transaction)
+                |
+                {"conversion_id": payload["conversion_id"]}
             )
 
             gateway.create_conversion_transfer_and_convert(

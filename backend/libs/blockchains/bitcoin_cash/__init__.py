@@ -95,14 +95,14 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
         return block
 
     async def send_tx(
-            self: Self,
-            *,
-            priv_key,
-            sender,
-            receiver,
-            amount,
-            currency=None,
-            memo: int = None,
+        self: Self,
+        *,
+        priv_key,
+        sender,
+        receiver,
+        amount,
+        currency=None,
+        memo: int = None,
     ) -> str:
         utxos = self._rest_get(f"v2/utxo/{sender}")
         if len(utxos) == 0:
@@ -221,7 +221,7 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
 
     @staticmethod
     def _parse_transaction_rpc(
-            transaction: dict,
+        transaction: dict,
     ) -> list[HashedTransaction] | None:
         hash_ = transaction["txid"]
         if len(transaction["vin"]) > 0 and "txid" not in transaction["vin"][0]:
@@ -250,8 +250,8 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
         return 197 * 9
 
     async def get_transactions(
-            self: Self,
-            address: str,
+        self: Self,
+        address: str,
     ) -> list[HeightTransaction]:
         result = self._rest_get(f"v2/address/{address}")
         _transactions: list[HeightTransaction] = []
@@ -271,8 +271,8 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
         return _transactions
 
     async def get_transaction(
-            self: Self,
-            tx_hash: str,
+        self: Self,
+        tx_hash: str,
     ) -> list[HeightTransaction]:
         height_txs: list[HeightTransaction] = []
         tx_result = self._rest_get(f"v2/tx/{tx_hash}")

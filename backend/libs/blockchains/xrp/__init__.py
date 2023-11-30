@@ -133,8 +133,8 @@ class XRPAdapter(BlockchainAdapterInterface):
         return int(fee) + 10 ** 7
 
     async def get_transactions(
-            self: Self,
-            address: str,
+        self: Self,
+        address: str,
     ) -> list[TimedTransaction]:
         response = await self.asyncRPC.request(
             AccountTx(
@@ -167,8 +167,8 @@ class XRPAdapter(BlockchainAdapterInterface):
         return int(balance)
 
     async def get_transaction(
-            self: Self,
-            tx_hash: str,
+        self: Self,
+        tx_hash: str,
     ) -> list[HeightTransaction]:
         tx_request = Tx(transaction=tx_hash)
         response = await self.asyncRPC.request(tx_request)

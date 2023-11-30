@@ -41,7 +41,7 @@ def callback(request):
                 height_transaction = dict(transaction) | {"height": block.height}
                 height_transaction = height_transaction | {"time": block.time}
                 height_transaction = (
-                        height_transaction | {"payment": wallet["payment"]}
+                    height_transaction | {"payment": wallet["payment"]}
                 )
                 async_gateway.create_deposit_and_collect_or_delegate(
                     transaction=height_transaction,

@@ -164,14 +164,14 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         return block
 
     async def send_tx(
-            self: Self,
-            *,
-            priv_key,
-            sender,
-            receiver,
-            amount,
-            currency=None,
-            memo: int = None,
+        self: Self,
+        *,
+        priv_key,
+        sender,
+        receiver,
+        amount,
+        currency=None,
+        memo: int = None,
     ) -> str:
         utxos = self._rest_get(f"v2/utxo/{sender}")
         if len(utxos) == 0:
@@ -300,8 +300,8 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         return transactions
 
     def _parse_transaction(
-            self: Self,
-            transaction: dict,
+        self: Self,
+        transaction: dict,
     ) -> list[HeightTransaction] | None:
         hash_ = transaction["txid"]
         fee = int(transaction["fees"])
@@ -340,12 +340,13 @@ class BitcoinAdapter(BlockchainAdapterInterface):
     async def get_fee(self: Self, token: str = None) -> int:
         fee = self.fee
         if self.fee is None:
-            fee = Service(network=self.network).estimatefee(4, priority="medium")
+            fee = Service(network=self.network).estimatefee(4,
+                                                            priority="medium")
         return fee
 
     async def get_transactions(
-            self: Self,
-            address: str,
+        self: Self,
+        address: str,
     ) -> list[HeightTransaction]:
         result = self._rest_get(f"v2/address/{address}")
         _transactions: list[HeightTransaction] = []
@@ -362,8 +363,8 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         return _transactions
 
     async def get_transaction(
-            self: Self,
-            tx_hash: str,
+        self: Self,
+        tx_hash: str,
     ) -> list[HeightTransaction]:
         tx_info = self._rpc_get(
             method="getrawtransaction",

@@ -586,8 +586,8 @@ class MassWithdrawalSerializer(WithOTPSerializer, BaseSerializer):
                     raise CurrencyDoesNotExist
 
                 amount = (
-                        withdrawal["standard_amount"]
-                        * 10 ** currency.coin.decimals
+                    withdrawal["standard_amount"]
+                    * 10 ** currency.coin.decimals
                 )
                 withdrawal: Withdrawal = Withdrawal(
                     currency=currency,

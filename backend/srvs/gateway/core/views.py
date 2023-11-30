@@ -99,8 +99,8 @@ class NetworkViewSet(ModelViewSet):
         networks: list[Network] = Network.objects.all()
         for network in networks:
             if not Currency.objects.filter(
-                    network=network,
-                    disable=False,
+                network=network,
+                disable=False,
             ).exists():
                 continue
             balance: int = network.get_balance()
@@ -306,9 +306,9 @@ class ConversionViewSet(ModelViewSet):
         url_path="update-binance-withdraw-id-and-verify",
     )
     def update_binance_withdraw_id_and_verify(
-            self: Self,
-            request: Request,
-            pk=None,
+        self: Self,
+        request: Request,
+        pk=None,
     ) -> Response:
         serializer = ConversionUpdateBinanceWithdrawIdSerializer(
             data=request.data,
@@ -330,9 +330,9 @@ class ConversionViewSet(ModelViewSet):
         url_path="create-binance-withdraw",
     )
     def create_binance_withdraw(
-            self: Self,
-            request: Request,
-            pk=None,
+        self: Self,
+        request: Request,
+        pk=None,
     ) -> Response:
         serializer = CreateBinanceWithdrawSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -359,9 +359,9 @@ class ConversionViewSet(ModelViewSet):
         url_path="create-conversion-transfer",
     )
     def create_conversion_transfer(
-            self: Self,
-            request: Request,
-            pk=None,
+        self: Self,
+        request: Request,
+        pk=None,
     ) -> Response:
         serializer = CreateConversionTransferSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -417,9 +417,9 @@ class WithdrawalViewSet(ModelViewSet):
         url_path="update-withdrawal-tx-hash",
     )
     def update_withdrawal_tx_hash(
-            self: Self,
-            request: Request,
-            pk=None,
+        self: Self,
+        request: Request,
+        pk=None,
     ) -> Response:
         withdrawal: Withdrawal = get_object_or_404(Withdrawal, pk=pk)
 

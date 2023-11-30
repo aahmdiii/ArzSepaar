@@ -67,7 +67,7 @@ class TransactionViewSetTestCase(APITestCase):
         self.assertEqual(response.data, serializer.data)
 
     def test_private_create_transactions_unsuccessful_invalid_address(
-            self: Self,
+        self: Self,
     ):
         url = reverse('_transactions-list')
 
