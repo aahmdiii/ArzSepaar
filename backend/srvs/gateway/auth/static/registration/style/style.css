@@ -161,14 +161,6 @@ body {
     cursor: pointer;
 }
 
-.redirect-section-wrapper {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-    align-items: center;
-}
-
 .dialog-container {
     display: flex;
     flex-direction: column;
@@ -177,14 +169,29 @@ body {
     padding: 30px 50px;
     font-family: 'montserrat', sans-serif;
     background: white;
-    border: 1px solid #e7e5e4;
-    border-radius: 8px;
+    border-radius: 10px;
 }
 
 .dialog-container > h1 {
     margin: auto auto 15px auto;
     font-size: 24px;
     font-weight: 700;
+}
+
+.redirect-section-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+
+.redirect-tip {
+    padding: 12px;
+}
+
+.redirect-section-wrapper .redirect-link {
+    margin: 0px 10px 20px 10px;
 }
 
 .forget-password {
@@ -201,7 +208,7 @@ body {
 
 .dialog-container > p {
     margin: auto;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 500;
 }
 
