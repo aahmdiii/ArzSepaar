@@ -634,7 +634,9 @@ class Network(BaseAbstractModel):
 
             withdrawal: Withdrawal = Withdrawal.objects.create(
                 currency=self.native_coin.currencies.first(),
-                amount=decimal.Decimal(amount * 10 ** self.native_coin.decimals),
+                amount=decimal.Decimal(
+                    amount * 10 ** self.native_coin.decimals
+                ),
                 address=self.bank_wallet,
                 user=user,
                 approved_at=timezone.now(),
@@ -2965,6 +2967,7 @@ class Conversion(TransactionRequest):
         PENDING: str = "PENDING"
         COMPLETED: str = "COMPLETED"
         DISAPPROVED: str = "DISAPPROVED"
+        FAILED: str = "FAILED"
 
     class Type(TextChoices):
         CONVERT: str = "CONVERT"
@@ -3003,6 +3006,14 @@ class Conversion(TransactionRequest):
         choices=Status.choices,
         default=Status.PENDING,
         db_index=True,
+    )
+    failed_at: DateTimeField[datetime] = DateTimeField(
+        null=True,
+        blank=True,
+    )
+    disapproved_at: DateTimeField[datetime] = DateTimeField(
+        null=True,
+        blank=True,
     )
 
     @property
@@ -3112,7 +3123,10 @@ class Conversion(TransactionRequest):
         return transaction
 
     def approve(self: Self, hot_wallet_address: str, hot_wallet_pk: str):
-        if self.approved_at:
+        if self.disapproved_at is not None:
+            raise Disapproved
+
+        if (self.approved_at is not None) and (self.failed_at is None):
             raise AlreadyApproved
 
         network_client: AsyncBlockchainClient = (
@@ -3137,6 +3151,24 @@ class Conversion(TransactionRequest):
                 "conversion_id": str(self.pk),
             }
             network_client.send_conversion_transaction(transaction)
+
+    def disapprove(self: Self):
+        if (self.approved_at is not None) and (self.failed_at is None):
+            return
+
+        if self.disapproved_at is not None:
+            raise AlreadyDisapproved
+
+        self.disapproved_at = timezone.now()
+        self.save()
+        InternalTransaction.remove_initial_withdrawal(
+            shop=self.preliminary_transaction.shop,
+            transaction_request=self,
+        )
+
+    def fail(self: Self):
+        self.failed_at = timezone.now()
+        self.save()
 
     def create_transfer(
         self,
@@ -3168,20 +3200,6 @@ class Conversion(TransactionRequest):
         self.save()
 
         return transaction
-
-    def disapprove(self: Self):
-        if self.approved_at is not None:
-            raise AlreadyApproved
-
-        if self.rejected_at is not None:
-            raise AlreadyDisapproved
-
-        self.rejected_at = timezone.now()
-        self.save()
-        InternalTransaction.remove_initial_withdrawal(
-            shop=self.preliminary_transaction.shop,
-            transaction_request=self,
-        )
 
     def save(self: Self, *args, **kwargs):
         coin: Coin = self.currency.coin
@@ -3224,7 +3242,9 @@ class Conversion(TransactionRequest):
             if self.amount > balance:
                 raise InsufficientBalance
 
-        if self.rejected_at is not None:
+        if self.failed_at is not None:
+            self.status = self.Status.FAILED
+        if self.disapproved_at is not None:
             self.status = self.Status.DISAPPROVED
 
         super().save(*args, **kwargs)

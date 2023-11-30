@@ -420,8 +420,10 @@ class ConversionAdmin(admin.ModelAdmin):
         "transfer_transaction",
         "fee",
         "approved_at",
+        "status",
+
     )
-    list_filter = ("currency", ("created_at", DateFieldListFilter))
+    list_filter = ("currency", ("created_at", DateFieldListFilter), "status")
     search_fields = ("id",)
     ordering = ("-created_at",)
     actions = [
@@ -531,7 +533,7 @@ class WithdrawalAdmin(admin.ModelAdmin):
         "transaction_link",
         "status",
     )
-    list_filter = ("currency", ("created_at", DateFieldListFilter))
+    list_filter = ("currency", ("created_at", DateFieldListFilter), "status")
     search_fields = ("id", "address")
     ordering = ("-created_at",)
     actions = [

@@ -13,6 +13,7 @@ from bitcoinlib.wallets import (  # type: ignore
     wallet_delete_if_exists,
 )
 from typing_extensions import Self
+
 from backend.libs.networks.http import HTTPError
 from backend.libs.networks.jsonrpc import JsonRpc
 from backend.libs.networks.rest import Rest

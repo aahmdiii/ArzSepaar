@@ -290,6 +290,10 @@ class GatewayClient:
             url=f"conversions/{conversion_id}/binance-withdraw/",
         )
 
+    def mark_conversion_failed(self, *, conversion_id: str):
+        url = f"conversions/{conversion_id}/mark-conversion-failed/"
+        self.rest.post(url=url, data={})
+
     def update_kyc_state(self: Self, details):
         self.rest.post(url="users/update-kyc-state/", data=details)
 
@@ -448,6 +452,14 @@ class AsyncGatewayClient:
             {
                 "function": "create_binance_withdraw",
                 "payload": transaction,
+            },
+        )
+
+    def mark_conversion_failed(self, details: dict):
+        self.rabbit.publish(
+            {
+                "function": "mark_conversion_failed",
+                "payload": details,
             },
         )
 

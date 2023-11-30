@@ -157,27 +157,48 @@ def callback(request: Request):
 
         case "send_conversion_transaction":
             payload = request["payload"]
+            conversion_id = payload["conversion_id"]
+
             _transaction = {
                 "sender": payload["sender"],
                 "receiver": payload["receiver"],
                 "amount": payload["amount"],
                 "currency": payload["currency"],
             }
-            result = blockchain.send_transaction(
-                priv_key=payload["private_key"],
-                transaction=_transaction,
-            )
-            new_transaction = blockchain.get_transaction(result["tx_hash"])[0]
-            new_transaction = (
-                dict(new_transaction)
-                |
-                {"conversion_id": payload["conversion_id"]}
-            )
 
-            gateway.create_conversion_transfer_and_convert(
-                transaction=new_transaction,
-            )
-            log.info(f"Binance transaction has been send {result['tx_hash']}")
+            result: dict | None = None
+            try:
+                result = blockchain.send_transaction(
+                    priv_key=payload["private_key"],
+                    transaction=_transaction,
+                )
+            except Exception:
+                # send update to gateway
+                details = {
+                    "conversion_id": conversion_id,
+                }
+                gateway.mark_conversion_failed(details=details)
+
+            if result is not None:
+                # we are pretty sure that tx_hash is available
+                tx_hash = result["tx_hash"]
+                try:
+                    new_transaction = blockchain.get_transaction(tx_hash)[0]
+                    new_transaction = (
+                        dict(new_transaction) | {"conversion_id": conversion_id}
+                    )
+
+                    gateway.create_conversion_transfer_and_convert(
+                        transaction=new_transaction,
+                    )
+                    log.info(
+                        f"Binance transaction has been send {tx_hash}",
+                    )
+                except Exception:
+                    log.error(
+                        f"Error in save tx hash - conversion id:"
+                        f" [{conversion_id}] - tx hash: [{tx_hash}]",
+                    )
 
 
 def main():

@@ -400,6 +400,19 @@ class ConversionViewSet(ModelViewSet):
         conversion.binance_withdraw()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=EmptySerializer,
+        url_path="mark-conversion-failed",
+    )
+    def mark_conversion_failed(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+        conversion: Conversion = get_object_or_404(Conversion, pk=pk)
+        conversion.fail()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
 
 class TransactionViewSet(ModelViewSet):
     queryset = Transaction.objects.all()

@@ -31,7 +31,6 @@ from backend.srvs.gateway.core.settings import (
     ROUND_DECIMAL,
 )
 
-
 # region basic serializers
 
 
