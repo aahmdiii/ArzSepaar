@@ -104,3 +104,7 @@
     margin: 0;
 }
 
+.validation-container~.authenticate-submit {
+    margin-top: 5px;
+}
+

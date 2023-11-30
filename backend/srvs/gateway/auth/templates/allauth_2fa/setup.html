@@ -35,13 +35,22 @@
 
         <form class="tsw-form" method="post" autofocus>
             {% csrf_token %}
-            {{ form.non_field_errors }}
+
             <h5 class="tsw-input-label">
                 {{ form.otp_token.label }}
             </h5>
             {{ form.otp_token }}
 
-            <button class="tsw-btn" type="submit">
+            {% if form.non_field_errors %}
+            <div class="validation-container">
+                <div class="validation"
+                     style="margin-left: auto; margin-right: auto ">
+                    {{ form.non_field_errors }}
+                </div>
+            </div>
+            {% endif %}
+
+            <button class="tsw-btn authenticate-submit" type="submit">
                 {% trans 'Verify' %}
             </button>
         </form>
