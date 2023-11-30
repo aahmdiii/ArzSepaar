@@ -1,17 +1,29 @@
 import json
-from collections.abc import Callable
-from time import sleep
+from collections.abc import (
+    Callable,
+)
+from time import (
+    sleep,
+)
 
 import pika
-from pika import spec
+from pika import (
+    spec,
+)
 from pika.adapters.blocking_connection import (
     BlockingChannel,
     BlockingConnection,
 )
-from pika.exceptions import AMQPConnectionError
-from typing_extensions import Self
+from pika.exceptions import (
+    AMQPConnectionError,
+)
+from typing_extensions import (
+    Self,
+)
 
-from backend.libs.log import log
+from backend.libs.log import (
+    log,
+)
 
 
 class RabbitAdapter:
@@ -122,12 +134,9 @@ class RabbitAdapter:
                 log.error(
                     f"queue={method.routing_key} message={body_str} error={e}",
                 )
-                if (
-                    not properties.headers
-                    or (
+                if not properties.headers or (
                     properties.headers.get("x-death") is None
                     or properties.headers.get("x-death")[0].get("count") < 5
-                )
                 ):
                     log.info("Message sent to delay queue")
                     channel.basic_reject(method.delivery_tag, requeue=False)

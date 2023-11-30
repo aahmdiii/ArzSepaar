@@ -1,4 +1,7 @@
-from pydantic import BaseModel, Extra
+from pydantic import (
+    BaseModel,
+    Extra,
+)
 
 
 class PydanticValidator(BaseModel, extra=Extra.forbid):

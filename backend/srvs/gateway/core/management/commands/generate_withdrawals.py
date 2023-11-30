@@ -4,9 +4,15 @@ from random import (
     uniform,
 )
 
-from django.core.exceptions import ObjectDoesNotExist
-from django.utils import timezone
-from typing_extensions import Self
+from django.core.exceptions import (
+    ObjectDoesNotExist,
+)
+from django.utils import (
+    timezone,
+)
+from typing_extensions import (
+    Self,
+)
 
 from backend.srvs.gateway.core.management.commands._shared import (
     GenerateCommand,
@@ -14,8 +20,14 @@ from backend.srvs.gateway.core.management.commands._shared import (
 from backend.srvs.gateway.core.management.commands._utils import (
     get_sample_string,
 )
-from backend.srvs.gateway.core.models import Coin, Shop, Withdrawal
-from backend.srvs.gateway.core.settings import PRICE_DECIMALS
+from backend.srvs.gateway.core.models import (
+    Coin,
+    Shop,
+    Withdrawal,
+)
+from backend.srvs.gateway.core.settings import (
+    PRICE_DECIMALS,
+)
 
 
 class Command(GenerateCommand):
@@ -58,8 +70,8 @@ class Command(GenerateCommand):
             withdraw["network"] = currency.networks.order_by("?").first()
 
             amount = randint(1, 2200)
-            withdraw["fiat_amount"] = amount * 10 ** PRICE_DECIMALS
-            withdraw["crypto_amount"] = amount * 10 ** currency.decimals
+            withdraw["fiat_amount"] = amount * 10**PRICE_DECIMALS
+            withdraw["crypto_amount"] = amount * 10**currency.decimals
 
             is_successful = uniform(0, 100) > self.UNSUCCESSFUL_RATE
             if is_successful:
@@ -74,6 +86,5 @@ class Command(GenerateCommand):
             withdraw_obj.save()
 
         self.stdout.write(
-            f"Added {number} orders for shop: "
-            f"[{shop.name}] with id [{shop.id}]",
+            f"Added {number} orders for shop: " f"[{shop.name}] with id [{shop.id}]",
         )

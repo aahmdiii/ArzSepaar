@@ -1,18 +1,37 @@
-from django.contrib.auth.signals import user_logged_in
-from django.core.mail import send_mail
-from django.db.models.signals import post_save
-from django.dispatch import receiver
-from django.template.loader import render_to_string
+from django.contrib.auth.signals import (
+    user_logged_in,
+)
+from django.core.mail import (
+    send_mail,
+)
+from django.db.models.signals import (
+    post_save,
+)
+from django.dispatch import (
+    receiver,
+)
+from django.template.loader import (
+    render_to_string,
+)
 
-from backend.clients.hooker import HookerClient
+from backend.clients.hooker import (
+    HookerClient,
+)
 from backend.srvs.gateway.core.models import (
     Payment,
     Session,
     Shop,
 )
-from backend.srvs.gateway.core.settings import HOOKER_QUEUE, RABBIT_URL
-from backend.srvs.gateway.merchant.serializers import PaymentSerializer
-from backend.srvs.gateway.settings import EMAIL_HOST_USER
+from backend.srvs.gateway.core.settings import (
+    HOOKER_QUEUE,
+    RABBIT_URL,
+)
+from backend.srvs.gateway.merchant.serializers import (
+    PaymentSerializer,
+)
+from backend.srvs.gateway.settings import (
+    EMAIL_HOST_USER,
+)
 
 hooker = HookerClient(rabbit_url=RABBIT_URL, queue=HOOKER_QUEUE)
 

@@ -1,15 +1,35 @@
 import json
 import math
-from typing import TYPE_CHECKING
+from typing import (
+    TYPE_CHECKING,
+)
 
-from eth_abi.abi import decode
-from eth_account.signers.local import LocalAccount
-from requests import HTTPError as RequestsHttpError
-from typing_extensions import Self
-from web3 import Web3
-from web3.exceptions import BlockNotFound, InvalidTransaction
-from web3.middleware import geth_poa_middleware
-from web3.types import TxData, Wei
+from eth_abi.abi import (
+    decode,
+)
+from eth_account.signers.local import (
+    LocalAccount,
+)
+from requests import (
+    HTTPError as RequestsHttpError,
+)
+from typing_extensions import (
+    Self,
+)
+from web3 import (
+    Web3,
+)
+from web3.exceptions import (
+    BlockNotFound,
+    InvalidTransaction,
+)
+from web3.middleware import (
+    geth_poa_middleware,
+)
+from web3.types import (
+    TxData,
+    Wei,
+)
 
 if TYPE_CHECKING:
     from eth_account.datastructures import SignedTransaction
@@ -18,8 +38,12 @@ if TYPE_CHECKING:
     from web3.contract import Contract
     from web3.contract.contract import ContractFunction
 
-from backend.libs.networks.http import HTTPError
-from backend.libs.networks.rest import Rest
+from backend.libs.networks.http import (
+    HTTPError,
+)
+from backend.libs.networks.rest import (
+    Rest,
+)
 from backend.types import (
     Block,
     BlockchainAdapterInterface,
@@ -72,10 +96,8 @@ class EthereumAdapter(BlockchainAdapterInterface):
                     },
                 ],
                 "name": "transfer",
-                "outputs": [{
-                    "internalType": "bool",
-                    "name": "",
-                    "type": "bool"},
+                "outputs": [
+                    {"internalType": "bool", "name": "", "type": "bool"},
                 ],
                 "payable": False,
                 "stateMutability": "nonpayable",
@@ -184,7 +206,8 @@ class EthereumAdapter(BlockchainAdapterInterface):
             )
 
         tx_signed: SignedTransaction = self.w3.eth.account.sign_transaction(
-            tx_dict, account.__bytes__(),
+            tx_dict,
+            account.__bytes__(),
         )
 
         tx: HexBytes = self.w3.eth.send_raw_transaction(
@@ -192,7 +215,8 @@ class EthereumAdapter(BlockchainAdapterInterface):
         )
         tx_hash: HexStr = self.w3.to_hex(tx)
         receipt = self.w3.eth.wait_for_transaction_receipt(
-            transaction_hash=tx_hash, timeout=600,
+            transaction_hash=tx_hash,
+            timeout=600,
         )
 
         if receipt.status != 1:
@@ -257,7 +281,8 @@ class EthereumAdapter(BlockchainAdapterInterface):
             contract_address,
         )
         contract: Contract = self.w3.eth.contract(
-            address=contract_address, abi=self.abi,
+            address=contract_address,
+            abi=self.abi,
         )
 
         transfer_func: ContractFunction = contract.functions.transfer(
@@ -325,7 +350,8 @@ class EthereumAdapter(BlockchainAdapterInterface):
             contract_address,
         )
         contract: Contract = self.w3.eth.contract(
-            address=contract_address, abi=self.abi,
+            address=contract_address,
+            abi=self.abi,
         )
 
         transfer_func: ContractFunction = contract.functions.transfer(

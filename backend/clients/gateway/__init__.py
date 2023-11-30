@@ -2,7 +2,9 @@ from datetime import (
     datetime,
     timezone,
 )
-from enum import Enum
+from enum import (
+    Enum,
+)
 
 import pytz
 from typing_extensions import (
@@ -10,8 +12,12 @@ from typing_extensions import (
     TypedDict,
 )
 
-from backend.libs.networks.rest import Rest
-from backend.libs.rabbit import RabbitAdapter
+from backend.libs.networks.rest import (
+    Rest,
+)
+from backend.libs.rabbit import (
+    RabbitAdapter,
+)
 from backend.types import (
     Block,
     HeightTransaction,
@@ -92,10 +98,12 @@ class GatewayClient:
         fee = transaction.get("fee")
         payment = transaction.get("payment")
         currency_id = self.currencies[currency_name]
-        block_date = str(datetime.fromtimestamp(
-            transaction["time"],
-            tz=timezone.utc,
-        ))
+        block_date = str(
+            datetime.fromtimestamp(
+                transaction["time"],
+                tz=timezone.utc,
+            ),
+        )
         data = {
             "transaction_hash": transaction["hash"],
             "sender": transaction["sender"],
@@ -162,7 +170,7 @@ class GatewayClient:
     def create_conversion_transfer(self: Self, transaction: dict) -> dict:
         return self.rest.post(
             url=f"conversions/{transaction['conversion_id']}/"
-                "create-conversion-transfer/",
+            "create-conversion-transfer/",
             data=transaction,
         )
 
@@ -181,26 +189,25 @@ class GatewayClient:
     def create_binance_withdraw(self: Self, transaction: dict) -> dict:
         return self.rest.post(
             url=f"conversions/{transaction['conversion_id']}/"
-                "create-binance-withdraw/",
+            "create-binance-withdraw/",
             data=transaction,
         )
 
     def update_converted(self: Self, payload: dict) -> None:
         self.rest.post(
-            url=f"conversions/{payload['conversion_id']}/"
-                "update-converted/",
+            url=f"conversions/{payload['conversion_id']}/" "update-converted/",
             data={
                 "converted_amount": payload["amount"],
             },
         )
 
     def update_binance_withdraw_id_and_verify(
-            self: Self,
-            payload: dict,
+        self: Self,
+        payload: dict,
     ) -> None:
         self.rest.post(
             url=f"conversions/{payload['conversion_id']}/"
-                "update-binance-withdraw-id-and-verify/",
+            "update-binance-withdraw-id-and-verify/",
             data={
                 "binance_withdraw_id": payload["binance_withdraw_id"],
             },
@@ -311,7 +318,8 @@ class AsyncGatewayClient:
         )
 
     def create_deposit_and_collect_or_delegate(
-        self: Self, transaction: HeightTransaction,
+        self: Self,
+        transaction: HeightTransaction,
     ) -> None:
         self.rabbit.publish(
             {
@@ -441,7 +449,7 @@ class AsyncGatewayClient:
         self.rabbit.publish(
             {
                 "function": "update_conversion_binance_"
-                            "withdraw_id_and_verify_withdraw",
+                "withdraw_id_and_verify_withdraw",
                 "payload": {
                     "binance_withdraw_id": binance_withdraw_id,
                     "conversion_id": conversion_id,
@@ -466,8 +474,8 @@ class AsyncGatewayClient:
         )
 
     def create_bank_deposit_withdraw_transaction(
-            self: Self,
-            transaction: dict,
+        self: Self,
+        transaction: dict,
     ) -> None:
         self.rabbit.publish(
             {

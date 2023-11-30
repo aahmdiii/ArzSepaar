@@ -1,4 +1,7 @@
-from starlette.routing import Mount, Route
+from starlette.routing import (
+    Mount,
+    Route,
+)
 
 from backend.srvs.binance_api.api.endpoints import (
     get_all_currencies,

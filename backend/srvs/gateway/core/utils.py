@@ -1,9 +1,17 @@
 import secrets
 
-from rest_framework.exceptions import AuthenticationFailed
-from rest_framework.fields import CharField
-from rest_framework.serializers import ModelSerializer
-from typing_extensions import Self
+from rest_framework.exceptions import (
+    AuthenticationFailed,
+)
+from rest_framework.fields import (
+    CharField,
+)
+from rest_framework.serializers import (
+    ModelSerializer,
+)
+from typing_extensions import (
+    Self,
+)
 
 
 class ModelWithPasswordSerializer(ModelSerializer):

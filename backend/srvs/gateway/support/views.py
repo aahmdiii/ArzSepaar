@@ -1,18 +1,36 @@
-from django.contrib.auth.models import Group
+from django.contrib.auth.models import (
+    Group,
+)
 from django.db.models import (
     QuerySet,
 )
-from django.shortcuts import get_object_or_404
-from django_filters.rest_framework import DjangoFilterBackend
-from rest_framework import status
-from rest_framework.decorators import action
-from rest_framework.filters import OrderingFilter
+from django.shortcuts import (
+    get_object_or_404,
+)
+from django_filters.rest_framework import (
+    DjangoFilterBackend,
+)
+from rest_framework import (
+    status,
+)
+from rest_framework.decorators import (
+    action,
+)
+from rest_framework.filters import (
+    OrderingFilter,
+)
 from rest_framework.mixins import (
     UpdateModelMixin,
 )
-from rest_framework.permissions import IsAuthenticated
-from rest_framework.request import Request
-from rest_framework.response import Response
+from rest_framework.permissions import (
+    IsAuthenticated,
+)
+from rest_framework.request import (
+    Request,
+)
+from rest_framework.response import (
+    Response,
+)
 from rest_framework.status import (
     HTTP_200_OK,
 )
@@ -20,7 +38,9 @@ from rest_framework.viewsets import (
     ModelViewSet,
     ReadOnlyModelViewSet,
 )
-from typing_extensions import Self
+from typing_extensions import (
+    Self,
+)
 
 from backend.srvs.gateway.core.exceptions import (
     ConversionInvalidType,

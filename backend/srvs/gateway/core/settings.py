@@ -1,4 +1,6 @@
-from django.conf import settings
+from django.conf import (
+    settings,
+)
 
 if not hasattr(settings, "API"):
     settings.API = {}
@@ -14,7 +16,8 @@ DISABLE_WITHDRAW: bool = settings.API.get("DISABLE_WITHDRAW")
 WITHDRAW_RABBIT_QUEUE = settings.API.get("WITHDRAW_RABBIT_QUEUE")
 BINANCE_API_URL = settings.API.get("BINANCE_API_URL", "http://binance-api/")
 COIN_MARKET_CAP_API_URL = settings.API.get(
-    "COIN_MARKET_CAP_API_URL", "https://pro-api.coinmarketcap.com/v2/tools/",
+    "COIN_MARKET_CAP_API_URL",
+    "https://pro-api.coinmarketcap.com/v2/tools/",
 )
 COIN_MARKET_CAP_SECRET_KEY = settings.API.get("COIN_MARKET_CAP_SECRET_KEY")
 HOOKER_QUEUE = settings.API.get("HOOKER_QUEUE")
@@ -37,6 +40,7 @@ MAX_NUM_SHOPS = settings.API.get("MAX_NUM_SHOPS")
 LIVE_COIN_WATCH_API_URL = settings.API.get("LIVE_COIN_WATCH_API_URL")
 LIVE_COIN_WATCH_API_KEY = settings.API.get("LIVE_COIN_WATCH_API_KEY")
 CHECKOUT_SUBSCRIPTION_URL = settings.API.get(
-    "CHECKOUT_SUBSCRIPTION_URL", "https://checkout.zion.ae/subscriptions/",
+    "CHECKOUT_SUBSCRIPTION_URL",
+    "https://checkout.zion.ae/subscriptions/",
 )
 REGEX_VALIDATOR_STRING = settings.API.get("REGEX_VALIDATOR_STRING")

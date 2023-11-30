@@ -2,14 +2,28 @@ from allauth.account.forms import (
     LoginForm,
     SignupForm,
 )
-from captcha.fields import ReCaptchaField
-from captcha.widgets import ReCaptchaV2Checkbox
-from django import forms
-from django.contrib.auth import get_user_model
-from django.core.exceptions import ValidationError
-from typing_extensions import Self
+from captcha.fields import (
+    ReCaptchaField,
+)
+from captcha.widgets import (
+    ReCaptchaV2Checkbox,
+)
+from django import (
+    forms,
+)
+from django.contrib.auth import (
+    get_user_model,
+)
+from django.core.exceptions import (
+    ValidationError,
+)
+from typing_extensions import (
+    Self,
+)
 
-from backend.srvs.gateway.core.models import ReferralLink
+from backend.srvs.gateway.core.models import (
+    ReferralLink,
+)
 
 
 class UserRegisterForm(SignupForm):

@@ -1,5 +1,9 @@
-from django.contrib.auth.models import Group
-from django.shortcuts import get_object_or_404
+from django.contrib.auth.models import (
+    Group,
+)
+from django.shortcuts import (
+    get_object_or_404,
+)
 from rest_framework.fields import (
     BooleanField,
     CharField,
@@ -10,12 +14,16 @@ from rest_framework.fields import (
     ReadOnlyField,
     UUIDField,
 )
-from rest_framework.relations import PrimaryKeyRelatedField
+from rest_framework.relations import (
+    PrimaryKeyRelatedField,
+)
 from rest_framework.serializers import (
     ModelSerializer,
     Serializer,
 )
-from typing_extensions import Self
+from typing_extensions import (
+    Self,
+)
 
 from backend.srvs.gateway.core.models import (
     Conversion,
@@ -345,11 +353,9 @@ class SubscriptionCustomerSerializer(BaseSerializer):
 
 
 class SubscriptionSerializer(BaseSerializer):
-    subscribers: SubscriptionCustomerSerializer = (
-        SubscriptionCustomerSerializer(
-            many=True,
-            read_only=True,
-        )
+    subscribers: SubscriptionCustomerSerializer = SubscriptionCustomerSerializer(
+        many=True,
+        read_only=True,
     )
     amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,

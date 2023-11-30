@@ -1,4 +1,6 @@
-from typing import Literal
+from typing import (
+    Literal,
+)
 
 from py_crypto_hd_wallet import (
     HdWalletBip44Coins,
@@ -6,11 +8,19 @@ from py_crypto_hd_wallet import (
     HdWalletBipKeys,
     HdWalletBipWordsNum,
 )
-from typing_extensions import Self
+from typing_extensions import (
+    Self,
+)
 
-from backend.libs.networks.http import HTTPError
-from backend.libs.networks.jsonrpc import JsonRpc
-from backend.libs.networks.rest import Rest
+from backend.libs.networks.http import (
+    HTTPError,
+)
+from backend.libs.networks.jsonrpc import (
+    JsonRpc,
+)
+from backend.libs.networks.rest import (
+    Rest,
+)
 from backend.types import (
     Block,
     BlockchainAdapterInterface,
@@ -59,7 +69,8 @@ class ZcashAdapter(BlockchainAdapterInterface):
     async def gen_wallet(self: Self) -> Wallet:
         hd_wallet_fact = HdWalletBipFactory(HdWalletBip44Coins.ZCASH)
         hd_wallet = hd_wallet_fact.CreateRandom(
-            "eth_wallet", HdWalletBipWordsNum.WORDS_NUM_24,
+            "eth_wallet",
+            HdWalletBipWordsNum.WORDS_NUM_24,
         )
         hd_wallet.Generate(addr_num=0)
         keys: HdWalletBipKeys = hd_wallet.m_dict_data["master_key"]
@@ -208,7 +219,7 @@ class ZcashAdapter(BlockchainAdapterInterface):
         transactions = []
         for vout in transaction["vout"]:
             receiver = vout["scriptPubKey"]["addresses"][0]
-            amount = int(vout["value"] * 10 ** 8)
+            amount = int(vout["value"] * 10**8)
 
             tx = {
                 "hash": hash_,

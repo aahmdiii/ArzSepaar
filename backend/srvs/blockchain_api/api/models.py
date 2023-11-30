@@ -1,4 +1,6 @@
-from backend.libs.rest.validators import PydanticValidator
+from backend.libs.rest.validators import (
+    PydanticValidator,
+)
 
 
 class BlockValidator(PydanticValidator):

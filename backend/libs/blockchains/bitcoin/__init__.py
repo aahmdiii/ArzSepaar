@@ -1,8 +1,17 @@
-from enum import Enum
-from typing import Literal
+from enum import (
+    Enum,
+)
+from typing import (
+    Literal,
+)
 
-from bitcoinlib.keys import HDKey, Key
-from bitcoinlib.services.services import Service
+from bitcoinlib.keys import (
+    HDKey,
+    Key,
+)
+from bitcoinlib.services.services import (
+    Service,
+)
 from bitcoinlib.transactions import (
     Input,
     Transaction as BitcoinTransaction,
@@ -12,12 +21,22 @@ from bitcoinlib.wallets import (
     wallet_delete,
     wallet_delete_if_exists,
 )
-from typing_extensions import Self
+from typing_extensions import (
+    Self,
+)
 
-from backend.libs.log import log
-from backend.libs.networks.http import HTTPError
-from backend.libs.networks.jsonrpc import JsonRpc
-from backend.libs.networks.rest import Rest
+from backend.libs.log import (
+    log,
+)
+from backend.libs.networks.http import (
+    HTTPError,
+)
+from backend.libs.networks.jsonrpc import (
+    JsonRpc,
+)
+from backend.libs.networks.rest import (
+    Rest,
+)
 from backend.types import (
     Block,
     BlockchainAdapterInterface,
@@ -60,15 +79,15 @@ class RpcProviders(Enum):
 class BitcoinAdapter(BlockchainAdapterInterface):
     witness_type: Literal["segwit", "p2sh-segwit", "legacy"] | None
     network: Literal[
-                 "bitcoin",
-                 "testnet",
-                 "dogecoin",
-                 "dogecoin_testnet",
-                 "litecoin",
-                 "litecoin_testnet",
-                 "dash",
-                 "dash_testnet",
-             ] | None
+        "bitcoin",
+        "testnet",
+        "dogecoin",
+        "dogecoin_testnet",
+        "litecoin",
+        "litecoin_testnet",
+        "dash",
+        "dash_testnet",
+    ] | None
     symbol: str
     fee: int = None
 
@@ -141,7 +160,8 @@ class BitcoinAdapter(BlockchainAdapterInterface):
                 txs.append(tx_obj)
         else:
             block_info = self._rpc_get(
-                method="getblock", params=[block_hash["result"], 2],
+                method="getblock",
+                params=[block_hash["result"], 2],
             )
             result = block_info["result"]
             for tx in result["tx"]:
@@ -253,7 +273,8 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         fee = self.fee
         if self.fee is None:
             fee = Service(network=self.network).estimatefee(
-                len(utxos) + 2, priority="medium",
+                len(utxos) + 2,
+                priority="medium",
             )
 
         transaction = BitcoinTransaction(
@@ -277,7 +298,8 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         return transaction
 
     def _parse_transaction_rpc(
-        self: Self, transaction: BitcoinTransaction,
+        self: Self,
+        transaction: BitcoinTransaction,
     ) -> list[HashedTransaction] | None:
         hash_ = transaction.txid
         if len(transaction.inputs) > 0 and transaction.inputs[0].address == "":
@@ -417,7 +439,8 @@ class BitcoinAdapter(BlockchainAdapterInterface):
             result = block_info["result"]
         else:
             block_info = self._rpc_get(
-                method="getblock", params=[block_hash["result"], 2],
+                method="getblock",
+                params=[block_hash["result"], 2],
             )
             result = block_info["result"]
 

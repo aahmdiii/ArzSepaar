@@ -1,11 +1,24 @@
 import copy
 
-from django.shortcuts import get_object_or_404
-from ipware import get_client_ip
-from rest_framework.permissions import BasePermission, DjangoModelPermissions
-from rest_framework.request import Request
-from rest_framework.views import APIView
-from typing_extensions import Self
+from django.shortcuts import (
+    get_object_or_404,
+)
+from ipware import (
+    get_client_ip,
+)
+from rest_framework.permissions import (
+    BasePermission,
+    DjangoModelPermissions,
+)
+from rest_framework.request import (
+    Request,
+)
+from rest_framework.views import (
+    APIView,
+)
+from typing_extensions import (
+    Self,
+)
 
 from backend.srvs.gateway.core.exceptions import (
     InvalidIPException,
@@ -40,8 +53,7 @@ from backend.srvs.gateway.core.settings import (
 
 class WithPasswordPermission(BasePermission):
     message = (
-        "This action needs your valid password to be performed. "
-        "Invalid password."
+        "This action needs your valid password to be performed. " "Invalid password."
     )
 
     def has_permission(self: Self, request: Request, view: APIView) -> bool:
@@ -58,9 +70,7 @@ class WithPasswordPermission(BasePermission):
 
 
 class WithOTPPermission(BasePermission):
-    message = (
-        "This action needs one-time password to be performed. Invalid token."
-    )
+    message = "This action needs one-time password to be performed. Invalid token."
 
     def has_permission(self: Self, request: Request, view: APIView) -> bool:
         if not OTP_REQUIRED:
@@ -80,8 +90,7 @@ class WithOTPPermission(BasePermission):
 
 class ShopPermission(BasePermission):
     message = (
-        "This action needs owner or a valid member permission. "
-        "Permission denied."
+        "This action needs owner or a valid member permission. " "Permission denied."
     )
 
     def has_permission(self: Self, request: Request, view: APIView) -> bool:
@@ -122,8 +131,8 @@ class ShopPermission(BasePermission):
             return True
 
         if (
-            membership.shop_settings == Member.PermissionType.CHANGE and
-            view.action in ["update_with_password"]
+            membership.shop_settings == Member.PermissionType.CHANGE
+            and view.action in ["update_with_password"]
         ):
             return True
 
@@ -135,8 +144,7 @@ class ShopPermission(BasePermission):
 
 class IsOwnerOrMemberPermission(BasePermission):
     message = (
-        "This action needs owner or a valid member permission. "
-        "Permission denied."
+        "This action needs owner or a valid member permission. " "Permission denied."
     )
     views_map = {
         "invoices": [
@@ -198,8 +206,8 @@ class IsOwnerOrMemberPermission(BasePermission):
         if category_permission == Member.PermissionType.CHANGE:
             return True
         elif (
-            category_permission == Member.PermissionType.VIEW and
-            request.method == "GET"
+            category_permission == Member.PermissionType.VIEW
+            and request.method == "GET"
         ):
             return True
 

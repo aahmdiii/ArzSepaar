@@ -1,6 +1,10 @@
-from pathlib import Path
+from pathlib import (
+    Path,
+)
 
-from environs import Env
+from environs import (
+    Env,
+)
 
 env = Env()
 env.read_env()
@@ -152,9 +156,7 @@ REST_FRAMEWORK = {
     "DEFAULT_FILTER_BACKENDS": [
         "django_filters.rest_framework.DjangoFilterBackend",
     ],
-    "DEFAULT_PAGINATION_CLASS": (
-        "rest_framework.pagination.LimitOffsetPagination"
-    ),
+    "DEFAULT_PAGINATION_CLASS": ("rest_framework.pagination.LimitOffsetPagination"),
     "PAGE_SIZE": 10,
     "DEFAULT_THROTTLE_CLASSES": [
         "rest_framework.throttling.ScopedRateThrottle",
@@ -173,10 +175,7 @@ if DEBUG:
     ]
 if DISABLE_CSRF and DEBUG:
     REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
-        (
-            "backend.srvs.gateway.core.authentication."
-            "CsrfExemptSessionAuthentication"
-        ),
+        ("backend.srvs.gateway.core.authentication." "CsrfExemptSessionAuthentication"),
     ]
 else:
     REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
@@ -233,20 +232,17 @@ if not DEBUG:
         },
         {
             "NAME": (
-                "django.contrib.auth.password_validation."
-                "MinimumLengthValidator"
+                "django.contrib.auth.password_validation." "MinimumLengthValidator"
             ),
         },
         {
             "NAME": (
-                "django.contrib.auth.password_validation."
-                "CommonPasswordValidator"
+                "django.contrib.auth.password_validation." "CommonPasswordValidator"
             ),
         },
         {
             "NAME": (
-                "django.contrib.auth.password_validation."
-                "NumericPasswordValidator"
+                "django.contrib.auth.password_validation." "NumericPasswordValidator"
             ),
         },
     ]
@@ -295,7 +291,8 @@ API = {
     "LIVE_COIN_WATCH_API_KEY": env.str("LIVE_COIN_WATCH_API_KEY"),
     "CHECKOUT_SUBSCRIPTION_URL": env.str("CHECKOUT_SUBSCRIPTION_URL"),
     "REGEX_VALIDATOR_STRING": env.str(
-        "REGEX_VALIDATOR_STRING", r"^[a-zA-Z0-9-]{1,20}$",
+        "REGEX_VALIDATOR_STRING",
+        r"^[a-zA-Z0-9-]{1,20}$",
     ),
 }
 

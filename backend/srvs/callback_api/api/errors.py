@@ -1,7 +1,13 @@
-from starlette.requests import Request
-from starlette.responses import JSONResponse
+from starlette.requests import (
+    Request,
+)
+from starlette.responses import (
+    JSONResponse,
+)
 
-from backend.libs.rest.errors import pydantic_validation_handlers
+from backend.libs.rest.errors import (
+    pydantic_validation_handlers,
+)
 
 
 async def internal_error(request: Request, exc: Exception):

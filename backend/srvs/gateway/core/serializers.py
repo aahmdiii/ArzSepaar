@@ -11,7 +11,9 @@ from rest_framework.serializers import (
     ModelSerializer,
     Serializer,
 )
-from typing_extensions import Self
+from typing_extensions import (
+    Self,
+)
 
 from backend.srvs.gateway.core.models import (
     Block,
@@ -338,5 +340,6 @@ class HookSerializer(BaseSerializer):
             "status",
             "payload",
         ]
+
 
 # endregion

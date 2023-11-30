@@ -1,6 +1,10 @@
-from typing_extensions import Self
+from typing_extensions import (
+    Self,
+)
 
-from backend.libs.networks.rest import Rest
+from backend.libs.networks.rest import (
+    Rest,
+)
 
 
 class LiveCoinWatchAdapter:
@@ -18,7 +22,7 @@ class LiveCoinWatchAdapter:
 
     def get_currency_price_history(self: Self, coin: str, time: int) -> int:
         if coin == "USDT":
-            return 1 * (10 ** self.price_decimals)
+            return 1 * (10**self.price_decimals)
 
         data = self.rest.post(
             url="/coins/single/history",
@@ -31,6 +35,6 @@ class LiveCoinWatchAdapter:
         )
 
         price_ = data["history"][0]["rate"]
-        price_ = int(price_ * 10 ** self.price_decimals)
+        price_ = int(price_ * 10**self.price_decimals)
 
         return price_

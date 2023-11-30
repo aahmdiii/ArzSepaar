@@ -1,4 +1,6 @@
-from django.conf import settings
+from django.conf import (
+    settings,
+)
 from django.shortcuts import (
     render,
 )
@@ -18,13 +20,17 @@ def ru_index(request):
     return render(request, "landing/ru/index.html", context=context)
 
 
-def en_aml(request): return render(request, "landing/aml.html")
+def en_aml(request):
+    return render(request, "landing/aml.html")
 
 
-def ru_aml(request): return render(request, "landing/aml.html")
+def ru_aml(request):
+    return render(request, "landing/aml.html")
 
 
-def en_pdp(request): return render(request, "landing/pdp.html")
+def en_pdp(request):
+    return render(request, "landing/pdp.html")
 
 
-def ru_pdp(request): return render(request, "landing/pdp.html")
+def ru_pdp(request):
+    return render(request, "landing/pdp.html")

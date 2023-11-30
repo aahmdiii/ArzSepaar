@@ -1,7 +1,14 @@
-from typing_extensions import Self
+from typing_extensions import (
+    Self,
+)
 
-from backend.libs.rabbit import RabbitAdapter
-from backend.types import ActiveWallet, Block
+from backend.libs.rabbit import (
+    RabbitAdapter,
+)
+from backend.types import (
+    ActiveWallet,
+    Block,
+)
 
 
 class AsyncExtractorClient:
@@ -12,7 +19,9 @@ class AsyncExtractorClient:
         )
 
     def public_active_wallet(
-        self: Self, block: Block, active_wallets: list[ActiveWallet],
+        self: Self,
+        block: Block,
+        active_wallets: list[ActiveWallet],
     ) -> None:
         self.rabbit.publish(
             {

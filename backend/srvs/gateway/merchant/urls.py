@@ -1,7 +1,13 @@
-from rest_framework.routers import BaseRouter
-from rest_framework_nested import routers
+from rest_framework.routers import (
+    BaseRouter,
+)
+from rest_framework_nested import (
+    routers,
+)
 
-from backend.srvs.gateway import settings
+from backend.srvs.gateway import (
+    settings,
+)
 from backend.srvs.gateway.merchant.views import (
     SessionViewSet,
     ShopViewSet,
@@ -10,10 +16,7 @@ from backend.srvs.gateway.merchant.views import (
 
 merchant_router: BaseRouter
 
-if settings.DEBUG:
-    merchant_router = routers.DefaultRouter()
-else:
-    merchant_router = routers.SimpleRouter()
+merchant_router = routers.DefaultRouter() if settings.DEBUG else routers.SimpleRouter()
 
 merchant_router.register(
     r"profile",

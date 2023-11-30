@@ -1,8 +1,9 @@
 import json
 
-from typing_extensions import Self
-
 import redis as _redis
+from typing_extensions import (
+    Self,
+)
 
 
 class RedisAdapter:

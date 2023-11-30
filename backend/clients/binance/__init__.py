@@ -1,9 +1,19 @@
-from requests.exceptions import ConnectionError
-from typing_extensions import Self
+from requests.exceptions import (
+    ConnectionError,
+)
+from typing_extensions import (
+    Self,
+)
 
-from backend.libs.networks.http import HTTPError
-from backend.libs.networks.rest import Rest
-from backend.libs.rabbit import RabbitAdapter
+from backend.libs.networks.http import (
+    HTTPError,
+)
+from backend.libs.networks.rest import (
+    Rest,
+)
+from backend.libs.rabbit import (
+    RabbitAdapter,
+)
 
 
 class TransactionNotFoundError(Exception):
@@ -16,9 +26,9 @@ class BinanceConnectionError(Exception):
 
 class BinanceClient:
     def __init__(
-            self: Self,
-            binance_api_url: str,
-            price_decimals: int = 10,
+        self: Self,
+        binance_api_url: str,
+        price_decimals: int = 10,
     ) -> None:
         self.rest = Rest(base_url=binance_api_url)
         self.price_decimals = price_decimals
@@ -30,7 +40,7 @@ class BinanceClient:
 
     def get_currency_price(self: Self, currency: str) -> int:
         if currency == "USDT":
-            return 1 * (10 ** self.price_decimals)
+            return 1 * (10**self.price_decimals)
 
         try:
             currency_with_price = self._get_currency_price(currency)
@@ -38,9 +48,7 @@ class BinanceClient:
             raise BinanceConnectionError from e
 
         return int(
-            float(currency_with_price["price"])
-            *
-            (10 ** self.price_decimals),
+            float(currency_with_price["price"]) * (10**self.price_decimals),
         )
 
     def get_deposit_address(

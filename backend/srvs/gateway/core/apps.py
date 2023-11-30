@@ -1,5 +1,9 @@
-from django.apps import AppConfig
-from typing_extensions import Self
+from django.apps import (
+    AppConfig,
+)
+from typing_extensions import (
+    Self,
+)
 
 
 class ApiConfig(AppConfig):

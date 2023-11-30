@@ -1,4 +1,6 @@
-from allauth.account.views import SignupView as AllAuthSignUpView
+from allauth.account.views import (
+    SignupView as AllAuthSignUpView,
+)
 from django.http import (
     HttpRequest,
     HttpResponse,
@@ -9,15 +11,23 @@ from django.shortcuts import (
     get_object_or_404,
     render,
 )
-from django.views.decorators.http import require_GET
-from typing_extensions import Self
+from django.views.decorators.http import (
+    require_GET,
+)
+from typing_extensions import (
+    Self,
+)
 
-from backend.srvs.gateway.auth.forms import UserRegisterForm
+from backend.srvs.gateway.auth.forms import (
+    UserRegisterForm,
+)
 from backend.srvs.gateway.auth.settings import (
     SIGNUP_URL,
     WEBSITE_FIRST_PAGE,
 )
-from backend.srvs.gateway.core.models import ReferralLink
+from backend.srvs.gateway.core.models import (
+    ReferralLink,
+)
 
 
 class SignUpView(AllAuthSignUpView):

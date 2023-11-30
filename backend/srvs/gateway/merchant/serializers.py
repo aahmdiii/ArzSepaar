@@ -3,7 +3,9 @@ import decimal
 from django.db import (
     transaction as db_transaction,
 )
-from django.shortcuts import get_object_or_404
+from django.shortcuts import (
+    get_object_or_404,
+)
 from rest_framework.fields import (
     BooleanField,
     CharField,
@@ -17,14 +19,20 @@ from rest_framework.fields import (
     URLField,
     UUIDField,
 )
-from rest_framework.relations import PrimaryKeyRelatedField
+from rest_framework.relations import (
+    PrimaryKeyRelatedField,
+)
 from rest_framework.serializers import (
     CurrentUserDefault,
     ModelSerializer,
     Serializer,
 )
-from rest_framework.validators import UniqueValidator
-from typing_extensions import Self
+from rest_framework.validators import (
+    UniqueValidator,
+)
+from typing_extensions import (
+    Self,
+)
 
 from backend.srvs.gateway.core.exceptions import (
     CurrencyDoesNotExist,
@@ -331,7 +339,7 @@ class InvoiceSerializer(BaseSerializer):
 
         validated_data["method"] = Invoice.Method.ONLINE
         amount = validated_data.pop("standard_amount")
-        validated_data["amount"] = amount * 10 ** currency.coin.decimals
+        validated_data["amount"] = amount * 10**currency.coin.decimals
         return super().create(validated_data)
 
 
@@ -429,16 +437,16 @@ class PaymentSerializer(BaseSerializer):
 
         validated_data["currency"] = currency
 
-        validated_data["preliminary_transaction"] = (
-            PreliminaryTransaction.objects.create(
-                shop=Shop.objects.get(
-                    id=self.context["view"].kwargs["shop_pk"],
-                ),
-            )
+        validated_data[
+            "preliminary_transaction"
+        ] = PreliminaryTransaction.objects.create(
+            shop=Shop.objects.get(
+                id=self.context["view"].kwargs["shop_pk"],
+            ),
         )
 
         amount = validated_data.pop("standard_amount")
-        validated_data["amount"] = amount * 10 ** currency.coin.decimals
+        validated_data["amount"] = amount * 10**currency.coin.decimals
 
         validated_data["type"] = Payment.Type.PAYMENT
         return super().create(validated_data)
@@ -522,7 +530,7 @@ class WithdrawalSerializer(BaseWithdrawalSerializer, WithOTPSerializer):
         validated_data["type"] = Withdrawal.Type.WITHDRAW
 
         amount = validated_data.pop("standard_amount")
-        validated_data["amount"] = amount * 10 ** currency.coin.decimals
+        validated_data["amount"] = amount * 10**currency.coin.decimals
         return super().create(validated_data)
 
 
@@ -550,7 +558,7 @@ class AffiliateWithdrawalSerializer(
         validated_data["preliminary_transaction"] = preliminary_transaction
         validated_data["type"] = Withdrawal.Type.AFFILIATE_WITHDRAW
         amount = validated_data.pop("standard_amount")
-        validated_data["amount"] = amount * 10 ** currency.coin.decimals
+        validated_data["amount"] = amount * 10**currency.coin.decimals
         return super().create(validated_data)
 
 
@@ -585,10 +593,7 @@ class MassWithdrawalSerializer(WithOTPSerializer, BaseSerializer):
                 except Currency.DoesNotExist:
                     raise CurrencyDoesNotExist
 
-                amount = (
-                    withdrawal["standard_amount"]
-                    * 10 ** currency.coin.decimals
-                )
+                amount = withdrawal["standard_amount"] * 10**currency.coin.decimals
                 withdrawal: Withdrawal = Withdrawal(
                     currency=currency,
                     amount=amount,
@@ -685,7 +690,7 @@ class ConversionSerializer(BaseSerializer):
 
         validated_data["type"] = Conversion.Type.MANUAL_CONVERT
         amount = validated_data.pop("standard_amount")
-        validated_data["amount"] = amount * 10 ** currency.coin.decimals
+        validated_data["amount"] = amount * 10**currency.coin.decimals
         return super().create(validated_data)
 
 
@@ -723,7 +728,7 @@ class ReferralLinkSerializer(ModelSerializer):
             UniqueValidator(
                 queryset=ReferralLink.objects.all(),
                 message="This value have been chosen by someone else, "
-                        "please pick another.",
+                "please pick another.",
             ),
         ],
     )
@@ -899,7 +904,7 @@ class SubscriptionSerializer(BaseSerializer):
         validated_data["currency"] = currency
 
         amount = validated_data.pop("standard_amount")
-        validated_data["amount"] = amount * 10 ** currency.coin.decimals
+        validated_data["amount"] = amount * 10**currency.coin.decimals
 
         with db_transaction.atomic():
             subscription = super().create(validated_data)
@@ -924,7 +929,7 @@ class SubscriptionSerializer(BaseSerializer):
         validated_data["currency"] = currency
 
         amount = validated_data.pop("standard_amount")
-        validated_data["amount"] = amount * 10 ** currency.coin.decimals
+        validated_data["amount"] = amount * 10**currency.coin.decimals
 
         subscription = super().update(instance, validated_data)
         if customers is None:

@@ -1,8 +1,18 @@
-from django.db.models import QuerySet
-from django_filters.rest_framework import DjangoFilterBackend
-from rest_framework.decorators import action
-from rest_framework.filters import OrderingFilter
-from rest_framework.generics import get_object_or_404
+from django.db.models import (
+    QuerySet,
+)
+from django_filters.rest_framework import (
+    DjangoFilterBackend,
+)
+from rest_framework.decorators import (
+    action,
+)
+from rest_framework.filters import (
+    OrderingFilter,
+)
+from rest_framework.generics import (
+    get_object_or_404,
+)
 from rest_framework.mixins import (
     CreateModelMixin,
     DestroyModelMixin,
@@ -10,18 +20,32 @@ from rest_framework.mixins import (
     RetrieveModelMixin,
     UpdateModelMixin,
 )
-from rest_framework.permissions import BasePermission, IsAuthenticated
-from rest_framework.request import Request
-from rest_framework.response import Response
+from rest_framework.permissions import (
+    BasePermission,
+    IsAuthenticated,
+)
+from rest_framework.request import (
+    Request,
+)
+from rest_framework.response import (
+    Response,
+)
 from rest_framework.status import (
     HTTP_200_OK,
     HTTP_201_CREATED,
     HTTP_204_NO_CONTENT,
 )
-from rest_framework.viewsets import GenericViewSet, ReadOnlyModelViewSet
-from typing_extensions import Self
+from rest_framework.viewsets import (
+    GenericViewSet,
+    ReadOnlyModelViewSet,
+)
+from typing_extensions import (
+    Self,
+)
 
-from backend.srvs.gateway.core.authentication import ShopTokenAuthentication
+from backend.srvs.gateway.core.authentication import (
+    ShopTokenAuthentication,
+)
 from backend.srvs.gateway.core.models import (
     AffiliateDepositsViewTable,
     AffiliateReferralViewTable,

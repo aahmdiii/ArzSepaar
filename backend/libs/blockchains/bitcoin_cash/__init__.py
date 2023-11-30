@@ -1,12 +1,26 @@
-from typing import Literal
+from typing import (
+    Literal,
+)
 
-from bitcash import Key
-from bitcash.network.meta import Unspent
-from typing_extensions import Self
+from bitcash import (
+    Key,
+)
+from bitcash.network.meta import (
+    Unspent,
+)
+from typing_extensions import (
+    Self,
+)
 
-from backend.libs.networks.http import HTTPError
-from backend.libs.networks.jsonrpc import JsonRpc
-from backend.libs.networks.rest import Rest
+from backend.libs.networks.http import (
+    HTTPError,
+)
+from backend.libs.networks.jsonrpc import (
+    JsonRpc,
+)
+from backend.libs.networks.rest import (
+    Rest,
+)
 from backend.types import (
     Block,
     BlockchainAdapterInterface,
@@ -187,7 +201,10 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
             )
         else:
             return ki.create_transaction(
-                outputs=[], fee=fee, leftover=receiver, unspents=unspents,
+                outputs=[],
+                fee=fee,
+                leftover=receiver,
+                unspents=unspents,
             )
 
     @staticmethod
@@ -231,7 +248,7 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
                 continue
 
             receiver = vout["scriptPubKey"]["addresses"][0]
-            amount = int(vout["value"] * 10 ** 8)
+            amount = int(vout["value"] * 10**8)
 
             tx = {
                 "hash": hash_,

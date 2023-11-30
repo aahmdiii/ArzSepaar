@@ -1,9 +1,15 @@
 import json
-from uuid import uuid4
+from uuid import (
+    uuid4,
+)
 
-from typing_extensions import Self
+from typing_extensions import (
+    Self,
+)
 
-from backend.libs.networks.http import BaseHttpClient
+from backend.libs.networks.http import (
+    BaseHttpClient,
+)
 
 
 class JsonRpc(BaseHttpClient):

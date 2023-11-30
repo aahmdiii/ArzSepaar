@@ -1,11 +1,19 @@
-from time import sleep
+from time import (
+    sleep,
+)
 
 from backend.clients.blockchain import (
     BlockchainClient,
 )
-from backend.clients.gateway import AsyncGatewayClient
-from backend.libs.log import log
-from backend.libs.redis import RedisAdapter
+from backend.clients.gateway import (
+    AsyncGatewayClient,
+)
+from backend.libs.log import (
+    log,
+)
+from backend.libs.redis import (
+    RedisAdapter,
+)
 from backend.srvs.detector.settings import (
     BLOCK_TIME,
     BLOCKCHAIN_API_URL,
@@ -47,17 +55,22 @@ def main():
                 last_time += BLOCK_TIME
                 if height == last_height:
                     last_time = time
-            blocks.append({
-                "time": last_time,
-                "height": last_height,
-                "network": NETWORK,
-            })
+            blocks.append(
+                {
+                    "time": last_time,
+                    "height": last_height,
+                    "network": NETWORK,
+                },
+            )
             log.info(f"Block {last_height} have been appended.")
         gateway.create_block(blocks)
-        redis.set(NETWORK, {
-            "last_height": last_height,
-            "last_time": last_time,
-        })
+        redis.set(
+            NETWORK,
+            {
+                "last_height": last_height,
+                "last_time": last_time,
+            },
+        )
         log.info("Blocks have been sent to rabbit.")
         sleep(INTERVAL)
 

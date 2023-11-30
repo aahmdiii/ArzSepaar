@@ -1,7 +1,15 @@
-from backend.clients.gateway import GatewayClient
-from backend.libs.log import log
-from backend.libs.networks.http import HTTPError
-from backend.libs.rabbit import RabbitAdapter
+from backend.clients.gateway import (
+    GatewayClient,
+)
+from backend.libs.log import (
+    log,
+)
+from backend.libs.networks.http import (
+    HTTPError,
+)
+from backend.libs.rabbit import (
+    RabbitAdapter,
+)
 from backend.srvs.gateway_requestor.settings import (
     GATEWAY_URL,
     QUEUE,

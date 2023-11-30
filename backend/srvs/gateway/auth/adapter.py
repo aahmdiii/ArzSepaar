@@ -1,4 +1,6 @@
-from allauth_2fa.adapter import OTPAdapter
+from allauth_2fa.adapter import (
+    OTPAdapter,
+)
 
 from backend.srvs.gateway.auth.settings import (
     MERCHANT_LOGIN_REDIRECT_URL,
@@ -8,7 +10,6 @@ from backend.srvs.gateway.auth.settings import (
 
 
 class AccountAdapter(OTPAdapter):
-
     def get_login_redirect_url(self, request):
         if request.user.groups.filter(name__in=SUPPORT_GROUPS).exists():
             return SUPPORT_LOGIN_REDIRECT_URL

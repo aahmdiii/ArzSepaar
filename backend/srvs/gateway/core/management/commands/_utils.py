@@ -1,5 +1,7 @@
 import string
-from random import sample
+from random import (
+    sample,
+)
 
 
 def get_sample_string(length: int):

@@ -1,11 +1,24 @@
 import json
-from time import sleep
+from time import (
+    sleep,
+)
 
-from backend.clients.gateway import AsyncGatewayClient
-from backend.libs import cipher
-from backend.libs.log import log
-from backend.libs.networks.http import HttpClient, HTTPError
-from backend.libs.rabbit import RabbitAdapter
+from backend.clients.gateway import (
+    AsyncGatewayClient,
+)
+from backend.libs import (
+    cipher,
+)
+from backend.libs.log import (
+    log,
+)
+from backend.libs.networks.http import (
+    HttpClient,
+    HTTPError,
+)
+from backend.libs.rabbit import (
+    RabbitAdapter,
+)
 from backend.srvs.hooker.settings import (
     GATEWAY_REQUESTS_QUEUE,
     QUEUE,

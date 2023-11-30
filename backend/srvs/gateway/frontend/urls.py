@@ -1,4 +1,6 @@
-from django.urls import path
+from django.urls import (
+    path,
+)
 
 from backend.srvs.gateway.frontend.views import (
     en_aml,

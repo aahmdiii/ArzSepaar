@@ -1,10 +1,16 @@
-from time import sleep
+from time import (
+    sleep,
+)
 
-from backend.clients.binance import BinanceClient
+from backend.clients.binance import (
+    BinanceClient,
+)
 from backend.clients.gateway import (
     AsyncGatewayClient,
 )
-from backend.libs.log import log
+from backend.libs.log import (
+    log,
+)
 from backend.libs.rabbit import (
     RabbitAdapter,
 )
@@ -57,7 +63,6 @@ def callback(request: Request):
                         "bank_deposit_id": withdrawal["withdraw_order_id"],
                         "binance_withdraw_id": binance_withdraw_id,
                     },
-
                 )
             except Exception as e:
                 log.error(f"Error in post withdrawal: {e}")
@@ -65,7 +70,8 @@ def callback(request: Request):
 
             log.info(
                 f"Bank Deposit Id:{withdrawal['withdraw_order_id']},"
-                f" Binance withdrawal id:{binance_withdraw_id}")
+                f" Binance withdrawal id:{binance_withdraw_id}",
+            )
 
         case "buy":
             order: BinanceBuyOrder = request["payload"]
@@ -88,7 +94,6 @@ def callback(request: Request):
                         "bank_deposit_id": order["transaction_request_id"],
                         "amount": bought_amount,
                     },
-
                 )
             except Exception as e:
                 log.error(f"Error in buy: {e}")
@@ -117,7 +122,6 @@ def callback(request: Request):
             gateway.update_convert_and_withdraw_from_binance(
                 conversion_id=payload["conversion_id"],
                 amount=result["amount"],
-
             )
             log.info(
                 f"converted [{payload['amount']} {payload['origin_coin_code']}"

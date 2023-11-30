@@ -1,13 +1,21 @@
-from django.conf import settings
-from django.contrib import admin
+from django.conf import (
+    settings,
+)
+from django.contrib import (
+    admin,
+)
 from django.urls import (
     URLPattern,
     URLResolver,
     include,
     path,
 )
-from rest_framework.routers import BaseRouter
-from rest_framework_nested import routers
+from rest_framework.routers import (
+    BaseRouter,
+)
+from rest_framework_nested import (
+    routers,
+)
 
 from backend.srvs.gateway.core.views import (
     BlockViewSet,
@@ -23,7 +31,9 @@ from backend.srvs.gateway.core.views import (
     UsersViewSet,
     WithdrawalViewSet,
 )
-from backend.srvs.gateway.health.views import liveness
+from backend.srvs.gateway.health.views import (
+    liveness,
+)
 from backend.srvs.gateway.merchant.urls import (
     merchant_router,
     shop_router,
@@ -35,7 +45,9 @@ from backend.srvs.gateway.public.urls import (
     public_router,
     subscription_customer_router,
 )
-from backend.srvs.gateway.settings import GATEWAY_TYPE
+from backend.srvs.gateway.settings import (
+    GATEWAY_TYPE,
+)
 from backend.srvs.gateway.support.urls import (
     support_router,
     support_shop_router,
@@ -43,10 +55,7 @@ from backend.srvs.gateway.support.urls import (
 
 private_router: BaseRouter
 
-if settings.DEBUG:
-    private_router = routers.DefaultRouter()
-else:
-    private_router = routers.SimpleRouter()
+private_router = routers.DefaultRouter() if settings.DEBUG else routers.SimpleRouter()
 
 private_router.register(
     r"networks",
@@ -151,18 +160,24 @@ if GATEWAY_TYPE == "FRONTEND":
 if GATEWAY_TYPE == "HEALTH":
     urlpatterns += [
         path("liveness/", liveness),
-        path("ht/", include(
-            "health_check.urls",
-            namespace="health_check",
-        )),
+        path(
+            "ht/",
+            include(
+                "health_check.urls",
+                namespace="health_check",
+            ),
+        ),
     ]
 if GATEWAY_TYPE == "TEST":
     urlpatterns += [
         path("liveness/", liveness),
-        path("ht/", include(
-            "health_check.urls",
-            namespace="health_check",
-        )),
+        path(
+            "ht/",
+            include(
+                "health_check.urls",
+                namespace="health_check",
+            ),
+        ),
         path("_api/", include(private_router.urls)),
         path("support/", include(support_router.urls)),
         path("support/", include(support_shop_router.urls)),
@@ -191,12 +206,20 @@ if GATEWAY_TYPE == "DOC":
         path("", include(shop_router.urls)),
     ]
     urlpatterns += [
-        path("schema/", SpectacularAPIView.as_view(
-            patterns=swagger_urls,
-        ), name="schema"),
-        path("", SpectacularRedocView.as_view(
-            url_name="schema",
-        ), name="schema-redoc"),
+        path(
+            "schema/",
+            SpectacularAPIView.as_view(
+                patterns=swagger_urls,
+            ),
+            name="schema",
+        ),
+        path(
+            "",
+            SpectacularRedocView.as_view(
+                url_name="schema",
+            ),
+            name="schema-redoc",
+        ),
     ]
 elif settings.DEBUG:
     from drf_spectacular.views import (

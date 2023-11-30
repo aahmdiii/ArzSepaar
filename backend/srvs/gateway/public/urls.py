@@ -1,5 +1,9 @@
-from rest_framework.routers import BaseRouter
-from rest_framework_nested import routers
+from rest_framework.routers import (
+    BaseRouter,
+)
+from rest_framework_nested import (
+    routers,
+)
 
 from backend.srvs.gateway.public.views import (
     DataViewSet,
@@ -9,7 +13,9 @@ from backend.srvs.gateway.public.views import (
     PosLinkViewSet,
     SubscriptionCustomerViewSet,
 )
-from backend.srvs.gateway.settings import DEBUG
+from backend.srvs.gateway.settings import (
+    DEBUG,
+)
 
 public_router: BaseRouter
 

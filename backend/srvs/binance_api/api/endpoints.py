@@ -1,8 +1,16 @@
 import decimal
 
-from binance.spot import Spot
-from starlette.requests import Request
-from starlette.responses import JSONResponse, PlainTextResponse, Response
+from binance.spot import (
+    Spot,
+)
+from starlette.requests import (
+    Request,
+)
+from starlette.responses import (
+    JSONResponse,
+    PlainTextResponse,
+    Response,
+)
 
 from backend.srvs.binance_api.api.models import (
     DepositAddressValidator,
@@ -64,8 +72,7 @@ async def post_order(request: Request) -> Response:
     body = await request.json()
     validated = OrderValidator(**body)
     params = {
-        "symbol": f"{validated.origin_coin_code}"
-                  f"{validated.destination_coin_code}",
+        "symbol": f"{validated.origin_coin_code}" f"{validated.destination_coin_code}",
         "side": validated.side,
         "type": "MARKET",
     }
@@ -101,9 +108,12 @@ async def post_withdraw(request: Request) -> Response:
         data = client.withdraw(**params)
         return JSONResponse(data)
     except Exception as e:
-        return JSONResponse({
-            "detail": str(e),
-        }, status_code=400)
+        return JSONResponse(
+            {
+                "detail": str(e),
+            },
+            status_code=400,
+        )
 
 
 async def get_withdraw(request: Request) -> Response:
@@ -188,12 +198,16 @@ async def post_convert(request: Request) -> Response:
         commission = float(order["fills"][0]["commission"])
 
         result = {
-            "symbol": f"{validated.origin_coin_code}"
-                      f"{validated.destination_coin_code}",
+            "symbol": (
+                f"{validated.origin_coin_code} {validated.destination_coin_code}"
+            ),
             "amount": amount - commission,
         }
         return JSONResponse(result)
     except Exception as e:
-        return JSONResponse({
-            "detail": str(e),
-        }, status_code=400)
+        return JSONResponse(
+            {
+                "detail": str(e),
+            },
+            status_code=400,
+        )

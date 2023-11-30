@@ -3,10 +3,12 @@ pants_version = "2.16.0"
 backend_packages = [
     "pants.backend.shell",
     "pants.backend.python",
+    "pants.backend.python.lint.black",
+    "pants.backend.python.lint.isort",
     "pants.backend.experimental.python.lint.ruff",
+    "pants.backend.python.typecheck.mypy",
     "pants.backend.docker",
     "pants.backend.docker.lint.hadolint",
-    "pants.backend.python.typecheck.mypy",
 ]
 
 [anonymous-telemetry]

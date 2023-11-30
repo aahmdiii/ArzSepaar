@@ -1,9 +1,18 @@
 import uvicorn
-from starlette.applications import Starlette
+from starlette.applications import (
+    Starlette,
+)
 
-from backend.srvs.binance_api.api.errors import exception_handlers
-from backend.srvs.binance_api.api.routes import routes
-from backend.srvs.binance_api.settings import DEBUG, PORT
+from backend.srvs.binance_api.api.errors import (
+    exception_handlers,
+)
+from backend.srvs.binance_api.api.routes import (
+    routes,
+)
+from backend.srvs.binance_api.settings import (
+    DEBUG,
+    PORT,
+)
 
 app = Starlette(
     debug=DEBUG,

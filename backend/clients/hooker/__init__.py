@@ -1,6 +1,10 @@
-from typing_extensions import Self
+from typing_extensions import (
+    Self,
+)
 
-from backend.libs.rabbit import RabbitAdapter
+from backend.libs.rabbit import (
+    RabbitAdapter,
+)
 
 
 class HookerClient:

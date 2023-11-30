@@ -1,5 +1,9 @@
-from tronpy import Tron as TronPy
-from tronpy.abi import trx_abi
+from tronpy import (
+    Tron as TronPy,
+)
+from tronpy.abi import (
+    trx_abi,
+)
 from tronpy.exceptions import (
     BadAddress,
     BlockNotFound,
@@ -11,12 +15,23 @@ from tronpy.keys import (
     to_base58check_address,
     to_hex_address,
 )
-from tronpy.providers import HTTPProvider
-from tronpy.tron import Contract, TransactionBuilder
-from typing_extensions import Self
+from tronpy.providers import (
+    HTTPProvider,
+)
+from tronpy.tron import (
+    Contract,
+    TransactionBuilder,
+)
+from typing_extensions import (
+    Self,
+)
 
-from backend.libs.networks.http import HTTPError
-from backend.libs.networks.rest import Rest
+from backend.libs.networks.http import (
+    HTTPError,
+)
+from backend.libs.networks.rest import (
+    Rest,
+)
 from backend.types import (
     Block,
     BlockchainAdapterInterface,
@@ -29,13 +44,12 @@ from backend.types.exceptions import (
     BlockNotFoundError,
     InvalidAddress,
     NetworkError,
-    UnsupportedTokenError, PriceNotFoundError,
+    PriceNotFoundError,
+    UnsupportedTokenError,
 )
 
 CONTRACT_ADDRESSES: dict = {"USDTTRC20": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"}
-CONTRACT_ADDRESSES_REVERSED: dict = {
-    v: k for k, v in CONTRACT_ADDRESSES.items()
-}
+CONTRACT_ADDRESSES_REVERSED: dict = {v: k for k, v in CONTRACT_ADDRESSES.items()}
 
 
 class TronAdapter(BlockchainAdapterInterface):
@@ -66,8 +80,7 @@ class TronAdapter(BlockchainAdapterInterface):
     async def get_block(self: Self, *, height: int = None) -> BlockTransaction:
         try:
             raw_block = self.client.get_block(id_or_num=height)
-            block_timestamp_ms = raw_block["block_header"]["raw_data"][
-                "timestamp"]
+            block_timestamp_ms = raw_block["block_header"]["raw_data"]["timestamp"]
             block_timestamp = block_timestamp_ms / 1000
             transactions = []
             for transaction in raw_block["transactions"]:
@@ -121,8 +134,7 @@ class TronAdapter(BlockchainAdapterInterface):
             .wait(timeout=600, solid=True)
         )
 
-        if (currency and currency != "TRX" and
-            txn["receipt"]["result"] != "SUCCESS"):
+        if currency and currency != "TRX" and txn["receipt"]["result"] != "SUCCESS":
             raise TransactionError(txn["receipt"]["result"])
 
         return txn["id"]
@@ -261,8 +273,9 @@ class TronAdapter(BlockchainAdapterInterface):
 
         fees = []
         for tx in transactions:
-            contract_address = tx["raw_data"]["contract"][0]["parameter"][
-                "value"]["contract_address"]
+            contract_address = tx["raw_data"]["contract"][0]["parameter"]["value"][
+                "contract_address"
+            ]
             status = tx["ret"][0]["contractRet"]
             energy_usage = tx.get("energy_usage_total", 0)
             condition = (
@@ -291,10 +304,13 @@ class TronAdapter(BlockchainAdapterInterface):
             f"accounts/{address}/transactions/trc20?limit=100",
         )
         for transaction in token_result["data"]:
-            if transaction["from"].lower() == address.replace(
-                "/",
-                "",
-            ).lower():
+            if (
+                transaction["from"].lower()
+                == address.replace(
+                    "/",
+                    "",
+                ).lower()
+            ):
                 continue
             tx = self._parse_transaction_trc20(transaction)
             if not tx:
@@ -319,9 +335,11 @@ class TronAdapter(BlockchainAdapterInterface):
         amount = int(transaction["value"])
         sender = transaction["from"]
         receiver = transaction["to"]
-        currency = str(CONTRACT_ADDRESSES_REVERSED.get(
-            transaction["token_info"]["address"],
-        ))
+        currency = str(
+            CONTRACT_ADDRESSES_REVERSED.get(
+                transaction["token_info"]["address"],
+            ),
+        )
         if not currency:
             return None
         hash_ = transaction["transaction_id"]
@@ -380,12 +398,7 @@ class TronAdapter(BlockchainAdapterInterface):
             balance=amount,
             resource="ENERGY",
         )
-        txn = (
-            tx.build()
-            .sign(private_key_obj)
-            .broadcast()
-            .wait()
-        )
+        txn = tx.build().sign(private_key_obj).broadcast().wait()
 
         return txn["id"]
 
@@ -403,11 +416,6 @@ class TronAdapter(BlockchainAdapterInterface):
             balance=amount,
             resource="ENERGY",
         )
-        txn = (
-            tx.build()
-            .sign(private_key_obj)
-            .broadcast()
-            .wait()
-        )
+        txn = tx.build().sign(private_key_obj).broadcast().wait()
 
         return txn["id"]

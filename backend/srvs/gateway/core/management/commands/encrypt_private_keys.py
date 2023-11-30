@@ -1,8 +1,16 @@
-from django.core.management.base import BaseCommand
-from typing_extensions import Self
+from django.core.management.base import (
+    BaseCommand,
+)
+from typing_extensions import (
+    Self,
+)
 
-from backend.libs.cipher import encrypt
-from backend.srvs.gateway.core.models import Wallet
+from backend.libs.cipher import (
+    encrypt,
+)
+from backend.srvs.gateway.core.models import (
+    Wallet,
+)
 
 
 class Command(BaseCommand):

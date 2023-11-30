@@ -1,6 +1,12 @@
-from pydantic import ValidationError
-from starlette.requests import Request
-from starlette.responses import JSONResponse
+from pydantic import (
+    ValidationError,
+)
+from starlette.requests import (
+    Request,
+)
+from starlette.responses import (
+    JSONResponse,
+)
 
 
 async def pydantic_validation_error(request: Request, exc: ValidationError):

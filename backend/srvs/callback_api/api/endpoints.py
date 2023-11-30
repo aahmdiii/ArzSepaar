@@ -1,11 +1,17 @@
-from starlette.requests import Request
+from starlette.requests import (
+    Request,
+)
 from starlette.responses import (
     JSONResponse,
     Response,
 )
 
-from backend.clients.gateway import AsyncGatewayClient
-from backend.libs.cipher import Cipher
+from backend.clients.gateway import (
+    AsyncGatewayClient,
+)
+from backend.libs.cipher import (
+    Cipher,
+)
 from backend.srvs.callback_api.settings import (
     GATEWAY_REQUESTS_QUEUE,
     RABBIT_URL,

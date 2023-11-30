@@ -5,15 +5,19 @@ import uuid
 import django.db.models.deletion
 import django.utils.timezone
 import phonenumber_field.modelfields
-from django.conf import settings
-from django.db import migrations, models
+from django.conf import (
+    settings,
+)
+from django.db import (
+    migrations,
+    models,
+)
 
 import backend.srvs.gateway.core.models
 import backend.srvs.gateway.core.utils
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
     dependencies = [
@@ -25,7 +29,10 @@ class Migration(migrations.Migration):
             name="AffiliateDepositsViewTable",
             fields=[
                 ("created_at", models.DateField(primary_key=True, serialize=False)),
-                ("estimated_amount", models.DecimalField(decimal_places=10, max_digits=30)),
+                (
+                    "estimated_amount",
+                    models.DecimalField(decimal_places=10, max_digits=30),
+                ),
                 ("reference", models.TextField()),
                 ("email", models.TextField()),
                 ("level", models.SmallIntegerField()),
@@ -73,25 +80,110 @@ class Migration(migrations.Migration):
             name="User",
             fields=[
                 ("password", models.CharField(max_length=128, verbose_name="password")),
-                ("last_login", models.DateTimeField(blank=True, null=True, verbose_name="last login")),
-                ("is_superuser", models.BooleanField(default=False, help_text="Designates that this user has all permissions without explicitly assigning them.", verbose_name="superuser status")),
-                ("first_name", models.CharField(blank=True, max_length=150, verbose_name="first name")),
-                ("last_name", models.CharField(blank=True, max_length=150, verbose_name="last name")),
-                ("is_staff", models.BooleanField(default=False, help_text="Designates whether the user can log into this admin site.", verbose_name="staff status")),
-                ("is_active", models.BooleanField(default=True, help_text="Designates whether this user should be treated as active. Unselect this instead of deleting accounts.", verbose_name="active")),
-                ("date_joined", models.DateTimeField(default=django.utils.timezone.now, verbose_name="date joined")),
-                ("id", models.UUIDField(db_index=True, default=uuid.uuid4, editable=False, primary_key=True, serialize=False)),
+                (
+                    "last_login",
+                    models.DateTimeField(
+                        blank=True,
+                        null=True,
+                        verbose_name="last login",
+                    ),
+                ),
+                (
+                    "is_superuser",
+                    models.BooleanField(
+                        default=False,
+                        help_text="Designates that this user has all permissions without explicitly assigning them.",
+                        verbose_name="superuser status",
+                    ),
+                ),
+                (
+                    "first_name",
+                    models.CharField(
+                        blank=True,
+                        max_length=150,
+                        verbose_name="first name",
+                    ),
+                ),
+                (
+                    "last_name",
+                    models.CharField(
+                        blank=True,
+                        max_length=150,
+                        verbose_name="last name",
+                    ),
+                ),
+                (
+                    "is_staff",
+                    models.BooleanField(
+                        default=False,
+                        help_text="Designates whether the user can log into this admin site.",
+                        verbose_name="staff status",
+                    ),
+                ),
+                (
+                    "is_active",
+                    models.BooleanField(
+                        default=True,
+                        help_text="Designates whether this user should be treated as active. Unselect this instead of deleting accounts.",
+                        verbose_name="active",
+                    ),
+                ),
+                (
+                    "date_joined",
+                    models.DateTimeField(
+                        default=django.utils.timezone.now,
+                        verbose_name="date joined",
+                    ),
+                ),
+                (
+                    "id",
+                    models.UUIDField(
+                        db_index=True,
+                        default=uuid.uuid4,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
                 ("username", models.CharField(blank=True, max_length=50, null=True)),
                 ("email", models.EmailField(max_length=255, unique=True)),
-                ("phone", phonenumber_field.modelfields.PhoneNumberField(blank=True, max_length=128, null=True, region=None)),
+                (
+                    "phone",
+                    phonenumber_field.modelfields.PhoneNumberField(
+                        blank=True,
+                        max_length=128,
+                        null=True,
+                        region=None,
+                    ),
+                ),
                 ("allowed_ip", models.CharField(blank=True, max_length=39, null=True)),
                 ("company", models.CharField(default="", max_length=50)),
                 ("kyc_created_at", models.DateTimeField(blank=True, null=True)),
                 ("kyc_pending_at", models.DateTimeField(blank=True, null=True)),
                 ("kyc_accepted_at", models.DateTimeField(blank=True, null=True)),
                 ("kyc_rejected_at", models.DateTimeField(blank=True, null=True)),
-                ("status", models.CharField(choices=[("NEW", "New"), ("CREATED", "Created"), ("PENDING", "Pending"), ("ACCEPTED", "Accepted"), ("REJECTED", "Rejected")], db_index=True, default="NEW", max_length=25)),
-                ("hmac_secret", models.CharField(default=backend.srvs.gateway.core.utils.random_hmac_secret, max_length=32)),
+                (
+                    "status",
+                    models.CharField(
+                        choices=[
+                            ("NEW", "New"),
+                            ("CREATED", "Created"),
+                            ("PENDING", "Pending"),
+                            ("ACCEPTED", "Accepted"),
+                            ("REJECTED", "Rejected"),
+                        ],
+                        db_index=True,
+                        default="NEW",
+                        max_length=25,
+                    ),
+                ),
+                (
+                    "hmac_secret",
+                    models.CharField(
+                        default=backend.srvs.gateway.core.utils.random_hmac_secret,
+                        max_length=32,
+                    ),
+                ),
             ],
             options={
                 "verbose_name": "user",
@@ -105,14 +197,35 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name="Coin",
             fields=[
-                ("id", models.UUIDField(db_index=True, default=uuid.uuid4, editable=False, primary_key=True, serialize=False)),
-                ("created_at", models.DateTimeField(db_index=True, default=django.utils.timezone.now)),
+                (
+                    "id",
+                    models.UUIDField(
+                        db_index=True,
+                        default=uuid.uuid4,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                (
+                    "created_at",
+                    models.DateTimeField(
+                        db_index=True,
+                        default=django.utils.timezone.now,
+                    ),
+                ),
                 ("modified_at", models.DateTimeField(auto_now=True, db_index=True)),
                 ("name", models.TextField(unique=True)),
                 ("code", models.TextField(unique=True)),
-                ("fluctuate", models.DecimalField(decimal_places=2, default=0, max_digits=2)),
+                (
+                    "fluctuate",
+                    models.DecimalField(decimal_places=2, default=0, max_digits=2),
+                ),
                 ("decimals", models.SmallIntegerField()),
-                ("price", models.DecimalField(decimal_places=0, default=0, max_digits=40)),
+                (
+                    "price",
+                    models.DecimalField(decimal_places=0, default=0, max_digits=40),
+                ),
                 ("conversion_allowed_decimals", models.SmallIntegerField()),
             ],
             options={
@@ -122,15 +235,40 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name="Currency",
             fields=[
-                ("id", models.UUIDField(db_index=True, default=uuid.uuid4, editable=False, primary_key=True, serialize=False)),
-                ("created_at", models.DateTimeField(db_index=True, default=django.utils.timezone.now)),
+                (
+                    "id",
+                    models.UUIDField(
+                        db_index=True,
+                        default=uuid.uuid4,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                (
+                    "created_at",
+                    models.DateTimeField(
+                        db_index=True,
+                        default=django.utils.timezone.now,
+                    ),
+                ),
                 ("modified_at", models.DateTimeField(auto_now=True, db_index=True)),
                 ("name", models.TextField(unique=True)),
-                ("fee", models.DecimalField(decimal_places=0, default=0, max_digits=30)),
+                (
+                    "fee",
+                    models.DecimalField(decimal_places=0, default=0, max_digits=30),
+                ),
                 ("disable", models.BooleanField(default=False)),
                 ("popular", models.BooleanField(default=False)),
                 ("stable", models.BooleanField(default=False)),
-                ("coin", models.ForeignKey(on_delete=django.db.models.deletion.RESTRICT, related_name="currencies", to="core.coin")),
+                (
+                    "coin",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.RESTRICT,
+                        related_name="currencies",
+                        to="core.coin",
+                    ),
+                ),
             ],
             options={
                 "verbose_name_plural": "currencies",
@@ -139,14 +277,84 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name="Member",
             fields=[
-                ("id", models.UUIDField(db_index=True, default=uuid.uuid4, editable=False, primary_key=True, serialize=False)),
-                ("created_at", models.DateTimeField(db_index=True, default=django.utils.timezone.now)),
+                (
+                    "id",
+                    models.UUIDField(
+                        db_index=True,
+                        default=uuid.uuid4,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                (
+                    "created_at",
+                    models.DateTimeField(
+                        db_index=True,
+                        default=django.utils.timezone.now,
+                    ),
+                ),
                 ("modified_at", models.DateTimeField(auto_now=True, db_index=True)),
-                ("invoices", models.CharField(choices=[("DISABLED", "Disabled"), ("VIEW", "View"), ("CHANGE", "Change")], default="DISABLED", max_length=25)),
-                ("payments", models.CharField(choices=[("DISABLED", "Disabled"), ("VIEW", "View"), ("CHANGE", "Change")], default="DISABLED", max_length=25)),
-                ("api_keys", models.CharField(choices=[("DISABLED", "Disabled"), ("VIEW", "View"), ("CHANGE", "Change")], default="DISABLED", max_length=25)),
-                ("balances", models.CharField(choices=[("DISABLED", "Disabled"), ("VIEW", "View"), ("CHANGE", "Change")], default="DISABLED", max_length=25)),
-                ("shop_settings", models.CharField(choices=[("DISABLED", "Disabled"), ("VIEW", "View"), ("CHANGE", "Change")], default="DISABLED", max_length=25)),
+                (
+                    "invoices",
+                    models.CharField(
+                        choices=[
+                            ("DISABLED", "Disabled"),
+                            ("VIEW", "View"),
+                            ("CHANGE", "Change"),
+                        ],
+                        default="DISABLED",
+                        max_length=25,
+                    ),
+                ),
+                (
+                    "payments",
+                    models.CharField(
+                        choices=[
+                            ("DISABLED", "Disabled"),
+                            ("VIEW", "View"),
+                            ("CHANGE", "Change"),
+                        ],
+                        default="DISABLED",
+                        max_length=25,
+                    ),
+                ),
+                (
+                    "api_keys",
+                    models.CharField(
+                        choices=[
+                            ("DISABLED", "Disabled"),
+                            ("VIEW", "View"),
+                            ("CHANGE", "Change"),
+                        ],
+                        default="DISABLED",
+                        max_length=25,
+                    ),
+                ),
+                (
+                    "balances",
+                    models.CharField(
+                        choices=[
+                            ("DISABLED", "Disabled"),
+                            ("VIEW", "View"),
+                            ("CHANGE", "Change"),
+                        ],
+                        default="DISABLED",
+                        max_length=25,
+                    ),
+                ),
+                (
+                    "shop_settings",
+                    models.CharField(
+                        choices=[
+                            ("DISABLED", "Disabled"),
+                            ("VIEW", "View"),
+                            ("CHANGE", "Change"),
+                        ],
+                        default="DISABLED",
+                        max_length=25,
+                    ),
+                ),
             ],
             options={
                 "abstract": False,
@@ -155,20 +363,66 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name="Network",
             fields=[
-                ("id", models.UUIDField(db_index=True, default=uuid.uuid4, editable=False, primary_key=True, serialize=False)),
-                ("created_at", models.DateTimeField(db_index=True, default=django.utils.timezone.now)),
+                (
+                    "id",
+                    models.UUIDField(
+                        db_index=True,
+                        default=uuid.uuid4,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                (
+                    "created_at",
+                    models.DateTimeField(
+                        db_index=True,
+                        default=django.utils.timezone.now,
+                    ),
+                ),
                 ("modified_at", models.DateTimeField(auto_now=True, db_index=True)),
                 ("name", models.TextField(unique=True)),
                 ("hot_wallet", models.TextField()),
                 ("bank_wallet", models.TextField(blank=True, null=True)),
-                ("bank_balance", models.DecimalField(blank=True, decimal_places=0, max_digits=30, null=True)),
-                ("delegate_amount", models.DecimalField(blank=True, decimal_places=0, max_digits=30, null=True)),
-                ("token_standard", models.TextField(blank=True, max_length=10, null=True, unique=True)),
+                (
+                    "bank_balance",
+                    models.DecimalField(
+                        blank=True,
+                        decimal_places=0,
+                        max_digits=30,
+                        null=True,
+                    ),
+                ),
+                (
+                    "delegate_amount",
+                    models.DecimalField(
+                        blank=True,
+                        decimal_places=0,
+                        max_digits=30,
+                        null=True,
+                    ),
+                ),
+                (
+                    "token_standard",
+                    models.TextField(blank=True, max_length=10, null=True, unique=True),
+                ),
                 ("api", models.TextField()),
                 ("explorer_url", models.TextField(blank=True, null=True)),
                 ("min_confirmation", models.SmallIntegerField(default=10)),
-                ("fee_fluctuate", models.DecimalField(decimal_places=2, default=0, max_digits=2)),
-                ("native_coin", models.OneToOneField(blank=True, null=True, on_delete=django.db.models.deletion.RESTRICT, related_name="native_network", to="core.coin")),
+                (
+                    "fee_fluctuate",
+                    models.DecimalField(decimal_places=2, default=0, max_digits=2),
+                ),
+                (
+                    "native_coin",
+                    models.OneToOneField(
+                        blank=True,
+                        null=True,
+                        on_delete=django.db.models.deletion.RESTRICT,
+                        related_name="native_network",
+                        to="core.coin",
+                    ),
+                ),
             ],
             options={
                 "abstract": False,
@@ -177,10 +431,32 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name="PreliminaryTransaction",
             fields=[
-                ("id", models.UUIDField(db_index=True, default=uuid.uuid4, editable=False, primary_key=True, serialize=False)),
-                ("created_at", models.DateTimeField(db_index=True, default=django.utils.timezone.now)),
+                (
+                    "id",
+                    models.UUIDField(
+                        db_index=True,
+                        default=uuid.uuid4,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                (
+                    "created_at",
+                    models.DateTimeField(
+                        db_index=True,
+                        default=django.utils.timezone.now,
+                    ),
+                ),
                 ("modified_at", models.DateTimeField(auto_now=True, db_index=True)),
-                ("reference", models.TextField(blank=True, default=backend.srvs.gateway.core.utils.random_reference, null=True)),
+                (
+                    "reference",
+                    models.TextField(
+                        blank=True,
+                        default=backend.srvs.gateway.core.utils.random_reference,
+                        null=True,
+                    ),
+                ),
             ],
             options={
                 "abstract": False,
@@ -189,17 +465,48 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name="Shop",
             fields=[
-                ("id", models.UUIDField(db_index=True, default=uuid.uuid4, editable=False, primary_key=True, serialize=False)),
-                ("created_at", models.DateTimeField(db_index=True, default=django.utils.timezone.now)),
+                (
+                    "id",
+                    models.UUIDField(
+                        db_index=True,
+                        default=uuid.uuid4,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                (
+                    "created_at",
+                    models.DateTimeField(
+                        db_index=True,
+                        default=django.utils.timezone.now,
+                    ),
+                ),
                 ("modified_at", models.DateTimeField(auto_now=True, db_index=True)),
                 ("name", models.TextField()),
                 ("active", models.BooleanField(default=True)),
                 ("webhook_url", models.URLField(blank=True, null=True)),
-                ("underpaid_threshold", models.DecimalField(decimal_places=2, default=0, max_digits=2)),
-                ("overpaid_threshold", models.DecimalField(decimal_places=2, default=0, max_digits=2)),
-                ("commission_rate", models.DecimalField(decimal_places=2, default=0.01, max_digits=3)),
+                (
+                    "underpaid_threshold",
+                    models.DecimalField(decimal_places=2, default=0, max_digits=2),
+                ),
+                (
+                    "overpaid_threshold",
+                    models.DecimalField(decimal_places=2, default=0, max_digits=2),
+                ),
+                (
+                    "commission_rate",
+                    models.DecimalField(decimal_places=2, default=0.01, max_digits=3),
+                ),
                 ("auto_convert", models.BooleanField(default=False)),
-                ("auto_convert_currency", models.ForeignKey(null=True, on_delete=django.db.models.deletion.RESTRICT, to="core.currency")),
+                (
+                    "auto_convert_currency",
+                    models.ForeignKey(
+                        null=True,
+                        on_delete=django.db.models.deletion.RESTRICT,
+                        to="core.currency",
+                    ),
+                ),
             ],
             options={
                 "abstract": False,
@@ -208,23 +515,85 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name="TransactionRequest",
             fields=[
-                ("id", models.UUIDField(db_index=True, default=uuid.uuid4, editable=False, primary_key=True, serialize=False)),
-                ("created_at", models.DateTimeField(db_index=True, default=django.utils.timezone.now)),
+                (
+                    "id",
+                    models.UUIDField(
+                        db_index=True,
+                        default=uuid.uuid4,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                (
+                    "created_at",
+                    models.DateTimeField(
+                        db_index=True,
+                        default=django.utils.timezone.now,
+                    ),
+                ),
                 ("modified_at", models.DateTimeField(auto_now=True, db_index=True)),
-                ("reference", models.TextField(blank=True, default=backend.srvs.gateway.core.utils.random_reference, null=True)),
+                (
+                    "reference",
+                    models.TextField(
+                        blank=True,
+                        default=backend.srvs.gateway.core.utils.random_reference,
+                        null=True,
+                    ),
+                ),
                 ("order_id", models.TextField(blank=True, max_length=100, null=True)),
-                ("order_description", models.TextField(blank=True, max_length=100, null=True)),
+                (
+                    "order_description",
+                    models.TextField(blank=True, max_length=100, null=True),
+                ),
                 ("amount", models.DecimalField(decimal_places=0, max_digits=30)),
                 ("expired_at", models.DateTimeField(blank=True, null=True)),
                 ("fee", models.DecimalField(decimal_places=0, max_digits=30)),
                 ("commission", models.DecimalField(decimal_places=0, max_digits=30)),
-                ("method", models.CharField(choices=[("ONLINE", "Online"), ("MANUAL", "Manual"), ("MOCK", "Mock")], db_index=True, default="ONLINE", max_length=25)),
+                (
+                    "method",
+                    models.CharField(
+                        choices=[
+                            ("ONLINE", "Online"),
+                            ("MANUAL", "Manual"),
+                            ("MOCK", "Mock"),
+                        ],
+                        db_index=True,
+                        default="ONLINE",
+                        max_length=25,
+                    ),
+                ),
                 ("confirmed_at", models.DateTimeField(blank=True, null=True)),
                 ("rejected_at", models.DateTimeField(blank=True, null=True)),
                 ("moderated_at", models.DateTimeField(blank=True, null=True)),
-                ("currency", models.ForeignKey(on_delete=django.db.models.deletion.RESTRICT, related_name="transaction_requests", to="core.currency")),
-                ("moderator", models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.RESTRICT, related_name="moderated_transaction_requests", to=settings.AUTH_USER_MODEL)),
-                ("preliminary_transaction", models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.RESTRICT, related_name="transaction_requests", to="core.preliminarytransaction")),
+                (
+                    "currency",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.RESTRICT,
+                        related_name="transaction_requests",
+                        to="core.currency",
+                    ),
+                ),
+                (
+                    "moderator",
+                    models.ForeignKey(
+                        blank=True,
+                        null=True,
+                        on_delete=django.db.models.deletion.RESTRICT,
+                        related_name="moderated_transaction_requests",
+                        to=settings.AUTH_USER_MODEL,
+                    ),
+                ),
+                (
+                    "preliminary_transaction",
+                    models.ForeignKey(
+                        blank=True,
+                        null=True,
+                        on_delete=django.db.models.deletion.RESTRICT,
+                        related_name="transaction_requests",
+                        to="core.preliminarytransaction",
+                    ),
+                ),
             ],
             options={
                 "abstract": False,
@@ -233,7 +602,15 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name="AffiliateReferralViewTable",
             fields=[
-                ("shop", models.OneToOneField(on_delete=django.db.models.deletion.RESTRICT, primary_key=True, serialize=False, to="core.shop")),
+                (
+                    "shop",
+                    models.OneToOneField(
+                        on_delete=django.db.models.deletion.RESTRICT,
+                        primary_key=True,
+                        serialize=False,
+                        to="core.shop",
+                    ),
+                ),
                 ("total_amount", models.DecimalField(decimal_places=10, max_digits=30)),
                 ("transaction_count", models.IntegerField()),
                 ("email", models.TextField()),
@@ -247,7 +624,17 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name="DonationLink",
             fields=[
-                ("preliminarytransaction_ptr", models.OneToOneField(auto_created=True, on_delete=django.db.models.deletion.CASCADE, parent_link=True, primary_key=True, serialize=False, to="core.preliminarytransaction")),
+                (
+                    "preliminarytransaction_ptr",
+                    models.OneToOneField(
+                        auto_created=True,
+                        on_delete=django.db.models.deletion.CASCADE,
+                        parent_link=True,
+                        primary_key=True,
+                        serialize=False,
+                        to="core.preliminarytransaction",
+                    ),
+                ),
                 ("slug", models.SlugField(max_length=64, unique=True)),
                 ("require_email", models.BooleanField()),
                 ("show_email", models.BooleanField()),
@@ -267,7 +654,17 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name="MassWithdrawal",
             fields=[
-                ("preliminarytransaction_ptr", models.OneToOneField(auto_created=True, on_delete=django.db.models.deletion.CASCADE, parent_link=True, primary_key=True, serialize=False, to="core.preliminarytransaction")),
+                (
+                    "preliminarytransaction_ptr",
+                    models.OneToOneField(
+                        auto_created=True,
+                        on_delete=django.db.models.deletion.CASCADE,
+                        parent_link=True,
+                        primary_key=True,
+                        serialize=False,
+                        to="core.preliminarytransaction",
+                    ),
+                ),
                 ("validated_at", models.DateTimeField(blank=True, null=True)),
             ],
             options={
@@ -278,7 +675,17 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name="PosLink",
             fields=[
-                ("preliminarytransaction_ptr", models.OneToOneField(auto_created=True, on_delete=django.db.models.deletion.CASCADE, parent_link=True, primary_key=True, serialize=False, to="core.preliminarytransaction")),
+                (
+                    "preliminarytransaction_ptr",
+                    models.OneToOneField(
+                        auto_created=True,
+                        on_delete=django.db.models.deletion.CASCADE,
+                        parent_link=True,
+                        primary_key=True,
+                        serialize=False,
+                        to="core.preliminarytransaction",
+                    ),
+                ),
                 ("slug", models.SlugField(max_length=64, unique=True)),
             ],
             options={
@@ -289,12 +696,28 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name="Subscription",
             fields=[
-                ("preliminarytransaction_ptr", models.OneToOneField(auto_created=True, on_delete=django.db.models.deletion.CASCADE, parent_link=True, primary_key=True, serialize=False, to="core.preliminarytransaction")),
+                (
+                    "preliminarytransaction_ptr",
+                    models.OneToOneField(
+                        auto_created=True,
+                        on_delete=django.db.models.deletion.CASCADE,
+                        parent_link=True,
+                        primary_key=True,
+                        serialize=False,
+                        to="core.preliminarytransaction",
+                    ),
+                ),
                 ("interval_day", models.IntegerField()),
-                ("amount", models.DecimalField(decimal_places=0, default=0, max_digits=30)),
+                (
+                    "amount",
+                    models.DecimalField(decimal_places=0, default=0, max_digits=30),
+                ),
                 ("title", models.CharField(max_length=64)),
                 ("order_id", models.TextField(blank=True, max_length=100, null=True)),
-                ("order_description", models.TextField(blank=True, max_length=100, null=True)),
+                (
+                    "order_description",
+                    models.TextField(blank=True, max_length=100, null=True),
+                ),
             ],
             options={
                 "abstract": False,
@@ -304,14 +727,53 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name="Withdrawal",
             fields=[
-                ("transactionrequest_ptr", models.OneToOneField(auto_created=True, on_delete=django.db.models.deletion.CASCADE, parent_link=True, primary_key=True, serialize=False, to="core.transactionrequest")),
+                (
+                    "transactionrequest_ptr",
+                    models.OneToOneField(
+                        auto_created=True,
+                        on_delete=django.db.models.deletion.CASCADE,
+                        parent_link=True,
+                        primary_key=True,
+                        serialize=False,
+                        to="core.transactionrequest",
+                    ),
+                ),
                 ("address", models.TextField(db_index=True)),
                 ("external_reference", models.TextField(blank=True, null=True)),
                 ("note", models.TextField(blank=True, null=True)),
-                ("transaction_hash", models.TextField(blank=True, null=True, unique=True)),
+                (
+                    "transaction_hash",
+                    models.TextField(blank=True, null=True, unique=True),
+                ),
                 ("accepted_at", models.DateTimeField(blank=True, null=True)),
-                ("type", models.CharField(choices=[("WITHDRAW", "Withdraw"), ("AFFILIATE_WITHDRAW", "Affiliate Withdraw"), ("BANK_WITHDRAWAL", "Bank Withdrawal"), ("MASS_WITHDRAWAL", "Mass Withdrawal")], db_index=True, max_length=25)),
-                ("status", models.CharField(choices=[("APPROVING", "Approving"), ("PENDING", "Pending"), ("CONFIRMING", "Confirming"), ("COMPLETED", "Completed"), ("DISAPPROVED", "Disapproved")], db_index=True, default="PENDING", max_length=25)),
+                (
+                    "type",
+                    models.CharField(
+                        choices=[
+                            ("WITHDRAW", "Withdraw"),
+                            ("AFFILIATE_WITHDRAW", "Affiliate Withdraw"),
+                            ("BANK_WITHDRAWAL", "Bank Withdrawal"),
+                            ("MASS_WITHDRAWAL", "Mass Withdrawal"),
+                        ],
+                        db_index=True,
+                        max_length=25,
+                    ),
+                ),
+                (
+                    "status",
+                    models.CharField(
+                        choices=[
+                            ("APPROVING", "Approving"),
+                            ("PENDING", "Pending"),
+                            ("CONFIRMING", "Confirming"),
+                            ("COMPLETED", "Completed"),
+                            ("DISAPPROVED", "Disapproved"),
+                        ],
+                        db_index=True,
+                        default="PENDING",
+                        max_length=25,
+                    ),
+                ),
             ],
             options={
                 "abstract": False,
@@ -321,14 +783,43 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name="Wallet",
             fields=[
-                ("id", models.UUIDField(db_index=True, default=uuid.uuid4, editable=False, primary_key=True, serialize=False)),
-                ("created_at", models.DateTimeField(db_index=True, default=django.utils.timezone.now)),
+                (
+                    "id",
+                    models.UUIDField(
+                        db_index=True,
+                        default=uuid.uuid4,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                (
+                    "created_at",
+                    models.DateTimeField(
+                        db_index=True,
+                        default=django.utils.timezone.now,
+                    ),
+                ),
                 ("modified_at", models.DateTimeField(auto_now=True, db_index=True)),
                 ("private_key", models.TextField(max_length=512)),
                 ("address", models.TextField(db_index=True, max_length=128)),
-                ("memo", models.TextField(blank=True, db_index=True, max_length=64, null=True)),
+                (
+                    "memo",
+                    models.TextField(
+                        blank=True,
+                        db_index=True,
+                        max_length=64,
+                        null=True,
+                    ),
+                ),
                 ("read_at", models.DateTimeField(blank=True, null=True)),
-                ("network", models.ForeignKey(on_delete=django.db.models.deletion.RESTRICT, to="core.network")),
+                (
+                    "network",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.RESTRICT,
+                        to="core.network",
+                    ),
+                ),
             ],
             options={
                 "abstract": False,
@@ -337,20 +828,64 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name="Transaction",
             fields=[
-                ("id", models.UUIDField(db_index=True, default=uuid.uuid4, editable=False, primary_key=True, serialize=False)),
-                ("created_at", models.DateTimeField(db_index=True, default=django.utils.timezone.now)),
+                (
+                    "id",
+                    models.UUIDField(
+                        db_index=True,
+                        default=uuid.uuid4,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                (
+                    "created_at",
+                    models.DateTimeField(
+                        db_index=True,
+                        default=django.utils.timezone.now,
+                    ),
+                ),
                 ("modified_at", models.DateTimeField(auto_now=True, db_index=True)),
                 ("transaction_hash", models.TextField(unique=True)),
                 ("sender", models.TextField()),
                 ("receiver", models.TextField()),
                 ("amount", models.DecimalField(decimal_places=0, max_digits=30)),
                 ("block_date", models.DateTimeField()),
-                ("type", models.CharField(choices=[("DEPOSIT", "Deposit"), ("DELEGATE", "Delegate"), ("COLLECT", "Collect"), ("RECLAIM", "Reclaim"), ("MANUAL_COLLECT", "Manual Collect"), ("WITHDRAW", "Withdraw"), ("MANUAL_WITHDRAW", "Manual Withdraw"), ("BINANCE_WITHDRAW", "Binance Withdraw")], max_length=25)),
+                (
+                    "type",
+                    models.CharField(
+                        choices=[
+                            ("DEPOSIT", "Deposit"),
+                            ("DELEGATE", "Delegate"),
+                            ("COLLECT", "Collect"),
+                            ("RECLAIM", "Reclaim"),
+                            ("MANUAL_COLLECT", "Manual Collect"),
+                            ("WITHDRAW", "Withdraw"),
+                            ("MANUAL_WITHDRAW", "Manual Withdraw"),
+                            ("BINANCE_WITHDRAW", "Binance Withdraw"),
+                        ],
+                        max_length=25,
+                    ),
+                ),
                 ("height", models.BigIntegerField(blank=True, null=True)),
                 ("fee", models.BigIntegerField(blank=True, null=True)),
                 ("price", models.DecimalField(decimal_places=0, max_digits=40)),
-                ("currency", models.ForeignKey(on_delete=django.db.models.deletion.RESTRICT, related_name="transactions", to="core.currency")),
-                ("transaction_request", models.ForeignKey(on_delete=django.db.models.deletion.RESTRICT, related_name="transactions", to="core.transactionrequest")),
+                (
+                    "currency",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.RESTRICT,
+                        related_name="transactions",
+                        to="core.currency",
+                    ),
+                ),
+                (
+                    "transaction_request",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.RESTRICT,
+                        related_name="transactions",
+                        to="core.transactionrequest",
+                    ),
+                ),
             ],
             options={
                 "abstract": False,
@@ -359,13 +894,54 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name="ShopWallet",
             fields=[
-                ("id", models.UUIDField(db_index=True, default=uuid.uuid4, editable=False, primary_key=True, serialize=False)),
-                ("created_at", models.DateTimeField(db_index=True, default=django.utils.timezone.now)),
+                (
+                    "id",
+                    models.UUIDField(
+                        db_index=True,
+                        default=uuid.uuid4,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                (
+                    "created_at",
+                    models.DateTimeField(
+                        db_index=True,
+                        default=django.utils.timezone.now,
+                    ),
+                ),
                 ("modified_at", models.DateTimeField(auto_now=True, db_index=True)),
                 ("address", models.TextField()),
-                ("status", models.CharField(choices=[("PENDING", "Pending"), ("ACTIVE", "Active"), ("INACTIVE", "Inactive")], db_index=True, default="PENDING", max_length=25)),
-                ("currency", models.ForeignKey(on_delete=django.db.models.deletion.RESTRICT, related_name="wallets", to="core.currency")),
-                ("shop", models.ForeignKey(on_delete=django.db.models.deletion.RESTRICT, related_name="wallets", to="core.shop")),
+                (
+                    "status",
+                    models.CharField(
+                        choices=[
+                            ("PENDING", "Pending"),
+                            ("ACTIVE", "Active"),
+                            ("INACTIVE", "Inactive"),
+                        ],
+                        db_index=True,
+                        default="PENDING",
+                        max_length=25,
+                    ),
+                ),
+                (
+                    "currency",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.RESTRICT,
+                        related_name="wallets",
+                        to="core.currency",
+                    ),
+                ),
+                (
+                    "shop",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.RESTRICT,
+                        related_name="wallets",
+                        to="core.shop",
+                    ),
+                ),
             ],
             options={
                 "abstract": False,
@@ -374,10 +950,35 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name="ShopToken",
             fields=[
-                ("key", models.CharField(max_length=40, primary_key=True, serialize=False, verbose_name="Key")),
-                ("created", models.DateTimeField(auto_now_add=True, verbose_name="Created")),
-                ("shop", models.ForeignKey(on_delete=django.db.models.deletion.RESTRICT, related_name="tokens", to="core.shop")),
-                ("user", models.ForeignKey(on_delete=django.db.models.deletion.RESTRICT, related_name="tokens", to=settings.AUTH_USER_MODEL)),
+                (
+                    "key",
+                    models.CharField(
+                        max_length=40,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="Key",
+                    ),
+                ),
+                (
+                    "created",
+                    models.DateTimeField(auto_now_add=True, verbose_name="Created"),
+                ),
+                (
+                    "shop",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.RESTRICT,
+                        related_name="tokens",
+                        to="core.shop",
+                    ),
+                ),
+                (
+                    "user",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.RESTRICT,
+                        related_name="tokens",
+                        to=settings.AUTH_USER_MODEL,
+                    ),
+                ),
             ],
             options={
                 "verbose_name": "Token",
@@ -388,12 +989,46 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name="ShopIP",
             fields=[
-                ("id", models.UUIDField(db_index=True, default=uuid.uuid4, editable=False, primary_key=True, serialize=False)),
-                ("created_at", models.DateTimeField(db_index=True, default=django.utils.timezone.now)),
+                (
+                    "id",
+                    models.UUIDField(
+                        db_index=True,
+                        default=uuid.uuid4,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                (
+                    "created_at",
+                    models.DateTimeField(
+                        db_index=True,
+                        default=django.utils.timezone.now,
+                    ),
+                ),
                 ("modified_at", models.DateTimeField(auto_now=True, db_index=True)),
                 ("address", models.CharField(max_length=39)),
-                ("status", models.CharField(choices=[("PENDING", "Pending"), ("ACTIVE", "Active"), ("INACTIVE", "Inactive")], db_index=True, default="PENDING", max_length=25)),
-                ("shop", models.ForeignKey(on_delete=django.db.models.deletion.RESTRICT, related_name="ips", to="core.shop")),
+                (
+                    "status",
+                    models.CharField(
+                        choices=[
+                            ("PENDING", "Pending"),
+                            ("ACTIVE", "Active"),
+                            ("INACTIVE", "Inactive"),
+                        ],
+                        db_index=True,
+                        default="PENDING",
+                        max_length=25,
+                    ),
+                ),
+                (
+                    "shop",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.RESTRICT,
+                        related_name="ips",
+                        to="core.shop",
+                    ),
+                ),
             ],
             options={
                 "abstract": False,
@@ -402,15 +1037,42 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name="ShopCurrency",
             fields=[
-                ("id", models.UUIDField(db_index=True, default=uuid.uuid4, editable=False, primary_key=True, serialize=False)),
-                ("created_at", models.DateTimeField(db_index=True, default=django.utils.timezone.now)),
+                (
+                    "id",
+                    models.UUIDField(
+                        db_index=True,
+                        default=uuid.uuid4,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                (
+                    "created_at",
+                    models.DateTimeField(
+                        db_index=True,
+                        default=django.utils.timezone.now,
+                    ),
+                ),
                 ("modified_at", models.DateTimeField(auto_now=True, db_index=True)),
                 ("active", models.BooleanField(default=True)),
                 ("auto_convert", models.BooleanField(default=False)),
                 ("fee_paid_by_user", models.BooleanField(default=True)),
                 ("commission_paid_by_user", models.BooleanField(default=True)),
-                ("currency", models.ForeignKey(on_delete=django.db.models.deletion.RESTRICT, to="core.currency")),
-                ("shop", models.ForeignKey(on_delete=django.db.models.deletion.RESTRICT, to="core.shop")),
+                (
+                    "currency",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.RESTRICT,
+                        to="core.currency",
+                    ),
+                ),
+                (
+                    "shop",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.RESTRICT,
+                        to="core.shop",
+                    ),
+                ),
             ],
             options={
                 "verbose_name_plural": "ShopCurrencies",
@@ -419,26 +1081,61 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name="shop",
             name="currencies",
-            field=models.ManyToManyField(related_name="shops", through="core.ShopCurrency", to="core.currency"),
+            field=models.ManyToManyField(
+                related_name="shops",
+                through="core.ShopCurrency",
+                to="core.currency",
+            ),
         ),
         migrations.AddField(
             model_name="shop",
             name="members",
-            field=models.ManyToManyField(db_index=True, related_name="shops", through="core.Member", to=settings.AUTH_USER_MODEL),
+            field=models.ManyToManyField(
+                db_index=True,
+                related_name="shops",
+                through="core.Member",
+                to=settings.AUTH_USER_MODEL,
+            ),
         ),
         migrations.AddField(
             model_name="shop",
             name="owner",
-            field=models.ForeignKey(on_delete=django.db.models.deletion.RESTRICT, related_name="owned_shops", to=settings.AUTH_USER_MODEL),
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.RESTRICT,
+                related_name="owned_shops",
+                to=settings.AUTH_USER_MODEL,
+            ),
         ),
         migrations.CreateModel(
             name="Session",
             fields=[
-                ("id", models.UUIDField(db_index=True, default=uuid.uuid4, editable=False, primary_key=True, serialize=False)),
-                ("created_at", models.DateTimeField(db_index=True, default=django.utils.timezone.now)),
+                (
+                    "id",
+                    models.UUIDField(
+                        db_index=True,
+                        default=uuid.uuid4,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                (
+                    "created_at",
+                    models.DateTimeField(
+                        db_index=True,
+                        default=django.utils.timezone.now,
+                    ),
+                ),
                 ("modified_at", models.DateTimeField(auto_now=True, db_index=True)),
                 ("ip_address", models.CharField(max_length=39)),
-                ("user", models.ForeignKey(on_delete=django.db.models.deletion.RESTRICT, related_name="login_sessions", to=settings.AUTH_USER_MODEL)),
+                (
+                    "user",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.RESTRICT,
+                        related_name="login_sessions",
+                        to=settings.AUTH_USER_MODEL,
+                    ),
+                ),
             ],
             options={
                 "abstract": False,
@@ -447,16 +1144,48 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name="ReferralLink",
             fields=[
-                ("id", models.UUIDField(db_index=True, default=uuid.uuid4, editable=False, primary_key=True, serialize=False)),
-                ("created_at", models.DateTimeField(db_index=True, default=django.utils.timezone.now)),
+                (
+                    "id",
+                    models.UUIDField(
+                        db_index=True,
+                        default=uuid.uuid4,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                (
+                    "created_at",
+                    models.DateTimeField(
+                        db_index=True,
+                        default=django.utils.timezone.now,
+                    ),
+                ),
                 ("modified_at", models.DateTimeField(auto_now=True, db_index=True)),
                 ("name", models.CharField(max_length=50)),
-                ("page", models.CharField(choices=[("WEBSITE", "Website"), ("REGISTER", "Register")], db_index=True, default="REGISTER", max_length=25)),
+                (
+                    "page",
+                    models.CharField(
+                        choices=[("WEBSITE", "Website"), ("REGISTER", "Register")],
+                        db_index=True,
+                        default="REGISTER",
+                        max_length=25,
+                    ),
+                ),
                 ("slug", models.SlugField(max_length=200, unique=True)),
                 ("default", models.BooleanField(default=False)),
                 ("visited_count", models.IntegerField(default=0)),
                 ("is_deleted", models.BooleanField(default=False)),
-                ("shop", models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.RESTRICT, related_name="referral_links", to="core.shop")),
+                (
+                    "shop",
+                    models.ForeignKey(
+                        blank=True,
+                        null=True,
+                        on_delete=django.db.models.deletion.RESTRICT,
+                        related_name="referral_links",
+                        to="core.shop",
+                    ),
+                ),
             ],
             options={
                 "ordering": ["-created_at"],
@@ -465,30 +1194,92 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name="preliminarytransaction",
             name="shop",
-            field=models.ForeignKey(on_delete=django.db.models.deletion.RESTRICT, related_name="invoices", to="core.shop"),
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.RESTRICT,
+                related_name="invoices",
+                to="core.shop",
+            ),
         ),
         migrations.AddField(
             model_name="member",
             name="shop",
-            field=models.ForeignKey(on_delete=django.db.models.deletion.RESTRICT, to="core.shop"),
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.RESTRICT,
+                to="core.shop",
+            ),
         ),
         migrations.AddField(
             model_name="member",
             name="user",
-            field=models.ForeignKey(on_delete=django.db.models.deletion.RESTRICT, to=settings.AUTH_USER_MODEL),
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.RESTRICT,
+                to=settings.AUTH_USER_MODEL,
+            ),
         ),
         migrations.CreateModel(
             name="InternalTransaction",
             fields=[
-                ("id", models.UUIDField(db_index=True, default=uuid.uuid4, editable=False, primary_key=True, serialize=False)),
-                ("created_at", models.DateTimeField(db_index=True, default=django.utils.timezone.now)),
+                (
+                    "id",
+                    models.UUIDField(
+                        db_index=True,
+                        default=uuid.uuid4,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                (
+                    "created_at",
+                    models.DateTimeField(
+                        db_index=True,
+                        default=django.utils.timezone.now,
+                    ),
+                ),
                 ("modified_at", models.DateTimeField(auto_now=True, db_index=True)),
                 ("amount", models.DecimalField(decimal_places=0, max_digits=30)),
-                ("type", models.CharField(choices=[("Deposit", "Deposit"), ("Withdraw", "Withdraw"), ("Affiliate", "Affiliate"), ("Withdraw_Affiliate", "Withdraw Affiliate")], db_index=True, max_length=25)),
+                (
+                    "type",
+                    models.CharField(
+                        choices=[
+                            ("Deposit", "Deposit"),
+                            ("Withdraw", "Withdraw"),
+                            ("Affiliate", "Affiliate"),
+                            ("Withdraw_Affiliate", "Withdraw Affiliate"),
+                        ],
+                        db_index=True,
+                        max_length=25,
+                    ),
+                ),
                 ("level", models.SmallIntegerField(blank=True, null=True)),
-                ("currency", models.ForeignKey(on_delete=django.db.models.deletion.RESTRICT, related_name="currencies", to="core.currency")),
-                ("shop", models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.RESTRICT, related_name="shops", to="core.shop")),
-                ("transaction_request", models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.RESTRICT, related_name="internal_transactions", to="core.transactionrequest")),
+                (
+                    "currency",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.RESTRICT,
+                        related_name="currencies",
+                        to="core.currency",
+                    ),
+                ),
+                (
+                    "shop",
+                    models.ForeignKey(
+                        blank=True,
+                        null=True,
+                        on_delete=django.db.models.deletion.RESTRICT,
+                        related_name="shops",
+                        to="core.shop",
+                    ),
+                ),
+                (
+                    "transaction_request",
+                    models.ForeignKey(
+                        blank=True,
+                        null=True,
+                        on_delete=django.db.models.deletion.RESTRICT,
+                        related_name="internal_transactions",
+                        to="core.transactionrequest",
+                    ),
+                ),
             ],
             options={
                 "abstract": False,
@@ -497,13 +1288,37 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name="Hook",
             fields=[
-                ("id", models.UUIDField(db_index=True, default=uuid.uuid4, editable=False, primary_key=True, serialize=False)),
-                ("created_at", models.DateTimeField(db_index=True, default=django.utils.timezone.now)),
+                (
+                    "id",
+                    models.UUIDField(
+                        db_index=True,
+                        default=uuid.uuid4,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                (
+                    "created_at",
+                    models.DateTimeField(
+                        db_index=True,
+                        default=django.utils.timezone.now,
+                    ),
+                ),
                 ("modified_at", models.DateTimeField(auto_now=True, db_index=True)),
                 ("webhook_url", models.URLField()),
                 ("status", models.IntegerField()),
                 ("payload", models.JSONField()),
-                ("shop", models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.RESTRICT, related_name="hooks", to="core.shop")),
+                (
+                    "shop",
+                    models.ForeignKey(
+                        blank=True,
+                        null=True,
+                        on_delete=django.db.models.deletion.RESTRICT,
+                        related_name="hooks",
+                        to="core.shop",
+                    ),
+                ),
             ],
             options={
                 "abstract": False,
@@ -512,22 +1327,50 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name="currency",
             name="network",
-            field=models.ForeignKey(on_delete=django.db.models.deletion.RESTRICT, to="core.network"),
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.RESTRICT,
+                to="core.network",
+            ),
         ),
         migrations.AddField(
             model_name="coin",
             name="networks",
-            field=models.ManyToManyField(related_name="currencies", through="core.Currency", to="core.network"),
+            field=models.ManyToManyField(
+                related_name="currencies",
+                through="core.Currency",
+                to="core.network",
+            ),
         ),
         migrations.CreateModel(
             name="Block",
             fields=[
-                ("id", models.UUIDField(db_index=True, default=uuid.uuid4, editable=False, primary_key=True, serialize=False)),
-                ("created_at", models.DateTimeField(db_index=True, default=django.utils.timezone.now)),
+                (
+                    "id",
+                    models.UUIDField(
+                        db_index=True,
+                        default=uuid.uuid4,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                (
+                    "created_at",
+                    models.DateTimeField(
+                        db_index=True,
+                        default=django.utils.timezone.now,
+                    ),
+                ),
                 ("modified_at", models.DateTimeField(auto_now=True, db_index=True)),
                 ("height", models.BigIntegerField()),
                 ("date", models.DateTimeField()),
-                ("network", models.ForeignKey(on_delete=django.db.models.deletion.RESTRICT, to="core.network")),
+                (
+                    "network",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.RESTRICT,
+                        to="core.network",
+                    ),
+                ),
             ],
             options={
                 "abstract": False,
@@ -536,33 +1379,81 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name="user",
             name="default_shop",
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.RESTRICT, related_name="default_shop_users", to="core.shop"),
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.RESTRICT,
+                related_name="default_shop_users",
+                to="core.shop",
+            ),
         ),
         migrations.AddField(
             model_name="user",
             name="groups",
-            field=models.ManyToManyField(blank=True, help_text="The groups this user belongs to. A user will get all permissions granted to each of their groups.", related_name="user_set", related_query_name="user", to="auth.group", verbose_name="groups"),
+            field=models.ManyToManyField(
+                blank=True,
+                help_text="The groups this user belongs to. A user will get all permissions granted to each of their groups.",
+                related_name="user_set",
+                related_query_name="user",
+                to="auth.group",
+                verbose_name="groups",
+            ),
         ),
         migrations.AddField(
             model_name="user",
             name="referral_link",
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.RESTRICT, related_name="registered_users", to="core.referrallink"),
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.RESTRICT,
+                related_name="registered_users",
+                to="core.referrallink",
+            ),
         ),
         migrations.AddField(
             model_name="user",
             name="user_permissions",
-            field=models.ManyToManyField(blank=True, help_text="Specific permissions for this user.", related_name="user_set", related_query_name="user", to="auth.permission", verbose_name="user permissions"),
+            field=models.ManyToManyField(
+                blank=True,
+                help_text="Specific permissions for this user.",
+                related_name="user_set",
+                related_query_name="user",
+                to="auth.permission",
+                verbose_name="user permissions",
+            ),
         ),
         migrations.CreateModel(
             name="SubscriptionCustomer",
             fields=[
-                ("id", models.UUIDField(db_index=True, default=uuid.uuid4, editable=False, primary_key=True, serialize=False)),
-                ("created_at", models.DateTimeField(db_index=True, default=django.utils.timezone.now)),
+                (
+                    "id",
+                    models.UUIDField(
+                        db_index=True,
+                        default=uuid.uuid4,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                (
+                    "created_at",
+                    models.DateTimeField(
+                        db_index=True,
+                        default=django.utils.timezone.now,
+                    ),
+                ),
                 ("modified_at", models.DateTimeField(auto_now=True, db_index=True)),
                 ("email", models.EmailField(max_length=256)),
                 ("sent_at", models.DateTimeField(blank=True, null=True)),
                 ("is_deleted", models.BooleanField(default=False)),
-                ("subscription", models.ForeignKey(on_delete=django.db.models.deletion.RESTRICT, related_name="customers", to="core.subscription")),
+                (
+                    "subscription",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.RESTRICT,
+                        related_name="customers",
+                        to="core.subscription",
+                    ),
+                ),
             ],
             options={
                 "unique_together": {("email", "subscription")},
@@ -571,27 +1462,114 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name="subscription",
             name="currency",
-            field=models.ForeignKey(on_delete=django.db.models.deletion.RESTRICT, related_name="subscriptions", to="core.currency"),
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.RESTRICT,
+                related_name="subscriptions",
+                to="core.currency",
+            ),
         ),
         migrations.CreateModel(
             name="Payment",
             fields=[
-                ("transactionrequest_ptr", models.OneToOneField(auto_created=True, on_delete=django.db.models.deletion.CASCADE, parent_link=True, primary_key=True, serialize=False, to="core.transactionrequest")),
+                (
+                    "transactionrequest_ptr",
+                    models.OneToOneField(
+                        auto_created=True,
+                        on_delete=django.db.models.deletion.CASCADE,
+                        parent_link=True,
+                        primary_key=True,
+                        serialize=False,
+                        to="core.transactionrequest",
+                    ),
+                ),
                 ("fixed_rate", models.BooleanField(default=True)),
                 ("fee_paid_by_user", models.BooleanField(default=False)),
                 ("commission_paid_by_user", models.BooleanField(default=False)),
                 ("due_date", models.DateTimeField(blank=True, null=True)),
-                ("rate", models.DecimalField(blank=True, decimal_places=6, max_digits=30, null=True)),
-                ("underpaid_threshold", models.DecimalField(decimal_places=2, default=0, max_digits=2)),
-                ("overpaid_threshold", models.DecimalField(decimal_places=2, default=0, max_digits=2)),
-                ("type", models.CharField(choices=[("INVOICE_PAYMENT", "Invoice Payment"), ("POS_PAYMENT", "Pos Payment"), ("DONATION_PAYMENT", "Donation Payment"), ("SUBSCRIBE_PAYMENT", "Subscribe Payment"), ("PAYMENT", "Payment")], db_index=True, max_length=25)),
-                ("donation_name", models.CharField(blank=True, max_length=64, null=True)),
-                ("donation_email", models.CharField(blank=True, max_length=128, null=True)),
-                ("donation_phone", models.CharField(blank=True, max_length=64, null=True)),
-                ("donation_social_link", models.CharField(blank=True, max_length=256, null=True)),
-                ("status", models.CharField(choices=[("PENDING", "Pending"), ("CONFIRMING", "Confirming"), ("EXPIRED", "Expired"), ("COMPLETED", "Completed"), ("REJECTED", "Rejected"), ("DELAYED", "Delayed"), ("UNDERPAID", "Underpaid"), ("OVERPAID", "Overpaid"), ("MULTIPLE", "Multiple")], db_index=True, default="PENDING", max_length=25)),
-                ("subscription_customer", models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.RESTRICT, related_name="payments", to="core.subscriptioncustomer")),
-                ("wallet", models.ForeignKey(on_delete=django.db.models.deletion.RESTRICT, related_name="payments", to="core.wallet")),
+                (
+                    "rate",
+                    models.DecimalField(
+                        blank=True,
+                        decimal_places=6,
+                        max_digits=30,
+                        null=True,
+                    ),
+                ),
+                (
+                    "underpaid_threshold",
+                    models.DecimalField(decimal_places=2, default=0, max_digits=2),
+                ),
+                (
+                    "overpaid_threshold",
+                    models.DecimalField(decimal_places=2, default=0, max_digits=2),
+                ),
+                (
+                    "type",
+                    models.CharField(
+                        choices=[
+                            ("INVOICE_PAYMENT", "Invoice Payment"),
+                            ("POS_PAYMENT", "Pos Payment"),
+                            ("DONATION_PAYMENT", "Donation Payment"),
+                            ("SUBSCRIBE_PAYMENT", "Subscribe Payment"),
+                            ("PAYMENT", "Payment"),
+                        ],
+                        db_index=True,
+                        max_length=25,
+                    ),
+                ),
+                (
+                    "donation_name",
+                    models.CharField(blank=True, max_length=64, null=True),
+                ),
+                (
+                    "donation_email",
+                    models.CharField(blank=True, max_length=128, null=True),
+                ),
+                (
+                    "donation_phone",
+                    models.CharField(blank=True, max_length=64, null=True),
+                ),
+                (
+                    "donation_social_link",
+                    models.CharField(blank=True, max_length=256, null=True),
+                ),
+                (
+                    "status",
+                    models.CharField(
+                        choices=[
+                            ("PENDING", "Pending"),
+                            ("CONFIRMING", "Confirming"),
+                            ("EXPIRED", "Expired"),
+                            ("COMPLETED", "Completed"),
+                            ("REJECTED", "Rejected"),
+                            ("DELAYED", "Delayed"),
+                            ("UNDERPAID", "Underpaid"),
+                            ("OVERPAID", "Overpaid"),
+                            ("MULTIPLE", "Multiple"),
+                        ],
+                        db_index=True,
+                        default="PENDING",
+                        max_length=25,
+                    ),
+                ),
+                (
+                    "subscription_customer",
+                    models.ForeignKey(
+                        blank=True,
+                        null=True,
+                        on_delete=django.db.models.deletion.RESTRICT,
+                        related_name="payments",
+                        to="core.subscriptioncustomer",
+                    ),
+                ),
+                (
+                    "wallet",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.RESTRICT,
+                        related_name="payments",
+                        to="core.wallet",
+                    ),
+                ),
             ],
             options={
                 "abstract": False,
@@ -601,15 +1579,48 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name="Invoice",
             fields=[
-                ("preliminarytransaction_ptr", models.OneToOneField(auto_created=True, on_delete=django.db.models.deletion.CASCADE, parent_link=True, primary_key=True, serialize=False, to="core.preliminarytransaction")),
+                (
+                    "preliminarytransaction_ptr",
+                    models.OneToOneField(
+                        auto_created=True,
+                        on_delete=django.db.models.deletion.CASCADE,
+                        parent_link=True,
+                        primary_key=True,
+                        serialize=False,
+                        to="core.preliminarytransaction",
+                    ),
+                ),
                 ("order_id", models.TextField(blank=True, max_length=100, null=True)),
-                ("order_description", models.TextField(blank=True, max_length=100, null=True)),
-                ("amount", models.DecimalField(decimal_places=0, default=0, max_digits=30)),
-                ("method", models.CharField(choices=[("ONLINE", "Online"), ("MANUAL", "Manual"), ("MOCK", "Mock")], max_length=25)),
+                (
+                    "order_description",
+                    models.TextField(blank=True, max_length=100, null=True),
+                ),
+                (
+                    "amount",
+                    models.DecimalField(decimal_places=0, default=0, max_digits=30),
+                ),
+                (
+                    "method",
+                    models.CharField(
+                        choices=[
+                            ("ONLINE", "Online"),
+                            ("MANUAL", "Manual"),
+                            ("MOCK", "Mock"),
+                        ],
+                        max_length=25,
+                    ),
+                ),
                 ("fixed_rate", models.BooleanField(default=True)),
                 ("fee_paid_by_user", models.BooleanField(blank=True, null=True)),
                 ("commission_paid_by_user", models.BooleanField(blank=True, null=True)),
-                ("currency", models.ForeignKey(on_delete=django.db.models.deletion.RESTRICT, related_name="invoices", to="core.currency")),
+                (
+                    "currency",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.RESTRICT,
+                        related_name="invoices",
+                        to="core.currency",
+                    ),
+                ),
             ],
             options={
                 "abstract": False,
@@ -619,15 +1630,66 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name="Conversion",
             fields=[
-                ("transactionrequest_ptr", models.OneToOneField(auto_created=True, on_delete=django.db.models.deletion.CASCADE, parent_link=True, primary_key=True, serialize=False, to="core.transactionrequest")),
+                (
+                    "transactionrequest_ptr",
+                    models.OneToOneField(
+                        auto_created=True,
+                        on_delete=django.db.models.deletion.CASCADE,
+                        parent_link=True,
+                        primary_key=True,
+                        serialize=False,
+                        to="core.transactionrequest",
+                    ),
+                ),
                 ("converted", models.BooleanField(default=False)),
                 ("converted_amount", models.FloatField(default=0)),
-                ("binance_withdraw_id", models.CharField(blank=True, max_length=120, null=True)),
+                (
+                    "binance_withdraw_id",
+                    models.CharField(blank=True, max_length=120, null=True),
+                ),
                 ("accepted_at", models.DateTimeField(blank=True, null=True)),
-                ("type", models.CharField(choices=[("CONVERT", "Convert"), ("MANUAL_CONVERT", "Manual Convert")], db_index=True, max_length=25)),
-                ("status", models.CharField(choices=[("APPROVING", "Approving"), ("PENDING", "Pending"), ("COMPLETED", "Completed"), ("DISAPPROVED", "Disapproved")], db_index=True, default="PENDING", max_length=25)),
-                ("destination_currency", models.ForeignKey(on_delete=django.db.models.deletion.RESTRICT, to="core.currency")),
-                ("transfer_transaction", models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.RESTRICT, related_name="conversion", to="core.transaction")),
+                (
+                    "type",
+                    models.CharField(
+                        choices=[
+                            ("CONVERT", "Convert"),
+                            ("MANUAL_CONVERT", "Manual Convert"),
+                        ],
+                        db_index=True,
+                        max_length=25,
+                    ),
+                ),
+                (
+                    "status",
+                    models.CharField(
+                        choices=[
+                            ("APPROVING", "Approving"),
+                            ("PENDING", "Pending"),
+                            ("COMPLETED", "Completed"),
+                            ("DISAPPROVED", "Disapproved"),
+                        ],
+                        db_index=True,
+                        default="PENDING",
+                        max_length=25,
+                    ),
+                ),
+                (
+                    "destination_currency",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.RESTRICT,
+                        to="core.currency",
+                    ),
+                ),
+                (
+                    "transfer_transaction",
+                    models.ForeignKey(
+                        blank=True,
+                        null=True,
+                        on_delete=django.db.models.deletion.RESTRICT,
+                        related_name="conversion",
+                        to="core.transaction",
+                    ),
+                ),
             ],
             options={
                 "abstract": False,

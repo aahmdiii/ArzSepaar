@@ -2,10 +2,16 @@ from random import (
     random,
 )
 
-from django.core.exceptions import ObjectDoesNotExist
-from typing_extensions import Self
+from django.core.exceptions import (
+    ObjectDoesNotExist,
+)
+from typing_extensions import (
+    Self,
+)
 
-from backend.srvs.gateway.core.exceptions import DustTransaction
+from backend.srvs.gateway.core.exceptions import (
+    DustTransaction,
+)
 from backend.srvs.gateway.core.management.commands._shared import (
     GenerateCommand,
 )

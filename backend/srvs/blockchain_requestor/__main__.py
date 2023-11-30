@@ -4,7 +4,9 @@ from backend.clients.blockchain import (
 from backend.clients.gateway import (
     AsyncGatewayClient,
 )
-from backend.libs.log import log
+from backend.libs.log import (
+    log,
+)
 from backend.libs.rabbit import (
     RabbitAdapter,
 )
@@ -87,11 +89,9 @@ def callback(request: Request):
                 transaction=_transaction,
             )
             new_transaction = blockchain.get_transaction(result["tx_hash"])[0]
-            new_transaction = (
-                dict(new_transaction)
-                |
-                {"conversion_id": data["conversion_id"]}
-            )
+            new_transaction = dict(new_transaction) | {
+                "conversion_id": data["conversion_id"],
+            }
 
             gateway.create_collect_and_convert_and_reclaim(
                 transaction=new_transaction,
@@ -114,9 +114,9 @@ def callback(request: Request):
             )
 
             new_transaction = blockchain.get_transaction(result["tx_hash"])[0]
-            new_transaction = (
-                dict(new_transaction) | {"payment": transaction["payment"]}
-            )
+            new_transaction = dict(new_transaction) | {
+                "payment": transaction["payment"],
+            }
             gateway.create_delegate_and_collect(
                 transaction=new_transaction,
             )
@@ -183,9 +183,9 @@ def callback(request: Request):
                 tx_hash = result["tx_hash"]
                 try:
                     new_transaction = blockchain.get_transaction(tx_hash)[0]
-                    new_transaction = (
-                        dict(new_transaction) | {"conversion_id": conversion_id}
-                    )
+                    new_transaction = dict(new_transaction) | {
+                        "conversion_id": conversion_id,
+                    }
 
                     gateway.create_conversion_transfer_and_convert(
                         transaction=new_transaction,

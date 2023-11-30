@@ -7,8 +7,12 @@ from rest_framework.fields import (
     ReadOnlyField,
     UUIDField,
 )
-from rest_framework.serializers import ModelSerializer
-from typing_extensions import Self
+from rest_framework.serializers import (
+    ModelSerializer,
+)
+from typing_extensions import (
+    Self,
+)
 
 from backend.srvs.gateway.core.exceptions import (
     CurrencyDoesNotExist,
@@ -223,7 +227,7 @@ class DonationGeneratePayment(BaseSerializer):
         validated_data["currency"] = currency
 
         amount = validated_data.pop("standard_amount")
-        validated_data["amount"] = amount * 10 ** currency.coin.decimals
+        validated_data["amount"] = amount * 10**currency.coin.decimals
 
         validated_data["type"] = Payment.Type.DONATION_PAYMENT
 
@@ -291,7 +295,7 @@ class PosGeneratePayment(BaseSerializer):
         validated_data["currency"] = currency
 
         amount = validated_data.pop("standard_amount")
-        validated_data["amount"] = amount * 10 ** currency.coin.decimals
+        validated_data["amount"] = amount * 10**currency.coin.decimals
 
         validated_data["type"] = Payment.Type.POS_PAYMENT
 
@@ -366,9 +370,7 @@ class SubscriptionCustomerGeneratePayment(BaseSerializer):
 
         validated_data["currency"] = currency
 
-        validated_data["preliminary_transaction"] = (
-            subscription_customer.subscription
-        )
+        validated_data["preliminary_transaction"] = subscription_customer.subscription
         validated_data["subscription_customer"] = subscription_customer
 
         validated_data["type"] = Payment.Type.SUBSCRIBE_PAYMENT

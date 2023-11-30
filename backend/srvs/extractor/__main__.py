@@ -1,9 +1,15 @@
 from backend.clients.blockchain import (
     BlockchainClient,
 )
-from backend.clients.gateway import AsyncGatewayClient
-from backend.libs.log import log
-from backend.libs.rabbit import RabbitAdapter
+from backend.clients.gateway import (
+    AsyncGatewayClient,
+)
+from backend.libs.log import (
+    log,
+)
+from backend.libs.rabbit import (
+    RabbitAdapter,
+)
 from backend.srvs.extractor.settings import (
     BLOCKCHAIN_API_URL,
     GATEWAY_QUEUE,
@@ -40,9 +46,7 @@ def callback(request):
                 dict(transaction) | {"time": block.time}
                 height_transaction = dict(transaction) | {"height": block.height}
                 height_transaction = height_transaction | {"time": block.time}
-                height_transaction = (
-                    height_transaction | {"payment": wallet["payment"]}
-                )
+                height_transaction = height_transaction | {"payment": wallet["payment"]}
                 async_gateway.create_deposit_and_collect_or_delegate(
                     transaction=height_transaction,
                 )

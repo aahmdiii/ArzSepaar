@@ -1,9 +1,15 @@
 import json
-from urllib.parse import urljoin
+from urllib.parse import (
+    urljoin,
+)
 
-from typing_extensions import Self
+from typing_extensions import (
+    Self,
+)
 
-from backend.libs.networks.http import BaseHttpClient
+from backend.libs.networks.http import (
+    BaseHttpClient,
+)
 
 
 class Rest(BaseHttpClient):
@@ -36,7 +42,12 @@ class Rest(BaseHttpClient):
         return f"?{query_params_str}"
 
     def _request(
-        self, *, method: str, url: str, data: dict = None, headers: dict = None,
+        self,
+        *,
+        method: str,
+        url: str,
+        data: dict = None,
+        headers: dict = None,
     ) -> dict:
         _data = None
         if data:

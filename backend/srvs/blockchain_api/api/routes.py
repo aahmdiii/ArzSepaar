@@ -1,4 +1,6 @@
-from starlette.routing import Route
+from starlette.routing import (
+    Route,
+)
 
 from backend.srvs.blockchain_api.api.endpoints import (
     get_balance,

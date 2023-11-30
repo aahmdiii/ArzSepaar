@@ -1,6 +1,10 @@
-from typing_extensions import Self
+from typing_extensions import (
+    Self,
+)
 
-from backend.libs.networks.rest import Rest
+from backend.libs.networks.rest import (
+    Rest,
+)
 
 
 class PriceNotFoundError(Exception):
@@ -22,7 +26,7 @@ class CoinMarketCapAdapter:
 
     def get_currency_price(self: Self, currency: str) -> int:
         if currency == "USDT":
-            return 1 * (10 ** self.price_decimals)
+            return 1 * (10**self.price_decimals)
 
         currency_with_price = self.rest.get(
             url="/v2/tools/price-conversion",
@@ -42,4 +46,4 @@ class CoinMarketCapAdapter:
         if not price_:
             raise PriceNotFoundError("Price not found")
 
-        return int(price_ * (10 ** self.price_decimals))
+        return int(price_ * (10**self.price_decimals))

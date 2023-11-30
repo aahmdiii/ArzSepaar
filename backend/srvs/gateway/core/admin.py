@@ -1,14 +1,35 @@
-from django.contrib import admin, messages
-from django.contrib.admin import DateFieldListFilter
-from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
-from django.db import IntegrityError
-from django.db.models import QuerySet
-from django.http import HttpResponseRedirect
-from django.shortcuts import render
-from django.utils.html import format_html
-from typing_extensions import Self
+from django.contrib import (
+    admin,
+    messages,
+)
+from django.contrib.admin import (
+    DateFieldListFilter,
+)
+from django.contrib.auth.admin import (
+    UserAdmin as BaseUserAdmin,
+)
+from django.db import (
+    IntegrityError,
+)
+from django.db.models import (
+    QuerySet,
+)
+from django.http import (
+    HttpResponseRedirect,
+)
+from django.shortcuts import (
+    render,
+)
+from django.utils.html import (
+    format_html,
+)
+from typing_extensions import (
+    Self,
+)
 
-from backend.clients.binance import BinanceConnectionError
+from backend.clients.binance import (
+    BinanceConnectionError,
+)
 from backend.srvs.gateway.core.exceptions import (
     AlreadyApproved,
     DuplicateInternalTransaction,
@@ -96,9 +117,7 @@ class ReferralLinkAdmin(admin.ModelAdmin):
         if not obj.shop:
             return None
         return format_html(
-            f'<a href="/admin/core/shop/{obj.shop.id}/">'
-            f'{obj.shop.name}'
-            f'</a>',
+            f'<a href="/admin/core/shop/{obj.shop.id}/">' f"{obj.shop.name}" f"</a>",
         )
 
     creator.allow_tags = True
@@ -245,8 +264,8 @@ class PaymentAdmin(admin.ModelAdmin):
 
         return format_html(
             f'<a href="/admin/core/transaction/{obj.transaction_deposit.pk}/">'
-            f'{obj.transaction_deposit}'
-            f'</a>',
+            f"{obj.transaction_deposit}"
+            f"</a>",
         )
 
     deposit_link.short_description = "Deposit"
@@ -257,8 +276,8 @@ class PaymentAdmin(admin.ModelAdmin):
 
         return format_html(
             f'<a href="/admin/core/transaction/{obj.transaction_collect.pk}/">'
-            f'{obj.transaction_collect}'
-            f'</a>',
+            f"{obj.transaction_collect}"
+            f"</a>",
         )
 
     collect_link.short_description = "Collect"
@@ -269,8 +288,8 @@ class PaymentAdmin(admin.ModelAdmin):
 
         return format_html(
             f'<a href="/admin/core/transaction/{obj.transaction_delegate.pk}/">'
-            f'{obj.transaction_delegate}'
-            f'</a>',
+            f"{obj.transaction_delegate}"
+            f"</a>",
         )
 
     delegate_link.short_description = "Delegate"
@@ -281,8 +300,8 @@ class PaymentAdmin(admin.ModelAdmin):
 
         return format_html(
             f'<a href="/admin/core/transaction/{obj.transaction_reclaim.pk}/">'
-            f'{obj.transaction_reclaim}'
-            f'</a>',
+            f"{obj.transaction_reclaim}"
+            f"</a>",
         )
 
     reclaim_link.short_description = "Reclaim"
@@ -292,8 +311,8 @@ class PaymentAdmin(admin.ModelAdmin):
             return format_html(
                 f'<a href="/core/invoice/'
                 f'{obj.preliminary_transaction.invoice.pk}/">'
-                f'{obj.preliminary_transaction.invoice}'
-                f'</a>',
+                f"{obj.preliminary_transaction.invoice}"
+                f"</a>",
             )
         return None
 
@@ -303,8 +322,8 @@ class PaymentAdmin(admin.ModelAdmin):
         return format_html(
             f'<a href="{obj.currency.network.explorer_url}'
             f'/{obj.wallet.address}/">'
-            f'{obj.wallet.address}'
-            f'</a>',
+            f"{obj.wallet.address}"
+            f"</a>",
         )
 
     explorer_link.short_description = "Address"
@@ -421,7 +440,6 @@ class ConversionAdmin(admin.ModelAdmin):
         "fee",
         "approved_at",
         "status",
-
     )
     list_filter = ("currency", ("created_at", DateFieldListFilter), "status")
     search_fields = ("id",)
@@ -550,8 +568,8 @@ class WithdrawalAdmin(admin.ModelAdmin):
         transaction = obj.transactions.first()
         return format_html(
             f'<a href="/admin/core/transaction/{transaction.pk}/">'
-            f'{transaction}'
-            f'</a>',
+            f"{transaction}"
+            f"</a>",
         )
 
     transaction_link.short_description = "Transaction"
@@ -707,8 +725,8 @@ class NetworkAdmin(admin.ModelAdmin):
                 )
                 self.message_user(
                     request,
-                    f"Withdraw to Bank Request for "
-                    f"[{network.name}] Submitted")
+                    f"Withdraw to Bank Request for " f"[{network.name}] Submitted",
+                )
                 return HttpResponseRedirect(request.get_full_path())
             except Exception as e:
                 messages.error(request, str(e))
@@ -732,8 +750,8 @@ class NetworkAdmin(admin.ModelAdmin):
                 network.generate_wallet(int(request.POST["count"]))
                 self.message_user(
                     request,
-                    f"{request.POST['count']}"
-                    f" Wallets generated")
+                    f"{request.POST['count']}" f" Wallets generated",
+                )
                 return HttpResponseRedirect(request.get_full_path())
             except Exception as e:
                 messages.error(request, str(e))
@@ -771,15 +789,15 @@ class TransactionAdmin(admin.ModelAdmin):
             return format_html(
                 f'<a href="/admin/core/payment/'
                 f'{obj.transaction_request.payment.pk}/">'
-                f'{obj.transaction_request.payment.pk}'
-                f'</a>',
+                f"{obj.transaction_request.payment.pk}"
+                f"</a>",
             )
         if hasattr(obj.transaction_request, "withdrawal"):
             return format_html(
                 f'<a href="/admin/core/withdrawal/'
                 f'{obj.transaction_request.withdrawal.pk}/">'
-                f'{obj.transaction_request.withdrawal.pk}'
-                f'</a>',
+                f"{obj.transaction_request.withdrawal.pk}"
+                f"</a>",
             )
         return None
 
@@ -846,15 +864,15 @@ class InternalTransactionAdmin(admin.ModelAdmin):
                 return format_html(
                     f'<a href="/core/payment/'
                     f'{obj.transaction_request.payment.pk}/">'
-                    f'{obj.transaction_request.payment.pk}'
-                    f'</a>',
+                    f"{obj.transaction_request.payment.pk}"
+                    f"</a>",
                 )
             if hasattr(obj.transaction_request, "conversion"):
                 return format_html(
                     f'<a href="/core/conversion/'
                     f'{obj.transaction_request.conversion.pk}/">'
-                    f'{obj.transaction_request.conversion.pk}'
-                    f'</a>',
+                    f"{obj.transaction_request.conversion.pk}"
+                    f"</a>",
                 )
         return None
 

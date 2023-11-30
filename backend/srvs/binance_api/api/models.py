@@ -1,6 +1,10 @@
-from typing import Literal
+from typing import (
+    Literal,
+)
 
-from backend.libs.rest.validators import PydanticValidator
+from backend.libs.rest.validators import (
+    PydanticValidator,
+)
 
 
 class PriceValidator(PydanticValidator):

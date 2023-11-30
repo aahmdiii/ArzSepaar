@@ -1,5 +1,9 @@
-from django.core.management import BaseCommand
-from typing_extensions import Self
+from django.core.management import (
+    BaseCommand,
+)
+from typing_extensions import (
+    Self,
+)
 
 from backend.srvs.gateway.core.models import (
     Network,

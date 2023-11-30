@@ -1,14 +1,34 @@
-from typing_extensions import Self
-from xrpl.asyncio.account import get_next_valid_seq_number
-from xrpl.asyncio.clients import AsyncJsonRpcClient
-from xrpl.asyncio.ledger import get_fee, get_latest_validated_ledger_sequence
+from typing_extensions import (
+    Self,
+)
+from xrpl.asyncio.account import (
+    get_next_valid_seq_number,
+)
+from xrpl.asyncio.clients import (
+    AsyncJsonRpcClient,
+)
+from xrpl.asyncio.ledger import (
+    get_fee,
+    get_latest_validated_ledger_sequence,
+)
 from xrpl.asyncio.transaction import (
     submit_and_wait,
 )
-from xrpl.asyncio.wallet import generate_faucet_wallet
-from xrpl.models import AccountInfo, AccountTx, Payment, Tx
-from xrpl.models.requests import Ledger
-from xrpl.wallet import Wallet as XRPWallet
+from xrpl.asyncio.wallet import (
+    generate_faucet_wallet,
+)
+from xrpl.models import (
+    AccountInfo,
+    AccountTx,
+    Payment,
+    Tx,
+)
+from xrpl.models.requests import (
+    Ledger,
+)
+from xrpl.wallet import (
+    Wallet as XRPWallet,
+)
 
 from backend.types import (
     Block,
@@ -84,10 +104,11 @@ class XRPAdapter(BlockchainAdapterInterface):
             self.asyncRPC,
         )
         wallet.sequence = await get_next_valid_seq_number(
-            wallet.classic_address, self.asyncRPC,
+            wallet.classic_address,
+            self.asyncRPC,
         )
         fee = await get_fee(self.asyncRPC)
-        left = 10 ** 7
+        left = 10**7
         if balance < (amount + left + int(fee)):
             amount = amount - (left + int(fee))
         if amount < 0:
@@ -129,7 +150,7 @@ class XRPAdapter(BlockchainAdapterInterface):
 
     async def get_fee(self: Self, token: str = None) -> int:
         fee = await get_fee(self.asyncRPC)
-        return int(fee) + 10 ** 7
+        return int(fee) + 10**7
 
     async def get_transactions(
         self: Self,

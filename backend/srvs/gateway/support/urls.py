@@ -1,7 +1,13 @@
-from rest_framework.routers import BaseRouter
-from rest_framework_nested import routers
+from rest_framework.routers import (
+    BaseRouter,
+)
+from rest_framework_nested import (
+    routers,
+)
 
-from backend.srvs.gateway import settings
+from backend.srvs.gateway import (
+    settings,
+)
 from backend.srvs.gateway.support.views import (
     ConversionViewSet,
     CurrencyViewSet,
@@ -24,10 +30,7 @@ from backend.srvs.gateway.support.views import (
 
 support_router: BaseRouter
 
-if settings.DEBUG:
-    support_router = routers.DefaultRouter()
-else:
-    support_router = routers.SimpleRouter()
+support_router = routers.DefaultRouter() if settings.DEBUG else routers.SimpleRouter()
 
 support_router.register(
     r"users",

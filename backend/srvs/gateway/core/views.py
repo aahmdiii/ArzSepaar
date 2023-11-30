@@ -1,9 +1,21 @@
-from django.shortcuts import get_object_or_404
-from django_filters.rest_framework import DjangoFilterBackend
-from rest_framework import status
-from rest_framework.decorators import action
-from rest_framework.request import Request
-from rest_framework.response import Response
+from django.shortcuts import (
+    get_object_or_404,
+)
+from django_filters.rest_framework import (
+    DjangoFilterBackend,
+)
+from rest_framework import (
+    status,
+)
+from rest_framework.decorators import (
+    action,
+)
+from rest_framework.request import (
+    Request,
+)
+from rest_framework.response import (
+    Response,
+)
 from rest_framework.status import (
     HTTP_204_NO_CONTENT,
 )
@@ -11,9 +23,13 @@ from rest_framework.viewsets import (
     GenericViewSet,
     ModelViewSet,
 )
-from typing_extensions import Self
+from typing_extensions import (
+    Self,
+)
 
-from backend.libs.coinmarketcap import CoinMarketCapAdapter
+from backend.libs.coinmarketcap import (
+    CoinMarketCapAdapter,
+)
 from backend.libs.rabbit import (
     RabbitAdapter,
 )
@@ -348,7 +364,6 @@ class ConversionViewSet(ModelViewSet):
             time=validated_data["time"],
             network=validated_data["network"],
             fee=validated_data["fee"],
-
         )
         return Response(status=status.HTTP_204_NO_CONTENT)
 
@@ -376,7 +391,6 @@ class ConversionViewSet(ModelViewSet):
             hash_=validated_data["hash"],
             time=validated_data["time"],
             fee=validated_data["fee"],
-
         )
         result_serializer = CreateConversionTransferSerializer(
             instance=transaction,
@@ -492,5 +506,6 @@ class UsersViewSet(GenericViewSet):
 class HookViewSet(ModelViewSet):
     queryset = Hook.objects.all()
     serializer_class = HookSerializer
+
 
 # endregion

@@ -1,6 +1,13 @@
-from allauth.account.views import PasswordChangeView
-from django.urls import path, reverse_lazy
-from django.views.generic import TemplateView
+from allauth.account.views import (
+    PasswordChangeView,
+)
+from django.urls import (
+    path,
+    reverse_lazy,
+)
+from django.views.generic import (
+    TemplateView,
+)
 
 from backend.srvs.gateway.auth.views import (
     SignUpView,

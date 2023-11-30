@@ -1,8 +1,16 @@
-from typing_extensions import Self
+from typing_extensions import (
+    Self,
+)
 
-from backend.libs.networks.http import HTTPError
-from backend.libs.networks.rest import Rest
-from backend.libs.rabbit import RabbitAdapter
+from backend.libs.networks.http import (
+    HTTPError,
+)
+from backend.libs.networks.rest import (
+    Rest,
+)
+from backend.libs.rabbit import (
+    RabbitAdapter,
+)
 from backend.types import (
     BankTransaction,
     Block,

@@ -1,8 +1,17 @@
-from binance.error import ClientError, ServerError
-from starlette.requests import Request
-from starlette.responses import JSONResponse
+from binance.error import (
+    ClientError,
+    ServerError,
+)
+from starlette.requests import (
+    Request,
+)
+from starlette.responses import (
+    JSONResponse,
+)
 
-from backend.libs.rest.errors import pydantic_validation_handlers
+from backend.libs.rest.errors import (
+    pydantic_validation_handlers,
+)
 
 
 async def internal_error(request: Request, exc: Exception):
@@ -22,8 +31,7 @@ async def binance_server_error(request: Request, exc: ServerError):
 async def binance_client_error(request: Request, exc: ClientError):
     if exc.error_code == -1013:
         return JSONResponse(
-            {
-                "message": "order value is lower than minimum permitted value"},
+            {"message": "order value is lower than minimum permitted value"},
             status_code=400,
         )
     elif exc.error_code == -4026:
