@@ -1,5 +1,6 @@
 import {ReactNode} from 'react';
 import {BoxProps} from '@mui/material/Box';
+import {LogoSidebar} from '../style/styled';
 
 export interface INavItem {
   path: string,

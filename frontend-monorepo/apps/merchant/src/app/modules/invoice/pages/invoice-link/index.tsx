@@ -63,7 +63,6 @@ const InvoiceLink: FC = () => {
     order_description: null,
     order_id: null,
     reference: '',
-    standard_amount: '',
   });
   const [invoiceList, setInvoiceList] = useState<IInvoiceListDto[]>([]);
   const [pagePaginationCurrent, setPagePaginationCurrent] = useState(1);

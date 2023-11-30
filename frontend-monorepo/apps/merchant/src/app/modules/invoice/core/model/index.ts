@@ -12,7 +12,6 @@ export interface IInvoiceListDto {
   order_description: null | string;
   order_id: string | null;
   reference: string;
-  standard_amount: string;
 
   [key: string]: string | null | boolean;
 }

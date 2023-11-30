@@ -21,7 +21,7 @@ const DrawerInvoiceLink: FC<IDrawerInvoiceLink> = ({
   const showItemsModal = (item: any, title: string) => {
     if (title === 'created_at' || title === 'modified_at') {
       return moment(item[title] as string).format('DD MMM YYYY hh:mm a');
-    } else if (title === 'standard_amount') {
+    } else if (title === 'amount') {
       return item[title] + ` (${item.currency})`;
     } else {
       return item[title]?.toString();

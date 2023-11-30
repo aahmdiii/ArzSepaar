@@ -7,7 +7,7 @@ import ArrowRight from '@new-zion/assets/svg/chevron-double-right.svg';
 import { HeaderMenu } from './HeaderMenu';
 import IconClose from '@new-zion/assets/svg/close-menu.svg';
 import { UserShopSelect } from './UserShopSelect';
-import {LogoSidebar, SidebarContent} from './core/style/styled';
+import {LogoSidebar, ScrollbarStyle, SidebarContent} from './core/style/styled';
 import { LanguageMenu } from './LanguageMenu';
 import LogoutIcon from '@new-zion/assets/svg/logout-outline.svg';
 import SidebarMenuItem from './SidebarMenuItem';
@@ -59,12 +59,9 @@ const Sidebar: FC<ISidebar> = ({
         isMiniSidebar={isMiniSidebar}
         isOpenSidebar={isOpenSidebar}
       >
-        <Box
-          paddingTop={0}
+        <ScrollbarStyle
           paddingLeft={3}
-          paddingRight={0}
-          maxHeight={isTopScroll ? '440px' : '100%'}
-          sx={{ overflowX: 'hidden' }}
+          isTopScroll={isTopScroll}
         >
           <LogoSidebar isTopScroll={true}>
             <Box display="flex" justifyContent="space-between" width='100%'>
@@ -85,7 +82,7 @@ const Sidebar: FC<ISidebar> = ({
           <Box paddingTop={isTopScroll ? 7 : 0}>
             <SidebarMenuItem menuItem={sidebarTop} />
           </Box>
-        </Box>
+        </ScrollbarStyle>
         <Box>
           {sidebarBottom && (
             <Box paddingLeft={3} paddingRight={0}>
@@ -120,9 +117,15 @@ const Sidebar: FC<ISidebar> = ({
             >
               <Box>
                 {isMiniSidebar ? (
-                  <SvgIcon sx={{ mb: 1 }}>
-                    <LogoutIcon />
-                  </SvgIcon>
+                  <Link
+                    underline="none"
+                    href="https://dev-zion-auth.devastation.ru/logout/"
+                    color="tertiary.100"
+                  >
+                    <SvgIcon sx={{ mb: 1 }}>
+                      <LogoutIcon />
+                    </SvgIcon>
+                  </Link>
                 ) : (
                   <Link
                     underline="none"

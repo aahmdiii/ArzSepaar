@@ -114,10 +114,9 @@ export const listTabsItem: IListTabsItem[] = [
 
 export const fieldOrder = [
   'reference',
-  'id',
   'order_id',
   'order_description',
-  'standard_amount',
+  'amount',
   'created_at',
   'modified_at',
   'fixed_rate',
@@ -126,8 +125,7 @@ export const fieldOrder = [
 ];
 
 export const titles: ITitles = {
-  id: 'Payment Id',
-  standard_amount: 'Original Price',
+  amount: 'Amount',
   created_at: 'Created At',
   modified_at: 'Updated At',
   fixed_rate: 'Fixed Rate',
@@ -135,7 +133,7 @@ export const titles: ITitles = {
   commission_paid_by_user: 'Commission Paid User',
   order_id: 'Order id',
   order_description: 'Order Descriptions',
-  reference: 'Invoice Reference',
+  reference: 'Reference',
 };
 
 export const excelTemplate = [
