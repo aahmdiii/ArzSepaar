@@ -14,6 +14,7 @@ from bitcoinlib.wallets import (  # type: ignore
 )
 from typing_extensions import Self
 
+from backend.libs.log import log
 from backend.libs.networks.http import HTTPError
 from backend.libs.networks.jsonrpc import JsonRpc
 from backend.libs.networks.rest import Rest
@@ -148,7 +149,7 @@ class BitcoinAdapter(BlockchainAdapterInterface):
                     tx_obj = BitcoinTransaction.parse(tx["hex"])
                     txs.append(tx_obj)
                 except Exception as e:
-                    print(e)
+                    log.error(e)
 
         _transactions = []
         for transaction in txs:

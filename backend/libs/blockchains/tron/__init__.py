@@ -46,10 +46,8 @@ class TronAdapter(BlockchainAdapterInterface):
 
     async def gen_wallet(self: Self):
         private_key = PrivateKey.random()
-        print("Private key is ", private_key)
 
         account = private_key.public_key.to_base58check_address()
-        print("Account address is ", account)
 
         wallet = Wallet()
         wallet.private_key = str(private_key)
