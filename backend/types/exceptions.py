@@ -6,6 +6,14 @@ class BlockNotFoundError(Exception):
     pass
 
 
+class UnsupportedTokenError(Exception):
+    pass
+
+
+class PriceNotFoundError(Exception):
+    pass
+
+
 class InsufficientBalanceError(Exception):
     pass
 

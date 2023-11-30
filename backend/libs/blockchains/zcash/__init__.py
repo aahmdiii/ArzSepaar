@@ -99,11 +99,11 @@ class ZcashAdapter(BlockchainAdapterInterface):
     async def send_tx(
         self: Self,
         *,
-        priv_key,
-        sender,
-        receiver,
-        amount,
-        currency=None,
+        priv_key: str,
+        sender: str,
+        receiver: str,
+        amount: int,
+        currency: str = None,
         memo: int = None,
     ) -> str:
         utxos = self._rest_get(f"v2/utxo/{sender}")
@@ -124,21 +124,20 @@ class ZcashAdapter(BlockchainAdapterInterface):
 
         return result["result"]
 
-    def _rest_get(self: Self, url: str):
+    def _rest_get(self: Self, url: str) -> dict:
         try:
             resp = self._rest.get(url=url)
         except HTTPError as e:
             if "height out of range" in e.strerror:
                 raise BlockNotFoundError("block not found") from e
-            else:
-                raise NetworkError(f"{e.errno}: {e.strerror}") from e
+            raise NetworkError(f"{e.errno}: {e.strerror}") from e
 
         if "message" in resp:
             raise NowNodesError(resp["message"])
 
         return resp
 
-    def _rpc_get(self: Self, method: str, params: list):
+    def _rpc_get(self: Self, method: str, params: list) -> dict:
         try:
             resp = self._rpc.call(
                 method=method,
@@ -147,8 +146,7 @@ class ZcashAdapter(BlockchainAdapterInterface):
         except HTTPError as e:
             if "height out of range" in e.strerror:
                 raise BlockNotFoundError("block not found") from e
-            else:
-                raise NetworkError(f"{e.errno}: {e.strerror}") from e
+            raise NetworkError(f"{e.errno}: {e.strerror}") from e
 
         if "message" in resp:
             raise NowNodesError(resp["message"])

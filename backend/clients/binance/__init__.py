@@ -6,12 +6,20 @@ from backend.libs.networks.rest import Rest
 from backend.libs.rabbit import RabbitAdapter
 
 
+class TransactionNotFoundError(Exception):
+    pass
+
+
 class BinanceConnectionError(Exception):
     pass
 
 
 class BinanceClient:
-    def __init__(self: Self, binance_api_url: str, price_decimals=10) -> None:
+    def __init__(
+            self: Self,
+            binance_api_url: str,
+            price_decimals: int = 10,
+    ) -> None:
         self.rest = Rest(base_url=binance_api_url)
         self.price_decimals = price_decimals
 
@@ -72,12 +80,12 @@ class BinanceClient:
     def get_withdraw_details(
         self: Self,
         withdraw_order_id: str,
-    ):
+    ) -> dict:
         url = f"/withdraw/{withdraw_order_id}/"
         try:
             result = self.rest.get(url=url)
             if "txId" not in result:
-                raise ValueError("Transaction Not Found")
+                raise TransactionNotFoundError("Transaction Not Found")
         except (ConnectionError, HTTPError) as e:
             raise BinanceConnectionError from e
         return result
@@ -235,7 +243,7 @@ class AsyncBinanceClient:
             },
         )
 
-    def verify_withdraw(self: Self, withdraw_order_id: str):
+    def verify_withdraw(self: Self, withdraw_order_id: str) -> None:
         payload = {
             "withdraw_order_id": withdraw_order_id,
         }
@@ -250,7 +258,7 @@ class AsyncBinanceClient:
         self: Self,
         bank_deposit_id: str,
         withdraw_order_id: str,
-    ):
+    ) -> None:
         payload = {
             "withdraw_order_id": withdraw_order_id,
             "bank_deposit_id": bank_deposit_id,

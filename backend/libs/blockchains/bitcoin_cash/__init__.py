@@ -35,7 +35,7 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
     network: Literal["main", "test"] | None
 
     def __init__(
-        self,
+        self: Self,
         api_key: str,
         witness_type: Literal["segwit", "p2sh-segwit"] = None,
         network: Literal["main", "test"] = "main",
@@ -97,11 +97,11 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
     async def send_tx(
         self: Self,
         *,
-        priv_key,
-        sender,
-        receiver,
-        amount,
-        currency=None,
+        priv_key: str,
+        sender: str,
+        receiver: str,
+        amount: int,
+        currency: str = None,
         memo: int = None,
     ) -> str:
         utxos = self._rest_get(f"v2/utxo/{sender}")
@@ -122,21 +122,20 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
 
         return result["result"]
 
-    def _rest_get(self: Self, url: str):
+    def _rest_get(self: Self, url: str) -> dict:
         try:
             resp = self._rest.get(url=url)
         except HTTPError as e:
             if "Block not found" in e.strerror:
                 raise BlockNotFoundError("block not found") from e
-            else:
-                raise NetworkError(f"{e.errno}: {e.strerror}") from e
+            raise NetworkError(f"{e.errno}: {e.strerror}") from e
 
         if "message" in resp:
             raise NowNodesError(resp["message"])
 
         return resp
 
-    def _rpc_get(self: Self, method: str, params: list):
+    def _rpc_get(self: Self, method: str, params: list) -> dict:
         try:
             resp = self._rpc.call(
                 method=method,
@@ -180,18 +179,16 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
 
         fee = 9
         if balance != amount:
-            transaction = ki.create_transaction(
+            return ki.create_transaction(
                 outputs=[(receiver, amount / 100000000, "bch")],
                 fee=fee,
                 leftover=sender,
                 unspents=unspents,
             )
         else:
-            transaction = ki.create_transaction(
+            return ki.create_transaction(
                 outputs=[], fee=fee, leftover=receiver, unspents=unspents,
             )
-
-        return transaction
 
     @staticmethod
     def _parse_transaction(transaction: dict) -> list[HashedTransaction] | None:

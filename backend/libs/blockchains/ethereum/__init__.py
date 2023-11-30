@@ -1,19 +1,22 @@
 import json
 import math
+from typing import TYPE_CHECKING
 
 from eth_abi.abi import decode
-from eth_account.datastructures import SignedTransaction
 from eth_account.signers.local import LocalAccount
-from eth_typing import ChecksumAddress, HexStr
-from hexbytes import HexBytes
 from requests import HTTPError as RequestsHttpError
 from typing_extensions import Self
 from web3 import Web3
-from web3.contract import Contract
-from web3.contract.contract import ContractFunction
 from web3.exceptions import BlockNotFound, InvalidTransaction
 from web3.middleware import geth_poa_middleware
 from web3.types import TxData, Wei
+
+if TYPE_CHECKING:
+    from eth_account.datastructures import SignedTransaction
+    from eth_typing import ChecksumAddress, HexStr
+    from hexbytes import HexBytes
+    from web3.contract import Contract
+    from web3.contract.contract import ContractFunction
 
 from backend.libs.networks.http import HTTPError
 from backend.libs.networks.rest import Rest
@@ -114,8 +117,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
         return wallet
 
     async def get_height(self: Self) -> int:
-        block_number = self.w3.eth.block_number
-        return block_number
+        return self.w3.eth.block_number
 
     async def get_block(self: Self, *, height: int = None) -> BlockTransaction:
         try:
@@ -131,15 +133,14 @@ class EthereumAdapter(BlockchainAdapterInterface):
                 if not tx:
                     continue
                 transactions.append(tx)
-
+        except BlockNotFound as e:
+            raise BlockNotFoundError("block not found") from e
+        else:
             block = BlockTransaction()
             block.height = raw_block["number"]
             block.time = block_timestamp
             block.transactions = transactions
-
             return block
-        except BlockNotFound as e:
-            raise BlockNotFoundError("block not found") from e
 
     async def send_tx(
         self: Self,
@@ -331,30 +332,29 @@ class EthereumAdapter(BlockchainAdapterInterface):
             "0xe61E5a84b8BD05740A635eB069597880E6533868",
             1_000_000,
         )
-        gas = transfer_func.estimate_gas(
+        return transfer_func.estimate_gas(
             {
                 "nonce": 0,
                 "from": self.fee_wallet,
                 "chainId": self.chain_id,
             },
         )
-        return gas
 
     def get_base_fee_per_gas(self: Self) -> int:
         fee_history = self.w3.eth.fee_history(
             4,
             "latest",
         )
-        base_fee_per_gas = int(fee_history["baseFeePerGas"][0])
-        return base_fee_per_gas
+        return int(fee_history["baseFeePerGas"][0])
 
     async def get_balance(self: Self, address: str) -> int:
         try:
             address = Web3.to_checksum_address(address)
             balance = self.w3.eth.get_balance(address)
-            return balance
         except ValueError as e:
             raise InvalidAddress("invalid address") from e
+        else:
+            return balance
 
     async def get_transactions(
         self: Self,
@@ -372,7 +372,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
             transactions.append(tx)
         return transactions
 
-    def _rest_get(self: Self, url: str):
+    def _rest_get(self: Self, url: str) -> dict:
         try:
             resp = self._rest.get(url=url)
         except HTTPError as e:
@@ -416,7 +416,8 @@ class EthereumAdapter(BlockchainAdapterInterface):
         # first 10 characters are the method ID, but we only need arguments
         args = data[10:]
 
-        # if address start with 41, we have to remove it to prevent padding error
+        # if address start with 41, we have to remove it to prevent
+        # padding error
         if args[22:24] == "41":
             args = args.replace("41", "00", 1)
 
@@ -449,8 +450,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
 
         raw_block = self.w3.eth.get_block(height, full_transactions=True)
 
-        block = Block(
+        return Block(
             height=raw_block["number"],
             time=raw_block["timestamp"],
         )
-        return block

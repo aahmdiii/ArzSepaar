@@ -1,4 +1,7 @@
-from datetime import datetime
+from datetime import (
+    datetime,
+    timezone,
+)
 from enum import Enum
 
 import pytz
@@ -18,7 +21,7 @@ from backend.types import (
 )
 
 
-class InvoiceNotFound(Exception):
+class InvoiceNotFoundError(Exception):
     pass
 
 
@@ -37,7 +40,7 @@ class GatewayClient:
     _networks = {}
 
     @property
-    def currencies(self: Self):
+    def currencies(self: Self) -> dict:
         if self._currencies:
             return self._currencies
 
@@ -48,7 +51,7 @@ class GatewayClient:
         return self._currencies
 
     @property
-    def networks(self: Self):
+    def networks(self: Self) -> dict:
         if self._networks:
             return self._networks
 
@@ -61,7 +64,7 @@ class GatewayClient:
     def __init__(self: Self, api_url: str) -> None:
         self.rest = Rest(base_url=api_url)
 
-    def get_currencies(self) -> list:
+    def get_currencies(self: Self) -> list:
         url = "currencies/?limit=1000"
         resp = self.rest.get(url=url)
 
@@ -89,7 +92,10 @@ class GatewayClient:
         fee = transaction.get("fee")
         payment = transaction.get("payment")
         currency_id = self.currencies[currency_name]
-        block_date = str(datetime.fromtimestamp(transaction["time"]))
+        block_date = str(datetime.fromtimestamp(
+            transaction["time"],
+            tz=timezone.utc,
+        ))
         data = {
             "transaction_hash": transaction["hash"],
             "sender": transaction["sender"],
@@ -102,12 +108,10 @@ class GatewayClient:
             "fee": fee,
             "payment": payment,
         }
-        new_transactions = self.rest.post(
+        return self.rest.post(
             url="transactions/",
             data=data,
         )
-
-        return new_transactions
 
     def _create_block(
         self: Self,
@@ -121,12 +125,10 @@ class GatewayClient:
             "date": block_date,
             "network": network_id,
         }
-        new_block = self.rest.post(
+        return self.rest.post(
             url="blocks/",
             data=data,
         )
-
-        return new_block
 
     def create_deposit(self: Self, transaction: HeightTransaction) -> dict:
         return self._create_transaction(
@@ -141,13 +143,12 @@ class GatewayClient:
         return self.rest.post(url=f"payments/{payment_id}/collect/")
 
     def convert(self: Self, conversion_id: str, transfer_id: str) -> dict:
-        result = self.rest.post(
+        return self.rest.post(
             url=f"conversions/{conversion_id}/convert/",
             data={
                 "transfer_id": transfer_id,
             },
         )
-        return result
 
     def reclaim(self: Self, payment_id: str) -> dict:
         return self.rest.post(url=f"payments/{payment_id}/reclaim/")
@@ -159,12 +160,11 @@ class GatewayClient:
         )
 
     def create_conversion_transfer(self: Self, transaction: dict) -> dict:
-        new_transaction = self.rest.post(
+        return self.rest.post(
             url=f"conversions/{transaction['conversion_id']}/"
                 "create-conversion-transfer/",
             data=transaction,
         )
-        return new_transaction
 
     def create_delegate(self: Self, transaction: TimedTransaction) -> dict:
         return self._create_transaction(
@@ -179,14 +179,13 @@ class GatewayClient:
         )
 
     def create_binance_withdraw(self: Self, transaction: dict) -> dict:
-        new_transaction = self.rest.post(
+        return self.rest.post(
             url=f"conversions/{transaction['conversion_id']}/"
                 "create-binance-withdraw/",
             data=transaction,
         )
-        return new_transaction
 
-    def update_converted(self: Self, payload):
+    def update_converted(self: Self, payload: dict) -> None:
         self.rest.post(
             url=f"conversions/{payload['conversion_id']}/"
                 "update-converted/",
@@ -195,7 +194,10 @@ class GatewayClient:
             },
         )
 
-    def update_binance_withdraw_id_and_verify(self: Self, payload):
+    def update_binance_withdraw_id_and_verify(
+            self: Self,
+            payload: dict,
+    ) -> None:
         self.rest.post(
             url=f"conversions/{payload['conversion_id']}/"
                 "update-binance-withdraw-id-and-verify/",
@@ -218,10 +220,11 @@ class GatewayClient:
         data = {
             "external_reference": external_reference,
             "transaction_hash": transaction_hash,
-            "delivered_at": datetime.now().strftime("YYYY-MM-DDThh:mm:00"),
+            "delivered_at": datetime.now(
+                tz=timezone.utc,
+            ).strftime("YYYY-MM-DDThh:mm:00"),
         }
-        result = self.rest.post(url=url, data=data)
-        return result
+        return self.rest.post(url=url, data=data)
 
     def update_expired_payments(self: Self) -> None:
         url = "payments/update-expired-date/"
@@ -265,39 +268,38 @@ class GatewayClient:
         bank_deposit_id: str,
         transaction: dict,
     ) -> dict:
-        new_transaction = self.rest.post(
+        return self.rest.post(
             url=f"bank-deposits/{bank_deposit_id}/create-transaction/",
             data=transaction,
         )
-        return new_transaction
 
     def update_withdrawal_tx_hash(
         self: Self,
         *,
         withdrawal_id: str,
         transaction_hash: str,
-    ):
+    ) -> None:
         url = f"withdrawals/{withdrawal_id}/update-withdrawal-tx-hash/"
         data = {"transaction_hash": transaction_hash}
         self.rest.post(url=url, data=data)
 
-    def mark_withdrawal_failed(self, *, withdrawal_id: str):
+    def mark_withdrawal_failed(self: Self, *, withdrawal_id: str) -> None:
         url = f"withdrawals/{withdrawal_id}/mark-withdrawal-failed/"
         self.rest.post(url=url, data={})
 
-    def binance_withdraw(self: Self, conversion_id):
+    def binance_withdraw(self: Self, conversion_id: str) -> dict:
         return self.rest.post(
             url=f"conversions/{conversion_id}/binance-withdraw/",
         )
 
-    def mark_conversion_failed(self, *, conversion_id: str):
+    def mark_conversion_failed(self, *, conversion_id: str) -> None:
         url = f"conversions/{conversion_id}/mark-conversion-failed/"
         self.rest.post(url=url, data={})
 
-    def update_kyc_state(self: Self, details):
+    def update_kyc_state(self: Self, details: dict) -> None:
         self.rest.post(url="users/update-kyc-state/", data=details)
 
-    def create_hook(self: Self, details):
+    def create_hook(self: Self, details: dict) -> None:
         self.rest.post(url="hooks/", data=details)
 
 
@@ -408,7 +410,7 @@ class AsyncGatewayClient:
             },
         )
 
-    def mark_withdrawal_failed(self, details: dict):
+    def mark_withdrawal_failed(self: Self, details: dict) -> None:
         self.rabbit.publish(
             {
                 "function": "mark_withdrawal_failed",
@@ -435,7 +437,7 @@ class AsyncGatewayClient:
         self: Self,
         binance_withdraw_id: str,
         conversion_id: str,
-    ):
+    ) -> None:
         self.rabbit.publish(
             {
                 "function": "update_conversion_binance_"
@@ -447,7 +449,7 @@ class AsyncGatewayClient:
             },
         )
 
-    def create_binance_withdraw(self: Self, transaction):
+    def create_binance_withdraw(self: Self, transaction: dict) -> None:
         self.rabbit.publish(
             {
                 "function": "create_binance_withdraw",
@@ -463,7 +465,10 @@ class AsyncGatewayClient:
             },
         )
 
-    def create_bank_deposit_withdraw_transaction(self: Self, transaction):
+    def create_bank_deposit_withdraw_transaction(
+            self: Self,
+            transaction: dict,
+    ) -> None:
         self.rabbit.publish(
             {
                 "function": "create_bank_deposit_withdraw_transaction",
@@ -471,7 +476,7 @@ class AsyncGatewayClient:
             },
         )
 
-    def update_kyc_state(self: Self, details):
+    def update_kyc_state(self: Self, details: dict) -> None:
         self.rabbit.publish(
             {
                 "function": "update_kyc_state",
@@ -479,7 +484,7 @@ class AsyncGatewayClient:
             },
         )
 
-    def create_hook(self: Self, details: dict):
+    def create_hook(self: Self, details: dict) -> None:
         self.rabbit.publish(
             {
                 "function": "create_hook",

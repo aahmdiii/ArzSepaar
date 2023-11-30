@@ -43,8 +43,7 @@ class XRPAdapter(BlockchainAdapterInterface):
         return w
 
     async def get_height(self: Self) -> int:
-        height = await get_latest_validated_ledger_sequence(self.asyncRPC)
-        return height
+        return await get_latest_validated_ledger_sequence(self.asyncRPC)
 
     async def get_block(self: Self, height: int = None) -> BlockTransaction:
         if not height:
@@ -111,7 +110,7 @@ class XRPAdapter(BlockchainAdapterInterface):
         )
         return tx_response.result["hash"]
 
-    def _parse_transaction(self: Self, transaction):
+    def _parse_transaction(self: Self, transaction) -> dict | None:
         if transaction["TransactionType"] != "Payment":
             return None
         hash_ = transaction["hash"]

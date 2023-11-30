@@ -12,16 +12,15 @@ from backend.types import (
     WithdrawTransaction,
 )
 
+BLOCK_NOT_FOUND_STATUS_CODE = 444
+BLOCK_NOT_VALIDATED_STATUS_CODE = 445
 
-class BlockNotFound(Exception):
+
+class BlockNotFoundError(Exception):
     pass
 
 
-class AddressNotFound(Exception):
-    pass
-
-
-class BlockNotValidated(Exception):
+class BlockNotValidatedError(Exception):
     pass
 
 
@@ -43,25 +42,20 @@ class BlockchainClient:
                 url = f"{url}?height={height}"
             result = self.rest.get(url=url)
         except HTTPError as e:
-            if e.errno == 444:
-                raise BlockNotFound from e
-            if e.errno == 445:
-                raise BlockNotValidated from e
+            if e.errno == BLOCK_NOT_FOUND_STATUS_CODE:
+                raise BlockNotFoundError from e
+            if e.errno == BLOCK_NOT_VALIDATED_STATUS_CODE:
+                raise BlockNotValidatedError from e
             raise e
-        block = BlockTransaction(dict_=result)
-
-        return block
+        return BlockTransaction(dict_=result)
 
     def get_simple_block(self: Self) -> Block:
         url = "/simple-block/"
-        result = self.rest.get(url=url)
-        return result
+        return self.rest.get(url=url)
 
     def send_transaction(self: Self, priv_key: str, transaction: dict) -> dict:
         data = dict(transaction) | {"private_key": priv_key}
-        result = self.rest.post(url="/transaction/", data=data)
-
-        return result
+        return self.rest.post(url="/transaction/", data=data)
 
     def get_balance(self: Self, address: str) -> int:
         result = self.rest.get(url=f"/balance/?address={address}")
@@ -80,8 +74,7 @@ class BlockchainClient:
         return result["fee"]
 
     def get_wallet(self: Self) -> dict:
-        result = self.rest.get(url="/wallet/?")
-        return result
+        return self.rest.get(url="/wallet/?")
 
 
 class AsyncBlockchainClient:

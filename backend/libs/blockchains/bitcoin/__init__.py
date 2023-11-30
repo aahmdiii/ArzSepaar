@@ -1,13 +1,13 @@
 from enum import Enum
 from typing import Literal
 
-from bitcoinlib.keys import HDKey, Key  # type: ignore
-from bitcoinlib.services.services import Service  # type: ignore
-from bitcoinlib.transactions import (  # type: ignore
+from bitcoinlib.keys import HDKey, Key
+from bitcoinlib.services.services import Service
+from bitcoinlib.transactions import (
     Input,
     Transaction as BitcoinTransaction,
 )
-from bitcoinlib.wallets import (  # type: ignore
+from bitcoinlib.wallets import (
     Wallet as BitcoinWallet,
     wallet_delete,
     wallet_delete_if_exists,
@@ -168,11 +168,11 @@ class BitcoinAdapter(BlockchainAdapterInterface):
     async def send_tx(
         self: Self,
         *,
-        priv_key,
-        sender,
-        receiver,
-        amount,
-        currency=None,
+        priv_key: str,
+        sender: str,
+        receiver: str,
+        amount: int,
+        currency: str = None,
         memo: int = None,
     ) -> str:
         utxos = self._rest_get(f"v2/utxo/{sender}")
@@ -193,21 +193,20 @@ class BitcoinAdapter(BlockchainAdapterInterface):
 
         return result["result"]
 
-    def _rest_get(self: Self, url: str):
+    def _rest_get(self: Self, url: str) -> dict:
         try:
             resp = self._rest.get(url=url)
         except HTTPError as e:
             if "Block not found" in e.strerror:
                 raise BlockNotFoundError("block not found") from e
-            else:
-                raise NetworkError(f"{e.errno}: {e.strerror}") from e
+            raise NetworkError(f"{e.errno}: {e.strerror}") from e
 
         if "message" in resp:
             raise NowNodesError(resp["message"])
 
         return resp
 
-    def _rpc_get(self: Self, method: str, params: list):
+    def _rpc_get(self: Self, method: str, params: list) -> dict:
         try:
             resp = self._rpc.call(
                 method=method,
@@ -216,8 +215,7 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         except HTTPError as e:
             if "height out of range" in e.strerror:
                 raise BlockNotFoundError("block not found") from e
-            else:
-                raise NetworkError(f"{e.errno}: {e.strerror}") from e
+            raise NetworkError(f"{e.errno}: {e.strerror}") from e
 
         if "message" in resp:
             raise NowNodesError(resp["message"])
@@ -340,11 +338,12 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         return transactions
 
     async def get_fee(self: Self, token: str = None) -> int:
-        fee = self.fee
         if self.fee is None:
-            fee = Service(network=self.network).estimatefee(4,
-                                                            priority="medium")
-        return fee
+            return Service(network=self.network).estimatefee(
+                4,
+                priority="medium",
+            )
+        return self.fee
 
     async def get_transactions(
         self: Self,

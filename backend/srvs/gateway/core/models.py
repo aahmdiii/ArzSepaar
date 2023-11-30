@@ -635,7 +635,7 @@ class Network(BaseAbstractModel):
             withdrawal: Withdrawal = Withdrawal.objects.create(
                 currency=self.native_coin.currencies.first(),
                 amount=decimal.Decimal(
-                    amount * 10 ** self.native_coin.decimals
+                    amount * 10 ** self.native_coin.decimals,
                 ),
                 address=self.bank_wallet,
                 user=user,
