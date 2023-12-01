@@ -38,11 +38,11 @@ const PaymentModal: FC<IPaymentModal> = ({ setIsOpen, isOpen, listTable }) => {
       title={'Payment details'}
     >
       <Box display="flex" alignItems="center" mt={1}>
-        <Box display="flex" flexDirection="column">
+        <Box display="flex" flexDirection="column" width="100%">
           {fieldOrderTransactionModal.map((item: string) => (
             <Box
               display="flex"
-              width="94%"
+              width="100%"
               flexDirection={{ xs: 'column', md: 'row' }}
               justifyContent="space-between"
               marginTop="7px"
@@ -53,12 +53,12 @@ const PaymentModal: FC<IPaymentModal> = ({ setIsOpen, isOpen, listTable }) => {
               >
                 {titlesOrderTransactionModal[item]}: &nbsp;
               </Typography>
-              <Box display="flex" justifyContent="start" width="54%">
+              <Box display="flex" justifyContent="start" width="65%">
                 <Typography
                   sx={{ lineBreak: 'anywhere' }}
                   variant="xxSmallSemiBold"
                 >
-                  {listTable[item] !== null
+                  {listTable[item] !== null && listTable[item] !== ''
                     ? showItemsModal(listTable, item)
                     : '-'}
                 </Typography>

@@ -2,7 +2,6 @@ import React, { FC } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { ZionModal } from '@new-zion/theme-ui';
-import { useTranslation } from 'react-i18next';
 import moment from 'moment';
 import {
   IInvoiceListDto,
@@ -37,7 +36,7 @@ const ModalWatchTableItem: FC<IModalWatchTableItem> = ({
       title={'Invoice details'}
     >
       <Box display="flex" alignItems="center" mt={1}>
-        <Box display="flex" flexDirection="column">
+        <Box display="flex" flexDirection="column" width="100%">
           {fieldOrder.map((item: string) => (
             <Box
               display="flex"
@@ -55,14 +54,14 @@ const ModalWatchTableItem: FC<IModalWatchTableItem> = ({
               <Box
                 display="flex"
                 justifyContent="start"
-                width="53%"
+                width="70%"
                 marginLeft="15px"
               >
                 <Typography
                   sx={{ lineBreak: 'anywhere' }}
                   variant="xxSmallSemiBold"
                 >
-                  {itemsModal[item] !== null
+                  {itemsModal[item] !== null && itemsModal[item] !== ''
                     ? showItemsModal(itemsModal, item)
                     : '-'}
                 </Typography>

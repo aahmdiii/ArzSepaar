@@ -103,8 +103,8 @@ const TablePayments: FC<IPaymentTableProp> = ({
                           <img
                             src={iconStatus[row.status.toLowerCase()]}
                             alt=""
-                            width="25px"
-                            height="25px"
+                            width="18px"
+                            height="18px"
                           />
                         ) : (
                           row.status
@@ -138,7 +138,7 @@ const TablePayments: FC<IPaymentTableProp> = ({
         ) : isMobile ? (
           <TableRowsLoader rowsNum={10} column={5} />
         ) : isMiniMobile ? (
-          <TableRowsLoader rowsNum={10} column={32} />
+          <TableRowsLoader rowsNum={10} column={4} />
         ) : (
           <TableRowsLoader rowsNum={10} column={7} />
         )}

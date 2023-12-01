@@ -15,6 +15,7 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 import Box from '@mui/material/Box';
 import EditIcon from '@new-zion/assets/svg/EditIcon.svg';
 import { useNavigate } from 'react-router-dom';
+import moment from 'moment';
 
 type SubscriptionsProps = {
   subscriptionsList?: ISubscriptions[];
@@ -70,12 +71,6 @@ const TableSubscriptions: FC<SubscriptionsProps> = ({
             >
               {validateString(row.order_id)}
             </TableCell>
-            <TableCell
-              align="center"
-              sx={{ display: isMobile ? 'none' : 'table-cell' }}
-            >
-              {validateString(row.order_description)}
-            </TableCell>
             <TableCell align="center">
               {validateString(`${row.amount} ${row.currency}`)}
             </TableCell>
@@ -86,6 +81,12 @@ const TableSubscriptions: FC<SubscriptionsProps> = ({
             >
               {validateString(row.interval_day)}
               &nbsp;days
+            </TableCell>
+            <TableCell
+              align="center"
+              sx={{ display: isMobile ? 'none' : 'table-cell' }}
+            >
+              {moment(row.created_at).format('DD MMM YYYY hh:mm a')}
             </TableCell>
             <TableCell align="center">
               <Box>
@@ -106,7 +107,7 @@ const TableSubscriptions: FC<SubscriptionsProps> = ({
                     marginLeft: '5px',
                   }}
                   onClick={() =>
-                    navigate(`/invoice-tools/subscriptions/edit/${row.id}`)
+                    navigate(`/payment-tools/subscriptions/edit/${row.id}`)
                   }
                 >
                   <EditIcon />

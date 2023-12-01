@@ -1,5 +1,8 @@
 import React, { FC, useCallback } from 'react';
-import { posTerminal } from '@merchant/app/modules/invoice/pages/subscribtion/core/constant';
+import {
+  posTerminal,
+  posTerminalMobile,
+} from '@merchant/app/modules/invoice/pages/subscribtion/core/constant';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import { TableList, TableRowsLoader } from '@new-zion/theme-ui';
@@ -10,6 +13,9 @@ import MiniCopy from '@new-zion/assets/svg/copyMini.svg';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { IPosDto } from '@merchant/app/modules/invoice/core/model';
+import moment from 'moment/moment';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import useTheme from '@mui/material/styles/useTheme';
 
 export interface ITablePosTerminal {
   listTablePosTerminal: IPosDto[];
@@ -29,31 +35,53 @@ const TablePosTerminal: FC<ITablePosTerminal> = ({
     navigator.clipboard.writeText(text);
   }, []);
 
+  const validateString = (text: string | undefined | number | null) => {
+    if ((typeof text === 'string' && text !== '') || typeof text === 'number') {
+      return text;
+    }
+    return '-';
+  };
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+
+  const dataHeader = () => {
+    if (isMobile) {
+      return posTerminalMobile;
+    }
+    return posTerminal;
+  };
+
   return (
-    <TableList headerCells={posTerminal}>
+    <TableList headerCells={dataHeader()}>
       {!isLoadingGetPos ? (
         listTablePosTerminal.map((row) => (
           <TableRow key={row.slug} sx={{ padding: '10px !important' }}>
-            <TableCell align="left" sx={{ padding: '10px !important' }}>
-              <Box display="flex" alignItems="center">
+            <TableCell align="center">
+              {validateString(row.reference)}
+            </TableCell>
+            <TableCell align="center" sx={{ padding: '10px !important' }}>
+              <Box>
                 <Typography
                   whiteSpace="nowrap"
                   sx={{ cursor: 'pointer' }}
                   variant="xxSmallMedium"
                 >
-                  {import.meta.env.VITE_CHECKOUT}
-                  pos/
-                  {row.slug}
+                  {import.meta.env.VITE_CHECKOUT.substr(0, 10) +
+                    '...' +
+                    'pos/' +
+                    row.slug}
                 </Typography>
                 <SvgIcon
                   sx={{
-                    width: '20 px',
-                    height: '20px',
+                    width: '18 px',
+                    height: '18px',
                     opacity: '0.6',
                     cursor: 'pointer',
                   }}
                   onClick={() =>
-                    copyToClipboard(`${import.meta.env.VITE_CHECKOUT}pos/${row.slug}`)
+                    copyToClipboard(
+                      `${import.meta.env.VITE_CHECKOUT}pos/${row.slug}`
+                    )
                   }
                 >
                   <MiniCopy />
@@ -61,11 +89,17 @@ const TablePosTerminal: FC<ITablePosTerminal> = ({
               </Box>
             </TableCell>
             <TableCell
+              align="center"
+              sx={{ display: isMobile ? 'none' : 'table-cell' }}
+            >
+              {moment(row.created_at).format('DD MMM YYYY hh:mm a')}
+            </TableCell>
+            <TableCell
               onClick={() => {
                 setIsOpenModal();
                 setPosId(row.slug, row.id);
               }}
-              align="right"
+              align="center"
               sx={{ padding: '10px !important' }}
             >
               <SvgIcon sx={{ width: '20 px', height: '20px', opacity: '0.6' }}>
@@ -74,8 +108,10 @@ const TablePosTerminal: FC<ITablePosTerminal> = ({
             </TableCell>
           </TableRow>
         ))
+      ) : isMobile ? (
+        <TableRowsLoader rowsNum={10} column={3} />
       ) : (
-        <TableRowsLoader rowsNum={10} column={2} />
+        <TableRowsLoader rowsNum={10} column={4} />
       )}
     </TableList>
   );

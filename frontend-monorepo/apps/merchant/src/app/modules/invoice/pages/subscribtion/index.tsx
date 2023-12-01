@@ -73,7 +73,7 @@ const Subscriptions: FC = () => {
         title="analytics.subscription.title"
         description="analytics.subscription.describe"
         moreDescription={t('analytics.subscription.moreDescribe')}
-        callBack={() => navigate('/invoice-tools/subscriptions/create')}
+        callBack={() => navigate('/payment-tools/subscriptions/create')}
         labelButton={t('global.create')}
       >
         <TableSubscriptions

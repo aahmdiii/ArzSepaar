@@ -11,11 +11,7 @@ export const tableSubscriptionsHeader = [
     label: 'Order ID',
     textAlign: 'center',
   },
-  {
-    id: '3',
-    label: 'Description',
-    textAlign: 'center',
-  },
+
   {
     id: '4',
     label: 'Amount',
@@ -29,6 +25,11 @@ export const tableSubscriptionsHeader = [
   {
     id: '6',
     label: 'Freq',
+    textAlign: 'center',
+  },
+  {
+    id: '3',
+    label: 'Created At',
     textAlign: 'center',
   },
   {
@@ -120,13 +121,41 @@ export const headerList: IHeaderCell[] = [];
 
 export const posTerminal: IHeaderCell[] = [
   {
+    id: 'reference',
+    label: 'Reference',
+    textAlign: 'center',
+  },
+  {
     id: 'page_link',
     label: 'Page Link',
-    textAlign: 'left',
+    textAlign: 'center',
+  },
+  {
+    id: 'created_at',
+    label: 'Created At',
+    textAlign: 'center',
   },
   {
     id: 'action',
     label: 'Action',
-    textAlign: 'right',
+    textAlign: 'center',
+  },
+];
+
+export const posTerminalMobile: IHeaderCell[] = [
+  {
+    id: 'reference',
+    label: 'Reference',
+    textAlign: 'center',
+  },
+  {
+    id: 'page_link',
+    label: 'Page Link',
+    textAlign: 'center',
+  },
+  {
+    id: 'action',
+    label: 'Action',
+    textAlign: 'center',
   },
 ];

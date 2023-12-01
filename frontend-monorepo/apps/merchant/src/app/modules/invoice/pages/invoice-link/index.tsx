@@ -186,7 +186,7 @@ const InvoiceLink: FC = () => {
         title={t('invoiceTools.createInvoiceLink')}
         labelButton={t('global.create')}
         description={t('invoiceTools.createInvoiceLinkDescription')}
-        callBack={() => navigate('/invoice-tools/invoice/create-invoice')}
+        callBack={() => navigate('/payment-tools/invoices/create-invoice')}
         moreDescription={t('invoiceTools.invoiceLinkMorDescription')}
       >
         <Box>

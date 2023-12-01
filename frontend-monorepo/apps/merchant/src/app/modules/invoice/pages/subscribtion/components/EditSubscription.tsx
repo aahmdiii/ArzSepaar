@@ -145,7 +145,7 @@ const EditSubscription = () => {
       },
       {
         onSuccess: ({ data }) => {
-          navigate('/invoice-tools/subscriptions');
+          navigate('/payment-tools/subscriptions');
           toast.success('Edited successfully');
         },
       }
@@ -182,7 +182,7 @@ const EditSubscription = () => {
         display="flex"
         pb={2}
         sx={{ cursor: 'pointer' }}
-        onClick={() => navigate('/invoice-tools/subscriptions')}
+        onClick={() => navigate('/payment-tools/subscriptions')}
       >
         <SvgIcon>
           <ArrowLeft />
@@ -321,7 +321,7 @@ const EditSubscription = () => {
               </Button>
               <Button
                 variant="text"
-                onClick={() => navigate('/invoice-tools/subscriptions')}
+                onClick={() => navigate('/payment-tools/subscriptions')}
               >
                 {t('global.cancel')}
               </Button>

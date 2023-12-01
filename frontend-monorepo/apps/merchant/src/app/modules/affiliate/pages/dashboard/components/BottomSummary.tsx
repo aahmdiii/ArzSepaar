@@ -41,11 +41,7 @@ const BottomSummary: FC<IStatsData> = ({ statsData, isLoading }) => {
       <Box width={{ lg: '33%', xs: '100%' }}>
         <WidgetCard
           title={t('affiliate.dashboard.expectedIncome')}
-          tooltipText="Lorem Ipsum is simply dummy text of the printing and typesetting industry.
-           Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,
-           when an unknown printer took a galley of type and scrambled it to make a type specimen book.
-           It has survived not only five centuries, but also the leap into electronic typesetting,
-           remaining essentially unchanged."
+          tooltipText="Lorem ipsum dolor sit amet, consectetur adipiscing elit."
         >
           <Typography variant="xLarge">
             {isLoading || statsData?.expected === undefined ? (

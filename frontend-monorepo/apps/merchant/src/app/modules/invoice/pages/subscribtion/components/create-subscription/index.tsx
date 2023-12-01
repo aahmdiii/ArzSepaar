@@ -94,7 +94,7 @@ const CreateSubscription = () => {
       {
         onSuccess: ({ data }) => {
           toast.success('Create New subscription success');
-          navigate('/invoice-tools/subscriptions');
+          navigate('/payment-tools/subscriptions');
         },
       }
     );
@@ -137,7 +137,7 @@ const CreateSubscription = () => {
         display="flex"
         pb={2}
         sx={{ cursor: 'pointer' }}
-        onClick={() => navigate('/invoice-tools/subscriptions')}
+        onClick={() => navigate('/payment-tools/subscriptions')}
       >
         <SvgIcon>
           <ArrowLeft />
@@ -284,7 +284,7 @@ const CreateSubscription = () => {
               </Button>
               <Button
                 variant="text"
-                onClick={() => navigate('/invoice-tools/subscriptions')}
+                onClick={() => navigate('/payment-tools/subscriptions')}
               >
                 {t('global.cancel')}
               </Button>

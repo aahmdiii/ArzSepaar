@@ -1,6 +1,6 @@
-import {FC, lazy, Suspense} from 'react';
-import {Navigate, Route, Routes} from 'react-router-dom';
-import {WithChildren} from '../../core/models';
+import { FC, lazy, Suspense } from 'react';
+import { Navigate, Route, Routes } from 'react-router-dom';
+import { WithChildren } from '../../core/models';
 
 function PrivateRoutes () {
   const WalletRoutes = lazy(() => import('../modules/wallet/WalletRoutes'));
@@ -34,7 +34,7 @@ function PrivateRoutes () {
           }
         />
         <Route
-          path="invoice-tools/*"
+          path="payment-tools/*"
           element={
             <SuspensedView>
               <InvoiceRoutes />

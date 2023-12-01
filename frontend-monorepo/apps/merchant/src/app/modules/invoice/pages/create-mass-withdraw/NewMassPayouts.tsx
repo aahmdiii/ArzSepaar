@@ -73,7 +73,7 @@ const NewMassPayouts: FC = () => {
         onSuccess: ({ data }) => {
           toast.success('Create mass withdraw');
           setIsOpenModalOtp(false);
-          navigate('/invoice-tools/mass-withdraw');
+          navigate('/payment-tools/mass-withdraws');
         },
       }
     );
@@ -85,7 +85,7 @@ const NewMassPayouts: FC = () => {
         display="flex"
         pb={2}
         sx={{ cursor: 'pointer' }}
-        onClick={() => navigate('/invoice-tools/mass-withdraw')}
+        onClick={() => navigate('/payment-tools/mass-withdraws')}
       >
         <SvgIcon>
           <ArrowLeft />
@@ -172,7 +172,7 @@ const NewMassPayouts: FC = () => {
 
               <Button
                 variant="text"
-                onClick={() => navigate('/invoice-tools/mass-withdraw')}
+                onClick={() => navigate('/payment-tools/mass-withdraws')}
               >
                 {t('global.cancel')}
               </Button>

@@ -68,7 +68,7 @@ const BalanceDetailTable: FC<IBalanceDetailTable> = ({ dataTable }) => {
                   </TableCell>
                   <TableCell align="right">
                     <Typography variant="xxSmallSemiBold">
-                      {row.balance} $
+                      {row.balance}
                     </Typography>
                   </TableCell>
                 </TableRow>

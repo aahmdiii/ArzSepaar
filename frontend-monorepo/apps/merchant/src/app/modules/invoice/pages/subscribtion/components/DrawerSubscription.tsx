@@ -20,11 +20,10 @@ export interface IModalReadOnlySubscription {
 const title: Record<string, string> = {
   reference: 'Reference',
   created_at: 'Created at',
-  modified_at: 'Started at',
   order_id: 'Order id',
   order_description: 'Description',
-  amount: 'amount',
-  currency: 'Pay currency',
+  amount: 'Amount',
+  currency: 'currency',
   customers_count: 'Customers count',
 };
 

@@ -208,14 +208,10 @@ const MassPayouts: FC = () => {
     setShowDatePickerAllTime(false);
     setInputValues((prevState) => ({
       ...prevState,
-      created_at__gt: moment
-      (datePickerState[0].startDate)
+      created_at__gt: moment(datePickerState[0].startDate)
         .startOf('day')
         .format(),
-      created_at__lt: moment
-      (datePickerState[0].endDate)
-        .endOf('day')
-        .format(),
+      created_at__lt: moment(datePickerState[0].endDate).endOf('day').format(),
     }));
     setIsDatePickerOpen(false);
   };
@@ -227,7 +223,7 @@ const MassPayouts: FC = () => {
         title="analytics.massPayouts.title"
         description="analytics.massPayouts.describe"
         moreDescription={t('analytics.massPayouts.moreDescribe')}
-        callBack={() => navigate('/invoice-tools/mass-withdraw/create')}
+        callBack={() => navigate('/payment-tools/mass-withdraws/create')}
         labelButton={t('global.create')}
       >
         <FilterContainer

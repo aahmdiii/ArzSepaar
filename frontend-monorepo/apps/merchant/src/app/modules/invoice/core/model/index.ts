@@ -62,6 +62,7 @@ export interface IPosDto {
   modified_at: string;
   shop: string;
   slug: string;
+  reference: string;
 }
 
 export type ParamsPos = {
@@ -122,6 +123,8 @@ export interface IListDonationLink {
   slug: string;
   visited_count: number;
   transactions_count: number;
+  reference: string;
+  created_at: string;
 }
 
 export interface IMassWithdrawal {
@@ -151,7 +154,7 @@ export interface IWithdrawalInfo {
 export interface ISubscriptionInfoTable {
   email: string;
   accepted?: string;
-  id: string
+  id: string;
 }
 
 export interface ISubscriptionInfo {

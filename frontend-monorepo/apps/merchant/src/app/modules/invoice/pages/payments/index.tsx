@@ -1,17 +1,18 @@
-import React, {FC, useEffect, useState} from 'react';
+import React, { FC, useEffect, useState } from 'react';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import CircularProgress from '@mui/material/CircularProgress';
-import {useTranslation} from 'react-i18next';
-import {ContentPage} from '../../core/style';
-import {ZionCheckbox, ZionSelect} from '@new-zion/theme-ui';
-import {useNavigate} from 'react-router-dom';
-import {payment} from '@merchant/app/modules/invoice/pages/payments/core/service';
-import {toast} from 'react-toastify';
-import {useMutation} from '@tanstack/react-query';
-import {useShopContext} from '@merchant/core/context/ShopProvider';
+import { useTranslation } from 'react-i18next';
+import { ContentPage } from '../../core/style';
+import { Back, ZionCheckbox, ZionSelect } from '@new-zion/theme-ui';
+import { useNavigate } from 'react-router-dom';
+import { payment } from '@merchant/app/modules/invoice/pages/payments/core/service';
+import { toast } from 'react-toastify';
+import { useMutation } from '@tanstack/react-query';
+import { useShopContext } from '@merchant/core/context/ShopProvider';
+import Divider from '@mui/material/Divider';
 
 const Payments: FC = () => {
   const navigate = useNavigate();
@@ -30,7 +31,9 @@ const Payments: FC = () => {
   const { mutate: getCurrenciesList } = useMutation(
     payment.useGetCurrenciesShop
   );
-  const { mutate: generateInvoice, isLoading: isLoadingGenerate } = useMutation(payment.useGenerateInvoice);
+  const { mutate: generateInvoice, isLoading: isLoadingGenerate } = useMutation(
+    payment.useGenerateInvoice
+  );
   useEffect(() => {
     getCurrenciesList(
       { id: currentShop?.id },
@@ -64,132 +67,144 @@ const Payments: FC = () => {
     generateInvoice(
       { id: currentShop?.id, payload: invoiceField },
       {
-        onSuccess: ({data}) => {
+        onSuccess: ({ data }) => {
           toast.success('Success create invoice link');
-          navigate('/invoice-tools/invoice');
+          navigate('/payment-tools/invoices');
         },
       }
     );
   };
 
   return (
-    <ContentPage mt={2}>
-      <Box padding="20px" display="flex" flexDirection="column">
-        <Typography variant="xLarge" mb="10px">
-          {t('invoiceTools.createInvoice.newInvoice')}
-        </Typography>
-        <Typography
-          variant="smallMedium"
-          width="80%"
-          sx={{ lineHeight: '25px' }}
-        >
-          {t('invoiceTools.createInvoice.newInvoiceLinkDescribe')}
-          <Typography variant="smallMediumSemiBold" color="primary.main">
-            &nbsp;
-            {t('invoiceTools.createInvoice.newInvoiceLinkDescribeQuestion')}
+    <Box marginTop="24px" marginBottom="40px">
+      <Back link={-1} />
+      <Divider />
+      <ContentPage mt={2}>
+        <Box padding="20px" display="flex" flexDirection="column">
+          <Typography variant="xLarge" mb="10px">
+            {t('invoiceTools.createInvoice.newInvoice')}
           </Typography>
-        </Typography>
-        <Typography variant="largeBold" mt="30px">
-          {t('global.chooseCryptocurrency')}
-        </Typography>
-        <Box mt="10px" sx={{ width: { xs: '100%', lg: '55%', md: '85%' } }}>
-          <ZionSelect
-            value={invoiceField.currency}
-            options={currencyList}
-            callback={(event) =>
-              updateCreateInvoiceField('currency', event as string)
-            }
-          />
-        </Box>
-        <Typography variant="largeBold" mt="20px">
-          {t('global.amount')}
-        </Typography>
-        <Box mt="10px" sx={{ width: { xs: '100%', lg: '55%', md: '85%' } }}>
-          <TextField
-            placeholder="123"
-            value={invoiceField.amount}
-            onChange={(e) => updateCreateInvoiceField('amount', e.target.value)}
-          />
-        </Box>
-        <Typography variant="largeBold" mt="20px">
-          {t('global.orderId')}
-        </Typography>
-        <Box mt="10px" sx={{ width: { xs: '100%', lg: '55%', md: '85%' } }}>
-          <TextField
-            placeholder="123"
-            value={invoiceField.order_id}
-            onChange={(e) =>
-              updateCreateInvoiceField('order_id', e.target.value)
-            }
-          />
-        </Box>
-        <Typography variant="largeBold" mt="20px">
-          {t('invoiceTools.createInvoice.orderDescription')}
-        </Typography>
-        <Box mt="10px" sx={{ width: { xs: '100%', lg: '55%', md: '85%' } }}>
-          <Box display="flex" alignItems="center" minWidth="100%">
-            <TextField
-              variant="outlined"
-              placeholder={t(
-                'invoiceTools.createInvoice.placeholderDescription'
-              )}
-              multiline
-              value={invoiceField.order_description}
-              onChange={(e) =>
-                updateCreateInvoiceField('order_description', e.target.value)
+          <Typography
+            variant="smallMedium"
+            width="80%"
+            sx={{ lineHeight: '25px' }}
+          >
+            {t('invoiceTools.createInvoice.newInvoiceLinkDescribe')}
+            <Typography variant="smallMediumSemiBold" color="primary.main">
+              &nbsp;
+              {t('invoiceTools.createInvoice.newInvoiceLinkDescribeQuestion')}
+            </Typography>
+          </Typography>
+          <Typography variant="largeBold" mt="30px">
+            {t('global.chooseCryptocurrency')}
+          </Typography>
+          <Box mt="10px" sx={{ width: { xs: '100%', lg: '55%', md: '85%' } }}>
+            <ZionSelect
+              value={invoiceField.currency}
+              options={currencyList}
+              callback={(event) =>
+                updateCreateInvoiceField('currency', event as string)
               }
-              rows={5}
             />
           </Box>
+          <Typography variant="largeBold" mt="20px">
+            {t('global.amount')}
+          </Typography>
+          <Box mt="10px" sx={{ width: { xs: '100%', lg: '55%', md: '85%' } }}>
+            <TextField
+              placeholder="123"
+              value={invoiceField.amount}
+              onChange={(e) =>
+                updateCreateInvoiceField('amount', e.target.value)
+              }
+            />
+          </Box>
+          <Typography variant="largeBold" mt="20px">
+            {t('global.orderId')}
+          </Typography>
+          <Box mt="10px" sx={{ width: { xs: '100%', lg: '55%', md: '85%' } }}>
+            <TextField
+              placeholder="123"
+              value={invoiceField.order_id}
+              onChange={(e) =>
+                updateCreateInvoiceField('order_id', e.target.value)
+              }
+            />
+          </Box>
+          <Typography variant="largeBold" mt="20px">
+            {t('invoiceTools.createInvoice.orderDescription')}
+          </Typography>
+          <Box mt="10px" sx={{ width: { xs: '100%', lg: '55%', md: '85%' } }}>
+            <Box display="flex" alignItems="center" minWidth="100%">
+              <TextField
+                variant="outlined"
+                placeholder={t(
+                  'invoiceTools.createInvoice.placeholderDescription'
+                )}
+                multiline
+                value={invoiceField.order_description}
+                onChange={(e) =>
+                  updateCreateInvoiceField('order_description', e.target.value)
+                }
+                rows={5}
+              />
+            </Box>
+          </Box>
+          <Typography variant="largeBold" mt="20px">
+            {t('invoiceTools.createInvoice.rateTitle')}
+          </Typography>
+          <Box display="flex" flexDirection="column" mt="10px">
+            <ZionCheckbox
+              variant="filled"
+              callback={(isCheck) =>
+                updateCreateInvoiceField('fixed_rate', isCheck)
+              }
+              isChecked={invoiceField.fixed_rate}
+              label={t('global.fixRate')}
+            />
+            <ZionCheckbox
+              variant="filled"
+              callback={(isCheck) =>
+                updateCreateInvoiceField('fee_paid_by_user', isCheck)
+              }
+              isChecked={invoiceField.fee_paid_by_user}
+              label={t('global.feePaidUser')}
+            />
+            <ZionCheckbox
+              variant="filled"
+              callback={(isCheck) =>
+                updateCreateInvoiceField('commission_paid_by_user', isCheck)
+              }
+              isChecked={invoiceField.commission_paid_by_user}
+              label={t('global.commissionPaidUser')}
+            />
+          </Box>
+          <Box display="flex" gap={1}>
+            <Button
+              variant="contained"
+              sx={{ color: 'white' }}
+              onClick={createInvoice}
+              disabled={isLoadingGenerate}
+            >
+              {t('invoiceTools.createInvoiceLink')}
+              &nbsp;
+              {isLoadingGenerate && (
+                <CircularProgress size={20} color="inherit" />
+              )}
+            </Button>
+            <Button
+              variant="text"
+              type="button"
+              onClick={() => navigate('/payment-tools/invoices')}
+            >
+              <Typography variant="smallMedium">
+                {t('global.cancel')}
+              </Typography>
+            </Button>
+          </Box>
         </Box>
-        <Typography variant="largeBold" mt="20px">
-          {t('invoiceTools.createInvoice.rateTitle')}
-        </Typography>
-        <Box display="flex" flexDirection="column" mt="10px">
-          <ZionCheckbox
-            variant="filled"
-            callback={(isCheck) => updateCreateInvoiceField('fixed_rate', isCheck)}
-            isChecked={invoiceField.fixed_rate}
-            label={t('global.fixRate')}
-          />
-          <ZionCheckbox
-            variant="filled"
-            callback={(isCheck) =>
-              updateCreateInvoiceField('fee_paid_by_user', isCheck)
-            }
-            isChecked={invoiceField.fee_paid_by_user}
-            label={t('global.feePaidUser')}
-          />
-          <ZionCheckbox
-            variant="filled"
-            callback={(isCheck) =>
-              updateCreateInvoiceField('commission_paid_by_user', isCheck)
-            }
-            isChecked={invoiceField.commission_paid_by_user}
-            label={t('global.commissionPaidUser')}
-          />
-        </Box>
-        <Box display="flex" gap={1}>
-          <Button
-            variant="contained"
-            sx={{ color: 'white' }}
-            onClick={createInvoice}
-            disabled={isLoadingGenerate}
-          >
-            {t('invoiceTools.createInvoiceLink')}
-            &nbsp;
-            {isLoadingGenerate && <CircularProgress size={20} color="inherit" />}
-          </Button>
-          <Button
-            variant="text"
-            type="button"
-            onClick={() => navigate('/invoice-tools/invoice')}
-          >
-            <Typography variant="smallMedium">{t('global.cancel')}</Typography>
-          </Button>
-        </Box>
-      </Box>
-    </ContentPage>
+      </ContentPage>
+    </Box>
   );
 };
 

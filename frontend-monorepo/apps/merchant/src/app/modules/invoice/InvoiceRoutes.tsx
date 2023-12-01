@@ -13,18 +13,18 @@ import EditSubscription from '@merchant/app/modules/invoice/pages/subscribtion/c
 const InvoiceRoutes = () => {
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/invoice-tools/invoice" />} />
+      <Route path="/" element={<Navigate to="/payment-tools/invoices" />} />
       <Route path="/" element={<InvoiceTools />}>
-        <Route path="/invoice" element={<InvoiceLink />} />
-        <Route path="/invoice/create-invoice" element={<Payments />} />
+        <Route path="/invoices" element={<InvoiceLink />} />
         <Route path="/donations" element={<Donation />} />
         <Route path="/subscriptions" element={<Subscriptions />} />
-        <Route path="/pos-terminal" element={<PosTerminal />} />
-        <Route path="/mass-withdraw" element={<MassPayouts />} />
+        <Route path="/pos-terminals" element={<PosTerminal />} />
+        <Route path="/mass-withdraws" element={<MassPayouts />} />
       </Route>
       <Route path="/">
+        <Route path="/invoices/create-invoice" element={<Payments />} />
         <Route path="/subscriptions/create" element={<CreateSubscription />} />
-        <Route path="/mass-withdraw/create" element={<NewMassPayouts />} />
+        <Route path="/mass-withdraws/create" element={<NewMassPayouts />} />
         <Route path="/subscriptions/edit/:id" element={<EditSubscription />} />
       </Route>
     </Routes>

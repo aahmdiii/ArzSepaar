@@ -86,8 +86,8 @@ export interface IListTabsItem {
 
 export const listTabsItem: IListTabsItem[] = [
   {
-    label: 'Invoice Links',
-    value: 'invoice',
+    label: 'Invoices',
+    value: 'invoices',
     isDisable: false,
   },
   {
@@ -101,13 +101,13 @@ export const listTabsItem: IListTabsItem[] = [
     isDisable: false,
   },
   {
-    label: 'POS Terminal link',
-    value: 'pos-terminal',
+    label: 'POS Terminals',
+    value: 'pos-terminals',
     isDisable: false,
   },
   {
-    label: 'Mass Withdraw',
-    value: 'mass-withdraw',
+    label: 'Mass Withdraws',
+    value: 'mass-withdraws',
     isDisable: false,
   },
 ];
@@ -177,14 +177,17 @@ export const dataHeaderTableCreateSubscription: IHeaderCell[] = [
 ];
 
 export const headerTableDonationLink: IHeaderCell[] = [
-  { id: '1', label: 'Link', textAlign: 'left' },
+  { id: '1', label: 'Reference', textAlign: 'center' },
+  { id: '5', label: 'Link', textAlign: 'center' },
   { id: '2', label: 'Views', textAlign: 'center' },
   { id: '3', label: 'Transactions', textAlign: 'center' },
+  { id: '6', label: 'Created At', textAlign: 'center' },
   { id: '4', label: 'Action', textAlign: 'center' },
 ];
 
 export const headerTableDonationLinkMiniMobile: IHeaderCell[] = [
   { id: '1', label: 'Link', textAlign: 'left' },
+  { id: '6', label: 'reference', textAlign: 'center' },
   { id: '4', label: 'Action', textAlign: 'center' },
 ];
 

@@ -10,7 +10,6 @@ import {
   IMainPage,
 } from '@merchant/app/modules/settings/core/model';
 import { CurrencyBox } from '@merchant/app/modules/settings/core/style';
-import Skeleton from '@mui/material/Skeleton';
 import { ZionColor } from '@mui/material/styles/createPalette';
 
 const CurrencyItemBox: FC<ICurrencyItemBox> = ({ currencyTitle }) => {
@@ -33,88 +32,115 @@ const MainPage: FC<IMainPage> = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <MainContainer>
-      <Box padding={2} display="flex" flexDirection="column">
-        <Box>
-          <Typography variant="xLarge">
-            {t('settings.autoConvert.title')}
-          </Typography>
-          <br />
-          <Typography
-            variant="smallMedium"
-            color={(theme) =>
-              (theme.palette.primary as ZionColor)['contrastText']
-            }
-          >
-            {t('settings.autoConvert.description')}
-            <Typography
-              variant="smallSemiBold"
-              color={(theme) => (theme.palette.success as ZionColor)['400']}
-            >
-              &nbsp;{t('settings.autoConvert.moreDescribe')}
+    <Box mb="40px">
+      <MainContainer>
+        <Box padding={2} display="flex" flexDirection="column">
+          <Box>
+            <Typography variant="xLarge">
+              {t('settings.autoConvert.title')}
             </Typography>
-          </Typography>
-        </Box>
-        <Box display="flex" justifyContent="flex-start" mt={2}>
-          <ZionSwitch
-            label={autoConvertSwitchValue ? 'On' : 'Off'}
-            callback={(event) => setAutoConvertSwitchValue(event)}
-            isChecked={autoConvertSwitchValue}
-            value={autoConvertSwitchValue}
-            isDisabled={false}
-          />
-        </Box>
-        <Box display="flex" flexDirection="column" mt={2}>
-          <Typography variant="largeBold">
-            {t('settings.autoConvert.autoConvertCurrency')}
-          </Typography>
-          <Typography variant="smallMedium" sx={{ opacity: '0.6' }}>
-            {t('settings.autoConvert.autoConvertCurrencyDescribe')}
-          </Typography>
-          <Box width="200px">
-            <CurrencyBox padding={1} borderRadius={2} gap={1}>
-              {autoConvertCurrencyName}
-            </CurrencyBox>
+            <br />
+            <Typography
+              variant="smallMedium"
+              color={(theme) =>
+                (theme.palette.primary as ZionColor)['contrastText']
+              }
+            >
+              {t('settings.autoConvert.description')}
+              <Typography
+                variant="smallSemiBold"
+                color={(theme) => (theme.palette.success as ZionColor)['400']}
+              >
+                &nbsp;{t('settings.autoConvert.moreDescribe')}
+              </Typography>
+            </Typography>
+          </Box>
+          <Box display="flex" justifyContent="flex-start" mt={2}>
+            <ZionSwitch
+              label={autoConvertSwitchValue ? 'On' : 'Off'}
+              callback={(event) => setAutoConvertSwitchValue(event)}
+              isChecked={autoConvertSwitchValue}
+              value={autoConvertSwitchValue}
+              isDisabled={false}
+            />
+          </Box>
+          <Box display="flex" flexDirection="column" mt={2}>
+            <Typography variant="largeBold">
+              {t('settings.autoConvert.autoConvertCurrency')}
+            </Typography>
+            <Typography variant="smallMedium" sx={{ opacity: '0.6' }}>
+              {t('settings.autoConvert.autoConvertCurrencyDescribe')}
+            </Typography>
+            <Box width="200px">
+              {autoConvertSwitchValue ? (
+                <Typography
+                  variant="xxxLarge"
+                  color={(theme) =>
+                    (theme.palette.primary as ZionColor)['main']
+                  }
+                >
+                  {autoConvertCurrencyName}
+                </Typography>
+              ) : (
+                <Box
+                  style={{
+                    width: '50px',
+                    height: '10px',
+                    backgroundColor: '#D2D3D7',
+                    borderRadius: '8px',
+                    marginTop: '5px',
+                  }}
+                />
+              )}
+            </Box>
+          </Box>
+          <Box display="flex" flexDirection="column" mt={4}>
+            <Typography variant="largeBold">
+              {t('settings.autoConvert.coinsConvert')}
+            </Typography>
+            <Typography variant="smallMedium" sx={{ opacity: '0.6' }}>
+              {t('settings.autoConvert.coinConvertDescribe')}
+            </Typography>
+          </Box>
+          <Box display="flex" flexWrap="wrap" gap={1} mt={2}>
+            {autoConvertSwitchValue ? (
+              <>
+                {currencyList.map(
+                  (item) =>
+                    item.auto_convert && (
+                      <CurrencyItemBox currencyTitle={item.name} />
+                    )
+                )}
+              </>
+            ) : (
+              <Box
+                style={{
+                  width: '50px',
+                  height: '10px',
+                  backgroundColor: '#D2D3D7',
+                  borderRadius: '8px',
+                  marginTop: '5px',
+                }}
+              />
+            )}
+          </Box>
+
+          <Box mt={2}>
+            {autoConvertSwitchValue && (
+              <Button
+                variant="text"
+                disableRipple
+                size="small"
+                sx={{ display: 'block', textAlign: 'start' }}
+                onClick={callback}
+              >
+                {t('global.edit')}
+              </Button>
+            )}
           </Box>
         </Box>
-        <Box display="flex" flexDirection="column" mt={4}>
-          <Typography variant="largeBold">
-            {t('settings.autoConvert.coinsConvert')}
-          </Typography>
-          <Typography variant="smallMedium" sx={{ opacity: '0.6' }}>
-            {t('settings.autoConvert.coinConvertDescribe')}
-          </Typography>
-        </Box>
-        <Box display="flex" flexWrap="wrap" gap={1} mt={2}>
-          {autoConvertSwitchValue ? (
-            <>
-              {currencyList.map(
-                (item) =>
-                  item.auto_convert && (
-                    <CurrencyItemBox currencyTitle={item.name} />
-                  )
-              )}
-            </>
-          ) : (
-            <Skeleton width="100px" />
-          )}
-        </Box>
-
-        <Box mt={2}>
-          {autoConvertSwitchValue && (
-            <Button
-              variant="text"
-              disableRipple
-              size="small"
-              sx={{ display: 'block', textAlign: 'start' }}
-              onClick={callback}
-            >
-              {t('global.edit')}
-            </Button>
-          )}
-        </Box>
-      </Box>
-    </MainContainer>
+      </MainContainer>
+    </Box>
   );
 };
 

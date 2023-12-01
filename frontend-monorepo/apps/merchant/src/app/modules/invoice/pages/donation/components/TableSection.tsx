@@ -15,6 +15,7 @@ import Typography from '@mui/material/Typography';
 import CopyIcon from '@new-zion/assets/svg/copyMini.svg';
 import Box from '@mui/material/Box';
 import { toast } from 'react-toastify';
+import moment from 'moment/moment';
 
 type DonationLinkProps = {
   listDonationLink?: IListDonationLink[];
@@ -52,8 +53,10 @@ const TableSection: FC<DonationLinkProps> = ({
         listDonationLink.map((item) => (
           <TableRow key={item.id}>
             <TableCell align="center" size="small">
+              {validateString(item.reference)}
+            </TableCell>
+            <TableCell align="center" size="small">
               <Box
-                display="flex"
                 onClick={() =>
                   copyToClipboard(
                     import.meta.env.VITE_CHECKOUT +
@@ -70,12 +73,10 @@ const TableSection: FC<DonationLinkProps> = ({
                   }}
                   variant="xxSmallMedium"
                 >
-                  {isMini
-                    ? import.meta.env.VITE_CHECKOUT.substr(0, 5) +
-                      '...' +
-                      'donation/' +
-                      item.slug
-                    : import.meta.env.VITE_CHECKOUT + 'donation/' + item.slug}
+                  {import.meta.env.VITE_CHECKOUT.substr(0, 5) +
+                    '...' +
+                    'donation/' +
+                    item.slug}
                 </Typography>
                 <SvgIcon width="20px" sx={{ height: '20px', opacity: 0.6 }}>
                   <CopyIcon />
@@ -98,6 +99,12 @@ const TableSection: FC<DonationLinkProps> = ({
             </TableCell>
             <TableCell
               align="center"
+              sx={{ display: isMobile ? 'none' : 'table-cell' }}
+            >
+              {moment(item.created_at).format('DD MMM YYYY hh:mm a')}
+            </TableCell>
+            <TableCell
+              align="center"
               size="small"
               onClick={() => callBackEdit(item)}
             >
@@ -108,9 +115,9 @@ const TableSection: FC<DonationLinkProps> = ({
           </TableRow>
         ))
       ) : isMobile ? (
-        <TableRowsLoader rowsNum={10} column={4} />
+        <TableRowsLoader rowsNum={10} column={3} />
       ) : (
-        <TableRowsLoader rowsNum={10} column={4} />
+        <TableRowsLoader rowsNum={10} column={6} />
       )}
     </TableList>
   );

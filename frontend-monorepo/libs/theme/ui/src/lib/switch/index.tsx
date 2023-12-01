@@ -19,6 +19,9 @@ const ZionSwitch: FC<ISwitch> = ({
             onChange={(e) => callback((e.target as HTMLInputElement).checked)}
           />
         }
+        sx={{
+          margin: 0,
+        }}
         value={value}
         label={label}
         checked={isChecked}

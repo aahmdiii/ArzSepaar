@@ -49,7 +49,7 @@ const PaymentDrawer: FC<IPaymentsDrawerProps> = ({
                 sx={{ wordWrap: 'break-word' }}
                 variant="xxSmallSemiBold"
               >
-                {paymentList[item] !== null
+                {paymentList[item] !== null && paymentList[item]
                   ? showItemsModal(paymentList, item)
                   : '-'}
               </Typography>
