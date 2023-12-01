@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router-dom';
 import Container from '@mui/material/Container';
-import { Footer, Sidebar } from '@new-zion/theme-ui';
+import { colors, Footer, Sidebar } from '@new-zion/theme-ui';
 import { ZionMain } from './styled';
 import Box from '@mui/material/Box';
 import { sidebarBottom, sidebarTop } from '@merchant/core/constant/sidebar';
@@ -55,14 +55,14 @@ function App () {
   };
 
   return (
-    <>
+    <Box sx={{ backgroundColor: colors.secondary['50'] }}>
       <Sidebar
         sidebarBottom={sidebarBottom}
         sidebarTop={sidebarTop}
         isShowWidget={shopsList.length > 1}
         onActionWidget={(event) => setOpenModalCreateShop(true)}
         shopName={currentShop?.name}
-        onChangeSize={()=>setIsMiniSidebar(!isMiniSidebar)}
+        onChangeSize={() => setIsMiniSidebar(!isMiniSidebar)}
         isTopScroll={true}
         logoutUrl={`${import.meta.env.VITE_AUTH}logout/`}
       />
@@ -92,7 +92,7 @@ function App () {
         setIsOpenModal={() => setIsOpenModalPassword(!isOpenModalPassword)}
         isOpenModal={isOpenModalPassword}
       />
-    </>
+    </Box>
   );
 }
 

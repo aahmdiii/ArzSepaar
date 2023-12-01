@@ -7,7 +7,7 @@ export const ZionMain = styled(Box, {
   width: '100%',
   marginX: 'auto',
   transition: '0.5s all ease-in-out',
-  height: '100vh',
+  minHeight: '100vh',
   display: 'flex',
   flexDirection: 'column',
   justifyContent: 'space-between',

@@ -1,0 +1,26 @@
+<svg width="257" height="271" viewBox="0 0 257 271" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g opacity="0.4">
+<circle cx="90.1221" cy="104.122" r="118.307" transform="rotate(40.8771 90.1221 104.122)" fill="url(#paint0_radial_347_211)"/>
+<circle opacity="0.2" cx="79.5796" cy="96.9243" r="62.5032" stroke="url(#paint1_linear_347_211)"/>
+<circle opacity="0.2" cx="79.5795" cy="97.6485" r="87.1251" stroke="url(#paint2_linear_347_211)"/>
+<circle opacity="0.2" cx="79.2174" cy="102.356" r="113.92" stroke="url(#paint3_linear_347_211)"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_347_211" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(90.1221 104.122) rotate(90) scale(118.307)">
+<stop stop-color="white" stop-opacity="0.15"/>
+<stop offset="1" stop-color="#707070" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="paint1_linear_347_211" x1="79.5796" y1="33.9211" x2="79.5796" y2="159.928" gradientUnits="userSpaceOnUse">
+<stop/>
+<stop offset="1" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint2_linear_347_211" x1="79.5795" y1="10.0234" x2="79.5795" y2="185.274" gradientUnits="userSpaceOnUse">
+<stop/>
+<stop offset="1" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint3_linear_347_211" x1="79.2174" y1="-12.064" x2="79.2174" y2="216.775" gradientUnits="userSpaceOnUse">
+<stop/>
+<stop offset="1" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

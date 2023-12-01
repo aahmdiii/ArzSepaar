@@ -13,9 +13,10 @@ export const InvoiceHeader = styled(Box)(({ theme }) => ({
   backgroundColor: (theme.palette.secondary as ZionColor)['300'],
 }));
 
-export const InvoiceOrderButton = styled(Button)(({ theme }) => ({
+export const InvoiceOrderButton = styled(Box)(({ theme }) => ({
   backgroundColor: (theme.palette.primary as ZionColor).contrastText,
-  paddingX: '0',
+  padding: '8px 15px',
+  borderRadius:'8px',
   width: 'fit-content',
 }));
 

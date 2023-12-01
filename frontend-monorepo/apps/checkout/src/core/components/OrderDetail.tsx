@@ -46,7 +46,7 @@ const OrderDetail: FC<Props> = ({ shopName, amount,currency }) => {
           {/*  </Typography>*/}
           {/* </Box>*/}
         </Box>
-        <InvoiceOrderButton variant={'contained'}>
+        <InvoiceOrderButton>
           <Box
             display={'flex'}
             alignItems={'center'}
