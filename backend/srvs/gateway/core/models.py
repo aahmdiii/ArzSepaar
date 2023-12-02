@@ -2320,6 +2320,11 @@ class Payment(TransactionRequest):
 
             return fee
 
+    @property
+    def standard_due_date(self):
+        due_date = self.due_date - timedelta(seconds=int(PAYMENT_EXPIRATION / 2))
+        return due_date
+
     @staticmethod
     def mock(invoice: Invoice) -> TransactionRequest:
         payment: Payment = Payment()

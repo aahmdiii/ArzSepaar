@@ -122,6 +122,7 @@ class InvoiceGeneratePaymentSerializer(BaseSerializer):
         read_only=True,
     )
     address: CharField = CharField(source="wallet.address", read_only=True)
+    due_date: DateTimeField = DateTimeField(source="standard_due_date", read_only=True)
 
     class Meta:
         model = Payment
@@ -185,7 +186,7 @@ class DonationGeneratePayment(BaseSerializer):
         read_only=True,
     )
     address: CharField = CharField(source="wallet.address", read_only=True)
-    due_date: DateTimeField = DateTimeField(read_only=True)
+    due_date: DateTimeField = DateTimeField(source="standard_due_date", read_only=True)
 
     class Meta:
         model = Payment
@@ -260,7 +261,7 @@ class PosGeneratePayment(BaseSerializer):
         read_only=True,
     )
     address: CharField = CharField(source="wallet.address", read_only=True)
-    due_date: DateTimeField = DateTimeField(read_only=True)
+    due_date: DateTimeField = DateTimeField(source="standard_due_date", read_only=True)
 
     class Meta:
         model = Payment
@@ -405,6 +406,7 @@ class PaymentSerializer(BaseSerializer):
     )
     currency: CharField = CharField(source="currency.name", read_only=True)
     address: CharField = CharField(source="wallet.address")
+    due_date: DateTimeField = DateTimeField(source="standard_due_date", read_only=True)
 
     class Meta:
         model = Payment

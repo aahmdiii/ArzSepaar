@@ -172,6 +172,7 @@ class PaymentSerializer(BaseSerializer):
     )
     address = CharField(source="wallet.address")
     private_key = CharField(source="wallet.private_key")
+    due_date: DateTimeField = DateTimeField(source="standard_due_date", read_only=True)
 
     class Meta:
         model = Payment
