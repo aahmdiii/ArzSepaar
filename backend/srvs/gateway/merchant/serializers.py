@@ -796,12 +796,14 @@ class DonationLinkSerializer(BaseSerializer):
     shop: UUIDField = UUIDField(read_only=True)
     visited_count: IntegerField = IntegerField(read_only=True)
     transactions_count: IntegerField = IntegerField(read_only=True)
+    reference: CharField = CharField(read_only=True)
 
     class Meta:
         model = DonationLink
         fields = [
             *BaseSerializer.Meta.fields,
             "shop",
+            "reference",
             "slug",
             "require_email",
             "show_email",
@@ -824,11 +826,13 @@ class DonationLinkSerializer(BaseSerializer):
 
 class PosLinkSerializer(BaseSerializer):
     shop: UUIDField = UUIDField(read_only=True)
+    reference: CharField = CharField(read_only=True)
 
     class Meta:
         model = PosLink
         fields = [
             *BaseSerializer.Meta.fields,
+            "reference",
             "shop",
             "slug",
         ]
