@@ -1,12 +1,11 @@
-import { colors, ZionBaseCard } from '@new-zion/theme-ui';
+import {colors, ZionBaseCard} from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-import Mining from '@new-zion/assets/svg/mining.svg?url';
+import Mining from '@new-zion/assets/png/mining.png';
 import Typography from '@mui/material/Typography';
-import Button from '@mui/material/Button';
-import { questions } from '@merchant/app/modules/start/core/constant/about';
-import { ImageContainer, MoreQuestion } from '@merchant/app/modules/start/core/style/master';
-import { Link } from 'react-router-dom';
+import {questions} from '@merchant/app/modules/start/core/constant/about';
+import {ImageContainer, MoreQuestion} from '@merchant/app/modules/start/core/style/master';
+import {Link} from 'react-router-dom';
 
 const About = () => {
   return (

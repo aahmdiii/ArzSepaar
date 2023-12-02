@@ -3,10 +3,9 @@ import Percentage from '@new-zion/assets/svg/percentage.svg';
 import ShapeMask from '@new-zion/assets/svg/shape-mask.svg';
 import Headset from '@new-zion/assets/svg/headset-one.svg';
 
-import CircleStyleTop from '@new-zion/assets/svg/dealerz_top.svg';
-import CircleStyleRightTop from '@new-zion/assets/svg/dealerz_right_top.svg';
+import circleStyleTop from '@new-zion/assets/png/dealerz_top.png';
 import circleStyleLeft from '@new-zion/assets/png/dealerz_left.png';
-import CircleStyleRightBottom from '@new-zion/assets/svg/dealerz_right_button.svg';
+import circleStyleRightBottom from '@new-zion/assets/png/dearlz_right_button.png';
 
 import SvgIcon from '@mui/material/SvgIcon';
 import Box from '@mui/material/Box';
@@ -47,12 +46,12 @@ export const welcomeList = [
 export const shapes = {
   top: (
     <Box position={'absolute'} left={0} top={0}>
-      <CircleStyleTop />
+      <img src={circleStyleTop} alt="circleStyle_top"/>
     </Box>
   ),
   rightTop: (
     <Box position={'absolute'} right={20} top={20}>
-      <CircleStyleRightTop />
+      <img src={circleStyleRightBottom} alt="circleStyleRight_bottom"/>
     </Box>
   ),
   left: (
@@ -61,8 +60,8 @@ export const shapes = {
     </Box>
   ),
   rightBottom: (
-    <Box position={'absolute'} right={1} bottom={0}>
-      <CircleStyleRightBottom />
+    <Box position={'absolute'} right={0} bottom={0}>
+      <img src={circleStyleRightBottom} alt="circle_1" style={{ width: 100, height: 100 }}/>
     </Box>
   ),
 };
