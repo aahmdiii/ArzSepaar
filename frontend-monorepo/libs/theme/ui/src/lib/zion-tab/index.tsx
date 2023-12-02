@@ -1,4 +1,4 @@
-import React, { FC, SyntheticEvent } from 'react';
+import React, { FC, SyntheticEvent, useEffect } from 'react';
 import Tabs from '@mui/material/Tabs';
 import Box from '@mui/material/Box';
 import { TabItem } from './styled';
@@ -12,15 +12,18 @@ export interface IListTansItem {
 export interface IZionTabProps {
   listTabsItem: Array<IListTansItem>;
   value?: string;
-  callback: (event: SyntheticEvent, newValue: string) => void;
+  callback: (newValue: string) => void;
 }
 
 const ZionTab: FC<IZionTabProps> = ({ listTabsItem, value, callback }) => {
+  const onChange = (_event: SyntheticEvent, newValue: string) => {
+    callback(newValue);
+  };
   return (
     <Box sx={{ width: '100%' }}>
       <Tabs
         value={value}
-        onChange={callback}
+        onChange={onChange}
         variant="scrollable"
         scrollButtons="auto"
       >

@@ -37,13 +37,13 @@ export const WelcomeListItem = styled(ListItem)({
   gap: '25px',
   border: '1px solid #191919',
   padding: '10px 20px',
-  '&:nth-child(2)': {
+  '&::nth-of-type(2)': {
     borderRadius: '0 20px 0 0',
   },
   '&:odd': {
     borderLeft: 'unset',
   },
-  '&:nth-child(n+2)': {
+  '&::nth-of-type(n+2)': {
     borderBottom: 'unset',
   },
 });

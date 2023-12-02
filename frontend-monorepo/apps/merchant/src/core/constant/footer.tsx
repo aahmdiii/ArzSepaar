@@ -1,7 +1,7 @@
 import IconFacebook from '@new-zion/assets/svg/facebook-icon.svg';
 import IconTwitter from '@new-zion/assets/svg/twitter-icon.svg';
 import IconYoutube from '@new-zion/assets/svg/youtube-icon.svg';
-import IconTelegram from '@new-zion/assets/svg/telegram-icon.svg';
+import IconTelegram from '@new-zion/assets/svg/telegram.svg';
 
 
 export const footerText = [

@@ -1,7 +1,11 @@
 import { Footer, MainContainer, ZionTab } from '@new-zion/theme-ui';
 import Divider from '@mui/material/Divider';
-import React, { useState } from 'react';
-import { initialInvoice, listTabsInvoice, TYPE_CURRENCIES } from '@checkout/core/constant';
+import React, { useEffect, useState } from 'react';
+import {
+  initialInvoice,
+  listTabsInvoice,
+  TYPE_CURRENCIES,
+} from '@checkout/core/constant';
 import OrderDetail from '@checkout/core/components/OrderDetail';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
@@ -26,6 +30,7 @@ const Invoice = () => {
     invoice,
     setInvoice,
   });
+
   return (
     <InvoiceContainer>
       <InvoiceHeader>
@@ -36,7 +41,11 @@ const Invoice = () => {
       <Container sx={{ maxWidth: 'unset !important' }}>
         <InvoiceMain>
           <MainContainer>
-            <OrderDetail shopName={invoice.shop_name} amount={invoice.amount} currency={invoice.currency} />
+            <OrderDetail
+              shopName={invoice.shop_name}
+              amount={invoice.amount}
+              currency={invoice.currency}
+            />
             <Stack padding={'20px'}>
               <Stack mb={'20px'}>
                 <Typography variant={'largeBold'}>

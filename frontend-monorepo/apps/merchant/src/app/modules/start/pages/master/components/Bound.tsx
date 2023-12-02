@@ -19,13 +19,16 @@ const Bound = () => {
                   width={'100%'}
                   height={'320px'}
                   alt="circle"
+                  style={{ maxWidth: 300 }}
                 />
               </Box>
               <Box
                 position={'absolute'}
                 top={index !== 2 ? '50%' : '60%'}
-                left={index !== 2 ? '30%' : '33%'}
-                sx={{ transform: 'translate(-50%,-50%)' }}
+                left={index !== 2 ? '45px' : '30px'}
+                sx={{
+                  transform: 'translateY(-50%)',
+                }}
               >
                 <img
                   src={item.icon.path}

@@ -23,7 +23,7 @@ const useApiHook = ({ setUrl, setCurrencies, invoice, setInvoice }: Props) => {
   // ------------------------- methods --------------------------------
   const { mutate: getInvoice } = useMutation(invoiceApi.getInvoicesById);
   const { mutate: payment } = useMutation(invoiceApi.generatePayment);
-  const changeTab = (_event: React.SyntheticEvent, newValue: string) => {
+  const changeTab = (newValue: string) => {
     let filterCurrencies = [];
     setUrl(newValue);
     switch (newValue) {
@@ -72,12 +72,12 @@ const useApiHook = ({ setUrl, setCurrencies, invoice, setInvoice }: Props) => {
             ]);
             setLoading(false);
             if (invoiceData.shop_active) {
-              setInvoice(invoiceData);
-              const currenciesActive = data.shop_currencies.filter(
+              invoiceData.shop_currencies = invoiceData.shop_currencies.filter(
                 (item: IShopCurrency) => item.active
               );
-              setCurrencies(currenciesActive);
-              setFilteredCurrencies(currenciesActive);
+              setInvoice(invoiceData);
+              setCurrencies(invoiceData.shop_currencies);
+              setFilteredCurrencies(invoiceData.shop_currencies);
             } else {
               navigate(
                 { pathname: '/error/503' },
@@ -124,6 +124,10 @@ const useApiHook = ({ setUrl, setCurrencies, invoice, setInvoice }: Props) => {
     setLoading(true);
     getInvoiceApi();
   }, [id]);
+
+  useEffect(() => {
+    changeTab(TYPE_CURRENCIES.POPULAR);
+  }, [invoice]);
 
   return { changeTab, onChangeSearch, generatePayment };
 };

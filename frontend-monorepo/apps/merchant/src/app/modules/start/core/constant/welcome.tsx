@@ -6,8 +6,6 @@ import Headset from '@new-zion/assets/svg/headset-one.svg';
 import circleStyleTop from '@new-zion/assets/png/dealerz_top.png';
 import circleStyleLeft from '@new-zion/assets/png/dealerz_left.png';
 import circleStyleRightBottom from '@new-zion/assets/png/dearlz_right_button.png';
-
-import SvgIcon from '@mui/material/SvgIcon';
 import Box from '@mui/material/Box';
 
 export const welcomeList = [
@@ -15,13 +13,7 @@ export const welcomeList = [
     title: '50+',
     description1: 'cryptocurrencies',
     description2: 'available',
-    icon: (
-      <Box>
-        <SvgIcon sx={{ width: 25, height: 25 }}>
-          <BitcoinConverter />
-        </SvgIcon>
-      </Box>
-    ),
+    icon: <BitcoinConverter />,
   },
   {
     title: ' 1%',
@@ -46,12 +38,12 @@ export const welcomeList = [
 export const shapes = {
   top: (
     <Box position={'absolute'} left={0} top={0}>
-      <img src={circleStyleTop} alt="circleStyle_top"/>
+      <img src={circleStyleTop} alt="circleStyle_top" />
     </Box>
   ),
   rightTop: (
     <Box position={'absolute'} right={20} top={20}>
-      <img src={circleStyleRightBottom} alt="circleStyleRight_bottom"/>
+      <img src={circleStyleRightBottom} alt="circleStyleRight_bottom" />
     </Box>
   ),
   left: (
@@ -61,7 +53,11 @@ export const shapes = {
   ),
   rightBottom: (
     <Box position={'absolute'} right={0} bottom={0}>
-      <img src={circleStyleRightBottom} alt="circle_1" style={{ width: 100, height: 100 }}/>
+      <img
+        src={circleStyleRightBottom}
+        alt="circle_1"
+        style={{ width: 100, height: 100 }}
+      />
     </Box>
   ),
 };

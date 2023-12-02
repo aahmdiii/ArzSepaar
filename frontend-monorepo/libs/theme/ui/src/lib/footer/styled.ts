@@ -8,6 +8,9 @@ export const IconFooterBox = styled(Box)(({ theme }) => ({
   padding: 6,
   border: '1px solid',
   borderColor: (theme.palette.secondary as ZionColor)['200'],
+  '& svg': {
+    minWidth: 17,
+  },
 }));
 
 export const ContainerBox = styled(Box)(({ theme }) => ({

@@ -14,7 +14,6 @@ import {
   welcomeList,
 } from '@merchant/app/modules/start/core/constant/welcome';
 import SvgIcon from '@mui/material/SvgIcon';
-import Percentage from '@new-zion/assets/svg/percentage.svg';
 
 const Welcome = () => {
   return (
@@ -46,9 +45,7 @@ const Welcome = () => {
           <List sx={{ display: 'flex', flexWrap: 'wrap' }}>
             {welcomeList.map((item, index) => (
               <WelcomeListItem key={index}>
-                <Box>
-                  <SvgIcon sx={{ width: 25, height: 25 }}>{item.icon}</SvgIcon>
-                </Box>
+                <SvgIcon sx={{ width: 25, height: 25 }}>{item.icon}</SvgIcon>
                 <Stack>
                   <Typography variant={'largeBold'} color={'secondary.main'}>
                     {item.title}

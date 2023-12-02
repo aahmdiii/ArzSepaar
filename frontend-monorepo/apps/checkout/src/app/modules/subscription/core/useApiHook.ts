@@ -31,24 +31,21 @@ const useApiHook = ({
     subscriptionApi.getSubscriptionById
   );
   const { mutate: payment } = useMutation(subscriptionApi.generatePayment);
-  const changeTab = (_event: React.SyntheticEvent, newValue: string) => {
+  const changeTab = (newValue: string) => {
     let filterCurrencies = [];
     setUrl(newValue);
     switch (newValue) {
     case TYPE_CURRENCIES.POPULAR:
-      console.log(subscription.shop_currencies);
       filterCurrencies = subscription.shop_currencies.filter(
         (item) => item.currency_popular === 'True'
       );
       break;
     case TYPE_CURRENCIES.STABLE:
-      console.log(subscription.shop_currencies);
       filterCurrencies = subscription.shop_currencies.filter(
         (item) => item.currency_stable === 'True'
       );
       break;
     default:
-      console.log(subscription.shop_currencies);
       filterCurrencies = subscription.shop_currencies;
       break;
     }
@@ -101,15 +98,15 @@ const useApiHook = ({
               'shop_active',
               'shop_currencies',
             ]);
-            console.log(subscriptionData, 'subscriptionData');
             setLoading(false);
-            if (subscriptionData.shop_active) {
-              setSubscription(subscriptionData);
-              const currenciesActive = data.shop_currencies.filter(
+            subscriptionData.shop_currencies =
+              subscriptionData.shop_currencies.filter(
                 (item: IShopCurrency) => item.active
               );
-              setCurrencies(currenciesActive);
-              setFilteredCurrencies(currenciesActive);
+            if (subscriptionData.shop_active) {
+              setSubscription(subscriptionData);
+              setCurrencies(subscriptionData.shop_currencies);
+              setFilteredCurrencies(subscriptionData.shop_currencies);
             } else {
               navigate(
                 { pathname: '/error/503' },
@@ -130,6 +127,9 @@ const useApiHook = ({
       );
   }, [id]);
 
+  useEffect(() => {
+    changeTab(TYPE_CURRENCIES.POPULAR);
+  }, [subscription]);
   return { changeTab, onChangeSearch, generatePayment };
 };
 
