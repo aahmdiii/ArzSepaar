@@ -186,6 +186,7 @@ services:
       - LOGIN_URL=${LOGIN_URL}
       - GATEWAY_TYPE=PRIVATE
       - CHECKOUT_SUBSCRIPTION_URL=${CHECKOUT_SUBSCRIPTION_URL}
+      - PAYMENT_EXPIRATION=${PAYMENT_EXPIRATION}
   gateway-public:
     <<: *gateway
     ports:
@@ -230,6 +231,7 @@ services:
       - LOGIN_URL=${LOGIN_URL}
       - GATEWAY_TYPE=PUBLIC
       - CHECKOUT_SUBSCRIPTION_URL=${CHECKOUT_SUBSCRIPTION_URL}
+      - PAYMENT_EXPIRATION=${PAYMENT_EXPIRATION}
   gateway-merchant:
     <<: *gateway
     ports:
@@ -276,6 +278,7 @@ services:
       - IP_REQUIRED=${IP_REQUIRED}
       - OTP_REQUIRED=${OTP_REQUIRED}
       - CHECKOUT_SUBSCRIPTION_URL=${CHECKOUT_SUBSCRIPTION_URL}
+      - PAYMENT_EXPIRATION=${PAYMENT_EXPIRATION}
   gateway-support:
     <<: *gateway
     ports:
@@ -322,6 +325,7 @@ services:
       - IP_REQUIRED=${IP_REQUIRED}
       - OTP_REQUIRED=${OTP_REQUIRED}
       - CHECKOUT_SUBSCRIPTION_URL=${CHECKOUT_SUBSCRIPTION_URL}
+      - PAYMENT_EXPIRATION=${PAYMENT_EXPIRATION}
   gateway-admin:
     <<: *gateway
     ports:
@@ -366,6 +370,7 @@ services:
       - LOGIN_URL=${LOGIN_URL}
       - GATEWAY_TYPE=ADMIN
       - CHECKOUT_SUBSCRIPTION_URL=${CHECKOUT_SUBSCRIPTION_URL}
+      - PAYMENT_EXPIRATION=${PAYMENT_EXPIRATION}
   gateway-auth:
     <<: *gateway
     ports:
@@ -413,6 +418,7 @@ services:
       - SUPPORT_GROUPS=${SUPPORT_GROUPS}
       - MERCHANT_LOGIN_REDIRECT_URL=${MERCHANT_LOGIN_REDIRECT_URL}
       - SUPPORT_LOGIN_REDIRECT_URL=${SUPPORT_LOGIN_REDIRECT_URL}
+      - PAYMENT_EXPIRATION=${PAYMENT_EXPIRATION}
   gateway-doc:
     <<: *gateway
     ports:
@@ -457,6 +463,7 @@ services:
       - LOGIN_URL=${LOGIN_URL}
       - GATEWAY_TYPE=DOC
       - CHECKOUT_SUBSCRIPTION_URL=${CHECKOUT_SUBSCRIPTION_URL}
+      - PAYMENT_EXPIRATION=${PAYMENT_EXPIRATION}
   gateway-frontend:
     <<: *gateway
     ports:
@@ -501,6 +508,7 @@ services:
       - LOGIN_URL=${LOGIN_URL}
       - GATEWAY_TYPE=FRONTEND
       - CHECKOUT_SUBSCRIPTION_URL=${CHECKOUT_SUBSCRIPTION_URL}
+      - PAYMENT_EXPIRATION=${PAYMENT_EXPIRATION}
   gateway-migrate:
     <<: *gateway
     command: /bin/bash -c "bin/manage.pex migrate && bin/manage.pex createviewtable"
@@ -544,6 +552,7 @@ services:
       - STATIC_URL=${STATIC_URL}
       - LOGIN_URL=${LOGIN_URL}
       - CHECKOUT_SUBSCRIPTION_URL=${CHECKOUT_SUBSCRIPTION_URL}
+      - PAYMENT_EXPIRATION=${PAYMENT_EXPIRATION}
   btc-api:
     <<: *blockchain-api
     ports:

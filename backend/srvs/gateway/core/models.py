@@ -157,13 +157,13 @@ from backend.srvs.gateway.core.settings import (
     CHECKOUT_SUBSCRIPTION_URL,
     CRYPTO_DECIMAL_PLACES,
     CRYPTO_MAX_DIGITS,
-    INVOICE_EXPIRATION,
     LIVE_COIN_WATCH_API_KEY,
     LIVE_COIN_WATCH_API_URL,
     MAX_NUM_SHOPS,
     MIN_BANK_DEPOSIT_AMOUNT,
     MIN_CONVERTABLE_AMOUNT,
     MOCK_TRANSACTION_DELAYED_RATE,
+    PAYMENT_EXPIRATION,
     PERCENTAGE_DECIMAL_PLACES,
     PERCENTAGE_MAX_DIGITS,
     PRICE_DECIMALS,
@@ -2594,7 +2594,7 @@ class Payment(TransactionRequest):
                 self.commission_paid_by_user = shop_currency.commission_paid_by_user
 
             # As the price of the coins changes a lot, we need this
-            due_date = timezone.now() + timedelta(seconds=INVOICE_EXPIRATION)
+            due_date = timezone.now() + timedelta(seconds=PAYMENT_EXPIRATION)
             self.due_date = due_date
 
             # Total payment amount is depend on who going to pay the fee

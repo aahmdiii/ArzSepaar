@@ -294,6 +294,7 @@ API = {
         "REGEX_VALIDATOR_STRING",
         r"^[a-zA-Z0-9-]{1,20}$",
     ),
+    "PAYMENT_EXPIRATION": env.int("PAYMENT_EXPIRATION", 1200),
 }
 
 AUTH = {
