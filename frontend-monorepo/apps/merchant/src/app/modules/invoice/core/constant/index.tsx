@@ -48,8 +48,8 @@ export const headerInvoiceTableTableMobile: IHeaderCell[] = [
     textAlign: 'center',
   },
   {
-    id: 'createdAt',
-    label: 'global.createdAt',
+    id: '4',
+    label: 'global.invoiceLink',
     textAlign: 'center',
   },
   {

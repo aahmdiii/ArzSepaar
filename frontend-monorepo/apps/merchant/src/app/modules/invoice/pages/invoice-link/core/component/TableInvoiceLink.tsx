@@ -110,13 +110,11 @@ export const TableInvoiceLink: FC<ITableInvoiceLink> = ({
             <TableCell
               align="center"
               sx={{
-                display: isMobile ? 'none' : 'flex',
                 justifyContent: 'center',
                 alignItems: 'center',
               }}
             >
               <Box
-                display="flex"
                 onClick={() =>
                   copyToClipboard(
                     import.meta.env.VITE_CHECKOUT + 'invoice/' + row.id + '/'
@@ -126,24 +124,23 @@ export const TableInvoiceLink: FC<ITableInvoiceLink> = ({
                 <Typography
                   sx={{
                     cursor: 'pointer',
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                    minWidth: '87px',
-                    maxWidth: '200px',
-                    whiteSpace: 'nowrap',
                   }}
+                  variant="xxSmallMedium"
                 >
                   {import.meta.env.VITE_CHECKOUT.substr(0, 5) +
                     '...' +
                     'invoice/' +
-                    row.id}
+                    row.id.substr(0, 10)}
                 </Typography>
                 <SvgIcon width="20px" sx={{ height: '20px', opacity: 0.6 }}>
                   <CopyIcon />
                 </SvgIcon>
               </Box>
             </TableCell>
-            <TableCell align="center">
+            <TableCell
+              align="center"
+              sx={{ display: isMobile ? 'none' : 'table-cell' }}
+            >
               {moment(row.created_at).format('DD MMM YYYY hh:mm a')}
             </TableCell>
             <TableCell
