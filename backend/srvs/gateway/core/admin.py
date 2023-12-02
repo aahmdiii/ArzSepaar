@@ -246,7 +246,7 @@ class PaymentAdmin(admin.ModelAdmin):
         "real_fee",
     )
     list_filter = ("currency", ("created_at", DateFieldListFilter))
-    search_fields = ("id", "address")
+    search_fields = ("id", "wallet__address")
     ordering = ("-created_at",)
     actions = [
         "extract_transactions",
