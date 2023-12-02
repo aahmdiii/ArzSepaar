@@ -386,7 +386,7 @@ class ManualCollectPayment(Serializer):
 
 class ApproveConversionSerializer(Serializer):
     address: CharField = CharField(max_length=256, write_only=True)
-    private_key: CharField = CharField(max_length=256, write_only=True)
+    private_key: CharField = CharField(max_length=5000, write_only=True)
 
 
 class ManualWithdrawalSerializer(Serializer):
@@ -430,7 +430,7 @@ class ManualWithdrawalSerializer(Serializer):
 
 class ApproveWithdrawalSerializer(Serializer):
     address: CharField = CharField(max_length=256, write_only=True)
-    private_key: CharField = CharField(max_length=256, write_only=True)
+    private_key: CharField = CharField(max_length=5000, write_only=True)
 
 
 class PaymentSerializer(BaseSerializer):
