@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import React, { FC } from 'react';
 import { CurrencyInfo, MainContainer, ZionSwitch } from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
@@ -31,6 +31,81 @@ const MainPage: FC<IMainPage> = ({
   autoConvertCurrencyName,
 }) => {
   const { t } = useTranslation();
+  const currencyName = () => {
+    if (autoConvertSwitchValue && autoConvertCurrencyName) {
+      return (
+        <Typography
+          variant="xLarge"
+          color={(theme) => (theme.palette.primary as ZionColor)['main']}
+        >
+          {autoConvertCurrencyName}
+        </Typography>
+      );
+    } else if (
+      autoConvertCurrencyName === undefined &&
+      autoConvertSwitchValue
+    ) {
+      return (
+        <Box sx={{ marginTop: '15px' }}>
+          <Typography
+            variant="xMedium"
+            color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+          >
+            {t('global.NoDataYet')}
+          </Typography>
+        </Box>
+      );
+    }
+    return (
+      <Box
+        style={{
+          width: '50px',
+          height: '10px',
+          backgroundColor: '#D2D3D7',
+          borderRadius: '8px',
+          marginTop: '5px',
+        }}
+      />
+    );
+  };
+
+  const currencyBox = () => {
+    if (autoConvertSwitchValue) {
+      const hasAutoConvert = currencyList.some((item) => item.auto_convert);
+
+      if (hasAutoConvert) {
+        return (
+          <>
+            {currencyList.map((item) =>
+              item.auto_convert ? (
+                <CurrencyItemBox key={item.name} currencyTitle={item.name} />
+              ) : null
+            )}
+          </>
+        );
+      } else {
+        return (
+          <Typography
+            variant="xMedium"
+            color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+          >
+            {t('global.NoDataYet')}
+          </Typography>
+        );
+      }
+    }
+    return (
+      <Box
+        style={{
+          width: '50px',
+          height: '10px',
+          backgroundColor: '#D2D3D7',
+          borderRadius: '8px',
+          marginTop: '5px',
+        }}
+      />
+    );
+  };
   return (
     <Box mb="40px">
       <MainContainer>
@@ -71,28 +146,7 @@ const MainPage: FC<IMainPage> = ({
             <Typography variant="smallMedium" sx={{ opacity: '0.6' }}>
               {t('settings.autoConvert.autoConvertCurrencyDescribe')}
             </Typography>
-            <Box width="200px">
-              {autoConvertSwitchValue ? (
-                <Typography
-                  variant="xxxLarge"
-                  color={(theme) =>
-                    (theme.palette.primary as ZionColor)['main']
-                  }
-                >
-                  {autoConvertCurrencyName}
-                </Typography>
-              ) : (
-                <Box
-                  style={{
-                    width: '50px',
-                    height: '10px',
-                    backgroundColor: '#D2D3D7',
-                    borderRadius: '8px',
-                    marginTop: '5px',
-                  }}
-                />
-              )}
-            </Box>
+            <Box width="200px">{currencyName()}</Box>
           </Box>
           <Box display="flex" flexDirection="column" mt={4}>
             <Typography variant="largeBold">
@@ -103,28 +157,8 @@ const MainPage: FC<IMainPage> = ({
             </Typography>
           </Box>
           <Box display="flex" flexWrap="wrap" gap={1} mt={2}>
-            {autoConvertSwitchValue ? (
-              <>
-                {currencyList.map(
-                  (item) =>
-                    item.auto_convert && (
-                      <CurrencyItemBox currencyTitle={item.name} />
-                    )
-                )}
-              </>
-            ) : (
-              <Box
-                style={{
-                  width: '50px',
-                  height: '10px',
-                  backgroundColor: '#D2D3D7',
-                  borderRadius: '8px',
-                  marginTop: '5px',
-                }}
-              />
-            )}
+            {currencyBox()}
           </Box>
-
           <Box mt={2}>
             {autoConvertSwitchValue && (
               <Button
