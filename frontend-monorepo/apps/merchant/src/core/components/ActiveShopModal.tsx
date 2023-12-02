@@ -1,4 +1,4 @@
-import {FC} from 'react';
+import {FC, useState} from 'react';
 import {ZionModal} from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
@@ -19,8 +19,9 @@ export interface IActiveShopModal {
 const ActiveShopModal:FC<IActiveShopModal> = ({ isOpenModalCreate, setIsOpenModalCreate, setIsCreateNewShop, allShops }) => {
   const { currentShop, setCurrentShop } = useShopContext();
   const { mutate: updateDefaultShop, isLoading: isLoadingUpdateDefaultShop } = useMutation(getShops.useUpdateShopActive);
-
+  const [targetShop, setTargetShop] = useState('');
   const changeDefault = (shop: IProfile) => {
+    setTargetShop(shop.id);
     updateDefaultShop({ id: shop.id }, {
       onSuccess: ({ data }) => {
         setCurrentShop(shop);
@@ -41,7 +42,7 @@ const ActiveShopModal:FC<IActiveShopModal> = ({ isOpenModalCreate, setIsOpenModa
       <Box display="flex" justifyContent="center" flexDirection="column" marginX="auto" marginTop={2} gap={1} px={2}>
         {allShops.map((item) => (
           <WidgetSelectShop
-            isLoading={item.id === currentShop?.id && isLoadingUpdateDefaultShop}
+            isLoading={item.id === targetShop && isLoadingUpdateDefaultShop}
             isDefault={item.id === currentShop?.id}
             shopInfo={item} setDefaultID={(shop) => changeDefault(shop)}
           />

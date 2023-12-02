@@ -37,7 +37,7 @@ const WidgetSelectShop:FC<IWidgetSelectShop> = ({ shopInfo, isDefault, setDefaul
           </Typography>
         </Box>
         {isLoading && <CircularProgress size={20} color="primary" />}
-        {!isDefault &&
+        {!isDefault && !isLoading &&
           <Box>
             <SvgIcon sx={{ width: '25px', height: '25px' }}>
               <ArrowRightSvg />

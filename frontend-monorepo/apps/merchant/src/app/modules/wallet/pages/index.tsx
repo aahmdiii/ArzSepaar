@@ -21,6 +21,7 @@ const Wallet = () => {
   const {
     mutate: useGetUserBalance,
     data: balanceAvailableList = { data: [] },
+    isLoading: isLoadingBalance
   } = useMutation(walletApi.useGetBalanceAvailable);
 
   useEffect(() => {
@@ -29,7 +30,7 @@ const Wallet = () => {
       // eslint-disable-next-line react-hooks/rules-of-hooks
       useGetUserBalance({ id: currentShop.id });
     }
-  }, []);
+  }, [currentShop]);
 
   const estimatedBalances: IEstimatedBalance = {
     balance: estimatedBalance ? estimatedBalance.data.balance : 0,
@@ -38,7 +39,7 @@ const Wallet = () => {
     <Box display="flex" flexDirection="column" gap={4} mb={8} mt={2}>
       <HeaderPage balance={estimatedBalances.balance} />
       <BalanceDescription />
-      <BalanceDetailTable dataTable={balanceAvailableList.data} />
+      <BalanceDetailTable dataTable={balanceAvailableList.data} isLoading={isLoadingBalance} />
     </Box>
   );
 };

@@ -1,4 +1,4 @@
-import React, { FC, useState } from 'react';
+import React, {FC, useEffect, useState} from 'react';
 import Box from '@mui/material/Box';
 import TextField from '@mui/material/TextField';
 import FilterDateCard from '../component/FilterDateCard';
@@ -29,6 +29,7 @@ export interface IFilterTab {
   setStateDatePicker: React.Dispatch<React.SetStateAction<StateType[]>>;
   acceptDatePicker: () => void;
   isShowAllTime: boolean;
+  setIsShowAllTime: (event:boolean) => void
 }
 
 const FilterTab: FC<IFilterTab> = ({
@@ -42,29 +43,34 @@ const FilterTab: FC<IFilterTab> = ({
   setStateDatePicker,
   acceptDatePicker,
   isShowAllTime = false,
+  setIsShowAllTime
 }) => {
   const [timeUnit, setTimeUnit] = useState('year');
   const date = moment.now();
   const month = () => {
     setCreatedAtLt(moment(date).format());
+    setIsShowAllTime(true);
     setCreatedAtGt(moment().subtract(1, 'month').format());
     setTypeUnit('day');
     setTimeUnit('month');
   };
   const week = () => {
     setCreatedAtLt(moment(date).format());
+    setIsShowAllTime(true);
     setCreatedAtGt(moment().subtract(1, 'week').format());
     setTypeUnit('day');
     setTimeUnit('week');
   };
   const years = () => {
     setCreatedAtLt(moment(date).format());
+    setIsShowAllTime(true);
     setCreatedAtGt(moment().subtract(1, 'year').format());
     setTypeUnit('month');
     setTimeUnit('year');
   };
   const allTimes = () => {
     setCreatedAtLt(moment(date).format());
+    setIsShowAllTime(true);
     setCreatedAtGt(moment().subtract(10, 'years').format());
     setTypeUnit('month');
     setTimeUnit('years');
@@ -73,6 +79,7 @@ const FilterTab: FC<IFilterTab> = ({
   const location = useLocation();
   const pathName = location.pathname.split('/')[2];
   const { t } = useTranslation();
+
   return (
     <Box p={2} display="flex" flexDirection="column">
       <Box
@@ -101,22 +108,22 @@ const FilterTab: FC<IFilterTab> = ({
             />
           </Box>
           <FilterDateCard
-            isActive={timeUnit === 'week'}
+            isActive={timeUnit === 'week' && isShowAllTime}
             label={t('analytics.week')}
             callback={week}
           />
           <FilterDateCard
-            isActive={timeUnit === 'month'}
+            isActive={timeUnit === 'month' && isShowAllTime}
             label={t('analytics.month')}
             callback={month}
           />
           <FilterDateCard
-            isActive={timeUnit === 'year'}
+            isActive={timeUnit === 'year' && isShowAllTime}
             label={t('analytics.year')}
             callback={years}
           />
           <FilterDateCard
-            isActive={timeUnit === 'years'}
+            isActive={timeUnit === 'years' && isShowAllTime}
             label={t('analytics.allTimes')}
             callback={allTimes}
           />

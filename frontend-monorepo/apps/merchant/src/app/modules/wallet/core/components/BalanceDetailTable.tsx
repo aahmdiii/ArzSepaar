@@ -21,9 +21,10 @@ import Divider from '@mui/material/Divider';
 
 export interface IBalanceDetailTable {
   dataTable: IIDetailTable[];
+  isLoading: boolean
 }
 
-const BalanceDetailTable: FC<IBalanceDetailTable> = ({ dataTable }) => {
+const BalanceDetailTable: FC<IBalanceDetailTable> = ({ dataTable, isLoading  }) => {
   const { t } = useTranslation();
   return (
     <Box width={{ lg: '100%' }}>
@@ -50,7 +51,13 @@ const BalanceDetailTable: FC<IBalanceDetailTable> = ({ dataTable }) => {
         </Box>
         <Divider />
         <TableList headerCells={headerTable}>
-          {dataTable.length > 0 ? (
+          {isLoading ? (
+            <SkeletonTable />
+          ) : dataTable.length === 0 ? (
+            <Box p={3}>
+              <Typography>Not Found Data</Typography>
+            </Box>
+          ) : (
             <>
               {dataTable.map((row) => (
                 <TableRow>
@@ -74,9 +81,8 @@ const BalanceDetailTable: FC<IBalanceDetailTable> = ({ dataTable }) => {
                 </TableRow>
               ))}
             </>
-          ) : (
-            <SkeletonTable />
-          )}
+          )
+          }
         </TableList>
       </MainContainer>
     </Box>

@@ -125,6 +125,7 @@ const PaymentStatistics: FC = () => {
         stateDatePicker={datePickerField}
         acceptDatePicker={acceptedDatePicker}
         isShowAllTime={isShowAllTime}
+        setIsShowAllTime={setIsShowAllTime}
       />
       {chartType === 'bar' ? (
         <Box

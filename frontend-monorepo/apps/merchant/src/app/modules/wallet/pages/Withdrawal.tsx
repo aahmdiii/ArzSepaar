@@ -92,7 +92,7 @@ const Withdrawal: FC = () => {
           setWalletList(listWallets);
           setWithDrawData((prevDate) => ({
             ...prevDate,
-            address: data?.results[0].address,
+            address: data?.results[0]?.address,
           }));
         },
       }
