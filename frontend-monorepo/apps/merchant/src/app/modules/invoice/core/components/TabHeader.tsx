@@ -9,7 +9,7 @@ import React, { FC } from 'react';
 export interface ITab {
   listItemTab: IListTabsItem[];
   val: string;
-  callback: (event: React.SyntheticEvent, newValue: string) => void;
+  callback: (newValue: string) => void;
 }
 
 const TabHeader: FC<ITab> = ({ listItemTab, val, callback }) => {

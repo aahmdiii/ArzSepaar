@@ -17,7 +17,7 @@ const Dashboard: FC = () => {
   const location = useLocation();
   const [url, setUrl] = useState<string>(location.pathname.split('/')[3]);
   const { t } = useTranslation();
-  const changeTab = (event: React.SyntheticEvent, newValue: string) => {
+  const changeTab = (newValue: string) => {
     setUrl(newValue);
     navigate(`/affiliate/dashboard/${newValue}`);
   };
@@ -50,7 +50,7 @@ const Dashboard: FC = () => {
           <Box paddingLeft={1}>
             <ZionTab
               listTabsItem={tabTableReferral}
-              callback={changeTab}
+              callback={(event) => changeTab(event)}
               value={url}
             />
           </Box>

@@ -9,14 +9,14 @@ const Account: FC = () => {
   const location = useLocation();
   const [url, setUrl] = useState<string>(location.pathname.split('/')[2]);
   const navigate = useNavigate();
-  const changeTab = (event: React.SyntheticEvent, newValue: string) => {
+  const changeTab = (newValue: string) => {
     setUrl(newValue);
     navigate(`/account/${newValue}`);
   };
 
   return (
     <Box mb={4} mt={2}>
-      <TabHeader listItemTab={listTabsItem} val={url} callback={changeTab} />
+      <TabHeader listItemTab={listTabsItem} val={url} callback={(event)=> changeTab(event)} />
       <Divider />
       <Box mt={3}>
         <Outlet />

@@ -9,7 +9,7 @@ const Affiliate: FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const [url, setUrl] = useState<string>(location.pathname.split('/')[2]);
-  const changeTab = (event: React.SyntheticEvent, newValue: string) => {
+  const changeTab = (newValue: string) => {
     setUrl(newValue);
     if (newValue === 'dashboard') {
       navigate(`/affiliate/${newValue}/income`);
@@ -23,7 +23,7 @@ const Affiliate: FC = () => {
 
   return (
     <Box mb={4} mt={2}>
-      <TabHeader listItemTab={listTabsItemAffiliate} val={url} callback={changeTab}/>
+      <TabHeader listItemTab={listTabsItemAffiliate} val={url} callback={(event) => changeTab(event)}/>
       <Divider/>
       <Box mt={2} mb={4}>
         <Outlet/>

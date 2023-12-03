@@ -9,7 +9,7 @@ const SettingPage:FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [url, setUrl] = useState(location.pathname.split('/')[2]);
-  const changeTab = (event:React.SyntheticEvent, newValue:string) =>
+  const changeTab = (newValue:string) =>
   {
     setUrl(newValue)
     navigate(`/settings/${newValue}`)

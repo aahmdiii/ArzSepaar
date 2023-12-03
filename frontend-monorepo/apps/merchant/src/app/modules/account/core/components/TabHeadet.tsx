@@ -8,7 +8,7 @@ import {IListTabsItem} from '@merchant/app/modules/account/core/model';
 export interface  ITab{
   listItemTab: IListTabsItem[],
   val: string,
-  callback: (event: React.SyntheticEvent, newValue: string) => void
+  callback: (newValue: string) => void
 }
 
 

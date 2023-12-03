@@ -14,7 +14,7 @@ const Analytics: FC = () => {
   const {t} = useTranslation();
   const [url, setUrl] = useState(location.pathname.split('/')[2]);
   const navigate = useNavigate();
-  const changeTab = (event: React.SyntheticEvent, newValue: string) => {
+  const changeTab = (newValue: string) => {
     if (newValue === 'payment') {
       navigate(`/analytics/${newValue}/line`);
     } else {
@@ -50,7 +50,7 @@ const Analytics: FC = () => {
       />
       <ZionBaseCard isLine={false} title="analytics.title" description="analytics.descriptionCard"
         moreDescription={t('analytics.moreDescribe')}>
-        <ZionTab listTabsItem={tabList} value={url} callback={(event, newValue) => changeTab(event, newValue)}/>
+        <ZionTab listTabsItem={tabList} value={url} callback={(newValue) => changeTab(newValue)}/>
         <Divider/>
         <Outlet/>
       </ZionBaseCard>

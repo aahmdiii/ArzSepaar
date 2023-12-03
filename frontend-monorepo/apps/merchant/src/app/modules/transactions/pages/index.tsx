@@ -14,7 +14,7 @@ const Transactions: FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [url, setUrl] = useState<string>(location.pathname.split('/')[2]);
-  const changeTab = (event: React.SyntheticEvent, newValue: string) => {
+  const changeTab = (newValue: string) => {
     setUrl(newValue);
     navigate(`/transactions/${newValue}`);
   };
@@ -41,7 +41,7 @@ const Transactions: FC = () => {
         <Box paddingLeft={2}>
           <ZionTab
             listTabsItem={listTabsItemTransactions}
-            callback={changeTab}
+            callback={(event) => changeTab(event) }
             value={url}
           />
         </Box>
