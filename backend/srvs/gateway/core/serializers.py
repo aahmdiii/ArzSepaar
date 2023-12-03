@@ -327,7 +327,7 @@ class CreateConversionTransferSerializer(Serializer):
     )
     transaction_hash: CharField = CharField(read_only=True)
     height: IntegerField = IntegerField(read_only=True)
-    type: IntegerField = IntegerField(read_only=True)
+    type: CharField = CharField(read_only=True)
     block_date: DateTimeField = DateTimeField(read_only=True)
 
 
