@@ -15,6 +15,7 @@ from rest_framework.fields import (
     HiddenField,
     IntegerField,
     RegexField,
+    SerializerMethodField,
     SlugField,
     URLField,
     UUIDField,
@@ -98,11 +99,11 @@ class ShopSerializer(BaseSerializer):
     name: CharField = CharField(read_only=True)
     active: BooleanField = BooleanField(read_only=True)
     webhook_url: URLField = URLField(read_only=True)
-
     auto_convert_currency_name = CharField(
         source="auto_convert_currency.name",
         read_only=True,
     )
+    membership: SerializerMethodField = SerializerMethodField()
 
     class Meta:
         model = Shop
@@ -117,7 +118,15 @@ class ShopSerializer(BaseSerializer):
             "auto_convert_currency",
             "auto_convert_currency_name",
             "auto_convert",
+            "membership",
         ]
+
+    def get_membership(self: Self, obj: Shop) -> dict | None:
+        user: User = self.context["request"].user
+        membership = obj.member_set.filter(user__id=user.id)
+        if membership.exists():
+            return MemberSerializer(membership.first()).data
+        return None
 
 
 class UserSerializer(ModelSerializer):
