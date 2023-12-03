@@ -128,13 +128,13 @@ def callback(request: Request):
             withdrawal_id = transaction["withdrawal_id"]
 
             result: dict | None = None
+            details = {
+                "withdrawal_id": withdrawal_id,
+            }
             try:
                 result = send_transaction(blockchain, transaction)
+                gateway.mark_withdrawal_pending(details=details)
             except Exception:
-                # send update to gateway
-                details = {
-                    "withdrawal_id": withdrawal_id,
-                }
                 gateway.mark_withdrawal_failed(details=details)
 
             if result is not None:
@@ -166,16 +166,16 @@ def callback(request: Request):
             }
 
             result: dict | None = None
+            details = {
+                "conversion_id": conversion_id,
+            }
             try:
                 result = blockchain.send_transaction(
                     priv_key=payload["private_key"],
                     transaction=_transaction,
                 )
+                gateway.mark_conversion_pending(details=details)
             except Exception:
-                # send update to gateway
-                details = {
-                    "conversion_id": conversion_id,
-                }
                 gateway.mark_conversion_failed(details=details)
 
             if result is not None:

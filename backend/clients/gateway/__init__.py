@@ -294,6 +294,10 @@ class GatewayClient:
         url = f"withdrawals/{withdrawal_id}/mark-withdrawal-failed/"
         self.rest.post(url=url, data={})
 
+    def mark_withdrawal_pending(self: Self, *, withdrawal_id: str) -> None:
+        url = f"withdrawals/{withdrawal_id}/mark-withdrawal-pending/"
+        self.rest.post(url=url, data={})
+
     def binance_withdraw(self: Self, conversion_id: str) -> dict:
         return self.rest.post(
             url=f"conversions/{conversion_id}/binance-withdraw/",
@@ -301,6 +305,10 @@ class GatewayClient:
 
     def mark_conversion_failed(self, *, conversion_id: str) -> None:
         url = f"conversions/{conversion_id}/mark-conversion-failed/"
+        self.rest.post(url=url, data={})
+
+    def mark_conversion_pending(self, *, conversion_id: str) -> None:
+        url = f"conversions/{conversion_id}/mark-conversion-pending/"
         self.rest.post(url=url, data={})
 
     def update_kyc_state(self: Self, details: dict) -> None:
@@ -426,6 +434,14 @@ class AsyncGatewayClient:
             },
         )
 
+    def mark_withdrawal_pending(self: Self, details: dict) -> None:
+        self.rabbit.publish(
+            {
+                "function": "mark_withdrawal_pending",
+                "payload": details,
+            },
+        )
+
     def update_convert_and_withdraw_from_binance(
         self: Self,
         conversion_id: str,
@@ -469,6 +485,14 @@ class AsyncGatewayClient:
         self.rabbit.publish(
             {
                 "function": "mark_conversion_failed",
+                "payload": details,
+            },
+        )
+
+    def mark_conversion_pending(self, details: dict):
+        self.rabbit.publish(
+            {
+                "function": "mark_conversion_pending",
                 "payload": details,
             },
         )

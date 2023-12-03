@@ -204,11 +204,21 @@ def callback(request: Request):
             withdrawal_id = details["withdrawal_id"]
             gateway.mark_withdrawal_failed(withdrawal_id=withdrawal_id)
             log.info(f"marked withdrawal: {details} as failed")
+        case "mark_withdrawal_pending":
+            details: dict = request["payload"]
+            withdrawal_id = details["withdrawal_id"]
+            gateway.mark_withdrawal_pending(withdrawal_id=withdrawal_id)
+            log.info(f"marked withdrawal: {details} as pending")
         case "mark_conversion_failed":
             details: dict = request["payload"]
             conversion_id = details["conversion_id"]
             gateway.mark_conversion_failed(conversion_id=conversion_id)
             log.info(f"marked conversion: {details} as failed")
+        case "mark_conversion_pending":
+            details: dict = request["payload"]
+            conversion_id = details["conversion_id"]
+            gateway.mark_conversion_pending(conversion_id=conversion_id)
+            log.info(f"marked conversion: {details} as pending")
 
 
 def main():

@@ -2972,6 +2972,10 @@ class Withdrawal(TransactionRequest):
         self.failed_at = timezone.now()
         self.save()
 
+    def pending(self: Self):
+        self.failed_at = None
+        self.save()
+
     def extract_transaction(self: Self, is_manual=True):
         if not self.transaction_hash:
             raise InvalidTransactionHash
@@ -3229,7 +3233,7 @@ class Conversion(TransactionRequest):
 
         with db_transaction.atomic():
             self.approved_at = timezone.now()
-            self.status = self.Status.PENDING
+            self.failed_at = None
             self.save()
 
             receiver: str = binance.get_deposit_address(
@@ -3262,6 +3266,10 @@ class Conversion(TransactionRequest):
 
     def fail(self: Self):
         self.failed_at = timezone.now()
+        self.save()
+
+    def pending(self: Self):
+        self.failed_at = None
         self.save()
 
     def create_transfer(
@@ -3331,6 +3339,8 @@ class Conversion(TransactionRequest):
             if self.amount > balance:
                 raise InsufficientBalance
 
+        if self.approved_at is not None:
+            self.status = self.Status.PENDING
         if self.failed_at is not None:
             self.status = self.Status.FAILED
         if self.disapproved_at is not None:

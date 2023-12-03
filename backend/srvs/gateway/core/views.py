@@ -427,6 +427,19 @@ class ConversionViewSet(ModelViewSet):
         conversion.fail()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=EmptySerializer,
+        url_path="mark-conversion-pending",
+    )
+    def mark_conversion_pending(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+        conversion: Conversion = get_object_or_404(Conversion, pk=pk)
+        conversion.pending()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
 
 class TransactionViewSet(ModelViewSet):
     queryset = Transaction.objects.all()
@@ -472,6 +485,19 @@ class WithdrawalViewSet(ModelViewSet):
         del request
         withdrawal: Withdrawal = get_object_or_404(Withdrawal, pk=pk)
         withdrawal.fail()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=EmptySerializer,
+        url_path="mark-withdrawal-pending",
+    )
+    def mark_withdrawal_pending(self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+        withdrawal: Withdrawal = get_object_or_404(Withdrawal, pk=pk)
+        withdrawal.pending()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
