@@ -25,7 +25,7 @@ export const ShopProvider: FC<IShopProvider> = ({ children }) => {
       },
       onError: () => {
         // eslint-disable-next-line no-restricted-globals
-        location.href = `${import.meta.env.VITE_AUTH}login`
+        location.href = `${import.meta.env.VITE_AUTH}login/`
       }
     });
   }, []);
