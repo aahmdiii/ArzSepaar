@@ -212,7 +212,7 @@ REGEX_VALIDATOR = RegexValidator(REGEX_VALIDATOR_STRING)
 class UserManager(BaseUserManager):
     def create_user(
         self: Self,
-        username,
+        username=None,
         email=None,
         password=None,
         **extra_fields,
@@ -227,7 +227,7 @@ class UserManager(BaseUserManager):
 
     def create_superuser(
         self: Self,
-        username,
+        username=None,
         email=None,
         password=None,
         **extra_fields,
