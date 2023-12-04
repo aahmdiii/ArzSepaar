@@ -3,16 +3,16 @@ import apiService from '@merchant/core/services';
 export const SHOP_URL = 'shops/';
 
 type Id = {
-  id?: string,
-}
+  id?: string;
+};
 
 type Params = {
-  id?: string,
+  id?: string;
   params: {
-    created_at__lt: string,
-    created_at__gt: string,
-  }
-}
+    created_at__lt: string;
+    created_at__gt: string;
+  };
+};
 export const analyticsAPI = {
   useDailyDeposit: (params: Params) => {
     const queryParameters = {
@@ -21,13 +21,16 @@ export const analyticsAPI = {
         created_at__lt: params.params.created_at__lt,
       },
     };
-    return apiService.get(SHOP_URL + params.id + '/daily-deposits/', queryParameters)
+    return apiService.get(
+      SHOP_URL + params.id + '/daily-deposits/?ordering:-created_at,',
+      queryParameters
+    );
   },
-  useDailyCurrenciesDeposit: ({id}: Id) =>
+  useDailyCurrenciesDeposit: ({ id }: Id) =>
     apiService.get(SHOP_URL + id + '/daily-currencies-deposits/'),
 
-  useTotalSummery: ({id}: Id) => {
-    return apiService.get(SHOP_URL + id + '/total-deposits-summary/')
+  useTotalSummery: ({ id }: Id) => {
+    return apiService.get(SHOP_URL + id + '/total-deposits-summary/');
   },
 
   useMonthlyDeposits: (params: Params) => {
@@ -37,6 +40,9 @@ export const analyticsAPI = {
         created_at__lt: params.params.created_at__lt,
       },
     };
-    return apiService.get(SHOP_URL + params.id + '/monthly-deposits/', queryParameters)
+    return apiService.get(
+      SHOP_URL + params.id + '/monthly-deposits/?ordering:-created_at,',
+      queryParameters
+    );
   },
-}
+};
