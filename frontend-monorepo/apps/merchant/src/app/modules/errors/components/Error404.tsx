@@ -1,42 +1,22 @@
-import { Link } from 'react-router-dom';
-import toAbsoluteUrl from '@merchant/core/helper/assetHelpers';
+import ErrorImage from '@new-zion/assets/svg/error_img.svg?url'
+import Box from '@mui/material/Box';
 
 const Error404 = ()=> {
   return (
-    <>
-      {/* begin::Title */}
+    <Box display="flex" justifyContent="center" flexDirection="column" alignItems="center" height="77vh">
+      <img
+        style={{width: 300, height: 300}}
+        src={ErrorImage}
+        className="mw-100 mh-300px theme-dark-show"
+        alt=""
+      />
       <h1 className="fw-bolder fs-2hx text-gray-900 mb-4">Oops!</h1>
-      {/* end::Title */}
-
-      {/* begin::Text */}
       <div className="fw-semibold fs-6 text-gray-500 mb-7">
         We cant find that page.
       </div>
-      {/* end::Text */}
-
-      {/* begin::Illustration */}
       <div className="mb-3">
-        <img
-          src={toAbsoluteUrl('/media/wallet/404-error.png')}
-          className="mw-100 mh-300px theme-light-show"
-          alt=""
-        />
-        <img
-          src={toAbsoluteUrl('/media/wallet/404-error-dark.png')}
-          className="mw-100 mh-300px theme-dark-show"
-          alt=""
-        />
       </div>
-      {/* end::Illustration */}
-
-      {/* begin::Link */}
-      <div className="mb-0">
-        <Link to="/dashboard" className="btn btn-sm btn-primary">
-          Return Home
-        </Link>
-      </div>
-      {/* end::Link */}
-    </>
+    </Box>
   );
 }
 

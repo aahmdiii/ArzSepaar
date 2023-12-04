@@ -6,6 +6,7 @@ import Start from '../modules/start/pages';
 import {useShopContext} from '@merchant/core/context/ShopProvider';
 import Loading from '@merchant/core/components/Loading';
 import MasterStart from '@merchant/app/modules/start/pages/master';
+import AuthError from '@merchant/app/modules/errors/AuthError';
 
 function AppRoutes () {
   const { currentShop } = useShopContext();
@@ -15,6 +16,7 @@ function AppRoutes () {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="auth/error/*" element={<AuthError />} />
         <Route element={<App />}>
           <Route path="error/*" element={<ErrorsPage />} />
           <Route path="/" element={<MasterStart />} />

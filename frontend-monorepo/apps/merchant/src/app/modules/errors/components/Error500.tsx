@@ -1,42 +1,30 @@
-import { Link } from 'react-router-dom';
-import toAbsoluteUrl from '@merchant/core/helper/assetHelpers';
+import ErrorImage from '@new-zion/assets/svg/error_img.svg?url'
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import {useNavigate} from 'react-router-dom';
 
 const Error500 = ()=> {
+  const navigate = useNavigate();
   return (
-    <>
-      {/* begin::Title */}
-      <h1 className="fw-bolder fs-2qx text-gray-900 mb-4">System Error</h1>
-      {/* end::Title */}
-
-      {/* begin::Text */}
+    <Box display="flex" justifyContent="center" flexDirection="column" alignItems="center" height="77vh">
+      <img
+        style={{width: 300, height: 300}}
+        src={ErrorImage}
+        className="mw-100 mh-300px theme-light-show"
+        alt=""
+      />
+      <h1 className="fw-bolder fs-2qx text-gray-900 mb-4">Oops!</h1>
       <div className="fw-semibold fs-6 text-gray-500 mb-7">
-        Something went wrong! Please try again later.
+        Something went wrong! Please go to the login.
       </div>
-      {/* end::Text */}
-
-      {/* begin::Illustration */}
       <div className="mb-11">
-        <img
-          src={toAbsoluteUrl('/media/wallet/500-error.png')}
-          className="mw-100 mh-300px theme-light-show"
-          alt=""
-        />
-        <img
-          src={toAbsoluteUrl('/media/wallet/500-error-dark.png')}
-          className="mw-100 mh-300px theme-dark-show"
-          alt=""
-        />
       </div>
-      {/* end::Illustration */}
-
-      {/* begin::Link */}
       <div className="mb-0">
-        <Link to="/dashboard" className="btn btn-sm btn-primary">
-          Return Home
-        </Link>
+        <Button variant="contained" onClick={() => navigate(`${import.meta.env.VITE_AUTH}login/`)}>
+          Go to the login
+        </Button>
       </div>
-      {/* end::Link */}
-    </>
+    </Box>
   );
 }
 export default Error500;
