@@ -30,6 +30,12 @@ class InvalidCurrency(APIException):
     default_code = "invalid_currency"
 
 
+class DelegateExists(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "delegation is already done for this payment"
+    default_code = "delegate_exists"
+
+
 class MultipleDeposit(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "this payment already have deposit"
