@@ -592,7 +592,6 @@
       "kyc_approved_at": null,
       "kyc_disapproved_at": null,
       "status": "NEW",
-      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c",
       "groups": [],
       "user_permissions": []
     }
@@ -623,7 +622,6 @@
       "kyc_approved_at": "2023-07-12T06:26:57.453Z",
       "kyc_disapproved_at": null,
       "status": "ACCEPTED",
-      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c",
       "groups": [],
       "user_permissions": []
     }
@@ -654,7 +652,6 @@
       "kyc_approved_at": null,
       "kyc_disapproved_at": null,
       "status": "NEW",
-      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c",
       "groups": [],
       "user_permissions": []
     }
@@ -685,7 +682,6 @@
       "kyc_approved_at": null,
       "kyc_disapproved_at": null,
       "status": "NEW",
-      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c",
       "groups": [],
       "user_permissions": []
     }
@@ -716,7 +712,6 @@
       "kyc_approved_at": null,
       "kyc_disapproved_at": null,
       "status": "NEW",
-      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c",
       "groups": [
         [
           "support"
@@ -751,7 +746,6 @@
       "kyc_approved_at": null,
       "kyc_disapproved_at": null,
       "status": "NEW",
-      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c",
       "groups": [],
       "user_permissions": []
     }
@@ -782,7 +776,6 @@
       "kyc_approved_at": null,
       "kyc_disapproved_at": null,
       "status": "NEW",
-      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c",
       "groups": [],
       "user_permissions": []
     }
@@ -813,7 +806,6 @@
       "kyc_approved_at": null,
       "kyc_disapproved_at": null,
       "status": "NEW",
-      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c",
       "groups": [],
       "user_permissions": []
     }
@@ -844,7 +836,6 @@
       "kyc_approved_at": null,
       "kyc_disapproved_at": null,
       "status": "NEW",
-      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c",
       "groups": [],
       "user_permissions": []
     }
@@ -865,7 +856,8 @@
       "overpaid_threshold": "0.00",
       "commission_rate": "0.01",
       "auto_convert_currency": null,
-      "auto_convert": false
+      "auto_convert": false,
+      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c"
     }
   },
   {
@@ -884,7 +876,8 @@
       "overpaid_threshold": "0.00",
       "commission_rate": "0.01",
       "auto_convert_currency": null,
-      "auto_convert": false
+      "auto_convert": false,
+      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c"
     }
   },
   {
@@ -903,7 +896,8 @@
       "overpaid_threshold": "0.00",
       "commission_rate": "0.01",
       "auto_convert_currency": null,
-      "auto_convert": false
+      "auto_convert": false,
+      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c"
     }
   },
   {
@@ -922,7 +916,8 @@
       "overpaid_threshold": "0.00",
       "commission_rate": "0.01",
       "auto_convert_currency": null,
-      "auto_convert": false
+      "auto_convert": false,
+      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c"
     }
   },
   {
@@ -941,7 +936,8 @@
       "overpaid_threshold": "0.00",
       "commission_rate": "0.01",
       "auto_convert_currency": null,
-      "auto_convert": false
+      "auto_convert": false,
+      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c"
     }
   },
   {
@@ -960,7 +956,8 @@
       "overpaid_threshold": "0.00",
       "commission_rate": "0.01",
       "auto_convert_currency": null,
-      "auto_convert": false
+      "auto_convert": false,
+      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c"
     }
   },
   {
@@ -979,7 +976,8 @@
       "overpaid_threshold": "0.00",
       "commission_rate": "0.01",
       "auto_convert_currency": null,
-      "auto_convert": false
+      "auto_convert": false,
+      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c"
     }
   },
   {
@@ -998,7 +996,8 @@
       "overpaid_threshold": "0.00",
       "commission_rate": "0.01",
       "auto_convert_currency": null,
-      "auto_convert": false
+      "auto_convert": false,
+      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c"
     }
   },
   {
@@ -1017,7 +1016,8 @@
       "overpaid_threshold": "0.00",
       "commission_rate": "0.01",
       "auto_convert_currency": null,
-      "auto_convert": false
+      "auto_convert": false,
+      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c"
     }
   },
   {
@@ -1036,7 +1036,8 @@
       "overpaid_threshold": "0.00",
       "commission_rate": "0.01",
       "auto_convert_currency": null,
-      "auto_convert": false
+      "auto_convert": false,
+      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c"
     }
   },
   {

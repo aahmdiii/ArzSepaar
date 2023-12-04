@@ -427,10 +427,6 @@ class User(AbstractUser):
         default=Status.NEW,
         db_index=True,
     )
-    hmac_secret: CharField[str] = CharField(
-        default=random_hmac_secret,
-        max_length=32,
-    )
 
     objects = UserManager()
 
@@ -933,6 +929,10 @@ class Shop(BaseAbstractModel):
         null=True,
     )
     auto_convert: BooleanField[bool] = BooleanField(default=False, null=False)
+    hmac_secret: CharField[str] = CharField(
+        default=random_hmac_secret,
+        max_length=32,
+    )
 
     objects = ShopManager()
 

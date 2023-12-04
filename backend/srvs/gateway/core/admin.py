@@ -62,6 +62,7 @@ from backend.srvs.gateway.core.models import (
     Wallet,
     Withdrawal,
 )
+from backend.srvs.gateway.core.utils import random_hmac_secret
 
 
 @admin.register(User)
@@ -144,6 +145,16 @@ class ShopAdmin(admin.ModelAdmin):
     list_filter = ("active",)
     search_fields = ("name",)
     ordering = ("name",)
+
+    actions = [
+        "generate_hmac_secret",
+    ]
+
+    @admin.action(description="generate hmac secret")
+    def generate_hmac_secret(self: Self, request, queryset: QuerySet):
+        for shop in queryset:
+            shop.hmac_secret = random_hmac_secret()
+            shop.save()
 
 
 @admin.register(ShopToken)

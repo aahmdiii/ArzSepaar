@@ -103,6 +103,7 @@ class ShopSerializer(BaseSerializer):
         source="auto_convert_currency.name",
         read_only=True,
     )
+    hmac_secret: CharField = CharField(read_only=True)
     membership: SerializerMethodField = SerializerMethodField()
 
     class Meta:
@@ -118,6 +119,7 @@ class ShopSerializer(BaseSerializer):
             "auto_convert_currency",
             "auto_convert_currency_name",
             "auto_convert",
+            "hmac_secret",
             "membership",
         ]
 
