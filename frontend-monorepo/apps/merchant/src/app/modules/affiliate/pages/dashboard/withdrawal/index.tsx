@@ -130,7 +130,7 @@ const WithdrawalReferral: FC = () => {
           setWalletList(listWallets);
           setWithDrawData((prevDate) => ({
             ...prevDate,
-            address: data?.results[0].address,
+            address: data?.results[0]?.address,
           }));
         },
       }
@@ -326,7 +326,7 @@ const WithdrawalReferral: FC = () => {
                   {t('wallet.networkFee')}: &nbsp;
                   {withdrawData.currency.fee}
                   &nbsp;
-                  {withdrawData.currency.name} ({price}$)
+                  {withdrawData.currency.name} ({price?.toFixed(6)}$)
                 </Typography>
               ) : (
                 <Skeleton variant="text" animation="wave" />
@@ -376,7 +376,7 @@ const WithdrawalReferral: FC = () => {
               {t('wallet.networkFee')}: &nbsp;
               {withdrawData.currency.fee}
               &nbsp;
-              {withdrawData.currency.name} ({price}$)
+              {withdrawData.currency.name} ({price?.toFixed(6)}$)
             </Typography>
           ) : (
             <Skeleton variant="text" animation="wave" />
@@ -399,8 +399,12 @@ const WithdrawalReferral: FC = () => {
               &nbsp;
               {withdrawData.currency.name} (
               {ValidPrice(
-                (withdrawData.amount - withdrawData.currency.fee) *
-                  withdrawData.currency.price
+                Number(
+                  (
+                    Number(withdrawData.amount - withdrawData.currency.fee) *
+                    Number(withdrawData.currency.price)
+                  ).toFixed(6)
+                )
               )}
               $)
             </Typography>

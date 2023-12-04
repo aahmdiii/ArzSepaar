@@ -27,8 +27,7 @@ const TableSection: FC<DonationLinkProps> = ({
   callBackEdit,
 }) => {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('xl'));
-  const isMini = useMediaQuery(theme.breakpoints.down('sm' && 'md' && 'lg'));
+  const isMini = useMediaQuery(theme.breakpoints.down('md'));
   const validateString = (text: string | undefined | number) => {
     if (typeof text === 'string' || typeof text === 'number') {
       return text;
@@ -65,6 +64,10 @@ const TableSection: FC<DonationLinkProps> = ({
                       '/'
                   )
                 }
+                display="flex"
+                alignItems="center"
+                justifyContent="center"
+                sx={{ whiteSpace: 'nowrap' }}
               >
                 <Typography
                   sx={{
@@ -78,7 +81,7 @@ const TableSection: FC<DonationLinkProps> = ({
                     'donation/' +
                     item.slug}
                 </Typography>
-                <SvgIcon width="20px" sx={{ height: '20px', opacity: 0.6 }}>
+                <SvgIcon width="18px" sx={{ height: '18px', opacity: 0.6 }}>
                   <CopyIcon />
                 </SvgIcon>
               </Box>
@@ -99,7 +102,7 @@ const TableSection: FC<DonationLinkProps> = ({
             </TableCell>
             <TableCell
               align="center"
-              sx={{ display: isMobile ? 'none' : 'table-cell' }}
+              sx={{ display: isMini ? 'none' : 'table-cell' }}
             >
               {moment(item.created_at).format('DD MMM YYYY hh:mm a')}
             </TableCell>
@@ -114,7 +117,7 @@ const TableSection: FC<DonationLinkProps> = ({
             </TableCell>
           </TableRow>
         ))
-      ) : isMobile ? (
+      ) : isMini ? (
         <TableRowsLoader rowsNum={10} column={3} />
       ) : (
         <TableRowsLoader rowsNum={10} column={6} />

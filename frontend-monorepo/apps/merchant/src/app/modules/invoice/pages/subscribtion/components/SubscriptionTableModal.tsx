@@ -27,6 +27,7 @@ const SubscriptionTableModal: FC<ListProps> = ({ subscriptionList }) => {
               padding: '10px !important',
               display: 'flex',
               alignItems: 'center',
+              whiteSpace: 'nowrap',
             }}
             onClick={() =>
               copyToClipboard(`${import.meta.env.VITE_CHECKOUT}subscription/

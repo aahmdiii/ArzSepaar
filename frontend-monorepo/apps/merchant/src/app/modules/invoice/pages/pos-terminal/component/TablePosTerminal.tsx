@@ -60,7 +60,17 @@ const TablePosTerminal: FC<ITablePosTerminal> = ({
               {validateString(row.reference)}
             </TableCell>
             <TableCell align="center" sx={{ padding: '10px !important' }}>
-              <Box>
+              <Box
+                onClick={() =>
+                  copyToClipboard(
+                    `${import.meta.env.VITE_CHECKOUT}pos/${row.slug}`
+                  )
+                }
+                display="flex"
+                alignItems="center"
+                justifyContent="center"
+                sx={{ whiteSpace: 'nowrap' }}
+              >
                 <Typography
                   whiteSpace="nowrap"
                   sx={{ cursor: 'pointer' }}
@@ -78,11 +88,6 @@ const TablePosTerminal: FC<ITablePosTerminal> = ({
                     opacity: '0.6',
                     cursor: 'pointer',
                   }}
-                  onClick={() =>
-                    copyToClipboard(
-                      `${import.meta.env.VITE_CHECKOUT}pos/${row.slug}`
-                    )
-                  }
                 >
                   <MiniCopy />
                 </SvgIcon>

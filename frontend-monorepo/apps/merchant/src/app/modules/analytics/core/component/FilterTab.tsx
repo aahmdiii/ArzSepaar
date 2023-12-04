@@ -1,4 +1,4 @@
-import React, {FC, useEffect, useState} from 'react';
+import React, { FC, useEffect, useState } from 'react';
 import Box from '@mui/material/Box';
 import TextField from '@mui/material/TextField';
 import FilterDateCard from '../component/FilterDateCard';
@@ -29,7 +29,7 @@ export interface IFilterTab {
   setStateDatePicker: React.Dispatch<React.SetStateAction<StateType[]>>;
   acceptDatePicker: () => void;
   isShowAllTime: boolean;
-  setIsShowAllTime: (event:boolean) => void
+  setIsShowAllTime: (event: boolean) => void;
 }
 
 const FilterTab: FC<IFilterTab> = ({
@@ -43,7 +43,7 @@ const FilterTab: FC<IFilterTab> = ({
   setStateDatePicker,
   acceptDatePicker,
   isShowAllTime = false,
-  setIsShowAllTime
+  setIsShowAllTime,
 }) => {
   const [timeUnit, setTimeUnit] = useState('year');
   const date = moment.now();
@@ -102,7 +102,7 @@ const FilterTab: FC<IFilterTab> = ({
               setModalOpen={setIsDatePickerOpen}
               state={stateDatePicker}
               setState={setStateDatePicker}
-              hasDateRange={true}
+              hasDateRange={false}
               hasDatePicker={true}
               onAccept={acceptDatePicker}
             />

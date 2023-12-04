@@ -151,7 +151,7 @@ const useApiHook = ({ setStep }: Props) => {
                 <SvgIcon sx={{ width: '28px', height: '28px', ml: 0.5 }}>
                   {CurrencyInfo[item?.name]?.img}
                 </SvgIcon>
-                {item.coin_name}
+                {item.currency_name}
               </Box>
             </MenuItem>
           ))}

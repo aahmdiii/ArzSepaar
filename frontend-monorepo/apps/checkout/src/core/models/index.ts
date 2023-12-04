@@ -26,14 +26,14 @@ export interface IShopCurrency {
   name: string;
   currency_popular: string;
   currency_stable: string;
+  currency_name: string;
 }
 
 export interface IInvoice {
   id: string;
   amount: number;
-  currency:string,
+  currency: string;
   shop_name: string;
   shop_active: boolean;
   shop_currencies: IShopCurrency[];
 }
-

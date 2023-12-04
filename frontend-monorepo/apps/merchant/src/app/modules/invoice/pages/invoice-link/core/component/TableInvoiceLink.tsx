@@ -120,6 +120,10 @@ export const TableInvoiceLink: FC<ITableInvoiceLink> = ({
                     import.meta.env.VITE_CHECKOUT + 'invoice/' + row.id + '/'
                   )
                 }
+                display="flex"
+                alignItems="center"
+                justifyContent="center"
+                sx={{ whiteSpace: 'nowrap' }}
               >
                 <Typography
                   sx={{
@@ -132,7 +136,7 @@ export const TableInvoiceLink: FC<ITableInvoiceLink> = ({
                     'invoice/' +
                     row.id.substr(0, 10)}
                 </Typography>
-                <SvgIcon width="20px" sx={{ height: '20px', opacity: 0.6 }}>
+                <SvgIcon width="18px" sx={{ height: '18px', opacity: 0.6 }}>
                   <CopyIcon />
                 </SvgIcon>
               </Box>
