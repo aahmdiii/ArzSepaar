@@ -122,26 +122,6 @@ services:
     depends_on:
       - rabbit
       - gateway-private
-  gateway-requestor-2:
-    <<: *common
-    image: ${REGISTRY_URL}/gateway-requestor:${DEV_IMAGE_TAG}
-    environment:
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - QUEUE=gateway-requests
-      - GATEWAY_URL=http://gateway-private
-    depends_on:
-      - rabbit
-      - gateway-private
-  gateway-requestor-block:
-    <<: *common
-    image: ${REGISTRY_URL}/gateway-requestor:${DEV_IMAGE_TAG}
-    environment:
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - QUEUE=gateway-requests-block
-      - GATEWAY_URL=http://gateway-private
-    depends_on:
-      - rabbit
-      - gateway-private
   gateway-private:
     <<: *gateway
     ports:
@@ -772,7 +752,7 @@ services:
     environment:
       - BLOCKCHAIN_API_URL=http://btc-api
       - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests-block
+      - GATEWAY_QUEUE=gateway-requests
       - NETWORK=BTC
       - BLOCK_TIME=600
       - REDIS_URL=redis://redis:6379/0
@@ -785,7 +765,7 @@ services:
     environment:
       - BLOCKCHAIN_API_URL=http://doge-api
       - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests-block
+      - GATEWAY_QUEUE=gateway-requests
       - NETWORK=DOGE
       - BLOCK_TIME=60
       - REDIS_URL=redis://redis:6379/0
@@ -798,7 +778,7 @@ services:
     environment:
       - BLOCKCHAIN_API_URL=http://ltc-api
       - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests-block
+      - GATEWAY_QUEUE=gateway-requests
       - NETWORK=LTC
       - BLOCK_TIME=150
       - REDIS_URL=redis://redis:6379/0
@@ -811,7 +791,7 @@ services:
     environment:
       - BLOCKCHAIN_API_URL=http://bch-api
       - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests-block
+      - GATEWAY_QUEUE=gateway-requests
       - NETWORK=BCH
       - BLOCK_TIME=600
       - REDIS_URL=redis://redis:6379/0
@@ -824,7 +804,7 @@ services:
     environment:
       - BLOCKCHAIN_API_URL=http://dash-api
       - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests-block
+      - GATEWAY_QUEUE=gateway-requests
       - NETWORK=DASH
       - BLOCK_TIME=150
       - REDIS_URL=redis://redis:6379/0
@@ -837,7 +817,7 @@ services:
     environment:
       - BLOCKCHAIN_API_URL=http://eth-api
       - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests-block
+      - GATEWAY_QUEUE=gateway-requests
       - NETWORK=ETH
       - BLOCK_TIME=12
       - REDIS_URL=redis://redis:6379/0
@@ -850,7 +830,7 @@ services:
     environment:
       - BLOCKCHAIN_API_URL=http://bnb-api
       - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests-block
+      - GATEWAY_QUEUE=gateway-requests
       - NETWORK=BNB
       - BLOCK_TIME=3
       - REDIS_URL=redis://redis:6379/0
@@ -863,7 +843,7 @@ services:
     environment:
       - BLOCKCHAIN_API_URL=http://trx-api
       - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests-block
+      - GATEWAY_QUEUE=gateway-requests
       - NETWORK=TRX
       - BLOCK_TIME=3
       - REDIS_URL=redis://redis:6379/0
@@ -876,7 +856,7 @@ services:
     environment:
       - BLOCKCHAIN_API_URL=http://xrp-api
       - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests-block
+      - GATEWAY_QUEUE=gateway-requests
       - NETWORK=XRP
       - BLOCK_TIME=10
       - REDIS_URL=redis://redis:6379/0
