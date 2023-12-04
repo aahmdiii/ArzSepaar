@@ -389,7 +389,7 @@ class User(AbstractUser):
     )
     phone: PhoneNumberField[str] = PhoneNumberField(null=True, blank=True)
     allowed_ip: CharField[str] = CharField(max_length=39, null=True, blank=True)
-    company: CharField[str] = CharField(max_length=50, null=False, default="")
+    company: CharField[str] = CharField(max_length=50, null=False, blank=True)
     referral_link: ForeignKey[ReferralLink] = ForeignKey(
         to="ReferralLink",
         on_delete=RESTRICT,

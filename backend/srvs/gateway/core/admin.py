@@ -62,7 +62,9 @@ from backend.srvs.gateway.core.models import (
     Wallet,
     Withdrawal,
 )
-from backend.srvs.gateway.core.utils import random_hmac_secret
+from backend.srvs.gateway.core.utils import (
+    random_hmac_secret,
+)
 
 
 @admin.register(User)
