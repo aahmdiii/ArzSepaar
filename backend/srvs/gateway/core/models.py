@@ -2079,10 +2079,20 @@ class Payment(TransactionRequest):
         choices=Type.choices,
         db_index=True,
     )
-    donation_name: CharField = CharField(max_length=64, null=True, blank=True)
-    donation_email: CharField = CharField(max_length=128, null=True, blank=True)
-    donation_phone: CharField = CharField(max_length=64, null=True, blank=True)
-    donation_social_link: CharField = CharField(
+    donation_name: CharField = CharField(
+        max_length=64,
+        null=True,
+        blank=True,
+    )
+    donation_email: EmailField = EmailField(
+        null=True,
+        blank=True,
+    )
+    donation_phone: PhoneNumberField[str] = PhoneNumberField(
+        null=True,
+        blank=True,
+    )
+    donation_social_link: URLField = URLField(
         max_length=256,
         null=True,
         blank=True,
