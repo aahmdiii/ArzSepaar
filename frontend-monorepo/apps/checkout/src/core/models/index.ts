@@ -26,7 +26,7 @@ export interface IShopCurrency {
   name: string;
   currency_popular: string;
   currency_stable: string;
-  currency_name: string;
+  currency_name?: string;
 }
 
 export interface IInvoice {
