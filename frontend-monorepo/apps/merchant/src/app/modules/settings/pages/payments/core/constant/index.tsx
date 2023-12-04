@@ -61,7 +61,7 @@ export const optionsSelect = [
     value: '0.09',
   },
   {
-    label: '100%',
+    label: '10%',
     value: '0.10',
   },
 ];

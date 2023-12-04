@@ -83,7 +83,7 @@ const Welcome = () => {
         {shapes.rightTop}
         {shapes.left}
         {shapes.rightBottom}
-        <Box display={'flex'} alignItems={'center'} justifyContent={'center'}>
+        <Box>
           <img src={digitalBank} alt="digital bank" />
         </Box>
       </Box>

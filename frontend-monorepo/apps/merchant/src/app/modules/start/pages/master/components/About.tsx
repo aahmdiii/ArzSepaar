@@ -10,11 +10,11 @@ import {Link} from 'react-router-dom';
 const About = () => {
   return (
     <ZionBaseCard title="Learn more about Zion">
-      <Box display={'flex'} alignItems={'center'} padding={'20px'}>
-        <ImageContainer>
+      <Box display={'flex'} flexDirection={{ lg: 'row', xs: 'column' }} alignItems={{ lg: 'center', md: 'unset', xs: 'unset' }} padding={'20px'}>
+        <ImageContainer ml={{ lg: 0, xs: 15 }}>
           <img src={Mining} alt={'mining'} />
         </ImageContainer>
-        <Stack width={'55%'} gap={'20px'}>
+        <Stack width={'55%'} gap={'20px'} mt={4}>
           {questions.map((item, index) => (
             <Link to={'/'} style={{ textDecoration: 'unset' }} key={index}>
               <Typography

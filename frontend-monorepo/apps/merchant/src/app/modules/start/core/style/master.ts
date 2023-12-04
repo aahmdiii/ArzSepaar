@@ -31,7 +31,7 @@ export const WelcomeTitleZion = styled(WelcomeTitle)({
   color: '#09BA69',
 });
 
-export const WelcomeListItem = styled(ListItem)({
+export const WelcomeListItem = styled(ListItem)(({theme}) => ({
   width: '50%',
   display: 'flex',
   gap: '25px',
@@ -46,7 +46,10 @@ export const WelcomeListItem = styled(ListItem)({
   '&::nth-of-type(n+2)': {
     borderBottom: 'unset',
   },
-});
+  [theme.breakpoints.down('lg')]: {
+    width: '100%',
+  },
+}));
 
 export const BoundCard = styled(Card)(({ theme }) => ({
   height: '100%',
@@ -73,12 +76,15 @@ export const StartButton = styled(Button)(({ theme }) => ({
     opacity: 0.8,
   },
 }));
-export const ListItemPayment = styled(ListItem)({
+export const ListItemPayment = styled(ListItem)(({theme}) => ({
   display: 'flex',
   alignItems: 'flex-start',
   justifyContent: 'space-between',
   padding: '20px',
-});
+  [theme.breakpoints.down('lg')]: {
+    flexDirection: 'column',
+  },
+}));
 
 export const StepButton = styled(Box)({
   width: 72,

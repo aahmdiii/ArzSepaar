@@ -17,8 +17,8 @@ const Manually = () => {
         padding={'20px'}
       >
         <Typography>API documentation</Typography>
-        <Box width={170}>
-          <StartButton fullWidth>See documentation</StartButton>
+        <Box>
+          <Button sx={{ background: '#09BA69 !important' }} variant={'contained'} disabled>See documentation</Button>
         </Box>
       </Box>
     </ZionBaseCard>

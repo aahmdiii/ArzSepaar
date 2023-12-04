@@ -11,6 +11,7 @@ import {
 import { colors } from '@new-zion/theme-ui';
 import { Link } from 'react-router-dom';
 import Divider from '@mui/material/Divider';
+import Button from '@mui/material/Button';
 
 const AcceptPayment = () => {
   return (
@@ -48,7 +49,7 @@ const AcceptPayment = () => {
             </Stack>
           </Box>
           <Box width={'180px'}>
-            <StartButton fullWidth>Start verification</StartButton>
+            <Button sx={{ background: '#09BA69 !important' }} variant={'contained'} disabled>Start verification</Button>
           </Box>
         </ListItemPayment>
         <Divider />
@@ -82,7 +83,7 @@ const AcceptPayment = () => {
             </Stack>
           </Box>
           <Box>
-            <StartButton fullWidth>Create</StartButton>
+            <Button sx={{ background: '#09BA69 !important' }} variant={'contained'} disabled>Create</Button>
           </Box>
         </ListItemPayment>
         <Divider />
@@ -137,7 +138,7 @@ const AcceptPayment = () => {
             </Stack>
           </Box>
           <Box width={'220px'}>
-            <StartButton fullWidth>API Documentation</StartButton>
+            <Button sx={{ background: '#09BA69 !important' }} variant={'contained'} disabled>API Documentation</Button>
           </Box>
         </ListItemPayment>
       </List>

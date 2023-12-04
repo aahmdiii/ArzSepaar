@@ -12,6 +12,7 @@ import {
   IconContainer,
   StartButton,
 } from '@merchant/app/modules/start/core/style/master';
+import Button from '@mui/material/Button';
 
 const ContactUs = () => {
   return (
@@ -32,7 +33,8 @@ const ContactUs = () => {
       <Divider />
       <Box
         display={'flex'}
-        alignItems={'center'}
+        flexDirection={{ lg: 'row', md: 'column', xs: 'column' }}
+        alignItems={{ lg: 'center', md: 'none' }}
         padding={'0 20px 20px'}
         gap={'20px'}
       >
@@ -44,9 +46,7 @@ const ContactUs = () => {
             <TextField placeholder={'your name'} />
             <TextField placeholder={'Phone number'} />
             <Box width={128} height={42} mb={'20px'}>
-              <StartButton fullWidth disabled>
-                Send
-              </StartButton>
+              <Button sx={{ background: '#09BA69 !important' }} variant={'contained'} disabled>Send</Button>
             </Box>
           </Stack>
         </Stack>

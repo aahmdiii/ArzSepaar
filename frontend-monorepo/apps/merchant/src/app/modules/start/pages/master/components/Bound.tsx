@@ -10,7 +10,7 @@ const Bound = () => {
   return (
     <Grid container spacing={'20px'}>
       {boundList.map((item, index) => (
-        <Grid item sm={12} md={4} key={index} sx={{ flex: 1 }}>
+        <Grid item md={12} xs={12} lg={6} xl={4} key={index}>
           <BoundCard>
             <Box sx={{ position: 'relative' }}>
               <Box width={'100%'} height={'200px'} overflow={'hidden'}>

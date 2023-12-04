@@ -15,6 +15,7 @@ import SvgIcon from '@mui/material/SvgIcon';
 import Question from '@new-zion/assets/svg/question.svg';
 import Tooltip from '@mui/material/Tooltip';
 import { ZionColor } from '@mui/material/styles/createPalette';
+import {IProfile} from '@merchant/core/models/dto';
 
 export const SelectBoxCard: FC<ISelectBoxCard> = ({
   title,
@@ -68,7 +69,7 @@ export const SelectBoxCard: FC<ISelectBoxCard> = ({
 };
 
 const Payments: FC = () => {
-  const { currentShop } = useShopContext();
+  const { currentShop, setCurrentShop } = useShopContext();
   const { t } = useTranslation();
   const [markup, setMarkUp] = useState<string>('');
   const [covering, setCovering] = useState<string>('');
@@ -98,6 +99,10 @@ const Payments: FC = () => {
       },
       {
         onSuccess: ({ data }) => {
+          setCurrentShop((prevState) => ({
+            ...(prevState as IProfile),
+            overpaid_threshold: event
+          }))
           setMarkUp(event);
           toast.success('Markup has successfully update');
         },
@@ -115,6 +120,10 @@ const Payments: FC = () => {
       {
         onSuccess: ({ data }) => {
           toast.success('Markup has successfully update');
+          setCurrentShop((prevState) => ({
+            ...(prevState as IProfile),
+            underpaid_threshold: event
+          }))
           setCovering(event);
         },
       }
