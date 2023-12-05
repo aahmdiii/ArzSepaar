@@ -1,22 +1,14 @@
 import Box from '@mui/material/Box';
-import {
-  CurrencyInfo,
-  MainContainer,
-  TableList,
-  ZionBaseCard,
-} from '@new-zion/theme-ui';
-import {
-  headerTable,
-  IIDetailTable,
-} from '@merchant/app/modules/wallet/core/constant';
+import {CurrencyInfo, MainContainer, TableList,} from '@new-zion/theme-ui';
+import {headerTable, IIDetailTable,} from '@merchant/app/modules/wallet/core/constant';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import SvgIcon from '@mui/material/SvgIcon';
 import Typography from '@mui/material/Typography';
 import SkeletonTable from '@merchant/app/modules/wallet/core/components/SkeletonTable';
-import { useTranslation } from 'react-i18next';
-import React, { FC } from 'react';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import {useTranslation} from 'react-i18next';
+import React, {FC} from 'react';
+import {ZionColor} from '@mui/material/styles/createPalette';
 import Divider from '@mui/material/Divider';
 
 export interface IBalanceDetailTable {
@@ -83,7 +75,8 @@ const BalanceDetailTable: FC<IBalanceDetailTable> = ({
                   </TableCell>
                   <TableCell align="right">
                     <Typography variant="xxSmallSemiBold">
-                      {row.balance}
+                      <br/>
+                      {parseFloat(row.balance).toLocaleString(undefined, {minimumFractionDigits:6})}
                     </Typography>
                   </TableCell>
                 </TableRow>
