@@ -49,6 +49,7 @@ const FormData: FC<Props> = ({ donation, formData, setFormData, onSubmit }) => {
           Your amount
         </Typography>
         <TextField
+          type={'number'}
           value={formData.amount}
           onChange={(event) =>
             setFormData({

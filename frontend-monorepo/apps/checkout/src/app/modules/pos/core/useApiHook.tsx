@@ -93,20 +93,24 @@ const useApiHook = ({ setStep }: Props) => {
       setPrice('0');
       break;
     case 'backspace':
-      setPrice(Math.floor(+price / 10).toString());
+      if (price === '0' || price === '') setPrice('');
+      else setPrice(price.slice(0, -1));
       break;
     case 'submit':
       setFormData({ ...formData, amount: +price });
       setStep(1);
       break;
     case '00':
-      setPrice(price + numberVal);
+      if (price === '0' || price === '') setPrice('0');
+      else setPrice(price + numberVal);
       break;
     case '.':
-      setPrice((+price / 10).toString());
+      if (price === '0') setPrice('0' + numberVal);
+      else setPrice(price.toString() + numberVal);
       break;
     default:
-      setPrice(price + numberVal.toString());
+      if (price === '0') setPrice(numberVal.toString());
+      else setPrice(price + numberVal.toString());
     }
   };
 
