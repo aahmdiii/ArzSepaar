@@ -16,6 +16,7 @@ import { toast } from 'react-toastify';
 
 export interface ILastSection {
   shopId: string | undefined;
+  membership: string | undefined | null;
   tokenList: ITokenListItem[];
   isLoading: boolean;
   callbackGenerate: () => void;
@@ -24,6 +25,7 @@ export interface ILastSection {
 
 const LastSection: FC<ILastSection> = ({
   shopId,
+  membership,
   isLoading,
   tokenList,
   callbackGenerate,
@@ -62,6 +64,26 @@ const LastSection: FC<ILastSection> = ({
               <CopyIcon />
             </SvgIcon>
           </Box>
+
+        </Box>
+        <Box paddingX={3} mt={2}>
+          <Typography variant="largeBold">
+            HMAC secret
+          </Typography>
+          <Box
+            display="flex"
+            alignItems="center"
+            sx={{ cursor: 'pointer' }}
+            onClick={() => copyToClipboard(membership ? membership : '')}
+          >
+            <Typography variant="xLarge" color="success.400">
+              {membership == null ? 'Not Found' : membership}
+            </Typography>
+            <SvgIcon sx={{ width: '20px', opacity: '0.6' }}>
+              <CopyIcon />
+            </SvgIcon>
+          </Box>
+
         </Box>
         <Divider />
         <Box paddingX={3} mt={2} pb={3}>

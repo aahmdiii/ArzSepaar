@@ -27,6 +27,7 @@ const InvoiceRoutes = () => {
         <Route path="/mass-withdraws/create" element={<NewMassPayouts />} />
         <Route path="/subscriptions/edit/:id" element={<EditSubscription />} />
       </Route>
+      <Route path='*' element={<Navigate to={'/error/404'} />} />
     </Routes>
   );
 };

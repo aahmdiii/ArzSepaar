@@ -12,6 +12,7 @@ const AccountRoues = () => {
         <Route index path="payment/:chartType" element={<PaymentStatistics />} />
         <Route path="currency" element={<CurrencyStatistics />} />
       </Route>
+      <Route path='*' element={<Navigate to={'/error/404'} />} />
     </Routes>
   );
 };

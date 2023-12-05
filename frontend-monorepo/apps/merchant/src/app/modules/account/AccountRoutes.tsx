@@ -16,6 +16,7 @@ const AccountRoues = () => {
         <Route path="/security" element={<Security />} />
         <Route path="/shops" element={<Shops />} />
       </Route>
+      <Route path='*' element={<Navigate to={'/error/404'} />} />
     </Routes>
   );
 };

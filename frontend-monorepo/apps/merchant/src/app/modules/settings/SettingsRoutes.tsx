@@ -19,6 +19,7 @@ const SettingsRoutes = () => {
           <Route />
         </Route>
       </Route>
+      <Route path='*' element={<Navigate to={'/error/404'} />} />
     </Routes>
 
   )

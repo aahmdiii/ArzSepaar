@@ -139,6 +139,7 @@ const General: FC = () => {
         isLoadingGenerate={isLoadingGenerate}
         callbackGenerate={createNewToken}
         shopId={currentShop?.id}
+        membership={currentShop?.membership}
         tokenList={profile?.data.results[0].tokens.reverse()}
         isLoading={isLoadingGetProfile}
       />

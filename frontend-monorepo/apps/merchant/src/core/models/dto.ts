@@ -18,6 +18,7 @@ export interface IProfile {
   created_at: string,
   modified_at: string,
   name: string,
+  membership: string | null,
   active: boolean,
   default: boolean,
   webhook_url: string,

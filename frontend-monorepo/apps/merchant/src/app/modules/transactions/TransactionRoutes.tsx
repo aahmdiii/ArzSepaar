@@ -13,6 +13,7 @@ const TransactionRoutes = () => {
         <Route path='conversions' element={<Conversions />} />
         <Route path='withdrawals' element={<Withdrawals />} />
       </Route>
+      <Route path='*' element={<Navigate to={'/error/404'} />} />
     </Routes>
   )
 }
