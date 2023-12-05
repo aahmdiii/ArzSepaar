@@ -1,11 +1,12 @@
-import {Outlet, useLocation, useNavigate} from 'react-router-dom';
-import {listTabsItem} from '../../core/constant';
+import { Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { listTabsItem } from '../../core/constant';
 import Divider from '@mui/material/Divider';
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import TabHeader from '../../core/component/TabHeader';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import StyledContainer from '../../core/styled/top-main-container';
+import { ZionColor } from '@mui/material/styles/createPalette';
 
 const RequestContainer = () => {
   const location = useLocation();
@@ -13,7 +14,7 @@ const RequestContainer = () => {
   const navigate = useNavigate();
   const changeTab = (newValue: string) => {
     setUrl(newValue);
-    navigate(`/requests/${newValue}`);
+    navigate(`/transactions/${newValue}`);
   };
   return (
     <Box>
@@ -21,18 +22,23 @@ const RequestContainer = () => {
         <Box padding="20px">
           <Typography
             variant="xLarge"
-            // @ts-ignore
-            color={(theme) => (theme.palette.primary as ZionColor)['contrastText']}
+            color={(theme) =>
+              (theme.palette.primary as ZionColor)['contrastText']
+            }
           >
-            Requests
+            Transactions
           </Typography>
         </Box>
-        <TabHeader listItemTab={listTabsItem} val={url} callback={(event) => changeTab(event)}/>
-        <Divider/>
+        <TabHeader
+          listItemTab={listTabsItem}
+          val={url}
+          callback={(event) => changeTab(event)}
+        />
+        <Divider />
       </StyledContainer>
-      <Outlet/>
+      <Outlet />
     </Box>
   );
-}
+};
 
 export default RequestContainer;

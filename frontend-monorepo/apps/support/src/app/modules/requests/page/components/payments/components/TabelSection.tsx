@@ -35,7 +35,7 @@ const TableSection: FC<PaymentProps> = ({ listPayment }) => {
     return [
       {
         label: 'Details',
-        link: '/requests/payments/' + id,
+        link: '/transactions/payments/' + id,
       },
     ];
   };

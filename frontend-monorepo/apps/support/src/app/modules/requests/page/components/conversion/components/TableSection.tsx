@@ -35,7 +35,7 @@ const TableSection: FC<ListConversion> = ({ listConversion }) => {
     return [
       {
         label: 'Details',
-        link: '/requests/conversions/' + id,
+        link: '/transactions/conversions/' + id,
       },
     ];
   };

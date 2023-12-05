@@ -19,15 +19,15 @@ const InvoiceRoutes = () => {
         <Route path="/donations" element={<Donation />} />
         <Route path="/subscriptions" element={<Subscriptions />} />
         <Route path="/pos-terminals" element={<PosTerminal />} />
-        <Route path="/mass-withdraws" element={<MassPayouts />} />
+        <Route path="/mass-withdrawals" element={<MassPayouts />} />
       </Route>
       <Route path="/">
         <Route path="/invoices/create-invoice" element={<Payments />} />
         <Route path="/subscriptions/create" element={<CreateSubscription />} />
-        <Route path="/mass-withdraws/create" element={<NewMassPayouts />} />
+        <Route path="/mass-withdrawals/create" element={<NewMassPayouts />} />
         <Route path="/subscriptions/edit/:id" element={<EditSubscription />} />
       </Route>
-      <Route path='*' element={<Navigate to={'/error/404'} />} />
+      <Route path="*" element={<Navigate to={'/error/404'} />} />
     </Routes>
   );
 };

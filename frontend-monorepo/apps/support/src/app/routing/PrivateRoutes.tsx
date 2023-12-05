@@ -41,7 +41,7 @@ const PrivateRoutes = () => {
           }
         />
         <Route
-          path="transactions/*"
+          path="blockchain-transactions/*"
           element={
             <SuspensedView>
               <TransactionsRoutes />
@@ -65,7 +65,7 @@ const PrivateRoutes = () => {
           }
         />
         <Route
-          path="requests/*"
+          path="transactions/*"
           element={
             <SuspensedView>
               <RequestRoutes />

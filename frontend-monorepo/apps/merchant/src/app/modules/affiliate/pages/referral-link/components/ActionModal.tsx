@@ -38,7 +38,12 @@ const ActionModal: FC<IActionModal> = ({
         </Box>
         <Box>
           {fieldOrderReferral.map((item) => (
-            <Box textAlign="left" mb={2}>
+            <Box
+              textAlign="left"
+              mb={2}
+              marginLeft="10px"
+              sx={{ whiteSpace: 'nowrap' }}
+            >
               {item.label.toLowerCase() === 'link' ? (
                 <Typography
                   sx={{ cursor: 'pointer' }}
@@ -48,9 +53,10 @@ const ActionModal: FC<IActionModal> = ({
                     copyToClipboard(`${referralItem[item.value]}/` as string)
                   }
                 >
-                  {`${referralItem[item.value]}/`}
+                  {`${referralItem[item.value]}/`.substr(0, 45)}
+                  ...
                   <SvgIcon
-                    sx={{ width: '20 px', height: '20px', opacity: '0.6' }}
+                    sx={{ width: '18px', height: '18px', opacity: '0.6' }}
                   >
                     <CopyIcon />
                   </SvgIcon>

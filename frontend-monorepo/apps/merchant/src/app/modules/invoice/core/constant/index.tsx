@@ -106,8 +106,8 @@ export const listTabsItem: IListTabsItem[] = [
     isDisable: false,
   },
   {
-    label: 'Mass Withdraws',
-    value: 'mass-withdraws',
+    label: 'Mass Withdrawals',
+    value: 'mass-withdrawals',
     isDisable: false,
   },
 ];

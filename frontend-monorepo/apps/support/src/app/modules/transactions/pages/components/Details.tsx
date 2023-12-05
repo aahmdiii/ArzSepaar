@@ -68,13 +68,13 @@ const Details: FC = () => {
   }, []);
 
   const title: Record<string, string> = {
-    id: 'id',
-    payment: 'payment',
-    created_at: 'created at',
-    transaction_hash: 'transaction hash',
-    amount: 'amount',
-    currency: 'currency',
-    fee: 'fee',
+    id: 'Id',
+    payment: 'Payment',
+    created_at: 'Created at',
+    transaction_hash: 'Transaction hash',
+    amount: 'Amount',
+    currency: 'Currency',
+    fee: 'Fee',
   };
 
   return (

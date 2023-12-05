@@ -149,7 +149,7 @@ const Transactions = () => {
   };
   return (
     <Box>
-      <ZionBaseCard title="Transactions">
+      <ZionBaseCard title="Blockchain transactions">
         <FilterSection
           setInputValues={updateFilter}
           inputValues={inputValues}

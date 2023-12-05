@@ -320,7 +320,7 @@ const Convert = () => {
               {t('wallet.networkFee')}: &nbsp;
               {conversionData.currency.fee}
               &nbsp;
-              {conversionData.currency.name} ({price}$)
+              {conversionData.currency.name} ({price?.toFixed(6)}$)
             </Typography>
           ) : (
             <Skeleton variant="text" animation="wave" />

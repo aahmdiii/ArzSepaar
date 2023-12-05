@@ -223,7 +223,7 @@ const MassPayouts: FC = () => {
         title="analytics.massPayouts.title"
         description="analytics.massPayouts.describe"
         moreDescription={t('analytics.massPayouts.moreDescribe')}
-        callBack={() => navigate('/payment-tools/mass-withdraws/create')}
+        callBack={() => navigate('/payment-tools/mass-withdrawals/create')}
         labelButton={t('global.create')}
       >
         <FilterContainer

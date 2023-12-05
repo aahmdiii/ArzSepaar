@@ -35,7 +35,7 @@ const TableSection: FC<ListWithdrawal> = ({ listWithdrawal }) => {
     return [
       {
         label: 'Details',
-        link: '/requests/withdrawals/' + id,
+        link: '/transactions/withdrawals/' + id,
       },
     ];
   };

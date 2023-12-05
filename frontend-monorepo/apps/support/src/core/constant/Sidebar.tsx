@@ -1,4 +1,4 @@
-import {INavItem} from '../../../../../libs/theme/ui/src/lib/sidebar/core/model/model';
+import { INavItem } from '../../../../../libs/theme/ui/src/lib/sidebar/core/model/model';
 import Transaction from '@new-zion/assets/svg/QueueList.svg';
 import ShopSvg from '@new-zion/assets/svg/shop.svg';
 import Currencies from '@new-zion/assets/svg/BankNotes.svg';
@@ -11,42 +11,42 @@ import Ip from '@new-zion/assets/svg/ips.svg';
 export const sidebarTop: Array<INavItem> = [
   {
     title: 'Users',
-    icon: <User/>,
-    path: '/'
+    icon: <User />,
+    path: '/',
   },
   {
     title: 'Shops',
-    icon: <ShopSvg/>,
-    path: '/shops'
+    icon: <ShopSvg />,
+    path: '/shops',
+  },
+  {
+    title: 'Blockchain transactions',
+    icon: <Transaction />,
+    path: '/blockchain-transactions',
   },
   {
     title: 'Transactions',
-    icon: <Transaction/>,
-    path: '/transactions'
-  },
-  {
-    title: 'Requests',
-    icon: <Request/>,
-    path: '/requests'
+    icon: <Request />,
+    path: '/transactions',
   },
   {
     title: 'Currencies',
-    icon: <Currencies/>,
-    path: '/currencies'
+    icon: <Currencies />,
+    path: '/currencies',
   },
   {
     title: 'Sessions',
-    icon: <Session/>,
-    path: '/sessions'
+    icon: <Session />,
+    path: '/sessions',
   },
   {
     title: 'Wallets',
-    icon: <Wallet/>,
-    path: '/wallets'
+    icon: <Wallet />,
+    path: '/wallets',
   },
   {
     title: 'Ips',
-    icon: <Ip/>,
-    path: '/ips'
+    icon: <Ip />,
+    path: '/ips',
   },
-]
+];

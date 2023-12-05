@@ -69,15 +69,15 @@ const DetailsWithdrawal = () => {
   }, []);
 
   const title: Record<string, string> = {
-    reference: 'reference',
-    amount: 'amount',
-    currency: 'currency',
-    fee: 'fee',
-    address: 'address',
-    commission: 'commission',
-    type: 'type',
-    status: 'status',
-    created_at: 'created at',
+    reference: 'Reference',
+    amount: 'Amount',
+    currency: 'Currency',
+    fee: 'Fee',
+    address: 'Address',
+    commission: 'Commission',
+    type: 'Type',
+    status: 'Status',
+    created_at: 'Created at',
   };
 
   const { mutate: postAccept } = useMutation(requestApi.useAcceptWithdrawal);
@@ -99,7 +99,7 @@ const DetailsWithdrawal = () => {
               },
             }
           );
-          navigate('/requests/withdrawals');
+          navigate('/transactions/withdrawals');
         },
       }
     );
@@ -119,7 +119,7 @@ const DetailsWithdrawal = () => {
               },
             }
           );
-          navigate('/requests/withdrawals');
+          navigate('/transactions/withdrawals');
         },
       }
     );

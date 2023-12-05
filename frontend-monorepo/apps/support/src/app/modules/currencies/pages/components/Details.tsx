@@ -58,14 +58,14 @@ const Details = () => {
   }, []);
 
   const title: Record<string, string> = {
-    name: 'name',
-    id: 'id',
-    coin: 'coin',
-    network: 'network',
-    fee: 'fee',
-    disable: 'disable',
-    price: 'price',
-    created_at: 'created at',
+    name: 'Name',
+    id: 'Id',
+    coin: 'Coin',
+    network: 'Network',
+    fee: 'Fee',
+    disable: 'Disable',
+    price: 'Price',
+    created_at: 'Created at',
   };
   return (
     <Box>

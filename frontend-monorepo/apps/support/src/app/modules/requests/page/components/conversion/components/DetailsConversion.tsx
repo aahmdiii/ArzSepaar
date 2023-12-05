@@ -64,15 +64,15 @@ const DetailsConversion = () => {
   }, []);
 
   const title: Record<string, string> = {
-    reference: 'reference',
-    amount: 'amount',
-    currency: 'currency',
-    converted_amount: 'converted amount',
-    destination_currency: 'destination currency',
-    commission: 'commission',
-    type: 'type',
-    status: 'status',
-    created_at: 'created at',
+    reference: 'Reference',
+    amount: 'Amount',
+    currency: 'Currency',
+    converted_amount: 'Converted amount',
+    destination_currency: 'Destination currency',
+    commission: 'Commission',
+    type: 'Type',
+    status: 'Status',
+    created_at: 'Created at',
   };
 
   const { mutate: postAccept } = useMutation(requestApi.useAcceptConversion);
@@ -98,7 +98,7 @@ const DetailsConversion = () => {
               },
             }
           );
-          navigate('/requests/conversions');
+          navigate('/transactions/conversions');
         },
       }
     );
@@ -118,7 +118,7 @@ const DetailsConversion = () => {
               },
             }
           );
-          navigate('/requests/conversions');
+          navigate('/transactions/conversions');
         },
       }
     );

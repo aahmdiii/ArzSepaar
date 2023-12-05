@@ -32,7 +32,7 @@ const TableSection: FC<TransactionProps> = ({ list }) => {
     return [
       {
         label: 'Details',
-        link: '/transactions/' + id,
+        link: '/blockchain-transactions/' + id,
       },
     ];
   };

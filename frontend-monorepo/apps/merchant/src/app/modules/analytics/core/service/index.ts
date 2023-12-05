@@ -22,7 +22,7 @@ export const analyticsAPI = {
       },
     };
     return apiService.get(
-      SHOP_URL + params.id + '/daily-deposits/?ordering:-created_at,',
+      SHOP_URL + params.id + '/daily-deposits/?ordering:-created_at',
       queryParameters
     );
   },
@@ -41,7 +41,7 @@ export const analyticsAPI = {
       },
     };
     return apiService.get(
-      SHOP_URL + params.id + '/monthly-deposits/?ordering:-created_at,',
+      SHOP_URL + params.id + '/monthly-deposits/?ordering:-created_at',
       queryParameters
     );
   },
