@@ -2,14 +2,16 @@ import Box from '@mui/material/Box';
 import { QRCodeSVG } from 'qrcode.react';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import React, { FC } from 'react';
+import React, { FC, useContext } from 'react';
 import Timer from '@checkout/app/modules/payment/core/components/Timer';
+import { PauseContext } from '@checkout/app/modules/payment/core/pauseContext';
 
 type Props = {
   qrCode: string;
   expiryDate: Date;
 };
 const SectionOne: FC<Props> = ({ qrCode, expiryDate }) => {
+  const { pause } = useContext(PauseContext);
   return (
     <Box
       display={'flex'}
@@ -26,9 +28,7 @@ const SectionOne: FC<Props> = ({ qrCode, expiryDate }) => {
         sx={{ display: { lg: 'none' } }}
       >
         <Box>
-          <Timer
-            expiryDate={expiryDate}
-          />
+          <Timer expiryDate={expiryDate} isPause={pause} />
         </Box>
         <Typography
           variant={'xxSmallMedium'}

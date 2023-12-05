@@ -41,9 +41,6 @@ const useApiHook = ({ setStep }: Props) => {
         {
           onSuccess: ({ data }) => {
             setLoading(false);
-            toast.success('mission accomplished', {
-              icon: SuccessIcon,
-            });
             setInterval(() => {
               navigate(`/payment/${data.id}`);
             }, 1000);

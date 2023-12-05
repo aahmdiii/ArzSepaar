@@ -2,6 +2,7 @@ import { FC, lazy, Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { WithChildren } from '../../core/models';
 import LoadingPage from '@checkout/core/components/LoadingPage';
+import { PauseProvider } from '@checkout/app/modules/payment/core/pauseContext';
 
 const PrivateRoutes = () => {
   const InvoiceRoutes = lazy(() => import('../modules/invoice/InvoiceRoutes'));
@@ -55,7 +56,9 @@ const PrivateRoutes = () => {
           path="payment/*"
           element={
             <SuspenseView>
-              <PaymentRoutes />
+              <PauseProvider>
+                <PaymentRoutes />
+              </PauseProvider>
             </SuspenseView>
           }
         />

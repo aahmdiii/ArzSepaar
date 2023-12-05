@@ -7,34 +7,39 @@ import { TimerType } from '@checkout/app/modules/payment/core/model';
 
 type Props = {
   expiryDate: Date;
+  isPause: boolean;
   onExpiryDate?: () => void;
 };
 
-const Timer: FC<Props> = ({ expiryDate, onExpiryDate }) => {
+const Timer: FC<Props> = ({ expiryDate, isPause, onExpiryDate }) => {
   // ---------------------------- variables --------------------------
   const [isTime, setIsTime] = useState<boolean | null>(null);
-  const [timeLeft, setTimeLeft] = useState<TimerType>(initTimer);
-
-  // ---------------------------- methods --------------------------
-  const calculateTimeLeft = (): TimerType => {
+  const calculateTime = (): TimerType => {
     const difference = +expiryDate - +new Date();
     if (difference > 0) {
-      setIsTime(true);
       return {
-        days: Math.floor(difference / (1000 * 60 * 60 * 24)),
         hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
         minutes: Math.floor((difference / 1000 / 60) % 60),
         seconds: Math.floor((difference / 1000) % 60),
       };
     } else {
+      return initTimer;
+    }
+  };
+  const [timeLeft, setTimeLeft] = useState<TimerType>(calculateTime());
+  // ---------------------------- methods --------------------------
+  const calculateTimeLeft = () => {
+    const time = calculateTime();
+    if (time === initTimer) {
       setIsTime(false);
       if (onExpiryDate) {
         onExpiryDate();
       }
-      return initTimer;
+    } else {
+      setIsTime(true);
+      if (!isPause) setTimeLeft(time);
     }
   };
-
   const formatNumber = (num: number): string => {
     return num < 10 ? `0${num}` : `${num}`;
   };
@@ -42,11 +47,11 @@ const Timer: FC<Props> = ({ expiryDate, onExpiryDate }) => {
   // ---------------------------- useEffects --------------------------
   useEffect(() => {
     const timer = setInterval(() => {
-      setTimeLeft(calculateTimeLeft());
+      calculateTimeLeft();
     }, 1000);
     // Clear timeout if the component is unmounted
     return () => clearTimeout(timer);
-  }, []);
+  }, [timeLeft]);
 
   return (
     <Time>

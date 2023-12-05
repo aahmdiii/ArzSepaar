@@ -13,8 +13,9 @@ import { paymentStatus } from '@checkout/app/modules/payment/core/constant';
 
 type Props = {
   status: PAYMENT_STATUS | boolean;
+  onComplete:()=>void
 };
-const Stepper: FC<Props> = ({ status }) => {
+const Stepper: FC<Props> = ({ status,onComplete }) => {
   // ---------------------------- methods --------------------------
   const checkState = () => {
     switch (status) {
@@ -71,6 +72,7 @@ const Stepper: FC<Props> = ({ status }) => {
     case PAYMENT_STATUS.MULTIPLE:
     case PAYMENT_STATUS.OVERPAID:
     case PAYMENT_STATUS.UNDERPAID:
+      onComplete();
       return paymentStatus.map((item, index) => (
         <StepWithIcon key={index}>
           <CircleRoundIcon />

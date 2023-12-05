@@ -6,7 +6,7 @@ import {
   PaymentHeader,
 } from '@checkout/app/modules/payment/core/styled';
 import Typography from '@mui/material/Typography';
-import React, { useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import Stepper from '@checkout/app/modules/payment/core/components/Stepper';
 import Divider from '@mui/material/Divider';
 import OrderInfo from '@checkout/app/modules/payment/core/components/OrderInfo';
@@ -16,12 +16,13 @@ import Timer from '@checkout/app/modules/payment/core/components/Timer';
 import Stack from '@mui/material/Stack';
 import { PaymentInfoType } from '@checkout/app/modules/payment/core/model';
 import useApiHook from '@checkout/app/modules/payment/core/useApiHook';
+import { PauseContext } from '@checkout/app/modules/payment/core/pauseContext';
 
 const Payment = () => {
   // ---------------------- variables ----------------------------
-  const [hasTime, setHasTime] = useState<boolean|null>(null);
+  const [hasTime, setHasTime] = useState<boolean | null>(null);
   const [paymentInfo, setPaymentInfo] = useState<PaymentInfoType | null>(null);
-
+  const { pause, setPause } = useContext(PauseContext);
   const { checkTime } = useApiHook({ hasTime, paymentInfo, setPaymentInfo });
 
   return (
@@ -56,6 +57,7 @@ const Payment = () => {
                 </Stack>
                 <Timer
                   expiryDate={new Date(paymentInfo.due_date)}
+                  isPause={pause}
                   onExpiryDate={() => setHasTime(false)}
                 />
               </Stack>
@@ -64,11 +66,12 @@ const Payment = () => {
                 description={paymentInfo.order_description}
               />
               <Divider />
-              <Stepper status={paymentInfo.status ?? false} />
-              <Divider />
-              <FAQ
-                currency={paymentInfo.currency}
+              <Stepper
+                status={paymentInfo.status ?? false}
+                onComplete={() => setPause(true)}
               />
+              <Divider />
+              <FAQ currency={paymentInfo.currency} />
               <Divider />
               <Footer />
             </ContentTwo>
