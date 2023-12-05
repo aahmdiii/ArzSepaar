@@ -38,7 +38,7 @@ const FormData: FC<Props> = ({ donation, formData, setFormData, onSubmit }) => {
                 <SvgIcon sx={{ width: '28px', height: '28px', ml: 0.5 }}>
                   {CurrencyInfo[item?.name]?.img}
                 </SvgIcon>
-                {item.coin_name}
+                {item.currency_name}
               </Box>
             </MenuItem>
           ))}
