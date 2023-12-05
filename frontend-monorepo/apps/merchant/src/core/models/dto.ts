@@ -19,6 +19,7 @@ export interface IProfile {
   modified_at: string,
   name: string,
   membership: string | null,
+  hmac_secret: string | null,
   active: boolean,
   default: boolean,
   webhook_url: string,
