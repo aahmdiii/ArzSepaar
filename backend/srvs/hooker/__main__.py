@@ -71,7 +71,7 @@ def hooker(hook: dict):
             "shop": hook["shop"],
             "webhook_url": hook["url"],
             "status": status,
-            "payload": data,
+            "payload": hook["payment"],
         },
     )
 
