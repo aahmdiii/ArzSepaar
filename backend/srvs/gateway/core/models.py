@@ -1630,7 +1630,7 @@ class PreliminaryTransaction(BaseAbstractModel):
         return self.shop.mock
 
     def __str__(self: Self) -> str:
-        return f"{self.shop}#{self.reference}"
+        return self.reference
 
 
 class Invoice(PreliminaryTransaction):
@@ -1678,9 +1678,6 @@ class Invoice(PreliminaryTransaction):
     )
 
     objects = InvoiceManager()
-
-    def __str__(self: Self) -> str:
-        return f"${self.amount} {self.shop.name}"
 
     def save(self: Self, *args, **kwargs):
         if self.fee_paid_by_user and not self.fixed_rate:

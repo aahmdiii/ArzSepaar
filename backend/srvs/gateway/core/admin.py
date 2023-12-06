@@ -471,8 +471,8 @@ class PaymentAdmin(admin.ModelAdmin):
 class ConversionAdmin(admin.ModelAdmin):
     list_display = (
         "reference",
-        "preliminary_transaction",
         "status",
+        "type",
         "standard_amount",
         "currency",
         "converted",
@@ -482,7 +482,6 @@ class ConversionAdmin(admin.ModelAdmin):
         "transfer_transaction",
         "fee",
         "approved_at",
-        "type",
     )
     list_filter = ("currency", ("created_at", DateFieldListFilter), "status")
     search_fields = ("id",)
