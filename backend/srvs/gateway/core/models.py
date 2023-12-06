@@ -2439,7 +2439,7 @@ class Payment(TransactionRequest):
             if (
                 self.preliminary_transaction.shop.auto_convert
                 and shop_currency.auto_convert
-                and min_amount > conversion_amount
+                and min_amount < conversion_amount
             ):
                 receiver: str = binance.get_deposit_address(
                     coin_code=self.currency.coin.code,
