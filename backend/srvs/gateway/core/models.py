@@ -3651,7 +3651,7 @@ class Block(BaseAbstractModel):
 
                             else:
                                 payment.rejected_at = timezone.now()
-                            payment.save()
+                                payment.save()
 
 
 class InternalTransaction(BaseAbstractModel):
