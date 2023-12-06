@@ -112,6 +112,7 @@ class ShopSerializer(BaseSerializer):
         read_only=True,
     )
     owner_email: CharField = CharField(source="owner.email", read_only=True)
+    mock: BooleanField = BooleanField(read_only=True)
 
     class Meta:
         model = Shop
@@ -126,6 +127,7 @@ class ShopSerializer(BaseSerializer):
             "overpaid_threshold",
             "auto_convert_currency",
             "auto_convert",
+            "mock",
         ]
 
 
@@ -479,6 +481,7 @@ class PaymentSerializer(BaseSerializer):
         read_only=True,
     )
     type: CharField = CharField(read_only=True)
+    mock: BooleanField = BooleanField(read_only=True)
 
     class Meta:
         model = Payment
@@ -506,6 +509,7 @@ class PaymentSerializer(BaseSerializer):
             "invoice_amount",
             "deposit_hash",
             "deposit_block_date",
+            "mock",
         ]
 
 
@@ -538,6 +542,7 @@ class WithdrawalSerializer(BaseSerializer):
         source="standard_commission",
     )
     type: CharField = CharField(read_only=True)
+    mock: BooleanField = BooleanField(read_only=True)
 
     class Meta:
         model = Withdrawal
@@ -554,6 +559,7 @@ class WithdrawalSerializer(BaseSerializer):
             "note",
             "fee",
             "commission",
+            "mock",
         ]
 
 
@@ -592,6 +598,7 @@ class ConversionSerializer(BaseSerializer):
         source="get_status_display",
     )
     type: CharField = CharField(read_only=True)
+    mock: BooleanField = BooleanField(read_only=True)
 
     class Meta:
         model = Conversion
@@ -607,6 +614,7 @@ class ConversionSerializer(BaseSerializer):
             "commission",
             "type",
             "status",
+            "mock",
         ]
 
 
@@ -620,6 +628,7 @@ class TransactionSerializer(BaseSerializer):
         read_only=True,
     )
     type: CharField = CharField(read_only=True)
+    mock: BooleanField = BooleanField(read_only=True)
 
     class Meta:
         model = Transaction
@@ -635,6 +644,7 @@ class TransactionSerializer(BaseSerializer):
             "type",
             "height",
             "fee",
+            "mock",
         ]
 
 

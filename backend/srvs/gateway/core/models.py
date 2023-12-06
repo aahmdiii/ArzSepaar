@@ -933,6 +933,7 @@ class Shop(BaseAbstractModel):
         default=random_hmac_secret,
         max_length=32,
     )
+    mock: BooleanField = BooleanField(null=False, default=False)
 
     objects = ShopManager()
 
@@ -1625,6 +1626,10 @@ class PreliminaryTransaction(BaseAbstractModel):
     ) -> ManyToManyField[list[TransactionRequest]]:
         raise NotImplementedError
 
+    @property
+    def mock(self: Self) -> bool:
+        return self.shop.mock
+
 
 class Invoice(PreliminaryTransaction):
     class Method(TextChoices):
@@ -1688,7 +1693,7 @@ class Invoice(PreliminaryTransaction):
         return float(self.amount / (10**self.currency.coin.decimals))
 
     @staticmethod
-    def mock(shop: Shop) -> Invoice:
+    def generate_mock(shop: Shop) -> Invoice:
         invoice: Invoice = Invoice()
 
         now = timezone.now()
@@ -2035,6 +2040,10 @@ class TransactionRequest(BaseAbstractModel):
     def __str__(self: Self) -> str:
         return f"{self.child_model}#{self.reference}"
 
+    @property
+    def mock(self: Self) -> bool:
+        return self.preliminary_transaction.shop.mock
+
 
 class Wallet(BaseAbstractModel):
     private_key: TextField = TextField(max_length=512)
@@ -2354,7 +2363,7 @@ class Payment(TransactionRequest):
         return due_date
 
     @staticmethod
-    def mock(invoice: Invoice) -> TransactionRequest:
+    def generate_mock(invoice: Invoice) -> TransactionRequest:
         payment: Payment = Payment()
 
         payment.invoice = invoice
@@ -3439,6 +3448,10 @@ class Transaction(BaseAbstractModel):
     def internal_transactions(self: Self):
         raise NotImplementedError
 
+    @property
+    def mock(self: Self) -> bool:
+        return self.transaction_request.preliminary_transaction.shop.mock
+
     def confirmations(self: Self):
         current_block: Block = (
             Block.objects.filter(
@@ -3482,7 +3495,7 @@ class Transaction(BaseAbstractModel):
             super().save(*args, **kwargs)
 
     @staticmethod
-    def mock(payment, transaction_type: int) -> Transaction:
+    def generate_mock(payment, transaction_type: int) -> Transaction:
         transaction: Transaction = Transaction()
         transaction.transaction_request = payment
 
@@ -3677,6 +3690,10 @@ class InternalTransaction(BaseAbstractModel):
         db_index=True,
     )
     level: SmallIntegerField = SmallIntegerField(null=True, blank=True)
+
+    @property
+    def mock(self: Self) -> bool:
+        return self.transaction_request.preliminary_transaction.shop.mock
 
     @classmethod
     def estimated_value_calculator(cls) -> CombinedExpression:
