@@ -2599,6 +2599,7 @@ class Payment(TransactionRequest):
                     * 10**self.currency.coin.decimals
                     * rate
                 )
+                base_amount += base_amount * currency.coin.fluctuate
             elif hasattr(self.preliminary_transaction, "subscription"):
                 subscription: Subscription = self.preliminary_transaction.subscription
                 rate = subscription.currency.coin.price / currency.coin.price
@@ -2611,6 +2612,7 @@ class Payment(TransactionRequest):
                     * 10**self.currency.coin.decimals
                     * rate
                 )
+                base_amount += base_amount * currency.coin.fluctuate
             else:
                 base_amount = self.amount
 
@@ -2665,9 +2667,6 @@ class Payment(TransactionRequest):
             self.commission = (
                 base_amount * self.preliminary_transaction.shop.commission_rate
             )
-
-            # We include network fluctuate in commission
-            self.commission += base_amount * currency.coin.fluctuate
 
             total_amount = base_amount
             if self.fee_paid_by_user:
