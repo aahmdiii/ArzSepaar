@@ -897,13 +897,14 @@ class InternalTransactionAdmin(admin.ModelAdmin):
 class HookAdmin(admin.ModelAdmin):
     list_display = (
         "shop",
+        "created_at",
         "webhook_url",
         "status",
         "payload",
     )
     list_filter = ("status",)
     search_fields = ("webhook_url",)
-    ordering = ("created_at",)
+    ordering = ("-created_at",)
 
 
 @admin.register(ShopIP)
