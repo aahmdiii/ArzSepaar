@@ -1407,7 +1407,7 @@ class Shop(BaseAbstractModel):
     def verify_ip(self: Self, address) -> bool:
         ip_exists = self.ips.filter(
             address=address,
-            status=ShopIP.Status.ACTIVE,
+            status=ShopIP.Status.APPROVED,
         ).exists()
         return ip_exists
 
@@ -1415,7 +1415,7 @@ class Shop(BaseAbstractModel):
         return self.wallets.filter(
             address=address,
             currency__name=currency,
-            status=ShopWallet.Status.ACTIVE,
+            status=ShopWallet.Status.APPROVED,
         ).exists()
 
 
@@ -1491,9 +1491,9 @@ class Member(BaseAbstractModel):
 
 class ShopIP(BaseAbstractModel):
     class Status(TextChoices):
-        PENDING: str = "PENDING"
-        ACTIVE: str = "ACTIVE"
-        INACTIVE: str = "INACTIVE"
+        APPROVING: str = "APPROVING"
+        APPROVED: str = "APPROVED"
+        DISAPPROVED: str = "DISAPPROVED"
 
     shop: ForeignKey = ForeignKey(
         to=Shop,
@@ -1505,26 +1505,26 @@ class ShopIP(BaseAbstractModel):
     status: CharField[str] = CharField(
         max_length=25,
         choices=Status.choices,
-        default=Status.PENDING,
+        default=Status.APPROVING,
         db_index=True,
     )
 
     ordering_fields = ["-created_at"]
 
     def approve(self: Self):
-        self.status = self.Status.ACTIVE
+        self.status = self.Status.APPROVED
         self.save()
 
     def disapprove(self: Self):
-        self.status = self.Status.INACTIVE
+        self.status = self.Status.DISAPPROVED
         self.save()
 
 
 class ShopWallet(BaseAbstractModel):
     class Status(TextChoices):
-        PENDING: str = "PENDING"
-        ACTIVE: str = "ACTIVE"
-        INACTIVE: str = "INACTIVE"
+        APPROVING: str = "APPROVING"
+        APPROVED: str = "APPROVED"
+        DISAPPROVED: str = "DISAPPROVED"
 
     shop: ForeignKey = ForeignKey(
         to=Shop,
@@ -1542,7 +1542,7 @@ class ShopWallet(BaseAbstractModel):
     status: CharField[str] = CharField(
         max_length=25,
         choices=Status.choices,
-        default=Status.PENDING,
+        default=Status.APPROVING,
         db_index=True,
     )
     ordering_fields = ["-created_at"]
@@ -1555,11 +1555,11 @@ class ShopWallet(BaseAbstractModel):
         super().save(*args, **kwargs)
 
     def approve(self: Self):
-        self.status = self.Status.ACTIVE
+        self.status = self.Status.APPROVED
         self.save()
 
     def disapprove(self: Self):
-        self.status = self.Status.INACTIVE
+        self.status = self.Status.DISAPPROVED
         self.save()
 
 
