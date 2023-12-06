@@ -2013,10 +2013,27 @@ class TransactionRequest(BaseAbstractModel):
         raise NotImplementedError
 
     @property
+    def payment(self: Self):
+        raise NotImplementedError
+
+    @property
     def address(self: Self):
         if hasattr(self, "withdrawal"):
             return self.withdrawal.address
         return None
+
+    @property
+    def child_model(self: Self) -> str:
+        if hasattr(self, "withdrawal"):
+            return "withdrawal"
+        if hasattr(self, "conversion"):
+            return "conversion"
+        if hasattr(self, "payment"):
+            return "payment"
+        return "invalid"
+
+    def __str__(self: Self) -> str:
+        return f"{self.reference}@{self.child_model}"
 
 
 class Wallet(BaseAbstractModel):
