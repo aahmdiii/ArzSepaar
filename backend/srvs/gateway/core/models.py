@@ -1743,6 +1743,7 @@ class DonationLink(PreliminaryTransaction):
     def transactions_count(self: Self):
         return Transaction.objects.filter(
             transaction_request__preliminary_transaction=self,
+            type=Transaction.Type.DEPOSIT,
         ).count()
 
     def save(self: Self, *args, **kwargs):
