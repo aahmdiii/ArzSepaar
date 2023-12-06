@@ -20,6 +20,9 @@ from django.http import (
 from django.shortcuts import (
     render,
 )
+from django.utils import (
+    timezone,
+)
 from django.utils.html import (
     format_html,
 )
@@ -74,10 +77,18 @@ class UserAdmin(BaseUserAdmin):
     _fieldsets[1][1]["fields"] += ("allowed_ip",)
     _fieldsets[1][1]["fields"] += ("company",)
     _fieldsets[1][1]["fields"] += ("default_shop",)
+    _fieldsets[1][1]["fields"] += ("kyc_approved_at",)
+    _fieldsets[1][1]["fields"] += ("kyc_disapproved_at",)
     fieldsets = _fieldsets
+
+    _list_display = BaseUserAdmin.list_display
+    _list_display += ("kyc_approved_at", "kyc_disapproved_at")
+    list_display = _list_display
 
     actions = [
         "get_otp_secret",
+        "approve_kyc",
+        "disapprove_kyc",
     ]
 
     @admin.action(description="get otp secret")
@@ -99,6 +110,22 @@ class UserAdmin(BaseUserAdmin):
                     request,
                     f"Error for user:[{user.email}] [{str(ex)}]",
                 )
+
+    @admin.action(description="approve user kyc")
+    def approve_kyc(self: Self, request, queryset: QuerySet):
+        user: User
+        for user in queryset:
+            user.kyc_approved_at = timezone.now()
+            user.kyc_disapproved_at = None
+            user.save()
+
+    @admin.action(description="disapprove user kyc")
+    def disapprove_kyc(self: Self, request, queryset: QuerySet):
+        user: User
+        for user in queryset:
+            user.kyc_disapproved_at = timezone.now()
+            user.kyc_approved_at = None
+            user.save()
 
 
 @admin.register(ReferralLink)
