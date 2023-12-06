@@ -3521,8 +3521,8 @@ class Transaction(BaseAbstractModel):
 
         return transaction
 
-    def __str__(self: Self):
-        return str(self.id)
+    def __str__(self: Self) -> str:
+        return self.transaction_hash
 
     def extract_price(self: Self):
         time = int(self.block_date.timestamp() * 1000)

@@ -807,8 +807,8 @@ class NetworkAdmin(admin.ModelAdmin):
 @admin.register(Transaction)
 class TransactionAdmin(admin.ModelAdmin):
     list_display = (
-        "type",
         "transaction_hash",
+        "type",
         "sender",
         "receiver",
         "amount",
