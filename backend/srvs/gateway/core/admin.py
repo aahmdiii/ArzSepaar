@@ -828,16 +828,23 @@ class TransactionAdmin(admin.ModelAdmin):
     def transaction_request_link(self: Self, obj):
         if hasattr(obj.transaction_request, "payment"):
             return format_html(
-                f'<a href="/admin/core/payment/'
+                f'<a href="/core/payment/'
                 f'{obj.transaction_request.payment.pk}/">'
-                f"{obj.transaction_request.payment.pk}"
+                f"{obj.transaction_request.payment}"
                 f"</a>",
             )
         if hasattr(obj.transaction_request, "withdrawal"):
             return format_html(
-                f'<a href="/admin/core/withdrawal/'
+                f'<a href="/core/withdrawal/'
                 f'{obj.transaction_request.withdrawal.pk}/">'
-                f"{obj.transaction_request.withdrawal.pk}"
+                f"{obj.transaction_request.withdrawal}"
+                f"</a>",
+            )
+        if hasattr(obj.transaction_request, "conversion"):
+            return format_html(
+                f'<a href="/core/conversion/'
+                f'{obj.transaction_request.conversion.pk}/">'
+                f"{obj.transaction_request.conversion}"
                 f"</a>",
             )
         return None
@@ -905,14 +912,21 @@ class InternalTransactionAdmin(admin.ModelAdmin):
                 return format_html(
                     f'<a href="/core/payment/'
                     f'{obj.transaction_request.payment.pk}/">'
-                    f"{obj.transaction_request.payment.pk}"
+                    f"{obj.transaction_request.payment}"
                     f"</a>",
                 )
             if hasattr(obj.transaction_request, "conversion"):
                 return format_html(
                     f'<a href="/core/conversion/'
                     f'{obj.transaction_request.conversion.pk}/">'
-                    f"{obj.transaction_request.conversion.pk}"
+                    f"{obj.transaction_request.conversion}"
+                    f"</a>",
+                )
+            if hasattr(obj.transaction_request, "withdrawal"):
+                return format_html(
+                    f'<a href="/core/withdrawal/'
+                    f'{obj.transaction_request.withdrawal.pk}/">'
+                    f"{obj.transaction_request.withdrawal}"
                     f"</a>",
                 )
         return None

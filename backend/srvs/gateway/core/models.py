@@ -2033,7 +2033,7 @@ class TransactionRequest(BaseAbstractModel):
         return "invalid"
 
     def __str__(self: Self) -> str:
-        return f"{self.reference}@{self.child_model}"
+        return f"{self.child_model}#{self.reference}"
 
 
 class Wallet(BaseAbstractModel):
