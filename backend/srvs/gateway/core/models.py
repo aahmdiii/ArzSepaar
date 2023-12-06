@@ -2421,66 +2421,66 @@ class Payment(TransactionRequest):
                     detail="not enough native currency",
                 )
 
-        if self.balance > 0:
-            shop_currency: ShopCurrency = ShopCurrency.objects.get(
-                shop=self.preliminary_transaction.shop,
-                currency=self.currency,
+        if self.balance <= 0:
+            raise InsufficientBalance("insufficient balance to collect")
+
+        shop_currency: ShopCurrency = ShopCurrency.objects.get(
+            shop=self.preliminary_transaction.shop,
+            currency=self.currency,
+        )
+        denominator = 10 ** (
+            self.currency.coin.decimals - self.currency.coin.conversion_allowed_decimals
+        )
+        conversion_amount = (self.balance // denominator) * denominator
+
+        min_amount = (
+            (MIN_CONVERTABLE_AMOUNT * 10**PRICE_DECIMALS) / self.currency.coin.price
+        ) * 10**self.currency.coin.decimals
+        if (
+            self.preliminary_transaction.shop.auto_convert
+            and shop_currency.auto_convert
+            and min_amount < conversion_amount
+        ):
+            receiver: str = binance.get_deposit_address(
+                coin_code=self.currency.coin.code,
+                network_name=self.currency.network.native_coin.code,
             )
-            denominator = 10 ** (
-                self.currency.coin.decimals
-                - self.currency.coin.conversion_allowed_decimals
+
+            conversion: Conversion = Conversion()
+            conversion.currency = self.currency
+            conversion.destination_currency = (
+                self.preliminary_transaction.shop.auto_convert_currency
             )
-            conversion_amount = (self.balance // denominator) * denominator
+            conversion.amount = conversion_amount
+            conversion.status = self.Status.PENDING
+            conversion.type = Conversion.Type.CONVERT
+            conversion.commission = self.commission
+            conversion.fee = self.fee
+            conversion.preliminary_transaction = self.preliminary_transaction
+            conversion.save()
 
-            min_amount = (
-                (MIN_CONVERTABLE_AMOUNT * 10**PRICE_DECIMALS)
-                / self.currency.coin.price
-            ) * 10**self.currency.coin.decimals
-            if (
-                self.preliminary_transaction.shop.auto_convert
-                and shop_currency.auto_convert
-                and min_amount < conversion_amount
-            ):
-                receiver: str = binance.get_deposit_address(
-                    coin_code=self.currency.coin.code,
-                    network_name=self.currency.network.native_coin.code,
-                )
+            transaction = {
+                "sender": self.wallet.address,
+                "receiver": receiver,
+                "amount": float(self.balance),
+                "currency": self.currency.name,
+                "private_key": self.wallet.private_key,
+                "conversion_id": str(conversion.pk),
+            }
+            self.async_blockchain_client.send_binance_transaction(
+                transaction,
+            )
 
-                conversion: Conversion = Conversion()
-                conversion.currency = self.currency
-                conversion.destination_currency = (
-                    self.preliminary_transaction.shop.auto_convert_currency
-                )
-                conversion.amount = conversion_amount
-                conversion.status = self.Status.PENDING
-                conversion.type = Conversion.Type.CONVERT
-                conversion.commission = self.commission
-                conversion.fee = self.fee
-                conversion.preliminary_transaction = self.preliminary_transaction
-                conversion.save()
-
-                transaction = {
-                    "sender": self.wallet.address,
-                    "receiver": receiver,
-                    "amount": float(self.balance),
-                    "currency": self.currency.name,
-                    "private_key": self.wallet.private_key,
-                    "conversion_id": str(conversion.pk),
-                }
-                self.async_blockchain_client.send_binance_transaction(
-                    transaction,
-                )
-
-            else:
-                transaction = {
-                    "sender": self.wallet.address,
-                    "receiver": self.currency.network.hot_wallet,
-                    "amount": int(self.balance),
-                    "currency": self.currency.name,
-                    "private_key": self.wallet.private_key,
-                    "payment": str(self.id),
-                }
-                self.async_blockchain_client.send_transaction(transaction)
+        else:
+            transaction = {
+                "sender": self.wallet.address,
+                "receiver": self.currency.network.hot_wallet,
+                "amount": int(self.balance),
+                "currency": self.currency.name,
+                "private_key": self.wallet.private_key,
+                "payment": str(self.id),
+            }
+            self.async_blockchain_client.send_transaction(transaction)
 
     def delegate(self: Self):
         if self.currency.native:
