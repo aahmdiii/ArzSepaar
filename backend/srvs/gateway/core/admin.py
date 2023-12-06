@@ -443,6 +443,7 @@ class PaymentAdmin(admin.ModelAdmin):
 class ConversionAdmin(admin.ModelAdmin):
     list_display = (
         "preliminary_transaction",
+        "status",
         "standard_amount",
         "currency",
         "converted",
@@ -452,7 +453,7 @@ class ConversionAdmin(admin.ModelAdmin):
         "transfer_transaction",
         "fee",
         "approved_at",
-        "status",
+        "type",
     )
     list_filter = ("currency", ("created_at", DateFieldListFilter), "status")
     search_fields = ("id",)
@@ -516,8 +517,8 @@ class ConversionAdmin(admin.ModelAdmin):
             return
 
         conversion: Conversion = queryset.first()
-        if conversion.type != Conversion.Type.MANUAL_CONVERT:
-            messages.error(request, "Invalid type")
+        if conversion.type == Conversion.Type.CONVERT:
+            messages.error(request, "Cannot disapprove auto-convert")
             return
 
         conversion.disapprove()
