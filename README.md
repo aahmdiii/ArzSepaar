@@ -32,6 +32,7 @@ docker compose up
 - [Support Panel Designs](https://www.figma.com/file/NEK3E9GqUI4G0s0LR77AbM)
 - [Landing page designs](https://www.figma.com/file/lO27oDEsNxAzXu9ntfiV8O)
 - [Email designs](https://www.figma.com/file/H5owDP6Vb1wMKonVZp0daY/user-account?node-id=258-209)
+- [FAQ documents](https://docs.google.com/document/d/1gtmvh8iiRicr86B_JUqyl2UtN6nPifTC9llDFqK8HbM)
 - [Icons](https://heroicons.com)
 - [Miro](https://miro.com/app/board/uXjVMbLxY9k=)
 - [Admin v1 (Russian)](https://solargroup.notion.site/v1-b7de206a101849febb2635a2c75c7461)
