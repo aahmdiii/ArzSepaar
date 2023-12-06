@@ -147,7 +147,7 @@ class ReferralLinkAdmin(admin.ModelAdmin):
         if not obj.shop:
             return None
         return format_html(
-            f'<a href="/admin/core/shop/{obj.shop.id}/">' f"{obj.shop.name}" f"</a>",
+            f'<a href="/core/shop/{obj.shop.id}/">{obj.shop.name}</a>',
         )
 
     creator.allow_tags = True
@@ -304,7 +304,7 @@ class PaymentAdmin(admin.ModelAdmin):
             return "-"
 
         return format_html(
-            f'<a href="/admin/core/transaction/{obj.transaction_deposit.pk}/">'
+            f'<a href="/core/transaction/{obj.transaction_deposit.pk}/">'
             f"{obj.transaction_deposit}"
             f"</a>",
         )
@@ -316,7 +316,7 @@ class PaymentAdmin(admin.ModelAdmin):
             return "-"
 
         return format_html(
-            f'<a href="/admin/core/transaction/{obj.transaction_collect.pk}/">'
+            f'<a href="/core/transaction/{obj.transaction_collect.pk}/">'
             f"{obj.transaction_collect}"
             f"</a>",
         )
@@ -328,7 +328,7 @@ class PaymentAdmin(admin.ModelAdmin):
             return "-"
 
         return format_html(
-            f'<a href="/admin/core/transaction/{obj.transaction_delegate.pk}/">'
+            f'<a href="/core/transaction/{obj.transaction_delegate.pk}/">'
             f"{obj.transaction_delegate}"
             f"</a>",
         )
@@ -340,7 +340,7 @@ class PaymentAdmin(admin.ModelAdmin):
             return "-"
 
         return format_html(
-            f'<a href="/admin/core/transaction/{obj.transaction_reclaim.pk}/">'
+            f'<a href="/core/transaction/{obj.transaction_reclaim.pk}/">'
             f"{obj.transaction_reclaim}"
             f"</a>",
         )
@@ -611,9 +611,7 @@ class WithdrawalAdmin(admin.ModelAdmin):
             return "-"
         transaction = obj.transactions.first()
         return format_html(
-            f'<a href="/admin/core/transaction/{transaction.pk}/">'
-            f"{transaction}"
-            f"</a>",
+            f'<a href="/core/transaction/{transaction.pk}/">{transaction}</a>',
         )
 
     transaction_link.short_description = "Transaction"
