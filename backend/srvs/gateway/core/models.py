@@ -3258,8 +3258,8 @@ class Conversion(TransactionRequest):
 
         deposit_internal_transaction.shop = self.preliminary_transaction.shop
         deposit_internal_transaction.save()
+        self.confirmed_at = timezone.now()
 
-        self.status = self.Status.COMPLETED
         self.save()
 
         return transaction
@@ -3389,6 +3389,8 @@ class Conversion(TransactionRequest):
             self.status = self.Status.FAILED
         if self.disapproved_at is not None:
             self.status = self.Status.DISAPPROVED
+        if self.confirmed_at is not None:
+            self.status = self.Status.COMPLETED
 
         super().save(*args, **kwargs)
 
