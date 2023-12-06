@@ -918,17 +918,52 @@ class ShopIPAdmin(admin.ModelAdmin):
     search_fields = ("address", "shop")
     ordering = ("created_at",)
 
+    actions = [
+        "approve",
+        "disapprove",
+    ]
+
+    @admin.action(description="approve")
+    def approve(self: Self, request, queryset: QuerySet):
+        shop_ip: ShopIP
+        for shop_ip in queryset:
+            shop_ip.approve()
+
+    @admin.action(description="disapprove")
+    def disapprove(self: Self, request, queryset: QuerySet):
+        shop_ip: ShopIP
+        for shop_ip in queryset:
+            shop_ip.disapprove()
+
 
 @admin.register(ShopWallet)
 class ShopWalletAdmin(admin.ModelAdmin):
     list_display = (
         "shop",
         "address",
+        "currency",
         "status",
     )
     list_filter = ("shop",)
     search_fields = ("address", "shop")
     ordering = ("created_at",)
+
+    actions = [
+        "approve",
+        "disapprove",
+    ]
+
+    @admin.action(description="approve")
+    def approve(self: Self, request, queryset: QuerySet):
+        shop_wallet: ShopWallet
+        for shop_wallet in queryset:
+            shop_wallet.approve()
+
+    @admin.action(description="disapprove")
+    def disapprove(self: Self, request, queryset: QuerySet):
+        shop_wallet: ShopWallet
+        for shop_wallet in queryset:
+            shop_wallet.disapprove()
 
 
 @admin.register(Wallet)
