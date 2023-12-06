@@ -2685,7 +2685,6 @@ class Payment(TransactionRequest):
 
             self.wallet = currency.network.get_wallet()
 
-        super().save(*args, **kwargs)
         self.update_status()
         super().save()
 
@@ -2816,7 +2815,7 @@ class Payment(TransactionRequest):
 
     def update_status(self: Self):
         deposits = None
-        if hasattr(self, "transactions"):
+        if self.pk:
             deposits = self.transactions.filter(
                 type__in=(
                     Transaction.Type.DEPOSIT,
