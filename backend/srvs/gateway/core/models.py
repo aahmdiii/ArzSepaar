@@ -1602,7 +1602,6 @@ class PreliminaryTransaction(BaseAbstractModel):
         blank=True,
         default=random_reference,
     )
-
     shop: ForeignKey[Shop] = ForeignKey(
         to=Shop,
         on_delete=RESTRICT,
@@ -1629,6 +1628,9 @@ class PreliminaryTransaction(BaseAbstractModel):
     @property
     def mock(self: Self) -> bool:
         return self.shop.mock
+
+    def __str__(self: Self) -> str:
+        return f"{self.shop}#{self.reference}"
 
 
 class Invoice(PreliminaryTransaction):
