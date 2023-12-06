@@ -266,6 +266,7 @@ class InvoiceAdmin(admin.ModelAdmin):
 @admin.register(Payment)
 class PaymentAdmin(admin.ModelAdmin):
     list_display = (
+        "reference",
         "standard_currency",
         "explorer_link",
         "rate",
@@ -286,7 +287,7 @@ class PaymentAdmin(admin.ModelAdmin):
         "real_fee",
     )
     list_filter = ("currency", ("created_at", DateFieldListFilter))
-    search_fields = ("id", "wallet__address")
+    search_fields = ("id", "wallet__address", "reference")
     ordering = ("-created_at",)
     actions = [
         "extract_transactions",
@@ -436,7 +437,7 @@ class PaymentAdmin(admin.ModelAdmin):
         if "apply" in request.POST:
             transaction = payment.manual_collect(
                 tx_hash=request.POST["tx_id"],
-                extra_fee=float(request.POST.get("extra_fee", 0)),
+                extra_fee=int(request.POST.get("extra_fee", 0)),
             )
             if transaction:
                 self.message_user(
@@ -469,6 +470,7 @@ class PaymentAdmin(admin.ModelAdmin):
 @admin.register(Conversion)
 class ConversionAdmin(admin.ModelAdmin):
     list_display = (
+        "reference",
         "preliminary_transaction",
         "status",
         "standard_amount",
@@ -484,7 +486,7 @@ class ConversionAdmin(admin.ModelAdmin):
     )
     list_filter = ("currency", ("created_at", DateFieldListFilter), "status")
     search_fields = ("id",)
-    ordering = ("-created_at",)
+    ordering = ("-created_at", "reference")
     actions = [
         "convert_transactions",
         "binance_withdraw",
@@ -584,6 +586,7 @@ class ConversionAdmin(admin.ModelAdmin):
 @admin.register(Withdrawal)
 class WithdrawalAdmin(admin.ModelAdmin):
     list_display = (
+        "reference",
         "standard_currency",
         "standard_amount",
         "standard_fee",
@@ -593,7 +596,7 @@ class WithdrawalAdmin(admin.ModelAdmin):
         "status",
     )
     list_filter = ("currency", ("created_at", DateFieldListFilter), "status")
-    search_fields = ("id", "address")
+    search_fields = ("id", "address", "reference")
     ordering = ("-created_at",)
     actions = [
         "manual_withdraw",
