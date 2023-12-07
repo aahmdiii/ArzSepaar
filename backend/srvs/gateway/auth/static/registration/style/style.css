@@ -309,6 +309,7 @@ li {
     display: flex;
     cursor: pointer;
     user-select: none;
+    text-decoration: none;
 }
 
 .solcrypto-2022 {

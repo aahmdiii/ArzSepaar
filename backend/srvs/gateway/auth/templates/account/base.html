@@ -22,9 +22,9 @@
 <div class="container">
     <div class="top-menu">
         <div class="solcrypto-top-of-login">
-            <div class="logo">
+            <a class="logo" href="{{ first_page }}">
                 <img src="{% static 'registration/logo.png' %}"/>
-            </div>
+            </a>
             <div class="options-wrapper">
                 {% block redirect %}{% endblock %}
             </div>
@@ -43,12 +43,12 @@
             <div class="words-in-footer">
                 Referral program
             </div>
-            <div class="words-in-footer">
+            <a class="words-in-footer" href="{{ first_page }}pdp/">
                 Privacy policy
-            </div>
-            <div class="words-in-footer">
+            </a>
+            <a class="words-in-footer" href="{{ first_page }}aml/">
                 Terms of use
-            </div>
+            </a>
             <div class="words-in-footer">
                 About us
             </div>
@@ -147,7 +147,7 @@
             </div>
         </div>
         <div class="Solcrypto-2022">
-            © DB Zion, 2022
+            © DB Zion, 2023
         </div>
     </div>
 </div>
