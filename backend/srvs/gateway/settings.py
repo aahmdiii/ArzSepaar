@@ -1,3 +1,4 @@
+import os.path
 from pathlib import (
     Path,
 )
@@ -182,12 +183,20 @@ else:
         "rest_framework.authentication.SessionAuthentication",
     ]
 
+with open(
+    os.path.join(BASE_DIR, "core", "templates", "swagger", "description.html")
+) as f:
+    description = f.read()
+
 SPECTACULAR_SETTINGS = {
     "TITLE": "Zion API",
-    "DESCRIPTION": "Crypto payment gateway",
+    "DESCRIPTION": description,
     "VERSION": "0.4.0a5",
     "SERVE_INCLUDE_SCHEMA": True,
     "SERVE_PUBLIC": True,
+    "POSTPROCESSING_HOOKS": [
+        "backend.srvs.gateway.core.utils.human_readable_operation_ids"
+    ],
     "SERVERS": [
         {
             "url": "{protocol}:/",

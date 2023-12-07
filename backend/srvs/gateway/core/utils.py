@@ -45,3 +45,16 @@ def random_reference():
 
 def random_hmac_secret():
     return secrets.token_hex(16)
+
+
+def human_readable_operation_ids(result, generator, request, public):
+    # your modifications to the schema in parameter result
+
+    for path, sch in result["paths"].items():
+        for method, value in sch.items():
+            operation_id = value["operationId"]
+            result["paths"][path][method]["operationId"] = " ".join(
+                [word.capitalize() for word in operation_id.split("_")],
+            )
+
+    return result

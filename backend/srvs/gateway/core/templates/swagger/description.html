@@ -1,0 +1,54 @@
+<h1>Zion Crypto payment gateway</h1>
+<h2>Getting started</h2>
+<h3>1. Authentication</h3>
+<p>To use the Zion API you should do the following:</p>
+<ul>
+    <li>Sign up at zion.ae</li>
+    <li>Generate an API key in dashboard</li>
+</ul>
+<br>
+<h3>2. Request format</h3>
+<ul>
+    <li>
+        <p>All requests should include <span style="color: darkslategray">Authorization</span> header like this</p>
+        <ul>
+            <li><code>Authorization: Token `your-generated-api-key`</code></li>
+        </ul>
+    </li>
+    <li>
+        <p><code>POST</code> requests must also include this header</p>
+        <ul>
+            <li><code>Content-Type: application/json</code></li>
+        </ul>
+    </li>
+</ul>
+
+<h4>Example request</h4>
+<pre style="padding-left: 20px;padding-right: 20px;">
+    curl --request POST \
+    --url https://api.zion.ae/shops/<span style="color: skyblue">your-shop-id</span>/payments/ \
+    --header 'Authorization: Token <span style="color: skyblue">your-generated-api-key</span>' \
+    --header 'Content-Type: application/json' \
+    --data '{
+    "currency": "USDTTRC20",
+    "amount": "20"
+    }'
+</pre>
+
+<br>
+<h3>3. Webhooks: Be notified instantly about payment lifecycles</h3>
+<ul>
+    <li>Our services leverage dynamic webhooks to keep you informed about the status of your
+        payments in real-time.
+    </li>
+    <li>In order to enable this feature, you should set your <span
+            style="color: darkslategray">Callback URL</span> under
+        <span style="color: green">Settings</span> section in dashboard.
+    </li>
+    <li>For enhanced security, our webhooks are signed using the <span style="color: darkgreen">HMAC</span>
+        and <span style="color: darkgreen">SHA-1</span> algorithm.
+        This ensures the authenticity and integrity of the information received. As a best practice, always verify
+        requests claiming to originate from us before taking any action.
+    </li>
+    <li>To verify the requests you must check <code style="color: darkslategray">X-Signature</code> header.</li>
+</ul>
