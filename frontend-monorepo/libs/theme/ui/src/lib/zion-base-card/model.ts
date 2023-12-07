@@ -1,6 +1,6 @@
-import {ReactNode} from 'react';
+import { ReactNode } from 'react';
 
-type TypographyVariant = | 'xLarge' | 'largeBold';
+type TypographyVariant = 'xLarge' | 'largeBold';
 
 export interface IZionBaseCardProp {
   title?: string;
@@ -8,8 +8,9 @@ export interface IZionBaseCardProp {
   description?: string;
   moreDescription?: string;
   children?: ReactNode;
-  callBack?: () => void,
-  titleSize?: TypographyVariant,
-  isLine?: boolean,
-  isLoading?: boolean,
+  callBack?: () => void;
+  titleSize?: TypographyVariant;
+  isLine?: boolean;
+  isLoading?: boolean;
+  opacity?: string;
 }

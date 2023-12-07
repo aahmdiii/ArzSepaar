@@ -127,7 +127,7 @@ const Convert = () => {
     Number(conversionData.destination_currency.fee);
 
   return (
-    <Box>
+    <Box mb={4}>
       <Box display="flex" alignItems="center" marginBottom="15px">
         <Button
           variant="text"
@@ -156,7 +156,7 @@ const Convert = () => {
               {t('wallet.convert.balanceConvert')}
             </Typography>
             <Typography
-              sx={{ mt: 1 }}
+              sx={{ mt: 1, opacity: '0.6' }}
               variant="smallMedium"
               color={(theme) =>
                 (theme.palette.primary as ZionColor)['contrastText']

@@ -1,5 +1,5 @@
-import React, {FC, useState} from 'react';
-import {ZionModal} from '@new-zion/theme-ui';
+import React, { FC, useState } from 'react';
+import { ZionModal } from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import FormControl from '@mui/material/FormControl';
@@ -10,31 +10,34 @@ import SvgIcon from '@mui/material/SvgIcon';
 import VisibilityOff from '@new-zion/assets/svg/eye-black.svg';
 import Visibility from '@new-zion/assets/svg/eye-slash.svg';
 import Button from '@mui/material/Button';
-import {useTranslation} from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
 export interface IPassModal {
-  isOpen: boolean,
-  setIsOpen: (event:boolean) => void,
-  activeShop: (password: string) => void,
+  isOpen: boolean;
+  setIsOpen: (event: boolean) => void;
+  activeShop: (password: string) => void;
 }
 
-
-const PasswordModal:FC<IPassModal> = ({ setIsOpen, isOpen, activeShop }) => {
+const PasswordModal: FC<IPassModal> = ({ setIsOpen, isOpen, activeShop }) => {
   const [showPassword, setShowPassword] = useState(false);
-  const [ password, setPassword ] = useState('');
+  const [password, setPassword] = useState('');
   const { t } = useTranslation();
   const handleClickShowPassword = () => setShowPassword((show) => !show);
-  const handleMouseDownPassword = (event: React.MouseEvent<HTMLButtonElement>) => {
+  const handleMouseDownPassword = (
+    event: React.MouseEvent<HTMLButtonElement>
+  ) => {
     event.preventDefault();
   };
   return (
     <ZionModal setIsOpen={setIsOpen} isOpen={isOpen}>
       <Box width="330px">
         <Box mb={1}>
-          <Typography variant="xLarge">{t('Your Password')}</Typography>
+          <Typography variant="xLarge">{t('Your password')}</Typography>
         </Box>
         <Box mb={2}>
-          <Typography color="GrayText">{t('Please enter your password')}</Typography>
+          <Typography color="GrayText">
+            {t('Please enter your password')}
+          </Typography>
         </Box>
         <Box>
           <FormControl sx={{ mt: 1, width: '100%' }}>
@@ -50,7 +53,7 @@ const PasswordModal:FC<IPassModal> = ({ setIsOpen, isOpen, activeShop }) => {
                     onMouseDown={handleMouseDownPassword}
                   >
                     {showPassword ? (
-                      <SvgIcon sx={{width: '20px' }}>
+                      <SvgIcon sx={{ width: '20px' }}>
                         <VisibilityOff />
                       </SvgIcon>
                     ) : (
@@ -69,7 +72,7 @@ const PasswordModal:FC<IPassModal> = ({ setIsOpen, isOpen, activeShop }) => {
         </Button>
       </Box>
     </ZionModal>
-  )
-}
+  );
+};
 
 export default PasswordModal;

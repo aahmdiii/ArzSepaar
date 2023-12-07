@@ -6,7 +6,9 @@ import {
 } from '@merchant/app/modules/transactions/core/model';
 import Box from '@mui/material/Box';
 import {
+  colorStatus,
   fieldOrderTransactionModal,
+  iconStatus,
   titlesOrderTransactionModal,
 } from '@merchant/app/modules/transactions/core/constant';
 import Typography from '@mui/material/Typography';
@@ -39,32 +41,42 @@ const PaymentModal: FC<IPaymentModal> = ({ setIsOpen, isOpen, listTable }) => {
     >
       <Box display="flex" alignItems="center" mt={1}>
         <Box display="flex" flexDirection="column" width="100%">
-          {fieldOrderTransactionModal.map((item: string) => (
-            <Box
-              display="flex"
-              width="100%"
-              flexDirection={{ xs: 'column', md: 'row' }}
-              justifyContent="space-between"
-              marginTop="7px"
-            >
-              <Typography
-                typography="xxSmallSemiBold"
-                color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+          {fieldOrderTransactionModal.map((item: string) => {
+            return (
+              <Box
+                display="flex"
+                width="100%"
+                flexDirection={{ xs: 'column', md: 'row' }}
+                justifyContent="space-between"
+                marginTop="7px"
               >
-                {titlesOrderTransactionModal[item]}: &nbsp;
-              </Typography>
-              <Box display="flex" justifyContent="start" width="65%">
                 <Typography
-                  sx={{ lineBreak: 'anywhere' }}
-                  variant="xxSmallSemiBold"
+                  typography="xxSmallSemiBold"
+                  color={(theme) =>
+                    (theme.palette.tertiary as ZionColor)['100']
+                  }
                 >
-                  {listTable[item] !== null && listTable[item] !== ''
-                    ? showItemsModal(listTable, item)
-                    : '-'}
+                  {titlesOrderTransactionModal[item]}: &nbsp;
                 </Typography>
+                <Box display="flex" justifyContent="start" width="65%">
+                  <Typography
+                    variant="xxSmallSemiBold"
+                    sx={{
+                      lineBreak: 'anywhere',
+                      color:
+                        item === 'status'
+                          ? colorStatus[listTable[item].toLowerCase()]
+                          : '',
+                    }}
+                  >
+                    {listTable[item] !== null && listTable[item] !== ''
+                      ? showItemsModal(listTable, item)
+                      : '-'}
+                  </Typography>
+                </Box>
               </Box>
-            </Box>
-          ))}
+            );
+          })}
         </Box>
       </Box>
     </ZionModal>

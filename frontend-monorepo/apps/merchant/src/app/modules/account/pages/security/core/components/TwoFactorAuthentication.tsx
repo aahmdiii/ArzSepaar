@@ -10,13 +10,12 @@ const TwoFactorAuthentication: FC = () => {
       <ZionBaseCard
         title="Two factor authentication"
         description="This option will make your account more secure"
+        isLine={false}
+        opacity="0.6"
       >
-        <Box p={2}>
-          <Button variant="outlined">
-            <Link
-              href={`${import.meta.env.VITE_AUTH}setup/`}
-              underline="none"
-            >
+        <Box padding="5px 20px 20px 20px">
+          <Button variant="outlined" sx={{ marginTop: '0' }}>
+            <Link href={`${import.meta.env.VITE_AUTH}setup/`} underline="none">
               Two Factor Authentication
             </Link>
           </Button>

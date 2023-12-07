@@ -27,7 +27,7 @@ const General: FC = () => {
       { id: currentShop?.id },
       {
         onSuccess: ({ data }) => {
-          toast.success('Create New Token');
+          toast.success('New token has successfully been created');
           getProfile();
         },
       }

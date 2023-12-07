@@ -183,7 +183,7 @@ const InvoiceLink: FC = () => {
   return (
     <>
       <ZionBaseCard
-        title={t('invoiceTools.createInvoiceLink')}
+        title={t('global.invoices')}
         labelButton={t('global.create')}
         description={t('invoiceTools.createInvoiceLinkDescription')}
         callBack={() => navigate('/payment-tools/invoices/create-invoice')}

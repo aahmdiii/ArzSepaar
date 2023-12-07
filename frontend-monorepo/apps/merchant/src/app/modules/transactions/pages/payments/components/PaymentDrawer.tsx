@@ -2,7 +2,10 @@ import { FC } from 'react';
 import { ZionDrawer } from '@new-zion/theme-ui';
 import { IDrawerProps } from '@merchant/core/models/drawer';
 import { IPaymentTable } from '@merchant/app/modules/transactions/core/model';
-import { fieldOrderTransactionModal } from '@merchant/app/modules/transactions/core/constant';
+import {
+  colorStatus,
+  fieldOrderTransactionModal,
+} from '@merchant/app/modules/transactions/core/constant';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import moment from 'moment';
@@ -46,8 +49,14 @@ const PaymentDrawer: FC<IPaymentsDrawerProps> = ({
                 {item}
               </Typography>
               <Typography
-                sx={{ wordWrap: 'break-word' }}
                 variant="xxSmallSemiBold"
+                sx={{
+                  lineBreak: 'anywhere',
+                  color:
+                    item === 'status'
+                      ? colorStatus[paymentList[item].toLowerCase()]
+                      : '',
+                }}
               >
                 {paymentList[item] !== null && paymentList[item]
                   ? showItemsModal(paymentList, item)

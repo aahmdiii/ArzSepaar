@@ -32,7 +32,7 @@ export const headerInvoiceTableTable: IHeaderCell[] = [
   },
   {
     id: '6',
-    label: 'global.action',
+    label: 'actions',
     textAlign: 'center',
   },
 ];
@@ -54,7 +54,7 @@ export const headerInvoiceTableTableMobile: IHeaderCell[] = [
   },
   {
     id: 'action',
-    label: 'global.action',
+    label: 'actions',
     textAlign: 'center',
   },
 ];

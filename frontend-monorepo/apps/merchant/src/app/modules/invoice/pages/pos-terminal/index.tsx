@@ -105,7 +105,7 @@ const PosTerminal: FC = () => {
   return (
     <>
       <ZionBaseCard
-        title="analytics.posPage.title"
+        title="analytics.posPage.posTerminals"
         description="analytics.posPage.describe"
         moreDescription={t('analytics.posPage.moreDescribe')}
         isLine

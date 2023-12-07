@@ -160,6 +160,7 @@ const SecurityGeneral: FC = () => {
       <ZionBaseCard
         title="Profile"
         description={t('account.general.description')}
+        opacity="0.6"
       >
         <Box padding={3} paddingTop={0}>
           <InformationCard
@@ -206,7 +207,7 @@ const SecurityGeneral: FC = () => {
         emailValue={memberField.user}
         isEditMode={isEditMode}
         deleteUserCallback={DeleteMember}
-        title={isEditMode ? 'Edit team Member' : 'Add team Member'}
+        title={isEditMode ? 'Edit team member' : 'Add team member'}
         setIsOpen={setOpenModal}
         isOpen={openModal}
         submitModalTitle={isEditMode ? 'Save Changes' : 'Invite User'}

@@ -13,6 +13,10 @@ import { toast } from 'react-toastify';
 import { useMutation } from '@tanstack/react-query';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
 import Divider from '@mui/material/Divider';
+import SvgIcon from '@mui/material/SvgIcon';
+import Question from '@new-zion/assets/svg/question.svg';
+import Tooltip from '@mui/material/Tooltip';
+import { ZionColor } from '@mui/material/styles/createPalette';
 
 const Payments: FC = () => {
   const navigate = useNavigate();
@@ -68,7 +72,7 @@ const Payments: FC = () => {
       { id: currentShop?.id, payload: invoiceField },
       {
         onSuccess: ({ data }) => {
-          toast.success('Success create invoice link');
+          toast.success('New invoice link has successfully been created');
           navigate('/payment-tools/invoices');
         },
       }
@@ -154,14 +158,35 @@ const Payments: FC = () => {
             {t('invoiceTools.createInvoice.rateTitle')}
           </Typography>
           <Box display="flex" flexDirection="column" mt="10px">
-            <ZionCheckbox
-              variant="filled"
-              callback={(isCheck) =>
-                updateCreateInvoiceField('fixed_rate', isCheck)
-              }
-              isChecked={invoiceField.fixed_rate}
-              label={t('global.fixRate')}
-            />
+            <Box display="flex" alignItems="center">
+              <ZionCheckbox
+                variant="filled"
+                callback={(isCheck) =>
+                  updateCreateInvoiceField('fixed_rate', isCheck)
+                }
+                isChecked={invoiceField.fixed_rate}
+                label={t('global.fixRate')}
+              />
+              <Tooltip
+                title={
+                  <Typography
+                    variant="xxSmallMedium"
+                    color={(theme) =>
+                      (theme.palette.tertiary as ZionColor)['main']
+                    }
+                  >
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                  </Typography>
+                }
+                arrow
+              >
+                <SvgIcon
+                  sx={{ width: '16px', height: '16px', marginLeft: '5px' }}
+                >
+                  <Question />
+                </SvgIcon>
+              </Tooltip>
+            </Box>
             <ZionCheckbox
               variant="filled"
               callback={(isCheck) =>

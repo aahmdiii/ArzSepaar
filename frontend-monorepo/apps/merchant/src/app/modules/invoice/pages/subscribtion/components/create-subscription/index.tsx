@@ -19,21 +19,45 @@ import { ICustomer } from '@merchant/app/modules/invoice/core/model';
 import TableCreateSubscription from '@merchant/app/modules/invoice/pages/subscribtion/components/TableCreateSubscription';
 import { IOptionSelect } from '@merchant/app/modules/settings/core/model';
 import { toast } from 'react-toastify';
+import Question from '@new-zion/assets/svg/question.svg';
+import Tooltip from '@mui/material/Tooltip';
+import { ZionColor } from '@mui/material/styles/createPalette';
 
 export interface IFieldSubscription {
   title: string;
   placeholder: string;
   setValue: (event: string) => void;
+  tooltipTitle?: string;
 }
 
 export const FieldSubscription: FC<IFieldSubscription> = ({
   title,
   placeholder,
   setValue,
+  tooltipTitle,
 }) => {
   return (
     <Box>
-      <SubscriptionTitle title={title} />
+      <Box display="flex" alignItems="center">
+        <SubscriptionTitle title={title} />
+        {tooltipTitle && (
+          <Tooltip
+            title={
+              <Typography
+                variant="xxSmallMedium"
+                color={(theme) => (theme.palette.tertiary as ZionColor)['main']}
+              >
+                {tooltipTitle}
+              </Typography>
+            }
+            arrow
+          >
+            <SvgIcon sx={{ width: '16px', height: '16px', marginLeft: '5px' }}>
+              <Question />
+            </SvgIcon>
+          </Tooltip>
+        )}
+      </Box>
       <TextField
         placeholder={placeholder}
         onChange={(event) => setValue(event.target.value as string)}
@@ -224,6 +248,7 @@ const CreateSubscription = () => {
                   title: event,
                 }));
               }}
+              tooltipTitle="Lorem ipsum dolor sit amet, consectetur adipiscing elit."
             />
             <Box>
               <SubscriptionTitle
@@ -266,11 +291,37 @@ const CreateSubscription = () => {
                   type="file"
                   onChange={(event) => handleFileChange(event)}
                 />
-                <label htmlFor="contained-button-file">
-                  <Button variant="outlined" component="span" size="small">
-                    {t('analytics.massPayouts.upload')} CVS File
-                  </Button>
-                </label>
+                <Box display="flex" alignItems="center">
+                  <label htmlFor="contained-button-file">
+                    <Button variant="outlined" component="span" size="small">
+                      {t('analytics.massPayouts.upload')} CVS File
+                    </Button>
+                  </label>
+                  <Tooltip
+                    title={
+                      <Typography
+                        variant="xxSmallMedium"
+                        color={(theme) =>
+                          (theme.palette.tertiary as ZionColor)['main']
+                        }
+                      >
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                      </Typography>
+                    }
+                    arrow
+                  >
+                    <SvgIcon
+                      sx={{
+                        width: '20px',
+                        height: '20px',
+                        marginLeft: '5px',
+                        marginTop: '14px',
+                      }}
+                    >
+                      <Question />
+                    </SvgIcon>
+                  </Tooltip>
+                </Box>
               </Box>
               {createNewSubscriptionField.customers.length > 0 && (
                 <TableCreateSubscription

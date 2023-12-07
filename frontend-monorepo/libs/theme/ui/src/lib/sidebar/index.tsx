@@ -7,7 +7,11 @@ import ArrowRight from '@new-zion/assets/svg/chevron-double-right.svg';
 import { HeaderMenu } from './HeaderMenu';
 import IconClose from '@new-zion/assets/svg/close-menu.svg';
 import { UserShopSelect } from './UserShopSelect';
-import {LogoSidebar, ScrollbarStyle, SidebarContent} from './core/style/styled';
+import {
+  LogoSidebar,
+  ScrollbarStyle,
+  SidebarContent,
+} from './core/style/styled';
 import { LanguageMenu } from './LanguageMenu';
 import LogoutIcon from '@new-zion/assets/svg/logout-outline.svg';
 import SidebarMenuItem from './SidebarMenuItem';
@@ -23,8 +27,8 @@ export interface ISidebar {
   onActionWidget?: (event: boolean) => void;
   shopName?: string;
   onChangeSize: (isMini: boolean) => void;
-  isTopScroll?: boolean,
-  logoutUrl: string
+  isTopScroll?: boolean;
+  logoutUrl: string;
 }
 
 const Sidebar: FC<ISidebar> = ({
@@ -35,7 +39,7 @@ const Sidebar: FC<ISidebar> = ({
   shopName,
   onChangeSize,
   isTopScroll = false,
-  logoutUrl
+  logoutUrl,
 }) => {
   const history = useNavigate();
   const { t } = useTranslation();
@@ -61,12 +65,9 @@ const Sidebar: FC<ISidebar> = ({
         isMiniSidebar={isMiniSidebar}
         isOpenSidebar={isOpenSidebar}
       >
-        <ScrollbarStyle
-          paddingLeft={3}
-          isTopScroll={isTopScroll}
-        >
+        <ScrollbarStyle paddingLeft={3} isTopScroll={isTopScroll}>
           <LogoSidebar isTopScroll={true}>
-            <Box display="flex" justifyContent="space-between" width='100%'>
+            <Box display="flex" justifyContent="space-between" width="100%">
               <Typography
                 variant={isMiniSidebar ? 'medium' : 'xxLargeMedium'}
                 fontWeight={800}
@@ -81,7 +82,7 @@ const Sidebar: FC<ISidebar> = ({
               </SvgIcon>
             </Box>
           </LogoSidebar>
-          <Box paddingTop={isTopScroll ? 7 : 0}>
+          <Box marginTop="15px" paddingTop={isTopScroll ? 7 : 0}>
             <SidebarMenuItem menuItem={sidebarTop} />
           </Box>
         </ScrollbarStyle>
@@ -119,21 +120,13 @@ const Sidebar: FC<ISidebar> = ({
             >
               <Box>
                 {isMiniSidebar ? (
-                  <Link
-                    underline="none"
-                    href={logoutUrl}
-                    color="tertiary.100"
-                  >
+                  <Link underline="none" href={logoutUrl} color="tertiary.100">
                     <SvgIcon sx={{ mb: 1 }}>
                       <LogoutIcon />
                     </SvgIcon>
                   </Link>
                 ) : (
-                  <Link
-                    underline="none"
-                    href={logoutUrl}
-                    color="tertiary.100"
-                  >
+                  <Link underline="none" href={logoutUrl} color="tertiary.100">
                     {t('sidebar.logout')}
                   </Link>
                 )}

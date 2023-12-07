@@ -13,7 +13,7 @@ const MemberShipSection: FC<IMemberShipSection> = ({
 }) => {
   return (
     <ZionBaseCard
-      title="My Team"
+      title="My team"
       labelButton="Add new member"
       description="Add here team members and assign roles of them"
       callBack={onActionCreateMember}

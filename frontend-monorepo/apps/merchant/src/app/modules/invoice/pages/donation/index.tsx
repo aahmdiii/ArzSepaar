@@ -221,7 +221,7 @@ const DonationLink = () => {
   return (
     <>
       <ZionBaseCard
-        title="Donation link"
+        title="Donations"
         labelButton="Create"
         description="You can create a donation link here. When a user clicks on such a link they will be redirected to a payment page where they can donate you money."
         moreDescription="How to create payment link?"

@@ -163,6 +163,13 @@ const components = (theme: Theme) => {
           },
         },
         {
+          props: { variant: 'text', color: 'error' },
+          style: {
+            color: `${colors.error['main']}!important`,
+            padding: '5px!important',
+          },
+        },
+        {
           props: { variant: 'text', size: 'large' },
           style: {
             color: `${colors.primary['contrastText']}!important`,

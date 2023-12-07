@@ -64,12 +64,9 @@ const LastSection: FC<ILastSection> = ({
               <CopyIcon />
             </SvgIcon>
           </Box>
-
         </Box>
         <Box paddingX={3} mt={2}>
-          <Typography variant="largeBold">
-            HMAC secret
-          </Typography>
+          <Typography variant="largeBold">HMAC secret</Typography>
           <Box
             display="flex"
             alignItems="center"
@@ -83,11 +80,16 @@ const LastSection: FC<ILastSection> = ({
               <CopyIcon />
             </SvgIcon>
           </Box>
-
         </Box>
         <Divider />
-        <Box paddingX={3} mt={2} pb={3}>
-          <Box display="flex" justifyContent="space-between" flexWrap="wrap">
+        <Box mt={2} pb={3}>
+          <Box
+            display="flex"
+            justifyContent="space-between"
+            flexWrap="wrap"
+            paddingX={3}
+            pb={2}
+          >
             <Box>
               <Typography variant="largeBold">
                 {t('settings.general.apiKey')}
@@ -96,7 +98,6 @@ const LastSection: FC<ILastSection> = ({
                 display="flex"
                 flexWrap="wrap"
                 mt={1}
-                mb={2}
                 variant="smallMedium"
                 color={(theme) =>
                   (theme.palette.primary as ZionColor)['contrastText']
@@ -124,6 +125,7 @@ const LastSection: FC<ILastSection> = ({
               </Button>
             </Box>
           </Box>
+          <Divider />
           <TokenTable tokenList={tokenList} count={1} isLoading={isLoading} />
         </Box>
       </ZionBaseCard>

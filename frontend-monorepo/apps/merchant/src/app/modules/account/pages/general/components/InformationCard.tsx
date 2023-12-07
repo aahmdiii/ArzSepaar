@@ -14,7 +14,9 @@ const InformationCard: FC<IInformationCard> = ({ title, informationText }) => {
   return (
     <Box display="flex" flexDirection="column" mt={5}>
       <Typography variant="largeBold">{title}</Typography>
-      <Typography>{t('account.general.onlyVisible')}</Typography>
+      <Typography variant="smallMedium" sx={{ opacity: '0.6' }}>
+        {t('account.general.onlyVisible')}
+      </Typography>
       {informationText ? (
         <Typography variant="xLarge" color="primary">
           {informationText ? informationText : <Skeleton />}

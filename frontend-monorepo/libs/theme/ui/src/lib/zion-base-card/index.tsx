@@ -42,6 +42,7 @@ const ZionBaseCard: FC<IZionBaseCardProp> = ({
   titleSize,
   isLine = true,
   isLoading,
+  opacity,
 }) => {
   const { t } = useTranslation();
   return (
@@ -79,6 +80,7 @@ const ZionBaseCard: FC<IZionBaseCardProp> = ({
                 color={(theme) =>
                   (theme.palette.primary as ZionColor)['contrastText']
                 }
+                sx={{ opacity: opacity ? opacity : '' }}
               >
                 {description && t(description)}
                 <Typography

@@ -37,7 +37,7 @@
     "edit": "edit",
     "yourCurrentPassword": "Your current password",
     "shopName": "Shop name",
-    "noData": "No Data",
+    "noData": "No data",
     "password": "Password",
     "changePass": "Change Password",
     "date": "Date",
@@ -193,10 +193,11 @@
       "pageStyle": "Page Style",
       "pageStyleDescribe": "You can choose between light and dark theme",
       "pageLink": "Page Link",
-      "pageLinkDescribe": "You're gonna access your page through this link"
+      "pageLinkDescribe": "You're gonna access your page through this link",
+      "posTerminals": "Pos Terminals"
     },
     "massPayouts": {
-      "title": "Mass Withdraw",
+      "title": "Mass Withdrawals",
       "describe": "Here you can create a list for a mass withdraw by uploading CSV table with added addresses and amount of payment for each address.",
       "moreDescribe": "How to mass withdraw?",
       "newMass": "New Mass withdraw",
@@ -258,11 +259,11 @@
       "defaultCurrency": "Default currency",
       "defaultCurrencyDescription": "This will be used to show prices in your shop",
       "footerDescription": "Here you can find your shop ID and API key among with the instructions how to use it.",
-      "footerMoreDescription": " How to set up payments?",
+      "footerMoreDescription": "How to set up payments?",
       "shopId": "Shop ID",
       "apiKey": "API Key",
       "apiKeyDescription": "Required to receive updates on the payment status via API plugins.",
-      "apiCheck": " Check API documentation.",
+      "apiCheck": "Check API documentation.",
       "createApiKey": "Create New Key"
     },
     "payments": {
@@ -314,7 +315,7 @@
     },
     "shops": {
       "description": "Here you can control your existing shops. Choose the one which gonna be opened by default when you login into your account, make them inactive if you're no more using some of your shops or create new ones.",
-      "addNewShop": "Add new Shop",
+      "addNewShop": "Add new shop",
       "editNewShop": "Edit new Shop",
       "active": "Active",
       "default": "Default",

@@ -7,6 +7,7 @@ import Typography from '@mui/material/Typography';
 import { ILatestSessionTable } from '@merchant/app/modules/account/pages/security/core/model';
 import moment from 'moment';
 import SkeletonLatestSessions from '@merchant/app/modules/account/pages/security/core/components/SkeletonLatestSessions';
+import { ZionColor } from '@mui/material/styles/createPalette';
 
 const LatestSessionTable: FC<ILatestSessionTable> = ({ latestSessions }) => {
   return (
@@ -21,7 +22,10 @@ const LatestSessionTable: FC<ILatestSessionTable> = ({ latestSessions }) => {
               <TableCell align="center">{row.ip_address}</TableCell>
               <TableCell align="center">unknown</TableCell>
               <TableCell align="center">
-                <Typography color="green" variant="xxSmallMedium">
+                <Typography
+                  color={(theme) => (theme.palette.success as ZionColor)['200']}
+                  variant="xxSmallMedium"
+                >
                   Success Login
                 </Typography>
               </TableCell>

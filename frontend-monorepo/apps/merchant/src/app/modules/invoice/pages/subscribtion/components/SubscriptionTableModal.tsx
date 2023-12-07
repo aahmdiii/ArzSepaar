@@ -45,6 +45,17 @@ const SubscriptionTableModal: FC<ListProps> = ({ subscriptionList }) => {
             </SvgIcon>
           </TableCell>
           <TableCell align="center" sx={{ padding: '10px !important' }}>
+            {row.active ? (
+              <Typography variant="xxSmallMedium" color="#84cc16">
+                Accept
+              </Typography>
+            ) : (
+              <Typography variant="xxSmallMedium" color="#FBC132">
+                Not accept
+              </Typography>
+            )}
+          </TableCell>
+          <TableCell align="center" sx={{ padding: '10px !important' }}>
             {row.email}
           </TableCell>
         </TableRow>

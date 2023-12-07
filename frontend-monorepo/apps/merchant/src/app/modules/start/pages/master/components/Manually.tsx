@@ -18,7 +18,14 @@ const Manually = () => {
       >
         <Typography>API documentation</Typography>
         <Box>
-          <Button sx={{ background: '#09BA69 !important' }} variant={'contained'} disabled>See documentation</Button>
+          <a href={import.meta.env.VITE_SWAGGER}>
+            <Button
+              sx={{ background: '#09BA69 !important' }}
+              variant={'contained'}
+            >
+              See documentation
+            </Button>
+          </a>
         </Box>
       </Box>
     </ZionBaseCard>

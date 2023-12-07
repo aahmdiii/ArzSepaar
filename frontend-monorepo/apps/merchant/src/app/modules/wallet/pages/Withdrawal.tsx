@@ -250,6 +250,9 @@ const Withdrawal: FC = () => {
                 />
               </Box>
             </Box>
+            <Button onClick={() => navigate('/account/security')}>
+              Add wallet
+            </Button>
           </Box>
         </Box>
         <Divider />

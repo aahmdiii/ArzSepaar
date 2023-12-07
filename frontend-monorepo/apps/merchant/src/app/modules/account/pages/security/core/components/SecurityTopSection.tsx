@@ -4,6 +4,7 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import { useTranslation } from 'react-i18next';
+import { ZionColor } from '@mui/material/styles/createPalette';
 
 const SecurityTopSection: FC = () => {
   const { t } = useTranslation();
@@ -12,7 +13,13 @@ const SecurityTopSection: FC = () => {
       <Box borderRadius={4} mt={2} width="100%" paddingX={2} paddingBottom={2}>
         <Box display="flex" flexDirection="column" mb={2}>
           <Typography variant="xLarge">{t('global.password')}</Typography>
-          <Typography variant="smallMedium" color="GrayText">
+          <Typography
+            variant="smallMedium"
+            color={(theme) =>
+              (theme.palette.primary as ZionColor)['contrastText']
+            }
+            sx={{ opacity: '0.6' }}
+          >
             {t('account.security.description')}
           </Typography>
         </Box>

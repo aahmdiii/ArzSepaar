@@ -1,21 +1,36 @@
-import {FC} from 'react';
-import {Search, ZionModal, ZionSelect} from '@new-zion/theme-ui';
+import { FC } from 'react';
+import { Search, ZionModal, ZionSelect } from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import TableCurrency from './TableCurrency';
-import {useTranslation} from 'react-i18next';
-import {IOptionSelect, ITableCurrency} from '@merchant/app/modules/settings/core/model';
+import { useTranslation } from 'react-i18next';
+import {
+  IOptionSelect,
+  ITableCurrency,
+} from '@merchant/app/modules/settings/core/model';
+import { ZionColor } from '@mui/material/styles/createPalette';
+import { styled } from '@mui/material/styles';
 
 export interface IModalConvert extends ITableCurrency {
-  setIsOpen: (event: boolean) => void,
-  isOpen: boolean,
-  zionSelectOptions: IOptionSelect[]
-  callbackSelectBox: (event: string) => void,
-  autoConvertValue: string,
-  setSearchCoin: (event: string) => void
+  setIsOpen: (event: boolean) => void;
+  isOpen: boolean;
+  zionSelectOptions: IOptionSelect[];
+  callbackSelectBox: (event: string) => void;
+  autoConvertValue: string;
+  setSearchCoin: (event: string) => void;
 }
 
-const ModalConvert:FC<IModalConvert> = ({
+const CoinsContainerStyle = styled('div')(() => ({
+  marginTop: '20px',
+  height: '300px',
+  overflowY: 'auto',
+  '&::-webkit-scrollbar': {
+    display: 'none',
+  },
+  overflowX: 'hidden',
+}));
+
+const ModalConvert: FC<IModalConvert> = ({
   setIsOpen,
   isOpen,
   listCurrency,
@@ -23,16 +38,25 @@ const ModalConvert:FC<IModalConvert> = ({
   zionSelectOptions,
   callbackSelectBox,
   autoConvertValue,
-  setSearchCoin
+  setSearchCoin,
 }) => {
   const { t } = useTranslation();
   return (
     <ZionModal setIsOpen={setIsOpen} isOpen={isOpen} maxWidth="1000px">
       <Box display="flex" flexDirection="column" lineHeight={2}>
-        <Typography variant="xLarge">
+        <Typography
+          variant="xLarge"
+          color={(theme) => (theme.palette.primary as ZionColor)['dark']}
+        >
           {t('settings.autoConvert.modal.title')}
         </Typography>
-        <Typography variant="smallMedium">
+        <Typography
+          variant="smallMedium"
+          color={(theme) =>
+            (theme.palette.primary as ZionColor)['contrastText']
+          }
+          sx={{ opacity: '0.6' }}
+        >
           {t('settings.autoConvert.modal.describe')}
         </Typography>
         <Typography variant="largeBold">
@@ -49,17 +73,22 @@ const ModalConvert:FC<IModalConvert> = ({
           {t('settings.autoConvert.modal.labelInput')}
         </Typography>
         <Box width={{ lg: '50%', xs: '100%' }}>
-          <Search filterBySearch={(event) => setSearchCoin(event)} placeholder="BTC, ETC, USDT..." />
+          <Search
+            filterBySearch={(event) => setSearchCoin(event)}
+            placeholder="BTC, ETC, USDT..."
+          />
         </Box>
       </Box>
-      <Box mt={2}>
+      <CoinsContainerStyle>
         <TableCurrency
           listCurrency={listCurrency}
-          changeAutoConvertStatus={(event, row) => changeAutoConvertStatus(event, row)}
+          changeAutoConvertStatus={(event, row) =>
+            changeAutoConvertStatus(event, row)
+          }
         />
-      </Box>
+      </CoinsContainerStyle>
     </ZionModal>
-  )
-}
+  );
+};
 
 export default ModalConvert;

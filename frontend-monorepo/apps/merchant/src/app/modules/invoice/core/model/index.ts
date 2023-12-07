@@ -155,6 +155,7 @@ export interface ISubscriptionInfoTable {
   email: string;
   accepted?: string;
   id: string;
+  active: string;
 }
 
 export interface ISubscriptionInfo {

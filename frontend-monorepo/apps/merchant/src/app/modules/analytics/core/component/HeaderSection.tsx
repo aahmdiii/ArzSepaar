@@ -22,7 +22,7 @@ const HeaderSection: FC<IHeaderSection> = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <Box display="flex" gap={8} mt={3} flexWrap={{ xl: 'nowrap', xs: 'wrap' }}>
+    <Box display="flex" gap={4} mt={3} flexWrap={{ xl: 'nowrap', xs: 'wrap' }}>
       <WidgetCard title={t('analytics.today')}>
         <Typography variant="xLarge">
           {isLoading || todayAmount === undefined ? (

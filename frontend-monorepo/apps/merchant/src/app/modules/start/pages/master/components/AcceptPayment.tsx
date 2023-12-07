@@ -5,15 +5,15 @@ import List from '@mui/material/List';
 import {
   Header,
   ListItemPayment,
-  StartButton,
-  StepButton
+  StepButton,
 } from '@merchant/app/modules/start/core/style/master';
 import { colors } from '@new-zion/theme-ui';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import Divider from '@mui/material/Divider';
 import Button from '@mui/material/Button';
 
 const AcceptPayment = () => {
+  const navigate = useNavigate();
   return (
     <Stack
       border={`1px solid ${colors.secondary['800']}`}
@@ -49,7 +49,14 @@ const AcceptPayment = () => {
             </Stack>
           </Box>
           <Box width={'180px'}>
-            <Button sx={{ background: '#09BA69 !important' }} variant={'contained'} disabled>Start verification</Button>
+            <a href="https://in.sumsub.com/idensic/l/#/uni_8ehYo6kPRHkx4GMW">
+              <Button
+                sx={{ background: '#09BA69 !important' }}
+                variant={'contained'}
+              >
+                Start verification
+              </Button>
+            </a>
           </Box>
         </ListItemPayment>
         <Divider />
@@ -83,7 +90,13 @@ const AcceptPayment = () => {
             </Stack>
           </Box>
           <Box>
-            <Button sx={{ background: '#09BA69 !important' }} variant={'contained'} disabled>Create</Button>
+            <Button
+              sx={{ background: '#09BA69 !important' }}
+              variant={'contained'}
+              onClick={() => navigate('/account/shops')}
+            >
+              Create
+            </Button>
           </Box>
         </ListItemPayment>
         <Divider />
@@ -138,7 +151,14 @@ const AcceptPayment = () => {
             </Stack>
           </Box>
           <Box width={'220px'}>
-            <Button sx={{ background: '#09BA69 !important' }} variant={'contained'} disabled>API Documentation</Button>
+            <a href={import.meta.env.VITE_SWAGGER}>
+              <Button
+                sx={{ background: '#09BA69 !important' }}
+                variant={'contained'}
+              >
+                API Documentation
+              </Button>
+            </a>
           </Box>
         </ListItemPayment>
       </List>

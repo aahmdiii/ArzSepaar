@@ -8,10 +8,7 @@ import ListItem from '@mui/material/ListItem';
 import SvgIcon from '@mui/material/SvgIcon';
 import { colors } from '@new-zion/theme-ui';
 import { contactsList } from '@merchant/app/modules/start/core/constant/contactUs';
-import {
-  IconContainer,
-  StartButton,
-} from '@merchant/app/modules/start/core/style/master';
+import { IconContainer } from '@merchant/app/modules/start/core/style/master';
 import Button from '@mui/material/Button';
 
 const ContactUs = () => {
@@ -46,7 +43,13 @@ const ContactUs = () => {
             <TextField placeholder={'your name'} />
             <TextField placeholder={'Phone number'} />
             <Box width={128} height={42} mb={'20px'}>
-              <Button sx={{ background: '#09BA69 !important' }} variant={'contained'} disabled>Send</Button>
+              <Button
+                sx={{ background: '#09BA69 !important' }}
+                variant={'contained'}
+                disabled
+              >
+                Send
+              </Button>
             </Box>
           </Stack>
         </Stack>
