@@ -463,6 +463,7 @@ class SubscriptionSerializer(BaseShopInfoSerializer):
         decimal_places=ROUND_DECIMAL,
     )
     currency: CharField = CharField(source="currency.name", read_only=True)
+    active: BooleanField = BooleanField(read_only=True)
 
     class Meta:
         model = Subscription
@@ -471,6 +472,7 @@ class SubscriptionSerializer(BaseShopInfoSerializer):
             *BaseShopInfoSerializer.Meta.fields,
             "amount",
             "currency",
+            "active",
         ]
 
 
@@ -498,6 +500,10 @@ class SubscriptionCustomerSerializer(BaseSerializer):
         source="subscription.currency.name",
         required=True,
     )
+    subscription_active: BooleanField = BooleanField(
+        source="subscription.active",
+        read_only=True,
+    )
 
     class Meta:
         model = SubscriptionCustomer
@@ -509,4 +515,5 @@ class SubscriptionCustomerSerializer(BaseSerializer):
             "amount",
             "currency",
             "email",
+            "subscription_active",
         ]

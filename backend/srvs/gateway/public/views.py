@@ -34,6 +34,7 @@ from typing_extensions import (
 from backend.srvs.gateway.core.authentication import (
     TestEnvironmentAuthentication,
 )
+from backend.srvs.gateway.core.exceptions import SubscriptionInactiveError
 from backend.srvs.gateway.core.models import (
     DonationLink,
     Invoice,
@@ -202,6 +203,12 @@ class SubscriptionCustomerViewSet(RetrieveModelMixin, GenericViewSet):
     throttle_scope = "public"
     queryset = SubscriptionCustomer.objects.all()
     serializer_class = SubscriptionCustomerSerializer
+
+    def get_object(self):
+        subscription_customer = super().get_object()
+        if not subscription_customer.subscription.active:
+            raise SubscriptionInactiveError
+        return subscription_customer
 
     class PaymentViewSet(CreateModelMixin, GenericViewSet):
         throttle_scope = "public"

@@ -148,6 +148,7 @@ from backend.srvs.gateway.core.exceptions import (
     OTPNotEnabledException,
     PaymentNotConverted,
     ServiceUnavailable,
+    SubscriptionInactiveError,
     TooManyShops,
     TransferToBinanceNotFound,
     UnderMinimumAcceptedAmount,
@@ -296,6 +297,8 @@ class SubscriptionCustomerManager(Manager):
         subscription_customers: QuerySet[
             SubscriptionCustomer
         ] = self.get_queryset().filter(
+            Q(subscription__active=True)
+            &
             Q(is_deleted=False)
             & (
                 (Q(payments__isnull=True) & Q(sent_at__isnull=True))
@@ -1786,6 +1789,7 @@ class Subscription(PreliminaryTransaction):
         null=True,
         blank=True,
     )
+    active: BooleanField[bool] = BooleanField(default=True)
 
     @property
     def standard_amount(self: Self) -> float:
@@ -2602,6 +2606,9 @@ class Payment(TransactionRequest):
                 base_amount += base_amount * currency.coin.fluctuate
             elif hasattr(self.preliminary_transaction, "subscription"):
                 subscription: Subscription = self.preliminary_transaction.subscription
+                if not subscription.active:
+                    raise SubscriptionInactiveError
+
                 rate = subscription.currency.coin.price / currency.coin.price
                 self.rate = rate
                 self.order_id = subscription.order_id

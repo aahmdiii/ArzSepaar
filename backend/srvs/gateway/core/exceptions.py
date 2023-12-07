@@ -226,3 +226,9 @@ class DuplicateSubscriptionCustomerException(APIException):
     status_code = status.HTTP_409_CONFLICT
     default_detail = "Customer already exist on this plan"
     default_code = "subscription_customer_duplication"
+
+
+class SubscriptionInactiveError(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "Subscription is not active"
+    default_code = "subscription_not_active"

@@ -887,6 +887,7 @@ class SubscriptionSerializer(BaseSerializer):
         read_only=True,
     )
     reference: CharField = CharField(read_only=True)
+    active: BooleanField = BooleanField(required=False)
 
     class Meta:
         model = Subscription
@@ -900,6 +901,7 @@ class SubscriptionSerializer(BaseSerializer):
             "title",
             "order_id",
             "order_description",
+            "active",
             "customers",
             "customers_count",
         ]
@@ -933,18 +935,23 @@ class SubscriptionSerializer(BaseSerializer):
 
         return subscription
 
-    def update(self: Self, instance, validated_data):
+    def update(self: Self, instance: Subscription, validated_data):
         customers = validated_data.pop("existing_customers", None)
 
-        currency_name = validated_data.pop("currency").pop("name")
-        try:
-            currency: Currency = Currency.objects.get(name=currency_name)
-        except Currency.DoesNotExist:
-            raise CurrencyDoesNotExist
-        validated_data["currency"] = currency
+        currency: dict | None = validated_data.pop("currency", None)
+        if currency:
+            currency_name = currency.get("name")
+            try:
+                currency: Currency = Currency.objects.get(name=currency_name)
+            except Currency.DoesNotExist:
+                raise CurrencyDoesNotExist
+            else:
+                validated_data["currency"] = currency
 
-        amount = validated_data.pop("standard_amount")
-        validated_data["amount"] = amount * 10**currency.coin.decimals
+        amount = validated_data.pop("standard_amount", None)
+        if amount:
+            currency: Currency = validated_data.get("currency", instance.currency)
+            validated_data["amount"] = amount * 10 ** currency.coin.decimals
 
         subscription = super().update(instance, validated_data)
         if customers is None:
