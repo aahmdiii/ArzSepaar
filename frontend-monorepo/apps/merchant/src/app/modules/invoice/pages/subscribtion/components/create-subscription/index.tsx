@@ -258,6 +258,7 @@ const CreateSubscription = () => {
                 <TextField
                   onChange={(event) => setAddEmail(event.target.value)}
                   placeholder="Please Enter"
+                  value={addEmail}
                 />
               </Box>
               <Box>

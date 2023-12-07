@@ -8,6 +8,7 @@ import Start from '@new-zion/assets/svg/StartLinear.svg';
 import Affiliate from '@new-zion/assets/svg/group.svg';
 import Russia from '@new-zion/assets/svg/ru.svg';
 import UnitedKingdom from '@new-zion/assets/svg/gb.svg';
+import HelpIcon from '@new-zion/assets/svg/help.svg';
 import { ILanguageSelect, INavItem } from '@merchant/core/models';
 
 export const sidebarTop: Array<INavItem> = [
@@ -54,6 +55,11 @@ export const sidebarBottom: Array<INavItem> = [
     icon: <Account />,
     path: '/account',
   },
+  {
+    title: 'Help',
+    icon: <HelpIcon />,
+    path: '/faq'
+  }
 ];
 
 export const language: Array<ILanguageSelect> = [
