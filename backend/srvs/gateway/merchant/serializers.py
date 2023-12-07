@@ -577,6 +577,7 @@ class MassWithdrawalSerializer(WithOTPSerializer, BaseSerializer):
     withdrawals: BaseWithdrawalSerializer = BaseWithdrawalSerializer(many=True)
     shop: UUIDField = UUIDField(read_only=True)
     reference: CharField = CharField(read_only=True)
+    status: CharField = CharField(read_only=True)
 
     class Meta:
         model = MassWithdrawal
@@ -586,6 +587,7 @@ class MassWithdrawalSerializer(WithOTPSerializer, BaseSerializer):
             "shop",
             "reference",
             "withdrawals",
+            "status",
         ]
 
     def create(self: Self, validated_data):

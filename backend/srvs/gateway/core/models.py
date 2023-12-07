@@ -1809,6 +1809,11 @@ class Subscription(PreliminaryTransaction):
 
 
 class MassWithdrawal(PreliminaryTransaction):
+    class Status(TextChoices):
+        PENDING: str = "PENDING"
+        COMPLETED: str = "COMPLETED"
+        FAILED: str = "FAILED"
+
     validated_at: DateTimeField[datetime] = DateTimeField(
         null=True,
         blank=True,
@@ -1817,6 +1822,25 @@ class MassWithdrawal(PreliminaryTransaction):
     @property
     def withdrawals(self: Self):
         return self.transaction_requests
+
+    @property
+    def status(self: Self):
+        withdrawals: QuerySet[Withdrawal] = self.transaction_requests
+
+        for withdrawal in withdrawals:
+            if withdrawal.status in (
+                    Withdrawal.Status.APPROVING,
+                    Withdrawal.Status.PENDING,
+                    Withdrawal.Status.CONFIRMING,
+            ):
+                return self.Status.PENDING
+            elif withdrawal.status in (
+                    Withdrawal.status.DISAPPROVED,
+                    Withdrawal.status.FAILED,
+            ):
+                return self.Status.FAILED
+
+        return self.Status.COMPLETED
 
 
 class SubscriptionCustomer(BaseAbstractModel):
