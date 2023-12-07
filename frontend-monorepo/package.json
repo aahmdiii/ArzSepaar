@@ -9,7 +9,8 @@
     "start-graph": "nx graph",
     "build-checkout": "nx run checkout:build",
     "build-merchant": "nx run merchant:build",
-    "build-support": "nx run support:build"
+    "build-support": "nx run support:build",
+    "build-all": "npx nx run-many -t build"
   },
   "private": true,
   "dependencies": {

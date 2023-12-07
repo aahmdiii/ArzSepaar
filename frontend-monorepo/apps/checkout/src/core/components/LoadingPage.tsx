@@ -1,6 +1,6 @@
 import React, { FC } from 'react';
-import { ThreeDots } from 'react-loader-spinner';
 import Backdrop from '@mui/material/Backdrop';
+import { ThreeDots } from 'react-loader-spinner';
 
 type Props = {
   open: boolean;
@@ -17,7 +17,6 @@ const LoadingPages: FC<Props> = ({ open }) => {
         radius="9"
         color="#4fa94d"
         ariaLabel="three-dots-loading"
-        wrapperStyle={{}}
         visible
       />
     </Backdrop>
