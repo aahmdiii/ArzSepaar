@@ -20,7 +20,7 @@ const ModalWatchTableItem: FC<IModalWatchTableItem> = ({
 }) => {
   const showItemsModal = (item: IInvoiceListDto, typeTitle: string) => {
     if (typeTitle === 'created_at' || typeTitle === 'modified_at') {
-      return moment(item[typeTitle] as string).format('DD MMM YYYY hh:mm a');
+      return moment(item[typeTitle] as string).format('DD MMM YYYY, hh:mm a');
     } else if (typeTitle === 'amount') {
       return item[typeTitle] + ` (${item.currency})`;
     } else {

@@ -23,7 +23,7 @@ const PaymentDrawer: FC<IPaymentsDrawerProps> = ({
 }) => {
   const showItemsModal = (item: IPaymentTable, title: string) => {
     if (title === 'created_at' || title === 'modified_at') {
-      return moment(item[title] as string).format('DD MMM YYYY hh:mm a');
+      return moment(item[title] as string).format('DD MMM YYYY, hh:mm a');
     } else if (title === 'amount') {
       return item[title] + ` (${item.currency})`;
     } else {

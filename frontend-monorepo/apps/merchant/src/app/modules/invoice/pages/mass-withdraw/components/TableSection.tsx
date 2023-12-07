@@ -50,7 +50,7 @@ const TableSection: FC<ListMassWithdrawal> = ({
             <TableCell align="center">{Total(row)}</TableCell>
             <TableCell align="center">{User(row)}</TableCell>
             <TableCell align="center">
-              {moment(row.created_at).format('DD MMM YYYY hh:mm a')}
+              {moment(row.created_at).format('DD MMM YYYY, hh:mm a')}
             </TableCell>
             <TableCell
               align="center"

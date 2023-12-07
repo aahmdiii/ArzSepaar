@@ -104,7 +104,7 @@ const TableSection: FC<DonationLinkProps> = ({
               align="center"
               sx={{ display: isMini ? 'none' : 'table-cell' }}
             >
-              {moment(item.created_at).format('DD MMM YYYY hh:mm a')}
+              {moment(item.created_at).format('DD MMM YYYY, hh:mm a')}
             </TableCell>
             <TableCell
               align="center"

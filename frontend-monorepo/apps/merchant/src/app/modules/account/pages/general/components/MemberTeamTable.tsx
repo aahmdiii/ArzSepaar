@@ -42,7 +42,7 @@ const MemberTeamTable: FC<IMemberTeamTable> = ({
                   <TableCell align="left">{row.user}</TableCell>
                   <TableCell align="left">
                     <Typography variant="xxSmallMedium">
-                      {moment(row.created_at).format('DD MMM YYYY hh:mm a')}
+                      {moment(row.created_at).format('DD MMM YYYY, hh:mm a')}
                     </Typography>
                   </TableCell>
                   <TableCell

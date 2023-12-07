@@ -50,13 +50,13 @@ const TableConversions: FC<ITableConversionsProps> = ({
                 {row.converted_amount}&nbsp;({row.destination_currency})
               </TableCell>
               <TableCell align="center">
-                {moment(row.created_at).format('DD MMM YYYY hh:mm a')}
+                {moment(row.created_at).format('DD MMM YYYY, hh:mm a')}
               </TableCell>
               <TableCell
                 align="center"
                 sx={{ display: isMobile ? 'none' : 'table-cell' }}
               >
-                {moment(row.modified_at).format('DD MMM YYYY hh:mm a')}
+                {moment(row.modified_at).format('DD MMM YYYY, hh:mm a')}
               </TableCell>
               <TableCell align="center">
                 <Typography

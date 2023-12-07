@@ -18,7 +18,7 @@ import { ZionColor } from '@mui/material/styles/createPalette';
 const PaymentModal: FC<IPaymentModal> = ({ setIsOpen, isOpen, listTable }) => {
   const showItemsModal = (item: IPaymentTable, typeTitle: string) => {
     if (typeTitle === 'created_at' || typeTitle === 'modified_at') {
-      return moment(item[typeTitle] as string).format('DD MMM YYYY hh:mm a');
+      return moment(item[typeTitle] as string).format('DD MMM YYYY, hh:mm a');
     } else if (
       typeTitle === 'commission' ||
       typeTitle === 'outcome_amount' ||
