@@ -1821,24 +1821,27 @@ class MassWithdrawal(PreliminaryTransaction):
 
     @property
     def withdrawals(self: Self):
-        return self.transaction_requests
+        return Withdrawal.objects.filter(preliminary_transaction=self)
 
     @property
     def status(self: Self):
-        withdrawals: QuerySet[Withdrawal] = self.transaction_requests
+        withdrawals: QuerySet[Withdrawal] = self.withdrawals
 
-        for withdrawal in withdrawals:
-            if withdrawal.status in (
+        if withdrawals.filter(
+                status__in=(
                     Withdrawal.Status.APPROVING,
                     Withdrawal.Status.PENDING,
                     Withdrawal.Status.CONFIRMING,
-            ):
-                return self.Status.PENDING
-            elif withdrawal.status in (
-                    Withdrawal.status.DISAPPROVED,
-                    Withdrawal.status.FAILED,
-            ):
-                return self.Status.FAILED
+                ),
+        ):
+            return self.Status.PENDING
+        elif withdrawals.filter(
+                status__in=(
+                        Withdrawal.Status.DISAPPROVED,
+                        Withdrawal.Status.FAILED,
+                ),
+        ):
+            return self.Status.FAILED
 
         return self.Status.COMPLETED
 
