@@ -18,9 +18,9 @@ import SvgIcon from '@mui/material/SvgIcon';
 const Welcome = () => {
   return (
     <WelcomeContainer>
-      <Stack width={'50%'} gap={'40px'}>
+      <Stack width={{lg: '50%', xs: '100%'}} gap={'40px'}>
         <Stack gap={'10px'} padding={'20px 20px 0'}>
-          <Box display={'flex'} alignItems={'center'} gap={'10px'}>
+          <Box display={'flex'} flexWrap={'wrap'} alignItems={'center'} gap={'10px'}>
             <WelcomeTitle>Welcome to</WelcomeTitle>
             <WelcomeTitleZion color={'#09BA69'}>Zion</WelcomeTitleZion>
           </Box>
@@ -73,17 +73,17 @@ const Welcome = () => {
         </Box>
       </Stack>
       <Box
-        display={'flex'}
         alignItems={'center'}
         justifyContent={'center'}
         width={'50%'}
         position={'relative'}
+        display={{lg: 'flex', xs: 'none'}}
       >
         {shapes.top}
         {shapes.rightTop}
         {shapes.left}
         {shapes.rightBottom}
-        <Box>
+        <Box display={{lg: 'block', xs: 'none'}}>
           <img src={digitalBank} alt="digital bank" />
         </Box>
       </Box>
