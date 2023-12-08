@@ -3,18 +3,31 @@ import moment from 'moment/moment';
 import { ZionDrawer } from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import { ISubscriptionInfo } from '@merchant/app/modules/invoice/core/model';
+import {
+  ISubscriptionInfo,
+  ISubscriptions,
+} from '@merchant/app/modules/invoice/core/model';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import Skeleton from '@mui/material/Skeleton';
 import { useTranslation } from 'react-i18next';
 import SubscriptionTableModal from '@merchant/app/modules/invoice/pages/subscribtion/components/SubscriptionTableModal';
 import Button from '@mui/material/Button';
+import { useShopContext } from '@merchant/core/context/ShopProvider';
+import { useMutation } from '@tanstack/react-query';
+import {
+  subscription,
+  subscriptionService,
+} from '@merchant/app/modules/invoice/core/service';
+import { toast } from 'react-toastify';
+import { useNavigate } from 'react-router-dom';
 
 export interface IModalReadOnlySubscription {
   setIsOpen: (value: boolean) => void;
   isOpen: boolean;
   informationModal?: ISubscriptionInfo;
   isLoading: boolean;
+  setSubscriptionsListList: (value: ISubscriptions[]) => void;
+  id?: string;
 }
 
 const title: Record<string, string> = {
@@ -32,8 +45,43 @@ const DrawerMassWithdrawal: FC<IModalReadOnlySubscription> = ({
   isOpen,
   informationModal,
   isLoading,
+  setSubscriptionsListList,
+  id,
 }) => {
   const { t } = useTranslation();
+  const { currentShop } = useShopContext();
+  const { mutate: UpdateSubscription } = useMutation(
+    subscriptionService.useUpdateSubscription
+  );
+  const { mutate: getSubscriptions } = useMutation(
+    subscription.useGetSubscription
+  );
+  const updateSubscription = (active: boolean) => {
+    UpdateSubscription(
+      {
+        params: { id: informationModal?.id, idShop: currentShop?.id },
+        body: { active },
+      },
+      {
+        onSuccess: ({ data }) => {
+          setIsOpen(false);
+          toast.success('Edited successfully');
+          getSubscriptions(
+            {
+              id: currentShop?.id,
+              params: { limit: 10, offset: 0 },
+            },
+            {
+              onSuccess: ({ data }) => {
+                setSubscriptionsListList(data?.results);
+              },
+            }
+          );
+        },
+      }
+    );
+  };
+  const navigate = useNavigate();
   return (
     <ZionDrawer drawerPosition="bottom" open={isOpen} setOpen={setIsOpen}>
       <Typography sx={{ padding: '2rem 0 0 2rem' }} variant="xLarge">
@@ -72,6 +120,12 @@ const DrawerMassWithdrawal: FC<IModalReadOnlySubscription> = ({
                   val = moment(val).format('D MMM YYYY, hh:mma');
                 }
               }
+              if (title[item] === 'Active') {
+                if (val === true) {
+                  val = 'active';
+                }
+                val = 'inactive';
+              }
               if (val === null || val === undefined || val === '') {
                 val = '-';
               }
@@ -101,9 +155,23 @@ const DrawerMassWithdrawal: FC<IModalReadOnlySubscription> = ({
           </Box>
         )}
         <Box sx={{ padding: '0 0 2rem 2rem' }}>
-          <Button variant="contained">
-            {t('analytics.subscription.editSubscription')}
-          </Button>
+          <Box display="flex" gap={2}>
+            <Button
+              variant="contained"
+              onClick={() =>
+                navigate(`/payment-tools/subscriptions/edit/${id}`)
+              }
+            >
+              {t('analytics.subscription.editSubscription')}
+            </Button>
+            <Button
+              variant="text"
+              color={informationModal?.active ? 'error' : 'success'}
+              onClick={() => updateSubscription(!informationModal?.active)}
+            >
+              {informationModal?.active ? 'Inactive' : 'Active'}
+            </Button>
+          </Box>
         </Box>
       </Box>
     </ZionDrawer>

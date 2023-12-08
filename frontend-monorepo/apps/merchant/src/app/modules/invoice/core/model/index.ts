@@ -170,6 +170,7 @@ export interface ISubscriptionInfo {
   modified_at: string;
   customers_count?: number;
   customers: ISubscriptionInfoTable[];
+  active: boolean;
 
   [key: string]: any;
 }
@@ -185,6 +186,7 @@ export interface ISubscriptions {
   created_at: string;
   modified_at: string;
   customers: ISubscriptionInfoTable[];
+  active: boolean;
 }
 
 export interface ICreateSubscription {

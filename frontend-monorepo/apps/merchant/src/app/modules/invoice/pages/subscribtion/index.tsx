@@ -98,12 +98,15 @@ const Subscriptions: FC = () => {
           isOpen={isOpen}
           id={information?.id}
           setIsOpen={setIsOpen}
+          setSubscriptionsListList={setSubscriptionsListList}
         />
         <DrawerSubscription
           isLoading={isLoading}
           informationModal={information}
           isOpen={isOpen}
           setIsOpen={setIsOpen}
+          setSubscriptionsListList={setSubscriptionsListList}
+          id={information?.id}
         />
       </ZionBaseCard>
       {data?.data.count > 0 && !isLoading && (
@@ -120,5 +123,4 @@ const Subscriptions: FC = () => {
     </Box>
   );
 };
-
 export default Subscriptions;

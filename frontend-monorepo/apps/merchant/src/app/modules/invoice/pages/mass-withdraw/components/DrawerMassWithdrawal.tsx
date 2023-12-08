@@ -44,7 +44,7 @@ const DrawerMassWithdrawal: FC<IModalReadOnlyMathWithdrawal> = ({
         >
           <Box display="flex" flexDirection="column">
             {itemListLabelMassWithdrawal.map((item, index) => (
-              <Typography variant="small" color="gray" key={index}>
+              <Typography variant="xxSmallSemiBold" color="gray" key={index}>
                 {t(item.label)}
               </Typography>
             ))}
@@ -64,7 +64,7 @@ const DrawerMassWithdrawal: FC<IModalReadOnlyMathWithdrawal> = ({
                 }
               }
               return (
-                <Typography variant="smallSemiBold" key={index}>
+                <Typography variant="xxSmallSemiBold" key={index}>
                   {isLoading ? (
                     <Skeleton variant="text" animation="wave" />
                   ) : (

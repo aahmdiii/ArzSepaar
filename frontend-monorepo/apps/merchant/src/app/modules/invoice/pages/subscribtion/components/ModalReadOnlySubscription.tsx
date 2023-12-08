@@ -7,10 +7,20 @@ import SubscriptionTableModal from './SubscriptionTableModal';
 import { useTranslation } from 'react-i18next';
 import { ZionColor } from '@mui/material/styles/createPalette';
 
-import { ISubscriptionInfo } from '@merchant/app/modules/invoice/core/model';
+import {
+  ISubscriptionInfo,
+  ISubscriptions,
+} from '@merchant/app/modules/invoice/core/model';
 import moment from 'moment';
 import Skeleton from '@mui/material/Skeleton';
 import { useNavigate } from 'react-router-dom';
+import { useMutation } from '@tanstack/react-query';
+import {
+  subscription,
+  subscriptionService,
+} from '@merchant/app/modules/invoice/core/service';
+import { toast } from 'react-toastify';
+import { useShopContext } from '@merchant/core/context/ShopProvider';
 
 export interface IModalReadOnlySubscription {
   setIsOpen: (value: boolean) => void;
@@ -18,6 +28,7 @@ export interface IModalReadOnlySubscription {
   informationModal?: ISubscriptionInfo;
   isLoading: boolean;
   id?: string;
+  setSubscriptionsListList: (value: ISubscriptions[]) => void;
 }
 
 const title: Record<string, string> = {
@@ -28,6 +39,7 @@ const title: Record<string, string> = {
   amount: 'Amount',
   currency: 'Currency',
   customers_count: 'Customers count',
+  active: 'Active',
 };
 
 const ModalReadOnlySubscription: FC<IModalReadOnlySubscription> = ({
@@ -36,7 +48,40 @@ const ModalReadOnlySubscription: FC<IModalReadOnlySubscription> = ({
   informationModal,
   isLoading,
   id,
+  setSubscriptionsListList,
 }) => {
+  const { currentShop } = useShopContext();
+  const { mutate: UpdateSubscription } = useMutation(
+    subscriptionService.useUpdateSubscription
+  );
+  const { mutate: getSubscriptions } = useMutation(
+    subscription.useGetSubscription
+  );
+  const updateSubscription = (active: boolean) => {
+    UpdateSubscription(
+      {
+        params: { id: informationModal?.id, idShop: currentShop?.id },
+        body: { active },
+      },
+      {
+        onSuccess: ({ data }) => {
+          setIsOpen(false);
+          toast.success('Edited successfully');
+          getSubscriptions(
+            {
+              id: currentShop?.id,
+              params: { limit: 10, offset: 0 },
+            },
+            {
+              onSuccess: ({ data }) => {
+                setSubscriptionsListList(data?.results);
+              },
+            }
+          );
+        },
+      }
+    );
+  };
   const { t } = useTranslation();
   const navigate = useNavigate();
   return (
@@ -77,6 +122,12 @@ const ModalReadOnlySubscription: FC<IModalReadOnlySubscription> = ({
                   val = moment(val).format('D MMM YYYY, hh:mma');
                 }
               }
+              if (title[item] === 'Active') {
+                if (val === true) {
+                  val = 'active';
+                }
+                val = 'inactive';
+              }
               if (val === null || val === undefined || val === '') {
                 val = '-';
               }
@@ -105,12 +156,21 @@ const ModalReadOnlySubscription: FC<IModalReadOnlySubscription> = ({
             />
           </Box>
         )}
-        <Button
-          variant="contained"
-          onClick={() => navigate(`/payment-tools/subscriptions/edit/${id}`)}
-        >
-          {t('analytics.subscription.editSubscription')}
-        </Button>
+        <Box display="flex" gap={2}>
+          <Button
+            variant="contained"
+            onClick={() => navigate(`/payment-tools/subscriptions/edit/${id}`)}
+          >
+            {t('analytics.subscription.editSubscription')}
+          </Button>
+          <Button
+            variant="text"
+            color={informationModal?.active ? 'error' : 'success'}
+            onClick={() => updateSubscription(!informationModal?.active)}
+          >
+            {informationModal?.active ? 'Inactive' : 'Active'}
+          </Button>
+        </Box>
       </Box>
     </ZionModal>
   );

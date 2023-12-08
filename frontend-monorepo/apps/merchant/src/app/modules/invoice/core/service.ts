@@ -38,11 +38,12 @@ type GetSubscriptionWithId = {
     idShop?: string;
   };
   body?: {
-    order_id: string;
-    order_description: string;
-    currency: string;
-    amount: string;
-    interval_day: string;
+    order_id?: string;
+    order_description?: string;
+    currency?: string;
+    amount?: string;
+    interval_day?: string;
+    active?: boolean;
   };
 };
 

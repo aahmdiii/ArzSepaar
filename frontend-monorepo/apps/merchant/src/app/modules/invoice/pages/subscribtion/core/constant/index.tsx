@@ -28,6 +28,11 @@ export const tableSubscriptionsHeader = [
     textAlign: 'center',
   },
   {
+    id: '8',
+    label: 'Status',
+    textAlign: 'center',
+  },
+  {
     id: '3',
     label: 'Created At',
     textAlign: 'center',
@@ -52,8 +57,8 @@ export const tableSubscriptionsHeaderMobile = [
     textAlign: 'center',
   },
   {
-    id: '5',
-    label: 'Users',
+    id: '7',
+    label: 'Status',
     textAlign: 'center',
   },
   {

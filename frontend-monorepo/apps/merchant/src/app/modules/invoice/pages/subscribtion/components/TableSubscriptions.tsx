@@ -74,13 +74,29 @@ const TableSubscriptions: FC<SubscriptionsProps> = ({
             <TableCell align="center">
               {validateString(`${row.amount} ${row.currency}`)}
             </TableCell>
-            <TableCell align="center">{User(row)}</TableCell>
+            <TableCell
+              align="center"
+              sx={{ display: isMobile ? 'none' : 'table-cell' }}
+            >
+              {User(row)}
+            </TableCell>
             <TableCell
               align="center"
               sx={{ display: isMobile ? 'none' : 'table-cell' }}
             >
               {validateString(row.interval_day)}
               &nbsp;days
+            </TableCell>
+            <TableCell align="center">
+              {row.active ? (
+                <Typography variant="xxSmallMedium" color="#84cc16">
+                  Active
+                </Typography>
+              ) : (
+                <Typography variant="xxSmallMedium" color="#FBC132">
+                  Inactive
+                </Typography>
+              )}
             </TableCell>
             <TableCell
               align="center"
@@ -119,7 +135,7 @@ const TableSubscriptions: FC<SubscriptionsProps> = ({
       ) : isMobile ? (
         <TableRowsLoader rowsNum={10} column={4} />
       ) : (
-        <TableRowsLoader rowsNum={10} column={7} />
+        <TableRowsLoader rowsNum={10} column={8} />
       )}
     </TableList>
   );

@@ -8,26 +8,46 @@ import { toast } from 'react-toastify';
 import CopyIcon from '@new-zion/assets/svg/copyMini.svg';
 import SvgIcon from '@mui/material/SvgIcon';
 import Typography from '@mui/material/Typography';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { useTheme } from '@mui/material/styles';
 
 type ListProps = {
   subscriptionList?: ISubscriptionInfoTable[];
 };
 const SubscriptionTableModal: FC<ListProps> = ({ subscriptionList }) => {
+  const theme = useTheme();
   const copyToClipboard = useCallback((text: string) => {
     toast.success('Copy to clipboard');
     navigator.clipboard.writeText(text);
   }, []);
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+
   return (
     <TableList headerCells={headerList}>
       {subscriptionList?.map((row) => (
         <TableRow key={row.email} sx={{ padding: '10px !important' }}>
+          <TableCell align="center" sx={{ padding: '10px !important' }}>
+            {row.email}
+          </TableCell>
+          <TableCell align="center" sx={{ padding: '10px !important' }}>
+            {row.active ? (
+              <Typography variant="xxSmallMedium" color="#84cc16">
+                Active
+              </Typography>
+            ) : (
+              <Typography variant="xxSmallMedium" color="#FBC132">
+                Inactive
+              </Typography>
+            )}
+          </TableCell>
           <TableCell
             align="center"
             sx={{
               padding: '10px !important',
-              display: 'flex',
               alignItems: 'center',
               whiteSpace: 'nowrap',
+              justifyContent: 'center',
+              display: isMobile ? 'none' : 'flex',
             }}
             onClick={() =>
               copyToClipboard(`${import.meta.env.VITE_CHECKOUT}subscription/
@@ -38,25 +58,12 @@ const SubscriptionTableModal: FC<ListProps> = ({ subscriptionList }) => {
               {import.meta.env.VITE_CHECKOUT.substr(0, 5) +
                 '...' +
                 'subscription/' +
-                row.id}
+                row.id.substr(0, 10) +
+                '...'}
             </Typography>
             <SvgIcon sx={{ width: '20 px', height: '20px', opacity: '0.6' }}>
               <CopyIcon />
             </SvgIcon>
-          </TableCell>
-          <TableCell align="center" sx={{ padding: '10px !important' }}>
-            {row.active ? (
-              <Typography variant="xxSmallMedium" color="#84cc16">
-                Accept
-              </Typography>
-            ) : (
-              <Typography variant="xxSmallMedium" color="#FBC132">
-                Not accept
-              </Typography>
-            )}
-          </TableCell>
-          <TableCell align="center" sx={{ padding: '10px !important' }}>
-            {row.email}
           </TableCell>
         </TableRow>
       ))}

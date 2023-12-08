@@ -4,6 +4,11 @@ import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import { headerListMassWithdrawal } from '../../../core/constant';
 import { IWithdrawalInfoTable } from '../../../core/model';
+import {
+  colorStatus,
+  iconStatus,
+} from '@merchant/app/modules/transactions/core/constant';
+import Typography from '@mui/material/Typography';
 
 type ListProps = {
   listWithdrawal?: IWithdrawalInfoTable[];
@@ -20,6 +25,14 @@ const WithdrawalTableModal: FC<ListProps> = ({ listWithdrawal }) => {
             </TableCell>
             <TableCell align="center" sx={{ padding: '10px !important' }}>
               {row.currency}
+            </TableCell>
+            <TableCell align="center" sx={{ padding: '10px !important' }}>
+              <Typography
+                variant="xxSmallMedium"
+                color={colorStatus[row.status.toLowerCase()]}
+              >
+                {row.status}
+              </Typography>
             </TableCell>
             <TableCell align="center" sx={{ padding: '10px !important' }}>
               {row.amount}

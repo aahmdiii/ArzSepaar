@@ -3,6 +3,7 @@ import BtcIcon from '@new-zion/assets/svg/btc.svg';
 import EthIcon from '@new-zion/assets/svg/eth.svg';
 import React, { ReactNode } from 'react';
 import { ITitles } from '@merchant/app/modules/invoice/core/model';
+import { IColorStatus } from '@merchant/app/modules/transactions/core/model';
 
 export const headerInvoiceTableTable: IHeaderCell[] = [
   {
@@ -243,8 +244,33 @@ export const headerListMassWithdrawal: IHeaderCell[] = [
     textAlign: 'center',
   },
   {
+    id: '4',
+    label: 'Status',
+    textAlign: 'center',
+  },
+  {
     id: '3',
     label: 'Amount',
     textAlign: 'center',
   },
 ];
+
+export const colorStatus: IColorStatus = {
+  accepting: '#84cc16',
+  success: '#84cc16',
+  completed: '#84cc16',
+  finished: '#84cc16',
+  approving: '#FBC132',
+  active: '#ff2121',
+  expired: '#ff2121',
+  rejected: '#ff2121',
+  Inactive: '#ff2121',
+  disapproved: '#ff2121',
+  pending: '#FBC132',
+  overpaid: '#FBC132',
+  delayed: '#FBC132',
+  underpaid: '#FBC132',
+  processing: '#FBC132',
+  confirming: '#FBC132',
+  multiple: '#FBC132',
+};
