@@ -277,7 +277,9 @@ const Convert = () => {
                 variant="largeBold"
                 color={(theme) => (theme.palette.primary as ZionColor)['dark']}
               >
-                {t('wallet.convert.quantity')}
+                {conversionData.currency.name}
+                &nbsp;
+                {t('wallet.convert.amount')}
               </Typography>
               <Box
                 marginTop="10px"
@@ -285,7 +287,7 @@ const Convert = () => {
                 sx={{ width: { xs: '70%', lg: '55%', md: '55%' } }}
               >
                 <TextField
-                  placeholder="0,00"
+                  placeholder="0.000000"
                   onChange={(e) =>
                     conversionDataChange('amount', e.target.value)
                   }

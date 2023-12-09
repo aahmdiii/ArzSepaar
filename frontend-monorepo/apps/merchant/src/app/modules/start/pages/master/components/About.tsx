@@ -1,22 +1,30 @@
-import {colors, ZionBaseCard} from '@new-zion/theme-ui';
+import { colors, ZionBaseCard } from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Mining from '@new-zion/assets/png/mining.png';
 import Typography from '@mui/material/Typography';
-import {questions} from '@merchant/app/modules/start/core/constant/about';
-import {ImageContainer, MoreQuestion} from '@merchant/app/modules/start/core/style/master';
-import {Link} from 'react-router-dom';
+import { questions } from '@merchant/app/modules/start/core/constant/about';
+import {
+  ImageContainer,
+  MoreQuestion,
+} from '@merchant/app/modules/start/core/style/master';
+import { Link } from 'react-router-dom';
 
 const About = () => {
   return (
     <ZionBaseCard title="Learn more about Zion">
-      <Box display={'flex'} flexDirection={{ lg: 'row', xs: 'column' }} alignItems={{ lg: 'center', md: 'unset', xs: 'unset' }} padding={'20px'}>
+      <Box
+        display={'flex'}
+        flexDirection={{ lg: 'row', xs: 'column' }}
+        alignItems={{ lg: 'center', md: 'unset', xs: 'unset' }}
+        padding={'20px'}
+      >
         <ImageContainer ml={{ lg: 0, xs: 15 }}>
           <img src={Mining} alt={'mining'} />
         </ImageContainer>
         <Stack width={'55%'} gap={'20px'} mt={4}>
           {questions.map((item, index) => (
-            <Link to={'/'} style={{ textDecoration: 'unset' }} key={index}>
+            <Link to={'/help'} style={{ textDecoration: 'unset' }} key={index}>
               <Typography
                 component={'span'}
                 sx={{
@@ -27,7 +35,7 @@ const About = () => {
               </Typography>
             </Link>
           ))}
-          <Link to={'/'} style={{ textDecoration: 'unset' }}>
+          <Link to={'/help'} style={{ textDecoration: 'unset' }}>
             <MoreQuestion>More questions</MoreQuestion>
           </Link>
         </Stack>

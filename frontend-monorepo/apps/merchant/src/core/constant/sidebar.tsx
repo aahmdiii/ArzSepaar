@@ -58,8 +58,8 @@ export const sidebarBottom: Array<INavItem> = [
   {
     title: 'Help',
     icon: <HelpIcon />,
-    path: '/faq'
-  }
+    path: '/help',
+  },
 ];
 
 export const language: Array<ILanguageSelect> = [

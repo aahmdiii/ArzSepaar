@@ -28,6 +28,8 @@ export interface IFieldSubscription {
   placeholder: string;
   setValue: (event: string) => void;
   tooltipTitle?: string;
+  multiline?: boolean;
+  rows?: number;
 }
 
 export const FieldSubscription: FC<IFieldSubscription> = ({
@@ -35,6 +37,8 @@ export const FieldSubscription: FC<IFieldSubscription> = ({
   placeholder,
   setValue,
   tooltipTitle,
+  multiline,
+  rows,
 }) => {
   return (
     <Box>
@@ -61,6 +65,8 @@ export const FieldSubscription: FC<IFieldSubscription> = ({
       <TextField
         placeholder={placeholder}
         onChange={(event) => setValue(event.target.value as string)}
+        multiline={multiline}
+        rows={rows}
       />
     </Box>
   );
@@ -185,7 +191,7 @@ const CreateSubscription = () => {
           >
             <FieldSubscription
               title={t('global.orderId')}
-              placeholder="Please Enter"
+              placeholder={t('global.orderId')}
               setValue={(event) => {
                 setCreateNewSubscriptionField((prevState) => ({
                   ...prevState,
@@ -195,16 +201,20 @@ const CreateSubscription = () => {
             />
             <FieldSubscription
               title={t('global.orderDescription')}
-              placeholder="Please Enter"
+              placeholder={t(
+                'invoiceTools.createInvoice.placeholderDescription'
+              )}
               setValue={(event) => {
                 setCreateNewSubscriptionField((prevState) => ({
                   ...prevState,
                   order_description: event,
                 }));
               }}
+              multiline={true}
+              rows={5}
             />
             <Box>
-              <SubscriptionTitle title="Pay currency" />
+              <SubscriptionTitle title="Currency" />
               <ZionSelect
                 value={createNewSubscriptionField.currency}
                 options={listCurrency}
@@ -217,8 +227,8 @@ const CreateSubscription = () => {
               />
             </Box>
             <FieldSubscription
-              title={`${t('global.price')} (USD)`}
-              placeholder="Please Enter"
+              title={`${createNewSubscriptionField.currency} amount`}
+              placeholder="0.000000"
               setValue={(event) => {
                 setCreateNewSubscriptionField((prevState) => ({
                   ...prevState,
@@ -241,7 +251,7 @@ const CreateSubscription = () => {
             </Box>
             <FieldSubscription
               title={t('analytics.subscription.create.emailSubject')}
-              placeholder="Please Enter"
+              placeholder="Plan name"
               setValue={(event) => {
                 setCreateNewSubscriptionField((prevState) => ({
                   ...prevState,
@@ -257,7 +267,7 @@ const CreateSubscription = () => {
               <Box display="flex">
                 <TextField
                   onChange={(event) => setAddEmail(event.target.value)}
-                  placeholder="Please Enter"
+                  placeholder="Please enter email"
                   value={addEmail}
                 />
               </Box>

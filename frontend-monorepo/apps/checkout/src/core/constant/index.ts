@@ -1,4 +1,4 @@
-import {IInvoice, InvoiceTabType} from '@checkout/core/models';
+import { IInvoice, InvoiceTabType } from '@checkout/core/models';
 
 export enum TYPE_CURRENCIES {
   POPULAR = 'popular',
@@ -27,7 +27,7 @@ export const listTabsInvoice: InvoiceTabType[] = [
 export const initialInvoice: IInvoice = {
   id: '',
   amount: 0,
-  currency:'',
+  currency: '',
   shop_name: '',
   shop_active: true,
   shop_currencies: [
@@ -40,3 +40,22 @@ export const initialInvoice: IInvoice = {
     },
   ],
 };
+
+export const footerText = [
+  {
+    title: 'footer.referral',
+    link: `${import.meta.env.VITE_MERCHANT}affiliate`,
+  },
+  {
+    title: 'footer.privacy',
+    link: `${import.meta.env.VITE_LANDING}aml/`,
+  },
+  {
+    title: 'footer.terms',
+    link: `${import.meta.env.VITE_LANDING}pdp/`,
+  },
+  {
+    title: 'footer.help',
+    link: `${import.meta.env.VITE_MERCHANT}help`,
+  },
+];

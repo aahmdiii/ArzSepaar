@@ -2,10 +2,10 @@ import { Outlet } from 'react-router-dom';
 import Container from '@mui/material/Container';
 import { ZionMain } from '@support/core/style';
 import Box from '@mui/material/Box';
-import { Sidebar } from '@new-zion/theme-ui';
+import { Footer, Sidebar } from '@new-zion/theme-ui';
 import { sidebarTop } from '@support/core/constant/Sidebar';
-import {useState} from 'react';
-
+import { useState } from 'react';
+import { footerText } from '@support/core/constant/footer';
 
 const App = () => {
   const [isMiniSidebar, setIsMiniSidebar] = useState(false);
@@ -14,7 +14,7 @@ const App = () => {
     <>
       <Sidebar
         sidebarTop={sidebarTop}
-        onChangeSize={()=>setIsMiniSidebar(!isMiniSidebar)}
+        onChangeSize={() => setIsMiniSidebar(!isMiniSidebar)}
         logoutUrl={`${import.meta.env.VITE_AUTH}logout/`}
       />
       <ZionMain marginX={'auto'} isMiniSidebar={isMiniSidebar}>
@@ -28,6 +28,7 @@ const App = () => {
             <Outlet />
           </Box>
         </Container>
+        <Footer footerText={footerText} />
       </ZionMain>
     </>
   );

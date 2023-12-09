@@ -116,7 +116,7 @@ const Payments: FC = () => {
           </Typography>
           <Box mt="10px" sx={{ width: { xs: '100%', lg: '55%', md: '85%' } }}>
             <TextField
-              placeholder="123"
+              placeholder="0.000000"
               value={invoiceField.amount}
               onChange={(e) =>
                 updateCreateInvoiceField('amount', e.target.value)
@@ -124,11 +124,11 @@ const Payments: FC = () => {
             />
           </Box>
           <Typography variant="largeBold" mt="20px">
-            {t('global.orderId')}
+            {t('invoiceTools.orderId')}
           </Typography>
           <Box mt="10px" sx={{ width: { xs: '100%', lg: '55%', md: '85%' } }}>
             <TextField
-              placeholder="123"
+              placeholder="Order id"
               value={invoiceField.order_id}
               onChange={(e) =>
                 updateCreateInvoiceField('order_id', e.target.value)

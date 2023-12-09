@@ -1,7 +1,11 @@
 import { Footer, MainContainer, ZionTab } from '@new-zion/theme-ui';
 import Divider from '@mui/material/Divider';
 import React, { useState } from 'react';
-import { initialInvoice, listTabsInvoice } from '@checkout/core/constant';
+import {
+  footerText,
+  initialInvoice,
+  listTabsInvoice,
+} from '@checkout/core/constant';
 import OrderDetail from '@checkout/core/components/OrderDetail';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
@@ -64,7 +68,7 @@ const Subscription = () => {
           </MainContainer>
         </InvoiceMain>
       </Container>
-      <Footer />
+      <Footer footerText={footerText} />
     </InvoiceContainer>
   );
 };

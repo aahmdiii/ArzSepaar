@@ -12,6 +12,7 @@ import { useMutation } from '@tanstack/react-query';
 import { getShops } from '@merchant/core/services/shopApi';
 import { toast } from 'react-toastify';
 import { IShopInformation } from '@merchant/core/models/dto';
+import { footerText } from '@merchant/core/constant/footer';
 
 function App () {
   const { currentShop } = useShopContext();
@@ -77,7 +78,7 @@ function App () {
             <Outlet />
           </Box>
         </Container>
-        <Footer />
+        <Footer footerText={footerText} />
       </ZionMain>
       <ActiveShopModal
         allShops={shopsList}

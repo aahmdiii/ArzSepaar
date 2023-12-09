@@ -2,6 +2,7 @@ import { Footer, MainContainer, ZionTab } from '@new-zion/theme-ui';
 import Divider from '@mui/material/Divider';
 import React, { useEffect, useState } from 'react';
 import {
+  footerText,
   initialInvoice,
   listTabsInvoice,
   TYPE_CURRENCIES,
@@ -69,7 +70,7 @@ const Invoice = () => {
           </MainContainer>
         </InvoiceMain>
       </Container>
-      <Footer />
+      <Footer footerText={footerText} />
     </InvoiceContainer>
   );
 };

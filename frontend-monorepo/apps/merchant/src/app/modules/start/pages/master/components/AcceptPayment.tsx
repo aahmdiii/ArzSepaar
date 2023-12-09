@@ -48,10 +48,14 @@ const AcceptPayment = () => {
               </Typography>
             </Stack>
           </Box>
-          <Box width={'180px'}>
+          <Box>
             <a href="https://in.sumsub.com/idensic/l/#/uni_8ehYo6kPRHkx4GMW">
               <Button
-                sx={{ background: '#09BA69 !important' }}
+                sx={{
+                  background: '#09BA69 !important',
+                  whiteSpace: 'nowrap',
+                  marginLeft: '10px',
+                }}
                 variant={'contained'}
               >
                 Start verification
@@ -91,7 +95,11 @@ const AcceptPayment = () => {
           </Box>
           <Box>
             <Button
-              sx={{ background: '#09BA69 !important' }}
+              sx={{
+                background: '#09BA69 !important',
+                whiteSpace: 'nowrap',
+                marginLeft: '10px',
+              }}
               variant={'contained'}
               onClick={() => navigate('/account/shops')}
             >
@@ -150,10 +158,14 @@ const AcceptPayment = () => {
               </Box>
             </Stack>
           </Box>
-          <Box width={'220px'}>
+          <Box>
             <a href={import.meta.env.VITE_SWAGGER}>
               <Button
-                sx={{ background: '#09BA69 !important' }}
+                sx={{
+                  background: '#09BA69 !important',
+                  whiteSpace: 'nowrap',
+                  marginLeft: '10px',
+                }}
                 variant={'contained'}
               >
                 API Documentation

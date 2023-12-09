@@ -17,6 +17,7 @@ import Stack from '@mui/material/Stack';
 import { PaymentInfoType } from '@checkout/app/modules/payment/core/model';
 import useApiHook from '@checkout/app/modules/payment/core/useApiHook';
 import { PauseContext } from '@checkout/app/modules/payment/core/pauseContext';
+import { footerText } from '@checkout/core/constant';
 
 const Payment = () => {
   // ---------------------- variables ----------------------------
@@ -73,7 +74,7 @@ const Payment = () => {
               <Divider />
               <FAQ currency={paymentInfo.currency} />
               <Divider />
-              <Footer />
+              <Footer footerText={footerText} />
             </ContentTwo>
           </ContainerBox>
         </Main>

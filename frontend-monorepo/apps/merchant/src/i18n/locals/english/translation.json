@@ -119,7 +119,7 @@
       "chooseCryptocurrencyForSale": "Choose a cryptocurrency for sale",
       "chooseCurrencyOfPurchase": "Choose a currency of purchase",
       "sellPrice": "Sell price per 1",
-      "quantity": "Quantity",
+      "amount": "amount",
       "createRequest": "Create a request",
       "convert": "Convert"
     }
@@ -128,6 +128,7 @@
     "createInvoiceLink": "Create invoice link",
     "createInvoiceLinkDescription": "Here you can create an invoice link and share it with your customer. This can be used in case they didn't pay enough by using regular invoice tools.",
     "invoiceLinkMorDescription": "How to create an invoice link?",
+    "orderId": "Order ID (optional)",
     "createInvoice": {
       "newInvoice": "New Invoice link",
       "newInvoiceLinkDescribe": "Here you can create a payment link and share it with your customer.This can be used in case they didn't pay enough by using regular payment tools.",

@@ -1,15 +1,20 @@
+import { FC } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { useTranslation } from 'react-i18next';
 import { ContainerBox, IconFooterBox } from './styled';
-import { footerText, footerICon } from './constant';
+import { footerICon } from './constant';
+import { IFooter } from './model';
 
-export const Footer = () => {
+type FooterText = {
+  footerText: IFooter[];
+};
+export const Footer: FC<FooterText> = ({ footerText }) => {
   const { t } = useTranslation();
   return (
     <ContainerBox className={'footer'}>
       <Box className={'copyWrite'}>
-        <Typography variant="xxxSmallSemiBold">© DB Zion, 2022</Typography>
+        <Typography variant="xxxSmallSemiBold">© DB Zion, 2023</Typography>
       </Box>
       <Box
         display="flex"
@@ -18,16 +23,22 @@ export const Footer = () => {
         sx={{ order: { xs: 1, md: 0, lg: 0 } }}
         className={'navigation'}
       >
-        {footerText.map((item,index) => {
+        {footerText.map((item, index) => {
           return (
-            <Typography variant="xxSmallMedium" color="tertiary.100" key={index}>
-              {t(item.title)}
-            </Typography>
+            <a href={item.link} style={{ textDecoration: 'none' }}>
+              <Typography
+                variant="xxSmallMedium"
+                color="tertiary.100"
+                key={index}
+              >
+                {t(item.title)}
+              </Typography>
+            </a>
           );
         })}
       </Box>
       <Box display="flex" gap={1} padding={'5px'} className={'socialNetwork'}>
-        {footerICon.map((item,index) => (
+        {footerICon.map((item, index) => (
           <IconFooterBox display="flex" alignItems="center" key={index}>
             {item.icon}
           </IconFooterBox>

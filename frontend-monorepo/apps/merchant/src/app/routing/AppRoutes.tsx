@@ -20,7 +20,7 @@ function AppRoutes () {
         <Route element={<App />}>
           <Route path="error/*" element={<ErrorsPage />} />
           <Route path="/" element={<MasterStart />} />
-          <Route path="/faq" element={<Faq />} />
+          <Route path="/help" element={<Faq />} />
           <Route path="/*" element={<PrivateRoutes />} />
           <Route index element={<MasterStart />} />
         </Route>

@@ -3,38 +3,35 @@ import IconTwitter from '@new-zion/assets/svg/twitter-icon.svg';
 import IconYoutube from '@new-zion/assets/svg/youtube-icon.svg';
 import IconTelegram from '@new-zion/assets/svg/telegram.svg';
 
-
 export const footerText = [
   {
-    title: 'footer.commission',
-  },
-  {
     title: 'footer.referral',
+    link: `${import.meta.env.VITE_MERCHANT}affiliate`,
   },
   {
     title: 'footer.privacy',
+    link: `${import.meta.env.VITE_LANDING}aml/`,
   },
   {
     title: 'footer.terms',
-  },
-  {
-    title: 'footer.about',
+    link: `${import.meta.env.VITE_LANDING}pdp/`,
   },
   {
     title: 'footer.help',
+    link: `${import.meta.env.VITE_MERCHANT}help`,
   },
 ];
 export const footerICon = [
   {
-    icon: <IconFacebook/>
+    icon: <IconFacebook />,
   },
   {
-    icon: <IconTwitter/>
+    icon: <IconTwitter />,
   },
   {
-    icon: <IconYoutube/>
+    icon: <IconYoutube />,
   },
   {
-    icon: <IconTelegram/>
+    icon: <IconTelegram />,
   },
-]
+];
