@@ -14,6 +14,8 @@ docker_image(
         "VITE_BASE_URL=https://dev-zion-api.devastation.ru/",
         "VITE_AUTH=https://dev-zion-auth.devastation.ru/",
         "VITE_CHECKOUT=https://dev-zion-checkout.devastation.ru/",
+        "VITE_MERCHANT=https://dev-zion-merchant.devastation.ru/",
+        "VITE_LANDING=https://dev-zion.devastation.ru/",
         "APP_NAME=merchant",
     ],
     dependencies=[
@@ -33,6 +35,8 @@ docker_image(
         "VITE_BASE_URL=https://stage-zion-api.devastation.ru/",
         "VITE_AUTH=https://stage-zion-auth.devastation.ru/",
         "VITE_CHECKOUT=https://stage-zion-checkout.devastation.ru/",
+        "VITE_MERCHANT=https://stage-zion-merchant.devastation.ru/",
+        "VITE_LANDING=https://stage-zion.devastation.ru/",
         "APP_NAME=merchant",
     ],
     dependencies=[
@@ -52,6 +56,8 @@ docker_image(
         "VITE_BASE_URL=https://api.zion.ae/",
         "VITE_AUTH=https://auth.zion.ae/",
         "VITE_CHECKOUT=https://checkout.zion.ae/",
+        "VITE_MERCHANT=https://merchant.zion.ae/",
+        "VITE_LANDING=https://zion.ae/",
         "APP_NAME=merchant",
     ],
     dependencies=[
@@ -71,6 +77,8 @@ docker_image(
     extra_build_args=[
         "VITE_BASE_URL=https://dev-zion-support-api.devastation.ru/",
         "VITE_AUTH=https://dev-zion-auth.devastation.ru/",
+        "VITE_MERCHANT=https://dev-zion-merchant.devastation.ru/",
+        "VITE_LANDING=https://dev-zion.devastation.ru/",
         "APP_NAME=support",
     ],
     dependencies=[
@@ -89,6 +97,8 @@ docker_image(
     extra_build_args=[
         "VITE_BASE_URL=https://stage-zion-support-api.devastation.ru/",
         "VITE_AUTH=https://stage-zion-auth.devastation.ru/",
+        "VITE_MERCHANT=https://stage-zion-merchant.devastation.ru/",
+        "VITE_LANDING=https://stage-zion.devastation.ru/",
         "APP_NAME=support",
     ],
     dependencies=[
@@ -107,6 +117,8 @@ docker_image(
     extra_build_args=[
         "VITE_BASE_URL=https://support-api.zion.ae/",
         "VITE_AUTH=https://auth.zion.ae/",
+        "VITE_MERCHANT=https://merchant.zion.ae/",
+        "VITE_LANDING=https://zion.ae/",
         "APP_NAME=support",
     ],
     dependencies=[
@@ -125,6 +137,8 @@ docker_image(
     ],
     extra_build_args=[
         "VITE_BASE_URL=https://dev-zion-public-api.devastation.ru/",
+        "VITE_MERCHANT=https://dev-zion-merchant.devastation.ru/",
+        "VITE_LANDING=https://dev-zion.devastation.ru/",
         "APP_NAME=checkout",
     ],
     dependencies=[
@@ -142,6 +156,8 @@ docker_image(
     ],
     extra_build_args=[
         "VITE_BASE_URL=https://stage-zion-public-api.devastation.ru/",
+        "VITE_MERCHANT=https://stage-zion-merchant.devastation.ru/",
+        "VITE_LANDING=https://stage-zion.devastation.ru/",
         "APP_NAME=checkout",
     ],
     dependencies=[
@@ -159,6 +175,8 @@ docker_image(
     ],
     extra_build_args=[
         "VITE_BASE_URL=https://public-api.zion.ae/",
+        "VITE_MERCHANT=https://merchant.zion.ae/",
+        "VITE_LANDING=https://zion.ae/",
         "APP_NAME=checkout",
     ],
     dependencies=[
