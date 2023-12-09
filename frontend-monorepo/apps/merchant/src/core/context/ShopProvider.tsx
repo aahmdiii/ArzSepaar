@@ -2,6 +2,7 @@ import React, {createContext, FC, ReactNode, useContext, useEffect, useState} fr
 import {IProfile} from '@merchant/core/models/dto';
 import {getShops} from '@merchant/core/services/shopApi';
 import {useMutation} from '@tanstack/react-query';
+import {Outlet} from 'react-router-dom';
 
 interface ShopContextProps {
   currentShop?: IProfile | undefined;
@@ -10,11 +11,7 @@ interface ShopContextProps {
 
 const ShopContext = createContext<ShopContextProps | undefined>(undefined);
 
-export interface IShopProvider {
-  children: ReactNode;
-}
-
-export const ShopProvider: FC<IShopProvider> = ({ children }) => {
+export const ShopProvider: FC = () => {
   const { mutate: getProfile } = useMutation(getShops.useGetProfile);
   const [currentShop, setCurrentShop] = useState<IProfile | undefined>(undefined);
 
@@ -23,16 +20,12 @@ export const ShopProvider: FC<IShopProvider> = ({ children }) => {
       onSuccess: ({ data }) => {
         setCurrentShop(data.results[0].default_shop);
       },
-      onError: () => {
-        // eslint-disable-next-line no-restricted-globals
-        location.href = `${import.meta.env.VITE_AUTH}login/`
-      }
     });
   }, []);
 
   return (
     <ShopContext.Provider value={{ currentShop, setCurrentShop }}>
-      {children}
+      <Outlet/>
     </ShopContext.Provider>
   );
 };

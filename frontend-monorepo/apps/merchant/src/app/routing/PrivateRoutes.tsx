@@ -1,6 +1,10 @@
 import { FC, lazy, Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { WithChildren } from '../../core/models';
+import {store} from '@merchant/core/store';
+import {Provider} from 'react-redux';
+import {useShopContext} from '@merchant/core/context/ShopProvider';
+import Loading from '@merchant/core/components/Loading';
 
 function PrivateRoutes () {
   const WalletRoutes = lazy(() => import('../modules/wallet/WalletRoutes'));
@@ -20,80 +24,88 @@ function PrivateRoutes () {
     () => import('../modules/analytics/AnalyticsRoutes')
   );
 
+  const { currentShop } = useShopContext();
+  if (currentShop === undefined) {
+    return <Loading open={true} />;
+  }
+
   return (
-    <Routes>
-      <Route>
-        {/* Redirect to Dashboard after success chat/registartion */}
-        {/* Pages */}
-        <Route
-          path="wallet/*"
-          element={
-            <SuspensedView>
-              <WalletRoutes />
-            </SuspensedView>
-          }
-        />
-        <Route
-          path="payment-tools/*"
-          element={
-            <SuspensedView>
-              <InvoiceRoutes />
-            </SuspensedView>
-          }
-        />
-        <Route
-          path="analytics/*"
-          element={
-            <SuspensedView>
-              <AnalyticsRoutes />
-            </SuspensedView>
-          }
-        />
-        <Route
-          path="account/*"
-          element={
-            <SuspensedView>
-              <AccountRoutes />
-            </SuspensedView>
-          }
-        />
-        <Route
-          path="transactions/*"
-          element={
-            <SuspensedView>
-              <TransactionRoute />
-            </SuspensedView>
-          }
-        />
-        <Route
-          path="affiliate/*"
-          element={
-            <SuspensedView>
-              <AffiliateRoute />
-            </SuspensedView>
-          }
-        />
-        <Route
-          path="settings/*"
-          element={
-            <SuspensedView>
-              <SettingsRoutes />
-            </SuspensedView>
-          }
-        />
-        <Route
-          path="test/*"
-          element={
-            <SuspensedView>
-              <TestRoutes />
-            </SuspensedView>
-          }
-        />
-        {/* <Route path='dashboard' element={<DashboardWrapper />} />*/}
-        {/* Page Not Found */}
-        <Route path="*" element={<Navigate to="/error/404" />} />
-      </Route>
-    </Routes>
+    <Provider store={store}>
+      <Routes>
+        <Route>
+          {/* Redirect to Dashboard after success chat/registartion */}
+          {/* Pages */}
+          <Route
+            path="wallet/*"
+            element={
+              <SuspensedView>
+                <WalletRoutes />
+              </SuspensedView>
+            }
+          />
+          <Route
+            path="payment-tools/*"
+            element={
+              <SuspensedView>
+                <InvoiceRoutes />
+              </SuspensedView>
+            }
+          />
+          <Route
+            path="analytics/*"
+            element={
+              <SuspensedView>
+                <AnalyticsRoutes />
+              </SuspensedView>
+            }
+          />
+          <Route
+            path="account/*"
+            element={
+              <SuspensedView>
+                <AccountRoutes />
+              </SuspensedView>
+            }
+          />
+          <Route
+            path="transactions/*"
+            element={
+              <SuspensedView>
+                <TransactionRoute />
+              </SuspensedView>
+            }
+          />
+          <Route
+            path="affiliate/*"
+            element={
+              <SuspensedView>
+                <AffiliateRoute />
+              </SuspensedView>
+            }
+          />
+          <Route
+            path="settings/*"
+            element={
+              <SuspensedView>
+                <SettingsRoutes />
+              </SuspensedView>
+            }
+          />
+          <Route
+            path="test/*"
+            element={
+              <SuspensedView>
+                <TestRoutes />
+              </SuspensedView>
+            }
+          />
+          {/* <Route path='dashboard' element={<DashboardWrapper />} />*/}
+          {/* Page Not Found */}
+          <Route path="*" element={<Navigate to="/error/404" />} />
+        </Route>
+      </Routes>
+    </Provider>
+
   );
 }
 

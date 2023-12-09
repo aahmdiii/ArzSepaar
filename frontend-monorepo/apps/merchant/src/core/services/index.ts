@@ -61,8 +61,8 @@ export const catcherServerApi = (error: unknown) => {
     case 401: {
       toast.error('Authorization Error');
       setTimeout(() => {
-        window.location.replace(`${import.meta.env.VITE_AUTH}login/`);
-      }, 2000);
+        window.location.replace(`${window.location.origin}/auth/error/401`);
+      }, 1000);
       break;
     }
     case 404: {
