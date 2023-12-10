@@ -22,6 +22,7 @@ import {
 } from '../../../core/model';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
 import { apiSecurity } from '@merchant/app/modules/account/pages/security/core/service';
+import {IWalletAddress} from '@merchant/app/modules/wallet/core/model';
 
 const WithdrawalReferral: FC = () => {
   const { t } = useTranslation();
@@ -44,6 +45,8 @@ const WithdrawalReferral: FC = () => {
     affiliateService.postWithdrawal
   );
   const [isOpenModalOtp, setIsOpenModalOtp] = useState<boolean>(false);
+  const [walletList, setWalletList] = useState<IOptionItem[]>([]);
+  const [allWalletAddress, setAllWalletAddress] = useState<IWalletAddress[]>([])
 
   const generateWithdraw = (event: string) => {
     postWithdrawal(
@@ -94,7 +97,6 @@ const WithdrawalReferral: FC = () => {
               currency: currencies[0],
               data: currencies[0],
             }));
-            // eslint-disable-next-line array-callback-return
             currencies.map((coinName: any) => {
               listCoins.push({
                 value: coinName,
@@ -107,8 +109,6 @@ const WithdrawalReferral: FC = () => {
       );
     }
   }, []);
-  const [walletList, setWalletList] = useState<IOptionItem[]>([]);
-
   useEffect(() => {
     getPayoutWallets(
       {
@@ -120,14 +120,7 @@ const WithdrawalReferral: FC = () => {
       },
       {
         onSuccess: ({ data }) => {
-          const listWallets: IOptionItem[] = [];
-          data?.results?.map((wallet: any) => {
-            listWallets.push({
-              value: wallet.address,
-              label: `${wallet.address} (${wallet.currency})`,
-            });
-          });
-          setWalletList(listWallets);
+          setAllWalletAddress(data?.results);
           setWithDrawData((prevDate) => ({
             ...prevDate,
             address: data?.results[0]?.address,
@@ -166,6 +159,20 @@ const WithdrawalReferral: FC = () => {
   }
 
   useEffect(() => {
+    const listWallets: IOptionItem[] = [];
+    allWalletAddress.map((item) => {
+      if (withdrawData.currency.name === item.currency) {
+        listWallets.push({
+          value: item.address,
+          label: item.address,
+        });
+      }
+    })
+    setWithDrawData(prevState => ({
+      ...prevState,
+      address: listWallets[0]?.value as string
+    }));
+    setWalletList(listWallets)
     setPrice(withdrawData.currency.fee * withdrawData.currency.price);
     const dataBalance = balance?.data.filter((item: any) => {
       if (item.currency_name === withdrawData.currency.name) {

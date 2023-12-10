@@ -32,3 +32,13 @@ export interface IOptionItem {
   value?: string;
   label?: string;
 }
+
+export interface IWalletAddress {
+  address: string,
+  created_at: string,
+  currency: string,
+  id: string,
+  modified_at: string,
+  shop: string,
+  status: string
+}
