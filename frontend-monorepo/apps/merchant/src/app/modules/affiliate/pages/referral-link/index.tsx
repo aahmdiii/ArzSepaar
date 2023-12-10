@@ -72,6 +72,7 @@ const ReferralLink: FC = () => {
                 registrations_count: item.registrations_count,
                 visited_count: item.visited_count,
                 link: item.slug,
+                default: item.default,
               },
             ]);
           });

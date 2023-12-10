@@ -10,8 +10,35 @@ import { colors } from '@new-zion/theme-ui';
 import { contactsList } from '@merchant/app/modules/start/core/constant/contactUs';
 import { IconContainer } from '@merchant/app/modules/start/core/style/master';
 import Button from '@mui/material/Button';
+import { useMutation } from '@tanstack/react-query';
+import { contactUs } from '@merchant/app/modules/start/core/service';
+import { useState } from 'react';
+import CircularProgress from '@mui/material/CircularProgress';
+import { toast } from 'react-toastify';
 
 const ContactUs = () => {
+  const { mutate: postContactUs, isLoading } = useMutation(
+    contactUs.useContactUs
+  );
+  const [inputValue, setInputValues] = useState<any>({
+    name: '',
+    phone: '',
+  });
+  const contact = () => {
+    postContactUs(
+      { inputValue },
+      {
+        onSuccess: ({ data }) => {
+          toast.success('Information was sent successfully');
+          inputValue.name = '';
+          inputValue.phone = '';
+        },
+      }
+    );
+  };
+  const handleInputChange = (field: string, value: string | number) => {
+    setInputValues({ ...inputValue, [field]: value });
+  };
   return (
     <Stack
       border={`1px solid ${colors.secondary['800']}`}
@@ -40,15 +67,27 @@ const ContactUs = () => {
             Send request
           </Typography>
           <Stack gap={'10px'}>
-            <TextField placeholder={'your name'} />
-            <TextField placeholder={'Phone number'} />
+            <TextField
+              placeholder={'your name'}
+              value={inputValue.name}
+              onChange={(e) => handleInputChange('name', e.target.value)}
+            />
+            <TextField
+              placeholder={'Phone number'}
+              value={inputValue.phone}
+              onChange={(e) => handleInputChange('phone', e.target.value)}
+            />
             <Box width={128} height={42} mb={'20px'}>
               <Button
                 sx={{ background: '#09BA69 !important' }}
                 variant={'contained'}
-                disabled
+                onClick={() => contact()}
               >
-                Send
+                {isLoading ? (
+                  <CircularProgress color="inherit" size={25} />
+                ) : (
+                  <Typography>Send</Typography>
+                )}
               </Button>
             </Box>
           </Stack>

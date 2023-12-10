@@ -16,8 +16,9 @@ export interface IReferralTableRowDto {
   page: number;
   registrations_count: number;
   visited_count: number;
+  default: boolean;
 
-  [key: string]: string | number;
+  [key: string]: string | number | boolean;
 }
 
 export type ReferralApiRequestOptions = {
@@ -111,8 +112,8 @@ export interface IWithdrawalHistory {
   amount: number;
   address: string;
   id: string;
-  created_at__gt: string,
-  created_at__lt: string,
+  created_at__gt: string;
+  created_at__lt: string;
 }
 
 export interface IWithdrawalData {
@@ -151,8 +152,8 @@ export interface IFilterSessionWithdrawal {
   reference?: string;
   address?: string;
   status?: string;
-  createAtGt?: string,
-  createAtLt?: string
+  createAtGt?: string;
+  createAtLt?: string;
 }
 
 export interface IFilterSessionIncome {

@@ -15,6 +15,7 @@ import Typography from '@mui/material/Typography';
 import useTheme from '@mui/material/styles/useTheme';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { ITableReferral } from '@merchant/app/modules/affiliate/core/model';
+import { ZionColor } from '@mui/material/styles/createPalette';
 
 const TableReferral: FC<ITableReferral> = ({
   setOpenAction,
@@ -42,7 +43,28 @@ const TableReferral: FC<ITableReferral> = ({
         <>
           {tableList.map((row) => (
             <TableRow key={row.name}>
-              <TableCell align="center">{row.name}</TableCell>
+              <TableCell
+                align="center"
+                sx={{ display: 'flex', justifyContent: 'center' }}
+              >
+                {row.name}
+                {row.default && (
+                  <Typography
+                    variant="xxxSmallSemiBold"
+                    sx={{
+                      color: (theme) =>
+                        (theme.palette.success as ZionColor)['main'],
+                      backgroundColor: (theme) =>
+                        (theme.palette.success as ZionColor)['100A'],
+                      borderRadius: '4px',
+                      padding: '1px 4px',
+                      marginLeft: '5px',
+                    }}
+                  >
+                    Default link
+                  </Typography>
+                )}
+              </TableCell>
               <TableCell align="center">{row.page}</TableCell>
               <TableCell
                 align="center"
