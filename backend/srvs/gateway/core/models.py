@@ -521,6 +521,24 @@ class User(AbstractUser):
 
         return devices
 
+    @staticmethod
+    def contact_us(name: str, phone: str):
+        msg_html = render_to_string(
+            "merchant/user_contact_us.html",
+            {
+                "name": name,
+                "phone": phone,
+            },
+        )
+        send_mail(
+            subject="User requests support",
+            from_email=EMAIL_HOST_USER,
+            message="",
+            html_message=msg_html,
+            recipient_list=(EMAIL_HOST_USER,),
+            fail_silently=False,
+        )
+
 
 class ReferralLink(BaseAbstractModel):
     class PageType(TextChoices):

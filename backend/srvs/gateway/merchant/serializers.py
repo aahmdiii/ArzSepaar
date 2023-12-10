@@ -74,6 +74,11 @@ from backend.srvs.gateway.core.settings import (
 )
 
 
+class UserContactUs(Serializer):
+    name = CharField(write_only=True)
+    phone = CharField(write_only=True)
+
+
 class ShopTokenSerializer(ModelSerializer):
     token: CharField = CharField(source="key", read_only=True)
     created: DateTimeField = DateTimeField(read_only=True)

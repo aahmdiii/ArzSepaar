@@ -111,6 +111,7 @@ from backend.srvs.gateway.merchant.serializers import (
     ShopUpdateWithPasswordSerializer,
     ShopWalletSerializer,
     SubscriptionSerializer,
+    UserContactUs,
     UserSerializer,
     WithdrawalSerializer,
 )
@@ -128,6 +129,20 @@ class UserViewSet(
     def get_queryset(self: Self) -> QuerySet:
         user = self.request.user
         return self.queryset.filter(id=user.id)
+
+    @action(
+        methods=["post"],
+        detail=False,
+        serializer_class=UserContactUs,
+        url_path="contact-us",
+    )
+    def contact_us(self: Self, request: Request) -> Response:
+        user: User = self.get_queryset().first()
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+        user.contact_us(name=validated_data["name"], phone=validated_data["phone"])
+        return Response(status=HTTP_204_NO_CONTENT)
 
 
 class SessionViewSet(ReadOnlyModelViewSet):
