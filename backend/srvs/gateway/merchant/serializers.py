@@ -953,7 +953,7 @@ class SubscriptionSerializer(BaseSerializer):
         amount = validated_data.pop("standard_amount", None)
         if amount:
             currency: Currency = validated_data.get("currency", instance.currency)
-            validated_data["amount"] = amount * 10 ** currency.coin.decimals
+            validated_data["amount"] = amount * 10**currency.coin.decimals
 
         subscription = super().update(instance, validated_data)
         if customers is None:

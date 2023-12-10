@@ -1,7 +1,9 @@
-from backend.srvs.gateway.auth.settings import WEBSITE_FIRST_PAGE
+from backend.srvs.gateway.auth.settings import (
+    WEBSITE_FIRST_PAGE,
+)
 
 
 def site_settings(request):
     return {
-        'first_page': WEBSITE_FIRST_PAGE,
+        "first_page": WEBSITE_FIRST_PAGE,
     }

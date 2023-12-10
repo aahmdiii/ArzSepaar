@@ -185,7 +185,7 @@ else:
     ]
 
 with open(
-    os.path.join(BASE_DIR, "core", "templates", "swagger", "description.html")
+    os.path.join(BASE_DIR, "core", "templates", "swagger", "description.html"),
 ) as f:
     description = f.read()
 
@@ -196,7 +196,7 @@ SPECTACULAR_SETTINGS = {
     "SERVE_INCLUDE_SCHEMA": True,
     "SERVE_PUBLIC": True,
     "POSTPROCESSING_HOOKS": [
-        "backend.srvs.gateway.core.utils.human_readable_operation_ids"
+        "backend.srvs.gateway.core.utils.human_readable_operation_ids",
     ],
     "SERVERS": [
         {

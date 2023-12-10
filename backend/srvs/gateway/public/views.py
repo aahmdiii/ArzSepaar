@@ -34,7 +34,9 @@ from typing_extensions import (
 from backend.srvs.gateway.core.authentication import (
     TestEnvironmentAuthentication,
 )
-from backend.srvs.gateway.core.exceptions import SubscriptionInactiveError
+from backend.srvs.gateway.core.exceptions import (
+    SubscriptionInactiveError,
+)
 from backend.srvs.gateway.core.models import (
     DonationLink,
     Invoice,

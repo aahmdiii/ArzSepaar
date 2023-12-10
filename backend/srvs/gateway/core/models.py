@@ -298,8 +298,7 @@ class SubscriptionCustomerManager(Manager):
             SubscriptionCustomer
         ] = self.get_queryset().filter(
             Q(subscription__active=True)
-            &
-            Q(is_deleted=False)
+            & Q(is_deleted=False)
             & (
                 (Q(payments__isnull=True) & Q(sent_at__isnull=True))
                 | (
@@ -1828,18 +1827,18 @@ class MassWithdrawal(PreliminaryTransaction):
         withdrawals: QuerySet[Withdrawal] = self.withdrawals
 
         if withdrawals.filter(
-                status__in=(
-                    Withdrawal.Status.APPROVING,
-                    Withdrawal.Status.PENDING,
-                    Withdrawal.Status.CONFIRMING,
-                ),
+            status__in=(
+                Withdrawal.Status.APPROVING,
+                Withdrawal.Status.PENDING,
+                Withdrawal.Status.CONFIRMING,
+            ),
         ):
             return self.Status.PENDING
         elif withdrawals.filter(
-                status__in=(
-                        Withdrawal.Status.DISAPPROVED,
-                        Withdrawal.Status.FAILED,
-                ),
+            status__in=(
+                Withdrawal.Status.DISAPPROVED,
+                Withdrawal.Status.FAILED,
+            ),
         ):
             return self.Status.FAILED
 
