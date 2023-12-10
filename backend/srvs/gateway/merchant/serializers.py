@@ -763,6 +763,7 @@ class ReferralLinkSerializer(ModelSerializer):
         model = ReferralLink
         fields = [
             *BaseSerializer.Meta.fields,
+            "default",
             "name",
             "page",
             "slug",
