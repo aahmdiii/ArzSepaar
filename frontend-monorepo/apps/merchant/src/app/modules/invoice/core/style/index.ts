@@ -6,3 +6,20 @@ export const ContentPage = styled(Box)(() => ({
   border: '1px solid #e5e7eb',
   borderRadius: '12px',
 }));
+
+export const ModalDonation = styled(Box)(({theme}) => ({
+  display: 'flex',
+  flexDirection: 'column',
+  maxHeight: '500px',
+  overflowY: 'scroll',
+  mt: '10px',
+  paddingRight: 5,
+  paddingTop: 0,
+  '&::-webkit-scrollbar': {
+    width: '2px',
+  },
+  '&::-webkit-scrollbar-thumb': {
+    backgroundColor: theme.palette.primary.main,
+    borderRadius: '8px',
+  },
+}))

@@ -265,7 +265,7 @@ const DonationLink = () => {
         }
         isOpenModal={openModalCreate}
         setIsOpenModal={setOpenModalCreate}
-        cancelCallback={() => console.log('cancel call back')}
+        cancelCallback={() => setOpenModalCreate(false)}
         submitCallBack={editMode ? editDonation : createDonationLink}
         isEditMode={editMode}
         slugValue={createField.slug}
