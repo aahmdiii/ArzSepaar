@@ -22,7 +22,8 @@ export interface IUserShopSelect {
   shopName: string,
   isShow: boolean,
   isMoreOne: boolean,
-  isShopWidget: boolean
+  isShopWidget: boolean,
+  linkDoc?: string,
 }
 
 export interface ILanguageMenu {

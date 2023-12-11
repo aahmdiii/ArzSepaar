@@ -66,6 +66,7 @@ function App () {
         onChangeSize={() => setIsMiniSidebar(!isMiniSidebar)}
         isTopScroll={true}
         logoutUrl={`${import.meta.env.VITE_AUTH}logout/`}
+        linkDoc={import.meta.env.VITE_SWAGGER}
       />
       <ZionMain marginX={'auto'} isMiniSidebar={isMiniSidebar}>
         <Container sx={{ maxWidth: 'unset !important' }}>

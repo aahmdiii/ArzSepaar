@@ -125,7 +125,7 @@ const AcceptPayment = () => {
                 >
                   Integrate Zion into your business manually using the
                 </Typography>
-                <Link to={'/'} style={{ textDecoration: 'unset' }}>
+                <Link to={import.meta.env.VITE_SWAGGER} target={'_blank'} style={{ textDecoration: 'unset' }}>
                   <Typography
                     variant={'smallMedium'}
                     sx={{ color: '#09BA69', opacity: 0.76 }}
@@ -159,7 +159,7 @@ const AcceptPayment = () => {
             </Stack>
           </Box>
           <Box>
-            <a href={import.meta.env.VITE_SWAGGER}>
+            <Link to={import.meta.env.VITE_SWAGGER} target={'_blank'}>
               <Button
                 sx={{
                   background: '#09BA69 !important',
@@ -170,7 +170,7 @@ const AcceptPayment = () => {
               >
                 API Documentation
               </Button>
-            </a>
+            </Link>
           </Box>
         </ListItemPayment>
       </List>

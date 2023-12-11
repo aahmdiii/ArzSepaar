@@ -6,12 +6,14 @@ import {UserShopContainer, WidgetIconContent} from './core/style/styled';
 import { useTranslation } from 'react-i18next';
 import ShopIcon from '@new-zion/assets/png/shop-icon.png';
 import OutLetIcon from '@new-zion/assets/png/api.png';
+import Link from '@mui/material/Link';
 
 export const UserShopSelect: FC<IUserShopSelect> = ({
   shopName,
   isShow,
   isMoreOne,
   isShopWidget,
+  linkDoc
 }) => {
   const { t } = useTranslation();
   return (
@@ -37,16 +39,18 @@ export const UserShopSelect: FC<IUserShopSelect> = ({
           <Typography variant="smallMediumBold" noWrap={true}>
             {shopName}
           </Typography>
-          <Typography color="success.400" variant="xxSmallMedium">
+          <Typography color="success.400" variant="xxSmallMedium" noWrap={true}>
             {t('sidebar.switchShop')}
           </Typography>
         </Box>
       ) : (
-        <Box display="flex" flexDirection="column">
-          <Typography variant="smallMediumBold" noWrap={true}>
-            API Documentation
-          </Typography>
-        </Box>
+        <Link color={'unset'} href={linkDoc} target={'_blank'} underline={'none'}>
+          <Box display="flex" flexDirection="column">
+            <Typography variant="smallMediumBold" noWrap={true}>
+              API Documentation
+            </Typography>
+          </Box>
+        </Link>
       )
       }
     </UserShopContainer>

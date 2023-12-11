@@ -27,6 +27,7 @@ export interface ISidebar {
   onChangeSize: (isMini: boolean) => void;
   isTopScroll?: boolean;
   logoutUrl: string;
+  linkDoc?:string
 }
 
 const Sidebar: FC<ISidebar> = ({
@@ -38,6 +39,7 @@ const Sidebar: FC<ISidebar> = ({
   onChangeSize,
   isTopScroll = false,
   logoutUrl,
+  linkDoc
 }) => {
   const history = useNavigate();
   const { t } = useTranslation();
@@ -111,8 +113,7 @@ const Sidebar: FC<ISidebar> = ({
               {!isMiniSidebar && <Divider/>}
               {isShowWidget && onActionWidget !== undefined && (
                 <Box
-                  paddingLeft={0}
-                  paddingRight={3}
+                  paddingX={3}
                   onClick={() => onActionWidget(false)}
                 >
                   <UserShopSelect
@@ -123,18 +124,20 @@ const Sidebar: FC<ISidebar> = ({
                   />
                 </Box>
               )}
-              <Box
-                paddingLeft={3}
-                paddingRight={3}
-                mb={2}
-              >
-                <UserShopSelect
-                  isShopWidget={false}
-                  shopName={shopName as string}
-                  isShow={isMiniSidebar}
-                  isMoreOne={true}
-                />
-              </Box>
+              <Link color={'unset'} href={linkDoc} target={'_blank'} underline={'none'}>
+                <Box
+                  paddingX={3}
+                  mb={2}
+                >
+                  <UserShopSelect
+                    isShopWidget={false}
+                    shopName={shopName as string}
+                    isShow={isMiniSidebar}
+                    isMoreOne={true}
+                    linkDoc={linkDoc}
+                  />
+                </Box>
+              </Link>
               <Divider/>
               <Box paddingLeft={3}>
                 <SidebarMenuItem menuItem={sidebarBottom} />
