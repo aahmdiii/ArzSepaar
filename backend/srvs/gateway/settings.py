@@ -305,7 +305,6 @@ API = {
         r"^[a-zA-Z0-9-]{1,20}$",
     ),
     "PAYMENT_EXPIRATION": env.int("PAYMENT_EXPIRATION", 1200),
-    "MAX_ESTIMATED_AMOUNT": env.int("MAX_ESTIMATED_AMOUNT", 1000),
 }
 
 AUTH = {

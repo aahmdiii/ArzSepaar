@@ -5,10 +5,6 @@ from rest_framework.exceptions import (
     APIException,
 )
 
-from backend.srvs.gateway.core.settings import (
-    MAX_ESTIMATED_AMOUNT,
-)
-
 
 class EmailExistsException(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
@@ -236,9 +232,3 @@ class SubscriptionInactiveError(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "Subscription is not active"
     default_code = "subscription_not_active"
-
-
-class AmountTooHigh(APIException):
-    status_code = status.HTTP_400_BAD_REQUEST
-    default_detail = f"amount should be less than {MAX_ESTIMATED_AMOUNT} dollars"
-    default_code = "amount_too_high"

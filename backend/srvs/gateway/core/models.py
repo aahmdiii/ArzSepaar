@@ -131,7 +131,6 @@ from backend.libs.livecoinwatch import (
 from backend.srvs.gateway.core.exceptions import (
     AlreadyApproved,
     AlreadyDisapproved,
-    AmountTooHigh,
     DelegateExists,
     DisabledCoin,
     Disapproved,
@@ -164,7 +163,6 @@ from backend.srvs.gateway.core.settings import (
     CRYPTO_MAX_DIGITS,
     LIVE_COIN_WATCH_API_KEY,
     LIVE_COIN_WATCH_API_URL,
-    MAX_ESTIMATED_AMOUNT,
     MAX_NUM_SHOPS,
     MIN_BANK_DEPOSIT_AMOUNT,
     MIN_CONVERTABLE_AMOUNT,
@@ -1709,12 +1707,6 @@ class Invoice(PreliminaryTransaction):
                 "'fixed_rate' can not be false when 'fee_paid_by_user' is true",
             )
 
-        estimated_value = (self.amount * self.currency.coin.price) / (
-            10 ** (self.currency.coin.decimals + PRICE_DECIMALS)
-        )
-        if estimated_value > MAX_ESTIMATED_AMOUNT:
-            raise AmountTooHigh
-
         super().save(*args, **kwargs)
 
     @property
@@ -1833,15 +1825,6 @@ class Subscription(PreliminaryTransaction):
     @property
     def existing_customers_count(self: Self) -> int:
         return self.customers.filter(is_deleted=False).count()
-
-    def save(self, *args, **kwargs):
-        estimated_value = (self.amount * self.currency.coin.price) / (
-            10 ** (self.currency.coin.decimals + PRICE_DECIMALS)
-        )
-        if estimated_value > MAX_ESTIMATED_AMOUNT:
-            raise AmountTooHigh
-
-        return super().save(*args, **kwargs)
 
 
 class MassWithdrawal(PreliminaryTransaction):
@@ -2646,12 +2629,6 @@ class Payment(TransactionRequest):
         return min_amount > self.amount
 
     def save(self: Self, *args, **kwargs):
-        estimated_value = (self.amount * self.currency.coin.price) / (
-            10 ** (self.currency.coin.decimals + PRICE_DECIMALS)
-        )
-        if estimated_value > MAX_ESTIMATED_AMOUNT:
-            raise AmountTooHigh
-
         if self._state.adding:
             currency: Currency = self.currency
 
