@@ -17,7 +17,6 @@ export interface IReferralTableRowDto {
   registrations_count: number;
   visited_count: number;
   default: boolean;
-
   [key: string]: string | number | boolean;
 }
 

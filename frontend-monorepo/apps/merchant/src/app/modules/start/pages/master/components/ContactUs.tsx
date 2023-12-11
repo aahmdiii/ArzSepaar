@@ -15,6 +15,7 @@ import { contactUs } from '@merchant/app/modules/start/core/service';
 import { useState } from 'react';
 import CircularProgress from '@mui/material/CircularProgress';
 import { toast } from 'react-toastify';
+import Link from '@mui/material/Link';
 
 const ContactUs = () => {
   const { mutate: postContactUs, isLoading } = useMutation(
@@ -111,12 +112,14 @@ const ContactUs = () => {
                       {item.icon}
                     </SvgIcon>
                   </IconContainer>
-                  <Typography
-                    variant={'smallMedium'}
-                    color={'primary.contrastText'}
-                  >
-                    {item.title}
-                  </Typography>
+                  <Link href={item.link} underline={'none'} target={'_blank'}>
+                    <Typography
+                      variant={'smallMedium'}
+                      color={'primary.contrastText'}
+                    >
+                      {item.title}
+                    </Typography>
+                  </Link>
                 </Box>
               </ListItem>
             ))}

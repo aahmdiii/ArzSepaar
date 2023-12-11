@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { ContainerBox, IconFooterBox } from './styled';
 import { footerICon } from './constant';
 import { IFooter } from './model';
+import Link from '@mui/material/Link';
 
 type FooterText = {
   footerText: IFooter[];
@@ -39,9 +40,11 @@ export const Footer: FC<FooterText> = ({ footerText }) => {
       </Box>
       <Box display="flex" gap={1} padding={'5px'} className={'socialNetwork'}>
         {footerICon.map((item, index) => (
-          <IconFooterBox display="flex" alignItems="center" key={index}>
-            {item.icon}
-          </IconFooterBox>
+          <Link href={item.link} target={'_blank'} underline={'none'}>
+            <IconFooterBox display="flex" alignItems="center" key={index}>
+              {item.icon}
+            </IconFooterBox>
+          </Link>
         ))}
       </Box>
     </ContainerBox>

@@ -18,7 +18,7 @@ export const NavItem: FC<INavItem> = ({path, icon, title}) => {
       to={path}
       disableRipple
       alignItems="center"
-      sx={{padding: '17px 0', '&:hover': {backgroundColor: 'transparent'}}}
+      sx={{padding: '13px 0', '&:hover': {backgroundColor: 'transparent'}}}
     >
       <StyledNavItemIcon>
         <SvgIcon>

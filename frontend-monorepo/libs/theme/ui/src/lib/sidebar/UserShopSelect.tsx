@@ -2,14 +2,16 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { FC } from 'react';
 import { IUserShopSelect } from './core/model/model';
-import { UserShopContainer } from './core/style/styled';
+import {UserShopContainer, WidgetIconContent} from './core/style/styled';
 import { useTranslation } from 'react-i18next';
 import ShopIcon from '@new-zion/assets/png/shop-icon.png';
+import OutLetIcon from '@new-zion/assets/png/api.png';
 
 export const UserShopSelect: FC<IUserShopSelect> = ({
   shopName,
   isShow,
   isMoreOne,
+  isShopWidget,
 }) => {
   const { t } = useTranslation();
   return (
@@ -18,20 +20,35 @@ export const UserShopSelect: FC<IUserShopSelect> = ({
       isMoreOne={isMoreOne}
       padding={1}
       borderRadius={2}
-      marginTop={8}
+      marginTop={2}
       gap={2}
     >
-      <Box border="1px solid" borderColor="secondary.600" borderRadius={1}>
-        <img src={ShopIcon} alt="" width={40} height={40} />
-      </Box>
-      <Box display="flex" flexDirection="column">
-        <Typography variant="smallMediumBold">
-          {shopName}
-        </Typography>
-        <Typography color="success.400" variant="xxSmallMedium">
-          {t('sidebar.switchShop')}
-        </Typography>
-      </Box>
+      <WidgetIconContent isShopWidget={isShopWidget}>
+        <img
+          src={isShopWidget ? ShopIcon : OutLetIcon}
+          alt=""
+          width={40}
+          height={40}
+          style={{ padding: isShopWidget ? '0px' : '5px' }}
+        />
+      </WidgetIconContent>
+      {isShopWidget ? (
+        <Box display="flex" flexDirection="column">
+          <Typography variant="smallMediumBold" noWrap={true}>
+            {shopName}
+          </Typography>
+          <Typography color="success.400" variant="xxSmallMedium">
+            {t('sidebar.switchShop')}
+          </Typography>
+        </Box>
+      ) : (
+        <Box display="flex" flexDirection="column">
+          <Typography variant="smallMediumBold" noWrap={true}>
+            API Documentation
+          </Typography>
+        </Box>
+      )
+      }
     </UserShopContainer>
   );
 };

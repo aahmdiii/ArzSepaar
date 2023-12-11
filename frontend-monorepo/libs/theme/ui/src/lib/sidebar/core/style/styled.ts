@@ -4,7 +4,7 @@ import Box from '@mui/material/Box';
 import {ZionColor} from '@mui/material/styles/createPalette';
 import Button from '@mui/material/Button';
 import MenuItem from '@mui/material/MenuItem/MenuItem';
-import {IBoxSidebarLogo, StyledPropsSidebarContent, StylePropsUserShop} from '../model/model';
+import {IBoxSidebarLogo, StyledPropsSidebarContent, StyledPropsWidgetShop, StylePropsUserShop} from '../model/model';
 
 export const StyledNavItemIcon = styled(ListItemIcon)({
   minWidth: 40,
@@ -59,6 +59,15 @@ export const SidebarContent = styled(Box, {
     left: isOpenSidebar ? '0' : '-100%',
   },
 }));
+export const WidgetIconContent = styled(Box, {
+  shouldForwardProp: (prop) =>
+    prop !== 'isShopWidget',
+})<StyledPropsWidgetShop>(({ theme, isShopWidget }) => ({
+  border: '1px solid',
+  borderColor: (theme.palette.secondary as ZionColor)[600],
+  borderRadius: '8px',
+  backgroundColor: isShopWidget ? 'white' : '#454748',
+}));
 
 
 export const ButtonLanguage = styled(Button)(({ theme }) => ({
@@ -80,28 +89,17 @@ export const LanguageItem = styled(MenuItem)(({ theme }) => ({
 export const ScrollbarStyle = styled(Box, {
   shouldForwardProp: (prop) =>
     prop !== 'isTopScroll'
-})<IBoxSidebarLogo>(({ theme, isTopScroll }) => ({
-  maxHeight: isTopScroll ? '440px' : '100%',
-  overflowX: 'hidden',
+})<IBoxSidebarLogo>(() => ({
   paddingRight: 0,
   paddingTop: 0,
-  '&::-webkit-scrollbar': {
-    width: '2px',
-  },
-  '&::-webkit-scrollbar-thumb': {
-    backgroundColor: theme.palette.primary.main,
-    borderRadius: '8px',
-  },
 }));
 
 export const LogoSidebar = styled(Box, {
   shouldForwardProp: (prop) =>
     prop !== 'isTopScroll'
 })<IBoxSidebarLogo>(({theme, isTopScroll}) => ({
-  position: isTopScroll ? 'absolute' : 'unset',
   backgroundColor: (theme.palette.secondary as ZionColor)['300'],
   zIndex: 99,
-  width:'100%',
-  paddingTop: 20,
+  paddingTop: 0,
   left: 18
 }));

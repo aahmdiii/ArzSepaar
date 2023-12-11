@@ -36,6 +36,7 @@ const ReferralLink: FC = () => {
       page: 0,
       registrations_count: 0,
       visited_count: 0,
+      default: false
     });
   const {
     mutate: getReferral,

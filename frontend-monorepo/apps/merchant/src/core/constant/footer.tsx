@@ -24,14 +24,18 @@ export const footerText = [
 export const footerICon = [
   {
     icon: <IconFacebook />,
+    link: ''
   },
   {
     icon: <IconTwitter />,
+    link: ''
   },
   {
     icon: <IconYoutube />,
+    link: ''
   },
   {
     icon: <IconTelegram />,
+    link: 'https://t.me/ZionTechSupportBot'
   },
 ];

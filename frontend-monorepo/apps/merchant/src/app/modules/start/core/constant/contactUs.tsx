@@ -6,13 +6,16 @@ export const contactsList = [
   {
     title: 'Telegram',
     icon: <TelegramIcon />,
+    link: 'https://t.me/ZionTechSupportBot'
   },
   {
     title: 'Whatsapp',
     icon: <WhatsAppIcon />,
+    link: ''
   },
   {
     title: 'support@zion.ae',
     icon: <EmailIcon />,
+    link: ''
   },
 ];

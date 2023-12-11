@@ -21,7 +21,8 @@ export interface ILanguageSelect {
 export interface IUserShopSelect {
   shopName: string,
   isShow: boolean,
-  isMoreOne: boolean
+  isMoreOne: boolean,
+  isShopWidget: boolean
 }
 
 export interface ILanguageMenu {
@@ -31,6 +32,9 @@ export interface ILanguageMenu {
 export interface StyledPropsSidebarContent extends BoxProps {
   isMiniSidebar: boolean;
   isOpenSidebar: boolean;
+}
+export interface StyledPropsWidgetShop extends BoxProps {
+  isShopWidget: boolean
 }
 
 export interface IBoxSidebarLogo extends BoxProps {

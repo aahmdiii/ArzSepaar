@@ -1,14 +1,14 @@
-import Divider from '@mui/material/Divider';
-import {ButtonLanguage, LanguageItem} from './core/style/styled';
+import {LanguageItem} from './core/style/styled';
 import SvgIcon from '@mui/material/SvgIcon';
 // @ts-ignore
-import LanguageIcon from '@new-zion/assets/svg/language.svg';
+import LanguageIcon from '@new-zion/assets/svg/translate.svg';
 import Menu from '@mui/material/Menu';
 import Typography from '@mui/material/Typography';
 import React, {FC, useState} from 'react';
 import {ILanguageMenu} from './core/model/model';
 import Box from '@mui/material/Box';
 import {language} from './core/constant';
+import ListItemText from '@mui/material/ListItemText';
 
 export const LanguageMenu: FC<ILanguageMenu> = ({miniSidebar}) => {
   const [openMenuLang, setOpenMenuLang] = useState<null | HTMLElement>(null);
@@ -26,7 +26,6 @@ export const LanguageMenu: FC<ILanguageMenu> = ({miniSidebar}) => {
   };
   return (
     <Box>
-      <Divider/>
       {miniSidebar ? (
         <SvgIcon
           onClick={openListLanguage}
@@ -35,7 +34,26 @@ export const LanguageMenu: FC<ILanguageMenu> = ({miniSidebar}) => {
           <LanguageIcon/>
         </SvgIcon>
       ) : (
-        <ButtonLanguage onClick={openListLanguage}>English</ButtonLanguage>
+        <Box
+          onClick={openListLanguage}
+          paddingLeft={3}
+          mt={2}
+          gap={1}
+          display={'flex'}
+          alignItems={'center'}
+          sx={{ cursor: 'pointer' }}
+        >
+          <SvgIcon>
+            <LanguageIcon/>
+          </SvgIcon>
+          <ListItemText
+            disableTypography
+          >
+            <Typography variant="largeMedium">
+              English
+            </Typography>
+          </ListItemText>
+        </Box>
       )}
       <Menu
         anchorEl={openMenuLang}
