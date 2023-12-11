@@ -20,6 +20,7 @@ from rest_framework.filters import (
     OrderingFilter,
 )
 from rest_framework.mixins import (
+    ListModelMixin,
     UpdateModelMixin,
 )
 from rest_framework.permissions import (
@@ -35,6 +36,7 @@ from rest_framework.status import (
     HTTP_200_OK,
 )
 from rest_framework.viewsets import (
+    GenericViewSet,
     ModelViewSet,
     ReadOnlyModelViewSet,
 )
@@ -50,10 +52,13 @@ from backend.srvs.gateway.core.exceptions import (
 from backend.srvs.gateway.core.models import (
     Conversion,
     Currency,
+    DailyTotalDepositStatsViewTable,
+    DailyTotalNetworkStatsViewTable,
     DonationLink,
     Hook,
     Invoice,
     Member,
+    MonthlyTotalBalanceViewTable,
     Network,
     Payment,
     PosLink,
@@ -105,6 +110,11 @@ from backend.srvs.gateway.support.serializers import (
     ShopTokenSerializer,
     ShopWalletSerializer,
     SubscriptionSerializer,
+    TotalBalanceStatsSerializer,
+    TotalCurrencyDepositStatsSerializer,
+    TotalDepositStatsSerializer,
+    TotalNetworkStatsSerializer,
+    TotalPreliminaryDepositStatsSerializer,
     TransactionSerializer,
     UserSerializer,
     WalletSerializer,
@@ -985,5 +995,79 @@ class WalletViewSet(ReadOnlyModelViewSet):
         "memo": ["icontains"],
         "network__name": ["icontains"],
         "read_at": ["gt", "lt"],
+    }
+    ordering_fields = ["created_at"]
+
+
+class DailyTotalDepositStatsViewSet(ListModelMixin, GenericViewSet):
+    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+    throttle_scope = "support"
+    queryset = DailyTotalDepositStatsViewTable.objects.all()
+    serializer_class = TotalDepositStatsSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "created_at": ["gt", "lt"],
+    }
+    ordering_fields = ["created_at"]
+
+    def list(self: Self, request: Request, **kwargs) -> Response:
+        filtered_qs: QuerySet = self.filter_queryset(self.get_queryset())
+
+        currency_shares = DailyTotalDepositStatsViewTable.currencies_shares(
+            filtered_qs,
+        )
+        currency_shares_serializer = TotalCurrencyDepositStatsSerializer(
+            currency_shares,
+            many=True,
+        )
+
+        preliminary_shares = DailyTotalDepositStatsViewTable.preliminaries_shares(
+            filtered_qs,
+        )
+
+        preliminary_shares_serializer = TotalPreliminaryDepositStatsSerializer(
+            preliminary_shares,
+            many=True,
+        )
+
+        result = {
+            "currency_shares": currency_shares_serializer.data,
+            "preliminary_shares": preliminary_shares_serializer.data,
+        }
+
+        return Response(result)
+
+
+class DailyTotalNetworkStatsViewSet(ListModelMixin, GenericViewSet):
+    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+    throttle_scope = "support"
+    queryset = DailyTotalNetworkStatsViewTable.objects.all()
+    serializer_class = TotalNetworkStatsSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "created_at": ["gt", "lt"],
+    }
+    ordering_fields = ["created_at"]
+
+    def list(self: Self, request: Request, **kwargs) -> Response:
+        filtered_qs: QuerySet = self.filter_queryset(self.get_queryset())
+        network_shares = DailyTotalNetworkStatsViewTable.network_shares(filtered_qs)
+        network_shares = self.paginate_queryset(network_shares)
+
+        result_serializer = TotalNetworkStatsSerializer(
+            network_shares,
+            many=True,
+        )
+        return self.get_paginated_response(result_serializer.data)
+
+
+class MonthlyTotalBalanceStatsViewSet(ListModelMixin, GenericViewSet):
+    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+    throttle_scope = "support"
+    queryset = MonthlyTotalBalanceViewTable.objects.all()
+    serializer_class = TotalBalanceStatsSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "created_at": ["gt", "lt"],
     }
     ordering_fields = ["created_at"]

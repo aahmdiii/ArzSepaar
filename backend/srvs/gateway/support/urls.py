@@ -11,9 +11,12 @@ from backend.srvs.gateway import (
 from backend.srvs.gateway.support.views import (
     ConversionViewSet,
     CurrencyViewSet,
+    DailyTotalDepositStatsViewSet,
+    DailyTotalNetworkStatsViewSet,
     DonationLinkViewSet,
     HookViewSet,
     InvoiceViewSet,
+    MonthlyTotalBalanceStatsViewSet,
     NetworkViewSet,
     PaymentViewSet,
     PosLinkViewSet,
@@ -116,6 +119,21 @@ support_router.register(
     r"wallets",
     WalletViewSet,
     basename="support_wallets",
+)
+support_router.register(
+    r"daily-deposit-stats",
+    DailyTotalDepositStatsViewSet,
+    basename="support_daily_deposit_stats",
+)
+support_router.register(
+    r"daily-network-stats",
+    DailyTotalNetworkStatsViewSet,
+    basename="support_daily_network_stats",
+)
+support_router.register(
+    r"monthly-balance-stats",
+    MonthlyTotalBalanceStatsViewSet,
+    basename="support_monthly_balance_stats",
 )
 
 support_shop_router = routers.NestedSimpleRouter(

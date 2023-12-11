@@ -49,6 +49,7 @@ from django.db.models import (
     RESTRICT,
     BigIntegerField,
     BooleanField,
+    Case,
     CharField,
     Count,
     DateField,
@@ -75,6 +76,7 @@ from django.db.models import (
     URLField,
     UUIDField,
     Value,
+    When,
 )
 from django.db.models.expressions import (
     CombinedExpression,
@@ -2109,6 +2111,20 @@ class TransactionRequest(BaseAbstractModel):
     def mock(self: Self) -> bool:
         return self.preliminary_transaction.shop.mock
 
+    @classmethod
+    def estimated_commission_calculator(cls) -> CombinedExpression:
+        estimated_value = (F("commission") * F("currency__coin__price")) / (
+            10 ** (F("currency__coin__decimals") + PRICE_DECIMALS)
+        )
+        return estimated_value
+
+    @classmethod
+    def estimated_fee_calculator(cls) -> CombinedExpression:
+        estimated_value = (F("fee") * F("currency__coin__price")) / (
+            10 ** (F("currency__coin__decimals") + PRICE_DECIMALS)
+        )
+        return estimated_value
+
 
 class Wallet(BaseAbstractModel):
     private_key: TextField = TextField(max_length=512)
@@ -3777,6 +3793,50 @@ class InternalTransaction(BaseAbstractModel):
         )
         return estimated_value
 
+    @classmethod
+    def annotate_preliminary_type(cls) -> Case:
+        return Case(
+            When(
+                transaction_request__preliminary_transaction__invoice__isnull=False,
+                then=Value("INVOICE"),
+            ),
+            When(
+                transaction_request__preliminary_transaction__donationlink__isnull=False,
+                then=Value("DONATION"),
+            ),
+            When(
+                transaction_request__preliminary_transaction__subscription__isnull=False,
+                then=Value("SUBSCRIPTION"),
+            ),
+            When(
+                transaction_request__preliminary_transaction__poslink__isnull=False,
+                then=Value("POST"),
+            ),
+            When(
+                transaction_request__preliminary_transaction__masswithdrawal__isnull=False,
+                then=Value("MASSWITHDRAWAL"),
+            ),
+            default=Value("DIRECT")
+        )
+
+    @classmethod
+    def annotate_transaction_request_type(cls) -> Case:
+        return Case(
+            When(
+                transaction_request__payment__isnull=False,
+                then=Value("PAYMENT"),
+            ),
+            When(
+                transaction_request__conversion__isnull=False,
+                then=Value("CONVERSION"),
+            ),
+            When(
+                transaction_request__withdrawal__isnull=False,
+                then=Value("WITHDRAWAL"),
+            ),
+            default=Value("INVALID")
+        )
+
     @staticmethod
     def add_deposit(
         amount: int,
@@ -4240,6 +4300,223 @@ class AffiliateReferralViewTable(ViewTable):
             connection.cursor()
             .mogrify(
                 *result.query.sql_with_params(),
+            )
+            .decode()
+        )
+
+
+class DailyTotalDepositStatsViewTable(ViewTable):
+    created_at: DateTimeField[datetime] = DateTimeField(primary_key=True)
+    currency_name: CharField[str] = CharField()
+    preliminary: CharField[str] = CharField()
+    value: DecimalField[int] = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+    )
+
+    @classmethod
+    def get_query(cls):
+        internal_txs: QuerySet[
+            InternalTransaction
+        ] = InternalTransaction.objects.filter(
+            type=InternalTransaction.Type.Deposit,
+            transaction_request__payment__isnull=False,
+            transaction_request__preliminary_transaction__shop__mock=False,
+        )
+
+        internal_txs = (
+            internal_txs.annotate(
+                date=Trunc("created_at", "day"),
+                estimated_value=InternalTransaction.estimated_value_calculator(),
+                currency_name=F("currency__name"),
+                preliminary=InternalTransaction.annotate_preliminary_type(),
+            )
+            .values(
+                "currency_name",
+                "preliminary",
+            )
+            .annotate(
+                value=Sum("estimated_value"),
+                created_at=F("date"),
+            )
+            .order_by("-created_at")
+        )
+
+        return (
+            connection.cursor()
+            .mogrify(
+                *internal_txs.query.sql_with_params(),
+            )
+            .decode()
+        )
+
+    @staticmethod
+    def currencies_shares(queryset: QuerySet) -> QuerySet:
+        result = queryset.values(
+            "currency_name",
+        ).annotate(
+            value=Sum("value", output_field=DecimalField()),
+        )
+
+        invoices_total = result.aggregate(total_value=Sum("value"))
+        total = invoices_total.get("total_value", 0)
+
+        result = result.annotate(
+            percentage=(
+                (F("value") * Value(99.99, output_field=DecimalField()))
+                / Value(total, output_field=DecimalField())
+            ),
+        )
+
+        result = result.order_by("-percentage")
+
+        return result
+
+    @staticmethod
+    def preliminaries_shares(queryset: QuerySet) -> QuerySet:
+        result = queryset.values(
+            "preliminary",
+        ).annotate(
+            value=Sum("value", output_field=DecimalField()),
+        )
+
+        invoices_total = result.aggregate(total_value=Sum("value"))
+        total = invoices_total.get("total_value", 0)
+
+        result = result.annotate(
+            percentage=(
+                (F("value") * Value(99.99, output_field=DecimalField()))
+                / Value(total, output_field=DecimalField())
+            ),
+        )
+
+        result = result.order_by("-percentage")
+
+        return result
+
+
+class DailyTotalNetworkStatsViewTable(ViewTable):
+    created_at: DateTimeField[datetime] = DateTimeField(primary_key=True)
+    network_name: CharField[str] = CharField()
+    fee: DecimalField[int] = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+    )
+    commission: DecimalField[int] = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+    )
+
+    @classmethod
+    def get_query(cls):
+        transaction_requests: QuerySet[
+            TransactionRequest
+        ] = TransactionRequest.objects.filter(
+            confirmed_at__isnull=False,
+            preliminary_transaction__shop__mock=False,
+        )
+
+        transaction_requests = (
+            transaction_requests.annotate(
+                date=Trunc("created_at", "day"),
+                estimated_fee=TransactionRequest.estimated_fee_calculator(),
+                estimated_commission=(
+                    TransactionRequest.estimated_commission_calculator()
+                ),
+                network_name=F("currency__network__name"),
+            )
+            .values(
+                "network_name",
+            )
+            .annotate(
+                fee=Sum("estimated_fee"),
+                commission=Sum("estimated_commission"),
+                created_at=F("date"),
+            )
+            .order_by("-created_at")
+        )
+
+        return (
+            connection.cursor()
+            .mogrify(
+                *transaction_requests.query.sql_with_params(),
+            )
+            .decode()
+        )
+
+    @staticmethod
+    def network_shares(queryset: QuerySet) -> QuerySet:
+        result = queryset.values(
+            "network_name",
+        ).annotate(
+            fee=Sum("fee", output_field=DecimalField()),
+            commission=Sum("commission", output_field=DecimalField()),
+        )
+
+        total_fee = result.aggregate(total=Sum("fee"))
+        total = total_fee.get("total", 0)
+
+        result = result.annotate(
+            fee_percentage=(
+                (F("fee") * Value(99.99, output_field=DecimalField()))
+                / Value(total, output_field=DecimalField())
+            ),
+        )
+
+        result = result.order_by("-fee_percentage")
+
+        return result
+
+
+class MonthlyTotalBalanceViewTable(ViewTable):
+    created_at: DateTimeField[datetime] = DateTimeField(primary_key=True)
+    transaction_request_type: CharField[str] = CharField()
+    value: DecimalField[int] = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=PRICE_DECIMALS,
+    )
+
+    @classmethod
+    def get_query(cls):
+        internal_txs: QuerySet[
+            InternalTransaction
+        ] = InternalTransaction.objects.filter(
+            Q(transaction_request__preliminary_transaction__shop__mock=False)
+            &
+            Q(type__in=(
+                InternalTransaction.Type.Deposit,
+                InternalTransaction.Type.Withdraw,
+            ))
+            &
+            (
+                Q(transaction_request__payment__isnull=False)
+                |
+                Q(transaction_request__withdrawal__isnull=False)
+            ),
+        )
+
+        internal_txs = (
+            internal_txs.annotate(
+                date=Trunc("created_at", "month"),
+                estimated_value=InternalTransaction.estimated_value_calculator(),
+                transaction_request_type=(
+                    InternalTransaction.annotate_transaction_request_type()
+                ),
+            )
+            .values(
+                "transaction_request_type",
+            )
+            .annotate(
+                value=Sum("estimated_value"),
+                created_at=F("date"),
+            )
+            .order_by("-created_at")
+        )
+
+        return (
+            connection.cursor()
+            .mogrify(
+                *internal_txs.query.sql_with_params(),
             )
             .decode()
         )

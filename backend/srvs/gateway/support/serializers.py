@@ -112,6 +112,12 @@ class ShopSerializer(BaseSerializer):
         read_only=True,
     )
     owner_email: CharField = CharField(source="owner.email", read_only=True)
+    balance = DecimalField(
+        source="estimated_balance.balance",
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=2,
+        read_only=True,
+    )
     mock: BooleanField = BooleanField(read_only=True)
 
     class Meta:
@@ -127,6 +133,7 @@ class ShopSerializer(BaseSerializer):
             "overpaid_threshold",
             "auto_convert_currency",
             "auto_convert",
+            "balance",
             "mock",
         ]
 
@@ -736,3 +743,57 @@ class WalletSerializer(BaseSerializer):
             "network",
             "read_at",
         ]
+
+
+class TotalCurrencyDepositStatsSerializer(Serializer):
+    currency: CharField = CharField(source="currency_name")
+    percentage: DecimalField = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=2,
+    )
+    value: DecimalField = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=2,
+    )
+
+
+class TotalPreliminaryDepositStatsSerializer(Serializer):
+    preliminary: CharField = CharField()
+    percentage: DecimalField = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=2,
+    )
+    value: DecimalField = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=2,
+    )
+
+
+class TotalDepositStatsSerializer(Serializer):
+    currency_shares = TotalCurrencyDepositStatsSerializer(many=True)
+    preliminary_shares = TotalPreliminaryDepositStatsSerializer(many=True)
+
+
+class TotalNetworkStatsSerializer(Serializer):
+    network: CharField = CharField(source="network_name")
+    fee = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=2,
+    )
+    fee_percentage = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=2,
+    )
+    commission = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=2,
+    )
+
+
+class TotalBalanceStatsSerializer(Serializer):
+    created_at: DateTimeField = DateTimeField()
+    transaction_request_type: CharField = CharField()
+    value: DecimalField = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=2,
+    )
