@@ -6,7 +6,7 @@ export interface ISuccessAlert {
 }
 
 export const SuccessAlert: FC<ISuccessAlert> = ({ children }) => {
-  return <Typography color="success.400">{children}</Typography>;
+  return <Typography color="success.main">{children}</Typography>;
 };
 
 SuccessAlert.displayName = 'SuccessAlert';

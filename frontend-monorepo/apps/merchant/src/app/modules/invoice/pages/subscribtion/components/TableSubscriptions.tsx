@@ -89,7 +89,7 @@ const TableSubscriptions: FC<SubscriptionsProps> = ({
             </TableCell>
             <TableCell align="center">
               {row.active ? (
-                <Typography variant="xxSmallMedium" color="#84cc16">
+                <Typography variant="xxSmallMedium" color="success.main">
                   Active
                 </Typography>
               ) : (

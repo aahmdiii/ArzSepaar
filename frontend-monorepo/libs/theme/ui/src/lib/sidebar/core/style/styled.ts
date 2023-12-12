@@ -51,6 +51,13 @@ export const SidebarContent = styled(Box, {
   backgroundColor: (theme.palette.secondary as ZionColor)['300'],
   transition: '0.5s all ease-in-out',
   zIndex: 99,
+  '&::-webkit-scrollbar': {
+    width: '2px',
+  },
+  '&::-webkit-scrollbar-thumb': {
+    backgroundColor: theme.palette.primary.main,
+    borderRadius: '8px',
+  },
   [theme.breakpoints.up('md')]: {
     width: isMiniSidebar ? 61 : 320,
     left: '0 !important',

@@ -47,7 +47,7 @@ const HeaderSection: FC<IHeaderSection> = ({
           </Typography>
         </Box>
         <Box mt={2}>
-          <Typography variant="xLarge" color="success.400">
+          <Typography variant="xLarge" color="success.main">
             {userName != undefined ? userName : <Skeleton />}
           </Typography>
         </Box>

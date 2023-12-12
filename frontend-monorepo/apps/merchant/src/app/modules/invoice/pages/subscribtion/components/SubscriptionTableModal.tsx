@@ -31,7 +31,7 @@ const SubscriptionTableModal: FC<ListProps> = ({ subscriptionList }) => {
           </TableCell>
           <TableCell align="center" sx={{ padding: '10px !important' }}>
             {row.active ? (
-              <Typography variant="xxSmallMedium" color="#84cc16">
+              <Typography variant="xxSmallMedium" color="success.main">
                 Active
               </Typography>
             ) : (

@@ -56,7 +56,7 @@ const Donation = () => {
                 <Typography
                   variant={'smallMedium'}
                   component={'span'}
-                  color={'success.400'}
+                  color={'success.main'}
                   ml={'5px'}
                 >
                   read this article.

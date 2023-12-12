@@ -32,7 +32,7 @@ const WidgetSelectShop:FC<IWidgetSelectShop> = ({ shopInfo, isDefault, setDefaul
           <Typography variant="smallMediumBold">
             {shopInfo.name}
           </Typography>
-          <Typography color={ isDefault ? 'grey' : 'success.400' } variant="xxSmallMedium">
+          <Typography color={ isDefault ? 'grey' : 'success.main' } variant="xxSmallMedium">
             {isDefault ? 'Current Shop' : 'Choose'}
           </Typography>
         </Box>

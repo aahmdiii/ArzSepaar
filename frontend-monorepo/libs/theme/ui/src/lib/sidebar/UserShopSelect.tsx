@@ -39,7 +39,7 @@ export const UserShopSelect: FC<IUserShopSelect> = ({
           <Typography variant="smallMediumBold" noWrap={true}>
             {shopName}
           </Typography>
-          <Typography color="success.400" variant="xxSmallMedium" noWrap={true}>
+          <Typography color="success.main" variant="xxSmallMedium" noWrap={true}>
             {t('sidebar.switchShop')}
           </Typography>
         </Box>

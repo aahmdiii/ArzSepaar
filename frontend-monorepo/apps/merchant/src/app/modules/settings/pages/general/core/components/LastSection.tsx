@@ -57,7 +57,7 @@ const LastSection: FC<ILastSection> = ({
             sx={{ cursor: 'pointer' }}
             onClick={() => copyToClipboard(shopId)}
           >
-            <Typography variant="xLarge" color="success.400">
+            <Typography variant="xLarge" color="success.main">
               {shopId != undefined ? shopId : <Skeleton />}
             </Typography>
             <SvgIcon sx={{ width: '20px', opacity: '0.6' }}>
@@ -73,7 +73,7 @@ const LastSection: FC<ILastSection> = ({
             sx={{ cursor: 'pointer' }}
             onClick={() => copyToClipboard(hmac_secret ? hmac_secret : '')}
           >
-            <Typography variant="xLarge" color="success.400">
+            <Typography variant="xLarge" color="success.main">
               {hmac_secret == null ? 'Not Found' : hmac_secret}
             </Typography>
             <SvgIcon sx={{ width: '20px', opacity: '0.6' }}>

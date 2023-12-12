@@ -45,7 +45,7 @@ const Stepper: FC<Props> = ({ status,onComplete }) => {
         <>
           <StepWithIcon>
             <CircleRoundIcon />
-            <Typography variant={'smallMedium'} color={'success.400'}>
+            <Typography variant={'smallMedium'} color={'success.main'}>
               {paymentStatus[0]}
             </Typography>
           </StepWithIcon>
@@ -76,7 +76,7 @@ const Stepper: FC<Props> = ({ status,onComplete }) => {
       return paymentStatus.map((item, index) => (
         <StepWithIcon key={index}>
           <CircleRoundIcon />
-          <Typography variant={'smallMedium'} color={'success.400'}>
+          <Typography variant={'smallMedium'} color={'success.main'}>
             {item}
           </Typography>
         </StepWithIcon>

@@ -256,10 +256,10 @@ export const headerListMassWithdrawal: IHeaderCell[] = [
 ];
 
 export const colorStatus: IColorStatus = {
-  accepting: '#84cc16',
-  success: '#84cc16',
-  completed: '#84cc16',
-  finished: '#84cc16',
+  accepting: '#09BA69',
+  success: '#09BA69',
+  completed: '#09BA69',
+  finished: '#09BA69',
   approving: '#FBC132',
   active: '#ff2121',
   expired: '#ff2121',

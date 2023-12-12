@@ -1,6 +1,6 @@
 const colors = {
   primary: {
-    main: '#65B567',
+    main: '#09BA69',
     light: '#475569',
     dark: '#0F172A',
     contrastText: '#1E293B',
@@ -32,12 +32,12 @@ const colors = {
     800: '#5A606D',
   },
   success: {
-    main: '#39873B',
+    main: '#09BA69',
     50: '#C9EECA',
     100: '#D9F99D',
     200: '#84CC16',
     300: '#65A30D',
-    400: '#65B567',
+    400: '#09ba69',
     500: '#4caf50',
     600: '#65b5677f',
     800: '#04BA69',

@@ -32,7 +32,7 @@ const ActionsTable: FC<IList> = ({list}) => {
         size="small"
         onClick={handleClick}
       >
-        <Typography variant="largeBold">
+        <Typography variant="largeBold" color='success.main'>
           ...
         </Typography>
       </Button>
