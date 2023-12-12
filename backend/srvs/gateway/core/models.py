@@ -131,6 +131,7 @@ from backend.libs.livecoinwatch import (
 from backend.srvs.gateway.core.exceptions import (
     AlreadyApproved,
     AlreadyDisapproved,
+    AmountTooHigh,
     DelegateExists,
     DisabledCoin,
     Disapproved,
@@ -163,6 +164,7 @@ from backend.srvs.gateway.core.settings import (
     CRYPTO_MAX_DIGITS,
     LIVE_COIN_WATCH_API_KEY,
     LIVE_COIN_WATCH_API_URL,
+    MAX_ESTIMATED_AMOUNT,
     MAX_NUM_SHOPS,
     MIN_BANK_DEPOSIT_AMOUNT,
     MIN_CONVERTABLE_AMOUNT,
@@ -1707,6 +1709,12 @@ class Invoice(PreliminaryTransaction):
                 "'fixed_rate' can not be false when 'fee_paid_by_user' is true",
             )
 
+        estimated_value = (self.amount * self.currency.coin.price) / (
+            10 ** (self.currency.coin.decimals + PRICE_DECIMALS)
+        )
+        if estimated_value > MAX_ESTIMATED_AMOUNT:
+            raise AmountTooHigh
+
         super().save(*args, **kwargs)
 
     @property
@@ -1825,6 +1833,15 @@ class Subscription(PreliminaryTransaction):
     @property
     def existing_customers_count(self: Self) -> int:
         return self.customers.filter(is_deleted=False).count()
+
+    def save(self, *args, **kwargs):
+        estimated_value = (self.amount * self.currency.coin.price) / (
+            10 ** (self.currency.coin.decimals + PRICE_DECIMALS)
+        )
+        if estimated_value > MAX_ESTIMATED_AMOUNT:
+            raise AmountTooHigh
+
+        return super().save(*args, **kwargs)
 
 
 class MassWithdrawal(PreliminaryTransaction):
@@ -2757,6 +2774,12 @@ class Payment(TransactionRequest):
                     f"Minimum accepted amount for this currency is "
                     f"({MIN_CONVERTABLE_AMOUNT:.2f} USD)",
                 )
+
+            estimated_value = (self.amount * self.currency.coin.price) / (
+                10 ** (self.currency.coin.decimals + PRICE_DECIMALS)
+            )
+            if estimated_value > MAX_ESTIMATED_AMOUNT:
+                raise AmountTooHigh
 
             self.wallet = currency.network.get_wallet()
 
@@ -3793,7 +3816,7 @@ class InternalTransaction(BaseAbstractModel):
                 transaction_request__preliminary_transaction__masswithdrawal__isnull=False,
                 then=Value("MASSWITHDRAWAL"),
             ),
-            default=Value("DIRECT")
+            default=Value("DIRECT"),
         )
 
     @classmethod
@@ -3811,7 +3834,7 @@ class InternalTransaction(BaseAbstractModel):
                 transaction_request__withdrawal__isnull=False,
                 then=Value("WITHDRAWAL"),
             ),
-            default=Value("INVALID")
+            default=Value("INVALID"),
         )
 
     @staticmethod
@@ -4459,16 +4482,15 @@ class MonthlyTotalBalanceViewTable(ViewTable):
             InternalTransaction
         ] = InternalTransaction.objects.filter(
             Q(transaction_request__preliminary_transaction__shop__mock=False)
-            &
-            Q(type__in=(
-                InternalTransaction.Type.Deposit,
-                InternalTransaction.Type.Withdraw,
-            ))
-            &
-            (
+            & Q(
+                type__in=(
+                    InternalTransaction.Type.Deposit,
+                    InternalTransaction.Type.Withdraw,
+                ),
+            )
+            & (
                 Q(transaction_request__payment__isnull=False)
-                |
-                Q(transaction_request__withdrawal__isnull=False)
+                | Q(transaction_request__withdrawal__isnull=False)
             ),
         )
 

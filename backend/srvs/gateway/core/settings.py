@@ -44,3 +44,4 @@ CHECKOUT_SUBSCRIPTION_URL = settings.API.get(
     "https://checkout.zion.ae/subscriptions/",
 )
 REGEX_VALIDATOR_STRING = settings.API.get("REGEX_VALIDATOR_STRING")
+MAX_ESTIMATED_AMOUNT = settings.API.get("MAX_ESTIMATED_AMOUNT")
