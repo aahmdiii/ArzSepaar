@@ -1,16 +1,16 @@
-import {FC} from 'react';
+import { FC } from 'react';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import {useTheme} from '@mui/material/styles';
-import {TableRowsLoader, TableList} from '@new-zion/theme-ui';
-import {headerTableCommission} from '../../../core/constant';
-import {ICurrenciesData} from '../../../core/model';
+import { useTheme } from '@mui/material/styles';
+import { TableRowsLoader, TableList } from '@new-zion/theme-ui';
+import { headerTableCommission } from '../../../core/constant';
+import { ICurrenciesData } from '../../../core/model';
 
 type CurrenciesList = {
-  list?: ICurrenciesData[]
+  list?: ICurrenciesData[];
 };
-const TableCommission: FC<CurrenciesList> = ({list}) => {
+const TableCommission: FC<CurrenciesList> = ({ list }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const validateString = (text: string | undefined) => {
@@ -22,7 +22,7 @@ const TableCommission: FC<CurrenciesList> = ({list}) => {
   const dataTableLabel = () => {
     return headerTableCommission;
   };
-
+  console.log(list);
   return (
     <TableList headerCells={dataTableLabel()}>
       {list ? (
@@ -43,12 +43,12 @@ const TableCommission: FC<CurrenciesList> = ({list}) => {
           </TableRow>
         ))
       ) : isMobile ? (
-        <TableRowsLoader rowsNum={10} column={3}/>
+        <TableRowsLoader rowsNum={10} column={3} />
       ) : (
-        <TableRowsLoader rowsNum={10} column={3}/>
+        <TableRowsLoader rowsNum={10} column={4} />
       )}
     </TableList>
   );
-}
+};
 
 export default TableCommission;

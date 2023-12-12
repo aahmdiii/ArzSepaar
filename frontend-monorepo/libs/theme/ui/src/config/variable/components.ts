@@ -179,7 +179,7 @@ const components = (theme: Theme) => {
         {
           props: { variant: 'text' },
           style: {
-            color: colors.success['500'],
+            color: colors.success['main'],
             padding: 0,
           },
         },

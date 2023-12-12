@@ -72,7 +72,7 @@ const Details = () => {
         onSuccess: ({ data }) => {
           const listCommission: ICurrenciesData[] = data?.results.map(
             (item: any) => ({
-              currency_name: item.name,
+              currency_name: item.currency_name,
               fee_paid_by_user: item.fee_paid_by_user,
               commission_paid_by_user: item.commission_paid_by_user,
               auto_convert: item.auto_convert,
