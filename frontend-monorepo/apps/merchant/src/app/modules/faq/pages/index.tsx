@@ -5,7 +5,7 @@ import QuestionsAccordion from '@merchant/app/modules/faq/core/components/Questi
 const Faq = () => {
   return (
     <Box my={3}>
-      <ZionBaseCard title={'Knowledge base'} description={'Here you will be able to find answers to most of your questions. You can check the list of articles or try to search for something you are looking for.'} isLine={false} />
+      <ZionBaseCard title={'Help'} description={'Here you will be able to find answers to most of your questions. You can check the list of articles or try to search for something you are looking for.'} isLine={false} />
       <QuestionsAccordion />
     </Box>
   )

@@ -70,6 +70,7 @@ export const WidgetIconContent = styled(Box, {
   shouldForwardProp: (prop) =>
     prop !== 'isShopWidget',
 })<StyledPropsWidgetShop>(({ theme, isShopWidget }) => ({
+  display: 'flex',
   border: '1px solid',
   borderColor: (theme.palette.secondary as ZionColor)[600],
   borderRadius: '8px',
