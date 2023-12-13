@@ -20,10 +20,21 @@ const PrivateRoutes = () => {
   const UserRoutes = lazy(() => import('../modules/users/UserRoutes'));
   const WalletRoutes = lazy(() => import('../modules/wallets/WalletRoutes'));
   const IpRoutes = lazy(() => import('../modules/ips/IpRoutes'));
+  const DashboardRoutes = lazy(
+    () => import('../modules/dashboard/DashboardRoutes')
+  );
 
   return (
     <Routes>
       <Route>
+        <Route
+          path="dashboard/*"
+          element={
+            <SuspensedView>
+              <DashboardRoutes />
+            </SuspensedView>
+          }
+        />
         <Route
           path="users/*"
           element={

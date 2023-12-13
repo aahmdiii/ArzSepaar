@@ -7,6 +7,7 @@ const StyledContainer = styled(Box)(({ theme }) => ({
   borderRadius: '8px',
   border: '1px solid',
   borderColor: (theme.palette.secondary as ZionColor)['800'],
+  width: '100%',
 }));
 
-export default StyledContainer
+export default StyledContainer;

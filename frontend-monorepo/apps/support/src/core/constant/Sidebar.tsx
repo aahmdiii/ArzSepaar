@@ -7,12 +7,18 @@ import Session from '@new-zion/assets/svg/black-clock.svg';
 import Request from '@new-zion/assets/svg/inbox-arrow-down.svg';
 import Wallet from '@new-zion/assets/svg/wallet.svg';
 import Ip from '@new-zion/assets/svg/ips.svg';
+import Dashboard from '@new-zion/assets/svg/dashboard.svg';
 
 export const sidebarTop: Array<INavItem> = [
   {
+    title: 'Dashboard',
+    icon: <Dashboard />,
+    path: '/',
+  },
+  {
     title: 'Users',
     icon: <User />,
-    path: '/',
+    path: '/users',
   },
   {
     title: 'Shops',

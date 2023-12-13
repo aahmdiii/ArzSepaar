@@ -1,0 +1,83 @@
+import { FC } from 'react';
+import Box from '@mui/material/Box';
+import WidgetCard from '@support/app/modules/dashboard/core/components/widgetCard';
+import StyledWidget from '@support/app/modules/dashboard/core/style';
+import Typography from '@mui/material/Typography';
+import searching from '../assets/searching.png';
+import { MainContainer } from '@new-zion/theme-ui';
+import MapChart from '@support/app/modules/dashboard/core/components/MapChart';
+
+type Top = {
+  commission: number | undefined;
+  fee: number | undefined;
+  monthlyBalanceLoading: boolean;
+  dailyNetworkLoading: boolean;
+};
+const TopSection: FC<Top> = ({
+  commission,
+  fee,
+  dailyNetworkLoading,
+  monthlyBalanceLoading,
+}) => {
+  return (
+    <Box width="100%" display="flex" justifyContent="space-between" gap={2}>
+      <Box width="40%" display="flex" flexDirection="column">
+        <Box width="100%" display="flex" justifyContent="space-between" gap={2}>
+          <StyledWidget>
+            <Box padding="15px" display="flex">
+              <Box width="50%" display="flex" flexDirection="column">
+                <Typography variant="mediumSemiBold">
+                  Welcome Back, Chris!
+                </Typography>
+                <Typography sx={{ marginTop: '10px' }} variant="smallMedium">
+                  AppStack Dashboard
+                </Typography>
+              </Box>
+              <Box display="flex" alignItems="end">
+                <img
+                  width="90px"
+                  height="90px"
+                  src={searching}
+                  alt="searching"
+                />
+              </Box>
+            </Box>
+          </StyledWidget>
+          <WidgetCard
+            title="Fee"
+            value={fee?.toFixed(6)}
+            isLoading={dailyNetworkLoading}
+            percent="+0"
+          />
+        </Box>
+        <Box
+          width="100%"
+          display="flex"
+          justifyContent="space-between"
+          gap={2}
+          marginTop="20px"
+        >
+          <WidgetCard
+            title="Commission"
+            value={commission?.toFixed(6)}
+            isLoading={dailyNetworkLoading}
+            percent="+0"
+          />
+          <WidgetCard
+            title="Bounce"
+            value="2.364"
+            percent="+0"
+            isLoading={monthlyBalanceLoading}
+          />
+        </Box>
+      </Box>
+      <Box width="58%">
+        <MainContainer>
+          <MapChart />
+        </MainContainer>
+      </Box>
+    </Box>
+  );
+};
+
+export default TopSection;

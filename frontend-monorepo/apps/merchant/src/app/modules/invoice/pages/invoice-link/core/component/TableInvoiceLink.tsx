@@ -64,7 +64,7 @@ export const TableInvoiceLink: FC<ITableInvoiceLink> = ({
               sx={{
                 color: (theme) => (theme.palette.success as ZionColor)['main'],
                 backgroundColor: (theme) =>
-                  (theme.palette.success as ZionColor)['100A'],
+                  (theme.palette.success as ZionColor)['50'],
                 borderRadius: '4px',
                 padding: '1px 4px',
               }}

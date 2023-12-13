@@ -42,7 +42,7 @@ const colors = {
     600: '#65b5677f',
     800: '#04BA69',
     900: '#A5E6A7',
-    '100A': '#C9EECA',
+    '100A': '#d5fad5',
   },
   info: {
     main: '#F5F2FF',
