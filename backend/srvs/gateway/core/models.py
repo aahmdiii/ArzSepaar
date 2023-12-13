@@ -3810,7 +3810,7 @@ class InternalTransaction(BaseAbstractModel):
             ),
             When(
                 transaction_request__preliminary_transaction__poslink__isnull=False,
-                then=Value("POST"),
+                then=Value("POS"),
             ),
             When(
                 transaction_request__preliminary_transaction__masswithdrawal__isnull=False,

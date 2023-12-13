@@ -1030,9 +1030,31 @@ class DailyTotalDepositStatsViewSet(ListModelMixin, GenericViewSet):
             many=True,
         )
 
+        preliminaries = (
+            "DIRECT",
+            "POS",
+            "MASSWITHDRAWAL",
+            "DONATION",
+            "INVOICE",
+            "SUBSCRIPTION",
+        )
+
+        preliminary_shares_data = preliminary_shares_serializer.data
+        existed_preliminaries_data = []
+        for preliminary_data in preliminary_shares_data:
+            existed_preliminaries_data.append(preliminary_data["preliminary"])
+
+        for preliminary in preliminaries:
+            if preliminary not in existed_preliminaries_data:
+                preliminary_shares_data.append({
+                    "preliminary": preliminary,
+                    "precentage": "0",
+                    "value": "0",
+                })
+
         result = {
             "currency_shares": currency_shares_serializer.data,
-            "preliminary_shares": preliminary_shares_serializer.data,
+            "preliminary_shares": preliminary_shares_data,
         }
 
         return Response(result)
