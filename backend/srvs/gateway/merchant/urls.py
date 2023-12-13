@@ -139,3 +139,8 @@ shop_router.register(
     ShopViewSet.ShopIPViewSet,
     basename="merchant_shop_ips",
 )
+shop_router.register(
+    r"hooks",
+    ShopViewSet.HookViewSet,
+    basename="merchant_hooks",
+)

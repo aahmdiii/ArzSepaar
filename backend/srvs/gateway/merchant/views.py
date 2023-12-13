@@ -53,6 +53,7 @@ from backend.srvs.gateway.core.models import (
     DailyCurrencyDepositViewTable,
     DailyDepositViewTable,
     DonationLink,
+    Hook,
     Invoice,
     MassWithdrawal,
     Member,
@@ -82,6 +83,7 @@ from backend.srvs.gateway.core.permissions import (
 )
 from backend.srvs.gateway.core.serializers import (
     EmptySerializer,
+    HookSerializer,
     SessionSerializer,
 )
 from backend.srvs.gateway.merchant.serializers import (
@@ -902,6 +904,28 @@ class ShopViewSet(
                 permission_classes.append(WithOTPPermission)
 
             return [permission() for permission in permission_classes]
+
+        def get_queryset(self: Self):
+            user: User = User.objects.get(id=self.request.user.id)
+            shop_id = self.kwargs["shop_pk"]
+            shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
+            return self.queryset.filter(shop=shop)
+
+    class HookViewSet(
+        ListModelMixin,
+        RetrieveModelMixin,
+        GenericViewSet,
+    ):
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
+        queryset = Hook.objects.all()
+        throttle_scope = "merchant"
+        serializer_class = HookSerializer
+        filter_backends = [OrderingFilter, DjangoFilterBackend]
+        ordering_fields = ["created_at"]
+        filterset_fields = {
+            "status": ["exact"],
+            "created_at": ["gt", "lt"],
+        }
 
         def get_queryset(self: Self):
             user: User = User.objects.get(id=self.request.user.id)

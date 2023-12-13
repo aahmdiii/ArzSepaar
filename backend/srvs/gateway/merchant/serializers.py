@@ -44,6 +44,7 @@ from backend.srvs.gateway.core.models import (
     Conversion,
     Currency,
     DonationLink,
+    Hook,
     Invoice,
     MassWithdrawal,
     Member,
@@ -1071,3 +1072,20 @@ class ShopIPSerializer(WithOTPSerializer):
             id=self.context["view"].kwargs["shop_pk"],
         )
         return super().create(validated_data)
+
+
+class HookSerializer(BaseSerializer):
+    class Meta:
+        model = Hook
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "webhook_url",
+            "status",
+            "payload",
+        ]
+        read_only_fields = [
+            *BaseSerializer.Meta.fields,
+            "webhook_url",
+            "status",
+            "payload",
+        ]
