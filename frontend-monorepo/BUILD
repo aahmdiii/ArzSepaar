@@ -16,6 +16,7 @@ docker_image(
         "VITE_CHECKOUT=https://dev-zion-checkout.devastation.ru/",
         "VITE_MERCHANT=https://dev-zion-merchant.devastation.ru/",
         "VITE_LANDING=https://dev-zion.devastation.ru/",
+        "VITE_SWAGGER=https://dev-zion-reference.devastation.ru/",
         "APP_NAME=merchant",
     ],
     dependencies=[
@@ -37,6 +38,7 @@ docker_image(
         "VITE_CHECKOUT=https://stage-zion-checkout.devastation.ru/",
         "VITE_MERCHANT=https://stage-zion-merchant.devastation.ru/",
         "VITE_LANDING=https://stage-zion.devastation.ru/",
+        "VITE_SWAGGER=https://stage-zion-reference.devastation.ru/",
         "APP_NAME=merchant",
     ],
     dependencies=[
@@ -53,11 +55,12 @@ docker_image(
         "{build_args.CI_IMAGE_TAG}",
     ],
     extra_build_args=[
-        "VITE_BASE_URL=https://api.zion.ae/",
-        "VITE_AUTH=https://auth.zion.ae/",
-        "VITE_CHECKOUT=https://checkout.zion.ae/",
-        "VITE_MERCHANT=https://merchant.zion.ae/",
-        "VITE_LANDING=https://zion.ae/",
+        "VITE_BASE_URL=https://api.zionpayment.com/",
+        "VITE_AUTH=https://auth.zionpayment.com/",
+        "VITE_CHECKOUT=https://checkout.zionpayment.com/",
+        "VITE_MERCHANT=https://merchant.zionpayment.com/",
+        "VITE_LANDING=https://zionpayment.com/",
+        "VITE_SWAGGER=https://reference.zionpayment.com/",
         "APP_NAME=merchant",
     ],
     dependencies=[
@@ -115,10 +118,10 @@ docker_image(
         "{build_args.CI_IMAGE_TAG}",
     ],
     extra_build_args=[
-        "VITE_BASE_URL=https://support-api.zion.ae/",
-        "VITE_AUTH=https://auth.zion.ae/",
-        "VITE_MERCHANT=https://merchant.zion.ae/",
-        "VITE_LANDING=https://zion.ae/",
+        "VITE_BASE_URL=https://support-api.zionpayment.com/",
+        "VITE_AUTH=https://auth.zionpayment.com/",
+        "VITE_MERCHANT=https://merchant.zionpayment.com/",
+        "VITE_LANDING=https://zionpayment.com/",
         "APP_NAME=support",
     ],
     dependencies=[
@@ -174,9 +177,9 @@ docker_image(
         "{build_args.CI_IMAGE_TAG}",
     ],
     extra_build_args=[
-        "VITE_BASE_URL=https://public-api.zion.ae/",
-        "VITE_MERCHANT=https://merchant.zion.ae/",
-        "VITE_LANDING=https://zion.ae/",
+        "VITE_BASE_URL=https://public-api.zionpayment.com/",
+        "VITE_MERCHANT=https://merchant.zionpayment.com/",
+        "VITE_LANDING=https://zionpayment.com/",
         "APP_NAME=checkout",
     ],
     dependencies=[
