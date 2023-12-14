@@ -790,10 +790,11 @@ class MemberSerializer(BaseSerializer):
             *BaseSerializer.Meta.fields,
             "user",
             "shop",
-            "invoices",
-            "payments",
-            "api_keys",
-            "balances",
+            "wallet",
+            "payments_tools",
+            "transactions",
+            "analytics",
+            "affiliate_programs",
             "shop_settings",
         ]
 

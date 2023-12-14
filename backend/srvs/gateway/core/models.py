@@ -1471,22 +1471,27 @@ class Member(BaseAbstractModel):
         to=Shop,
         on_delete=RESTRICT,
     )
-    invoices: CharField[str] = CharField(
+    wallet: CharField[str] = CharField(
         max_length=25,
         choices=PermissionType.choices,
         default=PermissionType.DISABLED,
     )
-    payments: CharField[str] = CharField(
+    payments_tools: CharField[str] = CharField(
         max_length=25,
         choices=PermissionType.choices,
         default=PermissionType.DISABLED,
     )
-    api_keys: CharField[str] = CharField(
+    transactions: CharField[str] = CharField(
         max_length=25,
         choices=PermissionType.choices,
         default=PermissionType.DISABLED,
     )
-    balances: CharField[str] = CharField(
+    analytics: CharField[str] = CharField(
+        max_length=25,
+        choices=PermissionType.choices,
+        default=PermissionType.DISABLED,
+    )
+    affiliate_programs: CharField[str] = CharField(
         max_length=25,
         choices=PermissionType.choices,
         default=PermissionType.DISABLED,
@@ -1504,10 +1509,11 @@ class Member(BaseAbstractModel):
         )
         if membership.exists():
             return membership.update(
-                invoices=self.invoices,
-                payments=self.payments,
-                api_keys=self.api_keys,
-                balances=self.balances,
+                wallet=self.wallet,
+                payments_tools=self.payments_tools,
+                transactions=self.transactions,
+                analytics=self.analytics,
+                affiliate_programs=self.affiliate_programs,
                 shop_settings=self.shop_settings,
             )
 

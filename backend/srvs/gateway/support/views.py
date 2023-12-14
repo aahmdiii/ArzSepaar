@@ -226,10 +226,11 @@ class ShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
             "created_at": ["gt", "lt"],
             "user": ["exact"],
             "user__email": ["icontains"],
-            "invoices": ["exact"],
-            "payments": ["exact"],
-            "api_keys": ["exact"],
-            "balances": ["exact"],
+            "wallet": ["exact"],
+            "payments_tools": ["exact"],
+            "transactions": ["exact"],
+            "analytics": ["exact"],
+            "affiliate_programs": ["exact"],
             "shop_settings": ["exact"],
         }
 

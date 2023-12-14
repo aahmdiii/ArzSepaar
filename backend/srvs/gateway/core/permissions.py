@@ -27,10 +27,12 @@ from backend.srvs.gateway.core.exceptions import (
 from backend.srvs.gateway.core.models import (
     AffiliateDepositsViewTable,
     AffiliateReferralViewTable,
+    Conversion,
     DailyCurrencyDepositViewTable,
     DailyDepositViewTable,
     DonationLink,
     Invoice,
+    MassWithdrawal,
     Member,
     MonthlyDepositViewTable,
     Payment,
@@ -43,6 +45,7 @@ from backend.srvs.gateway.core.models import (
     ShopWallet,
     Subscription,
     User,
+    Withdrawal,
 )
 from backend.srvs.gateway.core.settings import (
     ALLOWED_IP_LIST,
@@ -88,95 +91,78 @@ class WithOTPPermission(BasePermission):
         return is_verified
 
 
-class ShopPermission(BasePermission):
-    message = (
-        "This action needs owner or a valid member permission. " "Permission denied."
-    )
-
-    def has_permission(self: Self, request: Request, view: APIView) -> bool:
-        user = request.user
-
-        if view.action in (
-            "list",
-            "create_with_password",
-            None,
-        ):
-            return True
-
-        shop_id = view.kwargs.get("pk")
-        shop: Shop = get_object_or_404(Shop, pk=shop_id)
-        if shop.owner_id == user.id:
-            return True
-
-        membership = Member.objects.filter(shop=shop, user=user).first()
-        if not membership:
-            return False
-
-        if view.action in [
-            "retrieve",
-            "default",
-        ]:
-            return True
-
-        if membership.balances in [
-            Member.PermissionType.VIEW,
-            Member.PermissionType.CHANGE,
-        ] and view.action in [
-            "total_deposits_summary",
-            "balance",
-            "affiliate_balance",
-            "estimated_balance",
-            "affiliate_stats",
-        ]:
-            return True
-
-        if (
-            membership.shop_settings == Member.PermissionType.CHANGE
-            and view.action in ["update_with_password"]
-        ):
-            return True
-
-        return False
-
-    def has_object_permission(self: Self, request, view, obj):
-        return self.has_permission(request, view)
-
-
 class IsOwnerOrMemberPermission(BasePermission):
     message = (
         "This action needs owner or a valid member permission. " "Permission denied."
     )
-    views_map = {
-        "invoices": [
+    view_models_map = {
+        "wallet": [
+            Withdrawal,
+            Conversion,
+        ],
+        "payments_tools": [
             Invoice,
             DonationLink,
-            PosLink,
             Subscription,
+            PosLink,
+            MassWithdrawal,
         ],
-        "payments": [
+        "transactions": [
             Payment,
+            Withdrawal,
+            Conversion,
         ],
-        "api_keys": [
-            ShopToken,
-        ],
-        "balances": [
-            AffiliateDepositsViewTable,
-            AffiliateReferralViewTable,
+        "analytics": [
             DailyCurrencyDepositViewTable,
             DailyDepositViewTable,
             MonthlyDepositViewTable,
         ],
-        "shop_settings": [
+        "affiliate_programs": [
+            AffiliateDepositsViewTable,
+            AffiliateReferralViewTable,
             ReferralLink,
+            Withdrawal,
+        ],
+        "shop_settings": [
+            ShopCurrency,
+            ShopToken,
             ShopIP,
             ShopWallet,
-            ShopCurrency,
+            Shop,
+        ],
+    }
+    view_actions_map = {
+        "wallet": [
+            "balance",
+            "estimated_balance",
+        ],
+        "analytics": [
+            "total_deposits_summary",
+        ],
+        "affiliate_programs": [
+            "affiliate_stats",
+            "affiliate_balance",
+        ],
+        "shop_settings": [
+            "update_with_password",
         ],
     }
 
     def has_permission(self: Self, request: Request, view: APIView) -> bool:
         user = request.user
+
+        view_action = self.get_view_action(view)
+        # handle /shops/
+        if view_action == "ShopViewSet_list":
+            return True
+
+        # handle /shops/create_with_password/
+        if view_action == "ShopViewSet_create_with_password":
+            return True
+
         shop_id = view.kwargs.get("shop_pk")
+        if shop_id is None:
+            shop_id = view.kwargs.get("pk")
 
         shop: Shop = get_object_or_404(Shop, pk=shop_id)
         if shop.owner_id == user.id:
@@ -198,34 +184,55 @@ class IsOwnerOrMemberPermission(BasePermission):
         if not membership:
             return False
 
-        category, model = self.get_view_category(view)
-        if not category:
+        # all members have access to 'retrieve' and 'default'
+        if view_action in ("ShopViewSet_retrieve", "ShopViewSet_default"):
+            return True
+
+        # all members have access to 'ShopCurrency'
+        if view_action == "ShopCurrencyViewSet_list":
+            return True
+
+        # the rest of the permissions are being decided by the rules
+        permission_categories = self.get_view_category(view)
+        if len(permission_categories) == 0:
             return False
 
-        if model == ShopCurrency and request.method == "GET":
-            return True
-
-        category_permission = getattr(membership, category)
-        if category_permission == Member.PermissionType.CHANGE:
-            return True
-        elif (
-            category_permission == Member.PermissionType.VIEW
-            and request.method == "GET"
-        ):
-            return True
+        for category in permission_categories:
+            category_permission = getattr(membership, category)
+            if category_permission == Member.PermissionType.CHANGE:
+                return True
+            elif (
+                category_permission == Member.PermissionType.VIEW
+                and request.method == "GET"
+            ):
+                return True
 
         return False
 
     def has_object_permission(self: Self, request, view, obj):
         return self.has_permission(request, view)
 
-    def get_view_category(self: Self, view, *args, **kwargs):
+    def get_view_category(self: Self, view, *args, **kwargs) -> list:
         view_model = view.queryset.model
+        view_action = view.action
 
-        for category, models in self.views_map.items():
+        permission_categories = []
+        for category, models in self.view_models_map.items():
             if view_model in models:
-                return category, view_model
-        return None, None
+                permission_categories.append(category)
+
+        for category, actions in self.view_actions_map.items():
+            if view_action in actions:
+                permission_categories.append(category)
+
+        return permission_categories
+
+    @staticmethod
+    def get_view_action(view) -> str:
+        view_name = view.__class__.__name__
+        action = view.action
+        unique_identifier = f"{view_name}_{action}"
+        return unique_identifier
 
 
 class WithKYCPermission(BasePermission):

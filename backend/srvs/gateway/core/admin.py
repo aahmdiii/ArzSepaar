@@ -203,18 +203,20 @@ class MemberAdmin(admin.ModelAdmin):
     list_display = (
         "user",
         "shop",
-        "invoices",
-        "payments",
-        "api_keys",
-        "balances",
+        "wallet",
+        "payments_tools",
+        "transactions",
+        "analytics",
+        "affiliate_programs",
         "shop_settings",
         "created_at",
     )
     list_filter = (
-        "invoices",
-        "payments",
-        "api_keys",
-        "balances",
+        "wallet",
+        "payments_tools",
+        "transactions",
+        "analytics",
+        "affiliate_programs",
         "shop_settings",
     )
     search_fields = ("user", "shop")

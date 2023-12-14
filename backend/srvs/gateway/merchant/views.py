@@ -76,7 +76,6 @@ from backend.srvs.gateway.core.permissions import (
     IsIPValidPermission,
     IsOwnerOrMemberPermission,
     IsWalletValidPermission,
-    ShopPermission,
     WithKYCPermission,
     WithOTPPermission,
     WithPasswordPermission,
@@ -166,7 +165,7 @@ class ShopViewSet(
     UpdateModelMixin,
     GenericViewSet,
 ):
-    permission_classes = [IsAuthenticated, ShopPermission]
+    permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
     queryset = Shop.objects.all()
     throttle_scope = "merchant"
     serializer_class = ShopSerializer
@@ -186,7 +185,7 @@ class ShopViewSet(
         url_path="create-with-password",
         permission_classes=[
             IsAuthenticated,
-            ShopPermission,
+            IsOwnerOrMemberPermission,
             WithPasswordPermission,
         ],
         serializer_class=ShopCreateSerializer,
@@ -212,7 +211,7 @@ class ShopViewSet(
         url_path="update-with-password",
         permission_classes=[
             IsAuthenticated,
-            ShopPermission,
+            IsOwnerOrMemberPermission,
             WithPasswordPermission,
         ],
     )
@@ -253,6 +252,10 @@ class ShopViewSet(
     @action(
         methods=["get"],
         detail=True,
+        permission_classes=[
+            IsAuthenticated,
+            IsOwnerOrMemberPermission,
+        ],
         url_path="total-deposits-summary",
         serializer_class=ShopTotalInvoicesDigestSerializer,
     )
@@ -272,6 +275,10 @@ class ShopViewSet(
     @action(
         detail=True,
         serializer_class=ShopBalanceSerializer,
+        permission_classes=[
+            IsAuthenticated,
+            IsOwnerOrMemberPermission,
+        ],
         url_path="balance",
     )
     def balance(self: Self, request: Request, pk=None) -> Response:
@@ -285,6 +292,10 @@ class ShopViewSet(
     @action(
         detail=True,
         serializer_class=ShopBalanceSerializer,
+        permission_classes=[
+            IsAuthenticated,
+            IsOwnerOrMemberPermission,
+        ],
         url_path="affiliate-balance",
     )
     def affiliate_balance(self: Self, request: Request, pk=None) -> Response:
@@ -298,6 +309,10 @@ class ShopViewSet(
     @action(
         detail=True,
         serializer_class=ShopBalanceSerializer,
+        permission_classes=[
+            IsAuthenticated,
+            IsOwnerOrMemberPermission,
+        ],
         url_path="estimated-balance",
     )
     def estimated_balance(self: Self, request: Request, pk=None) -> Response:
@@ -312,6 +327,10 @@ class ShopViewSet(
         methods=["get"],
         detail=True,
         serializer_class=AffiliateStatsSerializer,
+        permission_classes=[
+            IsAuthenticated,
+            IsOwnerOrMemberPermission,
+        ],
         url_path="affiliate-stats",
     )
     def affiliate_stats(self: Self, request: Request, pk=None) -> Response:
@@ -377,10 +396,11 @@ class ShopViewSet(
             "created_at": ["gt", "lt"],
             "user": ["exact"],
             "user__email": ["icontains"],
-            "invoices": ["exact"],
-            "payments": ["exact"],
-            "api_keys": ["exact"],
-            "balances": ["exact"],
+            "wallet": ["exact"],
+            "payments_tools": ["exact"],
+            "transactions": ["exact"],
+            "analytics": ["exact"],
+            "affiliate_programs": ["exact"],
             "shop_settings": ["exact"],
         }
 

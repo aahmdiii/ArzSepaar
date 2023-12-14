@@ -233,10 +233,11 @@ class ShopWalletSerializer(BaseSerializer):
 
 class MemberSerializer(BaseSerializer):
     shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(read_only=True)
-    invoices: CharField = CharField(read_only=True)
-    payments: CharField = CharField(read_only=True)
-    api_keys: CharField = CharField(read_only=True)
-    balances: CharField = CharField(read_only=True)
+    wallet: CharField = CharField(read_only=True)
+    payments_tools: CharField = CharField(read_only=True)
+    transactions: CharField = CharField(read_only=True)
+    analytics: CharField = CharField(read_only=True)
+    affiliate_programs: CharField = CharField(read_only=True)
     shop_settings: CharField = CharField(read_only=True)
 
     class Meta:
@@ -245,10 +246,11 @@ class MemberSerializer(BaseSerializer):
             *BaseSerializer.Meta.fields,
             "user",
             "shop",
-            "invoices",
-            "payments",
-            "api_keys",
-            "balances",
+            "wallet",
+            "payments_tools",
+            "transactions",
+            "analytics",
+            "affiliate_programs",
             "shop_settings",
         ]
 
