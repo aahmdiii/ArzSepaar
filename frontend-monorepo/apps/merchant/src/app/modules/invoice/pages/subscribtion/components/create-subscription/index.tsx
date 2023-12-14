@@ -129,6 +129,7 @@ const CreateSubscription = () => {
       }
     );
   };
+
   const { mutate: getCurrenciesList } = useMutation(
     subscriptionService.useGetCurrencies
   );
@@ -160,6 +161,36 @@ const CreateSubscription = () => {
       }
     );
   }, []);
+
+  const isValidEmail = (email: string) => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  };
+
+  const handleAddEmail = () => {
+    if (!addEmail.trim()) {
+      toast.error('Please enter an email')
+      return;
+    }
+    if (!isValidEmail(addEmail)) {
+      toast.error('Please enter a valid email.');
+      return;
+    }
+    if (createNewSubscriptionField.customers.some((customer) => customer.email === addEmail)) {
+      toast.error('This email has already been added.');
+      return;
+    }
+    setCreateNewSubscriptionField((prevState) => ({
+      ...prevState,
+      customers: [
+        ...prevState.customers,
+        {
+          email: addEmail,
+        },
+      ],
+    }));
+    setAddEmail('');
+  };
 
   return (
     <Box mt={3} mb={5}>
@@ -273,18 +304,7 @@ const CreateSubscription = () => {
               </Box>
               <Box>
                 <Button
-                  onClick={() => {
-                    setCreateNewSubscriptionField((prevState) => ({
-                      ...prevState,
-                      customers: [
-                        ...prevState.customers,
-                        {
-                          email: addEmail,
-                        },
-                      ],
-                    }));
-                    setAddEmail('');
-                  }}
+                  onClick={handleAddEmail}
                 >
                   Add Email
                 </Button>
