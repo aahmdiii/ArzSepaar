@@ -13,12 +13,26 @@ export interface IShopInformation {
   auto_convert: boolean
 }
 
+export interface IMembership {
+  affiliate_programs: string,
+  created_at: string,
+  id: string,
+  modified_at: string,
+  shop: string,
+  analytics: string,
+  payments_tools: string,
+  shop_settings: string,
+  transactions: string,
+  wallet: string,
+  user: string,
+}
+
 export interface IProfile {
   id: string,
   created_at: string,
   modified_at: string,
   name: string,
-  membership: string | null,
+  membership: IMembership | null,
   hmac_secret: string | null,
   active: boolean,
   default: boolean,

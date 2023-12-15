@@ -1,23 +1,20 @@
 import {FC} from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import {CurrencyInfo, MainContainer, ZionSwitch} from '@new-zion/theme-ui';
+import {CurrencyInfo, MainContainer} from '@new-zion/theme-ui';
 import Divider from '@mui/material/Divider';
 import SvgIcon from '@mui/material/SvgIcon';
 import Skeleton from '@mui/material/Skeleton';
 import {ICurrencyCard, IWidgetCoinSetting} from '@merchant/app/modules/settings/core/model';
-import {CoinBox, WidgetCardCurrency} from '@merchant/app/modules/settings/core/style';
+import {CoinButton, WidgetCardCurrency} from '@merchant/app/modules/settings/core/style';
 
-const CurrencyCard:FC<ICurrencyCard> = ({ currencyItem, callbackCoin }) => {
+const CurrencyCard:FC<ICurrencyCard> = ({ currencyItem, callbackCoin, disableChange }) => {
   return (
-    <CoinBox
+    <CoinButton
       activeCurrency={currencyItem.active}
-      p={1}
-      borderRadius={2}
-      display="flex"
-      alignItems="center"
       sx={{ cursor: 'pointer' }}
       onClick={() => callbackCoin(currencyItem)}
+      disabled={disableChange}
     >
       <SvgIcon sx={{ width: '26px', height: '26px', mr: 1 }}>
         {CurrencyInfo[currencyItem.name].img}
@@ -25,11 +22,11 @@ const CurrencyCard:FC<ICurrencyCard> = ({ currencyItem, callbackCoin }) => {
       <Typography>
         {currencyItem.name}
       </Typography>
-    </CoinBox>
+    </CoinButton>
   )
 }
 
-const WidgetCoinSetting:FC<IWidgetCoinSetting> = ({ title, currencyList, activeCoinCategory, callbackCoin, isLoading }) => {
+const WidgetCoinSetting:FC<IWidgetCoinSetting> = ({ title, currencyList, activeCoinCategory, callbackCoin, isLoading, disableChange }) => {
   return (
     <Box mt={2}>
       <MainContainer>
@@ -42,7 +39,7 @@ const WidgetCoinSetting:FC<IWidgetCoinSetting> = ({ title, currencyList, activeC
         <WidgetCardCurrency activeCoinCategory={activeCoinCategory} display="flex" gap={2} py={2} px={3}  alignItems="center" flexWrap="wrap">
           {isLoading ? <Skeleton width="80px" height="65px" /> : (
             <>
-              {currencyList.map((item,index) => <CurrencyCard callbackCoin={(event) => callbackCoin(event)} currencyItem={item} key={index} />)}
+              {currencyList.map((item,index) => <CurrencyCard callbackCoin={(event) => callbackCoin(event)} currencyItem={item} key={index} disableChange={disableChange} />)}
             </>
           )}
         </WidgetCardCurrency>

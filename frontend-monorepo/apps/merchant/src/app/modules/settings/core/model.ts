@@ -2,6 +2,7 @@ import {ITableCommissionTableCell} from '@merchant/app/modules/settings/pages/pa
 import {ReactNode} from 'react';
 import {ICurrenciesItem} from '@merchant/core/models';
 import {BoxProps} from '@mui/material/Box';
+import {ButtonProps} from '@mui/material';
 
 export interface IUpdateShop {
   id: string,
@@ -20,6 +21,7 @@ export interface ITableCommission {
   changeServiceVal: (itemCommission: ITableCommissionTableCell, val: boolean | string) => void,
   changeNetworkVal: (itemCommission: ITableCommissionTableCell, val: boolean | string) => void,
   currenciesList: ITableCommissionTableCell[],
+  disableChange: boolean
 }
 
 
@@ -32,7 +34,8 @@ export interface IMainPage {
   autoConvertSwitchValue: boolean
   setAutoConvertSwitchValue: (event: boolean) => void,
   currencyList: ICurrenciesItem[],
-  autoConvertCurrencyName?: string
+  autoConvertCurrencyName?: string,
+  disableChange: boolean
 }
 
 export interface ITableCurrency {
@@ -49,6 +52,7 @@ export interface IOptionSelect {
 export interface ICurrencyCard {
   currencyItem: ICurrenciesItem,
   callbackCoin: (event: ICurrenciesItem) => void,
+  disableChange: boolean
 }
 
 export interface IWidgetCoinSetting {
@@ -56,10 +60,15 @@ export interface IWidgetCoinSetting {
   currencyList: ICurrenciesItem[],
   activeCoinCategory: boolean,
   callbackCoin: (event: ICurrenciesItem) => void,
-  isLoading: boolean
+  isLoading: boolean,
+  disableChange: boolean
 }
 
 export interface ICurrencyBox extends BoxProps {
+  activeCurrency?: boolean,
+  activeCoinCategory?: boolean
+}
+export interface ICurrencyButton extends ButtonProps {
   activeCurrency?: boolean,
   activeCoinCategory?: boolean
 }

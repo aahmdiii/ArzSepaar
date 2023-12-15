@@ -77,11 +77,11 @@ const SecurityGeneral: FC = () => {
 
   const [memberField, setMemberField] = useState({
     user: '',
-    invoices: 'DISABLED',
-    payments: 'DISABLED',
-    api_keys: 'DISABLED',
-    balances: 'DISABLED',
+    analytics: 'DISABLED',
+    payments_tools: 'DISABLED',
     shop_settings: 'DISABLED',
+    transactions: 'DISABLED',
+    wallet: 'DISABLED',
   });
   const createNewMember = () => {
     createMember(
@@ -99,11 +99,11 @@ const SecurityGeneral: FC = () => {
           setOpenModal(false);
           setMemberField({
             user: '',
-            invoices: 'DISABLED',
-            payments: 'DISABLED',
-            api_keys: 'DISABLED',
-            balances: 'DISABLED',
+            analytics: 'DISABLED',
+            payments_tools: 'DISABLED',
             shop_settings: 'DISABLED',
+            transactions: 'DISABLED',
+            wallet: 'DISABLED',
           });
         },
       }
@@ -135,11 +135,11 @@ const SecurityGeneral: FC = () => {
     setOpenModal(true);
     setMemberField({
       user: event.user,
+      analytics: event.analytics,
+      payments_tools: event.payments_tools,
       shop_settings: event.shop_settings,
-      balances: event.balances,
-      api_keys: event.api_keys,
-      payments: event.payments,
-      invoices: event.invoices,
+      transactions: event.transactions,
+      wallet: event.wallet,
     });
   };
 
@@ -147,11 +147,11 @@ const SecurityGeneral: FC = () => {
     if (!isEditMode)
       setMemberField({
         user: '',
-        invoices: 'DISABLED',
-        payments: 'DISABLED',
-        api_keys: 'DISABLED',
-        balances: 'DISABLED',
+        analytics: 'DISABLED',
+        payments_tools: 'DISABLED',
         shop_settings: 'DISABLED',
+        transactions: 'DISABLED',
+        wallet: 'DISABLED',
       });
   }, [isEditMode]);
 
@@ -215,44 +215,44 @@ const SecurityGeneral: FC = () => {
         descriptionModal="The user you are adding must have Zion account"
       >
         <MemberShipSelect
-          valueMemberSelect={memberField.invoices}
+          valueMemberSelect={memberField.wallet}
           callbackMember={(value) =>
             setMemberField((prevState) => ({
               ...prevState,
-              invoices: value,
+              wallet: value,
             }))
           }
-          titleMemberSelect="Invoice"
+          titleMemberSelect="Wallet"
         />
         <MemberShipSelect
-          valueMemberSelect={memberField.payments}
+          valueMemberSelect={memberField.payments_tools}
           callbackMember={(value) =>
             setMemberField((prevState) => ({
               ...prevState,
-              payments: value,
+              payments_tools: value,
             }))
           }
-          titleMemberSelect="Payments"
+          titleMemberSelect="Payments tools"
         />
         <MemberShipSelect
-          valueMemberSelect={memberField.api_keys}
+          valueMemberSelect={memberField.transactions}
           callbackMember={(value) =>
             setMemberField((prevState) => ({
               ...prevState,
-              api_keys: value,
+              transactions: value,
             }))
           }
-          titleMemberSelect="API keys"
+          titleMemberSelect="transactions"
         />
         <MemberShipSelect
-          valueMemberSelect={memberField.balances}
+          valueMemberSelect={memberField.analytics}
           callbackMember={(value) =>
             setMemberField((prevState) => ({
               ...prevState,
-              balances: value,
+              analytics: value,
             }))
           }
-          titleMemberSelect="Balances"
+          titleMemberSelect="Analytics"
         />
         <MemberShipSelect
           valueMemberSelect={memberField.shop_settings}

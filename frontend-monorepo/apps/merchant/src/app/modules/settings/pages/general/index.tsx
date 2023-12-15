@@ -89,6 +89,7 @@ const General: FC = () => {
     <>
       <HeaderSection
         callBackUrl={profile?.data.results[0].default_shop.webhook_url}
+        disableChange={currentShop?.membership?.shop_settings !== 'CHANGE' && currentShop?.membership !== null}
         editName={() => setOpenModalEditName(true)}
         userName={currentShop?.name as string}
         openModalCallbackUrl={() => setIsOpenModalURL(true)}
@@ -139,9 +140,10 @@ const General: FC = () => {
         isLoadingGenerate={isLoadingGenerate}
         callbackGenerate={createNewToken}
         shopId={currentShop?.id}
-        hmac_secret={currentShop?.hmac_secret}
+        hmacSecret={currentShop?.hmac_secret}
         tokenList={profile?.data.results[0].tokens.reverse()}
         isLoading={isLoadingGetProfile}
+        isDisableButton={currentShop?.membership?.shop_settings !== 'CHANGE' && currentShop?.membership !== null}
       />
     </>
   );

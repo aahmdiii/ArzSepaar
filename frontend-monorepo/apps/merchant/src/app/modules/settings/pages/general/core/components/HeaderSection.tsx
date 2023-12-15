@@ -17,6 +17,7 @@ export interface IHeaderSection {
   editName: () => void;
   openModalCallbackUrl: () => void;
   callBackUrl: string;
+  disableChange: boolean;
 }
 
 const HeaderSection: FC<IHeaderSection> = ({
@@ -24,6 +25,7 @@ const HeaderSection: FC<IHeaderSection> = ({
   editName,
   openModalCallbackUrl,
   callBackUrl,
+  disableChange
 }) => {
   const { t } = useTranslation();
   return (
@@ -58,6 +60,7 @@ const HeaderSection: FC<IHeaderSection> = ({
             size="small"
             sx={{ display: 'block', textAlign: 'start' }}
             onClick={editName}
+            disabled={disableChange}
           >
             {t('global.edit')}
           </Button>
@@ -95,6 +98,7 @@ const HeaderSection: FC<IHeaderSection> = ({
               size="small"
               sx={{ display: 'block', textAlign: 'start' }}
               onClick={openModalCallbackUrl}
+              disabled={disableChange}
             >
               {t('global.edit')}
             </Button>

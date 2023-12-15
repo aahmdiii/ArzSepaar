@@ -110,7 +110,7 @@ const PosTerminal: FC = () => {
         moreDescription={t('analytics.posPage.moreDescribe')}
         isLine
         callBack={() => setOpenModal(true)}
-        labelButton="New POS"
+        labelButton={currentShop?.membership?.payments_tools !== 'CHANGE' && currentShop?.membership !== null ? undefined : t('New Pos')}
       >
         <TablePosTerminal
           listTablePosTerminal={listPos}

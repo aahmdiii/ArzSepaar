@@ -222,7 +222,7 @@ const DonationLink = () => {
     <>
       <ZionBaseCard
         title="Donations"
-        labelButton="Create"
+        labelButton={currentShop?.membership?.payments_tools !== 'CHANGE' && currentShop?.membership !== null ? undefined : t('global.create')}
         description="You can create a donation link here. When a user clicks on such a link they will be redirected to a payment page where they can donate you money."
         moreDescription="How to create payment link?"
         callBack={() => {

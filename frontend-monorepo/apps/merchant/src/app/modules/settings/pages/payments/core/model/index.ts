@@ -19,4 +19,5 @@ export interface ISelectBoxCard {
   value: string;
   isLoading: boolean;
   tooltipText?: string;
+  disableChange: boolean;
 }

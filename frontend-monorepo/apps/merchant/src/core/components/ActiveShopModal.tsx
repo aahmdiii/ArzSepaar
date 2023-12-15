@@ -40,11 +40,12 @@ const ActiveShopModal:FC<IActiveShopModal> = ({ isOpenModalCreate, setIsOpenModa
         </Typography>
       </Box>
       <Box display="flex" justifyContent="center" flexDirection="column" marginX="auto" marginTop={2} gap={1} px={2}>
-        {allShops.map((item) => (
+        {allShops.map((item, index) => (
           <WidgetSelectShop
             isLoading={item.id === targetShop && isLoadingUpdateDefaultShop}
             isDefault={item.id === currentShop?.id}
             shopInfo={item} setDefaultID={(shop) => changeDefault(shop)}
+            key={index}
           />
         ))}
         <Box>

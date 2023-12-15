@@ -91,11 +91,11 @@ export interface ICreateMember {
   shopId?: string;
   payload: {
     user: string;
-    invoices: string;
-    payments: string;
-    api_keys: string;
-    balances: string;
-    shop_settings: string;
+    analytics: string,
+    payments_tools: string,
+    shop_settings: string,
+    transactions: string,
+    wallet: string,
   };
 }
 

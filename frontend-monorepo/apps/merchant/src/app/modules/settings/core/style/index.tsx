@@ -2,7 +2,8 @@ import {styled} from '@mui/material/styles';
 import TableRow from '@mui/material/TableRow';
 import Box from '@mui/material/Box';
 import {ZionColor} from '@mui/material/styles/createPalette';
-import {ICurrencyBox} from '@merchant/app/modules/settings/core/model';
+import {ICurrencyBox, ICurrencyButton} from '@merchant/app/modules/settings/core/model';
+import Button from '@mui/material/Button';
 
 export const TableRowSettingsPage = styled(TableRow)(({ theme }) => ({
   '& td': {
@@ -20,13 +21,19 @@ export const CurrencyBox = styled(Box)(({ theme }) => ({
   cursor: 'default'
 }))
 
-export const CoinBox = styled(Box)<ICurrencyBox>(({theme, activeCurrency}) => ({
+export const CoinButton = styled(Button)<ICurrencyButton>(({theme, activeCurrency}) => ({
   display: 'flex',
   gap: 1,
+  padding: '7px 12px',
+  margin: 0,
+  color: (theme.palette.tertiary as ZionColor)['600'],
   alignItems: 'center',
   border: '1px solid',
   borderColor: (theme.palette.success as ZionColor)['300'],
   filter: activeCurrency ? 'unset' : 'grayscale(100%)',
+  '&:disabled': {
+    color: `${(theme.palette.tertiary as ZionColor)['600']}!important`
+  }
 }))
 export const WidgetCardCurrency = styled(Box)<ICurrencyBox>(({activeCoinCategory}) => ({
   maxHeight: activeCoinCategory ? 'unset' : '0',

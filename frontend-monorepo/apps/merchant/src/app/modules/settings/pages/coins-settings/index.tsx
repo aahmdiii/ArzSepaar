@@ -89,6 +89,7 @@ const CoinsSettings:FC = ()  => {
           activeCoinCategory={true}
           currencyList={popularCoin}
           title={t('settings.coinSetting.popular')}
+          disableChange={currentShop?.membership?.shop_settings !== 'CHANGE' && currentShop?.membership !== null}
         />
         <WidgetCoinSetting
           isLoading={isLoadingCurrencies}
@@ -96,6 +97,7 @@ const CoinsSettings:FC = ()  => {
           activeCoinCategory={true}
           currencyList={stableCoin}
           title={t('settings.coinSetting.stable')}
+          disableChange={currentShop?.membership?.shop_settings !== 'CHANGE' && currentShop?.membership !== null}
         />
         <WidgetCoinSetting
           isLoading={isLoadingCurrencies}
@@ -103,6 +105,7 @@ const CoinsSettings:FC = ()  => {
           activeCoinCategory={true}
           currencyList={otherCoin}
           title={t('settings.coinSetting.other')}
+          disableChange={currentShop?.membership?.shop_settings !== 'CHANGE' && currentShop?.membership !== null}
         />
       </Box>
     </>

@@ -11,7 +11,7 @@ import {useTranslation} from 'react-i18next';
 import {ITableCommission} from '@merchant/app/modules/settings/core/model';
 
 
-const TableCommission:FC<ITableCommission> = ({ changeNetworkVal, changeServiceVal, currenciesList, isServiceLoading, isNetworkLoading, isLoadingTable }) => {
+const TableCommission:FC<ITableCommission> = ({ changeNetworkVal, changeServiceVal, currenciesList, isServiceLoading, isNetworkLoading, isLoadingTable, disableChange }) => {
   const { t } = useTranslation();
   return (
     <ZionBaseCard
@@ -36,9 +36,7 @@ const TableCommission:FC<ITableCommission> = ({ changeNetworkVal, changeServiceV
                   </Box>
                 </TableCell>
                 <TableCell align="center">
-                  <RadioGroup
-                    value='male'
-                  >
+                  <RadioGroup>
                     <Box display="flex" justifyContent="center">
                       <RadioGroup
                         value={row.commission_paid_by_user}
@@ -47,12 +45,12 @@ const TableCommission:FC<ITableCommission> = ({ changeNetworkVal, changeServiceV
                         <Box display="flex" justifyContent="center">
                           <FormControlLabelPaymentTab
                             value={false}
-                            control={<Radio disabled={isServiceLoading} />}
+                            control={<Radio disabled={isServiceLoading || disableChange} />}
                             label="Shop"
                           />
                           <FormControlLabelPaymentTab
                             value={true}
-                            control={<Radio disabled={isServiceLoading} />}
+                            control={<Radio disabled={isServiceLoading || disableChange} />}
                             label="Client"
                           />
                         </Box>
@@ -66,8 +64,8 @@ const TableCommission:FC<ITableCommission> = ({ changeNetworkVal, changeServiceV
                     onChange={(event) => changeNetworkVal(row, event.target.value)}
                   >
                     <Box display="flex" justifyContent="end">
-                      <FormControlLabelPaymentTab value={false} control={<Radio disabled={isNetworkLoading} />} label="Shop" />
-                      <FormControlLabelPaymentTab value={true} control={<Radio disabled={isNetworkLoading} />} label="Client" />
+                      <FormControlLabelPaymentTab value={false} control={<Radio disabled={isNetworkLoading || disableChange} />} label="Shop" />
+                      <FormControlLabelPaymentTab value={true} control={<Radio disabled={isNetworkLoading || disableChange} />} label="Client" />
                     </Box>
                   </RadioGroup>
                 </TableCell>

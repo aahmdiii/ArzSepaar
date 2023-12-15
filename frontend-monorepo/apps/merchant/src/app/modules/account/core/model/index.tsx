@@ -13,16 +13,17 @@ export interface IMemberShipSelect {
 }
 
 export interface IMemberShipItem {
-  id: string;
-  created_at: string;
-  modified_at: string;
-  user: string;
-  shop: string;
-  invoices: string;
-  payments: string;
-  api_keys: string;
-  balances: string;
-  shop_settings: string;
+  affiliate_programs: string,
+  analytics: string,
+  created_at: string,
+  id: string,
+  modified_at: string,
+  payments_tools: string,
+  shop: string,
+  shop_settings: string,
+  transactions: string,
+  user: string,
+  wallet: string,
 }
 
 export interface IMemberShipSection {

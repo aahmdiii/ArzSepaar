@@ -26,22 +26,21 @@ export const Footer: FC<FooterText> = ({ footerText }) => {
       >
         {footerText.map((item, index) => {
           return (
-            <a href={item.link} style={{ textDecoration: 'none' }}>
+            <Link key={index} href={item.link} style={{ textDecoration: 'none' }}>
               <Typography
                 variant="xxSmallMedium"
                 color="tertiary.100"
-                key={index}
               >
                 {t(item.title)}
               </Typography>
-            </a>
+            </Link>
           );
         })}
       </Box>
       <Box display="flex" gap={1} padding={'5px'} className={'socialNetwork'}>
         {footerICon.map((item, index) => (
-          <Link href={item.link} target={'_blank'} underline={'none'}>
-            <IconFooterBox display="flex" alignItems="center" key={index}>
+          <Link key={index} href={item.link} target={'_blank'} underline={'none'}>
+            <IconFooterBox display="flex" alignItems="center">
               {item.icon}
             </IconFooterBox>
           </Link>

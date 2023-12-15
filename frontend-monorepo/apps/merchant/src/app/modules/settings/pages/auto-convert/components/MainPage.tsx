@@ -29,6 +29,7 @@ const MainPage: FC<IMainPage> = ({
   setAutoConvertSwitchValue,
   currencyList,
   autoConvertCurrencyName,
+  disableChange
 }) => {
   const { t } = useTranslation();
   const currencyName = () => {
@@ -136,7 +137,7 @@ const MainPage: FC<IMainPage> = ({
               callback={(event) => setAutoConvertSwitchValue(event)}
               isChecked={autoConvertSwitchValue}
               value={autoConvertSwitchValue}
-              isDisabled={false}
+              isDisabled={disableChange}
             />
           </Box>
           <Box display="flex" flexDirection="column" mt={2}>
@@ -167,6 +168,7 @@ const MainPage: FC<IMainPage> = ({
                 size="small"
                 sx={{ display: 'block', textAlign: 'start' }}
                 onClick={callback}
+                disabled={disableChange}
               >
                 {t('global.edit')}
               </Button>

@@ -25,6 +25,7 @@ export const SelectBoxCard: FC<ISelectBoxCard> = ({
   value,
   isLoading,
   tooltipText,
+  disableChange
 }) => {
   return (
     <Box mb={2}>
@@ -55,6 +56,7 @@ export const SelectBoxCard: FC<ISelectBoxCard> = ({
             options={optionsSelect}
             value={value}
             callback={callback}
+            isDisable={disableChange}
           />
         )}
       </Box>
@@ -205,6 +207,7 @@ const Payments: FC = () => {
         <Box paddingX={3} paddingTop={3}>
           <Box display="flex" flexDirection="column">
             <SelectBoxCard
+              disableChange={currentShop?.membership?.shop_settings !== 'CHANGE' && currentShop?.membership !== null}
               title={t('settings.payments.paymentMarkup')}
               description={t('settings.payments.paymentMarkupDescription')}
               callback={(event) => changeMarkup(event as string)}
@@ -215,6 +218,7 @@ const Payments: FC = () => {
             />
             <SelectBoxCard
               title={t('settings.payments.paymentCovering')}
+              disableChange={currentShop?.membership?.shop_settings !== 'CHANGE' && currentShop?.membership !== null}
               description={t('settings.payments.paymentCoveringDescription')}
               callback={(event) => changeOverpaid(event as string)}
               optionsSelect={optionsSelect}
@@ -237,6 +241,7 @@ const Payments: FC = () => {
           isNetworkLoading={isNetworkLoading}
           isServiceLoading={isServiceLoading}
           isLoadingTable={isLoadingCurrency}
+          disableChange={currentShop?.membership?.shop_settings !== 'CHANGE' && currentShop?.membership !== null}
         />
       </Box>
     </>

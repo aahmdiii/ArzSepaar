@@ -74,7 +74,7 @@ const Subscriptions: FC = () => {
         description="analytics.subscription.describe"
         moreDescription={t('analytics.subscription.moreDescribe')}
         callBack={() => navigate('/payment-tools/subscriptions/create')}
-        labelButton={t('global.create')}
+        labelButton={currentShop?.membership?.payments_tools !== 'CHANGE' && currentShop?.membership !== null ? undefined : t('global.create')}
       >
         <TableSubscriptions
           subscriptionsList={subscriptionsList}

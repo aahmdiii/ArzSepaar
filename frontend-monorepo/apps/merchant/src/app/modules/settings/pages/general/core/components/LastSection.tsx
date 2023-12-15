@@ -16,20 +16,22 @@ import { toast } from 'react-toastify';
 
 export interface ILastSection {
   shopId: string | undefined;
-  hmac_secret: string | undefined | null;
+  hmacSecret: string | undefined | null;
   tokenList: ITokenListItem[];
   isLoading: boolean;
   callbackGenerate: () => void;
   isLoadingGenerate: boolean;
+  isDisableButton: boolean
 }
 
 const LastSection: FC<ILastSection> = ({
   shopId,
-  hmac_secret,
+  hmacSecret,
   isLoading,
   tokenList,
   callbackGenerate,
   isLoadingGenerate,
+  isDisableButton
 }) => {
   const { t } = useTranslation();
   const copyToClipboard = useCallback((text: string | undefined) => {
@@ -71,10 +73,10 @@ const LastSection: FC<ILastSection> = ({
             display="flex"
             alignItems="center"
             sx={{ cursor: 'pointer' }}
-            onClick={() => copyToClipboard(hmac_secret ? hmac_secret : '')}
+            onClick={() => copyToClipboard(hmacSecret ? hmacSecret : '')}
           >
             <Typography variant="xLarge" color="success.main">
-              {hmac_secret == null ? 'Not Found' : hmac_secret}
+              {hmacSecret == null ? 'Not Found' : hmacSecret}
             </Typography>
             <SvgIcon sx={{ width: '20px', opacity: '0.6' }}>
               <CopyIcon />
@@ -116,7 +118,7 @@ const LastSection: FC<ILastSection> = ({
               <Button
                 variant="contained"
                 onClick={callbackGenerate}
-                disabled={isLoadingGenerate}
+                disabled={isLoadingGenerate || isDisableButton}
               >
                 {isLoadingGenerate && (
                   <CircularProgress size={20} sx={{ color: 'white', mr: 1 }} />

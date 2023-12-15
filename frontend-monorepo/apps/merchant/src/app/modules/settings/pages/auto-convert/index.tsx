@@ -148,6 +148,7 @@ const AutoConvert: FC = () => {
   return (
     <>
       <MainPage
+        disableChange={currentShop?.membership?.shop_settings !== 'CHANGE' && currentShop?.membership !== null}
         callback={() => setOpenModal(true)}
         autoConvertSwitchValue={autoConvertIsActive as boolean}
         setAutoConvertSwitchValue={(event) => {
