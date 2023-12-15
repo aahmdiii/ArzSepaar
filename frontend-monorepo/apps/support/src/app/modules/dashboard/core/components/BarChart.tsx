@@ -1,8 +1,17 @@
 import React, { FC } from 'react';
 import ReactEcharts from 'echarts-for-react';
 import { IBar } from '@support/app/modules/dashboard/core/model';
+import Skeleton from '@mui/material/Skeleton';
 
-const BarChart: FC<IBar> = ({ withdrawal, payment, createdAt }) => {
+const BarChart: FC<IBar> = ({
+  withdrawal,
+  payment,
+  createdAt,
+  monthlyBalanceLoading,
+}) => {
+  if (monthlyBalanceLoading) {
+    return <Skeleton variant="rectangular" height={300} />;
+  }
   const data = {
     legendData: ['Category A', 'Category B'],
     xAxisData: createdAt,
@@ -45,7 +54,7 @@ const BarChart: FC<IBar> = ({ withdrawal, payment, createdAt }) => {
     series: data.seriesData,
   };
 
-  return <ReactEcharts option={option} style={{ height: '320px' }} />;
+  return <ReactEcharts option={option} style={{ height: '300px' }} />;
 };
 
 export default BarChart;

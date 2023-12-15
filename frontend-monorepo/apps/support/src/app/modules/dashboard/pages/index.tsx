@@ -13,6 +13,7 @@ const Dashboard = () => {
   const [fee, setFee] = useState<number>();
   const [commission, setCommission] = useState<number>();
   const [dataMonthly, setDataMonthly] = useState<IDataMonthly[]>();
+  const [balance, setBalance] = useState<number>();
   const [dataPreliminaryShares, setDataPreliminaryShares] =
     useState<IDataPreliminaryShares[]>();
   const { mutate: getDailyNetwork, isLoading: dailyNetworkLoading } =
@@ -37,15 +38,29 @@ const Dashboard = () => {
     getMonthlyBalance(undefined, {
       onSuccess: ({ data }) => {
         setDataMonthly(data.results);
+        const lastCreatedAt = data.results[0];
+        let withdrawal = '';
+        let payment = '';
+        data.results.map((item: any) => {
+          if (item.created_at === lastCreatedAt.created_at) {
+            if (item.transaction_request_type === 'WITHDRAWAL') {
+              withdrawal = item.value;
+            } else {
+              payment = item.value;
+            }
+            setBalance(Number(payment) - Number(withdrawal));
+          }
+        });
       },
     });
-
+  }, []);
+  useEffect(() => {
     getDailyDeposit(undefined, {
       onSuccess: ({ data }) => {
         setDataPreliminaryShares(data?.preliminary_shares);
       },
     });
-  }, []);
+  }, [dataPreliminaryShares]);
   return (
     <Box>
       <TopSection
@@ -53,11 +68,13 @@ const Dashboard = () => {
         fee={fee}
         dailyNetworkLoading={dailyNetworkLoading}
         monthlyBalanceLoading={monthlyBalanceLoading}
+        balance={balance}
       />
       <Box marginTop="20px">
         <MiddleSection
           dataMonthly={dataMonthly}
           dataPreliminaryShares={dataPreliminaryShares}
+          monthlyBalanceLoading={monthlyBalanceLoading}
         />
       </Box>
     </Box>

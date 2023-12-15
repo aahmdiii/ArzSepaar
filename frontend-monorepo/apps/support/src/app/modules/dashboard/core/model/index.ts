@@ -21,4 +21,5 @@ export interface IBar {
   withdrawal: [string];
   payment: [string];
   createdAt: [string];
+  monthlyBalanceLoading: boolean;
 }

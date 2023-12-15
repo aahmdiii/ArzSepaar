@@ -12,12 +12,14 @@ type Top = {
   fee: number | undefined;
   monthlyBalanceLoading: boolean;
   dailyNetworkLoading: boolean;
+  balance: number | undefined;
 };
 const TopSection: FC<Top> = ({
   commission,
   fee,
   dailyNetworkLoading,
   monthlyBalanceLoading,
+  balance,
 }) => {
   return (
     <Box width="100%" display="flex" justifyContent="space-between" gap={2}>
@@ -64,8 +66,8 @@ const TopSection: FC<Top> = ({
             percent="+0"
           />
           <WidgetCard
-            title="Bounce"
-            value="2.364"
+            title="Balance"
+            value={balance}
             percent="+0"
             isLoading={monthlyBalanceLoading}
           />

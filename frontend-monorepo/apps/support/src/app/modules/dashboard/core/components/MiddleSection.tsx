@@ -12,8 +12,13 @@ import moment from 'moment';
 type Middle = {
   dataMonthly: IDataMonthly[] | undefined;
   dataPreliminaryShares: IDataPreliminaryShares[] | undefined;
+  monthlyBalanceLoading: boolean;
 };
-const MiddleSection: FC<Middle> = ({ dataMonthly, dataPreliminaryShares }) => {
+const MiddleSection: FC<Middle> = ({
+  dataMonthly,
+  dataPreliminaryShares,
+  monthlyBalanceLoading,
+}) => {
   const payment: any = [];
   const withdrawal: any = [];
   const createdAt: any = [];
@@ -37,11 +42,12 @@ const MiddleSection: FC<Middle> = ({ dataMonthly, dataPreliminaryShares }) => {
       </Box>
       <Box width="40%" height="100%">
         <MainContainer>
-          <Box padding="0 10px">
+          <Box padding="10px">
             <BarChart
               withdrawal={withdrawal}
               payment={payment}
               createdAt={createdAt}
+              monthlyBalanceLoading={monthlyBalanceLoading}
             />
           </Box>
         </MainContainer>

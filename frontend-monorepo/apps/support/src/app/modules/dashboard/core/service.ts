@@ -8,6 +8,6 @@ export const dashboardApi = {
     return apiService.get('/daily-network-stats/');
   },
   monthlyBalanceApi: () => {
-    return apiService.get('/monthly-balance-stats/');
+    return apiService.get('/monthly-balance-stats/?ordering=-created_at/');
   },
 };

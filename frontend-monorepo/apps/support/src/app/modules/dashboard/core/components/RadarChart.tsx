@@ -1,24 +1,28 @@
 import ReactEcharts from 'echarts-for-react';
 import React, { FC } from 'react';
 import { IDataPreliminaryShares } from '@support/app/modules/dashboard/core/model';
+import Skeleton from '@mui/material/Skeleton';
 
-type Radar = {
+type RadarChart = {
   dataPreliminaryShares: IDataPreliminaryShares[] | undefined;
 };
+const RadarChart: FC<RadarChart> = ({ dataPreliminaryShares }) => {
+  if (!dataPreliminaryShares) {
+    return <Skeleton variant="rectangular" height="300px" />;
+  }
+  const mappedData = dataPreliminaryShares?.map((e) => ({
+    name: e.preliminary,
+    max: e.value,
+  })) || [{ name: '', max: '' }];
 
-const RadarChart: FC<Radar> = ({ dataPreliminaryShares }) => {
-  const radarData = dataPreliminaryShares?.map((share) =>
-    Number(share.percentage)
-  );
+  const radarData =
+    dataPreliminaryShares?.map((share) => Number(share.percentage)) || [];
   const option = {
     legend: {
       data: ['Allocated Budget'],
     },
     radar: {
-      indicator: dataPreliminaryShares?.map((share) => ({
-        name: share.preliminary,
-        max: Number(share.value),
-      })),
+      indicator: mappedData,
     },
     tooltip: {
       show: true,
@@ -43,7 +47,6 @@ const RadarChart: FC<Radar> = ({ dataPreliminaryShares }) => {
           },
         },
         toolbox: {
-          // Add toolbox for zoom controls
           show: true,
           orient: 'vertical',
           left: 'right',
