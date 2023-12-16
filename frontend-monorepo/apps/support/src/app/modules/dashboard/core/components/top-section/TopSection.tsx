@@ -1,11 +1,11 @@
 import { FC } from 'react';
 import Box from '@mui/material/Box';
-import WidgetCard from '@support/app/modules/dashboard/core/components/widgetCard';
+import WidgetCard from '@support/app/modules/dashboard/core/components/top-section/widgetCard';
 import StyledWidget from '@support/app/modules/dashboard/core/style';
 import Typography from '@mui/material/Typography';
-import searching from '../assets/searching.png';
+import searching from '../../assets/searching.png';
 import { MainContainer } from '@new-zion/theme-ui';
-import MapChart from '@support/app/modules/dashboard/core/components/MapChart';
+import MapChart from '@support/app/modules/dashboard/core/components/top-section/MapChart';
 
 type Top = {
   commission: number | undefined;

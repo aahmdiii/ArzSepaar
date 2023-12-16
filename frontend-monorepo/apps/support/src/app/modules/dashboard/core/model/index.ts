@@ -17,9 +17,29 @@ export interface IDataPreliminaryShares {
   value: string;
 }
 
+export interface IDataCurrencyShares {
+  currency: string;
+  percentage: string;
+  value: string;
+}
+
 export interface IBar {
   withdrawal: [string];
   payment: [string];
-  createdAt: [string];
+  createdAt: string[];
   monthlyBalanceLoading: boolean;
+}
+
+export interface IListShop {
+  name: string;
+  active: boolean;
+  balance: string;
+  created_at: string;
+  id: string;
+}
+
+export interface IListRange {
+  network: string;
+  fee: string;
+  fee_percentage: number;
 }

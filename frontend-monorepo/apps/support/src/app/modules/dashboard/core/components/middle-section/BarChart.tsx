@@ -19,6 +19,7 @@ const BarChart: FC<IBar> = ({
       {
         type: 'bar',
         stack: 'stack',
+        name: 'Payment',
         data: payment,
         barWidth: 8,
         itemStyle: {
@@ -31,6 +32,7 @@ const BarChart: FC<IBar> = ({
       {
         type: 'bar',
         stack: 'stack',
+        name: 'Withdrawal',
         data: withdrawal,
         barWidth: 8,
         itemStyle: {
@@ -41,16 +43,32 @@ const BarChart: FC<IBar> = ({
       },
     ],
   };
-
-  // ECharts option configuration
   const option = {
+    tooltip: {
+      trigger: 'axis',
+      formatter: function (params: any) {
+        const category = params[0].axisValue;
+        let tooltipContent = `${category}<br/>`;
+
+        params.forEach((param: any) => {
+          const seriesName = param.seriesName;
+          const value = param.data;
+          tooltipContent += `${seriesName}: ${value}<br/>`;
+        });
+
+        return tooltipContent;
+      },
+    },
     legend: {
       data: data.legendData,
     },
     xAxis: {
       data: data.xAxisData,
+      inverse: true,
     },
-    yAxis: {},
+    yAxis: {
+      splitNumber: 5,
+    },
     series: data.seriesData,
   };
 

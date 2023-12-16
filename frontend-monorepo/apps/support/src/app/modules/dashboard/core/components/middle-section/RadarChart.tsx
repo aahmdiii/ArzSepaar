@@ -11,7 +11,7 @@ const RadarChart: FC<RadarChart> = ({ dataPreliminaryShares }) => {
     return <Skeleton variant="rectangular" height="300px" />;
   }
   const mappedData = dataPreliminaryShares?.map((e) => ({
-    name: e.preliminary,
+    name: e.preliminary.toLowerCase(),
     max: e.value,
   })) || [{ name: '', max: '' }];
 
@@ -23,6 +23,11 @@ const RadarChart: FC<RadarChart> = ({ dataPreliminaryShares }) => {
     },
     radar: {
       indicator: mappedData,
+      name: {
+        textStyle: {
+          fontSize: 12,
+        },
+      },
     },
     tooltip: {
       show: true,

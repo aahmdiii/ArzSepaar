@@ -1,26 +1,34 @@
 import Box from '@mui/material/Box';
-import TopSection from '@support/app/modules/dashboard/core/components/TopSection';
-import MiddleSection from '@support/app/modules/dashboard/core/components/MiddleSection';
+import TopSection from '@support/app/modules/dashboard/core/components/top-section/TopSection';
+import MiddleSection from '@support/app/modules/dashboard/core/components/middle-section/MiddleSection';
 import { useEffect, useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { dashboardApi } from '@support/app/modules/dashboard/core/service';
 import {
+  IDataCurrencyShares,
   IDataMonthly,
   IDataPreliminaryShares,
+  IListRange,
 } from '@support/app/modules/dashboard/core/model';
+import ButtonSection from '@support/app/modules/dashboard/core/components/button-section/ButtonSection';
+import LastSection from '@support/app/modules/dashboard/core/components/last-section/LastSection';
 
 const Dashboard = () => {
   const [fee, setFee] = useState<number>();
   const [commission, setCommission] = useState<number>();
   const [dataMonthly, setDataMonthly] = useState<IDataMonthly[]>();
+  const [dataDailyNetwork, setDataDailyNetwork] = useState<IListRange[]>();
   const [balance, setBalance] = useState<number>();
   const [dataPreliminaryShares, setDataPreliminaryShares] =
     useState<IDataPreliminaryShares[]>();
+  const [dataCurrencyShares, setDataCurrencyShares] =
+    useState<IDataCurrencyShares[]>();
   const { mutate: getDailyNetwork, isLoading: dailyNetworkLoading } =
     useMutation(dashboardApi.dailyNetworkApi);
   const { mutate: getMonthlyBalance, isLoading: monthlyBalanceLoading } =
     useMutation(dashboardApi.monthlyBalanceApi);
-  const { mutate: getDailyDeposit } = useMutation(dashboardApi.dailyDepositApi);
+  const { mutate: getDailyDeposit, isLoading: dailyDepositLoading } =
+    useMutation(dashboardApi.dailyDepositApi);
   useEffect(() => {
     getDailyNetwork(undefined, {
       onSuccess: ({ data }) => {
@@ -32,6 +40,7 @@ const Dashboard = () => {
         });
         setFee(allFee);
         setCommission(allCommission);
+        setDataDailyNetwork(data.results);
       },
     });
 
@@ -53,14 +62,13 @@ const Dashboard = () => {
         });
       },
     });
-  }, []);
-  useEffect(() => {
     getDailyDeposit(undefined, {
       onSuccess: ({ data }) => {
         setDataPreliminaryShares(data?.preliminary_shares);
+        setDataCurrencyShares(data?.currency_shares);
       },
     });
-  }, [dataPreliminaryShares]);
+  }, []);
   return (
     <Box>
       <TopSection
@@ -75,7 +83,17 @@ const Dashboard = () => {
           dataMonthly={dataMonthly}
           dataPreliminaryShares={dataPreliminaryShares}
           monthlyBalanceLoading={monthlyBalanceLoading}
+          dataDailyNetwork={dataDailyNetwork}
         />
+      </Box>
+      <Box marginTop="20px">
+        <ButtonSection
+          dataCurrencyShares={dataCurrencyShares}
+          dailyDepositLoading={dailyDepositLoading}
+        />
+      </Box>
+      <Box marginTop="20px">
+        <LastSection dataDailyNetwork={dataDailyNetwork} />
       </Box>
     </Box>
   );

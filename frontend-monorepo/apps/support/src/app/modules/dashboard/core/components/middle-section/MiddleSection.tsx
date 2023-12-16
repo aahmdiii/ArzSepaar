@@ -1,18 +1,22 @@
-import { FC } from 'react';
+import React, { FC } from 'react';
 import Box from '@mui/material/Box';
-import RadarChart from '@support/app/modules/dashboard/core/components/RadarChart';
+import RadarChart from '@support/app/modules/dashboard/core/components/middle-section/RadarChart';
 import { MainContainer } from '@new-zion/theme-ui';
-import BarChart from '@support/app/modules/dashboard/core/components/BarChart';
+import BarChart from '@support/app/modules/dashboard/core/components/middle-section/BarChart';
 import {
   IDataMonthly,
   IDataPreliminaryShares,
+  IListRange,
 } from '@support/app/modules/dashboard/core/model';
 import moment from 'moment';
+import Typography from '@mui/material/Typography';
+import { ZionColor } from '@mui/material/styles/createPalette';
 
 type Middle = {
   dataMonthly: IDataMonthly[] | undefined;
   dataPreliminaryShares: IDataPreliminaryShares[] | undefined;
   monthlyBalanceLoading: boolean;
+  dataDailyNetwork: IListRange[] | undefined;
 };
 const MiddleSection: FC<Middle> = ({
   dataMonthly,
@@ -31,24 +35,38 @@ const MiddleSection: FC<Middle> = ({
       withdrawal.push(i.value);
     }
   });
+  const allCreatedAt: string[] = Array.from(new Set(createdAt));
+
   return (
     <Box width="100%" display="flex" gap={2} justifyContent="space-between">
-      <Box width="58%" height="100%">
+      <Box width="58%">
         <MainContainer>
           <Box padding="10px">
-            <RadarChart dataPreliminaryShares={dataPreliminaryShares} />
-          </Box>
-        </MainContainer>
-      </Box>
-      <Box width="40%" height="100%">
-        <MainContainer>
-          <Box padding="10px">
+            <Typography
+              variant="largeBold"
+              color={(theme) => (theme.palette.primary as ZionColor)['dark']}
+            >
+              Daily transactions
+            </Typography>
             <BarChart
               withdrawal={withdrawal}
               payment={payment}
-              createdAt={createdAt}
+              createdAt={allCreatedAt}
               monthlyBalanceLoading={monthlyBalanceLoading}
             />
+          </Box>
+        </MainContainer>
+      </Box>
+      <Box width="40%">
+        <MainContainer>
+          <Box padding="10px">
+            <Typography
+              variant="largeBold"
+              color={(theme) => (theme.palette.primary as ZionColor)['dark']}
+            >
+              Preliminary shares
+            </Typography>
+            <RadarChart dataPreliminaryShares={dataPreliminaryShares} />
           </Box>
         </MainContainer>
       </Box>
