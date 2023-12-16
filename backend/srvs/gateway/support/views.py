@@ -1047,11 +1047,13 @@ class DailyTotalDepositStatsViewSet(ListModelMixin, GenericViewSet):
 
         for preliminary in preliminaries:
             if preliminary not in existed_preliminaries_data:
-                preliminary_shares_data.append({
-                    "preliminary": preliminary,
-                    "percentage": "0",
-                    "value": "0",
-                })
+                preliminary_shares_data.append(
+                    {
+                        "preliminary": preliminary,
+                        "percentage": "0",
+                        "value": "0",
+                    },
+                )
 
         result = {
             "currency_shares": currency_shares_serializer.data,

@@ -1519,6 +1519,18 @@ class Member(BaseAbstractModel):
 
         return super().save(*args, **kwargs)
 
+    def delete(self, *args, **kwargs):
+        with db_transaction.atomic():
+            user: User = self.user
+
+            if user.default_shop == self.shop.id:
+                user.default_shop = user.available_shops.exclude(
+                    id=self.shop.id,
+                ).first()
+                user.save()
+
+            super().delete(*args, **kwargs)
+
 
 class ShopIP(BaseAbstractModel):
     class Status(TextChoices):
