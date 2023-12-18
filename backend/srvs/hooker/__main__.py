@@ -47,7 +47,7 @@ def hooker(hook: dict):
 
     for _ in range(3):
         try:
-            hmac_secret = json.dumps(hook["hmac_secret"])
+            hmac_secret = hook["hmac_secret"]
             signature = cipher.sign(data, hmac_secret)
             response = client.post(
                 url=hook["url"],
