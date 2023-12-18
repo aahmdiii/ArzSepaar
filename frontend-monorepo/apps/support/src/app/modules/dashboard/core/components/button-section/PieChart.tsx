@@ -1,7 +1,7 @@
 import React, { FC } from 'react';
 import ReactEcharts from 'echarts-for-react';
 import { IDataCurrencyShares } from '@support/app/modules/dashboard/core/model';
-import { CurrencyInfo } from '@new-zion/theme-ui';
+import { currencyInfo } from '@new-zion/theme-ui';
 import Skeleton from '@mui/material/Skeleton';
 
 type PieChart = {
@@ -15,7 +15,7 @@ const PieChart: FC<PieChart> = ({ dataCurrencyShares }) => {
     value: parseFloat(share.value),
     name: share.currency,
     itemStyle: {
-      color: CurrencyInfo[share.currency]?.color,
+      color: currencyInfo[share.currency]?.color,
     },
   }));
   const option = {

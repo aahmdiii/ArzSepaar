@@ -6,10 +6,10 @@ import { ZionColor } from '@mui/material/styles/createPalette';
 import SvgIcon from '@mui/material/SvgIcon';
 import Divider from '@mui/material/Divider';
 import { styled } from '@mui/material/styles';
-import CurrencyInfo from '../../constant/currency-info';
+import currencyInfo from '../../constant/currency-info';
 
 const TooltipDivider = styled(Divider)<IToolTip>(({ theme, data, index }) => ({
-  backgroundColor: CurrencyInfo[data[index]?.currency_name]['color'],
+  backgroundColor: currencyInfo[data[index]?.currency_name]['color'],
   width: '100%',
   marginTop: '5px',
 }));
@@ -19,7 +19,7 @@ const TooltipNetwork: FC<IToolTip> = ({ data, index }) => {
       <Box display="flex" flexDirection="row" alignItems="center">
         <Box display="flex">
           <SvgIcon sx={{ width: '24px', height: '24px' }}>
-            {CurrencyInfo[data[index]?.currency_name]['img']}
+            {currencyInfo[data[index]?.currency_name]['img']}
           </SvgIcon>
         </Box>
         <Box textAlign="center">

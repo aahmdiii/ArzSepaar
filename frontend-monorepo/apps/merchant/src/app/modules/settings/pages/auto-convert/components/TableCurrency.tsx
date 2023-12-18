@@ -2,7 +2,7 @@ import {FC} from 'react';
 import TableCell from '@mui/material/TableCell';
 import SvgIcon from '@mui/material/SvgIcon';
 import Box from '@mui/material/Box';
-import {CurrencyInfo, ZionCheckbox} from '@new-zion/theme-ui';
+import {currencyInfo, ZionCheckbox} from '@new-zion/theme-ui';
 import {TableRowSettingsPage} from '@merchant/app/modules/settings/core/style';
 import {ITableCurrency} from '@merchant/app/modules/settings/core/model';
 
@@ -14,7 +14,7 @@ const TableCurrency:FC<ITableCurrency> = ({ listCurrency, changeAutoConvertStatu
           <TableCell align="left" sx={{ p: 0 }}>
             <Box display="flex" alignItems="center" gap={2}>
               <SvgIcon>
-                {CurrencyInfo[row.name].img}
+                {currencyInfo[row.name].img}
               </SvgIcon>
               {row.name}
             </Box>

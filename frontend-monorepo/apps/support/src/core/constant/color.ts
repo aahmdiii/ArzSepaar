@@ -1,4 +1,6 @@
-import { IColorStatus } from '@merchant/app/modules/transactions/core/model';
+export interface IColorStatus {
+  [key: string]: string;
+}
 
 export const colorStatus: IColorStatus = {
   accepted: '#09BA69',

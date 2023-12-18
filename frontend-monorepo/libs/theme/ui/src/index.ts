@@ -23,7 +23,7 @@ import Back from './lib/back';
 import Charts from './lib/charts';
 import WarningContainer from './lib/warning-container'
 import ZionDrawer from './lib/zion-drawer';
-import CurrencyInfo from './constant/currency-info';
+import currencyInfo from './constant/currency-info';
 import DateInput from './lib/date-input';
 import DatePicker from './lib/date-picker';
 import colors from './config/variable/colors';
@@ -55,7 +55,7 @@ export {
   Charts,
   WarningContainer,
   ZionDrawer,
-  CurrencyInfo,
+  currencyInfo,
   DateInput,
   DatePicker,
   colors,

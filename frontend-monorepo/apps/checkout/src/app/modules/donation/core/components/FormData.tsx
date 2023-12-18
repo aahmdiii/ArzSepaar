@@ -4,7 +4,7 @@ import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import Box from '@mui/material/Box';
 import SvgIcon from '@mui/material/SvgIcon';
-import { CurrencyInfo } from '@new-zion/theme-ui';
+import { currencyInfo } from '@new-zion/theme-ui';
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
 import React, { FC } from 'react';
@@ -36,7 +36,7 @@ const FormData: FC<Props> = ({ donation, formData, setFormData, onSubmit }) => {
             <MenuItem value={item.name} key={index}>
               <Box display={'flex'} alignItems={'center'} gap={2}>
                 <SvgIcon sx={{ width: '28px', height: '28px', ml: 0.5 }}>
-                  {CurrencyInfo[item?.name]?.img}
+                  {currencyInfo[item?.name]?.img}
                 </SvgIcon>
                 {item.currency_name}
               </Box>

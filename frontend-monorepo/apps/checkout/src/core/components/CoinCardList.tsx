@@ -4,7 +4,7 @@ import Typography from '@mui/material/Typography';
 import React, { FC } from 'react';
 import { CoinCardItem } from '@checkout/core/style';
 import SvgIcon from '@mui/material/SvgIcon';
-import { CurrencyInfo } from '@new-zion/theme-ui';
+import { currencyInfo } from '@new-zion/theme-ui';
 import { IShopCurrency } from '@checkout/core/models';
 
 type Props = {
@@ -28,7 +28,7 @@ const CoinCardList: FC<Props> = ({ currencies, onSelect }) => {
             onClick={() => onSelectCurrency(item)}
           >
             <SvgIcon sx={{ width: '60px', height: '60px', ml: 0.5 }}>
-              {CurrencyInfo[item?.name]?.img}
+              {currencyInfo[item?.name]?.img}
             </SvgIcon>
             <Stack>
               <Typography variant={'largeBold'} color={'tertiary.600'}>

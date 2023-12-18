@@ -10,7 +10,7 @@ import { MainContainer } from '@new-zion/theme-ui';
 import Typography from '@mui/material/Typography';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import Divider from '@mui/material/Divider';
-import CurrencyInfo from '../../../../../../../../../libs/theme/ui/src/constant/currency-info';
+import currencyInfo from '../../../../../../../../../libs/theme/ui/src/constant/currency-info';
 import SvgIcon from '@mui/material/SvgIcon';
 import Skeleton from '@mui/material/Skeleton';
 import TableSection from '@support/app/modules/dashboard/core/components/button-section/TableSection';
@@ -120,7 +120,7 @@ const ButtonSection: FC<ButtonSection> = ({
                             }}
                           >
                             {
-                              CurrencyInfo[dataCurrencyShares[index]?.currency][
+                              currencyInfo[dataCurrencyShares[index]?.currency][
                                 'img'
                               ]
                             }

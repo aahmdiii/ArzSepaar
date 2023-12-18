@@ -11,7 +11,7 @@ import Box from '@mui/material/Box';
 import { headerList } from '../constant';
 import { IDataPercentage } from '../../../../core/model';
 import SvgIcon from '@mui/material/SvgIcon';
-import { CurrencyInfo } from '@new-zion/theme-ui';
+import { currencyInfo } from '@new-zion/theme-ui';
 
 type IData = {
   data?: IDataPercentage[];
@@ -29,7 +29,7 @@ const TableCurrency: FC<IData> = ({ data, isLoading }) => {
                 <SvgIcon
                   sx={{ width: '24px', height: '24px', marginRight: '5px' }}
                 >
-                  {CurrencyInfo[data[index].currency_name]['img']}
+                  {currencyInfo[data[index].currency_name]['img']}
                 </SvgIcon>
                 <Typography variant="xxSmallMedium">
                   {row.currency_name}

@@ -16,9 +16,9 @@ const Template: StoryFn<typeof ZionSelect> = (args) => <ZionSelect {...args} />;
 
 export const Playground = Template.bind({});
 let value = 'value';
-const changeSelect = (e: string) => {
+const changeSelect = (e: string | number) => {
   console.log(e, 'event ');
-  value = e;
+  value = e.toString();
 };
 Playground.args = {
   options: [
@@ -27,6 +27,7 @@ Playground.args = {
   ],
   value: 'value',
 };
+
 
 export const Default = () => (
   <Box minWidth={'200px'} my="2rem">

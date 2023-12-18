@@ -18,7 +18,7 @@ interface CoinInfo {
   img: JSX.Element;
 }
 
-const CurrencyInfo: Record<string, CoinInfo> = {
+const currencyInfo: Record<string, CoinInfo> = {
   BTC: {
     color: '#F7931A',
     img: <Bitcoin />,
@@ -81,4 +81,4 @@ const CurrencyInfo: Record<string, CoinInfo> = {
   },
 };
 
-export default CurrencyInfo;
+export default currencyInfo;

@@ -1,5 +1,5 @@
 import React, { FC } from 'react';
-import { CurrencyInfo, MainContainer, ZionSwitch } from '@new-zion/theme-ui';
+import { currencyInfo, MainContainer, ZionSwitch } from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import SvgIcon from '@mui/material/SvgIcon';
@@ -16,7 +16,7 @@ const CurrencyItemBox: FC<ICurrencyItemBox> = ({ currencyTitle }) => {
   return (
     <CurrencyBox padding={1} borderRadius={2} gap={1}>
       <SvgIcon sx={{ cursor: 'default' }}>
-        {CurrencyInfo[currencyTitle].img}
+        {currencyInfo[currencyTitle].img}
       </SvgIcon>
       <Typography variant="smallMedium">{currencyTitle}</Typography>
     </CurrencyBox>

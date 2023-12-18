@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {CurrencyInfo, TableList, TableRowsLoader, ZionBaseCard} from '@new-zion/theme-ui';
+import {currencyInfo, TableList, TableRowsLoader, ZionBaseCard} from '@new-zion/theme-ui';
 import TableCell from '@mui/material/TableCell';
 import {headerTableCommissionsSettings} from '../constant';
 import SvgIcon from '@mui/material/SvgIcon';
@@ -30,7 +30,7 @@ const TableCommission:FC<ITableCommission> = ({ changeNetworkVal, changeServiceV
                 <TableCell align="left" sx={{ p: 0 }}>
                   <Box display="flex" alignItems="center" gap={2}>
                     <SvgIcon>
-                      {CurrencyInfo[row.name].img}
+                      {currencyInfo[row.name].img}
                     </SvgIcon>
                     {row.name}
                   </Box>

@@ -1,6 +1,6 @@
 import {styled} from '@mui/material/styles';
 import Box, {BoxProps} from '@mui/material/Box';
-import {CurrencyInfo} from '@new-zion/theme-ui';
+import {currencyInfo} from '@new-zion/theme-ui';
 import {ZionColor} from '@mui/material/styles/createPalette';
 
 export interface IPercentBox extends BoxProps {
@@ -19,7 +19,7 @@ export const PercentBox = styled(Box)<IPercentBox>(
   ({theme, percent, currency}) => ({
     width: `${percent}%`,
     height: '100%',
-    backgroundColor: CurrencyInfo[currency]['color'],
+    backgroundColor: currencyInfo[currency]['color'],
     cursor: 'pointer',
   })
 );

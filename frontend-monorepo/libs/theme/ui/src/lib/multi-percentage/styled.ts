@@ -2,7 +2,7 @@ import {styled} from '@mui/material/styles';
 import {ZionColor} from '@mui/material/styles/createPalette';
 import Box from '@mui/material/Box';
 import {IPercent} from './model';
-import CurrencyInfo from '../../constant/currency-info';
+import currencyInfo from '../../constant/currency-info';
 
 export const ZionWrapper = styled('div')(({theme}) => ({
   display: 'flex',
@@ -18,7 +18,7 @@ export const Percent = styled(Box)<IPercent>(
   ({theme, percentage, currencyName}) => ({
     width: `${percentage}%`,
     height: '100%',
-    backgroundColor: CurrencyInfo[currencyName]['color'],
+    backgroundColor: currencyInfo[currencyName]['color'],
     cursor: 'pointer',
   })
 );

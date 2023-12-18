@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import {CurrencyInfo, MainContainer} from '@new-zion/theme-ui';
+import {currencyInfo, MainContainer} from '@new-zion/theme-ui';
 import Divider from '@mui/material/Divider';
 import SvgIcon from '@mui/material/SvgIcon';
 import Skeleton from '@mui/material/Skeleton';
@@ -17,7 +17,7 @@ const CurrencyCard:FC<ICurrencyCard> = ({ currencyItem, callbackCoin, disableCha
       disabled={disableChange}
     >
       <SvgIcon sx={{ width: '26px', height: '26px', mr: 1 }}>
-        {CurrencyInfo[currencyItem.name].img}
+        {currencyInfo[currencyItem.name].img}
       </SvgIcon>
       <Typography>
         {currencyItem.name}

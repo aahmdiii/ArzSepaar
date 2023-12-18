@@ -1,5 +1,5 @@
 import Box from '@mui/material/Box';
-import {CurrencyInfo, MainContainer, TableList,} from '@new-zion/theme-ui';
+import {currencyInfo, MainContainer, TableList,} from '@new-zion/theme-ui';
 import {headerTable, IIDetailTable,} from '@merchant/app/modules/wallet/core/constant';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
@@ -64,8 +64,8 @@ const BalanceDetailTable: FC<IBalanceDetailTable> = ({
                   <TableCell>
                     <Box display="flex" gap={1}>
                       <SvgIcon>
-                        {CurrencyInfo[row.currency_name] &&
-                          CurrencyInfo[row.currency_name].img}
+                        {currencyInfo[row.currency_name] &&
+                          currencyInfo[row.currency_name].img}
                         {row.icon}
                       </SvgIcon>
                       <Typography variant="xxSmallMedium">

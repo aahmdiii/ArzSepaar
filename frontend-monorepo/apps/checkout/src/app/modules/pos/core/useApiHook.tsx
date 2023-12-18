@@ -15,7 +15,7 @@ import Keyboard from '@checkout/app/modules/pos/core/components/Keyboard';
 import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import SvgIcon from '@mui/material/SvgIcon';
-import { CurrencyInfo } from '@new-zion/theme-ui';
+import { currencyInfo } from '@new-zion/theme-ui';
 import Button from '@mui/material/Button';
 import { initialPos, posDtoOut } from '@checkout/app/modules/pos/core/constant';
 
@@ -150,7 +150,7 @@ const useApiHook = ({ setStep }: Props) => {
             <MenuItem value={item.name} key={index}>
               <Box display={'flex'} alignItems={'center'} gap={2}>
                 <SvgIcon sx={{ width: '28px', height: '28px', ml: 0.5 }}>
-                  {CurrencyInfo[item?.name]?.img}
+                  {currencyInfo[item?.name]?.img}
                 </SvgIcon>
                 {item.currency_name}
               </Box>
