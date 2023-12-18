@@ -1789,6 +1789,7 @@ class DonationLink(PreliminaryTransaction):
     require_social_link: BooleanField[bool] = BooleanField()
     show_social_link: BooleanField[bool] = BooleanField()
     visited_count: IntegerField = IntegerField(default=0)
+    active: BooleanField[bool] = BooleanField(default=True)
 
     @property
     def transactions_count(self: Self):

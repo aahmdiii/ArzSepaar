@@ -340,6 +340,7 @@ class DonationLinkSerializer(BaseSerializer):
             "show_social_link",
             "visited_count",
             "transactions_count",
+            "active",
         ]
 
 

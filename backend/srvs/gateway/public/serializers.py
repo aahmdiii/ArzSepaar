@@ -16,6 +16,7 @@ from typing_extensions import (
 
 from backend.srvs.gateway.core.exceptions import (
     CurrencyDoesNotExist,
+    DonationInactive,
     DonationLinkDoesNotExist,
     PosLinkDoesNotExist,
     SubscriptionCustomerDoesNotExist,
@@ -216,6 +217,9 @@ class DonationGeneratePayment(BaseSerializer):
             )
         except DonationLink.DoesNotExist:
             raise DonationLinkDoesNotExist
+
+        if not donation.active:
+            raise DonationInactive
 
         validated_data["preliminary_transaction"] = donation
 

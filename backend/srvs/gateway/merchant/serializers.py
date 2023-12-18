@@ -818,6 +818,7 @@ class DonationLinkSerializer(BaseSerializer):
     visited_count: IntegerField = IntegerField(read_only=True)
     transactions_count: IntegerField = IntegerField(read_only=True)
     reference: CharField = CharField(read_only=True)
+    active: BooleanField = BooleanField(required=False)
 
     class Meta:
         model = DonationLink
@@ -836,6 +837,7 @@ class DonationLinkSerializer(BaseSerializer):
             "show_social_link",
             "visited_count",
             "transactions_count",
+            "active",
         ]
 
     def create(self: Self, validated_data):

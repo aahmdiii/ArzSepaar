@@ -220,6 +220,12 @@ class DonationLinkDoesNotExist(APIException):
     default_code = "not_found_donation"
 
 
+class DonationInactive(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "donation with this slug is currently inactive"
+    default_code = "inactive_donation"
+
+
 class PosLinkDoesNotExist(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "pos link does not found with this slug"
