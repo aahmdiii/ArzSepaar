@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM node:18.16.0-slim as BUILD
+FROM node:18.19.0-slim as BUILD
 
 # install dependencies
 WORKDIR /code
