@@ -154,6 +154,7 @@ from backend.srvs.gateway.core.exceptions import (
     SubscriptionInactiveError,
     TooManyShops,
     TransferToBinanceNotFound,
+    UnavailableNetwork,
     UnderMinimumAcceptedAmount,
 )
 from backend.srvs.gateway.core.settings import (
@@ -758,6 +759,9 @@ class Network(BaseAbstractModel):
                     .order_by("read_at")
                     .first()
                 )
+                if not wallet:
+                    raise UnavailableNetwork
+
             wallet.read_at = timezone.now()
             wallet.save()
             return wallet

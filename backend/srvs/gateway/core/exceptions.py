@@ -196,6 +196,12 @@ class InvalidWalletException(APIException):
     default_code = "invalid_wallet"
 
 
+class UnavailableNetwork(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "not available network at this moment"
+    default_code = "not_available_network"
+
+
 class UserDoesNotExist(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "user does not found with this email address"
