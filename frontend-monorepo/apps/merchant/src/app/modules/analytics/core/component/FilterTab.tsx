@@ -22,7 +22,7 @@ export interface IFilterTab {
   totalAmount?: string | number;
   setCreatedAtGt: (e: string) => void;
   setCreatedAtLt: (e: string) => void;
-  setTypeUnit?: (e: string) => void;
+  setTypeUnit: (e: string) => void;
   isDatePickerOpen: boolean;
   setIsDatePickerOpen: React.Dispatch<React.SetStateAction<boolean>>;
   stateDatePicker: StateType[];
