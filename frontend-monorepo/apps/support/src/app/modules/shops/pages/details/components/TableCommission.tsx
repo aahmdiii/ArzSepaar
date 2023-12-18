@@ -24,7 +24,6 @@ const TableCommission: FC<CurrenciesList> = ({ list }) => {
   const dataTableLabel = () => {
     return headerTableCommission;
   };
-  console.log(list);
   return (
     <TableList headerCells={dataTableLabel()}>
       {list ? (

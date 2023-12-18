@@ -9,7 +9,7 @@ const App = () => {
   return (
     <MainContainerApp>
       <Outlet />
-      <LoadingProcess open={loading} />
+      {/*<LoadingProcess open={loading} />*/}
     </MainContainerApp>
   );
 };

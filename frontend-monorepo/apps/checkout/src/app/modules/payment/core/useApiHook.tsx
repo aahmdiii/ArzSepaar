@@ -13,11 +13,11 @@ import InfoIcon from '@new-zion/assets/svg/exclamation-circle.svg';
 import Typography from '@mui/material/Typography';
 
 type Props = {
-  hasTime: boolean|null;
+  pause: boolean;
   paymentInfo: PaymentInfoType | null;
   setPaymentInfo: React.Dispatch<React.SetStateAction<PaymentInfoType | null>>;
 };
-const useApiHook = ({ hasTime, paymentInfo, setPaymentInfo }: Props) => {
+const useApiHook = ({ paymentInfo, setPaymentInfo, pause }: Props) => {
   // ---------------------- variables ----------------------------
 
   const { id } = useParams();
@@ -37,7 +37,11 @@ const useApiHook = ({ hasTime, paymentInfo, setPaymentInfo }: Props) => {
     }
   };
   const checkTime = () => {
-    if (hasTime !== false && paymentInfo) {
+    if (
+      paymentInfo?.status !== 'Expired' &&
+      paymentInfo &&
+      !pause
+    ) {
       return (
         <>
           <SectionOne

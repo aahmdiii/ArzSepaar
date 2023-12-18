@@ -22,7 +22,6 @@ const CurrencyStatistics: FC = () => {
   const [createdAtGt, setCreatedAtGt] = useState('');
   const [createdAtLt, setCreatedAtLt] = useState('');
   const [isShowAllTime, setIsShowAllTime] = useState(true);
-  const [typeUnit, setTypeUnit] = useState('month');
 
   useEffect(() => {
     getDailyCurrenciesDeposit(
@@ -57,7 +56,6 @@ const CurrencyStatistics: FC = () => {
     setCreatedAtLt(moment(date).format('YYYY-MM-DD'));
   }, []);
 
-  dailyCurrenciesList?.map((i) => TotalAmount(i));
   const [openModalDatePickerRange, setOpenModalDAtePrickerRange] =
     useState(false);
   const [datePickerField, setDatePickerField] = useState([
@@ -90,7 +88,7 @@ const CurrencyStatistics: FC = () => {
           acceptDatePicker={acceptedDatePicker}
           isShowAllTime={isShowAllTime}
           setIsShowAllTime={setIsShowAllTime}
-          setTypeUnit={setTypeUnit}
+          setTypeUnit={() => null}
         />
         <MultiPercentage data={dailyCurrenciesList} />
       </Box>

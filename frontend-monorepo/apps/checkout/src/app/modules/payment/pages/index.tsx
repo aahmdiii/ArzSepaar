@@ -21,11 +21,9 @@ import { footerText } from '@checkout/core/constant';
 
 const Payment = () => {
   // ---------------------- variables ----------------------------
-  const [hasTime, setHasTime] = useState<boolean | null>(null);
   const [paymentInfo, setPaymentInfo] = useState<PaymentInfoType | null>(null);
   const { pause, setPause } = useContext(PauseContext);
-  const { checkTime } = useApiHook({ hasTime, paymentInfo, setPaymentInfo });
-
+  const { checkTime } = useApiHook({ paymentInfo, setPaymentInfo, pause });
   return (
     <>
       <PaymentHeader>
@@ -59,7 +57,6 @@ const Payment = () => {
                 <Timer
                   expiryDate={new Date(paymentInfo.due_date)}
                   isPause={pause}
-                  onExpiryDate={() => setHasTime(false)}
                 />
               </Stack>
               <OrderInfo

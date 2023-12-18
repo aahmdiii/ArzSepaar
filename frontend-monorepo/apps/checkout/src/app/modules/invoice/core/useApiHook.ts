@@ -28,19 +28,16 @@ const useApiHook = ({ setUrl, setCurrencies, invoice, setInvoice }: Props) => {
     setUrl(newValue);
     switch (newValue) {
     case TYPE_CURRENCIES.POPULAR:
-      console.log(invoice.shop_currencies);
       filterCurrencies = invoice.shop_currencies.filter(
         (item) => item.currency_popular === 'True'
       );
       break;
     case TYPE_CURRENCIES.STABLE:
-      console.log(invoice.shop_currencies);
       filterCurrencies = invoice.shop_currencies.filter(
         (item) => item.currency_stable === 'True'
       );
       break;
     default:
-      console.log(invoice.shop_currencies);
       filterCurrencies = invoice.shop_currencies;
       break;
     }

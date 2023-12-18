@@ -36,7 +36,7 @@ const SectionTwo: FC<Props> = ({ amount, currency, address }) => {
           mb={'5px'}
           sx={{ fontWeight: 400, opacity: 0.68 }}
         >
-          Amount to tranfer
+          Amount to transfer
         </Typography>
         <Typography variant={'mediumSemiBold'} color={'tertiary.700'}>
           {/* {`${amount} ${coin} (${network})`}*/}
