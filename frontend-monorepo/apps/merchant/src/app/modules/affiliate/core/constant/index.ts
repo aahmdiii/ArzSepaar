@@ -74,7 +74,7 @@ export const optionDataReferral = [
     value: 'WEBSITE',
   },
   {
-    label: 'Registration Page',
+    label: 'Registration page',
     value: 'REGISTER',
   },
 ];

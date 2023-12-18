@@ -99,21 +99,21 @@ const FilterContainer: FC<IFilterContainer> = ({
                       onClose={closeExport}
                     >
                       <MenuItem>
-                        <ExportExcel
-                          fileName={fileName}
-                          clickForDownload={dataExportExcel}
-                          dataForDownload={dataForDownload}
-                          isLoading={isLoadingExcel}
-                          apply={applyExcel}
-                        />
-                      </MenuItem>
-                      <MenuItem>
                         <ExportPdf
                           fileName={fileName}
                           clickForDownload={dataExportPdf}
                           dataForDownload={dataForDownloadPdf}
                           isLoading={isLoadingPdf}
                           apply={applyPdf}
+                        />
+                      </MenuItem>
+                      <MenuItem>
+                        <ExportExcel
+                          fileName={fileName}
+                          clickForDownload={dataExportExcel}
+                          dataForDownload={dataForDownload}
+                          isLoading={isLoadingExcel}
+                          apply={applyExcel}
                         />
                       </MenuItem>
                     </Menu>

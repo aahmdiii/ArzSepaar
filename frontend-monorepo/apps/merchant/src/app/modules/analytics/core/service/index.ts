@@ -26,8 +26,18 @@ export const analyticsAPI = {
       queryParameters
     );
   },
-  useDailyCurrenciesDeposit: ({ id }: Id) =>
-    apiService.get(SHOP_URL + id + '/daily-currencies-deposits/'),
+  useDailyCurrenciesDeposit: (params: Params) => {
+    const queryParameters = {
+      params: {
+        created_at__gt: params.params.created_at__gt,
+        created_at__lt: params.params.created_at__lt,
+      },
+    };
+    return apiService.get(
+      SHOP_URL + params.id + '/daily-currencies-deposits/',
+      queryParameters
+    );
+  },
 
   useTotalSummery: ({ id }: Id) => {
     return apiService.get(SHOP_URL + id + '/total-deposits-summary/');

@@ -5,6 +5,7 @@ import Typography from '@mui/material/Typography';
 import mobileVector from '@new-zion/assets/png/mobile.png';
 import laptopVector from '@new-zion/assets/png/laptop.png';
 import { useTranslation } from 'react-i18next';
+import { ZionColor } from '@mui/material/styles/createPalette';
 
 export interface ICardFooter {
   imageAddress: string;
@@ -27,6 +28,12 @@ export const CardFooter: FC<ICardFooter> = ({
       <img src={imageAddress} width="100%" alt="image" />
       <Typography variant="largeBold">{title}</Typography>
       <Typography variant="smallMedium">{description}</Typography>
+      <Typography
+        variant="smallMedium"
+        color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+      >
+        21 April 2023
+      </Typography>
     </Box>
   );
 };

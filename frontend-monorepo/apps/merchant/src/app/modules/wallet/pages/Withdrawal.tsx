@@ -15,7 +15,12 @@ import { toast } from 'react-toastify';
 import Skeleton from '@mui/material/Skeleton';
 import CircularProgress from '@mui/material/CircularProgress';
 import { ZionColor } from '@mui/material/styles/createPalette';
-import {IAvailableCoin, IWithdrawalData, IOptionItem, IWalletAddress} from '../core/model';
+import {
+  IAvailableCoin,
+  IWithdrawalData,
+  IOptionItem,
+  IWalletAddress,
+} from '../core/model';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
 import { apiSecurity } from '@merchant/app/modules/account/pages/security/core/service';
 
@@ -46,7 +51,9 @@ const Withdrawal: FC = () => {
     currency_name: '',
   });
   const [isOpenModalOtp, setIsOpenModalOtp] = useState<boolean>(false);
-  const [allWalletAddress, setAllWalletAddress] = useState<IWalletAddress[]>([])
+  const [allWalletAddress, setAllWalletAddress] = useState<IWalletAddress[]>(
+    []
+  );
 
   const generateWithdraw = (event: string) => {
     postWithdrawal(
@@ -129,12 +136,12 @@ const Withdrawal: FC = () => {
           label: item.address,
         });
       }
-    })
-    setWithDrawData(prevState => ({
+    });
+    setWithDrawData((prevState) => ({
       ...prevState,
-      address: listWallets[0]?.value as string
+      address: listWallets[0]?.value as string,
     }));
-    setWalletList(listWallets)
+    setWalletList(listWallets);
     setPrice(withdrawData.currency.fee * withdrawData.currency.price);
     const dataBalance = balance?.data.filter((item: IAvailableCoin) => {
       if (item.currency_name === withdrawData.currency.name) {
@@ -296,7 +303,6 @@ const Withdrawal: FC = () => {
                   }
                   marginTop="5px"
                 >
-                  {t('wallet.networkFee')}: &nbsp;
                   {withdrawData.currency.fee}
                   &nbsp;
                   {withdrawData.currency.name} ({price?.toFixed(6)}$)

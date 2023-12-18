@@ -70,7 +70,7 @@ const ExportExcel: FC<IExportExcel> = ({
         disabled={isLoading}
         sx={{
           marginRight: 2,
-          color: (theme) => (theme.palette.tertiary as ZionColor)['600'],
+          color: (theme) => (theme.palette.tertiary as ZionColor)['100'],
         }}
       >
         {t('global.downloadExcel')}

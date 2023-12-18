@@ -222,7 +222,12 @@ const DonationLink = () => {
     <>
       <ZionBaseCard
         title="Donations"
-        labelButton={currentShop?.membership?.payments_tools !== 'CHANGE' && currentShop?.membership !== null ? undefined : t('global.create')}
+        labelButton={
+          currentShop?.membership?.payments_tools !== 'CHANGE' &&
+          currentShop?.membership !== null
+            ? undefined
+            : t('global.create')
+        }
         description="You can create a donation link here. When a user clicks on such a link they will be redirected to a payment page where they can donate you money."
         moreDescription="How to create payment link?"
         callBack={() => {
@@ -255,7 +260,7 @@ const DonationLink = () => {
         )}
       </ZionBaseCard>
       <DonationModal
-        titleModal={editMode ? 'Edit Donation Link' : 'New Donation Link'}
+        titleModal={editMode ? 'Edit donation link' : 'New donation link'}
         descriptionModal="Here you can create your donation link so users can send you money"
         setSlug={(event) =>
           setCreateField((prevState) => ({

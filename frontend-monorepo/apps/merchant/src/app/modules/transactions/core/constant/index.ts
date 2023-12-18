@@ -331,6 +331,7 @@ export const colorStatus: IColorStatus = {
   success: '#09BA69',
   completed: '#09BA69',
   finished: '#09BA69',
+  approved: '#09BA69',
   approving: '#FBC132',
   active: '#ff2121',
   expired: '#ff2121',

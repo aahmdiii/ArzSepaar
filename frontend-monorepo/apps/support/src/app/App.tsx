@@ -15,7 +15,7 @@ const App = () => {
       <Sidebar
         sidebarTop={sidebarTop}
         onChangeSize={() => setIsMiniSidebar(!isMiniSidebar)}
-        logoutUrl={`${import.meta.env.VITE_AUTH}logout/`}
+        logoutUrl={`${import.meta.env.VITE_APP_AUTH}logout/`}
       />
       <ZionMain marginX={'auto'} isMiniSidebar={isMiniSidebar}>
         <Container sx={{ maxWidth: 'unset !important' }}>

@@ -207,7 +207,7 @@ const SecurityGeneral: FC = () => {
         emailValue={memberField.user}
         isEditMode={isEditMode}
         deleteUserCallback={DeleteMember}
-        title={isEditMode ? 'Edit team member' : 'Add team member'}
+        title={isEditMode ? 'Edit team member' : 'New team member'}
         setIsOpen={setOpenModal}
         isOpen={openModal}
         submitModalTitle={isEditMode ? 'Save Changes' : 'Invite User'}
