@@ -154,9 +154,30 @@ const Payments: FC = () => {
               />
             </Box>
           </Box>
-          <Typography variant="largeBold" mt="20px">
-            {t('invoiceTools.createInvoice.rateTitle')}
-          </Typography>
+          <Box mt="20px" display="flex" alignItems="center">
+            <Typography variant="largeBold">
+              {t('invoiceTools.createInvoice.rateTitle')}
+            </Typography>
+            <Tooltip
+              title={
+                <Typography
+                  variant="xxSmallMedium"
+                  color={(theme) =>
+                    (theme.palette.tertiary as ZionColor)['main']
+                  }
+                >
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                </Typography>
+              }
+              arrow
+            >
+              <SvgIcon
+                sx={{ width: '18px', height: '18px', marginLeft: '5px' }}
+              >
+                <Question />
+              </SvgIcon>
+            </Tooltip>
+          </Box>
           <Box display="flex" flexDirection="column" mt="10px">
             <Box display="flex" alignItems="center">
               <ZionCheckbox
@@ -167,25 +188,6 @@ const Payments: FC = () => {
                 isChecked={invoiceField.fixed_rate}
                 label={t('global.fixRate')}
               />
-              <Tooltip
-                title={
-                  <Typography
-                    variant="xxSmallMedium"
-                    color={(theme) =>
-                      (theme.palette.tertiary as ZionColor)['main']
-                    }
-                  >
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                  </Typography>
-                }
-                arrow
-              >
-                <SvgIcon
-                  sx={{ width: '16px', height: '16px', marginLeft: '5px' }}
-                >
-                  <Question />
-                </SvgIcon>
-              </Tooltip>
             </Box>
             <ZionCheckbox
               variant="filled"

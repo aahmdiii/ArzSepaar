@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import React, { FC } from 'react';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
@@ -8,6 +8,8 @@ import { headerTable, headerTableMobile } from '../../../core/constant';
 import { IShopsList } from '../../../core/model';
 import moment from 'moment';
 import Box from '@mui/material/Box';
+import { colorStatus } from '@support/core/constant/color';
+import Typography from '@mui/material/Typography';
 
 export type List = {
   listShops?: IShopsList[];
@@ -78,7 +80,14 @@ const TableSection: FC<List> = ({ listShops }) => {
               size="small"
               sx={{ display: isMobile ? 'none' : 'table-cell' }}
             >
-              {item.active ? 'active' : 'Inactive'}
+              <Typography
+                variant="xxSmallMedium"
+                color={
+                  colorStatus[item.active ? 'active' : 'inactive'.toLowerCase()]
+                }
+              >
+                {item.active ? 'active' : 'inactive'}
+              </Typography>
             </TableCell>
             <TableCell align="center" size="small">
               <Box>

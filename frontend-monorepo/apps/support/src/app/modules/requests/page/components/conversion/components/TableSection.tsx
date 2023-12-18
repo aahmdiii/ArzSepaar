@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import React, { FC } from 'react';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
@@ -11,6 +11,8 @@ import {
 import { IConversion } from '../../../../core/model';
 import moment from 'moment';
 import Box from '@mui/material/Box';
+import { colorStatus } from '@support/core/constant/color';
+import Typography from '@mui/material/Typography';
 
 export type ListConversion = {
   listConversion?: IConversion[];
@@ -59,7 +61,12 @@ const TableSection: FC<ListConversion> = ({ listConversion }) => {
               size="small"
               sx={{ display: isMobile ? 'none' : 'table-cell' }}
             >
-              {item.status}
+              <Typography
+                variant="xxSmallMedium"
+                color={colorStatus[item.status.toLowerCase()]}
+              >
+                {item.status.toLowerCase()}
+              </Typography>
             </TableCell>
             <TableCell
               align="center"

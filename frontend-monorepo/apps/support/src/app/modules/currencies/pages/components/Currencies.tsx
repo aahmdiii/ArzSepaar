@@ -78,7 +78,12 @@ const Currencies = () => {
     const limit = 10;
     const offset = (newPage - 1) * limit;
     getCurrencies(
-      { limit, offset },
+      {
+        limit,
+        offset,
+        name__icontains: inputValues.name__icontains,
+        network: inputValues.network,
+      },
       {
         onSuccess: ({ data }) => {
           setCurrenciesData(data?.results);

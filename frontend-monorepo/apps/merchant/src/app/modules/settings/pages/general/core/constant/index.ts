@@ -1,19 +1,24 @@
 export const optionData = [
   {
     label: 'USD',
-    value: '1'
+    value: '1',
   },
-]
+];
 
 export const headerTableToken = [
   {
     id: 'token',
     label: 'Token',
-    textAlign: 'left'
+    textAlign: 'left',
+  },
+  {
+    id: 'status',
+    label: 'Status',
+    textAlign: 'left',
   },
   {
     id: 'created_at',
     label: 'Created At',
-    textAlign: 'left'
+    textAlign: 'left',
   },
-]
+];

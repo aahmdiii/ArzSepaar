@@ -105,7 +105,7 @@ const NewMassPayouts: FC = () => {
           <Box py={3}>
             <Box px={2}>
               <WarningContainer>
-                <Box display="flex" flexDirection="column" px={3}>
+                <Box display="flex" flexDirection="column">
                   <Typography variant="xLarge">
                     {t('global.important')}
                   </Typography>

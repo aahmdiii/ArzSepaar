@@ -55,7 +55,20 @@ const Payments = () => {
     const limit = 10;
     const offset = (newPage - 1) * limit;
     getPayments(
-      { limit, offset },
+      {
+        limit,
+        offset,
+        type: inputValues.type,
+        status: inputValues.status,
+        fee_paid_by_user: inputValues.fee_paid_by_user,
+        fixed_rate: inputValues.fixed_rate,
+        order_id__icontains: inputValues.order_id__icontains,
+        reference__icontains: inputValues.reference__icontains,
+        transactions__transaction_hash__icontains:
+          inputValues.transactions__transaction_hash__icontains,
+        created_at__lt: inputValues.created_at__lt,
+        created_at__gt: inputValues.created_at__gt,
+      },
       {
         onSuccess: () => {
           getPayments(

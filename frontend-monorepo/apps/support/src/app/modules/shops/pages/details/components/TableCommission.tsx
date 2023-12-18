@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import React, { FC } from 'react';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
@@ -6,6 +6,8 @@ import { useTheme } from '@mui/material/styles';
 import { TableRowsLoader, TableList } from '@new-zion/theme-ui';
 import { headerTableCommission } from '../../../core/constant';
 import { ICurrenciesData } from '../../../core/model';
+import { colorStatus } from '@support/core/constant/color';
+import Typography from '@mui/material/Typography';
 
 type CurrenciesList = {
   list?: ICurrenciesData[];
@@ -32,13 +34,42 @@ const TableCommission: FC<CurrenciesList> = ({ list }) => {
               {validateString(item.currency_name)}
             </TableCell>
             <TableCell align="center" size="small">
-              {item.commission_paid_by_user ? 'Active' : 'DeActive'}
+              <Typography
+                variant="xxSmallMedium"
+                color={
+                  colorStatus[
+                    item.commission_paid_by_user
+                      ? 'active'
+                      : 'inactive'.toLowerCase()
+                  ]
+                }
+              >
+                {item.commission_paid_by_user ? 'active' : 'inactive'}
+              </Typography>
             </TableCell>
             <TableCell align="center" size="small">
-              {item.fee_paid_by_user ? 'Active' : 'DeActive'}
+              <Typography
+                variant="xxSmallMedium"
+                color={
+                  colorStatus[
+                    item.fee_paid_by_user ? 'active' : 'inactive'.toLowerCase()
+                  ]
+                }
+              >
+                {item.fee_paid_by_user ? 'active' : 'inactive'}
+              </Typography>
             </TableCell>
             <TableCell align="center" size="small">
-              {item.auto_convert ? 'Active' : 'DeActive'}
+              <Typography
+                variant="xxSmallMedium"
+                color={
+                  colorStatus[
+                    item.auto_convert ? 'active' : 'inactive'.toLowerCase()
+                  ]
+                }
+              >
+                {item.auto_convert ? 'active' : 'inactive'}
+              </Typography>
             </TableCell>
           </TableRow>
         ))

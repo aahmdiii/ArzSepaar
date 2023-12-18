@@ -22,7 +22,7 @@ import {
 } from '../../../core/model';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
 import { apiSecurity } from '@merchant/app/modules/account/pages/security/core/service';
-import {IWalletAddress} from '@merchant/app/modules/wallet/core/model';
+import { IWalletAddress } from '@merchant/app/modules/wallet/core/model';
 
 const WithdrawalReferral: FC = () => {
   const { t } = useTranslation();
@@ -46,7 +46,9 @@ const WithdrawalReferral: FC = () => {
   );
   const [isOpenModalOtp, setIsOpenModalOtp] = useState<boolean>(false);
   const [walletList, setWalletList] = useState<IOptionItem[]>([]);
-  const [allWalletAddress, setAllWalletAddress] = useState<IWalletAddress[]>([])
+  const [allWalletAddress, setAllWalletAddress] = useState<IWalletAddress[]>(
+    []
+  );
 
   const generateWithdraw = (event: string) => {
     postWithdrawal(
@@ -167,12 +169,12 @@ const WithdrawalReferral: FC = () => {
           label: item.address,
         });
       }
-    })
-    setWithDrawData(prevState => ({
+    });
+    setWithDrawData((prevState) => ({
       ...prevState,
-      address: listWallets[0]?.value as string
+      address: listWallets[0]?.value as string,
     }));
-    setWalletList(listWallets)
+    setWalletList(listWallets);
     setPrice(withdrawData.currency.fee * withdrawData.currency.price);
     const dataBalance = balance?.data.filter((item: any) => {
       if (item.currency_name === withdrawData.currency.name) {
@@ -428,7 +430,7 @@ const WithdrawalReferral: FC = () => {
                 <CircularProgress color="inherit" size={25} />
               ) : (
                 <Typography variant="smallMedium">
-                  {t('global.withdrawal')}
+                  {t('global.withdraw')}
                 </Typography>
               )}
             </Button>

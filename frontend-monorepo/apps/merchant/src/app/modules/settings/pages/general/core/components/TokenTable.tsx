@@ -11,6 +11,7 @@ import CopyIcon from '@new-zion/assets/svg/copyMini.svg';
 import SvgIcon from '@mui/material/SvgIcon';
 import Box from '@mui/material/Box';
 import { toast } from 'react-toastify';
+import { colorStatus } from '@merchant/app/modules/transactions/core/constant';
 
 const TokenTable: FC<ITokenTable> = ({ tokenList, count, isLoading }) => {
   const copyToClipboard = useCallback((text: string) => {
@@ -44,6 +45,14 @@ const TokenTable: FC<ITokenTable> = ({ tokenList, count, isLoading }) => {
                         <CopyIcon />
                       </SvgIcon>
                     </Box>
+                  </TableCell>
+                  <TableCell align="left">
+                    <Typography
+                      variant="xxSmallMedium"
+                      color={colorStatus['active']}
+                    >
+                      active
+                    </Typography>
                   </TableCell>
                   <TableCell align="left">
                     {moment(row.created).format('DD MMM YYYY')}

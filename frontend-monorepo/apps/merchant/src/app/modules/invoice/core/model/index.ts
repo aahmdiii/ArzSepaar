@@ -133,6 +133,7 @@ export interface IMassWithdrawal {
   id: string;
   created_at: string;
   modified_at: string;
+  status: string;
 }
 
 export interface IWithdrawalInfoTable {

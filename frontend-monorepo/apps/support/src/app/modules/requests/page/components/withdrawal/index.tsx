@@ -136,7 +136,16 @@ const Withdrawal = () => {
     const limit = 10;
     const offset = (newPage - 1) * limit;
     getWithdrawal(
-      { limit, offset },
+      {
+        limit,
+        offset,
+        address__icontains: inputValues.address__icontains,
+        reference__icontains: inputValues.reference__icontains,
+        type: inputValues.type,
+        status: inputValues.status,
+        created_at__lt: inputValues.created_at__lt,
+        created_at__gt: inputValues.created_at__gt,
+      },
       {
         onSuccess: ({ data }) => {
           setWithdrawalData(data?.results);

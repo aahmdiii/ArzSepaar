@@ -33,7 +33,7 @@ export const headerInvoiceTableTable: IHeaderCell[] = [
   },
   {
     id: '6',
-    label: 'actions',
+    label: 'Actions',
     textAlign: 'center',
   },
 ];
@@ -183,13 +183,13 @@ export const headerTableDonationLink: IHeaderCell[] = [
   { id: '2', label: 'Views', textAlign: 'center' },
   { id: '3', label: 'Transactions', textAlign: 'center' },
   { id: '6', label: 'Created At', textAlign: 'center' },
-  { id: '4', label: 'Action', textAlign: 'center' },
+  { id: '4', label: 'Actions', textAlign: 'center' },
 ];
 
 export const headerTableDonationLinkMiniMobile: IHeaderCell[] = [
   { id: '1', label: 'Link', textAlign: 'left' },
   { id: '6', label: 'reference', textAlign: 'center' },
-  { id: '4', label: 'Action', textAlign: 'center' },
+  { id: '4', label: 'Actions', textAlign: 'center' },
 ];
 
 export const headerMassWithdrawalTableTable: IHeaderCell[] = [
@@ -206,6 +206,11 @@ export const headerMassWithdrawalTableTable: IHeaderCell[] = [
   {
     id: '3',
     label: 'analytics.subscription.users',
+    textAlign: 'center',
+  },
+  {
+    id: '6',
+    label: 'global.status',
     textAlign: 'center',
   },
   {

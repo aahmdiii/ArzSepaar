@@ -21,7 +21,7 @@ const WidgetCard: FC<IWidgetCardProp> = ({ children, title, tooltipText }) => {
       >
         <Typography
           color={(theme) => (theme.palette.tertiary as ZionColor)['200']}
-          variant="small"
+          variant="smallMedium"
         >
           {title}
         </Typography>

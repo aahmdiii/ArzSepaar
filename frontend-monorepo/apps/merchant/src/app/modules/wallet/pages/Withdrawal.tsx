@@ -400,7 +400,7 @@ const Withdrawal: FC = () => {
                 <CircularProgress color="inherit" size={25} />
               ) : (
                 <Typography variant="smallMedium">
-                  {t('global.withdrawal')}
+                  {t('global.withdraw')}
                 </Typography>
               )}
             </Button>

@@ -8,6 +8,7 @@ import SvgIcon from '@mui/material/SvgIcon';
 import EyeIcon from '@new-zion/assets/svg/eye.svg';
 import Typography from '@mui/material/Typography';
 import moment from 'moment/moment';
+import { colorStatus } from '@merchant/app/modules/transactions/core/constant';
 
 type ListMassWithdrawal = {
   massWithdrawalList: IMassWithdrawal[];
@@ -50,6 +51,14 @@ const TableSection: FC<ListMassWithdrawal> = ({
             <TableCell align="center">{Total(row)}</TableCell>
             <TableCell align="center">{User(row)}</TableCell>
             <TableCell align="center">
+              <Typography
+                variant="xxSmallMedium"
+                color={colorStatus[row.status.toLowerCase()]}
+              >
+                {row.status}
+              </Typography>
+            </TableCell>
+            <TableCell align="center">
               {moment(row.created_at).format('DD MMM YYYY, hh:mm a')}
             </TableCell>
             <TableCell
@@ -66,7 +75,7 @@ const TableSection: FC<ListMassWithdrawal> = ({
           </TableRow>
         ))
       ) : (
-        <TableRowsLoader rowsNum={10} column={5} />
+        <TableRowsLoader rowsNum={10} column={6} />
       )}
     </TableList>
   );

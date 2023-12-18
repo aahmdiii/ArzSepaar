@@ -119,7 +119,14 @@ const Conversion = () => {
     const limit = 10;
     const offset = (newPage - 1) * limit;
     getConversions(
-      { limit, offset },
+      {
+        limit,
+        offset,
+        type: inputValues.type,
+        status: inputValues.status,
+        created_at__lt: inputValues.created_at__lt,
+        created_at__gt: inputValues.created_at__gt,
+      },
       {
         onSuccess: ({ data }) => {
           setConversionsData(data?.results);

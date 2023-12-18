@@ -74,7 +74,15 @@ const ReferralTable: FC = () => {
     const limit = 10;
     const offset = (newPage - 1) * limit;
     getReferral(
-      { id: currentShop?.id, params: { limit, offset } },
+      {
+        id: currentShop?.id,
+        params: {
+          limit,
+          offset,
+          level: inputValues.level,
+          email__icontains: inputValues.email__icontains,
+        },
+      },
       {
         onSuccess: ({ data }) => {
           setReferralData(data?.results);

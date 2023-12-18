@@ -18,6 +18,7 @@ const MemberShipSection: FC<IMemberShipSection> = ({
       description="Add here team members and assign roles of them"
       callBack={onActionCreateMember}
       isLine={true}
+      opacity="0.6"
     >
       <MemberTeamTable
         count={count}

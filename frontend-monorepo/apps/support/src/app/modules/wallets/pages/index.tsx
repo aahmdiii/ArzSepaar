@@ -57,6 +57,9 @@ const Wallets = () => {
       {
         limit: limit,
         offset: offset,
+        address__icontains: inputValues.address__icontains,
+        status: inputValues.status,
+        shop: inputValues.shop,
       },
       {
         onSuccess: ({ data }) => {

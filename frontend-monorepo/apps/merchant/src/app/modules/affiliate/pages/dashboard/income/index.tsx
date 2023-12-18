@@ -77,7 +77,17 @@ const Income: FC = () => {
     const limit = 10;
     const offset = (newPage - 1) * limit;
     getIncomes(
-      { id: currentShop?.id, params: { limit, offset } },
+      {
+        id: currentShop?.id,
+        params: {
+          limit,
+          offset,
+          reference__icontains: inputValues.reference__icontains,
+          email__icontains: inputValues.email__icontains,
+          created_at__gt: inputValues.created_at__gt,
+          created_at__lt: inputValues.created_at__lt,
+        },
+      },
       {
         onSuccess: ({ data }) => {
           setIncomesData(data?.results);

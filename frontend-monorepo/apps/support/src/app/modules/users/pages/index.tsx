@@ -43,25 +43,7 @@ const Users = () => {
   const [dataUsers, setUserData] = useState<IUserList[] | undefined>();
 
   // ------------------------ methods ------------------------------
-  const handleChangePage = (
-    event: React.ChangeEvent<unknown>,
-    newPage: number
-  ) => {
-    const limit = 10;
-    const offset = (newPage - 1) * limit;
-    getUsers(
-      { limit, offset },
-      {
-        onSuccess: ({ data }) => {
-          setUserData(data?.results);
-          setTotalCount(data.count);
-        },
-      }
-    );
-    setPage(newPage);
-  };
 
-  // ------------------------ useEffect ------------------------------
   useEffect(() => {
     getUsers({});
   }, []);
@@ -144,6 +126,33 @@ const Users = () => {
       date_joined__lt: '',
     });
     filterApply('', '', '', '', '', '');
+  };
+  const handleChangePage = (
+    event: React.ChangeEvent<unknown>,
+    newPage: number
+  ) => {
+    const limit = 10;
+    const offset = (newPage - 1) * limit;
+    getUsers(
+      {
+        limit,
+        offset,
+        first_name__icontains: inputValues.first_name__icontains,
+        last_name__icontains: inputValues.last_name__icontains,
+        email__icontains: inputValues.email__icontains,
+        status: inputValues.status,
+        date_joined__gt: inputValues.date_joined__gt,
+        date_joined__lt: inputValues.date_joined__lt,
+      },
+      {
+        onSuccess: ({ data }) => {
+          setUserData(data?.results);
+          setPageCount(Math.ceil(data.count / 10));
+          setTotalCount(data.count);
+        },
+      }
+    );
+    setPage(newPage);
   };
   // ------------------------ template ------------------------------
   return (

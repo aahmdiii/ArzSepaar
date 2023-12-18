@@ -15,7 +15,7 @@ export const Footer: FC<FooterText> = ({ footerText }) => {
   return (
     <ContainerBox className={'footer'}>
       <Box className={'copyWrite'}>
-        <Typography variant="xxxSmallSemiBold">© DB Zion, 2023</Typography>
+        <Typography variant="xxxSmallSemiBold">© Zion, 2023</Typography>
       </Box>
       <Box
         display="flex"
@@ -26,11 +26,12 @@ export const Footer: FC<FooterText> = ({ footerText }) => {
       >
         {footerText.map((item, index) => {
           return (
-            <Link key={index} href={item.link} style={{ textDecoration: 'none' }}>
-              <Typography
-                variant="xxSmallMedium"
-                color="tertiary.100"
-              >
+            <Link
+              key={index}
+              href={item.link}
+              style={{ textDecoration: 'none' }}
+            >
+              <Typography variant="xxSmallMedium" color="tertiary.100">
                 {t(item.title)}
               </Typography>
             </Link>
@@ -39,7 +40,12 @@ export const Footer: FC<FooterText> = ({ footerText }) => {
       </Box>
       <Box display="flex" gap={1} padding={'5px'} className={'socialNetwork'}>
         {footerICon.map((item, index) => (
-          <Link key={index} href={item.link} target={'_blank'} underline={'none'}>
+          <Link
+            key={index}
+            href={item.link}
+            target={'_blank'}
+            underline={'none'}
+          >
             <IconFooterBox display="flex" alignItems="center">
               {item.icon}
             </IconFooterBox>

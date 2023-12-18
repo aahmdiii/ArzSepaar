@@ -30,7 +30,9 @@ export const HeaderPage: FC<IHeaderPage> = ({ balance }) => {
           >
             <Typography variant="xLarge">
               {balance ? (
-                <>{balance}$</>
+                <>
+                  {balance} <Typography variant="xLargeMedium">$</Typography>
+                </>
               ) : (
                 <Skeleton variant="rectangular" width={150} animation="wave" />
               )}

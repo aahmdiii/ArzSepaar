@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import React, { FC } from 'react';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
@@ -11,6 +11,8 @@ import {
 import { IListPayment } from '../../../../core/model';
 import moment from 'moment/moment';
 import Box from '@mui/material/Box';
+import { colorStatus } from '@support/core/constant/color';
+import Typography from '@mui/material/Typography';
 
 export type PaymentProps = {
   listPayment?: IListPayment[];
@@ -77,7 +79,12 @@ const TableSection: FC<PaymentProps> = ({ listPayment }) => {
               </Box>
             </TableCell>
             <TableCell align="center" size="small">
-              {validateString(item.status)}
+              <Typography
+                variant="xxSmallMedium"
+                color={colorStatus[item.status.toLowerCase()]}
+              >
+                {item.status.toLowerCase()}
+              </Typography>
             </TableCell>
             <TableCell align="center" size="small">
               <ActionsTable list={generateActions(item.id)} />

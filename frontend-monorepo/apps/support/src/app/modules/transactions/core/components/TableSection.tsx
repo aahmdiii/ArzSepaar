@@ -60,7 +60,7 @@ const TableSection: FC<TransactionProps> = ({ list }) => {
               size="small"
               sx={{ display: isMobile ? 'none' : 'table-cell' }}
             >
-              {validateText(item.type)}
+              {item.type.toLowerCase()}
             </TableCell>
             <TableCell align="center" size="small">
               <Box>

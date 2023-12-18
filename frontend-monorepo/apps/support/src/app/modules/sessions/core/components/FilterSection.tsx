@@ -64,13 +64,6 @@ const FilterSection: FC<IFilter> = ({
             }
           />
         </GridSection>
-        <GridSection>
-          <TextField
-            placeholder="User"
-            value={inputValues.user}
-            onChange={(e) => handleInputChange('user', e.target.value)}
-          />
-        </GridSection>
         <Grid item xs={3}>
           <DateInput
             state={datePickerState}

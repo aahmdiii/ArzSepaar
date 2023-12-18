@@ -49,7 +49,7 @@ export const GridContainer: FC<IGridContainer> = ({ children }) => {
 const WithdrawalHistory: FC = () => {
   const { t } = useTranslation();
   const { currentShop } = useShopContext();
-  const [isShowAllTime, setIsShowAllTime] = useState(true)
+  const [isShowAllTime, setIsShowAllTime] = useState(true);
   const [withdrawalData, setWithdrawalData] = useState<IWithdrawalHistory[]>();
   const [pageCount, setPageCount] = useState<number>();
   const [page, setPage] = useState(1);
@@ -88,7 +88,16 @@ const WithdrawalHistory: FC = () => {
     const limit = 10;
     const offset = (newPage - 1) * limit;
     getWithdrawal(
-      { id: currentShop?.id, params: { limit, offset } },
+      {
+        id: currentShop?.id,
+        params: {
+          limit,
+          offset,
+          status: inputValues.status,
+          address__icontains: inputValues.address__icontains,
+          reference__icontains: inputValues.reference__icontains,
+        },
+      },
       {
         onSuccess: ({ data }) => {
           setWithdrawalData(data?.results);
@@ -233,12 +242,10 @@ const WithdrawalHistory: FC = () => {
     setIsShowAllTime(false);
     setInputValues((prevState) => ({
       ...prevState,
-      created_at__gt: moment
-      (datePickerField[0].startDate)
+      created_at__gt: moment(datePickerField[0].startDate)
         .startOf('day')
         .format('YYYY-MM-DD'),
-      created_at__lt: moment
-      (datePickerField[0].endDate)
+      created_at__lt: moment(datePickerField[0].endDate)
         .endOf('day')
         .format('YYYY-MM-DD'),
     }));

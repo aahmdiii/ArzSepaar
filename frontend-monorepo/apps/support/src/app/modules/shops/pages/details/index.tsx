@@ -50,7 +50,7 @@ const Details = () => {
           listShop.name = data.name;
           listShop.owner_email = data.owner_email;
           listShop.created_at = data.created_at;
-          listShop.active = data.active ? 'Active' : 'Inactive';
+          listShop.active = data.active ? 'active' : 'inactive';
           setDataShops(listShop);
           listPayment.underpaid_threshold = data.underpaid_threshold;
           listPayment.overpaid_threshold = data.overpaid_threshold;

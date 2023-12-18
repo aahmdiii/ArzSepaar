@@ -1,18 +1,14 @@
-import {ZionModal} from '@new-zion/theme-ui';
-import React, {FC, ReactNode, useCallback, useState} from 'react';
+import { ZionModal } from '@new-zion/theme-ui';
+import React, { FC, ReactNode } from 'react';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
-import {ZionColor} from '@mui/material/styles/createPalette';
-import {InputLabelEmail} from '@merchant/app/modules/account/core/style';
-import {FilledInputCallBack} from '@merchant/app/modules/settings/pages/general/core/style';
+import { ZionColor } from '@mui/material/styles/createPalette';
+import { InputLabelEmail } from '@merchant/app/modules/account/core/style';
+import { FilledInputCallBack } from '@merchant/app/modules/settings/pages/general/core/style';
 import FormControl from '@mui/material/FormControl';
 import InputAdornment from '@mui/material/InputAdornment';
 import Button from '@mui/material/Button';
-import {ModalDonation} from '@merchant/app/modules/invoice/core/style';
-import {FormControlLabelPaymentTab} from '@merchant/app/modules/settings/pages/payments/core/style';
-import Radio from '@mui/material/Radio';
-import RadioGroup from '@mui/material/RadioGroup';
-import {toast} from 'react-toastify';
+import { ModalDonation } from '@merchant/app/modules/invoice/core/style';
 import DonationLink from '@merchant/app/modules/invoice/pages/donation/components/DonationLink';
 
 export interface IDonationModal {
@@ -40,7 +36,6 @@ const DonationModal: FC<IDonationModal> = ({
   slugValue,
   isEditMode,
 }) => {
-
   return (
     <ZionModal
       setIsOpen={setIsOpenModal}
@@ -50,7 +45,9 @@ const DonationModal: FC<IDonationModal> = ({
       minWidth="700px"
     >
       <ModalDonation>
-        <Typography variant="largeBold">Link address</Typography>
+        <Typography variant="largeBold" marginTop="10px">
+          Link address
+        </Typography>
         <Typography
           variant="smallMedium"
           color={(theme) => (theme.palette.tertiary as ZionColor)['100']}

@@ -137,7 +137,10 @@ const FilterTab: FC<IFilterTab> = ({
       >
         {t('analytics.totalAmount')}
       </Typography>
-      <Typography variant="xLarge">{totalAmount}$</Typography>
+      <Typography variant="xLarge">
+        {totalAmount}
+        <Typography variant="xLargeMedium"> $</Typography>
+      </Typography>
     </Box>
   );
 };

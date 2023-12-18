@@ -57,6 +57,12 @@ const Transactions = () => {
       {
         limit: limit,
         offset: offset,
+        transaction_hash: inputValues.transaction_hash,
+        type: inputValues.type,
+        transaction_request__preliminary_transaction__shop:
+          inputValues.transaction_request__preliminary_transaction__shop,
+        created_at__lt: inputValues.created_at__lt,
+        created_at__gt: inputValues.created_at__gt,
       },
       {
         onSuccess: ({ data }) => {

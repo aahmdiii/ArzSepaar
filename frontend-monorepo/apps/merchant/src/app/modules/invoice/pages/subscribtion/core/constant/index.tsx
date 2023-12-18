@@ -39,7 +39,7 @@ export const tableSubscriptionsHeader = [
   },
   {
     id: '7',
-    label: 'Action',
+    label: 'Actions',
     textAlign: 'center',
   },
 ];
@@ -63,7 +63,7 @@ export const tableSubscriptionsHeaderMobile = [
   },
   {
     id: '4',
-    label: 'Action',
+    label: 'Actions',
     textAlign: 'center',
   },
 ];
@@ -142,7 +142,7 @@ export const posTerminal: IHeaderCell[] = [
   },
   {
     id: 'action',
-    label: 'Action',
+    label: 'Actions',
     textAlign: 'center',
   },
 ];
@@ -160,7 +160,7 @@ export const posTerminalMobile: IHeaderCell[] = [
   },
   {
     id: 'action',
-    label: 'Action',
+    label: 'Actions',
     textAlign: 'center',
   },
 ];

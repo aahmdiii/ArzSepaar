@@ -83,6 +83,10 @@ const Sessions = () => {
       {
         limit: limit,
         offset: offset,
+        ip_address__icontains: inputValues.ip_address__icontains,
+        user: inputValues.user,
+        created_at__lt: inputValues.created_at__lt,
+        created_at__gt: inputValues.created_at__gt,
       },
       {
         onSuccess: ({ data }) => {

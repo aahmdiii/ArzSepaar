@@ -10,7 +10,7 @@ export interface IListTransaction {
   amount: string;
   fee: number;
   id: string;
-  type: number;
+  type: string;
 }
 
 export type Params = {

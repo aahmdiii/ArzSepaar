@@ -55,7 +55,16 @@ const Shops = () => {
     const limit = 10;
     const offset = (newPage - 1) * limit;
     getShops(
-      { limit, offset },
+      {
+        limit,
+        offset,
+        name__icontains: inputValues.name__icontains,
+        owner__email__icontains: inputValues.owner__email__icontains,
+        active: inputValues.active,
+        owner: inputValues.owner,
+        created_at__lt: inputValues.created_at__lt,
+        created_at__gt: inputValues.created_at__gt,
+      },
       {
         onSuccess: ({ data }) => {
           setShopsData(data?.results);

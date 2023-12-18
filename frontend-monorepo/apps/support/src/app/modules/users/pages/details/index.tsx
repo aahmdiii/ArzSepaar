@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Back, ZionBaseCard } from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import LabelValue from '../../../../../core/components/label-value';
@@ -6,6 +6,8 @@ import { usersApi } from '../../core/service';
 import { useLocation } from 'react-router-dom';
 import moment from 'moment';
 import { useMutation } from '@tanstack/react-query';
+import Typography from '@mui/material/Typography';
+import { colorStatus } from '@support/core/constant/color';
 
 const Details = () => {
   const location = useLocation();
@@ -48,6 +50,9 @@ const Details = () => {
             }
             if (title[key] === 'active') {
               val = val ? 'Active' : 'Inactive';
+            }
+            if (title[key] === 'status') {
+              val = val.toLowerCase();
             }
             return <LabelValue key={key} label={title[key]} value={val} />;
           })}
