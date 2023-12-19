@@ -144,3 +144,34 @@ shop_router.register(
     ShopViewSet.HookViewSet,
     basename="merchant_hooks",
 )
+
+basic_shop_router = routers.NestedSimpleRouter(
+    merchant_router,
+    r"shops",
+    lookup="shop",
+)
+basic_shop_router.register(
+    r"invoices",
+    ShopViewSet.InvoicesViewSet,
+    basename="merchant_invoices",
+)
+basic_shop_router.register(
+    r"donation-links",
+    ShopViewSet.DonationLinkViewSet,
+    basename="merchant_donation_links",
+)
+basic_shop_router.register(
+    r"subscriptions",
+    ShopViewSet.SubscriptionViewSet,
+    basename="merchant_subscriptions",
+)
+basic_shop_router.register(
+    r"pos-links",
+    ShopViewSet.PosLinkViewSet,
+    basename="merchant_pos_links",
+)
+basic_shop_router.register(
+    r"payments",
+    ShopViewSet.PaymentsViewSet,
+    basename="merchant_payments",
+)

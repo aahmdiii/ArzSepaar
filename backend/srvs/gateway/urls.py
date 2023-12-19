@@ -35,6 +35,7 @@ from backend.srvs.gateway.health.views import (
     liveness,
 )
 from backend.srvs.gateway.merchant.urls import (
+    basic_shop_router,
     merchant_router,
     shop_router,
 )
@@ -202,8 +203,7 @@ if GATEWAY_TYPE == "DOC":
     )
 
     swagger_urls = [
-        path("", include(merchant_router.urls)),
-        path("", include(shop_router.urls)),
+        path("", include(basic_shop_router.urls)),
     ]
     urlpatterns += [
         path(
