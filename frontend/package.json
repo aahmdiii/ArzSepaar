@@ -1,7 +1,7 @@
 {
   "name": "@new-zion/source",
   "version": "0.0.0",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "scripts": {
     "start-checkout": "nx run checkout:serve",
     "start-merchant": "nx run merchant:serve",
