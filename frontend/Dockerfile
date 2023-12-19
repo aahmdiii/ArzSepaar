@@ -3,11 +3,11 @@ FROM node:20.10-alpine3.18 as BUILD
 
 # install dependencies
 WORKDIR /code
-COPY frontend-monorepo/package.json /code/
+COPY frontend/package.json /code/
 RUN npm i
 
 # copy codes
-COPY frontend-monorepo /code
+COPY frontend /code
 
 # set environment variables
 ARG PUBLIC_URL
