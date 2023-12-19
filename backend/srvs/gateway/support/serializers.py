@@ -305,6 +305,13 @@ class ShopCurrencySerializer(BaseSerializer):
 
 
 class InvoiceSerializer(BaseInvoiceSerializer):
+    amount: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        source="standard_amount",
+    )
+    currency: CharField = CharField(source="currency.name", required=True)
+
     class Meta:
         model = Invoice
         fields = [
@@ -635,6 +642,18 @@ class TransactionSerializer(BaseSerializer):
     )
     currency: CharField = CharField(
         source="currency.name",
+        read_only=True,
+    )
+    amount: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=6,
+        source="standard_amount",
+        read_only=True,
+    )
+    fee: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        source="standard_fee",
         read_only=True,
     )
     type: CharField = CharField(read_only=True)

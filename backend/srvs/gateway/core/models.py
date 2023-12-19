@@ -3566,6 +3566,25 @@ class Transaction(BaseAbstractModel):
     def mock(self: Self) -> bool:
         return self.transaction_request.preliminary_transaction.shop.mock
 
+    @property
+    def standard_amount(self: Self) -> float:
+        return self.standardize_crypto(
+            self.amount,
+        )
+
+    @property
+    def standard_fee(self: Self) -> float:
+        # TODO: fix this after removing null=True from fee
+        if self.fee:
+            return self.standardize_crypto(
+                self.fee,
+            )
+        return 0
+
+    def standardize_crypto(self: Self, crypto_amount: Decimal) -> float:
+        decimals: int = self.currency.coin.decimals
+        return float(crypto_amount / (10 ** decimals))
+
     def confirmations(self: Self):
         current_block: Block = (
             Block.objects.filter(
