@@ -38,7 +38,7 @@ const useApiHook = ({ paymentInfo, setPaymentInfo, pause }: Props) => {
   };
   const checkTime = () => {
     if (
-      paymentInfo?.status !== 'Expired' &&
+      (paymentInfo?.status !== 'Expired' && paymentInfo?.status !== 'Rejected') &&
       paymentInfo &&
       !pause
     ) {

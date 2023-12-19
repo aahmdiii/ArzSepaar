@@ -10,7 +10,7 @@ export enum PAYMENT_STATUS {
   COMPLETED='Completed',
   DELAYED='Delayed',
   UNDERPAID='Underpaid',
-  OVERPAID='OverPaid',
+  OVERPAID='Overpaid',
   MULTIPLE='Multiple',
   EXPIRED='Expired',
   REJECTED='Rejected',
