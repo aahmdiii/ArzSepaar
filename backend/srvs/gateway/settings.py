@@ -226,6 +226,7 @@ ACCOUNT_EMAIL_CONFIRMATION_EXPIRE_DAYS = 1 / 12  # 2 hour
 ACCOUNT_ADAPTER = "backend.srvs.gateway.auth.adapter.AccountAdapter"
 ACCOUNT_FORMS = {
     "login": "backend.srvs.gateway.auth.forms.UserLoginForm",
+    "reset_password": "backend.srvs.gateway.auth.forms.UserResetPasswordForm",
 }
 
 LOGIN_URL = env.str("LOGIN_URL", "/login/")

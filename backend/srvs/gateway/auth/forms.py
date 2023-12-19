@@ -1,5 +1,6 @@
 from allauth.account.forms import (
     LoginForm,
+    ResetPasswordForm,
     SignupForm,
 )
 from captcha.fields import (
@@ -62,4 +63,8 @@ class UserRegisterForm(SignupForm):
 
 
 class UserLoginForm(LoginForm):
+    captcha = ReCaptchaField(widget=ReCaptchaV2Checkbox)
+
+
+class UserResetPasswordForm(ResetPasswordForm):
     captcha = ReCaptchaField(widget=ReCaptchaV2Checkbox)
