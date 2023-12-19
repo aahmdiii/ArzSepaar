@@ -1,7 +1,7 @@
 import React, { FC, useEffect, useState } from 'react';
-import 'react-date-range/dist/styles.css';
-import 'react-date-range/dist/theme/default.css';
-import { DateRange, DefinedRange } from 'react-date-range';
+// import 'react-date-range/dist/styles.css';
+// import 'react-date-range/dist/theme/default.css';
+// import { DateRange, DefinedRange } from 'react-date-range';
 import OutlinedInput from '@mui/material/OutlinedInput';
 import Button from '@mui/material/Button';
 import Box from '@mui/material/Box';
@@ -99,27 +99,27 @@ const DatePicker: FC<IDatePicker> = ({
         <Ranger />
         {dateStyle && hasDateRange ? (
           <Box width="100%">
-            <DefinedRange
-              ranges={state}
-              onChange={(item) => setState([item.selection as StateType])}
-              inputRanges={[]}
-              rangeColors={['#65B567']}
-            />
+            {/*<DefinedRange*/}
+            {/*  ranges={state}*/}
+            {/*  onChange={(item) => setState([item.selection as StateType])}*/}
+            {/*  inputRanges={[]}*/}
+            {/*  rangeColors={['#65B567']}*/}
+            {/*/>*/}
           </Box>
         ) : (
           !dateStyle &&
           hasDatePicker && (
             <Box width="100%" display="flex" justifyContent="center">
-              <DateRange
-                ranges={state}
-                onChange={(item) => setState([item.selection as StateType])}
-                weekStartsOn={5}
-                showDateDisplay={false}
-                retainEndDateOnFirstSelection={false}
-                maxDate={new Date()}
-                minDate={new Date('2022-1-1')}
-                rangeColors={['#65B567']}
-              />
+              {/*<DateRange*/}
+              {/*  ranges={state}*/}
+              {/*  onChange={(item) => setState([item.selection as StateType])}*/}
+              {/*  weekStartsOn={5}*/}
+              {/*  showDateDisplay={false}*/}
+              {/*  retainEndDateOnFirstSelection={false}*/}
+              {/*  maxDate={new Date()}*/}
+              {/*  minDate={new Date('2022-1-1')}*/}
+              {/*  rangeColors={['#65B567']}*/}
+              {/*/>*/}
             </Box>
           )
         )}
