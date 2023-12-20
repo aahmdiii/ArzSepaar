@@ -10,6 +10,7 @@ from django.contrib.auth.admin import (
 )
 from django.db import (
     IntegrityError,
+    transaction as db_transaction,
 )
 from django.db.models import (
     QuerySet,
@@ -54,6 +55,7 @@ from backend.srvs.gateway.core.models import (
     Member,
     Network,
     Payment,
+    PreliminaryTransaction,
     ReferralLink,
     Shop,
     ShopCurrency,
@@ -177,6 +179,7 @@ class ShopAdmin(admin.ModelAdmin):
 
     actions = [
         "generate_hmac_secret",
+        "generate_withdrawal",
     ]
 
     @admin.action(description="generate hmac secret")
@@ -184,6 +187,57 @@ class ShopAdmin(admin.ModelAdmin):
         for shop in queryset:
             shop.hmac_secret = random_hmac_secret()
             shop.save()
+
+    @admin.action(description="generate withdrawal")
+    def generate_withdrawal(self: Self, request, queryset: QuerySet):
+        if queryset.count() > 1:
+            messages.error(request, "Please just select one item")
+            return None
+
+        shop: Shop = queryset.first()
+
+        if "apply" in request.POST:
+            try:
+                currency_name = request.POST["currency"]
+                currency: Currency = None
+                try:
+                    currency: Currency = Currency.objects.get(name=currency_name)
+                except Currency.DoesNotExist as e:
+                    messages.error(request, str(e))
+
+                amount = int(request.POST["amount"])
+                amount = amount * 10**currency.coin.decimals
+
+                address = request.POST["address"]
+
+                with db_transaction.atomic():
+                    preliminary_transaction = PreliminaryTransaction.objects.create(
+                        shop_id=shop.id,
+                    )
+                    Withdrawal.objects.create(
+                        preliminary_transaction=preliminary_transaction,
+                        amount=amount,
+                        currency=currency,
+                        address=address,
+                        type=Withdrawal.Type.WITHDRAW,
+                    )
+
+                self.message_user(
+                    request,
+                    "Withdrawal Created",
+                )
+                return HttpResponseRedirect(request.get_full_path())
+            except Exception as e:
+                messages.error(request, str(e))
+
+        return render(
+            request,
+            "admin/create_withdrawal.html",
+            context={
+                "shop": shop,
+                "currencies": Currency.objects.order_by("name").all(),
+            },
+        )
 
 
 @admin.register(ShopToken)

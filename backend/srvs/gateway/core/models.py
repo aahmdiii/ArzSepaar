@@ -3608,7 +3608,7 @@ class Transaction(BaseAbstractModel):
 
     def standardize_crypto(self: Self, crypto_amount: Decimal) -> float:
         decimals: int = self.currency.coin.decimals
-        return float(crypto_amount / (10 ** decimals))
+        return float(crypto_amount / (10**decimals))
 
     def confirmations(self: Self):
         current_block: Block = (
