@@ -1,10 +1,10 @@
-import { IInvoice, IShopCurrency } from '@checkout/core/models';
-import React, { useContext, useEffect, useState } from 'react';
-import { LoadingContext } from '@checkout/core/context/Loading';
-import { useMutation } from '@tanstack/react-query';
-import { useNavigate, useParams } from 'react-router-dom';
-import { initialInvoice, TYPE_CURRENCIES } from '@checkout/core/constant';
-import { invoiceApi } from '@checkout/app/modules/invoice/core/service';
+import {IInvoice, IShopCurrency} from '@checkout/core/models';
+import React, {useContext, useEffect, useState} from 'react';
+import {LoadingContext} from '@checkout/core/context/Loading';
+import {useMutation} from '@tanstack/react-query';
+import {useNavigate, useParams} from 'react-router-dom';
+import {initialInvoice, TYPE_CURRENCIES} from '@checkout/core/constant';
+import {invoiceApi} from '@checkout/app/modules/invoice/core/service';
 import _ from 'lodash';
 
 type Props = {
@@ -12,34 +12,35 @@ type Props = {
   setCurrencies: React.Dispatch<React.SetStateAction<IShopCurrency[]>>;
   invoice: IInvoice;
   setInvoice: React.Dispatch<React.SetStateAction<IInvoice>>;
+  setLoadingGenerate: React.Dispatch<React.SetStateAction<boolean>>;
 };
-const useApiHook = ({ setUrl, setCurrencies, invoice, setInvoice }: Props) => {
-  const { id } = useParams();
+const useApiHook = ({setUrl, setCurrencies, invoice, setInvoice, setLoadingGenerate}: Props) => {
+  const {id} = useParams();
   const navigate = useNavigate();
   const [filteredCurrencies, setFilteredCurrencies] = useState<IShopCurrency[]>(
     initialInvoice.shop_currencies
   );
-  const { setLoading } = useContext(LoadingContext);
+  const {setLoading} = useContext(LoadingContext);
   // ------------------------- methods --------------------------------
-  const { mutate: getInvoice } = useMutation(invoiceApi.getInvoicesById);
-  const { mutate: payment } = useMutation(invoiceApi.generatePayment);
+  const {mutate: getInvoice} = useMutation(invoiceApi.getInvoicesById);
+  const {mutate: payment} = useMutation(invoiceApi.generatePayment);
   const changeTab = (newValue: string) => {
     let filterCurrencies = [];
     setUrl(newValue);
     switch (newValue) {
-    case TYPE_CURRENCIES.POPULAR:
-      filterCurrencies = invoice.shop_currencies.filter(
-        (item) => item.currency_popular === 'True'
-      );
-      break;
-    case TYPE_CURRENCIES.STABLE:
-      filterCurrencies = invoice.shop_currencies.filter(
-        (item) => item.currency_stable === 'True'
-      );
-      break;
-    default:
-      filterCurrencies = invoice.shop_currencies;
-      break;
+      case TYPE_CURRENCIES.POPULAR:
+        filterCurrencies = invoice.shop_currencies.filter(
+          (item) => item.currency_popular === 'True'
+        );
+        break;
+      case TYPE_CURRENCIES.STABLE:
+        filterCurrencies = invoice.shop_currencies.filter(
+          (item) => item.currency_stable === 'True'
+        );
+        break;
+      default:
+        filterCurrencies = invoice.shop_currencies;
+        break;
     }
     setCurrencies(filterCurrencies);
     setFilteredCurrencies(filterCurrencies);
@@ -56,9 +57,9 @@ const useApiHook = ({ setUrl, setCurrencies, invoice, setInvoice }: Props) => {
   const getInvoiceApi = () => {
     if (id)
       getInvoice(
-        { id },
+        {id},
         {
-          onSuccess: ({ data }) => {
+          onSuccess: ({data}) => {
             const invoiceData = _.pick(data, [
               'id',
               'amount',
@@ -77,7 +78,7 @@ const useApiHook = ({ setUrl, setCurrencies, invoice, setInvoice }: Props) => {
               setFilteredCurrencies(invoiceData.shop_currencies);
             } else {
               navigate(
-                { pathname: '/error/503' },
+                {pathname: '/error/503'},
                 {
                   state: {
                     messageError: 'Shop in not Exist',
@@ -89,28 +90,28 @@ const useApiHook = ({ setUrl, setCurrencies, invoice, setInvoice }: Props) => {
           },
           onError: () => {
             setLoading(false);
-            navigate({ pathname: '/error/404' });
+            navigate({pathname: '/error/404'});
           },
         }
       );
   };
 
   const generatePayment = (currency: string) => {
-    const data = { currency: currency };
-    setLoading(true);
+    const data = {currency: currency};
+    setLoadingGenerate(true);
     if (id) {
       payment(
-        { id, data },
+        {id, data},
         {
-          onSuccess: ({ data }) => {
-            setLoading(false);
+          onSuccess: ({data}) => {
+            setLoadingGenerate(false);
             setInterval(() => {
               navigate(`/payment/${data.id}`);
             }, 1000);
           },
           onError: () => {
-            setLoading(false);
-          },
+            setLoadingGenerate(false);
+          }
         }
       );
     }
@@ -126,7 +127,7 @@ const useApiHook = ({ setUrl, setCurrencies, invoice, setInvoice }: Props) => {
     changeTab(TYPE_CURRENCIES.POPULAR);
   }, [invoice]);
 
-  return { changeTab, onChangeSearch, generatePayment };
+  return {changeTab, onChangeSearch, generatePayment};
 };
 
 export default useApiHook;

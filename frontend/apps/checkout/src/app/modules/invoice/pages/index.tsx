@@ -1,6 +1,6 @@
 import { Footer, MainContainer, ZionTab } from '@new-zion/theme-ui';
 import Divider from '@mui/material/Divider';
-import React, { useEffect, useState } from 'react';
+import React, {useContext, useEffect, useState} from 'react';
 import {
   footerText,
   initialInvoice,
@@ -17,19 +17,25 @@ import Search from '@checkout/core/components/Search';
 import { InvoiceHeader } from '@checkout/app/styled';
 import { IInvoice, IShopCurrency } from '@checkout/core/models';
 import useApiHook from '@checkout/app/modules/invoice/core/useApiHook';
+import {LoadingContext} from '@checkout/core/context/Loading';
+import {Skeleton} from '@mui/material';
 
 const Invoice = () => {
   // ------------------------- variables --------------------------------
   const [url, setUrl] = useState<string>(TYPE_CURRENCIES.POPULAR);
   const [invoice, setInvoice] = useState<IInvoice>(initialInvoice);
+  const [loadingGetCurrencies, setLoadingGetCurrencies] = useState<boolean>(false);
+  const [loadingGenerate, setLoadingGenerate] = useState<boolean>(false);
   const [currencies, setCurrencies] = useState<IShopCurrency[]>(
     initialInvoice.shop_currencies
   );
+  const { loading } = useContext(LoadingContext);
   const { changeTab, onChangeSearch, generatePayment } = useApiHook({
     setUrl,
     setCurrencies,
     invoice,
     setInvoice,
+    setLoadingGenerate,
   });
 
   return (
@@ -60,11 +66,21 @@ const Invoice = () => {
               />
               <Divider />
               <Stack my={'20px'}>
-                <Search onWrite={onChangeSearch} />
-                <CoinCardList
-                  currencies={currencies}
-                  onSelect={generatePayment}
-                />
+                {loading ? (
+                  <>
+                    <Skeleton width={620} animation={'wave'}/>
+                    <Skeleton width={600} height={200} animation={'wave'}/>
+                  </>
+                ) : (
+                  <>
+                    <Search onWrite={onChangeSearch} />
+                    <CoinCardList
+                      currencies={currencies}
+                      onSelect={generatePayment}
+                      isLoadingGenerate={loadingGenerate}
+                    />
+                  </>
+                ) }
               </Stack>
             </Stack>
           </MainContainer>

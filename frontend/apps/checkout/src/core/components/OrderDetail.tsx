@@ -2,8 +2,10 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import { InvoiceOrderButton } from '@checkout/app/styled';
-import React, { FC } from 'react';
+import React, {FC, useContext} from 'react';
 import Divider from '@mui/material/Divider';
+import {LoadingContext} from '@checkout/core/context/Loading';
+import {Skeleton} from '@mui/material';
 
 type Props = {
   shopName: string;
@@ -11,6 +13,7 @@ type Props = {
   currency:string
 };
 const OrderDetail: FC<Props> = ({ shopName, amount,currency }) => {
+  const {loading} = useContext(LoadingContext);
   return (
     <>
       <Stack gap={1} padding={'20px'}>
@@ -46,33 +49,37 @@ const OrderDetail: FC<Props> = ({ shopName, amount,currency }) => {
           {/*  </Typography>*/}
           {/* </Box>*/}
         </Box>
-        <InvoiceOrderButton>
-          <Box
-            display={'flex'}
-            alignItems={'center'}
-            gap={'30px'}
-          >
-            <Typography
-              variant={'xxSmallMedium'}
-              color={'secondary.300'}
-              sx={{ opacity: 0.77 }}
+        {loading ?
+          <Skeleton width={'400px'} height={'60px'} />
+          :
+          <InvoiceOrderButton>
+            <Box
+              display={'flex'}
+              alignItems={'center'}
+              gap={'30px'}
             >
-              Order amount
-            </Typography>
-            <Box display={'flex'} gap={'5px'}>
-              <Typography variant={'xLarge'} color={'secondary.main'}>
-                {amount}
-              </Typography>
               <Typography
-                variant={'xLargeMedium'}
+                variant={'xxSmallMedium'}
                 color={'secondary.300'}
-                sx={{ fontWeight: 400 }}
+                sx={{ opacity: 0.77 }}
               >
-                {currency}
+                Order amount
               </Typography>
+              <Box display={'flex'} gap={'5px'}>
+                <Typography variant={'xLarge'} color={'secondary.main'}>
+                  {amount}
+                </Typography>
+                <Typography
+                  variant={'xLargeMedium'}
+                  color={'secondary.300'}
+                  sx={{ fontWeight: 400 }}
+                >
+                  {currency}
+                </Typography>
+              </Box>
             </Box>
-          </Box>
-        </InvoiceOrderButton>
+          </InvoiceOrderButton>
+        }
       </Stack>
       <Divider />
     </>

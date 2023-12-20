@@ -2,6 +2,7 @@ import {styled} from '@mui/material/styles';
 import Box from '@mui/material/Box';
 import {ZionColor} from '@mui/material/styles/createPalette';
 import Stack from '@mui/material/Stack';
+import Button from '@mui/material/Button';
 
 export const ZionMain = styled(Box)(({ theme }) => ({
   width: '100%',
@@ -31,7 +32,7 @@ export const InvoiceContainer = styled(Box)(({ theme }) => ({
 export const InvoiceMain = styled(Box)(({ theme }) => ({
   display: 'block',
   width: '100%',
-  margin: '0 auto',
+  margin: '20px auto',
   [theme.breakpoints.up('md')]: {
     width: '80%',
   },
@@ -65,13 +66,15 @@ export const SearchBox = styled(Stack)(({ theme }) => ({
   },
 }));
 
-export const CoinCardItem = styled(Box)(({ theme }) => ({
+export const CoinCardItem = styled(Button)(({ theme }) => ({
   display: 'flex',
-  alignItems: 'center',
+  justifyContent: 'space-between',
   gap: '20px',
   padding: '15px',
+  width: '100%',
   border: `1px solid ${(theme.palette.secondary as ZionColor)['600']}`,
   borderRadius: '8px',
+  textAlign: 'start',
   cursor: 'pointer',
   '& img': {
     width: 56,
