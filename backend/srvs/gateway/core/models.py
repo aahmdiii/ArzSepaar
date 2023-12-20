@@ -1555,6 +1555,18 @@ class ShopIP(BaseAbstractModel):
         default=Status.APPROVING,
         db_index=True,
     )
+    moderator: ForeignKey[User] = ForeignKey(
+        to=User,
+        on_delete=RESTRICT,
+        related_name="moderated_ips",
+        db_index=True,
+        null=True,
+        blank=True,
+    )
+    moderated_at: DateTimeField[datetime] = DateTimeField(
+        null=True,
+        blank=True,
+    )
 
     ordering_fields = ["-created_at"]
 
@@ -1592,6 +1604,19 @@ class ShopWallet(BaseAbstractModel):
         default=Status.APPROVING,
         db_index=True,
     )
+    moderator: ForeignKey[User] = ForeignKey(
+        to=User,
+        on_delete=RESTRICT,
+        related_name="moderated_wallets",
+        db_index=True,
+        null=True,
+        blank=True,
+    )
+    moderated_at: DateTimeField[datetime] = DateTimeField(
+        null=True,
+        blank=True,
+    )
+
     ordering_fields = ["-created_at"]
 
     def save(self: Self, *args, **kwargs):

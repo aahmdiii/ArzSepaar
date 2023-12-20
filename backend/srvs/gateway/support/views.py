@@ -7,6 +7,9 @@ from django.db.models import (
 from django.shortcuts import (
     get_object_or_404,
 )
+from django.utils import (
+    timezone,
+)
 from django_filters.rest_framework import (
     DjangoFilterBackend,
 )
@@ -334,11 +337,12 @@ class ShopIPViewSet(ModelViewSet):
         url_path="approve",
     )
     def approve(self: Self, request: Request, pk=None) -> Response:
-        _ = request
-        del request
-
         shop_ip: ShopIP = self.get_object()
         shop_ip.approve()
+
+        shop_ip.moderator = get_object_or_404(User, pk=request.user.id)
+        shop_ip.moderated_at = timezone.now()
+        shop_ip.save()
 
         serializer = self.serializer_class(instance=shop_ip)
         return Response(serializer.data)
@@ -350,11 +354,12 @@ class ShopIPViewSet(ModelViewSet):
         url_path="disapprove",
     )
     def disapprove(self: Self, request: Request, pk=None) -> Response:
-        _ = request
-        del request
-
         shop_ip: ShopIP = self.get_object()
         shop_ip.disapprove()
+
+        shop_ip.moderator = get_object_or_404(User, pk=request.user.id)
+        shop_ip.moderated_at = timezone.now()
+        shop_ip.save()
 
         serializer = self.serializer_class(instance=shop_ip)
         return Response(serializer.data)
@@ -381,11 +386,12 @@ class ShopWalletViewSet(ModelViewSet):
         url_path="approve",
     )
     def approve(self: Self, request: Request, pk=None) -> Response:
-        _ = request
-        del request
-
         shop_wallet: ShopWallet = self.get_object()
         shop_wallet.approve()
+
+        shop_wallet.moderator = get_object_or_404(User, pk=request.user.id)
+        shop_wallet.moderated_at = timezone.now()
+        shop_wallet.save()
 
         serializer = self.serializer_class(instance=shop_wallet)
         return Response(serializer.data)
@@ -397,11 +403,12 @@ class ShopWalletViewSet(ModelViewSet):
         url_path="disapprove",
     )
     def disapprove(self: Self, request: Request, pk=None) -> Response:
-        _ = request
-        del request
-
         shop_wallet: ShopWallet = self.get_object()
         shop_wallet.disapprove()
+
+        shop_wallet.moderator = get_object_or_404(User, pk=request.user.id)
+        shop_wallet.moderated_at = timezone.now()
+        shop_wallet.save()
 
         serializer = self.serializer_class(instance=shop_wallet)
         return Response(serializer.data)
@@ -671,6 +678,10 @@ class WithdrawalViewSet(ReadOnlyModelViewSet):
         if not transaction:
             return Response(status=status.HTTP_404_NOT_FOUND)
 
+        withdraw.moderator = get_object_or_404(User, pk=request.user.id)
+        withdraw.moderated_at = timezone.now()
+        withdraw.save()
+
         result_serializer = ManualWithdrawalSerializer(instance=transaction)
         return Response(data=result_serializer.data, status=HTTP_200_OK)
 
@@ -703,6 +714,11 @@ class WithdrawalViewSet(ReadOnlyModelViewSet):
             hot_wallet_address=validated_data["address"],
             hot_wallet_pk=validated_data["private_key"],
         )
+
+        withdraw.moderator = get_object_or_404(User, pk=request.user.id)
+        withdraw.moderated_at = timezone.now()
+        withdraw.save()
+
         return Response(status=status.HTTP_202_ACCEPTED)
 
     @action(
@@ -726,6 +742,11 @@ class WithdrawalViewSet(ReadOnlyModelViewSet):
             raise WithdrawalInvalidType
 
         withdrawal.disapprove()
+
+        withdrawal.moderator = get_object_or_404(User, pk=request.user.id)
+        withdrawal.moderated_at = timezone.now()
+        withdrawal.save()
+
         return Response(status=status.HTTP_202_ACCEPTED)
 
     @action(
@@ -735,12 +756,14 @@ class WithdrawalViewSet(ReadOnlyModelViewSet):
         url_path="extract",
     )
     def extract(self: Self, request: Request, pk=None) -> Response:
-        _ = request
-        del request
-
         withdraw: Withdrawal = get_object_or_404(self.get_queryset(), pk=pk)
 
         withdraw.extract_transaction(is_manual=False)
+
+        withdraw.moderator = get_object_or_404(User, pk=request.user.id)
+        withdraw.moderated_at = timezone.now()
+        withdraw.save()
+
         serializer = self.get_serializer(withdraw)
         return Response(serializer.data, status=HTTP_200_OK)
 
@@ -755,12 +778,14 @@ class WithdrawalViewSet(ReadOnlyModelViewSet):
         request: Request,
         pk=None,
     ) -> Response:
-        _ = request
-        del request
-
         withdraw: Withdrawal = get_object_or_404(self.get_queryset(), pk=pk)
 
         withdraw.extract_internal_transaction()
+
+        withdraw.moderator = get_object_or_404(User, pk=request.user.id)
+        withdraw.moderated_at = timezone.now()
+        withdraw.save()
+
         serializer = self.get_serializer(withdraw)
         return Response(serializer.data, status=HTTP_200_OK)
 
@@ -806,6 +831,11 @@ class ConversionViewSet(ReadOnlyModelViewSet):
             hot_wallet_address=validated_data["address"],
             hot_wallet_pk=validated_data["private_key"],
         )
+
+        conversion.moderator = get_object_or_404(User, pk=request.user.id)
+        conversion.moderated_at = timezone.now()
+        conversion.save()
+
         return Response(status=status.HTTP_202_ACCEPTED)
 
     @action(
@@ -825,6 +855,9 @@ class ConversionViewSet(ReadOnlyModelViewSet):
             raise ConversionInvalidType
 
         conversion.disapprove()
+        conversion.moderator = get_object_or_404(User, pk=request.user.id)
+        conversion.moderated_at = timezone.now()
+        conversion.save()
         return Response(status=status.HTTP_202_ACCEPTED)
 
     @action(
@@ -839,12 +872,13 @@ class ConversionViewSet(ReadOnlyModelViewSet):
         url_path="convert",
     )
     def convert(self: Self, request: Request, pk=None) -> Response:
-        _ = request
-        del request
-
         conversion: Conversion = self.get_object()
-
         conversion.convert()
+
+        conversion.moderator = get_object_or_404(User, pk=request.user.id)
+        conversion.moderated_at = timezone.now()
+        conversion.save()
+
         return Response(status=status.HTTP_202_ACCEPTED)
 
     @action(
@@ -859,12 +893,14 @@ class ConversionViewSet(ReadOnlyModelViewSet):
         url_path="binance-withdraw",
     )
     def binance_withdraw(self: Self, request: Request, pk=None) -> Response:
-        _ = request
-        del request
-
         conversion: Conversion = self.get_object()
 
         conversion.binance_withdraw()
+
+        conversion.moderator = get_object_or_404(User, pk=request.user.id)
+        conversion.moderated_at = timezone.now()
+        conversion.save()
+
         return Response(status=status.HTTP_202_ACCEPTED)
 
     @action(
@@ -883,12 +919,14 @@ class ConversionViewSet(ReadOnlyModelViewSet):
         request: Request,
         pk=None,
     ) -> Response:
-        _ = request
-        del request
-
         conversion: Conversion = self.get_object()
 
         conversion.verify_binance_withdraw()
+
+        conversion.moderator = get_object_or_404(User, pk=request.user.id)
+        conversion.moderated_at = timezone.now()
+        conversion.save()
+
         return Response(status=status.HTTP_202_ACCEPTED)
 
 
