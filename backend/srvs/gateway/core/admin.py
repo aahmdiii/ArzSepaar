@@ -261,7 +261,7 @@ class InvoiceAdmin(admin.ModelAdmin):
         "created_at",
     )
     list_filter = ("currency",)
-    search_fields = ("reference",)
+    search_fields = ("id", "reference")
     ordering = ("-created_at",)
 
 
@@ -486,8 +486,8 @@ class ConversionAdmin(admin.ModelAdmin):
         "approved_at",
     )
     list_filter = ("currency", ("created_at", DateFieldListFilter), "status")
-    search_fields = ("id",)
-    ordering = ("-created_at", "reference")
+    search_fields = ("id", "reference")
+    ordering = ("-created_at",)
     actions = [
         "convert_transactions",
         "binance_withdraw",
@@ -821,7 +821,7 @@ class TransactionAdmin(admin.ModelAdmin):
         "price",
     )
     list_filter = ("currency", "type")
-    search_fields = ("sender", "receiver", "transaction_hash")
+    search_fields = ("id", "sender", "receiver", "transaction_hash")
     ordering = ("-created_at",)
     actions = [
         "extract_price",
