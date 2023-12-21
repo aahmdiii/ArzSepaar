@@ -222,6 +222,7 @@ class ShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
     class MemberViewSet(ReadOnlyModelViewSet):
         permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
         queryset = Member.objects.all()
+        throttle_scope = "support"
         serializer_class = MemberSerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
         ordering_fields = ["created_at"]

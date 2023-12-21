@@ -364,6 +364,7 @@ class ShopViewSet(
     ):
         permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
         queryset = ShopToken.objects.all()
+        throttle_scope = "merchant"
         serializer_class = ShopTokenSerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
         ordering_fields = ["created_at"]
@@ -389,6 +390,7 @@ class ShopViewSet(
     ):
         permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
         queryset = Member.objects.all()
+        throttle_scope = "merchant"
         serializer_class = MemberSerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
         ordering_fields = ["created_at"]
@@ -448,6 +450,7 @@ class ShopViewSet(
     ):
         permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
         queryset = DonationLink.objects.all()
+        throttle_scope = "merchant"
         serializer_class = DonationLinkSerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
         ordering_fields = ["created_at"]
@@ -470,6 +473,7 @@ class ShopViewSet(
     ):
         permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
         queryset = PosLink.objects.all()
+        throttle_scope = "merchant"
         serializer_class = PosLinkSerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
         ordering_fields = ["created_at"]
@@ -492,6 +496,7 @@ class ShopViewSet(
     ):
         permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
         queryset = Subscription.objects.all()
+        throttle_scope = "merchant"
         serializer_class = SubscriptionSerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
         ordering_fields = ["created_at"]
