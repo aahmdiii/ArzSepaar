@@ -12,12 +12,14 @@ import {
   titles,
 } from '@merchant/app/modules/invoice/core/constant';
 import { ZionColor } from '@mui/material/styles/createPalette';
+import {useTranslation} from 'react-i18next';
 
 const ModalWatchTableItem: FC<IModalWatchTableItem> = ({
   itemsModal,
   isOpen,
   setIsOpen,
 }) => {
+  const {t} = useTranslation();
   const showItemsModal = (item: IInvoiceListDto, typeTitle: string) => {
     if (typeTitle === 'created_at' || typeTitle === 'modified_at') {
       return moment(item[typeTitle] as string).format('DD MMM YYYY, hh:mm a');
@@ -33,7 +35,7 @@ const ModalWatchTableItem: FC<IModalWatchTableItem> = ({
       setIsOpen={setIsOpen}
       isOpen={isOpen}
       minWidth="600px"
-      title={'Invoice details'}
+      title={t('invoiceTools.invoiceDetails')}
     >
       <Box display="flex" alignItems="center" mt={1}>
         <Box display="flex" flexDirection="column" width="100%">
@@ -49,7 +51,7 @@ const ModalWatchTableItem: FC<IModalWatchTableItem> = ({
                 typography="xxSmallSemiBold"
                 color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
               >
-                {titles[item]}: &nbsp;
+                {t(titles[item])}: &nbsp;
               </Typography>
               <Box
                 display="flex"

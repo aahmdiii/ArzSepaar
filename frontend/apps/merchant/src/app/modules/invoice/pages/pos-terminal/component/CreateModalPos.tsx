@@ -9,24 +9,26 @@ import CircularProgress from '@mui/material/CircularProgress';
 import {ZionModal} from '@new-zion/theme-ui';
 import React, {FC} from 'react';
 import {IPosCreate} from '@merchant/app/modules/invoice/core/model';
+import {useTranslation} from 'react-i18next';
 
 
 const CreateModalPos:FC<IPosCreate> = ({ setOpen, open, addPos, slug, setSlug, isLoading }) => {
+  const {t} = useTranslation();
   return (
     <ZionModal setIsOpen={setOpen} isOpen={open} minWidth="50%" >
       <Box display="flex" flexDirection="column">
         <Box lineHeight={1} display="flex" flexDirection="column" gap={1}>
           <Typography variant="xLarge">
-            Create POS terminal link
+            {t('posPage.createPOS')}
           </Typography>
           <Typography variant="medium">
-            This link allows you to receive your payments in cryptocurrencies offline.
+            {t('posPage.ThisLinkAllowsYou')}
           </Typography>
         </Box>
         <Box display="flex" flexDirection="column" mt={2}>
           <Box mt={2}>
             <FormControl fullWidth variant="filled">
-              <InputLabel>Referral link</InputLabel>
+              <InputLabel>{t('affiliate.referralLink.referralLink')}</InputLabel>
               <FilledInput
                 onChange={(event) => setSlug(event.target.value)}
                 startAdornment={
@@ -46,13 +48,13 @@ const CreateModalPos:FC<IPosCreate> = ({ setOpen, open, addPos, slug, setSlug, i
                 <CircularProgress size={20} color="secondary" />
               ) : (
                 <Typography>
-                  Save Link
+                  {t('posPage.saveLink')}
                 </Typography>
               )
               }
             </Button>
             <Button variant="text" color="error" onClick={() => setOpen(false)}>
-              Cancel
+              {t('global.cancel')}
             </Button>
           </Box>
         </Box>

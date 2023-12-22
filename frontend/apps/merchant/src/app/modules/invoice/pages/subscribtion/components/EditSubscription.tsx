@@ -192,9 +192,9 @@ const EditSubscription = () => {
       <Divider />
       <Box mt={2}>
         <ZionBaseCard
-          title="analytics.subscription.editSubscription"
-          description="analytics.subscription.create.describe"
-          moreDescription={t('analytics.subscription.moreDescribe')}
+          title="subscription.editSubscription"
+          description="subscription.create.describe"
+          moreDescription={t('subscription.moreDescribe')}
           isLine={false}
         >
           <Box
@@ -206,7 +206,7 @@ const EditSubscription = () => {
           >
             <FieldSubscription
               title={t('global.orderId')}
-              placeholder="Please Enter"
+              placeholder={t('global.orderId')}
               value={subscription?.order_id}
               setValue={(event) => {
                 setSubscription((prevState) => ({
@@ -217,7 +217,7 @@ const EditSubscription = () => {
             />
             <FieldSubscription
               title={t('global.orderDescription')}
-              placeholder="Please Enter"
+              placeholder={t('invoiceTools.createInvoice.placeholderDescription')}
               value={subscription?.order_description}
               setValue={(event) => {
                 setSubscription((prevState) => ({
@@ -227,7 +227,7 @@ const EditSubscription = () => {
               }}
             />
             <Box>
-              <SubscriptionTitle title="Pay currency" />
+              <SubscriptionTitle title={`${subscription.currency} ${t('global.amount')}`} />
               <ZionSelect
                 options={listCurrency}
                 value={subscription?.currency}
@@ -241,7 +241,7 @@ const EditSubscription = () => {
             </Box>
             <FieldSubscription
               title={`${t('global.price')} (USD)`}
-              placeholder="Please Enter"
+              placeholder="0.000000"
               value={subscription?.amount}
               setValue={(event) => {
                 setSubscription((prevState) => ({
@@ -251,7 +251,7 @@ const EditSubscription = () => {
               }}
             />
             <Box>
-              <SubscriptionTitle title="Frequency" />
+              <SubscriptionTitle title={t('subscription.frequency')} />
               <ZionSelect
                 options={PeriodMonth}
                 value={subscription?.interval_day}
@@ -265,12 +265,12 @@ const EditSubscription = () => {
             </Box>
             <Box>
               <SubscriptionTitle
-                title={t('analytics.subscription.create.addEmail')}
+                title={t('subscription.create.addEmail')}
               />
               <Box display="flex">
                 <TextField
                   onChange={(event) => setAddEmail(event.target.value)}
-                  placeholder="Please Enter"
+                  placeholder={t('subscription.create.pleaseEnter')}
                 />
               </Box>
               <Box>
@@ -289,7 +289,7 @@ const EditSubscription = () => {
                     setAddEmail('');
                   }}
                 >
-                  Add Email
+                  {t('subscription.create.addEmail')}
                 </Button>
               </Box>
               <Box
@@ -303,7 +303,7 @@ const EditSubscription = () => {
                 />
                 <label htmlFor="contained-button-file">
                   <Button variant="outlined" component="span" size="small">
-                    {t('analytics.massPayouts.upload')} CVS File
+                    {t('massWithdrawal.upload')} CVS File
                   </Button>
                 </label>
               </Box>
@@ -317,7 +317,7 @@ const EditSubscription = () => {
             </Box>
             <Box display="flex" gap={2}>
               <Button variant="contained" onClick={() => updateSubscription()}>
-                {t('analytics.subscription.SaveSubscription')}
+                {t('subscription.SaveSubscription')}
               </Button>
               <Button
                 variant="text"

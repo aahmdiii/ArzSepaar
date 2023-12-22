@@ -208,9 +208,9 @@ const CreateSubscription = () => {
       <Divider />
       <Box mt={2}>
         <ZionBaseCard
-          title="analytics.subscription.create.title"
-          description="analytics.subscription.create.describe"
-          moreDescription={t('analytics.subscription.moreDescribe')}
+          title="subscription.create.title"
+          description="subscription.create.describe"
+          moreDescription={t('subscription.moreDescribe')}
           isLine={false}
         >
           <Box
@@ -258,7 +258,7 @@ const CreateSubscription = () => {
               />
             </Box>
             <FieldSubscription
-              title={`${createNewSubscriptionField.currency} amount`}
+              title={`${createNewSubscriptionField.currency} ${t('global.amount')}`}
               placeholder="0.000000"
               setValue={(event) => {
                 setCreateNewSubscriptionField((prevState) => ({
@@ -268,7 +268,7 @@ const CreateSubscription = () => {
               }}
             />
             <Box>
-              <SubscriptionTitle title="Frequency" />
+              <SubscriptionTitle title={t('subscription.frequency')} />
               <ZionSelect
                 options={PeriodMonth}
                 value={createNewSubscriptionField.interval_day}
@@ -281,8 +281,8 @@ const CreateSubscription = () => {
               />
             </Box>
             <FieldSubscription
-              title={t('analytics.subscription.create.emailSubject')}
-              placeholder="Plan name"
+              title={t('subscription.create.emailSubject')}
+              placeholder={t('subscription.create.planName')}
               setValue={(event) => {
                 setCreateNewSubscriptionField((prevState) => ({
                   ...prevState,
@@ -293,12 +293,12 @@ const CreateSubscription = () => {
             />
             <Box>
               <SubscriptionTitle
-                title={t('analytics.subscription.create.addEmail')}
+                title={t('subscription.create.addEmail')}
               />
               <Box display="flex">
                 <TextField
                   onChange={(event) => setAddEmail(event.target.value)}
-                  placeholder="Please enter email"
+                  placeholder={t('subscription.create.pleaseEnter')}
                   value={addEmail}
                 />
               </Box>
@@ -306,7 +306,7 @@ const CreateSubscription = () => {
                 <Button
                   onClick={handleAddEmail}
                 >
-                  Add Email
+                  {t('subscription.create.addEmail')}
                 </Button>
               </Box>
               <Box
@@ -325,7 +325,7 @@ const CreateSubscription = () => {
                 <Box display="flex" alignItems="center">
                   <label htmlFor="contained-button-file">
                     <Button variant="outlined" component="span" size="small">
-                      {t('analytics.massPayouts.upload')} CVS File
+                      {t('massWithdrawal.upload')} CVS {t('subscription.create.file')}
                     </Button>
                   </label>
                   <Tooltip
@@ -362,7 +362,7 @@ const CreateSubscription = () => {
             </Box>
             <Box display="flex" gap={2}>
               <Button variant="contained" onClick={() => createSubscription()}>
-                {t('analytics.subscription.create.createSubscription')}
+                {t('subscription.create.createSubscription')}
               </Button>
               <Button
                 variant="text"

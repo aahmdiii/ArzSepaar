@@ -220,9 +220,9 @@ const MassPayouts: FC = () => {
     <Box>
       <ZionBaseCard
         isLine={true}
-        title="analytics.massPayouts.title"
-        description="analytics.massPayouts.describe"
-        moreDescription={t('analytics.massPayouts.moreDescribe')}
+        title="massWithdrawal.title"
+        description="massWithdrawal.describe"
+        moreDescription={t('massWithdrawal.moreDescribe')}
         callBack={() => navigate('/payment-tools/mass-withdrawals/create')}
         labelButton={t('global.create')}
       >
@@ -268,7 +268,7 @@ const MassPayouts: FC = () => {
           <Grid container gap={1}>
             <GridSection>
               <TextField
-                placeholder="Reference"
+                placeholder={t('global.reference')}
                 value={inputValues.reference__icontains}
                 onChange={(e) =>
                   handleInputChange('reference__icontains', e.target.value)

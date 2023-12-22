@@ -5,8 +5,10 @@ import CircleStyle from '@new-zion/assets/svg/circles_style.svg?url';
 import { boundList } from '@merchant/app/modules/start/core/constant/bound';
 import { BoundCard } from '@merchant/app/modules/start/core/style/master';
 import Grid from '@mui/material/Grid';
+import {useTranslation} from 'react-i18next';
 
 const Bound = () => {
+  const {t} = useTranslation();
   return (
     <Grid container spacing={'20px'}>
       {boundList.map((item, index) => (
@@ -45,14 +47,14 @@ const Bound = () => {
                 color={'tertiary.600'}
                 mb={'7px'}
               >
-                {item.title}
+                {t(item.title)}
               </Typography>
               <Typography
                 variant="smallMedium"
                 component={'p'}
                 color="primary.contrastText"
               >
-                {item.description}
+                {t(item.description)}
               </Typography>
             </CardContent>
           </BoundCard>

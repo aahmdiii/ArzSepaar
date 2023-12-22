@@ -11,8 +11,10 @@ import { colors } from '@new-zion/theme-ui';
 import { Link, useNavigate } from 'react-router-dom';
 import Divider from '@mui/material/Divider';
 import Button from '@mui/material/Button';
+import {useTranslation} from 'react-i18next';
 
 const AcceptPayment = () => {
+  const {t} = useTranslation();
   const navigate = useNavigate();
   return (
     <Stack
@@ -22,29 +24,28 @@ const AcceptPayment = () => {
     >
       <Header>
         <Typography variant={'h2'} fontWeight={700} color={'tertiary.600'}>
-          Start accepting payments
+          {t('start.startAcceptingPayments')}
         </Typography>
         <Typography variant={'smallMedium'} color={'primary.contrastText'}>
-          Follow three simple steps to receive cryptocurrency
+          {t('start.followThreeSimpleSteps')}
         </Typography>
       </Header>
       <List>
         <ListItemPayment>
           <Box display={'flex'} alignItems={'flex-start'} gap={'25px'}>
             <StepButton>
-              <Typography>Step 1</Typography>
+              <Typography>{t('start.step')} 1</Typography>
             </StepButton>
             <Stack width={'85%'}>
               <Typography variant={'largeBold'} color={'primary.contrastText'}>
-                Verify your identity
+                {t('start.verifyYourIdentity')}
               </Typography>
               <Typography
                 variant={'smallMedium'}
                 color={'primary.contrastText'}
                 sx={{ opacity: 0.76 }}
               >
-                Complete KYC to get full access to your sales dashboard and
-                payments - it won't take more than 10 minutes!
+                {t('start.completeKYC')}
               </Typography>
             </Stack>
           </Box>
@@ -58,7 +59,7 @@ const AcceptPayment = () => {
                 }}
                 variant={'contained'}
               >
-                Start verification
+                {t('start.startVerification')}
               </Button>
             </a>
           </Box>
@@ -67,11 +68,11 @@ const AcceptPayment = () => {
         <ListItemPayment>
           <Box display={'flex'} alignItems={'flex-start'} gap={'25px'}>
             <StepButton>
-              <Typography>Step 2</Typography>
+              <Typography>{t('start.step')} 2</Typography>
             </StepButton>
             <Stack width={'85%'}>
               <Typography variant={'largeBold'} color={'primary.contrastText'}>
-                Create a shop
+                {t('start.createAShop')}
               </Typography>
               <Box display={'flex'} flexWrap={'wrap'} gap={'5px'}>
                 <Typography
@@ -79,15 +80,14 @@ const AcceptPayment = () => {
                   color={'primary.contrastText'}
                   sx={{ opacity: 0.76 }}
                 >
-                  Quickly set up and start accepting cryptocurrency payments!
-                  Learn more about
+                  {t('start.quicklySetUp')}
                 </Typography>
                 <Link to={'/'} style={{ textDecoration: 'unset' }}>
                   <Typography
                     variant={'smallMedium'}
                     sx={{ color: '#09BA69', opacity: 0.76 }}
                   >
-                    payment methods by following the link.
+                    {t('start.paymentMethods')}
                   </Typography>
                 </Link>
               </Box>
@@ -103,7 +103,7 @@ const AcceptPayment = () => {
               variant={'contained'}
               onClick={() => navigate('/account/shops')}
             >
-              Create
+              {t('global.create')}
             </Button>
           </Box>
         </ListItemPayment>
@@ -111,11 +111,11 @@ const AcceptPayment = () => {
         <ListItemPayment>
           <Box display={'flex'} alignItems={'flex-start'} gap={'25px'}>
             <StepButton>
-              <Typography>Step 3</Typography>
+              <Typography>{t('start.step')} 3</Typography>
             </StepButton>
             <Stack width={'85%'}>
               <Typography variant={'largeBold'} color={'primary.contrastText'}>
-                Choose a convenient way to connect
+                {t('start.chooseAConvenient')}
               </Typography>
               <Box display={'flex'} flexWrap={'wrap'} gap={'5px'}>
                 <Typography
@@ -123,14 +123,14 @@ const AcceptPayment = () => {
                   color={'primary.contrastText'}
                   sx={{ opacity: 0.76 }}
                 >
-                  Integrate Zion into your business manually using the
+                  {t('start.integrateZion')}
                 </Typography>
                 <Link to={import.meta.env.VITE_SWAGGER} target={'_blank'} style={{ textDecoration: 'unset' }}>
                   <Typography
                     variant={'smallMedium'}
                     sx={{ color: '#09BA69', opacity: 0.76 }}
                   >
-                    API documentation
+                    {t('start.apiDocumentation')}
                   </Typography>
                 </Link>
                 <Typography
@@ -138,14 +138,14 @@ const AcceptPayment = () => {
                   color={'primary.contrastText'}
                   sx={{ opacity: 0.76 }}
                 >
-                  or contact our
+                  {t('start.orContactOur')}
                 </Typography>
                 <Link to={'/'} style={{ textDecoration: 'unset' }}>
                   <Typography
                     variant={'smallMedium'}
                     sx={{ color: '#09BA69', opacity: 0.76 }}
                   >
-                    technical support
+                    {t('start.technicalSupport')}
                   </Typography>
                 </Link>
                 <Typography
@@ -153,7 +153,7 @@ const AcceptPayment = () => {
                   color={'primary.contrastText'}
                   sx={{ opacity: 0.76 }}
                 >
-                  - we will do everything for you quickly and free of charge.
+                  {t('start.weWillDoEverything')}
                 </Typography>
               </Box>
             </Stack>
@@ -168,7 +168,7 @@ const AcceptPayment = () => {
                 }}
                 variant={'contained'}
               >
-                API Documentation
+                {t('start.apiDocumentation')}
               </Button>
             </Link>
           </Box>

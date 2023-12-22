@@ -9,6 +9,7 @@ import SvgIcon from '@mui/material/SvgIcon';
 import { toast } from 'react-toastify';
 import CircularProgress from '@mui/material/CircularProgress';
 import { IActionModal } from '@merchant/app/modules/affiliate/core/model';
+import {useTranslation} from 'react-i18next';
 
 const ActionModal: FC<IActionModal> = ({
   setIsOpen,
@@ -22,17 +23,17 @@ const ActionModal: FC<IActionModal> = ({
     navigator.clipboard.writeText(text);
   }, []);
   const [open, setOpen] = useState(false);
-
+  const {t} = useTranslation();
   return (
     <Box>
       <ZionModal setIsOpen={setIsOpen} isOpen={isOpen} minWidth="500px">
-        <Typography variant="xLarge">Registration Page</Typography>
+        <Typography variant="xLarge">{t('affiliate.referralLink.registrationPage')}</Typography>
         <Box display="flex" justifyContent="center" my={2}>
           <Box>
             {fieldOrderReferral.map((item) => (
               <Box textAlign="right" mb={2}>
                 <Typography color="grey">
-                  {item.label}
+                  {t(item.label)}
                   &nbsp; : &nbsp;
                 </Typography>
               </Box>
@@ -46,7 +47,7 @@ const ActionModal: FC<IActionModal> = ({
                 marginLeft="10px"
                 sx={{ whiteSpace: 'nowrap' }}
               >
-                {item.label.toLowerCase() === 'link' ? (
+                {item.label.toLowerCase() === 'donation.link' ? (
                   <Typography
                     sx={{ cursor: 'pointer' }}
                     display="flex"
@@ -83,7 +84,7 @@ const ActionModal: FC<IActionModal> = ({
             setIsOpen(false);
           }}
         >
-          <span>Delete This Link</span>
+          <span>{t('affiliate.referralLink.deleteThisLink')}</span>
         </Button>
       </ZionModal>
       <ZionModal
@@ -91,12 +92,12 @@ const ActionModal: FC<IActionModal> = ({
         isOpen={open}
         minWidth="400px"
         maxWidth="400px"
-        title="Attention!"
-        description="You are going to remove your link. This actin can not be undone."
+        title={t('affiliate.referralLink.attention')}
+        description={t('affiliate.referralLink.youAreGoingToRemove')}
       >
         <Box display="flex" gap={2}>
           <Button variant="contained" onClick={() => setOpen(false)}>
-            Don't remove
+            {t('affiliate.referralLink.dontRemove')}
           </Button>
           <Button
             variant="text"
@@ -106,7 +107,7 @@ const ActionModal: FC<IActionModal> = ({
               setOpen(false);
             }}
           >
-            Remove the link
+            {t('affiliate.referralLink.removeTheLink')}
           </Button>
         </Box>
       </ZionModal>

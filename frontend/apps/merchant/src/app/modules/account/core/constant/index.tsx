@@ -22,17 +22,17 @@ export const listTabsItem:IListTabsItem[] = [
 export const headerTableMemberShip = [
   {
     id: 'email',
-    label: 'Email',
+    label: 'global.email',
     textAlign: 'left'
   },
   {
     id: 'create_at',
-    label: 'Created at',
+    label: 'global.createdAt',
     textAlign: 'left'
   },
   {
     id: 'actions',
-    label: 'Actions',
+    label: 'global.action',
     textAlign: 'right'
   },
 ]

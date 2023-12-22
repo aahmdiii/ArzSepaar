@@ -8,24 +8,26 @@ import InputAdornment from '@mui/material/InputAdornment';
 import Button from '@mui/material/Button';
 import React, {FC} from 'react';
 import CircularProgress from '@mui/material/CircularProgress';
-import {IPosCreate, IPosEdit} from '@merchant/app/modules/invoice/core/model';
+import {IPosEdit} from '@merchant/app/modules/invoice/core/model';
+import {useTranslation} from 'react-i18next';
 
 const EditModalPos:FC<IPosEdit> = ({ setOpen, openEditModal, addPos, slug, setSlug, isLoading }) => {
+  const {t} = useTranslation();
   return(
     <ZionModal setIsOpen={setOpen} isOpen={openEditModal} minWidth="50%" >
       <Box display="flex" flexDirection="column">
         <Box lineHeight={1} display="flex" flexDirection="column" gap={1}>
           <Typography variant="xLarge">
-            Edit POS terminal link
+            {t('posPage.editPOS')}
           </Typography>
           <Typography variant="medium">
-            This link allows you to receive your payments in cryptocurrencies offline.
+            {t('posPage.ThisLinkAllowsYou')}
           </Typography>
         </Box>
         <Box display="flex" flexDirection="column" mt={2}>
           <Box mt={2}>
             <FormControl fullWidth variant="filled">
-              <InputLabel>Referral link</InputLabel>
+              <InputLabel>{t('affiliate.referralLink.referralLink')}</InputLabel>
               <FilledInput
                 onChange={(event) => setSlug(event.target.value)}
                 value={slug}
@@ -46,13 +48,13 @@ const EditModalPos:FC<IPosEdit> = ({ setOpen, openEditModal, addPos, slug, setSl
                 <CircularProgress size={20} color="secondary" />
               ) : (
                 <Typography>
-                  Save Link
+                  {t('posPage.saveLink')}
                 </Typography>
               )
               }
             </Button>
             <Button variant="text" color="error" onClick={() => setOpen(false)}>
-              Cancel
+              {t('global.cancel')}
             </Button>
           </Box>
         </Box>

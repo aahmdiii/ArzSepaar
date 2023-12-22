@@ -17,9 +17,9 @@ export interface IModalReadOnlyMathWithdrawal {
 }
 
 const title: Record<string, string> = {
-  reference: 'Reference',
-  created_at: 'Created at',
-  modified_at: 'Modified at',
+  reference: 'global.reference',
+  created_at: 'global.createdAt',
+  modified_at: 'tables.modifiedAt',
 };
 
 const ModalReadOnlyMassWithdrawal: FC<IModalReadOnlyMathWithdrawal> = ({
@@ -32,7 +32,7 @@ const ModalReadOnlyMassWithdrawal: FC<IModalReadOnlyMathWithdrawal> = ({
   return (
     <ZionModal setIsOpen={setIsOpen} isOpen={isOpen} minWidth="800px">
       <Typography sx={{ paddingLeft: '2rem' }} variant="xLarge">
-        {t('analytics.massPayouts.title')}
+        {t('massPayouts.title')}
       </Typography>
       <Box paddingTop="2rem">
         <Box
@@ -60,8 +60,8 @@ const ModalReadOnlyMassWithdrawal: FC<IModalReadOnlyMathWithdrawal> = ({
                 informationModal && (val = informationModal[item]);
               }
               if (
-                title[item] === 'Modified at' ||
-                title[item] === 'Created at'
+                title[item] === 'tables.modifiedAt' ||
+                title[item] === 'global.createdAt'
               ) {
                 if (val !== false && val !== undefined) {
                   val = moment(val).format('D MMM YYYY, hh:mma');

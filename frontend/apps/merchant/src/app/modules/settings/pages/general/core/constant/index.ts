@@ -8,17 +8,17 @@ export const optionData = [
 export const headerTableToken = [
   {
     id: 'token',
-    label: 'Token',
+    label: 'settings.general.token',
     textAlign: 'left',
   },
   {
     id: 'status',
-    label: 'Status',
+    label: 'global.status',
     textAlign: 'left',
   },
   {
     id: 'created_at',
-    label: 'Created At',
+    label: 'global.createdAt',
     textAlign: 'left',
   },
 ];

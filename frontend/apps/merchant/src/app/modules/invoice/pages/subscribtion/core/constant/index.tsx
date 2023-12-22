@@ -3,43 +3,43 @@ import { IHeaderCell } from '@merchant/core/models/TableModel';
 export const tableSubscriptionsHeader = [
   {
     id: '1',
-    label: 'Reference',
+    label: 'global.reference',
     textAlign: 'center',
   },
   {
     id: '2',
-    label: 'Order ID',
+    label: 'global.orderId',
     textAlign: 'center',
   },
 
   {
     id: '4',
-    label: 'Amount',
+    label: 'global.amount',
     textAlign: 'center',
   },
   {
     id: '5',
-    label: 'Users',
+    label: 'subscription.users',
     textAlign: 'center',
   },
   {
     id: '6',
-    label: 'Freq',
+    label: 'subscription.freq',
     textAlign: 'center',
   },
   {
     id: '8',
-    label: 'Status',
+    label: 'global.status',
     textAlign: 'center',
   },
   {
     id: '3',
-    label: 'Created At',
+    label: 'global.createdAt',
     textAlign: 'center',
   },
   {
     id: '7',
-    label: 'Actions',
+    label: 'global.action',
     textAlign: 'center',
   },
 ];
@@ -47,23 +47,23 @@ export const tableSubscriptionsHeader = [
 export const tableSubscriptionsHeaderMobile = [
   {
     id: '1',
-    label: 'Reference',
+    label: 'global.reference',
     textAlign: 'center',
   },
 
   {
     id: '2',
-    label: 'Amount',
+    label: 'global.amount',
     textAlign: 'center',
   },
   {
     id: '7',
-    label: 'Status',
+    label: 'global.status',
     textAlign: 'center',
   },
   {
     id: '4',
-    label: 'Actions',
+    label: 'global.action',
     textAlign: 'center',
   },
 ];
@@ -80,45 +80,6 @@ export const PeriodMonth = [
   {
     value: 90,
     label: '3 Month',
-  },
-];
-
-export const itemListLabel = [
-  {
-    label: 'global.reference',
-    value: 'invoice',
-  },
-  {
-    label: 'analytics.subscription.orderId',
-    value: 'order',
-  },
-  {
-    label: 'analytics.subscription.descriptionTitle',
-    value: 'description',
-  },
-  {
-    label: 'analytics.subscription.payCurrency',
-    value: 'pay',
-  },
-  {
-    label: 'analytics.subscription.priceUsd',
-    value: 'price',
-  },
-  {
-    label: 'analytics.subscription.frequency',
-    value: 'frequency',
-  },
-  {
-    label: 'analytics.subscription.users',
-    value: 'users',
-  },
-  {
-    label: 'global.status',
-    value: 'status',
-  },
-  {
-    label: 'analytics.subscription.startAt',
-    value: 'started',
   },
 ];
 

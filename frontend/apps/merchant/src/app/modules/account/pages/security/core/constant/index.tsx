@@ -4,22 +4,22 @@ import {IHeaderCell} from '@merchant/core/models/TableModel';
 export const headerPayoutWallet = [
   {
     id: '1',
-    label: 'Currency',
+    label: 'tables.currency',
     textAlign: 'left',
   },
   {
     id: '2',
-    label: 'Address',
+    label: 'tables.address',
     textAlign: 'left',
   },
   {
     id: '3',
-    label: 'Status',
+    label: 'global.status',
     textAlign: 'left',
   },
   {
     id: '4',
-    label: 'Actions',
+    label: 'global.action',
     textAlign: 'right',
   },
 ]
@@ -27,17 +27,17 @@ export const headerPayoutWallet = [
 export const headerTableIpsOfSecurity = [
   {
     id: 'address',
-    label: 'Address',
+    label: 'tables.address',
     textAlign: 'left'
   },
   {
     id: 'status',
-    label: 'Status',
+    label: 'global.status',
     textAlign: 'left'
   },
   {
     id: 'action',
-    label: 'Action',
+    label: 'global.action',
     textAlign: 'right'
   }
 ]
@@ -62,23 +62,6 @@ export const headerTableSecurity:IHeaderCell[] = [
     id: '4',
     label: 'global.status',
     textAlign: 'center',
-  },
-];
-
-export const latestSessions:IRows[] = [
-  {
-    date: '2023-10-12',
-    Ip: '222222',
-    location: '10',
-    status: true,
-    statusMessage: 'Success Login',
-  },
-  {
-    date: '2023-10-12',
-    Ip: '1111001',
-    location: '10',
-    status: false,
-    statusMessage: 'Unsuccessful Login',
   },
 ];
 

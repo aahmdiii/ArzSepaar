@@ -8,6 +8,7 @@ import Typography from '@mui/material/Typography';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import Button from '@mui/material/Button';
 import { IModalMember } from '@merchant/app/modules/account/core/model';
+import {useTranslation} from 'react-i18next';
 
 const ModalMember: FC<IModalMember> = ({
   isOpen,
@@ -22,6 +23,7 @@ const ModalMember: FC<IModalMember> = ({
   isEditMode,
   deleteUserCallback,
 }) => {
+  const {t} = useTranslation();
   return (
     <ZionModal
       setIsOpen={setIsOpen}
@@ -33,7 +35,7 @@ const ModalMember: FC<IModalMember> = ({
       <Box mt={2}>
         <FormControl fullWidth variant="filled">
           <InputLabelEmail variant="filled" shrink={true}>
-            Email
+            {t('global.email')}
           </InputLabelEmail>
           <FilledInputCallBack
             disableUnderline={true}
@@ -48,7 +50,8 @@ const ModalMember: FC<IModalMember> = ({
             color={(theme) => (theme.palette.primary as ZionColor)['dark']}
             variant="xLarge"
           >
-            Access
+
+            {t('account.general.access')}
           </Typography>
         </Box>
         <Typography
@@ -58,7 +61,7 @@ const ModalMember: FC<IModalMember> = ({
           }
           sx={{ opacity: '0.6' }}
         >
-          Choose what features you want to be available for this user
+          {t('account.general.chooseWhatFeatures')}
         </Typography>
         <Box mt={2}>{children}</Box>
         <Box mt={2}>
@@ -72,7 +75,7 @@ const ModalMember: FC<IModalMember> = ({
               size="large"
               sx={{ ml: 2 }}
             >
-              <Typography color="error">Delete User</Typography>
+              <Typography color="error">{t('account.general.deleteUser')}</Typography>
             </Button>
           )}
         </Box>

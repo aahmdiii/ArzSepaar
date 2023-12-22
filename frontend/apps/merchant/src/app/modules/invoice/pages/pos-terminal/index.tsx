@@ -105,9 +105,9 @@ const PosTerminal: FC = () => {
   return (
     <>
       <ZionBaseCard
-        title="analytics.posPage.posTerminals"
-        description="analytics.posPage.describe"
-        moreDescription={t('analytics.posPage.moreDescribe')}
+        title="posPage.posTerminals"
+        description="posPage.describe"
+        moreDescription={t('posPage.moreDescribe')}
         isLine
         callBack={() => setOpenModal(true)}
         labelButton={currentShop?.membership?.payments_tools !== 'CHANGE' && currentShop?.membership !== null ? undefined : t('New Pos')}

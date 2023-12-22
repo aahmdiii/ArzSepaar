@@ -1,11 +1,11 @@
 export const tabList = [
   {
-    label: 'Payment statistics',
+    label: 'tabs.paymentStatistics',
     value: 'payment',
     isDisable: false,
   },
   {
-    label: 'Currency statistics',
+    label: 'tabs.currencyStatistics',
     value: 'currency',
     isDisable: false,
   },

@@ -8,6 +8,7 @@ import {useTranslation} from 'react-i18next';
 import {useShopContext} from '@merchant/core/context/ShopProvider';
 import {useMutation} from '@tanstack/react-query';
 import {analyticsAPI} from '@merchant/app/modules/analytics/core/service';
+import Box from '@mui/material/Box';
 
 const Analytics: FC = () => {
   const location = useLocation();
@@ -18,11 +19,11 @@ const Analytics: FC = () => {
     if (newValue === 'payment') {
       navigate(`/analytics/${newValue}/line`);
     } else {
-      setUrl(newValue)
+      setUrl(newValue);
       navigate(`/analytics/${newValue}`);
     }
-    setUrl(newValue)
-  }
+    setUrl(newValue);
+  };
   const {currentShop} = useShopContext();
   const [summeryList, setSummeryList] = useState<any>();
   const {mutate: getTotalSummery, isLoading} =
@@ -33,7 +34,7 @@ const Analytics: FC = () => {
       {id: currentShop?.id},
       {
         onSuccess: ({data}) => {
-          setSummeryList(data)
+          setSummeryList(data);
         }
       }
     );
@@ -48,14 +49,16 @@ const Analytics: FC = () => {
         weekAmount={summeryList?.last_week}
         isLoading={isLoading}
       />
-      <ZionBaseCard isLine={false} title="analytics.title" description="analytics.descriptionCard"
-        moreDescription={t('analytics.moreDescribe')}>
-        <ZionTab listTabsItem={tabList} value={url} callback={(newValue) => changeTab(newValue)}/>
-        <Divider/>
-        <Outlet/>
-      </ZionBaseCard>
+      <Box mb={3}>
+        <ZionBaseCard isLine={false} title="analytics.title" description="analytics.descriptionCard"
+          moreDescription={t('analytics.moreDescribe')}>
+          <ZionTab listTabsItem={tabList} value={url} callback={(newValue) => changeTab(newValue)}/>
+          <Divider/>
+          <Outlet/>
+        </ZionBaseCard>
+      </Box>
     </>
-  )
-}
+  );
+};
 
 export default Analytics;

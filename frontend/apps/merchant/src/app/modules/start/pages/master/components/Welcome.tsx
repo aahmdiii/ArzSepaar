@@ -14,15 +14,19 @@ import {
   welcomeList,
 } from '@merchant/app/modules/start/core/constant/welcome';
 import SvgIcon from '@mui/material/SvgIcon';
+import {useTranslation} from 'react-i18next';
+import {ZionColor} from '@mui/material/styles/createPalette';
 
 const Welcome = () => {
+  const {t} = useTranslation();
+
   return (
     <WelcomeContainer>
       <Stack width={{lg: '50%', xs: '100%'}} gap={'40px'}>
         <Stack gap={'10px'} padding={'20px 20px 0'}>
           <Box display={'flex'} flexWrap={'wrap'} alignItems={'center'} gap={'10px'}>
-            <WelcomeTitle>Welcome to</WelcomeTitle>
-            <WelcomeTitleZion color={'#09BA69'}>Zion</WelcomeTitleZion>
+            <WelcomeTitle>{t('start.welcome')}</WelcomeTitle>
+            <WelcomeTitleZion color={(theme) => (theme.palette.success as ZionColor)['main']}>{t('start.zion')}</WelcomeTitleZion>
           </Box>
           <Stack>
             <Typography
@@ -30,14 +34,14 @@ const Welcome = () => {
               color={'secondary.main'}
               lineHeight={'22px'}
             >
-              Thank you for choosing Zion as your digital bank.
+              {t('start.textWelcome')}
             </Typography>
             <Typography
               variant={'smallMedium'}
               color={'secondary.main'}
               lineHeight={'22px'}
             >
-              Receiving payments with Zion will become much easier.
+              {t('start.receivingPayment')}
             </Typography>
           </Stack>
         </Stack>
@@ -48,7 +52,7 @@ const Welcome = () => {
                 <SvgIcon sx={{ width: 25, height: 25 }}>{item.icon}</SvgIcon>
                 <Stack>
                   <Typography variant={'largeBold'} color={'secondary.main'}>
-                    {item.title}
+                    {t(item.title)}
                   </Typography>
                   <Stack>
                     <Typography
@@ -56,14 +60,14 @@ const Welcome = () => {
                       color={'secondary.main'}
                       sx={{ opacity: 0.6 }}
                     >
-                      {item.description1}
+                      {t(item.description1)}
                     </Typography>
                     <Typography
                       variant={'xxSmallMedium'}
                       color={'secondary.main'}
                       sx={{ opacity: 0.6 }}
                     >
-                      {item.description2}
+                      {t(item.description2)}
                     </Typography>
                   </Stack>
                 </Stack>

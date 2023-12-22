@@ -4,12 +4,13 @@ import { IDrawerProps } from '@merchant/core/models/drawer';
 import { IPaymentTable } from '@merchant/app/modules/transactions/core/model';
 import {
   colorStatus,
-  fieldOrderTransactionModal,
+  fieldOrderTransactionModal, titlesOrderTransactionModal,
 } from '@merchant/app/modules/transactions/core/constant';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import moment from 'moment';
 import { ZionColor } from '@mui/material/styles/createPalette';
+import {useTranslation} from 'react-i18next';
 
 export interface IPaymentsDrawerProps extends IDrawerProps {
   paymentList: IPaymentTable;
@@ -30,6 +31,7 @@ const PaymentDrawer: FC<IPaymentsDrawerProps> = ({
       return item[title]?.toString();
     }
   };
+  const {t} = useTranslation();
   return (
     <ZionDrawer drawerPosition={drawerPosition} open={open} setOpen={setOpen}>
       <Box padding={2}>
@@ -46,7 +48,7 @@ const PaymentDrawer: FC<IPaymentsDrawerProps> = ({
                 typography="xxSmallSemiBold"
                 color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
               >
-                {item}
+                {t(titlesOrderTransactionModal[item])}
               </Typography>
               <Typography
                 variant="xxSmallSemiBold"

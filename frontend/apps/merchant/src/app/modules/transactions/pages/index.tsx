@@ -22,7 +22,7 @@ const Transactions: FC = () => {
     <Box mt={2} mb={4}>
       <StyledContainer>
         <Box padding={3} display="flex" flexDirection="column" gap={1}>
-          <Typography variant="xLarge">{t('transactions.title')}</Typography>
+          <Typography variant="xLarge">{t('global.Transactions')}</Typography>
           <Typography
             variant="smallMedium"
             color={(theme) =>

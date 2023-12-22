@@ -9,8 +9,10 @@ import {
   MoreQuestion,
 } from '@merchant/app/modules/start/core/style/master';
 import { Link } from 'react-router-dom';
+import {useTranslation} from 'react-i18next';
 
 const About = () => {
+  const {t} = useTranslation();
   return (
     <ZionBaseCard title="Learn more about Zion">
       <Box
@@ -31,12 +33,12 @@ const About = () => {
                   borderBottom: `1px dashed ${colors.primary.contrastText}`,
                 }}
               >
-                {item}
+                {t(item)}
               </Typography>
             </Link>
           ))}
           <Link to={'/help'} style={{ textDecoration: 'unset' }}>
-            <MoreQuestion>More questions</MoreQuestion>
+            <MoreQuestion>{t('start.moreQuestions')}</MoreQuestion>
           </Link>
         </Stack>
       </Box>

@@ -43,7 +43,7 @@ const Dashboard: FC = () => {
                 variant="smallSemiBold"
                 color={(theme) => (theme.palette.success as ZionColor)['400']}
               >
-                &nbsp;Reed more about affiliate program.
+                &nbsp;{t('affiliate.dashboard.reedMore')}
               </Typography>
             </Typography>
           </Box>

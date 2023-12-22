@@ -110,101 +110,101 @@ export const paymentsTransactionsFixedRate = [
 export const paymentsListHeaderTable: IHeaderCell[] = [
   {
     id: '1',
-    label: 'Reference',
+    label: 'global.reference',
     textAlign: 'center',
   },
   {
     id: '2',
-    label: 'Payment Amount',
+    label: 'tables.paymentAmount',
     textAlign: 'center',
   },
   {
     id: '3',
-    label: 'Receive Amount',
+    label: 'tables.receiveAmount',
     textAlign: 'center',
   },
   {
     id: '4',
-    label: 'Outcome Amount',
+    label: 'tables.outcomeAmount',
     textAlign: 'center',
   },
   {
     id: '5',
-    label: 'Status',
+    label: 'tables.status',
     textAlign: 'center',
   },
   {
     id: '6',
-    label: 'Created at',
+    label: 'global.createdAt',
     textAlign: 'center',
   },
   {
     id: '7',
-    label: 'Action',
+    label: 'global.action',
     textAlign: 'center',
   },
 ];
 
 export const paymentsListHeaderTableMobile: IHeaderCell[] = [
-  { id: 'reference', label: 'reference', textAlign: 'center' },
-  { id: 'amount', label: 'Payment Amount', textAlign: 'center' },
-  { id: 'status', label: 'Status', textAlign: 'center' },
+  { id: 'reference', label: 'global.reference', textAlign: 'center' },
+  { id: 'amount', label: 'tables.paymentAmount', textAlign: 'center' },
+  { id: 'status', label: 'tables.status', textAlign: 'center' },
   { id: 'Created_at', label: 'Created At', textAlign: 'center' },
-  { id: 'action', label: 'Action', textAlign: 'center' },
+  { id: 'action', label: 'global.action', textAlign: 'center' },
 ];
 export const paymentsListHeaderTableMiniMobile: IHeaderCell[] = [
-  { id: 'reference', label: 'Reference', textAlign: 'center' },
-  { id: 'amount', label: 'Payment Amount', textAlign: 'center' },
-  { id: 'status', label: 'Status', textAlign: 'center' },
-  { id: 'action', label: 'Action', textAlign: 'center' },
+  { id: 'reference', label: 'global.reference', textAlign: 'center' },
+  { id: 'amount', label: 'tables.paymentAmount', textAlign: 'center' },
+  { id: 'status', label: 'tables.status', textAlign: 'center' },
+  { id: 'action', label: 'global.action', textAlign: 'center' },
 ];
 
 export const conversionsListHeaderTable: IHeaderCell[] = [
   {
     id: '1',
-    label: 'Reference',
+    label: 'global.reference',
     textAlign: 'center',
   },
   {
     id: '2',
-    label: 'Amount from',
+    label: 'tables.amountFrom',
     textAlign: 'center',
   },
   {
     id: '3',
-    label: 'Amount to',
+    label: 'tables.amountTo',
     textAlign: 'center',
   },
   {
     id: '4',
-    label: 'Created at',
+    label: 'global.createdAt',
     textAlign: 'center',
   },
   {
     id: '5',
-    label: 'Last updated at',
+    label: 'tables.lastUpdate',
     textAlign: 'center',
   },
   {
     id: '6',
-    label: 'Status',
+    label: 'global.status',
     textAlign: 'center',
   },
 ];
 export const conversionsListHeaderTableMobile: IHeaderCell[] = [
   {
     id: 'amountTO',
-    label: 'Amount to',
+    label: 'tables.amountTo',
     textAlign: 'center',
   },
   {
     id: 'CreatedAt',
-    label: 'Created at',
+    label: 'global.createdAt',
     textAlign: 'center',
   },
   {
     id: 'status',
-    label: 'Status',
+    label: 'global.status',
     textAlign: 'center',
   },
 ];
@@ -212,49 +212,54 @@ export const conversionsListHeaderTableMobile: IHeaderCell[] = [
 export const withdrawalsListHeaderTable: IHeaderCell[] = [
   {
     id: '1',
-    label: 'Reference',
+    label: 'global.reference',
     textAlign: 'center',
   },
   {
     id: '2',
-    label: 'Amount',
+    label: 'global.amount',
     textAlign: 'center',
   },
   {
     id: '3',
-    label: 'Address',
+    label: 'tables.address',
     textAlign: 'center',
   },
   {
     id: '4',
-    label: 'Created at',
+    label: 'global.createdAt',
     textAlign: 'center',
   },
   {
     id: '5',
-    label: 'Last updated at',
+    label: 'tables.lastUpdate',
     textAlign: 'center',
   },
   {
     id: '6',
-    label: 'Status',
+    label: 'global.status',
     textAlign: 'center',
   },
 ];
 export const withdrawalsListHeaderTableMobile: IHeaderCell[] = [
   {
-    id: 'amount',
+    id: '1',
+    label: 'global.reference',
+    textAlign: 'center',
+  },
+  {
+    id: 'global.amount',
     label: 'Amount',
     textAlign: 'center',
   },
   {
     id: 'created_at',
-    label: 'Created at',
+    label: 'global.createdAt',
     textAlign: 'center',
   },
   {
     id: 'status',
-    label: 'Status',
+    label: 'global.status',
     textAlign: 'center',
   },
 ];
@@ -280,24 +285,23 @@ export const fieldOrderTransactionModal = [
 ];
 
 export const titlesOrderTransactionModal: ITitlesOrderTransactionModal = {
-  amount: 'Amount',
-  created_at: 'Created at',
-  modified_at: 'Modified at',
-  received_amount: 'Received amount',
-  fee: 'Fee',
-  commission: 'Commission',
-  outcome_amount: 'Outcome amount',
-  rate: 'Rate',
-  address: 'Address',
-  fixed_rate: 'Fixed rate',
-  fee_paid_by_user: 'Fee paid by user',
-  commission_paid_by_user: 'Commission paid by user',
-  deposit_hash: 'Deposit hash',
-  order_id: 'Order id',
-  order_description: 'Order Descriptions',
-  reference: 'Reference',
-  invoice_currency: 'Order Descriptions',
-  status: 'Status',
+  amount: 'global.amount',
+  created_at: 'global.createdAt',
+  modified_at: 'tables.modifiedAt',
+  received_amount: 'tables.receiveAmount',
+  fee: 'transactions.fee',
+  commission: 'footer.commission',
+  outcome_amount: 'tables.outcomeAmount',
+  rate: 'transactions.rate',
+  address: 'tables.address',
+  fixed_rate: 'invoiceTools.fixedRate',
+  fee_paid_by_user: 'global.feePaidUser',
+  commission_paid_by_user: 'global.commissionPaidUser',
+  deposit_hash: 'transactions.depositHash',
+  order_id: 'global.orderId',
+  order_description: 'invoiceTools.orderDescriptions',
+  reference: 'global.reference',
+  status: 'global.status',
 };
 
 export const feePaidByUser = [

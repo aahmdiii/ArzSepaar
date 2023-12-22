@@ -4,9 +4,7 @@ import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import {
   colorStatus,
-  conversionsListHeaderTable,
-  conversionsListHeaderTableMobile,
-  iconStatus,
+  iconStatus, withdrawalsListHeaderTable, withdrawalsListHeaderTableMobile,
 } from '@merchant/app/modules/transactions/core/constant';
 import Typography from '@mui/material/Typography';
 import { IWithdrawalsProps } from '@merchant/app/modules/transactions/core/model';
@@ -23,9 +21,9 @@ const TableWithdrawals: FC<IWithdrawalsProps> = ({
   const isDesktopMini = useMediaQuery(theme.breakpoints.down('xl'));
   const dataHeaderWithdrawalsTable = () => {
     if (isMobile && isDesktopMini) {
-      return conversionsListHeaderTableMobile;
+      return withdrawalsListHeaderTableMobile;
     }
-    return conversionsListHeaderTable;
+    return withdrawalsListHeaderTable;
   };
   return (
     <TableList headerCells={dataHeaderWithdrawalsTable()}>
@@ -35,7 +33,6 @@ const TableWithdrawals: FC<IWithdrawalsProps> = ({
             <TableRow key={index}>
               <TableCell
                 align="center"
-                sx={{ display: isMobile ? 'none' : 'table-cell' }}
               >
                 {row.reference}
               </TableCell>

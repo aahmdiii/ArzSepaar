@@ -16,8 +16,10 @@ import { useState } from 'react';
 import CircularProgress from '@mui/material/CircularProgress';
 import { toast } from 'react-toastify';
 import Link from '@mui/material/Link';
+import {useTranslation} from 'react-i18next';
 
 const ContactUs = () => {
+  const {t} = useTranslation();
   const { mutate: postContactUs, isLoading } = useMutation(
     contactUs.useContactUs
   );
@@ -48,11 +50,10 @@ const ContactUs = () => {
     >
       <Stack padding={'20px 20px 0'} gap={'9px'}>
         <Typography variant={'h2'} fontWeight={700} color={'tertiary.600'}>
-          Contact us
+          {t('start.contactUs')}
         </Typography>
         <Typography variant={'smallMedium'} color={'primary.contrastText'}>
-          Do you need help? Contact us by email, messenger or send us a request
-          and we will call you back
+          {t('start.doYouNeedHelp')}
         </Typography>
       </Stack>
       <Divider />
@@ -65,16 +66,16 @@ const ContactUs = () => {
       >
         <Stack width={'65%'} gap={'20px'}>
           <Typography variant={'largeBold'} color={'tertiary.600'}>
-            Send request
+            {t('start.sendRequest')}
           </Typography>
           <Stack gap={'10px'}>
             <TextField
-              placeholder={'your name'}
+              placeholder={t('global.yourName')}
               value={inputValue.name}
               onChange={(e) => handleInputChange('name', e.target.value)}
             />
             <TextField
-              placeholder={'Phone number'}
+              placeholder={t('global.phoneNumber')}
               value={inputValue.phone}
               onChange={(e) => handleInputChange('phone', e.target.value)}
             />
@@ -87,7 +88,7 @@ const ContactUs = () => {
                 {isLoading ? (
                   <CircularProgress color="inherit" size={25} />
                 ) : (
-                  <Typography>Send</Typography>
+                  <Typography>{t('global.send')}</Typography>
                 )}
               </Button>
             </Box>
@@ -96,7 +97,7 @@ const ContactUs = () => {
         <Divider orientation="vertical" variant="middle" flexItem />
         <Stack width={'35%'}>
           <Typography variant={'largeBold'} color={'tertiary.600'}>
-            Other options
+            {t('start.otherOptions')}
           </Typography>
           <List>
             {contactsList.map((item, index) => (

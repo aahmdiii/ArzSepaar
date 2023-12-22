@@ -62,7 +62,7 @@ const CardShops: FC<ICardShops> = ({
             isChecked={isCheckedDefault}
           />
           <ZionSwitch
-            label={t('account.shops.active')}
+            label={t('global.active')}
             callback={activeCallback}
             isChecked={isCheckedActive}
             isDisabled={false}

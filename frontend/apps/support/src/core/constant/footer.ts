@@ -5,11 +5,11 @@ export const footerText = [
   },
   {
     title: 'Privacy policy',
-    link: `${import.meta.env.VITE_LANDING}aml/`,
+    link: `${import.meta.env.VITE_LANDING}policy/`,
   },
   {
     title: 'Terms of use',
-    link: `${import.meta.env.VITE_LANDING}pdp/`,
+    link: `${import.meta.env.VITE_LANDING}agreement/`,
   },
   {
     title: 'Help',

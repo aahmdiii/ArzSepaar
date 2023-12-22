@@ -2,6 +2,7 @@ import { FC } from 'react';
 import { ZionBaseCard } from '@new-zion/theme-ui';
 import MemberTeamTable from './MemberTeamTable';
 import { IMemberShipSection } from '@merchant/app/modules/account/core/model';
+import {useTranslation} from 'react-i18next';
 
 const MemberShipSection: FC<IMemberShipSection> = ({
   memberList,
@@ -11,11 +12,12 @@ const MemberShipSection: FC<IMemberShipSection> = ({
   openEditModal,
   setId,
 }) => {
+  const {t} = useTranslation();
   return (
     <ZionBaseCard
-      title="My team"
-      labelButton="Add new member"
-      description="Add here team members and assign roles of them"
+      title={t('account.general.myTeam')}
+      labelButton={t('account.general.addNewMember')}
+      description={t('account.general.addHereTeam')}
       callBack={onActionCreateMember}
       isLine={true}
       opacity="0.6"

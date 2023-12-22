@@ -10,6 +10,7 @@ import InputAdornment from '@mui/material/InputAdornment';
 import Button from '@mui/material/Button';
 import { ModalDonation } from '@merchant/app/modules/invoice/core/style';
 import DonationLink from '@merchant/app/modules/invoice/pages/donation/components/DonationLink';
+import {useTranslation} from 'react-i18next';
 
 export interface IDonationModal {
   isOpenModal: boolean;
@@ -36,6 +37,7 @@ const DonationModal: FC<IDonationModal> = ({
   slugValue,
   isEditMode,
 }) => {
+  const {t} = useTranslation();
   return (
     <ZionModal
       setIsOpen={setIsOpenModal}
@@ -46,18 +48,18 @@ const DonationModal: FC<IDonationModal> = ({
     >
       <ModalDonation>
         <Typography variant="largeBold" marginTop="10px">
-          Link address
+          {t('donation.linkAddress')}
         </Typography>
         <Typography
           variant="smallMedium"
           color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
           sx={{ marginTop: '10px' }}
         >
-          Choose the address for your donation link
+          {t('donation.chooseTheAddress')}
         </Typography>
         <FormControl fullWidth variant="filled" sx={{ mt: 2 }}>
           <InputLabelEmail variant="filled" shrink={true}>
-            Donation Link
+            {t('donation.donationLink')}
           </InputLabelEmail>
           <FilledInputCallBack
             disableUnderline={true}
@@ -71,24 +73,24 @@ const DonationModal: FC<IDonationModal> = ({
           />
         </FormControl>
         <Box mt={2} display="flex" flexDirection="column">
-          <Typography variant="largeBold">Shown fields for a user</Typography>
+          <Typography variant="largeBold">{t('donation.shownFields')}</Typography>
           <Typography
             variant="smallMedium"
             color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
             sx={{ marginTop: '10px' }}
           >
-            Here you can create your donation link so users can send you money
+            {t('donation.HereYouCanCreateYourDonation')}
           </Typography>
           {children}
         </Box>
         {isEditMode && <DonationLink slug={slugValue} />}
         <Box display="flex" alignItems="center">
           <Button variant="contained" size="large" onClick={submitCallBack}>
-            {isEditMode ? 'Save' : 'Create Link'}
+            {isEditMode ? t('donation.save') : t('global.createLink')}
           </Button>
           <Button sx={{ ml: 2 }} onClick={cancelCallback}>
             <Typography color="error" onClick={() => setIsOpenModal(false)}>
-              Cancel
+              {t('global.cancel')}
             </Typography>
           </Button>
         </Box>

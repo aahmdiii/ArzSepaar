@@ -5,6 +5,7 @@ import Typography from '@mui/material/Typography';
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
 import { IOptionSelect } from '@merchant/app/modules/settings/core/model';
+import {useTranslation} from 'react-i18next';
 
 export interface IModalNewWallet {
   isOpen: boolean;
@@ -36,10 +37,11 @@ const ModalNewWallet: FC<IModalNewWallet> = ({
   setAddress,
   currencyList,
 }) => {
+  const {t} = useTranslation();
   return (
     <ZionModal setIsOpen={setIsOpen} isOpen={isOpen} minWidth="500px">
       <Box>
-        <Typography variant="xLarge">Add new wallet</Typography>
+        <Typography variant="xLarge">{t('account.security.addNewWallet')}</Typography>
         <Box my={2}>
           <ZionSelect
             options={currencyList}
@@ -48,12 +50,12 @@ const ModalNewWallet: FC<IModalNewWallet> = ({
           />
         </Box>
         <TextField
-          placeholder="Please Enter Address"
+          placeholder={t('account.security.pleaseEnterAddress')}
           onChange={(event) => setAddress(event.target.value)}
         />
       </Box>
       <Button variant="contained" onClick={submitAction}>
-        Submit
+        {t('global.submit')}
       </Button>
     </ZionModal>
   );

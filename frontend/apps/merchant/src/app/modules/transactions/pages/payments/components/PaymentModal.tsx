@@ -8,14 +8,15 @@ import Box from '@mui/material/Box';
 import {
   colorStatus,
   fieldOrderTransactionModal,
-  iconStatus,
   titlesOrderTransactionModal,
 } from '@merchant/app/modules/transactions/core/constant';
 import Typography from '@mui/material/Typography';
 import moment from 'moment/moment';
 import { ZionColor } from '@mui/material/styles/createPalette';
+import {useTranslation} from 'react-i18next';
 
 const PaymentModal: FC<IPaymentModal> = ({ setIsOpen, isOpen, listTable }) => {
+  const {t} = useTranslation();
   const showItemsModal = (item: IPaymentTable, typeTitle: string) => {
     if (typeTitle === 'created_at' || typeTitle === 'modified_at') {
       return moment(item[typeTitle] as string).format('DD MMM YYYY, hh:mm a');
@@ -56,7 +57,7 @@ const PaymentModal: FC<IPaymentModal> = ({ setIsOpen, isOpen, listTable }) => {
                     (theme.palette.tertiary as ZionColor)['100']
                   }
                 >
-                  {titlesOrderTransactionModal[item]}: &nbsp;
+                  {t(titlesOrderTransactionModal[item])}: &nbsp;
                 </Typography>
                 <Box display="flex" justifyContent="start" width="65%">
                   <Typography

@@ -33,7 +33,7 @@ export const headerInvoiceTableTable: IHeaderCell[] = [
   },
   {
     id: '6',
-    label: 'Actions',
+    label: 'global.action',
     textAlign: 'center',
   },
 ];
@@ -55,7 +55,7 @@ export const headerInvoiceTableTableMobile: IHeaderCell[] = [
   },
   {
     id: 'action',
-    label: 'actions',
+    label: 'global.action',
     textAlign: 'center',
   },
 ];
@@ -87,27 +87,27 @@ export interface IListTabsItem {
 
 export const listTabsItem: IListTabsItem[] = [
   {
-    label: 'Invoices',
+    label: 'global.invoices',
     value: 'invoices',
     isDisable: false,
   },
   {
-    label: 'Donations',
+    label: 'donation.title',
     value: 'donations',
     isDisable: false,
   },
   {
-    label: 'Subscriptions',
+    label: 'tabs.subscriptions',
     value: 'subscriptions',
     isDisable: false,
   },
   {
-    label: 'POS Terminals',
+    label: 'posPage.posTerminals',
     value: 'pos-terminals',
     isDisable: false,
   },
   {
-    label: 'Mass Withdrawals',
+    label: 'massWithdrawal.title',
     value: 'mass-withdrawals',
     isDisable: false,
   },
@@ -126,15 +126,15 @@ export const fieldOrder = [
 ];
 
 export const titles: ITitles = {
-  amount: 'Amount',
-  created_at: 'Created At',
-  modified_at: 'Updated At',
-  fixed_rate: 'Fixed Rate',
-  fee_paid_by_user: 'Fee Paid User',
-  commission_paid_by_user: 'Commission Paid User',
-  order_id: 'Order id',
-  order_description: 'Order Descriptions',
-  reference: 'Reference',
+  amount: 'global.amount',
+  created_at: 'global.createdAt',
+  modified_at: 'invoiceTools.updatedAt',
+  fixed_rate: 'invoiceTools.fixedRate',
+  fee_paid_by_user: 'invoiceTools.feePaidUser',
+  commission_paid_by_user: 'invoiceTools.commissionPaidUser',
+  order_id: 'global.orderId',
+  order_description: 'invoiceTools.orderDescriptions',
+  reference: 'global.reference',
 };
 
 export const excelTemplate = [
@@ -142,54 +142,50 @@ export const excelTemplate = [
   ['USDTTRC20', 'TUivsSe6HwsRShfvNscryGkyVDSbr3NVG4', '715270187', '2728.02'],
 ];
 
-export const excelTemplateCreateSubscription = [
-  ['Email'],
-  ['template@gamil.com'],
-];
 
 export const dataHeaderTableMassPayout: IHeaderCell[] = [
   {
     id: 'currency',
-    label: 'Currency',
+    label: 'global.headerCurrency',
     textAlign: 'left',
   },
   {
     id: 'address',
-    label: 'Address',
+    label: 'tables.address',
     textAlign: 'left',
   },
   {
     id: 'memo',
-    label: 'Memo',
+    label: 'massWithdrawal.memo',
     textAlign: 'left',
   },
   {
     id: 'amount',
-    label: 'Amount',
+    label: 'global.amount',
     textAlign: 'right',
   },
 ];
 export const dataHeaderTableCreateSubscription: IHeaderCell[] = [
   {
     id: 'email',
-    label: 'Email',
+    label: 'global.email',
     textAlign: 'left',
   },
 ];
 
 export const headerTableDonationLink: IHeaderCell[] = [
-  { id: '1', label: 'Reference', textAlign: 'center' },
-  { id: '5', label: 'Link', textAlign: 'center' },
-  { id: '2', label: 'Views', textAlign: 'center' },
-  { id: '3', label: 'Transactions', textAlign: 'center' },
-  { id: '6', label: 'Created At', textAlign: 'center' },
-  { id: '4', label: 'Actions', textAlign: 'center' },
+  { id: '1', label: 'global.reference', textAlign: 'center' },
+  { id: '5', label: 'donation.link', textAlign: 'center' },
+  { id: '2', label: 'donation.views', textAlign: 'center' },
+  { id: '3', label: 'global.Transactions', textAlign: 'center' },
+  { id: '6', label: 'global.createdAt', textAlign: 'center' },
+  { id: '4', label: 'global.action', textAlign: 'center' },
 ];
 
 export const headerTableDonationLinkMiniMobile: IHeaderCell[] = [
-  { id: '1', label: 'Link', textAlign: 'left' },
-  { id: '6', label: 'reference', textAlign: 'center' },
-  { id: '4', label: 'Actions', textAlign: 'center' },
+  { id: '1', label: 'donation.link', textAlign: 'left' },
+  { id: '6', label: 'global.reference', textAlign: 'center' },
+  { id: '4', label: 'global.action', textAlign: 'center' },
 ];
 
 export const headerMassWithdrawalTableTable: IHeaderCell[] = [
@@ -200,12 +196,12 @@ export const headerMassWithdrawalTableTable: IHeaderCell[] = [
   },
   {
     id: '2',
-    label: 'invoiceTools.massPayOut.totalPayed',
+    label: 'massWithdrawal.totalPayed',
     textAlign: 'center',
   },
   {
     id: '3',
-    label: 'analytics.subscription.users',
+    label: 'subscription.users',
     textAlign: 'center',
   },
   {
@@ -227,10 +223,10 @@ export const headerMassWithdrawalTableTable: IHeaderCell[] = [
 
 export const itemListLabelMassWithdrawal = [
   {
-    label: 'tables.reference',
+    label: 'global.reference',
   },
   {
-    label: 'tables.createdAt',
+    label: 'global.createdAt',
   },
   {
     label: 'tables.modifiedAt',
@@ -240,22 +236,22 @@ export const itemListLabelMassWithdrawal = [
 export const headerListMassWithdrawal: IHeaderCell[] = [
   {
     id: '1',
-    label: 'Reference',
+    label: 'global.reference',
     textAlign: 'center',
   },
   {
     id: '2',
-    label: 'Currency',
+    label: 'global.headerCurrency',
     textAlign: 'center',
   },
   {
     id: '4',
-    label: 'Status',
+    label: 'global.status',
     textAlign: 'center',
   },
   {
     id: '3',
-    label: 'Amount',
+    label: 'global.amount',
     textAlign: 'center',
   },
 ];

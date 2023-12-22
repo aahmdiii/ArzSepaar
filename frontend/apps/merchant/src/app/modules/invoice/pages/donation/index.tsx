@@ -30,6 +30,7 @@ export const RadioDonation: FC<IRadioDonation> = ({
   title,
   value,
 }) => {
+  const {t} = useTranslation();
   return (
     <Box
       display="flex"
@@ -58,17 +59,17 @@ export const RadioDonation: FC<IRadioDonation> = ({
             <FormControlLabelPaymentTab
               value={1}
               control={<Radio checked={value === 1} />}
-              label="Not Shown"
+              label={t('donation.notShown')}
             />
             <FormControlLabelPaymentTab
               value={2}
               control={<Radio checked={value === 2} />}
-              label="Shown"
+              label={t('donation.shown')}
             />
             <FormControlLabelPaymentTab
               value={3}
               control={<RadioButton checked={value === 3} />}
-              label="Required"
+              label={t('donation.required')}
             />
           </Box>
         </RadioGroup>
@@ -221,15 +222,15 @@ const DonationLink = () => {
   return (
     <>
       <ZionBaseCard
-        title="Donations"
+        title={t('donation.title')}
         labelButton={
           currentShop?.membership?.payments_tools !== 'CHANGE' &&
           currentShop?.membership !== null
             ? undefined
             : t('global.create')
         }
-        description="You can create a donation link here. When a user clicks on such a link they will be redirected to a payment page where they can donate you money."
-        moreDescription="How to create payment link?"
+        description={t('donation.youCanCreateADonationLinkHere')}
+        moreDescription={t('invoiceTools.createInvoice.newInvoiceLinkDescribeQuestion')}
         callBack={() => {
           setOpenModalCreate(true);
           setEditMode(false);
@@ -260,8 +261,8 @@ const DonationLink = () => {
         )}
       </ZionBaseCard>
       <DonationModal
-        titleModal={editMode ? 'Edit donation link' : 'New donation link'}
-        descriptionModal="Here you can create your donation link so users can send you money"
+        titleModal={editMode ? t('donation.editDonationLink') : t('donation.newDonationLink')}
+        descriptionModal={t('donation.HereYouCanCreateYourDonation')}
         setSlug={(event) =>
           setCreateField((prevState) => ({
             ...prevState,
@@ -277,7 +278,7 @@ const DonationLink = () => {
       >
         <RadioDonation
           value={createField.email}
-          title="Email"
+          title={t('global.email')}
           callbackDonation={(event) =>
             setCreateField((prevState) => ({
               ...prevState,
@@ -287,7 +288,7 @@ const DonationLink = () => {
         />
         <RadioDonation
           value={createField.phoneNumber}
-          title="Phone number"
+          title={t('global.phoneNumber')}
           callbackDonation={(event) =>
             setCreateField((prevState) => ({
               ...prevState,
@@ -297,7 +298,7 @@ const DonationLink = () => {
         />
         <RadioDonation
           value={createField.name}
-          title="Name"
+          title={t('donation.name')}
           callbackDonation={(event) =>
             setCreateField((prevState) => ({
               ...prevState,
@@ -307,7 +308,7 @@ const DonationLink = () => {
         />
         <RadioDonation
           value={createField.socialLink}
-          title="Social Link"
+          title={t('donation.socialLink')}
           callbackDonation={(event) =>
             setCreateField((prevState) => ({
               ...prevState,

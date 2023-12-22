@@ -5,8 +5,9 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { IDrawerProps } from '@merchant/core/models/drawer';
 import { IInvoiceListDto } from '@merchant/app/modules/invoice/core/model';
-import { fieldOrder } from '@merchant/app/modules/invoice/core/constant';
+import { fieldOrder, titles } from '@merchant/app/modules/invoice/core/constant';
 import { ZionColor } from '@mui/material/styles/createPalette';
+import {useTranslation} from 'react-i18next';
 
 export interface IDrawerInvoiceLink extends IDrawerProps {
   invoiceList: IInvoiceListDto;
@@ -18,6 +19,7 @@ const DrawerInvoiceLink: FC<IDrawerInvoiceLink> = ({
   setOpen,
   open,
 }) => {
+  const {t} = useTranslation()
   const showItemsModal = (item: any, title: string) => {
     if (title === 'created_at' || title === 'modified_at') {
       return moment(item[title] as string).format('DD MMM YYYY, hh:mm a');
@@ -30,7 +32,7 @@ const DrawerInvoiceLink: FC<IDrawerInvoiceLink> = ({
   return (
     <ZionDrawer drawerPosition={drawerPosition} open={open} setOpen={setOpen}>
       <Box padding={2}>
-        <Typography variant="xLarge">{`Invoice ${invoiceList.reference}`}</Typography>
+        <Typography variant="xLarge">{t('invoiceTools.invoiceDetails')}</Typography>
         <Box overflow="scroll none" maxHeight={550}>
           {fieldOrder.map((item) => (
             <Box display="flex" flexDirection="column" mt={1}>
@@ -38,7 +40,7 @@ const DrawerInvoiceLink: FC<IDrawerInvoiceLink> = ({
                 typography="xxSmallSemiBold"
                 color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
               >
-                {item}
+                {t(titles[item])}
               </Typography>
               <Typography
                 sx={{ wordWrap: 'break-word' }}

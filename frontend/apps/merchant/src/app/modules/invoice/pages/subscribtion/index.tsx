@@ -70,9 +70,9 @@ const Subscriptions: FC = () => {
     <Box>
       <ZionBaseCard
         isLine={true}
-        title="analytics.subscription.title"
-        description="analytics.subscription.describe"
-        moreDescription={t('analytics.subscription.moreDescribe')}
+        title="subscription.title"
+        description="subscription.describe"
+        moreDescription={t('subscription.moreDescribe')}
         callBack={() => navigate('/payment-tools/subscriptions/create')}
         labelButton={currentShop?.membership?.payments_tools !== 'CHANGE' && currentShop?.membership !== null ? undefined : t('global.create')}
       >

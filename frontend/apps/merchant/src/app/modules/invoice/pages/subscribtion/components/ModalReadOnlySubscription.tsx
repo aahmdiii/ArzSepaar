@@ -32,14 +32,14 @@ export interface IModalReadOnlySubscription {
 }
 
 const title: Record<string, string> = {
-  reference: 'Reference',
-  created_at: 'Created at',
-  order_id: 'Order id',
-  order_description: 'Description',
-  amount: 'Amount',
-  currency: 'Currency',
-  customers_count: 'Customers count',
-  active: 'Active',
+  reference: 'global.reference',
+  created_at: 'global.createdAt',
+  order_id: 'global.orderId',
+  order_description: 'subscription.descriptionTitle',
+  amount: 'global.amount',
+  currency: 'global.headerCurrency',
+  customers_count: 'subscription.customersCount',
+  active: 'global.active',
 };
 
 const ModalReadOnlySubscription: FC<IModalReadOnlySubscription> = ({
@@ -110,23 +110,25 @@ const ModalReadOnlySubscription: FC<IModalReadOnlySubscription> = ({
           </Box>
           <Box display="flex" flexDirection="column">
             {Object.keys(title).map((item, index: number) => {
+              console.log(title[item]);
               let val;
               {
                 informationModal && (val = informationModal[item]);
               }
               if (
-                title[item] === 'Started at' ||
-                title[item] === 'Created at'
+                title[item] === 'global.createdAt'
               ) {
                 if (val !== false && val !== undefined) {
                   val = moment(val).format('D MMM YYYY, hh:mma');
                 }
               }
-              if (title[item] === 'Active') {
+              if (title[item] === 'global.active') {
                 if (val === true) {
-                  val = 'active';
+                  val = 'Active';
                 }
-                val = 'inactive';
+                if(val === false) {
+                  val = 'Inctive';
+                }
               }
               if (val === null || val === undefined || val === '') {
                 val = '-';
@@ -161,14 +163,14 @@ const ModalReadOnlySubscription: FC<IModalReadOnlySubscription> = ({
             variant="contained"
             onClick={() => navigate(`/payment-tools/subscriptions/edit/${id}`)}
           >
-            {t('analytics.subscription.editSubscription')}
+            {t('subscription.editSubscription')}
           </Button>
           <Button
             variant="text"
             color={informationModal?.active ? 'error' : 'success'}
             onClick={() => updateSubscription(!informationModal?.active)}
           >
-            {informationModal?.active ? 'Inactive' : 'Active'}
+            {informationModal?.active ? t('global.inactive') : t('global.active')}
           </Button>
         </Box>
       </Box>

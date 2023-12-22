@@ -294,6 +294,9 @@ const WithdrawalReferral: FC = () => {
                   value={withdrawData.address}
                 />
               </Box>
+              <Button onClick={() => navigate('/account/security')}>
+                {t('global.addWallet')}
+              </Button>
             </Box>
           </Box>
         </Box>
@@ -332,7 +335,6 @@ const WithdrawalReferral: FC = () => {
                   }
                   marginTop="5px"
                 >
-                  {t('wallet.networkFee')}: &nbsp;
                   {withdrawData.currency.fee}
                   &nbsp;
                   {withdrawData.currency.name} ({price?.toFixed(6)}$)

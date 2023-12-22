@@ -17,10 +17,11 @@ export interface IModalReadOnlyMathWithdrawal {
 }
 
 const title: Record<string, string> = {
-  reference: 'Reference',
-  created_at: 'Created at',
-  modified_at: 'Modified at',
+  reference: 'global.reference',
+  created_at: 'global.createdAt',
+  modified_at: 'tables.modifiedAt',
 };
+
 
 const DrawerMassWithdrawal: FC<IModalReadOnlyMathWithdrawal> = ({
   setIsOpen,
@@ -32,7 +33,7 @@ const DrawerMassWithdrawal: FC<IModalReadOnlyMathWithdrawal> = ({
   return (
     <ZionDrawer drawerPosition="bottom" open={isOpen} setOpen={setIsOpen}>
       <Typography sx={{ padding: '2rem 0 0 2rem' }} variant="xLarge">
-        {t('analytics.massPayouts.title')}
+        {t('massWithdrawal.title')}
       </Typography>
       <Box paddingTop="2rem">
         <Box
@@ -56,8 +57,8 @@ const DrawerMassWithdrawal: FC<IModalReadOnlyMathWithdrawal> = ({
                 informationModal && (val = informationModal[item]);
               }
               if (
-                title[item] === 'Modified at' ||
-                title[item] === 'Created at'
+                title[item] === 'tables.modifiedAt' ||
+                title[item] === 'global.createdAt'
               ) {
                 if (val !== false && val !== undefined) {
                   val = moment(val).format('D MMM YYYY, hh:mma');

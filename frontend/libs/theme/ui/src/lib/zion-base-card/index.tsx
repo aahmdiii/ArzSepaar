@@ -85,7 +85,9 @@ const ZionBaseCard: FC<IZionBaseCardProp> = ({
                 {description && t(description)}
                 <Typography
                   variant="smallSemiBold"
-                  color={(theme) => (theme.palette.success as ZionColor)['400']}
+                  color={(theme) =>
+                    (theme.palette.success as ZionColor)['main']
+                  }
                 >
                   &nbsp;
                   {moreDescription}

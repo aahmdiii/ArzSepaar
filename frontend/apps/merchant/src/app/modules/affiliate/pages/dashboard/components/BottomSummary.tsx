@@ -41,7 +41,7 @@ const BottomSummary: FC<IStatsData> = ({ statsData, isLoading }) => {
       <Box width={{ lg: '33%', xs: '100%' }}>
         <WidgetCard
           title={t('affiliate.dashboard.expectedIncome')}
-          tooltipText="This shows how much you will receive from your referrals based on their transactions in the next 5 years."
+          tooltipText={t('affiliate.dashboard.thisShowsHowMuch')}
         >
           <Typography variant="xLarge">
             {isLoading || statsData?.expected === undefined ? (

@@ -2,30 +2,23 @@ import {IListTabsItem} from '@merchant/app/modules/account/core/model';
 
 export const listTabsItem:IListTabsItem[] = [
   {
-    label: 'General',
+    label: 'tabs.general',
     value: 'general',
     isDisable: false,
   },
   {
-    label: 'Payments',
+    label: 'tabs.payments',
     value: 'payments',
     isDisable: false,
   },
   {
-    label: 'Auto Convert',
+    label: 'tabs.autoConvert',
     value: 'auto-convert',
     isDisable: false,
   },
   {
-    label: 'Coin Settings',
+    label: 'tabs.coinSettings',
     value: 'coin-settings',
     isDisable: false,
   }
 ];
-
-export const currencySelect = [
-  {
-    label: 'BNB',
-    value: 'BNB',
-  }
-]

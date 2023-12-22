@@ -158,7 +158,7 @@ const SecurityGeneral: FC = () => {
   return (
     <>
       <ZionBaseCard
-        title="Profile"
+        title={t('account.general.profile')}
         description={t('account.general.description')}
         opacity="0.6"
       >
@@ -207,12 +207,12 @@ const SecurityGeneral: FC = () => {
         emailValue={memberField.user}
         isEditMode={isEditMode}
         deleteUserCallback={DeleteMember}
-        title={isEditMode ? 'Edit team member' : 'New team member'}
+        title={isEditMode ? t('account.general.editTeamMember') : t('account.general.newTeamMember')}
         setIsOpen={setOpenModal}
         isOpen={openModal}
-        submitModalTitle={isEditMode ? 'Save Changes' : 'Invite User'}
+        submitModalTitle={isEditMode ? t('account.general.saveChanges') : t('account.general.inviteUser')}
         submitModalAction={createNewMember}
-        descriptionModal="The user you are adding must have Zion account"
+        descriptionModal={t('account.general.theUserYouAreAdding')}
       >
         <MemberShipSelect
           valueMemberSelect={memberField.wallet}
@@ -222,7 +222,7 @@ const SecurityGeneral: FC = () => {
               wallet: value,
             }))
           }
-          titleMemberSelect="Wallet"
+          titleMemberSelect={t('sidebar.wallet')}
         />
         <MemberShipSelect
           valueMemberSelect={memberField.payments_tools}
@@ -232,7 +232,7 @@ const SecurityGeneral: FC = () => {
               payments_tools: value,
             }))
           }
-          titleMemberSelect="Payments tools"
+          titleMemberSelect={t('account.general.paymentsTools')}
         />
         <MemberShipSelect
           valueMemberSelect={memberField.transactions}
@@ -242,7 +242,7 @@ const SecurityGeneral: FC = () => {
               transactions: value,
             }))
           }
-          titleMemberSelect="transactions"
+          titleMemberSelect={t('global.Transactions')}
         />
         <MemberShipSelect
           valueMemberSelect={memberField.analytics}
@@ -252,7 +252,7 @@ const SecurityGeneral: FC = () => {
               analytics: value,
             }))
           }
-          titleMemberSelect="Analytics"
+          titleMemberSelect={t('sidebar.analytics')}
         />
         <MemberShipSelect
           valueMemberSelect={memberField.shop_settings}
@@ -262,7 +262,7 @@ const SecurityGeneral: FC = () => {
               shop_settings: value,
             }))
           }
-          titleMemberSelect="Shop settings"
+          titleMemberSelect={t('settings.general.shopSetting')}
         />
       </ModalMember>
     </>

@@ -93,7 +93,7 @@ const AddNewShopModal: FC<IAddNewShopModal> = ({
             isEditModal ? editModal(name, password) : createShop(name, password)
           }
         >
-          {isEditModal ? 'Submit Edit' : t('account.shops.createShop')}
+          {isEditModal ? t('account.shops.submitEdit') : t('account.shops.createShop')}
         </Button>
       </Box>
     </ZionModal>

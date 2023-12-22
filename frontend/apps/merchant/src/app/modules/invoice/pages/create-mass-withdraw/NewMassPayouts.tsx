@@ -91,15 +91,15 @@ const NewMassPayouts: FC = () => {
           <ArrowLeft />
         </SvgIcon>
         <Typography variant="largeBold">
-          {t('analytics.massPayouts.title')}
+          {t('massWithdrawal.title')}
         </Typography>
       </Box>
       <Divider />
       <Box mt={2}>
         <ZionBaseCard
-          title="analytics.massPayouts.newMass"
-          description="analytics.massPayouts.newMassDescribe"
-          moreDescription={t('analytics.massPayouts.newMassMoreDescription')}
+          title="massWithdrawal.newMass"
+          description="massWithdrawal.newMassDescribe"
+          moreDescription={t('massWithdrawal.newMassMoreDescription')}
           isLine={false}
         >
           <Box py={3}>
@@ -110,7 +110,7 @@ const NewMassPayouts: FC = () => {
                     {t('global.important')}
                   </Typography>
                   <Typography variant="medium">
-                    {t('analytics.massPayouts.importantDescribe')}
+                    {t('massWithdrawal.importantDescribe')}
                     <Typography
                       variant="smallSemiBold"
                       color={(theme) =>
@@ -125,7 +125,7 @@ const NewMassPayouts: FC = () => {
             </Box>
             <Box mt={2} display="flex" flexDirection="column" px={3}>
               <Typography variant="smallSemiBold">
-                {t('analytics.massPayouts.noticeDescription')}
+                {t('massWithdrawal.noticeDescription')}
               </Typography>
               <Box>
                 <Button
@@ -133,14 +133,14 @@ const NewMassPayouts: FC = () => {
                   size="small"
                   onClick={() => handleExport()}
                 >
-                  {t('analytics.massPayouts.downloadTemplate')}
+                  {t('massWithdrawal.downloadTemplate')}
                 </Button>
               </Box>
             </Box>
             <Box mt={2} display="flex" flexDirection="column">
               <Box px={3}>
                 <Typography variant="xLarge">
-                  {t('analytics.massPayouts.uploadCv')}
+                  {t('massWithdrawal.uploadCv')}
                 </Typography>
                 <Box display={readerCsv.length > 0 ? 'none' : 'block'}>
                   <TextField
@@ -151,7 +151,7 @@ const NewMassPayouts: FC = () => {
                   />
                   <label htmlFor="contained-button-file">
                     <Button variant="outlined" component="span">
-                      {t('analytics.massPayouts.upload')}
+                      {t('massWithdrawal.upload')}
                     </Button>
                   </label>
                 </Box>
@@ -167,7 +167,7 @@ const NewMassPayouts: FC = () => {
                 disabled={readerCsv.length === 0}
                 onClick={() => setIsOpenModalOtp(true)}
               >
-                {t('analytics.massPayouts.process')}
+                {t('massWithdrawal.process')}
               </Button>
 
               <Button

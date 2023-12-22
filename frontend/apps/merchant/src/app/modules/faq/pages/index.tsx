@@ -1,11 +1,13 @@
 import Box from '@mui/material/Box';
 import {ZionBaseCard} from '@new-zion/theme-ui';
 import QuestionsAccordion from '@merchant/app/modules/faq/core/components/QuestionsAccordion';
+import {useTranslation} from 'react-i18next';
 
 const Faq = () => {
+  const {t} = useTranslation();
   return (
     <Box my={3}>
-      <ZionBaseCard title={'Help'} description={'Here you will be able to find answers to most of your questions. You can check the list of articles or try to search for something you are looking for.'} isLine={false} />
+      <ZionBaseCard title={t('help.title')} description={t('help.description')} isLine={false} />
       <QuestionsAccordion />
     </Box>
   )

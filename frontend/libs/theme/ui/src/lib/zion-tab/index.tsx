@@ -2,6 +2,7 @@ import React, { FC, SyntheticEvent, useEffect } from 'react';
 import Tabs from '@mui/material/Tabs';
 import Box from '@mui/material/Box';
 import { TabItem } from './styled';
+import {useTranslation} from 'react-i18next';
 
 export interface IListTansItem {
   label: string;
@@ -19,6 +20,7 @@ const ZionTab: FC<IZionTabProps> = ({ listTabsItem, value, callback }) => {
   const onChange = (_event: SyntheticEvent, newValue: string) => {
     callback(newValue);
   };
+  const {t} = useTranslation();
   return (
     <Box sx={{ width: '100%' }}>
       <Tabs
@@ -31,7 +33,7 @@ const ZionTab: FC<IZionTabProps> = ({ listTabsItem, value, callback }) => {
           <TabItem
             key={index}
             value={tabValue.value}
-            label={tabValue.label}
+            label={t(tabValue.label)}
             disabled={tabValue.isDisable}
           />
         ))}

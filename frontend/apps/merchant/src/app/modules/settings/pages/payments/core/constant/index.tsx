@@ -2,18 +2,18 @@ import { IHeaderCell } from '@merchant/core/models/TableModel';
 
 export const headerTableCommissionsSettings: IHeaderCell[] = [
   {
-    label: 'Currency',
+    label: 'global.headerCurrency',
     id: '1',
     textAlign: 'left',
   },
   {
-    label: 'Service commission',
+    label: 'tables.serviceCommission',
     id: '2',
     textAlign: 'center',
     tooltip: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
   },
   {
-    label: 'Network commission',
+    label: 'tables.networkCommission',
     id: '2',
     textAlign: 'right',
     tooltip: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',

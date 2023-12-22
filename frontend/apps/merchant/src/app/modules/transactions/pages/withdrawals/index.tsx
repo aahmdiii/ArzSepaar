@@ -201,7 +201,7 @@ const Withdrawals: FC = () => {
             </GridSection>
             <GridSection>
               <TextField
-                placeholder="Reference"
+                placeholder={t('global.reference')}
                 value={fieldInput.reference__icontains}
                 onChange={(event) =>
                   setFieldInput({

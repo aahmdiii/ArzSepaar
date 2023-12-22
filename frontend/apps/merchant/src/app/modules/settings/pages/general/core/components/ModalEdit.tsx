@@ -10,6 +10,7 @@ import VisibilityOff from '@new-zion/assets/svg/eye-black.svg';
 import Visibility from '@new-zion/assets/svg/eye-slash.svg';
 import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
+import {useTranslation} from 'react-i18next';
 
 export interface IModalEditName {
   isOpenModalEdit: boolean,
@@ -35,6 +36,7 @@ const ModalEdit:FC<IModalEditName> = ({
   isProcessActive
 }) => {
   const [showPassword, setShowPassword] = useState(false);
+  const {t} = useTranslation();
   return (
     <ZionModal
       setIsOpen={setIsOpenModalEdit}
@@ -48,7 +50,7 @@ const ModalEdit:FC<IModalEditName> = ({
         <InputBase
           sx={{ padding: 1, borderRadius: 1, backgroundColor: '#f3f4f6' }}
           type={showPassword ? 'text' : 'password'}
-          placeholder="Your current password"
+          placeholder={t('global.yourCurrentPassword')}
           onChange={(event) => setPassword(event.target.value)}
           endAdornment={
             <InputAdornment position="end">
@@ -74,7 +76,7 @@ const ModalEdit:FC<IModalEditName> = ({
             {isProcessActive &&
               <CircularProgress size={20} color="secondary" sx={{ mr:1 }} />
             }
-            Submit
+            {t('global.Submit')}
           </Button>
         </Box>
       </Box>

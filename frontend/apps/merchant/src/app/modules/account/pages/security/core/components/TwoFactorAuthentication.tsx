@@ -3,20 +3,22 @@ import { ZionBaseCard } from '@new-zion/theme-ui';
 import Button from '@mui/material/Button';
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
+import {useTranslation} from 'react-i18next';
 
 const TwoFactorAuthentication: FC = () => {
+  const {t} = useTranslation();
   return (
     <Box mb={2}>
       <ZionBaseCard
-        title="Two factor authentication"
-        description="This option will make your account more secure"
+        title={t('account.security.twoFactorAuthentication')}
+        description={t('account.security.thisOptionWillMake')}
         isLine={false}
         opacity="0.6"
       >
         <Box padding="5px 20px 20px 20px">
           <Button variant="outlined" sx={{ marginTop: '0' }}>
             <Link href={`${import.meta.env.VITE_AUTH}setup/`} underline="none">
-              Two Factor Authentication
+              {t('account.security.twoFactorAuthentication')}
             </Link>
           </Button>
         </Box>

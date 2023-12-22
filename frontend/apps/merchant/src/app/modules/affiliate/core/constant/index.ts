@@ -4,12 +4,12 @@ import { IReferralTableRow } from '@merchant/app/modules/affiliate/core/model';
 
 export const listTabsItemAffiliate: IListTabsItem[] = [
   {
-    label: 'Dashboard',
+    label: 'tabs.dashboard',
     value: 'dashboard',
     isDisable: false,
   },
   {
-    label: 'Referral Links',
+    label: 'tabs.referralLink',
     value: 'referral-links',
     isDisable: false,
   },
@@ -18,56 +18,47 @@ export const listTabsItemAffiliate: IListTabsItem[] = [
 export const headerTableReferral: IHeaderCell[] = [
   {
     id: '1',
-    label: 'Name',
+    label: 'donation.name',
     textAlign: 'center',
   },
   {
     id: '2',
-    label: 'Page',
+    label: 'affiliate.referralLink.page',
     textAlign: 'center',
   },
   {
     id: '3',
-    label: 'Link',
+    label: 'donation.link',
     textAlign: 'center',
   },
   {
     id: '4',
-    label: 'Earnings',
+    label: 'affiliate.referralLink.earnings',
     textAlign: 'center',
   },
   {
     id: '5',
-    label: 'Actions',
+    label: 'global.action',
     textAlign: 'center',
   },
 ];
 export const headerTableReferralMobile: IHeaderCell[] = [
   {
     id: 'name',
-    label: 'Name',
+    label: 'donation.name',
     textAlign: 'center',
   },
   {
     id: '2',
-    label: 'Page',
+    label: 'affiliate.referralLink.page',
     textAlign: 'center',
   },
   {
     id: '5',
-    label: 'Actions',
+    label: 'global.action',
     textAlign: 'center',
   },
 ];
-export const referralTable: IReferralTableRow[] = [
-  {
-    name: 'name',
-    page: 'page',
-    link: 'link',
-    earnings: 'earnings',
-  },
-];
-
 export const optionDataReferral = [
   {
     label: 'Website',
@@ -81,27 +72,27 @@ export const optionDataReferral = [
 
 export const fieldOrderReferral = [
   {
-    label: 'Page',
+    label: 'affiliate.referralLink.page',
     value: 'page',
   },
   {
-    label: 'Link',
+    label: 'donation.link',
     value: 'slug',
   },
   {
-    label: 'Name',
+    label: 'donation.name',
     value: 'name',
   },
   {
-    label: 'Number of visits',
+    label: 'affiliate.referralLink.modal.numberOfVisits',
     value: 'visited_count',
   },
   {
-    label: 'Registrations',
+    label: 'affiliate.referralLink.modal.registrations',
     value: 'registrations_count',
   },
   {
-    label: 'Earnings',
+    label: 'affiliate.referralLink.earnings',
     value: 'earnings',
   },
 ];

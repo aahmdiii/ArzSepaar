@@ -10,6 +10,7 @@ import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
 import { IActionModal } from '@merchant/app/modules/affiliate/core/model';
 import { ZionColor } from '@mui/material/styles/createPalette';
+import {useTranslation} from 'react-i18next';
 
 const DrawerReferral: FC<IActionModal> = ({
   setIsOpen,
@@ -23,7 +24,7 @@ const DrawerReferral: FC<IActionModal> = ({
     navigator.clipboard.writeText(text);
   }, []);
   const [open, setOpen] = useState(false);
-
+  const {t} = useTranslation();
   return (
     <Box>
       <ZionDrawer drawerPosition="bottom" open={isOpen} setOpen={setIsOpen}>
@@ -35,7 +36,7 @@ const DrawerReferral: FC<IActionModal> = ({
             {fieldOrderReferral.map((item) => (
               <Box textAlign="right" mb={2}>
                 <Typography color="grey">
-                  {item.label}
+                  {t(item.label)}
                   &nbsp; : &nbsp;
                 </Typography>
               </Box>
@@ -49,7 +50,7 @@ const DrawerReferral: FC<IActionModal> = ({
                 sx={{ whiteSpace: 'nowrap' }}
                 marginLeft="10px"
               >
-                {item.label.toLowerCase() === 'link' ? (
+                {item.label.toLowerCase() === 'donation.link' ? (
                   <Typography
                     sx={{ cursor: 'pointer' }}
                     display="flex"
@@ -90,7 +91,7 @@ const DrawerReferral: FC<IActionModal> = ({
             {isLoading ? (
               <CircularProgress color="error" size={20} />
             ) : (
-              <span>Delete This Link</span>
+              <span>{t('affiliate.referralLink.deleteThisLink')}</span>
             )}
           </Button>
         </Box>
@@ -98,19 +99,19 @@ const DrawerReferral: FC<IActionModal> = ({
       <ZionDrawer drawerPosition="bottom" open={open} setOpen={setOpen}>
         <Box p={4}>
           <Box>
-            <Typography variant="xLarge">Attention!</Typography>
+            <Typography variant="xLarge">{t('affiliate.referralLink.attention')}</Typography>
             <Typography
               color={(theme) =>
                 (theme.palette.primary as ZionColor)['contrastText']
               }
               sx={{ opacity: '0.6' }}
             >
-              You are going to remove your link. This actin can not be undone.
+              {t('affiliate.referralLink.youAreGoingToRemove')}
             </Typography>
           </Box>
           <Box display="flex" gap={2}>
             <Button variant="contained" onClick={() => setOpen(false)}>
-              Don't remove
+              {t('affiliate.referralLink.dontRemove')}
             </Button>
             <Button
               variant="text"
@@ -120,7 +121,7 @@ const DrawerReferral: FC<IActionModal> = ({
                 setOpen(false);
               }}
             >
-              Remove the link
+              {t('affiliate.referralLink.removeTheLink')}
             </Button>
           </Box>
         </Box>

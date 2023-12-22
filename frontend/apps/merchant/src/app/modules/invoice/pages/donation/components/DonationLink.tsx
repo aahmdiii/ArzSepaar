@@ -10,12 +10,14 @@ import { FormControlLabelPaymentTab } from '@merchant/app/modules/settings/pages
 import Radio from '@mui/material/Radio';
 import Button from '@mui/material/Button';
 import { ZionColor } from '@mui/material/styles/createPalette';
+import {useTranslation} from 'react-i18next';
 
 export interface IDonationLink {
   slug: string;
 }
 
 const DonationLink: FC<IDonationLink> = ({ slug }) => {
+  const {t} = useTranslation();
   const [buttonStyle, setButtonStyle] = useState('light');
   const [buttonName, setButtonName] = useState('');
   const myLink = `<a href=${
@@ -36,25 +38,25 @@ const DonationLink: FC<IDonationLink> = ({ slug }) => {
   return (
     <>
       <Box display={'flex'} flexDirection={'column'}>
-        <Typography variant="largeBold">Button Name</Typography>
+        <Typography variant="largeBold">{t('donation.buttonName')}</Typography>
         <Typography
           variant="smallMedium"
           color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
           sx={{ marginTop: '10px' }}
         >
-          Place this code on your website
+          {t('donation.placeThisCode')}
         </Typography>
       </Box>
       <Box>
         <FormControl fullWidth variant="filled" sx={{ mt: 2 }}>
           <InputLabelEmail variant="filled" shrink={true}>
-            Button name
+            {t('donation.buttonName')}
           </InputLabelEmail>
           <FilledInputCallBack
             disableUnderline={true}
             value={buttonName}
             onChange={(event) => setButtonName(event.target.value)}
-            placeholder={'Please enter your button name'}
+            placeholder={t('donation.pleaseEnterYourButtonName')}
           />
         </FormControl>
         <RadioGroup
@@ -65,24 +67,24 @@ const DonationLink: FC<IDonationLink> = ({ slug }) => {
             <FormControlLabelPaymentTab
               value={'light'}
               control={<Radio checked={buttonStyle === 'light'} />}
-              label="Light"
+              label={t('global.light')}
             />
             <FormControlLabelPaymentTab
               value={'dark'}
               control={<Radio checked={buttonStyle === 'dark'} />}
-              label="Dark"
+              label={t('donation.dark')}
             />
           </Box>
         </RadioGroup>
       </Box>
       <Box display={'flex'} flexDirection={'column'}>
-        <Typography variant="largeBold">Embed code</Typography>
+        <Typography variant="largeBold">{t('donation.embedCode')}</Typography>
         <Typography
           variant="smallMedium"
           color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
           sx={{ marginTop: '10px' }}
         >
-          Place this code on your website
+          {t('donation.placeThisCode')}
         </Typography>
         <Box
           sx={{ backgroundColor: '#F2FFF2', overflowWrap: 'anywhere' }}
@@ -97,7 +99,7 @@ const DonationLink: FC<IDonationLink> = ({ slug }) => {
               size={'small'}
               onClick={() => copyToClipboard(embedCode())}
             >
-              Copy
+              {t('donation.copy')}
             </Button>
           </Box>
         </Box>

@@ -2,7 +2,6 @@ import BitcoinConverter from '@new-zion/assets/svg/bitcoin-convert.svg';
 import Percentage from '@new-zion/assets/svg/percentage.svg';
 import ShapeMask from '@new-zion/assets/svg/shape-mask.svg';
 import Headset from '@new-zion/assets/svg/headset-one.svg';
-
 import circleStyleTop from '@new-zion/assets/png/dealerz_top.png';
 import circleStyleLeft from '@new-zion/assets/png/dealerz_left.png';
 import circleStyleRightBottom from '@new-zion/assets/png/dearlz_right_button.png';
@@ -11,26 +10,26 @@ import Box from '@mui/material/Box';
 export const welcomeList = [
   {
     title: '50+',
-    description1: 'cryptocurrencies',
-    description2: 'available',
+    description1: 'start.cryptocurrencies',
+    description2: 'start.available',
     icon: <BitcoinConverter />,
   },
   {
     title: ' 1%',
-    description1: 'commission for',
-    description2: ' each transaction',
+    description1: 'start.commission',
+    description2: 'start.eachTransaction',
     icon: <Percentage />,
   },
   {
-    title: 'All',
-    description1: 'useful features',
-    description2: 'you need',
+    title: 'start.all',
+    description1: 'start.useFull',
+    description2: 'start.youNeed',
     icon: <ShapeMask />,
   },
   {
     title: ' 24/7',
-    description1: 'Personal manager',
-    description2: ' and support',
+    description1: 'start.personalManager',
+    description2: 'start.support',
     icon: <Headset />,
   },
 ];

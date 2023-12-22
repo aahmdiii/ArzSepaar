@@ -2,7 +2,6 @@ import { ZionBaseCard } from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
-import { StartButton } from '@merchant/app/modules/start/core/style/master';
 
 const Manually = () => {
   return (

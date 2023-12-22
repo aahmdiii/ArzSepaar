@@ -10,11 +10,11 @@ export const footerText = [
   },
   {
     title: 'footer.privacy',
-    link: `${import.meta.env.VITE_LANDING}aml/`,
+    link: `${import.meta.env.VITE_LANDING}policy/`,
   },
   {
     title: 'footer.terms',
-    link: `${import.meta.env.VITE_LANDING}pdp/`,
+    link: `${import.meta.env.VITE_LANDING}agreement/`,
   },
   {
     title: 'footer.help',

@@ -43,19 +43,20 @@ export const initialInvoice: IInvoice = {
 
 export const footerText = [
   {
-    title: 'footer.referral',
+    title: 'Referral program',
     link: `${import.meta.env.VITE_MERCHANT}affiliate`,
   },
   {
-    title: 'footer.privacy',
-    link: `${import.meta.env.VITE_LANDING}aml/`,
+    title: 'Privacy policy',
+    link: `${import.meta.env.VITE_LANDING}policy/`,
   },
   {
-    title: 'footer.terms',
-    link: `${import.meta.env.VITE_LANDING}pdp/`,
+    title: 'Terms of use',
+    link: `${import.meta.env.VITE_LANDING}agreement/`,
   },
   {
-    title: 'footer.help',
+    title: 'Help',
     link: `${import.meta.env.VITE_MERCHANT}help`,
   },
 ];
+

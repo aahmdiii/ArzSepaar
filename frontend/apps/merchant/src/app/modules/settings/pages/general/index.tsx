@@ -8,6 +8,7 @@ import { useShopContext } from '@merchant/core/context/ShopProvider';
 import { toast } from 'react-toastify';
 import ModalEdit from '@merchant/app/modules/settings/pages/general/core/components/ModalEdit';
 import { IProfile } from '@merchant/core/models/dto';
+import {useTranslation} from 'react-i18next';
 
 const General: FC = () => {
   const { currentShop, setCurrentShop } = useShopContext();
@@ -84,7 +85,7 @@ const General: FC = () => {
       }
     );
   };
-
+  const {t} = useTranslation();
   return (
     <>
       <HeaderSection
@@ -95,9 +96,9 @@ const General: FC = () => {
         openModalCallbackUrl={() => setIsOpenModalURL(true)}
       />
       <ModalEdit
-        placeholder="Your shop name"
-        title="Edit Shop Name"
-        description="New shop will be added to your account"
+        placeholder={t('settings.general.yourShopName')}
+        title={t('settings.general.editShopName')}
+        description={t('account.shops.descriptionModal')}
         isOpenModalEdit={openModalEditName}
         setIsOpenModalEdit={setOpenModalEditName}
         callbackSubmit={changePassword}
@@ -118,7 +119,7 @@ const General: FC = () => {
       <ModalEdit
         isProcessActive={isLoadingUpdatePassword}
         placeholder="http://www.example.com"
-        title="Edit Callback URL"
+        title={t('settings.general.editCallbackURL')}
         isOpenModalEdit={isOpenModalURL}
         setIsOpenModalEdit={setIsOpenModalURL}
         callbackSubmit={changeCallback}
