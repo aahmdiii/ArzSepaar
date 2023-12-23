@@ -164,7 +164,7 @@ const ButtonSection: FC<ButtonSection> = ({
               variant="largeBold"
               color={(theme) => (theme.palette.primary as ZionColor)['dark']}
             >
-              Fee percentage
+              Shops
             </Typography>
           </Box>
           <TableSection listShops={shopsData} />

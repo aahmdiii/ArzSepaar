@@ -12,14 +12,14 @@ const RadarChart: FC<RadarChart> = ({ dataPreliminaryShares }) => {
   }
   const mappedData = dataPreliminaryShares?.map((e) => ({
     name: e.preliminary.toLowerCase(),
-    max: e.value,
-  })) || [{ name: '', max: '' }];
+    max: 100,
+  })) || [{ name: '', max: 100}];
 
   const radarData =
     dataPreliminaryShares?.map((share) => Number(share.percentage)) || [];
   const option = {
     legend: {
-      data: ['Allocated Budget'],
+      data: ['Preliminary shares'],
     },
     radar: {
       indicator: mappedData,
@@ -31,6 +31,15 @@ const RadarChart: FC<RadarChart> = ({ dataPreliminaryShares }) => {
     },
     tooltip: {
       show: true,
+      formatter: function (params: any) {
+        let tooltipContent = 'Preliminary shares' + params.name + '<br/>';
+
+        for (let i = 0; i < mappedData.length; i++) {
+          tooltipContent += mappedData[i].name + ': ' + radarData[i] + `${radarData[i] === 0 ? '' : ' %'}<br/>`;
+        }
+
+        return tooltipContent;
+      },
     },
     series: [
       {
@@ -49,21 +58,6 @@ const RadarChart: FC<RadarChart> = ({ dataPreliminaryShares }) => {
         itemStyle: {
           normal: {
             borderColor: '#09BA69',
-          },
-        },
-        toolbox: {
-          show: true,
-          orient: 'vertical',
-          left: 'right',
-          top: 'center',
-          feature: {
-            dataZoom: {
-              show: true,
-              title: {
-                zoom: 'Zoom In',
-                back: 'Zoom Out',
-              },
-            },
           },
         },
         data: [
