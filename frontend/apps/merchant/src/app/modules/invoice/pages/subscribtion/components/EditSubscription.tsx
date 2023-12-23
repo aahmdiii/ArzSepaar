@@ -152,6 +152,36 @@ const EditSubscription = () => {
     );
   };
 
+  const isValidEmail = (email: string) => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  };
+
+  const handleAddEmail = () => {
+    if (!addEmail.trim()) {
+      toast.error('Please enter an email')
+      return;
+    }
+    if (!isValidEmail(addEmail)) {
+      toast.error('Please enter a valid email.');
+      return;
+    }
+    if (subscription.customers.some((customer) => customer.email === addEmail)) {
+      toast.error('This email has already been added.');
+      return;
+    }
+    setSubscription((prevState) => ({
+      ...prevState,
+      customers: [
+        ...prevState.customers,
+        {
+          email: addEmail,
+        },
+      ],
+    }));
+    setAddEmail('');
+  };
+
   const handleFileChange = (event: any) => {
     const file = event.target.files[0];
     const reader = new FileReader();
@@ -271,22 +301,14 @@ const EditSubscription = () => {
                 <TextField
                   onChange={(event) => setAddEmail(event.target.value)}
                   placeholder={t('subscription.create.pleaseEnter')}
+                  value={addEmail}
                 />
               </Box>
               <Box>
                 <Button
                   variant="text"
                   onClick={() => {
-                    setSubscription((prevState) => ({
-                      ...prevState,
-                      customers: [
-                        ...prevState.customers,
-                        {
-                          email: addEmail,
-                        },
-                      ],
-                    }));
-                    setAddEmail('');
+                    handleAddEmail();
                   }}
                 >
                   {t('subscription.create.addEmail')}
