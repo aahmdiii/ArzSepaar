@@ -76,7 +76,7 @@ const ModalEdit:FC<IModalEditName> = ({
             {isProcessActive &&
               <CircularProgress size={20} color="secondary" sx={{ mr:1 }} />
             }
-            {t('global.Submit')}
+            {t('global.submit')}
           </Button>
         </Box>
       </Box>

@@ -41,7 +41,7 @@ const PaymentModal: FC<IPaymentModal> = ({ setIsOpen, isOpen, listTable }) => {
       title={'Payment details'}
     >
       <Box display="flex" alignItems="center" mt={1}>
-        <Box display="flex" flexDirection="column" width="100%">
+        <Box display="flex" flexDirection="column" width="100%" height={'450px'} overflow="scrool">
           {fieldOrderTransactionModal.map((item: string) => {
             return (
               <Box

@@ -16,7 +16,6 @@ import {
   IWithdrawalInfo,
 } from '@merchant/app/modules/invoice/core/model';
 import ModalReadOnlyMassWithdrawal from './components/ModalReadOnlyMssWithdrawals';
-import DrawerMassWithdrawal from '@merchant/app/modules/invoice/pages/mass-withdraw/components/DrawerMassWithdrawal';
 import Stack from '@mui/material/Stack';
 import Pagination from '@mui/material/Pagination';
 import Box from '@mui/material/Box';
@@ -310,12 +309,6 @@ const MassPayouts: FC = () => {
           </Box>
         )}
         <ModalReadOnlyMassWithdrawal
-          isLoading={isLoading}
-          informationModal={informationModal}
-          isOpen={isOpen}
-          setIsOpen={setIsOpen}
-        />
-        <DrawerMassWithdrawal
           isLoading={isLoading}
           informationModal={informationModal}
           isOpen={isOpen}

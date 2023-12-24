@@ -14,16 +14,8 @@ import {useTranslation} from 'react-i18next';
 const EditModalPos:FC<IPosEdit> = ({ setOpen, openEditModal, addPos, slug, setSlug, isLoading }) => {
   const {t} = useTranslation();
   return(
-    <ZionModal setIsOpen={setOpen} isOpen={openEditModal} minWidth="50%" >
+    <ZionModal description={t('posPage.ThisLinkAllowsYou')} title={t('posPage.editPOS')} setIsOpen={setOpen} isOpen={openEditModal} minWidth="50%" >
       <Box display="flex" flexDirection="column">
-        <Box lineHeight={1} display="flex" flexDirection="column" gap={1}>
-          <Typography variant="xLarge">
-            {t('posPage.editPOS')}
-          </Typography>
-          <Typography variant="medium">
-            {t('posPage.ThisLinkAllowsYou')}
-          </Typography>
-        </Box>
         <Box display="flex" flexDirection="column" mt={2}>
           <Box mt={2}>
             <FormControl fullWidth variant="filled">
@@ -34,8 +26,9 @@ const EditModalPos:FC<IPosEdit> = ({ setOpen, openEditModal, addPos, slug, setSl
                 startAdornment={
                   (
                     <InputAdornment position="start">
-                      {import.meta.env.VITE_CHECKOUT}
-                      pos/
+                      {import.meta.env.VITE_CHECKOUT.substr(0, 20) +
+                        '...' +
+                        'pos/'}
                     </InputAdornment>
                   )
                 }

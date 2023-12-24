@@ -15,7 +15,6 @@ import {
   ISubscriptions,
 } from '@merchant/app/modules/invoice/core/model';
 import ModalReadOnlySubscription from '@merchant/app/modules/invoice/pages/subscribtion/components/ModalReadOnlySubscription';
-import DrawerSubscription from '@merchant/app/modules/invoice/pages/subscribtion/components/DrawerSubscription';
 import Typography from '@mui/material/Typography';
 
 const Subscriptions: FC = () => {
@@ -99,14 +98,6 @@ const Subscriptions: FC = () => {
           id={information?.id}
           setIsOpen={setIsOpen}
           setSubscriptionsListList={setSubscriptionsListList}
-        />
-        <DrawerSubscription
-          isLoading={isLoading}
-          informationModal={information}
-          isOpen={isOpen}
-          setIsOpen={setIsOpen}
-          setSubscriptionsListList={setSubscriptionsListList}
-          id={information?.id}
         />
       </ZionBaseCard>
       {data?.data.count > 0 && !isLoading && (

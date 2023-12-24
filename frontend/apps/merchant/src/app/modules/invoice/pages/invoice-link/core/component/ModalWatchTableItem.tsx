@@ -57,7 +57,7 @@ const ModalWatchTableItem: FC<IModalWatchTableItem> = ({
                 display="flex"
                 justifyContent="start"
                 width="70%"
-                marginLeft="15px"
+                marginLeft={{ md: '15px' }}
               >
                 <Typography
                   sx={{ lineBreak: 'anywhere' }}

@@ -15,16 +15,8 @@ import {useTranslation} from 'react-i18next';
 const CreateModalPos:FC<IPosCreate> = ({ setOpen, open, addPos, slug, setSlug, isLoading }) => {
   const {t} = useTranslation();
   return (
-    <ZionModal setIsOpen={setOpen} isOpen={open} minWidth="50%" >
+    <ZionModal title={t('posPage.createPOS')} description={t('posPage.ThisLinkAllowsYou')} setIsOpen={setOpen} isOpen={open} minWidth="50%" >
       <Box display="flex" flexDirection="column">
-        <Box lineHeight={1} display="flex" flexDirection="column" gap={1}>
-          <Typography variant="xLarge">
-            {t('posPage.createPOS')}
-          </Typography>
-          <Typography variant="medium">
-            {t('posPage.ThisLinkAllowsYou')}
-          </Typography>
-        </Box>
         <Box display="flex" flexDirection="column" mt={2}>
           <Box mt={2}>
             <FormControl fullWidth variant="filled">
@@ -34,8 +26,9 @@ const CreateModalPos:FC<IPosCreate> = ({ setOpen, open, addPos, slug, setSlug, i
                 startAdornment={
                   (
                     <InputAdornment position="start">
-                      {import.meta.env.VITE_CHECKOUT}
-                      pos/
+                      {import.meta.env.VITE_CHECKOUT.substr(0, 20) +
+                        '...' +
+                        'pos/'}
                     </InputAdornment>
                   )
                 }

@@ -110,7 +110,6 @@ const ModalReadOnlySubscription: FC<IModalReadOnlySubscription> = ({
           </Box>
           <Box display="flex" flexDirection="column">
             {Object.keys(title).map((item, index: number) => {
-              console.log(title[item]);
               let val;
               {
                 informationModal && (val = informationModal[item]);

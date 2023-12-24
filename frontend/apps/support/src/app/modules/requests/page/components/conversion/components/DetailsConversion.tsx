@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useMutation } from '@tanstack/react-query';
 import moment from 'moment';
 import Box from '@mui/material/Box';
-import { Back, ZionBaseCard, ZionDrawer, ZionModal } from '@new-zion/theme-ui';
+import { Back, ZionBaseCard, ZionModal } from '@new-zion/theme-ui';
 import { requestApi } from '../../../../core/service';
 import LabelValue from '../../../../../../../core/components/label-value';
 import Button from '@mui/material/Button';
@@ -197,34 +197,6 @@ const DetailsConversion = () => {
           </Button>
         </Box>
       </ZionModal>
-      <ZionDrawer setOpen={setIsOpen} open={isOpen} drawerPosition="bottom">
-        <Box mt="10px" padding="30px">
-          <Box mb={1}>
-            <Typography variant="xLarge">Approve withdrawal</Typography>
-          </Box>
-          <Box>
-            <TextField
-              placeholder="address"
-              value={postData.address}
-              onChange={(event) =>
-                conversionDataChange('address', event.target.value)
-              }
-            />
-          </Box>
-          <Box mt="10px">
-            <TextField
-              placeholder="private key"
-              value={postData.private_key}
-              onChange={(event) =>
-                conversionDataChange('private_key', event.target.value)
-              }
-            />
-          </Box>
-          <Button variant="contained" onClick={() => accept()}>
-            submit
-          </Button>
-        </Box>
-      </ZionDrawer>
     </Box>
   );
 };

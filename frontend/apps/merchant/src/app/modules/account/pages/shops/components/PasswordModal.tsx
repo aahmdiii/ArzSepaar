@@ -29,8 +29,8 @@ const PasswordModal: FC<IPassModal> = ({ setIsOpen, isOpen, activeShop }) => {
     event.preventDefault();
   };
   return (
-    <ZionModal setIsOpen={setIsOpen} isOpen={isOpen}>
-      <Box width="330px">
+    <ZionModal setIsOpen={setIsOpen} isOpen={isOpen} minWidth="330px">
+      <Box>
         <Box mb={1}>
           <Typography variant="xLarge">{t('Your password')}</Typography>
         </Box>

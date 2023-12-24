@@ -22,7 +22,6 @@ import ActionsTable from './lib/actions-table';
 import Back from './lib/back';
 import Charts from './lib/charts';
 import WarningContainer from './lib/warning-container'
-import ZionDrawer from './lib/zion-drawer';
 import currencyInfo from './constant/currency-info';
 import DateInput from './lib/date-input';
 import DatePicker from './lib/date-picker';
@@ -54,7 +53,6 @@ export {
   Back,
   Charts,
   WarningContainer,
-  ZionDrawer,
   currencyInfo,
   DateInput,
   DatePicker,

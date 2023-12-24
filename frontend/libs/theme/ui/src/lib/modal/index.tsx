@@ -13,15 +13,15 @@ import {useTheme} from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 
 const ZionModal: FC<IModal> = ({
-  setIsOpen,
-  isOpen,
-  title,
-  description,
-  children,
-  maxWidth,
-  minWidth,
-  onClose,
-}) => {
+                                 setIsOpen,
+                                 isOpen,
+                                 title,
+                                 description,
+                                 children,
+                                 maxWidth,
+                                 minWidth,
+                                 onClose,
+                               }) => {
   const handleClose = () => {
     setIsOpen(false);
     if (onClose) {
@@ -68,8 +68,8 @@ const ZionModal: FC<IModal> = ({
         </Typography>
         <Box>{children}</Box>
       </>
-    )
-  }
+    );
+  };
 
 
   return (
@@ -79,7 +79,7 @@ const ZionModal: FC<IModal> = ({
           open={isOpen}
           onClose={handleClose}
           anchor={'bottom'}
-          PaperProps={{style: {borderRadius: '30px 30px 0 0' } }}
+          PaperProps={{style: {borderRadius: '30px 30px 0 0'}}}
         >
           <Box padding={2} borderRadius={'10px 10px 10px 10px !important'}>
             {content()}

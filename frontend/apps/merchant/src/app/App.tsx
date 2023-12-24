@@ -16,7 +16,6 @@ import { footerText } from '@merchant/core/constant/footer';
 import {useTranslation} from 'react-i18next';
 import {INavItem} from '@merchant/core/models';
 import Loading from '@merchant/core/components/Loading';
-import ActiveShopDrawer from '@merchant/core/components/ActiveShopDrawer';
 
 function App () {
   const { currentShop } = useShopContext();
@@ -119,14 +118,6 @@ function App () {
         <Footer footerText={footerText} />
       </ZionMain>
       <ActiveShopModal
-        allShops={shopsList}
-        setIsCreateNewShop={() => {
-          setIsOpenModalPassword(true);
-        }}
-        isOpenModalCreate={openModalCreateShop}
-        setIsOpenModalCreate={setOpenModalCreateShop}
-      />
-      <ActiveShopDrawer
         allShops={shopsList}
         setIsCreateNewShop={() => {
           setIsOpenModalPassword(true);

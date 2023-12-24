@@ -1,5 +1,5 @@
 import React, {FC} from 'react';
-import {ZionDrawer, ZionModal} from '@new-zion/theme-ui';
+import {ZionModal} from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import TextField from '@mui/material/TextField';
@@ -87,9 +87,6 @@ const CreateNewShop:FC<ICreateNewShop> = ({ setIsOpenModal, isOpenModal, createS
       <ZionModal setIsOpen={setIsOpenModal} isOpen={isOpenModal}>
         {childrenComponent()}
       </ZionModal>
-      <ZionDrawer drawerPosition={'bottom'} open={isOpenModal} setOpen={setIsOpenModal}>
-        {childrenComponent()}
-      </ZionDrawer>
     </>
   )
 }

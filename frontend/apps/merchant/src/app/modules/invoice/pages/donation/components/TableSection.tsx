@@ -1,20 +1,20 @@
-import React, { FC, useCallback } from 'react';
+import React, {FC, useCallback} from 'react';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/material/styles';
-import { TableRowsLoader, TableList } from '@new-zion/theme-ui';
+import {useTheme} from '@mui/material/styles';
+import {TableRowsLoader, TableList} from '@new-zion/theme-ui';
 import {
   headerTableDonationLink,
   headerTableDonationLinkMiniMobile,
 } from '../../../core/constant';
-import { IListDonationLink } from '../../../core/model';
+import {IListDonationLink} from '../../../core/model';
 import EditIcon from '@new-zion/assets/svg/EditIcon.svg';
 import SvgIcon from '@mui/material/SvgIcon';
 import Typography from '@mui/material/Typography';
 import CopyIcon from '@new-zion/assets/svg/copyMini.svg';
 import Box from '@mui/material/Box';
-import { toast } from 'react-toastify';
+import {toast} from 'react-toastify';
 import moment from 'moment/moment';
 
 type DonationLinkProps = {
@@ -54,20 +54,31 @@ const TableSection: FC<DonationLinkProps> = ({
             <TableCell align="center" size="small">
               {validateString(item.reference)}
             </TableCell>
+            <TableCell align="center">
+              {item.active ? (
+                <Typography variant="xxSmallMedium" color="success.main">
+                  Active
+                </Typography>
+              ) : (
+                <Typography variant="xxSmallMedium" color="#FBC132">
+                  Inactive
+                </Typography>
+              )}
+            </TableCell>
             <TableCell align="center" size="small">
               <Box
                 onClick={() =>
                   copyToClipboard(
                     import.meta.env.VITE_CHECKOUT +
-                      'donation/' +
-                      item.slug +
-                      '/'
+                    'donation/' +
+                    item.slug +
+                    '/'
                   )
                 }
                 display="flex"
                 alignItems="center"
                 justifyContent="center"
-                sx={{ whiteSpace: 'nowrap' }}
+                sx={{whiteSpace: 'nowrap'}}
               >
                 <Typography
                   sx={{
@@ -81,13 +92,13 @@ const TableSection: FC<DonationLinkProps> = ({
                     'donation/' +
                     item.slug}
                 </Typography>
-                <SvgIcon width="18px" sx={{ height: '18px', opacity: 0.6 }}>
-                  <CopyIcon />
+                <SvgIcon width="18px" sx={{height: '18px', opacity: 0.6}}>
+                  <CopyIcon/>
                 </SvgIcon>
               </Box>
             </TableCell>
             <TableCell
-              sx={{ display: isMini ? 'none' : 'table-cell' }}
+              sx={{display: isMini ? 'none' : 'table-cell'}}
               align="center"
               size="small"
             >
@@ -96,13 +107,13 @@ const TableSection: FC<DonationLinkProps> = ({
             <TableCell
               align="center"
               size="small"
-              sx={{ display: isMini ? 'none' : 'table-cell' }}
+              sx={{display: isMini ? 'none' : 'table-cell'}}
             >
               {validateString(item.transactions_count)}
             </TableCell>
             <TableCell
               align="center"
-              sx={{ display: isMini ? 'none' : 'table-cell' }}
+              sx={{display: isMini ? 'none' : 'table-cell'}}
             >
               {moment(item.created_at).format('DD MMM YYYY, hh:mm a')}
             </TableCell>
@@ -111,16 +122,16 @@ const TableSection: FC<DonationLinkProps> = ({
               size="small"
               onClick={() => callBackEdit(item)}
             >
-              <SvgIcon sx={{ width: '20px', height: '20px', opacity: '0.6' }}>
-                <EditIcon />
+              <SvgIcon sx={{width: '20px', height: '20px', opacity: '0.6'}}>
+                <EditIcon/>
               </SvgIcon>
             </TableCell>
           </TableRow>
         ))
       ) : isMini ? (
-        <TableRowsLoader rowsNum={10} column={3} />
+        <TableRowsLoader rowsNum={10} column={4}/>
       ) : (
-        <TableRowsLoader rowsNum={10} column={6} />
+        <TableRowsLoader rowsNum={10} column={7}/>
       )}
     </TableList>
   );

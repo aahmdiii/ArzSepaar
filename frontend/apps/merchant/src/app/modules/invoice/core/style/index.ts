@@ -17,6 +17,7 @@ export const ModalDonation = styled(Box)(({theme}) => ({
   paddingTop: 0,
   '&::-webkit-scrollbar': {
     width: '2px',
+    height: '0',
   },
   '&::-webkit-scrollbar-thumb': {
     backgroundColor: theme.palette.primary.main,

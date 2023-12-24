@@ -75,7 +75,7 @@ const TableWithdrawals: FC<IWithdrawalsProps> = ({
           ))}
         </>
       ) : isMobile ? (
-        <TableRowsLoader rowsNum={10} column={3} />
+        <TableRowsLoader rowsNum={10} column={4} />
       ) : (
         <TableRowsLoader rowsNum={10} column={6} />
       )}

@@ -52,7 +52,7 @@ const Details = () => {
               val = val ? 'Active' : 'Inactive';
             }
             if (title[key] === 'status') {
-              val = val.toLowerCase();
+              val = val?.toLowerCase();
             }
             return <LabelValue key={key} label={title[key]} value={val} />;
           })}

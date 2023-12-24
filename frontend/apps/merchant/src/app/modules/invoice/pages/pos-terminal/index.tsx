@@ -6,7 +6,6 @@ import TablePosTerminal from '@merchant/app/modules/invoice/pages/pos-terminal/c
 import EditModalPos from '@merchant/app/modules/invoice/pages/pos-terminal/component/EditModalPos';
 import { posTerminalService } from '@merchant/app/modules/invoice/core/service';
 import { useMutation } from '@tanstack/react-query';
-import DrawerPos from '@merchant/app/modules/invoice/pages/pos-terminal/component/DrawerPos';
 import Pagination from '@mui/material/Pagination';
 import { IPosDto } from '@merchant/app/modules/invoice/core/model';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
@@ -141,14 +140,6 @@ const PosTerminal: FC = () => {
         setSlug={(event) => setSlug(event)}
       />
       <CreateModalPos
-        open={openModal}
-        setOpen={setOpenModal}
-        addPos={(slug) => addPosLink(slug)}
-        isLoading={isLoadingCreate}
-        slug={slug}
-        setSlug={(event) => setSlug(event)}
-      />
-      <DrawerPos
         open={openModal}
         setOpen={setOpenModal}
         addPos={(slug) => addPosLink(slug)}

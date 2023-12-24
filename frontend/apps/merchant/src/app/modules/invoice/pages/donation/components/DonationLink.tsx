@@ -90,7 +90,6 @@ const DonationLink: FC<IDonationLink> = ({ slug }) => {
           sx={{ backgroundColor: '#F2FFF2', overflowWrap: 'anywhere' }}
           p={2}
           borderRadius={2}
-          width={'700px'}
         >
           <Typography>{myLink}</Typography>
           <Box>

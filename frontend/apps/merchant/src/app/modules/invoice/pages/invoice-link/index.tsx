@@ -19,7 +19,6 @@ import {
 import ModalWatchTableItem from './core/component/ModalWatchTableItem';
 import TableInvoiceLink from './core/component/TableInvoiceLink';
 import { useMutation } from '@tanstack/react-query';
-import DrawerInvoiceLink from '@merchant/app/modules/invoice/pages/invoice-link/core/component/DrawerInvoiceLink';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
 import Typography from '@mui/material/Typography';
 import { ZionColor } from '@mui/material/styles/createPalette';
@@ -292,12 +291,6 @@ const InvoiceLink: FC = () => {
         itemsModal={informationModal}
         setIsOpen={setIsOpen}
         isOpen={isOpen}
-      />
-      <DrawerInvoiceLink
-        invoiceList={informationModal}
-        drawerPosition="bottom"
-        open={isOpen}
-        setOpen={setIsOpen}
       />
       <Box mt={2}>
         {data?.data.count !== 0 && !isLoadingGetInformation && (

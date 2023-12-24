@@ -42,7 +42,7 @@ const AddNewShopModal: FC<IAddNewShopModal> = ({
 
   return (
     <ZionModal setIsOpen={setIsOpen} isOpen={isOpen}>
-      <Box width="330px">
+      <Box>
         <Box mb={1}>
           <Typography variant="xLarge">
             {isEditModal

@@ -175,6 +175,7 @@ export const dataHeaderTableCreateSubscription: IHeaderCell[] = [
 
 export const headerTableDonationLink: IHeaderCell[] = [
   { id: '1', label: 'global.reference', textAlign: 'center' },
+  { id: '7', label: 'global.status', textAlign: 'center' },
   { id: '5', label: 'donation.link', textAlign: 'center' },
   { id: '2', label: 'donation.views', textAlign: 'center' },
   { id: '3', label: 'global.Transactions', textAlign: 'center' },
@@ -183,8 +184,9 @@ export const headerTableDonationLink: IHeaderCell[] = [
 ];
 
 export const headerTableDonationLinkMiniMobile: IHeaderCell[] = [
-  { id: '1', label: 'donation.link', textAlign: 'left' },
   { id: '6', label: 'global.reference', textAlign: 'center' },
+  { id: '7', label: 'global.status', textAlign: 'center' },
+  { id: '1', label: 'donation.link', textAlign: 'center' },
   { id: '4', label: 'global.action', textAlign: 'center' },
 ];
 

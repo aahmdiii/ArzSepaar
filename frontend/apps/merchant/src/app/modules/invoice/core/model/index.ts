@@ -125,6 +125,7 @@ export interface IListDonationLink {
   transactions_count: number;
   reference: string;
   created_at: string;
+  active: boolean;
 }
 
 export interface IMassWithdrawal {

@@ -9,8 +9,6 @@ import Pagination from '@mui/material/Pagination';
 import { useMutation } from '@tanstack/react-query';
 import { IReferralTableRowDto } from '@merchant/app/modules/affiliate/core/model';
 import { toast } from 'react-toastify';
-import DrawerReferral from '@merchant/app/modules/affiliate/pages/referral-link/components/DrawerReferral';
-import DrawerCreate from '@merchant/app/modules/affiliate/pages/referral-link/components/DrawerCreate';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
@@ -165,20 +163,7 @@ const ReferralLink: FC = () => {
         onDeleteAction={deleteReferral}
         isLoading={isLoadingRemoveData}
       />
-      <DrawerReferral
-        setIsOpen={setIsOpen}
-        isOpen={isOpen}
-        referralItem={informationModal}
-        onDeleteAction={deleteReferral}
-        isLoading={isLoadingRemoveData}
-      />
       <CreateModal
-        setIsOpen={setCreateModal}
-        isOpen={createModal}
-        addCreateReferralLink={addCreateReferralLink}
-        isLoading={isLoadingCreate}
-      />
-      <DrawerCreate
         setIsOpen={setCreateModal}
         isOpen={createModal}
         addCreateReferralLink={addCreateReferralLink}

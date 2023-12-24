@@ -18,7 +18,6 @@ import {
 import moment from 'moment';
 import Typography from '@mui/material/Typography';
 import PaymentModal from './PaymentModal';
-import PaymentDrawer from './PaymentDrawer';
 import useTheme from '@mui/material/styles/useTheme';
 import useMediaQuery from '@mui/material/useMediaQuery';
 
@@ -147,12 +146,6 @@ const TablePayments: FC<IPaymentTableProp> = ({
         setIsOpen={setIsOpen}
         isOpen={isOpen}
         listTable={information}
-      />
-      <PaymentDrawer
-        open={isOpen}
-        setOpen={setIsOpen}
-        drawerPosition="bottom"
-        paymentList={information}
       />
     </>
   );

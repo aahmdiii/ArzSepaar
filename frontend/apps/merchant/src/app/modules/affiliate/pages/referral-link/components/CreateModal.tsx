@@ -85,7 +85,7 @@ const CreateModal: FC<ICreateModal> = ({
             {isLoading ? (
               <CircularProgress size={25} color="secondary" />
             ) : (
-              <>{t('affiliate.referralLink.modal.createLink')}</>
+              <>{t('global.createLink')}</>
             )}
           </Button>
           <Button variant="text" color="error" onClick={() => setIsOpen(false)}>
