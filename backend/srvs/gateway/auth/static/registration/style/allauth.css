@@ -1,7 +1,7 @@
 
 .tsw-wrapper {
     width: 80%;
-    min-height: calc( 100vh - 210px );
+    min-height: calc(100vh - 210px);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -106,7 +106,7 @@
     margin: 0;
 }
 
-.validation-container~.authenticate-submit {
+.validation-container ~ .authenticate-submit {
     margin-top: 5px;
 }
 
