@@ -22,8 +22,8 @@ const TopSection: FC<Top> = ({
   balance,
 }) => {
   return (
-    <Box width="100%" display="flex" justifyContent="space-between" gap={2}>
-      <Box width="40%" display="flex" flexDirection="column">
+    <Box width="100%" flexDirection={{xs: 'column', xxl: 'row'}} display="flex" justifyContent="space-between" gap={2}>
+      <Box width={{xs: '100%', xxl: '40%'}} display="flex" flexDirection="column">
         <Box width="100%" display="flex" justifyContent="space-between" gap={2}>
           <StyledWidget>
             <Box padding="15px" display="flex">
@@ -73,7 +73,7 @@ const TopSection: FC<Top> = ({
           />
         </Box>
       </Box>
-      <Box width="58%">
+      <Box width={{xs: '100%', xxl: '58%'}}>
         <MainContainer>
           <MapChart />
         </MainContainer>

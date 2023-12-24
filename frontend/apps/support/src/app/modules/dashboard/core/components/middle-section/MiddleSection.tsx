@@ -38,8 +38,8 @@ const MiddleSection: FC<Middle> = ({
   const allCreatedAt: string[] = Array.from(new Set(createdAt));
 
   return (
-    <Box width="100%" display="flex" gap={2} justifyContent="space-between">
-      <Box width="58%">
+    <Box width="100%" flexDirection={{xs: 'column', xl: 'row'}} display="flex" gap={2} justifyContent="space-between">
+      <Box width={{xs: '100%', xl:'58%'}}>
         <MainContainer>
           <Box padding="10px">
             <Typography
@@ -57,7 +57,7 @@ const MiddleSection: FC<Middle> = ({
           </Box>
         </MainContainer>
       </Box>
-      <Box width="40%">
+      <Box width={{xs: '100%', xl:'40%'}}>
         <MainContainer>
           <Box padding="10px">
             <Typography

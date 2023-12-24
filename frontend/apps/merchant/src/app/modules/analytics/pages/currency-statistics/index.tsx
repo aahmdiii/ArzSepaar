@@ -8,19 +8,20 @@ import {useShopContext} from '@merchant/core/context/ShopProvider';
 import {IDataPercentage} from '@merchant/app/modules/analytics/core/model';
 import {useTranslation} from 'react-i18next';
 import Divider from '@mui/material/Divider';
+import FilterTab from '@merchant/app/modules/analytics/core/component/FilterTab';
 import moment from 'moment';
 
 const CurrencyStatistics: FC = () => {
   const [dailyCurrenciesList, setDailyCurrenciesList] = useState<
     IDataPercentage[]
   >([]);
-  const { currentShop } = useShopContext();
-  const { mutate: getDailyCurrenciesDeposit, isLoading } = useMutation(
+  const {currentShop} = useShopContext();
+  const {mutate: getDailyCurrenciesDeposit, isLoading} = useMutation(
     analyticsAPI.useDailyCurrenciesDeposit
   );
   const [createdAtGt, setCreatedAtGt] = useState('');
   const [createdAtLt, setCreatedAtLt] = useState('');
-  // const [isShowAllTime, setIsShowAllTime] = useState(true);
+  const [isShowAllTime, setIsShowAllTime] = useState(true);
 
   useEffect(() => {
     getDailyCurrenciesDeposit(
@@ -32,7 +33,7 @@ const CurrencyStatistics: FC = () => {
         },
       },
       {
-        onSuccess: ({ data }) => {
+        onSuccess: ({data}) => {
           setDailyCurrenciesList(data.results);
         },
       }
@@ -48,51 +49,51 @@ const CurrencyStatistics: FC = () => {
   }
 
   dailyCurrenciesList?.map((i) => TotalAmount(i));
-  const { t } = useTranslation();
+  const {t} = useTranslation();
   const date = moment.now();
   useEffect(() => {
     setCreatedAtGt(moment().subtract(1, 'year').format('YYYY-MM-DD'));
     setCreatedAtLt(moment(date).format('YYYY-MM-DD'));
   }, []);
 
-  // const [openModalDatePickerRange, setOpenModalDAtePrickerRange] =
-  //   useState(false);
-  // const [datePickerField, setDatePickerField] = useState([
-  //   {
-  //     startDate: new Date(moment().startOf('month').toLocaleString()),
-  //     key: 'selection',
-  //     endDate: new Date(),
-  //   },
-  // ]);
-  // const acceptedDatePicker = () => {
-  //   setIsShowAllTime(false);
-  //   const start = moment(datePickerField[0].startDate).startOf('day').format();
-  //   setCreatedAtGt(start);
-  //   const end = moment(datePickerField[0].endDate).endOf('day').format();
-  //   setCreatedAtLt(end);
-  //   setOpenModalDAtePrickerRange(false);
-  // };
+  const [openModalDatePickerRange, setOpenModalDAtePrickerRange] =
+    useState(false);
+  const [datePickerField, setDatePickerField] = useState([
+    {
+      startDate: new Date(moment().startOf('month').toLocaleString()),
+      key: 'selection',
+      endDate: new Date(),
+    },
+  ]);
+  const acceptedDatePicker = () => {
+    setIsShowAllTime(false);
+    const start = moment(datePickerField[0].startDate).startOf('day').format();
+    setCreatedAtGt(start);
+    const end = moment(datePickerField[0].endDate).endOf('day').format();
+    setCreatedAtLt(end);
+    setOpenModalDAtePrickerRange(false);
+  };
 
   return (
     <>
       <Box p={3} paddingBottom="0" display="flex" flexDirection="column">
-        {/* <FilterTab*/}
-        {/*  totalAmount={total}*/}
-        {/*  setCreatedAtGt={setCreatedAtGt}*/}
-        {/*  setCreatedAtLt={setCreatedAtLt}*/}
-        {/*  isDatePickerOpen={openModalDatePickerRange}*/}
-        {/*  setIsDatePickerOpen={setOpenModalDAtePrickerRange}*/}
-        {/*  setStateDatePicker={setDatePickerField}*/}
-        {/*  stateDatePicker={datePickerField}*/}
-        {/*  acceptDatePicker={acceptedDatePicker}*/}
-        {/*  isShowAllTime={isShowAllTime}*/}
-        {/*  setIsShowAllTime={setIsShowAllTime}*/}
-        {/*  setTypeUnit={() => null}*/}
-        {/* />*/}
-        <MultiPercentage data={dailyCurrenciesList} />
+        <FilterTab
+          totalAmount={total}
+          setCreatedAtGt={setCreatedAtGt}
+          setCreatedAtLt={setCreatedAtLt}
+          isDatePickerOpen={openModalDatePickerRange}
+          setIsDatePickerOpen={setOpenModalDAtePrickerRange}
+          setStateDatePicker={setDatePickerField}
+          stateDatePicker={datePickerField}
+          acceptDatePicker={acceptedDatePicker}
+          isShowAllTime={isShowAllTime}
+          setIsShowAllTime={setIsShowAllTime}
+          setTypeUnit={() => null}
+        />
+        <MultiPercentage data={dailyCurrenciesList}/>
       </Box>
-      <Divider />
-      <TableCurrency data={dailyCurrenciesList} isLoading={isLoading} />
+      <Divider/>
+      <TableCurrency data={dailyCurrenciesList} isLoading={isLoading}/>
     </>
   );
 };

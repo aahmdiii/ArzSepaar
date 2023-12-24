@@ -68,8 +68,8 @@ const ButtonSection: FC<ButtonSection> = ({
     setPage(newPage);
   };
   return (
-    <Box display="flex" width="100%" gap={2} justifyContent="space-between">
-      <Box width="40%">
+    <Box display="flex" width="100%" flexDirection={{xs: 'column', xl: 'row'}} gap={2} justifyContent="space-between">
+      <Box width={{xs: '100%', xl:'40%'}}>
         <MainContainer>
           <Box padding="10px">
             <Typography
@@ -157,7 +157,7 @@ const ButtonSection: FC<ButtonSection> = ({
           </Box>
         </MainContainer>
       </Box>
-      <Box width="58%">
+      <Box width={{xs: '100%', xl:'58%'}}>
         <MainContainer>
           <Box padding="10px">
             <Typography
