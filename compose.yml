@@ -130,6 +130,7 @@ services:
       - DEBUG=${DEBUG:-false}
       - DISABLE_WITHDRAW=${DEBUG:-false}
       - DISABLE_CSRF=${DISABLE_CSRF:-false}
+      - DISABLE_CORS=${DISABLE_CORS:-false}
       - SECRET_KEY=${SECRET_KEY?}
       - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
       - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
@@ -175,6 +176,7 @@ services:
       - DEBUG=${DEBUG:-false}
       - DISABLE_WITHDRAW=${DEBUG:-false}
       - DISABLE_CSRF=${DISABLE_CSRF:-false}
+      - DISABLE_CORS=${DISABLE_CORS:-false}
       - SECRET_KEY=${SECRET_KEY?}
       - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
       - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
@@ -220,6 +222,7 @@ services:
       - DEBUG=${DEBUG:-false}
       - DISABLE_WITHDRAW=${DEBUG:-false}
       - DISABLE_CSRF=${DISABLE_CSRF:-false}
+      - DISABLE_CORS=${DISABLE_CORS:-false}
       - SECRET_KEY=${SECRET_KEY?}
       - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
       - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
@@ -267,6 +270,7 @@ services:
       - DEBUG=${DEBUG:-false}
       - DISABLE_WITHDRAW=${DEBUG:-false}
       - DISABLE_CSRF=${DISABLE_CSRF:-false}
+      - DISABLE_CORS=${DISABLE_CORS:-false}
       - SECRET_KEY=${SECRET_KEY?}
       - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
       - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
@@ -314,6 +318,7 @@ services:
       - DEBUG=${DEBUG:-false}
       - DISABLE_WITHDRAW=${DEBUG:-false}
       - DISABLE_CSRF=${DISABLE_CSRF:-false}
+      - DISABLE_CORS=${DISABLE_CORS:-false}
       - SECRET_KEY=${SECRET_KEY?}
       - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
       - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
@@ -359,6 +364,7 @@ services:
       - DEBUG=${DEBUG:-false}
       - DISABLE_WITHDRAW=${DEBUG:-false}
       - DISABLE_CSRF=${DISABLE_CSRF:-false}
+      - DISABLE_CORS=${DISABLE_CORS:-false}
       - SECRET_KEY=${SECRET_KEY?}
       - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
       - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
@@ -407,6 +413,7 @@ services:
       - DEBUG=${DEBUG:-false}
       - DISABLE_WITHDRAW=${DEBUG:-false}
       - DISABLE_CSRF=${DISABLE_CSRF:-false}
+      - DISABLE_CORS=${DISABLE_CORS:-false}
       - SECRET_KEY=${SECRET_KEY?}
       - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
       - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
@@ -452,6 +459,7 @@ services:
       - DEBUG=${DEBUG:-false}
       - DISABLE_WITHDRAW=${DEBUG:-false}
       - DISABLE_CSRF=${DISABLE_CSRF:-false}
+      - DISABLE_CORS=${DISABLE_CORS:-false}
       - SECRET_KEY=${SECRET_KEY?}
       - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
       - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
@@ -497,6 +505,7 @@ services:
       - DEBUG=${DEBUG:-false}
       - DISABLE_WITHDRAW=${DEBUG:-false}
       - DISABLE_CSRF=${DISABLE_CSRF:-false}
+      - DISABLE_CORS=${DISABLE_CORS:-false}
       - SECRET_KEY=${SECRET_KEY?}
       - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
       - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
