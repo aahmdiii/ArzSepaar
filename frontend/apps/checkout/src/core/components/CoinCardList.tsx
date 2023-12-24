@@ -12,7 +12,7 @@ import Box from '@mui/material/Box';
 type Props = {
   currencies: IShopCurrency[];
   onSelect: (currency: string) => void;
-  isLoadingGenerate: boolean
+  isLoadingGenerate?: boolean
 };
 const CoinCardList: FC<Props> = ({currencies, onSelect, isLoadingGenerate}) => {
   // ---------------------------- methods --------------------------
