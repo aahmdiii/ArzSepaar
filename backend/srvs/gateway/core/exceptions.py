@@ -254,3 +254,9 @@ class AmountTooHigh(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = f"amount should be less than {MAX_ESTIMATED_AMOUNT} dollars"
     default_code = "amount_too_high"
+
+
+class DonationFieldRequired(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "donation field required"
+    default_code = "required_field"

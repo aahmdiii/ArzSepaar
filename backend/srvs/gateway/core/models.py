@@ -135,6 +135,7 @@ from backend.srvs.gateway.core.exceptions import (
     DelegateExists,
     DisabledCoin,
     Disapproved,
+    DonationFieldRequired,
     Duplicate,
     DuplicateInternalTransaction,
     DuplicateSubscriptionCustomerException,
@@ -2701,6 +2702,17 @@ class Payment(TransactionRequest):
                 raise DisabledCoin(
                     "selected currency is disable please select another coin",
                 )
+
+            if hasattr(self.preliminary_transaction, "donationlink"):
+                donation: DonationLink = self.preliminary_transaction.donationlink
+                if donation.require_email and self.donation_email is None:
+                    raise DonationFieldRequired("email is required")
+                if donation.require_name and self.donation_name is None:
+                    raise DonationFieldRequired("name is required")
+                if donation.require_phone and self.donation_phone is None:
+                    raise DonationFieldRequired("phone is required")
+                if donation.require_social_link and self.donation_social_link is None:
+                    raise DonationFieldRequired("social link is required")
 
             if hasattr(self.preliminary_transaction, "invoice"):
                 invoice: Invoice = self.preliminary_transaction.invoice
