@@ -46,6 +46,39 @@ if DISABLE_CORS:
 else:
     CORS_ALLOWED_ORIGINS = CSRF_TRUSTED_ORIGINS
 
+# security
+# X-Content-Type-Options
+SECURE_CONTENT_TYPE_NOSNIFF = True
+# Strict Transport Security
+SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+SECURE_HSTS_SECONDS = 60 * 60 * 24 * 30  # one month
+# Content Security Policy
+CSP_DEFAULT_SRC = ("'self'", *CSRF_TRUSTED_ORIGINS)
+CSP_STYLE_SRC = ("'unsafe-inline'", "https:")
+# Clickjacking
+X_FRAME_OPTIONS = "SAMEORIGIN"
+# Referrer Policy
+SECURE_REFERRER_POLICY = "same-origin"
+# Permissions Policy
+PERMISSIONS_POLICY = {
+    "accelerometer": [],
+    "ambient-light-sensor": [],
+    "autoplay": [],
+    "camera": [],
+    "display-capture": [],
+    "document-domain": [],
+    "encrypted-media": [],
+    "fullscreen": [],
+    "geolocation": [],
+    "gyroscope": [],
+    "interest-cohort": [],
+    "magnetometer": [],
+    "microphone": [],
+    "midi": [],
+    "payment": [],
+    "usb": [],
+}
+
 # Health check
 HEALTH_CHECK = {
     "DISK_USAGE_MAX": 90,  # percent
@@ -87,6 +120,7 @@ INSTALLED_APPS = [
     "phonenumber_field",
 ]
 MIDDLEWARE = [
+    "csp.middleware.CSPMiddleware",
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -94,6 +128,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "django_permissions_policy.PermissionsPolicyMiddleware",
     "django_otp.middleware.OTPMiddleware",
     "allauth.account.middleware.AccountMiddleware",
     "allauth_2fa.middleware.AllauthTwoFactorMiddleware",
