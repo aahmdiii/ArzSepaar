@@ -79,10 +79,10 @@ const DateSelect: FC<DateInputType> = ({
           vertical: 'bottom',
           horizontal: 'left',
         }}
-        sx={{width: '100%', marginTop: '5px'}}
+        sx={{width: '80% !important', marginTop: '5px'}}
       >
         <PopoverDateContent>
-          <Box display='flex' flexDirection={{md: 'column', lg: 'row'}} gap={4} paddingX={2} mb={2}>
+          <Box display='flex' flexDirection={{ xs: 'column', lg: 'row' }} gap={4} paddingX={2} mb={2}>
             {showDatePickerInput(datePickerVal[0], 'From')}
             {showDatePickerInput(datePickerVal[1], 'To')}
           </Box>
@@ -119,7 +119,6 @@ const DateSelect: FC<DateInputType> = ({
 
 DateSelect.defaultProps = {
   datePickerVal: [],
-  setShow: () => true,
 };
 
 DateSelect.displayName = 'DateSelect';

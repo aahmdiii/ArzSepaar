@@ -159,13 +159,6 @@ const InvoiceLink: FC = () => {
 
   const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
   const [datePickerState, setDatePickerState] = useState<string[]>([]);
-  // const [datePickerState, setDatePickerState] = useState([
-  //   {
-  //     startDate: new Date(moment().startOf('month').toLocaleString()),
-  //     key: 'selection',
-  //     endDate: new Date(),
-  //   },
-  // ]);
 
   const acceptedDatePicker = () => {
     setFilterField((prevState) => ({
@@ -259,7 +252,6 @@ const InvoiceLink: FC = () => {
                 </GridContainer>
                 <GridContainer>
                   <DateSelect
-                    setShow={() => setIsDatePickerOpen(true)}
                     applySelectDatePicker={acceptedDatePicker}
                     resetSelectDatePicker={resetDatePicker}
                     setDatePicker={setDatePickerState}

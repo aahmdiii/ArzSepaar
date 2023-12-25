@@ -1,17 +1,14 @@
-import React, { FC, useEffect, useState } from 'react';
-import {
-  DateInput,
-  DatePicker,
-  FilterContainer,
-  ZionBaseCard,
-} from '@new-zion/theme-ui';
-import { useNavigate } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
+import React, {FC, useEffect, useState} from 'react';
+import {DateSelect, FilterContainer, ZionBaseCard,} from '@new-zion/theme-ui';
+import {useNavigate} from 'react-router-dom';
+import {useTranslation} from 'react-i18next';
 import TableSection from './components/TableSection';
-import { useShopContext } from '@merchant/core/context/ShopProvider';
-import { useMutation } from '@tanstack/react-query';
-import { massWithdrawal } from '../../core/service';
+import {useShopContext} from '@merchant/core/context/ShopProvider';
+import {useMutation} from '@tanstack/react-query';
+import {massWithdrawal} from '../../core/service';
 import {
+  IFilterSession,
+  IGridSection,
   IMassWithdrawal,
   IWithdrawalInfo,
 } from '@merchant/app/modules/invoice/core/model';
@@ -20,11 +17,9 @@ import Stack from '@mui/material/Stack';
 import Pagination from '@mui/material/Pagination';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import {ZionColor} from '@mui/material/styles/createPalette';
 import TextField from '@mui/material/TextField';
 import Grid from '@mui/material/Grid';
-import { IGridSection } from '@merchant/app/modules/invoice/core/model';
-import { IFilterSession } from '@merchant/app/modules/invoice/core/model';
 import moment from 'moment/moment';
 
 export const GridSection: FC<IGridSection> = ({ children }) => {
@@ -145,6 +140,7 @@ const MassPayouts: FC = () => {
       created_at__lt: '',
     });
     filterApply('', '', '');
+    setDatePickerState([]);
   };
 
   const { mutate: getMassWithdrawalForExportExcel, isLoading: isLoadingExcel } =
@@ -195,25 +191,28 @@ const MassPayouts: FC = () => {
   };
 
   const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
-  const [datePickerState, setDatePickerState] = useState([
-    {
-      startDate: new Date(moment().startOf('month').toLocaleString()),
-      key: 'selection',
-      endDate: new Date(),
-    },
-  ]);
+  const [datePickerState, setDatePickerState] = useState<string[]>([]);
 
   const acceptedDatePicker = () => {
     setShowDatePickerAllTime(false);
     setInputValues((prevState) => ({
       ...prevState,
-      created_at__gt: moment(datePickerState[0].startDate)
+      created_at__gt: moment(datePickerState[0]?.toString())
         .startOf('day')
         .format(),
-      created_at__lt: moment(datePickerState[0].endDate).endOf('day').format(),
+      created_at__lt: moment(datePickerState[1]?.toString()).endOf('day').format(),
     }));
     setIsDatePickerOpen(false);
   };
+
+  const resetDatePicker = () => {
+    setDatePickerState([]);
+    setInputValues(prevState => ({
+      ...prevState,
+      created_at__gt: '',
+      created_at__lt: ''
+    }))
+  }
 
   return (
     <Box>
@@ -274,22 +273,14 @@ const MassPayouts: FC = () => {
                 }
               />
             </GridSection>
-            <Grid item xs={3}>
-              <DateInput
-                state={datePickerState}
-                isAllTime={isShowDatePickerAllTime}
-                setShow={() => setIsDatePickerOpen(true)}
+            <GridSection>
+              <DateSelect
+                applySelectDatePicker={acceptedDatePicker}
+                resetSelectDatePicker={resetDatePicker}
+                setDatePicker={setDatePickerState}
+                datePickerVal={datePickerState}
               />
-              <DatePicker
-                isOpen={isDatePickerOpen}
-                setModalOpen={setIsDatePickerOpen}
-                state={datePickerState}
-                setState={setDatePickerState}
-                hasDateRange={true}
-                hasDatePicker={true}
-                onAccept={acceptedDatePicker}
-              />
-            </Grid>
+            </GridSection>
           </Grid>
         </FilterContainer>
         <TableSection

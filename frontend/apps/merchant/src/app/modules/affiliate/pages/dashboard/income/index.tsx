@@ -1,27 +1,21 @@
-import React, { FC, ReactNode, useEffect, useState } from 'react';
+import React, {FC, ReactNode, useEffect, useState} from 'react';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
-import {
-  FilterContainer,
-  TableList,
-  TableRowsLoader,
-  DateInput,
-  DatePicker,
-} from '@new-zion/theme-ui';
-import { useTranslation } from 'react-i18next';
+import {DateSelect, FilterContainer, TableList, TableRowsLoader,} from '@new-zion/theme-ui';
+import {useTranslation} from 'react-i18next';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import Typography from '@mui/material/Typography';
 import Pagination from '@mui/material/Pagination';
-import { incomeListHeaderTable } from '@merchant/app/modules/affiliate/pages/dashboard/core/constant';
-import { useMutation } from '@tanstack/react-query';
-import { affiliateService } from '../../../core/services';
-import { useShopContext } from '@merchant/core/context/ShopProvider';
-import { IFilterSessionIncome, IIncomes } from '../../../core/model';
+import {incomeListHeaderTable} from '@merchant/app/modules/affiliate/pages/dashboard/core/constant';
+import {useMutation} from '@tanstack/react-query';
+import {affiliateService} from '../../../core/services';
+import {useShopContext} from '@merchant/core/context/ShopProvider';
+import {IFilterSessionIncome, IIncomes} from '../../../core/model';
 import moment from 'moment';
 import Stack from '@mui/material/Stack';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import {ZionColor} from '@mui/material/styles/createPalette';
 import StyledContainer from '@merchant/app/modules/affiliate/core/styled/bottom-components';
 
 export interface IGridContainer {
@@ -145,6 +139,7 @@ const Income: FC = () => {
 
   const closeFilter = () => {
     setIsShowAllTime(true);
+    setDatePickerState([]);
     setInputValues({
       reference__icontains: '',
       email__icontains: '',
@@ -213,28 +208,31 @@ const Income: FC = () => {
     );
   };
 
-  const [datePickerState, setDatePickerState] = useState([
-    {
-      startDate: new Date(moment().startOf('month').toLocaleString()),
-      key: 'selection',
-      endDate: new Date(),
-    },
-  ]);
+  const [datePickerState, setDatePickerState] = useState<string[]>([]);
   const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
 
   const acceptedDatePicker = () => {
     setIsShowAllTime(false);
     setInputValues((prevState) => ({
       ...prevState,
-      created_at__gt: moment(datePickerState[0].startDate)
+      created_at__gt: moment(datePickerState[0].toString())
         .startOf('day')
         .format('YYYY-MM-DD'),
-      created_at__lt: moment(datePickerState[0].endDate)
+      created_at__lt: moment(datePickerState[1].toString())
         .endOf('day')
         .format('YYYY-MM-DD'),
     }));
     setIsDatePickerOpen(false);
   };
+
+  const resetDatePicker = () => {
+    setDatePickerState([]);
+    setInputValues(prevState => ({
+      ...prevState,
+      created_at__gt: '',
+      created_at__lt: ''
+    }))
+  }
 
   return (
     <Box>
@@ -283,22 +281,14 @@ const Income: FC = () => {
                   }
                 />
               </GridContainer>
-              <Grid item xs={3}>
-                <DateInput
-                  state={datePickerState}
-                  isAllTime={isShowAllTime}
-                  setShow={() => setIsDatePickerOpen(true)}
+              <GridContainer>
+                <DateSelect
+                  applySelectDatePicker={acceptedDatePicker}
+                  resetSelectDatePicker={resetDatePicker}
+                  setDatePicker={setDatePickerState}
+                  datePickerVal={datePickerState}
                 />
-                <DatePicker
-                  isOpen={isDatePickerOpen}
-                  setModalOpen={setIsDatePickerOpen}
-                  state={datePickerState}
-                  setState={setDatePickerState}
-                  hasDateRange={true}
-                  hasDatePicker={true}
-                  onAccept={acceptedDatePicker}
-                />
-              </Grid>
+              </GridContainer>
             </Grid>
           </Box>
         </FilterContainer>

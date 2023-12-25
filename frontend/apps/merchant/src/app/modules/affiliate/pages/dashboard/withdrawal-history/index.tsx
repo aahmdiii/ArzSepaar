@@ -1,37 +1,24 @@
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
-import {
-  DateInput,
-  DatePicker,
-  FilterContainer,
-  TableList,
-  TableRowsLoader,
-  ZionSelect,
-} from '@new-zion/theme-ui';
-import React, { FC, ReactNode, useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import {DateSelect, FilterContainer, TableList, TableRowsLoader, ZionSelect,} from '@new-zion/theme-ui';
+import React, {FC, ReactNode, useEffect, useState} from 'react';
+import {useTranslation} from 'react-i18next';
 import TextField from '@mui/material/TextField';
 import TableCell from '@mui/material/TableCell';
 import Pagination from '@mui/material/Pagination';
 import TableRow from '@mui/material/TableRow';
-import {
-  headerTableWithdrawalHistory,
-  headerMobileTableWithdrawalHistory,
-} from '../core/constant';
-import { useMutation } from '@tanstack/react-query';
-import { affiliateService } from '../../../core/services';
+import {headerMobileTableWithdrawalHistory, headerTableWithdrawalHistory,} from '../core/constant';
+import {useMutation} from '@tanstack/react-query';
+import {affiliateService} from '../../../core/services';
 import Stack from '@mui/material/Stack';
-import {
-  IFilterSessionWithdrawal,
-  IWithdrawalHistory,
-} from '../../../core/model';
+import {IFilterSessionWithdrawal, IWithdrawalHistory,} from '../../../core/model';
 import moment from 'moment/moment';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/material/styles';
-import { status } from '../../../core/constant';
-import { useShopContext } from '@merchant/core/context/ShopProvider';
+import {useTheme} from '@mui/material/styles';
+import {status} from '../../../core/constant';
+import {useShopContext} from '@merchant/core/context/ShopProvider';
 import Typography from '@mui/material/Typography';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import {ZionColor} from '@mui/material/styles/createPalette';
 import StyledContainer from '@merchant/app/modules/affiliate/core/styled/bottom-components';
 
 export interface IGridContainer {
@@ -159,6 +146,7 @@ const WithdrawalHistory: FC = () => {
 
   const closeFilter = () => {
     setIsShowAllTime(true);
+    setDatePickerField([]);
     setInputValues({
       reference__icontains: '',
       address__icontains: '',
@@ -229,28 +217,31 @@ const WithdrawalHistory: FC = () => {
     );
   };
 
-  const [datePickerField, setDatePickerField] = useState([
-    {
-      startDate: new Date(moment().startOf('month').toLocaleString()),
-      key: 'selection',
-      endDate: new Date(),
-    },
-  ]);
+  const [datePickerField, setDatePickerField] = useState<string[]>([]);
   const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
 
   const acceptedDatePicker = () => {
     setIsShowAllTime(false);
     setInputValues((prevState) => ({
       ...prevState,
-      created_at__gt: moment(datePickerField[0].startDate)
+      created_at__gt: moment(datePickerField[0].toString())
         .startOf('day')
         .format('YYYY-MM-DD'),
-      created_at__lt: moment(datePickerField[0].endDate)
+      created_at__lt: moment(datePickerField[1].toString())
         .endOf('day')
         .format('YYYY-MM-DD'),
     }));
     setIsDatePickerOpen(false);
   };
+
+  const resetDatePicker = () => {
+    setDatePickerField([]);
+    setInputValues(prevState => ({
+      ...prevState,
+      created_at__gt: '',
+      created_at__lt: ''
+    }))
+  }
 
   return (
     <Box>
@@ -308,22 +299,14 @@ const WithdrawalHistory: FC = () => {
                 />
               </GridContainer>
             </Grid>
-            <Grid item xs={3}>
-              <DateInput
-                state={datePickerField}
-                isAllTime={isShowAllTime}
-                setShow={() => setIsDatePickerOpen(true)}
+            <GridContainer>
+              <DateSelect
+                applySelectDatePicker={acceptedDatePicker}
+                resetSelectDatePicker={resetDatePicker}
+                setDatePicker={setDatePickerField}
+                datePickerVal={datePickerField}
               />
-              <DatePicker
-                isOpen={isDatePickerOpen}
-                setModalOpen={setIsDatePickerOpen}
-                state={datePickerField}
-                setState={setDatePickerField}
-                hasDateRange={true}
-                hasDatePicker={true}
-                onAccept={acceptedDatePicker}
-              />
-            </Grid>
+            </GridContainer>
           </Box>
         </FilterContainer>
         <TableList headerCells={dataTableLabel()}>

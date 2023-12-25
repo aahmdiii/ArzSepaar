@@ -56,23 +56,20 @@ const CurrencyStatistics: FC = () => {
     setCreatedAtLt(moment(date).format('YYYY-MM-DD'));
   }, []);
 
-  const [openModalDatePickerRange, setOpenModalDAtePrickerRange] =
-    useState(false);
-  const [datePickerField, setDatePickerField] = useState([
-    {
-      startDate: new Date(moment().startOf('month').toLocaleString()),
-      key: 'selection',
-      endDate: new Date(),
-    },
-  ]);
+  const [datePickerField, setDatePickerField] = useState<string[]>([]);
   const acceptedDatePicker = () => {
     setIsShowAllTime(false);
-    const start = moment(datePickerField[0].startDate).startOf('day').format();
+    const start = moment(datePickerField[0].toString()).startOf('day').format();
     setCreatedAtGt(start);
-    const end = moment(datePickerField[0].endDate).endOf('day').format();
+    const end = moment(datePickerField[1].toString()).endOf('day').format();
     setCreatedAtLt(end);
-    setOpenModalDAtePrickerRange(false);
   };
+
+  const resetDatePicker = () => {
+    setDatePickerField([]);
+    setCreatedAtGt('');
+    setCreatedAtGt('');
+  }
 
   return (
     <>
@@ -81,8 +78,7 @@ const CurrencyStatistics: FC = () => {
           totalAmount={total}
           setCreatedAtGt={setCreatedAtGt}
           setCreatedAtLt={setCreatedAtLt}
-          isDatePickerOpen={openModalDatePickerRange}
-          setIsDatePickerOpen={setOpenModalDAtePrickerRange}
+          resetDatePicker={resetDatePicker}
           setStateDatePicker={setDatePickerField}
           stateDatePicker={datePickerField}
           acceptDatePicker={acceptedDatePicker}

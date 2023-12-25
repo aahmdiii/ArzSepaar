@@ -1,14 +1,9 @@
-import React, { FC, ReactNode, useEffect, useState } from 'react';
-import {
-  DateInput,
-  DatePicker,
-  FilterContainer,
-  ZionSelect,
-} from '@new-zion/theme-ui';
+import React, {FC, ReactNode, useEffect, useState} from 'react';
+import {DateSelect, FilterContainer, ZionSelect,} from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
-import { useTranslation } from 'react-i18next';
+import {useTranslation} from 'react-i18next';
 import {
   feePaidByUser,
   paymentsTransactionsFixedRate,
@@ -21,13 +16,13 @@ import {
   IOptionItemSelectBox,
   IPaymentTable,
 } from '@merchant/app/modules/transactions/core/model';
-import { useMutation } from '@tanstack/react-query';
-import { transactions } from '@merchant/app/modules/transactions/core/services';
+import {useMutation} from '@tanstack/react-query';
+import {transactions} from '@merchant/app/modules/transactions/core/services';
 import Pagination from '@mui/material/Pagination';
-import { useShopContext } from '@merchant/core/context/ShopProvider';
+import {useShopContext} from '@merchant/core/context/ShopProvider';
 import Typography from '@mui/material/Typography';
-import { ZionColor } from '@mui/material/styles/createPalette';
-import { IGridSection } from '@merchant/app/modules/invoice/core/model';
+import {ZionColor} from '@mui/material/styles/createPalette';
+import {IGridSection} from '@merchant/app/modules/invoice/core/model';
 import moment from 'moment';
 import StyledContainer from '@merchant/app/modules/transactions/core/styled/bottom-components';
 
@@ -63,13 +58,7 @@ const Payments: FC = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [isShowAllTime, setIsShowAllTime] = useState(true);
   const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
-  const [datePickerState, setDatePickerState] = useState([
-    {
-      startDate: new Date(moment().startOf('month').toLocaleString()),
-      key: 'selection',
-      endDate: new Date(),
-    },
-  ]);
+  const [datePickerState, setDatePickerState] = useState<string[]>([]);
   const {
     mutate: getTransactions,
     isLoading: loadingData,
@@ -104,6 +93,7 @@ const Payments: FC = () => {
   };
 
   const clearFilter = () => {
+    setDatePickerState([]);
     setIsShowAllTime(true)
     setIsShowAllTime(true)
     setFieldInput({
@@ -213,16 +203,25 @@ const Payments: FC = () => {
     setFieldInput((prevState) => ({
       ...prevState,
       created_at__gt: moment
-      (datePickerState[0].startDate)
+      (datePickerState[0].toString())
         .startOf('day')
         .format(),
       created_at__lt: moment
-      (datePickerState[0].endDate)
+      (datePickerState[1].toString())
         .endOf('day')
         .format(),
     }));
     setIsDatePickerOpen(false);
   };
+
+  const resetDatePicker = () => {
+    setDatePickerState([]);
+    setFieldInput(prevState => ({
+      ...prevState,
+      created_at__gt: '',
+      created_at__lt: ''
+    }))
+  }
 
   return (
     <Box>
@@ -328,22 +327,14 @@ const Payments: FC = () => {
                 }
               />
             </GridSection>
-            <Grid item xs={3}>
-              <DateInput
-                state={datePickerState}
-                isAllTime={isShowAllTime}
-                setShow={() => setIsDatePickerOpen(true)}
+            <GridSection>
+              <DateSelect
+                applySelectDatePicker={acceptedDatePicker}
+                resetSelectDatePicker={resetDatePicker}
+                setDatePicker={setDatePickerState}
+                datePickerVal={datePickerState}
               />
-              <DatePicker
-                isOpen={isDatePickerOpen}
-                setModalOpen={setIsDatePickerOpen}
-                state={datePickerState}
-                setState={setDatePickerState}
-                hasDateRange={true}
-                hasDatePicker={true}
-                onAccept={acceptedDatePicker}
-              />
-            </Grid>
+            </GridSection>
           </Grid>
         </FilterContainer>
         <TablePayments

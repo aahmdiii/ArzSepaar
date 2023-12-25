@@ -1,15 +1,14 @@
-import React, { FC, useEffect, useState } from 'react';
+import React, {FC, useState} from 'react';
 import Box from '@mui/material/Box';
-import TextField from '@mui/material/TextField';
 import FilterDateCard from '../component/FilterDateCard';
 import ChartTypeTab from '../component/ChartTypeTab';
 import Typography from '@mui/material/Typography';
-import { useTranslation } from 'react-i18next';
-import { useLocation } from 'react-router-dom';
+import {useTranslation} from 'react-i18next';
+import {useLocation} from 'react-router-dom';
 import moment from 'moment/moment';
-import { ZionColor } from '@mui/material/styles/createPalette';
-import Grid from '@mui/material/Grid';
-import { DateInput, DatePicker } from '@new-zion/theme-ui';
+import {ZionColor} from '@mui/material/styles/createPalette';
+import {DateInput, DatePicker, DateSelect} from '@new-zion/theme-ui';
+import datePicker from '../../../../../../../../libs/theme/ui/src/lib/date-picker';
 
 export type StateType = {
   color?: string;
@@ -20,13 +19,12 @@ export type StateType = {
 
 export interface IFilterTab {
   totalAmount?: string | number;
+  resetDatePicker: () => void;
   setCreatedAtGt: (e: string) => void;
   setCreatedAtLt: (e: string) => void;
   setTypeUnit: (e: string) => void;
-  isDatePickerOpen: boolean;
-  setIsDatePickerOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  stateDatePicker: StateType[];
-  setStateDatePicker: React.Dispatch<React.SetStateAction<StateType[]>>;
+  stateDatePicker: string[];
+  setStateDatePicker: React.Dispatch<React.SetStateAction<string[]>>;
   acceptDatePicker: () => void;
   isShowAllTime: boolean;
   setIsShowAllTime: (event: boolean) => void;
@@ -37,8 +35,7 @@ const FilterTab: FC<IFilterTab> = ({
   setTypeUnit,
   setCreatedAtLt,
   setCreatedAtGt,
-  setIsDatePickerOpen,
-  isDatePickerOpen,
+  resetDatePicker,
   stateDatePicker,
   setStateDatePicker,
   acceptDatePicker,
@@ -92,19 +89,11 @@ const FilterTab: FC<IFilterTab> = ({
       >
         <Box display="flex" gap="5px" flexWrap="wrap" marginBottom="10px">
           <Box>
-            <DateInput
-              state={stateDatePicker}
-              isAllTime={isShowAllTime}
-              setShow={() => setIsDatePickerOpen(true)}
-            />
-            <DatePicker
-              isOpen={isDatePickerOpen}
-              setModalOpen={setIsDatePickerOpen}
-              state={stateDatePicker}
-              setState={setStateDatePicker}
-              hasDateRange={false}
-              hasDatePicker={true}
-              onAccept={acceptDatePicker}
+            <DateSelect
+              applySelectDatePicker={acceptDatePicker}
+              resetSelectDatePicker={resetDatePicker}
+              setDatePicker={setStateDatePicker}
+              datePickerVal={stateDatePicker}
             />
           </Box>
           <FilterDateCard
