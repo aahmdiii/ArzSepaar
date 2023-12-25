@@ -31,7 +31,7 @@ export const HeaderPage: FC<IHeaderPage> = ({ balance }) => {
             <Typography variant="xLarge">
               {balance ? (
                 <>
-                  {balance} <Typography variant="xLargeMedium">$</Typography>
+                  {Number(balance).toFixed(6).replace(/\d(?=(\d{3})+\.)/g, '$&,')} <Typography variant="xLargeMedium">$</Typography>
                 </>
               ) : (
                 <Skeleton variant="rectangular" width={150} animation="wave" />
