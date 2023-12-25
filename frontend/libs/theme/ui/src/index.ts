@@ -27,6 +27,7 @@ import DateInput from './lib/date-input';
 import DatePicker from './lib/date-picker';
 import colors from './config/variable/colors';
 import OTP from './lib/otp';
+import DateSelect from './lib/date-select';
 
 export {
   MuiTheme,
@@ -56,6 +57,7 @@ export {
   currencyInfo,
   DateInput,
   DatePicker,
+  DateSelect,
   colors,
-  OTP
+  OTP,
 };

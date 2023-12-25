@@ -1,16 +1,16 @@
-import React, { FC, ReactNode, useEffect, useState } from 'react';
+import React, {FC, ReactNode, useEffect, useState} from 'react';
 import Box from '@mui/material/Box';
 import {
   DateInput,
-  DatePicker,
+  DatePicker, DateSelect,
   FilterContainer,
   ZionBaseCard,
 } from '@new-zion/theme-ui';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
-import { useNavigate } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
-import { invoiceLink } from './core/service';
+import {useNavigate} from 'react-router-dom';
+import {useTranslation} from 'react-i18next';
+import {invoiceLink} from './core/service';
 import Pagination from '@mui/material/Pagination';
 import {
   IInvoiceListDto,
@@ -21,25 +21,25 @@ import TableInvoiceLink from './core/component/TableInvoiceLink';
 import { useMutation } from '@tanstack/react-query';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
 import Typography from '@mui/material/Typography';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import {ZionColor} from '@mui/material/styles/createPalette';
 import moment from 'moment';
 
 export interface IGridContainer {
   children: ReactNode;
 }
 
-export const GridContainer: FC<IGridContainer> = ({ children }) => {
+export const GridContainer: FC<IGridContainer> = ({children}) => {
   return (
-    <Grid item xs={12} sm={12} md={6} lg={6} xl={4}>
+    <Grid item xs={12} sm={12} md={12} lg={6} xl={4}>
       {children}
     </Grid>
   );
 };
 
 const InvoiceLink: FC = () => {
-  const { currentShop } = useShopContext();
+  const {currentShop} = useShopContext();
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const {t} = useTranslation();
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [filterField, setFilterField] = useState({
     reference__icontains: '',
@@ -65,7 +65,6 @@ const InvoiceLink: FC = () => {
   });
   const [invoiceList, setInvoiceList] = useState<IInvoiceListDto[]>([]);
   const [pagePaginationCurrent, setPagePaginationCurrent] = useState(1);
-  const [isShowDatePicker, setShowDatePicker] = useState(true);
 
   const {
     mutate: getInvoiceLink,
@@ -73,9 +72,9 @@ const InvoiceLink: FC = () => {
     data,
   } = useMutation(invoiceLink.useGetInvoiceLinkList);
 
-  const { mutate: getInvoiceLinkForExportExcel, isLoading: isLoadingExcel } =
+  const {mutate: getInvoiceLinkForExportExcel, isLoading: isLoadingExcel} =
     useMutation(invoiceLink.useGetInvoiceLinkList);
-  const { mutate: getInvoiceLinkForExportPdf, isLoading: isLoadingPdf } =
+  const {mutate: getInvoiceLinkForExportPdf, isLoading: isLoadingPdf} =
     useMutation(invoiceLink.useGetInvoiceLinkList);
   // -----------------------------methods------------------------------------
   const fillDataForInvoiceTable = (data: IResponse, count: number) => {
@@ -89,15 +88,14 @@ const InvoiceLink: FC = () => {
 
   const getInvoiceLinkInformation = (filterParams: object | undefined) => {
     getInvoiceLink(
-      { id: currentShop?.id, params: filterParams },
+      {id: currentShop?.id, params: filterParams},
       {
-        onSuccess: ({ data }) => fillDataForInvoiceTable(data, data.count),
+        onSuccess: ({data}) => fillDataForInvoiceTable(data, data.count),
       }
     );
   };
 
   const clearFilter = () => {
-    setShowDatePicker(true);
     setFilterField({
       reference__icontains: '',
       order_id__icontains: '',
@@ -107,6 +105,7 @@ const InvoiceLink: FC = () => {
       limit: 10,
     });
     setPagePaginationCurrent(1);
+    setDatePickerState([]);
     getInvoiceLinkInformation(undefined);
   };
 
@@ -159,25 +158,33 @@ const InvoiceLink: FC = () => {
   };
 
   const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
-  const [datePickerState, setDatePickerState] = useState([
-    {
-      startDate: new Date(moment().startOf('month').toLocaleString()),
-      key: 'selection',
-      endDate: new Date(),
-    },
-  ]);
+  const [datePickerState, setDatePickerState] = useState<string[]>([]);
+  // const [datePickerState, setDatePickerState] = useState([
+  //   {
+  //     startDate: new Date(moment().startOf('month').toLocaleString()),
+  //     key: 'selection',
+  //     endDate: new Date(),
+  //   },
+  // ]);
 
   const acceptedDatePicker = () => {
-    setShowDatePicker(false);
     setFilterField((prevState) => ({
       ...prevState,
-      created_at__gt: moment(datePickerState[0].startDate)
+      created_at__gt: moment(datePickerState[0]?.toString())
         .startOf('day')
         .format(),
-      created_at__lt: moment(datePickerState[0].endDate).endOf('day').format(),
+      created_at__lt: moment(datePickerState[1]?.toString()).endOf('day').format(),
     }));
-    setIsDatePickerOpen(false);
   };
+
+  const resetDatePicker = () => {
+    setDatePickerState([]);
+    setFilterField(prevState => ({
+      ...prevState,
+      created_at__gt: '',
+      created_at__lt: ''
+    }))
+  }
 
   return (
     <>
@@ -250,22 +257,15 @@ const InvoiceLink: FC = () => {
                     }
                   />
                 </GridContainer>
-                <Grid item xs={3}>
-                  <DateInput
-                    state={datePickerState}
-                    isAllTime={isShowDatePicker}
+                <GridContainer>
+                  <DateSelect
                     setShow={() => setIsDatePickerOpen(true)}
+                    applySelectDatePicker={acceptedDatePicker}
+                    resetSelectDatePicker={resetDatePicker}
+                    setDatePicker={setDatePickerState}
+                    datePickerVal={datePickerState}
                   />
-                  <DatePicker
-                    isOpen={isDatePickerOpen}
-                    setModalOpen={setIsDatePickerOpen}
-                    state={datePickerState}
-                    setState={setDatePickerState}
-                    hasDateRange={true}
-                    hasDatePicker={true}
-                    onAccept={acceptedDatePicker}
-                  />
-                </Grid>
+                </GridContainer>
               </Grid>
             </Box>
           </FilterContainer>

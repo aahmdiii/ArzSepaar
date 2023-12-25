@@ -1,4 +1,4 @@
-import React, { FC, useEffect, useState } from 'react';
+import React, {FC, useEffect, useState} from 'react';
 // import 'react-date-range/dist/styles.css';
 // import 'react-date-range/dist/theme/default.css';
 // import { DateRange, DefinedRange } from 'react-date-range';
@@ -6,22 +6,23 @@ import OutlinedInput from '@mui/material/OutlinedInput';
 import Button from '@mui/material/Button';
 import Box from '@mui/material/Box';
 import ZionModal from '../modal';
-import { IDatePicker, StateType } from './model';
-import { InputsContainer } from './styled';
+import {IDatePicker, StateType} from './model';
+import {InputsContainer} from './styled';
 import './style.css';
+
 const DatePicker: FC<IDatePicker> = ({
-  isOpen,
-  setModalOpen,
-  onCloseModal,
-  maxWidth,
-  minWidth,
-  state,
-  setState,
-  onAccept,
-  hasDateRange,
-  hasDatePicker,
-  setDatePickerMode,
-}) => {
+                                       isOpen,
+                                       setModalOpen,
+                                       onCloseModal,
+                                       maxWidth,
+                                       minWidth,
+                                       state,
+                                       setState,
+                                       onAccept,
+                                       hasDateRange,
+                                       hasDatePicker,
+                                       setDatePickerMode,
+                                     }) => {
   const [dateStyle, setDateStyle] = useState(hasDateRange);
   useEffect(() => {
     if (!hasDatePicker)
@@ -96,7 +97,7 @@ const DatePicker: FC<IDatePicker> = ({
       minWidth={minWidth}
     >
       <Box>
-        <Ranger />
+        <Ranger/>
         {dateStyle && hasDateRange ? (
           <Box width="100%">
             {/*<DefinedRange*/}
