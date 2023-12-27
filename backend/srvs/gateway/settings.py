@@ -28,6 +28,8 @@ ALLOWED_HOSTS = [
     *ALLOWED_HOSTS_LIST,
 ]
 
+# security
+
 # CSRF
 DISABLE_CSRF = env.bool("DISABLE_CSRF", default=False)
 CSRF_COOKIE_DOMAIN = env.str("CSRF_COOKIE_DOMAIN", default="localhost")
@@ -46,45 +48,59 @@ if DISABLE_CORS:
 else:
     CORS_ALLOWED_ORIGINS = CSRF_TRUSTED_ORIGINS
 
-# security
 # X-Content-Type-Options
-SECURE_CONTENT_TYPE_NOSNIFF = True
+DISABLE_CONTENT_TYPES = env.bool("DISABLE_CONTENT_TYPES", default=False)
+SECURE_CONTENT_TYPE_NOSNIFF = not DISABLE_CONTENT_TYPES
+
 # Strict Transport Security
-SECURE_HSTS_INCLUDE_SUBDOMAINS = True
-SECURE_HSTS_SECONDS = 60 * 60 * 24 * 30  # one month
+DISABLE_HSTS = env.bool("DISABLE_HSTS", default=False)
+if not DISABLE_HSTS:
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SECURE_HSTS_SECONDS = 60 * 60 * 24 * 30  # one month
+
 # Content Security Policy
-CSP_ORIGINS_LIST = tuple(env.list("CSP_ORIGINS", default=[]))
-CSP_TRUSTED_ORIGINS = CSP_ORIGINS_LIST + tuple(CSRF_TRUSTED_ORIGINS)
-CSP_DEFAULT_SRC = ("'self'", *CSP_TRUSTED_ORIGINS)
-CSP_CONFIG = (*CSP_DEFAULT_SRC, "'unsafe-inline'")
-CSP_STYLE_SRC = (*CSP_CONFIG,)
-CSP_SCRIPT_SRC = (*CSP_CONFIG,)
-CSP_FRAME_SRC = (*CSP_CONFIG,)
-CSP_FONT_SRC = (*CSP_CONFIG,)
-CSP_IMG_SRC = (*CSP_CONFIG,)
+DISABLE_CSP = env.bool("DISABLE_CSP", default=False)
+if not DISABLE_CSP:
+    CSP_ORIGINS_LIST = tuple(env.list("CSP_ORIGINS", default=[]))
+    CSP_TRUSTED_ORIGINS = CSP_ORIGINS_LIST + tuple(CSRF_TRUSTED_ORIGINS)
+    CSP_DEFAULT_SRC = ("'self'", *CSP_TRUSTED_ORIGINS)
+    CSP_CONFIG = (*CSP_DEFAULT_SRC, "'unsafe-inline'")
+    CSP_STYLE_SRC = (*CSP_CONFIG,)
+    CSP_SCRIPT_SRC = (*CSP_CONFIG,)
+    CSP_FRAME_SRC = (*CSP_CONFIG,)
+    CSP_FONT_SRC = (*CSP_CONFIG,)
+    CSP_IMG_SRC = (*CSP_CONFIG,)
+
 # Clickjacking
-X_FRAME_OPTIONS = "SAMEORIGIN"
+DISABLE_FRAME = env.bool("DISABLE_FRAME", default=False)
+if not DISABLE_FRAME:
+    X_FRAME_OPTIONS = "DENY"
+
 # Referrer Policy
-SECURE_REFERRER_POLICY = "same-origin"
+DISABLE_REFERRER = env.bool("DISABLE_REFERRER", default=False)
+SECURE_REFERRER_POLICY = None if DISABLE_REFERRER else "same-origin"
+
 # Permissions Policy
-PERMISSIONS_POLICY = {
-    "accelerometer": [],
-    "ambient-light-sensor": [],
-    "autoplay": [],
-    "camera": [],
-    "display-capture": [],
-    "document-domain": [],
-    "encrypted-media": [],
-    "fullscreen": [],
-    "geolocation": [],
-    "gyroscope": [],
-    "interest-cohort": [],
-    "magnetometer": [],
-    "microphone": [],
-    "midi": [],
-    "payment": [],
-    "usb": [],
-}
+DISABLE_PERMISSION = env.bool("DISABLE_PERMISSION", default=False)
+if not DISABLE_PERMISSION:
+    PERMISSIONS_POLICY = {
+        "accelerometer": [],
+        "ambient-light-sensor": [],
+        "autoplay": [],
+        "camera": [],
+        "display-capture": [],
+        "document-domain": [],
+        "encrypted-media": [],
+        "fullscreen": [],
+        "geolocation": [],
+        "gyroscope": [],
+        "interest-cohort": [],
+        "magnetometer": [],
+        "microphone": [],
+        "midi": [],
+        "payment": [],
+        "usb": [],
+    }
 
 # Health check
 HEALTH_CHECK = {
@@ -126,20 +142,24 @@ INSTALLED_APPS = [
     "allauth_2fa",
     "phonenumber_field",
 ]
+
 MIDDLEWARE = [
-    "csp.middleware.CSPMiddleware",
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
-    "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "django_permissions_policy.PermissionsPolicyMiddleware",
     "django_otp.middleware.OTPMiddleware",
     "allauth.account.middleware.AccountMiddleware",
     "allauth_2fa.middleware.AllauthTwoFactorMiddleware",
 ]
+if not DISABLE_CSP:
+    MIDDLEWARE += ["csp.middleware.CSPMiddleware"]
+if not DISABLE_FRAME:
+    MIDDLEWARE += ["django.middleware.clickjacking.XFrameOptionsMiddleware"]
+
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
