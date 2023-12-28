@@ -86,8 +86,8 @@ export interface IFilter {
   totalCount: number;
   closeFilter: () => void;
   owner: string | null;
-  setShowDatePicker: (value: boolean) => void;
-  isShowDatePicker: boolean;
+  datePickerState: any;
+  setDatePickerState:(values: string[]) => void;
 }
 
 export interface ICurrenciesData {

@@ -39,6 +39,15 @@ export interface IFilterSession {
   dateJoinedLt?: string;
 }
 
+export interface IInputValue {
+  first_name__icontains: string;
+  last_name__icontains: string;
+  email__icontains: string;
+  status: string;
+  date_joined__gt: string;
+  date_joined__lt: string;
+}
+
 export interface IFilter {
   setInputValues: (values: {
     first_name__icontains: string;
@@ -48,18 +57,11 @@ export interface IFilter {
     date_joined__lt: string;
     status: string;
   }) => void;
-  inputValues: {
-    first_name__icontains: string;
-    last_name__icontains: string;
-    email__icontains: string;
-    status: string;
-    date_joined__gt: string;
-    date_joined__lt: string;
-  };
+  inputValues: IInputValue;
   apply: () => void;
   isLoading: boolean;
   totalCount: number;
   closeFilter: () => void;
-  setShowDatePicker: (value: boolean) => void;
-  isShowDatePicker: boolean;
+  datePickerState: any;
+  setDatePickerState:(values: string[]) => void;
 }

@@ -132,8 +132,8 @@ export interface IFilterConversion {
   isLoading: boolean;
   totalCount: number;
   closeFilter: () => void;
-  setShowDatePicker: (value: boolean) => void;
-  isShowDatePicker: boolean;
+  datePickerState: any;
+  setDatePickerState:(values: string[]) => void;
 }
 
 export interface IFilterPayment {
@@ -163,8 +163,8 @@ export interface IFilterPayment {
   isLoading: boolean;
   totalCount: number;
   closeFilter: () => void;
-  setShowDatePicker: (value: boolean) => void;
-  isShowDatePicker: boolean;
+  datePickerState: any;
+  setDatePickerState:(values: string[]) => void;
 }
 
 export interface IFilterWithdrawal {
@@ -188,6 +188,6 @@ export interface IFilterWithdrawal {
   isLoading: boolean;
   totalCount: number;
   closeFilter: () => void;
-  setShowDatePicker: (value: boolean) => void;
-  isShowDatePicker: boolean;
+  datePickerState: any;
+  setDatePickerState:(values: string[]) => void;
 }

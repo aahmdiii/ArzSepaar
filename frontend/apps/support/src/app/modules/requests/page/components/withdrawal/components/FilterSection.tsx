@@ -1,7 +1,7 @@
 import React, { FC, useState } from 'react';
 import {
   DateInput,
-  DatePicker,
+  DatePicker, DateSelect,
   FilterContainer,
   ZionSelect,
 } from '@new-zion/theme-ui';
@@ -26,32 +26,30 @@ const FilterSection: FC<IFilterWithdrawal> = ({
   isLoading,
   totalCount,
   apply,
-  setShowDatePicker,
-  isShowDatePicker,
+  datePickerState,
+  setDatePickerState
 }) => {
   const handleInputChange = (field: string, value: string | number) => {
     setInputValues({ ...inputValues, [field]: value });
   };
 
-  const [datePickerState, setDatePickerState] = useState([
-    {
-      startDate: new Date(moment().startOf('month').toLocaleString()),
-      key: 'selection',
-      endDate: new Date(),
-    },
-  ]);
-  const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
-
   const acceptedDatePicker = () => {
-    setShowDatePicker(false);
     setInputValues({
       ...inputValues,
-      created_at__gt: moment(datePickerState[0].startDate)
+      created_at__gt: moment(datePickerState[0]?.toString())
         .startOf('day')
         .format(),
-      created_at__lt: moment(datePickerState[0].endDate).endOf('day').format(),
+      created_at__lt: moment(datePickerState[1]?.toString()).endOf('day').format(),
     });
-    setIsDatePickerOpen(false);
+  };
+
+  const resetDatePicker = () => {
+    setDatePickerState([]);
+    setInputValues({
+      ...inputValues,
+      created_at__gt: '',
+      created_at__lt: '',
+    });
   };
   return (
     <FilterContainer
@@ -94,20 +92,12 @@ const FilterSection: FC<IFilterWithdrawal> = ({
             callback={(e) => handleInputChange('type', e)}
           />
         </GridSection>
-        <Grid item xs={3}>
-          <DateInput
-            state={datePickerState}
-            isAllTime={isShowDatePicker}
-            setShow={() => setIsDatePickerOpen(true)}
-          />
-          <DatePicker
-            isOpen={isDatePickerOpen}
-            setModalOpen={setIsDatePickerOpen}
-            state={datePickerState}
-            setState={setDatePickerState}
-            hasDateRange={true}
-            hasDatePicker={true}
-            onAccept={acceptedDatePicker}
+        <Grid xs={12} xl={4.5}>
+          <DateSelect
+            applySelectDatePicker={acceptedDatePicker}
+            resetSelectDatePicker={resetDatePicker}
+            setDatePicker={setDatePickerState}
+            datePickerVal={datePickerState}
           />
         </Grid>
       </Grid>

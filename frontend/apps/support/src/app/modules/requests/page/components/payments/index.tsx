@@ -174,10 +174,10 @@ const Payments = () => {
       created_at__gt: value.created_at__gt,
     });
   };
-  const [isShowDatePicker, setShowDatePicker] = useState(true);
+  const [datePickerState, setDatePickerState] = useState<string[]>([]);
 
   const closeFilter = () => {
-    setShowDatePicker(true);
+    setDatePickerState([]);
     setInputValues({
       fee_paid_by_user: '',
       fixed_rate: '',
@@ -215,8 +215,8 @@ const Payments = () => {
             closeFilter();
           }}
           totalCount={totalCount}
-          setShowDatePicker={setShowDatePicker}
-          isShowDatePicker={isShowDatePicker}
+          setDatePickerState={setDatePickerState}
+          datePickerState={datePickerState}
         />
         <TableSection listPayment={paymentsData} />
         {data?.data.count === 0 && !loading && (

@@ -5,31 +5,24 @@ import {DateInputType} from './model';
 import ArrowBottom from '@new-zion/assets/svg/arrow-bottom.svg';
 import SvgIcon from '@mui/material/SvgIcon';
 import Box from '@mui/material/Box';
-import {Calendar} from "react-multi-date-picker"
+import {Calendar} from 'react-multi-date-picker'
 import Button from '@mui/material/Button';
 import Popover from '@mui/material/Popover';
-import "react-multi-date-picker/styles/colors/green.css"
+import 'react-multi-date-picker/styles/colors/green.css'
 import Divider from '@mui/material/Divider';
 import {ZionColor} from '@mui/material/styles/createPalette';
 import FormControl from '@mui/material/FormControl';
-import {InputLabel} from '@mui/material';
+import InputLabel from '@mui/material/InputLabel';
 import CalendarGreen from '@new-zion/assets/svg/calendar-green.svg'
-import Typography from '@mui/material/Typography';
 
-const ArrowIcon = (props: object) => (
-  <SvgIcon {...props}>
-    <ArrowBottom/>
-  </SvgIcon>
-);
-
-const weekDays = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"]
+const weekDays = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA']
 
 const DateSelect: FC<DateInputType> = ({
-                                         applySelectDatePicker,
-                                         resetSelectDatePicker,
-                                         setDatePicker,
-                                         datePickerVal
-                                       }) => {
+  applySelectDatePicker,
+  resetSelectDatePicker,
+  setDatePicker,
+  datePickerVal
+}) => {
   const [openPopup, setOpenPopup] = React.useState<HTMLButtonElement | null>(null);
   const openPopupAction = (event: React.MouseEvent<HTMLButtonElement>) => {
     setOpenPopup(event.currentTarget);

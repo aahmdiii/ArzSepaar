@@ -27,8 +27,8 @@ export interface IFilter {
   isLoading: boolean;
   totalCount: number;
   closeFilter: () => void;
-  setShowDatePicker: (value: boolean) => void;
-  isShowDatePicker: boolean;
+  datePickerState: any;
+  setDatePickerState:(values: string[]) => void;
 }
 
 export interface IFilterSession {

@@ -130,10 +130,10 @@ const Sessions = () => {
     filterApply('', user, '', '');
   }, [user]);
 
-  const [isShowDatePicker, setShowDatePicker] = useState(true);
+  const [datePickerState, setDatePickerState] = useState<string[]>([]);
 
   const closeFilter = () => {
-    setShowDatePicker(true);
+    setDatePickerState([]);
     setInputValues({
       ip_address__icontains: '',
       user: '',
@@ -161,8 +161,8 @@ const Sessions = () => {
             closeFilter();
           }}
           totalCount={totalCount}
-          setShowDatePicker={setShowDatePicker}
-          isShowDatePicker={isShowDatePicker}
+          setDatePickerState={setDatePickerState}
+          datePickerState={datePickerState}
         />
         <TableSection listSession={sessionData} />
         {data?.data.count === 0 && !loading && (

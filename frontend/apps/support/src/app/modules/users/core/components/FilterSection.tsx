@@ -1,17 +1,16 @@
-import React, { FC, useState } from 'react';
+import React, {FC} from 'react';
 import {
-  DateInput,
-  DatePicker,
+  DateSelect,
   FilterContainer,
   ZionSelect,
 } from '@new-zion/theme-ui';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
-import { IFilter, IGridSection } from '../model';
-import { status } from '../constant';
+import {IFilter, IGridSection} from '../model';
+import {status} from '../constant';
 import moment from 'moment/moment';
 
-export const GridSection: FC<IGridSection> = ({ children }) => {
+export const GridSection: FC<IGridSection> = ({children}) => {
   return (
     <Grid item xs={12} xl={3.5}>
       {children}
@@ -26,32 +25,30 @@ const FilterSection: FC<IFilter> = ({
   isLoading,
   closeFilter,
   totalCount,
-  setShowDatePicker,
-  isShowDatePicker,
+  datePickerState,
+  setDatePickerState
 }) => {
   const handleInputChange = (field: string, value: string | number) => {
-    setInputValues({ ...inputValues, [field]: value });
+    setInputValues({...inputValues, [field]: value});
   };
 
-  const [datePickerState, setDatePickerState] = useState([
-    {
-      startDate: new Date(moment().startOf('month').toLocaleString()),
-      key: 'selection',
-      endDate: new Date(),
-    },
-  ]);
-  const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
-
   const acceptedDatePicker = () => {
-    setShowDatePicker(false);
     setInputValues({
       ...inputValues,
-      date_joined__gt: moment(datePickerState[0].startDate)
+      date_joined__gt: moment(datePickerState[0]?.toString())
         .startOf('day')
         .format(),
-      date_joined__lt: moment(datePickerState[0].endDate).endOf('day').format(),
+      date_joined__lt: moment(datePickerState[1]?.toString()).endOf('day').format(),
     });
-    setIsDatePickerOpen(false);
+  };
+
+  const resetDatePicker = () => {
+    setDatePickerState([]);
+    setInputValues({
+      ...inputValues,
+      date_joined__gt: '',
+      date_joined__lt: '',
+    });
   };
   return (
     <FilterContainer
@@ -96,20 +93,12 @@ const FilterSection: FC<IFilter> = ({
             callback={(e) => handleInputChange('status', e)}
           />
         </GridSection>
-        <Grid item xs={3}>
-          <DateInput
-            state={datePickerState}
-            isAllTime={isShowDatePicker}
-            setShow={() => setIsDatePickerOpen(true)}
-          />
-          <DatePicker
-            isOpen={isDatePickerOpen}
-            setModalOpen={setIsDatePickerOpen}
-            state={datePickerState}
-            setState={setDatePickerState}
-            hasDateRange={true}
-            hasDatePicker={true}
-            onAccept={acceptedDatePicker}
+        <Grid xs={12} xl={4.5}>
+          <DateSelect
+            applySelectDatePicker={acceptedDatePicker}
+            resetSelectDatePicker={resetDatePicker}
+            setDatePicker={setDatePickerState}
+            datePickerVal={datePickerState}
           />
         </Grid>
       </Grid>

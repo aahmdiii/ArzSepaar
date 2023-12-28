@@ -140,10 +140,10 @@ const Transactions = () => {
       created_at__gt: value.created_at__gt,
     });
   };
-  const [isShowDatePicker, setShowDatePicker] = useState(true);
+  const [datePickerState, setDatePickerState] = useState<string[]>([]);
 
   const closeFilter = () => {
-    setShowDatePicker(true);
+    setDatePickerState([]);
     setInputValues({
       transaction_hash: '',
       type: '',
@@ -173,8 +173,8 @@ const Transactions = () => {
             closeFilter();
           }}
           totalCount={totalCount}
-          setShowDatePicker={setShowDatePicker}
-          isShowDatePicker={isShowDatePicker}
+          setDatePickerState={setDatePickerState}
+          datePickerState={datePickerState}
         />
         <TableSection list={transactionData} />
         {data?.data.count === 0 && !loading && (
