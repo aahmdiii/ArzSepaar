@@ -946,8 +946,8 @@ class Shop(BaseAbstractModel):
         through="ShopCurrency",
     )
     commission_rate: DecimalField[Decimal] = DecimalField(
-        max_digits=3,
-        decimal_places=2,
+        max_digits=5,
+        decimal_places=4,
         default=0.01,
     )
     auto_convert_currency: ForeignKey[Currency] = ForeignKey(
