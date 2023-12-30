@@ -2002,6 +2002,11 @@ class TransactionRequest(BaseAbstractModel):
         null=True,
         blank=True,
     )
+    extra_fee: DecimalField[Decimal] = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+        default=0,
+    )
     fee: DecimalField[Decimal] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
@@ -2064,7 +2069,7 @@ class TransactionRequest(BaseAbstractModel):
     @property
     def standard_fee(self: Self) -> float:
         standard_fee = self.standardize_crypto(
-            self.fee,
+            self.fee + self.extra_fee,
         )
         deposit_count = 1
         if self.pk:
@@ -2270,12 +2275,6 @@ class Payment(TransactionRequest):
         choices=Status.choices,
         default=Status.PENDING,
         db_index=True,
-    )
-    extra_fee: DecimalField[Decimal] = DecimalField(
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=CRYPTO_DECIMAL_PLACES,
-        null=True,
-        blank=True,
     )
 
     objects = PaymentManager()
@@ -2933,7 +2932,7 @@ class Payment(TransactionRequest):
             )
             if (
                 internal_transaction_total_amount == 0
-                or (deposits_total_amount - (self.fee + self.commission))
+                or (deposits_total_amount - (self.fee + self.extra_fee + self.commission))
                 > internal_transaction_total_amount
             ):
                 fee = self.fee
