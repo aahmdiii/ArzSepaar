@@ -21,8 +21,9 @@ import Stack from '@mui/material/Stack';
 import { level } from '../../../core/constant';
 import { IFilterSession } from '../../../core/model';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
-import { ZionColor } from '@mui/material/styles/createPalette';
 import StyledContainer from '@merchant/app/modules/affiliate/core/styled/bottom-components';
+import baggage from '@new-zion/assets/png/baggage.png';
+import NotFoundData from '@merchant/app/modules/affiliate/core/components/NotFoundData';
 
 export interface IGridContainer {
   children: ReactNode;
@@ -250,14 +251,7 @@ const ReferralTable: FC = () => {
           )}
         </TableList>
         {data?.data.count === 0 && !loading && (
-          <Box textAlign="left" padding="0 0 20px 20px">
-            <Typography
-              variant="xMedium"
-              color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
-            >
-              {t('global.NoDataYet')}
-            </Typography>
-          </Box>
+          <NotFoundData img={baggage} />
         )}
       </StyledContainer>
       {data?.data.count > 0 && !loading && (

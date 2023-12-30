@@ -32,7 +32,7 @@ const TopSummary: FC<IStatsData> = ({ statsData, isLoading }) => {
   }, []);
   const linkButton = (
     <Button
-      sx={{ display: 'flex', alignItems: 'center', textTransform: 'lowercase' }}
+      sx={{ display: 'flex', alignItems: 'center', textTransform: 'lowercase', whiteSpace: 'nowrap' }}
       onClick={() =>
         copyToClipboard(
           `${import.meta.env.VITE_AUTH}ref/${statsData?.referral_link}/`
@@ -44,7 +44,7 @@ const TopSummary: FC<IStatsData> = ({ statsData, isLoading }) => {
         color={(theme) => (theme.palette.primary as ZionColor)['contrastText']}
         variant="smallSemiBold"
       >
-        {`https:...zion.ae/ref/${statsData?.referral_link}/`}
+        {`${import.meta.env.VITE_AUTH.substr(0, 20)}...ref/${statsData?.referral_link}/`}
       </Typography>
       <SvgIcon width="20px" sx={{ height: '20px', opacity: 0.6 }}>
         <CopyIcon />

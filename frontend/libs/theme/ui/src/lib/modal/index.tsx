@@ -13,15 +13,15 @@ import {useTheme} from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 
 const ZionModal: FC<IModal> = ({
-                                 setIsOpen,
-                                 isOpen,
-                                 title,
-                                 description,
-                                 children,
-                                 maxWidth,
-                                 minWidth,
-                                 onClose,
-                               }) => {
+  setIsOpen,
+  isOpen,
+  title,
+  description,
+  children,
+  maxWidth,
+  minWidth,
+  onClose,
+}) => {
   const handleClose = () => {
     setIsOpen(false);
     if (onClose) {

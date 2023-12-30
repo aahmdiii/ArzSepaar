@@ -17,9 +17,9 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 import {useTheme} from '@mui/material/styles';
 import {status} from '../../../core/constant';
 import {useShopContext} from '@merchant/core/context/ShopProvider';
-import Typography from '@mui/material/Typography';
-import {ZionColor} from '@mui/material/styles/createPalette';
 import StyledContainer from '@merchant/app/modules/affiliate/core/styled/bottom-components';
+import baggage from '@new-zion/assets/png/baggage.png';
+import NotFoundData from '@merchant/app/modules/affiliate/core/components/NotFoundData';
 
 export interface IGridContainer {
   children: ReactNode;
@@ -36,7 +36,6 @@ export const GridContainer: FC<IGridContainer> = ({ children }) => {
 const WithdrawalHistory: FC = () => {
   const { t } = useTranslation();
   const { currentShop } = useShopContext();
-  const [isShowAllTime, setIsShowAllTime] = useState(true);
   const [withdrawalData, setWithdrawalData] = useState<IWithdrawalHistory[]>();
   const [pageCount, setPageCount] = useState<number>();
   const [page, setPage] = useState(1);
@@ -145,7 +144,6 @@ const WithdrawalHistory: FC = () => {
   };
 
   const closeFilter = () => {
-    setIsShowAllTime(true);
     setDatePickerField([]);
     setInputValues({
       reference__icontains: '',
@@ -221,13 +219,12 @@ const WithdrawalHistory: FC = () => {
   const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
 
   const acceptedDatePicker = () => {
-    setIsShowAllTime(false);
     setInputValues((prevState) => ({
       ...prevState,
-      created_at__gt: moment(datePickerField[0].toString())
+      created_at__gt: moment(datePickerField[0]?.toString())
         .startOf('day')
         .format('YYYY-MM-DD'),
-      created_at__lt: moment(datePickerField[1].toString())
+      created_at__lt: moment(datePickerField[1]?.toString())
         .endOf('day')
         .format('YYYY-MM-DD'),
     }));
@@ -298,15 +295,15 @@ const WithdrawalHistory: FC = () => {
                   callback={(e) => handleInputChange('status', e)}
                 />
               </GridContainer>
+              <GridContainer>
+                <DateSelect
+                  applySelectDatePicker={acceptedDatePicker}
+                  resetSelectDatePicker={resetDatePicker}
+                  setDatePicker={setDatePickerField}
+                  datePickerVal={datePickerField}
+                />
+              </GridContainer>
             </Grid>
-            <GridContainer>
-              <DateSelect
-                applySelectDatePicker={acceptedDatePicker}
-                resetSelectDatePicker={resetDatePicker}
-                setDatePicker={setDatePickerField}
-                datePickerVal={datePickerField}
-              />
-            </GridContainer>
           </Box>
         </FilterContainer>
         <TableList headerCells={dataTableLabel()}>
@@ -351,14 +348,7 @@ const WithdrawalHistory: FC = () => {
           )}
         </TableList>
         {data?.data.count === 0 && !loading && (
-          <Box textAlign="left" padding="0 0 20px 20px">
-            <Typography
-              variant="xMedium"
-              color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
-            >
-              {t('global.NoDataYet')}
-            </Typography>
-          </Box>
+          <NotFoundData img={baggage} />
         )}
       </StyledContainer>
       {data?.data.count > 0 && !loading && (

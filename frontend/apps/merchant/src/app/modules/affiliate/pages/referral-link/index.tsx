@@ -13,6 +13,7 @@ import { useShopContext } from '@merchant/core/context/ShopProvider';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { ZionColor } from '@mui/material/styles/createPalette';
+import Attention from '@merchant/app/modules/affiliate/pages/referral-link/components/Attention';
 
 const ReferralLink: FC = () => {
   const { currentShop } = useShopContext();
@@ -20,6 +21,7 @@ const ReferralLink: FC = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [referralList, setReferralList] = useState<IReferralTableRowDto[]>([]);
   const [createModal, setCreateModal] = useState<boolean>(false);
+  const [attentionModal, setAttentionModal] = useState<boolean>(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [countPage, setCountPage] = useState(0);
   const [informationModal, setInformationModal] =
@@ -123,7 +125,7 @@ const ReferralLink: FC = () => {
         description="affiliate.referralLink.description"
         moreDescription={t('affiliate.referralLink.moreDescription')}
         labelButton={t('global.create')}
-        callBack={() => setCreateModal(true)}
+        callBack={() => setAttentionModal(true)}
       >
         <TableReferral
           setOpenAction={setIsOpen}
@@ -168,6 +170,11 @@ const ReferralLink: FC = () => {
         isOpen={createModal}
         addCreateReferralLink={addCreateReferralLink}
         isLoading={isLoadingCreate}
+      />
+      <Attention
+        setIsOpen={setAttentionModal}
+        isOpen={attentionModal}
+        setCreateModal={setCreateModal}
       />
     </>
   );

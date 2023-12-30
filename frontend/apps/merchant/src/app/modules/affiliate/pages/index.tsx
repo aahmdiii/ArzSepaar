@@ -22,7 +22,7 @@ const Affiliate: FC = () => {
   }, [location]);
 
   return (
-    <Box mb={4} mt={2}>
+    <Box mt={2}>
       <TabHeader listItemTab={listTabsItemAffiliate} val={url} callback={(event) => changeTab(event)}/>
       <Divider/>
       <Box mt={2} mb={4}>

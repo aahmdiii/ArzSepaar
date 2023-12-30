@@ -1,10 +1,8 @@
 import React, { FC, useState } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
-import HeaderSection from './components/HeaderSection';
 import SummaryWidget from './components/SummaryWidget';
-import FooterDashboard from './components/FooterDashboard';
 import Box from '@mui/material/Box';
-import { MainContainer, ZionTab } from '@new-zion/theme-ui';
+import { ZionTab } from '@new-zion/theme-ui';
 import Typography from '@mui/material/Typography';
 import Divider from '@mui/material/Divider';
 import { useTranslation } from 'react-i18next';
@@ -24,7 +22,6 @@ const Dashboard: FC = () => {
 
   return (
     <>
-      <HeaderSection />
       <SummaryWidget />
       <StyledContainer>
         <Box>
@@ -58,7 +55,6 @@ const Dashboard: FC = () => {
         </Box>
       </StyledContainer>
       <Outlet />
-      <FooterDashboard />
     </>
   );
 };

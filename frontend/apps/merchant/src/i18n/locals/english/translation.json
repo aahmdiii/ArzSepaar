@@ -54,7 +54,8 @@
     "inactive": "Inactive",
     "pleaseEnterOTP": "Please enter OTP",
     "submit": "Submit",
-    "addWallet": "Add wallet"
+    "addWallet": "Add wallet",
+    "notFoundData": "Not found data"
   },
   "sidebar": {
     "transactions": "Transactions",
@@ -325,6 +326,7 @@
       "youAreGoingToRemove": "You are going to remove your link. This actin can not be undone.",
       "dontRemove": "Don't remove",
       "removeTheLink": "Remove the link",
+      "whenCreatingAReferralLink": "When creating a referral link, you can share it with friends and receive all the benefits of the referral program without any limitations. However, in order to withdraw funds in the future, you will need to undergo verification and sign an additional agreement.",
       "modal": {
         "title": "New referral link",
         "descriptionFirst": "Custom links will help you to drive users to a certain pages (ex, Prices, Contacts etc).",

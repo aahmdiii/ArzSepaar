@@ -17,6 +17,8 @@ import moment from 'moment';
 import Stack from '@mui/material/Stack';
 import {ZionColor} from '@mui/material/styles/createPalette';
 import StyledContainer from '@merchant/app/modules/affiliate/core/styled/bottom-components';
+import baggage from '@new-zion/assets/png/baggage.png';
+import NotFoundData from '@merchant/app/modules/affiliate/core/components/NotFoundData';
 
 export interface IGridContainer {
   children: ReactNode;
@@ -37,7 +39,6 @@ const Income: FC = () => {
     created_at__gt: '',
     created_at__lt: '',
   });
-  const [isShowAllTime, setIsShowAllTime] = useState(true);
   const [totalCount, setTotalCount] = useState(0);
   const { t } = useTranslation();
   const [incomesData, setIncomesData] = useState<IIncomes[] | undefined>();
@@ -138,7 +139,6 @@ const Income: FC = () => {
   };
 
   const closeFilter = () => {
-    setIsShowAllTime(true);
     setDatePickerState([]);
     setInputValues({
       reference__icontains: '',
@@ -209,20 +209,17 @@ const Income: FC = () => {
   };
 
   const [datePickerState, setDatePickerState] = useState<string[]>([]);
-  const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
 
   const acceptedDatePicker = () => {
-    setIsShowAllTime(false);
     setInputValues((prevState) => ({
       ...prevState,
-      created_at__gt: moment(datePickerState[0].toString())
+      created_at__gt: moment(datePickerState[0]?.toString())
         .startOf('day')
         .format('YYYY-MM-DD'),
-      created_at__lt: moment(datePickerState[1].toString())
+      created_at__lt: moment(datePickerState[1]?.toString())
         .endOf('day')
         .format('YYYY-MM-DD'),
     }));
-    setIsDatePickerOpen(false);
   };
 
   const resetDatePicker = () => {
@@ -319,14 +316,7 @@ const Income: FC = () => {
           )}
         </TableList>
         {data?.data.count === 0 && !loading && (
-          <Box textAlign="left" padding="0 0 20px 20px">
-            <Typography
-              variant="xMedium"
-              color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
-            >
-              {t('global.NoDataYet')}
-            </Typography>
-          </Box>
+          <NotFoundData img={baggage} />
         )}
       </StyledContainer>
       {data?.data.count > 0 && !loading && (
