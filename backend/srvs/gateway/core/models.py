@@ -132,7 +132,6 @@ from backend.srvs.gateway.core.exceptions import (
     AlreadyApproved,
     AlreadyDisapproved,
     AmountTooHigh,
-    DelegateExists,
     DisabledCoin,
     Disapproved,
     DonationFieldRequired,
@@ -2626,13 +2625,6 @@ class Payment(TransactionRequest):
             raise InvalidCurrency(
                 detail="native currencies cannot have delegate",
             )
-
-        delegate_exists = self.transactions.filter(
-            type=Transaction.Type.DELEGATE,
-        ).exists()
-
-        if delegate_exists:
-            raise DelegateExists
 
         native_currency = Currency.objects.get(
             coin=self.currency.network.native_coin,
