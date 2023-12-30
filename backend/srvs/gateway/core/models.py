@@ -2638,7 +2638,7 @@ class Payment(TransactionRequest):
             coin=self.currency.network.native_coin,
         )
 
-        if self.balance < 0:
+        if self.balance <= 0:
             raise InsufficientBalance
 
         transaction = {
