@@ -66,7 +66,7 @@ const ReferralTable: FC = () => {
         },
       }
     );
-  }, []);
+  }, [currentShop]);
 
   const handleChangePage = (
     event: React.ChangeEvent<unknown>,

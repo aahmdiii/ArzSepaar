@@ -18,7 +18,7 @@ import {INavItem} from '@merchant/core/models';
 import Loading from '@merchant/core/components/Loading';
 
 function App () {
-  const { currentShop } = useShopContext();
+  const { currentShop, setCurrentShop } = useShopContext();
   const { t } = useTranslation();
   const [openModalCreateShop, setOpenModalCreateShop] = useState(false);
   const [isMiniSidebar, setIsMiniSidebar] = useState(false);
@@ -103,6 +103,7 @@ function App () {
         isTopScroll={true}
         logoutUrl={`${import.meta.env.VITE_AUTH}logout/`}
         linkDoc={import.meta.env.VITE_SWAGGER}
+        logoutAction={() => setCurrentShop(undefined)}
       />
       <ZionMain marginX={'auto'} isMiniSidebar={isMiniSidebar}>
         <Container sx={{ maxWidth: 'unset !important' }}>

@@ -63,7 +63,7 @@ const Income: FC = () => {
         },
       }
     );
-  }, []);
+  }, [currentShop]);
 
   const handleChangePage = (
     event: React.ChangeEvent<unknown>,

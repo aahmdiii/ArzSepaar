@@ -65,7 +65,7 @@ const WithdrawalHistory: FC = () => {
         },
       }
     );
-  }, []);
+  }, [currentShop]);
 
   const handleChangePage = (
     event: React.ChangeEvent<unknown>,

@@ -19,7 +19,7 @@ const SummaryWidget: FC = () => {
         },
       }
     );
-  }, []);
+  }, [currentShop]);
   return (
     <>
       <TopSummary statsData={statsData} isLoading={loading}/>

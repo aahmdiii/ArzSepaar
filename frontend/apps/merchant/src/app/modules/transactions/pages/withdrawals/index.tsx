@@ -147,11 +147,11 @@ const Withdrawals: FC = () => {
     setFieldInput((prevState) => ({
       ...prevState,
       created_at__gt: moment
-      (datePickerState[0].toString())
+      (datePickerState[0]?.toString())
         .startOf('day')
         .format(),
       created_at__lt: moment
-      (datePickerState[1].toString())
+      (datePickerState[1]?.toString())
         .endOf('day')
         .format(),
     }));

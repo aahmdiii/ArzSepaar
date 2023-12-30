@@ -110,8 +110,6 @@ const WithdrawalReferral: FC = () => {
         }
       );
     }
-  }, []);
-  useEffect(() => {
     getPayoutWallets(
       {
         id: currentShop?.id,
@@ -151,7 +149,7 @@ const WithdrawalReferral: FC = () => {
         },
       }
     );
-  }, []);
+  }, [currentShop]);
 
   function ValidPrice (value: number) {
     if (value > 0) {

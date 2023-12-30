@@ -18,7 +18,7 @@ import Link from '@mui/material/Link';
 import ListItemText from '@mui/material/ListItemText';
 import Divider from '@mui/material/Divider';
 import SidebarLogo from '@new-zion/assets/svg/logo-sidebar.svg';
-import {useShopContext} from '@merchant/core/context/ShopProvider';
+
 export interface ISidebar {
   sidebarBottom?: INavItem[];
   sidebarTop: INavItem[];
@@ -28,7 +28,8 @@ export interface ISidebar {
   onChangeSize: (isMini: boolean) => void;
   isTopScroll?: boolean;
   logoutUrl: string;
-  linkDoc?:string
+  linkDoc?:string;
+  logoutAction?: () => void
 }
 
 const Sidebar: FC<ISidebar> = ({
@@ -40,13 +41,13 @@ const Sidebar: FC<ISidebar> = ({
   onChangeSize,
   isTopScroll = false,
   logoutUrl,
+  logoutAction,
   linkDoc
 }) => {
   const history = useNavigate();
   const { t } = useTranslation();
   const [isOpenSidebar, setIsOpenSidebar] = useState<boolean>(false);
   const [isMiniSidebar, setIsMiniSidebar] = useState<boolean>(false);
-  const { setCurrentShop } = useShopContext();
   const openNavbar = () => {
     setIsOpenSidebar(!isOpenSidebar);
     setIsMiniSidebar(false);
@@ -88,6 +89,7 @@ const Sidebar: FC<ISidebar> = ({
             <Link
               underline="none"
               href={logoutUrl}
+              onClick={logoutAction}
               sx={{ display: 'flex', alignItems: 'center' }}
               color={theme => theme.palette.primary.light}>
               <SvgIcon sx={{ mb: 1 }}>
@@ -98,7 +100,7 @@ const Sidebar: FC<ISidebar> = ({
                 underline="none"
                 href={logoutUrl}
                 paddingLeft={1.5}
-                onClick={() => setCurrentShop(undefined)}
+                onClick={logoutAction}
               >
                 <ListItemText
                   disableTypography
