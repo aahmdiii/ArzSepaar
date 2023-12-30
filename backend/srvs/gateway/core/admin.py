@@ -321,6 +321,23 @@ class InvoiceAdmin(admin.ModelAdmin):
 
 @admin.register(Payment)
 class PaymentAdmin(admin.ModelAdmin):
+    class HaveATransactionFilter(admin.SimpleListFilter):
+        title = "have a transaction"
+        parameter_name = "transactions"
+
+        def lookups(self, request, model_admin):
+            return (
+                ("false", "does not have a transaction"),
+                ("true", "have a transaction"),
+            )
+
+        def queryset(self, request, queryset):
+            if self.value() == "false":
+                return queryset.filter(transactions__isnull=True)
+            if self.value() == "true":
+                return queryset.filter(transactions__isnull=False)
+            return None
+
     list_display = (
         "reference",
         "standard_currency",
@@ -342,7 +359,12 @@ class PaymentAdmin(admin.ModelAdmin):
         "fee",
         "real_fee",
     )
-    list_filter = ("currency", ("created_at", DateFieldListFilter))
+    list_filter = (
+        "currency",
+        ("created_at", DateFieldListFilter),
+        HaveATransactionFilter,
+        "status",
+    )
     search_fields = ("id", "wallet__address", "reference")
     ordering = ("-created_at",)
     actions = [
