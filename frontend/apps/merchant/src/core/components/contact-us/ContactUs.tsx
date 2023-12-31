@@ -7,41 +7,34 @@ import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
 import SvgIcon from '@mui/material/SvgIcon';
 import { colors } from '@new-zion/theme-ui';
-import { contactsList } from '@merchant/app/modules/start/core/constant/contactUs';
-import { IconContainer } from '@merchant/app/modules/start/core/style/master';
+import { contactsList } from '@merchant/core/components/contact-us/constant';
+import {IconContainer} from '@merchant/core/components/contact-us/constant';
 import Button from '@mui/material/Button';
-import { useMutation } from '@tanstack/react-query';
-import { contactUs } from '@merchant/app/modules/start/core/service';
-import { useState } from 'react';
 import CircularProgress from '@mui/material/CircularProgress';
-import { toast } from 'react-toastify';
 import Link from '@mui/material/Link';
 import {useTranslation} from 'react-i18next';
+import {FC} from 'react';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import {useTheme} from '@mui/material/styles';
 
-const ContactUs = () => {
-  const {t} = useTranslation();
-  const { mutate: postContactUs, isLoading } = useMutation(
-    contactUs.useContactUs
-  );
-  const [inputValue, setInputValues] = useState<any>({
-    name: '',
-    phone: '',
-  });
-  const contact = () => {
-    postContactUs(
-      { inputValue },
-      {
-        onSuccess: ({ data }) => {
-          toast.success('Information was sent successfully');
-          inputValue.name = '';
-          inputValue.phone = '';
-        },
-      }
-    );
+type ContactUs ={
+  title?: string;
+  description?: string;
+  callback: () => void;
+  inputValue: {
+    name: string;
+    phone: string;
   };
-  const handleInputChange = (field: string, value: string | number) => {
+  setInputValues: (value: { name: string; phone: string }) => void;
+  isLoading?: boolean;
+}
+const ContactUs:FC<ContactUs> = ({title, description, callback, inputValue, setInputValues, isLoading }) => {
+  const {t} = useTranslation();
+  const handleInputChange = (field: string, value: string) => {
     setInputValues({ ...inputValue, [field]: value });
   };
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('lg'));
   return (
     <Stack
       border={`1px solid ${colors.secondary['800']}`}
@@ -50,10 +43,10 @@ const ContactUs = () => {
     >
       <Stack padding={'20px 20px 0'} gap={'9px'}>
         <Typography variant={'h2'} fontWeight={700} color={'tertiary.600'}>
-          {t('start.contactUs')}
+          {title}
         </Typography>
         <Typography variant={'smallMedium'} color={'primary.contrastText'}>
-          {t('start.doYouNeedHelp')}
+          {description}
         </Typography>
       </Stack>
       <Divider />
@@ -64,7 +57,7 @@ const ContactUs = () => {
         padding={'0 20px 20px'}
         gap={'20px'}
       >
-        <Stack width={'65%'} gap={'20px'}>
+        <Stack width={{xs: '100%', lg: '65%'}} gap={'20px'}>
           <Typography variant={'largeBold'} color={'tertiary.600'}>
             {t('start.sendRequest')}
           </Typography>
@@ -81,9 +74,8 @@ const ContactUs = () => {
             />
             <Box width={128} height={42} mb={'20px'}>
               <Button
-                sx={{ background: '#09BA69 !important' }}
                 variant={'contained'}
-                onClick={() => contact()}
+                onClick={() => callback()}
               >
                 {isLoading ? (
                   <CircularProgress color="inherit" size={25} />
@@ -94,7 +86,7 @@ const ContactUs = () => {
             </Box>
           </Stack>
         </Stack>
-        <Divider orientation="vertical" variant="middle" flexItem />
+        <Divider orientation={isMobile ? 'horizontal' : 'vertical'} variant="middle" flexItem />
         <Stack width={'35%'}>
           <Typography variant={'largeBold'} color={'tertiary.600'}>
             {t('start.otherOptions')}

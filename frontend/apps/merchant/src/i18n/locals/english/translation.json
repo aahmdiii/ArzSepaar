@@ -335,6 +335,27 @@
         "numberOfVisits": "Number of visits",
         "registrations": "Registrations"
       }
+    },
+    "start": {
+      "hero": "Hero",
+      "affiliateProgramThatWillGive": "Affiliate program that will give you financial freedom and an additional source of income.",
+      "earnUpTo": "Earn up to 41% in commissions",
+      "countries": "200+ countries",
+      "bonusesForTurnoverVolume": "Bonuses for turnover volume and the number of clients attracted",
+      "closedCommunity": "Closed community and international community",
+      "becomeAPartner": "Become a partner",
+      "ourPrograms": "Our programs",
+      "findOutMore": "Find out more",
+      "toLearnMoreAboutEachProgram": "To learn more about each program and start earning income, please familiarize yourself with our presentation.",
+      "zionHero": "Zion Hero",
+      "earnWithEveryTransaction": "Earn with every transaction made by your referred users - up to 41% of Zion commission, for a lifetime.",
+      "salesHero": "Sales Hero",
+      "earnUpTo20": "Earn up to 20% of Zion commission on an ongoing basis for every client you bring in.",
+      "affiliateHero": "Affiliate Hero",
+      "earnMoneyFrom": "Earn money from referrals at several levels in depth, or up to 41% from personally referred clients.",
+      "notSureWhichAffiliate": "Not sure which affiliate program is right for you?",
+      "ifYouStillHaveQuestions": "If you still have questions about our affiliate programs, feel free to check out our FAQ page or reach out to us. We are always ready to assist!"
+
     }
   },
   "settings": {

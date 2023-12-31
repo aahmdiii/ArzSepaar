@@ -19,6 +19,13 @@ export type ParamsWithdrawal = {
     token: string;
   };
 };
+
+type Contact = {
+  inputValue: {
+    name: string;
+    phone: string;
+  };
+};
 export const affiliateService = {
   useCreateReferral: (payload: PayloadReferral) =>
     apiService.post(SHOP_URL + payload.id + '/referral-links/', payload.body),
@@ -93,4 +100,9 @@ export const affiliateService = {
   },
   useGetPayoutWallet: ({ id, params }: IParams) =>
     apiService.get(`/shops/${id}/shop-wallets/`, { params }),
+};
+
+export const contactUs = {
+  useContactUs: ({ inputValue }: Contact) =>
+    apiService.post('profile/contact-us/', inputValue),
 };

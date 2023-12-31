@@ -13,4 +13,5 @@ export interface IZionBaseCardProp {
   isLine?: boolean;
   isLoading?: boolean;
   opacity?: string;
+  disable?: boolean;
 }

@@ -13,14 +13,16 @@ export interface IWithButton {
   callBack: (() => void) | undefined;
   label?: string;
   isLoading?: boolean;
+  disable?:boolean;
 }
 
-export const WithButton: FC<IWithButton> = ({ callBack, label, isLoading }) => {
+export const WithButton: FC<IWithButton> = ({ callBack, label, isLoading, disable }) => {
   return (
     <Button
       sx={{ marginTop: 0, whiteSpace: 'nowrap' }}
       variant="contained"
       size="large"
+      disabled={disable}
       onClick={callBack}
     >
       {isLoading ? (
@@ -43,6 +45,7 @@ const ZionBaseCard: FC<IZionBaseCardProp> = ({
   isLine = true,
   isLoading,
   opacity,
+  disable = false
 }) => {
   const { t } = useTranslation();
   return (
@@ -102,6 +105,7 @@ const ZionBaseCard: FC<IZionBaseCardProp> = ({
               label={labelButton}
               callBack={callBack}
               isLoading={isLoading}
+              disable={disable}
             />
           )}
         </Box>

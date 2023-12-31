@@ -6,12 +6,13 @@ import Affiliate from '@merchant/app/modules/affiliate/pages';
 import ReferralLink from '@merchant/app/modules/affiliate/pages/referral-link';
 import WithdrawalHistory from '@merchant/app/modules/affiliate/pages/dashboard/withdrawal-history';
 import WithdrawalReferral from '@merchant/app/modules/affiliate/pages/dashboard/withdrawal';
+import Start from '@merchant/app/modules/affiliate/pages/start';
 
 
 const AffiliateRoute = () => {
   return (
     <Routes>
-      <Route path='/' element={<Navigate to='/affiliate/dashboard/income'/>} />
+      <Route path='/' element={<Navigate to='/affiliate/start'/>} />
       <Route path='/dashboard/' element={<Navigate to='/affiliate/dashboard/income'/>} />
       <Route path='withdrawal' element={<WithdrawalReferral/>} />
       <Route path='/' element={<Affiliate/>}>
@@ -21,6 +22,7 @@ const AffiliateRoute = () => {
           <Route path='withdrawal-history' element={<WithdrawalHistory />} />
         </Route>
         <Route path="/referral-links" element={<ReferralLink/>} />
+        <Route path="/start" element={<Start />} />
       </Route>
       <Route path='*' element={<Navigate to={'/error/404'} />} />
     </Routes>

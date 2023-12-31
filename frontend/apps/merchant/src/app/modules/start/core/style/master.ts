@@ -94,17 +94,6 @@ export const StepButton = styled(Box)({
   padding: '10px 0',
 });
 
-export const IconContainer = styled(Box)(({ theme }) => ({
-  width: 35,
-  height: 35,
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  border: `1px solid ${(theme.palette.secondary as ZionColor)['600']}`,
-  borderRadius: '8px',
-  backgroundColor: (theme.palette.secondary as ZionColor)['300'],
-}));
-
 export const ImageContainer = styled(Box)({
   width: '45%',
   display: 'flex',
