@@ -3223,9 +3223,6 @@ class Withdrawal(TransactionRequest):
         if transactions.exists():
             transaction: Transaction = transactions.first()
 
-            if transaction.internal_transactions.exists():
-                raise DuplicateInternalTransaction
-
             InternalTransaction.fill_withdrawal_transaction(
                 transaction=transaction,
                 transaction_request=self,
