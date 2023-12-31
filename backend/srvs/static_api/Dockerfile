@@ -32,6 +32,9 @@ RUN /bin/manage.pex collectstatic --noinput
 FROM nginx:1.24.0-alpine3.17-slim
 
 COPY backend/srvs/static_api/nginx.conf /etc/nginx/conf.d/layer.conf
+COPY nginx/404.html /usr/share/nginx/html/
+COPY nginx/50x.html /usr/share/nginx/html/
+
 
 # remove default nginx index page
 RUN rm -rf /usr/share/nginx/html/*

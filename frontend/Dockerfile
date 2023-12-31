@@ -30,8 +30,6 @@ FROM nginx:1.25-alpine3.18
 RUN rm -rf /etc/nginx/conf.d/default.conf /usr/share/nginx/html/*
 
 COPY nginx/default.conf /etc/nginx/conf.d/default.conf
-COPY nginx/404.html /usr/share/nginx/html/
-COPY nginx/50x.html /usr/share/nginx/html/
 
 # copy build files from previous stage
 ARG APP_NAME
