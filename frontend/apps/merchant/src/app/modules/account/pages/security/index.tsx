@@ -90,7 +90,7 @@ const Security: FC = () => {
       },
       {
         onSuccess: ({ data }) => {
-          toast.success('Success create new payout wallets');
+          toast.success('New withdraw wallet has created successfully');
           setOpenModalCreateWallet(false);
           setOpenOtp(false);
           getPayoutWallet();

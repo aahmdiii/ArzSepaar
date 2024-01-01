@@ -90,7 +90,7 @@ const ReferralLink: FC = () => {
       { id: currentShop?.id as string, referralId: referralId },
       {
         onSuccess: ({ data }) => {
-          toast.success('Removed Referral link');
+          toast.success('Referral link has removed successfully');
           getReferralLink(10, 0);
           setIsOpen(false);
         },

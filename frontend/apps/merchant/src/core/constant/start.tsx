@@ -38,14 +38,3 @@ export const otherOptions = [
     icon: <EmailIcon />
   },
 ]
-
-export const cryptoItems = [
-  {
-    title: '',
-    icon: <MessageIcon/>,
-  },
-  {
-    title: '',
-    icon: <LightIcon/>,
-  },
-]

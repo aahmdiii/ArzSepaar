@@ -4,7 +4,7 @@ import { FC } from 'react';
 import { IUserShopSelect } from './core/model/model';
 import {UserShopContainer, WidgetIconContent} from './core/style/styled';
 import { useTranslation } from 'react-i18next';
-import ShopIcon from '@new-zion/assets/png/shop-icon.png';
+import ShopIcon from '@new-zion/assets/png/shop_icon.png';
 import OutLetIcon from '@new-zion/assets/png/api.png';
 import Link from '@mui/material/Link';
 

@@ -3,7 +3,7 @@ import Typography from '@mui/material/Typography';
 import Divider from '@mui/material/Divider';
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
-import { otherOptions } from '@merchant/core/constant/Start';
+import { otherOptions } from '@merchant/core/constant/start';
 import { IconSocialBox } from '@merchant/app/modules/start/core/style';
 import { ZionBaseCard } from '@new-zion/theme-ui';
 import { FC } from 'react';

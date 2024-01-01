@@ -10,18 +10,19 @@ import { useShopContext } from '@merchant/core/context/ShopProvider';
 import { IProfile } from '@merchant/core/models/dto';
 import { toast } from 'react-toastify';
 import PasswordModal from '@merchant/app/modules/account/pages/shops/components/PasswordModal';
+import {useAllShopContext} from '@merchant/core/context/AllShopProvider';
 
 const Shops: FC = () => {
   const [openModalPass, setOpenModalPass] = useState<boolean>(false);
   const [editModeForModal, setEditModalForModal] = useState(false);
   const { currentShop, setCurrentShop } = useShopContext();
+  const { allShops, setAllShops } = useAllShopContext();
   const [openNewShopModal, setOpenNewShopModal] = useState<boolean>(false);
   const [shopIdForEdit, setShopIdForEdit] = useState('');
   const [updateActive, setUpdateActive] = useState({
     isActive: false,
     id: '',
   });
-  const [listShops, setListShops] = useState([]);
   const { mutate: getShops } = useMutation(accountService.useGetShops);
   const { mutate: updateDefault } = useMutation(
     accountService.useUpdateDefaultShop
@@ -31,13 +32,10 @@ const Shops: FC = () => {
   const getAllShops = () => {
     getShops(undefined, {
       onSuccess: ({ data }) => {
-        setListShops(data.results);
+        setAllShops(data.results);
       },
     });
   };
-  useEffect(() => {
-    getAllShops();
-  }, []);
   const defaultCallback = (id: string, name: string) => {
     updateDefault(
       { id: id },
@@ -93,7 +91,7 @@ const Shops: FC = () => {
         onSuccess: ({ data }) => {
           toast.success('Success change shop status');
           setOpenModalPass(false);
-          listShops.map((item: any) => {
+          allShops.map((item: any) => {
             if (item.id === updateActive.id) {
               item.active = updateActive.isActive;
             }
@@ -117,7 +115,7 @@ const Shops: FC = () => {
           toast.success('Success change shop name');
           setOpenModalPass(false);
           setOpenNewShopModal(false);
-          listShops.map((item: any) => {
+          allShops.map((item: any) => {
             if (shopIdForEdit === (currentShop?.id as string)) {
               setCurrentShop((prevState) => ({
                 ...(prevState as IProfile),
@@ -141,9 +139,9 @@ const Shops: FC = () => {
         }}
       />
       <Box mt={2}>
-        {listShops ? (
+        {allShops ? (
           <>
-            {listShops.map((item: any) => (
+            {allShops.map((item: any) => (
               <Box mt={2}>
                 <CardShops
                   openEditModal={() => {

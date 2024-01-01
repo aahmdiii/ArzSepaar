@@ -16,6 +16,7 @@ import { footerText } from '@merchant/core/constant/footer';
 import {useTranslation} from 'react-i18next';
 import {INavItem} from '@merchant/core/models';
 import Loading from '@merchant/core/components/Loading';
+import {useAllShopContext} from '@merchant/core/context/AllShopProvider';
 
 function App () {
   const { currentShop, setCurrentShop } = useShopContext();
@@ -28,18 +29,15 @@ function App () {
     getShops.useCreateShop
   );
   const { mutate: getAllShops } = useMutation(getShops.useGetShops);
-  const [shopsList, setShopsList] = useState<IShopInformation[]>([]);
+  const { allShops, setAllShops } = useAllShopContext();
+
   const getAllShop = () => {
     getAllShops(undefined, {
       onSuccess: ({ data }) => {
-        setShopsList(data.results);
+        setAllShops(data.results);
       },
     });
   };
-
-  useEffect(() => {
-    getAllShop();
-  }, [openModalCreateShop]);
 
   const [ sidebarTopItems, setSidebarTopItems ] = useState<INavItem[]>([]);
   const [ sidebarBottomItems, setSidebarBottomItems ] = useState<INavItem[]>([]);
@@ -79,7 +77,7 @@ function App () {
       },
       {
         onSuccess: ({ data }) => {
-          toast.success('Success create New Shop');
+          toast.success('New member has created successfully');
           getAllShop();
           setIsOpenModalPassword(false);
         },
@@ -96,7 +94,7 @@ function App () {
       <Sidebar
         sidebarBottom={sidebarBottomItems}
         sidebarTop={sidebarTopItems}
-        isShowWidget={shopsList.length > 1}
+        isShowWidget={allShops.length > 1}
         onActionWidget={(event) => setOpenModalCreateShop(true)}
         shopName={currentShop?.name}
         onChangeSize={() => setIsMiniSidebar(!isMiniSidebar)}
@@ -119,7 +117,7 @@ function App () {
         <Footer footerText={footerText} />
       </ZionMain>
       <ActiveShopModal
-        allShops={shopsList}
+        allShops={allShops}
         setIsCreateNewShop={() => {
           setIsOpenModalPassword(true);
         }}

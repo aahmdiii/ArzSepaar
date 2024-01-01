@@ -91,7 +91,7 @@ const SecurityGeneral: FC = () => {
       },
       {
         onSuccess: ({ data }) => {
-          toast.success('Success create new member');
+          toast.success('New member has created successfully');
           getMemberList({
             shopId: currentShop?.id,
             payload: {},
@@ -153,7 +153,7 @@ const SecurityGeneral: FC = () => {
         transactions: 'DISABLED',
         wallet: 'DISABLED',
       });
-  }, [isEditMode]);
+  }, [isEditMode, openModal]);
 
   return (
     <>

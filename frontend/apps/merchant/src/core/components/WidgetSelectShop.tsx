@@ -1,5 +1,5 @@
 import Box from '@mui/material/Box';
-import ShopIcon from '@new-zion/assets/png/shop-icon.png';
+import ShopIcon from '@new-zion/assets/png/shop_icon.png';
 import Typography from '@mui/material/Typography';
 import React, {FC} from 'react';
 import {UserShopContainer} from '@merchant/core/styles';
