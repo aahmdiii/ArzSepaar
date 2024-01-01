@@ -38,6 +38,7 @@ from typing_extensions import (
 from backend.srvs.gateway.core.exceptions import (
     CurrencyDoesNotExist,
     DuplicateSubscriptionCustomerException,
+    SelfUserNotAllowed,
     UserDoesNotExist,
 )
 from backend.srvs.gateway.core.models import (
@@ -798,12 +799,14 @@ class MemberSerializer(BaseSerializer):
             "shop_settings",
         ]
 
-    @staticmethod
-    def validate_user(value: str) -> User:
+    def validate_user(self: Self, value: str) -> User:
         try:
             user: User = User.objects.get(email=value)
         except User.DoesNotExist:
             raise UserDoesNotExist
+
+        if self.context["request"].user == user:
+            raise SelfUserNotAllowed
 
         return user
 

@@ -136,7 +136,6 @@ from backend.srvs.gateway.core.exceptions import (
     Disapproved,
     DonationFieldRequired,
     Duplicate,
-    DuplicateInternalTransaction,
     DuplicateSubscriptionCustomerException,
     DuplicateTransaction,
     DustTransaction,
@@ -2932,7 +2931,10 @@ class Payment(TransactionRequest):
             )
             if (
                 internal_transaction_total_amount == 0
-                or (deposits_total_amount - (self.fee + self.extra_fee + self.commission))
+                or (
+                    deposits_total_amount
+                    - (self.fee + self.extra_fee + self.commission)
+                )
                 > internal_transaction_total_amount
             ):
                 fee = self.fee

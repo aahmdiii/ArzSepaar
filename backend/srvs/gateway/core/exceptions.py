@@ -208,6 +208,12 @@ class UserDoesNotExist(APIException):
     default_code = "not_found_user"
 
 
+class SelfUserNotAllowed(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "your own user cannot be added"
+    default_code = "self_not_allowed"
+
+
 class CurrencyDoesNotExist(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "currency does not found with this name"
