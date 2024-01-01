@@ -250,14 +250,14 @@ const InvoiceLink: FC = () => {
                     }
                   />
                 </GridContainer>
-                <GridContainer>
+                <Grid item xs={12} lg={5} xl={3.5}>
                   <DateSelect
                     applySelectDatePicker={acceptedDatePicker}
                     resetSelectDatePicker={resetDatePicker}
                     setDatePicker={setDatePickerState}
                     datePickerVal={datePickerState}
                   />
-                </GridContainer>
+                </Grid>
               </Grid>
             </Box>
           </FilterContainer>

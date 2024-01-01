@@ -279,7 +279,7 @@ const Payments: FC = () => {
                 }
               />
             </GridSection>
-            <GridSection>
+            <Grid item xs={12} lg={5} xl={3.5}>
               <ZionSelect
                 options={paymentsTransactionsStatus}
                 value={fieldInput.status}
@@ -290,7 +290,7 @@ const Payments: FC = () => {
                   })
                 }
               />
-            </GridSection>
+            </Grid>
             <GridSection>
               <ZionSelect
                 options={paymentsTransactionsFixedRate}

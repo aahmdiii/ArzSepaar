@@ -1,29 +1,38 @@
-import React, {FC} from 'react';
-import {DatePickerInput, DatePickerInputBox, DatePickerSelect, PopoverDateContent, ShowDateButton} from './styled';
+import React, { FC } from 'react';
+import {
+  DatePickerInput,
+  DatePickerInputBox,
+  DatePickerSelect,
+  PopoverDateContent,
+  ShowDateButton,
+} from './styled';
 import moment from 'moment/moment';
-import {DateInputType} from './model';
+import { DateInputType } from './model';
 import ArrowBottom from '@new-zion/assets/svg/arrow-bottom.svg';
 import SvgIcon from '@mui/material/SvgIcon';
 import Box from '@mui/material/Box';
-import {Calendar} from 'react-multi-date-picker'
+import { Calendar } from 'react-multi-date-picker';
 import Button from '@mui/material/Button';
 import Popover from '@mui/material/Popover';
-import 'react-multi-date-picker/styles/colors/green.css'
+import 'react-multi-date-picker/styles/colors/green.css';
 import Divider from '@mui/material/Divider';
-import {ZionColor} from '@mui/material/styles/createPalette';
+import { ZionColor } from '@mui/material/styles/createPalette';
 import FormControl from '@mui/material/FormControl';
 import InputLabel from '@mui/material/InputLabel';
-import CalendarGreen from '@new-zion/assets/svg/calendar-green.svg'
+import CalendarGreen from '@new-zion/assets/svg/calendar-green.svg';
+import Typography from '@mui/material/Typography';
 
-const weekDays = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA']
+const weekDays = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
 
 const DateSelect: FC<DateInputType> = ({
   applySelectDatePicker,
   resetSelectDatePicker,
   setDatePicker,
-  datePickerVal
+  datePickerVal,
 }) => {
-  const [openPopup, setOpenPopup] = React.useState<HTMLButtonElement | null>(null);
+  const [openPopup, setOpenPopup] = React.useState<HTMLButtonElement | null>(
+    null
+  );
   const openPopupAction = (event: React.MouseEvent<HTMLButtonElement>) => {
     setOpenPopup(event.currentTarget);
   };
@@ -33,34 +42,47 @@ const DateSelect: FC<DateInputType> = ({
   const open = Boolean(openPopup);
   const showDateRange = () => {
     if (datePickerVal.length > 1) {
-      return `${moment(datePickerVal[0].toString()).format('MMMM D, YYYY')} - ${moment(datePickerVal[1].toString()).format('MMMM D, YYYY')}`
+      return (
+        <Typography variant="xxSmallSemiBold">
+          {moment(datePickerVal[0].toString()).format('MMMM D, YYYY')} -
+          {moment(datePickerVal[1].toString()).format('MMMM D, YYYY')}
+        </Typography>
+      );
     }
-    return 'MM DD, YYYY - MM DD, YYYY'
-  }
+    return (
+      <Typography variant="xxSmallSemiBold">
+        MM DD, YYYY - MM DD, YYYY
+      </Typography>
+    );
+  };
 
   const showDatePickerInput = (value: any, title: string) => {
     return (
       <DatePickerInputBox>
         <Box display={'flex'}>
-          <SvgIcon sx={{width: '30px', height: '30px'}}>
-            <CalendarGreen/>
+          <SvgIcon sx={{ width: '25px', height: '25px' }}>
+            <CalendarGreen />
           </SvgIcon>
         </Box>
         <Box>
           <FormControl fullWidth variant="filled">
-            <InputLabel sx={{transform: 'translate(1px, 0px) scale(0.90)'}}>{title}</InputLabel>
-            <DatePickerInput value={value ? value.toString() : 'YYYY/MM/DD'} disableUnderline disabled/>
+            <InputLabel sx={{ transform: 'translate(1px, 0px) scale(0.90)' }}>
+              <Typography variant="xxxSmallSemiBold">{title}</Typography>
+            </InputLabel>
+            <DatePickerInput
+              value={value ? value.toString() : 'YYYY/MM/DD'}
+              disableUnderline
+              disabled
+            />
           </FormControl>
         </Box>
       </DatePickerInputBox>
-    )
-  }
+    );
+  };
   return (
     <>
       <ShowDateButton onClick={openPopupAction}>
-        <Box paddingLeft={1}>
-          {showDateRange()}
-        </Box>
+        <Box paddingLeft={1}>{showDateRange()}</Box>
       </ShowDateButton>
       <Popover
         disableScrollLock={true}
@@ -72,16 +94,26 @@ const DateSelect: FC<DateInputType> = ({
           vertical: 'bottom',
           horizontal: 'left',
         }}
-        sx={{marginTop: '5px'}}
+        sx={{ marginTop: '5px' }}
       >
         <PopoverDateContent>
-          <Box display='flex' flexDirection={{ xs: 'column',md: 'column', xxl: 'row' }} gap={4} paddingX={2} mb={2}>
+          <Box
+            display="flex"
+            flexDirection={{ xs: 'column', md: 'row'}}
+            gap={1}
+            paddingX={1.5}
+            mb={2}
+          >
             {showDatePickerInput(datePickerVal[0], 'From')}
             {showDatePickerInput(datePickerVal[1], 'To')}
           </Box>
-          <Divider/>
+          <Divider />
           <DatePickerSelect>
-            <Box borderColor={theme => (theme.palette.secondary as ZionColor)[800]}>
+            <Box
+              borderColor={(theme) =>
+                (theme.palette.secondary as ZionColor)[800]
+              }
+            >
               <Box paddingX={2} display={'flex'} justifyContent={'center'}>
                 <Calendar
                   value={datePickerVal}
@@ -93,9 +125,9 @@ const DateSelect: FC<DateInputType> = ({
                   weekDays={weekDays}
                 />
               </Box>
-              <Divider/>
+              <Divider />
               <Box display={'flex'} gap={1} px={2} pb={2}>
-                <Button variant={'contained'} onClick={applySelectDatePicker}>
+                <Button variant={'contained'} onClick={()=> {applySelectDatePicker(); setOpenPopup(null)}}>
                   Apply
                 </Button>
                 <Button variant={'text'} onClick={resetSelectDatePicker}>

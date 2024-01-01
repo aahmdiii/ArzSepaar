@@ -1,7 +1,6 @@
-import React, { FC, useState } from 'react';
+import React, { FC } from 'react';
 import {
-  DateInput,
-  DatePicker, DateSelect,
+  DateSelect,
   FilterContainer,
   ZionSelect,
 } from '@new-zion/theme-ui';
@@ -14,7 +13,7 @@ import moment from 'moment';
 
 export const GridSection: FC<IGridSection> = ({ children }) => {
   return (
-    <Grid item xs={12} xl={3.5}>
+    <Grid item xs={12} lg={5} xl={3.5}>
       {children}
     </Grid>
   );
@@ -90,7 +89,7 @@ const FilterSection: FC<IFilter> = ({
             }
           />
         </GridSection>
-        <Grid xs={12} xl={4.5}>
+        <Grid item xs={12} lg={5} xl={3.5}>
           <DateSelect
             applySelectDatePicker={acceptedDatePicker}
             resetSelectDatePicker={resetDatePicker}

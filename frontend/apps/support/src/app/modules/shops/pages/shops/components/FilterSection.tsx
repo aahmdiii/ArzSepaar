@@ -13,7 +13,7 @@ import moment from 'moment';
 
 export const GridSection: FC<IGridSection> = ({ children }) => {
   return (
-    <Grid item xs={12} xl={3.5}>
+    <Grid item xs={12} lg={5} xl={3.5}>
       {children}
     </Grid>
   );
@@ -91,7 +91,7 @@ const FilterSection: FC<IFilter> = ({
             onChange={(e) => handleInputChange('owner', e.target.value)}
           />
         </GridSection>
-        <Grid xs={12} xl={4.5}>
+        <Grid item xs={12} lg={5} xl={3.5}>
           <DateSelect
             applySelectDatePicker={acceptedDatePicker}
             resetSelectDatePicker={resetDatePicker}

@@ -1,5 +1,5 @@
-import React, { FC, useState } from 'react';
-import {DateInput, DatePicker, DateSelect, FilterContainer} from '@new-zion/theme-ui';
+import React, { FC } from 'react';
+import {DateSelect, FilterContainer} from '@new-zion/theme-ui';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
 import { IFilter, IGridSection } from '../model';
@@ -7,7 +7,7 @@ import moment from 'moment';
 
 export const GridSection: FC<IGridSection> = ({ children }) => {
   return (
-    <Grid item xs={12} xl={4}>
+    <Grid item xs={12} lg={5} xl={4}>
       {children}
     </Grid>
   );
@@ -62,7 +62,7 @@ const FilterSection: FC<IFilter> = ({
             }
           />
         </GridSection>
-        <Grid xs={12} xl={4.5}>
+        <Grid item xs={12} lg={5} xl={3.5}>
           <DateSelect
             applySelectDatePicker={acceptedDatePicker}
             resetSelectDatePicker={resetDatePicker}

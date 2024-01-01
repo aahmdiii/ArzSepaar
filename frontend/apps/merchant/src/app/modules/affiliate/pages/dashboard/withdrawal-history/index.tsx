@@ -27,7 +27,7 @@ export interface IGridContainer {
 
 export const GridContainer: FC<IGridContainer> = ({ children }) => {
   return (
-    <Grid item xs={12} sm={12} md={6} lg={6} xl={4}>
+    <Grid item xs={12} sm={12} lg={6} xl={4}>
       {children}
     </Grid>
   );
@@ -295,14 +295,14 @@ const WithdrawalHistory: FC = () => {
                   callback={(e) => handleInputChange('status', e)}
                 />
               </GridContainer>
-              <GridContainer>
+              <Grid item xs={12} lg={5} xl={3.5}>
                 <DateSelect
                   applySelectDatePicker={acceptedDatePicker}
                   resetSelectDatePicker={resetDatePicker}
                   setDatePicker={setDatePickerField}
                   datePickerVal={datePickerField}
                 />
-              </GridContainer>
+              </Grid>
             </Grid>
           </Box>
         </FilterContainer>

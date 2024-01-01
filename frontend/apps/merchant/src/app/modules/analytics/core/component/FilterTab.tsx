@@ -7,8 +7,7 @@ import {useTranslation} from 'react-i18next';
 import {useLocation} from 'react-router-dom';
 import moment from 'moment/moment';
 import {ZionColor} from '@mui/material/styles/createPalette';
-import {DateInput, DatePicker, DateSelect} from '@new-zion/theme-ui';
-import datePicker from '../../../../../../../../libs/theme/ui/src/lib/date-picker';
+import {DateSelect} from '@new-zion/theme-ui';
 
 export type StateType = {
   color?: string;
@@ -88,7 +87,7 @@ const FilterTab: FC<IFilterTab> = ({
         alignItems="center"
       >
         <Box display="flex" gap="5px" flexWrap="wrap" marginBottom="10px">
-          <Box>
+          <Box width="250px">
             <DateSelect
               applySelectDatePicker={acceptDatePicker}
               resetSelectDatePicker={resetDatePicker}
