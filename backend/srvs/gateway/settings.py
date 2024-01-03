@@ -235,6 +235,7 @@ REST_FRAMEWORK = {
         "support": f"{env.int('SUPPORT_RATE_LIMIT', 5)}/min",
     },
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+    "EXCEPTION_HANDLER": "backend.srvs.gateway.core.exceptions.handler",
 }
 if DEBUG:
     REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [

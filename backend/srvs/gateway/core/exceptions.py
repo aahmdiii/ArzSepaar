@@ -3,11 +3,19 @@ from rest_framework import (
 )
 from rest_framework.exceptions import (
     APIException,
+    AuthenticationFailed,
+    NotAuthenticated,
 )
 
 from backend.srvs.gateway.core.settings import (
     MAX_ESTIMATED_AMOUNT,
 )
+
+
+class CustomAuthenticationFailed(AuthenticationFailed):
+    status_code = status.HTTP_401_UNAUTHORIZED
+    default_detail = "Incorrect authentication credentials."
+    default_code = "authentication_failed"
 
 
 class EmailExistsException(APIException):
@@ -266,3 +274,14 @@ class DonationFieldRequired(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "donation field required"
     default_code = "required_field"
+
+
+def handler(exc, context):
+    from rest_framework.views import (
+        exception_handler,
+    )
+
+    if isinstance(exc, AuthenticationFailed | NotAuthenticated):
+        exc = CustomAuthenticationFailed()
+
+    return exception_handler(exc, context)
