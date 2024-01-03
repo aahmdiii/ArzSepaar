@@ -1,12 +1,12 @@
 import { IListTabsItem } from '@merchant/core/models';
 import { IHeaderCell } from '@merchant/core/models/TableModel';
 import Box from '@mui/material/Box';
-import blackLeftTop from '@new-zion/assets/png/Black_left_top.png';
-import coin from '@new-zion/assets/png/coin.png';
-import blackLeftBottom from '@new-zion/assets/png/Black_left_bottom.png';
+import BlackLeftTop from '@new-zion/assets/png/Black_left_top.png';
+import Coin from '@new-zion/assets/png/coin.png';
+import BlackLeftBottom from '@new-zion/assets/png/Black_left_bottom.png';
 import WalletB from '@new-zion/assets/png/WalletB.png';
-import blackRightTop from '@new-zion/assets/png/Black_right_top.png';
-import blackRightBottom from '@new-zion/assets/png/Black-right-bottom.png';
+import BlackRightTop from '@new-zion/assets/png/Black_right_top.png';
+import BlackRightBottom from '@new-zion/assets/png/Black-right-bottom.png';
 import blackBig from '@new-zion/assets/png/Black_big.png';
 import blackNormal from '@new-zion/assets/png/Black_normal.png';
 import blackSmall from '@new-zion/assets/png/Black_small.png';
@@ -107,38 +107,38 @@ export const listTabsItemAffiliate: IListTabsItem[] = [
   },
 ];
 
-export const shapes = {
-  leftTop: (
-    <Box position={'absolute'} left={90} top={50}>
-      <img src={blackLeftTop} alt="circleStyle_top" />
-    </Box>
-  ),
-  middleLeft: (
-    <Box position={'absolute'} left={5} top={90}>
-      <img src={coin} alt="circleStyle_top" />
-    </Box>
-  ),
-  leftBottom: (
-    <Box position={'absolute'} left={40} bottom={20}>
-      <img src={blackLeftBottom} alt="circleStyleRight_bottom" />
-    </Box>
-  ),
-  middleRight: (
-    <Box position={'absolute'} right={60} top={75}>
-      <img src={WalletB} alt={'circle'} />
-    </Box>
-  ),
-  rightTop: (
-    <Box position={'absolute'} right={0} top={0}>
-      <img src={blackRightTop} alt={'circle'} />
-    </Box>
-  ),
-  rightBottom: (
-    <Box position={'absolute'} right={90} bottom={85}>
-      <img src={blackRightBottom} alt={'circle'} />
-    </Box>
-  ),
-};
+export const shapeImage = [
+  {
+    left: 90,
+    top: 50,
+    path: BlackLeftTop,
+  },
+  {
+    left: 5,
+    top: 90,
+    path: Coin,
+  },
+  {
+    left: 40,
+    top: 20,
+    path: BlackLeftBottom,
+  },
+  {
+    right:60,
+    top:75,
+    path: WalletB
+  },
+  {
+    right:0,
+    top:0,
+    path: BlackRightTop
+  },
+  {
+    right:90,
+    bottom: 85,
+    path: BlackRightBottom
+  },
+];
 export const headerTableReferral: IHeaderCell[] = [
   {
     id: '1',

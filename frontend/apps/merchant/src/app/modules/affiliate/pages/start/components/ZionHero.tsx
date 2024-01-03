@@ -4,11 +4,12 @@ import Typography from '@mui/material/Typography';
 import {useTranslation} from 'react-i18next';
 import {colors} from '@new-zion/theme-ui';
 import Divider from '@mui/material/Divider';
-import world from '@new-zion/assets/png/world.png';
-import funds from '@new-zion/assets/png/funds.png';
+import World from '@new-zion/assets/png/world.png';
+import Funds from '@new-zion/assets/png/funds.png';
 import Button from '@mui/material/Button';
-import {shapes} from '../../../core/constant';
+import {shapeImage} from '../../../core/constant';
 import anonymous from '@new-zion/assets/png/Anonymous.png';
+import BlackRightBottom from '@new-zion/assets/png/Black-right-bottom.png';
 
 const ZionHero = () => {
   const {t} = useTranslation();
@@ -45,7 +46,7 @@ const ZionHero = () => {
         </Box>
         <Box width="100%" sx={{border: '1px solid', borderLeft: '0', borderColor: `${colors.tertiary['900']}`}}>
           <Box display="flex" padding="10px 20px">
-            <img src={funds} alt="funds" width="20px" height="20px"/>
+            <img src={Funds} alt="funds" width="20px" height="20px"/>
             <Box display="flex" flexDirection="column" ml={2}>
               <Typography variant="largeBold" color={(theme) => (theme.palette.secondary as ZionColor)['main']}>
                 {t('affiliate.start.earnUpTo')}
@@ -61,7 +62,7 @@ const ZionHero = () => {
           </Box>
           <Divider sx={{background: (theme) => (theme.palette.tertiary as ZionColor)['900']}}/>
           <Box display="flex" padding="10px 20px">
-            <img src={world} alt="world" width="20px" height="20px"/>
+            <img src={World} alt="world" width="20px" height="20px"/>
             <Box display="flex" flexDirection="column" ml={2}>
               <Typography variant="largeBold" color={(theme) => (theme.palette.secondary as ZionColor)['main']}>
                 {t('affiliate.start.countries')}
@@ -92,12 +93,11 @@ const ZionHero = () => {
           background: 'radial-gradient(50% 50% at 50% 50%, rgba(255, 255, 255, 0.22) , rgba(112, 112, 112, 0.00) 100%)',
         }}
       >
-        {shapes.leftTop}
-        {shapes.middleLeft}
-        {shapes.leftBottom}
-        {shapes.middleRight}
-        {shapes.rightTop}
-        {shapes.rightBottom}
+        {shapeImage.map((item) => (
+          <Box position={'absolute'} right={item.right} bottom={item.bottom} left={item.left} top={item.top}>
+            <img src={item.path} alt={'circle'}/>
+          </Box>
+        ))}
         <Box
           display="flex"
         >
