@@ -29,6 +29,7 @@ FROM nginx:1.25-alpine3.18
 # remove default nginx index page
 RUN rm -rf /etc/nginx/conf.d/default.conf /usr/share/nginx/html/*
 
+RUN mkdir /etc/nginx/templates/
 COPY nginx/nginx.template /etc/nginx/templates/nginx.template
 
 # copy build files from previous stage
