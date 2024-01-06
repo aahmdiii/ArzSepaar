@@ -202,3 +202,9 @@ async def post_undelegate(request: Request) -> Response:
     )
 
     return JSONResponse({"tx_hash": tx_hash})
+
+
+async def get_energy(request: Request) -> Response:
+    validated = BalanceValidator(**dict(request.query_params))
+    data = await blockchain.get_energy(validated.address)
+    return JSONResponse(data)

@@ -651,6 +651,13 @@ class Network(BaseAbstractModel):
         decimal_places=PERCENTAGE_DECIMAL_PLACES,
         default=0,
     )
+
+    delegate_energy_amount: DecimalField[Decimal] = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+        null=True,
+        blank=True,
+    )
     objects = NetworkManager()
 
     def __str__(self: Self) -> str:
@@ -2552,7 +2559,14 @@ class Payment(TransactionRequest):
             native_coin_balance = self.blockchain_client.get_balance(
                 self.wallet.address,
             )
-            if self.currency.fee > native_coin_balance:
+            use_energy = False
+            if self.currency.network.native_coin.code == "TRX":
+                available_energy = self.blockchain_client.get_energy(
+                    address=self.wallet.address,
+                )["available_energy"]
+                if available_energy > 0:
+                    use_energy = True
+            if self.currency.fee > native_coin_balance and not use_energy:
                 raise InsufficientNativeCurrency(
                     detail="not enough native currency",
                 )
@@ -2631,6 +2645,19 @@ class Payment(TransactionRequest):
         if self.balance <= 0:
             raise InsufficientBalance
 
+        if self.currency.network.native_coin.code == "TRX":
+            available_energy = self.blockchain_client.get_energy(
+                address=self.currency.network.bank_wallet,
+            )["available_energy"]
+            if available_energy > self.currency.network.delegate_energy_amount:
+                delegate_transaction = {
+                    "receiver": self.wallet.address,
+                    "amount": int(self.currency.network.delegate_energy_amount),
+                    "payment": str(self.id),
+                }
+                self.async_blockchain_client.delegate(delegate_transaction)
+                return
+
         transaction = {
             "receiver": self.wallet.address,
             "amount": int(self.currency.network.delegate_amount),
@@ -2655,7 +2682,21 @@ class Payment(TransactionRequest):
         native_currency = Currency.objects.get(
             coin=self.currency.network.native_coin,
         )
+        if self.currency.network.native_coin.code == "TRX":
+            energy_limit = self.blockchain_client.get_energy(
+                address=self.wallet.address,
+            )["energy_limit"]
+            if energy_limit > 0:
+                undelegate_transaction = {
+                    "receiver": self.wallet.address,
+                    "amount": int(self.currency.network.delegate_energy_amount),
+                    "payment": str(self.id),
+                }
+                self.async_blockchain_client.undelegate(undelegate_transaction)
+                return
+
         balance = self.blockchain_client.get_balance(self.wallet.address)
+
         if balance > 0:
             transaction = {
                 "sender": self.wallet.address,

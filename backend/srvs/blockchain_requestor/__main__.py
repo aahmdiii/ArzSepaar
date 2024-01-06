@@ -97,6 +97,7 @@ def callback(request: Request):
                 transaction=new_transaction,
             )
             log.info(f"Binance transaction has been send {result['tx_hash']}")
+
         case "send_bank_transaction":
             # TODO: IMPORTANT security issue: we should validate each
             #  transaction
@@ -118,6 +119,52 @@ def callback(request: Request):
                 "payment": transaction["payment"],
             }
             gateway.create_delegate_and_collect(
+                transaction=new_transaction,
+            )
+
+            log.info(f"Transaction has been send {result['tx_hash']}")
+
+        case "send_bank_delegate":
+            transaction: BankTransaction = request["payload"]
+
+            _transaction = {
+                "sender": BANK_ADDRESS,
+                "receiver": transaction["receiver"],
+                "amount": transaction["amount"],
+            }
+            result = blockchain.delegate(
+                priv_key=BANK_PRIVATE_KEY,
+                transaction=_transaction,
+            )
+
+            new_transaction = blockchain.get_transaction(result["tx_hash"])[0]
+            new_transaction = dict(new_transaction) | {
+                "payment": transaction["payment"],
+            }
+            gateway.create_delegate_and_collect(
+                transaction=new_transaction,
+            )
+
+            log.info(f"Transaction has been send {result['tx_hash']}")
+
+        case "send_bank_undelegate":
+            transaction: BankTransaction = request["payload"]
+
+            _transaction = {
+                "sender": BANK_ADDRESS,
+                "receiver": transaction["receiver"],
+                "amount": transaction["amount"],
+            }
+            result = blockchain.undelegate(
+                priv_key=BANK_PRIVATE_KEY,
+                transaction=_transaction,
+            )
+
+            new_transaction = blockchain.get_transaction(result["tx_hash"])[0]
+            new_transaction = dict(new_transaction) | {
+                "payment": transaction["payment"],
+            }
+            gateway.create_reclaim(
                 transaction=new_transaction,
             )
 

@@ -186,7 +186,12 @@ class TronAdapter(BlockchainAdapterInterface):
             return None
 
         contract = transaction["raw_data"]["contract"][0]
-        if contract["type"] not in ("TransferContract", "TriggerSmartContract"):
+        if contract["type"] not in (
+            "TransferContract",
+            "TriggerSmartContract",
+            "DelegateResourceContract",
+            "UnDelegateResourceContract",
+        ):
             return None
 
         hash_ = transaction["txID"]
@@ -203,6 +208,20 @@ class TronAdapter(BlockchainAdapterInterface):
                 "sender": to_base58check_address(value["owner_address"]),
                 "receiver": to_base58check_address(value["to_address"]),
                 "amount": value["amount"],
+                "currency": "TRX",
+                "fee": fee,
+                "height": height,
+                "time": time,
+            }
+        if "receiver_address" in value:  # If it's delegate
+            time: int = transaction["raw_data"].get("timestamp")
+            if time:
+                time = int(time / 1000)
+            return {
+                "hash": hash_,
+                "sender": to_base58check_address(value["owner_address"]),
+                "receiver": to_base58check_address(value["receiver_address"]),
+                "amount": 0,
                 "currency": "TRX",
                 "fee": fee,
                 "height": height,
@@ -291,6 +310,7 @@ class TronAdapter(BlockchainAdapterInterface):
     async def get_transactions(
         self: Self,
         address: str,
+        only_native: bool = False,
     ) -> list[TimedTransaction]:
         result = self._rest_get(f"accounts/{address}/transactions?limit=100")
         transactions = []
@@ -300,22 +320,23 @@ class TronAdapter(BlockchainAdapterInterface):
                 continue
             transactions.append(tx)
 
-        token_result = self._rest_get(
-            f"accounts/{address}/transactions/trc20?limit=100",
-        )
-        for transaction in token_result["data"]:
-            if (
-                transaction["from"].lower()
-                == address.replace(
-                    "/",
-                    "",
-                ).lower()
-            ):
-                continue
-            tx = self._parse_transaction_trc20(transaction)
-            if not tx:
-                continue
-            transactions.append(tx)
+        if not only_native:
+            token_result = self._rest_get(
+                f"accounts/{address}/transactions/trc20?limit=100",
+            )
+            for transaction in token_result["data"]:
+                if (
+                    transaction["from"].lower()
+                    == address.replace(
+                        "/",
+                        "",
+                    ).lower()
+                ):
+                    continue
+                tx = self._parse_transaction_trc20(transaction)
+                if not tx:
+                    continue
+                transactions.append(tx)
         return transactions
 
     def _rest_get(self: Self, url: str) -> dict:
@@ -391,7 +412,18 @@ class TronAdapter(BlockchainAdapterInterface):
         amount: int,
         priv_key: str,
     ) -> str:
+        wallet_transactions = await self.get_transactions(receiver, True)
+        if len(wallet_transactions) == 0:
+            await self.send_tx(
+                priv_key=priv_key,
+                sender=sender,
+                receiver=receiver,
+                amount=1,
+                currency="TRX",
+            )
+
         private_key_obj = PrivateKey.fromhex(hex_str=priv_key)
+
         tx = self.client.trx.delegate_resource(
             owner=sender,
             receiver=receiver,
@@ -399,7 +431,6 @@ class TronAdapter(BlockchainAdapterInterface):
             resource="ENERGY",
         )
         txn = tx.build().sign(private_key_obj).broadcast().wait()
-
         return txn["id"]
 
     async def undelegate(
@@ -419,3 +450,19 @@ class TronAdapter(BlockchainAdapterInterface):
         txn = tx.build().sign(private_key_obj).broadcast().wait()
 
         return txn["id"]
+
+    async def get_energy(self, address: str) -> dict:
+        account_resource = self.client.get_account_resource(address)
+        energy_limit = account_resource["EnergyLimit"]
+        energy_used = account_resource.get("EnergyUsed") or 0
+        total_enery_weight = account_resource.get("TotalEnergyWeight") or 0
+        total_energy_limit = account_resource.get("TotalEnergyLimit") or 0
+
+        available_energy = energy_limit - energy_used
+
+        convert_rate = total_enery_weight / total_energy_limit * 1000000
+        return {
+            "available_energy": int(available_energy * convert_rate),
+            "energy_used": int(energy_used * convert_rate),
+            "energy_limit": int(energy_limit * convert_rate),
+        }

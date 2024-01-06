@@ -5,6 +5,7 @@ from starlette.routing import (
 from backend.srvs.blockchain_api.api.endpoints import (
     get_balance,
     get_block,
+    get_energy,
     get_fee,
     get_height,
     get_ping,
@@ -34,4 +35,5 @@ routes = [
     Route(path="/simple-block/", endpoint=get_simple_block, methods=["GET"]),
     Route(path="/delegate/", endpoint=post_delegate, methods=["POST"]),
     Route(path="/undelegate/", endpoint=post_undelegate, methods=["POST"]),
+    Route(path="/energy/", endpoint=get_energy, methods=["GET"]),
 ]

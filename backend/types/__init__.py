@@ -136,6 +136,9 @@ class BlockchainAdapterInterface(ABC):
     async def get_balance(self: Self, address) -> int:
         ...
 
+    async def get_energy(self, address: str) -> dict:
+        ...
+
 
 class Withdrawal(TypedDict):
     coin: str

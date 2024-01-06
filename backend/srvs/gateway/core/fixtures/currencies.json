@@ -409,6 +409,7 @@
       "bank_wallet": "TMtx2Km1tmzeP3rKfqSrBkznd6HLfpyP6a",
       "bank_balance": null,
       "delegate_amount": "20000000",
+      "delegate_energy_amount": "5000000000",
       "token_standard": "TRC20",
       "api": "trx-api",
       "explorer_url": "https://tronscan.org/#/address",

@@ -65,6 +65,14 @@ class BlockchainClient:
         data = dict(transaction) | {"private_key": priv_key}
         return self.rest.post(url="/transaction/", data=data)
 
+    def delegate(self: Self, priv_key: str, transaction: dict) -> dict:
+        data = dict(transaction) | {"private_key": priv_key}
+        return self.rest.post(url="/delegate/", data=data)
+
+    def undelegate(self: Self, priv_key: str, transaction: dict) -> dict:
+        data = dict(transaction) | {"private_key": priv_key}
+        return self.rest.post(url="/undelegate/", data=data)
+
     def get_balance(self: Self, address: str) -> int:
         result = self.rest.get(url=f"/balance/?address={address}")
         return result["balance"]
@@ -83,6 +91,10 @@ class BlockchainClient:
 
     def get_wallet(self: Self) -> dict:
         return self.rest.get(url="/wallet/?")
+
+    def get_energy(self, address: str) -> dict:
+        result = self.rest.get(url=f"/energy/?address={address}")
+        return result
 
 
 class AsyncBlockchainClient:
@@ -131,6 +143,22 @@ class AsyncBlockchainClient:
         self.rabbit.publish(
             {
                 "function": "send_conversion_transaction",
+                "payload": transaction,
+            },
+        )
+
+    def delegate(self: Self, transaction: BankTransaction) -> None:
+        self.rabbit.publish(
+            {
+                "function": "send_bank_delegate",
+                "payload": transaction,
+            },
+        )
+
+    def undelegate(self: Self, transaction: BankTransaction) -> None:
+        self.rabbit.publish(
+            {
+                "function": "send_bank_undelegate",
                 "payload": transaction,
             },
         )
