@@ -453,7 +453,7 @@ class TronAdapter(BlockchainAdapterInterface):
 
     async def get_energy(self, address: str) -> dict:
         account_resource = self.client.get_account_resource(address)
-        energy_limit = account_resource["EnergyLimit"]
+        energy_limit = account_resource.get("EnergyLimit") or 0
         energy_used = account_resource.get("EnergyUsed") or 0
         total_enery_weight = account_resource.get("TotalEnergyWeight") or 0
         total_energy_limit = account_resource.get("TotalEnergyLimit") or 0
