@@ -53,6 +53,8 @@ CONTRACT_ADDRESSES_REVERSED: dict = {v: k for k, v in CONTRACT_ADDRESSES.items()
 
 
 class TronAdapter(BlockchainAdapterInterface):
+    energy_fee = None
+
     def __init__(self: Self, api_key: str) -> None:
         self.client = TronPy(HTTPProvider(api_key=api_key), network="mainnet")
         headers = {
@@ -62,6 +64,10 @@ class TronAdapter(BlockchainAdapterInterface):
             base_url="https://api.trongrid.io/v1/",
             headers=headers,
         )
+        parameters = self.client.get_chain_parameters()
+        for item in parameters:
+            if item["key"] == "getEnergyFee":
+                self.energy_fee = item["value"]
 
     async def gen_wallet(self: Self) -> Wallet:
         private_key = PrivateKey.random()
@@ -179,8 +185,7 @@ class TronAdapter(BlockchainAdapterInterface):
             .fee_limit(50_000_000)
         )
 
-    @staticmethod
-    def _parse_transaction(transaction: dict) -> HeightTransaction | None:
+    def _parse_transaction(self: Self, transaction: dict) -> HeightTransaction | None:
         ret = transaction["ret"][0]["contractRet"]
         if ret != "SUCCESS":
             return None
@@ -215,12 +220,21 @@ class TronAdapter(BlockchainAdapterInterface):
             }
         if "receiver_address" in value:  # If it's delegate
             time: int = transaction["raw_data"].get("timestamp")
+            sender = to_base58check_address(value["owner_address"])
+            receiver = to_base58check_address(value["receiver_address"])
             if time:
                 time = int(time / 1000)
+            if contract["type"] == "UnDelegateResourceContract":
+                sender = to_base58check_address(value["receiver_address"])
+                receiver = to_base58check_address(value["owner_address"])
+                fee = 100000
+            if contract["type"] == "DelegateResourceContract":
+                fee = 1100001
+
             return {
                 "hash": hash_,
-                "sender": to_base58check_address(value["owner_address"]),
-                "receiver": to_base58check_address(value["receiver_address"]),
+                "sender": sender,
+                "receiver": receiver,
                 "amount": 0,
                 "currency": "TRX",
                 "fee": fee,
@@ -244,6 +258,9 @@ class TronAdapter(BlockchainAdapterInterface):
         args_bytes = bytes.fromhex(args)
         types = ["address", "uint256"]
         to, amount = trx_abi.decode_abi(types, args_bytes)
+        if fee == 0:
+            energy_usage_total = transaction.get("energy_usage_total") or 0
+            fee = energy_usage_total * self.energy_fee
 
         return {
             "hash": hash_,
@@ -273,11 +290,7 @@ class TronAdapter(BlockchainAdapterInterface):
             return int(balance * 1000000)
 
     def get_contract_estimate_gas(self: Self, contract_address: str) -> int:
-        parameters = self.client.get_chain_parameters()
-        price = None
-        for item in parameters:
-            if item["key"] == "getEnergyFee":
-                price = item["value"]
+        price = self.energy_fee
         if not price:
             raise PriceNotFoundError("price not found")
 
@@ -387,6 +400,16 @@ class TronAdapter(BlockchainAdapterInterface):
         tx_info = self.client.get_transaction_info(tx_hash)
         tx = self._parse_transaction(result)
         tx["fee"] = tx_info.get("fee", 0)
+        if tx["fee"] == 0:
+            type = result["raw_data"]["contract"][0]["type"]
+            if type == "TriggerSmartContract":
+                tx["fee"] = (
+                    tx_info["receipt"].get("energy_usage_total", 0) * self.energy_fee
+                )
+            if type == "UnDelegateResourceContract":
+                tx["fee"] = 100000
+            if type == "DelegateResourceContract":
+                tx["fee"] = 1100001
         tx["height"] = tx_info["blockNumber"]
         tx["time"] = int(tx_info["blockTimeStamp"] / 1000)
 
