@@ -2541,7 +2541,7 @@ class Payment(TransactionRequest):
 
                 transaction.save()
 
-                if self.preliminary_transaction.invoice:
+                if hasattr(self.preliminary_transaction, "invoice"):
                     self.preliminary_transaction.invoice.method = Invoice.Method.MANUAL
                     self.preliminary_transaction.invoice.save()
 
