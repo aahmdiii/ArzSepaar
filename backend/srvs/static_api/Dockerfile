@@ -31,13 +31,15 @@ RUN /bin/manage.pex collectstatic --noinput
 
 FROM nginx:1.24.0-alpine3.17-slim
 
-COPY backend/srvs/static_api/nginx.conf /etc/nginx/conf.d/layer.conf
-COPY backend/srvs/static_api/404.html /usr/share/nginx/html/
-COPY backend/srvs/static_api/50x.html /usr/share/nginx/html/
-
-
 # remove default nginx index page
 RUN rm -rf /usr/share/nginx/html/*
+
+# compy config file
+COPY backend/srvs/static_api/nginx.conf /etc/nginx/conf.d/layer.conf
+
+# copy error pages
+COPY backend/srvs/static_api/404.html /usr/share/nginx/html/
+COPY backend/srvs/static_api/50x.html /usr/share/nginx/html/
 
 # copy Django static files
 COPY --from=BUILD /build /usr/share/nginx/html
