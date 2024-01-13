@@ -29,13 +29,13 @@ ENV CHECKOUT_SUBSCRIPTION_URL=xxx
 # extract static files
 RUN /bin/manage.pex collectstatic --noinput
 
-FROM nginx:1.24.0-alpine3.17-slim
+FROM nginx:1.25-bookworm
 
 # remove default nginx index page
 RUN rm -rf /usr/share/nginx/html/*
 
 # compy config file
-COPY backend/srvs/static_api/nginx.conf /etc/nginx/conf.d/layer.conf
+COPY backend/srvs/static_api/nginx.conf /etc/nginx/nginx.conf
 
 # copy error pages
 COPY backend/srvs/static_api/404.html /usr/share/nginx/html/
