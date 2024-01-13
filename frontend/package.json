@@ -1,6 +1,6 @@
 {
   "name": "@new-zion/source",
-  "version": "0.4.2a21",
+  "version": "0.4.2a22",
   "license": "UNLICENSED",
   "scripts": {
     "start-checkout": "nx run checkout:serve",
